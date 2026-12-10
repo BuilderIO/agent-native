@@ -1,10 +1,14 @@
 import { createHash } from "node:crypto";
 
-import { AgentConnectionRequiredError } from "../action.js";
+import { AgentConnectionRequiredError, fail } from "../action.js";
 import {
   getWorkspaceConnectionProvider,
   type WorkspaceConnectionTemplateUse,
 } from "../connections/catalog.js";
+import {
+  normalizeSigmaApiBaseUrl,
+  normalizeSigmaDirectApiBaseUrl,
+} from "../connections/sigma-api.js";
 import {
   assertCredentialCanReachEndpoint,
   describeCredentialScopeGap,
@@ -12,6 +16,13 @@ import {
   type CredentialEndpointOwner,
   type CredentialContext,
 } from "../credentials/index.js";
+import {
+  CredentialUseLedger,
+  credentialUseLedgerOrgCredentialsOnly,
+  recordCredentialUse,
+  runWithCredentialUseLedger,
+  type CredentialUse,
+} from "../credentials/use-ledger.js";
 import {
   createSsrfSafeDispatcher,
   isBlockedExtensionUrlWithDns,
@@ -25,21 +36,38 @@ import {
 import {
   deleteOAuthTokens,
   listOAuthAccountsByOwner,
+  resolveOAuthTokenBundleAccess,
   saveOAuthTokens,
 } from "../oauth-tokens/index.js";
 import { resolveSecret } from "../server/credential-provider.js";
 import { resolveGoogleProviderCredentialCandidates } from "../server/google-oauth-credentials.js";
 import { getCredentialContext } from "../server/request-context.js";
 import { mergeDefinitionsById } from "../shared/merge-by-id.js";
+import { parseRetryAfterMs } from "../shared/retry-after.js";
 import { resolveWorkspaceConnectionCredentialForApp } from "../workspace-connections/credentials.js";
 import {
   resolveWorkspaceConnectionForApp,
   type WorkspaceConnection,
 } from "../workspace-connections/store.js";
+import {
+  recordProviderCall,
+  type ProviderCallCensusKey,
+} from "./call-census.js";
+import {
+  assertTrackedProviderAdmission,
+  isProviderCallGateRefusal,
+  markProviderCallGateRefusal,
+  precheckProviderCall,
+  prepareProviderCallGate,
+  runProviderCallGateHook,
+  type PreparedProviderCallGate,
+  type ProviderCallGateRefusal,
+} from "./call-gates.js";
 import type {
   CustomProviderConfig,
   CustomProviderAuthKind,
 } from "./custom-registry.js";
+import { noteProviderWriteDispatch } from "./provider-dispatch.js";
 import {
   createProviderQuotaIdentity,
   createProviderRequestDedupeKey,
@@ -48,6 +76,30 @@ import {
   type ProviderQuotaExhaustedDetail,
 } from "./quota-governor.js";
 
+export {
+  registerProviderCallGate,
+  listProviderCallGates,
+  fetchWithProviderCallGate,
+  precheckGatedProviderCall,
+  ProviderAccountLookupTimeoutError,
+  ProviderCallGateAdmissionTimeoutError,
+  isProviderCallGateRefusal,
+  type ProviderCallAdmission,
+  type ProviderCallGateFetchInput,
+  type ProviderCallPrecheckReceipt,
+  type ProviderCallGate,
+  type ProviderCallGateRefusal,
+  type ProviderCallGateRequest,
+  type ProviderCallGateTarget,
+} from "./call-gates.js";
+export {
+  isChatTurnInteractiveScope,
+  isDurableProviderInteractiveScope,
+  isProviderInteractiveScope,
+  runWithDurableTurnToolScope,
+  runWithProviderInteractiveScope,
+  type ProviderTurnGrant,
+} from "./interactive-scope.js";
 export type {
   CustomProviderConfig,
   CustomProviderScope,
@@ -63,6 +115,7 @@ export {
   assertCanMutateCustomProviderScope,
   CustomProviderAuthError,
 } from "./custom-registry.js";
+import { setBodyValueAtPath } from "./request-body.js";
 
 export const PROVIDER_API_IDS = [
   "amplitude",
@@ -98,6 +151,7 @@ export const PROVIDER_API_IDS = [
   "slack",
   "stripe",
   "twitter",
+  "zoom",
 ] as const;
 
 export type ProviderApiId = (typeof PROVIDER_API_IDS)[number];
@@ -108,7 +162,9 @@ export type ProviderApiMethod =
   | "PUT"
   | "PATCH"
   | "DELETE"
-  | "HEAD";
+  | "HEAD"
+  | "PROPFIND"
+  | "REPORT";
 
 export interface FetchAllPagesConfig {
   cursorPath: string;
@@ -347,6 +403,15 @@ export type ProviderApiAuthKind =
       workspaceProvider: string;
     }
   | {
+      type: "oauth-bearer-or-client-credentials";
+      oauthProvider: string;
+      tokenLabel: string;
+      clientIdKey: string;
+      clientSecretKey: string;
+      tokenPath: string;
+      workspaceProvider: string;
+    }
+  | {
       type: "oauth-bearer-or-api-key-header";
       oauthProvider: string;
       tokenLabel: string;
@@ -477,6 +542,9 @@ export type ProviderApiCredentialResolver = (
 
 export interface ProviderApiRuntimeOptions {
   appId: string;
+  maxResponseBytes?: number;
+  /** Do not replay unsafe requests after their first dispatch attempt. */
+  unsafeRequestPolicy?: "single-attempt";
   providerIds?: readonly (ProviderApiId | string)[];
   providerOverrides?: readonly ProviderApiConfig[];
   localCredentialSource?: string;
@@ -488,6 +556,9 @@ export interface ProviderApiRuntimeOptions {
 
 export interface ProviderApiRuntime {
   providerIds: readonly ProviderApiId[];
+  readonly requestCapabilities?: Readonly<{
+    singleAttemptUnsafeRequests: boolean;
+  }>;
   listCatalog(
     provider?: ProviderApiId | string,
   ): ReturnType<typeof listProviderApiCatalog> | Promise<unknown[]>;
@@ -532,6 +603,7 @@ interface ResolvedAuth {
 interface ResolvedProviderEndpoint {
   url: string;
   owner?: CredentialEndpointOwner;
+  credentialMode?: "oauth";
 }
 
 interface ProviderApiHttpResponse {
@@ -542,6 +614,10 @@ interface ProviderApiHttpResponse {
   headers: Record<string, string>;
   contentType: string | null;
   size: number;
+  /** `size` counts only what was read before the cap; the body was longer. */
+  sizeIsLowerBound?: true;
+  /** The body was not read, so `size`, `text`, and `json` say nothing about it. */
+  bodyDiscarded?: true;
   truncated: boolean;
   text?: string;
   json?: unknown;
@@ -571,6 +647,15 @@ interface OAuthTokens {
   expires_in?: number;
   token_type?: string;
   scope?: string;
+  personalProviderOAuth?: boolean;
+  sigma_api_base_url?: string;
+  sigma_token_url?: string;
+  sigma_client_id?: string;
+  sigma_client_secret?: string;
+  sigma_token_endpoint_auth_method?:
+    | "none"
+    | "client_secret_basic"
+    | "client_secret_post";
 }
 
 const PERMANENT_GOOGLE_OAUTH_REFRESH_ERRORS = new Set([
@@ -596,9 +681,12 @@ function hasIsolatedGoogleSheetsScopes(scopes: ReadonlySet<string>): boolean {
 }
 
 const DEFAULT_TIMEOUT_MS = 30_000;
+/** How long a call gate may hold a request for admission before refusing it. */
+const PROVIDER_CALL_ADMISSION_WAIT_MS = 2_000;
 const MAX_TIMEOUT_MS = 120_000;
 const DEFAULT_MAX_BYTES = 1024 * 1024;
 const MAX_MAX_BYTES = 4 * 1024 * 1024;
+const MAX_RUNTIME_RESPONSE_BYTES = 36 * 1024 * 1024;
 const SAVE_TO_FILE_MAX_BYTES = 20 * 1024 * 1024;
 const FETCH_ALL_PAGES_MAX = 50;
 const HEADER_NAME_RE = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
@@ -659,7 +747,9 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
     requiresConnectionId: true,
     requireHttps: true,
     auth: {
-      type: "oauth-client-credentials",
+      type: "oauth-bearer-or-client-credentials",
+      oauthProvider: "sigma",
+      tokenLabel: "Sigma OAuth token",
       clientIdKey: "SIGMA_CLIENT_ID",
       clientSecretKey: "SIGMA_CLIENT_SECRET",
       tokenPath: "/v2/auth/token",
@@ -696,7 +786,7 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
       },
     ],
     notes: [
-      "Uses OAuth client-credentials exchange through a Sigma workspace connection. Sigma is optional; use it for reviewed examples, and use dbt as the canonical schema and grain source.",
+      "Uses a personal Sigma OAuth connection when selected, or the existing OAuth client-credentials exchange for directly configured connections. Sigma is optional; use it for reviewed examples, and use dbt as the canonical schema and grain source.",
     ],
   },
   apollo: {
@@ -1099,14 +1189,17 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
     label: "Gong",
     defaultBaseUrl: "https://api.gong.io/v2",
     baseUrlCredentialKey: "GONG_API_BASE",
+    baseUrlMustMatchAllowedHost: true,
+    requireHttps: true,
+    allowedHostSuffixes: ["api.gong.io"],
     auth: {
       type: "basic",
       usernameKey: "GONG_ACCESS_KEY",
       passwordKey: "GONG_ACCESS_SECRET",
     },
-    credentialKeys: ["GONG_ACCESS_KEY", "GONG_ACCESS_SECRET", "GONG_API_BASE"],
+    credentialKeys: ["GONG_ACCESS_KEY", "GONG_ACCESS_SECRET"],
     docsUrls: ["https://gong.app.gong.io/settings/api/documentation"],
-    templateUses: ["analytics", "calendar"],
+    templateUses: ["analytics", "brain", "calendar"],
     examples: [
       { label: "List calls", method: "GET", path: "/calls" },
       {
@@ -1116,12 +1209,17 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
         body: { filter: { callIds: ["<call-id>"] } },
       },
       {
-        label: "Calls with parties/content",
+        label: "Calls with CRM context and summaries",
         method: "POST",
         path: "/calls/extensive",
         body: {
-          filter: { fromDateTime: "<iso-date-time>" },
+          filter: {
+            fromDateTime: "<start-iso-date-time>",
+            toDateTime: "<end-iso-date-time>",
+          },
           contentSelector: {
+            context: "Extended",
+            contextTiming: ["TimeOfCall"],
             exposedFields: {
               parties: true,
               content: { brief: true, keyPoints: true },
@@ -1131,26 +1229,67 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
       },
     ],
     notes: [
-      "To answer a question about a Gong account, deal, customer, or topic, use Gong's connected MCP tools (ask_account, ask_deal, generate_brief) when available; Gong searches the calls server-side and answers in one request. Gong's REST API has no account, company, or topic filter, so finding one account's calls or a topic through /calls or /calls/extensive means scanning the whole org, and those responses truncate at the size limit. If the Analytics app is connected, ask it with call-agent; it owns Gong search. Use the REST endpoints below only for exact counts, verbatim quotes, or proof of absence across a bounded cohort.",
-      "For broad corpus work, call /calls/extensive with provider-api-request and stageAs/saveToFile. Gong returns the next cursor at records.cursor and expects the next cursor in the POST body at cursor, so use pagination { nextCursorPath: 'records.cursor', cursorBodyPath: 'cursor' } for stageAs or fetchAllPages { cursorPath: 'records.cursor', cursorBodyPath: 'cursor' } for saveToFile.",
-      "The public Gong REST API does not expose an arbitrary transcript-text filter. Use configured keyword tracker results from /calls/extensive when they cover the requested term; otherwise batch transcripts with POST /calls/transcript and body { filter: { callIds: [...] } } after narrowing or staging call ids.",
+      "Brain uses provider-api-request with the organization's GONG_ACCESS_KEY and GONG_ACCESS_SECRET for on-demand Gong queries; Gong calls are not indexed Brain Sources, and the caller does not need a personal Gong seat or Gong MCP connection. Other apps may use connected Gong MCP account/deal tools for native Gong search; Analytics may use call-agent for CRM or warehouse joins.",
+      "The Gong REST API has no account, company, customer/prospect, or topic filter. For account-call reports, scan only an explicit bounded date/workspace cohort, match calls by returned CRM context, and report scanned and matched counts. Mark results partial when response or page limits leave records unread.",
+      "For complete /calls/extensive cohorts, use provider-api-request with stageAs and pagination { nextCursorPath: 'records.cursor', cursorBodyPath: 'cursor', maxPages: 200 }, or run-code's providerFetchAll with the same cursor paths. Gong returns the next cursor at records.cursor and expects it in the next POST JSON body at cursor. Report staging's truncated flag or fetchAll's hasMore/stoppedReason and lastCursor; provider response-size truncation is an incomplete result.",
+      "The public Gong REST API does not expose an arbitrary transcript-text filter. Use configured keyword tracker results from /calls/extensive when they cover the requested term; otherwise use the bounded call-id transcript recipe below. Non-Brain apps may use connected Gong MCP search for open-ended questions.",
     ],
     corpusRecipes: [
       {
-        label: "Stage Gong calls with configured keyword tracker hits",
+        label: "Find Gong calls for an account with CRM context",
         useWhen:
-          "Use when the requested term or phrase already exists as a Gong keyword tracker and the answer can use tracker matches instead of arbitrary transcript-text search.",
+          "Use for weekly account-call reports or customer/prospect call counts for a bounded date range.",
         workflow: [
-          "Call /calls/extensive with the narrowest date, workspace, or owner filters available and contentSelector.exposedFields.content.trackers = true.",
-          "Stage the calls pages with provider-api-request stageAs or saveToFile; use the POST-body cursor at records.cursor for complete pagination.",
-          "Use query-staged-dataset or a Data Program to flatten content.trackers, filter by tracker id/name/phrase, and aggregate counts or occurrences.",
-          "Tracker results are provider-indexed evidence for configured trackers, not an arbitrary transcript search. For an unconfigured term, use Gong native Search when connected or the transcript batch recipe below.",
+          "In Brain, use run-code with providerFetchAll to call the Gong REST endpoint; it uses the organization's Gong credentials through provider-api-request and does not require the caller's personal Gong seat or Gong MCP connection.",
+          "Set both fromDateTime and toDateTime to the requested ISO-8601 range (start inclusive, end exclusive). Gong has no server-side account filter, so this returns the full date/workspace cohort.",
+          "Request Extended CRM context at TimeOfCall plus parties, brief, and keyPoints. Set pagination { itemsPath: 'calls', nextCursorPath: 'records.cursor', cursorBodyPath: 'cursor', maxPages: 200 } and continue until the cursor is empty; flatten and reduce the nested CRM fields inside run-code.",
+          "Associate each call with its Account or Opportunity using calls[].context[].objects[] CRM IDs and fields; for a named account, prefer its CRM object ID and otherwise match exact name or website. Treat missing or ambiguous links separately; do not match only on call title or participant names.",
+          "Classify customer versus prospect only when the returned CRM context contains an organization-defined lifecycle/customer-status field at TimeOfCall or an opportunity stage with an explicit stage-to-cohort mapping. Otherwise count the call as unclassified rather than inferring status from Gong content.",
+          "Report the date range, calls scanned, CRM-linked calls, customer/prospect/unclassified/ambiguous counts, and pageCount/itemCount. Include hasMore, stoppedReason, and lastCursor for coverage/resume context; if hasMore is true or stoppedReason is not completed, label counts partial. Compare itemCount with records.totalRecords when present, and treat response-size errors as incomplete rather than as zero calls.",
         ],
         request: {
           method: "POST",
           path: "/calls/extensive",
           body: {
-            filter: { fromDateTime: "<iso-date-time>" },
+            filter: {
+              fromDateTime: "<start-iso-date-time>",
+              toDateTime: "<end-iso-date-time>",
+            },
+            contentSelector: {
+              context: "Extended",
+              contextTiming: ["TimeOfCall"],
+              exposedFields: {
+                parties: true,
+                content: { brief: true, keyPoints: true },
+              },
+            },
+          },
+        },
+        pagination: {
+          itemsPath: "calls",
+          nextCursorPath: "records.cursor",
+          cursorBodyPath: "cursor",
+          maxPages: 200,
+        },
+      },
+      {
+        label: "Stage Gong calls with configured keyword tracker hits",
+        useWhen:
+          "Use when the requested term or phrase already exists as a Gong keyword tracker and the answer can use tracker matches instead of arbitrary transcript-text search.",
+        workflow: [
+          "Call /calls/extensive with an explicit bounded date range and the narrowest workspace or owner filters available, and contentSelector.exposedFields.content.trackers = true.",
+          "Stage the calls pages with provider-api-request stageAs or saveToFile; use the POST-body cursor at records.cursor for complete pagination.",
+          "Use query-staged-dataset or a Data Program to flatten content.trackers, filter by tracker id/name/phrase, and aggregate counts or occurrences.",
+          "Tracker results are provider-indexed evidence for configured trackers, not an arbitrary transcript search. For an unconfigured term, use the transcript batch recipe below; non-Brain apps may also use connected Gong MCP search.",
+        ],
+        request: {
+          method: "POST",
+          path: "/calls/extensive",
+          body: {
+            filter: {
+              fromDateTime: "<start-iso-date-time>",
+              toDateTime: "<end-iso-date-time>",
+            },
             contentSelector: {
               exposedFields: {
                 content: { trackers: true, trackerOccurrences: true },
@@ -1170,10 +1309,10 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
         useWhen:
           "Use when the user asks to search, count, or prove absence across Gong transcript text for a bounded cohort of call ids.",
         workflow: [
-          "Stage or otherwise collect the exact call ids in scope first.",
-          "Start provider-corpus-job with mode=batch-search against /calls/transcript.",
-          "Inject each batch into body path filter.callIds and search responseItemsPath callTranscripts.",
-          "Search transcript.sentence text fields, then report call-id coverage, batches processed, matches, and gaps.",
+          "Stage or otherwise collect the exact call ids in scope first, and confirm that the source cohort was not truncated.",
+          "Use provider-api-request to POST /calls/transcript with body.filter.callIds in batches of at most 20 ids; repeat until every id has been attempted.",
+          "Match response callTranscripts by callId and search transcript.sentence text fields.",
+          "Report ids requested, calls returned, batches processed, matches, missing ids, and any incomplete source or transcript response.",
         ],
         request: {
           method: "POST",
@@ -1205,8 +1344,15 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
           method: "POST",
           path: "/calls/extensive",
           body: {
-            filter: { fromDateTime: "<iso-date-time>" },
-            contentSelector: { exposedFields: { parties: true } },
+            filter: {
+              fromDateTime: "<start-iso-date-time>",
+              toDateTime: "<end-iso-date-time>",
+            },
+            contentSelector: {
+              context: "Extended",
+              contextTiming: ["TimeOfCall"],
+              exposedFields: { parties: true },
+            },
           },
         },
         pagination: {
@@ -1667,8 +1813,10 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
     defaultBaseUrl: "https://slack.com/api",
     bodyOkField: "ok",
     auth: {
-      type: "bearer",
-      keys: ["SLACK_BOT_TOKEN"],
+      type: "oauth-bearer-or-bearer-key",
+      oauthProvider: "slack",
+      tokenLabel: "Slack OAuth token",
+      key: "SLACK_BOT_TOKEN",
       workspaceProvider: "slack",
     },
     credentialKeys: ["SLACK_BOT_TOKEN", "SLACK_BOT_TOKEN_2"],
@@ -1733,7 +1881,7 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
   },
   twitter: {
     id: "twitter",
-    label: "Twitter/X via twitterapi.io",
+    label: "Twitter/X via TwitterAPI.io",
     defaultBaseUrl: "https://api.twitterapi.io",
     auth: {
       type: "api-key-header",
@@ -1741,13 +1889,36 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
       header: "X-API-Key",
     },
     credentialKeys: ["TWITTER_BEARER_TOKEN"],
-    docsUrls: ["https://twitterapi.io/docs"],
+    docsUrls: ["https://docs.twitterapi.io/"],
     templateUses: ["analytics"],
     examples: [
       {
-        label: "User tweets",
+        label: "Look up a user",
         method: "GET",
-        path: "/twitter/user/last_tweets",
+        path: "/twitter/user/info",
+        query: { userName: "<username>" },
+      },
+    ],
+  },
+  zoom: {
+    id: "zoom",
+    label: "Zoom",
+    defaultBaseUrl: "https://api.zoom.us/v2",
+    auth: {
+      type: "oauth-bearer",
+      oauthProvider: "zoom",
+      tokenLabel: "Zoom OAuth token",
+      workspaceProvider: "zoom",
+    },
+    credentialKeys: ["ZOOM_CLIENT_ID", "ZOOM_CLIENT_SECRET"],
+    docsUrls: ["https://developers.zoom.us/docs/api/"],
+    templateUses: ["calendar"],
+    examples: [
+      {
+        label: "Create a meeting",
+        method: "POST",
+        path: "/users/me/meetings",
+        body: { topic: "Meeting", type: 2 },
       },
     ],
   },
@@ -1762,6 +1933,49 @@ export function getProviderApiConfig(
   );
   if (!config) throw new Error(`Unsupported provider API: ${provider}`);
   return config;
+}
+
+export function isValidProviderApiBaseUrl(
+  provider: ProviderApiId | string,
+  value: string,
+  overrides: readonly ProviderApiConfig[] = [],
+): boolean {
+  return isValidProviderApiBaseUrlForConfig(
+    getProviderApiConfig(provider, overrides),
+    value,
+  );
+}
+
+function isValidProviderApiBaseUrlForConfig(
+  config: ProviderApiConfig,
+  value: string,
+): boolean {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch (error) {
+    if (error instanceof TypeError) return false;
+    throw error;
+  }
+
+  if (
+    (url.protocol !== "https:" && url.protocol !== "http:") ||
+    (config.requireHttps && url.protocol !== "https:")
+  ) {
+    return false;
+  }
+
+  if (!config.baseUrlMustMatchAllowedHost) return true;
+  return (
+    !url.username &&
+    !url.password &&
+    !url.port &&
+    !url.search &&
+    !url.hash &&
+    // Gong request paths are relative to its versioned API base.
+    (config.id !== "gong" || url.pathname.replace(/\/+$/, "") === "/v2") &&
+    isAllowedProviderHost(url.hostname, config)
+  );
 }
 
 export function mergeProviderApiConfigs(
@@ -1782,14 +1996,14 @@ export function isProviderApiId(provider: string): provider is ProviderApiId {
 }
 
 export function listProviderApiIdsForTemplateUse(
-  templateUse: WorkspaceConnectionTemplateUse,
+  templateUse: string,
   overrides: readonly ProviderApiConfig[] = [],
 ): ProviderApiId[] {
   const configs = new Map(
     mergeProviderApiConfigs(overrides).map((config) => [config.id, config]),
   );
   return PROVIDER_API_IDS.filter((id) =>
-    (configs.get(id)?.templateUses ?? []).includes(templateUse),
+    (configs.get(id)?.templateUses ?? []).some((use) => use === templateUse),
   );
 }
 
@@ -1830,6 +2044,68 @@ export function listProviderApiCatalog(
   }));
 }
 
+const registeredProviderApiRuntimes = new Map<
+  string,
+  ProviderApiRuntimeOptions
+>();
+const providerApiRuntimeOptions = new WeakMap<
+  object,
+  ProviderApiRuntimeOptions
+>();
+
+export function registerProviderApiActionRuntime(runtime: object): void {
+  const options = providerApiRuntimeOptions.get(runtime);
+  if (options) registeredProviderApiRuntimes.set(options.appId, options);
+}
+
+export function getRegisteredProviderApiRuntimeOptions(
+  appId: string,
+): ProviderApiRuntimeOptions | undefined {
+  return registeredProviderApiRuntimes.get(appId);
+}
+
+export async function listRegisteredCustomProviderCapabilities(
+  appId: string,
+  context: CredentialContext,
+): Promise<{ id: string; label: string }[]> {
+  const runtime = getRegisteredProviderApiRuntimeOptions(appId);
+  if (!runtime?.getCustomProviders) return [];
+  const providers = await runtime.getCustomProviders();
+  const result: { id: string; label: string }[] = [];
+  for (const provider of providers) {
+    if (
+      !(
+        (provider.scope === "org" && provider.scopeId === context.orgId) ||
+        (provider.scope === "user" && provider.scopeId === context.userEmail)
+      )
+    )
+      continue;
+    const keys = extractCredentialKeysFromCustomAuth(provider.auth);
+    const credentials = await Promise.all(
+      keys.map((key) =>
+        (runtime.resolveCredential ?? defaultProviderApiCredentialResolver)({
+          appId,
+          provider: provider.id,
+          key,
+          ctx: context,
+          localCredentialSource: runtime.localCredentialSource ?? "app_local",
+        }),
+      ),
+    );
+    if (credentials.some((credential) => !credential)) continue;
+    for (const credential of credentials) {
+      if (credential)
+        assertCredentialCanReachEndpoint(
+          { scope: provider.scope, scopeId: provider.scopeId },
+          credential,
+          credential.key,
+        );
+    }
+    result.push({ id: provider.id, label: provider.label });
+  }
+  return result;
+}
+
 export function createProviderApiRuntime(
   options: ProviderApiRuntimeOptions,
 ): ProviderApiRuntime {
@@ -1843,8 +2119,12 @@ export function createProviderApiRuntime(
     providerIds,
     localCredentialSource: options.localCredentialSource ?? "app_local",
   };
-  return {
+  const runtime: ProviderApiRuntime = {
     providerIds,
+    requestCapabilities: Object.freeze({
+      singleAttemptUnsafeRequests:
+        runtimeOptions.unsafeRequestPolicy === "single-attempt",
+    }),
     listCatalog: (provider) =>
       listProviderApiCatalogWithCustom(
         provider,
@@ -1867,6 +2147,8 @@ export function createProviderApiRuntime(
     deleteGitHubRepositoryFile: (args) =>
       deleteGitHubRepositoryFile(args, runtimeOptions),
   };
+  providerApiRuntimeOptions.set(runtime, runtimeOptions);
+  return runtime;
 }
 
 export async function fetchProviderApiDocs(
@@ -1917,16 +2199,18 @@ export async function fetchProviderApiDocs(
     throw new Error(`Blocked private/internal docs URL: ${url.href}`);
   }
 
-  const response = await fetchWithTimeout(url.href, {
-    method: "GET",
-    maxBytes: clampMaxBytes(options.maxBytes),
-  });
+  const { response, finalUrl } = await fetchPublicDocsPage(
+    url.href,
+    clampMaxBytes(options.maxBytes),
+    options.provider,
+    runtime,
+  );
 
   const responseBody =
     response.text ??
     (response.json !== undefined ? JSON.stringify(response.json, null, 2) : "");
   const content = await processWebContent({
-    url: url.href,
+    url: finalUrl,
     body: responseBody,
     contentType: response.contentType,
     responseMode: options.responseMode ?? "auto",
@@ -1941,10 +2225,134 @@ export async function fetchProviderApiDocs(
   return {
     provider: options.provider,
     catalog,
-    request: { url: url.href },
+    request: { url: url.href, finalUrl },
     response: responseForOutput,
     ...(content.mode === "raw" ? {} : { content }),
   };
+}
+
+const PROVIDER_DOCS_MAX_REDIRECTS = 5;
+const PROVIDER_DOCS_REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+
+type ProviderDocsRedirectFailure =
+  | "blocked"
+  | "loop"
+  | "missing_location"
+  | "too_many_redirects";
+
+function failProviderDocsRedirect(
+  reason: ProviderDocsRedirectFailure,
+  message: string,
+  details: Record<string, unknown>,
+): never {
+  fail(message, {
+    errorCode: `provider_docs_redirect_${reason}`,
+    statusCode: reason === "blocked" ? 400 : 502,
+    details: { reason, ...details },
+  });
+}
+
+// Docs fetches are unauthenticated public GETs, so unlike credentialed
+// provider requests (which must never chase a 30x to another host) they follow
+// redirects. Each hop gets the same SSRF check as the first URL before it is
+// fetched; a 30x is never returned as if it were the page.
+async function fetchPublicDocsPage(
+  startUrl: string,
+  maxBytes: number,
+  providerId: string,
+  runtime: ProviderApiRuntimeOptions,
+): Promise<{ response: ProviderApiHttpResponse; finalUrl: string }> {
+  const visited = new Set<string>();
+  let currentUrl = startUrl;
+  for (let redirects = 0; ; redirects++) {
+    visited.add(urlWithoutHash(currentUrl));
+    // Each hop is claimed by its own URL, attributed to the provider and app
+    // that asked, so gates and budgets see docs fetches as that provider's.
+    const response = await fetchWithTimeout(currentUrl, {
+      method: "GET",
+      maxBytes,
+      discardRedirectBody: true,
+      census: providerCallCensusKey(providerId, runtime, "GET"),
+      gate:
+        prepareProviderCallGate({
+          providerId,
+          url: currentUrl,
+          method: "GET",
+          path: currentUrl,
+          body: undefined,
+          appId: runtimeOptionsAppId(runtime),
+          accountId: undefined,
+          connectionId: null,
+          runtime,
+          deadline: Date.now() + PROVIDER_CALL_ADMISSION_WAIT_MS,
+          signal: undefined,
+        }) ?? null,
+    });
+    if (response.status < 300 || response.status >= 400) {
+      return { response, finalUrl: currentUrl };
+    }
+
+    const location = response.headers.location;
+    const details = {
+      url: startUrl,
+      from: currentUrl,
+      status: response.status,
+      redirects,
+    };
+    if (!PROVIDER_DOCS_REDIRECT_STATUSES.has(response.status) || !location) {
+      failProviderDocsRedirect(
+        "missing_location",
+        `Docs URL ${currentUrl} returned HTTP ${response.status} ${response.statusText} without a redirect Location to follow.`,
+        details,
+      );
+    }
+    let nextUrl: URL;
+    try {
+      nextUrl = new URL(location, currentUrl);
+    } catch {
+      failProviderDocsRedirect(
+        "missing_location",
+        `Docs URL ${currentUrl} redirected to an invalid Location: ${location}`,
+        { ...details, location },
+      );
+    }
+    const next = { ...details, location: nextUrl.href };
+    if (visited.has(urlWithoutHash(nextUrl.href))) {
+      failProviderDocsRedirect(
+        "loop",
+        `Docs URL ${startUrl} redirects in a loop (${currentUrl} -> ${nextUrl.href}).`,
+        next,
+      );
+    }
+    if (redirects >= PROVIDER_DOCS_MAX_REDIRECTS) {
+      failProviderDocsRedirect(
+        "too_many_redirects",
+        `Docs URL ${startUrl} redirected more than ${PROVIDER_DOCS_MAX_REDIRECTS} times (last hop ${currentUrl} -> ${nextUrl.href}).`,
+        next,
+      );
+    }
+    if (nextUrl.protocol !== "https:" && nextUrl.protocol !== "http:") {
+      failProviderDocsRedirect(
+        "blocked",
+        `Docs URL ${currentUrl} redirected to a non-http(s) URL: ${nextUrl.href}`,
+        next,
+      );
+    }
+    if (await isBlockedExtensionUrlWithDns(nextUrl.href)) {
+      failProviderDocsRedirect(
+        "blocked",
+        `Docs URL ${currentUrl} redirected to a blocked private/internal URL: ${nextUrl.href}`,
+        next,
+      );
+    }
+    currentUrl = nextUrl.href;
+  }
+}
+
+function urlWithoutHash(href: string): string {
+  const url = new URL(href);
+  url.hash = "";
+  return url.href;
 }
 
 function compactProviderDocsResponse(response: ProviderApiHttpResponse) {
@@ -1956,35 +2364,130 @@ function compactProviderDocsResponse(response: ProviderApiHttpResponse) {
     headers: response.headers,
     contentType: response.contentType,
     size: response.size,
+    ...(response.sizeIsLowerBound ? { sizeIsLowerBound: true as const } : {}),
     truncated: response.truncated,
   };
+}
+
+function recordProviderCredentialSource(
+  provider: string,
+  source: Omit<ProviderApiResolvedCredential, "value">,
+  requested: { connectionId?: string | null; accountId?: string | null },
+): void {
+  recordCredentialUse({
+    kind: "provider-auth",
+    provider,
+    key: source.key,
+    source: source.source,
+    scope: source.scope ?? null,
+    scopeId: source.scopeId ?? null,
+    connectionId:
+      source.connectionId ?? (requested.connectionId?.trim() || null),
+    accountId: source.accountId ?? (requested.accountId?.trim() || null),
+  });
+}
+
+function recordProviderCredentialUses(
+  provider: string,
+  args: ProviderApiRequestArgs,
+  endpoint: ResolvedProviderEndpoint,
+  auth: ResolvedAuth,
+): void {
+  if (
+    endpoint.credentialMode ||
+    endpoint.owner?.source === "workspace_connection" ||
+    endpoint.owner?.connectionId
+  ) {
+    recordCredentialUse({ kind: "provider-connection", provider });
+  }
+  for (const source of auth.credentialSources) {
+    recordProviderCredentialSource(provider, source, args);
+  }
+}
+
+async function recordingUnresolvedProvider<T>(
+  provider: string,
+  resolve: () => Promise<T>,
+): Promise<T> {
+  try {
+    return await resolve();
+  } catch (error) {
+    recordCredentialUse({ kind: "provider-unresolved", provider });
+    throw error;
+  }
+}
+
+export async function resolveProviderApiCredentialUses(
+  provider: string,
+  runtime: ProviderApiRuntimeOptions,
+  options: { signal?: AbortSignal } = {},
+): Promise<CredentialUse[]> {
+  if (!isProviderApiId(provider)) {
+    throw new Error(`Provider API ${provider} is not a built-in provider.`);
+  }
+  const config = getProviderApiConfig(provider, runtime.providerOverrides);
+  const args: ProviderApiRequestArgs = {
+    provider,
+    path: "/",
+    ...(options.signal ? { signal: options.signal } : {}),
+  };
+  const ledger = new CredentialUseLedger();
+  await runWithCredentialUseLedger(ledger, async () => {
+    recordCredentialUse({ kind: "provider-request", provider: config.id });
+    const ctx = requireRuntimeCredentialContext(
+      runtime,
+      config.credentialKeys[0] ?? config.id,
+    );
+    const endpoint = await resolveBaseUrl(config, runtime, ctx, args);
+    await resolvePlaceholders(config, runtime, ctx, args);
+    const auth = await resolveAuth(config, runtime, ctx, args, endpoint);
+    recordProviderCredentialUses(config.id, args, endpoint, auth);
+  });
+  return ledger.uses;
+}
+
+async function admitRequestProvider(
+  provider: string,
+  runtime: ProviderApiRuntimeOptions,
+) {
+  await precheckProviderCall(provider);
+  await assertProviderAllowedAsync(provider, runtime);
+
+  const builtIn = isProviderApiId(provider)
+    ? getProviderApiConfig(provider, runtime.providerOverrides)
+    : null;
+  const customConfig = builtIn
+    ? null
+    : await resolveCustomProvider(provider, runtime);
+
+  if (!builtIn && !customConfig) {
+    const known = await listAllProviderIds(runtime);
+    throw new Error(
+      `Unknown provider "${provider}". Known providers: ${known.join(", ")}`,
+    );
+  }
+  return { builtIn, customConfig };
 }
 
 export async function executeProviderApiRequest(
   args: ProviderApiRequestArgs,
   runtime: ProviderApiRuntimeOptions,
 ) {
-  await assertProviderAllowedAsync(args.provider, runtime);
-
-  const builtIn = isProviderApiId(args.provider)
-    ? getProviderApiConfig(args.provider, runtime.providerOverrides)
-    : null;
-  const customConfig = builtIn
-    ? null
-    : await resolveCustomProvider(args.provider, runtime);
-
-  if (!builtIn && !customConfig) {
-    const known = await listAllProviderIds(runtime);
-    throw new Error(
-      `Unknown provider "${args.provider}". Known providers: ${known.join(", ")}`,
-    );
-  }
+  const admissionWaitMs = Math.min(
+    PROVIDER_CALL_ADMISSION_WAIT_MS,
+    clampTimeout(args.timeoutMs),
+  );
+  const { builtIn, customConfig } = await recordingUnresolvedProvider(
+    args.provider,
+    () => admitRequestProvider(args.provider, runtime),
+  );
 
   if (customConfig) {
     return executeCustomProviderApiRequest(args, customConfig, runtime);
   }
 
   const config = builtIn!;
+  recordCredentialUse({ kind: "provider-request", provider: config.id });
   if (config.requiresConnectionId && !args.connectionId?.trim()) {
     throw new Error(
       `${config.label} Provider API requests require a workspace connectionId.`,
@@ -1994,9 +2497,14 @@ export async function executeProviderApiRequest(
     runtime,
     config.credentialKeys[0] ?? config.id,
   );
-  const endpoint = await resolveBaseUrl(config, runtime, ctx, args);
-  const placeholders = await resolvePlaceholders(config, runtime, ctx, args);
+  const endpoint = await recordingUnresolvedProvider(config.id, () =>
+    resolveBaseUrl(config, runtime, ctx, args),
+  );
+  const placeholders = await recordingUnresolvedProvider(config.id, () =>
+    resolvePlaceholders(config, runtime, ctx, args),
+  );
   const method = normalizeMethod(args.method);
+  const singleAttempt = resolveSingleAttempt(runtime, method, args);
   const url = buildProviderUrl({
     config,
     baseUrl: endpoint.url,
@@ -2010,7 +2518,13 @@ export async function executeProviderApiRequest(
   const auth =
     args.auth === "none"
       ? emptyAuth()
-      : await resolveAuth(config, runtime, ctx, args, endpoint);
+      : await recordingUnresolvedProvider(config.id, () =>
+          resolveAuth(config, runtime, ctx, args, endpoint),
+        );
+  if (args.auth === "none" && config.auth.type !== "none") {
+    recordCredentialUse({ kind: "caller-auth", provider: config.id });
+  }
+  recordProviderCredentialUses(config.id, args, endpoint, auth);
   if (endpoint.owner) {
     for (const credential of auth.credentialSources) {
       assertCredentialCanReachEndpoint(
@@ -2020,6 +2534,25 @@ export async function executeProviderApiRequest(
       );
     }
   }
+  // A paged request is admitted page by page, against that page's own URL and body.
+  const gateFor = (target: string, body: unknown) =>
+    prepareProviderCallGate({
+      providerId: config.id,
+      url: target,
+      method,
+      path: args.path,
+      body,
+      appId: runtimeOptionsAppId(runtime),
+      accountId:
+        args.accountId ??
+        auth.credentialSources.find((source) => source.accountId)?.accountId ??
+        undefined,
+      connectionId: args.connectionId ?? null,
+      runtime,
+      deadline: Date.now() + admissionWaitMs,
+      signal: args.signal,
+    });
+  const gate = gateFor(url.href, args.body);
   const extraHeaders = substituteUnknown(args.headers ?? {}, placeholders);
   const headers = sanitizeOutboundHeaders({
     ...(config.defaultHeaders ?? {}),
@@ -2029,7 +2562,7 @@ export async function executeProviderApiRequest(
 
   const effectiveMaxBytes = args.saveToFile
     ? SAVE_TO_FILE_MAX_BYTES
-    : clampMaxBytes(args.maxBytes);
+    : clampMaxBytes(args.maxBytes, runtime.maxResponseBytes);
   const quotaIdentity = createProviderQuotaIdentity({
     appId: runtimeOptionsAppId(runtime),
     providerId: config.id,
@@ -2062,7 +2595,7 @@ export async function executeProviderApiRequest(
         query: queryWithCursor,
       });
       const bodyWithCursor = extra?.bodyCursor
-        ? setValueAtPath(
+        ? setBodyValueAtPath(
             substituteUnknown(args.body, placeholders),
             extra.bodyCursor.path,
             extra.bodyCursor.value,
@@ -2074,16 +2607,26 @@ export async function executeProviderApiRequest(
         url: pageUrl.href,
         body: pageBody,
         headers,
+        maxBytes: effectiveMaxBytes,
       });
       const resp = applyBodyEnvelopeOutcome(
         await fetchWithTimeout(pageUrl.href, {
+          gate: gateFor(pageUrl.href, bodyWithCursor) ?? null,
           method,
           headers,
           body: pageBody,
           maxBytes: effectiveMaxBytes,
+          maxResponseBytes: effectiveMaxBytes,
+          requireTextForSave: Boolean(args.saveToFile),
           timeoutMs: clampTimeout(args.timeoutMs),
           signal: args.signal,
           secretValues: auth.secretValues,
+          census: providerCallCensusKey(
+            config.id,
+            runtime,
+            method,
+            args.connectionId,
+          ),
           quota: {
             identity: quotaIdentity,
             method,
@@ -2091,7 +2634,10 @@ export async function executeProviderApiRequest(
               pageUrl.href,
               auth.secretValues,
             ),
-            requestKey,
+            requestKey:
+              requestKey && args.saveToFile
+                ? `${requestKey}:text-save`
+                : requestKey,
           },
         }),
         config,
@@ -2136,21 +2682,35 @@ export async function executeProviderApiRequest(
     url: url.href,
     body,
     headers,
+    maxBytes: effectiveMaxBytes,
   });
   const response = applyBodyEnvelopeOutcome(
     await fetchWithTimeout(url.href, {
+      gate: gate ?? null,
       method,
+      singleAttempt,
       headers,
       body,
       maxBytes: effectiveMaxBytes,
+      maxResponseBytes: effectiveMaxBytes,
+      requireTextForSave: Boolean(args.saveToFile),
       timeoutMs: clampTimeout(args.timeoutMs),
       signal: args.signal,
       secretValues: auth.secretValues,
+      census: providerCallCensusKey(
+        config.id,
+        runtime,
+        method,
+        args.connectionId,
+      ),
       quota: {
         identity: quotaIdentity,
         method,
         target: describeProviderRequestTarget(url.href, auth.secretValues),
-        requestKey,
+        requestKey:
+          requestKey && args.saveToFile
+            ? `${requestKey}:text-save`
+            : requestKey,
       },
     }),
     config,
@@ -2159,7 +2719,7 @@ export async function executeProviderApiRequest(
   if (args.saveToFile) {
     if (response.truncated) {
       throw new Error(
-        `The response was cut at ${effectiveMaxBytes} bytes (${response.size} available), so saving it would persist an incomplete file. Narrow the request with a server-side filter or fetch it in pages with fetchAllPages.`,
+        `The response was cut at ${effectiveMaxBytes} bytes (${describeResponseSize(response)} available), so saving it would persist an incomplete file. Narrow the request with a server-side filter or fetch it in pages with fetchAllPages.`,
       );
     }
     const rawText =
@@ -2209,7 +2769,7 @@ export async function executeProviderApiRequest(
     guidance: [
       "This was a raw provider API request. Use provider docs/spec URLs to choose endpoints and include method/path/status plus relevant filters in the methodology. A data API returns records: when the provider can filter, search, or answer the question itself, make it do that instead of pulling records to filter locally.",
       response.truncated
-        ? truncatedResponseGuidance(response.size, effectiveMaxBytes)
+        ? truncatedResponseGuidance(response, effectiveMaxBytes)
         : null,
       providerAccessErrorGuidance(config, response.status),
     ]
@@ -2220,8 +2780,17 @@ export async function executeProviderApiRequest(
 
 // A truncated body is incomplete, not a smaller answer. Raising maxBytes and
 // paging the whole collection is the wrong recovery, so name the right ones.
-function truncatedResponseGuidance(size: number, maxBytes: number): string {
-  return `This response is incomplete: ${size} bytes came back and only the first ${maxBytes} are included. Do not raise maxBytes or page the whole collection to filter it locally. Add a server-side filter or query parameter, use the provider's own search or semantic tool, or run the scan with stageAs or provider-corpus-job. If none of those can express the question, say so or hand it to the app that owns this source.`;
+function describeResponseSize(response: ProviderApiHttpResponse): string {
+  return response.sizeIsLowerBound
+    ? `at least ${response.size}`
+    : String(response.size);
+}
+
+function truncatedResponseGuidance(
+  response: ProviderApiHttpResponse,
+  maxBytes: number,
+): string {
+  return `This response is incomplete: ${describeResponseSize(response)} bytes came back and only the first ${maxBytes} are included. Do not raise maxBytes or page the whole collection to filter it locally. Add a server-side filter or query parameter, use the provider's own search or semantic tool, or run the scan with stageAs or provider-corpus-job. If none of those can express the question, say so or hand it to the app that owns this source.`;
 }
 
 const PROVIDER_ACCESS_ERROR_STATUSES = new Set([401, 403, 404]);
@@ -2237,13 +2806,19 @@ function providerAccessErrorGuidance(
 /**
  * Resolve a provider OAuth token for a trusted server-side integration bridge
  * such as a CRM adapter or Google Picker. Callers must keep the result out of
- * agent, MCP, A2A, logs, persistence, and extension/tool surfaces.
+ * agent, MCP, A2A, logs, persistence, and extension/tool surfaces. The one
+ * exception is the provider's own remote MCP endpoint, which may receive it as
+ * a per-request bearer (`mcp-client/workspace-connection-servers.ts`); it is
+ * still never stored on the server config or shown to the agent.
+ * Pass the operation's requiredScopes with a workspace connection to verify
+ * both the connection grant and the scopes on the stored token.
  */
 export async function resolveProviderApiOAuthAccessToken(
   args: {
     provider: ProviderApiId;
     connectionId?: string | null;
     accountId?: string | null;
+    requiredScopes?: readonly string[];
   },
   runtime: ProviderApiRuntimeOptions,
 ): Promise<ProviderApiOAuthAccessToken> {
@@ -2268,14 +2843,21 @@ export async function resolveProviderApiOAuthAccessToken(
               tokenLabel: auth.tokenLabel,
               workspaceProvider: auth.workspaceProvider,
             }
-          : auth.type === "google-service-account" && auth.oauthProvider
+          : auth.type === "oauth-bearer-or-client-credentials"
             ? {
                 type: "oauth-bearer" as const,
                 oauthProvider: auth.oauthProvider,
-                tokenLabel: "Google OAuth token",
+                tokenLabel: auth.tokenLabel,
                 workspaceProvider: auth.workspaceProvider,
               }
-            : null;
+            : auth.type === "google-service-account" && auth.oauthProvider
+              ? {
+                  type: "oauth-bearer" as const,
+                  oauthProvider: auth.oauthProvider,
+                  tokenLabel: "Google OAuth token",
+                  workspaceProvider: auth.workspaceProvider,
+                }
+              : null;
   if (!oauthAuth) {
     throw new Error(
       `Provider API ${args.provider} does not use a direct OAuth bearer token.`,
@@ -2298,6 +2880,7 @@ export async function resolveProviderApiOAuthAccessToken(
         workspaceProvider: oauthAuth.workspaceProvider,
         connectionId: args.connectionId,
         accountId: args.accountId,
+        requiredScopes: args.requiredScopes,
       })
     : await resolveOAuthBearerToken({
         auth: oauthAuth,
@@ -2993,8 +3576,10 @@ async function executeCustomProviderApiRequest(
   customConfig: CustomProviderConfig,
   runtime: ProviderApiRuntimeOptions,
 ): Promise<unknown> {
+  recordCredentialUse({ kind: "custom-provider", provider: customConfig.id });
   const ctx = requireRuntimeCredentialContext(runtime, customConfig.id);
   const method = normalizeMethod(args.method);
+  const singleAttempt = resolveSingleAttempt(runtime, method, args);
   const baseUrl = customConfig.baseUrl;
 
   const syntheticConfig: ProviderApiConfig = {
@@ -3038,10 +3623,30 @@ async function executeCustomProviderApiRequest(
     ...auth.headers,
   });
   const body = prepareBody(args.body, headers);
+  const customGateFor = (target: string, requestBody: unknown) =>
+    prepareProviderCallGate({
+      providerId: customConfig.id,
+      url: target,
+      method,
+      path: args.path,
+      body: requestBody,
+      appId: runtimeOptionsAppId(runtime),
+      accountId:
+        args.accountId ??
+        auth.credentialSources.find((source) => source.accountId)?.accountId ??
+        undefined,
+      connectionId: args.connectionId ?? null,
+      runtime,
+      deadline:
+        Date.now() +
+        Math.min(PROVIDER_CALL_ADMISSION_WAIT_MS, clampTimeout(args.timeoutMs)),
+      signal: args.signal,
+    });
+  const gate = customGateFor(url.href, args.body);
 
   const effectiveMaxBytes = args.saveToFile
     ? SAVE_TO_FILE_MAX_BYTES
-    : clampMaxBytes(args.maxBytes);
+    : clampMaxBytes(args.maxBytes, runtime.maxResponseBytes);
   const quotaIdentity = createProviderQuotaIdentity({
     appId: runtimeOptionsAppId(runtime),
     providerId: customConfig.id,
@@ -3071,7 +3676,7 @@ async function executeCustomProviderApiRequest(
         query: queryWithCursor,
       });
       const bodyWithCursor = extra?.bodyCursor
-        ? setValueAtPath(
+        ? setBodyValueAtPath(
             args.body,
             extra.bodyCursor.path,
             extra.bodyCursor.value,
@@ -3083,15 +3688,25 @@ async function executeCustomProviderApiRequest(
         url: pageUrl.href,
         body: pageBody,
         headers,
+        maxBytes: effectiveMaxBytes,
       });
       const resp = await fetchWithTimeout(pageUrl.href, {
         method,
         headers,
         body: pageBody,
         maxBytes: effectiveMaxBytes,
+        maxResponseBytes: effectiveMaxBytes,
+        requireTextForSave: Boolean(args.saveToFile),
         timeoutMs: clampTimeout(args.timeoutMs),
         signal: args.signal,
         secretValues: auth.secretValues,
+        gate: customGateFor(pageUrl.href, bodyWithCursor) ?? null,
+        census: providerCallCensusKey(
+          customConfig.id,
+          runtime,
+          method,
+          args.connectionId,
+        ),
         quota: {
           identity: quotaIdentity,
           method,
@@ -3099,7 +3714,10 @@ async function executeCustomProviderApiRequest(
             pageUrl.href,
             auth.secretValues,
           ),
-          requestKey,
+          requestKey:
+            requestKey && args.saveToFile
+              ? `${requestKey}:text-save`
+              : requestKey,
         },
       });
       return {
@@ -3140,31 +3758,44 @@ async function executeCustomProviderApiRequest(
     return { ...metadata, items };
   }
 
+  const requestKey = createProviderRequestDedupeKey({
+    method,
+    url: url.href,
+    ...(body === undefined ? {} : { body }),
+    headers,
+    maxBytes: effectiveMaxBytes,
+  });
   const response = await fetchWithTimeout(url.href, {
     method,
+    singleAttempt,
     headers,
     body,
     maxBytes: effectiveMaxBytes,
+    maxResponseBytes: effectiveMaxBytes,
+    requireTextForSave: Boolean(args.saveToFile),
     timeoutMs: clampTimeout(args.timeoutMs),
     signal: args.signal,
     secretValues: auth.secretValues,
+    gate: gate ?? null,
+    census: providerCallCensusKey(
+      customConfig.id,
+      runtime,
+      method,
+      args.connectionId,
+    ),
     quota: {
       identity: quotaIdentity,
       method,
       target: describeProviderRequestTarget(url.href, auth.secretValues),
-      requestKey: createProviderRequestDedupeKey({
-        method,
-        url: url.href,
-        body,
-        headers,
-      }),
+      requestKey:
+        requestKey && args.saveToFile ? `${requestKey}:text-save` : requestKey,
     },
   });
 
   if (args.saveToFile) {
     if (response.truncated) {
       throw new Error(
-        `The response was cut at ${effectiveMaxBytes} bytes (${response.size} available), so saving it would persist an incomplete file. Narrow the request with a server-side filter or fetch it in pages with fetchAllPages.`,
+        `The response was cut at ${effectiveMaxBytes} bytes (${describeResponseSize(response)} available), so saving it would persist an incomplete file. Narrow the request with a server-side filter or fetch it in pages with fetchAllPages.`,
       );
     }
     const rawText =
@@ -3218,7 +3849,7 @@ async function executeCustomProviderApiRequest(
     guidance: [
       "This was a raw provider API request to a custom provider. Use provider docs URLs to choose endpoints.",
       response.truncated
-        ? truncatedResponseGuidance(response.size, effectiveMaxBytes)
+        ? truncatedResponseGuidance(response, effectiveMaxBytes)
         : null,
     ]
       .filter(Boolean)
@@ -3488,6 +4119,17 @@ export async function defaultProviderApiCredentialResolver(
             : {}),
       };
     }
+    // An explicit source is authoritative; a missing or revoked grant must
+    // never be substituted by a generic user/org credential. A key the
+    // connection simply does not hold is absent; any other status means the
+    // selected connection itself cannot be used, which callers must not read as
+    // "use the provider default".
+    if (options.connectionId?.trim()) {
+      if (result.status === "missing_ref") return null;
+      throw new Error(
+        `The selected workspace connection is not available (${result.status}).`,
+      );
+    }
   }
 
   const credential = await resolveCredentialDetailed(options.key, options.ctx);
@@ -3539,6 +4181,9 @@ function describeAuth(auth: ProviderApiAuthKind): string {
   if (auth.type === "oauth-bearer") return `oauth-bearer:${auth.oauthProvider}`;
   if (auth.type === "oauth-client-credentials") {
     return `oauth-client-credentials:${auth.workspaceProvider}`;
+  }
+  if (auth.type === "oauth-bearer-or-client-credentials") {
+    return `oauth-bearer:${auth.oauthProvider}-or-oauth-client-credentials:${auth.workspaceProvider}`;
   }
   if (auth.type === "oauth-bearer-or-api-key-header") {
     return `oauth-bearer:${auth.oauthProvider}-or-api-key-header:${auth.header}:${(auth.fallbackKeys ?? [auth.key]).join(",")}`;
@@ -3643,11 +4288,13 @@ async function resolveBaseUrl(
   });
   const url = (configured?.value || config.defaultBaseUrl).replace(/\/+$/, "");
   if (
-    config.baseUrlMustMatchAllowedHost &&
-    !isAllowedProviderHost(new URL(url).hostname, config)
+    !isValidProviderApiBaseUrlForConfig(config, url) ||
+    (config.id === "sigma" && !normalizeSigmaDirectApiBaseUrl(url))
   ) {
     throw new Error(
-      `${config.label} API requests must stay on the configured provider host or registered provider host suffix.`,
+      config.id === "sigma"
+        ? `${config.label} API region is not supported.`
+        : `${config.label} API base URL is invalid or must use the configured provider host or registered provider host suffix.`,
     );
   }
   return {
@@ -3675,10 +4322,15 @@ async function resolveWorkspaceOAuthBaseUrl(
     auth.type === "oauth-bearer" ||
     auth.type === "oauth-bearer-or-api-key-header" ||
     auth.type === "oauth-bearer-or-bearer-key" ||
-    auth.type === "oauth-bearer-or-basic"
+    auth.type === "oauth-bearer-or-basic" ||
+    auth.type === "oauth-bearer-or-client-credentials"
       ? auth.workspaceProvider
       : undefined;
-  if (workspaceProvider !== "jira" && workspaceProvider !== "salesforce") {
+  if (
+    workspaceProvider !== "jira" &&
+    workspaceProvider !== "salesforce" &&
+    workspaceProvider !== "sigma"
+  ) {
     return null;
   }
   let resolved: Awaited<ReturnType<typeof resolveWorkspaceConnectionForApp>>;
@@ -3697,6 +4349,32 @@ async function resolveWorkspaceOAuthBaseUrl(
       return null;
     }
     throw error;
+  }
+  if (
+    workspaceProvider === "sigma" &&
+    resolved.connection?.config.credentialMode === "oauth"
+  ) {
+    if (!resolved.available) {
+      return throwWorkspaceConnectionRequired({
+        runtime,
+        provider: workspaceProvider,
+        connectionId: args.connectionId,
+        message: resolved.reason,
+      });
+    }
+    const baseUrl = normalizeSigmaApiBaseUrl(
+      String(resolved.connection.config.sigmaBaseUrl ?? ""),
+    );
+    if (!baseUrl) {
+      throw new Error(
+        "Sigma OAuth connection has an invalid API region. Reconnect it to continue.",
+      );
+    }
+    return {
+      url: baseUrl,
+      owner: workspaceConnectionEndpointOwner(resolved.connection),
+      credentialMode: "oauth",
+    };
   }
   if (!resolved.available || !resolved.connection) return null;
   const connectionConfig = resolved.connection.config;
@@ -3873,6 +4551,7 @@ function isAllowedProviderUrl(
 ): boolean {
   if (url.protocol !== "https:" && url.protocol !== "http:") return false;
   if (config.requireHttps && url.protocol !== "https:") return false;
+  if (config.id === "gong") return url.origin === base.origin;
   return (
     url.origin === base.origin || isAllowedProviderHost(url.hostname, config)
   );
@@ -3883,6 +4562,13 @@ function isAllowedProviderHost(
   config: ProviderApiConfig,
 ): boolean {
   const host = hostname.toLowerCase();
+  if (config.id === "gong") {
+    // Gong assigns one tenant or region label before api.gong.io.
+    return (
+      host === "api.gong.io" ||
+      /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.api\.gong\.io$/.test(host)
+    );
+  }
   return (config.allowedHostSuffixes ?? []).some((suffix) => {
     const normalized = suffix.toLowerCase().replace(/^\./, "");
     return host === normalized || host.endsWith(`.${normalized}`);
@@ -3997,7 +4683,32 @@ async function resolveAuth(
       secretValues: [credential.value],
     };
   }
-  if (auth.type === "oauth-client-credentials") {
+  if (
+    auth.type === "oauth-client-credentials" ||
+    auth.type === "oauth-bearer-or-client-credentials"
+  ) {
+    if (
+      auth.type === "oauth-bearer-or-client-credentials" &&
+      endpoint.credentialMode === "oauth"
+    ) {
+      const oauthCredential = await resolveConnectionBoundOAuthBearerToken({
+        auth: {
+          type: "oauth-bearer",
+          oauthProvider: auth.oauthProvider,
+          tokenLabel: auth.tokenLabel,
+          workspaceProvider: auth.workspaceProvider,
+        },
+        runtime,
+        ctx,
+        workspaceProvider: auth.workspaceProvider,
+        connectionId: args.connectionId,
+      });
+      return {
+        headers: { Authorization: `Bearer ${oauthCredential.value}` },
+        credentialSources: [omitCredentialValue(oauthCredential)],
+        secretValues: [oauthCredential.value],
+      };
+    }
     const clientId = await resolveRequiredCredential({
       provider: config.id,
       workspaceProvider: auth.workspaceProvider,
@@ -4034,6 +4745,7 @@ async function resolveAuth(
       );
     }
     const tokenResponse = await fetchWithTimeout(tokenUrl.href, {
+      trackProviderMutation: false,
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
@@ -4107,17 +4819,22 @@ async function resolveAuth(
         };
       }
     }
-    const token = await getGoogleServiceAccountToken(auth.scopes, runtime, ctx);
+    const token = await getGoogleServiceAccountToken(
+      auth.scopes,
+      runtime,
+      ctx,
+      {
+        config,
+        args,
+        ...(auth.workspaceProvider
+          ? { workspaceProvider: auth.workspaceProvider }
+          : {}),
+      },
+    );
     return {
-      headers: { Authorization: `Bearer ${token}` },
-      credentialSources: [
-        {
-          key: "GOOGLE_APPLICATION_CREDENTIALS_JSON",
-          provider: config.id,
-          source: runtime.localCredentialSource ?? "app_local",
-        },
-      ],
-      secretValues: [token],
+      headers: { Authorization: `Bearer ${token.token}` },
+      credentialSources: [omitCredentialValue(token.credential)],
+      secretValues: [token.token, token.credential.value],
     };
   }
   if (auth.type === "oauth-bearer") {
@@ -4209,6 +4926,7 @@ async function resolveAuth(
       keys: auth.fallbackKeys ?? [auth.key],
       ctx,
       runtime,
+      connectionId: args.connectionId,
     });
     return {
       headers: { [auth.header]: credential.value },
@@ -4278,6 +4996,7 @@ async function resolveAuth(
       keys: auth.fallbackKeys ?? [auth.key],
       ctx,
       runtime,
+      connectionId: args.connectionId,
     });
     return {
       headers: { Authorization: `Bearer ${credential.value}` },
@@ -4416,10 +5135,7 @@ async function resolveAnyCredential(options: {
     const credential = await resolveOptionalCredential({ ...options, key });
     if (credential?.value) return credential;
   }
-  const scopeGap = await describeCredentialScopeGap(
-    options.keys,
-    options.ctx,
-  ).catch(() => null);
+  const scopeGap = await describeGenericScopeGap(options.keys, options);
   if (options.workspaceProvider && !scopeGap) {
     return throwWorkspaceConnectionRequired({
       runtime: options.runtime,
@@ -4429,9 +5145,8 @@ async function resolveAnyCredential(options: {
     });
   }
   throw new Error(
-    `${options.provider} credential not configured. Tried: ${options.keys.join(
-      ", ",
-    )}${scopeGap ? `. ${scopeGap}` : ""}`,
+    `${options.provider} credential not configured. ` +
+      `${scopeGap ? `${scopeGap} ` : ""}Tried: ${options.keys.join(", ")}`,
   );
 }
 
@@ -4445,10 +5160,7 @@ async function resolveRequiredCredential(options: {
 }): Promise<ProviderApiResolvedCredential> {
   const credential = await resolveOptionalCredential(options);
   if (credential?.value) return credential;
-  const scopeGap = await describeCredentialScopeGap([options.key], options.ctx)
-    // coercion-ok: only enriches an error we throw either way — losing the scope
-    // hint still surfaces the real "not configured" failure, never a success.
-    .catch(() => null);
+  const scopeGap = await describeGenericScopeGap([options.key], options);
   if (options.workspaceProvider && !scopeGap) {
     return throwWorkspaceConnectionRequired({
       runtime: options.runtime,
@@ -4458,7 +5170,25 @@ async function resolveRequiredCredential(options: {
     });
   }
   throw new Error(
-    `${options.key} not configured${scopeGap ? `. ${scopeGap}` : ""}`,
+    scopeGap
+      ? `${options.provider} credential not configured. ${scopeGap} Tried: ${options.key}`
+      : `${options.key} not configured`,
+  );
+}
+
+async function describeGenericScopeGap(
+  keys: readonly string[],
+  options: {
+    workspaceProvider: string | undefined;
+    ctx: CredentialContext;
+    connectionId?: string | null;
+  },
+): Promise<string | null> {
+  if (options.workspaceProvider && options.connectionId?.trim()) return null;
+  return (
+    describeCredentialScopeGap(keys, options.ctx)
+      // coercion-ok: only enriches an error we throw either way, never a success.
+      .catch(() => null)
   );
 }
 
@@ -4481,13 +5211,18 @@ async function resolveOptionalCredential(options: {
     connectionId: options.connectionId,
     localCredentialSource,
   };
-  if (options.runtime.resolveCredential) {
-    return withCredentialConnectionIdentity(
-      await options.runtime.resolveCredential(lookup),
-      options.connectionId,
-    );
+  const credential = options.runtime.resolveCredential
+    ? withCredentialConnectionIdentity(
+        await options.runtime.resolveCredential(lookup),
+        options.connectionId,
+      )
+    : await defaultProviderApiCredentialResolver(lookup);
+  if (credential) {
+    recordProviderCredentialSource(options.provider, credential, {
+      connectionId: options.connectionId ?? null,
+    });
   }
-  return defaultProviderApiCredentialResolver(lookup);
+  return credential;
 }
 
 function withCredentialConnectionIdentity(
@@ -4553,76 +5288,156 @@ async function getGoogleServiceAccountToken(
   scopes: readonly string[],
   runtime: ProviderApiRuntimeOptions,
   ctx: CredentialContext,
-): Promise<string> {
-  const cacheKey = createHash("sha256")
-    .update(
-      `${runtime.appId}:${ctx.orgId ?? ctx.userEmail}:${scopes.join(" ")}`,
-    )
-    .digest("hex");
-  const cached = googleServiceTokenCache.get(cacheKey);
-  if (cached && Date.now() < cached.expiresAt - 30_000) return cached.token;
-
-  const credsJson = await resolveCredentialValue({
-    config: getProviderApiConfig("gcloud", runtime.providerOverrides),
-    runtime,
-    ctx,
-    key: "GOOGLE_APPLICATION_CREDENTIALS_JSON",
-    args: { provider: "gcloud", path: "/" },
-  });
-  if (!credsJson) {
-    throw new Error("GOOGLE_APPLICATION_CREDENTIALS_JSON not configured");
-  }
-  let creds: {
-    type?: string;
-    client_email?: string;
-    private_key?: string;
-    token_uri?: string;
-  };
-  try {
-    creds = JSON.parse(credsJson) as typeof creds;
-  } catch {
-    throw new Error(
-      "GOOGLE_APPLICATION_CREDENTIALS_JSON is not valid JSON. Upload a service account JSON key.",
-    );
-  }
-  if (!creds.client_email || !creds.private_key) {
-    throw new Error(
-      "GOOGLE_APPLICATION_CREDENTIALS_JSON must be a service account JSON key.",
-    );
-  }
-
-  const now = Math.floor(Date.now() / 1000);
-  const aud = await resolveGoogleServiceAccountTokenUri(creds.token_uri);
-  const jwt = await signRs256Jwt(
-    {
-      iss: creds.client_email,
-      scope: scopes.join(" "),
-      aud,
-      iat: now,
-      exp: now + 3600,
-    },
-    creds.private_key,
+  source: {
+    config: ProviderApiConfig;
+    args: ProviderApiRequestArgs;
+    workspaceProvider?: string;
+  },
+): Promise<{ token: string; credential: ProviderApiResolvedCredential }> {
+  const controller = new AbortController();
+  const timeout = setTimeout(
+    () => controller.abort(),
+    clampTimeout(source.args.timeoutMs),
   );
-  const res = await fetch(aud, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-      assertion: jwt,
-    }),
-  });
-  if (!res.ok) {
-    throw new Error(`Google OAuth error ${res.status}: ${await res.text()}`);
+  const signal = source.args.signal
+    ? AbortSignal.any([source.args.signal, controller.signal])
+    : controller.signal;
+  try {
+    signal.throwIfAborted();
+    // Resolve before consulting the cache so source revocation is observed on
+    // every use. Cache identity includes exact credential material, never its
+    // plaintext value, as well as actor, source and authorization scopes.
+    const connectionId = source.args.connectionId?.trim();
+    // Without an explicit connection the lookup is the one this exchange has
+    // always made, through the gcloud provider's own credential order. Only a
+    // selected connection binds the lookup to the requesting provider.
+    const credential = await resolveCredentialResult(
+      connectionId
+        ? {
+            config: source.config,
+            runtime,
+            ctx,
+            key: "GOOGLE_APPLICATION_CREDENTIALS_JSON",
+            args: source.args,
+            ...(source.workspaceProvider
+              ? { workspaceProvider: source.workspaceProvider }
+              : {}),
+          }
+        : {
+            config: getProviderApiConfig("gcloud", runtime.providerOverrides),
+            runtime,
+            ctx,
+            key: "GOOGLE_APPLICATION_CREDENTIALS_JSON",
+            args: { provider: "gcloud", path: "/", signal },
+          },
+    );
+    if (
+      connectionId &&
+      (!credential?.value ||
+        credential.source !== "workspace_connection" ||
+        credential.connectionId !== connectionId)
+    ) {
+      throw new Error(
+        "The selected service account credential is not available.",
+      );
+    }
+    if (!credential?.value) {
+      throw new Error("GOOGLE_APPLICATION_CREDENTIALS_JSON not configured");
+    }
+    signal.throwIfAborted();
+    const credsJson = credential.value;
+    const cacheKey = createHash("sha256")
+      .update(
+        JSON.stringify([
+          runtime.appId,
+          ctx.orgId ?? null,
+          ctx.userEmail,
+          ctx.credentialScope ?? null,
+          source.config.id,
+          connectionId ?? null,
+          scopes,
+          createHash("sha256").update(credsJson).digest("hex"),
+        ]),
+      )
+      .digest("hex");
+    const cached = googleServiceTokenCache.get(cacheKey);
+    if (cached && Date.now() < cached.expiresAt - 30_000)
+      return { token: cached.token, credential };
+
+    let creds: {
+      type?: string;
+      client_email?: string;
+      private_key?: string;
+      token_uri?: string;
+    };
+    try {
+      creds = JSON.parse(credsJson) as typeof creds;
+    } catch {
+      throw new Error(
+        "GOOGLE_APPLICATION_CREDENTIALS_JSON is not valid JSON. Upload a service account JSON key.",
+      );
+    }
+    if (!creds.client_email || !creds.private_key) {
+      throw new Error(
+        "GOOGLE_APPLICATION_CREDENTIALS_JSON must be a service account JSON key.",
+      );
+    }
+
+    const now = Math.floor(Date.now() / 1000);
+    const aud = await resolveGoogleServiceAccountTokenUri(creds.token_uri);
+    const jwt = await signRs256Jwt(
+      {
+        iss: creds.client_email,
+        scope: scopes.join(" "),
+        aud,
+        iat: now,
+        exp: now + 3600,
+      },
+      creds.private_key,
+    );
+    signal.throwIfAborted();
+    const res = await fetch(aud, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+        assertion: jwt,
+      }),
+      signal,
+    });
+    if (!res.ok) {
+      throw new Error(`Google OAuth error ${res.status}: ${await res.text()}`);
+    }
+    const data: unknown = await res.json();
+    // A token whose request was cancelled while its body was read is never cached.
+    signal.throwIfAborted();
+    if (
+      !isPlainRecord(data) ||
+      "error" in data ||
+      typeof data.access_token !== "string" ||
+      !data.access_token ||
+      /\s/u.test(data.access_token) ||
+      (data.expires_in !== undefined &&
+        (typeof data.expires_in !== "number" ||
+          !Number.isSafeInteger(data.expires_in) ||
+          data.expires_in <= 0))
+    ) {
+      throw new Error("Google OAuth returned an invalid token response.");
+    }
+    const expiresAt = Date.now() + (data.expires_in ?? 3600) * 1000;
+    if (!Number.isSafeInteger(expiresAt))
+      throw new Error("Google OAuth returned an invalid token response.");
+    for (const [key, entry] of googleServiceTokenCache) {
+      if (entry.expiresAt <= Date.now()) googleServiceTokenCache.delete(key);
+    }
+    googleServiceTokenCache.set(cacheKey, {
+      token: data.access_token,
+      expiresAt,
+    });
+    return { token: data.access_token, credential };
+  } finally {
+    clearTimeout(timeout);
   }
-  const data = (await res.json()) as {
-    access_token: string;
-    expires_in?: number;
-  };
-  googleServiceTokenCache.set(cacheKey, {
-    token: data.access_token,
-    expiresAt: Date.now() + (data.expires_in ?? 3600) * 1000,
-  });
-  return data.access_token;
 }
 
 async function resolveOAuthBearerToken(options: {
@@ -4633,16 +5448,27 @@ async function resolveOAuthBearerToken(options: {
   ownerEmail?: string | null;
   salesforceLoginUrl?: string | null;
   connectionId?: string | null;
+  requiredScopes?: readonly string[];
 }): Promise<ProviderApiResolvedCredential> {
+  if (credentialUseLedgerOrgCredentialsOnly()) {
+    throw new Error(
+      `${options.auth.tokenLabel} comes from a person's OAuth account, which a run shared with the org doesn't use.`,
+    );
+  }
   const ownerEmail = options.ownerEmail?.trim() || options.ctx.userEmail;
   const requestedAccountId = options.accountId?.trim();
   const accounts = await listOAuthAccountsByOwner(
     options.auth.oauthProvider,
     ownerEmail,
   );
+  const eligibleAccounts = accounts.filter(
+    (entry) =>
+      options.connectionId ||
+      !(entry.tokens as OAuthTokens).personalProviderOAuth,
+  );
   const account = requestedAccountId
-    ? accounts.find((entry) => entry.accountId === requestedAccountId)
-    : accounts[0];
+    ? eligibleAccounts.find((entry) => entry.accountId === requestedAccountId)
+    : eligibleAccounts[0];
   if (
     !account &&
     options.auth.oauthProvider === "google_sheets" &&
@@ -4739,6 +5565,19 @@ async function resolveOAuthBearerToken(options: {
     );
   }
   const tokens = account.tokens as OAuthTokens;
+  if (
+    options.requiredScopes?.some(
+      (scope) => !oauthTokenScopes(tokens).includes(scope),
+    )
+  ) {
+    return throwWorkspaceConnectionRequired({
+      runtime: options.runtime,
+      provider: options.auth.oauthProvider,
+      connectionId: options.connectionId ?? null,
+      message: `${options.auth.tokenLabel} is missing required OAuth scopes.`,
+      reason: "reauthorize",
+    });
+  }
   const preserveSharedGoogleGrant =
     options.auth.oauthProvider === "google" &&
     Boolean(options.auth.workspaceProvider);
@@ -4749,10 +5588,20 @@ async function resolveOAuthBearerToken(options: {
       accountId: account.accountId,
       ownerEmail,
       tokens,
+      requiredScopes: options.requiredScopes,
       preserveTokensOnPermanentFailure: preserveSharedGoogleGrant,
       salesforceLoginUrl: options.salesforceLoginUrl,
     });
   } catch (error) {
+    if (error instanceof PersonalOAuthReauthorizationError) {
+      return throwWorkspaceConnectionRequired({
+        runtime: options.runtime,
+        provider: options.auth.oauthProvider,
+        connectionId: options.connectionId ?? null,
+        message: error.message,
+        reason: "reauthorize",
+      });
+    }
     if (
       preserveSharedGoogleGrant &&
       options.auth.workspaceProvider &&
@@ -4850,6 +5699,7 @@ async function resolveOptionalConnectionBoundOAuthBearerToken(options: {
   connectionId?: string | null;
   accountId?: string | null;
   allowUnbound?: boolean;
+  requiredScopes?: readonly string[];
 }): Promise<ProviderApiResolvedCredential | null> {
   const requestedConnectionId = options.connectionId?.trim();
   const requestedAccountId = options.accountId?.trim();
@@ -4906,6 +5756,42 @@ async function resolveOptionalConnectionBoundOAuthBearerToken(options: {
       reason: "reauthorize",
     });
   }
+  const connection = resolved.connection;
+  const personal = isPersonalProviderConnection(connection);
+  if (personal && !requestedConnectionId && !requestedAccountId) return null;
+  if (personal && (!requestedConnectionId || !options.requiredScopes?.length)) {
+    return throwWorkspaceConnectionRequired({
+      runtime: options.runtime,
+      provider: options.workspaceProvider,
+      connectionId: requestedConnectionId ?? null,
+      message:
+        "Personal OAuth requires a selected connection and operation scopes.",
+    });
+  }
+  if (
+    (personal &&
+      (connection.config.workspaceConnectionScope !== "user" ||
+        options.ctx.credentialScope === "org" ||
+        connection.ownerEmail.toLowerCase() !==
+          options.ctx.userEmail.toLowerCase() ||
+        connection.orgId !== options.ctx.orgId)) ||
+    options.requiredScopes?.some(
+      (scope) =>
+        !connection.scopes.includes(scope) ||
+        (connection.explicitGrant &&
+          !connection.explicitGrant.scopes.includes(scope)),
+    )
+  ) {
+    return throwWorkspaceConnectionRequired({
+      runtime: options.runtime,
+      provider: options.workspaceProvider,
+      connectionId: requestedConnectionId ?? null,
+      message: `${options.auth.tokenLabel} is unavailable for this scope.`,
+    });
+  }
+  const requiredScopes = personal
+    ? [...new Set([...connection.scopes, ...(options.requiredScopes ?? [])])]
+    : options.requiredScopes;
   const connectionAccountId = resolved.connection.accountId?.trim();
   if (!connectionAccountId) {
     if (options.allowUnbound) return null;
@@ -4925,6 +5811,7 @@ async function resolveOptionalConnectionBoundOAuthBearerToken(options: {
     accountId: connectionAccountId,
     ownerEmail: resolved.connection.ownerEmail,
     connectionId: resolved.connection.id,
+    requiredScopes,
     salesforceLoginUrl:
       options.auth.oauthProvider === "salesforce" &&
       typeof resolved.connection.config?.salesforceLoginUrl === "string"
@@ -4934,11 +5821,17 @@ async function resolveOptionalConnectionBoundOAuthBearerToken(options: {
   const endpointOwner = workspaceConnectionEndpointOwner(resolved.connection);
   return {
     ...credential,
-    scope: endpointOwner.scope,
-    scopeId: endpointOwner.scopeId,
+    scope: personal ? "user" : endpointOwner.scope,
+    scopeId: personal ? connection.ownerEmail : endpointOwner.scopeId,
     connectionId: endpointOwner.connectionId,
     connectionLabel: resolved.connection.label,
   };
+}
+
+function isPersonalProviderConnection(connection: {
+  config?: WorkspaceConnection["config"];
+}): boolean {
+  return connection.config?.personalProviderOAuth === true;
 }
 
 function isPermanentGoogleOAuthRefreshFailure(error: unknown): boolean {
@@ -4955,9 +5848,19 @@ async function getValidOAuthAccessToken(options: {
   accountId: string;
   ownerEmail: string;
   tokens: OAuthTokens;
+  requiredScopes?: readonly string[];
   preserveTokensOnPermanentFailure?: boolean;
   salesforceLoginUrl?: string | null;
 }): Promise<string> {
+  if (
+    options.tokens.personalProviderOAuth &&
+    (options.oauthProvider === "slack" || options.oauthProvider === "zoom")
+  ) {
+    return resolvePersonalProviderOAuthAccess({
+      ...options,
+      provider: options.oauthProvider,
+    });
+  }
   const accessToken =
     options.tokens.access_token ?? options.tokens.accessToken ?? "";
   if (!accessToken) {
@@ -4976,7 +5879,12 @@ async function getValidOAuthAccessToken(options: {
 
   const refreshToken =
     options.tokens.refresh_token ?? options.tokens.refreshToken;
-  if (!refreshToken) return accessToken;
+  if (!refreshToken) {
+    if (options.oauthProvider === "zoom" && expiresAt <= Date.now()) {
+      throw new Error("Zoom OAuth token has expired.");
+    }
+    return accessToken;
+  }
   if (
     options.oauthProvider === "google" ||
     options.oauthProvider === "google-docs" ||
@@ -5005,9 +5913,314 @@ async function getValidOAuthAccessToken(options: {
   if (options.oauthProvider === "sentry") {
     return refreshSentryOAuthToken(options, refreshToken);
   }
+  if (options.oauthProvider === "sigma") {
+    return refreshSigmaOAuthToken(options);
+  }
+  if (options.oauthProvider === "zoom") {
+    return refreshZoomOAuthToken(options, refreshToken);
+  }
   throw new Error(
     `${options.oauthProvider} OAuth token is expired and automatic refresh is not configured for provider-api.`,
   );
+}
+
+class PersonalOAuthReauthorizationError extends Error {}
+
+function oauthTokenScopes(tokens: OAuthTokens): string[] {
+  return typeof tokens.scope === "string"
+    ? tokens.scope.split(/[\s,]+/).filter(Boolean)
+    : [];
+}
+
+async function resolvePersonalProviderOAuthAccess(options: {
+  provider: "slack" | "zoom";
+  accountId: string;
+  ownerEmail: string;
+  tokens: OAuthTokens;
+  requiredScopes?: readonly string[];
+}): Promise<string> {
+  const slack = options.provider === "slack";
+  const label = slack ? "Slack" : "Zoom";
+  const shouldRefresh = (tokens: OAuthTokens, now: number) =>
+    typeof tokens.expiry_date === "number" &&
+    tokens.expiry_date <= now + 60_000;
+  const tokens = shouldRefresh(options.tokens, Date.now())
+    ? await resolveOAuthTokenBundleAccess<OAuthTokens>(
+        {
+          provider: options.provider,
+          accountId: options.accountId,
+          resource: "provider-api",
+          owner: { scope: "user", id: options.ownerEmail },
+        },
+        {
+          storageOwner: options.ownerEmail,
+          shouldRefresh,
+          refresh: async (stored) => {
+            const refreshToken = stored.refresh_token;
+            if (!refreshToken)
+              throw new PersonalOAuthReauthorizationError(
+                `${label} OAuth token has expired.`,
+              );
+            const prefix = options.provider.toUpperCase();
+            const [clientId, clientSecret] = await Promise.all([
+              resolveSecret(`${prefix}_CLIENT_ID`),
+              resolveSecret(`${prefix}_CLIENT_SECRET`),
+            ]);
+            if (!clientId || !clientSecret) {
+              throw new Error(
+                `${prefix}_CLIENT_ID and ${prefix}_CLIENT_SECRET are required to refresh ${label} OAuth tokens.`,
+              );
+            }
+            const { response, data } = await fetchBoundedOAuthRefreshJson<{
+              ok?: boolean;
+              access_token?: string;
+              refresh_token?: string;
+              expires_in?: number;
+              token_type?: string;
+              scope?: string;
+              error?: string;
+              reason?: string;
+            }>(
+              slack
+                ? "https://slack.com/api/oauth.v2.access"
+                : "https://zoom.us/oauth/token",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/x-www-form-urlencoded",
+                  ...(slack
+                    ? {}
+                    : {
+                        Authorization: `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString("base64")}`,
+                      }),
+                },
+                redirect: "error",
+                body: new URLSearchParams({
+                  grant_type: "refresh_token",
+                  refresh_token: refreshToken,
+                  ...(slack
+                    ? { client_id: clientId, client_secret: clientSecret }
+                    : {}),
+                }),
+              },
+              label,
+            );
+            if (
+              ["invalid_grant", "invalid_refresh_token", "token_revoked"].some(
+                (code) => data.error === code || data.reason === code,
+              )
+            ) {
+              throw new PersonalOAuthReauthorizationError(
+                `${label} OAuth refresh was refused. Reconnect the account.`,
+              );
+            }
+            const { expires_in: expiresIn } = data;
+            if (
+              !response.ok ||
+              (slack && (data.ok !== true || data.token_type !== "user")) ||
+              typeof data.access_token !== "string" ||
+              !data.access_token ||
+              typeof data.refresh_token !== "string" ||
+              !data.refresh_token ||
+              typeof expiresIn !== "number" ||
+              !Number.isFinite(expiresIn) ||
+              expiresIn <= 0
+            ) {
+              throw new Error(
+                `${label} OAuth refresh failed (${response.status}).`,
+              );
+            }
+            return {
+              ...stored,
+              access_token: data.access_token,
+              refresh_token: data.refresh_token,
+              expiry_date: Date.now() + expiresIn * 1_000,
+              ...(data.scope === undefined ? {} : { scope: data.scope }),
+            };
+          },
+        },
+      )
+    : options.tokens;
+  const accessToken = tokens.access_token;
+  const heldScopes = oauthTokenScopes(tokens);
+  if (
+    !tokens.personalProviderOAuth ||
+    !accessToken ||
+    (!slack && !Number.isFinite(tokens.expiry_date)) ||
+    (tokens.expiry_date !== undefined &&
+      (!Number.isFinite(tokens.expiry_date) ||
+        tokens.expiry_date <= Date.now())) ||
+    !heldScopes.length ||
+    options.requiredScopes?.some((scope) => !heldScopes.includes(scope))
+  ) {
+    throw new PersonalOAuthReauthorizationError(
+      `${label} OAuth credential is expired or missing required access.`,
+    );
+  }
+  const { response, data } = await fetchBoundedOAuthRefreshJson<{
+    ok?: boolean;
+    id?: string;
+    error?: string;
+  }>(
+    slack
+      ? "https://slack.com/api/auth.test"
+      : "https://api.zoom.us/v2/users/me",
+    {
+      method: slack ? "POST" : "GET",
+      headers: { Authorization: `Bearer ${accessToken}` },
+      redirect: "error",
+    },
+    label,
+  );
+  if (
+    response.status === 401 ||
+    (slack &&
+      [
+        "invalid_auth",
+        "token_revoked",
+        "token_expired",
+        "account_inactive",
+      ].some((code) => data.error === code))
+  ) {
+    throw new PersonalOAuthReauthorizationError(
+      `${label} OAuth credential was revoked or has expired.`,
+    );
+  }
+  if (
+    !response.ok ||
+    (slack ? data.ok !== true : typeof data.id !== "string" || !data.id)
+  ) {
+    throw new Error(
+      `${label} OAuth credential could not be validated (${response.status}).`,
+    );
+  }
+  return accessToken;
+}
+
+async function refreshSigmaOAuthToken(options: {
+  oauthProvider: string;
+  accountId: string;
+  ownerEmail: string;
+  tokens: OAuthTokens;
+}): Promise<string> {
+  const tokens = await resolveOAuthTokenBundleAccess<OAuthTokens>(
+    {
+      provider: options.oauthProvider,
+      accountId: options.accountId,
+      resource: "provider-api",
+      owner: { scope: "user", id: options.ownerEmail },
+    },
+    {
+      storageOwner: options.ownerEmail,
+      shouldRefresh: (stored, now) => {
+        const expiresAt = stored.expiry_date ?? stored.expiresAt;
+        return Boolean(
+          expiresAt && Number.isFinite(expiresAt) && expiresAt <= now + 60_000,
+        );
+      },
+      refresh: refreshSigmaOAuthTokenBundle,
+    },
+  );
+  const accessToken = tokens.access_token ?? tokens.accessToken;
+  if (typeof accessToken !== "string" || !accessToken) {
+    throw new Error("Sigma OAuth connection has no access token.");
+  }
+  return accessToken;
+}
+
+async function refreshSigmaOAuthTokenBundle(
+  tokens: OAuthTokens,
+): Promise<OAuthTokens> {
+  const refreshToken = tokens.refresh_token ?? tokens.refreshToken;
+  if (typeof refreshToken !== "string" || !refreshToken) {
+    throw new Error("Sigma OAuth connection has no refresh token.");
+  }
+  const apiBaseUrl = normalizeSigmaApiBaseUrl(tokens.sigma_api_base_url ?? "");
+  const clientId = tokens.sigma_client_id?.trim();
+  const tokenUrl = tokens.sigma_token_url;
+  const authMethod = tokens.sigma_token_endpoint_auth_method;
+  if (!apiBaseUrl || !clientId || !tokenUrl) {
+    throw new Error(
+      "Sigma OAuth connection is missing its refresh configuration.",
+    );
+  }
+  let parsedTokenUrl: URL;
+  try {
+    parsedTokenUrl = new URL(tokenUrl);
+  } catch {
+    throw new Error("Sigma OAuth token endpoint is invalid.");
+  }
+  if (
+    parsedTokenUrl.protocol !== "https:" ||
+    parsedTokenUrl.origin !== apiBaseUrl
+  ) {
+    throw new Error("Sigma OAuth token endpoint is outside its API region.");
+  }
+  if (
+    authMethod !== "none" &&
+    authMethod !== "client_secret_basic" &&
+    authMethod !== "client_secret_post"
+  ) {
+    throw new Error("Sigma OAuth token endpoint authentication is invalid.");
+  }
+  const fields = new URLSearchParams({
+    grant_type: "refresh_token",
+    client_id: clientId,
+    refresh_token: refreshToken,
+  });
+  const headers: Record<string, string> = {
+    "Content-Type": "application/x-www-form-urlencoded",
+  };
+  const clientSecret = tokens.sigma_client_secret;
+  if (authMethod === "client_secret_basic") {
+    if (!clientSecret) {
+      throw new Error(
+        "Sigma OAuth client secret is missing for token refresh.",
+      );
+    }
+    headers.Authorization = `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString("base64")}`;
+  } else if (authMethod === "client_secret_post") {
+    if (!clientSecret) {
+      throw new Error(
+        "Sigma OAuth client secret is missing for token refresh.",
+      );
+    }
+    fields.set("client_secret", clientSecret);
+  }
+  const { response, data } = await fetchBoundedOAuthRefreshJson<{
+    access_token?: string;
+    refresh_token?: string;
+    expires_in?: number;
+    token_type?: string;
+  }>(
+    parsedTokenUrl.href,
+    { method: "POST", headers, body: fields, redirect: "error" },
+    "Sigma",
+  );
+  if (
+    !response.ok ||
+    typeof data.access_token !== "string" ||
+    !data.access_token.trim()
+  ) {
+    throw new Error(`Sigma OAuth refresh failed (${response.status}).`);
+  }
+  if (
+    typeof data.expires_in !== "number" ||
+    !Number.isSafeInteger(data.expires_in) ||
+    data.expires_in <= 0
+  ) {
+    throw new Error("Sigma OAuth refresh returned an invalid token lifetime.");
+  }
+  return {
+    ...tokens,
+    access_token: data.access_token,
+    refresh_token:
+      typeof data.refresh_token === "string" && data.refresh_token
+        ? data.refresh_token
+        : refreshToken,
+    token_type: data.token_type ?? tokens.token_type,
+    expiry_date: Date.now() + data.expires_in * 1_000,
+  };
 }
 
 async function refreshFigmaOAuthToken(
@@ -5120,6 +6333,63 @@ async function refreshNotionOAuthToken(
     options.oauthProvider,
     options.accountId,
     updated as unknown as Record<string, unknown>,
+    options.ownerEmail,
+  );
+  return data.access_token;
+}
+
+async function refreshZoomOAuthToken(
+  options: {
+    oauthProvider: string;
+    accountId: string;
+    ownerEmail: string;
+    tokens: OAuthTokens;
+  },
+  refreshToken: string,
+): Promise<string> {
+  const [clientId, clientSecret] = await Promise.all([
+    resolveSecret("ZOOM_CLIENT_ID"),
+    resolveSecret("ZOOM_CLIENT_SECRET"),
+  ]);
+  if (!clientId || !clientSecret) {
+    throw new Error(
+      "ZOOM_CLIENT_ID and ZOOM_CLIENT_SECRET are required to refresh Zoom OAuth tokens.",
+    );
+  }
+  const { response, data } = await fetchBoundedOAuthRefreshJson<{
+    access_token?: string;
+    refresh_token?: string;
+    expires_in?: number;
+    token_type?: string;
+  }>(
+    "https://zoom.us/oauth/token",
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString("base64")}`,
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({
+        grant_type: "refresh_token",
+        refresh_token: refreshToken,
+      }),
+    },
+    "Zoom",
+  );
+  if (!response.ok || !data.access_token) {
+    throw new Error(`Zoom OAuth refresh failed (${response.status}).`);
+  }
+  const updated = {
+    ...options.tokens,
+    access_token: data.access_token,
+    token_type: data.token_type ?? "bearer",
+    expiry_date: Date.now() + (data.expires_in ?? 3600) * 1_000,
+    refresh_token: data.refresh_token ?? refreshToken,
+  };
+  await saveOAuthTokens(
+    options.oauthProvider,
+    options.accountId,
+    updated,
     options.ownerEmail,
   );
   return data.access_token;
@@ -5781,7 +7051,9 @@ function normalizeMethod(
     normalized === "PUT" ||
     normalized === "PATCH" ||
     normalized === "DELETE" ||
-    normalized === "HEAD"
+    normalized === "HEAD" ||
+    normalized === "PROPFIND" ||
+    normalized === "REPORT"
   ) {
     return normalized;
   }
@@ -5809,16 +7081,65 @@ function prepareBody(
   headers: Record<string, string>,
 ): BodyInit | undefined {
   if (body === undefined || body === null) return undefined;
-  if (typeof body === "string") return body;
   const hasContentType = Object.keys(headers).some(
     (name) => name.toLowerCase() === "content-type",
   );
+  if (typeof body === "string") {
+    let isJson = false;
+    try {
+      JSON.parse(body);
+      isJson = true;
+    } catch {
+      // coercion-ok: JSON.parse is a probe; a throw means plain text, which keeps its existing content type.
+    }
+    if (isJson && !hasContentType) {
+      headers["Content-Type"] = "application/json";
+    }
+    return body;
+  }
   if (!hasContentType) headers["Content-Type"] = "application/json";
   return JSON.stringify(body);
 }
 
 function runtimeOptionsAppId(runtime: ProviderApiRuntimeOptions): string {
   return runtime.appId || "app";
+}
+
+function resolveSingleAttempt(
+  runtime: ProviderApiRuntimeOptions,
+  method: ProviderApiMethod,
+  args: ProviderApiRequestArgs,
+): boolean {
+  const singleAttempt =
+    runtime.unsafeRequestPolicy === "single-attempt" &&
+    method !== "GET" &&
+    method !== "HEAD";
+  if (singleAttempt && args.fetchAllPages) {
+    throw new Error(
+      "Unsafe pagination is unavailable under the single-attempt policy.",
+    );
+  }
+  return singleAttempt;
+}
+
+/**
+ * Attribution key for the always-on provider call census, resolved at the
+ * request boundary so every app sharing a provider client is countable. The
+ * operation is the HTTP method only: paths can carry account ids and are
+ * never recorded.
+ */
+function providerCallCensusKey(
+  providerId: string,
+  runtime: ProviderApiRuntimeOptions,
+  method: ProviderApiMethod,
+  connectionId?: string | null,
+): ProviderCallCensusKey {
+  return {
+    app: runtimeOptionsAppId(runtime),
+    provider: providerId,
+    operation: method.toLowerCase(),
+    connection: connectionId ?? null,
+  };
 }
 
 async function fetchWithTimeout(
@@ -5830,18 +7151,76 @@ async function fetchWithTimeout(
     timeoutMs?: number;
     signal?: AbortSignal;
     maxBytes?: number;
+    maxResponseBytes?: number;
     secretValues?: string[];
     quota?: ProviderApiFetchQuotaOptions;
+    discardRedirectBody?: boolean;
+    requireTextForSave?: boolean;
+    census?: ProviderCallCensusKey;
+    singleAttempt?: boolean;
+
+    trackProviderMutation?: false;
+    /** The request's prepared call gate; null when it resolved to none. */
+    gate?: PreparedProviderCallGate | null;
   },
 ): Promise<ProviderApiHttpResponse> {
-  const runOnce = async (): Promise<ProviderApiHttpResponse> => {
+  type FetchResult = ProviderApiHttpResponse & { bodyValidationError?: Error };
+  // Requests that did not come through a named provider (custom providers,
+  // docs, token exchanges) are still claimed by URL.
+  const gate =
+    options.gate === undefined
+      ? prepareProviderCallGate({
+          providerId: undefined,
+          url: optionsUrl,
+          method: options.method ?? "GET",
+          path: optionsUrl,
+          body: options.body,
+          appId: options.census?.app ?? "provider-api",
+          accountId: undefined,
+          connectionId: options.census?.connection ?? null,
+          runtime: undefined,
+          deadline: Date.now() + PROVIDER_CALL_ADMISSION_WAIT_MS,
+          signal: options.signal,
+        })
+      : (options.gate ?? undefined);
+  const perAttempt = gate?.gate.admission === "attempt";
+  let finalCheck: (() => void) | undefined;
+  const admit = async (): Promise<FetchResult | undefined> => {
+    if (!gate) return undefined;
+    try {
+      const check = await gate.admit();
+      finalCheck = typeof check === "function" ? check : undefined;
+      return undefined;
+    } catch (error) {
+      const refusal = perAttempt
+        ? undefined
+        : gate.gate.refusalResponse?.(error);
+      if (refusal) return providerCallGateRefusalResponse(refusal);
+      throw error;
+    }
+  };
+  const admitDispatch = (): Promise<FetchResult | undefined> =>
+    runProviderCallGateHook(async () => {
+      if (!perAttempt) return admit();
+      await gate?.gate.recheck?.(gate.request);
+      return undefined;
+    });
+  const beforeAttempt = perAttempt
+    ? () => runProviderCallGateHook(async () => void (await admit()))
+    : undefined;
+  const runOnce = async (): Promise<FetchResult> => {
     const controller = new AbortController();
     const timeoutMs = clampTimeout(options.timeoutMs);
     const timeout = setTimeout(() => controller.abort(), timeoutMs);
     const method = options.method ?? "GET";
     const secretValues = options.secretValues ?? [];
     try {
-      const dispatcher = (await createSsrfSafeDispatcher()) ?? undefined;
+      const dispatcher = await createSsrfSafeDispatcher();
+      if (!dispatcher) {
+        throw new Error(
+          "SSRF protection is unavailable because the server dispatcher is empty.",
+        );
+      }
       const fetchOptions: RequestInit & { dispatcher?: unknown } = {
         method,
         headers: options.headers,
@@ -5851,23 +7230,38 @@ async function fetchWithTimeout(
           : controller.signal,
         redirect: "manual",
       };
-      if (dispatcher) fetchOptions.dispatcher = dispatcher;
+      fetchOptions.dispatcher = dispatcher;
+      const refused = await admitDispatch();
+      if (refused) return refused;
+      if (options.trackProviderMutation !== false)
+        assertTrackedProviderAdmission(gate?.gate);
       try {
-        return await fetchProviderResponse(optionsUrl, fetchOptions, {
-          maxBytes: options.maxBytes,
-          secretValues,
-        });
+        finalCheck?.();
       } catch (error) {
-        if (dispatcher && isDispatcherCompatibilityError(error)) {
-          const fallbackOptions = { ...fetchOptions };
-          delete fallbackOptions.dispatcher;
-          return await fetchProviderResponse(optionsUrl, fallbackOptions, {
-            maxBytes: options.maxBytes,
-            secretValues,
-          });
-        }
+        markProviderCallGateRefusal(error);
         throw error;
       }
+      if (options.trackProviderMutation !== false)
+        noteProviderWriteDispatch(method, {
+          url: optionsUrl,
+          body: options.body,
+        });
+      return await fetchProviderResponse(optionsUrl, fetchOptions, {
+        ...(options.maxBytes !== undefined
+          ? { maxBytes: options.maxBytes }
+          : {}),
+        ...(options.maxResponseBytes !== undefined
+          ? { maxResponseBytes: options.maxResponseBytes }
+          : {}),
+        secretValues,
+        ...(options.requireTextForSave === undefined
+          ? {}
+          : { requireTextForSave: options.requireTextForSave }),
+        ...(options.discardRedirectBody !== undefined
+          ? { discardRedirectBody: options.discardRedirectBody }
+          : {}),
+        ...(options.census ? { census: options.census } : {}),
+      });
     } catch (error) {
       throw normalizeFetchError(error, {
         method,
@@ -5880,24 +7274,98 @@ async function fetchWithTimeout(
     }
   };
 
-  if (options.quota) {
-    return executeWithProviderQuota({
-      request: {
-        identity: options.quota.identity,
-        method: options.quota.method,
-        target: options.quota.target,
-        requestKey: options.quota.requestKey,
-      },
-      execute: runOnce,
-      inspect: (result) => ({
-        status: result.status,
-        headers: result.headers,
-      }),
-      buildQuotaExhaustedResult: providerQuotaExhaustedResponse,
-    });
-  }
+  let lastBodyValidationError: Error | undefined;
+  const result = options.quota
+    ? await executeWithProviderQuota<FetchResult>({
+        request: {
+          identity: options.quota.identity,
+          method: options.quota.method,
+          target: options.quota.target,
+          ...(options.quota.requestKey === undefined
+            ? {}
+            : { requestKey: options.quota.requestKey }),
+        },
+        ...(beforeAttempt ? { beforeAttempt } : {}),
+        execute: async () => {
+          const response = await runOnce();
+          lastBodyValidationError = response.bodyValidationError;
+          return response;
+        },
+        ...(options.singleAttempt ? { singleAttempt: true } : {}),
+        inspect: (response) => ({
+          // A gate's own refusal is not the provider rate limiting us.
+          status: gateRefusalResponses.has(response)
+            ? undefined
+            : response.status,
+          headers: response.headers,
+        }),
+        buildQuotaExhaustedResult: (detail) => ({
+          ...providerQuotaExhaustedResponse(detail),
+          ...(lastBodyValidationError
+            ? { bodyValidationError: lastBodyValidationError }
+            : {}),
+        }),
+      })
+    : await (async () => {
+        await beforeAttempt?.();
+        return runOnce();
+      })();
 
-  return runOnce();
+  if (result.bodyValidationError) {
+    if (result.status !== 429) {
+      fail(
+        result.status >= 200 && result.status < 300
+          ? `${result.bodyValidationError.message} (HTTP ${result.status}).`
+          : `Cannot save binary or invalid UTF-8 provider response (HTTP ${result.status}).`,
+        {
+          errorCode: "provider_response_invalid",
+          statusCode:
+            result.status >= 400 && result.status < 600 ? result.status : 502,
+        },
+      );
+    }
+    const retryAfterMs =
+      result.quota?.retryAfterMs ?? parseRetryAfterMs(result.headers);
+    const retryAfterSeconds =
+      retryAfterMs !== null && Number.isFinite(retryAfterMs)
+        ? Math.min(Math.ceil(retryAfterMs / 1000), Number.MAX_SAFE_INTEGER)
+        : undefined;
+    const retry =
+      retryAfterSeconds === undefined
+        ? ""
+        : `; retry after ${retryAfterSeconds} seconds`;
+    fail(
+      `Cannot save binary or invalid UTF-8 provider response (HTTP 429${retry}).`,
+      {
+        errorCode: "provider_response_invalid",
+        statusCode: 429,
+        ...(retryAfterSeconds === undefined
+          ? {}
+          : { details: { retryAfterSeconds } }),
+      },
+    );
+  }
+  return result;
+}
+
+const gateRefusalResponses = new WeakSet<object>();
+
+function providerCallGateRefusalResponse(
+  refusal: ProviderCallGateRefusal,
+): ProviderApiHttpResponse {
+  const response: ProviderApiHttpResponse = {
+    status: refusal.status,
+    statusText: refusal.statusText,
+    ok: false,
+    elapsedMs: 0,
+    headers: refusal.headers ?? {},
+    contentType: refusal.json === undefined ? null : "application/json",
+    size: 0,
+    truncated: false,
+    ...(refusal.json === undefined ? {} : { json: refusal.json }),
+  };
+  gateRefusalResponses.add(response);
+  return response;
 }
 
 function providerQuotaExhaustedResponse(
@@ -5983,21 +7451,73 @@ function applyBodyEnvelopeOutcome<
   };
 }
 
+class ProviderResponseBodyValidationError extends Error {}
+
 async function fetchProviderResponse(
   url: string,
   fetchOptions: RequestInit & { dispatcher?: unknown },
   options: {
     maxBytes?: number;
+    maxResponseBytes?: number;
     secretValues: string[];
+    discardRedirectBody?: boolean;
+    requireTextForSave?: boolean;
+    census?: ProviderCallCensusKey;
   },
-): Promise<ProviderApiHttpResponse> {
+): Promise<ProviderApiHttpResponse & { bodyValidationError?: Error }> {
   const startedAt = Date.now();
-  const res = await fetch(url, fetchOptions);
+  let res: Response;
+  try {
+    res = await fetch(url, fetchOptions);
+  } catch (error) {
+    if (options.census) recordProviderCall(options.census, null);
+    throw error;
+  }
+  if (options.census) recordProviderCall(options.census, res.status);
   const elapsedMs = Date.now() - startedAt;
-  const rawText = await readResponseTextWithLimit(
-    res,
-    clampMaxBytes(options.maxBytes),
+  const headers = redactSecrets(
+    headersToObject(res.headers),
+    options.secretValues,
   );
+  if (options.discardRedirectBody && res.status >= 300 && res.status < 400) {
+    await res.body?.cancel();
+    return {
+      status: res.status,
+      statusText: res.statusText,
+      ok: res.ok,
+      elapsedMs,
+      headers,
+      contentType: res.headers.get("content-type") ?? null,
+      size: 0,
+      bodyDiscarded: true,
+      truncated: false,
+    };
+  }
+  let rawText: Awaited<ReturnType<typeof readResponseTextWithLimit>>;
+  try {
+    rawText = await readResponseTextWithLimit(
+      res,
+      clampMaxBytes(options.maxBytes, options.maxResponseBytes),
+      options.requireTextForSave ? headers["content-type"] : undefined,
+      options.requireTextForSave,
+    );
+  } catch (error) {
+    if (!(error instanceof ProviderResponseBodyValidationError)) {
+      throw error;
+    }
+    // The governor must observe 429 headers before this rejection escapes.
+    return {
+      status: res.status,
+      statusText: res.statusText,
+      ok: res.ok,
+      elapsedMs,
+      headers,
+      contentType: res.headers.get("content-type") ?? null,
+      size: 0,
+      truncated: false,
+      bodyValidationError: error,
+    };
+  }
   const redactedText = redactString(rawText.text, options.secretValues);
   const parsed = tryParseJson(redactedText);
   return {
@@ -6005,31 +7525,14 @@ async function fetchProviderResponse(
     statusText: res.statusText,
     ok: res.ok,
     elapsedMs,
-    headers: redactSecrets(headersToObject(res.headers), options.secretValues),
+    headers,
     contentType: res.headers.get("content-type") ?? null,
     size: rawText.size,
+    ...(rawText.sizeIsLowerBound ? { sizeIsLowerBound: true as const } : {}),
     truncated: rawText.truncated,
     text: parsed === undefined ? redactedText : undefined,
     json: parsed,
   };
-}
-
-function isDispatcherCompatibilityError(error: unknown): boolean {
-  const err = error as {
-    message?: unknown;
-    cause?: { code?: unknown; message?: unknown };
-  };
-  const code = typeof err?.cause?.code === "string" ? err.cause.code : "";
-  const detail = [
-    typeof err?.message === "string" ? err.message : "",
-    typeof err?.cause?.message === "string" ? err.cause.message : "",
-  ]
-    .join(" ")
-    .toLowerCase();
-  return (
-    code === "UND_ERR_INVALID_ARG" &&
-    detail.includes("invalid onrequeststart method")
-  );
 }
 
 function normalizeFetchError(
@@ -6041,6 +7544,9 @@ function normalizeFetchError(
     secretValues: string[];
   },
 ): Error {
+  // A gate's refusal is already typed for the caller; wrapping it would turn a
+  // pause or budget refusal into an opaque network failure.
+  if (isProviderCallGateRefusal(error)) return error as Error;
   const target = describeProviderRequestTarget(
     options.url,
     options.secretValues,
@@ -6091,23 +7597,117 @@ function describeProviderRequestTarget(
 async function readResponseTextWithLimit(
   response: Response,
   maxBytes: number,
-): Promise<{ text: string; truncated: boolean; size: number }> {
+  contentType?: string,
+  requireTextForSave = false,
+): Promise<{
+  text: string;
+  truncated: boolean;
+  size: number;
+  sizeIsLowerBound?: true;
+}> {
+  const mediaType =
+    response.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() ??
+    "";
+  const redactedType = contentType?.split(";")[0]?.trim().toLowerCase() ?? "";
+  const displayType = /^[a-z0-9!#$&^_.+-]+\/[a-z0-9!#$&^_.+-]+$/.test(
+    redactedType,
+  )
+    ? redactedType.slice(0, 100)
+    : "unknown";
+  if (!response.body) return { text: "", truncated: false, size: 0 };
+  const binaryForSave =
+    requireTextForSave && isBinaryProviderContentType(mediaType);
+  if (binaryForSave && response.status === 429) {
+    // Cancellation can itself wait for the stream, but the quota is already known.
+    void response.body.cancel().catch(() => undefined);
+    throw new ProviderResponseBodyValidationError(
+      `Cannot save binary provider response (content type: ${displayType}) as a text workspace file. Use a binary storage capability instead.`,
+    );
+  }
   const contentLength = response.headers.get("content-length");
-  if (contentLength && Number(contentLength) > maxBytes) {
+  if (!binaryForSave && contentLength && Number(contentLength) > maxBytes) {
+    await response.body?.cancel();
     return {
       text: `(response too large - ${contentLength} bytes, max ${maxBytes})`,
       truncated: true,
       size: Number(contentLength),
     };
   }
-  const buffer = await response.arrayBuffer();
-  const size = buffer.byteLength;
-  const bytes = new Uint8Array(buffer.slice(0, maxBytes));
-  return {
-    text: new TextDecoder().decode(bytes),
-    truncated: size > maxBytes,
-    size,
-  };
+  // Stop at the cap: a missing or understated Content-Length must not let a
+  // response force an unbounded allocation or hold the request open while it
+  // streams bytes nobody keeps. The total past the cap is then unknown.
+  const kept: Uint8Array[] = [];
+  let size = 0;
+  if (response.body) {
+    const reader = response.body.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (value.byteLength > 0 && binaryForSave) {
+        await reader.cancel();
+        throw new ProviderResponseBodyValidationError(
+          `Cannot save binary provider response (content type: ${displayType}) as a text workspace file. Use a binary storage capability instead.`,
+        );
+      }
+      size += value.byteLength;
+      if (size > maxBytes) {
+        kept.push(value.subarray(0, value.byteLength - (size - maxBytes)));
+        await reader.cancel();
+        return {
+          text: requireTextForSave
+            ? `(response too large - max ${maxBytes} bytes)`
+            : new TextDecoder().decode(Buffer.concat(kept, maxBytes)),
+          truncated: true,
+          size,
+          sizeIsLowerBound: true,
+        };
+      }
+      kept.push(value);
+    }
+  }
+  const bytes = Buffer.concat(kept, size);
+  if (requireTextForSave && bytes.includes(0)) {
+    throw new ProviderResponseBodyValidationError(
+      `Cannot save provider response containing NUL bytes (content type: ${displayType}) as a text workspace file.`,
+    );
+  }
+  if (
+    requireTextForSave &&
+    bytes.some(
+      (byte) =>
+        byte < 9 || byte === 11 || (byte >= 14 && byte < 32) || byte === 127,
+    )
+  ) {
+    throw new ProviderResponseBodyValidationError(
+      `Cannot save provider response containing binary control bytes (content type: ${displayType}) as a text workspace file.`,
+    );
+  }
+  let text: string;
+  try {
+    text = new TextDecoder("utf-8", { fatal: requireTextForSave }).decode(
+      bytes,
+    );
+  } catch {
+    throw new ProviderResponseBodyValidationError(
+      `Cannot save provider response with invalid UTF-8 (content type: ${displayType}) as a text workspace file.`,
+    );
+  }
+  return { text, truncated: false, size };
+}
+
+function isBinaryProviderContentType(mediaType: string): boolean {
+  if (
+    mediaType === "application/vnd.ms-excel" ||
+    mediaType.endsWith("+json") ||
+    mediaType.endsWith("+xml")
+  )
+    return false;
+  return (
+    /^(image|audio|video|font)\//.test(mediaType) ||
+    /^application\/(?:octet-stream|pdf|zip|x-zip-compressed|gzip|x-gzip|x-tar|x-bzip2|x-xz|zstd|x-rar-compressed|vnd\.rar|x-7z-compressed|wasm|protobuf|x-protobuf|msword|vnd\.ms-[^/]+|vnd\.openxmlformats-officedocument\.[^/]+|vnd\.oasis\.opendocument\.[^/]+)$/.test(
+      mediaType,
+    )
+  );
 }
 
 function headersToObject(headers: Headers): Record<string, string> {
@@ -6175,36 +7775,35 @@ function mergeQueryObjects(
   return extra;
 }
 
-function setValueAtPath(base: unknown, path: string, value: unknown): unknown {
-  const root =
-    base && typeof base === "object" && !Array.isArray(base)
-      ? { ...(base as Record<string, unknown>) }
-      : {};
-  const parts = path.split(".").filter(Boolean);
-  if (!parts.length) return root;
-
-  let current: Record<string, unknown> = root;
-  for (const part of parts.slice(0, -1)) {
-    const existing = current[part];
-    const next =
-      existing && typeof existing === "object" && !Array.isArray(existing)
-        ? { ...(existing as Record<string, unknown>) }
-        : {};
-    current[part] = next;
-    current = next;
-  }
-  current[parts[parts.length - 1]!] = value;
-  return root;
-}
-
 function clampTimeout(timeoutMs: number | undefined): number {
   if (!Number.isFinite(timeoutMs)) return DEFAULT_TIMEOUT_MS;
   return Math.max(1_000, Math.min(MAX_TIMEOUT_MS, Math.floor(timeoutMs!)));
 }
 
-function clampMaxBytes(maxBytes: number | undefined): number {
-  if (!Number.isFinite(maxBytes)) return DEFAULT_MAX_BYTES;
-  return Math.max(1_000, Math.min(MAX_MAX_BYTES, Math.floor(maxBytes!)));
+function clampMaxBytes(
+  maxBytes: number | undefined,
+  runtimeMax?: number,
+): number {
+  if (typeof maxBytes !== "number" || !Number.isFinite(maxBytes)) {
+    return DEFAULT_MAX_BYTES;
+  }
+  return Math.max(
+    1_000,
+    Math.min(runtimeMaxBytesLimit(runtimeMax), Math.floor(maxBytes)),
+  );
+}
+
+// The runtime opt-in can raise the per-request cap above the default ceiling,
+// but never past the hard maximum, and never below the existing ceiling so
+// apps that set nothing keep their current behavior.
+function runtimeMaxBytesLimit(runtimeMax: number | undefined): number {
+  if (typeof runtimeMax !== "number" || !Number.isFinite(runtimeMax)) {
+    return MAX_MAX_BYTES;
+  }
+  return Math.max(
+    MAX_MAX_BYTES,
+    Math.min(MAX_RUNTIME_RESPONSE_BYTES, Math.floor(runtimeMax)),
+  );
 }
 
 function dotGet(obj: unknown, path: string): unknown {

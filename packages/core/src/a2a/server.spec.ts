@@ -10,6 +10,9 @@ const resolveA2AOrganizationCredentialsByDomainMock = vi.hoisted(() => vi.fn());
 const resolveA2AOrganizationMetadataByDomainMock = vi.hoisted(() => vi.fn());
 const resolveA2AOrganizationMetadataByIdMock = vi.hoisted(() => vi.fn());
 const isOrgMemberForA2AMock = vi.hoisted(() => vi.fn());
+const resolveCallerWorkspaceForEmailMock = vi.hoisted(() =>
+  vi.fn(async (): Promise<string | undefined> => undefined),
+);
 const setResponseStatusMock = vi.hoisted(() =>
   vi.fn((event: any, code: number) => {
     event._status = code;
@@ -17,15 +20,36 @@ const setResponseStatusMock = vi.hoisted(() =>
 );
 const setResponseHeaderMock = vi.hoisted(() => vi.fn());
 const getSessionMock = vi.hoisted(() => vi.fn());
+const getBrowserCookieSessionMock = vi.hoisted(() => vi.fn());
+const runWithRequestContextMock = vi.hoisted(() =>
+  vi.fn((_context: unknown, fn: () => unknown) => fn()),
+);
 const getApprovalMock = vi.hoisted(() => vi.fn());
 const claimApprovalMock = vi.hoisted(() => vi.fn());
 const settleApprovalMock = vi.hoisted(() => vi.fn());
 const recordServicePrincipalDenialMock = vi.hoisted(() => vi.fn());
 const processA2ATaskFromQueueMock = vi.hoisted(() => vi.fn());
+const runLeaseMocks = vi.hoisted(() => ({
+  claimTaskExecutionLease: vi.fn(
+    async (threadId: string, turnId: string, runId: string) => ({
+      threadId,
+      turnId,
+      runId,
+      generation: "1",
+    }),
+  ),
+  renewTaskExecutionLease: vi.fn(async () => undefined),
+  releaseTurnExecutionLease: vi.fn(async () => undefined),
+  withExecutionFence: vi.fn(async (_fence: unknown, work: () => unknown) =>
+    work(),
+  ),
+  TurnExecutionLeaseBusyError: class TurnExecutionLeaseBusyError extends Error {},
+}));
 
 vi.mock("h3", () => ({
   defineEventHandler: (handler: any) => handler,
   getMethod: (event: any) => event.method ?? "POST",
+  getRequestIP: (event: PeerEvent) => event.node?.req.socket.remoteAddress,
   getRequestHeader: (event: any, name: string) =>
     event.headers?.[name.toLowerCase()] ?? event.headers?.[name],
   setResponseHeader: setResponseHeaderMock,
@@ -55,6 +79,7 @@ vi.mock("../org/context.js", () => ({
   resolveA2AOrganizationMetadataByDomain:
     resolveA2AOrganizationMetadataByDomainMock,
   resolveA2AOrganizationMetadataById: resolveA2AOrganizationMetadataByIdMock,
+  resolveCallerWorkspaceForEmail: resolveCallerWorkspaceForEmailMock,
 }));
 
 vi.mock("../org/membership.js", () => ({
@@ -73,13 +98,29 @@ vi.mock("../org/service-principal-guard.js", async (importActual) => ({
   recordServicePrincipalDenial: recordServicePrincipalDenialMock,
 }));
 
-vi.mock("../server/auth.js", () => ({ getSession: getSessionMock }));
+vi.mock("../server/auth.js", () => ({
+  getSession: getSessionMock,
+  getBrowserCookieSession: getBrowserCookieSessionMock,
+}));
 
 vi.mock("../server/request-context.js", () => ({
-  runWithRequestContext: (_context: unknown, fn: () => unknown) => fn(),
+  runWithRequestContext: runWithRequestContextMock,
+}));
+
+vi.mock("../agent/execution-fence.js", () => ({
+  withExecutionFence: runLeaseMocks.withExecutionFence,
+}));
+
+vi.mock("../agent/run-store.js", () => ({
+  TURN_EXECUTION_LEASE_MS: 15_000,
+  TurnExecutionLeaseBusyError: runLeaseMocks.TurnExecutionLeaseBusyError,
+  claimTaskExecutionLease: runLeaseMocks.claimTaskExecutionLease,
+  renewTaskExecutionLease: runLeaseMocks.renewTaskExecutionLease,
+  releaseTurnExecutionLease: runLeaseMocks.releaseTurnExecutionLease,
 }));
 
 vi.mock("./task-store.js", () => ({
+  a2aTaskLeaseThreadId: (taskId: string) => `a2a-task:${taskId}`,
   getA2AApprovalForOwner: getApprovalMock,
   claimA2AApproval: claimApprovalMock,
   settleA2AApproval: settleApprovalMock,
@@ -104,16 +145,37 @@ describe("mountA2A auth", () => {
     resolveA2AOrganizationMetadataByIdMock.mockResolvedValue(null);
     isOrgMemberForA2AMock.mockReset();
     isOrgMemberForA2AMock.mockResolvedValue(true);
+    resolveCallerWorkspaceForEmailMock.mockReset();
+    resolveCallerWorkspaceForEmailMock.mockResolvedValue(undefined);
     setResponseStatusMock.mockClear();
     setResponseHeaderMock.mockClear();
     evaluateServicePrincipalMock.mockReset();
     evaluateServicePrincipalMock.mockResolvedValue({ status: "not-service" });
     recordServicePrincipalDenialMock.mockReset();
     getSessionMock.mockReset();
+    getBrowserCookieSessionMock.mockReset().mockResolvedValue(null);
+    runWithRequestContextMock.mockClear();
     getApprovalMock.mockReset();
     claimApprovalMock.mockReset();
     settleApprovalMock.mockReset();
     processA2ATaskFromQueueMock.mockReset().mockResolvedValue(undefined);
+    runLeaseMocks.claimTaskExecutionLease
+      .mockReset()
+      .mockImplementation(async (threadId, turnId, runId) => ({
+        threadId,
+        turnId,
+        runId,
+        generation: "1",
+      }));
+    runLeaseMocks.renewTaskExecutionLease
+      .mockReset()
+      .mockResolvedValue(undefined);
+    runLeaseMocks.releaseTurnExecutionLease
+      .mockReset()
+      .mockResolvedValue(undefined);
+    runLeaseMocks.withExecutionFence
+      .mockReset()
+      .mockImplementation(async (_fence, work) => work());
     process.env = { ...originalEnv, NODE_ENV: "production" };
   });
 
@@ -157,6 +219,176 @@ describe("mountA2A auth", () => {
     expect(response.url).toBe("https://agent.example/workspace/rpc/a2a");
   });
 
+  it("keeps scoped profiles off anonymous cards and resolves them for verified users", async () => {
+    process.env.A2A_SECRET = "shared-global-secret";
+    process.env.APP_URL = "https://agent.example";
+    const resolveAuthenticatedProfile = vi.fn(async () => ({
+      description: "Private workspace app description",
+      whenToUse: ["List records from my workspace"],
+    }));
+    const resolvePublicProfile = vi.fn(async () => ({
+      description: "Public workspace app description",
+      whenToUse: ["List records from the public workspace"],
+    }));
+    const handler = await mountedAgentCardHandler({
+      ...config,
+      description: "Package app description",
+      skills: [
+        {
+          id: "list-records",
+          name: "List records",
+          description: "List records in the current app.",
+          readOnly: false,
+        },
+      ],
+      authenticatedSkills: [
+        {
+          id: "list-records",
+          name: "List records",
+          description: "List records in the current app.",
+          readOnly: false,
+        },
+      ],
+      resolvePublicProfile,
+      resolveAuthenticatedProfile,
+    });
+
+    const anonymousCard = await handler({
+      method: "GET",
+      headers: { host: "agent.example", "x-forwarded-proto": "https" },
+      path: "/",
+      context: {},
+    });
+    expect(anonymousCard.description).toBe("Public workspace app description");
+    expect(anonymousCard.skills[0]?.examples).toEqual([
+      "List records from the public workspace",
+    ]);
+    expect(resolvePublicProfile).toHaveBeenCalledOnce();
+    expect(setResponseHeaderMock).toHaveBeenCalledWith(
+      expect.anything(),
+      "cache-control",
+      "private, no-store",
+    );
+    expect(resolveAuthenticatedProfile).not.toHaveBeenCalled();
+
+    const token = await new jose.SignJWT({ sub: "alice@example.test" })
+      .setProtectedHeader({ alg: "HS256" })
+      .setIssuedAt()
+      .setExpirationTime("15m")
+      .sign(new TextEncoder().encode("shared-global-secret"));
+    setResponseHeaderMock.mockClear();
+    const authenticatedCard = await handler({
+      method: "GET",
+      headers: {
+        authorization: `Bearer ${token}`,
+        host: "agent.example",
+        "x-forwarded-proto": "https",
+      },
+      path: "/",
+      context: {},
+    });
+
+    expect(setResponseHeaderMock).toHaveBeenCalledWith(
+      expect.anything(),
+      "cache-control",
+      "private, no-store",
+    );
+    expect(resolveAuthenticatedProfile).toHaveBeenCalledWith({
+      userEmail: "alice@example.test",
+    });
+    expect(resolvePublicProfile).toHaveBeenCalledOnce();
+    expect(authenticatedCard.description).toBe(
+      "Private workspace app description",
+    );
+    expect(authenticatedCard.skills[0]?.examples).toEqual([
+      "List records from my workspace",
+    ]);
+  });
+
+  it("returns the base card when public or authenticated profile lookups fail", async () => {
+    process.env.A2A_SECRET = "shared-global-secret";
+    const profileWarning = vi
+      .spyOn(console, "warn")
+      .mockImplementation(() => {});
+    const resolvePublicProfile = vi.fn(async () => {
+      throw new Error("public profile unavailable");
+    });
+    const resolveAuthenticatedProfile = vi.fn(async () => {
+      throw new Error("authenticated profile unavailable");
+    });
+    const handler = await mountedAgentCardHandler({
+      ...config,
+      description: "Package app description",
+      skills: [
+        {
+          id: "list-records",
+          name: "List records",
+          description: "List records in the current app.",
+          readOnly: false,
+        },
+      ],
+      resolvePublicProfile,
+      resolveAuthenticatedProfile,
+    });
+
+    const anonymousCard = await handler({
+      method: "GET",
+      headers: { host: "agent.example", "x-forwarded-proto": "https" },
+      context: {},
+    });
+    expect(anonymousCard.description).toBe("Package app description");
+
+    const token = await new jose.SignJWT({ sub: "alice@example.test" })
+      .setProtectedHeader({ alg: "HS256" })
+      .setIssuedAt()
+      .setExpirationTime("15m")
+      .sign(new TextEncoder().encode("shared-global-secret"));
+    const authenticatedCard = await handler({
+      method: "GET",
+      headers: {
+        authorization: `Bearer ${token}`,
+        host: "agent.example",
+        "x-forwarded-proto": "https",
+      },
+      context: {},
+    });
+    expect(authenticatedCard.description).toBe("Package app description");
+    expect(resolveAuthenticatedProfile).toHaveBeenCalledWith({
+      userEmail: "alice@example.test",
+    });
+    expect(resolvePublicProfile).toHaveBeenCalledTimes(2);
+    expect(profileWarning).toHaveBeenCalled();
+    profileWarning.mockRestore();
+  });
+
+  it("replaces and clears derived profile examples while keeping manifest examples", async () => {
+    const { addAgentProfileExamples } = await import("./app-profile.js");
+    const manifestSkills = [
+      {
+        id: "list-records",
+        name: "List records",
+        description: "List records in the current app.",
+        examples: ["Manifest example"],
+      },
+    ];
+    const first = addAgentProfileExamples(manifestSkills, {
+      whenToUse: ["List records in my workspace"],
+    });
+    expect(first[0]?.examples).toEqual([
+      "Manifest example",
+      "List records in my workspace",
+    ]);
+    const replaced = addAgentProfileExamples(first, {
+      whenToUse: ["List records from my workspace"],
+    });
+    expect(replaced[0]?.examples).toEqual([
+      "Manifest example",
+      "List records from my workspace",
+    ]);
+    const cleared = addAgentProfileExamples(replaced, null);
+    expect(cleared[0]?.examples).toEqual(["Manifest example"]);
+  });
+
   it("preserves retryable principal-policy failures from async task processing", async () => {
     process.env.NODE_ENV = "test";
     delete process.env.A2A_SECRET;
@@ -171,10 +403,8 @@ describe("mountA2A auth", () => {
 
     const handler = await mountedA2AProcessorHandler(config);
     const event: any = {
-      method: "POST",
-      headers: {},
+      ...peerEvent("127.0.0.1", {}),
       path: "/_agent-native/a2a/_process-task",
-      context: {},
       body: { taskId: "task-1" },
     };
 
@@ -403,8 +633,80 @@ describe("mountA2A auth", () => {
     expect(getApprovalMock).not.toHaveBeenCalled();
   });
 
-  it("prevents approval pages from being framed", async () => {
+  it.each(["GET", "POST"])(
+    "refuses a bearer-only approval %s without executing",
+    async (method) => {
+      getSessionMock.mockResolvedValue({
+        email: "owner@example.com",
+        orgId: "org-1",
+      });
+      const approval = {
+        id: "approval-1",
+        taskId: "task-1",
+        ownerEmail: "owner@example.com",
+        orgId: "org-1",
+        tool: "send-email",
+        input: {},
+        status: "pending",
+        expiresAt: Date.now() + 10_000,
+      };
+      getApprovalMock.mockResolvedValue(approval);
+      claimApprovalMock.mockResolvedValue(approval);
+      const executeApproval = vi.fn(async () => ({
+        status: "completed" as const,
+        output: "Email sent",
+      }));
+      const handler = await mountedA2AApprovalHandler({
+        ...config,
+        executeApproval,
+      });
+      const event = {
+        method,
+        path: "/approval-1",
+        headers: { authorization: "Bearer test-login-session" },
+        context: {},
+      };
+      const response = await handler(event);
+      expect(executeApproval).not.toHaveBeenCalled();
+      expect(response).toEqual({
+        error: "Sign in to review this approval",
+      });
+      expect(event).toMatchObject({ _status: 401 });
+      expect(getApprovalMock).not.toHaveBeenCalled();
+      expect(claimApprovalMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it("refuses an approval POST without browser origin evidence", async () => {
+    getBrowserCookieSessionMock.mockResolvedValue({
+      email: "owner@example.com",
+      orgId: "org-1",
+    });
     getSessionMock.mockResolvedValue({
+      email: "owner@example.com",
+      orgId: "org-1",
+    });
+    const executeApproval = vi.fn();
+    const handler = await mountedA2AApprovalHandler({
+      ...config,
+      executeApproval,
+    });
+    const event = {
+      method: "POST",
+      path: "/approval-1",
+      headers: { cookie: "an_session=test-browser-session" },
+      context: {},
+    };
+    await expect(handler(event)).resolves.toEqual({
+      error: "Cross-origin approval denied",
+    });
+    expect(event).toMatchObject({ _status: 403 });
+    expect(claimApprovalMock).not.toHaveBeenCalled();
+    expect(executeApproval).not.toHaveBeenCalled();
+  });
+
+  it("prevents approval pages from being framed", async () => {
+    getBrowserCookieSessionMock.mockResolvedValue({
       email: "owner@example.com",
       orgId: "org-1",
     });
@@ -422,6 +724,7 @@ describe("mountA2A auth", () => {
     const response = await handler({
       method: "GET",
       path: "/approval-1",
+      headers: { cookie: "an_session=test-browser-session" },
       context: {},
     });
 
@@ -443,6 +746,36 @@ describe("mountA2A auth", () => {
     );
   });
 
+  it("makes an interrupted processing approval available for safe recovery", async () => {
+    getBrowserCookieSessionMock.mockResolvedValue({
+      email: "owner@example.com",
+      orgId: "org-1",
+    });
+    getApprovalMock.mockResolvedValue({
+      id: "approval-1",
+      taskId: "task-1",
+      ownerEmail: "owner@example.com",
+      orgId: "org-1",
+      tool: "send-email",
+      input: { to: "recipient@example.com" },
+      status: "processing",
+      result: null,
+      expiresAt: Date.now() + 10_000,
+    });
+    const handler = await mountedA2AApprovalHandler(config);
+    const response = await handler({
+      method: "GET",
+      path: "/approval-1",
+      headers: { cookie: "an_session=test-browser-session" },
+      context: {},
+    });
+
+    expect(response).toContain('<button id="approve" >processing</button>');
+    expect(response).not.toContain(
+      "This action is paused until you approve it.",
+    );
+  });
+
   it("claims and executes an approval once from a same-origin owner session", async () => {
     const approval = {
       id: "approval-1",
@@ -457,11 +790,14 @@ describe("mountA2A auth", () => {
       result: null,
       expiresAt: Date.now() + 10_000,
     };
-    getSessionMock.mockResolvedValue({
+    getBrowserCookieSessionMock.mockResolvedValue({
       email: "owner@example.com",
       orgId: "org-1",
     });
-    claimApprovalMock.mockResolvedValue(approval);
+    claimApprovalMock
+      .mockResolvedValueOnce(approval)
+      .mockResolvedValueOnce(null);
+    getApprovalMock.mockResolvedValue(approval);
     const executeApproval = vi.fn(async () => ({
       status: "completed" as const,
       output: "Email sent",
@@ -480,6 +816,7 @@ describe("mountA2A auth", () => {
           host: "mail.example",
           origin: "https://mail.example",
           "sec-fetch-site": "same-origin",
+          cookie: "an_session=test-browser-session",
         },
       }),
     ).resolves.toEqual({ status: "completed", output: "Email sent" });
@@ -488,12 +825,88 @@ describe("mountA2A auth", () => {
       "owner@example.com",
       "org-1",
     );
-    expect(executeApproval).toHaveBeenCalledWith(approval);
+    expect(runWithRequestContextMock).toHaveBeenCalledWith(
+      { userEmail: "owner@example.com", orgId: "org-1" },
+      expect.any(Function),
+    );
+    expect(executeApproval).toHaveBeenCalledWith(
+      approval,
+      expect.objectContaining({
+        signal: expect.any(AbortSignal),
+        threadId: "a2a-task:task-1",
+        turnId: "task-1",
+      }),
+    );
     expect(settleApprovalMock).toHaveBeenCalledWith(
       "approval-1",
       "completed",
       "Email sent",
     );
+    expect(runLeaseMocks.releaseTurnExecutionLease).toHaveBeenCalledTimes(1);
+
+    const replay = {
+      method: "POST",
+      path: "/approval-1",
+      context: {},
+      headers: {
+        cookie: "an_session=test-browser-session",
+        "sec-fetch-site": "same-origin",
+      },
+    };
+    await expect(handler(replay)).resolves.toMatchObject({
+      error: expect.stringContaining("cannot be run again"),
+    });
+    expect(replay).toMatchObject({ _status: 409 });
+    expect(executeApproval).toHaveBeenCalledOnce();
+  });
+
+  it("runs a personal task's approval in personal scope, not the browser's workspace", async () => {
+    const approval = {
+      id: "approval-1",
+      taskId: "task-1",
+      ownerEmail: "owner@example.com",
+      orgId: null,
+      tool: "delete-deck",
+      input: { deckId: "deck-1" },
+      approvalKey: "server-private-key",
+      callId: "call-1",
+      status: "processing" as const,
+      result: null,
+      expiresAt: Date.now() + 10_000,
+    };
+    getBrowserCookieSessionMock.mockResolvedValue({
+      email: "owner@example.com",
+      orgId: "org-team",
+    });
+    getApprovalMock.mockResolvedValue(approval);
+    claimApprovalMock.mockResolvedValueOnce(approval);
+    const executeApproval = vi.fn(async () => ({
+      status: "completed" as const,
+      output: "Deck deleted",
+    }));
+    const handler = await mountedA2AApprovalHandler({
+      ...config,
+      executeApproval,
+    });
+
+    await expect(
+      handler({
+        method: "POST",
+        path: "/approval-1",
+        context: {},
+        headers: {
+          host: "slides.example",
+          origin: "https://slides.example",
+          "sec-fetch-site": "same-origin",
+          cookie: "an_session=test-browser-session",
+        },
+      }),
+    ).resolves.toEqual({ status: "completed", output: "Deck deleted" });
+    expect(runWithRequestContextMock).toHaveBeenCalledWith(
+      { userEmail: "owner@example.com", orgScope: "personal" },
+      expect.any(Function),
+    );
+    expect(executeApproval).toHaveBeenCalledOnce();
   });
 
   it("allows legacy apiKeyEnv bearer auth even when A2A_SECRET is configured", async () => {
@@ -510,6 +923,49 @@ describe("mountA2A auth", () => {
     expect(response).toEqual({ jsonrpc: "2.0", id: 1, result: { ok: true } });
     expect(event._status).toBeUndefined();
     expect(handleJsonRpcH3Mock).toHaveBeenCalledOnce();
+  });
+
+  it("propagates x-agent-native-browser-tab and x-agent-native-viewport-mode headers onto A2A event context", async () => {
+    process.env.A2A_SECRET = "jwt-secret";
+    process.env.LEGACY_A2A_KEY = "legacy-key";
+    const handler = await mountedA2AHandler({
+      ...config,
+      apiKeyEnv: "LEGACY_A2A_KEY",
+    });
+
+    const eventWithHeaders = {
+      ...postEvent({ authorization: "Bearer legacy-key" }),
+      node: {
+        req: {
+          headers: {
+            "x-agent-native-browser-tab": "child-tab-7",
+            "x-agent-native-viewport-mode": "background",
+          },
+        },
+      },
+    };
+    const responseWithHeaders = await handler(eventWithHeaders);
+
+    expect(responseWithHeaders).toEqual({
+      jsonrpc: "2.0",
+      id: 1,
+      result: { ok: true },
+    });
+    expect(eventWithHeaders.context.__a2aBrowserTabId).toBe("child-tab-7");
+    expect(eventWithHeaders.context.__a2aViewportMode).toBe("background");
+
+    const eventWithoutHeaders = postEvent({
+      authorization: "Bearer legacy-key",
+    });
+    const responseWithoutHeaders = await handler(eventWithoutHeaders);
+
+    expect(responseWithoutHeaders).toEqual({
+      jsonrpc: "2.0",
+      id: 1,
+      result: { ok: true },
+    });
+    expect("__a2aBrowserTabId" in eventWithoutHeaders.context).toBe(false);
+    expect("__a2aViewportMode" in eventWithoutHeaders.context).toBe(false);
   });
 
   it("verifies org-secret JWTs before deciding production auth is unconfigured", async () => {
@@ -543,6 +999,220 @@ describe("mountA2A auth", () => {
     expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
   });
 
+  it("does not accept an unexpected token type as a deployment user identity", async () => {
+    process.env.A2A_SECRET = "deployment-secret";
+    const { verifyA2AToken } = await import("./server.js");
+    const token = await new jose.SignJWT({
+      typ: "agent-native-unrecognized-credential",
+      sub: "alice@builder.io",
+    })
+      .setProtectedHeader({ alg: "HS256" })
+      .setIssuedAt()
+      .setExpirationTime("15m")
+      .sign(new TextEncoder().encode("deployment-secret"));
+
+    await expect(verifyA2AToken(token)).resolves.toEqual({
+      email: null,
+      orgDomain: null,
+    });
+  });
+
+  it("does not accept an org-member credential in the explicit org-secret verifier", async () => {
+    process.env.A2A_SECRET = "deployment-secret";
+    process.env.APP_URL = "https://receiver.example";
+    const { verifyA2AToken } = await import("./server.js");
+    const token = await new jose.SignJWT({
+      typ: "agent-native-org-member-delegation",
+      sub: "owner@example.test",
+      org_domain: "example.test",
+      aud: "https://receiver.example",
+      jti: "delegation-jti",
+    })
+      .setProtectedHeader({ alg: "HS256" })
+      .setIssuer("https://dispatch.example")
+      .setIssuedAt()
+      .setExpirationTime("5m")
+      .sign(new TextEncoder().encode("org-secret"));
+
+    await expect(
+      verifyA2AToken(token, undefined, {
+        globalSecretOnly: true,
+        verificationSecret: "org-secret",
+      }),
+    ).resolves.toEqual({ email: null, orgDomain: null });
+    expect(
+      resolveA2AOrganizationCredentialsByDomainMock,
+    ).not.toHaveBeenCalled();
+    expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
+  });
+
+  it("keeps org-principal secret sync credentials valid in the explicit verifier", async () => {
+    process.env.A2A_SECRET = "deployment-secret";
+    process.env.APP_URL = "https://receiver.example";
+    resolveA2AOrganizationCredentialsByDomainMock.mockResolvedValueOnce({
+      orgId: "org-example",
+      orgDomain: "example.test",
+      secret: "org-secret",
+    });
+    const { verifyA2AToken } = await import("./server.js");
+    const token = await new jose.SignJWT({
+      org_domain: "example.test",
+      org_id: "org-example",
+      aud: "https://receiver.example",
+    })
+      .setProtectedHeader({ alg: "HS256" })
+      .setIssuedAt()
+      .setExpirationTime("5m")
+      .sign(new TextEncoder().encode("org-secret"));
+
+    await expect(
+      verifyA2AToken(token, undefined, {
+        globalSecretOnly: true,
+        verificationSecret: "org-secret",
+      }),
+    ).resolves.toMatchObject({
+      email: null,
+      orgId: "org-example",
+      orgDomain: "example.test",
+      identityAssurance: "organization",
+    });
+  });
+
+  it("accepts the managed continuation type only for its dedicated verifier", async () => {
+    process.env.A2A_SECRET = "deployment-secret";
+    const { verifyA2AToken } = await import("./server.js");
+    const token = await new jose.SignJWT({
+      typ: "anthropic-managed-continuation",
+      sub: "alice@builder.io",
+    })
+      .setProtectedHeader({ alg: "HS256" })
+      .setIssuedAt()
+      .setExpirationTime("5m")
+      .sign(new TextEncoder().encode("deployment-secret"));
+
+    await expect(
+      verifyA2AToken(token, undefined, {
+        globalSecretOnly: true,
+        includeClaims: true,
+      }),
+    ).resolves.toMatchObject({ email: null });
+    await expect(
+      verifyA2AToken(token, undefined, {
+        globalSecretOnly: true,
+        includeClaims: true,
+        allowAnthropicManagedContinuation: true,
+      }),
+    ).resolves.toMatchObject({
+      email: "alice@builder.io",
+      claims: expect.objectContaining({
+        typ: "anthropic-managed-continuation",
+      }),
+    });
+  });
+
+  it("attaches verified org-member identity to the A2A request event", async () => {
+    process.env.A2A_SECRET = "deployment-secret";
+    process.env.APP_URL = "https://receiver.example";
+    resolveA2AOrganizationCredentialsByDomainMock.mockResolvedValueOnce({
+      orgId: "org-builder",
+      orgDomain: "builder.io",
+      secret: "org-a2a-secret",
+      a2aMemberDelegationEnabled: true,
+    });
+    const token = await new jose.SignJWT({
+      typ: "agent-native-org-member-delegation",
+      sub: "owner@builder.io",
+      org_domain: "builder.io",
+      aud: "https://receiver.example",
+      jti: "delegation-jti",
+    })
+      .setProtectedHeader({ alg: "HS256" })
+      .setIssuer("https://dispatch.agent-native.test")
+      .setIssuedAt()
+      .setExpirationTime("5m")
+      .sign(new TextEncoder().encode("org-a2a-secret"));
+    const handler = await mountedA2AHandler(config);
+
+    const event = postEvent({ authorization: `Bearer ${token}` });
+    const response = await handler(event);
+
+    expect(response).toEqual({ jsonrpc: "2.0", id: 1, result: { ok: true } });
+    expect(event.context.__a2aVerifiedEmail).toBe("owner@builder.io");
+    expect(event.context.__a2aIdentityAssurance).toBe("org-member");
+    expect(isOrgMemberForA2AMock).toHaveBeenCalledWith(
+      "org-builder",
+      "owner@builder.io",
+      event,
+    );
+  });
+
+  it.each([
+    [true, { requesterEmail: "alice@builder.io", orgId: "org-builder" }],
+    [false, undefined],
+  ] as const)(
+    "grants a chat channel's account member access only for a current member (member: %s)",
+    async (isMember, expected) => {
+      process.env.A2A_SECRET = "shared-global-secret";
+      resolveA2AOrganizationMetadataByDomainMock.mockResolvedValue({
+        orgId: "org-builder",
+        orgDomain: "builder.io",
+      });
+      isOrgMemberForA2AMock.mockResolvedValueOnce(isMember);
+      const token = await new jose.SignJWT({
+        sub: "integration@slack",
+        org_domain: "builder.io",
+        channel_requester: "alice@builder.io",
+      })
+        .setProtectedHeader({ alg: "HS256" })
+        .setIssuedAt()
+        .setExpirationTime("15m")
+        .sign(new TextEncoder().encode("shared-global-secret"));
+      const handler = await mountedA2AHandler(config);
+      const event = postEvent({ authorization: `Bearer ${token}` });
+
+      const response = await handler(event);
+
+      expect(response).toEqual({ jsonrpc: "2.0", id: 1, result: { ok: true } });
+      expect(event.context.__a2aVerifiedEmail).toBe("integration@slack");
+      expect(event.context.__a2aVerifiedOrgId).toBe("org-builder");
+      expect(event.context.__a2aChannelMember).toEqual(expected);
+      expect(isOrgMemberForA2AMock).toHaveBeenCalledWith(
+        "org-builder",
+        "alice@builder.io",
+        event,
+      );
+    },
+  );
+
+  it("fails closed when the channel requester's membership can't be read", async () => {
+    process.env.A2A_SECRET = "shared-global-secret";
+    resolveA2AOrganizationMetadataByDomainMock.mockResolvedValue({
+      orgId: "org-builder",
+      orgDomain: "builder.io",
+    });
+    isOrgMemberForA2AMock.mockRejectedValueOnce(new Error("db down"));
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const token = await new jose.SignJWT({
+      sub: "integration@slack",
+      org_domain: "builder.io",
+      channel_requester: "alice@builder.io",
+    })
+      .setProtectedHeader({ alg: "HS256" })
+      .setIssuedAt()
+      .setExpirationTime("15m")
+      .sign(new TextEncoder().encode("shared-global-secret"));
+    const handler = await mountedA2AHandler(config);
+    const event = postEvent({ authorization: `Bearer ${token}` });
+
+    const response = await handler(event);
+    error.mockRestore();
+
+    expect(event._status).toBe(503);
+    expect(response).toMatchObject({ error: { code: -32003 } });
+    expect(event.context.__a2aChannelMember).toBeUndefined();
+    expect(handleJsonRpcH3Mock).not.toHaveBeenCalled();
+  });
+
   it("downgrades a user JWT when the deployment and organization secrets collide", async () => {
     process.env.A2A_SECRET = "same-secret";
     resolveA2AOrganizationCredentialsByDomainMock.mockResolvedValueOnce({
@@ -568,6 +1238,24 @@ describe("mountA2A auth", () => {
     expect(event.context.__a2aVerifiedEmail).toBeUndefined();
     expect(event.context.__a2aIdentityAssurance).toBe("organization");
     expect(event.context.__a2aVerifiedOrgId).toBe("org-builder");
+  });
+
+  it("preserves a deployment user when its token omits an ambiguous org domain", async () => {
+    process.env.A2A_SECRET = "same-secret";
+    const { verifyA2AToken } = await import("./server.js");
+    const token = new jose.SignJWT({ sub: "alice+qa@builder.io" })
+      .setProtectedHeader({ alg: "HS256" })
+      .setIssuedAt()
+      .setExpirationTime("5m")
+      .sign(new TextEncoder().encode("same-secret"));
+
+    await expect(verifyA2AToken(await token)).resolves.toEqual({
+      email: "alice+qa@builder.io",
+      orgDomain: null,
+    });
+    expect(
+      resolveA2AOrganizationCredentialsByDomainMock,
+    ).not.toHaveBeenCalled();
   });
 
   it("preserves user identity when a user token carries org_id without org_domain", async () => {
@@ -926,6 +1614,105 @@ describe("mountA2A auth", () => {
     expect(event._status).toBeUndefined();
     expect(handleJsonRpcH3Mock).toHaveBeenCalledOnce();
     expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
+    expect(resolveCallerWorkspaceForEmailMock).not.toHaveBeenCalled();
+  });
+
+  describe("a user assertion with no workspace claim", () => {
+    async function claimlessUserEvent() {
+      process.env.A2A_SECRET = "shared-global-secret";
+      process.env.APP_URL = "https://slides.agent-native.test";
+      const token = await new jose.SignJWT({
+        sub: "owner@example.com",
+        aud: "https://slides.agent-native.test",
+      })
+        .setProtectedHeader({ alg: "HS256" })
+        .setIssuer("https://content.agent-native.test")
+        .setIssuedAt()
+        .setExpirationTime("5m")
+        .sign(new TextEncoder().encode("shared-global-secret"));
+      return postEvent({ authorization: `Bearer ${token}` });
+    }
+
+    it("runs in the person's only workspace here", async () => {
+      resolveCallerWorkspaceForEmailMock.mockResolvedValueOnce("org-slides");
+      const handler = await mountedA2AHandler(config);
+      const event = await claimlessUserEvent();
+
+      const response = await handler(event);
+
+      expect(response).toEqual({ jsonrpc: "2.0", id: 1, result: { ok: true } });
+      expect(event.context.__a2aVerifiedEmail).toBe("owner@example.com");
+      expect(event.context.__a2aIdentityAssurance).toBe("user");
+      expect(event.context.__a2aVerifiedOrgId).toBe("org-slides");
+      expect(event.context.__a2aOrgFromSoleMembership).toBe(true);
+      expect(event.context.__a2aOrgDomain).toBeUndefined();
+      expect(resolveCallerWorkspaceForEmailMock).toHaveBeenCalledWith(
+        "owner@example.com",
+      );
+      expect(isOrgMemberForA2AMock).toHaveBeenCalledWith(
+        "org-slides",
+        "owner@example.com",
+        event,
+      );
+    });
+
+    it("stays in personal scope without a workspace here", async () => {
+      const handler = await mountedA2AHandler(config);
+      const event = await claimlessUserEvent();
+
+      const response = await handler(event);
+
+      expect(response).toEqual({ jsonrpc: "2.0", id: 1, result: { ok: true } });
+      expect(event.context.__a2aVerifiedEmail).toBe("owner@example.com");
+      expect(event.context.__a2aVerifiedOrgId).toBeUndefined();
+      expect(event.context.__a2aOrgFromSoleMembership).toBeUndefined();
+      expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
+    });
+
+    it("stays in personal scope when the live roster no longer lists the person", async () => {
+      resolveCallerWorkspaceForEmailMock.mockResolvedValueOnce("org-slides");
+      isOrgMemberForA2AMock.mockResolvedValueOnce(false);
+      const handler = await mountedA2AHandler(config);
+      const event = await claimlessUserEvent();
+
+      await handler(event);
+
+      expect(event.context.__a2aVerifiedEmail).toBe("owner@example.com");
+      expect(event.context.__a2aVerifiedOrgId).toBeUndefined();
+    });
+
+    it("refuses rather than guessing personal scope when the roster can't be read", async () => {
+      resolveCallerWorkspaceForEmailMock.mockRejectedValueOnce(
+        new Error("connection reset"),
+      );
+      const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+      const handler = await mountedA2AHandler(config);
+      const event = await claimlessUserEvent();
+
+      const response = await handler(event);
+
+      expect(event._status).toBe(503);
+      expect(response).toMatchObject({ error: { code: -32003 } });
+      expect(handleJsonRpcH3Mock).not.toHaveBeenCalled();
+      errorSpy.mockRestore();
+    });
+
+    it("refuses rather than guessing personal scope when the live roster check fails", async () => {
+      resolveCallerWorkspaceForEmailMock.mockResolvedValueOnce("org-slides");
+      isOrgMemberForA2AMock.mockRejectedValueOnce(
+        new Error("federation authority unavailable"),
+      );
+      const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+      const handler = await mountedA2AHandler(config);
+      const event = await claimlessUserEvent();
+
+      const response = await handler(event);
+
+      expect(event._status).toBe(503);
+      expect(response).toMatchObject({ error: { code: -32003 } });
+      expect(handleJsonRpcH3Mock).not.toHaveBeenCalled();
+      errorSpy.mockRestore();
+    });
   });
 
   describe("service principal governance", () => {
@@ -1155,6 +1942,137 @@ describe("mountA2A auth", () => {
         "A2A processor not configured — set A2A_SECRET on this deployment to enable async A2A.",
     });
   });
+
+  describe("unauthenticated requests outside local development", () => {
+    const missingSecretError = {
+      jsonrpc: "2.0",
+      id: null,
+      error: {
+        code: -32001,
+        message:
+          "A2A_SECRET is not set, so this app accepts unsigned requests only from this machine. Set A2A_SECRET to accept requests from other hosts.",
+      },
+    };
+
+    beforeEach(() => {
+      process.env.NODE_ENV = "development";
+      delete process.env.A2A_SECRET;
+      delete process.env.A2A_ALLOW_UNSIGNED_INTERNAL;
+      delete process.env.FUSION_ENVIRONMENT;
+      delete process.env.FUSION_POD_UID;
+      delete process.env.AGENT_NATIVE_ALLOW_BUILDER_PREVIEW_LOCAL_DEV;
+    });
+
+    it("refuses a loopback-looking request in a public dev container without A2A_SECRET", async () => {
+      process.env.FUSION_ENVIRONMENT = "cloud-v2";
+      process.env.FUSION_POD_UID = "pod-1";
+      const handler = await mountedA2AHandler(config);
+
+      const event = peerEvent("127.0.0.1", {});
+      const response = await handler(event);
+
+      expect(event._status).toBe(401);
+      expect(response).toEqual(missingSecretError);
+      expect(handleJsonRpcH3Mock).not.toHaveBeenCalled();
+    });
+
+    it("refuses a remote peer in development without A2A_SECRET", async () => {
+      const handler = await mountedA2AHandler(config);
+
+      const event = peerEvent("203.0.113.7", {});
+      const response = await handler(event);
+
+      expect(event._status).toBe(401);
+      expect(response).toEqual(missingSecretError);
+      expect(handleJsonRpcH3Mock).not.toHaveBeenCalled();
+    });
+
+    it("refuses a loopback peer whose forwarding headers name another client", async () => {
+      const handler = await mountedA2AHandler(config);
+
+      const event = peerEvent("127.0.0.1", {
+        "x-forwarded-for": "203.0.113.7",
+      });
+      const response = await handler(event);
+
+      expect(event._status).toBe(401);
+      expect(response).toEqual(missingSecretError);
+      expect(handleJsonRpcH3Mock).not.toHaveBeenCalled();
+    });
+
+    it("serves a loopback request on the developer's machine without A2A_SECRET", async () => {
+      const handler = await mountedA2AHandler(config);
+
+      const event = peerEvent("127.0.0.1", {});
+      const response = await handler(event);
+
+      expect(response).toEqual({ jsonrpc: "2.0", id: 1, result: { ok: true } });
+      expect(event._status).toBeUndefined();
+      expect(handleJsonRpcH3Mock).toHaveBeenCalledOnce();
+    });
+
+    it("requires a bearer token from a public dev container when A2A_SECRET is set", async () => {
+      process.env.A2A_SECRET = "shared-global-secret";
+      process.env.FUSION_POD_UID = "pod-1";
+      const handler = await mountedA2AHandler(config);
+
+      const event = peerEvent("127.0.0.1", {});
+      const response = await handler(event);
+
+      expect(event._status).toBe(401);
+      expect(response).toEqual({
+        jsonrpc: "2.0",
+        id: null,
+        error: { code: -32001, message: "Authentication required" },
+      });
+      expect(handleJsonRpcH3Mock).not.toHaveBeenCalled();
+    });
+
+    it("accepts a signed token from a public dev container when A2A_SECRET is set", async () => {
+      process.env.A2A_SECRET = "shared-global-secret";
+      process.env.FUSION_POD_UID = "pod-1";
+      const token = await new jose.SignJWT({ sub: "alice+qa@builder.io" })
+        .setProtectedHeader({ alg: "HS256" })
+        .setIssuedAt()
+        .setExpirationTime("15m")
+        .sign(new TextEncoder().encode("shared-global-secret"));
+      const handler = await mountedA2AHandler(config);
+
+      const event = peerEvent("127.0.0.1", {
+        authorization: `Bearer ${token}`,
+      });
+      const response = await handler(event);
+
+      expect(response).toEqual({ jsonrpc: "2.0", id: 1, result: { ok: true } });
+      expect(event.context.__a2aVerifiedEmail).toBe("alice+qa@builder.io");
+      expect(handleJsonRpcH3Mock).toHaveBeenCalledOnce();
+    });
+
+    it("refuses an unsigned async processor dispatch in a public dev container", async () => {
+      process.env.FUSION_POD_UID = "pod-1";
+      const handler = await mountedA2AProcessorHandler(config);
+
+      const event = peerEvent("127.0.0.1", {}, { taskId: "t" });
+      const response = await handler(event);
+
+      expect(event._status).toBe(401);
+      expect(response).toEqual({
+        error:
+          "A2A_SECRET is not set, so this app accepts unsigned requests only from this machine. Set A2A_SECRET to accept requests from other hosts.",
+      });
+      expect(processA2ATaskFromQueueMock).not.toHaveBeenCalled();
+    });
+
+    it("runs an unsigned async processor dispatch from the developer's machine", async () => {
+      const handler = await mountedA2AProcessorHandler(config);
+
+      const event = peerEvent("127.0.0.1", {}, { taskId: "t" });
+      const response = await handler(event);
+
+      expect(response).toEqual({ ok: true });
+      expect(processA2ATaskFromQueueMock).toHaveBeenCalledOnce();
+    });
+  });
 });
 
 describe("verifyA2AToken (exported)", () => {
@@ -1180,24 +2098,111 @@ describe("verifyA2AToken (exported)", () => {
     secret: string,
     claims: Record<string, unknown>,
     exp: string | number = "15m",
+    alg: "HS256" | "HS384" | "HS512" = "HS256",
   ): Promise<string> {
     return new jose.SignJWT(claims)
-      .setProtectedHeader({ alg: "HS256" })
+      .setProtectedHeader({ alg })
       .setIssuedAt()
       .setExpirationTime(exp)
       .sign(new TextEncoder().encode(secret));
   }
 
-  it("verifies a token signed with the shared A2A_SECRET", async () => {
+  it.each([
+    ["HS256", true],
+    ["HS384", false],
+    ["HS512", false],
+  ] as const)(
+    "verifies shared-secret tokens only with HS256 (%s)",
+    async (alg, accepted) => {
+      process.env.A2A_SECRET = "shared-global-secret";
+      const { verifyA2AToken } = await import("./server.js");
+      const token = await signToken(
+        "shared-global-secret",
+        { sub: "alice@example.test" },
+        "15m",
+        alg,
+      );
+
+      const result = await verifyA2AToken(token);
+
+      expect(result).toEqual({
+        email: accepted ? "alice@example.test" : null,
+        orgDomain: null,
+      });
+    },
+  );
+
+  it.each([
+    ["HS256", true],
+    ["HS384", false],
+    ["HS512", false],
+  ] as const)(
+    "verifies explicit-secret tokens only with HS256 (%s)",
+    async (alg, accepted) => {
+      process.env.A2A_SECRET = "unused-deployment-test-secret";
+      const { verifyA2AToken } = await import("./server.js");
+      const token = await signToken(
+        "explicit-test-secret",
+        { sub: "alice@example.test" },
+        "15m",
+        alg,
+      );
+
+      await expect(
+        verifyA2AToken(token, undefined, {
+          verificationSecret: "explicit-test-secret",
+        }),
+      ).resolves.toEqual({
+        email: accepted ? "alice@example.test" : null,
+        orgDomain: null,
+      });
+    },
+  );
+
+  it("requires the route-specific audience when a scoped route opts in", async () => {
     process.env.A2A_SECRET = "shared-global-secret";
+    delete process.env.APP_URL;
+    delete process.env.URL;
+    delete process.env.DEPLOY_URL;
+    delete process.env.BETTER_AUTH_URL;
+    delete process.env.APP_BASE_PATH;
+    delete process.env.VITE_APP_BASE_PATH;
     const { verifyA2AToken } = await import("./server.js");
-    const token = await signToken("shared-global-secret", {
-      sub: "alice@builder.io",
-    });
+    const event = {
+      headers: { host: "dispatch.example.test", "x-forwarded-proto": "https" },
+    };
+    const options = {
+      routePrefix: "/_agent-native/org/apps",
+      requireAudience: true,
+    };
 
-    const result = await verifyA2AToken(token);
-
-    expect(result).toEqual({ email: "alice@builder.io", orgDomain: null });
+    await expect(
+      verifyA2AToken(
+        await signToken("shared-global-secret", { sub: "alice@builder.io" }),
+        event,
+        options,
+      ),
+    ).resolves.toEqual({ email: null, orgDomain: null });
+    await expect(
+      verifyA2AToken(
+        await signToken("shared-global-secret", {
+          sub: "alice@builder.io",
+          aud: "https://other.example.test/_agent-native/org/apps",
+        }),
+        event,
+        options,
+      ),
+    ).resolves.toEqual({ email: null, orgDomain: null });
+    await expect(
+      verifyA2AToken(
+        await signToken("shared-global-secret", {
+          sub: "alice@builder.io",
+          aud: "https://dispatch.example.test/_agent-native/org/apps",
+        }),
+        event,
+        options,
+      ),
+    ).resolves.toEqual({ email: "alice@builder.io", orgDomain: null });
   });
 
   it("rejects MCP connect and MCP OAuth tokens signed with the same secret", async () => {
@@ -1226,31 +2231,230 @@ describe("verifyA2AToken (exported)", () => {
     });
   });
 
-  it("falls back to the org-level secret via org_domain (shared secret absent)", async () => {
-    delete process.env.A2A_SECRET;
+  it.each([
+    ["HS256", true],
+    ["HS384", false],
+    ["HS512", false],
+  ] as const)(
+    "verifies org-secret tokens only with HS256 (%s)",
+    async (alg, accepted) => {
+      delete process.env.A2A_SECRET;
+      resolveA2AOrganizationCredentialsByDomainMock.mockResolvedValueOnce({
+        orgId: "org-builder",
+        orgDomain: "builder.io",
+        secret: "org-a2a-secret",
+      });
+      const { verifyA2AToken } = await import("./server.js");
+      const token = await signToken(
+        "org-a2a-secret",
+        { sub: "bob@builder.io", org_domain: "builder.io" },
+        "15m",
+        alg,
+      );
+
+      const result = await verifyA2AToken(token);
+
+      expect(
+        resolveA2AOrganizationCredentialsByDomainMock,
+      ).toHaveBeenCalledWith("builder.io");
+      expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
+      expect(result).toEqual(
+        accepted
+          ? {
+              email: null,
+              orgDomain: "builder.io",
+              orgId: "org-builder",
+              identityAssurance: "organization",
+            }
+          : { email: null, orgDomain: null },
+      );
+    },
+  );
+
+  it("accepts opted-in member delegation only for a current organization member", async () => {
+    process.env.A2A_SECRET = "deployment-secret";
+    process.env.APP_URL = "https://receiver.example";
     resolveA2AOrganizationCredentialsByDomainMock.mockResolvedValueOnce({
       orgId: "org-builder",
       orgDomain: "builder.io",
       secret: "org-a2a-secret",
+      a2aMemberDelegationEnabled: true,
     });
     const { verifyA2AToken } = await import("./server.js");
     const token = await signToken("org-a2a-secret", {
-      sub: "bob@builder.io",
+      typ: "agent-native-org-member-delegation",
+      sub: "owner@builder.io",
       org_domain: "builder.io",
+      aud: "https://receiver.example",
+      jti: "delegation-jti",
     });
 
-    const result = await verifyA2AToken(token);
-
-    expect(resolveA2AOrganizationCredentialsByDomainMock).toHaveBeenCalledWith(
-      "builder.io",
+    await expect(verifyA2AToken(token)).resolves.toEqual({
+      email: "owner@builder.io",
+      orgDomain: "builder.io",
+      orgId: "org-builder",
+      identityAssurance: "org-member",
+    });
+    expect(isOrgMemberForA2AMock).toHaveBeenCalledWith(
+      "org-builder",
+      "owner@builder.io",
+      undefined,
     );
+  });
+
+  it("rejects HS512-signed org-member delegation assertions", async () => {
+    delete process.env.A2A_SECRET;
+    process.env.APP_URL = "https://receiver.example";
+    resolveA2AOrganizationCredentialsByDomainMock.mockResolvedValueOnce({
+      orgId: "org-builder",
+      orgDomain: "builder.io",
+      secret: "org-a2a-secret",
+      a2aMemberDelegationEnabled: true,
+    });
+    const { verifyA2AToken } = await import("./server.js");
+    const token = await signToken(
+      "org-a2a-secret",
+      {
+        typ: "agent-native-org-member-delegation",
+        sub: "owner@builder.io",
+        org_domain: "builder.io",
+        aud: "https://receiver.example",
+        jti: "delegation-jti",
+      },
+      "15m",
+      "HS512",
+    );
+
+    await expect(verifyA2AToken(token)).resolves.toEqual({
+      email: null,
+      orgDomain: null,
+    });
     expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
-    expect(result).toEqual({
+  });
+
+  it("rejects an org-member token for a different audience before membership lookup", async () => {
+    delete process.env.A2A_SECRET;
+    process.env.APP_URL = "https://receiver.example";
+    resolveA2AOrganizationCredentialsByDomainMock.mockResolvedValueOnce({
+      orgId: "org-builder",
+      orgDomain: "builder.io",
+      secret: "org-a2a-secret",
+      a2aMemberDelegationEnabled: true,
+    });
+    const { verifyA2AToken } = await import("./server.js");
+    const token = await signToken("org-a2a-secret", {
+      typ: "agent-native-org-member-delegation",
+      sub: "owner@builder.io",
+      org_domain: "builder.io",
+      aud: "https://another-receiver.example",
+      jti: "delegation-jti",
+    });
+
+    await expect(verifyA2AToken(token)).resolves.toEqual({
+      email: null,
+      orgDomain: null,
+    });
+    expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
+  });
+
+  it("rejects an expired org-member token before membership lookup", async () => {
+    delete process.env.A2A_SECRET;
+    process.env.APP_URL = "https://receiver.example";
+    resolveA2AOrganizationCredentialsByDomainMock.mockResolvedValueOnce({
+      orgId: "org-builder",
+      orgDomain: "builder.io",
+      secret: "org-a2a-secret",
+      a2aMemberDelegationEnabled: true,
+    });
+    const { verifyA2AToken } = await import("./server.js");
+    const token = await signToken(
+      "org-a2a-secret",
+      {
+        typ: "agent-native-org-member-delegation",
+        sub: "owner@builder.io",
+        org_domain: "builder.io",
+        aud: "https://receiver.example",
+        jti: "delegation-jti",
+      },
+      Math.floor(Date.now() / 1_000) - 60,
+    );
+
+    await expect(verifyA2AToken(token)).resolves.toEqual({
+      email: null,
+      orgDomain: null,
+    });
+    expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
+  });
+
+  it("keeps member delegation organization-only when the owner has not opted in", async () => {
+    delete process.env.A2A_SECRET;
+    process.env.APP_URL = "https://receiver.example";
+    resolveA2AOrganizationCredentialsByDomainMock.mockResolvedValueOnce({
+      orgId: "org-builder",
+      orgDomain: "builder.io",
+      secret: "org-a2a-secret",
+      a2aMemberDelegationEnabled: false,
+    });
+    const { verifyA2AToken } = await import("./server.js");
+    const token = await signToken("org-a2a-secret", {
+      typ: "agent-native-org-member-delegation",
+      sub: "owner@builder.io",
+      org_domain: "builder.io",
+      aud: "https://receiver.example",
+      jti: "delegation-jti",
+    });
+
+    await expect(verifyA2AToken(token)).resolves.toMatchObject({
       email: null,
       orgDomain: "builder.io",
       orgId: "org-builder",
       identityAssurance: "organization",
     });
+    expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
+  });
+
+  it("keeps delegation organization-only when the asserted email is no longer a member", async () => {
+    delete process.env.A2A_SECRET;
+    process.env.APP_URL = "https://receiver.example";
+    isOrgMemberForA2AMock.mockResolvedValueOnce(false);
+    resolveA2AOrganizationCredentialsByDomainMock.mockResolvedValueOnce({
+      orgId: "org-builder",
+      orgDomain: "builder.io",
+      secret: "org-a2a-secret",
+      a2aMemberDelegationEnabled: true,
+    });
+    const { verifyA2AToken } = await import("./server.js");
+    const token = await signToken("org-a2a-secret", {
+      typ: "agent-native-org-member-delegation",
+      sub: "former-member@builder.io",
+      org_domain: "builder.io",
+      aud: "https://receiver.example",
+      jti: "delegation-jti",
+    });
+
+    await expect(verifyA2AToken(token)).resolves.toMatchObject({
+      email: null,
+      orgDomain: "builder.io",
+      orgId: "org-builder",
+      identityAssurance: "organization",
+    });
+  });
+
+  it("rejects member-delegation tokens signed with the deployment secret", async () => {
+    process.env.A2A_SECRET = "deployment-secret";
+    const { verifyA2AToken } = await import("./server.js");
+    const token = await signToken("deployment-secret", {
+      typ: "agent-native-org-member-delegation",
+      sub: "owner@builder.io",
+      org_domain: "builder.io",
+      jti: "delegation-jti",
+    });
+
+    await expect(verifyA2AToken(token)).resolves.toEqual({
+      email: null,
+      orgDomain: null,
+    });
+    expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
   });
 
   it("binds a domain-only org-secret token to the receiver's local org id", async () => {
@@ -1441,6 +2645,45 @@ describe("verifyA2AToken (exported)", () => {
     expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
   });
 
+  it("reads the channel requester only for a chat channel's shared account", async () => {
+    process.env.A2A_SECRET = "shared-global-secret";
+    resolveA2AOrganizationMetadataByDomainMock.mockResolvedValue({
+      orgId: "org-builder",
+      orgDomain: "builder.io",
+    });
+    const { verifyA2AToken } = await import("./server.js");
+    const channelToken = await signToken("shared-global-secret", {
+      sub: "integration@slack",
+      org_domain: "builder.io",
+      channel_requester: " Alice@Builder.io ",
+    });
+    const personToken = await signToken("shared-global-secret", {
+      sub: "bob@builder.io",
+      org_domain: "builder.io",
+      channel_requester: "alice@builder.io",
+    });
+    const unboundToken = await signToken("shared-global-secret", {
+      sub: "integration@slack",
+      channel_requester: "alice@builder.io",
+    });
+
+    await expect(verifyA2AToken(channelToken)).resolves.toEqual({
+      email: "integration@slack",
+      orgDomain: "builder.io",
+      orgId: "org-builder",
+      channelRequester: "alice@builder.io",
+    });
+    await expect(verifyA2AToken(personToken)).resolves.toEqual({
+      email: "bob@builder.io",
+      orgDomain: "builder.io",
+      orgId: "org-builder",
+    });
+    await expect(verifyA2AToken(unboundToken)).resolves.not.toHaveProperty(
+      "channelRequester",
+    );
+    expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
+  });
+
   it("binds ID-only global tokens to local organization metadata without receiver membership", async () => {
     process.env.A2A_SECRET = "shared-global-secret";
     isOrgMemberForA2AMock.mockResolvedValueOnce(false);
@@ -1574,6 +2817,40 @@ describe("verifyA2AToken (exported)", () => {
     });
   });
 
+  it("uses the configured Vite base path when validating a mounted receiver", async () => {
+    process.env.A2A_SECRET = "shared-global-secret";
+    process.env.APP_URL = "https://workspace.example";
+    delete process.env.APP_BASE_PATH;
+    process.env.VITE_APP_BASE_PATH = "/dispatch";
+    const { verifyA2AToken } = await import("./server.js");
+    const token = await signToken("shared-global-secret", {
+      sub: "alice@builder.io",
+      aud: "https://workspace.example/dispatch",
+    });
+
+    await expect(verifyA2AToken(token)).resolves.toEqual({
+      email: "alice@builder.io",
+      orgDomain: null,
+    });
+  });
+
+  it("preserves the app URL path when no receiver base path is configured", async () => {
+    process.env.A2A_SECRET = "shared-global-secret";
+    process.env.APP_URL = "https://workspace.example/workspace";
+    delete process.env.APP_BASE_PATH;
+    delete process.env.VITE_APP_BASE_PATH;
+    const { verifyA2AToken } = await import("./server.js");
+    const token = await signToken("shared-global-secret", {
+      sub: "alice@builder.io",
+      aud: "https://workspace.example/workspace",
+    });
+
+    await expect(verifyA2AToken(token)).resolves.toEqual({
+      email: "alice@builder.io",
+      orgDomain: null,
+    });
+  });
+
   it("preserves an explicit receiver base path ending in /a2a", async () => {
     process.env.A2A_SECRET = "shared-global-secret";
     process.env.APP_URL = "https://workspace.example";
@@ -1655,6 +2932,37 @@ async function mountedA2AApprovalHandler(
   );
   if (!route) throw new Error("A2A approval route was not mounted");
   return route.handler;
+}
+
+type PeerEvent = {
+  method: string;
+  headers: Record<string, string>;
+  path: string;
+  context: Record<string, unknown>;
+  body: unknown;
+  node?: {
+    req: {
+      headers: Record<string, string>;
+      socket: { remoteAddress: string };
+    };
+  };
+  _status?: number;
+};
+
+function peerEvent(
+  remoteAddress: string,
+  headers: Record<string, string>,
+  body: unknown = { jsonrpc: "2.0", id: 1, method: "tasks/get", params: {} },
+): PeerEvent {
+  const allHeaders = { host: "localhost:8080", ...headers };
+  return {
+    method: "POST",
+    headers: allHeaders,
+    path: "/",
+    context: {},
+    body,
+    node: { req: { headers: allHeaders, socket: { remoteAddress } } },
+  };
 }
 
 function postEvent(headers: Record<string, string>): any {

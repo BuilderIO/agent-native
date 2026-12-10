@@ -56,7 +56,7 @@ export interface FrameworkToolsOption {
    *  `check-provider-key`,
    *  `manage-provider-key-policy`, `manage-builder-connection`,
    *  `get-provider-models`, `manage-provider-models`,
-   *  `list-model-providers`. */
+   *  `list-model-providers`, `describe-models`. */
   chat?: boolean;
   email?: boolean;
   emailCatalog?: boolean;
@@ -196,6 +196,10 @@ export const CORE_ACTION_GROUPS: Record<string, FrameworkToolGroup> = {
   "list-sign-in-methods": "orgAdministration",
   "explain-access": "orgAdministration",
   "offboard-member": "orgAdministration",
+  "list-organization-members": "orgAdministration",
+  "invite-organization-member": "orgAdministration",
+  "change-organization-member-role": "orgAdministration",
+  "cancel-organization-invitation": "orgAdministration",
   "get-file-storage": "orgAdministration",
   "manage-file-storage": "orgAdministration",
   "manage-service-providers": "orgAdministration",
@@ -223,10 +227,16 @@ export const CORE_ACTION_GROUPS: Record<string, FrameworkToolGroup> = {
   "get-labs": "labs",
   "get-lab-states": "labs",
   "set-lab": "labs",
+  "get-labs-show-all": "labs",
+  "set-labs-show-all": "labs",
   "get-chatgpt-subscription-status": "chat",
   "disconnect-chatgpt-subscription": "chat",
   "list-chatgpt-subscription-accounts": "chat",
   "select-chatgpt-subscription-account": "chat",
+  "get-t3-code-status": "chat",
+  "disconnect-t3-code": "chat",
+  "check-t3-code-address": "chat",
+  "search-t3-code-threads": "chat",
   "preview-secret-removal": "chat",
   "list-api-keys": "chat",
   "delete-api-key": "chat",
@@ -236,6 +246,7 @@ export const CORE_ACTION_GROUPS: Record<string, FrameworkToolGroup> = {
   "get-provider-models": "chat",
   "manage-provider-models": "chat",
   "list-model-providers": "chat",
+  "describe-models": "chat",
   "get-experiments": "labs",
   "set-experiment": "labs",
 
@@ -247,8 +258,10 @@ export const CORE_ACTION_GROUPS: Record<string, FrameworkToolGroup> = {
   "list-automations": "automation",
   "list-automation-events": "automation",
   "manage-automation": "automation",
+  "search-automation-accounts": "automation",
   "get-usage-alerts": "automation",
   "manage-usage-alert": "automation",
+  "archive-notification": "automation",
   "get-usage-metrics": "automation",
   "get-usage-insights": "automation",
   "get-usage-run": "automation",
@@ -261,7 +274,11 @@ export const CORE_ACTION_GROUPS: Record<string, FrameworkToolGroup> = {
   "context-pin": "contextXray",
   "context-evict": "contextXray",
   "context-restore": "contextXray",
+  "context-leave-out-list": "contextXray",
+  "context-leave-out-set": "contextXray",
   "context-report": "contextXray",
+  "context-compact": "contextXray",
+  "context-compaction-get": "contextXray",
 
   "get-localization-preference": "localization",
   "set-localization-preference": "localization",
@@ -273,6 +290,8 @@ export const CORE_ACTION_GROUPS: Record<string, FrameworkToolGroup> = {
   "change-password": "userProfile",
   "request-privacy-right": "userProfile",
   "change-appearance": "userProfile",
+  "get-theme-family": "userProfile",
+  "set-theme-family": "userProfile",
 
   "list-audit-events": "audit",
   "get-audit-event": "audit",
@@ -285,6 +304,10 @@ export const CORE_ACTION_GROUPS: Record<string, FrameworkToolGroup> = {
 
   "export-resource-pack": "resources",
   "import-resource-pack": "resources",
+  "get-skill-choices": "resources",
+  "get-skill-choice-counts": "resources",
+  "set-skill-switch": "resources",
+  "set-skill-mark": "resources",
 
   "create-resource-version": "history",
   "list-resource-versions": "history",
@@ -333,6 +356,7 @@ export const CORE_ACTION_GROUPS: Record<string, FrameworkToolGroup> = {
   "list-resource-suggestions": "review",
   "get-resource-suggestion": "review",
   "decide-resource-suggestion": "review",
+  "reopen-resource-suggestion": "review",
 };
 
 interface FrameworkGrouped {

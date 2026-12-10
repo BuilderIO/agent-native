@@ -7,6 +7,8 @@ import {
   assertAgentNativePackageManifest,
   type AgentNativePackageManifest,
 } from "../package-lifecycle/manifest.js";
+import { shimSpawnTarget } from "./process.js";
+import { resolveTarExecutable } from "./tar-command.js";
 
 export interface PackageLifecycleIO {
   out(message: string): void;
@@ -166,11 +168,21 @@ export async function loadLifecyclePackage(
     path.join(os.tmpdir(), "agent-native-package-inspect-"),
   );
   try {
-    const packed = spawn(
-      "npm",
-      ["pack", name, "--ignore-scripts", "--json", "--pack-destination", stage],
-      { cwd, encoding: "utf8", stdio: "pipe" },
-    );
+    const [npm, npmArgs, shell, shimEnv] = shimSpawnTarget("npm", [
+      "pack",
+      name,
+      "--ignore-scripts",
+      "--json",
+      "--pack-destination",
+      stage,
+    ]);
+    const packed = spawn(npm, npmArgs, {
+      cwd,
+      encoding: "utf8",
+      stdio: "pipe",
+      shell,
+      ...(shimEnv ? { env: { ...process.env, ...shimEnv } } : {}),
+    });
     if (packed.status !== 0) {
       throw new Error(`Unable to download package metadata for '${name}'`);
     }
@@ -184,7 +196,7 @@ export async function loadLifecyclePackage(
       );
     }
     const archive = path.join(stage, filename);
-    const listed = spawn("tar", ["-tzf", archive], {
+    const listed = spawn(resolveTarExecutable(), ["-tzf", archive], {
       cwd,
       encoding: "utf8",
       stdio: "pipe",
@@ -208,7 +220,7 @@ export async function loadLifecyclePackage(
       throw new Error(`Package archive for '${name}' contains an unsafe path`);
     }
     const extracted = spawn(
-      "tar",
+      resolveTarExecutable(),
       [
         "-xzf",
         archive,
@@ -361,7 +373,6 @@ function planAdd(
   }
   const changes: Change[] = [
     textChange(
-      targetRoot,
       packageJsonPath,
       `${JSON.stringify(pkg, null, 2)}\n`,
       "dependency",
@@ -392,7 +403,7 @@ function planAdd(
     const next = current.includes(contribution)
       ? current
       : `${current.trimEnd()}\n\n${contribution}\n`;
-    changes.push(textChange(targetRoot, schemaPath, next, "schema"));
+    changes.push(textChange(schemaPath, next, "schema"));
   }
 
   const ownedPaths: string[] = [];
@@ -439,7 +450,6 @@ function planAdd(
   };
   changes.push(
     textChange(
-      targetRoot,
       provenancePath,
       `${JSON.stringify(provenance, null, 2)}\n`,
       "provenance",
@@ -535,7 +545,6 @@ function planEject(
   consumer.dependencies[loaded.manifest.name] = "workspace:*";
   changes.push(
     textChange(
-      workspaceRoot,
       consumerPackageJson,
       `${JSON.stringify(consumer, null, 2)}\n`,
       "dependency",
@@ -625,7 +634,6 @@ function collisionCheckedBuffer(
 }
 
 function textChange(
-  root: string,
   target: string,
   content: string,
   kind: Change["kind"],
@@ -755,9 +763,14 @@ async function applyTransaction(
       fs.renameSync(path.join(stage, String(index)), change.path);
     }
     const packageManager = detectPackageManager(installRoot);
-    const result = spawn(packageManager, ["install"], {
+    const [command, args, shell, shimEnv] = shimSpawnTarget(packageManager, [
+      "install",
+    ]);
+    const result = spawn(command, args, {
       cwd: installRoot,
       stdio: "inherit",
+      shell,
+      ...(shimEnv ? { env: { ...process.env, ...shimEnv } } : {}),
     });
     if (result.status !== 0) {
       throw new Error(

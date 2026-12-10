@@ -3,8 +3,24 @@ import { describe, expect, it } from "vitest";
 import { S3MultipartStartError } from "../server/lib/s3-upload-provider.js";
 import { classifyInitialUploadFailure } from "./create-recording.js";
 import { createRecordingSchema } from "./lib/create-recording-schema";
+import { failStorageSetupRequired } from "./lib/storage-setup-error";
 
 describe("create-recording schema", () => {
+  it("keeps resumable setup failures as typed action errors", () => {
+    let failure: unknown;
+    try {
+      failStorageSetupRequired();
+    } catch (error) {
+      failure = error;
+    }
+
+    expect(failure).toMatchObject({
+      actionContractError: true,
+      errorCode: "storage_setup_required",
+      statusCode: 503,
+    });
+  });
+
   it("classifies initial multipart startup failures separately", () => {
     expect(
       classifyInitialUploadFailure(new S3MultipartStartError(503)),
@@ -38,6 +54,36 @@ describe("create-recording schema", () => {
     ).toEqual({
       failureCode: "multipart_start_failed",
       failureStage: "multipart_start",
+    });
+  });
+
+  it("keeps the gateway's step, attempts and trace id on a start failure", () => {
+    const gatewayError = Object.assign(
+      new Error(
+        "Builder.io signed-URL request failed (502): HTML error page returned instead of JSON",
+      ),
+      {
+        name: "BuilderGatewayError",
+        step: "signed_url",
+        status: 502,
+        attempts: 3,
+        isHtml: true,
+        traceIds: ["trace-1", "trace-2", "trace-3"],
+        headers: { server: "Google Frontend" },
+      },
+    );
+
+    expect(classifyInitialUploadFailure(gatewayError)).toEqual({
+      failureCode: "multipart_start_failed",
+      failureStage: "multipart_start",
+      httpStatus: 502,
+      gateway: {
+        step: "signed_url",
+        status: 502,
+        attempts: 3,
+        traceId: "trace-3",
+        server: "Google Frontend",
+      },
     });
   });
 
@@ -152,6 +198,18 @@ describe("create-recording schema", () => {
     });
 
     expect(parsed.success).toBe(true);
+  });
+
+  it("accepts only a lowercase hex SHA-256 as the source fingerprint", () => {
+    expect(
+      createRecordingSchema.safeParse({ sourceHeadSha256: "0f".repeat(32) })
+        .success,
+    ).toBe(true);
+    for (const value of ["0F".repeat(32), "0f".repeat(31), "not-a-hash"]) {
+      expect(
+        createRecordingSchema.safeParse({ sourceHeadSha256: value }).success,
+      ).toBe(false);
+    }
   });
 
   it("normalizes the recorder platform", () => {

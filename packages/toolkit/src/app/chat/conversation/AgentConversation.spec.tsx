@@ -67,6 +67,76 @@ describe("AgentConversationMessageView", () => {
     expect(alert?.hasAttribute("data-an-mask")).toBe(false);
   });
 
+  it("holds the reader's position during new output until they jump to the bottom", () => {
+    let height = 720;
+    const history = [
+      { id: "assistant-1", role: "assistant", text: "Earlier reply." },
+    ] as const;
+    const render = (withReply = false) => {
+      act(() =>
+        root.render(
+          <AgentConversation
+            messages={
+              withReply
+                ? [
+                    ...history,
+                    {
+                      id: "assistant-2",
+                      role: "assistant",
+                      text: "New reply.",
+                    },
+                  ]
+                : [...history]
+            }
+          />,
+        ),
+      );
+    };
+    render();
+
+    const viewport = container.querySelector<HTMLElement>('[role="region"]');
+    const transcript = viewport?.querySelector<HTMLElement>('[role="log"]');
+    if (!viewport || !transcript) {
+      throw new Error(
+        "The conversation scroll region and log must be rendered.",
+      );
+    }
+    Object.defineProperty(viewport, "clientHeight", { value: 240 });
+    Object.defineProperty(viewport, "scrollHeight", { get: () => height });
+    vi.spyOn(viewport, "getBoundingClientRect").mockImplementation(
+      () => new DOMRect(0, 0, 320, 240),
+    );
+    vi.spyOn(transcript, "getBoundingClientRect").mockImplementation(
+      () => new DOMRect(0, -viewport.scrollTop, 320, height),
+    );
+    const jumpButton = () =>
+      container.querySelector<HTMLButtonElement>("button[aria-label]");
+
+    render();
+    expect(viewport.scrollTop).toBe(480);
+    expect(jumpButton()).toBeNull();
+
+    act(() => {
+      viewport.scrollTop = 120;
+      viewport.dispatchEvent(new Event("scroll"));
+    });
+    expect(jumpButton()).toBeTruthy();
+    expect(
+      viewport.classList.contains("message-scroller-viewport--top-fade"),
+    ).toBe(true);
+    expect(
+      container.querySelector(".bg-gradient-to-b.from-background"),
+    ).toBeNull();
+    height = 960;
+    render(true);
+    expect(viewport.scrollTop).toBe(120);
+
+    act(() => jumpButton()?.click());
+    expect(viewport.scrollTop).toBe(720);
+    expect(jumpButton()).toBeNull();
+    expect(document.activeElement).toBe(viewport);
+  });
+
   it.each(["errored", "completed"] as const)(
     "masks only errored conversation tool diagnostics (%s)",
     (state) => {
@@ -116,7 +186,9 @@ describe("AgentConversationMessageView", () => {
       id: "example-renderer",
       match: "example-tool",
       Component: ({ context }) => (
-        <div data-testid="example-renderer">{context.resultText}</div>
+        <div data-testid="example-renderer">
+          Custom renderer: {context.resultText}
+        </div>
       ),
     });
     act(() =>
@@ -144,10 +216,58 @@ describe("AgentConversationMessageView", () => {
     expect(container.querySelector('[data-testid="example-renderer"]')).toBe(
       null,
     );
+    expect(container.textContent).not.toContain("Custom renderer:");
+    expect(container.querySelector("pre span")?.textContent).toBe(
+      "Example Document failed.",
+    );
     expect(
       container.querySelector("pre span")?.hasAttribute("data-an-mask"),
     ).toBe(true);
   });
+
+  it.each([
+    ["running", "running"],
+    ["activity", "running"],
+    ["completed", "completed"],
+  ] as const)(
+    "passes %s status to conversation custom renderers as %s",
+    (state, status) => {
+      registerToolRenderer({
+        id: "example-status-renderer",
+        match: "example-status-tool",
+        Component: ({ context }) => (
+          <div data-testid="example-tool-status" data-status={context.status} />
+        ),
+      });
+      act(() =>
+        root.render(
+          <AgentConversationMessageView
+            message={{
+              id: "message-status",
+              role: "assistant",
+              parts: [
+                {
+                  id: "tool-status",
+                  type: "tool",
+                  tool: {
+                    id: "tool-status",
+                    name: "example-status-tool",
+                    state,
+                  },
+                },
+              ],
+            }}
+          />,
+        ),
+      );
+
+      expect(
+        container
+          .querySelector('[data-testid="example-tool-status"]')
+          ?.getAttribute("data-status"),
+      ).toBe(status);
+    },
+  );
 
   it.each(["errored", "completed"] as const)(
     "blocks only an errored tool's MCP App from replays (%s)",

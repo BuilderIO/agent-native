@@ -5,6 +5,7 @@ import {
   getCookie,
   getHeader,
   getQuery,
+  normalizeRoute,
   setCookie,
   setResponseHeader,
 } from "h3";
@@ -12,12 +13,16 @@ import {
 import { getDbExec, type DbExec } from "../db/client.js";
 import { ensureColumnExists, ensureTableExists } from "../db/ddl-guard.js";
 import { defineStore } from "../db/store-registry.js";
+import { AGENT_SIDEBAR_QUERY_PARAM } from "../shared/agent-sidebar-url.js";
+import { BROWSER_TAB_QUERY_PARAM } from "../shared/browser-tab-url.js";
 import {
   EMBED_MODE_QUERY_PARAM,
   EMBED_SESSION_COOKIE,
   EMBED_TARGET_HEADER,
   EMBED_TARGET_QUERY_PARAM,
   EMBED_TOKEN_QUERY_PARAM,
+  MCP_APP_CHAT_BRIDGE_QUERY_PARAM,
+  MCP_DIRECTORY_WIDGET_QUERY_PARAM,
   MCP_DIRECTORY_WIDGET_WRITE_CAPABILITY_MAX_AGE_MS,
   canRenewMcpDirectoryWidgetCapabilityScope,
   isMcpDirectoryWidgetCapabilityScope,
@@ -26,12 +31,22 @@ import {
   MCP_DIRECTORY_WIDGET_WRITE_CAPABILITY_MAX_LENGTH,
 } from "../shared/embed-auth.js";
 import { normalizeAppPath } from "../shared/sign-in-journey.js";
-import { getConfiguredAppBasePath } from "./app-base-path.js";
+import {
+  isWorkspaceAppChatScope,
+  workspaceAppChatAllowsRequest,
+} from "../shared/workspace-app-chat-capability.js";
+import {
+  getConfiguredAppBasePath,
+  normalizeAppBasePath,
+} from "./app-base-path.js";
 import { resolveAuthCookieNamespace } from "./cookie-namespace.js";
 import { getWorkspaceA2ADerivedSecret } from "./derived-secret.js";
+import {
+  getEmbedSessionOrigin,
+  resolveEmbedRequestOrigin,
+} from "./embed-request-origin.js";
 import { isHttpsRequest } from "./https-request.js";
 import { getRequestContext } from "./request-context.js";
-import { getForwardedRequestHostname } from "./request-origin.js";
 
 const TOKEN_KIND = "agent-native-embed-session";
 const DEFAULT_TOKEN_TTL_SECONDS = 60 * 60;
@@ -40,6 +55,15 @@ const MCP_DIRECTORY_WIDGET_RENEWAL_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const EMBED_CAPABILITY_SCOPE_PREFIX = "capability:";
 const CONTROL_CHARS = new RegExp("[\\u0000-\\u001f\\u007f]");
 const OPEN_ROUTE_PATH = "/_agent-native/open";
+const EMBED_PRESENTATION_QUERY_PARAMS = new Set([
+  EMBED_MODE_QUERY_PARAM,
+  EMBED_TOKEN_QUERY_PARAM,
+  EMBED_TARGET_QUERY_PARAM,
+  MCP_APP_CHAT_BRIDGE_QUERY_PARAM,
+  MCP_DIRECTORY_WIDGET_QUERY_PARAM,
+  AGENT_SIDEBAR_QUERY_PARAM,
+  BROWSER_TAB_QUERY_PARAM,
+]);
 const OPEN_ROUTE_VIEW_PATHS: Record<string, string> = {
   ask: "/",
   calendar: "/",
@@ -78,6 +102,8 @@ let _devSigningKey: string | undefined;
 
 export interface EmbedSessionTicketInput {
   ownerEmail: string;
+  /** Full HTTP(S) origin, including non-default ports; hostname-only audiences are refused. */
+  audienceHost?: string;
   orgId?: string | null;
   targetPath: string;
   scope?: string | null;
@@ -112,6 +138,7 @@ export type EmbedSessionTicketConsumeOutcome =
   | "expired"
   | "identity-mismatch"
   | "org-mismatch"
+  | "audience-mismatch"
   | "consumption-race"
   | "invalid-row"
   | "revoked"
@@ -130,6 +157,7 @@ export interface EmbedSessionTicketConsumeDiagnostic {
 }
 
 export interface ConsumeEmbedSessionTicketOptions {
+  audienceHost?: string;
   expectedOwnerEmail?: string | null;
   expectedOrgId?: string | null;
   allowCapabilityIdentityMismatch?: boolean;
@@ -152,6 +180,7 @@ export interface EmbedSessionTokenClaims {
   orgId?: string;
   targetPath: string;
   audienceHost?: string;
+  audienceBasePath?: string;
   scope?: string;
   iat: number;
   issuedAtMs?: number;
@@ -170,11 +199,12 @@ export type ResolvedEmbedSession = {
   token: string;
   targetPath: string;
   scope?: string;
+  sessionId?: string;
 };
 
 export function isEmbedCapabilityScope(
   scope: string | undefined | null,
-): boolean {
+): scope is `${typeof EMBED_CAPABILITY_SCOPE_PREFIX}${string}` {
   return (
     typeof scope === "string" && scope.startsWith(EMBED_CAPABILITY_SCOPE_PREFIX)
   );
@@ -235,6 +265,21 @@ export const embedSessionsStore = defineStore({
             owner_hash TEXT PRIMARY KEY,
             revoked_before BIGINT NOT NULL
           )`,
+        );
+      },
+    },
+    {
+      name: "ticket-audience",
+      run: async () => {
+        await ensureColumnExists(
+          "agent_native_embed_tickets",
+          "audience_host",
+          "ALTER TABLE agent_native_embed_tickets ADD COLUMN audience_host TEXT",
+        );
+        await ensureColumnExists(
+          "agent_native_embed_tickets",
+          "audience_base_path",
+          "ALTER TABLE agent_native_embed_tickets ADD COLUMN audience_base_path TEXT",
         );
       },
     },
@@ -450,7 +495,9 @@ function pathnameFromPath(path: string): string | null {
   const normalized = normalizeEmbedTargetPath(path);
   if (!normalized) return null;
   try {
-    return new URL(normalized, "http://agent-native.invalid").pathname;
+    return normalizeRoute(
+      new URL(normalized, "http://agent-native.invalid").pathname,
+    );
   } catch {
     return null;
   }
@@ -608,39 +655,36 @@ function requestUrlFromEvent(event: H3Event): string {
 }
 
 function requestPathname(event: H3Event): string | null {
-  const raw = requestUrlFromEvent(event);
-  try {
-    const pathname = new URL(raw, "http://agent-native.invalid").pathname;
-    return stripConfiguredBasePath(pathname);
-  } catch {
+  const mountedPathname = event.context?._mountedPathname;
+  const pathname =
+    typeof mountedPathname === "string" && mountedPathname
+      ? mountedPathname
+      : event.url.pathname;
+  const base = getConfiguredAppBasePath();
+  if (base && pathname !== base && !pathname.startsWith(`${base}/`)) {
     return null;
   }
+  return stripConfiguredBasePath(pathname);
 }
 
-function headerTargetPathname(event: H3Event): string | null {
-  const direct =
-    (event as any).request?.headers?.get?.(EMBED_TARGET_HEADER) ??
-    (event as any).headers?.get?.(EMBED_TARGET_HEADER) ??
-    (event as any).node?.req?.headers?.[EMBED_TARGET_HEADER] ??
-    (event as any).node?.req?.headers?.[EMBED_TARGET_HEADER.toLowerCase()];
-  if (typeof direct === "string") return pathnameFromPath(direct);
-  try {
-    const raw = getHeader(event, EMBED_TARGET_HEADER);
-    if (typeof raw === "string") return pathnameFromPath(raw);
-    const queryValue = getQuery(event)?.[EMBED_TARGET_QUERY_PARAM];
-    const queryTarget = Array.isArray(queryValue) ? queryValue[0] : queryValue;
-    return typeof queryTarget === "string"
-      ? pathnameFromPath(queryTarget)
-      : null;
-  } catch {
-    return null;
-  }
+function requestUrl(event: H3Event): URL | null {
+  const request: { url?: URL } = event;
+  return request.url ?? null;
 }
 
-function requestHostname(event: H3Event): string | null {
+function requestMethod(event: H3Event): string {
+  const request: {
+    req?: { method?: string | undefined } | undefined;
+    node?: { req?: { method?: string | undefined } | undefined } | undefined;
+  } = event;
+  return request.req?.method ?? request.node?.req?.method ?? "GET";
+}
+
+function requestOrigin(event: H3Event): string | null {
   try {
-    return getForwardedRequestHostname(event);
+    return resolveEmbedRequestOrigin(event);
   } catch {
+    // coercion-ok: invalid authority cannot authenticate an embed session.
     return null;
   }
 }
@@ -652,6 +696,32 @@ function normalizedHostname(
   return normalized || null;
 }
 
+interface EmbedTicketAudience {
+  // The historical field and SQL column now carry the complete origin.
+  audienceHost: string;
+  audienceBasePath: string;
+}
+
+function ticketAudience(audienceHost?: string): EmbedTicketAudience | null {
+  const normalized = normalizedOrigin(audienceHost ?? getEmbedSessionOrigin());
+  if (!normalized) return null;
+  return {
+    audienceHost: normalized,
+    audienceBasePath: getConfiguredAppBasePath(),
+  };
+}
+
+function ticketMatchesAudience(
+  row: Record<string, unknown>,
+  audience: EmbedTicketAudience | null,
+): boolean {
+  return (
+    !!audience &&
+    row.audience_host === audience.audienceHost &&
+    row.audience_base_path === audience.audienceBasePath
+  );
+}
+
 function isFirstPartyAppHostname(hostname: string | null): boolean {
   return Boolean(
     !hostname ||
@@ -661,97 +731,316 @@ function isFirstPartyAppHostname(hostname: string | null): boolean {
 }
 
 function isFirstPartyAppRequest(event: H3Event): boolean {
-  return isFirstPartyAppHostname(normalizedHostname(requestHostname(event)));
+  const origin = requestOrigin(event);
+  return isFirstPartyAppHostname(
+    origin ? normalizedHostname(new URL(origin).hostname) : null,
+  );
 }
 
-function embedTokenMatchesHostname(
-  hostname: string | null | undefined,
+function normalizedOrigin(origin: string | null | undefined): string | null {
+  if (!origin || !URL.canParse(origin)) return null;
+  const url = new URL(origin);
+  if (
+    (url.protocol !== "http:" && url.protocol !== "https:") ||
+    url.username ||
+    url.password ||
+    url.pathname !== "/" ||
+    url.search ||
+    url.hash
+  )
+    return null;
+  return url.origin;
+}
+
+function embedTokenMatchesOrigin(
+  origin: string | null | undefined,
   claims: EmbedSessionTokenClaims,
 ): boolean {
-  const requestHostname = normalizedHostname(hostname);
-  return claims.audienceHost === undefined
-    ? !isFirstPartyAppHostname(requestHostname)
-    : normalizedHostname(claims.audienceHost) === requestHostname;
+  const basePath = getConfiguredAppBasePath();
+  if ((claims.audienceBasePath ?? "") !== basePath) return false;
+  const requestAudience = normalizedOrigin(origin);
+  return (
+    requestAudience !== null &&
+    normalizedOrigin(claims.audienceHost) === requestAudience
+  );
 }
 
 function embedTokenMatchesRequestAudience(
   event: H3Event,
   claims: EmbedSessionTokenClaims,
 ): boolean {
-  return embedTokenMatchesHostname(requestHostname(event), claims);
+  return embedTokenMatchesOrigin(requestOrigin(event), claims);
 }
 
-function referrerTargetPathname(event: H3Event): string | null {
-  let raw: string | null =
-    (event as any).request?.headers?.get?.("referer") ??
-    (event as any).request?.headers?.get?.("referrer") ??
-    (event as any).headers?.get?.("referer") ??
-    (event as any).headers?.get?.("referrer") ??
-    (event as any).node?.req?.headers?.referer ??
-    (event as any).node?.req?.headers?.referrer ??
-    null;
-  try {
-    raw =
-      raw ??
-      getHeader(event, "referer") ??
-      getHeader(event, "referrer") ??
-      null;
-  } catch {
-    raw = raw ?? null;
+function isEmbedDocumentPath(pathname: string): boolean {
+  return (
+    pathname !== "/api" &&
+    !pathname.startsWith("/api/") &&
+    (pathname === OPEN_ROUTE_PATH ||
+      (pathname !== "/_agent-native" &&
+        !pathname.startsWith("/_agent-native/")))
+  );
+}
+
+function matchesEmbedTargetQuery(
+  current: URL,
+  target: URL,
+  currentPathname: string,
+): boolean {
+  const expected = new URLSearchParams(target.search);
+  const redirectedOpen =
+    target.pathname === OPEN_ROUTE_PATH && currentPathname !== OPEN_ROUTE_PATH;
+  const requiredKeys = new Set(redirectedOpen ? [] : expected.keys());
+  if (redirectedOpen) {
+    const to = normalizeEmbedTargetPath(expected.get("to"));
+    if (to) {
+      const destination = new URL(to, "http://agent-native.invalid");
+      for (const key of new Set(destination.searchParams.keys())) {
+        requiredKeys.add(key);
+        expected.delete(key);
+        for (const value of destination.searchParams.getAll(key))
+          expected.append(key, value);
+      }
+    }
   }
-  if (!raw) return null;
-  const hostname = requestHostname(event);
-  if (!hostname || !URL.canParse(raw)) return null;
-  const referrer = new URL(raw);
-  if (
-    (referrer.protocol !== "http:" && referrer.protocol !== "https:") ||
-    referrer.hostname.toLowerCase().replace(/\.$/, "") !== hostname
-  ) {
-    return null;
+  const keys = new Set([...current.searchParams.keys(), ...requiredKeys]);
+  // Open redirects move top-level navigation selectors into application state;
+  // selectors in the destination URL remain part of the signed target.
+  for (const key of keys) {
+    if (EMBED_PRESENTATION_QUERY_PARAMS.has(key)) continue;
+    const actual = current.searchParams.getAll(key);
+    const wanted = expected.getAll(key);
+    if (
+      actual.length !== wanted.length ||
+      actual.some((value, index) => value !== wanted[index])
+    ) {
+      return false;
+    }
   }
-  return pathnameFromPath(`${referrer.pathname}${referrer.search}`);
+  return true;
 }
 
 export function requestMatchesEmbedTarget(
   event: H3Event,
   targetPath: string,
 ): boolean {
-  const allowed = allowedEmbedTargetPathnames(targetPath);
-  if (allowed.size === 0) return false;
-
-  const current = requestPathname(event);
-  if (current && allowed.has(current)) return true;
-
-  const headerTarget = headerTargetPathname(event);
-  if (headerTarget && allowed.has(headerTarget)) return true;
-
-  const referrerTarget = referrerTargetPathname(event);
-  return !!referrerTarget && allowed.has(referrerTarget);
+  const current = requestUrl(event);
+  const pathname = requestPathname(event);
+  const target = normalizeEmbedTargetPath(targetPath);
+  if (!current || !pathname || !target || !isEmbedDocumentPath(pathname))
+    return false;
+  if (!allowedEmbedTargetPathnames(target).has(pathname)) return false;
+  return matchesEmbedTargetQuery(
+    current,
+    new URL(target, "http://agent-native.invalid"),
+    pathname,
+  );
 }
 
-function isEmbedRuntimeRequest(event: H3Event): boolean {
+function isEmbedCapabilityRuntimeRequest(
+  event: H3Event,
+  scope: string,
+): boolean {
   const pathname = requestPathname(event);
+  if (!pathname) return false;
+  if (
+    ["/_agent-native/actions", "/_agent-native/webmcp/actions"].some(
+      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+    )
+  )
+    return true;
+  const method = requestMethod(event);
   return (
-    !!pathname &&
-    (pathname === "/api" ||
-      pathname.startsWith("/api/") ||
-      pathname.startsWith("/@") ||
-      pathname.startsWith("/app/") ||
-      pathname.startsWith("/node_modules/") ||
-      pathname.startsWith("/packages/") ||
-      pathname === "/_agent-native" ||
-      pathname.startsWith("/_agent-native/"))
+    (scope.startsWith("capability:visual-edit:design:") ||
+      isMcpDirectoryWidgetCapabilityScope(scope)) &&
+    method === "GET" &&
+    (pathname === "/_agent-native/webmcp/manifest" ||
+      pathname === "/_agent-native/webmcp/manifest/")
   );
 }
 
 function isEmbedStaticRuntimeRequest(event: H3Event): boolean {
   const pathname = requestPathname(event);
+  if (!pathname) return false;
   return (
-    !!pathname &&
-    (pathname.startsWith("/@") ||
-      pathname.startsWith("/app/") ||
-      pathname.startsWith("/node_modules/") ||
-      pathname.startsWith("/packages/"))
+    pathname === "/@react-refresh" ||
+    pathname.startsWith("/@vite/") ||
+    pathname.startsWith("/@id/") ||
+    pathname.startsWith("/@fs/") ||
+    (["/assets/", "/app/", "/node_modules/", "/packages/"].some((prefix) =>
+      pathname.startsWith(prefix),
+    ) &&
+      /\.(?:[cm]?[jt]sx?|css|json|wasm|woff2?|ttf|otf|svg|png|jpe?g|gif|webp|ico|map)$/.test(
+        pathname,
+      ))
+  );
+}
+
+/**
+ * A session an MCP host's side panel opens the whole app with, for a verified
+ * user. It acts as that user in the app, as a signed-in browser does.
+ */
+export const FULL_APP_EMBED_SCOPE = "full-app";
+
+const FULL_APP_DENIED_PREFIXES = [
+  // Approvals and the MCP surface: the host's agent can steer the panel, so
+  // it must never approve its own calls or mint more credentials there.
+  "/mcp",
+  "/_agent-native/mcp",
+  "/_agent-native/a2a",
+  "/_agent-native/oauth",
+  "/_agent-native/identity",
+  "/_agent-native/sign-in",
+  "/_agent-native/signup",
+  "/_agent-native/login",
+  "/_agent-native/env-vars",
+  "/_agent-native/sql",
+  "/_agent-native/db",
+  "/_agent-native/dev",
+  "/_agent-native/debug",
+  // Stored secrets, the user's own browser, and local processes.
+  "/_agent-native/secrets",
+  "/_agent-native/browser-sessions",
+  "/_agent-native/process-run",
+  "/_agent-native/sandbox",
+  "/_agent-native/agent-terminal-info",
+  "/_agent-native/available-clis",
+  "/_agent-native/agent-chat/save-key",
+  "/_agent-native/agent-chat/_process-run",
+  // OAuth starts and callbacks change state on GET: they set flow state and
+  // cookies, then hand the browser to a provider.
+  "/_agent-native/connections/oauth",
+  "/_agent-native/google/auth-url",
+  "/_agent-native/google/callback",
+  "/_agent-native/google/add-account",
+  "/_agent-native/builder/connect",
+  "/_agent-native/builder/callback",
+  "/_agent-native/builder/provision",
+  "/_agent-native/builder/relay",
+  "/_agent-native/auth/ba/callback",
+  "/_agent-native/auth/ba/oauth2",
+  "/_agent-native/auth/desktop-exchange",
+  "/_agent-native/integrations/remote",
+  // Consumes a one-time ticket and sets a session cookie on GET.
+  "/_agent-native/embed/start",
+];
+const FULL_APP_EMBED_ERROR_ROUTE = "/_agent-native/mcp/embed-error";
+// Reads stay open here; changing an account, connection, org, model key or
+// stored setting needs a login.
+const FULL_APP_READ_ONLY_PREFIXES = [
+  "/_agent-native/auth",
+  "/_agent-native/embed",
+  "/_agent-native/org",
+  "/_agent-native/connections",
+  "/_agent-native/integrations",
+  "/_agent-native/google",
+  "/_agent-native/builder",
+  "/_agent-native/agent-engine",
+  "/_agent-native/agent-model-defaults",
+  "/_agent-native/agent-loop-settings",
+  "/_agent-native/settings",
+  "/_agent-native/env-status",
+  "/_agent-native/credential-probe",
+  // Automations run later as the owner, outside this panel.
+  "/_agent-native/automations",
+  // The app's own agent runs as the owner, and its runs, queued prompts and
+  // background continuations carry no mark of this panel; the host's agent
+  // works the panel instead.
+  "/_agent-native/agent-chat",
+];
+
+// OAuth starts, callbacks, connects and disconnects change the owner's
+// connected accounts, some of them on GET, wherever an app mounts them:
+// `/_agent-native/zoom/disconnect`, `/api/auth/google-calendar`.
+const FULL_APP_DENIED_SEGMENTS = new Set([
+  "oauth",
+  "callback",
+  "connect",
+  "disconnect",
+  "auth-url",
+  "add-account",
+]);
+// App routes that store credentials by name, such as a template's
+// `PUT /api/pylon/key`; a panel can read them but not write them.
+const FULL_APP_READ_ONLY_SEGMENTS = new Set([
+  "key",
+  "keys",
+  "api-key",
+  "api-keys",
+  "secret",
+  "secrets",
+  "token",
+  "tokens",
+  "credential",
+  "credentials",
+  "password",
+  "passwords",
+]);
+
+function underPrefix(pathname: string, prefix: string): boolean {
+  return pathname === prefix || pathname.startsWith(`${prefix}/`);
+}
+
+export function fullAppEmbedAllowsRequest(
+  pathname: string,
+  method: string,
+): boolean {
+  // A dot segment or backslash could step from an allowed path to a denied one.
+  if (/(^|\/)\.\.?(\/|$)|\\|%2e|%2f|%5c/i.test(pathname)) return false;
+  // The router decodes escapes and folds repeated slashes, so the policy
+  // matches the route it will serve, not the spelling it was sent in.
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(pathname);
+    // coercion-ok: a path that does not decode is refused, not allowed.
+  } catch {
+    return false;
+  }
+  const route = decoded.replace(/\/{2,}/g, "/").replace(/\/+$/, "") || "/";
+  // The shell's failure report trusts no identity, and a panel signs every
+  // request under its mount, so refusing the token would drop the report.
+  if (route === FULL_APP_EMBED_ERROR_ROUTE) return method === "POST";
+  if (FULL_APP_DENIED_PREFIXES.some((prefix) => underPrefix(route, prefix)))
+    return false;
+  const segments = route.toLowerCase().split("/");
+  // The framework's own `/_agent-native/auth` reads, such as the session,
+  // stay open below; an app's `auth` routes sign in or out.
+  if (
+    segments.some(
+      (segment, index) =>
+        FULL_APP_DENIED_SEGMENTS.has(segment) ||
+        (segment === "auth" && segments[index - 1] !== "_agent-native"),
+    )
+  )
+    return false;
+  const readOnly =
+    FULL_APP_READ_ONLY_PREFIXES.some((prefix) => underPrefix(route, prefix)) ||
+    segments.some((segment) => FULL_APP_READ_ONLY_SEGMENTS.has(segment));
+  return !readOnly || method === "GET" || method === "HEAD";
+}
+
+function embedSessionAllowsRequest(
+  event: H3Event,
+  claims: EmbedSessionTokenClaims,
+): boolean {
+  if (claims.scope === FULL_APP_EMBED_SCOPE) {
+    const path = requestPathname(event);
+    return !!path && fullAppEmbedAllowsRequest(path, requestMethod(event));
+  }
+  if (isWorkspaceAppChatScope(claims.scope)) {
+    const path = requestPathname(event);
+    return !!path && workspaceAppChatAllowsRequest(path, requestMethod(event));
+  }
+  if (
+    isEmbedCapabilityScope(claims.scope) &&
+    isEmbedCapabilityRuntimeRequest(event, claims.scope)
+  )
+    return true;
+  const method = requestMethod(event);
+  return (
+    (method === "GET" || method === "HEAD") &&
+    (requestMatchesEmbedTarget(event, claims.targetPath) ||
+      isEmbedStaticRuntimeRequest(event))
   );
 }
 
@@ -804,6 +1093,10 @@ export async function createEmbedSessionTicket(
   const targetPath = normalizeEmbedTargetPath(input.targetPath);
   if (!targetPath)
     throw new Error("Embed session ticket requires a safe path.");
+  const audience = ticketAudience(input.audienceHost);
+  if (!audience) {
+    throw new Error("Embed session ticket requires a trusted app audience.");
+  }
 
   const now = Date.now();
   const context = getRequestContext();
@@ -850,6 +1143,7 @@ export async function createEmbedSessionTicket(
   }
   const checksOwnerRevocation =
     !capabilityScope ||
+    isWorkspaceAppChatScope(input.scope) ||
     widgetCapability ||
     input.revocationAnchorCreatedAtMs !== undefined;
   if (
@@ -914,8 +1208,8 @@ export async function createEmbedSessionTicket(
     await tx.execute({
       sql:
         "INSERT INTO agent_native_embed_tickets " +
-        "(ticket_hash, owner_email, org_id, target_path, scope, created_at, expires_at, consumed_at, renewal_expires_at, session_active_until) " +
-        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        "(ticket_hash, owner_email, org_id, target_path, scope, created_at, expires_at, consumed_at, renewal_expires_at, session_active_until, audience_host, audience_base_path) " +
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
       args: [
         ticketHash,
         ownerEmail,
@@ -927,6 +1221,8 @@ export async function createEmbedSessionTicket(
         null,
         renewalExpiresAt,
         sessionActiveUntil,
+        audience.audienceHost,
+        audience.audienceBasePath,
       ],
     });
   };
@@ -945,6 +1241,7 @@ export async function createEmbedSessionTicket(
 
 export async function readMcpDirectoryWidgetRenewalTicket(
   ticket: string,
+  options: { audienceHost?: string } = {},
 ): Promise<McpDirectoryWidgetRenewalTicket | null> {
   if (!ticket || ticket.length > 128 || CONTROL_CHARS.test(ticket)) {
     return null;
@@ -952,12 +1249,13 @@ export async function readMcpDirectoryWidgetRenewalTicket(
   await ensureTable();
   const { rows } = await getDbExec().execute({
     sql:
-      "SELECT ticket_hash, owner_email, org_id, target_path, scope, created_at, expires_at, consumed_at, renewal_expires_at, session_active_until " +
+      "SELECT ticket_hash, owner_email, org_id, target_path, scope, created_at, expires_at, consumed_at, renewal_expires_at, session_active_until, audience_host, audience_base_path " +
       "FROM agent_native_embed_tickets WHERE ticket_hash = ? LIMIT 1",
     args: [hashTicket(ticket)],
   });
   const row = rows[0] as Record<string, unknown> | undefined;
-  if (!row) return null;
+  if (!row || !ticketMatchesAudience(row, ticketAudience(options.audienceHost)))
+    return null;
   const ownerEmail = stringOrUndefined(row.owner_email ?? row.ownerEmail);
   const targetPath = normalizeEmbedTargetPath(
     stringOrUndefined(row.target_path ?? row.targetPath),
@@ -1009,6 +1307,7 @@ export async function readMcpDirectoryWidgetRenewalTicket(
 }
 
 export async function renewMcpDirectoryWidgetSession(input: {
+  audienceHost?: string;
   sourceTicket: string;
   ownerEmail: string;
   orgId?: string | null;
@@ -1035,12 +1334,13 @@ export async function renewMcpDirectoryWidgetSession(input: {
     const ticketHash = hashTicket(input.sourceTicket);
     const { rows } = await tx.execute({
       sql:
-        "SELECT owner_email, org_id, target_path, scope, created_at, consumed_at, renewal_expires_at, session_active_until " +
+        "SELECT owner_email, org_id, target_path, scope, created_at, consumed_at, renewal_expires_at, session_active_until, audience_host, audience_base_path " +
         "FROM agent_native_embed_tickets WHERE ticket_hash = ? FOR UPDATE",
       args: [ticketHash],
     });
     const row = rows[0] as Record<string, unknown> | undefined;
-    if (!row) return null;
+    if (!row || !ticketMatchesAudience(row, ticketAudience(input.audienceHost)))
+      return null;
 
     const currentOwner = stringOrUndefined(row.owner_email ?? row.ownerEmail);
     const currentOrgId = stringOrUndefined(row.org_id ?? row.orgId);
@@ -1139,17 +1439,18 @@ interface McpDirectoryWidgetSessionState {
 
 async function readMcpDirectoryWidgetSessionState(
   sessionId: string,
+  origin: string,
 ): Promise<McpDirectoryWidgetSessionState | null> {
   if (!/^[a-f0-9]{64}$/.test(sessionId)) return null;
   await ensureTable();
   const { rows } = await getDbExec().execute({
     sql:
-      "SELECT ticket_hash, owner_email, org_id, target_path, scope, created_at, consumed_at, renewal_expires_at, session_active_until " +
+      "SELECT ticket_hash, owner_email, org_id, target_path, scope, created_at, consumed_at, renewal_expires_at, session_active_until, audience_host, audience_base_path " +
       "FROM agent_native_embed_tickets WHERE ticket_hash = ? LIMIT 1",
     args: [sessionId],
   });
   const row = rows[0] as Record<string, unknown> | undefined;
-  if (!row) return null;
+  if (!row || !ticketMatchesAudience(row, ticketAudience(origin))) return null;
 
   const ownerEmail = stringOrUndefined(row.owner_email ?? row.ownerEmail);
   const targetPath = normalizeEmbedTargetPath(
@@ -1193,17 +1494,22 @@ async function readMcpDirectoryWidgetSessionState(
   };
 }
 
-export async function resolveEmbedSessionTokenForHost(
+export async function resolveEmbedSessionTokenForOrigin(
   token: string | undefined,
-  hostname: string,
+  origin: string,
 ): Promise<EmbedSessionTokenClaims | null> {
   const verified = verifyEmbedSessionToken(token, { allowExpired: true });
-  if (!verified.ok || !embedTokenMatchesHostname(hostname, verified.claims)) {
+  if (!verified.ok || !embedTokenMatchesOrigin(origin, verified.claims)) {
     return null;
   }
   const claims = verified.claims;
   let scope = claims.scope;
   const widgetCapability = isMcpDirectoryWidgetCapabilityScope(scope);
+  if (
+    isWorkspaceAppChatScope(scope) &&
+    !Number.isSafeInteger(claims.ticketCreatedAtMs)
+  )
+    return null;
   if (
     widgetCapability &&
     (typeof claims.ticketCreatedAtMs !== "number" ||
@@ -1212,29 +1518,42 @@ export async function resolveEmbedSessionTokenForHost(
     return null;
   }
   if (claims.sessionId) {
-    if (!widgetCapability) return null;
-    const session = await readMcpDirectoryWidgetSessionState(claims.sessionId);
-    if (
-      !session ||
-      normalizedEmail(session.ownerEmail) !==
-        normalizedEmail(claims.ownerEmail) ||
-      session.orgId !== claims.orgId ||
-      session.targetPath !== claims.targetPath ||
-      session.createdAtMs !== claims.ticketCreatedAtMs ||
-      session.sessionActiveUntilMs === null ||
-      session.sessionActiveUntilMs <= Date.now() ||
-      session.renewalExpiresAtMs <= Date.now()
-    ) {
-      return null;
+    const visualEditCapability =
+      typeof scope === "string" &&
+      scope.startsWith("capability:visual-edit:design:");
+    if (!widgetCapability && !visualEditCapability) return null;
+    if (visualEditCapability) {
+      if (claims.exp * 1000 <= Date.now()) return null;
+    } else {
+      const session = await readMcpDirectoryWidgetSessionState(
+        claims.sessionId,
+        origin,
+      );
+      if (
+        !session ||
+        normalizedEmail(session.ownerEmail) !==
+          normalizedEmail(claims.ownerEmail) ||
+        session.orgId !== claims.orgId ||
+        session.targetPath !== claims.targetPath ||
+        session.createdAtMs !== claims.ticketCreatedAtMs ||
+        session.sessionActiveUntilMs === null ||
+        session.sessionActiveUntilMs <= Date.now() ||
+        session.renewalExpiresAtMs <= Date.now()
+      ) {
+        return null;
+      }
+      scope = session.scope;
     }
-    scope = session.scope;
-  } else if (claims.exp < Math.floor(Date.now() / 1000)) {
+  } else if (claims.exp * 1000 <= Date.now()) {
     return null;
   }
   if (widgetCapability && !isMcpDirectoryWidgetCapabilityScope(scope)) {
     return null;
   }
-  const revokesWithOwner = !isEmbedCapabilityScope(scope) || widgetCapability;
+  const revokesWithOwner =
+    !isEmbedCapabilityScope(scope) ||
+    widgetCapability ||
+    isWorkspaceAppChatScope(scope);
   if (
     revokesWithOwner &&
     (await embedSessionIsRevoked(
@@ -1253,7 +1572,7 @@ export async function resolveEmbedSessionTokenForHost(
 export async function isExpiredMcpDirectoryWidgetSessionRequest(
   event: H3Event,
 ): Promise<boolean> {
-  const hostname = requestHostname(event) ?? "";
+  let origin: string | undefined;
   const tokens = [
     queryToken(event),
     bearerToken(event),
@@ -1264,14 +1583,21 @@ export async function isExpiredMcpDirectoryWidgetSessionRequest(
     if (
       !verified.ok ||
       !verified.claims.sessionId ||
-      !isMcpDirectoryWidgetCapabilityScope(verified.claims.scope) ||
-      !embedTokenMatchesHostname(hostname, verified.claims) ||
-      !requestMatchesEmbedTarget(event, verified.claims.targetPath)
+      !isMcpDirectoryWidgetCapabilityScope(verified.claims.scope)
+    ) {
+      continue;
+    }
+    origin ??= requestOrigin(event) ?? undefined;
+    if (!origin) return false;
+    if (
+      !embedTokenMatchesOrigin(origin, verified.claims) ||
+      !embedSessionAllowsRequest(event, verified.claims)
     ) {
       continue;
     }
     const session = await readMcpDirectoryWidgetSessionState(
       verified.claims.sessionId,
+      origin,
     );
     if (
       !session ||
@@ -1316,6 +1642,34 @@ export async function resolveEmbedSessionCookieOwners(
   return [...owners];
 }
 
+/**
+ * Whether a ticket is still redeemable here and was issued to this owner,
+ * without consuming it.
+ */
+export async function embedSessionTicketBelongsTo(
+  ticket: string,
+  ownerEmail: string,
+): Promise<boolean> {
+  const expected = normalizedEmail(ownerEmail);
+  if (!ticket || !expected) return false;
+  await ensureTable();
+  const { rows } = await getDbExec().execute({
+    sql: "SELECT owner_email, expires_at, consumed_at FROM agent_native_embed_tickets WHERE ticket_hash = ?",
+    args: [hashTicket(ticket)],
+  });
+  const row = rows[0] as Record<string, unknown> | undefined;
+  if (!row) return false;
+  const expiresAt = numberOrNull(row.expires_at ?? row.expiresAt);
+  const consumedAt = numberOrNull(row.consumed_at ?? row.consumedAt);
+  return (
+    consumedAt === null &&
+    expiresAt !== null &&
+    expiresAt > Date.now() &&
+    normalizedEmail(stringOrUndefined(row.owner_email ?? row.ownerEmail)) ===
+      expected
+  );
+}
+
 export async function consumeEmbedSessionTicket(
   ticket: string | undefined | null,
   options: ConsumeEmbedSessionTicketOptions = {},
@@ -1342,7 +1696,7 @@ export async function consumeEmbedSessionTicket(
   const ticketKey = ticketHash.slice(0, 12);
   const { rows } = await getDbExec().execute({
     sql:
-      "SELECT ticket_hash, owner_email, org_id, target_path, scope, created_at, expires_at, consumed_at, renewal_expires_at " +
+      "SELECT ticket_hash, owner_email, org_id, target_path, scope, created_at, expires_at, consumed_at, renewal_expires_at, audience_host, audience_base_path " +
       "FROM agent_native_embed_tickets WHERE ticket_hash = ?",
     args: [ticketHash],
   });
@@ -1374,7 +1728,22 @@ export async function consumeEmbedSessionTicket(
   const ticketOrgKey = redactedIdentifier(orgId);
   const capabilityScope = isEmbedCapabilityScope(scope);
   const widgetCapability = isMcpDirectoryWidgetCapabilityScope(scope);
-  const revokesWithOwner = !capabilityScope || widgetCapability;
+  const revokesWithOwner =
+    !capabilityScope || widgetCapability || isWorkspaceAppChatScope(scope);
+  if (!ticketMatchesAudience(row, ticketAudience(options.audienceHost))) {
+    options.onResult?.({
+      outcome: "audience-mismatch",
+      ticketKey,
+      ticketRowFound: true,
+      consumed: false,
+      expired: false,
+      expectedOwnerKey,
+      ticketOwnerKey,
+      expectedOrgKey,
+      ticketOrgKey,
+    });
+    return null;
+  }
   if (!ownerEmail || createdAt === null || expiresAt === null) {
     options.onResult?.({
       outcome: "invalid-row",
@@ -1402,6 +1771,7 @@ export async function consumeEmbedSessionTicket(
   const identityMismatchAllowed =
     options.allowCapabilityIdentityMismatch &&
     capabilityScope &&
+    !isWorkspaceAppChatScope(scope) &&
     !isMcpDirectoryWidgetWriteCapabilityScope(scope);
   if (consumedAt != null) {
     options.onResult?.({
@@ -1418,10 +1788,11 @@ export async function consumeEmbedSessionTicket(
     return null;
   }
   if (
-    !identityMismatchAllowed &&
-    expectedOwnerEmail &&
-    ownerEmail &&
-    normalizedEmail(ownerEmail) !== expectedOwnerEmail
+    (isWorkspaceAppChatScope(scope) && !expectedOwnerEmail) ||
+    (!identityMismatchAllowed &&
+      expectedOwnerEmail &&
+      ownerEmail &&
+      normalizedEmail(ownerEmail) !== expectedOwnerEmail)
   ) {
     options.onResult?.({
       outcome: "identity-mismatch",
@@ -1438,9 +1809,10 @@ export async function consumeEmbedSessionTicket(
   }
   if (
     !identityMismatchAllowed &&
-    options.expectedOrgId &&
-    orgId &&
-    orgId !== options.expectedOrgId
+    (isWorkspaceAppChatScope(scope)
+      ? options.expectedOrgId !== undefined &&
+        (orgId ?? null) !== options.expectedOrgId
+      : options.expectedOrgId && orgId && orgId !== options.expectedOrgId)
   ) {
     options.onResult?.({
       outcome: "org-mismatch",
@@ -1553,7 +1925,9 @@ export async function consumeEmbedSessionTicket(
       : {}),
     expiresAt,
     ticketCreatedAtMs: createdAt,
-    ...(isMcpDirectoryWidgetWriteCapabilityScope(scope)
+    ...(isMcpDirectoryWidgetWriteCapabilityScope(scope) ||
+    (typeof scope === "string" &&
+      scope.startsWith("capability:visual-edit:design:"))
       ? { sessionId: ticketHash }
       : {}),
   };
@@ -1563,6 +1937,7 @@ export function signEmbedSessionToken(input: {
   ownerEmail: string;
   orgId?: string | null;
   targetPath: string;
+  /** Full HTTP(S) origin; an unbound token cannot authenticate a request. */
   audienceHost?: string;
   scope?: string | null;
   ticketCreatedAtMs?: number;
@@ -1593,6 +1968,7 @@ export function signEmbedSessionToken(input: {
     kind: TOKEN_KIND,
     ownerEmail: input.ownerEmail,
     targetPath,
+    audienceBasePath: getConfiguredAppBasePath(),
     iat: now,
     issuedAtMs,
     exp: now + ttl,
@@ -1603,11 +1979,30 @@ export function signEmbedSessionToken(input: {
   if (input.sessionId) claims.sessionId = input.sessionId;
   if (input.orgId) claims.orgId = input.orgId;
   if (input.audienceHost) {
-    claims.audienceHost = input.audienceHost.toLowerCase();
+    const origin = normalizedOrigin(input.audienceHost);
+    if (!origin)
+      throw new Error("Embed session token requires a full origin audience.");
+    claims.audienceHost = origin;
   }
   if (input.scope) claims.scope = input.scope;
   const payload = base64UrlEncode(JSON.stringify(claims));
   return `${payload}.${signPayload(payload)}`;
+}
+
+/** Untrusted classification for denying ambient-session fallback only. Never authenticates. */
+export function declaresWorkspaceAppChatCredential(token: string): boolean {
+  if (token.length > 16_384) return false;
+  const dot = token.indexOf(".");
+  if (dot < 0 || token.includes(".", dot + 1)) return false;
+  try {
+    const value = JSON.parse(
+      base64UrlDecode(token.slice(0, dot)).toString("utf8"),
+    );
+    return value?.kind === TOKEN_KIND && isWorkspaceAppChatScope(value?.scope);
+  } catch {
+    // coercion-ok: a payload that does not decode declares no app-chat scope.
+    return false;
+  }
 }
 
 export function verifyEmbedSessionToken(
@@ -1653,11 +2048,15 @@ export function verifyEmbedSessionToken(
       (typeof claims.sessionId !== "string" ||
         !/^[a-f0-9]{64}$/.test(claims.sessionId))) ||
     typeof claims.exp !== "number" ||
-    !Number.isFinite(claims.exp)
+    !Number.isFinite(claims.exp) ||
+    (claims.audienceBasePath !== undefined &&
+      (typeof claims.audienceBasePath !== "string" ||
+        normalizeAppBasePath(claims.audienceBasePath) !==
+          claims.audienceBasePath))
   ) {
     return { ok: false, reason: "claims" };
   }
-  if (!options.allowExpired && claims.exp < Math.floor(Date.now() / 1000)) {
+  if (!options.allowExpired && claims.exp * 1000 <= Date.now()) {
     return { ok: false, reason: "expired" };
   }
   claims.targetPath = normalizeEmbedTargetPath(claims.targetPath) ?? "/";
@@ -1701,9 +2100,18 @@ export function setEmbedSessionCookie(event: H3Event, token: string): void {
     setCookie(event, EMBED_SESSION_COOKIE, "", { ...attrs, maxAge: 0 });
     return;
   }
+  const verified = verifyEmbedSessionToken(token);
   setCookie(event, EMBED_SESSION_COOKIE, token, {
     ...attrs,
-    maxAge: DEFAULT_TOKEN_TTL_SECONDS,
+    maxAge: verified.ok
+      ? Math.max(
+          0,
+          Math.min(
+            DEFAULT_TOKEN_TTL_SECONDS,
+            Math.floor(verified.claims.exp - Date.now() / 1000),
+          ),
+        )
+      : 0,
   });
 }
 
@@ -1733,33 +2141,40 @@ function queryToken(event: H3Event): string | undefined {
 export async function resolveEmbedSessionFromRequest(
   event: H3Event,
 ): Promise<ResolvedEmbedSession | null> {
-  const hostname = requestHostname(event) ?? "";
   const candidates = [
     { token: queryToken(event), source: "query" },
     { token: bearerToken(event), source: "bearer" },
     { token: getCookie(event, EMBED_SESSION_COOKIE), source: "cookie" },
-  ];
+  ].filter(
+    ({ token }) => verifyEmbedSessionToken(token, { allowExpired: true }).ok,
+  );
+  if (!candidates.length) return null;
+  const origin = requestOrigin(event);
+  if (!origin) return null;
   for (const candidate of candidates) {
-    const claims = await resolveEmbedSessionTokenForHost(
+    const claims = await resolveEmbedSessionTokenForOrigin(
       candidate.token,
-      hostname,
+      origin,
     );
     if (!claims) continue;
-    const matchesTarget = requestMatchesEmbedTarget(event, claims.targetPath);
-    const isRuntimeRequest = isEmbedRuntimeRequest(event);
-    const isRuntimeCookieRequest =
-      candidate.source === "cookie" && isRuntimeRequest;
-    const isRuntimeQueryRequest =
-      candidate.source === "query" && isRuntimeRequest;
-    const capabilityScope = isEmbedCapabilityScope(claims.scope);
-    const allowsUnboundRuntimeRequest =
-      !capabilityScope || isEmbedStaticRuntimeRequest(event);
-    if (
-      !matchesTarget &&
-      (!allowsUnboundRuntimeRequest ||
-        (!isRuntimeCookieRequest && !isRuntimeQueryRequest))
-    ) {
-      continue;
+    if (!embedSessionAllowsRequest(event, claims)) continue;
+    if (isWorkspaceAppChatScope(claims.scope)) {
+      if (candidate.source !== "bearer") continue;
+      if (claims.orgId) {
+        try {
+          const { isOrgMember } = await import("../org/membership.js");
+          if (
+            !(await isOrgMember(claims.orgId, claims.ownerEmail, {
+              requireOrganizationMetadata: true,
+              requestEvent: event,
+            }))
+          )
+            return null;
+        } catch {
+          // coercion-ok: fail closed when org membership cannot be verified.
+          return null;
+        }
+      }
     }
     if (candidate.source === "query" && candidate.token) {
       try {
@@ -1776,6 +2191,7 @@ export async function resolveEmbedSessionFromRequest(
       targetPath: claims.targetPath,
       ...(claims.orgId ? { orgId: claims.orgId } : {}),
       ...(claims.scope ? { scope: claims.scope } : {}),
+      ...(claims.sessionId ? { sessionId: claims.sessionId } : {}),
     };
   }
   return null;
@@ -1795,42 +2211,137 @@ export function hasExplicitEmbedSessionCredential(event: H3Event): boolean {
     return true;
   }
 
-  const cookieClaims = verifyEmbedSessionToken(
+  return [bearerToken(event), getCookie(event, EMBED_SESSION_COOKIE)].some(
+    (token) => {
+      const verified = verifyEmbedSessionToken(token, { allowExpired: true });
+      return (
+        verified.ok &&
+        embedTokenMatchesRequestAudience(event, verified.claims) &&
+        embedSessionAllowsRequest(event, verified.claims)
+      );
+    },
+  );
+}
+
+export function hasEmbedSessionRequestMarker(event: H3Event): boolean {
+  if (
+    queryToken(event) ||
+    isEmbedModeRequest(event) ||
+    getHeader(event, EMBED_TARGET_HEADER) !== undefined ||
+    getQuery(event)[EMBED_TARGET_QUERY_PARAM] !== undefined
+  ) {
+    return true;
+  }
+  if (verifyEmbedSessionToken(bearerToken(event), { allowExpired: true }).ok) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Whether the request carries a signed full-app panel credential, not an embed
+ * marker alone. Expired and revoked tokens still count: a panel whose session
+ * lapsed must not fall through to running as a signed-in browser.
+ */
+export function hasFullAppEmbedSession(event: H3Event): boolean {
+  return [
+    queryToken(event),
+    bearerToken(event),
+    getCookie(event, EMBED_SESSION_COOKIE),
+  ].some((token) => {
+    const verified = verifyEmbedSessionToken(token, { allowExpired: true });
+    return verified.ok && verified.claims.scope === FULL_APP_EMBED_SCOPE;
+  });
+}
+
+/**
+ * Whether a resolved full-app session came from a token the request itself
+ * carries (its Authorization header or embed-token query), not the cookie. A
+ * panel runs on the MCP host's origin, where it can neither send same-origin
+ * evidence nor keep a capability cookie; a page on another site cannot attach
+ * the panel's token, while the cookie rides along with any cross-site request.
+ * Compare against the resolved session rather than re-verifying the token: a
+ * renewable panel token keeps its scope server-side and outlives its own exp.
+ */
+export function presentsFullAppEmbedToken(
+  event: H3Event,
+  session: ResolvedEmbedSession | null,
+): boolean {
+  if (session?.scope !== FULL_APP_EMBED_SCOPE) return false;
+  return (
+    session.token === bearerToken(event) || session.token === queryToken(event)
+  );
+}
+
+/**
+ * Why the panel's own header token did not prove a full-app request, in words
+ * that name no credential, so a refusal seen from the MCP host says which
+ * check failed instead of only that the request was cross-origin.
+ */
+export async function fullAppEmbedTokenRefusal(
+  event: H3Event,
+): Promise<string> {
+  const token = bearerToken(event) ?? queryToken(event);
+  if (!token) return "the request carried no panel session";
+  const verified = verifyEmbedSessionToken(token, { allowExpired: true });
+  if (!verified.ok)
+    return `the panel session is unreadable (${verified.reason})`;
+  const claims = verified.claims;
+  if (claims.scope !== FULL_APP_EMBED_SCOPE) {
+    return `the panel session has scope ${claims.scope ?? "none"}`;
+  }
+  if ((claims.audienceBasePath ?? "") !== getConfiguredAppBasePath()) {
+    return `the panel session is for ${claims.audienceBasePath || "/"}, not ${getConfiguredAppBasePath() || "/"}`;
+  }
+  if (!embedTokenMatchesRequestAudience(event, claims)) {
+    return "the panel session is for another host";
+  }
+  if (claims.exp * 1000 <= Date.now()) return "the panel session expired";
+  if (!embedSessionAllowsRequest(event, claims)) {
+    return "the request is outside the panel session's target";
+  }
+  const origin = requestOrigin(event);
+  if (!origin || !(await resolveEmbedSessionTokenForOrigin(token, origin))) {
+    return "the panel session was revoked";
+  }
+  return "another session was resolved first";
+}
+
+export function hasPresentedEmbedSessionCredential(event: H3Event): boolean {
+  if (hasEmbedSessionRequestMarker(event)) return true;
+  const cookie = verifyEmbedSessionToken(
     getCookie(event, EMBED_SESSION_COOKIE),
   );
-  return (
-    cookieClaims.ok &&
-    embedTokenMatchesRequestAudience(event, cookieClaims.claims) &&
-    requestMatchesEmbedTarget(event, cookieClaims.claims.targetPath)
+  if (!cookie.ok || !embedSessionAllowsRequest(event, cookie.claims)) {
+    return false;
+  }
+  const origin = requestOrigin(event);
+  return origin === null || embedTokenMatchesOrigin(origin, cookie.claims);
+}
+
+export function hasLiveEmbedCapabilityCookie(event: H3Event): boolean {
+  const cookie = verifyEmbedSessionToken(
+    getCookie(event, EMBED_SESSION_COOKIE),
   );
+  if (!cookie.ok || !isEmbedCapabilityScope(cookie.claims.scope)) return false;
+  const origin = requestOrigin(event);
+  // Invalid authority cannot establish that a live capability cookie is unrelated.
+  return origin === null || embedTokenMatchesOrigin(origin, cookie.claims);
 }
 
 export function requestHasEmbedAuthMarker(event: H3Event): boolean {
   try {
-    const q = getQuery(event) ?? {};
-    const queryToken = Array.isArray(q[EMBED_TOKEN_QUERY_PARAM])
-      ? q[EMBED_TOKEN_QUERY_PARAM][0]
-      : q[EMBED_TOKEN_QUERY_PARAM];
-    const cookieToken = getCookie(event, EMBED_SESSION_COOKIE);
     const candidates = [
-      { token: queryToken, allowRuntime: true },
-      { token: bearerToken(event), allowRuntime: false },
-      { token: cookieToken, allowRuntime: true },
+      queryToken(event),
+      bearerToken(event),
+      getCookie(event, EMBED_SESSION_COOKIE),
     ];
-    const runtimeRequest = isEmbedRuntimeRequest(event);
-    for (const candidate of candidates) {
-      const verified = verifyEmbedSessionToken(candidate.token);
-      const allowsUnboundRuntimeRequest =
-        verified.ok &&
-        (!isEmbedCapabilityScope(verified.claims.scope) ||
-          isEmbedStaticRuntimeRequest(event));
+    for (const token of candidates) {
+      const verified = verifyEmbedSessionToken(token);
       if (
         verified.ok &&
         embedTokenMatchesRequestAudience(event, verified.claims) &&
-        (requestMatchesEmbedTarget(event, verified.claims.targetPath) ||
-          (candidate.allowRuntime &&
-            runtimeRequest &&
-            allowsUnboundRuntimeRequest))
+        embedSessionAllowsRequest(event, verified.claims)
       ) {
         return true;
       }

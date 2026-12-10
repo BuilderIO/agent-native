@@ -1,4 +1,5 @@
 import type { ActionEntry } from "../agent/production-agent.js";
+import { frameworkMcpTools } from "../mcp/framework-tools.js";
 import { notify, listNotifications, countUnread } from "./registry.js";
 import type { NotificationSeverity } from "./types.js";
 
@@ -11,7 +12,7 @@ function parseLimit(value: unknown, fallback = 20): number {
 export function createNotificationToolEntries(
   getCurrentUser: () => string,
 ): Record<string, ActionEntry> {
-  return {
+  return frameworkMcpTools({
     "manage-notifications": {
       tool: {
         description: [
@@ -20,7 +21,7 @@ export function createNotificationToolEntries(
           '• action="send" — Send a notification to the user. Persisted to the in-app inbox so the bell + toast surface shows it. Registered channels (webhook, Slack, etc.) also run.',
           "  Required: severity, title. Optional: body, metadataJson, channels.",
           "",
-          '• action="list" — List recent notifications for the current user. Useful when the user asks about prior alerts.',
+          '• action="list" — List recent notifications for the current user, with their ids (archive one with archive-notification). Useful when the user asks about prior alerts.',
           "  Optional: unreadOnly (boolean), limit (number, default 20, max 200).",
         ].join("\n"),
         parameters: {
@@ -134,7 +135,7 @@ export function createNotificationToolEntries(
             const unreadCount = await countUnread(owner);
             const lines = rows.map(
               (n) =>
-                `[${n.readAt ? " " : "•"}] (${n.severity}) ${n.title}${n.body ? ` — ${n.body}` : ""} · ${n.createdAt}`,
+                `[${n.readAt ? " " : "•"}] ${n.id} (${n.severity}) ${n.title}${n.body ? ` — ${n.body}` : ""} · ${n.createdAt}`,
             );
             return `${unreadCount} unread\n\n${lines.join("\n")}`;
           }
@@ -144,5 +145,5 @@ export function createNotificationToolEntries(
         }
       },
     },
-  };
+  });
 }

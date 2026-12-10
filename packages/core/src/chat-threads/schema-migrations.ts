@@ -75,4 +75,89 @@ export const CHAT_THREAD_SCHEMA_MIGRATIONS: MigrationEntry[] = [
       ALTER TABLE IF EXISTS chat_thread_shares ADD COLUMN IF NOT EXISTS notified_at TEXT
     `,
   },
+  {
+    version: 5,
+    name: "chat-thread-durable-submission-inbox",
+    sql: `
+      CREATE TABLE IF NOT EXISTS agent_chat_submission_inbox (
+        thread_id TEXT NOT NULL,
+        message_id TEXT NOT NULL,
+        state TEXT NOT NULL,
+        actor_email TEXT NOT NULL,
+        actor_auth_user_id TEXT,
+        actor_identity_authenticated_at_ms BIGINT,
+        actor_name TEXT,
+        actor_org_id TEXT,
+        actor_org_scope TEXT,
+        actor_anonymous BOOLEAN NOT NULL DEFAULT FALSE,
+        payload_hash TEXT NOT NULL,
+        payload_json TEXT NOT NULL,
+        interrupt_active_run BOOLEAN NOT NULL DEFAULT FALSE,
+        submitted_run_id TEXT,
+        queue_order BIGSERIAL NOT NULL,
+        move_to_top_at BIGINT,
+        retry_after BIGINT,
+        created_at BIGINT NOT NULL,
+        updated_at BIGINT NOT NULL,
+        PRIMARY KEY (thread_id, message_id)
+      );
+      CREATE INDEX IF NOT EXISTS agent_chat_submission_inbox_pending_idx
+        ON agent_chat_submission_inbox (state, retry_after, interrupt_active_run DESC, move_to_top_at DESC, queue_order ASC)
+    `,
+  },
+  {
+    version: 6,
+    name: "chat-thread-inbox-interrupt-replay",
+    sql: `
+      ALTER TABLE agent_chat_submission_inbox
+        ADD COLUMN IF NOT EXISTS interrupt_run_id TEXT
+    `,
+  },
+  {
+    version: 7,
+    name: "chat-thread-inbox-thread-order-index",
+    sql: `
+      CREATE INDEX IF NOT EXISTS agent_chat_submission_inbox_thread_pending_idx
+        ON agent_chat_submission_inbox (thread_id, interrupt_active_run DESC, move_to_top_at DESC, queue_order ASC)
+        WHERE state = 'queued'
+    `,
+  },
+  {
+    version: 8,
+    name: "chat-thread-inbox-retry-count",
+    sql: `
+      ALTER TABLE agent_chat_submission_inbox
+        ADD COLUMN IF NOT EXISTS retry_count INTEGER NOT NULL DEFAULT 0
+    `,
+  },
 ];
+
+// guard:allow-unscoped — one-time backfill of automation threads from their own run history rows
+export const AUTOMATION_THREAD_SOURCE_BACKFILL_SQL = `
+      DO $$
+      BEGIN
+        IF to_regclass('automation_runs') IS NOT NULL
+          AND EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name = 'automation_runs' AND column_name = 'app_id'
+          )
+          AND EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name = 'automation_runs' AND column_name = 'thread_id'
+          )
+        THEN
+          UPDATE chat_threads t
+            SET source_app_id = h.app_id
+            FROM (
+              SELECT thread_id, min(app_id) AS app_id
+              FROM automation_runs
+              WHERE thread_id IS NOT NULL AND app_id IS NOT NULL AND app_id <> ''
+              GROUP BY thread_id
+              HAVING count(DISTINCT app_id) = 1
+            ) h
+            WHERE t.id = h.thread_id
+              AND t.source_app_id IS NULL
+              AND t.source_platform IS NULL;
+        END IF;
+      END $$
+    `;

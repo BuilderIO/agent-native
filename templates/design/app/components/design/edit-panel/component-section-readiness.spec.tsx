@@ -1,6 +1,5 @@
 // @vitest-environment happy-dom
-import type { ReactNode } from "react";
-import { act } from "react";
+import React, { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -18,6 +17,7 @@ const mocks = vi.hoisted(() => ({
     options?: { onSettled?: () => void };
   }>,
   triggerVariantCommit: false,
+  cachedWhileDisabled: false,
 }));
 
 const detailsData = {
@@ -51,7 +51,7 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
     }
     if (options?.enabled === false) {
       return {
-        data: undefined,
+        data: mocks.cachedWhileDisabled ? detailsData : undefined,
         isLoading: false,
         error: null,
         refetch: mocks.refetch,
@@ -81,14 +81,20 @@ vi.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ setQueryData: vi.fn(), invalidateQueries: vi.fn() }),
 }));
 
-vi.mock("@/components/ui/tooltip", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/tooltip", () => ({
   Tooltip: ({ children }: { children?: ReactNode }) => children,
-  TooltipTrigger: ({ children }: { children?: ReactNode }) => children,
-  TooltipContent: () => null,
+  TooltipTrigger: ({
+    render,
+    children,
+  }: {
+    render: React.ReactElement<{ children?: ReactNode }>;
+    children?: ReactNode;
+  }) => React.cloneElement(render, undefined, children),
+  TooltipPopup: () => null,
   TooltipProvider: ({ children }: { children?: ReactNode }) => children,
 }));
-vi.mock("@/components/ui/button", () => ({
-  Button: ({
+vi.mock("@agent-native/toolkit/ui/base-ui/button", () => {
+  const Button = ({
     children,
     "aria-label": label,
     disabled,
@@ -102,14 +108,16 @@ vi.mock("@/components/ui/button", () => ({
     <button aria-label={label} disabled={disabled} onClick={onClick}>
       {children}
     </button>
-  ),
+  );
+  return { Button, IconButton: Button };
+});
+vi.mock("@agent-native/toolkit/ui/base-ui/input", () => ({
+  Input: () => null,
 }));
-vi.mock("@/components/ui/label", () => ({
-  Label: ({ children }: { children?: ReactNode }) => children,
+vi.mock("@agent-native/toolkit/ui/base-ui/switch", () => ({
+  Switch: () => null,
 }));
-vi.mock("@/components/ui/input", () => ({ Input: () => null }));
-vi.mock("@/components/ui/switch", () => ({ Switch: () => null }));
-vi.mock("@/components/ui/select", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/select", () => ({
   Select: ({
     children,
     onValueChange,
@@ -123,15 +131,21 @@ vi.mock("@/components/ui/select", () => ({
     }
     return children;
   },
-  SelectContent: ({ children }: { children?: ReactNode }) => children,
+  SelectPopup: ({ children }: { children?: ReactNode }) => children,
   SelectItem: ({ children }: { children?: ReactNode }) => children,
   SelectTrigger: ({ children }: { children?: ReactNode }) => children,
   SelectValue: () => null,
 }));
-vi.mock("@/components/ui/popover", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/popover", () => ({
   Popover: ({ children }: { children?: ReactNode }) => children,
-  PopoverContent: ({ children }: { children?: ReactNode }) => children,
-  PopoverTrigger: ({ children }: { children?: ReactNode }) => children,
+  PopoverPopup: ({ children }: { children?: ReactNode }) => children,
+  PopoverTrigger: ({
+    render,
+    children,
+  }: {
+    render: React.ReactElement<{ children?: ReactNode }>;
+    children?: ReactNode;
+  }) => React.cloneElement(render, undefined, children),
 }));
 
 import { buildComponentPropRows, ComponentSection } from "./component-section";
@@ -153,6 +167,7 @@ describe("ComponentSection source readiness", () => {
     mocks.refetch.mockClear();
     mocks.mutations.length = 0;
     mocks.triggerVariantCommit = false;
+    mocks.cachedWhileDisabled = false;
     detailsData.isMain = false;
     detailsData.canRestore = false;
   });
@@ -371,6 +386,59 @@ describe("ComponentSection source readiness", () => {
     expect(mocks.refetch).toHaveBeenCalledOnce();
     await act(async () => root.unmount());
     iframe.remove();
+    container.remove();
+  });
+
+  it("keeps showing cached details while a pending save holds the read", async () => {
+    const { container, root } = await mount();
+    const props = {
+      designId: "design_1",
+      fileId: "screen_1",
+      nodeId: "node_1",
+    };
+    await act(async () =>
+      root.render(<ComponentSection {...props} componentDetailsReady />),
+    );
+    expect(container.textContent).toContain("Button");
+    const fetchesWhileReady = mocks.fetches;
+
+    mocks.cachedWhileDisabled = true;
+    await act(async () =>
+      root.render(
+        <ComponentSection {...props} componentDetailsReady={false} />,
+      ),
+    );
+
+    expect(mocks.fetches).toBe(fetchesWhileReady);
+    expect(container.textContent).toContain("Button");
+    expect(container.querySelector(".animate-pulse")).toBeNull();
+    await act(async () => root.unmount());
+    container.remove();
+  });
+
+  it("does not edit from cached details while a pending save holds the read", async () => {
+    const { container, root } = await mount();
+    mocks.cachedWhileDisabled = true;
+    mocks.triggerVariantCommit = true;
+    await act(async () =>
+      root.render(
+        <ComponentSection
+          designId="design_1"
+          fileId="screen_1"
+          nodeId="node_1"
+          componentDetailsReady={false}
+        />,
+      ),
+    );
+
+    expect(container.textContent).toContain("Button");
+    expect(mocks.mutations).toEqual([]);
+    expect(
+      container.querySelector<HTMLButtonElement>(
+        '[aria-label="designEditor.componentInstances.swap"]',
+      )?.disabled,
+    ).toBe(true);
+    await act(async () => root.unmount());
     container.remove();
   });
 

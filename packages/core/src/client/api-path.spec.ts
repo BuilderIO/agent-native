@@ -6,9 +6,11 @@ import {
   appApiPath,
   appBasePath,
   appPath,
+  appPathFromLocalRoute,
   frameworkRoutePrefix,
   isFrameworkRoutePath,
   isWorkspaceAppPath,
+  resolveExternalEmbedTargetAppBasePath,
 } from "./api-path.js";
 import { oauthRedirectUri } from "./frame.js";
 
@@ -16,6 +18,63 @@ describe("agentNativePath", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();
+  });
+
+  it("uses the origin session authority for explicit shared workspace authentication", () => {
+    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE_AUTH_MODE", "shared");
+    vi.stubEnv("VITE_APP_BASE_PATH", "/calendar");
+    vi.stubGlobal("window", {
+      location: { pathname: "/calendar" },
+      __AGENT_NATIVE_CONFIG__: { workspaceAppPath: "/calendar" },
+    });
+    expect(agentNativePath("/_agent-native/auth/session")).toBe(
+      "/_agent-native/auth/session",
+    );
+    expect(agentNativePath("/_agent-native/actions/list-events")).toBe(
+      "/calendar/_agent-native/actions/list-events",
+    );
+  });
+
+  it("keeps an MCP host panel's session read under its app mount in shared workspaces", () => {
+    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE_AUTH_MODE", "shared");
+    vi.stubEnv("VITE_APP_BASE_PATH", "/mail");
+    vi.stubGlobal("window", {
+      location: { pathname: "/mail/home" },
+      __AGENT_NATIVE_CONFIG__: { workspaceAppPath: "/mail" },
+      __AGENT_NATIVE_EXTERNAL_EMBED: { target: "/mail/home", token: "t" },
+    });
+    expect(agentNativePath("/_agent-native/auth/session")).toBe(
+      "/mail/_agent-native/auth/session",
+    );
+  });
+
+  it("keeps explicit remote API-base session routing", () => {
+    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE_AUTH_MODE", "shared");
+    vi.stubGlobal("window", {
+      location: { pathname: "/calendar" },
+      __AGENT_NATIVE_CONFIG__: {
+        apiBaseUrl: "https://api.example.test/calendar",
+      },
+    });
+    expect(agentNativePath("/_agent-native/auth/session")).toBe(
+      "https://api.example.test/calendar/_agent-native/auth/session",
+    );
+  });
+
+  it("keeps isolated workspace session checks under their app mount", () => {
+    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE_AUTH_MODE", "isolated");
+    vi.stubEnv("VITE_APP_BASE_PATH", "/calendar");
+    vi.stubGlobal("window", {
+      location: { pathname: "/calendar" },
+      __AGENT_NATIVE_CONFIG__: { workspaceAppPath: "/calendar" },
+    });
+    expect(agentNativePath("/_agent-native/auth/session")).toBe(
+      "/calendar/_agent-native/auth/session",
+    );
   });
 
   it("leaves non-framework paths alone", () => {
@@ -108,6 +167,19 @@ describe("agentNativePath", () => {
     );
   });
 
+  it("honors the projected explicit-root flag on nested workspace routes", () => {
+    vi.stubGlobal("window", {
+      location: { pathname: "/reports/detail" },
+      __AGENT_NATIVE_CONFIG__: {
+        workspaceRuntime: true,
+        explicitRootPath: true,
+        workspaceAppMountPaths: ["/mail"],
+      },
+    });
+
+    expect(appBasePath()).toBe("");
+  });
+
   it("accepts an HTTP streaming origin and rejects executable URL schemes", () => {
     vi.stubEnv(
       "VITE_AGENT_NATIVE_AGENT_CHAT_STREAM_URL",
@@ -149,6 +221,114 @@ describe("agentNativePath", () => {
     expect(appBasePath()).toBe("/assets");
     expect(agentNativePath("/_agent-native/agent-engine/status")).toBe(
       "/assets/_agent-native/agent-engine/status",
+    );
+  });
+
+  it("falls back to the configured app path when the external target has no workspace mount", () => {
+    vi.stubEnv("VITE_APP_BASE_PATH", "/deck");
+    vi.stubGlobal("window", {
+      location: { pathname: "srcdoc" },
+      __AGENT_NATIVE_EXTERNAL_EMBED: { target: "/deck/reports" },
+    });
+
+    expect(appBasePath()).toBe("/deck");
+    expect(agentNativePath("/_agent-native/agent-engine/status")).toBe(
+      "/deck/_agent-native/agent-engine/status",
+    );
+  });
+
+  it("uses the external embed target's explicit root workspace mount", () => {
+    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubGlobal("window", {
+      location: { pathname: "srcdoc" },
+      __AGENT_NATIVE_CONFIG__: {
+        workspaceRuntime: true,
+        workspaceAppPath: "/",
+        workspaceAppMountPaths: ["/deck"],
+      },
+      __AGENT_NATIVE_EXTERNAL_EMBED: { target: "/deck/reports" },
+    });
+
+    expect(appBasePath()).toBe("/deck");
+    expect(agentNativePath("/_agent-native/agent-engine/status")).toBe(
+      "/deck/_agent-native/agent-engine/status",
+    );
+  });
+
+  it("uses the configured nested workspace mount for an external target", () => {
+    vi.stubEnv("VITE_AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubGlobal("window", {
+      location: { pathname: "srcdoc" },
+      __AGENT_NATIVE_CONFIG__: {
+        workspaceRuntime: true,
+        workspaceAppPath: "/mail/inbox",
+        workspaceAppMountPaths: ["/mail/inbox"],
+      },
+      __AGENT_NATIVE_EXTERNAL_EMBED: {
+        target: "/mail/inbox/threads",
+      },
+    });
+
+    expect(appBasePath()).toBe("/mail/inbox");
+    expect(agentNativePath("/_agent-native/agent-engine/status")).toBe(
+      "/mail/inbox/_agent-native/agent-engine/status",
+    );
+  });
+
+  it("uses the current workspace mount after navigating away from an external target", () => {
+    const win = {
+      location: { pathname: "/mail/inbox/threads" },
+      __AGENT_NATIVE_CONFIG__: {
+        workspaceRuntime: true,
+        workspaceAppPath: "/mail/inbox",
+        workspaceAppMountPaths: ["/mail/inbox", "/calendar"],
+      },
+      __AGENT_NATIVE_EXTERNAL_EMBED: {
+        target: "/mail/inbox/threads",
+      },
+    };
+    vi.stubGlobal("window", win);
+
+    expect(appBasePath()).toBe("/mail/inbox");
+    win.location.pathname = "/calendar/events";
+    expect(appBasePath()).toBe("/calendar");
+    expect(agentNativePath("/_agent-native/agent-engine/status")).toBe(
+      "/calendar/_agent-native/agent-engine/status",
+    );
+  });
+
+  it("does not keep a root external target when the current path belongs to a mounted app", () => {
+    const win = {
+      location: { pathname: "/reports/overview" },
+      __AGENT_NATIVE_CONFIG__: {
+        workspaceRuntime: true,
+        workspaceAppPath: "/",
+        workspaceAppMountPaths: ["/mail"],
+      },
+      __AGENT_NATIVE_EXTERNAL_EMBED: { target: "/reports" },
+    };
+    vi.stubGlobal("window", win);
+
+    expect(appBasePath()).toBe("");
+    win.location.pathname = "/mail/threads";
+    expect(appBasePath()).toBe("/mail");
+    expect(agentNativePath("/_agent-native/agent-engine/status")).toBe(
+      "/mail/_agent-native/agent-engine/status",
+    );
+  });
+
+  it("does not infer an external workspace target outside declared mounts", () => {
+    vi.stubGlobal("window", {
+      location: { pathname: "/mail/inbox" },
+      __AGENT_NATIVE_CONFIG__: {
+        workspaceRuntime: true,
+        workspaceAppPath: "/mail",
+        workspaceAppMountPaths: ["/mail"],
+      },
+    });
+
+    expect(resolveExternalEmbedTargetAppBasePath("/reports/detail")).toBe(
+      undefined,
     );
   });
 
@@ -297,6 +477,29 @@ describe("appPath", () => {
     });
 
     expect(appPath("api/local-migration")).toBe("api/local-migration");
+  });
+});
+
+describe("appPathFromLocalRoute", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  it("always prefixes a local route when its first segment matches the mount", () => {
+    vi.stubGlobal("window", {
+      location: { pathname: "/chat/_agent-native/auth/reset" },
+    });
+
+    expect(appPathFromLocalRoute("/chat/thread-123")).toBe(
+      "/chat/chat/thread-123",
+    );
+  });
+
+  it("leaves local routes unchanged outside a mounted app", () => {
+    vi.stubGlobal("window", { location: { pathname: "/settings" } });
+
+    expect(appPathFromLocalRoute("/chat/thread-123")).toBe("/chat/thread-123");
   });
 });
 

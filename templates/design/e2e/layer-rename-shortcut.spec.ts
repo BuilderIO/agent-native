@@ -1,4 +1,4 @@
-import { expect, expectOnlyChanged, test, type App } from "./rails";
+import { expect, test, type App } from "./rails";
 
 const NESTED_BUTTONS = `<!doctype html><html><head><meta charset="utf-8"></head>
 <body style="margin:0;padding:40px;font-family:system-ui;background:#ffffff">
@@ -22,65 +22,27 @@ async function openWithAlphaSelected(app: App) {
     alpha.x + alpha.width / 2,
     alpha.y + alpha.height / 2,
   );
+  // Cmd+click reaches a nested layer; a plain click takes the top-level one.
+  await app.page.keyboard.down("ControlOrMeta");
   await app.page.mouse.click(center.x, center.y);
+  await app.page.keyboard.up("ControlOrMeta");
   await expect.poll(() => app.selectedLayers()).toEqual(["Alpha Button"]);
-  return { id, before: await app.savedNodes(id) };
 }
 
-function layersScroll(app: App) {
-  return app.page.getByRole("tree", { name: "Layers" }).evaluate((tree) => {
-    const scroller = tree.parentElement!;
-    return {
-      left: scroller.scrollLeft,
-      overflows: scroller.scrollWidth > scroller.clientWidth,
-    };
-  });
-}
-
-test("Cmd/Ctrl+R renames the canvas-selected layer inline and Enter saves only that layer's name", async ({
+// oracle-change: removed the Cmd/Ctrl+R rename and Escape-discard tests, owned by interaction-layers-panel "Cmd+R opens the rename editor for the selection" and "rename via double-click commits on Enter and cancels on Escape"
+test("Cmd/Ctrl+R with nothing selected renames nothing", async ({
   app,
   page,
 }) => {
-  const { id, before } = await openWithAlphaSelected(app);
+  await openWithAlphaSelected(app);
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await expect.poll(() => app.selectedLayers()).toEqual([]);
 
   await page.keyboard.press("ControlOrMeta+R");
-  const rename = page.getByRole("textbox", { name: "Rename layer" });
-  await expect(rename).toHaveValue("Alpha Button");
-  await expect(rename).toBeFocused();
-  await rename.fill("Primary CTA");
-  await rename.press("Enter");
 
-  await expect(rename).toHaveCount(0);
-  await expect.poll(() => app.selectedLayers()).toEqual(["Primary CTA"]);
-  await app.settled();
-  const after = await app.savedNodes(id);
-  expect(after.get("alpha")?.attrs).toEqual({
-    ...before.get("alpha")?.attrs,
-    "data-agent-native-layer-name": "Primary CTA",
-  });
-  expect(after.get("alpha")?.text).toBe("Alpha Button");
-  expectOnlyChanged(before, after, ["alpha"]);
-});
-
-// fixme: product bug: After the rename field opens and closes, the Layers scroller is left at scrollLeft 136 (0 before): the Home, Main and Hero rows show
-test.fixme("Escape in the Cmd/Ctrl+R rename field discards the typed name and leaves the Layers panel unscrolled", async ({
-  app,
-  page,
-}) => {
-  const { id, before } = await openWithAlphaSelected(app);
-  expect(await layersScroll(app)).toEqual({ left: 0, overflows: true });
-
-  await page.keyboard.press("ControlOrMeta+R");
-  const rename = page.getByRole("textbox", { name: "Rename layer" });
-  await expect(rename).toHaveValue("Alpha Button");
-  await rename.fill("Discarded name");
-  await rename.press("Escape");
-
-  await expect(rename).toHaveCount(0);
-  await expect.poll(() => app.selectedLayers()).toEqual(["Alpha Button"]);
-  await app.settled();
-  expectOnlyChanged(before, await app.savedNodes(id), []);
-  await expect
-    .poll(() => layersScroll(app))
-    .toEqual({ left: 0, overflows: true });
+  await expect(page.getByRole("textbox", { name: "Rename layer" })).toHaveCount(
+    0,
+  );
+  await expect(page.locator("input:focus, textarea:focus")).toHaveCount(0);
 });

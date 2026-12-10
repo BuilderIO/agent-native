@@ -23,8 +23,10 @@ import {
   subscribeChatFirstOpenBrowser,
 } from "../chat-first-state.js";
 import type { AgentChatRuntime as AgentChatRuntimeFromClientBarrel } from "../index.js";
+import { publishUiLocale, resetUiLocaleForTests } from "../ui-locale.js";
 import type { AgentChatRuntime as AgentChatRuntimeFromChatBarrel } from "./index.js";
 import {
+  AGENT_CALL_APPROVAL_WIDGET_KIND,
   AGENT_CALL_FAILURE_REASON_KEYS,
   createAgentNativeChatRuntime as createAgentNativeChatRuntimeImpl,
   createHttpAgentChatRuntime,
@@ -201,6 +203,26 @@ describe("agentEngineStatusUrlForChatApi", () => {
 });
 
 describe("createHttpAgentChatRuntime", () => {
+  it("sends the configured request turn id with the default request body", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(sseResponse([{ type: "done", reason: "complete" }]));
+    const runtime = createHttpAgentChatRuntime({
+      endpoint: "/agent/chat",
+      fetch: fetchMock as typeof fetch,
+      requestTurnId: () => "turn-continued",
+    });
+
+    const session = await runtime.createSession({ id: "thread-1" });
+    const turn = await session.startTurn({ prompt: "Go on" });
+    await drain(turn.events);
+
+    expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body)).turnId).toBe(
+      "turn-continued",
+    );
+    expect(turn.requestTurnId).toBe("turn-continued");
+  });
+
   it("posts turns, streams runtime events, exposes run id, and cancels", async () => {
     const fetchMock = vi
       .fn()
@@ -260,6 +282,187 @@ describe("createHttpAgentChatRuntime", () => {
     expect(fetchMock.mock.calls[1][0]).toBe("/agent/runs/run-runtime/cancel");
   });
 
+  it("tells the server on Stop the last event it handed on, and hands on no more", async () => {
+    const encoder = new TextEncoder();
+    let stream!: ReadableStreamDefaultController<Uint8Array>;
+    const send = (event: unknown) =>
+      stream.enqueue(encoder.encode(`data: ${JSON.stringify(event)}\n\n`));
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(
+          new ReadableStream<Uint8Array>({
+            start(controller) {
+              stream = controller;
+            },
+          }),
+          {
+            status: 200,
+            headers: {
+              "Content-Type": "text/event-stream",
+              "X-Run-Id": "run-runtime",
+            },
+          },
+        ),
+      )
+      .mockResolvedValueOnce(new Response(JSON.stringify({ ok: true })));
+    const runtime = createHttpAgentChatRuntime({
+      endpoint: "/agent/chat",
+      cancelEndpoint: ({ runId }) => `/agent/runs/${runId}/abort`,
+      fetch: fetchMock as typeof fetch,
+    });
+    const turn = await (
+      await runtime.createSession({ id: "thread-1" })
+    ).startTurn({ prompt: "Count to ten" });
+    const events = turn.events[Symbol.asyncIterator]();
+
+    send({
+      type: "message-start",
+      message: { id: "m1", role: "assistant", content: [] },
+      seq: 0,
+    });
+    send({
+      type: "message-delta",
+      messageId: "m1",
+      delta: { type: "text", text: "One," },
+      seq: 1,
+    });
+    expect((await events.next()).value).toMatchObject({
+      type: "message-start",
+    });
+    expect((await events.next()).value).toMatchObject({
+      type: "message-delta",
+    });
+    send({
+      type: "message-delta",
+      messageId: "m1",
+      delta: { type: "text", text: " two," },
+      seq: 2,
+    });
+
+    await turn.cancel?.({ reason: "user" });
+
+    expect(fetchMock.mock.calls[1][0]).toBe("/agent/runs/run-runtime/abort");
+    expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toMatchObject({
+      reason: "user",
+      shownThroughSeq: 1,
+    });
+    expect((await events.next()).done).toBe(true);
+  });
+
+  it("tells the server it showed nothing when it stops before the first event", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(sseResponse([]))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ ok: true })));
+    const runtime = createHttpAgentChatRuntime({
+      endpoint: "/agent/chat",
+      cancelEndpoint: ({ runId }) => `/agent/runs/${runId}/abort`,
+      fetch: fetchMock as typeof fetch,
+    });
+    const turn = await (
+      await runtime.createSession({ id: "thread-1" })
+    ).startTurn({ prompt: "Count to ten" });
+
+    await turn.cancel?.({ reason: "user" });
+
+    expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toMatchObject({
+      shownThroughSeq: -1,
+    });
+  });
+
+  it("sends no cutoff after an event without a sequence number", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        sseResponse([
+          {
+            type: "message-start",
+            message: { id: "m1", role: "assistant", content: [] },
+          },
+        ]),
+      )
+      .mockResolvedValueOnce(new Response(JSON.stringify({ ok: true })));
+    const runtime = createHttpAgentChatRuntime({
+      endpoint: "/agent/chat",
+      cancelEndpoint: ({ runId }) => `/agent/runs/${runId}/abort`,
+      fetch: fetchMock as typeof fetch,
+    });
+    const turn = await (
+      await runtime.createSession({ id: "thread-1" })
+    ).startTurn({ prompt: "Count to ten" });
+    await turn.events[Symbol.asyncIterator]().next();
+
+    await turn.cancel?.({ reason: "user" });
+
+    expect(
+      JSON.parse(String(fetchMock.mock.calls[1][1]?.body)),
+    ).not.toHaveProperty("shownThroughSeq");
+  });
+
+  it("doesn't count a server event as shown until all it maps to is handed on", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        sseResponse([{ type: "text", text: "One,", seq: 0 }]),
+      )
+      .mockResolvedValueOnce(new Response(JSON.stringify({ ok: true })));
+    const runtime = createHttpAgentChatRuntime({
+      endpoint: "/agent/chat",
+      cancelEndpoint: ({ runId }) => `/agent/runs/${runId}/abort`,
+      fetch: fetchMock as typeof fetch,
+      mapEvent: (event) => [
+        {
+          type: "message-start",
+          message: { id: "m1", role: "assistant", content: [] },
+        },
+        {
+          type: "message-delta",
+          messageId: "m1",
+          delta: {
+            type: "text",
+            text: String((event as { text?: unknown }).text),
+          },
+        },
+      ],
+    });
+    const turn = await (
+      await runtime.createSession({ id: "thread-1" })
+    ).startTurn({ prompt: "Count to ten" });
+    const events = turn.events[Symbol.asyncIterator]();
+    expect((await events.next()).value).toMatchObject({
+      type: "message-start",
+    });
+
+    await turn.cancel?.({ reason: "user" });
+
+    expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toMatchObject({
+      shownThroughSeq: -1,
+    });
+    expect((await events.next()).done).toBe(true);
+  });
+
+  it("closes an unconsumed response stream without cancelling its run", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(sseResponse([]));
+    const runtime = createHttpAgentChatRuntime({
+      endpoint: "/agent/chat",
+      cancelEndpoint: "/agent/cancel",
+      fetch: fetchMock as typeof fetch,
+    });
+
+    const turn = await (
+      await runtime.createSession()
+    ).startTurn({
+      prompt: "Close the discarded stream",
+    });
+    await turn.closeEvents?.();
+
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect((fetchMock.mock.calls[0]?.[1]?.signal as AbortSignal).aborted).toBe(
+      true,
+    );
+  });
+
   it("accepts JSON response text as a simple assistant turn", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(JSON.stringify({ text: "Done" }), {
@@ -288,6 +491,150 @@ describe("createHttpAgentChatRuntime", () => {
       (events[1] as Extract<AgentChatRuntimeEvent, { type: "message-delta" }>)
         .delta,
     ).toEqual({ type: "text", text: "Done" });
+  });
+
+  it("returns a durable queued receipt from an accepted HTTP 202 response", async () => {
+    const queuedSubmission = {
+      state: "queued" as const,
+      message: {
+        id: "message-queued",
+        threadId: "thread-1",
+        text: "Follow up after the current turn",
+        createdAt: "2026-10-21T00:00:00.000Z",
+      },
+      activeRunId: "run-active",
+    };
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify(queuedSubmission), {
+        status: 202,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+    const runtime = createHttpAgentChatRuntime({
+      endpoint: "/agent/chat",
+      fetch: fetchMock as typeof fetch,
+    });
+
+    const turn = await (
+      await runtime.createSession({ id: "thread-1", threadId: "thread-1" })
+    ).startTurn({
+      prompt: queuedSubmission.message.text,
+      submissionPayload: {
+        threadId: "thread-1",
+        id: queuedSubmission.message.id,
+        text: queuedSubmission.message.text,
+      },
+    });
+
+    expect(turn.queuedSubmission).toEqual(queuedSubmission);
+    expect(turn.runId).toBeUndefined();
+    await expect(drain(turn.events)).resolves.toEqual([]);
+  });
+
+  it.each([
+    ["another thread", { threadId: "thread-other", id: "message-1" }],
+    ["another submission", { threadId: "thread-1", id: "message-other" }],
+  ])(
+    "rejects a 202 receipt for %s and keeps the failure retryable",
+    async (_, receiptIdentity) => {
+      const submissionPayload = {
+        threadId: "thread-1",
+        id: "message-1",
+        text: "Follow up",
+      };
+      const fetchMock = vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            state: "queued",
+            message: {
+              ...receiptIdentity,
+              text: submissionPayload.text,
+              createdAt: "2026-10-21T00:00:00.000Z",
+            },
+          }),
+          { status: 202, headers: { "Content-Type": "application/json" } },
+        ),
+      );
+      const runtime = createHttpAgentChatRuntime({
+        endpoint: "/agent/chat",
+        fetch: fetchMock as typeof fetch,
+      });
+      const session = await runtime.createSession({
+        id: "thread-1",
+        threadId: "thread-1",
+      });
+
+      await expect(
+        session.startTurn({ submissionPayload }),
+      ).rejects.toMatchObject({
+        code: "invalid_queued_submission_response",
+        status: 202,
+        retryable: true,
+      });
+    },
+  );
+
+  it("retains the same submission context after an unreadable 202 receipt", async () => {
+    const submissionPayload = {
+      threadId: "thread-1",
+      id: "message-retry-after-202",
+      text: "Retry this accepted submission",
+    };
+    const queuedSubmission = {
+      state: "queued" as const,
+      message: {
+        id: submissionPayload.id,
+        threadId: submissionPayload.threadId,
+        text: submissionPayload.text,
+        createdAt: "2026-10-21T00:00:00.000Z",
+      },
+    };
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response("truncated", {
+          status: 202,
+          headers: { "Content-Type": "application/json" },
+        }),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify(queuedSubmission), {
+          status: 202,
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
+    const runtime = createHttpAgentChatRuntime({
+      endpoint: "/agent/chat",
+      fetch: fetchMock as typeof fetch,
+      continueTurn: ({ previousTurn, startTurn }) =>
+        startTurn(previousTurn ?? { submissionPayload }),
+    });
+    const session = await runtime.createSession({
+      id: "thread-1",
+      threadId: "thread-1",
+    });
+    let turnId: string | undefined;
+
+    try {
+      await session.startTurn({
+        prompt: submissionPayload.text,
+        submissionPayload,
+      });
+    } catch (error) {
+      turnId = (error as { turnId?: string }).turnId;
+      expect(error).toMatchObject({ retryable: true, status: 202 });
+    }
+    expect(turnId).toBeDefined();
+
+    const retried = await session.continueTurn?.({ turnId });
+
+    expect(retried?.queuedSubmission).toEqual(queuedSubmission);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(
+      JSON.parse(fetchMock.mock.calls[1]?.[1]?.body as string),
+    ).toMatchObject({
+      submissionPayload,
+    });
   });
 
   it("explains oversized requests and marks them non-retryable", async () => {
@@ -393,6 +740,7 @@ describe("createHttpAgentChatRuntime", () => {
               data: {
                 code: "run_slot_busy",
                 activeRunId: "run-active",
+                submittedRunId: "run-submitted",
                 retryable: true,
               },
             }),
@@ -415,6 +763,7 @@ describe("createHttpAgentChatRuntime", () => {
     expect(error).toMatchObject({
       code: "run_slot_busy",
       activeRunId: "run-active",
+      submittedRunId: "run-submitted",
       status: 409,
       retryable: true,
     });
@@ -431,6 +780,7 @@ describe("createHttpAgentChatRuntime", () => {
               code: "run_slot_busy",
               retryable: true,
               activeRunId: "run-active",
+              submittedRunId: "run-submitted",
             }),
             { status: 409, headers: { "Content-Type": "application/json" } },
           ),
@@ -451,6 +801,66 @@ describe("createHttpAgentChatRuntime", () => {
       status: 409,
       retryable: true,
       activeRunId: "run-active",
+      submittedRunId: "run-submitted",
+    });
+  });
+
+  it("maps an accepted queue submission receipt to an AgentKit busy error", async () => {
+    const runtime = createHttpAgentChatRuntime({
+      endpoint: "/agent/chat",
+      fetch: vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({
+              data: {
+                code: "queued_message_already_submitted",
+                submittedRunId: "run-submitted",
+              },
+            }),
+            { status: 409, headers: { "Content-Type": "application/json" } },
+          ),
+      ) as typeof fetch,
+    });
+
+    await expect(
+      (await runtime.createSession({ id: "thread-1" })).startTurn({
+        prompt: "Reconnect to the accepted queue submission",
+      }),
+    ).rejects.toMatchObject({
+      code: "run_slot_busy",
+      submittedRunId: "run-submitted",
+      status: 409,
+      retryable: true,
+    });
+  });
+
+  it("maps a nested error submitted-run receipt to an AgentKit busy error", async () => {
+    const runtime = createHttpAgentChatRuntime({
+      endpoint: "/agent/chat",
+      fetch: vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({
+              error: {
+                code: "run_slot_busy",
+                submittedRunId: "run-submitted",
+                retryable: true,
+              },
+            }),
+            { status: 409, headers: { "Content-Type": "application/json" } },
+          ),
+      ) as typeof fetch,
+    });
+
+    await expect(
+      (await runtime.createSession({ id: "thread-1" })).startTurn({
+        prompt: "Reconnect to the accepted turn",
+      }),
+    ).rejects.toMatchObject({
+      code: "run_slot_busy",
+      submittedRunId: "run-submitted",
+      status: 409,
+      retryable: true,
     });
   });
 
@@ -655,6 +1065,175 @@ describe("createHttpAgentChatRuntime", () => {
 });
 
 describe("createAgentNativeChatRuntime", () => {
+  it("replays a turn's reply under the same message id after a reload", async () => {
+    const replyEvents = [
+      { type: "text", text: "Saved prefix", seq: 1 },
+      { type: "text", text: " and the rest.", seq: 2 },
+      { type: "done", reason: "complete", seq: 3 },
+    ];
+    const assistantIds = (events: AgentChatRuntimeKnownEvent[]) =>
+      events.flatMap((event) =>
+        event.type === "message-start" && event.message.role === "assistant"
+          ? [event.message.id]
+          : [],
+      );
+    const firstPage = createAgentNativeChatRuntime({
+      apiUrl: "/_agent-native/agent-chat",
+      fetch: vi.fn(async () => sseResponse(replyEvents)) as typeof fetch,
+    });
+    const session = await firstPage.createSession({
+      threadId: "thread-reload",
+    });
+    const turn = await session.startTurn({ prompt: "Write slowly" });
+    const liveIds = assistantIds(await drain(turn.events));
+
+    const reloadedPage = createAgentNativeChatRuntime({
+      apiUrl: "/_agent-native/agent-chat",
+      fetch: vi.fn(async () => sseResponse(replyEvents)) as typeof fetch,
+    });
+    if (!reloadedPage.subscribe) throw new Error("Runs are not resumable.");
+    const replayIds = assistantIds(
+      await drain(
+        await reloadedPage.subscribe({
+          sessionId: "thread-reload",
+          turnId: turn.id,
+          runId: "run-runtime",
+          after: 0,
+        }),
+      ),
+    );
+
+    expect(liveIds).toHaveLength(1);
+    expect(replayIds).toEqual(liveIds);
+  });
+
+  it("keeps private live output visible but excludes its turn from later prompt history", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        sseResponse([
+          {
+            type: "tool_start",
+            id: "private-read",
+            tool: "read-document",
+            input: { query: "PRIVATE_ARGUMENT_SENTINEL" },
+            omitFromPersistedHistory: true,
+          },
+          {
+            type: "tool_done",
+            id: "private-read",
+            tool: "read-document",
+            result: "PRIVATE_RESULT_SENTINEL",
+          },
+          { type: "text", text: "PRIVATE_DERIVED_SUMMARY_SENTINEL" },
+          { type: "done", reason: "complete" },
+        ]),
+      )
+      .mockResolvedValueOnce(
+        sseResponse([{ type: "done", reason: "complete" }]),
+      );
+    const runtime = createAgentNativeChatRuntime({
+      apiUrl: "/_agent-native/agent-chat",
+      fetch: fetchMock as typeof fetch,
+    });
+    const session = await runtime.createSession({ threadId: "thread-private" });
+    const firstTurn = await session.startTurn({
+      prompt: "Read the private doc",
+    });
+    const liveEvents = await drain(firstTurn.events);
+    const assistantDone = liveEvents.find(
+      (event) =>
+        event.type === "message-done" && event.message.role === "assistant",
+    );
+
+    expect(liveEvents).toContainEqual(
+      expect.objectContaining({
+        type: "tool-start",
+        toolCall: expect.objectContaining({
+          input: { query: "PRIVATE_ARGUMENT_SENTINEL" },
+          metadata: { omitFromPersistedHistory: true },
+        }),
+      }),
+    );
+    expect(liveEvents).toContainEqual(
+      expect.objectContaining({
+        type: "tool-done",
+        resultText: "PRIVATE_RESULT_SENTINEL",
+        metadata: { omitFromPersistedHistory: true },
+      }),
+    );
+    expect(assistantDone).toMatchObject({
+      message: {
+        content: [
+          {
+            type: "text",
+            text: "PRIVATE_DERIVED_SUMMARY_SENTINEL",
+            omitFromPersistedHistory: true,
+          },
+        ],
+        metadata: {
+          custom: { omitFromPersistedHistory: true },
+        },
+      },
+    });
+
+    const privateAssistant = assistantDone;
+    if (!privateAssistant || privateAssistant.type !== "message-done") {
+      throw new Error("Private assistant completion was not emitted.");
+    }
+    await drain(
+      (
+        await session.startTurn({
+          prompt: "Continue using the public context",
+          messages: [
+            {
+              id: "public-user",
+              role: "user",
+              content: [{ type: "text", text: "PUBLIC_HISTORY_SENTINEL" }],
+            },
+            {
+              id: "public-assistant",
+              role: "assistant",
+              content: [{ type: "text", text: "PUBLIC_REPLY_SENTINEL" }],
+            },
+            {
+              ...privateAssistant.message,
+              content: [
+                ...privateAssistant.message.content,
+                {
+                  type: "tool-call",
+                  toolCallId: "private-read",
+                  toolName: "read-document",
+                  input: { query: "PRIVATE_ARGUMENT_SENTINEL" },
+                  result: "PRIVATE_RESULT_SENTINEL",
+                  omitFromPersistedHistory: true,
+                },
+              ],
+            },
+            {
+              id: "current-user",
+              role: "user",
+              content: [
+                { type: "text", text: "Continue using the public context" },
+              ],
+            },
+          ],
+        })
+      ).events,
+    );
+
+    const secondBody = JSON.parse(String(fetchMock.mock.calls[1]?.[1]?.body));
+    const serializedHistory = JSON.stringify({
+      history: secondBody.history,
+      structuredHistory: secondBody.structuredHistory,
+    });
+    expect(serializedHistory).toContain("PUBLIC_HISTORY_SENTINEL");
+    expect(serializedHistory).toContain("PUBLIC_REPLY_SENTINEL");
+    expect(serializedHistory).not.toContain("PRIVATE_ARGUMENT_SENTINEL");
+    expect(serializedHistory).not.toContain("PRIVATE_RESULT_SENTINEL");
+    expect(serializedHistory).not.toContain("PRIVATE_DERIVED_SUMMARY_SENTINEL");
+  });
+
   beforeEach(() => {
     resetAgentEngineReadinessForTests();
   });
@@ -662,6 +1241,185 @@ describe("createAgentNativeChatRuntime", () => {
   afterEach(() => {
     resetAgentEngineReadinessForTests();
     vi.useRealTimers();
+  });
+
+  it("keeps streamed tool input that arrives without a call id", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      sseResponse([
+        { type: "tool_input_delta", tool: "add-slide", text: '{"deckId"' },
+        { type: "tool_input_delta", tool: "add-slide", text: ':"d1"}' },
+        {
+          type: "tool_input_delta",
+          tool: "add-slide",
+          id: "call-2",
+          text: "{",
+        },
+        { type: "tool_start", tool: "add-slide", input: { deckId: "d1" } },
+        { type: "tool_done", tool: "add-slide", result: "ok" },
+        { type: "done" },
+      ]),
+    );
+    const runtime = createAgentNativeChatRuntime({
+      apiUrl: "/_agent-native/agent-chat",
+      fetch: fetchMock as typeof fetch,
+    });
+    const session = await runtime.createSession({ threadId: "thread-input" });
+    const turn = await session.startTurn({ prompt: "Add a slide" });
+    const events = await drain(turn.events);
+
+    const deltas = events.flatMap((event) =>
+      event.type === "tool-delta"
+        ? [{ id: event.toolCallId, text: event.inputTextDelta }]
+        : [],
+    );
+    expect(deltas.map((delta) => delta.text)).toEqual([
+      '{"deckId"',
+      ':"d1"}',
+      "{",
+    ]);
+    const [first, second, third] = deltas;
+    expect(first?.id).toEqual(expect.any(String));
+    expect(second?.id).toBe(first?.id);
+    expect(third?.id).toBe("call-2");
+    // The id-less input and the tool that runs from it are the same call.
+    const finished = events.find((event) => event.type === "tool-done");
+    expect(finished?.type === "tool-done" && finished.toolCallId).toBe(
+      first?.id,
+    );
+  });
+
+  it("splits the streamed reply around a message sent into the run", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      sseResponse([
+        {
+          type: "text",
+          text: "Checking the deck.",
+          omitFromPersistedHistory: true,
+        },
+        { type: "tool_start", id: "call-1", tool: "read-deck", input: {} },
+        { type: "tool_done", id: "call-1", tool: "read-deck", result: "ok" },
+        {
+          type: "user_message",
+          message: {
+            id: "queued-1",
+            text: "Use the blue theme",
+            createdAt: "2026-10-24T10:00:05.000Z",
+            attachments: [
+              {
+                type: "image",
+                name: "ref.png",
+                url: "https://files.example.test/ref.png",
+                contentType: "image/png",
+              },
+            ],
+          },
+          continuationMessageId: "server-run-runtime:after:queued-1",
+        },
+        { type: "text", text: "Switching to blue." },
+        { type: "done" },
+      ]),
+    );
+    const runtime = createAgentNativeChatRuntime({
+      apiUrl: "/_agent-native/agent-chat",
+      fetch: fetchMock as typeof fetch,
+    });
+    const session = await runtime.createSession({ threadId: "thread-steer" });
+    const turn = await session.startTurn({ prompt: "Fix the deck" });
+    const events = await drain(turn.events);
+
+    const messageEvents = events.flatMap((event) =>
+      event.type === "message-start" || event.type === "message-done"
+        ? [{ type: event.type, id: event.message.id, role: event.message.role }]
+        : event.type === "message-delta"
+          ? [{ type: event.type, id: event.messageId }]
+          : [],
+    );
+    const firstReplyId = messageEvents[0]!.id;
+    expect(messageEvents).toEqual([
+      { type: "message-start", id: firstReplyId, role: "assistant" },
+      { type: "message-delta", id: firstReplyId },
+      { type: "message-done", id: firstReplyId, role: "assistant" },
+      { type: "message-start", id: "queued-1", role: "user" },
+      { type: "message-done", id: "queued-1", role: "user" },
+      {
+        type: "message-start",
+        id: "server-run-runtime:after:queued-1",
+        role: "assistant",
+      },
+      { type: "message-delta", id: "server-run-runtime:after:queued-1" },
+      {
+        type: "message-done",
+        id: "server-run-runtime:after:queued-1",
+        role: "assistant",
+      },
+    ]);
+    const delivered = events.find(
+      (event) =>
+        event.type === "message-start" && event.message.role === "user",
+    );
+    expect(delivered).toMatchObject({
+      message: {
+        content: [
+          { type: "text", text: "Use the blue theme" },
+          {
+            type: "file",
+            url: "https://files.example.test/ref.png",
+            mediaType: "image/png",
+            filename: "ref.png",
+          },
+        ],
+        createdAt: "2026-10-24T10:00:05.000Z",
+        status: "complete",
+      },
+    });
+    const assistantCompletions = events.filter(
+      (event) =>
+        event.type === "message-done" && event.message.role === "assistant",
+    );
+    expect(assistantCompletions[0]).toMatchObject({
+      message: {
+        metadata: { custom: { omitFromPersistedHistory: true } },
+      },
+    });
+    expect(
+      events.find(
+        (event) =>
+          event.type === "message-delta" && event.messageId === firstReplyId,
+      ),
+    ).toMatchObject({
+      metadata: { omitFromPersistedHistory: true },
+      delta: { text: "Checking the deck." },
+    });
+    expect(assistantCompletions[1]).toMatchObject({
+      message: {
+        content: [{ text: "Switching to blue." }],
+      },
+    });
+    expect(
+      assistantCompletions[1]?.type === "message-done" &&
+        assistantCompletions[1].message.metadata?.custom,
+    ).not.toMatchObject({ omitFromPersistedHistory: true });
+  });
+
+  it("rejects a user_message event without its continuation id", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      sseResponse([
+        {
+          type: "user_message",
+          message: { id: "queued-1", text: "Use the blue theme" },
+        },
+      ]),
+    );
+    const runtime = createAgentNativeChatRuntime({
+      apiUrl: "/_agent-native/agent-chat",
+      fetch: fetchMock as typeof fetch,
+    });
+    const session = await runtime.createSession({ threadId: "thread-steer" });
+    const turn = await session.startTurn({ prompt: "Fix the deck" });
+
+    await expect(drain(turn.events)).rejects.toThrow(
+      "Agent chat user_message event requires a message and a continuation id.",
+    );
   });
 
   it("sends a continued turn's durable attachments when the turn is no longer in memory", async () => {
@@ -865,6 +1623,11 @@ describe("createAgentNativeChatRuntime", () => {
     });
     const first = await session.startTurn({
       prompt: "Review this image before publishing.",
+      submissionPayload: {
+        id: "submission-image-approval",
+        threadId: "thread-approval-image-history",
+        text: "Review this image before publishing.",
+      },
       attachments: [requestAttachment],
       messages: [
         {
@@ -906,9 +1669,24 @@ describe("createAgentNativeChatRuntime", () => {
     const continuationBody = JSON.parse(
       String(fetchMock.mock.calls[1]?.[1]?.body),
     );
+    const initialBody = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
+    // The payload's `id` is no longer forwarded verbatim: it is derived from the body's
+    // message id, because the server rejects a start whose payload id differs from the
+    // body's agentKitMessageId ("submissionPayload does not match this message",
+    // production-agent.ts). This fixture used to store an unrelated id
+    // ("submission-image-approval"), which is precisely the disagreement the derivation
+    // removes; threadId and text are unchanged, and the derivation itself is pinned in
+    // submission-payload-derivation.spec.ts.
+    expect(initialBody.submissionPayload).toEqual({
+      id: initialBody.agentKitMessageId,
+      threadId: "thread-approval-image-history",
+      text: "Review this image before publishing.",
+    });
+    expect(initialBody.agentKitMessageId).toBeTypeOf("string");
     expect(continuationBody.message).toBe(
-      "Approved. Go ahead and run the requested action.",
+      "The approved action has run. Do not repeat it; use its result in your reply.",
     );
+    expect(continuationBody).not.toHaveProperty("submissionPayload");
     expect(continuationBody.approvedToolCalls).toEqual([approvalKey]);
   });
 
@@ -1052,6 +1830,120 @@ describe("createAgentNativeChatRuntime", () => {
     }
   });
 
+  it("sends the browser's time zone with a chat turn", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) =>
+      String(input).includes("/agent-engine/status")
+        ? jsonResponse({ configured: true, chatEligible: true })
+        : sseResponse([{ type: "done" }]),
+    );
+    const apiUrl = "/_agent-native/agent-chat";
+    const runtime = createAgentNativeChatRuntime({
+      apiUrl,
+      fetch: fetchMock as typeof fetch,
+    });
+    const session = await runtime.createSession();
+    await drain(
+      (await session.startTurn({ prompt: "When is my next meeting?" })).events,
+    );
+
+    const chatRequest = fetchMock.mock.calls.find(
+      ([input]) => String(input) === apiUrl,
+    )?.[1];
+    expect(new Headers(chatRequest?.headers).get("x-user-timezone")).toBe(
+      Intl.DateTimeFormat().resolvedOptions().timeZone,
+    );
+  });
+
+  it("sends the browser's locale with a chat turn", async () => {
+    vi.stubGlobal("navigator", { languages: ["de", "en-US"] });
+    try {
+      const fetchMock = vi.fn(async (input: RequestInfo | URL) =>
+        String(input).includes("/agent-engine/status")
+          ? jsonResponse({ configured: true, chatEligible: true })
+          : sseResponse([{ type: "done" }]),
+      );
+      const apiUrl = "/_agent-native/agent-chat";
+      const runtime = createAgentNativeChatRuntime({
+        apiUrl,
+        fetch: fetchMock as typeof fetch,
+      });
+      const session = await runtime.createSession();
+      await drain((await session.startTurn({ prompt: "Hallo" })).events);
+
+      const chatRequest = fetchMock.mock.calls.find(
+        ([input]) => String(input) === apiUrl,
+      )?.[1];
+      expect(new Headers(chatRequest?.headers).get("x-user-locale")).toBe(
+        "de-DE",
+      );
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("sends the locale the i18n provider published over the browser's", async () => {
+    vi.stubGlobal("navigator", { languages: ["fr-FR"] });
+    vi.stubGlobal("window", {
+      location: {
+        href: "https://app.example.test/chat",
+        origin: "https://app.example.test",
+      },
+    });
+    publishUiLocale("en-US");
+    try {
+      const fetchMock = vi.fn(async (input: RequestInfo | URL) =>
+        String(input).includes("/agent-engine/status")
+          ? jsonResponse({ configured: true, chatEligible: true })
+          : sseResponse([{ type: "done" }]),
+      );
+      const apiUrl = "/_agent-native/agent-chat";
+      const runtime = createAgentNativeChatRuntime({
+        apiUrl,
+        fetch: fetchMock as typeof fetch,
+      });
+      const session = await runtime.createSession();
+      await drain((await session.startTurn({ prompt: "Bonjour" })).events);
+
+      const chatRequest = fetchMock.mock.calls.find(
+        ([input]) => String(input) === apiUrl,
+      )?.[1];
+      expect(new Headers(chatRequest?.headers).get("x-user-locale")).toBe(
+        "en-US",
+      );
+    } finally {
+      resetUiLocaleForTests();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("keeps a caller-supplied locale header", async () => {
+    vi.stubGlobal("navigator", { languages: ["de", "en-US"] });
+    try {
+      const fetchMock = vi.fn(async (input: RequestInfo | URL) =>
+        String(input).includes("/agent-engine/status")
+          ? jsonResponse({ configured: true, chatEligible: true })
+          : sseResponse([{ type: "done" }]),
+      );
+      const apiUrl = "/_agent-native/agent-chat";
+      const runtime = createAgentNativeChatRuntime({
+        apiUrl,
+        fetch: fetchMock as typeof fetch,
+        headers: { "x-user-locale": "fr-FR" },
+      });
+      const session = await runtime.createSession();
+      await drain((await session.startTurn({ prompt: "Bonjour" })).events);
+
+      const chatRequest = fetchMock.mock.calls.find(
+        ([input]) => String(input) === apiUrl,
+      )?.[1];
+      expect(new Headers(chatRequest?.headers).get("x-user-locale")).toBe(
+        "fr-FR",
+      );
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("checks AI readiness before posting a new turn", async () => {
     resetAgentEngineReadinessForTests();
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
@@ -1070,6 +1962,8 @@ describe("createAgentNativeChatRuntime", () => {
     await expect(
       session.startTurn({ prompt: "Blocked" }),
     ).rejects.toBeInstanceOf(AgentChatAiSetupRequiredError);
+    // A definitive answer is one probe: only an unanswered probe is retried
+    //.
     expect(fetchMock).toHaveBeenCalledOnce();
     expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
       "/_agent-native/agent-engine/status",
@@ -1171,10 +2065,13 @@ describe("createAgentNativeChatRuntime", () => {
       name: "AgentChatAiSetupRequiredError",
       state: "unavailable",
     });
-    expect(fetchMock).toHaveBeenCalledOnce();
-    expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
-      "/_agent-native/agent-engine/status",
-    );
+    // Still blocked: the probe retries a bounded number of times and a
+    // sustained 503 is still an outage, and every probe
+    // went to the readiness route.
+    expect(fetchMock.mock.calls.length).toBeGreaterThanOrEqual(3);
+    for (const call of fetchMock.mock.calls) {
+      expect(String(call[0])).toContain("/_agent-native/agent-engine/status");
+    }
   });
 
   it("bounds asynchronous auth-header resolution and permits a later retry", async () => {
@@ -2790,6 +3687,85 @@ describe("createAgentNativeChatRuntime", () => {
     expect(results).toHaveLength(64);
   });
 
+  it("carries configured history limits into the follow-up message", async () => {
+    const toolContent = Array.from({ length: 120 }, (_, index) => {
+      const id = `call-${index + 1}`;
+      return [
+        {
+          type: "tool-call" as const,
+          toolCallId: id,
+          toolName: "search",
+          input: { query: id },
+        },
+        {
+          type: "tool-result" as const,
+          toolCallId: id,
+          result: index === 0 ? "x".repeat(80 * 1024) : { result: id },
+        },
+      ];
+    }).flat();
+    const send = async (historyLimits?: {
+      maxToolCalls?: number;
+      maxBytes?: number;
+      maxValueBytes?: number;
+    }) => {
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValue(sseResponse([{ type: "done" }]));
+      const runtime = createAgentNativeChatRuntime({
+        apiUrl: "/_agent-native/agent-chat",
+        threadId: "thread-configured-history-limits",
+        fetch: fetchMock as typeof fetch,
+        ...(historyLimits ? { historyLimits } : {}),
+      });
+      const turn = await (
+        await runtime.createSession()
+      ).startTurn({
+        prompt: "Continue",
+        messages: [
+          { id: "assistant-tools", role: "assistant", content: toolContent },
+          {
+            id: "user-current",
+            role: "user",
+            content: [{ type: "text", text: "Continue" }],
+          },
+        ],
+      });
+      await drain(turn.events);
+      const body = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
+      const parts = (
+        body.structuredHistory as Array<{
+          content: Array<{ type: string; id?: string; text?: string }>;
+        }>
+      ).flatMap((message) => message.content);
+      return parts;
+    };
+
+    const defaults = await send();
+    expect(defaults.filter((part) => part.type === "tool-call")).toHaveLength(
+      64,
+    );
+
+    const raised = await send({
+      maxToolCalls: 120,
+      maxBytes: 1024 * 1024,
+      maxValueBytes: 128 * 1024,
+    });
+    const raisedCalls = raised.filter((part) => part.type === "tool-call");
+    expect(raisedCalls).toHaveLength(120);
+    expect(raisedCalls[0]?.id).toBe("call-1");
+    expect(JSON.stringify(raised)).not.toContain("exceeds 64 KiB");
+    expect(JSON.stringify(raised)).not.toContain("history was omitted");
+
+    const lowered = await send({ maxToolCalls: 10 });
+    expect(lowered.filter((part) => part.type === "tool-call")).toHaveLength(
+      10,
+    );
+    expect(JSON.stringify(lowered)).toContain(
+      "within 256 KiB and 10 tool entries",
+    );
+  });
+
   it("omits unmatched boundary results when their calls fall outside the source window", async () => {
     let boundaryResultRead = false;
     const boundaryCall = {
@@ -3834,7 +4810,7 @@ describe("createAgentNativeChatRuntime", () => {
             },
           ],
         },
-        { type: "done" },
+        { type: "done", durationMs: 5_027 },
       ]),
     );
     const runtime = createAgentNativeChatRuntime({
@@ -3889,6 +4865,7 @@ describe("createAgentNativeChatRuntime", () => {
     expect(events.at(-2)).toMatchObject({
       type: "message-done",
       message: {
+        metadata: { custom: { agentNativeRunDurationMs: 5_027 } },
         content: [
           {
             type: "reasoning",
@@ -3915,6 +4892,95 @@ describe("createAgentNativeChatRuntime", () => {
         },
       ],
     });
+  });
+
+  it("drops a cleared draft back to the last completed tool", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(
+        sseResponse([
+          { type: "text", text: "Checking the forms." },
+          { type: "tool_start", id: "tool-1", tool: "list-forms", input: {} },
+          { type: "tool_done", id: "tool-1", tool: "list-forms", result: "ok" },
+          { type: "thinking", text: "Drafting the answer." },
+          { type: "text", text: "You have three forms." },
+          { type: "clear" },
+          { type: "thinking", text: "Checking the receipts." },
+          { type: "text", text: "You have two forms." },
+          { type: "done" },
+        ]),
+      );
+    const runtime = createAgentNativeChatRuntime({
+      apiUrl: "/_agent-native/agent-chat",
+      threadId: "thread-cleared-draft",
+      fetch: fetchMock as typeof fetch,
+    });
+
+    const turn = await (
+      await runtime.createSession()
+    ).startTurn({ prompt: "How many forms?" });
+    const events = await drain(turn.events);
+
+    expect(
+      events.find((event) => event.type === "message-replace"),
+    ).toMatchObject({
+      message: {
+        content: [
+          { type: "text", text: "Checking the forms." },
+          { type: "text", text: "" },
+        ],
+      },
+    });
+    expect(events.find((event) => event.type === "message-done")).toMatchObject(
+      {
+        message: {
+          content: [
+            { type: "text", text: "Checking the forms." },
+            { type: "reasoning", text: "Checking the receipts." },
+            { type: "text", text: "You have two forms." },
+          ],
+        },
+      },
+    );
+  });
+
+  it("clears all streamed text across completed tools when requested", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(
+        sseResponse([
+          { type: "text", text: "Earlier step." },
+          { type: "tool_start", id: "tool-1", tool: "query", input: {} },
+          { type: "tool_done", id: "tool-1", tool: "query", result: "1" },
+          { type: "text", text: "Rejected draft." },
+          { type: "clear", allText: true },
+          { type: "text", text: "Replacement answer." },
+          { type: "done" },
+        ]),
+      );
+    const runtime = createAgentNativeChatRuntime({
+      apiUrl: "/_agent-native/agent-chat",
+      threadId: "thread-cleared-all-text",
+      fetch: fetchMock as typeof fetch,
+    });
+
+    const turn = await (
+      await runtime.createSession()
+    ).startTurn({ prompt: "Query and summarize." });
+    const events = await drain(turn.events);
+
+    expect(
+      events.find((event) => event.type === "message-replace"),
+    ).toMatchObject({
+      message: { content: [{ type: "text", text: "" }] },
+    });
+    expect(events.find((event) => event.type === "message-done")).toMatchObject(
+      {
+        message: {
+          content: [{ type: "text", text: "Replacement answer." }],
+        },
+      },
+    );
   });
 
   it("forwards queued promotion identity with a stable turn ID", async () => {
@@ -4241,6 +5307,55 @@ describe("createAgentNativeChatRuntime", () => {
     expect(events.some((event) => event.type === "message-done")).toBe(true);
   });
 
+  it("does not warn about a missing final for an action-settled run", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      sseResponse([
+        { type: "tool_start", tool: "save", id: "call-1", input: {} },
+        { type: "tool_done", tool: "save", id: "call-1", result: "saved" },
+        { type: "done", reason: "action_settled" },
+      ]),
+    );
+    const runtime = createAgentNativeChatRuntime({
+      fetch: fetchMock as typeof fetch,
+    });
+    const events = await drain(
+      (await (await runtime.createSession()).startTurn({ prompt: "Save" }))
+        .events,
+    );
+    expect(JSON.stringify(events)).not.toContain("final_response_missing");
+    expect(JSON.stringify(events)).not.toContain(
+      "without sending a final message",
+    );
+    expect(events.at(-1)).toMatchObject({ type: "done", reason: "complete" });
+  });
+
+  it("keeps a failed tool visible even if the terminal claims settlement", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      sseResponse([
+        { type: "tool_start", tool: "save", id: "call-1", input: {} },
+        {
+          type: "tool_done",
+          tool: "save",
+          id: "call-1",
+          result: "failed",
+          isError: true,
+        },
+        { type: "done", reason: "action_settled" },
+      ]),
+    );
+    const runtime = createAgentNativeChatRuntime({
+      fetch: fetchMock as typeof fetch,
+    });
+    const events = await drain(
+      (await (await runtime.createSession()).startTurn({ prompt: "Save" }))
+        .events,
+    );
+    expect(JSON.stringify(events)).toContain(
+      "final_response_missing_after_tool",
+    );
+    expect(JSON.stringify(events)).toContain("failed");
+  });
+
   it("keeps legacy status events while adding structured activity", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       sseResponse([
@@ -4323,6 +5438,231 @@ describe("createAgentNativeChatRuntime", () => {
       },
       { type: "done" },
     ]);
+  });
+
+  it("writes a delegated agent's streamed reply as one message when the call ends", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      sseResponse([
+        {
+          type: "agent_call",
+          agent: "Researcher",
+          status: "start",
+          agentCallId: "call-1",
+          seq: 1,
+        },
+        {
+          type: "agent_call_text",
+          agent: "Researcher",
+          agentCallId: "call-1",
+          text: "The largest",
+          seq: 2,
+        },
+        {
+          type: "agent_call_text",
+          agent: "Researcher",
+          agentCallId: "call-1",
+          text: " lake is Ladoga.",
+          seq: 3,
+        },
+        {
+          type: "agent_call",
+          agent: "Researcher",
+          status: "start",
+          agentCallId: "call-2",
+          seq: 4,
+        },
+        {
+          type: "agent_call_text",
+          agent: "Researcher",
+          agentCallId: "call-2",
+          text: "Second call.",
+          seq: 5,
+        },
+        {
+          type: "agent_call",
+          agent: "Researcher",
+          status: "done",
+          agentCallId: "call-1",
+          seq: 6,
+        },
+        {
+          type: "agent_call",
+          agent: "Researcher",
+          status: "done",
+          agentCallId: "call-2",
+          seq: 7,
+        },
+        { type: "done" },
+      ]),
+    );
+    const runtime = createAgentNativeChatRuntime({
+      threadId: "thread-stream",
+      fetch: fetchMock as typeof fetch,
+    });
+
+    const events = await drain(
+      (
+        await (await runtime.createSession({ id: "thread-stream" })).startTurn({
+          prompt: "Ask the researcher",
+        })
+      ).events,
+    );
+
+    const messages = events.flatMap((event) =>
+      event.type === "interaction" && event.interaction.kind === "messaged"
+        ? [[event.interaction.id, event.interaction.detail]]
+        : [],
+    );
+    expect(messages).toEqual([
+      ["call-1:message:0", "The largest lake is Ladoga."],
+      ["call-2:message:0", "Second call."],
+    ]);
+  });
+
+  it("writes a delegated agent's held reply before the turn's error", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      sseResponse([
+        {
+          type: "agent_call",
+          agent: "Researcher",
+          status: "start",
+          agentCallId: "call-1",
+        },
+        {
+          type: "agent_call_text",
+          agent: "Researcher",
+          agentCallId: "call-1",
+          text: "Partial answer",
+        },
+        { type: "error", error: "The run stopped." },
+      ]),
+    );
+    const runtime = createAgentNativeChatRuntime({
+      threadId: "thread-cut",
+      fetch: fetchMock as typeof fetch,
+    });
+
+    const events = await drain(
+      (
+        await (await runtime.createSession({ id: "thread-cut" })).startTurn({
+          prompt: "Ask the researcher",
+        })
+      ).events,
+    );
+
+    const messageIndex = events.findIndex(
+      (event) =>
+        event.type === "interaction" && event.interaction.kind === "messaged",
+    );
+    expect(events[messageIndex]).toMatchObject({
+      interaction: {
+        id: "call-1:message:0",
+        participantId: "call-1",
+        detail: "Partial answer",
+        source: { id: "Researcher" },
+      },
+    });
+    expect(messageIndex).toBeGreaterThanOrEqual(0);
+    expect(messageIndex).toBeLessThan(
+      events.findIndex((event) => event.type === "error"),
+    );
+  });
+
+  it("writes a new message for what a delegated agent says after a pause", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      sseResponse([
+        {
+          type: "agent_call",
+          agent: "Researcher",
+          status: "start",
+          agentCallId: "call-1",
+        },
+        {
+          type: "agent_call_text",
+          agent: "Researcher",
+          agentCallId: "call-1",
+          text: "Before.",
+        },
+        {
+          type: "agent_call",
+          agent: "Researcher",
+          status: "pending",
+          agentCallId: "call-1",
+        },
+        {
+          type: "agent_call_text",
+          agent: "Researcher",
+          agentCallId: "call-1",
+          text: "After.",
+        },
+        {
+          type: "agent_call",
+          agent: "Researcher",
+          status: "done",
+          agentCallId: "call-1",
+        },
+        { type: "done" },
+      ]),
+    );
+    const runtime = createAgentNativeChatRuntime({
+      threadId: "thread-pause",
+      fetch: fetchMock as typeof fetch,
+    });
+
+    const events = await drain(
+      (
+        await (await runtime.createSession({ id: "thread-pause" })).startTurn({
+          prompt: "Ask the researcher",
+        })
+      ).events,
+    );
+
+    expect(
+      events.flatMap((event) =>
+        event.type === "interaction" && event.interaction.kind === "messaged"
+          ? [[event.interaction.id, event.interaction.detail]]
+          : [],
+      ),
+    ).toEqual([
+      ["call-1:message:0", "Before."],
+      ["call-1:message:1", "After."],
+    ]);
+  });
+
+  it("caps a delegated agent's message at a marked preview", async () => {
+    const piece = "x".repeat(400);
+    const fetchMock = vi.fn().mockResolvedValue(
+      sseResponse([
+        ...[1, 2, 3, 4].map((seq) => ({
+          type: "agent_call_text",
+          agent: "Researcher",
+          agentCallId: "call-1",
+          text: piece,
+          seq,
+        })),
+        { type: "done" },
+      ]),
+    );
+    const runtime = createAgentNativeChatRuntime({
+      threadId: "thread-long",
+      fetch: fetchMock as typeof fetch,
+    });
+
+    const events = await drain(
+      (
+        await (await runtime.createSession({ id: "thread-long" })).startTurn({
+          prompt: "Ask the researcher",
+        })
+      ).events,
+    );
+
+    const details = events.flatMap((event) =>
+      event.type === "interaction" && event.interaction.kind === "messaged"
+        ? [event.interaction.detail ?? ""]
+        : [],
+    );
+    expect(details.map((detail) => detail.length)).toEqual([601]);
+    expect(details[0]?.endsWith("…")).toBe(true);
   });
 
   it("normalizes delegated-agent activity and task lifecycles without flattening them", async () => {
@@ -4423,8 +5763,8 @@ describe("createAgentNativeChatRuntime", () => {
       "task",
       "participant",
       "activity",
-      "interaction",
       "activity",
+      // No "completed" interaction: the activity row already reports the end.
       "participant",
       "interaction",
       "task",
@@ -4445,6 +5785,12 @@ describe("createAgentNativeChatRuntime", () => {
         activeTaskId: "remote-task-1",
       },
     });
+    // Progress replaces the participant, so it keeps the task the call named.
+    expect(events[3]).toMatchObject({
+      type: "participant",
+      operation: "update",
+      participant: { status: "working", activeTaskId: "remote-task-1" },
+    });
     expect(events[4]).toMatchObject({
       type: "activity",
       activity: {
@@ -4454,15 +5800,15 @@ describe("createAgentNativeChatRuntime", () => {
         data: { state: "working", elapsedSeconds: 12 },
       },
     });
-    expect(events[5]).toMatchObject({
+    expect(events[7]).toMatchObject({
       type: "interaction",
       interaction: {
-        id: "agent-call-1:message:3",
+        id: "agent-call-1:message:0",
         kind: "messaged",
         detail: "Found the runtime boundary.",
       },
     });
-    expect(events[6]).toMatchObject({
+    expect(events[5]).toMatchObject({
       type: "activity",
       activity: {
         id: "agent-call-1:activity",
@@ -4479,11 +5825,11 @@ describe("createAgentNativeChatRuntime", () => {
           ? [event.activity.label]
           : [],
     );
-    expect(rowLabels).toHaveLength(5);
+    expect(rowLabels).toHaveLength(4);
     expect(rowLabels).not.toContain("Planck");
     expect(rowLabels).not.toContain("working");
-    expect(events[5]).not.toHaveProperty("interaction.label");
-    expect(events[7]).toMatchObject({
+    expect(events[7]).not.toHaveProperty("interaction.label");
+    expect(events[6]).toMatchObject({
       type: "participant",
       operation: "update",
       participant: {
@@ -4492,6 +5838,110 @@ describe("createAgentNativeChatRuntime", () => {
       },
     });
     expect(events.at(-1)).toMatchObject({ type: "done" });
+  });
+
+  it("titles a background task by its name and keeps its description as detail", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      sseResponse([
+        {
+          type: "agent_task",
+          taskId: "named",
+          threadId: "child-1",
+          description: "Research pricing pages",
+          name: "Pricing research",
+          status: "running",
+        },
+        {
+          type: "agent_task",
+          taskId: "unnamed",
+          threadId: "child-2",
+          description: "Write the hero copy",
+          status: "completed",
+        },
+        { type: "done" },
+      ]),
+    );
+    const runtime = createAgentNativeChatRuntime({
+      threadId: "thread-tasks",
+      fetch: fetchMock as typeof fetch,
+    });
+    const events = await drain(
+      (
+        await (await runtime.createSession({ id: "thread-tasks" })).startTurn({
+          prompt: "Plan it",
+        })
+      ).events,
+    );
+    const tasks = events.flatMap((event) =>
+      event.type === "task" ? [event] : [],
+    );
+    expect(tasks[0]?.task).toMatchObject({
+      title: "Pricing research",
+      detail: "Research pricing pages",
+    });
+    expect(tasks[1]).toMatchObject({
+      operation: "complete",
+      task: { title: "Write the hero copy", status: "completed" },
+    });
+    expect(tasks[1]?.task).not.toHaveProperty("detail");
+  });
+
+  it("keeps a background task's name and thread through its progress", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      sseResponse([
+        {
+          type: "agent_task",
+          taskId: "task-1",
+          threadId: "child-1",
+          description: "Research pricing pages",
+          name: "Pricing research",
+          status: "running",
+        },
+        {
+          type: "agent_task_update",
+          taskId: "task-1",
+          currentStep: "Reading the pricing page",
+          preview: "Found three tiers",
+        },
+        {
+          type: "agent_task_complete",
+          taskId: "task-1",
+          summary: "Three tiers, from $10.",
+        },
+        { type: "done" },
+      ]),
+    );
+    const runtime = createAgentNativeChatRuntime({
+      threadId: "thread-progress",
+      fetch: fetchMock as typeof fetch,
+    });
+    const events = await drain(
+      (
+        await (
+          await runtime.createSession({ id: "thread-progress" })
+        ).startTurn({ prompt: "Plan it" })
+      ).events,
+    );
+    const tasks = events.flatMap((event) =>
+      event.type === "task" ? [event] : [],
+    );
+    expect(tasks.map((event) => event.operation)).toEqual([
+      "create",
+      "update",
+      "complete",
+    ]);
+    expect(tasks[1]?.task).toMatchObject({
+      title: "Pricing research",
+      threadId: "child-1",
+      detail: "Reading the pricing page",
+      summary: "Found three tiers",
+    });
+    expect(tasks[2]?.task).toMatchObject({
+      title: "Pricing research",
+      threadId: "child-1",
+      status: "completed",
+      summary: "Three tiers, from $10.",
+    });
   });
 
   it("maps a failed agent_call to a reason key instead of the app name or raw code", async () => {
@@ -4722,6 +6172,80 @@ describe("createAgentNativeChatRuntime", () => {
     });
   });
 
+  it("shows an approval card for a peer call paused on approval in its app", async () => {
+    const approval = {
+      id: "approval-1",
+      tool: "delete-deck",
+      url: "https://slides.example.com/_agent-native/a2a/approvals/approval-1",
+    };
+    const fetchMock = vi.fn().mockResolvedValue(
+      sseResponse([
+        {
+          type: "agent_call",
+          agent: "Slides",
+          status: "pending",
+          agentCallId: "call-1",
+          taskId: "task-child",
+          approval,
+          seq: 1,
+        },
+        // Without a task to continue, or with a link that is not a web page,
+        // the call shows only its paused row.
+        {
+          type: "agent_call",
+          agent: "Slides",
+          status: "pending",
+          agentCallId: "call-no-task",
+          approval,
+          seq: 2,
+        },
+        {
+          type: "agent_call",
+          agent: "Slides",
+          status: "pending",
+          agentCallId: "call-script",
+          taskId: "task-script",
+          approval: { ...approval, url: "javascript:alert(1)" },
+          seq: 3,
+        },
+        // A later call on the same task that finds the approval still pending.
+        {
+          type: "agent_call",
+          agent: "Slides",
+          status: "pending",
+          agentCallId: "call-2",
+          taskId: "task-child",
+          approval,
+          seq: 4,
+        },
+        { type: "done" },
+      ]),
+    );
+    const runtime = createAgentNativeChatRuntime({
+      fetch: fetchMock as typeof fetch,
+    });
+
+    const events = await drain(
+      (await (await runtime.createSession()).startTurn({ prompt: "Ask" }))
+        .events,
+    );
+    const widgets = events.filter((event) => event.type === "widget");
+
+    const card = (callId: string) => ({
+      operation: "create",
+      widget: {
+        id: "Slides:approval:approval-1",
+        kind: AGENT_CALL_APPROVAL_WIDGET_KIND,
+        state: "ready",
+        data: { agent: "Slides", ...approval, taskId: "task-child", callId },
+      },
+    });
+    // Both calls write the same card, each naming itself as the waiting call.
+    expect(widgets).toHaveLength(2);
+    expect(widgets[0]).toMatchObject(card("call-1"));
+    expect(widgets[1]).toMatchObject(card("call-2"));
+  });
+
   it("surfaces native and MCP action renderers as composable widgets", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       sseResponse([
@@ -4919,6 +6443,39 @@ describe("createAgentNativeChatRuntime", () => {
       reason: "tool-use",
     });
     expect(session.continueTurn).toBeTypeOf("function");
+  });
+
+  it("marks an approval question only when the action wrote it", async () => {
+    const request = async (label?: string) => {
+      const runtime = createAgentNativeChatRuntime({
+        apiUrl: "/_agent-native/agent-chat",
+        threadId: "thread-approval-question",
+        fetch: vi.fn().mockResolvedValue(
+          sseResponse([
+            { type: "tool_start", id: "call-1", tool: "publish", input: {} },
+            {
+              type: "approval_required",
+              tool: "publish",
+              input: {},
+              approvalKey: "publish:{}",
+              toolCallId: "call-1",
+              ...(label ? { label } : {}),
+            },
+            { type: "done" },
+          ]),
+        ) as typeof fetch,
+      });
+      const session = await runtime.createSession();
+      const turn = await session.startTurn({ prompt: "run it" });
+      return (await drain(turn.events)).find(
+        (event) => event.type === "approval-request",
+      );
+    };
+    expect(await request("Publish 2 pages?")).toMatchObject({
+      message: "Publish 2 pages?",
+      actionQuestion: true,
+    });
+    expect(await request()).not.toHaveProperty("actionQuestion");
   });
 
   it("matches an id-less approval to the unique same-name call with matching input", async () => {
@@ -5173,6 +6730,7 @@ describe("createAgentNativeChatRuntime", () => {
 
     const continuation = await session.continueTurn?.({
       turnId: first.id,
+      prompt: "Use the result in a concise reply.",
       approval: {
         id: approvalAskId,
         approved: true,
@@ -5192,7 +6750,7 @@ describe("createAgentNativeChatRuntime", () => {
     expect(
       JSON.parse(String(fetchMock.mock.calls[1]?.[1]?.body)),
     ).toMatchObject({
-      message: "Approved. Go ahead and run the requested action.",
+      message: "Use the result in a concise reply.",
       threadId: "thread-approval",
       turnId: first.id,
       internalContinuation: true,
@@ -5433,6 +6991,7 @@ describe("createAgentNativeChatRuntime", () => {
       approval: { id: firstAskId, approved: true },
     });
     expect(firstContinuation).toBeDefined();
+    expect(firstContinuation!.id).not.toBe(first.id);
     const renewedEvents = await drain(firstContinuation!.events);
     expect(renewedEvents).toContainEqual(
       expect.objectContaining({
@@ -5443,13 +7002,14 @@ describe("createAgentNativeChatRuntime", () => {
     );
 
     const renewedContinuation = await session.continueTurn?.({
-      turnId: first.id,
+      turnId: firstContinuation!.id,
       approval: { id: renewedAskId, approved: true },
     });
     expect(renewedContinuation).toBeDefined();
     await drain(renewedContinuation!.events);
 
     const request = JSON.parse(String(fetchMock.mock.calls[2]?.[1]?.body));
+    expect(request.turnId).toBe(first.id);
     expect(request.approvedToolCallAskIds).toEqual([renewedAskId]);
     expect(request.structuredHistory).toEqual(
       expect.arrayContaining([
@@ -6253,7 +7813,8 @@ describe("createAgentNativeChatRuntime", () => {
       .map((part) => part.toolCallId);
 
     expect(request).toMatchObject({
-      message: "Approved. Go ahead and run the requested action.",
+      message:
+        "The approved action has run. Do not repeat it; use its result in your reply.",
       approvedToolCalls: [approvalKey],
     });
     expect(parts).toContainEqual(
@@ -6943,16 +8504,22 @@ describe("createAgentNativeChatRuntime", () => {
   });
 
   it("resolves a denied approval without starting another agent run", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      sseResponse([
-        {
-          type: "approval_required",
-          tool: "publish-release",
-          approvalKey: "publish-release:{}",
-        },
-        { type: "done" },
-      ]),
-    );
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        sseResponse([
+          {
+            type: "approval_required",
+            tool: "publish-release",
+            approvalKey: "publish-release:{}",
+            askId: "agent-tool-approval-denied",
+          },
+          { type: "done" },
+        ]),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ ok: true }), { status: 200 }),
+      );
     const runtime = createAgentNativeChatRuntime({
       apiUrl: "/_agent-native/agent-chat",
       threadId: "thread-denial",
@@ -6965,7 +8532,7 @@ describe("createAgentNativeChatRuntime", () => {
     const continuation = await session.continueTurn?.({
       turnId: first.id,
       approval: {
-        id: "publish-release:{}",
+        id: "agent-tool-approval-denied",
         approved: false,
       },
     });
@@ -6973,7 +8540,108 @@ describe("createAgentNativeChatRuntime", () => {
     expect(await drain(continuation!.events)).toEqual([
       { type: "done", reason: "complete" },
     ]);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[1]?.[0]).toBe(
+      "/_agent-native/agent-chat/threads/thread-denial/approval-resolution",
+    );
+    expect(JSON.parse(String(fetchMock.mock.calls[1]?.[1]?.body))).toEqual({
+      approvalId: "agent-tool-approval-denied",
+      decision: "deny",
+    });
+  });
+
+  it("does not complete a denied approval when the server did not apply it", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        sseResponse([
+          {
+            type: "approval_required",
+            tool: "publish-release",
+            approvalKey: "publish-release:{}",
+            askId: "agent-tool-approval-denied",
+          },
+          { type: "done" },
+        ]),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            error: "Approval denial could not be applied",
+            code: "approval_denial_not_applied",
+            retryable: false,
+          }),
+          {
+            status: 409,
+          },
+        ),
+      );
+    const runtime = createAgentNativeChatRuntime({
+      apiUrl: "/_agent-native/agent-chat",
+      threadId: "thread-denial",
+      fetch: fetchMock as typeof fetch,
+    });
+    const session = await runtime.createSession({ id: "thread-denial" });
+    const first = await session.startTurn({ prompt: "Publish it" });
+    await drain(first.events);
+
+    await expect(
+      session.continueTurn?.({
+        turnId: first.id,
+        approval: {
+          id: "agent-tool-approval-denied",
+          approved: false,
+        },
+      }),
+    ).rejects.toThrow("Approval denial could not be applied");
+  });
+
+  it("dismisses a denial card when the approval was already resolved", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        sseResponse([
+          {
+            type: "approval_required",
+            tool: "publish-release",
+            approvalKey: "publish-release:{}",
+            askId: "agent-tool-approval-resolved",
+          },
+          { type: "done" },
+        ]),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            error: "Approval is no longer pending",
+            code: "approval_not_pending",
+            retryable: false,
+          }),
+          { status: 409 },
+        ),
+      );
+    const runtime = createAgentNativeChatRuntime({
+      apiUrl: "/_agent-native/agent-chat",
+      threadId: "thread-denial",
+      fetch: fetchMock as typeof fetch,
+    });
+    const session = await runtime.createSession({ id: "thread-denial" });
+    const first = await session.startTurn({ prompt: "Publish it" });
+    await drain(first.events);
+
+    const continuation = await session.continueTurn?.({
+      turnId: first.id,
+      approval: {
+        id: "agent-tool-approval-resolved",
+        approved: false,
+      },
+    });
+
+    expect(continuation).toBeDefined();
+    expect(await drain(continuation!.events)).toEqual([
+      { type: "done", reason: "complete" },
+    ]);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });
 

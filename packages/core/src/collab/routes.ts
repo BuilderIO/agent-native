@@ -7,26 +7,46 @@ import {
   getRequestHeader,
 } from "h3";
 import type { H3Event } from "h3";
+import * as Y from "yjs";
 
-import { readBody } from "../server/h3-helpers.js";
+import { readCollabBody } from "./payload.js";
 import { uint8ArrayToBase64, base64ToUint8Array } from "./storage.js";
 import * as manager from "./ydoc-manager.js";
 import { searchAndReplace as doSearchAndReplace } from "./ydoc-manager.js";
 
-const DEFAULT_MAX_BYTES = 2 * 1024 * 1024;
-
-function getMaxPayloadBytes(event: H3Event): number {
-  return (event.context as any)?._collabMaxPayloadBytes ?? DEFAULT_MAX_BYTES;
+/**
+ * The client's state vector, or null when it is not one. A vector is a flat
+ * list of clocks, read in one pass and bounded by the URL, so reading it
+ * here is not the document decode live copies keep off this thread.
+ */
+function readStateVector(encoded: string): Uint8Array | null {
+  try {
+    const stateVector = base64ToUint8Array(encoded);
+    Y.decodeStateVector(stateVector);
+    return stateVector;
+    // coercion-ok: null is this reader's typed "not a state vector"; the route answers 400
+  } catch {
+    return null;
+  }
 }
 
-function enforcePayloadLimit(event: H3Event, body: unknown): boolean {
-  const maxBytes = getMaxPayloadBytes(event);
-  const encoded = typeof body === "string" ? body : JSON.stringify(body ?? "");
-  if (encoded.length > maxBytes) {
-    setResponseStatus(event, 413);
-    return false;
-  }
-  return true;
+/**
+ * Seeds a doc nothing has written yet, before a state read answers. True once
+ * the doc holds a seed, this one or one that got there first.
+ */
+export type CollabUnwrittenSeeder = (docId: string) => Promise<boolean>;
+
+const UNWRITTEN_DOC_STATE = Y.encodeStateAsUpdate(new Y.Doc());
+
+function isUnwrittenDocState(state: Uint8Array): boolean {
+  return (
+    state.length === UNWRITTEN_DOC_STATE.length &&
+    state.every((byte, index) => byte === UNWRITTEN_DOC_STATE[index])
+  );
+}
+
+function isEmptyStateVector(stateVector: Uint8Array): boolean {
+  return Y.decodeStateVector(stateVector).size === 0;
 }
 
 export const getCollabState = defineEventHandler(async (event: H3Event) => {
@@ -55,23 +75,45 @@ export const getCollabState = defineEventHandler(async (event: H3Event) => {
       activityBaseline = { status: "unavailable" };
     }
   }
-  let state: Uint8Array;
-  if (encodedStateVector) {
-    try {
-      state = await manager.getIncUpdate(
-        docId,
-        base64ToUint8Array(encodedStateVector),
-      );
-    } catch {
+  let clientStateVector: Uint8Array | null = null;
+  if (encodedStateVector !== null) {
+    clientStateVector = readStateVector(encodedStateVector);
+    if (!clientStateVector) {
       setResponseStatus(event, 400);
-      return { error: "stateVector must be base64-encoded" };
+      return { error: "stateVector must be a base64-encoded Yjs state vector" };
     }
-  } else {
-    state = await manager.getState(docId);
+  }
+  const readState = async (): Promise<{
+    state: Uint8Array;
+    serverStateVector: Uint8Array | null;
+  }> => {
+    if (!clientStateVector) {
+      return { state: await manager.getState(docId), serverStateVector: null };
+    }
+    const diff = await manager.getIncUpdateWithStateVector(
+      docId,
+      clientStateVector,
+    );
+    return { state: diff.update, serverStateVector: diff.stateVector };
+  };
+  let { state, serverStateVector } = await readState();
+  const seedUnwritten = event.context._collabSeedUnwritten as
+    | CollabUnwrittenSeeder
+    | undefined;
+  if (
+    seedUnwritten &&
+    isUnwrittenDocState(state) &&
+    (!clientStateVector || isEmptyStateVector(clientStateVector)) &&
+    (await seedUnwritten(docId))
+  ) {
+    ({ state, serverStateVector } = await readState());
   }
   return {
     docId,
     state: uint8ArrayToBase64(state),
+    ...(serverStateVector
+      ? { stateVector: uint8ArrayToBase64(serverStateVector) }
+      : {}),
     ...(activityBaseline ? { activityBaseline } : {}),
   };
 });
@@ -83,10 +125,7 @@ export const postCollabUpdate = defineEventHandler(async (event: H3Event) => {
     return { error: "docId required" };
   }
 
-  const rawBody = await readBody(event);
-  if (!enforcePayloadLimit(event, rawBody)) {
-    return { error: "Payload too large" };
-  }
+  const rawBody = await readCollabBody(event);
   const { update, requestSource } = rawBody as {
     update?: string;
     requestSource?: string;
@@ -98,9 +137,9 @@ export const postCollabUpdate = defineEventHandler(async (event: H3Event) => {
   }
 
   const binary = base64ToUint8Array(update);
-  await manager.applyUpdate(docId, binary, requestSource);
+  const outcome = await manager.applyUpdate(docId, binary, requestSource);
 
-  return { ok: true };
+  return outcome ? { ok: true, ...outcome } : { ok: true };
 });
 
 export const postCollabText = defineEventHandler(async (event: H3Event) => {
@@ -110,10 +149,7 @@ export const postCollabText = defineEventHandler(async (event: H3Event) => {
     return { error: "docId required" };
   }
 
-  const rawBody = await readBody(event);
-  if (!enforcePayloadLimit(event, rawBody)) {
-    return { error: "Payload too large" };
-  }
+  const rawBody = await readCollabBody(event);
   const { text, fieldName, requestSource } = rawBody as {
     text?: string;
     fieldName?: string;
@@ -143,10 +179,7 @@ export const postCollabSearchReplace = defineEventHandler(
       return { error: "docId required" };
     }
 
-    const rawBody = await readBody(event);
-    if (!enforcePayloadLimit(event, rawBody)) {
-      return { error: "Payload too large" };
-    }
+    const rawBody = await readCollabBody(event);
     const { find, replace, requestSource } = rawBody as {
       find?: string;
       replace?: string;

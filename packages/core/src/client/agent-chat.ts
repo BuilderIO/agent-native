@@ -3,21 +3,26 @@ import {
   tryNormalizeAgentActionScope,
   type AgentActionScope,
   type AgentChatAttachment,
+  type AgentChatReference,
   type MentionItemMedia,
 } from "../agent/types.js";
+import { parseAgentChatReferences } from "../shared/agent-chat-references.js";
+import { formatAgentSelectionPreamble } from "../shared/agent-selection.js";
 import { parseBase64DataUrl } from "../shared/data-url.js";
 import type { ReasoningEffort } from "../shared/reasoning-effort.js";
 import { trackEvent } from "./analytics.js";
-import { agentNativePath } from "./api-path.js";
 import {
   readClientAppState,
   writeClientAppState,
 } from "./application-state.js";
+import { getBrowserTabId } from "./browser-tab-id.js";
 import {
   isInBuilderFrame,
   isTrustedBuilderMessage,
   sendToBuilderChat,
 } from "./builder-frame.js";
+import { trackRoutedTurnSubmitted } from "./chat/turn-submitted-telemetry.js";
+import { DEFAULT_TURN_SURFACE } from "./chat/turn-submitted.js";
 import {
   isEmbedAuthActive,
   isEmbedMcpChatBridgeActive,
@@ -25,9 +30,12 @@ import {
   readEmbedMcpChatBridgeFlagFromUrl,
 } from "./embed-auth.js";
 import {
+  getFrameOrigin,
   getFramePostMessageTargetOrigin,
+  isInFrame,
   isTrustedFrameMessage,
 } from "./frame.js";
+import { getHostChat, submitToHostChat } from "./host-chat.js";
 import {
   isOpenAiMcpAppHost,
   sendMcpAppHostMessage,
@@ -54,6 +62,7 @@ export interface AgentChatMessage {
   uploadedReferenceImages?: string[];
   images?: string[];
   attachments?: AgentChatAttachment[];
+  references?: AgentChatReference[];
   /** Stable tab identifier — auto-generated if omitted */
   tabId?: string;
   targetTabId?: string;
@@ -77,6 +86,8 @@ export interface AgentChatMessage {
    * {@link AGENT_CHAT_SUBMIT_RESULT_EVENT}. Auto-generated if omitted.
    */
   submitMessageId?: string;
+  /** @internal Parent-frame chat confirmation is an explicit relay opt-in. */
+  confirmParentFrame?: true;
   /** Drop a queued submit instead of handing it to chat after this time. */
   submissionExpiresAt?: number;
   usageLabel?: string;
@@ -164,8 +175,7 @@ export interface AgentChatContextRemoveOptions extends AgentChatContextMutationO
 }
 
 const AGENT_CHAT_MESSAGE_TYPE = "agentNative.submitChat";
-const AGENT_CHAT_CONTEXT_STATE_KEY = "agent-chat-context";
-const AGENT_CHAT_EXEC_MODE_KEY = "agent-native-exec-mode";
+export const AGENT_CHAT_CONTEXT_STATE_KEY = "agent-chat-context";
 export const AGENT_CHAT_CONTEXT_CHANGED_EVENT =
   "agentNative.chatContextChanged";
 export const AGENT_CHAT_SET_CONTEXT_MESSAGE_TYPE = "agentNative.setChatContext";
@@ -181,6 +191,8 @@ const AGENT_PANEL_PREPARE_EVENT = "agent-panel:prepare";
 
 export const AGENT_CHAT_SUBMIT_RESULT_EVENT = "agentNative.chatSubmitResult";
 export const AGENT_CHAT_SUBMIT_TARGET_EVENT = "agentNative.chatSubmitTarget";
+export const AGENT_CHAT_COMPOSER_SUBMIT_EVENT =
+  "agentNative.chatComposerSubmit";
 
 export interface AgentChatSubmitResult {
   submitMessageId: string;
@@ -193,16 +205,46 @@ export interface AgentChatSubmitTarget {
   tabId: string;
 }
 
+export interface AgentChatSubmitRoute {
+  tabId: string;
+  /** The conversation thread, when the chat that routed the submit knows it. */
+  threadId: string | null;
+}
+
+const SUBMIT_ROUTE_HISTORY_LIMIT = 100;
+const submitRoutes = new Map<string, AgentChatSubmitRoute>();
+
 export function reportAgentChatSubmitTarget(
   submitMessageId: string | undefined,
   tabId: string,
+  options: { threadId?: string } = {},
 ): void {
   if (!submitMessageId || !tabId || typeof window === "undefined") return;
+  submitRoutes.delete(submitMessageId);
+  submitRoutes.set(submitMessageId, {
+    tabId,
+    threadId: options.threadId?.trim() || null,
+  });
+  if (submitRoutes.size > SUBMIT_ROUTE_HISTORY_LIMIT) {
+    const oldest = submitRoutes.keys().next().value;
+    if (oldest !== undefined) submitRoutes.delete(oldest);
+  }
   window.dispatchEvent(
     new CustomEvent<AgentChatSubmitTarget>(AGENT_CHAT_SUBMIT_TARGET_EVENT, {
       detail: { submitMessageId, tabId },
     }),
   );
+}
+
+/**
+ * Where a submission was routed. The target event fires once, often before a
+ * lazily loaded route that tracks the submission has mounted, so late
+ * listeners read it here instead of waiting for an event that already passed.
+ */
+export function getAgentChatSubmitTarget(
+  submitMessageId: string,
+): AgentChatSubmitRoute | null {
+  return submitRoutes.get(submitMessageId) ?? null;
 }
 
 export function reportAgentChatSubmitResult(
@@ -224,11 +266,111 @@ export function reportAgentChatSubmitResult(
   );
 }
 
+export interface AgentChatComposerSubmit {
+  /** Names this send for a later withdrawal. */
+  id: string;
+  text: string;
+  tabId?: string | undefined;
+  threadId?: string | null | undefined;
+  /** The last few exchanges before this send, so a host can read follow-ups. */
+  previousTurn?: string | undefined;
+  /** Sent while a run was active, so it waits behind that run. */
+  queued?: boolean | undefined;
+  /** The send with this id never reached the thread. */
+  withdrawn?: boolean | undefined;
+}
+
+let composerSubmitCount = 0;
+
+/**
+ * Announces a visible send before the agent client accepts it, so a host can
+ * start work alongside the turn. Returns the send's id, or null when nothing
+ * was announced.
+ */
+export function reportAgentChatComposerSubmit(
+  detail: Omit<AgentChatComposerSubmit, "id" | "withdrawn">,
+): string | null {
+  if (typeof window === "undefined" || !detail.text.trim()) return null;
+  composerSubmitCount += 1;
+  const id = `composer-submit-${composerSubmitCount}`;
+  window.dispatchEvent(
+    new CustomEvent<AgentChatComposerSubmit>(AGENT_CHAT_COMPOSER_SUBMIT_EVENT, {
+      detail: { ...detail, id },
+    }),
+  );
+  return id;
+}
+
+/** Tells hosts that an announced send was rejected before it reached the thread. */
+export function withdrawAgentChatComposerSubmit(id: string | null): void {
+  if (typeof window === "undefined" || !id) return;
+  window.dispatchEvent(
+    new CustomEvent<AgentChatComposerSubmit>(AGENT_CHAT_COMPOSER_SUBMIT_EVENT, {
+      detail: { id, text: "", withdrawn: true },
+    }),
+  );
+}
+
+export function subscribeAgentChatComposerSubmit(
+  listener: (detail: AgentChatComposerSubmit) => void,
+): () => void {
+  if (typeof window === "undefined") return () => undefined;
+  const handleEvent = (event: Event) => {
+    const detail = (event as CustomEvent<unknown>).detail;
+    if (
+      typeof detail === "object" &&
+      detail !== null &&
+      typeof (detail as { id?: unknown }).id === "string" &&
+      typeof (detail as { text?: unknown }).text === "string"
+    ) {
+      listener(detail as AgentChatComposerSubmit);
+    }
+  };
+  window.addEventListener(AGENT_CHAT_COMPOSER_SUBMIT_EVENT, handleEvent);
+  return () =>
+    window.removeEventListener(AGENT_CHAT_COMPOSER_SUBMIT_EVENT, handleEvent);
+}
+
+const PREVIOUS_TURN_EXCHANGES = 3;
+const PREVIOUS_TURN_MESSAGE_CHARS = 230;
+
+/**
+ * The last three exchanges as "User:"/"Assistant:" lines, clipped, or
+ * undefined before the first reply.
+ */
+export function agentChatPreviousTurnText(
+  messages: ReadonlyArray<{ readonly role: string; readonly text: string }>,
+): string | undefined {
+  const lines: string[] = [];
+  let exchanges = 0;
+  let awaitingAsk = false;
+  for (const message of [...messages].reverse()) {
+    const text = message.text.trim();
+    if (message.role === "assistant") {
+      if (exchanges >= PREVIOUS_TURN_EXCHANGES) break;
+      exchanges += 1;
+      awaitingAsk = true;
+      if (text) {
+        lines.unshift(
+          `Assistant: ${text.slice(0, PREVIOUS_TURN_MESSAGE_CHARS)}`,
+        );
+      }
+    } else if (message.role === "user" && text && awaitingAsk) {
+      awaitingAsk = false;
+      lines.unshift(`User: ${text.slice(0, PREVIOUS_TURN_MESSAGE_CHARS)}`);
+    }
+  }
+  return lines.length ? lines.join("\n") : undefined;
+}
+
 let agentChatContextState: AgentChatContextState = {
   items: [],
   updatedAt: 0,
 };
 let pendingAgentChatContextPersistence: Promise<void> = Promise.resolve();
+// Keys a synchronous call removed while a persisted write was in flight, so
+// the write doesn't add them back. Only one persisted write runs at a time.
+let agentChatContextRemovedMidWrite: Set<string> | "all" | null = null;
 const agentChatContextListeners = new Set<() => void>();
 let agentChatContextNotifyQueued = false;
 
@@ -246,6 +388,28 @@ function queueAgentChatContextPersistence<T>(
 if (typeof window !== "undefined") {
   window.addEventListener("message", (event) => {
     if (!isTrustedFrameMessage(event) && !isTrustedBuilderMessage(event)) {
+      return;
+    }
+    if (event.data?.type === "agentNative.submitChatResult") {
+      if (
+        window.parent === window ||
+        event.source !== window.parent ||
+        event.origin !== getFrameOrigin()
+      ) {
+        return;
+      }
+      const data = event.data.data;
+      if (
+        data &&
+        typeof data.submitMessageId === "string" &&
+        typeof data.delivered === "boolean"
+      ) {
+        reportAgentChatSubmitResult(
+          data.submitMessageId,
+          data.delivered,
+          typeof data.reason === "string" ? data.reason : undefined,
+        );
+      }
       return;
     }
     if (
@@ -481,6 +645,21 @@ function withReplacedAgentChatContextItem(
   );
 }
 
+function sameAgentChatContextItem(
+  a: AgentChatContextItem | undefined,
+  b: AgentChatContextItem | undefined,
+): boolean {
+  if (!a || !b) return a === b;
+  return (
+    a.key === b.key &&
+    a.title === b.title &&
+    a.context === b.context &&
+    a.contextNamespace === b.contextNamespace &&
+    a.targetThreadId === b.targetThreadId &&
+    a.stagingId === b.stagingId
+  );
+}
+
 function notifyAgentChatContextListeners(): void {
   if (agentChatContextNotifyQueued) return;
   agentChatContextNotifyQueued = true;
@@ -495,19 +674,14 @@ function notifyAgentChatContextListeners(): void {
   }
 }
 
+// Saved through the ordered app-state writer, like the persisted calls, so a
+// save made earlier can't land after a later one and replace it.
 function persistAgentChatContextState(state: AgentChatContextState): void {
   if (typeof window === "undefined" || typeof fetch !== "function") return;
-  fetch(
-    agentNativePath(
-      `/_agent-native/application-state/${AGENT_CHAT_CONTEXT_STATE_KEY}`,
-    ),
-    {
-      method: "PUT",
-      keepalive: true,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(state),
-    },
-  ).catch(() => {});
+  writeClientAppState(AGENT_CHAT_CONTEXT_STATE_KEY, state, {
+    keepalive: true,
+    requestSource: getBrowserTabId(),
+  }).catch(() => {});
 }
 
 export function publishAgentChatContextItems(
@@ -572,11 +746,14 @@ export async function refreshAgentChatContext(): Promise<AgentChatContextState> 
 export function formatAgentChatContextItemsForPrompt(
   items: readonly AgentChatContextItem[],
 ): string {
-  return items
+  const normalized = items
     .map(normalizeAgentChatContextItem)
-    .filter((item): item is AgentChatContextItem => item !== null)
-    .map((item) => [`## ${item.title}`, item.context].join("\n"))
-    .join("\n\n");
+    .filter((item): item is AgentChatContextItem => item !== null);
+  const preamble = formatAgentSelectionPreamble(normalized);
+  return [
+    ...(preamble ? [preamble] : []),
+    ...normalized.map((item) => [`## ${item.title}`, item.context].join("\n")),
+  ].join("\n\n");
 }
 
 function normalizeStringArray(value: unknown): string[] | undefined {
@@ -863,6 +1040,7 @@ function hasMcpAppLocalPayload(
     | "preset"
     | "projectSlug"
     | "referenceImagePaths"
+    | "references"
     | "reuseEmptyTab"
     | "submitMessageId"
     | "tabId"
@@ -876,6 +1054,7 @@ function hasMcpAppLocalPayload(
   return Boolean(
     opts.attachments?.length ||
     opts.images?.length ||
+    opts.references?.length ||
     opts.referenceImagePaths?.length ||
     opts.uploadedReferenceImages?.length ||
     opts.usageLabel ||
@@ -975,6 +1154,7 @@ function hasMcpAppLocalOnlySemantics(
 ): boolean {
   return Boolean(
     content === null ||
+    opts.references?.length ||
     opts.referenceImagePaths?.length ||
     opts.uploadedReferenceImages?.length ||
     opts.usageLabel ||
@@ -1010,7 +1190,11 @@ function dispatchAgentChatRunning(isRunning: boolean, tabId?: string): void {
   if (typeof window === "undefined") return;
   window.dispatchEvent(
     new CustomEvent("agentNative.chatRunning", {
-      detail: { isRunning, ...(tabId ? { tabId } : {}) },
+      detail: {
+        isRunning,
+        ...(tabId ? { tabId } : {}),
+        browserTabId: getBrowserTabId(),
+      },
     }),
   );
 }
@@ -1044,11 +1228,14 @@ export interface ParsedSubmitChat {
   targetTabId?: string;
   images?: string[];
   attachments?: AgentChatAttachment[];
+  references?: AgentChatReference[];
   requestMode?: AgentChatRequestMode;
   submitMessageId?: string;
   submissionExpiresAt?: number;
   usageLabel?: string;
   approvedToolCalls?: string[];
+  /** The sender's `preset`, reported as the turn's analytics surface. */
+  surface?: string;
 }
 
 const MAX_SUBMIT_APPROVED_TOOL_CALLS = 200;
@@ -1180,6 +1367,11 @@ export function parseSubmitChatMessage(
     targetTabId: nonEmptyString(raw.targetTabId),
     images,
     attachments: parseSubmitChatAttachments(raw.attachments),
+    ...(raw.references === undefined
+      ? {}
+      : {
+          references: parseAgentChatReferences(raw.references),
+        }),
     requestMode: normalizeAgentChatRequestMode(raw.requestMode ?? raw.mode),
     submitMessageId:
       typeof raw.submitMessageId === "string" ? raw.submitMessageId : undefined,
@@ -1187,38 +1379,12 @@ export function parseSubmitChatMessage(
       ? { submissionExpiresAt: raw.submissionExpiresAt as number }
       : {}),
     usageLabel: nonEmptyString(raw.usageLabel),
-    approvedToolCalls: parseSubmitChatApprovedToolCalls(raw.approvedToolCalls),
+    approvedToolCalls:
+      typeof window !== "undefined" && event.origin === window.location.origin
+        ? parseSubmitChatApprovedToolCalls(raw.approvedToolCalls)
+        : undefined,
+    surface: nonEmptyString(raw.preset),
   };
-}
-
-function normalizeStoredAgentChatExecMode(
-  value: string | null,
-): AgentChatRequestMode | undefined {
-  if (value === "plan") return "plan";
-  if (value === "build" || value === "act") return "act";
-  return undefined;
-}
-
-function readStoredAgentChatRequestMode(): AgentChatRequestMode | undefined {
-  if (typeof window === "undefined") return undefined;
-  try {
-    const storage = window.localStorage;
-    const saved = normalizeStoredAgentChatExecMode(
-      storage.getItem(AGENT_CHAT_EXEC_MODE_KEY),
-    );
-    if (saved) return saved;
-    const scopedModes: AgentChatRequestMode[] = [];
-    for (let index = 0; index < storage.length; index += 1) {
-      const key = storage.key(index);
-      if (!key?.startsWith(`${AGENT_CHAT_EXEC_MODE_KEY}:`)) continue;
-      const scopedSaved = normalizeStoredAgentChatExecMode(
-        storage.getItem(key),
-      );
-      if (scopedSaved) scopedModes.push(scopedSaved);
-    }
-    if (scopedModes.length === 1) return scopedModes[0];
-  } catch {}
-  return undefined;
 }
 
 function keepsApprovalInAppChat(
@@ -1239,11 +1405,68 @@ export function routesToCodeFrame(
   return !keepsApprovalInAppChat(opts);
 }
 
+/** A send that delivers a non-blank prompt; only these count as a turn. */
+function submitsMessage(opts: AgentChatMessage): boolean {
+  return opts.submit !== false && !!opts.message.trim();
+}
+
+/** A submitted prompt that leaves this page for Builder or an MCP host. */
+function trackRoutedSend(
+  opts: AgentChatMessage,
+  routedTo: "builder" | "mcp_host" | "desktop_host",
+  submitMessageId: string | undefined,
+  requestMode: string | undefined,
+): void {
+  // Typed as a string, but JS callers reach this too; a tracker never throws.
+  if (typeof opts.message !== "string" || !submitsMessage(opts)) return;
+  trackRoutedTurnSubmitted({
+    routedTo,
+    surface: opts.preset ?? DEFAULT_TURN_SURFACE,
+    submitMessageId,
+    requestMode,
+    promptForMetadata: opts.message,
+  });
+}
+
+function submitToHostChatFromAgentChat(
+  opts: AgentChatMessage,
+  tabId: string,
+  submitMessageId: string | undefined,
+) {
+  const host = getHostChat();
+  const requestMode = normalizeAgentChatRequestMode(
+    opts.requestMode ?? opts.mode,
+  );
+  trackRoutedSend(
+    opts,
+    host === "desktop" ? "desktop_host" : "mcp_host",
+    submitMessageId,
+    requestMode,
+  );
+  return submitToHostChat({
+    message: opts.message,
+    context: opts.context,
+    contextLabel: opts.contextLabel,
+    submit: opts.submit,
+    images: opts.images,
+    attachments: opts.attachments,
+    mode: requestMode,
+    background: opts.background,
+    openSidebar: opts.openSidebar,
+    submitMessageId,
+    tabId,
+  });
+}
+
 function sendToAgentChatInternal(
   opts: AgentChatMessage,
   forceMcpAppWrapperRelay = false,
 ): string {
   const tabId = opts.tabId ?? generateTabId();
+  if (getHostChat()) {
+    void submitToHostChatFromAgentChat(opts, tabId, opts.submitMessageId);
+    return tabId;
+  }
   const actionScope =
     opts.actionScope === undefined
       ? undefined
@@ -1259,10 +1482,10 @@ function sendToAgentChatInternal(
     (opts.chatTarget === "local" && !routesLocalToChatGpt) ||
     keepsApprovalInAppChat(opts) ||
     (mcpAppLocalPayload && !routesLocalToChatGpt);
-  const requestMode =
-    normalizeAgentChatRequestMode(opts.requestMode ?? opts.mode) ??
-    readStoredAgentChatRequestMode();
-  if (opts.submit !== false && opts.message.trim()) {
+  const requestMode = normalizeAgentChatRequestMode(
+    opts.requestMode ?? opts.mode,
+  );
+  if (submitsMessage(opts)) {
     trackEvent("app.first_action", {
       action: "chat_submit",
       surface: opts.preset ?? "chat",
@@ -1272,6 +1495,7 @@ function sendToAgentChatInternal(
     });
   }
   if (isCodeRequest && isInBuilderFrame()) {
+    trackRoutedSend(opts, "builder", opts.submitMessageId, requestMode);
     sendToBuilderChat({
       message: opts.message,
       context: opts.context,
@@ -1296,6 +1520,7 @@ function sendToAgentChatInternal(
   };
 
   if (forceMcpAppWrapperRelay && mcpBridgeEnabled) {
+    trackRoutedSend(opts, "mcp_host", submitMessageId, requestMode);
     window.parent.postMessage(
       payload,
       getFramePostMessageTargetOrigin() || "*",
@@ -1304,6 +1529,7 @@ function sendToAgentChatInternal(
   }
 
   if (opts.submit !== false && !localChatTarget && mcpBridgeEnabled) {
+    trackRoutedSend(opts, "mcp_host", submitMessageId, requestMode);
     if (opts.targetTabId) {
       window.parent.postMessage(
         payload,
@@ -1391,7 +1617,13 @@ export interface SendToAgentChatAndConfirmResult {
 
 function confirmAgentChatSubmit(
   opts: Omit<AgentChatMessage, "submitMessageId">,
-  options: { submitMessageId?: string; timeoutMs?: number } | undefined,
+  options:
+    | {
+        submitMessageId?: string;
+        timeoutMs?: number;
+        confirmParentFrame?: boolean;
+      }
+    | undefined,
   tabId: string,
   dispatch: (submission: AgentChatMessage) => void,
 ): Promise<SendToAgentChatAndConfirmResult> {
@@ -1431,7 +1663,16 @@ function confirmAgentChatSubmit(
     );
     timer = window.setTimeout(() => finish(false, "timeout", true), timeoutMs);
     try {
-      dispatch({ ...opts, tabId, submitMessageId });
+      dispatch({
+        ...opts,
+        tabId,
+        submitMessageId,
+        ...(options?.confirmParentFrame === true &&
+        opts.chatTarget !== "local" &&
+        isInFrame()
+          ? { confirmParentFrame: true as const }
+          : {}),
+      });
     } catch {
       finish(false, "send-failed", true);
     }
@@ -1440,14 +1681,26 @@ function confirmAgentChatSubmit(
 
 export function sendToAgentChatAndConfirm(
   opts: Omit<AgentChatMessage, "submitMessageId">,
-  options?: { submitMessageId?: string; timeoutMs?: number },
+  options?: {
+    submitMessageId?: string;
+    timeoutMs?: number;
+    confirmParentFrame?: boolean;
+  },
 ): Promise<SendToAgentChatAndConfirmResult> {
   const tabId = opts.tabId ?? generateTabId();
   if (typeof window === "undefined") {
     return Promise.resolve({ tabId, delivered: false, reason: "no-window" });
   }
+  if (getHostChat()) {
+    return submitToHostChatFromAgentChat(
+      opts,
+      tabId,
+      options?.submitMessageId,
+    ).then((result) => ({ tabId, ...result }));
+  }
   if (
-    opts.chatTarget !== "local" ||
+    (opts.chatTarget !== "local" &&
+      !(options?.confirmParentFrame === true && isInFrame())) ||
     routesToCodeFrame(opts) ||
     opts.submit === false
   ) {
@@ -1459,9 +1712,9 @@ export function sendToAgentChatAndConfirm(
   }
 
   if (routesForcedLocalChatToOpenAiHost(opts)) {
-    const requestMode =
-      normalizeAgentChatRequestMode(opts.requestMode ?? opts.mode) ??
-      readStoredAgentChatRequestMode();
+    const requestMode = normalizeAgentChatRequestMode(
+      opts.requestMode ?? opts.mode,
+    );
     const hostContent = mcpAppHostContent(opts);
     const hostDelivery = sendMcpAppHostMessage({
       message: opts.message,
@@ -1477,17 +1730,24 @@ export function sendToAgentChatAndConfirm(
       );
     }
     return Promise.resolve(hostDelivery)
-      .then((delivered) =>
-        delivered === false
-          ? confirmAgentChatSubmit(opts, options, tabId, (submission) =>
-              sendToAgentChatInternal(submission, true),
-            )
-          : {
-              tabId,
-              delivered: delivered === true,
-              ...(delivered === true ? {} : { reason: "host-unconfirmed" }),
-            },
-      )
+      .then((delivered) => {
+        if (delivered === false) {
+          return confirmAgentChatSubmit(opts, options, tabId, (submission) =>
+            sendToAgentChatInternal(submission, true),
+          );
+        }
+        trackRoutedSend(
+          opts,
+          "mcp_host",
+          options?.submitMessageId,
+          requestMode,
+        );
+        return {
+          tabId,
+          delivered: delivered === true,
+          ...(delivered === true ? {} : { reason: "host-unconfirmed" }),
+        };
+      })
       .catch(() => ({ tabId, delivered: false, reason: "host-rejected" }));
   }
   return confirmAgentChatSubmit(opts, options, tabId, sendToAgentChat);
@@ -1540,18 +1800,13 @@ export async function setAgentChatContextItemAndPersist(
   }
 
   return queueAgentChatContextPersistence(async () => {
+    const baseState = agentChatContextState;
     const nextState: AgentChatContextState = {
-      items: withReplacedAgentChatContextItem(
-        agentChatContextState.items,
-        item,
-      ),
-      updatedAt: Math.max(Date.now(), agentChatContextState.updatedAt + 1),
+      items: withReplacedAgentChatContextItem(baseState.items, item),
+      updatedAt: Math.max(Date.now(), baseState.updatedAt + 1),
     };
-    const persistedState = normalizeAgentChatContextState(
-      await writeClientAppState(AGENT_CHAT_CONTEXT_STATE_KEY, nextState, {
-        keepalive: true,
-      }),
-    );
+    const { persistedState, removedMidWrite } =
+      await writeAgentChatContextState(nextState);
     const persistedItem = persistedState?.items.find(
       (candidate) => candidate.key === item.key,
     );
@@ -1566,12 +1821,95 @@ export async function setAgentChatContextItemAndPersist(
       throw new Error("Agent chat context was not persisted.");
     }
 
+    await publishPersistedAgentChatContextKey(
+      baseState,
+      persistedState,
+      item.key,
+      removedMidWrite,
+    );
+    return item;
+  });
+}
+
+/**
+ * Save a state, noting the keys a synchronous call removed meanwhile. It goes
+ * in a request of its own, so a synchronous save made while it waits can't
+ * replace what it saves.
+ */
+async function writeAgentChatContextState(
+  state: AgentChatContextState,
+): Promise<{
+  persistedState: AgentChatContextState | null;
+  removedMidWrite: Set<string> | "all" | null;
+}> {
+  agentChatContextRemovedMidWrite = new Set();
+  try {
+    const persistedState = normalizeAgentChatContextState(
+      await writeClientAppState(AGENT_CHAT_CONTEXT_STATE_KEY, state, {
+        keepalive: true,
+        ownRequest: true,
+        requestSource: getBrowserTabId(),
+      }),
+    );
+    return { persistedState, removedMidWrite: agentChatContextRemovedMidWrite };
+  } finally {
+    agentChatContextRemovedMidWrite = null;
+  }
+}
+
+/**
+ * Publish a persisted write of one key. A synchronous change can publish while
+ * the write is in flight, from items that predate it, and its later clock
+ * would hide the write. So the key is written onto that newer state, unless
+ * the newer state changed the key itself or `removedMidWrite` holds it. That
+ * is saved here, in the queue, so a later queued write can't overtake it, and
+ * published only once saved, by the same rule against whatever is newest then.
+ */
+async function publishPersistedAgentChatContextKey(
+  baseState: AgentChatContextState,
+  persistedState: AgentChatContextState,
+  key: string,
+  removedMidWrite: Set<string> | "all" | null,
+): Promise<void> {
+  const currentState = agentChatContextState;
+  if (currentState === baseState) {
     publishAgentChatContextItems(persistedState.items, {
       persist: false,
       updatedAt: persistedState.updatedAt,
     });
-    return item;
+    return;
+  }
+  const keyIn = (state: AgentChatContextState) =>
+    state.items.find((candidate) => candidate.key === key);
+  if (
+    removedMidWrite === "all" ||
+    removedMidWrite?.has(key) ||
+    !sameAgentChatContextItem(keyIn(baseState), keyIn(currentState))
+  ) {
+    // The newer state's own save, queued after this write, keeps the server
+    // matching it.
+    return;
+  }
+  const persistedItem = keyIn(persistedState);
+  const repaired = await writeAgentChatContextState({
+    items: persistedItem
+      ? withReplacedAgentChatContextItem(currentState.items, persistedItem)
+      : currentState.items.filter((candidate) => candidate.key !== key),
+    updatedAt: Math.max(
+      Date.now(),
+      currentState.updatedAt + 1,
+      persistedState.updatedAt + 1,
+    ),
   });
+  if (!repaired.persistedState) {
+    throw new Error("Agent chat context was not persisted.");
+  }
+  await publishPersistedAgentChatContextKey(
+    currentState,
+    repaired.persistedState,
+    key,
+    repaired.removedMidWrite,
+  );
 }
 
 /** Remove a staged context item from persisted state before clearing its composer. */
@@ -1596,17 +1934,13 @@ export async function removeAgentChatContextItemAndPersist(
     ) {
       return;
     }
+    const baseState = agentChatContextState;
     const nextState: AgentChatContextState = {
-      items: agentChatContextState.items.filter(
-        (item) => item.key !== normalizedKey,
-      ),
-      updatedAt: Math.max(Date.now(), agentChatContextState.updatedAt + 1),
+      items: baseState.items.filter((item) => item.key !== normalizedKey),
+      updatedAt: Math.max(Date.now(), baseState.updatedAt + 1),
     };
-    const persistedState = normalizeAgentChatContextState(
-      await writeClientAppState(AGENT_CHAT_CONTEXT_STATE_KEY, nextState, {
-        keepalive: true,
-      }),
-    );
+    const { persistedState, removedMidWrite } =
+      await writeAgentChatContextState(nextState);
     if (
       !persistedState ||
       persistedState.items.some((item) => item.key === normalizedKey)
@@ -1614,10 +1948,12 @@ export async function removeAgentChatContextItemAndPersist(
       throw new Error("Agent chat context removal was not persisted.");
     }
 
-    publishAgentChatContextItems(persistedState.items, {
-      persist: false,
-      updatedAt: persistedState.updatedAt,
-    });
+    await publishPersistedAgentChatContextKey(
+      baseState,
+      persistedState,
+      normalizedKey,
+      removedMidWrite,
+    );
   });
 }
 
@@ -1653,6 +1989,9 @@ export function removeAgentChatContextItem(
   const openSidebar =
     typeof keyOrOpts === "string" ? false : keyOrOpts.openSidebar === true;
 
+  if (agentChatContextRemovedMidWrite instanceof Set) {
+    agentChatContextRemovedMidWrite.add(key);
+  }
   publishAgentChatContextItems(
     agentChatContextState.items.filter((item) => item.key !== key),
   );
@@ -1667,6 +2006,7 @@ export function clearAgentChatContext(
   opts: AgentChatContextMutationOptions = {},
 ): void {
   if (typeof window === "undefined") return;
+  if (agentChatContextRemovedMidWrite) agentChatContextRemovedMidWrite = "all";
   publishAgentChatContextItems([]);
   postAgentChatContextMessage(
     AGENT_CHAT_CLEAR_CONTEXT_MESSAGE_TYPE,

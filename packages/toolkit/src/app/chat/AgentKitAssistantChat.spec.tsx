@@ -1,5 +1,16 @@
 // @vitest-environment happy-dom
 
+// The shared node_modules link can resolve AgentKit from another worktree.
+// Exercise this checkout's controller when testing the chat bridge.
+vi.mock("./ConnectToYourAgent.js", () => ({
+  ConnectToYourAgentPill: () => null,
+}));
+
+vi.mock(
+  "@agent-native/agentkit/client",
+  () => import("../../../../agentkit/src/client/index.js"),
+);
+
 import {
   AgentKitClient,
   AgentKitUploadError,
@@ -9,21 +20,42 @@ import {
   MAX_AGENT_REQUEST_ATTACHMENT_DATA_CHARS,
 } from "@agent-native/agentkit/protocol";
 import type {
+  AgentEvent,
   AgentInteraction,
+  AgentToolCall,
   FilePart,
   AgentMessage,
   AgentTransport,
 } from "@agent-native/agentkit/protocol";
+import { subscribeAgentChatComposerSubmit } from "@agent-native/core/client/agent-chat";
 import { compareAndSetClientAppState } from "@agent-native/core/client/application-state";
+import { AgentSelectToggle } from "@agent-native/toolkit/app/agent-select";
 import React, { act, createRef } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { toast } from "sonner";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 
 import { AgentSuggestionBar } from "../../composer/AgentSuggestionBar.js";
-import { AgentInteractionItem } from "../agentkit/react/components.js";
+import type { Reference } from "../../composer/types.js";
+import {
+  AgentCollaborationFeed,
+  AgentInteractionItem,
+} from "../agentkit/react/components.js";
 import { AgentKitProvider } from "../agentkit/react/context.js";
+import { agentKitPendingSubmissions } from "../agentkit/react/pending-submissions.js";
+import {
+  clearToolRenderersForTests,
+  registerToolRenderer,
+} from "./chat/tool-render-registry.js";
 
 function largePngBytes(
   width = 2560,
@@ -53,6 +85,7 @@ const chatMocks = vi.hoisted(() => ({
   renderEmptyState: false,
   pendingFiles: [] as File[],
   pendingReferences: [] as any[],
+  pendingSubmissions: undefined as any,
   readThread: () => chatMocks.thread,
   thread: {
     thread: null,
@@ -61,6 +94,7 @@ const chatMocks = vi.hoisted(() => ({
     activeRunIds: [] as string[],
     runs: {} as Record<string, any>,
     approvals: {} as Record<string, any>,
+    connectionRequests: {} as Record<string, any>,
     suggestions: [] as any[],
     tools: {} as Record<string, unknown>,
     activities: {} as Record<string, unknown>,
@@ -69,12 +103,15 @@ const chatMocks = vi.hoisted(() => ({
   history: null as any,
   rootProps: null as any,
   chatProps: null as any,
+  chatPropsLog: null as any[] | null,
   composerProps: null as any,
   resumeProps: null as any,
   stuckBannerProps: null as any,
   failureProps: null as any,
   failurePropsHistory: [] as unknown[],
   loopLimitProps: null as any,
+  planCalloutProps: null as any,
+  useRealPlanCallout: false,
   failureError: { code: "test-error", message: "Run failed" } as any,
   failureCopies: 1,
   failureRunIds: ["run-1"] as string[],
@@ -106,13 +143,14 @@ const chatMocks = vi.hoisted(() => ({
   runtimeOptions: null as any,
   inBuilder: false,
   useRealRoot: false,
+  renderRealToolCalls: false,
   realComposerController: null as AgentKitClient | null,
   useRealChat: false,
   routeControllerPersistenceThroughTransport: false,
   omitSnapshotPersistenceResult: false,
   snapshotPersistenceUnavailable: false,
   omitSuggestionsSlot: false,
-  voiceTranscriptRegistration: null as any,
+  dynamicSuggestionsLoading: false,
   runtime: { kind: "runtime" },
   transport: {
     kind: "transport",
@@ -157,14 +195,51 @@ vi.mock("../agentkit/react/index.js", async () => {
     AgentInteractionItem,
     AgentKitChat,
     AgentKitComposer,
+    AgentKitEmptyState,
+    AgentKitTranscriptSkeleton,
     AgentMessageView,
+    useAgentKitInWorkStep,
   } = await import("../agentkit/react/components.js");
-  const { useAgentKit, useAgentKitControl, useAgentThread } =
-    await import("../agentkit/react/context.js");
+  const {
+    useAgentKit,
+    useAgentKitBeginPendingSubmission,
+    useAgentKitControl,
+    useAgentKitPendingSubmissions,
+    useAgentKitSubmissionHoldsTurn,
+    useAgentKitSubmissionStarting,
+    useAgentThread,
+    useAgentThreadSelector,
+  } = await import("../agentkit/react/context.js");
+  const { AgentKitPendingSubmissionStore, visiblePendingSubmissions } =
+    await import("../agentkit/react/pending-submissions.js");
+  const { useAgentKitStopButton } =
+    await import("../agentkit/react/stop-button.js");
   const { useThinkingDisplay } = await import("./thinking-display.js");
-  return {
+  const pendingStore = () =>
+    (chatMocks.pendingSubmissions ??= new AgentKitPendingSubmissionStore());
+  // Mirrors the real hook against the mocked thread.
+  const useMockPendingSubmissions = (threadId: string) => {
+    const store = pendingStore();
+    const pending = React.useSyncExternalStore(
+      store.subscribe,
+      () => store.messages(threadId),
+      () => store.messages(threadId),
+    );
+    return visiblePendingSubmissions(pending, chatMocks.readThread());
+  };
+  // The real AgentKitChat renders pending copies at the end of the transcript.
+  const MockPendingMessages = () =>
+    useMockPendingSubmissions(chatMocks.threadId).map((value: any) =>
+      React.createElement(mockedModule.AgentMessageView, {
+        key: value.id,
+        value,
+      }),
+    );
+  const mockedModule: any = {
+    AgentKitEmptyState,
     AgentKitChat: (props: any) => {
       chatMocks.chatProps = props;
+      chatMocks.chatPropsLog?.push(props);
       chatMocks.thinkingDisplay = useThinkingDisplay();
       if (chatMocks.useRealChat)
         return React.createElement(AgentKitChat, props);
@@ -191,9 +266,14 @@ vi.mock("../agentkit/react/index.js", async () => {
               { className: "agentkit-transcript-content" },
               React.createElement(Transcript, {
                 threadId: chatMocks.threadId,
-                children: React.createElement("div", {
-                  "data-testid": "first-transcript-message",
-                }),
+                children: React.createElement(
+                  React.Fragment,
+                  null,
+                  React.createElement("div", {
+                    "data-testid": "first-transcript-message",
+                  }),
+                  React.createElement(MockPendingMessages),
+                ),
               }),
             )
           : null,
@@ -271,8 +351,42 @@ vi.mock("../agentkit/react/index.js", async () => {
         props.extraActionButton,
       );
     },
+    useAgentKitSubmissionHoldsTurn: (threadId?: string) =>
+      chatMocks.useRealChat ? useAgentKitSubmissionHoldsTurn(threadId) : false,
+    useAgentKitSubmissionStarting: (threadId?: string, requestId?: string) =>
+      chatMocks.useRealChat
+        ? useAgentKitSubmissionStarting(threadId, requestId)
+        : false,
+    // Mirrors the hook's contract against the mocked thread and control.
+    useAgentKitStopButton: (options: any) => {
+      if (chatMocks.useRealChat) return useAgentKitStopButton(options);
+      const runIds: string[] = chatMocks.readThread().activeRunIds ?? [];
+      if (runIds.length === 0) return undefined;
+      return React.createElement("button", {
+        type: "button",
+        "aria-label": options.label,
+        "data-agent-composer-slot": "stop-button",
+        onClick: () =>
+          void (async () => {
+            if (
+              options.beforeCancel &&
+              (await options.beforeCancel()) === false
+            )
+              return;
+            await Promise.all(
+              runIds.map((runId) => chatMocks.control.cancel(runId)),
+            );
+          })().catch((error: unknown) =>
+            options.onError(
+              error instanceof Error ? error : new Error(String(error)),
+            ),
+          ),
+      });
+    },
     AgentApprovalPrompt: () => null,
+    useAgentKitInWorkStep,
     AgentInteractionItem,
+    AgentKitTranscriptSkeleton,
     AgentMessageView: ({ value }: any) => {
       if (chatMocks.useRealChat)
         return React.createElement(AgentMessageView, {
@@ -283,9 +397,23 @@ vi.mock("../agentkit/react/index.js", async () => {
         .filter((part: any) => part.type === "text")
         .map((part: any) => part.text)
         .join("\n");
+      const files = (value?.parts ?? []).filter(
+        (part: any) => part.type === "file",
+      );
       return React.createElement(
         "div",
-        { "data-testid": "agent-message" },
+        {
+          "data-testid": "agent-message",
+          "data-parts": (value?.parts ?? [])
+            .map((part: any) => part.type)
+            .join(","),
+          "data-files": files
+            .map(
+              (part: any) =>
+                `${part.name}|${part.mediaType ?? ""}|${part.url ?? ""}`,
+            )
+            .join(","),
+        },
         text,
       );
     },
@@ -295,7 +423,12 @@ vi.mock("../agentkit/react/index.js", async () => {
         : {
             threadId: chatMocks.threadId,
             requestComposerFocus: chatMocks.requestComposerFocus,
+            slots: chatMocks.rootProps?.slots ?? {},
             controller: {
+              getSnapshot: () => ({
+                connection: "connected",
+                error: undefined,
+              }),
               getThread: () => chatMocks.readThread(),
               persistThreadSnapshot: (
                 threadId: string,
@@ -366,9 +499,27 @@ vi.mock("../agentkit/react/index.js", async () => {
           },
     useAgentKitControl: () =>
       chatMocks.useRealChat ? useAgentKitControl() : chatMocks.control,
+    useAgentKitBeginPendingSubmission: () =>
+      chatMocks.useRealChat
+        ? useAgentKitBeginPendingSubmission()
+        : (threadId: string, draft: any, options?: any) =>
+            pendingStore().begin(threadId, draft, options),
+    useAgentKitPendingSubmissions: (threadId?: string) =>
+      chatMocks.useRealChat
+        ? useAgentKitPendingSubmissions(threadId)
+        : useMockPendingSubmissions(threadId ?? chatMocks.threadId),
     useAgentThread: () =>
       chatMocks.useRealChat ? useAgentThread() : chatMocks.readThread(),
+    useAgentThreadSelector: (
+      select: (thread: any) => unknown,
+      isEqual?: (previous: unknown, next: unknown) => boolean,
+      threadId?: string,
+    ) =>
+      chatMocks.useRealChat
+        ? useAgentThreadSelector(select, isEqual, threadId)
+        : select(chatMocks.readThread()),
   };
+  return mockedModule;
 });
 
 vi.mock("../agentkit/react/root.js", async () => {
@@ -445,30 +596,6 @@ vi.mock("@agent-native/toolkit/composer", async () => {
   };
 });
 
-vi.mock(
-  "@agent-native/toolkit/composer/realtime-voice-transcript",
-  async (importOriginal) => {
-    const actual =
-      await importOriginal<
-        typeof import("@agent-native/toolkit/composer/realtime-voice-transcript")
-      >();
-    return {
-      ...actual,
-      realtimeVoiceTranscriptRegistry: {
-        ...actual.realtimeVoiceTranscriptRegistry,
-        register: (registration: unknown) => {
-          chatMocks.voiceTranscriptRegistration = registration;
-          return () => {
-            if (chatMocks.voiceTranscriptRegistration === registration) {
-              chatMocks.voiceTranscriptRegistration = null;
-            }
-          };
-        },
-      },
-    };
-  },
-);
-
 vi.mock("@agent-native/toolkit/agentkit", async (importOriginal) => {
   const { PromptComposer } = await import("../../composer/PromptComposer.js");
   return {
@@ -476,7 +603,9 @@ vi.mock("@agent-native/toolkit/agentkit", async (importOriginal) => {
       typeof import("@agent-native/toolkit/agentkit")
     >()),
     PromptComposer: (props: React.ComponentProps<typeof PromptComposer>) =>
-      chatMocks.useRealChat ? React.createElement(PromptComposer, props) : null,
+      chatMocks.useRealChat || chatMocks.realComposerController
+        ? React.createElement(PromptComposer, props)
+        : null,
   };
 });
 
@@ -557,7 +686,7 @@ vi.mock("./agentkit-chat/index.js", async () => {
         ),
       );
     },
-    GuidedQuestionFlow: (props: unknown) => {
+    GuidedQuestionCard: (props: unknown) => {
       chatMocks.guidedFlowProps = props;
       return null;
     },
@@ -578,6 +707,7 @@ vi.mock("./agentkit-chat/index.js", async () => {
       chatMocks.guidedOptions = options;
       return { questions: chatMocks.guidedQuestions };
     },
+    useRefetchGuidedQuestionsWhenAsked: () => undefined,
   };
 });
 
@@ -587,6 +717,9 @@ vi.mock("./agentkit-chat/parity-renderers.js", () => ({
 }));
 
 vi.mock("@agent-native/core/client/application-state", () => ({
+  runBeforeAgentTurnGates: vi.fn(async () => true),
+  hasBeforeAgentTurnGates: () => false,
+  subscribeBeforeAgentTurnGates: () => () => {},
   compareAndSetClientAppState: vi.fn(
     async (key: string, expected: unknown, next: unknown) => {
       const current = chatMocks.appState.get(key) ?? null;
@@ -633,6 +766,7 @@ vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => {
       return {
         suggestions: (options as { staticSuggestions?: string[] })
           .staticSuggestions,
+        isLoading: chatMocks.dynamicSuggestionsLoading,
       };
     },
     ExternalAgentNudge: () => null,
@@ -655,6 +789,7 @@ vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => {
     }),
     publishAgentChatContextItems: vi.fn((items: unknown[]) => {
       chatMocks.contextItems = items;
+      return { items, updatedAt: 0 };
     }),
     setAgentChatContextItemAndPersist: async (item: unknown) => {
       const staged = await actual.setAgentChatContextItemAndPersist(
@@ -675,29 +810,42 @@ vi.mock("@agent-native/core/client/agent-chat", async (importOriginal) => {
   };
 });
 
-vi.mock("./chat/run-recovery.js", async (importOriginal) => ({
-  isMissingLlmProviderRunError: (
-    await importOriginal<typeof import("./chat/run-recovery.js")>()
-  ).isMissingLlmProviderRunError,
-  RunErrorRecoveryCard: (props: unknown) => {
-    chatMocks.failureProps = props;
-    chatMocks.failurePropsHistory.push(props);
-    return React.createElement("div", {
-      "data-testid": "run-error-recovery-card",
-    });
-  },
-  BuilderSetupCard: (props: unknown) => {
-    chatMocks.setupCardProps = props;
-    chatMocks.setupCardPropsHistory.push(props);
-    return React.createElement("div", { "data-testid": "builder-setup-card" });
-  },
-  LoopLimitContinueCard: (props: unknown) => {
-    chatMocks.loopLimitProps = props;
-    return null;
-  },
-  PlanModeCallout: () => null,
-  getRequestModeMetadata: () => undefined,
-}));
+vi.mock("./chat/run-recovery.js", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("./chat/run-recovery.js")>();
+  return {
+    ...actual,
+    RunErrorRecoveryCard: (
+      props: React.ComponentProps<typeof actual.RunErrorRecoveryCard>,
+    ) => {
+      chatMocks.failureProps = props;
+      chatMocks.failurePropsHistory.push(props);
+      return React.createElement("div", {
+        "data-testid": "run-error-recovery-card",
+        "data-run-id": props.info.runId,
+        "data-compact": props.compact,
+      });
+    },
+    BuilderSetupCard: (props: unknown) => {
+      chatMocks.setupCardProps = props;
+      chatMocks.setupCardPropsHistory.push(props);
+      return React.createElement("div", {
+        "data-testid": "builder-setup-card",
+      });
+    },
+    LoopLimitContinueCard: (props: unknown) => {
+      chatMocks.loopLimitProps = props;
+      return null;
+    },
+    PlanModeCallout: (props: { onImplementPlan: () => void }) => {
+      chatMocks.planCalloutProps = props;
+      return chatMocks.useRealPlanCallout
+        ? React.createElement(actual.PlanModeCallout, props)
+        : null;
+    },
+    getRequestModeMetadata: (message: any) => message?.metadata?.requestMode,
+  };
+});
 
 vi.mock("./FileStorageSetupPopover.js", async () => {
   const React = await import("react");
@@ -761,6 +909,10 @@ vi.mock("./RunStuckBanner.js", () => ({
   },
 }));
 
+vi.mock("../context-xray/ThreadContextRing.js", () => ({
+  ThreadContextRing: () => null,
+}));
+
 vi.mock("@agent-native/core/client/hooks", async (importOriginal) => {
   const actual =
     await importOriginal<typeof import("@agent-native/core/client/hooks")>();
@@ -771,12 +923,17 @@ vi.mock("@agent-native/core/client/use-session", () => ({
   useSession: () => ({ session: chatMocks.session, status: "authenticated" }),
 }));
 
-vi.mock("./chat/tool-call-display.js", async () => {
+vi.mock("./chat/tool-call-display.js", async (importOriginal) => {
   const React = await import("react");
+  const actual =
+    await importOriginal<typeof import("./chat/tool-call-display.js")>();
   return {
-    ChatRunningContext: React.createContext(false),
-    SuppressInlineOpenAppContext: React.createContext(false),
-    ToolCallDisplay: () => null,
+    ChatRunningContext: actual.ChatRunningContext,
+    SuppressInlineOpenAppContext: actual.SuppressInlineOpenAppContext,
+    ToolCallDisplay: (props: any) =>
+      chatMocks.renderRealToolCalls
+        ? React.createElement(actual.ToolCallDisplay, props)
+        : null,
     AgentApprovalCard: (props: any) => {
       chatMocks.approvalCardProps = props;
       return React.createElement(
@@ -905,6 +1062,109 @@ async function flush() {
   });
 }
 
+describe("host composer input controls", () => {
+  it("disables attachment entry without disabling voice or the composer", async () => {
+    await mount(baseProps({ composerAttachmentsEnabled: false }));
+    expect(chatMocks.composerProps.attachmentsEnabled).toBe(false);
+    expect(chatMocks.chatProps.composerProps.attachmentsEnabled).toBe(false);
+    expect(chatMocks.composerProps.onAttachmentRequest).toBeUndefined();
+    expect(chatMocks.composerProps.voiceEnabled).toBe(true);
+    expect(chatMocks.composerProps.disabled).toBe(false);
+  });
+
+  it.each([undefined, true, false])(
+    "preserves staged context independently of picker visibility %s",
+    async (showContextPicker) => {
+      const item = {
+        key: "current-item",
+        title: "Selected item",
+        context: "Captured context",
+      };
+      const prepared = [{ ...item, context: "Revalidated context" }];
+      const context: AssistantChatComposerContext = {
+        menuItems: [
+          { id: "choose-item", label: "Choose item", onSelect: vi.fn() },
+        ],
+        contextItems: [item],
+        onRemoveContextItem: vi.fn(),
+        prepareSubmission: vi.fn(async () => prepared),
+        submissionAccepted: vi.fn(),
+      };
+      const Provider = ({
+        children,
+      }: AssistantChatComposerContextProviderProps) => children(context);
+      await mount(
+        baseProps({ showContextPicker, composerContextProvider: Provider }),
+      );
+      expect(chatMocks.composerProps.contextItems).toEqual([item]);
+      expect(chatMocks.composerProps.contextMenuItems).toBe(
+        showContextPicker === false ? undefined : context.menuItems,
+      );
+      const toolbarChildren = React.Children.toArray(
+        chatMocks.composerProps.toolbarSlot.props.children,
+      );
+      expect(
+        toolbarChildren.some(
+          (child) =>
+            React.isValidElement(child) && child.type === AgentSelectToggle,
+        ),
+      ).toBe(showContextPicker !== false);
+      await act(async () =>
+        chatMocks.composerProps.onSubmit("Use this item", [], [], {
+          intent: "immediate",
+          contextItems: chatMocks.composerProps.contextItems,
+        }),
+      );
+      expect(context.prepareSubmission).toHaveBeenCalledWith([item]);
+      expect(chatMocks.control.sendMessage.mock.calls[0]?.[0].text).toContain(
+        "Revalidated context",
+      );
+      expect(context.submissionAccepted).toHaveBeenCalledExactlyOnceWith(
+        prepared,
+      );
+    },
+  );
+
+  it("admits an app-owned turn with its staged context and references", async () => {
+    const item = {
+      key: "current-item",
+      title: "Selected item",
+      context: "Captured context",
+    };
+    const context: AssistantChatComposerContext = {
+      contextItems: [item],
+      onRemoveContextItem: vi.fn(),
+      prepareSubmission: vi.fn(async (items) => items),
+      submissionAccepted: vi.fn(),
+    };
+    const Provider = ({
+      children,
+    }: AssistantChatComposerContextProviderProps) => children(context);
+    const admitComposerMessage = vi.fn(async () => ({
+      threadId: "admitted-thread",
+    }));
+    await mount(
+      baseProps({ composerContextProvider: Provider, admitComposerMessage }),
+    );
+    const references: Reference[] = [
+      { type: "file", path: "reports/q3.csv", name: "q3.csv", source: "files" },
+    ];
+    await act(async () =>
+      chatMocks.composerProps.onSubmit("Use this item", [], references, {
+        intent: "immediate",
+        contextItems: chatMocks.composerProps.contextItems,
+      }),
+    );
+    expect(admitComposerMessage).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        text: expect.stringContaining("Captured context"),
+        references,
+      }),
+    );
+    expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
+  });
+});
+
 function baseProps(
   overrides: Partial<AgentKitAssistantChatProps> = {},
 ): AgentKitAssistantChatProps {
@@ -935,6 +1195,7 @@ beforeEach(() => {
   chatMocks.threadId = "thread-1";
   chatMocks.contextItems = [];
   chatMocks.renderEmptyState = false;
+  chatMocks.pendingSubmissions = undefined;
   chatMocks.pendingFiles = [];
   chatMocks.pendingReferences = [];
   chatMocks.thread = {
@@ -944,6 +1205,7 @@ beforeEach(() => {
     activeRunIds: [],
     runs: {},
     approvals: {},
+    connectionRequests: {},
     suggestions: [],
     tools: {},
     activities: {},
@@ -959,6 +1221,8 @@ beforeEach(() => {
   chatMocks.failureProps = null;
   chatMocks.failurePropsHistory = [];
   chatMocks.loopLimitProps = null;
+  chatMocks.planCalloutProps = null;
+  chatMocks.useRealPlanCallout = false;
   chatMocks.failureError = { code: "test-error", message: "Run failed" };
   chatMocks.failureCopies = 1;
   chatMocks.failureRunIds = ["run-1"];
@@ -1000,13 +1264,14 @@ beforeEach(() => {
   chatMocks.transportOptions = null;
   chatMocks.inBuilder = false;
   chatMocks.useRealRoot = false;
+  chatMocks.renderRealToolCalls = false;
   chatMocks.realComposerController = null;
   chatMocks.useRealChat = false;
   chatMocks.routeControllerPersistenceThroughTransport = false;
   chatMocks.omitSnapshotPersistenceResult = false;
   chatMocks.snapshotPersistenceUnavailable = false;
   chatMocks.omitSuggestionsSlot = false;
-  chatMocks.voiceTranscriptRegistration = null;
+  chatMocks.dynamicSuggestionsLoading = false;
   chatMocks.control.sendMessage.mockReset().mockResolvedValue(undefined);
   chatMocks.control.queueMessage.mockReset().mockResolvedValue(undefined);
   chatMocks.control.resolveConnectionRequest
@@ -1035,6 +1300,7 @@ afterEach(async () => {
   await unmount();
   chatMocks.realComposerController?.dispose();
   window.sessionStorage.clear();
+  clearToolRenderersForTests();
 });
 
 describe("AgentKitAssistantChat host behavior", () => {
@@ -1052,6 +1318,27 @@ describe("AgentKitAssistantChat host behavior", () => {
       root.render(<AgentKitAssistantChat {...props} isReferenceTarget />);
     });
     expect(chatMocks.composerProps.isReferenceTarget).toBe(true);
+  });
+
+  it("passes the worked-for row layout into the shared AgentKit root", async () => {
+    const layout = {
+      chevronSize: 12,
+      iconGap: 8,
+      fontSize: 13,
+      lineHeight: 16,
+      paddingBlock: 2,
+      paddingInline: 4,
+    };
+    const formatWorkedForDuration = (durationMs: number) =>
+      `${Math.round(durationMs / 1000)} seconds`;
+    await mount(
+      baseProps({ workedForRowLayout: layout, formatWorkedForDuration }),
+    );
+
+    expect(chatMocks.rootProps.workedForRowLayout).toEqual(layout);
+    expect(chatMocks.rootProps.formatWorkedForDuration).toBe(
+      formatWorkedForDuration,
+    );
   });
 
   it("reports whether a composer can hold a prefill with its current context", async () => {
@@ -1148,6 +1435,63 @@ describe("AgentKitAssistantChat host behavior", () => {
     ]);
   });
 
+  it("drops a staged item from another namespace when the composer scope changes", async () => {
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps({ contextNamespace: "ns-a" }), ref);
+    const handle = ref.current;
+    if (!handle) throw new Error("chat handle is not mounted");
+    await act(async () =>
+      handle.setComposerContextItem(
+        {
+          key: "scoped-reference",
+          title: "Reference",
+          context: "Reference: a",
+          contextNamespace: "ns-a",
+        },
+        { focus: false },
+      ),
+    );
+    expect(chatMocks.composerProps.contextItems).toHaveLength(1);
+
+    await act(async () => {
+      root.render(
+        <AgentKitAssistantChat
+          {...baseProps({ contextNamespace: "ns-b" })}
+          ref={ref}
+        />,
+      );
+    });
+
+    expect(chatMocks.composerProps.contextItems).toEqual([]);
+  });
+
+  it("does not send an item removed before its removal has rendered", async () => {
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
+    const handle = ref.current;
+    if (!handle) throw new Error("chat handle is not mounted");
+    await act(async () => {
+      await handle.setComposerContextItem(
+        { key: "kept", title: "Kept", context: "Kept reference" },
+        { focus: false },
+      );
+      await handle.setComposerContextItem(
+        { key: "removed", title: "Removed", context: "Removed reference" },
+        { focus: false },
+      );
+    });
+    const { onRemoveContextItem, onSubmit } = chatMocks.composerProps;
+
+    await act(async () => {
+      onRemoveContextItem("removed");
+      await onSubmit("Use the reference", [], [], { intent: "immediate" });
+    });
+
+    const sent = chatMocks.control.sendMessage.mock.calls[0]?.[0];
+    expect(sent.text).toContain("Kept reference");
+    expect(sent.text).not.toContain("Removed reference");
+  });
+
   it("restaging a read-back item during an in-flight send keeps the replacement", async () => {
     const ref = createRef<AssistantChatHandle>();
     await mount(baseProps(), ref);
@@ -1189,6 +1533,132 @@ describe("AgentKitAssistantChat host behavior", () => {
         context: "Reference: b",
       }),
     ]);
+  });
+
+  it("keeps items staged or restaged while provider context is preparing", async () => {
+    const providerItem = {
+      key: "provider-reference",
+      title: "Provider",
+      context: "Provider reference",
+    };
+    let finishPreparing: () => void = () => {};
+    const context: AssistantChatComposerContext = {
+      menuItems: [],
+      contextItems: [providerItem],
+      onRemoveContextItem: vi.fn(),
+      onRetryContextItem: vi.fn(),
+      onInspectContextItem: vi.fn(),
+      dialogs: <div />,
+      prepareSubmission: vi.fn(
+        () =>
+          new Promise<AssistantChatComposerContext["contextItems"]>(
+            (resolve) => {
+              finishPreparing = () => resolve([providerItem]);
+            },
+          ),
+      ),
+      submissionAccepted: vi.fn(),
+    };
+    const Provider = ({
+      children,
+    }: AssistantChatComposerContextProviderProps) => children(context);
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps({ composerContextProvider: Provider }), ref);
+    const handle = ref.current;
+    if (!handle) throw new Error("chat handle is not mounted");
+    await act(async () => {
+      await handle.setComposerContextItem(
+        { key: "restaged", title: "Restaged", context: "Restaged: a" },
+        { focus: false },
+      );
+    });
+
+    let submitted: Promise<void> = Promise.resolve();
+    await act(async () => {
+      submitted = chatMocks.composerProps.onSubmit(
+        "Use the reference",
+        [],
+        [],
+        { intent: "immediate" },
+      );
+    });
+    await act(async () => {
+      await handle.setComposerContextItem(
+        { key: "late", title: "Late", context: "Late reference" },
+        { focus: false },
+      );
+      await handle.setComposerContextItem(
+        { key: "restaged", title: "Restaged", context: "Restaged: b" },
+        { focus: false },
+      );
+    });
+    await act(async () => {
+      finishPreparing();
+      await submitted;
+    });
+
+    const sent = chatMocks.control.sendMessage.mock.calls[0]?.[0];
+    expect(sent.text).toContain("Restaged: a");
+    expect(sent.text).not.toContain("Late reference");
+    expect(
+      chatMocks.composerProps.contextItems.map(
+        (item: { context: string }) => item.context,
+      ),
+    ).toEqual(expect.arrayContaining(["Late reference", "Restaged: b"]));
+  });
+
+  it("sends the registry's items when the composer snapshot trails it", async () => {
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
+    const handle = ref.current;
+    if (!handle) throw new Error("chat handle is not mounted");
+    await act(async () => {
+      await handle.setComposerContextItem(
+        { key: "restaged", title: "Restaged", context: "Restaged: a" },
+        { focus: false },
+      );
+      await handle.setComposerContextItem(
+        { key: "removed", title: "Removed", context: "Removed reference" },
+        { focus: false },
+      );
+    });
+    const renderedSnapshot = chatMocks.composerProps.contextItems;
+
+    await act(async () => {
+      chatMocks.composerProps.onRemoveContextItem("removed");
+      await handle.setComposerContextItem(
+        { key: "restaged", title: "Restaged", context: "Restaged: b" },
+        { focus: false },
+      );
+      await chatMocks.composerProps.onSubmit("Use the reference", [], [], {
+        intent: "immediate",
+        contextItems: renderedSnapshot,
+      });
+    });
+
+    const sent = chatMocks.control.sendMessage.mock.calls[0]?.[0];
+    expect(sent.text).toContain("Restaged: b");
+    expect(sent.text).not.toContain("Restaged: a");
+    expect(sent.text).not.toContain("Removed reference");
+    expect(chatMocks.composerProps.contextItems).toEqual([]);
+  });
+
+  it("renders a menu-only provider without optional context items", async () => {
+    const Provider = ({
+      children,
+    }: AssistantChatComposerContextProviderProps) =>
+      children({
+        menuItems: [
+          {
+            id: "native-reference",
+            label: "Native reference",
+            onSelect: vi.fn(),
+          },
+        ],
+      });
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps({ composerContextProvider: Provider }), ref);
+    expect(ref.current).not.toBeNull();
   });
 
   it("counts provider-owned context against the prefill capacity", async () => {
@@ -1310,6 +1780,392 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.rootProps.slots.widget).toBe(AgentKitActionWidget);
   });
 
+  it("shows the action question without an expandable tool row while approval is pending", async () => {
+    const input = { event: { attendees: [{ email: "alex@example.com" }] } };
+    const tool: AgentToolCall = {
+      id: "calendar-tool",
+      name: "update-calendar-event",
+      input,
+      status: "completed",
+      runId: "run-1",
+      messageId: "assistant-1",
+      metadata: { chatUI: { renderer: "calendar.event" } },
+    };
+    const request = {
+      id: "approval-1",
+      title: "Update this calendar event?",
+      kind: "approval",
+      metadata: {
+        toolCallId: tool.id,
+        toolName: tool.name,
+        actionQuestion: true,
+        input,
+      },
+    };
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    chatMocks.renderRealToolCalls = true;
+    chatMocks.thread.messages = [
+      {
+        id: "assistant-1",
+        role: "assistant",
+        status: "complete",
+        parts: [{ type: "text", text: "Waiting for approval." }],
+      },
+    ];
+    chatMocks.thread.tools = { [tool.id]: tool };
+    chatMocks.thread.runs = {
+      "run-1": { id: "run-1", status: "awaiting_approval", lastSequence: 2 },
+    };
+    chatMocks.thread.approvals = { [request.id]: request };
+    chatMocks.thread.approvalRunIds = { [request.id]: "run-1" };
+    chatMocks.thread.events = [
+      {
+        id: "calendar-tool-updated",
+        threadId: chatMocks.threadId,
+        runId: "run-1",
+        sequence: 1,
+        occurredAt: "2026-09-28T00:00:00.000Z",
+        type: "tool.updated",
+        toolCall: tool,
+      },
+      {
+        id: "calendar-approval-requested",
+        threadId: chatMocks.threadId,
+        runId: "run-1",
+        sequence: 2,
+        occurredAt: "2026-09-28T00:00:01.000Z",
+        type: "approval.requested",
+        request,
+      },
+    ];
+    await useRealComposer();
+    await mount(baseProps({ isNewThread: false }));
+
+    expect(chatMocks.approvalCardProps.question).toBe(
+      "Update this calendar event?",
+    );
+    expect(
+      container.querySelector("[data-agent-tool-call-id=calendar-tool]"),
+    ).toBeNull();
+    expect(container.querySelector("pre, code")).toBeNull();
+    expect(container.textContent).not.toContain("alex@example.com");
+  });
+
+  it("shows failed tools through the shared fallback without an app renderer", async () => {
+    const at = "2026-09-28T00:00:00.000Z";
+    const failedTool: AgentToolCall = {
+      id: "query-1",
+      name: "query-analytics",
+      input: {},
+      output: "Query execution failed.",
+      error: { code: "query_failed", message: "Query execution failed." },
+      status: "failed",
+      runId: "run-1",
+      messageId: "assistant-1",
+      metadata: { chatUI: { renderer: "analytics.query-result.v1" } },
+    };
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    chatMocks.renderRealToolCalls = true;
+    chatMocks.thread.messages = [
+      {
+        id: "assistant-1",
+        role: "assistant",
+        status: "complete",
+        parts: [{ type: "text", text: "The query could not be completed." }],
+      },
+    ];
+    chatMocks.thread.tools = { [failedTool.id]: failedTool };
+    chatMocks.thread.runs = {
+      "run-1": { id: "run-1", status: "failed", lastSequence: 3 },
+    };
+    chatMocks.thread.events = [
+      {
+        id: "tool-started",
+        threadId: chatMocks.threadId,
+        runId: "run-1",
+        sequence: 1,
+        occurredAt: at,
+        type: "tool.started",
+        toolCall: { ...failedTool, status: "running" },
+      },
+      {
+        id: "tool-failed",
+        threadId: chatMocks.threadId,
+        runId: "run-1",
+        sequence: 2,
+        occurredAt: at,
+        type: "tool.updated",
+        toolCall: failedTool,
+      },
+      {
+        id: "run-failed",
+        threadId: chatMocks.threadId,
+        runId: "run-1",
+        sequence: 3,
+        occurredAt: at,
+        type: "run.failed",
+        error: { code: "query_failed", message: "Query execution failed." },
+      },
+    ];
+
+    await useRealComposer();
+    await mount(baseProps({ isNewThread: false }));
+
+    const toolRow = container.querySelector<HTMLButtonElement>(
+      "button[aria-expanded]",
+    );
+    expect(toolRow?.textContent).toContain("query analytics");
+    expect(toolRow?.getAttribute("aria-expanded")).toBe("false");
+    expect(container.textContent).not.toContain("Query execution failed.");
+
+    await act(async () => {
+      toolRow?.click();
+    });
+
+    expect(toolRow?.getAttribute("aria-expanded")).toBe("true");
+    expect(container.textContent).toContain("Query execution failed.");
+  });
+
+  it("keeps the reply toolbar under the reply and lists run details when the Worked for row opens", async () => {
+    const event = (
+      sequence: number,
+      occurredAt: string,
+      body: Record<string, unknown>,
+    ) =>
+      ({
+        id: `host-work-${sequence}`,
+        threadId: chatMocks.threadId,
+        runId: "run-host-work",
+        sequence,
+        occurredAt,
+        ...body,
+      }) as AgentEvent;
+    const tool: AgentToolCall = {
+      id: "host-work-tool",
+      name: "search-docs",
+      input: {},
+      status: "completed",
+      runId: "run-host-work",
+    };
+    const reply: AgentMessage = {
+      id: "host-work-reply",
+      role: "assistant",
+      status: "complete",
+      parts: [
+        {
+          type: "reasoning",
+          text: "**Searching the docs** Looking for the page.",
+          toolCallIds: ["host-work-tool"],
+        },
+        { type: "text", text: "Found it." },
+      ],
+    };
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    chatMocks.renderRealToolCalls = true;
+    chatMocks.thread.messages = [
+      {
+        id: "host-work-request",
+        role: "user",
+        status: "complete",
+        parts: [{ type: "text", text: "Find the doc" }],
+        metadata: { model: "model-host" },
+      },
+      reply,
+    ];
+    chatMocks.thread.tools = { [tool.id]: tool };
+    chatMocks.thread.runs = {
+      "run-host-work": {
+        id: "run-host-work",
+        status: "completed",
+        lastSequence: 5,
+      },
+    };
+    chatMocks.thread.events = [
+      event(1, "2026-09-28T00:00:00.000Z", { type: "run.started" }),
+      event(2, "2026-09-28T00:00:01.000Z", {
+        type: "tool.started",
+        toolCall: { ...tool, status: "running" },
+      }),
+      event(3, "2026-09-28T00:00:04.000Z", {
+        type: "tool.updated",
+        toolCall: tool,
+      }),
+      event(4, "2026-09-28T00:00:05.000Z", {
+        type: "message.completed",
+        message: reply,
+      }),
+      event(5, "2026-09-28T00:00:05.500Z", { type: "run.completed" }),
+    ];
+    chatMocks.callAction.mockImplementation(async (name: string) =>
+      name === "get-usage-run"
+        ? {
+            durationMs: 5_000,
+            billing: {
+              providerCostUsd: 0.01,
+              providerCostSource: "reported",
+              builderCredits: 4,
+              builderCreditsSource: "reported",
+              incomplete: false,
+            },
+          }
+        : null,
+    );
+
+    await useRealComposer();
+    await mount(baseProps({ isNewThread: false }));
+
+    const row = container.querySelector<HTMLElement>(
+      ".agentkit-activities-row",
+    );
+    const summary = row?.querySelector<HTMLButtonElement>(
+      ".agentkit-activities-summary",
+    );
+    expect(summary?.tagName).toBe("BUTTON");
+    expect(row?.querySelector(".agentkit-message-toolbar")).toBeNull();
+    expect(
+      container.querySelector(
+        '[data-message-id="host-work-reply"] .agentkit-message-toolbar',
+      ),
+    ).toBeTruthy();
+    expect(chatMocks.callAction).not.toHaveBeenCalledWith(
+      "get-usage-run",
+      expect.anything(),
+      expect.anything(),
+    );
+
+    await act(async () => {
+      summary?.click();
+    });
+    await flush();
+
+    expect(chatMocks.callAction).toHaveBeenCalledWith(
+      "get-usage-run",
+      { runId: "run-host-work", scope: "me" },
+      expect.objectContaining({ method: "GET" }),
+    );
+    const details = container.querySelector(".agentkit-run-details");
+    expect(details?.getAttribute("aria-label")).toBe(
+      "agentChat.message.runDetails",
+    );
+    expect(
+      Array.from(
+        details?.querySelectorAll(".agentkit-run-details-row") ?? [],
+        (item) => [
+          item.querySelector("dt")?.textContent,
+          item.querySelector("dd")?.textContent,
+        ],
+      ),
+    ).toEqual([
+      ["agentChat.message.creditsUsed", "4.0"],
+      ["agentChat.message.toolCalls", "1"],
+      ["agentChat.message.modelUsed", "model-host"],
+    ]);
+    // The details lead the expanded steps.
+    expect(details?.nextElementSibling?.classList).toContain(
+      "agentkit-work-steps",
+    );
+    // The host's tool cell renders each call inside the shared step model.
+    const group = container.querySelector<HTMLElement>(
+      '.agentkit-work-steps .agentkit-work-group[data-verb="searched"]',
+    );
+    expect(
+      group?.querySelector(".agentkit-work-group-label")?.textContent,
+    ).toBe("agentChat.workSteps.searchedOne");
+    expect(
+      group?.querySelector(".agentkit-activity-cluster-items .group\\/tool"),
+    ).toBeTruthy();
+    expect(group?.querySelector(".agentkit-activity-item")).toBeNull();
+    expect(
+      container.querySelector(".agentkit-work-step-label")?.textContent,
+    ).toBe("Searching the docs");
+    expect(chatMocks.reasoningProps).toMatchObject({
+      inline: true,
+      text: "**Searching the docs**\n\nLooking for the page.",
+    });
+  });
+
+  it.each(["completed", "cancelled"] as const)(
+    "passes %s status to custom renderers in the regular transcript",
+    async (status) => {
+      const at = "2026-09-28T00:00:00.000Z";
+      const tool: AgentToolCall = {
+        id: "status-tool-1",
+        name: "example-status-tool",
+        input: {},
+        output: "Finished.",
+        status,
+        runId: "status-run-1",
+        messageId: "status-assistant-1",
+      };
+      registerToolRenderer({
+        id: "example-status-renderer",
+        match: "example-status-tool",
+        Component: ({ context }) => (
+          <div data-testid="custom-tool-status" data-status={context.status} />
+        ),
+      });
+      chatMocks.useRealChat = true;
+      chatMocks.useRealRoot = true;
+      chatMocks.renderRealToolCalls = true;
+      chatMocks.thread.messages = [
+        {
+          id: "status-assistant-1",
+          role: "assistant",
+          status: "complete",
+          parts: [{ type: "text", text: "The tool finished." }],
+        },
+      ];
+      chatMocks.thread.tools = { [tool.id]: tool };
+      chatMocks.thread.runs = {
+        "status-run-1": {
+          id: "status-run-1",
+          status,
+          lastSequence: 3,
+        },
+      };
+      chatMocks.thread.events = [
+        {
+          id: "status-tool-started",
+          threadId: chatMocks.threadId,
+          runId: "status-run-1",
+          sequence: 1,
+          occurredAt: at,
+          type: "tool.started",
+          toolCall: { ...tool, status: "running" },
+        },
+        {
+          id: "status-tool-updated",
+          threadId: chatMocks.threadId,
+          runId: "status-run-1",
+          sequence: 2,
+          occurredAt: at,
+          type: "tool.updated",
+          toolCall: tool,
+        },
+        {
+          id: "status-run-ended",
+          threadId: chatMocks.threadId,
+          runId: "status-run-1",
+          sequence: 3,
+          occurredAt: at,
+          type: status === "completed" ? "run.completed" : "run.cancelled",
+        },
+      ];
+
+      await useRealComposer();
+      await mount(baseProps({ isNewThread: false }));
+
+      expect(
+        container
+          .querySelector('[data-testid="custom-tool-status"]')
+          ?.getAttribute("data-status"),
+      ).toBe(status);
+    },
+  );
+
   it("checks readiness on the configured chat API server", async () => {
     await mount(
       baseProps({
@@ -1350,6 +2206,51 @@ describe("AgentKitAssistantChat host behavior", () => {
       chatMocks.threadId,
       "Write forty lines",
       { engine: "ai-sdk:openai", model: "gpt-5.6-luna" },
+    );
+  });
+
+  it("waits for a voice chat turn to finish before titling or saving it", async () => {
+    const onGenerateTitle = vi.fn();
+    const savedSnapshots = vi.fn();
+    const props = baseProps({
+      onGenerateTitle,
+      onSaveThread: savedSnapshots,
+      runtime: {} as never,
+    });
+    await mount(props);
+    const voiceTurn = (text: string, status: "streaming" | "complete") => ({
+      id: "voice-user-1",
+      role: "user",
+      status,
+      createdAt: "2026-10-24T12:00:00.000Z",
+      parts: [{ type: "text", text }],
+      metadata: { custom: { source: "realtime-voice" } },
+    });
+
+    chatMocks.thread = {
+      ...chatMocks.thread,
+      messages: [voiceTurn("Book a", "streaming")],
+    };
+    await act(async () => {
+      root.render(<AgentKitAssistantChat {...props} />);
+    });
+    expect(onGenerateTitle).not.toHaveBeenCalled();
+
+    await act(async () => root.render(null));
+    expect(savedSnapshots).not.toHaveBeenCalled();
+
+    await mount(props);
+    chatMocks.thread = {
+      ...chatMocks.thread,
+      messages: [voiceTurn("Book a table for two", "complete")],
+    };
+    await act(async () => {
+      root.render(<AgentKitAssistantChat {...props} />);
+    });
+    expect(onGenerateTitle).toHaveBeenCalledWith(
+      chatMocks.threadId,
+      "Book a table for two",
+      {},
     );
   });
 
@@ -1544,6 +2445,50 @@ describe("AgentKitAssistantChat host behavior", () => {
     ).toBeNull();
   });
 
+  it.each(["accept", "refuse", "reject"] as const)(
+    "shows pending feedback while submission admission waits and cleans up on %s",
+    async (outcome) => {
+      const admission = Promise.withResolvers<(() => void) | null>();
+      const release = vi.fn();
+      chatMocks.history = {
+        beginSubmission: vi.fn(() => admission.promise),
+      };
+      await mount(baseProps());
+      let submission: Promise<unknown> | undefined;
+      try {
+        await act(async () => {
+          submission = chatMocks.composerProps
+            .onSubmit("Rewrite the intro", [], [], { intent: "immediate" })
+            .catch((error: unknown) => error);
+        });
+        expect(container.textContent).toContain("Rewrite the intro");
+        expect(container.querySelector('[role="status"]')?.textContent).toBe(
+          "agentChat.status.thinking",
+        );
+        expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
+      } finally {
+        await act(async () => {
+          if (outcome === "reject")
+            admission.reject(new Error("History unavailable"));
+          else admission.resolve(outcome === "accept" ? release : null);
+          const result = await submission;
+          expect(result === undefined).toBe(outcome === "accept");
+          expect(result instanceof Error).toBe(outcome !== "accept");
+        });
+      }
+      await act(async () => {
+        await vi.waitFor(() =>
+          expect(container.textContent).not.toContain("Rewrite the intro"),
+        );
+      });
+      expect(container.querySelector('[role="status"]')).toBeNull();
+      expect(chatMocks.control.sendMessage).toHaveBeenCalledTimes(
+        outcome === "accept" ? 1 : 0,
+      );
+      expect(release).toHaveBeenCalledTimes(outcome === "accept" ? 1 : 0);
+    },
+  );
+
   it("shows the submitted message and Thinking before the agent client accepts the send", async () => {
     let acceptSend: () => void = () => undefined;
     chatMocks.control.sendMessage.mockImplementationOnce(
@@ -1574,9 +2519,187 @@ describe("AgentKitAssistantChat host behavior", () => {
     await act(async () => {
       acceptSend();
       await submission;
+      await vi.waitFor(() =>
+        expect(container.textContent).not.toContain("Summarize my inbox"),
+      );
+    });
+  });
+
+  it("announces a composer send before the agent client accepts it", async () => {
+    chatMocks.control.sendMessage.mockImplementationOnce(
+      () => new Promise<undefined>(() => undefined),
+    );
+    await mount(baseProps());
+    const submitted: string[] = [];
+    onTestFinished(
+      subscribeAgentChatComposerSubmit(({ text }) => submitted.push(text)),
+    );
+
+    await act(async () => {
+      void chatMocks.composerProps.onSubmit("Show my planner", [], [], {
+        intent: "immediate",
+        submissionId: "pending-bubble",
+      });
     });
 
-    expect(container.textContent).not.toContain("Summarize my inbox");
+    expect(submitted).toEqual(["Show my planner"]);
+  });
+
+  it("announces a message sent through the chat handle, but not a hidden one", async () => {
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
+    const submitted: string[] = [];
+    onTestFinished(
+      subscribeAgentChatComposerSubmit(({ text }) => submitted.push(text)),
+    );
+
+    await act(async () => {
+      await ref.current?.sendMessage("Open my planner");
+      await ref.current?.sendMessage("Background note", undefined, {
+        hideUserMessage: true,
+      });
+    });
+
+    expect(submitted).toEqual(["Open my planner"]);
+  });
+
+  it("withdraws a send that is rejected before it reaches the thread", async () => {
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
+    chatMocks.control.sendMessage.mockRejectedValueOnce(
+      new Error("Failed before acceptance"),
+    );
+    const events: Array<{ id: string; withdrawn?: boolean; queued?: boolean }> =
+      [];
+    onTestFinished(
+      subscribeAgentChatComposerSubmit((detail) => events.push(detail)),
+    );
+
+    await act(async () => {
+      await ref.current?.sendMessage("Open my planner").catch(() => undefined);
+    });
+
+    expect(events).toHaveLength(2);
+    expect(events[0]).toMatchObject({ queued: false });
+    expect(events[1]).toEqual({ id: events[0]?.id, text: "", withdrawn: true });
+  });
+
+  it("shows attached files in the pending bubble and revokes their previews once it clears", async () => {
+    const createObjectURL = vi.fn(() => "blob:preview-1");
+    const revokeObjectURL = vi.fn();
+    const originalUrl = {
+      createObjectURL: URL.createObjectURL,
+      revokeObjectURL: URL.revokeObjectURL,
+    };
+    Object.assign(URL, { createObjectURL, revokeObjectURL });
+    onTestFinished(() => {
+      Object.assign(URL, originalUrl);
+    });
+    let failUpload: () => void = () => undefined;
+    chatMocks.control.uploadFiles.mockImplementationOnce(
+      () =>
+        new Promise<never>((_, reject) => {
+          failUpload = () => reject(new Error("upload failed"));
+        }),
+    );
+    await mount(baseProps());
+
+    let submission: Promise<unknown> | undefined;
+    await act(async () => {
+      submission = chatMocks.composerProps.onSubmit(
+        "",
+        [
+          new File(["png"], "shot.png", { type: "image/png" }),
+          new File(["csv"], "rows.csv", { type: "text/csv" }),
+        ],
+        [],
+        { intent: "immediate" },
+      );
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    const pending = container.querySelector<HTMLElement>(
+      '[data-testid="agent-message"][data-files]',
+    );
+    expect(pending?.dataset.parts).toBe("file,file");
+    expect(pending?.dataset.files).toBe(
+      "shot.png|image/png|blob:preview-1,rows.csv|text/csv|",
+    );
+    expect(createObjectURL).toHaveBeenCalledOnce();
+
+    await act(async () => {
+      failUpload();
+      await submission?.catch(() => undefined);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+
+    expect(
+      container.querySelector('[data-testid="agent-message"][data-files]'),
+    ).toBeNull();
+    expect(revokeObjectURL).toHaveBeenCalledWith("blob:preview-1");
+  });
+
+  it("clears a files-only pending bubble once its own request lands under other file names", async () => {
+    chatMocks.control.uploadFiles.mockResolvedValueOnce([
+      {
+        type: "file",
+        name: "image-1.webp",
+        mediaType: "image/webp",
+        url: "https://files.example.com/image-1.webp",
+      },
+    ]);
+    let sentRequestId: unknown;
+    chatMocks.control.sendMessage.mockImplementationOnce((input: any) => {
+      sentRequestId = input.metadata?.clientRequestId;
+      return new Promise<undefined>(() => undefined);
+    });
+    await mount(baseProps());
+
+    await act(async () => {
+      void chatMocks.composerProps.onSubmit(
+        "",
+        [new File(["png"], "shot.png", { type: "image/png" })],
+        [],
+        { intent: "immediate" },
+      );
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    const pendingFiles = () =>
+      Array.from(
+        container.querySelectorAll<HTMLElement>(
+          '[data-testid="agent-message"][data-files]',
+        ),
+        (message) => message.dataset.files ?? "",
+      );
+    expect(pendingFiles().some((files) => files.includes("shot.png"))).toBe(
+      true,
+    );
+    expect(typeof sentRequestId).toBe("string");
+
+    chatMocks.thread.messages = [
+      ...chatMocks.thread.messages,
+      {
+        id: "files-only-send",
+        role: "user",
+        parts: [
+          {
+            type: "file",
+            name: "image-1.webp",
+            mediaType: "image/webp",
+            url: "https://files.example.com/image-1.webp",
+          },
+        ],
+        status: "complete",
+        metadata: { clientRequestId: sentRequestId },
+      },
+    ];
+    await act(async () => {
+      root.render(<AgentKitAssistantChat {...baseProps()} />);
+    });
+
+    expect(pendingFiles().some((files) => files.includes("shot.png"))).toBe(
+      false,
+    );
   });
 
   it("does not show a pending prompt under a different thread after the surface moves", async () => {
@@ -1842,12 +2965,14 @@ describe("AgentKitAssistantChat host behavior", () => {
           createdAt: at,
           updatedAt: at,
           messages: chatMocks.thread.messages,
+          events: chatMocks.thread.events,
           runs: Object.values(chatMocks.thread.runs).map((run) => ({
             ...run,
             threadId,
             startedAt: at,
             completedAt: at,
           })),
+          toolCalls: Object.values(chatMocks.thread.tools),
           suggestions: chatMocks.thread.suggestions,
         }),
         startRun,
@@ -1861,6 +2986,551 @@ describe("AgentKitAssistantChat host behavior", () => {
     chatMocks.readThread = () => client.getThread(chatMocks.threadId);
     return client;
   }
+
+  it("acknowledges a real controller handoff while its run start is pending", async () => {
+    const start = Promise.withResolvers<{ runId: string }>();
+    const startRun = vi.fn<AgentTransport["startRun"]>(() => start.promise);
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    const client = await useRealComposer(startRun);
+    const ref = createRef<AssistantChatHandle>();
+    const results: any[] = [];
+    const listener = (event: Event) =>
+      results.push((event as CustomEvent).detail);
+    window.addEventListener(AGENT_CHAT_SUBMIT_RESULT_EVENT, listener);
+    let submission: Promise<AssistantChatSubmitResult> | undefined;
+    try {
+      await mount(baseProps(), ref);
+      await act(async () => {
+        submission = ref.current!.sendMessage("Slow run", undefined, {
+          submitMessageId: "real-handoff",
+        });
+        void submission.catch(() => undefined);
+        await vi.waitFor(() => expect(startRun).toHaveBeenCalledOnce());
+      });
+      expect(results).toEqual([
+        { submitMessageId: "real-handoff", delivered: true, reason: undefined },
+      ]);
+      await act(async () => {
+        start.resolve({ runId: "run-1" });
+        await submission;
+      });
+      expect(results).toHaveLength(1);
+    } finally {
+      window.removeEventListener(AGENT_CHAT_SUBMIT_RESULT_EVENT, listener);
+      await act(async () => {
+        start.resolve({ runId: "run-1" });
+        await submission?.catch(() => undefined);
+        await client.shutdown();
+      });
+    }
+  });
+
+  describe("Enter while the model choice is pending", () => {
+    async function mountPending(
+      overrides: Partial<AgentKitAssistantChatProps>,
+    ) {
+      const startRun = vi.fn<AgentTransport["startRun"]>(async () => ({
+        runId: "run-1",
+      }));
+      chatMocks.useRealChat = true;
+      chatMocks.useRealRoot = true;
+      const client = await useRealComposer(startRun);
+      container = document.createElement("div");
+      document.body.appendChild(container);
+      root = createRoot(container);
+      const render = async (next: Partial<AgentKitAssistantChatProps>) => {
+        await act(async () => {
+          root.render(
+            <React.StrictMode>
+              <AgentKitAssistantChat
+                {...baseProps({
+                  availableModels: [],
+                  composerModelSelectionPending: true,
+                  ...next,
+                })}
+              />
+            </React.StrictMode>,
+          );
+        });
+      };
+      await render(overrides);
+      return { client, startRun, render };
+    }
+    const pressEnter = () =>
+      container
+        .querySelector(".ProseMirror")
+        ?.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+        );
+    const sendButton = () =>
+      container.querySelector('[data-agent-composer-slot="send-button"]');
+
+    it("keeps the draft and acknowledges, then sends once with the resolved model", async () => {
+      const { client, startRun, render } = await mountPending({});
+      try {
+        await act(async () =>
+          chatMocks.composerProps.composerRef.current.setText(
+            "Show me revenue by region",
+          ),
+        );
+
+        await act(async () => pressEnter());
+
+        expect(startRun).not.toHaveBeenCalled();
+        expect(sendButton()?.getAttribute("aria-busy")).toBe("true");
+        expect(container.querySelector(".ProseMirror")?.textContent).toContain(
+          "Show me revenue by region",
+        );
+        expect(client.getThread(chatMocks.threadId).messages).toEqual([]);
+
+        await render({
+          composerModelSelectionPending: false,
+          selectedModel: "resolved-model",
+          selectedEngine: "resolved-engine",
+        });
+        await act(async () => {
+          await vi.waitFor(() => expect(startRun).toHaveBeenCalledOnce());
+        });
+
+        expect(JSON.stringify(startRun.mock.calls[0])).toContain(
+          "Show me revenue by region",
+        );
+        expect(JSON.stringify(startRun.mock.calls[0])).toContain(
+          "resolved-model",
+        );
+        expect(
+          client
+            .getThread(chatMocks.threadId)
+            .messages.filter((message) => message.role === "user"),
+        ).toHaveLength(1);
+        expect(
+          container.querySelector(".ProseMirror")?.textContent,
+        ).not.toContain("Show me revenue by region");
+      } finally {
+        await act(async () => client.shutdown());
+      }
+    });
+
+    it("sends nothing when the catalog fails and keeps the draft", async () => {
+      const { client, startRun, render } = await mountPending({});
+      try {
+        await act(async () =>
+          chatMocks.composerProps.composerRef.current.setText("Keep this"),
+        );
+        await act(async () => pressEnter());
+        await render({
+          composerModelSelectionPending: false,
+          modelListError: true,
+        });
+
+        expect(startRun).not.toHaveBeenCalled();
+        expect(sendButton()?.getAttribute("aria-busy")).not.toBe("true");
+        expect(container.querySelector(".ProseMirror")?.textContent).toContain(
+          "Keep this",
+        );
+      } finally {
+        await act(async () => client.shutdown());
+      }
+    });
+
+    it("drops the held Enter when the context scope changes", async () => {
+      const { client, startRun, render } = await mountPending({
+        contextScope: { type: "document", id: "doc-a" },
+      });
+      try {
+        await act(async () =>
+          chatMocks.composerProps.composerRef.current.setText("Summarize this"),
+        );
+        await act(async () => pressEnter());
+        await render({
+          contextScope: { type: "document", id: "doc-b" },
+          composerModelSelectionPending: false,
+          selectedModel: "resolved-model",
+        });
+
+        expect(startRun).not.toHaveBeenCalled();
+        expect(container.querySelector(".ProseMirror")?.textContent).toContain(
+          "Summarize this",
+        );
+      } finally {
+        await act(async () => client.shutdown());
+      }
+    });
+  });
+
+  it("keeps Thinking visible after the submitted message lands and before its run starts", async () => {
+    const start = Promise.withResolvers<{ runId: string }>();
+    const progress = Promise.withResolvers<void>();
+    const finish = Promise.withResolvers<void>();
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    const client = await useRealComposer(() => start.promise, {
+      async *subscribeToRun({ threadId, runId }) {
+        await progress.promise;
+        yield {
+          id: "activity-started",
+          type: "activity.started",
+          threadId,
+          runId,
+          sequence: 1,
+          occurredAt: "2026-09-28T00:00:01.000Z",
+          activity: {
+            id: "checking-changes",
+            kind: "model",
+            label: "Checking changes",
+            status: "running",
+          },
+        };
+        await finish.promise;
+        yield {
+          id: "run-completed",
+          type: "run.completed",
+          threadId,
+          runId,
+          sequence: 2,
+          occurredAt: "2026-09-28T00:00:02.000Z",
+        };
+      },
+    });
+    const activityLabels = () =>
+      [
+        ...container.querySelectorAll(
+          "[data-agentkit-current-activity] .agent-running-shimmer",
+        ),
+      ].map((element) => element.textContent);
+    try {
+      await mount(baseProps({ showModelSelector: false }));
+      const composer = chatMocks.composerProps.composerRef.current;
+      await act(async () => composer.setText("Show me the latest changes"));
+      const send = container.querySelector<HTMLButtonElement>(
+        '[data-agent-composer-slot="send-button"]',
+      );
+      expect(send?.disabled).toBe(false);
+      await act(async () => {
+        send?.click();
+        await vi.waitFor(() =>
+          expect(
+            client.getThread(chatMocks.threadId).messages.at(-1)?.role,
+          ).toBe("user"),
+        );
+      });
+      expect(container.textContent).toContain("Show me the latest changes");
+      expect(activityLabels()).toEqual(["agentChat.status.thinking"]);
+
+      await act(async () => {
+        start.resolve({ runId: "run-1" });
+        await vi.waitFor(() =>
+          expect(client.getThread(chatMocks.threadId).activeRunIds).toEqual([
+            "run-1",
+          ]),
+        );
+      });
+      expect(activityLabels()).toHaveLength(1);
+
+      await act(async () => {
+        progress.resolve();
+        await vi.waitFor(() =>
+          expect(
+            client.getThread(chatMocks.threadId).activities,
+          ).toHaveProperty("checking-changes"),
+        );
+      });
+      expect(activityLabels()).toEqual(["Checking changes"]);
+
+      await act(async () => {
+        finish.resolve();
+        await vi.waitFor(() =>
+          expect(
+            client.getThread(chatMocks.threadId).runs["run-1"]?.status,
+          ).toBe("completed"),
+        );
+      });
+      expect(activityLabels()).toEqual([]);
+    } finally {
+      await act(async () => {
+        start.resolve({ runId: "run-1" });
+        progress.resolve();
+        finish.resolve();
+        await client.shutdown();
+      });
+    }
+  });
+
+  it("announces queued=false for a new chat's first composer send and a later send after the previous run settles", async () => {
+    const at = "2026-10-09T00:00:00.000Z";
+    const firstFinished = Promise.withResolvers<void>();
+    const secondFinished = Promise.withResolvers<void>();
+    let runCount = 0;
+    const startRun = vi.fn<AgentTransport["startRun"]>(async () => {
+      runCount += 1;
+      return { runId: `run-${runCount}` };
+    });
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    const client = await useRealComposer(startRun, {
+      async *subscribeToRun({ threadId, runId }) {
+        await (runId === "run-1"
+          ? firstFinished.promise
+          : secondFinished.promise);
+        yield {
+          id: `completed-${runId}`,
+          type: "run.completed",
+          threadId,
+          runId,
+          sequence: 1,
+          occurredAt: at,
+        };
+      },
+    });
+    const events: Array<{
+      text: string;
+      queued?: boolean;
+      threadId?: string | null;
+    }> = [];
+    onTestFinished(
+      subscribeAgentChatComposerSubmit((detail) => events.push(detail)),
+    );
+
+    try {
+      await mount(baseProps({ showModelSelector: false }));
+      const composer = chatMocks.composerProps.composerRef.current;
+
+      await act(async () => composer.setText("Show my calendar"));
+      const clickSend = () => {
+        const button = container.querySelector<HTMLButtonElement>(
+          '[data-agent-composer-slot="send-button"]',
+        );
+        expect(button).not.toBeNull();
+        button?.click();
+      };
+      await act(async () => {
+        clickSend();
+        await vi.waitFor(() => expect(startRun).toHaveBeenCalledTimes(1));
+      });
+      expect(events).toEqual([
+        expect.objectContaining({
+          text: "Show my calendar",
+          threadId: chatMocks.threadId,
+          queued: false,
+        }),
+      ]);
+
+      await act(async () => {
+        firstFinished.resolve();
+        await vi.waitFor(() =>
+          expect(client.getThread(chatMocks.threadId).activeRunIds).toEqual([]),
+        );
+      });
+
+      await act(async () => composer.setText("Open my Q4 planning doc"));
+      await act(async () => {
+        clickSend();
+        await vi.waitFor(() => expect(startRun).toHaveBeenCalledTimes(2));
+      });
+      expect(events).toHaveLength(2);
+      expect(events[1]).toMatchObject({
+        text: "Open my Q4 planning doc",
+        threadId: chatMocks.threadId,
+        queued: false,
+      });
+    } finally {
+      firstFinished.resolve();
+      secondFinished.resolve();
+      await act(async () => {
+        await client.shutdown();
+      });
+    }
+  });
+
+  it("announces queued=true for a composer send made while a run is active", async () => {
+    const at = "2026-10-09T00:00:00.000Z";
+    const activeRunFinished = Promise.withResolvers<void>();
+    const startRun = vi.fn<AgentTransport["startRun"]>(async () => ({
+      runId: "run-active",
+    }));
+    const queueMessage = vi.fn<NonNullable<AgentTransport["queueMessage"]>>(
+      async ({ id, threadId, text }) => ({
+        message: {
+          id: id ?? "queued-active",
+          threadId,
+          text,
+          createdAt: at,
+        },
+      }),
+    );
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    const client = await useRealComposer(startRun, {
+      capabilities: { messageQueue: true },
+      queueMessage,
+      async *subscribeToRun({ threadId, runId }) {
+        await activeRunFinished.promise;
+        yield {
+          id: "completed-active",
+          type: "run.completed",
+          threadId,
+          runId,
+          sequence: 1,
+          occurredAt: at,
+        };
+      },
+    });
+    const events: Array<{
+      text: string;
+      queued?: boolean;
+      threadId?: string | null;
+    }> = [];
+    onTestFinished(
+      subscribeAgentChatComposerSubmit((detail) => events.push(detail)),
+    );
+
+    try {
+      await client.sendMessage({
+        threadId: chatMocks.threadId,
+        text: "First turn",
+      });
+      expect(client.getThread(chatMocks.threadId).activeRunIds).toEqual([
+        "run-active",
+      ]);
+
+      await mount(baseProps({ showModelSelector: false }));
+      const composer = chatMocks.composerProps.composerRef.current;
+      await act(async () => composer.setText("Also open mail"));
+      const send = container.querySelector<HTMLButtonElement>(
+        '[data-agent-composer-slot="send-button"]',
+      );
+      expect(send).not.toBeNull();
+      await act(async () => send?.click());
+
+      expect(queueMessage).toHaveBeenCalledOnce();
+      expect(events).toEqual([
+        expect.objectContaining({
+          text: "Also open mail",
+          threadId: chatMocks.threadId,
+          queued: true,
+        }),
+      ]);
+    } finally {
+      activeRunFinished.resolve();
+      await act(async () => {
+        await client.shutdown();
+      });
+    }
+  });
+
+  it("announces queued=true for a second send made while the first send holds the turn", async () => {
+    const at = "2026-10-09T00:00:00.000Z";
+    const start = Promise.withResolvers<{ runId: string }>();
+    const startRun = vi.fn<AgentTransport["startRun"]>(() => start.promise);
+    const queueMessage = vi.fn<NonNullable<AgentTransport["queueMessage"]>>(
+      async ({ id, threadId, text }) => ({
+        message: {
+          id: id ?? "queued-behind-starting",
+          threadId,
+          text,
+          createdAt: at,
+        },
+      }),
+    );
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    const client = await useRealComposer(startRun, {
+      capabilities: { messageQueue: true },
+      queueMessage,
+    });
+    const ref = createRef<AssistantChatHandle>();
+    const events: Array<{
+      text: string;
+      queued?: boolean;
+      threadId?: string | null;
+    }> = [];
+    onTestFinished(
+      subscribeAgentChatComposerSubmit((detail) => events.push(detail)),
+    );
+
+    let secondSend: Promise<AssistantChatSubmitResult> | undefined;
+    try {
+      await mount(baseProps({ showModelSelector: false }), ref);
+      const composer = chatMocks.composerProps.composerRef.current;
+      await act(async () => composer.setText("Show my calendar"));
+      const send = container.querySelector<HTMLButtonElement>(
+        '[data-agent-composer-slot="send-button"]',
+      );
+      expect(send).not.toBeNull();
+      await act(async () => {
+        send?.click();
+        await vi.waitFor(() => expect(startRun).toHaveBeenCalledTimes(1));
+      });
+
+      await act(async () => {
+        secondSend = ref.current?.sendMessage("And open my inbox");
+      });
+
+      expect(events).toEqual([
+        expect.objectContaining({
+          text: "Show my calendar",
+          queued: false,
+        }),
+        expect.objectContaining({
+          text: "And open my inbox",
+          queued: true,
+        }),
+      ]);
+    } finally {
+      start.resolve({ runId: "run-1" });
+      await act(async () => {
+        await secondSend?.catch(() => undefined);
+        await client.shutdown();
+      });
+    }
+  });
+
+  it("announces queued=true when an earlier pending submission precedes a send's own submissionId", async () => {
+    const startRun = vi.fn<AgentTransport["startRun"]>(
+      () => new Promise<{ runId: string }>(() => undefined),
+    );
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    const client = await useRealComposer(startRun);
+    const events: Array<{
+      text: string;
+      queued?: boolean;
+      threadId?: string | null;
+    }> = [];
+    onTestFinished(
+      subscribeAgentChatComposerSubmit((detail) => events.push(detail)),
+    );
+
+    const store = agentKitPendingSubmissions(client);
+    const earlier = store.begin(chatMocks.threadId, { text: "First turn" });
+    const own = store.begin(chatMocks.threadId, { text: "Second turn" });
+    try {
+      await mount(baseProps({ showModelSelector: false }));
+      await act(async () => {
+        void chatMocks.composerProps
+          .onSubmit("Second turn", [], [], {
+            intent: "immediate",
+            submissionId: own.id,
+          })
+          .catch(() => undefined);
+      });
+
+      expect(events).toEqual([
+        expect.objectContaining({
+          text: "Second turn",
+          threadId: chatMocks.threadId,
+          queued: true,
+        }),
+      ]);
+    } finally {
+      own.end();
+      earlier.end();
+      await act(async () => {
+        await client.shutdown();
+      });
+    }
+  });
 
   it("queues a real composer submission while a run is active", async () => {
     const at = "2026-09-28T00:00:00.000Z";
@@ -2043,7 +3713,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     }
   });
 
-  it("uses Cmd-click to steer an active run without a second run-slot send", async () => {
+  it("uses Cmd-click to send into an active run without a second run-slot send", async () => {
     const at = "2026-09-28T00:00:00.000Z";
     const activeRunFinished = Promise.withResolvers<void>();
     const startRun = vi.fn<AgentTransport["startRun"]>(async () => ({
@@ -2105,13 +3775,20 @@ describe("AgentKitAssistantChat host behavior", () => {
       });
 
       expect(queueMessage).toHaveBeenCalledOnce();
+      // The queued payload never asks the server to stop the run.
+      expect(queueMessage.mock.calls[0]?.[0]).not.toHaveProperty(
+        "interruptActiveRun",
+      );
       expect(steerQueuedMessage).toHaveBeenCalledWith(
         expect.objectContaining({
           threadId: chatMocks.threadId,
           messageId: "queued-steer",
-          interruptActiveRun: true,
+          deliverInActiveRun: true,
         }),
         expect.anything(),
+      );
+      expect(steerQueuedMessage.mock.calls[0]?.[0]).not.toHaveProperty(
+        "interruptActiveRun",
       );
       expect(startRun).toHaveBeenCalledOnce();
       expect(client.getThread(chatMocks.threadId).queuedMessages).toEqual([]);
@@ -2119,6 +3796,351 @@ describe("AgentKitAssistantChat host behavior", () => {
       activeRunFinished.resolve();
       await flush();
     }
+  });
+
+  it("delivers a row queued during a run into that run from Send now", async () => {
+    const at = "2026-10-24T00:00:00.000Z";
+    const activeRunFinished = Promise.withResolvers<void>();
+    const startRun = vi.fn<AgentTransport["startRun"]>(async () => ({
+      runId: "run-active",
+    }));
+    const queueMessage = vi.fn<NonNullable<AgentTransport["queueMessage"]>>(
+      async ({ id, threadId, text }) => ({
+        message: { id: id ?? "queued-lee", threadId, text, createdAt: at },
+      }),
+    );
+    const steerQueuedMessage = vi.fn<
+      NonNullable<AgentTransport["steerQueuedMessage"]>
+    >(async () => undefined);
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    const client = await useRealComposer(startRun, {
+      capabilities: { messageQueue: true },
+      queueMessage,
+      steerQueuedMessage,
+      async *subscribeToRun({ threadId, runId }) {
+        await activeRunFinished.promise;
+        yield {
+          id: "event-run-completed",
+          type: "run.completed",
+          threadId,
+          runId,
+          sequence: 1,
+          occurredAt: at,
+        };
+      },
+    });
+
+    try {
+      await mount(baseProps({ showModelSelector: false }));
+      const composer = chatMocks.composerProps.composerRef.current;
+      // The run starts from the composer, as it does for a person.
+      await act(async () => composer.setText("Greet everyone"));
+      await act(async () => {
+        container
+          .querySelector<HTMLButtonElement>(
+            '[data-agent-composer-slot="send-button"]',
+          )!
+          .click();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+      await flush();
+      await flush();
+      expect(client.getThread(chatMocks.threadId).activeRunIds).toEqual([
+        "run-active",
+      ]);
+      await act(async () => composer.setText("Also greet Lee."));
+      await act(async () => {
+        container
+          .querySelector<HTMLButtonElement>(
+            '[data-agent-composer-slot="send-button"]',
+          )!
+          .click();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+      await flush();
+      expect(queueMessage).toHaveBeenCalledOnce();
+
+      const sendNow = [
+        ...container.querySelectorAll<HTMLButtonElement>(
+          '[data-agent-message-queue-row="true"] button',
+        ),
+      ].find((button) => button.textContent === "agentChat.queue.sendNow");
+      expect(sendNow?.disabled).toBe(false);
+      await act(async () => {
+        sendNow!.click();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+      await flush();
+
+      expect(steerQueuedMessage).toHaveBeenCalledWith(
+        expect.objectContaining({
+          threadId: chatMocks.threadId,
+          messageId: queueMessage.mock.calls[0]![0].id ?? "queued-lee",
+          deliverInActiveRun: true,
+        }),
+        expect.anything(),
+      );
+      expect(startRun).toHaveBeenCalledOnce();
+    } finally {
+      activeRunFinished.resolve();
+      await flush();
+    }
+  });
+
+  it.each(["queues", "starts"])("%s a waiting draft", async (outcome) => {
+    const at = "2026-10-24T00:00:00.000Z";
+    const started = Promise.withResolvers<{ runId: string }>();
+    const followup = Promise.withResolvers<{ runId: string }>();
+    const startRun = vi.fn<AgentTransport["startRun"]>(() => followup.promise);
+    startRun.mockImplementationOnce(() => started.promise);
+    const activeRunFinished = Promise.withResolvers<void>();
+    const queueMessage = vi.fn<NonNullable<AgentTransport["queueMessage"]>>(
+      async ({ id, threadId, text }) => ({
+        message: { id: id ?? "queued-lee", threadId, text, createdAt: at },
+      }),
+    );
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    const client = await useRealComposer(startRun, {
+      capabilities: { messageQueue: true },
+      queueMessage,
+      async *subscribeToRun({ threadId, runId }) {
+        await activeRunFinished.promise;
+        yield {
+          id: "event-run-completed",
+          type: "run.completed",
+          threadId,
+          runId,
+          sequence: 1,
+          occurredAt: at,
+        };
+      },
+    });
+    const editor = () =>
+      container.querySelector<HTMLElement>('[contenteditable="true"]')!;
+    const pressEnter = () =>
+      act(async () => {
+        editor().dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: "Enter",
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+    const queuedRows = () =>
+      [
+        ...container.querySelectorAll<HTMLElement>(
+          '[data-agent-message-queue-row="true"]',
+        ),
+      ].map((row) => row.textContent ?? "");
+
+    // The live host counts every dispatch as in flight until it returns.
+    let inFlight = 0;
+    chatMocks.history = {
+      get isSubmissionInFlight() {
+        return outcome === "queues" && inFlight > 0;
+      },
+      beginSubmission: vi.fn(async () => {
+        inFlight += 1;
+        let released = false;
+        return () => {
+          if (!released) inFlight -= 1;
+          released = true;
+        };
+      }),
+    };
+
+    async function verifyImmediateFollowup(reservationId: string) {
+      await act(async () => {
+        started.reject(new Error("First run failed to start"));
+        await vi.waitFor(() => expect(startRun).toHaveBeenCalledTimes(2));
+      });
+      await flush();
+
+      const thread = client.getThread(chatMocks.threadId);
+      expect(thread.activeRunIds).toEqual([]);
+      expect(queuedRows()).toEqual([]);
+      expect(queueMessage).not.toHaveBeenCalled();
+      expect(thread.messages.at(-1)).toMatchObject({
+        id: reservationId,
+        parts: [{ type: "text", text: "Also greet Lee." }],
+      });
+      expect(
+        Array.from(
+          container.querySelectorAll(
+            "[data-agentkit-current-activity] .agent-running-shimmer",
+          ),
+          (element) => element.textContent,
+        ),
+      ).toEqual(["agentChat.status.thinking"]);
+      await act(async () => followup.resolve({ runId: "run-follow-up" }));
+      expect(client.getThread(chatMocks.threadId).activeRunIds).toEqual([
+        "run-follow-up",
+      ]);
+    }
+
+    try {
+      await mount(baseProps({ showModelSelector: false }));
+      const composer = chatMocks.composerProps.composerRef.current;
+      await act(async () => composer.setText("Greet everyone"));
+      await pressEnter();
+      expect(startRun).toHaveBeenCalledOnce();
+      expect(inFlight).toBe(1);
+      expect(
+        container.querySelector('[data-agent-composer-slot="stop-button"]'),
+      ).not.toBeNull();
+
+      await act(async () => composer.setText("Also greet Lee."));
+      await pressEnter();
+      await flush();
+
+      expect(editor().textContent).toBe("");
+      expect(queuedRows()).toEqual([
+        expect.stringContaining("Also greet Lee."),
+      ]);
+      expect(startRun).toHaveBeenCalledOnce();
+
+      const reservation = client.getThread(chatMocks.threadId)
+        .queuedMessages[0];
+      if (outcome === "starts") {
+        await verifyImmediateFollowup(reservation.id);
+        return;
+      }
+
+      await act(async () => started.resolve({ runId: "run-active" }));
+      await flush();
+      await flush();
+
+      expect(queueMessage).toHaveBeenCalledWith(
+        expect.objectContaining({ text: "Also greet Lee." }),
+        expect.anything(),
+      );
+      expect(startRun).toHaveBeenCalledOnce();
+      expect(queuedRows()).toEqual([
+        expect.stringContaining("Also greet Lee."),
+      ]);
+      expect(inFlight).toBe(0);
+    } finally {
+      started.resolve({ runId: "run-active" });
+      followup.resolve({ runId: "run-follow-up" });
+      activeRunFinished.resolve();
+      await flush();
+    }
+  });
+
+  it("queues a draft sent while the first send is still in its preflight", async () => {
+    const at = "2026-10-24T00:00:00.000Z";
+    const firstReadiness = Promise.withResolvers<void>();
+    let firstReadinessStarted = false;
+    let inFlight = 0;
+    // The first dispatch waits in the host's own preflight, before any send.
+    chatMocks.history = {
+      get isSubmissionInFlight() {
+        return inFlight > 0;
+      },
+      beginSubmission: vi.fn(async () => {
+        const first = inFlight === 0 && !firstReadinessStarted;
+        firstReadinessStarted = true;
+        inFlight += 1;
+        if (first) await firstReadiness.promise;
+        let released = false;
+        return () => {
+          if (!released) inFlight -= 1;
+          released = true;
+        };
+      }),
+    };
+    const startRun = vi.fn<AgentTransport["startRun"]>(async () => ({
+      runId: "run-active",
+    }));
+    const activeRunFinished = Promise.withResolvers<void>();
+    const queueMessage = vi.fn<NonNullable<AgentTransport["queueMessage"]>>(
+      async ({ id, threadId, text }) => ({
+        message: { id: id ?? "queued-lee", threadId, text, createdAt: at },
+      }),
+    );
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    const client = await useRealComposer(startRun, {
+      capabilities: { messageQueue: true },
+      queueMessage,
+      async *subscribeToRun({ threadId, runId }) {
+        await activeRunFinished.promise;
+        yield {
+          id: "event-run-completed",
+          type: "run.completed",
+          threadId,
+          runId,
+          sequence: 1,
+          occurredAt: at,
+        };
+      },
+    });
+    const editor = () =>
+      container.querySelector<HTMLElement>('[contenteditable="true"]')!;
+    const pressEnter = () =>
+      act(async () => {
+        editor().dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: "Enter",
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+
+    try {
+      await mount(baseProps({ showModelSelector: false }));
+      const composer = chatMocks.composerProps.composerRef.current;
+      await act(async () => composer.setText("Greet everyone"));
+      await pressEnter();
+      expect(startRun).not.toHaveBeenCalled();
+
+      await act(async () => composer.setText("Also greet Lee."));
+      await pressEnter();
+      await flush();
+
+      expect(editor().textContent).toBe("");
+      expect(client.getThread(chatMocks.threadId).queuedMessages).toEqual([
+        expect.objectContaining({ text: "Also greet Lee." }),
+      ]);
+
+      await act(async () => firstReadiness.resolve());
+      await flush();
+      await flush();
+
+      expect(startRun).toHaveBeenCalledOnce();
+      expect(startRun.mock.calls[0]![0].messages.at(-1)?.parts).toEqual([
+        { type: "text", text: "Greet everyone" },
+      ]);
+      expect(queueMessage).toHaveBeenCalledWith(
+        expect.objectContaining({ text: "Also greet Lee." }),
+        expect.anything(),
+      );
+    } finally {
+      firstReadiness.resolve();
+      activeRunFinished.resolve();
+      await flush();
+    }
+  });
+
+  it("closes the real editor to typing while AI setup is missing", async () => {
+    chatMocks.useRealChat = true;
+    chatMocks.readiness = { canChat: false, missing: true, state: "missing" };
+    await useRealComposer();
+    await mount(baseProps({ showModelSelector: false }));
+
+    expect(container.querySelector('[contenteditable="false"]')).not.toBeNull();
+    expect(container.querySelector('[contenteditable="true"]')).toBeNull();
+    expect(
+      container
+        .querySelector('[role="textbox"]')
+        ?.getAttribute("aria-disabled"),
+    ).toBe("true");
   });
 
   it("keeps the real editor editable while a submission is in flight", async () => {
@@ -2254,6 +4276,17 @@ describe("AgentKitAssistantChat host behavior", () => {
           hostSuggestions?.querySelector('[data-agent-suggestion-track="true"]')
             ?.className,
         ).toContain("flex-nowrap");
+        // A visible caption names the chip group.
+        const title = hostSuggestions?.querySelector(
+          '[data-agent-suggestion-title="true"]',
+        );
+        expect(title?.textContent).toBe("agentChat.composer.suggestedActions");
+        expect(
+          hostSuggestions
+            ?.closest("[aria-labelledby]")
+            ?.getAttribute("aria-labelledby") ??
+            hostSuggestions?.getAttribute("aria-labelledby"),
+        ).toBe(title?.id);
       }
 
       chatMocks.omitSuggestionsSlot = false;
@@ -2268,6 +4301,91 @@ describe("AgentKitAssistantChat host behavior", () => {
       ).toEqual([suggestion]);
     },
   );
+
+  it("wraps host suggestions onto more lines when asked", async () => {
+    seedFollowup();
+    await useRealComposer();
+    chatMocks.omitSuggestionsSlot = true;
+    await mount(baseProps({ suggestionLayout: "wrap" }));
+
+    const slot = container.querySelector(
+      "[data-agentkit-host-suggestions-slot]",
+    );
+    expect(slot?.getAttribute("data-agentkit-host-suggestions-layout")).toBe(
+      "wrap",
+    );
+    expect(
+      slot?.querySelector('[data-agent-suggestion-track="true"]')?.className,
+    ).toContain("flex-wrap");
+  });
+
+  describe("settling", () => {
+    it("says it has settled once its first suggestions are in", async () => {
+      chatMocks.dynamicSuggestionsLoading = true;
+      const onSettledChange = vi.fn();
+      const props = baseProps({
+        suggestionPlacement: "context-chips",
+        onSettledChange,
+      });
+      await mount(props);
+      expect(onSettledChange).toHaveBeenLastCalledWith(false);
+
+      chatMocks.dynamicSuggestionsLoading = false;
+      await act(async () => root.render(<AgentKitAssistantChat {...props} />));
+      expect(onSettledChange).toHaveBeenLastCalledWith(true);
+    });
+
+    it("waits for a restored thread", async () => {
+      chatMocks.history = { isRestoring: true };
+      const onSettledChange = vi.fn();
+      await mount(baseProps({ onSettledChange }));
+
+      expect(onSettledChange).toHaveBeenLastCalledWith(false);
+    });
+
+    it("waits to hear whether it can chat", async () => {
+      chatMocks.readiness = {
+        canChat: false,
+        missing: false,
+        state: "unknown",
+      };
+      const onSettledChange = vi.fn();
+      await mount(baseProps({ onSettledChange }));
+
+      expect(onSettledChange).toHaveBeenLastCalledWith(false);
+    });
+
+    it("does not wait for suggestions it shows only after the agent replies", async () => {
+      chatMocks.dynamicSuggestionsLoading = true;
+      const onSettledChange = vi.fn();
+      await mount(
+        baseProps({
+          suggestionPlacement: "context-chips",
+          suggestionVisibility: "after-agent-response",
+          onSettledChange,
+        }),
+      );
+
+      expect(onSettledChange).toHaveBeenLastCalledWith(true);
+    });
+
+    it("does not wait for suggestions it will not show", async () => {
+      chatMocks.dynamicSuggestionsLoading = true;
+      const onSettledChange = vi.fn();
+      await mount(
+        baseProps({ suggestionPlacement: "hidden", onSettledChange }),
+      );
+
+      expect(onSettledChange).toHaveBeenLastCalledWith(true);
+    });
+
+    it("leaves it to the chat in view", async () => {
+      const onSettledChange = vi.fn();
+      await mount(baseProps({ isActiveComposer: false, onSettledChange }));
+
+      expect(onSettledChange).not.toHaveBeenCalled();
+    });
+  });
 
   it("disables host suggestions while async submission is pending", async () => {
     const suggestion = seedFollowup();
@@ -2325,6 +4443,56 @@ describe("AgentKitAssistantChat host behavior", () => {
       expect(container.querySelector(".agentkit-suggestions")).toBeNull();
     },
   );
+
+  it("drops a docked chat's suggestion row while the setup card shows, so the card meets the composer", async () => {
+    chatMocks.renderEmptyState = true;
+    chatMocks.readiness = { canChat: false, missing: true, state: "missing" };
+    await useRealComposer();
+    await mount(
+      baseProps({
+        suggestionPlacement: "context-chips",
+        suggestions: ["Static starter"],
+        showModelSelector: false,
+      }),
+    );
+
+    expect(
+      container.querySelector("[data-agentkit-host-suggestions-slot]"),
+    ).toBeNull();
+    const card = container.querySelector('[data-testid="builder-setup-card"]');
+    expect(card).not.toBeNull();
+    expect(
+      card?.nextElementSibling?.querySelector(
+        '[data-agent-composer-slot="root"]',
+      ),
+    ).not.toBeNull();
+  });
+
+  it("puts a docked chat's starters on one line in the row above the composer", async () => {
+    chatMocks.renderEmptyState = true;
+    await useRealComposer();
+    await mount(
+      baseProps({
+        suggestionPlacement: "context-chips",
+        suggestions: ["Static starter"],
+        showModelSelector: false,
+      }),
+    );
+    const chip = [...container.querySelectorAll("button")].find(
+      (button) => button.textContent === "Static starter",
+    );
+    const slot = chip?.closest("[data-agentkit-host-suggestions-slot]");
+    expect(slot).not.toBeNull();
+    expect(chip?.closest(".agentkit-transcript")).toBeNull();
+    expect(
+      slot?.nextElementSibling?.querySelector(
+        '[data-agent-composer-slot="root"]',
+      ),
+    ).not.toBeNull();
+    expect(
+      slot?.querySelector('[data-agent-suggestion-track="true"]')?.className,
+    ).toContain("flex-nowrap");
+  });
 
   it.each([false, { getSuggestions: () => ["Heuristic fallback"] }])(
     "uses runtime follow-ups independently of initial dynamicSuggestions=%j",
@@ -3136,17 +5304,42 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.composerProps.onBeforeSubmit).toBeUndefined();
   });
 
-  it("disables the composer and attaches one setup card after confirmed missing status", async () => {
+  it("keeps the composer editable and attaches one setup card after confirmed missing status", async () => {
     chatMocks.readiness = { canChat: false, missing: true, state: "missing" };
     await mount(baseProps());
 
-    expect(chatMocks.composerProps.disabled).toBe(true);
-    expect(chatMocks.composerProps.submissionDisabled).toBe(true);
+    expect(chatMocks.composerProps.disabled).toBe(false);
+    expect(chatMocks.composerProps.submissionDisabled).toBe(false);
     expect(chatMocks.setupCardProps).toMatchObject({ attached: true });
     expect(
       container.querySelectorAll('[data-testid="builder-setup-card"]'),
     ).toHaveLength(1);
     expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
+  });
+
+  it("routes Send through the setup gate without starting a run while setup is missing", async () => {
+    chatMocks.readiness = { canChat: false, missing: true, state: "missing" };
+    const blockedEvents: Event[] = [];
+    const onBlocked = (event: Event) => blockedEvents.push(event);
+    window.addEventListener("agent-chat:missing-api-key", onBlocked);
+    try {
+      await mount(baseProps());
+
+      let result: unknown;
+      await act(async () => {
+        result = await chatMocks.composerProps
+          .onSubmit("Draft while setup is missing", [], [], {
+            intent: "immediate",
+          })
+          .catch((error: unknown) => error);
+      });
+
+      expect(result).toMatchObject({ code: "AGENT_CHAT_AI_SETUP_REQUIRED" });
+      expect(blockedEvents).toHaveLength(1);
+      expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
+    } finally {
+      window.removeEventListener("agent-chat:missing-api-key", onBlocked);
+    }
   });
 
   it("keeps the composer editable when the host blocks submission", async () => {
@@ -3205,9 +5398,7 @@ describe("AgentKitAssistantChat host behavior", () => {
           ),
         ).toBe(ready);
         expect(chatMocks.dynamicSuggestionOptions.enabled).toBe(ready);
-        expect(chatMocks.composerProps.disabled).toBe(
-          !ready && state !== "unknown" && state !== "unavailable",
-        );
+        expect(chatMocks.composerProps.disabled).toBe(false);
       }
       expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
     },
@@ -3271,6 +5462,135 @@ describe("AgentKitAssistantChat host behavior", () => {
     ).not.toBeNull();
   });
 
+  // A host that asks for filled after-composer cards
+  // gets "filled" plus the stacked track; every other host keeps "pill".
+  it("forwards a host's stacked layout and starter renderer to the empty-state bar", async () => {
+    chatMocks.renderEmptyState = true;
+    const renderEmptyStateSuggestion = vi.fn(() => null);
+    await mount(
+      baseProps({
+        suggestions: ["Review schedule"],
+        suggestionPlacement: "empty-state",
+        emptyStateSuggestionsLayout: "stacked",
+        renderEmptyStateSuggestion,
+      }),
+    );
+
+    expect(chatMocks.suggestionBarProps.layout).toBe("stacked");
+    expect(chatMocks.suggestionBarProps.renderSuggestion).toBe(
+      renderEmptyStateSuggestion,
+    );
+  });
+
+  it("forwards the filled variant to the after-composer suggestion bar", async () => {
+    chatMocks.renderEmptyState = true;
+    await mount(
+      baseProps({
+        centerComposerWhenEmpty: true,
+        suggestionPlacement: "after-composer",
+        emptyStateDisplay: "default",
+        afterComposerSuggestionsVariant: "filled",
+        suggestions: ["Explore my apps"],
+      }),
+    );
+
+    expect(chatMocks.suggestionBarProps.variant).toBe("filled");
+    expect(chatMocks.suggestionBarProps.layout).toBe("stacked");
+  });
+
+  it("keeps the pill variant on after-composer suggestions by default", async () => {
+    chatMocks.renderEmptyState = true;
+    await mount(
+      baseProps({
+        centerComposerWhenEmpty: true,
+        suggestionPlacement: "after-composer",
+        emptyStateDisplay: "default",
+        suggestions: ["Explore my apps"],
+      }),
+    );
+
+    expect(chatMocks.suggestionBarProps.variant).toBe("pill");
+    expect(chatMocks.suggestionBarProps.layout).toBeUndefined();
+  });
+
+  it("shows the default greeting with starters in the shared suggestion bar", async () => {
+    chatMocks.renderEmptyState = true;
+    await mount(baseProps({ suggestions: ["Explore my apps"] }));
+
+    const emptyState = container.querySelector("[data-agentkit-empty-state]");
+    const greeting = emptyState?.querySelector(
+      ".agentkit-empty-state-greeting",
+    );
+    expect(greeting?.textContent).toBe("agentChat.empty.prompt");
+    expect(greeting?.querySelector("span")).toBeNull();
+    expect(emptyState?.querySelector("svg")).toBeNull();
+    const bar = emptyState?.querySelector(
+      '[data-testid="agentkit-suggestion-bar"]',
+    );
+    expect(bar?.className).toContain("agentkit-empty-suggestions");
+    expect(bar?.className).toContain(
+      "[&_[data-agent-suggestion-track=true]]:max-w-full",
+    );
+    expect(bar?.textContent).toBe("Explore my apps");
+  });
+
+  it.each([
+    [undefined, "compact"],
+    ["comfortable", "comfortable"],
+  ] as const)(
+    "forwards empty-state suggestion size %s to the shared bar",
+    async (emptyStateSuggestionSize, expectedSize) => {
+      chatMocks.renderEmptyState = true;
+      await mount(
+        baseProps({
+          suggestions: ["Explore my apps"],
+          ...(emptyStateSuggestionSize ? { emptyStateSuggestionSize } : {}),
+        }),
+      );
+
+      expect(chatMocks.suggestionBarProps.size).toBe(expectedSize);
+    },
+  );
+
+  it("shows a host's empty-state text as muted body copy instead of the greeting", async () => {
+    chatMocks.renderEmptyState = true;
+    await mount(
+      baseProps({
+        emptyStateText: "Ask about revenue, signups, or churn for any range.",
+        suggestions: ["Explore my apps"],
+      }),
+    );
+
+    const emptyState = container.querySelector("[data-agentkit-empty-state]");
+    expect(emptyState?.textContent).not.toContain("agentChat.empty.prompt");
+    const hint = emptyState?.querySelector(
+      ".agentkit-empty-state-greeting > span",
+    );
+    expect(hint?.textContent).toBe(
+      "Ask about revenue, signups, or churn for any range.",
+    );
+    expect(hint?.className).toContain("text-sm");
+    expect(hint?.className).toContain("text-fg-muted");
+  });
+
+  it("forwards transcript layout options to the shared chat component", async () => {
+    const transcriptLayout = {
+      topInset: 5,
+      messageLaneWidth: 730,
+      messageLaneOffsetInline: -33,
+      messageGap: 12,
+      messageLineHeight: 20,
+      fontFamily: "IBM Plex Sans",
+      userBubbleLineHeight: 18,
+      userBubbleMaxWidth: 600,
+      userBubbleOffsetInline: 10,
+      userBubblePadding: { block: 8, inline: 13 },
+    };
+    await mount(baseProps({ transcriptLayout }));
+
+    expect(chatMocks.chatProps.transcriptLayout).toBe(transcriptLayout);
+  });
+
   it("anchors the composer at the bottom while restoring a persisted thread", async () => {
     await mount(
       baseProps({
@@ -3285,55 +5605,6 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
   });
 
-  it("keeps transient voice messages scoped to the active thread", async () => {
-    const base = baseProps({
-      centerComposerWhenEmpty: true,
-      suggestionPlacement: "context-chips",
-      homeIntroSlot: <h1>What should we do?</h1>,
-      suggestions: ["Explore my apps"],
-    });
-    await mount(base);
-
-    const firstThreadRegistration = chatMocks.voiceTranscriptRegistration;
-    await act(async () => {
-      expect(
-        firstThreadRegistration.append({
-          id: "voice-message-1",
-          threadId: "thread-1",
-          role: "user",
-          text: "Summarize this call",
-          createdAt: "2026-09-27T12:00:00.000Z",
-        }),
-      ).toBe(true);
-    });
-    expect(chatMocks.chatProps.hasRenderedMessages).toBe(true);
-
-    chatMocks.threadId = "thread-2";
-    await act(async () => {
-      root.render(
-        <AgentKitAssistantChat
-          {...baseProps({
-            ...base,
-            threadId: "thread-2",
-          })}
-        />,
-      );
-    });
-
-    expect(chatMocks.chatProps.hasRenderedMessages).toBe(false);
-    expect(chatMocks.chatProps.emptyComposerPlacement).toBe("center");
-    expect(container.querySelector(".agentkit-home-intro")).not.toBeNull();
-    expect(
-      firstThreadRegistration.append({
-        id: "voice-message-2",
-        threadId: "thread-1",
-        role: "user",
-        text: "Ignore the stale sink",
-        createdAt: "2026-09-27T12:01:00.000Z",
-      }),
-    ).toBe(false);
-  });
-
   it("uses custom conversation content in the empty-state layout", async () => {
     await mount(
       baseProps({
@@ -3346,6 +5617,34 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.chatProps.hasRenderedMessages).toBe(true);
     expect(container.textContent).toContain("Existing conversation content");
     expect(container.querySelector(".agentkit-home-intro")).toBeNull();
+  });
+
+  it("renders the shared context banner slot alongside the existing composer slot", async () => {
+    await mount(
+      baseProps({
+        composerSlot: <div data-testid="legacy-composer-slot">Notice</div>,
+        composerContextBannerSlot: (
+          <div data-testid="composer-context-banner-slot">Add context</div>
+        ),
+      }),
+    );
+
+    const composer = container.querySelector(".agentkit-host-composer")!;
+    expect(
+      composer.querySelector('[data-testid="legacy-composer-slot"]'),
+    ).not.toBeNull();
+    expect(
+      composer.querySelector('[data-testid="composer-context-banner-slot"]'),
+    ).not.toBeNull();
+  });
+
+  it("hands the host's header row to the composer only when one is passed", async () => {
+    const header = <div data-testid="host-composer-header">3 changes</div>;
+    await mount(baseProps({ composerHeaderSlot: header }));
+    expect(chatMocks.composerProps.headerSlot).toBe(header);
+
+    await mount(baseProps());
+    expect(chatMocks.composerProps.headerSlot).toBeUndefined();
   });
 
   it("puts the beginning revert before messages inside the scrollable transcript", async () => {
@@ -3381,7 +5680,6 @@ describe("AgentKitAssistantChat host behavior", () => {
         selectedModel: "model-1",
         selectedEngine: "engine-1",
         selectedEffort: "low",
-        execMode: "build",
         contextScope: initialScope,
         streamingUrl: "https://stream.example.test/agent-chat",
       }),
@@ -3396,7 +5694,6 @@ describe("AgentKitAssistantChat host behavior", () => {
             selectedModel: "model-2",
             selectedEngine: "engine-2",
             selectedEffort: "high",
-            execMode: "plan",
             contextScope: { type: "document", id: "doc-2" },
             streamingUrl: "https://stream.example.test/agent-chat",
           })}
@@ -3409,7 +5706,8 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(runtimeOptions.model).toBe("model-2");
     expect(runtimeOptions.engine).toBe("engine-2");
     expect(runtimeOptions.effort).toBe("high");
-    expect(runtimeOptions.mode).toBe("plan");
+    // Plan is chosen per message, so the runtime carries no sticky mode.
+    expect(runtimeOptions.mode).toBeUndefined();
     expect(runtimeOptions.scope).toEqual({ type: "document", id: "doc-2" });
     expect(runtimeOptions.streamingUrl).toBe(
       "https://stream.example.test/agent-chat",
@@ -4107,7 +6405,15 @@ describe("AgentKitAssistantChat host behavior", () => {
     try {
       await expect(
         chatMocks.rootProps.clientOptions.upload(
-          { uploadId: "upload-1", method: "POST", url: "/uploads" },
+          await chatMocks.transportOptions.operations.createUpload({
+            threadId: "test-thread",
+            descriptor: {
+              name: "reference.png",
+              mediaType: "image/png",
+              size: 4,
+              purpose: "message",
+            },
+          }),
           {
             name: "reference.pdf",
             mediaType: "application/pdf",
@@ -4283,7 +6589,15 @@ describe("AgentKitAssistantChat host behavior", () => {
       try {
         const error = await chatMocks.rootProps.clientOptions
           .upload(
-            { uploadId: "upload-1", method: "POST", url: "/uploads" },
+            await chatMocks.transportOptions.operations.createUpload({
+              threadId: "test-thread",
+              descriptor: {
+                name: "reference.png",
+                mediaType: "image/png",
+                size: 4,
+                purpose: "message",
+              },
+            }),
             {
               name: "reference.png",
               mediaType: "image/png",
@@ -4314,7 +6628,15 @@ describe("AgentKitAssistantChat host behavior", () => {
     try {
       await expect(
         chatMocks.rootProps.clientOptions.upload(
-          { uploadId: "upload-1", method: "POST", url: "/uploads" },
+          await chatMocks.transportOptions.operations.createUpload({
+            threadId: "test-thread",
+            descriptor: {
+              name: "reference.png",
+              mediaType: "image/png",
+              size: 4,
+              purpose: "message",
+            },
+          }),
           {
             name: "reference.png",
             mediaType: "image/png",
@@ -4597,6 +6919,26 @@ describe("AgentKitAssistantChat host behavior", () => {
       ),
     ).toBe(true);
   });
+
+  it.each([
+    ["an app send", { submitMessageId: "submit-app-deferred" }, true],
+    ["a typed send", undefined, false],
+  ] as const)(
+    "remembers whether a deferred submission was %s",
+    async (_label, options, fromApp) => {
+      chatMocks.history = { isRestoring: true };
+      const ref = createRef<AssistantChatHandle>();
+      await mount(baseProps(), ref);
+
+      await act(async () => {
+        await ref.current?.sendMessage("Queue this", undefined, options);
+      });
+
+      const stored = JSON.stringify([...chatMocks.appState.values()]);
+      expect(stored).toContain("Queue this");
+      expect(stored.includes('"deferredFromApp":true')).toBe(fromApp);
+    },
+  );
 
   it("uploads inline images before storing a deferred submission", async () => {
     chatMocks.history = { isRestoring: true };
@@ -4909,6 +7251,116 @@ describe("AgentKitAssistantChat host behavior", () => {
         metadata: { agentNativeSkipPendingSelectionContext: true },
       },
     });
+  });
+
+  it("acknowledges an accepted app submission while the run remains pending and never retracts it", async () => {
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
+    const pending = Promise.withResolvers<void>();
+    chatMocks.control.sendMessage.mockImplementationOnce((input: any) => {
+      input.onSubmissionAccepted();
+      input.onSubmissionAccepted();
+      return pending.promise;
+    });
+    const results: unknown[] = [];
+    const listener = (event: Event) =>
+      results.push((event as CustomEvent).detail);
+    window.addEventListener(AGENT_CHAT_SUBMIT_RESULT_EVENT, listener);
+    let submission!: Promise<AssistantChatSubmitResult>;
+    try {
+      await act(async () => {
+        submission = ref.current!.sendMessage("Summarize", undefined, {
+          submitMessageId: "accepted-pending",
+        });
+        await flush();
+      });
+      expect(results).toEqual([
+        {
+          submitMessageId: "accepted-pending",
+          delivered: true,
+          reason: undefined,
+        },
+      ]);
+      await act(async () => {
+        pending.reject(new Error("Provider failed later"));
+        await submission.catch(() => undefined);
+      });
+      expect(results).toHaveLength(1);
+    } finally {
+      window.removeEventListener(AGENT_CHAT_SUBMIT_RESULT_EVENT, listener);
+    }
+  });
+
+  it("does not acknowledge an optimistic queued message when its queue write fails", async () => {
+    chatMocks.thread.activeRunIds = ["run-active"];
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
+    chatMocks.control.sendMessage.mockImplementationOnce(async (input: any) => {
+      input.onLocalSubmit?.();
+      throw new Error("Queue write failed");
+    });
+    const results: any[] = [];
+    const listener = (event: Event) =>
+      results.push((event as CustomEvent).detail);
+    window.addEventListener(AGENT_CHAT_SUBMIT_RESULT_EVENT, listener);
+    try {
+      await act(async () => {
+        await ref
+          .current!.sendMessage("Queue this", undefined, {
+            submitMessageId: "queue-failed",
+          })
+          .catch(() => undefined);
+      });
+      expect(results).toHaveLength(1);
+      expect(results[0]).toMatchObject({
+        submitMessageId: "queue-failed",
+        delivered: false,
+      });
+    } finally {
+      window.removeEventListener(AGENT_CHAT_SUBMIT_RESULT_EVENT, listener);
+    }
+  });
+
+  it("reports rejection before local acceptance", async () => {
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
+    chatMocks.control.sendMessage.mockRejectedValueOnce(
+      new Error("Failed before acceptance"),
+    );
+    const results: any[] = [];
+    const listener = (event: Event) =>
+      results.push((event as CustomEvent).detail);
+    window.addEventListener(AGENT_CHAT_SUBMIT_RESULT_EVENT, listener);
+    try {
+      await act(async () => {
+        await ref
+          .current!.sendMessage("Summarize", undefined, {
+            submitMessageId: "rejected-before",
+          })
+          .catch(() => undefined);
+      });
+      expect(results).toHaveLength(1);
+      expect(results[0]).toMatchObject({
+        submitMessageId: "rejected-before",
+        delivered: false,
+      });
+    } finally {
+      window.removeEventListener(AGENT_CHAT_SUBMIT_RESULT_EVENT, listener);
+    }
+  });
+
+  it("preserves the composer local-submit callback exactly once", async () => {
+    await mount(baseProps());
+    const onLocalSubmit = vi.fn();
+    chatMocks.control.sendMessage.mockImplementationOnce(async (input: any) => {
+      input.onLocalSubmit();
+    });
+    await act(async () => {
+      await chatMocks.composerProps.onSubmit("Summarize", [], [], {
+        onLocalSubmit,
+      });
+    });
+    expect(onLocalSubmit).toHaveBeenCalledOnce();
   });
 
   it("rejects unresolved sends before uploading or queueing their attachments", async () => {
@@ -5711,6 +8163,63 @@ describe("AgentKitAssistantChat host behavior", () => {
     });
   });
 
+  it("tells the turn which surface and sender it came from, and sends it once", async () => {
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
+
+    await act(async () => {
+      await chatMocks.composerProps.onSubmit("Typed by the user", [], [], {
+        intent: "immediate",
+      });
+    });
+    await act(async () => {
+      await ref.current!.sendMessage("Sent by the app", undefined, {
+        submitMessageId: "submit-app",
+        surface: "deck-outline",
+        references: [
+          {
+            type: "mention",
+            path: "github",
+            name: "GitHub",
+            source: "workspace-integration",
+            refType: "integration",
+            refId: "github",
+          },
+        ],
+      });
+    });
+    await act(async () => {
+      root.render(
+        <AgentKitAssistantChat
+          {...baseProps()}
+          ref={ref}
+          placeholder="Re-rendered"
+        />,
+      );
+    });
+
+    const metadata = chatMocks.control.sendMessage.mock.calls.map(
+      ([input]) => (input as { metadata: Record<string, unknown> }).metadata,
+    );
+    expect(metadata).toHaveLength(2);
+    expect(metadata[0]).not.toHaveProperty("submitMessageId");
+    expect(metadata[0]).not.toHaveProperty("agentNativeSurface");
+    expect(metadata[1]).toMatchObject({
+      submitMessageId: "submit-app",
+      agentNativeSurface: "deck-outline",
+      references: [
+        {
+          type: "mention",
+          path: "github",
+          name: "GitHub",
+          source: "workspace-integration",
+          refType: "integration",
+          refId: "github",
+        },
+      ],
+    });
+  });
+
   it("acknowledges accepted sends after transport acceptance", async () => {
     const ref = createRef<AssistantChatHandle>();
     let resolveSend!: () => void;
@@ -6296,6 +8805,27 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.control.queueMessage).not.toHaveBeenCalled();
   });
 
+  it("does not mark a chat stuck while a run awaits approval", async () => {
+    chatMocks.thread.activeRunIds = ["approval-run"];
+    chatMocks.thread.runs = {
+      "approval-run": {
+        id: "approval-run",
+        status: "awaiting_approval",
+        lastSequence: 2,
+      },
+    };
+    chatMocks.thread.approvals = {
+      "approval-1": { id: "approval-1", title: "Continue?" },
+    };
+    chatMocks.thread.approvalRunIds = { "approval-1": "approval-run" };
+    chatMocks.thread.connectionRequests = {};
+    chatMocks.thread.connectionRequestRunIds = {};
+
+    await mount(baseProps());
+
+    expect(chatMocks.stuckBannerProps.isAwaitingResponse()).toBe(false);
+  });
+
   it("forwards slash commands, skills, and localized labels to AgentKit", async () => {
     const onSlashCommand = vi.fn();
     chatMocks.inBuilder = true;
@@ -6319,8 +8849,19 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(chatMocks.composerProps.interceptBuildRequestsForBuilder).toBe(true);
     expect(chatMocks.rootProps.labels).toMatchObject({
       editMessage: "agentChat.message.edit",
+      editingMessage: "agentChat.message.editing",
+      editingMessageHint: "agentChat.message.editingHint",
       cancelEditing: "agentChat.common.cancel",
-      regenerateResponse: "agentChat.message.regenerate",
+      regenerateResponse: "agentChat.common.retry",
+      suggestedActions: "agentChat.composer.suggestedActions",
+      runDetails: "agentChat.message.runDetails",
+      runCreditsUsed: "agentChat.message.creditsUsed",
+      runCost: "agentChat.message.cost",
+      runToolCalls: "agentChat.message.toolCalls",
+      runModel: "agentChat.message.modelUsed",
+      runDetailUnavailable: "agentChat.message.detailUnavailable",
+      runDetailNotRecorded: "agentChat.message.notRecorded",
+      runDetailIncomplete: "agentChat.message.incomplete",
       expandMessage: "agentChat.common.expand",
       collapseMessage: "agentChat.common.collapse",
       messageUnavailable: "agentChat.message.unavailable",
@@ -6425,22 +8966,34 @@ describe("AgentKitAssistantChat host behavior", () => {
     ).completed;
     await mount(baseProps());
 
-    const { registry, labels } = chatMocks.rootProps;
+    const { formatAgentInteractionDetail, labels } = chatMocks.rootProps;
     const [started, failed] = client.getThread("thread-delegated")
       .agentInteractions as AgentInteraction[];
-    const row = (value: AgentInteraction) => {
-      const Renderer =
-        registry.agentInteractions[value.kind] ?? AgentInteractionItem;
-      return renderToStaticMarkup(
+    const row = (value: AgentInteraction) =>
+      renderToStaticMarkup(
         <AgentKitProvider
           controller={client}
           threadId="thread-delegated"
           labels={labels}
+          formatAgentInteractionDetail={formatAgentInteractionDetail}
         >
-          <Renderer value={value} threadId="thread-delegated" />
+          <AgentInteractionItem value={value} threadId="thread-delegated" />
         </AgentKitProvider>,
       );
-    };
+    const step = renderToStaticMarkup(
+      <AgentKitProvider
+        controller={client}
+        threadId="thread-delegated"
+        labels={labels}
+        formatAgentInteractionDetail={formatAgentInteractionDetail}
+      >
+        <AgentCollaborationFeed runId="run-delegated" />
+      </AgentKitProvider>,
+    );
+    expect(step.match(/Brain/g)).toHaveLength(1);
+    expect(step).toMatch(
+      /class="agentkit-activity-error"[^>]*>agentChat\.agent\.failureReason\.setup</,
+    );
 
     const failedRow = row(failed!);
     expect(failedRow.match(/Brain/g)).toHaveLength(1);
@@ -6512,15 +9065,15 @@ describe("AgentKitAssistantChat host behavior", () => {
       await (
         await client.sendMessage({ threadId: "thread-delegated", text: "Ask" })
       ).completed;
-      const { registry, labels } = chatMocks.rootProps;
-      const Renderer = registry.agentInteractions.failed;
+      const { formatAgentInteractionDetail, labels } = chatMocks.rootProps;
       return renderToStaticMarkup(
         <AgentKitProvider
           controller={client}
           threadId="thread-delegated"
           labels={labels}
+          formatAgentInteractionDetail={formatAgentInteractionDetail}
         >
-          <Renderer
+          <AgentInteractionItem
             threadId="thread-delegated"
             value={
               client.getThread("thread-delegated")
@@ -6586,18 +9139,1248 @@ describe("AgentKitAssistantChat host behavior", () => {
     });
   });
 
-  it("keeps disabled Plan mode and its reason on the composer", async () => {
-    await mount(
-      baseProps({
-        planModeDisabled: true,
-        planModeDisabledReason: "Plan mode is unavailable here.",
+  it("forwards a host's Plan opt-out to the composer, which has no mode picker", async () => {
+    await mount(baseProps({ planModeDisabled: true }));
+
+    expect(chatMocks.composerProps.planModeDisabled).toBe(true);
+    expect(chatMocks.composerProps).not.toHaveProperty("mode");
+    expect(chatMocks.composerProps).not.toHaveProperty("onModeChange");
+  });
+
+  it("offers to carry out a plan reply, sending it in act mode", async () => {
+    chatMocks.thread.messages = [
+      {
+        id: "plan-reply",
+        role: "assistant",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "1. Back up. 2. Migrate." }],
+        metadata: { requestMode: "plan" },
+      },
+    ];
+    await mount(baseProps());
+    expect(chatMocks.planCalloutProps).not.toBeNull();
+
+    await act(async () => {
+      chatMocks.planCalloutProps.onImplementPlan();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    const calls = chatMocks.control.sendMessage.mock.calls as unknown[][];
+    const request = calls.at(-1)?.[0] as any;
+    expect(request.text).toBe("Implement the plan.");
+    expect(request.options.mode).toBe("act");
+  });
+
+  it("reports a rejected Implement Plan submission when sending is disabled", async () => {
+    chatMocks.thread.messages = [
+      {
+        id: "plan-reply",
+        role: "assistant",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "1. Back up. 2. Migrate." }],
+        metadata: { requestMode: "plan" },
+      },
+    ];
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps({ composerSubmissionDisabled: true }), ref);
+
+    await act(async () => {
+      ref.current?.implementPlan();
+    });
+    await flush();
+
+    expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
+    expect(
+      container.querySelector('[data-notice="queue-failed"]')?.textContent,
+    ).toContain("agentChat.error.failed");
+    expect(chatMocks.planCalloutProps).not.toBeNull();
+  });
+
+  it("does not duplicate the setup card when implementing a plan requires setup", async () => {
+    chatMocks.thread.messages = [
+      {
+        id: "plan-reply",
+        role: "assistant",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "1. Back up. 2. Migrate." }],
+        metadata: { requestMode: "plan" },
+      },
+    ];
+    chatMocks.readiness = { canChat: false, missing: true, state: "missing" };
+    chatMocks.control.sendMessage.mockRejectedValueOnce(
+      Object.assign(new Error("Setup required"), {
+        code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+        state: "missing",
       }),
     );
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
 
-    expect(chatMocks.composerProps).toMatchObject({
-      planModeDisabled: true,
-      planModeDisabledReason: "Plan mode is unavailable here.",
+    await act(async () => {
+      ref.current?.implementPlan();
     });
+    await flush();
+
+    expect(
+      container.querySelector('[data-testid="builder-setup-card"]'),
+    ).not.toBeNull();
+    expect(container.querySelector('[data-notice="queue-failed"]')).toBeNull();
+  });
+
+  it("shows only the recovery card when the server refuses plan implementation for setup", async () => {
+    chatMocks.thread.messages = [
+      {
+        id: "plan-reply",
+        role: "assistant",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "Plan" }],
+        metadata: { requestMode: "plan" },
+      },
+    ];
+    const startRun = vi.fn<AgentTransport["startRun"]>().mockRejectedValue(
+      Object.assign(new Error("Private setup refusal details"), {
+        code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+        status: 403,
+      }),
+    );
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    const client = await useRealComposer(startRun);
+    const onSetupRequired = vi.fn();
+    window.addEventListener("agent-chat:missing-api-key", onSetupRequired);
+    onTestFinished(() =>
+      window.removeEventListener("agent-chat:missing-api-key", onSetupRequired),
+    );
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
+
+    await act(async () => {
+      ref.current?.implementPlan();
+      await vi.waitFor(() => expect(startRun).toHaveBeenCalledOnce());
+    });
+    await vi.waitFor(() =>
+      expect(
+        container.querySelector('[data-testid="builder-setup-card"]'),
+      ).not.toBeNull(),
+    );
+    await flush();
+
+    expect(client.getThread(chatMocks.threadId).messages.at(-1)?.status).toBe(
+      "error",
+    );
+    expect(onSetupRequired).toHaveBeenCalledOnce();
+    expect(chatMocks.setupCardProps.onRetry).toEqual(expect.any(Function));
+    expect(container.querySelector('[data-notice="queue-failed"]')).toBeNull();
+    expect(container.textContent).not.toContain(
+      "Private setup refusal details",
+    );
+  });
+
+  it("reports a setup rejection when no setup card is visible", async () => {
+    chatMocks.thread.messages = [
+      {
+        id: "plan-reply",
+        role: "assistant",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "Plan" }],
+        metadata: { requestMode: "plan" },
+      },
+    ];
+    chatMocks.readiness = { canChat: false, missing: true, state: "missing" };
+    chatMocks.control.sendMessage.mockRejectedValueOnce(
+      Object.assign(new Error("Setup required"), {
+        code: "AGENT_CHAT_AI_SETUP_REQUIRED",
+        state: "missing",
+      }),
+    );
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps({ showMissingApiKeySetup: false }), ref);
+    await act(async () => {
+      ref.current?.implementPlan();
+    });
+    await flush();
+    expect(
+      container.querySelector('[data-testid="builder-setup-card"]'),
+    ).toBeNull();
+    expect(
+      container.querySelector('[data-notice="queue-failed"]')?.textContent,
+    ).toContain("agentChat.error.failed");
+  });
+
+  it.each([
+    ["failed", new Error("Plan send failed")],
+    [
+      "rejected",
+      Object.assign(new Error("Plan send expired"), {
+        code: "submission_expired",
+      }),
+    ],
+  ])(
+    "does not show a %s plan submission from a previous thread",
+    async (_kind, error) => {
+      chatMocks.thread.messages = [
+        {
+          id: "plan-reply",
+          role: "assistant",
+          createdAt: new Date().toISOString(),
+          parts: [{ type: "text", text: "1. Back up. 2. Migrate." }],
+          metadata: { requestMode: "plan" },
+        },
+      ];
+      const pending = Promise.withResolvers<void>();
+      chatMocks.control.sendMessage.mockReturnValueOnce(pending.promise);
+      const props = baseProps();
+      const ref = createRef<AssistantChatHandle>();
+      await mount(props, ref);
+
+      await act(async () => {
+        ref.current?.implementPlan();
+      });
+      expect(chatMocks.control.sendMessage).toHaveBeenCalledOnce();
+
+      chatMocks.threadId = "thread-2";
+      chatMocks.thread.messages = [];
+      await act(async () => {
+        root.render(
+          <AgentKitAssistantChat {...props} threadId="thread-2" ref={ref} />,
+        );
+      });
+      await act(async () => {
+        pending.reject(error);
+      });
+      expect(
+        container.querySelector('[data-notice="queue-failed"]'),
+      ).toBeNull();
+    },
+  );
+
+  it.each(
+    (
+      [
+        [
+          "tab",
+          { tabId: "tab-2", contextScope: { type: "document", id: "doc-1" } },
+        ],
+        [
+          "context type",
+          { tabId: "tab-1", contextScope: { type: "design", id: "doc-1" } },
+        ],
+        [
+          "context id",
+          { tabId: "tab-1", contextScope: { type: "document", id: "doc-2" } },
+        ],
+      ] as const
+    ).flatMap(([label, changed]) => [
+      [label, changed, new Error("Private failure")] as const,
+      [
+        label,
+        changed,
+        Object.assign(new Error("Expired"), { code: "submission_expired" }),
+      ] as const,
+    ]),
+  )(
+    "does not show an old plan submission failure after changing %s",
+    async (_label, changed, error) => {
+      chatMocks.thread.messages = [
+        {
+          id: "plan-reply",
+          role: "assistant",
+          createdAt: new Date().toISOString(),
+          parts: [{ type: "text", text: "1. Back up. 2. Migrate." }],
+          metadata: { requestMode: "plan" },
+        },
+      ];
+      const pending = Promise.withResolvers<undefined>();
+      chatMocks.control.sendMessage.mockReturnValueOnce(pending.promise);
+      const props = baseProps({
+        tabId: "tab-1",
+        contextScope: { type: "document", id: "doc-1" },
+      });
+      const ref = createRef<AssistantChatHandle>();
+      await mount(props, ref);
+      await act(async () => {
+        ref.current?.implementPlan();
+      });
+      expect(chatMocks.control.sendMessage).toHaveBeenCalledOnce();
+      await act(async () => {
+        root.render(
+          <AgentKitAssistantChat {...props} {...changed} ref={ref} />,
+        );
+      });
+      await act(async () => {
+        pending.reject(error);
+      });
+      expect(
+        container.querySelector('[data-notice="queue-failed"]'),
+      ).toBeNull();
+    },
+  );
+
+  it.each([
+    [
+      "tab",
+      { tabId: "tab-2", contextScope: { type: "document", id: "doc-1" } },
+    ],
+    [
+      "context type",
+      { tabId: "tab-1", contextScope: { type: "design", id: "doc-1" } },
+    ],
+    [
+      "context id",
+      { tabId: "tab-1", contextScope: { type: "document", id: "doc-2" } },
+    ],
+  ] as const)(
+    "clears an existing plan failure when changing %s",
+    async (_label, changed) => {
+      chatMocks.thread.messages = [
+        {
+          id: "plan-reply",
+          role: "assistant",
+          createdAt: new Date().toISOString(),
+          parts: [{ type: "text", text: "Plan" }],
+          metadata: { requestMode: "plan" },
+        },
+      ];
+      chatMocks.control.sendMessage.mockRejectedValueOnce(
+        new Error("Private failure"),
+      );
+      const props = baseProps({
+        tabId: "tab-1",
+        contextScope: { type: "document", id: "doc-1" },
+      });
+      const ref = createRef<AssistantChatHandle>();
+      await mount(props, ref);
+      await act(async () => {
+        ref.current?.implementPlan();
+      });
+      await vi.waitFor(() =>
+        expect(
+          container.querySelector('[data-notice="queue-failed"]'),
+        ).not.toBeNull(),
+      );
+
+      await act(async () => {
+        root.render(
+          <AgentKitAssistantChat {...props} {...changed} ref={ref} />,
+        );
+      });
+      expect(
+        container.querySelector('[data-notice="queue-failed"]'),
+      ).toBeNull();
+    },
+  );
+
+  it.each(["composer", "imperative"] as const)(
+    "clears an existing plan failure after a successful %s submission",
+    async (kind) => {
+      chatMocks.thread.messages = [
+        {
+          id: "plan-reply",
+          role: "assistant",
+          createdAt: new Date().toISOString(),
+          parts: [{ type: "text", text: "Plan" }],
+          metadata: { requestMode: "plan" },
+        },
+      ];
+      chatMocks.control.sendMessage.mockRejectedValueOnce(
+        new Error("Private failure"),
+      );
+      const ref = createRef<AssistantChatHandle>();
+      await mount(baseProps(), ref);
+      await act(async () => {
+        ref.current?.implementPlan();
+      });
+      await vi.waitFor(() =>
+        expect(
+          container.querySelector('[data-notice="queue-failed"]'),
+        ).not.toBeNull(),
+      );
+
+      let imperativeResult: unknown;
+      await act(async () => {
+        if (kind === "composer") {
+          await chatMocks.composerProps.onSubmit("Continue", [], [], {
+            intent: "immediate",
+          });
+        } else {
+          imperativeResult = await ref.current?.sendMessage("Continue");
+        }
+      });
+      expect(imperativeResult).toEqual(
+        kind === "composer" ? undefined : { status: "submitted" },
+      );
+      expect(chatMocks.control.sendMessage).toHaveBeenCalledTimes(2);
+      expect(
+        container.querySelector('[data-notice="queue-failed"]'),
+      ).toBeNull();
+    },
+  );
+
+  it.each([
+    new Error("Older failure"),
+    Object.assign(new Error("Older expired submission"), {
+      code: "submission_expired",
+    }),
+  ])(
+    "ignores an older plan failure after a newer plan succeeds",
+    async (error) => {
+      chatMocks.thread.messages = [
+        {
+          id: "plan-reply",
+          role: "assistant",
+          createdAt: new Date().toISOString(),
+          parts: [{ type: "text", text: "Plan" }],
+          metadata: { requestMode: "plan" },
+        },
+      ];
+      const pending = Promise.withResolvers<undefined>();
+      chatMocks.control.sendMessage.mockReturnValueOnce(pending.promise);
+      const ref = createRef<AssistantChatHandle>();
+      await mount(baseProps(), ref);
+      await act(async () => {
+        ref.current?.implementPlan();
+        await vi.waitFor(() =>
+          expect(chatMocks.control.sendMessage).toHaveBeenCalledOnce(),
+        );
+      });
+      await act(async () => {
+        ref.current?.implementPlan();
+        await vi.waitFor(() =>
+          expect(chatMocks.control.sendMessage).toHaveBeenCalledTimes(2),
+        );
+      });
+      await act(async () => {
+        pending.reject(error);
+      });
+      expect(
+        container.querySelector('[data-notice="queue-failed"]'),
+      ).toBeNull();
+    },
+  );
+
+  it.each([
+    [
+      "tab",
+      { tabId: "tab-2", contextScope: { type: "document", id: "doc-1" } },
+    ],
+    [
+      "context",
+      { tabId: "tab-1", contextScope: { type: "document", id: "doc-2" } },
+    ],
+  ] as const)(
+    "does not show an old queued failure after changing %s",
+    async (_label, changed) => {
+      const pending = Promise.withResolvers<undefined>();
+      chatMocks.control.queueMessage.mockReturnValueOnce(pending.promise);
+      const props = baseProps({
+        tabId: "tab-1",
+        contextScope: { type: "document", id: "doc-1" },
+      });
+      const ref = createRef<AssistantChatHandle>();
+      await mount(props, ref);
+      let queued: Promise<unknown> | undefined;
+      await act(async () => {
+        queued = ref.current
+          ?.queueMessage("Queue earlier work")
+          .catch((error) => error);
+        await vi.waitFor(() =>
+          expect(chatMocks.control.queueMessage).toHaveBeenCalledOnce(),
+        );
+      });
+      await act(async () => {
+        root.render(
+          <AgentKitAssistantChat {...props} {...changed} ref={ref} />,
+        );
+      });
+      await act(async () => {
+        pending.reject(new Error("Old queued failure"));
+        await queued;
+      });
+      expect(
+        container.querySelector('[data-notice="queue-failed"]'),
+      ).toBeNull();
+    },
+  );
+
+  it.each(["composer", "imperative"] as const)(
+    "ignores an older plan failure after a newer %s submission succeeds",
+    async (kind) => {
+      chatMocks.thread.messages = [
+        {
+          id: "plan-reply",
+          role: "assistant",
+          createdAt: new Date().toISOString(),
+          parts: [{ type: "text", text: "Plan" }],
+          metadata: { requestMode: "plan" },
+        },
+      ];
+      const pending = Promise.withResolvers<undefined>();
+      chatMocks.control.sendMessage.mockReturnValueOnce(pending.promise);
+      const ref = createRef<AssistantChatHandle>();
+      await mount(baseProps(), ref);
+      await act(async () => {
+        ref.current?.implementPlan();
+        await vi.waitFor(() =>
+          expect(chatMocks.control.sendMessage).toHaveBeenCalledOnce(),
+        );
+      });
+      await act(async () => {
+        if (kind === "composer")
+          await chatMocks.composerProps.onSubmit("Continue", [], [], {
+            intent: "immediate",
+          });
+        else await ref.current?.sendMessage("Continue");
+      });
+      await act(async () => {
+        pending.reject(new Error("Older failure"));
+      });
+      expect(
+        container.querySelector('[data-notice="queue-failed"]'),
+      ).toBeNull();
+    },
+  );
+
+  it.each(
+    (["plan", "queue"] as const).flatMap((earlier) =>
+      (
+        [
+          "disabled queue",
+          "invalid queue",
+          "unavailable composer",
+          "unavailable send",
+          "unavailable recovery",
+          "expired send",
+        ] as const
+      ).map((later) => [earlier, later] as const),
+    ),
+  )(
+    "reports an earlier %s failure after a later %s",
+    async (earlier, later) => {
+      chatMocks.thread.messages = [
+        {
+          id: "plan-reply",
+          role: "assistant",
+          createdAt: new Date().toISOString(),
+          parts: [{ type: "text", text: "Plan" }],
+          metadata: { requestMode: "plan" },
+        },
+      ];
+      const beginSubmission = vi.fn(
+        async (): Promise<(() => void) | null> => () => {},
+      );
+      chatMocks.history = { beginSubmission };
+      const pending = Promise.withResolvers<undefined>();
+      if (earlier === "plan") {
+        chatMocks.control.sendMessage.mockReturnValueOnce(pending.promise);
+      } else {
+        chatMocks.control.queueMessage.mockReturnValueOnce(pending.promise);
+      }
+      const props = baseProps();
+      const ref = createRef<AssistantChatHandle>();
+      await mount(props, ref);
+      let queued: Promise<unknown> | undefined;
+      await act(async () => {
+        if (earlier === "plan") {
+          ref.current?.implementPlan();
+        } else {
+          queued = ref.current
+            ?.queueMessage("Earlier work")
+            .catch((error) => error);
+        }
+        await vi.waitFor(() =>
+          expect(
+            earlier === "plan"
+              ? chatMocks.control.sendMessage
+              : chatMocks.control.queueMessage,
+          ).toHaveBeenCalledOnce(),
+        );
+      });
+      await act(async () => {
+        if (later === "disabled queue") {
+          root.render(
+            <AgentKitAssistantChat
+              {...props}
+              composerSubmissionDisabled
+              ref={ref}
+            />,
+          );
+        }
+      });
+      if (later.startsWith("unavailable"))
+        beginSubmission.mockResolvedValueOnce(null);
+      const rejectedResult = (reason: string) => ({
+        status: "fulfilled",
+        value: { status: "rejected", reason },
+      });
+      const threw = { status: "rejected", reason: expect.any(Error) };
+      const laterAttempts = {
+        "disabled queue": [
+          () => ref.current?.queueMessage("Later work"),
+          rejectedResult("submission-unavailable"),
+        ],
+        "invalid queue": [
+          () => ref.current?.queueMessage("Later work", ["invalid-image"]),
+          threw,
+        ],
+        "unavailable composer": [
+          () =>
+            chatMocks.composerProps.onSubmit("Later work", [], [], {
+              intent: "immediate",
+            }),
+          threw,
+        ],
+        "unavailable send": [
+          () => ref.current?.sendMessage("Later work"),
+          rejectedResult("submission-unavailable"),
+        ],
+        "unavailable recovery": [
+          () => ref.current?.sendRecoveryMessage("Later work", "continue"),
+          rejectedResult("submission-unavailable"),
+        ],
+        "expired send": [
+          () =>
+            ref.current?.sendMessage("Later work", undefined, {
+              submissionExpiresAt: 1,
+            }),
+          rejectedResult("submission-expired"),
+        ],
+      } satisfies Record<typeof later, [() => unknown, unknown]>;
+      const [attempt, expected] = laterAttempts[later];
+      let settled: PromiseSettledResult<unknown>[] = [];
+      await act(async () => {
+        settled = await Promise.allSettled([attempt()]);
+      });
+      expect(settled[0]).toEqual(expected);
+      await act(async () => {
+        pending.reject(new Error("Earlier failure"));
+        await queued;
+      });
+      await vi.waitFor(() =>
+        expect(
+          container.querySelector('[data-notice="queue-failed"]'),
+        ).not.toBeNull(),
+      );
+    },
+  );
+
+  it.each(["send", "recovery"] as const)(
+    "supersedes an earlier queue failure when a deferred %s starts",
+    async (kind) => {
+      const pending = Promise.withResolvers<undefined>();
+      chatMocks.control.queueMessage.mockReturnValueOnce(pending.promise);
+      const props = baseProps();
+      const ref = createRef<AssistantChatHandle>();
+      await mount(props, ref);
+      let queued: Promise<unknown> | undefined;
+      await act(async () => {
+        queued = ref.current
+          ?.queueMessage("Earlier work")
+          .catch((error) => error);
+        await vi.waitFor(() =>
+          expect(chatMocks.control.queueMessage).toHaveBeenCalledOnce(),
+        );
+      });
+      chatMocks.history = { isRestoring: true };
+      await act(async () => {
+        root.render(<AgentKitAssistantChat {...props} ref={ref} />);
+      });
+      await act(async () => {
+        const result =
+          kind === "send"
+            ? await ref.current?.sendMessage("Deferred work")
+            : await ref.current?.sendRecoveryMessage(
+                "Deferred work",
+                "continue",
+              );
+        expect(result).toEqual({ status: "submitted" });
+      });
+      await act(async () => {
+        pending.reject(new Error("Earlier queue failure"));
+        await queued;
+      });
+      expect(
+        container.querySelector('[data-notice="queue-failed"]'),
+      ).toBeNull();
+    },
+  );
+
+  it("keeps a later plan ticket when an earlier send acquires its lock afterwards", async () => {
+    chatMocks.thread.messages = [
+      {
+        id: "plan-reply",
+        role: "assistant",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "Plan" }],
+        metadata: { requestMode: "plan" },
+      },
+    ];
+    const lock = Promise.withResolvers<() => void>();
+    const pendingPlan = Promise.withResolvers<undefined>();
+    chatMocks.history = {
+      beginSubmission: vi
+        .fn()
+        .mockReturnValueOnce(lock.promise)
+        .mockResolvedValue(() => {}),
+    };
+    chatMocks.control.sendMessage.mockReturnValueOnce(pendingPlan.promise);
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
+    let olderSend: ReturnType<AssistantChatHandle["sendMessage"]> | undefined;
+    await act(async () => {
+      olderSend = ref.current?.sendMessage("Earlier work");
+      ref.current?.implementPlan();
+      await vi.waitFor(() =>
+        expect(chatMocks.control.sendMessage).toHaveBeenCalledOnce(),
+      );
+    });
+    await act(async () => {
+      lock.resolve(() => {});
+      await olderSend;
+    });
+    await act(async () => {
+      pendingPlan.reject(new Error("Later plan failure"));
+    });
+    await vi.waitFor(() =>
+      expect(
+        container.querySelector('[data-notice="queue-failed"]'),
+      ).not.toBeNull(),
+    );
+  });
+
+  it("ignores an older queued failure after a newer plan succeeds", async () => {
+    chatMocks.thread.messages = [
+      {
+        id: "plan-reply",
+        role: "assistant",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "Plan" }],
+        metadata: { requestMode: "plan" },
+      },
+    ];
+    const pending = Promise.withResolvers<undefined>();
+    chatMocks.control.queueMessage.mockReturnValueOnce(pending.promise);
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
+    let queued: Promise<unknown> | undefined;
+    await act(async () => {
+      queued = ref.current
+        ?.queueMessage("Queue earlier work")
+        .catch((error) => error);
+      await vi.waitFor(() =>
+        expect(chatMocks.control.queueMessage).toHaveBeenCalledOnce(),
+      );
+    });
+    await act(async () => {
+      ref.current?.implementPlan();
+      await vi.waitFor(() =>
+        expect(chatMocks.control.sendMessage).toHaveBeenCalledOnce(),
+      );
+    });
+    await act(async () => {
+      pending.reject(new Error("Older queue failure"));
+      await queued;
+    });
+    expect(container.querySelector('[data-notice="queue-failed"]')).toBeNull();
+  });
+
+  it.each(["tab", "thread"] as const)(
+    "reports a pending plan failure after returning to its %s",
+    async (kind) => {
+      chatMocks.thread.messages = [
+        {
+          id: "plan-reply",
+          role: "assistant",
+          createdAt: new Date().toISOString(),
+          parts: [{ type: "text", text: "Plan" }],
+          metadata: { requestMode: "plan" },
+        },
+      ];
+      const pending = Promise.withResolvers<undefined>();
+      chatMocks.control.sendMessage.mockReturnValueOnce(pending.promise);
+      const props = baseProps({ tabId: "tab-1" });
+      const ref = createRef<AssistantChatHandle>();
+      await mount(props, ref);
+      await act(async () => {
+        ref.current?.implementPlan();
+        await vi.waitFor(() =>
+          expect(chatMocks.control.sendMessage).toHaveBeenCalledOnce(),
+        );
+      });
+      await act(async () => {
+        if (kind === "thread") chatMocks.threadId = "thread-2";
+        root.render(
+          <AgentKitAssistantChat
+            {...props}
+            {...(kind === "tab"
+              ? { tabId: "tab-2" }
+              : { threadId: "thread-2" })}
+            ref={ref}
+          />,
+        );
+      });
+      await act(async () => {
+        ref.current?.implementPlan();
+        await vi.waitFor(() =>
+          expect(chatMocks.control.sendMessage).toHaveBeenCalledTimes(2),
+        );
+      });
+      await act(async () => {
+        if (kind === "thread") chatMocks.threadId = "thread-1";
+        root.render(<AgentKitAssistantChat {...props} ref={ref} />);
+      });
+      await act(async () => {
+        pending.reject(new Error("Earlier scope failure"));
+      });
+      expect(
+        container.querySelector('[data-notice="queue-failed"]'),
+      ).not.toBeNull();
+    },
+  );
+
+  it("keeps a newer plan failure when an older submission succeeds in the same scope", async () => {
+    chatMocks.thread.messages = [
+      {
+        id: "plan-reply",
+        role: "assistant",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "Plan" }],
+        metadata: { requestMode: "plan" },
+      },
+    ];
+    const pending = Promise.withResolvers<undefined>();
+    chatMocks.control.sendMessage
+      .mockRejectedValueOnce(new Error("First failure"))
+      .mockReturnValueOnce(pending.promise)
+      .mockRejectedValueOnce(new Error("Newer failure"));
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
+    await act(async () => {
+      ref.current?.implementPlan();
+    });
+    await vi.waitFor(() =>
+      expect(
+        container.querySelector('[data-notice="queue-failed"]'),
+      ).not.toBeNull(),
+    );
+
+    let olderSubmission:
+      | ReturnType<AssistantChatHandle["sendMessage"]>
+      | undefined;
+    await act(async () => {
+      olderSubmission = ref.current?.sendMessage("Continue");
+      await vi.waitFor(() =>
+        expect(chatMocks.control.sendMessage).toHaveBeenCalledTimes(2),
+      );
+    });
+    await act(async () => {
+      ref.current?.implementPlan();
+    });
+    await vi.waitFor(() =>
+      expect(chatMocks.control.sendMessage).toHaveBeenCalledTimes(3),
+    );
+    await vi.waitFor(() =>
+      expect(
+        container.querySelector('[data-notice="queue-failed"]'),
+      ).not.toBeNull(),
+    );
+    await act(async () => {
+      pending.resolve(undefined);
+      await olderSubmission;
+    });
+    const notice = container.querySelector('[data-notice="queue-failed"]');
+    expect(notice).not.toBeNull();
+    expect(notice?.textContent).toContain("agentChat.error.failed");
+  });
+
+  it("keeps a newer plan failure when an older queued submission succeeds", async () => {
+    chatMocks.thread.messages = [
+      {
+        id: "plan-reply",
+        role: "assistant",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "Plan" }],
+        metadata: { requestMode: "plan" },
+      },
+    ];
+    const pending = Promise.withResolvers<undefined>();
+    chatMocks.control.sendMessage
+      .mockRejectedValueOnce(new Error("First failure"))
+      .mockRejectedValueOnce(new Error("Newer failure"));
+    chatMocks.control.queueMessage.mockReturnValueOnce(pending.promise);
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
+    await act(async () => {
+      ref.current?.implementPlan();
+    });
+    await vi.waitFor(() =>
+      expect(
+        container.querySelector('[data-notice="queue-failed"]'),
+      ).not.toBeNull(),
+    );
+    let olderQueue: ReturnType<AssistantChatHandle["queueMessage"]> | undefined;
+    await act(async () => {
+      olderQueue = ref.current?.queueMessage("Queue earlier work");
+      await vi.waitFor(() =>
+        expect(chatMocks.control.queueMessage).toHaveBeenCalledOnce(),
+      );
+    });
+    await act(async () => {
+      ref.current?.implementPlan();
+    });
+    await vi.waitFor(() =>
+      expect(chatMocks.control.sendMessage).toHaveBeenCalledTimes(2),
+    );
+    await vi.waitFor(() =>
+      expect(
+        container.querySelector('[data-notice="queue-failed"]'),
+      ).not.toBeNull(),
+    );
+    await act(async () => {
+      pending.resolve(undefined);
+      await olderQueue;
+    });
+    const notice = container.querySelector('[data-notice="queue-failed"]');
+    expect(notice).not.toBeNull();
+    expect(notice?.textContent).toContain("agentChat.error.failed");
+  });
+
+  it("keeps the new scope's failure when an older submission succeeds", async () => {
+    chatMocks.thread.messages = [
+      {
+        id: "plan-reply",
+        role: "assistant",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "Plan" }],
+        metadata: { requestMode: "plan" },
+      },
+    ];
+    const pending = Promise.withResolvers<undefined>();
+    chatMocks.control.sendMessage
+      .mockRejectedValueOnce(new Error("First failure"))
+      .mockReturnValueOnce(pending.promise)
+      .mockRejectedValueOnce(new Error("New scope failure"));
+    const props = baseProps({
+      tabId: "tab-1",
+      contextScope: { type: "document", id: "doc-1" },
+    });
+    const ref = createRef<AssistantChatHandle>();
+    await mount(props, ref);
+    await act(async () => {
+      ref.current?.implementPlan();
+    });
+    await vi.waitFor(() =>
+      expect(
+        container.querySelector('[data-notice="queue-failed"]'),
+      ).not.toBeNull(),
+    );
+    let olderSubmission:
+      | ReturnType<AssistantChatHandle["sendMessage"]>
+      | undefined;
+    await act(async () => {
+      olderSubmission = ref.current?.sendMessage("Continue");
+      await vi.waitFor(() =>
+        expect(chatMocks.control.sendMessage).toHaveBeenCalledTimes(2),
+      );
+    });
+    await act(async () => {
+      root.render(<AgentKitAssistantChat {...props} tabId="tab-2" ref={ref} />);
+    });
+    await act(async () => {
+      ref.current?.implementPlan();
+    });
+    await vi.waitFor(() =>
+      expect(chatMocks.control.sendMessage).toHaveBeenCalledTimes(3),
+    );
+    await vi.waitFor(() =>
+      expect(
+        container.querySelector('[data-notice="queue-failed"]'),
+      ).not.toBeNull(),
+    );
+    await act(async () => {
+      pending.resolve(undefined);
+      await olderSubmission;
+    });
+    expect(
+      container.querySelector('[data-notice="queue-failed"]'),
+    ).not.toBeNull();
+  });
+
+  it("shows a generic error for an otherwise silent plan failure without exposing its details", async () => {
+    chatMocks.thread.messages = [
+      {
+        id: "plan-reply",
+        role: "assistant",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "Plan" }],
+        metadata: { requestMode: "plan" },
+      },
+    ];
+    chatMocks.control.sendMessage.mockRejectedValueOnce(
+      new Error("private provider details"),
+    );
+    const ref = createRef<AssistantChatHandle>();
+    await mount(baseProps(), ref);
+    await act(async () => {
+      ref.current?.implementPlan();
+    });
+    await flush();
+    expect(
+      container.querySelector('[data-notice="queue-failed"]')?.textContent,
+    ).toContain("agentChat.error.failed");
+    expect(container.textContent).not.toContain("private provider details");
+  });
+
+  it("keeps a verification-failed prompt through reconnect and permits retry", async () => {
+    const startRun = vi
+      .fn<AgentTransport["startRun"]>()
+      .mockRejectedValueOnce(
+        Object.assign(
+          new Error("Thread history cannot be verified. Retry shortly."),
+          { status: 409, code: "thread_history_unavailable", retryable: true },
+        ),
+      )
+      .mockResolvedValueOnce({ runId: "retried-run" });
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    const client = await useRealComposer(startRun);
+    const loadThread = vi.spyOn(client, "loadThread");
+    await mount(baseProps({ showModelSelector: false }));
+    const composer = chatMocks.composerProps.composerRef.current;
+    const prompt = "do I have any GitHub notifications from humans?";
+    await act(async () => composer.setText(prompt));
+    const send = () => {
+      const button = container.querySelector<HTMLButtonElement>(
+        '[data-agent-composer-slot="send-button"]',
+      );
+      if (!button) throw new Error("Send button not found");
+      return button;
+    };
+    await act(async () => send().click());
+    await flush();
+    expect(startRun).toHaveBeenCalledOnce();
+    expect(
+      container.querySelector('[contenteditable="true"]')?.textContent,
+    ).toBe(prompt);
+    const reconnect = container.querySelector<HTMLButtonElement>(
+      '[data-error-code="thread_history_unavailable"] button',
+    );
+    expect(reconnect).not.toBeNull();
+    loadThread.mockClear();
+    await act(async () => {
+      reconnect?.click();
+      await vi.waitFor(() => expect(loadThread).toHaveBeenCalled());
+    });
+    expect(
+      container.querySelector('[contenteditable="true"]')?.textContent,
+    ).toBe(prompt);
+    await act(async () => send().click());
+    await vi.waitFor(() => expect(startRun).toHaveBeenCalledTimes(2));
+    expect(startRun.mock.calls[1]?.[0].messages.at(-1)?.parts).toEqual([
+      { type: "text", text: prompt },
+    ]);
+    await client.shutdown();
+  });
+
+  it("handles a retryable Implement Plan start failure without an unhandled rejection", async () => {
+    const unhandledRejections: unknown[] = [];
+    const onUnhandledRejection = (error: unknown) => {
+      unhandledRejections.push(error);
+    };
+    process.on("unhandledRejection", onUnhandledRejection);
+    onTestFinished(() => {
+      process.off("unhandledRejection", onUnhandledRejection);
+    });
+    chatMocks.thread.messages = [
+      {
+        id: "plan-reply",
+        role: "assistant",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "1. Back up. 2. Migrate." }],
+        metadata: { requestMode: "plan" },
+      },
+    ];
+    const secondStart = Promise.withResolvers<{ runId: string }>();
+    const startRun = vi
+      .fn<AgentTransport["startRun"]>()
+      .mockRejectedValueOnce(
+        Object.assign(
+          new Error("Thread history cannot be verified. Retry shortly."),
+          { status: 409, code: "thread_history_unavailable", retryable: true },
+        ),
+      )
+      .mockReturnValueOnce(secondStart.promise);
+    chatMocks.useRealChat = true;
+    chatMocks.useRealRoot = true;
+    chatMocks.useRealPlanCallout = true;
+    const client = await useRealComposer(startRun);
+    const loadThread = vi.spyOn(client, "loadThread");
+    await mount(baseProps());
+    const implementButton = () =>
+      container.querySelector<HTMLButtonElement>(
+        ".agent-plan-mode-callout button",
+      );
+    expect(implementButton()?.textContent).toContain(
+      "agentChat.plan.implement",
+    );
+
+    await act(async () => {
+      implementButton()?.click();
+    });
+    await flush();
+
+    expect(startRun).toHaveBeenCalledOnce();
+    expect(container.textContent).toContain(
+      "Thread history cannot be verified. Retry shortly.",
+    );
+    expect(implementButton()?.textContent).toContain(
+      "agentChat.plan.implement",
+    );
+    expect(container.querySelector('[data-notice="queue-failed"]')).toBeNull();
+    const reconnect = container.querySelector<HTMLButtonElement>(
+      '[data-error-code="thread_history_unavailable"] button',
+    );
+    expect(reconnect?.textContent).toContain("agentChat.common.reconnect");
+    loadThread.mockClear();
+    await act(async () => {
+      reconnect?.click();
+      await vi.waitFor(() => expect(loadThread).toHaveBeenCalled());
+    });
+    expect(startRun).toHaveBeenCalledOnce();
+    expect(implementButton()?.textContent).toContain(
+      "agentChat.plan.implement",
+    );
+    await act(async () => {
+      implementButton()?.click();
+      await vi.waitFor(() => expect(startRun).toHaveBeenCalledTimes(2));
+      secondStart.reject(
+        Object.assign(new Error("Retry failed after reconnect."), {
+          status: 409,
+          code: "thread_history_unavailable",
+          retryable: true,
+        }),
+      );
+    });
+    await vi.waitFor(() =>
+      expect(container.textContent).toContain("Retry failed after reconnect."),
+    );
+    await flush();
+    expect(container.querySelector('[data-notice="queue-failed"]')).toBeNull();
+    expect(unhandledRejections).toEqual([]);
+  });
+
+  it("offers to carry out a reloaded plan reply that carries no mode of its own", async () => {
+    chatMocks.thread.messages = [
+      {
+        id: "plan-request",
+        role: "user",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "Plan the migration" }],
+        metadata: { requestMode: "plan" },
+      },
+      {
+        id: "server-run-plan",
+        role: "assistant",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "1. Back up. 2. Migrate." }],
+      },
+    ];
+    await mount(baseProps());
+    expect(chatMocks.planCalloutProps).not.toBeNull();
+  });
+
+  it("shows no plan affordance for a reply to a message with no mode", async () => {
+    chatMocks.thread.messages = [
+      {
+        id: "plan-request",
+        role: "user",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "Plan the migration" }],
+        metadata: { requestMode: "plan" },
+      },
+      {
+        id: "plan-reply",
+        role: "assistant",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "Which database?" }],
+      },
+      {
+        id: "answer",
+        role: "user",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "Postgres" }],
+      },
+      {
+        id: "answer-reply",
+        role: "assistant",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "Done." }],
+      },
+    ];
+    await mount(baseProps());
+    expect(chatMocks.planCalloutProps).toBeNull();
+  });
+
+  it("shows no plan affordance after an act reply", async () => {
+    chatMocks.thread.messages = [
+      {
+        id: "act-reply",
+        role: "assistant",
+        createdAt: new Date().toISOString(),
+        parts: [{ type: "text", text: "Done." }],
+        metadata: { requestMode: "act" },
+      },
+    ];
+    await mount(baseProps());
+    expect(chatMocks.planCalloutProps).toBeNull();
+  });
+
+  it("sends a /plan message as one plan turn and the next one as act", async () => {
+    await mount(baseProps());
+
+    await act(async () => {
+      await chatMocks.composerProps.onSubmit("Outline it", [], [], {
+        intent: "immediate",
+        requestMode: "plan",
+      });
+    });
+    await act(async () => {
+      await chatMocks.composerProps.onSubmit("Do it", [], [], {
+        intent: "immediate",
+      });
+    });
+
+    const [plan, acted] = (
+      chatMocks.control.sendMessage.mock.calls as unknown[][]
+    ).map(([request]) => request as any);
+    expect(plan.options.mode).toBe("plan");
+    expect(plan.metadata.requestMode).toBe("plan");
+    expect(acted.options.mode).toBe("act");
+    expect(acted.metadata.requestMode).toBe("act");
+  });
+
+  it("sends a /skill reference with the run so the server applies the skill", async () => {
+    await mount(baseProps());
+    const skill: Reference = {
+      type: "skill",
+      path: "skills/release-notes/SKILL.md",
+      name: "release-notes",
+      source: "resource",
+    };
+
+    await act(async () => {
+      await chatMocks.composerProps.onSubmit(
+        "/release-notes 1.2",
+        [],
+        [skill],
+        { intent: "immediate" },
+      );
+    });
+
+    expect(chatMocks.control.sendMessage).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        references: [skill],
+        metadata: expect.objectContaining({ references: [skill] }),
+      }),
+    );
   });
 
   it("forwards inline actions through the shared action surface", async () => {
@@ -6750,18 +10533,21 @@ describe("AgentKitAssistantChat host behavior", () => {
     ).rejects.toBe(submissionError);
   });
 
-  it("shows the missing-final-response warning from recovered run metadata", async () => {
+  it("shows the missing-final-response transcript once even with recovered warning metadata", async () => {
+    const warning =
+      "The agent stopped after reading mail without sending a final message.";
     chatMocks.thread.messages = [
       {
         id: "assistant-warning",
         role: "assistant",
         status: "complete",
         createdAt: new Date().toISOString(),
-        parts: [{ type: "text", text: "The tool completed." }],
+        parts: [{ type: "text", text: warning }],
         metadata: {
           custom: {
             runWarning: {
               errorCode: "final_response_missing_after_tool",
+              message: warning,
             },
           },
         },
@@ -6769,7 +10555,7 @@ describe("AgentKitAssistantChat host behavior", () => {
     ];
     await mount(baseProps());
 
-    expect(container.querySelector('[role="status"]')?.textContent).toContain(
+    expect(container.textContent).not.toContain(
       "agentChat.message.missingFinal",
     );
   });
@@ -6825,6 +10611,33 @@ describe("AgentKitAssistantChat host behavior", () => {
     );
     expect(retryButton).toBeDefined();
     await act(async () => retryButton?.click());
+    expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
+  });
+
+  it("never commits the previous thread's ready state for a newly selected thread", async () => {
+    await mount(baseProps({ centerComposerWhenEmpty: true }));
+    expect(chatMocks.chatProps.emptyComposerPlacement).toBe("center");
+
+    chatMocks.chatPropsLog = [];
+    await act(async () => {
+      root.render(
+        <AgentKitAssistantChat
+          {...baseProps({
+            threadId: "thread-2",
+            isNewThread: false,
+            centerComposerWhenEmpty: true,
+          })}
+        />,
+      );
+    });
+    const placements = chatMocks.chatPropsLog.map(
+      (props) => props.emptyComposerPlacement,
+    );
+    chatMocks.chatPropsLog = null;
+
+    // A centered empty state for one frame is the hero flash on thread switch.
+    expect(placements.length).toBeGreaterThan(0);
+    expect(placements).not.toContain("center");
     expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
   });
 
@@ -7039,6 +10852,9 @@ describe("AgentKitAssistantChat host behavior", () => {
 
     expect(onThreadRestoreNotFound).not.toHaveBeenCalled();
     expect(container.textContent).toContain(
+      "agentChat.message.threadLoadFailed",
+    );
+    expect(container.textContent).not.toContain(
       "agentChat.message.restoreRequestFailed",
     );
     expect(
@@ -7263,6 +11079,39 @@ describe("AgentKitAssistantChat host behavior", () => {
     );
   });
 
+  it.each(["runtime_error", "provider_internal_error", "http_500"])(
+    "uses a plain message for %s failures and retains diagnostics without retrying",
+    async (code) => {
+      const raw =
+        'Error: 500 {"type":"error","error":{"message":"Internal failure"}}';
+      chatMocks.failureError = { code, message: raw, retryable: false };
+
+      await mount(baseProps());
+
+      expect(chatMocks.failureProps.info).toMatchObject({
+        message: "actionErrors.failed",
+        details: raw,
+        errorCode: code,
+        recoverable: false,
+      });
+      expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
+      expect(chatMocks.composerProps).toBeTruthy();
+    },
+  );
+
+  it("preserves structured diagnostics when a generic run fails", async () => {
+    chatMocks.failureError = {
+      code: "runtime_error",
+      message: "The upstream request failed.",
+      details: { requestId: "request-123", status: 500 },
+    };
+
+    await mount(baseProps());
+
+    expect(chatMocks.failureProps.info.message).toBe("actionErrors.failed");
+    expect(chatMocks.failureProps.info.details).toContain("request-123");
+  });
+
   it("shows an error when loop-limit Continue rejects", async () => {
     chatMocks.failureError = { code: "loop_limit", message: "Limit reached" };
     chatMocks.control.sendMessage.mockRejectedValueOnce(
@@ -7346,7 +11195,7 @@ describe("AgentKitAssistantChat host behavior", () => {
         },
       },
     ];
-    await mount(baseProps({ execMode: "build" }));
+    await mount(baseProps());
 
     await act(async () => {
       chatMocks.failureProps.onRetry();
@@ -7374,6 +11223,7 @@ describe("AgentKitAssistantChat host behavior", () => {
       references: [reference],
       custom: { agentNativeRecoveryAction: "retry" },
     });
+    expect(request).not.toHaveProperty("references");
     expect(request.options).toMatchObject({
       model: "model-original",
       mode: "plan",
@@ -7620,7 +11470,7 @@ describe("AgentKitAssistantChat host behavior", () => {
         },
       },
     ];
-    await mount(baseProps({ execMode: "build" }));
+    await mount(baseProps());
 
     expect(chatMocks.failureProps.info.message).toBe(
       "agentChat.errorMessages.invalidAttachmentNamed:reference.png",
@@ -7844,11 +11694,10 @@ describe("AgentKitAssistantChat host behavior", () => {
     const stopButton = chatMocks.composerProps.stopButton as React.ReactElement;
     expect(stopButton.props).toMatchObject({
       "aria-label": "agentChat.composer.stopResponse",
-      title: "agentChat.composer.stopResponse",
     });
     expect(chatMocks.setupCardProps.bouncePulse).toBe(0);
 
-    await act(async () => chatMocks.composerProps.onDisabledClick());
+    await act(async () => chatMocks.composerProps.onSetupCardClick());
 
     expect(chatMocks.setupCardProps.bouncePulse).toBeGreaterThan(0);
     expect(blockedEvents).toHaveLength(1);
@@ -7903,6 +11752,127 @@ describe("AgentKitAssistantChat host behavior", () => {
     expect(container.textContent).not.toContain("No LLM provider is connected");
     expect(container.textContent).not.toContain("Open Settings > Agent");
   });
+
+  it("puts earlier timeouts in one disclosure with the latest recovery visible", async () => {
+    const error = {
+      code: "run_timeout",
+      message:
+        "The run reached its time limit before completion was confirmed.",
+      retryable: true,
+    };
+    chatMocks.failureError = error;
+    chatMocks.failureCopies = 2;
+    chatMocks.failureRunIds = ["run-1", "run-2"];
+    chatMocks.thread.runs = {
+      "run-1": {
+        id: "run-1",
+        status: "failed",
+        startedAt: "2026-10-01T00:00:00.000Z",
+        error,
+      },
+      "run-2": {
+        id: "run-2",
+        status: "failed",
+        startedAt: "2026-10-01T00:01:00.000Z",
+        error,
+      },
+    };
+
+    await mount(baseProps());
+
+    expect(
+      container.querySelectorAll('[data-testid="run-error-recovery-card"]'),
+    ).toHaveLength(1);
+    const history = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "agentChat.recovery.timeoutHistory",
+    );
+    expect(history?.getAttribute("aria-expanded")).toBe("false");
+    expect(container.querySelector('[data-run-id="run-1"]')).toBeNull();
+    await act(async () => history?.click());
+    expect(history?.getAttribute("aria-expanded")).toBe("true");
+    expect(
+      container.querySelectorAll('[data-testid="run-error-recovery-card"]'),
+    ).toHaveLength(2);
+    expect(
+      container
+        .querySelector('[data-run-id="run-1"]')
+        ?.getAttribute("data-compact"),
+    ).toBe("true");
+    expect(
+      container
+        .querySelector('[data-run-id="run-2"]')
+        ?.getAttribute("data-compact"),
+    ).toBe("false");
+  });
+
+  it.each(["completed run", "new prompt"])(
+    "keeps separate timeout notices across a %s",
+    async (boundary) => {
+      const error = {
+        code: "run_timeout",
+        message: "Timeout",
+        retryable: true,
+      };
+      chatMocks.failureError = error;
+      chatMocks.failureCopies = 2;
+      chatMocks.failureRunIds = ["run-1", "run-2"];
+      chatMocks.thread.runs = {
+        "run-1": {
+          id: "run-1",
+          status: "failed",
+          startedAt: "2026-10-01T00:00:00.000Z",
+          error,
+        },
+        "run-2": {
+          id: "run-2",
+          status: "failed",
+          startedAt: "2026-10-01T00:02:00.000Z",
+          error,
+        },
+        ...(boundary === "completed run"
+          ? {
+              "run-middle": {
+                id: "run-middle",
+                status: "completed",
+                startedAt: "2026-10-01T00:01:00.000Z",
+              },
+            }
+          : {}),
+      };
+      if (boundary === "new prompt") {
+        chatMocks.thread.messages = [
+          {
+            id: "prompt-1",
+            role: "user",
+            createdAt: "2026-10-01T00:00:00.000Z",
+            parts: [{ type: "text", text: "First request" }],
+          },
+          {
+            id: "prompt-2",
+            role: "user",
+            createdAt: "2026-10-01T00:01:00.000Z",
+            parts: [{ type: "text", text: "A separate request" }],
+          },
+        ];
+      }
+
+      await mount(baseProps());
+
+      expect(container.textContent).not.toContain(
+        "agentChat.recovery.timeoutHistory",
+      );
+      expect(
+        container
+          .querySelector('[data-run-id="run-1"]')
+          ?.getAttribute("data-compact"),
+      ).toBe("true");
+      expect(
+        container
+          .querySelector('[data-run-id="run-2"]')
+          ?.getAttribute("data-compact"),
+      ).toBe("false");
+    },
+  );
 
   it("shows one credit-limit recovery card for the latest failed run", async () => {
     chatMocks.failureError = {
@@ -8112,6 +12082,55 @@ describe("AgentKitAssistantChat host behavior", () => {
         agentNativeRecoveryOfRunId: "run-1",
       },
     });
+  });
+
+  it("keeps a host-owned setup route open until the server confirms setup is missing", async () => {
+    chatMocks.readiness = { canChat: false, missing: false, state: "unknown" };
+    const props = baseProps({ setupCardOwner: "host" });
+    await mount(props);
+    await act(async () =>
+      chatMocks.composerProps.onModelConnectionRequiredChange(true),
+    );
+    await flush();
+
+    expect(chatMocks.composerProps.setupCardVisible).toBe(false);
+
+    chatMocks.readiness = { canChat: false, missing: true, state: "missing" };
+    await act(async () => root.render(<AgentKitAssistantChat {...props} />));
+    await flush();
+
+    expect(chatMocks.composerProps.setupCardVisible).toBe(true);
+  });
+
+  it("does not replay a refused prompt when only the model list guessed setup was missing", async () => {
+    chatMocks.readiness = { canChat: false, missing: false, state: "unknown" };
+    chatMocks.failureError = {
+      code: "missing_credentials",
+      message: "No LLM provider is connected.",
+    };
+    chatMocks.thread.messages = [
+      {
+        id: "user-refused",
+        role: "user",
+        parts: [{ type: "text", text: "Old prompt" }],
+      },
+    ];
+    const props = baseProps({});
+    await mount(props);
+    await act(async () =>
+      chatMocks.composerProps.onModelConnectionRequiredChange(true),
+    );
+    await flush();
+
+    chatMocks.readiness = {
+      canChat: true,
+      missing: false,
+      state: "configured",
+    };
+    await act(async () => root.render(<AgentKitAssistantChat {...props} />));
+    await flush();
+
+    expect(chatMocks.control.sendMessage).not.toHaveBeenCalled();
   });
 
   it("does not replay a refused prompt when the thread reopens already connected", async () => {
@@ -8584,6 +12603,60 @@ describe("AgentKitAssistantChat host behavior", () => {
       "host-fallback",
     );
     expect(onThreadSnapshotPersisted).toHaveBeenCalledOnce();
+  });
+
+  it("does not fire onThreadSnapshotPersisted when a snapshot save resolves after unmount", async () => {
+    const createTransport = () => chatMocks.transport;
+    chatMocks.snapshotPersistenceUnavailable = true;
+    let resolveSave: ((saved: boolean) => void) | undefined;
+    const onSaveThread = vi.fn(
+      () =>
+        new Promise<boolean>((resolve) => {
+          resolveSave = resolve;
+        }),
+    );
+    const onThreadSnapshotPersisted = vi.fn();
+    await mount(
+      baseProps({ createTransport, onSaveThread, onThreadSnapshotPersisted }),
+    );
+
+    chatMocks.thread = {
+      ...chatMocks.thread,
+      thread: null,
+      messages: [
+        {
+          id: "unmounted-save-message",
+          role: "user",
+          status: "complete",
+          createdAt: "2026-10-07T12:00:00.000Z",
+          parts: [{ type: "text", text: "show my apps" }],
+        },
+      ],
+    };
+    await act(async () => {
+      root.render(
+        <AgentKitAssistantChat
+          {...baseProps({
+            createTransport,
+            onSaveThread,
+            onThreadSnapshotPersisted,
+          })}
+        />,
+      );
+    });
+    expect(onSaveThread).toHaveBeenCalledOnce();
+    expect(resolveSave).toBeTypeOf("function");
+
+    await act(async () => {
+      root.unmount();
+    });
+    await act(async () => {
+      resolveSave?.(true);
+      await Promise.resolve();
+    });
+    await flush();
+
+    expect(onThreadSnapshotPersisted).not.toHaveBeenCalled();
   });
 
   it("uses the host fallback after a legacy controller save resolves", async () => {
@@ -10216,6 +14289,23 @@ describe("AgentKitAssistantChat host behavior", () => {
     },
   );
 
+  it("keeps the run going when the host vetoes Stop", async () => {
+    chatMocks.thread.activeRunIds = ["run-stop"];
+    chatMocks.thread.runs = {
+      "run-stop": { id: "run-stop", status: "running" },
+    };
+    const onStop = vi.fn(async () => false);
+    await mount(baseProps({ onStop }));
+    chatMocks.control.cancel.mockClear();
+    await act(async () => {
+      chatMocks.composerProps.stopButton.props.onClick();
+      await Promise.resolve();
+    });
+    expect(onStop).toHaveBeenCalledOnce();
+    expect(chatMocks.control.cancel).not.toHaveBeenCalled();
+    expect(container.querySelector('[role="alert"]')).toBeNull();
+  });
+
   it("routes first-class approval decisions through host policy hooks", async () => {
     chatMocks.approvalRequest = {
       id: "approval-1",
@@ -10288,6 +14378,17 @@ describe("AgentKitAssistantChat host behavior", () => {
       expect(chatMocks.approvalCardProps.saveFailedLabel).toBeUndefined();
     },
   );
+
+  it("hands choice and input requests without options to the prompt", async () => {
+    chatMocks.approvalRequest = {
+      id: "choice-without-options",
+      title: "What should the report cover?",
+      kind: "choice",
+      allowOther: true,
+    };
+    await mount(baseProps());
+    expect(chatMocks.approvalCardProps).toBeNull();
+  });
 
   it("labels host always-allow approval actions with their declared scope", async () => {
     chatMocks.approvalRequest = {

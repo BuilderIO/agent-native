@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { nativeManifestSchema } from "../app-config/schema.js";
 import {
   scanDbToolScoping,
   scanDrizzlePush,
@@ -14,6 +15,7 @@ import {
   scanServerPluginDefaultExport,
   scanUnscopedCredentials,
   scanUnscopedQueries,
+  parseTestEnvKeys,
 } from "../guards/index.js";
 import type { GuardFinding, GuardResult } from "../guards/index.js";
 import {
@@ -62,7 +64,8 @@ export type GuardName =
   | "resource-action-access"
   | "feature-dependencies"
   | "server-plugin-default-export"
-  | "migration-manifest";
+  | "migration-manifest"
+  | "native-manifest";
 
 export const ALL_GUARD_NAMES: GuardName[] = [
   "no-drizzle-push",
@@ -79,17 +82,20 @@ export const ALL_GUARD_NAMES: GuardName[] = [
   "feature-dependencies",
   "server-plugin-default-export",
   "migration-manifest",
+  "native-manifest",
 ];
 
 export interface DoctorConfig {
   disabledGuards: string[];
   dbToolScopingDenylist: Record<string, string>;
+  testEnvKeys: string[];
   failOnBuild: boolean;
 }
 
 const DEFAULT_DOCTOR_CONFIG: DoctorConfig = {
   disabledGuards: [],
   dbToolScopingDenylist: {},
+  testEnvKeys: [],
   failOnBuild: true,
 };
 
@@ -114,7 +120,11 @@ interface DoctorGuardResult extends GuardResult {
 export function readDoctorConfig(root: string): DoctorConfig {
   const manifestPath = path.join(root, "agent-native.json");
   if (!fs.existsSync(manifestPath)) {
-    return { ...DEFAULT_DOCTOR_CONFIG, dbToolScopingDenylist: {} };
+    return {
+      ...DEFAULT_DOCTOR_CONFIG,
+      dbToolScopingDenylist: {},
+      testEnvKeys: [],
+    };
   }
   try {
     const raw = fs.readFileSync(manifestPath, "utf-8");
@@ -139,7 +149,8 @@ export function readDoctorConfig(root: string): DoctorConfig {
       typeof doctor.failOnBuild === "boolean"
         ? doctor.failOnBuild
         : DEFAULT_DOCTOR_CONFIG.failOnBuild;
-    return { disabledGuards, dbToolScopingDenylist, failOnBuild };
+    const testEnvKeys = parseTestEnvKeys(doctor.testEnvKeys);
+    return { disabledGuards, dbToolScopingDenylist, testEnvKeys, failOnBuild };
   } catch (error) {
     throw new Error(
       `Could not read Doctor configuration from ${manifestPath}: ${error instanceof Error ? error.message : String(error)}`,
@@ -155,6 +166,39 @@ function runGuard(
   shellEnvironment: NodeJS.ProcessEnv = process.env,
 ): DoctorGuardResult {
   switch (name) {
+    case "native-manifest": {
+      const file = path.join(root, "agent-native.json");
+      if (!fs.existsSync(file)) return { name, findings: [] };
+      const manifest: unknown = JSON.parse(fs.readFileSync(file, "utf-8"));
+      if (
+        !manifest ||
+        typeof manifest !== "object" ||
+        Array.isArray(manifest)
+      ) {
+        return {
+          name,
+          findings: [
+            {
+              file: "agent-native.json",
+              line: 1,
+              message: "Expected a manifest object",
+            },
+          ],
+        };
+      }
+      if (!("native" in manifest)) return { name, findings: [] };
+      const result = nativeManifestSchema.safeParse(manifest.native);
+      return {
+        name,
+        findings: result.success
+          ? []
+          : result.error.issues.map((issue) => ({
+              file: "agent-native.json",
+              line: 1,
+              message: `native.${issue.path.join(".")}: ${issue.message}`,
+            })),
+      };
+    }
     case "no-drizzle-push":
       return scanDrizzlePush({ root });
     case "no-empty-migrations":
@@ -164,7 +208,7 @@ function runGuard(
     case "no-unscoped-queries":
       return scanUnscopedQueries({ root, extraExemptPaths: [] });
     case "no-env-credentials":
-      return scanEnvCredentials({ root });
+      return scanEnvCredentials({ root, testEnvKeys: config.testEnvKeys });
     case "db-tool-scoping":
       return scanDbToolScoping({
         root,
@@ -297,7 +341,10 @@ export function runDoctorScan(options: RunDoctorScanOptions): DoctorReport {
     names = knownOnly;
   } else {
     names = ALL_GUARD_NAMES.filter(
-      (n) => n === "migration-manifest" || !config.disabledGuards.includes(n),
+      (n) =>
+        n === "migration-manifest" ||
+        n === "native-manifest" ||
+        !config.disabledGuards.includes(n),
     );
   }
 

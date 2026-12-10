@@ -1,5 +1,6 @@
-import type { SqlDashboardConfig } from "../../app/pages/adhoc/sql-dashboard/types";
-import { repairCanonicalFirstPartyDashboardQueries } from "./canonical-first-party-dashboard-repair";
+import type { SqlDashboardConfig } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
+
+import { repairKnownFirstPartyDashboardQueries } from "./canonical-first-party-dashboard-repair";
 import { loadDashboardSeed } from "./dashboard-seeds";
 import {
   listDashboardSummaries,
@@ -66,7 +67,7 @@ function seedConfig(id: string): SqlDashboardConfig {
   if (id !== FIRST_PARTY_DASHBOARD_ID) {
     return seed as unknown as SqlDashboardConfig;
   }
-  return repairCanonicalFirstPartyDashboardQueries(seed)
+  return repairKnownFirstPartyDashboardQueries(id, seed)
     .config as unknown as SqlDashboardConfig;
 }
 
@@ -948,7 +949,7 @@ export const dashboardCatalogEntries: DashboardCatalogEntry[] = [
       "referrals",
       "virality",
     ],
-    panelCount: 48,
+    panelCount: 51,
     version: CATALOG_VERSION,
     recommended: true,
     visibleInCatalog: false,
@@ -968,6 +969,28 @@ export const dashboardCatalogEntries: DashboardCatalogEntry[] = [
     recommended: true,
     visibleInCatalog: false,
     buildConfig: () => seedConfig("skills-cli-funnel"),
+  },
+  {
+    id: "content-view",
+    name: "Content",
+    description:
+      "Blog articles ranked by first-touch signups, with new visitors, signup rate and signups influenced, signups by author, every Agent-Native signup by app, new and rising articles, Google search queries, positions and clicks against a year before, and each source's last run, from the daily content collection.",
+    category: "Acquisition",
+    defaultDashboardId: "content-view",
+    dataSources: ["first-party"],
+    tags: [
+      "content",
+      "blog",
+      "articles",
+      "authors",
+      "search console",
+      "pageviews",
+      "seo",
+      "signups",
+    ],
+    panelCount: 39,
+    version: CATALOG_VERSION,
+    buildConfig: () => seedConfig("content-view"),
   },
   {
     id: "google-analytics-web",

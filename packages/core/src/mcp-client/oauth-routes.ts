@@ -12,6 +12,10 @@ import {
   type H3Event,
 } from "h3";
 
+import { T3_CODE_AGENTS_LAB } from "../labs/core-labs.js";
+import { getUserLabEnabled } from "../labs/store.js";
+import { mcpSettingsMessagesForLocale } from "../localization/mcp-settings-messages.js";
+import { resolveLocaleFromRequest } from "../localization/server.js";
 import { encryptSecretValue } from "../secrets/crypto.js";
 import {
   CredentialStoreUnavailableError,
@@ -59,6 +63,7 @@ import {
   type StoredRemoteMcpServer,
   type RemoteMcpScope,
 } from "./remote-store.js";
+import { saveT3CodeConnection, T3_CODE_OAUTH_PURPOSE } from "./t3-code.js";
 
 const getOrgContext: (typeof import("../org/context.js"))["getOrgContext"] = (
   ...args
@@ -68,7 +73,8 @@ const getOrgContext: (typeof import("../org/context.js"))["getOrgContext"] = (
   );
 
 function safeReturnPath(raw: string | null | undefined): string {
-  return normalizeAppPath(raw) ?? "/";
+  const basePath = getAppBasePath();
+  return normalizeAppPath(raw, basePath) ?? (basePath || "/");
 }
 
 async function getSessionForEvent(event: H3Event) {
@@ -159,6 +165,8 @@ export interface McpOAuthFlow {
   authorizationScope?: string;
   returnUrl?: string;
   replaceServerId?: string;
+  /** A T3 Code sign-in saves to its own store, not the MCP server list. */
+  purpose?: typeof T3_CODE_OAUTH_PURPOSE;
   expiresAt: number;
 }
 
@@ -176,10 +184,22 @@ export function resolveMcpOAuthReturnPath(
   flow: Pick<McpOAuthFlow, "name" | "returnUrl">,
 ): string {
   if (!connected) return "/settings/integrations";
-  return (
-    flow.returnUrl ??
-    `/settings/integrations?connected=mcp-${encodeURIComponent(flow.name)}`
-  );
+
+  // Popup callers opt in to the completion page; same-window flows need their
+  // original return route after authorization.
+  if (flow.returnUrl) {
+    const returnUrl = new URL(flow.returnUrl, "https://agent-native.invalid");
+    if (
+      canonicalFrameworkPathname(returnUrl.pathname) ===
+        "/_agent-native/oauth/popup" &&
+      returnUrl.searchParams.get("complete") === "workspace-connection"
+    ) {
+      return `${returnUrl.pathname}${returnUrl.search}`;
+    }
+    return flow.returnUrl;
+  }
+
+  return `/settings/integrations?connected=mcp-${encodeURIComponent(flow.name)}`;
 }
 
 export function bindMcpOAuthAuthorizationScope(
@@ -259,15 +279,31 @@ export function mountMcpOAuthRoutes(
 async function handleMcpOAuthStart(
   event: H3Event,
 ): Promise<Response | Record<string, unknown>> {
-  // coercion-ok: OAuth requests fail closed when session resolution is unavailable.
-  const session = await getSessionForEvent(event).catch(() => null);
+  const session = await getSessionForEvent(event);
   if (!session?.email) return unauthorized(event);
   const principal = normalizeMcpPrincipal({ userEmail: session?.email });
   if (!principal) return unauthorized(event);
 
   const query = getQuery(event);
-  const reconnectServerId = text(query.serverId);
-  const reconnectScope: RemoteMcpScope = query.scope === "org" ? "org" : "user";
+  const t3Code = query.purpose === T3_CODE_OAUTH_PURPOSE;
+  if (t3Code) {
+    const labOrg = await getOrgContext(event);
+    const labEnabled = await getUserLabEnabled(
+      session.email,
+      T3_CODE_AGENTS_LAB,
+      labOrg.orgId ? { orgId: labOrg.orgId } : {},
+    );
+    if (!labEnabled) {
+      return refuse(
+        event,
+        403,
+        "T3 Code agents is a Lab and isn't turned on. Turn it on in Settings › Labs.",
+      );
+    }
+  }
+  const reconnectServerId = t3Code ? undefined : text(query.serverId);
+  const reconnectScope: RemoteMcpScope =
+    !t3Code && query.scope === "org" ? "org" : "user";
   const reconnectOrg =
     reconnectScope === "org" ? await getOrgContext(event) : null;
   const reconnectScopeId =
@@ -304,13 +340,16 @@ async function handleMcpOAuthStart(
   }
 
   const rawUrl = reconnectServer?.url ?? text(query.url);
-  const rawName = reconnectServer?.name ?? text(query.name);
+  const rawName =
+    reconnectServer?.name ??
+    text(query.name) ??
+    (t3Code ? "T3 Code" : undefined);
   const returnUrl = text(query.return);
   if (!rawUrl || !rawName) {
     return refuse(event, 400, "MCP OAuth requires a server name and URL.");
   }
   const urlCheck = validateRemoteUrl(rawUrl);
-  if (!urlCheck.ok) {
+  if (!urlCheck.ok || !urlCheck.url) {
     return refuse(
       event,
       400,
@@ -322,10 +361,14 @@ async function handleMcpOAuthStart(
     return refuse(event, 400, "MCP server name is invalid.");
   }
 
-  const resolvedScope = resolveMcpOAuthScope(urlCheck.url!, query.scope, {
-    allowManagedOrgReconnect:
-      reconnectScope === "org" && Boolean(reconnectServer),
-  });
+  const resolvedScope = resolveMcpOAuthScope(
+    urlCheck.url,
+    t3Code ? "user" : query.scope,
+    {
+      allowManagedOrgReconnect:
+        reconnectScope === "org" && Boolean(reconnectServer),
+    },
+  );
   if (!resolvedScope.ok) {
     return refuse(
       event,
@@ -335,10 +378,7 @@ async function handleMcpOAuthStart(
   }
   const requestedScope = resolvedScope.scope;
   const requestedOrgId = text(query.orgId);
-  const org =
-    requestedScope === "org"
-      ? await getOrgContext(event).catch(() => null)
-      : null;
+  const org = requestedScope === "org" ? await getOrgContext(event) : null;
   const scope: RemoteMcpScope = requestedScope;
   const scopeId = scope === "user" ? session.email : (org?.orgId ?? "");
   if (scope === "org" && requestedOrgId && requestedOrgId !== scopeId) {
@@ -390,7 +430,23 @@ async function handleMcpOAuthStart(
     managedMcpOAuthClientFor(urlCheck.url!)?.requireClientCredentials &&
     !clientInformation
   ) {
-    return refuse(event, 400, MCP_OAUTH_MANAGED_CLIENT_MISSING_MESSAGE);
+    return mcpOAuthStartFailureResponse(
+      event,
+      {
+        status: 400,
+        body: { error: MCP_OAUTH_MANAGED_CLIENT_MISSING_MESSAGE },
+      },
+      {
+        backHref: safeReturnPath(
+          returnUrl || `${getAppBasePath()}/settings/integrations`,
+        ),
+        backLabel: mcpSettingsMessagesForLocale(
+          resolveLocaleFromRequest({
+            acceptLanguage: getRequestHeader(event, "accept-language"),
+          }).locale,
+        ).mcpOAuthBackToApp,
+      },
+    );
   }
   // A pre-registered client has a fixed redirect URI on the shared workspace
   // callback. A dynamically registered client registers whatever URI this
@@ -482,6 +538,7 @@ async function handleMcpOAuthStart(
         : {}),
       ...(safeReturnUrl ? { returnUrl: safeReturnUrl } : {}),
       ...(reconnectServerId ? { replaceServerId: reconnectServerId } : {}),
+      ...(t3Code ? { purpose: T3_CODE_OAUTH_PURPOSE } : {}),
       expiresAt: Date.now() + FLOW_TTL_SECONDS * 1_000,
     };
     setMcpOAuthFlowCookie(event, flow, redirectUri.startsWith("https://"));
@@ -563,6 +620,7 @@ function authorizationServerLabel(
 export function mcpOAuthStartFailureResponse(
   event: H3Event,
   failure: { status: number; body: McpOAuthStartErrorBody },
+  htmlOptions?: { backHref?: string; backLabel?: string },
 ): Response | Record<string, unknown> {
   if (!wantsHtmlResponse(event)) {
     setResponseStatus(event, failure.status);
@@ -570,7 +628,7 @@ export function mcpOAuthStartFailureResponse(
   }
   return withStagedCookies(
     event,
-    oauthErrorPage(failure.body.error, failure.status),
+    oauthErrorPage(failure.body.error, failure.status, htmlOptions),
   );
 }
 
@@ -667,8 +725,7 @@ async function handleMcpOAuthCallback(
   event: H3Event,
   options: McpOAuthRoutesOptions,
 ): Promise<Response | Record<string, unknown>> {
-  // coercion-ok: OAuth callbacks fail closed when session resolution is unavailable.
-  const session = await getSessionForEvent(event).catch(() => null);
+  const session = await getSessionForEvent(event);
   if (!session?.email) return unauthorized(event);
   const authenticatedPrincipal = normalizeMcpPrincipal({
     userEmail: session?.email,
@@ -681,9 +738,8 @@ async function handleMcpOAuthCallback(
   const iss = text(query.iss);
   const providerError = text(query.error);
   const flow = readMcpOAuthFlowCookie(event);
+  const org = flow?.scope === "org" ? await getOrgContext(event) : null;
   clearMcpOAuthFlowCookies(event);
-  const org =
-    flow?.scope === "org" ? await getOrgContext(event).catch(() => null) : null;
   if (
     !state ||
     !flow ||
@@ -731,6 +787,22 @@ async function handleMcpOAuthCallback(
       flow,
       finished.credentials,
     );
+    if (flow.purpose === T3_CODE_OAUTH_PURPOSE) {
+      await saveT3CodeConnection(flow.scopeId, { url: flow.url, credentials });
+      return queryEchoSafeRedirect(
+        event,
+        redirectWithStagedCookies(
+          event,
+          getAppUrl(
+            event,
+            stripMcpOAuthAppBasePath(
+              resolveMcpOAuthReturnPath(true, flow),
+              getAppBasePath(),
+            ),
+          ),
+        ),
+      );
+    }
     const result = flow.replaceServerId
       ? await replaceOAuthRemoteServer(
           flow.scope,

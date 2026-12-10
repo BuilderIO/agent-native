@@ -13,7 +13,12 @@ vi.mock("./inbox-store.js", () => ({
   },
   readGmailTokenAccount: async (tokenHash: string) =>
     quotaState.tokens.get(tokenHash),
-  readGmailQuotaCooldowns: async () => new Map<string, number>(),
+  readGmailQuotaCooldowns: async (_scope: unknown, now = Date.now()) =>
+    new Map(
+      [...quotaState.rows]
+        .filter(([, row]) => (row.cooldownUntil ?? 0) > now)
+        .map(([account, row]) => [account, row.cooldownUntil as number]),
+    ),
   reserveGmailQuota: async (
     ownerEmail: string,
     accountEmail: string,
@@ -95,10 +100,13 @@ vi.mock("./inbox-store.js", () => ({
   },
 }));
 
+import { GmailQuotaRefusedError } from "./gmail-quota.js";
 import {
   GmailQuotaCooldownError,
+  calendarListEvents,
   createOAuth2Client,
   gmailBatchGetMessages,
+  gmailBatchGetThreads,
   estimateRequestCost,
   gmailListHistory,
   gmailWatch,
@@ -123,11 +131,13 @@ describe("googleFetch quota handling", () => {
       "gateway-token-b",
       "gateway-token-c",
       "quota-token-a",
+      "quota-token-refused",
       "quota-token-floor",
       "quota-token-cap",
       "quota-token-whole-batch",
       "quota-token-b",
       "chunk-token-c",
+      "people-token-a",
       "shared-token-a",
       "shared-token-b",
       "streak-token-a",
@@ -450,6 +460,33 @@ describe("googleFetch quota handling", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  it("tells a write Mail refused before sending apart from one Gmail answered 429", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(
+        jsonResponse(429, { error: { message: "User-rate limit exceeded" } }),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+    const createDraft = () =>
+      googleFetch(
+        "https://gmail.googleapis.com/gmail/v1/users/me/drafts",
+        "quota-token-refused",
+        { method: "POST", body: "{}" },
+      ).catch((error: unknown) => error);
+
+    const answered = await createDraft();
+    expect(answered).toBeInstanceOf(GmailQuotaCooldownError);
+    expect(answered).not.toBeInstanceOf(GmailQuotaRefusedError);
+
+    const refused = await createDraft();
+    expect(refused).toBeInstanceOf(GmailQuotaRefusedError);
+    expect(refused).toMatchObject({
+      errorCode: "gmail_quota_cooldown",
+      statusCode: 429,
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it("waits through the current quota window when Retry-After is shorter", async () => {
     const fetchMock = vi
       .fn()
@@ -535,6 +572,65 @@ describe("googleFetch quota handling", () => {
     await expect(rejection).rejects.toThrow(/about 61s/);
   });
 
+  it("preserves the status of a malformed 503 thread batch part", async () => {
+    const boundary = "batch_test";
+    const body = [
+      `--${boundary}`,
+      "Content-Type: application/http",
+      "Content-ID: <response-part-0>",
+      "",
+      "HTTP/1.1 503 Service Unavailable",
+      "Content-Type: text/plain",
+      "",
+      "upstream unavailable",
+      `--${boundary}--`,
+      "",
+    ].join("\r\n");
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(body, {
+        status: 200,
+        headers: { "content-type": `multipart/mixed; boundary=${boundary}` },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const result = await gmailBatchGetThreads(
+      "quota-token-b",
+      ["thread-1"],
+      "metadata",
+    );
+
+    expect(result).toEqual([
+      {
+        id: "thread-1",
+        data: null,
+        error: expect.stringMatching(/^Failed to parse JSON:/),
+        status: 503,
+      },
+    ]);
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it("preserves the status of an outer Gmail batch 503", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response("upstream unavailable", {
+        status: 503,
+        statusText: "Service Unavailable",
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const error = await gmailBatchGetThreads(
+      "quota-token-b",
+      ["thread-1"],
+      "metadata",
+    ).catch((caught: unknown) => caught);
+
+    expect(error).toBeInstanceOf(Error);
+    expect(error).toMatchObject({ status: 503 });
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
   it("treats quota failures inside Gmail batch parts as a whole-call cooldown", async () => {
     const boundary = "batch_test";
     const body = [
@@ -569,12 +665,51 @@ describe("googleFetch quota handling", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
-  it("splits large Gmail batches by quota cost instead of sending one burst", async () => {
+  it("treats a 403 rateLimitExceeded batch part with no quota wording as a cooldown", async () => {
+    const boundary = "batch_test";
+    const body = [
+      `--${boundary}`,
+      "Content-Type: application/http",
+      "Content-ID: <response-part-0>",
+      "",
+      "HTTP/1.1 403 Forbidden",
+      "Content-Type: application/json",
+      "",
+      JSON.stringify({
+        error: {
+          message: "Too many concurrent requests for user",
+          errors: [{ reason: "rateLimitExceeded" }],
+        },
+      }),
+      `--${boundary}--`,
+      "",
+    ].join("\r\n");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(body, {
+          status: 200,
+          headers: {
+            "content-type": `multipart/mixed; boundary=${boundary}`,
+          },
+        }),
+      ),
+    );
+
+    await expect(
+      gmailBatchGetMessages("quota-token-b", ["msg-1"], "metadata"),
+    ).rejects.toThrow(/briefly busy/);
+  });
+
+  it("splits large Gmail batches into requests of at most 10 parts", async () => {
     const fetchMock = vi.fn(async (_url: string, init?: RequestInit) => {
-      const requestBody = String(init?.body || "");
-      const partCount = (requestBody.match(/Content-ID: <part-/g) || []).length;
+      const requestIds = [
+        ...String(init?.body ?? "").matchAll(
+          /GET \/gmail\/v1\/users\/me\/messages\/([^?\r\n]+)/g,
+        ),
+      ].map(([, id = ""]) => decodeURIComponent(id));
       const boundary = "batch_chunked";
-      const parts = Array.from({ length: partCount }, (_, i) =>
+      const parts = requestIds.map((id, i) =>
         [
           `--${boundary}`,
           "Content-Type: application/http",
@@ -583,7 +718,7 @@ describe("googleFetch quota handling", () => {
           "HTTP/1.1 200 OK",
           "Content-Type: application/json",
           "",
-          JSON.stringify({ id: `message-${i}` }),
+          JSON.stringify({ id }),
         ].join("\r\n"),
       );
       const body = [...parts, `--${boundary}--`, ""].join("\r\n");
@@ -601,8 +736,129 @@ describe("googleFetch quota handling", () => {
       "metadata",
     );
 
-    expect(fetchMock).toHaveBeenCalledTimes(3);
-    expect(result).toHaveLength(137);
+    expect(fetchMock).toHaveBeenCalledTimes(14);
+    for (const [, init] of fetchMock.mock.calls) {
+      const partCount = (
+        String(init?.body || "").match(/Content-ID: <part-/g) || []
+      ).length;
+      expect(partCount).toBeLessThanOrEqual(10);
+    }
+    expect(result.map(({ id, data }) => [id, data?.id])).toEqual(
+      ids.map((id) => [id, id]),
+    );
+  });
+
+  it("stops a batch group when a cooldown starts between its requests", async () => {
+    const fetchMock = vi.fn(async (_url: string, init?: RequestInit) => {
+      const partCount = (
+        String(init?.body ?? "").match(/Content-ID: <part-/g) || []
+      ).length;
+      const boundary = "batch_interrupted";
+      const parts = Array.from({ length: partCount }, (_, i) =>
+        [
+          `--${boundary}`,
+          "Content-Type: application/http",
+          `Content-ID: <response-part-${i}>`,
+          "",
+          "HTTP/1.1 200 OK",
+          "Content-Type: application/json",
+          "",
+          JSON.stringify({ id: `message-${i}` }),
+        ].join("\r\n"),
+      );
+      quotaState.rows.get("account@example.com").cooldownUntil =
+        Date.now() + 30_000;
+      return new Response([...parts, `--${boundary}--`, ""].join("\r\n"), {
+        status: 200,
+        headers: { "content-type": `multipart/mixed; boundary=${boundary}` },
+      });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const batch = gmailBatchGetMessages(
+      "chunk-token-c",
+      Array.from({ length: 30 }, (_, i) => `msg-${i}`),
+      "metadata",
+    );
+
+    await expect(batch).rejects.toBeInstanceOf(GmailQuotaRefusedError);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("treats a Calendar URL that mentions gmail.googleapis.com as a Calendar request", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        jsonResponse(429, { error: { code: 429, message: "Quota exceeded" } }),
+      ),
+    );
+
+    const result = googleFetch(
+      "https://www.googleapis.com/calendar/v3/calendars/gmail.googleapis.com/events/event-1",
+      "people-token-a",
+    );
+
+    await expect(result).rejects.toMatchObject({ status: 429 });
+    await expect(result).rejects.not.toBeInstanceOf(GmailQuotaCooldownError);
+    expect(quotaState.rows.get("account@example.com")?.cooldownUntil ?? 0).toBe(
+      0,
+    );
+  });
+
+  it("asks Google Calendar for the events that mention a person", async () => {
+    const fetchMock = vi.fn(async (_url: string) =>
+      jsonResponse(200, { kind: "calendar#events", items: [] }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await calendarListEvents("people-token-a", "primary", {
+      q: "priya@northwind.example",
+      timeMin: "2026-08-28T15:00:00.000Z",
+      timeMax: "2027-01-25T15:00:00.000Z",
+      singleEvents: "true",
+      orderBy: "startTime",
+      maxResults: 250,
+      pageToken: "page 2",
+    });
+
+    const url = new URL(String(fetchMock.mock.calls[0]?.[0]));
+    expect(`${url.origin}${url.pathname}`).toBe(
+      "https://www.googleapis.com/calendar/v3/calendars/primary/events",
+    );
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      q: "priya@northwind.example",
+      timeMin: "2026-08-28T15:00:00.000Z",
+      timeMax: "2027-01-25T15:00:00.000Z",
+      singleEvents: "true",
+      orderBy: "startTime",
+      maxResults: "250",
+      pageToken: "page 2",
+    });
+  });
+
+  it("leaves Gmail's cooldown alone when another Google API is rate limited", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        jsonResponse(429, {
+          error: {
+            code: 429,
+            message: "Quota exceeded for quota metric 'Read requests'",
+          },
+        }),
+      ),
+    );
+
+    const result = googleFetch(
+      "https://people.googleapis.com/v1/people/me?personFields=photos",
+      "people-token-a",
+    );
+
+    await expect(result).rejects.toMatchObject({ status: 429 });
+    await expect(result).rejects.not.toBeInstanceOf(GmailQuotaCooldownError);
+    expect(quotaState.rows.get("account@example.com")?.cooldownUntil ?? 0).toBe(
+      0,
+    );
   });
 
   it("charges the published Gmail unit costs", () => {
@@ -799,7 +1055,7 @@ describe("googleFetch quota handling", () => {
           result.reason instanceof GmailQuotaCooldownError,
       ),
     ).toBe(true);
-    expect(fetchMock).toHaveBeenCalledTimes(6);
+    expect(fetchMock).toHaveBeenCalledTimes(30);
   });
 
   it("increases consecutive 429 cooldowns and carries each through its quota window", async () => {

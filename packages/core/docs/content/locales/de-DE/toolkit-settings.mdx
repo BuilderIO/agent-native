@@ -26,7 +26,7 @@ Seiten-IDs sind stabile URL-Segmente (`/settings/<page>` und `/settings/<page>/<
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
 | Konto        | Profil (`profile`), Einstellungen (`preferences`), Sicherheit (`security`)                                                                                               | Alle                  |
 | Verbindungen | Integrationen (`integrations`, mit `integrations/builder` für Builder.io), API-Schlüssel (`api-keys`)                                                                    | Alle                  |
-| Agent        | Modell (`model`), Anweisungen (`instructions`), Gedächtnis (`memory`), Skills (`skills`), Dateien (`files`), Unteragenten (`sub-agents`)                                 | Alle                  |
+| Agent        | Modell (`model`), Freigaben (`approvals`), Anweisungen (`instructions`), Gedächtnis (`memory`), Skills (`skills`), Dateien (`files`), Unteragenten (`sub-agents`)        | Alle                  |
 | Organisation | Allgemein (`org`), Mitglieder (`members`), Nutzung (`usage`)                                                                                                             | Alle                  |
 | Organisation | Authentifizierung (`auth`), Apps (`apps`), Infrastruktur (`infra`), Auditprotokoll (`audit`)                                                                             | Eigentümer und Admins |
 | App-Name     | Allgemein (`app`), Benachrichtigungen (`notifications`), Automatisierungen (`automations`), Kanäle (`channels`), MCP-Server (`mcp`), Kreativkontext (`creative-context`) | Alle                  |
@@ -170,6 +170,12 @@ Die eigenen Zeilen einer App folgen derselben Regel: Jedes Steuerelement in `gen
 
 Inhaber und Admins nutzen zuerst die Anbieterschlüssel und die Builder.io-Verbindung der Organisation; ihre eigenen dienen als Rückfall. Mitglieder nutzen zuerst ihre eigenen. Beim Speichern eines Schlüssels speichern Inhaber und Admins ihn standardmäßig für die Organisation und können **Persönlich** wählen; Mitglieder speichern persönlich.
 
+### Builder.io von einem eigenen Bildschirm aus verbinden {#builder-connect-flow}
+
+`useBuilderStatus` und `useBuilderConnectFlow` aus `@agent-native/toolkit/app/settings` ermöglichen es einer App, auf einem eigenen Bildschirm eine Builder.io-Verbindungsschaltfläche anzuzeigen. `useBuilderStatus` prüft, ob eine Verbindung eingerichtet ist; `useBuilderConnectFlow` liefert `start()`, das das Verbindungsfenster öffnet.
+
+Rufe `start()` ohne `scope` auf, außer du brauchst genau eine bestimmte Verbindung. Der Server wählt dann nach Rolle, gemäß der Tabelle oben: Inhaber und Admins verbinden für die Organisation, Mitglieder persönlich. Die Übergabe von `scope: "personal"` durch einen Inhaber oder Admin wird abgelehnt. In einer App, in der jeder Nutzer eine Ein-Personen-Organisation besitzt, ist jeder Nutzer Inhaber. Lass `scope` deshalb weg, dann wird die Verbindung jedes Nutzers zur Verbindung seiner Organisation.
+
 ## UX-Standard {#ux-standard}
 
 - Dauerhafte Einstellungen gehören in die Einstellungen. Die Agent-Seitenleiste verlinkt auf eine Seite, statt Einstellungen direkt darin darzustellen.
@@ -185,6 +191,8 @@ Agent-Native verwendet für geeignete Open-Source-Nutzung den offiziellen Token-
 Das Lab zur Nutzung des ChatGPT-Plans ist standardmäßig deaktiviert. Aktiviere es unter **Einstellungen → Labs**.
 
 Lokale Open-Source-Nutzer benötigen weder eine Partnerfreigabe noch eine vorab konfigurierte Client-ID. OpenAI stellt die Client-ID bei der ersten Anmeldung aus; die App verwendet sie bei weiteren Anmeldungen mit demselben ChatGPT-Konto erneut.
+
+Für den Zugriff auf den ChatGPT-Plan ist ein persönliches Konto erforderlich. Lege in der lokalen Entwicklung vor der ersten Anmeldung `access.autoCreateDefaultOrg: false` fest, damit die App für dieses Konto keine Standardorganisation erstellt. Wenn das Konto bereits zu einer Organisation gehört, verwende für den ChatGPT-Plan ein persönliches Konto.
 
 Der Self-Service-Ablauf von OpenAI erfordert einen HTTP-OAuth-Callback unter `127.0.0.1`, einer Loopback-Adresse auf dem Rechner des Nutzers. Deshalb werden gehostete Apps nicht unterstützt, einschließlich der Websites unter `*.agent-native.com`; `localhost` ist kein zulässiger Ersatz für `127.0.0.1`. Die Partnerfreigabe beantragt der Betreiber der gehosteten App, nicht der einzelne Nutzer, über das [Interessenformular](https://openai.com/form/sign-in-with-chatgpt-interest).
 

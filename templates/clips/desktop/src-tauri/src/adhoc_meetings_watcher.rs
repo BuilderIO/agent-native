@@ -1,13 +1,12 @@
-//! Granola-style adhoc Zoom / Teams detection.
+//! Detects native and browser-based ad hoc calls.
 //!
-//! Samples every known call app every few seconds and asks one question: is a
-//! call underway? A live audio input stream held by Zoom or Teams answers yes
-//! wherever their window sits, so detection survives joining a call and then
-//! working in another app — the common case that foreground dwell alone missed
-//! entirely. Foreground dwell remains the fallback for machines whose OS cannot
-//! report input state at all. On a yes, creates a meeting row via
-//! `create-meeting` (matched to a calendar event when one lines up) and shows
-//! the same meeting-notification overlay used for calendar reminders.
+//! Samples supported conferencing apps and browsers every few seconds and asks
+//! whether a call is underway. Native call apps use their process microphone
+//! signal; browser calls also require the focused page to match a supported
+//! provider host. Browser associations persist while the user works in another
+//! app as long as the browser microphone remains active. On confirmation, the
+//! watcher creates a meeting row via `create-meeting` (matched to a calendar
+//! event when one lines up) and shows the existing meeting-notification overlay.
 //!
 //! Reuses `MeetingsWatcherState` session (server URL + cookie + auth token)
 //! so the popover only needs to push credentials once, and its rejection
@@ -18,10 +17,14 @@ use std::collections::HashMap;
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
+#[cfg(feature = "tauri-host")]
 use tauri::{AppHandle, Emitter, Manager};
 
+#[cfg(feature = "tauri-host")]
 use crate::config::{feature_config, MeetingTranscriptionMode};
+#[cfg(feature = "tauri-host")]
 use crate::dlog;
+#[cfg(feature = "tauri-host")]
 use crate::meetings_watcher::{
     find_matching_calendar_meeting, parse_meetings, MeetingItem, MeetingsSessionSnapshot,
     MeetingsWatcherState, Poller, SessionCredentials, CALENDAR_MATCH_WINDOW_MINUTES,
@@ -29,7 +32,60 @@ use crate::meetings_watcher::{
 
 const POLL_SECS: u64 = 2;
 
-const MIC_DWELL: Duration = Duration::from_secs(5);
+/// How strongly a detection identifies a meeting. CoreAudio reports browser
+/// microphone use per process, so a browser candidate identified only by the
+/// focused URL cannot tell the call from another tab using the microphone.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum DetectionEvidence {
+    Strong,
+    BrowserProcessOnly,
+}
+
+impl DetectionEvidence {
+    pub(crate) fn for_browser_candidate(browser_process_mic_only: bool) -> Self {
+        if browser_process_mic_only {
+            Self::BrowserProcessOnly
+        } else {
+            Self::Strong
+        }
+    }
+
+    /// Only strong evidence may start recording without asking.
+    pub(crate) fn allows_auto_start(self) -> bool {
+        self == Self::Strong
+    }
+
+    #[cfg_attr(feature = "tauri-host", allow(dead_code))]
+    pub(crate) fn as_str(self) -> &'static str {
+        match self {
+            Self::Strong => "strong",
+            Self::BrowserProcessOnly => "browserProcessOnly",
+        }
+    }
+}
+
+#[cfg_attr(feature = "tauri-host", allow(dead_code))]
+pub(crate) fn detection_event(
+    platform: &str,
+    evidence: DetectionEvidence,
+    browser_bundle_id: Option<&str>,
+) -> serde_json::Value {
+    match browser_bundle_id {
+        Some(bundle) => serde_json::json!({
+            "platform": platform,
+            "source": "browser",
+            "browserBundleId": bundle,
+            "evidence": evidence.as_str(),
+        }),
+        None => serde_json::json!({
+            "platform": platform,
+            "source": "native",
+            "evidence": evidence.as_str(),
+        }),
+    }
+}
+
+const MIC_DWELL: Duration = Duration::from_secs(3);
 
 const FRONT_DWELL: Duration = Duration::from_secs(9);
 
@@ -55,11 +111,20 @@ const RECONCILE_PAGE_LIMIT: usize = 200;
 
 const RECONCILE_MAX_PAGES: usize = 5;
 
+type BrowserProcessKey = (i32, &'static str);
+
 const STRONG_VC_BUNDLES: &[(&str, &str, &str)] = &[
     ("us.zoom.xos", "zoom", "Zoom meeting detected"),
     ("us.zoom.ZoomClips", "zoom", "Zoom meeting detected"),
     ("com.microsoft.teams2", "teams", "Teams meeting detected"),
     ("com.microsoft.teams", "teams", "Teams meeting detected"),
+];
+
+const BROWSER_PLATFORM_TITLES: &[(&str, &str)] = &[
+    ("meet", "Google Meet meeting detected"),
+    ("teams", "Teams meeting detected"),
+    ("zoom", "Zoom meeting detected"),
+    ("webex", "Webex meeting detected"),
 ];
 
 #[derive(Default)]
@@ -72,10 +137,12 @@ struct AdhocMeetingsWatcherInner {
     prompt_cooldown_until: HashMap<String, i64>,
     dismissed_until: HashMap<String, i64>,
     evidence: HashMap<String, CallEvidence>,
+    browser_associations: HashMap<&'static str, BrowserCallAssociation>,
     session_notified: HashMap<String, bool>,
     create_in_doubt_since: HashMap<String, i64>,
 }
 
+#[cfg(feature = "tauri-host")]
 #[derive(Debug)]
 enum CreateFailure {
     NotCommitted(String),
@@ -84,6 +151,7 @@ enum CreateFailure {
     Unauthorized(String),
 }
 
+#[cfg(feature = "tauri-host")]
 impl CreateFailure {
     fn message(&self) -> &str {
         match self {
@@ -98,12 +166,14 @@ impl CreateFailure {
     }
 }
 
+#[cfg(feature = "tauri-host")]
 #[derive(Debug)]
 enum LookupError {
     Unauthorized,
     Other(String),
 }
 
+#[cfg(feature = "tauri-host")]
 impl std::fmt::Display for LookupError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
@@ -113,6 +183,7 @@ impl std::fmt::Display for LookupError {
     }
 }
 
+#[cfg(feature = "tauri-host")]
 fn is_auth_rejection(status: reqwest::StatusCode) -> bool {
     status == reqwest::StatusCode::UNAUTHORIZED || status == reqwest::StatusCode::FORBIDDEN
 }
@@ -122,6 +193,29 @@ enum CallState {
     Live,
     Pending,
     Idle,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct BrowserCallCandidate {
+    pid: i32,
+    bundle_id: &'static str,
+    platform: &'static str,
+}
+
+#[derive(Debug, Clone)]
+struct BrowserCallAssociation {
+    pid: i32,
+    bundle_id: &'static str,
+    platform: &'static str,
+    evidence: CallEvidence,
+}
+
+#[derive(Debug, Default)]
+struct BrowserCallUpdates {
+    live_platforms: Vec<&'static str>,
+    live_browser_bundle_ids: HashMap<&'static str, &'static str>,
+    ended_platforms: Vec<&'static str>,
+    abstained_platforms: Vec<&'static str>,
 }
 
 #[derive(Debug, Default, Clone, Copy)]
@@ -303,6 +397,7 @@ impl AdhocMeetingsWatcherInner {
 
     fn clear_tracking(&mut self, now_ts: i64) {
         self.evidence.clear();
+        self.browser_associations.clear();
         self.create_in_doubt_since.clear();
         let notified: Vec<String> = self.session_notified.drain().map(|(p, _)| p).collect();
         for platform in notified {
@@ -348,8 +443,186 @@ impl AdhocMeetingsWatcherInner {
                 .copied()
                 .unwrap_or(false)
     }
+
+    fn browser_processes(&self) -> Vec<BrowserProcessKey> {
+        self.browser_associations
+            .values()
+            .map(|association| (association.pid, association.bundle_id))
+            .collect()
+    }
+
+    fn observe_browser_calls(
+        &mut self,
+        now: Instant,
+        candidate: Option<BrowserCallCandidate>,
+        mic_by_process: &HashMap<BrowserProcessKey, Option<bool>>,
+    ) -> BrowserCallUpdates {
+        if let Some(candidate) = candidate.filter(|candidate| {
+            mic_by_process
+                .get(&(candidate.pid, candidate.bundle_id))
+                .copied()
+                .flatten()
+                == Some(true)
+        }) {
+            self.browser_associations.retain(|platform, association| {
+                *platform == candidate.platform
+                    || association.pid != candidate.pid
+                    || association.bundle_id != candidate.bundle_id
+            });
+            let association = self
+                .browser_associations
+                .entry(candidate.platform)
+                .or_insert_with(|| BrowserCallAssociation {
+                    pid: candidate.pid,
+                    bundle_id: candidate.bundle_id,
+                    platform: candidate.platform,
+                    evidence: CallEvidence::default(),
+                });
+            if association.pid != candidate.pid || association.bundle_id != candidate.bundle_id {
+                *association = BrowserCallAssociation {
+                    pid: candidate.pid,
+                    bundle_id: candidate.bundle_id,
+                    platform: candidate.platform,
+                    evidence: CallEvidence::default(),
+                };
+            }
+        }
+
+        let mut updates = BrowserCallUpdates::default();
+        let mut expired = Vec::new();
+        for (platform, association) in &mut self.browser_associations {
+            let mic = mic_by_process
+                .get(&(association.pid, association.bundle_id))
+                .copied()
+                .flatten();
+            association.evidence.observe(now, mic, false);
+
+            if association.evidence.take_call_ended() {
+                updates.ended_platforms.push(*platform);
+                expired.push(*platform);
+                continue;
+            }
+            if association.evidence.take_mic_abstained() {
+                updates.abstained_platforms.push(*platform);
+                expired.push(*platform);
+                continue;
+            }
+            if mic != Some(true) && !association.evidence.mic_is_authoritative(now) {
+                expired.push(*platform);
+                continue;
+            }
+            if association.evidence.classify(now, mic, false) == CallState::Live {
+                updates.live_platforms.push(association.platform);
+                updates
+                    .live_browser_bundle_ids
+                    .insert(association.platform, association.bundle_id);
+            }
+        }
+        for platform in expired {
+            self.browser_associations.remove(platform);
+        }
+        updates
+    }
 }
 
+#[cfg(not(feature = "tauri-host"))]
+#[derive(Default)]
+pub(crate) struct DetectionEngine {
+    inner: AdhocMeetingsWatcherInner,
+}
+
+#[cfg(not(feature = "tauri-host"))]
+impl DetectionEngine {
+    pub(crate) fn observe_native(
+        &mut self,
+        now: Instant,
+        platform: &str,
+        mic: Option<bool>,
+        frontmost: bool,
+    ) -> Option<String> {
+        let now_ts = chrono::Utc::now().timestamp();
+        self.inner.retain_live_cooldowns(now_ts);
+        let evidence = self.inner.evidence.entry(platform.to_string()).or_default();
+        evidence.observe(now, mic, frontmost);
+        let call_state = evidence.classify(now, mic, frontmost);
+        let ended = evidence.take_call_ended();
+        let abstained = evidence.take_mic_abstained();
+        let mic_live = evidence.mic_live(now, mic);
+        let authoritative = evidence.mic_is_authoritative(now);
+        if ended {
+            self.inner.end_call_session(platform);
+        }
+        if abstained || (!mic_live && !frontmost && !authoritative) {
+            self.inner.session_notified.remove(platform);
+        }
+        if call_state == CallState::Live && !self.inner.is_suppressed(platform, now_ts) {
+            self.inner.note_prompted(platform, now_ts);
+            return Some(platform.to_string());
+        }
+        None
+    }
+
+    #[cfg(target_os = "macos")]
+    pub(crate) fn sample(&mut self, now: Instant) -> Vec<serde_json::Value> {
+        let (context, _) = crate::accessibility::macos::active_window_context_with_pid_impl();
+        let front = context.bundle_id.as_deref();
+        let front_platform = front
+            .and_then(match_vc_bundle)
+            .map(|(platform, _)| platform);
+        let candidate = active_browser_candidate(front);
+        let mut events = Vec::new();
+        for (platform, _) in platform_titles() {
+            let mic =
+                crate::call_activity::call_app_uses_microphone(&bundles_for_platform(platform));
+            if let Some(platform) =
+                self.observe_native(now, platform, mic, front_platform == Some(platform))
+            {
+                events.push(detection_event(&platform, DetectionEvidence::Strong, None));
+            }
+        }
+        let mut processes = self.inner.browser_processes();
+        if let Some(candidate) = candidate {
+            processes.push((candidate.pid, candidate.bundle_id));
+        }
+        processes.sort_unstable();
+        processes.dedup();
+        let microphones = processes
+            .into_iter()
+            .map(|(pid, bundle)| {
+                (
+                    (pid, bundle),
+                    crate::call_activity::call_process_uses_microphone(pid, bundle),
+                )
+            })
+            .collect();
+        let updates = self
+            .inner
+            .observe_browser_calls(now, candidate, &microphones);
+        for platform in updates.ended_platforms {
+            self.inner.end_call_session(platform);
+        }
+        for platform in updates.abstained_platforms {
+            self.inner.session_notified.remove(platform);
+        }
+        let now_ts = chrono::Utc::now().timestamp();
+        for platform in updates.live_platforms {
+            if !self.inner.is_suppressed(platform, now_ts) {
+                self.inner.note_prompted(platform, now_ts);
+                events.push(detection_event(
+                    platform,
+                    DetectionEvidence::BrowserProcessOnly,
+                    updates
+                        .live_browser_bundle_ids
+                        .get(platform)
+                        .copied(),
+                ));
+            }
+        }
+        events
+    }
+}
+
+#[cfg(feature = "tauri-host")]
 pub fn refresh_dismissal_suppression(app: &AppHandle, platform: &str) -> Result<(), String> {
     let platform = platform.trim().to_lowercase();
     if platform.is_empty() {
@@ -363,6 +636,7 @@ pub fn refresh_dismissal_suppression(app: &AppHandle, platform: &str) -> Result<
     Ok(())
 }
 
+#[cfg(feature = "tauri-host")]
 pub fn spawn_watcher(app: AppHandle) {
     use std::sync::OnceLock;
     static STARTED: OnceLock<()> = OnceLock::new();
@@ -374,6 +648,7 @@ pub fn spawn_watcher(app: AppHandle) {
     });
 }
 
+#[cfg(feature = "tauri-host")]
 async fn run_watcher(app: AppHandle) {
     let mut interval = tokio::time::interval(Duration::from_secs(POLL_SECS));
     interval.tick().await;
@@ -420,12 +695,69 @@ fn bundles_for_platform(platform: &str) -> Vec<String> {
         .collect()
 }
 
+fn platform_for_browser_host(host: &str) -> Option<&'static str> {
+    let host = host.trim_end_matches('.').to_ascii_lowercase();
+    match host.as_str() {
+        "meet.google.com" => Some("meet"),
+        "teams.microsoft.com" | "teams.live.com" => Some("teams"),
+        _ if is_provider_host(&host, "zoom.us")
+            || is_provider_host(&host, "zoom.com")
+            || is_provider_host(&host, "zoomgov.com") =>
+        {
+            Some("zoom")
+        }
+        _ if is_provider_host(&host, "webex.com") || is_provider_host(&host, "webex.us") => {
+            Some("webex")
+        }
+        _ => None,
+    }
+}
+
+fn is_provider_host(host: &str, domain: &str) -> bool {
+    host == domain || host.ends_with(&format!(".{domain}"))
+}
+
+fn platform_for_browser_url(url: &str) -> Option<&'static str> {
+    let url = url::Url::parse(url).ok()?;
+    if url.scheme() != "https"
+        || !url.username().is_empty()
+        || url.password().is_some()
+        || url.port().is_some()
+    {
+        return None;
+    }
+    platform_for_browser_host(url.host_str()?)
+}
+
+#[cfg(target_os = "macos")]
+fn active_browser_candidate(frontmost_bundle_id: Option<&str>) -> Option<BrowserCallCandidate> {
+    let bundle_id = crate::call_activity::supported_browser_bundle_id(frontmost_bundle_id?)?;
+    let (context, pid) = crate::accessibility::macos::active_window_context_with_pid_impl();
+    let pid = pid?;
+    if !context
+        .bundle_id
+        .as_deref()
+        .is_some_and(|owner| owner.eq_ignore_ascii_case(bundle_id))
+    {
+        return None;
+    }
+    let fingerprint = crate::accessibility::macos::semantic_fingerprint_for_pid_impl(pid)?;
+    let url = fingerprint.document?.url?;
+    Some(BrowserCallCandidate {
+        pid,
+        bundle_id,
+        platform: platform_for_browser_url(&url)?,
+    })
+}
+
+#[cfg(feature = "tauri-host")]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct AdhocNotificationPlan {
     show_widget: bool,
     auto_start: bool,
 }
 
+#[cfg(feature = "tauri-host")]
 fn adhoc_notification_plan(config: &crate::config::FeatureConfig) -> AdhocNotificationPlan {
     let auto_start = config.meeting_transcription_mode == MeetingTranscriptionMode::Auto;
     AdhocNotificationPlan {
@@ -436,6 +768,27 @@ fn adhoc_notification_plan(config: &crate::config::FeatureConfig) -> AdhocNotifi
     }
 }
 
+#[cfg(feature = "tauri-host")]
+fn adhoc_notification_plan_for_evidence(
+    config: &crate::config::FeatureConfig,
+    browser_process_mic_only: bool,
+) -> AdhocNotificationPlan {
+    let plan = adhoc_notification_plan(config);
+    // Auto mode must ask before recording a candidate identified only by the
+    // focused URL.
+    if !DetectionEvidence::for_browser_candidate(browser_process_mic_only).allows_auto_start()
+        && plan.auto_start
+    {
+        AdhocNotificationPlan {
+            show_widget: true,
+            auto_start: false,
+        }
+    } else {
+        plan
+    }
+}
+
+#[cfg(feature = "tauri-host")]
 async fn tick_once(app: &AppHandle, client: &reqwest::Client) -> Result<(), String> {
     let config = feature_config(app);
     if !config.meetings_enabled {
@@ -463,7 +816,7 @@ async fn tick_once(app: &AppHandle, client: &reqwest::Client) -> Result<(), Stri
     }
 }
 
-#[cfg(target_os = "macos")]
+#[cfg(all(feature = "tauri-host", target_os = "macos"))]
 async fn tick_macos(
     app: &AppHandle,
     client: &reqwest::Client,
@@ -483,10 +836,31 @@ async fn tick_macos(
 
     let front = crate::util::frontmost_bundle_id();
     let front_platform = front.as_deref().and_then(match_vc_bundle).map(|(p, _)| p);
+    let browser_candidate = active_browser_candidate(front.as_deref());
     let now = Instant::now();
     let now_ts = chrono::Utc::now().timestamp();
 
-    let mut confirmed: Option<(&'static str, &'static str)> = None;
+    let mut browser_processes = {
+        let state = app
+            .try_state::<AdhocMeetingsWatcherState>()
+            .ok_or_else(|| "no AdhocMeetingsWatcherState".to_string())?;
+        let g = state.inner.lock().map_err(|e| e.to_string())?;
+        g.browser_processes()
+    };
+    if let Some(candidate) = browser_candidate {
+        browser_processes.push((candidate.pid, candidate.bundle_id));
+    }
+    browser_processes.sort_unstable();
+    browser_processes.dedup();
+    let browser_mic_by_process: HashMap<BrowserProcessKey, Option<bool>> = browser_processes
+        .into_iter()
+        .map(|(pid, bundle_id)| {
+            let mic = crate::call_activity::call_process_uses_microphone(pid, bundle_id);
+            ((pid, bundle_id), mic)
+        })
+        .collect();
+
+    let mut confirmed: Option<(&'static str, &'static str, Option<&'static str>)> = None;
     let mut deferred: Vec<&'static str> = Vec::new();
     for (platform, fallback) in platform_titles() {
         let mic = crate::call_activity::call_app_uses_microphone(&bundles_for_platform(platform));
@@ -522,14 +896,53 @@ async fn tick_macos(
 
         if call_state == CallState::Live && !g.is_suppressed(platform, now_ts) {
             if confirmed.is_none() {
-                confirmed = Some((platform, fallback));
+                confirmed = Some((platform, fallback, None));
             } else {
                 deferred.push(platform);
             }
         }
     }
 
-    let Some((platform, fallback_title)) = confirmed else {
+    let browser_confirmed = {
+        let state = app
+            .try_state::<AdhocMeetingsWatcherState>()
+            .ok_or_else(|| "no AdhocMeetingsWatcherState".to_string())?;
+        let mut g = state.inner.lock().map_err(|e| e.to_string())?;
+        g.retain_live_cooldowns(now_ts);
+        let updates = g.observe_browser_calls(now, browser_candidate, &browser_mic_by_process);
+        for platform in &updates.ended_platforms {
+            g.end_call_session(platform);
+        }
+        for platform in &updates.abstained_platforms {
+            g.session_notified.remove(*platform);
+        }
+        updates
+            .live_platforms
+            .into_iter()
+            .filter(|platform| !g.is_suppressed(platform, now_ts))
+            .filter_map(|platform| {
+                BROWSER_PLATFORM_TITLES
+                    .iter()
+                    .find(|(known, _)| *known == platform)
+                    .map(|(_, title)| {
+                        (
+                            platform,
+                            *title,
+                            updates.live_browser_bundle_ids.get(platform).copied(),
+                        )
+                    })
+            })
+            .collect::<Vec<_>>()
+    };
+    for (platform, title, browser_bundle_id) in browser_confirmed {
+        if confirmed.is_none() {
+            confirmed = Some((platform, title, browser_bundle_id));
+        } else {
+            deferred.push(platform);
+        }
+    }
+
+    let Some((platform, fallback_title, browser_bundle_id)) = confirmed else {
         return Ok(());
     };
 
@@ -615,7 +1028,7 @@ async fn tick_macos(
     let AdhocNotificationPlan {
         show_widget,
         auto_start,
-    } = adhoc_notification_plan(config);
+    } = adhoc_notification_plan_for_evidence(config, browser_bundle_id.is_some());
 
     // Awaited, not spawned. `meetings:hide-notification` is dropped by the
     // overlay unless it already holds the matching payload, so auto-start
@@ -647,6 +1060,7 @@ async fn tick_macos(
             Some(notify_platform),
             Some(auto_start),
             meeting.source.clone().or_else(|| Some("adhoc".to_string())),
+            browser_bundle_id.map(str::to_string),
         )
         .await
         {
@@ -664,6 +1078,8 @@ async fn tick_macos(
             serde_json::json!({
                 "meetingId": meeting.id,
                 "joinUrl": meeting.join_url,
+                "platform": platform,
+                "browserBundleId": browser_bundle_id,
                 "reason": "adhoc-auto",
                 "scheduledStart": meeting.scheduled_start,
             }),
@@ -673,7 +1089,7 @@ async fn tick_macos(
     Ok(())
 }
 
-#[cfg(test)]
+#[cfg(all(test, feature = "tauri-host"))]
 mod tests {
     use super::*;
 
@@ -707,6 +1123,165 @@ mod tests {
         assert!(!teams.iter().any(|id| id.contains("zoom")));
 
         assert!(bundles_for_platform("webex").is_empty());
+    }
+
+    #[test]
+    fn browser_meeting_hosts_require_an_exact_provider_domain() {
+        for (url, platform) in [
+            ("https://meet.google.com/abc-defg-hij", "meet"),
+            ("https://teams.microsoft.com/v2/", "teams"),
+            ("https://teams.live.com/meet/123", "teams"),
+            ("https://zoom.us/wc/123/join", "zoom"),
+            ("https://us02web.zoom.us/j/123", "zoom"),
+            ("https://customer.webex.com/meet/alex", "webex"),
+            ("https://webex.us/meet/alex", "webex"),
+        ] {
+            assert_eq!(platform_for_browser_url(url), Some(platform), "{url}");
+        }
+
+        for url in [
+            "http://meet.google.com/abc-defg-hij",
+            "https://meet.google.com.attacker.test/abc-defg-hij",
+            "https://teams.microsoft.com.attacker.test/meet/123",
+            "https://zoom.us.attacker.test/j/123",
+            "https://notzoom.us/j/123",
+            "https://webex.com.attacker.test/meet/alex",
+            "https://webex.com:8443/meet/alex",
+            "not a url",
+        ] {
+            assert_eq!(platform_for_browser_url(url), None, "{url}");
+        }
+    }
+
+    fn browser_mic(pid: i32, state: Option<bool>) -> HashMap<BrowserProcessKey, Option<bool>> {
+        HashMap::from([((pid, "com.google.chrome"), state)])
+    }
+
+    #[test]
+    fn a_browser_microphone_without_a_matched_meeting_host_is_not_associated() {
+        let now = Instant::now();
+        let mut state = AdhocMeetingsWatcherInner::default();
+        let mic = browser_mic(1234, Some(true));
+
+        let updates = state.observe_browser_calls(now, None, &mic);
+
+        assert!(state.browser_associations.is_empty());
+        assert!(updates.live_platforms.is_empty());
+    }
+
+    #[test]
+    fn a_different_browser_process_cannot_supply_candidate_microphone_evidence() {
+        let now = Instant::now();
+        let candidate = BrowserCallCandidate {
+            pid: 1234,
+            bundle_id: "com.google.chrome",
+            platform: "meet",
+        };
+        let other_process_mic = browser_mic(5678, Some(true));
+        let unknown_candidate_mic = browser_mic(candidate.pid, None);
+        let mut state = AdhocMeetingsWatcherInner::default();
+
+        state.observe_browser_calls(now, Some(candidate), &other_process_mic);
+        state.observe_browser_calls(now, Some(candidate), &unknown_candidate_mic);
+
+        assert!(state.browser_associations.is_empty());
+    }
+
+    #[test]
+    fn a_different_browser_process_cannot_keep_an_association_alive() {
+        let start = Instant::now();
+        let candidate = BrowserCallCandidate {
+            pid: 1234,
+            bundle_id: "com.google.chrome",
+            platform: "meet",
+        };
+        let own_mic = browser_mic(candidate.pid, Some(true));
+        let mut state = AdhocMeetingsWatcherInner::default();
+
+        state.observe_browser_calls(start, Some(candidate), &own_mic);
+        state.observe_browser_calls(start + Duration::from_secs(2), None, &own_mic);
+        state.observe_browser_calls(start + Duration::from_secs(4), None, &own_mic);
+
+        let foreign_process_mic = HashMap::from([
+            ((candidate.pid, candidate.bundle_id), Some(false)),
+            ((5678, candidate.bundle_id), Some(true)),
+        ]);
+        state.observe_browser_calls(start + Duration::from_secs(5), None, &foreign_process_mic);
+        let ended = state.observe_browser_calls(
+            start + Duration::from_secs(5) + CALL_END,
+            None,
+            &foreign_process_mic,
+        );
+
+        assert_eq!(ended.ended_platforms, vec!["meet"]);
+        assert!(state.browser_associations.is_empty());
+    }
+
+    #[test]
+    fn browser_association_survives_app_switch_while_its_mic_is_active() {
+        let start = Instant::now();
+        let candidate = BrowserCallCandidate {
+            pid: 1234,
+            bundle_id: "com.google.chrome",
+            platform: "meet",
+        };
+        let mic = browser_mic(candidate.pid, Some(true));
+        let mut state = AdhocMeetingsWatcherInner::default();
+
+        let first = state.observe_browser_calls(start, Some(candidate), &mic);
+        assert!(first.live_platforms.is_empty());
+        assert_eq!(state.browser_associations["meet"].pid, candidate.pid);
+
+        let second = state.observe_browser_calls(start + Duration::from_secs(2), None, &mic);
+        assert!(second.live_platforms.is_empty());
+        assert!(state.browser_associations.contains_key("meet"));
+
+        let third = state.observe_browser_calls(start + Duration::from_secs(4), None, &mic);
+        assert_eq!(third.live_platforms, vec!["meet"]);
+        assert_eq!(
+            third.live_browser_bundle_ids.get("meet"),
+            Some(&candidate.bundle_id)
+        );
+        assert_eq!(state.browser_associations["meet"].pid, candidate.pid);
+
+        let mic_stopped = browser_mic(candidate.pid, Some(false));
+        let still_active =
+            state.observe_browser_calls(start + Duration::from_secs(5), None, &mic_stopped);
+        assert!(still_active.ended_platforms.is_empty());
+        assert!(state.browser_associations.contains_key("meet"));
+
+        let ended = state.observe_browser_calls(
+            start + Duration::from_secs(5) + CALL_END,
+            None,
+            &mic_stopped,
+        );
+        assert_eq!(ended.ended_platforms, vec!["meet"]);
+        assert!(state.browser_associations.is_empty());
+    }
+
+    #[test]
+    fn browser_provider_change_replaces_the_same_process_association() {
+        let start = Instant::now();
+        let meet = BrowserCallCandidate {
+            pid: 1234,
+            bundle_id: "com.google.chrome",
+            platform: "meet",
+        };
+        let zoom = BrowserCallCandidate {
+            platform: "zoom",
+            ..meet
+        };
+        let mic = browser_mic(meet.pid, Some(true));
+        let mut state = AdhocMeetingsWatcherInner::default();
+
+        state.observe_browser_calls(start, Some(meet), &mic);
+        state.observe_browser_calls(start + Duration::from_secs(1), Some(zoom), &mic);
+
+        assert!(!state.browser_associations.contains_key("meet"));
+        assert!(state.browser_associations.contains_key("zoom"));
+
+        let updates = state.observe_browser_calls(start + Duration::from_secs(5), None, &mic);
+        assert_eq!(updates.live_platforms, vec!["zoom"]);
     }
 
     fn ago(now: Instant, secs: u64) -> Instant {
@@ -746,6 +1321,25 @@ mod tests {
             evidence.classify(now, Some(true), false),
             CallState::Pending
         );
+    }
+
+    #[test]
+    fn mic_dwell_confirms_after_multiple_samples_and_three_seconds() {
+        let start = Instant::now();
+        let mut evidence = CallEvidence::default();
+        evidence.observe(start, Some(true), false);
+        evidence.observe(start + Duration::from_secs(2), Some(true), false);
+        assert_eq!(
+            evidence.classify(start + Duration::from_secs(2), Some(true), false),
+            CallState::Pending
+        );
+
+        evidence.observe(start + Duration::from_secs(3), Some(true), false);
+        assert_eq!(
+            evidence.classify(start + Duration::from_secs(3), Some(true), false),
+            CallState::Live
+        );
+        assert_eq!(MIC_DWELL, Duration::from_secs(3));
     }
 
     #[test]
@@ -1498,6 +2092,28 @@ mod tests {
     }
 
     #[test]
+    fn auto_mode_asks_before_starting_a_browser_process_candidate() {
+        let plan = adhoc_notification_plan_for_evidence(
+            &config_with(MeetingTranscriptionMode::Auto, false),
+            true,
+        );
+
+        assert!(plan.show_widget);
+        assert!(!plan.auto_start);
+    }
+
+    #[test]
+    fn auto_mode_still_starts_native_meeting_candidates() {
+        let plan = adhoc_notification_plan_for_evidence(
+            &config_with(MeetingTranscriptionMode::Auto, false),
+            false,
+        );
+
+        assert!(plan.show_widget);
+        assert!(plan.auto_start);
+    }
+
+    #[test]
     fn auto_mode_prompts_and_starts() {
         let plan = adhoc_notification_plan(&config_with(MeetingTranscriptionMode::Auto, false));
         assert!(plan.show_widget);
@@ -1539,6 +2155,7 @@ mod tests {
     }
 }
 
+#[cfg(feature = "tauri-host")]
 fn reset_evidence(app: &AppHandle) {
     if let Some(state) = app.try_state::<AdhocMeetingsWatcherState>() {
         if let Ok(mut g) = state.inner.lock() {
@@ -1547,6 +2164,7 @@ fn reset_evidence(app: &AppHandle) {
     }
 }
 
+#[cfg(feature = "tauri-host")]
 async fn create_adhoc_meeting(
     app: &AppHandle,
     client: &reqwest::Client,
@@ -1607,10 +2225,12 @@ async fn create_adhoc_meeting(
     }
 
     let url = format!("{}/_agent-native/actions/create-meeting", server_url);
-    let row_title = if platform == "zoom" {
-        "Zoom meeting"
-    } else {
-        "Teams meeting"
+    let row_title = match platform {
+        "zoom" => "Zoom meeting",
+        "teams" => "Teams meeting",
+        "meet" => "Google Meet meeting",
+        "webex" => "Webex meeting",
+        _ => "Meeting",
     };
     let scheduled_start = chrono::Utc::now().to_rfc3339();
     let body = serde_json::json!({
@@ -1681,6 +2301,7 @@ async fn create_adhoc_meeting(
     })
 }
 
+#[cfg(feature = "tauri-host")]
 async fn find_recent_adhoc_meeting(
     app: &AppHandle,
     client: &reqwest::Client,
@@ -1717,6 +2338,7 @@ async fn find_recent_adhoc_meeting(
     )))
 }
 
+#[cfg(feature = "tauri-host")]
 async fn fetch_agenda_page(
     app: &AppHandle,
     client: &reqwest::Client,
@@ -1770,6 +2392,7 @@ async fn fetch_agenda_page(
     })
 }
 
+#[cfg(feature = "tauri-host")]
 fn reconcile_window_was_covered(meetings: &[MeetingItem], now_ts: i64) -> bool {
     if meetings.len() < RECONCILE_PAGE_LIMIT {
         return true;
@@ -1783,6 +2406,7 @@ fn reconcile_window_was_covered(meetings: &[MeetingItem], now_ts: i64) -> bool {
     newest.is_some_and(|newest| newest >= now_ts + RECONCILE_SKEW_SECS)
 }
 
+#[cfg(feature = "tauri-host")]
 fn pick_recent_adhoc_meeting(
     meetings: &[MeetingItem],
     platform: &str,
@@ -1810,6 +2434,7 @@ fn pick_recent_adhoc_meeting(
         .map(|(_, m)| m.clone())
 }
 
+#[cfg(feature = "tauri-host")]
 async fn find_calendar_meeting(
     app: &AppHandle,
     client: &reqwest::Client,
@@ -1859,6 +2484,7 @@ async fn find_calendar_meeting(
     ))
 }
 
+#[cfg(feature = "tauri-host")]
 fn extract_meeting_id(body: &serde_json::Value) -> Option<String> {
     let meeting = body
         .get("result")
@@ -1869,4 +2495,38 @@ fn extract_meeting_id(body: &serde_json::Value) -> Option<String> {
         .and_then(|m| m.get("id"))
         .and_then(|id| id.as_str())
         .map(|s| s.to_string())
+}
+
+#[cfg(test)]
+mod evidence_tests {
+    use super::*;
+
+    #[test]
+    fn only_strong_evidence_may_auto_start() {
+        assert!(DetectionEvidence::Strong.allows_auto_start());
+        assert!(!DetectionEvidence::BrowserProcessOnly.allows_auto_start());
+        assert_eq!(
+            DetectionEvidence::for_browser_candidate(true),
+            DetectionEvidence::BrowserProcessOnly
+        );
+        assert_eq!(
+            DetectionEvidence::for_browser_candidate(false),
+            DetectionEvidence::Strong
+        );
+    }
+
+    #[test]
+    fn helper_events_carry_the_evidence_strength() {
+        let native = detection_event("zoom", DetectionEvidence::Strong, None);
+        assert_eq!(native["source"], "native");
+        assert_eq!(native["evidence"], "strong");
+        let browser = detection_event(
+            "google_meet",
+            DetectionEvidence::BrowserProcessOnly,
+            Some("com.google.Chrome"),
+        );
+        assert_eq!(browser["source"], "browser");
+        assert_eq!(browser["browserBundleId"], "com.google.Chrome");
+        assert_eq!(browser["evidence"], "browserProcessOnly");
+    }
 }

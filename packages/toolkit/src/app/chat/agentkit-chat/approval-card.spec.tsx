@@ -17,26 +17,23 @@ import { CoreAgentKitApproval } from "./approval-card.js";
 import { CoreAgentKitRoot } from "./root.js";
 
 vi.mock("@agent-native/core/client/i18n", () => ({
+  useFormatters: () => ({ formatDate: (date: Date) => date.toISOString() }),
   useT: () => (key: string, options?: Record<string, unknown>) =>
     key === "agentChat.approval.question"
       ? `Approve to run ${String(options?.tool)}?`
-      : key === "agentChat.approval.releaseSummary"
-        ? `Release ${String(options?.release)} to ${String(options?.environment)}`
-        : key === "agentChat.approval.releaseSummaryWithoutEnvironment"
-          ? `Release ${String(options?.release)}`
-          : key === "agentChat.approval.editPrompt"
-            ? "Ask me how I want to revise this action before trying again."
-            : key === "agentChat.approval.action"
-              ? "the requested action"
-              : key === "agentChat.approval.approve"
-                ? "Approve"
-                : key === "agentChat.approval.deny"
-                  ? "Deny"
-                  : key === "agentChat.approval.edit"
-                    ? "Edit"
-                    : key === "agentChat.approval.pending"
-                      ? "Approval needed"
-                      : key,
+      : key === "agentChat.approval.editPrompt"
+        ? "Ask me how I want to revise this action before trying again."
+        : key === "agentChat.approval.action"
+          ? "the requested action"
+          : key === "agentChat.approval.approve"
+            ? "Approve"
+            : key === "agentChat.approval.deny"
+              ? "Deny"
+              : key === "agentChat.approval.edit"
+                ? "Edit"
+                : key === "agentChat.approval.pending"
+                  ? "Approval needed"
+                  : key,
 }));
 
 const request: AgentApprovalRequest = {
@@ -163,7 +160,7 @@ describe("CoreAgentKitApproval", () => {
     expect(container.textContent).not.toContain("PRIVATE MESSAGE BODY");
   });
 
-  it("summarizes an allowlisted release target without exposing other inputs", () => {
+  it("uses the tool name when a release has no action label", () => {
     const client = new AgentKitClient({ transport: createTransport() });
     renderApproval(client, {
       ...request,
@@ -178,9 +175,11 @@ describe("CoreAgentKitApproval", () => {
     });
 
     expect(container.textContent).toContain(
-      "Release agentkit-acceptance to production",
+      "Approve to run accept agentkit release?",
     );
     expect(container.textContent).not.toContain("SECRET_RAW_ARGS");
+    expect(container.textContent).not.toContain("agentkit-acceptance");
+    expect(container.textContent).not.toContain("production");
   });
 
   it("omits an invalid release target from the approval summary", () => {
@@ -370,7 +369,7 @@ describe("CoreAgentKitApproval", () => {
     );
 
     expect(markup).toContain("agentkit-transcript");
-    expect(markup).toContain('class="agentkit-approval"');
+    expect(markup).toContain('class="agentkit-approval ');
     expect(markup).toContain("Approve to run send email?");
     expect(markup).toContain("Approve");
     expect(markup).toContain("Deny");
@@ -390,6 +389,41 @@ describe("CoreAgentKitApproval", () => {
     );
     expect(customMarkup).toContain("Custom approval slot");
     expect(customMarkup).not.toContain("Edit");
+  });
+
+  it("localizes the default prompt for choice approvals", async () => {
+    const choice: AgentApprovalRequest = {
+      id: "choice-1",
+      title: "Choose a destination",
+      kind: "choice",
+      options: [{ id: "staging", label: "Staging" }],
+    };
+    const client = new AgentKitClient({
+      transport: createTransport({
+        async getThreadSnapshot() {
+          return {
+            id: "thread-1",
+            createdAt: "2026-09-27T00:00:00.000Z",
+            updatedAt: "2026-09-27T00:00:00.000Z",
+            messages: [],
+            approvals: [
+              { request: choice, status: "pending", runId: "pending-run" },
+            ],
+          };
+        },
+      }),
+    });
+    await client.loadThread("thread-1");
+
+    const markup = renderToStaticMarkup(
+      <CoreAgentKitRoot controller={client} threadId="thread-1" load="manual">
+        <AgentKitChat composer={false} />
+      </CoreAgentKitRoot>,
+    );
+
+    expect(markup).toContain("agentChat.approval.submit");
+    expect(markup).toContain("agentChat.approval.other");
+    expect(markup).toContain("agentChat.approval.answerPending");
   });
 
   it("keeps choice and input approvals on AgentKit's existing prompt", () => {
@@ -413,6 +447,10 @@ describe("CoreAgentKitApproval", () => {
       kind: "input",
       input: { id: "title", label: "Title" },
     });
-    expect(container.querySelector(".agentkit-approval-input")).not.toBeNull();
+    const input = container.querySelector<HTMLInputElement>(".input input");
+    expect(input?.type).toBe("text");
+    const label = container.querySelector("label");
+    expect(label?.textContent).toBe("Title");
+    expect(label?.htmlFor).toBe(input?.id);
   });
 });

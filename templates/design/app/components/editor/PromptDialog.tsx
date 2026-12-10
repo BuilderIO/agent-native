@@ -1,5 +1,5 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
-import { appBasePath } from "@agent-native/core/client/api-path";
+import { appApiPath } from "@agent-native/core/client/api-path";
 import { useT } from "@agent-native/core/client/i18n";
 import { useOrg } from "@agent-native/core/client/org";
 import {
@@ -15,55 +15,48 @@ import { AgentMark } from "@agent-native/toolkit/app/shared";
 import { LazyChunkErrorBoundary } from "@agent-native/toolkit/app/shared";
 import { LazyChunkRetryFallback } from "@agent-native/toolkit/app/shared";
 import { useEagerFileUploads } from "@agent-native/toolkit/composer/use-eager-file-uploads";
-import {
-  IconApps,
-  IconArtboard,
-  IconBrain,
-  IconPalette,
-  IconPlus,
-} from "@tabler/icons-react";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { ColorWheelIcon, ViewGridIcon } from "@radix-ui/react-icons";
+import { IconArtboard } from "@tabler/icons-react";
 import {
   lazy,
   Suspense,
   type ComponentType,
+  type ReactNode,
   useState,
   useEffect,
   useCallback,
   useMemo,
   useRef,
 } from "react";
-import { toast } from "sonner";
 
 import {
-  DesignSystemPickerControl,
   TemplatePickerControl,
-  type PromptDesignSystemOption,
   type PromptTemplateOption,
 } from "@/components/editor/design-start-pickers";
-import { useDesignSystemWorkflows } from "@/hooks/use-design-system-workflows";
 
-export type {
-  PromptDesignSystemOption,
-  PromptTemplateOption,
-} from "@/components/editor/design-start-pickers";
-import { Button } from "@/components/ui/button";
+export type { PromptTemplateOption } from "@/components/editor/design-start-pickers";
+import { Button } from "@agent-native/toolkit/ui/base-ui/button";
+import { Card } from "@agent-native/toolkit/ui/base-ui/card";
+import { Dialog, DialogPopup } from "@agent-native/toolkit/ui/base-ui/dialog";
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "@agent-native/toolkit/ui/base-ui/item";
 import {
   Popover,
-  PopoverAnchor,
-  PopoverContent,
-} from "@/components/ui/popover";
+  PopoverPopup,
+} from "@agent-native/toolkit/ui/base-ui/popover";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-} from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@agent-native/toolkit/ui/base-ui/segmented-control";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+
 import {
   isVisualImageAttachment,
   MissingVisualImagePayloadError,
@@ -158,13 +151,18 @@ interface PromptPopoverProps {
   contextMenuItems?: ComposerContextMenuItem[];
   onRemoveContextItem?: (key: string) => void;
   onRetryContextItem?: (key: string) => void;
+  onPasteContext?: (clipboard: DataTransfer) => boolean;
   onSubmitError?: () => void;
   beforeSubmitContext?: (
     snapshot: ComposerContextSnapshot | undefined,
   ) => Promise<ComposerContextSnapshot | undefined>;
   composerRef?: React.Ref<TiptapComposerHandle>;
-  initialText?: string;
-  initialTextKey?: number;
+  initialText?: string | undefined;
+  initialTextKey?: number | undefined;
+  initialTextOverridesSavedDraft?: boolean;
+  onPromptTextChange?: (text: string) => void;
+  /** Row rendered inside the composer frame, above the editor. */
+  composerHeaderSlot?: ReactNode;
   disabled?: boolean;
   submissionDisabled?: boolean;
   showModelSelector?: boolean;
@@ -190,15 +188,6 @@ interface PromptPopoverProps {
   loading?: boolean;
   anchorRef?: React.RefObject<HTMLElement | null>;
   centered?: boolean;
-  designSystems?: PromptDesignSystemOption[];
-  designSystemsLoading?: boolean;
-  selectedDesignSystemId?: string | null;
-  onDesignSystemChange?: (id: string | null) => void;
-  onCreateDesignSystem?: () => void;
-  creativeContexts?: PromptCreativeContextOption[];
-  creativeContextsLoading?: boolean;
-  selectedCreativeContextId?: string | null;
-  onCreativeContextChange?: (id: string | null) => void;
   templateOptions?: PromptTemplateOption[];
   templatesLoading?: boolean;
   selectedTemplateId?: string | null;
@@ -222,11 +211,6 @@ interface PromptPopoverProps {
   scopeDraftsToOrg?: boolean;
 }
 
-export interface PromptCreativeContextOption {
-  id: string;
-  name: string;
-}
-
 function isNestedPromptPopoverTarget(target: EventTarget | null) {
   return (
     target instanceof Element &&
@@ -242,9 +226,7 @@ function hasOpenNestedPromptPopoverSurface() {
   if (typeof document === "undefined") return false;
   return Boolean(
     document.querySelector(
-      '[data-agent-native-composer-popover][data-state="open"],' +
-        '[data-agent-native-prompt-select][data-state="open"],' +
-        '[data-agent-native-template-popover][data-state="open"]',
+      ':is([data-agent-native-composer-popover],[data-agent-native-prompt-select],[data-agent-native-template-popover]):is([data-state="open"],[data-open])',
     ),
   );
 }
@@ -257,11 +239,15 @@ export default function PromptPopover({
   contextMenuItems,
   onRemoveContextItem,
   onRetryContextItem,
+  onPasteContext,
   onSubmitError,
   beforeSubmitContext,
   composerRef,
   initialText,
   initialTextKey,
+  initialTextOverridesSavedDraft = false,
+  onPromptTextChange,
+  composerHeaderSlot,
   disabled = false,
   submissionDisabled = false,
   showModelSelector,
@@ -281,15 +267,6 @@ export default function PromptPopover({
   loading = false,
   anchorRef,
   centered = false,
-  designSystems = [],
-  designSystemsLoading = false,
-  selectedDesignSystemId,
-  onDesignSystemChange,
-  onCreateDesignSystem,
-  creativeContexts = [],
-  creativeContextsLoading = false,
-  selectedCreativeContextId,
-  onCreativeContextChange,
   templateOptions = [],
   templatesLoading = false,
   selectedTemplateId,
@@ -300,7 +277,6 @@ export default function PromptPopover({
   scopeDraftsToOrg = true,
 }: PromptPopoverProps) {
   const t = useT();
-  const systemsEnabled = useDesignSystemWorkflows();
   const attachmentLimitMessage = t("promptDialog.attachmentsTooLarge", {
     max: MAX_UPLOAD_MB,
   });
@@ -373,29 +349,6 @@ export default function PromptPopover({
     skipInFlightRef.current = false;
     setSkipInFlight(false);
   }, [open]);
-  const justClosedNestedSelectRef = useRef(false);
-  const clearJustClosedNestedSelectTimeoutRef = useRef<ReturnType<
-    typeof setTimeout
-  > | null>(null);
-  const markNestedSelectJustClosed = useCallback(() => {
-    justClosedNestedSelectRef.current = true;
-    if (clearJustClosedNestedSelectTimeoutRef.current != null) {
-      clearTimeout(clearJustClosedNestedSelectTimeoutRef.current);
-    }
-    clearJustClosedNestedSelectTimeoutRef.current = setTimeout(() => {
-      justClosedNestedSelectRef.current = false;
-      clearJustClosedNestedSelectTimeoutRef.current = null;
-    }, 300);
-  }, []);
-  useEffect(
-    () => () => {
-      if (clearJustClosedNestedSelectTimeoutRef.current != null) {
-        clearTimeout(clearJustClosedNestedSelectTimeoutRef.current);
-      }
-    },
-    [],
-  );
-
   useEffect(() => {
     if (open) return;
     setTemplatePickerOpen(false);
@@ -404,7 +357,7 @@ export default function PromptPopover({
   }, [open]);
 
   const deleteUploadedFile = useCallback(async (file: UploadedFile) => {
-    const response = await fetch(`${appBasePath()}/api/uploads`, {
+    const response = await fetch(appApiPath("/api/uploads"), {
       method: "DELETE",
       headers: { "content-type": "application/json" },
       credentials: "include",
@@ -455,7 +408,7 @@ export default function PromptPopover({
         for (const batch of splitUploadBatches(preparedFiles)) {
           const formData = new FormData();
           batch.forEach(({ file }) => formData.append("files", file));
-          const res = await fetch(`${appBasePath()}/api/uploads`, {
+          const res = await fetch(appApiPath("/api/uploads"), {
             method: "POST",
             body: formData,
           });
@@ -594,13 +547,15 @@ export default function PromptPopover({
         if (draftScopeRef.current === submissionScope)
           restorePromptText(recoveryText);
         onSubmitError?.();
-        toast.error(
-          error instanceof MissingVisualImagePayloadError
-            ? t("promptDialog.imageAttachmentUnavailable")
-            : error instanceof Error
-              ? error.message
-              : t("promptDialog.failedToUploadFile"),
-        );
+        toast.add({
+          type: "error",
+          title:
+            error instanceof MissingVisualImagePayloadError
+              ? t("promptDialog.imageAttachmentUnavailable")
+              : error instanceof Error
+                ? error.message
+                : t("promptDialog.failedToUploadFile"),
+        });
         throw error;
       }
       try {
@@ -617,13 +572,15 @@ export default function PromptPopover({
         if (draftScopeRef.current === submissionScope)
           restorePromptText(recoveryText);
         onSubmitError?.();
-        toast.error(
-          error instanceof MissingVisualImagePayloadError
-            ? t("promptDialog.imageAttachmentUnavailable")
-            : error instanceof Error
-              ? error.message
-              : t("promptDialog.failedToSubmitPrompt"),
-        );
+        toast.add({
+          type: "error",
+          title:
+            error instanceof MissingVisualImagePayloadError
+              ? t("promptDialog.imageAttachmentUnavailable")
+              : error instanceof Error
+                ? error.message
+                : t("promptDialog.failedToSubmitPrompt"),
+        });
         throw error;
       }
     },
@@ -677,13 +634,15 @@ export default function PromptPopover({
       },
     },
   }));
-  const selectedCreativeContext =
-    creativeContexts.find(
-      (context) => context.id === selectedCreativeContextId,
-    ) ?? null;
-  const showCreativeContextPicker =
-    Boolean(onCreativeContextChange) &&
-    (creativeContextsLoading || creativeContexts.length > 0);
+  const fixedAnchorRef = useRef<HTMLSpanElement>(null);
+  const creationModeToggle =
+    creationMode && onCreationModeChange ? (
+      <CreationModeToggle
+        mode={creationMode}
+        onChange={onCreationModeChange}
+        disabled={loading || uploading || submitting}
+      />
+    ) : null;
   const Composer = composerComponent ?? LazyPromptComposer;
   const promptComposer = (
     <Composer
@@ -705,6 +664,8 @@ export default function PromptPopover({
       submitting={submitting}
       layoutVariant={inline ? "hero" : undefined}
       className={inline ? "design-home-prompt-composer-area" : undefined}
+      voiceEnabled
+      voiceChatEnabled={false}
       composerRef={composerRef}
       ariaLabel={placeholder ?? t("home.describeBuild")}
       showModelSelector={showModelSelector}
@@ -716,10 +677,13 @@ export default function PromptPopover({
       onBeforeSubmit={onBeforeSubmit}
       onTextChange={(text) => {
         draftTextRef.current = text;
+        onPromptTextChange?.(text);
       }}
+      headerSlot={composerHeaderSlot}
       contextItems={contextItems}
       onRemoveContextItem={onRemoveContextItem}
       onRetryContextItem={onRetryContextItem}
+      onPasteContext={onPasteContext}
       onAttachmentsChange={handleAttachmentsChange}
       draftScope={orgScopedDraftScope}
       initialText={activeRestoredPrompt?.text ?? initialText}
@@ -728,93 +692,98 @@ export default function PromptPopover({
           ? `restore:${initialTextKey ?? 0}:${activeRestoredPrompt.revision}`
           : `seed:${initialTextKey ?? 0}`
       }
+      initialTextOverridesSavedDraft={initialTextOverridesSavedDraft}
       contextMenuItems={contextMenuItems ?? []}
+      // Inside the composer so an attached setup card above meets the box directly.
+      toolbarSlot={inline ? creationModeToggle : undefined}
     />
   );
 
   const content = (
     <>
-      {(!inline || creationMode) && (
+      {!inline && (
         <div className="flex items-center justify-between gap-2 px-3.5 pt-3 pb-2">
-          {!inline && (
-            <span className="text-sm font-medium text-foreground/90">
-              {title}
-            </span>
-          )}
-          {creationMode && onCreationModeChange ? (
-            <CreationModeToggle
-              mode={creationMode}
-              onChange={onCreationModeChange}
-              disabled={loading || uploading || submitting}
-            />
-          ) : null}
+          <Text weight="medium">{title}</Text>
+          {creationModeToggle}
         </div>
       )}
 
       {showStartChoice ? (
         <div className="grid grid-cols-2 gap-2 px-3.5 pt-1 pb-3.5">
-          <button
-            type="button"
-            data-start-with-ai
-            disabled={loading}
-            onClick={() => {
-              trackEvent("design_start_mode_selected", {
-                app_name: "design",
-                template_name: "design",
-                mode: "ai",
-              });
-              setShowStartChoice(false);
-              requestAnimationFrame(() => {
-                const composer = document.querySelector<HTMLElement>(
-                  "[data-agent-native-prompt-popover] .ProseMirror",
-                );
-                composer?.focus();
-              });
-            }}
-            className="flex cursor-pointer flex-col gap-1.5 rounded-lg border border-transparent bg-[var(--design-editor-accent-color)] px-3 py-3 text-left text-[color:var(--design-editor-accent-contrast-color)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          <Item
+            variant="soft"
+            render={
+              <button
+                type="button"
+                data-start-with-ai
+                disabled={loading}
+                onClick={() => {
+                  trackEvent("design_start_mode_selected", {
+                    app_name: "design",
+                    template_name: "design",
+                    mode: "ai",
+                  });
+                  setShowStartChoice(false);
+                  requestAnimationFrame(() => {
+                    const composer = document.querySelector<HTMLElement>(
+                      "[data-agent-native-prompt-popover] .ProseMirror",
+                    );
+                    composer?.focus();
+                  });
+                }}
+              />
+            }
           >
-            <AgentMark className="size-5 shrink-0" />
-            <span className="text-sm font-medium">
-              {t("promptDialog.startWithAi")}
-            </span>
-            <span className="text-xs leading-snug opacity-80">
-              {t("promptDialog.startWithAiHint")}
-            </span>
-          </button>
-          <button
-            type="button"
-            data-start-blank-canvas
-            disabled={loading || skipInFlight}
-            onClick={() => {
-              if (loading || skipInFlightRef.current) return;
-              trackEvent("design_start_mode_selected", {
-                app_name: "design",
-                template_name: "design",
-                mode: "blank_canvas",
-              });
-              skipInFlightRef.current = true;
-              setSkipInFlight(true);
-              onOpenChange(false);
-              void (async () => {
-                try {
-                  await onSkip?.();
-                } catch {
-                  skipInFlightRef.current = false;
-                  setSkipInFlight(false);
-                  onOpenChange(true);
-                }
-              })();
-            }}
-            className="flex cursor-pointer flex-col gap-1.5 rounded-lg border border-border px-3 py-3 text-left transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50"
+            <ItemMedia>
+              <AgentMark />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>{t("promptDialog.startWithAi")}</ItemTitle>
+              <ItemDescription>
+                {t("promptDialog.startWithAiHint")}
+              </ItemDescription>
+            </ItemContent>
+          </Item>
+          <Item
+            variant="outline"
+            render={
+              <button
+                type="button"
+                data-start-blank-canvas
+                disabled={loading || skipInFlight}
+                onClick={() => {
+                  if (loading || skipInFlightRef.current) return;
+                  trackEvent("design_start_mode_selected", {
+                    app_name: "design",
+                    template_name: "design",
+                    mode: "blank_canvas",
+                  });
+                  skipInFlightRef.current = true;
+                  setSkipInFlight(true);
+                  onOpenChange(false);
+                  void (async () => {
+                    try {
+                      await onSkip?.();
+                    } catch {
+                      skipInFlightRef.current = false;
+                      setSkipInFlight(false);
+                      onOpenChange(true);
+                    }
+                  })();
+                }}
+              />
+            }
           >
-            <IconArtboard className="size-5 shrink-0 text-muted-foreground" />
-            <span className="text-sm font-medium text-foreground">
-              {t("promptDialog.startBlankCanvas")}
-            </span>
-            <span className="text-xs leading-snug text-muted-foreground">
-              {t("promptDialog.startBlankCanvasHint")}
-            </span>
-          </button>
+            <ItemMedia>
+              <IconArtboard />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>{t("promptDialog.startBlankCanvas")}</ItemTitle>
+              <ItemDescription>
+                {t("promptDialog.startBlankCanvasHint")}
+              </ItemDescription>
+            </ItemContent>
+          </Item>
         </div>
       ) : null}
 
@@ -822,128 +791,34 @@ export default function PromptPopover({
         <LazyChunkErrorBoundary fallback={<LazyChunkRetryFallback />}>
           <Suspense
             fallback={
-              <div
+              <Card
                 aria-busy="true"
-                className="flex min-h-36 flex-col justify-between gap-3 rounded-md border border-input p-3"
+                className="flex min-h-36 flex-col justify-between gap-3"
               >
                 <Skeleton className="h-16 w-full" />
                 <div className="flex items-center justify-between gap-2">
                   <Skeleton className="size-8" />
                   <Skeleton className="h-8 w-24" />
                 </div>
-              </div>
+              </Card>
             }
           >
             {promptComposer}
           </Suspense>
         </LazyChunkErrorBoundary>
       </div>
-      {!inline &&
-        !showStartChoice &&
-        (onTemplateChange ||
-          (systemsEnabled &&
-            (onDesignSystemChange || onCreateDesignSystem))) && (
-          <div className="grid grid-cols-[minmax(0,1fr)_2.25rem] gap-2 border-t border-border px-3.5 py-2.5">
-            {onTemplateChange ? (
-              <>
-                <TemplatePickerControl
-                  open={templatePickerOpen}
-                  onOpenChange={setTemplatePickerOpen}
-                  options={templateOptions}
-                  loading={templatesLoading}
-                  selectedId={selectedTemplateId ?? null}
-                  onChange={onTemplateChange}
-                />
-                <span aria-hidden="true" className="size-9" />
-              </>
-            ) : null}
-            {systemsEnabled &&
-            (onDesignSystemChange || onCreateDesignSystem) ? (
-              <>
-                <DesignSystemPickerControl
-                  designSystems={designSystems}
-                  loading={designSystemsLoading}
-                  selectedId={selectedDesignSystemId ?? null}
-                  onChange={(id) => onDesignSystemChange?.(id)}
-                  onSelectClosed={markNestedSelectJustClosed}
-                />
-                {onCreateDesignSystem ? (
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="icon"
-                        className="shrink-0"
-                        onClick={() => {
-                          trackEvent("design_system_creator_opened", {
-                            app_name: "design",
-                            template_name: "design",
-                          });
-                          onCreateDesignSystem();
-                        }}
-                        aria-label={t("promptDialog.createDesignSystem")}
-                      >
-                        <IconPlus className="size-4" />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      {t("promptDialog.createDesignSystem")}
-                    </TooltipContent>
-                  </Tooltip>
-                ) : (
-                  <span aria-hidden="true" className="size-9" />
-                )}
-              </>
-            ) : null}
-            {showCreativeContextPicker ? (
-              <>
-                {creativeContextsLoading ? (
-                  <Skeleton className="h-9 w-full rounded-md" />
-                ) : (
-                  <Select
-                    value={selectedCreativeContextId ?? "none"}
-                    onValueChange={(value) =>
-                      onCreativeContextChange?.(value === "none" ? null : value)
-                    }
-                    onOpenChange={(nextOpen) => {
-                      if (!nextOpen) markNestedSelectJustClosed();
-                    }}
-                  >
-                    <SelectTrigger className="min-w-0 justify-start gap-2 px-2.5 text-xs [&>svg:last-child]:ms-auto">
-                      <IconBrain className="size-4 shrink-0 text-muted-foreground" />
-                      <span
-                        className="min-w-0 flex-1 truncate text-start"
-                        title={
-                          selectedCreativeContext?.name ??
-                          t("creativeContext.automatic")
-                        }
-                      >
-                        {selectedCreativeContext?.name ??
-                          t("creativeContext.automatic")}
-                      </span>
-                    </SelectTrigger>
-                    <SelectContent data-agent-native-prompt-select>
-                      <SelectItem value="none" className="text-xs">
-                        {t("creativeContext.automatic")}
-                      </SelectItem>
-                      {creativeContexts.map((context) => (
-                        <SelectItem
-                          key={context.id}
-                          value={context.id}
-                          className="text-xs"
-                        >
-                          {context.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                )}
-                <span aria-hidden="true" className="size-9" />
-              </>
-            ) : null}
-          </div>
-        )}
+      {!inline && !showStartChoice && onTemplateChange && (
+        <div className="border-t border-line-subtle px-3.5 py-2.5">
+          <TemplatePickerControl
+            open={templatePickerOpen}
+            onOpenChange={setTemplatePickerOpen}
+            options={templateOptions}
+            loading={templatesLoading}
+            selectedId={selectedTemplateId ?? null}
+            onChange={onTemplateChange}
+          />
+        </div>
+      )}
 
       {/* The chooser already offers the blank path as a peer, so the corner
             link would be a second, quieter way to do the same thing. */}
@@ -951,10 +826,15 @@ export default function PromptPopover({
         skipLabel &&
         (!inline || showInlineSkip) &&
         !offerStartChoice && (
-          <div className="flex justify-end border-t border-border px-3.5 py-2">
+          <div
+            className={cn(
+              "flex justify-end px-3.5 py-2",
+              !inline && "border-t border-line-subtle",
+            )}
+          >
             <Button
               type="button"
-              variant="link"
+              variant="ghost"
               size="sm"
               disabled={loading || skipInFlight}
               onClick={() => {
@@ -979,50 +859,67 @@ export default function PromptPopover({
     </>
   );
 
-  if (inline) return <div data-design-inline-prompt>{content}</div>;
+  if (inline)
+    return (
+      <div data-design-inline-prompt data-agentkit-composer-size="large">
+        {content}
+      </div>
+    );
+
+  const handleOpenChange = (
+    nextOpen: boolean,
+    details: { reason: string; event: Event; cancel: () => void },
+  ) => {
+    if (
+      !nextOpen &&
+      details.reason === "outside-press" &&
+      (isNestedPromptPopoverTarget(details.event.target) ||
+        hasOpenNestedPromptPopoverSurface())
+    ) {
+      details.cancel();
+      return;
+    }
+    onOpenChange(nextOpen);
+  };
+
+  if (centered)
+    return (
+      <Dialog open={open} onOpenChange={handleOpenChange}>
+        <DialogPopup
+          showClose={false}
+          finalFocus={false}
+          data-agent-native-prompt-popover
+          aria-describedby={undefined}
+          className="p-0 max-w-105"
+        >
+          {content}
+        </DialogPopup>
+      </Dialog>
+    );
 
   return (
-    <Popover open={open} onOpenChange={onOpenChange}>
-      {open && centered && (
-        <div
-          className="fixed inset-0 z-[199] bg-black/40"
-          onClick={() => onOpenChange(false)}
+    <Popover open={open} onOpenChange={handleOpenChange}>
+      {hasVirtualAnchor ? null : (
+        <span
+          ref={fixedAnchorRef}
+          aria-hidden="true"
+          className="fixed left-3 top-3 size-px"
         />
       )}
-      {hasVirtualAnchor ? (
-        <PopoverAnchor virtualRef={virtualAnchorRef} />
-      ) : (
-        <PopoverAnchor asChild>
-          <span
-            aria-hidden="true"
-            className={
-              centered
-                ? "fixed left-1/2 top-1/2 size-px"
-                : "fixed left-3 top-3 size-px"
-            }
-          />
-        </PopoverAnchor>
-      )}
-      <PopoverContent
+      <PopoverPopup
         side="bottom"
         align="center"
         sideOffset={12}
         collisionPadding={12}
-        onCloseAutoFocus={(event) => event.preventDefault()}
-        onInteractOutside={(event) => {
-          if (
-            isNestedPromptPopoverTarget(event.target) ||
-            hasOpenNestedPromptPopoverSurface() ||
-            justClosedNestedSelectRef.current
-          ) {
-            event.preventDefault();
-          }
-        }}
+        anchor={
+          hasVirtualAnchor ? () => virtualAnchorRef.current : fixedAnchorRef
+        }
+        finalFocus={false}
         data-agent-native-prompt-popover
-        className="relative z-[200] w-[min(420px,calc(100vw-24px))] rounded-xl border-border p-0 shadow-2xl shadow-black/60"
+        className="p-0 w-[min(420px,calc(100vw-24px))]"
       >
         {content}
-      </PopoverContent>
+      </PopoverPopup>
     </Popover>
   );
 }
@@ -1037,59 +934,33 @@ function CreationModeToggle({
   disabled?: boolean;
 }) {
   return (
-    <div
-      role="radiogroup"
+    <SegmentedControl
+      size="sm"
       aria-label={
         "Design or full app" /* i18n-ignore compact new-design mode toggle, flag-gated */
       }
-      className="flex shrink-0 items-center gap-0.5 rounded-full border border-border bg-muted/40 p-0.5"
+      value={mode}
+      disabled={disabled}
+      onValueChange={(next) => {
+        const nextMode = next === "app" ? "app" : "design";
+        trackEvent("design_start_mode_selected", {
+          app_name: "design",
+          template_name: "design",
+          mode: nextMode,
+        });
+        onChange(nextMode);
+      }}
     >
-      <button
-        type="button"
-        role="radio"
-        aria-checked={mode === "design"}
-        disabled={disabled}
-        onClick={() => {
-          trackEvent("design_start_mode_selected", {
-            app_name: "design",
-            template_name: "design",
-            mode: "design",
-          });
-          onChange("design");
-        }}
-        className={`flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 !text-[11px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-          mode === "design"
-            ? "bg-background text-foreground shadow-sm"
-            : "text-muted-foreground hover:text-foreground/80"
-        }`}
-      >
-        <IconPalette className="h-3 w-3" />
+      <SegmentedControlItem value="design">
+        <ColorWheelIcon />
         {"Design" /* i18n-ignore compact new-design mode toggle, flag-gated */}
-      </button>
-      <button
-        type="button"
-        role="radio"
-        aria-checked={mode === "app"}
-        disabled={disabled}
-        onClick={() => {
-          trackEvent("design_start_mode_selected", {
-            app_name: "design",
-            template_name: "design",
-            mode: "app",
-          });
-          onChange("app");
-        }}
-        className={`flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 !text-[11px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-          mode === "app"
-            ? "bg-background text-foreground shadow-sm"
-            : "text-muted-foreground hover:text-foreground/80"
-        }`}
-      >
-        <IconApps className="h-3 w-3" />
+      </SegmentedControlItem>
+      <SegmentedControlItem value="app">
+        <ViewGridIcon />
         {
           "Full app" /* i18n-ignore compact new-design mode toggle, flag-gated */
         }
-      </button>
-    </div>
+      </SegmentedControlItem>
+    </SegmentedControl>
   );
 }

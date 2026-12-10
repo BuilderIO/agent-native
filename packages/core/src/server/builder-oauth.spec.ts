@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 
+import { OAuthError, OAuthErrorCode } from "@modelcontextprotocol/client";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const startMock = vi.hoisted(() => vi.fn());
@@ -8,11 +9,20 @@ const readMock = vi.hoisted(() => vi.fn());
 const saveMock = vi.hoisted(() => vi.fn());
 const revokeMock = vi.hoisted(() => vi.fn());
 const getAccessTokenMock = vi.hoisted(() => vi.fn());
+const getConnectionStateMock = vi.hoisted(() => vi.fn());
+const resolveAccessStateMock = vi.hoisted(() => vi.fn());
 const markReconnectMock = vi.hoisted(() => vi.fn());
 const validateIssuerMock = vi.hoisted(() => vi.fn());
 const getRawTokensMock = vi.hoisted(() => vi.fn());
 const listOwnersMock = vi.hoisted(() => vi.fn());
 const resolveOrgMock = vi.hoisted(() => vi.fn());
+const {
+  MockMcpOAuthReauthorizationRequiredError,
+  MockMcpOAuthRefreshUnavailableError,
+} = vi.hoisted(() => ({
+  MockMcpOAuthReauthorizationRequiredError: class extends Error {},
+  MockMcpOAuthRefreshUnavailableError: class extends Error {},
+}));
 
 vi.mock("../mcp-client/oauth-client.js", () => ({
   startMcpOAuthAuthorization: startMock,
@@ -21,6 +31,11 @@ vi.mock("../mcp-client/oauth-client.js", () => ({
   saveMcpOAuthCredentials: saveMock,
   revokeMcpOAuthCredentials: revokeMock,
   getMcpOAuthAccessToken: getAccessTokenMock,
+  getMcpOAuthConnectionState: getConnectionStateMock,
+  resolveMcpOAuthCredentialAccess: resolveAccessStateMock,
+  McpOAuthReauthorizationRequiredError:
+    MockMcpOAuthReauthorizationRequiredError,
+  McpOAuthRefreshUnavailableError: MockMcpOAuthRefreshUnavailableError,
   markMcpOAuthReconnectRequired: markReconnectMock,
   validateMcpOAuthCallbackIssuer: validateIssuerMock,
 }));
@@ -48,6 +63,10 @@ vi.mock("./personal-provider-key-policy.js", async (importOriginal) => ({
 }));
 
 import {
+  McpOAuthReauthorizationRequiredError,
+  McpOAuthRefreshUnavailableError,
+} from "../mcp-client/oauth-client.js";
+import {
   BUILDER_OAUTH_ISSUER,
   BUILDER_OAUTH_RESOURCE,
   BUILDER_OAUTH_SCOPE,
@@ -61,10 +80,13 @@ import {
   getBuilderOAuthStoredScope,
   getBuilderOAuthSession,
   hasBuilderOAuthSession,
+  hasOwnStoredBuilderOAuthGrantForUse,
   hasStoredBuilderOAuthGrant,
+  hasStoredBuilderOAuthGrantForUse,
   listUsersWithStoredBuilderOAuthGrant,
   markBuilderOAuthReconnectRequired,
   resolveBuilderOAuthRequestAccess,
+  resolveBuilderOAuthRequestAccessState,
   saveBuilderOAuthCredentials,
   startBuilderOAuthAuthorization,
 } from "./builder-oauth.js";
@@ -112,8 +134,15 @@ function credentials(overrides: Record<string, unknown> = {}) {
 
 // Every save stamps when the grant was connected, so status can tell a fresh
 // reconnect from the grant that was already there.
-function savedCredentials(finished: ReturnType<typeof credentials>) {
-  return { ...finished, connectedAt: expect.any(Number) };
+function savedCredentials(
+  finished: ReturnType<typeof credentials>,
+  connectedBy?: string,
+) {
+  return {
+    ...finished,
+    connectedAt: expect.any(Number),
+    ...(connectedBy ? { connectedBy } : {}),
+  };
 }
 
 beforeEach(() => {
@@ -123,6 +152,13 @@ beforeEach(() => {
   saveMock.mockReset();
   revokeMock.mockReset();
   getAccessTokenMock.mockReset();
+  getConnectionStateMock.mockReset();
+  getConnectionStateMock.mockResolvedValue({ kind: "missing" });
+  resolveAccessStateMock.mockReset();
+  resolveAccessStateMock.mockResolvedValue({
+    state: { kind: "missing" },
+    accessToken: null,
+  });
   markReconnectMock.mockReset();
   markReconnectMock.mockResolvedValue(true);
   validateIssuerMock.mockReset();
@@ -134,6 +170,96 @@ beforeEach(() => {
   isRestrictedMock.mockResolvedValue(false);
   readRoleMock.mockReset();
   readRoleMock.mockResolvedValue("member");
+});
+
+describe("own stored Builder OAuth grants", () => {
+  it("recognizes a newly saved organization grant only for its signer", async () => {
+    await saveBuilderOAuthCredentials({
+      ownerEmail: "Alice@Example.com",
+      orgId: DEFAULT_ORG,
+      scope: "org",
+      credentials: credentials(),
+    });
+    const saved = saveMock.mock.lastCall?.[0];
+    getConnectionStateMock.mockImplementation(async ({ key }) =>
+      key === saved?.key
+        ? { kind: "connected", credential: saved.credentials }
+        : { kind: "missing" },
+    );
+
+    await expect(
+      hasOwnStoredBuilderOAuthGrantForUse(ownerEmail, DEFAULT_ORG),
+    ).resolves.toBe(true);
+    await expect(
+      hasOwnStoredBuilderOAuthGrantForUse("bob@example.com", DEFAULT_ORG),
+    ).resolves.toBe(false);
+  });
+
+  it("recognizes a connected personal grant only while it is allowed in the organization", async () => {
+    getConnectionStateMock.mockImplementation(async ({ key }) =>
+      key === perUserKey(ownerEmail)
+        ? { kind: "connected", credential: credentials() }
+        : { kind: "missing" },
+    );
+
+    await expect(
+      hasOwnStoredBuilderOAuthGrantForUse(ownerEmail, DEFAULT_ORG),
+    ).resolves.toBe(true);
+    isRestrictedMock.mockResolvedValue(true);
+    await expect(
+      hasOwnStoredBuilderOAuthGrantForUse(ownerEmail, DEFAULT_ORG),
+    ).resolves.toBe(false);
+    expect(getAccessTokenMock).not.toHaveBeenCalled();
+  });
+
+  it("counts an expired grant only when it refreshes", async () => {
+    getConnectionStateMock.mockImplementation(async ({ key }) =>
+      key === perUserKey(ownerEmail)
+        ? { kind: "expired", credential: credentials({ tokenExpiresAt: 1 }) }
+        : { kind: "missing" },
+    );
+
+    getAccessTokenMock.mockResolvedValueOnce("refreshed-token");
+    await expect(
+      hasOwnStoredBuilderOAuthGrantForUse(ownerEmail, DEFAULT_ORG),
+    ).resolves.toBe(true);
+    getAccessTokenMock.mockResolvedValueOnce(null);
+    await expect(
+      hasOwnStoredBuilderOAuthGrantForUse(ownerEmail, DEFAULT_ORG),
+    ).resolves.toBe(false);
+    getAccessTokenMock.mockRejectedValueOnce(
+      new McpOAuthRefreshUnavailableError(),
+    );
+    await expect(
+      hasOwnStoredBuilderOAuthGrantForUse(ownerEmail, DEFAULT_ORG),
+    ).rejects.toBeInstanceOf(McpOAuthRefreshUnavailableError);
+  });
+
+  it("does not count a grant that needs reconnecting", async () => {
+    getConnectionStateMock.mockImplementation(async ({ key }) =>
+      key === perUserKey(ownerEmail)
+        ? { kind: "reconnect_required", credential: credentials() }
+        : { kind: "missing" },
+    );
+
+    await expect(
+      hasOwnStoredBuilderOAuthGrantForUse(ownerEmail, DEFAULT_ORG),
+    ).resolves.toBe(false);
+    expect(getAccessTokenMock).not.toHaveBeenCalled();
+  });
+
+  it("distinguishes an unreadable grant from an absent grant", async () => {
+    getConnectionStateMock.mockResolvedValueOnce({
+      kind: "malformed",
+      reason: "unreadable",
+    });
+    await expect(
+      hasOwnStoredBuilderOAuthGrantForUse(ownerEmail, null),
+    ).rejects.toThrow("The stored Builder OAuth grant could not be read.");
+    await expect(
+      hasOwnStoredBuilderOAuthGrantForUse(ownerEmail, null),
+    ).resolves.toBe(false);
+  });
 });
 
 describe("Builder hosted user OAuth", () => {
@@ -150,6 +276,8 @@ describe("Builder hosted user OAuth", () => {
         "builder:agents:run",
         "builder:browser:connect",
         "builder:assets:write",
+        "builder:content:read",
+        "builder:content:write",
         "builder:projects:read",
         "builder:projects:write",
         "builder:designsystem:read",
@@ -222,8 +350,28 @@ describe("Builder hosted user OAuth", () => {
       scope: "org",
       scopeId: DEFAULT_ORG,
       serverUrl: BUILDER_OAUTH_RESOURCE,
-      credentials: savedCredentials(finished),
+      credentials: savedCredentials(finished, ownerEmail),
     });
+  });
+
+  it("replaces an expired stored grant with a new OAuth result without authorizing the old grant", async () => {
+    const previous = credentials({ expiresAt: 1, reconnectRequired: true });
+    readMock.mockResolvedValue(previous);
+    getAccessTokenMock.mockRejectedValue(new Error("Previous grant expired"));
+    const fresh = credentials();
+    await saveBuilderOAuthCredentials({
+      ownerEmail: "qa@example.com",
+      orgId: DEFAULT_ORG,
+      role: "owner",
+      credentials: fresh,
+    });
+    expect(saveMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        credentials: savedCredentials(fresh, "qa@example.com"),
+      }),
+    );
+    expect(getAccessTokenMock).not.toHaveBeenCalled();
+    expect(readMock).not.toHaveBeenCalled();
   });
 
   it("stores a completed grant in the explicit normalized user custody slot", async () => {
@@ -390,6 +538,18 @@ describe("Builder hosted user OAuth", () => {
     );
 
     await expect(hasBuilderOAuthSession(ownerEmail)).resolves.toBe(false);
+    await expect(hasStoredBuilderOAuthGrantForUse(ownerEmail)).resolves.toBe(
+      true,
+    );
+  });
+
+  it("finds no stored grant when no token row exists", async () => {
+    resolveOrgMock.mockResolvedValue("org-acme");
+    getRawTokensMock.mockResolvedValue(null);
+
+    await expect(hasStoredBuilderOAuthGrantForUse(ownerEmail)).resolves.toBe(
+      false,
+    );
   });
 
   it("does not treat a non-record token bundle as OAuth custody", async () => {
@@ -441,7 +601,7 @@ describe("Builder hosted user OAuth", () => {
       scope: "org",
       scopeId: "org-acme",
       serverUrl: BUILDER_OAUTH_RESOURCE,
-      credentials: savedCredentials(finished),
+      credentials: savedCredentials(finished, ownerEmail),
     });
   });
 
@@ -496,7 +656,7 @@ describe("Builder hosted user OAuth", () => {
       scope: "org",
       scopeId: "org-started",
       serverUrl: BUILDER_OAUTH_RESOURCE,
-      credentials: savedCredentials(finished),
+      credentials: savedCredentials(finished, ownerEmail),
     });
     expect(resolveOrgMock).not.toHaveBeenCalled();
   });
@@ -516,6 +676,276 @@ describe("Builder hosted user OAuth", () => {
         requiredScope: BUILDER_OAUTH_SCOPE,
       }),
     ).resolves.toMatchObject({ ownerEmail: "bob@example.com" });
+  });
+
+  it("reports no custody from the same access resolution used for dispatch", async () => {
+    await expect(
+      resolveBuilderOAuthRequestAccessState({
+        ownerEmail,
+        requiredScope: BUILDER_OAUTH_SCOPE,
+        orgId: null,
+      }),
+    ).resolves.toEqual({ kind: "not_connected" });
+    expect(resolveAccessStateMock).toHaveBeenCalledTimes(1);
+    expect(resolveAccessStateMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        scope: "user",
+        scopeId: ownerEmail,
+        serverUrl: BUILDER_OAUTH_RESOURCE,
+      }),
+    );
+  });
+
+  it("keeps malformed stored custody fail-closed", async () => {
+    resolveAccessStateMock.mockResolvedValue({
+      state: {
+        kind: "malformed",
+        revision: 1,
+        legacyRevision: 0,
+        reason: "structure",
+      },
+      accessToken: null,
+    });
+
+    await expect(
+      resolveBuilderOAuthRequestAccessState({
+        ownerEmail,
+        requiredScope: BUILDER_OAUTH_SCOPE,
+        orgId: null,
+      }),
+    ).resolves.toEqual({ kind: "unusable" });
+  });
+
+  it("reports stored custody this key cannot open as unreadable, not as an expired sign-in", async () => {
+    resolveAccessStateMock.mockResolvedValue({
+      state: {
+        kind: "malformed",
+        revision: 1,
+        legacyRevision: 0,
+        reason: "unreadable",
+      },
+      accessToken: null,
+    });
+
+    await expect(
+      resolveBuilderOAuthRequestAccessState({
+        ownerEmail,
+        requiredScope: BUILDER_OAUTH_SCOPE,
+        orgId: null,
+      }),
+    ).resolves.toEqual({ kind: "unreadable" });
+  });
+
+  it("asks to reconnect when one grant is unreadable and another one needs reconnecting", async () => {
+    resolveAccessStateMock.mockImplementation(
+      async (options: { scope: "user" | "org" }) =>
+        options.scope === "user"
+          ? {
+              state: {
+                kind: "malformed",
+                revision: 1,
+                legacyRevision: 0,
+                reason: "unreadable",
+              },
+              accessToken: null,
+            }
+          : {
+              state: {
+                kind: "reconnect_required",
+                credential: credentials(),
+                revision: 2,
+                legacyRevision: 0,
+              },
+              accessToken: null,
+            },
+    );
+
+    await expect(
+      resolveBuilderOAuthRequestAccessState({
+        ownerEmail,
+        requiredScope: BUILDER_OAUTH_SCOPE,
+        orgId: DEFAULT_ORG,
+      }),
+    ).resolves.toEqual({ kind: "unusable" });
+  });
+
+  it("runs on a readable grant when another one cannot be read", async () => {
+    resolveAccessStateMock.mockImplementation(
+      async (options: { scope: "user" | "org" }) =>
+        options.scope === "user"
+          ? {
+              state: {
+                kind: "malformed",
+                revision: 1,
+                legacyRevision: 0,
+                reason: "unreadable",
+              },
+              accessToken: null,
+            }
+          : {
+              state: { kind: "connected", credential: credentials() },
+              accessToken: "<ACCESS_TOKEN_EXAMPLE>",
+            },
+    );
+
+    await expect(
+      resolveBuilderOAuthRequestAccessState({
+        ownerEmail,
+        requiredScope: BUILDER_OAUTH_SCOPE,
+        orgId: DEFAULT_ORG,
+      }),
+    ).resolves.toMatchObject({
+      kind: "available",
+      access: { scope: "org" },
+    });
+  });
+
+  it("returns usable access and scope from one credential resolution", async () => {
+    resolveAccessStateMock.mockResolvedValue({
+      state: { kind: "connected", credential: credentials() },
+      accessToken: "<ACCESS_TOKEN_EXAMPLE>",
+    });
+
+    await expect(
+      resolveBuilderOAuthRequestAccessState({
+        ownerEmail: "Alice@Example.com",
+        requiredScope: BUILDER_OAUTH_SCOPE,
+        orgId: null,
+      }),
+    ).resolves.toMatchObject({
+      kind: "available",
+      access: {
+        accessToken: "<ACCESS_TOKEN_EXAMPLE>",
+        ownerEmail,
+        scope: "user",
+        scopes: [BUILDER_OAUTH_SCOPE],
+      },
+    });
+    expect(resolveAccessStateMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("passes a forced refresh through to the MCP OAuth credential boundary", async () => {
+    resolveAccessStateMock.mockResolvedValue({
+      state: { kind: "connected", credential: credentials() },
+      accessToken: "<ACCESS_TOKEN_EXAMPLE>",
+    });
+
+    await expect(
+      resolveBuilderOAuthRequestAccessState({
+        ownerEmail,
+        requiredScope: BUILDER_OAUTH_SCOPE,
+        orgId: null,
+        forceRefresh: true,
+      }),
+    ).resolves.toMatchObject({ kind: "available" });
+
+    expect(resolveAccessStateMock).toHaveBeenCalledWith(
+      expect.objectContaining({ forceRefresh: true }),
+    );
+  });
+
+  it("marks a dispatch grant for reconnect only when Builder rejects the refresh, not on a transient failure", async () => {
+    resolveAccessStateMock.mockResolvedValue({
+      state: { kind: "connected", credential: credentials() },
+      accessToken: "<ACCESS_TOKEN_EXAMPLE>",
+    });
+
+    await resolveBuilderOAuthRequestAccessState({
+      ownerEmail,
+      requiredScope: BUILDER_OAUTH_SCOPE,
+      orgId: null,
+    });
+
+    const refreshFailurePolicy =
+      resolveAccessStateMock.mock.calls[0]?.[0]
+        ?.shouldMarkReconnectRequiredOnRefreshFailure;
+    expect(refreshFailurePolicy?.(new TypeError("fetch failed"))).toBe(false);
+    expect(
+      refreshFailurePolicy?.(
+        new OAuthError(OAuthErrorCode.ServerError, "token endpoint failed"),
+      ),
+    ).toBe(false);
+    expect(
+      refreshFailurePolicy?.(
+        new OAuthError(OAuthErrorCode.InvalidGrant, "refresh token revoked"),
+      ),
+    ).toBe(true);
+  });
+
+  it("reports a transient dispatch refresh failure as retryable, not as an unusable grant", async () => {
+    resolveAccessStateMock.mockResolvedValue({
+      state: { kind: "expired", credential: credentials() },
+      accessToken: null,
+      refreshFailure: "transient",
+    });
+
+    await expect(
+      resolveBuilderOAuthRequestAccessState({
+        ownerEmail,
+        requiredScope: BUILDER_OAUTH_SCOPE,
+        orgId: null,
+      }),
+    ).rejects.toBeInstanceOf(McpOAuthRefreshUnavailableError);
+  });
+
+  it("runs on the org grant when the personal grant refresh is temporarily unavailable", async () => {
+    resolveAccessStateMock.mockImplementation(async (options) =>
+      options.scope === "user"
+        ? {
+            state: { kind: "expired", credential: credentials() },
+            accessToken: null,
+            refreshFailure: "transient",
+          }
+        : {
+            state: { kind: "connected", credential: credentials() },
+            accessToken: "<ORG_ACCESS_TOKEN_EXAMPLE>",
+          },
+    );
+
+    await expect(
+      resolveBuilderOAuthRequestAccessState({
+        ownerEmail,
+        requiredScope: BUILDER_OAUTH_SCOPE,
+      }),
+    ).resolves.toMatchObject({
+      kind: "available",
+      access: { accessToken: "<ORG_ACCESS_TOKEN_EXAMPLE>", scope: "org" },
+    });
+  });
+
+  it("force-refreshes only the Builder grant selected for the request", async () => {
+    resolveOrgMock.mockResolvedValue("org-acme");
+    resolveAccessStateMock.mockResolvedValue({
+      state: { kind: "connected", credential: credentials() },
+      accessToken: "<ACCESS_TOKEN_EXAMPLE>",
+    });
+
+    const initial = await resolveBuilderOAuthRequestAccessState({
+      ownerEmail,
+      requiredScope: BUILDER_OAUTH_SCOPE,
+      orgId: "org-acme",
+    });
+    expect(initial.kind).toBe("available");
+    if (initial.kind !== "available")
+      throw new Error("Expected Builder access");
+    const selectedConnectionId = initial.access.connectionId;
+    resolveAccessStateMock.mockClear();
+
+    await resolveBuilderOAuthRequestAccessState({
+      ownerEmail,
+      requiredScope: BUILDER_OAUTH_SCOPE,
+      orgId: "org-acme",
+      forceRefresh: true,
+      connectionId: selectedConnectionId,
+    });
+
+    expect(resolveAccessStateMock).toHaveBeenCalledTimes(1);
+    expect(resolveAccessStateMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        key: selectedConnectionId,
+        forceRefresh: true,
+      }),
+    );
   });
 
   it("does not return a stored access token after reconnect is required", async () => {
@@ -706,7 +1136,58 @@ describe("Builder hosted user OAuth", () => {
       scope: "org",
       scopeId: DEFAULT_ORG,
       serverUrl: BUILDER_OAUTH_RESOURCE,
+      forceRefresh: undefined,
+      throwOnTransientRefreshFailure: true,
+      shouldMarkReconnectRequiredOnRefreshFailure: expect.any(Function),
     });
+    const refreshFailurePolicy =
+      getAccessTokenMock.mock.calls[0]?.[0]
+        ?.shouldMarkReconnectRequiredOnRefreshFailure;
+    expect(
+      refreshFailurePolicy?.(new Error("authorization server unavailable")),
+    ).toBe(false);
+    expect(
+      refreshFailurePolicy?.(
+        new OAuthError(OAuthErrorCode.InvalidGrant, "refresh token revoked"),
+      ),
+    ).toBe(true);
+    expect(
+      refreshFailurePolicy?.(
+        new OAuthError(OAuthErrorCode.InvalidClient, "OAuth client rejected"),
+      ),
+    ).toBe(true);
+    expect(
+      refreshFailurePolicy?.(
+        new OAuthError(
+          OAuthErrorCode.UnauthorizedClient,
+          "OAuth client is unauthorized",
+        ),
+      ),
+    ).toBe(true);
+    expect(
+      refreshFailurePolicy?.(
+        new McpOAuthReauthorizationRequiredError("refresh token missing"),
+      ),
+    ).toBe(true);
+  });
+
+  it("tries the org grant when a personal grant refresh is temporarily unavailable", async () => {
+    getRawTokensMock.mockResolvedValue({});
+    readMock.mockResolvedValue(credentials());
+    getAccessTokenMock.mockImplementation(async (options) => {
+      if (options.scope === "user") {
+        throw new McpOAuthRefreshUnavailableError();
+      }
+      return "<ORG_ACCESS_TOKEN_EXAMPLE>";
+    });
+
+    await expect(getBuilderOAuthSession(ownerEmail)).resolves.toMatchObject({
+      accessToken: "<ORG_ACCESS_TOKEN_EXAMPLE>",
+      scope: "org",
+    });
+    expect(
+      getAccessTokenMock.mock.calls.map(([options]) => options.scope),
+    ).toEqual(["user", "org"]);
   });
 
   it("returns no session and does not double-mark when the resolver yields no token", async () => {

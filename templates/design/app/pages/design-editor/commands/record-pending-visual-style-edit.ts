@@ -10,7 +10,6 @@ import { prettyScreenName } from "@/lib/screen-names";
 import type {
   PatchProofState,
   PendingStructureVerificationStatus,
-  ResponsiveEditScope,
   RuntimeLayerSnapshot,
 } from "@/pages/design-editor/command-types";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
@@ -35,9 +34,8 @@ import { pendingEditTargetsSelectedElement } from "@/pages/design-editor/selecti
 import type { DesignFile } from "@/pages/design-editor/types";
 
 export interface RecordPendingVisualStyleEditArgs {
-  activeBreakpointUpperBoundPx: number | null;
   activeBreakpointWidthState: number | undefined;
-  activeFile: DesignFile;
+  activeFile: DesignFile | undefined;
   canEditDesign: boolean;
   canEditLiveScreens?: ReadonlySet<string>;
   cancelPendingStructureVerification: (
@@ -56,7 +54,6 @@ export interface RecordPendingVisualStyleEditArgs {
   pendingVisualStyleEditsRef: RefObject<PendingVisualStyleEdit[]>;
   pendingVisualStyleRedoStackRef: RefObject<PendingVisualStyleUndoEntry[]>;
   pendingVisualStyleUndoStackRef: RefObject<PendingVisualStyleUndoEntry[]>;
-  responsiveEditScopeRef: RefObject<ResponsiveEditScope>;
   runtimeLayerSnapshotsById: Record<string, RuntimeLayerSnapshot>;
   recordPendingHistoryEntry?: (
     kind: "pending-style" | "pending-live",
@@ -74,7 +71,6 @@ export interface RecordPendingVisualStyleEditArgs {
 
 export function runRecordPendingVisualStyleEdit(
   {
-    activeBreakpointUpperBoundPx,
     activeBreakpointWidthState,
     activeFile,
     canEditDesign,
@@ -91,7 +87,6 @@ export function runRecordPendingVisualStyleEdit(
     pendingVisualStyleEditsRef,
     pendingVisualStyleRedoStackRef,
     pendingVisualStyleUndoStackRef,
-    responsiveEditScopeRef,
     recordPendingHistoryEntry,
     runtimeLayerSnapshotsById,
     selectedElement,
@@ -121,7 +116,8 @@ export function runRecordPendingVisualStyleEdit(
   if (entries.length === 0) return;
   const stylePatch = Object.fromEntries(entries);
   const screen = files.find((file) => file.id === screenId);
-  const fallbackName = screen?.filename ?? screenId;
+  if (!screen) return;
+  const fallbackName = screen.filename || screenId;
   const sourceId =
     elementInfo?.sourceId ??
     (screenId === activeFile?.id ? selectedElement?.sourceId : null);
@@ -222,8 +218,7 @@ export function runRecordPendingVisualStyleEdit(
       ? {
           breakpoint: {
             activeWidthPx: activeBreakpointWidthState,
-            upperBoundPx: activeBreakpointUpperBoundPx,
-            editScope: responsiveEditScopeRef.current,
+            upperBoundPx: null,
           },
         }
       : {}),

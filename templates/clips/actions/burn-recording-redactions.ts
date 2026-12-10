@@ -21,9 +21,13 @@ import {
   type VideoRedaction,
 } from "../app/lib/video-redactions.js";
 import { getDb, schema } from "../server/db/index.js";
+import { deleteStoredAgentFrames } from "../server/lib/agent-frame-store.js";
 import { ensureRecordingThumbnail } from "../server/lib/ensure-recording-thumbnail.js";
 import { loadRecordingMediaBytes } from "../server/lib/public-agent-context.js";
 import { deleteStoredMediaUrl } from "../server/lib/recording-media-cleanup.js";
+import { stopRichRecording } from "../server/lib/recording-policy.js";
+import { assertRecordingNotExpired } from "../server/lib/recording-read-access.js";
+import { deleteStoredRecordingTracks } from "../server/lib/recording-tracks.js";
 import { getCurrentOwnerEmail } from "../server/lib/recordings.js";
 import {
   failBurn,
@@ -86,7 +90,9 @@ export async function burnRedactionsFor(args: {
   recordingId: string;
   ownerEmail: string;
 }) {
-  await assertAccess("recording", args.recordingId, "editor");
+  assertRecordingNotExpired(
+    await assertAccess("recording", args.recordingId, "editor"),
+  );
 
   const db = getDb();
   const { ownerEmail } = args;
@@ -225,6 +231,9 @@ export async function burnRedactionsFor(args: {
 
   timer.mark("verify");
   setBurnProgress(args.recordingId, 88);
+  assertRecordingNotExpired(
+    await assertAccess("recording", args.recordingId, "editor"),
+  );
   const upload = await uploadRecordingMedia({
     recordingId: args.recordingId,
     data: burned,
@@ -238,6 +247,21 @@ export async function burnRedactionsFor(args: {
     failStorageSetupRequired();
   }
 
+  const discardUpload = async () => {
+    if (upload.url !== previousVideoUrl) {
+      try {
+        await deleteStoredMediaUrl(upload.url, {
+          storageMode: existing.storageMode,
+          recordingId: existing.id,
+        });
+      } catch (err) {
+        console.warn("[burn] could not delete the orphaned upload", {
+          url: upload.url,
+          err: err instanceof Error ? err.message : String(err),
+        });
+      }
+    }
+  };
   timer.mark("upload");
   const burnedAt = new Date().toISOString();
 
@@ -286,6 +310,18 @@ export async function burnRedactionsFor(args: {
     ],
   };
 
+  try {
+    assertRecordingNotExpired(
+      await assertAccess("recording", args.recordingId, "editor"),
+    );
+    // Before the swap, so a track this burn can't delete below can't be
+    // finalized again once the owner clears the marks that hold the clip.
+    await stopRichRecording(existing.ownerEmail, args.recordingId);
+  } catch (error) {
+    await discardUpload();
+    throw error;
+  }
+
   const updated = await db
     .update(schema.recordings)
     .set({
@@ -302,6 +338,10 @@ export async function burnRedactionsFor(args: {
       filmstripRows: 0,
       filmstripFrameWidth: 0,
       filmstripFrameHeight: 0,
+      // A secret can sit in the page, input and transcript tracks too, so a
+      // rich recording goes back to flat and its tracks are deleted below.
+      mediaFormat: "flat",
+      richBytes: 0,
       mediaUpdatedAt: burnedAt,
       updatedAt: burnedAt,
     })
@@ -318,19 +358,7 @@ export async function burnRedactionsFor(args: {
     .returning({ id: schema.recordings.id });
 
   if (!updated.length) {
-    if (upload.url !== previousVideoUrl) {
-      try {
-        await deleteStoredMediaUrl(upload.url, {
-          storageMode: existing.storageMode,
-          recordingId: existing.id,
-        });
-      } catch (err) {
-        console.warn("[burn] could not delete the orphaned upload", {
-          url: upload.url,
-          err: err instanceof Error ? err.message : String(err),
-        });
-      }
-    }
+    await discardUpload();
     throw new Error(
       "The recording changed while the redaction was rendering. Nothing was deleted — try again.",
     );
@@ -350,6 +378,27 @@ export async function burnRedactionsFor(args: {
     .filter((url) => !keep.has(url));
 
   const failedDeletes: string[] = [];
+  try {
+    const framesLeft = await deleteStoredAgentFrames(existing);
+    if (framesLeft > 0) {
+      failedDeletes.push(`${framesLeft} agent frame(s) of ${args.recordingId}`);
+    }
+  } catch (err) {
+    failedDeletes.push(`agent frames of ${args.recordingId}`);
+    console.warn(
+      `[burn-recording-redactions] could not delete stored agent frames for ${args.recordingId}:`,
+      err instanceof Error ? err.message : String(err),
+    );
+  }
+  try {
+    failedDeletes.push(...(await deleteStoredRecordingTracks(existing)));
+  } catch (err) {
+    failedDeletes.push(`tracks of ${args.recordingId}`);
+    console.warn(
+      `[burn-recording-redactions] could not delete the tracks of ${args.recordingId}:`,
+      err instanceof Error ? err.message : String(err),
+    );
+  }
   for (const url of stale) {
     try {
       const deleted = await deleteStoredMediaUrl(url, {
@@ -451,7 +500,9 @@ export default defineAction({
     recordingId: z.string().describe("Recording ID"),
   }),
   run: async (args) => {
-    await assertAccess("recording", args.recordingId, "editor");
+    assertRecordingNotExpired(
+      await assertAccess("recording", args.recordingId, "editor"),
+    );
     const ownerEmail = getCurrentOwnerEmail();
 
     const db = getDb();

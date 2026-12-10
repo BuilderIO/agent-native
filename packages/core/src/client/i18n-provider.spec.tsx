@@ -21,6 +21,7 @@ import {
   useLocale,
   useT,
 } from "./i18n.js";
+import { resetUiLocaleForTests } from "./ui-locale.js";
 
 function LocaleProbe() {
   const { locale } = useLocale();
@@ -47,6 +48,30 @@ describe("AgentNativeI18nProvider locale loading", () => {
     act(() => root.unmount());
     container.remove();
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    resetUiLocaleForTests();
+  });
+
+  it("normalizes configured locale codes before applying catalog restrictions", async () => {
+    vi.stubGlobal("__AGENT_NATIVE_APP_CONFIG__", {
+      translations: { locales: ["FR-fr", "ja-JP"] },
+    });
+    function Options() {
+      return <span>{useLocale().supportedLocales.join(",")}</span>;
+    }
+    const catalog: AgentNativeI18nCatalog = {
+      sourceLocale: "en-US",
+      supportedLocales: ["en-US", "fr-FR"],
+      restrictToCatalogLocales: true,
+    };
+    await act(async () => {
+      root.render(
+        <AgentNativeI18nProvider catalog={catalog} persistPreference={false}>
+          <Options />
+        </AgentNativeI18nProvider>,
+      );
+    });
+    expect(container.textContent).toBe("en-US,fr-FR");
   });
 
   it("falls back to the source locale when supplemental messages fail to load", async () => {
@@ -79,5 +104,31 @@ describe("AgentNativeI18nProvider locale loading", () => {
       expect.stringContaining("falling back to en-US"),
       expect.objectContaining({ message: "supplemental locale chunk failed" }),
     );
+  });
+  it("keeps an explicit initialLocale instead of re-resolving it from the browser language", async () => {
+    // A surface that carries its own language passes initialLocale only; the author's
+    // browser language must not win once the provider mounts.
+    vi.spyOn(window.navigator, "languages", "get").mockReturnValue(["en-US"]);
+    vi.spyOn(window.navigator, "language", "get").mockReturnValue("en-US");
+    loadCoreMessagesForLocaleMock.mockResolvedValue({});
+    const catalog: AgentNativeI18nCatalog = {
+      sourceLocale: "en-US",
+      messages: { greeting: "Hello" },
+      supportedLocales: ["en-US", "de-DE"],
+      loadMessages: async () => ({ greeting: "Hallo" }),
+    };
+
+    await act(async () => {
+      root.render(
+        <AgentNativeI18nProvider
+          catalog={catalog}
+          initialLocale="de-DE"
+          persistPreference={false}
+        >
+          <LocaleProbe />
+        </AgentNativeI18nProvider>,
+      );
+    });
+    await vi.waitFor(() => expect(container.textContent).toBe("de-DE:Hallo"));
   });
 });

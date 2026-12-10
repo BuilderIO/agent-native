@@ -1,13 +1,21 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
-import { describe, expect, it } from "vitest";
+import { getTableName } from "drizzle-orm";
+import { describe, expect, it, vi } from "vitest";
 
 const { PGlite } = createRequire(
   new URL("../../../../packages/core/package.json", import.meta.url),
 )("@electric-sql/pglite");
 
+import * as mediaCleanupTables from "../db/media-cleanup-tables.js";
 import * as schema from "../db/schema";
+import {
+  captureMarkersMigration,
+  captureSessionPendingOutcomeMigration,
+  captureTablesMigration,
+} from "../lib/capture-tables-schema.js";
+import { recordingMediaCleanupMigration } from "../lib/recording-media-cleanup-schema.js";
 import { getRecordingAccessTokenResourceId } from "../lib/share-password.js";
 
 /**
@@ -61,11 +69,87 @@ function columnsOf(table: DrizzleTable): DrizzleColumn[] {
 
 const KNOWN_COVERAGE_DRIFT = new Set<string>([]);
 
+const captureTables: unknown[] = [
+  schema.captureHosts,
+  schema.captureSessions,
+  schema.captureMarkers,
+];
+
 describe("clips db migrations cover every schema.ts column", () => {
   for (const [exportName, exported] of Object.entries(schema)) {
     if (!isDrizzleTable(exported)) continue;
     const columns = columnsOf(exported as DrizzleTable);
     if (!columns.length) continue;
+
+    // oracle-change: imported cleanup DDL is checked by applying it, not by finding its column names in db.ts.
+    if (Object.values(mediaCleanupTables).some((table) => table === exported)) {
+      it(`migrates every schema.${exportName} column and can apply its DDL repeatedly`, async () => {
+        const { splitSqlStatements } = await vi.importActual<{
+          splitSqlStatements: (sql: string) => string[];
+        }>("../../../../packages/core/src/db/migrations.js");
+        const database = await PGlite.create("memory://");
+        try {
+          await database.exec(`CREATE TABLE recordings(id TEXT PRIMARY KEY,video_url TEXT,thumbnail_url TEXT,animated_thumbnail_url TEXT,filmstrip_url TEXT,image_url TEXT,base_image_url TEXT,edits_json TEXT DEFAULT '{}');
+            CREATE TABLE recording_agent_frames(recording_id TEXT,storage_url TEXT);
+            CREATE TABLE recording_browser_diagnostics(recording_id TEXT,app_activity_blob_json TEXT);`);
+          for (let pass = 0; pass < 2; pass++)
+            for (const statement of splitSqlStatements(
+              recordingMediaCleanupMigration,
+            ))
+              await database.exec(statement);
+          const result = await database.query(
+            "SELECT column_name FROM information_schema.columns WHERE table_schema='public' AND table_name=$1",
+            [getTableName(exported)],
+          );
+          const actual = new Set(
+            result.rows.map((row: { column_name: string }) => row.column_name),
+          );
+          expect(
+            columns
+              .map((column) => column.name)
+              .filter((name) => !actual.has(name)),
+          ).toEqual([]);
+        } finally {
+          await database.close();
+        }
+      });
+      continue;
+    }
+
+    // oracle-change: imported capture DDL is checked by applying it, not by finding its column names in db.ts.
+    if (captureTables.includes(exported)) {
+      it(`migrates every schema.${exportName} column and can apply its DDL repeatedly`, async () => {
+        const { splitSqlStatements } = await vi.importActual<{
+          splitSqlStatements: (sql: string) => string[];
+        }>("../../../../packages/core/src/db/migrations.js");
+        const database = await PGlite.create("memory://");
+        try {
+          for (let pass = 0; pass < 2; pass++)
+            for (const migration of [
+              captureTablesMigration,
+              captureSessionPendingOutcomeMigration,
+              captureMarkersMigration,
+            ])
+              for (const statement of splitSqlStatements(migration))
+                await database.exec(statement);
+          const result = await database.query(
+            "SELECT column_name FROM information_schema.columns WHERE table_schema='public' AND table_name=$1",
+            [getTableName(exported)],
+          );
+          const actual = new Set(
+            result.rows.map((row: { column_name: string }) => row.column_name),
+          );
+          expect(
+            columns
+              .map((column) => column.name)
+              .filter((name) => !actual.has(name)),
+          ).toEqual([]);
+        } finally {
+          await database.close();
+        }
+      });
+      continue;
+    }
 
     it(`every column on schema.${exportName} is mentioned in db.ts migrations`, () => {
       const missing = columns
@@ -132,27 +216,6 @@ describe("recording viewer identity migration", () => {
 });
 
 describe("recording share password version migration", () => {
-  it("preserves existing passwordless token scopes and defaults new rows", () => {
-    expect(dbTsSource).toMatch(
-      /version:\s*77,\s*name:\s*"recording-share-password-version"/,
-    );
-    expect(dbTsSource).toMatch(
-      /ALTER TABLE recordings ADD COLUMN IF NOT EXISTS share_password_version TEXT/,
-    );
-    expect(dbTsSource).toContain(
-      "SET share_password_version = ''''legacy:'''' || updated_at",
-    );
-    expect(dbTsSource).toContain(
-      "ALTER COLUMN share_password_version SET DEFAULT ''''initial''''",
-    );
-    expect(dbTsSource).toContain(
-      "CREATE OR REPLACE FUNCTION public.clips_recordings_rotate_share_password_version()",
-    );
-    expect(dbTsSource).toContain(
-      "BEFORE UPDATE OF password ON public.recordings",
-    );
-  });
-
   it("rotates the legacy scope when an older writer changes a password", async () => {
     const migrationSql = dbTsSource.match(
       /version:\s*77,\s*name:\s*"recording-share-password-version"[\s\S]*?sql:\s*`([\s\S]*?)`/,
@@ -184,6 +247,7 @@ describe("recording share password version migration", () => {
           "rec-1",
           null,
           String(before.rows[0]?.share_password_version),
+          "public",
         ),
       ).toBe("rec-1");
 
@@ -213,6 +277,7 @@ describe("recording share password version migration", () => {
           "rec-1",
           null,
           String(after.rows[0]?.share_password_version),
+          "public",
         ),
       ).not.toBe("rec-1");
     } finally {
@@ -306,12 +371,6 @@ describe("recording failure code migration", () => {
 });
 
 describe("clips db.ts wires ensureAdditiveColumns after migrations", () => {
-  it("imports ensureAdditiveColumns from @agent-native/core/db", () => {
-    expect(dbTsSource).toMatch(
-      /import\s*\{[^}]*\bensureAdditiveColumns\b[^}]*\}\s*from\s*["']@agent-native\/core\/db["']/,
-    );
-  });
-
   it("calls ensureAdditiveColumns after runMigrations(...) completes", () => {
     const migrationsCallIdx = dbTsSource.indexOf("runMigrations(");
     const ensureCallIdx = dbTsSource.indexOf("ensureAdditiveColumns({");

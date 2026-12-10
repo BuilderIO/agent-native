@@ -3,6 +3,7 @@ import {
   getRequestOrgId,
   getRequestUserEmail,
 } from "@agent-native/core/server";
+import { clipHead } from "@agent-native/toolkit/dashboard/panel-render-contract";
 import { z } from "zod";
 
 import { isSafeDashboardId } from "../server/lib/dashboard-id";
@@ -11,9 +12,7 @@ import {
   pageDashboardConfig,
   verifyDashboardPanels,
 } from "../server/lib/dashboard-panel-verification";
-import { loadDashboardSeed } from "../server/lib/dashboard-seeds";
-import { getDashboard } from "../server/lib/dashboards-store";
-import { clipHead } from "../shared/panel-render-contract";
+import { openDashboard } from "../server/lib/open-dashboard";
 
 const INSPECT_BUDGET_MS = 45_000;
 const MAX_PANEL_IDS_LISTED = 40;
@@ -47,6 +46,7 @@ export default defineAction({
   readOnly: true,
   publicAgent: { expose: true, readOnly: true, requiresAuth: true },
   timeoutMs: 55_000,
+  mcpTool: "search",
   run: async (args, actionContext) => {
     const email = getRequestUserEmail();
     if (!email) {
@@ -61,13 +61,12 @@ export default defineAction({
         { errorCode: "invalid_dashboard_id", statusCode: 400 },
       );
     }
-    const dashboard = await getDashboard(args.dashboardId, {
+    const opened = await openDashboard(args.dashboardId, {
       email,
       orgId: getRequestOrgId() || null,
     });
-    // The page falls back to the shipped seed when the dashboard has no row.
-    const seed = dashboard ? null : loadDashboardSeed(args.dashboardId);
-    if (!dashboard && !seed) {
+    const dashboard = opened?.saved;
+    if (!opened) {
       fail(
         `Dashboard "${args.dashboardId}" was not found, or you don't have access to it.`,
         { errorCode: "dashboard_not_found", statusCode: 404 },
@@ -81,7 +80,7 @@ export default defineAction({
     }
 
     const config = pageDashboardConfig(
-      dashboard ? dashboard.config : seed!,
+      dashboard ? dashboard.config : opened.builtin.config,
       args.dashboardId,
     );
     const panels = Array.isArray(config.panels)
@@ -105,6 +104,7 @@ export default defineAction({
     }
 
     const verification = await verifyDashboardPanels(config, [args.panelId], {
+      dashboardId: args.dashboardId,
       signal: actionContext?.signal,
       filters: args.filters,
       forceRefresh: args.forceRefresh,
@@ -121,6 +121,9 @@ export default defineAction({
       ...inspected,
       config: panel.config ?? null,
       summary: `Panel "${inspected.title}" (${inspected.panelId}) ${describePanelOutcome(inspected)}.`,
+      ...(verification.bigQueryBudget
+        ? { bigQueryBudget: verification.bigQueryBudget }
+        : {}),
     };
   },
 });

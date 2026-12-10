@@ -1,15 +1,18 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import { recorder } from "@agent-native/core/client/recorder";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
-import { type CodeLayerNode } from "@shared/code-layer";
+import {
+  releaseRetiredCodeLayerDocument,
+  type CodeLayerNode,
+} from "@shared/code-layer";
 import { sourceContentHash } from "@shared/source-workspace";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 import * as Y from "yjs";
 
 import { trace } from "@/components/design/design-trace";
-import { isShaderWriteInFlight } from "@/components/design/inspector/GlslShaderPanel";
+import { isShaderWriteInFlight } from "@/components/design/shader-source-coordination";
 import type { ElementInfo } from "@/components/design/types";
 import type {
   ClipboardContentMutationOrigin,
@@ -40,7 +43,11 @@ import type {
   PreviewContentReplaceResult,
   UndoRedoOrderKind,
 } from "@/pages/design-editor/editor-state";
-import { previewContentReplaceNeedsRenderFallback } from "@/pages/design-editor/editor-state";
+import {
+  lastArrayValue,
+  previewContentReplaceNeedsRenderFallback,
+  undoRedoOrderKind,
+} from "@/pages/design-editor/editor-state";
 import type {
   ContentHistoryChange,
   ContentHistoryEntry,
@@ -51,7 +58,6 @@ import type {
   FileDeletionHistorySnapshot,
   GeometryHistoryEntry,
   GeometryHistorySelection,
-  SelectionHistoryEntry,
 } from "@/pages/design-editor/history";
 import {
   applyDuplicateStackHistoryChanges,
@@ -68,7 +74,6 @@ import {
 } from "@/pages/design-editor/history";
 import {
   prepareDeletedFileRestore,
-  remapHistorySelection,
   remapHistoryChange,
   remapContentHistory,
   remapGeometryHistory,
@@ -92,6 +97,8 @@ import {
 import { pendingEditTargetsSelectedElement } from "@/pages/design-editor/selection-state";
 import { prepareCanonicalSourceContent } from "@/pages/design-editor/source-publication";
 import type { DesignFile } from "@/pages/design-editor/types";
+
+import { designMetadataQueryKey } from "../design-query-key";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value && typeof value === "object" && !Array.isArray(value));
@@ -383,7 +390,12 @@ function fileDeletionRestoreClaims(
 
 export interface UndoArgs {
   activeEditorDragRef: RefObject<boolean>;
-  activeFile: DesignFile;
+  activeFile: DesignFile | undefined;
+  cancelPendingPastedMediaForHistoryReplay?: (
+    screenId: string,
+    previousContent: string,
+    replayedContent: string,
+  ) => void;
   applyFileContentUpdate: (
     fileId: string,
     nextContent: string,
@@ -424,6 +436,7 @@ export interface UndoArgs {
   ) => boolean;
   canEditDesign: boolean;
   allowPendingLiveEdits?: boolean;
+  captureCurrentSelection: () => GeometryHistorySelection;
   clipboardPasteRedoStackRef: RefObject<ContentHistoryChange[]>;
   clipboardPasteUndoStackRef: RefObject<ContentHistoryChange[]>;
   codeLayerOwnerByNodeIdRef: RefObject<
@@ -467,7 +480,7 @@ export interface UndoArgs {
   geometryUndoStackRef: RefObject<GeometryHistoryEntry[]>;
   getFreshActiveContent: () => string;
   getScreenContent: (screenId: string) => string;
-  historyOrderRef: RefObject<(UndoRedoOrderKind | "selection")[]>;
+  historyOrderRef: RefObject<UndoRedoOrderKind[]>;
   id: string | undefined;
   isSynced: boolean;
   lastLocalContentRef: RefObject<string | null>;
@@ -528,7 +541,7 @@ export interface UndoArgs {
       immediate?: boolean;
     },
   ) => void;
-  redoOrderRef: RefObject<(UndoRedoOrderKind | "selection")[]>;
+  redoOrderRef: RefObject<UndoRedoOrderKind[]>;
   replacePreviewContent: (
     nextContent: string,
     selector?: string | null,
@@ -543,8 +556,6 @@ export interface UndoArgs {
   restoreSelectionSnapshot: (
     selection: GeometryHistorySelection | undefined,
   ) => void;
-  selectionRedoStackRef: RefObject<SelectionHistoryEntry[]>;
-  selectionUndoStackRef: RefObject<SelectionHistoryEntry[]>;
   setActiveFileId: Dispatch<SetStateAction<string | null>>;
   setContentRenderRevision: Dispatch<SetStateAction<number>>;
   setHoveredElement: Dispatch<SetStateAction<ElementInfo | null>>;
@@ -582,12 +593,14 @@ export interface UndoArgs {
 export function runUndo({
   activeEditorDragRef,
   activeFile,
-  applyFileContentUpdate,
+  cancelPendingPastedMediaForHistoryReplay,
+  applyFileContentUpdate: publishFileContentUpdate,
   applyGeometryHistoryContentChanges,
-  applyLocalContentUpdate,
+  applyLocalContentUpdate: publishLocalContentUpdate,
   applyDesignDataHistoryChanges,
   canEditDesign,
   allowPendingLiveEdits,
+  captureCurrentSelection,
   clipboardPasteRedoStackRef,
   clipboardPasteUndoStackRef,
   codeLayerOwnerByNodeIdRef,
@@ -639,8 +652,6 @@ export function runUndo({
   requestPendingLiveNonStyleRevert,
   requestPendingVisualStyleRevert,
   restoreSelectionSnapshot,
-  selectionRedoStackRef,
-  selectionUndoStackRef,
   setActiveFileId,
   setContentRenderRevision,
   setHoveredElement,
@@ -654,11 +665,59 @@ export function runUndo({
   syncUndoRedoState,
   t,
   undoManagerRef,
-  updateLiveScreenSnapshotContent,
+  updateLiveScreenSnapshotContent: publishLiveScreenSnapshotContent,
   viewModeRef,
   writeFrameGeometrySnapshot,
   ydoc,
 }: UndoArgs) {
+  const applyLocalContentUpdate: UndoArgs["applyLocalContentUpdate"] = (
+    nextContent,
+    options,
+  ) => {
+    const previousContent =
+      options?.historyBeforeContent ?? getFreshActiveContent();
+    const result = publishLocalContentUpdate(nextContent, options);
+    if (isRecord(result) && result.status === "accepted" && activeFile?.id) {
+      cancelPendingPastedMediaForHistoryReplay?.(
+        activeFile.id,
+        previousContent,
+        nextContent,
+      );
+    }
+    return result;
+  };
+  const applyFileContentUpdate: UndoArgs["applyFileContentUpdate"] = (
+    fileId,
+    nextContent,
+    options,
+  ) => {
+    const previousContent =
+      options?.historyBeforeContent ?? getScreenContent(fileId);
+    const result = publishFileContentUpdate(fileId, nextContent, options);
+    if (isRecord(result) && result.status === "accepted")
+      cancelPendingPastedMediaForHistoryReplay?.(
+        fileId,
+        previousContent,
+        nextContent,
+      );
+    return result;
+  };
+  const updateLiveScreenSnapshotContent: UndoArgs["updateLiveScreenSnapshotContent"] =
+    (screenId, html, options) => {
+      const previousContent = getScreenContent(screenId);
+      const accepted = publishLiveScreenSnapshotContent(
+        screenId,
+        html,
+        options,
+      );
+      if (accepted === true)
+        cancelPendingPastedMediaForHistoryReplay?.(
+          screenId,
+          previousContent,
+          html,
+        );
+      return accepted;
+    };
   flushCommitsAfterPaint();
   const restoreHistorySelection = (
     selection: GeometryHistorySelection | undefined,
@@ -692,11 +751,7 @@ export function runUndo({
     pendingNonStyleUndoStack[pendingNonStyleUndoStack.length - 1];
   const pendingHistoryKind =
     historyOrderRef.current[historyOrderRef.current.length - 1];
-  const pendingUndoKind =
-    pendingHistoryKind === "pending-style" ||
-    pendingHistoryKind === "pending-live"
-      ? pendingHistoryKind
-      : undefined;
+  const pendingUndoKind = undoRedoOrderKind(pendingHistoryKind);
   if (!canEditDesign && !pendingStyleUndo && !pendingNonStyleUndo) return;
   if (
     (pendingUndoKind === "pending-style" && !pendingStyleUndo) ||
@@ -705,13 +760,17 @@ export function runUndo({
     return;
   }
   const consumePendingUndoOrder = (kind: "pending-style" | "pending-live") => {
-    if (historyOrderRef.current[historyOrderRef.current.length - 1] !== kind) {
+    const historyEntry: UndoRedoOrderKind | undefined = lastArrayValue(
+      historyOrderRef.current,
+    );
+    if (!historyEntry) return;
+    if (undoRedoOrderKind(historyEntry) !== kind) {
       return;
     }
     historyOrderRef.current = historyOrderRef.current.slice(0, -1);
     redoOrderRef.current = [
       ...redoOrderRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
-      kind,
+      historyEntry,
     ];
   };
   if (
@@ -881,7 +940,10 @@ export function runUndo({
         clipboardPasteUndoStackRef.current.slice(0, -1);
       historyOrderRef.current = historyOrderRef.current.slice(0, -1);
       prunedUndoHistory += 1;
-      toast.info(t("designEditor.toasts.undoSkippedConcurrentEdit"));
+      toast.add({
+        color: "info",
+        title: t("designEditor.toasts.undoSkippedConcurrentEdit"),
+      });
       return false;
     }
     if (!preparedReplay) return false;
@@ -923,7 +985,7 @@ export function runUndo({
       ...redoOrderRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
       "clipboard-paste",
     ];
-    if (clipboardPasteUndo.fileId === activeFile.id) {
+    if (clipboardPasteUndo.fileId === activeFile?.id) {
       const selection = clipboardPasteUndo.selectionBefore
         ? resolveLocalHistorySelection(
             clipboardPasteUndo.selectionBefore,
@@ -955,78 +1017,81 @@ export function runUndo({
   let prunedUndoHistory = 0;
   let contentReplayRefused = false;
   const undoContent = (scope: "any" | "local" | "global" = "any") => {
-    if (scope !== "global" && um?.canUndo()) {
-      const beforeUndoContent = ydoc?.getText("content").toJSON() ?? null;
+    if (scope !== "global" && activeFile && ydoc && um?.canUndo()) {
+      const beforeUndoContent = ydoc.getText("content").toJSON();
       const poppedItem = um.undo();
       const restoredSelection = readYjsUndoSelection(poppedItem);
-      if (ydoc && activeFile && beforeUndoContent !== null) {
-        const ytext = ydoc.getText("content");
-        const rawNext = ytext.toJSON();
-        let next = rawNext;
-        try {
-          next = prepareCanonicalSourceContent(rawNext, {
-            fileId: activeFile.id,
-            fileType: activeFile.fileType,
-          }).content;
-        } catch {
-          toast.error(t("common.genericError"), {
-            id: `design-source-identity:${activeFile.id}`,
-          });
-          return false;
-        }
-        if (next !== rawNext) writeCollabText(ydoc, ytext, next, TAB_ID);
-        markPendingLocalFileContent(activeFile.id, next, activeFile.updatedAt);
-        lastLocalContentRef.current = next;
-        queueFileContentSave(activeFile.id, next, {
-          expectedVersionHash: sourceContentHash(beforeUndoContent),
-          syncCollab: !(ydoc && isSynced),
+      const ytext = ydoc.getText("content");
+      const rawNext = ytext.toJSON();
+      let next = rawNext;
+      try {
+        next = prepareCanonicalSourceContent(rawNext, {
+          fileId: activeFile.id,
+          fileType: activeFile.fileType,
+        }).content;
+      } catch {
+        toast.add({
+          type: "error",
+          title: t("common.genericError"),
+          id: `design-source-identity:${activeFile.id}`,
         });
-        if (
-          previewContentReplaceNeedsRenderFallback(
-            replacePreviewContent(next, null, {
-              forceFullDocument: true,
-              allowSourceNodeSwap: true,
-            }),
-          )
-        ) {
-          setContentRenderRevision((revision) => revision + 1);
-        }
-        setSelectedElement((prev) => {
-          if (restoredSelection)
-            return resolveLocalHistorySelection(
-              restoredSelection,
-              activeFile.id,
-              next,
-            ).selectedElement;
-          if (!prev) return prev;
-          return refreshElementInfoFromContent(next, prev, {
-            kind: "design-file",
-            fileId: activeFile.id,
-          });
-        });
-        setHoveredElement((prev) => {
-          if (!prev) return prev;
-          return refreshElementInfoFromContent(next, prev, {
-            kind: "design-file",
-            fileId: activeFile.id,
-          });
-        });
-        setSelectedLayerIdsState((prev) =>
-          restoredSelection
-            ? resolveLocalHistorySelection(
-                restoredSelection,
-                activeFile.id,
-                next,
-              ).selectedLayerIds
-            : refreshSelectedLayerIdsFromContent(next, prev, {
-                kind: "design-file",
-                fileId: activeFile.id,
-              }),
-        );
+        return false;
       }
+      if (next !== rawNext) writeCollabText(ydoc, ytext, next, TAB_ID);
+      markPendingLocalFileContent(activeFile.id, next, activeFile.updatedAt);
+      lastLocalContentRef.current = next;
+      queueFileContentSave(activeFile.id, next, {
+        expectedVersionHash: sourceContentHash(beforeUndoContent),
+        syncCollab: !isSynced,
+      });
+      if (poppedItem)
+        cancelPendingPastedMediaForHistoryReplay?.(
+          activeFile.id,
+          beforeUndoContent,
+          next,
+        );
+      if (
+        previewContentReplaceNeedsRenderFallback(
+          replacePreviewContent(next, null, {
+            forceFullDocument: true,
+            allowSourceNodeSwap: true,
+          }),
+        )
+      ) {
+        setContentRenderRevision((revision) => revision + 1);
+      }
+      setSelectedElement((prev) => {
+        if (restoredSelection)
+          return resolveLocalHistorySelection(
+            restoredSelection,
+            activeFile.id,
+            next,
+          ).selectedElement;
+        if (!prev) return prev;
+        return refreshElementInfoFromContent(next, prev, {
+          kind: "design-file",
+          fileId: activeFile.id,
+        });
+      });
+      setHoveredElement((prev) => {
+        if (!prev) return prev;
+        return refreshElementInfoFromContent(next, prev, {
+          kind: "design-file",
+          fileId: activeFile.id,
+        });
+      });
+      setSelectedLayerIdsState((prev) =>
+        restoredSelection
+          ? resolveLocalHistorySelection(restoredSelection, activeFile.id, next)
+              .selectedLayerIds
+          : refreshSelectedLayerIdsFromContent(next, prev, {
+              kind: "design-file",
+              fileId: activeFile.id,
+            }),
+      );
       const mirroredIndex = findLastContentHistoryChangeIndex(
         localContentUndoStackRef.current,
-        activeFile?.id,
+        activeFile.id,
       );
       if (mirroredIndex !== -1) {
         localContentUndoStackRef.current =
@@ -1146,13 +1211,20 @@ export function runUndo({
       contentUndoStackRef.current.pop();
       contentUndoSelectionStackRef.current.pop();
       prunedUndoHistory += 1;
-      toast.info(t("designEditor.toasts.undoSkippedConcurrentEdit"));
+      toast.add({
+        color: "info",
+        title: t("designEditor.toasts.undoSkippedConcurrentEdit"),
+      });
       return false;
     }
     if (!preparedReplay) {
       contentReplayRefused = true;
       return false;
     }
+    // Captured before the replay, so its sources are the content redo restores.
+    const selectionAfter =
+      contentHistorySelectionAfterRef.current.get(entry) ??
+      captureCurrentSelection();
     const acceptedContents = new Map<string, string>();
     let replayAccepted = true;
     suppressContentHistoryRef.current = true;
@@ -1227,9 +1299,7 @@ export function runUndo({
       replayedChanges,
       linkedComponent,
     )!;
-    const stampedAfter = contentHistorySelectionAfterRef.current.get(entry);
-    if (stampedAfter)
-      contentHistorySelectionAfterRef.current.set(appliedEntry, stampedAfter);
+    contentHistorySelectionAfterRef.current.set(appliedEntry, selectionAfter);
     contentRedoStackRef.current = [
       ...contentRedoStackRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
       appliedEntry,
@@ -1279,8 +1349,10 @@ export function runUndo({
     );
     return true;
   };
-  const undoGeometry = () => {
+  const undoGeometry = (hasOrderEntry = false): boolean => {
     if (!canUseOverviewHistory) return false;
+    const hasRemainingOrder = historyOrderRef.current.length > 0;
+    if (hasRemainingOrder && !hasOrderEntry) return false;
     const entry = geometryUndoStackRef.current.pop();
     if (!entry) return false;
     const stale = staleGeometryFrameIds(
@@ -1289,12 +1361,16 @@ export function runUndo({
       entry.after,
     );
     if (stale.length > 0) {
+      prunedUndoHistory += 1;
       console.debug(
         "[design] skipping stale geometry undo; frames changed since capture:",
         stale,
       );
-      toast.info(t("designEditor.toasts.undoSkippedConcurrentEdit"));
-      return undoGeometry();
+      toast.add({
+        color: "info",
+        title: t("designEditor.toasts.undoSkippedConcurrentEdit"),
+      });
+      return !hasRemainingOrder && undoGeometry();
     }
     geometryRedoStackRef.current = [
       ...geometryRedoStackRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
@@ -1332,21 +1408,6 @@ export function runUndo({
     );
     return true;
   };
-  const undoSelection = () => {
-    if (!canUseOverviewHistory) return false;
-    const entry = selectionUndoStackRef.current.pop();
-    if (!entry) return false;
-    selectionRedoStackRef.current = [
-      ...selectionRedoStackRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
-      entry,
-    ];
-    redoOrderRef.current = [
-      ...redoOrderRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
-      "selection",
-    ];
-    restoreHistorySelection(entry.before);
-    return true;
-  };
   const undoFileCreation = () => {
     if (!canUseOverviewHistory) return false;
     const stack = fileCreationUndoStackRef.current;
@@ -1360,12 +1421,23 @@ export function runUndo({
     ) {
       batchStart -= 1;
     }
-    const entries = stack.slice(batchStart);
     const historyOrderIndex = historyOrderRef.current.length;
-    const createdFiles = entries.map((item) =>
-      files.find((file) => file.filename === item.filename),
-    );
-    if (createdFiles.some((file) => !file)) return false;
+    const entries: FileCreationHistoryEntry[] = [];
+    const createdFiles: DesignFile[] = [];
+    for (const item of stack.slice(batchStart)) {
+      const created = files.find((file) =>
+        item.createdFileId
+          ? file.id === item.createdFileId
+          : file.filename === item.filename,
+      );
+      if (!created) return false;
+      createdFiles.push(created);
+      entries.push(
+        item.filename === created.filename
+          ? item
+          : { ...item, filename: created.filename },
+      );
+    }
     fileHistoryMutationPendingRef.current = true;
     syncUndoRedoState();
     stack.splice(batchStart, entries.length);
@@ -1456,7 +1528,10 @@ export function runUndo({
           "[design] skipping stale duplicate stack undo; frames changed since capture:",
           restored.staleFrameIds,
         );
-        toast.info(t("designEditor.toasts.undoSkippedConcurrentEdit"));
+        toast.add({
+          color: "info",
+          title: t("designEditor.toasts.undoSkippedConcurrentEdit"),
+        });
         writeFrameGeometrySnapshot(currentGeometry);
         return;
       }
@@ -1471,112 +1546,124 @@ export function runUndo({
             : item,
       );
     };
-    performDeleteFiles(
-      createdFiles.filter((file): file is DesignFile => Boolean(file)),
-      {
-        skipFileCreationRedoPrune: true,
-        onMutationSettled: (deletedFiles, failedFiles) => {
-          if (
-            failedFiles.length > 0 ||
-            deletedFiles.length !== createdFiles.length
-          ) {
-            const redoStackBeforeFailure = fileCreationRedoStackRef.current;
-            const failedBatchStart = redoStackBeforeFailure.findIndex((item) =>
-              entries.includes(item),
-            );
-            const precedingBatchKeys = new Set<
-              string | FileCreationHistoryEntry
-            >();
-            if (failedBatchStart >= 0) {
-              for (const item of redoStackBeforeFailure.slice(
-                0,
-                failedBatchStart,
-              )) {
-                precedingBatchKeys.add(item.historyBatchId ?? item);
-              }
+    performDeleteFiles(createdFiles, {
+      skipFileCreationRedoPrune: true,
+      preserveHistory: true,
+      onMutationSettled: (deletedFiles, failedFiles, snapshots = []) => {
+        const deletedFilenames = new Set(
+          deletedFiles.map((file) => file.filename),
+        );
+        const retiredSources = new Set(
+          [...deletedFiles, ...snapshots, ...entries]
+            .filter(
+              (file) =>
+                deletedFilenames.has(file.filename) && file.fileType === "html",
+            )
+            .map((file) => file.content),
+        );
+        for (const content of retiredSources)
+          releaseRetiredCodeLayerDocument(content);
+        if (
+          failedFiles.length > 0 ||
+          deletedFiles.length !== createdFiles.length
+        ) {
+          const redoStackBeforeFailure = fileCreationRedoStackRef.current;
+          const failedBatchStart = redoStackBeforeFailure.findIndex((item) =>
+            entries.includes(item),
+          );
+          const precedingBatchKeys = new Set<
+            string | FileCreationHistoryEntry
+          >();
+          if (failedBatchStart >= 0) {
+            for (const item of redoStackBeforeFailure.slice(
+              0,
+              failedBatchStart,
+            )) {
+              precedingBatchKeys.add(item.historyBatchId ?? item);
             }
-            const deletedFilenames = new Set(
-              deletedFiles.map((file) => file.filename),
-            );
-            const failedEntries = entries.filter(
-              (item) => !deletedFilenames.has(item.filename),
-            );
-            const failedEntrySet = new Set(failedEntries);
-            fileCreationRedoStackRef.current =
-              fileCreationRedoStackRef.current.filter(
-                (item) => !failedEntrySet.has(item),
-              );
-            const currentUndoStack = fileCreationUndoStackRef.current;
-            const insertionIndex = Math.min(
-              batchStart,
-              currentUndoStack.length,
-            );
-            const retryEntries =
-              deletedFiles.length > 0
-                ? failedEntries.map((item) => {
-                    const { historyBatchId: _batchId, ...separateEntry } = item;
-                    return separateEntry;
-                  })
-                : failedEntries;
-            const restoredUndoStack = [
-              ...currentUndoStack.slice(0, insertionIndex),
-              ...retryEntries,
-              ...currentUndoStack.slice(insertionIndex),
-            ].slice(-MAX_DESIGN_UNDO_STACK);
-            fileCreationUndoStackRef.current = restoredUndoStack;
-            if (retryEntries.some((item) => restoredUndoStack.includes(item))) {
-              historyOrderRef.current.splice(
-                Math.min(historyOrderIndex, historyOrderRef.current.length),
-                0,
-                "file-created",
-              );
-            }
-            if (deletedFiles.length === 0 && failedBatchStart >= 0) {
-              let fileCreationGroupIndex = 0;
-              const markerIndex = redoOrderRef.current.findIndex((kind) => {
-                if (kind !== "file-created") return false;
-                return fileCreationGroupIndex++ === precedingBatchKeys.size;
-              });
-              if (markerIndex >= 0) redoOrderRef.current.splice(markerIndex, 1);
-            }
-            if (deletedFiles.length > 0)
-              reconcileDuplicateStackUndo(
-                entries.filter((item) => deletedFilenames.has(item.filename)),
-                deletedFiles,
-                true,
-              );
-            fileHistoryMutationPendingRef.current = false;
-            onFileHistoryMutationSettled?.();
-            syncUndoRedoState();
-            return;
           }
-          reconcileDuplicateStackUndo(entries, deletedFiles);
+          const failedEntries = entries.filter(
+            (item) => !deletedFilenames.has(item.filename),
+          );
+          const failedEntrySet = new Set(failedEntries);
+          fileCreationRedoStackRef.current =
+            fileCreationRedoStackRef.current.filter(
+              (item) => !failedEntrySet.has(item),
+            );
+          const currentUndoStack = fileCreationUndoStackRef.current;
+          const insertionIndex = Math.min(batchStart, currentUndoStack.length);
+          const retryEntries =
+            deletedFiles.length > 0
+              ? failedEntries.map((item) => {
+                  const { historyBatchId: _batchId, ...separateEntry } = item;
+                  return separateEntry;
+                })
+              : failedEntries;
+          const restoredUndoStack = [
+            ...currentUndoStack.slice(0, insertionIndex),
+            ...retryEntries,
+            ...currentUndoStack.slice(insertionIndex),
+          ].slice(-MAX_DESIGN_UNDO_STACK);
+          fileCreationUndoStackRef.current = restoredUndoStack;
+          if (retryEntries.some((item) => restoredUndoStack.includes(item))) {
+            historyOrderRef.current.splice(
+              Math.min(historyOrderIndex, historyOrderRef.current.length),
+              0,
+              "file-created",
+            );
+          }
+          if (deletedFiles.length === 0 && failedBatchStart >= 0) {
+            let fileCreationGroupIndex = 0;
+            const markerIndex = redoOrderRef.current.findIndex((kind) => {
+              if (kind !== "file-created") return false;
+              return fileCreationGroupIndex++ === precedingBatchKeys.size;
+            });
+            if (markerIndex >= 0) redoOrderRef.current.splice(markerIndex, 1);
+          }
+          if (deletedFiles.length > 0)
+            reconcileDuplicateStackUndo(
+              entries.filter((item) => deletedFilenames.has(item.filename)),
+              deletedFiles,
+              true,
+            );
           fileHistoryMutationPendingRef.current = false;
           onFileHistoryMutationSettled?.();
           syncUndoRedoState();
-        },
+          return;
+        }
+        reconcileDuplicateStackUndo(entries, deletedFiles);
+        fileHistoryMutationPendingRef.current = false;
+        onFileHistoryMutationSettled?.();
+        syncUndoRedoState();
       },
-    );
+    });
     return true;
   };
   const undoFileDeletion = () => {
     if (!canUseOverviewHistory || !id) return false;
     const entry = fileDeletionUndoStackRef.current.pop();
     if (!entry) return false;
+    if (
+      Array.isArray(files) &&
+      entry.files.length > 0 &&
+      !entry.restoredFiles?.length &&
+      entry.files.every((file) =>
+        files.some(
+          (live) =>
+            live.id === file.id &&
+            typeof live.updatedAt === "string" &&
+            live.updatedAt > file.updatedAt,
+        ),
+      )
+    ) {
+      prunedUndoHistory += 1;
+      return false;
+    }
 
     const remapRestoredHistory = (
       fileIds: ReadonlyMap<string, string>,
       restoredFilesById: ReadonlyMap<string, FileDeletionHistorySnapshot>,
     ) => {
-      const remapSelectionEntry = (item: SelectionHistoryEntry) => ({
-        ...item,
-        before: remapHistorySelection(item.before, fileIds),
-        after: remapHistorySelection(item.after, fileIds),
-      });
-      selectionUndoStackRef.current =
-        selectionUndoStackRef.current.map(remapSelectionEntry);
-      selectionRedoStackRef.current =
-        selectionRedoStackRef.current.map(remapSelectionEntry);
       const undoHistory = remapContentHistory(
         contentUndoStackRef.current,
         contentUndoSelectionStackRef.current,
@@ -1692,7 +1779,7 @@ export function runUndo({
       try {
         // A delete-triggered read can finish late and replace restored geometry.
         await queryClient.cancelQueries({
-          queryKey: ["action", "get-design", { id }],
+          queryKey: designMetadataQueryKey(id),
           exact: true,
         });
         preparedFiles = entry.files.map((file) => {
@@ -1802,7 +1889,10 @@ export function runUndo({
           "file-deleted",
         ];
         if (metadataRestore.skippedVariantMemberships) {
-          toast.info(t("designEditor.toasts.undoSkippedConcurrentEdit"));
+          toast.add({
+            color: "info",
+            title: t("designEditor.toasts.undoSkippedConcurrentEdit"),
+          });
         }
         // A refetch here can overwrite restored geometry before its queued save finishes.
         const firstRestoredId = recreatedEntry.files[0]?.id;
@@ -1916,11 +2006,13 @@ export function runUndo({
         void queryClient.invalidateQueries({
           queryKey: ["action", "get-design"],
         });
-        toast.error(
-          cleanupFailedFileIds.size > 0 || !(error instanceof Error)
-            ? t("common.genericError")
-            : error.message,
-        );
+        toast.add({
+          type: "error",
+          title:
+            cleanupFailedFileIds.size > 0 || !(error instanceof Error)
+              ? t("common.genericError")
+              : error.message,
+        });
       } finally {
         fileHistoryMutationPendingRef.current = false;
         onFileHistoryMutationSettled?.();
@@ -1937,18 +2029,13 @@ export function runUndo({
     }
     return false;
   };
-  const undoByOrder = (preferred?: UndoRedoOrderKind | "selection") => {
+  const undoByOrder = (preferred?: UndoRedoOrderKind) => {
     if (preferred === "clipboard-paste") return undoClipboardPaste();
-    if (preferred === "selection") {
-      return tryUndoActions(undoSelection, undoContent, undoGeometry);
-    }
     if (preferred === "file-deleted") {
-      return tryUndoActions(
-        undoFileDeletion,
-        undoFileCreation,
-        undoContent,
-        undoGeometry,
-      );
+      const prunedBefore = prunedUndoHistory;
+      if (undoFileDeletion()) return true;
+      if (prunedUndoHistory > prunedBefore) return false;
+      return tryUndoActions(undoFileCreation, undoContent, undoGeometry);
     }
     if (preferred === "file-created")
       return tryUndoActions(
@@ -1957,8 +2044,7 @@ export function runUndo({
         undoContent,
         undoGeometry,
       );
-    if (preferred === "geometry")
-      return tryUndoActions(undoGeometry, undoContent);
+    if (preferred === "geometry") return undoGeometry(true);
     if (preferred === "file-content") {
       const prunedBefore = prunedUndoHistory;
       if (undoContent("global")) return true;

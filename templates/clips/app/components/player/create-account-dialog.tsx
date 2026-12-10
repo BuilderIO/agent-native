@@ -1,10 +1,22 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
-import { appPath } from "@agent-native/core/client/api-path";
+import { agentNativePath, appPath } from "@agent-native/core/client/api-path";
+import {
+  acceptBuilderSignupAssignment,
+  getBuilderSignupAssignment,
+  type BuilderSignupAssignment,
+} from "@agent-native/core/client/auth/builder-signup";
 import { useT } from "@agent-native/core/client/i18n";
 import { openOAuthPopup } from "@agent-native/core/client/oauth-popup";
-import { buildSignInReturnHref } from "@agent-native/core/client/sign-in-return";
+import {
+  buildSignInReturnHref,
+  serverAuthReturnPath,
+} from "@agent-native/core/client/sign-in-return";
 import { isTestIdentityEmail } from "@agent-native/core/shared";
 import { resolveNativeAuthCopy } from "@agent-native/core/shared/auth-copy";
+import {
+  BUILDER_SIGNUP_EXPERIMENT_ID,
+  BUILDER_SIGNUP_HOSTED_HOSTS,
+} from "@shared/builder-signup";
 import {
   useCallback,
   useEffect,
@@ -27,6 +39,7 @@ export interface CreateAccountDialogProps {
   returnTo: string;
   intent?: AccountGateIntent;
   portalContainer?: HTMLElement | null;
+  builderSignupEnabled?: boolean;
   onSignIn?: () => void;
   onAuthenticated: () => void;
 }
@@ -121,6 +134,7 @@ export function AccountGateDialog({
   returnTo,
   intent = "continue",
   portalContainer,
+  builderSignupEnabled,
   onSignIn,
   onAuthenticated,
 }: AccountGateDialogProps) {
@@ -128,6 +142,19 @@ export function AccountGateDialog({
   const copy = resolveNativeAuthCopy(
     typeof navigator === "undefined" ? undefined : navigator.language,
   );
+  const effectiveBuilderSignupEnabled =
+    builderSignupEnabled ??
+    (typeof window !== "undefined" &&
+      BUILDER_SIGNUP_HOSTED_HOSTS.includes(
+        window.location.hostname.toLowerCase(),
+      ));
+  const [builderSignup, setBuilderSignup] =
+    useState<BuilderSignupAssignment | null>(() =>
+      effectiveBuilderSignupEnabled ? null : { status: "disabled" },
+    );
+  const builderSignupRequestRef =
+    useRef<Promise<BuilderSignupAssignment> | null>(null);
+  const builderSignupExposureRef = useRef<string | null>(null);
   const [authMode, setAuthMode] = useState<AuthMode>("magic-link");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -180,8 +207,89 @@ export function AccountGateDialog({
     [closeOAuthPopup],
   );
 
+  useEffect(() => {
+    if (!effectiveBuilderSignupEnabled) {
+      setBuilderSignup({ status: "disabled" });
+      return;
+    }
+    if (!open) return;
+    let disposed = false;
+    builderSignupRequestRef.current ??= getBuilderSignupAssignment();
+    void builderSignupRequestRef.current.then(
+      (assignment) => {
+        if (!disposed) setBuilderSignup(assignment);
+      },
+      () => {
+        builderSignupRequestRef.current = null;
+        if (disposed) return;
+        setBuilderSignup({ status: "unavailable" });
+        trackEvent("builder_signup_experiment_unavailable", {
+          surface: "public_share_modal",
+          stage: "assignment",
+        });
+      },
+    );
+    return () => {
+      disposed = true;
+    };
+  }, [effectiveBuilderSignupEnabled, open]);
+
+  useEffect(() => {
+    if (
+      !open ||
+      builderSignup?.status !== "assigned" ||
+      builderSignupExposureRef.current === builderSignup.id
+    ) {
+      return;
+    }
+    builderSignupExposureRef.current = builderSignup.id;
+    trackEvent("builder_signup_experiment_exposed", {
+      surface: "public_share_modal",
+      experiment_id: builderSignup.experimentId ?? BUILDER_SIGNUP_EXPERIMENT_ID,
+      experiment_variant: builderSignup.variant,
+      assignment_id: builderSignup.id,
+    });
+  }, [builderSignup, open]);
+
+  const prepareBuilderSignup = useCallback(
+    async (
+      method: "password" | "magic-link" | "google",
+      attemptEmail?: string,
+      flowId = createOAuthFlowId(),
+    ): Promise<string | undefined> => {
+      if (
+        builderSignup?.status !== "assigned" ||
+        builderSignup.variant !== "automatic"
+      ) {
+        return undefined;
+      }
+      try {
+        await acceptBuilderSignupAssignment(
+          builderSignup.id,
+          flowId,
+          method,
+          attemptEmail,
+        );
+        return flowId;
+      } catch {
+        trackAccountAuthEvent(
+          "builder_signup_experiment_unavailable",
+          { surface: "public_share_modal", stage: "acceptance" },
+          attemptEmail ?? "",
+        );
+        return undefined;
+      }
+    },
+    [builderSignup],
+  );
+
   const startGoogleSignup = async () => {
-    if (googleBusy || submitting) return;
+    if (
+      googleBusy ||
+      submitting ||
+      (effectiveBuilderSignupEnabled && !builderSignup)
+    )
+      return;
     const popup = openOAuthPopup({ features: "width=640,height=760" });
     if (!popup) {
       setErrorMessage(copy.failedToConnect);
@@ -203,13 +311,20 @@ export function AccountGateDialog({
     try {
       const flowId = createOAuthFlowId();
       const verifier = createOAuthVerifier();
+      const attemptId = await prepareBuilderSignup("google", undefined, flowId);
       const authUrl = new URL(
-        appPath("/_agent-native/google/auth-url"),
+        agentNativePath("/_agent-native/google/auth-url"),
         window.location.origin,
       );
-      authUrl.searchParams.set("return", appPath(returnTo));
+      authUrl.searchParams.set(
+        "return",
+        serverAuthReturnPath(appPath(returnTo)),
+      );
       authUrl.searchParams.set("desktop", "1");
       authUrl.searchParams.set("flow_id", flowId);
+      if (attemptId) {
+        authUrl.searchParams.set("builder_signup_attempt", attemptId);
+      }
       const authResponse = await fetch(authUrl.toString(), {
         method: "POST",
         credentials: "include",
@@ -237,7 +352,7 @@ export function AccountGateDialog({
           closedAt ??= Date.now();
         }
         const exchangeResponse = await fetch(
-          `${appPath("/_agent-native/auth/desktop-exchange")}?flow_id=${encodeURIComponent(flowId)}`,
+          `${agentNativePath("/_agent-native/auth/desktop-exchange")}?flow_id=${encodeURIComponent(flowId)}`,
           {
             credentials: "include",
             headers: {
@@ -303,7 +418,12 @@ export function AccountGateDialog({
 
   const submitMagicLink = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (submitting || googleBusy) return;
+    if (
+      submitting ||
+      googleBusy ||
+      (effectiveBuilderSignupEnabled && !builderSignup)
+    )
+      return;
     const normalizedEmail = email.trim().toLowerCase();
     if (!normalizedEmail) {
       setErrorMessage(copy.invalidEmail);
@@ -322,15 +442,23 @@ export function AccountGateDialog({
       normalizedEmail,
     );
     try {
-      const response = await fetch(appPath("/_agent-native/auth/magic-link"), {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: normalizedEmail,
-          callbackURL: appPath(returnTo),
-        }),
-      });
+      const builderSignupAttemptId = await prepareBuilderSignup(
+        "magic-link",
+        normalizedEmail,
+      );
+      const response = await fetch(
+        agentNativePath("/_agent-native/auth/magic-link"),
+        {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: normalizedEmail,
+            callbackURL: serverAuthReturnPath(appPath(returnTo)),
+            ...(builderSignupAttemptId ? { builderSignupAttemptId } : {}),
+          }),
+        },
+      );
       const data = await response.json();
       if (!response.ok) {
         setErrorMessage(responseError(data) ?? copy.magicLinkFailed);
@@ -346,7 +474,12 @@ export function AccountGateDialog({
 
   const submitPassword = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (submitting || googleBusy) return;
+    if (
+      submitting ||
+      googleBusy ||
+      (effectiveBuilderSignupEnabled && !builderSignup)
+    )
+      return;
     const normalizedEmail = email.trim().toLowerCase();
     if (!normalizedEmail || !password) return;
     if (password !== passwordConfirmation) {
@@ -366,8 +499,12 @@ export function AccountGateDialog({
       normalizedEmail,
     );
     try {
+      const builderSignupAttemptId = await prepareBuilderSignup(
+        "password",
+        normalizedEmail,
+      );
       const registerResponse = await fetch(
-        appPath("/_agent-native/auth/register"),
+        agentNativePath("/_agent-native/auth/register"),
         {
           method: "POST",
           credentials: "include",
@@ -375,7 +512,11 @@ export function AccountGateDialog({
           body: JSON.stringify({
             email: normalizedEmail,
             password,
-            callbackURL: buildCreateAccountHref(returnTo),
+            callbackURL: serverAuthReturnPath(
+              appPath(returnTo),
+              buildCreateAccountHref(returnTo),
+            ),
+            ...(builderSignupAttemptId ? { builderSignupAttemptId } : {}),
           }),
         },
       );
@@ -385,12 +526,15 @@ export function AccountGateDialog({
         return;
       }
 
-      const loginResponse = await fetch(appPath("/_agent-native/auth/login"), {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: normalizedEmail, password }),
-      });
+      const loginResponse = await fetch(
+        agentNativePath("/_agent-native/auth/login"),
+        {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: normalizedEmail, password }),
+        },
+      );
       if (loginResponse.ok) {
         trackAccountAuthEvent(
           "auth.signup_completed",
@@ -428,14 +572,17 @@ export function AccountGateDialog({
     setVerificationMessage(null);
     try {
       const response = await fetch(
-        appPath("/_agent-native/auth/ba/send-verification-email"),
+        agentNativePath("/_agent-native/auth/ba/send-verification-email"),
         {
           method: "POST",
           credentials: "include",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             email: verificationPendingEmail,
-            callbackURL: buildCreateAccountHref(returnTo),
+            callbackURL: serverAuthReturnPath(
+              appPath(returnTo),
+              buildCreateAccountHref(returnTo),
+            ),
           }),
         },
       );
@@ -473,6 +620,10 @@ export function AccountGateDialog({
             ),
           });
   const busy = submitting || googleBusy;
+  const builderSignupPending = effectiveBuilderSignupEnabled && !builderSignup;
+  const showBuilderDisclosure =
+    builderSignup?.status === "assigned" &&
+    builderSignup.variant === "automatic";
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -574,7 +725,7 @@ export function AccountGateDialog({
                 variant="outline"
                 size="lg"
                 className="h-12 w-full justify-center gap-3 border border-input bg-background text-[15px] font-medium text-foreground hover:bg-accent"
-                disabled={busy}
+                disabled={busy || builderSignupPending}
                 onClick={() => void startGoogleSignup()}
               >
                 <GoogleMark />
@@ -656,7 +807,11 @@ export function AccountGateDialog({
                 </p>
               ) : null}
 
-              <Button type="submit" className="w-full" disabled={busy}>
+              <Button
+                type="submit"
+                className="w-full"
+                disabled={busy || builderSignupPending}
+              >
                 {submitting
                   ? authMode === "magic-link"
                     ? copy.sending
@@ -686,6 +841,32 @@ export function AccountGateDialog({
                   {copy.legalPrivacy}
                 </a>
                 {copy.legalSuffix}
+                {showBuilderDisclosure ? (
+                  <>
+                    {" "}
+                    <span>
+                      {copy.builderSignupNewAccountDisclosure}{" "}
+                      <a
+                        href="https://www.builder.io/legal/terms"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-2 hover:no-underline"
+                      >
+                        {copy.legalTerms}
+                      </a>{" "}
+                      {copy.legalConnector}{" "}
+                      <a
+                        href="https://www.builder.io/legal/privacy"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-2 hover:no-underline"
+                      >
+                        {copy.legalPrivacy}
+                      </a>
+                      {copy.legalSuffix}
+                    </span>
+                  </>
+                ) : null}
               </p>
 
               <div className="flex flex-col-reverse items-start gap-2 pt-1 sm:flex-row sm:items-center sm:justify-between">

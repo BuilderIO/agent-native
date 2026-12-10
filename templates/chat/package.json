@@ -21,7 +21,7 @@
     "@agent-native/toolkit": "workspace:*",
     "@ai-sdk/anthropic": "^3.0.71",
     "@ai-sdk/cohere": "^3.0.39",
-    "@ai-sdk/google": "^3.0.64",
+    "@ai-sdk/google": "^3.0.152",
     "@ai-sdk/groq": "^3.0.35",
     "@ai-sdk/mistral": "^3.0.40",
     "@ai-sdk/openai": "^3.0.53",
@@ -40,7 +40,7 @@
     "react-dom": "catalog:",
     "react-router": "^8.1.0",
     "use-sync-external-store": "^1.6.0",
-    "zod": "^4.4.3",
+    "zod": "^4.6.7",
     "zustand": "^5.0.15"
   },
   "devDependencies": {
@@ -85,6 +85,7 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "embla-carousel-react": "^8.6.0",
+    "happy-dom": "20.12.0",
     "input-otp": "^1.4.2",
     "next-themes": "^0.4.6",
     "oxfmt": "catalog:",

@@ -1,5 +1,5 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import {
   browserDesignExportErrorType,
@@ -18,7 +18,7 @@ import {
 import type { DesignFile } from "@/pages/design-editor/types";
 
 export interface CopyAsFigmaSvgArgs {
-  activeFile: DesignFile;
+  activeFile: DesignFile | undefined;
   /** Join keys for the `design_exported` this command reports. */
   exportTracking?: BrowserDesignExportContext;
   figmaSvgExportingRef: RefObject<boolean>;
@@ -54,7 +54,10 @@ export async function runCopyAsFigmaSvg({
       status: "failed",
       errorType: "unsupported",
     });
-    toast.error(t("designEditor.toasts.figmaSvgUnsupported"));
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.figmaSvgUnsupported"),
+    });
     return;
   }
 
@@ -73,7 +76,10 @@ export async function runCopyAsFigmaSvg({
         liveSnapshot: resolveLiveFigmaSvgSnapshot(targetFileId),
       },
     );
-    toast.success(t("designEditor.toasts.figmaSvgCopied"));
+    toast.add({
+      type: "success",
+      title: t("designEditor.toasts.figmaSvgCopied"),
+    });
     trackBrowserDesignExported("figma_copy", {
       ...exportTracking,
       status: "completed",
@@ -93,13 +99,15 @@ export async function runCopyAsFigmaSvg({
             : error.code === "render-failed"
               ? "designEditor.toasts.figmaSvgRenderError"
               : "designEditor.toasts.figmaSvgWriteError";
-      toast.error(t(key));
+      toast.add({ type: "error", title: t(key) });
     } else {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : t("designEditor.toasts.figmaSvgExportError"),
-      );
+      toast.add({
+        type: "error",
+        title:
+          error instanceof Error
+            ? error.message
+            : t("designEditor.toasts.figmaSvgExportError"),
+      });
     }
   } finally {
     figmaSvgExportingRef.current = false;

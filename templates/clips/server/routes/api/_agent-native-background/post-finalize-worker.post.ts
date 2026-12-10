@@ -18,6 +18,7 @@ import { z } from "zod";
 import exportToBrain from "../../../../actions/export-to-brain.js";
 import finalizeRecording from "../../../../actions/finalize-recording.js";
 import { ensureRecordingSeekable } from "../../../../actions/lib/ensure-seekable-video.js";
+import { finalizeEndedMeetingsForRecording } from "../../../../actions/lib/finalize-ended-meetings.js";
 import { runLoomImportJob } from "../../../../actions/lib/loom-import-job.js";
 import requestTranscript from "../../../../actions/request-transcript.js";
 import { getDb, schema } from "../../../db/index.js";
@@ -41,8 +42,10 @@ const bodySchema = z.object({
     "transcript",
     "brain-export",
     "loom-import",
+    "meeting-finalize",
   ]),
   token: z.string().min(1),
+  requestedByEmail: z.email().max(320).optional(),
   delayMs: z.number().int().min(0).max(30_000).optional(),
   retryAttempt: z.number().int().min(1).max(10).optional(),
   uploadAttemptId: z.string().min(1).max(128).nullable().optional(),
@@ -53,8 +56,10 @@ const bodySchema = z.object({
 
 const LOOM_IMPORT_LEASE_MS = 30 * 60 * 1000;
 const MAX_THUMBNAIL_RETRIES = 5;
+// The backoff totals 155s, outlasting finalize-meeting's 2-minute pending lease.
+const MAX_MEETING_FINALIZE_RETRIES = 7;
 
-function thumbnailRetryDelayMs(retryAttempt: number): number {
+function postFinalizeRetryDelayMs(retryAttempt: number): number {
   return Math.min(30_000, 5_000 * 2 ** Math.max(0, retryAttempt));
 }
 
@@ -67,9 +72,27 @@ async function scheduleThumbnailRetry(
   await dispatchPostFinalizeJob({
     recordingId,
     kind: "thumbnail",
-    delayMs: thumbnailRetryDelayMs(retryAttempt ?? 0),
+    delayMs: postFinalizeRetryDelayMs(retryAttempt ?? 0),
     retryAttempt: nextRetryAttempt,
     requireAccepted: true,
+  });
+  return nextRetryAttempt;
+}
+
+async function scheduleMeetingFinalizeRetry(
+  recordingId: string,
+  retryAttempt: number | undefined,
+  requestedByEmail?: string,
+): Promise<number | null> {
+  const nextRetryAttempt = (retryAttempt ?? 0) + 1;
+  if (nextRetryAttempt > MAX_MEETING_FINALIZE_RETRIES) return null;
+  await dispatchPostFinalizeJob({
+    recordingId,
+    kind: "meeting-finalize",
+    delayMs: postFinalizeRetryDelayMs(retryAttempt ?? 0),
+    retryAttempt: nextRetryAttempt,
+    requireAccepted: true,
+    ...(requestedByEmail ? { requestedByEmail } : {}),
   });
   return nextRetryAttempt;
 }
@@ -91,13 +114,14 @@ export default defineEventHandler(async (event: H3Event) => {
     uploadGenerationId,
     regenerate,
     replaceImportId,
+    requestedByEmail,
   } = parsed.data;
   console.log("[post-finalize-worker] received job", { recordingId, kind });
   const verified = verifyShortLivedToken(
     token,
     scopedAgentAccessResourceId(
       POST_FINALIZE_JOB_TOKEN_KIND,
-      postFinalizeJobResourceId(recordingId, kind),
+      postFinalizeJobResourceId(recordingId, kind, requestedByEmail),
     ),
   );
   if (!verified.ok) {
@@ -118,6 +142,8 @@ export default defineEventHandler(async (event: H3Event) => {
       status: schema.recordings.status,
       uploadAttemptId: schema.recordings.uploadAttemptId,
       uploadGenerationId: schema.recordings.uploadGenerationId,
+      thumbnailStatus: schema.recordings.thumbnailStatus,
+      thumbnailFailureReason: schema.recordings.thumbnailFailureReason,
     })
     .from(schema.recordings)
     .where(eq(schema.recordings.id, recordingId))
@@ -155,7 +181,17 @@ export default defineEventHandler(async (event: H3Event) => {
   }
   const requiredStatus =
     kind === "media-ready" || kind === "loom-import" ? "processing" : "ready";
-  if (recording.status !== requiredStatus) {
+  const meetingFinalizeWaitingForRecording =
+    kind === "meeting-finalize" &&
+    (recording.status === "uploading" || recording.status === "processing");
+  const meetingFinalizeCanRun =
+    kind === "meeting-finalize" &&
+    (recording.status === "ready" || recording.status === "failed");
+  if (
+    recording.status !== requiredStatus &&
+    !meetingFinalizeWaitingForRecording &&
+    !meetingFinalizeCanRun
+  ) {
     return {
       ok: true,
       recordingId,
@@ -164,10 +200,30 @@ export default defineEventHandler(async (event: H3Event) => {
       reason: `recording-${recording.status}`,
     };
   }
+  if (meetingFinalizeWaitingForRecording && !delayMs) {
+    const nextRetryAttempt = await scheduleMeetingFinalizeRetry(
+      recordingId,
+      retryAttempt,
+      requestedByEmail,
+    );
+    if (nextRetryAttempt !== null) {
+      return {
+        ok: true,
+        recordingId,
+        kind,
+        retryScheduled: true,
+        retryAttempt: nextRetryAttempt,
+        reason: `recording-${recording.status}`,
+      };
+    }
+    throw new Error(
+      `Meeting finalization retries exhausted while recording ${recordingId} remained ${recording.status}`,
+    );
+  }
 
   return runWithRequestContext(
     {
-      userEmail: recording.ownerEmail,
+      userEmail: requestedByEmail ?? recording.ownerEmail,
       orgId: recording.orgId ?? undefined,
     },
     async () => {
@@ -185,7 +241,11 @@ export default defineEventHandler(async (event: H3Event) => {
             : {}),
           regenerate,
           replaceImportId,
-          requireAccepted: kind === "media-ready" || kind === "thumbnail",
+          ...(requestedByEmail ? { requestedByEmail } : {}),
+          requireAccepted:
+            kind === "media-ready" ||
+            kind === "thumbnail" ||
+            kind === "meeting-finalize",
         });
         return {
           ok: true,
@@ -203,11 +263,18 @@ export default defineEventHandler(async (event: H3Event) => {
         return { ok: true, kind, result };
       }
       if (kind === "thumbnail") {
+        const seen = {
+          thumbnailStatus: recording.thumbnailStatus,
+          thumbnailFailureReason: recording.thumbnailFailureReason,
+        };
         try {
           const result = await ensureRecordingThumbnail({
             recordingId,
             ownerEmail: recording.ownerEmail,
           });
+          if (result.status === "skipped-lease") {
+            return { ok: true, kind, result };
+          }
           if (isRetryableRecordingThumbnailStatus(result.status)) {
             const nextRetryAttempt = await scheduleThumbnailRetry(
               recordingId,
@@ -227,7 +294,7 @@ export default defineEventHandler(async (event: H3Event) => {
               status: result.status,
               retryAttempt,
             });
-            await markThumbnailFailed(recordingId, result.status);
+            await markThumbnailFailed(recordingId, result.status, seen);
             return {
               ok: true,
               kind,
@@ -261,6 +328,7 @@ export default defineEventHandler(async (event: H3Event) => {
           await markThumbnailFailed(
             recordingId,
             error instanceof Error ? error.message : String(error),
+            seen,
           );
           return {
             ok: true,
@@ -278,6 +346,32 @@ export default defineEventHandler(async (event: H3Event) => {
           uploadGenerationId: expectedGenerationId,
         });
         return { ok: true, kind, result };
+      }
+
+      if (kind === "meeting-finalize") {
+        try {
+          await finalizeEndedMeetingsForRecording(getDb(), recordingId, {
+            throwOnFailure: true,
+          });
+          return { ok: true, recordingId, kind };
+        } catch (error) {
+          const nextRetryAttempt = await scheduleMeetingFinalizeRetry(
+            recordingId,
+            retryAttempt,
+            requestedByEmail,
+          );
+          if (nextRetryAttempt !== null) {
+            return {
+              ok: true,
+              recordingId,
+              kind,
+              retryScheduled: true,
+              retryAttempt: nextRetryAttempt,
+              error: error instanceof Error ? error.message : String(error),
+            };
+          }
+          throw error;
+        }
       }
 
       if (kind === "loom-import") {

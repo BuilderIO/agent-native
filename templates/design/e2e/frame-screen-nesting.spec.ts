@@ -191,18 +191,35 @@ test("after choosing Frame in the frame menu, pressing F again still draws board
   expect(await filenames(app, id)).toEqual(files);
 });
 
-// fixme: fails on current main after the merge: Error: saved design has no __board__.html
-test.fixme("Screen mode draws one new top-level screen at the dragged box and no board frame", async ({
+test("Screen mode draws one new top-level screen at the dragged box and no board frame", async ({
   app,
 }) => {
   const { id, screenId } = await openScreenOnBoard(app);
   const before = await app.savedRecord(id);
   const boardBefore = await app.savedNodes(id, "__board__.html");
   await app.page.keyboard.press("f");
-  await selectTool(app.page, "Screen");
+  await selectTool(app.page, "Page");
 
   await drawBox(app, { x: 440, y: -200, width: 160, height: 120 });
 
+  // The drawn geometry is saved by a design write that follows create-file, which
+  // can land after settled() has already seen a quiet window.
+  await expect
+    .poll(async () => {
+      const record = await app.savedRecord(id);
+      const created = record.files.find(
+        (file) => !before.files.some((old) => old.id === file.id),
+      );
+      const frame = created
+        ? (
+            record.data as {
+              canvasFrames?: Record<string, { x: number; y: number }>;
+            }
+          ).canvasFrames?.[created.id]
+        : undefined;
+      return frame ? [Math.round(frame.x), Math.round(frame.y)] : null;
+    })
+    .toEqual([440, -200]);
   const after = await app.savedRecord(id);
   const newFiles = after.files.filter(
     (file) => !before.files.some((old) => old.id === file.id),
@@ -240,8 +257,7 @@ test.fixme("Screen mode draws one new top-level screen at the dragged box and no
   );
 });
 
-// fixme: fails on current main after the merge: Error: expect(received).toEqual(expected) // deep equality
-test.fixme("after drawing a board frame in the light theme, the board stays light grey and the screen stays painted", async ({
+test("after drawing a board frame in the light theme, the board stays light grey and the screen stays painted", async ({
   app,
 }) => {
   await app.page.emulateMedia({ colorScheme: "light" });
@@ -253,12 +269,13 @@ test.fixme("after drawing a board frame in the light theme, the board stays ligh
 
   await drawBoardFrame(app, id, { x: 440, y: -200, width: 120, height: 100 });
 
+  // oracle-change: the light board default became #EEEEEE in the redesign
   await expect(app.page.locator("[data-board-surface-layer]")).toHaveCSS(
     "background-color",
-    "rgb(235, 235, 235)",
+    "rgb(238, 238, 238)",
   );
   expect(await paintedAt(app, 520, 200), "empty board").toEqual([
-    235, 235, 235, 255,
+    238, 238, 238, 255,
   ]);
   expect(await paintedAt(app, 200, 150), "screen body").toEqual(SCREEN_BLUE);
   expect(await paintedAt(app, 500, -150), "the new frame").toEqual(WHITE);
@@ -319,7 +336,6 @@ test("a board frame dragged onto a screen moves into it with its centre at the r
   )!.attrs;
   expect(screenAttrs).toEqual({
     ...boardAttrs,
-    "data-agent-native-clone-root": "true",
     "data-agent-native-preserve-styles": "true",
   });
   expectWithinAPixel(
@@ -374,17 +390,13 @@ test("a board frame dropped onto a larger board frame nests in it with its centr
   expectOnlyChanged(before, after, [source.id]);
 });
 
-// fixme: product bug: Position and ownership are correct, but the frame is painted behind the locked screen. The pixel at its centre is the screen's blue
-test.fixme("a board frame released over a locked screen stays on the board at the release point, painted above the screen", async ({
+test("a board frame released over a locked screen stays on the board at the release point, painted above the screen", async ({
   app,
 }) => {
   const { id } = await openScreenOnBoard(app);
   const homeRow = app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("treeitem")
-    .filter({
-      has: app.page.getByRole("button", { name: "Home", exact: true }),
-    });
+    .getByRole("treeitem", { name: "Home", exact: true });
   await homeRow.hover();
   await homeRow.getByRole("button", { name: "Lock layer" }).click();
   await expect(
@@ -424,8 +436,7 @@ test.fixme("a board frame released over a locked screen stays on the board at th
   ).toEqual(WHITE);
 });
 
-// fixme: fails on current main after the merge: Error: expect(locator).toBeVisible() failed
-test.fixme("R on the board draws a #D9D9D9 rectangle at the dragged box", async ({
+test("R on the board draws a #D9D9D9 rectangle at the dragged box", async ({
   app,
 }) => {
   const { id } = await openScreenOnBoard(app);

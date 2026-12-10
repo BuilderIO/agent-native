@@ -28,12 +28,14 @@ async function grabBoxA(app: App) {
   const id = await app.seed(SHAPES);
   await app.open(id);
   await app.zoomToFit();
-  const centre = await app.pagePoint(
-    BOX_A.x + BOX_A.width / 2,
-    BOX_A.y + BOX_A.height / 2,
-  );
-  await app.page.mouse.click(centre.x, centre.y);
-  await expect.poll(() => app.selectedLayers()).toEqual(["Box A"]);
+  const pointAt = () =>
+    app.pagePoint(BOX_A.x + BOX_A.width / 2, BOX_A.y + BOX_A.height / 2);
+  await expect(async () => {
+    const point = await pointAt();
+    await app.page.mouse.click(point.x, point.y);
+    expect(await app.selectedLayers()).toEqual(["Box A"]);
+  }).toPass({ timeout: 20_000 });
+  const centre = await pointAt();
   const before = await app.savedNodes(id);
   await app.page.mouse.move(centre.x, centre.y);
   await app.page.mouse.down();
@@ -149,7 +151,6 @@ test.describe("moving by drag", () => {
     expect(childrenOf(after, "page")).toEqual(["box-a", copyId, "caption"]);
     const {
       "data-agent-native-node-id": _id,
-      "data-agent-native-clone-root": _cloneMarker,
       style: _copyStyle,
       ...copyAttrs
     } = after.get(copyId)!.attrs;
@@ -165,7 +166,7 @@ test.describe("moving by drag", () => {
       top: "300px",
       width: "120px",
       height: "80px",
-      background: "rgb(59, 130, 246)",
+      background: "#3b82f6",
     });
     expectOnlyChanged(before, after, [copyId]);
     expect(await app.designRect("box-a")).toEqual(BOX_A);

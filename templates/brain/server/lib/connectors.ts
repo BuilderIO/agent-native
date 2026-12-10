@@ -1,6 +1,7 @@
+import { fail } from "@agent-native/core/action";
 import { getCredentialContext } from "@agent-native/core/server";
 import { accessFilter, assertAccess } from "@agent-native/core/sharing";
-import { and, desc, eq, inArray, isNull, lte, or } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, lte, or, sql } from "drizzle-orm";
 
 import { normalizeGitHubRepoRef } from "../../shared/source-config-validation.js";
 import type {
@@ -11,7 +12,11 @@ import { getDb, schema } from "../db/index.js";
 import { listAccessibleAudienceIds } from "./audiences.js";
 import {
   BrainCaptureBlockedError,
+  BrainCaptureConcurrentError,
   createCapture,
+  commitPreparedCapture,
+  prepareCapture,
+  type PreparedCapture,
   nanoid,
   nowIso,
   parseJson,
@@ -20,11 +25,27 @@ import {
   stableJson,
 } from "./brain.js";
 import { BrainClassifierUnavailableError } from "./capture-sanitization.js";
+import {
+  invalidateGoogleCaptureAudiences,
+  invalidateGoogleSourceAudiences,
+} from "./google-source-access.js";
+import { requirePersonalGoogleSourceOwner } from "./google-source-connection.js";
+import { withGoogleSourceLock } from "./google-source-lock.js";
+import {
+  GoogleSourceTransientError,
+  readGoogleSourcePage,
+} from "./google-sources.js";
 import { resolveMeetingMemberEmails } from "./meeting-audience.js";
+import {
+  parseCaptureMetadata,
+  publicCaptureMetadata,
+  withOmissionReceipt,
+} from "./search-index-contracts.js";
 import {
   ensureSlackPublicChannelMembership,
   type SlackChannelJoinResponse,
 } from "./slack-channel-membership.js";
+import { personalGoogleSourceFilter } from "./source-access.js";
 import {
   inspectSourceCredentialAvailability,
   resolveSourceCredential,
@@ -36,6 +57,7 @@ import {
 } from "./zoom-governance.js";
 import {
   ZoomHttpError,
+  ZoomTimeoutError,
   downloadZoomTranscript,
   getZoomMeetingRecordings,
   isReadyZoomTranscript,
@@ -62,15 +84,36 @@ export interface ConnectorSyncResult {
   stats?: Record<string, unknown>;
 }
 
+async function createCaptureRetryingOnce(
+  values: Parameters<typeof createCapture>[0],
+) {
+  try {
+    return await createCapture(values);
+  } catch (error) {
+    if (!(error instanceof BrainCaptureConcurrentError)) throw error;
+    return await createCapture(values);
+  }
+}
+
 async function createConnectorCapture(
   values: Parameters<typeof createCapture>[0],
 ) {
   try {
-    return { capture: await createCapture(values), blocked: false };
+    return { capture: await createCaptureRetryingOnce(values), blocked: false };
   } catch (error) {
     if (error instanceof BrainCaptureBlockedError) {
       return { capture: null, blocked: true };
     }
+    throw error;
+  }
+}
+
+async function commitConnectorCapture(prepared: PreparedCapture) {
+  try {
+    return { capture: await commitPreparedCapture(prepared), blocked: false };
+  } catch (error) {
+    if (error instanceof BrainCaptureBlockedError)
+      return { capture: null, blocked: true };
     throw error;
   }
 }
@@ -210,6 +253,7 @@ interface ZoomSyncCursor {
   from?: string;
   filterKey?: string | null;
   lookbackDays?: number;
+  consecutiveTimeouts?: number;
   retry?: RetryCursor;
   transientRetryAt?: string;
   lastRunAt?: string;
@@ -419,7 +463,11 @@ function transcriptItems(config: Record<string, unknown>) {
   return raw
     .map((item) => {
       if (typeof item === "string") {
-        return { title: "Imported capture", content: item };
+        return {
+          title: "Imported capture",
+          content: item,
+          kind: "transcript" as const,
+        };
       }
       if (!item || typeof item !== "object") return null;
       const record = item as Record<string, unknown>;
@@ -603,6 +651,7 @@ async function summarizeSlackPilotSource(sourceId: string) {
         and(
           accessFilter(schema.brainKnowledge, schema.brainKnowledgeShares),
           eq(schema.brainKnowledge.sourceId, sourceId),
+          isNull(schema.brainKnowledge.intelligenceKind),
         ),
       ),
     db
@@ -725,7 +774,9 @@ export function connectorErrorMessage(error: unknown): string {
 }
 
 function transientRetryAt(error: unknown): string | undefined {
-  return error instanceof BrainClassifierUnavailableError && error.retryAfterMs
+  return (error instanceof BrainClassifierUnavailableError ||
+    error instanceof GoogleSourceTransientError) &&
+    error.retryAfterMs
     ? new Date(Date.now() + error.retryAfterMs).toISOString()
     : undefined;
 }
@@ -1113,7 +1164,7 @@ async function createSlackThreadCapture(input: {
   });
   if (!normalized) return { capture: null, blocked: false };
   try {
-    const capture = await createCapture({
+    const capture = await createCaptureRetryingOnce({
       sourceId: input.source.id,
       externalId: normalized.externalId,
       title: normalized.title,
@@ -1941,6 +1992,7 @@ async function githubRefsFromLinkedSources(
       .select({
         id: schema.brainRawCaptures.id,
         title: schema.brainRawCaptures.title,
+        kind: schema.brainRawCaptures.kind,
         content: schema.brainRawCaptures.content,
         metadataJson: schema.brainRawCaptures.metadataJson,
       })
@@ -1969,9 +2021,14 @@ async function githubRefsFromLinkedSources(
 
     for (const capture of captures) {
       if (refsByKey.size >= options.refLimit) break;
-      const metadata = parseJson<Record<string, unknown>>(
-        capture.metadataJson,
-        {},
+      const metadata = publicCaptureMetadata(
+        parseCaptureMetadata(
+          withOmissionReceipt(
+            capture.metadataJson,
+            capture.content,
+            capture.kind,
+          ),
+        ),
       );
       const linkedFrom = {
         sourceId,
@@ -2194,7 +2251,10 @@ async function syncFromConfiguredItems(
       })
       .where(
         and(
-          accessFilter(schema.brainSources, schema.brainSourceShares),
+          and(
+            accessFilter(schema.brainSources, schema.brainSourceShares),
+            personalGoogleSourceFilter(),
+          ),
           eq(schema.brainSources.id, source.id),
         ),
       );
@@ -2220,7 +2280,10 @@ async function syncFromConfiguredItems(
       .set({ lastError: message, status: "error", updatedAt: nowIso() })
       .where(
         and(
-          accessFilter(schema.brainSources, schema.brainSourceShares),
+          and(
+            accessFilter(schema.brainSources, schema.brainSourceShares),
+            personalGoogleSourceFilter(),
+          ),
           eq(schema.brainSources.id, source.id),
         ),
       );
@@ -2350,7 +2413,7 @@ async function syncSlack(source: SourceRow): Promise<ConnectorSyncResult> {
       );
     }
 
-    const settings = await readBrainSettings();
+    const settings = await readBrainSettings(source.orgId);
     const publicExclusionPatterns =
       settings.publicChannelExclusionPatterns ?? [];
     const channelsById = new Map<string, SlackChannel>();
@@ -2622,7 +2685,10 @@ async function syncSlack(source: SourceRow): Promise<ConnectorSyncResult> {
       })
       .where(
         and(
-          accessFilter(schema.brainSources, schema.brainSourceShares),
+          and(
+            accessFilter(schema.brainSources, schema.brainSourceShares),
+            personalGoogleSourceFilter(),
+          ),
           eq(schema.brainSources.id, source.id),
         ),
       );
@@ -2662,7 +2728,10 @@ async function syncSlack(source: SourceRow): Promise<ConnectorSyncResult> {
       })
       .where(
         and(
-          accessFilter(schema.brainSources, schema.brainSourceShares),
+          and(
+            accessFilter(schema.brainSources, schema.brainSourceShares),
+            personalGoogleSourceFilter(),
+          ),
           eq(schema.brainSources.id, source.id),
         ),
       );
@@ -2731,7 +2800,8 @@ export async function refreshSlackThreadCapture(
       !channel.is_private &&
       matchesPublicChannelExclusion(
         channel,
-        (await readBrainSettings()).publicChannelExclusionPatterns ?? [],
+        (await readBrainSettings(source.orgId))
+          .publicChannelExclusionPatterns ?? [],
       )
     ) {
       throw new Error(
@@ -2771,7 +2841,10 @@ export async function refreshSlackThreadCapture(
       })
       .where(
         and(
-          accessFilter(schema.brainSources, schema.brainSourceShares),
+          and(
+            accessFilter(schema.brainSources, schema.brainSourceShares),
+            personalGoogleSourceFilter(),
+          ),
           eq(schema.brainSources.id, source.id),
         ),
       );
@@ -2973,7 +3046,10 @@ async function syncGranola(source: SourceRow): Promise<ConnectorSyncResult> {
       })
       .where(
         and(
-          accessFilter(schema.brainSources, schema.brainSourceShares),
+          and(
+            accessFilter(schema.brainSources, schema.brainSourceShares),
+            personalGoogleSourceFilter(),
+          ),
           eq(schema.brainSources.id, source.id),
         ),
       );
@@ -3012,7 +3088,10 @@ async function syncGranola(source: SourceRow): Promise<ConnectorSyncResult> {
       })
       .where(
         and(
-          accessFilter(schema.brainSources, schema.brainSourceShares),
+          and(
+            accessFilter(schema.brainSources, schema.brainSourceShares),
+            personalGoogleSourceFilter(),
+          ),
           eq(schema.brainSources.id, source.id),
         ),
       );
@@ -3035,6 +3114,7 @@ async function syncGranola(source: SourceRow): Promise<ConnectorSyncResult> {
   }
 }
 
+const ZOOM_TIMEOUT_RETRY_MINUTES = [5, 10, 20, 40];
 const ZOOM_MAX_LOOKBACK_DAYS = 30;
 const ZOOM_DEFAULT_LOOKBACK_DAYS = 7;
 const ZOOM_DIAGNOSTIC_LIMIT = 50;
@@ -3110,7 +3190,19 @@ async function syncZoom(source: SourceRow): Promise<ConnectorSyncResult> {
     );
   }
 
-  const run = await createRun(source);
+  const createRunStartedAt = performance.now();
+  let run: ConnectorSyncRunLease;
+  try {
+    run = await createRun(source);
+  } catch (error) {
+    console.error("[brain] Zoom sync step failed", {
+      sourceId: source.id,
+      runId: null,
+      stage: "sync run creation",
+      elapsedMs: Math.round(performance.now() - createRunStartedAt),
+    });
+    throw error;
+  }
   const { runId } = run;
   const db = getDb();
   const runStartedAt = Date.now();
@@ -3176,6 +3268,28 @@ async function syncZoom(source: SourceRow): Promise<ConnectorSyncResult> {
     filesOmitted?: number;
   }> = [];
   stats.matchedMeetings = matchedMeetings;
+  const syncStep = async <T>(
+    stage: string,
+    operation: () => PromiseLike<T>,
+  ): Promise<T> => {
+    const startedAt = performance.now();
+    try {
+      return await operation();
+    } catch (error) {
+      const elapsedMs = Math.round(performance.now() - startedAt);
+      if (stats.failureStage === undefined) {
+        stats.failureStage = stage;
+        stats.failureStageElapsedMs = elapsedMs;
+      }
+      console.error("[brain] Zoom sync step failed", {
+        sourceId: source.id,
+        runId,
+        stage,
+        elapsedMs,
+      });
+      throw error;
+    }
+  };
   // Unapproved meetings are only counted (meetingsSkippedByFilter); their IDs
   // are never written to the audit trail.
   const audit = (event: Omit<ZoomAuditEvent, "orgId" | "sourceId">) =>
@@ -3193,11 +3307,13 @@ async function syncZoom(source: SourceRow): Promise<ConnectorSyncResult> {
   let refused = false;
   const refuse = async (reason: string, message: string): Promise<never> => {
     refused = true;
-    await audit({
-      event: "sync-refused",
-      decision: "deny",
-      detail: { reason },
-    });
+    await syncStep("sync refusal audit", () =>
+      audit({
+        event: "sync-refused",
+        decision: "deny",
+        detail: { reason },
+      }),
+    );
     throw new Error(message);
   };
 
@@ -3208,35 +3324,31 @@ async function syncZoom(source: SourceRow): Promise<ConnectorSyncResult> {
         "Zoom source has no approved meeting series. Add the recurring meeting IDs whose owners opted in; Brain reads nothing from Zoom until then.",
       );
     }
-    if (!(await isBrainAdmin(source.ownerEmail, source.orgId))) {
+    if (
+      !(await syncStep("source owner authorization", () =>
+        isBrainAdmin(source.ownerEmail, source.orgId),
+      ))
+    ) {
       await refuse(
         "owner-not-brain-admin",
         "Zoom source owner is not a Brain admin (an organization owner or admin), so Brain reads nothing from Zoom. Make the owner an org admin or have an admin recreate the source.",
       );
     }
-    const accountId = await requireConnectorCredential(
-      "ZOOM_ACCOUNT_ID",
-      "Zoom",
-      "zoom",
-      config,
+    const accountId = await syncStep("account credential lookup", () =>
+      requireConnectorCredential("ZOOM_ACCOUNT_ID", "Zoom", "zoom", config),
     );
-    const clientId = await requireConnectorCredential(
-      "ZOOM_CLIENT_ID",
-      "Zoom",
-      "zoom",
-      config,
+    const clientId = await syncStep("client credential lookup", () =>
+      requireConnectorCredential("ZOOM_CLIENT_ID", "Zoom", "zoom", config),
     );
-    const clientSecret = await requireConnectorCredential(
-      "ZOOM_CLIENT_SECRET",
-      "Zoom",
-      "zoom",
-      config,
+    const clientSecret = await syncStep("client secret lookup", () =>
+      requireConnectorCredential("ZOOM_CLIENT_SECRET", "Zoom", "zoom", config),
     );
     const token = await zoomCall("/oauth/token", () =>
       fetchZoomAccessToken({ accountId, clientId, clientSecret }),
     );
     const configuredUserIds = zoomUserIdsFromConfig(config);
-    const renewLease = () => renewRunLease(run);
+    const renewLease = () =>
+      syncStep("run lease renewal", () => renewRunLease(run));
     const recordingLists = configuredUserIds
       ? configuredUserIds.map((userId) => ({
           endpoint: "/users/{userId}/recordings",
@@ -3251,7 +3363,7 @@ async function syncZoom(source: SourceRow): Promise<ConnectorSyncResult> {
 
     for (const recordingList of recordingLists) {
       const listed = await zoomCall(recordingList.endpoint, recordingList.list);
-      await renewRunLease(run);
+      await renewLease();
       stats.recordingListsScanned = Number(stats.recordingListsScanned) + 1;
       stats.meetingsSeen = Number(stats.meetingsSeen) + listed.length;
       const meetings = listed.filter((meeting) =>
@@ -3259,9 +3371,8 @@ async function syncZoom(source: SourceRow): Promise<ConnectorSyncResult> {
       );
       stats.meetingsSkippedByFilter =
         Number(stats.meetingsSkippedByFilter) + listed.length - meetings.length;
-      const imported = await importedZoomExternalIds(
-        source.id,
-        meetings.map(zoomExternalId),
+      const imported = await syncStep("imported capture lookup", () =>
+        importedZoomExternalIds(source.id, meetings.map(zoomExternalId)),
       );
       for (const meeting of meetings) {
         if (matchedMeetings.length < ZOOM_DIAGNOSTIC_LIMIT) {
@@ -3299,22 +3410,24 @@ async function syncZoom(source: SourceRow): Promise<ConnectorSyncResult> {
           readyTranscripts.length > 0 &&
           readyTranscripts.every((file) => !file.download_url)
         ) {
-          await renewRunLease(run);
+          await renewLease();
           const detail = await zoomCall(
             "/meetings/{meetingUuid}/recordings",
             () => getZoomMeetingRecordings(token, meeting.uuid),
           );
           if (!isApprovedZoomMeeting(detail.id, approvedMeetingIds)) {
-            await audit({
-              event: "occurrence-denied",
-              decision: "deny",
-              meetingId: String(meeting.id),
-              meetingUuid: meeting.uuid,
-              detail: {
-                content: "transcript",
-                reason: "detail-names-unapproved-meeting",
-              },
-            });
+            await syncStep("occurrence audit", () =>
+              audit({
+                event: "occurrence-denied",
+                decision: "deny",
+                meetingId: String(meeting.id),
+                meetingUuid: meeting.uuid,
+                detail: {
+                  content: "transcript",
+                  reason: "detail-names-unapproved-meeting",
+                },
+              }),
+            );
             continue;
           }
           fetchedDetail = true;
@@ -3336,7 +3449,7 @@ async function syncZoom(source: SourceRow): Promise<ConnectorSyncResult> {
           empty: 0,
         };
         for (const file of transcripts) {
-          await renewRunLease(run);
+          await renewLease();
           const vtt = await zoomCall("recording transcript download", () =>
             downloadZoomTranscript(token, file.download_url),
           );
@@ -3348,16 +3461,18 @@ async function syncZoom(source: SourceRow): Promise<ConnectorSyncResult> {
             outcome.empty += 1;
             continue;
           }
-          const captureResult = await createConnectorCapture({
-            sourceId: source.id,
-            externalId: normalized.externalId,
-            title: normalized.title,
-            kind: "transcript",
-            content: normalized.content,
-            capturedAt: normalized.capturedAt,
-            metadata: { ...normalized.metadata, syncRunId: runId },
-            audience: { kind: "org", upstreamRefHash: meeting.uuid },
-          });
+          const captureResult = await syncStep("capture creation", () =>
+            createConnectorCapture({
+              sourceId: source.id,
+              externalId: normalized.externalId,
+              title: normalized.title,
+              kind: "transcript",
+              content: normalized.content,
+              capturedAt: normalized.capturedAt,
+              metadata: { ...normalized.metadata, syncRunId: runId },
+              audience: { kind: "org", upstreamRefHash: meeting.uuid },
+            }),
+          );
           if (captureResult.capture) {
             captures.push(serializeCapture(captureResult.capture));
             outcome.captured += 1;
@@ -3368,15 +3483,17 @@ async function syncZoom(source: SourceRow): Promise<ConnectorSyncResult> {
           }
         }
         if (fetchedDetail || outcome.downloaded > 0) {
-          await audit({
-            event: "occurrence-allowed",
-            decision: "allow",
-            meetingId: String(meeting.id),
-            meetingUuid: meeting.uuid,
-            detail: { content: "transcript", ...outcome },
-          });
+          await syncStep("occurrence audit", () =>
+            audit({
+              event: "occurrence-allowed",
+              decision: "allow",
+              meetingId: String(meeting.id),
+              meetingUuid: meeting.uuid,
+              detail: { content: "transcript", ...outcome },
+            }),
+          );
         }
-        await renewRunLease(run);
+        await renewLease();
       }
     }
 
@@ -3393,23 +3510,30 @@ async function syncZoom(source: SourceRow): Promise<ConnectorSyncResult> {
     };
 
     stats.capturesCreated = captures.length;
-    await renewRunLease(run);
-    await db
-      .update(schema.brainSources)
-      .set({
-        cursorJson: stableJson(nextCursor),
-        lastSyncedAt: nowIso(),
-        lastError: null,
-        status: "active",
-        updatedAt: nowIso(),
-      })
-      .where(
-        and(
-          accessFilter(schema.brainSources, schema.brainSourceShares),
-          eq(schema.brainSources.id, source.id),
+    await renewLease();
+    await syncStep("source state update", () =>
+      db
+        .update(schema.brainSources)
+        .set({
+          cursorJson: stableJson(nextCursor),
+          lastSyncedAt: nowIso(),
+          lastError: null,
+          status: "active",
+          updatedAt: nowIso(),
+        })
+        .where(
+          and(
+            and(
+              accessFilter(schema.brainSources, schema.brainSourceShares),
+              personalGoogleSourceFilter(),
+            ),
+            eq(schema.brainSources.id, source.id),
+          ),
         ),
-      );
-    await finishRun(run, "success", stats);
+    );
+    await syncStep("sync run completion", () =>
+      finishRun(run, "success", stats),
+    );
     await auditSyncFinished({
       runId,
       status: "success",
@@ -3429,32 +3553,61 @@ async function syncZoom(source: SourceRow): Promise<ConnectorSyncResult> {
         : "Zoom sync completed with no new transcripts",
     };
   } catch (err) {
-    const message = connectorErrorMessage(err);
+    const originalMessage = connectorErrorMessage(err);
+    const message =
+      err instanceof Error &&
+      err.name === "DbTimeoutError" &&
+      typeof stats.failureStage === "string"
+        ? `Zoom sync ${stats.failureStage} failed: ${originalMessage}`
+        : originalMessage;
     const isRateLimit = err instanceof ConnectorRateLimitError;
+    const consecutiveTimeouts =
+      err instanceof ZoomTimeoutError
+        ? Math.min(
+            (cursor.consecutiveTimeouts ?? 0) + 1,
+            ZOOM_TIMEOUT_RETRY_MINUTES.length + 1,
+          )
+        : undefined;
+    const timeoutRetryMinutes = consecutiveTimeouts
+      ? ZOOM_TIMEOUT_RETRY_MINUTES[consecutiveTimeouts - 1]
+      : undefined;
     const nextCursor: ZoomSyncCursor = {
       ...cursor,
       retry: isRateLimit ? retryCursor(err, "zoom") : cursor.retry,
-      transientRetryAt: transientRetryAt(err),
+      consecutiveTimeouts,
+      transientRetryAt:
+        timeoutRetryMinutes !== undefined
+          ? new Date(
+              Date.now() + timeoutRetryMinutes * 60 * 1_000,
+            ).toISOString()
+          : transientRetryAt(err),
       lastRunAt: nowIso(),
     };
     stats.capturesCreated = captures.length;
     stats.rateLimited = isRateLimit;
-    await renewRunLease(run);
-    await db
-      .update(schema.brainSources)
-      .set({
-        cursorJson: stableJson(nextCursor),
-        lastError: message,
-        status: isRateLimit ? "active" : "error",
-        updatedAt: nowIso(),
-      })
-      .where(
-        and(
-          accessFilter(schema.brainSources, schema.brainSourceShares),
-          eq(schema.brainSources.id, source.id),
+    await syncStep("error run lease renewal", () => renewRunLease(run));
+    await syncStep("source error state update", () =>
+      db
+        .update(schema.brainSources)
+        .set({
+          cursorJson: stableJson(nextCursor),
+          lastError: message,
+          status: isRateLimit ? "active" : "error",
+          updatedAt: nowIso(),
+        })
+        .where(
+          and(
+            and(
+              accessFilter(schema.brainSources, schema.brainSourceShares),
+              personalGoogleSourceFilter(),
+            ),
+            eq(schema.brainSources.id, source.id),
+          ),
         ),
-      );
-    await finishRun(run, "error", stats, message);
+    );
+    await syncStep("error sync run completion", () =>
+      finishRun(run, "error", stats, message),
+    );
     if (!refused) {
       await auditSyncFinished({
         runId,
@@ -3613,7 +3766,10 @@ async function syncGitHub(source: SourceRow): Promise<ConnectorSyncResult> {
         })
         .where(
           and(
-            accessFilter(schema.brainSources, schema.brainSourceShares),
+            and(
+              accessFilter(schema.brainSources, schema.brainSourceShares),
+              personalGoogleSourceFilter(),
+            ),
             eq(schema.brainSources.id, source.id),
           ),
         );
@@ -3785,7 +3941,10 @@ async function syncGitHub(source: SourceRow): Promise<ConnectorSyncResult> {
       })
       .where(
         and(
-          accessFilter(schema.brainSources, schema.brainSourceShares),
+          and(
+            accessFilter(schema.brainSources, schema.brainSourceShares),
+            personalGoogleSourceFilter(),
+          ),
           eq(schema.brainSources.id, source.id),
         ),
       );
@@ -3826,7 +3985,10 @@ async function syncGitHub(source: SourceRow): Promise<ConnectorSyncResult> {
       })
       .where(
         and(
-          accessFilter(schema.brainSources, schema.brainSourceShares),
+          and(
+            accessFilter(schema.brainSources, schema.brainSourceShares),
+            personalGoogleSourceFilter(),
+          ),
           eq(schema.brainSources.id, source.id),
         ),
       );
@@ -3881,6 +4043,234 @@ const clipsConnector: Connector = {
     ),
 };
 
+class GoogleSourceChangedError extends Error {
+  constructor() {
+    super(
+      "Source changed during sync. The old page was discarded; sync the current source again.",
+    );
+    this.name = "GoogleSourceChangedError";
+  }
+}
+
+function sameGoogleSourceBinding(
+  current: SourceRow | undefined,
+  expected: SourceRow,
+) {
+  return (
+    current !== undefined &&
+    current.provider === expected.provider &&
+    current.ownerEmail === expected.ownerEmail &&
+    current.configJson === expected.configJson &&
+    current.cursorJson === expected.cursorJson
+  );
+}
+
+function sameGoogleSourceSnapshot(
+  current: SourceRow | undefined,
+  expected: SourceRow,
+) {
+  return (
+    current !== undefined &&
+    sameGoogleSourceBinding(current, expected) &&
+    current.status === expected.status &&
+    current.status !== "paused" &&
+    current.status !== "archived"
+  );
+}
+
+async function syncGoogle(source: SourceRow): Promise<ConnectorSyncResult> {
+  requirePersonalGoogleSourceOwner(source.ownerEmail);
+  const initialAccess = await assertAccess("brain-source", source.id, "editor");
+  const initial = initialAccess.resource as SourceRow;
+  if (initial.status === "paused" || initial.status === "archived")
+    fail("Resume this Google source before syncing it.", {
+      errorCode: "google_source_inactive",
+    });
+  if (!sameGoogleSourceSnapshot(initial, source))
+    throw new GoogleSourceChangedError();
+  const run = await createRun(source);
+  let heartbeat = startRunLeaseHeartbeat(run);
+  const captures: ConnectorSyncResult["captures"] = [];
+  let sensitivityBlocked = 0;
+  let providerReadFailed = false;
+  try {
+    const page = await readGoogleSourcePage(source).catch((error: unknown) => {
+      providerReadFailed = true;
+      throw error;
+    });
+    await heartbeat.stop();
+    heartbeat.assertHealthy();
+    const withdrawnExternalIds = [
+      ...page.inaccessibleExternalIds,
+      ...page.skippedItems.map((item) => item.externalId),
+    ];
+    const proceed = await withGoogleSourceLock(source.id, async (current) => {
+      if (!sameGoogleSourceBinding(current, source)) return false;
+      if (!sameGoogleSourceSnapshot(current, source)) {
+        if (withdrawnExternalIds.length)
+          await invalidateGoogleCaptureAudiences(
+            source.id,
+            withdrawnExternalIds,
+          );
+        return false;
+      }
+      await renewRunLease(run);
+      if (page.startsCycle) await invalidateGoogleSourceAudiences(source.id);
+      if (withdrawnExternalIds.length)
+        await invalidateGoogleCaptureAudiences(source.id, withdrawnExternalIds);
+      return true;
+    });
+    if (!proceed) throw new GoogleSourceChangedError();
+    heartbeat = startRunLeaseHeartbeat(run);
+    const prepared: PreparedCapture[] = [];
+    for (const input of page.captures) {
+      heartbeat.assertHealthy();
+      const access = await assertAccess("brain-source", source.id, "editor");
+      if (!sameGoogleSourceSnapshot(access.resource as SourceRow, source))
+        throw new GoogleSourceChangedError();
+      try {
+        prepared.push(
+          await prepareCapture({
+            ...input,
+            metadata: { ...input.metadata, syncRunId: run.runId },
+          }),
+        );
+      } catch (error) {
+        if (!(error instanceof BrainCaptureBlockedError)) throw error;
+        sensitivityBlocked += 1;
+      }
+    }
+    await heartbeat.stop();
+    heartbeat.assertHealthy();
+    return await withGoogleSourceLock(source.id, async (current) => {
+      if (!sameGoogleSourceSnapshot(current, source))
+        throw new GoogleSourceChangedError();
+      await renewRunLease(run);
+      for (const item of prepared) {
+        heartbeat.assertHealthy();
+        const result = await commitConnectorCapture(item);
+        if (result.capture) captures.push(serializeCapture(result.capture));
+        if (result.blocked) sensitivityBlocked += 1;
+      }
+      const stats = {
+        capturesCreated: captures.length,
+        sensitivityBlocked,
+        inaccessible: page.inaccessibleExternalIds.length,
+        skippedOversized: page.skippedItems.length,
+        hasMore: page.hasMore,
+      };
+      const skippedMessage = page.skippedItems.length
+        ? `Skipped ${page.skippedItems.length} oversized items; their prior evidence was withdrawn.`
+        : null;
+      await getDb()
+        .update(schema.brainSources)
+        .set({
+          cursorJson: stableJson(page.cursor),
+          lastSyncedAt: page.hasMore ? source.lastSyncedAt : nowIso(),
+          lastError: skippedMessage,
+          status: sql`case when ${schema.brainSources.status} in ('paused', 'archived') then ${schema.brainSources.status} else 'active' end`,
+          updatedAt: nowIso(),
+        })
+        .where(
+          and(
+            and(
+              accessFilter(schema.brainSources, schema.brainSourceShares),
+              personalGoogleSourceFilter(),
+            ),
+            eq(schema.brainSources.id, source.id),
+          ),
+        );
+      await finishRun(run, "success", stats);
+      return {
+        runId: run.runId,
+        sourceId: source.id,
+        provider: source.provider,
+        status: "success" as const,
+        capturesCreated: captures.length,
+        captures,
+        stats,
+        message: [
+          page.hasMore
+            ? "Imported one Google source page; more items remain for the next sync."
+            : "Google source sync complete.",
+          ...(skippedMessage ? [skippedMessage] : []),
+        ].join(" "),
+      };
+    });
+  } catch (error) {
+    captures.length = 0;
+    await heartbeat.stop();
+    return withGoogleSourceLock(source.id, async (current) => {
+      const sourceChanged =
+        error instanceof GoogleSourceChangedError ||
+        !sameGoogleSourceSnapshot(current, source);
+      const message = connectorErrorMessage(
+        sourceChanged ? new GoogleSourceChangedError() : error,
+      );
+      const retryAt = sourceChanged ? undefined : transientRetryAt(error);
+      if (sourceChanged) {
+        if (providerReadFailed && sameGoogleSourceBinding(current, source))
+          await invalidateGoogleSourceAudiences(source.id);
+        await finishRun(
+          run,
+          "error",
+          { capturesCreated: 0, sourceChanged: true },
+          message,
+        );
+        return {
+          runId: run.runId,
+          sourceId: source.id,
+          provider: source.provider,
+          status: "error" as const,
+          capturesCreated: 0,
+          captures: [],
+          stats: { sourceChanged: true },
+          message,
+        };
+      }
+      await invalidateGoogleSourceAudiences(source.id);
+      await renewRunLease(run);
+      await getDb()
+        .update(schema.brainSources)
+        .set({
+          cursorJson: stableJson(retryAt ? { transientRetryAt: retryAt } : {}),
+          lastError: message,
+          status: sql`case when ${schema.brainSources.status} in ('paused', 'archived') then ${schema.brainSources.status} else 'error' end`,
+          updatedAt: nowIso(),
+        })
+        .where(
+          and(
+            and(
+              accessFilter(schema.brainSources, schema.brainSourceShares),
+              personalGoogleSourceFilter(),
+            ),
+            eq(schema.brainSources.id, source.id),
+          ),
+        );
+      await finishRun(
+        run,
+        "error",
+        {
+          capturesCreated: captures.length,
+          sensitivityBlocked,
+          retryable: Boolean(retryAt),
+        },
+        message,
+      );
+      return {
+        runId: run.runId,
+        sourceId: source.id,
+        provider: source.provider,
+        status: "error" as const,
+        capturesCreated: captures.length,
+        captures,
+        stats: { retryable: Boolean(retryAt) },
+        message,
+      };
+    });
+  }
+}
+
 const connectors: Record<BrainSourceProvider, Connector> = {
   manual: manualConnector,
   generic: manualConnector,
@@ -3889,6 +4279,9 @@ const connectors: Record<BrainSourceProvider, Connector> = {
   granola: granolaConnector,
   github: githubConnector,
   zoom: zoomConnector,
+  gmail: { sync: syncGoogle },
+  google_calendar: { sync: syncGoogle },
+  google_drive: { sync: syncGoogle },
 };
 
 export async function runConnectorSync(source: SourceRow) {

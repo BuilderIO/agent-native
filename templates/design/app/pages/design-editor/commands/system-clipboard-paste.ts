@@ -1,4 +1,4 @@
-import { toast } from "sonner";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 
 import type { CanvasContextMenuPoint } from "@/components/design/CanvasContextMenu";
 import {
@@ -7,9 +7,15 @@ import {
 } from "@/pages/design-editor/commands/pasted-image-files";
 
 export interface ContextMenuPasteArgs {
+  boardFileId?: string;
   canEditDesign: boolean;
   clipboardFiles: File[];
-  handlePasteSelection: (position?: { x: number; y: number }) => Promise<void>;
+  // A point with a fileId is local to that screen.
+  handlePasteSelection: (position?: {
+    x: number;
+    y: number;
+    fileId?: string;
+  }) => Promise<void>;
   handlePastedImageFiles: (
     files: File[],
     anchor?: PastedImageFilesClientAnchor,
@@ -29,6 +35,7 @@ export interface ContextMenuPasteArgs {
 
 export async function runContextMenuPaste(
   {
+    boardFileId,
     canEditDesign,
     clipboardFiles,
     handlePasteSelection,
@@ -40,9 +47,22 @@ export async function runContextMenuPaste(
 ) {
   const hasPoint = point?.canvasX !== undefined && point.canvasY !== undefined;
   if (!canEditDesign || clipboardFiles.length === 0) {
-    const boardPoint = point
-      ? resolveBoardPoint?.({ x: point.clientX, y: point.clientY })
-      : null;
+    const overScreen =
+      hasPoint && point!.screenId && point!.screenId !== boardFileId
+        ? point!.screenId
+        : null;
+    const boardPoint =
+      point && !overScreen
+        ? resolveBoardPoint?.({ x: point.clientX, y: point.clientY })
+        : null;
+    if (overScreen) {
+      await handlePasteSelection({
+        x: point!.canvasX!,
+        y: point!.canvasY!,
+        fileId: overScreen,
+      });
+      return;
+    }
     await handlePasteSelection(
       boardPoint ??
         (hasPoint ? { x: point!.canvasX!, y: point!.canvasY! } : undefined),
@@ -82,14 +102,21 @@ export async function runSystemPasteToReplace({
     replaceWithLayerCopy();
     return;
   }
-  let loadingToastId: string | number | undefined;
+  let loadingToastId: string | undefined;
   const layer = await pastedFileLayerHtml(file, uploadImageFileForHtml, () => {
-    loadingToastId = toast.loading(t("designEditor.toasts.imageUploading"));
+    loadingToastId = toast.add({
+      type: "loading",
+      title: t("designEditor.toasts.imageUploading"),
+      timeout: 0,
+    });
   });
-  if (loadingToastId !== undefined) toast.dismiss(loadingToastId);
+  if (loadingToastId !== undefined) toast.close(loadingToastId);
   if (layer.ok) {
     replaceWithHtml(layer.html);
     return;
   }
-  toast.error(t("designEditor.toasts.pasteReplaceFailed"));
+  toast.add({
+    type: "error",
+    title: t("designEditor.toasts.pasteReplaceFailed"),
+  });
 }

@@ -23,7 +23,10 @@ type SavedComment = {
   body: string;
   anchor: {
     nodeId: string;
-    relativePoint: { xPct: number; yPct: number };
+    screenId?: string;
+    screenPoint?: { xPct: number; yPct: number };
+    relativePoint?: { xPct: number; yPct: number };
+    point: { xPct: number; yPct: number };
   } | null;
 };
 
@@ -43,37 +46,27 @@ function threadPopover(page: Page) {
     .last();
 }
 
-/**
- * Opens the left rail's Threads panel. A reload can restore it already open, and
- * the rail item toggles, so it is clicked only while the panel is closed.
- */
 async function openThreadsPanel(page: Page): Promise<void> {
-  const threadsItem = page.getByRole("button", {
-    name: "Threads",
-    exact: true,
-  });
-  if ((await threadsItem.getAttribute("aria-current")) !== "page") {
-    await threadsItem.click();
+  const commentsToggle = page.locator("[data-design-comments-toggle]");
+  if ((await commentsToggle.getAttribute("aria-expanded")) !== "true") {
+    await commentsToggle.click();
   }
   await expect(page.locator("[data-review-comments-panel]")).toBeVisible();
 }
 
-// oracle: none — verifies the comment flow, not measured Figma behavior.
 test("the Pin comment tool opens the Threads panel", async ({ app }) => {
   const page = app.page;
   await app.open(await app.seed(COMMENT_SCREEN));
   await expect(page.locator("[data-review-comments-panel]")).toHaveCount(0);
 
   await page
-    .locator('[data-design-bottom-toolbar] button[aria-label="Pin comment"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Comment"]')
     .click();
 
   await expect(page.locator("[data-review-comments-panel]")).toBeVisible();
 });
 
-// oracle: none — verifies the comment flow, not measured Figma behavior.
-// fixme: product bug: (1) The pin is drawn centred at (412,263) for a click at (491,274): about 79px left, at roughly the button's left edge, as if the
-test.fixme("comments toolbar opens an anchored composer", async ({ app }) => {
+test("comments toolbar opens an anchored composer", async ({ app }) => {
   const page = app.page;
   const id = await app.seed(COMMENT_SCREEN);
   let listQuery = "";
@@ -94,21 +87,29 @@ test.fixme("comments toolbar opens an anchored composer", async ({ app }) => {
   await app.zoomToFit();
 
   await openThreadsPanel(page);
-  await expect(page.getByRole("button", { name: "Filter" })).toBeVisible();
+  // oracle-change: the panel's filter button is named "Filter comments" now; the bare "Filter" name also matches another control.
+  await expect(
+    page
+      .locator("[data-review-comments-panel]")
+      .getByRole("button", { name: "Filter comments" }),
+  ).toBeVisible();
   await page
-    .locator('[data-design-bottom-toolbar] button[aria-label="Pin comment"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Comment"]')
     .click();
   const target = await app.designRect("deep-button");
   const click = await app.pagePoint(
     target.x + target.width * 0.9,
     target.y + target.height / 2,
   );
+  const corner = await app.pagePoint(target.x + target.width, target.y);
   await page.mouse.click(click.x, click.y);
 
   const draftForm = page
-    .locator('form:has(textarea[placeholder="Leave feedback…"])')
+    .locator('form:has([role="textbox"][aria-label="Leave feedback…"])')
     .first();
-  const composer = draftForm.locator('textarea[placeholder="Leave feedback…"]');
+  const composer = draftForm.getByRole("textbox", {
+    name: "Leave feedback…",
+  });
   await expect(composer).toBeVisible();
   const commentButton = draftForm.getByRole("button", {
     name: "Comment",
@@ -117,15 +118,17 @@ test.fixme("comments toolbar opens an anchored composer", async ({ app }) => {
   await expect(commentButton).toBeDisabled();
   await composer.fill("Browser comment check ");
   await composer.press("@");
-  const mentionMenu = page.getByRole("menu", { name: "Mention someone" });
+  const mentionMenu = page.getByRole("listbox", { name: "Mention someone" });
   await expect(mentionMenu).toBeVisible();
-  await expect(composer).toHaveValue("Browser comment check @");
+  await expect(composer).toHaveText("Browser comment check @");
   await composer.pressSequentially("Ali");
-  await expect(
-    mentionMenu.getByRole("textbox", { name: "Mention someone" }),
-  ).toHaveValue("Ali");
-  await mentionMenu.getByRole("menuitem").first().click();
-  await expect(composer).toHaveValue("Browser comment check @alice+e2e");
+  await expect(mentionMenu.getByRole("option").first()).toContainText(
+    "alice+e2e",
+  );
+  await mentionMenu.getByRole("option").first().click();
+  await expect(composer.locator("[data-review-mention-chip]")).toHaveText(
+    "@alice+e2e",
+  );
 
   const tools = (await draftForm
     .locator("[data-review-comment-tools]")
@@ -144,7 +147,7 @@ test.fixme("comments toolbar opens an anchored composer", async ({ app }) => {
   expect(attach.x + attach.width).toBeLessThanOrEqual(tools.x + tools.width);
   await expect(
     draftForm.getByRole("button", { name: "Send to agent" }),
-  ).toBeVisible();
+  ).toHaveCount(0);
 
   const createResponse = page.waitForResponse(
     (response) =>
@@ -160,8 +163,10 @@ test.fixme("comments toolbar opens an anchored composer", async ({ app }) => {
     { label: "alice+e2e", email: E2E_MENTION_EMAIL, id: null },
   ]);
   expect(created.anchor?.nodeId).toBe("deep-button");
-  // The pin point is a percentage of the 1440px screen: 40px body padding + 24px card padding + 90% of 200px.
-  expect(created.anchor?.relativePoint.xPct).toBeCloseTo((244 / 1440) * 100, 1);
+  // oracle-change: an element-attached pin saves only its screenId and pins to the element's top-right corner; the click-point screenPoint and relativePoint are no longer stored (ReviewCanvasPins.tsx).
+  expect(created.anchor?.screenId).toBeTruthy();
+  expect(created.anchor?.screenPoint).toBeUndefined();
+  expect(created.anchor?.relativePoint).toBeUndefined();
   await expect(composer).toBeHidden();
   await expect
     .soft(page.locator("[data-review-pin]"), "one thread draws one pin")
@@ -170,8 +175,8 @@ test.fixme("comments toolbar opens an anchored composer", async ({ app }) => {
   const pinCentre = { x: pin.x + pin.width / 2, y: pin.y + pin.height / 2 };
   expect
     .soft(
-      Math.hypot(pinCentre.x - click.x, pinCentre.y - click.y),
-      `pin centred at ${JSON.stringify(pinCentre)}, clicked ${JSON.stringify(click)}`,
+      Math.hypot(pinCentre.x - corner.x, pinCentre.y - corner.y),
+      `pin centred at ${JSON.stringify(pinCentre)}, element corner ${JSON.stringify(corner)}`,
     )
     .toBeLessThanOrEqual(6);
 
@@ -183,14 +188,14 @@ test.fixme("comments toolbar opens an anchored composer", async ({ app }) => {
       "one thread draws one pin after reload",
     )
     .toHaveCount(1);
-  await page.locator("[data-review-pin]").first().click();
-  await expect(threadPopover(page)).toBeVisible();
   await expect(
     page
-      .locator("[data-review-comments-panel] article")
-      .getByText("Browser comment check @alice+e2e", { exact: true }),
+      .locator("[data-review-comments-panel] [data-review-thread-row]")
+      .filter({ hasText: "Browser comment check @alice+e2e" }),
   ).toBeVisible();
-  const replyInput = page.locator("textarea[data-review-reply-input]:visible");
+  await page.locator("[data-review-pin]").first().click();
+  await expect(threadPopover(page)).toBeVisible();
+  const replyInput = page.locator("[data-review-reply-input]:visible");
   await replyInput.fill("Browser comment reply");
   const replyResponse = page.waitForResponse(
     (response) =>
@@ -246,7 +251,7 @@ test.fixme("comments toolbar opens an anchored composer", async ({ app }) => {
         parentCommentId: created.id,
         status: "open",
         body: "Browser comment reply",
-        nodeId: null,
+        nodeId: "deep-button",
       },
     ]);
   await page.locator("[data-review-pin]").first().click();

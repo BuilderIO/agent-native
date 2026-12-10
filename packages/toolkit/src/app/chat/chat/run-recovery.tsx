@@ -2,9 +2,13 @@ import { isCreditsLimitErrorCode } from "@agent-native/core/agent/engine/error-d
 import {
   isProviderAuthenticationError,
   localizeKnownChatErrorText,
+  NEW_CHAT_ACTION_HREF,
 } from "@agent-native/core/client/agent-chat";
 import { agentNativePath } from "@agent-native/core/client/api-path";
-import { injectedAgentNativeAppId } from "@agent-native/core/client/app-config";
+import {
+  commercialSurfacesHidden,
+  injectedAgentNativeAppId,
+} from "@agent-native/core/client/app-config";
 import { resendVerificationEmail as requestVerificationEmail } from "@agent-native/core/client/auth/resend-verification-email";
 import { formatClientFailureReport } from "@agent-native/core/client/failure-report";
 import { useFeatureFlagState } from "@agent-native/core/client/feature-flags";
@@ -14,21 +18,40 @@ import { SETTINGS_REDESIGN_FLAG } from "@agent-native/core/feature-flags/registr
 import { buildSettingsRoute } from "@agent-native/core/navigation";
 import { withBuilderUtmTrackingParams } from "@agent-native/core/shared/builder-link-tracking";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
-import { Button } from "@agent-native/toolkit/ui/button";
+import { Badge } from "@agent-native/toolkit/ui/base-ui/badge";
+import {
+  Button,
+  ButtonLink,
+  IconButton,
+} from "@agent-native/toolkit/ui/base-ui/button";
+import {
+  Callout,
+  CalloutActions,
+  CalloutIcon,
+  CalloutText,
+} from "@agent-native/toolkit/ui/base-ui/callout";
+import {
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
+} from "@agent-native/toolkit/ui/base-ui/collapsible";
+import { Input } from "@agent-native/toolkit/ui/base-ui/input";
+import { Link as InlineLink } from "@agent-native/toolkit/ui/base-ui/link";
 import {
   Popover,
-  PopoverContent,
+  PopoverBody,
+  PopoverPopup,
   PopoverTrigger,
-} from "@agent-native/toolkit/ui/popover";
+} from "@agent-native/toolkit/ui/base-ui/popover";
 import { cn } from "@agent-native/toolkit/utils";
 import {
-  IconLoader2,
   IconCheck,
   IconCopy,
   IconX,
   IconChevronDown,
   IconGitFork,
   IconGauge,
+  IconHistory,
   IconSettings,
   IconArrowRight,
   IconAlertTriangle,
@@ -38,9 +61,16 @@ import {
   IconClipboardList,
   IconArrowUpRight,
 } from "@tabler/icons-react";
-import { useState, useEffect, useCallback, useRef } from "react";
+import {
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+  type ReactNode,
+} from "react";
 import { Link } from "react-router";
 
+import { isPeerEndpointBlocked } from "../../agentkit/react/work-failure.js";
 import { DeferredBuilderConnectPopover } from "../../settings/deferred-builder-connect-popover.js";
 import { currentTemplateId } from "../../settings/shell/app-identity.js";
 import { useBuilderConnectFlow } from "../../settings/useBuilderStatus.js";
@@ -227,6 +257,24 @@ export function getRequestModeMetadata(
   return requestMode === "act" || requestMode === "plan" ? requestMode : null;
 }
 
+export const IMPLEMENT_PLAN_PROMPT = "Implement the plan.";
+
+/**
+ * The mode a reply was written in: its own, else that of the message it
+ * answers, since a streamed or reloaded reply carries no request metadata.
+ */
+export function getReplyRequestMode<T extends { role: string }>(
+  messages: readonly T[],
+  reply: T | undefined,
+): "act" | "plan" | null {
+  const own = getRequestModeMetadata(reply);
+  if (own || !reply) return own;
+  const request = messages
+    .slice(0, Math.max(0, messages.indexOf(reply)))
+    .findLast((message) => message.role === "user");
+  return request ? getRequestModeMetadata(request) : null;
+}
+
 export function isBuilderReconnectRunError(info: RunErrorInfo): boolean {
   const code = (info.errorCode ?? "").toLowerCase();
   const message = info.message.toLowerCase();
@@ -298,10 +346,13 @@ export function BuilderConnectCta({
   variant = "primary",
   onConnected,
   reconnect = false,
+  secondaryAction,
 }: {
   variant?: "primary" | "compact";
-  onConnected?: () => void;
+  onConnected?: (() => void) | undefined;
   reconnect?: boolean;
+  /** Compact only: wraps with the Builder button so errors span both. */
+  secondaryAction?: ReactNode;
 }) {
   const t = useT();
   const connectAttemptRef = useRef<BuilderConnectTelemetryAttempt | null>(null);
@@ -324,7 +375,21 @@ export function BuilderConnectCta({
     trackingSource: "assistant_chat_builder_cta",
     onConnected: handleConnected,
   });
-  const { configured, orgName, connecting, error } = flow;
+  const { configured, orgName, connecting } = flow;
+  const needsReconnect =
+    reconnect ||
+    Boolean(flow.authError) ||
+    (!configured &&
+      Boolean(
+        flow.grants?.org?.needsReconnect ||
+        flow.grants?.personal?.needsReconnect,
+      ));
+  const [connectAttempted, setConnectAttempted] = useState(false);
+  // A failed status read changes nothing here: the card only shows while AI
+  // is missing, and connecting re-reads status. Its retry lives in Settings.
+  // A newer status read still must not hide the connect failure before it.
+  const error =
+    flow.errorKind === "status-read" ? flow.terminalError : flow.error;
   useEffect(() => {
     const attempt = connectAttemptRef.current;
     if (!attempt) return;
@@ -351,6 +416,7 @@ export function BuilderConnectCta({
 
   const startBuilderConnect = useCallback(
     (provisionAccount: boolean) => {
+      setConnectAttempted(true);
       connectAttemptRef.current = {
         statusAvailableAfterStart: !flow.statusUnavailable,
         terminalErrorCleared: !flow.terminalError,
@@ -361,55 +427,65 @@ export function BuilderConnectCta({
   );
 
   if (variant === "compact") {
-    if (configured && !reconnect) {
-      return (
-        <span className="agent-builder-setup-card__builder-button inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-md border border-border bg-background px-2.5 text-[11px] font-medium text-foreground">
-          <IconCheck size={11} className="text-emerald-500" />
-          {orgName
-            ? t("agentChat.setup.connectedTo", { organization: orgName })
-            : t("agentChat.setup.connected")}
-        </span>
-      );
-    }
+    const showConnected = configured && !needsReconnect;
+    const connectedLabel = orgName
+      ? t("agentChat.setup.connectedTo", { organization: orgName })
+      : t("agentChat.setup.connected");
 
     return (
-      <div className="agent-builder-setup-card__builder-cta flex min-w-0 flex-col items-start gap-1 sm:items-end">
-        <DeferredBuilderConnectPopover
-          flow={flow}
-          onConnect={startBuilderConnect}
-        >
-          <button
-            type="button"
-            disabled={connecting}
-            onClick={() =>
-              trackSetupFunnelEvent(
-                "integration_method_clicked",
-                "builder",
-                "click",
-                "started",
-              )
-            }
-            className="agent-builder-setup-card__builder-button inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-md bg-foreground px-3 text-[11px] font-medium text-background hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
-            aria-busy={connecting}
-          >
-            {connecting ? (
-              <>
-                <IconLoader2 size={10} className="animate-spin" />
-                {t("agentChat.common.waiting")}
-              </>
-            ) : (
-              <>
-                {reconnect
-                  ? t("agentChat.recovery.reconnectBuilder")
-                  : t("agentChat.setup.connectBuilder")}
-              </>
-            )}
-          </button>
-        </DeferredBuilderConnectPopover>
-        {error && (
+      <div className="flex min-w-0 max-w-full flex-col gap-1">
+        <div className="flex min-w-0 flex-wrap items-center gap-1">
+          {showConnected ? (
+            <Badge
+              color="success"
+              data-agent-builder-setup-slot="builder-button"
+              title={connectedLabel}
+              className="min-w-0 max-w-full"
+            >
+              <IconCheck aria-hidden="true" />
+              <span className="truncate">{connectedLabel}</span>
+            </Badge>
+          ) : (
+            <DeferredBuilderConnectPopover
+              flow={flow}
+              onConnect={startBuilderConnect}
+              cancelSize="xs"
+            >
+              <Button
+                type="button"
+                size="sm"
+                loading={connecting}
+                onClick={(event) => {
+                  trackSetupFunnelEvent(
+                    "integration_method_clicked",
+                    "builder",
+                    "click",
+                    "started",
+                  );
+                  if (needsReconnect) {
+                    event.preventDefault();
+                    startBuilderConnect(false);
+                  }
+                }}
+                data-agent-builder-setup-slot="builder-button"
+                className="shrink-0"
+              >
+                {connecting
+                  ? t("agentChat.common.waiting")
+                  : needsReconnect
+                    ? t("agentChat.setup.reconnectBuilder")
+                    : t("agentChat.setup.connectBuilder")}
+              </Button>
+            </DeferredBuilderConnectPopover>
+          )}
+          {needsReconnect ? null : secondaryAction}
+        </div>
+        {/* Inline-size containment keeps a long error from widening the
+            buttons; it wraps to their width instead. */}
+        {error && !showConnected && (!needsReconnect || connectAttempted) && (
           <p
             {...SESSION_REPLAY_MASK_PROPS}
-            className="max-w-[13rem] text-[10px] leading-snug text-destructive sm:text-end"
+            className="contain-inline-size text-[10px] leading-snug text-fg-danger"
           >
             {error}
           </p>
@@ -419,25 +495,25 @@ export function BuilderConnectCta({
   }
 
   const containerClass =
-    "flex items-center gap-3 rounded-md border border-border px-3 py-3";
+    "flex items-center gap-3 rounded-md border border-line px-3 py-3";
 
   if (configured) {
     return (
       <div className={containerClass}>
         <div className="min-w-0 flex-1">
-          <div className="text-xs font-medium text-foreground">Builder.io</div>
-          <p className="text-[11px] text-muted-foreground mt-0.5">
-            {orgName
-              ? t("agentChat.setup.connectedOrganization", {
-                  organization: orgName,
-                })
-              : t("agentChat.setup.connected")}
-          </p>
+          <div className="text-xs font-medium text-fg">Builder.io</div>
+          {orgName ? (
+            <p className="text-[11px] text-fg-muted mt-0.5">
+              {t("agentChat.setup.connectedOrganization", {
+                organization: orgName,
+              })}
+            </p>
+          ) : null}
         </div>
-        <span className="ms-auto inline-flex items-center gap-1 shrink-0 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-500">
-          <IconCheck size={10} />
+        <Badge color="success" className="ms-auto shrink-0">
+          <IconCheck aria-hidden="true" />
           {t("agentChat.setup.connected")}
-        </span>
+        </Badge>
       </div>
     );
   }
@@ -445,16 +521,16 @@ export function BuilderConnectCta({
   return (
     <div className={containerClass}>
       <div className="min-w-0 flex-1">
-        <div className="text-xs font-medium text-foreground">
+        <div className="text-xs font-medium text-fg">
           {t("agentChat.setup.connectBuilder")}
         </div>
-        <p className="text-[11px] text-muted-foreground mt-0.5 max-w-[220px]">
+        <p className="text-[11px] text-fg-muted mt-0.5 max-w-[220px]">
           {t("agentChat.setup.freeCredits")}
         </p>
         {error && (
           <p
             {...SESSION_REPLAY_MASK_PROPS}
-            className="mt-1 text-[10px] text-destructive"
+            className="mt-1 text-[10px] text-fg-danger"
           >
             {error}
           </p>
@@ -464,9 +540,10 @@ export function BuilderConnectCta({
         flow={flow}
         onConnect={startBuilderConnect}
       >
-        <button
+        <Button
           type="button"
-          disabled={connecting}
+          size="sm"
+          loading={connecting}
           onClick={() =>
             trackSetupFunnelEvent(
               "integration_method_clicked",
@@ -475,18 +552,14 @@ export function BuilderConnectCta({
               "started",
             )
           }
-          className="ms-auto inline-flex items-center gap-1 shrink-0 rounded-md bg-foreground px-3 py-1.5 text-[11px] font-medium no-underline text-background hover:opacity-90 disabled:opacity-60 disabled:cursor-wait"
-          aria-busy={connecting}
+          className="ms-auto shrink-0"
         >
-          {connecting ? (
-            <>
-              <IconLoader2 size={10} className="animate-spin" />
-              {t("agentChat.common.waiting")}
-            </>
-          ) : (
-            t("agentChat.common.connect")
+          {t(
+            connecting
+              ? "agentChat.common.waiting"
+              : "agentChat.common.connect",
           )}
-        </button>
+        </Button>
       </DeferredBuilderConnectPopover>
     </div>
   );
@@ -524,26 +597,94 @@ export function BuilderSetupContent({
       "click",
       "started",
     );
-  const customKeysClassName = cn(
-    "agent-builder-setup-card__key-button inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-md text-[11px] font-medium",
-    sidebarLayout
-      ? "h-7 border-0 bg-transparent px-0 text-muted-foreground hover:bg-transparent hover:text-foreground"
-      : "h-8 border border-border bg-transparent px-3 text-foreground hover:bg-accent",
-  );
-
+  const customKeysVariant = sidebarLayout ? "ghost" : "outline";
+  const customKeysLabel = t("agentPanel.addOwnKeys", {
+    defaultValue: "Custom keys",
+  });
   const settingsLink = (
-    <Link
-      to={settingsRoute}
-      state={{ providerSetupTrackingFlow: "chat_setup" }}
-      onClick={trackCustomKeysClick}
-      className={customKeysClassName}
+    <ButtonLink
+      size="sm"
+      variant={customKeysVariant}
+      color="gray"
+      data-agent-builder-setup-slot="key-button"
+      className="shrink-0"
+      render={
+        <Link
+          to={settingsRoute}
+          state={{ providerSetupTrackingFlow: "chat_setup" }}
+          onClick={trackCustomKeysClick}
+        />
+      }
     >
-      {t("agentPanel.addOwnKeys", {
-        defaultValue: "Custom keys",
-      })}
-    </Link>
+      {customKeysLabel}
+    </ButtonLink>
   );
 
+  const customKeysAction = import.meta.env.DEV ? (
+    <Popover>
+      <PopoverTrigger
+        render={
+          <Button
+            type="button"
+            size="sm"
+            variant={customKeysVariant}
+            color="gray"
+            data-agent-builder-setup-slot="key-button"
+            className="shrink-0"
+          />
+        }
+      >
+        {customKeysLabel}
+      </PopoverTrigger>
+      <PopoverPopup align="end" width="18rem" aria-label={customKeysLabel}>
+        <PopoverBody>
+          <div className="flex flex-col gap-2">
+            <div>
+              <InlineLink
+                render={
+                  <Link
+                    to={settingsRoute}
+                    state={{ providerSetupTrackingFlow: "chat_setup" }}
+                    onClick={trackCustomKeysClick}
+                  />
+                }
+              >
+                {t("agentChat.setup.addKeyInSettings", {
+                  defaultValue: "Add a key in Settings",
+                })}
+              </InlineLink>
+              <p className="text-sm text-fg-muted">
+                {t("agentChat.setup.addKeyInSettingsDescription", {
+                  defaultValue: "For your account or organization.",
+                })}
+              </p>
+            </div>
+            <div>
+              <InlineLink
+                href="https://www.agent-native.com/docs/environment-variables#llm-provider-keys"
+                target="_blank"
+                rel="noreferrer"
+                onClick={trackEnvironmentVariableClick}
+              >
+                {t("agentChat.setup.setEnvironmentVariable", {
+                  defaultValue: "Set an environment variable",
+                })}
+              </InlineLink>
+              <p className="text-sm text-fg-muted">
+                {t("agentChat.setup.setEnvironmentVariableDescription", {
+                  defaultValue: "One provider key for everyone in this app.",
+                })}
+              </p>
+            </div>
+          </div>
+        </PopoverBody>
+      </PopoverPopup>
+    </Popover>
+  ) : (
+    settingsLink
+  );
+
+  // The buttons name both choices, so the card carries no description.
   return (
     <div
       className={cn(
@@ -551,102 +692,37 @@ export function BuilderSetupContent({
         sidebarLayout && "agent-builder-setup-card--sidebar",
       )}
     >
-      <div
-        className={cn(
-          "agent-builder-setup-card__content flex flex-col sm:flex-row sm:items-center sm:justify-between",
-          sidebarLayout ? "gap-2" : "gap-3",
-        )}
-      >
-        <div className="agent-builder-setup-card__copy min-w-0">
-          <div className="flex items-center gap-1.5">
-            <h3 className="text-[13px] font-medium text-foreground">
-              {t("agentPanel.connectAi", { defaultValue: "Connect AI" })}
-            </h3>
-            {onRetry ? (
-              <button
-                type="button"
-                onClick={onRetry}
-                disabled={retryDisabled}
-                aria-label={t("agentChat.common.retry")}
-                title={t("agentChat.common.retry")}
-                className="inline-flex size-5 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground disabled:cursor-wait disabled:opacity-60"
-              >
-                <IconRefresh size={13} strokeWidth={1.8} />
-              </button>
-            ) : null}
-          </div>
-          <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">
-            {t("agentPanel.builderOrOwnKeys", {
-              defaultValue: "Choose Builder.io or custom keys.",
-            })}
-          </p>
+      {/* Top-aligned so a connect error under the buttons leaves the title
+          on the first line. */}
+      <div className="flex min-w-0 flex-wrap items-start gap-x-2 gap-y-1.5">
+        <div className="agent-builder-setup-card__copy me-auto flex min-h-6 min-w-0 items-center gap-1">
+          <h3 className="truncate text-[13px] font-medium text-fg">
+            {t("agentPanel.connectAi", { defaultValue: "Connect AI" })}
+          </h3>
+          {onRetry ? (
+            <IconButton
+              type="button"
+              variant="ghost"
+              color="gray"
+              size="sm"
+              onClick={onRetry}
+              disabled={retryDisabled}
+              aria-label={t("agentChat.common.retry")}
+              title={t("agentChat.common.retry")}
+            >
+              <IconRefresh aria-hidden="true" />
+            </IconButton>
+          ) : null}
         </div>
         <div
-          className={cn(
-            "agent-builder-setup-card__actions flex shrink-0",
-            sidebarLayout
-              ? "flex-row items-center gap-1"
-              : "flex-nowrap items-center gap-2",
-          )}
+          data-agent-builder-setup-slot="actions"
+          className="flex min-w-0 max-w-full flex-row items-start gap-1"
         >
-          <BuilderConnectCta variant="compact" onConnected={onConnected} />
-          {import.meta.env.DEV ? (
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  className={customKeysClassName}
-                >
-                  {t("agentPanel.addOwnKeys", {
-                    defaultValue: "Custom keys",
-                  })}
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent align="end" className="w-72 p-2">
-                <div className="flex flex-col gap-1">
-                  <Link
-                    to={settingsRoute}
-                    state={{ providerSetupTrackingFlow: "chat_setup" }}
-                    onClick={trackCustomKeysClick}
-                    className="flex flex-col gap-0.5 rounded-sm px-2.5 py-2 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <span className="text-xs font-medium text-foreground">
-                      {t("agentChat.setup.addKeyInSettings", {
-                        defaultValue: "Add a key in Settings",
-                      })}
-                    </span>
-                    <span className="text-[11px] leading-4 text-muted-foreground">
-                      {t("agentChat.setup.addKeyInSettingsDescription", {
-                        defaultValue: "For your account or organization.",
-                      })}
-                    </span>
-                  </Link>
-                  <a
-                    href="https://www.agent-native.com/docs/environment-variables#llm-provider-keys"
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={trackEnvironmentVariableClick}
-                    className="flex flex-col gap-0.5 rounded-sm px-2.5 py-2 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <span className="text-xs font-medium text-foreground">
-                      {t("agentChat.setup.setEnvironmentVariable", {
-                        defaultValue: "Set an environment variable",
-                      })}
-                    </span>
-                    <span className="text-[11px] leading-4 text-muted-foreground">
-                      {t("agentChat.setup.setEnvironmentVariableDescription", {
-                        defaultValue:
-                          "One provider key for everyone in this app.",
-                      })}
-                    </span>
-                  </a>
-                </div>
-              </PopoverContent>
-            </Popover>
-          ) : (
-            settingsLink
-          )}
+          <BuilderConnectCta
+            variant="compact"
+            onConnected={onConnected}
+            secondaryAction={customKeysAction}
+          />
         </div>
       </div>
     </div>
@@ -722,7 +798,7 @@ export function BuilderSetupCard({
     >
       <div
         className={cn(
-          "agent-builder-setup-card__panel rounded-lg border border-border/80 bg-background/80 shadow-sm backdrop-blur",
+          "agent-builder-setup-card__panel rounded-lg border border-line bg-surface-raised",
           sidebarLayout ? "p-2.5" : "p-3",
         )}
       >
@@ -736,14 +812,16 @@ export function BuilderSetupCard({
                 layout={layout}
               />
             </div>
-            <button
+            <IconButton
               type="button"
               onClick={onDismiss}
               aria-label={t("agentChat.common.dismiss")}
-              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
+              variant="ghost"
+              color="gray"
+              size="sm"
             >
-              <IconX size={14} />
-            </button>
+              <IconX aria-hidden="true" />
+            </IconButton>
           </div>
         ) : (
           <BuilderSetupContent
@@ -771,8 +849,10 @@ export function RunErrorRecoveryCard({
   onDismiss,
   onProviderConnected,
   continueError,
+  compact = false,
 }: {
   info: RunErrorInfo;
+  compact?: boolean;
   verificationEmail?: string | null;
   verificationCallbackURL?: string;
   /** Absent when the stopped run can no longer be continued. */
@@ -788,7 +868,21 @@ export function RunErrorRecoveryCard({
   onProviderConnected?: () => void;
 }) {
   const t = useT();
-  const [detailsOpen, setDetailsOpen] = useState(false);
+  const peerBlocked = isPeerEndpointBlocked(info.errorCode, info.message);
+  const formattedMessage = peerBlocked
+    ? t("agentChat.recovery.peerEndpointBlockedHint")
+    : localizeKnownChatErrorText(info.message, t);
+  const newChatLink = /\n\n\[([^\]]+)\]\(agent-native:new-chat\)$/.exec(
+    formattedMessage,
+  );
+  const message = newChatLink
+    ? formattedMessage.slice(0, newChatLink.index)
+    : formattedMessage;
+  const details = peerBlocked
+    ? info.details?.trim() || info.message
+    : info.details?.trim() === message.replace(/^Error: /, "").trim()
+      ? undefined
+      : info.details;
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
     "idle",
   );
@@ -804,7 +898,8 @@ export function RunErrorRecoveryCard({
   });
   // Retrying or continuing sends the rejected attachment again.
   const attachmentRejected = info.errorCode === "invalid_attachment";
-  const canRecover = info.recoverable === true && !attachmentRejected;
+  const canRecover =
+    info.recoverable === true && !attachmentRejected && !peerBlocked;
   const manuallyRetryableProviderError = isManuallyRetryableProviderError(
     info.errorCode,
   );
@@ -813,15 +908,17 @@ export function RunErrorRecoveryCard({
   const canRetryWithoutAttachments =
     attachmentRejected && retryWithoutAttachments;
   const isBuilderCreditsLimit = isCreditsLimitErrorCode(info.errorCode);
-  const shouldShowBuilderReconnect = isBuilderReconnectRunError(info);
+  const shouldShowBuilderReconnect =
+    !peerBlocked && isBuilderReconnectRunError(info);
   const isProviderAuthError = isProviderAuthenticationError(
     [info.message, info.details].filter(Boolean).join("\n"),
     info.errorCode,
   );
   const shouldShowProviderSetup =
-    isMissingLlmProviderRunError(info) ||
-    isDesktopChatRelayRunError(info) ||
-    (isProviderAuthError && !shouldShowBuilderReconnect);
+    !peerBlocked &&
+    (isMissingLlmProviderRunError(info) ||
+      isDesktopChatRelayRunError(info) ||
+      (isProviderAuthError && !shouldShowBuilderReconnect));
   const isUnblockableExternally =
     info.errorCode === "email_verification_required";
   const requestVerification = useCallback(async () => {
@@ -855,10 +952,12 @@ export function RunErrorRecoveryCard({
   // deployment credential the reader cannot see, let alone edit — rendered a
   // "Connected ✓" panel with no action at all.
   const canRetry =
-    canRecover ||
-    isUnblockableExternally ||
-    isProviderAuthError ||
-    manuallyRetryableProviderError;
+    !peerBlocked &&
+    !retryHasUnavailableAttachment &&
+    (canRecover ||
+      isUnblockableExternally ||
+      isProviderAuthError ||
+      manuallyRetryableProviderError);
   const builderReconnectResolved =
     shouldShowBuilderReconnect &&
     builderReconnect.hasFetchedStatus &&
@@ -962,7 +1061,7 @@ export function RunErrorRecoveryCard({
           }
         />
         {retryHasUnavailableAttachment && (
-          <p className="mx-auto mt-1 w-full max-w-[42rem] px-3 text-xs leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-1 w-full max-w-[42rem] px-3 text-xs leading-relaxed text-fg-muted">
             {t("agentChat.recovery.retryAttachmentUnavailable")}
           </p>
         )}
@@ -983,297 +1082,339 @@ export function RunErrorRecoveryCard({
     );
   }
 
+  const dismiss = (
+    <IconButton
+      type="button"
+      onClick={onDismiss}
+      size="md"
+      variant="ghost"
+      color="gray"
+      aria-label={t("agentChat.common.dismiss")}
+      title={t("agentChat.common.dismiss")}
+    >
+      <IconX aria-hidden="true" />
+    </IconButton>
+  );
+
   if (isBuilderCreditsLimit) {
+    const hideCommercial = commercialSurfacesHidden();
     return (
-      <div className="@container relative min-w-0 rounded-lg border border-border bg-card p-3 pe-11 text-sm">
-        <div className="flex min-w-0 flex-col gap-3 @md:flex-row @md:items-center">
-          <p className="w-full min-w-0 font-medium text-foreground @md:flex-1 @md:w-auto">
-            {t("agentChat.errorMessages.creditsLimitReached", {
-              defaultValue: "You've reached your AI credits limit.",
-            })}
-          </p>
-          <div className="flex w-full items-center @md:w-auto">
-            <Button asChild size="sm">
-              <a href={builderSubscriptionUrl} target="_blank" rel="noreferrer">
-                {t("agentChat.errorMessages.addCreditsInBuilder", {
-                  defaultValue: "Add credits in Builder",
-                })}
-                <IconArrowUpRight />
-              </a>
-            </Button>
+      <Callout color="gray" variant="surface" className="my-1 min-w-0">
+        <CalloutText>
+          {hideCommercial
+            ? t("agentChat.error.failed")
+            : t("agentChat.errorMessages.creditsLimitReached", {
+                defaultValue: "You've reached your AI credits limit.",
+              })}
+        </CalloutText>
+        <CalloutActions>{dismiss}</CalloutActions>
+        {hideCommercial ? (
+          canRecover && (
+            <div>
+              <Button type="button" size="md" onClick={onRetry}>
+                {t("agentChat.common.retry")}
+              </Button>
+            </div>
+          )
+        ) : (
+          <div className="flex min-w-0 flex-col items-start gap-2">
+            <ButtonLink
+              size="md"
+              href={builderSubscriptionUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t("agentChat.errorMessages.addCreditsInBuilder", {
+                defaultValue: "Add credits in Builder",
+              })}
+              <IconArrowUpRight aria-hidden="true" />
+            </ButtonLink>
+            <BuilderReferralInviteRow />
           </div>
-        </div>
-        <button
-          type="button"
-          onClick={onDismiss}
-          aria-label={t("agentChat.common.dismiss")}
-          className="absolute end-2 top-2 flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
-        >
-          <IconX size={14} />
-        </button>
-        <BuilderReferralInviteRow className="mt-3 border-t border-border/70 pt-3" />
-      </div>
+        )}
+      </Callout>
     );
   }
 
-  return (
-    <div className="min-w-0 rounded-lg border border-amber-500/25 bg-amber-500/[0.06] p-3 text-sm">
-      <div className="flex items-start gap-2">
-        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-300">
-          <IconAlertTriangle size={14} />
-        </span>
-        <div className="min-w-0 flex-1">
-          <div className="font-medium text-foreground">
-            {runErrorHeadline(info, {
-              recoverable: t("agentChat.error.stopped"),
-              terminal: t("agentChat.error.failed"),
-            })}
-          </div>
-          <p
-            {...SESSION_REPLAY_MASK_PROPS}
-            className="mt-1 whitespace-pre-wrap break-words text-xs leading-relaxed text-muted-foreground"
+  const timedOut = info.errorCode === "run_timeout";
+  const headline = peerBlocked
+    ? t("agentChat.recovery.peerEndpointBlocked")
+    : timedOut
+      ? t("agentChat.toolCells.timedOut")
+      : runErrorHeadline(info, {
+          recoverable: t("agentChat.error.stopped"),
+          terminal: t("agentChat.error.failed"),
+        });
+  const reconnectBuilder =
+    shouldShowBuilderReconnect && !builderReconnectResolved;
+  const canContinue = canRecover && onContinue;
+  const retryLabel = isQueryError
+    ? t("agentChat.recovery.diagnoseRetry")
+    : t("agentChat.common.retry");
+  const copyStatusLabel =
+    copyState === "copied"
+      ? t("agentChat.common.copied")
+      : copyState === "failed"
+        ? t("agentChat.recovery.copyFailed")
+        : copyLabel;
+  const hasDetails = timedOut || info.runId || info.errorCode || details;
+
+  const recovery = (
+    <Collapsible className="flex min-w-0 flex-col gap-2">
+      {!timedOut && (
+        <CalloutText
+          {...SESSION_REPLAY_MASK_PROPS}
+          className="whitespace-pre-wrap break-words text-fg-muted"
+        >
+          {message}
+        </CalloutText>
+      )}
+      {newChatLink && (
+        <div>
+          <InlineLink
+            href={NEW_CHAT_ACTION_HREF}
+            color="gray"
+            onClick={(event) => {
+              event.preventDefault();
+              startNewChat();
+            }}
           >
-            {localizeKnownChatErrorText(info.message, t)}
-          </p>
-          {shouldShowBuilderReconnect && !builderReconnectResolved && (
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              {t("agentChat.recovery.credentialRejected")}
+            {newChatLink[1]}
+          </InlineLink>
+        </div>
+      )}
+      {reconnectBuilder && (
+        <CalloutText className="text-fg-muted">
+          {t("agentChat.recovery.credentialRejected")}
+        </CalloutText>
+      )}
+      {isConnectionRecoveryError && (
+        <CalloutText className="text-fg-muted">
+          {t("agentChat.recovery.newChatHint")}
+        </CalloutText>
+      )}
+      {retryHasUnavailableAttachment && (
+        <CalloutText className="text-fg-muted">
+          {t("agentChat.recovery.retryAttachmentUnavailable")}
+        </CalloutText>
+      )}
+      {isUnblockableExternally && verificationEmail && (
+        <div className="flex flex-col items-start gap-2">
+          <Button
+            type="button"
+            size="md"
+            variant="outline"
+            color="gray"
+            loading={verificationEmailStatus === "sending"}
+            disabled={verificationEmailStatus === "sent"}
+            onClick={() => void requestVerification()}
+          >
+            {t(
+              verificationEmailStatus === "sending"
+                ? "agentChat.recovery.sendingVerificationEmail"
+                : "agentChat.recovery.resendVerificationEmail",
+            )}
+          </Button>
+          {verificationEmailStatus === "sent" && (
+            <p role="status" className="text-fg-muted">
+              {t("agentChat.recovery.verificationEmailRequested")}
             </p>
           )}
-          {isConnectionRecoveryError && (
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              {t("agentChat.recovery.newChatHint")}
+          {verificationEmailStatus === "failed" && (
+            <p role="alert" className="text-fg-danger">
+              {t("agentChat.recovery.verificationEmailFailed")}
             </p>
-          )}
-          {retryHasUnavailableAttachment && (
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              {t("agentChat.recovery.retryAttachmentUnavailable")}
-            </p>
-          )}
-          {isUnblockableExternally && verificationEmail && (
-            <div className="mt-3">
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={
-                  verificationEmailStatus === "sending" ||
-                  verificationEmailStatus === "sent"
-                }
-                onClick={() => void requestVerification()}
-              >
-                {verificationEmailStatus === "sending" && (
-                  <IconLoader2 size={14} className="animate-spin" />
-                )}
-                {t(
-                  verificationEmailStatus === "sending"
-                    ? "agentChat.recovery.sendingVerificationEmail"
-                    : "agentChat.recovery.resendVerificationEmail",
-                )}
-              </Button>
-              {verificationEmailStatus === "sent" && (
-                <p role="status" className="mt-2 text-xs text-muted-foreground">
-                  {t("agentChat.recovery.verificationEmailRequested")}
-                </p>
-              )}
-              {verificationEmailStatus === "failed" && (
-                <p role="alert" className="mt-2 text-xs text-destructive">
-                  {t("agentChat.recovery.verificationEmailFailed")}
-                </p>
-              )}
-            </div>
-          )}
-          {(info.runId || info.errorCode || info.details) && (
-            <button
-              type="button"
-              onClick={() => setDetailsOpen((v) => !v)}
-              className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground"
-            >
-              <IconChevronDown
-                size={12}
-                className={cn(
-                  "transition-transform",
-                  detailsOpen && "rotate-180",
-                )}
-              />
-              {t("agentChat.common.details")}
-            </button>
-          )}
-          {detailsOpen && (
-            <div className="mt-2 rounded-md border border-border/60 bg-background/70 p-2 font-mono text-[11px] leading-relaxed text-muted-foreground">
-              {info.runId && <div>run: {info.runId}</div>}
-              {info.errorCode && <div>code: {info.errorCode}</div>}
-              {info.details && (
-                <pre
-                  {...SESSION_REPLAY_MASK_PROPS}
-                  className="mt-2 max-h-28 overflow-auto whitespace-pre-wrap break-words font-mono"
-                >
-                  {info.details}
-                </pre>
-              )}
-            </div>
           )}
         </div>
-        <button
-          type="button"
-          onClick={onDismiss}
-          aria-label={t("agentChat.common.dismiss")}
-          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-background/80 hover:text-foreground"
-        >
-          <IconX size={14} />
-        </button>
-      </div>
-      <div className="mt-3 flex min-w-0 items-center gap-2">
-        {shouldShowBuilderReconnect && !builderReconnectResolved && (
+      )}
+      <div className="flex min-w-0 flex-wrap items-center gap-1">
+        {reconnectBuilder && (
           <DeferredBuilderConnectPopover flow={builderReconnect}>
-            <button
+            <Button
               type="button"
-              disabled={builderReconnect.connecting}
-              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-foreground px-3 text-xs font-medium text-background hover:opacity-90 disabled:cursor-wait disabled:opacity-70"
+              size="md"
+              loading={builderReconnect.connecting}
             >
-              {builderReconnect.connecting ? (
-                <IconLoader2 size={13} className="animate-spin" />
-              ) : null}
               {builderReconnect.connecting
                 ? t("agentChat.recovery.connectingBuilder")
                 : t("agentChat.recovery.reconnectBuilder")}
-            </button>
+            </Button>
           </DeferredBuilderConnectPopover>
         )}
-        {canRecover && onContinue && (
-          <button
-            type="button"
-            onClick={onContinue}
-            className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-md bg-foreground px-3 py-2 text-xs font-medium text-background hover:opacity-90"
-          >
-            <IconPlayerPlay size={13} />
-            <span className="truncate">{t("agentChat.common.continue")}</span>
-          </button>
+        {canContinue && (
+          <Button type="button" size="md" color="accent" onClick={onContinue}>
+            <IconPlayerPlay aria-hidden="true" />
+            {t("agentChat.common.continue")}
+          </Button>
         )}
         {canRetryWithoutAttachments && (
-          <button
+          <Button
             type="button"
+            size="md"
+            color="accent"
             onClick={retryWithoutAttachments}
-            className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-md bg-foreground px-3 py-2 text-xs font-medium text-background hover:opacity-90"
           >
-            <IconRefresh size={13} />
-            <span className="truncate">
-              {t("agentChat.recovery.retryWithoutAttachment")}
-            </span>
-          </button>
+            <IconRefresh aria-hidden="true" />
+            {t("agentChat.recovery.retryWithoutAttachment")}
+          </Button>
         )}
-        <div className="flex shrink-0 items-center gap-0.5">
-          {canRetry && !retryHasUnavailableAttachment && (
-            <button
-              type="button"
-              onClick={onRetry}
-              title={
-                isQueryError
-                  ? t("agentChat.recovery.diagnoseRetry")
-                  : t("agentChat.common.retry")
-              }
-              aria-label={
-                isQueryError
-                  ? t("agentChat.recovery.diagnoseRetry")
-                  : t("agentChat.common.retry")
-              }
-              className={cn(
-                "inline-flex h-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground",
-                manuallyRetryableProviderError ? "gap-1.5 px-2" : "w-7",
-              )}
-            >
-              <IconRefresh size={14} />
-              {manuallyRetryableProviderError && (
-                <span className="text-[11px] font-medium">
-                  {t("agentChat.common.retry")}
-                </span>
-              )}
-            </button>
-          )}
-          {canRecover && isConnectionRecoveryError && (
-            <button
-              type="button"
-              onClick={startNewChat}
-              title={t("agentChat.tabs.newChat")}
-              aria-label={t("agentChat.tabs.newChat")}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
-            >
-              <IconPlus size={14} />
-            </button>
-          )}
-          {canRecover && onFork && !isConnectionRecoveryError && (
-            <button
-              type="button"
-              onClick={handleFork}
-              disabled={forking}
-              title={t("agentChat.recovery.forkDescription")}
-              aria-label={t("agentChat.recovery.forkDescription")}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground disabled:cursor-wait disabled:opacity-70"
-            >
-              {forking ? (
-                <IconLoader2 size={14} className="animate-spin" />
-              ) : (
-                <IconGitFork size={14} />
-              )}
-            </button>
-          )}
-          <button
+        {canRetry && (
+          <Button
             type="button"
-            onClick={copyDetails}
-            title={
-              copyState === "copied"
-                ? t("agentChat.common.copied")
-                : copyState === "failed"
-                  ? t("agentChat.recovery.copyFailed")
-                  : copyLabel
-            }
-            aria-label={
-              copyState === "copied"
-                ? t("agentChat.common.copied")
-                : copyState === "failed"
-                  ? t("agentChat.recovery.copyFailed")
-                  : copyLabel
-            }
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
+            size="md"
+            variant={canContinue || reconnectBuilder ? "outline" : "solid"}
+            color={canContinue || reconnectBuilder ? "gray" : "accent"}
+            onClick={onRetry}
+            aria-label={retryLabel}
           >
-            {copyState === "copied" ? (
-              <IconCheck size={14} />
-            ) : copyState === "failed" ? (
-              <IconX size={14} />
-            ) : (
-              <IconCopy size={14} />
-            )}
-            <span className="sr-only" aria-live="polite">
-              {copyState === "copied"
-                ? t("agentChat.common.copied")
-                : copyState === "failed"
-                  ? t("agentChat.recovery.copyFailed")
-                  : copyLabel}
-            </span>
-          </button>
-        </div>
-      </div>
-      {shouldShowBuilderReconnect && builderReconnect.error && (
-        <p
-          {...SESSION_REPLAY_MASK_PROPS}
-          className="mt-2 text-xs leading-relaxed text-destructive"
+            <IconRefresh aria-hidden="true" />
+            {retryLabel}
+          </Button>
+        )}
+        {hasDetails && (
+          <CollapsibleTrigger
+            render={
+              <Button type="button" size="md" variant="ghost" color="gray" />
+            }
+          >
+            {t("agentChat.common.details")}
+            <IconChevronDown
+              className="collapsible-chevron"
+              aria-hidden="true"
+            />
+          </CollapsibleTrigger>
+        )}
+        {canRecover && isConnectionRecoveryError && (
+          <IconButton
+            type="button"
+            size="md"
+            variant="ghost"
+            color="gray"
+            onClick={startNewChat}
+            title={t("agentChat.tabs.newChat")}
+            aria-label={t("agentChat.tabs.newChat")}
+          >
+            <IconPlus aria-hidden="true" />
+          </IconButton>
+        )}
+        {canRecover && onFork && !isConnectionRecoveryError && (
+          <IconButton
+            type="button"
+            size="md"
+            variant="ghost"
+            color="gray"
+            onClick={() => void handleFork()}
+            loading={forking}
+            title={t("agentChat.recovery.forkDescription")}
+            aria-label={t("agentChat.recovery.forkDescription")}
+          >
+            <IconGitFork aria-hidden="true" />
+          </IconButton>
+        )}
+        <IconButton
+          type="button"
+          size="md"
+          variant="ghost"
+          color="gray"
+          onClick={copyDetails}
+          title={copyStatusLabel}
+          aria-label={copyStatusLabel}
         >
+          {copyState === "copied" ? (
+            <IconCheck aria-hidden="true" />
+          ) : copyState === "failed" ? (
+            <IconX aria-hidden="true" />
+          ) : (
+            <IconCopy aria-hidden="true" />
+          )}
+        </IconButton>
+        <span className="sr-only" role="status">
+          {copyState !== "idle" ? copyStatusLabel : null}
+        </span>
+      </div>
+      {hasDetails && (
+        <CollapsiblePanel>
+          <div
+            {...SESSION_REPLAY_MASK_PROPS}
+            className="max-h-40 overflow-auto whitespace-pre-wrap break-words rounded-control bg-surface-sunken p-2 font-mono text-fg-muted"
+          >
+            {info.runId && <div>run: {info.runId}</div>}
+            {info.errorCode && <div>code: {info.errorCode}</div>}
+            {timedOut && <div>{message}</div>}
+            {details && <div>{details}</div>}
+          </div>
+        </CollapsiblePanel>
+      )}
+      {shouldShowBuilderReconnect && builderReconnect.error && (
+        <p {...SESSION_REPLAY_MASK_PROPS} className="text-fg-danger">
           {builderReconnect.error}
         </p>
       )}
       {forkError && (
-        <p
-          {...SESSION_REPLAY_MASK_PROPS}
-          className="mt-2 text-xs leading-relaxed text-destructive"
-        >
+        <p {...SESSION_REPLAY_MASK_PROPS} className="text-fg-danger">
           {forkError}
         </p>
       )}
       {continueError && (
-        <p className="mt-2 text-xs leading-relaxed text-destructive">
+        <p role="alert" className="text-fg">
           {continueError}
         </p>
       )}
-    </div>
+    </Collapsible>
+  );
+
+  return (
+    <Callout
+      color={compact ? "gray" : "warning"}
+      variant={compact ? "outline" : "surface"}
+      className="my-1 min-w-0"
+    >
+      <CalloutIcon>
+        <IconAlertTriangle />
+      </CalloutIcon>
+      {compact ? (
+        <Collapsible className="min-w-0">
+          <CollapsibleTrigger
+            render={
+              <Button type="button" size="md" variant="ghost" color="gray" />
+            }
+          >
+            {headline}
+            <IconChevronDown
+              className="collapsible-chevron"
+              aria-hidden="true"
+            />
+          </CollapsibleTrigger>
+          <CollapsiblePanel>
+            <div className="mt-2">{recovery}</div>
+          </CollapsiblePanel>
+        </Collapsible>
+      ) : (
+        <CalloutText role="status">
+          <strong>{headline}</strong>
+        </CalloutText>
+      )}
+      <CalloutActions>{dismiss}</CalloutActions>
+      {!compact && recovery}
+    </Callout>
+  );
+}
+
+export function RunTimeoutHistory({ children }: { children: ReactNode }) {
+  const t = useT();
+  return (
+    <Collapsible className="my-1">
+      <CollapsibleTrigger
+        render={<Button type="button" size="md" variant="ghost" color="gray" />}
+      >
+        <IconHistory aria-hidden="true" />
+        {t("agentChat.recovery.timeoutHistory")}
+        <IconChevronDown className="collapsible-chevron" aria-hidden="true" />
+      </CollapsibleTrigger>
+      <CollapsiblePanel>
+        <div className="grid gap-1 ps-3">{children}</div>
+      </CollapsiblePanel>
+    </Collapsible>
   );
 }
 
@@ -1386,33 +1527,29 @@ export function LoopLimitContinueCard({
   }, []);
 
   return (
-    <div className="rounded-lg border border-amber-500/25 bg-amber-500/[0.06] px-3 py-3 shadow-sm">
-      <div className="flex items-start gap-2.5">
-        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400">
-          <IconGauge size={14} />
-        </span>
-        <div className="min-w-0">
-          <p className="text-sm font-medium text-foreground">
-            {t("agentChat.limit.reached")}
-          </p>
-          <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-            {currentLimit
-              ? t("agentChat.limit.descriptionWithCount", {
-                  count: currentLimit,
-                  formattedCount: formatNumber(currentLimit),
-                  scope: scopeLabel,
-                })
-              : t("agentChat.limit.descriptionAll", { scope: scopeLabel })}
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-3 flex flex-wrap items-end gap-2">
+    <Callout color="warning" variant="surface" className="my-1 min-w-0">
+      <CalloutIcon>
+        <IconGauge />
+      </CalloutIcon>
+      <CalloutText>
+        <strong>{t("agentChat.limit.reached")}</strong>
+      </CalloutText>
+      <CalloutText className="text-fg-muted">
+        {currentLimit
+          ? t("agentChat.limit.descriptionWithCount", {
+              count: currentLimit,
+              formattedCount: formatNumber(currentLimit),
+              scope: scopeLabel,
+            })
+          : t("agentChat.limit.descriptionAll", { scope: scopeLabel })}
+      </CalloutText>
+      <div className="flex flex-wrap items-end gap-2">
         <label className="min-w-[116px] flex-1 space-y-1">
-          <span className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+          <span className="text-xs font-medium text-fg-muted">
             {t("agentChat.limit.maxSteps")}
           </span>
-          <input
+          <Input
+            size="sm"
             type="number"
             min={settings?.minMaxIterations ?? 1}
             max={settings?.maxMaxIterations ?? 1000}
@@ -1422,100 +1559,84 @@ export function LoopLimitContinueCard({
               setValue(e.target.value);
               setError(null);
             }}
-            className="h-8 w-full rounded-md border border-border bg-background px-2 text-xs text-foreground outline-none focus:ring-1 focus:ring-ring disabled:opacity-60"
+            className="w-full"
           />
         </label>
-        <button
+        <Button
           type="button"
+          size="sm"
+          variant="outline"
+          color="gray"
           onClick={saveLimit}
-          disabled={!hasPendingChange || saving}
-          className="inline-flex h-8 items-center gap-1 rounded-md border border-border px-2.5 text-xs font-medium text-foreground hover:bg-accent disabled:opacity-50"
+          disabled={!hasPendingChange}
+          loading={saving}
         >
-          {saving ? (
-            <IconLoader2 size={12} className="animate-spin" />
-          ) : saved ? (
-            <IconCheck size={12} />
-          ) : (
-            t("agentChat.common.save")
+          {saved && (
+            <IconCheck className="text-status-success-fg" aria-hidden="true" />
           )}
-        </button>
-        <button
+          {t("agentChat.common.save")}
+        </Button>
+        <Button
           type="button"
+          size="sm"
+          variant="outline"
+          color="gray"
           onClick={openSettings}
-          className="inline-flex h-8 items-center gap-1 rounded-md border border-border px-2.5 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
         >
-          <IconSettings size={12} />
+          <IconSettings aria-hidden="true" />
           {t("agentChat.common.settings")}
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
+          size="sm"
           onClick={handleContinue}
           disabled={saving}
-          className="ms-auto inline-flex h-8 items-center gap-1 rounded-md bg-foreground px-3 text-xs font-medium text-background hover:opacity-90 disabled:opacity-60"
+          className="ms-auto"
         >
           {hasPendingChange
             ? t("agentChat.limit.saveAndContinue")
             : t("agentChat.limit.keepGoing")}
-          <IconArrowRight size={12} />
-        </button>
+          <IconArrowRight aria-hidden="true" />
+        </Button>
       </div>
 
       {settings && !settings.canUpdate && (
-        <p className="mt-2 text-[11px] text-muted-foreground">
+        <p className="mt-2 text-[11px] text-fg-muted">
           {t("agentChat.limit.ownerOnly")}
         </p>
       )}
       {error && (
         <p
           {...SESSION_REPLAY_MASK_PROPS}
-          className="mt-2 text-[11px] text-destructive"
+          className="mt-2 text-[11px] text-fg-danger"
         >
           {error}
         </p>
       )}
-    </div>
+    </Callout>
   );
 }
 
 export function PlanModeCallout({
-  canImplementPlan,
   onImplementPlan,
-  onSwitchToAct,
 }: {
-  canImplementPlan: boolean;
   onImplementPlan: () => void;
-  onSwitchToAct: () => void;
 }) {
   const t = useT();
   return (
     <div className="agent-plan-mode-callout shrink-0 px-3">
-      <div className="ms-auto flex w-fit max-w-full items-center gap-2 rounded-full border border-border/70 bg-background/95 px-2 py-1.5 text-xs text-muted-foreground shadow-sm">
+      <div className="ms-auto flex w-fit max-w-full items-center gap-2 rounded-full border border-line bg-surface-raised px-2 py-1.5 text-xs text-fg-muted shadow-sm">
         <IconClipboardList size={13} className="shrink-0" />
-        <span className="min-w-0 truncate">
-          {canImplementPlan
-            ? t("agentChat.plan.ready")
-            : t("agentChat.plan.mode")}
-        </span>
-        {canImplementPlan ? (
-          <button
-            type="button"
-            onClick={onImplementPlan}
-            className="inline-flex h-6 shrink-0 items-center gap-1 rounded-full bg-foreground px-2.5 text-[11px] font-medium text-background hover:opacity-90"
-          >
-            <IconPlayerPlay size={12} />
-            {t("agentChat.plan.implement")}
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={onSwitchToAct}
-            className="inline-flex h-6 shrink-0 items-center gap-1 rounded-full border border-border bg-background px-2.5 text-[11px] font-medium text-foreground hover:bg-accent"
-            aria-label={t("agentChat.plan.switchToAct")}
-          >
-            {t("agentChat.plan.act")}
-            <IconArrowRight size={12} />
-          </button>
-        )}
+        <span className="min-w-0 truncate">{t("agentChat.plan.ready")}</span>
+        <Button
+          type="button"
+          size="sm"
+          onClick={onImplementPlan}
+          className="shrink-0"
+        >
+          <IconPlayerPlay aria-hidden="true" />
+          {t("agentChat.plan.implement")}
+        </Button>
       </div>
     </div>
   );

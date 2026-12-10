@@ -1,3 +1,8 @@
+import type { FileUploadStatusProbe } from "../../../shared/file-upload-status";
+import {
+  SOURCE_HEAD_BYTES,
+  sourceHeadSha256,
+} from "../../../shared/source-fingerprint";
 import type { LocalRecordingMode } from "../shared/config";
 import type { LocalExportedFile } from "./local-export";
 import type { PendingBrowserRecordingUpload } from "./recorder";
@@ -8,16 +13,27 @@ export type VideoStorageStatus =
   | "missing"
   | "unavailable";
 
-/**
- * The local mode a recording actually uses. Recording never waits on
- * storage: until storage reads as connected, a cloud recording is written to
- * Movies/Clips first and uploads once storage connects.
- */
+export function shouldPollVideoStorageStatus(
+  authenticated: boolean,
+  status: VideoStorageStatus,
+): boolean {
+  return authenticated && status !== "configured";
+}
+
+export function cachedOwnStorageAfterProbe(
+  newest: boolean,
+  probe: FileUploadStatusProbe,
+  ownStorage: boolean,
+): boolean | null {
+  if (!newest || probe === "unavailable") return null;
+  return ownStorage;
+}
+
+/** Storage status never enables local recording when the configured mode is off. */
 export function effectiveLocalRecordingMode(
   mode: LocalRecordingMode,
-  storageStatus: VideoStorageStatus,
 ): LocalRecordingMode {
-  return mode === "off" && storageStatus !== "configured" ? "composed" : mode;
+  return mode;
 }
 
 /** A recording saved to disk because storage was not connected yet. */
@@ -30,31 +46,6 @@ export interface RecordFirstFile extends LocalExportedFile {
    * row exists, so a handoff cut off by a crash resumes instead of repeating.
    */
   stagedRecordingId?: string;
-}
-
-/**
- * What one file of a capture holds. A separate desktop file carries the
- * screen and the take's audio but no camera; a separate camera file holds
- * only camera video.
- */
-export function recordFirstMediaFlags(
-  role: string,
-  take: { hasAudio: boolean; hasCamera: boolean },
-): { hasAudio: boolean; hasCamera: boolean } {
-  if (role === "desktop") return { hasAudio: take.hasAudio, hasCamera: false };
-  if (role === "camera") return { hasAudio: false, hasCamera: true };
-  return take;
-}
-
-/**
- * The files a stopped record-first capture leaves to upload: its composed
- * file, or every file it wrote when there is none.
- */
-export function recordFirstFilesToQueue<T extends { role: string }>(
-  files: readonly T[],
-): T[] {
-  const composed = files.find((file) => file.role === "composed");
-  return composed ? [composed] : [...files];
 }
 
 /**
@@ -241,6 +232,26 @@ export interface RecordFirstChunk {
   bytes: number;
   mimeType: string;
   createdAt: string;
+}
+
+/**
+ * The saved file's fingerprint, from its first bytes. Clips matches it against
+ * clips this account already has, so a file that was uploaded some other way
+ * comes back as that clip instead of a second copy.
+ */
+export async function recordFirstSourceHeadSha256(input: {
+  size: number;
+  /** Reads into `buffer`; resolves to the bytes read, or null at the end. */
+  read: (buffer: Uint8Array) => Promise<number | null>;
+}): Promise<string> {
+  const head = new Uint8Array(Math.min(input.size, SOURCE_HEAD_BYTES));
+  let filled = 0;
+  while (filled < head.byteLength) {
+    const read = await input.read(head.subarray(filled));
+    if (!read) break;
+    filled += read;
+  }
+  return sourceHeadSha256(head.subarray(0, filled));
 }
 
 /**

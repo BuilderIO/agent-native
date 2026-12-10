@@ -1,64 +1,9 @@
 import type { APIRequestContext, Page } from "@playwright/test";
 
 import { e2eBaseURL } from "./base-url";
-import { appPath, openAppMenuSubmenu } from "./helpers";
+import { appPath, openAppMenuSubmenu, postUiAction } from "./helpers";
 import { expect, test } from "./rails";
-
-async function setFeatureFlagRules(
-  page: Page,
-  key: string,
-  rules: Record<string, unknown>,
-) {
-  const response = await page.request.post(
-    `${e2eBaseURL()}/_agent-native/actions/set-feature-flag`,
-    { data: { operation: "replace-rules", key, rules } },
-  );
-  if (!response.ok()) {
-    throw new Error(
-      `set-feature-flag failed: ${response.status()} ${await response.text()}`,
-    );
-  }
-  return response.json();
-}
-
-async function enableDesignSystemWorkflowsAndRestore(
-  page: Page,
-): Promise<() => Promise<void>> {
-  const response = await page.request.get(
-    `${e2eBaseURL()}/_agent-native/actions/list-feature-flags`,
-  );
-  if (!response.ok()) {
-    throw new Error(
-      `list-feature-flags failed: ${response.status()} ${await response.text()}`,
-    );
-  }
-  const listed = await response.json();
-  const key = "design-system-workflows";
-  const currentRules = listed.flags?.find(
-    (flag: { key: string }) => flag.key === key,
-  )?.rules;
-  if (!currentRules || !["off", "on", "rules"].includes(currentRules.mode)) {
-    throw new Error(`list-feature-flags did not return rules for ${key}`);
-  }
-  const previousRules = {
-    mode: currentRules.mode,
-    ...(currentRules.emails !== undefined && {
-      emails: currentRules.emails,
-    }),
-    ...(currentRules.orgIds !== undefined && {
-      orgIds: currentRules.orgIds,
-    }),
-    ...(currentRules.percentage !== undefined && {
-      percentage: currentRules.percentage,
-    }),
-  };
-
-  await setFeatureFlagRules(page, key, { mode: "on" });
-  return async () => {
-    const restored = await setFeatureFlagRules(page, key, previousRules);
-    expect(restored.rules).toMatchObject(previousRules);
-  };
-}
+// oracle-change: Design Systems removed from Design; its assertions no longer apply
 
 async function postAction(
   request: APIRequestContext,
@@ -134,9 +79,25 @@ test("built-in template preserves its dimensions and locks and can be saved agai
   const savedTitle = `E2E saved social template ${Date.now()}`;
 
   try {
-    await page.goto(appPath("/templates"), { waitUntil: "domcontentloaded" });
+    const templatesURL = appPath("/templates");
+    await page.goto(templatesURL, { waitUntil: "domcontentloaded" });
     await page.waitForLoadState("load");
+    if (new URL(page.url()).searchParams.has("__an_vite_dev_recovery")) {
+      await page.goto(templatesURL, { waitUntil: "domcontentloaded" });
+      await page.waitForLoadState("load");
+    }
+    const templateButton = page.getByRole("button", {
+      name: "Event story — vertical",
+      exact: true,
+    });
+    await expect(templateButton).toBeVisible({ timeout: 30_000 });
 
+    await templateButton.click();
+    const previewDialog = page.getByRole("dialog", {
+      name: "Event story — vertical",
+      exact: true,
+    });
+    await expect(previewDialog).toBeVisible({ timeout: 15_000 });
     const createResponse = page.waitForResponse(
       (response) =>
         response
@@ -144,8 +105,8 @@ test("built-in template preserves its dimensions and locks and can be saved agai
           .includes("/_agent-native/actions/create-design-from-template") &&
         response.request().method() === "POST",
     );
-    await page
-      .getByRole("button", { name: "Event story — vertical", exact: true })
+    await previewDialog
+      .getByRole("button", { name: "Use template", exact: true })
       .click();
     const createResponseResult = await createResponse;
     expect(createResponseResult.ok()).toBe(true);
@@ -299,16 +260,92 @@ test("built-in template preserves its dimensions and locks and can be saved agai
     expect(browserErrors.failedRequests).toEqual([]);
   } finally {
     if (savedTemplateId) {
-      await postAction(request, "delete-design-template", {
+      await postUiAction(request, e2eBaseURL(), "delete-design-template", {
         id: savedTemplateId,
       }).catch(() => {});
     }
     if (createdDesignId) {
-      await postAction(request, "delete-design", { id: createdDesignId }).catch(
-        () => {},
-      );
+      await postUiAction(request, e2eBaseURL(), "delete-design", {
+        id: createdDesignId,
+      }).catch(() => {});
     }
   }
+});
+
+test("saving a design without a screen explains how to fix it", async ({
+  app,
+  page,
+  request,
+}) => {
+  const created = await postAction(request, "create-design", {
+    title: "Template without a screen",
+    projectType: "prototype",
+  });
+  const designId: string = created.id;
+  app.adopt(designId);
+  await postAction(request, "create-file", {
+    designId,
+    filename: "styles.css",
+    content: "body { margin: 0; }",
+    fileType: "css",
+  });
+  await page.goto(appPath(`/design/${designId}`), {
+    waitUntil: "domcontentloaded",
+  });
+  await openAppMenuSubmenu(page, "File");
+  await page.getByRole("menuitem", { name: "Save as template…" }).click();
+  await page.evaluate(() => {
+    window.dispatchEvent(
+      new StorageEvent("storage", {
+        key: "agent-native:locale-preference",
+        newValue: "fr-FR",
+      }),
+    );
+  });
+  const dialog = page.getByRole("dialog", {
+    name: "Enregistrer comme modèle…",
+  });
+  await expect(dialog).toBeVisible();
+  const save = dialog.getByRole("button", {
+    name: "Enregistrer le modèle",
+    exact: true,
+  });
+  await expect(save).toBeEnabled();
+
+  app.allowFailure(
+    /http 400 POST .*save-design-as-template/,
+    "Expected validation failure",
+  );
+  app.allowFailure(
+    /console.error .*status of 400/,
+    "Expected validation failure",
+  );
+  app.allowFailure(
+    /error toast Ajoutez au moins un écran de design avant d’enregistrer un modèle\./,
+    "Expected validation message",
+  );
+  const responsePromise = page.waitForResponse(
+    (response) =>
+      response
+        .url()
+        .endsWith("/_agent-native/actions/save-design-as-template") &&
+      response.request().method() === "POST",
+  );
+  await save.click();
+  const response = await responsePromise;
+  expect(response.status()).toBe(400);
+  expect(await response.json()).toMatchObject({
+    errorCode: "template_requires_screen",
+  });
+  await expect(
+    page
+      .getByRole("region", { name: "Notifications" })
+      .getByText(
+        "Ajoutez au moins un écran de design avant d’enregistrer un modèle.",
+        { exact: true },
+      ),
+  ).toBeVisible();
+  await expect(dialog).toBeVisible();
 });
 
 test("the Home Templates tab opens a fresh copy of a built-in template in the editor with its screen rendered", async ({
@@ -317,6 +354,17 @@ test("the Home Templates tab opens a fresh copy of a built-in template in the ed
 }) => {
   await page.goto(appPath("/home"), { waitUntil: "domcontentloaded" });
   await page.getByRole("tab", { name: "Templates", exact: true }).click();
+  const templateButton = page.getByRole("button", {
+    name: "Event story — vertical",
+    exact: true,
+  });
+  await expect(templateButton).toBeVisible({ timeout: 15_000 });
+  await templateButton.click();
+  const previewDialog = page.getByRole("dialog", {
+    name: "Event story — vertical",
+    exact: true,
+  });
+  await expect(previewDialog).toBeVisible({ timeout: 15_000 });
   const createResponse = page.waitForResponse(
     (response) =>
       response
@@ -324,8 +372,8 @@ test("the Home Templates tab opens a fresh copy of a built-in template in the ed
         .includes("/_agent-native/actions/create-design-from-template") &&
       response.request().method() === "POST",
   );
-  await page
-    .getByRole("button", { name: "Event story — vertical", exact: true })
+  await previewDialog
+    .getByRole("button", { name: "Use template", exact: true })
     .click();
   const response = await createResponse;
   expect(response.ok()).toBe(true);
@@ -356,121 +404,4 @@ test("the Home Templates tab opens a fresh copy of a built-in template in the ed
       .map((file) => file.filename)
       .filter((name) => name !== "__board__.html"),
   ).toStrictEqual(["event-story.html"]);
-});
-
-test("template copy clears a linked design system when explicitly requested", async ({
-  page,
-  request,
-}) => {
-  let restoreDesignSystemWorkflows: (() => Promise<void>) | undefined;
-  let designSystemId: string | undefined;
-  let sourceDesignId: string | undefined;
-  let sourceTemplateId: string | undefined;
-  let createdDesignId: string | undefined;
-
-  try {
-    restoreDesignSystemWorkflows =
-      await enableDesignSystemWorkflowsAndRestore(page);
-    const designSystem = await postAction(request, "create-design-system", {
-      templateId: "material-3",
-      title: `E2E system for template override ${Date.now()}`,
-    });
-    designSystemId = designSystem.id;
-    expect(designSystemId).toBeTruthy();
-
-    const sourceDesign = await postAction(request, "create-design", {
-      title: `E2E linked template source ${Date.now()}`,
-      projectType: "prototype",
-      designSystemId,
-    });
-    sourceDesignId = sourceDesign.id;
-    expect(sourceDesign).toHaveProperty("designSystemId", designSystemId);
-    await postAction(request, "create-file", {
-      designId: sourceDesignId,
-      filename: "index.html",
-      content: "<html><body><main>Template source</main></body></html>",
-      fileType: "html",
-    });
-
-    const sourceTemplate = await postAction(
-      request,
-      "save-design-as-template",
-      {
-        designId: sourceDesignId,
-        title: `E2E linked template ${Date.now()}`,
-        category: "other",
-      },
-    );
-    sourceTemplateId = sourceTemplate.id;
-    expect(sourceTemplateId).toBeTruthy();
-
-    const created = await postAction(request, "create-design-from-template", {
-      templateId: sourceTemplateId,
-      title: `E2E no-system copy ${Date.now()}`,
-      designSystemId: null,
-    });
-    createdDesignId = created.id ?? created.data?.id;
-    expect(createdDesignId).toBeTruthy();
-    expect(created).toMatchObject({
-      designSystemId: null,
-      designSystemOverridden: true,
-    });
-
-    const persisted = await getAction(request, "get-design", {
-      id: createdDesignId!,
-    });
-    expect(persisted.designSystemId).toBeNull();
-    expect(JSON.parse(persisted.data).templateSource).toMatchObject({
-      templateId: sourceTemplateId,
-      templateDesignSystemId: designSystemId,
-      appliedDesignSystemId: null,
-      designSystemOverridden: true,
-    });
-    expect(
-      persisted.files.map((file: { filename: string; content: string }) => [
-        file.filename,
-        file.content.replace(/ data-agent-native-node-id="[^"]*"/g, ""),
-      ]),
-      "the template's screen is still copied, apart from the node ids the copy mints",
-    ).toStrictEqual([
-      ["index.html", "<html><body><main>Template source</main></body></html>"],
-    ]);
-
-    const template = await getAction(request, "get-design-template", {
-      templateId: sourceTemplateId!,
-    });
-    expect(
-      template.designSystemId,
-      "the template keeps its design system",
-    ).toBe(designSystemId);
-    const source = await getAction(request, "get-design", {
-      id: sourceDesignId!,
-    });
-    expect(
-      source.designSystemId,
-      "the source design keeps its design system",
-    ).toBe(designSystemId);
-  } finally {
-    if (createdDesignId) {
-      await postAction(request, "delete-design", { id: createdDesignId }).catch(
-        () => {},
-      );
-    }
-    if (sourceTemplateId) {
-      await postAction(request, "delete-design-template", {
-        id: sourceTemplateId,
-      }).catch(() => {});
-    }
-    if (sourceDesignId) {
-      await postAction(request, "delete-design", { id: sourceDesignId }).catch(
-        () => {},
-      );
-    }
-    if (designSystemId) {
-      await postAction(request, "delete-design-system", {
-        id: designSystemId,
-      }).catch(() => {});
-    }
-    await restoreDesignSystemWorkflows?.();
-  }
 });

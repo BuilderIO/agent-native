@@ -1,9 +1,11 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { createHash } from "node:crypto";
 
 import type { H3Event } from "h3";
 
 import { signA2AToken, canonicalA2AAudience } from "../a2a/index.js";
-import { getDbExec } from "../db/client.js";
+import { getDbExec, getEnclosingTransactionDbExec } from "../db/client.js";
+import { withDatabaseErrorProvenance } from "../db/errors.js";
 import { evaluateFeatureFlagStrict } from "../feature-flags/store.js";
 import { iconValueSchema, type IconValue } from "../icons/index.js";
 import { readDeployCredentialEnv } from "../server/credential-provider.js";
@@ -70,6 +72,36 @@ type FederatedMemberOperation =
 export type FederatedMembershipValidation =
   | { active: true; role: OrgRole }
   | { active: false; role: null };
+
+type MembershipSnapshot = {
+  phase: "reconcile" | "read";
+  validated: Map<
+    string,
+    { authority: string; identityId: string; role: OrgRole }
+  >;
+};
+const membershipSnapshots = new AsyncLocalStorage<MembershipSnapshot>();
+
+export async function withFederatedMembershipSnapshot<T, R>(
+  reconcile: () => Promise<T>,
+  read: (result: T) => Promise<R>,
+): Promise<R> {
+  const state: MembershipSnapshot = {
+    phase: "reconcile",
+    validated: new Map(),
+  };
+  return membershipSnapshots.run(state, async () => {
+    const result = await reconcile();
+    state.phase = "read";
+    return read(result);
+  });
+}
+
+export function federatedSnapshotTransaction() {
+  return membershipSnapshots.getStore()?.phase === "read"
+    ? getEnclosingTransactionDbExec()
+    : undefined;
+}
 
 function requestEventFromContext(): H3Event | undefined {
   const requestOrigin = getRequestContext()?.requestOrigin;
@@ -171,6 +203,7 @@ async function federationRolloutState(
     return (await evaluateFeatureFlagStrict(CROSS_APP_ORG_FEDERATION_FLAG.key, {
       userEmail: email,
       userKey: email,
+      transaction: federatedSnapshotTransaction(),
       ...(orgId ? { orgId } : {}),
     }))
       ? "enabled"
@@ -236,7 +269,7 @@ async function sendFederationAssertion(
 }
 
 async function sendFederatedMemberOperation(
-  event: H3Event,
+  event: H3Event | undefined,
   input: {
     orgId: string;
     actorEmail: string;
@@ -292,7 +325,13 @@ async function sendFederatedMemberOperation(
     );
   }
 
-  const hub = resolveIdentityHubUrl(event);
+  const requestEvent = event ?? requestEventFromContext();
+  if (!requestEvent) {
+    throw new Error(
+      "Federated organization changes need a request origin to reach the identity authority.",
+    );
+  }
+  const hub = resolveIdentityHubUrl(requestEvent);
   const authority = normalizeAuthority(hub ?? "");
   if (
     !authority ||
@@ -305,7 +344,7 @@ async function sendFederatedMemberOperation(
   }
 
   const sent = await sendFederationAssertion(
-    event,
+    requestEvent,
     {
       authority,
       id: existingId,
@@ -439,7 +478,7 @@ export async function addFederatedOrganizationMember(
 }
 
 export async function updateFederatedOrganizationMemberRole(
-  event: H3Event,
+  event: H3Event | undefined,
   input: {
     orgId: string;
     actorEmail: string;
@@ -469,19 +508,23 @@ export async function validateFederatedOrganizationMembership(
 ): Promise<FederatedMembershipValidation> {
   const email = input.email.trim().toLowerCase();
   const exec = getDbExec();
-  const organization = await exec.execute({
-    sql: `SELECT name, identity_authority, identity_id
+  const organization = await withDatabaseErrorProvenance(async () =>
+    exec.execute({
+      sql: `SELECT name, identity_authority, identity_id
           FROM organizations WHERE id = ? LIMIT 1`,
-    args: [input.orgId],
-  });
+      args: [input.orgId],
+    }),
+  );
   const org = organization.rows[0] as any;
   if (!org) return { active: false, role: null };
 
-  const member = await exec.execute({
-    sql: `SELECT role, federation_removal_pending_at FROM org_members
+  const member = await withDatabaseErrorProvenance(async () =>
+    exec.execute({
+      sql: `SELECT role, federation_removal_pending_at FROM org_members
           WHERE org_id = ? AND LOWER(email) = ? LIMIT 1`,
-    args: [input.orgId, email],
-  });
+      args: [input.orgId, email],
+    }),
+  );
   const localRole = (member.rows[0] as any)?.role;
   if (
     !member.rows[0] ||
@@ -530,6 +573,23 @@ export async function validateFederatedOrganizationMembership(
     );
   }
 
+  const snapshot = membershipSnapshots.getStore();
+  const snapshotKey = `${input.orgId}\0${email}`;
+  if (snapshot?.phase === "read") {
+    const verified = snapshot.validated.get(snapshotKey);
+    if (
+      !verified ||
+      verified.authority !== identityAuthority ||
+      verified.identityId !== identityId ||
+      verified.role !== localRole
+    ) {
+      throw new Error(
+        "Federated membership changed before the navigation snapshot.",
+      );
+    }
+    return { active: true, role: localRole };
+  }
+
   const sent = await sendFederationAssertion(
     event,
     {
@@ -563,17 +623,21 @@ export async function validateFederatedOrganizationMembership(
     throw new Error("Identity authority returned an invalid membership check.");
   }
   if (body.memberPresent === false) {
-    await exec.execute({
-      sql: `UPDATE org_members SET federation_removal_pending_at = ?
+    await withDatabaseErrorProvenance(async () =>
+      exec.execute({
+        sql: `UPDATE org_members SET federation_removal_pending_at = ?
             WHERE org_id = ? AND LOWER(email) = ?
               AND federation_removal_pending_at IS NULL`,
-      args: [Date.now(), input.orgId, email],
-    });
+        args: [Date.now(), input.orgId, email],
+      }),
+    );
     try {
-      await exec.execute({
-        sql: `DELETE FROM org_members WHERE org_id = ? AND LOWER(email) = ?`,
-        args: [input.orgId, email],
-      });
+      await withDatabaseErrorProvenance(async () =>
+        exec.execute({
+          sql: `DELETE FROM org_members WHERE org_id = ? AND LOWER(email) = ?`,
+          args: [input.orgId, email],
+        }),
+      );
     } catch (error) {
       void error;
     }
@@ -584,23 +648,35 @@ export async function validateFederatedOrganizationMembership(
     throw new Error("Identity authority returned an invalid membership check.");
   }
   if (body.memberRole !== localRole) {
-    await exec.execute({
-      sql: `UPDATE org_members SET role = ?
+    await withDatabaseErrorProvenance(async () =>
+      exec.execute({
+        sql: `UPDATE org_members SET role = ?
             WHERE org_id = ? AND LOWER(email) = ?
               AND federation_removal_pending_at IS NULL`,
-      args: [body.memberRole, input.orgId, email],
-    });
+        args: [body.memberRole, input.orgId, email],
+      }),
+    );
     invalidateMemberOrgCaches();
+  }
+  if (snapshot?.phase === "reconcile") {
+    snapshot.validated.set(snapshotKey, {
+      authority: identityAuthority,
+      identityId,
+      role: body.memberRole,
+    });
   }
   return { active: true, role: body.memberRole };
 }
 
-export async function validateFederatedOrganizationMembershipForCurrentRequest(input: {
-  orgId: string;
-  email: string;
-}): Promise<FederatedMembershipValidation> {
+export async function validateFederatedOrganizationMembershipForCurrentRequest(
+  input: {
+    orgId: string;
+    email: string;
+  },
+  event?: H3Event,
+): Promise<FederatedMembershipValidation> {
   return validateFederatedOrganizationMembership(
-    requestEventFromContext(),
+    event ?? requestEventFromContext(),
     input,
   );
 }

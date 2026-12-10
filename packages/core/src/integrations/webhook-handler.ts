@@ -21,14 +21,17 @@ import {
 } from "../agent/engine/index.js";
 import { resolveMainChatMaxOutputTokens } from "../agent/engine/output-tokens.js";
 import type { AgentEngine, EngineMessage } from "../agent/engine/types.js";
+import { buildWorkspaceAppRequestContext } from "../agent/jev-tool-prefetch.js";
 import {
   runAgentLoop,
   actionsToEngineTools,
   filterInitialEngineTools,
+  getJevContextCredentials,
   resolveOwnerEngineApiKey,
   type ActionEntry,
   type ResolvedOwnerApiKey,
 } from "../agent/production-agent.js";
+import { IncompleteAgentRunError } from "../agent/run-errors.js";
 import {
   appendDurableContinuationContext,
   runAgentLoopDirectWithSoftTimeout,
@@ -48,6 +51,7 @@ import {
   threadDataToEngineMessages,
 } from "../agent/thread-data-builder.js";
 import { attachToolSearch } from "../agent/tool-search.js";
+import type { AgentMessage } from "../agent/types.js";
 import type { AgentChatEvent, ContinuationReason } from "../agent/types.js";
 import type { ArtifactReceipt } from "../artifacts/detect.js";
 import {
@@ -58,6 +62,7 @@ import {
 } from "../chat-threads/store.js";
 import { updateThreadData } from "../chat-threads/store.js";
 import { getOrgA2ASecret } from "../org/context.js";
+import { preloadJevContextWithStatus } from "../server/agent-chat/prompt-resources.js";
 import { withConfiguredAppBasePath } from "../server/app-base-path.js";
 import { getAppProductionUrl } from "../server/app-url.js";
 import { runWithRequestContext } from "../server/request-context.js";
@@ -70,6 +75,7 @@ import {
   clearIntegrationAwaitingInput,
   setIntegrationAwaitingInput,
 } from "./awaiting-input-store.js";
+import { continuesFromSavedHistory } from "./integration-campaign-continuation.js";
 import {
   claimIntegrationCampaignDeliveryForTask,
   claimIntegrationCampaign,
@@ -92,11 +98,13 @@ import {
   stageTaskDeliveryPayload,
   type PendingTask,
 } from "./pending-tasks-store.js";
+import { buildIntegrationReachPrompt } from "./reach-prompt.js";
 import {
   integrationRequestContext,
   resolveIntegrationRequestScope,
 } from "./request-scope.js";
 import { integrationScopeSubjectKey } from "./scope-store.js";
+import { slackInputRequestText } from "./slack-input-request.js";
 import { getThreadMapping, saveThreadMapping } from "./thread-mapping-store.js";
 import type {
   PlatformAdapter,
@@ -629,7 +637,14 @@ async function processIncomingMessage(
   });
   const orgId = requestScope.orgId;
   const requestContext = integrationRequestContext(requestScope);
-  let effectiveSystemPrompt = systemPrompt + buildRuntimeContextPrompt();
+  let effectiveSystemPrompt =
+    systemPrompt +
+    buildRuntimeContextPrompt() +
+    buildIntegrationReachPrompt({
+      principalType: opts.principalType ?? "user",
+      platform: incoming.platform,
+      conversationType: incoming.conversationType,
+    });
   const deliveryOptions = {
     placeholderRef: opts.placeholderRef,
     ...(opts.taskId
@@ -700,6 +715,51 @@ async function processIncomingMessage(
   effectiveSystemPrompt += await loadIntegrationMemoryPrompt(
     incoming.integrationScopeId,
   ).catch(() => "");
+  const workspaceAppHistory: AgentMessage[] = (incoming.contextMessages ?? [])
+    .filter((message) => {
+      const isCurrent =
+        message.text.trim() === incoming.text.trim() &&
+        (!incoming.senderId || message.senderId === incoming.senderId);
+      return !isCurrent;
+    })
+    .map((message) => ({
+      role:
+        message.senderId && message.senderId === incoming.senderId
+          ? "user"
+          : "assistant",
+      content: message.text,
+    }));
+  const appRequest = buildWorkspaceAppRequestContext({
+    request: incoming.text,
+    history: workspaceAppHistory,
+    selectedObjectContext: buildProviderConversationContext(incoming),
+  });
+  const appPreload = await runWithRequestContext(
+    {
+      userEmail: ownerEmail,
+      ...requestContext,
+      isIntegrationCaller: true,
+    },
+    async () => {
+      const jevCredentials = await getJevContextCredentials(ownerEmail);
+      return preloadJevContextWithStatus({
+        request: appRequest,
+        appRequest,
+        owner: ownerEmail,
+        orgId,
+        apiKey: jevCredentials.apiKey,
+        personalApiKey: jevCredentials.personalApiKey,
+        directApiKey: jevCredentials.directApiKey,
+        builderAuth: jevCredentials.builderAuth,
+        selfAppId: options.appId,
+        workspaceAppsEnabled: Boolean(actions["call-agent"]),
+        appDiscoveryOnly: true,
+      });
+    },
+  );
+  if (appPreload.relevantAppsContext) {
+    effectiveSystemPrompt += `\n\n${appPreload.relevantAppsContext}`;
+  }
 
   const budgetReservations = await reserveApplicableIntegrationBudgets({
     incoming,
@@ -1063,7 +1123,14 @@ async function processIncomingMessage(
       : providerContext + incoming.text;
 
   const messages: EngineMessage[] = [...existingMessages];
-  if (campaign && campaign.row.chunkCount > 1) {
+  if (
+    campaign &&
+    continuesFromSavedHistory({
+      chunkCount: campaign.row.chunkCount,
+      threadData: thread?.threadData,
+      userMessageId: buildDeliveryHistoryMessageIds(incoming).userMessageId,
+    })
+  ) {
     await appendDurableContinuationContext(
       messages,
       checkpointContinuationReason(campaign.row.checkpoint),
@@ -1120,6 +1187,8 @@ async function processIncomingMessage(
   const runOptions: StartRunOptions = {
     useHostedSoftTimeoutDefault: true,
     backgroundFunction: isInBackgroundFunctionRuntime(),
+    executionLease: true,
+    recoverChunkBoundaries: true,
     ...(campaign
       ? {
           turnId: campaign.row.turnId,
@@ -1130,10 +1199,11 @@ async function processIncomingMessage(
   };
 
   return new Promise<ProcessIntegrationTaskResult>((resolve) => {
+    // raw-sql-ok: This run callback contains log and response strings, not SQL.
     startRun(
       runId,
       threadId,
-      async (send, signal) => {
+      async (send, signal, control) => {
         await runWithRequestContext(
           {
             userEmail: ownerEmail,
@@ -1233,6 +1303,7 @@ async function processIncomingMessage(
                       send(event);
                     },
                     signal,
+                    beforeWrite: control.flushEvents,
                     threadId,
                     approvedToolCalls: incoming.approvedToolCalls,
                     maxOutputTokens: resolveMainChatMaxOutputTokens(
@@ -1248,9 +1319,13 @@ async function processIncomingMessage(
                     useHostedDefault: true,
                     backgroundFunction: isInBackgroundFunctionRuntime(),
                   },
+                  control,
                 );
                 return usage;
               } catch (error) {
+                if (error instanceof IncompleteAgentRunError) {
+                  usage = error.usage;
+                }
                 if (
                   attempt > 0 ||
                   opts.principalType !== "service" ||
@@ -2054,74 +2129,19 @@ function extractSlackInputRequest(
   if (!delivered) return null;
 
   const deliveredId = delivered.type === "tool_done" ? delivered.id : "";
-  for (let index = events.length - 1; index >= 0; index--) {
-    const event = events[index];
-    if (
-      event.type !== "tool_start" ||
-      event.tool !== "ask-question" ||
-      event.id !== deliveredId
-    ) {
-      continue;
-    }
-    const input = event.input as Record<string, unknown> | undefined;
-    const question =
-      typeof input?.question === "string" ? input.question.trim() : "";
-    if (!question) return null;
-
-    let rawOptions: unknown;
-    try {
-      rawOptions = JSON.parse(stringifyInboundValue(input?.options ?? "[]"));
-    } catch {
-      return null;
-    }
-    if (!Array.isArray(rawOptions) || rawOptions.length === 0) return null;
-    const options = rawOptions
-      .slice(0, 4)
-      .map((option) => {
-        const value = option as Record<string, unknown> | null;
-        const label =
-          typeof value?.label === "string"
-            ? value.label.trim()
-            : typeof value?.value === "string"
-              ? value.value.trim()
-              : "";
-        if (!label) return null;
-        const description =
-          typeof value?.description === "string"
-            ? value.description.trim()
-            : "";
-        return {
-          label: label.slice(0, 200),
-          description: description.slice(0, 400),
-        };
-      })
-      .filter(
-        (option): option is { label: string; description: string } =>
-          option !== null,
-      );
-    if (!options.length) return null;
-
-    const header =
-      typeof input?.header === "string" ? input.header.trim().slice(0, 80) : "";
-    const allowFreeText =
-      stringifyInboundValue(input?.allowFreeText ?? "true") !== "false";
-    return {
-      text: [
-        header ? `*${header}*` : null,
-        question.slice(0, 1_500),
-        "",
-        ...options.map(
-          (option, optionIndex) =>
-            `${optionIndex + 1}. ${option.label}${option.description ? ` — ${option.description}` : ""}`,
-        ),
-        "",
-        `Reply in this thread with your choice${allowFreeText ? " or a short answer" : ""}.`,
-      ]
-        .filter((line): line is string => line !== null)
-        .join("\n"),
-    };
-  }
-  return null;
+  const started = [...events]
+    .reverse()
+    .find(
+      (event) =>
+        event.type === "tool_start" &&
+        event.tool === "ask-question" &&
+        event.id === deliveredId,
+    );
+  if (started?.type !== "tool_start") return null;
+  const text = slackInputRequestText(
+    started.input as Record<string, unknown> | undefined,
+  );
+  return text === null ? null : { text };
 }
 
 function extractRecoverableA2AArtifactToolResult(

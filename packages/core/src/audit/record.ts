@@ -1,5 +1,12 @@
+import { withoutWriteObservation } from "../action-frame.js";
 import { getAppConfig } from "../app-config/index.js";
+import { captureError } from "../server/capture-error.js";
 import { getIntegrationRequestContext } from "../server/request-context.js";
+import { redact, redactErrorStack } from "../tracking/redaction.js";
+import {
+  assertAuditAttribution,
+  type AuditAttribution,
+} from "./attribution.js";
 import { committedActionAuditOutcome } from "./committed-outcome.js";
 import {
   deriveActorKind,
@@ -10,29 +17,26 @@ import { redactArgsToJson } from "./redact.js";
 import { insertAuditEvent } from "./store.js";
 import type {
   ActionAuditConfig,
+  AuditApproval,
   AuditCallMeta,
   AuditEvent,
   AuditStatus,
   AuditTarget,
 } from "./types.js";
 
-export interface AuditRunContextLike {
+/** The action and the principal it ran as. */
+export interface AuditSubject {
   actionName?: string;
-  caller?: string;
   userEmail?: string;
   orgId?: string | null;
-  threadId?: string;
-  runId?: string;
-  turnId?: string;
-  networkProtocol?: "a2a" | "mcp" | "provider-api";
-  networkId?: string;
-  networkPeer?: string;
 }
 
 export interface RecordActionAuditInput {
   config: ActionAuditConfig | undefined;
   args: unknown;
-  ctx: AuditRunContextLike | undefined;
+  ctx: AuditSubject | undefined;
+  /** From `auditAttribution` or `routeAuditAttribution`. */
+  attribution: AuditAttribution;
   status: AuditStatus;
   result?: unknown;
   error?: unknown;
@@ -106,6 +110,24 @@ function auditAppKey(): string | null {
   return (app.id ?? app.name)?.trim() || null;
 }
 
+function approvalEvidence(attribution: AuditAttribution): AuditApproval | null {
+  if (attribution.approval) return attribution.approval;
+  if (attribution.approvedToolCallKey) return "agent-chat";
+  if (attribution.mcpClientAccepted === true) return "mcp-client-accepted";
+  return null;
+}
+
+// Self-reported, so bounded and printable: a client can send any string,
+// including a NUL that PostgreSQL refuses to store.
+function reportedLabel(value: string | undefined): string | null {
+  return (
+    value
+      ?.trim()
+      .replace(/\p{Cc}/gu, "\uFFFD")
+      .slice(0, 200) || null
+  );
+}
+
 function safeTarget(
   config: ActionAuditConfig | undefined,
   args: unknown,
@@ -138,98 +160,130 @@ function safeSummary(
 export async function recordActionAudit(
   input: RecordActionAuditInput,
 ): Promise<void> {
+  // Outside the try: a caller with no attribution is a bug to surface, not a
+  // write failure to swallow along with its row.
+  assertAuditAttribution(input.attribution, "recordActionAudit");
   try {
-    if (isAuditDisabled()) return;
-    const ctx = input.ctx;
-    const actionName = ctx?.actionName;
-    if (!actionName) return;
-    if (!shouldRecordAudit(input.config, actionName)) return;
-
-    const caller = ctx?.caller ?? "http";
-    const actorEmail = ctx?.userEmail ?? null;
-    const committed =
-      input.status === "error"
-        ? committedActionAuditOutcome(input.error)
-        : undefined;
-    // A refused call is an attempt worth seeing, not a failure.
-    const status: AuditStatus = committed
-      ? "success"
-      : input.status === "error" && isRefusal(input.error)
-        ? "denied"
-        : input.status;
-    if (isRejectedProbe(input.args, status, input.error)) return;
-    const meta: AuditCallMeta = {
-      status,
-      caller,
-      userEmail: ctx?.userEmail,
-      orgId: ctx?.orgId ?? null,
-    };
-
-    const result = committed ? committed.result : input.result;
-    const target = safeTarget(input.config, input.args, result, meta);
-    const summary = safeSummary(input.config, input.args, result, meta);
-
-    const recordInputs = input.config?.recordInputs !== false;
-    const inputJson = recordInputs ? redactArgsToJson(input.args) : null;
-
-    const hasExplicitTargetVisibility = target?.visibility !== undefined;
-    const integration = getIntegrationRequestContext();
-    const lineage = integration?.lineage;
-    const event: AuditEvent = {
-      id: crypto.randomUUID(),
-      createdAt: Date.now(),
-      action: actionName,
-      caller,
-      actorKind: deriveActorKind(caller, actorEmail, ctx?.orgId),
-      actorEmail,
-      orgId: ctx?.orgId ?? null,
-      threadId: ctx?.threadId ?? null,
-      turnId: ctx?.turnId ?? null,
-      targetType: target?.type ?? null,
-      targetId: target?.id ?? null,
-      status,
-      summary,
-      input: inputJson,
-      errorCode: input.error ? errorCode(input.error) : null,
-      ownerEmail: target?.ownerEmail ?? actorEmail,
-      visibility: target?.visibility ?? "private",
-      runId: ctx?.runId ?? lineage?.runId ?? null,
-      networkProtocol: ctx?.networkProtocol ?? null,
-      networkId: ctx?.networkId ?? null,
-      networkPeer: ctx?.networkPeer ?? null,
-      app: auditAppKey(),
-    };
-    if (integration) {
-      if (
-        ctx?.orgId &&
-        event.visibility === "private" &&
-        !hasExplicitTargetVisibility
-      ) {
-        event.visibility = "org";
-      }
-      event.runId = ctx?.runId ?? lineage?.runId ?? null;
-      event.taskId = integration.taskId;
-      event.parentTaskId = lineage?.parentTaskId ?? null;
-      event.sourceKind = lineage?.source?.kind ?? null;
-      event.sourcePlatform = lineage?.source?.platform ?? null;
-      event.sourceId = lineage?.source?.id ?? null;
-      event.sourceUrl = lineage?.source?.url ?? null;
-      event.networkProtocol = lineage?.network?.protocol ?? null;
-      event.networkId = lineage?.network?.id ?? null;
-      event.networkPeer = lineage?.network?.peer ?? null;
-      if (!event.networkProtocol && actionName === "provider-api-request") {
-        event.networkProtocol = "provider-api";
-        event.networkId = target?.id ?? "provider-api-request";
-      }
-      if (!event.networkProtocol && actionName === "call-agent") {
-        event.networkProtocol = "a2a";
-        event.networkId = target?.id ?? "call-agent";
-      }
-    }
-    if (target?.orgId !== undefined) event.orgId = target.orgId;
-
-    await insertAuditEvent(event);
-  } catch {
-    // Best-effort — auditing must never break the audited action.
+    const event = buildActionAuditEvent(input);
+    if (!event) return;
+    // The row records the call; a call that failed after saving only this
+    // saved nothing a retry would repeat.
+    await withoutWriteObservation(() => insertAuditEvent(event));
+  } catch (error) {
+    // Never rethrown: auditing must not break the audited action. Reported,
+    // because nothing else shows that the call went unrecorded.
+    const action = input.ctx?.actionName ?? "unknown";
+    console.error(`[audit] Could not record '${action}':`, {
+      action,
+      error: redactErrorStack(error) ?? redact(String(error)),
+    });
+    captureError(error, {
+      tags: { component: "audit", operation: "record-action-audit", action },
+    });
   }
+}
+
+/**
+ * The row `recordActionAudit` would write, or undefined when auditing is off
+ * or skips this action. Throws when the row cannot be built. The script
+ * ledger builds the row as the call settles and delivers it later itself.
+ */
+export function buildActionAuditEvent(
+  input: RecordActionAuditInput,
+): AuditEvent | undefined {
+  const attribution = input.attribution;
+  assertAuditAttribution(attribution, "buildActionAuditEvent");
+  if (isAuditDisabled()) return undefined;
+  const ctx = input.ctx;
+  const actionName = ctx?.actionName;
+  if (!actionName) return undefined;
+  if (!shouldRecordAudit(input.config, actionName)) return undefined;
+
+  const caller = attribution.caller;
+  const actorEmail = ctx.userEmail ?? null;
+  const committed =
+    input.status === "error"
+      ? committedActionAuditOutcome(input.error)
+      : undefined;
+  const status: AuditStatus = committed
+    ? "success"
+    : input.status === "error" && isRefusal(input.error)
+      ? "denied"
+      : input.status;
+  if (isRejectedProbe(input.args, status, input.error)) return undefined;
+  const meta: AuditCallMeta = {
+    status,
+    caller,
+    ...(ctx.userEmail === undefined ? {} : { userEmail: ctx.userEmail }),
+    orgId: ctx.orgId ?? null,
+  };
+
+  const result = committed ? committed.result : input.result;
+  const target = safeTarget(input.config, input.args, result, meta);
+  const summary = safeSummary(input.config, input.args, result, meta);
+
+  const recordInputs = input.config?.recordInputs !== false;
+  const inputJson = recordInputs ? redactArgsToJson(input.args) : null;
+
+  const hasExplicitTargetVisibility = target?.visibility !== undefined;
+  const integration = getIntegrationRequestContext();
+  const lineage = integration?.lineage;
+  const event: AuditEvent = {
+    id: crypto.randomUUID(),
+    createdAt: Date.now(),
+    action: actionName,
+    caller,
+    actorKind: deriveActorKind(caller, actorEmail, ctx.orgId),
+    actorEmail,
+    orgId: ctx.orgId ?? null,
+    threadId: attribution.threadId ?? null,
+    turnId: attribution.turnId ?? null,
+    targetType: target?.type ?? null,
+    targetId: target?.id ?? null,
+    status,
+    summary,
+    input: inputJson,
+    errorCode: input.error ? errorCode(input.error) : null,
+    ownerEmail: target?.ownerEmail ?? actorEmail,
+    visibility: target?.visibility ?? "private",
+    runId: attribution.runId ?? lineage?.runId ?? null,
+    networkProtocol: attribution.networkProtocol ?? null,
+    networkId: attribution.networkId ?? null,
+    networkPeer: attribution.networkPeer ?? null,
+    app: auditAppKey(),
+    reportedClientName: reportedLabel(attribution.mcpClient?.name),
+    reportedClientVersion: reportedLabel(attribution.mcpClient?.version),
+    oauthClientId: attribution.mcpClient?.oauthClientId ?? null,
+    approval: approvalEvidence(attribution),
+    identityAssurance: attribution.identityAssurance ?? null,
+  };
+  if (integration) {
+    if (
+      ctx.orgId &&
+      event.visibility === "private" &&
+      !hasExplicitTargetVisibility
+    ) {
+      event.visibility = "org";
+    }
+    event.runId = attribution.runId ?? lineage?.runId ?? null;
+    event.taskId = integration.taskId;
+    event.parentTaskId = lineage?.parentTaskId ?? null;
+    event.sourceKind = lineage?.source?.kind ?? null;
+    event.sourcePlatform = lineage?.source?.platform ?? null;
+    event.sourceId = lineage?.source?.id ?? null;
+    event.sourceUrl = lineage?.source?.url ?? null;
+    event.networkProtocol = lineage?.network?.protocol ?? null;
+    event.networkId = lineage?.network?.id ?? null;
+    event.networkPeer = lineage?.network?.peer ?? null;
+    if (!event.networkProtocol && actionName === "provider-api-request") {
+      event.networkProtocol = "provider-api";
+      event.networkId = target?.id ?? "provider-api-request";
+    }
+    if (!event.networkProtocol && actionName === "call-agent") {
+      event.networkProtocol = "a2a";
+      event.networkId = target?.id ?? "call-agent";
+    }
+  }
+  if (target?.orgId !== undefined) event.orgId = target.orgId;
+  return event;
 }

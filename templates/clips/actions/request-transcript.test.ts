@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockSelectRows = vi.hoisted(() => ({
   queue: [] as Array<Array<Record<string, unknown>>>,
+  lockedRows: null as Array<Array<Record<string, unknown>>> | null,
+  lockedWhereConditions: [] as unknown[],
 }));
 const mockInsertReturning = vi.hoisted(() =>
   vi.fn(async () => [{ recordingId: "rec_native" }]),
@@ -9,8 +11,14 @@ const mockInsertReturning = vi.hoisted(() =>
 const mockInsertOnConflict = vi.hoisted(() =>
   vi.fn(() => ({ returning: mockInsertReturning })),
 );
+const mockInsertOnConflictDoNothing = vi.hoisted(() =>
+  vi.fn(() => ({ returning: mockInsertReturning })),
+);
 const mockInsertValues = vi.hoisted(() =>
-  vi.fn(() => ({ onConflictDoUpdate: mockInsertOnConflict })),
+  vi.fn(() => ({
+    onConflictDoUpdate: mockInsertOnConflict,
+    onConflictDoNothing: mockInsertOnConflictDoNothing,
+  })),
 );
 const mockUpdateReturning = vi.hoisted(() =>
   vi.fn(async () => [{ recordingId: "rec_native" }]),
@@ -23,11 +31,39 @@ const mockUpdateSet = vi.hoisted(() =>
 );
 const mockDb = vi.hoisted(() => ({
   select: vi.fn(() => ({
-    from: vi.fn(() => ({
-      where: vi.fn(() => ({
+    from: vi.fn((table: Record<string, unknown>) => {
+      let whereCondition: unknown;
+      const queryResult = {
         limit: vi.fn(async () => mockSelectRows.queue.shift() ?? []),
-      })),
-    })),
+        for: vi.fn(async () => {
+          if (!("mediaUpdatedAt" in table))
+            return mockSelectRows.queue.shift() ?? [];
+          mockSelectRows.lockedWhereConditions.push(whereCondition);
+          return mockSelectRows.lockedRows === null
+            ? [{ id: "rec_native" }]
+            : (mockSelectRows.lockedRows.shift() ?? []);
+        }),
+      };
+      return {
+        where: vi.fn((condition: unknown) => {
+          whereCondition = condition;
+          return queryResult;
+        }),
+        leftJoin: vi.fn(() => ({
+          where: vi.fn(() => ({
+            limit: vi.fn(async () => {
+              const rows = mockSelectRows.queue.shift() ?? [];
+              return rows.length
+                ? rows.map((row) => ({
+                    mediaUpdatedAt: "media-1",
+                    ...row,
+                  }))
+                : [{ mediaUpdatedAt: "media-1" }];
+            }),
+          })),
+        })),
+      };
+    }),
   })),
   insert: vi.fn(() => ({
     values: mockInsertValues,
@@ -35,6 +71,7 @@ const mockDb = vi.hoisted(() => ({
   update: vi.fn(() => ({
     set: mockUpdateSet,
   })),
+  transaction: vi.fn(async (run: (tx: any) => Promise<unknown>) => run(mockDb)),
 }));
 const mockWriteAppState = vi.hoisted(() => vi.fn());
 const mockFetchLoomTranscript = vi.hoisted(() => vi.fn());
@@ -51,6 +88,9 @@ const mockDispatchPostFinalizeJob = vi.hoisted(() =>
 );
 const mockFinalizeEndedMeetingsForRecording = vi.hoisted(() => vi.fn());
 const mockTrack = vi.hoisted(() => vi.fn());
+const mockSaveTranscriptVersion = vi.hoisted(() =>
+  vi.fn(async () => "version_1"),
+);
 
 vi.mock("@agent-native/core", () => ({
   defineAction: (options: unknown) => options,
@@ -68,6 +108,7 @@ vi.mock("@agent-native/core/credentials", () => ({
 vi.mock("@agent-native/core/server", () => ({
   resolveHasBuilderGatewayCredential: (...args: unknown[]) =>
     mockResolveHasBuilderGatewayCredential(...args),
+  BuilderCredentialLookupError: class BuilderCredentialLookupError extends Error {},
 }));
 
 vi.mock("@agent-native/core/transcription/builder", () => ({
@@ -75,7 +116,8 @@ vi.mock("@agent-native/core/transcription/builder", () => ({
     mockTranscribeWithBuilder(...args),
 }));
 
-vi.mock("@agent-native/core/sharing", () => ({
+vi.mock("@agent-native/core/sharing", async (original) => ({
+  ...(await original<typeof import("@agent-native/core/sharing")>()),
   assertAccess: (...args: unknown[]) => mockAssertAccess(...args),
 }));
 
@@ -83,7 +125,8 @@ vi.mock("@agent-native/core/tracking", () => ({
   track: (...args: unknown[]) => mockTrack(...args),
 }));
 
-vi.mock("drizzle-orm", () => ({
+vi.mock("drizzle-orm", async (original) => ({
+  ...(await original<typeof import("drizzle-orm")>()),
   and: vi.fn((...args: unknown[]) => args),
   eq: vi.fn((column: unknown, value: unknown) => ({ column, value })),
   isNull: vi.fn((column: unknown) => ({ isNull: column })),
@@ -97,6 +140,7 @@ vi.mock("../server/db/index.js", () => ({
     recordings: {
       id: "recordings.id",
       ownerEmail: "recordings.ownerEmail",
+      mediaUpdatedAt: "recordings.mediaUpdatedAt",
       title: "recordings.title",
       titleSource: "recordings.titleSource",
       description: "recordings.description",
@@ -121,6 +165,14 @@ vi.mock("../server/db/index.js", () => ({
       importId: "recordingTranscripts.importId",
     },
   },
+}));
+
+vi.mock("../server/lib/transcript-versions.js", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("../server/lib/transcript-versions.js")
+  >()),
+  saveTranscriptVersion: (...args: unknown[]) =>
+    mockSaveTranscriptVersion(...args),
 }));
 
 vi.mock("../server/lib/recordings.js", () => ({
@@ -460,8 +512,13 @@ describe("requestTranscript regeneration", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockSelectRows.queue = [];
+    mockSelectRows.lockedRows = null;
+    mockSelectRows.lockedWhereConditions = [];
     mockResolveHasBuilderGatewayCredential.mockResolvedValue(true);
-    mockAssertAccess.mockResolvedValue({ role: "editor" });
+    mockAssertAccess.mockResolvedValue({
+      role: "editor",
+      resource: { expiresAt: null, ownerEmail: "owner@example.com" },
+    });
     mockPrepareRecordingTranscriptionAudio.mockResolvedValue({
       mimeType: "audio/mp4",
       maxVolumeDb: -12,
@@ -518,6 +575,7 @@ describe("requestTranscript regeneration", () => {
       recordingId: "rec_native",
       transcriptText: "Opening filler before the actual product feedback.",
       includeSummary: true,
+      automatic: true,
     });
     expect(result).toMatchObject({
       recordingId: "rec_native",
@@ -600,6 +658,46 @@ describe("requestTranscript regeneration", () => {
     expect(JSON.stringify(mockTrack.mock.calls)).not.toContain("Private title");
   });
 
+  it("does not save a transcript generated from media replaced during transcription", async () => {
+    mockSelectRows.queue = [
+      [{ status: "failed", retryCount: 0 }],
+      [{ recordingId: "rec_native" }],
+      [
+        {
+          mediaUpdatedAt: "media-1",
+          videoUrl: "https://cdn.example.com/recording.webm",
+          videoFormat: "webm",
+          hasAudio: true,
+          durationMs: 1200,
+          title: "Clip",
+        },
+      ],
+      [],
+      [{ mediaUpdatedAt: "media-2" }],
+      [{ recordingId: "rec_native" }],
+    ];
+    mockSelectRows.lockedRows = [[{ id: "rec_native" }], [], []];
+
+    await expect(
+      requestTranscript.run({ recordingId: "rec_native" }),
+    ).rejects.toMatchObject({ errorCode: "recording_media_changed" });
+
+    expect(mockTranscribeWithBuilder).toHaveBeenCalledOnce();
+    expect(mockInsertValues).not.toHaveBeenCalled();
+    expect(
+      mockUpdateSet.mock.calls.some(([row]) => (row as any).status === "ready"),
+    ).toBe(false);
+    expect(
+      mockUpdateSet.mock.calls.some(
+        ([row]) => (row as any).status === "failed",
+      ),
+    ).toBe(false);
+    expect(mockSelectRows.lockedWhereConditions.at(-1)).toContainEqual({
+      column: "recordings.mediaUpdatedAt",
+      value: "media-1",
+    });
+  });
+
   it("fails a multi-part recording as CHUNK_FAILED without saving a partial transcript", async () => {
     mockPrepareRecordingTranscriptionAudio.mockResolvedValue({
       mimeType: "audio/mp4",
@@ -666,19 +764,22 @@ describe("requestTranscript regeneration", () => {
   });
 
   it("replaces a ready transcript when regeneration is explicitly requested", async () => {
+    const oldTranscript = {
+      recordingId: "rec_ready",
+      ownerEmail: "owner@example.com",
+      status: "ready",
+      fullText: "Old transcript.",
+      segmentsJson: JSON.stringify([
+        { startMs: 0, endMs: 1200, text: "Old transcript." },
+      ]),
+      updatedAt: "2026-07-09T00:00:00.000Z",
+      language: "en",
+      retryCount: 0,
+      source: null,
+      importId: null,
+    };
     mockSelectRows.queue = [
-      [
-        {
-          status: "ready",
-          fullText: "Old transcript.",
-          segmentsJson: JSON.stringify([
-            { startMs: 0, endMs: 1200, text: "Old transcript." },
-          ]),
-          updatedAt: "2026-07-09T00:00:00.000Z",
-          language: "en",
-          retryCount: 0,
-        },
-      ],
+      [oldTranscript],
       [
         {
           videoUrl: "https://private-storage.example.test/clips/rec_ready",
@@ -689,7 +790,7 @@ describe("requestTranscript regeneration", () => {
           title: "Human title",
         },
       ],
-      [{ recordingId: "rec_ready" }],
+      [oldTranscript],
       [{ title: "Human title", titleSource: "manual" }],
     ];
 
@@ -731,6 +832,12 @@ describe("requestTranscript regeneration", () => {
     expect(mockRegenerateSummaryRun).toHaveBeenCalledWith({
       recordingId: "rec_ready",
     });
+    expect(mockSaveTranscriptVersion).toHaveBeenCalledTimes(1);
+    expect(mockSaveTranscriptVersion).toHaveBeenCalledWith(
+      mockDb,
+      oldTranscript,
+      { reason: "regenerate", replacedBy: null },
+    );
   });
 
   it.each(["tool", "frontend"] as const)(
@@ -784,6 +891,58 @@ describe("requestTranscript regeneration", () => {
       skipped: true,
       reason: "already-pending",
     });
+  });
+
+  it("reports an unavailable AI model instead of queuing a regeneration", async () => {
+    mockResolveHasBuilderGatewayCredential.mockResolvedValue(false);
+    mockSelectRows.queue = [
+      [{ status: "ready", updatedAt: new Date().toISOString() }],
+    ];
+
+    await expect(
+      requestTranscript.run(
+        { recordingId: "rec_ready", force: true, regenerate: true },
+        { caller: "frontend" } as Parameters<typeof requestTranscript.run>[1],
+      ),
+    ).rejects.toMatchObject({
+      errorCode: "ai_model_unavailable",
+      statusCode: 409,
+    });
+    expect(mockDispatchPostFinalizeJob).not.toHaveBeenCalled();
+  });
+
+  it("reports a retryable error when the Builder connection can't be checked", async () => {
+    const { BuilderCredentialLookupError } =
+      await import("@agent-native/core/server");
+    mockResolveHasBuilderGatewayCredential.mockRejectedValue(
+      new BuilderCredentialLookupError(),
+    );
+    mockSelectRows.queue = [
+      [{ status: "failed", updatedAt: new Date().toISOString() }],
+    ];
+
+    await expect(
+      requestTranscript.run({ recordingId: "rec_ready", force: true }, {
+        caller: "frontend",
+      } as Parameters<typeof requestTranscript.run>[1]),
+    ).rejects.toMatchObject({
+      errorCode: "ai_model_lookup_unavailable",
+      statusCode: 503,
+    });
+    expect(mockDispatchPostFinalizeJob).not.toHaveBeenCalled();
+  });
+
+  it("still queues a forced request for a ready transcript without an AI model", async () => {
+    mockResolveHasBuilderGatewayCredential.mockResolvedValue(false);
+    mockSelectRows.queue = [
+      [{ status: "ready", updatedAt: new Date().toISOString() }],
+    ];
+
+    await requestTranscript.run({ recordingId: "rec_ready", force: true }, {
+      caller: "frontend",
+    } as Parameters<typeof requestTranscript.run>[1]);
+
+    expect(mockDispatchPostFinalizeJob).toHaveBeenCalledTimes(1);
   });
 
   it("keeps the ready transcript when regeneration fails", async () => {
@@ -841,6 +1000,26 @@ describe("requestTranscript regeneration", () => {
     });
     expect(mockUpdateSet).not.toHaveBeenCalled();
     expect(mockTrack).not.toHaveBeenCalled();
+  });
+
+  it("records a retryable failure and schedules a retry when the Builder credential lookup is unavailable", async () => {
+    const { BuilderCredentialLookupError } =
+      await import("@agent-native/core/server");
+    mockResolveHasBuilderGatewayCredential.mockRejectedValue(
+      new BuilderCredentialLookupError(),
+    );
+    mockSelectRows.queue = [[]];
+
+    const result = await requestTranscript.run({ recordingId: "rec_new" });
+
+    expect(result).toMatchObject({ recordingId: "rec_new", status: "failed" });
+    expect(mockDispatchPostFinalizeJob).toHaveBeenCalledWith(
+      expect.objectContaining({
+        recordingId: "rec_new",
+        kind: "transcript",
+        retryAttempt: 1,
+      }),
+    );
   });
 
   it("falls back to Builder when native transcription is unavailable", async () => {
@@ -921,6 +1100,247 @@ describe("requestTranscript regeneration", () => {
     );
   });
 
+  it("saves a recording with no speech as ready with an empty transcript", async () => {
+    mockTranscribeWithBuilder.mockResolvedValue({
+      text: "",
+      language: "en",
+      segments: [],
+    });
+    mockSelectRows.queue = [
+      [
+        {
+          status: "failed",
+          fullText: "",
+          segmentsJson: "[]",
+          updatedAt: "2026-07-09T00:00:00.000Z",
+          language: "en",
+          retryCount: 0,
+        },
+      ],
+      [{ recordingId: "rec_silent" }],
+      [
+        {
+          videoUrl: "https://cdn.example.com/recording.webm",
+          videoFormat: "webm",
+          hasAudio: true,
+          durationMs: 1200,
+          title: "Human title",
+        },
+      ],
+      [{ status: "pending", fullText: "", segmentsJson: "[]" }],
+      [{ recordingId: "rec_silent" }],
+    ];
+
+    const result = await requestTranscript.run({
+      recordingId: "rec_silent",
+      force: true,
+    });
+
+    expect(result).toMatchObject({
+      recordingId: "rec_silent",
+      status: "ready",
+      segments: 0,
+      provider: "builder",
+    });
+    expect(mockUpdateSet).toHaveBeenCalledWith(
+      expect.objectContaining({
+        status: "ready",
+        fullText: "",
+        failureReason: null,
+        failureCode: null,
+        segmentsJson: "[]",
+      }),
+    );
+    expect(mockUpdateSet).not.toHaveBeenCalledWith(
+      expect.objectContaining({ status: "failed" }),
+    );
+    expect(mockRegenerateSummaryRun).not.toHaveBeenCalled();
+    expect(mockTrack).toHaveBeenCalledWith(
+      "recording_completed",
+      expect.objectContaining({
+        recording_attempt_id: "rec_silent",
+        has_transcript: false,
+      }),
+      expect.anything(),
+    );
+    expect(mockTrack).not.toHaveBeenCalledWith(
+      "recording_transcription_failed",
+      expect.anything(),
+      expect.anything(),
+    );
+  });
+
+  it("keeps the ready transcript when a regeneration finds no speech", async () => {
+    mockTranscribeWithBuilder.mockResolvedValue({
+      text: "",
+      language: "en",
+      segments: [],
+    });
+    mockSelectRows.queue = [
+      [
+        {
+          status: "ready",
+          fullText: "Saved transcript.",
+          segmentsJson: existingSegments,
+          updatedAt: "2026-07-09T00:00:00.000Z",
+          language: "en",
+          retryCount: 0,
+        },
+      ],
+      [
+        {
+          videoUrl: "https://cdn.example.com/recording.webm",
+          videoFormat: "webm",
+          hasAudio: true,
+          durationMs: 1200,
+          title: "Human title",
+        },
+      ],
+      [
+        {
+          status: "ready",
+          fullText: "Saved transcript.",
+          segmentsJson: existingSegments,
+          language: "en",
+        },
+      ],
+      [
+        {
+          title: "Human title",
+          titleSource: "manual",
+          durationMs: 1200,
+        },
+      ],
+    ];
+
+    const result = await requestTranscript.run({
+      recordingId: "rec_ready",
+      force: true,
+      regenerate: true,
+    });
+
+    expect(result).toMatchObject({
+      recordingId: "rec_ready",
+      status: "ready",
+      provider: "existing",
+      preserved: true,
+    });
+    expect(mockUpdateSet).not.toHaveBeenCalled();
+  });
+
+  it("keeps a language-mismatched ready transcript when its retry finds no speech", async () => {
+    mockTranscribeWithBuilder.mockResolvedValue({
+      text: "",
+      language: "en",
+      segments: [],
+    });
+    const mismatched = {
+      status: "ready",
+      fullText: "这是一个用于测试的转录文本内容",
+      segmentsJson: "[]",
+      language: "en",
+    };
+    mockSelectRows.queue = [
+      [{ ...mismatched, updatedAt: "2026-07-09T00:00:00.000Z", retryCount: 0 }],
+      [{ recordingId: "rec_mismatch" }],
+      [
+        {
+          videoUrl: "https://cdn.example.com/recording.webm",
+          videoFormat: "webm",
+          hasAudio: true,
+          durationMs: 1200,
+          title: "Human title",
+        },
+      ],
+      [mismatched],
+      [mismatched],
+      [{ title: "Human title", titleSource: "manual", durationMs: 1200 }],
+    ];
+
+    const result = await requestTranscript.run({
+      recordingId: "rec_mismatch",
+      force: true,
+    });
+
+    expect(result).toMatchObject({
+      recordingId: "rec_mismatch",
+      status: "ready",
+      provider: "existing",
+      preserved: true,
+    });
+    expect(mockUpdateSet).not.toHaveBeenCalledWith(
+      expect.objectContaining({ fullText: "" }),
+    );
+    expect(mockUpdateSet).not.toHaveBeenCalledWith(
+      expect.objectContaining({ status: "ready" }),
+    );
+    expect(mockUpdateSet).not.toHaveBeenCalledWith(
+      expect.objectContaining({ status: "failed" }),
+    );
+  });
+
+  it("does not transcribe a settled no-speech recording again on an unforced request", async () => {
+    mockSelectRows.queue = [
+      [
+        {
+          status: "ready",
+          fullText: "",
+          segmentsJson: "[]",
+          updatedAt: "2026-07-09T00:00:00.000Z",
+          language: "en",
+          retryCount: 0,
+        },
+      ],
+    ];
+
+    const result = await requestTranscript.run({ recordingId: "rec_silent" });
+
+    expect(result).toMatchObject({
+      recordingId: "rec_silent",
+      status: "ready",
+      skipped: true,
+      reason: "no-speech",
+    });
+    expect(mockTranscribeWithBuilder).not.toHaveBeenCalled();
+    expect(mockUpdateSet).not.toHaveBeenCalled();
+  });
+
+  it("transcribes a no-speech recording again when the user retries", async () => {
+    mockSelectRows.queue = [
+      [
+        {
+          status: "ready",
+          fullText: "",
+          segmentsJson: "[]",
+          updatedAt: "2026-07-09T00:00:00.000Z",
+          language: "en",
+          retryCount: 0,
+        },
+      ],
+      [{ recordingId: "rec_silent" }],
+      [
+        {
+          videoUrl: "https://cdn.example.com/recording.webm",
+          videoFormat: "webm",
+          hasAudio: true,
+          durationMs: 1200,
+          title: "Human title",
+        },
+      ],
+      [{ status: "pending", fullText: "", segmentsJson: "[]" }],
+      [{ recordingId: "rec_silent" }],
+      [{ title: "Human title", titleSource: "manual", description: "Saved" }],
+    ];
+
+    const result = await requestTranscript.run({
+      recordingId: "rec_silent",
+      force: true,
+    });
+
+    expect(result).toMatchObject({ status: "ready", provider: "builder" });
+    expect(mockTranscribeWithBuilder).toHaveBeenCalledTimes(1);
+  });
+
   it("keeps a still-running transcription marked live instead of going stale", async () => {
     vi.useFakeTimers();
     try {
@@ -992,6 +1412,87 @@ describe("requestTranscript regeneration", () => {
     }
   });
 
+  it.each([false, true])(
+    "rechecks expiry after provider work (owner=%s)",
+    async (owner) => {
+      mockAssertAccess.mockResolvedValue({
+        role: owner ? "owner" : "editor",
+        resource: {
+          expiresAt: null,
+          ownerEmail: owner ? "owner@example.com" : "other-owner@example.test",
+        },
+      });
+      mockSelectRows.queue = [
+        [
+          {
+            status: "ready",
+            fullText: "Fake prior transcript",
+            segmentsJson: "[]",
+            updatedAt: "2026-07-09T00:00:00.000Z",
+            language: "en",
+            importId: null,
+          },
+        ],
+        [
+          {
+            mediaUpdatedAt: "media-1",
+            videoUrl: "https://example.test/fake.webm",
+            videoFormat: "webm",
+            hasAudio: true,
+            durationMs: 1200,
+            title: "Fake Clip",
+          },
+        ],
+        [
+          {
+            status: "ready",
+            fullText: "Fake prior transcript",
+            segmentsJson: "[]",
+            importId: null,
+          },
+        ],
+      ];
+      mockTranscribeWithBuilder.mockImplementationOnce(async () => {
+        mockSelectRows.lockedRows = [
+          [
+            {
+              id: "rec_native",
+              ownerEmail: owner
+                ? "owner@example.com"
+                : "other-owner@example.test",
+              expiresAt: "2000-01-01T00:00:00Z",
+            },
+          ],
+        ];
+        return {
+          text: "Fake delayed transcript",
+          language: "en",
+          segments: [
+            { startMs: 0, endMs: 1200, text: "Fake delayed transcript" },
+          ],
+        };
+      });
+      const pending = requestTranscript.run({
+        recordingId: "rec_native",
+        regenerate: true,
+      });
+      if (owner)
+        await expect(pending).resolves.toMatchObject({ status: "ready" });
+      else {
+        await expect(pending).rejects.toMatchObject({ statusCode: 403 });
+        expect(
+          mockUpdateSet.mock.calls.some(
+            ([row]) =>
+              (row as { fullText?: string }).fullText ===
+              "Fake delayed transcript",
+          ),
+        ).toBe(false);
+        expect(mockSaveTranscriptVersion).not.toHaveBeenCalled();
+      }
+      expect(mockTranscribeWithBuilder).toHaveBeenCalledOnce();
+    },
+  );
+
   describe("with an imported transcript", () => {
     const pendingRow = {
       status: "pending",
@@ -1019,6 +1520,7 @@ describe("requestTranscript regeneration", () => {
       importId: "import_1",
     };
     const recordingRow = {
+      mediaUpdatedAt: "media-1",
       videoUrl: "https://cdn.example.com/recording.mp4",
       videoFormat: "mp4",
       hasAudio: true,
@@ -1092,7 +1594,12 @@ describe("requestTranscript regeneration", () => {
         ],
         [untitledRow],
         [{ language: "en" }],
-        [{ recordingId: "rec_imported" }],
+        [
+          {
+            recordingId: "rec_imported",
+            segmentsJson: pendingRow.segmentsJson,
+          },
+        ],
         [importedRow],
         [untitledRow],
       ];
@@ -1108,6 +1615,113 @@ describe("requestTranscript regeneration", () => {
         expect.objectContaining({ transcriptText: importedRow.fullText }),
       );
       expect(result).toMatchObject({ status: "ready", preserved: true });
+    });
+
+    it("keeps no version when rechunking only reshapes the same words", async () => {
+      const readyRow = {
+        ...pendingRow,
+        recordingId: "rec_imported",
+        ownerEmail: "owner@example.com",
+        status: "ready",
+        fullText: "Automatic words with no segments yet.",
+        importId: null,
+      };
+      mockSelectRows.queue = [
+        [readyRow],
+        [titleRow],
+        [{ language: "en" }],
+        [readyRow],
+        [titleRow],
+      ];
+
+      await requestTranscript.run({ recordingId: "rec_imported", force: true });
+
+      expect(mockUpdateSet).toHaveBeenCalledWith(
+        expect.objectContaining({
+          fullText: readyRow.fullText,
+          segmentsJson: expect.stringContaining("Automatic words"),
+        }),
+      );
+      expect(mockSaveTranscriptVersion).not.toHaveBeenCalled();
+    });
+
+    describe("with audio recovered from before recording started", () => {
+      const markedSegments = JSON.stringify([
+        {
+          startMs: 0,
+          endMs: 20_000,
+          text: "This long sentence was recovered from before the user started recording the meeting today.",
+          recovered: true,
+        },
+      ]);
+      const markedRow = {
+        ...pendingRow,
+        recordingId: "rec_imported",
+        ownerEmail: "owner@example.com",
+        status: "ready",
+        fullText: "This long sentence was recovered.",
+        segmentsJson: markedSegments,
+        importId: null,
+      };
+
+      it("keeps the mark when the post-meeting job rechunks the transcript", async () => {
+        mockSelectRows.queue = [
+          [markedRow],
+          [titleRow],
+          [{ language: "en" }],
+          [markedRow],
+          [titleRow],
+        ];
+
+        await requestTranscript.run({
+          recordingId: "rec_imported",
+          force: true,
+        });
+
+        const [patch] = mockUpdateSet.mock.calls.map(
+          ([set]) => set as { segmentsJson?: string },
+        );
+        const written = JSON.parse(patch.segmentsJson ?? "[]") as Array<{
+          recovered?: true;
+        }>;
+        expect(written.length).toBeGreaterThan(1);
+        expect(written.every((cue) => cue.recovered === true)).toBe(true);
+      });
+
+      it("won't write a rechunk over a transcript that changed since it was read", async () => {
+        const removedRow = {
+          ...markedRow,
+          fullText: "Me: the meeting itself",
+          segmentsJson: JSON.stringify([
+            { startMs: 20_000, endMs: 21_000, text: "the meeting itself" },
+          ]),
+        };
+        const untitledRow = {
+          ...titleRow,
+          title: "Untitled recording",
+          titleSource: "default",
+        };
+        mockRegenerateTitleRun.mockResolvedValue({ updated: true });
+        mockSelectRows.queue = [
+          [markedRow],
+          [untitledRow],
+          [{ language: "en" }],
+          [removedRow],
+          [removedRow],
+          [untitledRow],
+        ];
+
+        const result = await requestTranscript.run({
+          recordingId: "rec_imported",
+          force: true,
+        });
+
+        expect(mockUpdateSet).not.toHaveBeenCalled();
+        expect(mockRegenerateTitleRun).toHaveBeenCalledWith(
+          expect.objectContaining({ transcriptText: removedRow.fullText }),
+        );
+        expect(result).toMatchObject({ status: "ready", preserved: true });
+      });
     });
 
     it("keeps an import that lands while cloud transcription runs", async () => {
@@ -1181,6 +1795,83 @@ describe("requestTranscript regeneration", () => {
         ],
       });
       expect(result).toMatchObject({ status: "ready", provider: "loom" });
+    });
+
+    it("keeps the import a regenerate replaces even when the words match", async () => {
+      const startedFrom = {
+        ...importedRow,
+        updatedAt: "2026-07-09T00:00:00.000Z",
+      };
+      mockFetchLoomTranscript.mockResolvedValueOnce({
+        language: "ja",
+        segments: [{ startMs: 0, endMs: 9000, text: importedRow.fullText }],
+        fullText: importedRow.fullText,
+      });
+      mockSelectRows.queue = [
+        [startedFrom],
+        [
+          {
+            ...recordingRow,
+            videoUrl: "https://www.loom.com/embed/abcDEF_123456",
+            sourceAppName: "Loom",
+            sourceWindowTitle: "https://www.loom.com/share/abcDEF_123456",
+          },
+        ],
+        [startedFrom],
+      ];
+
+      await requestTranscript.run({
+        recordingId: "rec_imported",
+        force: true,
+        regenerate: true,
+      });
+
+      expect(mockSaveTranscriptVersion).toHaveBeenCalledTimes(1);
+      expect(mockSaveTranscriptVersion).toHaveBeenCalledWith(
+        mockDb,
+        startedFrom,
+        { reason: "regenerate", replacedBy: null },
+      );
+    });
+
+    it("keeps a restored import when an earlier regeneration finishes", async () => {
+      const startedFrom = {
+        ...importedRow,
+        updatedAt: "2026-07-09T00:00:00.000Z",
+      };
+      const restored = {
+        ...startedFrom,
+        updatedAt: "2026-07-09T00:01:00.000Z",
+      };
+      mockSelectRows.queue = [
+        [startedFrom],
+        [recordingRow],
+        [{ recordingId: "rec_imported" }],
+        [restored],
+        [titleRow],
+      ];
+      mockUpdateReturning.mockImplementationOnce(async () => {
+        const calls = mockUpdateWhere.mock.calls;
+        const conditions = calls[calls.length - 1][0] as Array<{
+          column?: string;
+          value?: unknown;
+        }>;
+        const revision = conditions.find(
+          (condition) => condition?.column === "recordingTranscripts.updatedAt",
+        );
+        return !revision || revision.value === restored.updatedAt
+          ? [{ recordingId: "rec_imported" }]
+          : [];
+      });
+
+      const result = await requestTranscript.run({
+        recordingId: "rec_imported",
+        force: true,
+        regenerate: true,
+      });
+
+      expect(result).toMatchObject({ status: "ready", preserved: true });
+      expect(mockSaveTranscriptVersion).not.toHaveBeenCalled();
     });
 
     it("lets a regenerate replace only the import it started from, not an identical re-import", async () => {
@@ -1438,9 +2129,14 @@ describe("requestTranscript regeneration", () => {
         [pendingRow],
         [],
         [importedRow],
+        [importedRow],
         [titleRow],
       ];
       mockInsertReturning.mockResolvedValueOnce([]);
+      // The pending write lands; the failed write meets the import.
+      mockUpdateReturning
+        .mockResolvedValueOnce([{ recordingId: "rec_imported" }])
+        .mockResolvedValueOnce([]);
 
       const result = await requestTranscript.run({
         recordingId: "rec_imported",
@@ -1450,17 +2146,21 @@ describe("requestTranscript regeneration", () => {
       expect(mockInsertValues).toHaveBeenCalledWith(
         expect.objectContaining({ status: "failed" }),
       );
-      expect(mockInsertOnConflict).toHaveBeenCalledWith(
-        expect.objectContaining({
-          set: expect.objectContaining({ status: "failed" }),
-          setWhere: {
+      expect(mockInsertOnConflictDoNothing).toHaveBeenCalled();
+      expect(mockUpdateSet).toHaveBeenLastCalledWith(
+        expect.objectContaining({ status: "failed" }),
+      );
+      expect(mockUpdateWhere).toHaveBeenLastCalledWith(
+        expect.arrayContaining([
+          {
             or: [
               { isNull: "recordingTranscripts.source" },
               { ne: ["recordingTranscripts.source", "imported"] },
             ],
           },
-        }),
+        ]),
       );
+      expect(mockSaveTranscriptVersion).not.toHaveBeenCalled();
       expect(result).toMatchObject({ status: "ready", preserved: true });
     });
   });
@@ -1470,6 +2170,7 @@ describe("importLoomTranscriptForRecording", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockSelectRows.queue = [];
+    mockSelectRows.lockedRows = null;
     mockFetchLoomTranscript.mockRejectedValue(
       new Error("temporary Loom error"),
     );
@@ -1499,6 +2200,7 @@ describe("importLoomTranscriptForRecording", () => {
       recordingId: "rec_loom",
       ownerEmail: "owner@example.com",
       recording: {
+        mediaUpdatedAt: "media-1",
         videoUrl: "https://www.loom.com/embed/abcDEF_123456",
         sourceAppName: "Loom",
         sourceWindowTitle: "https://www.loom.com/share/abcDEF_123456",
@@ -1529,6 +2231,7 @@ describe("importLoomTranscriptForRecording", () => {
       recordingId: "rec_loom",
       ownerEmail: "owner@example.com",
       recording: {
+        mediaUpdatedAt: "media-1",
         videoUrl: "https://www.loom.com/embed/abcDEF_123456",
         sourceAppName: "Loom",
         sourceWindowTitle: "https://www.loom.com/share/abcDEF_123456",
@@ -1551,5 +2254,98 @@ describe("importLoomTranscriptForRecording", () => {
         segmentsJson: "[]",
       }),
     );
+  });
+});
+
+describe("requestTranscript for a YouTube clip", () => {
+  it("refuses before queueing work, since Clips has no copy of the audio", async () => {
+    vi.clearAllMocks();
+    mockSelectRows.queue = [];
+    mockAssertAccess.mockResolvedValue({
+      role: "editor",
+      resource: {
+        sourceAppName: "YouTube",
+        sourceWindowTitle: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+        videoUrl: "https://www.youtube.com/embed/jNQXAC9IVRw",
+      },
+    });
+
+    await expect(
+      requestTranscript.run({ recordingId: "rec_youtube" }, {
+        caller: "tool",
+      } as any),
+    ).rejects.toMatchObject({
+      errorCode: "native_media_required",
+      statusCode: 422,
+    });
+    expect(mockDispatchPostFinalizeJob).not.toHaveBeenCalled();
+    expect(mockDb.select).not.toHaveBeenCalled();
+  });
+
+  it("finishes the follow-up job for an imported transcript", async () => {
+    vi.clearAllMocks();
+    mockAssertAccess.mockResolvedValue({
+      role: "editor",
+      resource: {
+        sourceAppName: "YouTube",
+        sourceWindowTitle: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+        videoUrl: "https://www.youtube.com/embed/jNQXAC9IVRw",
+      },
+    });
+    mockSelectRows.queue = [
+      [
+        {
+          status: "ready",
+          fullText: "All right, so here we are in front of the elephants.",
+          segmentsJson: JSON.stringify([
+            {
+              startMs: 0,
+              endMs: 4000,
+              text: "All right, so here we are in front of the elephants.",
+            },
+          ]),
+          language: "en",
+          source: "imported",
+          importId: "import_1",
+        },
+      ],
+      [
+        {
+          title: "Me at the zoo",
+          titleSource: "manual",
+          description: "",
+          durationMs: 19_000,
+        },
+      ],
+    ];
+
+    const result = await requestTranscript.run({
+      recordingId: "rec_youtube",
+      force: true,
+    });
+
+    expect(result).toMatchObject({ status: "ready", provider: "existing" });
+    expect(mockTranscribeWithBuilder).not.toHaveBeenCalled();
+  });
+
+  it("refuses the job when there is no transcript to keep", async () => {
+    vi.clearAllMocks();
+    mockAssertAccess.mockResolvedValue({
+      role: "editor",
+      resource: {
+        sourceAppName: "YouTube",
+        sourceWindowTitle: "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+        videoUrl: "https://www.youtube.com/embed/jNQXAC9IVRw",
+      },
+    });
+    mockSelectRows.queue = [[{ mediaUpdatedAt: null, status: null }]];
+
+    await expect(
+      requestTranscript.run({ recordingId: "rec_youtube", force: true }),
+    ).rejects.toMatchObject({
+      errorCode: "native_media_required",
+      statusCode: 422,
+    });
+    expect(mockTranscribeWithBuilder).not.toHaveBeenCalled();
   });
 });

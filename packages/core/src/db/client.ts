@@ -1,6 +1,10 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import path from "path";
 
+import { isConnectionError, isRetryableConnectionError } from "./errors.js";
+export { isConnectionError, isTransientDatabaseError } from "./errors.js";
+
+import { withoutWriteObservation } from "../action-frame.js";
 import { getAppConfig } from "../app-config/index.js";
 import { getAsyncLocalStorageCtor } from "../shared/optional-node-builtins.js";
 import { loadOptionalPeer } from "../shared/optional-peer.js";
@@ -13,6 +17,7 @@ import {
   isMigrationAuthorizedRuntime,
   isProductionServerlessFunctionRuntime,
 } from "./migration-runtime.js";
+import { noteSqlStatement } from "./note-sql-statement.js";
 import {
   assertPoolConnectionAvailable,
   runHoldingPoolConnection,
@@ -22,6 +27,8 @@ import {
   getRequestDbPool,
   replaceRequestDbPool,
 } from "./request-pool-context.js";
+import { getSqlFragmentParameterOffsets, isSqlFragment } from "./sql.js";
+import type { SqlFragment } from "./sql.js";
 export {
   isHostedFunctionInvocationRuntime,
   isProductionServerlessFunctionRuntime,
@@ -47,9 +54,10 @@ export interface DbExecQuery {
 }
 
 export type DbExecStatement = string | DbExecQuery;
+export type DbExecInput = DbExecStatement | SqlFragment;
 
 export interface DbExec {
-  execute(sql: DbExecStatement): Promise<{
+  execute(sql: DbExecInput): Promise<{
     rows: any[];
     rowsAffected: number;
   }>;
@@ -99,7 +107,11 @@ function getActivePgliteTransactionExec(url: string): DbExec | undefined {
     ?.exec;
 }
 
-export function getDatabaseUrl(fallback = ""): string {
+export function getDatabaseUrl(
+  fallback = "",
+  options: { explicitOnly?: boolean } = {},
+): string {
+  if (options.explicitOnly) return envDatabaseValue("DATABASE_URL") || fallback;
   const testUrl = getIsolatedTestDatabaseUrl();
   if (testUrl) return testUrl;
   const appName = getAppEnvPrefix();
@@ -301,6 +313,29 @@ async function importOptionalModule(specifier: string): Promise<any> {
   return import(/* @vite-ignore */ specifier);
 }
 
+/**
+ * Registers PGlite extensions (for example `pg_textsearch` from
+ * `@electric-sql/pglite-pg_textsearch`) that Core passes to `PGlite.create()`.
+ * PGlite only accepts extensions at client creation, so call this before the
+ * first database access, at module load of a file every entry point imports.
+ * Throws once any PGlite client has been created. `CREATE EXTENSION` stays in
+ * the app's migrations; remote PostgreSQL connections ignore this.
+ */
+export function configurePgliteExtensions(
+  extensions: Record<string, unknown>,
+): void {
+  if (pgliteProcess.__agentNativePgliteClientCreated) {
+    throw new Error(
+      "configurePgliteExtensions: a PGlite client already exists. Register " +
+        "extensions before the first database access.",
+    );
+  }
+  pgliteProcess.__agentNativePgliteExtensions = {
+    ...pgliteProcess.__agentNativePgliteExtensions,
+    ...extensions,
+  };
+}
+
 export async function loadPglitePackage(): Promise<{ PGlite: any }> {
   const packageName = "@electric-sql/pglite";
   return loadOptionalPeer(packageName, () => importOptionalModule(packageName));
@@ -327,6 +362,7 @@ type PgliteProcessLock = {
   fs: typeof import("fs");
   path: string;
   contents: string;
+  token: string;
 };
 type PgliteProcessLockRegistry = Map<string, PgliteProcessLock>;
 type PgliteClientOperationDrain = {
@@ -340,8 +376,11 @@ const pgliteProcess = process as NodeJS.Process & {
   __agentNativePgliteProcessLocks?: PgliteProcessLockRegistry;
   __agentNativePgliteClientOperationDrain?: PgliteClientOperationDrain;
   __agentNativePgliteProcessExitCleanupRegistered?: boolean;
+  __agentNativePgliteLockProbeAnswerer?: boolean;
   __agentNativePgliteClientShutdownRequested?: boolean;
   __agentNativePgliteClientGeneration?: number;
+  __agentNativePgliteExtensions?: Record<string, unknown>;
+  __agentNativePgliteClientCreated?: boolean;
   __agentNativePgliteClientReadyGenerations?: Map<string, number>;
   __agentNativeDbClientsClosingHooks?: DbClientsClosingHooks;
 };
@@ -429,6 +468,51 @@ function finishPgliteClientOperation(): void {
   _pgliteClientOperationDrain.waiters.clear();
 }
 
+const PGLITE_PROTOCOL_METHODS = new Set([
+  "execProtocol",
+  "execProtocolRaw",
+  "execProtocolRawStream",
+]);
+
+/**
+ * Counts a statement PGlite is about to run, from its text. The wire-protocol
+ * methods carry none, so they count as writes. `transaction` hands its callback
+ * a handle that is observed the same way.
+ */
+function observePgliteCall(
+  method: string | symbol,
+  args: unknown[],
+): unknown[] {
+  if (method === "query" || method === "exec") {
+    noteSqlStatement(args[0]);
+  } else if (method === "sql") {
+    noteSqlStatement(Array.isArray(args[0]) ? args[0].join("$1") : undefined);
+  } else if (
+    typeof method === "string" &&
+    PGLITE_PROTOCOL_METHODS.has(method)
+  ) {
+    noteSqlStatement(undefined);
+  } else if (method === "transaction" && typeof args[0] === "function") {
+    const callback = args[0] as (tx: unknown) => unknown;
+    return [
+      (tx: object) => callback(observePgliteTransaction(tx)),
+      ...args.slice(1),
+    ];
+  }
+  return args;
+}
+
+function observePgliteTransaction<T extends object>(tx: T): T {
+  return new Proxy(tx, {
+    get(target, property) {
+      const member = Reflect.get(target, property, target);
+      if (typeof member !== "function") return member;
+      return (...args: unknown[]) =>
+        Reflect.apply(member, target, observePgliteCall(property, args));
+    },
+  });
+}
+
 function guardPgliteClientAccess(client: any): any {
   return new Proxy(client, {
     get(target, property) {
@@ -437,9 +521,10 @@ function guardPgliteClientAccess(client: any): any {
       if (property === "close") return method.bind(target);
       return (...args: unknown[]) => {
         assertPgliteClientAccessOpen();
+        const observed = observePgliteCall(property, args);
         _pgliteClientOperationDrain.active++;
         try {
-          const result: unknown = Reflect.apply(method, target, args);
+          const result: unknown = Reflect.apply(method, target, observed);
           if (
             result !== null &&
             (typeof result === "object" || typeof result === "function") &&
@@ -561,6 +646,46 @@ function registerPgliteProcessExitCleanup(): void {
   });
 }
 
+const PGLITE_LOCK_PROBE_CHANNEL = "agent-native-pglite-process-locks";
+const PGLITE_LOCK_PROBE_TIMEOUT_MS = 1_000;
+
+async function answerPgliteLockProbes(): Promise<void> {
+  if (pgliteProcess.__agentNativePgliteLockProbeAnswerer) return;
+  pgliteProcess.__agentNativePgliteLockProbeAnswerer = true;
+  const { BroadcastChannel } = await import("node:worker_threads");
+  const channel = new BroadcastChannel(PGLITE_LOCK_PROBE_CHANNEL);
+  channel.unref();
+  channel.onmessage = (event) => {
+    const probe = (event as { data?: { probe?: unknown } }).data?.probe;
+    for (const lock of _pgliteProcessLocks.values()) {
+      if (lock.token === probe) channel.postMessage({ held: probe });
+    }
+  };
+}
+
+async function isPgliteLockHeldByLiveThread(token: string): Promise<boolean> {
+  const { BroadcastChannel } = await import("node:worker_threads");
+  const channel = new BroadcastChannel(PGLITE_LOCK_PROBE_CHANNEL);
+  try {
+    return await new Promise<boolean>((resolve) => {
+      const timer = setTimeout(
+        () => resolve(false),
+        PGLITE_LOCK_PROBE_TIMEOUT_MS,
+      );
+      channel.onmessage = (event) => {
+        if ((event as { data?: { held?: unknown } }).data?.held !== token) {
+          return;
+        }
+        clearTimeout(timer);
+        resolve(true);
+      };
+      channel.postMessage({ probe: token });
+    });
+  } finally {
+    channel.close();
+  }
+}
+
 async function acquirePgliteProcessLock(
   dataDir: string,
 ): Promise<PgliteProcessLock | undefined> {
@@ -581,17 +706,16 @@ async function acquirePgliteProcessLock(
   if (existing) return existing;
 
   const lockPath = pgliteProcessLockPath(dataDir);
-  const contents = JSON.stringify({
-    pid: process.pid,
-    token: `${process.pid}:${Date.now()}:${Math.random()}`,
-  });
+  const token = `${process.pid}:${Date.now()}:${Math.random()}`;
+  const contents = JSON.stringify({ pid: process.pid, token });
 
+  await answerPgliteLockProbes();
   for (let attempt = 0; attempt < 2; attempt++) {
     let fd: number | undefined;
     try {
       fd = fs.openSync(lockPath, "wx", 0o600);
       fs.writeFileSync(fd, contents, "utf8");
-      const lock = { fd, fs, path: lockPath, contents };
+      const lock = { fd, fs, path: lockPath, contents, token };
       _pgliteProcessLocks.set(clientKey, lock);
       registerPgliteProcessExitCleanup();
       return lock;
@@ -620,11 +744,28 @@ async function acquirePgliteProcessLock(
       }
 
       const owner = readPgliteProcessLockOwner(fs, lockPath, dataDir);
-      if (isProcessAlive(owner.pid)) {
+      if (
+        owner.pid === process.pid
+          ? await isPgliteLockHeldByLiveThread(owner.token)
+          : isProcessAlive(owner.pid)
+      ) {
         throw new Error(
           `PGlite database directory "${dataDir}" is already owned by process ${owner.pid}. ` +
             "Stop that local process before opening this directory from another process.",
         );
+      }
+      if (owner.pid === process.pid) {
+        try {
+          if (
+            readPgliteProcessLockOwner(fs, lockPath, dataDir).token !==
+            owner.token
+          ) {
+            continue;
+          }
+        } catch (error) {
+          if (!fs.existsSync(lockPath)) continue;
+          throw error;
+        }
       }
       fs.unlinkSync(lockPath);
     }
@@ -662,7 +803,11 @@ export async function getPgliteClient(url: string): Promise<any> {
         assertPgliteClientGeneration(generation);
         const { PGlite } = await loadPglitePackage();
         assertPgliteClientGeneration(generation);
-        const client = await PGlite.create(clientKey);
+        const extensions = pgliteProcess.__agentNativePgliteExtensions;
+        pgliteProcess.__agentNativePgliteClientCreated = true;
+        const client = extensions
+          ? await PGlite.create(clientKey, { extensions })
+          : await PGlite.create(clientKey);
         try {
           assertPgliteClientGeneration(generation);
         } catch (error) {
@@ -769,27 +914,59 @@ export function safeJsonParse<T>(value: unknown, fallback: T): T {
 
 export { retryOnDdlRace } from "./runtime-facts.js";
 
+/**
+ * Whether a write failed on a unique or primary key constraint. Drizzle wraps
+ * a failed query in `DrizzleQueryError` with the driver's error as `cause`, so
+ * a few levels of `cause` are checked too.
+ */
 export function isUniqueViolation(e: any): boolean {
-  if (e?.code === "23505") return true;
-  const msg = String(e?.message ?? "").toLowerCase();
-  return (
-    msg.includes("unique constraint") ||
-    msg.includes("primary key constraint") ||
-    msg.includes("duplicate key")
-  );
+  for (let depth = 0; depth < 4 && e; depth += 1, e = e?.cause) {
+    if (e?.code === "23505") return true;
+    const msg = String(e?.message ?? "").toLowerCase();
+    if (
+      msg.includes("unique constraint") ||
+      msg.includes("primary key constraint") ||
+      msg.includes("duplicate key")
+    ) {
+      return true;
+    }
+  }
+  return false;
 }
 
 export function isLocalDatabase(): boolean {
   return isPgliteUrl(getRuntimeDatabaseUrl("pglite:./data/pglite"));
 }
 
-export function toPostgresParams(sql: string): string {
+export function toPostgresParams(
+  sql: string,
+  parameterOffsets?: readonly number[],
+): string {
+  const expectedMarkers =
+    parameterOffsets === undefined ? undefined : new Set<number>();
+  for (const offset of parameterOffsets ?? []) {
+    if (
+      !Number.isInteger(offset) ||
+      offset < 0 ||
+      offset >= sql.length ||
+      sql[offset] !== "?" ||
+      expectedMarkers?.has(offset)
+    ) {
+      throw new TypeError(
+        "SQL fragment has invalid parameter marker metadata.",
+      );
+    }
+    expectedMarkers?.add(offset);
+  }
+
   let out = "";
   let param = 0;
   let i = 0;
+  const convertedMarkers = new Set<number>();
   let mode:
     | "normal"
     | "single"
+    | "escape-single"
     | "double"
     | "line-comment"
     | "block-comment"
@@ -819,8 +996,13 @@ export function toPostgresParams(sql: string): string {
       continue;
     }
 
-    if (mode === "single") {
+    if (mode === "single" || mode === "escape-single") {
       out += ch;
+      if (mode === "escape-single" && ch === "\\" && i + 1 < sql.length) {
+        out += next;
+        i += 2;
+        continue;
+      }
       if (ch === "'" && next === "'") {
         out += next;
         i += 2;
@@ -871,7 +1053,12 @@ export function toPostgresParams(sql: string): string {
     if (ch === "'") {
       out += ch;
       i++;
-      mode = "single";
+      const prefix = sql[i - 2];
+      const previous = sql.charAt(i - 3);
+      mode =
+        (prefix === "E" || prefix === "e") && !/[A-Za-z0-9_$]/.test(previous)
+          ? "escape-single"
+          : "single";
       continue;
     }
     if (ch === '"') {
@@ -882,7 +1069,8 @@ export function toPostgresParams(sql: string): string {
     }
     if (ch === "$") {
       const match = /^\$[A-Za-z_][A-Za-z0-9_]*\$|^\$\$/.exec(sql.slice(i));
-      if (match) {
+      const previous = sql.charAt(i - 1);
+      if (match && !/[A-Za-z0-9_$]/.test(previous)) {
         dollarTag = match[0];
         out += dollarTag;
         i += dollarTag.length;
@@ -890,8 +1078,12 @@ export function toPostgresParams(sql: string): string {
         continue;
       }
     }
-    if (ch === "?") {
+    if (
+      ch === "?" &&
+      (expectedMarkers === undefined || expectedMarkers.has(i))
+    ) {
       out += `$${++param}`;
+      convertedMarkers.add(i);
       i++;
       continue;
     }
@@ -900,24 +1092,45 @@ export function toPostgresParams(sql: string): string {
     i++;
   }
 
+  if (
+    expectedMarkers !== undefined &&
+    convertedMarkers.size !== expectedMarkers.size
+  ) {
+    throw new TypeError(
+      "SQL fragment bind marker appears inside a SQL literal.",
+    );
+  }
+
   return out;
 }
 
-function sqlAndArgs(sql: DbExecStatement): {
+// raw-sql-ok: unwrap fragments at the database adapter boundary.
+function sqlAndArgs(sql: DbExecInput): {
   rawSql: string;
   args: unknown[];
 } {
   return typeof sql === "string"
     ? { rawSql: sql, args: [] }
-    : { rawSql: sql.sql, args: sql.args || [] };
+    : { rawSql: sql.sql, args: [...(sql.args ?? [])] }; // raw-sql-ok: preserve the legacy execute shape while unwrapping a typed fragment.
+}
+
+function postgresSqlForStatement(
+  statement: DbExecInput,
+  rawSql: string,
+): string {
+  return isSqlFragment(statement)
+    ? toPostgresParams(rawSql, getSqlFragmentParameterOffsets(statement))
+    : toPostgresParams(rawSql);
 }
 
 const POSTGRES_STATEMENT_TIMEOUT_HEADROOM_MS = 250;
 const POSTGRES_STATEMENT_TIMEOUT_RESET_MS = 5_000;
 const POSTGRES_MAX_INT = 2_147_483_647;
 
-export function hasExplicitDbTimeout(statement: DbExecStatement): boolean {
-  if (typeof statement === "string") return false;
+export function hasExplicitDbTimeout(statement: DbExecInput): boolean {
+  if (typeof statement === "string" || !("timeoutMs" in statement)) {
+    return false;
+  }
   const timeoutMs = Number(statement.timeoutMs);
   return Number.isFinite(timeoutMs) && timeoutMs > 0;
 }
@@ -934,15 +1147,140 @@ export function postgresStatementTimeoutMs(clientTimeoutMs: number): number {
   return Math.max(1, safeTimeoutMs - headroomMs);
 }
 
-export function dbExecQueryBudget(statement: DbExecStatement): {
+// The CTE is materialized so the previous value is read before set_config
+// replaces it; inlined, both calls share one projection with no order. A
+// stricter cap the transaction already holds is kept; 0 means none.
+const BOUND_STATEMENT_TIMEOUT_SQL = `WITH previous AS MATERIALIZED (
+    SELECT current_setting('statement_timeout') AS value,
+           setting::bigint AS ms
+    FROM pg_settings
+    WHERE name = 'statement_timeout'
+  )
+  SELECT value AS previous, ms AS previous_ms,
+         set_config(
+           'statement_timeout',
+           CASE WHEN ms > 0 AND ms <= CAST(? AS BIGINT) THEN value ELSE ? END,
+           true
+         )
+  FROM previous
+  LIMIT 1`;
+const SET_STATEMENT_TIMEOUT_SQL =
+  "SELECT set_config('statement_timeout', ?, true)";
+
+/**
+ * Runs one budgeted statement inside a transaction under a server-side
+ * timeout. A client-side timeout only abandons the promise, so without it the
+ * statement keeps its row locks and its connection. The transaction's previous
+ * setting is put back once the statement succeeds, or the cap would apply to
+ * every later statement and override a stricter one set earlier; a statement
+ * that fails aborts the transaction, which leaves nothing to put back.
+ */
+async function withTransactionStatementTimeout<T>(
+  runSetting: (
+    setting: DbExecQuery,
+    timeoutMs: number,
+  ) => Promise<readonly unknown[]>,
+  timeoutMs: number,
+  statement: (remainingMs: number) => Promise<T>,
+): Promise<T> {
+  const startedAt = Date.now();
+  const remainingMs = () => Math.max(1, timeoutMs - (Date.now() - startedAt));
+  const serverTimeout = () => postgresStatementTimeoutMs(remainingMs());
+  const applied = serverTimeout();
+  const bound = await runSetting(
+    { sql: BOUND_STATEMENT_TIMEOUT_SQL, args: [applied, `${applied}ms`] },
+    remainingMs(),
+  );
+  const row = bound[0] as
+    | { previous?: unknown; previous_ms?: unknown }
+    | undefined;
+  const previous = row?.previous;
+  const previousMs = Number(row?.previous_ms);
+  if (typeof previous !== "string" || !Number.isFinite(previousMs)) {
+    throw new Error(
+      "Could not read the transaction's statement_timeout before bounding a statement",
+    );
+  }
+  let installed =
+    previousMs > 0 && previousMs <= applied ? previousMs : applied;
+  // A slow round trip above leaves less of the budget than the server was
+  // given, so the statement could outlive its caller holding its locks.
+  // Tightening is itself a round trip, so a budget it also outruns is spent:
+  // the statement never starts.
+  if (installed >= remainingMs()) {
+    installed = serverTimeout();
+    await runSetting(
+      { sql: SET_STATEMENT_TIMEOUT_SQL, args: [`${installed}ms`] },
+      remainingMs(),
+    );
+    if (installed >= remainingMs()) {
+      // A caller may catch this and keep using the transaction.
+      await runSetting(
+        { sql: SET_STATEMENT_TIMEOUT_SQL, args: [previous] },
+        POSTGRES_STATEMENT_TIMEOUT_RESET_MS,
+      );
+      throw Object.assign(
+        new Error(
+          `The ${timeoutMs}ms statement budget ran out while setting its server timeout`,
+        ),
+        { code: "STATEMENT_BUDGET_EXHAUSTED" },
+      );
+    }
+  }
+  const result = await statement(remainingMs());
+  await runSetting(
+    { sql: SET_STATEMENT_TIMEOUT_SQL, args: [previous] },
+    POSTGRES_STATEMENT_TIMEOUT_RESET_MS,
+  );
+  return result;
+}
+
+type PostgresJsRows = ArrayLike<unknown> & { count?: number };
+
+function postgresJsTransactionExec(txSql: {
+  unsafe(query: string, args?: unknown[]): Promise<PostgresJsRows>;
+}): DbExec {
+  const query = (sql: DbExecInput, timeoutMs: number) => {
+    // raw-sql-ok: forwards a statement its caller already built and bound.
+    const { rawSql, args } = sqlAndArgs(sql);
+    const pgSql = postgresSqlForStatement(sql, rawSql);
+    return withDbTimeout<PostgresJsRows>(
+      "query",
+      () => txSql.unsafe(pgSql, args),
+      timeoutMs,
+      undefined,
+      { sql: rawSql },
+    );
+  };
+  return {
+    async execute(sql) {
+      const { timeoutMs } = dbExecQueryBudget(sql);
+      const result = hasExplicitDbTimeout(sql)
+        ? await withTransactionStatementTimeout(
+            async (setting, ms) => Array.from(await query(setting, ms)),
+            timeoutMs,
+            (remainingMs) => query(sql, remainingMs),
+          )
+        : await query(sql, timeoutMs);
+      return {
+        rows: Array.from(result),
+        rowsAffected: result.count ?? 0,
+      };
+    },
+  };
+}
+
+export function dbExecQueryBudget(statement: DbExecInput): {
   timeoutMs: number;
   maxAttempts: number;
 } {
   if (typeof statement === "string") {
     return { timeoutMs: dbOpTimeoutMs(), maxAttempts: 3 };
   }
-  const timeoutMs = Number(statement.timeoutMs);
-  const maxAttempts = Number(statement.maxAttempts);
+  const timeoutMs =
+    "timeoutMs" in statement ? Number(statement.timeoutMs) : Number.NaN;
+  const maxAttempts =
+    "maxAttempts" in statement ? Number(statement.maxAttempts) : Number.NaN;
   return {
     timeoutMs:
       Number.isFinite(timeoutMs) && timeoutMs > 0
@@ -972,90 +1310,6 @@ function explicitTransaction(
   };
 }
 
-const CONNECTION_ERROR_CODES = new Set([
-  "ECONNRESET",
-  "ETIMEDOUT",
-  "EPIPE",
-  "ENOTFOUND",
-  "EMAXCONN",
-  "53300",
-  "CONNECT_TIMEOUT",
-  "CONNECTION_ENDED",
-  "CONNECTION_DESTROYED",
-  "CONNECTION_CLOSED",
-]);
-
-export function isConnectionError(err: any): boolean {
-  if (!err) return false;
-  const code = err.code || err.cause?.code;
-  if (code && CONNECTION_ERROR_CODES.has(code)) return true;
-  const name = err.name || err.cause?.name || "";
-  if (name === "ErrorEvent") return true;
-  const stack = String(err.stack || err.cause?.stack || "");
-  if (
-    /WebSocket\.#onSocketClose|failWebsocketConnection|onSocketClose/.test(
-      stack,
-    )
-  ) {
-    return true;
-  }
-  const msg = String(err.message || err.cause?.message || "");
-  return /ECONNRESET|ETIMEDOUT|EPIPE|EMAXCONN|too many connections|max client connections|remaining connection slots|connection.*(closed|ended|terminated)|socket hang up|websocket/i.test(
-    msg,
-  );
-}
-
-export function isTransientDatabaseError(err: unknown): boolean {
-  const error = err as {
-    code?: unknown;
-    name?: unknown;
-    message?: unknown;
-    stack?: unknown;
-    cause?: {
-      code?: unknown;
-      name?: unknown;
-      message?: unknown;
-      stack?: unknown;
-    };
-  };
-  const code = String(error?.code ?? error?.cause?.code ?? "");
-  if (
-    code === "ECHECKOUTTIMEOUT" ||
-    code === "DB_CONNECT_COOLDOWN" ||
-    code === "EMAXCONN" ||
-    code === "53300" ||
-    code === "57014" ||
-    /^08/.test(code) ||
-    /^57P0[123]$/.test(code)
-  ) {
-    return true;
-  }
-
-  const message = [error?.message, error?.cause?.message]
-    .filter((value): value is string => typeof value === "string")
-    .join(" ");
-  if (
-    /\bstatement timeout\b|\bdb (?:query|connect) timed out\b/i.test(message)
-  ) {
-    return true;
-  }
-
-  const databaseSurface = [
-    error?.name,
-    error?.cause?.name,
-    error?.stack,
-    error?.cause?.stack,
-  ]
-    .filter((value): value is string => typeof value === "string")
-    .join(" ");
-  return (
-    isConnectionError(error) &&
-    /@neondatabase|\bpostgres(?:ql)?\b|\bpg-pool\b|drizzle-orm|\/db\/client\.[cm]?[jt]s/i.test(
-      databaseSurface,
-    )
-  );
-}
-
 // A serverless gateway gives up near 30s, so a retry loop there must stop while
 // the caller can still be handed a database error instead of a 504. Other
 // runtimes have no such gateway and keep their full retry count.
@@ -1082,7 +1336,7 @@ export async function retryOnConnectionError<T>(
     } catch (e) {
       last = e;
       if (
-        !isConnectionError(e) ||
+        !isRetryableConnectionError(e) ||
         attempt === maxAttempts - 1 ||
         !hasRetryBudgetFor(startedAt)
       ) {
@@ -1101,6 +1355,18 @@ export function dbOpTimeoutMs(): number {
   return isServerlessRuntime() ? 8_000 : 30_000;
 }
 
+/**
+ * When the database last timed out a query, so background work can stand down for a
+ * moment instead of retrying into a slow database. 11/5 evening: with the pool no
+ * longer exhausted, ~6 query timeouts a minute remained, each one a sweep handler
+ * failing against a database that had just timed out another one.
+ */
+let lastDbTimeoutAt = 0;
+
+export function dbRecentTimeoutMs(): number {
+  return lastDbTimeoutAt ? Date.now() - lastDbTimeoutAt : Infinity;
+}
+
 class DbTimeoutError extends Error {
   code = "CONNECT_TIMEOUT";
   constructor(op: string, ms: number) {
@@ -1116,6 +1382,10 @@ export async function withDbTimeout<T>(
   onTimeout?: () => void | Promise<void>,
   query?: { sql: string },
 ): Promise<T> {
+  // Every statement a driver runs passes here with its text, so a query with
+  // none is counted as a write. Counted before it is sent, so a statement
+  // still in flight when its failure arrives is already seen.
+  if (op === "query") noteSqlStatement(query?.sql);
   let timer: ReturnType<typeof setTimeout> | undefined;
   let settled = false;
   const finishTelemetry = beginDatabaseOperation(
@@ -1178,6 +1448,7 @@ export async function withDbTimeout<T>(
         await runCleanup();
         recordQueryResult();
         finishTelemetry("timeout");
+        lastDbTimeoutAt = Date.now();
         reject(new DbTimeoutError(op, ms));
       })();
     }, ms);
@@ -1266,11 +1537,11 @@ export function assertHostedRuntimeDatabase(): void {
 const SCHEMA_MUTATION_STATEMENT =
   /^\s*(?:CREATE|ALTER|DROP|TRUNCATE|COMMENT|REINDEX|GRANT|REVOKE)\b/i;
 
-function rawSql(statement: DbExecStatement): string {
+function rawSql(statement: DbExecInput): string {
   return typeof statement === "string" ? statement : statement.sql;
 }
 
-export function isSchemaMutationStatement(statement: DbExecStatement): boolean {
+export function isSchemaMutationStatement(statement: DbExecInput): boolean {
   return SCHEMA_MUTATION_STATEMENT.test(rawSql(statement));
 }
 
@@ -1280,7 +1551,7 @@ export function isSchemaMutationStatement(statement: DbExecStatement): boolean {
  * reporting success against a missing table. The release migration wrapper
  * is the only supported production opt-in.
  */
-export function assertSchemaMutationAllowed(statement: DbExecStatement): void {
+export function assertSchemaMutationAllowed(statement: DbExecInput): void {
   const migrationRuntimeCanMutate =
     isMigrationExecutingRuntime() ||
     (isMigrationAuthorizedRuntime() && !isHostedFunctionInvocationRuntime());
@@ -1329,12 +1600,14 @@ export function pgPoolOptions(url: string): Record<string, unknown> {
 export function neonPoolOptions(): {
   max: number;
   idle_in_transaction_session_timeout?: number;
+  idleTimeoutMillis?: number;
+  maxLifetimeSeconds?: number;
 } {
   return {
     max: neonPoolMax(),
     ...(isServerlessRuntime()
       ? { idle_in_transaction_session_timeout: 30_000 }
-      : {}),
+      : { idleTimeoutMillis: 240_000, maxLifetimeSeconds: 60 * 30 }),
   };
 }
 
@@ -1400,6 +1673,22 @@ export class DbConnectCooldownError extends Error {
     );
     this.name = "DbConnectCooldownError";
   }
+}
+
+/**
+ * How long the process must still wait before it will attempt a database connect,
+ * or 0 when connects are allowed. Exposed so background work can stand down while a
+ * saturated database is in cooldown instead of piling on: the hosted database pooler
+ * answered "Too many connections" to hundreds of requests a minute, and every sweep
+ * handler retried it independently.
+ */
+export function dbConnectGateRemainingMs(): number {
+  let remaining = 0;
+  const now = Date.now();
+  for (const gate of connectCooldowns.values()) {
+    if (gate.until > now) remaining = Math.max(remaining, gate.until - now);
+  }
+  return remaining;
 }
 
 const connectCooldowns = new Map<
@@ -1711,7 +2000,7 @@ async function executePglite(
   sql: Parameters<DbExec["execute"]>[0],
 ): ReturnType<DbExec["execute"]> {
   const { rawSql, args } = sqlAndArgs(sql);
-  const pgSql = toPostgresParams(rawSql);
+  const pgSql = postgresSqlForStatement(sql, rawSql);
   const result = await withDbTimeout(
     "query",
     () => client.query(pgSql, args as any[]),
@@ -1810,7 +2099,7 @@ async function createDbExecInternal(
     ) {
       const { rawSql, args } = sqlAndArgs(sql);
       const { timeoutMs } = dbExecQueryBudget(sql);
-      const pgSql = toPostgresParams(rawSql);
+      const pgSql = postgresSqlForStatement(sql, rawSql);
       const runQuery = () =>
         args.length === 0 && rawSql.includes(";")
           ? client.query(pgSql)
@@ -1863,7 +2152,7 @@ async function createDbExecInternal(
       }
       const { rawSql, args } = sqlAndArgs(sql);
       const { timeoutMs } = dbExecQueryBudget(sql);
-      const pgSql = toPostgresParams(rawSql);
+      const pgSql = postgresSqlForStatement(sql, rawSql);
       const controller = new AbortController();
       const run = async () => {
         if (!hasExplicitDbTimeout(sql)) {
@@ -1893,9 +2182,11 @@ async function createDbExecInternal(
         );
         return results[1];
       };
+      // The statement was counted by its text before this runs; the POST that
+      // carries a read is the driver's transport, not a write.
       const result = await withDbTimeout(
         "query",
-        run,
+        () => withoutWriteObservation(run),
         timeoutMs,
         () => controller.abort(),
         { sql: rawSql },
@@ -2000,18 +2291,12 @@ async function createDbExecInternal(
               if (!hasExplicitDbTimeout(sql)) {
                 return queryNeonClient(client, sql);
               }
-              const { timeoutMs } = dbExecQueryBudget(sql);
-              const startedAt = Date.now();
-              const remainingMs = () =>
-                Math.max(1, timeoutMs - (Date.now() - startedAt));
-              const statementTimeoutMs =
-                postgresStatementTimeoutMs(remainingMs());
-              await queryNeonClient(
-                client,
-                `SET LOCAL statement_timeout = ${statementTimeoutMs}`,
-                remainingMs(),
+              return withTransactionStatementTimeout(
+                async (setting, ms) =>
+                  (await queryNeonClient(client, setting, ms)).rows,
+                dbExecQueryBudget(sql).timeoutMs,
+                (remainingMs) => queryNeonClient(client, sql, remainingMs),
               );
-              return queryNeonClient(client, sql, remainingMs());
             },
           };
           try {
@@ -2065,7 +2350,7 @@ async function createDbExecInternal(
           const rawSql = typeof sql === "string" ? sql : sql.sql;
           const args = typeof sql === "string" ? [] : sql.args || [];
           const { timeoutMs } = dbExecQueryBudget(sql);
-          const pgSql = toPostgresParams(rawSql);
+          const pgSql = postgresSqlForStatement(sql, rawSql);
           const result = await withDbTimeout<
             ArrayLike<unknown> & { count?: number }
           >(
@@ -2104,29 +2389,7 @@ async function createDbExecInternal(
         });
         try {
           const result = await conn.begin(async (txSql: any) => {
-            const tx: DbExec = {
-              async execute(sql) {
-                const { rawSql, args } = sqlAndArgs(sql);
-                const { timeoutMs } = dbExecQueryBudget(sql);
-                const pgSql = toPostgresParams(rawSql);
-                const result = await withDbTimeout<
-                  ArrayLike<unknown> & { count?: number }
-                >(
-                  "query",
-                  () =>
-                    txSql.unsafe(pgSql, args as any[]) as Promise<
-                      ArrayLike<unknown> & { count?: number }
-                    >,
-                  timeoutMs,
-                  undefined,
-                  { sql: rawSql },
-                );
-                return {
-                  rows: Array.from(result),
-                  rowsAffected: result.count ?? 0,
-                };
-              },
-            };
+            const tx = postgresJsTransactionExec(txSql);
             return fn(tx);
           });
           return result as T;
@@ -2166,7 +2429,7 @@ async function createDbExecInternal(
       async execute(sql) {
         const { rawSql, args } = sqlAndArgs(sql);
         const { timeoutMs, maxAttempts } = dbExecQueryBudget(sql);
-        const pgSql = toPostgresParams(rawSql);
+        const pgSql = postgresSqlForStatement(sql, rawSql);
         const result = await retryOnConnectionError<
           ArrayLike<unknown> & { count?: number }
         >(() => {
@@ -2189,29 +2452,7 @@ async function createDbExecInternal(
       async transaction<T>(fn: (tx: DbExec) => Promise<T>): Promise<T> {
         const activePool = getPool();
         const result = await activePool.begin(async (txSql: any) => {
-          const tx: DbExec = {
-            async execute(sql) {
-              const { rawSql, args } = sqlAndArgs(sql);
-              const { timeoutMs } = dbExecQueryBudget(sql);
-              const pgSql = toPostgresParams(rawSql);
-              const result = await withDbTimeout<
-                ArrayLike<unknown> & { count?: number }
-              >(
-                "query",
-                () =>
-                  txSql.unsafe(pgSql, args as any[]) as Promise<
-                    ArrayLike<unknown> & { count?: number }
-                  >,
-                timeoutMs,
-                undefined,
-                { sql: rawSql },
-              );
-              return {
-                rows: Array.from(result),
-                rowsAffected: result.count ?? 0,
-              };
-            },
-          };
+          const tx = postgresJsTransactionExec(txSql);
           return runHoldingPoolConnection(activePool, () => fn(tx));
         });
         return result as T;
@@ -2310,13 +2551,101 @@ export function annotateMissingTable(err: unknown, sql: unknown): unknown {
 }
 
 const scopedDbExec = new AsyncLocalStorage<DbExec>();
+const transactionCallbacks = new AsyncLocalStorage<{
+  active: boolean;
+  executors: WeakSet<DbExec>;
+}>();
+
+// The handles `createGetDb` gives `db.transaction()` callbacks. `withDbExec`
+// also scopes executors that aren't in a transaction.
+const drizzleTransactionExecs = new WeakSet<DbExec>();
+
+/** Marks the handle of a Drizzle transaction, which `withDbExec` then scopes. */
+export function markDrizzleTransactionExec(exec: DbExec): DbExec {
+  drizzleTransactionExecs.add(exec);
+  return exec;
+}
 
 export function withDbExec<T>(exec: DbExec, run: () => T): T {
-  return scopedDbExec.run(guardSchemaMutations(exec), run);
+  const guarded = guardSchemaMutations(exec);
+  const callback = transactionCallbacks.getStore();
+  if (callback?.active && callback.executors.has(exec)) {
+    callback.executors.add(guarded);
+  }
+  if (drizzleTransactionExecs.has(exec)) drizzleTransactionExecs.add(guarded);
+  return scopedDbExec.run(guarded, run);
 }
 
 export function getScopedDbExec(): DbExec | undefined {
   return scopedDbExec.getStore();
+}
+
+export function getScopedTransactionDbExec(): DbExec | undefined {
+  const scoped = getScopedDbExec();
+  const callback = transactionCallbacks.getStore();
+  return scoped && callback?.active && callback.executors.has(scoped)
+    ? scoped
+    : undefined;
+}
+
+/** Whether an executor is the live handle supplied to the active transaction callback. */
+export function isActiveTransactionExec(exec: DbExec): boolean {
+  const callback = transactionCallbacks.getStore();
+  return callback?.active === true && callback.executors.has(exec);
+}
+
+/**
+ * True while a `getDbExec().transaction()` callback runs. That callback leaves
+ * `getScopedDbExec()` unset, so code that must not run inside a caller's
+ * transaction asks this as well.
+ */
+export function insideDbTransactionCallback(): boolean {
+  return transactionCallbacks.getStore()?.active === true;
+}
+
+/**
+ * The executor that writes in the transaction this code runs in, or undefined
+ * outside one: a transaction's handle that `withDbExec` scoped, as a Drizzle
+ * `db.transaction()` does, or inside a PGlite transaction `getDbExec()`, which
+ * joins it. An executor scoped outside a transaction doesn't count. For code
+ * that should join the caller's transaction rather than open its own, since
+ * PGlite can't nest one. A `getDbExec().transaction()` callback that hasn't
+ * scoped its handle with `withDbExec` keeps it to itself, so this throws there
+ * rather than return an executor that writes outside it. Legacy callers that
+ * intentionally operate independently of an unscoped transaction may opt out.
+ */
+export function getEnclosingTransactionDbExec(options?: {
+  allowUnscoped?: boolean;
+}): DbExec | undefined {
+  const scoped = getScopedDbExec();
+  if (scoped && drizzleTransactionExecs.has(scoped)) return scoped;
+  const callbackScoped = getScopedTransactionDbExec();
+  if (callbackScoped) return callbackScoped;
+  if ((pgliteTransactionStorage?.getStore()?.size ?? 0) > 0) {
+    return getActivePgliteTransactionExec(
+      getRuntimeDatabaseUrl("pglite:./data/pglite"),
+    );
+  }
+  if (insideDbTransactionCallback() && !options?.allowUnscoped) {
+    throw new Error(
+      "Scope this transaction's handle with withDbExec(tx, …) so the code it calls writes in it.",
+    );
+  }
+  return undefined;
+}
+
+async function inTransactionCallback<T>(
+  exec: DbExec,
+  run: () => Promise<T>,
+): Promise<T> {
+  const callback = { active: true, executors: new WeakSet([exec]) };
+  try {
+    return await transactionCallbacks.run(callback, run);
+  } finally {
+    // Work the callback started and left running inherits this store; once
+    // the callback settles, that work is no longer inside the transaction.
+    callback.active = false;
+  }
 }
 
 export function getDbExec(): DbExec {
@@ -2325,18 +2654,19 @@ export function getDbExec(): DbExec {
   // Never hand out the raw `_exec`: it bypasses the schema-mutation guard.
   if (_proxy) return _proxy;
 
+  function sanitize(sql: DbExecStatement): DbExecStatement;
+  function sanitize(sql: DbExecInput): DbExecInput;
   function sanitize(
-    sql: string | { sql: string; args?: unknown[] },
-  ): string | { sql: string; args?: unknown[] } {
-    if (typeof sql === "object" && sql.args) {
+    sql: DbExecInput, // raw-sql-ok: this wrapper forwards typed fragments and legacy statements unchanged.
+  ): DbExecInput {
+    if (isSqlFragment(sql)) return sql;
+    if (typeof sql === "object" && sql.args !== undefined) {
       return { ...sql, args: sql.args.map((a) => a ?? null) };
     }
     return sql;
   }
 
-  async function execAnnotated(
-    s: string | { sql: string; args?: unknown[] },
-  ): ReturnType<DbExec["execute"]> {
+  async function execAnnotated(s: DbExecInput): ReturnType<DbExec["execute"]> {
     assertSchemaMutationAllowed(s);
     try {
       return await getCurrentDbExec().execute(sanitize(s));
@@ -2384,17 +2714,25 @@ export function getDbExec(): DbExec {
               throw new Error("This database does not support transactions.");
             }
             return currentExec.transaction((tx) =>
-              fn({
-                execute: (s) => {
-                  assertSchemaMutationAllowed(s);
-                  return tx.execute(sanitize(s));
-                },
-                transaction: tx.transaction?.bind(tx),
-              }),
+              runTransactionCallback(tx, fn),
             );
           }
         : undefined,
     };
+  }
+
+  function runTransactionCallback<T>(
+    tx: DbExec,
+    fn: (tx: DbExec) => Promise<T>,
+  ): Promise<T> {
+    const exec: DbExec = {
+      execute: (s) => {
+        assertSchemaMutationAllowed(s);
+        return tx.execute(sanitize(s));
+      },
+      transaction: tx.transaction?.bind(tx),
+    };
+    return inTransactionCallback(exec, () => fn(exec));
   }
 
   const proxy: DbExec = {
@@ -2408,15 +2746,7 @@ export function getDbExec(): DbExec {
       const exec = await initializeProxy();
       Object.assign(proxy, createInitializedProxy(exec));
       if (exec.transaction) {
-        return exec.transaction((tx) =>
-          fn({
-            execute: (s) => {
-              assertSchemaMutationAllowed(s);
-              return tx.execute(sanitize(s));
-            },
-            transaction: tx.transaction?.bind(tx),
-          }),
-        );
+        return exec.transaction((tx) => runTransactionCallback(tx, fn));
       }
       if (exec.atomicBatch) {
         throw new Error(
@@ -2424,7 +2754,9 @@ export function getDbExec(): DbExec {
         );
       }
       const wrapper = createInitializedProxy(exec);
-      return explicitTransaction(wrapper.execute.bind(wrapper))(fn);
+      return explicitTransaction(wrapper.execute.bind(wrapper))((tx) =>
+        inTransactionCallback(tx, () => fn(tx)),
+      );
     },
     async atomicBatch(statements) {
       for (const statement of statements) {

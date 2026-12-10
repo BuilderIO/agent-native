@@ -1,3 +1,4 @@
+// oracle-change: restore no longer stages a blob or builds a full snapshot for its Before restore checkpoint; that checkpoint and its rollback are covered in design-versions.manifest.pglite.spec.ts
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
@@ -29,6 +30,8 @@ const state = vi.hoisted(() => ({
   buildDesignSnapshot: vi.fn(),
   assertAccess: vi.fn(),
   hasCollabState: vi.fn(),
+  awarenessRows: [] as Array<Record<string, unknown>>,
+  loadAwarenessRowsStrict: vi.fn(async () => state.awarenessRows),
   seedFromText: vi.fn(),
   writeAppState: vi.fn(),
 }));
@@ -42,7 +45,6 @@ const schema = vi.hoisted(() => {
       title: column("title"),
       description: column("description"),
       projectType: column("projectType"),
-      designSystemId: column("designSystemId"),
       updatedAt: column("updatedAt"),
     },
     designFiles: {
@@ -112,7 +114,7 @@ vi.mock("@agent-native/core/collab", () => ({
   applyText: vi.fn(),
   getText: vi.fn(),
   hasCollabState: state.hasCollabState,
-  loadAwarenessRowsStrict: vi.fn(async () => []),
+  loadAwarenessRowsStrict: state.loadAwarenessRowsStrict,
   seedFromText: state.seedFromText,
   withPreparedYDocMutation: async (
     _fileId: string,
@@ -137,6 +139,7 @@ vi.mock("@agent-native/core/private-blob", () => ({
 }));
 
 vi.mock("@agent-native/core/server/request-context", () => ({
+  getRequestAuthCapability: vi.fn(),
   getRequestUserEmail: vi.fn(() => "owner@example.com"),
 }));
 
@@ -307,7 +310,6 @@ beforeEach(() => {
     title: "Landing page",
     description: null,
     projectType: "prototype",
-    designSystemId: null,
     updatedAt: "2026-07-08T00:00:00.000Z",
     ownerEmail: "owner@example.com",
   };
@@ -322,7 +324,6 @@ beforeEach(() => {
       designTitle: "Landing page",
       designDescription: null,
       projectType: "prototype",
-      designSystemId: null,
       files: [
         {
           id: "file-1",
@@ -338,6 +339,7 @@ beforeEach(() => {
   state.designSelects = 0;
   state.failFinalDesignConfirmation = false;
   state.failCommitAfterCallback = false;
+  state.awarenessRows = [];
   state.assertAccess.mockResolvedValue({ resource: { ...state.design } });
   state.hasCollabState.mockResolvedValue(true);
   state.buildDesignSnapshot.mockImplementation(async (...args: unknown[]) => {
@@ -347,7 +349,17 @@ beforeEach(() => {
 });
 
 describe("restoreDesignVersion transaction boundary", () => {
-  it("captures Before restore on the active transaction before rewriting files", async () => {
+  it("ignores cleared awareness tombstones when checking active collaborators", async () => {
+    state.awarenessRows = [
+      {
+        clientId: 23,
+        state: "",
+        lastSeen: Date.now(),
+        cleared: true,
+        actorEmail: "peer@example.com",
+      },
+    ];
+
     const result = await restoreDesignVersion({
       designId: "design-1",
       versionId: "version-1",
@@ -355,99 +367,7 @@ describe("restoreDesignVersion transaction boundary", () => {
 
     expect(result.restoredFileCount).toBe(1);
     expect(state.files[0]?.content).toBe("<main>restored</main>");
-    expect(state.checkpoints).toHaveLength(1);
-    expect(state.events.indexOf("snapshot")).toBeLessThan(
-      state.events.indexOf("transaction"),
-    );
-    expect(state.events.indexOf("advisory")).toBeLessThan(
-      state.events.indexOf("table"),
-    );
-    expect(state.events.indexOf("table")).toBeLessThan(
-      state.events.indexOf("checkpoint"),
-    );
-    expect(state.events.indexOf("checkpoint")).toBeLessThan(
-      state.events.indexOf("file-update"),
-    );
-    expect(state.buildDesignSnapshot).toHaveBeenCalledWith(
-      "design-1",
-      expect.any(String),
-      {
-        preparedFiles: [
-          expect.objectContaining({ id: "file-1", source: "collab" }),
-        ],
-      },
-    );
-  });
-
-  it("preserves a staged blob when the database commit outcome is unknown", async () => {
-    const blob = {
-      id: "staged-blob",
-      provider: "test",
-      opaque: true as const,
-      encrypted: true,
-    };
-    state.currentSnapshot = {
-      ...state.currentSnapshot,
-      files: [
-        {
-          ...state.currentSnapshot.files[0]!,
-          content: "x".repeat(300 * 1024),
-        },
-      ],
-    };
-    state.failCommitAfterCallback = true;
-    const privateBlob = await import("@agent-native/core/private-blob");
-    vi.mocked(privateBlob.putPrivateBlob).mockResolvedValue(blob);
-    vi.mocked(privateBlob.deletePrivateBlob).mockResolvedValue({
-      deleted: true,
-      provider: "test",
-    });
-
-    await expect(
-      restoreDesignVersion({
-        designId: "design-1",
-        versionId: "version-1",
-      }),
-    ).rejects.toThrow("commit outcome unknown");
-
-    expect(state.checkpoints).toEqual([]);
-    expect(state.files[0]?.content).toBe("<main>current</main>");
-    expect(privateBlob.deletePrivateBlob).not.toHaveBeenCalled();
-  });
-
-  it("deletes the staged blob after a confirmed callback rollback", async () => {
-    const blob = {
-      id: "staged-blob",
-      provider: "test",
-      opaque: true as const,
-      encrypted: true,
-    };
-    state.currentSnapshot = {
-      ...state.currentSnapshot,
-      files: [
-        {
-          ...state.currentSnapshot.files[0]!,
-          content: "x".repeat(300 * 1024),
-        },
-      ],
-    };
-    state.failFinalDesignConfirmation = true;
-    const privateBlob = await import("@agent-native/core/private-blob");
-    vi.mocked(privateBlob.putPrivateBlob).mockResolvedValue(blob);
-    vi.mocked(privateBlob.deletePrivateBlob).mockResolvedValue({
-      deleted: true,
-      provider: "test",
-    });
-
-    await expect(
-      restoreDesignVersion({
-        designId: "design-1",
-        versionId: "version-1",
-      }),
-    ).rejects.toThrow(/Design changed while history was being restored/i);
-
-    expect(state.checkpoints).toEqual([]);
-    expect(privateBlob.deletePrivateBlob).toHaveBeenCalledWith(blob);
+    expect(state.loadAwarenessRowsStrict).toHaveBeenCalledTimes(4);
   });
 
   it("rolls back the checkpoint and file rewrite when the design CAS fails", async () => {

@@ -1,24 +1,37 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
-import { useT } from "@agent-native/core/client/i18n";
+import { appPath } from "@agent-native/core/client/api-path";
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import {
   useShareButtonController,
+  type ShareButtonAgent,
   type ShareButtonController,
   type ShareButtonGroup,
   type ShareButtonOrgMember,
   type ShareButtonOrgMemberSearch,
   type ShareButtonShare,
+  type ShareButtonSharesResponse,
   type ShareButtonRole,
   type ShareButtonVisibility,
 } from "@agent-native/core/client/sharing/useShareButtonController";
+import { useActionMutation } from "@agent-native/core/client/use-action";
 import { useAvatarUrl } from "@agent-native/core/client/use-avatar";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import {
+  buildAgentShareDeepLink,
   JoinedShareControl,
-  ShareCopyRow,
-  ShareModeTabs,
   ShareTabs,
   ShareTrigger,
+  type AgentShareDestination,
 } from "@agent-native/toolkit/sharing";
+import { Badge } from "@agent-native/toolkit/ui/badge";
+import { Button } from "@agent-native/toolkit/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@agent-native/toolkit/ui/dropdown-menu";
 import {
   Popover,
   PopoverAnchor,
@@ -31,23 +44,24 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@agent-native/toolkit/ui/sheet";
+import { Skeleton } from "@agent-native/toolkit/ui/skeleton";
 import { cn } from "@agent-native/toolkit/utils";
 import * as Select from "@radix-ui/react-select";
 import {
   IconLock,
   IconWorld,
-  IconTrash,
   IconCheck,
   IconChevronDown,
+  IconLink,
   IconLoader2,
   IconSearchOff,
-  IconSend2,
   IconUsersGroup,
-  IconUserPlus,
+  IconX,
 } from "@tabler/icons-react";
 import {
   type ComponentPropsWithoutRef,
   useEffect,
+  useImperativeHandle,
   useId,
   useRef,
   useState,
@@ -55,11 +69,17 @@ import {
 } from "react";
 import type {
   KeyboardEvent as ReactKeyboardEvent,
+  Ref,
   UIEvent as ReactUIEvent,
 } from "react";
 
+import { toast } from "../shared/toast.js";
 import { AccessRequestsSection } from "./AccessRequestsSection.js";
-import { AgentShareSection } from "./AgentShareSection.js";
+import {
+  agentLinkExpiresAt,
+  isAgentLinkExpiring,
+} from "./agent-link-expiry.js";
+import { ShareVisibilityConfirmDialog } from "./ShareVisibilityConfirmDialog.js";
 
 export interface ShareButtonProps {
   resourceType: string;
@@ -76,8 +96,12 @@ export interface ShareButtonProps {
   panelTitle?: ReactNode;
   triggerContent?: ReactNode;
   onOpenChange?: (open: boolean) => void;
+  actionRef?: Ref<ShareButtonActionHandle>;
+  actionEvent?: string;
   onShareSuccess?: () => void;
   defaultOpen?: boolean;
+  /** Show only link sharing without querying resource permissions. */
+  linkOnly?: boolean;
   shareUrl?: string;
   /** Use a bottom sheet for the share surface below the small-screen breakpoint. */
   mobileSheet?: boolean;
@@ -91,31 +115,53 @@ export interface ShareButtonProps {
   basicSharingOnly?: boolean;
   /** Open the share surface without rendering a trigger button. */
   hideTrigger?: boolean;
-  /** Override the optional temporary agent-context link label. */
+  /**
+   * With `hideTrigger`, the element the popover opens beside. Without it the
+   * popover is pinned to the top end of the window.
+   */
+  anchor?: ReactNode;
+  /**
+   * Extra props for the share popover's content box, for a caller whose surface
+   * anchors the panel itself instead of letting Radix pick the side. The
+   * alignment defaults stay `end`, bottom side.
+   */
+  popoverProps?: Record<string, unknown>;
+  /** Override the label of the Send to menu's agent-link item. */
   agentShareLabel?: string;
-  /** Resource-specific agent actions shown in the Clips-style sharing tabs. */
-  agentTabContent?: ReactNode;
-  peopleTabLabel?: ReactNode;
-  agentsTabLabel?: ReactNode;
+  /** Destinations in the Send to menu beside Copy link. */
+  sendTo?: ShareSendTo;
+  /**
+   * Receives the Send to menu's agent destinations instead of launching the
+   * native app. An explicit `sendTo.openInAgent` still takes precedence.
+   */
+  onAgentShareHandoff?: (request: AgentShareHandoffRequest) => void;
+  /** Leaves the Send to menu out, for an app that offers it in a tab of its own. */
+  hideSendTo?: boolean;
   /** Immediate human-link copy action beside the Share trigger. */
   quickCopy?: {
     label: string;
     copiedLabel: string;
     onCopy: () => Promise<boolean | void> | boolean | void;
+    /** @deprecated Share controls always use the compact size. */
     size?: "default" | "sm";
+    /** `plain` draws Share as text, set apart from Copy link. */
+    appearance?: "joined" | "plain";
     className?: string;
   };
-  /** Optional label for the primary copyable link section. */
+  /** Tooltip for the Copy link button: which link it copies. */
   shareUrlLabel?: string;
+  /** @deprecated Copy link is a single button; use `shareUrlLabel`. */
   shareUrlDescription?: ReactNode;
+  /** @deprecated Copy link always sits in the panel footer. */
   shareUrlPlacement?: "top" | "bottom";
+  /** Keep invitations and people access ahead of general access. Defaults on. */
+  peopleFirst?: boolean;
+  /** Show the Copy link button. Defaults to true when `shareUrl` is set. */
   showShareLinks?: boolean;
   /** @deprecated The Done action was removed; share popovers dismiss directly. */
   showDoneButton?: boolean;
+  /** Shown in place of Copy link while the resource has no link yet. */
   shareUrlPlaceholder?: ReactNode;
-  secondaryShareUrl?: string;
-  secondaryShareUrlLabel?: string;
-  secondaryShareUrlDescription?: ReactNode;
   /** @deprecated No longer enforced — access is checked on the resource,
    *  not the URL shape, mirroring Google Slides. Kept for callsite
    *  compatibility; the prop is now a no-op. */
@@ -125,10 +171,54 @@ export interface ShareButtonProps {
   visibilityCopy?: Partial<
     Record<Visibility, { label?: string; description?: string }>
   >;
-  roleCopy?: Partial<Record<Role, { label?: string; description?: string }>>;
-  allowedRoles?: readonly Role[];
+  /** Accessible name and tooltip for the trigger, when it names the access state. */
+  triggerLabel?: string;
+  /**
+   * Names the resources that went public with this one, already translated,
+   * such as "and 3 sub-pages". Shown under general access while the
+   * resource is public and some are; the resource type's `publicFollowers`
+   * supplies the count. `more` means there are more than `count`.
+   */
+  publicFollowersLabel?: (count: number, more: boolean) => ReactNode;
+  /**
+   * What is specific to this resource, already translated, added to the
+   * confirmation shown before it becomes visible to the organization. A
+   * function gets the visibility the change would save.
+   */
+  visibilityConfirmDetail?: ReactNode | ((to: Visibility) => ReactNode);
+  /**
+   * Asks before a visibility change the resource type would otherwise save at
+   * once (such as going public), when it returns true. The same confirmation
+   * shows, with `visibilityConfirmDetail` under it.
+   */
+  confirmVisibility?: (from: Visibility, to: Visibility) => boolean;
+  /** `action` names the `roleMenu` item that switches a person to the role. */
+  roleCopy?: Partial<
+    Record<Role, { label?: string; description?: string; action?: string }>
+  >;
+  allowedRoles?: readonly ShareButtonRole[] | undefined;
   peopleAccessLabel?: ReactNode;
+  /** Placeholder of the add-people field, in place of the policy's default. */
+  invitePlaceholder?: string;
+  /** Enter turns a typed email into a chip, and Share invites every chip. */
+  stagedInvites?: boolean;
+  /**
+   * Puts focus in the add-people field when the panel opens, and returns it to
+   * whatever opened the panel when it closes.
+   */
+  autoFocusInvite?: boolean;
+  /**
+   * False applies "organization" access at once instead of asking first.
+   * `confirmVisibility` still asks for the changes it names.
+   */
+  confirmOrganization?: boolean;
+  /** Runs after the panel's Copy link button has copied the link. */
+  onLinkCopied?: () => void;
+  /** Each person's role opens a menu of the other roles and Remove. */
+  roleMenu?: boolean;
   generalAccessLabel?: ReactNode;
+  /** Resource-specific controls shown with general access. */
+  generalAccessExtras?: (controller: ShareButtonController) => ReactNode;
   accessNote?: ReactNode;
   shareFooterContent?: ReactNode;
   hideInSearchControl?: {
@@ -152,6 +242,41 @@ export interface ShareButtonProps {
   popoverClassName?: string;
 }
 
+export interface ShareSendToItem {
+  id: string;
+  label: ReactNode;
+  onSelect: () => void;
+  disabled?: boolean;
+}
+
+/** What an app receives instead of a native agent launch. */
+export interface AgentShareHandoffRequest {
+  destination: AgentShareDestination;
+  /** The localized agent-read prompt the native deep link would carry. */
+  prompt: string;
+  shareUrl: string;
+  resourceType: string;
+  resourceId: string;
+  resourceTitle?: string;
+}
+
+/**
+ * The Send to menu. Each group renders only when the app supplies it; the
+ * agent link is added on its own for agent-readable resources.
+ */
+export interface ShareSendTo {
+  /** Open the resource in Claude, Claude Code, or Codex with a prompt. */
+  openInAgent?: (destination: AgentShareDestination) => void;
+  /** Resource-specific destinations, between the agents and the copy items. */
+  items?: ShareSendToItem[];
+  copyAgentPrompt?: () => unknown;
+  openMcpSettings?: () => void;
+}
+
+export interface ShareButtonActionHandle {
+  open: (tab?: string) => void;
+}
+
 type Visibility = ShareButtonVisibility;
 type Role = ShareButtonRole;
 type HideInSearchControl = NonNullable<ShareButtonProps["hideInSearchControl"]>;
@@ -160,16 +285,10 @@ type OrgMemberSearch = ShareButtonOrgMemberSearch;
 
 type Share = ShareButtonShare;
 
+const STAGED_EMAIL = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
+const USER_SHARE_PRINCIPAL = /^[^\s@]+@[^\s@]+$/;
 const BUTTON_BASE =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0";
-const BUTTON_PRIMARY_ICON = cn(
-  BUTTON_BASE,
-  "size-9 shrink-0 bg-primary p-0 text-primary-foreground hover:bg-primary/90",
-);
-const BUTTON_GHOST_ICON = cn(
-  BUTTON_BASE,
-  "h-7 w-7 p-0 text-muted-foreground hover:bg-accent hover:text-accent-foreground",
-);
 const SHARE_SECTION_LABEL = "text-xs font-medium text-muted-foreground";
 const SHARE_POPOVER_SURFACE =
   "border border-border bg-popover text-popover-foreground";
@@ -186,23 +305,23 @@ const VIS_META: Record<
   }
 > = {
   private: {
-    labelKey: "agentChat.share.private",
+    labelKey: "agentChat.share.onlyPeopleInvited",
     descriptionKey: "agentChat.share.privateDescription",
-    defaultLabel: "Private",
+    defaultLabel: "Only people invited",
     defaultDescription: "Only people with access can view",
     Icon: IconLock,
   },
   org: {
-    labelKey: "agentChat.share.organization",
+    labelKey: "agentChat.share.anyoneInOrganization",
     descriptionKey: "agentChat.share.organizationDescription",
-    defaultLabel: "Organization",
+    defaultLabel: "Anyone in your organization",
     defaultDescription: "Anyone in your organization can view",
     Icon: IconUsersGroup,
   },
   public: {
-    labelKey: "agentChat.share.public",
+    labelKey: "agentChat.share.anyoneWithLink",
     descriptionKey: "agentChat.share.publicDescription",
-    defaultLabel: "Public",
+    defaultLabel: "Anyone with the link",
     defaultDescription: "Anyone with the link can view",
     Icon: IconWorld,
   },
@@ -214,6 +333,7 @@ function visibilityMeta(
   visibility: Visibility,
   t: ShareTranslate,
   copy?: ShareButtonProps["visibilityCopy"],
+  organizationName?: string | null,
 ): { label: string; description: string; Icon: typeof IconLock } {
   const base = VIS_META[visibility];
   const override = copy?.[visibility];
@@ -221,9 +341,14 @@ function visibilityMeta(
     Icon: base.Icon,
     label:
       override?.label ??
-      t(base.labelKey, {
-        defaultValue: base.defaultLabel,
-      }),
+      (visibility === "org" && organizationName
+        ? t("agentChat.share.anyoneAtOrganization", {
+            defaultValue: "Anyone at {{organization}}",
+            organization: organizationName,
+          })
+        : t(base.labelKey, {
+            defaultValue: base.defaultLabel,
+          })),
     description:
       override?.description ??
       t(base.descriptionKey, {
@@ -234,6 +359,8 @@ function visibilityMeta(
 
 // A scoped host session cannot grant the admin role, so it is not offered.
 const BASIC_SHARING_ROLES: readonly Role[] = ["viewer", "commenter", "editor"];
+// set-resource-visibility refuses more for anyone with the link.
+const LINK_ROLES: readonly Role[] = ["viewer", "commenter"];
 
 function allowedRolesFor(
   props: Pick<ShareButtonProps, "allowedRoles" | "basicSharingOnly">,
@@ -246,34 +373,24 @@ function allowedRolesFor(
 
 function roleOptions(
   t: ShareTranslate,
-): Array<{ value: Role; label: string; description: string }> {
+): Array<{ value: Role; label: string; description?: string }> {
   return [
     {
       value: "viewer",
-      label: t("agentChat.share.viewer", { defaultValue: "Viewer" }),
-      description: t("agentChat.share.viewerDescription", {
-        defaultValue: "Can view",
-      }),
+      label: t("agentChat.share.canView", { defaultValue: "Can view" }),
     },
     {
       value: "commenter",
-      label: t("agentChat.share.commenter", { defaultValue: "Commenter" }),
-      description: t("agentChat.share.commenterDescription", {
-        defaultValue: "Can view and add comments",
-      }),
+      label: t("agentChat.share.canComment", { defaultValue: "Can comment" }),
     },
     {
       value: "editor",
-      label: t("agentChat.share.editor", { defaultValue: "Editor" }),
-      description: t("agentChat.share.editorDescription", {
-        defaultValue: "Can edit",
-      }),
+      label: t("agentChat.share.canEdit", { defaultValue: "Can edit" }),
     },
     {
       value: "admin",
-      label: t("agentChat.share.admin", { defaultValue: "Admin" }),
-      description: t("agentChat.share.adminDescription", {
-        defaultValue: "Can edit and manage access",
+      label: t("agentChat.share.canManageAccess", {
+        defaultValue: "Can manage access",
       }),
     },
   ];
@@ -283,7 +400,7 @@ function roleMeta(
   role: Role,
   t: ShareTranslate,
   copy?: ShareButtonProps["roleCopy"],
-): { value: Role; label: string; description: string } {
+): { value: Role; label: string; description?: string } {
   const options = roleOptions(t);
   const base = options.find((option) => option.value === role) ?? options[0];
   const override = copy?.[role];
@@ -309,16 +426,64 @@ function isShareNestedOverlayTarget(target: EventTarget | null): boolean {
 
 function handleSharePopoverInteractOutside(
   event: SharePopoverInteractOutsideEvent,
+  focusReturn: SharePanelFocusReturn,
 ) {
   const originalTarget = event.detail.originalEvent.target;
   if (isShareNestedOverlayTarget(originalTarget)) {
     event.preventDefault();
+    return;
   }
+  focusReturn.dismissedOutside = true;
+}
+
+interface SharePanelFocusReturn {
+  opener: HTMLElement | null;
+  dismissedOutside: boolean;
+  pendingInvite: HTMLElement | null;
+}
+
+// Focus the invite field here rather than with `autoFocus`: an input that took
+// focus during mount would be what Radix restores on close instead of the
+// opener. The opener is remembered because a panel opened through its handle
+// has no Radix trigger to restore focus to.
+function focusInviteOnOpen(
+  event: Event,
+  focusInvite: boolean | undefined,
+  focusReturn: SharePanelFocusReturn,
+) {
+  event.preventDefault();
+  if (!focusInvite) return;
+  focusReturn.opener =
+    document.activeElement instanceof HTMLElement &&
+    document.activeElement !== document.body
+      ? document.activeElement
+      : null;
+  focusReturn.dismissedOutside = false;
+  const content = event.currentTarget as HTMLElement | null;
+  const invite = content?.querySelector<HTMLInputElement>(
+    'input[role="combobox"]',
+  );
+  // The field renders only once manage rights load; the effect in
+  // ShareButton finishes the job then.
+  focusReturn.pendingInvite = invite ? null : content;
+  (invite ?? content)?.focus();
+}
+
+function returnFocusToOpener(
+  event: Event,
+  focusInvite: boolean | undefined,
+  focusReturn: SharePanelFocusReturn,
+) {
+  const { opener, dismissedOutside } = focusReturn;
+  focusReturn.opener = null;
+  focusReturn.pendingInvite = null;
+  if (!focusInvite || dismissedOutside || !opener?.isConnected) return;
+  event.preventDefault();
+  opener.focus();
 }
 
 export function ShareButton(props: ShareButtonProps) {
   const t = useT();
-  const hasShareModes = Boolean(props.agentTabContent);
   const [isSmallScreen, setIsSmallScreen] = useState(false);
   useEffect(() => {
     if (!props.mobileSheet) return;
@@ -328,59 +493,141 @@ export function ShareButton(props: ShareButtonProps) {
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, [props.mobileSheet]);
+  const focusReturn = useRef<SharePanelFocusReturn>({
+    opener: null,
+    dismissedOutside: false,
+    pendingInvite: null,
+  });
   const controller = useShareButtonController({
     resourceType: props.resourceType,
     resourceId: props.resourceId,
     defaultOpen: props.defaultOpen,
+    linkOnly: props.linkOnly,
     onOpenChange: props.onOpenChange,
     onShareSuccess: props.onShareSuccess,
     shareTabs: props.shareTabs,
     shareUrl: props.shareUrl,
     allowedRoles: allowedRolesFor(props),
     hideInSearchControl: props.hideInSearchControl,
+    confirmVisibility: props.confirmVisibility,
+    confirmOrgVisibility: props.confirmOrganization,
   });
   useEffect(() => {
-    if (!controller.open || !hasShareModes) return;
-    const timer = window.setTimeout(() => {
-      document
-        .querySelector<HTMLElement>(
-          '[data-agent-native-share-overlay] [role="tab"][aria-selected="true"]',
-        )
-        ?.focus();
-    }, 100);
-    return () => window.clearTimeout(timer);
-  }, [controller.open, hasShareModes, isSmallScreen]);
-  const triggerLabel = t("agentChat.share.share", { defaultValue: "Share" });
+    const content = focusReturn.current.pendingInvite;
+    if (!props.autoFocusInvite) {
+      focusReturn.current.pendingInvite = null;
+      return;
+    }
+    if (!controller.open || !controller.canManage || !content) return;
+    const invite = content.querySelector<HTMLInputElement>(
+      'input[role="combobox"]',
+    );
+    focusReturn.current.pendingInvite = null;
+    // Only while focus still sits where the open handler parked it: a click
+    // or key press since then is the person choosing somewhere else.
+    if (document.activeElement === content) invite?.focus();
+  }, [controller.open, controller.canManage, props.autoFocusInvite]);
+  const cancelPendingInviteFocus = () => {
+    focusReturn.current.pendingInvite = null;
+  };
+  const autoFocusHandlers = {
+    onEscapeKeyDown: (event: KeyboardEvent) => {
+      const input = document.activeElement;
+      if (
+        input instanceof HTMLInputElement &&
+        input.getAttribute("role") === "combobox" &&
+        input.getAttribute("aria-expanded") === "true"
+      ) {
+        event.preventDefault();
+        event.stopPropagation();
+        controller.setSuggestionsOpen(false);
+      }
+    },
+    onPointerDownCapture: cancelPendingInviteFocus,
+    onKeyDownCapture: cancelPendingInviteFocus,
+    onOpenAutoFocus: (event: Event) =>
+      focusInviteOnOpen(event, props.autoFocusInvite, focusReturn.current),
+    onCloseAutoFocus: (event: Event) =>
+      returnFocusToOpener(event, props.autoFocusInvite, focusReturn.current),
+    onInteractOutside: (event: SharePopoverInteractOutsideEvent) =>
+      handleSharePopoverInteractOutside(event, focusReturn.current),
+  };
+  useImperativeHandle(
+    props.actionRef,
+    () => ({
+      open: (tab) => {
+        controller.handleOpenChange(true);
+        if (tab) controller.handleShareTabChange(tab);
+      },
+    }),
+    [controller.handleOpenChange, controller.handleShareTabChange],
+  );
+  useEffect(() => {
+    const actionEvent = props.actionEvent;
+    if (!actionEvent) return;
+    const openFromAction = (event: Event) => {
+      const tab = (event as CustomEvent<{ tab?: unknown }>).detail.tab;
+      controller.handleOpenChange(true);
+      if (typeof tab === "string") controller.handleShareTabChange(tab);
+    };
+    window.addEventListener(actionEvent, openFromAction);
+    return () => window.removeEventListener(actionEvent, openFromAction);
+  }, [
+    props.actionEvent,
+    controller.handleOpenChange,
+    controller.handleShareTabChange,
+  ]);
+  // A caller that names the trigger by its access state (for example "Private")
+  // passes it here, so the accessible name and the visible label agree.
+  const triggerLabel =
+    props.triggerLabel ?? t("agentChat.share.share", { defaultValue: "Share" });
+  const shareUrl = props.shareUrl;
+  const quickCopy: ShareButtonProps["quickCopy"] =
+    props.quickCopy ??
+    (shareUrl
+      ? {
+          label: t("agentChat.share.copyLink", { defaultValue: "Copy link" }),
+          copiedLabel: t("agentChat.share.copied", { defaultValue: "Copied" }),
+          onCopy: async () => {
+            if (!(await writeClipboardText(shareUrl))) {
+              toast.error(
+                t("agentChat.share.copyLinkFailed", {
+                  defaultValue: "Couldn't copy the link.",
+                }),
+              );
+              return false;
+            }
+            trackEvent("share_link_copied", {
+              resource_type: props.resourceType,
+              resource_id: props.resourceId,
+              link_type: "share",
+            });
+            return true;
+          },
+        }
+      : undefined);
+  const plainQuickCopy = quickCopy?.appearance === "plain";
   const trigger = (
     <ShareTrigger
-      label={
-        props.quickCopy ? (
-          <span className="flex items-center gap-2">
-            <IconUserPlus aria-hidden="true" />
-            <span>{props.triggerContent ?? triggerLabel}</span>
-          </span>
-        ) : (
-          (props.triggerContent ?? triggerLabel)
-        )
-      }
+      label={props.triggerContent ?? triggerLabel}
       className={props.triggerClassName}
       aria-label={triggerLabel}
       title={triggerLabel}
-      intent={props.quickCopy ? "primary" : undefined}
-      emphasis={props.quickCopy ? "solid" : undefined}
+      intent={quickCopy && !plainQuickCopy ? "primary" : undefined}
+      emphasis={plainQuickCopy ? "ghost" : quickCopy ? "solid" : undefined}
     />
   );
   if (isSmallScreen) {
     return (
       <Sheet open={controller.open} onOpenChange={controller.handleOpenChange}>
-        {props.hideTrigger ? null : props.quickCopy ? (
+        {props.hideTrigger ? null : quickCopy ? (
           <JoinedShareControl
             trigger={<SheetTrigger asChild>{trigger}</SheetTrigger>}
-            copyLabel={props.quickCopy.label}
-            copiedLabel={props.quickCopy.copiedLabel}
-            onCopy={props.quickCopy.onCopy}
-            size={props.quickCopy.size}
-            className={props.quickCopy.className}
+            copyLabel={quickCopy.label}
+            copiedLabel={quickCopy.copiedLabel}
+            onCopy={quickCopy.onCopy}
+            appearance={quickCopy.appearance}
+            className={quickCopy.className}
           />
         ) : (
           <SheetTrigger asChild>{trigger}</SheetTrigger>
@@ -391,8 +638,7 @@ export function ShareButton(props: ShareButtonProps) {
           showClose={false}
           overlayClassName="z-[1999]"
           className="z-[2000] max-h-[90dvh] overflow-y-auto rounded-t-2xl p-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]"
-          onOpenAutoFocus={(event) => event.preventDefault()}
-          onInteractOutside={handleSharePopoverInteractOutside}
+          {...autoFocusHandlers}
         >
           <SheetTitle className="sr-only">{triggerLabel}</SheetTitle>
           <div
@@ -408,17 +654,19 @@ export function ShareButton(props: ShareButtonProps) {
     <Popover open={controller.open} onOpenChange={controller.handleOpenChange}>
       {props.hideTrigger ? (
         <PopoverAnchor asChild>
-          <span aria-hidden="true" className="fixed end-4 top-16 size-px" />
+          {props.anchor ?? (
+            <span aria-hidden="true" className="fixed end-4 top-16 size-px" />
+          )}
         </PopoverAnchor>
-      ) : props.quickCopy ? (
+      ) : quickCopy ? (
         <PopoverAnchor asChild>
           <JoinedShareControl
             trigger={<PopoverTrigger asChild>{trigger}</PopoverTrigger>}
-            copyLabel={props.quickCopy.label}
-            copiedLabel={props.quickCopy.copiedLabel}
-            onCopy={props.quickCopy.onCopy}
-            size={props.quickCopy.size}
-            className={props.quickCopy.className}
+            copyLabel={quickCopy.label}
+            copiedLabel={quickCopy.copiedLabel}
+            onCopy={quickCopy.onCopy}
+            appearance={quickCopy.appearance}
+            className={quickCopy.className}
           />
         </PopoverAnchor>
       ) : (
@@ -427,14 +675,15 @@ export function ShareButton(props: ShareButtonProps) {
       <PopoverContent
         align="end"
         sideOffset={6}
+        aria-label={triggerLabel}
+        {...(props.popoverProps ?? {})}
         data-agent-native-share-overlay=""
         className={cn(
-          "z-[2000] w-[360px] max-w-[calc(100vw-1rem)] rounded-lg p-3 shadow-lg",
+          "z-[2000] max-h-[var(--radix-popover-content-available-height)] w-[384px] max-w-[calc(100vw-1rem)] overflow-y-auto rounded-lg p-4 shadow-lg",
           SHARE_POPOVER_SURFACE,
           props.popoverClassName,
         )}
-        onOpenAutoFocus={(event) => event.preventDefault()}
-        onInteractOutside={handleSharePopoverInteractOutside}
+        {...autoFocusHandlers}
       >
         <SharePanel {...props} controller={controller} />
       </PopoverContent>
@@ -450,44 +699,17 @@ function SharePanel(
   const t = useT();
   const { controller } = props;
   const {
-    inviteEmail,
-    setInviteEmail: onInviteEmailChange,
     activeShareTab,
     handleShareTabChange,
     data,
-    policy,
     visibility,
     canManage,
-    role,
-    setRole,
-    notifyPeople,
-    setNotifyPeople,
-    shareMessage,
-    setShareMessage,
-    messageOpen,
-    setMessageOpen,
     shareError,
-    setShareError,
-    suggestionsOpen,
-    setSuggestionsOpen,
-    inFlight,
-    memberSearch,
-    memberSuggestions,
-    groupSuggestions,
-    selectGroup,
-    knownMembers,
-    shares,
-    handleVisibility,
     handleHideInSearch,
-    handleAdd,
-    handleChangeRole,
-    handleRemove,
   } = controller;
-  const hasInviteEmail = inviteEmail.trim().length > 0;
 
-  const loadFailed = controller.sharesQuery.isError && data === undefined;
+  const loadFailed = controller.sharesQuery.isError;
   const isLoading = !loadFailed && data === undefined;
-  const meta = visibilityMeta(visibility, t, props.visibilityCopy);
   const peopleAccessLabel =
     props.peopleAccessLabel ??
     t("agentChat.share.peopleWithAccess", {
@@ -503,55 +725,96 @@ function SharePanel(
         resourceId={props.resourceId}
       />
     ) : null;
-  const shareLinks = (
-    <>
-      {props.shareUrl ? (
-        <CopyLinkField
-          value={props.shareUrl}
-          label={props.shareUrlLabel}
-          description={props.shareUrlDescription}
-          resourceType={props.resourceType}
-          resourceId={props.resourceId}
-          linkType="share"
-        />
-      ) : props.shareUrlPlaceholder ? (
-        <div className="mb-3 rounded-md border border-dashed border-border bg-muted/20 px-3 py-2 text-xs text-muted-foreground">
-          {props.shareUrlLabel ? (
-            <div className="mb-0.5 font-medium text-foreground">
-              {props.shareUrlLabel}
-            </div>
-          ) : null}
-          {props.shareUrlPlaceholder}
-        </div>
-      ) : null}
-
-      {props.secondaryShareUrl ? (
-        <CopyLinkField
-          value={props.secondaryShareUrl}
-          label={props.secondaryShareUrlLabel}
-          description={props.secondaryShareUrlDescription}
-          resourceType={props.resourceType}
-          resourceId={props.resourceId}
-          linkType="secondary"
-        />
-      ) : null}
-    </>
+  const footer = (
+    <ShareFooter
+      {...props}
+      agentReadable={
+        !props.linkOnly &&
+        !props.basicSharingOnly &&
+        !loadFailed &&
+        data?.agentReadable === true
+      }
+      agentRead={props.linkOnly || loadFailed ? undefined : data?.agentRead}
+    />
   );
-  const showShareLinks =
-    (props.showShareLinks ?? true) &&
-    (Boolean(props.shareUrl) ||
-      Boolean(props.shareUrlPlaceholder) ||
-      Boolean(props.secondaryShareUrl));
-  const shareUrlPlacement = props.shareUrlPlacement ?? "top";
   const extraTabs = props.shareTabs?.tabs ?? [];
   const hasTabs = extraTabs.length > 0;
   const shareTabLabel =
     props.shareTabs?.shareLabel ??
     t("agentChat.share.shareLink", { defaultValue: "Share link" });
 
-  const sharePanel = loadFailed ? (
-    <div>
-      {showShareLinks && shareUrlPlacement === "top" ? shareLinks : null}
+  const peopleContent = (
+    <>
+      <SharePeopleInvite
+        controller={controller}
+        basicSharingOnly={props.basicSharingOnly}
+        roleCopy={props.roleCopy}
+        allowedRoles={allowedRolesFor(props)}
+        invitePlaceholder={props.invitePlaceholder}
+        stagedInvites={props.stagedInvites}
+      />
+
+      {accessRequests}
+
+      <section className="flex flex-col gap-1.5">
+        <div className={SHARE_SECTION_LABEL}>{peopleAccessLabel}</div>
+        <SharePeopleList
+          controller={controller}
+          roleCopy={props.roleCopy}
+          allowedRoles={allowedRolesFor(props)}
+          roleMenu={props.roleMenu}
+        />
+      </section>
+
+      {shareError && !canManage ? (
+        <div
+          role="alert"
+          className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+        >
+          {shareError}
+        </div>
+      ) : null}
+    </>
+  );
+  const generalAccessContent = (
+    <section className="flex flex-col gap-1.5">
+      <div className={SHARE_SECTION_LABEL}>{generalAccessLabel}</div>
+      <ShareGeneralAccessRow
+        controller={controller}
+        visibilityCopy={props.visibilityCopy}
+        confirmDetail={props.visibilityConfirmDetail}
+        roleCopy={props.roleCopy}
+        allowedRoles={allowedRolesFor(props)}
+        details={props.generalAccessExtras?.(controller)}
+      >
+        {visibility === "org" && props.hideInSearchControl ? (
+          <AdvancedAccessPopover
+            control={props.hideInSearchControl}
+            canManage={canManage}
+            onToggle={handleHideInSearch}
+          />
+        ) : null}
+        {visibility === "public" &&
+        props.publicFollowersLabel &&
+        (data?.publicFollowers ?? 0) > 0 ? (
+          <span>
+            {props.publicFollowersLabel(
+              data?.publicFollowers ?? 0,
+              data?.publicFollowersMore === true,
+            )}
+          </span>
+        ) : null}
+      </ShareGeneralAccessRow>
+    </section>
+  );
+
+  const sharePanel = props.linkOnly ? (
+    <div className="flex flex-col gap-4">
+      {props.accessNote}
+      {footer}
+    </div>
+  ) : loadFailed ? (
+    <div className="flex flex-col gap-4">
       <div
         role="alert"
         className="flex items-center justify-between gap-2 rounded-md border border-border bg-muted/30 px-3 py-2"
@@ -573,308 +836,42 @@ function SharePanel(
           {t("agentChat.common.retry")}
         </button>
       </div>
-      {showShareLinks && shareUrlPlacement === "bottom" ? shareLinks : null}
+      {footer}
     </div>
   ) : isLoading ? (
-    <div>
-      {showShareLinks ? (
-        <div className="mb-3 h-8 rounded-md bg-muted animate-pulse" />
-      ) : null}
-      <div className={cn("mb-1.5", SHARE_SECTION_LABEL)}>
-        {generalAccessLabel}
+    <div className="flex flex-col gap-4" aria-busy="true">
+      <Skeleton className="h-9 w-full" />
+      <div className="flex flex-col gap-1.5">
+        <div className={SHARE_SECTION_LABEL}>{peopleAccessLabel}</div>
+        <ShareRowSkeleton />
+        <ShareRowSkeleton />
       </div>
-      <div className="mb-3 h-8 rounded-md bg-muted animate-pulse" />
-      <div className={cn("mb-1.5", SHARE_SECTION_LABEL)}>
-        {peopleAccessLabel}
+      <div className="flex flex-col gap-1.5">
+        <div className={SHARE_SECTION_LABEL}>{generalAccessLabel}</div>
+        <ShareRowSkeleton />
       </div>
-      <div className="mb-3 h-8 rounded-md bg-muted animate-pulse" />
     </div>
   ) : (
-    <div className={props.agentTabContent ? "flex flex-col" : undefined}>
-      {showShareLinks && shareUrlPlacement === "top" ? shareLinks : null}
-
-      <div className={cn("mb-3", props.agentTabContent && "order-2")}>
-        {!props.agentTabContent ? (
-          <div className={cn("mb-1.5", SHARE_SECTION_LABEL)}>
-            {generalAccessLabel}
-          </div>
-        ) : null}
-        <div className="flex items-center gap-2">
-          <span
-            aria-hidden
-            className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground"
-          >
-            <meta.Icon size={12} strokeWidth={1.75} />
-          </span>
-          <div className="min-w-0 flex-1">
-            <VisibilitySelect
-              value={visibility}
-              onChange={handleVisibility}
-              disabled={!canManage}
-              sentenceTrigger={Boolean(props.agentTabContent)}
-              visibilityCopy={props.visibilityCopy}
-              allowPublic={policy.allowPublic}
-            />
-            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-              {!props.agentTabContent ? (
-                <span className="sr-only">{meta.description}</span>
-              ) : null}
-              {visibility === "org" && props.hideInSearchControl ? (
-                <AdvancedAccessPopover
-                  control={props.hideInSearchControl}
-                  canManage={canManage}
-                  onToggle={handleHideInSearch}
-                />
-              ) : null}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className={cn("mb-3 space-y-3", props.agentTabContent && "order-1")}>
-        {!props.agentTabContent ? (
-          <>
-            {accessRequests}
-            <div className={SHARE_SECTION_LABEL}>{peopleAccessLabel}</div>
-          </>
-        ) : null}
-        {canManage ? (
-          <div className="space-y-2">
-            <div className="flex items-stretch gap-1.5">
-              <MemberAutocomplete
-                value={inviteEmail}
-                open={suggestionsOpen && !props.basicSharingOnly}
-                onOpenChange={(open) => {
-                  if (!props.basicSharingOnly) setSuggestionsOpen(open);
-                }}
-                onValueChange={(next) => {
-                  onInviteEmailChange(next);
-                  if (shareError) setShareError(null);
-                }}
-                onSelectSuggestion={(suggestion) => {
-                  if (suggestion.principalType === "group") {
-                    selectGroup(suggestion);
-                  } else {
-                    onInviteEmailChange(suggestion.email);
-                  }
-                  setSuggestionsOpen(false);
-                  if (shareError) setShareError(null);
-                }}
-                onSubmit={handleAdd}
-                placeholder={
-                  policy.requireOrgMemberForUserShares
-                    ? t("agentChat.share.addPeopleOrganization", {
-                        defaultValue: "Add people from your organization",
-                      })
-                    : t("agentChat.share.addPeopleEmail", {
-                        defaultValue: policy.supportsGroupShares
-                          ? "Add people or groups"
-                          : "Add people by email",
-                      })
-                }
-                suggestions={[
-                  ...memberSuggestions.map((member) => ({
-                    ...member,
-                    principalType: "user" as const,
-                  })),
-                  ...(policy.supportsGroupShares
-                    ? groupSuggestions.map((group) => ({
-                        ...group,
-                        principalType: "group" as const,
-                      }))
-                    : []),
-                ]}
-                search={memberSearch}
-                trailing={
-                  <RoleSelect
-                    value={role}
-                    onChange={setRole}
-                    roleCopy={props.roleCopy}
-                    allowedRoles={allowedRolesFor(props)}
-                  />
-                }
-              />
-              <button
-                type="button"
-                onClick={handleAdd}
-                disabled={!hasInviteEmail}
-                aria-label={t("agentChat.share.add", { defaultValue: "Add" })}
-                title={t("agentChat.share.add", { defaultValue: "Add" })}
-                className={BUTTON_PRIMARY_ICON}
-              >
-                <IconSend2 />
-              </button>
-            </div>
-            {shareError ? (
-              <div
-                role="alert"
-                className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive"
-              >
-                {shareError}
-              </div>
-            ) : null}
-            {hasInviteEmail ? (
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-foreground">
-                <label className="inline-flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    checked={notifyPeople}
-                    onChange={(e) => setNotifyPeople(e.target.checked)}
-                    className="h-4 w-4 rounded border-input accent-primary"
-                  />
-                  {t("agentChat.share.notifyPeople", {
-                    defaultValue: "Notify people",
-                  })}
-                </label>
-                {notifyPeople && !props.basicSharingOnly ? (
-                  <button
-                    type="button"
-                    aria-expanded={messageOpen}
-                    onClick={() => setMessageOpen(!messageOpen)}
-                    className="rounded-sm px-1 py-0.5 font-medium text-foreground underline decoration-border underline-offset-2 transition-colors hover:bg-accent hover:text-accent-foreground"
-                  >
-                    {messageOpen
-                      ? t("agentChat.share.hideMessage", {
-                          defaultValue: "Hide message",
-                        })
-                      : t("agentChat.share.addMessage", {
-                          defaultValue: "Add a message",
-                        })}
-                  </button>
-                ) : null}
-              </div>
-            ) : null}
-            {hasInviteEmail &&
-            notifyPeople &&
-            messageOpen &&
-            !props.basicSharingOnly ? (
-              <div className="rounded-md border border-border/70 bg-muted/20 p-2.5">
-                <textarea
-                  aria-label={t("agentChat.share.message", {
-                    defaultValue: "Message",
-                  })}
-                  placeholder={t("agentChat.share.messagePlaceholder", {
-                    defaultValue: "Add a short note (optional)",
-                  })}
-                  value={shareMessage}
-                  onChange={(event) => setShareMessage(event.target.value)}
-                  maxLength={500}
-                  rows={3}
-                  className="w-full resize-y rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
-                />
-              </div>
-            ) : null}
-          </div>
-        ) : null}
-
-        {props.agentTabContent ? (
-          <>
-            {accessRequests}
-            <div className={SHARE_SECTION_LABEL}>{peopleAccessLabel}</div>
-          </>
-        ) : null}
-        <ul className="flex list-none flex-col gap-1 p-0 m-0">
-          {data?.ownerEmail ? (
-            <li className="flex min-h-8 items-center gap-2 px-1.5 py-1 text-sm">
-              <Avatar
-                email={data.ownerEmail}
-                image={memberImage(data.ownerEmail, knownMembers)}
-                label={displayName(data.ownerEmail, knownMembers, t)}
-              />
-              <span className="flex-1 min-w-0 truncate">
-                {displayName(data.ownerEmail, knownMembers, t)}
-              </span>
-              <span className="text-xs text-muted-foreground">
-                {t("agentChat.share.owner", { defaultValue: "Owner" })}
-              </span>
-            </li>
-          ) : null}
-          {shares.map((s) => (
-            <li
-              key={keyOf(s)}
-              className={cn(
-                "flex min-h-8 items-center gap-2 px-1.5 py-1 text-sm",
-                inFlight.has(keyOf(s)) && "opacity-60",
-              )}
-            >
-              <Avatar
-                email={s.principalType === "user" ? s.principalId : undefined}
-                image={
-                  s.principalType === "user"
-                    ? memberImage(s.principalId, knownMembers)
-                    : undefined
-                }
-                label={principalLabel(s, knownMembers, t)}
-                org={s.principalType === "org"}
-                group={s.principalType === "group"}
-              />
-              <span className="flex-1 min-w-0 truncate">
-                {principalLabel(s, knownMembers, t)}
-              </span>
-              {canManage ? (
-                <RoleSelect
-                  value={s.role}
-                  onChange={(r) => handleChangeRole(s, r)}
-                  disabled={inFlight.has(keyOf(s))}
-                  plain
-                  roleCopy={props.roleCopy}
-                  allowedRoles={allowedRolesFor(props)}
-                />
-              ) : (
-                <span className="text-xs text-muted-foreground">
-                  {roleMeta(s.role, t, props.roleCopy).label}
-                </span>
-              )}
-              {canManage ? (
-                <button
-                  type="button"
-                  aria-label={t("agentChat.share.remove", {
-                    defaultValue: "Remove",
-                  })}
-                  onClick={() => handleRemove(s)}
-                  disabled={inFlight.has(keyOf(s))}
-                  className={BUTTON_GHOST_ICON}
-                >
-                  <IconTrash size={14} />
-                </button>
-              ) : null}
-            </li>
-          ))}
-          {!shares.length && !data?.ownerEmail ? (
-            <li className="px-1.5 py-1 text-sm text-muted-foreground">
-              {t("agentChat.share.noAccess", {
-                defaultValue: "No one has access yet.",
-              })}
-            </li>
-          ) : null}
-        </ul>
-      </div>
-
-      {shareError && !canManage ? (
-        <div
-          role="alert"
-          className="mb-3 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive"
-        >
-          {shareError}
-        </div>
-      ) : null}
-
-      {!props.agentTabContent && !props.basicSharingOnly ? (
-        <AgentShareSection
-          enabled={data?.agentReadable === true}
-          resourceType={props.resourceType}
-          resourceId={props.resourceId}
-          label={props.agentShareLabel}
-        />
-      ) : null}
+    <div className="flex flex-col gap-4">
+      {props.peopleFirst === false ? (
+        <>
+          {generalAccessContent}
+          {peopleContent}
+        </>
+      ) : (
+        <>
+          {peopleContent}
+          {generalAccessContent}
+        </>
+      )}
 
       {props.accessNote ? (
-        <div className="mb-3 rounded-md border border-border bg-muted/35 p-3 text-xs text-muted-foreground">
+        <div className="rounded-md border border-border bg-muted/35 p-3 text-xs text-muted-foreground">
           {props.accessNote}
         </div>
       ) : null}
 
-      {showShareLinks && shareUrlPlacement === "bottom" ? shareLinks : null}
+      {footer}
 
       {props.shareFooterContent}
     </div>
@@ -885,47 +882,6 @@ function SharePanel(
       {props.panelTitle}
     </h2>
   ) : null;
-  const shareOptionsLabel = t("agentChat.share.shareOptions", {
-    defaultValue: "Share options",
-  });
-
-  if (props.agentTabContent) {
-    const agentPanel = (
-      <div className="space-y-3">
-        {props.agentTabContent}
-        {!loadFailed && !isLoading && !props.basicSharingOnly ? (
-          <AgentShareSection
-            enabled={data?.agentReadable === true}
-            resourceType={props.resourceType}
-            resourceId={props.resourceId}
-            label={props.agentShareLabel}
-          />
-        ) : null}
-      </div>
-    );
-    return (
-      <div className="flex flex-col gap-3">
-        {panelTitle}
-        <ShareModeTabs
-          value={activeShareTab === "share" ? "people" : activeShareTab}
-          onValueChange={(value) =>
-            handleShareTabChange(value === "people" ? "share" : value)
-          }
-          listLabel={shareOptionsLabel}
-          peopleLabel={props.peopleTabLabel ?? t("agentChat.share.people")}
-          agentsLabel={props.agentsTabLabel ?? t("agentChat.share.agents")}
-          people={sharePanel}
-          agents={agentPanel}
-          extraTabs={extraTabs.map(({ value, label, content, disabled }) => ({
-            value,
-            label,
-            content,
-            disabled,
-          }))}
-        />
-      </div>
-    );
-  }
 
   if (!hasTabs) {
     return props.panelTitle ? (
@@ -956,10 +912,871 @@ function SharePanel(
       <ShareTabs
         value={activeTab}
         onValueChange={handleShareTabChange}
-        listLabel={shareOptionsLabel}
+        listLabel={t("agentChat.share.shareOptions", {
+          defaultValue: "Share options",
+        })}
         tabs={tabs}
       />
     </div>
+  );
+}
+
+function ShareRowSkeleton() {
+  return (
+    <div className="flex min-h-10 items-center gap-2.5 px-1 py-1">
+      <Skeleton className="size-7 shrink-0 rounded-full" />
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <Skeleton className="h-3.5 w-28" />
+        <Skeleton className="h-3 w-40" />
+      </div>
+      <Skeleton className="h-3.5 w-14" />
+    </div>
+  );
+}
+
+/** Copy link on the left, the Send to menu on the right. */
+function ShareFooter(
+  props: ShareButtonProps & {
+    agentReadable: boolean;
+    agentRead: ShareButtonSharesResponse["agentRead"];
+  },
+) {
+  const t = useT();
+  const sendTo = useAgentReadSendTo(props, props.agentRead);
+  const showLink = props.showShareLinks ?? true;
+  const copyLink =
+    showLink && props.shareUrl ? (
+      <CopyLinkButton
+        value={props.shareUrl}
+        title={props.shareUrlLabel}
+        resourceType={props.resourceType}
+        resourceId={props.resourceId}
+        onCopied={props.onLinkCopied}
+      />
+    ) : showLink && props.shareUrlPlaceholder ? (
+      <span className="min-w-0 text-xs text-muted-foreground">
+        {props.shareUrlPlaceholder}
+      </span>
+    ) : null;
+  const hasSendTo =
+    !props.hideSendTo &&
+    (Boolean(sendTo?.openInAgent) ||
+      Boolean(sendTo?.items?.length) ||
+      Boolean(sendTo?.copyAgentPrompt) ||
+      Boolean(sendTo?.openMcpSettings) ||
+      props.agentReadable);
+  if (!copyLink && !hasSendTo) return null;
+  return (
+    <div className="flex items-center justify-between gap-2">
+      {copyLink ?? <span />}
+      {hasSendTo ? (
+        <ShareSendToMenu
+          // A prepared agent link is scoped to one resource; never offer it
+          // for the next one this panel shows.
+          key={`${props.resourceType}:${props.resourceId}`}
+          resourceType={props.resourceType}
+          resourceId={props.resourceId}
+          sendTo={sendTo}
+          agentReadable={props.agentReadable}
+          agentLinkLabel={
+            props.agentShareLabel ??
+            t("agentChat.share.copyAgentLink", {
+              defaultValue: "Copy agent link",
+            })
+          }
+        />
+      ) : null}
+    </div>
+  );
+}
+
+/**
+ * Open in Claude, Claude Code and Codex, and Copy agent prompt, for any
+ * resource whose type names the MCP tool that reads it. An app that passes
+ * its own agent destinations keeps them.
+ */
+function useAgentReadSendTo(
+  props: ShareButtonProps,
+  agentRead: ShareButtonSharesResponse["agentRead"],
+): ShareSendTo | undefined {
+  const t = useT();
+  const locale = useOptionalLocale()?.locale;
+  if (props.basicSharingOnly) return undefined;
+  const sendTo = props.sendTo;
+  if (!agentRead || (sendTo?.openInAgent && sendTo.copyAgentPrompt)) {
+    return sendTo;
+  }
+  const prompt = () => {
+    const origin = window.location.origin;
+    return t("agentChat.share.agentReadPrompt", {
+      defaultValue:
+        'Read this {{label}}: {{url}}\n\nUse an available MCP connection for {{mcpUrl}} to call {{actions}} with {{idParam}} "{{id}}". Use my account\'s existing permissions.\n\nIf that connection is missing or signed out, ask me to connect it and sign in: {{connectUrl}}. After I confirm, retry the read. If the read is denied, tell me.',
+      label: agentRead.label,
+      url: props.shareUrl ?? window.location.href,
+      mcpUrl: new URL(appPath("/mcp"), origin).href,
+      connectUrl: new URL(appPath("/mcp/connect"), origin).href,
+      actions: new Intl.ListFormat(locale, { type: "disjunction" }).format(
+        agentRead.actions,
+      ),
+      idParam: agentRead.idParam,
+      id: props.resourceId,
+    });
+  };
+  // An app's own callback replaces only its own default.
+  return {
+    ...sendTo,
+    openInAgent:
+      sendTo?.openInAgent ??
+      ((destination) => {
+        trackEvent("agent_share_opened", {
+          resource_type: props.resourceType,
+          resource_id: props.resourceId,
+          destination,
+        });
+        if (props.onAgentShareHandoff) {
+          props.onAgentShareHandoff({
+            destination,
+            prompt: prompt(),
+            shareUrl: props.shareUrl ?? window.location.href,
+            resourceType: props.resourceType,
+            resourceId: props.resourceId,
+            ...(props.resourceTitle !== undefined
+              ? { resourceTitle: props.resourceTitle }
+              : {}),
+          });
+          return;
+        }
+        window.location.assign(buildAgentShareDeepLink(destination, prompt()));
+      }),
+    copyAgentPrompt:
+      sendTo?.copyAgentPrompt ??
+      (async () => {
+        if (!(await writeClipboardText(prompt()))) {
+          toast.error(
+            t("agentChat.share.copyAgentPromptFailed", {
+              defaultValue: "Couldn't copy the agent prompt.",
+            }),
+          );
+          return false;
+        }
+        trackEvent("share_link_copied", {
+          resource_type: props.resourceType,
+          resource_id: props.resourceId,
+          link_type: "agent_prompt",
+        });
+        toast.success(
+          t("agentChat.share.copiedAgentPrompt", {
+            defaultValue: "Copied agent prompt",
+          }),
+        );
+        return true;
+      }),
+  };
+}
+
+function CopyLinkButton({
+  value,
+  title,
+  resourceType,
+  resourceId,
+  onCopied,
+}: {
+  value: string;
+  title?: string | undefined;
+  resourceType: string;
+  resourceId: string;
+  onCopied?: (() => void) | undefined;
+}) {
+  const t = useT();
+  const [copied, setCopied] = useState(false);
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (resetTimer.current) clearTimeout(resetTimer.current);
+    },
+    [],
+  );
+  const copy = async () => {
+    const ok = await writeClipboardText(value);
+    if (!ok) {
+      toast.error(
+        t("agentChat.share.copyLinkFailed", {
+          defaultValue: "Couldn't copy the link.",
+        }),
+      );
+      return;
+    }
+    trackEvent("share_link_copied", {
+      resource_type: resourceType,
+      resource_id: resourceId,
+      link_type: "share",
+    });
+    setCopied(true);
+    onCopied?.();
+    if (resetTimer.current) clearTimeout(resetTimer.current);
+    resetTimer.current = setTimeout(() => setCopied(false), 1600);
+  };
+  return (
+    <Button
+      type="button"
+      variant="outline"
+      size="sm"
+      title={title}
+      onClick={() => void copy()}
+    >
+      {copied ? (
+        <IconCheck aria-hidden="true" />
+      ) : (
+        <IconLink aria-hidden="true" />
+      )}
+      {copied
+        ? t("agentChat.share.copied", { defaultValue: "Copied" })
+        : t("agentChat.share.copyLink", { defaultValue: "Copy link" })}
+    </Button>
+  );
+}
+
+type AgentLinkState =
+  | { status: "idle" }
+  | { status: "pending" }
+  | { status: "ready"; url: string; expiresAt: number | null }
+  | { status: "error" };
+
+function isAgentLinkStale(state: AgentLinkState): boolean {
+  return state.status === "ready" && isAgentLinkExpiring(state.expiresAt);
+}
+
+/**
+ * Every way to hand this resource to something else: external agents, the
+ * app's own destinations, then the copyable agent prompt and link.
+ */
+function ShareSendToMenu({
+  resourceType,
+  resourceId,
+  sendTo,
+  agentReadable,
+  agentLinkLabel,
+}: {
+  resourceType: string;
+  resourceId: string;
+  sendTo: ShareSendTo | undefined;
+  agentReadable: boolean;
+  agentLinkLabel: string;
+}) {
+  const t = useT();
+  const createAgentLink = useActionMutation<
+    { contextUrl?: string; expiresAt?: string },
+    { resourceType: string; resourceId: string }
+  >("create-agent-resource-link");
+  const [agentLink, setAgentLink] = useState<AgentLinkState>({
+    status: "idle",
+  });
+  const loadAgentLink = () => {
+    setAgentLink({ status: "pending" });
+    createAgentLink.mutate(
+      { resourceType, resourceId },
+      {
+        onSuccess: (result) => {
+          setAgentLink(
+            result.contextUrl
+              ? {
+                  status: "ready",
+                  url: result.contextUrl,
+                  expiresAt: agentLinkExpiresAt(result.expiresAt),
+                }
+              : { status: "error" },
+          );
+        },
+        onError: () => setAgentLink({ status: "error" }),
+      },
+    );
+  };
+  const copyAgentLink = async (url: string) => {
+    if (!(await writeClipboardText(url))) {
+      toast.error(
+        t("agentChat.share.copyAgentLinkFailed", {
+          defaultValue: "Couldn't copy the agent link.",
+        }),
+      );
+      return;
+    }
+    trackEvent("share_link_copied", {
+      resource_type: resourceType,
+      resource_id: resourceId,
+      link_type: "agent_context",
+    });
+    toast.success(
+      t("agentChat.share.copiedAgentLink", {
+        defaultValue: "Copied agent link",
+      }),
+    );
+  };
+  const agentDestinations: Array<{
+    destination: AgentShareDestination;
+    label: string;
+  }> = sendTo?.openInAgent
+    ? [
+        {
+          destination: "claude",
+          label: t("agentChat.share.openInClaude", {
+            defaultValue: "Open in Claude",
+          }),
+        },
+        {
+          destination: "claude-code",
+          label: t("agentChat.share.openInClaudeCode", {
+            defaultValue: "Open in Claude Code",
+          }),
+        },
+        {
+          destination: "codex",
+          label: t("agentChat.share.openInCodex", {
+            defaultValue: "Open in Codex",
+          }),
+        },
+      ]
+    : [];
+  const appItems = sendTo?.items ?? [];
+  const hasCopyGroup =
+    Boolean(sendTo?.copyAgentPrompt) ||
+    agentReadable ||
+    Boolean(sendTo?.openMcpSettings);
+  return (
+    <DropdownMenu
+      onOpenChange={(open) => {
+        if (
+          open &&
+          agentReadable &&
+          (agentLink.status === "idle" || isAgentLinkStale(agentLink))
+        ) {
+          loadAgentLink();
+        }
+      }}
+    >
+      <DropdownMenuTrigger asChild>
+        <Button type="button" variant="ghost" size="sm">
+          {t("agentChat.share.sendTo", { defaultValue: "Send to" })}
+          <IconChevronDown aria-hidden="true" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align="end"
+        data-agent-native-share-overlay=""
+        className={cn(SHARE_NESTED_OVERLAY_Z, "min-w-48 p-1")}
+      >
+        {agentDestinations.map(({ destination, label }) => (
+          <DropdownMenuItem
+            key={destination}
+            onSelect={() => sendTo?.openInAgent?.(destination)}
+          >
+            {label}
+          </DropdownMenuItem>
+        ))}
+        {agentDestinations.length > 0 && appItems.length > 0 ? (
+          <DropdownMenuSeparator />
+        ) : null}
+        {appItems.map((item) => (
+          <DropdownMenuItem
+            key={item.id}
+            disabled={item.disabled ?? false}
+            onSelect={item.onSelect}
+          >
+            {item.label}
+          </DropdownMenuItem>
+        ))}
+        {(agentDestinations.length > 0 || appItems.length > 0) &&
+        hasCopyGroup ? (
+          <DropdownMenuSeparator />
+        ) : null}
+        {sendTo?.copyAgentPrompt ? (
+          <DropdownMenuItem onSelect={() => void sendTo.copyAgentPrompt?.()}>
+            {t("agentChat.share.copyAgentPrompt", {
+              defaultValue: "Copy agent prompt",
+            })}
+          </DropdownMenuItem>
+        ) : null}
+        {agentReadable ? (
+          <DropdownMenuItem
+            disabled={agentLink.status === "pending"}
+            onSelect={(event) => {
+              if (
+                agentLink.status === "ready" &&
+                !isAgentLinkStale(agentLink)
+              ) {
+                void copyAgentLink(agentLink.url);
+                return;
+              }
+              event.preventDefault();
+              if (agentLink.status !== "pending") loadAgentLink();
+            }}
+          >
+            {agentLink.status === "pending"
+              ? t("agentChat.share.preparingAgentLink", {
+                  defaultValue: "Preparing agent link...",
+                })
+              : agentLink.status === "error"
+                ? t("agentChat.share.retryAgentLinkItem", {
+                    defaultValue: "Retry agent link",
+                  })
+                : agentLinkLabel}
+          </DropdownMenuItem>
+        ) : null}
+        {sendTo?.openMcpSettings ? (
+          <DropdownMenuItem onSelect={() => sendTo.openMcpSettings?.()}>
+            {t("agentChat.share.mcpServerSettings", {
+              defaultValue: "MCP server settings",
+            })}
+          </DropdownMenuItem>
+        ) : null}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+export interface SharePeopleControlProps {
+  controller: ShareButtonController;
+  roleCopy?: ShareButtonProps["roleCopy"] | undefined;
+  allowedRoles?: readonly ShareButtonRole[] | undefined;
+}
+
+/**
+ * The add-people field (member and group suggestions, role, notify and
+ * message) of the share panel. Renders nothing unless the user can manage
+ * access. Apps that compose their own sharing surface reuse it with
+ * `useShareButtonController`, next to `ShareGeneralAccessRow` and
+ * `SharePeopleList`.
+ */
+export function SharePeopleInvite({
+  controller,
+  basicSharingOnly,
+  roleCopy,
+  allowedRoles,
+  invitePlaceholder,
+  stagedInvites,
+}: SharePeopleControlProps & {
+  basicSharingOnly?: boolean | undefined;
+  invitePlaceholder?: string | undefined;
+  stagedInvites?: boolean | undefined;
+}) {
+  const t = useT();
+  const [staged, setStaged] = useState<string[]>([]);
+  const {
+    inviteEmail,
+    setInviteEmail: onInviteEmailChange,
+    policy,
+    canManage,
+    role,
+    setRole,
+    notifyPeople,
+    setNotifyPeople,
+    shareMessage,
+    setShareMessage,
+    messageOpen,
+    setMessageOpen,
+    shareError,
+    setShareError,
+    suggestionsOpen,
+    setSuggestionsOpen,
+    memberSearch,
+    memberSuggestions,
+    groupSuggestions,
+    agentSuggestions,
+    selectGroup,
+    selectedGroup,
+    selectedAgent,
+    selectAgent,
+    handleAdd,
+    data,
+  } = controller;
+  const canAddTyped =
+    selectedGroup !== null ||
+    selectedAgent !== null ||
+    USER_SHARE_PRINCIPAL.test(inviteEmail.trim());
+  const hasInvitees = stagedInvites ? staged.length > 0 : canAddTyped;
+  const stage = (email: string) => {
+    const next = email.trim().toLowerCase();
+    if (!STAGED_EMAIL.test(next)) return false;
+    setStaged((previous) =>
+      previous.includes(next) ? previous : [...previous, next],
+    );
+    onInviteEmailChange("");
+    return true;
+  };
+  const shareStaged = () => {
+    const restoreFailed = (email: string) =>
+      setStaged((previous) =>
+        previous.includes(email) ? previous : [...previous, email],
+      );
+    for (const email of staged) handleAdd(email, { onFailed: restoreFailed });
+    setStaged([]);
+  };
+  const orgHasAgents = (data?.agents?.length ?? 0) > 0;
+  return (
+    <>
+      {canManage ? (
+        <div className="space-y-2">
+          <div className="flex items-start gap-1.5">
+            <MemberAutocomplete
+              value={inviteEmail}
+              open={suggestionsOpen && !basicSharingOnly}
+              onOpenChange={(open) => {
+                if (!basicSharingOnly) setSuggestionsOpen(open);
+              }}
+              onValueChange={(next) => {
+                onInviteEmailChange(next);
+                if (shareError) setShareError(null);
+              }}
+              onSelectSuggestion={(suggestion) => {
+                if (suggestion.principalType === "group") {
+                  selectGroup(suggestion);
+                } else if (suggestion.principalType === "agent") {
+                  selectAgent(suggestion);
+                } else if (!stagedInvites || !stage(suggestion.email)) {
+                  onInviteEmailChange(suggestion.email);
+                }
+                setSuggestionsOpen(false);
+                if (shareError) setShareError(null);
+              }}
+              onSubmit={() => {
+                if (stagedInvites && stage(inviteEmail)) return;
+                if (canAddTyped) handleAdd();
+              }}
+              leading={
+                staged.length > 0
+                  ? staged.map((email) => (
+                      <span
+                        key={email}
+                        className="inline-flex shrink-0 items-center gap-1 rounded bg-muted px-1.5 py-0.5 text-xs text-foreground"
+                      >
+                        {email}
+                        <button
+                          type="button"
+                          aria-label={t("agentChat.share.removeInvitee", {
+                            email,
+                            defaultValue: "Remove {{email}}",
+                          })}
+                          onClick={() =>
+                            setStaged((previous) =>
+                              previous.filter((value) => value !== email),
+                            )
+                          }
+                          className="text-muted-foreground hover:text-foreground"
+                        >
+                          <IconX size={12} aria-hidden />
+                        </button>
+                      </span>
+                    ))
+                  : null
+              }
+              placeholder={
+                staged.length > 0
+                  ? ""
+                  : (invitePlaceholder ??
+                    (orgHasAgents
+                      ? t("agentChat.share.addPeopleOrAgents", {
+                          defaultValue: "Add people or agents",
+                        })
+                      : policy.requireOrgMemberForUserShares
+                        ? t("agentChat.share.addPeopleOrganization", {
+                            defaultValue: "Add people from your organization",
+                          })
+                        : t("agentChat.share.addPeopleEmail", {
+                            defaultValue: policy.supportsGroupShares
+                              ? "Add people or groups"
+                              : "Add people by email",
+                          })))
+              }
+              suggestions={[
+                ...memberSuggestions.map((member) => ({
+                  ...member,
+                  principalType: "user" as const,
+                })),
+                ...(policy.supportsGroupShares
+                  ? groupSuggestions.map((group) => ({
+                      ...group,
+                      principalType: "group" as const,
+                    }))
+                  : []),
+                ...agentSuggestions.map((agent) => ({
+                  ...agent,
+                  principalType: "agent" as const,
+                })),
+              ]}
+              shares={data?.shares ?? []}
+              search={memberSearch}
+              agentsUnavailable={data?.agentsUnavailable === true}
+              trailing={
+                <RoleSelect
+                  value={role}
+                  onChange={setRole}
+                  roleCopy={roleCopy}
+                  allowedRoles={allowedRoles}
+                />
+              }
+            />
+            <Button
+              type="button"
+              onClick={() => (stagedInvites ? shareStaged() : handleAdd())}
+              disabled={!hasInvitees}
+              className="shrink-0"
+            >
+              {stagedInvites
+                ? t("agentChat.share.share", { defaultValue: "Share" })
+                : t("agentChat.share.invite", { defaultValue: "Invite" })}
+            </Button>
+          </div>
+          {shareError ? (
+            <div
+              role="alert"
+              className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+            >
+              {shareError}
+            </div>
+          ) : null}
+          {hasInvitees && !selectedAgent ? (
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-foreground">
+              <label className="inline-flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={notifyPeople}
+                  onChange={(e) => setNotifyPeople(e.target.checked)}
+                  className="h-4 w-4 rounded border-input accent-primary"
+                />
+                {t("agentChat.share.notifyPeople", {
+                  defaultValue: "Notify people",
+                })}
+              </label>
+              {notifyPeople && !basicSharingOnly ? (
+                <button
+                  type="button"
+                  aria-expanded={messageOpen}
+                  onClick={() => setMessageOpen(!messageOpen)}
+                  className="rounded-sm px-1 py-0.5 font-medium text-foreground underline decoration-border underline-offset-2 transition-colors hover:bg-accent hover:text-accent-foreground"
+                >
+                  {messageOpen
+                    ? t("agentChat.share.hideMessage", {
+                        defaultValue: "Hide message",
+                      })
+                    : t("agentChat.share.addMessage", {
+                        defaultValue: "Add a message",
+                      })}
+                </button>
+              ) : null}
+            </div>
+          ) : null}
+          {hasInvitees &&
+          !selectedAgent &&
+          notifyPeople &&
+          messageOpen &&
+          !basicSharingOnly ? (
+            <div className="rounded-md border border-border/70 bg-muted/20 p-2.5">
+              <textarea
+                aria-label={t("agentChat.share.message", {
+                  defaultValue: "Message",
+                })}
+                placeholder={t("agentChat.share.messagePlaceholder", {
+                  defaultValue: "Add a short note (optional)",
+                })}
+                value={shareMessage}
+                onChange={(event) => setShareMessage(event.target.value)}
+                maxLength={500}
+                rows={3}
+                className="w-full resize-y rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
+              />
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+/**
+ * The owner and the people who have access, with role pickers and remove
+ * buttons for managers.
+ */
+export function SharePeopleList({
+  controller,
+  roleCopy,
+  allowedRoles,
+  roleMenu,
+}: SharePeopleControlProps & { roleMenu?: boolean | undefined }) {
+  const t = useT();
+  const {
+    data,
+    canManage,
+    inFlight,
+    knownMembers,
+    shares,
+    handleChangeRole,
+    handleRemove,
+  } = controller;
+  const ownerName = data?.ownerEmail
+    ? data.ownerDisplayName?.trim() ||
+      displayName(data.ownerEmail, knownMembers, t)
+    : "";
+  return (
+    <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
+      {data?.ownerEmail ? (
+        <SharePrincipalRow
+          avatar={
+            <Avatar
+              email={data.ownerEmail}
+              image={memberImage(data.ownerEmail, knownMembers)}
+              label={ownerName}
+            />
+          }
+          name={ownerName}
+          detail={ownerName === data.ownerEmail ? undefined : data.ownerEmail}
+          marker={
+            data.role === "owner"
+              ? t("agentChat.share.you", { defaultValue: "you" })
+              : undefined
+          }
+          trailing={
+            <span className="px-2 text-xs text-muted-foreground">
+              {t("agentChat.share.owner", { defaultValue: "Owner" })}
+            </span>
+          }
+        />
+      ) : null}
+      {shares.map((s) => {
+        const label = principalLabel(s, knownMembers, t);
+        const busy = inFlight.has(keyOf(s));
+        return (
+          <SharePrincipalRow
+            key={keyOf(s)}
+            busy={busy}
+            avatar={
+              <Avatar
+                email={
+                  s.principalType === "user" && !s.agent
+                    ? s.principalId
+                    : undefined
+                }
+                image={
+                  s.principalType === "user" && !s.agent
+                    ? memberImage(s.principalId, knownMembers)
+                    : undefined
+                }
+                label={label}
+                org={s.principalType === "org"}
+                group={s.principalType === "group"}
+                agent={s.agent}
+              />
+            }
+            name={label}
+            badge={
+              s.agent
+                ? t("agentChat.share.agentBadge", { defaultValue: "Agent" })
+                : undefined
+            }
+            detail={
+              s.principalType === "group"
+                ? t("agentChat.share.userGroup", {
+                    defaultValue: "User group",
+                  })
+                : s.principalType === "user" &&
+                    !s.agent &&
+                    s.principalId.includes("@") &&
+                    label !== s.principalId
+                  ? s.principalId
+                  : undefined
+            }
+            trailing={
+              canManage && roleMenu ? (
+                <RoleMenu
+                  value={s.role}
+                  onChange={(r) => handleChangeRole(s, r)}
+                  onRemove={() => handleRemove(s)}
+                  disabled={busy}
+                  roleCopy={roleCopy}
+                  allowedRoles={allowedRoles}
+                />
+              ) : canManage ? (
+                <RoleSelect
+                  value={s.role}
+                  onChange={(r) => handleChangeRole(s, r)}
+                  onRemove={() => handleRemove(s)}
+                  disabled={busy}
+                  plain
+                  roleCopy={roleCopy}
+                  allowedRoles={allowedRoles}
+                />
+              ) : (
+                <span className="px-2 text-xs text-muted-foreground">
+                  {roleMeta(s.role, t, roleCopy).label}
+                </span>
+              )
+            }
+          />
+        );
+      })}
+      {!shares.length && !data?.ownerEmail ? (
+        <li className="px-1 py-1 text-sm text-muted-foreground">
+          {t("agentChat.share.noAccess", {
+            defaultValue: "No one has access yet.",
+          })}
+        </li>
+      ) : null}
+      {data?.displayNamesUnavailable ? (
+        <li role="status" className="px-1 py-1 text-xs text-muted-foreground">
+          {t("agentChat.share.namesUnavailable", {
+            defaultValue: "Couldn't load names, so emails are shown.",
+          })}
+        </li>
+      ) : null}
+    </ul>
+  );
+}
+
+function SharePrincipalRow({
+  avatar,
+  name,
+  marker,
+  badge,
+  detail,
+  trailing,
+  busy,
+}: {
+  avatar: ReactNode;
+  name: string;
+  marker?: string | undefined;
+  badge?: string | undefined;
+  detail?: string | undefined;
+  trailing: ReactNode;
+  busy?: boolean | undefined;
+}) {
+  return (
+    <li
+      className={cn(
+        "flex min-h-10 items-center gap-2.5 py-1 ps-1 text-sm",
+        busy && "opacity-60",
+      )}
+    >
+      {avatar}
+      <div className="min-w-0 flex-1">
+        <div className="flex min-w-0 items-center gap-1.5">
+          <span className="truncate text-foreground">{name}</span>
+          {marker ? (
+            <span className="shrink-0 text-muted-foreground">{marker}</span>
+          ) : null}
+          {badge ? (
+            <Badge
+              variant="outline"
+              size="sm"
+              className="shrink-0 rounded-md text-muted-foreground"
+            >
+              {badge}
+            </Badge>
+          ) : null}
+        </div>
+        {detail ? (
+          <div className="truncate text-xs text-muted-foreground">{detail}</div>
+        ) : null}
+      </div>
+      {trailing}
+    </li>
   );
 }
 
@@ -1066,14 +1883,66 @@ interface MemberAutocompleteProps {
   onSubmit: () => void;
   placeholder: string;
   suggestions: ShareSuggestion[];
+  /** The principals who already have access, for the two titled result groups. */
+  shares: readonly Share[];
   search: OrgMemberSearch;
+  /** The org's agents could not be read, so none are suggested. */
+  agentsUnavailable?: boolean;
+  /** Rendered inside the field, before the input. */
+  leading?: ReactNode;
   /** Rendered inside the field, after the input. */
   trailing?: ReactNode;
 }
 
 type ShareSuggestion =
   | (OrgMember & { principalType: "user" })
-  | (ShareButtonGroup & { principalType: "group" });
+  | (ShareButtonGroup & { principalType: "group" })
+  | (ShareButtonAgent & { principalType: "agent" });
+
+function suggestionKey(suggestion: ShareSuggestion): string {
+  return suggestion.principalType === "group"
+    ? `group:${suggestion.id}`
+    : `${suggestion.principalType}:${suggestion.email}`;
+}
+
+/**
+ * The same principal addressed from the two sides of the dialog: a suggestion carries an
+ * email (or a group id), a share carries a principal id. Lower-cased email keys are the
+ * only thing both can agree on - an org member can be typed with any case.
+ */
+export function suggestionPrincipalKey(suggestion: ShareSuggestion): string {
+  return suggestion.principalType === "group"
+    ? `group:${suggestion.id}`
+    : `${suggestion.principalType}:${suggestion.email.trim().toLowerCase()}`;
+}
+
+export function sharePrincipalKey(share: Share): string {
+  if (share.principalType === "group") return `group:${share.principalId}`;
+  return `${share.agent ? "agent" : "user"}:${share.principalId.trim().toLowerCase()}`;
+}
+
+/**
+ * Splits invite results into two titled groups - "Already invited" and "Not invited
+ * to page". Order inside each group is the caller's, so the list stays stable while a
+ * reader types.
+ */
+export function groupSuggestionsByShareState(
+  suggestions: readonly ShareSuggestion[],
+  shares: readonly Share[],
+): Array<{ key: "already" | "not"; rows: ShareSuggestion[] }> {
+  const shared = new Set(shares.map(sharePrincipalKey));
+  const already: ShareSuggestion[] = [];
+  const rest: ShareSuggestion[] = [];
+  for (const suggestion of suggestions) {
+    (shared.has(suggestionPrincipalKey(suggestion)) ? already : rest).push(
+      suggestion,
+    );
+  }
+  return [
+    ...(already.length ? [{ key: "already" as const, rows: already }] : []),
+    ...(rest.length ? [{ key: "not" as const, rows: rest }] : []),
+  ];
+}
 
 function MemberAutocomplete({
   value,
@@ -1084,7 +1953,10 @@ function MemberAutocomplete({
   onSubmit,
   placeholder,
   suggestions,
+  shares,
   search,
+  agentsUnavailable,
+  leading,
   trailing,
 }: MemberAutocompleteProps) {
   const t = useT();
@@ -1096,6 +1968,16 @@ function MemberAutocomplete({
     activeIndex >= 0 && activeIndex < suggestions.length
       ? suggestions[activeIndex]
       : null;
+  const listOpen =
+    open &&
+    (suggestions.length > 0 ||
+      search.isLoading ||
+      Boolean(search.error) ||
+      value.trim().length > 0);
+
+  useEffect(() => {
+    if (!listOpen) setActiveIndex(-1);
+  }, [listOpen]);
 
   useEffect(() => {
     setActiveIndex(-1);
@@ -1113,6 +1995,70 @@ function MemberAutocomplete({
       .getElementById(optionId(listboxId, activeIndex))
       ?.scrollIntoView({ block: "nearest" });
   }, [activeIndex, listboxId]);
+
+  /**
+   * One row of the list. The index comes from the flat suggestion list, so keyboard
+   * navigation keeps working across the two titled groups.
+   */
+  function renderSuggestion(suggestion: ShareSuggestion) {
+    const index = suggestions.indexOf(suggestion);
+    const active = index === activeIndex;
+    return (
+      <div
+        key={suggestionKey(suggestion)}
+        id={optionId(listboxId, index)}
+        role="option"
+        aria-selected={active}
+        onMouseDown={(event) => event.preventDefault()}
+        onMouseEnter={() => setActiveIndex(index)}
+        onClick={() => chooseSuggestion(suggestion)}
+        className={cn(
+          "flex cursor-pointer select-none flex-col rounded-sm px-2 py-1.5 text-sm outline-none",
+          active
+            ? "bg-accent text-accent-foreground"
+            : "text-foreground hover:bg-accent hover:text-accent-foreground",
+        )}
+      >
+        <span className="flex items-center gap-2 truncate font-medium">
+          {suggestion.principalType === "group" ? (
+            <IconUsersGroup
+              aria-hidden
+              size={14}
+              strokeWidth={1.8}
+              className="shrink-0 text-muted-foreground"
+            />
+          ) : suggestion.principalType === "agent" ? (
+            <Avatar label={suggestion.name} agent className="size-6" />
+          ) : (
+            <Avatar
+              email={suggestion.email}
+              image={suggestion.image}
+              label={suggestion.name?.trim() || suggestion.email}
+              className="size-6"
+            />
+          )}
+          <span className="truncate">
+            {suggestion.principalType === "user"
+              ? suggestion.name?.trim() || suggestion.email
+              : suggestion.name}
+          </span>
+        </span>
+        {suggestion.principalType === "group" ? (
+          <span className="truncate text-xs text-muted-foreground">
+            {t("agentChat.share.userGroup", { defaultValue: "User group" })}
+          </span>
+        ) : suggestion.principalType === "agent" ? (
+          <span className="truncate text-xs text-muted-foreground">
+            {t("agentChat.share.agentBadge", { defaultValue: "Agent" })}
+          </span>
+        ) : suggestion.name?.trim() ? (
+          <span className="truncate text-xs text-muted-foreground">
+            {suggestion.email}
+          </span>
+        ) : null}
+      </div>
+    );
+  }
 
   const chooseSuggestion = (suggestion: ShareSuggestion) => {
     onSelectSuggestion(suggestion);
@@ -1156,7 +2102,7 @@ function MemberAutocomplete({
       return;
     }
 
-    if (event.key === "Escape" && open) {
+    if (event.key === "Escape" && listOpen) {
       event.preventDefault();
       event.stopPropagation();
       onOpenChange(false);
@@ -1176,219 +2122,160 @@ function MemberAutocomplete({
   };
 
   return (
-    <Popover open={open} onOpenChange={onOpenChange}>
-      <PopoverAnchor asChild>
-        <div className="flex h-9 min-w-0 flex-1 items-center overflow-hidden rounded-md border border-input bg-card focus-within:ring-1 focus-within:ring-ring">
-          <input
-            ref={inputRef}
-            type="text"
-            role="combobox"
-            aria-autocomplete="list"
-            aria-expanded={open}
-            aria-controls={open ? listboxId : undefined}
-            aria-activedescendant={
-              activeIndex >= 0 ? optionId(listboxId, activeIndex) : undefined
-            }
-            placeholder={placeholder}
-            value={value}
-            onChange={(event) => {
-              onValueChange(event.target.value);
-              onOpenChange(true);
-            }}
-            onFocus={() => onOpenChange(true)}
-            onBlur={() => {
-              setTimeout(() => {
-                if (document.activeElement !== inputRef.current) {
-                  onOpenChange(false);
-                }
-              }, 0);
-            }}
-            onKeyDown={handleKeyDown}
-            autoComplete="off"
-            className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
-          />
-          {search.isLoading ? (
-            <IconLoader2
-              aria-hidden
-              size={14}
-              strokeWidth={1.8}
-              className="me-2 shrink-0 animate-spin text-muted-foreground"
-            />
-          ) : null}
-          {trailing}
-        </div>
-      </PopoverAnchor>
-      <PopoverContent
-        align="start"
-        sideOffset={4}
-        data-agent-native-share-overlay=""
-        onOpenAutoFocus={(event) => event.preventDefault()}
+    <div className="min-w-0 flex-1">
+      <div
         className={cn(
-          SHARE_NESTED_OVERLAY_Z,
-          "w-[var(--radix-popper-anchor-width)] min-w-[18rem] rounded-md p-1 shadow-lg",
-          SHARE_POPOVER_SURFACE,
+          "flex min-w-0 flex-1 items-center overflow-hidden rounded-md border border-input bg-card focus-within:ring-1 focus-within:ring-ring",
+          leading ? "min-h-9 flex-wrap gap-1 ps-1.5" : "h-9",
         )}
       >
+        {leading}
+        <input
+          ref={inputRef}
+          type="text"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded={listOpen}
+          aria-controls={listOpen ? listboxId : undefined}
+          aria-activedescendant={
+            listOpen && activeIndex >= 0
+              ? optionId(listboxId, activeIndex)
+              : undefined
+          }
+          placeholder={placeholder}
+          value={value}
+          onChange={(event) => {
+            onValueChange(event.target.value);
+            onOpenChange(true);
+          }}
+          onFocus={() => onOpenChange(true)}
+          onBlur={() => {
+            setTimeout(() => {
+              if (document.activeElement !== inputRef.current) {
+                onOpenChange(false);
+              }
+            }, 0);
+          }}
+          onKeyDown={handleKeyDown}
+          autoComplete="off"
+          className="h-full min-w-0 flex-1 bg-transparent px-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+        />
+        {search.isLoading ? (
+          <IconLoader2
+            aria-hidden
+            size={14}
+            strokeWidth={1.8}
+            className="me-2 shrink-0 animate-spin text-muted-foreground"
+          />
+        ) : null}
+        {trailing}
+      </div>
+      {listOpen ? (
         <div
-          id={listboxId}
-          role="listbox"
-          className="max-h-56 overflow-y-auto overflow-x-hidden"
-          onScroll={handleScroll}
+          className={cn(
+            "mt-1 rounded-md border p-1 shadow-lg",
+            SHARE_POPOVER_SURFACE,
+          )}
         >
-          {suggestions.map((suggestion, index) => {
-            const active = index === activeIndex;
-            return (
+          <div
+            id={listboxId}
+            role="listbox"
+            className="max-h-56 overflow-y-auto overflow-x-hidden"
+            onScroll={handleScroll}
+          >
+            {groupSuggestionsByShareState(suggestions, shares).map((group) => (
               <div
-                key={`${suggestion.principalType}:${suggestion.principalType === "group" ? suggestion.id : suggestion.email}`}
-                id={optionId(listboxId, index)}
-                role="option"
-                aria-selected={active}
-                onMouseDown={(event) => event.preventDefault()}
-                onMouseEnter={() => setActiveIndex(index)}
-                onClick={() => chooseSuggestion(suggestion)}
-                className={cn(
-                  "flex cursor-pointer select-none flex-col rounded-sm px-2 py-1.5 text-sm outline-none",
-                  active
-                    ? "bg-accent text-accent-foreground"
-                    : "text-foreground hover:bg-accent hover:text-accent-foreground",
-                )}
+                key={group.key}
+                role="group"
+                aria-label={
+                  group.key === "already"
+                    ? t("agentChat.share.alreadyInvited", {
+                        defaultValue: "Already invited",
+                      })
+                    : t("agentChat.share.notInvitedToPage", {
+                        defaultValue: "Not invited to page",
+                      })
+                }
               >
-                <span className="flex items-center gap-2 truncate font-medium">
-                  {suggestion.principalType === "group" ? (
-                    <IconUsersGroup
-                      aria-hidden
-                      size={14}
-                      strokeWidth={1.8}
-                      className="shrink-0 text-muted-foreground"
-                    />
-                  ) : (
-                    <Avatar
-                      email={suggestion.email}
-                      image={suggestion.image}
-                      label={suggestion.name?.trim() || suggestion.email}
-                    />
-                  )}
-                  <span className="truncate">
-                    {suggestion.principalType === "group"
-                      ? suggestion.name
-                      : suggestion.name?.trim() || suggestion.email}
-                  </span>
-                </span>
-                {suggestion.principalType === "group" ? (
-                  <span className="truncate text-xs text-muted-foreground">
-                    {t("agentChat.share.userGroup", {
-                      defaultValue: "User group",
-                    })}
-                  </span>
-                ) : suggestion.name?.trim() ? (
-                  <span className="truncate text-xs text-muted-foreground">
-                    {suggestion.email}
-                  </span>
-                ) : null}
+                <div
+                  aria-hidden
+                  className="px-2 pb-1 pt-1.5 text-xs font-medium text-muted-foreground"
+                >
+                  {group.key === "already"
+                    ? t("agentChat.share.alreadyInvited", {
+                        defaultValue: "Already invited",
+                      })
+                    : t("agentChat.share.notInvitedToPage", {
+                        defaultValue: "Not invited to page",
+                      })}
+                </div>
+                {group.rows.map((suggestion) => renderSuggestion(suggestion))}
               </div>
-            );
-          })}
+            ))}
 
-          {search.isLoading && suggestions.length === 0 ? (
-            <div className="px-3 py-3 text-sm text-muted-foreground">
-              {t("agentChat.share.searching", {
-                defaultValue: "Searching...",
-              })}
-            </div>
-          ) : null}
+            {search.isLoading && suggestions.length === 0 ? (
+              <div className="px-3 py-3 text-sm text-muted-foreground">
+                {t("agentChat.share.searching", {
+                  defaultValue: "Searching...",
+                })}
+              </div>
+            ) : null}
 
-          {search.error ? (
-            <div className="px-3 py-3 text-sm text-muted-foreground">
-              {t("agentChat.share.loadPeopleFailed", {
-                defaultValue: "Could not load people.",
-              })}
-            </div>
-          ) : null}
+            {search.error ? (
+              <div className="px-3 py-3 text-sm text-muted-foreground">
+                {t("agentChat.share.loadPeopleFailed", {
+                  defaultValue: "Could not load people.",
+                })}
+              </div>
+            ) : null}
 
-          {!search.isLoading && !search.error && suggestions.length === 0 ? (
-            <div className="px-3 py-3 text-sm text-muted-foreground">
-              {value.trim()
-                ? t("agentChat.share.noMatches", {
-                    defaultValue: "No matches.",
-                  })
-                : t("agentChat.share.noPeopleFound", {
-                    defaultValue: "No people found.",
-                  })}
-            </div>
-          ) : null}
+            {agentsUnavailable ? (
+              <div className="px-3 py-3 text-sm text-muted-foreground">
+                {t("agentChat.share.loadAgentsFailed", {
+                  defaultValue: "Could not load agents.",
+                })}
+              </div>
+            ) : null}
 
-          {search.isLoadingMore ? (
-            <div className="flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground">
-              <IconLoader2
-                aria-hidden
-                size={14}
-                strokeWidth={1.8}
-                className="animate-spin"
-              />
-              {t("agentChat.share.loading", { defaultValue: "Loading..." })}
-            </div>
-          ) : null}
+            {!search.isLoading && !search.error && suggestions.length === 0 ? (
+              <div className="px-3 py-3 text-sm text-muted-foreground">
+                {t("agentChat.share.noMatches", {
+                  defaultValue: "No matches.",
+                })}
+              </div>
+            ) : null}
 
-          {search.hasMore && !search.isLoadingMore ? (
-            <button
-              type="button"
-              onMouseDown={(event) => event.preventDefault()}
-              onClick={search.loadMore}
-              className="mt-1 flex w-full items-center justify-center rounded-sm px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-            >
-              {t("agentChat.share.loadMore", { defaultValue: "Load more" })}
-            </button>
-          ) : null}
+            {search.isLoadingMore ? (
+              <div className="flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground">
+                <IconLoader2
+                  aria-hidden
+                  size={14}
+                  strokeWidth={1.8}
+                  className="animate-spin"
+                />
+                {t("agentChat.share.loading", { defaultValue: "Loading..." })}
+              </div>
+            ) : null}
+
+            {search.hasMore && !search.isLoadingMore ? (
+              <button
+                type="button"
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={search.loadMore}
+                className="mt-1 flex w-full items-center justify-center rounded-sm px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+              >
+                {t("agentChat.share.loadMore", { defaultValue: "Load more" })}
+              </button>
+            ) : null}
+          </div>
         </div>
-      </PopoverContent>
-    </Popover>
+      ) : null}
+    </div>
   );
 }
 
 function optionId(baseId: string, index: number): string {
   return `${baseId}-option-${index}`;
-}
-
-function CopyLinkField({
-  value,
-  label,
-  description,
-  resourceType,
-  resourceId,
-  linkType,
-}: {
-  value: string;
-  label?: string;
-  description?: ReactNode;
-  resourceType: string;
-  resourceId: string;
-  linkType: "share" | "secondary";
-}) {
-  const t = useT();
-  const copy = async (nextValue: string) => {
-    const copied = await writeClipboardText(nextValue);
-    if (copied) {
-      trackEvent("share_link_copied", {
-        resource_type: resourceType,
-        resource_id: resourceId,
-        link_type: linkType,
-      });
-    }
-    return copied;
-  };
-  return (
-    <ShareCopyRow
-      value={value}
-      label={
-        label ?? t("agentChat.share.shareLink", { defaultValue: "Share link" })
-      }
-      description={description}
-      copyLabel={t("agentChat.share.copy", { defaultValue: "Copy" })}
-      copiedLabel={t("agentChat.share.copied", { defaultValue: "Copied" })}
-      onCopy={copy}
-      className="mb-3"
-    />
-  );
 }
 
 const selectContentClass = `${SHARE_NESTED_OVERLAY_Z} min-w-[12rem] overflow-hidden rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0`;
@@ -1429,9 +2316,70 @@ function SelectItems({ items }: { items: ShadSelectItemProps[] }) {
   );
 }
 
+const REMOVE_ACCESS_VALUE = "__remove";
+
+function RoleMenu(props: {
+  value: Role;
+  onChange: (v: Role) => void;
+  onRemove: () => void;
+  disabled: boolean;
+  roleCopy?: ShareButtonProps["roleCopy"];
+  allowedRoles?: ShareButtonProps["allowedRoles"];
+}) {
+  const t = useT();
+  const others = (
+    props.allowedRoles ?? roleOptions(t).map((option) => option.value)
+  ).filter((role) => role !== props.value);
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          data-testid="member-role"
+          disabled={props.disabled}
+          className="h-7 gap-1 px-2 text-xs font-normal text-muted-foreground"
+        >
+          {roleMeta(props.value, t, props.roleCopy).label}
+          <IconChevronDown aria-hidden="true" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align="end"
+        data-agent-native-share-overlay=""
+        className={cn(SHARE_NESTED_OVERLAY_Z, "min-w-48 p-1")}
+      >
+        {others.map((role) => {
+          const meta = roleMeta(role, t, props.roleCopy);
+          return (
+            <DropdownMenuItem
+              key={role}
+              onSelect={() => props.onChange(role)}
+              className="flex-col items-start gap-0.5"
+            >
+              <span>{props.roleCopy?.[role]?.action ?? meta.label}</span>
+              {meta.description ? (
+                <span className="text-xs text-muted-foreground">
+                  {meta.description}
+                </span>
+              ) : null}
+            </DropdownMenuItem>
+          );
+        })}
+        <DropdownMenuItem onSelect={props.onRemove}>
+          {t("agentChat.share.remove", { defaultValue: "Remove" })}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 function RoleSelect(props: {
   value: Role;
   onChange: (v: Role) => void;
+  /** Adds Remove access below the roles. */
+  onRemove?: () => void;
   disabled?: boolean;
   plain?: boolean;
   roleCopy?: ShareButtonProps["roleCopy"];
@@ -1451,7 +2399,10 @@ function RoleSelect(props: {
   return (
     <Select.Root
       value={props.value}
-      onValueChange={(v) => props.onChange(v as Role)}
+      onValueChange={(v) => {
+        if (v === REMOVE_ACCESS_VALUE) props.onRemove?.();
+        else props.onChange(v as Role);
+      }}
       disabled={props.disabled}
     >
       <Select.Trigger
@@ -1482,10 +2433,147 @@ function RoleSelect(props: {
         >
           <Select.Viewport>
             <SelectItems items={options} />
+            {props.onRemove ? (
+              <>
+                <Select.Separator className="-mx-1 my-1 h-px bg-border" />
+                <SelectItems
+                  items={[
+                    {
+                      value: REMOVE_ACCESS_VALUE,
+                      label: t("agentChat.share.removeAccess", {
+                        defaultValue: "Remove access",
+                      }),
+                    },
+                  ]}
+                />
+              </>
+            ) : null}
           </Select.Viewport>
         </Select.Content>
       </Select.Portal>
     </Select.Root>
+  );
+}
+
+export interface ShareGeneralAccessRowProps {
+  controller: Pick<
+    ShareButtonController,
+    | "visibility"
+    | "canManage"
+    | "policy"
+    | "handleVisibility"
+    | "visibilityTransition"
+    | "generalAccessRole"
+    | "canSetGeneralAccessRole"
+    | "handleGeneralAccessRole"
+  >;
+  visibilityCopy?: ShareButtonProps["visibilityCopy"];
+  roleCopy?: ShareButtonProps["roleCopy"];
+  /** Roles general access can give; managing access is never one. */
+  allowedRoles?: ShareButtonProps["allowedRoles"];
+  /** Show the description in the trigger instead of the label. */
+  sentenceTrigger?: boolean;
+  /** Resource-specific text added to the organization confirmation. */
+  confirmDetail?: ShareButtonProps["visibilityConfirmDetail"];
+  /** Opens the access menu from elsewhere in the panel; leave unset otherwise. */
+  menuOpen?: boolean;
+  onMenuOpenChange?: (open: boolean) => void;
+  /** Shown beside the access control, such as an advanced-access popover. */
+  children?: ReactNode;
+  /** Resource-specific controls nested beneath the access setting. */
+  details?: ReactNode;
+}
+
+/**
+ * The "general access" control of the share panel: the visibility picker and
+ * the confirmation shown before a resource opens to the organization. Apps
+ * that compose their own sharing surface (Clips) reuse it with
+ * `useShareButtonController` so the confirmation stays the same everywhere.
+ */
+export function ShareGeneralAccessRow({
+  controller,
+  visibilityCopy,
+  sentenceTrigger,
+  confirmDetail,
+  menuOpen,
+  onMenuOpenChange,
+  roleCopy,
+  allowedRoles,
+  children,
+  details,
+}: ShareGeneralAccessRowProps) {
+  const t = useT();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const transition = controller.visibilityTransition;
+  const organizationName = transition.organizationName;
+  const meta = visibilityMeta(
+    controller.visibility,
+    t,
+    visibilityCopy,
+    organizationName,
+  );
+  return (
+    <div className="grid min-h-10 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2.5 gap-y-1.5 py-1 ps-1">
+      <span
+        aria-hidden
+        className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground"
+      >
+        <meta.Icon size={14} strokeWidth={1.75} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <VisibilitySelect
+          value={controller.visibility}
+          onChange={controller.handleVisibility}
+          disabled={
+            !controller.canManage || controller.visibilityTransition.submitting
+          }
+          sentenceTrigger={sentenceTrigger}
+          visibilityCopy={visibilityCopy}
+          organizationName={organizationName}
+          allowPublic={controller.policy.allowPublic}
+          triggerRef={triggerRef}
+          open={menuOpen}
+          onOpenChange={onMenuOpenChange}
+        />
+        {/* Beside a role, the description's "can view" could contradict it. */}
+        {!sentenceTrigger && controller.visibility === "private" ? (
+          <span className="sr-only">{meta.description}</span>
+        ) : null}
+        {children ? (
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+            {children}
+          </div>
+        ) : null}
+      </div>
+      {controller.canSetGeneralAccessRole && !sentenceTrigger ? (
+        <div className="shrink-0">
+          <RoleSelect
+            value={controller.generalAccessRole}
+            onChange={controller.handleGeneralAccessRole}
+            disabled={controller.visibilityTransition.submitting}
+            plain
+            roleCopy={roleCopy}
+            allowedRoles={(allowedRoles ?? BASIC_SHARING_ROLES).filter((role) =>
+              controller.visibility === "public"
+                ? LINK_ROLES.includes(role)
+                : role !== "admin",
+            )}
+          />
+        </div>
+      ) : controller.visibility !== "private" && !sentenceTrigger ? (
+        <span className="shrink-0 px-2 text-xs text-muted-foreground">
+          {roleMeta(controller.generalAccessRole, t, roleCopy).label}
+        </span>
+      ) : null}
+      {details ? (
+        <div className="col-span-3 col-start-1 pe-3">{details}</div>
+      ) : null}
+      <ShareVisibilityConfirmDialog
+        transition={transition}
+        detail={confirmDetail}
+        returnFocusRef={triggerRef}
+      />
+    </div>
   );
 }
 
@@ -1495,13 +2583,19 @@ function VisibilitySelect(props: {
   disabled?: boolean;
   sentenceTrigger?: boolean;
   visibilityCopy?: ShareButtonProps["visibilityCopy"];
+  organizationName?: string | null;
   allowPrivate?: boolean;
   allowPublic?: boolean;
+  triggerRef?: Ref<HTMLButtonElement>;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }) {
   const t = useT();
   const allowPrivate = props.allowPrivate !== false;
   const allowPublic = props.allowPublic !== false;
-  const current = visibilityMeta(props.value, t, props.visibilityCopy);
+  const metaFor = (visibility: Visibility) =>
+    visibilityMeta(visibility, t, props.visibilityCopy, props.organizationName);
+  const current = metaFor(props.value);
   const options = (Object.keys(VIS_META) as Visibility[]).filter((k) => {
     if (k === props.value) return true;
     if (k === "private" && !allowPrivate) return false;
@@ -1513,20 +2607,25 @@ function VisibilitySelect(props: {
       value={props.value}
       onValueChange={(v) => props.onChange(v as Visibility)}
       disabled={props.disabled}
+      open={props.open}
+      onOpenChange={props.onOpenChange}
     >
       <Select.Trigger
+        ref={props.triggerRef}
         className={cn(
           BUTTON_BASE,
-          "h-7 px-1 -ms-1 bg-transparent font-normal text-foreground hover:bg-accent hover:text-accent-foreground",
+          "h-7 max-w-full px-1.5 -ms-1.5 bg-transparent font-normal text-foreground hover:bg-accent hover:text-accent-foreground",
           props.sentenceTrigger && "w-full justify-between text-sm font-normal",
         )}
         aria-label={t("agentChat.share.generalAccess", {
           defaultValue: "General access",
         })}
       >
-        <Select.Value>
-          {props.sentenceTrigger ? current.description : current.label}
-        </Select.Value>
+        <span className="truncate">
+          <Select.Value>
+            {props.sentenceTrigger ? current.description : current.label}
+          </Select.Value>
+        </span>
         <Select.Icon>
           <IconChevronDown size={14} />
         </Select.Icon>
@@ -1537,14 +2636,17 @@ function VisibilitySelect(props: {
           className={selectContentClass}
           position="popper"
           sideOffset={4}
+          // Runs after the item has selected. Enter may open a confirmation
+          // that takes focus; its keypress must not land on the button there.
+          onKeyDown={(event) => {
+            if (event.key === "Enter") event.preventDefault();
+          }}
         >
           <Select.Viewport>
             <SelectItems
               items={options.map((k) => ({
                 value: k,
-                label: visibilityMeta(k, t, props.visibilityCopy).label,
-                description: visibilityMeta(k, t, props.visibilityCopy)
-                  .description,
+                label: metaFor(k).label,
               }))}
             />
           </Select.Viewport>
@@ -1560,14 +2662,17 @@ function Avatar({
   label,
   org,
   group,
+  agent,
   className,
 }: {
-  email?: string;
-  image?: string | null;
+  email?: string | undefined;
+  image?: string | null | undefined;
   label: string;
-  org?: boolean;
-  group?: boolean;
-  className?: string;
+  org?: boolean | undefined;
+  group?: boolean | undefined;
+  /** Agents get a square avatar so they read apart from people. */
+  agent?: boolean | undefined;
+  className?: string | undefined;
 }) {
   const profileImage = image?.trim();
   const avatarUrl = useAvatarUrl(profileImage ? undefined : email);
@@ -1575,7 +2680,8 @@ function Avatar({
     <span
       aria-hidden
       className={cn(
-        "inline-flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted text-[10px] font-semibold text-muted-foreground",
+        "inline-flex size-7 shrink-0 items-center justify-center overflow-hidden bg-muted text-xs font-semibold text-muted-foreground",
+        agent ? "rounded-md" : "rounded-full",
         className,
       )}
     >

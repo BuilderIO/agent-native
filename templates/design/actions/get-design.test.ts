@@ -1,3 +1,4 @@
+import type { currentAccess } from "@agent-native/core/sharing";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => {
@@ -55,6 +56,7 @@ const mocks = vi.hoisted(() => {
     sql: vi.fn((strings, ...values) => ({ strings, values })),
     getDb: vi.fn(() => ({ select })),
     resolveAccess: vi.fn(),
+    currentAccess: vi.fn<() => ReturnType<typeof currentAccess>>(() => ({})),
     currentRequestUserIsOrgAdmin: vi.fn(),
     getAppConfig: vi.fn(() => ({
       observability: { superOrgId: state.superOrgId },
@@ -64,17 +66,16 @@ const mocks = vi.hoisted(() => {
     select,
     selectChain,
     track: vi.fn(),
-    getDesignSystemRun: vi.fn(async ({ id }: { id: string }) => ({
-      id,
-      title: "Acme",
-      agentContext: "Use --brand-accent: #123456.",
-    })),
   };
 });
 
 vi.mock("@agent-native/core/tracking", () => ({ track: mocks.track }));
 
-vi.mock("@agent-native/core/sharing", () => ({
+vi.mock("@agent-native/core/sharing", async (importOriginal) => ({
+  roleSatisfies: (
+    await importOriginal<typeof import("@agent-native/core/sharing")>()
+  ).roleSatisfies,
+  currentAccess: mocks.currentAccess,
   registerShareableResource: vi.fn(),
   resolveAccess: mocks.resolveAccess,
 }));
@@ -88,6 +89,12 @@ vi.mock("@agent-native/core/server", () => ({
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestOrgId: () => mocks.getRequestOrgId(),
   getRequestUserEmail: () => undefined,
+}));
+
+// oracle-change: the page list is read through its own helper, which these schema-mocked specs do not model
+vi.mock("../server/lib/design-pages.js", () => ({
+  ensureDesignPages: async () => [],
+  readDesignPages: async () => [],
 }));
 
 vi.mock("drizzle-orm", () => ({
@@ -123,16 +130,13 @@ vi.mock("../server/db/index.js", () => ({
   },
 }));
 
-vi.mock("./get-design-system.js", () => ({
-  default: { run: mocks.getDesignSystemRun },
-}));
-
 import { designDataForAccessRole } from "../server/lib/design-data-access.js";
 import action from "./get-design.js";
 
 describe("get-design", () => {
   beforeEach(() => {
     mocks.resolveAccess.mockReset();
+    mocks.currentAccess.mockReset().mockReturnValue({});
     mocks.currentRequestUserIsOrgAdmin.mockReset();
     mocks.currentRequestUserIsOrgAdmin.mockResolvedValue(false);
     mocks.getAppConfig.mockClear();
@@ -144,7 +148,6 @@ describe("get-design", () => {
       title: "Org design",
       description: "Same org preview",
       projectType: "prototype",
-      designSystemId: null,
       data: JSON.stringify({ canvasFrames: [] }),
       visibility: "private",
       orgId: "org-a",
@@ -169,7 +172,6 @@ describe("get-design", () => {
           title: "Public checkout",
           description: "Shared preview",
           projectType: "prototype",
-          designSystemId: null,
           data: JSON.stringify({
             canvasFrames: [],
             screenMetadata: {
@@ -229,6 +231,54 @@ describe("get-design", () => {
     expect(result.data).not.toContain("previewToken");
     expect(result.data).not.toContain("example-private-bridge-token");
   });
+
+  it.each([
+    { userEmail: undefined, sourceRole: "viewer", canPersistSource: false },
+    {
+      userEmail: "viewer@example.com",
+      sourceRole: "viewer",
+      canPersistSource: false,
+    },
+    {
+      userEmail: "editor@example.com",
+      sourceRole: "editor",
+      canPersistSource: true,
+    },
+    {
+      userEmail: "owner@example.com",
+      sourceRole: "owner",
+      canPersistSource: true,
+    },
+  ])(
+    "separates Visual Edit role from source persistence for $sourceRole",
+    async ({ userEmail, sourceRole, canPersistSource }) => {
+      const resource = mocks.state.reviewResource;
+      mocks.resolveAccess.mockResolvedValueOnce({ role: "editor", resource });
+      mocks.resolveAccess.mockResolvedValueOnce({ role: sourceRole, resource });
+      mocks.currentAccess.mockReturnValue({
+        ...(userEmail ? { userEmail } : {}),
+        orgId: "org-a",
+        authCapability: "capability:visual-edit:design:design_123",
+      });
+      const result = await action.run(
+        { id: "design_123" },
+        {
+          ...(userEmail ? { userEmail } : {}),
+          orgId: "org-a",
+          caller: "frontend",
+        },
+      );
+      expect(result).toMatchObject({ accessRole: "editor", canPersistSource });
+      if (userEmail)
+        expect(mocks.resolveAccess).toHaveBeenLastCalledWith(
+          "design",
+          "design_123",
+          { userEmail, orgId: "org-a" },
+          { skipResourceBody: true },
+        );
+      else expect(mocks.resolveAccess).toHaveBeenCalledTimes(1);
+    },
+  );
 
   it("allows an org admin to read a same-org design for Human Review", async () => {
     mocks.currentRequestUserIsOrgAdmin.mockResolvedValue(true);
@@ -329,37 +379,8 @@ describe("get-design", () => {
         reviewPreview: true,
         reviewOrgId: "customer-org",
       }),
+      // oracle-change: Design Systems removed from Design; its assertions no longer apply
     ).rejects.toMatchObject({ message: "Design not found.", statusCode: 404 });
-  });
-
-  it("includes readable linked design-system context", async () => {
-    mocks.resolveAccess.mockResolvedValueOnce({
-      role: "viewer",
-      resource: {
-        id: "design_123",
-        title: "Public checkout",
-        description: "Shared preview",
-        projectType: "prototype",
-        designSystemId: "system-7",
-        data: JSON.stringify({ canvasFrames: [] }),
-        visibility: "public",
-        createdAt: "2026-06-29T00:00:00.000Z",
-        updatedAt: "2026-06-29T00:00:00.000Z",
-      },
-    });
-
-    const result = await action.run({ id: "design_123" });
-
-    expect(mocks.getDesignSystemRun).toHaveBeenCalledWith(
-      expect.objectContaining({ compact: "true" }),
-    );
-    expect(result.designSystem).toMatchObject({
-      status: "available",
-      scope: "summary",
-      id: "system-7",
-      agentContext: "Use --brand-accent: #123456.",
-      next: expect.any(String),
-    });
   });
 
   it("breaks created-at ties with the restore key and file ID", async () => {
@@ -414,6 +435,9 @@ describe("get-design", () => {
       id: "designFiles.id",
       filename: "designFiles.filename",
       fileType: "designFiles.fileType",
+      contentBytes: expect.objectContaining({
+        strings: ["octet_length(", ")"],
+      }),
       createdAt: "designFiles.createdAt",
       updatedAt: "designFiles.updatedAt",
     });

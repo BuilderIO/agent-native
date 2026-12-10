@@ -2,6 +2,7 @@ import type {
   ReviewMention,
   ReviewResolutionTarget,
 } from "@agent-native/core/review/types";
+import { useFocusWithinThroughPress } from "@agent-native/toolkit/hooks/use-focus-within-through-press";
 import { Button } from "@agent-native/toolkit/ui/button";
 import {
   DropdownMenu,
@@ -9,55 +10,150 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@agent-native/toolkit/ui/dropdown-menu";
-import { Input } from "@agent-native/toolkit/ui/input";
+import { Popover, PopoverAnchor } from "@agent-native/toolkit/ui/popover";
 import { Spinner } from "@agent-native/toolkit/ui/spinner";
-import { Textarea } from "@agent-native/toolkit/ui/textarea";
 import { cn } from "@agent-native/toolkit/utils";
 import {
+  IconArrowUp,
   IconAt,
   IconFocus2,
-  IconMessageCircle,
   IconMoodSmile,
+  IconPhoto,
   IconSend,
 } from "@tabler/icons-react";
 import {
+  useEffect,
+  useId,
   useRef,
   useState,
   type ReactNode,
   type TextareaHTMLAttributes,
 } from "react";
 
+import { toast } from "../shared/toast.js";
+import { isComposingKey, isCommentSendKey } from "./comment-send-key.js";
+import {
+  ReviewCommentImageStrip,
+  useReviewCommentImageUpload,
+  type ReviewCommentImage,
+  type ReviewCommentImageUpload,
+} from "./review-comment-images.js";
+import {
+  ReviewComposerEditor,
+  type ReviewComposerEditorHandle,
+} from "./ReviewComposerEditor.js";
+import type { ReviewComposerFormatLabels } from "./ReviewComposerToolbar.js";
+import {
+  ReviewMentionPicker,
+  reviewMentionOptionId,
+  type ReviewMentionOption,
+} from "./ReviewMentionPicker.js";
+
 const DEFAULT_COMPOSER_EMOJIS = ["👍", "❤️", "🎉", "👀"] as const;
+const NO_IMAGES: readonly ReviewCommentImage[] = [];
+const EMAIL_LOCAL_PART_BOUNDARY = /(?:^|\s)[^\s@]*[\p{L}\p{N}][^\s@]*[+-]$/u;
+const NAME_CHAR = /[\p{L}\p{M}\p{N}_]/u;
+// Lists, quotes, code and links look and space out as the posted comment
+// draws them. Code sits on the page's background, as the field is the shade
+// a posted comment's code has. The placeholder shows on the box's only
+// paragraph while it's empty: TipTap's empty-editor class misses a change that
+// empties the box at once, such as sending.
+const EDITOR_CLASS =
+  "min-w-0 max-h-48 overflow-y-auto whitespace-pre-wrap break-words text-sm leading-5 text-foreground outline-none [&_p]:m-0 [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5 [&_blockquote]:border-s-2 [&_blockquote]:border-border [&_blockquote]:ps-2.5 [&_blockquote]:text-muted-foreground [&>ul]:my-2 [&>ol]:my-2 [&>blockquote]:my-2 [&>pre]:my-2 [&>:first-child]:mt-0 [&>:last-child]:mb-0 [&_code]:rounded [&_code]:bg-background [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.9em] [&_pre]:whitespace-pre-wrap [&_pre]:rounded [&_pre]:bg-background [&_pre]:p-2 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 [&>p.is-empty:only-child]:before:pointer-events-none [&>p.is-empty:only-child]:before:float-start [&>p.is-empty:only-child]:before:h-0 [&>p.is-empty:only-child]:before:text-muted-foreground [&>p.is-empty:only-child]:before:content-[attr(data-placeholder)]";
 
 export interface ReviewCommentComposerProps {
   value: string;
   onChange: (value: string) => void;
   onSubmit: (resolutionTarget: ReviewResolutionTarget) => void;
-  mentions?: readonly ReviewMention[];
-  onMentionsChange?: (mentions: ReviewMention[]) => void;
-  mentionOptions?: readonly ReviewMention[];
-  showCommentTools?: boolean;
+  mentions?: readonly ReviewMention[] | undefined;
+  onMentionsChange?: ((mentions: ReviewMention[]) => void) | undefined;
+  mentionOptions?: readonly ReviewMentionOption[] | undefined;
+  /**
+   * Called with the text after an `@` as it changes, and with "" once the
+   * picker closes. A host that searches its people list server-side narrows
+   * `mentionOptions` from it.
+   */
+  onMentionQueryChange?: ((query: string) => void) | undefined;
+  /**
+   * True while the host's answer to the current query is still on its way.
+   * With no option matching yet, the picker stays hidden rather than say
+   * "No people found" before the host has said so.
+   */
+  mentionOptionsLoading?: boolean | undefined;
+  /**
+   * True when the host could not get its people for the current query. With no
+   * option matching, the picker says so instead of "No people found".
+   */
+  mentionOptionsFailed?: boolean | undefined;
+  showCommentTools?: boolean | undefined;
+  /** Rendered at the end of the left tools group, e.g. an image button. */
   commentToolsEnd?: ReactNode;
+  /** Rendered between the text and the toolbar, under any images. */
+  attachments?: ReactNode;
+  /**
+   * The comment's images. With `onImagesChange`, the box takes up to five
+   * from its image button, a paste or a drop, shows them over its toolbar,
+   * and sends with images alone.
+   */
+  images?: readonly ReviewCommentImage[] | undefined;
+  onImagesChange?: ((images: ReviewCommentImage[]) => void) | undefined;
+  /** Uploads one image; the app's own file upload unless given. */
+  uploadImage?: ReviewCommentImageUpload | undefined;
+  /** Hears an image that couldn't upload; a toast says so unless given. */
+  onImageUploadError?: ((error: unknown) => void) | undefined;
+  /**
+   * At most this many images, up to five; less when the comment keeps other
+   * attachments the server counts toward its five.
+   */
+  maxImages?: number | undefined;
+  /**
+   * The draft the images go to, its `target`, for a box that moves between
+   * drafts: an image still uploading when it changes isn't added to the next.
+   */
+  imageTarget?: string | null | undefined;
+  attachImageLabel?: string | undefined;
+  removeImageLabel?: string | undefined;
+  imageUploadFailedLabel?: string | undefined;
   emojiChoices?: readonly string[];
-  emojiLabel?: string;
-  mentionLabel?: string;
-  noMentionsLabel?: string;
-  submittingTarget?: ReviewResolutionTarget | null;
-  disabled?: boolean;
+  emojiLabel?: string | undefined;
+  mentionLabel?: string | undefined;
+  agentsLabel?: string | undefined;
+  noMentionsLabel?: string | undefined;
+  mentionFailedLabel?: string | undefined;
+  /** Names for the formatting bar over selected text and its link field. */
+  formatLabels?: Partial<ReviewComposerFormatLabels> | undefined;
+  submittingTarget?: ReviewResolutionTarget | null | undefined;
+  disabled?: boolean | undefined;
+  submitDisabled?: boolean | undefined;
   showCommentAction?: boolean;
+  /**
+   * Show the agent action. Defaults to whether `agentAction` is passed, so the
+   * composer has no agent control unless a consumer asks for one.
+   */
   showAgentAction?: boolean;
   agentAction?: ReactNode;
-  placeholder?: string;
-  commentLabel?: string;
+  placeholder?: string | undefined;
+  commentLabel?: string | undefined;
   agentLabel?: string;
-  contextLabel?: string;
-  autoFocus?: boolean;
-  submitOnEnter?: boolean;
+  contextLabel?: string | undefined;
+  autoFocus?: boolean | undefined;
+  /**
+   * Enter sends, Shift+Enter starts a new line, and Cmd/Ctrl+Enter sends too,
+   * as in every comment box. Pass `false` to make Enter start a new line,
+   * leaving Cmd/Ctrl+Enter to send.
+   */
+  submitOnEnter?: boolean | undefined;
   enterSubmitTarget?: ReviewResolutionTarget;
-  onEscape?: () => void;
+  onEscape?: (() => void) | undefined;
+  /**
+   * `expanded` is always the full editor with its toolbar. `reply` is a
+   * one-line field that grows into the editor on focus or once it has content.
+   */
+  variant?: "expanded" | "reply";
+  /** Only `aria-*`, `data-*` and `id` reach the editor. */
   textareaProps?: TextareaHTMLAttributes<HTMLTextAreaElement> &
     Record<string, unknown>;
-  className?: string;
+  className?: string | undefined;
 }
 
 export function ReviewCommentComposer({
@@ -67,115 +163,180 @@ export function ReviewCommentComposer({
   mentions = [],
   onMentionsChange,
   mentionOptions = [],
+  onMentionQueryChange,
+  mentionOptionsLoading = false,
+  mentionOptionsFailed = false,
   showCommentTools = false,
   commentToolsEnd,
+  attachments,
+  images = NO_IMAGES,
+  onImagesChange,
+  uploadImage,
+  onImageUploadError,
+  maxImages,
+  imageTarget,
+  attachImageLabel = "Attach image",
+  removeImageLabel = "Remove image",
+  imageUploadFailedLabel = "Couldn't upload the image",
   emojiChoices = DEFAULT_COMPOSER_EMOJIS,
   emojiLabel = "Add emoji",
   mentionLabel = "Mention someone",
+  agentsLabel = "Agents",
   noMentionsLabel = "No people found",
+  mentionFailedLabel = "Couldn't load people",
+  formatLabels,
   submittingTarget = null,
   disabled = false,
+  submitDisabled = false,
   showCommentAction = true,
-  showAgentAction = false,
+  showAgentAction,
   agentAction,
-  placeholder = "Add a comment...",
+  placeholder,
   commentLabel = "Comment",
   agentLabel = "Send to agent",
   contextLabel,
   autoFocus = false,
-  submitOnEnter = false,
+  submitOnEnter = true,
   enterSubmitTarget = "human",
   onEscape,
+  variant = "expanded",
   textareaProps,
   className,
 }: ReviewCommentComposerProps) {
-  const canSubmit = Boolean(value.trim()) && !disabled;
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const [mentionSearch, setMentionSearch] = useState("");
-  const [mentionMenuOpen, setMentionMenuOpen] = useState(false);
-  const [mentionTriggerIndex, setMentionTriggerIndex] = useState<number | null>(
-    null,
+  const resolvedPlaceholder =
+    placeholder ?? (variant === "reply" ? "Reply" : "Add a comment...");
+  const showAgent = showAgentAction ?? Boolean(agentAction);
+  const imagesOn = onImagesChange !== undefined;
+  const imageUpload = useReviewCommentImageUpload({
+    images,
+    onImagesChange,
+    upload: uploadImage,
+    onUploadError:
+      onImageUploadError ?? (() => toast.error(imageUploadFailedLabel)),
+    disabled,
+    maxImages,
+    target: imageTarget,
+  });
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  // An image is a comment on its own, once it's uploaded.
+  const canSubmit =
+    (Boolean(value.trim()) || images.length > 0) &&
+    !disabled &&
+    !submitDisabled &&
+    !imageUpload.uploading;
+  const editorRef = useRef<ReviewComposerEditorHandle>(null);
+  const fieldRef = useRef<HTMLDivElement>(null);
+  const [editorReady, setEditorReady] = useState(false);
+  const { focused, focusWithinProps } = useFocusWithinThroughPress(fieldRef);
+  const [emojiOpen, setEmojiOpen] = useState(false);
+  const [mentionOpen, setMentionOpen] = useState(false);
+  const [mentionQuery, setMentionQuery] = useState("");
+  const [mentionActiveIndex, setMentionActiveIndex] = useState(0);
+  // Only a typed `@` (or the toolbar button) arms the picker, so moving the
+  // caret into an older "@name" never reopens it.
+  const mentionArmedRef = useRef(false);
+  const mentionQueryRef = useRef("");
+  const mentionListboxId = useId();
+  const onMentionQueryChangeRef = useRef(onMentionQueryChange);
+  useEffect(() => {
+    onMentionQueryChangeRef.current = onMentionQueryChange;
+  });
+  // A card dismissed with the picker open never reaches `closeMention`, and the
+  // host would keep narrowing the next composer's list by this one's query.
+  useEffect(
+    () => () => {
+      if (mentionQueryRef.current !== "") onMentionQueryChangeRef.current?.("");
+    },
+    [],
   );
-  const mentionTokenEndRef = useRef<number | null>(null);
-  const preserveMentionAnchorOnOpenRef = useRef(false);
-  const resetMentionSearch = () => {
-    setMentionSearch("");
-    setMentionTriggerIndex(null);
-    mentionTokenEndRef.current = null;
-  };
-  const resetMention = () => {
-    resetMentionSearch();
-    setMentionMenuOpen(false);
-  };
+
+  useEffect(() => {
+    if (!autoFocus || !editorReady) return;
+    // A menu item that opens this composer (Edit, say) mounts it while the
+    // menu still traps focus, so keep trying for a few frames until it lands.
+    let attempts = 0;
+    let frame = 0;
+    const focusEditor = () => {
+      if (editorRef.current?.focus("end")) return;
+      if (++attempts < 10) frame = requestAnimationFrame(focusEditor);
+    };
+    focusEditor();
+    return () => cancelAnimationFrame(frame);
+  }, [autoFocus, editorReady]);
+
+  // A host that searches server-side can answer a typed query with no one at
+  // all; the picker then says so instead of closing under the caret.
+  const mentionMenuOpen =
+    mentionOpen &&
+    (mentionOptions.length > 0 ||
+      (onMentionQueryChange !== undefined && mentionQuery !== ""));
+
   const filteredMentionOptions = mentionOptions.filter((mention) => {
-    const query = mentionSearch.trim().toLowerCase();
+    const query = mentionQuery.trim().toLowerCase();
     return (
       !query ||
       mention.label.toLowerCase().includes(query) ||
-      mention.email?.toLowerCase().includes(query)
+      mention.email?.toLowerCase().includes(query) ||
+      mention.description?.toLowerCase().includes(query)
     );
   });
+  const activeMentionIndex = Math.min(
+    mentionActiveIndex,
+    Math.max(filteredMentionOptions.length - 1, 0),
+  );
+  const mentionListOpen = mentionMenuOpen && filteredMentionOptions.length > 0;
+  const mentionAwaitingHost =
+    mentionMenuOpen &&
+    mentionOptionsLoading &&
+    !mentionOptionsFailed &&
+    filteredMentionOptions.length === 0;
+  const mentionEmptyLabel = mentionOptionsFailed
+    ? mentionFailedLabel
+    : noMentionsLabel;
+
+  const closeMention = () => {
+    mentionArmedRef.current = false;
+    if (mentionQueryRef.current !== "") onMentionQueryChange?.("");
+    mentionQueryRef.current = "";
+    setMentionOpen(false);
+    setMentionQuery("");
+    setMentionActiveIndex(0);
+  };
+  const syncMention = () => {
+    if (!mentionArmedRef.current) return;
+    const trigger = editorRef.current?.getMentionTrigger();
+    if (!trigger) {
+      closeMention();
+      return;
+    }
+    setMentionOpen(true);
+    if (mentionQueryRef.current !== trigger.query) {
+      mentionQueryRef.current = trigger.query;
+      setMentionQuery(trigger.query);
+      onMentionQueryChange?.(trigger.query);
+      setMentionActiveIndex(0);
+    }
+  };
+  const armMention = () => {
+    mentionArmedRef.current = true;
+    syncMention();
+  };
+
   const updateValue = (nextValue: string) => {
     onChange(nextValue);
     onMentionsChange?.(
       mentions.filter((mention) => nextValue.includes(`@${mention.label}`)),
     );
   };
-  const appendText = (text: string) => {
-    const start = textareaRef.current?.selectionStart ?? value.length;
-    const end = textareaRef.current?.selectionEnd ?? start;
-    const before = value.slice(0, start);
-    const separator = before && !/\s$/.test(before) ? " " : "";
-    updateValue(`${before}${separator}${text}${value.slice(end)}`);
-    requestAnimationFrame(() => {
-      const textarea = textareaRef.current;
-      if (!textarea) return;
-      const nextCaret = start + separator.length + text.length;
-      textarea.focus();
-      textarea.setSelectionRange(nextCaret, nextCaret);
-    });
-  };
-  const insertMention = (mention: ReviewMention) => {
-    const mentionText = `@${mention.label}`;
-    let nextValue: string;
-    if (mentionTriggerIndex === null) {
-      const start = textareaRef.current?.selectionStart ?? value.length;
-      const end = textareaRef.current?.selectionEnd ?? start;
-      const before = value.slice(0, start);
-      const separator = before && !/\s$/.test(before) ? " " : "";
-      nextValue = `${before}${separator}${mentionText}${value.slice(end)}`;
-      requestAnimationFrame(() => {
-        const textarea = textareaRef.current;
-        if (!textarea) return;
-        const nextCaret = start + separator.length + mentionText.length;
-        textarea.focus();
-        textarea.setSelectionRange(nextCaret, nextCaret);
-      });
-    } else {
-      const naturalTokenEnd = (() => {
-        const whitespaceIndex = value
-          .slice(mentionTriggerIndex + 1)
-          .search(/\s/);
-        return whitespaceIndex < 0
-          ? value.length
-          : mentionTriggerIndex + 1 + whitespaceIndex;
-      })();
-      const tokenEnd = Math.min(
-        naturalTokenEnd,
-        mentionTokenEndRef.current ?? naturalTokenEnd,
-      );
-      nextValue = `${value.slice(0, mentionTriggerIndex)}${mentionText}${value.slice(
-        tokenEnd,
-      )}`;
-      requestAnimationFrame(() => {
-        const textarea = textareaRef.current;
-        if (!textarea) return;
-        const nextCaret = mentionTriggerIndex + mentionText.length;
-        textarea.focus();
-        textarea.setSelectionRange(nextCaret, nextCaret);
-      });
-    }
+  const insertMention = (option: ReviewMentionOption) => {
+    const trigger = editorRef.current?.getMentionTrigger();
+    const nextValue = trigger
+      ? editorRef.current?.insertMention(option, trigger.from)
+      : null;
+    if (nextValue == null) return;
     onChange(nextValue);
+    // `description` is picker-only: stored mentions keep the comment's shape.
+    const { description: _description, ...mention } = option;
     const nextMentions = mentions.filter((current) =>
       nextValue.includes(`@${current.label}`),
     );
@@ -188,93 +349,16 @@ export function ReviewCommentComposer({
       nextMentions.push(mention);
     }
     onMentionsChange?.(nextMentions);
-    resetMention();
+    closeMention();
   };
-  const mentionMenu =
-    mentionOptions.length > 0 ? (
-      <DropdownMenu
-        modal={false}
-        open={mentionMenuOpen}
-        onOpenChange={(open) => {
-          if (open) {
-            const preserveMentionAnchor =
-              preserveMentionAnchorOnOpenRef.current &&
-              mentionTriggerIndex !== null &&
-              value[mentionTriggerIndex] === "@" &&
-              mentionTokenEndRef.current !== null;
-            preserveMentionAnchorOnOpenRef.current = false;
-            if (!preserveMentionAnchor) {
-              setMentionSearch("");
-              setMentionTriggerIndex(null);
-              mentionTokenEndRef.current = null;
-            }
-          }
-          setMentionMenuOpen(open);
-          if (!open) {
-            preserveMentionAnchorOnOpenRef.current = false;
-            setMentionSearch("");
-            setMentionTriggerIndex(null);
-            mentionTokenEndRef.current = null;
-          }
-        }}
-      >
-        <DropdownMenuTrigger asChild>
-          <Button
-            type="button"
-            size="icon"
-            variant="ghost"
-            className={cn(
-              "size-8 text-muted-foreground",
-              !showCommentTools && "sr-only",
-            )}
-            disabled={disabled}
-            aria-hidden={!showCommentTools}
-            aria-label={mentionLabel}
-            tabIndex={showCommentTools ? undefined : -1}
-            onClick={() => {
-              resetMentionSearch();
-            }}
-          >
-            <IconAt className="size-4" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
-          align="start"
-          aria-label={mentionLabel}
-          className="w-60 p-1"
-          onFocusOutside={(event) => event.preventDefault()}
-        >
-          <Input
-            autoFocus
-            value={mentionSearch}
-            onChange={(event) => setMentionSearch(event.currentTarget.value)}
-            placeholder={mentionLabel}
-            aria-label={mentionLabel}
-            className="mb-1 h-8 text-xs"
-            onKeyDown={(event) => event.stopPropagation()}
-          />
-          {filteredMentionOptions.length > 0 ? (
-            filteredMentionOptions.map((mention) => (
-              <DropdownMenuItem
-                key={`${mention.email ?? mention.id ?? mention.label}`}
-                onSelect={() => insertMention(mention)}
-              >
-                <span className="truncate">{mention.label}</span>
-                {mention.email ? (
-                  <span className="ms-auto truncate text-xs text-muted-foreground">
-                    {mention.email}
-                  </span>
-                ) : null}
-              </DropdownMenuItem>
-            ))
-          ) : (
-            <div className="px-2 py-1.5 text-xs text-muted-foreground">
-              {noMentionsLabel}
-            </div>
-          )}
-        </DropdownMenuContent>
-      </DropdownMenu>
-    ) : null;
+  const openMentionFromToolbar = () => {
+    if (!mentionMenuOpen) {
+      editorRef.current?.insertText("@");
+      armMention();
+    }
+    editorRef.current?.focus("keep");
+  };
+
   const submit = (resolutionTarget: ReviewResolutionTarget) => {
     if (!canSubmit) return;
     onSubmit(resolutionTarget);
@@ -284,13 +368,138 @@ export function ReviewCommentComposer({
       submit("human");
       return;
     }
-    if (preferred === "agent" && showAgentAction) {
+    if (preferred === "agent" && showAgent) {
       submit("agent");
       return;
     }
     if (showCommentAction) submit("human");
-    else if (showAgentAction) submit("agent");
+    else if (showAgent) submit("agent");
   };
+
+  const handleKeyDown = (event: KeyboardEvent): boolean => {
+    // While an input method is composing, its keys (Escape to cancel, arrows
+    // to pick a candidate, Enter to confirm) belong to it.
+    if (isComposingKey(event)) return false;
+    if (event.key === "Escape") {
+      if (mentionMenuOpen) {
+        closeMention();
+        event.stopPropagation();
+        return true;
+      }
+      if (onEscape) {
+        event.stopPropagation();
+        event.preventDefault();
+        onEscape();
+        return true;
+      }
+      return false;
+    }
+    if (mentionListOpen) {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        const step = event.key === "ArrowDown" ? 1 : -1;
+        const count = filteredMentionOptions.length;
+        setMentionActiveIndex((activeMentionIndex + step + count) % count);
+        return true;
+      }
+      // Shift+Enter still starts a line, and Cmd/Ctrl+Enter still sends.
+      if (
+        (event.key === "Enter" || event.key === "Tab") &&
+        !event.shiftKey &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey
+      ) {
+        const mention = filteredMentionOptions.at(activeMentionIndex);
+        if (mention) {
+          event.preventDefault();
+          insertMention(mention);
+          return true;
+        }
+      }
+    }
+    if (
+      mentionOptions.length > 0 &&
+      event.key === "@" &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.altKey &&
+      !editorRef.current?.isInCode()
+    ) {
+      const textBefore = editorRef.current?.getTextBeforeCaret() ?? "";
+      const previousCharacter = [...textBefore].pop();
+      if (
+        !EMAIL_LOCAL_PART_BOUNDARY.test(textBefore) &&
+        !NAME_CHAR.test(previousCharacter ?? "")
+      ) {
+        event.preventDefault();
+        mentionArmedRef.current = true;
+        editorRef.current?.typeText("@");
+        syncMention();
+        return true;
+      }
+    }
+    // In a list or code block, Enter goes on with it, as in a document. Enter
+    // on an empty list item ends the list, and the next Enter sends.
+    if (
+      event.key === "Enter" &&
+      !event.shiftKey &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      editorRef.current?.enterContinuesBlock()
+    ) {
+      return false;
+    }
+    if (
+      isCommentSendKey(event) &&
+      (submitOnEnter || event.metaKey || event.ctrlKey)
+    ) {
+      event.preventDefault();
+      submitVisibleAction(enterSubmitTarget);
+      return true;
+    }
+    return false;
+  };
+
+  const editorAttributes: Record<string, string> = {
+    "aria-label": resolvedPlaceholder,
+  };
+  for (const [name, attribute] of Object.entries(textareaProps ?? {})) {
+    if (
+      (name.startsWith("aria-") || name.startsWith("data-") || name === "id") &&
+      attribute != null &&
+      attribute !== false
+    ) {
+      editorAttributes[name] = String(attribute);
+    }
+  }
+
+  const hasContent = value.length > 0;
+  const expanded =
+    variant === "expanded" ||
+    focused ||
+    hasContent ||
+    Boolean(attachments) ||
+    images.length > 0 ||
+    imageUpload.uploading ||
+    emojiOpen ||
+    mentionMenuOpen;
+  const hasTools = showCommentTools || Boolean(commentToolsEnd) || imagesOn;
+  const sendButton = showCommentAction ? (
+    <Button
+      type="submit"
+      size="icon"
+      disabled={!canSubmit}
+      className="size-[22px] min-w-0 shrink-0 rounded-full p-0 disabled:opacity-50"
+    >
+      {submittingTarget === "human" ? (
+        <Spinner className="size-3" />
+      ) : (
+        <IconArrowUp className="size-3" />
+      )}
+      <span className="sr-only">{commentLabel}</span>
+    </Button>
+  ) : null;
 
   return (
     <form
@@ -306,213 +515,290 @@ export function ReviewCommentComposer({
           <span className="truncate">{contextLabel}</span>
         </div>
       ) : null}
-      <Textarea
-        {...textareaProps}
-        ref={textareaRef}
-        autoFocus={autoFocus}
-        value={value}
-        disabled={disabled}
-        onChange={(event) => {
-          const nextValue = event.currentTarget.value;
-          updateValue(nextValue);
-          if (mentionTriggerIndex !== null) {
-            const tokenStart = mentionTriggerIndex + 1;
-            const whitespaceIndex = nextValue.slice(tokenStart).search(/\s/);
-            const tokenEnd =
-              whitespaceIndex < 0
-                ? nextValue.length
-                : tokenStart + whitespaceIndex;
-            const caret =
-              event.currentTarget.selectionStart ?? nextValue.length;
-            if (
-              nextValue[mentionTriggerIndex] !== "@" ||
-              caret < tokenStart ||
-              caret > tokenEnd
-            ) {
-              resetMention();
-              return;
-            }
-            mentionTokenEndRef.current = Math.max(tokenStart, caret);
-            setMentionSearch(nextValue.slice(tokenStart, caret));
-          }
+      <Popover
+        open={mentionMenuOpen && !mentionAwaitingHost}
+        onOpenChange={(open) => {
+          if (!open) closeMention();
         }}
-        onSelect={(event) => {
-          if (mentionTriggerIndex === null) return;
-          const tokenStart = mentionTriggerIndex + 1;
-          const whitespaceIndex = event.currentTarget.value
-            .slice(tokenStart)
-            .search(/\s/);
-          const tokenEnd =
-            whitespaceIndex < 0
-              ? event.currentTarget.value.length
-              : tokenStart + whitespaceIndex;
-          const selectionStart = event.currentTarget.selectionStart ?? 0;
-          const selectionEnd =
-            event.currentTarget.selectionEnd ?? selectionStart;
-          if (
-            event.currentTarget.value[mentionTriggerIndex] !== "@" ||
-            selectionStart < tokenStart ||
-            selectionEnd > tokenEnd
-          ) {
-            resetMention();
-            return;
-          }
-          mentionTokenEndRef.current = selectionEnd;
-          setMentionSearch(
-            event.currentTarget.value.slice(tokenStart, selectionEnd),
-          );
-        }}
-        placeholder={placeholder}
-        className="min-h-16 resize-none text-sm"
-        onKeyDown={(event) => {
-          if (event.key === "Escape" && onEscape) {
+      >
+        <div
+          ref={fieldRef}
+          data-review-composer-field=""
+          data-expanded={expanded ? "" : undefined}
+          className={cn(
+            "relative rounded-[10px] border bg-secondary text-sm",
+            expanded
+              ? "border-input focus-within:border-[color:var(--review-composer-focus,hsl(var(--ring)))]"
+              : "border-transparent",
+          )}
+          {...focusWithinProps}
+          // A file dragged over the box is the box's, so a drop zone under
+          // it, such as Design's canvas, never takes it too.
+          onDragEnter={(event) => {
+            if (imagesOn && isFileDrag(event)) event.stopPropagation();
+          }}
+          onDragLeave={(event) => {
+            if (imagesOn && isFileDrag(event)) event.stopPropagation();
+          }}
+          onDragOver={(event) => {
+            if (!imagesOn || !isFileDrag(event)) return;
             event.stopPropagation();
             event.preventDefault();
-            onEscape();
-            return;
-          }
-          const triggerIndex =
-            event.currentTarget.selectionStart ?? value.length;
-          const previousCharacter = [...value.slice(0, triggerIndex)].pop();
-          const isEmailLocalPartBoundary =
-            /(?:^|\s)[^\s@]*[\p{L}\p{N}][^\s@]*[+-]$/u.test(
-              value.slice(0, triggerIndex),
-            );
-          const isComposing = event.nativeEvent.isComposing;
-          const isImeKey = event.nativeEvent.keyCode === 229;
-          if (
-            mentionOptions.length > 0 &&
-            event.key === "@" &&
-            !isComposing &&
-            !isImeKey &&
-            !event.metaKey &&
-            !event.ctrlKey &&
-            !event.altKey &&
-            !isEmailLocalPartBoundary &&
-            !/[\p{L}\p{M}\p{N}_]/u.test(previousCharacter ?? "")
-          ) {
-            const selectionEnd =
-              event.currentTarget.selectionEnd ?? triggerIndex;
+          }}
+          // A drop on the editor is its own; this takes one on the rest of
+          // the field. Other files are taken too, so the page doesn't open
+          // them.
+          onDrop={(event) => {
+            if (!imagesOn || !isFileDrag(event)) return;
+            event.stopPropagation();
+            if (!event.defaultPrevented)
+              imageUpload.addFiles(Array.from(event.dataTransfer.files));
             event.preventDefault();
-            updateValue(
-              `${value.slice(0, triggerIndex)}@${value.slice(selectionEnd)}`,
-            );
-            setMentionTriggerIndex(triggerIndex);
-            mentionTokenEndRef.current = triggerIndex + 1;
-            setMentionSearch("");
-            preserveMentionAnchorOnOpenRef.current = true;
-            setMentionMenuOpen(true);
-            requestAnimationFrame(() => {
-              const textarea = textareaRef.current;
-              if (!textarea) return;
-              textarea.focus();
-              textarea.setSelectionRange(triggerIndex + 1, triggerIndex + 1);
-            });
-          }
-          if (submitOnEnter && event.key === "Enter" && !event.shiftKey) {
-            event.preventDefault();
-            submitVisibleAction(enterSubmitTarget);
-          }
-        }}
-      />
-      {showCommentTools ||
-      commentToolsEnd ||
-      mentionMenuOpen ||
-      showCommentAction ||
-      showAgentAction ? (
-        <div className="mt-2 flex flex-col items-stretch justify-end gap-2 @xs/review:flex-row @xs/review:items-center">
-          {showCommentTools ||
-          commentToolsEnd ||
-          mentionMenuOpen ||
-          mentionOptions.length > 0 ? (
+          }}
+          onClick={(event) => {
+            if (
+              !disabled &&
+              !(event.target as HTMLElement).closest("button, [role=textbox]")
+            )
+              editorRef.current?.focus("end");
+          }}
+        >
+          <PopoverAnchor asChild>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+            />
+          </PopoverAnchor>
+          <div className={cn(!expanded && "flex h-10 items-center gap-2 px-3")}>
+            <div className={cn(expanded ? "px-2 pb-4 pt-2" : "min-w-0 flex-1")}>
+              <ReviewComposerEditor
+                ref={editorRef}
+                value={value}
+                mentions={mentions}
+                placeholder={resolvedPlaceholder}
+                disabled={disabled}
+                attributes={editorAttributes}
+                combobox={
+                  mentionOptions.length > 0
+                    ? {
+                        controls: mentionListOpen
+                          ? mentionListboxId
+                          : undefined,
+                        activeDescendant: mentionListOpen
+                          ? reviewMentionOptionId(
+                              mentionListboxId,
+                              activeMentionIndex,
+                            )
+                          : undefined,
+                      }
+                    : undefined
+                }
+                className={cn(EDITOR_CLASS, expanded && "min-h-10")}
+                formatLabels={formatLabels}
+                onTextChange={updateValue}
+                onCaretChange={syncMention}
+                onKeyDown={handleKeyDown}
+                onImageFiles={imagesOn ? imageUpload.addFiles : undefined}
+                onReady={() => setEditorReady(true)}
+              />
+            </div>
+            {expanded ? null : sendButton}
+          </div>
+          {expanded && (images.length > 0 || attachments) ? (
             <div
-              data-review-comment-tools={
-                showCommentTools || commentToolsEnd ? "" : undefined
-              }
-              className={cn(
-                "flex min-w-0 items-center gap-0.5 @xs/review:me-auto",
-                !showCommentTools && !commentToolsEnd && "contents",
-              )}
+              data-review-composer-attachments=""
+              className="flex flex-col gap-1.5 px-2 pb-2"
             >
-              {showCommentTools ? (
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
+              <ReviewCommentImageStrip
+                images={images}
+                onRemove={
+                  onImagesChange
+                    ? (index) =>
+                        onImagesChange(
+                          images.filter((_, current) => current !== index),
+                        )
+                    : undefined
+                }
+                removeLabel={removeImageLabel}
+                disabled={disabled}
+              />
+              {attachments}
+            </div>
+          ) : null}
+          {expanded ? (
+            <div
+              className="flex h-11 items-center gap-2 border-t border-border p-2"
+              onMouseDown={(event) => {
+                if (
+                  (event.target as HTMLElement).closest(
+                    "button, [role=button], label",
+                  )
+                )
+                  event.preventDefault();
+              }}
+            >
+              {hasTools ? (
+                <div
+                  data-review-comment-tools=""
+                  className="flex min-w-0 items-center gap-1"
+                >
+                  {showCommentTools ? (
+                    <DropdownMenu open={emojiOpen} onOpenChange={setEmojiOpen}>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          type="button"
+                          size="icon"
+                          variant="ghost"
+                          className="size-7 rounded-full text-muted-foreground"
+                          disabled={disabled}
+                          aria-label={emojiLabel}
+                        >
+                          <IconMoodSmile className="size-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent
+                        data-review-popover=""
+                        align="start"
+                        className="flex w-auto gap-0.5"
+                        onCloseAutoFocus={(event) => {
+                          event.preventDefault();
+                          editorRef.current?.focus("keep");
+                        }}
+                      >
+                        {emojiChoices.map((emoji) => (
+                          <DropdownMenuItem
+                            key={emoji}
+                            className="size-8 justify-center p-0 text-base"
+                            onSelect={() =>
+                              editorRef.current?.insertText(emoji)
+                            }
+                          >
+                            <span aria-hidden="true">{emoji}</span>
+                            <span className="sr-only">{emoji}</span>
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  ) : null}
+                  {showCommentTools && mentionOptions.length > 0 ? (
                     <Button
                       type="button"
                       size="icon"
                       variant="ghost"
-                      className="size-8 text-muted-foreground"
+                      className="size-7 rounded-full text-muted-foreground"
                       disabled={disabled}
-                      aria-label={emojiLabel}
+                      aria-label={mentionLabel}
+                      onClick={openMentionFromToolbar}
                     >
-                      <IconMoodSmile className="size-4" />
+                      <IconAt className="size-4" />
                     </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent
-                    align="start"
-                    className="flex w-auto gap-0.5 p-1"
-                  >
-                    {emojiChoices.map((emoji) => (
-                      <DropdownMenuItem
-                        key={emoji}
-                        className="size-8 justify-center p-0 text-base"
-                        onSelect={() => appendText(emoji)}
+                  ) : null}
+                  {imagesOn ? (
+                    <>
+                      <Button
+                        type="button"
+                        size="icon"
+                        variant="ghost"
+                        data-review-image-button=""
+                        className="size-7 rounded-full text-muted-foreground"
+                        disabled={disabled || imageUpload.remaining === 0}
+                        aria-label={attachImageLabel}
+                        onClick={() => imageInputRef.current?.click()}
                       >
-                        <span aria-hidden="true">{emoji}</span>
-                        <span className="sr-only">{emoji}</span>
-                      </DropdownMenuItem>
-                    ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              ) : null}
-              {mentionMenu}
-              {commentToolsEnd ? (
-                <div data-review-comment-tools-end className="shrink-0">
-                  {commentToolsEnd}
+                        {imageUpload.uploading ? (
+                          <Spinner className="size-4" />
+                        ) : (
+                          <IconPhoto className="size-4" />
+                        )}
+                      </Button>
+                      <input
+                        ref={imageInputRef}
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        data-review-image-input=""
+                        // The button above is the one named, tabbable control,
+                        // and it clicks this input.
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        className="hidden"
+                        onChange={(event) => {
+                          imageUpload.addFiles(
+                            Array.from(event.currentTarget.files ?? []),
+                          );
+                          event.currentTarget.value = "";
+                        }}
+                      />
+                    </>
+                  ) : null}
+                  {commentToolsEnd ? (
+                    <div data-review-comment-tools-end="" className="shrink-0">
+                      {commentToolsEnd}
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
-            </div>
-          ) : null}
-          {showCommentAction || showAgentAction ? (
-            <div className="flex min-w-0 flex-1 flex-col items-stretch gap-2 @xs/review:flex-row @xs/review:justify-end">
-              {showCommentAction ? (
-                <Button
-                  type="submit"
-                  size="sm"
-                  disabled={!canSubmit}
-                  className="h-8 w-full gap-1.5 @xs/review:w-auto @xs/review:min-w-28 @xs/review:shrink-0"
-                >
-                  {submittingTarget === "human" ? (
-                    <Spinner className="size-3.5" />
-                  ) : (
-                    <IconMessageCircle className="size-3.5" />
-                  )}
-                  <span className="truncate">{commentLabel}</span>
-                </Button>
-              ) : null}
-              {showAgentAction && agentAction ? (
-                agentAction
-              ) : showAgentAction ? (
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  disabled={!canSubmit}
-                  className="h-8 w-full min-w-0 gap-1.5 @xs/review:w-auto"
-                  onClick={() => submit("agent")}
-                >
-                  {submittingTarget === "agent" ? (
-                    <Spinner className="size-3.5" />
-                  ) : (
-                    <IconSend className="size-3.5" />
-                  )}
-                  <span className="truncate">{agentLabel}</span>
-                </Button>
-              ) : null}
+              <div className="ms-auto flex min-w-0 items-center gap-2">
+                {showAgent && agentAction ? (
+                  agentAction
+                ) : showAgent ? (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={!canSubmit}
+                    className="h-7 min-w-0 gap-1.5"
+                    onClick={() => submit("agent")}
+                  >
+                    {submittingTarget === "agent" ? (
+                      <Spinner className="size-3.5" />
+                    ) : (
+                      <IconSend className="size-3.5" />
+                    )}
+                    <span className="truncate">{agentLabel}</span>
+                  </Button>
+                ) : null}
+                {sendButton}
+              </div>
             </div>
           ) : null}
         </div>
-      ) : null}
+        <ReviewMentionPicker
+          options={filteredMentionOptions}
+          activeIndex={activeMentionIndex}
+          onActiveIndexChange={setMentionActiveIndex}
+          onSelect={insertMention}
+          label={mentionLabel}
+          emptyLabel={mentionEmptyLabel}
+          agentsLabel={agentsLabel}
+          listboxId={mentionListboxId}
+          // The popover hears Escape on the document before the editor does and
+          // closes itself. Swallow the key so nothing outside takes the same
+          // press as "leave the composer"; the next Escape reaches `onEscape`.
+          onEscapeKeyDown={(event) => event.stopPropagation()}
+          onInteractOutside={(event) => {
+            // A press in the field moves the caret, and `syncMention` decides
+            // whether the list stays. Focus moving elsewhere in the field
+            // (Tab) still closes it.
+            if (
+              event.detail.originalEvent.type === "pointerdown" &&
+              fieldRef.current?.contains(event.target as Node)
+            )
+              event.preventDefault();
+          }}
+        />
+      </Popover>
+      <div role="status" aria-live="polite" className="sr-only">
+        {mentionMenuOpen &&
+        !mentionAwaitingHost &&
+        filteredMentionOptions.length === 0
+          ? mentionEmptyLabel
+          : ""}
+      </div>
     </form>
   );
+}
+
+function isFileDrag(event: { dataTransfer: DataTransfer | null }): boolean {
+  return Array.from(event.dataTransfer?.types ?? []).includes("Files");
 }

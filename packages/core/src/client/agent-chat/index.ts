@@ -8,9 +8,32 @@ export {
   type BackgroundAgentSessionStartOptions,
   type BackgroundAgentSessionStatus,
 } from "../background-agent-session.js";
+export {
+  readAgentRunStatus,
+  type AgentRunStatusRead,
+} from "../agent-run-status.js";
+export {
+  FrameworkRouteError,
+  isFrameworkRouteError,
+  type FrameworkRouteFailureKind,
+} from "../framework-route-request.js";
+export { fetchAvailableClis, type AvailableCli } from "../available-clis.js";
+export {
+  listChatCheckpoints,
+  restoreChatCheckpoint,
+  type ChatCheckpoint,
+  type ChatCheckpointRestoreTarget,
+} from "../chat-checkpoints.js";
+export {
+  BUILDER_AGENT_NOT_CONNECTED_ERROR_CODE,
+  startBuilderAgentsRun,
+  type BuilderAgentsRunReceipt,
+  type BuilderAgentsRunRequest,
+} from "../builder-agents-run.js";
 
 export {
   AGENT_CHAT_CLEAR_CONTEXT_MESSAGE_TYPE,
+  AGENT_CHAT_COMPOSER_SUBMIT_EVENT,
   AGENT_CHAT_CONTEXT_CHANGED_EVENT,
   AGENT_CHAT_INSERT_REFERENCE_EVENT,
   AGENT_CHAT_INSERT_REFERENCE_MESSAGE_TYPE,
@@ -19,6 +42,7 @@ export {
   AGENT_CHAT_SUBMIT_RESULT_EVENT,
   AGENT_CHAT_SUBMIT_TARGET_EVENT,
   addContextToAgentChat,
+  agentChatPreviousTurnText,
   appendAgentChatContextToMessage,
   cancelAgentChatSubmit,
   claimAgentChatOpenRequest,
@@ -30,6 +54,7 @@ export {
   formatAgentChatContextItemsForPrompt,
   generateTabId,
   getAgentChatContextState,
+  getAgentChatSubmitTarget,
   imageContentFromDataUrl,
   insertAgentComposerReference,
   isAgentChatSubmitCancelled,
@@ -42,6 +67,7 @@ export {
   refreshAgentChatContext,
   removeAgentChatContextItem,
   removeAgentChatContextItemAndPersist,
+  reportAgentChatComposerSubmit,
   reportAgentChatSubmitResult,
   reportAgentChatSubmitTarget,
   requestAgentChatThreadOpen,
@@ -51,7 +77,10 @@ export {
   setAgentChatContextItem,
   setAgentChatContextItemAndPersist,
   setContextToAgentChat,
+  subscribeAgentChatComposerSubmit,
+  withdrawAgentChatComposerSubmit,
   subscribeAgentChatContext,
+  type AgentChatComposerSubmit,
   type AgentChatContextItem,
   type AgentChatContextMessage,
   type AgentChatContextMutationOptions,
@@ -63,6 +92,7 @@ export {
   type AgentChatOpenThreadRequest,
   type AgentChatRequestMode,
   type AgentChatSubmitResult,
+  type AgentChatSubmitRoute,
   type AgentChatSubmitTarget,
   type BufferedAgentChatOpenRequest,
   type ParsedSubmitChat,
@@ -71,6 +101,19 @@ export {
   type AgentComposerReferenceInsertOptions,
   type AgentComposerReferenceInsertPayload,
 } from "../agent-chat.js";
+export {
+  AGENT_SELECTION_CONTEXT_KEY_PREFIX,
+  AGENT_SELECTION_STATE_KEY,
+  agentSelectionContextKey,
+  formatAgentSelectionPreamble,
+  isAgentSelectionContextKey,
+  parseAgentSelectionContextKey,
+  type AgentSelectionReference,
+  type AgentSelectionState,
+  type AgentSelectionStateItem,
+} from "../../shared/agent-selection.js";
+export { isContinuationTerminalReason } from "../../agent/types.js";
+export { isRequestedStopAbortReason } from "../../agent/abort-reasons.js";
 export {
   fetchProviderModels,
   saveAgentEngineApiKey,
@@ -121,6 +164,7 @@ export {
   type PersistedModelSelection,
   type EngineModelGroup,
 } from "../use-chat-models.js";
+export { resolveDefaultModelSelection } from "../chat-model-groups.js";
 export {
   fetchAgentEngineConfiguredState,
   useAgentEngineConfigured,
@@ -185,7 +229,27 @@ export {
   type AssistantChatHistoryVersion,
 } from "../chat/assistant-chat-history-version.js";
 export {
+  ChatThreadListConfigError,
+  useChatThreadList,
+  type UseChatThreadListOptions,
+  type UseChatThreadListResult,
+  type ChatThreadListRefreshOutcome,
+} from "../use-chat-thread-list.js";
+export {
+  ChatThreadListError,
+  ChatThreadMutationError,
+  hideChatThread,
+  fetchChatThreadListPage,
+  isClientDraftThread,
+  markClientDraftThread,
+  notifyChatThreadsUpdated,
   useChatThreads,
+  type ChatThreadAccessBasis,
+  type ChatThreadListPage,
+  type ChatThreadListRow,
+  type ChatThreadListPageRequest,
+  type ChatThreadOwnership,
+  type ChatThreadVisibility,
   type ChatThreadScope,
   type ChatThreadSnapshot,
   type ChatThreadSummary,
@@ -194,6 +258,10 @@ export {
   type ChatThreadShareState,
   type UseChatThreadsOptions,
 } from "../use-chat-threads.js";
+export {
+  useChatTitleGenerations,
+  type ChatTitleGenerations,
+} from "../chat-title-generation.js";
 export {
   type AgentCallProgress,
   type ContentPart,
@@ -234,6 +302,7 @@ export {
   getAgentSidebarMaxWidth,
   getAgentSidebarWideWidth,
   dispatchAgentSidebarStateChange,
+  getAgentSidebarState,
   getInitialAgentSidebarOpen,
   requestAgentSidebarOpen,
   subscribeAgentSidebarUrlChanges,
@@ -248,6 +317,7 @@ export {
   createAgentNativeAgentKitTransport,
   type CreateAgentNativeAgentKitTransportOptions,
 } from "../chat/agentkit-agent-native.js";
+export { trackTurnSubmitted } from "../chat/turn-submitted-telemetry.js";
 export {
   AGENT_CHAT_RUNNING_EVENT,
   dispatchAgentChatRunning,
@@ -269,12 +339,14 @@ export {
   CHAT_FIRST_MODE_STORAGE_KEY,
   CHAT_FIRST_MODE_CHANGED_EVENT,
   CHAT_FIRST_OPEN_APP_EVENT,
+  CHAT_FIRST_OPEN_APP_START_EVENT,
   CHAT_FIRST_OPEN_BROWSER_EVENT,
   CHAT_FIRST_WATCH_SESSION_EVENT,
   CHAT_FIRST_SURFACE_CATALOG,
   chatFirstSurfaceTabId,
   closeChatFirstSessionWatch,
   emitChatFirstOpenApp,
+  emitChatFirstOpenAppStart,
   emitChatFirstOpenBrowser,
   emitChatFirstSessionWatch,
   getChatFirstSessionWatchStore,
@@ -290,6 +362,7 @@ export {
   readChatFirstModeState,
   readChatFirstSurfaceWidth,
   subscribeChatFirstOpenApp,
+  subscribeChatFirstOpenAppStart,
   subscribeChatFirstOpenBrowser,
   subscribeChatFirstSessionWatch,
   useChatFirstSessionWatch,

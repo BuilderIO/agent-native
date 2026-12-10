@@ -1,5 +1,7 @@
 export type ResourceKind = "file" | "skill" | "job" | "agent" | "remote-agent";
 
+import { parseAgentProfileMetadataFields } from "../shared/agent-profile.js";
+
 export interface ParsedFrontmatter {
   raw: string;
   body: string;
@@ -65,6 +67,8 @@ export interface RemoteAgentManifest {
   path: string;
   name: string;
   description?: string;
+  whenToUse?: string[];
+  aliases?: string[];
   url: string;
   color?: string;
   cardUrl?: string;
@@ -82,6 +86,15 @@ export const REMOTE_AGENT_RESOURCE_PREFIXES = [
 
 function normalizeFrontmatterValue(value: string): string {
   const trimmed = value.trim();
+  if (trimmed.startsWith('"') && trimmed.endsWith('"')) {
+    try {
+      const decoded: unknown = JSON.parse(trimmed);
+      if (typeof decoded === "string") return decoded;
+      // coercion-ok: parse attempt; falls through to literal-quote stripping below
+    } catch {
+      // Older resource files can contain literal quotes rather than JSON.
+    }
+  }
   if (
     (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
     (trimmed.startsWith("'") && trimmed.endsWith("'"))
@@ -161,6 +174,66 @@ export function serializeFrontmatter(
   return `---\n${lines.join("\n")}\n---\n`;
 }
 
+/**
+ * Sets one frontmatter field, or removes it when `value` is undefined, and
+ * leaves every other line as written. Lists, nested maps and comments, which
+ * `fields` can't hold, survive the edit.
+ */
+export function setFrontmatterField(
+  frontmatter: ParsedFrontmatter,
+  key: string,
+  value: string | undefined,
+): ParsedFrontmatter {
+  const match = frontmatter.raw.match(/^(---\r?\n)([\s\S]*?)(\r?\n---\r?\n?)$/);
+  if (!match) {
+    const fields = frontmatter.fields.filter((field) => field.key !== key);
+    if (value !== undefined) fields.push({ key, value });
+    return { ...frontmatter, raw: serializeFrontmatter(fields), fields };
+  }
+  const groups = match.slice(1);
+  const opening = groups[0] ?? "";
+  const body = groups[1] ?? "";
+  const closing = groups[2] ?? "";
+  const eol = opening.endsWith("\r\n") ? "\r\n" : "\n";
+  const lines = body === "" ? [] : body.split(/\r?\n/);
+  const start = lines.findIndex(
+    (line) => line.match(/^(\w[\w-]*):/)?.[1] === key,
+  );
+  const replacement =
+    value === undefined
+      ? []
+      : serializeFrontmatter([{ key, value }]).split("\n").slice(1, -2);
+  let nextLines: string[];
+  if (start === -1) {
+    nextLines = value === undefined ? lines : [...lines, ...replacement];
+  } else {
+    let end = start + 1;
+    for (const line of lines.slice(start + 1)) {
+      if (line.trim() !== "" && !/^(\s|-\s|-$)/.test(line)) break;
+      end += 1;
+    }
+    while (end > start + 1 && lines[end - 1]?.trim() === "") end -= 1;
+    nextLines = [...lines.slice(0, start), ...replacement, ...lines.slice(end)];
+  }
+  const raw = `${opening}${nextLines.join(eol)}${closing}`;
+  return {
+    raw,
+    body: frontmatter.body,
+    fields: parseFrontmatter(raw + frontmatter.body)?.fields ?? [],
+  };
+}
+
+/** A frontmatter yes/no: true/false, yes/no, on/off or 1/0, in any case. */
+export function parseFrontmatterBoolean(
+  value: string | undefined,
+): boolean | undefined {
+  const normalized = value?.trim().toLowerCase();
+  if (!normalized) return undefined;
+  if (["true", "yes", "on", "1"].includes(normalized)) return true;
+  if (["false", "no", "off", "0"].includes(normalized)) return false;
+  return undefined;
+}
+
 export function getFrontmatterValue(
   frontmatter: ParsedFrontmatter | null,
   key: string,
@@ -202,6 +275,18 @@ export function getSkillNameFromPath(path: string): string {
     );
   }
   return relative.split("/").pop()?.replace(/\.md$/, "") || path;
+}
+
+export const SKILL_TRASH_PREFIX = "trash/skills/";
+
+export function restorePathForTrashedSkill(resource: {
+  id: string;
+  path: string;
+}): string | null {
+  const prefix = `${SKILL_TRASH_PREFIX}${resource.id}/`;
+  if (!resource.path.startsWith(prefix)) return null;
+  const restorePath = resource.path.slice(prefix.length);
+  return isSkillPath(restorePath) ? restorePath : null;
 }
 
 export function isJobPath(path: string): boolean {
@@ -301,6 +386,25 @@ export function parseRemoteAgentManifest(
       return null;
     }
 
+    const agentNative = data["agent-native"];
+    const agentNativeRecord =
+      agentNative &&
+      typeof agentNative === "object" &&
+      !Array.isArray(agentNative)
+        ? (agentNative as Record<string, unknown>)
+        : undefined;
+    const profile = parseAgentProfileMetadataFields({
+      ...(data.description !== undefined
+        ? { description: data.description }
+        : {}),
+      ...(agentNativeRecord && "whenToUse" in agentNativeRecord
+        ? { whenToUse: agentNativeRecord.whenToUse }
+        : {}),
+      ...(agentNativeRecord && "aliases" in agentNativeRecord
+        ? { aliases: agentNativeRecord.aliases }
+        : {}),
+    });
+
     const auth = parseRemoteAgentAuth(data.auth);
     if (data.auth !== undefined && data.auth !== null && !auth) return null;
     if (
@@ -326,7 +430,15 @@ export function parseRemoteAgentManifest(
         typeof data.name === "string" && data.name.trim()
           ? data.name.trim()
           : id,
-      description: typeof data.description === "string" ? data.description : "",
+      ...(profile.metadata.description
+        ? { description: profile.metadata.description }
+        : {}),
+      ...(profile.metadata.whenToUse
+        ? { whenToUse: profile.metadata.whenToUse }
+        : {}),
+      ...(profile.metadata.aliases
+        ? { aliases: profile.metadata.aliases }
+        : {}),
       url: rawUrl,
       color:
         typeof data.color === "string" && data.color.trim()

@@ -7,7 +7,10 @@ import type {
 } from "@/components/design/types";
 import type { UploadedFile } from "@/components/editor/PromptDialog";
 import type { DesignClipboardManagedStyleSnapshot } from "@/lib/design-clipboard-managed-styles";
-import type { RelativePositionOffset } from "@/lib/design-import";
+import type {
+  DesignClipboardCanvasRect,
+  RelativePositionOffset,
+} from "@/lib/design-import";
 
 import type { PendingLiveStructureEdit } from "./pending-edits";
 
@@ -23,7 +26,16 @@ export type DesignCanvasEmbeddedFrame = {
 
 export type TextCommitStatus = "accepted" | "refused";
 
+export interface LocalhostSourceRevision {
+  designId: string;
+  connectionId: string;
+  path: string;
+  versionHash: string;
+}
+
 export interface LiveScreenSnapshot {
+  sourceRevision?: LocalhostSourceRevision;
+  sourceReadError?: string;
   url: string;
   html: string;
   status?: number;
@@ -76,6 +88,11 @@ export interface CanvasLayerClipboardEntry {
   sourceParentNodeId?: string;
   sourceFileId: string;
   sourceRelativeOffset?: RelativePositionOffset | null;
+  /**
+   * The original's canvas-space box when it was copied. Absent means unknown
+   * (no authored position, a live screen, or an older payload), never 0,0.
+   */
+  sourceCanvasRect?: DesignClipboardCanvasRect;
   portableStyleSnapshot?: PortableStyleSnapshot;
   styleSnapshotCaptureFailed?: boolean;
   managedStyleSnapshot?: DesignClipboardManagedStyleSnapshot;
@@ -113,18 +130,20 @@ export interface PatchProofState {
   createdAt: number;
 }
 
-export type ResponsiveEditScope = "cascade-smaller" | "only";
-
 export interface RetryablePrompt {
   prompt: string;
   files: UploadedFile[];
-  model?: PromptComposerSubmitOptions["model"];
-  engine?: PromptComposerSubmitOptions["engine"];
-  effort?: PromptComposerSubmitOptions["effort"];
-  contextItems?: PromptComposerSubmitOptions["contextItems"];
-  designSystemId?: string | null;
-  attempt?: number;
-  source?: string;
-  templateId?: string;
-  templateBaselineFiles?: Array<{ id: string; contentHash: string }>;
+  model?: PromptComposerSubmitOptions["model"] | undefined;
+  engine?: PromptComposerSubmitOptions["engine"] | undefined;
+  effort?: PromptComposerSubmitOptions["effort"] | undefined;
+  contextItems?: PromptComposerSubmitOptions["contextItems"] | undefined;
+  references?: PromptComposerSubmitOptions["references"] | undefined;
+  attempt?: number | undefined;
+  autoRetry?: boolean | undefined;
+  source?: string | undefined;
+  templateId?: string | undefined;
+  outputBaselineFiles?: Array<{ id: string; contentHash: string }> | undefined;
+  templateBaselineFiles?:
+    | Array<{ id: string; contentHash: string }>
+    | undefined;
 }

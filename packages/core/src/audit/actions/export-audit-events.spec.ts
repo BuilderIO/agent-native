@@ -23,6 +23,7 @@ const rawClient = {
 };
 
 vi.mock("../../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => rawClient,
   isProductionServerlessFunctionRuntime: () => false,
   retryOnDdlRace: (fn: () => any) => fn(),
@@ -53,11 +54,14 @@ function makeEvent(over: Partial<AuditEvent> = {}): AuditEvent {
     errorCode: over.errorCode ?? null,
     ownerEmail: over.ownerEmail ?? "alice@x.com",
     visibility: over.visibility ?? "private",
+    reportedClientName: over.reportedClientName ?? null,
+    reportedClientVersion: over.reportedClientVersion ?? null,
+    identityAssurance: over.identityAssurance ?? null,
   };
 }
 
 beforeEach(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   __resetStoreLedgerSnapshotForTests();
   __resetAuditInitForTests();
   seq = 0;
@@ -75,6 +79,7 @@ describe("export-audit-events", () => {
         id: "e1",
         createdAt: 100,
         summary: 'has "quotes", a comma, and\na newline',
+        identityAssurance: "org-member",
       }),
     );
 
@@ -88,15 +93,47 @@ describe("export-audit-events", () => {
     expect(result.truncated).toBe(false);
     const lines = result.content.split("\n");
     expect(lines[0]).toBe(
-      "id,created_at,action,caller,actor_kind,actor_email,org_id,thread_id,turn_id,target_type,target_id,status,summary,error_code,owner_email,visibility,app",
+      "id,created_at,action,caller,actor_kind,actor_email,org_id,thread_id,turn_id,target_type,target_id,status,summary,error_code,owner_email,visibility,app,reported_client_name,reported_client_version,oauth_client_id,approval,identity_assurance",
     );
+    expect(result.content).toContain(",org-member");
     expect(result.content).toContain(
       '"has ""quotes"", a comma, and\na newline"',
     );
   });
 
+  it("neutralizes spreadsheet formulas in self-reported client fields", async () => {
+    const formulaValues = ["=1+1", " +1+1", "\t-1+1", "\u00a0@SUM(1+1)"];
+    for (const [index, reportedClientName] of formulaValues.entries()) {
+      await insertAuditEvent(
+        makeEvent({ id: `formula-${index}`, reportedClientName }),
+      );
+    }
+    await insertAuditEvent(
+      makeEvent({
+        id: "formula-version",
+        reportedClientVersion: "\t@SUM(1+1)",
+      }),
+    );
+
+    const result = await exportAuditEvents.run(
+      { format: "csv" },
+      { userEmail: "alice@x.com" },
+    );
+
+    for (const formulaValue of formulaValues) {
+      expect(result.content).toContain(`,'${formulaValue},`);
+    }
+    expect(result.content).toContain(",'\t@SUM(1+1),");
+  });
+
   it("exports NDJSON that parses line-by-line", async () => {
-    await insertAuditEvent(makeEvent({ id: "n1", createdAt: 100 }));
+    await insertAuditEvent(
+      makeEvent({
+        id: "n1",
+        createdAt: 100,
+        identityAssurance: "org-member",
+      }),
+    );
     await insertAuditEvent(makeEvent({ id: "n2", createdAt: 200 }));
 
     const result = await exportAuditEvents.run(
@@ -111,6 +148,9 @@ describe("export-audit-events", () => {
     const parsed = lines.map((line) => JSON.parse(line));
     expect(parsed.map((e) => e.id).sort()).toEqual(["n1", "n2"]);
     expect(parsed[0].id).toBe("n2");
+    expect(parsed.find((e) => e.id === "n1").identityAssurance).toBe(
+      "org-member",
+    );
   });
 
   it("never exports another user's or org's events", async () => {

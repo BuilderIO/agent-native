@@ -3,9 +3,8 @@ export type AppStatus = "alpha" | "beta";
 export const DEFAULT_APP_STATUS: AppStatus = "alpha";
 
 export const APP_STATUS: Record<string, AppStatus> = {
-  clips: "alpha",
-  design: "alpha",
-  slides: "alpha",
+  clips: "beta",
+  design: "beta",
 };
 
 export function getAppStatus(appId: string | null | undefined): AppStatus {

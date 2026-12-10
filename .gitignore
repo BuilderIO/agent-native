@@ -32,6 +32,7 @@ node-compile-cache/
 
 .react-router/
 .agent-native/
+.agent-native-app-build-id
 
 packages/docs/app/components/searchIndex.ts
 
@@ -88,6 +89,10 @@ db-exec
 *.bak
 *.orig
 test-reports/
+
+# Stryker mutation testing: the JSON report and its sandbox copy.
+packages/core/reports/mutation/
+.stryker-tmp/
 *.tsbuildinfo
 
 tsup.config.bundled_*.mjs
@@ -104,3 +109,9 @@ packages/core/corpus.tmp-*/
 
 e2e/beta/playwright-report/
 e2e/beta/test-results/
+
+# Written by scripts/mutation-changed.ts
+packages/core/vitest.mutation.generated.mts
+
+# Rust single-pass fast-guards build output
+tools/fast-guards/target/

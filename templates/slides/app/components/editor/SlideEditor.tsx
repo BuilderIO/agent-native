@@ -12,7 +12,10 @@ import {
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { useLabState } from "@agent-native/core/client/labs";
-import { hasCrossedCanvasDragThreshold } from "@agent-native/toolkit/canvas-interactions";
+import {
+  hasCrossedCanvasDragThreshold,
+  normalizeCanvasHotkeyKey,
+} from "@agent-native/toolkit/canvas-interactions";
 import { RecentEditHighlights } from "@agent-native/toolkit/collab-ui";
 import { appStateKeyForBrowserTab } from "@shared/app-state-tabs";
 import { SLIDES_LAYOUT_OVERFLOW_WARNING } from "@shared/labs";
@@ -26,6 +29,7 @@ import {
   useRef,
   useEffect,
   useLayoutEffect,
+  useMemo,
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
 } from "react";
@@ -72,8 +76,10 @@ import { DrawOverlay, MultiSelectChip } from "@/components/visual-editor";
 import {
   flushPendingSaves,
   type Slide,
+  type SlideAnimation,
   type UpdateSlideOptions,
 } from "@/context/DeckContext";
+import { useForwardCanvasZoom } from "@/hooks/use-forward-canvas-zoom";
 import type { CommentThread } from "@/hooks/use-slide-comments";
 import { getAspectRatioDims, type AspectRatio } from "@/lib/aspect-ratios";
 import {
@@ -97,11 +103,17 @@ import {
 import { revealsAfterDelete } from "@/lib/reveal-after-delete";
 import { publishSlidesSelection } from "@/lib/slide-agent-context";
 import {
+  animationElementKey,
   getElementPreview,
   storedPathOfRenderedElement,
   NO_ANIMATION_TARGETS,
   type SelectedAnimationTarget,
 } from "@/lib/slide-animation-elements";
+import {
+  animationOfTarget,
+  planElementAnimation,
+  REVEAL_REASON_LABEL_KEY,
+} from "@/lib/slide-animation-quick-pick";
 import {
   slideCommentAnchorAtPoint,
   slideCommentAnchorFromRange,
@@ -149,12 +161,29 @@ import {
   resolveSlidesCanvasTargetIntent,
   SLIDES_CANVAS_DRAG_THRESHOLD,
   slidesCanvasInteractionCore,
+  type SlidesCanvasGestureAdapter,
 } from "./canvas-interactions";
 import {
   SLIDE_SHAPE_LABEL_KEYS,
   type SlideShapeType,
 } from "./EditorActionCluster";
-import { hasInlineHeight } from "./fit-text-object";
+import {
+  hasInlineHeight,
+  overflowingTextRuns,
+  overflowOutsideFrame,
+  SHRINK_TEXT_TOLERANCE_PX,
+  shrinkTextToFit,
+} from "./fit-text-object";
+import {
+  FloatingToolbar,
+  type FloatingToolbarAgentAction,
+  type FloatingToolbarNotesAction,
+  type FloatingToolbarInsertTool,
+  type FloatingToolbarMoveTool,
+  type FloatingToolbarTransition,
+} from "./FloatingToolbar";
+import { SLIDE_FONT_SIZE_MIN, SLIDE_FONT_SIZE_MAX } from "./font-size-scale";
+import { HandPanLayer } from "./HandPanLayer";
 import ImageCropOverlay, {
   writeImageCropPercentGeometry,
 } from "./ImageCropOverlay";
@@ -162,6 +191,7 @@ import ImageOverlay from "./ImageOverlay";
 import {
   startInPlaceTextSession,
   stripFreeformReservation,
+  stripSizeLocks,
   type InPlaceTextSession,
 } from "./in-place-text-session";
 import {
@@ -176,11 +206,13 @@ import {
 } from "./list-editing";
 import {
   applyInlineTextStyle,
+  applyInlineFontSizeDelta,
+  applyObjectFontSizeDelta,
   getInlineTextStyleSnapshot,
   getInlineTextStyleSnapshotForRange,
   normalizeSlideClipboardHtml,
   restoreEditableTextRange,
-  selectAllEditableText,
+  selectEntryEditableText,
   selectionClearingPatch,
   snapshotEditableTextRange,
   type InlineTextStylePatch,
@@ -204,6 +236,16 @@ import {
   alignSlideObjectMembers,
   applySlideObjectMoveDelta,
   arrangeSlideLayerInParent,
+  applySlideObjectContext,
+  slidePositioningLayerOf,
+  layoutScaleOf,
+  nextSlideGridLine,
+  resolveSlideGrid,
+  roundSlideObjectGeometry,
+  slideLayoutBoxOf,
+  snapSlideObjectResizeDelta,
+  snapToSlideGrid,
+  type SlideGrid,
   buildPastedSlideObjects,
   canDropSlideLayerAdjacent,
   canDropSlideLayerInside,
@@ -265,7 +307,9 @@ import {
   resolveSlideObjectMoveRoots,
   resizeSlideObjectMembers,
   resizeTransformedSlideObject,
+  resolveProportionalScale,
   scaleSlideObjectGroupMembers,
+  scaleTransformedSlideObject,
   rotateSlideObjectMembers,
   screenDeltaToLocal,
   resolveSlideClipboardElement,
@@ -311,11 +355,30 @@ import {
 } from "./slide-pointer-target";
 import { getPassiveSlidePresenceUsers } from "./slide-presence";
 import {
+  applyScaleContent,
+  captureScaleContent,
+  createLatestFrame,
+  minScaleContentFactor,
+  restoreScaleContent,
+  type ScaleContentSnapshot,
+} from "./slide-scale-content";
+import {
   haveSameSlideStyleControls,
   mergeSlideStyleSnapshots,
   type SlideStylePatch,
   type SlideStyleSnapshot,
 } from "./slide-style";
+import {
+  deleteTableColumn as deleteSlideTableColumn,
+  deleteTableRow as deleteSlideTableRow,
+  insertTableColumn as insertSlideTableColumn,
+  insertTableRow as insertSlideTableRow,
+  parseClipboardGrid,
+  pasteGridIntoTable,
+  tableEditAvailability,
+  type TableEditAvailability,
+  type TableEditBlocker,
+} from "./slide-table-editing";
 import {
   findSlideShapeOwner,
   findSmartBlock,
@@ -326,13 +389,16 @@ import {
   isRichTextBlock,
   isSlideCanvasShell,
   isSmartGroup,
+  isSlideCanvasShortcutBlocked,
   isSlideCanvasShortcutTarget,
+  isSlideCanvasTabTarget,
   isSlideTextEditingTarget,
   isTransparentLayoutWrapper,
   resolveSlideTextSelectionTarget,
   shouldStampBuilderId,
   shouldTraverseSlideLayerChildren,
 } from "./slide-text-targets";
+import { refreshAutoTrends } from "./slide-trend";
 import { SlideContextToolbar } from "./SlideContextToolbar";
 import { SlideOverflowWarning } from "./SlideOverflowWarning";
 import {
@@ -375,6 +441,37 @@ function ExcalidrawExitButton(props: { onExit: () => void; label: string }) {
   );
 }
 
+function TableContextMenuItem(props: {
+  blocker: TableEditBlocker | null;
+  disabled?: boolean;
+  onSelect: () => void;
+  children: ReactNode;
+}) {
+  const t = useT();
+  const item = (
+    <ContextMenuItem
+      disabled={props.blocker !== null || props.disabled === true}
+      onSelect={props.onSelect}
+    >
+      {props.children}
+    </ContextMenuItem>
+  );
+  if (!props.blocker) return item;
+  return (
+    <Tooltip>
+      {/* A disabled item takes no pointer events, so the wrapper is the hover target. */}
+      <TooltipTrigger asChild>
+        <div>{item}</div>
+      </TooltipTrigger>
+      <TooltipContent side="right" className="max-w-56">
+        {props.blocker === "merged-cells"
+          ? t("styleInspector.tableMergedCellsUnavailable")
+          : t("styleInspector.tableColumnLayoutUnavailable")}
+      </TooltipContent>
+    </Tooltip>
+  );
+}
+
 let builderIdCounter = 0;
 
 /** The slide element being edited in place; see in-place-text-session. */
@@ -413,6 +510,55 @@ function isPersistedFreeformObject(element: HTMLElement): boolean {
     window.getComputedStyle(element).position === "absolute"
   );
 }
+
+type SlidesPreview = NonNullable<SlidesCanvasGestureAdapter["preview"]>;
+type SlidesPreviewGesture = Parameters<SlidesPreview>[0];
+type SlidesPreviewResult = ReturnType<SlidesPreview>;
+
+// Insert menu rows that arm an existing shape; "Shape" arms the triangle.
+const SHAPE_INSERT_PAIRS = [
+  ["line", "line"],
+  ["arrow", "arrow"],
+  ["square", "rectangle"],
+  ["ellipse", "circle"],
+  ["shape", "triangle"],
+] as const satisfies readonly (readonly [
+  FloatingToolbarInsertTool,
+  SlideShapeType,
+])[];
+const AGENT_ACTION_PROMPTS: Record<FloatingToolbarAgentAction, string> = {
+  inspiration:
+    "Suggest three distinct ways to improve this slide's layout and visual ideas, then apply the strongest one.",
+  "tighten-tone":
+    "Tighten the tone of this slide's copy: shorter, more direct wording, no filler, same meaning.",
+  polish:
+    "Polish this slide: fix alignment, spacing, hierarchy, and copy typos while keeping its content and structure.",
+};
+
+const NOTES_ACTION_PROMPTS: Record<
+  FloatingToolbarNotesAction | "generate" | "rewrite",
+  string
+> = {
+  generate:
+    "Write speaker notes for this slide: what to say, in a natural spoken voice, covering its key points.",
+  rewrite:
+    "Rewrite this slide's speaker notes: keep the meaning, improve flow and clarity for speaking aloud.",
+  "write-script":
+    "Write a word-for-word speaking script for this slide as its speaker notes.",
+  summarize:
+    "Replace this slide's speaker notes with a short bulleted list of the key points to cover.",
+  expand:
+    "Expand this slide's speaker notes with more detail, examples, and supporting points.",
+  timing:
+    "Add timing cues to this slide's speaker notes, such as [pause], [next click], and rough per-section durations.",
+};
+
+const SHAPE_BY_INSERT = new Map<FloatingToolbarInsertTool, SlideShapeType>(
+  SHAPE_INSERT_PAIRS,
+);
+const INSERT_BY_SHAPE = new Map<SlideShapeType, FloatingToolbarInsertTool>(
+  SHAPE_INSERT_PAIRS.map(([insert, shape]) => [shape, insert]),
+);
 
 /** Longest a cancelled gesture's release may take before its click is real. */
 const CANCEL_CLICK_SUPPRESSION_TIMEOUT_MS = 2000;
@@ -468,6 +614,32 @@ function readGestureViewport(
     canvas,
     toLocalDelta: (delta) => screenDeltaToLocal(basis, delta),
   };
+}
+
+/**
+ * The slide grid an object's moves and resizes land on. A rotation on the
+ * object or any block above it leaves the pixel grid, so it gets none.
+ */
+function resolveObjectSlideGrid(
+  element: HTMLElement,
+  slideCanvas: HTMLElement | null,
+): SlideGrid | null {
+  const layer = resolveSlidePositioningLayer(element);
+  if (!layer || !slideCanvas || hasRotatedAncestor(element, slideCanvas)) {
+    return null;
+  }
+  return resolveSlideGrid(
+    resolveSlideObjectContainingBlock(element, layer),
+    layer,
+  );
+}
+
+/** Cmd (Ctrl elsewhere) drags off the guides and the grid. */
+function bypassesSlideSnapping(pointer: {
+  metaKey?: boolean;
+  ctrlKey?: boolean;
+}): boolean {
+  return Boolean(pointer.metaKey || pointer.ctrlKey);
 }
 
 /** Screen px per slide unit, so snapping keeps a screen-constant radius. */
@@ -764,6 +936,23 @@ function cssPx(value: string): number {
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
+/**
+ * A length as the inspector shows it: the authored inline px value when there
+ * is one, else the computed one, to 2 decimals. Zoom and device pixels can
+ * leave a computed border at 0.555556px.
+ */
+function styleLengthPx(
+  element: HTMLElement,
+  property: string,
+  computedValue: string,
+): number {
+  const inline = element.style.getPropertyValue(property).trim();
+  const value = /^-?(?:\d+\.?\d*|\.\d+)px$/.test(inline)
+    ? inline
+    : computedValue;
+  return Math.round(cssPx(value) * 100) / 100;
+}
+
 function normalizedColor(value: string): string {
   return value === "rgba(0, 0, 0, 0)" ? "transparent" : value;
 }
@@ -888,7 +1077,7 @@ function buildStyleSnapshot(
   const rotation =
     angle === null ? null : wrapSlideObjectRotation(Math.round(angle));
   const textPreview = (element.textContent ?? "").trim().slice(0, 80);
-  const blockFontSize = cssPx(computed.fontSize);
+  const blockFontSize = styleLengthPx(element, "font-size", computed.fontSize);
   const rawLineHeight = cssPx(computed.lineHeight);
   const lineHeight =
     rawLineHeight > 0 && blockFontSize > 0
@@ -946,7 +1135,7 @@ function buildStyleSnapshot(
     fontSize:
       selectedFontSize === null || selectedFontSize === undefined
         ? blockFontSize
-        : cssPx(selectedFontSize),
+        : Math.round(cssPx(selectedFontSize) * 100) / 100,
     fontWeight:
       selectedFontWeight === null || selectedFontWeight === undefined
         ? normalizedFontWeight(computed.fontWeight)
@@ -956,8 +1145,16 @@ function buildStyleSnapshot(
     lineHeight,
     textAlign: normalizedTextAlign(computed.textAlign),
     opacity: Math.round(Number(computed.opacity || 1) * 100),
-    borderRadius: cssPx(computed.borderTopLeftRadius),
-    borderWidth: cssPx(computed.borderTopWidth),
+    borderRadius: styleLengthPx(
+      element,
+      "border-top-left-radius",
+      computed.borderTopLeftRadius,
+    ),
+    borderWidth: styleLengthPx(
+      element,
+      "border-top-width",
+      computed.borderTopWidth,
+    ),
     borderColor: normalizedColor(computed.borderTopColor),
     paddingX: Math.round((paddingLeft + paddingRight) / 2),
     paddingY: Math.round((paddingTop + paddingBottom) / 2),
@@ -1146,6 +1343,8 @@ interface SlideEditorProps {
     position?: SlideImageDropPosition,
   ) => void;
   onDropVideo?: (file: File, position?: SlideImageDropPosition) => void;
+  /** False disables the toolbar's Image/video insert; uploads need storage. */
+  fileStorageConfigured?: boolean;
   /** Fired when an image is dragged from elsewhere in the app (e.g. a
    *  generated-image preview in the agent chat panel) and dropped on the
    *  slide canvas, instead of a native OS file drop. */
@@ -1190,6 +1389,18 @@ interface SlideEditorProps {
   designSystem?: DesignSystemData;
   /** Deck aspect ratio (defaults to 16:9 when omitted) */
   aspectRatio?: AspectRatio;
+  /** Whether the Hand tool is armed: drags pan the canvas, nothing selects. */
+  handMode?: boolean;
+  /** Arms or releases the Hand tool. */
+  onHandModeChange?: (active: boolean) => void;
+  /** Whether the Scale tool is armed: corner drags scale content too. */
+  scaleMode?: boolean;
+  /** Arms or releases the Scale tool. */
+  onScaleModeChange?: (active: boolean) => void;
+  /** Arms the text-box placement tool. */
+  onArmTextBox?: () => void;
+  /** Arms a shape for drag-to-place. */
+  onArmShape?: (type: SlideShapeType) => void;
   /** Whether the draw-to-prompt overlay is visible */
   drawMode?: boolean;
   /** Called when the draw overlay should exit (Esc, Send, close button) */
@@ -1218,6 +1429,14 @@ interface SlideEditorProps {
   layersOpen?: boolean;
   /** Close the document layers panel. */
   onCloseLayers?: () => void;
+  /** Whether the comments panel is open. */
+  /** Toggles the comments panel. */
+  onToggleComments?: () => void;
+  /** Toggles the pin-comment tool. */
+  /** Toggles the draw-on-slide annotation overlay. */
+  onToggleDrawMode?: () => void;
+  /** Toggle the transitions panel without a target. */
+  onToggleAnimations?: () => void;
   /** Open transitions for the currently selected canvas elements. */
   onOpenAnimations?: (targets: SelectedAnimationTarget[]) => void;
   /** Keep the parent in sync with the current canvas selection. */
@@ -1404,6 +1623,7 @@ function ElementSelectionOutline({
   onRotateStart,
   parent = false,
   resizable = true,
+  cornersOnly = false,
 }: {
   rect: DOMRect;
   frame?: SelectionOverlayMeasurement["frame"];
@@ -1416,6 +1636,8 @@ function ElementSelectionOutline({
   parent?: boolean;
   /** False for a table cell or row: it is styled in place, never resized. */
   resizable?: boolean;
+  /** Scale gestures are proportional, so only the corner handles show. */
+  cornersOnly?: boolean;
 }) {
   const pad = 2;
   const left = frame?.left ?? rect.left;
@@ -1541,66 +1763,70 @@ function ElementSelectionOutline({
                 zIndex: 2,
               }}
             />
-            <span
-              data-slide-resize-handle="n"
-              onPointerDown={(e) => onResizeStart?.("n", e)}
-              className={edgeHandleClass}
-              style={{
-                pointerEvents: "auto",
-                cursor: "ns-resize",
-                zIndex: 1,
-              }}
-            >
-              <span
-                data-slide-resize-handle-bar="true"
-                className={edgeBarClass}
-              />
-            </span>
-            <span
-              data-slide-resize-handle="e"
-              onPointerDown={(e) => onResizeStart?.("e", e)}
-              className={edgeHandleClass}
-              style={{
-                pointerEvents: "auto",
-                cursor: "ew-resize",
-                zIndex: 1,
-              }}
-            >
-              <span
-                data-slide-resize-handle-bar="true"
-                className={edgeBarClass}
-              />
-            </span>
-            <span
-              data-slide-resize-handle="s"
-              onPointerDown={(e) => onResizeStart?.("s", e)}
-              className={edgeHandleClass}
-              style={{
-                pointerEvents: "auto",
-                cursor: "ns-resize",
-                zIndex: 1,
-              }}
-            >
-              <span
-                data-slide-resize-handle-bar="true"
-                className={edgeBarClass}
-              />
-            </span>
-            <span
-              data-slide-resize-handle="w"
-              onPointerDown={(e) => onResizeStart?.("w", e)}
-              className={edgeHandleClass}
-              style={{
-                pointerEvents: "auto",
-                cursor: "ew-resize",
-                zIndex: 1,
-              }}
-            >
-              <span
-                data-slide-resize-handle-bar="true"
-                className={edgeBarClass}
-              />
-            </span>
+            {!cornersOnly && (
+              <>
+                <span
+                  data-slide-resize-handle="n"
+                  onPointerDown={(e) => onResizeStart?.("n", e)}
+                  className={edgeHandleClass}
+                  style={{
+                    pointerEvents: "auto",
+                    cursor: "ns-resize",
+                    zIndex: 1,
+                  }}
+                >
+                  <span
+                    data-slide-resize-handle-bar="true"
+                    className={edgeBarClass}
+                  />
+                </span>
+                <span
+                  data-slide-resize-handle="e"
+                  onPointerDown={(e) => onResizeStart?.("e", e)}
+                  className={edgeHandleClass}
+                  style={{
+                    pointerEvents: "auto",
+                    cursor: "ew-resize",
+                    zIndex: 1,
+                  }}
+                >
+                  <span
+                    data-slide-resize-handle-bar="true"
+                    className={edgeBarClass}
+                  />
+                </span>
+                <span
+                  data-slide-resize-handle="s"
+                  onPointerDown={(e) => onResizeStart?.("s", e)}
+                  className={edgeHandleClass}
+                  style={{
+                    pointerEvents: "auto",
+                    cursor: "ns-resize",
+                    zIndex: 1,
+                  }}
+                >
+                  <span
+                    data-slide-resize-handle-bar="true"
+                    className={edgeBarClass}
+                  />
+                </span>
+                <span
+                  data-slide-resize-handle="w"
+                  onPointerDown={(e) => onResizeStart?.("w", e)}
+                  className={edgeHandleClass}
+                  style={{
+                    pointerEvents: "auto",
+                    cursor: "ew-resize",
+                    zIndex: 1,
+                  }}
+                >
+                  <span
+                    data-slide-resize-handle-bar="true"
+                    className={edgeBarClass}
+                  />
+                </span>
+              </>
+            )}
           </>
         )}
       </div>
@@ -1650,12 +1876,78 @@ function ElementHoverOutline({
 /** Translucent rectangle drawn while marquee-dragging */
 type MarqueeSelectionRect = { x: number; y: number; w: number; h: number };
 
+/** The marquee box plus the shape drawn inside it while a shape is placed. */
+type PlacementPreviewRect = MarqueeSelectionRect & {
+  shape?: {
+    type: SlideShapeType;
+    color: string;
+    start: { x: number; y: number };
+    end: { x: number; y: number };
+  };
+};
+
 type SlidePlacementGesture = {
   start: { x: number; y: number };
   current: { x: number; y: number };
   target: HTMLElement | null;
   shapeType: SlideShapeType | null;
+  /** Ink the placed shape will get; read once so the drag preview matches it. */
+  color?: string;
 };
+
+/** Shared by the placed shape and its drag preview so they cannot drift. */
+const SLIDE_SHAPE_CLIP_PATH: Partial<Record<SlideShapeType, string>> = {
+  arrow:
+    "polygon(0% 30%, 55% 30%, 55% 0%, 100% 50%, 55% 100%, 55% 70%, 0% 70%)",
+  triangle: "polygon(50% 0%, 100% 100%, 0% 100%)",
+  star: "polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)",
+  polygon: "polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%)",
+};
+
+function slideShapeBorderRadius(type: SlideShapeType): string {
+  return type === "circle" ? "50%" : type === "line" ? "999px" : "4px";
+}
+
+function PlacementShapePreview({
+  rect,
+  viewportRect,
+}: {
+  rect: PlacementPreviewRect;
+  viewportRect: DOMRect | null;
+}) {
+  const { shape } = rect;
+  if (!shape) return null;
+  const { type, color, start, end } = shape;
+  const style: React.CSSProperties = {
+    position: "absolute",
+    boxSizing: "border-box",
+    backgroundColor: color,
+    opacity: 0.85,
+    pointerEvents: "none",
+  };
+  if (type === "line") {
+    const dx = end.x - start.x;
+    const dy = end.y - start.y;
+    const length = Math.hypot(dx, dy);
+    style.left = (start.x + end.x) / 2 - length / 2;
+    style.top = (start.y + end.y) / 2 - 2;
+    style.width = length;
+    style.height = 4;
+    style.transform = `rotate(${(Math.atan2(dy, dx) * 180) / Math.PI}deg)`;
+  } else {
+    style.left = rect.x;
+    style.top = rect.y;
+    style.width = rect.w;
+    style.height = rect.h;
+  }
+  style.borderRadius = slideShapeBorderRadius(type);
+  style.clipPath = SLIDE_SHAPE_CLIP_PATH[type];
+  return (
+    <SelectionOverlayPortal viewportRect={viewportRect} zIndex={47}>
+      <div data-slide-placement-shape={type} style={style} />
+    </SelectionOverlayPortal>
+  );
+}
 
 function MarqueeRect({
   rect,
@@ -1772,8 +2064,10 @@ type ActiveImageCrop = {
 export interface SlideCanvasCommands {
   canZoomIn: boolean;
   canZoomOut: boolean;
+  canFitToScreen: boolean;
   zoomIn: () => void;
   zoomOut: () => void;
+  fitToScreen: () => void;
   hasObjectSelection: () => boolean;
   duplicateObjects: () => boolean;
   deleteObjects: () => boolean;
@@ -1794,6 +2088,7 @@ export default function SlideEditor({
   onUploadImage,
   onDropImage,
   onDropVideo,
+  fileStorageConfigured = true,
   onDropImageUrl,
   onToggleObjectFit,
   onChangeObjectPosition,
@@ -1803,6 +2098,12 @@ export default function SlideEditor({
   slideIndex = 0,
   designSystem,
   aspectRatio,
+  handMode,
+  onHandModeChange,
+  scaleMode,
+  onScaleModeChange,
+  onArmTextBox,
+  onArmShape,
   drawMode,
   onExitDrawMode,
   onToggleLayers,
@@ -1818,6 +2119,9 @@ export default function SlideEditor({
   layersOpen = false,
   onCloseLayers,
   onOpenAnimations,
+  onToggleAnimations,
+  onToggleComments,
+  onToggleDrawMode,
   onSelectedAnimationTargetsChange,
   slideId,
   comments = [],
@@ -1841,6 +2145,7 @@ export default function SlideEditor({
   const isHtmlSlide = isRawHtmlSlide(slide);
 
   const [canvasZoom, setCanvasZoom] = useState(100);
+  const [notesOpen, setNotesOpen] = useState(false);
   const [imageOverlay, setImageOverlay] = useState<{
     rect: DOMRect;
     src: string;
@@ -1871,6 +2176,7 @@ export default function SlideEditor({
   const [selectionRect, setSelectionRect] = useState<DOMRect | null>(null);
   const [selectionViewportRect, setSelectionViewportRect] =
     useState<DOMRect | null>(null);
+  const selectionViewportRectRef = useRef<DOMRect | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   // Mounted for Excalidraw and HTML slides alike, so the once-run listener
   // effect below finds it whichever kind of slide the editor opened on.
@@ -1917,7 +2223,8 @@ export default function SlideEditor({
     clipboardId: string;
     deckId?: string;
     slideId: string;
-    sourceRect?: Pick<DOMRect, "left" | "top" | "width" | "height">;
+    /** The first copied object's box in slide layout px. */
+    sourceBox?: Pick<DOMRect, "left" | "top" | "width" | "height">;
   } | null>(null);
   const [hasCopiedObject, setHasCopiedObject] = useState(false);
   const [selectedElementPath, setSelectedElementPath] = useState<
@@ -1966,10 +2273,9 @@ export default function SlideEditor({
   );
   const contextMenuTargetRef = useRef<HTMLElement | null>(null);
   const contextMenuTableCellRef = useRef<HTMLTableCellElement | null>(null);
-  const [contextMenuTableInfo, setContextMenuTableInfo] = useState<{
-    rowCount: number;
-    colCount: number;
-  } | null>(null);
+  const [contextMenuTableInfo, setContextMenuTableInfo] = useState<
+    ({ rowCount: number; colCount: number } & TableEditAvailability) | null
+  >(null);
   const selectionOverlayMeasurementIdentity = {
     slideId: slide.id,
     content,
@@ -2028,7 +2334,7 @@ export default function SlideEditor({
   const [marquee, setMarquee] = useState<MarqueeSelectionRect | null>(null);
   /** Preview rectangle while a shape or text box is being placed. */
   const [placementRect, setPlacementRect] =
-    useState<MarqueeSelectionRect | null>(null);
+    useState<PlacementPreviewRect | null>(null);
   const [activeAlignmentGuides, setActiveAlignmentGuides] = useState<{
     guides: SlideAlignmentGuide[];
     viewport: AlignmentGuideViewport;
@@ -2069,6 +2375,7 @@ export default function SlideEditor({
       deckId,
       slideId: slide.id,
       panel: animationsOpen ? "animations" : layersOpen ? "layers" : null,
+      notesOpen,
     };
     for (const key of [
       appStateKeyForBrowserTab("slides-open-panel", TAB_ID),
@@ -2079,10 +2386,10 @@ export default function SlideEditor({
         requestSource: TAB_ID,
       }).catch(() => {});
     }
-  }, [animationsOpen, layersOpen, deckId, slide.id]);
+  }, [animationsOpen, layersOpen, notesOpen, deckId, slide.id]);
 
   const dims = getAspectRatioDims(aspectRatio);
-  const [, setFitCanvasZoom] = useState(100);
+  const [fitCanvasZoom, setFitCanvasZoom] = useState(100);
   const stacked = slideScroll !== undefined;
   const userSetCanvasZoomRef = useRef(false);
   const canvasWidth = Math.round(dims.width * (canvasZoom / 100));
@@ -2098,6 +2405,10 @@ export default function SlideEditor({
     userSetCanvasZoomRef.current = true;
     setCanvasZoom(Math.round(next));
   }, []);
+  const fitCanvasToScreen = useCallback(() => {
+    userSetCanvasZoomRef.current = false;
+    setCanvasZoom(fitCanvasZoom);
+  }, [fitCanvasZoom]);
 
   const canvasZoomIn = useCallback(() => {
     const next = CANVAS_ZOOM_PRESETS.find((preset) => preset > canvasZoom);
@@ -2112,6 +2423,7 @@ export default function SlideEditor({
     setManualCanvasZoom(previous ?? CANVAS_ZOOM_PRESETS[0]);
   }, [canvasZoom, setManualCanvasZoom]);
 
+  useForwardCanvasZoom(scrollContainerRef);
   usePinchZoom({
     containerRef: scrollContainerRef,
     zoom: canvasZoom,
@@ -2119,6 +2431,23 @@ export default function SlideEditor({
     min: MIN_CANVAS_ZOOM,
     max: MAX_CANVAS_ZOOM,
   });
+
+  const updateSelectionViewportRect = useCallback(() => {
+    const scrollContainer = scrollContainerRef.current;
+    if (!scrollContainer) return;
+    const next = scrollContainer.getBoundingClientRect();
+    const previous = selectionViewportRectRef.current;
+    if (
+      previous?.top === next.top &&
+      previous.right === next.right &&
+      previous.bottom === next.bottom &&
+      previous.left === next.left
+    ) {
+      return;
+    }
+    selectionViewportRectRef.current = next;
+    setSelectionViewportRect(next);
+  }, []);
 
   // Selection outlines are portaled to the document so their viewport
   // coordinates stay aligned with the zoomed/scrolling slide. Keep a live
@@ -2128,25 +2457,31 @@ export default function SlideEditor({
     const scrollContainer = scrollContainerRef.current;
     if (!scrollContainer) return;
 
-    const updateViewportRect = () => {
-      setSelectionViewportRect(scrollContainer.getBoundingClientRect());
+    let frame: number | null = null;
+    const scheduleViewportRect = () => {
+      if (frame !== null) return;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        updateSelectionViewportRect();
+      });
     };
 
-    updateViewportRect();
+    updateSelectionViewportRect();
     const observer =
       typeof ResizeObserver === "undefined"
         ? null
-        : new ResizeObserver(updateViewportRect);
+        : new ResizeObserver(updateSelectionViewportRect);
     observer?.observe(scrollContainer);
-    window.addEventListener("resize", updateViewportRect);
-    window.addEventListener("scroll", updateViewportRect, true);
+    window.addEventListener("resize", updateSelectionViewportRect);
+    window.addEventListener("scroll", scheduleViewportRect, true);
 
     return () => {
+      if (frame !== null) cancelAnimationFrame(frame);
       observer?.disconnect();
-      window.removeEventListener("resize", updateViewportRect);
-      window.removeEventListener("scroll", updateViewportRect, true);
+      window.removeEventListener("resize", updateSelectionViewportRect);
+      window.removeEventListener("scroll", scheduleViewportRect, true);
     };
-  }, []);
+  }, [updateSelectionViewportRect]);
 
   useEffect(() => {
     const scrollContainer = scrollContainerRef.current;
@@ -2426,6 +2761,10 @@ export default function SlideEditor({
       clearSelectionAfterExit?: boolean,
     ) => string | undefined
   >(() => undefined);
+  /** Spreads a pasted grid across the edited cell's table; set below. */
+  const pasteGridIntoEditedCellRef = useRef<
+    (cell: HTMLTableCellElement, grid: string[][]) => boolean
+  >(() => false);
   /**
    * Every other content write commits an open text edit first. The write
    * re-renders the slide from stored HTML, which must not happen under the
@@ -2481,6 +2820,9 @@ export default function SlideEditor({
         text?.isActive && slideContent.contains(text.element)
           ? text.cloneWithoutPlaceholders(slideContent)
           : (slideContent.cloneNode(true) as HTMLElement);
+      // Only the live copy loses the lock: the base still carries a stored lock,
+      // so the merge sees it removed and drops it from the stored markup too.
+      stripSizeLocks(clone);
       if (source) {
         return mergeRenderedEdits({
           stored: source.stored,
@@ -2703,6 +3045,7 @@ export default function SlideEditor({
       setKeyboardLinkRequest(null);
       session.text.end();
       const element = session.text.element;
+      if (session.text.changed) refreshAutoTrends(element);
       const { slideContent } = session;
       let content: string | null = null;
       if (slideContent.contains(element)) {
@@ -2752,17 +3095,20 @@ export default function SlideEditor({
     [persistInlineEditDraft, serializeSlideContentHtml, t],
   );
 
-  const flushInlineEditDraft = useCallback(() => {
-    const activeSlideId = textSessionRef.current?.slideId;
-    if (activeSlideId === slide.id) captureInlineEditDraft(activeSlideId);
-    const draft = inlineEditDraftRef.current;
-    if (!draft) return false;
-    if (activeSlideId !== slide.id && draft.slideId === slide.id) {
-      captureInlineEditDraft(draft.slideId);
-    }
-    flushPendingSaves();
-    return true;
-  }, [captureInlineEditDraft, slide.id]);
+  const flushInlineEditDraft = useCallback(
+    (options?: { keepalive?: boolean }) => {
+      const activeSlideId = textSessionRef.current?.slideId;
+      if (activeSlideId === slide.id) captureInlineEditDraft(activeSlideId);
+      const draft = inlineEditDraftRef.current;
+      if (!draft) return false;
+      if (activeSlideId !== slide.id && draft.slideId === slide.id) {
+        captureInlineEditDraft(draft.slideId);
+      }
+      flushPendingSaves(options);
+      return true;
+    },
+    [captureInlineEditDraft, slide.id],
+  );
 
   useEffect(() => {
     if (!flushInlineEditRef) return;
@@ -2778,24 +3124,29 @@ export default function SlideEditor({
   // not rerender the contentEditable on every keystroke. Hand that draft to
   // the keepalive queue before browser teardown.
   useEffect(() => {
+    // Hidden and beforeunload leave the page alive, so a plain request can
+    // carry a body past the keepalive cap; DeckContext's own listeners would
+    // otherwise find a keepalive request already started and not replay it.
+    const flushPlain = () => flushInlineEditDraft({ keepalive: false });
+    const flushKeepalive = () => flushInlineEditDraft();
     const flushWhenHidden = () => {
-      if (document.visibilityState === "hidden") flushInlineEditDraft();
+      if (document.visibilityState === "hidden") flushPlain();
     };
 
-    window.addEventListener("beforeunload", flushInlineEditDraft, {
+    window.addEventListener("beforeunload", flushPlain, {
       capture: true,
     });
-    window.addEventListener("pagehide", flushInlineEditDraft, {
+    window.addEventListener("pagehide", flushKeepalive, {
       capture: true,
     });
     document.addEventListener("visibilitychange", flushWhenHidden, {
       capture: true,
     });
     return () => {
-      window.removeEventListener("beforeunload", flushInlineEditDraft, {
+      window.removeEventListener("beforeunload", flushPlain, {
         capture: true,
       });
-      window.removeEventListener("pagehide", flushInlineEditDraft, {
+      window.removeEventListener("pagehide", flushKeepalive, {
         capture: true,
       });
       document.removeEventListener("visibilitychange", flushWhenHidden, {
@@ -3113,9 +3464,263 @@ export default function SlideEditor({
     onComment("", anchor);
   }, [ensureCommentObjectId, onComment, resolveSelectedElement, selectedImg]);
 
+  const [animationTargets, setAnimationTargets] = useState<
+    SelectedAnimationTarget[]
+  >([]);
   useEffect(() => {
-    onSelectedAnimationTargetsChange?.(getSelectedAnimationTargets());
+    const targets = getSelectedAnimationTargets();
+    setAnimationTargets((previous) =>
+      previous.length === targets.length &&
+      previous.every(
+        (target, index) =>
+          animationElementKey(target.elementPath) ===
+          animationElementKey(targets[index]!.elementPath),
+      )
+        ? previous
+        : targets,
+    );
+    onSelectedAnimationTargetsChange?.(targets);
   }, [getSelectedAnimationTargets, onSelectedAnimationTargetsChange]);
+
+  // The shared transition of the selection, or null when they differ.
+  const selectedElementTransition = useMemo(() => {
+    if (animationTargets.length === 0) return null;
+    const types = new Set(
+      animationTargets.map(
+        (target) =>
+          animationOfTarget(slide.content, slide.animations ?? [], target)
+            ?.type ?? "none",
+      ),
+    );
+    return types.size === 1 ? [...types][0]! : null;
+  }, [animationTargets, slide.animations, slide.content]);
+
+  const floatingMoveTool =
+    handMode || scaleMode || drawMode || pinMode || textBoxMode || shapeType
+      ? handMode
+        ? "hand"
+        : scaleMode
+          ? "scale"
+          : null
+      : "move";
+
+  const selectFloatingMoveTool = useCallback(
+    (tool: FloatingToolbarMoveTool) => {
+      if (tool === "hand") {
+        onHandModeChange?.(true);
+        return;
+      }
+      if (tool === "scale") {
+        onScaleModeChange?.(true);
+        return;
+      }
+      onHandModeChange?.(false);
+      onScaleModeChange?.(false);
+      onExitDrawMode?.();
+      onExitPinMode?.();
+      onExitTextBoxMode?.();
+      onExitShapeMode?.();
+    },
+    [
+      onExitDrawMode,
+      onExitPinMode,
+      onExitShapeMode,
+      onExitTextBoxMode,
+      onHandModeChange,
+      onScaleModeChange,
+    ],
+  );
+
+  const mediaInputRef = useRef<HTMLInputElement>(null);
+
+  const insertFloatingTool = useCallback(
+    (tool: FloatingToolbarInsertTool) => {
+      if (tool === "text") {
+        onArmTextBox?.();
+        return;
+      }
+      if (tool === "media") {
+        mediaInputRef.current?.click();
+        return;
+      }
+      const shape = SHAPE_BY_INSERT.get(tool);
+      if (shape) onArmShape?.(shape);
+    },
+    [onArmShape, onArmTextBox],
+  );
+
+  // Mirrors the shortcut hints in the floating toolbar menus. Text editing and
+  // form controls keep their keystrokes, so only canvas/body focus triggers.
+  useEffect(() => {
+    if (readOnly) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.repeat || e.altKey) return;
+      const active = document.activeElement;
+      if (!isSlideCanvasShortcutTarget(active, slideCanvasRef.current)) return;
+      if (
+        editingEl ||
+        active instanceof HTMLInputElement ||
+        active instanceof HTMLTextAreaElement ||
+        active instanceof HTMLSelectElement ||
+        (active instanceof HTMLElement && active.isContentEditable)
+      ) {
+        return;
+      }
+      const primary = e.metaKey || e.ctrlKey;
+      if (primary) {
+        if (e.shiftKey && e.code === "KeyK") {
+          e.preventDefault();
+          insertFloatingTool("media");
+        }
+        return;
+      }
+      let handled = true;
+      if (e.shiftKey) {
+        if (e.code === "KeyL") insertFloatingTool("arrow");
+        else handled = false;
+      } else if (e.code === "KeyV") selectFloatingMoveTool("move");
+      else if (e.code === "KeyH") selectFloatingMoveTool("hand");
+      else if (e.code === "KeyK") selectFloatingMoveTool("scale");
+      else if (e.code === "KeyT") insertFloatingTool("text");
+      else if (e.code === "KeyL") insertFloatingTool("line");
+      else if (e.code === "KeyR") insertFloatingTool("square");
+      else if (e.code === "KeyO") insertFloatingTool("ellipse");
+      else handled = false;
+      if (handled) e.preventDefault();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [editingEl, insertFloatingTool, readOnly, selectFloatingMoveTool]);
+
+  const handleMediaInputChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      e.target.value = "";
+      if (!file) return;
+      if (textSessionRef.current) exitInlineEditRef.current();
+      if (videoFileLooksLikeVideo(file)) onDropVideo?.(file);
+      else onDropImage?.(null, file);
+    },
+    [onDropImage, onDropVideo],
+  );
+
+  const disabledCommentActions = useMemo(
+    () => (readOnly ? (["annotate"] as const) : []),
+    [readOnly],
+  );
+
+  const runCommentAction = useCallback(
+    (action: "comments" | "annotate") => {
+      if (action === "comments") onToggleComments?.();
+      else onToggleDrawMode?.();
+    },
+    [onToggleComments, onToggleDrawMode],
+  );
+
+  const runAgentAction = useCallback(
+    (action: FloatingToolbarAgentAction) => {
+      const task = AGENT_ACTION_PROMPTS[action];
+      void sendToAgentChatAndConfirm({
+        message: [
+          task,
+          ``,
+          `Slide id: \`${slide.id}\``,
+          `Call \`view-screen\` first. If elements are selected, limit the work to them; otherwise use the whole slide. Read the current HTML and contentHash with \`get-deck\`, then apply one bounded \`update-slide\` with that contentHash as \`baseContentHash\`.`,
+        ].join("\n"),
+        submit: true,
+        chatTarget: "local",
+      }).then((delivery) => {
+        if (!delivery.delivered)
+          toast.error(t("floatingToolbar.agentUnavailable"));
+      });
+    },
+    [slide.id, t],
+  );
+
+  const toggleNotes = useCallback(() => setNotesOpen((open) => !open), []);
+  const closeNotes = useCallback(() => setNotesOpen(false), []);
+  const runNotesAction = useCallback(
+    (action: FloatingToolbarNotesAction | "generate" | "rewrite") => {
+      setNotesOpen(true);
+      if (!deckId) {
+        toast.error(t("floatingToolbar.agentUnavailable"));
+        return;
+      }
+      void sendToAgentChatAndConfirm({
+        message: [
+          NOTES_ACTION_PROMPTS[action],
+          ``,
+          `Deck id: \`${deckId}\``,
+          `Slide id: \`${slide.id}\``,
+          `Work only on this slide id, whichever slide is on screen now. Read its content and current notes with \`get-deck\` (\`deckId\` and \`slideId\` above, \`compact: "false"\`); \`view-screen\` does not return note text.`,
+          `Write the result with \`patch-deck\` (\`deckId\` above) using a \`patch-slide\` op for the same slide id that sets only \`fields.notes\` and \`preserveSource: false\` (the user explicitly asked to rewrite notes, and source-imported slides otherwise reject any change to their notes). Pass \`baseFields: { notes }\` from the notes you just read: \`{ present: true, value: <exact notes text> }\`, or \`{ present: false }\` when \`get-deck\` returned no notes, so a newer edit by the user is not overwritten. Do not change the slide's content.`,
+        ].join("\n"),
+        submit: true,
+        chatTarget: "local",
+      }).then((delivery) => {
+        if (!delivery.delivered)
+          toast.error(t("floatingToolbar.agentUnavailable"));
+      });
+    },
+    [deckId, slide.id, t],
+  );
+  const generateNotes = useCallback(
+    () => runNotesAction(slide.notes?.trim() ? "rewrite" : "generate"),
+    [runNotesAction, slide.notes],
+  );
+
+  const transitionsDisabledReason = readOnly
+    ? t("floatingToolbar.transitionsReadOnly")
+    : animationTargets.length > 0
+      ? null
+      : t("floatingToolbar.transitionsNeedElement");
+
+  const openTransitionsPanel = useCallback(() => {
+    if (!animationsOpen && animationTargets.length > 0) {
+      onOpenAnimations?.(animationTargets);
+    } else onToggleAnimations?.();
+  }, [animationTargets, animationsOpen, onOpenAnimations, onToggleAnimations]);
+
+  const applyTransitionQuickPick = useCallback(
+    (pick: FloatingToolbarTransition) => {
+      if (readOnly || animationTargets.length === 0) return;
+      let animations: readonly SlideAnimation[] = slide.animations ?? [];
+      let added = 0;
+      for (const target of animationTargets) {
+        const plan = planElementAnimation({
+          content: slide.content,
+          animations,
+          target,
+          type: pick,
+        });
+        if (!plan.ok) {
+          toast.error(t(REVEAL_REASON_LABEL_KEY[plan.reason]));
+          return;
+        }
+        // The first new object waits for a click; the rest play with it.
+        animations =
+          plan.animations.length > animations.length && added++ > 0
+            ? plan.animations.map((animation, index) =>
+                index === plan.animations.length - 1
+                  ? { ...animation, trigger: "with-previous" as const }
+                  : animation,
+              )
+            : plan.animations;
+      }
+      onUpdateSlide({ animations: [...animations] });
+      if (!animationsOpen) onOpenAnimations?.(animationTargets);
+    },
+    [
+      animationTargets,
+      animationsOpen,
+      onOpenAnimations,
+      onUpdateSlide,
+      readOnly,
+      slide.animations,
+      slide.content,
+      t,
+    ],
+  );
 
   const buildSelectionState = useCallback(
     (
@@ -3133,9 +3738,21 @@ export default function SlideEditor({
         pinMode: Boolean(pinMode),
         textBoxMode: Boolean(textBoxMode),
         shapeMode: Boolean(shapeType),
+        handMode: Boolean(handMode),
+        scaleMode: Boolean(scaleMode),
         activeTool,
       }),
-    [deckId, drawMode, pinMode, shapeType, slide.id, slideIndex, textBoxMode],
+    [
+      deckId,
+      drawMode,
+      handMode,
+      scaleMode,
+      pinMode,
+      shapeType,
+      slide.id,
+      slideIndex,
+      textBoxMode,
+    ],
   );
 
   const clearSelectedElement = useCallback(() => {
@@ -3401,6 +4018,17 @@ export default function SlideEditor({
           const currentEl = textSessionRef.current?.text.element;
           if (currentEl)
             setKeyboardLinkRequest({ editingEl: currentEl, range });
+        },
+        onPasteData: (data) => {
+          const cell = textSessionRef.current?.text.element;
+          if (!(cell instanceof HTMLTableCellElement)) return false;
+          const grid = parseClipboardGrid(
+            data.getData("text/html"),
+            data.getData("text/plain"),
+          );
+          return (
+            grid !== null && pasteGridIntoEditedCellRef.current(cell, grid)
+          );
         },
         onInput: () => {
           if (textSessionRef.current?.text !== text) return;
@@ -4509,7 +5137,14 @@ export default function SlideEditor({
       const action = decideSlideEscape({
         editing: Boolean(editing),
         activeGesture: held !== null,
-        activeMode: Boolean(drawMode || pinMode || textBoxMode || shapeType),
+        activeMode: Boolean(
+          handMode ||
+          scaleMode ||
+          drawMode ||
+          pinMode ||
+          textBoxMode ||
+          shapeType,
+        ),
         multiSelection: multiSelection.size > 0,
         singleSelection: Boolean(selectedElementSelector),
         targetOwnsEscape,
@@ -4532,7 +5167,9 @@ export default function SlideEditor({
         pointerPressRef.current = null;
         holdCancelledPress(held.pointerId);
       } else if (action === "mode") {
-        if (drawMode) onExitDrawMode?.();
+        if (scaleMode) onScaleModeChange?.(false);
+        else if (handMode) onHandModeChange?.(false);
+        else if (drawMode) onExitDrawMode?.();
         else if (pinMode) onExitPinMode?.();
         else if (shapeType) onExitShapeMode?.();
         else onExitTextBoxMode?.();
@@ -4551,9 +5188,13 @@ export default function SlideEditor({
     drawMode,
     exitInlineEdit,
     finishImageCrop,
+    handMode,
     holdCancelledPress,
     multiSelection.size,
     onExitDrawMode,
+    onHandModeChange,
+    onScaleModeChange,
+    scaleMode,
     onExitPinMode,
     onExitShapeMode,
     onExitTextBoxMode,
@@ -4683,7 +5324,7 @@ export default function SlideEditor({
     if (!scrollContainer) return;
 
     const update = () => {
-      setSelectionViewportRect(scrollContainer.getBoundingClientRect());
+      updateSelectionViewportRect();
       if (selectedImg) setSelectionRect(selectedImg.getBoundingClientRect());
       if (multiSelection.size > 0) {
         refreshMultiSelectionRects(
@@ -4734,6 +5375,7 @@ export default function SlideEditor({
     selectedElementPath,
     selectedElementSelector,
     selectedImg,
+    updateSelectionViewportRect,
   ]);
 
   // Keep cached rects fresh on scroll/resize so outlines + chip stay aligned.
@@ -4770,6 +5412,7 @@ export default function SlideEditor({
     (resolvedSelection?: readonly HTMLElement[]) => {
       const slideContent = getSlideContent();
       if (!slideContent) return false;
+      if (textSessionRef.current) exitInlineEditRef.current();
       // The objects taken off the canvas; their stored paths pick the reveals to drop.
       const removed: HTMLElement[] = [];
 
@@ -4884,100 +5527,69 @@ export default function SlideEditor({
     }
   }, [readCurrentSlideContentHtml]);
 
-  /** Row/column ops below index cells by position, which only holds for a
-   *  regular grid. `colspan`/`rowspan` are valid on imported tables
-   *  (sanitize-slide-html allows them), so every op bails here rather than
-   *  silently touching the wrong cell. */
-  const tableHasMergedCells = useCallback((table: HTMLTableElement) => {
-    return Array.from(table.rows).some((row) =>
-      Array.from(row.cells).some((c) => c.colSpan > 1 || c.rowSpan > 1),
-    );
-  }, []);
+  pasteGridIntoEditedCellRef.current = (cell, grid) => {
+    const table = cell.closest("table");
+    if (!table || tableEditAvailability(table).rows) return false;
+    // The cell's own edit is saved first; the paste is the next undo step.
+    exitInlineEdit();
+    if (!pasteGridIntoTable(cell, grid)) {
+      throw new Error("[slides] a pasted grid did not apply to its table");
+    }
+    commitTableMutation();
+    return true;
+  };
 
-  /** Column ops change cell count per row but not col tracks. A colgroup
-   *  (imported decks can carry one — sanitize-slide-html allows it)
-   *  positionally maps each col element to a column, so an unsynced insert
-   *  or delete leaves too few/many tracks and visually misaligns columns.
-   *  Row ops don't touch columns, so this only guards column ops. */
-  const tableHasColgroup = useCallback((table: HTMLTableElement) => {
-    return table.querySelector("colgroup") !== null;
-  }, []);
+  const handleShrinkTextToFit = useCallback(() => {
+    if (editingElRef.current) exitInlineEdit();
+    const slideContent = getSlideContent();
+    const frame =
+      slideContent?.querySelector<HTMLElement>("[data-fmd-autofit-content]") ??
+      slideContent?.querySelector<HTMLElement>(".fmd-slide");
+    if (!frame) {
+      throw new Error("[slides] shrink text to fit: the slide has no frame");
+    }
+    const result = shrinkTextToFit(
+      overflowingTextRuns(frame),
+      () => overflowOutsideFrame(frame) <= SHRINK_TEXT_TOLERANCE_PX,
+    );
+    if (result === "cannot-fit") {
+      toast(t("deckEditor.shrinkTextCannotFit"));
+      return;
+    }
+    const html = readCurrentSlideContentHtml();
+    if (html !== null) {
+      onUpdateSlideRef.current({ content: html }, undefined, {
+        separateUndo: true,
+      });
+    }
+  }, [exitInlineEdit, getSlideContent, readCurrentSlideContentHtml, t]);
 
   const insertTableRow = useCallback(
     (cell: HTMLTableCellElement, position: "above" | "below") => {
-      const row = cell.closest("tr");
-      const table = row?.closest("table");
-      if (!row || !table || tableHasMergedCells(table)) return;
-      const newRow = row.cloneNode(true) as HTMLTableRowElement;
-      Array.from(newRow.cells).forEach((c) => {
-        c.innerHTML = "";
-      });
-      row.insertAdjacentElement(
-        position === "above" ? "beforebegin" : "afterend",
-        newRow,
-      );
-      commitTableMutation();
+      if (insertSlideTableRow(cell, position)) commitTableMutation();
     },
-    [commitTableMutation, tableHasMergedCells],
+    [commitTableMutation],
   );
 
   const deleteTableRow = useCallback(
     (cell: HTMLTableCellElement) => {
-      const row = cell.closest("tr");
-      const table = row?.closest("table");
-      if (
-        !row ||
-        !table ||
-        table.rows.length <= 1 ||
-        tableHasMergedCells(table)
-      ) {
-        return;
-      }
-      row.remove();
-      commitTableMutation();
+      if (deleteSlideTableRow(cell)) commitTableMutation();
     },
-    [commitTableMutation, tableHasMergedCells],
+    [commitTableMutation],
   );
 
   const insertTableColumn = useCallback(
     (cell: HTMLTableCellElement, position: "left" | "right") => {
-      const table = cell.closest("table");
-      if (!table) return;
-      const columnIndex = cell.cellIndex;
-      Array.from(table.rows).forEach((row) => {
-        const refCell = row.cells[columnIndex];
-        if (!refCell) return;
-        if (tableHasMergedCells(table) || tableHasColgroup(table)) return;
-        const newCell = document.createElement(
-          refCell.tagName,
-        ) as HTMLTableCellElement;
-        newCell.className = refCell.className;
-        const style = refCell.getAttribute("style");
-        if (style) newCell.setAttribute("style", style);
-        refCell.insertAdjacentElement(
-          position === "left" ? "beforebegin" : "afterend",
-          newCell,
-        );
-      });
-      commitTableMutation();
+      if (insertSlideTableColumn(cell, position)) commitTableMutation();
     },
-    [commitTableMutation, tableHasMergedCells, tableHasColgroup],
+    [commitTableMutation],
   );
 
   const deleteTableColumn = useCallback(
     (cell: HTMLTableCellElement) => {
-      const table = cell.closest("table");
-      if (!table) return;
-      const columnIndex = cell.cellIndex;
-      const firstRow = table.rows[0];
-      if (!firstRow || firstRow.cells.length <= 1) return;
-      Array.from(table.rows).forEach((row) => {
-        if (tableHasMergedCells(table) || tableHasColgroup(table)) return;
-        row.cells[columnIndex]?.remove();
-      });
-      commitTableMutation();
+      if (deleteSlideTableColumn(cell)) commitTableMutation();
     },
-    [commitTableMutation, tableHasMergedCells, tableHasColgroup],
+    [commitTableMutation],
   );
 
   // Delete/Backspace removes the selected slide content (single or
@@ -4998,6 +5610,15 @@ export default function SlideEditor({
         active.closest("[data-slide-thumbnail-id]")
       )
         return;
+      // A toolbar button, open menu or dialog keeps Backspace; a focused layer
+      // row deletes the layer it selects.
+      if (isSlideCanvasShortcutBlocked(active)) return;
+      if (
+        !isSlideCanvasShortcutTarget(active, slideCanvasRef.current) &&
+        !active?.closest("[data-layer-node-id]")
+      ) {
+        return;
+      }
       if (deleteSelectedElements()) {
         e.preventDefault();
         e.stopPropagation();
@@ -5080,12 +5701,7 @@ export default function SlideEditor({
     ) {
       return null;
     }
-    const positioningLayer =
-      Array.from(fmdSlide.children).find(
-        (child): child is HTMLElement =>
-          child instanceof HTMLElement &&
-          child.hasAttribute("data-fmd-autofit-content"),
-      ) ?? fmdSlide;
+    const positioningLayer = slidePositioningLayerOf(fmdSlide);
     const containingBlock = resolveSlideObjectContainingBlock(
       roots[0],
       positioningLayer,
@@ -5113,52 +5729,116 @@ export default function SlideEditor({
     (
       copied: CopiedSlideObjects,
       anchorElement: HTMLElement | null,
-      anchorRectOverride?: Pick<DOMRect, "left" | "top" | "width" | "height">,
+      /** In slide layout px; used when there is no anchor element. */
+      anchorBoxOverride?: Pick<DOMRect, "left" | "top" | "width" | "height">,
     ) => {
       const fmdSlide = containerRef.current?.querySelector(
         ".fmd-slide",
       ) as HTMLElement | null;
       if (!fmdSlide) return;
-      const positioningLayer =
-        Array.from(fmdSlide.children).find(
-          (child): child is HTMLElement =>
-            child instanceof HTMLElement &&
-            child.hasAttribute("data-fmd-autofit-content"),
-        ) ?? fmdSlide;
+      const positioningLayer = slidePositioningLayerOf(fmdSlide);
       const containingBlock = anchorElement
         ? resolveSlideObjectContainingBlock(anchorElement, positioningLayer)
         : positioningLayer;
-      const anchorRect =
-        anchorElement?.getBoundingClientRect() ?? anchorRectOverride;
-      const containingRect = containingBlock.getBoundingClientRect();
-      const scaleX =
-        containingBlock.offsetWidth > 0 && containingRect.width > 0
-          ? containingBlock.offsetWidth / containingRect.width
-          : 1;
-      const scaleY =
-        containingBlock.offsetHeight > 0 && containingRect.height > 0
-          ? containingBlock.offsetHeight / containingRect.height
-          : 1;
+      const slideRect = fmdSlide.getBoundingClientRect();
+      const slideScale = layoutScaleOf(fmdSlide, slideRect);
+      const anchorBox = anchorElement
+        ? slideLayoutBoxOf(anchorElement, fmdSlide, slideRect)
+        : anchorBoxOverride;
 
-      const pasted = buildPastedSlideObjects(copied, document);
+      // With nothing to anchor beside (another slide), objects land exactly
+      // where they were copied from.
+      const exact = !anchorBox && Boolean(copied.layout);
+      const pasted = buildPastedSlideObjects(
+        copied,
+        document,
+        exact ? 0 : undefined,
+      );
       if (pasted.length === 0) return;
 
-      const objectIds: string[] = [];
-      for (const element of pasted) {
-        const promotedFromFlow =
-          window.getComputedStyle(element).position !== "absolute";
-        if (promotedFromFlow) {
-          element.style.position = "absolute";
-          if (anchorRect) {
-            element.style.left = `${Math.round((anchorRect.left - containingRect.left) * scaleX) + SLIDE_OBJECT_PASTE_OFFSET}px`;
-            element.style.top = `${Math.round((anchorRect.top - containingRect.top) * scaleY) + SLIDE_OBJECT_PASTE_OFFSET}px`;
-            if (!element.style.width && anchorRect.width > 0) {
-              element.style.width = `${Math.round(anchorRect.width * scaleX)}px`;
+      // Target box in slide layout px. Each object keeps its offset from the
+      // first copied one, so a multi-selection pastes as a group instead of
+      // stacking on one anchor.
+      const targetBox = (index: number) => {
+        const box = copied.layout?.[index];
+        if (exact) return box;
+        if (!anchorBox) return undefined;
+        const left = anchorBox.left + SLIDE_OBJECT_PASTE_OFFSET;
+        const top = anchorBox.top + SLIDE_OBJECT_PASTE_OFFSET;
+        const first = copied.layout?.[0];
+        return box && first
+          ? {
+              left: left + box.left - first.left,
+              top: top + box.top - first.top,
+              width: box.width,
+              height: box.height,
             }
+          : {
+              left,
+              top,
+              width: anchorBox.width,
+              height: undefined,
+            };
+      };
+      const objectIds: string[] = [];
+      // The first object of a copy lands on the grid and the rest keep their
+      // offsets from it; an exact paste keeps the place it was copied from.
+      let gridShift: { x: number; y: number } | null = null;
+      for (const [index, element] of pasted.entries()) {
+        // The pasted element is still detached, so its own insets are the
+        // only positioning it carries; computed style would read as static.
+        const box = targetBox(index);
+        element.style.position = "absolute";
+        if (box) {
+          // Rounded up: a text object one pixel narrower rewraps.
+          if (!element.style.width && box.width > 0) {
+            element.style.width = `${Math.ceil(box.width)}px`;
           }
+          // Insets came from the source containing block. `left`/`top` and the
+          // size now place the object, so a kept `right`/`bottom` would
+          // stretch it against its new parent.
+          if (
+            element.style.top &&
+            element.style.bottom &&
+            !element.style.height &&
+            box.height
+          ) {
+            element.style.height = `${Math.round(box.height)}px`;
+          }
+          element.style.removeProperty("right");
+          element.style.removeProperty("bottom");
         }
+        applySlideObjectContext(
+          element,
+          copied.context?.[index],
+          containingBlock,
+        );
         containingBlock.appendChild(element);
-        if (promotedFromFlow && anchorRect) {
+        if (box) {
+          // `left`/`top` resolve against the offset parent's padding box,
+          // which is not the positioning layer when that layer is static.
+          const parent = element.offsetParent ?? containingBlock;
+          const parentRect = parent.getBoundingClientRect();
+          const originLeft =
+            (parentRect.left - slideRect.left) * slideScale.x +
+            parent.clientLeft;
+          const originTop =
+            (parentRect.top - slideRect.top) * slideScale.y + parent.clientTop;
+          const left = box.left - originLeft;
+          const top = box.top - originTop;
+          if (!gridShift) {
+            const grid = exact
+              ? null
+              : resolveObjectSlideGrid(element, slideCanvasRef.current);
+            gridShift = grid
+              ? {
+                  x: snapToSlideGrid(left, grid, "x") - left,
+                  y: snapToSlideGrid(top, grid, "y") - top,
+                }
+              : { x: 0, y: 0 };
+          }
+          element.style.left = `${Math.round(left + gridShift.x)}px`;
+          element.style.top = `${Math.round(top + gridShift.y)}px`;
           // Same sizing rule as promoting a flow object: text sizes itself,
           // a card keeps a minimum, anything else is pinned. The height comes
           // from the pasted element, not from the anchor it is placed beside.
@@ -5501,7 +6181,9 @@ export default function SlideEditor({
     (copy: HTMLElement) => {
       const slideContent = getSlideContent();
       const source = slideContent && getRenderedSlideSource(slideContent);
-      return source ? storedFormOf(source, copy) : null;
+      if (!source) return null;
+      stripSizeLocks(copy);
+      return storedFormOf(source, copy);
     },
     [getSlideContent],
   );
@@ -5509,12 +6191,16 @@ export default function SlideEditor({
   const storeCopiedObjects = useCallback(
     (selection: HTMLElement[]) => {
       const copied = copySlideObjects(selection, storedFormOfCopy);
+      const sourceFmdSlide = selection[0]?.closest<HTMLElement>(".fmd-slide");
       const clipboard = {
         copied,
         clipboardId: createSlideObjectId(),
         deckId,
         slideId: slide.id,
-        sourceRect: selection[0]?.getBoundingClientRect(),
+        sourceBox:
+          sourceFmdSlide && selection[0]
+            ? slideLayoutBoxOf(selection[0], sourceFmdSlide)
+            : undefined,
       };
       copiedObjectClipboardRef.current = clipboard;
       setHasCopiedObject(true);
@@ -5547,7 +6233,7 @@ export default function SlideEditor({
     pasteSlideObjects(
       clipboard.copied,
       selection?.[0] ?? null,
-      clipboard.slideId === slide.id ? clipboard.sourceRect : undefined,
+      clipboard.slideId === slide.id ? clipboard.sourceBox : undefined,
     );
     return true;
   }, [deckId, getClipboardSelection, pasteSlideObjects, slide.id]);
@@ -5563,6 +6249,7 @@ export default function SlideEditor({
   }, [getClipboardSelection, pasteSlideObjects, storedFormOfCopy]);
 
   const cutSelectedObjects = useCallback(() => {
+    if (textSessionRef.current) exitInlineEditRef.current();
     const selection = getClipboardSelection();
     if (!selection) return false;
     storeCopiedObjects(selection);
@@ -5578,8 +6265,10 @@ export default function SlideEditor({
     const commands: SlideCanvasCommands = {
       canZoomIn: canvasZoomEnabled && canZoomIn,
       canZoomOut: canvasZoomEnabled && canZoomOut,
+      canFitToScreen: canvasZoomEnabled,
       zoomIn: canvasZoomIn,
       zoomOut: canvasZoomOut,
+      fitToScreen: fitCanvasToScreen,
       hasObjectSelection: () => getClipboardSelection() !== null,
       duplicateObjects: duplicateSelectedObjects,
       deleteObjects: () => deleteSelectedElements(),
@@ -5599,7 +6288,54 @@ export default function SlideEditor({
     canvasZoomOut,
     deleteSelectedElements,
     duplicateSelectedObjects,
+    fitCanvasToScreen,
     getClipboardSelection,
+  ]);
+
+  // Zoom keys replace the browser's page zoom everywhere in the editor except
+  // a text field or text edit, where they stay the browser's.
+  useEffect(() => {
+    if (!canvasZoomEnabled) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.isComposing || e.altKey) return;
+      const active = document.activeElement;
+      if (
+        isSlideTextEditingTarget(e.target, active, editingEl) ||
+        active instanceof HTMLInputElement ||
+        active instanceof HTMLTextAreaElement ||
+        active instanceof HTMLSelectElement ||
+        (active instanceof HTMLElement && active.isContentEditable) ||
+        active?.closest("[role='dialog']")
+      ) {
+        return;
+      }
+      const primary = e.metaKey || e.ctrlKey;
+      let zoom: (() => void) | null = null;
+      if (primary && (e.key === "=" || e.key === "+")) zoom = canvasZoomIn;
+      else if (primary && e.key === "-") zoom = canvasZoomOut;
+      else if (primary && e.key === "0") zoom = () => setManualCanvasZoom(100);
+      else if (
+        !primary &&
+        e.shiftKey &&
+        e.code === "Digit1" &&
+        isSlideCanvasShortcutTarget(active, slideCanvasRef.current) &&
+        !isSlideCanvasShortcutBlocked(active)
+      ) {
+        zoom = fitCanvasToScreen;
+      }
+      if (!zoom) return;
+      e.preventDefault();
+      zoom();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [
+    canvasZoomEnabled,
+    canvasZoomIn,
+    canvasZoomOut,
+    editingEl,
+    fitCanvasToScreen,
+    setManualCanvasZoom,
   ]);
 
   // The object payload stays editor-local while its native marker identifies
@@ -5617,23 +6353,38 @@ export default function SlideEditor({
     if (readOnly) return;
     const onKey = (e: KeyboardEvent) => {
       if (!(e.metaKey || e.ctrlKey)) return;
-      if (e.altKey) return;
-      const key = e.key.toLowerCase();
+      if (e.altKey || e.defaultPrevented) return;
+      const key = normalizeCanvasHotkeyKey(e);
       if (key !== "c" && key !== "v" && key !== "x" && key !== "d") return;
 
       const active = document.activeElement;
       if (!isSlideCanvasShortcutTarget(active, slideCanvasRef.current)) return;
-      const isTextSurface =
+      if (
         active instanceof HTMLInputElement ||
         active instanceof HTMLTextAreaElement ||
-        active instanceof HTMLSelectElement ||
+        active instanceof HTMLSelectElement
+      ) {
+        return;
+      }
+      // A clicked text box is focused for typing, so Cmd+C with only a caret
+      // has no text to copy: copy the box. A text range stays native.
+      const editingText =
+        Boolean(editingEl) ||
         (active instanceof HTMLElement && active.isContentEditable);
-      if (editingEl || isTextSurface) return;
+      if (editingText) {
+        const textSelection = window.getSelection();
+        if (key !== "c" || (textSelection && !textSelection.isCollapsed)) {
+          return;
+        }
+      }
 
       if (key === "v") {
         return;
       }
 
+      // Cmd+D is the browser's bookmark shortcut; on the canvas it only
+      // duplicates, even with nothing selected to duplicate.
+      if (key === "d") e.preventDefault();
       const selection = getClipboardSelection();
       if (!selection) return;
 
@@ -5679,12 +6430,24 @@ export default function SlideEditor({
       if (e.defaultPrevented) return;
       if (onPasteSlideClipboard?.(e)) return;
       const active = document.activeElement;
-      if (!isSlideCanvasShortcutTarget(active, slideCanvasRef.current)) return;
+      let inCanvas = true;
+      if (!isSlideCanvasShortcutTarget(active, slideCanvasRef.current)) {
+        inCanvas = false;
+      }
       if (
         active instanceof HTMLInputElement ||
         active instanceof HTMLTextAreaElement ||
-        active instanceof HTMLSelectElement ||
-        (active instanceof HTMLElement && active.isContentEditable)
+        active instanceof HTMLSelectElement
+      ) {
+        return;
+      }
+      // Focus can sit on a slide thumbnail or toolbar button after a copy.
+      // Only this editor's own object marker claims a paste from there.
+      if (
+        !inCanvas &&
+        active instanceof HTMLElement &&
+        (active.isContentEditable ||
+          active.closest("[contenteditable='true'], [role='textbox']"))
       ) {
         return;
       }
@@ -5701,17 +6464,28 @@ export default function SlideEditor({
         e.clipboardData?.getData("text/html"),
         document,
       );
+      const isCopiedObject = nativeClipboardId === clipboard.clipboardId;
       const pasteLocalClipboard = () => {
         e.preventDefault();
+        // The text session listens on the box itself; keep it from inserting.
+        e.stopPropagation();
         const selection = getClipboardSelection();
         pasteSlideObjects(
           clipboard.copied,
           selection?.[0] ?? null,
-          clipboard.slideId === slide.id ? clipboard.sourceRect : undefined,
+          clipboard.slideId === slide.id ? clipboard.sourceBox : undefined,
         );
       };
-      if (nativeClipboardId === clipboard.clipboardId) {
+      if (isCopiedObject) {
         pasteLocalClipboard();
+        return;
+      }
+      // Outside the canvas, or in a focused text box, other content pastes
+      // natively. A copied object's marker means the user copied the box.
+      if (
+        !inCanvas ||
+        (active instanceof HTMLElement && active.isContentEditable)
+      ) {
         return;
       }
       const hasNativeText = Array.from(e.clipboardData?.types ?? []).some(
@@ -5800,10 +6574,12 @@ export default function SlideEditor({
       ensureSlideObjectId(box);
       ensureBuilderId(box);
       box.style.position = "absolute";
-      box.style.left = `${Math.max(0, geometry.x)}px`;
-      box.style.top = `${Math.max(0, geometry.y)}px`;
-      box.style.width = `${geometry.width}px`;
-      if (dragSized) box.style.minHeight = `${geometry.height}px`;
+      box.style.left = `${Math.max(0, Math.round(geometry.x))}px`;
+      box.style.top = `${Math.max(0, Math.round(geometry.y))}px`;
+      box.style.width = `${Math.round(geometry.width)}px`;
+      if (dragSized) {
+        box.style.minHeight = `${Math.round(geometry.height)}px`;
+      }
       box.style.fontSize = "24px";
       box.style.color = getSlideTextBoxDefaultColor(target, positioningLayer);
       box.style.fontFamily =
@@ -5881,8 +6657,18 @@ export default function SlideEditor({
             ),
           )
         : maxY / 2;
+      const slideCanvas = slideCanvasRef.current;
+      const grid =
+        slideCanvas && !hasRotatedAncestor(containingBlock, slideCanvas)
+          ? resolveSlideGrid(containingBlock, positioningLayer)
+          : null;
       const box = placeTextBoxAt(
-        { x, y, width, height },
+        {
+          x: grid ? snapToSlideGrid(x, grid, "x") : x,
+          y: grid ? snapToSlideGrid(y, grid, "y") : y,
+          width,
+          height,
+        },
         target,
         false,
         richHtml ? ZERO_WIDTH_SPACE : text,
@@ -5948,6 +6734,15 @@ export default function SlideEditor({
 
       const richHtml = e.clipboardData?.getData("text/html") ?? "";
       const text = e.clipboardData?.getData("text/plain") ?? "";
+      // A copied object's text flavor is a fallback for other apps, not a
+      // request for a text box.
+      const objectClipboardId = readSlideObjectClipboardId(richHtml, document);
+      if (
+        objectClipboardId &&
+        objectClipboardId === copiedObjectClipboardRef.current?.clipboardId
+      ) {
+        return;
+      }
       const normalizedRichHtml = richHtml
         ? normalizeSlideClipboardHtml(richHtml)
         : null;
@@ -5999,28 +6794,17 @@ export default function SlideEditor({
         containingBlock.offsetHeight,
         lineRotationDeg,
       );
-      shape.style.left = `${clampedPosition.x}px`;
-      shape.style.top = `${clampedPosition.y}px`;
-      shape.style.width = `${geometry.width}px`;
-      shape.style.height = `${geometry.height}px`;
+      shape.style.left = `${Math.round(clampedPosition.x)}px`;
+      shape.style.top = `${Math.round(clampedPosition.y)}px`;
+      shape.style.width = `${Math.round(geometry.width)}px`;
+      shape.style.height = `${Math.round(geometry.height)}px`;
       shape.style.boxSizing = "border-box";
       shape.style.backgroundColor = color;
       shape.style.border =
         type === "rectangle" || type === "circle" ? `2px solid ${color}` : "0";
-      shape.style.borderRadius =
-        type === "circle" ? "50%" : type === "line" ? "999px" : "4px";
-      if (type === "arrow") {
-        shape.style.clipPath =
-          "polygon(0% 30%, 55% 30%, 55% 0%, 100% 50%, 55% 100%, 55% 70%, 0% 70%)";
-      } else if (type === "triangle") {
-        shape.style.clipPath = "polygon(50% 0%, 100% 100%, 0% 100%)";
-      } else if (type === "star") {
-        shape.style.clipPath =
-          "polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)";
-      } else if (type === "polygon") {
-        shape.style.clipPath =
-          "polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%)";
-      }
+      shape.style.borderRadius = slideShapeBorderRadius(type);
+      const clipPath = SLIDE_SHAPE_CLIP_PATH[type];
+      if (clipPath) shape.style.clipPath = clipPath;
       shape.style.opacity = "0.85";
       if (lineRotationDeg) setSlideObjectRotation(shape, lineRotationDeg);
       positioningLayer.appendChild(shape);
@@ -6050,7 +6834,7 @@ export default function SlideEditor({
   const applyObjectGeometry = useCallback(
     (
       element: HTMLElement,
-      geometry: SlideObjectGeometryPlan,
+      requestedGeometry: SlideObjectGeometryPlan,
       {
         overrideSizeCaps = false,
         autoHeight = false,
@@ -6062,6 +6846,18 @@ export default function SlideEditor({
         startHeight?: number;
       } = {},
     ) => {
+      const layer = resolveSlidePositioningLayer(element);
+      const canvas = slideCanvasRef.current;
+      const geometry = roundSlideObjectGeometry(requestedGeometry, {
+        keepPosition: Boolean(
+          layer &&
+          canvas &&
+          hasRotatedAncestor(
+            resolveSlideObjectContainingBlock(element, layer),
+            canvas,
+          ),
+        ),
+      });
       // Read before any write so the decision cannot depend on how the
       // width write reflows the text.
       const pinsHeight =
@@ -6506,6 +7302,10 @@ export default function SlideEditor({
               positioningLayer.offsetHeight ||
               viewport.canvas.height,
           };
+          const grid = resolveObjectSlideGrid(
+            activeElement,
+            slideCanvasRef.current,
+          );
           const snap = snapSlideObjectMove({
             moving: dragOrigin,
             deltaX: gesture.canvasDelta.x,
@@ -6514,9 +7314,9 @@ export default function SlideEditor({
             canvas: snapCanvas,
             scale: readScreenScale(containingBlock),
             bypass:
-              gesture.pointer.metaKey ||
-              gesture.pointer.ctrlKey ||
+              bypassesSlideSnapping(gesture.pointer) ||
               Boolean(viewport.toLocalDelta),
+            ...(grid ? { grid } : {}),
           });
           applyObjectGeometry(
             activeElement,
@@ -6682,6 +7482,9 @@ export default function SlideEditor({
       const viewport = readGestureViewport(element, slideCanvas);
       if (!viewport) return;
 
+      const scaling = Boolean(scaleMode);
+      let scaleSnapshots: ScaleContentSnapshot[] = [];
+      let minScaleFactor = 0;
       const originalObjectId = element.getAttribute("data-slide-object-id");
       const originalClassName = element.className;
       const originalStyle = element.getAttribute("style");
@@ -6695,6 +7498,7 @@ export default function SlideEditor({
       let promotedToFreeform = false;
 
       const restorePromotedElement = () => {
+        restoreScaleContent(scaleSnapshots);
         if (!promotedToFreeform) return;
         promotedToFreeform = false;
         removeSlideObjectLayoutSpacer(element);
@@ -6808,7 +7612,14 @@ export default function SlideEditor({
           }
         }
 
-        fitResize = transform.transform === "none" && isFitTextObject(element);
+        if (scaling) {
+          scaleSnapshots = captureScaleContent([element]);
+          minScaleFactor = minScaleContentFactor(scaleSnapshots);
+        }
+        fitResize =
+          !scaling &&
+          transform.transform === "none" &&
+          isFitTextObject(element);
         // A legacy `contain: size` would pin the box at its stale height, so
         // the resize would change nothing the user can see.
         if (fitResize) stripFreeformReservation(element);
@@ -6842,107 +7653,145 @@ export default function SlideEditor({
         }
       };
 
-      const controller = createSlidesCanvasGestureController({
-        toLocalDelta: viewport.toLocalDelta,
-        preview: (gesture) => {
-          if (gesture.kind !== "resize" || !beginResize()) {
-            return { handled: false, reason: "unhandled" };
-          }
-          if (fitResize) {
-            // A fit text box never gets a height: only its width and top
-            // edge move, or `min-height` when it carries one.
-            const next = resolveFitTextBoxResize({
-              handle: gesture.handle,
-              start: resizeOrigin,
-              delta: { dx: gesture.canvasDelta.x, dy: gesture.canvasDelta.y },
-              minWidth: MIN_SLIDE_OBJECT_SIZE,
-              hasMinHeight: hasFitTextMinHeight(element),
-              shift: Boolean(gesture.pointer.shiftKey),
-              alt: Boolean(gesture.pointer.altKey),
-              floorHeight: fitFloorHeight,
-            });
-            ensureSlideObjectId(element);
-            applyObjectGeometry(
-              element,
-              { x: next.x, y: next.y, width: next.width },
-              { overrideSizeCaps: true },
-            );
-            if (next.minHeight !== undefined) {
-              element.style.minHeight = `${next.minHeight}px`;
-            }
-            const currentSelector = getBuilderSelector(element);
-            if (currentSelector) {
-              selectElementForStyling(element, currentSelector, "resizing");
-            }
-            return { handled: true };
-          }
-          const nextRect = resizeTransformedSlideObject(
+      const applyPreview = (
+        gesture: SlidesPreviewGesture,
+      ): SlidesPreviewResult => {
+        if (gesture.kind !== "resize" || !beginResize()) {
+          return { handled: false, reason: "unhandled" };
+        }
+        const grid =
+          bypassesSlideSnapping(gesture.pointer) ||
+          viewport.toLocalDelta ||
+          resizeTransform.transform !== "none"
+            ? null
+            : resolveObjectSlideGrid(element, slideCanvasRef.current);
+        const snapped =
+          grid &&
+          snapSlideObjectResizeDelta(
             resizeOrigin,
-            resizeTransform,
-            {
-              handle: gesture.handle,
-              dx: gesture.canvasDelta.x,
-              dy: gesture.canvasDelta.y,
-              altKey: Boolean(gesture.pointer.altKey),
-              preserveAspectRatio: Boolean(gesture.pointer.shiftKey),
-              fitText: isFitTextObject(element),
-            },
+            gesture.handle,
+            gesture.canvasDelta,
+            grid,
           );
-          if (!nextRect) return { handled: false, reason: "unhandled" };
-          const memberPlans =
-            groupResizeMembers.length > 0
-              ? scaleSlideObjectGroupMembers(
-                  groupResizeMembers,
-                  resizeOrigin,
-                  nextRect,
-                )
-              : null;
-          if (memberPlans && memberPlans.size !== groupResizeMembers.length) {
-            return { handled: false, reason: "unhandled" };
-          }
+        const resizeDelta = {
+          x: snapped ? snapped.x : gesture.canvasDelta.x,
+          y: snapped ? snapped.y : gesture.canvasDelta.y,
+        };
+        if (fitResize) {
+          // A fit text box never gets a height: only its width and top
+          // edge move, or `min-height` when it carries one.
+          const next = resolveFitTextBoxResize({
+            handle: gesture.handle,
+            start: resizeOrigin,
+            delta: { dx: resizeDelta.x, dy: resizeDelta.y },
+            minWidth: MIN_SLIDE_OBJECT_SIZE,
+            hasMinHeight: hasFitTextMinHeight(element),
+            shift: Boolean(gesture.pointer.shiftKey),
+            alt: Boolean(gesture.pointer.altKey),
+            floorHeight: fitFloorHeight,
+          });
           ensureSlideObjectId(element);
           applyObjectGeometry(
             element,
-            planSlideObjectGeometry(element, nextRect),
-            {
-              overrideSizeCaps: true,
-              startHeight: resizeOrigin.height,
-              autoHeight:
-                isAutoHeightTextResize(
-                  element,
-                  gesture.handle,
-                  Boolean(gesture.pointer.shiftKey),
-                ) && resizeTransform.transform === "none",
-            },
+            { x: next.x, y: next.y, width: next.width },
+            { overrideSizeCaps: true },
           );
-          if (memberPlans) {
-            for (const member of groupResizeMembers) {
-              const plan = memberPlans.get(member.element);
-              if (plan) {
-                applyObjectGeometry(member.element, plan.geometry, {
-                  overrideSizeCaps: true,
-                  startHeight: member.start.height,
-                });
-                if (plan.transform !== undefined) {
-                  member.element.style.setProperty(
-                    "transform",
-                    plan.transform,
-                    member.element.style.getPropertyPriority("transform"),
-                  );
-                }
-                if (plan.transformOrigin !== undefined) {
-                  member.element.style.transformOrigin = plan.transformOrigin;
-                }
-              }
-            }
+          if (next.minHeight !== undefined) {
+            element.style.minHeight = `${next.minHeight}px`;
           }
           const currentSelector = getBuilderSelector(element);
           if (currentSelector) {
             selectElementForStyling(element, currentSelector, "resizing");
           }
           return { handled: true };
+        }
+        const resizeInput = {
+          handle: gesture.handle,
+          dx: resizeDelta.x,
+          dy: resizeDelta.y,
+          altKey: Boolean(gesture.pointer.altKey),
+          fitText: isFitTextObject(element),
+        };
+        const nextRect = scaling
+          ? scaleTransformedSlideObject(
+              resizeOrigin,
+              resizeTransform,
+              resizeInput,
+            )
+          : resizeTransformedSlideObject(resizeOrigin, resizeTransform, {
+              ...resizeInput,
+              preserveAspectRatio: Boolean(gesture.pointer.shiftKey),
+            });
+        if (!nextRect) return { handled: false, reason: "unhandled" };
+        if (scaling) {
+          const factor = nextRect.width / resizeOrigin.width;
+          // Below the font floor the gesture holds its last valid frame.
+          if (factor < minScaleFactor) return { handled: true };
+          applyScaleContent(scaleSnapshots, factor);
+        }
+        const memberPlans =
+          groupResizeMembers.length > 0
+            ? scaleSlideObjectGroupMembers(
+                groupResizeMembers,
+                resizeOrigin,
+                nextRect,
+              )
+            : null;
+        if (memberPlans && memberPlans.size !== groupResizeMembers.length) {
+          return { handled: false, reason: "unhandled" };
+        }
+        ensureSlideObjectId(element);
+        applyObjectGeometry(
+          element,
+          planSlideObjectGeometry(element, nextRect),
+          {
+            overrideSizeCaps: true,
+            startHeight: resizeOrigin.height,
+            autoHeight:
+              isAutoHeightTextResize(
+                element,
+                gesture.handle,
+                scaling || Boolean(gesture.pointer.shiftKey),
+              ) && resizeTransform.transform === "none",
+          },
+        );
+        if (memberPlans) {
+          for (const member of groupResizeMembers) {
+            const plan = memberPlans.get(member.element);
+            if (plan) {
+              applyObjectGeometry(member.element, plan.geometry, {
+                overrideSizeCaps: true,
+                startHeight: member.start.height,
+              });
+              if (plan.transform !== undefined) {
+                member.element.style.setProperty(
+                  "transform",
+                  plan.transform,
+                  member.element.style.getPropertyPriority("transform"),
+                );
+              }
+              if (plan.transformOrigin !== undefined) {
+                member.element.style.transformOrigin = plan.transformOrigin;
+              }
+            }
+          }
+        }
+        const currentSelector = getBuilderSelector(element);
+        if (currentSelector) {
+          selectElementForStyling(element, currentSelector, "resizing");
+        }
+        return { handled: true };
+      };
+      const previewFrame = createLatestFrame(applyPreview);
+      const controller = createSlidesCanvasGestureController({
+        toLocalDelta: viewport.toLocalDelta,
+        preview: (gesture) => {
+          if (!scaling) return applyPreview(gesture);
+          previewFrame.push(gesture);
+          return { handled: true };
         },
         commit: () => {
+          previewFrame.flush();
           if (began !== "ready") return { handled: false, reason: "unhandled" };
           const currentSelector = getBuilderSelector(element);
           if (currentSelector)
@@ -6963,9 +7812,11 @@ export default function SlideEditor({
           return { handled: true };
         },
         cancel: () => {
+          previewFrame.cancel();
           if (began !== "ready") return { handled: false, reason: "unhandled" };
           if (promotedToFreeform) restorePromotedElement();
           else {
+            restoreScaleContent(scaleSnapshots);
             restoreSlideObjectStyle(element, originalStyle);
             for (const [member, style] of groupResizeOriginalStyles) {
               restoreSlideObjectStyle(member, style);
@@ -7049,6 +7900,7 @@ export default function SlideEditor({
       readCurrentSlideContentHtml,
       readOnly,
       resolveSelectedElement,
+      scaleMode,
       selectElementForStyling,
     ],
   );
@@ -7092,6 +7944,11 @@ export default function SlideEditor({
           member.element.getAttribute("style"),
         ]),
       );
+      const scaling = Boolean(scaleMode);
+      const scaleSnapshots = scaling
+        ? captureScaleContent(members.map((member) => member.element))
+        : [];
+      const minScaleFactor = minScaleContentFactor(scaleSnapshots);
       const applyPlan = (plan: Map<string, SlideObjectGeometryPlan>) => {
         for (const member of members) {
           const geometry = plan.get(member.objectId);
@@ -7113,25 +7970,68 @@ export default function SlideEditor({
         }
       };
 
+      const applyPreview = (
+        gesture: SlidesPreviewGesture,
+      ): SlidesPreviewResult => {
+        if (gesture.kind !== "resize") {
+          return { handled: false, reason: "unhandled" };
+        }
+        suppressNextClickRef.current = true;
+        const grids = members.map((member) =>
+          resolveObjectSlideGrid(member.element, slideCanvasRef.current),
+        );
+        const grid =
+          bypassesSlideSnapping(gesture.pointer) ||
+          viewport.toLocalDelta ||
+          !grids.every(Boolean)
+            ? null
+            : grids.at(0);
+        const delta = grid
+          ? snapSlideObjectResizeDelta(
+              groupOrigin,
+              handle,
+              gesture.canvasDelta,
+              grid,
+            )
+          : gesture.canvasDelta;
+        const scaleDelta = scaling
+          ? resolveProportionalScale(groupOrigin, delta, {
+              handle,
+            })
+          : null;
+        if (scaling && !scaleDelta) {
+          return { handled: false, reason: "unhandled" };
+        }
+        const plan = resizeSlideObjectMembers(members, {
+          handle,
+          dx: scaleDelta ? scaleDelta.delta.x : delta.x,
+          dy: scaleDelta ? scaleDelta.delta.y : delta.y,
+          preserveAspectRatio: scaling || gesture.pointer.shiftKey,
+        });
+        if (scaling) {
+          const first = members[0];
+          const scaledWidth = first ? plan.get(first.objectId)?.width : null;
+          if (!first || scaledWidth === undefined || scaledWidth === null) {
+            return { handled: false, reason: "unhandled" };
+          }
+          const factor = scaledWidth / first.start.width;
+          if (factor < minScaleFactor) return { handled: true };
+          applyScaleContent(scaleSnapshots, factor);
+        }
+        applyPlan(plan);
+        scheduleMultiSelectionRects(selectedIds);
+        return { handled: true };
+      };
+      const previewFrame = createLatestFrame(applyPreview);
       const controller = createSlidesCanvasGestureController({
         toLocalDelta: viewport.toLocalDelta,
         preview: (gesture) => {
-          if (gesture.kind !== "resize") {
-            return { handled: false, reason: "unhandled" };
-          }
-          suppressNextClickRef.current = true;
-          applyPlan(
-            resizeSlideObjectMembers(members, {
-              handle,
-              dx: gesture.canvasDelta.x,
-              dy: gesture.canvasDelta.y,
-              preserveAspectRatio: gesture.pointer.shiftKey,
-            }),
-          );
-          scheduleMultiSelectionRects(selectedIds);
+          if (!scaling) return applyPreview(gesture);
+          previewFrame.push(gesture);
           return { handled: true };
         },
         commit: () => {
+          previewFrame.flush();
           const html = readCurrentSlideContentHtml();
           if (html !== null) {
             pendingMultiSelectionResyncRef.current = {
@@ -7146,6 +8046,8 @@ export default function SlideEditor({
           return { handled: true };
         },
         cancel: () => {
+          previewFrame.cancel();
+          restoreScaleContent(scaleSnapshots);
           applyPlan(
             new Map(members.map((member) => [member.objectId, member.start])),
           );
@@ -7221,6 +8123,7 @@ export default function SlideEditor({
       readCurrentSlideContentHtml,
       readOnly,
       refreshMultiSelectionRects,
+      scaleMode,
       scheduleMultiSelectionRects,
     ],
   );
@@ -7464,6 +8367,12 @@ export default function SlideEditor({
               positioningLayer.offsetHeight ||
               viewport.canvas.height,
           };
+          // The group's origin lands on the grid and every member moves by
+          // the same delta, so their offsets from each other are kept.
+          const grids = dragged.map((member) =>
+            resolveObjectSlideGrid(member.element, slideCanvasRef.current),
+          );
+          const grid = grids.every(Boolean) ? grids.at(0) : null;
           const snap = snapSlideObjectMove({
             moving,
             deltaX: gesture.canvasDelta.x,
@@ -7475,9 +8384,9 @@ export default function SlideEditor({
             canvas: snapCanvas,
             scale: readScreenScale(containingBlock),
             bypass:
-              gesture.pointer.metaKey ||
-              gesture.pointer.ctrlKey ||
+              bypassesSlideSnapping(gesture.pointer) ||
               Boolean(viewport.toLocalDelta),
+            ...(grid ? { grid } : {}),
           });
           applySlideObjectMoveDelta(
             dragged,
@@ -8034,7 +8943,8 @@ export default function SlideEditor({
     ],
   );
 
-  // Enter on a selected text object edits it with all of its text selected.
+  // Enter on a selected text object edits it with its text selected: all of
+  // it, or the first run of a card whose text sits in separate boxes.
   useEffect(() => {
     if (readOnly || editingEl || !isHtmlSlide) return;
     if (multiSelection.size > 0 || !selectedElementSelector) return;
@@ -8072,7 +8982,7 @@ export default function SlideEditor({
       }
       e.preventDefault();
       e.stopPropagation();
-      selectAllEditableText(block);
+      selectEntryEditableText(block);
       enterInlineEdit(block);
     };
     window.addEventListener("keydown", onKey);
@@ -8107,7 +9017,19 @@ export default function SlideEditor({
       }
       const nudge = resolveSlidesCanvasNudge(e);
       if (!nudge) return;
-      const { x: dx, y: dy } = nudge.delta;
+      let { x: dx, y: dy } = nudge.delta;
+      // Shift moves to the next grid line in the arrow's direction; a rotated
+      // object has no grid and keeps the accelerated step.
+      const stepToNextGridLine = (
+        start: { x: number; y: number },
+        grid: SlideGrid | null | undefined,
+      ) => {
+        if (!e.shiftKey || !grid) return;
+        if (dx)
+          dx = nextSlideGridLine(start.x, dx > 0 ? 1 : -1, grid, "x") - start.x;
+        if (dy)
+          dy = nextSlideGridLine(start.y, dy > 0 ? 1 : -1, grid, "y") - start.y;
+      };
 
       if (multiSelection.size > 0 && !e.metaKey && !e.ctrlKey) {
         const slideContent = getSlideContent();
@@ -8233,6 +9155,15 @@ export default function SlideEditor({
           return;
         }
         e.preventDefault();
+        const bounds = unionSlideObjectGeometries(
+          members.map((member) => member.start),
+        );
+        const grids = members.map((member) =>
+          resolveObjectSlideGrid(member.element, slideCanvasRef.current),
+        );
+        if (bounds) {
+          stepToNextGridLine(bounds, grids.every(Boolean) ? grids.at(0) : null);
+        }
         applySlideObjectMoveDelta(members, dx, dy, applyObjectGeometry);
         for (const promotion of promotions) {
           preserveSlideObjectLayoutSpacer(promotion.element);
@@ -8274,7 +9205,11 @@ export default function SlideEditor({
         commitMultiObjectChange(
           members.map((member) => member.objectId),
           html,
-          { separateUndo: true },
+          {
+            undoCoalesceKey: `nudge:${slide.id}:${members
+              .map((member) => member.objectId)
+              .join(",")}`,
+          },
         );
         return;
       }
@@ -8298,7 +9233,12 @@ export default function SlideEditor({
         return;
       }
       e.preventDefault();
+      const nudgeKey = `nudge:${slide.id}:${frozen.element.getAttribute("data-slide-object-id")}`;
       const geometry = getObjectGeometry(frozen.element);
+      stepToNextGridLine(
+        geometry,
+        resolveObjectSlideGrid(frozen.element, slideCanvasRef.current),
+      );
       geometry.x += dx;
       geometry.y += dy;
       applyObjectGeometry(
@@ -8318,7 +9258,7 @@ export default function SlideEditor({
       }
       if (html !== null) {
         onUpdateSlideRef.current({ content: html }, undefined, {
-          separateUndo: true,
+          undoCoalesceKey: nudgeKey,
         });
       }
       const selector = getBuilderSelector(frozen.element);
@@ -8341,9 +9281,50 @@ export default function SlideEditor({
     selectElementForStyling,
     selectedImg,
     selectedElementSelector,
+    slide.id,
   ]);
 
   // --- Marquee drag handlers (attached to slide-content via React props) ---
+
+  // Draw-to-create lands both corners on the slide grid, so a click-placed
+  // object does too; Cmd (Ctrl elsewhere) places it off the grid.
+  const snapPlacementClientPoint = useCallback(
+    (
+      point: { x: number; y: number },
+      modifiers: { metaKey?: boolean; ctrlKey?: boolean },
+    ) => {
+      const fmdSlide =
+        containerRef.current?.querySelector<HTMLElement>(".fmd-slide");
+      const slideCanvas = slideCanvasRef.current;
+      if (!fmdSlide || !slideCanvas || bypassesSlideSnapping(modifiers)) {
+        return point;
+      }
+      const layer = slidePositioningLayerOf(fmdSlide);
+      const block = resolveSlideObjectInsertionContainingBlock(layer);
+      const rect = block.getBoundingClientRect();
+      if (
+        hasRotatedAncestor(block, slideCanvas) ||
+        !rect.width ||
+        !rect.height ||
+        !block.offsetWidth ||
+        !block.offsetHeight
+      ) {
+        return point;
+      }
+      const grid = resolveSlideGrid(block, layer);
+      const scaleX = rect.width / block.offsetWidth;
+      const scaleY = rect.height / block.offsetHeight;
+      return {
+        x:
+          rect.left +
+          snapToSlideGrid((point.x - rect.left) / scaleX, grid, "x") * scaleX,
+        y:
+          rect.top +
+          snapToSlideGrid((point.y - rect.top) / scaleY, grid, "y") * scaleY,
+      };
+    },
+    [],
+  );
 
   const handleSlidePointerUp = useCallback(
     (e: React.PointerEvent) => {
@@ -8371,16 +9352,18 @@ export default function SlideEditor({
       const containingBlock =
         resolveSlideObjectInsertionContainingBlock(positioningLayer);
       const rect = containingBlock.getBoundingClientRect();
+      const startPoint = snapPlacementClientPoint(placement.start, e);
+      const endPoint = snapPlacementClientPoint(placement.current, e);
       const start = clientPointToSlideCoordinates(
-        placement.start.x,
-        placement.start.y,
+        startPoint.x,
+        startPoint.y,
         rect,
         containingBlock.offsetWidth,
         containingBlock.offsetHeight,
       );
       const end = clientPointToSlideCoordinates(
-        placement.current.x,
-        placement.current.y,
+        endPoint.x,
+        endPoint.y,
         rect,
         containingBlock.offsetWidth,
         containingBlock.offsetHeight,
@@ -8418,7 +9401,13 @@ export default function SlideEditor({
         suppressNextClickRef.current = false;
       }, 0);
     },
-    [onExitShapeMode, onExitTextBoxMode, placeShapeAt, placeTextBoxAt],
+    [
+      onExitShapeMode,
+      onExitTextBoxMode,
+      placeShapeAt,
+      placeTextBoxAt,
+      snapPlacementClientPoint,
+    ],
   );
 
   const handleSlidePointerCancel = useCallback(() => {
@@ -8504,11 +9493,22 @@ export default function SlideEditor({
       const placement = placementRef.current;
       if (placement) {
         placement.current = { x: e.clientX, y: e.clientY };
+        const start = snapPlacementClientPoint(placement.start, e);
+        const end = snapPlacementClientPoint(placement.current, e);
         setPlacementRect({
-          x: Math.min(placement.start.x, e.clientX),
-          y: Math.min(placement.start.y, e.clientY),
-          w: Math.abs(e.clientX - placement.start.x),
-          h: Math.abs(e.clientY - placement.start.y),
+          x: Math.min(start.x, end.x),
+          y: Math.min(start.y, end.y),
+          w: Math.abs(end.x - start.x),
+          h: Math.abs(end.y - start.y),
+          shape:
+            placement.shapeType && placement.color
+              ? {
+                  type: placement.shapeType,
+                  color: placement.color,
+                  start,
+                  end,
+                }
+              : undefined,
         });
         return;
       }
@@ -8524,6 +9524,7 @@ export default function SlideEditor({
         textBoxMode ||
         pinMode ||
         drawMode ||
+        handMode ||
         imageCropRef.current ||
         !slideContent
       ) {
@@ -8540,6 +9541,7 @@ export default function SlideEditor({
     [
       clearCanvasHover,
       drawMode,
+      handMode,
       editingEl,
       getSlideContent,
       pinMode,
@@ -8548,6 +9550,7 @@ export default function SlideEditor({
       textBoxMode,
       resolvePointerTarget,
       setCanvasHoverElement,
+      snapPlacementClientPoint,
     ],
   );
 
@@ -8575,6 +9578,7 @@ export default function SlideEditor({
           current: { x: e.clientX, y: e.clientY },
           target,
           shapeType,
+          color: getSlideTextBoxDefaultColor(target, slideContent),
         };
         placementRef.current = placement;
         setPlacementRect({ x: e.clientX, y: e.clientY, w: 0, h: 0 });
@@ -9373,6 +10377,17 @@ export default function SlideEditor({
     multiSelection.size,
   ]);
 
+  // Arming Hand drops the selection; the tool-state sync above ran first, so
+  // republish the canvas state with the new tool after clearing.
+  const armHandSelectionRef = useRef(() => {});
+  armHandSelectionRef.current = () => {
+    clearCanvasSelection();
+    syncSelectionToAppState(buildSelectionState("canvas", []));
+  };
+  useEffect(() => {
+    if (handMode) armHandSelectionRef.current();
+  }, [handMode]);
+
   const handleSlideClick = useCallback(
     (e: React.MouseEvent) => {
       // The click is a PointerEvent naming the pointer that released. One that
@@ -9629,6 +10644,7 @@ export default function SlideEditor({
               colCount: tableCell
                 ? (tableCell.parentElement?.childElementCount ?? 0)
                 : 0,
+              ...tableEditAvailability(table),
             }
           : null,
       );
@@ -9672,7 +10688,8 @@ export default function SlideEditor({
   }, [getRichTextEditorSurface]);
 
   const applySelectedStylePatch = useCallback(
-    (patch: SlideStylePatch) => {
+    (patch: SlideStylePatch, fontSizeStep?: number) => {
+      const sizeBounds = { min: SLIDE_FONT_SIZE_MIN, max: SLIDE_FONT_SIZE_MAX };
       if (multiSelection.size > 0) {
         const targets = getStyleTargets();
         const currentSnapshot = mergeSlideStyleSnapshots(
@@ -9694,8 +10711,12 @@ export default function SlideEditor({
               );
         let rotationApplied = true;
         for (const target of targets) {
-          const result = applyStylePatchToElement(target, patch);
-          rotationApplied &&= result.rotationApplied;
+          if (fontSizeStep !== undefined) {
+            applyObjectFontSizeDelta(target, fontSizeStep, sizeBounds);
+          } else {
+            const result = applyStylePatchToElement(target, patch);
+            rotationApplied &&= result.rotationApplied;
+          }
         }
         if (patch.rotation !== undefined) {
           rotationApplied &&= targets.every((target) =>
@@ -9738,7 +10759,36 @@ export default function SlideEditor({
         (editing
           ? snapshotEditableTextRange(getRichTextEditorSurface() ?? editing)
           : null);
-      const result = applyStylePatchToElement(element, patch, savedRange);
+      let result: { styledRange: Range | null; rotationApplied: boolean };
+      if (fontSizeStep !== undefined) {
+        let styledRange: Range | null = null;
+        const applyDelta = () => {
+          if (savedRange) {
+            const applied = applyInlineFontSizeDelta(
+              element,
+              fontSizeStep,
+              sizeBounds,
+              null,
+              savedRange,
+            );
+            if (applied.scope === "selection") {
+              styledRange = applied.range ?? null;
+              return applied.changed;
+            }
+          }
+          return applyObjectFontSizeDelta(element, fontSizeStep, sizeBounds)
+            .changed;
+        };
+        const session =
+          textSessionRef.current?.text.element === element
+            ? textSessionRef.current.text
+            : null;
+        const changed = session ? session.apply(applyDelta) : applyDelta();
+        if (!changed) return;
+        result = { styledRange, rotationApplied: true };
+      } else {
+        result = applyStylePatchToElement(element, patch, savedRange);
+      }
       const nextRange = result.styledRange;
       if (editing && nextRange) {
         richTextSelectionRef.current = nextRange.cloneRange();
@@ -9899,11 +10949,7 @@ export default function SlideEditor({
         active?.tagName === "TEXTAREA" ||
         active?.tagName === "SELECT" ||
         (active instanceof HTMLElement && active.isContentEditable) ||
-        Boolean(
-          active?.closest(
-            "[data-slide-thumbnail-id], [data-slide-context-toolbar], [data-radix-popper-content-wrapper], [role='dialog']",
-          ),
-        )
+        isSlideCanvasShortcutBlocked(active)
       ) {
         return;
       }
@@ -9916,7 +10962,8 @@ export default function SlideEditor({
 
       if (!isSlideCanvasShortcutTarget(active, slideCanvasRef.current)) return;
 
-      if (primary && e.altKey && e.key.toLowerCase() === "g") {
+      const key = normalizeCanvasHotkeyKey(e);
+      if (primary && e.altKey && key === "g") {
         handleCommand(
           e.shiftKey ? handleUngroupSelected() : handleGroupSelected(),
         );
@@ -9948,7 +10995,7 @@ export default function SlideEditor({
         return;
       }
 
-      if (primary && !e.altKey && e.key.toLowerCase() === "a") {
+      if (primary && !e.altKey && key === "a") {
         const slideContent = getSlideContent();
         if (!slideContent) return;
         stampBuilderIds(slideContent);
@@ -9973,7 +11020,12 @@ export default function SlideEditor({
         return;
       }
 
-      if (!primary && !e.altKey && e.key === "Tab") {
+      if (
+        !primary &&
+        !e.altKey &&
+        e.key === "Tab" &&
+        isSlideCanvasTabTarget(active, slideCanvasRef.current)
+      ) {
         const slideContent = getSlideContent();
         if (!slideContent) return;
         stampBuilderIds(slideContent);
@@ -10398,6 +11450,8 @@ export default function SlideEditor({
         value: canvasZoom,
         presets: CANVAS_ZOOM_PRESETS,
         onSelect: setManualCanvasZoom,
+        fitted: canvasZoom === fitCanvasZoom,
+        onFit: fitCanvasToScreen,
       };
 
   const contextImageTarget = (() => {
@@ -10406,6 +11460,16 @@ export default function SlideEditor({
       ? (target as HTMLImageElement)
       : (target?.querySelector<HTMLImageElement>("img") ?? null);
   })();
+  const canCropImage = (image: HTMLImageElement | null) =>
+    Boolean(
+      image &&
+      !readOnly &&
+      isHtmlSlide &&
+      !imageCrop &&
+      !image.closest(".fmd-img-placeholder") &&
+      getSlideContent()?.contains(image),
+    );
+  const imageToCrop = selectedImageForCropRef.current;
 
   const slideElementContextMenuContent = (
     <>
@@ -10416,6 +11480,13 @@ export default function SlideEditor({
           >
             {t("editorToolbar.imageOptions")}
           </ContextMenuItem>
+          {canCropImage(contextImageTarget) && (
+            <ContextMenuItem
+              onSelect={() => startImageCrop(contextImageTarget)}
+            >
+              {t("editorToolbar.cropImage")}
+            </ContextMenuItem>
+          )}
           <ContextMenuSeparator />
         </>
       )}
@@ -10552,6 +11623,21 @@ export default function SlideEditor({
     captureInlineEditDraft(slide.id);
   };
 
+  // A text edit gets its caret back; otherwise the canvas takes focus so its
+  // shortcuts keep working after a toolbar menu closes.
+  const returnFocusFromToolbar = () => {
+    const session = textSessionRef.current?.text;
+    if (!session) {
+      slideCanvasRef.current?.focus({ preventScroll: true });
+      return;
+    }
+    if (
+      !restoreEditableTextRange(session.element, richTextSelectionRef.current)
+    ) {
+      session.element.focus({ preventScroll: true });
+    }
+  };
+
   const sendQuickPickToAgent = (pick: ContextToolbarQuickPick) => {
     const selectors =
       multiSelection.size > 0
@@ -10602,13 +11688,18 @@ export default function SlideEditor({
     layersOpen,
     onToggleLayers,
     imageFit: imageOverlay?.objectFit,
-    onReplaceImage: imageOverlay
-      ? () => {
-          finishImageCrop(true);
-          onUploadImage(imageOverlay.src);
-        }
-      : undefined,
+    onReplaceImage:
+      imageOverlay && !readOnly
+        ? () => {
+            finishImageCrop(true);
+            onUploadImage(imageOverlay.src);
+          }
+        : undefined,
     onImageFitChange: imageOverlay ? setSelectedImageFit : undefined,
+    onCropImage:
+      imageToCrop && canCropImage(imageToCrop)
+        ? () => startImageCrop(imageToCrop)
+        : undefined,
     inlineFormatting: Boolean(editingEl && textSessionRef.current?.text),
     onTextFormat: (format: "code") =>
       runInlineTextCommand((session) => session.commands[format]()),
@@ -10616,6 +11707,7 @@ export default function SlideEditor({
       runInlineTextCommand((session) => session.commands.link(href)),
     onOpenAgent: openAgentPanel,
     onAgentQuickPick: sendQuickPickToAgent,
+    onReturnFocus: returnFocusFromToolbar,
   };
 
   // Excalidraw slides have no selectable slide content, so the row collapses
@@ -10729,8 +11821,47 @@ export default function SlideEditor({
             </div>
           ) : (
             <div className="relative h-full bg-[var(--slides-editor-surface)]">
+              {!readOnly && (
+                <FloatingToolbar
+                  className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2"
+                  moveTool={floatingMoveTool}
+                  onSelectMoveTool={selectFloatingMoveTool}
+                  insertValue={
+                    textBoxMode
+                      ? "text"
+                      : shapeType
+                        ? (INSERT_BY_SHAPE.get(shapeType) ?? null)
+                        : null
+                  }
+                  onInsert={insertFloatingTool}
+                  mediaDisabledReason={
+                    fileStorageConfigured
+                      ? null
+                      : t("floatingToolbar.mediaNeedsStorage")
+                  }
+                  transitionsOpen={animationsOpen}
+                  transitionValue={selectedElementTransition}
+                  transitionsDisabledReason={transitionsDisabledReason}
+                  onOpenTransitions={openTransitionsPanel}
+                  onSelectTransition={applyTransitionQuickPick}
+                  commentToolValue={
+                    pinMode ? "comments" : drawMode ? "annotate" : null
+                  }
+                  disabledCommentActions={disabledCommentActions}
+                  onOpenComments={onToggleComments}
+                  onCommentAction={runCommentAction}
+                  notesOpen={notesOpen}
+                  onToggleNotes={toggleNotes}
+                  onNotesAction={runNotesAction}
+                  onAgentAction={runAgentAction}
+                />
+              )}
+              {handMode && !readOnly ? (
+                <HandPanLayer scrollRef={scrollContainerRef} />
+              ) : null}
               <div
                 ref={scrollContainerRef}
+                data-slide-editor-viewport="true"
                 className={`h-full overflow-auto ${
                   drawMode ? "pb-24 sm:pb-28" : ""
                 } ${stacked ? SLIDE_SCROLL_CONTAINER_CLASS : ""}`}
@@ -10849,11 +11980,23 @@ export default function SlideEditor({
                                   "deckEditor.layoutOverflowDetails",
                                 )}
                                 isAskingAgentToFix={isAskingAgentToFix}
+                                fixLabel={t("deckEditor.fixLayoutWithAi")}
+                                askingLabel={t(
+                                  "deckEditor.askingAgentToFixLayout",
+                                )}
                                 dismissLabel={t(
                                   "deckEditor.dismissLayoutWarning",
                                 )}
                                 onFix={handleAskAgentToFixLayout}
                                 onDismiss={dismissWarning}
+                                {...(isHtmlSlide
+                                  ? {
+                                      shrinkLabel: t(
+                                        "deckEditor.shrinkTextToFit",
+                                      ),
+                                      onShrink: handleShrinkTextToFit,
+                                    }
+                                  : {})}
                               />
                             )}
                         </div>
@@ -10865,23 +12008,26 @@ export default function SlideEditor({
                       >
                         {contextMenuTableInfo && (
                           <>
-                            <ContextMenuItem
+                            <TableContextMenuItem
+                              blocker={contextMenuTableInfo.rows}
                               onSelect={() => {
                                 const cell = contextMenuTableCellRef.current;
                                 if (cell) insertTableRow(cell, "above");
                               }}
                             >
                               {t("styleInspector.insertRowAbove")}
-                            </ContextMenuItem>
-                            <ContextMenuItem
+                            </TableContextMenuItem>
+                            <TableContextMenuItem
+                              blocker={contextMenuTableInfo.rows}
                               onSelect={() => {
                                 const cell = contextMenuTableCellRef.current;
                                 if (cell) insertTableRow(cell, "below");
                               }}
                             >
                               {t("styleInspector.insertRowBelow")}
-                            </ContextMenuItem>
-                            <ContextMenuItem
+                            </TableContextMenuItem>
+                            <TableContextMenuItem
+                              blocker={contextMenuTableInfo.rows}
                               disabled={contextMenuTableInfo.rowCount <= 1}
                               onSelect={() => {
                                 const cell = contextMenuTableCellRef.current;
@@ -10889,25 +12035,28 @@ export default function SlideEditor({
                               }}
                             >
                               {t("styleInspector.deleteRow")}
-                            </ContextMenuItem>
+                            </TableContextMenuItem>
                             <ContextMenuSeparator />
-                            <ContextMenuItem
+                            <TableContextMenuItem
+                              blocker={contextMenuTableInfo.columns}
                               onSelect={() => {
                                 const cell = contextMenuTableCellRef.current;
                                 if (cell) insertTableColumn(cell, "left");
                               }}
                             >
                               {t("styleInspector.insertColumnLeft")}
-                            </ContextMenuItem>
-                            <ContextMenuItem
+                            </TableContextMenuItem>
+                            <TableContextMenuItem
+                              blocker={contextMenuTableInfo.columns}
                               onSelect={() => {
                                 const cell = contextMenuTableCellRef.current;
                                 if (cell) insertTableColumn(cell, "right");
                               }}
                             >
                               {t("styleInspector.insertColumnRight")}
-                            </ContextMenuItem>
-                            <ContextMenuItem
+                            </TableContextMenuItem>
+                            <TableContextMenuItem
+                              blocker={contextMenuTableInfo.columns}
                               disabled={contextMenuTableInfo.colCount <= 1}
                               onSelect={() => {
                                 const cell = contextMenuTableCellRef.current;
@@ -10915,7 +12064,7 @@ export default function SlideEditor({
                               }}
                             >
                               {t("styleInspector.deleteColumn")}
-                            </ContextMenuItem>
+                            </TableContextMenuItem>
                             <ContextMenuSeparator />
                           </>
                         )}
@@ -10944,11 +12093,15 @@ export default function SlideEditor({
           : null}
       </div>
 
-      <SpeakerNotesPanel
-        notes={slide.notes}
-        onChange={(notes) => onUpdateSlide({ notes })}
-        readOnly={readOnly}
-      />
+      {notesOpen ? (
+        <SpeakerNotesPanel
+          notes={slide.notes || ""}
+          onChange={(notes) => onUpdateSlide({ notes })}
+          onClose={closeNotes}
+          onGenerate={generateNotes}
+          readOnly={readOnly}
+        />
+      ) : null}
 
       {!imageCrop && selectionRect && !selectedElementSelector && (
         <ImageSelectionOutline
@@ -11011,6 +12164,7 @@ export default function SlideEditor({
           resizable={
             !selectedIsTableStructure && selectedElementMeasurementIsCurrent
           }
+          cornersOnly={Boolean(scaleMode)}
           onResizeStart={
             !readOnly &&
             selectedElementMeasurementIsCurrent &&
@@ -11035,6 +12189,7 @@ export default function SlideEditor({
           rect={multiSelectionBounds}
           viewportRect={selectionViewportRect}
           allowBodyMove={false}
+          cornersOnly={Boolean(scaleMode)}
           onResizeStart={
             !readOnly && objectOperationSelection ? startGroupResize : undefined
           }
@@ -11053,11 +12208,28 @@ export default function SlideEditor({
       {marquee && (marquee.w > 1 || marquee.h > 1) && (
         <MarqueeRect rect={marquee} viewportRect={selectionViewportRect} />
       )}
+      <input
+        ref={mediaInputRef}
+        type="file"
+        accept="image/*,video/*"
+        className="hidden"
+        tabIndex={-1}
+        aria-hidden="true"
+        onChange={handleMediaInputChange}
+      />
       {placementRect && (placementRect.w > 1 || placementRect.h > 1) && (
-        <MarqueeRect
-          rect={placementRect}
-          viewportRect={selectionViewportRect}
-        />
+        <>
+          {placementRect.shape ? (
+            <PlacementShapePreview
+              rect={placementRect}
+              viewportRect={selectionViewportRect}
+            />
+          ) : null}
+          <MarqueeRect
+            rect={placementRect}
+            viewportRect={selectionViewportRect}
+          />
+        </>
       )}
 
       {activeAlignmentGuides && (
@@ -11126,6 +12298,7 @@ export default function SlideEditor({
           src={imageOverlay.src}
           objectFit={imageOverlay.objectFit}
           objectPosition={imageOverlay.objectPosition}
+          readOnly={readOnly}
           onGenerate={() => {
             finishImageCrop(true);
             onGenerateImage();
@@ -11196,7 +12369,6 @@ export default function SlideEditor({
         key={slideId || slide.id}
         active={!!pinMode}
         canComment={canComment}
-        canEdit={!readOnly}
         comments={comments}
         deckId={deckId ?? null}
         slideId={slideId || slide.id}

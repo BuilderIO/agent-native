@@ -1,9 +1,16 @@
+import { openConsentSettings } from "@agent-native/core/client/consent";
 import { useLocale, useT } from "@agent-native/core/client/i18n";
 import { FeedbackButton } from "@agent-native/toolkit/app/feedback";
 import { IconBrandDiscord, IconBrandGithub } from "@tabler/icons-react";
 import type { ReactNode } from "react";
-import { Link } from "react-router";
+import { Link, useMatch } from "react-router";
 
+import { ARTICLES_BASE, USE_CASES_BASE } from "../../../lib/site-content";
+import {
+  appsDomainUrl,
+  LAUNCH_APP_SLUGS,
+  useAppsDomainCutover,
+} from "../apps-domain-cutover";
 import { firstPartyAppUrl } from "../deployment-links";
 import { sitePathForLocale } from "../docs-locale";
 import { controlSurfaceClassName, ThemeIconButton } from "./ds/icon-button";
@@ -26,11 +33,11 @@ interface FooterColumn {
 // sync). Importing the catalog would pull card components and screenshot
 // data into the root bundle that every page loads.
 export const FOOTER_APPS: ReadonlyArray<{ slug: string; name: string }> = [
+  { slug: "design", name: "Design" },
+  { slug: "slides", name: "Slides" },
   { slug: "clips", name: "Clips" },
   { slug: "plan", name: "Plans" },
-  { slug: "design", name: "Design" },
   { slug: "content", name: "Content" },
-  { slug: "slides", name: "Slides" },
   { slug: "analytics", name: "Analytics" },
   { slug: "mail", name: "Mail" },
   { slug: "forms", name: "Forms" },
@@ -43,12 +50,18 @@ export const FOOTER_APPS: ReadonlyArray<{ slug: string; name: string }> = [
 function footerColumns(
   t: (key: string) => string,
   localizedPath: (path: string) => string,
+  apps: typeof FOOTER_APPS,
+  showLaunchApps: boolean,
 ): FooterColumn[] {
   return [
     {
       title: t("homepage.footer.framework"),
       links: [
         { label: t("homepage.footer.docs"), href: localizedPath("/docs") },
+        {
+          label: t("siteContent.articles"),
+          href: localizedPath(ARTICLES_BASE),
+        },
         {
           label: t("nav.whatIsAgentNative"),
           href: localizedPath("/docs/what-is-agent-native"),
@@ -65,10 +78,21 @@ function footerColumns(
     },
     {
       title: t("homepage.footer.apps"),
-      links: FOOTER_APPS.map((app) => ({
-        label: app.name,
-        href: localizedPath(`/apps/${app.slug}`),
-      })),
+      links: [
+        {
+          label: t("siteContent.useCases"),
+          href: localizedPath(USE_CASES_BASE),
+        },
+        ...(showLaunchApps
+          ? LAUNCH_APP_SLUGS.map((slug) => ({
+              label: t(`templatesPage.launchApps.${slug}.name`),
+              href: appsDomainUrl(slug),
+            }))
+          : apps.map(({ slug, name }) => ({
+              label: name,
+              href: localizedPath(`/apps/${slug}`),
+            }))),
+      ],
     },
     {
       title: t("homepage.footer.ecosystem"),
@@ -158,7 +182,16 @@ export function Footer() {
   const t = useT();
   const { locale } = useLocale();
   const localizedPath = (path: string) => sitePathForLocale(path, locale);
-  const columns = footerColumns(t, localizedPath);
+  const appsCutover = useAppsDomainCutover();
+  const appsIndex = useMatch(localizedPath("/apps"));
+  const showLaunchApps = Boolean(appsIndex) && appsCutover;
+  const downloadPage = useMatch(localizedPath("/download"));
+  const apps = downloadPage
+    ? FOOTER_APPS.filter(({ slug }) => slug !== "dispatch")
+    : FOOTER_APPS;
+  const columns = footerColumns(t, localizedPath, apps, showLaunchApps);
+  const legalTitle = t("homepage.footer.legal");
+  const cookieSettingsLabel = t("consentBanner.cookieSettings"); // i18n-key-ignore: a core catalog key, translated with the banner
 
   return (
     <PageSection
@@ -194,6 +227,15 @@ export function Footer() {
                   {column.links.map((link) => (
                     <FooterNavLink key={link.href} {...link} />
                   ))}
+                  {column.title === legalTitle ? (
+                    <button
+                      type="button"
+                      onClick={openConsentSettings}
+                      className={`${linkClassName} cursor-pointer border-0 bg-transparent p-0 text-left`}
+                    >
+                      {cookieSettingsLabel}
+                    </button>
+                  ) : null}
                 </div>
               </div>
             ))}

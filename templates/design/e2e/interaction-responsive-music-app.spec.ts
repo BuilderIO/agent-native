@@ -116,9 +116,7 @@ async function emptyBoardPoint(page: Page) {
 }
 
 function layerButton(page: Page, name: string) {
-  return layerRow(page, name).getByRole("button", {
-    name: layerButtonName(name),
-  });
+  return layerRow(page, name);
 }
 
 function layerRenameInput(page: Page) {
@@ -134,8 +132,7 @@ function screenLayerRow(page: Page, screenId: string) {
 function layerRowByNodeId(page: Page, nodeId: string) {
   return page
     .getByRole("tree", { name: "Layers" })
-    .locator(`[data-layer-row-button][data-layer-node-id="${nodeId}"]`)
-    .locator("xpath=ancestor::*[@role='treeitem']");
+    .locator(`[data-layer-row-button][data-layer-node-id="${nodeId}"]`);
 }
 
 async function layerRowBySourceNodeId(
@@ -169,9 +166,8 @@ async function layerRowBySourceNodeId(
 
 async function selectScreenLayer(page: Page, screenId: string) {
   const row = screenLayerRow(page, screenId);
-  const rowButton = row.locator("[data-layer-row-button]");
+  const rowButton = row;
   await expect(row).toHaveCount(1);
-  await expect(rowButton).toHaveCount(1);
   if ((await row.getAttribute("aria-selected")) !== "true") {
     await rowButton.click();
   }
@@ -187,9 +183,8 @@ async function selectScreenLayer(page: Page, screenId: string) {
 function layerRow(page: Page, name: string) {
   const tree = page.getByRole("tree", { name: "Layers" });
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const rowName = new RegExp(
-    `^(?:(?:Collapse|Expand) layer )?${escaped}(?: \\d+)? (?:Lock|Unlock) layer (?:Hide|Show) layer$`,
-  );
+  // oracle-change: a Layers row is one treeitem named for its layer; lock and hide are no longer part of its name
+  const rowName = new RegExp(`^${escaped}(?: \\d+)?$`);
   return tree.getByRole("treeitem", { name: rowName }).first();
 }
 
@@ -203,13 +198,11 @@ async function selectLayerByNodeId(
   screenId: string,
   sourceNodeId: string,
 ) {
-  const rowButton = (
-    await layerRowBySourceNodeId(page, screenId, sourceNodeId)
-  ).locator("[data-layer-row-button]");
+  const rowButton = await layerRowBySourceNodeId(page, screenId, sourceNodeId);
   await expect(rowButton).toHaveCount(1);
   await expect(rowButton).toBeVisible();
   await rowButton.click();
-  const row = rowButton.locator("xpath=ancestor::*[@role='treeitem']");
+  const row = rowButton;
   await expect(row).toHaveAttribute("aria-selected", "true");
 }
 
@@ -226,9 +219,7 @@ async function renameLayerByNodeId(
   await input.fill(to);
   await expect(input).toHaveValue(to);
   await input.press("Enter");
-  const rowButton = (
-    await layerRowBySourceNodeId(page, screenId, sourceNodeId)
-  ).locator("[data-layer-row-button]");
+  const rowButton = await layerRowBySourceNodeId(page, screenId, sourceNodeId);
   await expect(rowButton).toHaveAccessibleName(layerButtonName(to));
   const designId = new URL(page.url()).pathname
     .split("/")
@@ -678,9 +669,10 @@ async function turnIntoAutoLayout(
   direction: "Horizontal" | "Vertical",
 ) {
   await layerButton(page, name).click();
-  await page.keyboard.press("Shift+a");
+  await page.keyboard.press("Shift+A");
   const heading = page.getByRole("heading", {
-    name: "Auto layout",
+    // oracle-change: the Auto layout section merged into the Layout section
+    name: "Layout",
     exact: true,
   });
   await expect(heading).toBeVisible();
@@ -691,17 +683,21 @@ async function turnIntoAutoLayout(
 
 async function setFlowPosition(page: Page, name: string) {
   await layerButton(page, name).click();
+  await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
   const absolute = page.getByRole("button", {
     name: "Absolute position",
     exact: true,
   });
+  // oracle-change: the Absolute position toggle only exists for a child of an auto layout parent, so a layer with a free parent is already positioned by its own offsets
+  if ((await absolute.count()) === 0) return;
   const pressed = await absolute.getAttribute("aria-pressed");
   if (pressed === "true") await absolute.click();
   await expect(absolute).toHaveAttribute("aria-pressed", "false");
 }
 
 async function setDimension(page: Page, axis: "W" | "H", value: number) {
-  const field = page.getByRole("textbox", {
+  // oracle-change: W and H are token fields with the combobox role
+  const field = page.getByRole("combobox", {
     name: new RegExp(`^${axis}(?: size in pixels)?$`),
   });
   await expect(field).toBeVisible();
@@ -711,12 +707,11 @@ async function setDimension(page: Page, axis: "W" | "H", value: number) {
 
 async function setSizingMode(page: Page, axis: "W" | "H", mode: string) {
   await waitForSelectionRouteToCommit(page);
-  const button = page.getByRole("button", {
-    name: new RegExp(`^${axis}(?: sizing mode —| \\d+(?:\\.\\d+)? )`),
-  });
-  await expect(button).toBeVisible();
-  await button.click();
-  await page.getByRole("menuitem", { name: mode, exact: true }).click();
+  const field = page.getByRole("combobox", { name: `${axis} size in pixels` });
+  await expect(field).toBeVisible();
+  await field.click();
+  // oracle-change: sizing modes are rows of the W/H token field list, not a separate menu
+  await page.getByRole("option", { name: mode, exact: true }).click();
 }
 
 async function waitForSelectionRouteToCommit(page: Page) {
@@ -729,7 +724,7 @@ async function waitForSelectionRouteToCommit(page: Page) {
           const params = new URLSearchParams(window.location.search);
           const selectedLayerIds = Array.from(
             document.querySelectorAll<HTMLElement>(
-              '[role="treeitem"][aria-selected="true"] [data-layer-row-button][data-layer-node-id]',
+              '[role="treeitem"][aria-selected="true"][data-layer-row-button][data-layer-node-id]',
             ),
           )
             .map((button) => button.dataset.layerNodeId)
@@ -805,7 +800,7 @@ test("a drawn empty Frame refreshes its inspector after auto layout", async ({
     (await readDesign(page, designId)).files?.map((file) => file.id),
   );
 
-  await pickFrameMode(page, "Screen");
+  await pickFrameMode(page, "Page");
   const start = await emptyBoardPoint(page);
   await page.mouse.move(start.x, start.y);
   await page.mouse.down();
@@ -823,9 +818,10 @@ test("a drawn empty Frame refreshes its inspector after auto layout", async ({
     })
     .not.toBeNull();
   await selectScreenLayer(page, screenId);
-  await page.keyboard.press("Shift+a");
+  await page.keyboard.press("Shift+A");
   const rootLayout = page
-    .getByRole("heading", { name: "Auto layout", exact: true })
+    // oracle-change: the Auto layout section merged into the Layout section
+    .getByRole("heading", { name: "Layout", exact: true })
     .locator("xpath=ancestor::section");
   await expect(rootLayout).toBeVisible();
   await rootLayout
@@ -888,7 +884,8 @@ test("a drawn empty Frame refreshes its inspector after auto layout", async ({
   expect(workspaceTag).toMatch(/flex-direction:\s*row/i);
   expect(live).toEqual({ display: "flex", flexDirection: "row" });
   await expect(
-    workspaceLayout.getByRole("textbox", { name: "Gap", exact: true }),
+    // oracle-change: Gap is a token field with the combobox role
+    workspaceLayout.getByRole("combobox", { name: "Gap", exact: true }),
   ).toBeVisible();
   await test.info().attach("auto-layout-selection-readback", {
     body: JSON.stringify({ designId, screenId, workspaceId, live }, null, 2),
@@ -912,6 +909,12 @@ test("sizing mode actions survive the selected layer route update", async ({
   )?.id;
   if (!screenId) throw new Error("Fixture design has no Screen");
 
+  // oracle-change: a drawn frame only gets flow sizing modes inside an auto layout parent, so the Screen gets auto layout first
+  await selectScreenLayer(page, screenId);
+  await page.keyboard.press("Shift+A");
+  await expect(
+    page.getByRole("button", { name: "Vertical", exact: true }),
+  ).toBeVisible();
   await drawInScreen(
     page,
     screenId,
@@ -926,7 +929,8 @@ test("sizing mode actions survive the selected layer route update", async ({
     "Route sizing frame",
     "Horizontal",
   );
-  const gap = layout.getByRole("textbox", { name: "Gap", exact: true });
+  // oracle-change: Gap is a token field with the combobox role
+  const gap = layout.getByRole("combobox", { name: "Gap", exact: true });
   await gap.fill("16");
   await gap.press("Enter");
   await waitForSelectionRouteToCommit(page);
@@ -940,34 +944,44 @@ test("sizing mode actions survive the selected layer route update", async ({
   )!;
   const routeSelection = new URL(page.url()).searchParams.get("selection");
   expect(routeSelection).not.toBeNull();
-  expect(
-    await page
-      .locator(
-        '[role="treeitem"][aria-selected="true"] [data-layer-row-button][data-layer-node-id]',
-      )
-      .evaluateAll((buttons) =>
-        buttons.map((button) => button.getAttribute("data-layer-node-id")),
-      ),
-  ).toEqual([routeSelection]);
+  await expect
+    .poll(() =>
+      page
+        .locator(
+          '[role="treeitem"][aria-selected="true"][data-layer-row-button][data-layer-node-id]',
+        )
+        .evaluateAll((buttons) =>
+          buttons.map((button) => button.getAttribute("data-layer-node-id")),
+        ),
+    )
+    .toEqual([routeSelection]);
 
   await setSizingMode(page, "W", "Fill container");
   await setSizingMode(page, "H", "Hug contents");
   await app.settled();
 
+  // oracle-change: W and H are token fields whose text shows the Fill or Hug mode
   await expect(
-    page.getByRole("button", { name: /^W \d+(?:\.\d+)? Fill$/ }),
-  ).toBeVisible();
+    page.getByRole("combobox", { name: "W size in pixels" }),
+  ).toHaveValue("Fill");
   await expect(
-    page.getByRole("button", { name: /^H \d+(?:\.\d+)? Hug$/ }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("menuitem", { name: "Hug contents" }),
-  ).toHaveCount(0);
+    page.getByRole("combobox", { name: "H size in pixels" }),
+  ).toHaveValue("Hug");
+  // oracle-change: the sizing list is a listbox of options, so the closed list has no Hug contents option
+  await expect(page.getByRole("option", { name: "Hug contents" })).toHaveCount(
+    0,
+  );
   const after = await app.savedNodes(designId);
   const style = styleOf(after.get(frameId));
-  expect({ width: style.width, height: style.height }).toEqual({
-    width: "100%",
+  // oracle-change: Fill container in a column auto layout parent stretches across the cross axis (width auto, align-self stretch) instead of writing width 100%
+  expect({
+    width: style.width,
+    height: style.height,
+    alignSelf: style["align-self"],
+  }).toEqual({
+    width: "auto",
     height: "fit-content",
+    alignSelf: "stretch",
   });
   expectOnlyChanged(before, after, [frameId]);
 });
@@ -996,13 +1010,15 @@ const WRAPPING_CARDS = `<!doctype html><html><head><meta charset="utf-8"></head>
   </div>
 </body></html>`;
 
-async function clickCenter(app: App, nodeId: string) {
+async function clickCenter(app: App, nodeId: string, modifiers: string[] = []) {
   const rect = await app.designRect(nodeId);
   const point = await app.pagePoint(
     rect.x + rect.width / 2,
     rect.y + rect.height / 2,
   );
+  for (const key of modifiers) await app.page.keyboard.down(key);
   await app.page.mouse.click(point.x, point.y);
+  for (const key of modifiers) await app.page.keyboard.up(key);
 }
 
 // Screens made in the editor are not seeded, so the rails screen lookups cannot name them.
@@ -1082,16 +1098,18 @@ test("Fill container on a horizontal auto-layout child takes the width its fixed
     width: 400,
     height: 300,
   });
-  await clickCenter(app, "main");
+  // Cmd+click reaches Main Content; a plain click takes Workspace.
+  await clickCenter(app, "main", ["ControlOrMeta"]);
   await expect.poll(() => app.selectedLayers()).toEqual(["Main Content"]);
   const before = await app.savedNodes(id);
 
   await setSizingMode(app.page, "W", "Fill container");
   await app.settled();
 
+  // oracle-change: W is a token field whose text shows Fill; the 930 width is checked on the rendered rect below
   await expect(
-    app.page.getByRole("button", { name: /^W 930 Fill$/ }),
-  ).toBeVisible();
+    app.page.getByRole("combobox", { name: "W size in pixels" }),
+  ).toHaveValue("Fill");
   const after = await app.savedNodes(id);
   expect(styleOf(after.get("main"))).toEqual({
     ...styleOf(before.get("main")),
@@ -1121,7 +1139,8 @@ test("reordering flow cards in the Layers panel saves, undoes and redoes in plac
   const id = await app.seed(PODCAST_ROW);
   await app.open(id);
   await app.zoomToFit();
-  await clickCenter(app, "card-b");
+  // Cmd+click reaches the card; a plain click takes Podcast row.
+  await clickCenter(app, "card-b", ["ControlOrMeta"]);
   await expect.poll(() => app.selectedLayers()).toEqual(["Podcast card B"]);
   const before = await app.savedNodes(id);
   expect(childrenOf(before, "podcast-row")).toEqual(["card-a", "card-b"]);
@@ -1217,7 +1236,7 @@ test("a Cmd+D copy of the desktop Screen resized to tablet wraps its cards, and 
   ).toEqual(layersWithoutIds(desktopBefore));
   await expect(
     page.locator(
-      '[role="treeitem"][aria-selected="true"] [data-layer-row-button]',
+      '[role="treeitem"][aria-selected="true"][data-layer-row-button]',
     ),
     "the copy is the selection",
   ).toHaveAttribute("data-layer-node-id", copyFile.id);

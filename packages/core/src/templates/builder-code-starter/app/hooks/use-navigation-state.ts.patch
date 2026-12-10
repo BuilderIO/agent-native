@@ -1,8 +1,9 @@
 ===================================================================
 --- a/app/hooks/use-navigation-state.ts
 +++ b/app/hooks/use-navigation-state.ts
-@@ -1,85 +1,41 @@
- import { appBasePath, appPath } from "@agent-native/core/client/api-path";
+@@ -3,35 +3,31 @@
+   appPathFromLocalRoute,
+ } from "@agent-native/core/client/api-path";
  import { useAgentRouteState } from "@agent-native/core/client/navigation";
  
 -import {
@@ -15,8 +16,9 @@
  import { TAB_ID } from "@/lib/tab-id";
  
  export interface NavigationState {
-   view: string;
+   view?: string;
    path?: string;
+   publicPath?: string;
 -  threadId?: string;
  }
  
@@ -24,24 +26,38 @@
    useAgentRouteState<NavigationState>({
      browserTabId: TAB_ID,
      requestSource: TAB_ID,
--    getNavigationState: ({ pathname }) => {
--      const threadId = threadIdFromPath(pathname);
--      return {
--        view: viewForPath(pathname),
--        path: appPath(pathname),
--        ...(threadId ? { threadId } : {}),
--      };
--    },
+-    getNavigationState: ({ pathname }) => navigationStateForPath(pathname),
 +    getNavigationState: ({ pathname }) => ({
 +      view: viewForPath(pathname),
-+      path: appPath(pathname),
++      path: pathname,
++      publicPath: appPathFromLocalRoute(pathname),
 +    }),
-     getCommandPath: (command) =>
--      routerPath(command.path || pathForCommand(command)),
-+      routerPath(command.path || pathForView(command.view)),
+     getCommandPath: commandPathForNavigation,
    });
  }
  
+ export function commandPathForNavigation(command: NavigationState): string {
+-  const fallbackPath = pathForCommand(command);
++  const fallbackPath = pathForView(command?.view);
+   const path = typeof command?.path === "string" ? command.path : "";
+   if (!path) return fallbackPath;
+ 
+   const basePath = appBasePath();
+@@ -61,59 +57,17 @@
+ function matchesPathPrefix(pathname: string, prefix: string): boolean {
+   return pathname === prefix || pathname.startsWith(`${prefix}/`);
+ }
+ 
+-export function navigationStateForPath(pathname: string): NavigationState {
+-  const threadId = threadIdFromPath(pathname);
+-  return {
+-    view: viewForPath(pathname),
+-    path: pathname,
+-    publicPath: appPathFromLocalRoute(pathname),
+-    ...(threadId ? { threadId } : {}),
+-  };
+-}
+-
  function viewForPath(pathname: string): string {
 -  if (isChatPathname(pathname)) return "chat";
 -  if (pathname === HOME_PATH) return "home";
@@ -83,7 +99,7 @@
 +      return "/";
    }
  }
- 
+-
 -export function pathForCommand(command: any): string {
 -  const path = pathForView(command?.view);
 -  if (command?.view !== "chat" && command?.view !== "ask") return path;
@@ -91,8 +107,3 @@
 -    typeof command?.threadId === "string" ? command.threadId.trim() : "";
 -  return threadId ? chatThreadPath(threadId) : path;
 -}
--
- function routerPath(path: string): string {
-   const basePath = appBasePath();
-   if (!basePath) return path;
-   if (path === basePath) return "/";

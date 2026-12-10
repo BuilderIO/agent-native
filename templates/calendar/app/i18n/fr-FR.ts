@@ -2,6 +2,8 @@ import { zoomAddFailedMessages } from "../../shared/zoom-add-failed-messages.js"
 
 export default {
   common: {
+    calendarRateLimited:
+      "Google Agenda limite les requêtes. Les événements enregistrés peuvent ne pas être à jour.",
     connect: "Connecter",
     connected: "Connecté",
     connecting: "Connexion...",
@@ -161,6 +163,10 @@ export default {
     googleCalendarSettings: "Paramètres Google Calendar",
     hideCalendar: "Masquer le calendrier",
     myCalendars: "Mes calendriers",
+    calendarDescription: "Description",
+    calendarDescriptionPlaceholder: "À quoi sert ce calendrier ?",
+    calendarDescriptionHint:
+      "Les agents le lisent pour choisir le bon calendrier.",
     feedsGroup: "Flux",
     managePeerAvailability: "Gérer la disponibilité partagée",
     nextYear: "Année suivante",
@@ -249,15 +255,15 @@ export default {
     eventRulesAutomationLink:
       "Pour d’autres actions, créez une automatisation.",
     eventRulesConnectJev:
-      "Connectez Jev pour appliquer les règles d’invitation",
+      "Connectez un fournisseur IA pour appliquer les règles d’invitation",
     eventRulesFreeBuilderOrApiKey:
-      "Gratuit avec Builder.io, ou ajoutez une clé API.",
+      "Utilisez Builder.io ou connectez un autre fournisseur IA dans les paramètres.",
     eventRulesConnectBuilder: "Utiliser Builder.io",
-    eventRulesAddJevApiKey: "Ajouter une clé API",
+    eventRulesAddJevApiKey: "Ajouter une clé API Jev",
     eventRulesTabRules: "Règles",
     eventRulesHelpLabel: "À propos des consignes d’invitation",
     eventRulesHelp:
-      "Écrivez des consignes pour indiquer à Jev quelles invitations accepter, refuser ou masquer.",
+      "Écrivez des consignes pour que le fournisseur IA configuré accepte, refuse ou masque les invitations.",
     eventRuleAccept: "Accepter automatiquement",
     eventRuleDecline: "Refuser automatiquement",
     eventRuleHide: "Masquer automatiquement",
@@ -581,11 +587,26 @@ export default {
     connectZoom: "Connectez Zoom",
     copyBookingLink: "Copier le lien de réservation",
     copyLink: "Copier le lien",
+    copySingleUseLink: "Copier le lien à usage unique",
+    singleUseLinkCopied:
+      "Lien à usage unique copié. Il permet une seule réservation.",
+    singleUseLinkReady: "Lien à usage unique prêt",
+    singleUseLinkCreateFailed: "Impossible de créer le lien à usage unique",
+    singleUseLinkUsed: "Ce lien a déjà été utilisé",
+    singleUseLinkInvalid: "Ce lien ne fonctionne plus",
+    singleUseLinkAskForNew:
+      "Il était prévu pour une seule réservation. Demandez un nouveau lien à la personne qui vous l'a envoyé.",
     createFirstLink: "Créez votre premier lien",
     createLink: "Créer un lien",
     custom: "Personnalisé",
     customLink: "Lien personnalisé",
     customLinkDescription: "Coller n'importe quelle réunion URL",
+    reminderEmail: "E-mail de rappel",
+    reminderEmailDescription:
+      "Envoyé à la personne qui a réservé et aux invités qu’elle a ajoutés.",
+    reminderOff: "Aucun rappel",
+    reminderOneHour: "1 heure avant",
+    reminderOneDay: "1 jour avant",
     date: "Date",
     dateAndTime: "Date et heure",
     dateSelection: "sélection de la date",

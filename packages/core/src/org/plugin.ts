@@ -37,23 +37,29 @@ import {
   deleteOrgHandler,
   switchOrgHandler,
   listMembersHandler,
+  listDeactivatedMembersHandler,
   removeMemberHandler,
+  leaveOrgHandler,
   retryPendingFederatedRemovalHandler,
   changeMemberRoleHandler,
   listInvitationsHandler,
   createInvitationHandler,
   acceptInvitationHandler,
+  cancelInvitationHandler,
   joinByDomainHandler,
   setDomainHandler,
   setWorkspaceUrlHandler,
   setRequiredAuthProviderHandler,
+  setA2AMemberDelegationHandler,
   revealA2ASecretHandler,
   setA2ASecretHandler,
   syncA2ASecretHandler,
   receiveA2ASecretHandler,
   setWorkspaceAppDefaultVisibilityHandler,
+  setOrgInvitationPolicyHandler,
   setOrgVisualIdentityHandler,
 } from "./handlers.js";
+import { schedulePreviewDevOrgMembership } from "./preview-dev-membership.js";
 import {
   readWorkspacePrivateIconHandler,
   uploadWorkspacePrivateIconHandler,
@@ -99,7 +105,9 @@ async function workspaceIconUploadResponse(event: H3Event) {
  *   PATCH  /_agent-native/org                             — rename organization (owner/admin)
  *   DELETE /_agent-native/org                             — delete organization (owner only)
  *   PUT    /_agent-native/org/switch                      — switch active org
+ *   POST   /_agent-native/org/leave                       — leave the active org (not its owner)
  *   GET    /_agent-native/org/members                     — list members of active org
+ *   GET    /_agent-native/org/members/deactivated         — members removed with `deactivate`
  *   DELETE /_agent-native/org/members/:email              — remove member (owner/admin only)
  *   POST   /_agent-native/org/federation-removal/retry  — retry the caller's pending self-cleanup
  *   GET    /_agent-native/org/app-roles?appId=X           — app role vocabulary + assignments
@@ -114,6 +122,7 @@ async function workspaceIconUploadResponse(event: H3Event) {
  *   PUT    /_agent-native/org/domain                      — set/clear allowed email domain (owner/admin)
  *   PUT    /_agent-native/org/workspace-url               — set/clear the org's workspace origin (owner/admin)
  *   PUT    /_agent-native/org/auth-provider               — require/clear Google sign-in (owner/admin)
+ *   PUT    /_agent-native/org/a2a-member-delegation       — allow org-member A2A assertions (owner only)
  *   PUT    /_agent-native/org/visual-identity              — set/clear workspace icon (owner/admin)
  *   GET    /_agent-native/org/a2a-secret                  — reveal A2A secret on demand (owner/admin)
  *   PUT    /_agent-native/org/a2a-secret                  — regenerate or set A2A secret (owner/admin)
@@ -126,6 +135,7 @@ export function createOrgPlugin(): NitroPluginDef {
     markDefaultPluginProvided(nitroApp, "org");
     await awaitBootstrap(nitroApp);
     await orgStore.ready();
+    schedulePreviewDevOrgMembership();
 
     const app = getH3App(nitroApp);
 
@@ -264,6 +274,13 @@ export function createOrgPlugin(): NitroPluginDef {
           }
           return listMembersHandler(event);
         }
+        if (tail === "/deactivated" || tail === "/deactivated/") {
+          if (method !== "GET") {
+            setResponseStatus(event, 405);
+            return { error: "Method not allowed" };
+          }
+          return listDeactivatedMembersHandler(event);
+        }
         if (/^\/[^/]+\/role\/?$/.test(tail)) {
           if (method !== "PUT") {
             setResponseStatus(event, 405);
@@ -291,6 +308,17 @@ export function createOrgPlugin(): NitroPluginDef {
     );
 
     app.use(
+      `${ORG_PREFIX}/a2a-member-delegation`,
+      defineEventHandler(async (event: H3Event) => {
+        if (getMethod(event) !== "PUT") {
+          setResponseStatus(event, 405);
+          return { error: "Method not allowed" };
+        }
+        return setA2AMemberDelegationHandler(event);
+      }),
+    );
+
+    app.use(
       `${ORG_PREFIX}/workspace-app-default-visibility`,
       defineEventHandler(async (event: H3Event) => {
         if (getMethod(event) !== "PUT") {
@@ -298,6 +326,17 @@ export function createOrgPlugin(): NitroPluginDef {
           return { error: "Method not allowed" };
         }
         return setWorkspaceAppDefaultVisibilityHandler(event);
+      }),
+    );
+
+    app.use(
+      `${ORG_PREFIX}/invitation-policy`,
+      defineEventHandler(async (event: H3Event) => {
+        if (getMethod(event) !== "PUT") {
+          setResponseStatus(event, 405);
+          return { error: "Method not allowed" };
+        }
+        return setOrgInvitationPolicyHandler(event);
       }),
     );
 
@@ -318,6 +357,13 @@ export function createOrgPlugin(): NitroPluginDef {
             return { error: "Method not allowed" };
           }
           return acceptInvitationHandler(event);
+        }
+        if (/^\/[^/]+\/?$/.test(tail)) {
+          if (method !== "DELETE") {
+            setResponseStatus(event, 405);
+            return { error: "Method not allowed" };
+          }
+          return cancelInvitationHandler(event);
         }
         setResponseStatus(event, 404);
         return { error: "Not found" };
@@ -428,6 +474,17 @@ export function createOrgPlugin(): NitroPluginDef {
           return { error: "Method not allowed" };
         }
         return setRequiredAuthProviderHandler(event);
+      }),
+    );
+
+    app.use(
+      `${ORG_PREFIX}/leave`,
+      defineEventHandler(async (event: H3Event) => {
+        if (getMethod(event) !== "POST") {
+          setResponseStatus(event, 405);
+          return { error: "Method not allowed" };
+        }
+        return leaveOrgHandler(event);
       }),
     );
 

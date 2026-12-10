@@ -19,6 +19,16 @@ async function createEmptyDesign(app: App) {
   return designId;
 }
 
+async function openEmptyDesign(app: App, designId: string) {
+  await app.page.goto(appPath(`/design/${designId}`));
+  await expect(app.page.locator("[data-design-bottom-toolbar]")).toBeVisible();
+  // oracle-change: the board file is created lazily on open, so the first draw waits for it
+  await expect
+    .poll(async () => (await app.savedRecord(designId)).data?.boardFileId)
+    .toBeTruthy();
+  await app.settled();
+}
+
 async function boardNodes(app: App, designId: string) {
   return app
     .savedNodes(designId, "__board__.html")
@@ -114,20 +124,20 @@ test.use({ viewport: { width: 1440, height: 1000 } });
 for (const { theme, canvasHex, expectedCanvasRgb, boardTextColor } of [
   {
     theme: "dark",
-    canvasHex: "1A1A1A",
-    expectedCanvasRgb: "26,26,26",
+    // oracle-change: Design's dark --surface-canvas now resolves to #212121.
+    canvasHex: "212121",
+    expectedCanvasRgb: "33,33,33",
     boardTextColor: "rgb(255, 255, 255)",
   },
   {
     theme: "light",
-    canvasHex: "EBEBEB",
-    expectedCanvasRgb: "235,235,235",
-    boardTextColor: "currentcolor",
+    // oracle-change: the rebuilt design system paints the light canvas #EEEEEE
+    canvasHex: "EEEEEE",
+    expectedCanvasRgb: "238,238,238",
+    boardTextColor: "rgb(0, 0, 0)",
   },
 ] as const) {
-  // oracle: none — only the toolbar tool selection changed in this test; its own claim is unmeasured against Figma.
-  // fixme: light: board text committed with Escape is never saved; dark: fails in CI on current main: expect(received).toEqual(expect
-  test.fixme(`${theme} theme: the canvas keeps its colour when the board gains its first shape`, async ({
+  test(`${theme} theme: the canvas keeps its colour when the board gains its first shape`, async ({
     app,
     page,
   }) => {
@@ -139,18 +149,13 @@ for (const { theme, canvasHex, expectedCanvasRgb, boardTextColor } of [
     }, theme);
     const designId = await createEmptyDesign(app);
 
-    await page.goto(appPath(`/design/${designId}`));
-    await expect(page.locator("[data-design-bottom-toolbar]")).toBeVisible({
-      timeout: 30_000,
-    });
+    await openEmptyDesign(app, designId);
     await expect(page.locator("html")).toHaveClass(new RegExp(theme));
     const { x: sampleX, y: sampleY } = await sampleXY(page);
     expect(await pixelAt(page, sampleX, sampleY)).toBe(expectedCanvasRgb);
-    const canvasSection = page
-      .locator("section.design-sidebar-section")
-      .filter({
-        has: page.locator('h3.design-sidebar-section-title:text-is("Canvas")'),
-      });
+    const canvasSection = page.locator("section").filter({
+      has: page.getByRole("heading", { name: "Canvas", exact: true }),
+    });
     await expect(
       canvasSection.getByRole("textbox", { name: "Color" }),
     ).toHaveValue(canvasHex);
@@ -159,8 +164,11 @@ for (const { theme, canvasHex, expectedCanvasRgb, boardTextColor } of [
     const rectStart = { x: sampleX - 100, y: sampleY - 240 };
     const rectEnd = { x: rectStart.x + 200, y: rectStart.y + 140 };
     await selectTool(page, "Rectangle");
+    // oracle-change: an armed shape takes over the Frame group's main button again.
     await expect(
-      page.locator('button[aria-label="Rectangle"]').first(),
+      page
+        .locator('[data-design-toolbar-group="frame"]')
+        .getByRole("button", { name: "Rectangle", exact: true }),
     ).toHaveAttribute("aria-pressed", "true");
     await page.mouse.move(rectStart.x, rectStart.y);
     await page.mouse.down();
@@ -204,7 +212,13 @@ for (const { theme, canvasHex, expectedCanvasRgb, boardTextColor } of [
     await page.mouse.down();
     await page.mouse.move(sampleX + 160, sampleY + 200, { steps: 12 });
     await page.mouse.up();
+    const boardText = page
+      .locator("[data-board-surface-layer] iframe")
+      .contentFrame()
+      .locator("[data-agent-native-text-editing]");
+    await expect(boardText).toBeFocused();
     await page.keyboard.type("board text");
+    await expect(boardText).toHaveText("board text");
     await page.keyboard.press("Escape");
 
     await expect
@@ -226,3 +240,78 @@ for (const { theme, canvasHex, expectedCanvasRgb, boardTextColor } of [
     ).toEqual([rectId]);
   });
 }
+
+test("undo and redo each distinct Canvas color while retaining earlier board history", async ({
+  app,
+  page,
+}) => {
+  const designId = await createEmptyDesign(app);
+  await openEmptyDesign(app, designId);
+
+  const { x, y } = await sampleXY(page);
+  await selectTool(page, "Rectangle");
+  await page.mouse.move(x - 100, y - 240);
+  await page.mouse.down();
+  await page.mouse.move(x + 100, y - 100, { steps: 12 });
+  await page.mouse.up();
+
+  await expect(page.locator("[data-board-surface-layer]")).toBeVisible();
+  const rectangleIds = async () =>
+    byPrimitive(
+      await app.savedNodes(designId, "__board__.html"),
+      "rectangle",
+    ).map((node) => node.id);
+  await expect.poll(rectangleIds).toHaveLength(1);
+  const originalRectangles = await rectangleIds();
+  await app.settled();
+  await selectTool(page, "Move");
+  // oracle-change: Escape clears the selection; the first empty-canvas click after drawing is not reliably taken as a deselect
+  await page.keyboard.press("Escape");
+  await expect.poll(() => app.selectedLayers()).toEqual([]);
+
+  const canvasSection = page.locator("section").filter({
+    has: page.getByRole("heading", { name: "Canvas", exact: true }),
+  });
+  const color = canvasSection.getByRole("textbox", {
+    name: "Color",
+    exact: true,
+  });
+  const savedBackground = async () =>
+    (await app.savedRecord(designId)).data?.canvasBackground;
+  expect(await savedBackground()).toBeUndefined();
+
+  await color.fill("284F72");
+  await color.press("Enter");
+  await expect.poll(savedBackground).toBe("#284f72");
+  await color.fill("4F2872");
+  await color.press("Enter");
+  await expect.poll(savedBackground).toBe("#4f2872");
+  await color.fill("4F2872");
+  await color.press("Enter");
+  await color.blur();
+
+  await page.keyboard.press("ControlOrMeta+z");
+  await expect.poll(savedBackground).toBe("#284f72");
+  await page.keyboard.press("ControlOrMeta+z");
+  await expect.poll(savedBackground).toBeUndefined();
+  expect(await rectangleIds()).toEqual(originalRectangles);
+  await page.keyboard.press("ControlOrMeta+z");
+  await expect.poll(rectangleIds).toEqual([]);
+
+  await page.keyboard.press("ControlOrMeta+Shift+z");
+  await expect.poll(rectangleIds).toEqual(originalRectangles);
+  await page.keyboard.press("ControlOrMeta+Shift+z");
+  await expect.poll(savedBackground).toBe("#284f72");
+  await page.keyboard.press("ControlOrMeta+Shift+z");
+  await expect.poll(savedBackground).toBe("#4f2872");
+
+  await app.settled();
+  await page.reload();
+  await expect(page.locator("[data-design-canvas-container]")).toHaveCSS(
+    "background-color",
+    "rgb(79, 40, 114)",
+  );
+  expect(await savedBackground()).toBe("#4f2872");
+  expect(await rectangleIds()).toEqual(originalRectangles);
+  await app.settled();
+});

@@ -1,15 +1,20 @@
+import {
+  Tabs,
+  TabsList,
+  TabsPanel,
+  TabsTab,
+} from "@agent-native/toolkit/ui/base-ui/tabs";
 import type { ReactNode } from "react";
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import type { DesignHomeLibraryTab } from "@/home-library-state";
 
-export type DesignHomeLibraryTab = "templates" | "recent";
+export type { DesignHomeLibraryTab } from "@/home-library-state";
 
 interface DesignHomeLibraryProps {
   value: DesignHomeLibraryTab;
   onValueChange: (value: DesignHomeLibraryTab) => void;
   labels: { templates: string; recent: string };
   browseAll?: ReactNode;
-  search?: ReactNode;
   recentActions?: ReactNode;
   templates: ReactNode;
   recent?: ReactNode;
@@ -20,7 +25,6 @@ export function DesignHomeLibrary({
   onValueChange,
   labels,
   browseAll,
-  search,
   recentActions,
   templates,
   recent,
@@ -29,7 +33,8 @@ export function DesignHomeLibrary({
 
   return (
     <section
-      className="agent-prompt-home-library"
+      id="design-home-library"
+      className="agent-prompt-home-library mx-auto w-full max-w-[63rem]"
       aria-label={labels.templates}
     >
       <Tabs
@@ -41,32 +46,35 @@ export function DesignHomeLibrary({
           }
         }}
       >
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <TabsList variant="line">
-            <TabsTrigger value="recent" className="flex-none">
-              {labels.recent}
-            </TabsTrigger>
-            <TabsTrigger
+        <div className="flex min-h-8 flex-wrap items-center justify-between gap-3">
+          <TabsList>
+            <TabsTab
               value="templates"
-              className="flex-none"
+              data-design-home-library-tab="templates"
               onClick={() => {
                 if (activeValue === "templates") onValueChange("templates");
               }}
             >
               {labels.templates}
-            </TabsTrigger>
+            </TabsTab>
+            <TabsTab value="recent" data-design-home-library-tab="recent">
+              {labels.recent}
+            </TabsTab>
           </TabsList>
           {activeValue === "recent" ? (
             <div className="flex w-full min-w-0 flex-wrap items-center justify-end gap-2 sm:w-auto">
-              {search}
               {recentActions}
             </div>
           ) : (
             browseAll
           )}
         </div>
-        <TabsContent value="templates">{templates}</TabsContent>
-        <TabsContent value="recent">{recent}</TabsContent>
+        <TabsPanel value="templates" className="mt-4">
+          {templates}
+        </TabsPanel>
+        <TabsPanel value="recent" className="mt-4">
+          {recent}
+        </TabsPanel>
       </Tabs>
     </section>
   );

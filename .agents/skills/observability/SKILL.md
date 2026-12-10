@@ -85,7 +85,7 @@ true, so nobody has to ask the reporter for an example:
   `extra.failureContext` (`app`, `route`, `actionName`, `automationName`,
   `threadId`, `runId`, `requestId`, `userScope`, `threadUrl`, build,
   environment, `errorCode`, `failureClass`); see the tracking skill for how it
-  is derived. `threadUrl` is `https://<app host>/?thread=<chat_threads.id>`, and
+  is derived. `threadUrl` is `https://<app host>/?agentThread=<chat_threads.id>`, and
   the Analytics issue page links it. The same fields (`$ai_trace_id` = run id,
   `thread_id`) are on the `$ai_trace` for the run.
 - **A copyable report on the client.** `formatClientFailureReport()` from
@@ -103,7 +103,8 @@ true, so nobody has to ask the reporter for an example:
   event, its events, trace spans (failed tools carry a signature, see above),
   feedback and checkpoints; `list-agent-run-failures` finds candidates. Both are
   owner-scoped. Without Dispatch, `GET /_agent-native/observability/traces/:runId`
-  returns the same spans for the caller's own runs.
+  returns the same spans for the caller's own runs. To debug another user's run
+  from a run id, email, or object link, use the `debug-runs` skill.
 - **Alerts name examples.** The chat-health Slack alert lists the latest failed
   turns as `threadUrl (run id, code)`; if they cannot be read it says so.
 
@@ -265,6 +266,21 @@ The agent loop reads active experiments via `resolveActiveExperimentConfig()` an
 
 Compute results with `POST /_agent-native/observability/experiments/:id/results`.
 
+#### Hosted default-model experiment (code-level)
+
+`observability/hosted-model-experiment.ts` runs one cross-app A/B on first-party
+hosted domains with no DB row: users on the default Builder model at default
+effort are split by a stable hash of their email. Each run carries the arm in
+`experiment_ids` / `experiment_variants`, and in `hosted_model_experiment_variant`
+regardless of other experiments on the turn. The singular `experiment_id` /
+`experiment_variant` tags keep naming only the other experiment, as they did
+before the hosted test. The DB
+path above skips requests that pin a model; this one does not, because chat
+clients always send the default model, so it keys off the resolved default.
+Other model or effort choices are left alone. The kill switch is the declared
+`observability.hostedModelExperiment` config (`auto` | `on` | `off`), env alias
+`AGENT_NATIVE_HOSTED_MODEL_EXPERIMENT`.
+
 In production, experiment management routes require the caller's email in the
 comma-separated `AGENT_NATIVE_EXPERIMENT_ADMIN_EMAILS` allowlist. This gate is
 separate from normal app/org admin roles because an experiment affects every
@@ -342,7 +358,7 @@ All tables are PostgreSQL-compatible and strictly additive.
 | `packages/core/src/observability/traces.ts` | Auto-instrumentation |
 | `packages/core/src/observability/posthog-ai.ts` | `$ai_trace` / `$ai_span` / `survey sent` emission, content bounding, `$ai_error` |
 | `packages/core/src/observability/failure-context.ts` | The server failure packet (`buildFailureContext`, `withFailureContext`), applied by `captureError()` |
-| `packages/core/src/shared/failure-report.ts` | The packet type, the `?thread=` link, and the plain-text report format |
+| `packages/core/src/shared/failure-report.ts` | The packet type, the `?agentThread=` link, and the plain-text report format |
 | `packages/core/src/client/failure-report.ts` | The browser's packet and `formatClientFailureReport()` for "Copy details" |
 | `packages/core/src/tracking/failure-counters.ts` | Windowed failure counters (`action_error_counts`, `credential_state_counts`) |
 | `packages/core/src/observability/feedback.ts` | Feedback + Frustration Index |

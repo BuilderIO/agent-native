@@ -8,8 +8,12 @@ import {
   normalizeDashboardPanelQuery,
 } from "../server/lib/dashboard-panel-query";
 import { resolveAnalyticsPanelSource } from "../server/lib/dashboard-panel-source-resolver";
-import { getDashboard } from "../server/lib/dashboards-store";
 import { exportDashboardPanelToGoogleSheet } from "../server/lib/google-sheets-export";
+import { openDashboard } from "../server/lib/open-dashboard";
+import {
+  readTrafficFilterValue,
+  TRAFFIC_FILTER_ID,
+} from "../shared/traffic-environment";
 
 type DashboardPanel = {
   id?: unknown;
@@ -51,6 +55,12 @@ export default defineAction({
     filters: z.record(z.string(), z.string()).optional().default({}),
   }),
   http: { method: "POST" },
+  mcpTool: true,
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: true,
+  },
   needsApproval: true,
   toolCallable: false,
   run: async ({ dashboardId, panelId, filters }) => {
@@ -61,17 +71,20 @@ export default defineAction({
       );
     }
 
-    const dashboard = await getDashboard(dashboardId, {
+    const opened = await openDashboard(dashboardId, {
       email: context.userEmail,
       orgId: context.orgId ?? null,
     });
-    if (!dashboard || dashboard.kind !== "sql") {
+    const dashboard = opened?.saved;
+    if (!opened || (dashboard && dashboard.kind !== "sql")) {
       throw Object.assign(new Error("Dashboard not found"), {
         statusCode: 404,
       });
     }
 
-    const panel = asPanels(dashboard.config).find(
+    const config = dashboard ? dashboard.config : opened.builtin.config;
+    const title = dashboard ? dashboard.title : opened.builtin.title;
+    const panel = asPanels(config).find(
       (candidate) => candidate.id === panelId,
     );
     if (!panel) {
@@ -94,8 +107,15 @@ export default defineAction({
         ? interpolateDashboardPanelSql(panel.sql, filters, panel)
         : panel.sql;
     const query = normalizeDashboardPanelQuery(panel.source, rawQuery);
+    const trafficEnvironment = readTrafficFilterValue(
+      filters[TRAFFIC_FILTER_ID],
+    );
     const result = await resolveAnalyticsPanelSource(
-      { source: panel.source, query },
+      {
+        source: panel.source,
+        query,
+        ...(trafficEnvironment ? { trafficEnvironment } : {}),
+      },
       context,
     );
     const failure = panelFailureMessage(result);
@@ -127,8 +147,8 @@ export default defineAction({
     return exportDashboardPanelToGoogleSheet({
       dashboardId,
       dashboardTitle:
-        typeof dashboard.title === "string" && dashboard.title.trim()
-          ? dashboard.title
+        typeof title === "string" && title.trim()
+          ? title
           : "Analytics dashboard",
       panelId,
       panelTitle:

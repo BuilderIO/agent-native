@@ -1,12 +1,6 @@
 import type { DesignTool, EditorMode, ShapeTool } from "./types";
 
-export type ToolbarGroupId =
-  | "move"
-  | "frame"
-  | "shapes"
-  | "text"
-  | "pen"
-  | "comment";
+export type ToolbarGroupId = "move" | "frame" | "text" | "pen" | "comment";
 
 /**
  * Interact browses the running app and nothing in it is selectable, so no tool
@@ -21,7 +15,6 @@ export function getToolbarGroups(
   return [
     "move",
     "frame",
-    "shapes",
     "text",
     "pen",
     ...(canComment ? (["comment"] as const) : []),
@@ -31,8 +24,10 @@ export function getToolbarGroups(
 /** What the Frame group's main button can arm: Frame, or Screen (Frame drawing a Screen). */
 export type FrameGroupTool = "frame" | "screen";
 
-/** What the Pen group's main button can arm; Draw needs the Annotate lab. */
-export type PenGroupTool = "pen" | "draw";
+export type CreateGroupTool = FrameGroupTool | ShapeTool;
+
+/** What the Pen group's main button can arm. */
+export type PenGroupTool = "pen";
 
 const SHAPE_TOOLS: ReadonlySet<DesignTool> = new Set<DesignTool>([
   "rect",
@@ -55,35 +50,17 @@ export function getActiveFrameGroupTool(
   return activeTool === "frame" ? frameToolDraws : null;
 }
 
-/** The Shapes-group tool the active tool corresponds to, or null for another group's. */
 export function getActiveShapeGroupTool(
   activeTool: DesignTool,
 ): ShapeTool | null {
   return isShapeTool(activeTool) ? activeTool : null;
 }
 
-/**
- * The Pen-group tool the active tool corresponds to, or null for another
- * group's. Draw is only armed while its overlay is on, in Annotate.
- */
-export function getActivePenGroupTool({
-  activeTool,
-  mode,
-  drawMode,
-  annotateAvailable,
-}: {
-  activeTool: DesignTool;
-  mode: EditorMode;
-  drawMode: boolean;
-  annotateAvailable: boolean;
-}): PenGroupTool | null {
-  if (activeTool === "pen") return "pen";
-  return annotateAvailable &&
-    activeTool === "draw" &&
-    mode === "annotate" &&
-    drawMode
-    ? "draw"
-    : null;
+/** The Pen-group tool the active tool corresponds to, or null for another group's. */
+export function getActivePenGroupTool(
+  activeTool: DesignTool,
+): PenGroupTool | null {
+  return activeTool === "pen" ? "pen" : null;
 }
 
 /**

@@ -93,12 +93,12 @@ description: "電子メール/パスワード、ソーシャル プロバイダ�
 いくつかのフラグでこれを調整します。詳細は [Environment Variables](#environment-variables) テーブルにあります:
 
 - `AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT=1` — 自動開発アカウントではなく、ローカル開発の通常のサインアップ ページを使用します。
-- `AUTH_DISABLED=true` — ログイン/サインアップを完全にスキップし、すべてのリクエストを 1 人の共有ユーザーとして実行します (ローカル開発/プレビュー/デモのみ。実際のユーザーによる運用は決して行わないでください)。
+- `AUTH_DISABLED=true` — ログイン/サインアップを完全にスキップし、すべてのリクエストを 1 人の共有ユーザーとして実行します。ループバック (`localhost`) 上のローカル開発専用です。ホストされたプレビュー、デモ、本番環境では絶対に設定しないでください。
 - `AUTH_MODE=local` — CLI/エージェント ID (開発ユーザー `pnpm action` が実行される) にのみ影響します。これはブラウザのログイン バイパスではありません\*\*。
 
 <Callout id="doc-block-18jli2j" tone="warning">
 
-`AUTH_DISABLED=true` runs **every request as one shared user**. Use it only for local dev, previews, or demos — never in production with real users, where it would expose all data to anyone.
+`AUTH_DISABLED=true` は**すべてのリクエストを同じ共有ユーザーとしてサインイン**させるため、サーバーに到達できる人は誰でもフルアクセスできます。ループバック (`localhost`) 上のローカル開発でのみ使用してください。ホストされたプレビュー、デモ、本番環境には実際のサインインが必要です。QA プレビューでは、`AUTH_SKIP_EMAIL_VERIFICATION=1` を使うと認証を無効にせずにメール待ちを省けます。
 
 </Callout>
 
@@ -339,6 +339,76 @@ export default createAuthPlugin({
 });
 ```
 
+カスタム認証では、UI 機能とブラウザー承認のために、オプションの `AuthOptions.getBrowserSession` コールバックも設定する必要があります。これは `H3Event` を受け取り、`getSession` と同様に `AuthSession | null` を返しますが、読み取るのはブラウザーの Cookie のみで、Bearer トークン、クエリトークン、その他のヘッダーは読み取ってはいけません。この明示的なフックがない場合、ブラウザー専用のこれらの操作は `401` を返します。
+
+カスタムの `getSession` を使う場合、フレームワーク独自のサインインフォームはありません。`POST /_agent-native/auth/login` は `501` を返し、`/_agent-native/auth/logout` はフレームワークの Cookie だけを削除します。そのため、ユーザーのサインインとサインアウトはプロバイダーのブラウザー SDK で行います。サインイン用ドキュメントは次の 2 つのオプションで制御します。
+
+- `loginHtml`: `/sign-in`、`/login`、`/signup`、旧来の `/_agent-native/sign-in` で配信される完全な HTML ドキュメントです。訪問者がサインアウト状態のときは、MCP Connect や OAuth 承認などのフレームワークのページもこれを返します。すべての訪問者が CDN にキャッシュされた同じコピーを受け取るため、静的な内容にして、セッションはブラウザーの JavaScript で確認してください。プライベートページにアクセスした匿名の訪問者は、行き先がクエリにエンコードされた状態で `/sign-in` に到着します。`@agent-native/core/shared` の `signInJourneyInlineScript()` が、下の例のようにそれをデコードして検証します。`loginHtml` がない場合、これらのパスには "Sign in is not configured" ページが表示されます。
+- `rootAuth`: サインイン用ドキュメントを `/` でも配信し、サインイン済みの訪問者をアプリのホームパスへ移動するスクリプトを付けます。`loginHtml` を設定するとデフォルトで `true` になります。ホームパスが `/` の場合や、認証を共有するワークスペースでは何もしません。
+
+どちらのオプションも Better Auth で使えます。その場合 `loginHtml` は組み込みのサインインページを置き換え、`rootAuth` は `marketing` が設定されているときもデフォルトで `true` になります。
+
+### Clerk の例 {#byoa-clerk}
+
+Clerk のブラウザー SDK がユーザーをサインインさせ、Clerk の `__session` Cookie をアプリのドメインに保持します。サーバーの `getSession` は API リクエストとフレームワークのリクエストで `@clerk/backend` を使ってこの Cookie を検証します。SSR から呼ばれることはありません。まず Clerk のセッショントークンにメールアドレスを追加してください (Clerk Dashboard の **Sessions**、**Customize session token**)。値は `{"primaryEmail": "{{user.primary_email_address}}"}` です。これで各リクエストを Clerk API の追加呼び出しなしで検証できます。
+
+```ts filename="server/plugins/auth.ts"
+import { createClerkClient } from "@clerk/backend";
+import {
+  createAuthPlugin,
+  readDeployCredentialEnv,
+} from "@agent-native/core/server";
+import { signInJourneyInlineScript } from "@agent-native/core/shared";
+
+const publishableKey = readDeployCredentialEnv("CLERK_PUBLISHABLE_KEY");
+const frontendApi = readDeployCredentialEnv("CLERK_FRONTEND_API");
+const clerk = createClerkClient({
+  secretKey: readDeployCredentialEnv("CLERK_SECRET_KEY"),
+  publishableKey,
+});
+
+async function clerkSession(request: Request) {
+  const state = await clerk.authenticateRequest(request, {
+    authorizedParties: ["https://app.example.com"],
+  });
+  if (!state.isAuthenticated) return null;
+  const email = state.toAuth().sessionClaims.primaryEmail;
+  return typeof email === "string" ? { email } : null;
+}
+
+export default createAuthPlugin({
+  getSession: (event) => clerkSession(event.req),
+  getBrowserSession: (event) =>
+    clerkSession(
+      new Request(event.req.url, {
+        headers: { cookie: event.req.headers.get("cookie") ?? "" },
+      }),
+    ),
+  loginHtml: `<!doctype html>
+<html>
+  <head>
+    <script defer crossorigin="anonymous" src="https://${frontendApi}/npm/@clerk/ui@1/dist/ui.browser.js"></script>
+    <script defer crossorigin="anonymous" data-clerk-publishable-key="${publishableKey}"
+      src="https://${frontendApi}/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script>
+  </head>
+  <body>
+    <div id="sign-in"></div>
+    <script>${signInJourneyInlineScript()}</script>
+    <script>
+      addEventListener("load", async () => {
+        await Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
+        const target = __anCreateSignInJourney("", "/").journeyForLocation(location).resumeHref;
+        if (Clerk.isSignedIn) location.replace(target);
+        else Clerk.mountSignIn(document.getElementById("sign-in"), { forceRedirectUrl: target });
+      });
+    </script>
+  </body>
+</html>`,
+});
+```
+
+`CLERK_SECRET_KEY`、`CLERK_PUBLISHABLE_KEY`、`CLERK_FRONTEND_API` (Clerk Dashboard に表示される Frontend API のホスト) を設定し、`authorizedParties` をアプリのオリジンに置き換えてください。`__anCreateSignInJourney` の引数は、アプリのベースパスとホームパスです。`getBrowserSession` は Cookie ヘッダーだけを渡すので、Bearer トークンがブラウザーセッションの代わりになることはありません。サインアウトは `Clerk.signOut()` で行います。
+
 ## パブリック ワークスペース アプリ {#public-workspace-apps}
 
 ワークスペース アプリはデフォルトで内部にあります。匿名の訪問者がパブリックをロードできるようにするには
@@ -458,10 +528,10 @@ const state = encodeOAuthState({
 
 | 変数                                    | 目的                                                                                                                                                                                                               |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `BETTER_AUTH_SECRET`                    | Better Auth 用の署名キー (設定されていない場合は自動生成されます)                                                                                                                                                  |
+| `BETTER_AUTH_SECRET`                    | セッションと Builder.io 接続トークンの署名キーです。カスタム認証を使う場合を含め、本番環境では必須です。ローカル開発では未設定の場合に自動生成されます                                                             |
 | `AUTH_SKIP_EMAIL_VERIFICATION`          | QA/プレビュー環境で `1` に設定すると、電子メール/パスワードのサインアップが検証なしで続行できるようになります。ローカルの開発/テストはデフォルトでスキップされます                                                 |
 | `AUTH_REQUIRE_EMAIL_VERIFICATION`       | `0` または `1` を設定すると、本番環境を含むあらゆる環境でパスワードサインアップの検証ポリシーを宣言できます。`AUTH_SKIP_EMAIL_VERIFICATION` より優先されます                                                       |
-| `AUTH_DISABLED`                         | ログイン/サインアップをスキップするには、`true` または `1` に設定します。すべてのリクエストは 1 人の共有ユーザーとして実行されます (ローカルの開発/プレビューのみ。実際のユーザーによる本番環境では使用できません) |
+| `AUTH_DISABLED`                         | ログイン/サインアップをスキップするには、`true` または `1` に設定します。すべてのリクエストは 1 人の共有ユーザーとして実行されます (ループバック (localhost) のローカル開発専用。ホスト環境や本番環境では使用不可) |
 | `AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT` | 新しい開発データベースでローカルホストの自動サインインを無効にするには、`1` に設定します                                                                                                                           |
 | `AUTH_MODE`                             | `local` は、CLI/エージェント ID のみを解決します (開発ユーザー `pnpm action` が実行される)。ブラウザのログインをバイパスしない                                                                                     |
 | `COOKIE_DOMAIN`                         | 同じデータベースのサブドメイン間で共有セッション Cookie をオプトインします ([Cookie Realms](#cookie-realms) を参照)                                                                                                |
@@ -482,6 +552,20 @@ const state = encodeOAuthState({
 User-Agent の Canary マーカーは利用可否のヒントにすぎず、リモートアテステーションではありません。認証と認可はこれを信頼しません。
 正規のホスト型アプリは、アプリごとの ID ハブ環境設定なしでパッケージ版 Desktop SSO Canary のリクエストを認識します。通常のブラウザは通常のアプリ別サインインを使います。セルフホスト型アプリで `AGENT_NATIVE_IDENTITY_HUB_URL` が必要なのは、残る明示的な Desktop 経路またはサーバー側フェデレーション経路だけです。安定版 Desktop は、後続リリースが別途承認されるまでブローカーを初期化しません。
 Canary は匿名ユーザーのアプリサインイン画面への遷移を横取りしません。ユーザーは、アクティブな登録済みアプリについて Desktop の設定からワークスペースサインインを明示的に選択する必要があり、通常のアプリサインインが既定の経路のままです。
+
+## 認証ページのカスタマイズ
+
+Chat テンプレートは `server/plugins/auth.ts` で `marketing: false` を設定します。marketing オブジェクトを指定するとパネルが有効になり、モバイルではフォームの下に表示されます。`AuthMarketingProps` は描画されるページのプロパティを表します。プラグインは以下の `marketing` フィールドを受け取ります。`authHeadHtml` はアプリが作成した信頼できる HTML を組み込みスタイルの後に追加します。ユーザー入力を渡さないでください。
+
+```ts filename="server/plugins/auth.ts"
+import { createToolkitAuthPlugin } from "@agent-native/toolkit/app/auth/server";
+
+export default createToolkitAuthPlugin({
+  rootAuth: true,
+  marketing: { appName: "My app", tagline: "Make work easier" },
+  authHeadHtml: "<style>.auth-root { font-family: sans-serif; }</style>",
+});
+```
 
 ## 管理デプロイと招待
 

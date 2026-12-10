@@ -6,6 +6,10 @@ import {
   ANTHROPIC_DEFAULT_MODEL,
 } from "./anthropic-engine.js";
 import { SYSTEM_PROMPT_CACHE_SPLIT } from "./prompt-cache.js";
+import {
+  createProviderToolNameMap,
+  PROVIDER_TOOL_NAME_MAX_LENGTH,
+} from "./tool-name.js";
 import type { EngineStreamOptions } from "./types.js";
 
 async function collectEvents(iterable: AsyncIterable<any>) {
@@ -122,74 +126,77 @@ describe("createAnthropicEngine", () => {
     }
   });
 
-  it("stream emits text-delta events from SDK chunks", async () => {
-    const finalMsg = {
-      content: [{ type: "text", text: "Hello, world!" }],
-      stop_reason: "end_turn",
-      usage: { input_tokens: 20, output_tokens: 10 },
-    };
+  it.each(["end_turn", "refusal"] as const)(
+    "streams SDK chunks and preserves stop reason %s",
+    async (reason) => {
+      const finalMsg = {
+        content: [{ type: "text", text: "Hello, world!" }],
+        stop_reason: reason,
+        usage: { input_tokens: 20, output_tokens: 10 },
+      };
 
-    const chunks = [
-      {
-        type: "content_block_start",
-        index: 0,
-        content_block: { type: "text", text: "" },
-      },
-      {
-        type: "content_block_delta",
-        index: 0,
-        delta: { type: "text_delta", text: "Hello, " },
-      },
-      {
-        type: "content_block_delta",
-        index: 0,
-        delta: { type: "text_delta", text: "world!" },
-      },
-      {
-        type: "message_delta",
-        delta: { stop_reason: "end_turn" },
-        usage: { output_tokens: 10 },
-      },
-      { type: "message_stop" },
-    ];
+      const chunks = [
+        {
+          type: "content_block_start",
+          index: 0,
+          content_block: { type: "text", text: "" },
+        },
+        {
+          type: "content_block_delta",
+          index: 0,
+          delta: { type: "text_delta", text: "Hello, " },
+        },
+        {
+          type: "content_block_delta",
+          index: 0,
+          delta: { type: "text_delta", text: "world!" },
+        },
+        {
+          type: "message_delta",
+          delta: { stop_reason: reason },
+          usage: { output_tokens: 10 },
+        },
+        { type: "message_stop" },
+      ];
 
-    const mockStream = {
-      [Symbol.asyncIterator]: async function* () {
-        for (const chunk of chunks) yield chunk;
-      },
-      finalMessage: vi.fn().mockResolvedValue(finalMsg),
-    };
+      const mockStream = {
+        [Symbol.asyncIterator]: async function* () {
+          for (const chunk of chunks) yield chunk;
+        },
+        finalMessage: vi.fn().mockResolvedValue(finalMsg),
+      };
 
-    vi.doMock("@anthropic-ai/sdk", () => ({
-      default: class MockAnthropic {
-        messages = { stream: vi.fn().mockReturnValue(mockStream) };
-      },
-    }));
+      vi.doMock("@anthropic-ai/sdk", () => ({
+        default: class MockAnthropic {
+          messages = { stream: vi.fn().mockReturnValue(mockStream) };
+        },
+      }));
 
-    vi.resetModules();
-    const { createAnthropicEngine: freshCreate } =
-      await import("./anthropic-engine.js");
-    const engine = freshCreate({ apiKey: "test" });
+      vi.resetModules();
+      const { createAnthropicEngine: freshCreate } =
+        await import("./anthropic-engine.js");
+      const engine = freshCreate({ apiKey: "test" });
 
-    const opts: EngineStreamOptions = {
-      model: "claude-haiku-4-5-20251001",
-      systemPrompt: "You are helpful.",
-      messages: [{ role: "user", content: [{ type: "text", text: "Hi" }] }],
-      tools: [],
-      abortSignal: new AbortController().signal,
-    };
+      const opts: EngineStreamOptions = {
+        model: "claude-haiku-4-5-20251001",
+        systemPrompt: "You are helpful.",
+        messages: [{ role: "user", content: [{ type: "text", text: "Hi" }] }],
+        tools: [],
+        abortSignal: new AbortController().signal,
+      };
 
-    const events = await collectEvents(engine.stream(opts));
-    const textDeltas = events.filter((e) => e.type === "text-delta");
-    const texts = textDeltas.map((e: any) => e.text).join("");
-    expect(texts).toBe("Hello, world!");
+      const events = await collectEvents(engine.stream(opts));
+      const textDeltas = events.filter((e) => e.type === "text-delta");
+      const texts = textDeltas.map((event) => event.text).join("");
+      expect(texts).toBe("Hello, world!");
 
-    const stopEvent = events.find((e) => e.type === "stop");
-    expect(stopEvent).toBeDefined();
-    expect(stopEvent?.reason).toBe("end_turn");
+      const stopEvent = events.find((e) => e.type === "stop");
+      expect(stopEvent).toBeDefined();
+      expect(stopEvent?.reason).toBe(reason);
 
-    vi.doUnmock("@anthropic-ai/sdk");
-  });
+      vi.doUnmock("@anthropic-ai/sdk");
+    },
+  );
 
   it("reports the whole prompt in inputTokens, cache included", async () => {
     const finalMsg = {
@@ -300,6 +307,127 @@ describe("createAnthropicEngine", () => {
     expect(requestParams.messages[0].content[0].cache_control).toEqual({
       type: "ephemeral",
     });
+  });
+
+  it("puts the tools breakpoint on the last non-deferred tool and never on a deferred one", async () => {
+    const inputSchema = { type: "object" as const, properties: {} };
+    const requestParams = await captureRequestParams({
+      model: "claude-haiku-4-5-20251001",
+      systemPrompt: "You are helpful.",
+      messages: [{ role: "user", content: [{ type: "text", text: "Hi" }] }],
+      tools: [
+        { name: "a", description: "a", inputSchema },
+        { name: "b", description: "b", inputSchema },
+        { name: "c", description: "c", inputSchema, deferLoading: true },
+      ],
+      abortSignal: new AbortController().signal,
+    });
+
+    expect(requestParams.tools[0].cache_control).toBeUndefined();
+    expect(requestParams.tools[1].cache_control).toEqual({
+      type: "ephemeral",
+      ttl: "1h",
+    });
+    expect(requestParams.tools[2]).toMatchObject({
+      name: "c",
+      defer_loading: true,
+    });
+    expect(requestParams.tools[2].cache_control).toBeUndefined();
+  });
+
+  it("sends tool references under the same provider names as the tools, even when long names collide", async () => {
+    const inputSchema = { type: "object" as const, properties: {} };
+    const longName = `${"x".repeat(PROVIDER_TOOL_NAME_MAX_LENGTH)}-tool`;
+    const alias = createProviderToolNameMap([
+      { name: longName, description: "d", inputSchema },
+    ]).toProvider.get(longName);
+    if (alias === undefined) throw new Error("expected a long-name alias");
+    const requestParams = await captureRequestParams({
+      model: "claude-haiku-4-5-20251001",
+      systemPrompt: "You are helpful.",
+      messages: [
+        { role: "user", content: [{ type: "text", text: "Hi" }] },
+        {
+          role: "assistant",
+          content: [
+            { type: "tool-call", id: "tc-1", name: "tool-search", input: {} },
+          ],
+        },
+        {
+          role: "user",
+          content: [
+            {
+              type: "tool-result",
+              toolCallId: "tc-1",
+              toolName: "tool-search",
+              toolInput: "{}",
+              content: "Loaded matching tool schemas",
+              toolReferences: [longName],
+            },
+          ],
+        },
+      ],
+      tools: [
+        { name: alias, description: "short", inputSchema },
+        {
+          name: longName,
+          description: "long",
+          inputSchema,
+          deferLoading: true,
+        },
+      ],
+      abortSignal: new AbortController().signal,
+    });
+
+    const sentLong = requestParams.tools[1].name;
+    expect(sentLong).not.toBe(alias);
+    expect(requestParams.messages[2].content[0].content[1]).toEqual({
+      type: "tool_reference",
+      tool_name: sentLong,
+    });
+  });
+
+  it("sends every deferred tool even when they outnumber the eager tool cap", async () => {
+    const inputSchema = { type: "object" as const, properties: {} };
+    const requestParams = await captureRequestParams({
+      model: "claude-haiku-4-5-20251001",
+      systemPrompt: "You are helpful.",
+      messages: [{ role: "user", content: [{ type: "text", text: "Hi" }] }],
+      tools: [
+        { name: "a", description: "a", inputSchema },
+        ...Array.from({ length: 300 }, (_, index) => ({
+          name: `deferred-${index}`,
+          description: "d",
+          inputSchema,
+          deferLoading: true,
+        })),
+      ],
+      abortSignal: new AbortController().signal,
+    });
+
+    expect(requestParams.tools).toHaveLength(301);
+    expect(requestParams.tools[0].cache_control).toBeDefined();
+    expect(requestParams.tools[300].defer_loading).toBe(true);
+  });
+
+  it("adds no tools breakpoint when every tool is deferred", async () => {
+    const requestParams = await captureRequestParams({
+      model: "claude-haiku-4-5-20251001",
+      systemPrompt: "You are helpful.",
+      messages: [{ role: "user", content: [{ type: "text", text: "Hi" }] }],
+      tools: [
+        {
+          name: "a",
+          description: "a",
+          inputSchema: { type: "object", properties: {} },
+          deferLoading: true,
+        },
+      ],
+      abortSignal: new AbortController().signal,
+    });
+
+    expect(requestParams.tools[0].defer_loading).toBe(true);
+    expect(requestParams.tools[0].cache_control).toBeUndefined();
   });
 
   it("splits the system prompt at the cache sentinel so only the stable prefix carries the breakpoint", async () => {
@@ -635,7 +763,7 @@ describe("createAnthropicEngine", () => {
     expect(stopEvent?.errorCode).toBe("missing_credentials");
   });
 
-  it("defaults to adaptive thinking at high effort for an effort-capable model", async () => {
+  it("keeps adaptive thinking and sends no effort when none is chosen", async () => {
     const requestParams = await captureRequestParams({
       model: "claude-sonnet-5",
       systemPrompt: "You are helpful.",
@@ -644,8 +772,99 @@ describe("createAnthropicEngine", () => {
       abortSignal: new AbortController().signal,
     });
 
-    expect(requestParams.thinking).toEqual({ type: "adaptive" });
-    expect(requestParams.output_config).toEqual({ effort: "high" });
+    expect(requestParams.thinking).toMatchObject({
+      type: "adaptive",
+      display: "summarized",
+    });
+    expect(requestParams).not.toHaveProperty("output_config");
+  });
+
+  it("lets the API drop a thinking block bound to a changed tool list", async () => {
+    const run = async (model: string) => {
+      const finalMsg = {
+        content: [{ type: "text", text: "ok" }],
+        stop_reason: "end_turn",
+        usage: { input_tokens: 1, output_tokens: 1 },
+      };
+      const streamSpy = vi.fn().mockReturnValue({
+        [Symbol.asyncIterator]: async function* () {},
+        finalMessage: vi.fn().mockResolvedValue(finalMsg),
+      });
+      vi.doMock("@anthropic-ai/sdk", () => ({
+        default: class MockAnthropic {
+          messages = { stream: streamSpy };
+        },
+      }));
+      vi.resetModules();
+      const { createAnthropicEngine: freshCreate } =
+        await import("./anthropic-engine.js");
+      await collectEvents(
+        freshCreate({ apiKey: "test" }).stream({
+          model,
+          systemPrompt: "You are helpful.",
+          messages: [{ role: "user", content: [{ type: "text", text: "Hi" }] }],
+          tools: [],
+          abortSignal: new AbortController().signal,
+        }),
+      );
+      vi.doUnmock("@anthropic-ai/sdk");
+      return streamSpy.mock.calls[0];
+    };
+
+    const [params, requestOptions] = await run("claude-sonnet-5-5");
+    expect(params.thinking.block_binding).toEqual({
+      prefix_mismatch_behavior: "drop_block",
+    });
+    expect(requestOptions.headers["anthropic-beta"]).toBe(
+      "thinking-binding-controls-2026-08-01",
+    );
+
+    const [oldParams, oldOptions] = await run("claude-sonnet-4-6");
+    expect(oldParams.thinking).toEqual({ type: "adaptive" });
+    expect(oldOptions.headers).toBeUndefined();
+  });
+
+  it("asks for summarized thinking only where the default omits it", async () => {
+    const thinkingFor = async (model: string) =>
+      (
+        await captureRequestParams({
+          model,
+          systemPrompt: "You are helpful.",
+          messages: [{ role: "user", content: [{ type: "text", text: "Hi" }] }],
+          tools: [],
+          abortSignal: new AbortController().signal,
+          reasoningEffort: "high",
+        })
+      ).thinking;
+
+    for (const model of [
+      "claude-sonnet-5-5",
+      "claude-opus-5-5",
+      "claude-opus-4-7",
+      "claude-fable-5-1",
+    ]) {
+      expect(await thinkingFor(model)).toMatchObject({
+        type: "adaptive",
+        display: "summarized",
+      });
+    }
+    // These already summarize and reject the field.
+    for (const model of ["claude-opus-4-6", "claude-sonnet-4-6"]) {
+      expect(await thinkingFor(model)).toEqual({ type: "adaptive" });
+    }
+  });
+
+  it("leaves a manual-thinking model's provider default alone when no effort is chosen", async () => {
+    const requestParams = await captureRequestParams({
+      model: "claude-haiku-4-5-20251001",
+      systemPrompt: "You are helpful.",
+      messages: [{ role: "user", content: [{ type: "text", text: "Hi" }] }],
+      tools: [],
+      abortSignal: new AbortController().signal,
+    });
+
+    expect(requestParams.thinking).toBeUndefined();
+    expect(requestParams).not.toHaveProperty("output_config");
   });
 
   it("uses manual thinking for Claude Haiku 4.5 instead of adaptive thinking", async () => {
@@ -656,6 +875,7 @@ describe("createAnthropicEngine", () => {
       tools: [],
       abortSignal: new AbortController().signal,
       maxOutputTokens: 32_000,
+      reasoningEffort: "high",
     });
 
     expect(requestParams.thinking).toEqual({
@@ -672,10 +892,14 @@ describe("createAnthropicEngine", () => {
       messages: [{ role: "user", content: [{ type: "text", text: "Hi" }] }],
       tools: [],
       abortSignal: new AbortController().signal,
+      reasoningEffort: "medium",
     });
 
-    expect(requestParams.thinking).toEqual({ type: "adaptive" });
-    expect(requestParams.output_config).toEqual({ effort: "high" });
+    expect(requestParams.thinking).toMatchObject({
+      type: "adaptive",
+      display: "summarized",
+    });
+    expect(requestParams.output_config).toEqual({ effort: "medium" });
     expect(requestParams.temperature).toBeUndefined();
   });
 
@@ -701,7 +925,10 @@ describe("createAnthropicEngine", () => {
       reasoningEffort: "high",
     });
 
-    expect(requestParams.thinking).toEqual({ type: "adaptive" });
+    expect(requestParams.thinking).toMatchObject({
+      type: "adaptive",
+      display: "summarized",
+    });
     expect(requestParams.output_config).toEqual({ effort: "high" });
   });
 
@@ -739,6 +966,52 @@ describe("createAnthropicEngine", () => {
       budget_tokens: 4_000,
     });
     expect(requestParams.output_config).toBeUndefined();
+  });
+});
+
+describe("createAnthropicEngine model dispatch guard", () => {
+  beforeEach(() => {
+    vi.unstubAllEnvs();
+    vi.doUnmock("@anthropic-ai/sdk");
+  });
+
+  it("does not open the provider stream when the dispatch guard denies it", async () => {
+    const streamSpy = vi.fn();
+    vi.doMock("@anthropic-ai/sdk", () => ({
+      default: class MockAnthropic {
+        messages = { stream: streamSpy };
+      },
+    }));
+    vi.resetModules();
+    const { createAnthropicEngine: freshCreate } =
+      await import("./anthropic-engine.js");
+    const beforeModelDispatch = vi.fn(async <T>(_dispatch: () => T) => ({
+      started: false as const,
+    }));
+    const onModelDispatchStarted = vi.fn();
+    const clearTimeoutSpy = vi.spyOn(globalThis, "clearTimeout");
+
+    try {
+      await collectEvents(
+        freshCreate({ apiKey: "test-key" }).stream({
+          model: ANTHROPIC_DEFAULT_MODEL,
+          systemPrompt: "",
+          messages: [{ role: "user", content: [{ type: "text", text: "hi" }] }],
+          tools: [],
+          abortSignal: new AbortController().signal,
+          beforeModelDispatch,
+          onModelDispatchStarted,
+        }),
+      );
+
+      expect(beforeModelDispatch).toHaveBeenCalledOnce();
+      expect(streamSpy).not.toHaveBeenCalled();
+      expect(onModelDispatchStarted).not.toHaveBeenCalled();
+      expect(clearTimeoutSpy).toHaveBeenCalledOnce();
+    } finally {
+      clearTimeoutSpy.mockRestore();
+      vi.doUnmock("@anthropic-ai/sdk");
+    }
   });
 });
 
@@ -1027,7 +1300,10 @@ describe("createAnthropicEngine streamed tool-input reconciliation", () => {
       temperature: 0,
     });
 
-    expect(requestParams.thinking).toEqual({ type: "adaptive" });
+    expect(requestParams.thinking).toMatchObject({
+      type: "adaptive",
+      display: "summarized",
+    });
     expect(requestParams.temperature).toBeUndefined();
     expect("temperature" in requestParams).toBe(false);
   });

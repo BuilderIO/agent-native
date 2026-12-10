@@ -1,16 +1,16 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
 import { type CodeLayerNode } from "@shared/code-layer";
 import { sourceContentHash } from "@shared/source-workspace";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 import * as Y from "yjs";
 
 import { trace } from "@/components/design/design-trace";
-import { isShaderWriteInFlight } from "@/components/design/inspector/GlslShaderPanel";
 import { getInitialFrameGeometry } from "@/components/design/multi-screen/frame-geometry";
 import type { FrameGeometry } from "@/components/design/multi-screen/types";
+import { isShaderWriteInFlight } from "@/components/design/shader-source-coordination";
 import type {
   ElementInfo,
   RuntimeStructureInsertRequest,
@@ -53,7 +53,11 @@ import type {
   PreviewContentReplaceResult,
   UndoRedoOrderKind,
 } from "@/pages/design-editor/editor-state";
-import { previewContentReplaceNeedsRenderFallback } from "@/pages/design-editor/editor-state";
+import {
+  lastArrayValue,
+  previewContentReplaceNeedsRenderFallback,
+  undoRedoOrderKind,
+} from "@/pages/design-editor/editor-state";
 import type {
   ContentHistoryChange,
   ContentHistoryEntry,
@@ -64,7 +68,6 @@ import type {
   FileDeletionHistorySnapshot,
   GeometryHistoryEntry,
   GeometryHistorySelection,
-  SelectionHistoryEntry,
 } from "@/pages/design-editor/history";
 import {
   applyDuplicateStackHistoryChange,
@@ -81,6 +84,9 @@ import {
   restoreFileContentHistoryOrderToken,
 } from "@/pages/design-editor/history";
 import {
+  remapContentHistory,
+  remapGeometryHistory,
+  remapHistoryChange,
   resolveHistorySelection,
   resolveLocalHistorySelection,
 } from "@/pages/design-editor/history-identity";
@@ -106,6 +112,8 @@ import {
 import { pendingEditTargetsSelectedElement } from "@/pages/design-editor/selection-state";
 import { prepareCanonicalSourceContent } from "@/pages/design-editor/source-publication";
 import type { DesignFile } from "@/pages/design-editor/types";
+
+import { designMetadataQueryKey } from "../design-query-key";
 
 function duplicateStackZOperations(
   before: CanvasFrameGeometryById,
@@ -143,7 +151,12 @@ function currentFrameGeometry(
 
 export interface RedoArgs {
   activeEditorDragRef: RefObject<boolean>;
-  activeFile: DesignFile;
+  activeFile: DesignFile | undefined;
+  cancelPendingPastedMediaForHistoryReplay?: (
+    screenId: string,
+    previousContent: string,
+    replayedContent: string,
+  ) => void;
   applyFileContentUpdate: (
     fileId: string,
     nextContent: string,
@@ -230,7 +243,7 @@ export interface RedoArgs {
   geometryUndoStackRef: RefObject<GeometryHistoryEntry[]>;
   getFreshActiveContent: () => string;
   getScreenContent: (screenId: string) => string;
-  historyOrderRef: RefObject<(UndoRedoOrderKind | "selection")[]>;
+  historyOrderRef: RefObject<UndoRedoOrderKind[]>;
   id: string | undefined;
   isSynced: boolean;
   lastLocalContentRef: RefObject<string | null>;
@@ -313,7 +326,7 @@ export interface RedoArgs {
   recordLocalContentHistoryChangeFallback: (
     change: ContentHistoryChange,
   ) => void;
-  redoOrderRef: RefObject<(UndoRedoOrderKind | "selection")[]>;
+  redoOrderRef: RefObject<UndoRedoOrderKind[]>;
   replacePreviewContent: (
     nextContent: string,
     selector?: string | null,
@@ -324,8 +337,6 @@ export interface RedoArgs {
   ) => void;
   runtimeStructureInsertRevisionRef: RefObject<number>;
   runtimeStructureMoveRevisionRef: RefObject<number>;
-  selectionRedoStackRef: RefObject<SelectionHistoryEntry[]>;
-  selectionUndoStackRef: RefObject<SelectionHistoryEntry[]>;
   setContentRenderRevision: Dispatch<SetStateAction<number>>;
   setHoveredElement: Dispatch<SetStateAction<ElementInfo | null>>;
   setPendingLayerNameReplayRequest: Dispatch<
@@ -421,6 +432,7 @@ export interface RedoArgs {
 export function runRedo({
   activeEditorDragRef,
   activeFile,
+  cancelPendingPastedMediaForHistoryReplay,
   applyFileContentUpdate,
   applyDesignDataHistoryChanges,
   applyGeometryHistoryContentChanges,
@@ -486,8 +498,6 @@ export function runRedo({
   restoreSelectionSnapshot,
   runtimeStructureInsertRevisionRef,
   runtimeStructureMoveRevisionRef,
-  selectionRedoStackRef,
-  selectionUndoStackRef,
   setContentRenderRevision,
   setHoveredElement,
   setPendingLayerNameReplayRequest,
@@ -545,10 +555,7 @@ export function runRedo({
   const pendingLiveRedoStack = pendingVisualStyleRedoStackRef.current;
   const pendingLiveRedo = pendingLiveRedoStack[pendingLiveRedoStack.length - 1];
   const redoHistoryKind = redoOrderRef.current[redoOrderRef.current.length - 1];
-  const pendingRedoKind =
-    redoHistoryKind === "pending-style" || redoHistoryKind === "pending-live"
-      ? redoHistoryKind
-      : undefined;
+  const pendingRedoKind = undoRedoOrderKind(redoHistoryKind);
   if (!canEditDesign && !pendingLiveRedo && !pendingNonStyleRedo) return;
   if (
     (pendingRedoKind === "pending-style" && !pendingLiveRedo) ||
@@ -557,13 +564,17 @@ export function runRedo({
     return;
   }
   const consumePendingRedoOrder = (kind: "pending-style" | "pending-live") => {
-    if (redoOrderRef.current[redoOrderRef.current.length - 1] !== kind) {
+    const redoEntry: UndoRedoOrderKind | undefined = lastArrayValue(
+      redoOrderRef.current,
+    );
+    if (!redoEntry) return;
+    if (undoRedoOrderKind(redoEntry) !== kind) {
       return;
     }
     redoOrderRef.current = redoOrderRef.current.slice(0, -1);
     historyOrderRef.current = [
       ...historyOrderRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
-      kind,
+      redoEntry,
     ];
   };
   const redoPendingNonStyleFirst = shouldRedoPendingLiveNonStyleBeforeStyle(
@@ -934,7 +945,9 @@ export function runRedo({
         : (getScreenContent(clipboardPasteRedo.fileId) ?? ""));
     if (currentContent !== clipboardPasteRedo.before) return false;
     if (isShaderWriteInFlight(clipboardPasteRedo.fileId)) {
-      toast.error(t("designEditor.toasts.saveConflict"), {
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.saveConflict"),
         id: `design-source-shader-conflict:${clipboardPasteRedo.fileId}`,
       });
       return false;
@@ -984,84 +997,87 @@ export function runRedo({
   let prunedRedoHistory = 0;
   let contentReplayRefused = false;
   const redoContent = (scope: "any" | "local" | "global" = "any") => {
-    if (scope !== "global" && um?.canRedo()) {
-      const beforeRedoContent = ydoc?.getText("content").toJSON();
+    if (scope !== "global" && activeFile && ydoc && um?.canRedo()) {
+      const beforeRedoContent = ydoc.getText("content").toJSON();
       const redoneItem = um.redo();
       const restoredAfterSelection = readYjsRedoSelection(redoneItem);
-      if (ydoc && activeFile && beforeRedoContent !== undefined) {
-        const ytext = ydoc.getText("content");
-        const rawNext = ytext.toJSON();
-        let next = rawNext;
-        try {
-          next = prepareCanonicalSourceContent(rawNext, {
-            fileId: activeFile.id,
-            fileType: activeFile.fileType,
-          }).content;
-        } catch {
-          toast.error(t("common.genericError"), {
-            id: `design-source-identity:${activeFile.id}`,
-          });
-          return false;
-        }
-        if (next !== rawNext) writeCollabText(ydoc, ytext, next, TAB_ID);
-        markPendingLocalFileContent(activeFile.id, next, activeFile.updatedAt);
-        lastLocalContentRef.current = next;
-        queueFileContentSave(activeFile.id, next, {
-          expectedVersionHash: sourceContentHash(beforeRedoContent),
-          syncCollab: !(ydoc && isSynced),
+      const ytext = ydoc.getText("content");
+      const rawNext = ytext.toJSON();
+      let next = rawNext;
+      try {
+        next = prepareCanonicalSourceContent(rawNext, {
+          fileId: activeFile.id,
+          fileType: activeFile.fileType,
+        }).content;
+      } catch {
+        toast.add({
+          type: "error",
+          title: t("common.genericError"),
+          id: `design-source-identity:${activeFile.id}`,
         });
-        if (
-          previewContentReplaceNeedsRenderFallback(
-            replacePreviewContent(next, null, {
-              forceFullDocument: true,
-              allowSourceNodeSwap: true,
-            }),
-          )
-        ) {
-          setContentRenderRevision((revision) => revision + 1);
-        }
-        setSelectedElement((prev) => {
-          if (restoredAfterSelection)
-            return resolveLocalHistorySelection(
+        return false;
+      }
+      if (next !== rawNext) writeCollabText(ydoc, ytext, next, TAB_ID);
+      markPendingLocalFileContent(activeFile.id, next, activeFile.updatedAt);
+      lastLocalContentRef.current = next;
+      queueFileContentSave(activeFile.id, next, {
+        expectedVersionHash: sourceContentHash(beforeRedoContent),
+        syncCollab: !isSynced,
+      });
+      if (redoneItem)
+        cancelPendingPastedMediaForHistoryReplay?.(
+          activeFile.id,
+          beforeRedoContent,
+          next,
+        );
+      if (
+        previewContentReplaceNeedsRenderFallback(
+          replacePreviewContent(next, null, {
+            forceFullDocument: true,
+            allowSourceNodeSwap: true,
+          }),
+        )
+      ) {
+        setContentRenderRevision((revision) => revision + 1);
+      }
+      setSelectedElement((prev) => {
+        if (restoredAfterSelection)
+          return resolveLocalHistorySelection(
+            restoredAfterSelection,
+            activeFile.id,
+            next,
+          ).selectedElement;
+        if (!prev) return prev;
+        return refreshElementInfoFromContent(next, prev, {
+          kind: "design-file",
+          fileId: activeFile.id,
+        });
+      });
+      setHoveredElement((prev) => {
+        if (!prev) return prev;
+        return refreshElementInfoFromContent(next, prev, {
+          kind: "design-file",
+          fileId: activeFile.id,
+        });
+      });
+      setSelectedLayerIdsState((prev) =>
+        restoredAfterSelection
+          ? resolveLocalHistorySelection(
               restoredAfterSelection,
               activeFile.id,
               next,
-            ).selectedElement;
-          if (!prev) return prev;
-          return refreshElementInfoFromContent(next, prev, {
-            kind: "design-file",
-            fileId: activeFile.id,
-          });
+            ).selectedLayerIds
+          : refreshSelectedLayerIdsFromContent(next, prev, {
+              kind: "design-file",
+              fileId: activeFile.id,
+            }),
+      );
+      if (typeof beforeRedoContent === "string" && beforeRedoContent !== next) {
+        recordLocalContentHistoryChangeFallback({
+          fileId: activeFile.id,
+          before: beforeRedoContent,
+          after: next,
         });
-        setHoveredElement((prev) => {
-          if (!prev) return prev;
-          return refreshElementInfoFromContent(next, prev, {
-            kind: "design-file",
-            fileId: activeFile.id,
-          });
-        });
-        setSelectedLayerIdsState((prev) =>
-          restoredAfterSelection
-            ? resolveLocalHistorySelection(
-                restoredAfterSelection,
-                activeFile.id,
-                next,
-              ).selectedLayerIds
-            : refreshSelectedLayerIdsFromContent(next, prev, {
-                kind: "design-file",
-                fileId: activeFile.id,
-              }),
-        );
-        if (
-          typeof beforeRedoContent === "string" &&
-          beforeRedoContent !== next
-        ) {
-          recordLocalContentHistoryChangeFallback({
-            fileId: activeFile.id,
-            before: beforeRedoContent,
-            after: next,
-          });
-        }
       }
       historyOrderRef.current = [
         ...historyOrderRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
@@ -1103,6 +1119,12 @@ export function runRedo({
             });
           }
           setSelectedElement((prev) => {
+            if (entry.selectionAfter)
+              return resolveLocalHistorySelection(
+                entry.selectionAfter,
+                entry.fileId,
+                entry.after,
+              ).selectedElement;
             if (!prev) return prev;
             return refreshElementInfoFromContent(entry.after, prev, {
               kind: "design-file",
@@ -1117,10 +1139,16 @@ export function runRedo({
             });
           });
           setSelectedLayerIdsState((prev) =>
-            refreshSelectedLayerIdsFromContent(entry.after, prev, {
-              kind: "design-file",
-              fileId: entry.fileId,
-            }),
+            entry.selectionAfter
+              ? resolveLocalHistorySelection(
+                  entry.selectionAfter,
+                  entry.fileId,
+                  entry.after,
+                ).selectedLayerIds
+              : refreshSelectedLayerIdsFromContent(entry.after, prev, {
+                  kind: "design-file",
+                  fileId: entry.fileId,
+                }),
           );
           return true;
         }
@@ -1165,7 +1193,10 @@ export function runRedo({
       contentRedoStackRef.current.pop();
       contentRedoSelectionStackRef.current.pop();
       prunedRedoHistory += 1;
-      toast.info(t("designEditor.toasts.redoSkippedConcurrentEdit"));
+      toast.add({
+        color: "info",
+        title: t("designEditor.toasts.redoSkippedConcurrentEdit"),
+      });
       return false;
     }
     if (!preparedReplay) {
@@ -1298,8 +1329,10 @@ export function runRedo({
     );
     return true;
   };
-  const redoGeometry = () => {
+  const redoGeometry = (hasOrderEntry = false): boolean => {
     if (!canUseOverviewHistory) return false;
+    const hasRemainingOrder = redoOrderRef.current.length > 0;
+    if (hasRemainingOrder && !hasOrderEntry) return false;
     const entry = geometryRedoStackRef.current.pop();
     if (!entry) return false;
     const stale = staleGeometryFrameIds(
@@ -1308,12 +1341,16 @@ export function runRedo({
       entry.before,
     );
     if (stale.length > 0) {
+      prunedRedoHistory += 1;
       console.debug(
         "[design] skipping stale geometry redo; frames changed since capture:",
         stale,
       );
-      toast.info(t("designEditor.toasts.redoSkippedConcurrentEdit"));
-      return redoGeometry();
+      toast.add({
+        color: "info",
+        title: t("designEditor.toasts.redoSkippedConcurrentEdit"),
+      });
+      return !hasRemainingOrder && redoGeometry();
     }
     geometryUndoStackRef.current = [
       ...geometryUndoStackRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
@@ -1349,21 +1386,6 @@ export function runRedo({
         ]),
       ),
     );
-    return true;
-  };
-  const redoSelection = () => {
-    if (!canUseOverviewHistory) return false;
-    const entry = selectionRedoStackRef.current.pop();
-    if (!entry) return false;
-    selectionUndoStackRef.current = [
-      ...selectionUndoStackRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
-      entry,
-    ];
-    historyOrderRef.current = [
-      ...historyOrderRef.current.slice(-(MAX_DESIGN_UNDO_STACK - 1)),
-      "selection",
-    ];
-    restoreHistorySelection(entry.after);
     return true;
   };
   const redoFileCreation = () => {
@@ -1525,7 +1547,7 @@ export function runRedo({
       await queryClient.invalidateQueries({
         queryKey: ["action", "get-design"],
       });
-      toast.error(errorMessage);
+      toast.add({ type: "error", title: errorMessage });
     };
     const createFile = (item: FileCreationHistoryEntry) => {
       const input = {
@@ -1645,7 +1667,10 @@ export function runRedo({
           "[design] skipping stale duplicate stack redo; frames changed since capture:",
           appliedStack.staleFrameIds,
         );
-        toast.info(t("designEditor.toasts.redoSkippedConcurrentEdit"));
+        toast.add({
+          color: "info",
+          title: t("designEditor.toasts.redoSkippedConcurrentEdit"),
+        });
       }
       const dataOperations: DesignDataOperation[] = [
         ...(oldCreatedFileId && oldCreatedFileId !== nextId
@@ -1697,8 +1722,8 @@ export function runRedo({
           appliedDuplicateStackChanges.push(duplicateStack);
         }
         queryClient.setQueryData(
-          ["action", "get-design", { id }],
-          (old: any) => {
+          designMetadataQueryKey(id),
+          (old: Record<string, unknown> | undefined) => {
             if (!old || typeof old !== "object") return old;
             return { ...old, data: JSON.stringify(nextData) };
           },
@@ -1764,6 +1789,24 @@ export function runRedo({
           return committedEntry;
         });
         entries.splice(0, entries.length, ...remappedEntries);
+        const redoHistory = remapContentHistory(
+          contentRedoStackRef.current,
+          contentRedoSelectionStackRef.current,
+          contentHistorySelectionAfterRef.current,
+          recreatedFileIdRemap,
+        );
+        contentRedoStackRef.current = redoHistory.stack;
+        contentRedoSelectionStackRef.current = redoHistory.selections;
+        geometryRedoStackRef.current = geometryRedoStackRef.current.map(
+          (item) => remapGeometryHistory(item, recreatedFileIdRemap),
+        );
+        localContentRedoStackRef.current = localContentRedoStackRef.current.map(
+          (item) => remapHistoryChange(item, recreatedFileIdRemap),
+        );
+        clipboardPasteRedoStackRef.current =
+          clipboardPasteRedoStackRef.current.map((item) =>
+            remapHistoryChange(item, recreatedFileIdRemap),
+          );
         const remapStackEntry = (item: FileCreationHistoryEntry) => {
           const index = indexByEntry.get(item);
           return index === undefined
@@ -1802,7 +1845,9 @@ export function runRedo({
       ...entry,
       files: entry.files.map((file) => ({
         ...file,
-        content: getScreenContent(file.id),
+        content: files.some((readyFile) => readyFile.id === file.id)
+          ? getScreenContent(file.id)
+          : file.content,
       })),
     };
     performDeleteFiles(currentEntry.files, {
@@ -1828,7 +1873,7 @@ export function runRedo({
               "file-deleted",
             ];
           } else {
-            toast.error(t("common.genericError"));
+            toast.add({ type: "error", title: t("common.genericError") });
           }
           clearPendingHistory?.();
         }
@@ -1859,11 +1904,8 @@ export function runRedo({
     }
     return false;
   };
-  const redoByOrder = (preferred?: UndoRedoOrderKind | "selection") => {
+  const redoByOrder = (preferred?: UndoRedoOrderKind) => {
     if (preferred === "clipboard-paste") return redoClipboardPaste();
-    if (preferred === "selection") {
-      return tryRedoActions(redoSelection, redoContent, redoGeometry);
-    }
     if (preferred === "file-deleted") {
       return tryRedoActions(
         redoFileDeletion,
@@ -1879,8 +1921,7 @@ export function runRedo({
         redoContent,
         redoGeometry,
       );
-    if (preferred === "geometry")
-      return tryRedoActions(redoGeometry, redoContent);
+    if (preferred === "geometry") return redoGeometry(true);
     if (preferred === "file-content") {
       const prunedBefore = prunedRedoHistory;
       if (redoContent("global")) return true;
@@ -1918,18 +1959,7 @@ export function runRedo({
           redoOrderRef.current.push(preferred);
         break;
       }
-      if (didRedo) {
-        if (preferred !== "selection") {
-          while (
-            redoOrderRef.current[redoOrderRef.current.length - 1] ===
-            "selection"
-          ) {
-            redoOrderRef.current.pop();
-            selectionRedoStackRef.current.pop();
-          }
-        }
-        break;
-      }
+      if (didRedo) break;
       if (preferred === "clipboard-paste" || preferred === undefined) break;
     }
   } else {

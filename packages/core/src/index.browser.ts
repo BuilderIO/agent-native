@@ -1,6 +1,13 @@
 export * from "./config.js";
 
 export {
+  getHostChat,
+  isEmbeddedInHostChat,
+  submitToHostChat,
+  useHostChat,
+} from "./client/host-chat.js";
+
+export {
   addContextToAgentChat,
   appendAgentChatContextToMessage,
   clearAgentChatContext,
@@ -103,6 +110,11 @@ export {
   ActionContractError,
   isActionContractError,
   type ActionContractErrorOptions,
+  ActionOutputContractError,
+  isActionOutputContractError,
+  type ActionOutputContractErrorOptions,
+  type ActionOutputEffect,
+  type ActionMcpOutputContract,
   AgentActionStopError,
   isAgentActionStopError,
   type ActionHttpConfig,
@@ -118,6 +130,7 @@ export {
   type ActionMcpAppResourceConfig,
   type ActionMcpAppResourceMeta,
 } from "./action.js";
+export { isAgentCaller, isOutsideAgentCall } from "./action-caller.js";
 export {
   isEmailDerivedName,
   normalizeUserProfileName,
@@ -175,6 +188,7 @@ export {
 export {
   embedApp,
   MCP_APP_REQUEST_ORIGIN_CSP_SOURCE,
+  type EmbedAppDisplay,
   type EmbedAppOptions,
 } from "./mcp/embed-app.js";
 export {

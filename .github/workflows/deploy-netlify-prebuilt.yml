@@ -185,10 +185,8 @@ concurrency:
   # Beta and production lanes share the canonical production site queue so a
   # beta migration cannot race its production cutover. Design and Slides use
   # one production database, so they intentionally share one queue as well.
-  # Keep an accepted publisher alive and coalesce only pending beta children;
-  # manual validation must not evict a pending automatic publish. Production
-  # callers hand the current main source back to the beta workflow after their
-  # operation, so this shared queue remains the migration exclusion boundary.
+  # Keep every accepted publisher in FIFO order. Beta freshness checks prevent
+  # stale queued sources from publishing after a newer source reaches the queue.
   group: >-
     ${{ inputs.target == 'beta'
         && github.event_name == 'workflow_dispatch'
@@ -226,6 +224,7 @@ concurrency:
         && format('netlify-prebuilt-preview-{0}-{1}', inputs.caller, inputs.site)
         || format('netlify-prebuilt-{0}-{1}', inputs.target, inputs.site) }}
   cancel-in-progress: false
+  queue: max
 
 jobs:
   deploy:
@@ -337,9 +336,18 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: main
+          path: .docs-freshness-action
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: .github/actions/docs-source-freshness/action.yml
+          sparse-checkout-cone-mode: false
 
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -434,7 +442,7 @@ jobs:
 
       - name: Download the prebuilt PR artifact
         if: inputs.artifact_download
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ inputs.artifact_name }}
           path: ${{ runner.temp }}/netlify-artifact
@@ -477,11 +485,45 @@ jobs:
             libgif-dev \
             librsvg2-dev
 
-      - name: Run the release migration from the Netlify environment
+      - name: Install workspace dependencies before release migration
         if: >-
-          inputs.migration_only &&
+          (inputs.migration_only ||
+          (inputs.target == 'production' &&
+          steps.target.outputs.source_template == '@agent-native/docs' &&
+          inputs.deploy && inputs.deploy_mode == 'production' &&
+          inputs.caller != 'docs')) &&
           !(inputs.target == 'production' &&
           steps.target.outputs.source_template == 'mail')
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify docs source is current immediately before migration
+        id: docs_pre_migration_freshness
+        if: >-
+          inputs.target == 'production' &&
+          steps.target.outputs.source_template == '@agent-native/docs' &&
+          (inputs.migration_only ||
+          (inputs.deploy && inputs.deploy_mode == 'production' &&
+          inputs.caller != 'docs'))
+        uses: ./.docs-freshness-action/.github/actions/docs-source-freshness
+        with:
+          source-ref: ${{ steps.source.outputs.source_ref }}
+          fail-on-stale: "true"
+          live-site-id: ${{ steps.target.outputs.site_id }}
+          netlify-auth-token: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+
+      - name: Run the release migration from the Netlify environment
+        if: >-
+          (inputs.migration_only ||
+          (inputs.target == 'production' &&
+          steps.target.outputs.source_template == '@agent-native/docs' &&
+          inputs.deploy && inputs.deploy_mode == 'production' &&
+          inputs.caller != 'docs')) &&
+          !(inputs.target == 'production' &&
+          steps.target.outputs.source_template == 'mail') &&
+          (inputs.target != 'production' ||
+          steps.target.outputs.source_template != '@agent-native/docs' ||
+          (steps.docs_pre_migration_freshness.outcome == 'success' &&
+          steps.docs_pre_migration_freshness.outputs.current == 'true'))
         env:
           BUILD_CONTEXT: ${{ inputs.build_context }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
@@ -490,7 +532,6 @@ jobs:
         run: |
           set -euo pipefail
           : "${NETLIFY_AUTH_TOKEN:?NETLIFY_AUTH_TOKEN secret is required}"
-          pnpm install --frozen-lockfile
 
           migration_database_url="$(
             netlify api getEnvVars \
@@ -520,12 +561,14 @@ jobs:
         if: inputs.migration_only != true && inputs.artifact_download != true
         env:
           BUILD_CONTEXT: ${{ inputs.build_context }}
+          BUILD_BRANCH: ${{ inputs.target == 'beta' && inputs.build_context == 'branch-deploy' && 'main' || '' }}
           ARTIFACT_DOWNLOAD: ${{ inputs.artifact_download }}
           DEPLOY: ${{ inputs.deploy }}
           NETLIFY_AUTH_TOKEN: ${{ (inputs.target != 'preview' || inputs.deploy) && secrets.NETLIFY_AUTH_TOKEN || '' }}
           MIGRATION_ONLY: ${{ inputs.migration_only }}
+          NETLIFY_ACCOUNT_ID: builder-io
           NETLIFY_SITE_ID: ${{ steps.target.outputs.site_id }}
-          SKIP_BUILD_MIGRATIONS: ${{ inputs.skip_build_migrations || (inputs.target == 'production' && steps.target.outputs.source_template == 'mail') }}
+          SKIP_BUILD_MIGRATIONS: ${{ inputs.skip_build_migrations || (inputs.target == 'production' && (steps.target.outputs.source_template == 'mail' || steps.target.outputs.source_template == '@agent-native/docs')) }}
           SOURCE_TEMPLATE: ${{ steps.target.outputs.source_template }}
           ANALYTICS_DATABASE_URL_SECRET: ${{ inputs.target == 'production' && steps.target.outputs.source_template == 'analytics' && secrets.ANALYTICS_DATABASE_URL || '' }}
           TARGET: ${{ inputs.target }}
@@ -536,6 +579,9 @@ jobs:
           set -euo pipefail
           if [[ "$TARGET" != "preview" || "$DEPLOY" == "true" ]]; then
             : "${NETLIFY_AUTH_TOKEN:?NETLIFY_AUTH_TOKEN secret is required}"
+          fi
+          if [[ "$BUILD_CONTEXT" == "branch-deploy" ]]; then
+            : "${BUILD_BRANCH:?Branch-deploy builds require an explicit branch}"
           fi
           # The Netlify CLI uses DEPLOY_ID=0 during local prebuilt builds. Use
           # the checked-out source revision so fixed auth assets get a new URL
@@ -557,7 +603,6 @@ jobs:
               export AGENT_NATIVE_BETA_SCHEMA_OWNER=production
               export AGENT_NATIVE_SERVERLESS_FFMPEG_ARCH=x64
             fi
-            export AGENT_NATIVE_ENABLE_KEEP_WARM=1
             export AGENT_NATIVE_DISABLE_KEEP_WARM_BACKGROUND=1
             export AGENT_NATIVE_HOSTED_HARNESS=true
             if [[ "$SOURCE_TEMPLATE" == "@agent-native/docs" ]]; then
@@ -606,13 +651,72 @@ jobs:
           if [[ ( "$TARGET" == "beta" || "$TARGET" == "production" || "$TARGET" == "preview" ) && "$SOURCE_TEMPLATE" == "chat" ]]; then
             export agentNativePrebuiltDatabaseUrl="postgresql://build-only.invalid/agent_native"
           fi
-          build_args=(build --context "$BUILD_CONTEXT" --filter "$SOURCE_TEMPLATE")
           if [[ "$TARGET" == "preview" && "$DEPLOY" != "true" ]]; then
             # The PR build is intentionally secret-free. Offline mode keeps
             # Netlify CLI from querying site config with a deployment token.
-            build_args+=(--offline)
+            netlify build --context "$BUILD_CONTEXT" --filter "$SOURCE_TEMPLATE" --offline
+          else
+            # Keep the site-scoped response private and reuse it if the
+            # Netlify database endpoint is unavailable for this site.
+            umask 077
+            build_environment_file="$(mktemp "$RUNNER_TEMP/netlify-build-environment.XXXXXX")"
+            database_response_file="$(mktemp "$RUNNER_TEMP/netlify-site-database.XXXXXX")"
+            database_error_file="$(mktemp "$RUNNER_TEMP/netlify-site-database-error.XXXXXX")"
+            trap 'rm -f "$build_environment_file" "$database_response_file" "$database_error_file"' EXIT
+            netlify api getEnvVars \
+              --data "{\"account_id\":\"$NETLIFY_ACCOUNT_ID\",\"site_id\":\"$NETLIFY_SITE_ID\",\"scope\":\"builds\"}" \
+              > "$build_environment_file"
+            if [[ "$TARGET" == "production" && "$BUILD_CONTEXT" == "production" ]]; then
+              case "$SOURCE_TEMPLATE" in
+                analytics|clips|plan|crm|chat|'@agent-native/docs') ;;
+                *)
+                  # Prefer the owner endpoint. Some production sites do not
+                  # expose a Netlify-managed database, but do have a scoped
+                  # production DATABASE_URL in their build environment.
+                  if netlify api getSiteDatabase \
+                    --data "{\"site_id\":\"$NETLIFY_SITE_ID\",\"role\":\"netlifydb_owner\"}" \
+                    > "$database_response_file" 2> "$database_error_file"; then
+                    build_database_url="$(
+                      BUILD_CONTEXT="$BUILD_CONTEXT" node --experimental-strip-types scripts/netlify-migration-url.ts \
+                        < "$database_response_file"
+                    )"
+                  else
+                    if ! grep -Eq '^[[:space:]]*›[[:space:]]+JSONHTTPError: Not Found[[:space:]]*$' \
+                      "$database_error_file" "$database_response_file"; then
+                      database_error_label="$(
+                        cat "$database_error_file" "$database_response_file" |
+                          node --experimental-strip-types scripts/netlify-api-error.ts
+                      )"
+                      echo "::error::Netlify could not resolve the production database for $NETLIFY_SITE_ID ($database_error_label)."
+                      exit 1
+                    fi
+                    echo "Netlify returned 404 for the site database endpoint; using the site-scoped production build variable."
+                    build_database_url="$(
+                      BUILD_CONTEXT=production node --experimental-strip-types scripts/netlify-migration-url.ts \
+                        < "$build_environment_file"
+                    )"
+                  fi
+                  if [[ -z "$build_database_url" ]]; then
+                    echo "::error::Netlify did not provide a PostgreSQL build URL for $NETLIFY_SITE_ID."
+                    exit 1
+                  fi
+                  echo "::add-mask::$build_database_url"
+                  export DATABASE_URL="$build_database_url"
+                  ;;
+              esac
+            fi
+            # Fetch the site context separately so a Netlify extensions API
+            # outage cannot block the local prebuilt build.
+            build_options=(
+              --env-file "$build_environment_file"
+              --context "$BUILD_CONTEXT"
+              --filter "$SOURCE_TEMPLATE"
+            )
+            if [[ "$BUILD_CONTEXT" == "branch-deploy" ]]; then
+              build_options+=(--branch "$BUILD_BRANCH")
+            fi
+            node --experimental-strip-types scripts/netlify-prebuilt-build.ts "${build_options[@]}"
           fi
-          netlify "${build_args[@]}"
           unset ANALYTICS_DATABASE_URL_SECRET
 
       - name: Verify paired client and publish artifacts
@@ -833,9 +937,29 @@ jobs:
           steps.target.outputs.source_template == '@agent-native/docs'
         run: NODE_ENV=production NETLIFY=true timeout 180 node scripts/ssr-boot-smoke.mjs packages/docs
 
+      - name: Verify docs source is current immediately before Netlify pause
+        id: docs_pre_pause_freshness
+        if: >-
+          inputs.target == 'production' && inputs.deploy &&
+          inputs.deploy_mode == 'production' &&
+          (inputs.caller == 'docs' ||
+          steps.target.outputs.source_template == '@agent-native/docs')
+        uses: ./.docs-freshness-action/.github/actions/docs-source-freshness
+        with:
+          source-ref: ${{ steps.source.outputs.source_ref }}
+          fail-on-stale: "true"
+          live-site-id: ${{ steps.target.outputs.site_id }}
+          netlify-auth-token: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+
       - name: Pause automatic Netlify builds for production cutover
         id: pause
-        if: inputs.target == 'production' && inputs.deploy && inputs.deploy_mode == 'production'
+        if: >-
+          inputs.target == 'production' && inputs.deploy &&
+          inputs.deploy_mode == 'production' &&
+          ((inputs.caller != 'docs' &&
+          steps.target.outputs.source_template != '@agent-native/docs') ||
+          (steps.docs_pre_pause_freshness.outcome == 'success' &&
+          steps.docs_pre_pause_freshness.outputs.current == 'true'))
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ steps.target.outputs.site_id }}
@@ -937,6 +1061,7 @@ jobs:
           inputs.deploy_mode == 'production' &&
           steps.target.outputs.source_template == 'crm'
         env:
+          MIGRATION_DATABASE_URL_SECRET: ${{ secrets.NETLIFY_PREVIEW_DATABASE_URL_CRM }}
           BUILD_CONTEXT: ${{ inputs.build_context }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ steps.target.outputs.site_id }}
@@ -945,15 +1070,42 @@ jobs:
           : "${NETLIFY_AUTH_TOKEN:?NETLIFY_AUTH_TOKEN secret is required}"
           pnpm install --frozen-lockfile
 
-          migration_database_url="$(
-            netlify api getSiteDatabase \
-              --data "{\"site_id\":\"$NETLIFY_SITE_ID\",\"role\":\"netlifydb_owner\"}" |
-              BUILD_CONTEXT="$BUILD_CONTEXT" node --experimental-strip-types scripts/netlify-migration-url.ts
-          )"
+          umask 077
+          migration_environment_file="$(mktemp "$RUNNER_TEMP/netlify-crm-environment.XXXXXX")"
+          migration_response_file="$(mktemp "$RUNNER_TEMP/netlify-crm-database.XXXXXX")"
+          migration_error_file="$(mktemp "$RUNNER_TEMP/netlify-crm-database-error.XXXXXX")"
+          trap 'rm -f "$migration_environment_file" "$migration_response_file" "$migration_error_file"' EXIT
+          if netlify api getSiteDatabase \
+            --data "{\"site_id\":\"$NETLIFY_SITE_ID\",\"role\":\"netlifydb_owner\"}" \
+            > "$migration_response_file" 2> "$migration_error_file"; then
+            migration_database_url="$(
+              BUILD_CONTEXT="$BUILD_CONTEXT" node --experimental-strip-types scripts/netlify-migration-url.ts \
+                < "$migration_response_file"
+            )"
+          else
+            if ! grep -Eq '^[[:space:]]*›[[:space:]]+JSONHTTPError: Not Found[[:space:]]*$' \
+              "$migration_error_file" "$migration_response_file"; then
+              migration_error_label="$(
+                cat "$migration_error_file" "$migration_response_file" |
+                  node --experimental-strip-types scripts/netlify-api-error.ts
+              )"
+              echo "::error::Netlify could not resolve the production database for $NETLIFY_SITE_ID ($migration_error_label)."
+              exit 1
+            fi
+            netlify api getEnvVars \
+              --data "{\"account_id\":\"builder-io\",\"site_id\":\"$NETLIFY_SITE_ID\",\"scope\":\"builds\"}" \
+              > "$migration_environment_file"
+            migration_database_url="$(
+              BUILD_CONTEXT="$BUILD_CONTEXT" node --experimental-strip-types scripts/netlify-migration-url.ts \
+                < "$migration_environment_file"
+            )"
+          fi
+          migration_database_url="${MIGRATION_DATABASE_URL_SECRET:-$migration_database_url}"
           if [[ -z "$migration_database_url" ]]; then
             echo "::error::Netlify did not provide a PostgreSQL migration URL for $NETLIFY_SITE_ID."
             exit 1
           fi
+          echo "::add-mask::$migration_database_url"
           export DATABASE_URL="$migration_database_url"
 
           for attempt in 1 2 3; do
@@ -1022,6 +1174,7 @@ jobs:
           inputs.deploy_mode == 'production' &&
           steps.target.outputs.source_template == 'chat'
         env:
+          MIGRATION_DATABASE_URL_SECRET: ${{ secrets.NETLIFY_PREVIEW_DATABASE_URL_CHAT }}
           BUILD_CONTEXT: ${{ inputs.build_context }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ steps.target.outputs.site_id }}
@@ -1043,6 +1196,7 @@ jobs:
                 BUILD_CONTEXT="$BUILD_CONTEXT" node --experimental-strip-types scripts/netlify-migration-url.ts
             )"
           fi
+          migration_database_url="${MIGRATION_DATABASE_URL_SECRET:-$migration_database_url}"
           if [[ -z "$migration_database_url" ]]; then
             echo "::error::Netlify did not provide a PostgreSQL migration URL for $NETLIFY_SITE_ID."
             exit 1
@@ -1062,11 +1216,30 @@ jobs:
           echo "::error::Chat release migration failed after 3 attempts."
           exit 1
 
+      - name: Verify docs source is current immediately before Netlify unlock
+        id: docs_pre_unlock_freshness
+        if: >-
+          inputs.target == 'production' && inputs.deploy &&
+          inputs.deploy_mode == 'production' &&
+          (inputs.caller == 'docs' ||
+          steps.target.outputs.source_template == '@agent-native/docs')
+        uses: ./.docs-freshness-action/.github/actions/docs-source-freshness
+        with:
+          source-ref: ${{ steps.source.outputs.source_ref }}
+          fail-on-stale: "true"
+          live-site-id: ${{ steps.target.outputs.site_id }}
+          netlify-auth-token: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+
       - name: Unlock the published production deploy
         id: unlock
         if: >-
           (inputs.target == 'production' || inputs.target == 'beta') &&
-          inputs.deploy && inputs.deploy_mode == 'production'
+          inputs.deploy && inputs.deploy_mode == 'production' &&
+          (inputs.target != 'production' ||
+          (inputs.caller != 'docs' &&
+          steps.target.outputs.source_template != '@agent-native/docs') ||
+          (steps.docs_pre_unlock_freshness.outcome == 'success' &&
+          steps.docs_pre_unlock_freshness.outputs.current == 'true'))
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ steps.target.outputs.site_id }}
@@ -1475,50 +1648,19 @@ jobs:
           inputs.deploy_mode == 'production' &&
           steps.beta_pre_migration_freshness.outputs.current == 'true'
         env:
-          BETA_DATABASE_URL_SECRET: ${{ secrets[format('NETLIFY_PREVIEW_DATABASE_URL_{0}', steps.target.outputs.source_template)] }}
+          BETA_DATABASE_URL_SECRET: ${{ secrets[format('BETA_DATABASE_URL_{0}', steps.target.outputs.source_template)] }}
           BUILD_CONTEXT: production
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_MIGRATION_SITE_ID: ${{ steps.target.outputs.migration_site_id }}
+          NETLIFY_MIGRATION_SITE_ID: ${{ steps.target.outputs.site_id }}
           SOURCE_TEMPLATE: ${{ steps.target.outputs.source_template }}
         run: |
           set -euo pipefail
-          : "${NETLIFY_AUTH_TOKEN:?NETLIFY_AUTH_TOKEN secret is required}"
-          pnpm install --frozen-lockfile
-
-          migration_database_url="$(
-            netlify api getSiteDatabase \
-              --data "{\"site_id\":\"$NETLIFY_MIGRATION_SITE_ID\",\"role\":\"netlifydb_owner\"}" 2>/dev/null |
-              BUILD_CONTEXT="$BUILD_CONTEXT" node --experimental-strip-types scripts/netlify-migration-url.ts ||
-              true
-          )"
-          if [[ -z "$migration_database_url" ]]; then
-            migration_database_url="$(
-              netlify api getEnvVars \
-                --data "{\"account_id\":\"builder-io\",\"site_id\":\"$NETLIFY_MIGRATION_SITE_ID\"}" |
-                BUILD_CONTEXT="$BUILD_CONTEXT" node --experimental-strip-types scripts/netlify-migration-url.ts
-            )"
-          fi
-          if [[ "$migration_database_url" != postgres://* && "$migration_database_url" != postgresql://* ]]; then
-            migration_database_url="$BETA_DATABASE_URL_SECRET"
-          fi
-          if [[ "$migration_database_url" != postgres://* && "$migration_database_url" != postgresql://* ]]; then
-            if [[ "${{ inputs.smoke }}" != "true" ]]; then
-              echo "::error::A strict post-publish smoke check is required when no beta migration URL is exportable for $SOURCE_TEMPLATE."
-              exit 1
-            fi
-            case "$SOURCE_TEMPLATE" in
-              brain|factory)
-                echo "::warning::No exportable beta migration URL for $SOURCE_TEMPLATE; relying on the strict post-publish health, schema, and auth smoke check."
-                exit 0
-                ;;
-              @agent-native/docs)
-                echo "No application database migration is required for the docs beta site."
-                exit 0
-                ;;
-            esac
-            echo "::error::No beta PostgreSQL migration URL is available for $SOURCE_TEMPLATE."
+          : "${BETA_DATABASE_URL_SECRET:?BETA_DATABASE_URL_<APP> is required for this beta site}"
+          if [[ "$BETA_DATABASE_URL_SECRET" != postgres://* && "$BETA_DATABASE_URL_SECRET" != postgresql://* ]]; then
+            echo "::error::No beta PostgreSQL migration URL was configured for $SOURCE_TEMPLATE."
             exit 1
           fi
+          pnpm install --frozen-lockfile
+          migration_database_url="$BETA_DATABASE_URL_SECRET"
           export CONTEXT=production
           export DATABASE_URL="$migration_database_url"
 
@@ -1651,11 +1793,29 @@ jobs:
           });
           NODE
 
+      - name: Verify docs source is current immediately before upload
+        id: docs_freshness
+        if: >-
+          success() && inputs.target == 'production' &&
+          steps.target.outputs.source_template == '@agent-native/docs' &&
+          inputs.deploy &&
+          inputs.migration_only != true
+        uses: ./.docs-freshness-action/.github/actions/docs-source-freshness
+        with:
+          source-ref: ${{ steps.source.outputs.source_ref }}
+          fail-on-stale: "true"
+          live-site-id: ${{ steps.target.outputs.site_id }}
+          netlify-auth-token: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+
       - name: Upload the prebuilt deploy
         id: deploy
         if: >-
           inputs.deploy &&
-          (inputs.target != 'beta' || steps.beta_freshness.outputs.current == 'true')
+          (inputs.target != 'beta' || steps.beta_freshness.outputs.current == 'true') &&
+          (inputs.target != 'production' ||
+          steps.target.outputs.source_template != '@agent-native/docs' ||
+          (steps.docs_freshness.outcome == 'success' &&
+          steps.docs_freshness.outputs.current == 'true'))
         env:
           DEPLOY_MODE: ${{ inputs.deploy_mode }}
           FUNCTIONS_DIRECTORY: ${{ steps.directories.outputs.functions_directory }}
@@ -1722,7 +1882,7 @@ jobs:
       - name: Wait for the Netlify deploy to publish
         id: deploy_wait
         if: >-
-          inputs.deploy &&
+          inputs.deploy && steps.deploy.outputs.deploy_id != '' &&
           (inputs.target != 'beta' || steps.beta_freshness.outputs.current == 'true')
         env:
           DEPLOY_ID: ${{ steps.deploy.outputs.deploy_id }}
@@ -2895,7 +3055,8 @@ jobs:
 
       - name: Smoke-test the static docs deploy
         if: >-
-          inputs.deploy && steps.beta_freshness.outputs.current != 'false' &&
+          inputs.deploy && steps.deploy.outputs.deploy_id != '' &&
+          steps.beta_freshness.outputs.current != 'false' &&
           inputs.smoke && steps.target.outputs.source_template == '@agent-native/docs'
         env:
           DEPLOY_MODE: ${{ inputs.deploy_mode }}
@@ -2913,7 +3074,8 @@ jobs:
       - name: Purge the published Netlify cache
         if: >-
           (inputs.target == 'production' || inputs.target == 'beta') &&
-          inputs.deploy && inputs.deploy_mode == 'production' &&
+          inputs.deploy && steps.deploy.outputs.deploy_id != '' &&
+          inputs.deploy_mode == 'production' &&
           (inputs.target != 'beta' || steps.beta_freshness.outputs.current == 'true') &&
           success()
         env:
@@ -2953,7 +3115,8 @@ jobs:
 
       - name: Verify the deployed site still caches a miss
         if: >-
-          inputs.deploy && steps.beta_freshness.outputs.current != 'false' &&
+          inputs.deploy && steps.deploy.outputs.deploy_id != '' &&
+          steps.beta_freshness.outputs.current != 'false' &&
           inputs.smoke && inputs.deploy_mode == 'production' && success()
         env:
           HOST: ${{ steps.target.outputs.host }}
@@ -3034,7 +3197,10 @@ jobs:
           NODE
 
       - name: Lock the published production deploy
-        if: inputs.target == 'production' && inputs.deploy && inputs.deploy_mode == 'production' && success()
+        if: >-
+          inputs.target == 'production' && inputs.deploy &&
+          inputs.deploy_mode == 'production' &&
+          steps.deploy.outputs.deploy_id != '' && success()
         env:
           DEPLOY_ID: ${{ steps.deploy.outputs.deploy_id }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}

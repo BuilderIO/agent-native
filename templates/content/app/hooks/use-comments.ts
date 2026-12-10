@@ -2,11 +2,18 @@ import {
   useActionQuery,
   useActionMutation,
 } from "@agent-native/core/client/hooks";
+import type {
+  ContentDatabaseItem,
+  ContentDatabaseItemComments,
+} from "@shared/api";
+import type { CommentAnchorBlockType } from "@shared/comment-block-anchor";
+import type { CommentImage } from "@shared/comment-images";
 import {
+  isT3AgentMention,
   parseCommentMentions,
   type CommentMention,
 } from "@shared/comment-mentions";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQueryClient, type Query } from "@tanstack/react-query";
 
 import { useContentActionMutation } from "./use-content-action-mutation";
 
@@ -36,7 +43,28 @@ export interface Comment {
   anchor_prefix: string | null;
   anchor_suffix: string | null;
   anchor_start_offset: number | null;
+  /** Set on the root of a thread about one Property value. */
+  property_id?: string | null;
+  /** The Property's name and value when the thread started. */
+  property_name?: string | null;
+  property_value?: string | null;
+  /**
+   * The Collection that owns property_id, on a comment not yet saved, so
+   * retrying it targets the same Collection's Property. Saved rows omit it.
+   */
+  property_database_id?: string | null;
+  /**
+   * The Blocks field tab the thread sits in; null or absent is the page body.
+   * Replies carry their root's field.
+   */
+  field_id?: string | null;
+  /** The field's name when the thread started. */
+  field_name?: string | null;
+  /** Set on the root of a thread about a whole block, such as a video. */
+  block_id?: string | null;
+  block_type?: string | null;
   mentions: CommentMention[];
+  attachments?: CommentImage[];
   author_email: string;
   author_name: string | null;
   actorKind?: "human" | "agent" | null;
@@ -53,7 +81,47 @@ export interface Comment {
   author_model?: string | null;
   /** The thinking effort the writing run resolved, when one was recorded. */
   author_effort?: string | null;
+  /** The MCP host, such as `claude-code`, an outside agent posted it from. */
+  author_client?: string | null;
   mutation?: CommentMutationState;
+}
+
+/** What a Property thread targets, as it was when the thread started. */
+export interface CommentThreadProperty {
+  propertyId: string;
+  propertyName: string | null;
+  propertyValue: string | null;
+}
+
+/** The Blocks field tab a thread sits in, when it isn't the page body. */
+export interface CommentThreadField {
+  fieldId: string;
+  /** The field's name when the thread started; null until the save lands. */
+  fieldName: string | null;
+}
+
+/** The block a thread is about as a whole, in place of quoted text. */
+export interface CommentThreadBlock {
+  blockId: string;
+  blockType: string;
+}
+
+/**
+ * A thread on a Clip placed in the page, saved in Clips rather than with the
+ * page's own comments.
+ */
+export interface CommentThreadClip {
+  recordingId: string;
+  /** The thread's id in Clips. */
+  threadId: string;
+  /** The moment of the Clip's video the thread is at. */
+  videoTimestampMs: number;
+  /** Clips takes replies on this Clip from the reader. */
+  canComment: boolean;
+  /** Clips lets the reader resolve it: they wrote it, or own the Clip. */
+  canResolve: boolean;
+  /** Its replies in Clips, which can be more than the list brought. */
+  replyCount: number;
 }
 
 export interface CommentThread {
@@ -62,6 +130,12 @@ export interface CommentThread {
   prefix: string | null;
   suffix: string | null;
   startOffset: number | null;
+  /** Set when the thread is about one Property value, not body text. */
+  property?: CommentThreadProperty | null;
+  /** Set when the thread is in a Blocks field tab other than the body. */
+  field?: CommentThreadField | null;
+  block?: CommentThreadBlock | null;
+  clip?: CommentThreadClip | null;
   resolved: boolean;
   comments: Comment[];
 }
@@ -80,10 +154,12 @@ interface MutationContext {
 
 interface CreateMutationContext extends MutationContext {
   temporaryId: string;
+  rowCommentCounts: RowCommentCounts | null;
 }
 
 interface UpdateMutationContext extends MutationContext {
   before: Map<string, Comment>;
+  rowCommentCounts: RowCommentCounts | null;
 }
 
 export interface CreateCommentVariables {
@@ -91,12 +167,22 @@ export interface CreateCommentVariables {
   documentId: string;
   content: string;
   threadId?: string;
-  parentId?: string;
-  quotedText?: string;
-  anchorPrefix?: string;
-  anchorSuffix?: string;
-  anchorStartOffset?: number;
-  mentions?: string;
+  parentId?: string | undefined;
+  quotedText?: string | undefined;
+  anchorPrefix?: string | undefined;
+  anchorSuffix?: string | undefined;
+  anchorStartOffset?: number | undefined;
+  /** Starts a thread on this Property instead of on quoted text. */
+  propertyId?: string;
+  /** The Collection that owns propertyId. */
+  databaseId?: string | undefined;
+  /** Starts a thread in this Blocks field's tab instead of the body. */
+  fieldId?: string;
+  /** Starts a thread on this whole block instead of on quoted text. */
+  blockId?: string;
+  blockType?: CommentAnchorBlockType;
+  mentions?: string | undefined;
+  attachments?: CommentImage[] | undefined;
 }
 
 export interface EditCommentVariables {
@@ -104,6 +190,7 @@ export interface EditCommentVariables {
   documentId: string;
   content: string;
   mentions?: string;
+  attachments?: CommentImage[];
 }
 
 export interface ResolveCommentVariables {
@@ -136,6 +223,7 @@ type ActiveCommentOperation =
       targetId: string;
       content: string;
       mentions?: CommentMention[];
+      attachments?: CommentImage[];
     }
   | {
       operationId: string;
@@ -168,6 +256,146 @@ function documentOperations(
     byDocument.set(documentId, operations);
   }
   return operations;
+}
+
+interface StoredUnconfirmedComment {
+  operationId: string;
+  email: string;
+  comment: Comment;
+}
+
+interface StoredUnconfirmedComments {
+  version: 1;
+  comments: StoredUnconfirmedComment[];
+}
+
+const UNCONFIRMED_COMMENTS_VERSION = 1;
+const MAX_UNCONFIRMED_COMMENTS = 20;
+
+export function unconfirmedCommentsStorageKey(documentId: string) {
+  return `content-unconfirmed-comments:${JSON.stringify({ version: UNCONFIRMED_COMMENTS_VERSION, documentId })}`;
+}
+
+function isStoredUnconfirmedComment(
+  value: unknown,
+  documentId: string,
+): value is StoredUnconfirmedComment {
+  if (!value || typeof value !== "object") return false;
+  const entry = value as Partial<StoredUnconfirmedComment>;
+  const comment = entry.comment as Partial<Comment> | undefined;
+  return (
+    typeof entry.operationId === "string" &&
+    typeof entry.email === "string" &&
+    !!comment &&
+    typeof comment === "object" &&
+    comment.id === `optimistic-${entry.operationId}` &&
+    comment.thread_id === comment.id &&
+    comment.document_id === documentId &&
+    comment.parent_id === null &&
+    typeof comment.content === "string" &&
+    Array.isArray(comment.mentions)
+  );
+}
+
+function readUnconfirmedComments(
+  documentId: string,
+): StoredUnconfirmedComment[] {
+  if (typeof window === "undefined") return [];
+  let parsed: Partial<StoredUnconfirmedComments> | null;
+  try {
+    const raw = window.localStorage.getItem(
+      unconfirmedCommentsStorageKey(documentId),
+    );
+    parsed =
+      raw === null
+        ? null
+        : (JSON.parse(raw) as Partial<StoredUnconfirmedComments>);
+  } catch {
+    // coercion-ok: blocked or unreadable storage has no unconfirmed comment to bring back
+    return [];
+  }
+  if (
+    parsed?.version !== UNCONFIRMED_COMMENTS_VERSION ||
+    !Array.isArray(parsed.comments)
+  ) {
+    return [];
+  }
+  return parsed.comments.filter((entry) =>
+    isStoredUnconfirmedComment(entry, documentId),
+  );
+}
+
+function writeUnconfirmedComments(
+  documentId: string,
+  comments: StoredUnconfirmedComment[],
+) {
+  if (typeof window === "undefined") return;
+  const key = unconfirmedCommentsStorageKey(documentId);
+  const record: StoredUnconfirmedComments = {
+    version: UNCONFIRMED_COMMENTS_VERSION,
+    comments: comments.slice(-MAX_UNCONFIRMED_COMMENTS),
+  };
+  try {
+    if (comments.length === 0) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, JSON.stringify(record));
+  } catch {
+    // coercion-ok: full or blocked storage keeps the unconfirmed card for this visit only
+  }
+}
+
+function rememberUnconfirmedComment(
+  operation: Extract<ActiveCommentOperation, { kind: "create" }>,
+  email: string | null | undefined,
+) {
+  const author = email?.trim().toLowerCase();
+  const { mutation: _mutation, ...comment } = operation.comment;
+  if (!author || comment.parent_id !== null) return;
+  writeUnconfirmedComments(comment.document_id, [
+    ...readUnconfirmedComments(comment.document_id).filter(
+      (entry) => entry.operationId !== operation.operationId,
+    ),
+    { operationId: operation.operationId, email: author, comment },
+  ]);
+}
+
+function forgetUnconfirmedComment(documentId: string, operationId: string) {
+  const stored = readUnconfirmedComments(documentId);
+  if (!stored.some((entry) => entry.operationId === operationId)) return;
+  writeUnconfirmedComments(
+    documentId,
+    stored.filter((entry) => entry.operationId !== operationId),
+  );
+}
+
+const recoveredByClient = new WeakMap<object, Set<string>>();
+
+function recoverUnconfirmedComments(
+  queryClient: ReturnType<typeof useQueryClient>,
+  documentId: string,
+  email: string | null | undefined,
+) {
+  const author = email?.trim().toLowerCase();
+  if (!author) return;
+  let recovered = recoveredByClient.get(queryClient);
+  if (!recovered) {
+    recovered = new Set();
+    recoveredByClient.set(queryClient, recovered);
+  }
+  const key = JSON.stringify([author, documentId]);
+  if (recovered.has(key)) return;
+  recovered.add(key);
+  const operations = documentOperations(queryClient, documentId);
+  for (const entry of readUnconfirmedComments(documentId)) {
+    if (entry.email !== author || operations.has(entry.operationId)) continue;
+    operations.set(entry.operationId, {
+      operationId: entry.operationId,
+      sequence: nextOperationSequence++,
+      kind: "create",
+      status: "error",
+      ambiguous: true,
+      comment: entry.comment,
+    });
+  }
 }
 
 function mutationState(
@@ -268,6 +496,7 @@ function applyOperationOverlays(
             ...comment,
             content: operation.content,
             mentions: operation.mentions ?? comment.mentions,
+            attachments: operation.attachments ?? comment.attachments,
             mutation: mutationState(operation),
           }
         : {
@@ -341,6 +570,158 @@ function invalidateDocumentComments(
   });
 }
 
+/**
+ * Collection reads whose loaded rows include this Page, so a change to its
+ * Comments can refresh the row's comment count.
+ */
+export function collectionRowsShowingDocumentFilter(documentId: string) {
+  return {
+    queryKey: ["action"],
+    predicate: (query: Query) => {
+      const name = query.queryKey[1];
+      if (
+        name !== "get-content-database" &&
+        name !== "query-content-database-items"
+      ) {
+        return false;
+      }
+      const items = (query.state.data as { items?: unknown } | undefined)
+        ?.items;
+      return (
+        Array.isArray(items) &&
+        items.some(
+          (item: { document?: { id?: unknown } } | null) =>
+            item?.document?.id === documentId,
+        )
+      );
+    },
+  };
+}
+
+function invalidateCollectionRowsShowingDocument(
+  queryClient: ReturnType<typeof useQueryClient>,
+  documentId: string,
+) {
+  return queryClient.invalidateQueries({
+    ...collectionRowsShowingDocumentFilter(documentId),
+    refetchType: "active",
+  });
+}
+
+interface RowCommentCountChange {
+  documentId: string;
+  propertyId: string | null;
+  threadId: string;
+  delta: 1 | -1;
+}
+
+interface ChangedCollectionRead {
+  queryHash: string;
+  dataUpdatedAt: number;
+}
+
+interface RowCommentCounts {
+  change: RowCommentCountChange;
+  reads: ChangedCollectionRead[];
+}
+
+function shiftedRowComments(
+  comments: ContentDatabaseItemComments | undefined,
+  { propertyId, threadId, delta }: RowCommentCountChange,
+): ContentDatabaseItemComments | undefined {
+  const open = Math.max(0, (comments?.open ?? 0) + delta);
+  if (open === 0) return undefined;
+  if (!propertyId) return { open, properties: { ...comments?.properties } };
+  const property = comments?.properties[propertyId];
+  const otherProperties = Object.fromEntries(
+    Object.entries(comments?.properties ?? {}).filter(
+      ([id]) => id !== propertyId,
+    ),
+  );
+  const propertyOpen = Math.max(0, (property?.open ?? 0) + delta);
+  if (propertyOpen === 0) return { open, properties: otherProperties };
+  return {
+    open,
+    properties: {
+      ...otherProperties,
+      [propertyId]: {
+        open: propertyOpen,
+        latestThreadId:
+          delta > 0 ? threadId : (property?.latestThreadId ?? threadId),
+      },
+    },
+  };
+}
+
+function withShiftedRowComments(
+  item: ContentDatabaseItem,
+  change: RowCommentCountChange,
+): ContentDatabaseItem {
+  const { comments: _comments, ...row } = item;
+  const comments = shiftedRowComments(item.comments, change);
+  return comments ? { ...row, comments } : row;
+}
+
+function shiftRowCommentCounts(
+  queryClient: ReturnType<typeof useQueryClient>,
+  change: RowCommentCountChange,
+  unreadSince?: readonly ChangedCollectionRead[],
+): ChangedCollectionRead[] {
+  const queryCache = queryClient.getQueryCache();
+  const queries = unreadSince
+    ? unreadSince.flatMap(({ queryHash, dataUpdatedAt }) => {
+        const query = queryCache.get(queryHash);
+        return query?.state.dataUpdatedAt === dataUpdatedAt ? [query] : [];
+      })
+    : queryCache.findAll(
+        collectionRowsShowingDocumentFilter(change.documentId),
+      );
+  const reads: ChangedCollectionRead[] = [];
+  for (const query of queries) {
+    const current = query.state.data as
+      | { items?: ContentDatabaseItem[] }
+      | undefined;
+    if (!current?.items) continue;
+    const items = current.items.map((item) =>
+      item.document.id === change.documentId
+        ? withShiftedRowComments(item, change)
+        : item,
+    );
+    const stale = query.state.isInvalidated;
+    const { dataUpdatedAt } = query.state;
+    queryClient.setQueryData(
+      query.queryKey,
+      { ...current, items },
+      { updatedAt: dataUpdatedAt },
+    );
+    if (stale) query.invalidate();
+    reads.push({ queryHash: query.queryHash, dataUpdatedAt });
+  }
+  return reads;
+}
+
+async function changeRowCommentCounts(
+  queryClient: ReturnType<typeof useQueryClient>,
+  change: RowCommentCountChange,
+): Promise<RowCommentCounts> {
+  await queryClient.cancelQueries(
+    collectionRowsShowingDocumentFilter(change.documentId),
+  );
+  return { change, reads: shiftRowCommentCounts(queryClient, change) };
+}
+
+function undoRowCommentCounts(
+  queryClient: ReturnType<typeof useQueryClient>,
+  { change, reads }: RowCommentCounts,
+) {
+  shiftRowCommentCounts(
+    queryClient,
+    { ...change, delta: change.delta > 0 ? -1 : 1 },
+    reads,
+  );
+  void invalidateCollectionRowsShowingDocument(queryClient, change.documentId);
+}
+
 function groupCommentThreads(data: unknown): CommentThread[] {
   const raw =
     data && typeof data === "object" && "comments" in data
@@ -367,6 +748,22 @@ function groupCommentThreads(data: unknown): CommentThread[] {
           typeof comment.anchor_start_offset === "number"
             ? comment.anchor_start_offset
             : null,
+        property: comment.property_id
+          ? {
+              propertyId: comment.property_id,
+              propertyName: comment.property_name ?? null,
+              propertyValue: comment.property_value ?? null,
+            }
+          : null,
+        field: comment.field_id
+          ? {
+              fieldId: comment.field_id,
+              fieldName: comment.field_name ?? null,
+            }
+          : null,
+        block: comment.block_id
+          ? { blockId: comment.block_id, blockType: comment.block_type ?? "" }
+          : null,
         resolved: !!comment.resolved,
         comments: [],
       });
@@ -378,8 +775,14 @@ function groupCommentThreads(data: unknown): CommentThread[] {
   return Array.from(threadMap.values());
 }
 
-export function useComments(documentId: string | null) {
+export function useComments(
+  documentId: string | null,
+  currentUserEmail?: string | null,
+) {
   const queryClient = useQueryClient();
+  if (documentId) {
+    recoverUnconfirmedComments(queryClient, documentId, currentUserEmail);
+  }
   return useActionQuery<CommentThread[]>(
     "list-comments",
     documentId ? { documentId } : undefined,
@@ -422,10 +825,19 @@ export function useCreateComment(author: CommentAuthor = {}) {
         anchor_prefix: variables.anchorPrefix ?? null,
         anchor_suffix: variables.anchorSuffix ?? null,
         anchor_start_offset: variables.anchorStartOffset ?? null,
+        property_id: variables.propertyId ?? null,
+        property_name: null,
+        property_value: null,
+        property_database_id: variables.databaseId ?? null,
+        field_id: variables.fieldId ?? null,
+        field_name: null,
+        block_id: variables.blockId ?? null,
+        block_type: variables.blockType ?? null,
         mentions:
           variables.mentions === undefined
             ? []
             : parseCommentMentions(variables.mentions),
+        attachments: variables.attachments ?? [],
         author_email: author.email?.trim() ?? "",
         author_name: authorName(author),
         actorKind: "human",
@@ -450,13 +862,22 @@ export function useCreateComment(author: CommentAuthor = {}) {
           optimistic,
         ]),
       );
+      const rowCommentCounts = variables.parentId
+        ? null
+        : await changeRowCommentCounts(queryClient, {
+            documentId: variables.documentId,
+            propertyId: variables.propertyId ?? null,
+            threadId: optimistic.thread_id,
+            delta: 1,
+          });
       return {
         operationId,
         queryKey,
         temporaryId,
+        rowCommentCounts,
       } satisfies CreateMutationContext;
     },
-    onSuccess: (result, _variables, rawContext) => {
+    onSuccess: (result, variables, rawContext) => {
       const context = rawContext as CreateMutationContext | undefined;
       if (!context) return;
       const operations = documentOperations(
@@ -465,6 +886,10 @@ export function useCreateComment(author: CommentAuthor = {}) {
       );
       const operation = operations.get(context.operationId);
       operations.delete(context.operationId);
+      forgetUnconfirmedComment(
+        context.queryKey[2].documentId,
+        context.operationId,
+      );
       queryClient.setQueryData<CommentListResponse>(
         context.queryKey,
         (response) =>
@@ -491,6 +916,25 @@ export function useCreateComment(author: CommentAuthor = {}) {
           }),
       );
       void invalidateDocumentComments(queryClient, context.queryKey);
+      if (
+        variables.mentions !== undefined &&
+        parseCommentMentions(variables.mentions).some(isT3AgentMention)
+      ) {
+        void queryClient.invalidateQueries({
+          queryKey: [
+            "action",
+            "list-t3-agent-requests",
+            { documentId: context.queryKey[2].documentId },
+          ],
+          exact: true,
+        });
+      }
+      if (!variables.parentId) {
+        void invalidateCollectionRowsShowingDocument(
+          queryClient,
+          context.queryKey[2].documentId,
+        );
+      }
     },
     onError: (error, _variables, rawContext) => {
       const context = rawContext as CreateMutationContext | undefined;
@@ -502,14 +946,20 @@ export function useCreateComment(author: CommentAuthor = {}) {
       );
       const operation = operations.get(context.operationId);
       if (ambiguous && operation?.kind === "create") {
-        operations.set(context.operationId, {
+        const unconfirmed = {
           ...operation,
-          status: "error",
+          status: "error" as const,
           error,
           ambiguous: true,
-        });
+        };
+        operations.set(context.operationId, unconfirmed);
+        rememberUnconfirmedComment(unconfirmed, author.email);
       } else {
         operations.delete(context.operationId);
+        forgetUnconfirmedComment(
+          context.queryKey[2].documentId,
+          context.operationId,
+        );
       }
       queryClient.setQueryData<CommentListResponse>(
         context.queryKey,
@@ -538,6 +988,9 @@ export function useCreateComment(author: CommentAuthor = {}) {
           ),
       );
       void invalidateDocumentComments(queryClient, context.queryKey);
+      if (context.rowCommentCounts) {
+        undoRowCommentCounts(queryClient, context.rowCommentCounts);
+      }
     },
   });
 
@@ -564,6 +1017,7 @@ export function useCreateComment(author: CommentAuthor = {}) {
     );
     if (matches.length === 1) {
       operations.delete(operationId);
+      forgetUnconfirmedComment(documentId, operationId);
       queryClient.setQueryData<CommentListResponse>(queryKey, (response) =>
         updateComments(response, (comments) =>
           comments.filter(({ id }) => id !== optimistic.id),
@@ -644,6 +1098,7 @@ function useOptimisticCommentUpdate<
               editVariables.mentions === undefined
                 ? undefined
                 : parseCommentMentions(editVariables.mentions),
+            attachments: editVariables.attachments,
           });
         } else {
           const resolveVariables = variables as ResolveCommentVariables;
@@ -668,10 +1123,25 @@ function useOptimisticCommentUpdate<
             ),
           ),
         );
+        const root = [...before.values()].find(({ parent_id }) => !parent_id);
+        const resolved =
+          kind === "resolve"
+            ? (variables as ResolveCommentVariables).resolved
+            : undefined;
+        const rowCommentCounts =
+          root && resolved !== undefined && Boolean(root.resolved) !== resolved
+            ? await changeRowCommentCounts(queryClient, {
+                documentId: variables.documentId,
+                propertyId: root.property_id ?? null,
+                threadId: root.thread_id,
+                delta: resolved ? -1 : 1,
+              })
+            : null;
         return {
           operationId,
           queryKey,
           before,
+          rowCommentCounts,
         } satisfies UpdateMutationContext;
       },
       onSuccess: (_result, _variables, rawContext) => {
@@ -711,6 +1181,8 @@ function useOptimisticCommentUpdate<
                         ...comment,
                         content: operation.content,
                         mentions: operation.mentions ?? comment.mentions,
+                        attachments:
+                          operation.attachments ?? comment.attachments,
                       }
                     : { ...comment, resolved: operation.resolved };
                 return comment.mutation?.operationId === context.operationId
@@ -720,6 +1192,12 @@ function useOptimisticCommentUpdate<
             ),
         );
         void invalidateDocumentComments(queryClient, context.queryKey);
+        if (kind === "resolve") {
+          void invalidateCollectionRowsShowingDocument(
+            queryClient,
+            context.queryKey[2].documentId,
+          );
+        }
       },
       onError: (error, _variables, rawContext) => {
         const context = rawContext as UpdateMutationContext | undefined;
@@ -737,6 +1215,17 @@ function useOptimisticCommentUpdate<
             error,
           });
         }
+        const { rowCommentCounts } = context;
+        const rootResolved = () =>
+          rowCommentCounts &&
+          commentsFrom(
+            queryClient.getQueryData<CommentListResponse>(context.queryKey),
+          ).find(
+            (comment) =>
+              comment.thread_id === rowCommentCounts.change.threadId &&
+              !comment.parent_id,
+          )?.resolved;
+        const resolvedBeforeRestore = rootResolved();
         queryClient.setQueryData<CommentListResponse>(
           context.queryKey,
           (response) =>
@@ -756,7 +1245,10 @@ function useOptimisticCommentUpdate<
                     ? comment.content === operation.content &&
                       (operation.mentions === undefined ||
                         JSON.stringify(comment.mentions) ===
-                          JSON.stringify(operation.mentions))
+                          JSON.stringify(operation.mentions)) &&
+                      (operation.attachments === undefined ||
+                        JSON.stringify(comment.attachments) ===
+                          JSON.stringify(operation.attachments))
                     : comment.resolved === operation.resolved;
                 if (newerSameKind || !stillOwnsFields) return comment;
                 const restored =
@@ -765,6 +1257,7 @@ function useOptimisticCommentUpdate<
                         ...comment,
                         content: prior.content,
                         mentions: prior.mentions,
+                        attachments: prior.attachments,
                       }
                     : { ...comment, resolved: prior.resolved };
                 return {
@@ -783,6 +1276,15 @@ function useOptimisticCommentUpdate<
             ),
         );
         void invalidateDocumentComments(queryClient, context.queryKey);
+        if (!rowCommentCounts) return;
+        if (rootResolved() !== resolvedBeforeRestore) {
+          undoRowCommentCounts(queryClient, rowCommentCounts);
+        } else {
+          void invalidateCollectionRowsShowingDocument(
+            queryClient,
+            rowCommentCounts.change.documentId,
+          );
+        }
       },
     },
   );
@@ -798,6 +1300,7 @@ export function useEditComment() {
         variables.mentions === undefined
           ? comment.mentions
           : parseCommentMentions(variables.mentions),
+      attachments: variables.attachments ?? comment.attachments,
       updated_at: new Date().toISOString(),
     }),
   );
@@ -817,14 +1320,30 @@ export function useResolveComment() {
   );
 }
 
+/** Deleting a thread's first comment deletes the thread. */
 export function useDeleteComment() {
+  const queryClient = useQueryClient();
   return useContentActionMutation<
-    { ok: boolean },
+    { ok: boolean; deletedIds?: string[] },
     { id: string; documentId: string }
   >("delete-comment", {
+    // Gone at once rather than after the refetch the invalidation starts.
+    onSuccess: (data, { id, documentId }) => {
+      const deleted = new Set(data.deletedIds ?? [id]);
+      queryClient.setQueryData<CommentListResponse>(
+        commentQueryKey(documentId),
+        (response) =>
+          response === undefined
+            ? response
+            : updateComments(response, (comments) =>
+                comments.filter((comment) => !deleted.has(comment.id)),
+              ),
+      );
+    },
     invalidates: (_data, { documentId }) => [
       commentQueryKey(documentId),
       ["action", "list-comment-ai-requests", { documentId }],
+      collectionRowsShowingDocumentFilter(documentId),
     ],
   });
 }

@@ -3,6 +3,150 @@
 All notable user-facing changes to Agent-Native Calendar are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-11-30
+
+### Improved
+
+- Calendar loads faster when opening the app
+
+## 2026-11-29
+
+### Added
+
+- List Google Calendar IDs in agent chat using a Google account you shared from Dispatch.
+
+## 2026-11-26
+
+### Fixed
+
+- Apps and agents reading events page by page no longer skip an event when calendars are in different time zones, and see a failed workspace calendar connection as an error instead of an empty calendar.
+
+## 2026-11-24
+
+### Improved
+
+- Week navigation reuses cached events and refreshes calendar changes in the background.
+
+### Fixed
+
+- Calendar keeps saved events visible and retries when Google limits requests.
+
+## 2026-11-23
+
+### Added
+
+- People who book you now get a reminder email before the meeting, 1 day before by default. Change it to 1 hour before, or turn it off, under Reminder email in each booking link's settings. Agents can set it too.
+
+## 2026-11-22
+
+### Added
+
+- Copy a single-use link from a booking link's menu: it takes exactly one booking, then tells anyone else who opens it to ask for a new one. Agents can make, list and revoke single-use links too.
+
+## 2026-11-20
+
+### Added
+
+- Describe what each connected Google account and calendar feed is for, from its color menu in the sidebar. Calendar's agent and outside agents read the description to put new events on the right calendar.
+
+## 2026-11-19
+
+### Added
+
+- Claude, ChatGPT and other outside agents connected to Calendar can now find a time, search events and people, delete events and manage booking links directly, asking you to approve deletes, emails and booking-link changes first.
+
+### Improved
+
+- Signing in with Google asks for calendar access on the same screen, so your calendar is connected as soon as you sign in.
+
+## 2026-11-18
+
+### Added
+
+- New hosted signups now set up a Builder account automatically, so AI features are ready on first load.
+
+## 2026-11-09
+
+### Improved
+
+- More save failures now say why, such as being offline or lacking permission.
+
+## 2026-11-05
+
+### Improved
+
+- Failed saves now show a clear error message instead of failing silently.
+
+### Fixed
+
+- Preserve event seconds and milliseconds when using a time zone.
+
+## 2026-11-04
+
+### Improved
+
+- The agent finds the right Calendar action more often when you talk about meetings, rescheduling, or booking pages in your own words.
+
+## 2026-11-03
+
+### Fixed
+
+- Calendar shows available events and avoids an incorrect 'Connect Google' prompt when a connected account has a temporary sign-in problem.
+- Events the agent creates now land at the time you asked for in your Calendar timezone instead of shifting by your UTC offset.
+- Find a time now counts events from all your connected Google accounts as busy time.
+
+## 2026-10-29
+
+### Improved
+
+- Sharing is one panel: invite people and your organization's agents from one field, see everyone with access in one list, and find Copy link and Send to at the bottom.
+
+## 2026-10-27
+
+### Fixed
+
+- Calendar keeps successful invitation rules applied while another rule is retried.
+
+## 2026-10-26
+
+### Improved
+
+- Calendar event rules can use OpenAI when Jev is unavailable.
+
+## 2026-10-25
+
+### Fixed
+
+- Moving one event in a recurring series keeps the series on the right weekday after a time-zone change and at the right local time across daylight-saving changes
+
+## 2026-10-22
+
+### Added
+
+- Outside assistants can open invite drafts in Calendar for review, with approval required before deleting all drafts.
+
+### Improved
+
+- Approval links from a connected agent, such as Claude Code, now open the review inside the app, in its own theme.
+
+## 2026-10-21
+
+### Fixed
+
+- Calendar skips notification approval for solo events while preserving it for guest invitations and cancellations.
+
+## 2026-10-19
+
+### Changed
+
+- Apps no longer keep server functions and databases warm by default; set `AGENT_NATIVE_ENABLE_KEEP_WARM=1` to opt in.
+
+## 2026-10-16
+
+### Improved
+
+- Booking links show localized visibility badges.
+
 ## 2026-10-08
 
 ### Added

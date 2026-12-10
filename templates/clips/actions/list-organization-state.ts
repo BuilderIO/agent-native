@@ -13,6 +13,7 @@ import {
   eq,
   isNotNull,
   isNull,
+  not,
   notExists,
   or,
   sql,
@@ -24,6 +25,8 @@ import {
   agentRecordingAccessFilter,
   isAgentRecordingCaller,
 } from "../server/lib/agent-recording-access.js";
+import { uploadFromTrashedPage } from "../server/lib/content-uploads.js";
+import { recordingExpiryQuery } from "../server/lib/recording-expiry-query.js";
 import {
   getActiveOrganizationId,
   getCurrentOwnerEmail,
@@ -55,6 +58,7 @@ export default defineAction({
       ),
   }),
   http: { method: "GET" },
+  mcpTool: "search",
   run: async (args, ctx) => {
     const db = await Promise.resolve(getDb());
     const ownerEmail = getCurrentOwnerEmail();
@@ -96,6 +100,8 @@ export default defineAction({
           brandColor: schema.organizationSettings.brandColor,
           brandLogoUrl: schema.organizationSettings.brandLogoUrl,
           defaultVisibility: schema.organizationSettings.defaultVisibility,
+          enforceDefaultVisibility:
+            schema.organizationSettings.enforceDefaultVisibility,
         })
         .from(organizations)
         .leftJoin(
@@ -174,8 +180,10 @@ export default defineAction({
             ),
             eq(schema.recordings.organizationId, organizationId),
             isNotNull(schema.recordings.folderId),
+            recordingExpiryQuery(ownerEmail).available,
             isNull(schema.recordings.archivedAt),
             isNull(schema.recordings.trashedAt),
+            not(uploadFromTrashedPage()),
             notExists(
               db
                 .select({ one: sql`1` })
@@ -224,6 +232,7 @@ export default defineAction({
         brandColor: org.brandColor ?? "#18181B",
         brandLogoUrl: org.brandLogoUrl ?? null,
         defaultVisibility: org.defaultVisibility ?? "public",
+        enforceDefaultVisibility: org.enforceDefaultVisibility ?? false,
         createdAt: Number(org.createdAt),
       },
       members: membersWithProfiles,

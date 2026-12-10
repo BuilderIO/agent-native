@@ -1,3 +1,4 @@
+import { memoizeByContent } from "./memoize-by-content.js";
 import {
   breakpointUpperBoundPx,
   maxWidthOverridesForStem,
@@ -99,6 +100,7 @@ export function isSafeBreakpointCssProperty(property: string): boolean {
 const OPEN_RE = /<style\b(?=[^>]*\bdata-agent-native-breakpoints\b)[^>]*>/i;
 
 export function extractManagedBreakpointCss(html: string): string | null {
+  if (!html.includes("data-agent-native-breakpoints")) return null;
   const openMatch = OPEN_RE.exec(html);
   if (!openMatch) return null;
   const bodyStart = openMatch.index + openMatch[0].length;
@@ -170,7 +172,10 @@ export function parseBreakpointMediaCss(css: string): BreakpointMediaModel {
         const colon = declaration.indexOf(":");
         if (colon <= 0) continue;
         const property = declaration.slice(0, colon).trim();
-        const value = declaration.slice(colon + 1).trim();
+        const value = declaration
+          .slice(colon + 1)
+          .replace(/!\s*important\s*$/i, "")
+          .trim();
         if (!isSafeBreakpointCssProperty(property)) continue;
         if (!isSafeBreakpointCssValueForProperty(property, value)) continue;
         const bucketKey = String(maxWidthPx);
@@ -204,8 +209,10 @@ export function serializeBreakpointMediaModel(
         a.localeCompare(b),
       );
       if (properties.length === 0) continue;
+      // Base styles are inline, and an inline declaration beats any
+      // non-important rule, so an override without !important never renders.
       const lines = properties.map(
-        (property) => `    ${property}: ${declarations[property]};`,
+        (property) => `    ${property}: ${declarations[property]} !important;`,
       );
       const attrSelector = `[data-agent-native-node-id="${escAttr(nodeId)}"]`;
       rules.push(
@@ -274,13 +281,21 @@ export function removeBreakpointMediaDeclaration(
   return injectManagedBreakpointCss(html, serializeBreakpointMediaModel(model));
 }
 
+const parsedBreakpointMediaByHtml = memoizeByContent(
+  16,
+  (html: string): BreakpointMediaModel | null => {
+    const css = extractManagedBreakpointCss(html);
+    if (css === null) return null;
+    return parseBreakpointMediaCss(css);
+  },
+);
+
 export function getBreakpointMediaDeclarations(
   html: string,
   nodeId?: string | null,
 ): BreakpointMediaDeclaration[] {
-  const css = extractManagedBreakpointCss(html);
-  if (css === null) return [];
-  const model = parseBreakpointMediaCss(css);
+  const model = parsedBreakpointMediaByHtml(html);
+  if (model === null) return [];
   const declarations: BreakpointMediaDeclaration[] = [];
   for (const bucketKey of Object.keys(model)) {
     const maxWidthPx = Number.parseInt(bucketKey, 10);

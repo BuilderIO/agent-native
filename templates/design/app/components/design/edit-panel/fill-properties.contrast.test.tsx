@@ -15,21 +15,13 @@ import type { ElementInfo } from "../types";
 import { FillProperties } from "./fill-properties";
 import type { TextContrastContext } from "./text-contrast";
 
+vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/client/hooks")>()),
+  useActionQuery: () => ({ data: undefined, error: null, isLoading: false }),
+}));
+
 vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
-}));
-
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: unknown }) => children as never,
-  TooltipTrigger: ({ children }: { children?: unknown }) => children as never,
-  TooltipContent: () => null,
-  TooltipProvider: ({ children }: { children?: unknown }) => children as never,
-}));
-
-vi.mock("@/components/ui/popover", () => ({
-  Popover: ({ children }: { children?: unknown }) => children as never,
-  PopoverTrigger: ({ children }: { children?: unknown }) => children as never,
-  PopoverContent: () => null,
 }));
 
 vi.mock("../inspector", () => ({

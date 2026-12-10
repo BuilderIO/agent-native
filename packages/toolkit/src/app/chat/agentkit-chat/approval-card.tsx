@@ -1,7 +1,14 @@
 import type { AgentApprovalRequest } from "@agent-native/agentkit/protocol";
 import { useT } from "@agent-native/core/client/i18n";
-import { IconShieldCheck } from "@tabler/icons-react";
+import { useState } from "react";
 
+import {
+  ApprovalCard,
+  approvalDescription,
+  approvalQuestion,
+  approvalRequestKind,
+  type ApprovalCardAction,
+} from "../../agentkit/react/approval-card.js";
 import { AgentApprovalPrompt } from "../../agentkit/react/components.js";
 import {
   useAgentKit,
@@ -10,72 +17,19 @@ import {
   useAgentThread,
   type AgentKitRenderProps,
 } from "../../agentkit/react/context.js";
-import { ActionCard } from "../chat/widgets/ActionCard.js";
-import { compactOutlineButtonClassName } from "../components/ui/button-classes.js";
-import { SESSION_REPLAY_MASK_PROPS } from "../session-replay-privacy.js";
 
 type ApprovalSlotProps = AgentKitRenderProps<AgentApprovalRequest> & {
   runId: string;
 };
 
-function safeToolName(request: AgentApprovalRequest): string | undefined {
-  const value = request.metadata?.toolName;
-  if (
-    typeof value !== "string" ||
-    !/^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$/.test(value)
-  ) {
-    return undefined;
-  }
-  return value.replace(/[._:-]+/g, " ");
-}
-
-function safeTarget(value: unknown): string | undefined {
-  if (
-    typeof value !== "string" ||
-    !/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(value)
-  ) {
-    return undefined;
-  }
-  return value;
-}
-
-function safeReleaseSummary(
-  request: AgentApprovalRequest,
-  t: ReturnType<typeof useT>,
-): string | undefined {
-  const toolName = safeToolName(request);
-  const metadataInput = request.metadata?.input;
-  if (
-    !toolName?.includes("release") ||
-    !metadataInput ||
-    typeof metadataInput !== "object" ||
-    Array.isArray(metadataInput)
-  ) {
-    return undefined;
-  }
-
-  const input = metadataInput as Record<string, unknown>;
-  const release = safeTarget(input.release);
-  if (!release) return undefined;
-
-  const environment =
-    input.environment === undefined ? undefined : safeTarget(input.environment);
-  if (input.environment !== undefined && !environment) return undefined;
-  return environment
-    ? t("agentChat.approval.releaseSummary", { release, environment })
-    : t("agentChat.approval.releaseSummaryWithoutEnvironment", { release });
-}
-
 function SimpleToolApproval({
   request,
   threadId,
   runId,
-  toolName,
 }: {
   request: AgentApprovalRequest;
   threadId: string;
   runId: string;
-  toolName?: string;
 }) {
   const t = useT();
   const { requestComposerFocus } = useAgentKit();
@@ -107,76 +61,61 @@ function SimpleToolApproval({
       });
     },
   );
-  const question =
-    safeReleaseSummary(request, t) ??
-    t("agentChat.approval.question", {
-      tool: toolName ?? t("agentChat.approval.action"),
-    });
-  const resolve = (decision: "approve" | "deny", requestRevision = false) =>
+  const [pressedId, setPressedId] = useState<string>();
+  const resolve = (
+    actionId: string,
+    decision: "approve" | "deny",
+    requestRevision = false,
+  ) => {
+    setPressedId(actionId);
     void resolution
       .execute({ decision, requestRevision })
       .catch(() => undefined)
       .finally(() => requestComposerFocus(threadId));
+  };
+
+  const actions = (
+    [
+      {
+        id: "approve",
+        label: t("agentChat.approval.approve"),
+        intent: "primary",
+        onPress: () => resolve("approve", "approve"),
+      },
+      {
+        id: "deny",
+        label: t("agentChat.approval.deny"),
+        onPress: () => resolve("deny", "deny"),
+      },
+      {
+        id: "edit",
+        label: t("agentChat.approval.edit"),
+        onPress: () => resolve("edit", "deny", true),
+      },
+    ] satisfies ApprovalCardAction[]
+  ).map(
+    (action): ApprovalCardAction => ({
+      ...action,
+      pending: resolution.pending && pressedId === action.id,
+    }),
+  );
 
   return (
-    <div
-      className="agentkit-approval"
-      role="group"
-      aria-label={question}
-      aria-busy={resolution.pending}
-    >
-      <ActionCard
-        icon={<IconShieldCheck aria-hidden="true" className="size-4" />}
-        title={question}
-        status={t("agentChat.approval.pending")}
-        className="border-0 bg-transparent shadow-none"
-        action={
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              disabled={resolution.pending}
-              onClick={() => resolve("approve")}
-              className="inline-flex h-8 shrink-0 items-center justify-center rounded-md bg-foreground px-2.5 text-xs font-medium text-background hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-60"
-            >
-              {t("agentChat.approval.approve")}
-            </button>
-            <button
-              type="button"
-              disabled={resolution.pending}
-              onClick={() => resolve("deny")}
-              className={compactOutlineButtonClassName}
-            >
-              {t("agentChat.approval.deny")}
-            </button>
-            <button
-              type="button"
-              disabled={resolution.pending}
-              onClick={() => resolve("deny", true)}
-              className={compactOutlineButtonClassName}
-            >
-              {t("agentChat.approval.edit")}
-            </button>
-          </div>
-        }
-      />
-      {resolution.error ? (
-        <p
-          {...SESSION_REPLAY_MASK_PROPS}
-          role="alert"
-          className="agentkit-command-error block px-3 pb-3 text-xs"
-        >
-          {resolution.error.message}
-        </p>
-      ) : null}
-    </div>
+    <ApprovalCard
+      title={approvalQuestion(request, t)}
+      detail={approvalDescription(request)}
+      status={t("agentChat.approval.pending")}
+      actions={actions}
+      busy={resolution.pending}
+      error={resolution.error?.message}
+    />
   );
 }
 
 export function CoreAgentKitApproval(props: ApprovalSlotProps) {
   const { value: request, runId } = props;
-  const toolName = safeToolName(request);
   const simpleToolApproval =
-    (request.kind === undefined || request.kind === "approval") &&
+    approvalRequestKind(request) === "approval" &&
     !request.input &&
     (!request.options || request.options.length === 0);
 
@@ -185,7 +124,6 @@ export function CoreAgentKitApproval(props: ApprovalSlotProps) {
       request={request}
       threadId={props.threadId}
       runId={runId}
-      toolName={toolName}
     />
   ) : (
     <AgentApprovalPrompt request={request} runId={runId} />

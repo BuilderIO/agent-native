@@ -54,6 +54,16 @@ describe("resolveTweaksToCssVars", () => {
     );
   });
 
+  it("includes the selection revision in tweak save conflict hashes", () => {
+    const selections = { accent: "#00dff6" };
+    expect(tweakSelectionsHash(selections, 0)).toBe(
+      tweakSelectionsHash(selections),
+    );
+    expect(tweakSelectionsHash(selections, 1)).not.toBe(
+      tweakSelectionsHash(selections),
+    );
+  });
+
   it("falls back to defaultValue and applies type rules", () => {
     expect(resolveTweaksToCssVars(tweaks, {})).toEqual({
       "--color-accent": "#0EA5E9",
@@ -79,12 +89,12 @@ describe("resolveTweaksToCssVars", () => {
     });
   });
 
-  it("includes direct CSS custom-property selections", () => {
+  // oracle-change: direct --var selection keys are design tokens now, no longer tweak output
+  it("ignores CSS custom-property keys: design tokens are not tweaks", () => {
     expect(
       resolveTweaksToCssVars(tweaks, {
         "--shadow-glow": "0 0 24px rgba(14, 165, 233, 0.4)",
-        "--radius-card": 6,
-        "--feature-enabled": false,
+        "--color-accent": "#111827",
         "not-a-css-var": "ignored",
       }),
     ).toEqual({
@@ -92,21 +102,13 @@ describe("resolveTweaksToCssVars", () => {
       "--radius": "12px",
       "--dark-mode": "1",
       "--density": "normal",
-      "--shadow-glow": "0 0 24px rgba(14, 165, 233, 0.4)",
-      "--radius-card": "6px",
-      "--feature-enabled": "0",
     });
   });
 
-  it("lets direct CSS custom-property selections override tweak defaults", () => {
-    expect(
-      resolveTweaksToCssVars(tweaks, {
-        "--color-accent": "#111827",
-      })["--color-accent"],
-    ).toBe("#111827");
-  });
-
   it("drops unsafe CSS values before they can break out of a declaration", () => {
+    expect(isSafeCssTokenValue("#123")).toBe(true);
+    expect(isSafeCssTokenValue("#GGGGGG")).toBe(false);
+    expect(isSafeCssTokenValue(" #GGGGGG ")).toBe(false);
     expect(isSafeCssTokenValue("red; color: black")).toBe(false);
     expect(isSafeCssTokenValue("red} body { color: black")).toBe(false);
     expect(isSafeCssTokenValue("red/* comment */")).toBe(false);
@@ -143,14 +145,11 @@ describe("resolveTweaksToCssVars", () => {
     expect(
       resolveTweaksToCssVars(tweaks, {
         "theme-accent": "red; color: black",
-        "--shadow-glow": "0 0 24px red; color: black",
-        "--safe-shadow": "0 0 24px rgba(14, 165, 233, 0.4)",
       }),
     ).toEqual({
       "--radius": "12px",
       "--dark-mode": "1",
       "--density": "normal",
-      "--safe-shadow": "0 0 24px rgba(14, 165, 233, 0.4)",
     });
   });
 

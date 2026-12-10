@@ -8,6 +8,15 @@ import { readBody, getSession } from "@agent-native/core/server";
 import { getAppProductionUrl } from "@agent-native/core/server";
 import { getUserSetting, putUserSetting } from "@agent-native/core/settings";
 import {
+  ACTION_BROWSER_PERSIST_ALLOW,
+  ACTION_BROWSER_PERSIST_HEADER,
+} from "@agent-native/core/shared";
+import {
+  composeAttachmentLink,
+  moveGmailAttachments,
+} from "@shared/compose-attachments.js";
+import { DRAFT_ATTACHMENTS_UNCONFIRMED_ERROR_CODE } from "@shared/draft-mailbox.js";
+import {
   gmailReadState,
   GMAIL_QUOTA_COOLDOWN_ERROR_CODE,
 } from "@shared/gmail-freshness.js";
@@ -15,6 +24,11 @@ import {
   isInboxScopedAppLabel,
   mailLabelMatches,
 } from "@shared/gmail-labels.js";
+import {
+  inboxFilterAccepts,
+  inboxFilterIsReadable,
+  keepAcceptedConversations,
+} from "@shared/inbox-filters.js";
 import { markdownPreviewSnippet } from "@shared/markdown.js";
 import {
   emailMessageMatchesSearch,
@@ -50,6 +64,12 @@ import {
   persistTracking,
   type TrackingContext,
 } from "../lib/email-tracking.js";
+import {
+  createGmailDraft,
+  savedDraftAttachmentReader,
+  updateSavedGmailDraft,
+  withSavedGmailDraft,
+} from "../lib/gmail-drafts.js";
 import {
   filterInboxScopedThreadMessages,
   filterLabelMessages,
@@ -481,6 +501,16 @@ function gmailErrorStatus(error: unknown): {
   return { status: parsed ? Number(parsed) : 502 };
 }
 
+function isGmailOutage(error: unknown): boolean {
+  if (error instanceof GmailQuotaCooldownError) return true;
+  const { status, statusCode } = (error ?? {}) as {
+    status?: unknown;
+    statusCode?: unknown;
+  };
+  const code = typeof status === "number" ? status : statusCode;
+  return typeof code === "number" && (code === 429 || code >= 500);
+}
+
 /** Error body for a failed Gmail call; a cooldown carries its typed fields. */
 function gmailErrorBody(error: unknown): Record<string, unknown> {
   return {
@@ -496,6 +526,7 @@ type CooldownRead = {
   view: string;
   q?: string;
   label?: string;
+  inboxFilter?: string;
   limit: number;
   /** A later page needs a live Gmail cursor; the store only has page one. */
   pageToken?: string;
@@ -516,19 +547,20 @@ async function respondToGmailCooldown(
   const accounts =
     accountEmails ??
     (await getConnectedAccountsWithErrors(read.ownerEmail)).accounts;
-  const cached = read.pageToken
-    ? null
-    : await readCachedInboxEmails({
-        ownerEmail: read.ownerEmail,
-        view: read.view,
-        q: read.q,
-        label: read.label,
-        limit: read.limit,
-        accountEmails: accounts,
-      }).catch((error: unknown) => {
-        console.error("[listEmails] cached inbox read failed:", error);
-        return null;
-      });
+  const cached =
+    read.pageToken || read.inboxFilter
+      ? null
+      : await readCachedInboxEmails({
+          ownerEmail: read.ownerEmail,
+          view: read.view,
+          q: read.q,
+          label: read.label,
+          limit: read.limit,
+          accountEmails: accounts,
+        }).catch((error: unknown) => {
+          console.error("[listEmails] cached inbox read failed:", error);
+          return null;
+        });
   if (cached) {
     const readState = gmailReadState(cooldown, cached.syncedAt, Date.now());
     countGmailCooldown(
@@ -562,16 +594,32 @@ export const listEmails = defineEventHandler(async (event: H3Event) => {
     view = "inbox",
     q,
     label,
+    inboxFilter,
     forceRefresh,
     limit,
   } = getQuery(event) as {
     view?: string;
     q?: string;
     label?: string;
+    inboxFilter?: string;
     forceRefresh?: string;
     limit?: string;
   };
   const pageLimit = parseEmailPageLimit(limit);
+  const filterAccepts =
+    typeof inboxFilter === "string" ? inboxFilterAccepts(inboxFilter) : null;
+  if (
+    inboxFilter !== undefined &&
+    (typeof inboxFilter !== "string" ||
+      !filterAccepts ||
+      !inboxFilterIsReadable(inboxFilter))
+  ) {
+    setResponseStatus(event, 400);
+    return {
+      error: `inboxFilter "${inboxFilter}" holds a rule Mail cannot read`,
+      errorCode: "invalid_inbox_filter",
+    };
+  }
 
   if (view === "snoozed" || view === "scheduled") {
     let emails = await getSyntheticEmailsForView(email, view);
@@ -590,6 +638,7 @@ export const listEmails = defineEventHandler(async (event: H3Event) => {
       view,
       q,
       label,
+      inboxFilter,
       limit: pageLimit,
       pageToken,
     };
@@ -633,7 +682,8 @@ export const listEmails = defineEventHandler(async (event: H3Event) => {
         invalidateListCacheForOwner(email);
       }
       const labelMap = await getCachedLabelMap(accountTokens);
-      const isPlainInboxRequest = view === "inbox" && !q && !label;
+      const isPlainInboxRequest =
+        view === "inbox" && !q && !label && !inboxFilter;
       const settings = isPlainInboxRequest
         ? await readSettings(email)
         : undefined;
@@ -648,11 +698,15 @@ export const listEmails = defineEventHandler(async (event: H3Event) => {
         view,
         q,
         label,
+        inboxFilter,
         limit: pageLimit,
         pageTokens,
         threadFormat:
           view === "drafts" || hasAttachmentSavedFilter ? "full" : "metadata",
-        threadCandidateLimit: q ? 80 : undefined,
+        threadCandidateLimit:
+          q || inboxFilter
+            ? Math.min(500, Math.max(40, pageLimit + 1))
+            : undefined,
         accountTokens,
         labelMap,
       });
@@ -703,7 +757,8 @@ export const listEmails = defineEventHandler(async (event: H3Event) => {
     }
   }
 
-  let emails = await readEmails(email);
+  const mailbox = await readEmails(email);
+  let emails = mailbox;
 
   if (label && (view === "inbox" || view === "unread")) {
     emails = filterInboxScopedThreadMessages(
@@ -762,6 +817,9 @@ export const listEmails = defineEventHandler(async (event: H3Event) => {
   if (q) {
     emails = emails.filter((e) => emailMessageMatchesSearch(e, q));
   }
+  if (filterAccepts) {
+    emails = keepAcceptedConversations(emails, filterAccepts, mailbox);
+  }
 
   if (!q && (view === "inbox" || view === "unread")) {
     const snoozedIds = await getSnoozedThreadIds(email);
@@ -798,6 +856,11 @@ export const listEmails = defineEventHandler(async (event: H3Event) => {
 // ─── Thread messages ─────────────────────────────────────────────────────────
 
 export const getThreadMessages = defineEventHandler(async (event: H3Event) => {
+  setResponseHeader(
+    event,
+    ACTION_BROWSER_PERSIST_HEADER,
+    ACTION_BROWSER_PERSIST_ALLOW,
+  );
   const email = await userEmail(event);
   const threadId = getRouterParam(event, "threadId") as string;
   const { accountEmail } = getQuery(event) as { accountEmail?: string };
@@ -1541,18 +1604,6 @@ export const saveDraft = defineEventHandler(async (event: H3Event) => {
     return { error: "Invalid recipient address" };
   }
 
-  let attachments;
-  try {
-    attachments = await resolveEmailComposeAttachments(
-      reqBody.attachments,
-      email,
-      accountEmail,
-    );
-  } catch {
-    setResponseStatus(event, 400);
-    return { error: "One or more attachments could not be read" };
-  }
-
   if (
     draftId !== undefined &&
     draftId !== null &&
@@ -1600,6 +1651,33 @@ export const saveDraft = defineEventHandler(async (event: H3Event) => {
     );
     if (!gmailAccess.ok) return gmailAccess.response;
     const { accountEmail: acct, accessToken } = gmailAccess;
+    const reader = savedDraftAttachmentReader(
+      { accountEmail: acct, accessToken },
+      savedDraftId,
+      reqBody.attachments,
+      (attachment) =>
+        readGmailComposeAttachment(email, accountEmail, attachment),
+    );
+    let attachments;
+    try {
+      attachments = moveGmailAttachments(
+        await resolveComposeAttachments(reqBody.attachments, email, {
+          readGmailAttachment: reader.readGmailAttachment,
+        }),
+        reader.moved,
+      );
+    } catch (error) {
+      if (!isGmailOutage(error)) {
+        setResponseStatus(event, 400);
+        return { error: "One or more attachments could not be read" };
+      }
+      const { status, retryAfterSeconds } = gmailErrorStatus(error);
+      setResponseStatus(event, status);
+      if (retryAfterSeconds !== undefined) {
+        setResponseHeader(event, "Retry-After", String(retryAfterSeconds));
+      }
+      return gmailErrorBody(error);
+    }
     try {
       const draftFrom = draftAccountEmail || "me";
       const raw = buildOutgoingRawEmail({
@@ -1612,50 +1690,59 @@ export const saveDraft = defineEventHandler(async (event: H3Event) => {
         attachments,
       });
 
-      if (savedDraftId) {
-        try {
-          const updated = await googleFetch(
-            `https://gmail.googleapis.com/gmail/v1/users/me/drafts/${encodeURIComponent(savedDraftId)}`,
+      const updated = savedDraftId
+        ? await updateSavedGmailDraft(
             accessToken,
-            {
-              method: "PUT",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ message: { raw } }),
-            },
-          );
-          return {
-            draftId: updated.id,
-            backend: "gmail" as const,
-            accountEmail: acct,
-            updated: true,
-          };
-        } catch (error) {
-          if (!(error instanceof Error) || !/\b404\b/.test(error.message)) {
-            throw error;
-          }
-          // A deleted Gmail draft is safe to replace with a new one.
-        }
+            savedDraftId,
+            { raw },
+            attachments,
+            reader.moved,
+          )
+        : null;
+      const saved =
+        updated ??
+        (await createGmailDraft(
+          accessToken,
+          acct,
+          { raw },
+          savedDraftId ? { attachments, found: reader.moved } : undefined,
+        ));
+      if (saved.attachmentsError) {
+        setResponseStatus(event, 502);
+        return {
+          error: saved.attachmentsError.message,
+          errorCode: DRAFT_ATTACHMENTS_UNCONFIRMED_ERROR_CODE,
+          draftId: saved.draftId,
+          backend: "gmail" as const,
+          accountEmail: acct,
+        };
       }
-      const created = await googleFetch(
-        `https://gmail.googleapis.com/gmail/v1/users/me/drafts`,
-        accessToken,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: { raw } }),
-        },
-      );
       return {
-        draftId: created.id,
+        draftId: saved.draftId,
         backend: "gmail" as const,
         accountEmail: acct,
-        created: true,
+        ...(updated ? { updated: true } : { created: true }),
+        ...(saved.movedAttachments.length
+          ? { movedAttachments: saved.movedAttachments }
+          : {}),
       };
     } catch (error: any) {
       console.error("[saveDraft] Gmail error:", error.message);
       setResponseStatus(event, 500);
       return { error: error.message };
     }
+  }
+
+  let attachments;
+  try {
+    attachments = await resolveEmailComposeAttachments(
+      reqBody.attachments,
+      email,
+      accountEmail,
+    );
+  } catch {
+    setResponseStatus(event, 400);
+    return { error: "One or more attachments could not be read" };
   }
 
   return withLocalEmailMutationLock(email, async () => {
@@ -1718,7 +1805,7 @@ export const saveDraft = defineEventHandler(async (event: H3Event) => {
               filename: att.originalName,
               mimeType: att.mimeType,
               size: att.size,
-              url: att.url,
+              url: composeAttachmentLink(att),
             })),
           }
         : {}),
@@ -1782,10 +1869,12 @@ export const deleteDraft = defineEventHandler(async (event: H3Event) => {
     if (!gmailAccess.ok) return gmailAccess.response;
     const { accessToken } = gmailAccess;
     try {
-      await googleFetch(
-        `https://gmail.googleapis.com/gmail/v1/users/me/drafts/${id}`,
-        accessToken,
-        { method: "DELETE" },
+      await withSavedGmailDraft(accessToken, id, (draftId) =>
+        googleFetch(
+          `https://gmail.googleapis.com/gmail/v1/users/me/drafts/${encodeURIComponent(draftId)}`,
+          accessToken,
+          { method: "DELETE" },
+        ),
       );
     } catch {
       // Draft may not exist in Gmail

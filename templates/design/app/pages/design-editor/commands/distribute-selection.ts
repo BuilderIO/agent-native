@@ -1,31 +1,34 @@
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
-import type { CodeLayerNode, CodeLayerSource } from "@shared/code-layer";
+import type { CodeLayerNode } from "@shared/code-layer";
 import { buildCodeLayerProjection } from "@shared/code-layer";
 import type { RefObject } from "react";
 
-import { getInitialFrameGeometry } from "@/components/design/multi-screen/frame-geometry";
-import type { FrameGeometry } from "@/components/design/multi-screen/types";
+import type { ElementInfo } from "@/components/design/types";
 import type { DesignHotkeyDistributeAxis } from "@/hooks/useDesignHotkeys";
-import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
 import {
-  cloneCanvasFrameGeometry,
   getCanvasFrameGeometry,
+  moveFramesToRectPositions,
 } from "@/pages/design-editor/design-data-geometry-utils";
-import type { AlignableRect } from "@/pages/design-editor/layout-operations";
 import { computeDistributedPositions } from "@/pages/design-editor/layout-operations";
+import { overviewSelectionTargetsElement } from "@/pages/design-editor/selection-state";
 import type { DesignFile } from "@/pages/design-editor/types";
 
-export interface DistributeSelectionArgs {
+import {
+  type CommitNodeStylePatches,
+  type MeasureAlignSelection,
+  type OverviewArrangementArgs,
+  getOverviewArrangementRects,
+  runSharedLayoutMove,
+  selectedElementLayerIds,
+  toastLayoutMoveRefusal,
+} from "./align-selection";
+
+export interface DistributeSelectionArgs extends OverviewArrangementArgs {
   activeFile: DesignFile;
-  boardFileId: string | undefined;
-  boardFrameGeometry: FrameGeometry | undefined;
   canEditDesign: boolean;
-  commitNodePositions: (
-    baseContent: string,
-    positions: ReadonlyMap<string, { x: number; y: number }>,
-    source?: CodeLayerSource,
-  ) => boolean;
+  commitNodePositions: CommitNodeStylePatches;
   designDataJsonRef: RefObject<Record<string, unknown>>;
+  files: DesignFile[];
   getActiveFileSelectedNodeIds: (content: string) => string[];
   getFreshActiveContent: () => string;
   handleGeometryCommit: (
@@ -33,69 +36,53 @@ export interface DistributeSelectionArgs {
     after: CanvasFrameGeometryById,
     options?: { source?: "pointer" | "keyboard" },
   ) => void;
-  overviewScreens: OverviewScreen[];
-  overviewSelectedScreenIds: string[];
-  rectFromCodeLayerNode: (node: CodeLayerNode) => AlignableRect;
+  measureSelection: MeasureAlignSelection;
+  selectedElement: ElementInfo | null;
+  selectedLayerIdsState: string[];
+  t: (key: string) => string;
   viewModeRef: RefObject<"single" | "overview">;
 }
 
 export function runDistributeSelection(
-  {
+  args: DistributeSelectionArgs,
+  axis: DesignHotkeyDistributeAxis,
+) {
+  const {
     activeFile,
-    boardFileId,
-    boardFrameGeometry,
     canEditDesign,
     commitNodePositions,
     designDataJsonRef,
+    files,
     getActiveFileSelectedNodeIds,
     getFreshActiveContent,
     handleGeometryCommit,
-    overviewScreens,
+    measureSelection,
     overviewSelectedScreenIds,
-    rectFromCodeLayerNode,
+    selectedElement,
+    selectedLayerIdsState,
+    t,
     viewModeRef,
-  }: DistributeSelectionArgs,
-  axis: DesignHotkeyDistributeAxis,
-) {
+  } = args;
   if (!canEditDesign) return;
 
-  if (viewModeRef.current === "overview") {
+  if (
+    viewModeRef.current === "overview" &&
+    !overviewSelectionTargetsElement({
+      selectedElement,
+      selectedLayerIds: selectedLayerIdsState,
+      fileIds: files.map((file) => file.id),
+    })
+  ) {
     if (overviewSelectedScreenIds.length < 3) return;
     const before = getCanvasFrameGeometry(designDataJsonRef.current);
-    const screenRects: AlignableRect[] = [];
-    overviewSelectedScreenIds.forEach((screenId) => {
-      const screenIndex = overviewScreens.findIndex(
-        (screen) => screen.id === screenId,
-      );
-      const screen =
-        screenIndex >= 0 ? overviewScreens[screenIndex] : undefined;
-      const fallbackGeometry =
-        screenIndex >= 0
-          ? getInitialFrameGeometry(screenIndex, {
-              width: screen?.width ?? 1280,
-              height: screen?.height ?? 2560,
-            })
-          : boardFileId === screenId
-            ? boardFrameGeometry
-            : undefined;
-      if (!fallbackGeometry) return;
-      const geometry = { ...fallbackGeometry, ...before[screenId] };
-      screenRects.push({
-        id: screenId,
-        x: geometry.x,
-        y: geometry.y,
-        width: geometry.width,
-        height: geometry.height,
-      });
-    });
+    const screenRects = getOverviewArrangementRects(args, before);
     if (screenRects.length < 3) return;
     const positions = computeDistributedPositions(screenRects, axis);
     if (positions.size === 0) return;
-    const after = cloneCanvasFrameGeometry(before);
-    positions.forEach((position, screenId) => {
-      after[screenId] = { ...after[screenId]!, ...position };
-    });
-    handleGeometryCommit(before, after);
+    handleGeometryCommit(
+      before,
+      moveFramesToRectPositions(before, screenRects, positions),
+    );
     return;
   }
 
@@ -103,6 +90,13 @@ export function runDistributeSelection(
   const baseContent = getFreshActiveContent();
   const source = { kind: "design-file" as const, fileId: activeFile.id };
   const nodeIds = getActiveFileSelectedNodeIds(baseContent);
+  const selectedCount = selectedElementLayerIds(
+    selectedLayerIdsState,
+    files.map((file) => file.id),
+  ).length;
+  if (nodeIds.length < selectedCount) {
+    return toastLayoutMoveRefusal(t, "unmeasurable");
+  }
   if (nodeIds.length < 3) return;
   const projection = buildCodeLayerProjection(baseContent, { source });
   const nodesById = new Map(projection.nodes.map((node) => [node.id, node]));
@@ -110,7 +104,14 @@ export function runDistributeSelection(
     .map((nodeId) => nodesById.get(nodeId))
     .filter((node): node is CodeLayerNode => Boolean(node));
   if (selectedNodes.length < 3) return;
-  const selectedRects = selectedNodes.map(rectFromCodeLayerNode);
-  const positions = computeDistributedPositions(selectedRects, axis);
-  commitNodePositions(baseContent, positions, source);
+  runSharedLayoutMove({
+    baseContent,
+    commitNodePositions,
+    measureSelection,
+    nodes: selectedNodes,
+    source,
+    t,
+    traceName: "distribute",
+    targets: (rects) => computeDistributedPositions(rects, axis),
+  });
 }

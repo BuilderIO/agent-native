@@ -2,14 +2,27 @@
 
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 
+import { AGENT_CHAT_THREAD_ABSENCE_HEADER } from "../shared/agent-chat.js";
 import {
   useChatThreads,
   type ChatThreadScope,
   type ChatThreadSnapshot,
   type ChatThreadSummary,
 } from "./use-chat-threads.js";
+import {
+  WRITE_FAILURE_EVENT,
+  type WriteFailureDetail,
+} from "./write-failure-event.js";
 
 function jsonResponse(data: unknown) {
   return new Response(JSON.stringify(data), {
@@ -493,6 +506,133 @@ describe("useChatThreads", () => {
     expect(hook!.activeThreadId).toBeNull();
   });
 
+  for (const collapseEdits of [false, true]) {
+    it(`keeps an explicitly opened older edit accessible with collapseEdits=${collapseEdits}`, async () => {
+      const older: ChatThreadSnapshot = {
+        id: "edit-root",
+        title: "Original prompt",
+        preview: "old",
+        messageCount: 2,
+        createdAt: 1,
+        updatedAt: 9,
+        scope: null,
+        threadData: "{}",
+      };
+      const newest: ChatThreadSummary = {
+        id: "latest-edit",
+        editRootId: "edit-root",
+        title: "Edited prompt",
+        preview: "new",
+        messageCount: 2,
+        createdAt: 2,
+        updatedAt: 3,
+        scope: null,
+      };
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (url: string) => {
+          if (
+            url === `/chat/threads${collapseEdits ? "?collapseEdits=1" : ""}`
+          ) {
+            return jsonResponse({ threads: [newest] });
+          }
+          if (url === "/chat/threads/edit-root") return jsonResponse(older);
+          throw new Error(`Unexpected fetch: ${url}`);
+        }),
+      );
+      let hook: ReturnType<typeof useChatThreads> | null = null;
+      function Harness() {
+        hook = useChatThreads("/chat", "edit-history", null, {
+          autoCreate: false,
+          collapseEdits,
+        });
+        return null;
+      }
+      await act(async () => {
+        root.render(<Harness />);
+      });
+      await act(async () => {
+        expect(await hook!.openThread("edit-root")).toBe("opened");
+      });
+      act(() => {
+        hook!.switchThread("edit-root");
+      });
+      expect(hook!.activeThreadId).toBe("edit-root");
+      expect(hook!.threads.map((t) => t.id)).toEqual(
+        collapseEdits ? ["latest-edit"] : ["edit-root", "latest-edit"],
+      );
+      await act(async () => {
+        hook!.refreshThreads();
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+      expect(hook!.activeThreadId).toBe("edit-root");
+      expect(hook!.threads.map((t) => t.id)).toEqual(
+        collapseEdits ? ["latest-edit"] : ["latest-edit", "edit-root"],
+      );
+    });
+  }
+
+  for (const pinnedAt of [null, 20]) {
+    it(`orders collapsed explicit edits by selected summary and group pin ${pinnedAt}`, async () => {
+      const older: ChatThreadSnapshot = {
+        id: "root-edit",
+        title: "Old",
+        preview: "",
+        messageCount: 2,
+        createdAt: 1,
+        updatedAt: 99,
+        scope: null,
+        threadData: "{}",
+        pinnedAt,
+      };
+      const latest: ChatThreadSummary = {
+        ...older,
+        id: "latest-edit",
+        editRootId: older.id,
+        createdAt: 2,
+        updatedAt: 3,
+        pinnedAt: null,
+      };
+      const unrelated: ChatThreadSummary = {
+        ...latest,
+        id: "unrelated",
+        editRootId: undefined,
+        title: "Old",
+        updatedAt: 10,
+      };
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (url: string) => {
+          if (url === "/chat/threads?collapseEdits=1")
+            return jsonResponse({ threads: [unrelated, latest] });
+          if (url === "/chat/threads/root-edit") return jsonResponse(older);
+          throw new Error(`Unexpected fetch: ${url}`);
+        }),
+      );
+      let hook: ReturnType<typeof useChatThreads> | null = null;
+      function Harness() {
+        hook = useChatThreads("/chat", "edit-order", null, {
+          autoCreate: false,
+          collapseEdits: true,
+        });
+        return null;
+      }
+      await act(async () => {
+        root.render(<Harness />);
+      });
+      await act(async () => {
+        await hook!.openThread(older.id);
+      });
+      expect(hook!.threads.map((t) => t.id)).toEqual(
+        pinnedAt ? [latest.id, unrelated.id] : [unrelated.id, latest.id],
+      );
+      expect(
+        hook!.threads.find((t) => t.id === latest.id)?.pinnedAt ?? null,
+      ).toBe(pinnedAt);
+    });
+  }
+
   it("removes a detached thread from isolated history and replaces the active tab", async () => {
     const activeThread: ChatThreadSummary = {
       id: "app-one-thread",
@@ -560,6 +700,53 @@ describe("useChatThreads", () => {
       "app-one-other-thread",
     ]);
     expect(hook!.activeThreadId).toBe("app-one-other-thread");
+  });
+
+  it("announces a failed delete but not a chat that was never saved", async () => {
+    const deleteStatuses = new Map([
+      ["server-down", 500],
+      ["never-saved", 404],
+    ]);
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      if (url === "/chat/threads" && !init) {
+        return jsonResponse({ threads: [] });
+      }
+      const id = url.split("/").pop() ?? "";
+      if (init?.method === "DELETE" && deleteStatuses.has(id)) {
+        return new Response("{}", { status: deleteStatuses.get(id) });
+      }
+      throw new Error(`Unexpected fetch: ${url}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const failures: unknown[] = [];
+    const onFailure = (event: Event) =>
+      failures.push((event as CustomEvent<WriteFailureDetail>).detail.error);
+    window.addEventListener(WRITE_FAILURE_EVENT, onFailure);
+    onTestFinished(() =>
+      window.removeEventListener(WRITE_FAILURE_EVENT, onFailure),
+    );
+
+    let hook: ReturnType<typeof useChatThreads> | null = null;
+    function Harness() {
+      hook = useChatThreads("/chat", "analytics-project");
+      return null;
+    }
+    await act(async () => {
+      root.render(<Harness />);
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    await act(async () => {
+      await hook!.deleteThread("never-saved");
+    });
+    expect(failures).toEqual([]);
+
+    await act(async () => {
+      await hook!.deleteThread("server-down");
+    });
+    expect(failures).toHaveLength(1);
+    expect(failures[0]).toMatchObject({ status: 500 });
   });
 
   it("fetches fresh chat history when a sidebar remounts", async () => {
@@ -708,6 +895,144 @@ describe("useChatThreads", () => {
     expect(putCount).toBe(2);
     expect(saved).toBe(true);
   });
+
+  it("creates a thread its first run has not saved from the typed absent answer, and never reports an absent save as saved", async () => {
+    let created = false;
+    let createAnswers = true;
+    const calls: string[] = [];
+    vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+      const typed =
+        new Headers(init?.headers).get(AGENT_CHAT_THREAD_ABSENCE_HEADER) ===
+        "typed";
+      calls.push(`${init?.method ?? "GET"} ${url}${typed ? " typed" : ""}`);
+      if (url === "/chat/threads" && !init) {
+        return jsonResponse({ threads: [] });
+      }
+      if (url === "/chat/threads" && init?.method === "POST") {
+        created = createAnswers;
+        return createAnswers
+          ? jsonResponse({ id: "unsaved-thread" })
+          : new Response(null, { status: 409 });
+      }
+      if (url === "/chat/threads/unsaved-thread") {
+        return created
+          ? jsonResponse({ id: "unsaved-thread" })
+          : jsonResponse({ absent: true });
+      }
+      throw new Error(`Unexpected fetch: ${url}`);
+    });
+
+    let hook: ReturnType<typeof useChatThreads> | null = null;
+    function Harness() {
+      hook = useChatThreads("/chat", "absent-save", null, {
+        autoCreate: false,
+        restoreActiveThread: false,
+      });
+      return null;
+    }
+    await act(async () => {
+      root.render(<Harness />);
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    const data = {
+      threadData: "{}",
+      title: "Absent",
+      preview: "first message",
+      messageCount: 1,
+    };
+    await expect(hook!.saveThreadData("unsaved-thread", data)).resolves.toBe(
+      true,
+    );
+    expect(calls.filter((call) => call !== "GET /chat/threads")).toEqual([
+      "PUT /chat/threads/unsaved-thread typed",
+      "POST /chat/threads",
+      "PUT /chat/threads/unsaved-thread typed",
+    ]);
+
+    created = false;
+    createAnswers = false;
+    await expect(hook!.saveThreadData("unsaved-thread", data)).resolves.toBe(
+      false,
+    );
+  });
+
+  it.each(["snapshot", "history list"])(
+    "report app-intent cleanup: does not recreate a thread confirmed by %s after deletion",
+    async (confirmation) => {
+      let exists = true;
+      let creates = 0;
+      vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+        if (url === "/chat/threads" && !init)
+          return jsonResponse({
+            threads:
+              confirmation === "history list"
+                ? [
+                    {
+                      id: "deleted-thread",
+                      title: "Test",
+                      preview: "Message",
+                      messageCount: 1,
+                      createdAt: 1,
+                      updatedAt: 1,
+                      scope: null,
+                    },
+                  ]
+                : [],
+          });
+        if (url === "/chat/threads" && init?.method === "POST") {
+          creates++;
+          exists = true;
+          return jsonResponse({ id: "deleted-thread" });
+        }
+        if (url === "/chat/threads/deleted-thread" && init?.method === "PUT") {
+          return exists
+            ? jsonResponse({ ok: true })
+            : jsonResponse({ absent: true });
+        }
+        throw new Error(`Unexpected fetch: ${url}`);
+      });
+      let hook: ReturnType<typeof useChatThreads> | null = null;
+      function getHook() {
+        if (!hook) throw new Error("Chat hook did not mount");
+        return hook;
+      }
+      function Harness() {
+        hook = useChatThreads("/chat", "deleted-save", null, {
+          autoCreate: false,
+          restoreActiveThread: false,
+        });
+        return null;
+      }
+      await act(async () => {
+        root.render(<Harness />);
+        for (let i = 0; i < 8; i++) await Promise.resolve();
+      });
+      const data = {
+        threadData: "{}",
+        title: "Test",
+        preview: "Message",
+        messageCount: 1,
+      };
+      if (confirmation === "snapshot") {
+        await act(async () => {
+          expect(await getHook().saveThreadData("deleted-thread", data)).toBe(
+            true,
+          );
+        });
+      }
+      expect(getHook().isThreadPersisted("deleted-thread")).toBe(true);
+      exists = false;
+      await act(async () => {
+        expect(await getHook().saveThreadData("deleted-thread", data)).toBe(
+          false,
+        );
+      });
+      expect(creates).toBe(0);
+      expect(exists).toBe(false);
+    },
+  );
 
   it("reports when a thread save fails", async () => {
     let putStatus = 500;
@@ -3292,6 +3617,55 @@ describe("useChatThreads", () => {
     ).toBeNull();
   });
 
+  it("drops a local scope when a refreshed list row reports the thread unscoped", async () => {
+    const row = {
+      id: "moved-thread",
+      title: "Moved chat",
+      preview: "moved",
+      messageCount: 1,
+      createdAt: 1,
+      updatedAt: 2,
+    };
+    let scope: ChatThreadScope | null = { type: "project", id: "7" };
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      if (url === "/chat/threads" && !init) {
+        return jsonResponse({ threads: [{ ...row, scope }], hasMore: false });
+      }
+      throw new Error(`Unexpected fetch: ${url}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    let hook: ReturnType<typeof useChatThreads> | null = null;
+    function Harness() {
+      hook = useChatThreads("/chat");
+      return null;
+    }
+
+    await act(async () => {
+      root.render(<Harness />);
+    });
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect(
+      hook?.threads.find((thread) => thread.id === "moved-thread")?.scope,
+    ).toEqual({ type: "project", id: "7" });
+
+    scope = null;
+    await act(async () => {
+      hook?.refreshThreads();
+    });
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(
+      hook?.threads.find((thread) => thread.id === "moved-thread")?.scope,
+    ).toBeNull();
+  });
+
   it("ignores a save response that was in flight when the thread was detached", async () => {
     let draftCount = 0;
     vi.stubGlobal("crypto", { randomUUID: () => `draft-${++draftCount}` });
@@ -4212,6 +4586,75 @@ describe("useChatThreads", () => {
       pinnedAt: null,
       updatedAt: 2,
     });
+  });
+
+  it("rolls back a refused hide update with a typed HTTP error", async () => {
+    const sourceThread: ChatThreadSummary = {
+      id: "thread-1",
+      title: "Pinned candidate",
+      preview: "old preview",
+      messageCount: 1,
+      createdAt: 1,
+      updatedAt: 2,
+      scope: null,
+      pinnedAt: null,
+    };
+    const newerThread: ChatThreadSummary = {
+      ...sourceThread,
+      id: "thread-0",
+      title: "Newer thread",
+      updatedAt: 3,
+    };
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      if (url === "/chat/threads" && !init) {
+        return jsonResponse({ threads: [newerThread, sourceThread] });
+      }
+      if (url === "/chat/threads/thread-1/hide" && init?.method === "POST") {
+        return new Response(JSON.stringify({ error: "nope" }), {
+          status: 403,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      throw new Error(`Unexpected fetch: ${url}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    let hook: ReturnType<typeof useChatThreads> | null = null;
+    function Harness() {
+      hook = useChatThreads("/chat", "hide-failure-test", null, {
+        autoCreate: false,
+      });
+      return null;
+    }
+
+    await act(async () => {
+      root.render(<Harness />);
+    });
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    await act(async () => {
+      await expect(hook!.hideThread("thread-1", true)).rejects.toMatchObject({
+        name: "ChatThreadMutationError",
+        status: 403,
+      });
+    });
+
+    expect(
+      hook!.threads.find((thread) => thread.id === "thread-1"),
+    ).toMatchObject({
+      pinnedAt: null,
+      updatedAt: 2,
+    });
+    expect(
+      hook!.threads.find((thread) => thread.id === "thread-1")?.hiddenAt,
+    ).toBeUndefined();
+    expect(hook!.threads.map((thread) => thread.id)).toEqual([
+      "thread-0",
+      "thread-1",
+    ]);
   });
 
   it("keeps the active thread when archive fails", async () => {

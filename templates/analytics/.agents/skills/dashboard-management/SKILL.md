@@ -81,7 +81,7 @@ Saved analyses follow the same undo model with `analysis_revisions`,
 `list-analysis-revisions`, and `restore-analysis-revision`.
 
 Dashboards open in View mode. An editor switches the header toggle to Edit
-before drags, renames, column edits, and adding, editing, showing or hiding key
+before drags, panel resizing, renames, column edits, and adding, editing, showing or hiding key
 dates and data notes on the page save for everyone; the chat context reports the current
 mode. A table column width dragged in View mode is
 stored only in that person's browser, so "widen this column for me" is a drag
@@ -125,6 +125,198 @@ explaining it.
 
 Do not use `app-db` as a dashboard source. For first-party events collected through `/track`, use `source: "first-party"` or the `query-agent-native-analytics` action rather than raw internal `db-query`.
 
+Per-article content metrics also read through `first-party`:
+`analytics_content_items` (one row per article, with author and publish date),
+`analytics_content_metric_snapshots` (one value per item, day and metric), and
+`analytics_content_collection_runs` (one row per daily collection step). A
+daily job fills them, so a panel over them never calls BigQuery or a provider.
+A missing snapshot means "not collected", never zero: show a step's latest run
+status (`failed`, `cost_limited`, `not_configured`) instead of rendering a gap
+as 0. These tables cannot be joined with `analytics_events` in one query. Turn
+collection on with `configure-content-collection`, check it with
+`get-content-collection`, and rerun a step with `run-content-collection`.
+
+Metrics are `ga4_pageviews` (per blog article) and `search_console_clicks` /
+`search_console_impressions` (per article, plus non-article pages stored as
+`search_console` items). GA4 reads the collection's `ga4.propertyId`, set with
+`configure-content-collection --ga4PropertyId <numeric-id>`; it never falls back
+to the shared `GA4_PROPERTY_ID` used by other dashboards. An unset property
+reports `not_configured` without querying. Changing the property starts a fresh
+90-day backfill; its first successful save replaces the previous property's
+pageview history, including dates outside that window. Failed replacements
+keep the saved history. Pass `ga4PropertyId: null` to clear it; omitted settings keep
+their saved values. Search Console data is two to three days late, so the
+newest days have no row yet; read them as still arriving. Search Console
+collection stays off until a property owner adds the service account that
+`get-content-collection` returns as `serviceAccount.email`; then set its
+`searchConsoleSites` and turn it on.
+
+Search Console also writes `search_console_position_weighted`: average
+position times impressions, so a range's average position is
+`SUM(position_weighted)` over the impressions of the same pages and days,
+never an average of daily averages. Days collected before position was stored
+have impressions but no position, so leave them out of the divisor, as the
+Content view's Articles table does. Each run fills about 90 more days of
+history backward, up to `searchConsoleHistoryMonths` (1 to 16, default 16,
+all Search Console keeps).
+The `search_console_queries` step writes `analytics_content_search_queries`:
+each article's top `searchConsoleQueriesPerPage` queries (default 25) per
+Monday-to-Sunday week, with `clicks`, `impressions` and `position_weighted`.
+It runs only while Search Console runs (turn it off alone with
+`searchConsoleQueries: false`), rereads the newest two finished weeks each run
+and fills a few older weeks a run. Search Console leaves rare and private
+queries out, so an article's queries add up to less than its clicks. A run's
+`detail` notes a day that hit Search Console's daily row limit. Until the
+page-level step has succeeded under the current properties, the queries step
+stops as `not_configured`, waiting for the daily page numbers that say which
+weeks are final. A week arrives some days after its Sunday, so a panel over a
+rolling range should reach back to the newest stored week, as the Search
+queries panel does, or a 7-day range can come up empty.
+
+The `signups` step writes `signups_first_touch` per article: people who
+first landed on the article and later signed up, on the day of that first
+visit, so a window's days add up to its total. It reads the warehouse. It
+stays `not_configured` until `configure-content-collection` sets its `signups`
+tables, `signupSource`, `signupsSince` and `maxBytesBilled`. Measure the cap
+with `estimate-content-signups-cost` (a dry run, free) and get the spend
+approved before turning the step on. Each run dry-runs first, stops as
+`cost_limited` without querying when the estimate is over the cap, and runs the
+join with that cap as BigQuery's billing limit.
+
+The `agent_native_signups` step writes `agent_native_signups` per article:
+signups in the organization's own first-party analytics (the Agent-Native
+apps' signups) whose link has `utm_source` set to the blog's host and
+`utm_content` set to the article's handle, on the signup day. A tag that names
+no collected article, such as `/hackathon`, is never credited, and test
+identities don't count. It reads the warehouse behind the same dry run and cap:
+set `agentNativeSignups.eventsTable` and `maxBytesBilled` with
+`configure-content-collection`, and measure the cap with
+`estimate-content-signups-cost` and `step: "agent_native_signups"`, which
+prices the first run's 90-day backfill. Later runs read back three days.
+
+The `daily_dev` step writes `daily_dev_sessions` per article: GA4 sessions
+that landed on it with daily.dev's `via=dailydev` tag or from a daily.dev
+session source, read from the collection's GA4 property, so it needs nothing
+else and reads back three days like pageviews. Like pageviews, it writes a 0
+for each article on each day it reads, so a count GA4 later drops is cleared.
+The `youtube` step stores every video on `youtube.channels` (channel IDs or
+`@handles`, set with `configure-content-collection --youtubeChannels`) as a
+`youtube` item and writes `youtube_views`, `youtube_likes` and
+`youtube_comments`: counts to date, dated the day they were read, with the
+channel's ID in the item's `metadata.channelId`. A count the channel hides has
+no row, so the Videos table shows only counts from a video's newest read.
+Views gained is the difference between two reads, and a video first read
+after its channel's first read (by channel ID) starts from 0, as the YouTube
+tab does. A successful read stamps every video it returns with an
+`updated_at` after the run started, so the tab takes the videos stamped since
+the newest successful `youtube` run started as that read: its chart shows only
+channels that read covered, and its Videos table only videos it covered, so a
+channel taken off `youtube.channels` or a deleted video drops off while its
+rows stay stored. It needs
+`YOUTUBE_API_KEY` under Data Sources → YouTube, stays off until turned on,
+reports `not_configured` without channels or a key, and costs about one
+quota unit per 25 videos of the key's free 10,000 a day. A run whose channels
+have more than 10,000 videos in all fails rather than storing part of them.
+
+The `x` step reads posts through TwitterAPI.io (`api.twitterapi.io`), a
+third-party X data service, with the TwitterAPI.io API key saved as
+`TWITTER_BEARER_TOKEN` under Data Sources → X / Twitter; the key name predates
+the switch from X's own API and stays so saved keys keep working.
+Set it with `configure-content-collection --x --xAccounts --xLinks --xTerms`:
+each account is `{ handle, allPosts }`, listed once in any case, and a post
+counts when its account has `allPosts`, when a link's expanded address is
+under one of `xLinks` (a host, or a host and path such as
+`builder.io/blog`), or when its text, with link addresses taken out, names one
+of `xTerms` as a whole word (a term with anything besides letters and spaces
+in any case, others only in their own case, with U+2010 and U+2011 read as
+hyphens; a term that is a valid X handle, such as `@builderio`, also matches a
+link to exactly that account's profile or one of its posts, and a quoted post
+counts as a link to it, so quotes of its posts count). Reposts and replies are
+read and paid for but never stored. Every post kept is stored as an `x` item
+with `relevance` `counted` or `not_counted` and `metadata.countedBy`; each
+account is an `x` item with `relevance` `account` whose metadata holds its
+newest-read mark (`sinceId`, `sinceAt`, or the `startTime` of an unfinished
+first read) and, in `coveredRunId`, the newest successful run that covered
+it, written only as that run succeeds. A run covers an account it finished
+reading (back to the mark or the read's start, to the end of its timeline, or
+to the 40-page limit), and an account an earlier run covered even when it
+stopped partway, so a run at the month's end that reads nothing doesn't empty
+the panels; an account never finished stays uncovered. The X panels read only
+the accounts the newest successful `x` run covered, so a failed or stopped run
+never changes what they show. Only counted posts get `x_views`, `x_likes`, `x_reposts`,
+`x_replies`, `x_quotes`, `x_bookmarks` and `x_age_hours` snapshots (from
+TwitterAPI.io's `viewCount`, `likeCount`, `retweetCount`, `replyCount`,
+`quoteCount` and `bookmarkCount`), when first seen and once more in the 30
+hours after each of 1, 3, 7 and 30 days old.
+
+TwitterAPI.io has no `since_id`, so each run reads an account's timeline
+from the newest page (20 posts) and follows `next_cursor` until a page's oldest
+post, leaving out the pinned post, is at or before the mark, keeping only
+posts newer than it and skipping posts already stored. The mark moves to the
+newest post seen only when the read reached it; a run that stops partway keeps
+the old mark, so the next run reads again from the newest. A run reads at most
+40 pages of an account; past that it moves the mark anyway and its detail says
+which posts went unread. Re-reads look posts up 50 at a time; a post
+TwitterAPI.io doesn't return is held back and tried again while its window is
+open, since TwitterAPI.io doesn't say whether it was deleted or made private.
+Each page is saved as it is read.
+
+TwitterAPI.io bills $0.15 per 1,000 posts ($0.00015 a post) and up to $0.00018
+an account lookup, at least one post's worth a request, so an empty page still
+costs one post. Before each request a run reserves the request's most in its
+`cost_usd` (21 posts for a timeline page, pinned post included), then lowers it
+to what the answer returned (for a re-read, every post it asked for, returned
+or not), or to nothing when TwitterAPI.io refused the
+request (401, 402, 403 or 429); any other failure, including an answer that
+reports a problem, keeps its reservation, since it doesn't show what was
+billed. A 402 means TwitterAPI.io is out of credits
+and stops the run as `cost_limited` (`x_spending_limit_reached`). Runs stop as
+`cost_limited` (`x_monthly_cap`) before the `x` runs' spend this UTC calendar
+month would pass $25, skipping 30-day re-reads first when the month-end
+projection would pass it. That cap covers only this collection; anything else
+using the same key spends the same TwitterAPI.io credits. A run sends nothing
+in the last 2 minutes of a UTC month, and each request gives up after 60
+seconds, so its reads are billed in the month that reserved them; the Sources
+table counts the month in UTC whatever the database's time zone. A post
+without all six counts fails the run as `x_fields_missing`. The first run
+reads back 30 days, and a retried first read never reads back further. It stays off until turned on and reports `not_configured`
+without accounts, a counting rule or a key. A changed rule applies only to
+posts read after the change, and a run whose settings change midway keeps the
+pages it saved before and stops as `content_config_changed`.
+
+The catalog's "Content" dashboard (`content-view`) is the reference for these
+tables: start from its panels before writing new content SQL. Its Missing
+data callout has no `tab`, so it shows on every tab. It joins the expected
+sources to their latest run in the last 30 days, so it names each source whose
+run failed, hit the cost cap or isn't connected, and each one with no run in
+that window; keep that pattern rather than letting a missing row read as
+"nothing missing". YouTube and X, which are off by default, are named only
+once they have run; a run row can't show X was turned off since, so a failed
+X run stays named for 30 days. Its YouTube and X panels show only the
+channels and accounts whose items were updated since the newest succeeded run
+started. The
+first-party SQL policy rejects functions outside its allow-list (for example
+`concat_ws`) and reads `CASE (` as a function call, so join a status column
+instead of a scalar subquery inside `CASE`. Its parser also rejects `VALUES`
+lists and `IS DISTINCT FROM`: list fixed rows with `SELECT … UNION ALL` and
+compare with `COALESCE(x, '') <> …`. Its daily signups chart uses wide
+rows (`yKeys`), not `pivot`: a pivot fills a missing series with 0, so an
+uncollected day would draw as a zero instead of a gap. Pivot only where a
+missing row is a real zero, like an author's week without signups. A pivoted
+daily line or area is also filled through today; the YouTube chart is stacked
+bars, which aren't filled, because its days end before today. Each daily
+chart's "Since collection began" starts at the first day of its own metric, so
+16 months of search history doesn't stretch the signups charts. Its Search tab
+has clicks per full month since collection began, each article's clicks
+against the same 28 days a year before, top queries for the time range, and
+queries close to page one or seen near the top but rarely clicked. Content is a
+built-in: turning collection on with `configure-content-collection` lists it
+in the organization's Dashboards at `content-view` (`contentDashboardId` in the
+result). It is read-only; build on it with `duplicate-dashboard`.
+
+There is no dbt Semantic Layer panel source. For a Semantic Layer metric, answer in chat with `query-dbt-semantic-metric`; build a warehouse panel only on a table the owner names.
+
+
 AI-generated first-party panels are dashboard-time-bound by default. Set
 `config.timeScope` to `"dashboard"` and include the matching dashboard time
 filter in the SQL. The allowed values are:
@@ -165,7 +357,7 @@ When the user asks for a dashboard:
 2. If a metric definition, date range, or grain is ambiguous and the choice would change the panel's numbers, use the `ask-question` clarifying tool once before building. Skip it when the dictionary or the user already settled it.
 3. If a metric is not documented, do not guess column names and do not ask the user for them. Find the table and columns with `search-bigquery-schema` (or the provider's own schema action), then propose a dictionary entry with `save-data-dictionary-entry`.
 4. Build a complete `SqlDashboardConfig` with `name` and `panels`. Optionally set top-level `columns` (1–6, default 2) to control how many grid columns the panels before any section use.
-5. Every panel needs `id`, `title`, `source`, `chartType`, `width`, and `sql`. `width` is the number of grid columns the panel spans (1..6, clamped to the active section's column count). Section panels skip `source` and `sql` and may set their own `columns` (1–6) to override the dashboard default for the panels following the section. Extension panels (`chartType: "extension"`) also skip `source` and `sql`; use `config.extensionId` for ordinary author-selected shared embeds. Use `config.extensionSlotId` only when the user explicitly asks for a personal/per-viewer slot (see "Embedding An Extension As A Panel").
+5. Every panel needs `id`, `title`, `source`, `chartType`, `width`, and `sql`. `width` is the number of grid columns the panel spans (1..6, clamped to the active section's column count). `height` is optional; when set, it is 1–6 units of 180px, and when omitted the panel sizes to its content. Section panels skip `source` and `sql` and may set their own `columns` (1–6) to override the dashboard default for the panels following the section. Extension panels (`chartType: "extension"`) also skip `source` and `sql`; use `config.extensionId` for ordinary author-selected shared embeds. Use `config.extensionSlotId` only when the user explicitly asks for a personal/per-viewer slot (see "Embedding An Extension As A Panel").
 6. Persist with `update-dashboard` (load it with `tool-search` — it is not on the
    initial tool surface), not raw SQL or settings writes. For a large first-party
    dashboard, load `compose-dashboard` the same way in one `tool-search` call.
@@ -180,12 +372,14 @@ effect such as sending email or outreach.
 
 Layout is always **1 column when the available content width is below the `md` threshold** (panels stack), then expands to the configured column count at/above it. The grid uses a container query, so it also stacks when the agent sidebar narrows the content pane — not only at narrow viewports. So picking 3 or 4 columns is fine — the renderer keeps narrow layouts readable automatically.
 
+In Edit mode, drag a panel's right edge to change its grid width and its bottom edge to set a fixed height. Width is saved as grid columns; height is saved in 180px units. Existing panels without `height` keep content-based height until resized.
+
 ```bash
 pnpm action update-dashboard --dashboardId weekly-metrics --config '<full json>'
 pnpm action navigate --view=adhoc --dashboardId=weekly-metrics
 ```
 
-The save path dry-runs BigQuery panels before persisting. If validation returns a provider error, fix the query and retry. Never work around validation by writing directly to a table.
+The save path dry-runs BigQuery panels before persisting. If validation returns a provider error, fix the query and retry. A `sql_validation_unavailable` error (status 503) means the validator could not run, not that the SQL is wrong: retry the same write, or report the outage, without rewriting the query. Never work around validation by writing directly to a table.
 
 ### Replicating Or Adapting Another Dashboard
 
@@ -268,6 +462,8 @@ the hidden data notes are kept. In Edit mode, people do the same from the dashbo
 header's Annotations menu, which also adds and edits key dates and sets.
 
 - Each event is `{ date: "YYYY-MM-DD", label, time?: "HH:MM", timeZone?, color? }`;
+  `color` accepts SVG-safe hex values: `#RGB`, `#RGBA`, `#RRGGBB`, or
+  `#RRGGBBAA`. Numeric x-axis timestamps use Unix epoch milliseconds.
   multiple are allowed. `date` is the calendar date in the event's own zone.
   Give `time` when the moment matters (a launch hour); `timeZone` is an IANA
   zone and needs a `time`. Without a zone, the time is UTC.
@@ -326,9 +522,11 @@ its owner organization's. Read them with `list-data-notes`, passing
   inside the chart, and a hoverable title. Rows sorted by something other than
   date shade each run of the note's rows, never a row between them, under one
   title. Incidents are red; open data problems amber; fixed data problems grey.
-  Other charts flag the note by the title and write it under the chart while it
-  is ongoing or ended in the last 30 days, as does a time chart whose x values
-  aren't dates.
+  Other charts, and a time chart whose x values aren't dates, flag the note by
+  the title and write it under the chart when its dates overlap the chart's
+  time range: the panel's own range if it overrides the dashboard's. A chart
+  whose SQL has no time range, or one the app can't read such as a quarter its
+  SQL works out, does so while the note is ongoing or ended in the last 30 days.
 - A dashboard hides a note on one chart with
   `setDashboard({ annotations: { hiddenDataNotes: [{ noteId, panelId }, ...] } })`,
   listing the notes already hidden that stay hidden; `hiddenKeyDateSets` is kept.
@@ -369,14 +567,17 @@ another organization's); it is still saved. A set or note the dashboard hides
 is that dashboard's choice, so ask before showing it.
 
 To explain a spike or dip, read `keyDateSets` and `dataNotes` from
-`get-sql-dashboard` or `view-screen` first and cite what they say. If
+`get-sql-dashboard` or `view-screen` first and cite what they say. They are the
+organization's records, not part of the dashboard's saved config: a config
+write needn't carry them and can't change them, though its `annotations` field
+picks which ones this dashboard hides. If
 `annotationsError` is there instead, say the markers could not be read rather
 than that there are none. `omittedKeyDateSetCount` or `omittedDataNoteCount`
 means the list was cut to fit, so read `list-key-dates` or `list-data-notes`
 with `dashboardId` before saying a marker isn't there. `keyDatesHint` means no
 chart on the dashboard draws key dates, so don't cite one there. A note's `panelIds` are the charts it is
 on, but a time chart draws it only over the dates it plots (and, if its x
-values aren't dates, only while the note is recent), so cite it for a change
+values aren't dates, only when they overlap its time range), so cite it for a change
 only when the change falls within the note's dates. `editable: false` means
 they are the owner organization's, so cite them but don't change them.
 
@@ -392,6 +593,9 @@ Program result behind each one, when creating a replacement or a new dashboard:
 | Account engagement / outreach    | `metric` coverage and adoption cards, a daily `line` trend, `heatmap` or `table` segmentation, and `callout` alerts                  |
 | GTM pipeline / cross-sell        | `funnel` for ordered stages, `metric` totals, `bar` or `line` trends, and a `table` for account-level follow-up                      |
 | Win/loss analysis                | `section` groups with `metric`, `table`, `bar`, `callout`, and trend panels; use a Data Program for provider joins and evidence rows |
+
+Panel `config.description` values and a callout row's `message` support inline
+Markdown links. Use `[label](https://example.com)`; raw HTML is not rendered.
 
 Funnel panels use `config.xKey` for the stage label and `config.yKey` for a
 non-negative count or value. The renderer preserves the SQL row order, shows
@@ -409,6 +613,92 @@ share who left the app there. A missing column draws the usual warning; a
 stage whose counts are not numbers or add up to more than shown draws a plain
 bar, and the panel check reports it under `funnelOutcomes`.
 
+To let people click a table row and see its numbers split by app (or another
+column) in a side panel, add `config.breakdowns: [{ column: "app", label:
+"App" }]` and put the column in the panel SQL inside `{{?breakdown}}…{{/breakdown}}`
+blocks in both the select list and the GROUP BY, e.g. `SELECT role{{?breakdown}},
+{{breakdown}}{{/breakdown}}, COUNT(*) AS people … GROUP BY role{{?breakdown}},
+{{breakdown}}{{/breakdown}}`. The column must be a real column in scope at that
+point of the SQL; when a CTE aggregates first, carry it through that CTE. A
+normal load drops the blocks, so the panel costs nothing more until someone
+opens a row; one capped breakdown query then serves every row on the same
+filters. If the panel's rows already carry the column, no block is needed and
+no query runs. For web, desktop or mobile, first-party events carry
+`properties.client_platform` (`web`, `electron`, `mobile`); label `electron`
+Desktop. Rows match their breakdown on every column that is not a number, so
+give a numeric column that names rows (a week, a year, an ID) `format: "text"`
+or `"date"` in `config.columns`; unformatted numbers count as measures. The
+first `format: "number"` column is the group size that sorts, mutes and folds
+groups, so make it a count such as people, not an average or a rate.
+Breakdowns don't work on a pivoted table (`config.pivot`). The
+open breakdown is in `view-screen` as `rowBreakdown`.
+
+BigQuery and first-party line, area, bar, combo, pie and funnel charts can
+declare `config.drilldown: { sql: "…" }`
+to open records for a clicked point instead of aggregate rows. The template
+receives the dashboard filters plus `{{drillX}}` (raw x-axis value) and
+`{{drillSeries}}` (raw series key, or empty when absent), escaped for the source.
+In declared BigQuery templates, variables must be inside ordinary quoted strings.
+Lookup rejects variables in raw literals, identifiers or comments, variables
+right after a string's backslash escape, and variables touching a quote other
+than a triple-quoted string's own delimiters (an empty value could join the
+quotes). Doubled quotes
+(`''`) are refused too: GoogleSQL reads them as two literals, so escape quotes
+with a backslash. Static raw regex literals are allowed.
+Declared first-party templates follow the same position rules in PostgreSQL
+syntax: variables go inside plain `'…'` strings (`''` escapes a quote),
+never in `"…"` identifiers. Lookup also refuses `E`, `U&`, `B`, `X` and `N`
+strings, a prefix touching its quote (write `DATE '2026-10-01'`), `$`,
+backticks or `#` outside strings, and nested block comments.
+Declared record templates do not support `{{?variable}}…{{/variable}}`
+blocks, which could assemble new literal contexts after validation. Use SQL
+`CASE` expressions with ordinary variables for optional filters.
+
+**A point with no x value needs `{{drillXIsNull}}`.** A row whose x is null
+plots at a "No value" tick, and a click on it sends `{{drillX}}` as an empty
+string, the same as a row whose x is `''`. `{{drillXIsNull}}` is `'true'` for
+that click and `'false'` for every other, so match both:
+`(country = '{{drillX}}' OR ('{{drillXIsNull}}' = 'true' AND country IS NULL))`.
+When the column isn't a string, such as a `DATE`, the database reads an empty
+`{{drillX}}` as an invalid date and fails the query, even where the `OR`
+doesn't need it, so compare with `CAST(NULLIF('{{drillX}}', '') AS DATE)`
+instead. A template that doesn't use
+`{{drillXIsNull}}` opens the chart's aggregate rows for a "No value" click,
+not records.
+
+**Record templates can't use `:list` variables.** With nothing selected,
+`{{appFilter:list}}` renders as the bare name `__empty_list_filter__`. BigQuery
+and PostgreSQL reject that name even inside a `CASE` branch that never runs, so
+`IN ({{appFilter:list}})` fails every click until someone picks a value. Under
+an `all` option, such as the first-party app filter's default, it renders as
+`'all'` and matches no rows. Match the comma-joined scalar instead, and treat
+both an empty value and `all` as every app. In BigQuery:
+`('{{appFilter}}' IN ('', 'all') OR app IN UNNEST(SPLIT('{{appFilter}}', ',')))`.
+In first-party SQL, which can also run on BigQuery:
+`('{{appFilter}}' IN ('', 'all') OR STRPOS(',' || '{{appFilter}}' || ',', ',' || app || ',') > 0)`.
+An agent dashboard write that adds or changes a template with a `:list`
+variable is refused with these patterns, and one with a `{{?…}}` block is
+refused with the `CASE` advice above. A template saved earlier with `:list`
+fails every click, even with values selected, until it is rewritten to one of
+these patterns. The other rules
+above are checked only when someone clicks, and a failed click shows just
+"Couldn't load records".
+
+A record template can return `COUNT(*) OVER () AS total_matching` alongside a bounded
+record list such as `LIMIT 500`; the dialog hides that count column and reports
+truncation. Without a valid count, the total and export completeness remain
+unknown. Provider partial results also have unknown totals, even if a count is
+present. The declared SQL runs only when a point is opened and reuses a
+completed result for the same account, source, SQL and dashboard scope.
+The dialog requests the `panel-drilldown` operation with a fixed 50 GiB server
+byte cap; measure its scan before enabling it, since a row limit does not reduce
+scanned bytes. This is an interaction budget, not a restriction on the SQL an
+authenticated user can submit to the normal query operation under its source
+budget.
+Without a declaration, supported first-party catalog panels retain their
+record templates and other charts open their aggregate rows. Normal panel SQL
+is unchanged by this declaration.
+
 When a dashboard is being migrated from an extension, create a new v2 copy,
 bind its panels to the real provider schema or Data Programs, and compare it
 with the original before retiring the extension-backed version. Do not invent
@@ -419,8 +709,9 @@ visualizations outside these contracts may remain Custom Blocks.
 
 ## Sigma workbook import
 
-The dashboard menu opens the Sigma import flow, where users can browse and
-preview workbooks. Imports remain disabled for elements whose source project
+The dashboard menu opens the Sigma import flow: a searchable table of every
+workbook the user can see in Sigma, with the owner of each migrated one and a
+Migrate button on the rest. Imports remain disabled for elements whose source project
 Analytics cannot verify: Sigma's connection API reports provider type and
 metadata but does not expose a BigQuery project identifier. Do not call
 `migrate-sigma-workbook` for an unverified source or treat an Analytics
@@ -432,11 +723,24 @@ to Analytics.
 
 Use an existing Dispatch Sigma connection when it is granted to Analytics; the
 import flow discovers accessible connections without copying their Vault
-values. If direct setup is needed, an organization owner or admin can enter
-Sigma client credentials in the Analytics dialog. Analytics saves those values
-under Analytics-specific encrypted organization secrets and links them to an
-Analytics-only connection. Credential values must never pass through agent chat,
-action arguments, logs, source, or screenshots.
+values. Any workspace member can connect a personal Sigma account with OAuth
+from the importer and choose the account's documented API region. OAuth tokens
+and the connection stay scoped to that user. If direct setup is needed, an
+organization owner or admin can still enter Sigma client credentials in the
+Analytics dialog. Analytics saves those values under Analytics-specific
+encrypted organization secrets and links them to an Analytics-only connection.
+Credential values must never pass through agent chat, action arguments, logs,
+source, or screenshots.
+
+Each Sigma workbook migrates to at most one Analytics dashboard per
+organization. `list-sigma-workbooks` reads migration status only for workbooks
+the caller's Sigma connection returns, so status follows Sigma access. For a
+migrated workbook it returns the dashboard id, link, and owner email and
+display name to every org member, and the title and `canOpen: true` only when the caller can open
+the dashboard. Point users at that dashboard, or its owner for access, instead
+of importing again. Anyone whose Sigma login can open a workbook may retry its
+failed import or take over an import stuck for ten minutes; only the person who
+migrated a workbook may re-import it.
 
 If Sigma adds verifiable source mapping in the future, the planned import will
 create a private snapshot in the user's personal `Sigma` folder. Other source
@@ -452,9 +756,10 @@ provider ids, SQL, cached rows, or guessed joins. After deployment, an
 organization owner or admin provisions them with `ensure-native-v2-dashboards`
 by supplying one real Data Program per binding key. The action validates the
 stored program output contract, shares the programs with the organization,
-creates deterministic `native-*-v2-*` dashboard copies, and preserves the
-extension-backed originals and any existing v2 edits. Do not add these to the
-root demo bootstrap or silently auto-bind them to guessed provider schemas.
+and installs the read-only `builtin-<template>` built-ins (see Built-in
+Dashboards). It never touches the extension-backed originals. Do not add these
+to the root demo bootstrap or silently auto-bind them to guessed provider
+schemas.
 
 ## Custom Blocks
 
@@ -533,6 +838,41 @@ Read `custom-blocks` before creating, embedding, cloning, or repairing one.
 }
 ```
 
+## Value Formats
+
+Metric tiles, chart axes and tooltips take `config.yFormatter` (and
+`rightYFormatter`): `"number"`, `"currency"`, `"percent"`, or `"duration"`.
+Table columns take `config.columns[].format`: `"number"`, `"currency"`,
+`"percent"`, `"delta"`, `"date"`, `"link"`, `"text"`, or `"duration"`.
+
+For a time span (time to merge, CI run time, session length), return a number
+of **seconds** and use `"duration"`. It shows "45 sec", "16 min", "7.4 hours"
+or "3.1 days", a table sorts it by the number, and an empty cell shows "–".
+Don't turn durations into text such as "16 min" in SQL or a Data Program: text
+sorts "16 min" before "2 min".
+
+## Metric Tile Comparisons
+
+A metric tile can show its change from the period before: a chip such as
+"↘ 71%" or "↗ 5.1 hours" and "vs the 7 days before", with the previous value
+in the hover text. Set `config.comparison` and return the previous value in
+each row:
+
+```sql
+SELECT 170 AS value, 588 AS previous_value, 'the 7 days before' AS period
+```
+
+- `previousKey` names the previous-value column (default `previous_value`).
+  No previous value in a row means no comparison.
+- `periodKey` names the column that says which period that was (default
+  `period`); `label` names it when the rows don't.
+- `better` is `"higher"` (the default), `"lower"` (time to merge, failures) or
+  `"neither"`. It colors the change green or red, so a slower merge time shows
+  red.
+
+Percent tiles show the change in points, duration tiles as a duration, and a
+previous value of 0 as the change itself.
+
 ## Filters And Variables
 
 `filters[]` defines dashboard-wide controls. Filter values are available in panel SQL through `{{var}}` interpolation. Date ranges emit `{{<id>Start}}` and `{{<id>End}}`.
@@ -543,6 +883,8 @@ and a predicate that consumes the declared filter, such as
 `{{timeRange}}` token must have a matching select filter and SQL branches for
 its options; date variables must have a matching date-range filter. The server
 rejects unbound first-party SQL during dashboard validation.
+
+**Traffic.** `traffic_environment` is a reserved filter id for first-party panels, with the values `all`, `production` and `beta` (beta includes PR previews and local runs). It never appears in panel SQL; reads apply it through the query scope, so don't add a hostname condition for it. A dashboard created by `compose-dashboard` or by `update-dashboard` with a new id starts with it set to `production`; a duplicate keeps its source's value, and one from folder sync, a Sigma migration or a template clone starts without it. One saved without it shows the menu on `all` until someone saves a default view with another value. A report saved without `f_traffic_environment` reads all traffic whatever the dashboard shows; set it in the report's `filters` to switch. Save verification reads all traffic unless `filters` names one, and refuses a first-party panel the dashboard's default traffic can't load, such as a rollup with no start date. Alerts always read all traffic. `get-traffic-counts` reports the events counted as production only because they have no host and no recognized environment.
 
 **Filter ids must be unique.** Two filters with the same `id` collide on the same URL param, so changing one visibly updates the other in the UI. The dashboard save endpoint rejects duplicates with a 400.
 
@@ -562,9 +904,9 @@ Use conditional blocks for optional filters:
 {{?plan}}AND plan IN ({{plan:list}}){{/plan}}
 ```
 
-An unwrapped `{{<id>:list}}` with no selection fails the query on purpose. Option values must not contain commas.
+An unwrapped `{{<id>:list}}` with no selection fails the query on purpose. Option values must not contain commas. Drill-down record templates can't use `:list` or `{{?…}}` blocks; match the comma-joined value as `config.drilldown` above describes.
 
-To offer a named group of values, give the multi-select `presets`, such as `"presets": [{ "label": "Launch apps", "values": ["clips", "slides", "design"] }]`. Each preset shows as a button beside Select all in the dropdown, and picking it replaces only that filter's selection, so the other filters keep their values. Every value must be one of the filter's options. Use a preset rather than a saved view when the user wants a shortcut for one filter: a saved view replaces every filter. In Edit mode, people add presets themselves: checking two or more values that no preset matches offers Save as group at the bottom of the dropdown, which appends the same `presets` entry, so treat a preset you did not write as someone's saved choice and keep it unless asked.
+To offer a named group of values, give the multi-select `presets`, such as `"presets": [{ "label": "Launch apps", "values": ["clips", "slides", "design"] }]`. Each preset shows as a button beside Select all in the dropdown, and picking it replaces only that filter's selection, so the other filters keep their values. Every value must be one of the filter's options. Use a preset rather than a saved view when the user wants a shortcut for one filter: a saved view replaces every filter. In Edit mode, people manage presets themselves at the bottom of the dropdown: checking two or more values that no preset matches offers Save as group, which appends the same `presets` entry, and a selection that matches a preset offers Rename group and Delete group for that entry. Treat a preset you did not write as someone's saved choice and keep it unless asked.
 
 Filters auto-apply on change — there is no Apply button. Each filter change writes to the URL and re-runs the affected panels. Other filters are preserved (the URL update is functional, not destructive). If you see a filter "reset" itself when another filter changes, look for a duplicate `id` first.
 
@@ -593,11 +935,11 @@ The complete typed API (`dashboard.*`, panel selections, `PanelPatch`,
 `panels`, `panelsMatching`, `section`, `insertPanel`. Selection methods:
 `moveToTop`, `moveToBottom`, `moveBefore`, `moveAfter`, `moveToIndex`,
 `moveNextTo`, `moveToRow`, `remove`, `set`, `setTitle`, `setSql`, `setWidth`,
-`setConfig`, `setConfigPath`, `duplicate`. Inserted and duplicated panels take
+`setHeight`, `clearHeight`, `setConfig`, `setConfigPath`, `duplicate`. Inserted and duplicated panels take
 one chained placement: `atTop`, `atBottom`, `before`, `after`, `atIndex`,
 `nextTo`, `atRow`, `atRowStart`, `atRowEnd`. Panel `config` holds renderer
 options (`xKey`, `yKey`, `columns`, formatters); `sql`, `chartType`, `source`,
-`title`, and `width` are panel fields set with `setSql` or `set`.
+`title`, `width`, and `height` are panel fields set with `setSql` or `set`.
 
 Examples:
 
@@ -614,9 +956,12 @@ dashboard.setFilterDefault("emailFilter", "exclude_builder");
 dashboard.panel("top-referrers").setTitle("Top Referrers by Domain");
 dashboard.panel("retention").set({
   width: 2,
+  height: 2,
   config: { description: "Updated definition." },
 });
 dashboard.panelsMatching({ source: "first-party" }).setWidth(2);
+dashboard.panel("retention").setHeight(2);
+dashboard.panel("retention").clearHeight(); // return to content-based height
 dashboard
   .panelsMatching({ titleIncludes: "Revenue" })
   .setConfigPath("yAxis.format", "currency");
@@ -682,7 +1027,13 @@ asks for a low-level JSON-pointer edit. Use `moveBefore`, `moveAfter`,
 For visible placement requests like "second row" or "next to return rates", use
 row-aware placement: `dashboard.insertPanel({...}).nextTo("retention-over-time")`,
 `.atRow(2)`, or `dashboard.panel("panel-a").moveNextTo("panel-b")`. These keep
-panels in the intended rendered row and rebalance that row when needed. In
+panels in the intended rendered row and rebalance the widths of the row the
+panel joins and the row it leaves. A row that needs another column widens its
+section and rebalances every row there; above the first section it widens the
+dashboard, and sections without their own column count are pinned to the one
+they had. Other panels keep their widths unless that would merge their row into
+the next one. The op's `commandLog` entry names every width or column count it
+changed. In
 `operations`, `movePanels`, `insertPanel`, and `duplicatePanel` take the same
 placement as fields: `position`, `index`, `beforePanelId`, `afterPanelId`,
 `nextToPanelId` (same visible row, after that panel), or `rowNumber` (1-based
@@ -713,6 +1064,10 @@ When the user asks to change an existing panel on the open dashboard:
    `verified: false`, an error, or the user saying the change is not visible,
    call `inspect-dashboard-panel` for that panel, fix what it reports, and
    verify again. Never describe a visible change you have not verified.
+   An edit that changes a panel's query also returns `cost`: what one refresh
+   of the changed panels scans and costs at the default filters, and per month
+   for the dashboard's email reports. The summary repeats it; when it says the
+   cost is over a threshold, tell the user the number.
    `update-dashboard`, `compose-dashboard`, and `restore-dashboard-revision`
    return the same fields. Editing a dashboard you can only view fails with
    `dashboard_forbidden` before any SQL runs.
@@ -792,9 +1147,36 @@ state or tracker context, but docs traffic is not app usage and should not appea
 as an app/template series. Use a minimum cohort-size threshold for retention
 rates so one or two identities cannot create misleading 100% or 0% spikes.
 
-## Demo Dashboards
+## Built-in Dashboards
 
-`ensure-demo-dashboards` auto-installs a per-user demo on first app open.
+Dashboards that ship with the app are built-ins: served from code, read-only,
+and updated whenever Analytics ships. `get-sql-dashboard` marks one with
+`builtin: { id, version }` and `canEdit: false`, and `list-sql-dashboards`
+with `builtin: true`. They are the Node Exporter demo
+(`builtin-demo-node-exporter`, listed for everyone until they delete it), the
+native v2 patterns (`builtin-<template>`, listed once
+`ensure-native-v2-dashboards` installs them for the org), Risk Meeting
+(`builtin-risk-meeting`, installed for whoever runs
+`ensure-risk-meeting-dashboard`), and the seed dashboards at their seed ids
+(`agent-native-templates-first-party`, `skills-cli-funnel`,
+`google-analytics`, `node-exporter-full`). An install records only its inputs
+(bindings, program ids) in the `analytics-builtin-dashboards` setting, never a
+dashboard row.
+
+To change a built-in, call `duplicate-dashboard` and edit the copy; saving at a
+built-in's id fails with `builtin_dashboard_read_only`. Don't add a built-in by
+writing a row from an ensure action or on app load: that copy stops updating
+the day it's written, which is the problem built-ins exist to solve.
+
+Before built-ins, installs wrote per-user or per-org copies
+(`demo-node-exporter-<hash>`, `native-<template>-<hash>`, `risk-meeting`).
+The deploy pass in `server/lib/builtin-dashboard-pass.ts` (run by
+`migrate-production`) hides a copy only when its config still matches what
+ships and nobody has shared, viewed-and-saved, subscribed to, noted,
+certified, filed, archived or hidden it, and records every copy it checks in
+`analytics_builtin_dashboard_checks`. A hidden copy's id opens the built-in;
+every other copy stays an ordinary dashboard. `scripts/_builtin-dashboards.ts`
+takes `--dry-run` for counts and `--restore` to unhide everything it hid.
 
 ## Building Large First-Party Dashboards (compose-dashboard)
 
@@ -834,6 +1216,7 @@ Hosted agent runs have a **~40s budget**. Many sequential `update-dashboard` cal
   not proof the chart renders: only `verified: true` is (with
   `noRenderAffected: true` no chart changed). On `verified: false`, follow
   `nextStep` and call `inspect-dashboard-panel` for the changed panels.
+- After any timeout, read the dashboard back with `get-sql-dashboard` before reporting success or retrying.
 
 ```bash
 # Add or edit several panels in ONE atomic call (never one call per panel)
@@ -880,6 +1263,17 @@ unavailable" placeholder.
   `mutate-dashboard` for existing edits, or `update-dashboard` for new/full
   config saves, and fix the action arguments.
 - Never set `panel.source` to a table name or unsupported backend.
+- Before saving a BigQuery or first-party panel that reads a large table, or
+  adding an email report to a dashboard, check its cost with
+  `estimate-query-cost --dashboardId <id>` (add `--panelId` for one panel). It
+  is a free dry run; tell the user any panel flagged over $1 per run or $50 per
+  month. Dashboard estimates count email reports but not alert rules: before
+  adding an alert, estimate an `analytics_events` query with the alert's
+  filters and its window's `event_date` and `timestamp` bounds, as alerts
+  send both (the dry run skips only partitions the `event_date` filter rules
+  out), using `--source first-party --eventsSource raw` (alerts run as
+  first-party SQL on the raw table) and `--runsPerMonth` set from the poll
+  interval (8640 for every 5 minutes).
 - Use `first-party` for `/track` data and `query-agent-native-analytics` for ad-hoc first-party event questions.
 - Use `update-dashboard` for new dashboard config saves and full config
   replacements. Use `mutate-dashboard` for existing dashboard edits.

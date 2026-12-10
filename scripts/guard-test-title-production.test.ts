@@ -50,11 +50,11 @@ describe("test-title production guard", () => {
     };
     const titleGuard = workflow.jobs?.["test-title-production"];
 
-    assert.deepEqual(workflow.on?.pull_request_target, {
+    assert.deepEqual(workflow.on?.pull_request, {
       branches: ["main"],
       types: ["opened", "synchronize", "reopened", "edited"],
     });
-    assert.equal(workflow.on?.pull_request, undefined);
+    assert.equal(workflow.on?.pull_request_target, undefined);
     assert.deepEqual(workflow.permissions, { contents: "read" });
     assert.equal(titleGuard?.if, undefined);
     const checkout = titleGuard?.steps?.find((step) =>
@@ -121,13 +121,13 @@ describe("test-title production guard", () => {
 
   it("rejects the title and production paths that shipped in PR #5229", () => {
     const event = structuredClone(pullRequestEventFixture);
-    event.pull_request.title = "test: prove URL-backed visual edit parity";
+    event.pull_request.title = "test: verify URL-backed visual editing";
     const productionPaths = [
       "templates/design/app/hooks/use-navigation-state.ts",
       "templates/design/app/lib/design-editor-route.ts",
       "templates/design/app/pages/design-editor/commands/import-figma-clipboard-into-design.ts",
     ];
-    const result = runTestTitleGuard("pull_request_target", event, () =>
+    const result = runTestTitleGuard("pull_request", event, () =>
       changedPathsFixture(...productionPaths),
     );
 
@@ -142,7 +142,7 @@ describe("test-title production guard", () => {
     for (const title of ["Test: uppercase prefix", "TEST: uppercase prefix"]) {
       const event = structuredClone(pullRequestEventFixture);
       event.pull_request.title = title;
-      const result = runTestTitleGuard("pull_request_target", event, () =>
+      const result = runTestTitleGuard("pull_request", event, () =>
         changedPathsFixture("templates/design/app/Editor.tsx"),
       );
 

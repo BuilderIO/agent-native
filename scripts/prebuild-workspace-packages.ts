@@ -3,6 +3,8 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";
 
+import { pnpmCommand } from "./lib/pnpm-command.ts";
+
 type PrebuildMode = "agentkit-acceptance" | "dev" | "postinstall";
 
 interface PackageTarget {
@@ -95,6 +97,15 @@ function exportedDistOutputs(packageDir: string): string[] {
 
 const targets: PackageTarget[] = [
   {
+    id: "actions",
+    name: "@agent-native/actions",
+    dir: "packages/actions",
+    expectedOutputs: [
+      ...exportedDistOutputs("packages/actions"),
+      "dist/cli.js",
+    ],
+  },
+  {
     id: "agentkit",
     name: "@agent-native/agentkit",
     dir: "packages/agentkit",
@@ -118,6 +129,15 @@ const targets: PackageTarget[] = [
     expectedOutputs: exportedDistOutputs("packages/shared-app-config"),
     tsBuildInfoFiles: [
       "node_modules/.cache/tsbuildinfo/shared-app-config.tsbuildinfo",
+    ],
+  },
+  {
+    id: "design-system",
+    name: "@agent-native/design-system",
+    dir: "packages/design-system",
+    expectedOutputs: exportedDistOutputs("packages/design-system"),
+    tsBuildInfoFiles: [
+      "node_modules/.cache/tsbuildinfo/design-system.tsbuildinfo",
     ],
   },
   {
@@ -204,11 +224,13 @@ const targets: PackageTarget[] = [
 ];
 
 const modeTargets: Record<PrebuildMode, string[]> = {
-  "agentkit-acceptance": ["agentkit", "toolkit", "core"],
+  "agentkit-acceptance": ["agentkit", "design-system", "toolkit", "core"],
   dev: [
+    "actions",
     "agentkit",
     "recap-cli",
     "shared-app-config",
+    "design-system",
     "toolkit",
     "core",
     "creative-context",
@@ -219,9 +241,11 @@ const modeTargets: Record<PrebuildMode, string[]> = {
     "otel",
   ],
   postinstall: [
+    "actions",
     "agentkit",
     "recap-cli",
     "shared-app-config",
+    "design-system",
     "toolkit",
     "core",
     "creative-context",
@@ -244,10 +268,6 @@ function readMode(): PrebuildMode {
     `[prebuild-workspace-packages] Unknown mode "${raw}". Use agentkit-acceptance, dev, or postinstall.`,
   );
   process.exit(1);
-}
-
-function pnpmExecutable(): string {
-  return process.platform === "win32" ? "pnpm.cmd" : "pnpm";
 }
 
 function firstMissingOutput(target: PackageTarget): string | null {
@@ -285,11 +305,27 @@ function clearStaleBuildInfo(
 }
 
 const mode = readMode();
-const selectedTargets = modeTargets[mode].map((id) => {
+const modeSelection = modeTargets[mode].map((id) => {
   const target = targets.find((candidate) => candidate.id === id);
   if (!target) throw new Error(`Unknown prebuild target: ${id}`);
   return target;
 });
+const isInstalled = (target: PackageTarget) =>
+  existsSync(path.join(target.dir, "node_modules"));
+const selectedTargets =
+  mode === "postinstall" ? modeSelection.filter(isInstalled) : modeSelection;
+const skippedTargets = modeSelection.filter(
+  (target) => !selectedTargets.includes(target),
+);
+
+if (skippedTargets.length > 0) {
+  console.log(
+    `[prebuild-workspace-packages] Skipping packages this install left out: ${skippedTargets
+      .map((target) => target.name)
+      .join(", ")}`,
+  );
+}
+if (selectedTargets.length === 0) process.exit(0);
 
 for (const target of selectedTargets) {
   clearStaleBuildInfo(target, { force: mode === "agentkit-acceptance" });
@@ -301,8 +337,9 @@ console.log(
     .map((target) => target.name)
     .join(", ")}`,
 );
-execFileSync(pnpmExecutable(), [...filters, "run", "build"], {
+const pnpm = pnpmCommand([...filters, "run", "build"]);
+execFileSync(pnpm.command, pnpm.args, {
   cwd: process.cwd(),
   stdio: "inherit",
-  shell: process.platform === "win32",
+  shell: pnpm.shell,
 });

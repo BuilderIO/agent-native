@@ -21,18 +21,17 @@ export function defaultCreationMethod(
  * that created it commits. Callers that reuse create-design must not emit it
  * themselves, or the row is counted twice.
  */
-export function trackDesignCreated(
+export async function trackDesignCreated(
   designId: string,
   properties: {
     creationMethod: DesignCreationMethod;
     projectType: string | null | undefined;
-    designSystemId?: string | null;
     sourceDesignId?: string;
     templateId?: string;
     variantCount?: number;
   },
   source?: TrackingSource,
-): void {
+): Promise<void> {
   try {
     trackDesign(
       "design_created",
@@ -43,9 +42,6 @@ export function trackDesignCreated(
         project_type: properties.projectType ?? "prototype",
         ...(properties.variantCount !== undefined
           ? { variant_count: properties.variantCount }
-          : {}),
-        ...(properties.designSystemId
-          ? { design_system_id: properties.designSystemId }
           : {}),
         ...(properties.sourceDesignId
           ? { source_design_id: properties.sourceDesignId }

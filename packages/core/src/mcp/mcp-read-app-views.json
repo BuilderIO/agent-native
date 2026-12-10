@@ -1,0 +1,10 @@
+{
+  "analytics": [
+    "get-analysis",
+    "get-sql-dashboard",
+    "list-sql-dashboards",
+    "open-traffic-dashboard"
+  ],
+  "design": ["export-coding-handoff", "get-design-snapshot"],
+  "slides": ["get-deck"]
+}

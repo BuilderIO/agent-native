@@ -1,6 +1,6 @@
+import { roundGeometryStylesPx } from "@shared/canvas-math";
 import { buildCodeLayerProjection } from "@shared/code-layer";
 import type { InteractionState } from "@shared/interaction-states";
-import type { RefObject } from "react";
 
 import type { ElementInfo } from "@/components/design/types";
 import type { ClipboardContentMutationPublication } from "@/lib/clipboard-content-lineage";
@@ -9,7 +9,6 @@ import {
   resolveCodeLayerNodeFromBridge,
   resolveCodeLayerNodeFromElementInfo,
 } from "@/pages/design-editor/code-layer-state";
-import type { ResponsiveEditScope } from "@/pages/design-editor/command-types";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
 import {
   applyScopedVisualStyleEdit,
@@ -19,8 +18,6 @@ import {
 import type { DesignFile } from "@/pages/design-editor/types";
 
 export interface ScreenVisualStyleChangeArgs {
-  activeBreakpointUpperBoundPx: number | null;
-  activeBreakpointWidthStateRef: RefObject<number | undefined>;
   activeFile: DesignFile;
   applyFileContentUpdate: (
     fileId: string,
@@ -66,14 +63,11 @@ export interface ScreenVisualStyleChangeArgs {
       relativeOperations?: Record<string, PendingRelativeStyleOperation>;
     },
   ) => void;
-  responsiveEditScopeRef: RefObject<ResponsiveEditScope>;
   t: (key: string, options?: Record<string, unknown>) => string;
 }
 
 export function runScreenVisualStyleChange(
   {
-    activeBreakpointUpperBoundPx,
-    activeBreakpointWidthStateRef,
     activeFile,
     applyFileContentUpdate,
     canEditDesign,
@@ -83,7 +77,6 @@ export function runScreenVisualStyleChange(
     handleVisualStyleChange,
     overviewScreens,
     recordPendingVisualStyleEdit,
-    responsiveEditScopeRef,
     t,
   }: ScreenVisualStyleChangeArgs,
   screenId: string,
@@ -116,18 +109,27 @@ export function runScreenVisualStyleChange(
     return;
   }
   if (metadata?.phase === "preview") return;
+  const wholePixelStyles = roundGeometryStylesPx(styles, {
+    containingBlockTransform: elementInfo?.positionContainingBlockTransform,
+  });
   if (screenSourceType === "localhost") {
     if (!canEditScreen) return;
-    recordPendingVisualStyleEdit(screenId, selector, styles, elementInfo, {
-      originalStyles: metadata?.originalStyles,
-      preserveSelection: metadata?.preserveSelection,
-      routePath: metadata?.routePath,
-      relativeOperations: metadata?.relativeOperations,
-    });
+    recordPendingVisualStyleEdit(
+      screenId,
+      selector,
+      wholePixelStyles,
+      elementInfo,
+      {
+        originalStyles: metadata?.originalStyles,
+        preserveSelection: metadata?.preserveSelection,
+        routePath: metadata?.routePath,
+        relativeOperations: metadata?.relativeOperations,
+      },
+    );
     return;
   }
   if (!canEditDesign) return;
-  const entries = Object.entries(styles).filter(
+  const entries = Object.entries(wholePixelStyles).filter(
     ([, value]) => value !== undefined,
   );
   if (entries.length === 0) return;
@@ -151,11 +153,6 @@ export function runScreenVisualStyleChange(
         property,
         value,
         source,
-        upperBoundPx: activeBreakpointUpperBoundPx,
-        lowerBoundPx:
-          responsiveEditScopeRef.current === "only"
-            ? activeBreakpointWidthStateRef.current
-            : null,
       });
       if (patch.result.status !== "applied") {
         return {

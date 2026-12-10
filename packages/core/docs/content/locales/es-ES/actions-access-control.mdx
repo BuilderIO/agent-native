@@ -73,7 +73,7 @@ export default defineAction({
 });
 ```
 
-Es el mismo catálogo que la lista `mcp: { connectorCatalog: [...] }` del plugin, declarado en la acción en lugar de en un array aparte que hay que mantener sincronizado a medida que se renombran las acciones. Ambas formas funcionan, y una app puede migrar una acción a la vez. Todo lo que queda fuera sigue siendo localizable mediante `tool-search`.
+Es el mismo catálogo que la lista `mcp: { connectorCatalog: [...] }` del plugin, declarado en la acción en lugar de en un array aparte que hay que mantener sincronizado a medida que se renombran las acciones. Ambas formas funcionan, y una app puede migrar una acción a la vez. Una acción que queda fuera no aparece en el catálogo predeterminado de los agentes externos. `mcpTool: "search"` la ofrece sin listarla: `tool-search` la encuentra y `call-tool` la ejecuta. Para cualquier otra acción que tu agente pueda llamar, `tool-search` señala las coincidencias cercanas como no ofrecidas, para que un agente externo con sesión iniciada pueda pasarle esa tarea a `ask_app`.
 
 Combinar las dos opciones al revés — `agentTool: false` con `mcpTool: true` — hace que una acción sea **solo de MCP**: los agentes externos la reciben y el agente de tu propia app nunca la ve. Úsalo para la exportación, la sincronización o el traspaso que necesita una herramienta externa y que tu propio agente no tiene motivo para llamar.
 
@@ -166,13 +166,15 @@ Un puñado de acciones son demasiado consecuentes como para dejar que el agente 
 
 Cuando se omite `needsApproval`, el comportamiento no cambia ni un solo byte. No hay ningún costo adicional en el camino habitual.
 
-Esto funciona igual para las acciones heredadas de estilo `parameters` y para las acciones basadas en esquema. También funciona igual para el agente dentro de la app, los subagentes, A2A y los invocadores de MCP, porque todas las superficies del agente pasan por el mismo bucle.
+Esto funciona igual para las acciones heredadas de estilo `parameters` y para las acciones basadas en esquema. El agente de la app y sus subagentes se pausan en el bucle del agente. MCP y A2A usan flujos de aprobación propios.
+
+Las llamadas directas a través de la [API HTTP](/docs/http-api) no pueden aportar aprobación humana. La ruta solo ejecuta una acción protegida desde la interfaz verificada de la app o desde el widget de directorio MCP de la app. Las demás llamadas HTTP directas reciben `409` con `errorCode: "approval_required"`. Una identidad de servicio no puede aprobar. El cliente compartido envía una capacidad de UI de corta duración con las escrituras de una sesión iniciada. Una llamada sin esa prueba recibe `403` con `errorCode: "ui_capability_required"`; después, el cliente obtiene la capacidad y reintenta una vez. Las tareas A2A usan su propio flujo de aprobación, no esta respuesta HTTP. La tarea espera la aprobación de su responsable y después vuelve a ejecutar la llamada a la herramienta aprobada. El comando local `pnpm action ...` también evalúa `needsApproval` sobre la entrada preparada y analizada, con valores predeterminados y caller `cli`. Exige confirmación en el terminal o repetir la llamada con `--approved` tras la aprobación de la persona. Consulta [Aprobación en CLI](/docs/actions-other-surfaces#cli). Trata este campo como un flujo de aprobación, no como un límite de autorización.
 
 ### Cómo se pausa el bucle {#loop}
 
 Cuando el agente llama a una acción con guarda y esta llamada específica **no** ha sido aprobada todavía, el bucle **no** ejecuta `run()`. En su lugar:
 
-1. Resuelve la guarda. Para un predicado, el bucle llama a `needsApproval(input, ctx)`. Si esa llamada lanza un error, el bucle la trata igual que un resultado `true`, así que la acción exige aprobación.
+1. Resuelve la guarda. Primero, el bucle prepara la llamada: valida los argumentos y aplica los valores por defecto y las conversiones del esquema. Una llamada no válida se detiene aquí con su error de validación, y no se pide aprobación a nadie. Para un predicado, el bucle llama después a `needsApproval(args, ctx)` con los argumentos preparados, los mismos que recibiría `run()`. Si esa llamada lanza un error, el bucle la trata igual que un resultado `true`, así que la acción exige aprobación.
 2. Emite un evento `tool_start` (para que la UI muestre la llamada) seguido inmediatamente de un evento **`approval_required`**, y luego detiene el turno. El efecto secundario de la acción nunca ocurre.
 
 El evento `approval_required` lleva todo lo que el cliente necesita para mostrar un control de interacción:
@@ -205,6 +207,8 @@ Ante `approval_required`, la UI de chat muestra un control de **Aprobar / Denega
 - **Denegar** descarta el control localmente. No se reenvía nada, así que la acción nunca se ejecuta.
 
 `approvedToolCalls` es un campo de la petición de chat (`AgentChatRequest.approvedToolCalls`). Las claves que no están presentes en él permanecen pausadas. Aprobar una llamada nunca aprueba ninguna otra llamada. Como la clave se direcciona por contenido, una aprobación solo autoriza esa llamada exacta con esos argumentos exactos. Si el modelo propone después un envío diferente, eso se convierte en una clave nueva y necesita su propia aprobación nueva.
+
+El turno reenviado también lleva el id de la solicitud pendiente de la llamada en `approvedToolCallAskIds`. El servidor ejecuta la llamada solo mientras esa solicitud siga pendiente para el mismo usuario y el mismo hilo, así que una clave por sí sola no aprueba nada, y solo las páginas de la propia app pueden transmitir una aprobación mediante `agentNative.submitChat`.
 
 ### De principio a fin {#flow}
 
@@ -404,12 +408,12 @@ Una acción de creación no llama a ninguno de los dos ayudantes. Solo necesita 
 
 Los cuatro mecanismos no son intercambiables:
 
-| Mecanismo                         | Pregunta que responde                                        | Se aplica a                                |
-| --------------------------------- | ------------------------------------------------------------ | ------------------------------------------ |
-| `access`                          | ¿Tiene el invocador el rol o la membresía declarados?        | Los seis puntos de despacho                |
-| `authorize`                       | ¿Puede este invocador realizar la operación?                 | Los seis puntos de despacho                |
-| `needsApproval`                   | ¿Debe un humano aprobar esta llamada permitida en concreto?  | Solo el bucle del agente                   |
-| `accessFilter()`/`assertAccess()` | ¿Qué filas puede ver o escribir este invocador ya permitido? | Dentro de `run()`, por consulta o por fila |
+| Mecanismo                         | Pregunta que responde                                        | Se aplica a                                                   |
+| --------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------- |
+| `access`                          | ¿Tiene el invocador el rol o la membresía declarados?        | Los seis puntos de despacho                                   |
+| `authorize`                       | ¿Puede este invocador realizar la operación?                 | Los seis puntos de despacho                                   |
+| `needsApproval`                   | ¿Debe un humano aprobar esta llamada permitida en concreto?  | Agente, MCP, A2A y CLI. HTTP protege las llamadas sin prueba. |
+| `accessFilter()`/`assertAccess()` | ¿Qué filas puede ver o escribir este invocador ya permitido? | Dentro de `run()`, por consulta o por fila                    |
 
 Una acción de escritura restringida normalmente necesita tanto `authorize` como una comprobación de fila. La primera mantiene fuera de la operación a quien no sea coach. La segunda mantiene a un coach fuera del plan de otra organización. La comprobación de fila es `assertAccess()`, o `access` cuando el id de la fila es un campo de entrada. `needsApproval` es un eje aparte. Nunca restringe quién puede llamar, solo si el agente puede proceder sin supervisión.
 

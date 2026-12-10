@@ -3,16 +3,18 @@ import {
   useActionMutation,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import { IconAlertTriangle, IconSend } from "@tabler/icons-react";
+import { reportWriteFailure } from "@agent-native/core/client/write-failure";
+import type { ReviewMention } from "@agent-native/core/review/types";
+import { IconAlertTriangle } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import { PageHeader } from "@/components/library/page-header";
 import {
-  CommentComposer,
-  type MentionEntry,
-} from "@/components/player/comment-composer";
+  ClipCommentBox,
+  clipCommentMentions,
+} from "@/components/player/clip-comment-box";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -24,7 +26,10 @@ import {
 import { useMentionMembers } from "@/hooks/use-mention-members";
 import enMessages from "@/i18n/en-US";
 
-import { mentionsForCommentText } from "../../shared/comment-mentions";
+import {
+  mentionsForCommentText,
+  type CommentMention,
+} from "../../shared/comment-mentions";
 
 export function meta() {
   return [{ title: enMessages.notificationsRoute.pageTitle }];
@@ -44,7 +49,7 @@ export default function NotificationsRoute() {
   const [filter, setFilter] = useState<"all" | NotificationKind>("all");
   const [replyFor, setReplyFor] = useState<NotificationItem | null>(null);
   const [replyText, setReplyText] = useState("");
-  const [replyMentions, setReplyMentions] = useState<MentionEntry[]>([]);
+  const [replyMentions, setReplyMentions] = useState<ReviewMention[]>([]);
   const { data: mentionMembers = [] } = useMentionMembers(
     replyFor?.recordingId,
     !!replyFor,
@@ -78,20 +83,25 @@ export default function NotificationsRoute() {
       threadId?: string;
       parentId?: string;
       videoTimestampMs?: number;
-      mentions?: MentionEntry[];
+      mentions?: CommentMention[];
     }
   >("add-comment");
 
   async function handleSendReply() {
     if (!replyFor) return;
     const content = replyText.trim();
-    if (!content) return;
+    // Enter sends, so a second press while the first reply is on its way
+    // would send it again.
+    if (!content || addComment.isPending) return;
     try {
       await addComment.mutateAsync({
         recordingId: replyFor.recordingId,
         content,
         threadId: replyFor.id.replace(/^c:/, ""),
-        mentions: mentionsForCommentText(content, replyMentions),
+        mentions: mentionsForCommentText(
+          content,
+          clipCommentMentions(content, replyMentions),
+        ),
       });
       toast.success(t("notificationsRoute.replySent"));
       setReplyText("");
@@ -100,9 +110,7 @@ export default function NotificationsRoute() {
       void qc.invalidateQueries({ queryKey: ["action", "list-notifications"] });
       void qc.invalidateQueries({ queryKey: ["action", "list-comments"] });
     } catch (err) {
-      toast.error(
-        err instanceof Error ? err.message : t("notificationsRoute.sendFailed"),
-      );
+      reportWriteFailure(err, { label: t("notificationsRoute.sendFailed") });
     }
   }
 
@@ -191,33 +199,25 @@ export default function NotificationsRoute() {
                 {replyFor.recordingTitle}
               </span>
             </div>
-            <div className="flex items-end gap-2">
-              <CommentComposer
-                value={replyText}
-                onChange={setReplyText}
-                onMentionAdd={(mention) =>
-                  setReplyMentions((current) =>
-                    current.some((entry) => entry.email === mention.email)
-                      ? current
-                      : [...current, mention],
-                  )
-                }
-                members={mentionMembers}
-                onSubmit={() => void handleSendReply()}
-                placeholder={t("notificationsRoute.replyPlaceholder")}
-                autoFocus
-                submitOnEnter
-                className="min-h-10 flex-1 resize-none bg-background text-sm"
-              />
-              <Button
-                onClick={handleSendReply}
-                disabled={!replyText.trim() || addComment.isPending}
-                className="bg-primary hover:bg-primary/90"
-              >
-                <IconSend className="size-4" />
-              </Button>
+            <ClipCommentBox
+              key={replyFor.id}
+              variant="reply"
+              autoFocus
+              value={replyText}
+              onChange={setReplyText}
+              mentions={replyMentions}
+              onMentionsChange={setReplyMentions}
+              members={mentionMembers}
+              onSubmit={() => void handleSendReply()}
+              placeholder={t("notificationsRoute.replyPlaceholder")}
+              commentLabel={t("commentsPanel.reply")}
+              submitting={addComment.isPending}
+              submitDisabled={addComment.isPending}
+            />
+            <div className="mt-1 flex justify-end">
               <Button
                 variant="ghost"
+                size="sm"
                 onClick={() => {
                   setReplyText("");
                   setReplyMentions([]);

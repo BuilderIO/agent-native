@@ -203,7 +203,7 @@ If an action declares `mcpApp`, the server advertises the official MCP Apps exte
 - Hosts that render MCP Apps show the UI inline; hosts that don't can still call the tool and use the deep-link fallback.
 - Product UIs should use `embedApp()` so the inline surface is the real React app route, or a focused route that renders a shared React component such as an Analytics chart — never a separate plain-HTML implementation.
 - The server emits both standard MCP Apps metadata and ChatGPT Apps SDK compatibility metadata so app-capable hosts find the same `ui://` resource.
-- The current official extension matrix includes Claude, Claude Desktop, VS Code GitHub Copilot, Goose, Postman, MCPJam, ChatGPT, and Cursor. Host support varies by version and plan — see the [External Agents Catalog — MCP Apps compatibility](/docs/external-agents-catalog#mcp-apps-compatibility) for the user-facing guidance.
+- Host support varies by plan, release channel, and client version. See [MCP Apps → Host support](/docs/mcp-apps#client-support) for rendering hosts and link-out clients, including Claude Code.
 
 ### MCP App embed bridge {#mcp-app-embed-bridge}
 
@@ -279,6 +279,13 @@ with the returned `poll.arguments` unchanged, including `taskHandle` when
 present; legacy results without a handle must reuse the same `app` and `taskId`.
 Never resubmit `ask_app` to recover, because submission can duplicate work.
 Permanent authentication, not-found, and protocol failures remain errors.
+
+A `taskHandle` expires an hour after `ask_app` returns it. When
+`ask_app_status` rejects a handle as invalid or expired, keep polling the same
+task with the `app` and `taskId` from the `ask_app` result and no
+`taskHandle`; the error message says so too. Without the handle the status
+call finds the app through discovery again, so it works only while the app is
+still discoverable.
 
 ## Authentication {#authentication}
 

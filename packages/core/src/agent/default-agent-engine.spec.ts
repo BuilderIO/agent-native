@@ -27,6 +27,7 @@ const rawClient = {
 };
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => rawClient,
   isProductionServerlessFunctionRuntime: () => false,
   retryOnDdlRace: (fn: () => unknown) => fn(),
@@ -46,7 +47,11 @@ const { __resetAuditInitForTests, ensureAuditTables } =
 
 const ORG_A = "org-a";
 const ORG_B = "org-b";
-const meta = { actionName: "manage-agent-engine", caller: "frontend" as const };
+const { auditAttribution } = await import("../audit/attribution.js");
+const meta = {
+  actionName: "manage-agent-engine",
+  attribution: auditAttribution({ caller: "frontend" }),
+};
 
 async function addMember(orgId: string, email: string, role: string) {
   await pglite.query(
@@ -76,7 +81,7 @@ const { __resetStoreLedgerSnapshotForTests } =
   await import("../db/store-registry.js");
 
 beforeEach(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   __resetStoreLedgerSnapshotForTests();
   __resetAuditInitForTests();
   await pglite.exec(`CREATE TABLE settings (
@@ -433,7 +438,10 @@ describe("default model scope", () => {
     await writeDefaultAgentEngineSelection(
       await adminAuthority(ORG_A, "admin-a@example.test"),
       { engine: "ai-sdk:openai", model: "gpt-5.5" },
-      { actionName: "manage-agent-engine", caller: "tool" },
+      {
+        actionName: "manage-agent-engine",
+        attribution: auditAttribution({ caller: "tool" }),
+      },
     );
 
     expect(await auditRows()).toEqual([

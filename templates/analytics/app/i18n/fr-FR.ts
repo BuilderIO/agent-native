@@ -1,4 +1,13 @@
 export default {
+  composerSources: {
+    uploadFailed: "Impossible de télécharger le fichier sélectionné.",
+    reference: "Référencer un tableau de bord…",
+    group: "Tableaux de bord",
+    authentication: "Connectez-vous pour ajouter une référence.",
+    invalid: "Choisissez une référence valide avant l’envoi.",
+    unavailable:
+      "Une référence sélectionnée n’est plus disponible. Supprimez-la ou sélectionnez-la à nouveau.",
+  },
   root: {
     whatsNew: "Nouveautés",
   },
@@ -71,6 +80,12 @@ export default {
     sigmaChooseConnectionDescription:
       "Choisissez l’espace de travail Sigma dont vous voulez parcourir les classeurs.",
     sigmaNoConnection: "Sigma n’est pas connecté",
+    sigmaApiRegion: "Région de l’API Sigma",
+    sigmaOAuthConnect: "Connecter mon compte Sigma personnel",
+    sigmaOAuthAddAnother: "Connecter un autre compte Sigma",
+    sigmaOAuthCancel: "Annuler",
+    sigmaOAuthDescription:
+      "Connectez-vous à Sigma avec votre compte pour parcourir les classeurs auxquels vous avez accès.",
     sigmaClientId: "ID client",
     sigmaClientSecret: "Secret client",
     sigmaBaseUrl: "URL de base de l’API (facultatif)",
@@ -84,7 +99,7 @@ export default {
     sigmaCredentialsRequired:
       "Enregistrez d’abord l’ID client et le secret client Sigma.",
     sigmaBaseUrlInvalid:
-      "Utilisez une URL HTTPS de l’API Sigma sur un domaine sigmacomputing.com.",
+      "Choisissez une URL officielle d’une région de l’API Sigma prise en charge.",
     sigmaPersistenceUnavailable:
       "Analytics ne peut pas enregistrer la connexion Sigma de manière sécurisée pour le moment. Réessayez.",
     sigmaPolicyInvalid:
@@ -99,72 +114,27 @@ export default {
     sigmaDirectCredentialsUnavailable:
       "Impossible de lire les identifiants Sigma enregistrés pour Analytics. Un administrateur de l’organisation peut reconnecter Sigma dans Dispatch ou saisir à nouveau les identifiants dans Analytics.",
     sigmaNoConnectionDescription:
-      "Saisissez ici les identifiants pour créer une connexion réservée à Analytics. Les connexions Sigma autorisées pour Analytics dans Dispatch s’affichent automatiquement ici ; seuls les administrateurs de l’organisation peuvent enregistrer directement des identifiants.",
+      "Connectez votre compte Sigma personnel ou utilisez les identifiants enregistrés par un administrateur de l’organisation. Les connexions Dispatch autorisées pour Analytics s’affichent aussi ici.",
     sigmaOpenDispatch: "Connecter dans Dispatch",
     sigmaOpenVault: "Ouvrir Vault",
     sigmaWorkbooksLoadFailed: "Impossible de charger les classeurs Sigma",
     sigmaRetryConnection: "Vérifiez la connexion, puis réessayez.",
     sigmaRetry: "Réessayer",
     sigmaNoWorkbooks: "Aucun classeur Sigma n’est disponible.",
-    sigmaWorkbook: "Classeur",
-    sigmaChooseWorkbook: "Choisir un classeur",
-    sigmaStatusNotImported: "Non importé",
-    sigmaStatusImporting: "Importation en cours",
-    sigmaStatusImported: "Importé",
-    sigmaStatusFailed: "Échec de l’importation",
+    sigmaSearchWorkbooks: "Rechercher des classeurs…",
+    sigmaNoMatchingWorkbooks: "Aucun classeur correspondant",
+    sigmaNoMatchingWorkbooksLoadMore:
+      "Aucun classeur correspondant chargé pour l'instant. Chargez plus de classeurs pour rechercher le reste.",
+    sigmaOpenMigratedDashboard:
+      "Ouvrir le tableau de bord importé dans un nouvel onglet",
+    sigmaOwnedBy: "Propriétaire",
+    sigmaMigratingTooltip: "Migration en cours par {{name}}",
+    sigmaMigrate: "Migrer",
+    sigmaMigrateComingSoon: "Bientôt disponible",
     sigmaArchived: "Archivé",
-    sigmaPreviewTitle: "Contenu du classeur",
-    sigmaPreviewFailed: "Impossible de prévisualiser ce classeur",
-    sigmaRetryPreview: "Réessayez de charger l’aperçu du classeur.",
-    sigmaImportableCount: "{{count}} importables",
-    sigmaUnsupportedCount: "{{count}} non pris en charge",
-    sigmaImportable: "Importable",
-    sigmaUnsupported: "Non pris en charge",
-    sigmaNoElements: "Aucun élément n’a été trouvé dans ce classeur.",
-    sigmaPreviewOnly:
-      "Aperçu uniquement pour le moment : Sigma ne fournit pas de correspondance de projet BigQuery qu’Analytics puisse vérifier. L’importation restera désactivée jusqu’à ce que cette correspondance soit disponible.",
-    sigmaPreviewTruncated: "{{shown}} éléments sur {{total}} affichés.",
-    sigmaImportWorkbook: "Importer le classeur",
-    sigmaImporting: "Importation du classeur…",
-    sigmaImportInProgress: "L’importation de ce classeur est déjà en cours.",
-    sigmaMigrationFailed: "Impossible d’importer ce classeur. Réessayez.",
-    sigmaMigrationResultInvalid:
-      "La réponse d’importation était incomplète. Rechargez la liste des classeurs pour vérifier son état.",
-    sigmaImportComplete: "Tableau de bord créé",
-    sigmaImportSummary:
-      "{{imported}} éléments importés ; les {{unsupported}} éléments non pris en charge sont conservés comme alertes à vérifier.",
-    sigmaAlreadyImported: "Ce classeur a déjà été importé.",
-    sigmaImportedNoDashboard:
-      "Le tableau de bord a été importé, mais ce compte ne peut pas l’ouvrir.",
-    sigmaReviewRequiredCount: "{{count}} à vérifier",
-    sigmaBetaRepresentationWarning:
-      "Cette importation bêta peut représenter certaines visualisations différemment de Sigma.",
-    sigmaReasonUnsupportedElement:
-      "Ce type d’élément n’est pas pris en charge pour l’importation.",
-    sigmaReasonUnsupportedSource:
-      "Cet élément utilise une source qui n’est pas prise en charge.",
-    sigmaReasonSourceMappingRequired:
-      "Sigma ne fournit pas de correspondance avec un projet BigQuery qu’Analytics puisse vérifier. Ce SQL ne peut donc pas encore être importé.",
-    sigmaReasonSourceUnavailable:
-      "Sigma n’a pas autorisé l’accès à cette connexion source. Vérifiez ses autorisations.",
-    sigmaReasonQueryUnavailable:
-      "Sigma n’a pas fourni de requête importable pour cet élément.",
-    sigmaReasonUnsafeSql:
-      "Ce type de requête ne peut pas être importé en toute sécurité.",
-    sigmaReasonVisualizationReview:
-      "Les données peuvent être importées, mais vérifiez la visualisation après l’importation.",
-    sigmaRetryOwnerOnly:
-      "Seule la personne qui a lancé cet import peut réessayer.",
-    sigmaImportedByTeammate: "Importé par un membre de l’équipe",
-    sigmaFlaggedCount: "{{count}} à vérifier",
     sigmaMoreWorkbooksFailed: "Impossible de charger d’autres classeurs",
     sigmaLoadingMore: "Chargement des classeurs…",
     sigmaLoadMore: "Charger d’autres classeurs",
-    sigmaOpenDashboard: "Ouvrir le tableau de bord",
-    sigmaReviewWithAgent: "Examiner avec l’agent",
-    sigmaReviewContext: "Tableau de bord Sigma importé",
-    sigmaReviewPrompt:
-      "Examinez le tableau de bord Sigma importé {{name}}. Vérifiez les panneaux importés et les éléments non pris en charge, puis proposez des corrections.",
   },
   sidebar: {
     collapseSidebar: "Réduire la barre latérale",
@@ -652,6 +622,7 @@ export default {
     notConnected: "Non connecté",
     needsReauth: "Réauthentification requise",
     error: "Erreur",
+    unknown: "Inconnu",
     indexNotImported: "Aucun index généré n’a été importé.",
     indexUnreadable:
       "Impossible de lire l’index enregistré. Importez un index valide.",
@@ -744,6 +715,47 @@ export default {
       "Impossible de vérifier les entrées existantes pour cette métrique.",
   },
   dataSources: {
+    searchConsole: {
+      name: "Google Search Console",
+      description:
+        "Clics et impressions quotidiens par page pour la vue Contenu.",
+      serviceAccount: "Compte de service",
+      copyEmail: "Copier l'e-mail",
+      grantHint:
+        "Ajoutez cet e-mail comme utilisateur sur chaque propriété dans Search Console, sous Paramètres → Utilisateurs et autorisations.",
+      noServiceAccount: "Ajoutez d'abord une clé de compte de service Google.",
+      openGoogleCloud: "Ouvrir Google Cloud",
+      invalidServiceAccount:
+        "La clé de compte de service enregistrée est illisible.",
+      properties: "Propriétés",
+      siteLabel: "Propriété",
+      pathLabel: "Préfixe de chemin",
+      pathInvalid: "Le préfixe du chemin doit commencer par /.",
+      addProperty: "Ajouter une propriété",
+      removeProperty: "Retirer la propriété",
+      save: "Enregistrer",
+      collectDaily: "Collecter chaque jour",
+      adminOnly:
+        "Seuls les propriétaires et administrateurs de l'organisation peuvent modifier ce paramètre.",
+      statusCollecting: "Collecte en cours",
+      statusNeedsAccess: "Accès requis",
+      statusFailed: "Dernière exécution en échec",
+      runSucceeded: "Collecté {{when}}",
+      runNeedsAccess: "Aucun accès au {{when}}",
+      runRunning: "Collecte depuis {{when}}",
+      runFailed: "Échec {{when}}",
+      unavailable: "État de la collecte indisponible : {{message}}",
+      keyUnreadable:
+        "Impossible de lire la clé de compte de service enregistrée. Enregistrez-la de nouveau sous Google Cloud.",
+      propertyBareDomain:
+        "Pour une propriété de domaine, utilisez {{suggestion}}.",
+      propertyInvalidDomain:
+        "Après sc-domain:, indiquez uniquement le domaine, comme dans {{suggestion}}.",
+      propertyMissingSlash:
+        "Les propriétés de préfixe d'URL se terminent par /. Utilisez {{suggestion}}.",
+      propertyUnrecognized:
+        "Utilisez sc-domain:example.com ou une propriété de préfixe d'URL se terminant par /.",
+    },
     uploadFile: "Télécharger le fichier",
     googleSheetsExport: "Export Google Sheets",
     googleSheetsExportDescription:
@@ -843,6 +855,7 @@ export default {
     bigQueryHealthUnavailable:
       "Impossible de vérifier la pression Analytics propriétaire. Rechargez la page avant de changer de backend.",
     analyticsEventCount: "Événements observés",
+    analyticsRecentEventCount: "Événements observés (30 derniers jours)",
     slowQueries24h: "Requêtes lentes (24 h)",
     maxQueryDuration: "Durée maximale de requête",
     defaultKeyName: "Modèles hébergés",
@@ -1211,6 +1224,7 @@ export default {
     monitoring: "Surveillance - Analytics",
     agents: "Agents - Analytique",
     session: "Relecture de session - Analytics",
+    sessionReport: "Rapport de session - Analytics",
     tool: "Outil - Analytics",
     extensions: "Extensions-Analytics",
     overview: "Présentation - Analytics",
@@ -1253,6 +1267,8 @@ export default {
       "Ajoutez un événement et sélectionnez-le pour voir les résultats",
     queryError: "Query error: {{message}}",
     noDataReturned: "Aucune donnée renvoyée",
+    incompleteResultsWarning:
+      "Ce résultat peut être incomplet. Des lignes ou des données source manquantes peuvent fausser les totaux.",
     rowsRange: "{{start}}-{{end}} of {{total}}",
     filterBy: "Filtrer par",
     pickPropertyToFilter: "Choisissez une propriété à filtrer",
@@ -1330,11 +1346,21 @@ export default {
     groupName: "Nom du groupe",
     saveForEveryone: "Enregistrer pour tout le monde",
     groupNameTaken: "Un groupe porte déjà ce nom",
+    renameGroup: "Renommer le groupe…",
+    deleteGroup: "Supprimer le groupe",
     untitledDashboard: "Tableau de bord sans titre",
     dashboardFallback: "tableau de bord",
     viewOnly: "Vous disposez d'un accès en lecture seule à ce tableau de bord.",
     saveFailed: "Impossible d'enregistrer le tableau de bord",
     saveFailedWithMessage: "Couldn't save dashboard: {{message}}",
+    panelCostTitle: "Coût BigQuery de « {{title}} »",
+    panelCostOverTitle: "« {{title}} » coûte cher à actualiser",
+    panelCostScheduled:
+      "~{{size}} analysés · {{perRun}} par actualisation · ~{{perMonth}}/mois en rapports par e-mail",
+    panelCostUnscheduled:
+      "~{{size}} analysés · {{perRun}} par actualisation · aucun rapport par e-mail",
+    panelCostOverHint:
+      "Une période plus courte ou moins de colonnes réduit les données analysées.",
     archived: 'Tableau de bord "{{name}}" archivé',
     unhid: 'Unhid "{{name}}"',
     archiveFailed: "Impossible d'archiver le tableau de bord",
@@ -1343,6 +1369,10 @@ export default {
     dashboardActions: "Détails et actions du tableau de bord",
     certifyForAi: "Certifier pour les requêtes IA",
     certifiedForAi: "Certifié pour les requêtes IA",
+    duplicateToCustomize: "Dupliquer pour personnaliser",
+    duplicateToCustomizeHint:
+      "Les tableaux de bord intégrés sont mis à jour à chaque version d'Analytics. Créez votre propre copie pour modifier celui-ci.",
+    duplicateFailed: "Impossible de dupliquer ce tableau de bord.",
     certificationSaved: "Tableau certifié pour les requêtes IA",
     certificationFailed: "Impossible de certifier le tableau : {{message}}",
     details: "Details",
@@ -1376,12 +1406,48 @@ export default {
     resetFilters: "Réinitialiser les filtres",
     collapseFilters: "Réduire les filtres",
     expandFilters: "Développer les filtres",
+    collapseDescription: "Réduire la description",
+    expandDescription: "Développer la description",
+    drilldownChartPoints: "Points du graphique",
+    drilldownPreviousPage: "Page précédente des points du graphique",
+    drilldownNextPage: "Page suivante des points du graphique",
+    drilldownPageRange: "Affichage de {{start}} à {{end}} sur {{total}}",
+    drilldownFilterRows: "Filtrer les lignes",
+    drilldownShowSql: "Afficher le SQL",
+    drilldownHideSql: "Masquer le SQL",
+    drilldownDownloadCsv: "Télécharger le CSV",
+    drilldownShowing: "Affichage de {{shown}} sur {{total}} enregistrements",
+    drilldownShowingLoaded:
+      "Affichage de {{shown}} sur {{loaded}} enregistrements chargés ; total inconnu.",
+    drilldownCsvTruncatedUnknownTotal:
+      "L’exhaustivité de l’export est inconnue ; ce fichier contient {{exported}} des {{loaded}} enregistrements chargés après filtrage.",
+    drilldownCsvTruncated:
+      "Export incomplet : la requête correspond à {{total}} enregistrements, mais seuls les {{loaded}} premiers ont été chargés ; ce fichier en contient {{exported}} après filtrage.",
+    drilldownCountMismatch:
+      "Le graphique affiche {{chart}}, mais {{total}} enregistrements correspondent",
+    drilldownAggregateOnly:
+      "Ce panneau ne contient que des lignes agrégées. Les lignes du point cliqué sont mises en évidence.",
+    drilldownNoXValueAggregateOnly:
+      "Ce panneau ne peut pas ouvrir d’enregistrements pour un point sans valeur ; il affiche donc des lignes agrégées. Les lignes du point cliqué sont mises en évidence.",
+    drilldownNoRecords: "Aucun enregistrement correspondant",
+    drilldownNoRecordsIncomplete:
+      "Aucun enregistrement chargé. Le résultat est incomplet : des enregistrements peuvent tout de même correspondre.",
+    drilldownNoLoadedMatches:
+      "Aucun enregistrement chargé ne correspond, mais le résultat complet peut inclure des enregistrements non chargés.",
+    drilldownLoadFailed: "Impossible de charger les enregistrements",
+    drilldownOverByteCap:
+      "Ces enregistrements liraient plus de {{gib}} Gio, ils n'ont donc pas été chargés. Restreignez les filtres ou la période du tableau de bord, puis réessayez.",
     filterSeries: "Filter",
+    noXValue: "Sans valeur",
     chartTimeRangeOverride: "Remplacer la plage horaire de ce graphique",
     chartTimeRangeInherit: "Plage du tableau de bord",
     hide: "Hide",
     show: "Show",
     saveAsView: "Enregistrer sous vue",
+    unknownTraffic: "Inconnu {{count}}",
+    unknownTrafficUnavailable: "Décompte des inconnus indisponible",
+    unknownTrafficTip:
+      "Événements des {{days}} derniers jours sans hôte ni environnement reconnu. Ils comptent comme production.",
     viewNameRecentPlaceholder: "View name (e.g. 'Recent articles only')",
     to: "to",
     on: "On",
@@ -1438,18 +1504,55 @@ export default {
       "Impossible d’exporter vers Google Sheets : {{message}}",
     viewSql: "Voir SQL",
     dragToReorder: "Faites glisser pour réorganiser",
+    resizePanelWidth: "Redimensionner la largeur du panneau",
+    resizePanelHeight: "Redimensionner la hauteur du panneau",
+    resetPanelHeight: "Réinitialiser la hauteur du panneau",
     columnFormat: "Format",
     columnFormatText: "Texte brut",
     columnFormatNumber: "Nombre",
     columnFormatCurrency: "Devise",
     columnFormatPercent: "Pourcentage",
     columnFormatDate: "Date",
+    columnFormatDuration: "Durée (secondes)",
     columnRename: "Renommer la colonne",
     columnHide: "Masquer la colonne",
     columnShow: "Afficher « {{name}} »",
     columnShowHidden: "Afficher les colonnes masquées",
     columnName: "Nom de la colonne",
     columnResize: "Redimensionner la colonne",
+    metricComparisonVs: "par rapport à {{period}}",
+    metricComparisonPreviousPeriod: "la période précédente",
+    metricComparisonNoChange: "Aucun changement",
+    metricComparisonPoints: "{{value}} pt",
+    metricComparisonUp:
+      "En hausse de {{change}} par rapport à {{previous}}, {{period}}",
+    metricComparisonDown:
+      "En baisse de {{change}} par rapport à {{previous}}, {{period}}",
+    metricComparisonFlat:
+      "Aucun changement par rapport à {{previous}}, {{period}}",
+    metricComparisonBetter: "{{comparison}} (mieux)",
+    metricComparisonWorse: "{{comparison}} (moins bien)",
+    calloutSeverityCritical: "Critique",
+    calloutSeverityWarning: "Avertissement",
+    calloutSeverityInfo: "Information",
+    rowBreakdownBy: "Ventiler par",
+    rowBreakdownAll: "Tous",
+    rowBreakdownOther: "Autres",
+    rowBreakdownOtherHint:
+      "Groupes plus petits, et toute personne que le SQL de ce panneau exclut",
+    rowBreakdownSmallGroup: "Moins de {{count}} : lisez les taux avec prudence",
+    rowBreakdownNoValue: "(aucun)",
+    rowBreakdownEmpty: "Aucune ligne pour cette ventilation.",
+    rowBreakdownUnavailable:
+      "Le SQL de ce panneau n'a pas de ventilation par {{column}}.",
+    rowBreakdownFromPanel: "Issu des lignes de ce panneau. Rien n'a été lu.",
+    rowBreakdownFromCache: "Issu du cache. Rien n'a été lu.",
+    rowBreakdownAlreadyLoaded: "Déjà chargé. Rien n'a été lu.",
+    rowBreakdownBytesRead: "{{bytes}} lus",
+    rowBreakdownOverByteCap:
+      "Cette ventilation lirait plus de {{gib}} Gio, elle n'a donc pas été exécutée. Restreignez les filtres ou la période du tableau de bord, puis réessayez.",
+    rowBreakdownTruncated:
+      "Le résultat a été tronqué : certains groupes manquent ou sont comptés dans Autres.",
     deleteSectionTitle: "Supprimer la rubrique ?",
     deleteSectionDescription: 'Delete "{{title}}"? This cannot be undone.',
     deletePanelTitle: "Supprimer le panneau ?",
@@ -1639,6 +1742,10 @@ export default {
     hideEmptySessions: "Masquer les sessions vides",
     networkErrors: "Erreurs réseau",
     rageClicksFilter: "Clics répétés",
+    traffic: "Trafic",
+    allTraffic: "Tout le trafic",
+    productionTraffic: "Production",
+    betaTraffic: "Bêta",
     visitors: "Visiteurs",
     allVisitors: "Tous les visiteurs",
     internalVisitors: "Internes",
@@ -1702,6 +1809,10 @@ export default {
     catalogOpenSessions: "Afficher les sessions avec {{event}}",
     catalogAutomatic: "Automatique",
     catalogStoppedFiring: "N'est plus envoyé",
+    catalogMadeIt: "Créé",
+    catalogUsedIt: "Utilisé",
+    catalogNoUsedIt:
+      "« Créé, pas utilisé » ne peut pas vérifier les résultats de {{apps}}, car aucun événement « utilisé » n'est défini.",
     catalogPropertyKeys: "Clés de propriétés",
     catalogMoreKeys: "+{{count}} de plus",
     catalogTruncated:
@@ -1717,6 +1828,31 @@ export default {
       "La vitesse est mesurée sur les pages vues à partir de maintenant.",
     speedFilterNeedsLab:
       "Ce lien contient un filtre de vitesse. Activez le Lab Tri des sessions dans les paramètres pour l'appliquer.",
+    unusedOutputs: "Créé, pas utilisé",
+    anyOutcome: "Toute session",
+    unusedSlidesDecks: "Decks Slides inutilisés",
+    unusedSlidesRule:
+      "Decks créés il y a au moins {{days}} jours qui, en {{days}} jours, n'ont été ni présentés au-delà de la première diapositive pendant {{seconds}} s ou plus, ni exportés. Ouvrir un deck ne compte pas.",
+    unusedFilterNeedsLab:
+      "Ce lien contient un filtre « Créé, pas utilisé ». Activez le Lab Tri des sessions dans les paramètres pour l'appliquer.",
+    outputCoverageSince:
+      "Résultats suivis depuis le {{date}} ; ceux non utilisés apparaissent {{days}} jours après leur création.",
+    outputCoverageStarting:
+      "Les résultats sont suivis à partir de maintenant ; ceux non utilisés apparaissent {{days}} jours après leur création.",
+    openDeck: "Ouvrir le deck",
+    moreOutputs: "+{{count}} de plus",
+    deckCount: "{{count}} decks",
+    deckCountSingular: "{{count}} deck",
+    deckMadeOn: "Deck créé le {{date}}",
+    outputPresentedOn: "Présenté le {{date}}",
+    outputExportedOn: "Exporté le {{date}}",
+    outputUsedOn: "Utilisé le {{date}}",
+    outputUnused: "Non utilisé en {{days}} jours",
+    outputOpen:
+      "Pas encore utilisé ; compte comme non utilisé après le {{date}}",
+    outputUnmeasured:
+      "Non mesuré : certains événements n'ont pas pu être enregistrés",
+    outputsUnavailable: "Impossible de charger les résultats.",
     slowRequestCount: "{{count}} requêtes lentes",
     slowRequestCountSingular: "{{count}} requête lente",
     speedIncomplete: "Données de vitesse incomplètes",
@@ -1782,6 +1918,29 @@ export default {
     emptyStepVisit: "Visiter l'application",
     installSnippetTitle: "Ajouter la relecture de session",
     backToSessions: "Retour aux sessions",
+    createReport: "Créer un rapport",
+    createReportTooltip:
+      "Demandez à l’agent de rédiger un rapport sur cette session : ce qui n’a pas fonctionné, ses moments clés et comment le reproduire.",
+    createReportMessage: "Rédige un rapport sur cette session.",
+    reportCount: "Rapports ({{count}})",
+    reportsUnavailable: "Rapports indisponibles",
+    reportNeedsLab:
+      "Les rapports de session font partie du Lab de tri des sessions.",
+    reportNotFound: "Ce rapport n’existe pas ou n’a pas été partagé avec vous.",
+    reportLoadFailed: "Impossible de charger ce rapport : {{message}}",
+    reportBackToSession: "Retour à la session",
+    reportTitleLabel: "Titre du rapport",
+    reportSummaryLabel: "Résumé",
+    reportSummaryPlaceholder: "Ce qui n’a pas fonctionné, et pourquoi",
+    reportKeyMoments: "Moments clés",
+    reportReproSteps: "Étapes pour reproduire",
+    reportErrorIssue: "Problème d’erreur",
+    reportCommit: "Commit",
+    reportNoCommit: "La session n’a signalé aucun commit",
+    reportSaveFailed: "Impossible d’enregistrer le rapport : {{message}}",
+    reportDelete: "Supprimer le rapport",
+    reportDeleteTitle:
+      "Supprimer ce rapport ? Ses liens pour agents cesseront de fonctionner.",
     copyForAgent: "Copier pour l'agent",
     copyForAgentTooltip:
       "Copiez un lien privé temporaire qu’un agent peut utiliser pour inspecter cette relecture.",
@@ -2056,6 +2215,10 @@ export default {
     flagsUnavailable: "Les indicateurs de fonctionnalités sont indisponibles",
     flagsUnreachable:
       "Le répertoire de l'espace de travail est inaccessible. Réessayez lorsqu'il sera disponible.",
+    verifiedFlagChangeOrg:
+      "Vérifié à {{time}} : {{flag}} dans {{app}} est réglé sur {{availability}} pour cette organisation.",
+    verifiedFlagChangeGlobal:
+      "Vérifié à {{time}} : {{flag}} dans {{app}} est réglé sur {{availability}} pour toutes les organisations.",
     flagsEmpty: "Aucune application n'a signalé d'indicateur",
     flagsEmptyDetail:
       "Les indicateurs enregistrés apparaîtront ici lorsque les applications connectées seront prêtes.",
@@ -2147,10 +2310,6 @@ export default {
     noMatches: "Aucune définition ne correspond à votre recherche.",
     searchPlaceholder: "Rechercher des définitions",
     sourceIndex: "Index des sources",
-    statusApproved: "Approuvée",
-    statusSuggested: "Suggérée",
-    statusUnreviewed: "Non vérifiée",
-    unsourced: "Sans source",
   },
   indexPanel: {
     presetDaily: "Tous les jours à 06:00",
@@ -2208,6 +2367,8 @@ export default {
     dbtAdminOnly:
       "Seuls les administrateurs de l’organisation peuvent modifier cette connexion.",
     dbtReadFailed: "La connexion dbt n’a pas pu être chargée.",
+    dbtSeveralConnections:
+      "Plusieurs connexions dbt sont accordées à Analytics, donc ce panneau ne peut en modifier aucune. Supprimez les connexions en trop dans Paramètres → Intégrations pour n'en garder qu'une.",
     dbtSave: "Enregistrer la connexion",
     dbtChecking: "Vérification",
     dbtSaveFailed: "La connexion dbt n’a pas pu être enregistrée.",
@@ -2222,6 +2383,15 @@ export default {
     addedBy: "Ajouté par {{email}}",
     more: "+{{count}} de plus",
     flagLabel: "Notes sur les données",
+  },
+  citedIn: {
+    menu: "Cité dans",
+    menuTooltip: "Pages Content contenant des graphiques de ce tableau de bord",
+    empty:
+      "Aucune page Content que vous pouvez ouvrir ne contient encore de graphiques de ce tableau de bord",
+    unavailable: "Impossible de joindre Content. Réessayez dans une minute.",
+    untitledPage: "Sans titre",
+    more: "Content n'a vérifié que les pages modifiées le plus récemment ; il peut y en avoir d'autres.",
   },
   annotations: {
     menu: "Annotations",

@@ -7,6 +7,7 @@ import {
   type OtherPresence,
 } from "@agent-native/core/client/collab";
 import { useLab } from "@agent-native/core/client/labs";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { resolveSourceCapabilities } from "@shared/capability-resolver";
 import {
   buildCodeLayerProjection,
@@ -21,54 +22,25 @@ import {
   hasCapability,
 } from "@shared/design-source-capabilities";
 import { readFusionApp } from "@shared/full-app";
-import {
-  DESIGN_MOTION_LAB,
-  DESIGN_REVIEW_TOOLS_LAB,
-  FULL_APP_BUILDING_LAB,
-} from "@shared/labs";
+import { FULL_APP_BUILDING_LAB } from "@shared/labs";
 import { countLockedLayersAcrossFiles } from "@shared/locked-layers";
-import type { MotionAnimationStyleDefinition } from "@shared/motion-animation-styles";
-import type { MotionAudioClip } from "@shared/motion-code";
-import type { MotionEasingVariable } from "@shared/motion-easing";
-import type { MotionNativeStyleInstance } from "@shared/motion-native-style";
-import { motionNativeStylesToTracks } from "@shared/motion-native-style-runtime";
-import {
-  MOTION_TEXT_SOURCE_VERSION,
-  type MotionTextDocument,
-} from "@shared/motion-text-code";
-import type { MotionPlaybackMode } from "@shared/motion-timeline";
-import {
-  createMotionTrackId,
-  MOTION_TIMELINE_DEFAULT_DURATION_MS,
-} from "@shared/motion-timeline";
+import { isRunningAppSourceType } from "@shared/source-mode";
 import { normalizeDesignSourceType } from "@shared/source-mode";
 import { useTheme } from "next-themes";
-import {
-  useState,
-  useEffect,
-  useLayoutEffect,
-  useCallback,
-  useRef,
-  useMemo,
-} from "react";
-import { toast } from "sonner";
-import * as Y from "yjs";
+import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 
-import type { MotionTrackWire } from "@/components/design/design-canvas/motion-types";
 import { componentInstanceHasLocalOverrides } from "@/components/design/edit-panel/component-section";
-import {
-  type MotionDockLiveState,
-  type MotionDockTrack,
-} from "@/components/design/MotionDock";
 import { findCanvasIframeForScreen } from "@/components/design/multi-screen/iframe-targeting";
 
+import { useAnStudioEnabled } from "../../../lib/an-studio";
 import {
   bridgeSourceIdForCodeLayerNode,
   codeLayerSelectorAliases,
   resolveSelectedCodeLayerNode,
 } from "../code-layer-state";
 import type { RuntimeLayerSnapshot } from "../command-types";
-import { isRadixOverlayOpen } from "../dom-guards";
+import { ContentUndoManager } from "../content-undo-manager";
+import { hasOpenOverlay, OVERLAY_STATE_ATTRIBUTES } from "../dom-guards";
 import { LOCAL_EDIT_ORIGIN } from "../editor-session";
 import {
   isStandaloneHttpUrl,
@@ -78,16 +50,10 @@ import {
 } from "../editor-state";
 import { runAdoptDbFileContent } from "../effects/adopt-db-file-content";
 import { runObserveCollabText } from "../effects/observe-collab-text";
+import { usePublishActiveSourceContent } from "../effects/publish-active-source-content";
 import { runSeedCollabContent } from "../effects/seed-collab-content";
 import { useSyncLatestActiveContent } from "../effects/sync-latest-active-content";
 import { forwardYjsUndoStackItemMeta, MAX_DESIGN_UNDO_STACK } from "../history";
-import {
-  captureMotionSourceVersionBaseline,
-  hasMotionTimelineContent,
-  hydrateMotionDockTracks,
-  motionSourcePreviewProofForTargets,
-  motionTimelineFingerprint,
-} from "../motion-state";
 import {
   computeIframeLocalCanvasPoint,
   readOverviewZoomPercentFromTransform,
@@ -139,9 +105,6 @@ export function useEditorLiveEditsAndPresence({
   const {
     liveScreenIdsRef,
     setActiveLeftPanel,
-    motionDockOpen,
-    motionAutosaveFlushRef,
-    clearMotionAutosaveTimer,
     undoManagerRef,
     historyOrderRef,
     redoOrderRef,
@@ -153,6 +116,7 @@ export function useEditorLiveEditsAndPresence({
     generating,
     pendingGenerationActive,
     canEditDesign,
+    canPersistDesignSource,
     canEditLiveScreens,
     publicVisualEdit,
     rawServerFilesByIdRef,
@@ -174,7 +138,6 @@ export function useEditorLiveEditsAndPresence({
   const {
     screenZoom,
     activeFile,
-    motionTimelineResult,
     overviewCanvasZoom,
     overviewZoom,
     setZoom,
@@ -215,81 +178,6 @@ export function useEditorLiveEditsAndPresence({
   } = editorCanvasAndScreens;
 
   const [contentRenderRevision, setContentRenderRevision] = useState(0);
-  const [motionTimelineId, setMotionTimelineId] = useState<string | null>(null);
-  const [motionTracks, setMotionTracks] = useState<MotionDockTrack[]>([]);
-  const [motionAnimationStyles, setMotionAnimationStyles] = useState<
-    MotionAnimationStyleDefinition[]
-  >([]);
-  const [motionNativeStyles, setMotionNativeStyles] = useState<
-    MotionNativeStyleInstance[]
-  >([]);
-  const [motionAudioClips, setMotionAudioClips] = useState<MotionAudioClip[]>(
-    [],
-  );
-  const [motionEasingVariables, setMotionEasingVariables] = useState<
-    MotionEasingVariable[]
-  >([]);
-  const [motionTextDocument, setMotionTextDocument] =
-    useState<MotionTextDocument | null>(null);
-  const [motionDurationMs, setMotionDurationMs] = useState(
-    MOTION_TIMELINE_DEFAULT_DURATION_MS,
-  );
-  const [motionPlaybackMode, setMotionPlaybackMode] =
-    useState<MotionPlaybackMode>("once");
-  const [motionDefaultEase, setMotionDefaultEase] = useState<string>("ease");
-  const [motionPlayhead, setMotionPlayhead] = useState(0);
-  const [motionDockLiveState, setMotionDockLiveState] =
-    useState<MotionDockLiveState>({
-      previewing: false,
-      selectedTrackId: null,
-      selectedKeyframeIds: [],
-    });
-  const handleMotionDockLiveStateChange = useCallback(
-    (next: MotionDockLiveState) => {
-      setMotionDockLiveState((current) =>
-        current.previewing === next.previewing &&
-        current.selectedTrackId === next.selectedTrackId &&
-        current.selectedKeyframeIds.length ===
-          next.selectedKeyframeIds.length &&
-        current.selectedKeyframeIds.every(
-          (key, index) => key === next.selectedKeyframeIds[index],
-        )
-          ? current
-          : next,
-      );
-    },
-    [],
-  );
-  const [motionAutoKeyframeEnabled, setMotionAutoKeyframeEnabled] =
-    useState(false);
-  const [motionTracksDirty, setMotionTracksDirty] = useState(false);
-  const [motionAutosaveRevision, setMotionAutosaveRevision] = useState(0);
-  const [motionHydrationFingerprint, setMotionHydrationFingerprint] = useState<
-    string | null
-  >(null);
-  const motionSourceVersionHashRef = useRef<string | null>(null);
-  const motionSourceVersionCapturedRef = useRef(false);
-  const captureMotionSourceVersion = useCallback(
-    (previewHash: string | null | undefined) => {
-      const baseline = captureMotionSourceVersionBaseline(
-        {
-          captured: motionSourceVersionCapturedRef.current,
-          versionHash: motionSourceVersionHashRef.current,
-        },
-        previewHash,
-      );
-      motionSourceVersionHashRef.current = baseline.versionHash;
-      motionSourceVersionCapturedRef.current = baseline.captured;
-    },
-    [],
-  );
-  const motionAutosaveRevisionRef = useRef(0);
-  const motionAutosaveFailedRevisionRef = useRef<number | null>(null);
-  const lastScheduledMotionAutosaveFileVersionRef = useRef<string | null>(null);
-  const lastScheduledMotionAutosaveRevisionRef = useRef(0);
-  const previousMotionFileIdRef = useRef<string | null>(null);
-  const motionFileActivationEpochRef = useRef(0);
-
   const [selectedStateId, setSelectedStateId] = useState<string | null>(null);
   const [saveTemplateOpen, setSaveTemplateOpen] = useState(false);
   const activePendingSource = activeFile
@@ -352,37 +240,36 @@ export function useEditorLiveEditsAndPresence({
     runtimeLayerSnapshotsById,
   ]);
 
-  useEffect(
-    () =>
-      runSeedCollabContent({
-        publishCanonicalContent,
-        activeFile: activeReconcileFile,
-        activeFileId,
-        collabContentFileIdRef,
-        isSynced,
-        lastAppliedFileUpdatedAtRef,
-        lastAppliedFileContentRef,
-        lastLocalContentRef,
-        latestActiveContentRef,
-        pendingLocalFileContentsRef,
-        replacePreviewContent,
-        setCollabContent,
-        setCollabContentFileId,
-        setContentRenderRevision,
-        ydoc,
-      }),
-    [
-      canEditDesign,
+  useEffect(() => {
+    if (!activeReconcileFile) return;
+    return runSeedCollabContent({
       publishCanonicalContent,
-      ydoc,
-      isSynced,
+      activeFile: activeReconcileFile,
       activeFileId,
-      activeReconcileFile?.content,
-      activeReconcileFile?.fileType,
-      activeReconcileFile?.updatedAt,
-      pendingLocalFileContentsRevision,
-    ],
-  );
+      collabContentFileIdRef,
+      isSynced,
+      lastAppliedFileUpdatedAtRef,
+      lastAppliedFileContentRef,
+      lastLocalContentRef,
+      latestActiveContentRef,
+      pendingLocalFileContentsRef,
+      replacePreviewContent,
+      setCollabContent,
+      setCollabContentFileId,
+      setContentRenderRevision,
+      ydoc,
+    });
+  }, [
+    canEditDesign,
+    publishCanonicalContent,
+    ydoc,
+    isSynced,
+    activeFileId,
+    activeReconcileFile?.content,
+    activeReconcileFile?.fileType,
+    activeReconcileFile?.updatedAt,
+    pendingLocalFileContentsRevision,
+  ]);
 
   useEffect(() => {
     documentFileUpdatedAtRef.current = activeReconcileFile?.updatedAt ?? null;
@@ -446,7 +333,7 @@ export function useEditorLiveEditsAndPresence({
       return;
     }
     const ytext = ydoc.getText("content");
-    const um = new Y.UndoManager(ytext, {
+    const um = new ContentUndoManager(ytext, {
       trackedOrigins: new Set([LOCAL_EDIT_ORIGIN]),
       captureTimeout: 800,
     });
@@ -505,43 +392,42 @@ export function useEditorLiveEditsAndPresence({
     };
   }, [clearRedoStacks, ydoc, isSynced, syncUndoRedoState]);
 
-  useEffect(
-    () =>
-      runAdoptDbFileContent({
-        publishCanonicalContent,
-        activeFile: activeReconcileFile,
-        agentActive,
-        clearStaleAgentCollabRecovery,
-        collabContent,
-        collabContentFileId,
-        collabContentFileIdRef,
-        collabContentRef,
-        documentFileContentRef,
-        documentFileUpdatedAtRef,
-        isSynced,
-        lastAppliedFileUpdatedAtRef,
-        lastAppliedFileContentRef,
-        lastLocalContentRef,
-        latestActiveContentRef,
-        recordExternalContentHistoryCheckpoint,
-        replacePreviewContent,
-        setCollabContent,
-        setCollabContentFileId,
-        setContentRenderRevision,
-        staleAgentCollabRecoveryTimerRef,
-      }),
-    [
-      canEditDesign,
+  useEffect(() => {
+    if (!activeReconcileFile) return;
+    return runAdoptDbFileContent({
       publishCanonicalContent,
-      activeReconcileFile,
+      activeFile: activeReconcileFile,
       agentActive,
       clearStaleAgentCollabRecovery,
       collabContent,
       collabContentFileId,
+      collabContentFileIdRef,
+      collabContentRef,
+      documentFileContentRef,
+      documentFileUpdatedAtRef,
       isSynced,
+      lastAppliedFileUpdatedAtRef,
+      lastAppliedFileContentRef,
+      lastLocalContentRef,
+      latestActiveContentRef,
       recordExternalContentHistoryCheckpoint,
-    ],
-  );
+      replacePreviewContent,
+      setCollabContent,
+      setCollabContentFileId,
+      setContentRenderRevision,
+      staleAgentCollabRecoveryTimerRef,
+    });
+  }, [
+    canEditDesign,
+    publishCanonicalContent,
+    activeReconcileFile,
+    agentActive,
+    clearStaleAgentCollabRecovery,
+    collabContent,
+    collabContentFileId,
+    isSynced,
+    recordExternalContentHistoryCheckpoint,
+  ]);
 
   useEffect(() => {
     if (awareness && activeFileId) {
@@ -575,15 +461,11 @@ export function useEditorLiveEditsAndPresence({
     };
   }, []);
   useEffect(() => {
-    const ATTR = "data-radix-popper-content-wrapper";
     // Every editor commit mutates the body; setting an unchanged value here
     // still re-renders the editor, which mutates the body again.
     let open: boolean | null = null;
     const update = () => {
-      const wrappers = document.body.querySelectorAll(`[${ATTR}]`);
-      const next = Array.from(wrappers).some((wrapper) =>
-        isRadixOverlayOpen(wrapper),
-      );
+      const next = hasOpenOverlay();
       if (next === open) return;
       open = next;
       setInspectorPopoverOpen(next);
@@ -593,7 +475,7 @@ export function useEditorLiveEditsAndPresence({
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ["data-state"],
+      attributeFilter: OVERLAY_STATE_ATTRIBUTES,
     });
     update();
     return () => observer.disconnect();
@@ -660,21 +542,16 @@ export function useEditorLiveEditsAndPresence({
       }
     },
   });
-  useLayoutEffect(() => {
-    if (activeFile?.id && rawActiveContent !== activeContent)
-      publishCanonicalContent(
-        activeFile.id,
-        rawActiveContent,
-        activeFile.fileType,
-      );
-  }, [
-    activeFile?.id,
-    activeFile?.fileType,
-    rawActiveContent,
+  usePublishActiveSourceContent({
+    activeFile,
     activeContent,
-    publishCanonicalContent,
+    rawActiveContent,
     canEditDesign,
-  ]);
+    canPersistDesignSource,
+    isSynced,
+    publishCanonicalContent,
+    ydoc,
+  });
   useSyncLatestActiveContent({
     activeContent,
     activeFile,
@@ -934,6 +811,13 @@ export function useEditorLiveEditsAndPresence({
     },
     [followingEmail, stopFollowing],
   );
+  const startFollowing = useCallback((email: string) => {
+    setFollowingEmail(email);
+  }, []);
+  const clearFollowing = useCallback(() => {
+    setFollowingEmail(null);
+    stopFollowing();
+  }, [stopFollowing]);
   useEffect(() => {
     if (!initialGenerationChromeLimited) return;
     setActiveLeftPanel("agent");
@@ -974,128 +858,14 @@ export function useEditorLiveEditsAndPresence({
     runtimeLayerSnapshotReadiness,
     runtimeLayerSnapshotsById,
   ]);
-  const activeMotionTimeline = motionTimelineResult?.timelines?.[0] ?? null;
-  const activeMotionHydrationFingerprint = activeFile?.id
-    ? motionTimelineFingerprint(activeFile.id, activeMotionTimeline)
-    : null;
-
-  useEffect(() => {
-    const fileId = activeFile?.id ?? null;
-    if (previousMotionFileIdRef.current === fileId) return;
-    motionFileActivationEpochRef.current += 1;
-    previousMotionFileIdRef.current = fileId;
-    const flushPendingMotionAutosave = motionAutosaveFlushRef.current;
-    motionAutosaveFlushRef.current = null;
-    if (flushPendingMotionAutosave) flushPendingMotionAutosave();
-    clearMotionAutosaveTimer();
-    motionAutosaveRevisionRef.current = 0;
-    motionAutosaveFailedRevisionRef.current = null;
-    lastScheduledMotionAutosaveFileVersionRef.current = null;
-    lastScheduledMotionAutosaveRevisionRef.current = 0;
-    setMotionTimelineId(null);
-    setMotionTracks([]);
-    setMotionAnimationStyles([]);
-    setMotionNativeStyles([]);
-    setMotionAudioClips([]);
-    setMotionEasingVariables([]);
-    setMotionTextDocument(null);
-    setMotionDurationMs(MOTION_TIMELINE_DEFAULT_DURATION_MS);
-    setMotionPlaybackMode("once");
-    setMotionDefaultEase("ease");
-    setMotionPlayhead(0);
-    setMotionAutoKeyframeEnabled(false);
-    setMotionTracksDirty(false);
-    setMotionAutosaveRevision(0);
-    setMotionHydrationFingerprint(null);
-    motionSourceVersionHashRef.current = null;
-    motionSourceVersionCapturedRef.current = false;
-  }, [activeFile?.id, clearMotionAutosaveTimer]);
-
-  useEffect(() => {
-    if (!activeFile?.id || !activeMotionHydrationFingerprint) return;
-    if (motionTracksDirty) return;
-    if (motionHydrationFingerprint === activeMotionHydrationFingerprint) return;
-
-    const hydratedTracks = activeMotionTimeline
-      ? hydrateMotionDockTracks(
-          activeMotionTimeline.tracks,
-          activeCodeLayerProjection,
-        )
-      : [];
-
-    setMotionTimelineId(activeMotionTimeline?.id ?? null);
-    setMotionTracks(hydratedTracks);
-    setMotionAnimationStyles(activeMotionTimeline?.animationStyles ?? []);
-    setMotionNativeStyles(activeMotionTimeline?.nativeStyles ?? []);
-    setMotionAudioClips(activeMotionTimeline?.audioClips ?? []);
-    setMotionEasingVariables(activeMotionTimeline?.easingVariables ?? []);
-    setMotionTextDocument(activeMotionTimeline?.textDocument ?? null);
-    setMotionDurationMs(
-      activeMotionTimeline?.durationMs ?? MOTION_TIMELINE_DEFAULT_DURATION_MS,
-    );
-    setMotionPlaybackMode(activeMotionTimeline?.playbackMode ?? "once");
-    setMotionDefaultEase(activeMotionTimeline?.defaultEase ?? "ease");
-    setMotionHydrationFingerprint(activeMotionHydrationFingerprint);
-    const sourceVersionHash = activeMotionTimeline?.sourceVersionHash ?? null;
-    motionSourceVersionHashRef.current = sourceVersionHash;
-    motionSourceVersionCapturedRef.current = Boolean(sourceVersionHash);
-  }, [
-    activeCodeLayerProjection,
-    activeFile?.id,
-    activeMotionHydrationFingerprint,
-    activeMotionTimeline,
-    motionHydrationFingerprint,
-    motionTracksDirty,
-  ]);
   const selectedElementLayerId = selectedCodeLayerNode?.id ?? null;
-  const selectedMotionTargetNodeId =
-    selectedCodeLayerNode?.dataAttributes[
-      "data-agent-native-node-id"
-    ]?.trim() ??
-    selectedElement?.sourceId ??
-    null;
-  const selectedElementHasMotionTrack = useMemo(() => {
-    if (!selectedMotionTargetNodeId) return false;
-    return motionTracks.some(
-      (track) => track.targetNodeId === selectedMotionTargetNodeId,
-    );
-  }, [motionTracks, selectedMotionTargetNodeId]);
-  const motionKeyframeState = useMemo(() => {
-    if (
-      !hasMotionTimelineContent({
-        id: motionTimelineId,
-        tracks: motionTracks,
-        animationStyles: motionAnimationStyles,
-        nativeStyles: motionNativeStyles,
-        easingVariables: motionEasingVariables,
-        textDocument: motionTextDocument,
-        audioClips: motionAudioClips,
-      })
-    ) {
-      return undefined;
-    }
-    const keyframedProperties = selectedMotionTargetNodeId
-      ? motionTracks
-          .filter((track) => track.targetNodeId === selectedMotionTargetNodeId)
-          .map((track) => track.property)
-      : [];
-    return { hasTimeline: true, keyframedProperties };
-  }, [
-    motionAnimationStyles,
-    motionAudioClips,
-    motionEasingVariables,
-    motionNativeStyles,
-    motionTimelineId,
-    motionTextDocument,
-    motionTracks,
-    selectedMotionTargetNodeId,
-  ]);
-
   const handleDesignStateSelect = useCallback(
     (stateId: string | null, row?: DesignStatePreviewRow) => {
       if (isStandaloneHttpUrl(activeContent)) {
-        toast.error(t("designEditor.toasts.designStateLiveScreen"), {
-          duration: 5000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.designStateLiveScreen"),
+          timeout: 5000,
         });
         return;
       }
@@ -1114,10 +884,10 @@ export function useEditorLiveEditsAndPresence({
     () =>
       new Set(
         overviewScreens
-          .filter(
-            (screen) =>
-              resolveOverviewScreenSourceType(screen, designSourceType) ===
-              "localhost",
+          .filter((screen) =>
+            isRunningAppSourceType(
+              resolveOverviewScreenSourceType(screen, designSourceType),
+            ),
           )
           .map((screen) => screen.id),
       ),
@@ -1149,15 +919,23 @@ export function useEditorLiveEditsAndPresence({
     setBuilderHostConfirmed(true);
   }, [fusionApp?.source]);
 
-  const fullAppBuildingEnabled = useLab(FULL_APP_BUILDING_LAB);
-  const designReviewPanelEnabled = useLab(DESIGN_REVIEW_TOOLS_LAB);
-  const motionLabEnabled = useLab(DESIGN_MOTION_LAB);
+  const anStudioEnabled = useAnStudioEnabled();
+  const fullAppBuildingEnabled =
+    useLab(FULL_APP_BUILDING_LAB) || anStudioEnabled;
 
   const designFusionUrl = useMemo(() => {
     const raw = (designDataJson as { fusionUrl?: unknown }).fusionUrl;
     if (typeof raw === "string" && raw) return raw;
     return fusionApp?.previewUrl;
   }, [designDataJson, fusionApp]);
+  // Only editors check the app, so only they wait for it: a viewer's saved
+  // status may never move, and loading the URL wakes the container anyway.
+  const fusionAppStarting = Boolean(
+    fullAppBuildingEnabled && canEditDesign && fusionApp?.status === "building",
+  );
+  const fusionRunReloadNonce = fusionApp?.lastRunFinishedAt
+    ? Date.parse(fusionApp.lastRunFinishedAt)
+    : 0;
 
   const handleActiveRuntimeLayerSnapshot = useCallback(
     (snapshot: RuntimeLayerSnapshot) => {
@@ -1198,9 +976,7 @@ export function useEditorLiveEditsAndPresence({
   const pendingActiveFileEntry = activeFile?.id
     ? pendingLocalFileContentsSnapshot.get(activeFile.id)
     : undefined;
-  const acceptedActiveContent = pendingActiveFileEntry
-    ? pendingActiveFileEntry.baseContent
-    : acceptedActiveFile?.content;
+  const acceptedActiveContent = acceptedActiveFile?.content;
   const hasSelectedComponent = Boolean(
     selectedComponentNodeId &&
     ((selectedCodeLayerNode && isComponentInstance(selectedCodeLayerNode)) ||
@@ -1244,7 +1020,8 @@ export function useEditorLiveEditsAndPresence({
       activeCodeLayerProjection.nodes.some(matchesSelectedComponent),
     );
     if (!hasSelectedComponent || !selectedNodeIsOptimistic) return true;
-    if (pendingActiveFileEntry && !acceptedComponentProjection) return false;
+    // A pending save can still add or remove this node on the server.
+    if (pendingActiveFileEntry) return false;
     if (!acceptedComponentProjection) return true;
     return acceptedComponentProjection.nodes.some(matchesSelectedComponent);
   }, [
@@ -1263,92 +1040,6 @@ export function useEditorLiveEditsAndPresence({
       ),
     [activeCanvasSourceType, activeCodeLayerProjection, selectedCodeLayerNode],
   );
-
-  const motionSelectedTarget = useMemo<{
-    nodeId: string;
-    label: string;
-    isText: boolean;
-    isPath: boolean;
-  } | null>(() => {
-    if (!selectedCodeLayerNode) return null;
-    const nodeId =
-      selectedCodeLayerNode.dataAttributes["data-agent-native-node-id"]?.trim();
-    if (!nodeId) return null;
-    const label =
-      selectedCodeLayerNode.layerName ||
-      selectedElement?.tagName ||
-      "Selected element";
-    return {
-      nodeId,
-      label,
-      isText:
-        selectedCodeLayerNode.paintsOwnText ||
-        Boolean(
-          motionTextDocument?.animations.some(
-            (animation) => animation.targetNodeId === nodeId,
-          ),
-        ),
-      isPath: selectedCodeLayerNode.tag.toLowerCase() === "path",
-    };
-  }, [motionTextDocument, selectedCodeLayerNode, selectedElement?.tagName]);
-  const [motionOriginEditing, setMotionOriginEditing] = useState(false);
-
-  const motionTracksWire = useMemo<MotionTrackWire[]>(() => {
-    if (!motionDockOpen) return [];
-    const nativePreviewTracks = motionNativeStyles.flatMap((style, index) => {
-      if (
-        (style.styleKey !== "Position" && style.styleKey !== "Path") ||
-        style.enabled === false
-      ) {
-        return [];
-      }
-      return motionNativeStylesToTracks([style]).map((track) => ({
-        ...track,
-        id: `native-motion-${index}`,
-        nativeStyleIndex: index,
-      }));
-    });
-    const authoredTracks = motionTracks.map(
-      ({ label: _label, ...track }) => track,
-    );
-    return [...authoredTracks, ...nativePreviewTracks];
-  }, [motionDockOpen, motionNativeStyles, motionTracks]);
-
-  const motionPathTrackSelection = useMemo(() => {
-    const selectedPositionTrack = motionTracksWire.find(
-      (track) =>
-        track.id === motionDockLiveState.selectedTrackId &&
-        track.property === "translate",
-    );
-    if (selectedPositionTrack?.id) {
-      return {
-        targetNodeId: selectedPositionTrack.targetNodeId,
-        trackId: selectedPositionTrack.id,
-      };
-    }
-    const targetNodeId = motionSelectedTarget?.nodeId;
-    if (!targetNodeId) return null;
-    const positionTracks = motionTracksWire.filter(
-      (track) =>
-        track.targetNodeId === targetNodeId && track.property === "translate",
-    );
-    const authoredTracks = positionTracks.filter(
-      (track) => track.nativeStyleIndex === undefined,
-    );
-    const uniqueTrack =
-      authoredTracks.length === 1
-        ? authoredTracks[0]
-        : authoredTracks.length > 1 || positionTracks.length !== 1
-          ? null
-          : positionTracks[0];
-    return uniqueTrack?.id ? { targetNodeId, trackId: uniqueTrack.id } : null;
-  }, [
-    motionDockLiveState.selectedTrackId,
-    motionSelectedTarget?.nodeId,
-    motionTracksWire,
-  ]);
-  const motionPathTargetNodeId = motionPathTrackSelection?.targetNodeId ?? null;
-  const motionPathTrackId = motionPathTrackSelection?.trackId ?? null;
 
   const syncLiveScreenSnapshotPreview = useCallback(
     (screenId: string, html: string) => {
@@ -1381,62 +1072,6 @@ export function useEditorLiveEditsAndPresence({
       );
     },
     [selectedCanvasSelector, selectedCanvasSelectorCandidates],
-  );
-
-  const remapMotionTracksForClone = useCallback(
-    (nodeIdMap: Map<string, string>, targetFileId: string) => {
-      if (nodeIdMap.size === 0) return;
-      if (previousMotionFileIdRef.current !== targetFileId) return;
-      const clonedTracks = motionTracks.filter((track) =>
-        nodeIdMap.has(track.targetNodeId),
-      );
-      const clonedTextAnimations = (
-        motionTextDocument?.animations ?? []
-      ).filter((animation) => nodeIdMap.has(animation.targetNodeId));
-      if (clonedTracks.length === 0 && clonedTextAnimations.length === 0)
-        return;
-      const sourceProof = motionSourcePreviewProofForTargets(
-        activeRuntimeCodeLayerProjection ?? activeCodeLayerProjection,
-        [
-          ...clonedTracks.map((track) => track.targetNodeId),
-          ...clonedTextAnimations.map((animation) => animation.targetNodeId),
-        ],
-      );
-      captureMotionSourceVersion(sourceProof?.moduleVersionHash);
-      setMotionTracks((current) => {
-        const cloned = current
-          .filter((track) => nodeIdMap.has(track.targetNodeId))
-          .map((track) => ({
-            ...track,
-            id: createMotionTrackId(),
-            targetNodeId: nodeIdMap.get(track.targetNodeId)!,
-          }));
-        if (cloned.length === 0) return current;
-        return [...current, ...cloned];
-      });
-      const remappedTextAnimations = clonedTextAnimations.map((animation) => ({
-        ...animation,
-        targetNodeId: nodeIdMap.get(animation.targetNodeId)!,
-      }));
-      if (remappedTextAnimations.length > 0) {
-        setMotionTextDocument((current) => ({
-          version: MOTION_TEXT_SOURCE_VERSION,
-          animations: [
-            ...(current?.animations ?? []),
-            ...remappedTextAnimations,
-          ],
-        }));
-      }
-      setMotionTracksDirty(true);
-    },
-    [
-      activeCodeLayerProjection,
-      activeRuntimeCodeLayerProjection,
-      captureMotionSourceVersion,
-      motionTextDocument,
-      motionTracks,
-      setMotionTextDocument,
-    ],
   );
 
   const resolveAssetScreenPoint = useCallback(
@@ -1518,45 +1153,6 @@ export function useEditorLiveEditsAndPresence({
   return {
     contentRenderRevision,
     setContentRenderRevision,
-    motionTimelineId,
-    setMotionTimelineId,
-    motionTracks,
-    setMotionTracks,
-    motionAnimationStyles,
-    setMotionAnimationStyles,
-    motionNativeStyles,
-    setMotionNativeStyles,
-    motionAudioClips,
-    setMotionAudioClips,
-    motionEasingVariables,
-    setMotionEasingVariables,
-    motionTextDocument,
-    setMotionTextDocument,
-    motionDurationMs,
-    setMotionDurationMs,
-    motionPlaybackMode,
-    setMotionPlaybackMode,
-    motionDefaultEase,
-    motionPlayhead,
-    setMotionPlayhead,
-    motionDockLiveState,
-    handleMotionDockLiveStateChange,
-    motionAutoKeyframeEnabled,
-    setMotionAutoKeyframeEnabled,
-    motionTracksDirty,
-    setMotionTracksDirty,
-    motionAutosaveRevision,
-    setMotionAutosaveRevision,
-    setMotionHydrationFingerprint,
-    motionAutosaveRevisionRef,
-    motionSourceVersionHashRef,
-    motionSourceVersionCapturedRef,
-    captureMotionSourceVersion,
-    motionAutosaveFailedRevisionRef,
-    lastScheduledMotionAutosaveFileVersionRef,
-    lastScheduledMotionAutosaveRevisionRef,
-    motionFileActivationEpochRef,
-    previousMotionFileIdRef,
     selectedStateId,
     saveTemplateOpen,
     setSaveTemplateOpen,
@@ -1578,6 +1174,8 @@ export function useEditorLiveEditsAndPresence({
     overviewRecentEditsForOverlays,
     followingEmail,
     handleAvatarClick,
+    startFollowing,
+    clearFollowing,
     initialGenerationChromeLimited,
     durableLockedLayerCount,
     activeProjectionContent,
@@ -1587,12 +1185,6 @@ export function useEditorLiveEditsAndPresence({
     activeRuntimeSourceLocationUnavailable,
     selectedCodeLayerNode,
     selectedElementLayerId,
-    selectedMotionTargetNodeId,
-    selectedElementHasMotionTrack,
-    motionTimelineFilePath: activeMotionTimeline?.filePath ?? null,
-    motionSourceReadCapability:
-      motionTimelineResult?.sourceReadCapability ?? null,
-    motionKeyframeState,
     selectedCanvasSelectorCandidates,
     selectedCanvasSelector,
     handleDesignStateSelect,
@@ -1601,24 +1193,18 @@ export function useEditorLiveEditsAndPresence({
     sourceCapabilities,
     fusionApp,
     fullAppBuildingEnabled,
-    designReviewPanelEnabled,
-    motionLabEnabled,
+    anStudioEnabled,
     designFusionUrl,
+    fusionAppStarting,
+    fusionRunReloadNonce,
     handleActiveRuntimeLayerSnapshot,
     handleActiveRuntimeVerificationSnapshot,
     selectedComponentNodeId,
     componentDetailsReady,
     selectedComponentHasLocalOverrides,
-    motionSelectedTarget,
-    motionOriginEditing,
-    setMotionOriginEditing,
-    motionTracksWire,
-    motionPathTargetNodeId,
-    motionPathTrackId,
     replacePreviewContent,
     syncLiveScreenSnapshotPreview,
     deleteRuntimeElement,
-    remapMotionTracksForClone,
     resolveAssetScreenPoint,
     getContextCanvasPoint,
   };

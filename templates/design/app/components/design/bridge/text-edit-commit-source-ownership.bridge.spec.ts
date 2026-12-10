@@ -12,7 +12,6 @@ function hydratedEditorChromeBridgeScript(): string {
       .replace("__EDITOR_CHROME_SCALE_Y__", "1")
       .replace("__DESIGN_CANVAS_SCREEN_ID__", JSON.stringify("text-commit"))
       // This suite exercises board-style click-through before text editing.
-      // Screen content intentionally uses direct single-click selection instead.
       .replace("__DESIGN_CANVAS_BOARD_SURFACE__", "true")
       .replace("__DESIGN_CANVAS_CONTENT_OFFSET_X__", "0")
       .replace("__DESIGN_CANVAS_CONTENT_OFFSET_Y__", "0")
@@ -26,11 +25,20 @@ function hydratedEditorChromeBridgeScript(): string {
 const NODE_ID = "draft-text-1";
 const SELECTOR = `[data-agent-native-node-id="${NODE_ID}"]`;
 
-const documentHtml = (inner: string) =>
-  `<!doctype html><html><head></head><body data-agent-native-node-id="an-body"><div data-agent-native-node-id="${NODE_ID}" data-an-primitive="text" style="position: absolute; left: 28px; top: 22px; display: inline-block; white-space: pre-wrap;">${inner}</div></body></html>`;
+function documentHtml(inner: string, tag: "div" | "p" = "div"): string {
+  const textLayout =
+    tag === "p"
+      ? "display: block;"
+      : "display: inline-block; white-space: pre-wrap;";
+  return `<!doctype html><html><head></head><body data-agent-native-node-id="an-body"><${tag} data-agent-native-node-id="${NODE_ID}" data-an-primitive="text" style="position: absolute; left: 28px; top: 22px; ${textLayout}">${inner}</${tag}></body></html>`;
+}
 
-async function startSession(page: Page, inner = ""): Promise<void> {
-  await page.setContent(documentHtml(inner));
+async function startSession(
+  page: Page,
+  inner = "",
+  tag: "div" | "p" = "div",
+): Promise<void> {
+  await page.setContent(documentHtml(inner, tag));
   await page.addScriptTag({ content: hydratedEditorChromeBridgeScript() });
   await page.evaluate(() => {
     (window as Window & { __committed?: unknown[] }).__committed = [];
@@ -350,7 +358,7 @@ describe("text-edit commit claims its content as source", () => {
             (window as Window & { __selectionPayloads?: unknown[] })
               .__selectionPayloads?.length === 2,
         );
-        const deepSelection = await page.evaluate(
+        const repeatedSelection = await page.evaluate(
           () =>
             (
               window as Window & {
@@ -358,7 +366,7 @@ describe("text-edit commit claims its content as source", () => {
               }
             ).__selectionPayloads?.[1],
         );
-        expect(deepSelection?.sourceId).toBe(NODE_ID);
+        expect(repeatedSelection?.sourceId).toBe("generated-group");
 
         await page.mouse.dblclick(
           line.x + line.width / 2,
@@ -495,6 +503,138 @@ describe("text-edit commit claims its content as source", () => {
     },
   );
 
+  it.each([
+    ["empty, interior blank line", "", "div", "A\n\nB", "A<br><br>B"],
+    ["empty, leading break", "", "div", "\nA", "<br>A"],
+    ["empty, trailing break", "", "div", "A\n", "A<br><br>"],
+    ["populated, interior blank line", "draft", "p", "A\n\nB", "A<br><br>B"],
+    ["populated, leading break", "draft", "p", "\nA", "<br>A"],
+    ["populated, trailing break", "draft", "p", "A\n", "A<br><br>"],
+    ["Windows line endings", "draft", "p", "A\r\n\r\nB", "A<br><br>B"],
+    [
+      "literal markup",
+      "draft",
+      "p",
+      "<em>A</em> &\nB",
+      "&lt;em&gt;A&lt;/em&gt; &amp;<br>B",
+    ],
+  ] as const)(
+    "pastes multiline plain text with exact line breaks (%s)",
+    { timeout: 30_000 },
+    async (_description, initial, tag, text, expected) => {
+      const browser = await chromium.launch({ headless: true });
+      try {
+        const page = await browser.newPage();
+        await startSession(page, initial, tag);
+        await page.locator(SELECTOR).evaluate((editor, value) => {
+          const data = new DataTransfer();
+          data.setData("text/plain", value);
+          data.setData("text/html", "<strong>Formatted clipboard</strong>");
+          editor.dispatchEvent(
+            new ClipboardEvent("paste", {
+              bubbles: true,
+              cancelable: true,
+              clipboardData: data,
+            }),
+          );
+        }, text);
+        await page.keyboard.press("Escape");
+        expect((await committedContent(page)).html).toBe(expected);
+      } finally {
+        await browser.close();
+      }
+    },
+  );
+
+  it(
+    "keeps multiline paste inside an authored styled run",
+    { timeout: 30_000 },
+    async () => {
+      const browser = await chromium.launch({ headless: true });
+      try {
+        const page = await browser.newPage();
+        await startSession(
+          page,
+          '<span style="font-weight: 700;">before after</span>',
+        );
+        await page.locator(SELECTOR).evaluate((editor) => {
+          const text = editor.querySelector("span")?.firstChild;
+          if (!text) throw new Error("Missing inline text run");
+          const range = document.createRange();
+          range.setStart(text, 7);
+          range.collapse(true);
+          const selection = window.getSelection();
+          if (!selection) throw new Error("Missing text selection");
+          selection.removeAllRanges();
+          selection.addRange(range);
+          const data = new DataTransfer();
+          data.setData("text/plain", "A\n\nB");
+          editor.dispatchEvent(
+            new ClipboardEvent("paste", {
+              bubbles: true,
+              cancelable: true,
+              clipboardData: data,
+            }),
+          );
+        });
+        await page.keyboard.press("Escape");
+        expect((await committedContent(page)).html).toBe(
+          '<span style="font-weight: 700;">before A</span><br><br><span style="font-weight: 700;">Bafter</span>',
+        );
+      } finally {
+        await browser.close();
+      }
+    },
+  );
+
+  it(
+    "preserves nested authored text wrappers when leaving an unchanged edit",
+    { timeout: 30_000 },
+    async () => {
+      const browser = await chromium.launch({ headless: true });
+      try {
+        const page = await browser.newPage();
+        await startSession(
+          page,
+          '<span id="outer-run" style="color: green"><span id="inner-run" style="color: green">Original label</span></span>',
+          "p",
+        );
+        await page.keyboard.press("Escape");
+        expect(
+          await page
+            .locator(SELECTOR)
+            .evaluate(
+              (editor) =>
+                editor.querySelector(":scope > #outer-run > #inner-run")
+                  ?.textContent,
+            ),
+        ).toBe("Original label");
+      } finally {
+        await browser.close();
+      }
+    },
+  );
+
+  it(
+    "preserves authored blocks and breaks when committing text",
+    { timeout: 30_000 },
+    async () => {
+      const browser = await chromium.launch({ headless: true });
+      try {
+        const page = await browser.newPage();
+        await startSession(page, "<div>first<br>second</div><div>third</div>");
+        await page.keyboard.press("End");
+        await page.keyboard.type("!");
+        await page.keyboard.press("Escape");
+        expect((await committedContent(page)).html).toBe(
+          "<div>first<br>second</div><div>third!</div>",
+        );
+      } finally {
+        await browser.close();
+      }
+    },
+  );
+
   it(
     "keeps a discarded session's restored content morphable",
     { timeout: 30_000 },
@@ -529,6 +669,45 @@ describe("text-edit commit claims its content as source", () => {
       }
     },
   );
+  it(
+    "commits a line break in a non-pre-wrap text as <br>, never a <div> inside it",
+    { timeout: 30_000 },
+    async () => {
+      const browser = await chromium.launch({ headless: true });
+      try {
+        const page = await browser.newPage();
+        await page.setContent(
+          `<!doctype html><html><head></head><body data-agent-native-node-id="an-body"><p data-agent-native-node-id="${NODE_ID}" data-an-primitive="text" style="position: absolute; left: 28px; top: 22px; display: inline-block;">first</p></body></html>`,
+        );
+        await page.addScriptTag({
+          content: hydratedEditorChromeBridgeScript(),
+        });
+        await page.evaluate(
+          (nodeId) =>
+            window.postMessage(
+              { type: "begin-text-edit", nodeId, force: true },
+              "*",
+            ),
+          NODE_ID,
+        );
+        await page.waitForFunction(
+          () => !!document.querySelector("[data-agent-native-text-editing]"),
+        );
+        await page.keyboard.press("End");
+        await page.keyboard.press("Enter");
+        await page.keyboard.type("second");
+        await page.evaluate(
+          (selector) =>
+            (document.querySelector(selector) as HTMLElement).blur(),
+          SELECTOR,
+        );
+        const committed = await committedContent(page);
+        expect(committed.html).toBe("first<br>second");
+      } finally {
+        await browser.close();
+      }
+    },
+  );
 });
 
 describe("text-edit buffered keystroke replay", () => {
@@ -542,13 +721,30 @@ describe("text-edit buffered keystroke replay", () => {
         await startSession(page);
 
         await page.keyboard.type("pa");
-        await page.evaluate(() =>
-          window.postMessage(
-            { type: "text-edit-insert-text", text: "my " },
-            "*",
-          ),
+        const inserted = await page.evaluate(
+          (nodeId) =>
+            new Promise<boolean>((resolve) => {
+              function receiveInsertResult(event: MessageEvent) {
+                if (
+                  event.source !== window ||
+                  event.data?.type !== "text-edit-insert-result" ||
+                  event.data.nodeId !== nodeId
+                ) {
+                  return;
+                }
+                window.removeEventListener("message", receiveInsertResult);
+                resolve(event.data.inserted === true);
+              }
+              window.addEventListener("message", receiveInsertResult);
+              window.postMessage(
+                { type: "text-edit-insert-text", nodeId, text: "my " },
+                "*",
+              );
+            }),
+          NODE_ID,
         );
-        await page.waitForTimeout(50);
+        expect(inserted).toBe(true);
+        expect((await committedContent(page)).text).toBe("my pa");
         await page.keyboard.type("ge");
 
         expect((await committedContent(page)).text).toBe("my page");

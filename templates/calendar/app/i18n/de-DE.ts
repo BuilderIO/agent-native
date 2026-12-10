@@ -2,6 +2,8 @@ import { zoomAddFailedMessages } from "../../shared/zoom-add-failed-messages.js"
 
 export default {
   common: {
+    calendarRateLimited:
+      "Google Kalender begrenzt Anfragen. Gespeicherte Termine sind möglicherweise nicht aktuell.",
     connect: "Verbinden",
     connected: "Verbunden",
     connecting: "Verbinden...",
@@ -157,6 +159,10 @@ export default {
     googleCalendarSettings: "Google Calendar-Einstellungen",
     hideCalendar: "Kalender ausblenden",
     myCalendars: "Meine Kalender",
+    calendarDescription: "Beschreibung",
+    calendarDescriptionPlaceholder: "Wofür ist dieser Kalender?",
+    calendarDescriptionHint:
+      "Agenten lesen dies, um den richtigen Kalender zu wählen.",
     feedsGroup: "Feeds",
     managePeerAvailability: "Gemeinsame Verfügbarkeit verwalten",
     nextYear: "Nächstes Jahr",
@@ -244,15 +250,15 @@ export default {
     eventRules: "Einladungsregeln",
     eventRulesAutomationLink:
       "Für weitere Aktionen eine Automatisierung erstellen.",
-    eventRulesConnectJev: "Verbinde Jev, um Einladungsregeln auszuführen",
+    eventRulesConnectJev: "Verbinde einen KI-Anbieter für Einladungsregeln",
     eventRulesFreeBuilderOrApiKey:
-      "Kostenlos mit Builder.io oder füge einen API-Schlüssel hinzu.",
+      "Nutze Builder.io oder verbinde einen anderen KI-Anbieter in den Einstellungen.",
     eventRulesConnectBuilder: "Builder.io verwenden",
-    eventRulesAddJevApiKey: "API-Schlüssel hinzufügen",
+    eventRulesAddJevApiKey: "Jev-API-Schlüssel hinzufügen",
     eventRulesTabRules: "Regeln",
     eventRulesHelpLabel: "Hinweise zu Einladungsregeln",
     eventRulesHelp:
-      "Schreibe Anweisungen, damit Jev Einladungen automatisch annimmt, ablehnt oder ausblendet.",
+      "Schreibe Anweisungen für den konfigurierten KI-Anbieter, Einladungen anzunehmen, abzulehnen oder auszublenden.",
     eventRuleAccept: "Automatisch annehmen",
     eventRuleDecline: "Automatisch ablehnen",
     eventRuleHide: "Automatisch ausblenden",
@@ -578,11 +584,25 @@ export default {
     connectZoom: "Zoom anschließen",
     copyBookingLink: "Buchungslink kopieren",
     copyLink: "Link kopieren",
+    copySingleUseLink: "Einmal-Link kopieren",
+    singleUseLinkCopied: "Einmal-Link kopiert. Er gilt für eine Buchung.",
+    singleUseLinkReady: "Einmal-Link bereit",
+    singleUseLinkCreateFailed: "Einmal-Link konnte nicht erstellt werden",
+    singleUseLinkUsed: "Dieser Link wurde bereits verwendet",
+    singleUseLinkInvalid: "Dieser Link funktioniert nicht mehr",
+    singleUseLinkAskForNew:
+      "Er war für eine einzige Buchung gedacht. Bitte die Person, die ihn geschickt hat, um einen neuen Link.",
     createFirstLink: "Erstellen Sie Ihren ersten Link",
     createLink: "Link erstellen",
     custom: "Benutzerdefiniert",
     customLink: "Benutzerdefinierter Link",
     customLinkDescription: "Fügen Sie ein beliebiges Meeting URL ein",
+    reminderEmail: "Erinnerungs-E-Mail",
+    reminderEmailDescription:
+      "Geht an die Person, die gebucht hat, und an alle Gäste, die sie hinzugefügt hat.",
+    reminderOff: "Keine Erinnerung",
+    reminderOneHour: "1 Stunde vorher",
+    reminderOneDay: "1 Tag vorher",
     date: "Datum",
     dateAndTime: "Datum und Uhrzeit",
     dateSelection: "Datumsauswahl",

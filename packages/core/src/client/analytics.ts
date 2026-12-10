@@ -30,21 +30,42 @@ import {
   type ErrorNoiseFrame,
 } from "../shared/error-noise.js";
 import {
+  FIRST_TOUCH_SERVER_COOKIE_NAME,
+  FIRST_TOUCH_SERVER_COOKIE_VERSION,
+  FIRST_TOUCH_SERVER_PATH,
+  firstTouchServerExpiry,
+  isSameFirstTouch,
+  preferFirstTouch,
+} from "../shared/first-touch-persistence.js";
+import {
   llmConnectionTrackingProperties,
   type LlmConnectionStatus,
 } from "../shared/llm-connection.js";
 import { loadOptionalPeer } from "../shared/optional-peer.js";
 import { isTestIdentityEmail } from "../shared/qa-test-email.js";
+import { EXTERNAL_EMBED_WINDOW_KEY } from "../shared/route-chunk-recovery-bootstrap.js";
+import { redactSecretsInValue } from "../shared/secret-redaction.js";
 import { isSyntheticTrafficValue } from "../shared/test-traffic.js";
 import { toPostHogExceptionProperties } from "../tracking/posthog-exception.js";
+import { postAnalyticsBeacon } from "./analytics-beacon.js";
 import { getAnalyticsClientPlatform } from "./analytics-platform.js";
 import {
   getAnalyticsPageLoadId,
   getOrCreateAnalyticsAnonymousId,
   getOrCreateAnalyticsSessionId,
 } from "./analytics-session.js";
+import { agentNativePath } from "./api-path.js";
+import { agentNativeApiDisabledReason } from "./api-surface.js";
 import { injectedAgentNativeConfig } from "./app-config.js";
 import { clientBuildId } from "./build-compatibility.js";
+import { installAgentChatPageLeaveTracking } from "./chat/page-leave-telemetry.js";
+import {
+  consentAllowsNow,
+  consentDecision,
+  getConsentChoice,
+  whenConsentAllows,
+  whenConsentDecided,
+} from "./consent.js";
 import { clientFailureContext } from "./failure-report.js";
 import { replayEndpointFromAnalyticsEndpoint } from "./session-replay-endpoint.js";
 import { scheduleAfterPaint } from "./use-after-paint.js";
@@ -59,6 +80,7 @@ import {
 import {
   firstPartyHosts,
   installErrorCapture,
+  redactSecrets,
   type CapturedExceptionEvent,
 } from "./error-capture.js";
 import {
@@ -71,7 +93,12 @@ import type {
   SessionReplayOptions,
   SessionReplayStartResult,
 } from "./session-replay.js";
-import { scrubUrl } from "./url-scrub.js";
+import {
+  FIRST_TOUCH_QUERY_FIELDS,
+  routePathname,
+  scrubQueryString,
+  scrubUrl,
+} from "./url-scrub.js";
 import {
   installWebVitals,
   type PageViewVitals,
@@ -172,6 +199,12 @@ export type ConfigureTrackingOptions = {
   authSessionRefresh?: boolean;
   pageviewTracking?: boolean;
   webVitals?: boolean;
+  /**
+   * Report each page by its route template (`/share/:shareId`) instead of its
+   * path. Defaults to true; a public content site whose slugs are the point of
+   * its analytics sets it to false. Query and hash values are scrubbed either way.
+   */
+  routeTemplates?: boolean;
   sessionReplay?: boolean | SessionReplayOptions;
   errorCapture?: boolean | ErrorCaptureConfigOptions;
 };
@@ -206,6 +239,8 @@ let _amplitudeModule: typeof amplitude | null = null;
 let _amplitudeLoadPromise: Promise<typeof amplitude | null> | null = null;
 let _amplitudeApiKey: string | null = null;
 let _pendingAmplitudeEvents: Array<[string, Record<string, unknown>]> = [];
+let _amplitudeConsent: "unasked" | "waiting" | "granted" | "revoked" =
+  "unasked";
 let _sentryInitialized = false;
 let _sentryModule: typeof Sentry | null = null;
 let _sentryLoadPromise: Promise<typeof Sentry | null> | null = null;
@@ -232,6 +267,7 @@ let _sessionReplayModuleForCapture:
   | null = null;
 let _trackingContentCaptureEnabled = true;
 let _contentCaptureForPath: ((pathname: string) => boolean) | null = null;
+let _routeTemplates = true;
 let _pendingSentryUser: TrackingIdentityUser | null | undefined = undefined;
 let _pendingSentryOrgId: string | null | undefined = undefined;
 
@@ -263,20 +299,6 @@ const RETURN_USAGE_THRESHOLD_MS = 7 * 24 * 60 * 60 * 1000;
 const FIRST_TOUCH_COOKIE_MAX_AGE_SECONDS = 2592000;
 const FIRST_TOUCH_MAX_FIELD_LENGTH = 120;
 const FIRST_TOUCH_MAX_COOKIE_BYTES = 1500;
-const FIRST_TOUCH_QUERY_FIELDS = [
-  "ref",
-  "via",
-  "utm_source",
-  "utm_medium",
-  "utm_campaign",
-  "utm_content",
-  "utm_term",
-  "gclid",
-  "msclkid",
-  "vector_source",
-  "site_referrer",
-  "site_landing_path",
-] as const;
 const FIRST_TOUCH_COOKIE_FIELD_PRIORITY = [
   "gclid",
   "msclkid",
@@ -369,6 +391,11 @@ const LAST_TOUCH_COOKIE: AttributionCookieSpec = {
 };
 
 let _firstTouchCaptured = false;
+// Bounds the resend after a response race; see `syncFirstTouchToServer`.
+let _firstTouchSyncsLeft = 2;
+// Set when this page wrote `an_ft` or `an_lt`, which the server then writes
+// again: Safari keeps a cookie page JavaScript wrote for seven days at most.
+let _attributionCookieWritten = false;
 
 export interface FirstTouchAttribution {
   ref?: string;
@@ -422,6 +449,14 @@ function safeStorageSet(key: string, value: string): void {
     window.localStorage.setItem(key, value);
   } catch {
     // private browsing / storage disabled — best-effort
+  }
+}
+
+function safeStorageRemove(key: string): void {
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    // coercion-ok: storage that can't be read holds nothing to remove.
   }
 }
 
@@ -681,6 +716,10 @@ export function getAnalyticsSessionId(): string | undefined {
   return getOrCreateSessionId();
 }
 
+function pagePath(pathname: string): string {
+  return _routeTemplates ? routePathname(pathname) : pathname;
+}
+
 function truncateFirstTouchField(value: string | null | undefined): string {
   if (!value) return "";
   const trimmed = value.trim();
@@ -706,23 +745,43 @@ function scrubReferrerHost(referrer: string | undefined): string {
   }
 }
 
+function hasLandingSource(params: URLSearchParams): boolean {
+  return [
+    ...FIRST_TOUCH_QUERY_FIELDS,
+    ...Object.keys(FORWARDED_LAST_TOUCH_FIELDS),
+  ].some((field) => truncateFirstTouchField(params.get(field)));
+}
+
+function readLandingParams(landingSearch: string | undefined): {
+  params: URLSearchParams | null;
+  continued: boolean;
+} {
+  try {
+    const own = new URLSearchParams(window.location.search);
+    if (landingSearch === undefined || hasLandingSource(own)) {
+      return { params: own, continued: false };
+    }
+    const continued = new URLSearchParams(landingSearch);
+    return hasLandingSource(continued)
+      ? { params: continued, continued: true }
+      : { params: own, continued: false };
+  } catch {
+    return { params: null, continued: false };
+  }
+}
+
 function buildFirstTouchAttribution(
   landingPathname: string,
+  params: URLSearchParams | null,
 ): FirstTouchAttribution {
   const attribution: FirstTouchAttribution = {};
-  let params: URLSearchParams | null = null;
-  try {
-    params = new URLSearchParams(window.location.search);
-  } catch {
-    params = null;
-  }
   if (params) {
     for (const field of FIRST_TOUCH_QUERY_FIELDS) {
       const value = truncateFirstTouchField(params.get(field));
       if (value) attribution[field] = value;
     }
   }
-  const landingPath = truncateFirstTouchField(landingPathname);
+  const landingPath = truncateFirstTouchField(pagePath(landingPathname));
   if (landingPath) attribution.landing_path = landingPath;
   const landingReferrer =
     typeof document !== "undefined" ? scrubReferrerHost(document.referrer) : "";
@@ -808,6 +867,7 @@ function writeAttributionCookie(
   const encodedValue = fitAttributionCookieValue(value, spec);
   try {
     document.cookie = attributionCookieAssignment(spec.name, encodedValue);
+    _attributionCookieWritten = true;
   } catch {
     // best-effort
   }
@@ -842,16 +902,151 @@ function backfillAttributionCookie(
   }
 }
 
+/** Remove every stored touch, in storage and cookies. */
+function clearStoredAttribution(): void {
+  safeStorageRemove(FIRST_TOUCH_STORAGE_KEY);
+  safeStorageRemove(LAST_TOUCH_STORAGE_KEY);
+  if (typeof document === "undefined") return;
+  for (const name of [
+    FIRST_TOUCH_COOKIE_NAME,
+    LAST_TOUCH_COOKIE_NAME,
+    FIRST_TOUCH_SERVER_COOKIE_NAME,
+  ]) {
+    try {
+      document.cookie = `${name}=; path=/; max-age=0; SameSite=Lax`;
+    } catch {
+      // coercion-ok: a sandboxed iframe can't read or write cookies, so
+      // there is none here to clear.
+    }
+  }
+}
+
+/** The year-long copy our server keeps in `an_fts`. */
+function readServerFirstTouch(): FirstTouchAttribution | null {
+  const touch = readAttributionCookieValue<
+    FirstTouchAttribution & { v?: string }
+  >(FIRST_TOUCH_SERVER_COOKIE_NAME);
+  if (!touch || touch.v !== FIRST_TOUCH_SERVER_COOKIE_VERSION) return null;
+  const { v: _version, ...firstTouch } = touch;
+  return firstTouch;
+}
+
 /**
- * Capture the visitor's referral attribution once per page load, into both
- * `localStorage` and a first-party cookie the signup boundary reads. Fully
- * defensive and SSR-safe — any failure is swallowed so it can never break app
- * boot.
+ * The browser's own copies: localStorage, then the 30-day `an_ft` cookie. A
+ * visit more than a year old no longer counts, or the cookie it's copied back
+ * into would keep it going.
+ */
+function readLocalFirstTouch(): FirstTouchAttribution | null {
+  const touch = readStoredAttribution<FirstTouchAttribution>(
+    FIRST_TOUCH_STORAGE_KEY,
+    FIRST_TOUCH_COOKIE_NAME,
+  );
+  return touch && firstTouchServerExpiry(touch) ? touch : null;
+}
+
+/**
+ * The server writes `an_lt` again from each request's cookies, so a slow
+ * response from an older page can put back an older last touch. The newest
+ * one is in localStorage. Returns whether it had to write it back.
+ */
+function restoreNewestLastTouchCookie(): boolean {
+  const stored = safeStorageGet(LAST_TOUCH_STORAGE_KEY);
+  const newest = parseAttribution<LastTouchAttribution>(stored);
+  if (!stored || !newest) return false;
+  const cookie = readAttributionCookieValue<LastTouchAttribution>(
+    LAST_TOUCH_COOKIE_NAME,
+  );
+  if (
+    Date.parse(cookie?.touched_at ?? "") >= Date.parse(newest.touched_at ?? "")
+  ) {
+    return false;
+  }
+  writeAttributionCookie(stored, LAST_TOUCH_COOKIE);
+  return true;
+}
+
+/**
+ * Ask our server to keep `firstTouch` in its year-long cookie, unless it
+ * already holds that visit and this page wrote no attribution cookie; the
+ * same request has the server write `an_ft` and `an_lt` again. Two tabs can each send a touch before either
+ * response lands, and the later response wins the cookie, so when ours
+ * leaves a worse touch there than this browser holds, send the better one
+ * again. Until the server holds it, signup still reads `an_ft`.
+ */
+function isExternalEmbed(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    Boolean(
+      (window as unknown as Record<string, unknown>)[EXTERNAL_EMBED_WINDOW_KEY],
+    )
+  );
+}
+
+function syncFirstTouchToServer(firstTouch: FirstTouchAttribution): void {
+  if (
+    !_attributionCookieWritten &&
+    isSameFirstTouch(readServerFirstTouch(), firstTouch)
+  ) {
+    return;
+  }
+  // An embed that must not call our API (the Builder shell canvas) keeps only
+  // the browser's copies. So does an app running in an MCP host's panel: its
+  // requests go to our origin without cookies, so the server refuses them and
+  // could not set this cookie anyway.
+  if (agentNativeApiDisabledReason() || isExternalEmbed()) return;
+  if (_firstTouchSyncsLeft <= 0 || typeof fetch !== "function") return;
+  _firstTouchSyncsLeft -= 1;
+  _attributionCookieWritten = false;
+  void fetch(agentNativePath(FIRST_TOUCH_SERVER_PATH), {
+    method: "POST",
+    credentials: "same-origin",
+    keepalive: true,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ firstTouch }),
+  })
+    .then(async (response) => {
+      if (!response.ok) return;
+      const result = (await response.json()) as { reason?: string };
+      // The visitor may have rejected while this request was out.
+      if (
+        result.reason === "consent_required" ||
+        !consentAllowsNow("targeting")
+      ) {
+        clearStoredAttribution();
+        return;
+      }
+      // Written back by page JavaScript, Safari would keep it a week.
+      const repaired = restoreNewestLastTouchCookie();
+      const server = readServerFirstTouch();
+      const local = readLocalFirstTouch();
+      if (!server) return;
+      if (isSameFirstTouch(server, local)) {
+        if (repaired && local) syncFirstTouchToServer(local);
+        return;
+      }
+      if (preferFirstTouch(server, local) === server) {
+        storeAttribution(FIRST_TOUCH_STORAGE_KEY, FIRST_TOUCH_COOKIE, server);
+      } else if (local) {
+        syncFirstTouchToServer(local);
+      }
+    })
+    .catch(() => {
+      // coercion-ok: the 30-day `an_ft` cookie still carries first touch to
+      // signup; the next page load tries again.
+    });
+}
+
+/**
+ * Capture the visitor's referral attribution once per page load, into
+ * `localStorage`, a first-party cookie the signup boundary reads, and the
+ * server's year-long copy. Fully defensive and SSR-safe — any failure is
+ * swallowed so it can never break app boot.
  *
- * First touch (`an_attribution` / `an_ft`) is first-write-wins, except over a
- * visit that had no source: the first visit that says where this person came
- * from replaces it. Without that, an untagged first visit would hide every
- * tagged visit after it.
+ * First touch (`an_attribution` / `an_ft` / `an_fts`) is the first visit that
+ * said where this person came from, else the first visit; see
+ * `preferFirstTouch`. Without that, an untagged first visit would hide every
+ * tagged visit after it. When the browser's copies are gone, as Safari clears
+ * them, the server's copy restores them.
  */
 function captureFirstTouchAttribution(
   options: CaptureAttributionOptions = {},
@@ -860,19 +1055,46 @@ function captureFirstTouchAttribution(
   _firstTouchCaptured = true;
   if (typeof window === "undefined") return;
   try {
+    // Read the visit now: the URL can change before the visitor consents.
+    const { params, continued } = readLandingParams(options.landingSearch);
     const current = buildFirstTouchAttribution(
       options.landingPath ?? window.location.pathname,
+      params,
     );
-    const existing = getFirstTouchAttribution();
-    if (
-      existing &&
-      (hasAttributionSource(existing) || !hasAttributionSource(current))
-    ) {
+    const forwarded = readForwardedLastTouch(params);
+    const forwardedAt = readForwardedLastTouchAt(params);
+    // Where the banner applies, nothing is stored until the visitor accepts
+    // targeting cookies, and a later "reject" clears it again.
+    whenConsentAllows(
+      "targeting",
+      () => storeTouches(current, forwarded, forwardedAt),
+      { optimistic: !continued, revoke: clearStoredAttribution },
+    );
+  } catch {
+    // coercion-ok: attribution is best-effort telemetry; never let it break
+    // boot.
+  }
+}
+
+function storeTouches(
+  current: FirstTouchAttribution,
+  forwarded: LastTouchAttribution | null,
+  forwardedAt: string | undefined,
+): void {
+  try {
+    const local = readLocalFirstTouch();
+    // The same visit in both keeps the local copy, which was never trimmed.
+    const firstTouch = preferFirstTouch(
+      preferFirstTouch(local, readServerFirstTouch()),
+      current,
+    )!;
+    if (firstTouch === local) {
       backfillAttributionCookie(FIRST_TOUCH_STORAGE_KEY, FIRST_TOUCH_COOKIE);
     } else {
-      storeAttribution(FIRST_TOUCH_STORAGE_KEY, FIRST_TOUCH_COOKIE, current);
+      storeAttribution(FIRST_TOUCH_STORAGE_KEY, FIRST_TOUCH_COOKIE, firstTouch);
     }
-    captureLastTouchAttribution(current);
+    captureLastTouchAttribution(current, forwarded, forwardedAt);
+    syncFirstTouchToServer(firstTouch);
   } catch {
     // Attribution is best-effort telemetry; never let it break boot.
   }
@@ -885,10 +1107,12 @@ function captureFirstTouchAttribution(
  * visit keeps the time it happened, and loses to a newer visit the app has
  * already recorded.
  */
-function captureLastTouchAttribution(current: FirstTouchAttribution): void {
-  const forwarded = readForwardedLastTouch();
+function captureLastTouchAttribution(
+  current: FirstTouchAttribution,
+  forwarded: LastTouchAttribution | null,
+  forwardedAt: string | undefined,
+): void {
   const source = forwarded ?? (hasAttributionSource(current) ? current : null);
-  const forwardedAt = readForwardedLastTouchAt();
   const existing = getLastTouchAttribution();
   const existingAt = Date.parse(existing?.touched_at ?? "");
   if (
@@ -915,18 +1139,20 @@ function captureLastTouchAttribution(current: FirstTouchAttribution): void {
   storeAttribution(LAST_TOUCH_STORAGE_KEY, LAST_TOUCH_COOKIE, lastTouch);
 }
 
-function readForwardedLastTouchAt(): string | undefined {
-  const raw = new URLSearchParams(window.location.search).get(
-    FORWARDED_LAST_TOUCH_AT_PARAM,
-  );
+function readForwardedLastTouchAt(
+  params: URLSearchParams | null,
+): string | undefined {
+  const raw = params?.get(FORWARDED_LAST_TOUCH_AT_PARAM);
   const time = Date.parse(raw ?? "");
   // A visit can't be in the future; a bad clock or value means "now".
   if (!Number.isFinite(time) || time > Date.now()) return undefined;
   return new Date(time).toISOString();
 }
 
-function readForwardedLastTouch(): LastTouchAttribution | null {
-  const params = new URLSearchParams(window.location.search);
+function readForwardedLastTouch(
+  params: URLSearchParams | null,
+): LastTouchAttribution | null {
+  if (!params) return null;
   const forwarded: LastTouchAttribution = {};
   for (const [param, field] of Object.entries(FORWARDED_LAST_TOUCH_FIELDS)) {
     const value = truncateFirstTouchField(params.get(param));
@@ -985,10 +1211,8 @@ function readStoredAttribution<T extends AttributionTouch>(
 }
 
 export function getFirstTouchAttribution(): FirstTouchAttribution | null {
-  return readStoredAttribution<FirstTouchAttribution>(
-    FIRST_TOUCH_STORAGE_KEY,
-    FIRST_TOUCH_COOKIE_NAME,
-  );
+  if (typeof window === "undefined") return null;
+  return preferFirstTouch(readLocalFirstTouch(), readServerFirstTouch());
 }
 
 export function getLastTouchAttribution(): LastTouchAttribution | null {
@@ -1005,6 +1229,13 @@ export interface CaptureAttributionOptions {
    * must name that path, not the sign-in page.
    */
   landingPath?: string;
+  /**
+   * That path's query string. A visitor sent to the sign-in page brings the
+   * query of the page they asked for, with its `utm_*` fields, only inside
+   * the continuation. It is read only when the page's own query has no source
+   * field, so a link straight to the sign-in page keeps its own.
+   */
+  landingSearch?: string;
 }
 
 /**
@@ -1039,13 +1270,74 @@ function isSyntheticBrowserTraffic(): boolean {
   );
 }
 
+/**
+ * Amplitude keeps its device id in a cookie on the widest domain it can set,
+ * and its marketing touch and unsent events beside it, all named from the
+ * API key. A reject clears them at every level of this host.
+ */
+function clearAmplitudeStorage(apiKey: string): void {
+  const key = apiKey.slice(0, 10);
+  const names = [
+    `AMP_${key}`,
+    `AMP_MKTG_${key}`,
+    `AMP_MKTG_ORIGINAL_${key}`,
+    `AMP_unsent_${key}`,
+    `amp_${apiKey.slice(0, 6)}`,
+  ];
+  try {
+    const labels = window.location.hostname.split(".");
+    const domains = [""];
+    for (let i = 0; i < labels.length - 1; i += 1) {
+      domains.push(`; domain=.${labels.slice(i).join(".")}`);
+    }
+    for (const name of names) {
+      for (const domain of domains) {
+        document.cookie = `${name}=; path=/; max-age=0${domain}`;
+      }
+    }
+  } catch {
+    // coercion-ok: a sandboxed iframe can't read or write cookies, so
+    // Amplitude stored none here.
+  }
+  for (const name of names) safeStorageRemove(name);
+}
+
 function ensureAmplitude(): boolean {
   if (isSyntheticBrowserTraffic()) return false;
-  if (_amplitudeInitialized) return true;
   const key = (import.meta.env as Record<string, string | undefined>)
     ?.VITE_AMPLITUDE_API_KEY;
   if (!key) return false;
   _amplitudeApiKey = key;
+  if (_amplitudeConsent !== "granted") {
+    if (_amplitudeConsent === "unasked") {
+      _amplitudeConsent = "waiting";
+      // Amplitude keeps a device id in the browser, so where the banner
+      // applies it waits for performance cookies.
+      whenConsentAllows(
+        "performance",
+        () => {
+          _amplitudeConsent = "granted";
+          // Held before the region answered: with a choice on record, the
+          // visitor had to choose, so what came before it never goes out.
+          if (getConsentChoice()) _pendingAmplitudeEvents = [];
+          _amplitudeModule?.setOptOut(false);
+          ensureAmplitude();
+        },
+        {
+          revoke: () => {
+            _amplitudeConsent = "revoked";
+            _pendingAmplitudeEvents = [];
+            _amplitudeModule?.setOptOut(true);
+            // A later accept starts a new device id, not the one in memory.
+            _amplitudeModule?.reset();
+            clearAmplitudeStorage(key);
+          },
+        },
+      );
+    }
+    return false;
+  }
+  if (_amplitudeInitialized) return true;
   if (_amplitudeLoadPromise) return false;
 
   _amplitudeLoadPromise = loadOptionalPeer(
@@ -1053,6 +1345,8 @@ function ensureAmplitude(): boolean {
     () => import("@amplitude/analytics-browser"),
   )
     .then((module) => {
+      // A reject while the SDK loaded: the next accept initializes it.
+      if (_amplitudeConsent !== "granted") return null;
       module.init(key, { autocapture: false });
       _amplitudeModule = module;
       _amplitudeInitialized = true;
@@ -1071,6 +1365,23 @@ function ensureAmplitude(): boolean {
       _amplitudeLoadPromise = null;
     });
   return false;
+}
+
+/**
+ * True when browser events reach the Agent-Native analytics sink that the
+ * first-party dashboards read: a public key is configured and the host is not
+ * local. `getAnalyticsAnonymousId()` returns an id regardless, so experiments
+ * must check this before assigning an arm they could never measure.
+ */
+export function isAgentNativeAnalyticsConfigured(): boolean {
+  if (typeof window === "undefined") return false;
+  if (isLocalAnalyticsHostname(window.location.hostname)) return false;
+  return Boolean(
+    _agentNativeAnalyticsPublicKey ||
+    window.__AGENT_NATIVE_CONFIG__?.agentNativeAnalyticsPublicKey ||
+    (import.meta.env as Record<string, string | undefined>)
+      ?.VITE_AGENT_NATIVE_ANALYTICS_PUBLIC_KEY,
+  );
 }
 
 function hasBrowserTrackingDestination(): boolean {
@@ -1252,6 +1563,36 @@ function captureWithSentry(
   });
 }
 
+function redactSentryValue<T>(value: T): T {
+  return redactSecretsInValue(value, { placeholder: "<redacted>" }) as T;
+}
+
+// Sentry gathers exception text, breadcrumbs and extras itself, so none of it
+// has passed through the capture redactor.
+function redactBrowserSentryEvent(event: Sentry.Event): void {
+  for (const exception of event.exception?.values ?? []) {
+    if (typeof exception.value === "string") {
+      exception.value = redactSecrets(exception.value);
+    }
+  }
+  if (typeof event.message === "string") {
+    event.message = redactSecrets(event.message);
+  }
+  if (event.extra) event.extra = redactSentryValue(event.extra);
+  if (event.contexts) event.contexts = redactSentryValue(event.contexts);
+  if (event.tags) event.tags = redactSentryValue(event.tags);
+  if (event.request?.query_string !== undefined) {
+    event.request.query_string =
+      scrubQueryString(event.request.query_string) ?? "";
+  }
+  for (const crumb of event.breadcrumbs ?? []) {
+    if (typeof crumb.message === "string") {
+      crumb.message = redactSecrets(crumb.message);
+    }
+    if (crumb.data) crumb.data = redactSentryValue(crumb.data);
+  }
+}
+
 function ensureSentry(loadWithoutDsn = false): void {
   if (isSyntheticBrowserTraffic()) return;
   if (_sentryInitialized || _sentryLoadPromise) return;
@@ -1284,24 +1625,28 @@ function ensureSentry(loadWithoutDsn = false): void {
             return null;
           }
           if (event.request?.url) {
-            event.request.url = scrubUrl(event.request.url);
+            event.request.url =
+              scrubUrl(event.request.url, { routePath: _routeTemplates }) ?? "";
           }
           if (Array.isArray(event.breadcrumbs)) {
             for (const crumb of event.breadcrumbs) {
               if (crumb && typeof crumb === "object" && "data" in crumb) {
                 const data = crumb.data as Record<string, unknown> | undefined;
                 if (data && typeof data.url === "string") {
-                  data.url = scrubUrl(data.url);
+                  data.url = scrubUrl(data.url, { routePath: _routeTemplates });
                 }
                 if (data && typeof data.from === "string") {
-                  data.from = scrubUrl(data.from);
+                  data.from = scrubUrl(data.from, {
+                    routePath: _routeTemplates,
+                  });
                 }
                 if (data && typeof data.to === "string") {
-                  data.to = scrubUrl(data.to);
+                  data.to = scrubUrl(data.to, { routePath: _routeTemplates });
                 }
               }
             }
           }
+          redactBrowserSentryEvent(event);
           addRecorderContext(event, hint);
           return event;
         },
@@ -1549,12 +1894,14 @@ export function configureTracking(options: ConfigureTrackingOptions): void {
   if (options.getDefaultProps) {
     _getDefaultProps = options.getDefaultProps;
   }
+  _routeTemplates = options.routeTemplates !== false;
   _contentCaptureForPath = options.contentCaptureForPath ?? null;
   _trackingContentCaptureEnabled =
     _contentCaptureForPath && typeof window !== "undefined"
       ? _contentCaptureForPath(window.location.pathname)
       : options.contentCapture !== false;
   if (typeof window !== "undefined") {
+    installAgentChatPageLeaveTracking(trackEvent);
     ensureSentry();
     ensureAmplitude();
     captureFirstTouchAttribution();
@@ -1590,6 +1937,10 @@ export function setTrackingContentCaptureEnabled(enabled: boolean): void {
   } else {
     void stopSessionReplay("content-capture-disabled");
   }
+}
+
+export function isTrackingContentCaptureEnabled(): boolean {
+  return _trackingContentCaptureEnabled;
 }
 
 function syncTrackingContentCaptureForLocation(): void {
@@ -1724,18 +2075,7 @@ function sendPostHogExceptionEvent(event: CapturedExceptionEvent): void {
       },
       timestamp: event.occurredAt,
     });
-    const endpoint = `${config.host}/i/v0/e/`;
-
-    if (navigator.sendBeacon) {
-      const blob = new Blob([body], { type: "text/plain;charset=UTF-8" });
-      if (navigator.sendBeacon(endpoint, blob)) return;
-    }
-    fetch(endpoint, {
-      method: "POST",
-      body,
-      keepalive: true,
-      headers: { "Content-Type": "text/plain;charset=UTF-8" },
-    }).catch(() => {});
+    postAnalyticsBeacon(`${config.host}/i/v0/e/`, body);
     // coercion-ok: throwing would replace the page's real error
   } catch {
     // Error reporting must never mask the original failure.
@@ -2078,7 +2418,7 @@ function inferTemplateName(properties: Record<string, unknown>): string | null {
  * Events that name their page only by route template. A path can hold a slug
  * or an email, so it never rides along, not even from an app's default props.
  */
-const ROUTE_ONLY_EVENT_NAMES = new Set(["web_vitals"]);
+const ROUTE_ONLY_EVENT_NAMES = new Set(["agent_chat_page_left", "web_vitals"]);
 
 function resolveProps(
   name: string,
@@ -2108,7 +2448,7 @@ function resolveProps(
   }
   if (typeof window === "undefined") return { ...params };
   const base: Record<string, unknown> = {
-    url: window.location.origin + window.location.pathname,
+    url: window.location.origin + pagePath(window.location.pathname),
     app: window.location.hostname.split(".")[0] || "localhost",
     ...params,
   };
@@ -2183,20 +2523,25 @@ type PageviewSnapshot = {
 function snapshotPageview(reason: string): PageviewSnapshot {
   const { href, origin, pathname, hostname, search } = window.location;
   const contentCaptureEnabled = _trackingContentCaptureEnabled;
+  const path = pagePath(pathname);
   const properties: Record<string, unknown> = {
-    url: !contentCaptureEnabled ? origin + pathname : scrubUrl(href),
-    path: pathname,
+    url: !contentCaptureEnabled
+      ? origin + path
+      : scrubUrl(href, { routePath: _routeTemplates }),
+    path,
     hostname,
     navigation_type: reason,
     [AGENT_SIGNALS_PAGEVIEW_PROPERTY]: AGENT_SIGNALS_VERSION,
     [PAGE_LOAD_PAGEVIEW_PROPERTY]: getAnalyticsPageLoadId(),
   };
   if (contentCaptureEnabled && search) {
-    properties.search = scrubUrl(search);
+    properties.search = scrubUrl(`/${search}`)?.slice(1);
   }
   if (contentCaptureEnabled && typeof document !== "undefined") {
     if (document.referrer) {
-      properties.referrer = scrubUrl(document.referrer);
+      properties.referrer = scrubUrl(document.referrer, {
+        routePath: _routeTemplates,
+      });
     }
     if (document.title) {
       properties.title = document.title;
@@ -2268,8 +2613,9 @@ function emitAppEntered(entryPath?: string): void {
   if (typeof window === "undefined" || !_getDefaultProps) return;
   const scheduledEntryPath = entryPath ?? window.location.pathname;
   if (waitForTrackingIdentityBeforeAppEntry(scheduledEntryPath)) return;
+  const entryRoute = pagePath(scheduledEntryPath);
   const properties = resolveProps(AGENT_NATIVE_LIFECYCLE_EVENTS.appEntered, {
-    entry_path: scheduledEntryPath,
+    entry_path: entryRoute,
   });
   const appName = normalizeTrackingDimension(
     properties.app_name ?? properties.app,
@@ -2286,7 +2632,7 @@ function emitAppEntered(entryPath?: string): void {
   const attribution = getFirstTouchAttribution();
   trackEvent(AGENT_NATIVE_LIFECYCLE_EVENTS.appEntered, {
     app_name: appName,
-    entry_path: scheduledEntryPath,
+    entry_path: entryRoute,
     ...(attribution?.ref ? { source: attribution.ref } : {}),
     ...(attribution?.landing_referrer
       ? { referrer: attribution.landing_referrer }
@@ -2453,30 +2799,31 @@ function sendAgentNativeAnalytics(
   );
   const userId =
     typeof properties.userId === "string" ? properties.userId : undefined;
-  const body = JSON.stringify({
-    publicKey,
-    event: name,
-    properties,
-    userId,
-    anonymousId: getOrCreateAnonymousId(),
-    sessionId: getOrCreateSessionId(),
-    timestamp: new Date().toISOString(),
+  const sessionId = getOrCreateSessionId();
+  const timestamp = new Date().toISOString();
+  whenConsentDecided((decided) => {
+    const anonymousId = decided ? getOrCreateAnonymousId() : undefined;
+    postAnalyticsBeacon(
+      endpoint,
+      JSON.stringify({
+        publicKey,
+        event: name,
+        // The visitor id waits for analytics consent; mark the event so
+        // reports can tell it from one that lost its id some other way, and
+        // a refusal from a page that closed before the region was known.
+        properties: anonymousId
+          ? properties
+          : {
+              ...properties,
+              analytics_consent: decided ? "withheld" : "unknown",
+            },
+        userId,
+        anonymousId,
+        sessionId,
+        timestamp,
+      }),
+    );
   });
-
-  try {
-    if (navigator.sendBeacon) {
-      const sent = navigator.sendBeacon(endpoint, body);
-      if (sent) return;
-    }
-    fetch(endpoint, {
-      method: "POST",
-      body,
-      keepalive: true,
-      headers: { "Content-Type": "text/plain;charset=UTF-8" },
-    }).catch(() => {});
-  } catch {
-    // best-effort
-  }
 }
 
 function createTrackingAliasId(): string | undefined {
@@ -2484,6 +2831,15 @@ function createTrackingAliasId(): string | undefined {
     typeof crypto.randomUUID === "function"
     ? crypto.randomUUID()
     : undefined;
+}
+
+function pageHasGoogleTags(): boolean {
+  const holder = window as Window & { __AN_CONSENT_LAYERS__?: unknown };
+  return Boolean(
+    holder.__AN_CONSENT_LAYERS__ ||
+    window.__AGENT_NATIVE_GA_GTAG__ ||
+    window.gtag,
+  );
 }
 
 function emitBrowserTrackingEvent(
@@ -2501,13 +2857,25 @@ function emitBrowserTrackingEvent(
     sendGtag = true,
   } = options;
   const amplitudeProps = amplitudeEventProperties(name, props);
-  if (sendGtag) {
-    const gtag = window.__AGENT_NATIVE_GA_GTAG__ ?? window.gtag;
-    gtag?.("event", name.replace(/\s+/g, "_"), gtagProperties);
+  // Without Google tags there is nothing to hold, and asking for the region
+  // would be a request a scoped embed (an MCP App widget) may not make.
+  if (sendGtag && pageHasGoogleTags()) {
+    whenConsentDecided(() => {
+      if (consentDecision("performance") !== true) return;
+      const gtag = window.__AGENT_NATIVE_GA_GTAG__ ?? window.gtag;
+      gtag?.("event", name.replace(/\s+/g, "_"), gtagProperties);
+    });
   }
   if (ensureAmplitude()) {
     _amplitudeModule?.track(name, amplitudeProps);
-  } else if (_amplitudeApiKey) {
+  } else if (
+    _amplitudeApiKey &&
+    // Only while it loads after an accept, or before the region is known;
+    // the region's answer clears what's held if the visitor must choose.
+    (_amplitudeConsent === "granted" ||
+      (_amplitudeConsent !== "revoked" &&
+        consentDecision("performance") === null))
+  ) {
     if (_pendingAmplitudeEvents.length < 100) {
       _pendingAmplitudeEvents.push([name, amplitudeProps]);
     }
@@ -2619,6 +2987,31 @@ export function trackLifecycleEvent(
   trackEvent(name, params);
 }
 
-export function trackSessionStatus(signedIn: boolean): void {
-  trackEvent("session status", { signed_in: signedIn });
+/**
+ * What made the tab read the session: its first read in the page (`"load"`,
+ * which the page's first answer always says, even when it comes on a retry, a
+ * later return to the tab, or a read a sign-in change or 401 started), a
+ * return to the tab, by focus or by becoming visible, once the answer was
+ * stale (`"focus"`), a component mounting after the answer expired
+ * (`"expired"`), a sign-in, sign-out, or account or organization switch in
+ * this tab or another (`"auth_change"`), a request answered 401
+ * (`"unauthorized"`), or requests moving to another transport, such as an
+ * embed's token arriving (`"transport_change"`). Only `"load"` is a page load.
+ */
+export type SessionStatusTrigger =
+  | "load"
+  | "focus"
+  | "expired"
+  | "auth_change"
+  | "unauthorized"
+  | "transport_change";
+
+export function trackSessionStatus(
+  signedIn: boolean,
+  trigger?: SessionStatusTrigger,
+): void {
+  trackEvent("session status", {
+    signed_in: signedIn,
+    ...(trigger !== undefined ? { trigger } : {}),
+  });
 }

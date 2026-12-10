@@ -93,8 +93,6 @@ function makeHarness(args: {
     };
 
   const commandArgs: CommitStylesToSelectedLayersArgs = {
-    activeBreakpointUpperBoundPx: 1200,
-    activeBreakpointWidthStateRef: { current: 480 },
     activeContent,
     activeFile,
     applyFileContentUpdate: (fileId, content) => {
@@ -109,7 +107,6 @@ function makeHarness(args: {
     getScreenContent: (fileId) => files[fileId] ?? "",
     lastLocalContentRef: { current: null },
     latestActiveContentRef: { current: null },
-    responsiveEditScopeRef: { current: "cascade-smaller" },
     selectedLayerTargetsRef: { current: selectedTargets },
     selectedLayerIdsStateRef: {
       current: selectedTargets.map((target) => target.layerId),
@@ -135,7 +132,6 @@ function capturedOptions(
 ): CapturedStyleTargetCommitOptions {
   return {
     capturedTargetIds: targets.map((target) => target.layerId),
-    scope: { upperBoundPx: null, lowerBoundPx: null },
     ...options,
   };
 }
@@ -169,7 +165,6 @@ describe("runCommitStylesToSelectedLayers captured targets", () => {
       [capturedA],
       capturedOptions([capturedA], {
         interactionState: "hover",
-        scope: { upperBoundPx: 600, lowerBoundPx: 400 },
       }),
     );
 
@@ -179,13 +174,14 @@ describe("runCommitStylesToSelectedLayers captured targets", () => {
     expect(harness.updates[0]?.content).toContain(
       '[data-agent-native-node-id="a"]:hover',
     );
-    expect(harness.updates[0]?.content).toContain("max-width: 600px");
+    // oracle-change: captured targets no longer carry a breakpoint scope, so the hover rule is unbounded
+    expect(harness.updates[0]?.content).not.toContain("max-width");
     expect(styleValue(harness.updates[0]!.content, "screenA", "a")).toBe("red");
     expect(harness.selectedElementUpdates).toHaveLength(0);
     expect(harness.selectedElement?.sourceId).toBe("b");
   });
 
-  it("writes all captured targets in their original exact breakpoint scope", () => {
+  it("writes all captured targets as base styles", () => {
     const files = {
       screenA: htmlFor("a"),
       screenB: htmlFor("b"),
@@ -206,9 +202,7 @@ describe("runCommitStylesToSelectedLayers captured targets", () => {
       harness.args,
       { color: "#123456" },
       capturedTargets,
-      capturedOptions(capturedTargets, {
-        scope: { upperBoundPx: 900, lowerBoundPx: 600 },
-      }),
+      capturedOptions(capturedTargets),
     );
 
     expect(applied).toBe(true);
@@ -217,10 +211,14 @@ describe("runCommitStylesToSelectedLayers captured targets", () => {
       "screenC",
     ]);
     for (const update of harness.updates) {
-      expect(update.content).toContain(
-        "@media (min-width: 600px) and (max-width: 900px)",
-      );
-      expect(update.content).toContain("color: #123456;");
+      expect(update.content).not.toContain("@media");
+      expect(
+        styleValue(
+          update.content,
+          update.fileId,
+          update.fileId.slice(-1).toLowerCase(),
+        ),
+      ).toBe("#123456");
     }
     expect(harness.selectedElementUpdates).toHaveLength(0);
     expect(harness.selectedElement?.sourceId).toBe("b");

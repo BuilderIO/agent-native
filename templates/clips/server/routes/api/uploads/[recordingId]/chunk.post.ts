@@ -26,10 +26,14 @@ import {
 } from "h3";
 
 import finalizeRecording from "../../../../../actions/finalize-recording.js";
+import { recordingCaptureMetadataSchema } from "../../../../../actions/lib/capture-metadata-schema.js";
 import { getDb, schema } from "../../../../db/index.js";
+import { refuseContentUploadChunk } from "../../../../lib/content-uploads.js";
 import { debugLog } from "../../../../lib/debug.js";
 import { mediaVerificationStateKey } from "../../../../lib/media-verification-state.js";
+import { reconcileMeetingOnRecordingFailedBestEffort } from "../../../../lib/reconcile-meeting-on-finalize.js";
 import {
+  finalizeFailureTracking,
   hostedStorageAuthFailure,
   recordingTrackingSource,
   trackRecordingFailure,
@@ -54,6 +58,7 @@ import {
 } from "../../../../lib/resumable-session.js";
 import { abortResumableUploadSession } from "../../../../lib/resumable-upload-cleanup.js";
 import { resolveResumableUploadProvider } from "../../../../lib/resumable-upload-provider.js";
+import { recordSourceHeadFromFirstChunk } from "../../../../lib/source-fingerprint.js";
 import { isStreamingUploadDisabled } from "../../../../lib/streaming-upload-mode.js";
 import {
   markHostedCleanupConfirmed,
@@ -509,6 +514,9 @@ export async function handleRecordingChunk(
     recordingId?: string;
     ownerEmail?: string;
     orgId?: string;
+    authUserId?: string;
+    /** Content's own chunk route, which checked the upload's page binding. */
+    fromContentPage?: boolean;
   },
 ) {
   const recordingId =
@@ -578,6 +586,7 @@ export async function handleRecordingChunk(
   if (override?.ownerEmail) {
     ownerEmail = override.ownerEmail;
     orgId = override.orgId;
+    authUserId = override.authUserId;
   } else {
     try {
       const context = await getEventOwnerContext(event);
@@ -624,6 +633,9 @@ export async function handleRecordingChunk(
         ownerEmail,
       });
       throw createError({ statusCode: 404, message: "Recording not found" });
+    }
+    if (!override?.fromContentPage) {
+      await refuseContentUploadChunk(recordingId);
     }
 
     const maxUploadBytes =
@@ -779,13 +791,14 @@ export async function handleRecordingChunk(
       failureCode: "storage_setup_required" | "recording_too_large",
       failureReason: string,
     ) => {
+      const failedAt = new Date().toISOString();
       const failed = await db
         .update(schema.recordings)
         .set({
           status: "failed",
           failureCode,
           failureReason,
-          updatedAt: new Date().toISOString(),
+          updatedAt: failedAt,
         })
         .where(
           and(
@@ -932,13 +945,18 @@ export async function handleRecordingChunk(
         );
       }
       if (existing.storageMode === "hosted" && !existing.videoUrl) {
-        await markHostedCleanupConfirmed(recordingId);
+        await markHostedCleanupConfirmed(recordingId, ownerEmail);
         await releaseHostedClipRecording({
           recordingId,
           userId: authUserId,
           ownerEmail,
+          reason: "upload_failed",
         });
       }
+      await reconcileMeetingOnRecordingFailedBestEffort({
+        recordingId,
+        ownerEmail,
+      });
       setResponseStatus(event, 409);
       return {
         ok: false,
@@ -1029,10 +1047,11 @@ export async function handleRecordingChunk(
             "Hosted Clips reservation is missing its authenticated user id.",
           );
         }
-        await markHostedCleanupConfirmed(recordingId);
+        await markHostedCleanupConfirmed(recordingId, ownerEmail);
         await releaseHostedClipRecording({
           recordingId,
           userId: authUserId,
+          reason: "upload_failed",
         });
       }
       await deleteRecordingChunks(
@@ -1044,6 +1063,10 @@ export async function handleRecordingChunk(
           recordingId,
           err: err instanceof Error ? err.message : String(err),
         });
+      });
+      await reconcileMeetingOnRecordingFailedBestEffort({
+        recordingId,
+        ownerEmail,
       });
       setResponseStatus(event, 413);
       return {
@@ -1089,6 +1112,13 @@ export async function handleRecordingChunk(
       if (bytesReceived > maxUploadBytes) {
         return failRecordingTooLarge(bytesReceived);
       }
+      await recordSourceHeadFromFirstChunk({
+        recordingId,
+        ownerEmail,
+        index,
+        bytes,
+        isFinal,
+      });
     }
 
     if (total > 0) {
@@ -1404,6 +1434,7 @@ export async function handleRecordingChunk(
           uploadAttemptId: attemptId,
           platform: existing.recordingPlatform,
           failureCode,
+          ...finalizeFailureTracking(err),
           browserSessionId: failureSessionId,
         });
         const repairResult = await repairUploadState({
@@ -1421,6 +1452,10 @@ export async function handleRecordingChunk(
             failureReason,
             updatedAt: new Date().toISOString(),
           },
+        });
+        await reconcileMeetingOnRecordingFailedBestEffort({
+          recordingId,
+          ownerEmail,
         });
         if (
           repairResult.outcome === "unreadable" ||
@@ -1468,6 +1503,24 @@ function buildFinalizeArgs(
     if (Array.isArray(value)) return queryBoolean(value[0]);
     return value === "1" || value === "true" || value === true;
   };
+  const rawCaptureMetadata = Array.isArray(query.captureMetadata)
+    ? query.captureMetadata[0]
+    : query.captureMetadata;
+  let captureMetadata;
+  if (typeof rawCaptureMetadata === "string" && rawCaptureMetadata.length) {
+    try {
+      const parsed = recordingCaptureMetadataSchema.safeParse(
+        JSON.parse(rawCaptureMetadata),
+      );
+      if (!parsed.success) throw new Error("schema");
+      captureMetadata = parsed.data;
+    } catch {
+      throw createError({
+        statusCode: 400,
+        statusMessage: "captureMetadata must be valid JSON",
+      });
+    }
+  }
 
   return {
     id: recordingId,
@@ -1479,6 +1532,7 @@ function buildFinalizeArgs(
     locallyTranscoded: queryBoolean(query.locallyTranscoded),
     mimeType,
     uploadAttemptId,
+    ...(captureMetadata === undefined ? {} : { captureMetadata }),
     ...(uploadGenerationId ? { uploadGenerationId } : {}),
   };
 }
@@ -1702,10 +1756,11 @@ async function handleResumableChunk(
             "Hosted Clips reservation is missing its authenticated user id.",
           );
         }
-        await markHostedCleanupConfirmed(recordingId);
+        await markHostedCleanupConfirmed(recordingId, ownerEmail);
         await releaseHostedClipRecording({
           recordingId,
           userId: authUserId,
+          reason: "upload_failed",
         });
       }
     } else if (storageMode === "hosted") {
@@ -1747,6 +1802,10 @@ async function handleResumableChunk(
         recordingId,
         err: error instanceof Error ? error.message : String(error),
       });
+    });
+    await reconcileMeetingOnRecordingFailedBestEffort({
+      recordingId,
+      ownerEmail,
     });
     setResponseStatus(event, 413);
     return {
@@ -1917,6 +1976,15 @@ async function handleResumableChunk(
           error: lease.failureReason ?? "Recording upload has already failed.",
         };
       }
+      // Here and not before the replay check: a committed chunk's replay is
+      // acked without storing its bytes, so it must not change the fingerprint.
+      await recordSourceHeadFromFirstChunk({
+        recordingId,
+        ownerEmail,
+        index,
+        bytes,
+        isFinal,
+      });
       const start = session.bytesUploaded;
       const end = start + bytes.byteLength - 1;
       const contentRange = isFinal
@@ -2268,6 +2336,7 @@ async function handleResumableChunk(
       uploadAttemptId: failed[0]?.uploadAttemptId,
       platform: failed[0]?.recordingPlatform,
       failureCode,
+      ...finalizeFailureTracking(err),
       browserSessionId: failureSessionId,
     });
     const repairResult = await repairUploadState({
@@ -2289,6 +2358,10 @@ async function handleResumableChunk(
         failureReason,
         updatedAt: failedAt,
       },
+    });
+    await reconcileMeetingOnRecordingFailedBestEffort({
+      recordingId,
+      ownerEmail,
     });
     if (
       repairResult.outcome === "unreadable" ||

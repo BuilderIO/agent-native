@@ -2,15 +2,40 @@ import { rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { getDbExec } from "@agent-native/core/db";
+import { getDbExec, withDbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq, inArray } from "drizzle-orm";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 vi.mock("./_local-file-documents.js", async (importOriginal) => {
   const original =
     await importOriginal<typeof import("./_local-file-documents.js")>();
   return { ...original, isContentLocalFileMode: async () => false };
+});
+// Runs after the open editors confirm their titles and before the move takes
+// its locks.
+const titleSave = vi.hoisted(() => ({
+  after: undefined as undefined | (() => Promise<void>),
+}));
+vi.mock("./_document-flush.js", async (importOriginal) => {
+  const original =
+    await importOriginal<typeof import("./_document-flush.js")>();
+  return {
+    ...original,
+    saveOpenEditorTitles: async (ids: readonly string[]) => {
+      const saved = await original.saveOpenEditorTitles(ids);
+      await titleSave.after?.();
+      return saved;
+    },
+  };
 });
 vi.mock("@agent-native/core/application-state", async (importOriginal) => ({
   ...(await importOriginal<
@@ -34,6 +59,8 @@ let duplicatePage: typeof import("./duplicate-page.js").default;
 let listComments: typeof import("./list-comments.js").default;
 let organizationContentSpaceId: typeof import("./_content-spaces.js").organizationContentSpaceId;
 let personalContentSpaceId: typeof import("./_content-spaces.js").personalContentSpaceId;
+let liveCopy: typeof import("../server/test-support/live-copy-page.js");
+let tabs: typeof import("../server/test-support/open-editor-tab.js");
 
 const OWNER = "owner@example.com";
 const EDITOR = "editor@example.com";
@@ -52,6 +79,8 @@ beforeAll(async () => {
   listComments = (await import("./list-comments.js")).default;
   ({ organizationContentSpaceId, personalContentSpaceId } =
     await import("./_content-spaces.js"));
+  liveCopy = await import("../server/test-support/live-copy-page.js");
+  tabs = await import("../server/test-support/open-editor-tab.js");
   const plugin = (await import("../server/plugins/db.js")).default;
   await plugin(undefined as any);
   await getDbExec().execute(`CREATE TABLE IF NOT EXISTS organizations (
@@ -129,6 +158,35 @@ async function share(resourceId: string, principalId: string, role: string) {
     });
 }
 
+/** A table from a dashboard only its owner can open, as a page holds it. */
+async function dashboardTable(
+  visibility: "private" | "org" = "private",
+): Promise<string> {
+  const { analyticsChartBlockRaw } =
+    await import("../shared/analytics-chart-block.js");
+  return analyticsChartBlockRaw("analytics-chart-1a2b3c4d", {
+    dashboard: {
+      id: "accounts",
+      title: "Accounts",
+      url: "https://analytics.example.test/dashboards/accounts",
+      visibility,
+    },
+    panel: {
+      id: "top",
+      title: "Top accounts",
+      type: "table",
+      fingerprint: "0123456789ab",
+      url: "https://analytics.example.test/dashboards/accounts?tile=top",
+    },
+    filters: {},
+    chart: {},
+    columns: ["Account", "Seats"],
+    rows: [["Acme", 12]],
+    truncated: false,
+    capturedAt: "2026-11-07T16:40:00.000Z",
+  });
+}
+
 describe("moving a page between Content spaces", () => {
   it("moves the page and its sub-pages with their comments and history, and resets access to the destination", async () => {
     const orgSpaceId = organizationContentSpaceId(ORG_ID);
@@ -197,7 +255,7 @@ describe("moving a page between Content spaces", () => {
     expect(version.ownerEmail).toBe(OWNER);
   });
 
-  it("makes the person moving the owner and closes the page to everyone else in Personal", async () => {
+  it("makes the person moving the owner of the page, its History, body steps and body intents, and closes it to everyone else in Personal", async () => {
     const orgSpaceId = organizationContentSpaceId(ORG_ID);
     const page = await as(OWNER, () =>
       createDocument.run({ title: "Handoff", spaceId: orgSpaceId }),
@@ -224,6 +282,42 @@ describe("moving a page between Content spaces", () => {
       threadId: "thread-handoff",
       content: "Over to you",
       authorEmail: OWNER,
+    });
+    await getDb().insert(schema.documentCommentReactions).values({
+      id: "reaction-handoff",
+      ownerEmail: OWNER,
+      documentId: page.id,
+      commentId: "comment-handoff",
+      actorEmail: EDITOR,
+      reaction: "👍",
+    });
+    await getDb().insert(schema.documentVersions).values({
+      id: "version-handoff",
+      ownerEmail: OWNER,
+      documentId: page.id,
+      title: "Handoff",
+      content: "Draft",
+    });
+    await getDb()
+      .insert(schema.documentBodySteps)
+      .values({
+        id: `${page.id}:1`,
+        ownerEmail: OWNER,
+        documentId: page.id,
+        bodyRevision: 1,
+        startOffset: 0,
+        endOffset: 0,
+        text: "Draft",
+      });
+    await getDb().insert(schema.documentBodyIntents).values({
+      id: "intent-handoff",
+      ownerEmail: OWNER,
+      orgId: ORG_ID,
+      documentId: page.id,
+      writerId: "agent",
+      operationId: "op-handoff",
+      authoredBaseRevision: 0,
+      committedRevision: 1,
     });
     await as(EDITOR, () =>
       moveDocument.run({
@@ -252,9 +346,31 @@ describe("moving a page between Content spaces", () => {
       listComments.run({ documentId: page.id }),
     );
     expect(JSON.stringify(comments)).toContain("Over to you");
+    expect(JSON.stringify(comments)).toContain("👍");
     await expect(
       as(OWNER, () => listComments.run({ documentId: page.id })),
     ).rejects.toThrow();
+    // An edit rebuilds its base from the steps its page's owner holds, and
+    // merges a stale edit by the intents that owner holds; a permanent
+    // delete removes only the owner's steps.
+    const [version] = await getDb()
+      .select({ ownerEmail: schema.documentVersions.ownerEmail })
+      .from(schema.documentVersions)
+      .where(eq(schema.documentVersions.id, "version-handoff"));
+    expect(version.ownerEmail).toBe(EDITOR);
+    const [step] = await getDb()
+      .select({ ownerEmail: schema.documentBodySteps.ownerEmail })
+      .from(schema.documentBodySteps)
+      .where(eq(schema.documentBodySteps.documentId, page.id));
+    expect(step.ownerEmail).toBe(EDITOR);
+    const [intent] = await getDb()
+      .select({
+        ownerEmail: schema.documentBodyIntents.ownerEmail,
+        orgId: schema.documentBodyIntents.orgId,
+      })
+      .from(schema.documentBodyIntents)
+      .where(eq(schema.documentBodyIntents.id, "intent-handoff"));
+    expect(intent).toEqual({ ownerEmail: EDITOR, orgId: "" });
   });
 
   it("only nests under a page the mover owns in the destination", async () => {
@@ -291,12 +407,40 @@ describe("moving a page between Content spaces", () => {
     ]);
   });
 
-  it("refuses pages that contain a collection", async () => {
+  it("moves pages that contain a collection, with the collection", async () => {
     const page = await as(OWNER, () =>
       createDocument.run({ title: "Tracker" }),
     );
-    await as(OWNER, () =>
+    const created = await as(OWNER, () =>
       createContentDatabase.run({ title: "Tasks", parentId: page.id } as any),
+    );
+    // oracle-change: a page with a collection now moves with it instead of being refused
+    await as(OWNER, () =>
+      moveDocument.run({
+        id: page.id,
+        spaceId: organizationContentSpaceId(ORG_ID),
+      }),
+    );
+    expect(await documentRows([page.id, created.database.documentId])).toEqual([
+      expect.objectContaining({ spaceId: organizationContentSpaceId(ORG_ID) }),
+      expect.objectContaining({ spaceId: organizationContentSpaceId(ORG_ID) }),
+    ]);
+  });
+
+  it("refuses to bring a table into a space more people can open than its dashboard", async () => {
+    const table = await dashboardTable("private");
+    const page = await as(OWNER, () =>
+      createDocument.run({ title: "Renewals" }),
+    );
+    const child = await as(OWNER, () =>
+      createDocument.run({
+        title: "Accounts",
+        parentId: page.id,
+        content: `Top accounts:
+
+${table}
+`,
+      }),
     );
     await expect(
       as(OWNER, () =>
@@ -305,7 +449,50 @@ describe("moving a page between Content spaces", () => {
           spaceId: organizationContentSpaceId(ORG_ID),
         }),
       ),
-    ).rejects.toThrow("contain collections");
+    ).rejects.toThrow("A table can't reach more people than its dashboard");
+    expect(await documentRows([page.id, child.id])).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: page.id,
+          spaceId: personalContentSpaceId(OWNER),
+          visibility: "private",
+        }),
+        expect.objectContaining({
+          id: child.id,
+          spaceId: personalContentSpaceId(OWNER),
+          visibility: "private",
+        }),
+      ]),
+    );
+  });
+
+  it("checks the bodies it moves as they are under its locks, not as first read", async () => {
+    const table = await dashboardTable("private");
+    const page = await as(OWNER, () =>
+      createDocument.run({ title: "Forecast" }),
+    );
+    // The table is saved after the move first read the page.
+    titleSave.after = async () => {
+      await getDb()
+        .update(schema.documents)
+        .set({
+          content: `${table}
+`,
+        })
+        .where(eq(schema.documents.id, page.id));
+    };
+    try {
+      await expect(
+        as(OWNER, () =>
+          moveDocument.run({
+            id: page.id,
+            spaceId: organizationContentSpaceId(ORG_ID),
+          }),
+        ),
+      ).rejects.toThrow("A table can't reach more people than its dashboard");
+    } finally {
+      titleSave.after = undefined;
+    }
     expect(await documentRows([page.id])).toEqual([
       expect.objectContaining({ spaceId: personalContentSpaceId(OWNER) }),
     ]);
@@ -351,7 +538,555 @@ describe("moving a page between Content spaces", () => {
   });
 });
 
+describe("moving a page that takes body writes through its live copy", () => {
+  afterEach(async () => {
+    titleSave.after = undefined;
+    await liveCopy.turnLiveCopyFlagsOff();
+  });
+
+  // The tabs below advertise the title save and never answer unless a test
+  // answers for them, so a request nobody expects refuses the move.
+
+  it("asks no open editor for anything on a move within its space", async () => {
+    const parent = await as(OWNER, () =>
+      createDocument.run({ title: "Parent" }),
+    );
+    const page = await as(OWNER, () => createDocument.run({ title: "Stay" }));
+    await liveCopy.putPageOnLiveCopy(page.id);
+    await tabs.openEditorTab(page.id, EDITOR, { canFlushTitle: true });
+
+    const moved = await as(OWNER, () =>
+      moveDocument.run({ id: page.id, parentId: parent.id }),
+    );
+
+    expect(moved).toMatchObject({ parentId: parent.id });
+    expect(moved).not.toHaveProperty("titleFlush");
+  });
+
+  it("has the open editors of the page and its sub-pages save their titles before it moves them to another space", async () => {
+    const orgSpaceId = organizationContentSpaceId(ORG_ID);
+    const page = await as(OWNER, () => createDocument.run({ title: "Plan" }));
+    const child = await as(OWNER, () =>
+      createDocument.run({ title: "Details", parentId: page.id }),
+    );
+    const legacy = await as(OWNER, () =>
+      createDocument.run({ title: "Notes", parentId: page.id }),
+    );
+    for (const id of [page.id, child.id, legacy.id])
+      await liveCopy.putPageOnLiveCopy(id);
+    await tabs.openEditorTab(page.id, EDITOR, { canFlushTitle: true });
+    await tabs.openEditorTab(child.id, EDITOR, { canFlushTitle: true });
+    await tabs.openEditorTab(legacy.id, EDITOR);
+    const answered = Promise.all([
+      tabs.answerTitleRequest(page.id, EDITOR),
+      tabs.answerTitleRequest(child.id, EDITOR),
+    ]);
+
+    const moved = await as(OWNER, () =>
+      moveDocument.run({ id: page.id, spaceId: orgSpaceId }),
+    );
+
+    const answeredBy = [
+      expect.objectContaining({ clientId: 7, flush: "answered" }),
+    ];
+    expect(moved).toMatchObject({ spaceId: orgSpaceId });
+    expect(moved.titleFlush.pages).toEqual(
+      expect.arrayContaining([
+        { documentId: page.id, confirmedTitle: "Plan", editors: answeredBy },
+        {
+          documentId: child.id,
+          confirmedTitle: "Details",
+          editors: answeredBy,
+        },
+        {
+          documentId: legacy.id,
+          editors: [
+            { clientId: 7, flush: "unconfirmed", reason: "legacy_editor" },
+          ],
+        },
+      ]),
+    );
+    expect(moved.titleFlush.pages).toHaveLength(3);
+    expect(await answered).toEqual([
+      expect.objectContaining({ id: page.id, scope: "title" }),
+      expect.objectContaining({ id: child.id, scope: "title" }),
+    ]);
+  });
+
+  it("moves a page to another space as main does when no open editor advertises the title save", async () => {
+    const orgSpaceId = organizationContentSpaceId(ORG_ID);
+    const page = await as(OWNER, () => createDocument.run({ title: "Alone" }));
+    const child = await as(OWNER, () =>
+      createDocument.run({ title: "Details", parentId: page.id }),
+    );
+    await liveCopy.putPageOnLiveCopy(page.id);
+    await liveCopy.putPageOnLiveCopy(child.id);
+    await tabs.openEditorTab(child.id, EDITOR);
+
+    const moved = await as(OWNER, () =>
+      moveDocument.run({ id: page.id, spaceId: orgSpaceId }),
+    );
+
+    expect(moved).toMatchObject({ spaceId: orgSpaceId });
+    expect(moved).not.toHaveProperty("titleFlush");
+  });
+
+  it("refuses the whole move when a sub-page's open editor couldn't save its title", async () => {
+    const page = await as(OWNER, () => createDocument.run({ title: "Plan" }));
+    const child = await as(OWNER, () =>
+      createDocument.run({ title: "Details", parentId: page.id }),
+    );
+    await liveCopy.putPageOnLiveCopy(page.id);
+    await liveCopy.putPageOnLiveCopy(child.id);
+    await tabs.openEditorTab(child.id, EDITOR, { canFlushTitle: true });
+    const answered = tabs.answerTitleRequest(child.id, EDITOR, {
+      errorCode: "title_conflict",
+    });
+
+    await expect(
+      as(OWNER, () =>
+        moveDocument.run({
+          id: page.id,
+          spaceId: organizationContentSpaceId(ORG_ID),
+        }),
+      ),
+    ).rejects.toMatchObject({
+      errorCode: "OPEN_EDITOR_TITLE_NOT_SAVED",
+      statusCode: 409,
+      details: {
+        documentId: child.id,
+        reason: "editor_error",
+        code: "title_conflict",
+        retryable: true,
+      },
+    });
+    await answered;
+    expect(await documentRows([page.id, child.id])).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: page.id,
+          spaceId: personalContentSpaceId(OWNER),
+        }),
+        expect.objectContaining({
+          id: child.id,
+          spaceId: personalContentSpaceId(OWNER),
+        }),
+      ]),
+    );
+  });
+
+  it("refuses a move to another space when a sub-page leaves the page while its editor saves the title", async () => {
+    const page = await as(OWNER, () => createDocument.run({ title: "Plan" }));
+    const child = await as(OWNER, () =>
+      createDocument.run({ title: "Details", parentId: page.id }),
+    );
+    await liveCopy.putPageOnLiveCopy(page.id);
+    await tabs.openEditorTab(page.id, EDITOR, { canFlushTitle: true });
+    const answered = tabs.answerTitleRequest(page.id, EDITOR, {
+      save: async () => {
+        await getDb()
+          .update(schema.documents)
+          .set({ parentId: null })
+          .where(eq(schema.documents.id, child.id));
+      },
+    });
+
+    await expect(
+      as(OWNER, () =>
+        moveDocument.run({
+          id: page.id,
+          spaceId: organizationContentSpaceId(ORG_ID),
+        }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "PAGE_SUBTREE_CHANGED" });
+    await answered;
+    expect(await documentRows([page.id, child.id])).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: page.id,
+          spaceId: personalContentSpaceId(OWNER),
+        }),
+        expect.objectContaining({
+          id: child.id,
+          spaceId: personalContentSpaceId(OWNER),
+          parentId: null,
+        }),
+      ]),
+    );
+  });
+
+  it("checks the destination again after its editor saves the title, and refuses a parent gone to Trash meanwhile", async () => {
+    const orgSpaceId = organizationContentSpaceId(ORG_ID);
+    const parent = await as(OWNER, () =>
+      createDocument.run({ title: "Projects", spaceId: orgSpaceId }),
+    );
+    const page = await as(OWNER, () => createDocument.run({ title: "Plan" }));
+    await liveCopy.putPageOnLiveCopy(page.id);
+    await tabs.openEditorTab(page.id, EDITOR, { canFlushTitle: true });
+    const answered = tabs.answerTitleRequest(page.id, EDITOR, {
+      save: async () => {
+        await getDb()
+          .update(schema.documents)
+          .set({ trashedAt: new Date().toISOString() })
+          .where(eq(schema.documents.id, parent.id));
+      },
+    });
+
+    await expect(
+      as(OWNER, () =>
+        moveDocument.run({
+          id: page.id,
+          spaceId: orgSpaceId,
+          parentId: parent.id,
+        }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "PARENT_TRASHED" });
+    await answered;
+    expect(await documentRows([page.id])).toEqual([
+      expect.objectContaining({
+        spaceId: personalContentSpaceId(OWNER),
+        parentId: null,
+      }),
+    ]);
+  });
+
+  it("refuses a move to another space when the page reaches the destination another way while its editor saves the title", async () => {
+    const orgSpaceId = organizationContentSpaceId(ORG_ID);
+    const page = await as(OWNER, () => createDocument.run({ title: "Plan" }));
+    await liveCopy.putPageOnLiveCopy(page.id);
+    await tabs.openEditorTab(page.id, EDITOR, { canFlushTitle: true });
+    const answered = tabs.answerTitleRequest(page.id, EDITOR, {
+      save: async () => {
+        await getDb()
+          .update(schema.documents)
+          .set({ spaceId: orgSpaceId })
+          .where(eq(schema.documents.id, page.id));
+      },
+    });
+
+    await expect(
+      as(OWNER, () => moveDocument.run({ id: page.id, spaceId: orgSpaceId })),
+    ).rejects.toMatchObject({ errorCode: "DOCUMENT_MOVE_SCOPE_CHANGED" });
+    await answered;
+    expect(await documentRows([page.id])).toEqual([
+      expect.objectContaining({
+        spaceId: orgSpaceId,
+        ownerEmail: OWNER,
+        visibility: "private",
+      }),
+    ]);
+  });
+
+  it("refuses a move to another space when the page's title changes after its editor saved it", async () => {
+    const page = await as(OWNER, () => createDocument.run({ title: "Plan" }));
+    await liveCopy.putPageOnLiveCopy(page.id);
+    await tabs.openEditorTab(page.id, EDITOR, { canFlushTitle: true });
+    const answered = tabs.answerTitleRequest(page.id, EDITOR);
+    titleSave.after = async () => {
+      await getDb()
+        .update(schema.documents)
+        .set({ title: "Plan, renamed" })
+        .where(eq(schema.documents.id, page.id));
+    };
+
+    await expect(
+      as(OWNER, () =>
+        moveDocument.run({
+          id: page.id,
+          spaceId: organizationContentSpaceId(ORG_ID),
+        }),
+      ),
+    ).rejects.toMatchObject({
+      errorCode: "PAGE_TITLE_CHANGED",
+      statusCode: 409,
+      details: { documentId: page.id, retryable: true },
+    });
+    await answered;
+    expect(await documentRows([page.id])).toEqual([
+      expect.objectContaining({
+        spaceId: personalContentSpaceId(OWNER),
+        ownerEmail: OWNER,
+      }),
+    ]);
+  });
+
+  it("refuses a move to another space when the destination is archived while the page's editor saves its title", async () => {
+    const orgSpaceId = organizationContentSpaceId(ORG_ID);
+    const page = await as(OWNER, () => createDocument.run({ title: "Plan" }));
+    await liveCopy.putPageOnLiveCopy(page.id);
+    await tabs.openEditorTab(page.id, EDITOR, { canFlushTitle: true });
+    const answered = tabs.answerTitleRequest(page.id, EDITOR);
+    const archive = (archivedAt: string | null) =>
+      getDb()
+        .update(schema.contentSpaces)
+        .set({ archivedAt })
+        .where(eq(schema.contentSpaces.id, orgSpaceId));
+    titleSave.after = () => archive(new Date().toISOString());
+
+    try {
+      await expect(
+        as(OWNER, () => moveDocument.run({ id: page.id, spaceId: orgSpaceId })),
+      ).rejects.toMatchObject({
+        errorCode: "SPACE_NOT_FOUND",
+        statusCode: 404,
+      });
+    } finally {
+      await archive(null);
+    }
+    await answered;
+    expect(await documentRows([page.id])).toEqual([
+      expect.objectContaining({
+        spaceId: personalContentSpaceId(OWNER),
+        ownerEmail: OWNER,
+      }),
+    ]);
+  });
+
+  it.each([
+    ["already existed", true],
+    ["is added while it waits", false],
+  ])(
+    "refuses a move to another space when a Files field that %s gets content while the page's editor saves its title",
+    async (_label, fieldFirst) => {
+      const orgSpaceId = organizationContentSpaceId(ORG_ID);
+      const page = await as(OWNER, () => createDocument.run({ title: "Plan" }));
+      await liveCopy.putPageOnLiveCopy(page.id);
+      await tabs.openEditorTab(page.id, EDITOR, { canFlushTitle: true });
+      const answered = tabs.answerTitleRequest(page.id, EDITOR);
+      const [files] = await getDb()
+        .select({ id: schema.contentDatabases.id })
+        .from(schema.contentDatabases)
+        .where(
+          and(
+            eq(schema.contentDatabases.systemRole, "files"),
+            eq(schema.contentDatabases.spaceId, personalContentSpaceId(OWNER)),
+          ),
+        );
+      const propertyId = `files-notes-${page.id}`;
+      const addField = () =>
+        getDb().insert(schema.documentPropertyDefinitions).values({
+          id: propertyId,
+          ownerEmail: OWNER,
+          databaseId: files.id,
+          name: "Notes",
+          type: "blocks",
+        });
+      if (fieldFirst) await addField();
+      titleSave.after = async () => {
+        if (!fieldFirst) await addField();
+        await getDb()
+          .insert(schema.documentBlockFieldContents)
+          .values({
+            id: `notes-${page.id}`,
+            ownerEmail: OWNER,
+            documentId: page.id,
+            propertyId,
+            content: "Draft notes",
+          });
+      };
+
+      try {
+        await expect(
+          as(OWNER, () =>
+            moveDocument.run({ id: page.id, spaceId: orgSpaceId }),
+          ),
+        ).rejects.toMatchObject({
+          errorCode: "PAGE_HAS_FILES_BLOCKS_FIELDS",
+          statusCode: 409,
+        });
+      } finally {
+        await getDb()
+          .delete(schema.documentBlockFieldContents)
+          .where(eq(schema.documentBlockFieldContents.propertyId, propertyId));
+        await getDb()
+          .delete(schema.documentPropertyDefinitions)
+          .where(eq(schema.documentPropertyDefinitions.id, propertyId));
+      }
+      await answered;
+      expect(await documentRows([page.id])).toEqual([
+        expect.objectContaining({
+          spaceId: personalContentSpaceId(OWNER),
+          ownerEmail: OWNER,
+        }),
+      ]);
+    },
+  );
+
+  it("moves to another space as main does once the page's flags are off (SF-11)", async () => {
+    const orgSpaceId = organizationContentSpaceId(ORG_ID);
+    const page = await as(OWNER, () => createDocument.run({ title: "Plan" }));
+    await liveCopy.putPageOnLiveCopy(page.id);
+    await tabs.openEditorTab(page.id, EDITOR, { canFlushTitle: true });
+    await liveCopy.turnLiveCopyFlagsOff();
+
+    const moved = await as(OWNER, () =>
+      moveDocument.run({ id: page.id, spaceId: orgSpaceId }),
+    );
+
+    expect(moved).toMatchObject({ spaceId: orgSpaceId });
+    expect(moved).not.toHaveProperty("titleFlush");
+  });
+});
+
+describe("sharing a page that holds a table", () => {
+  it("checks the page as saved now, not the row the change loaded", async () => {
+    const { assertAnalyticsTablesFitSharingChange } =
+      await import("../server/lib/analytics-chart-sharing.js");
+    const page = await as(OWNER, () => createDocument.run({ title: "Churn" }));
+    const loaded = { id: page.id, content: "", visibility: "private" };
+    await getDb()
+      .update(schema.documents)
+      .set({
+        content: `${await dashboardTable("private")}
+`,
+      })
+      .where(eq(schema.documents.id, page.id));
+
+    await expect(
+      assertAnalyticsTablesFitSharingChange({
+        resource: loaded,
+        change: { kind: "grant" },
+      }),
+    ).rejects.toThrow("A table can't reach more people than its dashboard");
+    // An approved access request grants inside a transaction.
+    const exec = getDbExec();
+    if (!exec.transaction)
+      throw new Error("The test database runs no transactions");
+    await expect(
+      exec.transaction((tx) =>
+        withDbExec(tx, () =>
+          assertAnalyticsTablesFitSharingChange({
+            resource: loaded,
+            change: { kind: "grant" },
+          }),
+        ),
+      ),
+    ).rejects.toThrow("A table can't reach more people than its dashboard");
+  });
+
+  it("refuses to share it with someone, and leaves no share behind", async () => {
+    const shareResource = (
+      await import("@agent-native/core/sharing/actions/share-resource")
+    ).default as { run: (args: unknown) => Promise<unknown> };
+    const table = await dashboardTable("private");
+    const page = await as(OWNER, () =>
+      createDocument.run({
+        title: "Accounts at risk",
+        content: `${table}
+`,
+      }),
+    );
+    await expect(
+      as(OWNER, () =>
+        shareResource.run({
+          resourceType: "document",
+          resourceId: page.id,
+          principalType: "user",
+          principalId: EDITOR,
+          role: "viewer",
+          notify: false,
+        }),
+      ),
+    ).rejects.toThrow("A table can't reach more people than its dashboard");
+    const shares = await getDb()
+      .select()
+      .from(schema.documentShares)
+      .where(eq(schema.documentShares.resourceId, page.id));
+    expect(shares).toEqual([]);
+  });
+
+  it("shares a table from an organization dashboard with a colleague, never with someone outside it", async () => {
+    const shareResource = (
+      await import("@agent-native/core/sharing/actions/share-resource")
+    ).default as { run: (args: unknown) => Promise<unknown> };
+    const table = await dashboardTable("org");
+    const page = await as(OWNER, () =>
+      createDocument.run({
+        title: "Renewals",
+        content: `${table}
+`,
+      }),
+    );
+    const shareWith = (principalId: string) =>
+      as(OWNER, () =>
+        shareResource.run({
+          resourceType: "document",
+          resourceId: page.id,
+          principalType: "user",
+          principalId,
+          role: "viewer",
+          notify: false,
+        }),
+      );
+    await shareWith(EDITOR);
+    await expect(shareWith("guest@elsewhere.test")).rejects.toThrow(
+      "A table can't reach more people than its dashboard",
+    );
+    const shares = await getDb()
+      .select({ principalId: schema.documentShares.principalId })
+      .from(schema.documentShares)
+      .where(eq(schema.documentShares.resourceId, page.id));
+    expect(shares).toEqual([{ principalId: EDITOR }]);
+  });
+});
+
 describe("duplicating a page", () => {
+  it("copies pages whose videos already share an id", async () => {
+    const video = (caption: string) =>
+      `<video src="https://example.com/a.mp4" id="video-original">${caption}</video>`;
+    const paired = `Intro\n${video("Demo")}\n${video("Copy")}`;
+    const page = await as(OWNER, () => createDocument.run({ title: "Clips" }));
+    const child = await as(OWNER, () =>
+      createDocument.run({ title: "More clips", parentId: page.id }),
+    );
+    await getDb()
+      .update(schema.documents)
+      .set({ content: paired })
+      .where(inArray(schema.documents.id, [page.id, child.id]));
+
+    const copy = await as(OWNER, () =>
+      duplicatePage.run({ documentId: page.id }),
+    );
+
+    expect(copy.copiedCount).toBe(2);
+    const copied = await getDb()
+      .select({ content: schema.documents.content })
+      .from(schema.documents)
+      .where(eq(schema.documents.id, copy.id));
+    const copiedChild = await getDb()
+      .select({ content: schema.documents.content })
+      .from(schema.documents)
+      .where(eq(schema.documents.parentId, copy.id));
+    expect([...copied, ...copiedChild]).toEqual([
+      { content: paired },
+      { content: paired },
+    ]);
+  });
+
+  it("copies a switched page from its last save when its open editor couldn't save the title, and says so", async () => {
+    const page = await as(OWNER, () =>
+      createDocument.run({ title: "Guide", content: "Body" }),
+    );
+    await liveCopy.putPageOnLiveCopy(page.id);
+    await tabs.openEditorTab(page.id, EDITOR, { canFlushTitle: true });
+    const answered = tabs.answerTitleRequest(page.id, EDITOR, {
+      errorCode: "title_conflict",
+    });
+    try {
+      const copy = await as(OWNER, () =>
+        duplicatePage.run({ documentId: page.id }),
+      );
+
+      expect(copy).toMatchObject({
+        title: "Copy of Guide",
+        copiedFromLastSave: [page.id],
+      });
+      await answered;
+    } finally {
+      await liveCopy.turnLiveCopyFlagsOff();
+    }
+  });
+
   it("copies sub-pages beside the original in the same space", async () => {
     const parent = await as(OWNER, () =>
       createDocument.run({ title: "Parent" }),
@@ -429,6 +1164,33 @@ describe("duplicating a page", () => {
     expect(await documentRows([page.id])).toEqual([
       expect.objectContaining({ spaceId: personalContentSpaceId(OWNER) }),
     ]);
+  });
+
+  it("refuses to copy a table into a space more people can open than its dashboard", async () => {
+    const table = await dashboardTable("private");
+    const page = await as(OWNER, () =>
+      createDocument.run({
+        title: "Pipeline",
+        content: `${table}
+`,
+      }),
+    );
+    const orgSpaceId = organizationContentSpaceId(ORG_ID);
+    await expect(
+      as(OWNER, () =>
+        duplicatePage.run({ documentId: page.id, spaceId: orgSpaceId }),
+      ),
+    ).rejects.toThrow("A table can't reach more people than its dashboard");
+    const copies = await getDb()
+      .select({ id: schema.documents.id })
+      .from(schema.documents)
+      .where(
+        and(
+          eq(schema.documents.spaceId, orgSpaceId),
+          eq(schema.documents.title, "Copy of Pipeline"),
+        ),
+      );
+    expect(copies).toEqual([]);
   });
 
   it("refuses a parent outside the destination space", async () => {

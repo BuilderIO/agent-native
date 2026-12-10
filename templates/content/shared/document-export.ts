@@ -1,5 +1,11 @@
 import type { BlocksFieldIdentity } from "./blocks-field-identity.js";
+import {
+  htmlWithBlocksFieldsManifest,
+  markdownWithBlocksFieldsManifest,
+  serializeBlocksFieldsManifest,
+} from "./blocks-fields-manifest.js";
 import { matchInlineMathAt } from "./inline-math.js";
+import { linkCardsAsPlainLinks } from "./link-card-block.js";
 import { KATEX_STYLESHEET_URL, renderMathToHtml } from "./math-rendering.js";
 import {
   matchNfmExportBlock,
@@ -7,6 +13,7 @@ import {
   NFM_EXPORT_STYLES,
   startsNfmExportBlock,
 } from "./nfm-export-html.js";
+import { pendingWikiLinksAsWikiText } from "./wiki-link-href.js";
 
 export type DocumentExportFormat = "pdf" | "markdown" | "html";
 
@@ -24,6 +31,8 @@ export interface BlocksFieldExport {
   propertyId: string;
   name: string;
   position: number;
+  /** The field the page body is; an export's Markdown is its text. */
+  primary: boolean;
   markdown: string;
   identity: BlocksFieldIdentity;
 }
@@ -37,14 +46,6 @@ export interface DocumentExportPayload {
   content: string;
   print: boolean;
   blocksFields?: BlocksFieldExport[];
-}
-
-function serializeBlocksFieldsManifest(fields: BlocksFieldExport[]): string {
-  return JSON.stringify({ version: 1, fields })
-    .replace(/</g, "\\u003c")
-    .replace(/>/g, "\\u003e")
-    .replace(/&/g, "\\u0026")
-    .replace(/--/g, "\\u002d\\u002d");
 }
 
 export interface CollectionExportItem {
@@ -124,7 +125,9 @@ export function markdownWithTitle(
   content: string | null | undefined,
 ): string {
   const safeTitle = normalizeTitle(title);
-  const body = (content ?? "").trim();
+  // A paragraph can open with spaces the editor keeps, so only blank lines
+  // come off the start; an import of the export reads the body back as is.
+  const body = (content ?? "").replace(/^(?:[ \t]*\r?\n)+/, "").trimEnd();
   const firstHeading = body.match(/^#\s+(.+?)(?:\n|$)/);
 
   if (firstHeading?.[1]?.trim().toLowerCase() === safeTitle.toLowerCase()) {
@@ -171,25 +174,45 @@ function restoreTokenSources(
   );
 }
 
-function inlineMarkdownSegmentToHtml(
-  text: string,
-  tokens: InlineExportToken[],
-): string {
-  return escapeHtml(text)
-    .replace(
-      /!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g,
-      (_m, alt, src) => {
-        return `<img src="${safeExportUrl(src, "image")}" alt="${restoreTokenSources(alt, tokens)}" />`;
-      },
-    )
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, label, href) => {
-      return `<a href="${safeExportUrl(href, "link")}">${label}</a>`;
-    })
+function emphasisToHtml(html: string): string {
+  return html
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/__([^_]+)__/g, "<strong>$1</strong>")
     .replace(/~~([^~]+)~~/g, "<s>$1</s>")
     .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
     .replace(/(^|[^_])_([^_]+)_/g, "$1<em>$2</em>");
+}
+
+const BARE_URL = /^https?:\/\/\S+$/;
+
+function inlineMarkdownSegmentToHtml(
+  text: string,
+  tokens: InlineExportToken[],
+): string {
+  let mark = "\uE002";
+  while (text.includes(mark)) mark += "\uE002";
+  const elements: string[] = [];
+  const keep = (html: string) => `${mark}${elements.push(html) - 1}${mark}`;
+  const kept = new RegExp(`${mark}(\\d+)${mark}`, "g");
+  const restore = (html: string) =>
+    html.replace(kept, (_m, index: string) => elements[Number(index)] ?? "");
+  return restore(
+    emphasisToHtml(
+      escapeHtml(text)
+        .replace(
+          /!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g,
+          (_m, alt, src) =>
+            keep(
+              `<img src="${safeExportUrl(src, "image")}" alt="${restoreTokenSources(alt, tokens)}" />`,
+            ),
+        )
+        .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, label, href) =>
+          keep(
+            `<a href="${safeExportUrl(href, "link")}">${BARE_URL.test(label) ? label : restore(emphasisToHtml(label))}</a>`,
+          ),
+        ),
+    ),
+  );
 }
 
 function isEscapedDelimiter(text: string, index: number): boolean {
@@ -745,26 +768,24 @@ export function buildDocumentExport(
 ): DocumentExportPayload {
   const title = normalizeTitle(input.title);
   const filename = exportFilename(title, input.format);
-  const markdown = markdownWithTitle(title, input.content);
+  const body = linkCardsAsPlainLinks(input.content ?? "");
   const isHtmlLike = input.format === "html" || input.format === "pdf";
   const manifest = input.blocksFields?.length
     ? serializeBlocksFieldsManifest(input.blocksFields)
     : null;
+  const markdown = markdownWithTitle(title, pendingWikiLinksAsWikiText(body));
   let content = isHtmlLike
     ? buildHtmlDocument({
         title,
-        content: input.content ?? "",
+        content: body,
         updatedAt: input.updatedAt,
         print: input.format === "pdf",
       })
     : markdown;
   if (manifest) {
     content = isHtmlLike
-      ? content.replace(
-          "</body>",
-          `<script type="application/json" id="agent-native-blocks">${manifest}</script>\n</body>`,
-        )
-      : `${content.trimEnd()}\n\n<!-- agent-native-blocks:${manifest} -->\n`;
+      ? htmlWithBlocksFieldsManifest(content, manifest)
+      : markdownWithBlocksFieldsManifest(content, manifest);
   }
 
   return {

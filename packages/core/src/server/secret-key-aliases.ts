@@ -3,9 +3,11 @@
  * and why they exist, are in `secrets/key-aliases.ts`.
  */
 
+import { AppSecretDecryptionError } from "../secrets/errors.js";
 import { GEMINI_API_KEY, secretKeyNames } from "../secrets/key-aliases.js";
 import {
   assertCredentialStoreReadable,
+  prefetchSecrets,
   readDeployCredentialEnv,
   resolveSecret,
   resolveSecretDetailed,
@@ -26,10 +28,15 @@ export interface ResolvedAliasedSecret extends ResolvedSecretDetail {
 
 /**
  * Lower answers first. Mirrors `resolveSecretDetailed`'s own walk (personal,
- * organization, organization workspace, solo workspace, deploy env) so a
- * personal row under either name still beats a shared row under the other.
+ * organization, organization workspace, solo workspace, deploy env, then a
+ * personal run's org fallback) so a personal row under either name still
+ * beats a shared row under the other.
  */
 function precedence(detail: ResolvedSecretDetail): number {
+  // A personal run reads its org's rows only after the deploy env, so a
+  // deployment key under one name beats the org's key under the other. Among
+  // those rows the org still beats its workspace, as it does in any other run.
+  if (detail.personalRunOrgFallback) return detail.source === "org" ? 5 : 6;
   switch (detail.source) {
     case "user":
       return 0;
@@ -40,8 +47,28 @@ function precedence(detail: ResolvedSecretDetail): number {
     case "env":
       return 4;
     default:
-      return 5;
+      return 7;
   }
+}
+
+function isLowerPriorityAliasFailure(
+  failed: { name: string; detail: ResolvedSecretDetail },
+  best: { name: string; detail: ResolvedSecretDetail },
+  names: readonly string[],
+): boolean {
+  if (
+    failed.name === names[0] ||
+    best.name !== names[0] ||
+    best.detail.source !== "org" ||
+    !(failed.detail.cause instanceof AppSecretDecryptionError)
+  ) {
+    return false;
+  }
+  return (
+    failed.detail.cause.scope === "workspace" ||
+    (failed.detail.cause.scope === "org" &&
+      failed.detail.cause.scopeId === best.detail.scopeId)
+  );
 }
 
 /**
@@ -57,16 +84,13 @@ export async function resolveSecretWithAliasesDetailed(
     const detail = await resolveSecretDetailed(key, options);
     return detail.value ? { ...detail, key } : detail;
   }
-  // One name at a time so a personal row under the canonical name, the common
-  // case once Settings writes it, answers without reading the older name.
+  await prefetchSecrets(names);
   const details: { name: string; detail: ResolvedSecretDetail }[] = [];
   for (const name of names) {
     const detail = await resolveSecretDetailed(name, options);
     details.push({ name, detail });
     if (detail.value && precedence(detail) === 0) break;
   }
-  const lookupFailed = details.some(({ detail }) => detail.lookupFailed);
-  const cause = details.find(({ detail }) => detail.lookupFailed)?.detail.cause;
   let best: (typeof details)[number] | undefined;
   for (const entry of details) {
     if (!entry.detail.value) continue;
@@ -74,6 +98,14 @@ export async function resolveSecretWithAliasesDetailed(
       best = entry;
     }
   }
+  const failedLookups = details.filter(({ detail }) => detail.lookupFailed);
+  const unresolvedFailures = best
+    ? failedLookups.filter(
+        (entry) => !isLowerPriorityAliasFailure(entry, best, names),
+      )
+    : failedLookups;
+  const lookupFailed = unresolvedFailures.length > 0;
+  const cause = unresolvedFailures[0]?.detail.cause;
   if (!best) {
     return { value: null, lookupFailed, ...(lookupFailed ? { cause } : {}) };
   }
@@ -95,6 +127,7 @@ export async function resolveSecretWithAliases(
 ): Promise<string | null> {
   if (secretKeyNames(key).length === 1) return resolveSecret(key);
   const resolved = await resolveSecretWithAliasesDetailed(key);
+  if (resolved.lookupFailed) assertCredentialStoreReadable(resolved);
   if (resolved.value) return resolved.value;
   assertCredentialStoreReadable(resolved);
   return null;

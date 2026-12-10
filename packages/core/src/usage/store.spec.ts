@@ -33,6 +33,7 @@ const rawClient = {
 };
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => rawClient,
   isProductionServerlessFunctionRuntime: () => false,
 }));
@@ -45,6 +46,8 @@ const {
   builderCreditsFromCostCents,
   calculateCost,
   usageBillingForEngine,
+  deploymentUsageBilling,
+  MIXED_USAGE_BILLING,
   recordUsage,
   resolveUsageAppKey,
   getUserUsageCents,
@@ -61,7 +64,7 @@ beforeEach(async () => {
     return randomCursor / 1000;
   });
 
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await pglite.exec(`CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL,
@@ -136,6 +139,35 @@ describe("usage billing", () => {
   });
 });
 
+describe("billing where commercial surfaces are hidden", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("presents credit and mixed billing as plain spend", () => {
+    vi.stubGlobal("__AGENT_NATIVE_APP_CONFIG__", {
+      billing: { commercialSurfaces: "hide" },
+    });
+    expect(usageBillingForEngine("builder")).toMatchObject({
+      unit: "usd",
+      label: "Estimated spend",
+      shortLabel: "Cost",
+    });
+    expect(deploymentUsageBilling(MIXED_USAGE_BILLING).unit).toBe("usd");
+    expect(usageBillingForEngine("anthropic").unit).toBe("usd");
+  });
+
+  it("keeps credit and mixed billing when the flag says show", () => {
+    vi.stubGlobal("__AGENT_NATIVE_APP_CONFIG__", {
+      billing: { commercialSurfaces: "show" },
+    });
+    expect(usageBillingForEngine("builder").unit).toBe("builder-credits");
+    expect(deploymentUsageBilling(MIXED_USAGE_BILLING)).toBe(
+      MIXED_USAGE_BILLING,
+    );
+  });
+});
+
 describe("calculateCost pricing tiers", () => {
   it("does not round tiny completed calls down to zero spend", () => {
     expect(calculateCost(10, 2, "claude-sonnet-4-5")).toBe(1);
@@ -190,6 +222,29 @@ describe("calculateCost pricing tiers", () => {
     expect(write).toBe(2_500);
     expect(fresh).toBe(2_000);
     expect(write).toBeGreaterThan(fresh);
+  });
+
+  it("prices the current picker models from their providers' rates", () => {
+    const perMillion = (model: string) => [
+      calculateCost(1_000_000, 0, model),
+      calculateCost(0, 1_000_000, model),
+    ];
+    expect(perMillion("gemini-4-hydrogen")).toEqual([15_000, 75_000]);
+    expect(perMillion("google/gemini-4-neon")).toEqual([30_000, 150_000]);
+    expect(calculateCost(1_000_000, 0, "google/gemini-4-neon", 1_000_000)).toBe(
+      1_500,
+    );
+    expect(
+      calculateCost(1_000_000, 0, "google/gemini-4-neon", 0, 1_000_000),
+    ).toBe(0);
+    expect(perMillion("gemini-4-argon")).toEqual([40_000, 200_000]);
+    expect(perMillion("gemini-4-carbon")).toEqual([40_000, 200_000]);
+    expect(perMillion("gpt-6-2-sol")).toEqual([20_000, 100_000]);
+    expect(perMillion("gpt-6.2-astra")).toEqual([80_000, 400_000]);
+    expect(perMillion("gpt-6-1-terra")).toEqual([10_000, 50_000]);
+    expect(perMillion("gpt-6-luna")).toEqual([1_000, 5_000]);
+    expect(perMillion("claude-fable-5-2")).toEqual([80_000, 400_000]);
+    expect(perMillion("claude-fable-5-1")).toEqual([100_000, 500_000]);
   });
 
   it("never credits the bill when cache counts exceed the prompt", () => {
@@ -734,6 +789,47 @@ describe("recordUsage refId + cost override", () => {
       .all()) as Array<{ input_tokens: number }>;
     expect(rows).toHaveLength(1);
     expect(rows[0].input_tokens).toBe(200);
+  });
+
+  it("retains the prior same-ref row when its replacement insert fails", async () => {
+    await recordUsage({
+      ownerEmail: "u@x.com",
+      inputTokens: 100,
+      outputTokens: 10,
+      model: "gpt-5.6-sol",
+      label: "a2a",
+      refId: "task-1:attempt-1",
+      orgId: "org-a",
+    });
+    await pglite.exec(
+      "ALTER TABLE token_usage ADD CONSTRAINT reject_test_usage CHECK (input_tokens <> 999)",
+    );
+
+    await expect(
+      recordUsage({
+        ownerEmail: "u@x.com",
+        inputTokens: 999,
+        outputTokens: 99,
+        model: "gpt-5.6-sol",
+        label: "a2a",
+        refId: "task-1:attempt-1",
+        orgId: "org-a",
+      }),
+    ).rejects.toThrow();
+
+    const rows = await pglite
+      .prepare(
+        "SELECT owner_email, org_id, input_tokens, output_tokens FROM token_usage WHERE label = 'a2a' AND ref_id = 'task-1:attempt-1'",
+      )
+      .all();
+    expect(rows).toEqual([
+      {
+        owner_email: "u@x.com",
+        org_id: "org-a",
+        input_tokens: 100,
+        output_tokens: 10,
+      },
+    ]);
   });
 
   it("deduplicates a refId only within the same organization", async () => {

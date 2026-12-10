@@ -145,6 +145,113 @@ describe("frame hit-testing uses rendered (content-fit) geometry", () => {
     expect(onPrimaryContentHeightChange).toHaveBeenCalledWith("b", 950);
   });
 
+  function required<T extends Element = HTMLElement>(selector: string): T {
+    const element = container.querySelector<T>(selector);
+    if (!element) throw new Error(`nothing matches ${selector}`);
+    return element;
+  }
+
+  async function renderContentFitScreen(onGeometryChange: () => void) {
+    await act(async () => {
+      root.render(
+        <MultiScreenCanvas
+          screens={[
+            {
+              id: "a",
+              filename: "a.html",
+              content: "<!doctype html><html><body></body></html>",
+            },
+          ]}
+          zoom={100}
+          creation={{ activeTool: "move" }}
+          geometry={{
+            geometryById: { a: { x: 0, y: 0, width: 400, height: 200 } },
+            onGeometryChange,
+          }}
+          onPick={() => {}}
+          selection={{ selectedScreenIds: ["a"] }}
+        />,
+      );
+    });
+    const iframe = required<HTMLIFrameElement>(
+      'iframe[data-screen-iframe-id="a"]',
+    );
+    await act(async () => {
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          data: {
+            type: CONTENT_SIZE_REPORT_MESSAGE_TYPE,
+            height: 950,
+            width: 400,
+            viewportHeight: 950,
+          },
+          source: iframe.contentWindow as unknown as Window,
+        }),
+      );
+    });
+    const card = required('[data-frame-id="a"] [data-screen-card]');
+    expect(card.style.height).toBe("950px");
+    return card;
+  }
+
+  const mouse = (target: EventTarget, type: string, x: number, y: number) =>
+    target.dispatchEvent(
+      new MouseEvent(type, {
+        bubbles: true,
+        cancelable: true,
+        button: 0,
+        buttons: type === "mouseup" ? 0 : 1,
+        clientX: x,
+        clientY: y,
+      }),
+    );
+
+  it("saves nothing when a resize handle on a content-fit screen is only clicked", async () => {
+    const onGeometryChange = vi.fn();
+    await renderContentFitScreen(onGeometryChange);
+    const handle = required('[data-resize-handle="se"]');
+    onGeometryChange.mockClear();
+
+    await act(async () => {
+      mouse(handle, "mousedown", 100, 100);
+      mouse(window, "mouseup", 100, 100);
+    });
+
+    expect(onGeometryChange).not.toHaveBeenCalledWith(
+      expect.objectContaining({
+        a: expect.objectContaining({ height: 950 }),
+      }),
+    );
+  });
+
+  it.each(["move", "resize"])(
+    "keeps the painted and saved heights when Escape cancels a %s",
+    async (gesture) => {
+      const onGeometryChange = vi.fn();
+      const card = await renderContentFitScreen(onGeometryChange);
+      const target =
+        gesture === "move" ? card : required('[data-resize-handle="se"]');
+
+      await act(async () => {
+        mouse(target, "mousedown", 100, 100);
+        mouse(window, "mousemove", 160, 140);
+      });
+      onGeometryChange.mockClear();
+      await act(async () => {
+        window.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+        );
+      });
+
+      expect(card.style.height).toBe("950px");
+      expect(onGeometryChange).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          a: expect.objectContaining({ height: 200 }),
+        }),
+      );
+    },
+  );
+
   it("preserves URL origin across fallback previews without changing inline isolation", async () => {
     await act(async () => {
       root.render(
@@ -232,7 +339,10 @@ describe("frame hit-testing uses rendered (content-fit) geometry", () => {
     expect(primarySandboxById.get("remote-library")).toContain(
       "allow-same-origin",
     );
-    expect(primarySandboxById.get("localhost-settings")).not.toContain(
+    // Spike: the test editor runs on a loopback origin, and a local dev
+    // editor trusts a local launch session (see
+    // DesignCanvas.embedded-frame.test.ts); upstream keeps it opaque.
+    expect(primarySandboxById.get("localhost-settings")).toContain(
       "allow-same-origin",
     );
     expect(primarySandboxById.get("same-origin")).not.toContain(

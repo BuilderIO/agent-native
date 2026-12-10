@@ -4,6 +4,7 @@ import {
   hasCollabState,
   seedFromText,
 } from "@agent-native/core/collab";
+import { nextFreeName } from "@agent-native/core/free-name";
 import { buildDeepLink } from "@agent-native/core/server";
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, desc, eq, isNull } from "drizzle-orm";
@@ -18,6 +19,10 @@ import {
 } from "../server/lib/design-data-mutation.js";
 import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
 import { resolveLocalhostConnectionScope } from "../server/lib/localhost-connection.js";
+import {
+  assertVisualEditBoardFileCount,
+  visualEditCapabilityConnectionClause,
+} from "../server/lib/visual-edit-capability.js";
 import { withDesignSourceMutationTransaction } from "../server/source-workspace.js";
 import {
   mergeCanvasFramePlacements,
@@ -30,6 +35,7 @@ import {
 import { getRotatedFrameCorners } from "../shared/canvas-math.js";
 import { isUniqueConstraintViolation } from "../shared/db-conflict.js";
 import { getOverviewScreenFileIds } from "../shared/design-files.js";
+import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import { getResponsiveBreakpointWidths } from "../shared/responsive-frame-layout.js";
 import {
   makeLocalhostRouteId,
@@ -315,13 +321,10 @@ function uniqueFilename(
 ) {
   const base =
     preferred ?? `localhost-${slugForPath(pathOrUrl, includeOrigin)}.html`;
-  const [stem, extension = "html"] = base.split(/\.(?=[^.]+$)/);
-  let filename = `${stem}.${extension}`;
-  let suffix = 2;
-  while (used.has(filename)) {
-    filename = `${stem}-${suffix}.${extension}`;
-    suffix += 1;
-  }
+  const filename = nextFreeName(
+    /\.[^.]+$/.test(base) ? base : `${base}.html`,
+    used,
+  );
   used.add(filename);
   return filename;
 }
@@ -445,6 +448,13 @@ export default defineAction({
     "canvas as iframe-backed artboards with editable URL metadata.",
   schema: z.object({
     designId: z.string().describe("Design project ID to add screens to."),
+    pageId: z
+      .string()
+      .min(1)
+      .optional()
+      .describe(
+        "Page (list-design-pages) that receives the screens. Omit for the first page.",
+      ),
     connectionId: z
       .string()
       .optional()
@@ -509,6 +519,7 @@ export default defineAction({
   run: async (
     {
       designId,
+      pageId,
       connectionId,
       routes,
       paths,
@@ -528,11 +539,13 @@ export default defineAction({
     });
     const db = getDb();
 
+    const capabilityClause = await visualEditCapabilityConnectionClause();
     const scopeClauses = [
       eq(schema.designLocalhostConnections.ownerEmail, ownerEmail),
       orgId
         ? eq(schema.designLocalhostConnections.orgId, orgId)
         : isNull(schema.designLocalhostConnections.orgId),
+      ...(capabilityClause ? [capabilityClause] : []),
     ];
     const connectionClauses = [...scopeClauses];
     if (connectionId) {
@@ -1092,17 +1105,19 @@ export default defineAction({
       if (!existing) {
         for (let attempt = 0; ; attempt += 1) {
           try {
-            await withDesignSourceMutationTransaction(designId, (tx) =>
-              tx.insert(schema.designFiles).values({
+            await withDesignSourceMutationTransaction(designId, async (tx) => {
+              await assertVisualEditBoardFileCount(designId, tx);
+              await tx.insert(schema.designFiles).values({
                 id: fileId,
                 designId,
                 filename,
                 fileType: "html",
+                pageId: pageId ?? null,
                 content: url,
                 createdAt: now,
                 updatedAt: now,
-              }),
-            );
+              });
+            });
             await seedFromText(fileId, url);
             break;
           } catch (err) {
@@ -1533,6 +1548,7 @@ export default defineAction({
 
     return {
       designId,
+      _receipt: designOutputWriteReceipt(designId, savedScreens.length),
       connectionId: connection.id,
       devServerUrl,
       bridgeUrl: connection.bridgeUrl ?? null,

@@ -1,23 +1,29 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
 import {
-  type ContentDatabaseResponse,
+  type ContentDatabaseResponsePayload,
   type ContentDatabaseSourcePushMode,
   type ContentDatabaseSourceWriteMode,
   type SetContentDatabaseSourceWriteModeRequest,
 } from "../shared/api.js";
 import {
+  assertBuilderCmsWriteModeModel,
   buildBuilderCmsWriteModeJson,
+  builderCmsWriteSettingsFromJson,
   type BuilderCmsLiveWriteMode,
 } from "./_builder-cms-write-settings.js";
+import { clearStagedBuilderPublicationChanges } from "./_builder-entry-status.js";
 import {
   getExistingSourceForWrite,
   mutateContentDatabaseSourceMetadata,
   resolveDatabaseForSourceMutation,
 } from "./_database-source-utils.js";
-import { getContentDatabaseResponse } from "./_database-utils.js";
+import {
+  contentDatabaseResponseForCaller,
+  getContentDatabaseResponse,
+} from "./_database-utils.js";
 
 const legacyWriteModeSchema = z.enum(["autosave", "draft", "publish"]);
 const sourceWriteModeSchema = z.enum([
@@ -45,6 +51,12 @@ export default defineAction({
       .string()
       .optional()
       .describe("Target source ID (defaults to the primary source)"),
+    expectedSourceTable: z
+      .string()
+      .optional()
+      .describe(
+        "The Builder model the write mode was chosen for. Required to turn on writes for blog-article; the change is refused if the source now reads a different model.",
+      ),
     liveWritesEnabled: z
       .boolean()
       .optional()
@@ -73,9 +85,12 @@ export default defineAction({
         "Explicitly allow publish writes when publish is an allowed mode",
       ),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (
     args: SetContentDatabaseSourceWriteModeRequest,
-  ): Promise<ContentDatabaseResponse> => {
+    context,
+  ): Promise<ContentDatabaseResponsePayload> => {
     const database = await resolveDatabaseForSourceMutation(args);
     if (!database) throw new Error("Database not found.");
     await assertAccess("document", database.documentId, "admin");
@@ -93,6 +108,7 @@ export default defineAction({
     }
 
     const now = new Date().toISOString();
+    let allowPublicationTransitions = false as boolean;
     await mutateContentDatabaseSourceMetadata({
       sourceId: source.id,
       now,
@@ -111,6 +127,16 @@ export default defineAction({
           allowDraftWrites: args.allowDraftWrites,
           allowPublishWrites: args.allowPublishWrites,
         });
+        const nextSettings = builderCmsWriteSettingsFromJson({
+          ...next,
+          sourceTable: current.sourceTable,
+        });
+        assertBuilderCmsWriteModeModel({
+          sourceTable: current.sourceTable,
+          expectedSourceTable: args.expectedSourceTable,
+          liveWritesEnabled: nextSettings.liveWritesEnabled,
+        });
+        allowPublicationTransitions = nextSettings.allowPublicationTransitions;
         return {
           capabilitiesJson: next.capabilitiesJson,
           metadataJson: next.metadataJson,
@@ -120,7 +146,13 @@ export default defineAction({
       failureMessage:
         "Builder source settings changed repeatedly while saving write mode.",
     });
+    if (!allowPublicationTransitions) {
+      await clearStagedBuilderPublicationChanges({ sourceId: source.id, now });
+    }
 
-    return getContentDatabaseResponse(database.id, { limit: 100, offset: 0 });
+    return contentDatabaseResponseForCaller(
+      await getContentDatabaseResponse(database.id, { limit: 100, offset: 0 }),
+      context,
+    );
   },
 });

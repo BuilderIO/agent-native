@@ -29,7 +29,7 @@
  * Called by DesignEditor on design open when designs.data.boardFileId is absent.
  */
 
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
 import { seedFromText } from "@agent-native/core/collab";
 import { injectDocumentMarkup } from "@agent-native/core/shared";
 import { assertAccess } from "@agent-native/core/sharing";
@@ -39,7 +39,12 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
+import { ensureDesignPages } from "../server/lib/design-pages.js";
 import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
+import {
+  assertVisualEditBoardFileCount,
+  assertVisualEditBoardFileSize,
+} from "../server/lib/visual-edit-capability.js";
 import {
   readLiveSourceFile,
   withDesignSourceMutationTransaction,
@@ -48,10 +53,13 @@ import {
 import {
   BOARD_FILENAME,
   backfillBoardPrimitiveMarkers,
+  boardFilenameForPage,
   boardObjectEntryToHtmlFragment,
   emptyBoardHtml,
 } from "../shared/board-file.js";
 import { parseBoardObjects } from "../shared/board-objects.js";
+import { ensureCodeLayerNodeIdsInHtml } from "../shared/code-layer.js";
+import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 
 const sourceFileColumns = {
   id: schema.designFiles.id,
@@ -63,6 +71,60 @@ const sourceFileColumns = {
   updatedAt: schema.designFiles.updatedAt,
 };
 
+function prepareBoardSeed(html: string, fileId: string) {
+  return ensureCodeLayerNodeIdsInHtml(html, {
+    source: { kind: "design-file", fileId },
+  }).content;
+}
+
+async function ensurePageBoardFile(designId: string, pageId: string) {
+  const db = getDb();
+  const filename = boardFilenameForPage(pageId);
+  const existingRows = await db
+    .select({ id: schema.designFiles.id })
+    .from(schema.designFiles)
+    .where(
+      and(
+        eq(schema.designFiles.designId, designId),
+        eq(schema.designFiles.filename, filename),
+      ),
+    )
+    .limit(1);
+  for (const row of existingRows) {
+    return {
+      designId,
+      migrated: false,
+      boardFileId: row.id,
+      reason: "The page already has its board file.",
+      _receipt: designOutputWriteReceipt(designId, 0),
+    };
+  }
+  const boardFileId = nanoid();
+  const boardHtml = prepareBoardSeed(emptyBoardHtml(), boardFileId);
+  const now = new Date().toISOString();
+  await withDesignSourceMutationTransaction(designId, async (tx) => {
+    await assertVisualEditBoardFileCount(designId, tx);
+    await tx.insert(schema.designFiles).values({
+      id: boardFileId,
+      designId,
+      filename,
+      fileType: "html",
+      content: boardHtml,
+      pageId,
+      createdAt: now,
+      updatedAt: now,
+    });
+  });
+  await seedFromText(boardFileId, boardHtml);
+  return {
+    designId,
+    migrated: true,
+    boardFileId,
+    message: `Created empty board file ${boardFileId} for page ${pageId}.`,
+    _receipt: designOutputWriteReceipt(designId, 1),
+  };
+}
+
 export default defineAction({
   description:
     "Migrate the legacy boardObjects blob (designs.data.boardObjects) into the " +
@@ -71,20 +133,41 @@ export default defineAction({
     "negative coordinates), stores boardFileId in designs.data, and nulls " +
     "boardObjects. Idempotent — returns immediately if boardFileId is already " +
     "set. Requires editor access on the design.",
+  automatic: true,
   schema: z.object({
     designId: z
       .string()
       .describe("Design project ID to migrate board objects for."),
+    pageId: z
+      .string()
+      .optional()
+      .describe(
+        "A page other than the first. Gives that page its own empty board file and returns its id; the design's boardFileId stays the first page's board.",
+      ),
   }),
   capabilityScopes: ["visual-edit"],
-  run: async ({ designId }, context) => {
+  mcpTool: "search",
+  run: async ({ designId, pageId }, context) => {
     await assertAccess("design", designId, "editor");
     await snapshotDesignBeforeAgentEdit(designId, context);
 
     const db = getDb();
 
-    const [preexistingBoardFile] = await db
-      .select({ id: schema.designFiles.id })
+    if (pageId) {
+      const pages = await ensureDesignPages(designId);
+      if (!pages.some((page) => page.id === pageId)) {
+        fail("Page not found", { errorCode: "not_found", statusCode: 404 });
+      }
+      if (pages[0]?.id !== pageId) {
+        return ensurePageBoardFile(designId, pageId);
+      }
+    }
+
+    const existingBoards = await db
+      .select({
+        id: schema.designFiles.id,
+        pageId: schema.designFiles.pageId,
+      })
       .from(schema.designFiles)
       .where(
         and(
@@ -93,6 +176,16 @@ export default defineAction({
         ),
       )
       .limit(1);
+    const preexistingBoardFile = existingBoards.length
+      ? existingBoards[0]
+      : undefined;
+    if (
+      pageId &&
+      preexistingBoardFile?.pageId &&
+      preexistingBoardFile.pageId !== pageId
+    ) {
+      return ensurePageBoardFile(designId, pageId);
+    }
     const proposedBoardFileId = preexistingBoardFile?.id ?? nanoid();
     const reservation = await mutateDesignData({
       designId,
@@ -137,7 +230,7 @@ export default defineAction({
         if (needsBackfill) {
           const backfilledContent =
             backfillBoardPrimitiveMarkers(originalContent);
-          await writeInlineSourceFile({
+          const write = await writeInlineSourceFile({
             designId,
             file: boardFileRow,
             content: backfilledContent,
@@ -150,6 +243,7 @@ export default defineAction({
             boardFileId: existingBoardFileId,
             reason:
               "boardFileId already set — backfilled missing data-an-primitive markers.",
+            _receipt: designOutputWriteReceipt(designId, write.changed ? 1 : 0),
           };
         }
       }
@@ -159,6 +253,7 @@ export default defineAction({
         migrated: false,
         boardFileId: existingBoardFileId,
         reason: "boardFileId already set — migration already complete.",
+        _receipt: designOutputWriteReceipt(designId, 0),
       };
     }
 
@@ -187,7 +282,7 @@ export default defineAction({
       parsed.boardFileMigrationId
         ? parsed.boardFileMigrationId
         : proposedBoardFileId;
-    const [existingBoardFile] = await db
+    const boardFiles = await db
       .select(sourceFileColumns)
       .from(schema.designFiles)
       .where(
@@ -197,20 +292,28 @@ export default defineAction({
         ),
       )
       .limit(1);
+    const existingBoardFile = boardFiles.length ? boardFiles[0] : undefined;
     const boardFileId = existingBoardFile?.id ?? reservationId;
+    let outputFileCount = 0;
+    if (!existingBoardFile && entries.length === 0) {
+      boardHtml = prepareBoardSeed(boardHtml, boardFileId);
+    }
+    assertVisualEditBoardFileSize(boardHtml);
 
     if (existingBoardFile) {
       const live = await readLiveSourceFile(existingBoardFile);
-      await writeInlineSourceFile({
+      const write = await writeInlineSourceFile({
         designId,
         file: existingBoardFile,
         content: boardHtml,
         expectedVersionHash: live.versionHash,
       });
+      outputFileCount = write.changed ? 1 : 0;
     } else {
       try {
-        await withDesignSourceMutationTransaction(designId, (tx) =>
-          tx.insert(schema.designFiles).values({
+        await withDesignSourceMutationTransaction(designId, async (tx) => {
+          await assertVisualEditBoardFileCount(designId, tx);
+          await tx.insert(schema.designFiles).values({
             id: boardFileId,
             designId,
             filename: BOARD_FILENAME,
@@ -218,8 +321,9 @@ export default defineAction({
             content: boardHtml,
             createdAt: now,
             updatedAt: now,
-          }),
-        );
+          });
+        });
+        outputFileCount = 1;
       } catch (error) {
         const [concurrentBoardFile] = await db
           .select({ id: schema.designFiles.id })
@@ -258,6 +362,7 @@ export default defineAction({
         entries.length > 0
           ? `Migrated ${entries.length} board object(s) to board file ${boardFileId}.`
           : `Created empty board file ${boardFileId} (no legacy board objects).`,
+      _receipt: designOutputWriteReceipt(designId, outputFileCount),
     };
   },
 });

@@ -157,6 +157,211 @@ afterEach(async () => {
 });
 
 describe("AgentChat lifecycle", () => {
+  it("renders host-ordered text around an attached widget", async () => {
+    const threadId = "thread-host-content-order";
+    const message = {
+      id: "assistant-host-content-order",
+      role: "assistant" as const,
+      status: "complete" as const,
+      parts: [{ type: "text" as const, text: "Intro. Summary." }],
+    };
+    const widget = {
+      id: "chart-host-content-order",
+      kind: "test-chart",
+      data: {},
+    };
+    const thread = {
+      ...createAgentThreadState(threadId),
+      messages: [message],
+      widgets: { [widget.id]: widget },
+      widgetMessageIds: { [widget.id]: message.id },
+    };
+    const observable = observableController({
+      connection: "connected",
+      capabilities: {},
+      capabilitiesStatus: "ready",
+      threads: { [threadId]: thread },
+      revision: 0,
+    });
+    const tree = mount();
+
+    const renderChat = (enablePostWidgetText: boolean) => (
+      <AgentKitProvider
+        controller={observable.controller}
+        threadId={threadId}
+        resolveMessageContentOrder={({ parts, widgets }) => {
+          const part = parts[0];
+          const chart = widgets[0];
+          if (part?.type !== "text" || !chart) return [];
+          return [
+            {
+              key: "intro",
+              type: "part",
+              part: { ...part, text: "Intro. " },
+            },
+            { key: chart.id, type: "widget", widget: chart },
+            {
+              key: "summary",
+              type: "part",
+              part: { ...part, text: "Summary." },
+            },
+          ];
+        }}
+        registry={{
+          widgets: {
+            "test-chart": () => <span data-chart-result>Chart</span>,
+          },
+        }}
+        slots={{
+          text: ({ value }) => (
+            <div className="agentkit-markdown" data-chat-part>
+              <p>{value.text}</p>
+            </div>
+          ),
+        }}
+      >
+        <AgentKitChat
+          composer={false}
+          transcriptLayout={
+            enablePostWidgetText
+              ? {
+                  postWidgetText: {
+                    tone: "muted",
+                    paragraphPaddingBlock: 4,
+                  },
+                }
+              : undefined
+          }
+        />
+      </AgentKitProvider>
+    );
+    await tree.render(renderChat(true));
+
+    const content = tree.container.querySelector(
+      `[data-message-id="${message.id}"] .agentkit-message-content`,
+    );
+    const transcriptContent = tree.container.querySelector(
+      ".agentkit-transcript-content",
+    );
+    const renderedOrder = [...(content?.children ?? [])].map((element) =>
+      element.hasAttribute("data-post-widget-text")
+        ? element.textContent
+        : element.hasAttribute("data-chat-part")
+          ? element.textContent
+          : element.hasAttribute("data-chart-result")
+            ? "chart"
+            : "other",
+    );
+    expect(renderedOrder).toEqual(["Intro. ", "chart", "Summary."]);
+    expect(content?.children[0].hasAttribute("data-post-widget-text")).toBe(
+      false,
+    );
+    expect(content?.children[2].hasAttribute("data-post-widget-text")).toBe(
+      true,
+    );
+    expect(
+      content?.children[2].querySelector(".agentkit-markdown p"),
+    ).not.toBeNull();
+    expect(transcriptContent?.getAttribute("style")).toContain(
+      "--agentkit-transcript-post-widget-text-color: var(--agentkit-text-muted)",
+    );
+    expect(transcriptContent?.getAttribute("style")).toContain(
+      "--agentkit-transcript-post-widget-paragraph-padding-block: 4px",
+    );
+
+    await tree.render(renderChat(false));
+    const defaultContent = tree.container.querySelector(
+      `[data-message-id="${message.id}"] .agentkit-message-content`,
+    );
+    expect(
+      [...(defaultContent?.children ?? [])].some((element) =>
+        element.hasAttribute("data-post-widget-text"),
+      ),
+    ).toBe(false);
+    await tree.unmount();
+  });
+
+  it("styles assistant text after an embedded widget part", async () => {
+    const threadId = "thread-embedded-content-order";
+    const widget = {
+      id: "chart-embedded-content-order",
+      kind: "test-chart",
+      data: {},
+    };
+    const message = {
+      id: "assistant-embedded-content-order",
+      role: "assistant" as const,
+      status: "complete" as const,
+      parts: [
+        { type: "text" as const, text: "Intro." },
+        { type: "widget" as const, widget },
+        { type: "text" as const, text: "Summary." },
+      ],
+    };
+    const thread = {
+      ...createAgentThreadState(threadId),
+      messages: [message],
+    };
+    const observable = observableController({
+      connection: "connected",
+      capabilities: {},
+      capabilitiesStatus: "ready",
+      threads: { [threadId]: thread },
+      revision: 0,
+    });
+    const tree = mount();
+
+    await tree.render(
+      <AgentKitProvider
+        controller={observable.controller}
+        threadId={threadId}
+        registry={{
+          widgets: {
+            "test-chart": () => <span data-chart-result>Chart</span>,
+          },
+        }}
+        slots={{
+          text: ({ value }) => (
+            <div data-chat-part>
+              <p>{value.text}</p>
+            </div>
+          ),
+        }}
+      >
+        <AgentKitChat
+          composer={false}
+          transcriptLayout={{
+            postWidgetText: {
+              tone: "muted",
+              paragraphPaddingBlock: 4,
+            },
+          }}
+        />
+      </AgentKitProvider>,
+    );
+
+    const content = tree.container.querySelector(
+      `[data-message-id="${message.id}"] .agentkit-message-content`,
+    );
+    const renderedOrder = [...(content?.children ?? [])].map((element) =>
+      element.hasAttribute("data-post-widget-text")
+        ? element.textContent
+        : element.hasAttribute("data-chat-part")
+          ? element.textContent
+          : element.hasAttribute("data-chart-result")
+            ? "chart"
+            : "other",
+    );
+    expect(renderedOrder).toEqual(["Intro.", "chart", "Summary."]);
+    expect(content?.children[0].hasAttribute("data-post-widget-text")).toBe(
+      false,
+    );
+    expect(content?.children[2].hasAttribute("data-post-widget-text")).toBe(
+      true,
+    );
+    await tree.unmount();
+  });
+
   it("keeps partial transcript updates out of live announcements", async () => {
     const threadId = "thread-accessible-transcript";
     const thread = {
@@ -192,7 +397,9 @@ describe("AgentChat lifecycle", () => {
     );
 
     const transcript = tree.container.querySelector(".agentkit-transcript");
-    expect(transcript?.getAttribute("role")).toBeNull();
+    expect(transcript?.getAttribute("role")).toBe("region");
+    expect(transcript?.getAttribute("aria-label")).toBe("Agent conversation");
+    expect(transcript?.getAttribute("tabindex")).toBe("0");
     expect(transcript?.getAttribute("aria-live")).toBe("off");
     expect(transcript?.getAttribute("aria-relevant")).toBeNull();
 
@@ -331,6 +538,175 @@ describe("AgentChat lifecycle", () => {
     await flush();
     expect(scrollTop).toBe(1_300);
     expect(transcript.getAttribute("data-scrollbar-visible")).toBe("false");
+  });
+
+  it.each([
+    { anchorTurns: true, sentTop: 1_178, partialTop: 1_178 },
+    { anchorTurns: false, sentTop: 960, partialTop: 1_100 },
+  ])(
+    "holds a sent message near the top until its reply fills the view (anchorTurns: $anchorTurns)",
+    async ({ anchorTurns, sentTop, partialTop }) => {
+      const threadId = `thread-anchor-${anchorTurns}`;
+      const earlier = {
+        id: "assistant-1",
+        role: "assistant" as const,
+        status: "complete" as const,
+        parts: [{ type: "text" as const, text: "Earlier answer" }],
+      };
+      const initialThread = {
+        ...createAgentThreadState(threadId),
+        messages: [earlier],
+      };
+      const resized: ResizeObserverCallback[] = [];
+      vi.stubGlobal(
+        "ResizeObserver",
+        class {
+          public constructor(callback: ResizeObserverCallback) {
+            resized.push(callback);
+          }
+          public observe() {}
+          public disconnect() {}
+        },
+      );
+      vi.stubGlobal(
+        "requestAnimationFrame",
+        (callback: FrameRequestCallback) => {
+          callback(performance.now());
+          return 0;
+        },
+      );
+      const observable = observableController({
+        connection: "connected",
+        capabilities: {},
+        capabilitiesStatus: "ready",
+        threads: { [threadId]: initialThread },
+        revision: 0,
+      });
+      const tree = mount();
+      await tree.render(
+        <AgentKitProvider
+          controller={observable.controller}
+          threadId={threadId}
+        >
+          <AgentKitChat composer={false} anchorTurns={anchorTurns} />
+        </AgentKitProvider>,
+      );
+      const transcript = tree.container.querySelector(
+        ".agentkit-transcript",
+      ) as HTMLDivElement;
+      const spacer = tree.container.querySelector(
+        ".agentkit-turn-spacer",
+      ) as HTMLDivElement;
+      // The sent message starts 1,210px down the content.
+      let contentHeight = 1_200;
+      let scrollTop = 0;
+      const spacerHeight = () => Number.parseFloat(spacer.style.blockSize) || 0;
+      Object.defineProperties(transcript, {
+        clientHeight: { configurable: true, get: () => 300 },
+        scrollHeight: {
+          configurable: true,
+          get: () => contentHeight + spacerHeight(),
+        },
+        scrollTop: {
+          configurable: true,
+          get: () => scrollTop,
+          set: (value: number) => {
+            scrollTop = Math.min(value, contentHeight + spacerHeight() - 300);
+          },
+        },
+      });
+      const rect = vi
+        .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+        .mockImplementation(function (this: HTMLElement) {
+          const top =
+            this.dataset.messageId === "user-2" ? 1_210 - scrollTop : 0;
+          return { top, bottom: top, left: 0, right: 0 } as DOMRect;
+        });
+      const update = (
+        revision: number,
+        messages: AgentMessage[],
+        height: number,
+      ) => {
+        contentHeight = height;
+        observable.update({
+          connection: "connected",
+          capabilities: {},
+          capabilitiesStatus: "ready",
+          threads: { [threadId]: { ...initialThread, messages } },
+          revision,
+        });
+      };
+      const sent = {
+        id: "user-2",
+        role: "user" as const,
+        status: "complete" as const,
+        parts: [{ type: "text" as const, text: "And then?" }],
+      };
+      const reply = (text: string) => ({
+        id: "assistant-2",
+        role: "assistant" as const,
+        status: "streaming" as const,
+        parts: [{ type: "text" as const, text }],
+      });
+      try {
+        update(1, [earlier, sent], 1_260);
+        await flush();
+        // Anchored 32px below the top, a sliver of the earlier answer above.
+        expect(scrollTop).toBe(sentTop);
+
+        update(2, [earlier, sent, reply("The reply")], 1_400);
+        await flush();
+        expect(scrollTop).toBe(partialTop);
+
+        // Filled: the spacer is gone and following moves on with the reply.
+        update(3, [earlier, sent, reply("The reply, at length")], 1_600);
+        await flush();
+        await act(async () => {
+          for (const callback of resized) callback([], {} as ResizeObserver);
+        });
+        expect(spacerHeight()).toBe(0);
+        expect(scrollTop).toBe(1_300);
+      } finally {
+        rect.mockRestore();
+        vi.unstubAllGlobals();
+        await tree.unmount();
+      }
+    },
+  );
+
+  it("does not anchor the last message of a thread that opens", async () => {
+    const threadId = "thread-anchor-open";
+    const observable = observableController({
+      connection: "connected",
+      capabilities: {},
+      capabilitiesStatus: "ready",
+      threads: {
+        [threadId]: {
+          ...createAgentThreadState(threadId),
+          messages: [
+            {
+              id: "user-1",
+              role: "user" as const,
+              status: "complete" as const,
+              parts: [{ type: "text" as const, text: "Waiting" }],
+            },
+          ],
+        },
+      },
+      revision: 0,
+    });
+    const tree = mount();
+    await tree.render(
+      <AgentKitProvider controller={observable.controller} threadId={threadId}>
+        <AgentKitChat composer={false} />
+      </AgentKitProvider>,
+    );
+    await flush();
+    expect(
+      (tree.container.querySelector(".agentkit-turn-spacer") as HTMLElement)
+        .style.blockSize,
+    ).toBe("");
+    await tree.unmount();
   });
 
   it("follows buffered layout growth without feeding updates back into React", async () => {
@@ -765,11 +1141,11 @@ describe("AgentChat lifecycle", () => {
       </AgentKitProvider>,
     );
 
-    const runWorkBefore = tree.container.querySelector<HTMLDetailsElement>(
+    const runWorkBefore = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     );
     expect(runWorkBefore).not.toBeNull();
-    expect(runWorkBefore?.open).toBe(false);
+    expect(runWorkBefore?.dataset.open).toBe("false");
     expect(
       runWorkBefore?.querySelector("[data-agentkit-current-activity]")
         ?.textContent,
@@ -875,7 +1251,7 @@ describe("AgentChat lifecycle", () => {
     });
     await flush();
 
-    const runWorkAfter = tree.container.querySelector<HTMLDetailsElement>(
+    const runWorkAfter = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     );
     const response = tree.container.querySelector(
@@ -886,21 +1262,9 @@ describe("AgentChat lifecycle", () => {
         ?.querySelector(".agentkit-message-actions")
         ?.getAttribute("data-streaming"),
     ).toBe("true");
-    expect(runWorkAfter).not.toBeNull();
-    expect(
-      runWorkAfter?.querySelector(".agentkit-activities-label")?.textContent,
-    ).toBe("Worked for 4s");
-    expect(runWorkAfter?.textContent).not.toContain("Thinking");
-    expect(
-      runWorkAfter?.querySelector("[data-agentkit-current-activity]"),
-    ).toBeNull();
-    expect(runWorkAfter?.querySelector('[data-status="running"]')).toBeNull();
-    expect(
-      runWorkAfter && response
-        ? runWorkAfter.compareDocumentPosition(response) &
-            Node.DOCUMENT_POSITION_FOLLOWING
-        : 0,
-    ).not.toBe(0);
+    // oracle-change: while the reply streams after the run's work, the text is the focus, so no work row shows until the run finishes.
+    expect(runWorkAfter).toBeNull();
+    expect(tree.container.textContent).not.toContain("Thinking");
 
     observable.update({
       connection: "connected",
@@ -945,8 +1309,14 @@ describe("AgentChat lifecycle", () => {
       revision: 2,
     });
     await flush();
-    expect(tree.container.querySelector(".agentkit-activities")).toBeNull();
-    expect(tree.container.textContent).not.toContain("Worked for");
+    // The saved reply kept no reasoning, so only the turn's time is left, and
+    // with no model or usage recorded it has nothing to open to.
+    const settled = tree.container.querySelectorAll<HTMLElement>(
+      ".agentkit-activities",
+    );
+    expect(settled).toHaveLength(1);
+    expect(settled[0]?.dataset.expandable).toBe("false");
+    expect(settled[0]?.textContent).toBe("Worked for 4s");
     expect(
       tree.container
         .querySelector('[data-message-id="assistant-1"]')
@@ -986,7 +1356,7 @@ describe("AgentChat lifecycle", () => {
       </AgentKitProvider>,
     );
 
-    const work = tree.container.querySelector<HTMLDetailsElement>(
+    const work = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     );
     expect(
@@ -1353,7 +1723,8 @@ describe("AgentChat lifecycle", () => {
     expect(
       tree.container.querySelector("[data-visible-empty-widget]")?.textContent,
     ).toBe("Rendered widget");
-    expect(tree.container.textContent).toContain("Reading components.tsx");
+    // oracle-change: the streaming reply is the focus, so its finished step waits for the footer row instead of a live row.
+    expect(tree.container.querySelector(".agentkit-activities")).toBeNull();
     expect(
       tree.container.querySelector("[data-agentkit-current-activity]"),
     ).toBeNull();
@@ -1609,7 +1980,7 @@ describe("AgentChat lifecycle", () => {
     await tree.unmount();
   });
 
-  it("preserves visible reasoning without a Thinking history row", async () => {
+  it("preserves visible reasoning and applies the worked-row layout", async () => {
     const threadId = "thread-reasoning-work";
     const runId = "run-reasoning-work";
     const base = (sequence: number, seconds: number = sequence) => ({
@@ -1694,10 +2065,24 @@ describe("AgentChat lifecycle", () => {
     });
     const observable = observableController(snapshot(0));
     const tree = mount();
+    const workedForRowLayout = {
+      chevronSize: 12,
+      iconGap: 8,
+      marginBlockStart: -12,
+      fontSize: 13,
+      lineHeight: 16,
+      paddingBlock: 2,
+      paddingInline: 4,
+    };
+    const formatWorkedForDuration = (durationMs: number) =>
+      `${Math.round(durationMs / 1000)} seconds`;
     await tree.render(
-      <AgentKitProvider
+      <AgentKitRoot
         controller={observable.controller}
         threadId={threadId}
+        load="manual"
+        workedForRowLayout={workedForRowLayout}
+        formatWorkedForDuration={formatWorkedForDuration}
         registry={{
           activities: {
             reasoning: ({ value }) => (
@@ -1714,24 +2099,23 @@ describe("AgentChat lifecycle", () => {
         }}
       >
         <AgentKitChat composer={false} />
-      </AgentKitProvider>,
+      </AgentKitRoot>,
     );
-    const work = tree.container.querySelector<HTMLDetailsElement>(
+    const work = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     )!;
-    expect(work.open).toBe(false);
+    expect(
+      work.querySelector<HTMLElement>(".agentkit-activities-summary")?.style
+        .marginBlockStart,
+    ).toBe("-12px");
+    expect(work.dataset.open).toBe("false");
     expect(
       tree.container.querySelectorAll(".agentkit-activities"),
     ).toHaveLength(1);
     expect(tree.container.querySelectorAll("article")).toHaveLength(0);
-    expect(work.querySelectorAll("[data-thought]")).toHaveLength(2);
-    expect(work.querySelector("[data-thought]")?.textContent).toContain(
-      "First thought",
-    );
-    expect(
-      work.querySelector('[data-thought][data-thought$="assistant-2:0"]')
-        ?.textContent,
-    ).toContain("Second thought");
+    expect(work.querySelectorAll("[data-thought]")).toHaveLength(0);
+    expect(tree.container.textContent).not.toContain("First thought");
+    expect(tree.container.textContent).not.toContain("Second thought");
     expect(work.querySelector("[data-protocol-reasoning]")?.textContent).toBe(
       "Checking assumptions",
     );
@@ -1741,9 +2125,66 @@ describe("AgentChat lifecycle", () => {
     ).toBe("Searching documentation");
     expect(
       work.querySelector(
-        ".agentkit-activities-summary > .agentkit-summary-chevron",
+        ".agentkit-activities-summary > .agentkit-disclosure-chevron",
       ),
     ).not.toBeNull();
+    expect(
+      work
+        .querySelector<HTMLElement>(".agentkit-disclosure-summary")
+        ?.getAttribute("style"),
+    ).toContain("gap: 8px");
+    expect(
+      work.querySelector<HTMLElement>(".agentkit-disclosure-chevron")?.style
+        .width,
+    ).toBe("12px");
+    await tree.render(
+      <AgentKitRoot
+        controller={observable.controller}
+        threadId={threadId}
+        load="manual"
+        workedForRowLayout={workedForRowLayout}
+        formatWorkedForDuration={formatWorkedForDuration}
+        registry={{
+          activities: {
+            reasoning: ({ value }) => (
+              <span data-protocol-reasoning>{value.label}</span>
+            ),
+          },
+        }}
+        slots={{
+          reasoning: ({ value, active, resetKey }) => (
+            <span data-thought={resetKey} data-active={active}>
+              {value.text}
+            </span>
+          ),
+          workedForSummary: ({ label, open, current, layout }) => (
+            <span
+              data-work-summary
+              data-open={open}
+              data-icon-gap={layout?.iconGap}
+            >
+              <span>{label}</span>
+              <span data-work-chevron aria-hidden="true">
+                ›
+              </span>
+              {current}
+            </span>
+          ),
+        }}
+      >
+        <AgentKitChat composer={false} />
+      </AgentKitRoot>,
+    );
+    expect(work.querySelector("[data-work-summary]")?.textContent).toContain(
+      "Searching documentation",
+    );
+    expect(work.querySelector("[data-work-chevron]")).not.toBeNull();
+    expect(work.querySelector("[data-work-summary]")?.dataset.iconGap).toBe(
+      "8",
+    );
+    expect(
+      work.querySelector("[data-work-summary]")?.getAttribute("data-open"),
+    ).toBe("false");
     thread = reduceAgentEvent(thread, {
       ...base(8, 18),
       type: "message.completed",
@@ -1763,31 +2204,56 @@ describe("AgentChat lifecycle", () => {
     });
     await act(async () => observable.update(snapshot(1)));
     await flush();
-    expect(tree.container.querySelector(".agentkit-activities")).toBe(work);
-    expect(work.open).toBe(false);
-    expect(work.querySelector("summary")?.textContent).toBe("Worked for 18s");
-    expect(work.querySelector("[data-agentkit-current-activity]")).toBeNull();
+    // Once the reply finishes, its work moves onto the reply's footer line.
+    const settled = tree.container.querySelector<HTMLElement>(
+      ".agentkit-activities",
+    )!;
+    expect(settled.closest(".agentkit-message-actions")).not.toBeNull();
+    expect(settled.dataset.open).toBe("false");
+    expect(
+      settled.querySelector<HTMLElement>(".agentkit-disclosure-summary")
+        ?.textContent,
+    ).toBe("Worked for 18 seconds›");
+    expect(
+      settled.querySelector<HTMLElement>(".agentkit-disclosure-summary")?.style
+        .fontSize,
+    ).toBe("13px");
+    expect(
+      settled.querySelector<HTMLElement>(".agentkit-disclosure-summary")?.style
+        .lineHeight,
+    ).toBe("16px");
+    expect(
+      settled.querySelector("[data-agentkit-current-activity]"),
+    ).toBeNull();
     expect(tree.container.querySelectorAll("article")).toHaveLength(1);
     const answer = tree.container.querySelector(
       '[data-message-id="assistant-2"]',
     )!;
     expect(answer.textContent).toContain("Here is the answer.");
-    expect(answer.querySelector("[data-thought]")).toBeNull();
     expect(
-      work.compareDocumentPosition(answer) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).not.toBe(0);
-    expect(work.querySelectorAll("[data-thought]")).toHaveLength(2);
-    await act(async () => work.querySelector("summary")!.click());
-    expect(work.open).toBe(true);
-    expect(work.querySelectorAll("[data-thought]")).toHaveLength(2);
-    expect(work.querySelector("[data-protocol-reasoning]")?.textContent).toBe(
-      "Checking assumptions",
+      answer.querySelector(".agentkit-message-content [data-thought]"),
+    ).toBeNull();
+    expect(settled.closest('[data-message-id="assistant-2"]')).toBe(answer);
+    expect(settled.querySelectorAll("[data-thought]")).toHaveLength(0);
+    await act(async () =>
+      settled
+        .querySelector<HTMLElement>(".agentkit-disclosure-summary")!
+        .click(),
     );
-    expect(work.textContent).toContain("First thought");
-    expect(work.textContent).toContain("Second thought");
-    expect(work.textContent).not.toContain("Hidden thought");
-    await act(async () => work.querySelector("summary")!.click());
-    expect(work.open).toBe(false);
+    expect(settled.dataset.open).toBe("true");
+    expect(settled.querySelectorAll("[data-thought]")).toHaveLength(0);
+    expect(
+      settled.querySelector("[data-protocol-reasoning]")?.textContent,
+    ).toBe("Checking assumptions");
+    expect(settled.textContent).not.toContain("First thought");
+    expect(settled.textContent).not.toContain("Second thought");
+    expect(settled.textContent).not.toContain("Hidden thought");
+    await act(async () =>
+      settled
+        .querySelector<HTMLElement>(".agentkit-disclosure-summary")!
+        .click(),
+    );
+    expect(settled.dataset.open).toBe("false");
   });
 
   it("shows localized Thinking before the first activity arrives", async () => {
@@ -1833,7 +2299,7 @@ describe("AgentChat lifecycle", () => {
       )?.textContent,
     ).toBe("Thinking in Spanish");
     expect(tree.container.textContent).not.toContain("Working for");
-    const work = tree.container.querySelector<HTMLDetailsElement>(
+    const work = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     );
     expect(work?.dataset.expandable).toBe("false");
@@ -1992,10 +2458,13 @@ describe("AgentChat lifecycle", () => {
       </AgentKitProvider>,
     );
 
-    const work = tree.container.querySelector<HTMLDetailsElement>(
+    const work = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     );
-    expect(work?.querySelector("summary")?.textContent).toBe("Worked for 1s");
+    expect(
+      work?.querySelector<HTMLElement>(".agentkit-disclosure-summary")
+        ?.textContent,
+    ).toBe("Worked for 1s");
     expect(work?.hasAttribute("data-running")).toBe(false);
     expect(work?.querySelector("[data-agentkit-current-activity]")).toBeNull();
     await tree.unmount();
@@ -2050,14 +2519,15 @@ describe("AgentChat lifecycle", () => {
           <AgentKitChat composer={false} />
         </AgentKitProvider>,
       );
-      const work = tree.container.querySelector<HTMLDetailsElement>(
+      const work = tree.container.querySelector<HTMLElement>(
         ".agentkit-activities",
       );
       expect(work).not.toBeNull();
-      expect(work?.open).toBe(false);
-      expect(work?.querySelector("summary")?.textContent).toBe(
-        "Worked for 18s",
-      );
+      expect(work?.dataset.open).toBe("false");
+      expect(
+        work?.querySelector<HTMLElement>(".agentkit-disclosure-summary")
+          ?.textContent,
+      ).toBe("Worked for 18s");
       expect(work?.textContent).toContain("Reviewing the request");
       expect(work?.textContent).not.toContain("Thinking");
       expect(tree.container.querySelector(".agentkit-reasoning")).toBeNull();
@@ -2104,11 +2574,15 @@ describe("AgentChat lifecycle", () => {
         <AgentKitChat composer={false} />
       </AgentKitProvider>,
     );
-    const work = tree.container.querySelector<HTMLDetailsElement>(
+    const work = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     )!;
-    expect(work.open).toBe(false);
-    expect(work.querySelector("summary")?.textContent).toBe("Worked");
+    expect(work.dataset.open).toBe("false");
+    // Snapshot reasoning has no events, so its duration is unknown.
+    expect(
+      work.querySelector<HTMLElement>(".agentkit-disclosure-summary")
+        ?.textContent,
+    ).toBe("Worked");
     expect(work.textContent).toContain("Earlier thought");
     expect(work.textContent).not.toContain("Thinking");
     expect(work.querySelector(".agentkit-reasoning")).toBeNull();
@@ -2229,7 +2703,7 @@ describe("AgentChat lifecycle", () => {
       </AgentKitProvider>,
     );
 
-    const work = tree.container.querySelector<HTMLDetailsElement>(
+    const work = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     );
     expect(
@@ -2241,7 +2715,7 @@ describe("AgentChat lifecycle", () => {
         ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
 
-    const timeline = work?.querySelector(".agentkit-activities-list");
+    const timeline = work?.querySelector(".agentkit-work-steps");
     expect(timeline?.querySelector("[data-activity-bucket]")).toBeNull();
     const timelineText = timeline?.textContent ?? "";
     expect(timelineText.indexOf("Claude Sonnet 5")).toBeLessThan(
@@ -2254,14 +2728,18 @@ describe("AgentChat lifecycle", () => {
     ).find(
       (row) =>
         row.querySelector(".agentkit-activity-label")?.textContent ===
-        "Update Slide",
+        "Update slide",
     );
-    expect(failedToolRow?.textContent).not.toContain(
-      "slide_content_edit_failed",
-    );
+    expect(
+      failedToolRow
+        ?.querySelector(".agentkit-activity-summary")
+        ?.getAttribute("hidden"),
+    ).toBe("until-found");
     await act(async () => {
       failedToolRow
-        ?.querySelector<HTMLElement>(".agentkit-activity-disclosure")
+        ?.querySelector<HTMLElement>(
+          ".agentkit-activity-row > .agentkit-disclosure-summary",
+        )
         ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     });
     expect(
@@ -2393,54 +2871,55 @@ describe("AgentChat lifecycle", () => {
         await Promise.resolve();
       });
 
-      const work = tree.container.querySelector<HTMLDetailsElement>(
+      const work = tree.container.querySelector<HTMLElement>(
         ".agentkit-activities",
       );
-      const cluster = work?.querySelector<HTMLDetailsElement>(
-        ".agentkit-activity-cluster",
-      );
+      const cluster = work?.querySelector<HTMLElement>(".agentkit-work-group");
       expect(
         work?.querySelector(".agentkit-activities-summary")?.textContent,
       ).toBe("Reviewing results");
-      expect(work?.open).toBe(false);
+      expect(work?.dataset.open).toBe("false");
       expect(
         work?.querySelector("[data-agentkit-current-activity]")?.textContent,
       ).toBe("Reviewing results");
       expect(work?.querySelector(".agentkit-activities-count")).toBeNull();
-      const timeline = work?.querySelector(".agentkit-activities-list");
+      const timeline = work?.querySelector(".agentkit-work-steps");
       expect(timeline?.querySelector("[data-activity-bucket]")).toBeNull();
+      // One untitled step: activities of one kind group together, in the
+      // order each first appeared.
+      expect(timeline?.children).toHaveLength(1);
       expect(
         Array.from(
-          timeline?.children ?? [],
+          timeline?.querySelectorAll(".agentkit-work-groups > li") ?? [],
           (row) => row.querySelector(".agentkit-activity-label")?.textContent,
         ),
       ).toEqual([
         "Docs search",
         "Updating slide",
-        "Docs search",
         "Reading a file",
         "Reviewing results",
       ]);
       expect(timeline?.textContent).not.toContain("Contacting model");
-      expect(cluster?.open).toBe(false);
-      expect(cluster?.querySelector("summary")?.textContent).toContain(
-        "Docs search×2",
-      );
+      expect(cluster?.dataset.open).toBe("false");
+      expect(
+        cluster?.querySelector<HTMLElement>(".agentkit-disclosure-summary")
+          ?.textContent,
+      ).toContain("Docs search×3");
       expect(
         cluster?.querySelectorAll(".agentkit-activity-cluster-items > *"),
-      ).toHaveLength(2);
+      ).toHaveLength(3);
       await act(async () => {
         work
           ?.querySelector<HTMLElement>(".agentkit-activities-summary")
           ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
       });
-      expect(work?.open).toBe(true);
+      expect(work?.dataset.open).toBe("true");
       await act(async () => {
         cluster
-          ?.querySelector<HTMLElement>("summary")
+          ?.querySelector<HTMLElement>(".agentkit-disclosure-summary")
           ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
       });
-      expect(cluster?.open).toBe(true);
+      expect(cluster?.dataset.open).toBe("true");
       expect(
         timeline?.querySelectorAll('[data-status="completed"]'),
       ).toHaveLength(4);
@@ -2451,9 +2930,14 @@ describe("AgentChat lifecycle", () => {
       await act(async () => {
         vi.advanceTimersByTime(1_000);
       });
-      expect(
-        work?.querySelector(".agentkit-activities-summary")?.textContent,
-      ).toBe("Reviewing results");
+      const summary = work?.querySelector<HTMLElement>(
+        ".agentkit-activities-summary",
+      );
+      expect(summary?.textContent).toBe("Working");
+      expect(work?.textContent.match(/Reviewing results/g)).toHaveLength(1);
+      await act(async () => summary?.click());
+      expect(work?.dataset.open).toBe("false");
+      expect(summary?.textContent).toBe("Reviewing results");
     } finally {
       vi.useRealTimers();
     }
@@ -2521,13 +3005,13 @@ describe("AgentChat lifecycle", () => {
       </AgentKitProvider>,
     );
 
-    const timeline = tree.container.querySelector(".agentkit-activities-list");
+    const timeline = tree.container.querySelector(".agentkit-work-steps");
     expect(timeline?.tagName).toBe("OL");
     expect(timeline?.getAttribute("role")).toBe("list");
     expect(timeline?.getAttribute("aria-label")).toBe("Agent activity");
     expect(
       Array.from(
-        timeline?.children ?? [],
+        timeline?.querySelectorAll(".agentkit-work-groups > li") ?? [],
         (row) => row.querySelector(".agentkit-activity-label")?.textContent,
       ),
     ).toEqual(["Run A first", "Run A second", "Run B first"]);
@@ -2569,7 +3053,7 @@ describe("AgentChat lifecycle", () => {
       </AgentKitProvider>,
     );
 
-    const work = tree.container.querySelector<HTMLDetailsElement>(
+    const work = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     );
     expect(work?.dataset.expandable).toBe("false");
@@ -2626,12 +3110,12 @@ describe("AgentChat lifecycle", () => {
   it("shares integration badges between current work and history without mixing providers", async () => {
     const threadId = "thread-tool-sources";
     const runId = "run-tool-sources";
-    const tools: AgentToolCall[] = ["slack", "slack", "gong", "figma"].map(
+    const tools: AgentToolCall[] = ["slack", "slack", "gong", "files"].map(
       (provider, index) => ({
         id: `tool-${index}`,
         name: "provider-api-request",
         input: { provider },
-        status: provider === "figma" ? "running" : "completed",
+        status: provider === "files" ? "running" : "completed",
       }),
     );
     const thread = {
@@ -2680,26 +3164,29 @@ describe("AgentChat lifecycle", () => {
         <AgentActivityGroup runId={runId} />
       </AgentKitProvider>,
     );
-    const work = tree.container.querySelector<HTMLDetailsElement>(
+    const work = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     );
-    expect(work?.open).toBe(false);
+    expect(work?.dataset.open).toBe("false");
     expect(
       work?.querySelector(
-        '[data-agentkit-current-activity] [data-source-id="figma"]',
+        '.agentkit-activities-summary > .agentkit-trace-line > .agentkit-disclosure-icon-slot [data-source-id="files"]',
       ),
     ).not.toBeNull();
-    const clusters = work?.querySelectorAll(".agentkit-activity-cluster");
+    const clusters = work?.querySelectorAll(".agentkit-work-group");
     expect(clusters).toHaveLength(1);
     expect(
-      clusters?.[0]?.querySelector('summary [data-source-id="slack"]'),
+      clusters?.[0]?.querySelector(
+        ':scope > .agentkit-work-group-row [data-source-id="slack"]',
+      ),
     ).not.toBeNull();
-    expect(clusters?.[0]?.querySelector("summary")?.textContent).toContain(
-      "×2",
-    );
+    expect(
+      clusters?.[0]?.querySelector<HTMLElement>(".agentkit-disclosure-summary")
+        ?.textContent,
+    ).toContain("×2");
     expect(clusters?.[0]?.querySelector('[data-source-id="gong"]')).toBeNull();
     expect(
-      work?.querySelector('.agentkit-activities-list [data-source-id="gong"]'),
+      work?.querySelector('.agentkit-work-steps [data-source-id="gong"]'),
     ).not.toBeNull();
     await tree.unmount();
   });
@@ -2812,12 +3299,16 @@ describe("AgentChat lifecycle", () => {
       </AgentKitProvider>,
     );
 
-    const cluster = tree.container.querySelector(".agentkit-activity-cluster");
+    const cluster = tree.container.querySelector(".agentkit-work-group");
     expect(
-      cluster?.querySelector("summary .agentkit-agent-name")?.textContent,
+      cluster?.querySelector(
+        ":scope > .agentkit-work-group-row .agentkit-agent-name",
+      )?.textContent,
     ).toBe("Assistant");
     expect(
-      cluster?.querySelector("summary .agentkit-object-label")?.textContent,
+      cluster?.querySelector(
+        ":scope > .agentkit-work-group-row .agentkit-object-label",
+      )?.textContent,
     ).toBe("Source Agent");
     expect(
       cluster?.querySelector(
@@ -2825,20 +3316,25 @@ describe("AgentChat lifecycle", () => {
       )?.textContent,
     ).toBe("Source Agent");
 
-    const interactionRow = tree.container.querySelector(
-      ".agentkit-agent-interaction",
+    const step = tree.container.querySelector<HTMLElement>(
+      '.agentkit-subagent-step[data-agent-id="actor-agent"]',
     );
+    expect(
+      step?.querySelector(
+        ":scope > .agentkit-activity-row > .agentkit-object .agentkit-object-label",
+      )?.textContent,
+    ).toBe("Source Agent");
+    expect(tree.container.querySelector(".agentkit-task-row")).toBeNull();
+    await act(async () =>
+      step?.querySelector<HTMLElement>(".agentkit-disclosure-summary")?.click(),
+    );
+    const interactionRow = step?.querySelector(".agentkit-agent-interaction");
     expect(
       interactionRow?.querySelector(".agentkit-agent-interaction-label")
         ?.textContent,
     ).toBe("Working");
     expect(
       interactionRow?.querySelector(".agentkit-object-label")?.textContent,
-    ).toBe("Source Agent");
-
-    expect(
-      tree.container.querySelector(".agentkit-task-row .agentkit-object-label")
-        ?.textContent,
     ).toBe("Source Agent");
     const uuidActivity = Array.from(
       tree.container.querySelectorAll<HTMLElement>(".agentkit-activity-item"),
@@ -2921,7 +3417,7 @@ describe("AgentChat lifecycle", () => {
       </AgentKitProvider>,
     );
 
-    const work = tree.container.querySelector<HTMLDetailsElement>(
+    const work = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     );
     const genericResult = tree.container.querySelector(
@@ -2930,14 +3426,246 @@ describe("AgentChat lifecycle", () => {
     const richResult = tree.container.querySelector(
       '[data-testid="rich-tool-result"]',
     );
-    expect(work?.open).toBe(false);
-    expect(genericResult?.closest("details")).toBe(work);
-    expect(richResult?.closest("details")).toBeNull();
+    expect(work?.dataset.open).toBe("false");
+    expect(genericResult?.closest(".agentkit-activities")).toBe(work);
+    expect(richResult?.closest(".agentkit-activities")).toBeNull();
     expect(
       tree.container
         .querySelector("[data-agentkit-tool-results]")
         ?.contains(richResult),
     ).toBe(true);
+    await tree.unmount();
+  });
+
+  it("lists reads shown as result cards in the sources line", async () => {
+    const threadId = "thread-sources-with-cards";
+    const runId = "run-sources-with-cards";
+    const read: AgentToolCall = {
+      id: "tool-read",
+      name: "get-document",
+      input: { id: "d1" },
+      output: { id: "d1", title: "Launch plan", deepLink: "/page/d1" },
+      status: "completed",
+    };
+    const missing: AgentToolCall = {
+      id: "tool-missing",
+      name: "get-document",
+      input: { id: "d2" },
+      output: 'Error running get-document: Document "d2" not found',
+      status: "failed",
+    };
+    const thread = {
+      ...createAgentThreadState(threadId),
+      tools: { [read.id]: read, [missing.id]: missing },
+      events: [read, missing].map(
+        (tool, index): AgentEvent => ({
+          id: `event-${tool.id}`,
+          threadId,
+          runId,
+          sequence: index + 1,
+          occurredAt: `2026-08-31T00:00:0${index + 1}.000Z`,
+          type: "tool.started",
+          toolCall: { ...tool, status: "running" },
+        }),
+      ),
+      runs: {
+        [runId]: {
+          id: runId,
+          status: "completed" as const,
+          lastSequence: 2,
+          startedAt: "2026-08-31T00:00:00.000Z",
+          completedAt: "2026-08-31T00:00:03.000Z",
+        },
+      },
+    };
+    const observable = observableController({
+      connection: "connected",
+      capabilities: {},
+      capabilitiesStatus: "ready",
+      threads: { [threadId]: thread },
+      revision: 0,
+    });
+    const tree = mount();
+    const DocumentCard = ({ value }: { value: AgentToolCall }) => (
+      <div data-testid="document-card">{value.id}</div>
+    );
+
+    await tree.render(
+      <AgentKitProvider
+        controller={observable.controller}
+        threadId={threadId}
+        registry={{ tools: { "get-document": DocumentCard } }}
+      >
+        <AgentActivityGroup runId={runId} />
+      </AgentKitProvider>,
+    );
+
+    const sources = tree.container.querySelector<HTMLElement>(
+      "[data-agentkit-work-sources]",
+    );
+    expect(
+      tree.container.querySelectorAll('[data-testid="document-card"]'),
+    ).toHaveLength(2);
+    expect(sources?.textContent).toContain("Launch plan");
+    const list = sources?.querySelector(".agentkit-sources-list");
+    expect(list?.hasAttribute("data-an-block")).toBe(true);
+    expect(list?.querySelector("a")?.getAttribute("href")).toBe("/page/d1");
+    expect(
+      sources?.querySelector(".agentkit-work-source-failure-reason")
+        ?.textContent,
+    ).toBe('Document "d2" not found');
+    await tree.unmount();
+  });
+
+  it("shows a failure's whole reason and cuts a long name", async () => {
+    const threadId = "thread-sources-long-failure";
+    const runId = "run-sources-long-failure";
+    const query = "quarterly revenue by region and product line ".repeat(5);
+    const reason =
+      "The workspace search index is rebuilding after the nightly import and accepts queries again once every shared folder has been indexed";
+    const search: AgentToolCall = {
+      id: "tool-search",
+      name: "search-records",
+      input: { query },
+      output: `Error running search-records: ${reason}`,
+      status: "failed",
+    };
+    const emoji = `${"a".repeat(79)}😀 and more`;
+    const notes: AgentToolCall = {
+      id: "tool-notes",
+      name: "search-notes",
+      input: { query: emoji },
+      output: `Error running search-notes: ${reason}`,
+      status: "failed",
+    };
+    const thread = {
+      ...createAgentThreadState(threadId),
+      tools: { [search.id]: search, [notes.id]: notes },
+      events: [search, notes].map(
+        (tool, index): AgentEvent => ({
+          id: `event-${tool.id}`,
+          threadId,
+          runId,
+          sequence: index + 1,
+          occurredAt: `2026-08-31T00:00:0${index + 1}.000Z`,
+          type: "tool.started",
+          toolCall: { ...tool, status: "running" },
+        }),
+      ),
+      runs: {
+        [runId]: {
+          id: runId,
+          status: "completed" as const,
+          lastSequence: 2,
+          startedAt: "2026-08-31T00:00:00.000Z",
+          completedAt: "2026-08-31T00:00:02.000Z",
+        },
+      },
+    };
+    const observable = observableController({
+      connection: "connected",
+      capabilities: {},
+      capabilitiesStatus: "ready",
+      threads: { [threadId]: thread },
+      revision: 0,
+    });
+    const tree = mount();
+
+    await tree.render(
+      <AgentKitProvider controller={observable.controller} threadId={threadId}>
+        <AgentActivityGroup runId={runId} />
+      </AgentKitProvider>,
+    );
+
+    const failure = tree.container.querySelector(
+      "[data-agentkit-work-sources] .agentkit-work-source-failure",
+    );
+    const name = query.trim().slice(0, 80).trimEnd();
+    expect(
+      Array.from(
+        tree.container.querySelectorAll(
+          "[data-agentkit-work-sources] .agentkit-work-source-failure-label",
+        ),
+        (label) => label.textContent,
+      ),
+    ).toEqual([
+      `Couldn't search for ${name}…`,
+      `Couldn't search for ${"a".repeat(79)}😀…`,
+    ]);
+    expect(
+      failure?.querySelector(".agentkit-work-source-failure-reason")
+        ?.textContent,
+    ).toBe(reason);
+    await tree.unmount();
+  });
+
+  it("drops a failed read that a later segment of the run reads", async () => {
+    const threadId = "thread-sources-later-segment";
+    const runId = "run-sources-later-segment";
+    const missing: AgentToolCall = {
+      id: "tool-missing",
+      name: "get-document",
+      input: { id: "d2" },
+      output: "Error running get-document: Timed out",
+      status: "failed",
+    };
+    const retry: AgentToolCall = {
+      id: "tool-retry",
+      name: "get-document",
+      input: { id: "d2" },
+      output: { id: "d2", title: "Pricing" },
+      status: "completed",
+    };
+    const thread = {
+      ...createAgentThreadState(threadId),
+      tools: { [missing.id]: missing, [retry.id]: retry },
+      events: [missing, retry].map(
+        (tool, index): AgentEvent => ({
+          id: `event-${tool.id}`,
+          threadId,
+          runId,
+          sequence: index + 1,
+          occurredAt: `2026-08-31T00:00:0${index + 1}.000Z`,
+          type: "tool.started",
+          toolCall: { ...tool, status: "running" },
+        }),
+      ),
+      runs: {
+        [runId]: {
+          id: runId,
+          status: "completed" as const,
+          lastSequence: 2,
+          startedAt: "2026-08-31T00:00:00.000Z",
+          completedAt: "2026-08-31T00:00:03.000Z",
+        },
+      },
+    };
+    const observable = observableController({
+      connection: "connected",
+      capabilities: {},
+      capabilitiesStatus: "ready",
+      threads: { [threadId]: thread },
+      revision: 0,
+    });
+    const tree = mount();
+
+    await tree.render(
+      <AgentKitProvider controller={observable.controller} threadId={threadId}>
+        <div data-testid="first">
+          <AgentActivityGroup runId={runId} throughSequence={1} />
+        </div>
+        <div data-testid="second">
+          <AgentActivityGroup runId={runId} afterSequence={1} />
+        </div>
+      </AgentKitProvider>,
+    );
+
+    const first = tree.container.querySelector('[data-testid="first"]');
+    const second = tree.container.querySelector('[data-testid="second"]');
+    expect(first?.querySelector(".agentkit-work-source-failure")).toBeNull();
+    expect(
+      second?.querySelector("[data-agentkit-work-sources]")?.textContent,
+    ).toContain("Pricing");
     await tree.unmount();
   });
 
@@ -2989,20 +3717,26 @@ describe("AgentChat lifecycle", () => {
         <AgentKitChat composer={false} />
       </AgentKitProvider>,
     );
-    const work = tree.container.querySelector<HTMLDetailsElement>(
+    const work = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     );
     expect(tree.container.querySelector(".agentkit-run-failure")).toBeNull();
-    expect(work?.open).toBe(false);
-    expect(work?.querySelector(".agentkit-activity-summary")).toBeNull();
-    await act(async () => work?.querySelector("summary")?.click());
-    expect(work?.open).toBe(true);
+    expect(work?.dataset.open).toBe("false");
+    expect(
+      work?.querySelector(".agentkit-activity-summary")?.getAttribute("hidden"),
+    ).toBe("until-found");
+    await act(async () =>
+      work?.querySelector<HTMLElement>(".agentkit-disclosure-summary")?.click(),
+    );
+    expect(work?.dataset.open).toBe("true");
     const failedTool = work?.querySelector(
       '.agentkit-activity-item[data-status="failed"]',
     );
-    expect(failedTool?.textContent).not.toContain(
-      "The file could not be saved.",
-    );
+    expect(
+      failedTool
+        ?.querySelector(".agentkit-activity-summary")
+        ?.getAttribute("hidden"),
+    ).toBe("until-found");
     await act(async () => failedTool?.querySelector("button")?.click());
     expect(
       failedTool?.querySelector(".agentkit-activity-summary")?.textContent,
@@ -3054,16 +3788,18 @@ describe("AgentChat lifecycle", () => {
       </AgentKitProvider>,
     );
 
-    const work = tree.container.querySelector<HTMLDetailsElement>(
+    const work = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     );
-    await act(async () => work?.querySelector("summary")?.click());
+    await act(async () =>
+      work?.querySelector<HTMLElement>(".agentkit-disclosure-summary")?.click(),
+    );
     const row = Array.from(
       work?.querySelectorAll<HTMLElement>(".agentkit-activity-item") ?? [],
     ).find(
       (item) =>
         item.querySelector(".agentkit-activity-label")?.textContent ===
-        "Read File",
+        "Read file",
     );
     expect(row?.textContent).not.toContain(internalId);
     await act(async () => row?.querySelector("button")?.click());
@@ -3078,7 +3814,7 @@ describe("AgentChat lifecycle", () => {
       "Result",
     ]);
     expect(
-      details.every((detail) => detail.getAttribute("role") === "region"),
+      details.every((detail) => detail.getAttribute("role") === "group"),
     ).toBe(true);
     expect(details.every((detail) => detail.tabIndex === 0)).toBe(true);
     expect(details[0]?.textContent).toContain("[Identifier hidden]");
@@ -3091,6 +3827,286 @@ describe("AgentChat lifecycle", () => {
     expect(details[1]?.textContent).toContain("[Content omitted]");
     expect(details[1]?.textContent).not.toContain(internalId);
     expect(details[1]?.textContent).not.toContain("beyond preview");
+    await tree.unmount();
+  });
+
+  it("shows a code tool's source as code and its other arguments beside it", async () => {
+    const threadId = "thread-tool-source";
+    const runId = "run-tool-source";
+    const internalId = "550e8400-e29b-41d4-a716-446655440000";
+    const code = `const id = "${internalId}";\nconsole.log(id);`;
+    const thread = reduceAgentEvent(createAgentThreadState(threadId), {
+      id: "event-run-code",
+      threadId,
+      runId,
+      sequence: 1,
+      occurredAt: "2026-10-01T00:00:00.000Z",
+      type: "tool.updated",
+      toolCall: {
+        id: "tool-run-code",
+        name: "run-code",
+        status: "completed",
+        input: { code, timeoutMs: 120_000, background: false },
+        output: "stdout:\nok",
+      },
+    });
+    const { controller } = observableController({
+      connection: "connected",
+      capabilities: {},
+      capabilitiesStatus: "ready",
+      threads: { [threadId]: thread },
+      revision: 0,
+    });
+    const tree = mount();
+    await tree.render(
+      <AgentKitProvider controller={controller} threadId={threadId}>
+        <AgentActivityGroup runId={runId} />
+      </AgentKitProvider>,
+    );
+    const work = tree.container.querySelector<HTMLElement>(
+      ".agentkit-activities",
+    );
+    await act(async () =>
+      work?.querySelector<HTMLElement>(".agentkit-disclosure-summary")?.click(),
+    );
+    const row = work?.querySelector<HTMLElement>(".agentkit-activity-item");
+    await act(async () => row?.querySelector("button")?.click());
+
+    const input = row?.querySelector<HTMLPreElement>(
+      ".agentkit-activity-summary-value[aria-label='Input']",
+    );
+    expect(input?.textContent).toBe('const id = "";\nconsole.log(id);');
+    const options = Array.from(
+      row?.querySelectorAll(".agentkit-activity-tool-options > div") ?? [],
+      (option) => option.textContent,
+    );
+    expect(options).toEqual(["timeoutMs120000", "backgroundfalse"]);
+    await tree.unmount();
+  });
+
+  it("keeps a short code argument in the JSON input", async () => {
+    const threadId = "thread-tool-short-code";
+    const runId = "run-tool-short-code";
+    const thread = reduceAgentEvent(createAgentThreadState(threadId), {
+      id: "event-lookup",
+      threadId,
+      runId,
+      sequence: 1,
+      occurredAt: "2026-10-01T00:00:00.000Z",
+      type: "tool.updated",
+      toolCall: {
+        id: "tool-lookup",
+        name: "lookup-country",
+        status: "completed",
+        input: { code: "US" },
+        output: "United States",
+      },
+    });
+    const { controller } = observableController({
+      connection: "connected",
+      capabilities: {},
+      capabilitiesStatus: "ready",
+      threads: { [threadId]: thread },
+      revision: 0,
+    });
+    const tree = mount();
+    await tree.render(
+      <AgentKitProvider controller={controller} threadId={threadId}>
+        <AgentActivityGroup runId={runId} />
+      </AgentKitProvider>,
+    );
+    const work = tree.container.querySelector<HTMLElement>(
+      ".agentkit-activities",
+    );
+    await act(async () =>
+      work?.querySelector<HTMLElement>(".agentkit-disclosure-summary")?.click(),
+    );
+    const row = work?.querySelector<HTMLElement>(".agentkit-activity-item");
+    await act(async () => row?.querySelector("button")?.click());
+    expect(
+      row?.querySelector(".agentkit-activity-summary-value[aria-label='Input']")
+        ?.textContent,
+    ).toContain('"code": "US"');
+    await tree.unmount();
+  });
+
+  it.each([
+    {
+      name: "a result that is only a stack replaces the raw result",
+      output: "TypeError: boom\n    at run (/work/app.js:3:9)",
+      keepsResult: false,
+    },
+    {
+      name: "a stack inside other output sits above the raw result",
+      output:
+        "stdout:\nstarting\n\nstderr:\nTypeError: boom\n    at run (/work/app.js:3:9)",
+      keepsResult: true,
+    },
+  ])("$name", async ({ output, keepsResult }) => {
+    const threadId = "thread-tool-stack";
+    const runId = "run-tool-stack";
+    const thread = reduceAgentEvent(createAgentThreadState(threadId), {
+      id: "event-run-code-stack",
+      threadId,
+      runId,
+      sequence: 1,
+      occurredAt: "2026-10-01T00:00:00.000Z",
+      type: "tool.updated",
+      toolCall: {
+        id: "tool-run-code-stack",
+        name: "run-code",
+        status: "completed",
+        input: { code: "run();" },
+        output,
+      },
+    });
+    const { controller } = observableController({
+      connection: "connected",
+      capabilities: {},
+      capabilitiesStatus: "ready",
+      threads: { [threadId]: thread },
+      revision: 0,
+    });
+    const tree = mount();
+    await tree.render(
+      <AgentKitProvider controller={controller} threadId={threadId}>
+        <AgentActivityGroup runId={runId} />
+      </AgentKitProvider>,
+    );
+    const work = tree.container.querySelector<HTMLElement>(
+      ".agentkit-activities",
+    );
+    await act(async () =>
+      work?.querySelector<HTMLElement>(".agentkit-disclosure-summary")?.click(),
+    );
+    const row = work?.querySelector<HTMLElement>(".agentkit-activity-item");
+    await act(async () => row?.querySelector("button")?.click());
+
+    const stack = row?.querySelector(".agentkit-stack-trace");
+    expect(stack?.querySelector(".agentkit-trace-title")?.textContent).toBe(
+      "TypeError: boom",
+    );
+    expect(
+      stack
+        ?.querySelector("button.agentkit-disclosure-summary")
+        ?.getAttribute("aria-expanded"),
+    ).toBe("true");
+    expect(
+      row?.querySelector(
+        ".agentkit-activity-summary-value[aria-label='Result']",
+      ) !== null,
+    ).toBe(keepsResult);
+    await tree.unmount();
+  });
+
+  it("renders a coding tool's file edit as a file change", async () => {
+    const threadId = "thread-edit";
+    const runId = "run-edit";
+    const thread = reduceAgentEvent(createAgentThreadState(threadId), {
+      id: "event-edit",
+      threadId,
+      runId,
+      sequence: 1,
+      occurredAt: "2026-10-01T00:00:00.000Z",
+      type: "tool.updated",
+      toolCall: {
+        id: "tool-edit",
+        name: "edit",
+        status: "completed",
+        input: { filePath: "src/app.ts" },
+        output: "Edited src/app.ts",
+        metadata: {
+          toolKind: "edit",
+          filePath: "src/app.ts",
+          oldText: "a",
+          newText: "b",
+        },
+      },
+    });
+    const { controller } = observableController({
+      connection: "connected",
+      capabilities: {},
+      capabilitiesStatus: "ready",
+      threads: { [threadId]: thread },
+      revision: 0,
+    });
+    const tree = mount();
+    await tree.render(
+      <AgentKitProvider controller={controller} threadId={threadId}>
+        <AgentActivityGroup runId={runId} />
+      </AgentKitProvider>,
+    );
+    const work = tree.container.querySelector<HTMLElement>(
+      ".agentkit-activities",
+    );
+    await act(async () =>
+      work?.querySelector<HTMLElement>(".agentkit-disclosure-summary")?.click(),
+    );
+    const change = work?.querySelector<HTMLElement>(
+      ".agentkit-activity-item > .agentkit-file-change",
+    );
+    expect(
+      change?.querySelector("[data-agent-file-change-path]")?.textContent,
+    ).toBe("src/app.ts");
+    expect(
+      change?.querySelector("[data-agent-file-change-stats]")?.textContent,
+    ).toBe("+1−1");
+    await tree.unmount();
+  });
+
+  it("renders a shell command call as a terminal with its streamed output", async () => {
+    const threadId = "thread-bash";
+    const runId = "run-bash";
+    const thread = reduceAgentEvent(createAgentThreadState(threadId), {
+      id: "event-bash",
+      threadId,
+      runId,
+      sequence: 1,
+      occurredAt: "2026-10-01T00:00:00.000Z",
+      type: "tool.updated",
+      toolCall: {
+        id: "tool-bash",
+        name: "bash",
+        status: "completed",
+        input: { command: "pnpm test" },
+        output: "x".repeat(3_000),
+        metadata: {
+          toolKind: "bash",
+          command: "pnpm test",
+          cwd: "/work",
+          exitCode: 1,
+        },
+      },
+    });
+    const { controller } = observableController({
+      connection: "connected",
+      capabilities: {},
+      capabilitiesStatus: "ready",
+      threads: { [threadId]: thread },
+      revision: 0,
+    });
+    const tree = mount();
+    await tree.render(
+      <AgentKitProvider controller={controller} threadId={threadId}>
+        <AgentActivityGroup runId={runId} />
+      </AgentKitProvider>,
+    );
+    const work = tree.container.querySelector<HTMLElement>(
+      ".agentkit-activities",
+    );
+    await act(async () =>
+      work?.querySelector<HTMLElement>(".agentkit-disclosure-summary")?.click(),
+    );
+    const terminal = work?.querySelector<HTMLElement>(
+      ".agentkit-activity-item > .agentkit-terminal",
+    );
+    expect(terminal?.dataset.status).toBe("failed");
+    expect(
+      terminal?.querySelector(".agentkit-terminal-command")?.textContent,
+    ).toBe("pnpm test");
+    await act(async () => terminal?.querySelector("button")?.click());
+    // Command output is not cut at the 2,000-character tool preview.
+    expect(terminal?.querySelector("pre")?.textContent).toHaveLength(3_000);
     await tree.unmount();
   });
 
@@ -3148,10 +4164,12 @@ describe("AgentChat lifecycle", () => {
       </AgentKitProvider>,
     );
 
-    const work = tree.container.querySelector<HTMLDetailsElement>(
+    const work = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     );
-    await act(async () => work?.querySelector("summary")?.click());
+    await act(async () =>
+      work?.querySelector<HTMLElement>(".agentkit-disclosure-summary")?.click(),
+    );
     const row = tree.container.querySelector<HTMLElement>(
       ".agentkit-activity-item",
     );
@@ -3241,17 +4259,17 @@ describe("AgentChat lifecycle", () => {
       </AgentKitProvider>,
     );
 
-    const work = tree.container.querySelector<HTMLDetailsElement>(
+    const work = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     );
     expect(
       work?.querySelectorAll(
-        ".agentkit-activity-cluster summary .agentkit-object-label",
+        ".agentkit-work-group > .agentkit-work-group-row .agentkit-object-label",
       ),
     ).toHaveLength(1);
     expect(
       work?.querySelector(
-        ".agentkit-activity-cluster summary .agentkit-object-label",
+        ".agentkit-work-group > .agentkit-work-group-row .agentkit-object-label",
       )?.textContent,
     ).toBe("Different source agent");
     const privateRow = Array.from(
@@ -3321,16 +4339,18 @@ describe("AgentChat lifecycle", () => {
       </AgentKitProvider>,
     );
 
-    const work = tree.container.querySelector<HTMLDetailsElement>(
+    const work = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     );
-    await act(async () => work?.querySelector("summary")?.click());
+    await act(async () =>
+      work?.querySelector<HTMLElement>(".agentkit-disclosure-summary")?.click(),
+    );
     const row = Array.from(
       tree.container.querySelectorAll<HTMLElement>(".agentkit-activity-item"),
     ).find(
       (item) =>
         item.querySelector(".agentkit-activity-label")?.textContent ===
-        "Read File",
+        "Read file",
     );
     await act(async () => row?.querySelector("button")?.click());
     const result = row?.querySelectorAll<HTMLPreElement>(
@@ -3372,16 +4392,18 @@ describe("AgentChat lifecycle", () => {
         </AgentKitProvider>,
       );
     await render("thread-a");
-    const first = tree.container.querySelector<HTMLDetailsElement>(
+    const first = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     )!;
-    await act(async () => first.querySelector("summary")!.click());
-    expect(first.open).toBe(true);
+    await act(async () =>
+      first.querySelector<HTMLElement>(".agentkit-disclosure-summary")!.click(),
+    );
+    expect(first.dataset.open).toBe("true");
     await render("thread-b");
     expect(
-      tree.container.querySelector<HTMLDetailsElement>(".agentkit-activities")
-        ?.open,
-    ).toBe(false);
+      tree.container.querySelector<HTMLElement>(".agentkit-activities")?.dataset
+        .open,
+    ).toBe("false");
   });
 
   it("filters internal activity IDs and preserves provider labels", async () => {
@@ -3665,9 +4687,7 @@ describe("AgentChat lifecycle", () => {
     );
 
     const work = Array.from(
-      tree.container.querySelectorAll<HTMLDetailsElement>(
-        ".agentkit-activities",
-      ),
+      tree.container.querySelectorAll<HTMLElement>(".agentkit-activities"),
     );
     const firstMessage = tree.container.querySelector(
       '[data-message-id="assistant-first"]',
@@ -3688,24 +4708,13 @@ describe("AgentChat lifecycle", () => {
     expect(work[1]?.textContent).not.toContain("Read framework files");
     expect(work[0]?.hasAttribute("data-running")).toBe(false);
     expect(work[1]?.hasAttribute("data-running")).toBe(false);
+    // Each finished segment sits on the footer line of the reply it produced.
     expect(
-      work[0] && firstMessage
-        ? work[0].compareDocumentPosition(firstMessage) &
-            Node.DOCUMENT_POSITION_FOLLOWING
-        : 0,
-    ).not.toBe(0);
+      work[0]?.closest('[data-message-id="assistant-first"]'),
+    ).not.toBeNull();
     expect(
-      firstMessage && work[1]
-        ? firstMessage.compareDocumentPosition(work[1]) &
-            Node.DOCUMENT_POSITION_FOLLOWING
-        : 0,
-    ).not.toBe(0);
-    expect(
-      work[1] && secondMessage
-        ? work[1].compareDocumentPosition(secondMessage) &
-            Node.DOCUMENT_POSITION_FOLLOWING
-        : 0,
-    ).not.toBe(0);
+      work[1]?.closest('[data-message-id="assistant-second"]'),
+    ).not.toBeNull();
   });
 
   it("formats completed run durations without noisy zero units", () => {
@@ -3773,10 +4782,10 @@ describe("AgentChat lifecycle", () => {
       </AgentKitProvider>,
     );
 
-    const pendingBefore = tree.container.querySelector<HTMLDetailsElement>(
+    const pendingBefore = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     );
-    expect(pendingBefore?.open).toBe(false);
+    expect(pendingBefore?.dataset.open).toBe("false");
     expect(pendingBefore?.getAttribute("data-running")).toBe("true");
     expect(
       pendingBefore?.querySelector("[data-agentkit-current-activity]")
@@ -3830,21 +4839,17 @@ describe("AgentChat lifecycle", () => {
     });
     await flush();
 
-    const pendingAfter = tree.container.querySelector<HTMLDetailsElement>(
+    const pendingAfter = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     );
     const secondMessage = tree.container.querySelector(
       '[data-message-id="assistant-second"]',
     );
-    expect(pendingAfter).toBe(pendingBefore);
-    expect(pendingAfter?.open).toBe(false);
+    expect(pendingBefore).not.toBeNull();
+    expect(pendingAfter?.dataset.open).toBe("false");
     expect(pendingAfter?.hasAttribute("data-running")).toBe(false);
-    expect(
-      pendingAfter && secondMessage
-        ? pendingAfter.compareDocumentPosition(secondMessage) &
-            Node.DOCUMENT_POSITION_FOLLOWING
-        : 0,
-    ).not.toBe(0);
+    // The settled work joins the reply it came before, on its footer line.
+    expect(secondMessage?.contains(pendingAfter ?? null)).toBe(true);
   });
 
   it("does not move later work ahead of an already emitted response", async () => {
@@ -4016,10 +5021,10 @@ describe("AgentChat lifecycle", () => {
       </AgentKitProvider>,
     );
 
-    const work = tree.container.querySelector<HTMLDetailsElement>(
+    const work = tree.container.querySelector<HTMLElement>(
       ".agentkit-activities",
     );
-    expect(work?.open).toBe(false);
+    expect(work?.dataset.open).toBe("false");
     expect(work?.hasAttribute("data-running")).toBe(false);
     expect(
       work?.querySelector(".agentkit-activities-summary")?.textContent,
@@ -4386,41 +5391,37 @@ describe("AgentKit subscriptions and recovery", () => {
         />
       </AgentKitProvider>,
     );
-    const helpful = tree.container.querySelector(
-      'button[aria-label="Helpful"]',
-    );
-    await act(async () => {
-      helpful?.click();
-      await Promise.resolve();
-    });
+    const press = async (element: Element | null | undefined) => {
+      await act(async () => {
+        (element as HTMLElement | null | undefined)?.click();
+        await Promise.resolve();
+      });
+    };
+    const thumb = (value: "positive" | "negative") =>
+      tree.container.querySelector(
+        `button[data-message-action="feedback-${value}"]`,
+      );
+    await press(thumb("positive"));
 
     expect(submitFeedback).toHaveBeenCalledWith(
       "thread-explicit",
       "assistant-1",
       "positive",
     );
-    expect(helpful?.getAttribute("aria-pressed")).toBe("true");
+    expect(thumb("positive")?.getAttribute("aria-pressed")).toBe("true");
 
-    await act(async () => {
-      helpful?.click();
-      await Promise.resolve();
-    });
-    expect(submitFeedback).toHaveBeenCalledTimes(1);
-
-    const notHelpful = tree.container.querySelector(
-      'button[aria-label="Not helpful"]',
-    );
-    await act(async () => {
-      notHelpful?.click();
-      await Promise.resolve();
-    });
+    // An unchanged rating cannot resend; the other thumb switches it.
+    await press(thumb("positive"));
+    expect(submitFeedback).toHaveBeenCalledOnce();
+    await press(thumb("negative"));
+    expect(submitFeedback).toHaveBeenCalledTimes(2);
     expect(submitFeedback).toHaveBeenLastCalledWith(
       "thread-explicit",
       "assistant-1",
       "negative",
     );
-    expect(helpful?.getAttribute("aria-pressed")).toBe("false");
-    expect(notHelpful?.getAttribute("aria-pressed")).toBe("true");
+    expect(thumb("negative")?.getAttribute("aria-pressed")).toBe("true");
+    expect(thumb("positive")?.getAttribute("aria-pressed")).toBe("false");
   });
 
   it("copies both message roles and completes a fork with visible state", async () => {
@@ -4479,23 +5480,19 @@ describe("AgentKit subscriptions and recovery", () => {
       const assistantActions = tree.container.querySelectorAll(
         ".agentkit-message-actions",
       )[1];
-      expect(
+      const labelsIn = (selector: string) =>
         Array.from(
-          assistantActions?.querySelectorAll(
-            ".agentkit-message-actions-leading button",
-          ) ?? [],
-        ).map((button) => button.getAttribute("aria-label")),
-      ).toEqual(["Copy message", "Helpful", "Not helpful"]);
+          assistantActions?.querySelectorAll(`${selector} button`) ?? [],
+        ).map((button) => button.getAttribute("aria-label"));
+      expect(labelsIn('[data-set="primary"]')).toEqual([
+        "Copy message",
+        "Good response",
+        "Bad response",
+      ]);
+      expect(labelsIn('[data-set="secondary"]')).toEqual(["Fork from here"]);
       expect(
         assistantActions?.querySelector(".agentkit-message-actions-trailing"),
-      ).toBeTruthy();
-      expect(
-        assistantActions
-          ?.querySelector(
-            '.agentkit-message-actions-trailing button[aria-label="Message actions"]',
-          )
-          ?.getAttribute("aria-expanded"),
-      ).toBe("false");
+      ).toBeNull();
       const copyButtons = tree.container.querySelectorAll(
         'button[aria-label="Copy message"]',
       );
@@ -4514,25 +5511,19 @@ describe("AgentKit subscriptions and recovery", () => {
         tree.container.querySelectorAll('button[aria-label="Copied"]'),
       ).toHaveLength(2);
 
-      const more = assistantActions?.querySelector(
-        'button[aria-label="Message actions"]',
-      );
       await act(async () => {
-        more?.dispatchEvent(
-          new PointerEvent("pointerdown", {
-            bubbles: true,
-            button: 0,
-            pointerType: "mouse",
-          }),
-        );
+        assistantActions
+          ?.querySelector<HTMLButtonElement>(
+            "button[data-message-actions-toggle]",
+          )
+          ?.click();
         await Promise.resolve();
       });
-      const fork = Array.from(
-        document.body.querySelectorAll(
-          '.agentkit-message-menu [role="menuitem"]',
-        ),
-      ).find((button) => button.textContent?.trim() === "Fork conversation");
+      const fork = assistantActions?.querySelector(
+        'button[aria-label="Fork from here"]',
+      );
       expect(fork).toBeTruthy();
+      expect(document.activeElement).toBe(fork);
       await act(async () => {
         (fork as HTMLButtonElement | null)?.click();
         await Promise.resolve();
@@ -4589,82 +5580,36 @@ describe("AgentKit subscriptions and recovery", () => {
           />
         </AgentKitProvider>,
       );
-      const trigger = tree.container.querySelector(
-        'button[aria-label="Message actions"]',
-      );
-      expect(trigger).toBeTruthy();
-      expect(trigger?.getAttribute("aria-haspopup")).toBe("menu");
-      expect(trigger?.getAttribute("aria-expanded")).toBe("false");
-      const leadingActions = tree.container.querySelector(
-        ".agentkit-message-actions-leading",
-      );
-      expect(
-        Array.from(leadingActions?.querySelectorAll("button") ?? []).map(
-          (button) => button.getAttribute("aria-label"),
-        ),
-      ).toEqual(["Copy message"]);
-      expect(
-        tree.container.querySelector(".agentkit-message-actions-trailing"),
-      ).toBeTruthy();
+      const labelsIn = (set: string) =>
+        Array.from(
+          tree.container.querySelectorAll(`[data-set="${set}"] button`),
+        ).map((button) => button.getAttribute("aria-label"));
+      expect(labelsIn("primary")).toEqual(["Copy message"]);
+      expect(labelsIn("secondary")).toEqual(["Copy request ID"]);
       await act(async () => {
-        (trigger as HTMLElement | null)?.focus();
-        trigger?.dispatchEvent(
-          new KeyboardEvent("keydown", { bubbles: true, key: "ArrowDown" }),
-        );
+        tree.container
+          .querySelector<HTMLButtonElement>(
+            "button[data-message-actions-toggle]",
+          )
+          ?.click();
         await Promise.resolve();
       });
-      expect(
-        tree.container
-          .querySelector(".agentkit-message-actions")
-          ?.querySelector('[aria-label="Message actions"]')
-          ?.getAttribute("aria-expanded"),
-      ).toBe("true");
-      const actionMenu = document.body.querySelector(
-        '.agentkit-message-menu[role="menu"]',
-      );
-      expect(actionMenu).toBeTruthy();
-      const requestIdButton = Array.from(
-        actionMenu?.querySelectorAll('[role="menuitem"]') ?? [],
-      ).find((button) => button.textContent?.trim() === "Copy request ID");
-      expect(requestIdButton).toBeTruthy();
       await act(async () => {
-        requestIdButton?.click();
+        tree.container
+          .querySelector<HTMLButtonElement>(
+            'button[aria-label="Copy request ID"]',
+          )
+          ?.click();
         await Promise.resolve();
       });
 
       expect(writeText).toHaveBeenCalledWith("server-run-id");
       expect(
-        tree.container.querySelector('button[aria-label="Message actions"]'),
+        tree.container.querySelector('button[aria-label="Copied"]'),
       ).toBeTruthy();
-      expect(trigger?.getAttribute("aria-expanded")).toBe("false");
-      await act(async () => {
-        trigger?.dispatchEvent(
-          new PointerEvent("pointerdown", {
-            bubbles: true,
-            button: 0,
-            pointerType: "mouse",
-          }),
-        );
-        await Promise.resolve();
-      });
-      expect(trigger?.getAttribute("aria-expanded")).toBe("true");
-      const copiedRequestId = Array.from(
-        document.body.querySelectorAll(
-          '.agentkit-message-menu [role="menuitem"]',
-        ),
-      ).find((button) => button.textContent?.trim() === "Copied");
-      expect(copiedRequestId).toBeTruthy();
-      await act(async () => {
-        trigger?.dispatchEvent(
-          new PointerEvent("pointerdown", {
-            bubbles: true,
-            button: 0,
-            pointerType: "mouse",
-          }),
-        );
-        await Promise.resolve();
-      });
-      expect(trigger?.getAttribute("aria-expanded")).toBe("false");
+      expect(
+        tree.container.querySelector('button[aria-label="Copy request ID"]'),
+      ).toBeNull();
     } finally {
       if (clipboardDescriptor) {
         Object.defineProperty(navigator, "clipboard", clipboardDescriptor);
@@ -4675,33 +5620,85 @@ describe("AgentKit subscriptions and recovery", () => {
     }
   });
 
-  it("retries usage details after a streaming run completes", async () => {
-    const thread = createAgentThreadState("thread-run-usage");
-    const message = {
-      id: "assistant-run-usage",
-      role: "assistant" as const,
-      parts: [{ type: "text" as const, text: "Ready." }],
-      metadata: { runId: "run-usage" },
+  function runDetailsThread(threadId: string, runId: string) {
+    const request = {
+      id: `${threadId}-user`,
+      role: "user" as const,
+      parts: [{ type: "text" as const, text: "Search it" }],
     };
-    thread.messages = [message];
-    thread.events = [
-      {
-        id: "run-usage-started",
-        threadId: thread.id,
-        runId: "run-usage",
-        sequence: 1,
-        occurredAt: "2026-10-06T00:00:00.000Z",
-        type: "run.started",
-      },
+    const reply = {
+      id: `${threadId}-reply`,
+      role: "assistant" as const,
+      status: "complete" as const,
+      parts: [{ type: "text" as const, text: "Ready." }],
+    };
+    const event = (sequence: number, body: Record<string, unknown>) =>
+      ({
+        ...body,
+        id: `${runId}-${sequence}`,
+        threadId,
+        runId,
+        sequence,
+      }) as AgentEvent;
+    const events = [
+      event(1, { type: "run.started", occurredAt: "2026-10-06T00:00:00.000Z" }),
+      event(2, {
+        type: "tool.updated",
+        occurredAt: "2026-10-06T00:00:00.500Z",
+        toolCall: { id: `${runId}-tool`, name: "search", status: "completed" },
+      }),
+      event(3, {
+        type: "message.completed",
+        occurredAt: "2026-10-06T00:00:01.000Z",
+        message: reply,
+      }),
     ];
-    const initialSnapshot: AgentKitSnapshot = {
+    const thread = {
+      ...events.reduce(reduceAgentEvent, createAgentThreadState(threadId)),
+      messages: [request, reply],
+    };
+    const snapshot: AgentKitSnapshot = {
       connection: "connected",
       capabilities: {},
       capabilitiesStatus: "ready",
-      threads: { [thread.id]: thread },
+      threads: { [threadId]: thread },
       revision: 0,
     };
-    const store = observableController(initialSnapshot);
+    const completed = (): AgentKitSnapshot => {
+      const done = reduceAgentEvent(
+        thread,
+        event(4, {
+          type: "run.completed",
+          occurredAt: "2026-10-06T00:00:02.000Z",
+        }),
+      );
+      return {
+        ...snapshot,
+        revision: 1,
+        threads: { [threadId]: { ...done, messages: [request, reply] } },
+      };
+    };
+    return { snapshot, completed };
+  }
+
+  async function openRunDetails(tree: ReturnType<typeof mount>) {
+    await act(async () => {
+      tree.container
+        .querySelector<HTMLButtonElement>(".agentkit-activities-summary")
+        ?.click();
+      await Promise.resolve();
+    });
+    await flush();
+    return () =>
+      tree.container.querySelector('[data-detail="credits"] dd')?.textContent;
+  }
+
+  it("reloads run details when a run that was still streaming completes", async () => {
+    const { snapshot, completed } = runDetailsThread(
+      "thread-run-usage",
+      "run-usage",
+    );
+    const store = observableController(snapshot);
     const loadRunUsage = vi
       .fn<AgentKitRunUsageLoader>()
       .mockResolvedValueOnce(null)
@@ -4721,91 +5718,34 @@ describe("AgentKit subscriptions and recovery", () => {
       await tree.render(
         <AgentKitProvider
           controller={store.controller}
-          threadId={thread.id}
+          threadId="thread-run-usage"
           loadRunUsage={loadRunUsage}
         >
-          <AgentMessageActions threadId={thread.id} value={message} />
+          <AgentKitChat composer={false} />
         </AgentKitProvider>,
       );
-      const trigger = tree.container.querySelector(
-        'button[aria-label="Message actions"]',
-      );
-      await act(async () => {
-        trigger?.dispatchEvent(
-          new PointerEvent("pointerdown", {
-            bubbles: true,
-            button: 0,
-            pointerType: "mouse",
-          }),
-        );
-        await Promise.resolve();
-      });
-      await flush();
+      expect(loadRunUsage).not.toHaveBeenCalled();
+      const credits = await openRunDetails(tree);
 
       expect(loadRunUsage).toHaveBeenCalledTimes(1);
-      expect(
-        document.body.querySelector(".agentkit-message-menu")?.textContent,
-      ).toContain("Usage not recorded");
+      expect(credits()).toBe("Not recorded");
 
-      const completedEvent: AgentEvent = {
-        id: "run-usage-completed",
-        threadId: thread.id,
-        runId: "run-usage",
-        sequence: 2,
-        occurredAt: "2026-10-06T00:00:01.000Z",
-        type: "run.completed",
-      };
-      store.update({
-        ...initialSnapshot,
-        revision: 1,
-        threads: {
-          [thread.id]: {
-            ...thread,
-            events: [...thread.events, completedEvent],
-          },
-        },
-      });
+      store.update(completed());
       await flush();
 
       expect(loadRunUsage).toHaveBeenCalledTimes(2);
-      const menuText = document.body.querySelector(
-        ".agentkit-message-menu",
-      )?.textContent;
-      expect(menuText).toContain("Worked for 1s");
-      expect(menuText).toContain("Reported and estimated cost $0.02");
-      expect(menuText).toContain("Reported and estimated Builder credits 2");
+      expect(credits()).toBe("2.0 reported and estimated");
     } finally {
       await tree.unmount();
     }
   });
 
-  it("refreshes partial usage details when a streaming run completes", async () => {
-    const thread = createAgentThreadState("thread-partial-run-usage");
-    const message = {
-      id: "assistant-partial-run-usage",
-      role: "assistant" as const,
-      parts: [{ type: "text" as const, text: "Ready." }],
-      metadata: { runId: "run-partial-usage" },
-    };
-    thread.messages = [message];
-    thread.events = [
-      {
-        id: "partial-run-started",
-        threadId: thread.id,
-        runId: "run-partial-usage",
-        sequence: 1,
-        occurredAt: "2026-10-06T00:00:00.000Z",
-        type: "run.started",
-      },
-    ];
-    const initialSnapshot: AgentKitSnapshot = {
-      connection: "connected",
-      capabilities: {},
-      capabilitiesStatus: "ready",
-      threads: { [thread.id]: thread },
-      revision: 0,
-    };
-    const store = observableController(initialSnapshot);
+  it("refreshes partial run details when the run completes", async () => {
+    const { snapshot, completed } = runDetailsThread(
+      "thread-partial-run-usage",
+      "run-partial-usage",
+    );
+    const store = observableController(snapshot);
     const loadRunUsage = vi
       .fn<AgentKitRunUsageLoader>()
       .mockResolvedValueOnce({
@@ -4834,88 +5774,39 @@ describe("AgentKit subscriptions and recovery", () => {
       await tree.render(
         <AgentKitProvider
           controller={store.controller}
-          threadId={thread.id}
+          threadId="thread-partial-run-usage"
           loadRunUsage={loadRunUsage}
         >
-          <AgentMessageActions threadId={thread.id} value={message} />
+          <AgentKitChat composer={false} />
         </AgentKitProvider>,
       );
-      const trigger = tree.container.querySelector(
-        'button[aria-label="Message actions"]',
-      );
-      await act(async () => {
-        trigger?.dispatchEvent(
-          new PointerEvent("pointerdown", {
-            bubbles: true,
-            button: 0,
-            pointerType: "mouse",
-          }),
-        );
-        await Promise.resolve();
-      });
-      await flush();
-
+      const credits = await openRunDetails(tree);
       expect(loadRunUsage).toHaveBeenCalledTimes(1);
-      expect(
-        document.body.querySelector(".agentkit-message-menu")?.textContent,
-      ).toContain("Estimated cost $0.01");
+      expect(credits()).toBe("1.0 estimated");
 
-      const completedEvent: AgentEvent = {
-        id: "partial-run-completed",
-        threadId: thread.id,
-        runId: "run-partial-usage",
-        sequence: 2,
-        occurredAt: "2026-10-06T00:00:02.000Z",
-        type: "run.completed",
-      };
-      store.update({
-        ...initialSnapshot,
-        revision: 1,
-        threads: {
-          [thread.id]: {
-            ...thread,
-            events: [...thread.events, completedEvent],
-          },
-        },
-      });
+      store.update(completed());
       await flush();
 
       expect(loadRunUsage).toHaveBeenCalledTimes(2);
-      const menuText = document.body.querySelector(
-        ".agentkit-message-menu",
-      )?.textContent;
-      expect(menuText).toContain("Worked for 2s");
-      expect(menuText).toContain("$0.05");
-      expect(menuText).toContain("Builder credits used 6");
+      expect(credits()).toBe("6.0");
     } finally {
       await tree.unmount();
     }
   });
 
-  it("explains when per-message usage totals are incomplete", async () => {
-    const thread = createAgentThreadState("thread-incomplete-run-usage");
-    const message = {
-      id: "assistant-incomplete-run-usage",
-      role: "assistant" as const,
-      parts: [{ type: "text" as const, text: "Ready." }],
-      metadata: { runId: "run-incomplete-usage" },
-    };
-    thread.messages = [message];
-    const initialSnapshot: AgentKitSnapshot = {
-      connection: "connected",
-      capabilities: {},
-      capabilitiesStatus: "ready",
-      threads: { [thread.id]: thread },
-      revision: 0,
-    };
-    const store = observableController(initialSnapshot);
+  it("says run credits are incomplete instead of showing a partial total", async () => {
+    const { snapshot } = runDetailsThread(
+      "thread-incomplete-run-usage",
+      "run-incomplete-usage",
+    );
+    const store = observableController(snapshot);
     const loadRunUsage = vi.fn<AgentKitRunUsageLoader>().mockResolvedValue({
       durationMs: 1_000,
       billing: {
-        providerCostUsd: null,
-        providerCostSource: null,
-        builderCredits: null,
-        builderCreditsSource: null,
+        providerCostUsd: 0.01,
+        providerCostSource: "reported",
+        builderCredits: 3,
+        builderCreditsSource: "reported",
         incomplete: true,
       },
     });
@@ -4925,36 +5816,180 @@ describe("AgentKit subscriptions and recovery", () => {
       await tree.render(
         <AgentKitProvider
           controller={store.controller}
-          threadId={thread.id}
+          threadId="thread-incomplete-run-usage"
           loadRunUsage={loadRunUsage}
         >
-          <AgentMessageActions threadId={thread.id} value={message} />
+          <AgentKitChat composer={false} />
         </AgentKitProvider>,
       );
-      const trigger = tree.container.querySelector(
-        'button[aria-label="Message actions"]',
-      );
-      await act(async () => {
-        trigger?.dispatchEvent(
-          new PointerEvent("pointerdown", {
-            bubbles: true,
-            button: 0,
-            pointerType: "mouse",
-          }),
-        );
-        await Promise.resolve();
-      });
-      await flush();
-
-      expect(
-        document.body.querySelector(".agentkit-message-menu")?.textContent,
-      ).toContain("Some usage could not be classified; totals are hidden.");
+      const credits = await openRunDetails(tree);
+      expect(credits()).toBe("Incomplete");
     } finally {
       await tree.unmount();
     }
   });
 
-  it("omits the message menu when no actions are available", async () => {
+  it("offers Retry only on the latest reply and disables it while a run is active", async () => {
+    const thread = createAgentThreadState("thread-retry-gating");
+    thread.messages = [
+      { id: "retry-user", role: "user", parts: [{ type: "text", text: "Hi" }] },
+      {
+        id: "retry-older",
+        role: "assistant",
+        parts: [{ type: "text", text: "First." }],
+      },
+      {
+        id: "retry-user-2",
+        role: "user",
+        parts: [{ type: "text", text: "More" }],
+      },
+      {
+        id: "retry-latest",
+        role: "assistant",
+        parts: [{ type: "text", text: "Second." }],
+      },
+    ];
+    const idle: AgentKitSnapshot = {
+      connection: "connected",
+      capabilities: { threadForking: true },
+      capabilitiesStatus: "ready",
+      threads: { [thread.id]: thread },
+      revision: 0,
+    };
+    const store = observableController(idle);
+    const tree = mount();
+
+    try {
+      await tree.render(
+        <AgentKitProvider
+          controller={store.controller}
+          threadId={thread.id}
+          onThreadForked={() => undefined}
+        >
+          <AgentMessageActions
+            threadId={thread.id}
+            value={thread.messages[1]!}
+          />
+          <AgentMessageActions
+            threadId={thread.id}
+            value={thread.messages[3]!}
+          />
+        </AgentKitProvider>,
+      );
+      const retries = () =>
+        tree.container.querySelectorAll<HTMLButtonElement>(
+          'button[aria-label="Retry"]',
+        );
+      expect(retries()).toHaveLength(1);
+      expect(
+        retries()[0]
+          ?.closest(".agentkit-message-toolbar")
+          ?.getAttribute("data-latest"),
+      ).toBe("true");
+      expect(retries()[0]?.disabled).toBe(false);
+
+      store.update({
+        ...idle,
+        revision: 1,
+        threads: {
+          [thread.id]: {
+            ...thread,
+            activeRunIds: ["run-active"],
+            runs: {
+              "run-active": {
+                id: "run-active",
+                status: "running",
+                lastSequence: 0,
+              },
+            },
+          },
+        },
+      });
+      await flush();
+      // Unavailable but still focusable, so a keyboard user keeps their place.
+      expect(retries()[0]?.getAttribute("aria-disabled")).toBe("true");
+    } finally {
+      await tree.unmount();
+    }
+  });
+
+  it("says why an unavailable action can't run, on focus and on press", async () => {
+    const thread = createAgentThreadState("thread-unavailable-reason");
+    thread.messages = [
+      { id: "u1", role: "user", parts: [{ type: "text", text: "Hi" }] },
+      {
+        id: "a1",
+        role: "assistant",
+        parts: [{ type: "text", text: "Hello." }],
+      },
+    ];
+    const reason = "Branching is paused while the workspace syncs.";
+    const store = observableController({
+      connection: "connected",
+      capabilities: { threadForking: true },
+      capabilityDiscovery: {
+        protocol: {
+          status: "compatible",
+          selectedVersion: 1,
+          localVersions: [1],
+          peerVersions: [1],
+        },
+        discoveredAt: "2026-11-11T00:00:00.000Z",
+        capabilities: [
+          {
+            id: "threadForking",
+            state: "unavailable",
+            error: {
+              code: "capability_unavailable",
+              message: reason,
+              capability: "threadForking",
+              retryable: true,
+            },
+          },
+        ],
+      },
+      capabilitiesStatus: "ready",
+      threads: { [thread.id]: thread },
+      revision: 0,
+    });
+    const tree = mount();
+
+    try {
+      await tree.render(
+        <AgentKitProvider
+          controller={store.controller}
+          threadId={thread.id}
+          onThreadForked={() => undefined}
+        >
+          <AgentMessageActions
+            threadId={thread.id}
+            value={thread.messages[1]!}
+          />
+        </AgentKitProvider>,
+      );
+      const retry = tree.container.querySelector<HTMLButtonElement>(
+        'button[aria-label="Retry"]',
+      );
+      expect(retry?.getAttribute("aria-disabled")).toBe("true");
+      const describedBy = retry?.getAttribute("aria-describedby");
+      expect(
+        describedBy ? document.getElementById(describedBy)?.textContent : "",
+      ).toBe(reason);
+
+      // A tap never hovers, so pressing it shows the reason.
+      await act(async () => retry?.click());
+      await flush();
+      expect(
+        Array.from(document.querySelectorAll('[role="tooltip"]')).some((tip) =>
+          tip.textContent?.includes(reason),
+        ),
+      ).toBe(true);
+    } finally {
+      await tree.unmount();
+    }
+  });
+
+  it("omits the more actions toggle when no secondary actions are available", async () => {
     const thread = createAgentThreadState("thread-no-request-id");
     thread.messages = [
       {
@@ -4985,10 +6020,12 @@ describe("AgentKit subscriptions and recovery", () => {
         </AgentKitProvider>,
       );
       expect(
-        tree.container.querySelector('button[aria-label="Message actions"]'),
+        tree.container.querySelector('button[aria-label="More actions"]'),
       ).toBeNull();
       expect(
-        document.body.querySelector('.agentkit-message-menu[role="menu"]'),
+        tree.container.querySelector(
+          '.agentkit-message-actions-set[data-set="secondary"]',
+        ),
       ).toBeNull();
     } finally {
       await tree.unmount();
@@ -5051,12 +6088,21 @@ describe("AgentKit subscriptions and recovery", () => {
       type: "client.effect",
       name: "focus-editor",
     } satisfies AgentEvent;
+    // Effects of a live run still owe the page their delivery after a load.
+    const liveRun = {
+      runs: {
+        "run-1": { id: "run-1", status: "running" as const, lastSequence: 1 },
+      },
+      activeRunIds: ["run-1"],
+    };
     const threadOne = {
       ...createAgentThreadState("thread-one"),
+      ...liveRun,
       events: [event],
     };
     const threadTwo = {
       ...createAgentThreadState("thread-two"),
+      ...liveRun,
       events: [{ ...event, threadId: "thread-two" }],
     };
     const snapshot = {
@@ -5100,6 +6146,69 @@ describe("AgentKit subscriptions and recovery", () => {
     );
 
     expect(onClientEffect).toHaveBeenCalledTimes(3);
+  });
+
+  it("delivers only client effects that stream after a thread loads", async () => {
+    const effect = (id: string, runId: string, sequence: number) =>
+      ({
+        id,
+        threadId: "thread-one",
+        runId,
+        sequence,
+        occurredAt: "2026-08-29T00:00:00.000Z",
+        type: "client.effect",
+        name: `effect-${id}`,
+      }) satisfies AgentEvent;
+    const hydrated = {
+      ...createAgentThreadState("thread-one"),
+      runs: {
+        "run-old": {
+          id: "run-old",
+          status: "completed" as const,
+          lastSequence: 1,
+        },
+      },
+      events: [effect("historical", "run-old", 1)],
+    };
+    const snapshot = (thread: typeof hydrated, revision: number) => ({
+      connection: "connected" as const,
+      capabilities: {},
+      capabilitiesStatus: "ready" as const,
+      threads: { "thread-one": thread },
+      revision,
+    });
+    const observable = observableController(snapshot(hydrated, 1));
+    const onClientEffect = vi.fn();
+    const tree = mount();
+
+    await tree.render(
+      <AgentKitProvider
+        controller={observable.controller}
+        threadId="thread-one"
+        onClientEffect={onClientEffect}
+      >
+        <span />
+      </AgentKitProvider>,
+    );
+    expect(onClientEffect).not.toHaveBeenCalled();
+
+    act(() => {
+      observable.update(
+        snapshot(
+          {
+            ...hydrated,
+            events: [...hydrated.events, effect("streamed", "run-new", 2)],
+          },
+          2,
+        ),
+      );
+    });
+    expect(onClientEffect).toHaveBeenCalledOnce();
+    expect(onClientEffect).toHaveBeenCalledWith({
+      type: "client.effect",
+      name: "effect-streamed",
+      data: undefined,
+    });
   });
 
   it("keeps failed recovery focused and hides stale errors after recovery", async () => {
@@ -5864,9 +6973,17 @@ describe("AgentKit subscriptions and recovery", () => {
     const feed = tree.container.querySelector(
       "[data-agent-collaboration-feed='true']",
     );
+    const step = feed?.querySelector<HTMLElement>(
+      '.agentkit-subagent-step[data-agent-id="subagent-1"]',
+    );
+    await act(async () =>
+      step?.querySelector<HTMLElement>(".agentkit-disclosure-summary")?.click(),
+    );
     expect(
-      feed?.querySelector("[data-status='completed']")?.textContent,
+      step?.querySelector(".agentkit-activity-item[data-status='completed']")
+        ?.textContent,
     ).toContain("Reading delegated files");
+    // The call it made later belongs to a later segment.
     expect(tree.container.textContent).not.toContain("read-delegated-files");
     await tree.unmount();
   });
@@ -5997,5 +7114,341 @@ describe("AgentKit subscriptions and recovery", () => {
     expect(tree.container.textContent).not.toContain("Contacting model");
     expect(tree.container.textContent).not.toContain("Other");
     await tree.unmount();
+  });
+});
+
+describe("AgentKit thread loading", () => {
+  function deferredSnapshotTransport(
+    snapshot: () => Awaited<
+      ReturnType<NonNullable<AgentTransport["getThreadSnapshot"]>>
+    >,
+  ) {
+    const gate = Promise.withResolvers<void>();
+    const transport: AgentTransport = {
+      ...baseTransport(),
+      async getThreadSnapshot() {
+        await gate.promise;
+        return snapshot();
+      },
+    };
+    return { transport, release: gate.resolve };
+  }
+
+  function EmptyState() {
+    return <p data-empty-state>Start a chat</p>;
+  }
+
+  it("shows the transcript skeleton, not the empty state, while history loads", async () => {
+    const { transport, release } = deferredSnapshotTransport(() => ({
+      id: "thread-loading",
+      createdAt: "2026-10-23T00:00:00.000Z",
+      updatedAt: "2026-10-23T00:00:00.000Z",
+      messages: [
+        {
+          id: "assistant-loaded",
+          role: "assistant",
+          status: "complete",
+          parts: [{ type: "text", text: "Loaded history" }],
+        },
+      ],
+    }));
+    const tree = mount();
+
+    await tree.render(
+      <AgentChat
+        transport={transport}
+        threadId="thread-loading"
+        composer={false}
+        expectExistingThread
+        slots={{ emptyState: EmptyState }}
+      />,
+    );
+
+    const chat = tree.container.querySelector<HTMLElement>(".agentkit-chat");
+    const skeleton = tree.container.querySelector(
+      ".agentkit-transcript-skeleton",
+    );
+    expect(skeleton?.getAttribute("role")).toBe("status");
+    expect(skeleton?.getAttribute("aria-busy")).toBe("true");
+    expect(skeleton?.textContent).toBe("Loading chat…");
+    expect(tree.container.querySelector("[data-empty-state]")).toBeNull();
+    expect(chat?.dataset.empty).toBe("false");
+    expect(chat?.dataset.emptyComposerPlacement).toBe("bottom");
+
+    await act(async () => {
+      release();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    await flush();
+
+    expect(
+      tree.container.querySelector(".agentkit-transcript-skeleton"),
+    ).toBeNull();
+    expect(tree.container.querySelector("[data-empty-state]")).toBeNull();
+    expect(tree.container.textContent).toContain("Loaded history");
+  });
+
+  it("shows the empty state only once an expected empty thread has loaded", async () => {
+    const { transport, release } = deferredSnapshotTransport(() => ({
+      id: "thread-empty",
+      createdAt: "2026-10-23T00:00:00.000Z",
+      updatedAt: "2026-10-23T00:00:00.000Z",
+      messages: [],
+    }));
+    const tree = mount();
+
+    await tree.render(
+      <AgentChat
+        transport={transport}
+        threadId="thread-empty"
+        composer={false}
+        expectExistingThread
+        slots={{ emptyState: EmptyState }}
+      />,
+    );
+    expect(tree.container.querySelector("[data-empty-state]")).toBeNull();
+
+    await act(async () => {
+      release();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    await flush();
+
+    expect(tree.container.querySelector("[data-empty-state]")).not.toBeNull();
+    expect(
+      tree.container.querySelector<HTMLElement>(".agentkit-chat")?.dataset
+        .empty,
+    ).toBe("true");
+  });
+
+  it("shows the empty state immediately when the host does not expect a thread", async () => {
+    const { transport } = deferredSnapshotTransport(() => null);
+    const tree = mount();
+
+    await tree.render(
+      <AgentChat
+        transport={transport}
+        threadId="thread-unknown"
+        composer={false}
+        slots={{ emptyState: EmptyState }}
+      />,
+    );
+
+    expect(
+      tree.container.querySelector(".agentkit-transcript-skeleton"),
+    ).toBeNull();
+    expect(tree.container.querySelector("[data-empty-state]")).not.toBeNull();
+  });
+
+  it("skips the skeleton for a thread the host knows is new", async () => {
+    const { transport } = deferredSnapshotTransport(() => null);
+    const tree = mount();
+
+    await tree.render(
+      <AgentChat
+        transport={transport}
+        threadId="thread-new"
+        composer={false}
+        expectExistingThread={false}
+        slots={{ emptyState: EmptyState }}
+      />,
+    );
+
+    expect(tree.container.querySelector("[data-empty-state]")).not.toBeNull();
+    expect(
+      tree.container.querySelector(".agentkit-transcript-skeleton"),
+    ).toBeNull();
+  });
+
+  it("says a missing thread is unavailable and offers a new chat", async () => {
+    const { transport, release } = deferredSnapshotTransport(() => null);
+    const onLoadError = vi.fn();
+    const onStartNewChat = vi.fn();
+    const tree = mount();
+
+    await tree.render(
+      <AgentChat
+        transport={transport}
+        threadId="thread-deleted"
+        composer={false}
+        expectExistingThread
+        onStartNewChat={onStartNewChat}
+        onLoadError={onLoadError}
+        slots={{ emptyState: EmptyState }}
+      />,
+    );
+    await act(async () => {
+      release();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    await flush();
+
+    const unavailable = tree.container.querySelector(
+      ".agentkit-thread-unavailable",
+    );
+    expect(unavailable?.textContent).toContain(
+      "This chat thread is no longer available",
+    );
+    expect(tree.container.querySelector("[data-empty-state]")).toBeNull();
+    expect(onLoadError).toHaveBeenCalledWith(
+      expect.objectContaining({ status: 404 }),
+    );
+    await act(async () =>
+      Array.from(unavailable?.querySelectorAll("button") ?? [])
+        .find((button) => button.textContent === "New chat")
+        ?.click(),
+    );
+    expect(onStartNewChat).toHaveBeenCalledOnce();
+  });
+
+  it("shows a recoverable failure, not the new-chat empty state, when an existing thread fails to load", async () => {
+    let attempts = 0;
+    const transport: AgentTransport = {
+      ...baseTransport(),
+      async getThreadSnapshot({ threadId }) {
+        attempts += 1;
+        if (attempts === 1) throw new Error("History service unavailable");
+        return {
+          id: threadId,
+          createdAt: "2026-10-23T00:00:00.000Z",
+          updatedAt: "2026-10-23T00:00:00.000Z",
+          messages: [
+            {
+              id: "assistant-recovered",
+              role: "assistant",
+              status: "complete",
+              parts: [{ type: "text", text: "Recovered history" }],
+            },
+          ],
+        };
+      },
+    };
+    const onLoadError = vi.fn();
+    const tree = mount();
+
+    await tree.render(
+      <AgentChat
+        transport={transport}
+        threadId="thread-load-failed"
+        composer={false}
+        expectExistingThread
+        onLoadError={onLoadError}
+        slots={{ emptyState: EmptyState }}
+      />,
+    );
+    await flush();
+
+    const failure = tree.container.querySelector<HTMLElement>(
+      '[data-load-status="failed"]',
+    );
+    expect(failure?.getAttribute("role")).toBe("alert");
+    expect(failure?.textContent).toContain("Couldn't load this chat.");
+    expect(tree.container.querySelector("[data-empty-state]")).toBeNull();
+    expect(
+      tree.container.querySelector<HTMLElement>(".agentkit-chat")?.dataset
+        .empty,
+    ).toBe("false");
+    expect(onLoadError).toHaveBeenCalledWith(
+      expect.objectContaining({ message: "History service unavailable" }),
+    );
+
+    await act(async () =>
+      Array.from(failure?.querySelectorAll("button") ?? [])
+        .find((button) => button.textContent === "Retry")
+        ?.click(),
+    );
+    await flush();
+
+    expect(attempts).toBe(2);
+    expect(tree.container.querySelector('[data-load-status="failed"]')).toBe(
+      null,
+    );
+    expect(tree.container.textContent).toContain("Recovered history");
+  });
+
+  it("lets the host replace the unavailable state", async () => {
+    const { transport, release } = deferredSnapshotTransport(() => null);
+    const tree = mount();
+
+    await tree.render(
+      <AgentChat
+        transport={transport}
+        threadId="thread-host-missing"
+        composer={false}
+        expectExistingThread
+        slots={{ threadUnavailable: () => null }}
+      />,
+    );
+    await act(async () => {
+      release();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    await flush();
+
+    expect(
+      tree.container.querySelector(".agentkit-thread-unavailable"),
+    ).toBeNull();
+    expect(
+      tree.container.querySelector(".agentkit-transcript-skeleton"),
+    ).toBeNull();
+  });
+
+  it("keeps the managed client and its stream across inline option re-renders", async () => {
+    const signals: AbortSignal[] = [];
+    const transport: AgentTransport = {
+      ...baseTransport(),
+      async getThreadSnapshot({ threadId }) {
+        return {
+          id: threadId,
+          createdAt: "2026-10-23T00:00:00.000Z",
+          updatedAt: "2026-10-23T00:00:00.000Z",
+          messages: [],
+          activeRunIds: ["run-inline"],
+          runs: [{ id: "run-inline", status: "running" as const }],
+        };
+      },
+      async *subscribeToRun({ signal }) {
+        if (!signal) throw new Error("Managed streams need a release signal.");
+        signals.push(signal);
+        await new Promise<void>((resolve) => {
+          if (signal.aborted) resolve();
+          else
+            signal.addEventListener("abort", () => resolve(), { once: true });
+        });
+      },
+    };
+    const dispose = vi.spyOn(AgentKitClient.prototype, "dispose");
+    const firstOnError = vi.fn();
+    const secondOnError = vi.fn();
+    const tree = mount();
+    const render = (onError: () => void) =>
+      tree.render(
+        <AgentChat
+          transport={transport}
+          clientOptions={{
+            onError,
+            now: () => "2026-10-23T00:00:00.000Z",
+            createId: (prefix) => `${prefix}-inline`,
+          }}
+          threadId="thread-inline-options"
+          composer={false}
+          onThreadForked={() => undefined}
+          onCopyMessage={() => true}
+          onClientEffect={() => undefined}
+        />,
+      );
+
+    await render(firstOnError);
+    await flush();
+    expect(signals).toHaveLength(1);
+
+    await render(secondOnError);
+    await flush();
+    await render(firstOnError);
+    await flush();
+
+    expect(dispose).not.toHaveBeenCalled();
+    expect(signals).toHaveLength(1);
+    expect(signals[0]?.aborted).toBe(false);
   });
 });

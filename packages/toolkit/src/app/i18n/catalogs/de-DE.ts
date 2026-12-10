@@ -1,6 +1,27 @@
 import type { ToolkitAgentChatTranslation } from "../types.js";
 
 const messages: ToolkitAgentChatTranslation = {
+  "settingsOrg.inviteAdminExplanation":
+    "Nur Administratoren können andere einladen. Bitte deinen Administrator um Hilfe beim Einladen oder darum, dich ebenfalls zum Administrator zu machen.",
+  "settingsOrg.onlyAdminsCanInvite": "Nur Admins können Mitglieder einladen",
+  "settingsOrg.invitationPolicyInvalid":
+    "Die gespeicherte Einladungseinstellung ist ungültig, daher können nur Admins einladen. Wähle eine Einstellung, um sie zu reparieren.",
+  "settingsApiKeys.approvedOrigins": "Genehmigte Ursprünge",
+  "settingsApiKeys.originsHint":
+    "Ein exakter HTTPS-Ursprung pro Zeile. Leer sperrt die Weitergabe. Lokales HTTP ist erlaubt.",
+  "settingsApiKeys.invalidOrigins":
+    "Exakte HTTPS-Ursprünge eingeben, einen pro Zeile.",
+  "settingsApiKeys.editOrigins": "Ursprünge bearbeiten",
+  "settingsApiKeys.originsSaved": "Ursprünge gespeichert",
+  "settingsApiKeys.originsCount_one": "{{count}} genehmigter Ursprung",
+  "settingsApiKeys.originsCount_other": "{{count}} genehmigte Ursprünge",
+  "settingsApiKeys.noApprovedOrigins": "Keine genehmigten Ursprünge",
+  "extensions.cancel": "Abbrechen",
+  "extensions.context": "Kontext",
+  "extensions.confirmAgentMessage":
+    "Nachricht der Erweiterung an den Agenten senden?",
+  "extensions.sendToAgent": "An Agenten senden",
+  "auth.logOutFailed": "Abmelden fehlgeschlagen",
   "block.renderUnavailable": "Dieser Block ist vorübergehend nicht verfügbar.",
   "block.loading": "Block wird geladen.",
   "composer.contextUrlLabel": "URL-Adresse",
@@ -32,10 +53,13 @@ const messages: ToolkitAgentChatTranslation = {
   "activity.groupLabel": "Agentenaktivität",
   "activity.agents": "Zusammenarbeit der Agenten",
   "activity.tasks": "Agentenaufgaben",
+  "activity.tasksProgress": "{{completed}} von {{total}} erledigt",
   "agent.started": "hat die Arbeit begonnen",
   "agent.resumed": "hat die Arbeit wieder aufgenommen",
   "agent.messaged": "hat eine Nachricht gesendet",
   "agent.delegated": "hat Arbeit delegiert",
+  "agent.working": "arbeitet",
+  "agent.workedFor": "hat {{duration}} gearbeitet",
   "agent.paused": "hat die Arbeit pausiert",
   "agent.queued": "wartet",
   "agent.completed": "hat die Arbeit abgeschlossen",
@@ -47,6 +71,26 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "Zeit abgelaufen",
   "agent.failureReason.response": "Kein brauchbares Ergebnis",
   "agent.closed": "wurde geschlossen",
+  "approvals.noApprovals": "Keine Genehmigungen",
+  "approvals.noApprovalsDescription":
+    "Aktionen ohne Nachfrage ausführen, im Chat dieser App und für Agenten, die du von außen verbindest. Gesperrte Aktionen fragen weiterhin, und externe Agenten gehen weiterhin über die Prüfseite, wo eine Aktion sie verlangt.",
+  "approvals.actionsTitle": "Aktionen, die nachfragen können",
+  "approvals.actionsDescription":
+    "Wähle, welche Aktionen im Chat dieser App vor dem Ausführen nachfragen. Agenten, die du von außen verbindest, wie Claude Code, fragen weiterhin, außer „Keine Genehmigungen“ ist an.",
+  "approvals.ask": "Fragen",
+  "approvals.dontAsk": "Nicht fragen",
+  "approvals.someCalls": "Fragt bei manchen Aufrufen",
+  "approvals.locked": "Gesperrt",
+  "approvals.lockedReason":
+    "Die App lässt dich das nicht ausschalten. Sie fragt jedes Mal, wenn diese Aktion eine Genehmigung braucht.",
+  "approvals.coveredByNoApprovals":
+    "Fragt nicht, solange „Keine Genehmigungen“ an ist.",
+  "approvals.saveError":
+    "Diese Auswahl konnte nicht gespeichert werden. Versuche es erneut.",
+  "approvals.loadError": "Die Aktionen konnten nicht geladen werden.",
+  "approvals.retry": "Erneut versuchen",
+  "approvals.empty": "Keine Aktion in dieser App fragt nach einer Genehmigung.",
+  "approvals.askLabel": "Vor dem Ausführen von {{action}} fragen",
   "approval.alwaysAllow": "Immer erlauben",
   "approval.alwaysAllowHint":
     "Diesen exakten Befehl genehmigen und immer erlauben",
@@ -81,7 +125,6 @@ const messages: ToolkitAgentChatTranslation = {
   "auth.requiredDescription":
     "Du musst dich anmelden, um den Agenten zu verwenden.",
   "auth.requiredTitle": "Anmeldung erforderlich",
-  "commands.act": "Zurück zum Ausführungsmodus wechseln",
   "commands.available": "Verfügbare Befehle",
   "commands.clear": "Neuen Chat starten (aktuellen Chat im Verlauf behalten)",
   "commands.closeHelp": "Hilfe schließen",
@@ -89,7 +132,6 @@ const messages: ToolkitAgentChatTranslation = {
   "commands.history": "Alle Chats durchsuchen",
   "commands.mention": "Dateien, Agenten oder Ressourcen erwähnen",
   "commands.new": "Entspricht /clear",
-  "commands.plan": "Zum schreibgeschützten Planungsmodus wechseln",
   "observability.promoteMustContain": "Antwort muss enthalten …",
   "observability.promoteMustContainOptional":
     "Optionaler Text, nach dem in der Antwort gesucht wird…",
@@ -122,6 +164,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "Noch keine Zusammenfassung angezeigt. Du kannst es erneut versuchen, aber der Agent arbeitet möglicherweise noch.",
   "onboarding.back": "Zurück",
+  "onboarding.authSocialSignInLabel": "Social-Login auf dem Host konfigurieren",
+  "onboarding.authSocialSignInDescription":
+    "Setze GOOGLE_SIGN_IN_CLIENT_ID und GOOGLE_SIGN_IN_CLIENT_SECRET oder GOOGLE_CLIENT_ID und GOOGLE_CLIENT_SECRET für die Anmeldung mit Google. Setze GITHUB_CLIENT_ID und GITHUB_CLIENT_SECRET für die Anmeldung mit GitHub.",
   "onboarding.chooseRole": "Wähle deine Rolle",
   "onboarding.customizeRole": "Wir passen das für dich an.",
   "onboarding.roleQuestion":
@@ -134,10 +179,15 @@ const messages: ToolkitAgentChatTranslation = {
   "onboarding.roleMarketing": "Marketing",
   "onboarding.roleSales": "Vertrieb",
   "onboarding.roleOps": "Operations",
+  "onboarding.roleCreator": "Content Creator",
+  "onboarding.roleStudent": "Studierende",
+  "onboarding.roleEducator": "Lehrkraft",
   "onboarding.roleIndividual": "Einzelperson",
   "onboarding.roleOther": "Andere",
   "onboarding.roleOtherInputLabel": "Beschreibe deine Rolle",
   "onboarding.skipForNow": "Vorerst überspringen",
+  "onboarding.builderProvisionFailedDetail":
+    "Dein Builder.io-Konto konnte nicht erstellt werden. Versuche es erneut oder melde dich mit einem bestehenden Konto an.",
   "onboarding.saveRoleError": "Deine Rolle konnte nicht gespeichert werden.",
   "onboarding.builderCreateAccount": "Builder.io verwenden",
   "onboarding.builderSignInWithAccount": "Mit einem Builder.io-Konto anmelden",
@@ -148,7 +198,8 @@ const messages: ToolkitAgentChatTranslation = {
   "onboarding.builderCredits": "In Builder.io-Gratiscredits enthalten",
   "onboarding.builderIncludedFreeWithAccount":
     "Kostenlos mit einem Builder.io-Konto enthalten",
-  "onboarding.builderMonthlyCredits": "60 Agent Credits pro Monat",
+  "onboarding.builderMonthlyCredits":
+    "15 Gratiscredits pro Tag, bis zu 60 im Monat",
   "onboarding.builderIncludedFree": "Kostenlos enthalten",
   "onboarding.builderMoreServices": "+ {{count}} weitere Dienste",
   "onboarding.builderLlmCredits": "LLM-Guthaben",
@@ -182,6 +233,29 @@ const messages: ToolkitAgentChatTranslation = {
   "onboarding.builderPrivacy": "Datenschutzrichtlinien",
   "onboarding.builderConsentAnd": "und",
   "onboarding.builderExistingAccount": "Ich habe ein Builder.io-Konto",
+  "onboarding.creditsTitle":
+    "Probiere es mit 15 Gratiscredits pro Tag, bis zu 60 im Monat",
+  "onboarding.creditsTitleClips":
+    "Probiere es mit kostenlosem Videospeicher und 15 Credits pro Tag, bis zu 60 im Monat",
+  "onboarding.creditsActivate": "Kostenlose Credits aktivieren",
+  "onboarding.creditsFinePrint":
+    "Dies erstellt ein kostenloses Builder.io-Konto. Mit dem Fortfahren akzeptierst du unsere",
+  "onboarding.creditsMoreInfo": "Weitere Informationen",
+  "onboarding.creditsSubtitle":
+    "Hol dir kostenlose Credits für LLMs, Jev, Speicher und mehr für diese App mit einem Klick von Builder.io.",
+  "onboarding.creditsLearnMore": "Mehr erfahren",
+  "onboarding.creditsSkip": "Überspringen",
+  "onboarding.creditsSkipConfirmTitle": "Bist du sicher?",
+  "onboarding.creditsSkipConfirmBody":
+    "Agent-Native-Apps brauchen ein verbundenes LLM, um die meisten Funktionen zu nutzen. Ohne eines funktioniert das meiste nicht.",
+  "onboarding.creditsSkipGoBack": "Zurück",
+  "onboarding.creditsSkipAnyway": "Trotzdem überspringen",
+  "onboarding.creditsUseCustomKeys": "Eigene Schlüssel verwenden",
+  "onboarding.creditsUseOwnApiKeys": "Meine eigenen API-Schlüssel verwenden",
+  "onboarding.creditsAboutLabel": "Über kostenlose Credits",
+  "onboarding.creditsActivating": "Gratis-Credits werden aktiviert",
+  "onboarding.creditsActivatingTooltip":
+    "Builder stellt kostenlose Credits für LLMs, Jev, Speicher und mehr bereit, damit du die KI-Funktionen dieser App ohne eigene Schlüssel nutzen kannst.",
   "onboarding.builderConnect": "Builder.io verbinden",
   "onboarding.builderActivating": "Builder.io-Gratiscredits werden aktiviert",
   "onboarding.builderConnecting": "Builder.io-Credits werden eingerichtet",
@@ -209,6 +283,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Nutze Builder.io (kostenlos) oder konfiguriere deinen eigenen S3-kompatiblen Objektspeicher.",
   "onboarding.fileStorage.reconnectBuilder": "Builder.io verwenden",
   "onboarding.fileStorage.custom": "Eigene Schlüssel verwenden",
+  "onboarding.fileStorage.setUp": "Speicher einrichten",
   "onboarding.fileStorage.customDescription":
     "Konfiguriere einen S3-kompatiblen Bucket mit einer stabilen öffentlichen URL.",
   "onboarding.capability.voiceInput.label": "Spracheingabe",
@@ -219,6 +294,10 @@ const messages: ToolkitAgentChatTranslation = {
   "onboarding.capability.embeddings.keySummary": "Semantische Vektoren",
   "onboarding.capability.embeddings.why":
     "Semantische Vektoren verbessern die semantische Suche. Die Stichwortsuche funktioniert auch ohne sie.",
+  "onboarding.capability.webSearch.label": "Websuche",
+  "onboarding.capability.webSearch.keySummary": "Websuche",
+  "onboarding.capability.webSearch.why":
+    "Durchsuche aktuelle öffentliche Webquellen. Die von Builder verwaltete Suche nutzt enthaltene Builder-KI-Credits, daher ist kein separater Such-API-Schlüssel erforderlich.",
   "onboarding.capability.systemOne.why":
     "Jev ist ein optionales Entscheidungsmodell, das vor der ersten Modellanfrage des Agenten passende Tools und Skills auswählt.",
   "onboarding.capability.assetsImageGeneration.label": "Bilderzeugung",
@@ -250,6 +329,14 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "Agent",
   "common.you": "Du",
   "agentPanel.mode": "Modus",
+  "agentPanel.hostChatFailed":
+    "Konnte nicht an den Chat gesendet werden. Versuche es erneut.",
+  "agentPanel.hostChatDraft":
+    "Dieser Chat kann keinen Entwurf aufnehmen. Gib deine Anfrage im Chat ein.",
+  "agentPanel.hostChatAttachments":
+    "Dieser Chat kann diese Anhänge nicht empfangen.",
+  "agentPanel.hostChatTextOnly":
+    "Nur der Text wurde gesendet. Dieser Chat kann keine Anhänge empfangen.",
   "agentPanel.uiMode": "Benutzeroberfläche",
   "agentPanel.keyScope": "Schlüsselbereich",
   "agentPanel.personalKeyScope": "Persönlich",
@@ -414,7 +501,11 @@ const messages: ToolkitAgentChatTranslation = {
     "Die abgelegte Datei konnte nicht hinzugefügt werden. Versuche ein anderes Format.",
   "composer.openDesktop": "Öffne Desktop, um diesen Chat zu verwenden.",
   "composer.removeAttachment": "{{name}} entfernen",
+  "composer.attachmentReadFailed": "Datei konnte nicht gelesen werden",
+  "composer.attachmentTooLarge": "Datei ist größer als 8 MB",
+  "composer.attachmentNotUtf8": "Datei ist kein UTF-8-Text",
   "composer.scrollToBottom": "Nach unten scrollen",
+  "composer.skipToMessageBox": "Zum Nachrichtenfeld springen",
   "composer.suggestedPrompts": "Vorgeschlagene Prompts",
   "composer.stopResponse": "Antwort stoppen",
   "composer.subAgentReadOnly":
@@ -440,6 +531,33 @@ const messages: ToolkitAgentChatTranslation = {
   "history.searching": "Suche läuft...",
   "history.untitledChat": "Chat",
   "history.yesterday": "Gestern",
+  "history.today": "Heute",
+  "commandMenu.systemGroup": "Anwendung",
+  "share.alreadyInvited": "Bereits eingeladen",
+  "share.notInvitedToPage": "Nicht zur Seite eingeladen",
+  "history.mine": "Meine Chats",
+  "history.sharedWithYou": "Mit dir geteilt",
+  "history.showAll": "Alle anzeigen",
+  "history.showLess": "Weniger anzeigen",
+  "history.loadMore": "Mehr laden",
+  "history.loadingMore": "Laden...",
+  "history.retry": "Erneut versuchen",
+  "history.loadFailed": "Chats konnten nicht geladen werden",
+  "history.loadMoreFailed": "Weitere Chats konnten nicht geladen werden",
+  "history.emptyMine": "Noch keine Chats",
+  "history.emptyShared": "Es wurden noch keine Chats mit dir geteilt",
+  "history.ownedBy": "Eigentümer: {{name}}",
+  "history.accessDirect": "Mit dir geteilt",
+  "history.accessOrganization": "Mit deiner Organisation geteilt",
+  "history.copyLink": "Link kopieren",
+  "history.linkCopied": "Link kopiert",
+  "history.copyLinkFailed": "Link konnte nicht kopiert werden",
+  "history.onlyYou": "Nur du",
+  "history.hide": "Aus meiner Liste ausblenden",
+  "history.hidden": "Aus deiner Liste ausgeblendet",
+  "history.undo": "Rückgängig",
+  "history.hideFailed": "Chat konnte nicht ausgeblendet werden",
+  "history.unhideFailed": "Chat konnte nicht wiederhergestellt werden",
   "integrations.availableSection": "Verfügbare Integrationen",
   "integrations.connectedSection": "Verbunden",
   "integrations.goToApiKeys": "Zu den API-Schlüsseln",
@@ -690,7 +808,28 @@ const messages: ToolkitAgentChatTranslation = {
   "mcpIntegrations.catalog.hubspot.useCase":
     "CRM, Kontakte, Unternehmen, Deals, Tickets, Kundenanalysen",
   "mcpIntegrations.catalog.hubspot.setupNote":
-    'Wenn eine vom Workspace verwaltete "HubSpot MCP Auth App" konfiguriert ist, kann jedes Mitglied ein persönliches HubSpot-Konto mit OAuth und PKCE verbinden. Andernfalls erstelle die App vor dem Verbinden in der HubSpot Developer Platform. Der bestehende HubSpot-OAuth-Connector bleibt für App-Aktionen verfügbar.',
+    "Jede Person verbindet ihr eigenes HubSpot-Konto, nachdem ein Workspace-Owner die HubSpot MCP Auth App eingerichtet hat.",
+  "mcpIntegrations.hubspot.setupTitle": "HubSpot MCP einrichten",
+  "mcpIntegrations.hubspot.dialogDescription":
+    "Ein Workspace-Owner richtet HubSpot MCP einmal ein. Danach verbindet jedes Mitglied das eigene Konto.",
+  "mcpIntegrations.hubspot.workspaceSetupStatus":
+    "Workspace-Einrichtung erforderlich",
+  "mcpIntegrations.hubspot.setupChecking":
+    "Workspace-Einrichtung wird geprüft…",
+  "mcpIntegrations.hubspot.setupUnavailable":
+    "Einrichtungsstatus nicht verfügbar",
+  "mcpIntegrations.hubspot.setupUnavailableDescription":
+    "Die OAuth-Einstellungen des Workspace konnten nicht geprüft werden. Bitte erneut versuchen.",
+  "mcpIntegrations.hubspot.ownerSetupDescription":
+    "Erstelle eine HubSpot MCP Auth App und füge ihre Client-ID und ihr Secret unter Agent-Native settings → API keys hinzu.",
+  "mcpIntegrations.hubspot.memberSetupDescription":
+    "Bitte einen Workspace-Owner, eine HubSpot MCP Auth App zu erstellen und Client-ID sowie Secret unter Agent-Native settings → API keys hinzuzufügen. Danach kannst du dein eigenes HubSpot-Konto verbinden.",
+  "mcpIntegrations.hubspot.noWorkspaceDescription":
+    "Tritt einem Workspace bei, bevor du HubSpot MCP verbindest.",
+  "mcpIntegrations.hubspot.configureWorkspaceCredentials":
+    "Workspace-Zugangsdaten hinzufügen",
+  "mcpIntegrations.hubspot.refreshSetupStatus": "Erneut prüfen",
+  "mcpIntegrations.hubspot.retrySetupStatus": "Erneut versuchen",
   "mcpIntegrations.catalog.pylon.description":
     "Pylon-Supportdaten durchsuchen und aktualisieren.",
   "mcpIntegrations.catalog.pylon.useCase":
@@ -822,7 +961,6 @@ const messages: ToolkitAgentChatTranslation = {
   "message.sentAt": "Gesendet {{time}}",
   "plan.act": "Ausführen",
   "plan.implement": "Umsetzen",
-  "plan.mode": "Planungsmodus",
   "plan.ready": "Plan bereit",
   "plan.switchToAct": "Zum Ausführungsmodus wechseln",
   "queue.count": "{{count}} in der Warteschlange",
@@ -833,7 +971,7 @@ const messages: ToolkitAgentChatTranslation = {
   "queue.remove": "Aus Warteschlange entfernen",
   "queue.sendNow": "Jetzt senden",
   "queue.sendNowHint":
-    "Stoppt die aktuelle Antwort und sendet dann diese Nachricht",
+    "Sendet diese Nachricht beim nächsten Schritt des Agenten",
   "queue.sendNext": "Als Nächstes senden",
   "queue.sendNextHint": "Nach Abschluss der aktuellen Antwort senden",
   "queue.moreActions": "Weitere Aktionen",
@@ -844,7 +982,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Dieser Lauf kann nicht mehr fortgesetzt werden. Sende eine Nachricht, um weiterzumachen.",
   "errorMessages.invalidAttachmentNamed":
     "Der Modellanbieter hat {{name}} abgelehnt, weil Format oder Größe nicht unterstützt werden. Exportiere Bilder kleiner als PNG, JPEG, GIF oder WebP. Verwende für Dokumente ein unterstütztes Format oder füge den relevanten Text ein und versuche es erneut.",
-  "recovery.resendVerificationEmail": "Bestätigungs-E-Mail erneut senden",
+  "recovery.resendVerificationEmail":
+    "Bestätigungs-E-Mail für das App-Konto erneut senden",
   "recovery.sendingVerificationEmail": "Wird gesendet...",
   "recovery.verificationEmailRequested":
     "Bestätigungs-E-Mail angefordert. Prüfe Posteingang und Spam-Ordner.",
@@ -867,6 +1006,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "Chat wird abgezweigt...",
   "recovery.newChatHint":
     "Wenn derselbe Fehler erneut auftritt, starte eine neue Chatsitzung und fahre mit den bereits vorgenommenen Änderungen fort.",
+  "recovery.peerEndpointBlocked": "Verbindung zum anderen Agenten blockiert",
+  "recovery.peerEndpointBlockedHint":
+    "Die Netzwerkrichtlinie blockiert die konfigurierte Adresse des anderen Agenten. Ein Workspace-Administrator kann die Verbindung prüfen.",
+  "recovery.timeoutHistory": "Zeitüberschreitungsverlauf",
   "recovery.backgroundTimeout":
     "Der vorherige Hintergrundlauf des Agenten hat sein Zeitlimit vor dem Abschluss erreicht. Die Teilergebnisse wurden beibehalten; fahre fort oder versuche es erneut.",
   "recovery.noProgress":
@@ -924,6 +1067,9 @@ const messages: ToolkitAgentChatTranslation = {
   "secrets.searchKeys": "Schlüssel suchen...",
   "secrets.usePersonalKey":
     "Stattdessen einen persönlichen Schlüssel verwenden",
+  "secrets.testing": "Wird getestet…",
+  "secrets.cannotCheckAlone":
+    "Dieser Schlüssel lässt sich nicht einzeln prüfen",
   "selection.attached": "{{formattedCount}} Zeichen der Auswahl angehängt",
   "selection.clear": "Auswahlkontext entfernen",
   "setup.addKeyInSettings": "Einen Schlüssel in den Einstellungen hinzufügen",
@@ -938,6 +1084,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Builder.io enthält kostenlose Credits. Alternativ kannst du deinen eigenen API-Schlüssel verwenden.",
   "setup.builderOrOwnKeys":
     "Verwende Builder.io (kostenlose Credits) oder füge eigene Anbieterschlüssel hinzu.",
+  "setup.reconnectBuilder": "Builder.io erneut verbinden",
   "setup.connectAi": "KI verbinden",
   "setup.connectBuilder": "Builder.io verwenden",
   "setup.connectionsDescription":
@@ -982,6 +1129,12 @@ const messages: ToolkitAgentChatTranslation = {
   "tool.askingAgent": "{{agent}} wird gefragt...",
   "tool.elapsed": "{{duration}} vergangen",
   "tool.askingAgentFailed": "Fehler beim Fragen von {{agent}}",
+  "tool.agentApprovalTitle": "{{agent}} braucht deine Genehmigung",
+  "tool.agentApprovalReview": "In {{agent}} prüfen",
+  "tool.agentApprovalReturn":
+    "Genehmige es in {{agent}} und mach dann hier weiter.",
+  "tool.agentApprovalContinueMessage":
+    "Ich habe es in {{agent}} genehmigt. Bitte mach weiter.",
   "tool.failedWithoutDetails": "Keine Fehlerdetails verfügbar.",
   "tool.input": "Eingabe",
   "tool.inputWithLabel": "Eingabe – {{label}}",
@@ -1007,6 +1160,11 @@ const messages: ToolkitAgentChatTranslation = {
   "tool.worked": "Verarbeitet",
   "tool.workedFor": "{{duration}} verarbeitet",
   "widget.chart": "Diagramm",
+  "widget.chartActions": "Diagrammaktionen",
+  "widget.chartRowsOmitted":
+    "Dieses Diagramm zeigt nur einen Teil der verfügbaren Zeilen.",
+  "widget.dataSources": "Datenquellen",
+  "widget.tableActions": "Tabellenaktionen",
   "widget.dataChart": "Datendiagramm",
   "widget.dataInsights": "Datenerkenntnisse",
   "widget.dataTable": "Datentabelle",
@@ -1053,8 +1211,6 @@ const messages: ToolkitAgentChatTranslation = {
   "widget.sampled": "Stichprobe",
   "commands.clearShort": "Neuen Chat starten",
   "commands.newShort": "Neuen Chat starten",
-  "composer.actDescription":
-    "Tools verwenden und genehmigte Änderungen vornehmen",
   "composer.activeAppContext": "Aktiver App-Kontext",
   "composer.actMode": "Ausführungsmodus",
   "composer.add": "Hinzufügen...",
@@ -1137,7 +1293,12 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.menu.scheduleTask": "Aufgabe planen",
   "composer.menu.scheduleTaskDescription":
     "Etwas nach einem Zeitplan ausführen",
-  "composer.menu.uploadFile": "Datei hochladen",
+  "composer.menu.uploadFile": "Dateien und Bilder",
+  "composer.menu.searchWorkspace": "Arbeitsbereich durchsuchen…",
+  "composer.menu.references": "Referenzen",
+  "composer.menu.referenceFile": "Datei referenzieren",
+  "composer.menu.attachToMessage": "Kontext hinzufügen",
+  "composer.menu.commands": "Befehle",
   "composer.menu.uploadFileDescription": "Bilder, PDFs, Text/Code, JSON, CSV",
   "composer.messageAgent": "Nachricht an den Agenten...",
   "composer.model": "Modell",
@@ -1148,10 +1309,6 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.pastedTextError":
     "Der eingefügte Text konnte nicht angehängt werden.",
   "composer.plan": "Plan",
-  "composer.planDescription":
-    "Zuerst schreibgeschützte Recherche und Genehmigung",
-  "composer.planDesktopRequired":
-    "Öffne Agent-Native Desktop, um den Planmodus zu verwenden.",
   "composer.previewAttachment": "Vorschau {{name}}",
   "composer.reasoning": "Denkaufwand",
   "composer.reasoningEffort.auto": "Auto",
@@ -1162,9 +1319,6 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.reasoningEffort.minimal": "Minimal",
   "composer.reasoningEffort.none": "Kein",
   "composer.reasoningEffort.xhigh": "Extra hoch",
-  "composer.reasoningExtraHighShort": "XHoch",
-  "composer.reasoningMediumShort": "Mittel",
-  "composer.reasoningMinimalShort": "Min",
   "composer.removeContext": "Kontext {{name}} entfernen",
   "composer.removeReference": "Referenz {{name}} entfernen",
   "composer.route": "Route",
@@ -1172,6 +1326,11 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.scheduleTaskPrefix": "Wiederkehrenden Auftrag erstellen: ",
   "composer.selectedReferences": "Ausgewählte Referenzen",
   "composer.sendMessage": "Nachricht senden",
+  "composer.select": "Auswählen",
+  "composer.selectContextFull":
+    "Der Kontext ist voll. Entferne ein Element, bevor du ein weiteres auswählst.",
+  "composer.selectContextTooLarge":
+    "Dieses Objekt ist zu groß, um es als Kontext hinzuzufügen.",
   "composer.skill.added": "Skill „{{name}}“ hinzugefügt",
   "composer.skill.back": "Zurück",
   "composer.skill.content": "Inhalt",
@@ -1189,6 +1348,10 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.upload": "Hochladen",
   "composer.uploadFailed":
     "Die ausgewählte Datei konnte nicht hochgeladen werden.",
+  "composer.imageTooLargeToAttach":
+    '"{{name}}" ist {{size}} MB groß - Bilder über {{limit}} MB können nicht angehängt werden. Bitte verwende ein kleineres Bild.',
+  "composer.imageTooManyPixelsToAttach":
+    '"{{name}}" hat {{megapixels}} Megapixel - Bilder über {{limit}} Megapixel können nicht angehängt werden. Bitte verwende ein kleineres Bild.',
   "composer.fileTooLarge":
     "Diese Datei ist größer als das Upload-Limit von {{size}} MB.",
   "composer.sessionExpired":
@@ -1214,6 +1377,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "Verbundene Agenten",
   "mentions.sections.files": "Dateien",
   "mentions.sections.other": "Andere",
+  "mentions.keyHintClose": "esc schließen",
+  "mentions.keyHintMove": "↑↓ bewegen",
+  "mentions.keyHintPick": "↵ markieren",
   "mentions.skills": "Skills",
   "mentions.typeToSearch": "Zum Suchen eingeben...",
   "pastedText.characters": "{{formattedCount}} Zeichen",
@@ -1225,14 +1391,10 @@ const messages: ToolkitAgentChatTranslation = {
   "pastedText.preview": "Vorschau des eingefügten Texts",
   "pastedText.remove": "Eingefügten Text entfernen",
   "pastedText.title": "Eingefügter Text",
-  "voice.dictation.cancel": "Abbrechen (Esc)",
-  "voice.dictation.cancelRecording": "Aufnahme abbrechen",
   "voice.dictation.start": "Diktieren ({{shortcut}})",
+  "voice.dictation.startPlain": "Diktieren",
   "voice.dictation.stopRecording": "Aufnahme beenden",
   "voice.dictation.transcribing": "Wird transkribiert…",
-  "voiceMode.connectBuilder": "Builder.io verwenden",
-  "voiceMode.end": "Sprachmodus beenden",
-  "voiceMode.entryButtonLabel": "Mikrofon verwenden",
   "voiceMode.errors.channelDisconnected":
     "Der Echtzeit-Sprachsteuerungskanal ist nicht verbunden.",
   "voiceMode.errors.connectionFailed":
@@ -1247,12 +1409,6 @@ const messages: ToolkitAgentChatTranslation = {
     "Bei der Echtzeit-Sprachsitzung ist ein Fehler aufgetreten.",
   "voiceMode.errors.unsupported":
     "Dieser Browser unterstützt keine Echtzeit-Sprachgespräche.",
-  "voiceMode.hideChat": "Chat ausblenden",
-  "voiceMode.keepDictating": "Nachricht diktieren",
-  "voiceMode.promptDescription":
-    "Der Sprachmodus hört weiter zu, während der Agent navigiert und Aktionen ausführt.",
-  "voiceMode.promptTitle": "Benutze deine Stimme",
-  "voiceMode.rememberPreference": "Meine Auswahl merken",
   "voiceMode.settings.autoLanguage": "Auto",
   "voiceMode.settings.defaultMicrophone": "Systemstandard",
   "voiceMode.settings.intelligence": "Intelligenz",
@@ -1286,8 +1442,6 @@ const messages: ToolkitAgentChatTranslation = {
   "voiceMode.settings.voiceDescriptions.shimmer": "Leicht und fröhlich",
   "voiceMode.settings.voiceDescriptions.verse": "Ausdrucksstark und vielseitig",
   "voiceMode.settings.voiceStyle": "Stimmstil",
-  "voiceMode.setupDescription":
-    "Nutze Builder.io für verwaltete Sprache mit kostenlosen Credits oder füge eigene Schlüssel hinzu.",
   "transcription.builderCtaDescription":
     "Nutze Builder.io für hochwertigere Transkription mit kostenlosen Credits und ohne API-Schlüssel.",
   "voiceMode.googleRealtimeDescription":
@@ -1296,17 +1450,13 @@ const messages: ToolkitAgentChatTranslation = {
     "Die JSON-Datei des Dienstkontos ist eingerichtet. Nutze Builder.io (kostenloser Tarif verfügbar), um die verwaltete Echtzeit-WebSocket-Sitzung zu erstellen.",
   "voiceMode.builderGeminiDescription":
     "Nutze Builder.io für Gemini-Flash-Lite-Transkription und Luna-Textkorrektur. Kein Google-Schlüssel erforderlich.",
-  "voiceMode.setupTitle": "Sprachmodus einrichten",
-  "voiceMode.showChat": "Chat anzeigen",
   "voiceMode.start": "Sprachchat starten",
-  "voiceMode.startWithOpenAiKey": "Mit OpenAI-Schlüssel starten",
   "voiceMode.status.connecting": "Verbindung wird hergestellt",
   "voiceMode.status.ending": "Sprachmodus beenden",
   "voiceMode.status.error": "Der Sprachmodus erfordert Aufmerksamkeit",
   "voiceMode.status.listening": "Hört zu",
   "voiceMode.status.speaking": "Spricht",
   "voiceMode.status.working": "Arbeitet",
-  "voiceMode.useOpenAiKey": "Eigene Schlüssel hinzufügen",
   "voiceMode.voiceSettings": "Stimmeinstellungen",
   "duration.hourShort": "h",
   "duration.minuteShort": "min",
@@ -1335,6 +1485,8 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.errorPrefix": "Fehler: {{message}}",
   "errorMessages.gatewayInternalError":
     "Das Modell-Gateway hat einen internen Fehler ausgelöst, bevor der Agent antworten konnte. Versuchen Sie es in einem Moment erneut und geben Sie die untenstehende Fehler-ID an, wenn es weiterhin auftritt.",
+  "errorMessages.modelRefusal":
+    "Bei dieser Anfrage kann ich nicht helfen. Bei einer anderen Frage helfe ich dir gern.",
   "errorMessages.gatewayNoDetails":
     "Das Modell-Gateway hat keine Fehlerdetails zurückgegeben und der Chat konnte nicht fortgesetzt werden. Warte einen Moment und versuche es erneut. Falls das Problem bestehen bleibt, starte einen neuen Chat.",
   "errorMessages.creditsLimitReached": "Du hast dein KI-Credit-Limit erreicht.",
@@ -1344,6 +1496,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Ein Tool-Schema war ungültig. Deshalb hat das Modell die Anfrage abgelehnt, bevor sie gestartet wurde. Das ungültige Tool kann übersprungen und die Anfrage erneut gesendet werden.",
   "errorMessages.malformedRequest":
     "Der Modellanbieter hat diese Anfrage als fehlerhaft abgelehnt, daher wurde sie nicht wiederholt. Versuchen Sie es erneut oder starten Sie einen neuen Chat, wenn das Problem weiterhin auftritt.",
+  "errorMessages.requestNotRead":
+    "Das Modell konnte diese Anfrage nicht lesen, weil sie zu groß oder zu komplex war, zum Beispiel wegen zu vieler Tools, daher wurde sie nicht wiederholt. Starten Sie einen neuen Chat oder wählen Sie ein anderes Modell.",
   "errorMessages.requestTooLarge":
     "Diese Anfrage überschritt das Größenlimit des Servers (HTTP 413). Starte einen neuen Chat oder entferne große Anhänge oder Referenzen und versuche es erneut.",
   "errorMessages.capabilityUnavailable":
@@ -1352,6 +1506,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Diese App kann deinen gespeicherten Prompt noch nicht sicher erneut senden. Aktualisiere die App und versuche es erneut.",
   "errorMessages.runInterrupted": "Der Agent hat vor dem Abschluss aufgehört.",
   "errorMessages.runFailed": "Der Agent-Lauf ist fehlgeschlagen.",
+  "errorMessages.writeOutcomeUnknown":
+    "Ich habe die Schreibaktion angehalten, weil ein früherer Versuch möglicherweise bereits Änderungen gespeichert hat und ich das Ergebnis nicht bestätigen konnte. Prüfe vor einem erneuten Versuch, was gespeichert wurde.",
   "errorMessages.runUnverified":
     "Dieser Chat hat den Agenten aus den Augen verloren; er läuft möglicherweise noch. Laden Sie neu, um den Fortschritt zu sehen.",
   "errorMessages.runSignedOut":
@@ -1361,7 +1517,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.invalidAttachment":
     "Der Modellanbieter hat diesen Anhang wegen seines Formats oder seiner Größe abgelehnt. Exportieren Sie Bilder als kleinere PNG-, JPEG-, GIF- oder WebP-Datei; verwenden Sie für Dokumente ein unterstütztes Dateiformat oder fügen Sie den relevanten Text ein und hängen Sie ihn erneut an.",
   "errorMessages.noProviderConnected":
-    "Es ist kein LLM-Anbieter verbunden. Öffne Einstellungen > Agent > KI-Anbieter und nutze dann Builder.io (kostenloser Tarif verfügbar) oder füge einen Anbieterschlüssel hinzu.",
+    "Es ist kein LLM-Anbieter verbunden. Öffne Einstellungen > Agent > KI-Anbieter und verbinde dann Builder.io oder füge einen Anbieterschlüssel hinzu.",
   "errorMessages.openBuilderSpaceSettings":
     "Builder-Space-Einstellungen öffnen",
   "errorMessages.providerAuthentication":
@@ -1372,6 +1528,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Der Anbieter hat eine HTML-Fehlerseite zurückgegeben.",
   "errorMessages.providerNetwork":
     "Der Modellanbieter konnte nicht erreicht werden. Prüfe deine Verbindung und versuche es erneut.",
+  "errorMessages.emailVerificationRequired":
+    "Verifiziere eine geeignete E-Mail-Adresse beim verbundenen KI-Anbieterkonto oder -Space und versuche es dann erneut.",
   "errorMessages.providerRateLimit":
     "Der Modellanbieter begrenzt diesen Chat derzeit. Warte einen Moment und versuche es dann erneut.",
   "errorMessages.providerTransientRejection":
@@ -1547,13 +1705,45 @@ const messages: ToolkitAgentChatTranslation = {
     "Alle in deiner Organisation können es ansehen",
   "share.owner": "Eigentümer",
   "share.peopleWithAccess": "Personen mit Zugriff",
-  "share.people": "Personen",
-  "share.agents": "Agenten",
+  "share.canView": "Kann ansehen",
+  "share.canComment": "Kann kommentieren",
+  "share.canEdit": "Kann bearbeiten",
+  "share.canManageAccess": "Kann Zugriff verwalten",
+  "share.onlyPeopleInvited": "Nur eingeladene Personen",
+  "share.anyoneInOrganization": "Alle in Ihrer Organisation",
+  "share.anyoneAtOrganization": "Alle bei {{organization}}",
+  "share.anyoneWithLink": "Alle mit dem Link",
+  "share.invite": "Einladen",
+  "share.addPeopleOrAgents": "Personen oder Agents hinzufügen",
+  "share.you": "Sie",
+  "share.agentBadge": "Agent",
+  "share.removeAccess": "Zugriff entfernen",
+  "share.loadAgentsFailed": "Agents konnten nicht geladen werden.",
+  "share.namesUnavailable":
+    "Namen konnten nicht geladen werden, daher werden E-Mail-Adressen angezeigt.",
+  "share.copyLink": "Link kopieren",
+  "share.copyLinkFailed": "Der Link konnte nicht kopiert werden.",
+  "share.sendTo": "Senden an",
+  "share.openInClaude": "In Claude öffnen",
+  "share.openInClaudeCode": "In Claude Code öffnen",
+  "share.openInCodex": "In Codex öffnen",
+  "share.copyAgentPrompt": "Agent-Prompt kopieren",
+  "share.copyAgentLink": "Agent-Link kopieren",
+  "share.copyAgentLinkFailed": "Der Agent-Link konnte nicht kopiert werden.",
+  "share.copiedAgentLink": "Agent-Link kopiert",
+  "share.retryAgentLinkItem": "Agent-Link erneut versuchen",
+  "share.mcpServerSettings": "MCP-Servereinstellungen",
+  "share.copiedAgentPrompt": "Agent-Prompt kopiert",
+  "share.copyAgentPromptFailed":
+    "Der Agent-Prompt konnte nicht kopiert werden.",
+  "share.agentReadPrompt":
+    'Lies dieses Element ({{label}}): {{url}}\n\nNutze eine verfügbare MCP-Verbindung für {{mcpUrl}}, um {{actions}} mit {{idParam}} "{{id}}" aufzurufen. Verwende die bestehenden Berechtigungen meines Kontos.\n\nWenn diese Verbindung fehlt oder abgemeldet ist, bitte mich, sie zu verbinden und mich anzumelden: {{connectUrl}}. Versuche es nach meiner Bestätigung erneut. Wenn der Zugriff verweigert wird, sag es mir.',
   "share.private": "Privat",
   "share.privateDescription": "Nur Personen mit Zugriff können es ansehen",
   "share.public": "Öffentlich",
   "share.publicDescription": "Alle mit dem Link können es ansehen",
   "share.remove": "Entfernen",
+  "share.removeInvitee": "{{email}} entfernen",
   "share.role": "Rolle",
   "share.searching": "Wird gesucht...",
   "share.share": "Teilen",
@@ -1566,6 +1756,21 @@ const messages: ToolkitAgentChatTranslation = {
   "share.viewer": "Betrachter",
   "share.viewerDescription": "Kann ansehen",
   "share.userGroup": "Benutzergruppe",
+  "share.ownedByAnyone": "Beliebiger Eigentümer",
+  "share.ownedByMe": "Mir gehörend",
+  "share.sharedWithMe": "Mit mir geteilt",
+  "share.confirmOrganizationTitle": "Mit deiner Organisation teilen?",
+  "share.confirmOrganizationTitleNamed": "Mit {{organization}} teilen?",
+  "share.confirmOrganizationDescription":
+    "Alle Personen in deiner Organisation, auch neue Mitglieder, können dies öffnen und alles darin sehen, einschließlich Nachrichten, Dateien und anderer Inhalte. Du kannst das später ändern.",
+  "share.confirmOrganizationDescriptionNamed":
+    "Alle Personen in {{organization}}, auch neue Mitglieder, können dies öffnen und alles darin sehen, einschließlich Nachrichten, Dateien und anderer Inhalte. Du kannst das später ändern.",
+  "share.confirmOrganizationAction": "Mit Organisation teilen",
+  "share.confirmOrganizationSharing": "Wird geteilt...",
+  "share.confirmPublicTitle": "Mit allen teilen, die den Link haben?",
+  "share.confirmPublicDescription":
+    "Alle, die den Link haben, auch Personen außerhalb deiner Organisation, können dies öffnen und alles darin sehen. Du kannst das später ändern.",
+  "share.confirmPublicAction": "Öffentlich teilen",
   "settings.emailTitle": "E-Mail-Adresse",
   "settings.emailChange": "E-Mail-Adresse ändern",
   "settings.emailChanging": "Wird gesendet...",
@@ -1578,6 +1783,34 @@ const messages: ToolkitAgentChatTranslation = {
   "featureFlags.builderCreditReferrals.name": "Builder-Guthabenempfehlungen",
   "featureFlags.builderCreditReferrals.description":
     "Empfehlungsdetails des verbundenen Builder-Arbeitsbereichs unter „Nutzung“ anzeigen.",
+  "featureFlags.scope.appliesTo": "Gilt für",
+  "featureFlags.scope.org": "Diese Organisation",
+  "featureFlags.scope.global": "Alle Organisationen",
+  "featureFlags.scope.setForOrg": "Für diese Organisation festgelegt",
+  "featureFlags.scope.setForGlobal": "Für alle Organisationen festgelegt",
+  "featureFlags.scope.overridesGlobal":
+    "Ersetzt die Regel für alle Organisationen",
+  "featureFlags.scope.overridesGlobalTooltip":
+    "Die eigene Regel dieser Organisation ersetzt die Regel für alle Organisationen. Diese lautet: {{audience}}.",
+  "featureFlags.scope.unreadable": "Konnte nicht gelesen werden",
+  "featureFlags.scope.enableForMeOrg":
+    "Fügt dich der Regel dieser Organisation hinzu",
+  "featureFlags.scope.enableForMeGlobal":
+    "Fügt dich der Regel für alle Organisationen hinzu",
+  "featureFlags.scope.turnOffOrg": "Für diese Organisation deaktivieren",
+  "featureFlags.scope.turnOffGlobal": "Für alle Organisationen deaktivieren",
+  "featureFlags.scope.turnOffOrgTitle":
+    "{{name}} für diese Organisation deaktivieren?",
+  "featureFlags.scope.turnOffGlobalTitle":
+    "{{name}} für alle Organisationen deaktivieren?",
+  "featureFlags.scope.turnOffOrgDescription":
+    "Damit verlieren alle Personen in dieser Organisation sofort den Zugriff. Du kannst später einen neuen Rollout konfigurieren.",
+  "featureFlags.scope.turnOffGlobalDescription":
+    "Damit wird der Zugriff in jeder Organisation ohne eigene Regel sofort entfernt. Du kannst später einen neuen Rollout konfigurieren.",
+  "featureFlags.scope.summaryOrg": "In dieser Organisation: {{audience}}.",
+  "featureFlags.scope.summaryGlobal": "In allen Organisationen: {{audience}}.",
+  "featureFlags.scope.orgKeepsOwnRule":
+    "Diese Organisation behält ihre eigene Regel.",
   "usage.inviteFriends": "Freunde einladen",
   "usage.inviteCredits":
     "Erhalte {{amount}} Builder-Credits, wenn sich ein Freund anmeldet.",
@@ -1939,15 +2172,35 @@ const messages: ToolkitAgentChatTranslation = {
     "Dateispeicher konnte nicht gespeichert werden.",
   "settings.storage.clearFailed":
     "Speicher-Zugangsdaten konnten nicht gelöscht werden.",
+  "settings.timezoneLoadFailed": "Deine Zeitzone konnte nicht geladen werden.",
   "settings.storage.loadFailed":
     "Dateispeicher-Einstellungen konnten nicht geladen werden.",
   "settings.storage.retry": "Erneut versuchen",
+  "settings.storage.unreadable":
+    "Einige gespeicherte Speichereinstellungen konnten nicht geprüft werden. Versuche es erneut oder ersetze unlesbare Pflichtwerte vor dem Speichern.",
+  "settings.storage.unreadableField":
+    "Der gespeicherte Wert kann nicht gelesen werden. Gib ihn erneut ein.",
+  "settings.storage.clearUnreadableField": "Unlesbares Feld {{field}} löschen",
+  "settings.storage.unreadableFieldCleared":
+    "Dieser gespeicherte Wert wird beim Speichern entfernt.",
   "settings.storage.adminOnly":
     "Nur Inhaber und Admins der Organisation können den Dateispeicher ändern.",
   "settings.audit.action": "Aktion",
   "settings.audit.agentVia": "Agent über {{protocol}}",
   "settings.audit.allApps": "Alle Apps",
   "settings.audit.app": "App",
+  "settings.audit.approval": "Genehmigung",
+  "settings.audit.approvalAgentChat": "Im Agent-Chat genehmigt",
+  "settings.audit.approvalA2AReview":
+    "Auf der Prüfseite für Agent-Aktionen genehmigt",
+  "settings.audit.approvalMcpClient":
+    "Vom MCP-Client akzeptiert (nicht verifiziert)",
+  "settings.audit.approvalMcpReview":
+    "Auf der Prüfseite für MCP-Aktionen genehmigt",
+  "settings.audit.approvalCliPrompt":
+    "In der CLI-Abfrage genehmigt (nicht verifiziert)",
+  "settings.audit.approvalCliFlag":
+    "Mit --approved erneut ausgeführt (nicht verifiziert)",
   "settings.audit.changedBy": "Geändert von",
   "settings.audit.close": "Schließen",
   "settings.audit.empty": "Keine Änderungen in diesem Zeitraum.",
@@ -1961,9 +2214,11 @@ const messages: ToolkitAgentChatTranslation = {
   "settings.audit.last90Days": "Letzte 90 Tage",
   "settings.audit.loadFailed": "Das Audit-Log konnte nicht geladen werden.",
   "settings.audit.loading": "Audit-Log wird geladen",
+  "settings.audit.oauthClient": "OAuth-Client",
   "settings.audit.onBehalfOf": "Im Auftrag von",
   "settings.audit.range": "Zeitraum",
   "settings.audit.refused": "Abgelehnt",
+  "settings.audit.reportedClient": "Selbst gemeldeter Client",
   "settings.audit.result": "Ergebnis",
   "settings.audit.showMore": "{{count}} weitere anzeigen",
   "settings.audit.succeeded": "Erfolgreich",
@@ -2036,9 +2291,9 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.moreInformation": "Weitere Informationen",
   "settingsOrg.general.workspaceUrl": "Workspace-URL",
   "settingsOrg.general.workspaceUrlDescription":
-    "Leite Mitglieder von einer anderen Bereitstellung zu diesem Workspace.",
+    "Verbinde das App-Verzeichnis dieser Organisation über Bereitstellungen hinweg.",
   "settingsOrg.general.workspaceUrlHelp":
-    "Mitglieder, die auf einer anderen Bereitstellung landen, kommen zu diesem Workspace statt zu einer leeren App.",
+    "Andere Bereitstellungen verwenden diese URL, um Workspace-Apps zu entdecken. Mitglieder werden nicht automatisch weitergeleitet.",
   "settingsOrg.general.editWorkspaceUrl": "Workspace-URL bearbeiten",
   "settingsOrg.general.removeWorkspaceUrl": "Workspace-URL entfernen",
   "settingsOrg.general.setWorkspaceUrl": "URL festlegen",
@@ -2055,6 +2310,10 @@ const messages: ToolkitAgentChatTranslation = {
     "Festgelegt. Damit können sich die Apps in diesem Workspace gegenseitig verifizieren.",
   "settingsOrg.auth.sharedSecretNotSet":
     "Nicht festgelegt. Damit können sich die Apps in diesem Workspace gegenseitig verifizieren.",
+  "settingsOrg.auth.memberDelegation":
+    "Identitätsdelegierung für Organisationsmitglieder",
+  "settingsOrg.auth.memberDelegationHelp":
+    "Verbundene Apps mit diesem gemeinsamen Organisations-Secret können beim Aufruf dieser App die Identität eines beliebigen aktuellen Mitglieds annehmen. Diese App prüft die aktuelle Mitgliederliste und beschränkt den delegierten Organisationszugriff auf Berechtigungen der Mitgliedsrolle.",
   "settingsOrg.auth.secretNotSetValue": "Nicht festgelegt",
   "settingsOrg.auth.manage": "Verwalten",
   "settingsOrg.auth.reveal": "Anzeigen",
@@ -2120,6 +2379,16 @@ const messages: ToolkitAgentChatTranslation = {
     "Prüfe deine E-Mails, um die Änderung zu bestätigen.",
   "settingsShell.account.languageAndRegion": "Sprache und Region",
   "settingsShell.account.languageDescription": "Gilt auf allen deinen Geräten.",
+  "settingsShell.account.appearance": "Darstellung",
+  "settingsShell.account.theme": "Design",
+  "settingsShell.account.themeSystem": "System",
+  "settingsShell.account.themeLight": "Hell",
+  "settingsShell.account.themeDark": "Dunkel",
+  "settingsShell.account.themeFamily": "Farbschema",
+  "settingsShell.account.themeFamilyAgentNative": "Agent-Native",
+  "settingsShell.account.themeFamilyOriginal": "Originalfarben der App",
+  "settingsShell.account.themeFamilySaveError":
+    "Das Farbschema konnte nicht aktualisiert werden. Versuch es noch einmal.",
   "settingsShell.account.manage": "Verwalten",
   "settingsShell.account.name": "Name",
   "settingsShell.account.nameDescription":
@@ -2144,6 +2413,10 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.account.passwordSaved": "Passwort aktualisiert",
   "settingsShell.account.photoError": "Foto konnte nicht aktualisiert werden.",
   "settingsShell.account.photoUpdated": "Foto aktualisiert",
+  "settingsShell.account.photoRemoved": "Foto entfernt",
+  "settingsShell.account.removePhoto": "Foto entfernen",
+  "settingsShell.account.emailDeliveryUnavailable":
+    "E-Mail-Versand ist hier nicht eingerichtet",
   "settingsShell.account.profilePhoto": "Profilfoto",
   "settingsShell.account.requestCopyDescription":
     "Ein Administrator prüft deine Identität und meldet sich bei dir.",
@@ -2218,12 +2491,16 @@ const messages: ToolkitAgentChatTranslation = {
     "Beispieldaten in diesem Browser für Präsentationen verwenden.",
   "settingsShell.appGroup.labsFootnote":
     "Diese neuen, instabilen Funktionen können Fehler enthalten.",
+  "settingsShell.appGroup.labsHostDecided":
+    "Diese Einstellung wird für dich festgelegt und kann hier nicht geändert werden.",
   "settingsShell.appGroup.labsLoadError":
     "Deine Labs konnten nicht geladen werden.",
   "settingsShell.appGroup.labsReadError":
     "Die gespeicherte Auswahl konnte nicht gelesen werden. Wähle Ein oder Aus, um sie erneut festzulegen.",
   "settingsShell.appGroup.labsSaveError":
     "{{lab}} konnte nicht geändert werden. Versuche es erneut.",
+  "settingsShell.appGroup.labsShowAll": "Alle Labs-Funktionen anzeigen",
+  "settingsShell.appGroup.labsUseDefault": "Standard verwenden",
   "settingsShell.appGroup.mcpAbout":
     "Verbinde {{app}} mit Claude, ChatGPT, Cursor oder einer anderen KI-App, die MCP unterstützt. Diese App kann dann in {{app}} für dich arbeiten. Sie sieht nur, was du sehen kannst.",
   "settingsShell.appGroup.mcpFootnote":
@@ -2363,7 +2640,11 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.channels.removeCredentials.aria":
     "{{platform}}-Zugangsdaten entfernen",
   "settingsShell.channels.removeCredentials.body":
-    "Der Agent antwortet für alle nicht mehr in {{platform}}, es sei denn, die Deployment-Umgebung setzt diese Schlüssel ebenfalls.",
+    "Das Entfernen dieser Workspace-Zugangsdaten kann dazu führen, dass der Agent in {{platform}} nicht mehr allen antwortet, es sei denn, die Bereitstellungsumgebung legt diese Schlüssel ebenfalls fest.",
+  "settingsShell.channels.removeCredentials.personalBody":
+    "Dadurch werden nur deine persönlichen Zugangsdaten für {{platform}} entfernt. Die Zugangsdaten anderer Nutzer und des Workspace bleiben unverändert.",
+  "settingsShell.channels.removeCredentials.mixedBody":
+    "Dadurch werden die ausgewählten gespeicherten Zugangsdaten für {{platform}} entfernt. Andere gespeicherte Zugangsdaten bleiben unverändert.",
   "settingsShell.channels.removeCredentials.confirm": "Entfernen",
   "settingsShell.channels.removeCredentials.failed":
     "Die Zugangsdaten konnten nicht entfernt werden.",
@@ -2371,6 +2652,14 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.channels.removeCredentials.title":
     "{{platform}}-Zugangsdaten entfernen?",
   "settingsShell.channels.retry": "Erneut versuchen",
+  "settingsShell.channels.setup.unreadable":
+    "Ein gespeicherter Zugangswert ist nicht lesbar. Gib einen Ersatzwert ein.",
+  "settingsShell.channels.setup.personalCredentialOnly":
+    "Dadurch wird nur dein persönlicher Zugangswert ersetzt; die Zugangsdaten anderer bleiben unverändert.",
+  "settingsShell.channels.setup.repairUnavailable":
+    "Diese Zugangsdaten werden in einem anderen Einstellungsbereich verwaltet. Aktualisiere sie dort, bevor du diesen Kanal einrichtest.",
+  "settingsShell.channels.setup.configurationUnavailable":
+    "Einige gespeicherte Kanalzugangsdaten können nicht gelesen werden. Ersetze sie, bevor du diesen Kanal aktivierst.",
   "settingsShell.channels.setup.addToEnvironment":
     "In der Deployment-Umgebung hinzufügen",
   "settingsShell.channels.setup.body":
@@ -2381,6 +2670,8 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.channels.setup.optional": "Optional",
   "settingsShell.channels.setup.replace": "Ersetzen",
   "settingsShell.channels.setup.replaceAria": "{{key}} ersetzen",
+  "settingsShell.channels.setup.repairInOwnerSettings":
+    "Ersetze diesen gespeicherten Zugangswert in den zugehörigen Integrationseinstellungen.",
   "settingsShell.channels.setup.save": "Speichern",
   "settingsShell.channels.setup.saveAndTurnOn": "Speichern und aktivieren",
   "settingsShell.channels.setup.saving": "Wird gespeichert…",
@@ -2396,6 +2687,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.channels.state.notSetUp": "Nicht eingerichtet",
   "settingsShell.channels.state.off": "Aus",
   "settingsShell.channels.state.on": "An",
+  "settingsShell.channels.state.unavailable": "Nicht verfügbar",
   "settingsShell.channels.status": "Status",
   "settingsShell.channels.toggleFailed":
     "{{platform}} konnte nicht aktualisiert werden.",
@@ -2423,6 +2715,9 @@ const messages: ToolkitAgentChatTranslation = {
     "Der Agent nutzt das Zugriffstoken, das du hinzufügst, und sieht daher, was dieses Token sehen kann.",
   "settingsShell.integrationDetail.accessToken": "Zugriffstoken",
   "settingsShell.integrationDetail.addAccessToken": "Zugriffstoken hinzufügen",
+  "settingsShell.integrationDetail.tokenCheckFailed":
+    "Gespeichertes Zugriffstoken konnte nicht geprüft werden.",
+  "settingsShell.integrationDetail.tokenCheckRetry": "Erneut versuchen",
   "settingsShell.integrationDetail.callout.adminNeeded":
     "Ein Admin muss das einrichten",
   "settingsShell.integrationDetail.callout.adminNeededBody":
@@ -2706,6 +3001,8 @@ const messages: ToolkitAgentChatTranslation = {
     "Modellzugriff, Browserautomatisierung, Dateispeicher und Workspace-Identität. Kostenloser Tarif verfügbar.",
   "settingsShell.integrations.builderStatusFailed":
     "Der Verbindungsstatus ist nicht verfügbar. Versuche es erneut, um ihn zu prüfen.",
+  "settingsShell.integrations.builderDetailsUnavailable":
+    "Einige gespeicherte Builder-Kontodaten konnten nicht gelesen werden.",
   "settingsShell.integrations.category.analytics": "Analytics",
   "settingsShell.integrations.category.design": "Design",
   "settingsShell.integrations.category.engineering": "Entwicklung",
@@ -2746,6 +3043,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "Einstellungsmenü öffnen",
   "settingsShell.page.apiKeys": "API-Schlüssel",
   "settingsShell.page.appGeneral": "Allgemein",
+  "settingsShell.page.approvals": "Genehmigungen",
   "settingsShell.page.apps": "Apps",
   "settingsShell.page.audit": "Audit-Protokoll",
   "settingsShell.page.auth": "Authentifizierung",
@@ -2775,6 +3073,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.search.appDefaultModel": "Standardmodell der App",
   "settingsShell.search.backgroundAgents": "Hintergrund-Agenten",
   "settingsShell.search.browserAutomation": "Browser-Automatisierung",
+  "settingsShell.search.webSearch": "Websuche",
   "settingsShell.search.connectedAgents": "Verbundene Agenten",
   "settingsShell.search.database": "Datenbank",
   "settingsShell.search.defaultModel": "Standardmodell",
@@ -2843,6 +3142,80 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsResources.skills.upload": "Skill-Datei hochladen",
   "settingsResources.skills.describePlaceholder":
     "Ein Skill, der Pull Requests auf Sicherheitsprobleme prüft",
+  "settingsResources.skills.personalHint": "Nur du hast diese.",
+  "settingsResources.skills.orgHint":
+    "Mit allen bei {{org}} geteilt. Deine Schalter gelten nur für dich.",
+  "settingsResources.skills.orgAdminHint":
+    "Mit allen bei {{org}} geteilt. Als Admin legst du fest, wie jeder Skill für andere startet.",
+  "settingsResources.skills.dispatchHint":
+    "In Dispatch bewahrt dein Workspace Skills auf, die alle Apps teilen. Schaltest du hier einen aus, ändert sich nur {{app}}.",
+  "settingsResources.skills.thisApp": "diese App",
+  "settingsResources.skills.forEveryone": "Für alle",
+  "settingsResources.skills.forYou": "Für dich",
+  "settingsResources.skills.markRecommended": "Empfohlen",
+  "settingsResources.skills.markRecommendedHint":
+    "An, bis jemand ihn ausschaltet.",
+  "settingsResources.skills.markOptional": "Optional",
+  "settingsResources.skills.markOptionalHint":
+    "Aus, bis jemand ihn einschaltet.",
+  "settingsResources.skills.markRequired": "Pflicht",
+  "settingsResources.skills.markRequiredHint":
+    "Für alle an. Niemand kann ihn ausschalten oder eine eigene Version nutzen.",
+  "settingsResources.skills.recommendedBy": "Empfohlen von {{org}}",
+  "settingsResources.skills.requiredBy": "Pflicht bei {{org}}",
+  "settingsResources.skills.requiredHidesOwn":
+    "Nicht verwendet: {{org}} verlangt, dass alle die gemeinsame Version nutzen",
+  "settingsResources.skills.optionalOff":
+    "Optional: aus, bis du ihn einschaltest",
+  "settingsResources.skills.optionalOn": "Optional: du hast ihn eingeschaltet",
+  "settingsResources.skills.switchedOffOn": "Am {{date}} von dir ausgeschaltet",
+  "settingsResources.skills.alwaysOn": "Immer an",
+  "settingsResources.skills.requiredLockHint":
+    "Pflicht bei {{org}}, daher immer an",
+  "settingsResources.skills.dispatchClash":
+    "Dispatch hat auch einen Skill {{name}}. Der Agent nutzt diesen und überspringt den aus Dispatch. Benenne einen um, um beide zu nutzen.",
+  "settingsResources.skills.dispatchClashRequired":
+    "Der Skill {{name}} aus Dispatch ist Pflicht, deshalb nutzt der Agent ihn und überspringt diesen. Benenne einen um, um beide zu nutzen.",
+  "settingsResources.skills.choicesLoadFailed":
+    "Es konnte nicht geladen werden, welche Skills für dich aktiv sind, deshalb sind die Schalter ausgeblendet. Lade die Seite neu, um es noch einmal zu versuchen.",
+  "settingsResources.skills.requireChecking":
+    "Es wird geprüft, wen das betrifft…",
+  "settingsResources.skills.requireCountsFailed":
+    "Es konnte nicht geprüft werden, wen das betrifft.",
+  "settingsResources.skills.requireTitle": "{{name}} zur Pflicht machen?",
+  "settingsResources.skills.makeRequired": "Zur Pflicht machen",
+  "settingsResources.skills.switchFailed":
+    "Deine Auswahl für {{name}} konnte nicht gespeichert werden.",
+  "settingsResources.skills.markFailed":
+    "Konnte nicht ändern, wie {{name}} für andere startet.",
+  "settingsResources.skills.addForMe": "Für mich hinzufügen",
+  "settingsResources.skills.addForEveryone": "Für alle hinzufügen",
+  "settingsResources.skills.offFor_one": "Aus für {{off}} von {{count}} Person",
+  "settingsResources.skills.offFor_other":
+    "Aus für {{off}} von {{count}} Personen",
+  "settingsResources.skills.onFor_one": "An für {{on}} von {{count}} Person",
+  "settingsResources.skills.onFor_other":
+    "An für {{on}} von {{count}} Personen",
+  "settingsResources.skills.ownVersions_one":
+    "{{count}} Person hat eine eigene Version",
+  "settingsResources.skills.ownVersions_other":
+    "{{count}} Personen haben eine eigene Version",
+  "settingsResources.skills.requireTurnsBackOn_one":
+    "Er wird für die {{count}} Person wieder eingeschaltet, die ihn ausgeschaltet hat.",
+  "settingsResources.skills.requireTurnsBackOn_other":
+    "Er wird für die {{count}} Personen wieder eingeschaltet, die ihn ausgeschaltet haben.",
+  "settingsResources.skills.requireTurnsOn_one":
+    "Er wird für die {{count}} Person eingeschaltet, die ihn noch nicht eingeschaltet hatte.",
+  "settingsResources.skills.requireTurnsOn_other":
+    "Er wird für die {{count}} Personen eingeschaltet, die ihn noch nicht eingeschaltet hatten.",
+  "settingsResources.skills.requireOwnVersions_one":
+    "Die {{count}} Person mit eigener Version bekommt stattdessen den Text von {{org}}. Ihre Version bleibt erhalten und kommt zurück, wenn du das später änderst.",
+  "settingsResources.skills.requireOwnVersions_other":
+    "Die {{count}} Personen mit eigener Version bekommen stattdessen den Text von {{org}}. Ihre Versionen bleiben erhalten und kommen zurück, wenn du das später änderst.",
+  "settingsResources.skills.requireOwnVersionsDispatch_one":
+    "Die {{count}} Person mit eigener Version bekommt stattdessen den Text von Dispatch. Ihre Version bleibt erhalten und kommt zurück, wenn du das später änderst.",
+  "settingsResources.skills.requireOwnVersionsDispatch_other":
+    "Die {{count}} Personen mit eigener Version bekommen stattdessen den Text von Dispatch. Ihre Versionen bleiben erhalten und kommen zurück, wenn du das später änderst.",
   "settingsResources.files.empty":
     "Füge eine Datei hinzu, um deinem Agenten mehr Kontext zu geben.",
   "settingsResources.files.emptyTitle": "Noch keine Dateien",
@@ -2906,12 +3279,27 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsInfra.whyImages": "Erzeugt Bilder für Folien und Designs.",
   "settingsInfra.whyEmbeddings":
     "Verbessert die semantische Suche. Die Stichwortsuche funktioniert auch ohne.",
+  "settingsInfra.semanticSearch": "Semantische Suche",
+  "settingsInfra.semanticSearchOn":
+    "Findet Seiten nach Bedeutung und nach Wörtern. Seitentext und Suchanfragen gehen an den Embeddings-Anbieter.",
+  "settingsInfra.semanticSearchOff":
+    "Aus. Die Suche findet nur Wörter, und kein Seitentext geht an den Embeddings-Anbieter.",
+  "settingsInfra.semanticSearchUnknown":
+    "Konnte nicht lesen, ob die semantische Suche an ist.",
+  "settingsInfra.semanticSearchTurnedOn":
+    "Die semantische Suche ist an. Vorhandene Seiten werden im Hintergrund indexiert.",
+  "settingsInfra.semanticSearchTurnedOff":
+    "Die semantische Suche ist aus. Gespeicherte Seitenvektoren wurden gelöscht.",
+  "settingsInfra.semanticSearchSaveFailed":
+    "Die semantische Suche konnte nicht geändert werden.",
   "settingsInfra.designSystem": "Design-System-Intelligenz",
   "settingsInfra.whyDesignSystem":
     "Hält generierte Folien und Designs markenkonform.",
   "settingsInfra.whyBackground": "Nimmt Codeänderungen aus der Produktion vor.",
   "settingsInfra.whyBrowser":
     "Lässt den Agenten in der Produktion einen Browser nutzen.",
+  "settingsInfra.whyWebSearch":
+    "Findet aktuelle öffentliche Informationen und offizielle Dokumentation.",
   "settingsInfra.provider": "Anbieter",
   "settingsInfra.keyOrg": "Nutzt den {{provider}}-Schlüssel der Organisation.",
   "settingsInfra.manageKey": "Schlüssel verwalten",
@@ -3075,12 +3463,55 @@ const messages: ToolkitAgentChatTranslation = {
     "Hier getrennt. Der Zugriff kann in ChatGPT weiterhin aktiv sein.",
   "settingsModel.chatgptLocalOnly":
     "Open-Source-Apps kannst du selbstständig nutzen, wenn du sie lokal mit einem Loopback-Callback startest; ein Partnerantrag ist nicht nötig. Gehostete Apps auf *.agent-native.com benötigen die Freigabe des Betreibers und einen gehosteten Callback.",
+  "settingsModel.chatgptPersonalScopeOnly":
+    "Verwende den ChatGPT-Planzugriff mit einem persönlichen Konto. Setze in der lokalen Entwicklung access.autoCreateDefaultOrg vor der Anmeldung auf false.",
+  "settingsModel.chatgptScopeUnresolved":
+    "Die App konnte den Kontobereich nicht bestätigen. Schließe die lokale Einrichtung ab und lade die Einstellungen neu.",
   "settingsModel.chatgptNoDirectUse":
     "Verbinde dich erneut und erlaube den direkten Modellzugriff, um dieses ChatGPT-Konto zu verwenden.",
   "settingsModel.chatgptReconnect": "Erneut verbinden",
   "settingsModel.chatgptSelectAccount": "ChatGPT-Konto",
   "settingsModel.chatgptUsageLimit":
     "Das Nutzungslimit deines ChatGPT-Plans ist erreicht.",
+  "settingsModel.t3CodeTitle": "T3 Code",
+  "settingsModel.t3CodeDescription":
+    "Markiere Claude Code und Codex in Kommentaren. Sie laufen mit deinen eigenen Plänen auf deinem Computer, über T3 Code.",
+  "settingsModel.t3CodeConnect": "Verbinden",
+  "settingsModel.t3CodeReadOnly": "Nur lesen",
+  "settingsModel.t3CodeCanStart": "Kann Threads starten",
+  "settingsModel.t3CodeReadOnlyHint":
+    "Mit „Nur lesen“ lassen sich keine Threads starten. Verbinde dich neu und wähle Supervised oder höher, damit deine Agenten antworten können.",
+  "settingsModel.t3CodeNoAgents":
+    "In T3 Code ist weder Claude Code noch Codex angemeldet.",
+  "settingsModel.t3CodeSignInAgain":
+    "T3 bittet dich am {{date}}, dich erneut anzumelden.",
+  "settingsModel.t3CodeReconnectHint":
+    "T3 Code hat diese Anmeldung beendet. Verbinde dich neu, um deine Agenten wieder zu markieren.",
+  "settingsModel.t3CodeUnreachable":
+    "T3 Code ist nicht erreichbar. Prüfe, ob es läuft und T3 Connect für diesen Computer an ist.",
+  "settingsModel.t3CodeDialogTitle": "T3 Code verbinden",
+  "settingsModel.t3CodeDialogDescription":
+    "Deine Markierungen gehen an T3 Code auf deinem Computer. Deine Anmeldungen bei Claude Code und Codex bleiben dort; diese App sieht sie nie.",
+  "settingsModel.t3CodeDialogStep1":
+    "Öffne auf dem Computer, auf dem deine Agents laufen sollen, in T3 Code Settings › Sharing & access, wähle Use in another app (MCP), dann Something else…, und kopiere die URL.",
+  "settingsModel.t3CodeDialogStep2":
+    "Füge sie hier ein. T3 Connect muss an sein, damit diese App deinen Computer erreicht.",
+  "settingsModel.t3CodeAddressLabel": "MCP-URL von T3 Code",
+  "settingsModel.t3CodeAccessHint":
+    "Danach fragt T3 Code, was diese App darf. Wähle Supervised oder höher, damit deine Agenten antworten können.",
+  "settingsModel.t3CodeContinue": "Weiter zu T3 Code",
+  "settingsModel.t3CodeChecking": "Wird geprüft…",
+  "settingsModel.t3CodeAddressHttp":
+    "Nutze die https-Adresse von T3 Connect. Mit einer einfachen http-Adresse lässt sich die Anmeldung nicht abschließen.",
+  "settingsModel.t3CodeAddressInvalid":
+    "Das ist keine Webadresse. Kopiere sie in T3 Code mit Copy MCP URL.",
+  "settingsModel.t3CodeAddressNotMcp":
+    "Die Adresse sollte auf /mcp enden. Kopiere sie in T3 Code mit Copy MCP URL.",
+  "settingsModel.t3CodeAddressUnreachable":
+    "T3 Code ist unter dieser Adresse nicht erreichbar. Schalte in T3 Code T3 Connect für diesen Computer ein und nutze die Adresse aus Copy MCP URL.",
+  "settingsModel.t3CodeDisconnectTitle": "T3 Code trennen?",
+  "settingsModel.t3CodeDisconnectDescription":
+    "Claude Code und Codex verschwinden aus deinem @-Menü, und T3 Code wird gebeten, diese Anmeldung zu beenden. Du kannst dich jederzeit wieder verbinden.",
   "settingsModel.checkAgain": "Erneut prüfen",
   "settingsModel.checkedJustNow": "Gerade eben geprüft.",
   "settingsModel.checkedOn": "Geprüft am {{date}}.",
@@ -3177,11 +3608,16 @@ const messages: ToolkitAgentChatTranslation = {
     "{{provider}} hat diesen Schlüssel am {{date}} abgelehnt. Bitte einen Inhaber oder Admin, ihn zu ersetzen.",
   "settingsModel.rejectedHeadline":
     "{{provider}} hat diesen Schlüssel abgelehnt",
+  "settingsModel.unreadable":
+    "Die gespeicherte Anbietereinstellung ist nicht lesbar. Ersetze sie, um den Zugriff wiederherzustellen.",
+  "settingsModel.unreadableAskAdmin":
+    "Die gespeicherte Anbietereinstellung ist nicht lesbar. Bitte einen Inhaber oder Admin, sie zu ersetzen.",
   "settingsModel.remove": "Entfernen",
   "settingsModel.removeProvider": "Anbieter entfernen",
   "settingsModel.removeTitle": "{{provider}} entfernen?",
   "settingsModel.removing": "Wird entfernt",
   "settingsModel.replace": "Ersetzen",
+  "settingsModel.replaceEndpoint": "Endpunkt ersetzen",
   "settingsModel.replaceKey": "Schlüssel ersetzen",
   "settingsModel.restrictBody":
     "Mitglieder können nur Anbieter der Organisation nutzen.",
@@ -3273,6 +3709,678 @@ const messages: ToolkitAgentChatTranslation = {
   "reportProblem.notAttached": "Der Bericht wurde nicht angehängt.",
   "reportProblem.agentMessage":
     "In der App ist etwas schiefgelaufen. Erkläre anhand des angehängten Problemberichts, was passiert ist.",
+  "unsupportedDevice.title": "Auf einem größeren Bildschirm öffnen",
+  "unsupportedDevice.titleDeck":
+    "Dieses Deck auf einem größeren Bildschirm öffnen",
+  "unsupportedDevice.titleDesign":
+    "Dieses Design auf einem größeren Bildschirm öffnen",
+  "unsupportedDevice.body":
+    "{{app}} funktioniert auf iPad, Tablets und Desktops. Schick dir den Link, um dort weiterzumachen.",
+  "unsupportedDevice.email": "Link per E-Mail senden",
+  "unsupportedDevice.share": "Link teilen",
+  "unsupportedDevice.copy": "Link kopieren",
+  "unsupportedDevice.copyFailed": "Link konnte nicht kopiert werden",
+  "unsupportedDevice.copied": "Link kopiert",
+  "unsupportedDevice.emailSubject": "{{app}} auf deinem Computer öffnen",
+  "composer.stop": "Stoppen",
+  "message.copyCode": "Code kopieren",
+  "message.codeCopied": "Kopiert",
+  "message.codeBlock": "Codeblock",
+  "message.codeBlockLanguage": "{{language}}-Code",
+  "message.table": "Tabelle",
+  "message.runStopped": "Gestoppt",
+  "message.responseReady": "Antwort bereit",
+  "message.responseFailed": "Antwort fehlgeschlagen",
+  "message.waitingForApproval": "Wartet auf Freigabe",
+  "message.waitingForInput": "Wartet auf Eingabe",
+  "message.workSummaryFailedCount":
+    "{{summary}}, fehlgeschlagene Versuche: {{count}}",
+  "message.taskStatusPending": "Ausstehend",
+  "message.taskStatusRunning": "Läuft",
+  "message.taskStatusCompleted": "Erledigt",
+  "message.taskStatusFailed": "Fehlgeschlagen",
+  "message.taskStatusAwaitingInput": "Eingabe nötig",
+  "message.untitledTask": "Unbenannte Aufgabe",
+  "message.connectProvider": "{{provider}} verbinden",
+  "message.connectionDeclined": "{{provider}} nicht verbunden",
+  "message.connectionAdminRequiredTitle": "{{provider}} benötigt einen Admin",
+  "message.branchPositionLabel": "Antwort {{index}} von {{count}}",
+  "message.taskListChecked": "Erledigt",
+  "message.taskListUnchecked": "Nicht erledigt",
+  "message.threadLoadFailed": "Dieser Chat konnte nicht geladen werden.",
+  "common.reconnect": "Erneut verbinden",
+  "message.closeTabFailed":
+    "Dieser Tab konnte nicht geschlossen werden. Versuche es erneut.",
+  "message.restoreInProgress":
+    "Eine Wiederherstellung des Chatverlaufs läuft bereits.",
+  "message.restoreUnavailable": "Ein Chat-Lauf ist bereits aktiv.",
+  "message.restoreSubmissionInProgress":
+    "Eine Chat-Nachricht wird bereits gesendet.",
+  "composer.agentSection": "Agent",
+  "composer.modelSection": "Modell",
+  "composer.effortSection": "Aufwand",
+  "composer.modelButtonWithAgent": "{{model}}. Agent: {{agent}}",
+  "guided.title": "Bevor ich generiere",
+  "guided.description":
+    "Nutze „Andere“ für eigene Angaben oder lass den Agenten entscheiden.",
+  "guided.skip": "Überspringen",
+  "guided.continue": "Weiter",
+  "guided.exploreLabel": "Ein paar Optionen erkunden",
+  "guided.exploreDescription":
+    "Zeig mir zuerst ein paar unterschiedliche Richtungen, bevor du dich festlegst.",
+  "guided.decideLabel": "Den Agenten entscheiden lassen",
+  "guided.decideDescription":
+    "Entscheide nach eigenem Ermessen und mach weiter.",
+  "guided.other": "Andere…",
+  "guided.otherDescription": "Sag dem Agenten genau, was du meinst.",
+  "guided.recommended": "Empfohlen",
+  "guided.question": "Frage",
+  "guided.questionProgress": "{{current}}/{{total}}",
+  "guided.questionProgressLabel": "{{current}} von {{total}}",
+  "guided.ownResponse": "Oder eigene Antwort schreiben",
+  "guided.next": "Weiter",
+  "guided.send": "Senden",
+  "guided.dismiss": "Fragen schließen",
+  "guided.chooseFiles": "Dateien auswählen…",
+  "guided.typeAnswer": "Antwort eingeben…",
+  "guided.typeCustomAnswer": "Eigene Antwort eingeben…",
+  "guided.dropFiles": "Dateien hierher ziehen oder",
+  "guided.browseFiles": "durchsuchen",
+  "guided.removeFile": "{{name}} entfernen",
+  "guided.submitMessage": "Hier sind meine Antworten. Leg los.",
+  "guided.skipMessage":
+    "Überspringe die Fragen und lass den Agenten entscheiden.",
+  "agentPanel.terminalTab": "Terminal {{index}}",
+  "agentPanel.mainThread": "Hauptchat",
+  "agentPanel.chatTabs": "Chats",
+  "agentPanel.clisLoadFailed": "CLIs konnten nicht geladen werden.",
+  "agentPanel.terminalTabs": "Terminals",
+  "agentPanel.subAgentTabs": "Sub-Agenten",
+  "agentPanel.resizePanel": "Größe des Agent-Bereichs ändern",
+  "keepTabOpen.title": "Lass diesen Tab geöffnet.",
+  "keepTabOpen.body":
+    "Diese Aufgabe läuft über deinen Browser weiter. Wenn du diesen Tab schließt oder verlässt, wird sie pausiert, bis du zurückkommst.",
+  "conversation.empty": "Noch keine Nachrichten",
+  "conversation.loading": "Sitzung wird geladen",
+  "conversation.open": "Öffnen",
+  "conversation.toolInput": "Eingabe",
+  "conversation.toolResult": "Ergebnis",
+  "mcpApps.loading": "App wird geladen",
+  "mcpApps.resourceUnavailable":
+    "Die Ressource der MCP-App war nicht verfügbar.",
+  "mcpApps.openInNewTab": "In neuem Tab öffnen",
+  "mcpApps.initFailed": "Die MCP-App konnte nicht initialisiert werden.",
+  "mcpApps.readOnly": "Diese gespeicherte MCP-App ist schreibgeschützt.",
+  "markdown.opensInNewTab": "(öffnet sich in einem neuen Tab)",
+  "iframeEmbed.blocked": "Einbettung blockiert",
+  "iframeEmbed.missingSrc": "Quelle fehlt",
+  "iframeEmbed.crossOrigin": "Ursprungsübergreifende URL nicht erlaubt",
+  "iframeEmbed.embeddedContent": "Eingebetteter Inhalt",
+  "codeAgent.working": "Der Code-Agent arbeitet an deiner Anfrage…",
+  "codeAgent.applied": "Codeänderungen übernommen",
+  "toolCells.showEarlierLines": "{{count}} frühere Zeilen anzeigen",
+  "toolCells.showMoreLines": "{{count}} weitere Zeilen anzeigen",
+  "toolCells.partial": "Teilweise",
+  "toolCells.callPeer": "{{agent}} aufrufen",
+  "toolCells.notRun": "Nicht ausgeführt",
+  "toolCells.timedOut": "Zeitüberschreitung",
+  "toolCells.exitCode": "Exit-Code {{code}}",
+  "toolCells.copyOutput": "Ausgabe kopieren",
+  "toolCells.lineAdded": "Hinzugefügt",
+  "toolCells.lineRemoved": "Entfernt",
+  "codeRequired.requestFailed": "Anfrage fehlgeschlagen ({{status}})",
+  "chatFirst.chats": "Chats",
+  "chatFirst.noChats": "Noch keine Chats.",
+  "chatFirst.newTab": "Neuer Tab",
+  "chatFirst.agentNavigation": "Agent-Navigation",
+  "chatFirst.primaryNavigation": "Hauptnavigation",
+  "chatFirst.newChat": "Neuer Chat",
+  "chatFirst.search": "Suchen",
+  "chatFirst.workspaceApps": "Apps",
+  "chatFirst.allApps": "Alle Apps",
+  "chatFirst.integrations": "Integrationen",
+  "chatFirst.scheduled": "Geplant",
+  "chatFirst.createWorkspaceApp": "App erstellen",
+  "chatFirst.openApp": "{{name}} öffnen",
+  "chatFirst.appLabel": "App {{name}}",
+  "chatFirst.appsLoadError": "Apps konnten nicht geladen werden",
+  "chatFirst.noWorkspaceApps": "Noch keine Apps",
+  "chatFirst.createApp": "App erstellen",
+  "chatFirst.retry": "Erneut versuchen",
+  "chatFirst.dismiss": "Schließen",
+  "chatFirst.unpinApp": "Diese App lösen",
+  "chatFirst.pinApp": "Diese App anheften",
+  "chatFirst.reloadApp": "App neu laden",
+  "chatFirst.removePinned": "Aus angehefteten Apps entfernen",
+  "chatFirst.pinTop": "App oben anheften",
+  "chatFirst.moveUp": "Nach oben",
+  "chatFirst.moveDown": "Nach unten",
+  "chatFirst.removeApp": "App aus dem Workspace entfernen",
+  "chatFirst.showMore": "Mehr anzeigen",
+  "chatFirst.showLess": "Weniger anzeigen",
+  "chatFirst.showMoreCount": "{{count}} weitere anzeigen",
+  "chatFirst.appOrderUnavailable":
+    "Die App-Reihenfolge konnte auf diesem Gerät nicht gespeichert werden.",
+  "chatFirst.openSideSurfaces": "Seitenbereiche öffnen",
+  "chatFirst.sideSurfaces": "Seitenbereiche",
+  "chatFirst.resizeSideSurface": "Größe des Seitenbereichs ändern",
+  "chatFirst.closeTab": "{{name}} schließen",
+  "chatFirst.close": "Schließen",
+  "chatFirst.closeOthers": "Andere schließen",
+  "chatFirst.closeToRight": "Rechts davon schließen",
+  "chatFirst.closeAll": "Alle schließen",
+  "chatFirst.deferred": "Zurückgestellt",
+  "chatFirst.openActivity": "Aktivität öffnen",
+  "chatFirst.unavailable": "Dieser Bereich ist hier nicht verfügbar.",
+  "chatFirst.browserBack": "Zurück",
+  "chatFirst.browserForward": "Vorwärts",
+  "chatFirst.browserReload": "Seite neu laden",
+  "chatFirst.browserAddress": "Browseradresse",
+  "chatFirst.browserOpenExternal": "In externem Browser öffnen",
+  "chatFirst.browserClose": "Browser schließen",
+  "chatFirst.browserPage": "Browserseite",
+  "chatFirst.browserInvalidUrl":
+    "Gib eine vollständige http(s)-URL ein, um sie aufzurufen.",
+  "chatFirst.browserPreviewStarting": "Vorschau wird gestartet…",
+  "chatFirst.browserPreviewError": "Vorschau nicht verfügbar",
+  "chatFirst.appUnavailable": "Diese Workspace-App ist nicht mehr verfügbar.",
+  "chatFirst.appLoadError": "Diese App konnte nicht geladen werden",
+  "chatFirst.appLoading": "App wird geladen",
+  "chatFirst.agentActivityEyebrow": "Workspace",
+  "chatFirst.agentActivityTitle": "Agent-Aktivität",
+  "chatFirst.agentActivityDescription":
+    "Verfolge Läufe und öffne eine zweite Sitzung neben diesem Chat.",
+  "chatFirst.refreshAgentActivity": "Agent-Aktivität aktualisieren",
+  "chatFirst.noAgentSessions": "Noch keine Agent-Sitzungen",
+  "chatFirst.startAgentSession":
+    "Starte einen Agent-Lauf, dann erscheint er hier.",
+  "chatFirst.watchSession": "Ansehen",
+  "chatFirst.copySessionId": "Sitzungs-ID kopieren",
+  "chatFirst.copySessionIdFor": "Sitzungs-ID für {{name}} kopieren",
+  "chatFirst.sessionIdCopied": "Sitzungs-ID kopiert",
+  "chatFirst.sessionIdShort": "ID",
+  "chatFirst.copied": "Kopiert",
+  "chatFirst.agentActivityStatusQueued": "In Warteschlange",
+  "chatFirst.agentActivityStatusRunning": "Läuft",
+  "chatFirst.agentActivityStatusPaused": "Pausiert",
+  "chatFirst.agentActivityStatusNeedsApproval": "Freigabe nötig",
+  "chatFirst.agentActivityStatusCompleted": "Abgeschlossen",
+  "chatFirst.agentActivityStatusErrored": "Benötigt Aufmerksamkeit",
+  "chatFirst.agentActivityStatusRecent": "Kürzlich",
+  "chatFirst.agentActivityStatusUnknown": "Unbekannt",
+  "chatFirst.watchingSession": "{{name}} wird angesehen",
+  "chatFirst.session": "Sitzung",
+  "chatFirst.stopWatchingSession": "Sitzung nicht mehr ansehen",
+  "chatFirst.stopWatching": "Nicht mehr ansehen",
+  "chatFirst.watchedSession": "Angesehene Sitzung",
+  "chatFirst.agentsTitle": "Unteragenten",
+  "guided.submitProgress": "{{label}} ({{answered}} von {{total}})",
+  "approval.answerPending": "Antwort erforderlich",
+  "feedback.label": "Feedback",
+  "feedback.goodResponse": "Gute Antwort",
+  "feedback.badResponse": "Schlechte Antwort",
+  "feedback.note": "Notiz hinzufügen (optional)",
+  "message.moreActions": "Weitere Aktionen",
+  "message.fewerActions": "Weniger Aktionen",
+  "activity.showMore": "{{count}} weitere anzeigen",
+  "message.editing": "Nachricht wird bearbeitet",
+  "message.editingHint":
+    "Beim Senden wird der Chat ab dieser Nachricht abgezweigt.",
+  "history.refreshFailed": "Chats konnten nicht aktualisiert werden",
+  "message.forkFromHere": "Ab hier abzweigen",
+  "feedback.rate": "Antwort bewerten",
+  "composer.suggestedActions": "Vorgeschlagene Aktionen",
+  "message.runDetails": "Ausführungsdetails",
+  "message.creditsUsed": "Verbrauchte Credits",
+  "message.cost": "Kosten",
+  "message.toolCalls": "Toolaufrufe",
+  "message.modelUsed": "Verwendetes Modell",
+  "message.detailUnavailable": "Nicht verfügbar",
+  "message.notRecorded": "Nicht erfasst",
+  "message.incomplete": "Unvollständig",
+  "message.estimatedAmount": "{{amount}} geschätzt",
+  "message.mixedAmount": "{{amount}} gemeldet und geschätzt",
+  "composer.newChatPlaceholder": "Frag mich etwas",
+  "composer.replyPlaceholder": "Antworten…",
+  "mentions.noCommands": "Keine Befehle",
+  "mentions.noMatches": "Keine Treffer",
+  "queue.dragToReorder": "Zum Neuordnen ziehen",
+  "queue.attachedImage": "Angehängtes Bild",
+  "queue.moveUp": "Nach oben",
+  "queue.moveDown": "Nach unten",
+  "queue.movedToPosition": "An Position {{position}} von {{count}} verschoben",
+  "queue.reorderFailed":
+    "Die Warteschlange konnte nicht neu geordnet werden. Versuche es erneut.",
+  "composer.effort": "Aufwand",
+  "composer.moreModels": "Weitere Modelle",
+  "composer.modelCost": "Kosten",
+  "composer.modelReasoning": "Schlussfolgern",
+  "composer.modelSpeed": "Geschwindigkeit",
+  "composer.modelRatingAria": "{{label}} {{value}} von 5",
+  "composer.contextWindow": "Kontextfenster",
+  "composer.tokenCount": "{{count}} Token",
+  "composer.billingBuilderCredits": "Verwendet Builder-Guthaben",
+  "composer.billingProviderKey":
+    "Wird über deinen {{provider}}-Schlüssel abgerechnet",
+  "composer.billingSubscription": "Verwendet deinen {{plan}}-Tarif",
+  "composer.modelDescription.auto": "Verwendet das Standardmodell",
+  "composer.modelDescription.claude-opus-5-5":
+    "Leistungsstärkstes Claude-Modell für komplexe Aufgaben",
+  "composer.modelDescription.gpt-6-2-sol":
+    "Leistungsstärkstes GPT-Modell für komplexes Schlussfolgern",
+  "composer.modelDescription.gemini-4-carbon":
+    "Leistungsstärkstes Gemini-Modell für komplexe Aufgaben",
+  "composer.modelDescription.claude-sonnet-5-5":
+    "Ausgewogene Geschwindigkeit und Leistung für den Alltag",
+  "composer.modelDescription.gpt-5-6-terra":
+    "GPT-Modell der Mittelklasse mit ausgewogenen Kosten und Leistung",
+  "composer.modelDescription.claude-haiku-5-5":
+    "Schnellstes Claude-Modell für kurze Aufgaben",
+  "composer.modelDescription.gpt-6-luna":
+    "Schnelles, günstigeres GPT-Modell für alltägliche Aufgaben",
+  "composer.modelDescription.gemini-4-hydrogen":
+    "Schnelles Gemini-Modell für alltägliche Aufgaben",
+  "composer.modelDescription.gpt-5-4-mini": "Kleines, günstiges GPT-Modell",
+  "composer.modelDescription.gpt-5-1-codex-mini":
+    "Kleines, auf Code abgestimmtes GPT-Modell",
+  "composer.modelDescription.gemini-3-5-flash-lite":
+    "Günstigstes Gemini-Modell für einfache Aufgaben in großer Zahl",
+  "composer.modelDescription.grok-code-fast": "Schnelles Code-Modell von xAI",
+  "composer.modelDescription.qwen3-coder": "Open-Weight-Code-Modell von Qwen",
+  "contextRing.usedLabel": "Kontext zu {{percent}} % genutzt",
+  "contextRing.untilAutoCompact":
+    "Noch {{tokens}} bis zur automatischen Verdichtung",
+  "contextRing.compactNow": "Jetzt verdichten",
+  "contextRing.system": "System",
+  "contextRing.nothingToCompact":
+    "In diesem Thread ist bereits alles verdichtet.",
+  "contextRing.compacted": "Verdichtet. Gilt ab der nächsten Nachricht.",
+  "contextRing.compactFailed": "Dieser Thread konnte nicht verdichtet werden.",
+  "workSteps.showMoreOne": "1 weiteren Schritt anzeigen",
+  "workSteps.showMoreOther": "{{count}} weitere Schritte anzeigen",
+  "workSteps.moreGroups": "+{{count}} weitere",
+  "workSteps.moreObjects": "+{{count}}",
+  "workSteps.searchedOne": "1 Suchanfrage durchsucht",
+  "workSteps.searchedOther": "{{count}} Suchanfragen durchsucht",
+  "workSteps.readPagesOne": "1 Seite gelesen",
+  "workSteps.readPagesOther": "{{count}} Seiten gelesen",
+  "workSteps.fetchedOne": "1 URL abgerufen",
+  "workSteps.fetchedOther": "{{count}} URLs abgerufen",
+  "workSteps.sourcesOne": "1 Quelle verwendet",
+  "workSteps.sourcesOther": "{{count}} Quellen verwendet",
+  "workSteps.frameworkFrames": "{{count}} Framework-Frames",
+  "workSteps.copyStackTrace": "Stacktrace kopieren",
+  "workSteps.readFilesOne": "1 Datei gelesen",
+  "workSteps.readFilesOther": "{{count}} Dateien gelesen",
+  "workSteps.editedOne": "1 Datei bearbeitet",
+  "workSteps.editedOther": "{{count}} Dateien bearbeitet",
+  "workSteps.ranCommandsOne": "1 Befehl ausgeführt",
+  "workSteps.ranCommandsOther": "{{count}} Befehle ausgeführt",
+  "workSteps.ranActionsOne": "1 Aktion ausgeführt",
+  "workSteps.ranActionsOther": "{{count}} Aktionen ausgeführt",
+  "workSteps.usedTool": "{{tool}} verwendet",
+  "workSteps.failedCount": "{{count}} fehlgeschlagen",
+  "workSteps.searching": "Suche",
+  "workSteps.readingPages": "Seiten lesen",
+  "workSteps.fetching": "URLs abrufen",
+  "workSteps.readingFiles": "Dateien lesen",
+  "workSteps.editing": "Dateien bearbeiten",
+  "workSteps.runningCommands": "Befehle ausführen",
+  "workSteps.runningActions": "Aktionen ausführen",
+  "workSteps.sourcesUsed": "Verwendet: {{sources}}",
+  "workSteps.sourcesSeparator": ", ",
+  "workSteps.sourcesDocumentsOne": "1 Seite",
+  "workSteps.sourcesDocumentsOther": "{{count}} Seiten",
+  "workSteps.sourcesWebOne": "1 Webseite",
+  "workSteps.sourcesWebOther": "{{count}} Webseiten",
+  "workSteps.sourcesFilesOne": "1 Datei",
+  "workSteps.sourcesFilesOther": "{{count}} Dateien",
+  "workSteps.sourcesSearchesOne": "1 Suche",
+  "workSteps.sourcesSearchesOther": "{{count}} Suchen",
+  "workSteps.sourceRead": "Gelesen",
+  "workSteps.sourceOpened": "Geöffnet",
+  "workSteps.sourceSearched": "Gesucht",
+  "workSteps.sourceFailedRead": "{{name}} konnte nicht gelesen werden",
+  "workSteps.sourceFailedOpen": "{{name}} konnte nicht geöffnet werden",
+  "workSteps.sourceFailedSearch": "Suche nach {{name}} fehlgeschlagen",
+  "workSteps.sourceFailedPage": "Eine Seite konnte nicht gelesen werden",
+  "workSteps.sourceFailedFile": "Eine Datei konnte nicht gelesen werden",
+  "workSteps.sourceFailedWeb": "Eine Webseite konnte nicht geöffnet werden",
+  "workSteps.sourceFailedSearchAny": "Suche fehlgeschlagen",
+  "composer.effortDefaultBadge": "Empfohlen",
+  "queue.itemBusy": "Diese Nachricht wird nach dieser Antwort gesendet.",
+  "queue.itemBlocked":
+    "Diese Nachricht konnte nicht gesendet werden. Entferne sie und sende sie erneut.",
+  "queue.orderStale":
+    "Die Warteschlange hat sich geändert. Versuche es erneut.",
+  "tabs.moreTabs": "{{count}} weitere",
+  "tabs.openChats": "Geöffnete Chats",
+  "queue.stopAndSend": "Stoppen und senden",
+  "queue.stopAndSendHint":
+    "Stoppt die aktuelle Antwort und sendet dann diese Nachricht",
+  "queue.sending": "Wird gesendet…",
+  "queue.sendsAfterReply": "Wird nach dieser Antwort gesendet",
+  "commands.planNext": "Nächste Nachricht planen",
+  "composer.removePlan": "Plan entfernen",
+  "contextRing.title": "Kontextfenster",
+  "contextRing.usage": "{{used}} / {{window}} ({{percent}} %)",
+  "contextRing.breakdown": "Aufschlüsselung",
+  "contextRing.freeSpace": "Freier Platz",
+  "history.unread": "Ungelesen",
+  "documentTitle.running": "Arbeitet · {{title}}",
+  "documentTitle.replyReady": "Antwort bereit · {{title}}",
+  "voice.dictation.recording": "Diktat läuft",
+  "voice.dictation.errors.permissionsPolicy":
+    "Diese App blockiert den Mikrofonzugriff über ihre Browser-Berechtigungsrichtlinie. Lade die App neu oder öffne sie direkt in einem Browser-Tab.",
+  "voice.dictation.errors.microphoneBlocked":
+    "Der Mikrofonzugriff ist blockiert. Klicke in der Adressleiste auf das Symbol für die Website-Einstellungen, erlaube das Mikrofon für diese App und versuche es erneut.",
+  "voice.dictation.errors.microphoneBlockedBySystem":
+    "Dein Computer blockiert den Mikrofonzugriff für diesen Browser. Erlaube ihn in den Datenschutzeinstellungen des Systems und versuche es erneut.",
+  "voice.dictation.errors.noMicrophone":
+    "Kein Mikrofon gefunden. Schließe eines an oder wähle einen anderen Eingang und versuche es erneut.",
+  "voice.dictation.errors.microphoneBusy":
+    "Dein Mikrofon wird von einer anderen App verwendet. Schließe die andere App oder wähle einen anderen Eingang und versuche es erneut.",
+  "voice.dictation.errors.startFailed":
+    "Diktat konnte nicht gestartet werden. Versuche es erneut.",
+  "voice.dictation.errors.speechServiceUnreachable":
+    "Die Spracherkennung konnte ihren Dienst nicht erreichen. Prüfe deine Verbindung oder wähle unter Sprachtranskription in den Einstellungen eine andere Quelle.",
+  "voice.dictation.errors.noAudioCaptured":
+    "Das Diktat wurde beendet, bevor Audio aufgenommen wurde. Eine andere App oder ein anderer Tab verwendet möglicherweise das Mikrofon. Schließe sie oder wähle unter Sprachtranskription in den Einstellungen eine andere Quelle.",
+  "voice.dictation.errors.speechRecognitionFailed":
+    "Spracherkennung fehlgeschlagen: {{error}}",
+  "voice.dictation.errors.recordingUnsupported":
+    "Dein Browser unterstützt keine Audioaufnahme. Wähle unter Sprachtranskription in den Einstellungen die Browser-Option.",
+  "voice.dictation.errors.transcriptionFailedStatus":
+    "Transkription fehlgeschlagen ({{status}}). Versuche es erneut.",
+  "voice.dictation.errors.transcriptionFailed":
+    "Transkription fehlgeschlagen. Prüfe deinen Anbieter unter Sprachtranskription in den Einstellungen.",
+  "voice.dictation.errors.speechRecognitionUnsupported":
+    "Dein Browser unterstützt keine Spracherkennung. Füge in den Einstellungen einen OpenAI-API-Schlüssel hinzu, um die Whisper-Transkription zu nutzen.",
+  "voice.dictation.errors.googleRealtimeStartFailed":
+    "Google-Echtzeittranskription konnte nicht gestartet werden ({{status}}).",
+  "voice.dictation.errors.googleRealtimeUploadFailed":
+    "Echtzeit-Audio-Upload fehlgeschlagen.",
+  "voice.dictation.errors.googleRealtimeFailed":
+    "Google-Echtzeittranskription fehlgeschlagen.",
+  "voice.dictation.errors.googleRealtimeConnectionFailed":
+    "Die Google-Echtzeittranskription hat die Verbindung verloren.",
+  "voice.dictation.errors.googleRealtimeStreamFailed":
+    "Der Echtzeit-Stream konnte nicht gestartet werden.",
+  "voice.dictation.errors.googleRealtimeRecordingUnsupported":
+    "Dein Browser unterstützt keine Audioaufnahme, daher kann die Google-Echtzeittranskription nicht starten.",
+  "voiceMode.endVoiceChat": "Sprachchat beenden",
+  "voiceMode.placeholder": "Hört zu…",
+  "voiceMode.muteMicrophone": "Mikrofon stummschalten",
+  "voiceMode.unmuteMicrophone": "Mikrofon einschalten",
+  "voiceMode.muteSpeaker": "Lautsprecher stummschalten",
+  "voiceMode.unmuteSpeaker": "Lautsprecher einschalten",
+  "settingsShell.account.voiceChat": "Sprachchat",
+  "settingsShell.account.voiceChatLoadError":
+    "Deine Sprachchat-Einstellungen konnten nicht geladen werden.",
+  "settingsShell.account.voiceChatSaveError":
+    "Deine Sprachchat-Einstellungen konnten nicht gespeichert werden.",
+  "voice.dictation.cancelTranscription": "Transkription abbrechen",
+  "common.noData": "Keine Daten",
+  "common.rowsPerPage": "Zeilen pro Seite:",
+  "dashboardMode.columnResizePersonal":
+    "Ziehen, um die Breite nur für Sie zu ändern. Doppelklick zum Zurücksetzen.",
+  "dashboardMode.columnResizeShared":
+    "Ziehen, um die Breite für alle zu ändern",
+  "sessions.watchReplay": "Wiedergabe ansehen",
+  "sqlDashboard.calloutSeverityCritical": "Kritisch",
+  "sqlDashboard.calloutSeverityInfo": "Hinweis",
+  "sqlDashboard.calloutSeverityWarning": "Warnung",
+  "sqlDashboard.chartPointLimitFirst":
+    "Die ersten {{shown}} von {{total}} Punkten werden angezeigt",
+  "sqlDashboard.chartPointLimitLast":
+    "Die letzten {{shown}} von {{total}} Punkten werden angezeigt",
+  "sqlDashboard.chartPointLimitNewest":
+    "Die neuesten {{shown}} von {{total}} Punkten werden angezeigt",
+  "sqlDashboard.collapseDescription": "Beschreibung einklappen",
+  "sqlDashboard.columnFormat": "Format",
+  "sqlDashboard.columnFormatCurrency": "Währung",
+  "sqlDashboard.columnFormatDate": "Datum",
+  "sqlDashboard.columnFormatDuration": "Dauer (Sekunden)",
+  "sqlDashboard.columnFormatNumber": "Zahl",
+  "sqlDashboard.columnFormatPercent": "Prozent",
+  "sqlDashboard.columnFormatText": "Nur Text",
+  "sqlDashboard.columnHide": "Spalte ausblenden",
+  "sqlDashboard.columnName": "Spaltenname",
+  "sqlDashboard.columnRename": "Spalte umbenennen",
+  "sqlDashboard.columnResize": "Spaltenbreite ändern",
+  "sqlDashboard.columnShow": 'Einblenden: "{{name}}"',
+  "sqlDashboard.columnShowHidden": "Ausgeblendete Spalten einblenden",
+  "sqlDashboard.drilldownChartPoints": "Diagrammpunkte",
+  "sqlDashboard.drilldownNextPage": "Nächste Seite der Diagrammpunkte",
+  "sqlDashboard.drilldownPageRange":
+    "{{start}}–{{end}} von {{total}} werden angezeigt",
+  "sqlDashboard.drilldownPreviousPage": "Vorherige Seite der Diagrammpunkte",
+  "sqlDashboard.expandDescription": "Beschreibung erweitern",
+  "sqlDashboard.filterSeries": "Filter",
+  "sqlDashboard.funnelCompleted": "Abgeschlossen",
+  "sqlDashboard.funnelLeft": "App verlassen",
+  "sqlDashboard.funnelLeftHere": "Hier die App verlassen",
+  "sqlDashboard.funnelMovedOn": "Ohne beides weiter",
+  "sqlDashboard.funnelOptional": "Optional",
+  "sqlDashboard.funnelShown": "{{count}} angezeigt",
+  "sqlDashboard.funnelShownLabel": "Angezeigt",
+  "sqlDashboard.funnelSkipped": "Übersprungen",
+  "sqlDashboard.hide": "Hide",
+  "sqlDashboard.metricComparisonBetter": "{{comparison}}, besser",
+  "sqlDashboard.metricComparisonDown":
+    "Minus {{change}} gegenüber {{previous}} ({{period}})",
+  "sqlDashboard.metricComparisonFlat":
+    "Keine Änderung gegenüber {{previous}} ({{period}})",
+  "sqlDashboard.metricComparisonNoChange": "Keine Änderung",
+  "sqlDashboard.metricComparisonPoints": "{{value}} Pp.",
+  "sqlDashboard.metricComparisonPreviousPeriod": "Vorperiode",
+  "sqlDashboard.metricComparisonUp":
+    "Plus {{change}} gegenüber {{previous}} ({{period}})",
+  "sqlDashboard.metricComparisonVs": "ggü. {{period}}",
+  "sqlDashboard.metricComparisonWorse": "{{comparison}}, schlechter",
+  "sqlDashboard.multiColumnSortHelp":
+    "Zum Sortieren klicken. Mit Umschalt-Klick eine weitere Sortierung hinzufügen.",
+  "sqlDashboard.noXValue": "Kein Wert",
+  "filters.filter": "Filtern",
+  "filters.toolbar": "Filterleiste",
+  "filters.clear": "Zurücksetzen",
+  "filters.done": "Fertig",
+  "filters.back": "Zurück",
+  "filters.apply": "Anwenden",
+  "filters.copyLink": "Link kopieren",
+  "filters.linkCopied": "Link kopiert",
+  "filters.copyFailed": "Link konnte nicht kopiert werden",
+  "filters.activeRules": "Aktive Regeln: {{number}}",
+  "filters.matchSentence":
+    "{{items}} anzeigen, die {{mode}} dieser Regeln entsprechen",
+  "filters.modeAll": "allen",
+  "filters.modeAny": "einer",
+  "filters.and": "und",
+  "filters.or": "oder",
+  "filters.modeAllDescription": "Jede Regel muss zutreffen (UND)",
+  "filters.modeAnyDescription": "Eine passende Regel genügt (ODER)",
+  "filters.switchMode": "Ändern, wie Regeln kombiniert werden",
+  "filters.groupSentence": "Entspricht {{mode}} dieser Regeln:",
+  "filters.addRule": "Regel hinzufügen",
+  "filters.addGroup": "Gruppe hinzufügen",
+  "filters.removeRule": "Regel entfernen",
+  "filters.removeGroup": "Gruppe entfernen",
+  "filters.removeChip": "{{label}} entfernen",
+  "filters.groupChip": "({{rules}})",
+  "filters.noRules":
+    "Noch keine Regeln. Füge eine hinzu, um die Liste einzugrenzen.",
+  "filters.fieldValue": "{{field}}: {{value}}",
+  "filters.quoted": "„{{value}}“",
+  "filters.chipNot": "nicht {{value}}",
+  "filters.chipOperator": "{{operator}} {{value}}",
+  "filters.chooseValue": "Wert auswählen",
+  "filters.pickField": "Feld auswählen",
+  "filters.searchFieldsAndValues": "Felder und Werte suchen…",
+  "filters.search": "Suchen…",
+  "filters.fields": "Felder",
+  "filters.values": "Werte",
+  "filters.noFieldMatch": "Keine Treffer für „{{query}}“.",
+  "filters.noValueMatch":
+    "„{{query}}“ gibt es nicht. Filter verwenden nur Werte, die es schon gibt.",
+  "filters.noValueMatchNoun":
+    "„{{query}}“ gibt es nicht als {{noun}}. Filter verwenden nur {{nouns}}, die es schon gibt.",
+  "filters.noOptions": "Noch nichts zur Auswahl.",
+  "filters.nobody": "Niemand",
+  "filters.yes": "Ja",
+  "filters.no": "Nein",
+  "filters.typeValue": "Wert eingeben",
+  "filters.enterNumber": "Zahl eingeben",
+  "filters.exactDate": "Genaues Datum",
+  "filters.relativeRange": "Relativer Zeitraum",
+  "filters.startDate": "Startdatum",
+  "filters.endDate": "Enddatum",
+  "filters.dateBetween": "{{start}} – {{end}}",
+  "filters.dateTimeFormat": "JJJJ-MM-TT oder JJJJ-MM-TT HH:MM",
+  "filters.op.is": "ist",
+  "filters.op.isNot": "ist nicht",
+  "filters.op.isAnyOf": "ist eines von",
+  "filters.op.isNoneOf": "ist keines von",
+  "filters.op.isEmpty": "ist leer",
+  "filters.op.isNotEmpty": "ist nicht leer",
+  "filters.op.hasAnyOf": "hat eines von",
+  "filters.op.hasNoneOf": "hat keines von",
+  "filters.op.hasNone": "hat keine",
+  "filters.op.hasSome": "hat welche",
+  "filters.op.contains": "enthält",
+  "filters.op.doesNotContain": "enthält nicht",
+  "filters.op.startsWith": "beginnt mit",
+  "filters.op.endsWith": "endet mit",
+  "filters.op.isOn": "ist am",
+  "filters.op.isNotOn": "ist nicht am",
+  "filters.op.isBefore": "ist vor",
+  "filters.op.isAfter": "ist nach",
+  "filters.op.isOnOrBefore": "ist am oder vor",
+  "filters.op.isOnOrAfter": "ist am oder nach",
+  "filters.op.isWithin": "liegt in",
+  "filters.op.isBetween": "liegt zwischen",
+  "filters.op.isMoreThan": "ist mehr als",
+  "filters.op.isLessThan": "ist weniger als",
+  "filters.op.isAtLeast": "ist mindestens",
+  "filters.op.isAtMost": "ist höchstens",
+  "filters.date.today": "Heute",
+  "filters.date.yesterday": "Gestern",
+  "filters.date.tomorrow": "Morgen",
+  "filters.date.this.day": "Heute",
+  "filters.date.this.week": "Diese Woche",
+  "filters.date.this.month": "Dieser Monat",
+  "filters.date.this.year": "Dieses Jahr",
+  "filters.date.past": "Letzte {{duration}}",
+  "filters.date.next": "Nächste {{duration}}",
+  "filters.date.direction.past": "Letzte",
+  "filters.date.direction.next": "Nächste",
+  "filters.views.notSaved": "Nicht gespeichert",
+  "filters.views.save": "Speichern",
+  "filters.views.saveForMe": "Für mich speichern",
+  "filters.views.saveForEveryone": "Für alle speichern",
+  "filters.views.onlyYou": "Nur du siehst diese Ansicht.",
+  "filters.views.everyoneSees": "Alle im Workspace sehen diese Ansicht.",
+  "filters.views.update": "Aktualisieren",
+  "filters.views.updateNamed": "„{{name}}“ aktualisieren",
+  "filters.views.shareWithEveryone": "Mit allen teilen",
+  "filters.views.rename": "Umbenennen",
+  "filters.views.delete": "Löschen",
+  "filters.views.deleteConfirm":
+    "„{{name}}“ löschen? Das lässt sich nicht rückgängig machen.",
+  "filters.views.cancel": "Abbrechen",
+  "filters.views.name": "Bezeichnung",
+  "filters.views.nameTaken": "Es gibt schon eine Ansicht namens „{{name}}“.",
+  "filters.views.nameRequired": "Gib der Ansicht einen Namen.",
+  "filters.views.byAuthor": "von {{name}}",
+  "filters.views.yours": "Deine Ansichten",
+  "filters.views.team": "Mit allen geteilt",
+  "filters.views.menu": "Optionen für {{name}}",
+  "filters.menu.title": "Filter",
+  "filters.menu.where": "Wo",
+  "filters.menu.either": "entweder",
+  "filters.menu.both": "beide",
+  "filters.menu.allOf": "alle",
+  "filters.menu.wholeGroup": "für die ganze Gruppe",
+  "filters.menu.everyLine": "für jede Zeile",
+  "filters.menu.joinLabel": "„{{word}}“ vor {{line}}. Ändern",
+  "filters.menu.theGroup": "die Gruppe",
+  "filters.menu.nowWord": "Jetzt „{{word}}“",
+  "filters.menu.nowWordWhole": "Jetzt „{{word}}“ {{scope}}",
+  "filters.menu.boxEither": "Gruppe: eine Zeile genügt",
+  "filters.menu.boxAll": "Gruppe: jede Zeile muss zutreffen",
+  "filters.menu.addFilter": "Filter hinzufügen",
+  "filters.menu.addGroup": "Gruppe hinzufügen",
+  "filters.menu.addToGroup": "Zur Gruppe hinzufügen",
+  "filters.menu.already": "{{field}} ist bereits ein Filter",
+  "filters.menu.closeLine": "Diesen Filter schließen",
+  "filters.menu.removeLine": "Filter entfernen: {{line}}",
+  "filters.menu.removed": "{{line}} entfernt",
+  "filters.menu.cleared": "Filter gelöscht",
+  "filters.menu.moreFor": "Mehr für {{line}}",
+  "filters.menu.moreForGroup": "Mehr für diese Gruppe",
+  "filters.menu.turnIntoGroup": "In Gruppe umwandeln",
+  "filters.menu.groupWith": "{{line}} gruppieren mit",
+  "filters.menu.takeOut": "Aus der Gruppe nehmen",
+  "filters.menu.takenOut": "Aus der Gruppe genommen",
+  "filters.menu.ungroup": "Gruppierung aufheben",
+  "filters.menu.ungrouped": "Gruppierung aufgehoben",
+  "filters.menu.removeGroup": "Gruppe entfernen",
+  "filters.menu.duplicated": "Dupliziert",
+  "filters.menu.dragHandle": "{{line}} ziehen",
+  "filters.menu.dragStart": "{{line}} aufgenommen",
+  "filters.menu.dragOver": "{{line}}: {{place}}",
+  "filters.menu.dragBefore": "vor {{line}}",
+  "filters.menu.dragEndOfList": "am Ende",
+  "filters.menu.dragEndOfGroup": "am Ende der Gruppe",
+  "filters.menu.dragEnd": "{{line}} abgelegt",
+  "filters.menu.dragCancel": "{{line}} zurückgelegt",
+  "filters.menu.cantMoveThere":
+    "Gruppen sind höchstens zwei Ebenen tief, daher kann es nicht dorthin",
+  "filters.menu.clear": "Filter zurücksetzen",
+  "filters.menu.remove": "Entfernen",
+  "filters.menu.duplicate": "Duplizieren",
+  "filters.menu.none": "Keine Filter.",
+  "settingsShell.appGroup.connectToYourAgent": "Mit deinem Agenten verbinden",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "Zeigt einen Ein-Klick-Prompt an, um diese App in Claude, ChatGPT, Codex, Cursor oder CLI-Agenten zu öffnen und zu steuern.",
+  "settingsShell.appGroup.googleBrokerRevoke": "Widerrufen",
+  "settingsShell.appGroup.googleBrokerAccount": "Google-Konto auswählen",
+  "settingsShell.appGroup.googleBrokerAllow": "Auflisten von IDs erlauben",
+  "settingsShell.appGroup.googleBroker": "Appübergreifender Google-Zugriff",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "Erlaube genehmigten Apps, Google-Dienste über Dispatch zu nutzen.",
+  "settingsShell.appGroup.googleSuiteConnect": "Google einmal verbinden",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "Beim Verbinden von Gmail oder Kalender werden beide Berechtigungen zusammen angefragt, sodass dasselbe Google-Konto in Mail und Kalender ohne zweite Anmeldung funktioniert.",
+  "googleServices.ready": "Bereit",
+  "googleServices.allow": "Zulassen",
+  "googleServices.reconnect": "Erneut verbinden",
+  "googleServices.retry": "Erneut versuchen",
+  "googleServices.loadFailed": "Google-Zugriff konnte nicht geprüft werden.",
+  "connectAgent.pillLabel": "Mit deinem Agenten verbinden",
+  "connectAgent.copiedLabel": "Prompt kopiert",
+  "connectAgent.copyFailed": "Prompt konnte nicht kopiert werden",
+  "connectAgent.menuItem": "Mit deinem Agenten verbinden",
+  "connectAgent.copiedToast":
+    "Prompt kopiert — in Claude, ChatGPT, Codex oder deinen Agenten einfügen",
+  "connectAgent.pillAriaLabel":
+    "Prompt kopieren, um diese App mit deinem Agenten zu verbinden",
+  "approvalsTab.askBeforeRowChanges": "Fragen, bevor Agenten Zeilen ändern",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "Agenten fragen dich, bevor sie Zeilen in einer Sammlung ändern.",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "„Keine Genehmigungen“ ist an, daher fragen Agenten nicht.",
+  "notifications.title": "Benachrichtigungen",
+  "notifications.markAllRead": "Alle als gelesen markieren",
+  "notifications.empty": "Noch keine Benachrichtigungen.",
+  "notifications.browserPrompt":
+    "Erhalte bei neuen Benachrichtigungen einen Systemhinweis.",
+  "notifications.enableBrowser": "Aktivieren",
+  "notifications.dismiss": "Benachrichtigung ausblenden",
+  "notifications.unread_one": "{{count}} ungelesen",
+  "notifications.unread_other": "{{count}} ungelesen",
+  "notifications.severity.info": "Info",
+  "notifications.severity.warning": "Warnung",
+  "notifications.severity.critical": "Kritisch",
 };
 
 export default messages;

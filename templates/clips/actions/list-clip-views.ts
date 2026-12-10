@@ -4,6 +4,7 @@ import { desc, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { assertRecordingNotExpired } from "../server/lib/recording-read-access.js";
 import { hydrateViewerNames } from "../server/lib/user-identities.js";
 
 export default defineAction({
@@ -20,8 +21,11 @@ export default defineAction({
       .describe("Max rows, most recent first"),
   }),
   http: { method: "GET" },
+  mcpTool: "search",
   run: async (args) => {
-    await assertAccess("recording", args.recordingId, "editor");
+    assertRecordingNotExpired(
+      await assertAccess("recording", args.recordingId, "editor"),
+    );
 
     const db = getDb();
     const rows = await db

@@ -1,5 +1,41 @@
 # CRM changelog
 
+## 2026-11-24
+
+### Added
+
+- Agents and MCP/A2A callers can now log calls, meetings, and emails on a CRM record's timeline.
+
+## 2026-11-18
+
+### Added
+
+- New hosted signups now set up a Builder account automatically, so AI features are ready on first load.
+
+## 2026-11-05
+
+### Improved
+
+- Failed saves now show a clear error message instead of failing silently.
+
+## 2026-10-26
+
+### Improved
+
+- CRM duplicate review can use the configured AI decision provider.
+
+## 2026-10-23
+
+### Fixed
+
+- CRM-to-Clips call automation setup is marked as unavailable.
+
+## 2026-10-22
+
+### Improved
+
+- Approval links from a connected agent, such as Claude Code, now open the review inside the app, in its own theme.
+
 ## 2026-10-09
 
 ### Improved

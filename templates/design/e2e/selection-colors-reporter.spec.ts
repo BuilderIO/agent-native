@@ -43,7 +43,8 @@ function colorLabels(app: App) {
 async function selectScreenRow(app: App, name: string) {
   await app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true })
+    // oracle-change: Layers rows are single treeitem elements, not buttons
+    .getByRole("treeitem", { name, exact: true })
     .click();
   await expect.poll(() => app.selectedLayers()).toEqual([name]);
 }
@@ -70,8 +71,7 @@ test("a selected frame exposes only its authored Selection color, and Find layer
   expectOnlyChanged(seeded, await app.savedNodes(id), []);
 });
 
-// fixme: product bug: False Mixed on a colour-target selection: the Home body and Matching both have background #101010, but Fill shows 'Click + to replace
-test.fixme("a Selection color target selects exactly the layers with that colour and shows their shared fill", async ({
+test("a Selection color target selects exactly the layers with that colour and shows their shared fill", async ({
   app,
 }) => {
   const id = await app.seed(TARGET_FRAME);
@@ -92,7 +92,7 @@ test.fixme("a Selection color target selects exactly the layers with that colour
   await expect(
     app.page
       .getByRole("tree", { name: "Layers" })
-      .getByRole("button", { name: "Matching", exact: true }),
+      .getByRole("treeitem", { name: "Matching", exact: true }),
   ).toBeInViewport();
   await app.settled();
   expectOnlyChanged(seeded, await app.savedNodes(id), []);

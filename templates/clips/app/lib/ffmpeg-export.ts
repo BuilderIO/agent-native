@@ -32,6 +32,38 @@ export interface ConcatExportResult {
 }
 
 export const LONG_EXPORT_THRESHOLD_MS = 10 * 60 * 1000;
+const FFMPEG_LOAD_TIMEOUT_MS = 60_000;
+const FFMPEG_INPUT_TIMEOUT_MS = 120_000;
+const FFMPEG_EXEC_TIMEOUT_MS = 15 * 60 * 1000;
+
+export function withTimeout<T>(
+  promise: Promise<T>,
+  timeoutMs: number,
+  message: string,
+  onTimeout?: () => void,
+): Promise<T> {
+  let timeout: ReturnType<typeof setTimeout>;
+  return Promise.race([
+    promise,
+    new Promise<never>((_, reject) => {
+      timeout = setTimeout(() => {
+        onTimeout?.();
+        const error = new Error(message);
+        error.name = "ExportTimeoutError";
+        reject(error);
+      }, timeoutMs);
+    }),
+  ]).finally(() => clearTimeout(timeout));
+}
+
+function makeAggregateError(errors: Iterable<unknown>, message: string): Error {
+  const NativeAggregateError = (
+    globalThis as unknown as {
+      AggregateError: new (errors: Iterable<unknown>, message: string) => Error;
+    }
+  ).AggregateError;
+  return new NativeAggregateError(errors, message);
+}
 
 let ffmpegInstancePromise: Promise<any> | null = null;
 let ffmpegLogListeners: Array<(msg: string) => void> = [];
@@ -57,16 +89,18 @@ export async function loadFfmpeg(onLog?: (msg: string) => void): Promise<any> {
         }
       });
       const baseURL = "https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm";
-      await ffmpeg.load({
-        coreURL: await util.toBlobURL(
-          `${baseURL}/ffmpeg-core.js`,
-          "text/javascript",
-        ),
-        wasmURL: await util.toBlobURL(
-          `${baseURL}/ffmpeg-core.wasm`,
-          "application/wasm",
-        ),
-      });
+      await withTimeout(
+        (async () => {
+          const [coreURL, wasmURL] = await Promise.all([
+            util.toBlobURL(`${baseURL}/ffmpeg-core.js`, "text/javascript"),
+            util.toBlobURL(`${baseURL}/ffmpeg-core.wasm`, "application/wasm"),
+          ]);
+          await ffmpeg.load({ coreURL, wasmURL });
+        })(),
+        FFMPEG_LOAD_TIMEOUT_MS,
+        "Loading the video encoder timed out. Check your connection and try again.",
+        () => ffmpeg.terminate(),
+      );
       return ffmpeg;
     })().catch((err) => {
       ffmpegInstancePromise = null;
@@ -78,7 +112,12 @@ export async function loadFfmpeg(onLog?: (msg: string) => void): Promise<any> {
     ffmpegLogListeners.push(onLog);
   }
 
-  return ffmpegInstancePromise;
+  try {
+    return await ffmpegInstancePromise;
+  } catch (error) {
+    if (onLog) removeFfmpegLogListener(onLog);
+    throw error;
+  }
 }
 
 export function removeFfmpegLogListener(listener: (msg: string) => void): void {
@@ -119,13 +158,14 @@ export async function exportMp4(
     });
   };
   ffmpeg.on("progress", handleProgress);
+  const inputName = `input.${recording.videoFormat ?? "webm"}`;
+  const outputName = "output.mp4";
+  let exportFailed = false;
 
   try {
     onProgress?.({ progress: 0, stage: "preparing" });
 
     const { fetchFile } = await import("@ffmpeg/util");
-    const inputName = `input.${recording.videoFormat ?? "webm"}`;
-    const outputName = "output.mp4";
     await ffmpeg.writeFile(inputName, await fetchFile(recording.videoUrl));
 
     const kept = getKeptRanges(recording.durationMs, edits);
@@ -136,7 +176,7 @@ export async function exportMp4(
       kept[0].startMs === 0 &&
       kept[0].endMs === recording.durationMs
     ) {
-      await ffmpeg.exec([
+      const exitCode = await ffmpeg.exec([
         "-i",
         inputName,
         "-c:v",
@@ -153,6 +193,9 @@ export async function exportMp4(
         "+faststart",
         outputName,
       ]);
+      if (exitCode !== 0) {
+        throw new Error(`ffmpeg MP4 export failed with exit code ${exitCode}`);
+      }
     } else {
       const filterParts: string[] = [];
       const concatInputs: string[] = [];
@@ -172,7 +215,7 @@ export async function exportMp4(
       );
       const filterComplex = filterParts.join(";");
 
-      await ffmpeg.exec([
+      const exitCode = await ffmpeg.exec([
         "-i",
         inputName,
         "-filter_complex",
@@ -195,18 +238,14 @@ export async function exportMp4(
         "+faststart",
         outputName,
       ]);
+      if (exitCode !== 0) {
+        throw new Error(`ffmpeg MP4 export failed with exit code ${exitCode}`);
+      }
     }
 
     onProgress?.({ progress: 1, stage: "finalizing" });
     const data = (await ffmpeg.readFile(outputName)) as Uint8Array;
     const blob = new Blob([data as BlobPart], { type: "video/mp4" });
-
-    try {
-      await ffmpeg.deleteFile(inputName);
-      await ffmpeg.deleteFile(outputName);
-    } catch {
-      // noop
-    }
 
     const safeTitle = (recording.title ?? `clip-${recording.id}`).replace(
       /[^a-z0-9-_]+/gi,
@@ -217,9 +256,31 @@ export async function exportMp4(
       durationMs: effective,
       filename: `${safeTitle}.mp4`,
     };
+  } catch (error) {
+    exportFailed = true;
+    throw error;
   } finally {
+    const cleanupErrors: unknown[] = [];
+    for (const name of [inputName, outputName]) {
+      try {
+        await ffmpeg.deleteFile(name);
+      } catch (error) {
+        cleanupErrors.push(error);
+      }
+    }
     ffmpeg.off("progress", handleProgress);
     removeFfmpegLogListener(onLog);
+    if (cleanupErrors.length > 0) {
+      const cleanupError = makeAggregateError(
+        cleanupErrors,
+        "Failed to clean up ffmpeg export files",
+      );
+      if (exportFailed) {
+        console.warn(cleanupError);
+      } else {
+        throw cleanupError;
+      }
+    }
   }
 }
 
@@ -345,8 +406,21 @@ export async function exportConcat(
 
   onProgress?.({ progress: 0, stage: "preparing" });
   for (let i = 0; i < sources.length; i++) {
-    const name = `src${i}.${sources[i].format ?? "webm"}`;
-    await ffmpeg.writeFile(name, await fetchFile(sources[i].url));
+    const source = sources[i] as (typeof sources)[number] | undefined;
+    if (!source) throw new Error(`Missing recording ${i + 1}`);
+    const name = `src${i}.${source.format ?? "webm"}`;
+    await withTimeout(
+      (async () => {
+        const file = await fetchFile(source.url);
+        await ffmpeg.writeFile(name, file);
+      })(),
+      FFMPEG_INPUT_TIMEOUT_MS,
+      `Loading recording ${i + 1} timed out. Check the recording and try again.`,
+      () => {
+        ffmpeg.terminate();
+        resetFfmpegInstance();
+      },
+    );
   }
 
   const handleProgress = ({ progress }: { progress: number }) => {
@@ -395,7 +469,15 @@ export async function exportConcat(
       "+faststart",
       "stitched.mp4",
     ];
-    const exitCode = await ffmpeg.exec(outputArgs);
+    const exitCode = await withTimeout(
+      ffmpeg.exec(outputArgs),
+      FFMPEG_EXEC_TIMEOUT_MS,
+      "Combining recordings timed out. Try shorter recordings or try again.",
+      () => {
+        ffmpeg.terminate();
+        resetFfmpegInstance();
+      },
+    );
     if (exitCode !== 0) {
       throw new Error(`Could not combine recordings (ffmpeg exit ${exitCode})`);
     }

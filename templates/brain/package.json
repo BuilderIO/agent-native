@@ -15,7 +15,8 @@
     "demo:seed": "agent-native action seed-demo-data",
     "demo:eval": "agent-native action run-demo-eval",
     "retrieval:eval": "agent-native action run-retrieval-eval",
-    "privacy:eval": "vitest --run evals/privacy-leakage.test.ts --config vitest.config.ts",
+    "test:db-postgres": "vitest --run --no-file-parallelism server/lib/knowledge-write.postgres.integration.test.ts --config vitest.config.ts",
+    "privacy:eval": "vitest --run evals/privacy-leakage.test.ts server/lib/knowledge-provenance.integration.test.ts server/lib/knowledge-access.integration.test.ts --config vitest.config.ts",
     "eval:ci": "sh -c 'set -e; db=\"./data/pglite/brain-evals-ci-$$\"; cleanup() { rm -rf \"$db\"; }; trap cleanup EXIT; cleanup; DATABASE_URL=\"pglite:$db\" AGENT_USER_EMAIL=\"brain-evals@agent-native.test\" agent-native action run-demo-eval; DATABASE_URL=\"pglite:$db\" AGENT_USER_EMAIL=\"brain-evals@agent-native.test\" agent-native action run-retrieval-eval'",
     "script": "agent-native script"
   },
@@ -32,7 +33,7 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-router": "^8.1.0",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@radix-ui/react-dialog": "^1.1.15",
@@ -52,7 +53,7 @@
     "@types/node": "^25.8.0",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@vitejs/plugin-react-swc": "^4.3.1",
+    "@vitejs/plugin-react-swc": "^4.3.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "next-themes": "^0.4.6",

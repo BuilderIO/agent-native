@@ -2,7 +2,6 @@ import {
   buildCodeLayerProjection,
   buildCodeLayerTree,
 } from "@shared/code-layer";
-import type { DragEvent } from "react";
 import { describe, expect, it } from "vitest";
 
 import { codeLayerTreeToPanelNodes } from "@/pages/design-editor/code-layer-state";
@@ -10,20 +9,17 @@ import { codeLayerTreeToPanelNodes } from "@/pages/design-editor/code-layer-stat
 import {
   buildAncestorIdMap,
   buildLayerNodeMap,
-  collectDescendantContainerIds,
   computeLayerMultiSelectIds,
   dropDescendantsOfSelectedAncestors,
-  dropPlacementForEvent,
+  dropPlacementForOffset,
   findNodeWithAncestors,
   flattenRows,
-  getContextMenuTargetIds,
   getDraggedLayerIdsForRows,
   getLayerSelectionAnchorFromExternalSelection,
   getTreeOrderedLayerIds,
   mapPanelMoveIntentToDomIntent,
   mapPanelPlacementToDomPlacement,
   nextAutoExpandedIds,
-  nextExpandedIdsForSubtree,
   shouldResyncLayerSelectionAnchor,
   shapeLayerUsesLayoutGlyph,
   type FlatLayerRow,
@@ -65,6 +61,8 @@ function row(
     node: { id, name: id, selectable },
     rowKey: id,
     depth: ancestorIds.length,
+    positionInSet: 1,
+    setSize: 1,
     ancestorIds,
     hasChildren: false,
     canAcceptChildren: false,
@@ -296,6 +294,29 @@ describe("BUG-LAYERS-MULTISELECT — computeLayerMultiSelectIds (Cmd/Ctrl+Click 
     expect(nextAnchor).toBe("b");
   });
 
+  it("Shift+Click with no anchor selects the clicked row and makes it the anchor for the next Shift+Click", () => {
+    const first = computeLayerMultiSelectIds({
+      id: "b",
+      additive: false,
+      range: true,
+      currentSelectedIds: [],
+      anchor: null,
+      selectableVisibleIds: VISIBLE_IDS,
+      visibleRows: rows,
+    });
+    expect(first.nextAnchor).toBe("b");
+    const second = computeLayerMultiSelectIds({
+      id: "d",
+      additive: false,
+      range: true,
+      currentSelectedIds: first.nextIds,
+      anchor: first.nextAnchor,
+      selectableVisibleIds: VISIBLE_IDS,
+      visibleRows: rows,
+    });
+    expect(second.nextIds).toEqual(["b", "c", "d"]);
+  });
+
   it("Cmd/Ctrl+Click (additive, no shift) ADDS an unselected row to the selection", () => {
     const { nextIds, nextAnchor } = computeLayerMultiSelectIds({
       id: "c",
@@ -415,7 +436,7 @@ describe("BUG-LAYERS-MULTISELECT — computeLayerMultiSelectIds (Cmd/Ctrl+Click 
       visibleRows: rows,
     });
     expect(nextIds).toEqual(["c"]);
-    expect(nextAnchor).toBeNull();
+    expect(nextAnchor).toBe("c");
   });
 
   it("drops a selected descendant whose ancestor is also swept into a range (normalization still applies to range selections)", () => {
@@ -479,6 +500,27 @@ describe("LayersPanel row order convention (L5)", () => {
       "parent",
       "child-b",
       "child-a",
+    ]);
+  });
+
+  it("numbers each row among its own siblings in display order", () => {
+    const nodes: LayersPanelNode[] = [
+      {
+        id: "parent",
+        name: "parent",
+        children: [
+          { id: "child-a", name: "child-a" },
+          { id: "child-b", name: "child-b" },
+        ],
+      },
+      { id: "sibling", name: "sibling" },
+    ];
+    const rows = flattenRows(nodes, new Set(["parent"]), false);
+    expect(rows.map((r) => [r.node.id, r.positionInSet, r.setSize])).toEqual([
+      ["sibling", 1, 2],
+      ["parent", 2, 2],
+      ["child-b", 1, 2],
+      ["child-a", 2, 2],
     ]);
   });
 
@@ -677,50 +719,22 @@ describe("LayersPanel row keys", () => {
   });
 });
 
+// oracle-change: LayerTree owns expansion of a whole subtree and row reuse, so those helpers were deleted and their cases moved to the toolkit layer-tree spec and the Alt-click panel test
 describe("LayersPanel drop placement zones (L10)", () => {
-  function fakeDragOverEvent(offsetFromTopPx: number, rowHeightPx = 32) {
-    return {
-      clientY: offsetFromTopPx,
-      currentTarget: {
-        getBoundingClientRect: () => ({
-          top: 0,
-          height: rowHeightPx,
-          bottom: rowHeightPx,
-          left: 0,
-          right: 0,
-          width: 0,
-          x: 0,
-          y: 0,
-          toJSON() {
-            return {};
-          },
-        }),
-      },
-    } as unknown as DragEvent<HTMLDivElement>;
-  }
-
   it("bottom zone resolves to 'after' for a collapsed or childless row", () => {
-    expect(dropPlacementForEvent(fakeDragOverEvent(30, 32), true, false)).toBe(
-      "after",
-    );
+    expect(dropPlacementForOffset(30 / 32, true, false)).toBe("after");
   });
 
   it("bottom zone resolves to 'inside' for an EXPANDED container with children, not 'after'", () => {
-    expect(dropPlacementForEvent(fakeDragOverEvent(30, 32), true, true)).toBe(
-      "inside",
-    );
+    expect(dropPlacementForOffset(30 / 32, true, true)).toBe("inside");
   });
 
   it("top zone always resolves to 'before' regardless of expanded state", () => {
-    expect(dropPlacementForEvent(fakeDragOverEvent(2, 32), true, true)).toBe(
-      "before",
-    );
+    expect(dropPlacementForOffset(2 / 32, true, true)).toBe("before");
   });
 
   it("middle zone resolves to 'inside' when the row can accept children", () => {
-    expect(dropPlacementForEvent(fakeDragOverEvent(16, 32), true, false)).toBe(
-      "inside",
-    );
+    expect(dropPlacementForOffset(16 / 32, true, false)).toBe("inside");
   });
 });
 
@@ -768,128 +782,5 @@ describe("LayersPanel external rename trigger (L12: findNodeWithAncestors)", () 
   it("still finds a renamable:false node — beginRename itself gates on that flag", () => {
     const found = findNodeWithAncestors(tree, "locked-name");
     expect(found?.node.renamable).toBe(false);
-  });
-});
-
-describe("LayersPanel alt-click expand/collapse subtree (collectDescendantContainerIds)", () => {
-  it("collects the node itself plus every descendant that has children", () => {
-    const tree: LayersPanelNode = {
-      id: "frame-1",
-      name: "Frame 1",
-      children: [
-        {
-          id: "group-1",
-          name: "Group 1",
-          children: [
-            { id: "text-1", name: "Text 1" },
-            {
-              id: "group-2",
-              name: "Group 2",
-              children: [{ id: "text-2", name: "Text 2" }],
-            },
-          ],
-        },
-        { id: "leaf-1", name: "Leaf 1" },
-      ],
-    };
-    expect(collectDescendantContainerIds(tree)).toEqual([
-      "frame-1",
-      "group-1",
-      "group-2",
-    ]);
-  });
-
-  it("returns just the node id when it has no children", () => {
-    const leaf: LayersPanelNode = { id: "leaf", name: "Leaf" };
-    expect(collectDescendantContainerIds(leaf)).toEqual([]);
-  });
-
-  it("returns an empty array for a node whose children array is empty", () => {
-    const emptyContainer: LayersPanelNode = {
-      id: "empty",
-      name: "Empty",
-      children: [],
-    };
-    expect(collectDescendantContainerIds(emptyContainer)).toEqual([]);
-  });
-});
-
-describe("LayersPanel alt-click expand/collapse subtree (nextExpandedIdsForSubtree)", () => {
-  const tree: LayersPanelNode = {
-    id: "frame-1",
-    name: "Frame 1",
-    children: [
-      {
-        id: "group-1",
-        name: "Group 1",
-        children: [
-          {
-            id: "group-2",
-            name: "Group 2",
-            children: [{ id: "text-1", name: "Text 1" }],
-          },
-        ],
-      },
-    ],
-  };
-
-  it("expands the node and every nested container in ONE batched update", () => {
-    const next = nextExpandedIdsForSubtree([], tree, true);
-    expect(new Set(next)).toEqual(new Set(["frame-1", "group-1", "group-2"]));
-  });
-
-  it("collapses the node and every nested container in one batched update", () => {
-    const next = nextExpandedIdsForSubtree(
-      ["frame-1", "group-1", "group-2", "unrelated"],
-      tree,
-      false,
-    );
-    expect(next).toEqual(["unrelated"]);
-  });
-
-  it("preserves ids unrelated to the subtree when expanding", () => {
-    const next = nextExpandedIdsForSubtree(["other-node"], tree, true);
-    expect(new Set(next)).toEqual(
-      new Set(["other-node", "frame-1", "group-1", "group-2"]),
-    );
-  });
-});
-
-describe("LayersPanel row context-menu target resolution (getContextMenuTargetIds)", () => {
-  const rows = [
-    row("parent"),
-    row("first", ["parent"]),
-    row("second", ["parent"]),
-    row("third", ["parent"]),
-  ];
-
-  it("operates on just the right-clicked row when it is NOT part of the current selection", () => {
-    expect(
-      getContextMenuTargetIds({
-        selectedIds: ["first"],
-        nodeId: "second",
-        visibleRows: rows,
-      }),
-    ).toEqual(["second"]);
-  });
-
-  it("operates on the whole current selection when the right-clicked row IS part of it", () => {
-    expect(
-      getContextMenuTargetIds({
-        selectedIds: ["third", "first"],
-        nodeId: "first",
-        visibleRows: rows,
-      }),
-    ).toEqual(["first", "third"]);
-  });
-
-  it("normalizes the returned selection to visible tree order", () => {
-    expect(
-      getContextMenuTargetIds({
-        selectedIds: ["third", "second", "first"],
-        nodeId: "third",
-        visibleRows: rows,
-      }),
-    ).toEqual(["first", "second", "third"]);
   });
 });

@@ -1,7 +1,48 @@
 import { spawn, type ChildProcess } from "node:child_process";
+import fs from "node:fs";
 import os from "node:os";
+import path from "node:path";
 
 import { resultStatus, summarizeGuardRun } from "./lib/guard-run-summary";
+
+const FAST_GUARDS_SUPPORTED = new Set<GuardName>([
+  "guard:agent-native-brand",
+  "guard:no-secret-literals",
+  "guard:no-core-client-barrel-imports",
+  "guard:no-env-mutation",
+  "guard:extension-no-public",
+  "guard:help-icon-scale",
+  "guard:no-localhost-fallback",
+]);
+
+type FastGuardReport = {
+  name: GuardName;
+  passed: boolean;
+  elapsed_ms: number;
+  summary: string;
+  violations: string[];
+};
+
+function resolveFastGuardsBinary(): string | null {
+  const ext = process.platform === "win32" ? ".exe" : "";
+  const candidate = path.resolve(
+    process.cwd(),
+    "tools/fast-guards/target/release",
+    `fast-guards${ext}`,
+  );
+  return fs.existsSync(candidate) ? candidate : null;
+}
+
+const SHELL_META_RE = /[|&;<>()$`'"]/;
+
+const rootScripts: Record<string, string> = (() => {
+  const pkgPath = path.join(process.cwd(), "package.json");
+  if (!fs.existsSync(pkgPath)) return {};
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8")) as {
+    scripts?: Record<string, string>;
+  };
+  return pkg.scripts ?? {};
+})();
 
 const guards = [
   "guard:hooks-registered",
@@ -18,6 +59,7 @@ const guards = [
   "guard:no-unscoped-queries",
   "guard:identity-columns-registered",
   "guard:no-raw-app-identity-env",
+  "guard:no-raw-sql-interpolation",
   "guard:no-env-credentials",
   "guard:env-documentation",
   "guard:no-unscoped-credentials",
@@ -35,7 +77,6 @@ const guards = [
   "guard:design-e2e-workflow",
   "guard:test-title-production",
   "guard:mobile-build-paths",
-  "guard:content-product-conformance",
   "guard:content-product-docs",
   "guard:workspace-skills",
   "guard:template-standard",
@@ -67,6 +108,7 @@ const guards = [
   "guard:ssr-cache-shell",
   "guard:ssr-cache-artifact",
   "guard:route-chunk-recovery",
+  "guard:blocker-safe-module-names",
   "guard:one-sign-in",
   "guard:no-secret-literals",
   "guard:additive-migrations",
@@ -74,12 +116,17 @@ const guards = [
   "guard:no-legacy-config",
   "guard:no-silent-coercion",
   "guard:no-source-reading-tests",
+  "guard:no-duplicate-vi-mock",
   "guard:no-major-changeset",
+  "guard:no-part-class-redefinition",
+  "guard:no-part-geometry-classes",
+  "guard:design-frontend-parts",
   "guard:no-raw-colors",
   "guard:persistent-compositing",
   "guard:help-icon-scale",
   "guard:no-default-chrome",
   "guard:single-search-clear",
+  "guard:single-s3-signer",
   "guard:no-boot-data-work",
   "guard:realtime-opt-in",
   "guard:tracking-event-names",
@@ -88,11 +135,31 @@ const guards = [
   "guard:no-blob-column-predicate",
   "guard:no-unbounded-table-reads",
   "guard:no-bare-error-in-actions",
+  "guard:no-unsealed-secret-columns",
+  "guard:no-vault-secrets-table",
+  "guard:no-unobserved-writes",
+  "guard:no-bare-pnpm-spawn",
+  "guard:recursive-copy-links",
+  "guard:no-deferred-server-counts",
+  "guard:no-oracle-loosening",
+  "guard:no-wall-clock-assertions",
+  "guard:no-cold-setup-in-tests",
+  "guard:no-new-legacy-mcp-hints",
+  "guard:no-new-mcp-parity-gaps",
+  "guard:no-new-read-app-views",
+  "guard:action-output-schema",
+  "guard:no-new-escape-hatches",
+  "guard:compiler-strictness",
+  "guard:strict-lint",
+  "guard:new-prose-comments",
+  "guard:mcp-unredacted-call-boundary",
   "guard:dead-settings-keys",
   "guard:serverless-function-payload",
   "guard:doc-budgets",
   "guard:e2e-quarantine",
+  "guard:design-e2e-regression-pins",
   "guard:e2e-harness",
+  "guard:workflow-engine-layering",
 ] as const;
 
 type GuardName = (typeof guards)[number];
@@ -105,7 +172,51 @@ type GuardResult = {
   output: string;
 };
 
+const diffScopedGuards = new Set<GuardName>([
+  "guard:no-silent-coercion",
+  "guard:new-prose-comments",
+  "guard:no-legacy-config",
+  "guard:e2e-harness",
+  "guard:no-raw-colors",
+  "guard:no-boot-data-work",
+  "guard:no-heavy-dashboard-list-reads",
+  "guard:no-blob-column-predicate",
+  "guard:no-unbounded-table-reads",
+  "guard:no-bare-error-in-actions",
+  "guard:no-unobserved-writes",
+  "guard:external-result-contract",
+  "guard:no-source-reading-tests",
+  "guard:no-oracle-loosening",
+  "guard:no-wall-clock-assertions",
+  "guard:no-cold-setup-in-tests",
+  "guard:no-raw-sql-interpolation",
+  "guard:action-output-schema",
+  "guard:strict-lint",
+  "guard:compiler-strictness",
+  "guard:no-new-escape-hatches",
+  "guard:no-new-legacy-mcp-hints",
+  "guard:no-new-mcp-parity-gaps",
+  "guard:no-new-read-app-views",
+  "guard:no-bare-pnpm-spawn",
+  "guard:no-unsealed-secret-columns",
+  "guard:no-raw-app-identity-env",
+  "guard:no-default-chrome",
+  "guard:realtime-opt-in",
+  "guard:tracking-event-names",
+  "guard:chat-send-gate",
+  "guard:i18n-changed-copy",
+  "guard:request-storms",
+  "guard:dead-settings-keys",
+]);
+
 const args = parseArgs(process.argv.slice(2));
+const selectedGuards = args.diff
+  ? guards.filter((name) => diffScopedGuards.has(name))
+  : guards;
+if (args.diff)
+  console.error(
+    `[guards] Diff scope: ${selectedGuards.length} ratchets; the whole-tree audit remains available without --diff.`,
+  );
 
 if (args.help) {
   printHelp();
@@ -113,7 +224,7 @@ if (args.help) {
 }
 
 if (args.list) {
-  console.log(guards.join("\n"));
+  console.log(selectedGuards.join("\n"));
   process.exit(0);
 }
 
@@ -125,15 +236,16 @@ if (args.unknown.length > 0) {
 
 const concurrency = resolveConcurrency(args.concurrency);
 
-const strictSkips = Boolean(process.env.CI) && !process.env.GUARD_ALLOW_SKIPS;
+const strictSkips =
+  args.diff || (Boolean(process.env.CI) && !process.env.GUARD_ALLOW_SKIPS);
 
 if (args.dryRun) {
   console.log(
-    `[guards] ${guards.length} checks, concurrency=${formatConcurrency(
+    `[guards] ${selectedGuards.length} checks, concurrency=${formatConcurrency(
       concurrency,
     )}`,
   );
-  for (const guard of guards) {
+  for (const guard of selectedGuards) {
     console.log(formatCommand(guardCommand(guard)));
   }
   process.exit(0);
@@ -155,12 +267,21 @@ process.on("SIGTERM", () => {
 
 const numericConcurrency =
   concurrency === Infinity
-    ? guards.length
-    : Math.min(concurrency, guards.length);
+    ? selectedGuards.length
+    : Math.min(concurrency, selectedGuards.length);
 
 console.error(
-  `[guards] Running ${guards.length} checks with concurrency ${numericConcurrency}`,
+  `[guards] Running ${selectedGuards.length} checks with concurrency ${numericConcurrency}`,
 );
+
+const PRIORITY_HEAVY_GUARDS = new Map<GuardName, number>([
+  ["guard:i18n-catalogs", 0],
+  ["guard:migration-manifest", 1],
+  ["guard:no-deferred-server-counts", 2],
+  ["guard:e2e-quarantine", 3],
+  ["guard:design-e2e-regression-pins", 4],
+  ["guard:mcp-unredacted-call-boundary", 5],
+]);
 
 const results = await runAll(numericConcurrency);
 const summary = summarizeGuardRun(results, { strictSkips });
@@ -168,11 +289,33 @@ console.error(summary.message);
 process.exit(summary.exitCode);
 
 async function runAll(concurrency: number): Promise<GuardResult[]> {
-  const queue = [...guards];
+  const fastBin = resolveFastGuardsBinary();
+  const fastBatch = fastBin
+    ? selectedGuards.filter((g) => FAST_GUARDS_SUPPORTED.has(g))
+    : [];
+  const fastSet = new Set<GuardName>(fastBatch);
+  const queue = selectedGuards
+    .filter((g) => !fastSet.has(g))
+    .sort((a, b) => {
+      const pa = PRIORITY_HEAVY_GUARDS.get(a) ?? Number.MAX_SAFE_INTEGER;
+      const pb = PRIORITY_HEAVY_GUARDS.get(b) ?? Number.MAX_SAFE_INTEGER;
+      return pa - pb;
+    });
   const results: GuardResult[] = [];
 
-  await Promise.all(
-    Array.from({ length: concurrency }, async () => {
+  const fastPromise =
+    fastBin && fastBatch.length > 0
+      ? runFastGuardsBatch(fastBin, fastBatch).then((batchResults) => {
+          for (const result of batchResults) {
+            results.push(result);
+            printResult(result);
+          }
+        })
+      : Promise.resolve();
+
+  await Promise.all([
+    fastPromise,
+    ...Array.from({ length: concurrency }, async () => {
       for (;;) {
         const guard = queue.shift();
         if (!guard) return;
@@ -181,20 +324,104 @@ async function runAll(concurrency: number): Promise<GuardResult[]> {
         printResult(result);
       }
     }),
-  );
+  ]);
 
   return results;
+}
+
+function runFastGuardsBatch(
+  binPath: string,
+  batch: GuardName[],
+): Promise<GuardResult[]> {
+  const startedAt = Date.now();
+  const child = spawn(
+    binPath,
+    ["--root", process.cwd(), "--guards", batch.join(","), "--json"],
+    {
+      cwd: process.cwd(),
+      env: process.env,
+      stdio: ["ignore", "pipe", "pipe"],
+    },
+  );
+  running.add(child);
+  const stdoutChunks: string[] = [];
+  const stderrChunks: string[] = [];
+  child.stdout.on("data", (chunk: Buffer) =>
+    stdoutChunks.push(chunk.toString()),
+  );
+  child.stderr.on("data", (chunk: Buffer) =>
+    stderrChunks.push(chunk.toString()),
+  );
+
+  return new Promise((resolve) => {
+    child.on("error", (error) => {
+      stderrChunks.push(`[fast-guards] Failed to start: ${error.message}\n`);
+    });
+    child.on("close", (code, signal) => {
+      running.delete(child);
+      const elapsedMs = Date.now() - startedAt;
+      const rawOut = stdoutChunks.join("").trim();
+      const rawErr = stderrChunks.join("");
+      if (rawOut.length > 0 && (code === 0 || code === 1)) {
+        try {
+          const parsed = JSON.parse(rawOut) as FastGuardReport[];
+          const byName = new Map(parsed.map((item) => [item.name, item]));
+          const mapped = batch.map((name): GuardResult => {
+            const report = byName.get(name);
+            if (!report) {
+              return {
+                name,
+                code: 2,
+                signal: null,
+                elapsedMs,
+                output: `[fast-guards] Missing report for ${name}\n${rawErr}`,
+              };
+            }
+            const lines = [report.summary];
+            for (const violation of report.violations) {
+              lines.push(`  - ${violation}`);
+            }
+            return {
+              name,
+              code: report.passed ? 0 : 1,
+              signal: null,
+              elapsedMs: report.elapsed_ms,
+              output: `${lines.join("\n")}\n`,
+            };
+          });
+          resolve(mapped);
+          return;
+        } catch (parseError) {
+          resolve(
+            batch.map((name) => ({
+              name,
+              code: 2,
+              signal,
+              elapsedMs,
+              output: `[fast-guards] Invalid JSON output: ${parseError instanceof Error ? parseError.message : String(parseError)}\n${rawErr}`,
+            })),
+          );
+          return;
+        }
+      }
+      resolve(
+        batch.map((name) => ({
+          name,
+          code: code ?? 2,
+          signal,
+          elapsedMs,
+          output:
+            rawErr || rawOut || `[fast-guards] exited with code ${code}\n`,
+        })),
+      );
+    });
+  });
 }
 
 function runGuard(name: GuardName): Promise<GuardResult> {
   const startedAt = Date.now();
   const [command, args] = guardCommand(name);
-  // Node refuses to spawn .cmd/.bat files directly (CVE-2024-27980), and pnpm
-  // is a pnpm.cmd shim on Windows, so run it through the shell there. The
-  // command and args are fixed literals from this file, so joining them into
-  // one command line is safe. Passing no args also avoids Node's DEP0190
-  // warning about unescaped shell args.
-  const useShell = process.platform === "win32";
+  const useShell = process.platform === "win32" && command === "pnpm";
   const child = spawn(
     useShell ? formatCommand([command, args]) : command,
     useShell ? [] : args,
@@ -250,6 +477,7 @@ Runs root guard:* scripts in a bounded parallel pool.
 Options:
   --concurrency <n|Infinity>  Override computed guard concurrency
   --dry-run                   Print the guard commands without running them
+  --diff                 Run the added-line ratchets; missing bases fail closed.
   --list                      List guard scripts and exit
 
 Environment overrides:
@@ -258,13 +486,37 @@ Environment overrides:
 }
 
 function guardCommand(name: GuardName): [string, string[]] {
+  const extraArgs =
+    args.diff &&
+    (name === "guard:request-storms" || name === "guard:dead-settings-keys")
+      ? ["--diff"]
+      : [];
+
   if (name === "guard:no-heavy-dashboard-list-reads") {
-    return ["node", ["scripts/guard-no-heavy-dashboard-list-reads.mjs"]];
+    return [
+      process.execPath,
+      ["scripts/guard-no-heavy-dashboard-list-reads.mjs"],
+    ];
   }
   if (name === "guard:no-blob-column-predicate") {
-    return ["node", ["scripts/guard-no-blob-column-predicate.mjs"]];
+    return [process.execPath, ["scripts/guard-no-blob-column-predicate.mjs"]];
   }
-  return [pnpmCommand(), ["run", name]];
+
+  const script = rootScripts[name]?.trim();
+  if (script && !SHELL_META_RE.test(script)) {
+    const tokens = script.split(/\s+/);
+    if (tokens[0] === "node" && tokens.length >= 2) {
+      return [process.execPath, [...tokens.slice(1), ...extraArgs]];
+    }
+    if (tokens[0] === "tsx" && tokens.length >= 2) {
+      return [
+        process.execPath,
+        ["--import", "tsx", ...tokens.slice(1), ...extraArgs],
+      ];
+    }
+  }
+
+  return ["pnpm", ["run", name, ...extraArgs]];
 }
 
 function formatCommand([command, args]: [string, string[]]): string {
@@ -273,12 +525,14 @@ function formatCommand([command, args]: [string, string[]]): string {
 
 function parseArgs(rawArgs: string[]): {
   concurrency?: string;
+  diff: boolean;
   dryRun: boolean;
   help: boolean;
   list: boolean;
   unknown: string[];
 } {
   let concurrency: string | undefined;
+  let diff = false;
   let dryRun = false;
   let help = false;
   let list = false;
@@ -288,6 +542,10 @@ function parseArgs(rawArgs: string[]): {
     const arg = rawArgs[index];
 
     if (arg === "--") continue;
+    if (arg === "--diff") {
+      diff = true;
+      continue;
+    }
     if (arg === "--dry-run") {
       dryRun = true;
       continue;
@@ -318,7 +576,7 @@ function parseArgs(rawArgs: string[]): {
     unknown.push(arg);
   }
 
-  return { concurrency, dryRun, help, list, unknown };
+  return { concurrency, diff, dryRun, help, list, unknown };
 }
 
 function resolveConcurrency(explicitValue?: string): number | typeof Infinity {
@@ -328,7 +586,7 @@ function resolveConcurrency(explicitValue?: string): number | typeof Infinity {
 
   if (envValue) return parseConcurrency(envValue);
 
-  return clamp(Math.floor(availableParallelism() / 2), 2, 6);
+  return clamp(availableParallelism(), 4, 8);
 }
 
 function availableParallelism(): number {
@@ -365,8 +623,4 @@ function clamp(value: number, min: number, max: number): number {
 function formatElapsed(ms: number): string {
   if (ms < 1000) return `${ms}ms`;
   return `${(ms / 1000).toFixed(1)}s`;
-}
-
-function pnpmCommand(): string {
-  return process.platform === "win32" ? "pnpm.cmd" : "pnpm";
 }

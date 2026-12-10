@@ -53,6 +53,9 @@ export type {
   AssistantChatSubmitResult,
   AgentChatSurfaceKind,
 } from "./surface-types.js";
+export type { AgentChatTranscriptLayout } from "../../agentkit/react/transcript-layout.js";
+export type { AgentChatDataChartLayout } from "../../agentkit/react/data-chart-layout.js";
+export type { AgentChatWorkedForRowLayout } from "../../agentkit/react/transcript-layout.js";
 export type {
   MultiTabAssistantChatProps,
   MultiTabAssistantChatHeaderProps,
@@ -179,7 +182,9 @@ export {
   type AgentTeamProgressTask,
 } from "@agent-native/core/action-ui";
 export { ActionCard } from "./widgets/ActionCard.js";
-export { compactOutlineButtonClassName } from "../components/ui/button-classes.js";
+/** @deprecated Use the outline variant of Button or ButtonLink. */
+export const compactOutlineButtonClassName =
+  "inline-flex items-center justify-center gap-1 rounded-control border border-line text-xs font-medium text-fg hover:bg-fill-hover";
 export {
   DATA_CHART_WIDGET,
   DATA_INSIGHTS_WIDGET,
@@ -220,6 +225,15 @@ export {
 } from "@agent-native/core/client/agent-chat";
 export {
   useChatThreads,
+  useChatThreadList,
+  notifyChatThreadsUpdated,
+  type ChatThreadListRow,
+  type ChatThreadAccessBasis,
+  type ChatThreadOwnership,
+  type ChatThreadVisibility,
+  type ChatThreadListRefreshOutcome,
+  type UseChatThreadListOptions,
+  type UseChatThreadListResult,
   type ChatThreadScope,
   type ChatThreadSnapshot,
   type ChatThreadSummary,

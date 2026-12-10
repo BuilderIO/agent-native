@@ -1,4 +1,3 @@
-import { breakpointUpperBoundPx } from "@shared/responsive-classes";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import { useEffect, useCallback, useRef, useMemo } from "react";
 
@@ -83,8 +82,8 @@ export function useEditorScreenChangeHandlers({
     setSelectedLayerIdsState,
     selectedScreenStyleChangeRef,
     activeBreakpointWidthState,
-    activeBreakpointWidthStateRef,
     undoManagerRef,
+    localContentUndoStackRef,
     captureCurrentSelection,
     prepareTextCreationFinalization,
   } = editorHistory;
@@ -100,28 +99,11 @@ export function useEditorScreenChangeHandlers({
     updateLiveScreenSnapshotContent,
   } = editorFilesAndSaving;
   const {
-    responsiveEditScope,
-    responsiveEditScopeRef,
     activeFile,
     designBreakpoints,
     activeScreenBaseWidthPx,
-    activeBreakpointUpperBoundPx,
     activeCanvasSourceType,
   } = editorActiveScreenAndGeometry;
-  const activeBreakpointUpperBoundAtEvent = useCallback(() => {
-    const activeWidthPx = activeBreakpointWidthStateRef.current;
-    return activeWidthPx == null
-      ? null
-      : breakpointUpperBoundPx(
-          designBreakpoints.map((breakpoint) => breakpoint.widthPx),
-          activeWidthPx,
-          activeScreenBaseWidthPx,
-        );
-  }, [
-    activeBreakpointWidthStateRef,
-    activeScreenBaseWidthPx,
-    designBreakpoints,
-  ]);
   const {
     localhostConnectionRootPathByIdRef,
     recordPendingHistoryEntry,
@@ -131,11 +113,8 @@ export function useEditorScreenChangeHandlers({
     recordPendingVisualStyleEdit,
     recordPendingLiveTextEdit,
   } = editorCanvasAndScreens;
-  const {
-    selectedCanvasSelectorCandidates,
-    canEditLiveScreen,
-    remapMotionTracksForClone,
-  } = editorLiveEditsAndPresence;
+  const { selectedCanvasSelectorCandidates, canEditLiveScreen } =
+    editorLiveEditsAndPresence;
   const { applyLocalContentUpdate, applyFileContentUpdate } =
     editorContentAndComponents;
   const {
@@ -244,20 +223,13 @@ export function useEditorScreenChangeHandlers({
       breakpointWidths: designBreakpoints.map((bp) => bp.widthPx),
       baseWidthPx: activeScreenBaseWidthPx,
       activeWidthPx: activeBreakpointWidthState ?? null,
-      upperBoundPx: activeBreakpointUpperBoundPx,
-      lowerBoundPx:
-        responsiveEditScope === "only"
-          ? (activeBreakpointWidthState ?? null)
-          : null,
       html: activeContent,
     };
   }, [
-    activeBreakpointUpperBoundPx,
     activeBreakpointWidthState,
     activeContent,
     activeScreenBaseWidthPx,
     designBreakpoints,
-    responsiveEditScope,
   ]);
 
   const handleVisualStyleChange = useCallback(
@@ -351,8 +323,9 @@ export function useEditorScreenChangeHandlers({
         replacementElementInfo?: ElementInfo;
         replacementSnapshotHtml?: string;
       },
-    ) =>
-      runVisualStructureChange(
+    ) => {
+      if (!activeFile) return false;
+      return runVisualStructureChange(
         {
           activeCanvasSourceType,
           activeFile,
@@ -371,7 +344,8 @@ export function useEditorScreenChangeHandlers({
         placement,
         elementInfo,
         details,
-      ),
+      );
+    },
     [
       activeFile,
       activeCanvasSourceType,
@@ -436,6 +410,7 @@ export function useEditorScreenChangeHandlers({
         placement?: "before" | "after" | "inside";
       },
     ) => {
+      if (!activeFile) return false;
       if (isRunningAppSourceType(activeCanvasSourceType) && activeFile) {
         if (!canEditActiveVisualScreen) return false;
         recordPendingLiveStructureEdit(
@@ -469,8 +444,8 @@ export function useEditorScreenChangeHandlers({
           applyLocalContentUpdate,
           canEditDesign,
           canEditLiveScreen: canEditActiveVisualScreen,
-          remapMotionTracksForClone,
           getFreshActiveContent,
+          localContentUndoStackRef,
           selectedElement,
           selectedLayerIdsState,
           setSelectedElement,
@@ -485,7 +460,6 @@ export function useEditorScreenChangeHandlers({
       );
     },
     [
-      remapMotionTracksForClone,
       applyLinkedComponentEdit,
       activeFile,
       activeCanvasSourceType,
@@ -494,6 +468,7 @@ export function useEditorScreenChangeHandlers({
       canEditActiveVisualScreen,
       componentCloneContextForFile,
       getFreshActiveContent,
+      localContentUndoStackRef,
       recordPendingLiveStructureEdit,
       selectedElement,
       selectedLayerIdsState,
@@ -516,11 +491,10 @@ export function useEditorScreenChangeHandlers({
         requirePersistedSourceAcceptance?: boolean;
         relativeOperations?: Record<string, PendingRelativeStyleOperation>;
       },
-    ) =>
-      runScreenVisualStyleChange(
+    ) => {
+      if (!activeFile) return;
+      return runScreenVisualStyleChange(
         {
-          activeBreakpointUpperBoundPx: activeBreakpointUpperBoundAtEvent(),
-          activeBreakpointWidthStateRef,
           activeFile,
           applyFileContentUpdate,
           canEditDesign,
@@ -530,7 +504,6 @@ export function useEditorScreenChangeHandlers({
           handleVisualStyleChange,
           overviewScreens,
           recordPendingVisualStyleEdit,
-          responsiveEditScopeRef,
           t,
         },
         screenId,
@@ -538,9 +511,9 @@ export function useEditorScreenChangeHandlers({
         styles,
         elementInfo,
         metadata,
-      ),
+      );
+    },
     [
-      activeBreakpointUpperBoundAtEvent,
       activeFile?.id,
       applyFileContentUpdate,
       canEditDesign,
@@ -631,22 +604,28 @@ export function useEditorScreenChangeHandlers({
           elementInfo.sourceId,
           interactionState,
           styles,
-          activeBreakpointUpperBoundAtEvent(),
         );
         if (nextContent === baseContent) return;
-        applyFileContentUpdate(screenId, nextContent, {
+        const publication = applyFileContentUpdate(screenId, nextContent, {
           refreshPreview: false,
           forcePreviewFullDocument: true,
         });
-        previewInteractionState(
-          Object.fromEntries(
-            Object.keys(styles).map((property) => [property, ""]),
-          ),
+        const clearPreview = Object.fromEntries(
+          Object.keys(styles).map((property) => [property, ""]),
         );
+        if (publication.status !== "accepted") {
+          previewInteractionState(clearPreview);
+          return;
+        }
+        previewInteractionState(clearPreview);
         return;
       }
       if (!metadata?.requirePersistedSourceAcceptance) {
         for (const [property, value] of Object.entries(styles)) {
+          const relativeOperation = relativeOperationsForStyles(
+            { [property]: value },
+            metadata,
+          )?.[property];
           sendLinkedScreenPreviewStyleChange(
             screenId,
             selector,
@@ -654,11 +633,9 @@ export function useEditorScreenChangeHandlers({
             value,
             {
               selectorCandidates,
-              nodeId: elementInfo?.runtimeSourceId ?? elementInfo?.sourceId,
-              relativeOperation: relativeOperationsForStyles(
-                { [property]: value },
-                metadata,
-              )?.[property],
+              nodeId:
+                elementInfo?.runtimeSourceId ?? elementInfo?.sourceId ?? null,
+              ...(relativeOperation ? { relativeOperation } : {}),
             },
           );
         }
@@ -681,7 +658,6 @@ export function useEditorScreenChangeHandlers({
       });
     },
     [
-      activeBreakpointUpperBoundAtEvent,
       activeFile?.id,
       applyFileContentUpdate,
       canEditDesign,
@@ -741,8 +717,9 @@ export function useEditorScreenChangeHandlers({
         replacementElementInfo?: ElementInfo;
         replacementSnapshotHtml?: string;
       },
-    ) =>
-      runScreenVisualStructureChange(
+    ) => {
+      if (!activeFile) return false;
+      return runScreenVisualStructureChange(
         {
           activeFile,
           applyLinkedComponentEdit,
@@ -765,7 +742,8 @@ export function useEditorScreenChangeHandlers({
         placement,
         elementInfo,
         details,
-      ),
+      );
+    },
     [
       activeFile?.id,
       applyFileContentUpdate,
@@ -800,8 +778,9 @@ export function useEditorScreenChangeHandlers({
         anchorRect?: { x: number; y: number; width: number; height: number };
         placement?: "before" | "after" | "inside";
       },
-    ) =>
-      runScreenVisualDuplicateChange(
+    ) => {
+      if (!activeFile) return false;
+      return runScreenVisualDuplicateChange(
         {
           activeFile,
           applyLinkedComponentEdit,
@@ -809,7 +788,6 @@ export function useEditorScreenChangeHandlers({
           applyFileContentUpdate,
           canEditDesign,
           canEditLiveScreen,
-          remapMotionTracksForClone,
           componentLinksForFile: componentCloneContextForFile,
           getScreenContent,
           handleVisualDuplicateChange,
@@ -823,9 +801,9 @@ export function useEditorScreenChangeHandlers({
         cloneHtml,
         elementInfo,
         details,
-      ),
+      );
+    },
     [
-      remapMotionTracksForClone,
       applyLinkedComponentEdit,
       activeFile?.id,
       applyFileContentUpdate,
@@ -854,8 +832,9 @@ export function useEditorScreenChangeHandlers({
         routePath?: string;
         relativeOperations?: Record<string, PendingRelativeStyleOperation>;
       },
-    ) =>
-      runScreenTextContentChange(
+    ) => {
+      if (!activeFile) return "refused";
+      return runScreenTextContentChange(
         {
           activeFile,
           applyFileContentUpdate,
@@ -882,7 +861,8 @@ export function useEditorScreenChangeHandlers({
         value,
         elementInfo,
         details,
-      ),
+      );
+    },
     [
       activeFile?.id,
       applyFileContentUpdate,

@@ -6,7 +6,7 @@ name: "Source sync policy"
 user_promise: "Each connected Source declares one plain-language policy for refresh and write-back: View only, Keep in sync, or Review before write-back."
 primary_user_job: "Connect work that remains trustworthy without deciding on every edit whether it should leave Content."
 kind: "primitive"
-state: "approved_shape"
+state: "in_progress"
 publicness: "public"
 availability: "configured"
 dependencies: ["content.source.catalog", "content.event.committed"]
@@ -23,9 +23,24 @@ proof_requirements:
     "Per-field or representation ownership, access intersection, base revisions, deterministic routing, conflict, retry, and receipt behavior",
     "End-to-end View only, Keep in sync, and Review before write-back workflows with provider-side verification",
   ]
-evidence: []
+evidence:
+  [
+    "templates/content/actions/_github-source.ts",
+    "templates/content/actions/_github-source-freshness.ts",
+    "templates/content/actions/github-source.db.test.ts",
+    "templates/content/shared/github-source.spec.ts",
+    "templates/content/actions/create-github-collection.ts",
+    "templates/content/actions/_github-pull-requests-source.ts",
+    "templates/content/actions/create-github-pull-request-collection.ts",
+    "templates/content/actions/add-github-pull-requests.ts",
+    "templates/content/actions/github-pull-requests-source.db.test.ts",
+    "templates/content/app/components/editor/database/github-availability.ts",
+    "templates/content/app/components/editor/database/GitHubSourcePanel.tsx",
+    "templates/content/app/components/editor/database/GitHubSourceStatusLine.tsx",
+    "templates/content/app/components/editor/database/GitHubSourceStatusLine.ui.test.tsx",
+  ]
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Source sync policy
@@ -134,11 +149,42 @@ mutation occurs until the required review decision succeeds.
 
 ## Current evidence
 
+GitHub folders are the first Source whose **View only** policy holds end to
+end. `templates/content/actions/_github-source.ts` brings a branch's Markdown
+files into a Collection as Pages, resumably, renaming and trashing Pages as
+files move or disappear, and Content refuses edits to those Pages with the
+reason. `templates/content/actions/_github-source-freshness.ts` brings in
+pushes on a background sweep and before stale reads, so nobody has to ask.
+`GitHubSourceStatusLine.tsx` shows where the Pages come from and when they
+last updated, with the synced commit behind Details and the specific problem
+when one stops refresh. Sources says before any typing whether a Collection
+can take a folder and why not (`github-availability.ts`), and
+`create-github-collection.ts` makes a new Collection for the folder instead. `actions/github-source.db.test.ts`,
+`shared/github-source.spec.ts`, and the status line's UI tests exercise these
+paths through shared Actions and the interface.
+
+GitHub pull requests are the second **View only** Source, and the first whose
+ownership is split by field rather than by Page.
+`templates/content/actions/_github-pull-requests-source.ts` fills a Collection
+with the pull requests a GitHub search finds, plus any added by link through
+`add-github-pull-requests.ts`; those stay after they merge or close, so a
+relation to one keeps its row. GitHub owns each row's title and its columns
+(Repository, State, Review, Checks, dates, and Days open), which Content shows
+read-only, while the Page body, comments, and Content-only columns stay
+Content's. Rows the search stops finding move to Trash only when the whole
+search was read, and only if GitHub still shows their pull requests. The same
+freshness paths check GitHub before a read more than a minute stale, and the
+background sweep checks each link every five minutes, since a check reads
+every pull request again. `create-github-pull-request-collection.ts` makes one,
+and `actions/github-pull-requests-source.db.test.ts` exercises it.
+
 Existing change sets, guarded writes, source metadata, local synchronization,
-and audit records provide useful donor machinery. They do not yet prove one
-plain-language policy across adapters, ownership-aware routing everywhere,
-reliable receipt semantics, or the full interface workflow. This Capability
-therefore remains `approved_shape`.
+and audit records remain useful donor machinery. No Source yet offers **Keep
+in sync** or **Review before write-back**, and nothing proves ownership-aware
+routing, conflict handling, or receipts for outbound writes. This Capability
+is therefore `in_progress`.
+
+Since mid-November, Collections synced from GitHub, Builder, or Notion show their sync state the same way: one status line, a Sources panel, a page banner, and Unlink. Builder body sync picks up rows a stopped run left claimed, a disconnected source's rows stop showing as syncing, local-file saves change only the lines an edit owns, the Files tree refreshes when a live folder adds or removes files, and a deleted local file's page moves to Trash rather than becoming a cloud page.
 
 ## Proof plan
 

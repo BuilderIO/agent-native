@@ -588,6 +588,72 @@ describe("ModelSettingsPage", () => {
     });
   });
 
+  it("shows an unreadable organization key and opens its replacement dialog", async () => {
+    state.listing = listing(
+      { canManageOrg: true },
+      {
+        openai: {
+          org: {
+            scope: "org",
+            updatedAt: null,
+            unreadable: true,
+            unreadableKey: true,
+          },
+        },
+      },
+    );
+    await render();
+
+    const unreadable = row("provider-org-openai");
+    expect(unreadable.textContent).toContain(
+      "Saved provider data is unreadable. Replace it to restore access.",
+    );
+    expect(buttons(unreadable)).toEqual(["Replace key"]);
+
+    await act(async () => {
+      (unreadable.querySelector("button") as HTMLElement).click();
+    });
+    expect(dialogProps.last).toMatchObject({
+      open: true,
+      mode: "manage",
+      provider: "openai",
+      scope: "org",
+    });
+  });
+
+  it("shows an unreadable endpoint-only provider and opens endpoint repair", async () => {
+    state.listing = listing(
+      { canManageOrg: true },
+      {
+        openai: {
+          org: {
+            scope: "org",
+            updatedAt: null,
+            unreadable: true,
+            unreadableEndpoint: true,
+          },
+        },
+      },
+    );
+    await render();
+
+    const unreadable = row("provider-org-openai");
+    expect(unreadable.textContent).toContain(
+      "Saved provider data is unreadable. Replace it to restore access.",
+    );
+    expect(buttons(unreadable)).toEqual(["Replace endpoint"]);
+
+    await act(async () => {
+      (unreadable.querySelector("button") as HTMLElement).click();
+    });
+    expect(dialogProps.last).toMatchObject({
+      open: true,
+      mode: "manage",
+      provider: "openai",
+      scope: "org",
+    });
+  });
+
   it("marks a restricted member's personal keys unused with Remove", async () => {
     state.listing = listing(
       { personalKeysRestricted: true },
@@ -716,14 +782,16 @@ describe("ModelSettingsPage", () => {
     expect(defaultRow.textContent).toContain(
       "Add a provider to choose a default model.",
     );
-    expect(
-      defaultRow.querySelector<HTMLButtonElement>('[role="combobox"]')
-        ?.disabled,
-    ).toBe(true);
+    expect(defaultRow.querySelector('[role="combobox"]')).toBeNull();
     expect(defaultRow.textContent).not.toContain("gpt-5.6-sol");
+    const addInRow = [...defaultRow.querySelectorAll("button")].find(
+      (button) => button.textContent === "Add provider",
+    ) as HTMLButtonElement;
+    expect(addInRow.disabled).toBe(false);
+    await act(async () => addInRow.click());
     expect(
-      defaultRow.querySelector('[role="combobox"]')?.textContent?.trim(),
-    ).toBe("");
+      document.querySelector('[data-testid="provider-dialog"]'),
+    ).not.toBeNull();
 
     await act(async () => {
       (
@@ -885,10 +953,7 @@ describe("ModelSettingsPage", () => {
       ).toBeNull();
     });
     expect(defaultRow.textContent).not.toContain("gpt-5.6-sol");
-    expect(
-      defaultRow.querySelector<HTMLButtonElement>('[role="combobox"]')
-        ?.disabled,
-    ).toBe(true);
+    expect(defaultRow.querySelector('[role="combobox"]')).toBeNull();
     expect(row("llm").textContent).toContain("Add a model provider");
   });
 
@@ -1600,6 +1665,44 @@ describe("ModelSettingsPage", () => {
     );
     expect(chatgpt.querySelector("a")).toBeNull();
     expect(buttons(chatgpt)).toEqual([]);
+  });
+
+  it("explains when ChatGPT plan access needs a personal account", async () => {
+    state.chatgpt = {
+      supported: false,
+      supportReason: "requires_personal_scope",
+      connected: false,
+      reconnectRequired: false,
+      activeAccountId: null,
+      activeAccount: null,
+      accounts: [],
+      legacyRegistrationCleanupAvailable: false,
+    };
+    await render();
+
+    expect(row("chatgpt-subscription").textContent).toContain(
+      "Use ChatGPT plan access from a personal account. In local development, set access.autoCreateDefaultOrg to false before signing in.",
+    );
+    expect(buttons(row("chatgpt-subscription"))).toEqual([]);
+  });
+
+  it("explains when the account scope is still unresolved", async () => {
+    state.chatgpt = {
+      supported: false,
+      supportReason: "scope_unresolved",
+      connected: false,
+      reconnectRequired: false,
+      activeAccountId: null,
+      activeAccount: null,
+      accounts: [],
+      legacyRegistrationCleanupAvailable: false,
+    };
+    await render();
+
+    expect(row("chatgpt-subscription").textContent).toContain(
+      "The app couldn't confirm your account scope. Finish local setup, then reload settings.",
+    );
+    expect(buttons(row("chatgpt-subscription"))).toEqual([]);
   });
 
   it("saves Max iterations for admins and refuses a value out of range", async () => {

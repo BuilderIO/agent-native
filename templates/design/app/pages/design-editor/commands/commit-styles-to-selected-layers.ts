@@ -1,3 +1,4 @@
+import { keepsPixelGrid, roundGeometryStylesPx } from "@shared/canvas-math";
 import { buildCodeLayerProjection } from "@shared/code-layer";
 import { linkedComponentRootForNode } from "@shared/component-links";
 import type { InteractionState } from "@shared/interaction-states";
@@ -19,7 +20,6 @@ import {
   codeLayerNodeMatchesBridgeTarget,
   preferredCodeLayerSelector,
 } from "@/pages/design-editor/code-layer-state";
-import type { ResponsiveEditScope } from "@/pages/design-editor/command-types";
 import { getFreshActiveFileContent } from "@/pages/design-editor/editor-state";
 import {
   applyInteractionStateStyleCommit,
@@ -35,8 +35,6 @@ import {
 
 export interface CommitStylesToSelectedLayersArgs {
   activeCanvasSourceType?: "inline" | "localhost" | "fusion";
-  activeBreakpointUpperBoundPx: number | null;
-  activeBreakpointWidthStateRef: RefObject<number | undefined>;
   activeContent: string;
   activeFile: DesignFile;
   applyFileContentUpdate: (
@@ -79,7 +77,6 @@ export interface CommitStylesToSelectedLayersArgs {
   getProjectionContentForScreen?: (screenId: string) => string;
   lastLocalContentRef: RefObject<string | null>;
   latestActiveContentRef: RefObject<string | null>;
-  responsiveEditScopeRef: RefObject<ResponsiveEditScope>;
   selectedLayerTargetsRef: RefObject<SelectedLayerTarget[]>;
   selectedLayerIdsStateRef: RefObject<string[]>;
   reportLinkedEditUnavailable?: (
@@ -91,14 +88,11 @@ export interface CommitStylesToSelectedLayersArgs {
 export interface CapturedStyleTargetCommitOptions {
   capturedTargetIds: string[];
   interactionState?: InteractionState;
-  scope: { upperBoundPx: number | null; lowerBoundPx: number | null };
 }
 
 export function runCommitStylesToSelectedLayers(
   {
     activeCanvasSourceType,
-    activeBreakpointUpperBoundPx,
-    activeBreakpointWidthStateRef,
     activeContent,
     activeFile,
     applyFileContentUpdate,
@@ -110,7 +104,6 @@ export function runCommitStylesToSelectedLayers(
     getProjectionContentForScreen,
     lastLocalContentRef,
     latestActiveContentRef,
-    responsiveEditScopeRef,
     selectedLayerTargetsRef,
     selectedLayerIdsStateRef,
     reportLinkedEditUnavailable,
@@ -122,12 +115,22 @@ export function runCommitStylesToSelectedLayers(
   pendingUndoGestureId?: string,
 ) {
   if (!canEditDesign) return false;
-  const entries = Object.entries(styles).filter(
-    ([, value]) => value !== undefined,
+  const candidateTargets = targetsOverride ?? selectedLayerTargetsRef.current;
+  // One patch serves every target, so positions keep their precision only
+  // when every target sits in a block that leaves the pixel grid.
+  const offGrid = candidateTargets.every(
+    (target) =>
+      !keepsPixelGrid(target.elementInfo.positionContainingBlockTransform),
   );
+  const entries = Object.entries(
+    roundGeometryStylesPx(styles, {
+      containingBlockTransform: offGrid
+        ? candidateTargets[0]?.elementInfo.positionContainingBlockTransform
+        : undefined,
+    }),
+  ).filter(([, value]) => value !== undefined);
   if (entries.length === 0) return false;
   const effectiveLayerState = effectiveCodeLayerStateRef.current;
-  const candidateTargets = targetsOverride ?? selectedLayerTargetsRef.current;
   const targets = candidateTargets.filter(
     (target) =>
       !effectiveLayerState.lockedIds.has(target.fileId) &&
@@ -190,19 +193,7 @@ export function runCommitStylesToSelectedLayers(
   });
 
   if (includesLinkedTarget) {
-    const upperBoundPx = capturedOptions
-      ? capturedOptions.scope.upperBoundPx
-      : activeBreakpointUpperBoundPx;
-    const lowerBoundPx = capturedOptions
-      ? capturedOptions.scope.lowerBoundPx
-      : responsiveEditScopeRef.current === "only"
-        ? (activeBreakpointWidthStateRef.current ?? null)
-        : null;
-    if (
-      upperBoundPx !== null ||
-      lowerBoundPx !== null ||
-      capturedOptions?.interactionState
-    ) {
+    if (capturedOptions?.interactionState) {
       reportLinkedEditUnavailable?.("scope");
       return true;
     }
@@ -326,7 +317,6 @@ export function runCommitStylesToSelectedLayers(
           bridgeSourceIdForCodeLayerNode(node),
           capturedOptions.interactionState,
           Object.fromEntries(entries),
-          capturedOptions.scope.upperBoundPx,
         );
         return;
       }
@@ -337,14 +327,6 @@ export function runCommitStylesToSelectedLayers(
           property,
           value,
           source,
-          upperBoundPx: capturedOptions
-            ? capturedOptions.scope.upperBoundPx
-            : activeBreakpointUpperBoundPx,
-          lowerBoundPx: capturedOptions
-            ? capturedOptions.scope.lowerBoundPx
-            : responsiveEditScopeRef.current === "only"
-              ? activeBreakpointWidthStateRef.current
-              : null,
         });
         if (patch.result.status !== "applied") {
           if (capturedOptions) failedTarget = true;

@@ -1,9 +1,12 @@
+import { isThemeFamily, type ThemeFamily } from "./appearance/theme-family.js";
+import { normalizeApiBaseUrl } from "./shared/api-base-url.js";
 import { normalizeFrameworkRoutePrefix } from "./shared/framework-route-prefix.js";
 
 export const AGENT_NATIVE_CONFIG_VERSION = 1 as const;
 
 export type AgentNativeFirstRunOnboardingMode =
   | "off"
+  | "app"
   | "connect"
   | "connect-and-integrations";
 
@@ -14,6 +17,7 @@ export type AgentNativeFirstRunOnboardingSetting =
     });
 
 export interface AgentNativeOnboardingConfig {
+  /** "app" uses the AppProviders.firstRunOnboarding surface with the same eligibility gate. */
   firstRun?: AgentNativeFirstRunOnboardingSetting;
 }
 
@@ -34,6 +38,11 @@ export interface AgentNativeRuntimeConfig {
   database?: AgentNativeRuntimeDatabaseConfig;
   environment?: AgentNativeRuntimeEnvironmentConfig;
   frameworkRoutePrefix?: string;
+  /**
+   * Absolute URL of the app's server when the browser loads the UI from a
+   * different origin. Framework and `/api` requests go here with credentials.
+   */
+  apiBaseUrl?: string;
 }
 
 export type AgentNativeDeploymentEnvironment =
@@ -53,6 +62,7 @@ export type AgentNativeWorkspaceRootPage = "redirect" | "directory";
 
 export interface AgentNativeWorkspaceDeploymentConfig {
   appsDirectory?: string;
+  appInclude?: string[];
   authMode?: AgentNativeWorkspaceAuthMode;
   rootPage?: AgentNativeWorkspaceRootPage;
 }
@@ -74,6 +84,17 @@ export interface AgentNativeChangelogConfig {
   enabled?: boolean;
 }
 
+export type AgentNativeCommercialSurfaces = "show" | "hide";
+
+export interface AgentNativeBillingConfig {
+  /**
+   * `"hide"` removes credit units and amounts, plan upgrades, free-credit
+   * offers, and referral rewards from the shipped UI; spend in dollars and
+   * token counts still show. Defaults to `"show"`.
+   */
+  commercialSurfaces?: AgentNativeCommercialSurfaces;
+}
+
 export type AgentNativeHarnessRuntime =
   | "claude-code"
   | "codex"
@@ -86,6 +107,12 @@ export interface AgentNativeHarnessConfig {
 
 export type AgentNativeHarnessSetting = boolean | AgentNativeHarnessConfig;
 
+export interface AgentNativeThemeFamilyConfig {
+  families: ThemeFamily[];
+  defaultFamily?: ThemeFamily;
+  accountDefaultsByEmailDomain?: Record<string, ThemeFamily>;
+}
+
 export interface AgentNativeConfig {
   version?: typeof AGENT_NATIVE_CONFIG_VERSION;
   onboarding?: AgentNativeOnboardingConfig;
@@ -96,8 +123,20 @@ export interface AgentNativeConfig {
   instructions?: AgentNativeInstructionsConfig;
   translations?: AgentNativeTranslationsConfig;
   changelog?: AgentNativeChangelogConfig;
+  billing?: AgentNativeBillingConfig;
   harness?: AgentNativeHarnessSetting;
+  themeFamily?: AgentNativeThemeFamilyConfig;
+  /**
+   * Query params the app uses for its own state, such as `thread` for a Slack
+   * thread. A legacy `?thread=` or `?threadId=` chat link is not read from a
+   * param listed here.
+   */
+  appQueryParams?: string[];
 }
+
+type AgentNativeConfigEnvOverride = Omit<AgentNativeConfig, "themeFamily"> & {
+  themeFamily?: Partial<AgentNativeThemeFamilyConfig>;
+};
 
 export interface AgentNativeConfigContext {
   command: "serve" | "build";
@@ -158,6 +197,7 @@ const AGENT_NATIVE_CONFIG_ENV_NODES: readonly AgentNativeConfigEnvNode[] = [
     kind: "array",
   },
   { path: ["runtime", "frameworkRoutePrefix"], kind: "string" },
+  { path: ["runtime", "apiBaseUrl"], kind: "string" },
   { path: ["deployment"], kind: "object" },
   {
     path: ["deployment", "environment"],
@@ -176,8 +216,15 @@ const AGENT_NATIVE_CONFIG_ENV_NODES: readonly AgentNativeConfigEnvNode[] = [
   { path: ["translations", "locales"], kind: "array" },
   { path: ["changelog"], kind: "object" },
   { path: ["changelog", "enabled"], kind: "boolean" },
+  { path: ["billing"], kind: "object" },
+  { path: ["billing", "commercialSurfaces"], kind: "string" },
   { path: ["harness"], kind: "union" },
   { path: ["harness", "runtimes"], kind: "array" },
+  { path: ["themeFamily"], kind: "object" },
+  { path: ["themeFamily", "families"], kind: "array" },
+  { path: ["themeFamily", "defaultFamily"], kind: "string" },
+  { path: ["themeFamily", "accountDefaultsByEmailDomain"], kind: "object" },
+  { path: ["appQueryParams"], kind: "array" },
 ];
 
 function agentNativeConfigEnvSegment(segment: string): string {
@@ -205,6 +252,97 @@ function isAgentNativeConfigEnvKey(key: string): boolean {
     key === AGENT_NATIVE_CONFIG_ENV_PREFIX ||
     key.startsWith(`${AGENT_NATIVE_CONFIG_ENV_PREFIX}_`)
   );
+}
+
+function normalizeThemeFamilyConfig(
+  value: unknown,
+  source: string,
+): AgentNativeThemeFamilyConfig;
+function normalizeThemeFamilyConfig(
+  value: unknown,
+  source: string,
+  allowPartialFamilies: true,
+): Partial<AgentNativeThemeFamilyConfig>;
+function normalizeThemeFamilyConfig(
+  value: unknown,
+  source: string,
+  allowPartialFamilies = false,
+): AgentNativeThemeFamilyConfig | Partial<AgentNativeThemeFamilyConfig> {
+  if (!isRecord(value)) {
+    throw new Error(`${source} must be an object`);
+  }
+  if (value.families === undefined && !allowPartialFamilies) {
+    throw new Error(`${source}.families must be a non-empty array`);
+  }
+  if (
+    value.families !== undefined &&
+    (!Array.isArray(value.families) || value.families.length === 0)
+  ) {
+    throw new Error(`${source}.families must be a non-empty array`);
+  }
+
+  const families: ThemeFamily[] = [];
+  for (const family of (value.families ?? []) as unknown[]) {
+    if (!isThemeFamily(family)) {
+      throw new Error(
+        `${source}.families contains an unsupported theme family`,
+      );
+    }
+    if (!families.includes(family)) families.push(family);
+  }
+
+  const defaultFamily = value.defaultFamily;
+  if (defaultFamily !== undefined && !isThemeFamily(defaultFamily)) {
+    throw new Error(
+      `${source}.defaultFamily must be a registered theme family`,
+    );
+  }
+  if (
+    defaultFamily !== undefined &&
+    families.length > 0 &&
+    !families.includes(defaultFamily)
+  ) {
+    throw new Error(`${source}.defaultFamily must be included in families`);
+  }
+
+  let accountDefaultsByEmailDomain: Record<string, ThemeFamily> | undefined;
+  if (value.accountDefaultsByEmailDomain !== undefined) {
+    if (!isRecord(value.accountDefaultsByEmailDomain)) {
+      throw new Error(
+        `${source}.accountDefaultsByEmailDomain must be an object`,
+      );
+    }
+    accountDefaultsByEmailDomain = {};
+    for (const [rawDomain, family] of Object.entries(
+      value.accountDefaultsByEmailDomain,
+    )) {
+      const domain = rawDomain.trim().toLowerCase();
+      if (!domain || domain.includes("@")) {
+        throw new Error(
+          `${source}.accountDefaultsByEmailDomain keys must be email domains`,
+        );
+      }
+      if (!isThemeFamily(family)) {
+        throw new Error(
+          `${source}.accountDefaultsByEmailDomain values must be registered theme families`,
+        );
+      }
+      if (families.length > 0 && !families.includes(family)) {
+        throw new Error(
+          `${source}.accountDefaultsByEmailDomain values must be included in families`,
+        );
+      }
+      accountDefaultsByEmailDomain[domain] = family;
+    }
+  }
+
+  return {
+    ...(value.families === undefined ? {} : { families }),
+    ...(defaultFamily === undefined ? {} : { defaultFamily }),
+    ...(accountDefaultsByEmailDomain === undefined
+      ? {}
+      : { accountDefaultsByEmailDomain }),
+  };
 }
 
 function parseAgentNativeConfigJson(raw: string, key: string): unknown {
@@ -386,7 +524,7 @@ function assignAgentNativeConfigEnvFragment(
 
 export function readAgentNativeConfigEnv(
   env: Record<string, string | undefined>,
-): AgentNativeConfig {
+): AgentNativeConfigEnvOverride {
   const known = new Map<string, AgentNativeConfigEnvNode>();
   for (const node of AGENT_NATIVE_CONFIG_ENV_NODES) {
     for (const key of agentNativeConfigEnvKeys(node)) {
@@ -421,7 +559,24 @@ export function readAgentNativeConfigEnv(
     }
   }
 
-  return normalizeAgentNativeConfig(layer, "Agent-Native config environment");
+  const themeFamilyValue = layer.themeFamily;
+  if (themeFamilyValue === undefined) {
+    return normalizeAgentNativeConfig(layer, "Agent-Native config environment");
+  }
+
+  const configWithoutThemeFamily = { ...layer };
+  delete configWithoutThemeFamily.themeFamily;
+  return {
+    ...normalizeAgentNativeConfig(
+      configWithoutThemeFamily,
+      "Agent-Native config environment",
+    ),
+    themeFamily: normalizeThemeFamilyConfig(
+      themeFamilyValue,
+      "Agent-Native config environment.themeFamily",
+      true,
+    ),
+  };
 }
 
 export function normalizeAgentNativeConfig(
@@ -449,7 +604,10 @@ export function normalizeAgentNativeConfig(
   const instructionsValue = input.instructions;
   const translationsValue = input.translations;
   const changelogValue = input.changelog;
+  const billingValue = input.billing;
   const harnessValue = input.harness;
+  const themeFamilyValue = input.themeFamily;
+  const appQueryParamsValue = input.appQueryParams;
 
   const normalized: AgentNativeConfig = {
     ...(input.version === undefined
@@ -503,6 +661,22 @@ export function normalizeAgentNativeConfig(
     );
   }
 
+  if (appQueryParamsValue !== undefined) {
+    if (
+      !Array.isArray(appQueryParamsValue) ||
+      appQueryParamsValue.some(
+        (name) => typeof name !== "string" || !name.trim(),
+      )
+    ) {
+      throw new Error(
+        `${source}.appQueryParams must be an array of query param names`,
+      );
+    }
+    normalized.appQueryParams = [
+      ...new Set(appQueryParamsValue.map((name: string) => name.trim())),
+    ];
+  }
+
   if (translationsValue !== undefined) {
     normalized.translations = normalizeTranslationsConfig(
       translationsValue,
@@ -517,10 +691,24 @@ export function normalizeAgentNativeConfig(
     );
   }
 
+  if (billingValue !== undefined) {
+    normalized.billing = normalizeBillingConfig(
+      billingValue,
+      `${source}.billing`,
+    );
+  }
+
   if (harnessValue !== undefined) {
     normalized.harness = normalizeHarnessConfig(
       harnessValue,
       `${source}.harness`,
+    );
+  }
+
+  if (themeFamilyValue !== undefined) {
+    normalized.themeFamily = normalizeThemeFamilyConfig(
+      themeFamilyValue,
+      `${source}.themeFamily`,
     );
   }
 
@@ -529,12 +717,31 @@ export function normalizeAgentNativeConfig(
 
 export function mergeAgentNativeConfigs(
   base: AgentNativeConfig,
-  override: AgentNativeConfig,
+  override: AgentNativeConfigEnvOverride,
   options: {
     arrayStrategy?: "merge" | "replace";
   } = {},
 ): AgentNativeConfig {
   const arrayStrategy = options.arrayStrategy ?? "merge";
+  const themeFamilies = mergeStringLists(
+    base.themeFamily?.families,
+    override.themeFamily?.families,
+    arrayStrategy,
+  );
+  const inheritedThemeFamilyDefault = base.themeFamily?.defaultFamily;
+  const themeFamilyDefault =
+    override.themeFamily?.defaultFamily ??
+    (inheritedThemeFamilyDefault !== undefined &&
+    themeFamilies?.includes(inheritedThemeFamilyDefault)
+      ? inheritedThemeFamilyDefault
+      : undefined);
+  const accountDefaultsByEmailDomain = {
+    ...base.themeFamily?.accountDefaultsByEmailDomain,
+    ...override.themeFamily?.accountDefaultsByEmailDomain,
+  };
+  const hasAccountDefaultsByEmailDomain =
+    base.themeFamily?.accountDefaultsByEmailDomain !== undefined ||
+    override.themeFamily?.accountDefaultsByEmailDomain !== undefined;
 
   return {
     ...(base.version === undefined && override.version === undefined
@@ -598,6 +805,7 @@ export function mergeAgentNativeConfigs(
           }
         : undefined,
     badgeText: override.badgeText ?? base.badgeText,
+    appQueryParams: override.appQueryParams ?? base.appQueryParams,
     diagnostics:
       base.diagnostics || override.diagnostics
         ? {
@@ -634,16 +842,36 @@ export function mergeAgentNativeConfigs(
             ...override.changelog,
           }
         : undefined,
+    billing:
+      base.billing || override.billing
+        ? {
+            ...base.billing,
+            ...override.billing,
+          }
+        : undefined,
     harness: mergeHarnessSettings(
       base.harness,
       override.harness,
       arrayStrategy,
     ),
+    themeFamily:
+      base.themeFamily || override.themeFamily
+        ? normalizeThemeFamilyConfig(
+            {
+              families: themeFamilies,
+              defaultFamily: themeFamilyDefault,
+              ...(hasAccountDefaultsByEmailDomain
+                ? { accountDefaultsByEmailDomain }
+                : {}),
+            },
+            "merged Agent-Native config.themeFamily",
+          )
+        : undefined,
   };
 }
 
 export function resolveAgentNativeConfig(
-  input: AgentNativeConfigInput | undefined,
+  input: AgentNativeConfigInput | AgentNativeConfigEnvOverride | undefined,
   context: AgentNativeConfigContext,
 ): AgentNativeConfig {
   const value = typeof input === "function" ? input(context) : (input ?? {});
@@ -678,7 +906,9 @@ export function resolveFirstRunOnboardingMode(
 export function isFirstRunOnboardingModeActive(
   mode: AgentNativeFirstRunOnboardingMode | undefined,
 ): boolean {
-  return mode === "connect" || mode === "connect-and-integrations";
+  return (
+    mode === "app" || mode === "connect" || mode === "connect-and-integrations"
+  );
 }
 
 export const FIRST_RUN_ONBOARDING_ENV_OVERRIDE_KEY =
@@ -693,7 +923,7 @@ export function resolveEffectiveFirstRunOnboardingMode(
       envOverride === true ||
       (typeof envOverride === "string" &&
         ["1", "true"].includes(envOverride.trim().toLowerCase()));
-    return enabled ? "connect" : "off";
+    return enabled ? (configuredMode === "app" ? "app" : "connect") : "off";
   }
   if (
     configuredMode !== undefined &&
@@ -712,7 +942,7 @@ function normalizeFirstRunSetting(
   if (typeof value === "string") {
     if (!isFirstRunMode(value)) {
       throw new Error(
-        `${source} must be "off", "connect", or "connect-and-integrations"`,
+        `${source} must be "off", "app", "connect", or "connect-and-integrations"`,
       );
     }
     return value;
@@ -725,7 +955,7 @@ function normalizeFirstRunSetting(
   for (const [key, mode] of Object.entries(value)) {
     if (!isFirstRunMode(mode)) {
       throw new Error(
-        `${source}.${key} must be "off", "connect", or "connect-and-integrations"`,
+        `${source}.${key} must be "off", "app", "connect", or "connect-and-integrations"`,
       );
     }
     result[key] = mode;
@@ -748,6 +978,11 @@ function normalizeRuntimeConfig(
       `${source}.frameworkRoutePrefix`,
     );
   }
+  const apiBaseUrl = normalizeApiBaseUrl(
+    value.apiBaseUrl,
+    `${source}.apiBaseUrl`,
+  );
+  if (apiBaseUrl !== undefined) result.apiBaseUrl = apiBaseUrl;
   for (const section of ["auth", "database", "environment"] as const) {
     const sectionValue = value[section];
     if (sectionValue === undefined) continue;
@@ -802,6 +1037,16 @@ function normalizeDeploymentConfig(
       throw new Error(`${source}.workspace must be an object`);
     }
     const appsDirectory = workspace.appsDirectory;
+    const appInclude = workspace.appInclude;
+    if (
+      appInclude !== undefined &&
+      (!Array.isArray(appInclude) ||
+        !appInclude.every((value) => typeof value === "string"))
+    ) {
+      throw new Error(
+        `${source}.workspace.appInclude must be an array of strings`,
+      );
+    }
     const authMode = workspace.authMode;
     const rootPage = workspace.rootPage;
     if (appsDirectory !== undefined && typeof appsDirectory !== "string") {
@@ -834,6 +1079,7 @@ function normalizeDeploymentConfig(
               `${source}.workspace.appsDirectory`,
             ),
           }),
+      ...(appInclude === undefined ? {} : { appInclude }),
       ...(authMode === undefined ? {} : { authMode }),
       ...(rootPage === undefined ? {} : { rootPage }),
     };
@@ -922,6 +1168,26 @@ function normalizeChangelogConfig(
     throw new Error(`${source}.enabled must be a boolean`);
   }
   return value.enabled === undefined ? {} : { enabled: value.enabled };
+}
+
+function normalizeBillingConfig(
+  value: unknown,
+  source: string,
+): AgentNativeBillingConfig {
+  if (!isRecord(value)) {
+    throw new Error(`${source} must be an object`);
+  }
+  for (const key of Object.keys(value)) {
+    if (key !== "commercialSurfaces") {
+      throw new Error(`${source}.${key} is not a supported billing option`);
+    }
+  }
+  const commercialSurfaces = value.commercialSurfaces;
+  if (commercialSurfaces === undefined) return {};
+  if (commercialSurfaces !== "show" && commercialSurfaces !== "hide") {
+    throw new Error(`${source}.commercialSurfaces must be "show" or "hide"`);
+  }
+  return { commercialSurfaces };
 }
 
 function normalizeHarnessConfig(
@@ -1023,6 +1289,7 @@ function isFirstRunMode(
 ): value is AgentNativeFirstRunOnboardingMode {
   return (
     value === "off" ||
+    value === "app" ||
     value === "connect" ||
     value === "connect-and-integrations"
   );

@@ -1,3 +1,7 @@
+import {
+  COMMENT_QUOTE_CONTEXT_LENGTH as CONTEXT_LEN,
+  keepsQuoteContext,
+} from "@shared/comment-quote-anchor";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 
 export interface CommentTextAnchor {
@@ -6,8 +10,6 @@ export interface CommentTextAnchor {
   suffix: string;
   startOffset: number;
 }
-
-const CONTEXT_LEN = 32;
 
 interface TextSegment {
   textStart: number;
@@ -20,10 +22,29 @@ interface DocText {
   segments: TextSegment[];
 }
 
+// Documents are immutable, and every anchor and suggestion on a Page reads the
+// same one, so each document's text is built once per separator pair.
+const docTexts = new WeakMap<ProseMirrorNode, Map<string, DocText>>();
+
 export function buildDocText(
   doc: ProseMirrorNode,
   blockSeparator = "",
   hardBreakSeparator: "" | "\n" = "",
+): DocText {
+  const key = `${hardBreakSeparator}|${blockSeparator}`;
+  let built = docTexts.get(doc);
+  const known = built?.get(key);
+  if (known) return known;
+  const docText = computeDocText(doc, blockSeparator, hardBreakSeparator);
+  if (!built) docTexts.set(doc, (built = new Map()));
+  built.set(key, docText);
+  return docText;
+}
+
+function computeDocText(
+  doc: ProseMirrorNode,
+  blockSeparator: string,
+  hardBreakSeparator: "" | "\n",
 ): DocText {
   let text = "";
   let hasTextblock = false;
@@ -50,9 +71,24 @@ export function buildDocText(
   return { text, segments };
 }
 
-function offsetToPos(docText: DocText, offset: number): number | null {
+// Blocks' text runs together, so the offset where one block ends is also
+// where the next one starts. A quote starts in the block after, not at the
+// end of the one before: that would put a block later inserted between them
+// inside its highlight.
+function offsetToPos(
+  docText: DocText,
+  offset: number,
+  side: "start" | "end" = "end",
+): number | null {
   const { segments } = docText;
   if (segments.length === 0) return null;
+  if (side === "start") {
+    const seg = segments.find(
+      ({ textStart, length }) =>
+        offset >= textStart && offset < textStart + length,
+    );
+    if (seg) return seg.pmFrom + (offset - seg.textStart);
+  }
   for (const seg of segments) {
     if (offset >= seg.textStart && offset <= seg.textStart + seg.length) {
       return seg.pmFrom + (offset - seg.textStart);
@@ -66,9 +102,9 @@ function offsetToPos(docText: DocText, offset: number): number | null {
 export function resolveAnchorPoint(
   doc: ProseMirrorNode,
   anchor: {
-    prefix?: string;
-    suffix?: string;
-    startOffset?: number;
+    prefix?: string | undefined;
+    suffix?: string | undefined;
+    startOffset?: number | undefined;
   },
   blockSeparator = "",
   hardBreakSeparator: "" | "\n" = "",
@@ -181,9 +217,9 @@ export function resolveAnchor(
   doc: ProseMirrorNode,
   anchor: {
     quotedText: string | null;
-    prefix?: string;
-    suffix?: string;
-    startOffset?: number;
+    prefix?: string | undefined;
+    suffix?: string | undefined;
+    startOffset?: number | undefined;
   },
   blockSeparator = "",
   hardBreakSeparator: "" | "\n" = "",
@@ -195,40 +231,42 @@ export function resolveAnchor(
   const hay = docText.text;
   if (!hay.includes(quote)) return null;
 
-  const occurrences: number[] = [];
-  let idx = hay.indexOf(quote);
-  while (idx !== -1) {
-    occurrences.push(idx);
-    idx = hay.indexOf(quote, idx + Math.max(1, quote.length));
-    if (occurrences.length > 500) break;
-  }
-
-  let chosen = occurrences[0];
-  if (occurrences.length > 1) {
-    const prefix = anchor.prefix ?? "";
-    const suffix = anchor.suffix ?? "";
-    const target =
-      typeof anchor.startOffset === "number" ? anchor.startOffset : null;
-    let bestScore = -Infinity;
-    for (const start of occurrences) {
-      const before = hay.slice(Math.max(0, start - CONTEXT_LEN), start);
-      const after = hay.slice(
-        start + quote.length,
-        start + quote.length + CONTEXT_LEN,
-      );
-      let score =
-        commonSuffixLen(before, prefix) + commonPrefixLen(after, suffix);
-      if (target != null) {
-        score -= Math.min(CONTEXT_LEN, Math.abs(start - target) / 8);
-      }
-      if (score > bestScore) {
-        bestScore = score;
-        chosen = start;
-      }
+  const prefix = anchor.prefix ?? "";
+  const suffix = anchor.suffix ?? "";
+  const target =
+    typeof anchor.startOffset === "number" ? anchor.startOffset : null;
+  let chosen: number | null = null;
+  let bestScore = -Infinity;
+  // Every copy is scored, as the anchor follower on save scores them, so a
+  // comment's own copy is found however many copies come before it, and
+  // where copies overlap, as the second "aa" in "aaa" does.
+  for (
+    let start = hay.indexOf(quote);
+    start !== -1;
+    start = hay.indexOf(quote, start + 1)
+  ) {
+    const before = hay.slice(Math.max(0, start - CONTEXT_LEN), start);
+    const after = hay.slice(
+      start + quote.length,
+      start + quote.length + CONTEXT_LEN,
+    );
+    const matched = {
+      prefix: commonSuffixLen(before, prefix),
+      suffix: commonPrefixLen(after, suffix),
+    };
+    if (!keepsQuoteContext(anchor, matched)) continue;
+    let score = matched.prefix + matched.suffix;
+    if (target != null) {
+      score -= Math.min(CONTEXT_LEN, Math.abs(start - target) / 8);
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      chosen = start;
     }
   }
+  if (chosen == null) return null;
 
-  const from = offsetToPos(docText, chosen);
+  const from = offsetToPos(docText, chosen, "start");
   const to = offsetToPos(docText, chosen + quote.length);
   if (from == null || to == null || to <= from) return null;
   return { from, to };

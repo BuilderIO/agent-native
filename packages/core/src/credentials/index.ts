@@ -5,8 +5,11 @@ import {
   decryptSecretValue,
   isEncryptedSecretValue,
 } from "../secrets/crypto.js";
+import { AppSecretDecryptionError } from "../secrets/errors.js";
 import {
   deleteAppSecret,
+  isMissingAppSecretsTableError,
+  prefetchAppSecrets,
   readAppSecret,
   type SecretRef,
 } from "../secrets/storage.js";
@@ -20,7 +23,10 @@ import {
   isPersonalProviderPolicyKey,
   readOrgMemberRole,
 } from "../server/personal-provider-key-policy.js";
+import { getRequestContext } from "../server/request-context.js";
 import { getSetting, putSetting, deleteSetting } from "../settings/store.js";
+import { ForbiddenError } from "../sharing/errors.js";
+import { recordCredentialUse } from "./use-ledger.js";
 
 const SETTING_PREFIX = "credential:";
 
@@ -132,6 +138,7 @@ function orgCredentialSettingKey(orgId: string, key: string): string {
 
 async function readCredentialSetting(
   settingKey: string,
+  strictRef?: { scope: CredentialStorageScope; scopeId: string },
 ): Promise<string | undefined> {
   const setting = await getSetting(settingKey);
   if (!setting || typeof setting.value !== "string") return undefined;
@@ -140,8 +147,9 @@ async function readCredentialSetting(
   try {
     return decryptSecretValue(stored);
   } catch {
-    // Key rotated, corrupt, or tampered row — treat as not set rather than
-    // surfacing ciphertext or throwing into every credential lookup.
+    // Strict callers opted in to a typed unreadable distinction; the default
+    // path keeps treating a rotated/corrupt/tampered row as not set.
+    if (strictRef) throw new AppSecretDecryptionError(strictRef);
     return undefined;
   }
 }
@@ -153,10 +161,9 @@ async function readScopedAppSecret(
 ): Promise<string | undefined> {
   try {
     return (await readAppSecret({ key, scope, scopeId }))?.value;
-  } catch {
-    // Older databases may not have app_secrets yet. Keep the legacy
-    // credential store available while the table bootstraps.
-    return undefined;
+  } catch (error) {
+    if (isMissingAppSecretsTableError(error)) return undefined;
+    throw error;
   }
 }
 
@@ -169,14 +176,33 @@ async function readScopedAppSecret(
  */
 export async function resolveCredentialForScope(
   key: string,
-  ctx: CredentialContext & { scope: CredentialStorageScope },
+  ctx: CredentialContext & {
+    scope: CredentialStorageScope;
+    /**
+     * Strict opt-in for this exact scoped read. When `true`, an encrypted row
+     * whose decryption fails throws `AppSecretDecryptionError` instead of
+     * collapsing to `undefined`. Missing/non-string/plaintext rows are
+     * unchanged. Defaults to `false`.
+     */
+    throwOnUnreadable?: boolean;
+  },
 ): Promise<string | undefined> {
   if (!ctx?.userEmail) return undefined;
   if (ctx.scope === "org") {
     if (!ctx.orgId) return undefined;
-    return readCredentialSetting(orgCredentialSettingKey(ctx.orgId, key));
+    return readCredentialSetting(
+      orgCredentialSettingKey(ctx.orgId, key),
+      ctx.throwOnUnreadable === true
+        ? { scope: "org", scopeId: ctx.orgId }
+        : undefined,
+    );
   }
-  return readCredentialSetting(userCredentialSettingKey(ctx.userEmail, key));
+  return readCredentialSetting(
+    userCredentialSettingKey(ctx.userEmail, key),
+    ctx.throwOnUnreadable === true
+      ? { scope: "user", scopeId: ctx.userEmail.toLowerCase() }
+      : undefined,
+  );
 }
 
 /**
@@ -192,14 +218,22 @@ export async function resolveCredentialForScope(
 async function resolveEffectiveOrgId(
   ctx: CredentialContext,
 ): Promise<{ orgId: string | null; lookupFailed: boolean; cause?: unknown }> {
-  if (ctx.orgId) return { orgId: ctx.orgId, lookupFailed: false };
   try {
+    const delegated =
+      getRequestContext()?.a2aIdentityAssurance === "org-member";
+    if (ctx.orgId && !delegated)
+      return { orgId: ctx.orgId, lookupFailed: false };
     const { resolveOrgIdForEmail } = await import("../org/context.js");
+    const orgId = await resolveOrgIdForEmail(ctx.userEmail);
+    if (delegated && ctx.orgId && ctx.orgId !== orgId) {
+      throw new ForbiddenError();
+    }
     return {
-      orgId: await resolveOrgIdForEmail(ctx.userEmail),
+      orgId,
       lookupFailed: false,
     };
   } catch (cause) {
+    if (cause instanceof ForbiddenError) throw cause;
     return { orgId: null, lookupFailed: true, cause };
   }
 }
@@ -224,44 +258,96 @@ async function resolveEffectiveOrgId(
  *
  * Steps 3-5 use `ctx.orgId` when given, else the org resolved from
  * `ctx.userEmail` (see `resolveEffectiveOrgId`), and are skipped only when the
- * caller truly has no org. A membership lookup that could not be read throws
- * `CredentialStoreUnavailableError` instead of silently reporting the
- * credential as unset — "the store didn't answer" and "nothing is saved" are
- * different outcomes callers must not conflate.
+ * caller truly has no org. An unreadable membership lookup throws a typed
+ * credential-store failure instead of reporting the credential as unset.
  */
 export async function resolveCredentialDetailed(
   key: string,
   ctx: CredentialContext,
 ): Promise<ResolvedCredential | undefined> {
-  if (!ctx?.userEmail) return undefined;
-
-  // Stored but unused while the org restricts a member's provider keys.
-  const personalRestricted =
-    ctx.credentialScope !== "org" &&
-    isPersonalProviderPolicyKey(key) &&
-    (await isPersonalProviderKeyUseRestricted(
-      ctx.orgId
-        ? { email: ctx.userEmail, orgId: ctx.orgId }
-        : { email: ctx.userEmail },
-    ));
-
-  let personal: ResolvedCredential | undefined;
-  if (ctx.credentialScope !== "org" && !personalRestricted) {
-    const value =
-      (await readScopedAppSecret(key, "user", ctx.userEmail)) ??
-      (await resolveCredentialForScope(key, { ...ctx, scope: "user" }));
-    if (value) personal = { value, scope: "user", scopeId: ctx.userEmail };
+  let resolved: ResolvedCredential | undefined;
+  try {
+    resolved = await readCredentialDetailed(key, ctx);
+  } catch (error) {
+    recordCredentialUse({ kind: "unreadable", key });
+    throw error;
   }
+  recordCredentialUse({
+    kind: "stored",
+    key,
+    scope: resolved?.scope ?? null,
+    scopeId: resolved?.scopeId ?? null,
+  });
+  return resolved;
+}
+
+async function readCredentialDetailed(
+  key: string,
+  ctx: CredentialContext,
+): Promise<ResolvedCredential | undefined> {
+  if (!ctx?.userEmail) return undefined;
 
   if (ctx.credentialScope === "org" && !ctx.orgId) return undefined;
   const orgLookup = await resolveEffectiveOrgId(ctx);
-  // Before the personal answer: without the org, an owner's role is unknown.
-  assertCredentialStoreReadable(orgLookup);
-  const { orgId } = orgLookup;
-  // An owner or admin runs on the organization's credential ahead of their own.
-  if (personal && !(await readsOrgCredentialFirst(orgId, ctx.userEmail))) {
-    return personal;
+  if (orgLookup.lookupFailed) {
+    assertCredentialStoreReadable(orgLookup);
   }
+  const { orgId } = orgLookup;
+  await prefetchAppSecrets({
+    keys: [key],
+    scopes: [
+      ...(ctx.credentialScope === "org"
+        ? []
+        : [{ scope: "user" as const, scopeId: ctx.userEmail }]),
+      ...(orgId
+        ? [
+            { scope: "org" as const, scopeId: orgId },
+            { scope: "workspace" as const, scopeId: orgId },
+          ]
+        : []),
+      { scope: "workspace", scopeId: `solo:${ctx.userEmail}` },
+    ],
+  }).catch(() => undefined);
+
+  // Stored but unused while the org restricts a member's provider keys.
+  let personalRestricted = false;
+  if (ctx.credentialScope !== "org" && isPersonalProviderPolicyKey(key)) {
+    try {
+      personalRestricted = await isPersonalProviderKeyUseRestricted({
+        email: ctx.userEmail,
+        orgId,
+      });
+    } catch (cause) {
+      if (cause instanceof ForbiddenError) throw cause;
+      assertCredentialStoreReadable({ lookupFailed: true, cause });
+    }
+  }
+
+  let personal: ResolvedCredential | undefined;
+  let personalReadError: AppSecretDecryptionError | undefined;
+  if (ctx.credentialScope !== "org" && !personalRestricted) {
+    try {
+      const value =
+        (await readScopedAppSecret(key, "user", ctx.userEmail)) ??
+        (await resolveCredentialForScope(key, { ...ctx, scope: "user" }));
+      if (value) personal = { value, scope: "user", scopeId: ctx.userEmail };
+    } catch (error) {
+      if (!(error instanceof AppSecretDecryptionError)) throw error;
+      personalReadError = error;
+    }
+  }
+
+  // Usually role lookup is needed only when a personal value is available.
+  // An unreadable personal row also needs this check so it cannot mask an org
+  // credential that takes precedence for an owner or admin.
+  const orgCredentialFirst =
+    ctx.credentialScope !== "org" &&
+    Boolean(personal || personalReadError) &&
+    (await readsOrgCredentialFirst(orgId, ctx.userEmail));
+  // A member's own credential has precedence. If it cannot be read, do not
+  // silently run the request with a shared org credential instead.
+  if (personalReadError && !orgCredentialFirst) throw personalReadError;
+  if (personal && !orgCredentialFirst) return personal;
 
   if (orgId) {
     const orgSecret = await readScopedAppSecret(key, "org", orgId);
@@ -283,6 +369,7 @@ export async function resolveCredentialDetailed(
   }
 
   if (ctx.credentialScope === "org") return undefined;
+  if (personalReadError) throw personalReadError;
   if (personal) return personal;
 
   // Solo-workspace fallback: always checked, even when an org id was found
@@ -318,15 +405,27 @@ export async function resolveCredential(
  * Two distinct causes produce the same "the key is right there and it still
  * says it's missing" report:
  *
- *  - Non-interactive runs — integration/webhook deliveries, scheduled jobs,
- *    automations, and inbound A2A calls — resolve credentials as an owner
- *    identity rather than as the person who triggered them, so a teammate's
- *    Personal key is invisible to them even though the vault visibly holds it.
+ *  - The key exists only as teammates' Personal keys, which no one else's
+ *    run can read. The message names only that and the shared-key fix: who
+ *    reads the error (the run's own person, a job's other readers, a Slack
+ *    channel) and whether Settings lets a member save that key as Personal
+ *    are both unknown here, so "the integration did it" and "save your own"
+ *    are each wrong for some runs. The fix comes first, so a chat stop's
+ *    240-character headline keeps it.
  *  - The key is saved in a DIFFERENT organization the caller also belongs to.
  *    Credentials are per-organization, so gaining a second organization (or
  *    having `active-org-id` repointed at one) orphans every key synced under
  *    the first. Without this, the only symptom is a missing-env-var error that
- *    names the key rather than the org mismatch that actually caused it.
+ *    names the key rather than the org mismatch that actually caused it. Its
+ *    two fixes come first too, so the same headline keeps both. The
+ *    organization's name has no length limit, so it comes after both fixes,
+ *    where a long one is all the cut can drop.
+ *
+ * Neither message names the key before its fixes, since its name has no
+ * length limit either: both callers' sentence before it already names what's
+ * missing, and their "Tried:" list after it names the keys. When more than
+ * one key was tried, the message ends by naming the one it found, which that
+ * list can't show.
  *
  * SECURITY: both probes are bounded to organizations the caller is a member
  * of, report only the scope kind (and, for the cross-org case, the name of an
@@ -344,30 +443,45 @@ export async function describeCredentialScopeGap(
   ctx: CredentialContext,
 ): Promise<string | null> {
   if (!ctx?.userEmail) return null;
-  const orgLookup = await resolveEffectiveOrgId(ctx);
+  const requestContext = getRequestContext();
+  const isDelegatedOrgMember =
+    requestContext?.a2aIdentityAssurance === "org-member";
+  const delegatedEmail = requestContext?.userEmail?.trim().toLowerCase();
+  const delegatedOrgId = requestContext?.orgId?.trim();
+  if (
+    isDelegatedOrgMember &&
+    (!delegatedEmail ||
+      delegatedEmail !== ctx.userEmail.trim().toLowerCase() ||
+      !delegatedOrgId ||
+      (ctx.orgId && ctx.orgId.trim() !== delegatedOrgId))
+  ) {
+    return null;
+  }
+  const orgLookup = isDelegatedOrgMember
+    ? { orgId: delegatedOrgId!, lookupFailed: false }
+    : await resolveEffectiveOrgId(ctx);
   if (orgLookup.lookupFailed || !orgLookup.orgId) return null;
   const scopedCtx: CredentialContext = { ...ctx, orgId: orgLookup.orgId };
 
   for (const key of keys) {
+    const found = keys.length > 1 ? ` The saved key is ${key}.` : "";
     if (await hasForeignPersonalCredentialInOrg(key, scopedCtx)) {
       return (
-        `A "${key}" key is saved in this workspace with Personal scope. ` +
-        `Personal keys are readable only by their own owner's signed-in sessions, ` +
-        `and this run resolves credentials as the owner identity behind the ` +
-        `integration, job, or automation — so it needs "${key}" saved with ` +
-        `Workspace or Organization scope instead.`
+        `Ask an organization owner or admin to save it with Workspace or ` +
+        `Organization scope. This workspace has it only as a ` +
+        `Personal key, which works only for the member who saved it.${found}`
       );
     }
 
-    const holder = await findMemberOrgHoldingCredential(key, scopedCtx);
+    const holder = isDelegatedOrgMember
+      ? null
+      : await findMemberOrgHoldingCredential(key, scopedCtx);
     if (holder) {
+      const target = holder.name ? `"${holder.name}", where` : "one where";
       return (
-        `A "${key}" key is saved in the ${holder} organization, but this ` +
-        `request resolved to a different organization you also belong to. ` +
-        `Credentials are scoped per organization and are not shared between ` +
-        `them, so this is an organization mismatch rather than a missing key. ` +
-        `Either switch your active organization back to ${holder}, or save ` +
-        `"${key}" in the organization this request runs in.`
+        `Save it in this organization, or switch your active organization ` +
+        `to ${target} it's saved. Credentials aren't shared between ` +
+        `organizations.${found}`
       );
     }
   }
@@ -399,7 +513,7 @@ async function hasForeignPersonalCredentialInOrg(
 async function findMemberOrgHoldingCredential(
   key: string,
   ctx: CredentialContext,
-): Promise<string | null> {
+): Promise<{ name: string | null } | null> {
   try {
     const { rows } = await getDbExec().execute({
       sql: `SELECT o.name AS org_name
@@ -416,9 +530,9 @@ async function findMemberOrgHoldingCredential(
     });
     if (rows.length === 0) return null;
     const name = (rows[0] as { org_name?: unknown }).org_name;
-    return typeof name === "string" && name.trim()
-      ? `"${name.trim()}"`
-      : "another";
+    return {
+      name: typeof name === "string" && name.trim() ? name.trim() : null,
+    };
   } catch {
     return null;
   }
@@ -444,14 +558,22 @@ export async function saveCredential(
     if (!ctx.orgId) {
       throw new Error("saveCredential scope='org' requires orgId");
     }
-    await putSetting(orgCredentialSettingKey(ctx.orgId, key), {
-      value: encrypted,
-    });
+    await putSetting(
+      orgCredentialSettingKey(ctx.orgId, key),
+      {
+        value: encrypted,
+      },
+      { orgId: ctx.orgId },
+    );
     return;
   }
-  await putSetting(userCredentialSettingKey(ctx.userEmail, key), {
-    value: encrypted,
-  });
+  await putSetting(
+    userCredentialSettingKey(ctx.userEmail, key),
+    {
+      value: encrypted,
+    },
+    { owner: ctx.userEmail.trim().toLowerCase() },
+  );
 }
 
 /**
@@ -476,11 +598,15 @@ export async function deleteCredential(
     }
     await deleteAppSecret({ key, scope: "org", scopeId: ctx.orgId });
     await deleteAppSecret({ key, scope: "workspace", scopeId: ctx.orgId });
-    await deleteSetting(orgCredentialSettingKey(ctx.orgId, key));
+    await deleteSetting(orgCredentialSettingKey(ctx.orgId, key), {
+      orgId: ctx.orgId,
+    });
     return;
   }
   await deleteAppSecret({ key, scope: "user", scopeId: ctx.userEmail });
-  await deleteSetting(userCredentialSettingKey(ctx.userEmail, key));
+  await deleteSetting(userCredentialSettingKey(ctx.userEmail, key), {
+    owner: ctx.userEmail.trim().toLowerCase(),
+  });
   await deleteAppSecret({
     key,
     scope: "workspace",

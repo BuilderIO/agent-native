@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { getRequestOrgId } from "@agent-native/core/server/request-context";
 import {
   assertAccess,
@@ -9,6 +9,7 @@ import { and, desc, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { deckDataColumns } from "../server/lib/deck-list-columns.js";
 import {
   assertDeckWriteApplied,
   deckRevisionWhere,
@@ -53,7 +54,7 @@ function unlinkDeck(
       .update(schema.decks)
       .set({
         designSystemId: null,
-        data: JSON.stringify(data),
+        ...deckDataColumns(data),
         updatedAt: nextDeckRevision(deck.updatedAt),
       })
       .where(deckRevisionWhere(schema.decks, deckId, deck.updatedAt));
@@ -71,6 +72,8 @@ export default defineAction({
   schema: z.object({
     id: z.string().min(1).describe("Design system ID to delete"),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async ({ id }) => {
     const access = await assertAccess("design-system", id, "admin");
 

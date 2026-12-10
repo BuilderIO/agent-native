@@ -1,14 +1,26 @@
 import { AgentKitRunSlotBusyError } from "@agent-native/agentkit/client";
-import type { AgentSuggestion } from "@agent-native/agentkit/protocol";
+import {
+  parseAgentQueuedSubmissionReceipt,
+  type AgentRunOptions,
+  type AgentSubmissionReference,
+  type AgentQueuedSubmissionReceipt,
+  type AgentSuggestion,
+} from "@agent-native/agentkit/protocol";
 
 import type { ActionChatUIConfig } from "../../action-ui.js";
 import {
   AUTO_CONTINUE_OF_RUN_METADATA_KEY,
   CONTINUE_OF_RUN_METADATA_KEY,
 } from "../../agent/auto-continue.js";
-import type {
-  AgentChatStructuredContentPart,
-  AgentChatStructuredMessage,
+import {
+  AGENT_CALL_APPROVAL_WIDGET_KIND,
+  ASSISTANT_RUN_DURATION_METADATA_KEY,
+  normalizeAgentActionScope,
+  UNKNOWN_TOOL_ERROR_CODE,
+  type A2APeerApproval,
+  type AgentActionScope,
+  type AgentChatStructuredContentPart,
+  type AgentChatStructuredMessage,
 } from "../../agent/types.js";
 import type { AgentMcpAppPayload } from "../../mcp-client/app-result.js";
 import { RUN_NOT_STARTED_METADATA_KEY } from "../../shared/agent-chat-run-not-started.js";
@@ -22,11 +34,20 @@ import { agentChatStreamingUrl, agentNativePath } from "../api-path.js";
 import { CHAT_REQUEST_TOO_LARGE_MESSAGE } from "../error-format.js";
 import {
   appendMissingFinalResponseWarning,
+  clearAssistantDraftContent,
   findApprovalToolCallIndex,
+  hasFailedOrUnknownToolResult,
   type ContentPart,
   type SSEEvent,
 } from "../sse-event-processor.js";
+import { getUiLocale } from "../ui-locale.js";
 import { runOutcomeForCode, type ServerRunState } from "./run-outcome.js";
+import {
+  acceptedPromptForMetadata,
+  DEFAULT_TURN_SURFACE,
+  type TurnInitiator,
+  type TurnSubmittedReport,
+} from "./turn-submitted.js";
 
 export type { ServerRunState } from "./run-outcome.js";
 
@@ -57,6 +78,7 @@ export interface AgentChatRuntimeContentPartBase<
 > {
   readonly type: TType;
   readonly id?: string;
+  readonly omitFromPersistedHistory?: true;
   readonly metadata?: AgentChatRuntimeMetadata;
 }
 
@@ -153,7 +175,9 @@ export interface AgentChatRuntimeAttachment {
   readonly contentType?: string;
   readonly data?: string;
   readonly url?: string;
+  readonly referenceUrl?: string;
   readonly text?: string;
+  readonly omitted?: "inline-bytes" | "unsafe-url";
   readonly metadata?: AgentChatRuntimeMetadata;
 }
 
@@ -310,6 +334,9 @@ export interface AgentChatRuntimeSessionSnapshot extends AgentChatRuntimeSession
 export interface AgentChatRuntimeTurnInput {
   readonly prompt?: string;
   readonly messages?: readonly AgentChatRuntimeMessage[];
+  readonly submissionPayload?: unknown;
+  readonly options?: AgentRunOptions;
+  readonly references?: readonly AgentSubmissionReference[];
   readonly queuePromotion?: {
     readonly messageId: string;
     readonly claimId: string;
@@ -414,6 +441,11 @@ export interface AgentChatRuntimeMessageDoneEvent extends AgentChatRuntimeEventB
   readonly message: AgentChatRuntimeMessage;
 }
 
+/** Replaces a streaming message's content without finishing it. */
+export interface AgentChatRuntimeMessageReplaceEvent extends AgentChatRuntimeEventBase<"message-replace"> {
+  readonly message: AgentChatRuntimeMessage;
+}
+
 export interface AgentChatRuntimeToolStartEvent extends AgentChatRuntimeEventBase<"tool-start"> {
   readonly toolCall: AgentChatRuntimeToolCall;
 }
@@ -444,6 +476,8 @@ export interface AgentChatRuntimeApprovalRequestEvent extends AgentChatRuntimeEv
   readonly toolCallId?: AgentChatRuntimeToolCallId;
   readonly toolName?: string;
   readonly message: string;
+  /** The action wrote `message`, so it says what is being approved. */
+  readonly actionQuestion?: true;
   readonly input?: unknown;
   readonly allowPersistentApproval?: false;
   /** The server's approval row, when the agent-native store created one. */
@@ -724,6 +758,7 @@ export type AgentChatRuntimeKnownEvent =
   | AgentChatRuntimeMessageStartEvent
   | AgentChatRuntimeMessageDeltaEvent
   | AgentChatRuntimeMessageDoneEvent
+  | AgentChatRuntimeMessageReplaceEvent
   | AgentChatRuntimeToolStartEvent
   | AgentChatRuntimeToolDeltaEvent
   | AgentChatRuntimeToolDoneEvent
@@ -757,10 +792,20 @@ export interface AgentChatRuntimeTurn<
   TEvent extends AgentChatRuntimeEventBase = AgentChatRuntimeKnownEvent,
 > {
   readonly id?: AgentChatRuntimeTurnId;
+  /**
+   * The turn the server stored the run under (its `X-Turn-Id`), else the one
+   * the request carried; absent for a replay the server did not name the turn
+   * of. A continuation sends the turn it continues, and an approval resume
+   * runs under its pending approval's turn, so this is not always `id`.
+   */
+  readonly requestTurnId?: AgentChatRuntimeTurnId;
   readonly sessionId: AgentChatRuntimeSessionId;
   readonly runId?: string;
   readonly metadata?: AgentChatRuntimeMetadata;
+  readonly queuedSubmission?: AgentQueuedSubmissionReceipt;
   readonly events: AsyncIterable<TEvent>;
+  /** Close the local event stream without cancelling the underlying run. */
+  closeEvents?(): Promise<void> | void;
   cancel?(
     input?: AgentChatRuntimeCancelInput,
   ): Promise<AgentChatRuntimeCancelResult>;
@@ -777,6 +822,11 @@ export interface AgentChatRuntimeSubscribeInput {
   readonly after?: number;
   readonly metadata?: AgentChatRuntimeMetadata;
   readonly abortSignal?: AbortSignal;
+}
+
+export interface AgentChatRuntimeReadRunStateInput extends AgentChatRuntimeSubscribeInput {
+  /** Include the durable request id when checking whether a restored request is pending. */
+  readonly includePendingConnectionRequest?: boolean;
 }
 
 export interface AgentChatRuntimeResumeInput extends AgentChatRuntimeSubscribeInput {
@@ -841,7 +891,9 @@ export interface AgentChatRuntime<
    * that provides it owns run outcome: a closed `subscribe` stream is then only
    * a connection fact. Rejects when the record cannot be read.
    */
-  readRunState?(input: AgentChatRuntimeSubscribeInput): Promise<ServerRunState>;
+  readRunState?(
+    input: AgentChatRuntimeReadRunStateInput,
+  ): Promise<ServerRunState>;
   cancel?(
     input: AgentChatRuntimeCancelInput,
   ): Promise<AgentChatRuntimeCancelResult>;
@@ -878,7 +930,25 @@ export interface CreateHttpAgentChatRuntimeOptions<
     session: AgentChatRuntimeSessionSummary;
     turn: AgentChatRuntimeTurnInput;
     turnId: AgentChatRuntimeTurnId;
+    requestTurnId: AgentChatRuntimeTurnId;
   }) => unknown;
+  /** The turn id a turn's request carries; the runtime's own id by default. */
+  readonly requestTurnId?: (input: {
+    turn: AgentChatRuntimeTurnInput;
+    turnId: AgentChatRuntimeTurnId;
+  }) => AgentChatRuntimeTurnId;
+  /**
+   * Told once the endpoint accepts a turn, before its events are read. It is
+   * not awaited and anything it throws is ignored.
+   */
+  readonly onTurnAccepted?: (input: {
+    session: AgentChatRuntimeSessionSummary;
+    turn: AgentChatRuntimeTurnInput;
+    turnId: AgentChatRuntimeTurnId;
+    /** The turn the server stored the run under, as on the returned turn. */
+    requestTurnId: AgentChatRuntimeTurnId;
+    runId: string;
+  }) => void;
   /** Called at the final client boundary before a new turn reaches the endpoint. */
   readonly beforeStartTurn?: (input: {
     session: AgentChatRuntimeSessionSummary;
@@ -924,12 +994,16 @@ export interface CreateAgentNativeChatRuntimeOptions {
   readonly fetch?: FetchLike;
   readonly threadId?: string;
   readonly browserTabId?: string;
+  /** How much earlier tool work follow-up messages carry. Unset keeps 64 tool entries and 256 KiB. */
+  readonly historyLimits?: StructuredHistoryLimits;
   readonly surface?: "app" | "dev-frame" | "desktop";
   readonly mode?: "act" | "plan";
   readonly model?: string;
   readonly engine?: string;
   readonly effort?: ReasoningEffort;
   readonly scope?: unknown;
+  /** Requested action scope; captured once and authorized by the server. */
+  readonly actionScope?: AgentActionScope;
 }
 
 const DEFAULT_RUNTIME_CAPABILITIES: AgentChatRuntimeCapabilities = {
@@ -1207,17 +1281,29 @@ async function* streamResponseEvents<TEvent extends AgentChatRuntimeEventBase>(
         runId?: string;
       },
     ) => TEvent | readonly TEvent[] | null;
+    signal?: AbortSignal;
+    onEventSeq?: (seq: number | undefined) => void;
   },
 ): AsyncGenerator<TEvent> {
   const context = {
     sessionId: input.sessionId,
-    turnId: input.turnId,
-    runId: input.runId,
+    ...(input.turnId !== undefined ? { turnId: input.turnId } : {}),
+    ...(input.runId !== undefined ? { runId: input.runId } : {}),
   };
   const contentType = response.headers.get("content-type") ?? "";
   if (response.body && !contentType.includes("application/json")) {
     for await (const raw of readJsonEventStream(response.body)) {
-      for (const event of normalizeMappedEvents(input.mapEvent(raw, context))) {
+      if (input.signal?.aborted) return;
+      const seq = asRecord(raw)?.seq;
+      const eventSeq =
+        typeof seq === "number" && Number.isSafeInteger(seq) && seq >= 0
+          ? seq
+          : undefined;
+      const events = normalizeMappedEvents(input.mapEvent(raw, context));
+      if (events.length === 0) input.onEventSeq?.(eventSeq);
+      for (const [index, event] of events.entries()) {
+        if (input.signal?.aborted) return;
+        if (index === events.length - 1) input.onEventSeq?.(eventSeq);
         yield event;
       }
     }
@@ -1230,12 +1316,63 @@ async function* streamResponseEvents<TEvent extends AgentChatRuntimeEventBase>(
     input.sessionId,
     input.turnId,
   )) {
+    input.onEventSeq?.(undefined);
     for (const mapped of normalizeMappedEvents(
       input.mapEvent(event, context),
     )) {
       yield mapped;
     }
   }
+}
+
+/**
+ * The facts of a submission exist twice in one request: inside `submissionPayload`, and
+ * as the body's own `threadId` / message id / text / `references` / `options`. The
+ * server refuses a start when the two disagree, comparing them field by field and
+ * answering 400 "submissionPayload does not match this message"
+ * (packages/core/src/agent/production-agent.ts).
+ *
+ * That makes every layer that changes one side a guaranteed refusal rather than a
+ * merge: a transport wrapper that injects context patches `references` on the request
+ * and leaves the payload alone, and a queued message that is rebuilt before it is sent
+ * drifts the same way. Rather than asking each of those layers to remember to patch two
+ * copies, the payload the client sends is DERIVED from the body here — one copy, one
+ * value, and a wrapper's change reaches it because it changed the body.
+ *
+ * Only the cross-checked fields are taken from the body; anything else the payload
+ * carries (its metadata, its fingerprint) is left exactly as it was.
+ */
+export function submissionPayloadForRequest(
+  payload: unknown,
+  body: {
+    threadId: string;
+    agentKitMessageId?: string;
+    text: string;
+    references?: readonly unknown[];
+    options?: unknown;
+  },
+): unknown {
+  if (
+    payload === null ||
+    typeof payload !== "object" ||
+    Array.isArray(payload)
+  ) {
+    return payload;
+  }
+  const derived: Record<string, unknown> = {
+    ...(payload as Record<string, unknown>),
+    threadId: body.threadId,
+    text: body.text,
+  };
+  if (body.agentKitMessageId) derived.id = body.agentKitMessageId;
+  // The server compares `references ?? []` and `options ?? {}`, so an absent key and an
+  // empty one are the same fact: mirror the body exactly instead of inventing values.
+  if (body.references && body.references.length > 0) {
+    derived.references = body.references;
+  } else delete derived.references;
+  if (body.options === undefined) delete derived.options;
+  else derived.options = body.options;
+  return derived;
 }
 
 function defaultHttpRuntimeRequest(input: {
@@ -1250,6 +1387,9 @@ function defaultHttpRuntimeRequest(input: {
     prompt: input.turn.prompt,
     messages: input.turn.messages,
     attachments: input.turn.attachments,
+    submissionPayload: input.turn.submissionPayload,
+    options: input.turn.options,
+    references: input.turn.references,
     tools: input.turn.tools,
     model: input.turn.model,
     reasoningEffort: input.turn.reasoningEffort,
@@ -1331,6 +1471,12 @@ async function readHttpRuntimeError(response: Response): Promise<Error> {
       : payload && "activeRunId" in payload
         ? payload.activeRunId
         : nestedError?.activeRunId;
+  const submittedRunId =
+    data && "submittedRunId" in data
+      ? data.submittedRunId
+      : payload && "submittedRunId" in payload
+        ? payload.submittedRunId
+        : nestedError?.submittedRunId;
   const hasActiveRunId =
     (data !== null && "activeRunId" in data) ||
     (payload !== undefined && "activeRunId" in payload) ||
@@ -1341,7 +1487,12 @@ async function readHttpRuntimeError(response: Response): Promise<Error> {
   const runSlotBusy =
     status === 409 &&
     (explicitCode === "run_slot_busy" ||
-      (explicitCode === undefined && activeRunIdValue));
+      (explicitCode === "queued_message_already_submitted" &&
+        typeof submittedRunId === "string" &&
+        submittedRunId.length > 0) ||
+      (explicitCode === undefined &&
+        (activeRunIdValue ||
+          (typeof submittedRunId === "string" && submittedRunId.length > 0))));
   const errorCode =
     explicitCode ?? (runSlotBusy ? "run_slot_busy" : fallbackCode);
   const error = runSlotBusy
@@ -1349,11 +1500,17 @@ async function readHttpRuntimeError(response: Response): Promise<Error> {
         activeRunIdValue && typeof activeRunId === "string"
           ? activeRunId
           : undefined,
+        typeof submittedRunId === "string" && submittedRunId.length > 0
+          ? submittedRunId
+          : undefined,
       )
     : new Error(runtimeErrorMessage(text, response.status));
   Object.assign(error, {
     code: runSlotBusy ? "run_slot_busy" : errorCode,
     ...(hasActiveRunId ? { activeRunId } : {}),
+    ...(typeof submittedRunId === "string" && submittedRunId.length > 0
+      ? { submittedRunId }
+      : {}),
     ...(data?.details === undefined &&
     payload?.details === undefined &&
     nestedError?.details === undefined
@@ -1372,12 +1529,17 @@ async function readHttpRuntimeError(response: Response): Promise<Error> {
 }
 
 /**
- * A turn that failed to start keeps its id: the server records a turn it
- * refused under that id, and the client reports the failure with it.
+ * A turn that failed to start keeps its ids: the server records a turn it
+ * refused under the request's turn id, and the client reports the failure
+ * with both.
  */
-function withTurnId(error: unknown, turnId: string): unknown {
+function withTurnId(
+  error: unknown,
+  turnId: string,
+  requestTurnId: string,
+): unknown {
   if (error !== null && typeof error === "object" && !("turnId" in error)) {
-    Object.assign(error, { turnId });
+    Object.assign(error, { turnId, requestTurnId });
   }
   return error;
 }
@@ -1438,6 +1600,7 @@ export function createHttpAgentChatRuntime<
       turn: AgentChatRuntimeTurnInput,
     ): Promise<AgentChatRuntimeTurn<TEvent>> => {
       const turnId = turn.queuePromotion?.turnId ?? createRuntimeId("turn");
+      const requestTurnId = options.requestTurnId?.({ turn, turnId }) ?? turnId;
       const { controller, cleanup } = createAbortController(turn.abortSignal);
       latestTurn = turn;
       previousTurns.set(turnId, turn);
@@ -1460,8 +1623,17 @@ export function createHttpAgentChatRuntime<
           credentials: options.credentials,
           body: JSON.stringify(
             options.mapRequest
-              ? options.mapRequest({ session: summary, turn, turnId })
-              : defaultHttpRuntimeRequest({ session: summary, turn, turnId }),
+              ? options.mapRequest({
+                  session: summary,
+                  turn,
+                  turnId,
+                  requestTurnId,
+                })
+              : defaultHttpRuntimeRequest({
+                  session: summary,
+                  turn,
+                  turnId: requestTurnId,
+                }),
           ),
           signal: controller.signal,
         });
@@ -1470,7 +1642,7 @@ export function createHttpAgentChatRuntime<
         if (!isRetryableRuntimeFailure(error)) {
           forgetTurnContext(turnId, turn);
         }
-        throw withTurnId(error, turnId);
+        throw withTurnId(error, turnId, requestTurnId);
       }
       if (!response.ok) {
         cleanup();
@@ -1478,10 +1650,88 @@ export function createHttpAgentChatRuntime<
         if (!isRetryableRuntimeFailure(error)) {
           forgetTurnContext(turnId, turn);
         }
-        throw withTurnId(error, turnId);
+        throw withTurnId(error, turnId, requestTurnId);
+      }
+
+      if (response.status === 202) {
+        let queuedSubmission: AgentQueuedSubmissionReceipt;
+        try {
+          if (
+            !response.headers
+              .get("Content-Type")
+              ?.toLowerCase()
+              .includes("application/json")
+          ) {
+            throw new TypeError("Expected a JSON queued submission receipt.");
+          }
+          queuedSubmission = parseAgentQueuedSubmissionReceipt(
+            await response.json(),
+          );
+          const submission = asRecord(turn.submissionPayload);
+          const expectedThreadId = summary.threadId ?? sessionId;
+          if (
+            queuedSubmission.message.threadId !== expectedThreadId ||
+            (typeof submission?.id === "string" &&
+              queuedSubmission.message.id !== submission.id)
+          ) {
+            throw new TypeError(
+              "The queued submission receipt does not match this session turn.",
+            );
+          }
+        } catch (cause) {
+          cleanup();
+          throw withTurnId(
+            Object.assign(
+              new Error(
+                cause instanceof Error
+                  ? `Invalid queued submission response: ${cause.message}`
+                  : "Invalid queued submission response.",
+                { cause },
+              ),
+              {
+                code: "invalid_queued_submission_response",
+                status: response.status,
+                retryable: true,
+              },
+            ),
+            turnId,
+            requestTurnId,
+          );
+        }
+        cleanup();
+        forgetTurnContext(turnId, turn);
+        return {
+          id: turnId,
+          sessionId,
+          queuedSubmission,
+          events: (async function* () {})(),
+        };
       }
 
       const runId = response.headers.get("X-Run-Id") ?? undefined;
+      const replay = response.headers.get("X-Dispatch-Mode") === "replay";
+      // The server can store the run under another turn than the one asked
+      // for: an approval resume runs under its pending approval's turn. A
+      // replay streams a run an earlier request started, so without the
+      // server's turn its turn is unknown, not this request's.
+      const storedTurnId = response.headers.get("X-Turn-Id") || undefined;
+      const runTurnId = storedTurnId ?? (replay ? undefined : requestTurnId);
+      try {
+        // A replay streams a turn the server already finished, and a stream
+        // with no run id is a refusal (no model connected), not new work.
+        if (runId && !replay) {
+          options.onTurnAccepted?.({
+            session: summary,
+            turn,
+            turnId,
+            requestTurnId: storedTurnId ?? requestTurnId,
+            runId,
+          });
+        }
+      } catch {
+        // coercion-ok: an observer of a started turn must not stop it.
+      }
+      let shownThroughSeq: number | undefined = -1;
       const events = (async function* () {
         let retryableFailure = false;
         try {
@@ -1490,6 +1740,11 @@ export function createHttpAgentChatRuntime<
             turnId,
             runId,
             mapEvent,
+            signal: controller.signal,
+            onEventSeq: (seq) => {
+              if (seq !== undefined) shownThroughSeq = seq;
+              else if (shownThroughSeq === -1) shownThroughSeq = undefined;
+            },
           })) {
             if (event.type === "error") {
               retryableFailure = isRetryableRuntimeFailure(event);
@@ -1509,14 +1764,21 @@ export function createHttpAgentChatRuntime<
           cleanup();
         }
       })();
+      const closeEvents = () => {
+        controller.abort();
+        cleanup();
+      };
 
       return {
         id: turnId,
+        requestTurnId: runTurnId,
         sessionId,
         runId,
         events,
+        closeEvents,
         cancel: async (cancelInput) => {
-          controller.abort();
+          const shownThrough = shownThroughSeq;
+          closeEvents();
           if (!options.cancelEndpoint) return { status: "cancelled" };
           const endpoint =
             typeof options.cancelEndpoint === "function"
@@ -1545,6 +1807,9 @@ export function createHttpAgentChatRuntime<
               runId,
               reason: cancelInput?.reason ?? "user",
               metadata: cancelInput?.metadata,
+              ...(shownThrough !== undefined
+                ? { shownThroughSeq: shownThrough }
+                : {}),
             }),
             signal: cancelInput?.abortSignal,
           });
@@ -1843,6 +2108,19 @@ function isUnstartedNativeHistoryMessage(
   return custom?.[RUN_NOT_STARTED_METADATA_KEY] === true;
 }
 
+function isOmittedFromPersistedHistory(
+  message: AgentChatRuntimeMessage,
+): boolean {
+  if (message.role !== "assistant") return false;
+  const custom = asRecord(asRecord(message.metadata)?.custom);
+  return (
+    custom?.omitFromPersistedHistory === true ||
+    message.content.some(
+      (part) => asRecord(part)?.omitFromPersistedHistory === true,
+    )
+  );
+}
+
 function nativeHistorySourceMessages(
   messages: readonly AgentChatRuntimeMessage[] | undefined,
   currentPrompt: string,
@@ -1856,15 +2134,20 @@ function nativeHistorySourceMessages(
     if (!currentPrompt.trim()) {
       currentPromptMessageIndex = index;
     } else {
-      const match = runtimeMessageTextMatches(message, currentPrompt);
+      const match = runtimeMessageTextMatches(
+        message,
+        currentPrompt,
+        DEFAULT_STRUCTURED_HISTORY_LIMITS,
+      );
       if (match.matches || !match.complete) currentPromptMessageIndex = index;
     }
     break;
   }
   return source.filter(
     (message, index) =>
-      index === currentPromptMessageIndex ||
-      !isUnstartedNativeHistoryMessage(message),
+      !isOmittedFromPersistedHistory(message) &&
+      (index === currentPromptMessageIndex ||
+        !isUnstartedNativeHistoryMessage(message)),
   );
 }
 
@@ -1929,7 +2212,11 @@ function priorNativeHistoryMessages(
     if (!currentPrompt.trim()) {
       currentPromptMessageIndex = index;
     } else {
-      const match = runtimeMessageTextMatches(message, currentPrompt);
+      const match = runtimeMessageTextMatches(
+        message,
+        currentPrompt,
+        DEFAULT_STRUCTURED_HISTORY_LIMITS,
+      );
       if (match.matches || !match.complete) currentPromptMessageIndex = index;
     }
     break;
@@ -1972,6 +2259,7 @@ export function loadedSkillSlugsFromMessages(
   const slugByCallId = new Map<string, string>();
   const loaded: string[] = [];
   for (const message of messages ?? []) {
+    if (isOmittedFromPersistedHistory(message)) continue;
     for (const part of message.content) {
       if (part.type === "tool-call" && part.toolName === "docs-search") {
         const slug = (part.input as { slug?: unknown } | undefined)?.slug;
@@ -1997,40 +2285,109 @@ const MAX_TOOL_HISTORY_SERIALIZATION_DEPTH = 512;
 const MAX_TOOL_HISTORY_CALLS = 64;
 const MAX_ADDED_TOOL_HISTORY_BYTES = 256 * 1024;
 const MAX_TOOL_HISTORY_RESULT_SUMMARY_BYTES = 4 * 1024;
-const MAX_STRUCTURED_HISTORY_TOOL_SOURCE_PARTS = MAX_TOOL_HISTORY_CALLS * 2;
-const MAX_STRUCTURED_HISTORY_TEXT_SOURCE_PARTS = MAX_TOOL_HISTORY_CALLS * 2;
 const MAX_STRUCTURED_HISTORY_IMAGE_REFERENCES = 6;
 const MAX_STRUCTURED_HISTORY_SOURCE_MESSAGES = 1024;
 const MAX_STRUCTURED_HISTORY_PINNED_PROMPT_PARTS =
   MAX_STRUCTURED_HISTORY_SOURCE_MESSAGES;
-const MAX_STRUCTURED_HISTORY_SOURCE_PARTS =
-  MAX_STRUCTURED_HISTORY_TOOL_SOURCE_PARTS +
-  MAX_STRUCTURED_HISTORY_TEXT_SOURCE_PARTS +
-  MAX_STRUCTURED_HISTORY_IMAGE_REFERENCES +
-  MAX_STRUCTURED_HISTORY_PINNED_PROMPT_PARTS;
 const MAX_PINNED_PRIOR_USER_PROMPT_CHARS = 16 * 1024;
 /** Above every other candidate, so the byte budget drops pinned asks last. */
 const PINNED_USER_PROMPT_TEXT_PRIORITY = 4;
-const MAX_STRUCTURED_HISTORY_SOURCE_SCAN_STEPS =
-  MAX_STRUCTURED_HISTORY_SOURCE_PARTS * 4;
+
+/**
+ * How much earlier tool work a follow-up message carries. Unset fields keep
+ * the defaults: 64 tool entries, 256 KiB in total, and 64 KiB per value.
+ */
+export interface StructuredHistoryLimits {
+  /** Most tool calls (with their results) carried into a follow-up message. */
+  readonly maxToolCalls?: number;
+  /** Most bytes of tool calls, results and text carried into a follow-up message. */
+  readonly maxBytes?: number;
+  /** Largest single tool input or result kept whole; larger ones are replaced by a short omission note. */
+  readonly maxValueBytes?: number;
+}
+
+interface ResolvedStructuredHistoryLimits {
+  maxToolCalls: number;
+  maxAddedBytes: number;
+  maxValueBytes: number;
+  toolSourceParts: number;
+  textSourceParts: number;
+  sourceScanSteps: number;
+}
+
+function positiveWholeNumber(
+  value: number | undefined,
+  fallback: number,
+): number {
+  return typeof value === "number" && Number.isSafeInteger(value) && value >= 1
+    ? value
+    : fallback;
+}
+
+export function resolveStructuredHistoryLimits(
+  configured?: StructuredHistoryLimits,
+): ResolvedStructuredHistoryLimits {
+  const maxToolCalls = positiveWholeNumber(
+    configured?.maxToolCalls,
+    MAX_TOOL_HISTORY_CALLS,
+  );
+  const maxAddedBytes = positiveWholeNumber(
+    configured?.maxBytes,
+    MAX_ADDED_TOOL_HISTORY_BYTES,
+  );
+  const maxValueBytes = Math.min(
+    positiveWholeNumber(
+      configured?.maxValueBytes,
+      MAX_TOOL_HISTORY_VALUE_BYTES,
+    ),
+    maxAddedBytes,
+  );
+  const toolSourceParts = maxToolCalls * 2;
+  const textSourceParts = maxToolCalls * 2;
+  return {
+    maxToolCalls,
+    maxAddedBytes,
+    maxValueBytes,
+    toolSourceParts,
+    textSourceParts,
+    sourceScanSteps:
+      (toolSourceParts +
+        textSourceParts +
+        MAX_STRUCTURED_HISTORY_IMAGE_REFERENCES +
+        MAX_STRUCTURED_HISTORY_PINNED_PROMPT_PARTS) *
+      4,
+  };
+}
+
+const DEFAULT_STRUCTURED_HISTORY_LIMITS = resolveStructuredHistoryLimits();
 const TOOL_INPUT_OMISSION_TEXT =
   "Tool input omitted from history because it could not be serialized.";
-const TOOL_INPUT_SIZE_OMISSION_TEXT =
-  "Tool input omitted from history because it exceeds 64 KiB.";
+
 const TOOL_RESULT_OMISSION_TEXT =
   "Tool result omitted from history because it could not be serialized.";
-const TOOL_RESULT_SIZE_OMISSION_TEXT =
-  "Tool result omitted from history because it exceeds 64 KiB.";
+
 const TOOL_INPUT_WORK_LIMIT_OMISSION_TEXT =
   "Tool input omitted from history because serialization exceeded its work limit.";
 const TOOL_RESULT_WORK_LIMIT_OMISSION_TEXT =
   "Tool result omitted from history because serialization exceeded its work limit.";
-const TOOL_CALL_METADATA_OMISSION_TEXT =
-  "Tool call omitted from history because its ID or name exceeds 64 KiB.";
-const TOOL_RESULT_METADATA_OMISSION_TEXT =
-  "Tool result omitted from history because its ID or name exceeds 64 KiB.";
-const TOOL_HISTORY_OMISSION_TEXT =
-  "Some history was omitted to keep structured history within 256 KiB and 64 tool entries.";
+
+function formatHistoryBytes(bytes: number): string {
+  return bytes % 1024 === 0 ? `${bytes / 1024} KiB` : `${bytes} bytes`;
+}
+const toolInputSizeOmissionText = (limits: ResolvedStructuredHistoryLimits) =>
+  `Tool input omitted from history because it exceeds ${formatHistoryBytes(limits.maxValueBytes)}.`;
+const toolResultSizeOmissionText = (limits: ResolvedStructuredHistoryLimits) =>
+  `Tool result omitted from history because it exceeds ${formatHistoryBytes(limits.maxValueBytes)}.`;
+const toolCallMetadataOmissionText = (
+  limits: ResolvedStructuredHistoryLimits,
+) =>
+  `Tool call omitted from history because its ID or name exceeds ${formatHistoryBytes(limits.maxValueBytes)}.`;
+const toolResultMetadataOmissionText = (
+  limits: ResolvedStructuredHistoryLimits,
+) =>
+  `Tool result omitted from history because its ID or name exceeds ${formatHistoryBytes(limits.maxValueBytes)}.`;
+const toolHistoryOmissionText = (limits: ResolvedStructuredHistoryLimits) =>
+  `Some history was omitted to keep structured history within ${formatHistoryBytes(limits.maxAddedBytes)} and ${limits.maxToolCalls} tool entries.`;
 
 type StructuredToolHistoryPart = AgentChatStructuredMessage["content"][number];
 type StructuredToolCallPart = Extract<
@@ -2079,6 +2436,7 @@ function structuredHistoryProjection(
   optionalParts: Set<StructuredToolHistoryPart>,
   retainedParts: Set<StructuredToolHistoryPart>,
   sourceHistoryOmitted: boolean,
+  limits: ResolvedStructuredHistoryLimits,
 ): AgentChatStructuredMessage[] {
   const projection: AgentChatStructuredMessage[] = [];
   let omittedHistory = sourceHistoryOmitted;
@@ -2096,7 +2454,7 @@ function structuredHistoryProjection(
   if (omittedHistory) {
     projection.push({
       role: "assistant",
-      content: [{ type: "text", text: TOOL_HISTORY_OMISSION_TEXT }],
+      content: [{ type: "text", text: toolHistoryOmissionText(limits) }],
     });
   }
   return projection;
@@ -2105,14 +2463,12 @@ function structuredHistoryProjection(
 function structuredHistoryPartByteCost(
   role: "user" | "assistant",
   part: StructuredToolHistoryPart,
+  limits: ResolvedStructuredHistoryLimits,
 ): number {
   // Treat each part as a standalone message so the sum bounds grouped output.
-  const serialization = boundedJsonStringify(
-    part,
-    MAX_ADDED_TOOL_HISTORY_BYTES,
-  );
+  const serialization = boundedJsonStringify(part, limits.maxAddedBytes);
   if (serialization.status !== "serialized") {
-    return MAX_ADDED_TOOL_HISTORY_BYTES + 1;
+    return limits.maxAddedBytes + 1;
   }
   const envelopeBytes = new TextEncoder().encode(
     JSON.stringify([{ role, content: [] }]),
@@ -2125,14 +2481,17 @@ function structuredHistoryPartByteCost(
 
 function structuredToolHistoryCandidateByteCost(
   candidate: StructuredToolHistoryCandidate,
+  limits: ResolvedStructuredHistoryLimits,
 ): number {
   return (
     candidate.assistantParts.reduce(
-      (bytes, part) => bytes + structuredHistoryPartByteCost("assistant", part),
+      (bytes, part) =>
+        bytes + structuredHistoryPartByteCost("assistant", part, limits),
       0,
     ) +
     candidate.resultParts.reduce(
-      (bytes, part) => bytes + structuredHistoryPartByteCost("user", part),
+      (bytes, part) =>
+        bytes + structuredHistoryPartByteCost("user", part, limits),
       0,
     )
   );
@@ -2207,10 +2566,11 @@ function assertApprovedToolHistory(
 
 function structuredTextHistoryCandidateByteCost(
   candidate: StructuredTextHistoryCandidate,
+  limits: ResolvedStructuredHistoryLimits,
 ): number {
   return candidate.parts.reduce(
     (bytes, part) =>
-      bytes + structuredHistoryPartByteCost(candidate.role, part),
+      bytes + structuredHistoryPartByteCost(candidate.role, part, limits),
     0,
   );
 }
@@ -2264,10 +2624,12 @@ function jsonStringByteLengthWithinLimit(
   return bytes;
 }
 
-function exceedsToolHistoryValueLimit(value: string): boolean {
+function exceedsToolHistoryValueLimit(
+  value: string,
+  limits: ResolvedStructuredHistoryLimits,
+): boolean {
   return (
-    jsonStringByteLengthWithinLimit(value, MAX_TOOL_HISTORY_VALUE_BYTES) ===
-    undefined
+    jsonStringByteLengthWithinLimit(value, limits.maxValueBytes) === undefined
   );
 }
 
@@ -2495,11 +2857,12 @@ function boundedJsonStringify(
 
 function toolInputForStructuredHistory(
   input: unknown,
-  maxBytes = MAX_TOOL_HISTORY_VALUE_BYTES,
+  maxBytes: number,
+  limits: ResolvedStructuredHistoryLimits,
 ): { input: unknown } | { omissionText: string } {
   const serialization = boundedJsonStringify(input, maxBytes);
   if (serialization.status === "too-large") {
-    return { omissionText: TOOL_INPUT_SIZE_OMISSION_TEXT };
+    return { omissionText: toolInputSizeOmissionText(limits) };
   }
   if (serialization.status === "too-complex") {
     return { omissionText: TOOL_INPUT_WORK_LIMIT_OMISSION_TEXT };
@@ -2512,7 +2875,8 @@ function toolInputForStructuredHistory(
 
 function toolResultOmissionWithSummary(
   omissionText: string,
-  resultText?: string,
+  resultText: string | undefined,
+  limits: ResolvedStructuredHistoryLimits,
 ): string {
   if (
     !resultText ||
@@ -2525,12 +2889,13 @@ function toolResultOmissionWithSummary(
     return omissionText;
   }
   const content = `${omissionText}\n${resultText}`;
-  return exceedsToolHistoryValueLimit(content) ? omissionText : content;
+  return exceedsToolHistoryValueLimit(content, limits) ? omissionText : content;
 }
 
 function toolResultForStructuredHistory(
   result: unknown,
-  resultText?: string,
+  resultText: string | undefined,
+  limits: ResolvedStructuredHistoryLimits,
 ): string {
   let content: string;
   if (result === undefined) {
@@ -2539,26 +2904,26 @@ function toolResultForStructuredHistory(
     if (typeof result === "string") {
       content = result;
     } else {
-      const serialization = boundedJsonStringify(
-        result,
-        MAX_TOOL_HISTORY_VALUE_BYTES,
-      );
+      const serialization = boundedJsonStringify(result, limits.maxValueBytes);
       if (serialization.status === "too-large") {
         return toolResultOmissionWithSummary(
-          TOOL_RESULT_SIZE_OMISSION_TEXT,
+          toolResultSizeOmissionText(limits),
           resultText,
+          limits,
         );
       }
       if (serialization.status === "too-complex") {
         return toolResultOmissionWithSummary(
           TOOL_RESULT_WORK_LIMIT_OMISSION_TEXT,
           resultText,
+          limits,
         );
       }
       if (serialization.status === "unserializable") {
         return toolResultOmissionWithSummary(
           TOOL_RESULT_OMISSION_TEXT,
           resultText,
+          limits,
         );
       }
       content = serialization.serialized;
@@ -2566,33 +2931,39 @@ function toolResultForStructuredHistory(
     if (result !== undefined && resultText) {
       const contentBytes = jsonStringByteLengthWithinLimit(
         content,
-        MAX_TOOL_HISTORY_VALUE_BYTES,
+        limits.maxValueBytes,
       );
       const resultTextBytes = jsonStringByteLengthWithinLimit(
         resultText,
-        MAX_TOOL_HISTORY_VALUE_BYTES,
+        limits.maxValueBytes,
       );
       if (
         contentBytes === undefined ||
         resultTextBytes === undefined ||
-        contentBytes + resultTextBytes > MAX_TOOL_HISTORY_VALUE_BYTES
+        contentBytes + resultTextBytes > limits.maxValueBytes
       ) {
         return toolResultOmissionWithSummary(
-          TOOL_RESULT_SIZE_OMISSION_TEXT,
+          toolResultSizeOmissionText(limits),
           resultText,
+          limits,
         );
       }
       content = `${content}\n${resultText}`;
     }
-    if (exceedsToolHistoryValueLimit(content)) {
+    if (exceedsToolHistoryValueLimit(content, limits)) {
       return toolResultOmissionWithSummary(
-        TOOL_RESULT_SIZE_OMISSION_TEXT,
+        toolResultSizeOmissionText(limits),
         resultText,
+        limits,
       );
     }
   }
-  return exceedsToolHistoryValueLimit(content)
-    ? toolResultOmissionWithSummary(TOOL_RESULT_SIZE_OMISSION_TEXT, resultText)
+  return exceedsToolHistoryValueLimit(content, limits)
+    ? toolResultOmissionWithSummary(
+        toolResultSizeOmissionText(limits),
+        resultText,
+        limits,
+      )
     : content;
 }
 
@@ -2604,6 +2975,7 @@ function boundStructuredToolHistory(
   toolHistoryParts: Set<StructuredToolHistoryPart>,
   textHistoryParts: Set<StructuredToolHistoryPart>,
   sourceHistoryOmitted: boolean,
+  limits: ResolvedStructuredHistoryLimits,
 ): AgentChatStructuredMessage[] {
   const candidatesByCallId = new Map<
     string,
@@ -2677,28 +3049,32 @@ function boundStructuredToolHistory(
     ...toolHistoryParts,
     ...textHistoryParts,
   ]);
-  const omissionMarkerBytes = structuredHistoryPartByteCost("assistant", {
-    type: "text",
-    text: TOOL_HISTORY_OMISSION_TEXT,
-  });
+  const omissionMarkerBytes = structuredHistoryPartByteCost(
+    "assistant",
+    {
+      type: "text",
+      text: toolHistoryOmissionText(limits),
+    },
+    limits,
+  );
 
   for (let index = candidates.length - 1; index >= 0; index--) {
     const candidate = candidates[index]!;
     const toolCandidate =
       candidate.kind === "tool" ? candidate.candidate : undefined;
-    if (toolCandidate && selectedToolHistoryCount >= MAX_TOOL_HISTORY_CALLS) {
+    if (toolCandidate && selectedToolHistoryCount >= limits.maxToolCalls) {
       continue;
     }
 
     const candidateBytes =
       toolCandidate !== undefined
-        ? structuredToolHistoryCandidateByteCost(toolCandidate)
+        ? structuredToolHistoryCandidateByteCost(toolCandidate, limits)
         : candidate.kind === "text"
-          ? structuredTextHistoryCandidateByteCost(candidate.candidate)
+          ? structuredTextHistoryCandidateByteCost(candidate.candidate, limits)
           : 0;
     if (
       selectedBytes + candidateBytes + omissionMarkerBytes >
-      MAX_ADDED_TOOL_HISTORY_BYTES
+      limits.maxAddedBytes
     ) {
       continue;
     }
@@ -2718,6 +3094,7 @@ function boundStructuredToolHistory(
     optionalParts,
     retainedParts,
     sourceHistoryOmitted,
+    limits,
   );
 }
 
@@ -2750,12 +3127,13 @@ interface BoundedStructuredHistorySources {
 function runtimeMessageTextMatches(
   message: AgentChatRuntimeMessage,
   expected: string,
+  limits: ResolvedStructuredHistoryLimits,
 ): { matches: boolean; complete: boolean } {
   let offset = 0;
   let hasText = false;
   let scannedParts = 0;
   for (const part of message.content) {
-    if (scannedParts >= MAX_STRUCTURED_HISTORY_SOURCE_SCAN_STEPS) {
+    if (scannedParts >= limits.sourceScanSteps) {
       return { matches: true, complete: false };
     }
     scannedParts++;
@@ -2779,6 +3157,7 @@ function boundedStructuredHistorySources(
   currentPrompt: string,
   supplementalMessages: readonly AgentChatRuntimeMessage[],
   currentAttachmentUrls: ReadonlySet<string>,
+  limits: ResolvedStructuredHistoryLimits,
 ): BoundedStructuredHistorySources {
   const historyMessages = messages ?? [];
   let currentPromptMessageIndex: number | undefined;
@@ -2800,7 +3179,11 @@ function boundedStructuredHistorySources(
     if (!currentPrompt.trim()) {
       currentPromptMessageIndex = index;
     } else {
-      const match = runtimeMessageTextMatches(message, currentPrompt);
+      const match = runtimeMessageTextMatches(
+        message,
+        currentPrompt,
+        DEFAULT_STRUCTURED_HISTORY_LIMITS,
+      );
       if (match.matches) currentPromptMessageIndex = index;
       if (!match.complete) {
         omitted = true;
@@ -2824,7 +3207,7 @@ function boundedStructuredHistorySources(
       currentPromptScanLimited &&
       currentPrompt.trim() &&
       message.role === "user" &&
-      runtimeMessageTextMatches(message, currentPrompt).matches
+      runtimeMessageTextMatches(message, currentPrompt, limits).matches
     ) {
       continue;
     }
@@ -2884,7 +3267,7 @@ function boundedStructuredHistorySources(
   ).length;
   const regularTextPartLimit = Math.max(
     0,
-    MAX_STRUCTURED_HISTORY_TEXT_SOURCE_PARTS - nonAttachmentPinnedPromptCount,
+    limits.textSourceParts - nonAttachmentPinnedPromptCount,
   );
   const selectedTextPartLimit =
     regularTextPartLimit + pinnedUserPromptMessageIndices.size;
@@ -2977,7 +3360,7 @@ function boundedStructuredHistorySources(
     ) {
       const part = message.content[partIndex]!;
       if (part.type === "reasoning") continue;
-      if (scannedPartCount >= MAX_STRUCTURED_HISTORY_SOURCE_SCAN_STEPS) {
+      if (scannedPartCount >= limits.sourceScanSteps) {
         omitted = true;
         toolHistoryOmitted = true;
         toolBoundary ??= { list, messageIndex, partIndex };
@@ -3009,7 +3392,7 @@ function boundedStructuredHistorySources(
         continue;
       }
       if (
-        selectedToolPartCount >= MAX_STRUCTURED_HISTORY_TOOL_SOURCE_PARTS &&
+        selectedToolPartCount >= limits.toolSourceParts &&
         selectedTextPartCount >= selectedTextPartLimit
       ) {
         omitted = true;
@@ -3019,7 +3402,7 @@ function boundedStructuredHistorySources(
         break;
       }
       if (isToolPart) {
-        if (selectedToolPartCount >= MAX_STRUCTURED_HISTORY_TOOL_SOURCE_PARTS) {
+        if (selectedToolPartCount >= limits.toolSourceParts) {
           omitted = true;
           toolHistoryOmitted = true;
           toolBoundary ??= { list, messageIndex, partIndex };
@@ -3075,7 +3458,7 @@ function boundedStructuredHistorySources(
     addPinnedPromptText(parts, index);
     const message = historyMessages[index]!;
     for (const part of message.content) {
-      if (scannedPartCount >= MAX_STRUCTURED_HISTORY_SOURCE_SCAN_STEPS) {
+      if (scannedPartCount >= limits.sourceScanSteps) {
         omitted = true;
         toolHistoryOmitted = true;
         break;
@@ -3116,6 +3499,7 @@ function precedingToolCallIds(
   sources: BoundedStructuredHistorySources,
   wantedIds: Set<string>,
   supplementalToolHistoryOmitted: boolean,
+  limits: ResolvedStructuredHistoryLimits,
 ): BoundaryToolCallScan {
   const matchedIds = new Set<string>();
   const remainingIds = new Set(wantedIds);
@@ -3141,7 +3525,7 @@ function precedingToolCallIds(
       partIndex >= 0 && remainingIds.size > 0;
       partIndex--
     ) {
-      if (scannedParts >= MAX_STRUCTURED_HISTORY_SOURCE_SCAN_STEPS) {
+      if (scannedParts >= limits.sourceScanSteps) {
         complete = false;
         return false;
       }
@@ -3217,6 +3601,7 @@ function boundaryToolResultPartsToOmit(
   supplementalMessages: readonly AgentChatRuntimeMessage[],
   sources: BoundedStructuredHistorySources,
   supplementalToolHistoryOmitted: boolean,
+  limits: ResolvedStructuredHistoryLimits,
 ): Set<StructuredHistorySourcePart> {
   const partsToOmit = new Set<StructuredHistorySourcePart>();
   const truncatedToolHistory =
@@ -3250,6 +3635,7 @@ function boundaryToolResultPartsToOmit(
     sources,
     new Set(unmatchedResults.map((result) => result.toolCallId)),
     supplementalToolHistoryOmitted,
+    limits,
   );
   for (const result of unmatchedResults) {
     if (
@@ -3324,6 +3710,7 @@ function nativeStructuredHistoryFromMessages(
   supplementalToolHistoryOmitted = false,
   approvedToolCalls: readonly string[] = [],
   approvedToolCallAskIds: readonly string[] = [],
+  limits: ResolvedStructuredHistoryLimits = DEFAULT_STRUCTURED_HISTORY_LIMITS,
 ): AgentChatStructuredMessage[] | undefined {
   const structuredHistory: AgentChatStructuredMessage[] = [];
   const historyMessages = nativeHistorySourceMessages(messages, currentPrompt);
@@ -3342,6 +3729,7 @@ function nativeStructuredHistoryFromMessages(
     currentPrompt,
     supplementalMessages,
     currentAttachmentUrls,
+    limits,
   );
   assertUnambiguousKeyOnlyApprovedHistory(
     sources.messages,
@@ -3353,6 +3741,7 @@ function nativeStructuredHistoryFromMessages(
     supplementalMessages,
     sources,
     supplementalToolHistoryOmitted,
+    limits,
   );
 
   for (const { message, parts, priority, textPriority } of sources.messages) {
@@ -3385,10 +3774,8 @@ function nativeStructuredHistoryFromMessages(
     for (const part of parts) {
       if (part.type === "text") {
         if (
-          jsonStringByteLengthWithinLimit(
-            part.text,
-            MAX_ADDED_TOOL_HISTORY_BYTES,
-          ) === undefined ||
+          jsonStringByteLengthWithinLimit(part.text, limits.maxAddedBytes) ===
+            undefined ||
           part.text.trim()
         ) {
           flushResults();
@@ -3416,14 +3803,14 @@ function nativeStructuredHistoryFromMessages(
           toolHistoryParts.add(inputTextPart);
         };
         const metadataTooLarge =
-          exceedsToolHistoryValueLimit(part.toolCallId) ||
-          exceedsToolHistoryValueLimit(part.toolName);
+          exceedsToolHistoryValueLimit(part.toolCallId, limits) ||
+          exceedsToolHistoryValueLimit(part.toolName, limits);
         if (metadataTooLarge) {
-          addToolInputText(TOOL_CALL_METADATA_OMISSION_TEXT);
+          addToolInputText(toolCallMetadataOmissionText(limits));
         } else {
           if (part.inputText) {
-            if (exceedsToolHistoryValueLimit(part.inputText)) {
-              addToolInputText(TOOL_INPUT_SIZE_OMISSION_TEXT);
+            if (exceedsToolHistoryValueLimit(part.inputText, limits)) {
+              addToolInputText(toolInputSizeOmissionText(limits));
             } else if (part.inputText.trim()) {
               addToolInputText(part.inputText);
             }
@@ -3446,9 +3833,8 @@ function nativeStructuredHistoryFromMessages(
               ? undefined
               : toolInputForStructuredHistory(
                   part.input,
-                  approvedReplay
-                    ? MAX_ADDED_TOOL_HISTORY_BYTES
-                    : MAX_TOOL_HISTORY_VALUE_BYTES,
+                  approvedReplay ? limits.maxAddedBytes : limits.maxValueBytes,
+                  limits,
                 );
           if (input && "omissionText" in input) {
             addToolInputText(input.omissionText);
@@ -3493,11 +3879,11 @@ function nativeStructuredHistoryFromMessages(
           continue;
         }
         const metadataTooLarge =
-          exceedsToolHistoryValueLimit(part.toolCallId) ||
+          exceedsToolHistoryValueLimit(part.toolCallId, limits) ||
           (part.toolName !== undefined &&
-            exceedsToolHistoryValueLimit(part.toolName));
+            exceedsToolHistoryValueLimit(part.toolName, limits));
         const resultPart: StructuredToolHistoryPart = metadataTooLarge
-          ? { type: "text", text: TOOL_RESULT_METADATA_OMISSION_TEXT }
+          ? { type: "text", text: toolResultMetadataOmissionText(limits) }
           : {
               type: "tool-result",
               toolCallId: part.toolCallId,
@@ -3505,6 +3891,7 @@ function nativeStructuredHistoryFromMessages(
               content: toolResultForStructuredHistory(
                 part.result,
                 part.resultText,
+                limits,
               ),
               ...(part.isError ? { isError: true } : {}),
               ...(part.approvalPause === true ? { approvalPause: true } : {}),
@@ -3554,6 +3941,7 @@ function nativeStructuredHistoryFromMessages(
     sources.omitted ||
       supplementalHistoryOmitted ||
       supplementalToolHistoryOmitted,
+    limits,
   );
   assertApprovedToolHistory(boundedHistory, approvedToolCallAskIds, 413);
   return boundedHistory;
@@ -3573,8 +3961,19 @@ interface AgentNativeMessageProjectionState {
     content: AgentNativeMessageContentState[];
     started: boolean;
     approvalPending: boolean;
-    pendingApprovalToolCallId?: string;
+    pendingApprovalToolCallId?: string | undefined;
     connectionPending: boolean;
+    omitFromPersistedHistory?: boolean;
+    /** Delegated calls that streamed an activity row, which reports their end. */
+    activityParticipants?: Set<string>;
+    /** Text each delegated call has streamed and not yet sent. */
+    agentCallText?: Map<string, HeldAgentCallText>;
+    /** The task each delegated call named, so a progress event keeps it. */
+    agentCallTasks?: Map<string, string>;
+    /** Background tasks by id, so a progress event keeps the task's name. */
+    backgroundTasks?: Map<string, AgentChatRuntimeTask>;
+    /** Ids given to tool input that streamed without one, by tool name. */
+    pendingToolInputIds?: Map<string, string>;
   };
 }
 
@@ -3603,6 +4002,7 @@ function pendingApprovalRuntimeMessages(
   state: AgentNativeMessageProjectionState,
   approvedToolCalls: readonly string[],
   approvedToolCallAskIds: readonly string[],
+  limits: ResolvedStructuredHistoryLimits = DEFAULT_STRUCTURED_HISTORY_LIMITS,
 ): BoundedPendingApprovalRuntimeMessages {
   const messagesReversed: Omit<AgentChatRuntimeMessage, "id">[] = [];
   const approvedToolCallSet = new Set(approvedToolCalls);
@@ -3618,10 +4018,10 @@ function pendingApprovalRuntimeMessages(
   ).length;
   const reservedApprovalCallCount = Math.min(
     approvedCallCount,
-    MAX_TOOL_HISTORY_CALLS,
+    limits.maxToolCalls,
   );
   const unapprovedToolPartLimit =
-    MAX_STRUCTURED_HISTORY_TOOL_SOURCE_PARTS - reservedApprovalCallCount * 2;
+    limits.toolSourceParts - reservedApprovalCallCount * 2;
   let selectedToolPartCount = 0;
   let selectedApprovalCallCount = 0;
   let selectedTextPartCount = 0;
@@ -3629,7 +4029,7 @@ function pendingApprovalRuntimeMessages(
   let omitted = false;
   let toolHistoryOmitted = false;
   for (let index = state.message.content.length - 1; index >= 0; index--) {
-    if (scannedPartCount >= MAX_STRUCTURED_HISTORY_SOURCE_SCAN_STEPS) {
+    if (scannedPartCount >= limits.sourceScanSteps) {
       omitted = true;
       toolHistoryOmitted = true;
       break;
@@ -3637,7 +4037,7 @@ function pendingApprovalRuntimeMessages(
     scannedPartCount++;
     const part = state.message.content[index]!;
     if (part.type === "text") {
-      if (selectedTextPartCount >= MAX_STRUCTURED_HISTORY_TEXT_SOURCE_PARTS) {
+      if (selectedTextPartCount >= limits.textSourceParts) {
         omitted = true;
         continue;
       }
@@ -3664,7 +4064,7 @@ function pendingApprovalRuntimeMessages(
       continue;
     }
     if (isApprovedPendingCall) {
-      if (selectedApprovalCallCount >= MAX_TOOL_HISTORY_CALLS) {
+      if (selectedApprovalCallCount >= limits.maxToolCalls) {
         omitted = true;
         toolHistoryOmitted = true;
         continue;
@@ -3684,6 +4084,10 @@ function pendingApprovalRuntimeMessages(
         {
           type: "tool-result",
           toolCallId: part.toolCallId,
+          ...(part.omitFromPersistedHistory === true ||
+          state.message.omitFromPersistedHistory === true
+            ? { omitFromPersistedHistory: true }
+            : {}),
           ...(part.approval?.askId
             ? { approvalAskId: part.approval.askId }
             : {}),
@@ -3705,6 +4109,10 @@ function pendingApprovalRuntimeMessages(
           toolName: part.toolName,
           input: part.args,
           approval: part.approval,
+          ...(part.omitFromPersistedHistory === true ||
+          state.message.omitFromPersistedHistory === true
+            ? { omitFromPersistedHistory: true }
+            : {}),
           ...(isApprovedPendingCall ? { approvedReplay: true } : {}),
         },
       ],
@@ -3726,6 +4134,81 @@ function definedMetadata(
   return entries.length > 0 ? Object.fromEntries(entries) : undefined;
 }
 
+// The task reducer replaces a task whole, so progress and completion carry
+// forward the identity the task was started with.
+function backgroundTask(
+  ev: SSEEvent,
+  id: string,
+  previous: AgentChatRuntimeTask | undefined,
+): AgentChatRuntimeTask {
+  if (ev.type === "agent_task") {
+    return {
+      id,
+      title: ev.name || ev.description || "Agent task",
+      kind: "sub-agent",
+      status: agentNativeTaskStatus(ev.status),
+      ...(ev.threadId ? { threadId: ev.threadId } : {}),
+      ...(ev.name && ev.description ? { detail: ev.description } : {}),
+    };
+  }
+  if (ev.type === "agent_task_update") {
+    return {
+      ...previous,
+      id,
+      title: previous?.title ?? ev.currentStep ?? "Agent task",
+      kind: "sub-agent",
+      status: "running",
+      ...(ev.currentStep ? { detail: ev.currentStep } : {}),
+      ...(ev.preview ? { summary: ev.preview } : {}),
+    };
+  }
+  return {
+    ...previous,
+    id,
+    title: previous?.title ?? "Agent task",
+    kind: "sub-agent",
+    status: "completed",
+    ...(ev.summary ? { summary: ev.summary } : {}),
+  };
+}
+
+const AGENT_CALL_MESSAGE_PREVIEW_CHARS = 600;
+
+interface HeldAgentCallText {
+  agent: string;
+  text: string;
+  /** Messages already written for this call; each gets its own id. */
+  sent: number;
+}
+
+function takeAgentCallMessage(
+  participantId: string,
+  held: HeldAgentCallText,
+  base: Pick<AgentChatRuntimeEventBase, "sessionId" | "turnId" | "metadata">,
+): AgentChatRuntimeKnownEvent | undefined {
+  if (!held.text) return undefined;
+  // The row shows two lines, so the message keeps a bounded preview.
+  const detail =
+    held.text.length > AGENT_CALL_MESSAGE_PREVIEW_CHARS
+      ? `${held.text.slice(0, AGENT_CALL_MESSAGE_PREVIEW_CHARS)}…`
+      : held.text;
+  const id = `${participantId}:message:${held.sent}`;
+  held.text = "";
+  held.sent += 1;
+  return {
+    type: "interaction",
+    ...base,
+    interaction: {
+      id,
+      kind: "messaged",
+      participantId,
+      detail,
+      scope: "external",
+      source: agentNativeAgentReference(held.agent),
+    },
+  };
+}
+
 function agentNativeParticipantId(event: SSEEvent): string {
   return event.agentCallId ?? event.taskId ?? `agent:${event.agent ?? "agent"}`;
 }
@@ -3734,6 +4217,39 @@ function agentNativeAgentReference(
   agent: string,
 ): AgentChatRuntimeObjectReference {
   return { id: agent, kind: "agent", label: agent };
+}
+
+export { AGENT_CALL_APPROVAL_WIDGET_KIND };
+
+/** The approval page to open, and the paused task to continue once approved. */
+export interface AgentCallApprovalWidgetData extends A2APeerApproval {
+  agent: string;
+  taskId: string;
+  /**
+   * The latest call that found this approval still waiting. A call that pauses
+   * on another approval writes that approval's card, so this one keeps its call.
+   */
+  callId: string;
+}
+
+function agentCallApproval(
+  ev: SSEEvent,
+  agent: string,
+  callId: string,
+): AgentCallApprovalWidgetData | undefined {
+  const approval = ev.approval;
+  const taskId = typeof ev.taskId === "string" ? ev.taskId.trim() : "";
+  if (ev.status !== "pending" || !approval || !taskId) return undefined;
+  const { id, tool, url } = approval;
+  if (!id || !tool || !url) return undefined;
+  try {
+    const { protocol } = new URL(url);
+    if (protocol !== "https:" && protocol !== "http:") return undefined;
+  } catch {
+    // coercion-ok: the card needs an absolute page link; the reply text remains.
+    return undefined;
+  }
+  return { agent, id, tool, url, taskId, callId };
 }
 
 // The renderer swaps this label for its localized working label. An app name or
@@ -3864,6 +4380,74 @@ function agentNativeActivityStatus(
   return "running";
 }
 
+function steeredUserMessageEvent(raw: unknown):
+  | {
+      seq?: number;
+      continuationMessageId: string;
+      message: { id: string; text: string; createdAt?: string };
+      attachments: AgentChatRuntimeFilePart[];
+    }
+  | undefined {
+  const event = asRecord(raw);
+  if (event?.type !== "user_message") return undefined;
+  const message = asRecord(event.message);
+  if (
+    typeof event.continuationMessageId !== "string" ||
+    !event.continuationMessageId ||
+    typeof message?.id !== "string" ||
+    !message.id ||
+    typeof message.text !== "string"
+  ) {
+    throw new TypeError(
+      "Agent chat user_message event requires a message and a continuation id.",
+    );
+  }
+  const attachments = Array.isArray(message.attachments)
+    ? message.attachments.flatMap((value): AgentChatRuntimeFilePart[] => {
+        const attachment = asRecord(value);
+        if (typeof attachment?.url !== "string") return [];
+        const mediaType =
+          typeof attachment.mediaType === "string"
+            ? attachment.mediaType
+            : typeof attachment.contentType === "string"
+              ? attachment.contentType
+              : undefined;
+        return [
+          {
+            type: "file",
+            url: attachment.url,
+            ...(mediaType ? { mediaType } : {}),
+            ...(typeof attachment.name === "string"
+              ? { filename: attachment.name }
+              : {}),
+          },
+        ];
+      })
+    : [];
+  return {
+    ...(typeof event.seq === "number" ? { seq: event.seq } : {}),
+    continuationMessageId: event.continuationMessageId,
+    message: {
+      id: message.id,
+      text: message.text,
+      ...(typeof message.createdAt === "string"
+        ? { createdAt: message.createdAt }
+        : {}),
+    },
+    attachments,
+  };
+}
+
+function pendingToolInputId(
+  message: { pendingToolInputIds?: Map<string, string> },
+  tool: string,
+): string {
+  const pending = (message.pendingToolInputIds ??= new Map<string, string>());
+  const id = pending.get(tool) ?? createRuntimeId("tool");
+  pending.set(tool, id);
+  return id;
+}
+
 function mapAgentNativeEvent(
   raw: unknown,
   input: {
@@ -3874,8 +4458,14 @@ function mapAgentNativeEvent(
       content: AgentNativeMessageContentState[];
       started: boolean;
       approvalPending: boolean;
-      pendingApprovalToolCallId?: string;
+      pendingApprovalToolCallId?: string | undefined;
       connectionPending: boolean;
+      omitFromPersistedHistory?: boolean;
+      activityParticipants?: Set<string>;
+      agentCallText?: Map<string, HeldAgentCallText>;
+      agentCallTasks?: Map<string, string>;
+      backgroundTasks?: Map<string, AgentChatRuntimeTask>;
+      pendingToolInputIds?: Map<string, string>;
     };
   },
 ): AgentChatRuntimeKnownEvent[] {
@@ -3887,10 +4477,47 @@ function mapAgentNativeEvent(
   > = {
     sessionId: input.sessionId,
     turnId: input.turnId,
-    ...(ev.seq !== undefined ? { metadata: { seq: ev.seq } } : {}),
+    ...(ev.seq !== undefined || input.message.omitFromPersistedHistory
+      ? {
+          metadata: {
+            ...(ev.seq !== undefined ? { seq: ev.seq } : {}),
+            ...(input.message.omitFromPersistedHistory
+              ? { omitFromPersistedHistory: true }
+              : {}),
+          },
+        }
+      : {}),
   };
   if (ev.type === "auto_continue") {
     return [{ type: "continuation", ...base }];
+  }
+  // Skipping this leaves the saved reply as a suffix of the live one, and
+  // reload renders it as a second reply.
+  if (ev.type === "clear") {
+    clearAssistantDraftContent(input.message.content, ev.allText === true);
+    if (!input.message.started) return [];
+    const content: AgentChatRuntimeKnownContentPart[] = input.message.content
+      .filter(
+        (
+          part,
+        ): part is Exclude<
+          AgentNativeMessageContentState,
+          { type: "tool-call" }
+        > => part.type === "text" || part.type === "reasoning",
+      )
+      .map((part) => ({ ...part }));
+    // Text the retry writes after a kept tool call is a new paragraph. The
+    // replacement carries no tool calls, so an empty part marks that break.
+    if (input.message.content.at(-1)?.type === "tool-call") {
+      content.push({ type: "text", text: "" });
+    }
+    return [
+      {
+        type: "message-replace",
+        ...base,
+        message: { id: input.messageId, role: "assistant", content },
+      },
+    ];
   }
   if (ev.type === "text" || ev.type === "thinking" || ev.type === "reasoning") {
     const text = ev.text ?? "";
@@ -3927,11 +4554,17 @@ function mapAgentNativeEvent(
           ? {
               type: "reasoning",
               text: "",
+              ...(input.message.omitFromPersistedHistory
+                ? { omitFromPersistedHistory: true }
+                : {}),
               ...(partId ? { id: partId } : {}),
             }
           : {
               type: "text",
               text: "",
+              ...(input.message.omitFromPersistedHistory
+                ? { omitFromPersistedHistory: true }
+                : {}),
               ...(partId ? { id: partId } : {}),
             };
       input.message.content.push(nextPart);
@@ -3939,6 +4572,9 @@ function mapAgentNativeEvent(
     }
     if (part.type === "text" || part.type === "reasoning") {
       part.text += text;
+      if (input.message.omitFromPersistedHistory) {
+        part.omitFromPersistedHistory = true;
+      }
     }
     if (part.type === "reasoning" && extended.signature) {
       part.signature = extended.signature;
@@ -4001,8 +4637,32 @@ function mapAgentNativeEvent(
       },
     ];
   }
+  if (ev.type === "tool_input_delta") {
+    // Arguments stream long before the tool runs; generation previews render
+    // them as they arrive, so dropping these leaves a preview with nothing.
+    if (!ev.text) return [];
+    // An engine may stream input without a call id. Give that call one id
+    // for all its deltas and the tool_start that follows, so the preview and
+    // the finished tool are the same call.
+    const toolCallId =
+      ev.id || pendingToolInputId(input.message, ev.tool ?? "");
+    return [
+      {
+        type: "tool-delta",
+        ...base,
+        toolCallId,
+        ...(ev.tool ? { toolName: ev.tool } : {}),
+        inputTextDelta: ev.text,
+      },
+    ];
+  }
   if (ev.type === "tool_start") {
-    const toolCallId = ev.id ?? createRuntimeId("tool");
+    const pendingInputIds = input.message.pendingToolInputIds;
+    const pendingInputId =
+      pendingInputIds?.get(ev.tool ?? "") ?? pendingInputIds?.get("");
+    pendingInputIds?.delete(ev.tool ?? "");
+    pendingInputIds?.delete("");
+    const toolCallId = ev.id ?? pendingInputId ?? createRuntimeId("tool");
     const toolName = ev.tool ?? "unknown";
     const structuredMeta = agentNativeStructuredMeta(ev);
     const toolCall = input.message.content.find(
@@ -4020,6 +4680,9 @@ function mapAgentNativeEvent(
       }
       toolCall.args = ev.input ?? {};
       toolCall.argsText = JSON.stringify(toolCall.args);
+      if (input.message.omitFromPersistedHistory) {
+        toolCall.omitFromPersistedHistory = true;
+      }
       if (structuredMeta) toolCall.structuredMeta = structuredMeta;
       delete toolCall.approvalPauseCandidate;
     } else {
@@ -4029,6 +4692,9 @@ function mapAgentNativeEvent(
         toolName,
         argsText: JSON.stringify(ev.input ?? {}),
         args: ev.input ?? {},
+        ...(input.message.omitFromPersistedHistory
+          ? { omitFromPersistedHistory: true }
+          : {}),
         ...(structuredMeta ? { structuredMeta } : {}),
       });
     }
@@ -4067,8 +4733,14 @@ function mapAgentNativeEvent(
     const toolCallId =
       ev.id ??
       (storedToolCall?.type === "tool-call" ? storedToolCall.toolCallId : "");
-    const structuredMeta = agentNativeStructuredMeta(ev);
+    const structuredMeta = definedMetadata({
+      ...agentNativeStructuredMeta(ev),
+      ...(ev.notExecuted ? { notExecuted: true } : {}),
+    });
     if (storedToolCall?.type === "tool-call") {
+      if (input.message.omitFromPersistedHistory) {
+        storedToolCall.omitFromPersistedHistory = true;
+      }
       const resultText = agentNativeToolResultText(ev.result);
       storedToolCall.result = resultText;
       const legacyApprovalPause =
@@ -4083,6 +4755,9 @@ function mapAgentNativeEvent(
       delete storedToolCall.approvalPauseCandidate;
       delete storedToolCall.approvalResumeCandidate;
       storedToolCall.isError = ev.isError === true || Boolean(ev.error);
+      if (ev.errorCode === UNKNOWN_TOOL_ERROR_CODE) {
+        storedToolCall.errorCode = ev.errorCode;
+      }
       storedToolCall.completedSideEffect = ev.completedSideEffect === true;
       if (ev.mcpApp) storedToolCall.mcpApp = ev.mcpApp;
       if (ev.chatUI) storedToolCall.chatUI = ev.chatUI;
@@ -4106,7 +4781,11 @@ function mapAgentNativeEvent(
         ...(metadata ? { metadata } : {}),
         toolCallId,
         toolName,
-        status: ev.isError || ev.error ? "failed" : "completed",
+        status: ev.notExecuted
+          ? "cancelled"
+          : ev.isError || ev.error
+            ? "failed"
+            : "completed",
         result: ev.chatUIResult !== undefined ? ev.chatUIResult : ev.result,
         resultText: ev.result,
         error: ev.error,
@@ -4185,6 +4864,7 @@ function mapAgentNativeEvent(
         approvalToolCallId ??= part.toolCallId;
         part.approval = {
           approvalKey,
+          ...(ev.label ? { label: ev.label } : {}),
           ...(ev.askId ? { askId: ev.askId } : {}),
           ...(ev.allowPersistentApproval === false
             ? { allowPersistentApproval: false }
@@ -4206,6 +4886,7 @@ function mapAgentNativeEvent(
         toolCallId: approvalToolCallId,
         toolName: ev.tool,
         message: ev.label ?? "Approve this tool call?",
+        ...(ev.label ? { actionQuestion: true as const } : {}),
         input: ev.input,
         ...(ev.allowPersistentApproval === false
           ? { allowPersistentApproval: false }
@@ -4236,6 +4917,12 @@ function mapAgentNativeEvent(
   if (ev.type === "agent_call") {
     const agent = ev.agent ?? "agent";
     const participantId = agentNativeParticipantId(ev);
+    if (ev.taskId) {
+      (input.message.agentCallTasks ??= new Map()).set(
+        participantId,
+        ev.taskId,
+      );
+    }
     const participantStatus = agentNativeParticipantStatus(ev.status);
     const taskStatus = agentNativeTaskStatus(ev.status);
     const participant: AgentChatRuntimeParticipant = {
@@ -4258,6 +4945,11 @@ function mapAgentNativeEvent(
           : ev.status === "done"
             ? "completed"
             : "failed";
+    // A call that streamed an activity row already shows "Finished" there;
+    // a second "finished" row would repeat it.
+    const reportedByActivity =
+      interactionKind === "completed" &&
+      input.message.activityParticipants?.has(participantId) === true;
     const events: AgentChatRuntimeKnownEvent[] = [
       {
         type: "participant",
@@ -4265,7 +4957,15 @@ function mapAgentNativeEvent(
         operation: ev.status === "start" ? "register" : "update",
         participant,
       },
-      {
+    ];
+    const held = input.message.agentCallText?.get(participantId);
+    const message =
+      ev.status === "start" || !held
+        ? undefined
+        : takeAgentCallMessage(participantId, held, base);
+    if (message) events.push(message);
+    if (!reportedByActivity) {
+      events.push({
         type: "interaction",
         ...base,
         interaction: {
@@ -4282,8 +4982,8 @@ function mapAgentNativeEvent(
                 : undefined,
           }),
         },
-      },
-    ];
+      });
+    }
     if (ev.taskId) {
       events.push({
         type: "task",
@@ -4303,11 +5003,32 @@ function mapAgentNativeEvent(
         },
       });
     }
+    // A peer waiting on the person's approval in that app shows a card that
+    // opens its approval page and then continues the same task. The card is
+    // keyed by the approval, not the call: a later call that finds the same
+    // approval still pending updates that card instead of adding a second.
+    const approval = agentCallApproval(ev, agent, participantId);
+    if (approval) {
+      events.push({
+        type: "widget",
+        ...base,
+        operation: "create",
+        widget: {
+          id: `${agent}:approval:${approval.id}`,
+          kind: AGENT_CALL_APPROVAL_WIDGET_KIND,
+          state: "ready",
+          data: approval,
+        },
+      });
+    }
     return events;
   }
   if (ev.type === "agent_call_progress") {
     const agent = ev.agent ?? "agent";
     const participantId = agentNativeParticipantId(ev);
+    // An update replaces the participant, so it repeats the call's task; an
+    // approval card goes by it to tell its own task is being resumed.
+    const activeTaskId = input.message.agentCallTasks?.get(participantId);
     return [
       {
         type: "participant",
@@ -4318,6 +5039,7 @@ function mapAgentNativeEvent(
           name: agent,
           kind: "delegated-agent",
           status: "working",
+          ...(activeTaskId ? { activeTaskId } : {}),
           origin: agentNativeAgentReference(agent),
         },
       },
@@ -4343,26 +5065,26 @@ function mapAgentNativeEvent(
     ];
   }
   if (ev.type === "agent_call_text") {
-    const agent = ev.agent ?? "agent";
+    // Interactions are append-only history, so streamed pieces are held and
+    // written once, when the call ends or pauses or the reply closes.
     const participantId = agentNativeParticipantId(ev);
-    return [
-      {
-        type: "interaction",
-        ...base,
-        interaction: {
-          id: `${participantId}:message:${ev.seq ?? "current"}`,
-          kind: "messaged",
-          participantId,
-          detail: ev.text,
-          scope: "external",
-          source: agentNativeAgentReference(agent),
-        },
-      },
-    ];
+    const texts = (input.message.agentCallText ??= new Map());
+    const held = texts.get(participantId) ?? {
+      agent: ev.agent ?? "agent",
+      text: "",
+      sent: 0,
+    };
+    held.text = (held.text + (ev.text ?? "")).slice(
+      0,
+      AGENT_CALL_MESSAGE_PREVIEW_CHARS + 1,
+    );
+    texts.set(participantId, held);
+    return [];
   }
   if (ev.type === "agent_call_activity" && ev.snapshot) {
     const agent = ev.agent ?? "agent";
     const participantId = agentNativeParticipantId(ev);
+    (input.message.activityParticipants ??= new Set()).add(participantId);
     const status = agentNativeActivityStatus(ev.snapshot);
     return [
       {
@@ -4372,8 +5094,15 @@ function mapAgentNativeEvent(
         activity: {
           id: `${participantId}:activity`,
           kind: "agent",
-          label: AGENT_CALL_ACTIVITY_LABEL,
-          detail: ev.snapshot.activePhase,
+          // "processing" renders as "Working"; a finished run must not keep
+          // saying so.
+          label:
+            status === "running"
+              ? AGENT_CALL_ACTIVITY_LABEL
+              : status === "failed"
+                ? "failed"
+                : "finished",
+          detail: summarizeDelegatedActivity(ev.snapshot),
           status,
           participantId,
           scope: "external",
@@ -4388,57 +5117,26 @@ function mapAgentNativeEvent(
       },
     ];
   }
-  if (ev.type === "agent_task") {
+  if (
+    ev.type === "agent_task" ||
+    ev.type === "agent_task_update" ||
+    ev.type === "agent_task_complete"
+  ) {
     if (!ev.taskId) return [];
-    const status = agentNativeTaskStatus(ev.status);
+    const tasks = (input.message.backgroundTasks ??= new Map());
+    const task = backgroundTask(ev, ev.taskId, tasks.get(ev.taskId));
+    tasks.set(ev.taskId, task);
     return [
       {
         type: "task",
         ...base,
-        operation: agentNativeTaskOperation(status),
-        task: {
-          id: ev.taskId,
-          title: ev.description ?? "Agent task",
-          kind: "sub-agent",
-          status,
-          threadId: ev.threadId,
-          detail: ev.description,
-        },
-      },
-    ];
-  }
-  if (ev.type === "agent_task_update") {
-    if (!ev.taskId) return [];
-    return [
-      {
-        type: "task",
-        ...base,
-        operation: "update",
-        task: {
-          id: ev.taskId,
-          title: ev.currentStep ?? "Agent task",
-          kind: "sub-agent",
-          status: "running",
-          detail: ev.currentStep,
-          summary: ev.preview,
-        },
-      },
-    ];
-  }
-  if (ev.type === "agent_task_complete") {
-    if (!ev.taskId) return [];
-    return [
-      {
-        type: "task",
-        ...base,
-        operation: "complete",
-        task: {
-          id: ev.taskId,
-          title: "Agent task",
-          kind: "sub-agent",
-          status: "completed",
-          summary: ev.summary,
-        },
+        operation:
+          ev.type === "agent_task"
+            ? agentNativeTaskOperation(task.status)
+            : ev.type === "agent_task_update"
+              ? "update"
+              : "complete",
+        task,
       },
     ];
   }
@@ -4482,6 +5180,9 @@ function mapAgentNativeEvent(
               > => part.type === "text" || part.type === "reasoning",
             )
             .map((part) => ({ ...part })),
+          ...(input.message.omitFromPersistedHistory
+            ? { metadata: { custom: { omitFromPersistedHistory: true } } }
+            : {}),
         },
       });
     }
@@ -4523,6 +5224,9 @@ function mapAgentNativeEvent(
               > => part.type === "text" || part.type === "reasoning",
             )
             .map((part) => ({ ...part })),
+          ...(input.message.omitFromPersistedHistory
+            ? { metadata: { custom: { omitFromPersistedHistory: true } } }
+            : {}),
         },
       });
     }
@@ -4541,6 +5245,7 @@ function mapAgentNativeEvent(
   }
   if (ev.type === "done") {
     const userStoppedRun = ev.reason === "user";
+    const durationMs = ev.durationMs;
     const pendingTools = input.message.content.filter(
       (part) => part.type === "tool-call" && part.result === undefined,
     );
@@ -4556,6 +5261,9 @@ function mapAgentNativeEvent(
       id: input.messageId,
       role: "assistant",
       content: messageContent.map((part) => ({ ...part })),
+      ...(input.message.omitFromPersistedHistory
+        ? { metadata: { custom: { omitFromPersistedHistory: true } } }
+        : {}),
     };
     if (
       !userStoppedRun &&
@@ -4604,6 +5312,8 @@ function mapAgentNativeEvent(
     }
     const warning =
       userStoppedRun ||
+      (ev.reason === "action_settled" &&
+        !hasFailedOrUnknownToolResult(input.message.content)) ||
       input.message.approvalPending ||
       input.message.connectionPending
         ? null
@@ -4620,13 +5330,21 @@ function mapAgentNativeEvent(
           > => part.type === "text" || part.type === "reasoning",
         )
         .map((part) => ({ ...part })),
-      ...(warning
+      ...(warning ||
+      input.message.omitFromPersistedHistory ||
+      durationMs !== undefined
         ? {
             metadata: {
               ...message.metadata,
               custom: {
                 ...asRecord(message.metadata?.custom),
-                runWarning: warning,
+                ...(input.message.omitFromPersistedHistory
+                  ? { omitFromPersistedHistory: true }
+                  : {}),
+                ...(warning ? { runWarning: warning } : {}),
+                ...(durationMs === undefined
+                  ? {}
+                  : { [ASSISTANT_RUN_DURATION_METADATA_KEY]: durationMs }),
               },
             },
           }
@@ -4691,6 +5409,46 @@ function metadataStringList(
   return strings.length > 0 ? strings : undefined;
 }
 
+/** The turn a continuation continues; a queued turn keeps its queue id. */
+function agentNativeRequestTurnId(input: {
+  turn: AgentChatRuntimeTurnInput;
+  turnId: AgentChatRuntimeTurnId;
+}): AgentChatRuntimeTurnId {
+  return (
+    metadataString(
+      input.turn.metadata,
+      AGENT_NATIVE_CONTINUATION_TURN_ID_METADATA_KEY,
+    ) ??
+    input.turn.queuePromotion?.turnId ??
+    input.turnId
+  );
+}
+
+function agentNativeTurnInitiator(
+  metadata: AgentChatRuntimeMetadata | undefined,
+): TurnInitiator {
+  const custom = asRecord(metadata?.custom);
+  const startedByChat =
+    metadata?.[AGENT_NATIVE_INTERNAL_CONTINUATION_METADATA_KEY] === true ||
+    metadata?.trackInRunsTray === true ||
+    metadata?.hideUserMessage === true ||
+    [
+      AGENT_NATIVE_CONTINUATION_TURN_ID_METADATA_KEY,
+      AGENT_NATIVE_APPROVED_TOOL_CALLS_METADATA_KEY,
+      "approvedToolCalls",
+      AUTO_CONTINUE_OF_RUN_METADATA_KEY,
+      CONTINUE_OF_RUN_METADATA_KEY,
+    ].some((key) => metadata?.[key] !== undefined) ||
+    custom?.agentNativeRecoveryAction !== undefined ||
+    custom?.agentNativeResumeAfterSetup === true;
+  if (startedByChat) return "system";
+  // A send deferred while the thread restored is still the sender's own.
+  const fromApp =
+    metadataString(metadata, "submitMessageId") !== undefined ||
+    custom?.agentNativeDeferredFromApp === true;
+  return fromApp ? "app" : "user";
+}
+
 function terminalRuntimeTurn(input: {
   sessionId: AgentChatRuntimeSessionId;
   turnId?: AgentChatRuntimeTurnId;
@@ -4705,11 +5463,25 @@ function terminalRuntimeTurn(input: {
   };
 }
 
+/**
+ * Where the runtime reports telemetry. It is injected rather than imported so
+ * the runtime stays loadable without the browser analytics module.
+ */
+export interface AgentNativeChatRuntimeTelemetry {
+  readonly onTurnSubmitted?: (report: TurnSubmittedReport) => void;
+}
+
 export function createAgentNativeChatRuntime(
   options: CreateAgentNativeChatRuntimeOptions = {},
+  telemetry: AgentNativeChatRuntimeTelemetry = {},
 ): AgentChatRuntime<AgentChatRuntimeKnownEvent> {
+  const actionScope =
+    options.actionScope === undefined
+      ? undefined
+      : normalizeAgentActionScope(options.actionScope);
   const apiUrl = options.apiUrl ?? agentNativePath("/_agent-native/agent-chat");
   const runtimeId = options.id ?? "agent-native";
+  const historyLimits = resolveStructuredHistoryLimits(options.historyLimits);
   const fetchImpl = options.fetch ?? fetch;
   const streamingUrl = options.streamingUrl?.trim() || agentChatStreamingUrl();
   const isSameOriginEndpoint = (url: string) => {
@@ -4794,6 +5566,37 @@ export function createAgentNativeChatRuntime(
       options.description ?? "Agent-Native's built-in chat transport.",
     endpoint: apiUrl,
     fetch: runtimeFetch,
+    requestTurnId: agentNativeRequestTurnId,
+    onTurnAccepted: ({ session, turn, requestTurnId, runId }) => {
+      const metadata = turn.metadata;
+      const custom = asRecord(metadata?.custom) ?? undefined;
+      const initiator = agentNativeTurnInitiator(metadata);
+      const requestMode =
+        metadataString(metadata, "requestMode") ??
+        metadataString(metadata, "mode") ??
+        options.mode;
+      const promptForMetadata = acceptedPromptForMetadata({
+        initiator,
+        ...(turn.prompt !== undefined ? { prompt: turn.prompt } : {}),
+        ...(turn.messages ? { messages: turn.messages } : {}),
+      });
+      telemetry.onTurnSubmitted?.({
+        turnId: requestTurnId,
+        threadId: session.threadId ?? options.threadId,
+        runId,
+        surface:
+          metadataString(metadata, "agentNativeSurface") ??
+          DEFAULT_TURN_SURFACE,
+        initiator,
+        submitMessageId: metadataString(metadata, "submitMessageId"),
+        recoveryOfRunId:
+          metadataString(custom, "agentNativeRecoveryOfRunId") ??
+          metadataString(metadata, CONTINUE_OF_RUN_METADATA_KEY) ??
+          metadataString(metadata, AUTO_CONTINUE_OF_RUN_METADATA_KEY),
+        requestMode,
+        ...(promptForMetadata ? { promptForMetadata } : {}),
+      });
+    },
     beforeStartTurn: async ({ session, turn, turnId }) => {
       const metadata = turn.metadata;
       const isAdmittedContinuation =
@@ -4832,6 +5635,16 @@ export function createAgentNativeChatRuntime(
           headers.set("x-agent-native-session-id", browserSessionId);
         }
       }
+      // Tool calls read the user's zone from this header (getRequestTimezone);
+      // without it every chat-run action saw no zone and quoted UTC.
+      const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (timeZone && !headers.has("x-user-timezone")) {
+        headers.set("x-user-timezone", timeZone);
+      }
+      const locale = getUiLocale();
+      if (locale && !headers.has("x-user-locale")) {
+        headers.set("x-user-locale", locale);
+      }
       return headers;
     },
     capabilities: {
@@ -4854,7 +5667,7 @@ export function createAgentNativeChatRuntime(
         connectionRequests: true,
       },
     },
-    mapRequest: ({ session, turn, turnId }) => {
+    mapRequest: ({ session, turn, turnId, requestTurnId }) => {
       const latestUserMessage = [...(turn.messages ?? [])]
         .reverse()
         .find((message) => message.role === "user");
@@ -4929,6 +5742,7 @@ export function createAgentNativeChatRuntime(
               continuationMessageState,
               approvedToolCalls,
               approvedToolCallAskIds ?? [],
+              historyLimits,
             )
           : { messages: [], omitted: false, toolHistoryOmitted: false };
       const structuredHistory = nativeStructuredHistoryFromMessages(
@@ -4940,7 +5754,11 @@ export function createAgentNativeChatRuntime(
         pendingApprovalHistory.toolHistoryOmitted,
         approvedToolCalls,
         approvedToolCallAskIds,
+        historyLimits,
       );
+      // The transport requires a string here; a session without a thread id falls back
+      // to the option, and an app without either has no thread to address.
+      const requestThreadId = session.threadId ?? options.threadId ?? "";
       return {
         message: prompt,
         ...(latestUserMessage?.id
@@ -4950,8 +5768,26 @@ export function createAgentNativeChatRuntime(
         history,
         ...(structuredHistory?.length ? { structuredHistory } : {}),
         ...(loadedSkillSlugs.length ? { loadedSkillSlugs } : {}),
-        turnId: continuationTurnId ?? turn.queuePromotion?.turnId ?? turnId,
-        threadId: session.threadId ?? options.threadId,
+        turnId: requestTurnId,
+        threadId: requestThreadId,
+        ...(turn.submissionPayload !== undefined
+          ? {
+              submissionPayload: submissionPayloadForRequest(
+                turn.submissionPayload,
+                {
+                  threadId: requestThreadId,
+                  ...(latestUserMessage?.id
+                    ? { agentKitMessageId: latestUserMessage.id }
+                    : {}),
+                  text: prompt,
+                  ...(turn.references ? { references: turn.references } : {}),
+                  ...(turn.options ? { options: turn.options } : {}),
+                },
+              ),
+            }
+          : {}),
+        ...(turn.references?.length ? { references: turn.references } : {}),
+        ...(turn.options ? { options: turn.options } : {}),
         ...(turn.queuePromotion
           ? {
               queuedMessageId: turn.queuePromotion.messageId,
@@ -4979,6 +5815,7 @@ export function createAgentNativeChatRuntime(
           : {}),
         ...(options.browserTabId ? { browserTabId: options.browserTabId } : {}),
         ...(options.scope ? { scope: options.scope } : {}),
+        ...(actionScope === undefined ? {} : { actionScope }),
         ...(turn.attachments?.length ? { attachments: turn.attachments } : {}),
         ...(turn.metadata ? { metadata: turn.metadata } : {}),
       };
@@ -4994,7 +5831,9 @@ export function createAgentNativeChatRuntime(
       let state = messageStates.get(stateKey);
       if (!state) {
         state = {
-          messageId: createRuntimeId("message"),
+          messageId: context.turnId
+            ? `message-${context.turnId}`
+            : createRuntimeId("message"),
           message: {
             content: [],
             started: false,
@@ -5005,12 +5844,95 @@ export function createAgentNativeChatRuntime(
         };
         messageStates.set(stateKey, state);
       }
+      const steered = steeredUserMessageEvent(event);
+      if (steered) {
+        const base = {
+          sessionId: context.sessionId,
+          ...(context.turnId === undefined ? {} : { turnId: context.turnId }),
+          ...(steered.seq !== undefined
+            ? { metadata: { seq: steered.seq } }
+            : {}),
+        };
+        const userMessage: AgentChatRuntimeMessage = {
+          id: steered.message.id,
+          role: "user",
+          content: [
+            { type: "text", text: steered.message.text },
+            ...steered.attachments,
+          ],
+          ...(steered.message.createdAt === undefined
+            ? {}
+            : { createdAt: steered.message.createdAt }),
+          status: "complete",
+        };
+        const mappedSteer: AgentChatRuntimeKnownEvent[] = [
+          ...(state.message.started
+            ? [
+                {
+                  type: "message-done" as const,
+                  ...base,
+                  message: {
+                    id: state.messageId,
+                    role: "assistant" as const,
+                    content: [],
+                    ...(state.message.omitFromPersistedHistory
+                      ? {
+                          metadata: {
+                            custom: { omitFromPersistedHistory: true },
+                          },
+                        }
+                      : {}),
+                    status: "complete" as const,
+                  },
+                },
+              ]
+            : []),
+          { type: "message-start", ...base, message: userMessage },
+          { type: "message-done", ...base, message: userMessage },
+        ];
+        // The run's output after the delivered message is a new reply, under
+        // the id the server saves it with.
+        state.messageId = steered.continuationMessageId;
+        state.message.content = [];
+        state.message.started = false;
+        state.message.omitFromPersistedHistory = false;
+        return mappedSteer;
+      }
+      if (
+        event &&
+        typeof event === "object" &&
+        (event as { omitFromPersistedHistory?: unknown })
+          .omitFromPersistedHistory === true
+      ) {
+        state.message.omitFromPersistedHistory = true;
+      }
       const mapped = mapAgentNativeEvent(event, {
         sessionId: context.sessionId,
         turnId: context.turnId,
         messageId: state.messageId,
         message: state.message,
       });
+      // A call the turn ended or failed under never reports its own end, so
+      // its held text is written before the reply closes.
+      const closing = mapped.findIndex(
+        (item) =>
+          item.type === "message-done" ||
+          item.type === "done" ||
+          item.type === "error",
+      );
+      if (closing >= 0 && state.message.agentCallText?.size) {
+        const base = {
+          sessionId: context.sessionId,
+          ...(context.turnId === undefined ? {} : { turnId: context.turnId }),
+        };
+        const messages = [...state.message.agentCallText].flatMap(
+          ([participantId, held]) => {
+            const message = takeAgentCallMessage(participantId, held, base);
+            return message ? [message] : [];
+          },
+        );
+        mapped.splice(closing, 0, ...messages);
+      }
       if (
         mapped.some(
           (item) => item.type === "done" && item.reason !== "tool-use",
@@ -5032,6 +5954,11 @@ export function createAgentNativeChatRuntime(
         ...previousMetadata
       } = previousTurn?.metadata ?? {};
       const continuationMetadata = { ...continuation.metadata };
+      const continuationTurnId =
+        metadataString(
+          previousTurn?.metadata,
+          AGENT_NATIVE_CONTINUATION_TURN_ID_METADATA_KEY,
+        ) ?? continuation.turnId;
       delete continuationMetadata[
         AGENT_NATIVE_APPROVED_TOOL_CALLS_METADATA_KEY
       ];
@@ -5041,6 +5968,8 @@ export function createAgentNativeChatRuntime(
       const turnToContinue = continuation.attachments?.length
         ? { ...previousTurn, attachments: continuation.attachments }
         : previousTurn;
+      const { submissionPayload: _submissionPayload, ...continuationTurn } =
+        turnToContinue ?? {};
       const approval = continuation.approval;
       const connection = continuation.connection;
       const messageStateKey = continuation.turnId ?? session.id;
@@ -5056,7 +5985,7 @@ export function createAgentNativeChatRuntime(
         const messageState = messageStates.get(messageStateKey);
         if (messageState) messageState.message.connectionPending = false;
         return startTurn({
-          ...turnToContinue,
+          ...continuationTurn,
           prompt:
             continuation.prompt ??
             `The ${connection.id} connection is now available. Continue the requested work.`,
@@ -5064,7 +5993,7 @@ export function createAgentNativeChatRuntime(
             ...previousMetadata,
             ...continuationMetadata,
             [AGENT_NATIVE_CONTINUATION_TURN_ID_METADATA_KEY]:
-              continuation.turnId,
+              continuationTurnId,
             [AGENT_NATIVE_INTERNAL_CONTINUATION_METADATA_KEY]: true,
           },
           abortSignal: continuation.abortSignal,
@@ -5079,25 +6008,59 @@ export function createAgentNativeChatRuntime(
         const messageState = messageStates.get(messageStateKey);
         if (messageState) messageState.message.approvalPending = false;
         return startTurn({
-          ...turnToContinue,
+          ...continuationTurn,
           prompt: continuation.prompt,
           metadata: {
             ...previousMetadata,
             ...continuationMetadata,
             [AGENT_NATIVE_CONTINUATION_TURN_ID_METADATA_KEY]:
-              continuation.turnId,
+              continuationTurnId,
             [AGENT_NATIVE_INTERNAL_CONTINUATION_METADATA_KEY]: true,
           },
           abortSignal: continuation.abortSignal,
         });
       }
       if (!approval.approved) {
-        messageStates.delete(messageStateKey);
-        return terminalRuntimeTurn({
-          sessionId: session.id,
-          turnId: continuation.turnId,
-          reason: "complete",
-        });
+        return (async () => {
+          const threadId = session.threadId ?? options.threadId ?? session.id;
+          const headers = await resolveHeaders(options.headers, {
+            sessionId: session.id,
+            turnId: continuation.turnId,
+          });
+          if (!headers.has("Content-Type")) {
+            headers.set("Content-Type", "application/json");
+          }
+          const response = await fetchImpl(
+            `${apiUrl.replace(/\/+$/, "")}/threads/${encodeURIComponent(threadId)}/approval-resolution`,
+            {
+              method: "POST",
+              headers,
+              credentials: "same-origin",
+              body: JSON.stringify({
+                approvalId: approval.id,
+                decision: "deny",
+              }),
+            },
+          );
+          let denialResolved = response.ok;
+          if (!denialResolved && response.status === 409) {
+            try {
+              const body = asRecord(await response.clone().json());
+              denialResolved = body?.code === "approval_not_pending";
+            } catch {
+              // coercion-ok: Preserve the original HTTP failure when conflict details are unreadable.
+            }
+          }
+          if (!denialResolved) {
+            throw new Error(await readErrorText(response));
+          }
+          messageStates.delete(messageStateKey);
+          return terminalRuntimeTurn({
+            sessionId: session.id,
+            turnId: continuation.turnId,
+            reason: "complete",
+          });
+        })();
       }
       const messageState = messageStates.get(messageStateKey);
       const approvalParts = [
@@ -5134,10 +6097,10 @@ export function createAgentNativeChatRuntime(
       }
       if (messageState) messageState.message.approvalPending = false;
       return startTurn({
-        ...turnToContinue,
+        ...continuationTurn,
         prompt:
           continuation.prompt ??
-          "Approved. Go ahead and run the requested action.",
+          "The approved action has run. Do not repeat it; use its result in your reply.",
         metadata: {
           ...previousMetadata,
           ...continuationMetadata,
@@ -5149,7 +6112,7 @@ export function createAgentNativeChatRuntime(
                 ],
               }
             : {}),
-          [AGENT_NATIVE_CONTINUATION_TURN_ID_METADATA_KEY]: continuation.turnId,
+          [AGENT_NATIVE_CONTINUATION_TURN_ID_METADATA_KEY]: continuationTurnId,
           [AGENT_NATIVE_INTERNAL_CONTINUATION_METADATA_KEY]: true,
         },
         abortSignal: continuation.abortSignal,
@@ -5166,7 +6129,7 @@ export function createAgentNativeChatRuntime(
   });
 
   const readRunState = async (
-    input: AgentChatRuntimeSubscribeInput,
+    input: AgentChatRuntimeReadRunStateInput,
   ): Promise<ServerRunState> => {
     // Asking again cannot change these answers, so they are not retryable.
     const unreadable = (message: string, status?: number) =>
@@ -5184,6 +6147,9 @@ export function createAgentNativeChatRuntime(
     const query = new URLSearchParams({ threadId });
     if (input.runId) query.set("runId", input.runId);
     if (input.turnId) query.set("turnId", input.turnId);
+    if (input.includePendingConnectionRequest) {
+      query.set("includePendingConnectionRequest", "true");
+    }
     const headers = await resolveHeaders(options.headers, input);
     headers.set("x-agent-native-surface", options.surface ?? "app");
     const response = await runtimeFetch(
@@ -5195,7 +6161,14 @@ export function createAgentNativeChatRuntime(
         signal: input.abortSignal,
       },
     );
-    if (response.status === 404) return { status: "missing" };
+    if (response.status === 404) {
+      return {
+        status: "missing",
+        ...(input.includePendingConnectionRequest
+          ? { pendingConnectionRequestId: null }
+          : {}),
+      };
+    }
     if (!response.ok) throw await readHttpRuntimeError(response);
     let body: unknown;
     try {
@@ -5221,12 +6194,44 @@ export function createAgentNativeChatRuntime(
         response.status,
       );
     }
+    const pendingConnectionRequestId = value?.pendingConnectionRequestId;
+    const startMessageId = value?.startMessageId;
+    if (
+      input.includePendingConnectionRequest &&
+      (!value || !Object.hasOwn(value, "pendingConnectionRequestId"))
+    ) {
+      throw unreadable(
+        "Agent chat run state is unreadable (pending connection request was not returned).",
+        response.status,
+      );
+    }
+    if (
+      startMessageId !== undefined &&
+      (typeof startMessageId !== "string" || !startMessageId.trim())
+    ) {
+      throw unreadable(
+        "Agent chat run state is unreadable (start message ID is invalid).",
+        response.status,
+      );
+    }
+    if (
+      pendingConnectionRequestId !== undefined &&
+      pendingConnectionRequestId !== null &&
+      (typeof pendingConnectionRequestId !== "string" ||
+        !pendingConnectionRequestId.trim())
+    ) {
+      throw unreadable(
+        "Agent chat run state is unreadable (pending connection request ID is invalid).",
+        response.status,
+      );
+    }
     return {
       status,
       runId,
       ...(typeof value?.turnId === "string" && value.turnId
         ? { turnId: value.turnId }
         : {}),
+      ...(typeof startMessageId === "string" ? { startMessageId } : {}),
       ...(typeof value?.startedAt === "number" &&
       Number.isFinite(value.startedAt)
         ? { startedAt: value.startedAt }
@@ -5236,6 +6241,9 @@ export function createAgentNativeChatRuntime(
         : {}),
       terminalReason:
         typeof value?.terminalReason === "string" ? value.terminalReason : null,
+      ...(pendingConnectionRequestId === undefined
+        ? {}
+        : { pendingConnectionRequestId }),
     };
   };
 
@@ -5307,4 +6315,52 @@ function asRecord(value: unknown): Record<string, unknown> | null {
   return value && typeof value === "object" && !Array.isArray(value)
     ? (value as Record<string, unknown>)
     : null;
+}
+
+/**
+ * One line for a delegated agent's live work: the tool it is running (and on
+ * what), or the tail of what it is saying, so a remote coding agent's progress
+ * reads as progress instead of a bare phase name.
+ */
+function summarizeDelegatedActivity(snapshot: {
+  activePhase?: string;
+  toolCalls?: Array<{ name?: string; status?: string; input?: string }>;
+  reasoning?: string[];
+  responseText?: string;
+}): string | undefined {
+  const tools = snapshot.toolCalls ?? [];
+  const lastTool = tools[tools.length - 1];
+  const doneCount = tools.filter((tool) => tool.status !== "running").length;
+  const toolTarget = (input?: string) => {
+    if (!input) return "";
+    try {
+      const parsed = JSON.parse(input) as Record<string, unknown>;
+      const target =
+        parsed.file ??
+        parsed.file_path ??
+        parsed.filePath ??
+        parsed.path ??
+        parsed.command;
+      return typeof target === "string" ? ` ${target}` : "";
+    } catch {
+      // coercion-ok: tool input is free text when it is not JSON.
+      return "";
+    }
+  };
+  if (snapshot.activePhase === "complete") {
+    return tools.length
+      ? `Done · ${tools.length} step${tools.length === 1 ? "" : "s"}`
+      : "Done";
+  }
+  if (snapshot.activePhase === "tool" && lastTool?.name) {
+    return `${lastTool.name}${toolTarget(lastTool.input)} · ${doneCount}/${tools.length}`;
+  }
+  const text =
+    snapshot.responseText ??
+    snapshot.reasoning?.[snapshot.reasoning.length - 1];
+  if (text) {
+    const oneLine = text.replace(/\s+/g, " ").trim();
+    return oneLine.length > 90 ? `${oneLine.slice(0, 89)}…` : oneLine;
+  }
+  return snapshot.activePhase;
 }

@@ -10,6 +10,7 @@ import {
   useRef,
   useMemo,
   type PointerEvent as ReactPointerEvent,
+  type SetStateAction,
 } from "react";
 import * as Y from "yjs";
 
@@ -20,7 +21,11 @@ import {
 import { type StyleChangeMeta } from "@/components/design/EditPanel";
 import type { FrameGeometry } from "@/components/design/multi-screen/types";
 import type { ElementInfo } from "@/components/design/types";
-import { rememberBuilderHostOrigin } from "@/lib/builder-host-origin";
+import { isDesignHotkeyEditableTarget } from "@/hooks/useDesignHotkeys";
+import {
+  type DesignHostMessage,
+  getDesignHostChannel,
+} from "@/host/design-host-channel";
 import { type ClipboardContentLineage } from "@/lib/clipboard-content-lineage";
 import { shellContextChanged, type ShellDesignInput } from "@/lib/shell-design";
 import {
@@ -40,13 +45,10 @@ import {
 } from "../commands/file-creation-history";
 import { createLinkedComponentMutationQueue } from "../commands/linked-component-mutation";
 import { runStartSidebarResize } from "../commands/start-sidebar-resize";
-import {
-  MOTION_DOCK_EXIT_FALLBACK_MS,
-  MOTION_DOCK_EXIT_SETTLE_MS,
-} from "../editor-constants";
 import { reloadRunningAppPreviewFrames } from "../editor-helpers";
 import {
   removeUndoRedoOrderKind,
+  undoRedoOrderKind,
   type UndoRedoOrderKind,
 } from "../editor-state";
 import { focusAgentComposer } from "../effects/focus-agent-composer";
@@ -63,13 +65,26 @@ import {
   type GeometryHistoryEntry,
   type GeometryHistorySelection,
   type PendingTextCreationHistory,
-  type SelectionHistoryEntry,
   MAX_DESIGN_UNDO_STACK,
   mergeLocalContentHistoryFallback,
   removeRecentUndoRedoOrderKinds,
 } from "../history";
+import { handleHostChatState } from "../host-chat-state";
+import {
+  DEFAULT_INSPECTOR_WIDTH,
+  fitDockedPanelWidths,
+  resolveInspectorWidth,
+} from "../inspector-width";
 import { scopedLayerStateId } from "../layer-state-scope";
-import { DEFAULT_LEFT_SIDEBAR_WIDTH } from "../left-sidebar-width";
+import {
+  DEFAULT_DESIGN_LEFT_PANEL,
+  nextDesignLeftPanel,
+  visibleLeftPanel,
+} from "../left-panel-tabs";
+import {
+  DEFAULT_LEFT_SIDEBAR_WIDTH,
+  resolveLeftSidebarWidth,
+} from "../left-sidebar-width";
 import {
   getPendingVisualEditCount,
   pendingLiveEditFrameTargets,
@@ -84,6 +99,13 @@ import {
   type PendingVisualStyleUndoEntry,
   shouldClearPendingLiveEditsAfterReload,
 } from "../pending-edits";
+import {
+  INSPECTOR_WIDTH_STORAGE_KEY,
+  LEFT_SIDEBAR_WIDTH_STORAGE_KEY,
+  readStoredSidebarWidth,
+  storedSidebarWidthOr,
+  writeStoredSidebarWidth,
+} from "../sidebar-width-storage";
 import { type DesignLeftPanel } from "../types";
 import type { EditorCore } from "./use-editor-core";
 
@@ -117,6 +139,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     cancelPendingStructureVerification,
     minimalUiByDefault,
     minimalUiLocked,
+    mode,
   } = editorCore;
 
   const hostChatGeneratingRef = useRef(false);
@@ -162,20 +185,81 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     "idle",
   );
   const stagedHandoffStartTimerRef = useRef<number | undefined>(undefined);
+  const stagedHandoffStartedRef = useRef<(() => void) | undefined>(undefined);
   const [applyingViaHost, setApplyingViaHost] = useState(false);
-  const [activeLeftPanel, setActiveLeftPanel] =
-    useState<DesignLeftPanel | null>("file");
-  const collapseLeftPanel = useCallback(() => setActiveLeftPanel(null), []);
-  // The workbench loads Monaco and follows the selection with source reads, so
-  // it mounts on first open and then stays mounted to keep its state.
-  const codeWorkbenchOpenedRef = useRef(false);
-  if (activeLeftPanel === "code") codeWorkbenchOpenedRef.current = true;
-  const [leftSidebarWidth, setLeftSidebarWidth] = useState(
-    DEFAULT_LEFT_SIDEBAR_WIDTH,
+  const [designLeftPanel, setDesignLeftPanel] =
+    useState<DesignLeftPanel | null>(DEFAULT_DESIGN_LEFT_PANEL);
+  const activeLeftPanel = visibleLeftPanel(mode, designLeftPanel);
+  const editorModeRef = useRef(mode);
+  editorModeRef.current = mode;
+  const setActiveLeftPanelState = useCallback(
+    (next: SetStateAction<DesignLeftPanel | null>) => {
+      setDesignLeftPanel((current) =>
+        nextDesignLeftPanel(
+          editorModeRef.current,
+          current,
+          typeof next === "function" ? next(current) : next,
+        ),
+      );
+    },
+    [],
   );
-  const [rightSidebarWidth, setRightSidebarWidth] = useState(240);
+  const [commentsPanelOpen, setCommentsPanelOpen] = useState(false);
+  const [floatingTopChromeHeight, setFloatingTopChromeHeight] = useState(0);
+  const setActiveLeftPanel = useCallback(
+    (next: SetStateAction<DesignLeftPanel | null>) => {
+      if (next === "threads") {
+        setCommentsPanelOpen(true);
+        return;
+      }
+      setActiveLeftPanelState(next);
+    },
+    [],
+  );
+  const [storedLeftSidebarWidth, setLeftSidebarWidthState] = useState(() =>
+    storedSidebarWidthOr(
+      readStoredSidebarWidth(LEFT_SIDEBAR_WIDTH_STORAGE_KEY),
+      DEFAULT_LEFT_SIDEBAR_WIDTH,
+    ),
+  );
+  const [storedRightSidebarWidth, setRightSidebarWidthState] = useState(() =>
+    storedSidebarWidthOr(
+      readStoredSidebarWidth(INSPECTOR_WIDTH_STORAGE_KEY),
+      DEFAULT_INSPECTOR_WIDTH,
+    ),
+  );
+  const [viewportWidth, setViewportWidth] = useState<number | null>(() =>
+    typeof window === "undefined" ? null : window.innerWidth,
+  );
+  const setLeftSidebarWidth = useCallback((width: number) => {
+    setLeftSidebarWidthState(width);
+    writeStoredSidebarWidth(LEFT_SIDEBAR_WIDTH_STORAGE_KEY, width);
+  }, []);
+  const setRightSidebarWidth = useCallback((width: number) => {
+    setRightSidebarWidthState(width);
+    writeStoredSidebarWidth(INSPECTOR_WIDTH_STORAGE_KEY, width);
+  }, []);
   const [minimalUiRequested, setMinimalUi] = useState(minimalUiByDefault);
   const minimalUi = minimalUiRequested || minimalUiLocked;
+  const leftPanelDocked = !hostOwnsChrome && !minimalUi;
+  const resolvedLeftSidebarWidth = resolveLeftSidebarWidth(
+    storedLeftSidebarWidth,
+  );
+  const fittedPanelWidths =
+    viewportWidth === null
+      ? null
+      : fitDockedPanelWidths({
+          left: leftPanelDocked ? resolvedLeftSidebarWidth : 0,
+          right: resolveInspectorWidth(storedRightSidebarWidth),
+          viewportWidth,
+        });
+  const leftSidebarWidth =
+    leftPanelDocked && fittedPanelWidths
+      ? fittedPanelWidths.left
+      : resolvedLeftSidebarWidth;
+  const rightSidebarWidth =
+    fittedPanelWidths?.right ?? resolveInspectorWidth(storedRightSidebarWidth);
+  const collapseLeftPanel = useCallback(() => setMinimalUi(true), []);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
   const leftSidebarContentRef = useRef<HTMLDivElement | null>(null);
   const rightSidebarContentRef = useRef<HTMLDivElement | null>(null);
@@ -212,6 +296,8 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     new Map(),
   );
   const renderedElementInfoRevisionRef = useRef(0);
+  const [renderedElementInfoVersion, setRenderedElementInfoVersion] =
+    useState(0);
   const rehydrateRenderedElementInfoRef = useRef<(() => void) | null>(null);
   const renderedInfoRehydratePendingRef = useRef(false);
   const invalidateRenderedElementInfo = useCallback(() => {
@@ -319,87 +405,6 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   const clipboardPasteUndoStackRef = useRef<ContentHistoryChange[]>([]);
   const clipboardPasteRedoStackRef = useRef<ContentHistoryChange[]>([]);
 
-  const [motionDockOpen, setMotionDockOpen] = useState(false);
-  const [motionDockMounted, setMotionDockMounted] = useState(false);
-  const motionDockUnmountTimerRef = useRef<number | null>(null);
-  const motionDockOpenAnimationFrameRef = useRef<number | null>(null);
-  const motionAutosaveTimerRef = useRef<number | null>(null);
-  const motionAutosaveFlushRef = useRef<(() => void) | null>(null);
-  const clearMotionDockUnmountTimer = useCallback(() => {
-    if (motionDockUnmountTimerRef.current === null) return;
-    window.clearTimeout(motionDockUnmountTimerRef.current);
-    motionDockUnmountTimerRef.current = null;
-  }, []);
-  const clearMotionDockOpenAnimationFrame = useCallback(() => {
-    if (
-      typeof window === "undefined" ||
-      motionDockOpenAnimationFrameRef.current === null
-    ) {
-      return;
-    }
-    window.cancelAnimationFrame(motionDockOpenAnimationFrameRef.current);
-    motionDockOpenAnimationFrameRef.current = null;
-  }, []);
-  const clearMotionAutosaveTimer = useCallback(() => {
-    motionAutosaveFlushRef.current = null;
-    if (motionAutosaveTimerRef.current === null) return;
-    window.clearTimeout(motionAutosaveTimerRef.current);
-    motionAutosaveTimerRef.current = null;
-  }, []);
-  const setMotionDockOpenAnimated = useCallback(
-    (open: boolean) => {
-      clearMotionDockUnmountTimer();
-      clearMotionDockOpenAnimationFrame();
-      if (open) {
-        setMotionDockMounted(true);
-        if (typeof window === "undefined") {
-          setMotionDockOpen(true);
-          return;
-        }
-        motionDockOpenAnimationFrameRef.current = window.requestAnimationFrame(
-          () => {
-            motionDockOpenAnimationFrameRef.current =
-              window.requestAnimationFrame(() => {
-                setMotionDockOpen(true);
-                motionDockOpenAnimationFrameRef.current = null;
-              });
-          },
-        );
-        return;
-      }
-
-      setMotionDockOpen(false);
-      if (typeof window === "undefined") {
-        setMotionDockMounted(false);
-        return;
-      }
-      motionDockUnmountTimerRef.current = window.setTimeout(() => {
-        setMotionDockMounted(false);
-        motionDockUnmountTimerRef.current = null;
-      }, MOTION_DOCK_EXIT_FALLBACK_MS);
-    },
-    [clearMotionDockOpenAnimationFrame, clearMotionDockUnmountTimer],
-  );
-  const handleMotionDockExitComplete = useCallback(() => {
-    if (motionDockOpen) return;
-    clearMotionDockUnmountTimer();
-    if (typeof window === "undefined") {
-      setMotionDockMounted(false);
-      return;
-    }
-    motionDockUnmountTimerRef.current = window.setTimeout(() => {
-      setMotionDockMounted(false);
-      motionDockUnmountTimerRef.current = null;
-    }, MOTION_DOCK_EXIT_SETTLE_MS);
-  }, [clearMotionDockUnmountTimer, motionDockOpen]);
-  const [shaderFillPreview, setShaderFillPreview] = useState<{
-    selector?: string;
-    nodeId?: string;
-    css: string;
-  } | null>(null);
-  const shaderFillPreviewActiveRef = useRef(false);
-  shaderFillPreviewActiveRef.current = shaderFillPreview !== null;
-
   const [activeBreakpointWidthState, setActiveBreakpointWidthState] = useState<
     number | undefined
   >(undefined);
@@ -416,18 +421,24 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     (side: "left" | "right", event: ReactPointerEvent<HTMLDivElement>) =>
       runStartSidebarResize(
         {
-          activeLeftPanel,
           leftSidebarContentRef,
           leftSidebarWidth,
           rightSidebarContentRef,
           rightSidebarWidth,
-          setLeftSidebarWidth,
-          setRightSidebarWidth,
+          setLeftSidebarWidth: setLeftSidebarWidthState,
+          setRightSidebarWidth: setRightSidebarWidthState,
+          commitLeftSidebarWidth: setLeftSidebarWidth,
+          commitRightSidebarWidth: setRightSidebarWidth,
         },
         side,
         event,
       ),
-    [activeLeftPanel, leftSidebarWidth, rightSidebarWidth],
+    [
+      leftSidebarWidth,
+      rightSidebarWidth,
+      setLeftSidebarWidth,
+      setRightSidebarWidth,
+    ],
   );
   const [canUndo, setCanUndo] = useState(false);
   const [canRedo, setCanRedo] = useState(false);
@@ -476,8 +487,8 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   const replayPendingHistoryRef = useRef<
     ((direction: "undo" | "redo") => void) | null
   >(null);
-  const historyOrderRef = useRef<(UndoRedoOrderKind | "selection")[]>([]);
-  const redoOrderRef = useRef<(UndoRedoOrderKind | "selection")[]>([]);
+  const historyOrderRef = useRef<UndoRedoOrderKind[]>([]);
+  const redoOrderRef = useRef<UndoRedoOrderKind[]>([]);
   const clearPendingLiveEditState = useCallback(
     (options: { preserveDurableHandoff?: boolean } = {}) => {
       pendingLiveEditReloadedTargetsRef.current.clear();
@@ -500,6 +511,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
         }
       }
       stagedSourceHandoffRef.current = "idle";
+      stagedHandoffStartedRef.current = undefined;
       setApplyingViaHost(false);
       if (pendingEditSessionDesignIdRef.current === id) {
         clearPendingEditSessionRecovery();
@@ -514,10 +526,14 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
       pendingLiveNonStyleUndoStackRef.current = [];
       pendingLiveNonStyleRedoStackRef.current = [];
       historyOrderRef.current = historyOrderRef.current.filter(
-        (kind) => kind !== "pending-style" && kind !== "pending-live",
+        (kind) =>
+          undoRedoOrderKind(kind) !== "pending-style" &&
+          undoRedoOrderKind(kind) !== "pending-live",
       );
       redoOrderRef.current = redoOrderRef.current.filter(
-        (kind) => kind !== "pending-style" && kind !== "pending-live",
+        (kind) =>
+          undoRedoOrderKind(kind) !== "pending-style" &&
+          undoRedoOrderKind(kind) !== "pending-live",
       );
       pendingStructureRedoReplayRef.current = undefined;
       if (pendingStructureRedoReplayTimerRef.current !== undefined) {
@@ -623,10 +639,33 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 767px)");
     const update = () => setIsMobileViewport(mediaQuery.matches);
+    const updateViewportWidth = () => setViewportWidth(window.innerWidth);
     update();
     mediaQuery.addEventListener("change", update);
-    return () => mediaQuery.removeEventListener("change", update);
+    window.addEventListener("resize", updateViewportWidth);
+    return () => {
+      mediaQuery.removeEventListener("change", update);
+      window.removeEventListener("resize", updateViewportWidth);
+    };
   }, []);
+  const minimalUiRequestedRef = useRef(minimalUiRequested);
+  minimalUiRequestedRef.current = minimalUiRequested;
+  const minimalUiBeforePhoneRef = useRef<boolean | null>(null);
+  useEffect(() => {
+    if (isMobileViewport) {
+      minimalUiBeforePhoneRef.current = minimalUiRequestedRef.current;
+      const focusedElement = document.activeElement;
+      const editingInSidebar =
+        leftSidebarContentRef.current?.contains(focusedElement) &&
+        isDesignHotkeyEditableTarget(focusedElement);
+      if (!editingInSidebar) setMinimalUi(true);
+      return;
+    }
+    const before = minimalUiBeforePhoneRef.current;
+    if (before === null) return;
+    minimalUiBeforePhoneRef.current = null;
+    setMinimalUi(before);
+  }, [isMobileViewport]);
   useEffect(() => {
     hasActiveSelectionRef.current =
       selectedElement !== null || selectedLayerIdsState.length > 0;
@@ -683,57 +722,20 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     }, 0);
     return () => window.clearTimeout(timeout);
   }, [pendingLayerNameReplayRequest]);
-  useEffect(
-    () => () => {
-      clearMotionDockUnmountTimer();
-      clearMotionDockOpenAnimationFrame();
-    },
-    [clearMotionDockOpenAnimationFrame, clearMotionDockUnmountTimer],
-  );
-  useEffect(
-    () => () => {
-      const flushPendingMotionAutosave = motionAutosaveFlushRef.current;
-      if (flushPendingMotionAutosave) {
-        flushPendingMotionAutosave();
-        return;
-      }
-      clearMotionAutosaveTimer();
-    },
-    [clearMotionAutosaveTimer],
-  );
   useEffect(() => {
     activeBreakpointWidthStateRef.current = activeBreakpointWidthState;
     invalidateRenderedElementInfo();
   }, [activeBreakpointWidthState, invalidateRenderedElementInfo]);
   useEffect(() => {
     if (!builderHostProtocolActive) return;
-    window.parent.postMessage({ type: "agentNative.appReady" }, "*");
+    const channel = getDesignHostChannel();
+    channel.send({ type: "agentNative.appReady" });
 
-    function handleDesignHostMessage(event: MessageEvent) {
-      if (event.source !== window.parent) return;
-      const origin = event.origin ?? "";
-      try {
-        const hostname = new URL(origin).hostname.toLowerCase();
-        const trusted =
-          hostname === "builder.io" ||
-          hostname.endsWith(".builder.io") ||
-          hostname === "builder.my" ||
-          hostname.endsWith(".builder.my") ||
-          hostname === "localhost" ||
-          hostname === "127.0.0.1";
-        if (!trusted) return;
-      } catch {
-        return;
-      }
-
-      const data = event.data;
-      if (!data || typeof data.type !== "string") return;
-
+    function handleDesignHostMessage(data: DesignHostMessage) {
       if (data.type === "design:init") {
         if (!parentOriginRef.current) {
-          parentOriginRef.current = origin;
+          parentOriginRef.current = channel.hostOrigin;
         }
-        rememberBuilderHostOrigin(origin);
         const { previewUrl, routes, context } = data.data ?? {};
         if (typeof previewUrl === "string" && isBuilderPreviewUrl(previewUrl)) {
           setBuilderPreviewUrl(previewUrl);
@@ -788,35 +790,26 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
       }
 
       if (data.type === "design:chatState") {
-        const next = data.data?.state;
-        if (
-          next === "generating" &&
-          stagedSourceHandoffRef.current === "awaiting-start"
-        ) {
-          stagedSourceHandoffRef.current = "running";
-          if (stagedHandoffStartTimerRef.current !== undefined) {
-            window.clearTimeout(stagedHandoffStartTimerRef.current);
-            stagedHandoffStartTimerRef.current = undefined;
-          }
-        }
-        if (hostChatGeneratingRef.current && next !== "generating") {
-          reloadRunningAppPreviewFrames();
-          if (stagedSourceHandoffRef.current === "running") {
-            stagedSourceHandoffRef.current = "idle";
-            setApplyingViaHost(false);
-            if (next === "idle") clearPendingLiveEditStateRef.current();
-          }
-        }
-        hostChatGeneratingRef.current = next === "generating";
+        handleHostChatState({
+          next: data.data?.state,
+          hostChatGeneratingRef,
+          stagedSourceHandoffRef,
+          stagedHandoffStartedRef,
+          clearStartTimer: () => {
+            if (stagedHandoffStartTimerRef.current !== undefined) {
+              window.clearTimeout(stagedHandoffStartTimerRef.current);
+              stagedHandoffStartTimerRef.current = undefined;
+            }
+          },
+          setApplyingViaHost,
+          reloadRunningAppPreviewFrames,
+        });
       }
     }
 
-    window.addEventListener("message", handleDesignHostMessage);
-    return () => window.removeEventListener("message", handleDesignHostMessage);
+    return channel.subscribe(handleDesignHostMessage);
   }, [builderHostProtocolActive]);
 
-  const selectionUndoStackRef = useRef<SelectionHistoryEntry[]>([]);
-  const selectionRedoStackRef = useRef<SelectionHistoryEntry[]>([]);
   const clearRedoStacks = useCallback(() => {
     contentRedoStackRef.current = [];
     contentRedoSelectionStackRef.current = [];
@@ -828,7 +821,6 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     pendingLiveNonStyleRedoStackRef.current = [];
     clipboardPasteRedoStackRef.current = [];
     pendingStructureRedoReplayRef.current = undefined;
-    selectionRedoStackRef.current = [];
     if (pendingStructureRedoReplayTimerRef.current !== undefined) {
       window.clearTimeout(pendingStructureRedoReplayTimerRef.current);
       pendingStructureRedoReplayTimerRef.current = undefined;
@@ -843,7 +835,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
   const historySourceReaderRef = useRef<(screenId: string) => string>(() => {
     throw new Error("History source reader is not initialized");
   });
-  const captureCurrentSelection = (): GeometryHistorySelection => {
+  const captureCurrentSelection = useCallback((): GeometryHistorySelection => {
     recordDesignPerformance("captureCurrentSelection");
     return captureHistorySelectionFromOwners(
       {
@@ -857,7 +849,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
       codeLayerOwnerByNodeIdRef.current,
       (screenId) => historySourceReaderRef.current(screenId),
     );
-  };
+  }, []);
   // Runs after every history push; same-value sets right after a commit still
   // re-render the whole editor, so only real changes are published.
   const publishedUndoRedoRef = useRef({ canUndo: false, canRedo: false });
@@ -934,8 +926,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
           (contentUndoStackRef.current.length > 0 ||
             geometryUndoStackRef.current.length > 0 ||
             fileCreationUndoStackRef.current.length > 0 ||
-            fileDeletionUndoStackRef.current.length > 0 ||
-            selectionUndoStackRef.current.length > 0)),
+            fileDeletionUndoStackRef.current.length > 0)),
       contentRedoStackRef.current.some(
         (entry) => "linkedComponent" in entry && entry.linkedComponent,
       ) ||
@@ -948,8 +939,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
           (contentRedoStackRef.current.length > 0 ||
             geometryRedoStackRef.current.length > 0 ||
             fileCreationRedoStackRef.current.length > 0 ||
-            fileDeletionRedoStackRef.current.length > 0 ||
-            selectionRedoStackRef.current.length > 0)),
+            fileDeletionRedoStackRef.current.length > 0)),
     );
   }, [publishUndoRedo]);
   useEffect(() => {
@@ -971,7 +961,11 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
       const activeHistoryFileId = activeFileIdForUndoRef.current;
       if (
         activeHistoryFileId &&
-        changes.some((change) => change.fileId === activeHistoryFileId)
+        changes.some(
+          (change) =>
+            change.fileId === activeHistoryFileId &&
+            change.before !== change.after,
+        )
       ) {
         undoManagerRef.current?.clear(true, false);
         localContentUndoStackRef.current =
@@ -1169,8 +1163,6 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     fileDeletionRedoStackRef.current = [];
     fileHistoryMutationPendingRef.current = false;
     clearPendingHistoryDirections();
-    selectionUndoStackRef.current = [];
-    selectionRedoStackRef.current = [];
     clipboardPasteUndoStackRef.current = [];
     clipboardPasteRedoStackRef.current = [];
     latestClipboardMutationContentRef.current.clear();
@@ -1287,6 +1279,7 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     pendingLiveNonStyleRedoStackRef,
     pendingStructureRedoReplayRef,
     stagedSourceHandoffRef,
+    stagedHandoffStartedRef,
     stagedHandoffStartTimerRef,
     applyingViaHost,
     setApplyingViaHost,
@@ -1295,11 +1288,17 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     clearReloadedPendingLiveEdits,
     handleLiveScreenRuntimeReload,
     activeLeftPanel,
+    designLeftPanel,
     setActiveLeftPanel,
     collapseLeftPanel,
-    codeWorkbenchOpenedRef,
+    commentsPanelOpen,
+    setCommentsPanelOpen,
+    floatingTopChromeHeight,
+    setFloatingTopChromeHeight,
     leftSidebarWidth,
+    setLeftSidebarWidth,
     rightSidebarWidth,
+    setRightSidebarWidth,
     minimalUi,
     setMinimalUi,
     isMobileViewport,
@@ -1313,6 +1312,8 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     selectedScreenStyleChangeRef,
     renderedElementInfoByLayerKeyRef,
     renderedElementInfoRevisionRef,
+    renderedElementInfoVersion,
+    setRenderedElementInfoVersion,
     rehydrateRenderedElementInfoRef,
     invalidateRenderedElementInfo,
     rehydrateRenderedInfoAfterPreview,
@@ -1340,19 +1341,6 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     latestClipboardMutationContentRef,
     clipboardPasteUndoStackRef,
     clipboardPasteRedoStackRef,
-    motionDockOpen,
-    setMotionDockOpen,
-    motionDockMounted,
-    setMotionDockMounted,
-    motionAutosaveTimerRef,
-    motionAutosaveFlushRef,
-    clearMotionDockUnmountTimer,
-    clearMotionAutosaveTimer,
-    setMotionDockOpenAnimated,
-    handleMotionDockExitComplete,
-    shaderFillPreview,
-    setShaderFillPreview,
-    shaderFillPreviewActiveRef,
     activeBreakpointWidthState,
     setActiveBreakpointWidthState,
     activeBreakpointWidthStateRef,
@@ -1387,8 +1375,6 @@ export function useEditorHistory({ editorCore }: { editorCore: EditorCore }) {
     replayPendingHistoryRef,
     historyOrderRef,
     redoOrderRef,
-    selectionUndoStackRef,
-    selectionRedoStackRef,
     clearRedoStacks,
     clearPendingHistoryDirections,
     historySourceReaderRef,

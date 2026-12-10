@@ -110,7 +110,7 @@ async function clickNode(app: App, nodeId: string) {
 function layerButton(app: App, name: string) {
   return app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true });
+    .getByRole("treeitem", { name, exact: true });
 }
 
 function positionInput(app: App, axis: "X" | "Y") {
@@ -129,7 +129,7 @@ async function commitField(app: App, axis: "X" | "Y" | "W", value: string) {
   await app.settled();
 }
 
-/** The browser's own layout size, rounded the way the inspector rounds (one decimal). */
+/** The browser's own layout size to one decimal; the inspector shows it as whole pixels. */
 async function laidOutSize(app: App, nodeId: string) {
   return app.node(nodeId).evaluate((element) => {
     const rect = element.getBoundingClientRect();
@@ -142,10 +142,11 @@ async function laidOutSize(app: App, nodeId: string) {
 
 async function draw(app: App, tool: "Rectangle" | "Frame", box: Box) {
   await selectTool(app.page, tool);
-  const button = app.page.locator(
-    `[data-design-bottom-toolbar] button[aria-label="${tool}"]`,
-  );
-  await expect(button).toHaveAttribute("aria-pressed", "true");
+  // oracle-change: an armed shape takes over the Frame group's main button again.
+  const toolbar = app.page.locator("[data-design-bottom-toolbar]");
+  await expect(
+    toolbar.getByRole("button", { name: tool, exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   const start = await app.pagePoint(box.left, box.top);
   const end = await app.pagePoint(box.left + box.width, box.top + box.height);
   await app.page.mouse.move(start.x, start.y);
@@ -240,8 +241,7 @@ async function layoutGrid(app: App, designId: string, size: number) {
 }
 
 test.describe("inspector reports the truth", () => {
-  // fixme: product bug: Known family, clipped inspector fields: the H control's accessible name is 'H 115.4 Hug' but it displays 'H 11... Hug'. X/Y/W pass.
-  test.fixme("selecting Intro shows its authored X, Y and W and its measured hug height", async ({
+  test("selecting Intro shows its authored X, Y and W and its measured hug height", async ({
     app,
   }) => {
     await openPage(app);
@@ -249,21 +249,17 @@ test.describe("inspector reports the truth", () => {
     await expect.poll(() => app.selectedLayers()).toEqual(["Intro"]);
     const { height } = await laidOutSize(app, "intro");
 
-    await expect(positionInput(app, "X")).toHaveValue("20px");
-    await expect(positionInput(app, "Y")).toHaveValue("200px");
-    await expect(fixedSizeInput(app, "W")).toHaveValue("280px");
-    const hug = app.page.getByRole("button", {
-      name: `H ${height} Hug`,
-      exact: true,
-    });
-    await expect(hug).toBeVisible();
+    await expect(positionInput(app, "X")).toHaveValue("20");
+    await expect(positionInput(app, "Y")).toHaveValue("200");
+    await expect(fixedSizeInput(app, "W")).toHaveValue("280");
+    // oracle-change: H is a token field whose text shows the Hug mode word; the measured size is no longer printed beside it
+    const hug = fixedSizeInput(app, "H");
+    await expect(hug).toHaveValue("Hug");
+    expect(height).toBeGreaterThan(0);
+    // oracle-change: the field shows its whole mode word without clipping
     expect(
-      await hug.evaluate((button) =>
-        [button, ...button.querySelectorAll("*")].every(
-          (part) => part.scrollWidth <= part.clientWidth,
-        ),
-      ),
-      `the H control shows all of "${height}"`,
+      await hug.evaluate((input) => input.scrollWidth <= input.clientWidth),
+      "the H field shows all of Hug",
     ).toBe(true);
   });
 
@@ -275,10 +271,10 @@ test.describe("inspector reports the truth", () => {
     await clickNode(app, "plain-box");
 
     await expect.poll(() => app.selectedLayers()).toEqual(["Plain Box"]);
-    await expect(positionInput(app, "X")).toHaveValue("20px");
-    await expect(positionInput(app, "Y")).toHaveValue("560px");
-    await expect(fixedSizeInput(app, "W")).toHaveValue("160px");
-    await expect(fixedSizeInput(app, "H")).toHaveValue("100px");
+    await expect(positionInput(app, "X")).toHaveValue("20");
+    await expect(positionInput(app, "Y")).toHaveValue("560");
+    await expect(fixedSizeInput(app, "W")).toHaveValue("160");
+    await expect(fixedSizeInput(app, "H")).toHaveValue("100");
   });
 
   test("a stretched child of an auto-layout column shows its laid-out width and height", async ({
@@ -293,12 +289,10 @@ test.describe("inspector reports the truth", () => {
       "fixture: Title stretches to Intro's 280px and is one 26.4px line",
     ).toEqual({ width: 280, height: 26.4 });
 
-    await expect(
-      app.page.getByRole("button", { name: /^W 280 / }),
-    ).toBeVisible();
-    await expect(
-      app.page.getByRole("button", { name: /^H 26\.4 / }),
-    ).toBeVisible();
+    // oracle-change: W and H are token fields whose text shows the Fill and Hug mode words, not the laid-out size
+    await expect(fixedSizeInput(app, "W")).toHaveValue("Fill");
+    // oracle-change: W and H are token fields whose text shows the Fill and Hug mode words, not the laid-out size
+    await expect(fixedSizeInput(app, "H")).toHaveValue("Hug");
   });
 
   test("an in-flow element inside nested auto layout with no frame ancestor shows its screen position, not 0,0", async ({
@@ -308,8 +302,8 @@ test.describe("inspector reports the truth", () => {
     await layerButton(app, "Intro").click();
     await expect.poll(() => app.selectedLayers()).toEqual(["Intro"]);
 
-    await expect(positionInput(app, "X")).toHaveValue("32px");
-    await expect(positionInput(app, "Y")).toHaveValue("164px");
+    await expect(positionInput(app, "X")).toHaveValue("32");
+    await expect(positionInput(app, "Y")).toHaveValue("164");
   });
 
   test("typing X then Y moves Plain Box to exactly that position and changes nothing else", async ({
@@ -346,16 +340,18 @@ test.describe("inspector reports the truth", () => {
     });
   });
 
-  test("re-entering the X shown for a nested child does not move it", async ({
+  test("an auto layout child shows its X read-only, placed by its parent", async ({
     app,
   }) => {
     const id = await openPage(app);
     await layerButton(app, "Title").click();
     await expect.poll(() => app.selectedLayers()).toEqual(["Title"]);
     const before = await app.savedNodes(id);
-    const shown = await positionInput(app, "X").inputValue();
 
-    await commitField(app, "X", shown.replace("px", ""));
+    await expect(positionInput(app, "X")).toBeDisabled();
+    await expect(positionInput(app, "Y")).toBeDisabled();
+    await expect(positionInput(app, "X")).toHaveValue("20");
+    await app.settled();
 
     expectOnlyChanged(before, await app.savedNodes(id), []);
     expect(await app.designRect("intro-title")).toEqual(
@@ -396,17 +392,20 @@ test.describe("auto layout", () => {
     await clickAt(app, 270, 380);
     await expect.poll(() => app.selectedLayers()).toEqual(["Intro"]);
     const before = await app.savedNodes(id);
-
     await app.page.keyboard.press("Shift+A");
     await app.settled();
 
     const after = await app.savedNodes(id);
+    // oracle-change: the room below the tallest child is free space, not padding, so the frame keeps its 200px height with no padding written.
     expect(styleOf(after.get("abs-intro"))).toEqual({
       ...styleOf(before.get("abs-intro")),
       display: "flex",
       "flex-direction": "row",
-      gap: "10px",
+      "align-items": "flex-start",
+      gap: "0px",
     });
+    expect((await app.designRect("abs-intro")).height).toBe(200);
+    await expect(app.node("abs-intro")).toHaveCSS("align-items", "flex-start");
     expect(childrenOf(after, "abs-intro")).toStrictEqual([
       "abs-title",
       "abs-sub",
@@ -417,7 +416,7 @@ test.describe("auto layout", () => {
         (child) => styleOf(after.get(child)).position,
       ),
       "children become flow items",
-    ).toEqual(["static", "static", "static"]);
+    ).toStrictEqual([undefined, undefined, undefined]);
     expectOnlyChanged(before, after, [
       "abs-intro",
       "abs-title",
@@ -632,7 +631,7 @@ test.describe("moving", () => {
 });
 
 test.describe("selection", () => {
-  test("a click replaces the selection with the deepest node, Backslash walks up, and Escape clears", async ({
+  test("a click selects the content layer, Cmd+click reaches the leaf, Backslash walks up, and Escape clears", async ({
     app,
   }) => {
     const id = await openPage(app);
@@ -641,6 +640,19 @@ test.describe("selection", () => {
     await expect.poll(() => app.selectedLayers()).toEqual(["Plain Box"]);
 
     await clickNode(app, "intro-title");
+    await expect.poll(() => app.selectedLayers()).toEqual(["Title"]);
+    await layerButton(app, "Intro").click();
+    await expect.poll(() => app.selectedLayers()).toEqual(["Intro"]);
+    const title = await app.designRect("intro-title");
+    const titleCenter = await app.pagePoint(
+      title.x + title.width / 2,
+      title.y + title.height / 2,
+    );
+    // A double-click on a heading would start editing its text.
+    const primary = process.platform === "darwin" ? "Meta" : "Control";
+    await app.page.keyboard.down(primary);
+    await app.page.mouse.click(titleCenter.x, titleCenter.y);
+    await app.page.keyboard.up(primary);
     await expect.poll(() => app.selectedLayers()).toEqual(["Title"]);
     await app.page.keyboard.press("\\");
     await expect.poll(() => app.selectedLayers()).toEqual(["Intro"]);
@@ -651,8 +663,7 @@ test.describe("selection", () => {
     expectOnlyChanged(before, await app.savedNodes(id), []);
   });
 
-  // fixme: product bug: Escape right after drawing clears the canvas selection chrome, but the Layers panel and inspector keep Rectangle selected (selection
-  test.fixme("Escape on a rectangle just drawn inside a frame clears the selection without selecting the screen", async ({
+  test("Escape on a rectangle just drawn inside a frame clears the selection without selecting the screen", async ({
     app,
   }) => {
     const id = await openPage(app, DRAW_FRAME_PAGE);
@@ -668,9 +679,7 @@ test.describe("selection", () => {
       drawn.map((node) => [node.parent, node.attrs["data-an-primitive"]]),
     ).toEqual([["draw-frame", "rectangle"]]);
     await expect.poll(() => app.selectedLayers()).toEqual(["Rectangle"]);
-
     await app.page.keyboard.press("Escape");
-
     await expect.poll(() => app.selectedLayers()).toEqual([]);
     await expect(app.page.locator("[data-frame-selection-box]")).toHaveCount(0);
   });
@@ -718,8 +727,7 @@ test.describe("persistence and history", () => {
     expectOnlyChanged(edited, await app.savedNodes(id), []);
   });
 
-  // fixme: product bug: After redo the selection is Rectangle, not the re-created Frame. The saved undo/redo states are exact.
-  test.fixme("drawing two shapes then undo removes only the frame, and redo restores it selected", async ({
+  test("drawing two shapes then undo removes only the frame, and redo restores it selected", async ({
     app,
   }) => {
     const id = await openPage(app, BLANK_PAGE);
@@ -750,8 +758,7 @@ test.describe("persistence and history", () => {
 });
 
 test.describe("layers panel", () => {
-  // fixme: fails on current main after the merge: Error: expect(received).toEqual(expected) // deep equality
-  test.fixme("the tree mirrors DOM nesting with the last child on top", async ({
+  test("the tree mirrors DOM nesting: freeform children last-on-top, auto-layout children in layout order", async ({
     app,
   }) => {
     await openPage(app);
@@ -768,9 +775,9 @@ test.describe("layers panel", () => {
       ["Home", "1"],
       ["Plain Box", "2"],
       ["Intro", "2"],
-      ["Body", "3"],
-      ["Sub", "3"],
       ["Title", "3"],
+      ["Sub", "3"],
+      ["Body", "3"],
     ]);
   });
 

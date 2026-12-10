@@ -37,8 +37,11 @@ export default defineAction({
       }),
     ),
   }),
+  outputErrorStrategy: "strict",
+  mcpOutputSchema: true,
   readOnly: true,
   grounding: true,
+  mcpTool: false,
   run: async ({ connectionIds }, ctx) => {
     const admin = await requireDbAdminContextFromRequest(ctx);
     const connections = await listDbAdminConnections(admin, {

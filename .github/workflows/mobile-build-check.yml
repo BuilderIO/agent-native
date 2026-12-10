@@ -16,6 +16,7 @@ on:
       - "packages/core/tsconfig*.json"
       - "packages/core/scripts/finalize-build.mjs"
       - "packages/core/scripts/check-dist-imports.mjs"
+      - "packages/core/scripts/generate-mcp-app-embed-resolver.mjs"
       - "packages/core/src/client/**"
       - "packages/core/src/shared/**"
       - "packages/core/src/localization/**"
@@ -23,6 +24,9 @@ on:
       - "packages/core/src/action-ui.ts"
       - "packages/core/src/agent/**"
       - "packages/core/src/code-agents/**"
+      - "packages/core/src/coding-tools/run-code-result.ts"
+      - "packages/core/src/collab/bounded-task-bundle.ts"
+      - "packages/core/src/collab/bounded-task-source.ts"
       - "packages/core/src/session-replay-iframe-protocol.ts"
       - "packages/core/src/app-config/run-lifecycle-invariants.ts"
       - "packages/core/src/observability/otel-provider.ts"
@@ -32,6 +36,8 @@ on:
       - "packages/core/src/package-lifecycle/migration-message.ts"
       - "packages/core/src/tracking/posthog-exception.ts"
       - "packages/core/src/tracking/redaction.ts"
+      - "packages/core/src/vite/bounded-task-plugin.ts"
+      - "packages/core/src/vitest-config.ts"
       - "!packages/**/*.spec.ts"
       - "!packages/**/*.spec.tsx"
       - "!packages/**/*.test.ts"
@@ -53,6 +59,7 @@ on:
       - "packages/core/tsconfig*.json"
       - "packages/core/scripts/finalize-build.mjs"
       - "packages/core/scripts/check-dist-imports.mjs"
+      - "packages/core/scripts/generate-mcp-app-embed-resolver.mjs"
       - "packages/core/src/client/**"
       - "packages/core/src/shared/**"
       - "packages/core/src/localization/**"
@@ -60,6 +67,9 @@ on:
       - "packages/core/src/action-ui.ts"
       - "packages/core/src/agent/**"
       - "packages/core/src/code-agents/**"
+      - "packages/core/src/coding-tools/run-code-result.ts"
+      - "packages/core/src/collab/bounded-task-bundle.ts"
+      - "packages/core/src/collab/bounded-task-source.ts"
       - "packages/core/src/session-replay-iframe-protocol.ts"
       - "packages/core/src/app-config/run-lifecycle-invariants.ts"
       - "packages/core/src/observability/otel-provider.ts"
@@ -69,6 +79,8 @@ on:
       - "packages/core/src/package-lifecycle/migration-message.ts"
       - "packages/core/src/tracking/posthog-exception.ts"
       - "packages/core/src/tracking/redaction.ts"
+      - "packages/core/src/vite/bounded-task-plugin.ts"
+      - "packages/core/src/vitest-config.ts"
       - "!packages/**/*.spec.ts"
       - "!packages/**/*.spec.tsx"
       - "!packages/**/*.test.ts"
@@ -122,9 +134,9 @@ jobs:
             echo "No native build input changed; skipping the Gradle compile."
           fi
 
-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
           cache: pnpm
@@ -183,9 +195,9 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
-      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
           cache: pnpm

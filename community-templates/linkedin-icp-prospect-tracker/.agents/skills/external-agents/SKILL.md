@@ -52,12 +52,12 @@ strict URL, SSRF, size, redirect, schema, and exact callback validation; URL-lik
 client ids never fall back to dynamic registration. Traditional non-URL clients
 continue to use public-client dynamic registration.
 
-Actions marked `needsApproval` use MCP 2026 `input_required` elicitation. The
-approval is bound to the authenticated caller, exact action, exact arguments,
-and expiry, and its durable grant is consumed atomically before the action runs.
-If the host cannot complete the approval exchange, the predicate throws, the
-state is invalid or replayed, or durable storage is unavailable, the action
-fails closed.
+Actions marked `needsApproval` ask through MCP 2026 `input_required`
+elicitation. A client that can't prompt (every stateless 2025-era client),
+declines, or cancels gets a tool result linking to the app's review page, where
+only the same signed-in user and org decide. After Approve, the identical call
+runs once within ten minutes. Grants bind caller, action, arguments, expiry, and
+fail closed.
 
 Claude and ChatGPT can cache custom connector tool/resource metadata. After
 changing MCP App metadata or the shared `embedApp()` shell, validate with a
@@ -247,17 +247,19 @@ connection or page WebMCP. Route UI through
 unless they explicitly opt into the full catalog, and
 `publicAgent.expose` remains the action-level opt-in for safe read/ingest tools
 outside the compact MCP Apps catalog. Apps can set
-`externalAgents.authenticatedReads: "auto"` to automatically advertise every
-action that is GET + `readOnly` + `publicAgent.requiresAuth`, instead of
-maintaining a long connector allow-list. This policy never includes writes by
-default; use `writes: "ask_app_only"` to keep mutations behind `ask_app`, and
-use `denyActions` for defense-in-depth vetoes. `tool-search` remains available
-for discovery, but a searched action still needs to be in the connector
-catalog, included by the authenticated-read policy, or enabled by the explicit
-full-catalog opt-in before `tools/call` can execute it. Do not rely on
+`externalAgents.authenticatedReads: "auto"` advertises GET + `readOnly` +
+`publicAgent.requiresAuth` actions without a connector allow-list. Writes are
+excluded by default. Set `writes: "allowlisted"` to serve selected writes;
+`writes: "ask_app_only"`, the automatic-reads default, is deprecated and warns at startup. Keep a write in
+the app with `mcpTool: false`. Use `denyActions` for defense-in-depth vetoes.
+`tool-search` finds only the tools the connection is served, listed or
+`mcpTool: "search"` ones that `call-tool` runs. It names matching actions
+outside them under `notServed`, for the caller to hand to `ask_app`. Do not rely on
 action-specific `mcpApp` resources appearing in ChatGPT/Claude discovery by
 default; use `open_app` for the
-first-class app embed path. If a specific
+first-class app embed path. For "show", "open", "draft", "chart", calendar, or
+dashboard asks, call `open_app` after the read or save so the host opens the pane
+instead of drawing its own card. If a specific
 action truly must remain visible in that compact app-host catalog, set
 `mcpApp.compactCatalog: true` as a rare escape hatch.
 
@@ -293,11 +295,11 @@ Expected shape:
 
 - Email draft: `manage_draft` → inline Mail compose route. The widget calls
   `create_embed_session` itself.
-- Dashboard/filter/search: `open_app({ path, embed: true })` or the dashboard
-  action with `mcpApp` → inline full app/dashboard route.
+- Dashboard/filter: `open_app({ path, embed: true })` or the dashboard action
+  with `mcpApp` → full app/dashboard route.
 - Calendar invite: `manage-event-draft` → inline Calendar event draft route.
-- Forms/content/slides/design/clips: create/search action with `mcpApp` →
-  inline editor/player route.
+- Forms/content/slides/design: create action → editor route. Clip player:
+  inline piece. Reads return text and links.
 
 `list_apps` is fine when the model genuinely needs to choose among granted
 apps. `resources/list`/`resources/read` are host plumbing for MCP Apps UI
@@ -413,13 +415,13 @@ link in any browser or inline webview, `GET /_agent-native/open`
    (`getConfiguredLoginHtml`); the form's success handler reloads
    `window.location`, re-entering the route authenticated — no `?next=`
    plumbing.
-3. Writes the existing one-shot `navigate` application-state command (payload =
-   every non-reserved query param + `view`) scoped to the browser session's
-   email with `requestSource: "deep-link"`, and decodes a `compose` base64url
-   draft into a `compose-<id>` key.
-4. 302-redirects to a safe same-origin relative path (`to=`, else `/<view>`,
-   else `resolveOpenPath`), forwarding `f_*` filter params so lists/dashboards
-   open pre-filtered before the `navigate` command is even drained.
+3. Writes the one-shot `navigate` command (payload = every non-reserved query
+   param + `view`) for the signed-in email with `requestSource: "deep-link"`
+   under a fresh `navigate:<tabId>`, and decodes a `compose` base64url draft
+   into a `compose-<id>` key.
+4. 302-redirects to a safe same-origin relative path (`to=`, else
+   `resolveOpenPath`, else `/<view>`), forwarding `f_*` filter params and
+   `agentNativeTab=<tabId>`, which the page adopts as its tab ID.
 
 Cross-origin, scheme-relative `//host`, and control-char redirects are rejected
 (open-redirect guard). **Identity rule:** the link carries no privileged
@@ -503,10 +505,6 @@ before telling the user they are unauthenticated.
   and read live (Yjs) state, not the stale DB column.
 - Do let the open route resolve the browser session; pass record ids as deep-
   link params and let the UI focus them via the polled `navigate` command.
-- Do return `designSystem` on reads in visual apps (see the actions skill) and
-  put `get-design-system` and `list-design-systems` in both `connectorCatalog`
-  and `initialToolNames`; a description that points at a tool the connector
-  cannot see is a dead end.
 
 ## Don't
 
@@ -519,7 +517,8 @@ before telling the user they are unauthenticated.
 - Don't hand-write product UI in `mcpApp.resource.html`; use a real React
   route/component and embed it with `embedApp()`.
 - Don't test Claude full-app embeds against raw Vite dev modules and conclude
-  production is broken; use `pnpm exec agent-native start`, a preview deploy, or prod.
+  production is broken; use `pnpm exec agent-native start` with `DATABASE_URL`
+  set to Postgres and `BETTER_AUTH_SECRET` set, a preview deploy, or prod.
 - Don't scope the `navigate` write to the agent token, or pass privileged
   state through the deep link — it's a pure pointer.
 - Don't invent a new navigation mechanism; bridge to the existing

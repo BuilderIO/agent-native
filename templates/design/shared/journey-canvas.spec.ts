@@ -1,3 +1,4 @@
+import { flattenUnionIssues } from "@agent-native/core/action";
 import { describe, expect, it } from "vitest";
 import { toJSONSchema, type z } from "zod";
 
@@ -242,8 +243,8 @@ const plan = (raw: RawInput = rawInput()) =>
 function problems(raw: unknown): string[] {
   const result = createJourneyCanvasInputSchema.safeParse(raw);
   if (result.success) return [];
-  return result.error.issues.map(
-    (issue) => `${issue.path.join(".")}: ${issue.message}`,
+  return flattenUnionIssues(result.error.issues).map(
+    (issue) => `${(issue.path ?? []).join(".")}: ${issue.message}`,
   );
 }
 
@@ -755,7 +756,37 @@ describe("create-journey-canvas input", () => {
     const crossAppParent = appBandsInput();
     crossAppParent.tree.nodes[1]!.parentKey = "design::root";
     expect(problems(crossAppParent).join("\n")).toMatch(
-      /App-band parent links must stay within the same app cohort/,
+      /App-band parent links must stay within the same source app and cohort/,
+    );
+
+    const base = rawInput();
+    const sameNamedCrossAppParent = rawInput({
+      layoutMode: "appBands",
+      tree: {
+        ...base.tree,
+        app: "all",
+        rootN: 20,
+        appRootN: { "clips::web": 10, "design::web": 10 },
+        nodes: [
+          node("clips::web::root", null, 10, {
+            cohortKey: "web",
+            pctOfRoot: 100,
+            pctOfParent: 100,
+          }),
+          node("design::web::child", "clips::web::root", 5, {
+            cohortKey: "web",
+            pctOfRoot: 50,
+            pctOfParent: 50,
+          }),
+        ],
+      },
+      frames: [
+        frame("clips::web::root", 0, { sourceApp: "clips" }),
+        frame("design::web::child", 0, { sourceApp: "design" }),
+      ],
+    });
+    expect(problems(sameNamedCrossAppParent).join("\n")).toMatch(
+      /App-band parent links must stay within the same source app and cohort/,
     );
 
     const missingPrefix = appBandsInput();
@@ -772,6 +803,95 @@ describe("create-journey-canvas input", () => {
     expect(problems(inheritedDenominator).join("\n")).toMatch(
       /Pass the root denominator for the constructor cohort/,
     );
+
+    const legacyTripleKey = rawInput({
+      layoutMode: "appBands",
+      tree: {
+        ...base.tree,
+        app: "all",
+        rootN: 1,
+        appRootN: { design: 1 },
+        nodes: [
+          node("design::step::variant", null, 1, {
+            pctOfRoot: 100,
+            pctOfParent: 100,
+          }),
+        ],
+      },
+      frames: [frame("design::step::variant", 0, { sourceApp: "design" })],
+    });
+    expect(problems(legacyTripleKey)).toEqual([]);
+
+    const mismatchedCohortKey = rawInput({
+      layoutMode: "appBands",
+      tree: {
+        ...base.tree,
+        app: "all",
+        rootN: 1,
+        appRootN: { "design::control": 1 },
+        nodes: [
+          node("design::control::step", null, 1, {
+            cohortKey: "credits",
+            pctOfRoot: 100,
+            pctOfParent: 100,
+          }),
+        ],
+      },
+      frames: [frame("design::control::step", 0, { sourceApp: "design" })],
+    });
+    expect(problems(mismatchedCohortKey).join("\n")).toContain(
+      "The cohortKey must match the app::cohort prefix in the node key.",
+    );
+  });
+
+  it("supports independent cohort bands from one source app", () => {
+    const base = rawInput();
+    const controlRoot = node("design::control::root", null, 60, {
+      cohortKey: "control",
+      pctOfRoot: 100,
+      pctOfParent: 100,
+    });
+    const controlChild = node(
+      "design::control::child",
+      "design::control::root",
+      30,
+      { cohortKey: "control", pctOfRoot: 50, pctOfParent: 50 },
+    );
+    const creditsRoot = node("design::credits::root", null, 40, {
+      cohortKey: "credits",
+      pctOfRoot: 100,
+      pctOfParent: 100,
+    });
+    const input = rawInput({
+      layoutMode: "appBands",
+      tree: {
+        ...base.tree,
+        app: "all",
+        rootN: 100,
+        appRootN: { "design::control": 60, "design::credits": 40 },
+        nodes: [controlRoot, controlChild, creditsRoot],
+      },
+      frames: [
+        frame(controlRoot.key, 0, { sourceApp: "design" }),
+        frame(controlChild.key, 0, { sourceApp: "design" }),
+        frame(creditsRoot.key, 0, { sourceApp: "design" }),
+      ],
+    });
+
+    expect(problems(input)).toEqual([]);
+    const result = planJourneyCanvas(parse(input), "design-cohort-bands");
+    const screen = (key: string) =>
+      result.screens.find((candidate) => candidate.nodeKey === key)!;
+    const fragments = result.boardFragments({ x: 0, y: 0 }).join("\n");
+
+    expect(screen(controlRoot.key).html).toContain(
+      "60 sessions · 100% of Control cohort (n=60)",
+    );
+    expect(screen(creditsRoot.key).html).toContain(
+      "40 sessions · 100% of Credits cohort (n=40)",
+    );
+    expect(fragments).toContain("Design Control · 60 sessions");
+    expect(fragments).toContain("Design Credits · 40 sessions");
   });
 
   it("rejects data: and non-https image URLs with a clear message", () => {
@@ -1596,6 +1716,7 @@ describe("create-journey-canvas input", () => {
       properties: Record<string, unknown>;
     };
     expect(schema.required.sort()).toEqual(["frames", "title", "tree"]);
+    // oracle-change: the input gained the optional pageId
     expect(Object.keys(schema.properties).sort()).toEqual([
       "allowEncryptedPublicUploadFallback",
       "cardWidth",
@@ -1607,6 +1728,7 @@ describe("create-journey-canvas input", () => {
       "maxExamplesPerNode",
       "observedContinuations",
       "observedRecordingGaps",
+      "pageId",
       "title",
       "tree",
     ]);
@@ -1691,7 +1813,7 @@ describe("planJourneyCanvas", () => {
     expect(
       fragments.match(/data-agent-native-layer-name="Journey edge"/g),
     ).toHaveLength(2);
-    expect(fragments).toContain("separate per-app cohorts");
+    expect(fragments).toContain("separate cohorts");
     expect(fragments).not.toContain("140 sessions");
   });
 
@@ -2564,6 +2686,19 @@ describe("planJourneyCanvas", () => {
     }
     const truncated = rawInput();
     truncated.tree.coverage.truncated = true;
+    truncated.tree.coverage.sessionsWithReplay = null;
+    const unknownExample = truncated.tree.nodes[0]!.examples[0]!;
+    delete unknownExample.recordingId;
+    unknownExample.offsetMs = null;
+    unknownExample.viewport = null;
+    unknownExample.viewportReason = "recording_unknown";
+    const parsed = parse(truncated);
+    expect(parsed.tree.coverage.sessionsWithReplay).toBeNull();
+    expect(parsed.tree.nodes[0]!.examples[0]).not.toHaveProperty("recordingId");
+    const planned = plan(truncated).screens.find(
+      (screen) => screen.nodeKey === "signup" && screen.exampleIndex === 0,
+    )!;
+    expect(planned.provenance).not.toHaveProperty("recordingId");
     expect(plan(truncated).boardFragments({ x: 0, y: 0 }).join("\n")).toContain(
       "partial sample",
     );

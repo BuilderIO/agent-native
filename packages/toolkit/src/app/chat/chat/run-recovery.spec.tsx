@@ -26,6 +26,8 @@ const builderFlowMock = vi.hoisted(() => ({
     | undefined,
   state: {
     configured: false,
+    grants: null as { org?: { needsReconnect: boolean } } | null,
+    authError: null as { message: string; at: number } | null,
     connecting: false,
     error: null as string | null,
     errorKind: null as "status-read" | "connection" | "launch" | null,
@@ -116,6 +118,7 @@ vi.mock("@agent-native/core/client/i18n", () => ({
     const translations: Record<string, Record<string, string>> = {
       "en-US": {
         "agentChat.setup.connectBuilder": "Use Builder.io",
+        "agentChat.setup.reconnectBuilder": "Reconnect Builder.io",
         "agentPanel.connectAi": "Connect AI",
         "agentPanel.builderOrOwnKeys": "Choose Builder.io or custom keys.",
         "agentPanel.addOwnKeys": "Custom keys",
@@ -124,6 +127,7 @@ vi.mock("@agent-native/core/client/i18n", () => ({
         "agentChat.common.continue": "Continue",
         "agentChat.common.retry": "Retry",
         "agentChat.common.details": "Details",
+        "agentChat.toolCells.timedOut": englishMessages["toolCells.timedOut"],
         "agentChat.common.dismiss": "Dismiss",
         "agentChat.common.copied": "Copied",
         "agentChat.usage.inviteFriends": "Invite friends",
@@ -137,7 +141,9 @@ vi.mock("@agent-native/core/client/i18n", () => ({
           "This request included a file that can’t be retried. Attach it again in the message box, then try again.",
         "agentChat.recovery.retryWithoutAttachment": "Retry without attachment",
         "agentChat.recovery.resendVerificationEmail":
-          "Resend verification email",
+          englishMessages["recovery.resendVerificationEmail"],
+        "agentChat.errorMessages.emailVerificationRequired":
+          englishMessages["errorMessages.emailVerificationRequired"],
         "agentChat.recovery.sendingVerificationEmail": "Sending...",
         "agentChat.recovery.verificationEmailRequested":
           "Verification email requested. Check your inbox and spam folder.",
@@ -223,6 +229,7 @@ vi.mock("../../settings/useBuilderStatus.js", () => ({
 
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 
+import englishMessages from "../../i18n/catalogs/en-US.js";
 import {
   BuilderSetupCard,
   BuilderSetupContent,
@@ -249,6 +256,8 @@ describe("run recovery surfaces", () => {
     builderFlowMock.start.mockReset();
     Object.assign(builderFlowMock.state, {
       configured: false,
+      grants: null,
+      authError: null,
       connecting: false,
       error: null,
       errorKind: null,
@@ -296,16 +305,14 @@ describe("run recovery surfaces", () => {
         });
       }
       const message = Array.from(
-        container.querySelectorAll(field === "message" ? "p" : "pre"),
+        container.querySelectorAll(field === "message" ? "p" : "div"),
       ).find((element) => element.textContent === info[field]);
-      expect(message?.hasAttribute("data-an-mask")).toBe(true);
+      expect(message?.closest("[data-an-mask]")).toBeTruthy();
       expect(container.firstElementChild?.hasAttribute("data-an-mask")).toBe(
         false,
       );
       expect(
-        container
-          .querySelector(".font-medium.text-foreground")
-          ?.closest("[data-an-mask]"),
+        container.querySelector('[role="status"]')?.closest("[data-an-mask]"),
       ).toBeNull();
       for (const button of container.querySelectorAll("button")) {
         expect(button.closest("[data-an-mask]")).toBeNull();
@@ -341,11 +348,14 @@ describe("run recovery surfaces", () => {
       "You've reached your AI credits limit.",
     );
     expect(container.textContent).not.toMatch(/error/i);
-    expect(container.firstElementChild?.className).toContain("bg-card");
-    expect(container.firstElementChild?.className).not.toContain("amber");
-    const creditsLayout = container.firstElementChild?.firstElementChild;
-    expect(creditsLayout?.className).toContain("flex-col");
-    expect(creditsLayout?.className).toContain("@md:flex-row");
+    expect(container.firstElementChild?.getAttribute("data-color")).toBe(
+      "gray",
+    );
+    expect(container.firstElementChild?.getAttribute("data-variant")).toBe(
+      "surface",
+    );
+    expect(upgradeLink?.getAttribute("data-variant")).toBe("solid");
+    expect(upgradeLink?.closest("[data-an-mask]")).toBeNull();
     expect(upgradeLink?.textContent).toContain("Add credits in Builder");
     expect(upgradeLink?.target).toBe("_blank");
     expect(new URL(upgradeLink!.href).searchParams.get("utm_content")).toBe(
@@ -354,8 +364,8 @@ describe("run recovery surfaces", () => {
     const dismissButton = container.querySelector<HTMLButtonElement>(
       'button[aria-label="Dismiss"]',
     );
-    expect(dismissButton?.className).toContain("absolute");
-    expect(dismissButton?.className).toContain("top-2");
+    expect(dismissButton?.getAttribute("data-variant")).toBe("ghost");
+    expect(dismissButton?.closest("[data-an-mask]")).toBeNull();
 
     await act(async () => {
       root.render(
@@ -383,6 +393,94 @@ describe("run recovery surfaces", () => {
     ).toBeNull();
   });
 
+  it("offers only a retry for credit limits where commercial surfaces are hidden", async () => {
+    vi.stubGlobal("__AGENT_NATIVE_APP_CONFIG__", {
+      billing: { commercialSurfaces: "hide" },
+    });
+    const onRetry = vi.fn();
+    await act(async () => {
+      root.render(
+        <AgentNativeI18nProvider
+          initialLocale="en-US"
+          initialPreference="en-US"
+          persistPreference={false}
+        >
+          <RunErrorRecoveryCard
+            info={{
+              message: "You've reached your AI credits limit.",
+              errorCode: "credits-limit-daily",
+              recoverable: true,
+            }}
+            onContinue={vi.fn()}
+            onRetry={onRetry}
+            onDismiss={vi.fn()}
+          />
+        </AgentNativeI18nProvider>,
+      );
+    });
+
+    expect(container.textContent).toContain(
+      "The agent run failed before it finished.",
+    );
+    expect(container.textContent).not.toMatch(/credit|invite/i);
+    expect(container.querySelector("a")).toBeNull();
+    const retry = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Retry",
+    );
+    await act(async () => retry!.click());
+    expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it("preserves the server-chosen visitor message for email verification errors", async () => {
+    await act(async () => {
+      root.render(
+        <RunErrorRecoveryCard
+          info={{
+            message: "AI features aren't available on this site right now.",
+            errorCode: "email_verification_required",
+          }}
+          onRetry={vi.fn()}
+          onDismiss={vi.fn()}
+        />,
+      );
+    });
+
+    expect(container.querySelector('[role="status"]')?.textContent).toBe(
+      "The agent run failed before it finished.",
+    );
+    expect(container.querySelector("p[data-an-mask]")?.textContent).toBe(
+      "AI features aren't available on this site right now.",
+    );
+    expect(container.textContent).not.toContain(
+      "Verify an eligible email address with the connected AI provider account or space, then retry.",
+    );
+  });
+
+  it("shows provider verification guidance without app-account resend for a verified account", async () => {
+    await act(async () => {
+      root.render(
+        <RunErrorRecoveryCard
+          info={{
+            message:
+              "AI is paused until an email address in this workspace is verified. Check the inbox for the verification link, then retry.",
+            errorCode: "email_verification_required",
+          }}
+          verificationEmail={null}
+          onRetry={vi.fn()}
+          onDismiss={vi.fn()}
+        />,
+      );
+    });
+
+    expect(container.textContent).toContain(
+      "Verify an eligible email address with the connected AI provider account or space, then retry.",
+    );
+    expect(container.textContent).not.toContain(
+      "Resend app account verification email",
+    );
+    expect(resendVerificationEmailMock).not.toHaveBeenCalled();
+  });
+
   it("resends a verification email and confirms the request", async () => {
     window.history.replaceState(
       null,
@@ -398,7 +496,8 @@ describe("run recovery surfaces", () => {
         >
           <RunErrorRecoveryCard
             info={{
-              message: "Verify your email before continuing.",
+              message:
+                "AI is paused until an email address in this workspace is verified. Check the inbox for the verification link, then retry.",
               errorCode: "email_verification_required",
             }}
             verificationEmail="person@example.com"
@@ -409,8 +508,12 @@ describe("run recovery surfaces", () => {
       );
     });
 
+    expect(container.textContent).toContain(
+      "Verify an eligible email address with the connected AI provider account or space, then retry.",
+    );
     const resendButton = Array.from(container.querySelectorAll("button")).find(
-      (button) => button.textContent?.includes("Resend verification email"),
+      (button) =>
+        button.textContent.includes("Resend app account verification email"),
     );
     expect(resendButton).toBeTruthy();
 
@@ -423,9 +526,9 @@ describe("run recovery surfaces", () => {
       "person@example.com",
       `${window.location.origin}/design/thread`,
     );
-    expect(container.querySelector('[role="status"]')?.textContent).toContain(
-      "Check your inbox and spam folder.",
-    );
+    expect(
+      container.querySelector('p[role="status"]:last-child')?.textContent,
+    ).toContain("Check your inbox and spam folder.");
     expect(resendButton?.disabled).toBe(true);
   });
 
@@ -440,7 +543,8 @@ describe("run recovery surfaces", () => {
         >
           <RunErrorRecoveryCard
             info={{
-              message: "Verify your email before continuing.",
+              message:
+                "AI is paused until an email address in this workspace is verified. Check the inbox for the verification link, then retry.",
               errorCode: "email_verification_required",
             }}
             verificationEmail="person@example.com"
@@ -454,7 +558,7 @@ describe("run recovery surfaces", () => {
     await act(async () => {
       Array.from(container.querySelectorAll("button"))
         .find((button) =>
-          button.textContent?.includes("Resend verification email"),
+          button.textContent.includes("Resend app account verification email"),
         )
         ?.click();
       await Promise.resolve();
@@ -588,12 +692,10 @@ describe("run recovery surfaces", () => {
       );
     });
 
-    await vi.waitFor(() => {
-      expect(container.textContent).toContain("Debug-Informationen kopieren");
-    });
-    const copyButton = Array.from(container.querySelectorAll("button")).find(
-      (button) => button.textContent?.includes("Debug-Informationen kopieren"),
+    const copyButton = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Debug-Informationen kopieren"]',
     );
+    expect(copyButton).toBeTruthy();
 
     await act(async () => {
       copyButton?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -632,8 +734,8 @@ describe("run recovery surfaces", () => {
         </AgentNativeI18nProvider>,
       );
     });
-    const copyButton = Array.from(container.querySelectorAll("button")).find(
-      (button) => button.textContent?.includes("Copy debug info"),
+    const copyButton = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Copy debug info"]',
     );
     await act(async () => {
       copyButton?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -644,7 +746,9 @@ describe("run recovery surfaces", () => {
     const lines = String(copied).split("\n");
     expect(lines).toContain("error: The provider rejected the credential.");
     expect(lines).toContain(`app: ${window.location.host}`);
-    expect(lines).toContain(`thread: ${window.location.origin}/?thread=thr_77`);
+    expect(lines).toContain(
+      `thread: ${window.location.origin}/?agentThread=thr_77`,
+    );
     expect(lines).toContain("run: run-123");
     expect(lines).toContain("code: credential_rejected");
     expect(lines).toContain(
@@ -655,6 +759,46 @@ describe("run recovery surfaces", () => {
     expect(copied).toContain("Details:\nattempted_runs: run-1");
     expect(copied).not.toContain("secret");
     window.history.replaceState(null, "", "/");
+  });
+
+  it("starts a new chat from the failure link and shows the error once", async () => {
+    const onDismiss = vi.fn();
+    const newChat = vi.fn();
+    window.addEventListener("agent-chat:new-chat", newChat, { once: true });
+    try {
+      await act(async () => {
+        root.render(
+          <RunErrorRecoveryCard
+            info={{
+              message:
+                "Error: Gateway unavailable.\n\n[Start new chat](agent-native:new-chat)",
+              details: "Gateway unavailable.",
+              errorCode: "builder_gateway_error",
+              runId: "run-failed",
+            }}
+            onRetry={vi.fn()}
+            onDismiss={onDismiss}
+          />,
+        );
+      });
+      const link = container.querySelector<HTMLAnchorElement>(
+        'a[href="agent-native:new-chat"]',
+      );
+      expect(link?.textContent).toBe("Start new chat");
+      expect(container.textContent).not.toContain("[Start new chat]");
+      const details = Array.from(container.querySelectorAll("button")).find(
+        (button) => button.textContent === "Details",
+      );
+      await act(async () => details?.click());
+      expect(
+        container.textContent.match(/Gateway unavailable\./g),
+      ).toHaveLength(1);
+      await act(async () => link?.click());
+      expect(newChat).toHaveBeenCalledOnce();
+      expect(onDismiss).toHaveBeenCalledOnce();
+    } finally {
+      window.removeEventListener("agent-chat:new-chat", newChat);
+    }
   });
 
   it("keeps recovery actions compact in a narrow chat panel", async () => {
@@ -693,10 +837,10 @@ describe("run recovery surfaces", () => {
     expect(retryButton).toBeTruthy();
     expect(newChatButton).toBeTruthy();
     expect(copyButton).toBeTruthy();
-    expect(retryButton?.title).toBe("Retry");
+    expect(retryButton?.getAttribute("data-variant")).toBe("outline");
     expect(newChatButton?.title).toBe("New chat");
     expect(copyButton?.title).toBe("Copy debug info");
-    expect(retryButton?.textContent).toBe("");
+    expect(retryButton?.textContent).toBe("Retry");
     expect(newChatButton?.textContent).toBe("");
   });
 
@@ -872,7 +1016,7 @@ describe("run recovery surfaces", () => {
     expect(onContinue).not.toHaveBeenCalled();
   });
 
-  it("gives Continue vertical padding and leaves icon actions unframed", async () => {
+  it("makes Continue the primary action and keeps auxiliary actions quiet", async () => {
     await act(async () => {
       root.render(
         <AgentNativeI18nProvider
@@ -898,17 +1042,105 @@ describe("run recovery surfaces", () => {
     const continueButton = Array.from(
       container.querySelectorAll("button"),
     ).find((button) => button.textContent?.trim() === "Continue");
-    const actionGroup = continueButton?.nextElementSibling;
-    const actionClasses = actionGroup?.className.split(/\s+/) ?? [];
+    const actionGroup = continueButton?.parentElement;
+    expect(continueButton?.getAttribute("data-variant")).toBe("solid");
+    expect(continueButton?.getAttribute("data-size")).toBe("md");
+    expect(actionGroup?.classList.contains("flex-wrap")).toBe(true);
+    expect(
+      actionGroup
+        ?.querySelector('button[aria-label="Retry"]')
+        ?.getAttribute("data-variant"),
+    ).toBe("outline");
+    expect(
+      actionGroup?.querySelectorAll('button[data-variant="ghost"]'),
+    ).toHaveLength(3);
+    expect(actionGroup?.querySelectorAll("button")).toHaveLength(5);
+  });
 
-    expect(continueButton?.className).toContain("py-2");
-    expect(actionClasses).toEqual(
-      expect.arrayContaining(["flex", "shrink-0", "items-center"]),
+  it("summarizes each timeout and keeps its own retry and masked details", async () => {
+    const onRetry = vi.fn();
+    const onDismiss = vi.fn();
+    const message =
+      "The run reached its time limit before completion was confirmed.";
+    await act(async () => {
+      root.render(
+        <RunErrorRecoveryCard
+          info={{
+            message,
+            errorCode: "run_timeout",
+            runId: "run-current",
+            recoverable: true,
+          }}
+          onRetry={onRetry}
+          onDismiss={onDismiss}
+        />,
+      );
+    });
+
+    expect(container.querySelector('[role="status"]')?.textContent).toBe(
+      "Timed out",
     );
-    expect(actionClasses).not.toContain("border");
-    expect(actionClasses).not.toContain("bg-background/60");
-    expect(actionClasses).not.toContain("p-0.5");
-    expect(actionGroup?.querySelectorAll("button")).toHaveLength(3);
+    expect(container.textContent).not.toContain(message);
+    const retry = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Retry"]',
+    );
+    expect(retry?.textContent).toBe("Retry");
+    expect(retry?.getAttribute("data-variant")).toBe("solid");
+    const disclosure = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Details",
+    );
+    expect(disclosure?.getAttribute("aria-expanded")).toBe("false");
+    await act(async () => disclosure?.click());
+    expect(disclosure?.getAttribute("aria-expanded")).toBe("true");
+    const details = container.querySelector("[data-an-mask]");
+    expect(details?.textContent).toContain("run: run-current");
+    expect(details?.textContent).toContain("code: run_timeout");
+    expect(details?.textContent).toContain(message);
+    await act(async () => retry?.click());
+    expect(onRetry).toHaveBeenCalledOnce();
+    await act(async () => {
+      container
+        .querySelector<HTMLButtonElement>('button[aria-label="Dismiss"]')
+        ?.click();
+    });
+    expect(onDismiss).toHaveBeenCalledOnce();
+  });
+
+  it("keeps actions for an older timeout behind its compact row", async () => {
+    await act(async () => {
+      root.render(
+        <RunErrorRecoveryCard
+          compact
+          info={{
+            message: "Example timeout",
+            errorCode: "run_timeout",
+            runId: "run-historic",
+            recoverable: true,
+          }}
+          onRetry={vi.fn()}
+          onFork={vi.fn()}
+          onDismiss={vi.fn()}
+        />,
+      );
+    });
+
+    const historic = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "Timed out",
+    );
+    expect(historic?.getAttribute("aria-expanded")).toBe("false");
+    expect(container.querySelector('button[aria-label="Retry"]')).toBeNull();
+    expect(
+      container.querySelector('button[aria-label="Fork this chat"]'),
+    ).toBeNull();
+    await act(async () => historic?.click());
+    expect(historic?.getAttribute("aria-expanded")).toBe("true");
+    expect(container.querySelector('button[aria-label="Retry"]')).toBeTruthy();
+    expect(
+      container.querySelector('button[aria-label="Fork this chat"]'),
+    ).toBeTruthy();
+    expect(
+      container.querySelector('button[aria-label="Copy debug info"]'),
+    ).toBeTruthy();
   });
 
   it("shows Connect AI instead of recovery warnings for desktop relay failures", async () => {
@@ -1029,8 +1261,8 @@ describe("run recovery surfaces", () => {
     const customKeysButton = Array.from(
       container.querySelectorAll("button"),
     ).find((button) => button.textContent === "Custom keys");
-    expect(customKeysButton?.className).toContain("justify-center");
-    expect(customKeysButton?.className).not.toContain("bg-background");
+    expect(customKeysButton?.getAttribute("data-variant")).toBe("outline");
+    expect(customKeysButton?.getAttribute("aria-expanded")).toBe("false");
 
     await act(async () => {
       customKeysButton?.click();
@@ -1044,16 +1276,23 @@ describe("run recovery surfaces", () => {
       link.textContent?.includes("Set an environment variable"),
     );
     expect(settingsOption?.getAttribute("href")).toBe("/settings/keys");
-    expect(settingsOption?.textContent).toContain(
+    expect(settingsOption?.parentElement?.textContent).toContain(
       "For your account or organization.",
     );
     expect(environmentOption?.getAttribute("href")).toBe(
       "https://www.agent-native.com/docs/environment-variables#llm-provider-keys",
     );
-    expect(environmentOption?.textContent).toContain(
+    expect(environmentOption?.parentElement?.textContent).toContain(
       "One provider key for everyone in this app.",
     );
 
+    environmentOption?.addEventListener(
+      "click",
+      (event) => event.preventDefault(),
+      {
+        once: true,
+      },
+    );
     await act(async () => {
       environmentOption?.click();
     });
@@ -1110,7 +1349,7 @@ describe("run recovery surfaces", () => {
     await act(async () => {
       container
         .querySelector<HTMLButtonElement>(
-          ".agent-builder-setup-card__builder-button",
+          '[data-agent-builder-setup-slot="builder-button"]',
         )
         ?.click();
       container
@@ -1169,7 +1408,7 @@ describe("run recovery surfaces", () => {
     await act(async () => {
       container
         .querySelector<HTMLButtonElement>(
-          ".agent-builder-setup-card__builder-button",
+          '[data-agent-builder-setup-slot="builder-button"]',
         )
         ?.click();
     });
@@ -1222,7 +1461,7 @@ describe("run recovery surfaces", () => {
     await act(async () => {
       container
         .querySelector<HTMLButtonElement>(
-          ".agent-builder-setup-card__builder-button",
+          '[data-agent-builder-setup-slot="builder-button"]',
         )
         ?.click();
     });
@@ -1247,6 +1486,88 @@ describe("run recovery surfaces", () => {
     );
   });
 
+  it("hides a failed Builder status read on the card but keeps connect errors", async () => {
+    const renderCard = () => (
+      <AgentNativeI18nProvider
+        initialLocale="en-US"
+        initialPreference="en-US"
+        persistPreference={false}
+      >
+        <BuilderSetupCard />
+      </AgentNativeI18nProvider>
+    );
+    builderFlowMock.state.statusUnavailable = true;
+    builderFlowMock.state.errorKind = "status-read";
+    builderFlowMock.state.error = "Connection status is unavailable.";
+    await act(async () => {
+      root.render(renderCard());
+    });
+    expect(container.textContent).not.toContain(
+      "Connection status is unavailable.",
+    );
+
+    builderFlowMock.state.statusUnavailable = false;
+    builderFlowMock.state.errorKind = "connection";
+    builderFlowMock.state.error = "Builder.io sign-in was cancelled.";
+    await act(async () => {
+      root.render(renderCard());
+    });
+    expect(container.textContent).toContain(
+      "Builder.io sign-in was cancelled.",
+    );
+
+    builderFlowMock.state.statusUnavailable = true;
+    builderFlowMock.state.errorKind = "status-read";
+    builderFlowMock.state.error = "Connection status is unavailable.";
+    builderFlowMock.state.terminalError = "Builder.io sign-in was cancelled.";
+    await act(async () => {
+      root.render(renderCard());
+    });
+    expect(container.textContent).toContain(
+      "Builder.io sign-in was cancelled.",
+    );
+    expect(container.textContent).not.toContain(
+      "Connection status is unavailable.",
+    );
+  });
+
+  it.each(["expired-grant", "unreadable-grants"])(
+    "offers one reconnect action for %s and preserves attempt failures",
+    async (source) => {
+      if (source === "expired-grant")
+        builderFlowMock.state.grants = { org: { needsReconnect: true } };
+      else
+        builderFlowMock.state.authError = {
+          message: "Builder.io access expired.",
+          at: 1,
+        };
+      builderFlowMock.state.error =
+        "Builder.io access expired. Re-authorize in Settings.";
+      builderFlowMock.state.terminalError = builderFlowMock.state.error;
+      builderFlowMock.state.errorKind = "connection";
+      const renderCard = () => <BuilderSetupCard />;
+      await act(async () => root.render(renderCard()));
+
+      const button = container.querySelector<HTMLButtonElement>(
+        '[data-agent-builder-setup-slot="builder-button"]',
+      );
+      expect(button?.textContent).toBe("Reconnect Builder.io");
+      expect(container.textContent).not.toContain("access expired");
+      expect(container.textContent).not.toContain("Custom keys");
+      await act(async () => button?.click());
+      expect(builderFlowMock.start).toHaveBeenCalledWith({
+        provisionAccount: false,
+      });
+
+      builderFlowMock.state.error = "Builder.io sign-in was cancelled.";
+      builderFlowMock.state.terminalError = builderFlowMock.state.error;
+      await act(async () => root.render(renderCard()));
+      expect(container.textContent).toContain(
+        "Builder.io sign-in was cancelled.",
+      );
+    },
+  );
+
   it("records bounded Builder failure outcomes after a setup attempt", async () => {
     const renderCard = () => (
       <AgentNativeI18nProvider
@@ -1263,7 +1584,7 @@ describe("run recovery surfaces", () => {
     await act(async () => {
       container
         .querySelector<HTMLButtonElement>(
-          ".agent-builder-setup-card__builder-button",
+          '[data-agent-builder-setup-slot="builder-button"]',
         )
         ?.click();
     });
@@ -1298,7 +1619,7 @@ describe("run recovery surfaces", () => {
     await act(async () => {
       container
         .querySelector<HTMLButtonElement>(
-          ".agent-builder-setup-card__builder-button",
+          '[data-agent-builder-setup-slot="builder-button"]',
         )
         ?.click();
     });
@@ -1458,12 +1779,54 @@ describe("run recovery surfaces", () => {
     });
 
     const actions = container.querySelector(
-      ".agent-builder-setup-card__actions",
+      '[data-agent-builder-setup-slot="actions"]',
     );
     expect(actions).not.toBeNull();
     expect(actions?.className).toContain("flex-row");
     expect(actions?.className).not.toContain("flex-col");
   });
+
+  it.each(["default", "sidebar"] as const)(
+    "renders the %s setup card as one row with a title and no description",
+    async (layout) => {
+      await act(async () => {
+        root.render(
+          <AgentNativeI18nProvider
+            initialLocale="en-US"
+            initialPreference="en-US"
+            persistPreference={false}
+          >
+            <BuilderSetupCard layout={layout} />
+          </AgentNativeI18nProvider>,
+        );
+      });
+
+      const title = container.querySelector("h3");
+      const actions = container.querySelector(
+        '[data-agent-builder-setup-slot="actions"]',
+      );
+      expect(title?.textContent).toBe("Connect AI");
+      expect(container.querySelector("p")).toBeNull();
+      expect(container.textContent).not.toContain(
+        "Choose Builder.io or custom keys.",
+      );
+      // Title and both choices share one wrapping row.
+      const row = actions?.parentElement;
+      expect(row?.contains(title)).toBe(true);
+      expect(row?.className).toContain("flex-wrap");
+      expect(row?.className).not.toContain("flex-col");
+      expect(
+        container.querySelector(
+          ".agent-builder-setup-card__content, .agent-builder-setup-card__actions, .agent-builder-setup-card__builder-button, .agent-builder-setup-card__key-button",
+        ),
+      ).toBeNull();
+      const choices = actions?.querySelectorAll("a, button");
+      expect(choices).toHaveLength(2);
+      choices?.forEach((choice) =>
+        expect(choice.getAttribute("data-size")).toBe("sm"),
+      );
+    },
+  );
 
   it("keeps retry available on the shared provider setup card", async () => {
     const onRetry = vi.fn();

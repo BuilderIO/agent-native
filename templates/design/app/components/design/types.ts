@@ -2,6 +2,11 @@ import type {
   ElementProvenance,
   RuntimeComponentIdentity,
 } from "@shared/source-mode";
+import type { SvgShapeOffset } from "@shared/svg-shape-offset";
+import type {
+  VisualLayerKind,
+  VisualLayerRelation,
+} from "@shared/visual-layers";
 
 export interface PortableStyleSnapshotNode {
   sourceId?: string;
@@ -130,6 +135,30 @@ export interface RuntimeVerificationRequest {
   requestId: number;
 }
 
+/** One direct child of the selected element, as the browser laid it out. */
+export interface ElementChildLayout {
+  nodeId?: string;
+  tagName: string;
+  position: string;
+  display: string;
+  flexGrow: string;
+  alignSelf: string;
+  justifySelf: string;
+  float: string;
+  /** The size before layout resolves it: `auto`, `100%`, `fit-content`, px. */
+  width?: string;
+  height?: string;
+  /** Rendered box relative to the selected element's padding box. */
+  rect: { x: number; y: number; width: number; height: number };
+}
+
+export interface ElementChildLayouts {
+  children: ElementChildLayout[];
+  /** False when the bridge stopped before the last child. */
+  complete: boolean;
+  looseText: boolean;
+}
+
 export interface ElementInfo {
   tagName: string;
   componentName?: string;
@@ -137,6 +166,7 @@ export interface ElementInfo {
   runtimeComponent?: RuntimeComponentIdentity;
   id?: string;
   sourceId?: string;
+  textFromData?: string;
   provenance?: ElementProvenance;
   pendingNodeId?: string;
   repeat?: {
@@ -158,6 +188,7 @@ export interface ElementInfo {
   classes: string[];
   computedStyles: Record<string, string>;
   inlineStyles?: Record<string, string>;
+  mixedTokenStyles?: string[];
   authoredSizeStyles?: Partial<Record<"width" | "height", string>>;
   primitiveKind?: string;
   isGroup?: boolean;
@@ -166,6 +197,7 @@ export interface ElementInfo {
   styleSnapshotCaptureFailed?: boolean;
   styleSnapshotReadOnDemand?: boolean;
   boundingRect: { x: number; y: number; width: number; height: number };
+  parentIsDocumentRoot?: boolean;
   parentBoundingRect?: {
     x: number;
     y: number;
@@ -179,20 +211,37 @@ export interface ElementInfo {
     height: number;
   };
   positionContainingBlockOrigin?: { x: number; y: number };
+  positionContainingBlockSize?: { width: number; height: number };
   positionContainingBlockTransform?: {
     a: number;
     b: number;
     c: number;
     d: number;
   };
+  /**
+   * Set only on a shape inside an editable SVG, which moves by its CSS
+   * `translate` in its parent's user units; `positionContainingBlockTransform`
+   * then maps those units to canvas px. Null when the translate is unreadable.
+   */
+  svgShapeOffset?: SvgShapeOffset | null;
   relativeContainingBlockDirection?: "ltr" | "rtl";
   absoluteSiblingVisualOrigin?: { x: number; y: number };
   textContent?: string;
   textContentTruncated?: boolean;
   htmlContent?: string;
   htmlContentTruncated?: boolean;
+  /** Absent when the payload did not come from a live layout read. */
+  childLayouts?: ElementChildLayouts;
   imageSource?: string;
   childElementCount?: number;
+  /**
+   * Visible paint layers overlapping this element, effect-like first; present
+   * only on a selection. Hit testing never reaches pointer-events:none layers,
+   * so this is how a pick on a wrapper finds the canvas painting behind it.
+   */
+  effectCandidates?: EffectCandidate[];
+  /** The scan for `effectCandidates` stopped early, so the list may be incomplete. */
+  effectCandidatesTruncated?: boolean;
   isFlexChild: boolean;
   isFlexContainer: boolean;
   isGridContainer?: boolean;
@@ -205,6 +254,7 @@ export interface ElementInfo {
   };
   parentLayout?: {
     display?: string;
+    direction?: string;
     flexDirection?: string;
     alignItems?: string;
     justifyContent?: string;
@@ -232,6 +282,7 @@ export interface TextEditingState {
   selector?: string;
   sourceId?: string;
   hasRange?: boolean;
+  dirty?: boolean;
   computedStyles?: Record<string, string>;
   inlineStyles?: Record<string, string>;
   rect?: { width: number; height: number };
@@ -256,9 +307,23 @@ export interface ElementSelectionIntent {
   marqueeSelectedScreenIds?: string[];
 }
 
+export interface EffectCandidate {
+  sourceId?: string;
+  selector: string;
+  tagName: string;
+  kind: VisualLayerKind;
+  relation: VisualLayerRelation;
+  /** Fraction (0–1) of the selected element's box this layer covers. */
+  coverage: number;
+  animated: boolean;
+  webgl: boolean;
+}
+
 export interface CanvasLayerHitCandidate {
   key: string;
   label: string;
+  /** Paint kind for media and decorative layers, which may sit behind the pointer. */
+  kind?: VisualLayerKind;
   screenId?: string;
   breakpointWidthPx?: number;
   info: ElementInfo;
@@ -283,14 +348,3 @@ export interface ViewportTab {
 export const ZOOM_PRESETS = [50, 75, 100, 125, 150, 200] as const;
 
 export type ZoomPreset = (typeof ZOOM_PRESETS)[number];
-
-export interface DrawAnnotation {
-  id: string;
-  type: "path" | "text";
-  pathData?: string;
-  text?: string;
-  position: { x: number; y: number };
-  color: string;
-  lineWidth: number;
-  elementContext?: ElementInfo;
-}

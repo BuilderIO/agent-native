@@ -1,4 +1,7 @@
-import { normalizePoisonedBoardNestedCoords } from "@shared/board-file";
+import {
+  computeReparentedChildPosition,
+  normalizePoisonedBoardNestedCoords,
+} from "@shared/board-file";
 import {
   buildCodeLayerProjection,
   patchCodeLayerNodeAttributes,
@@ -17,6 +20,8 @@ const ABS_POSITION_PROPS = [
   "bottom",
   "inset",
 ] as const;
+
+const INSET_LONGHANDS = new Set(["top", "right", "bottom", "left"]);
 
 const FLEX_ITEM_PROPS = [
   "flex",
@@ -85,7 +90,20 @@ function patchNodeStyleInHtml(
     return content;
   }
 
-  const nextStyle = patchInlineStyleDeclarations(previousStyle, updates);
+  // Chrome also reports a set `inset` through its longhands; save the shorthand alone.
+  const insetIsSet = updates.some(
+    (update) => update.property === "inset" && update.value,
+  );
+  const nextStyle = patchInlineStyleDeclarations(
+    previousStyle,
+    insetIsSet
+      ? updates.map((update) =>
+          INSET_LONGHANDS.has(update.property)
+            ? { ...update, value: null }
+            : update,
+        )
+      : updates,
+  );
   if (nextStyle === previousStyle) return content;
 
   const patched = patchCodeLayerNodeAttributes(content, [
@@ -97,6 +115,24 @@ function patchNodeStyleInHtml(
     },
   ]);
   return patched ?? content;
+}
+
+/** Writes `updates` into the element's style text, leaving every other declaration as authored. */
+export function patchElementInlineStyle(
+  element: HTMLElement | SVGElement,
+  updates: Array<{ property: string; value: string | null }>,
+): void {
+  const changed = updates.filter(
+    (update) =>
+      element.style.getPropertyValue(update.property) !== (update.value ?? ""),
+  );
+  if (changed.length === 0) return;
+  const nextStyle = patchInlineStyleDeclarations(
+    element.getAttribute("style"),
+    changed.map((update) => ({ ...update, priority: "" })),
+  );
+  if (nextStyle === null) element.removeAttribute("style");
+  else element.setAttribute("style", nextStyle);
 }
 
 function patchInlineStyleDeclarations(
@@ -171,9 +207,7 @@ export function removeAbsolutePositioningFromNodeInHtml(
       }
       if (keepsContainingBlock) {
         element.style.setProperty("position", "relative");
-        for (const prop of ["left", "top", "right", "bottom"] as const) {
-          element.style.setProperty(prop, "auto");
-        }
+        element.style.setProperty("inset", "auto");
       }
     },
   );
@@ -198,7 +232,7 @@ export function authoredDocumentPositionForNode(
   }
 }
 
-export function authoredAbsoluteChildOriginForNode(
+function authoredAbsoluteChildOriginForNode(
   content: string,
   parentAttrId: string,
 ): { x: number; y: number } | null {
@@ -325,9 +359,7 @@ export function setFlowPositioningOverrideForNodeInHtml(
         "important",
       );
       if (keepsContainingBlock) {
-        for (const prop of ["left", "top", "right", "bottom"] as const) {
-          element.style.setProperty(prop, "auto", "important");
-        }
+        element.style.setProperty("inset", "auto", "important");
       }
     },
   );
@@ -374,6 +406,11 @@ export function rawAbsoluteContainerOffsetFromDrop(args: {
   };
 }
 
+// Rounding a measured size down can wrap text that exactly fit its flow box.
+function wholePixelSize(measured: number): number {
+  return Math.ceil(Number(measured.toFixed(2)));
+}
+
 export function setAbsolutePositioningForNodeInHtml(
   content: string,
   nodeAttrId: string,
@@ -414,14 +451,14 @@ export function setAbsolutePositioningForNodeInHtml(
         Number.isFinite(computedSize.width) &&
         computedSize.width >= 0
       ) {
-        element.style.width = `${computedSize.width}px`;
+        element.style.width = `${wholePixelSize(computedSize.width)}px`;
       }
       if (
         computedSize?.height !== undefined &&
         Number.isFinite(computedSize.height) &&
         computedSize.height >= 0
       ) {
-        element.style.height = `${computedSize.height}px`;
+        element.style.height = `${wholePixelSize(computedSize.height)}px`;
       }
     },
   );
@@ -442,6 +479,24 @@ export function getAbsolutePositioningForNodeInHtml(
   } catch {
     return null;
   }
+}
+
+export function authoredReparentedChildPosition(
+  content: string,
+  nodeAttrId: string,
+  newParentAttrId: string,
+): { x: number; y: number } | null {
+  const sourcePosition = getAbsolutePositioningForNodeInHtml(
+    content,
+    nodeAttrId,
+  );
+  const childOrigin = authoredAbsoluteChildOriginForNode(
+    content,
+    newParentAttrId,
+  );
+  return sourcePosition && childOrigin
+    ? computeReparentedChildPosition(sourcePosition, childOrigin)
+    : null;
 }
 
 export function warnIfPoisonedBoardCoordsNormalized(
@@ -466,18 +521,56 @@ export function isAbsoluteCodeLayerNode(
   return position === "absolute" || position === "fixed";
 }
 
+function spanHoldsOpenTag(content: string, node: CodeLayerNode): boolean {
+  const span = node.source;
+  if (!span) return false;
+  const { openStart, openEnd } = span;
+  if (openStart < 0 || openEnd <= openStart || openEnd > content.length) {
+    return false;
+  }
+  const openTag = content.slice(openStart, openEnd);
+  const tagName = /^<([A-Za-z][^\s/>]*)/.exec(openTag)?.[1];
+  if (
+    tagName?.toLowerCase() !== node.tag.toLowerCase() ||
+    !openTag.endsWith(">")
+  ) {
+    return false;
+  }
+  const nodeId = node.dataAttributes["data-agent-native-node-id"];
+  if (!nodeId) return true;
+  const escapedId = nodeId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(
+    `\\sdata-agent-native-node-id\\s*=\\s*(["']?)${escapedId}\\1(?=[\\s/>])`,
+    "i",
+  ).test(openTag);
+}
+
+function relocateCodeLayerNode(
+  content: string,
+  node: CodeLayerNode,
+): CodeLayerNode | undefined {
+  const nodeId = node.dataAttributes["data-agent-native-node-id"];
+  const nodes = buildCodeLayerProjection(content).nodes;
+  const found = nodeId
+    ? nodes.find(
+        (candidate) =>
+          candidate.dataAttributes["data-agent-native-node-id"] === nodeId,
+      )
+    : nodes.find((candidate) => candidate.id === node.id);
+  return found && spanHoldsOpenTag(content, found) ? found : undefined;
+}
+
 export function setCodeLayerAttributeInHtml(
   content: string,
   node: CodeLayerNode,
   name: string,
   value: string | null,
 ): string | null {
-  if (!node.source) return null;
-  const openStart = node.source.openStart;
-  const openEnd = node.source.openEnd;
-  if (openStart < 0 || openEnd <= openStart || openEnd > content.length) {
-    return null;
-  }
+  const source = spanHoldsOpenTag(content, node)
+    ? node.source
+    : relocateCodeLayerNode(content, node)?.source;
+  if (!source) return null;
+  const { openStart, openEnd } = source;
 
   const openTag = content.slice(openStart, openEnd);
   const attrPattern = new RegExp(

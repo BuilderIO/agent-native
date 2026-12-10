@@ -5,9 +5,11 @@ import {
 
 import { getInteractFrameCornerClass } from "@/components/design/interact-frame-corners";
 import { shouldRenderOverviewReviewCanvas } from "@/components/design/multi-screen/board-surface-html";
+import type { PendingCounts } from "@/components/design/multi-screen/types";
 import { MultiScreenCanvas } from "@/components/design/MultiScreenCanvas";
 import { ReviewCanvasPins } from "@/components/visual-editor";
 
+import { resolveCodeLayerNodeFromElementInfo } from "../code-layer-state";
 import type { EditorActiveScreenAndGeometry } from "../domains/use-editor-active-screen-and-geometry";
 import type { EditorCanvasAndScreens } from "../domains/use-editor-canvas-and-screens";
 import type { EditorClipboard } from "../domains/use-editor-clipboard";
@@ -65,7 +67,9 @@ export function renderOverviewCanvas({
   chromeInsetLeft,
   chromeInsetRight,
   selectedPenPathNodeId,
+  pendingCounts,
 }: {
+  pendingCounts: PendingCounts | undefined;
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorGenerationAndAccess: EditorGenerationAndAccess;
@@ -118,17 +122,17 @@ export function renderOverviewCanvas({
   } = editorHistory;
   const {
     canEditDesign,
+    onSourceDemandChange,
+    retrySources,
+    generating,
+    pendingGenerationActive,
     pinMode,
     canCommentDesign,
     reviewSendingThreadId,
     publicVisualEdit,
-    addBreakpointMutation,
-    removeBreakpointMutation,
-    updateBreakpointMutation,
   } = editorGenerationAndAccess;
   const {
     overviewScreens,
-    files,
     pendingNodeRewriteScreenIds,
     displayedCanvasFrameGeometryById,
     optimisticFrameGeometryById,
@@ -146,14 +150,12 @@ export function renderOverviewCanvas({
     cameraCommand,
     explicitOverviewCanvasZoom,
     interactDeviceName,
-    interactDeviceSize,
     deviceFrame,
     queueFrameGeometrySave,
     handleGeometryCommit,
     handleOverviewBreakpointContentHeightChange,
     handleOverviewScreenContentNaturalHeightChange,
     boardFileContent,
-    handleOverviewRemoveBreakpoint,
   } = editorActiveScreenAndGeometry;
   const {
     suppressLineupRecenter,
@@ -176,13 +178,15 @@ export function renderOverviewCanvas({
   } = editorContentAndComponents;
   const {
     reviewFocusRequest,
+    setOpenReviewThreadId,
     handleDispatchCommentToAgent,
     handleSendReviewThreadToAgent,
     handleOverviewActiveToolChange,
     handleOverviewScreenSelectionChange,
     vectorEditOverlayState,
-    handleCreatePrimitive,
-    handlePrimitiveCreated,
+    handleOverviewCreatePrimitive,
+    handleOverviewPrimitiveCreated,
+    handleOverviewPrimitivesCreated,
     handleUpdatePenPath,
     handleBoardDrawPrimitive,
     handleOverviewScreenPick,
@@ -219,6 +223,7 @@ export function renderOverviewCanvas({
   const {
     responsiveInteractActive,
     interactZoom,
+    interactPreviewSize,
     handleReviewPendingScreen,
     handleExitReviewCommentMode,
     handleOverviewCommentPin,
@@ -235,14 +240,15 @@ export function renderOverviewCanvas({
     selectedBoardCanvasSourceId,
     getLayerSelectorsForFile,
     selectedLayerSelectorGroupsByScreen,
+    codeLayerOwnerByNodeId,
   } = editorLayerModels;
   const { canvasBackground } = editorScreenInspector;
   const {
-    fullViewScreenIds,
     editableLiveScreenIds,
     gradientEditTarget,
     handleBoardElementMarqueeSelect,
     handleCanvasLayerMarqueeSelectionChange,
+    layerPanelCallbacks,
   } = editorLayerActions;
   const { frameToolDraws } = editorSourceAndSync;
   const {
@@ -253,9 +259,7 @@ export function renderOverviewCanvas({
     handleBoardTextEditingStateChange,
     handleBoardElementDblClickText,
     handleBoardVisualStyleBatchChange,
-    handleOverviewAddBreakpoint,
     handleOverviewActiveBreakpointChange,
-    handleOverviewChangeBreakpointWidth,
     renderScreenContent,
     renderBreakpointContent,
   } = editorScreenRendering;
@@ -264,6 +268,8 @@ export function renderOverviewCanvas({
     <>
       <MultiScreenCanvas
         screens={overviewScreens}
+        onSourceDemandChange={onSourceDemandChange}
+        onSourceRetry={retrySources}
         zoom={
           responsiveInteractActive && overviewInteractScreenId
             ? interactZoom
@@ -282,8 +288,10 @@ export function renderOverviewCanvas({
             hasExplicitOverviewZoomCommand &&
             explicitOverviewCanvasZoom === null,
           initialFitScreenId: widgetEmbed
-            ? (findDesignFileByScreenTarget(files, initialRouteScreenTarget)
-                ?.id ?? null)
+            ? (findDesignFileByScreenTarget(
+                overviewScreens,
+                initialRouteScreenTarget,
+              )?.id ?? null)
             : undefined,
           fitFocusedViewport: widgetEmbed,
           chromeInsetLeft,
@@ -312,7 +320,9 @@ export function renderOverviewCanvas({
         exportPreviewScreenId={exportPreviewScreenId}
         hiddenScreenIds={hiddenLayerIds}
         lockedScreenIds={lockedLayerIds}
-        fullViewScreenIds={fullViewScreenIds}
+        appFrameLabels={editorModes.appFrameLabels}
+        pendingCountsByScreenId={pendingCounts}
+        onOpenAppFrame={editorModes.openAppFrameInInteract}
         pixelGridEnabled={pixelGrid}
         snapToPixelGrid={snapToPixelGrid}
         showRulers={rulers}
@@ -327,6 +337,7 @@ export function renderOverviewCanvas({
           reviewTargetId: null,
           reviewCurrentUserEmail: session?.email,
           reviewFocusRequest,
+          onReviewActiveThreadChange: setOpenReviewThreadId,
           onExitReviewPinMode: handleExitReviewCommentMode,
           onDispatchCommentToAgent: handleDispatchCommentToAgent,
           onSendThreadToAgent: handleSendReviewThreadToAgent,
@@ -340,7 +351,7 @@ export function renderOverviewCanvas({
         }
         focusedInteractViewport={
           responsiveInteractActive && overviewInteractScreenId
-            ? interactDeviceSize
+            ? interactPreviewSize
             : null
         }
         focusedInteractCornerClass={
@@ -348,7 +359,7 @@ export function renderOverviewCanvas({
             ? getInteractFrameCornerClass({
                 category:
                   findInteractDevicePreset(interactDeviceName)?.category,
-                width: interactDeviceSize.width,
+                width: interactPreviewSize.width,
               })
             : null
         }
@@ -360,8 +371,9 @@ export function renderOverviewCanvas({
           onActiveToolChange: handleOverviewActiveToolChange,
           gradientEditTarget,
           vectorEdit: vectorEditOverlayState,
-          onCreatePrimitive: handleCreatePrimitive,
-          onPrimitiveCreated: handlePrimitiveCreated,
+          onCreatePrimitive: handleOverviewCreatePrimitive,
+          onPrimitiveCreated: handleOverviewPrimitiveCreated,
+          onPrimitivesCreated: handleOverviewPrimitivesCreated,
           onUpdatePenPath: canEditDesign ? handleUpdatePenPath : undefined,
           onPrimitiveReparent: handleOverviewPrimitiveReparent,
           onCreateScreenFrame: handleCreateScreenFrame,
@@ -384,20 +396,7 @@ export function renderOverviewCanvas({
         breakpoints={{
           onBreakpointContentHeightChange:
             handleOverviewBreakpointContentHeightChange,
-          onAddBreakpoint: widgetEmbed
-            ? undefined
-            : handleOverviewAddBreakpoint,
-          breakpointMutationPending:
-            addBreakpointMutation.isPending ||
-            removeBreakpointMutation.isPending ||
-            updateBreakpointMutation.isPending,
           onActiveBreakpointChange: handleOverviewActiveBreakpointChange,
-          onRemoveBreakpoint: canEditDesign
-            ? handleOverviewRemoveBreakpoint
-            : undefined,
-          onChangeBreakpointWidth: canEditDesign
-            ? handleOverviewChangeBreakpointWidth
-            : undefined,
           onEditBreakpoint: handleOverviewEditBreakpoint,
           renderBreakpointContent,
         }}
@@ -470,6 +469,19 @@ export function renderOverviewCanvas({
           onBoardImagePaste: handleCanvasImagePaste,
           onBoardIframeContextMenu: handleIframeContextMenu,
           onBoardTextEditingStateChange: handleBoardTextEditingStateChange,
+          onBoardFrameLabelRename:
+            boardFileId && canEditDesign
+              ? (info, name) => {
+                  const nodes = [...codeLayerOwnerByNodeId.values()]
+                    .filter((owner) => owner.fileId === boardFileId)
+                    .map((owner) => owner.node);
+                  const node = resolveCodeLayerNodeFromElementInfo(
+                    { nodes, source: { fileId: boardFileId } },
+                    info,
+                  );
+                  if (node) layerPanelCallbacks.onRename(node.id, name);
+                }
+              : undefined,
           onBoardElementDblClickText: boardFileId
             ? handleBoardElementDblClickText
             : undefined,
@@ -490,11 +502,16 @@ export function renderOverviewCanvas({
             : undefined,
         }}
         canvasBackground={canvasBackground}
+        generatingDesignId={generating || pendingGenerationActive ? id : null}
+        activeDesignId={id}
         onDeleteSelection={handleDeleteOverviewSelection}
         screenRootComputedStylesById={screenRootComputedStylesById}
         onPick={handleOverviewScreenPick}
         onSelectForGesture={handleOverviewScreenGestureSelect}
         onEdit={handleOverviewFrameAction}
+        onRenameScreen={
+          canEditDesign ? layerPanelCallbacks.onRename : undefined
+        }
         onDuplicate={handleDuplicateScreen}
         renderScreenContent={renderScreenContent}
         screenContentRenderKey={overviewScreenContentRenderKey}
@@ -519,6 +536,7 @@ export function renderOverviewCanvas({
           canPost={canCommentDesign}
           canResolve={canEditDesign}
           focusRequest={reviewFocusRequest}
+          onActiveThreadChange={setOpenReviewThreadId}
           onDispatchCommentToAgent={
             canEditDesign ? handleDispatchCommentToAgent : undefined
           }

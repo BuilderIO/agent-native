@@ -16,13 +16,13 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import { designChangeResource } from "../server/lib/design-change-resource.js";
 import {
-  cleanupPreparedDesignVersionCheckpoint,
   persistPreparedDesignVersionCheckpoint,
   prepareDesignVersionBeforeAgentEditInVersionLock,
   withPreparedDesignVersionSourceFiles,
   withDesignVersionLock,
 } from "../server/lib/design-versions.js";
 import { screenRestoreContentHashes } from "../server/lib/screen-restore-claims.js";
+import { firstRow } from "../server/lib/visual-edit-capability.js";
 import {
   deleteVisualEditSnapshotBlobs,
   queueVisualEditSnapshotBlobCleanupInTransaction,
@@ -33,6 +33,8 @@ import {
   lockDesignFilesTable,
   withDesignSourceMutationTransaction,
 } from "../server/source-workspace.js";
+import { pruneDesignVariantSets } from "../shared/deleted-file-metadata.js";
+import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import { countLockedLayers } from "../shared/locked-layers.js";
 
 const DESIGN_VERSION_CHECKPOINT_RETRIES = 2;
@@ -121,31 +123,6 @@ function pruneKeyedRecord(
   if (!isRecord(value)) return undefined;
   const next = { ...value };
   delete next[fileId];
-  return next;
-}
-
-function variantScreenMatchesFile(screen: unknown, fileId: string): boolean {
-  if (typeof screen === "string") return screen === fileId;
-  return isRecord(screen) && screen.id === fileId;
-}
-
-function pruneDesignVariantSets(
-  value: unknown,
-  fileId: string,
-): Record<string, unknown> | undefined {
-  if (!isRecord(value)) return undefined;
-  const next: Record<string, unknown> = {};
-  for (const [key, rawSet] of Object.entries(value)) {
-    if (!isRecord(rawSet) || !Array.isArray(rawSet.screens)) {
-      next[key] = rawSet;
-      continue;
-    }
-    const screens = rawSet.screens.filter(
-      (screen) => !variantScreenMatchesFile(screen, fileId),
-    );
-    if (screens.length <= 1) continue;
-    next[key] = { ...rawSet, screens };
-  }
   return next;
 }
 
@@ -413,6 +390,12 @@ export default defineAction({
     "Delete one or more files from a design project. Idempotent: if a file is already gone, returns deleted=false so cleanup retries can continue. Validates ownership via the parent design's access when the file exists.",
   schema: z.object({
     id: z.string().describe("File ID to delete"),
+    designId: z
+      .string()
+      .optional()
+      .describe(
+        "Owning Design id; include it when the target may already be missing during a generation turn.",
+      ),
     fileIds: z
       .array(z.string())
       .max(100)
@@ -432,13 +415,16 @@ export default defineAction({
         "Legacy frontend checkpoint to validate before a delete; the live pre-delete version is always captured in the delete transaction.",
       ),
   }),
-  // MCP evaluates approval against raw arguments before the action schema
-  // normalizes boolean strings, so use the same truthiness boundary here.
-  needsApproval: (args) =>
-    Boolean((args as unknown as Record<string, unknown>).allowLockedLayers),
+  needsApproval: ({ allowLockedLayers }) => allowLockedLayers,
   allowPersistentApproval: false,
   run: async (
-    { id, fileIds, allowLockedLayers, historyCheckpointId },
+    {
+      id,
+      designId: expectedDesignId,
+      fileIds,
+      allowLockedLayers,
+      historyCheckpointId,
+    },
     context,
   ) => {
     const db = getDb();
@@ -475,7 +461,23 @@ export default defineAction({
           "One or more selected screens are no longer available. Refresh and try again.",
         );
       }
-      return { id, deleted: false, alreadyMissing: true };
+      if (expectedDesignId === undefined) {
+        return { id, deleted: false, alreadyMissing: true };
+      }
+      await assertAccess("design", expectedDesignId, "editor");
+      return {
+        id,
+        deleted: false,
+        alreadyMissing: true,
+        _receipt: designOutputWriteReceipt(expectedDesignId, 0),
+      };
+    }
+
+    if (expectedDesignId !== undefined && expectedDesignId !== file.designId) {
+      fail("File does not belong to the requested design.", {
+        errorCode: "design_mismatch",
+        statusCode: 400,
+      });
     }
 
     if (requestedIds.length > 1 && scopedFiles.length !== requestedIds.length) {
@@ -538,311 +540,267 @@ export default defineAction({
             file.designId,
             context,
           );
-        const transactionOutcome = {
-          callbackCompleted: false,
-          rollbackConfirmed: false,
-        };
-        try {
-          const result = await withPreparedDesignVersionSourceFiles(
-            file.designId,
-            async (preparedFiles) =>
-              withDesignSourceMutationTransaction(
-                file.designId,
-                async (tx) => {
-                  await lockDesignFilesTable(tx);
-                  const currentFiles = await tx
-                    .select({
-                      id: schema.designFiles.id,
-                      filename: schema.designFiles.filename,
-                      content: schema.designFiles.content,
-                      fileType: schema.designFiles.fileType,
-                      createdAt: schema.designFiles.createdAt,
-                      updatedAt: schema.designFiles.updatedAt,
-                    })
-                    .from(schema.designFiles)
-                    .where(eq(schema.designFiles.designId, file.designId))
-                    .for("update");
-                  const currentTargetFiles = currentFiles.filter((candidate) =>
-                    requestedIds.includes(candidate.id),
-                  );
-                  if (currentTargetFiles.length !== requestedIds.length) {
-                    if (requestedIds.length === 1) {
-                      return {
-                        deletedIds: [],
-                        deletedFiles: [],
-                        snapshotBlobHandles: [],
-                      };
-                    }
-                    fail(
-                      "A selected screen changed while it was being deleted. Refresh and try again.",
-                      { errorCode: "design_file_changed", statusCode: 409 },
-                    );
-                  }
-                  if (!currentTargetFiles.length) {
-                    return {
-                      deletedIds: [],
-                      deletedFiles: [],
-                      snapshotBlobHandles: [],
-                    };
-                  }
-                  const targetIds = currentTargetFiles.map(
-                    (candidate) => candidate.id,
-                  );
-                  const priorRestoreClaims = await tx
-                    .select({
-                      sourceFileId:
-                        schema.designScreenRestoreClaims.sourceFileId,
-                      restoredFileId:
-                        schema.designScreenRestoreClaims.restoredFileId,
-                      snapshot: schema.designScreenRestoreClaims.snapshot,
-                    })
-                    .from(schema.designScreenRestoreClaims)
-                    .where(
-                      and(
-                        eq(
-                          schema.designScreenRestoreClaims.designId,
-                          file.designId,
-                        ),
-                        inArray(
-                          schema.designScreenRestoreClaims.restoredFileId,
-                          targetIds,
-                        ),
-                      ),
-                    )
-                    .for("update");
-                  const fileOrderKeyByRestoredId = new Map<string, string>();
-                  for (const claim of priorRestoreClaims) {
-                    if (!claim.restoredFileId) continue;
-                    const fileOrderKey = restoreFileOrderKey(
-                      claim.snapshot,
-                      claim.sourceFileId,
-                    );
-                    const previous = fileOrderKeyByRestoredId.get(
-                      claim.restoredFileId,
-                    );
-                    if (previous && previous !== fileOrderKey) {
-                      fail("This Screen restore is no longer available.", {
-                        errorCode: "screen_restore_claim_invalid",
-                        statusCode: 409,
-                      });
-                    }
-                    fileOrderKeyByRestoredId.set(
-                      claim.restoredFileId,
-                      fileOrderKey,
-                    );
-                  }
-                  const [design] = await tx
-                    .select({
-                      id: schema.designs.id,
-                      data: schema.designs.data,
-                      updatedAt: schema.designs.updatedAt,
-                      ownerEmail: schema.designs.ownerEmail,
-                      orgId: schema.designs.orgId,
-                      visibility: schema.designs.visibility,
-                    })
-                    .from(schema.designs)
-                    .where(eq(schema.designs.id, file.designId))
-                    .for("update");
-                  if (!design) {
-                    fail("Design not found.", {
-                      errorCode: "not_found",
-                      statusCode: 404,
-                    });
-                  }
-                  await tx
-                    .select({ id: schema.designShares.id })
-                    .from(schema.designShares)
-                    .where(eq(schema.designShares.resourceId, file.designId))
-                    .for("update");
-                  const access = currentAccess();
-                  const memberEmail = access.userEmail?.trim().toLowerCase();
-                  const ownerEmail = design.ownerEmail?.trim().toLowerCase();
-                  if (
-                    design.visibility === "org" &&
-                    design.orgId &&
-                    memberEmail &&
-                    memberEmail !== ownerEmail
-                  ) {
-                    try {
-                      await tx
-                        .select({ id: orgMembers.id })
-                        .from(orgMembers)
-                        .where(
-                          and(
-                            eq(orgMembers.orgId, design.orgId),
-                            sql`lower(${orgMembers.email}) = ${memberEmail}`,
-                          ),
-                        )
-                        .for("update");
-                    } catch (error) {
-                      if (!isMissingOrganizationTableError(error)) throw error;
-                    }
-                  }
-                  const transactionAccess = {
-                    ...access,
-                    transaction: {
-                      async execute(statement: DbExecStatement) {
-                        return normalizeDrizzleExecResult(
-                          await tx.execute(drizzleSqlForAccess(statement)),
-                        );
-                      },
-                    },
-                  };
-                  await assertAccess(
-                    "design",
-                    file.designId,
-                    "editor",
-                    transactionAccess,
-                  );
-                  if (preparedCheckpoint) {
-                    await persistPreparedDesignVersionCheckpoint(
-                      preparedCheckpoint,
-                      preparedFiles,
-                      tx,
-                    );
-                  }
-                  if (!allowLockedLayers) {
-                    for (const candidate of currentTargetFiles) {
-                      if (countLockedLayers(candidate.content) > 0) {
-                        fail(
-                          "This screen contains locked layers. Unlock them before deleting the screen, or pass allowLockedLayers when the user asked for the whole screen to go.",
-                          {
-                            errorCode: "design_file_locked_layers",
-                            statusCode: 409,
-                          },
-                        );
-                      }
-                    }
-                  }
-                  let data = parseDesignData(file.designId, design.data);
-                  const deletedFiles = currentTargetFiles.map((candidate) =>
-                    snapshotDeletedFile(candidate, data),
-                  );
-                  for (const deletedFile of deletedFiles) {
-                    const trustedSnapshot = screenRestoreClaimSnapshot(
-                      deletedFile,
-                      fileOrderKeyByRestoredId.get(deletedFile.id) ??
-                        deletedFile.id,
-                    );
-                    if (!trustedSnapshot) continue;
-                    const restoreClaimId = nanoid();
-                    await tx.insert(schema.designScreenRestoreClaims).values({
-                      id: restoreClaimId,
-                      designId: file.designId,
-                      sourceFileId: deletedFile.id,
-                      snapshot: JSON.stringify(trustedSnapshot),
-                    });
-                    deletedFile.restoreClaimId = restoreClaimId;
-                    deletedFile.restoreSourceFileId = deletedFile.id;
-                  }
-                  const snapshotRows = await tx
-                    .select({
-                      blobHandle: schema.designVisualEditSnapshots.blobHandle,
-                    })
-                    .from(schema.designVisualEditSnapshots)
-                    .where(
-                      and(
-                        eq(
-                          schema.designVisualEditSnapshots.designId,
-                          file.designId,
-                        ),
-                        inArray(
-                          schema.designVisualEditSnapshots.fileId,
-                          targetIds,
-                        ),
-                      ),
-                    )
-                    .for("update");
-                  await queueVisualEditSnapshotBlobCleanupInTransaction(
-                    tx,
-                    snapshotRows.map((row) => row.blobHandle),
-                  );
-                  const deleteResult = await tx
-                    .delete(schema.designFiles)
-                    .where(
-                      and(
-                        targetIds.length === 1
-                          ? eq(schema.designFiles.id, targetIds[0]!)
-                          : inArray(schema.designFiles.id, targetIds),
-                        eq(schema.designFiles.designId, file.designId),
-                      ),
-                    );
-                  const affected = affectedRowCount(deleteResult);
-                  if (affected === 0) {
-                    if (requestedIds.length === 1) {
-                      return {
-                        deletedIds: [],
-                        deletedFiles: [],
-                        snapshotBlobHandles: [],
-                      };
-                    }
-                    fail(
-                      "A selected screen changed while it was being deleted. Refresh and try again.",
-                      { errorCode: "design_file_changed", statusCode: 409 },
-                    );
-                  }
-                  if (affected === undefined) {
-                    fail("Could not verify that the design file was deleted.", {
-                      statusCode: 500,
-                    });
-                  }
-                  if (affected !== targetIds.length) {
-                    fail("Unexpected design file delete result.", {
-                      statusCode: 500,
-                    });
-                  }
-
-                  const updatedAt = nextUpdatedAt(design.updatedAt, new Date());
-                  for (const targetId of targetIds) {
-                    data = pruneDeletedFileMetadata(data, targetId);
-                  }
-                  data.updatedAt = updatedAt;
-                  const designUpdateResult = await tx
-                    .update(schema.designs)
-                    .set({ data: JSON.stringify(data), updatedAt })
-                    .where(eq(schema.designs.id, file.designId));
-                  const designAffected = affectedRowCount(designUpdateResult);
-                  if (designAffected === undefined) {
-                    fail(
-                      "Could not verify that the design metadata was updated.",
-                      {
-                        statusCode: 500,
-                      },
-                    );
-                  }
-                  if (designAffected !== 1) {
-                    fail("Unexpected design metadata update result.", {
-                      statusCode: 500,
-                    });
-                  }
-                  return {
-                    deletedIds: targetIds,
-                    deletedFiles,
-                    snapshotBlobHandles: snapshotRows.map(
-                      (row) => row.blobHandle,
+        return withPreparedDesignVersionSourceFiles(file.designId, async () =>
+          withDesignSourceMutationTransaction(file.designId, async (tx) => {
+            await lockDesignFilesTable(tx);
+            const currentTargetFiles = await tx
+              .select({
+                id: schema.designFiles.id,
+                filename: schema.designFiles.filename,
+                content: schema.designFiles.content,
+                fileType: schema.designFiles.fileType,
+                createdAt: schema.designFiles.createdAt,
+                updatedAt: schema.designFiles.updatedAt,
+              })
+              .from(schema.designFiles)
+              .where(
+                and(
+                  eq(schema.designFiles.designId, file.designId),
+                  inArray(schema.designFiles.id, requestedIds),
+                ),
+              )
+              .for("update");
+            if (currentTargetFiles.length !== requestedIds.length) {
+              if (requestedIds.length === 1) {
+                return {
+                  deletedIds: [],
+                  deletedFiles: [],
+                  snapshotBlobHandles: [],
+                };
+              }
+              fail(
+                "A selected screen changed while it was being deleted. Refresh and try again.",
+                { errorCode: "design_file_changed", statusCode: 409 },
+              );
+            }
+            if (!currentTargetFiles.length) {
+              return {
+                deletedIds: [],
+                deletedFiles: [],
+                snapshotBlobHandles: [],
+              };
+            }
+            const targetIds = currentTargetFiles.map(
+              (candidate) => candidate.id,
+            );
+            const priorRestoreClaims = await tx
+              .select({
+                sourceFileId: schema.designScreenRestoreClaims.sourceFileId,
+                restoredFileId: schema.designScreenRestoreClaims.restoredFileId,
+                snapshot: schema.designScreenRestoreClaims.snapshot,
+              })
+              .from(schema.designScreenRestoreClaims)
+              .where(
+                and(
+                  eq(schema.designScreenRestoreClaims.designId, file.designId),
+                  inArray(
+                    schema.designScreenRestoreClaims.restoredFileId,
+                    targetIds,
+                  ),
+                ),
+              )
+              .for("update");
+            const fileOrderKeyByRestoredId = new Map<string, string>();
+            for (const claim of priorRestoreClaims) {
+              if (!claim.restoredFileId) continue;
+              const fileOrderKey = restoreFileOrderKey(
+                claim.snapshot,
+                claim.sourceFileId,
+              );
+              const previous = fileOrderKeyByRestoredId.get(
+                claim.restoredFileId,
+              );
+              if (previous && previous !== fileOrderKey) {
+                fail("This Screen restore is no longer available.", {
+                  errorCode: "screen_restore_claim_invalid",
+                  statusCode: 409,
+                });
+              }
+              fileOrderKeyByRestoredId.set(claim.restoredFileId, fileOrderKey);
+            }
+            const design = firstRow(
+              await tx
+                .select({
+                  id: schema.designs.id,
+                  data: schema.designs.data,
+                  updatedAt: schema.designs.updatedAt,
+                  ownerEmail: schema.designs.ownerEmail,
+                  orgId: schema.designs.orgId,
+                  visibility: schema.designs.visibility,
+                })
+                .from(schema.designs)
+                .where(eq(schema.designs.id, file.designId))
+                .for("update"),
+            );
+            if (!design) {
+              fail("Design not found.", {
+                errorCode: "not_found",
+                statusCode: 404,
+              });
+            }
+            await tx
+              .select({ id: schema.designShares.id })
+              .from(schema.designShares)
+              .where(eq(schema.designShares.resourceId, file.designId))
+              .for("update");
+            const access = currentAccess();
+            const memberEmail = access.userEmail?.trim().toLowerCase();
+            const ownerEmail = design.ownerEmail.trim().toLowerCase();
+            if (
+              design.visibility === "org" &&
+              design.orgId &&
+              memberEmail &&
+              memberEmail !== ownerEmail
+            ) {
+              try {
+                await tx
+                  .select({ id: orgMembers.id })
+                  .from(orgMembers)
+                  .where(
+                    and(
+                      eq(orgMembers.orgId, design.orgId),
+                      sql`lower(${orgMembers.email}) = ${memberEmail}`,
                     ),
-                  };
+                  )
+                  .for("update");
+              } catch (error) {
+                if (!isMissingOrganizationTableError(error)) throw error;
+              }
+            }
+            const transactionAccess = {
+              ...access,
+              transaction: {
+                async execute(statement: DbExecStatement) {
+                  return normalizeDrizzleExecResult(
+                    await tx.execute(drizzleSqlForAccess(statement)),
+                  );
                 },
-                transactionOutcome,
-              ),
-          );
-          if (preparedCheckpoint) {
-            await cleanupPreparedDesignVersionCheckpoint(
-              preparedCheckpoint,
-              true,
+              },
+            };
+            await assertAccess(
+              "design",
+              file.designId,
+              "editor",
+              transactionAccess,
             );
-          }
-          return result;
-        } catch (error) {
-          if (preparedCheckpoint) {
-            await cleanupPreparedDesignVersionCheckpoint(
-              preparedCheckpoint,
-              false,
-              transactionOutcome.rollbackConfirmed,
+            if (preparedCheckpoint) {
+              await persistPreparedDesignVersionCheckpoint(
+                preparedCheckpoint,
+                tx,
+              );
+            }
+            if (!allowLockedLayers) {
+              for (const candidate of currentTargetFiles) {
+                if (countLockedLayers(candidate.content) > 0) {
+                  fail(
+                    "This screen contains locked layers. Unlock them before deleting the screen, or pass allowLockedLayers when the user asked for the whole screen to go.",
+                    {
+                      errorCode: "design_file_locked_layers",
+                      statusCode: 409,
+                    },
+                  );
+                }
+              }
+            }
+            let data = parseDesignData(file.designId, design.data);
+            const deletedFiles = currentTargetFiles.map((candidate) =>
+              snapshotDeletedFile(candidate, data),
             );
-          }
-          throw error;
-        }
+            for (const deletedFile of deletedFiles) {
+              const trustedSnapshot = screenRestoreClaimSnapshot(
+                deletedFile,
+                fileOrderKeyByRestoredId.get(deletedFile.id) ?? deletedFile.id,
+              );
+              if (!trustedSnapshot) continue;
+              const restoreClaimId = nanoid();
+              await tx.insert(schema.designScreenRestoreClaims).values({
+                id: restoreClaimId,
+                designId: file.designId,
+                sourceFileId: deletedFile.id,
+                snapshot: JSON.stringify(trustedSnapshot),
+              });
+              deletedFile.restoreClaimId = restoreClaimId;
+              deletedFile.restoreSourceFileId = deletedFile.id;
+            }
+            const snapshotRows = await tx
+              .select({
+                blobHandle: schema.designVisualEditSnapshots.blobHandle,
+              })
+              .from(schema.designVisualEditSnapshots)
+              .where(
+                and(
+                  eq(schema.designVisualEditSnapshots.designId, file.designId),
+                  inArray(schema.designVisualEditSnapshots.fileId, targetIds),
+                ),
+              )
+              .for("update");
+            await queueVisualEditSnapshotBlobCleanupInTransaction(
+              tx,
+              snapshotRows.map((row) => row.blobHandle),
+            );
+            const onlyTargetId = firstRow(targetIds);
+            const deleteResult = await tx
+              .delete(schema.designFiles)
+              .where(
+                and(
+                  targetIds.length === 1 && onlyTargetId
+                    ? eq(schema.designFiles.id, onlyTargetId)
+                    : inArray(schema.designFiles.id, targetIds),
+                  eq(schema.designFiles.designId, file.designId),
+                ),
+              );
+            const affected = affectedRowCount(deleteResult);
+            if (affected === 0) {
+              if (requestedIds.length === 1) {
+                return {
+                  deletedIds: [],
+                  deletedFiles: [],
+                  snapshotBlobHandles: [],
+                };
+              }
+              fail(
+                "A selected screen changed while it was being deleted. Refresh and try again.",
+                { errorCode: "design_file_changed", statusCode: 409 },
+              );
+            }
+            if (affected === undefined) {
+              fail("Could not verify that the design file was deleted.", {
+                statusCode: 500,
+              });
+            }
+            if (affected !== targetIds.length) {
+              fail("Unexpected design file delete result.", {
+                statusCode: 500,
+              });
+            }
+
+            const updatedAt = nextUpdatedAt(design.updatedAt, new Date());
+            for (const targetId of targetIds) {
+              data = pruneDeletedFileMetadata(data, targetId);
+            }
+            data.updatedAt = updatedAt;
+            const designUpdateResult = await tx
+              .update(schema.designs)
+              .set({ data: JSON.stringify(data), updatedAt })
+              .where(eq(schema.designs.id, file.designId));
+            const designAffected = affectedRowCount(designUpdateResult);
+            if (designAffected === undefined) {
+              fail("Could not verify that the design metadata was updated.", {
+                statusCode: 500,
+              });
+            }
+            if (designAffected !== 1) {
+              fail("Unexpected design metadata update result.", {
+                statusCode: 500,
+              });
+            }
+            return {
+              deletedIds: targetIds,
+              deletedFiles,
+              snapshotBlobHandles: snapshotRows.map((row) => row.blobHandle),
+            };
+          }),
+        );
       }),
     );
 
@@ -857,8 +815,17 @@ export default defineAction({
             designId: file.designId,
             deleted: true,
             deletedFiles: deletion.deletedFiles,
+            _receipt: designOutputWriteReceipt(
+              file.designId,
+              deletion.deletedIds.length,
+            ),
           }
-        : { id, deleted: false, alreadyMissing: true };
+        : {
+            id,
+            deleted: false,
+            alreadyMissing: true,
+            _receipt: designOutputWriteReceipt(file.designId, 0),
+          };
     }
     return {
       id,
@@ -868,6 +835,10 @@ export default defineAction({
       ...(deletion.deletedIds.includes(id)
         ? { deletedFiles: deletion.deletedFiles }
         : { alreadyMissing: true }),
+      _receipt: designOutputWriteReceipt(
+        file.designId,
+        deletion.deletedIds.length,
+      ),
     };
   },
   changeResource: (_p, result) =>

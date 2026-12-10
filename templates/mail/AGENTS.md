@@ -6,7 +6,7 @@ replies, and update mail state through actions and application state.
 ## Skills
 
 Read relevant guides before deeper work:
-- `.agents/skills/inbox-reads-and-triage/SKILL.md` — for mail listing, search, coverage, and cleanup.
+- `.agents/skills/inbox-reads-and-triage/SKILL.md` — for mail listing, search, summaries, coverage, and cleanup.
 - `.agents/skills/mail-interaction-parity/SKILL.md` — for parity and safe send tests.
 - `.agents/skills/email-drafts/SKILL.md` — for composition, sending, scheduling, and tracking.
 - `.agents/skills/draft-queue/SKILL.md` — for team draft workflows.
@@ -33,9 +33,9 @@ Use local framework docs, not web research: `pnpm action docs-search --query "<t
 - Use real Gmail when connected, otherwise synthetic `local-emails`; never claim fallback data changed the real inbox.
 - Interactive sends require approval; draft/queue by default. Automation sends remain gated unless the owner enables Mail's setting, which covers sends and drafts only; other raw Gmail writes still need approval. Use `queue-email-draft` for teammate/Slack send requests.
 - Resolve recipients with `find-contact`; never guess addresses. Read `get-mail-settings` before drafting and use its signature exactly; never invent one.
-- Edit active drafts through `manage-draft` or `compose-{id}`, not SQL. After backend mutations, call `refresh-list` unless the action writes `refresh-signal`.
+- Edit active drafts through `manage-draft` or `compose-{id}`, not SQL. Send the `revision` you read as `expectedRevision` on `update`; on `save_conflict`, redo the edit on `details.current`. After backend mutations, call `refresh-list` unless the action writes `refresh-signal`.
 - Preserve per-account coverage: partial, empty, exhausted, and error are distinct. Provider actions are shortcuts; use `provider-api-catalog` / `-docs` / `-request` for exact API needs.
-- `get-hubspot-contact` is the only first-party CRM action; Gong, Pylon, and Apollo are UI-only. Aliases and provider API keys are Settings-UI only.
+- `get-hubspot-contact` is the only first-party CRM action. Connected Gong MCP tools are available to the agent after an organization owner or admin connects them and Gong completes its required registration; the legacy Gong calls, Pylon, and Apollo panels remain UI-only. Aliases and provider API keys are Settings-UI only.
 - Use `view-screen` when the active thread/message/draft is unclear; use `get-thread` for conversation content.
 
 ## Actions
@@ -44,12 +44,13 @@ Use local framework docs, not web research: `pnpm action docs-search --query "<t
 | --- | --- |
 | `list-inbox-threads` / `sync-inbox` / `resync-inbox` | Inbox inventory and sync |
 | `search-emails` / `list-emails` / `get-email` / `get-thread` | Find/read messages |
-| `list-labels` / `find-contact` / `get-hubspot-contact` | Labels and recipient/CRM context |
+| `list-labels` / `create-label` | List or create Gmail labels |
+| `find-contact` / `get-hubspot-contact` | Recipient/CRM context |
 | `create-attachment-upload` | Upload attachments |
 | `manage-draft` / `send-email` / `send-queued-drafts` | Manage drafts and approved sends |
 | `create-scheduled-send` / `send-scheduled-email-now` / `cancel-scheduled-email` | Schedule/cancel sends |
 | `queue-email-draft` / `list-queued-drafts` / `update-queued-draft` / `open-queued-draft` | Team drafts |
-| `mark-read` / `mark-thread-read` / `star-email` / `archive-email` / `unarchive-email` / `trash-email` / `untrash-email` / `move-email` | Change mail state |
+| `mark-read` / `mark-thread-read` / `star-email` / `archive-email` / `unarchive-email` / `trash-email` / `untrash-email` / `label-email` / `move-email` | Change mail state (`label-email` keeps Inbox) |
 | `manage-gmail-filters` / `manage-automations` / `manage-email-rules` / `trigger-automations` | Filters and automation |
 | `get-ai-filter` / `apply-ai-filter` / `refine-ai-filter` / `record-ai-priority-feedback` / `get-ai-priority` | AI filtering and priority |
 | `respond-calendar-invite` | Reply to invite |
@@ -60,9 +61,9 @@ Use local framework docs, not web research: `pnpm action docs-search --query "<t
 
 ## Application State
 
-- `navigation` exposes inbox/thread/draft-queue views and selected ids; `compose-{id}` holds open compose tabs and draft content.
-- `navigate` accepts `view`, `tab` (`label`/`filter`), `sort` (`newest`/`priority`), `threadId`, `settingsSection`, `queuedDraftId`, or `composeDraftId`.
-- `settingsSection` opens `rules` or `ai-filter`.
+- `navigation` exposes inbox/thread/draft-queue views, selected ids, and `inboxFilter`; `compose-{id}` holds open compose tabs and draft content.
+- `navigation.readingPane` is true while the list and the open email sit side by side; `update-mail-settings` `readingPane` turns that layout on or off.
+- `navigate` accepts `view`, `tab` (`label`/`filter`), `unread`/`starred`, `sort` (`newest`/`priority`), `threadId`, `settingsSection`, `queuedDraftId`, or `composeDraftId`.
 
 Before building common workspace or agent UI, read `agent-native-toolkit`; for supported customization, read `customizing-agent-native`.
 

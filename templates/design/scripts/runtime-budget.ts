@@ -3,40 +3,69 @@
 // runtime-budget.json. Exit 0 within budget, 1 over budget, 2 when a step did
 // not take effect.
 import { execFileSync } from "node:child_process";
-import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  appendFileSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-import { chromium, type CDPSession, type Page } from "@playwright/test";
+import { chromium, errors, type CDPSession, type Page } from "@playwright/test";
 
 import {
-  expectedCanvasScaleAtZoomPercent,
-  readZoomUntilAvailable,
+  readStableZoomUntilAvailable,
+  type ZoomSnapshot,
 } from "./runtime-budget-zoom.ts";
+import { postUiAction } from "./ui-action.ts";
 
 type BudgetFile = {
   copies: number;
   iterations: number;
+  bigBoardScreens: number;
   gates: Record<string, { max: number; why: string }>;
   reported: string[];
 };
 
 let seededDesignId: string | undefined;
-async function deleteSeededDesign() {
-  if (!seededDesignId) return;
-  const id = seededDesignId;
-  seededDesignId = undefined;
-  await postAction("delete-design", { id });
+let bigBoardDesignId: string | undefined;
+let bigBoardDir: string | undefined;
+async function deleteSeededDesigns() {
+  if (bigBoardDir) {
+    rmSync(bigBoardDir, { recursive: true, force: true });
+    bigBoardDir = undefined;
+  }
+  if (!baseUrl) return;
+  const url = baseUrl;
+  const deleteOne = async (id: string | undefined, forget: () => void) => {
+    if (id === undefined) return;
+    await postUiAction(url, "delete-design", { id });
+    forget();
+  };
+  const results = await Promise.allSettled([
+    deleteOne(seededDesignId, () => {
+      seededDesignId = undefined;
+    }),
+    deleteOne(bigBoardDesignId, () => {
+      bigBoardDesignId = undefined;
+    }),
+  ]);
+  const failed = results.find((result) => result.status === "rejected");
+  if (failed) throw failed.reason;
 }
 // A throw outside a measured step means the session never ran, not that it was over budget.
 process.on("uncaughtException", async (error) => {
   console.error(error);
-  await deleteSeededDesign().catch(() => {});
+  await deleteSeededDesigns().catch(() => {});
   process.exit(2);
 });
 for (const signal of ["SIGINT", "SIGTERM"] as const) {
   process.on(signal, async () => {
-    await deleteSeededDesign().catch(() => {});
+    await deleteSeededDesigns().catch(() => {});
     process.exit(2);
   });
 }
@@ -57,50 +86,72 @@ if (!baseUrl) {
     "--base-url is required; point it at a production build started with AUTH_DISABLED=1",
   );
 }
+const serverUrl: string = baseUrl;
 const designRoot = fileURLToPath(new URL("..", import.meta.url));
 const budgets = JSON.parse(
   readFileSync(new URL("./runtime-budget.json", import.meta.url), "utf8"),
 ) as BudgetFile;
 
-function seedDesign(): string {
-  const output = execFileSync(
-    "pnpm",
-    [
+function runPnpm(args: string[]): string {
+  // pnpm is a pnpm.cmd shim on Windows, which Node starts only through a
+  // shell. Quote each argument there so the title stays one argument. cmd.exe
+  // still expands %NAME% inside quotes, can't escape a quote and ends a line at
+  // a line break, so refuse those.
+  const windows = process.platform === "win32";
+  const unsafe = windows ? args.find((arg) => /["%\r\n]/.test(arg)) : undefined;
+  if (unsafe !== undefined) {
+    throw new Error(
+      `cmd.exe would change ${JSON.stringify(unsafe)}: on Windows an argument can't contain a quote, percent sign or line break.`,
+    );
+  }
+  return execFileSync(
+    windows ? ["pnpm", ...args].map((arg) => `"${arg}"`).join(" ") : "pnpm",
+    windows ? [] : args,
+    { cwd: designRoot, encoding: "utf8", shell: windows },
+  );
+}
+
+const SEEDED_DESIGN_LINE = /^design (\S+) /m;
+
+function seedDesign(
+  url: string,
+  title: string,
+  source: string[],
+  remember: (id: string) => void,
+): void {
+  let output: string;
+  try {
+    output = runPnpm([
       "exec",
       "tsx",
       "e2e/fixtures/seed-perf-stress-design.ts",
       "--base-url",
-      baseUrl!,
-      "--copies",
-      String(budgets.copies),
+      url,
+      ...source,
       "--title",
-      "Runtime budget",
-    ],
-    { cwd: designRoot, encoding: "utf8" },
-  );
-  const id = /^design (\S+) /m.exec(output)?.[1];
-  if (!id) throw new Error(`seeding printed no design id:\n${output}`);
-  return id;
-}
-
-async function postAction(name: string, input: unknown): Promise<unknown> {
-  const response = await fetch(`${baseUrl}/_agent-native/actions/${name}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Agent-Native-CSRF": "1",
-    },
-    body: JSON.stringify(input),
-  });
-  if (!response.ok) {
-    throw new Error(
-      `${name} failed: ${response.status} ${await response.text()}`,
-    );
+      title,
+    ]);
+  } catch (error) {
+    const stdout = String((error as { stdout?: unknown }).stdout ?? "");
+    const id = SEEDED_DESIGN_LINE.exec(stdout)?.[1];
+    if (id) remember(id);
+    throw error;
   }
-  return response.json();
+  const id = SEEDED_DESIGN_LINE.exec(output)?.[1];
+  if (!id) throw new Error(`seeding printed no design id:\n${output}`);
+  remember(id);
 }
 
-if (!values.design) seededDesignId = seedDesign();
+if (!values.design) {
+  seedDesign(
+    baseUrl,
+    "Runtime budget",
+    ["--copies", String(budgets.copies)],
+    (id) => {
+      seededDesignId = id;
+    },
+  );
+}
 const designId = values.design ?? seededDesignId!;
 const sessionStartedAt = Date.now();
 
@@ -308,6 +359,25 @@ type RendererMemory = {
 };
 // The editor's renderer holds the page and its same-origin live editors;
 // out-of-process frames (the static previews) add renderers of their own.
+function isDetachedTargetError(error: unknown): boolean {
+  const text = String(error);
+  return (
+    text.includes("Target page, context or browser has been closed") ||
+    text.includes("Target closed") ||
+    text.includes("Session closed") ||
+    text.includes("does not have a separate CDP session")
+  );
+}
+
+async function readSessionMemory(
+  session: CDPSession,
+): Promise<{ heapMB: number; documents: number }> {
+  await session.send("HeapProfiler.collectGarbage");
+  const { usedSize } = await session.send("Runtime.getHeapUsage");
+  const { documents } = await session.send("Memory.getDOMCounters");
+  return { heapMB: usedSize / 1e6, documents };
+}
+
 async function readRendererMemory(): Promise<RendererMemory> {
   const frameSessions: CDPSession[] = [];
   for (const frame of page.frames()) {
@@ -315,33 +385,51 @@ async function readRendererMemory(): Promise<RendererMemory> {
     try {
       frameSessions.push(await context.newCDPSession(frame));
     } catch (error) {
-      if (!String(error).includes("does not have a separate CDP session")) {
+      if (!isDetachedTargetError(error)) {
         throw error;
       }
     }
   }
   // Chrome puts every sandboxed preview of a site in one renderer, so many
   // frame sessions report the same isolate; count each isolate once.
-  const sessionByIsolate = new Map<string, CDPSession>();
-  for (const session of [cdp, ...frameSessions]) {
-    const { id } = await session.send("Runtime.getIsolateId");
-    if (!sessionByIsolate.has(id)) sessionByIsolate.set(id, session);
+  try {
+    const sessionByIsolate = new Map<string, CDPSession>();
+    const mainIsolate = await cdp.send("Runtime.getIsolateId");
+    sessionByIsolate.set(mainIsolate.id, cdp);
+    for (const session of frameSessions) {
+      try {
+        const { id } = await session.send("Runtime.getIsolateId");
+        if (!sessionByIsolate.has(id)) sessionByIsolate.set(id, session);
+      } catch (error) {
+        if (!isDetachedTargetError(error)) throw error;
+      }
+    }
+    const editorProcess = await readSessionMemory(cdp);
+    const perProcess = [editorProcess];
+    for (const session of sessionByIsolate.values()) {
+      if (session === cdp) continue;
+      try {
+        perProcess.push(await readSessionMemory(session));
+      } catch (error) {
+        if (!isDetachedTargetError(error)) throw error;
+      }
+    }
+    return {
+      editorHeapMB: editorProcess.heapMB,
+      totalHeapMB: perProcess.reduce((sum, p) => sum + p.heapMB, 0),
+      editorDocuments: editorProcess.documents,
+      totalDocuments: perProcess.reduce((sum, p) => sum + p.documents, 0),
+      processes: perProcess.length,
+    };
+  } finally {
+    await Promise.all(
+      frameSessions.map((session) =>
+        session.detach().catch((error) => {
+          if (!isDetachedTargetError(error)) throw error;
+        }),
+      ),
+    );
   }
-  const perProcess = [];
-  for (const session of sessionByIsolate.values()) {
-    await session.send("HeapProfiler.collectGarbage");
-    const { usedSize } = await session.send("Runtime.getHeapUsage");
-    const { documents } = await session.send("Memory.getDOMCounters");
-    perProcess.push({ heapMB: usedSize / 1e6, documents });
-  }
-  await Promise.all(frameSessions.map((session) => session.detach()));
-  return {
-    editorHeapMB: perProcess[0]!.heapMB,
-    totalHeapMB: perProcess.reduce((sum, p) => sum + p.heapMB, 0),
-    editorDocuments: perProcess[0]!.documents,
-    totalDocuments: perProcess.reduce((sum, p) => sum + p.documents, 0),
-    processes: perProcess.length,
-  };
 }
 const now = () => page.evaluate(() => performance.now());
 function countSince(field: "liveInserts" | "previewRemounts", since: number) {
@@ -371,20 +459,6 @@ function worstFrameSince(since: number) {
   );
 }
 
-const zoomOf = () =>
-  page.evaluate(() => {
-    const transform =
-      document.querySelector<HTMLElement>("[data-multi-screen-canvas-world]")
-        ?.style.transform ?? "";
-    const match = /scale\(([0-9.]+)\)/.exec(transform);
-    return match ? Number(match[1]) * 100 : null;
-  });
-const zoomPercentFromUrl = () =>
-  page.evaluate(() => {
-    const raw = new URLSearchParams(location.search).get("zoom");
-    const zoom = raw === null ? Number.NaN : Number(raw);
-    return Number.isFinite(zoom) && zoom > 0 ? zoom : null;
-  });
 async function zoomTo(target: number): Promise<boolean> {
   const startedAt = Date.now();
   const deadline = startedAt + 10_000;
@@ -392,55 +466,69 @@ async function zoomTo(target: number): Promise<boolean> {
   // This benchmark measures camera-driven rendering and preview churn; wheel
   // forwarding is covered by interaction-pan-zoom-mouse.spec.ts.
   const readout = page.getByRole("button", { name: /^\d+%$/ }).first();
-  const currentZoomPercent = await readZoomUntilAvailable(
-    zoomPercentFromUrl,
-    (ms) => page.waitForTimeout(ms),
-    deadline,
-    () => cdp.send("Runtime.terminateExecution"),
-  );
-  if (currentZoomPercent === null) return false;
-  // Overview zoom is normalized by board geometry, so compare the world
-  // transform with the exact route zoom instead of the rounded toolbar label.
-  const currentCanvasScale = await readZoomUntilAvailable(
-    zoomOf,
-    (ms) => page.waitForTimeout(ms),
-    deadline,
-    () => cdp.send("Runtime.terminateExecution"),
-  );
-  const expectedScale = expectedCanvasScaleAtZoomPercent(
-    currentCanvasScale,
-    currentZoomPercent,
-    target,
-  );
-  if (expectedScale === null) return false;
-  await readout.click({ timeout: remainingTimeout() });
-  const zoomInput = page.getByRole("textbox", { name: "Zoom percentage" });
-  await zoomInput.fill(`${target}%`, { timeout: remainingTimeout() });
-  await zoomInput.press("Enter", { timeout: remainingTimeout() });
-  const actual = await readZoomUntilAvailable(
+  const readZoomSnapshot = (): Promise<ZoomSnapshot> =>
+    page.evaluate(() => {
+      const rawZoom = new URLSearchParams(location.search).get("zoom");
+      const routeZoom = rawZoom === null ? Number.NaN : Number(rawZoom);
+      const transform =
+        document.querySelector<HTMLElement>("[data-multi-screen-canvas-world]")
+          ?.style.transform ?? "";
+      const scaleMatch = /scale\(([0-9.]+)\)/.exec(transform);
+      const zoomButton = [...document.querySelectorAll("button")].find(
+        (button) =>
+          button.getClientRects().length > 0 &&
+          /^\d+%$/.test(button.textContent?.trim() ?? ""),
+      );
+      const labelMatch = /^(\d+)%$/.exec(zoomButton?.textContent?.trim() ?? "");
+      return {
+        routeZoom:
+          Number.isFinite(routeZoom) && routeZoom > 0 ? routeZoom : null,
+        canvasScale: scaleMatch ? Number(scaleMatch[1]) * 100 : null,
+        labelZoom: labelMatch ? Number(labelMatch[1]) : null,
+      };
+    });
+  let lastStartingSnapshot: ZoomSnapshot | null = null;
+  const startingSnapshot = await readStableZoomUntilAvailable(
     async () => {
-      const zoom = await zoomOf();
-      const routeZoom = await zoomPercentFromUrl();
-      const label = (await readout.textContent())?.trim();
-      return zoom !== null &&
-        routeZoom === target &&
-        Math.abs(zoom - expectedScale) <=
-          Math.max(0.005, expectedScale * 0.001) &&
-        label === `${target}%`
-        ? zoom
-        : null;
+      lastStartingSnapshot = await readZoomSnapshot();
+      return lastStartingSnapshot;
     },
     (ms) => page.waitForTimeout(ms),
     deadline,
     () => cdp.send("Runtime.terminateExecution"),
   );
+  if (startingSnapshot === null) {
+    console.log(
+      `  zoom ${target}% had no stable starting state: ${JSON.stringify(lastStartingSnapshot)}`,
+    );
+    return false;
+  }
+  await readout.click({ timeout: remainingTimeout() });
+  const zoomInput = page.getByRole("textbox", { name: "Zoom percentage" });
+  await zoomInput.fill(`${target}%`, { timeout: remainingTimeout() });
+  await zoomInput.press("Enter", { timeout: remainingTimeout() });
+  let lastEndingSnapshot: ZoomSnapshot | null = null;
+  // Overview scale depends on active-frame geometry, which may settle after
+  // the route zoom changes. Verify the requested route/readout and let the
+  // transform settle instead of projecting its scale from the previous view.
+  const actual = await readStableZoomUntilAvailable(
+    async () => {
+      const snapshot = await readZoomSnapshot();
+      lastEndingSnapshot = snapshot;
+      return snapshot;
+    },
+    (ms) => page.waitForTimeout(ms),
+    deadline,
+    () => cdp.send("Runtime.terminateExecution"),
+    {
+      matches: (snapshot) =>
+        snapshot.routeZoom === target && snapshot.labelZoom === target,
+    },
+  );
   const arrived = actual !== null;
   if (!arrived) {
-    const actualZoom = await zoomOf();
-    const actualText =
-      actualZoom === null ? "unavailable" : `${actualZoom.toFixed(1)}%`;
     console.log(
-      `  zoom ${target}% ended at ${actualText} with readout ${(await readout.textContent())?.trim() ?? "unavailable"} after ${Date.now() - startedAt}ms`,
+      `  zoom ${target}% did not settle after ${Date.now() - startedAt}ms: start=${JSON.stringify(startingSnapshot)} final=${JSON.stringify(lastEndingSnapshot)}`,
     );
   }
   return arrived;
@@ -459,16 +547,73 @@ async function panToViewportCenter(locator: ReturnType<Page["locator"]>) {
   const viewport = page.viewportSize();
   if (!viewport) throw new Error("browser viewport is unavailable");
   let lastBox = await settledBox(locator);
+  const readCamera = () =>
+    page.evaluate(() => {
+      const transform = document.querySelector<HTMLElement>(
+        "[data-multi-screen-canvas-world]",
+      )?.style.transform;
+      if (!transform) return null;
+      const matrix = new DOMMatrixReadOnly(transform);
+      return { x: matrix.m41, y: matrix.m42, scale: matrix.a };
+    });
+  let lastCamera = await readCamera();
+  if (!lastCamera) throw new Error("canvas camera is unavailable before pan");
+  let wheelCalls = 0;
+  let missingHeadingSince: number | null = null;
+  let missingCameraSince: number | null = null;
+  let lastHeadingReadFailure: string | null = null;
+  const readHeadingBox = async () => {
+    let box = null;
+    try {
+      box = await locator.boundingBox({ timeout: 500 });
+      lastHeadingReadFailure = box ? null : "heading has no layout box";
+    } catch (error) {
+      if (!(error instanceof errors.TimeoutError)) throw error;
+      lastHeadingReadFailure = error.message.split("\n")[0] ?? error.message;
+    }
+    return box;
+  };
 
-  for (let attempt = 0; attempt < 96; attempt += 1) {
-    // coercion-ok: The editor can reload during a camera move; this loop retries until it settles.
-    const box = await locator.boundingBox({ timeout: 500 }).catch(() => null);
-    if (!box) {
-      await page.waitForTimeout(30);
+  while (wheelCalls < 96) {
+    const [box, camera] = await Promise.all([readHeadingBox(), readCamera()]);
+    if (!camera) {
+      missingCameraSince ??= Date.now();
+      if (Date.now() - missingCameraSince > 10_000) {
+        throw new Error("canvas camera did not remount during pan");
+      }
+      await page.waitForTimeout(100);
       continue;
     }
-    lastBox = box;
-    if (box && box.y >= 120 && box.y + box.height <= viewport.height - 120) {
+    missingCameraSince = null;
+    if (!box && Math.abs(camera.scale - lastCamera.scale) > 0.0001) {
+      throw new Error(
+        "canvas zoom changed while the selected editor was unavailable",
+      );
+    }
+    const targetBox = box ?? {
+      ...lastBox,
+      x: lastBox.x + camera.x - lastCamera.x,
+      y: lastBox.y + camera.y - lastCamera.y,
+    };
+    if (box) {
+      lastBox = box;
+      lastCamera = camera;
+      missingHeadingSince = null;
+    }
+    if (
+      targetBox.y >= 120 &&
+      targetBox.y + targetBox.height <= viewport.height - 120
+    ) {
+      if (!box) {
+        missingHeadingSince ??= Date.now();
+        if (Date.now() - missingHeadingSince > 10_000) {
+          throw new Error(
+            `selected screen editor did not remount inside the viewport; last heading read: ${lastHeadingReadFailure}`,
+          );
+        }
+        await page.waitForTimeout(100);
+        continue;
+      }
       return;
     }
 
@@ -476,13 +621,34 @@ async function panToViewportCenter(locator: ReturnType<Page["locator"]>) {
     await page.mouse.move(viewport.width / 2, centerY);
     await page.mouse.wheel(
       0,
-      box && box.y + box.height / 2 < centerY ? -120 : 120,
+      targetBox.y + targetBox.height / 2 < centerY ? -120 : 120,
     );
+    wheelCalls += 1;
     await page.waitForTimeout(30);
   }
 
+  const finalView = await page
+    .evaluate(() => {
+      const world = document.querySelector<HTMLElement>(
+        "[data-multi-screen-canvas-world]",
+      );
+      const hit = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+      return {
+        cameraTransform: world?.style.transform ?? null,
+        centerHitTag: hit?.tagName ?? null,
+        centerHitTestId: hit?.getAttribute("data-testid") ?? null,
+        centerHitInCanvas: Boolean(
+          hit?.closest("[data-multi-screen-canvas-surface]"),
+        ),
+        centerHitInScreen: Boolean(hit?.closest("[data-screen-shell]")),
+      };
+    })
+    .catch((error) => ({ cameraReadError: String(error) }));
+  console.log(
+    `  pan final state: ${JSON.stringify({ lastBox, ...finalView })}`,
+  );
   throw new Error(
-    `${locator} never moved into the canvas viewport; last box ${JSON.stringify(lastBox)} after 96 wheel ticks`,
+    `${locator} never moved into the canvas viewport; last box ${JSON.stringify(lastBox)} after ${wheelCalls} wheel ticks; last heading read: ${lastHeadingReadFailure}`,
   );
 }
 
@@ -553,16 +719,20 @@ async function waitForLiveEditor(filename: string) {
   );
 }
 async function selectScreenRow(name: string) {
-  // A deep selection expands its screen's whole subtree, burying the other
-  // screens' rows. One page call: the button disables itself as rows collapse.
-  await page.evaluate(() =>
-    document
-      .querySelector<HTMLButtonElement>(
-        '[data-layers-panel-action="collapse"]:not(:disabled)',
-      )
-      ?.click(),
-  );
-  await tree.getByRole("button", { name, exact: true }).click();
+  await page.locator('[data-layers-panel-action="filter"]').click();
+  const collapse = page.getByRole("menuitem", { name: "Collapse all" });
+  await collapse.waitFor({ state: "visible" });
+  if (await collapse.isEnabled()) await collapse.click();
+  else await page.keyboard.press("Escape");
+  const row = tree.getByRole("treeitem", { name, exact: true });
+  const extent = await tree.evaluate((el) => el.scrollHeight);
+  for (let top = 0; top <= extent && (await row.count()) === 0; top += 200) {
+    await tree.evaluate((el, next) => {
+      el.scrollTop = next;
+    }, top);
+    await page.waitForTimeout(50);
+  }
+  await row.click();
 }
 async function focusScreen(name: string) {
   await page.keyboard.press("Escape");
@@ -658,7 +828,7 @@ async function runSession() {
       !(await step("select", async () => {
         const modifier = process.platform === "darwin" ? "Meta" : "Control";
         const details = page.getByRole("button", {
-          name: "Typography details",
+          name: "Formatting",
         });
         for (let attempt = 0; attempt < 2; attempt += 1) {
           await page.keyboard.press("Escape");
@@ -667,6 +837,7 @@ async function runSession() {
             () => (window as any).__budget.selectionEvents.length as number,
           );
           const target = await stableBox(heading);
+          const clickedAt = await now();
           await page.keyboard.down(modifier);
           try {
             await page.mouse.click(
@@ -692,9 +863,29 @@ async function runSession() {
             )
             .then(
               () => true,
-              () => false,
+              (error: unknown) => {
+                console.log(`  selection wait rejected: ${String(error)}`);
+                if (!(error instanceof errors.TimeoutError)) throw error;
+                return false;
+              },
             );
-          if (!selected) continue;
+          if (!selected) {
+            const diagnostic = await page.evaluate(
+              (after) => ({
+                now: performance.now(),
+                events: (
+                  window as unknown as {
+                    __budget: { selectionEvents: unknown[] };
+                  }
+                ).__budget.selectionEvents.slice(after),
+              }),
+              selectionCount,
+            );
+            console.log(
+              `  selection attempt ${attempt + 1}: ${JSON.stringify({ selectionCount, clickedAt, ...diagnostic })}`,
+            );
+            continue;
+          }
           await details.waitFor({ timeout: 5_000 });
           return true;
         }
@@ -741,6 +932,7 @@ async function runSession() {
         .getByRole("button", { name: "Open color picker" })
         .first()
         .click();
+      await page.getByRole("tab", { name: "Custom" }).click();
       // The picker opens in the notation its color was written in, and the
       // board's Tailwind v4 palette is OKLCH, so Hex is a mode to choose.
       const modeSelect = page.getByRole("combobox", { name: "Color model" });
@@ -750,21 +942,25 @@ async function runSession() {
         await modeSelect.click();
         await page.getByRole("option", { name: "Hex", exact: true }).click();
       }
-      await hex.fill(iteration % 2 ? "2563EB" : "DC2626");
+      const hexValue = iteration % 2 ? "2563EB" : "DC2626";
+      await hex.fill(hexValue);
       await hex.press("Enter");
-      const applied = (await hex.inputValue())
-        .toUpperCase()
-        .includes(iteration % 2 ? "2563EB" : "DC2626");
       await page.keyboard.press("Escape");
       await page.waitForTimeout(1500);
+      const applied = await heading.evaluate((el, hex) => {
+        const expected = el.ownerDocument.createElement("span").style;
+        expected.color = `#${hex}`;
+        return getComputedStyle(el).color === expected.color;
+      }, hexValue);
       // Choosing Hex rewrites an OKLCH color as a history step of its own, so
       // undo until the heading is back to the color it started with.
       for (let undo = 0; undo < 3; undo += 1) {
         await page.keyboard.press("ControlOrMeta+z");
         await page.waitForTimeout(1500);
-        if ((await heading.evaluate(computedColor)) === originalColor) break;
+        if ((await heading.evaluate(computedColor)) === originalColor)
+          return applied;
       }
-      return applied;
+      return false;
     });
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
@@ -815,7 +1011,7 @@ async function runSession() {
         );
         await page.keyboard.up("ControlOrMeta");
         const selectedRows = tree.locator(
-          '[role="treeitem"][aria-selected="true"] [data-layer-row-button]',
+          '[role="treeitem"][aria-selected="true"] .layer-tree-label',
         );
         const selectedInsideScreen = async () =>
           (await selectedRows.count()) > 0 &&
@@ -831,6 +1027,182 @@ async function runSession() {
   }
 }
 
+const BIG_BOARD_MARGIN_VIEWPORTS = 3;
+const BIG_BOARD_OVERVIEW_MAX_SCALE = 0.25;
+const SCREEN_FRAMES =
+  "iframe[data-design-preview-iframe], iframe[data-screen-static-preview]";
+
+type BigBoardCounts = {
+  scale: number;
+  domNodesPerScreen: number;
+  shells: number;
+  offscreenPainted: number;
+  layerRows: number;
+  screenFrames: number;
+  unpausedFrames: number;
+};
+
+async function readBigBoardCounts(
+  bigPage: Page,
+  screens: number,
+): Promise<BigBoardCounts> {
+  const dom = await bigPage.evaluate((marginViewports) => {
+    const world = document.querySelector<HTMLElement>(
+      "[data-multi-screen-canvas-world]",
+    );
+    const scale = world
+      ? new DOMMatrixReadOnly(world.style.transform).a
+      : Number.NaN;
+    const area = document.querySelector(
+      "[data-multi-screen-canvas-world]",
+    )?.parentElement;
+    const rect = area?.getBoundingClientRect();
+    if (!rect) return null;
+    const shells = [...document.querySelectorAll("[data-screen-shell]")];
+    let offscreenPainted = 0;
+    for (const shell of shells) {
+      if (getComputedStyle(shell).visibility === "hidden") continue;
+      if (shell.querySelector("iframe[data-design-preview-iframe]")) continue;
+      const box = shell.getBoundingClientRect();
+      const far =
+        box.right < rect.left - marginViewports * rect.width ||
+        box.left > rect.right + marginViewports * rect.width ||
+        box.bottom < rect.top - marginViewports * rect.height ||
+        box.top > rect.bottom + marginViewports * rect.height;
+      if (far) offscreenPainted += 1;
+    }
+    return {
+      scale,
+      shells: shells.length,
+      offscreenPainted,
+      domNodes: document.querySelectorAll("*").length,
+      layerRows: document.querySelectorAll('[role="treeitem"]').length,
+    };
+  }, BIG_BOARD_MARGIN_VIEWPORTS);
+  if (!dom) throw new Error("the canvas area is not on the page");
+  let unpausedFrames = 0;
+  let screenFrames = 0;
+  for (const frame of bigPage.frames()) {
+    if (frame === bigPage.mainFrame()) continue;
+    try {
+      const element = await frame.frameElement();
+      if (
+        !(await element.evaluate(
+          (el, sel) => el instanceof Element && el.matches(sel),
+          SCREEN_FRAMES,
+        ))
+      ) {
+        continue;
+      }
+      const paused = await frame.evaluate(
+        () =>
+          document.querySelector(
+            "style[data-agent-native-animations-paused]",
+          ) !== null,
+      );
+      screenFrames += 1;
+      if (!paused) unpausedFrames += 1;
+    } catch (error) {
+      if (frame.isDetached()) continue;
+      throw error;
+    }
+  }
+  return {
+    scale: dom.scale,
+    domNodesPerScreen: dom.domNodes / screens,
+    shells: dom.shells,
+    offscreenPainted: dom.offscreenPainted,
+    layerRows: dom.layerRows,
+    screenFrames,
+    unpausedFrames,
+  };
+}
+
+async function measureBigBoard() {
+  const screens = budgets.bigBoardScreens;
+  const dir = mkdtempSync(join(tmpdir(), "runtime-budget-"));
+  bigBoardDir = dir;
+  try {
+    const source = join(dir, `screens-${screens}.json`);
+    runPnpm([
+      "exec",
+      "tsx",
+      "scripts/canvas-bench/make-sweep-source.ts",
+      "--screens",
+      String(screens),
+      "--out",
+      source,
+    ]);
+    seedDesign(
+      serverUrl,
+      "Runtime budget big board",
+      ["--source", source],
+      (id) => {
+        bigBoardDesignId = id;
+      },
+    );
+    const bigContext = await browser.newContext({
+      viewport: { width: 1280, height: 720 },
+      deviceScaleFactor: 2,
+    });
+    try {
+      const bigPage = await bigContext.newPage();
+      await bigPage.goto(`${serverUrl}/design/${bigBoardDesignId}`, {
+        waitUntil: "domcontentloaded",
+      });
+      await bigPage
+        .getByRole("button", { name: "Move", exact: true })
+        .waitFor({ timeout: 180_000 });
+      await bigPage.waitForTimeout(8000);
+      const atLoad = await readBigBoardCounts(bigPage, screens);
+      const cameraY = () =>
+        bigPage.evaluate(() => {
+          const world = document.querySelector<HTMLElement>(
+            "[data-multi-screen-canvas-world]",
+          );
+          return world ? new DOMMatrixReadOnly(world.style.transform).m42 : NaN;
+        });
+      const yBefore = await cameraY();
+      await bigPage.mouse.move(640, 360);
+      for (let tick = 0; tick < 60; tick += 1) {
+        await bigPage.mouse.wheel(0, 120);
+        await bigPage.waitForTimeout(16);
+      }
+      await bigPage.waitForTimeout(3000);
+      const afterPan = await readBigBoardCounts(bigPage, screens);
+      const checkpoints = [atLoad, afterPan];
+      if (!(Math.abs((await cameraY()) - yBefore) > 100)) {
+        failedSteps.push("bigBoardPan");
+      }
+      for (const counts of checkpoints) {
+        if (counts.shells !== screens) failedSteps.push("bigBoardScreens");
+        if (counts.layerRows === 0) failedSteps.push("bigBoardNoLayerRows");
+        if (counts.screenFrames === 0)
+          failedSteps.push("bigBoardNoScreenFrames");
+        if (!(counts.scale < BIG_BOARD_OVERVIEW_MAX_SCALE)) {
+          failedSteps.push("bigBoardOverview");
+        }
+      }
+      const worst = (pick: (counts: BigBoardCounts) => number) =>
+        Math.max(...checkpoints.map(pick));
+      metrics.bigBoardOffscreenPainted = worst((c) => c.offscreenPainted);
+      metrics.bigBoardDomNodesPerScreen = worst((c) => c.domNodesPerScreen);
+      metrics.bigBoardLayerRows = worst((c) => c.layerRows);
+      metrics.bigBoardUnpausedFrames = worst((c) => c.unpausedFrames);
+    } finally {
+      await bigContext.close();
+    }
+  } catch (error) {
+    console.error("big board phase failed", error);
+    failedSteps.push(
+      `bigBoard (${String(error).split("\n")[0]?.slice(0, 160)})`,
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    bigBoardDir = undefined;
+  }
+}
+
 try {
   await runSession();
 } catch (error) {
@@ -839,7 +1211,7 @@ try {
 }
 
 await page.waitForTimeout(4000);
-metrics.liveEditorsAfterSettle = await page
+const liveEditorsAfterSettle = await page
   .locator("iframe[data-design-preview-iframe]")
   .count();
 // Each refresh is named by the step it happened in, so a failing count points at the change.
@@ -869,32 +1241,39 @@ const refreshes = (
         (window) => refresh.at >= window.start && refresh.at <= window.end,
       )?.name ?? "between steps",
   }));
-metrics.visibleRefreshes = refreshes.length;
-metrics.editorBootsPerZoomCycle = zoomCycleBoots / budgets.iterations;
-metrics.previewRemountsPerZoomCycle = zoomCycleRemounts / budgets.iterations;
-const end = heapSeries[heapSeries.length - 1]!;
-metrics.editorHeapEndMB = end.editorHeapMB;
-metrics.totalHeapEndMB = end.totalHeapMB;
-metrics.editorDocumentsEnd = end.editorDocuments;
-metrics.totalDocumentsEnd = end.totalDocuments;
-// The first iteration fills caches; growth after it is what a long session keeps paying.
-const afterWarmUp = heapSeries.slice(2);
-const growthPerIteration = (heapMB: (read: RendererMemory) => number) =>
-  afterWarmUp.length > 1
-    ? (heapMB(afterWarmUp[afterWarmUp.length - 1]!) - heapMB(afterWarmUp[0]!)) /
-      (afterWarmUp.length - 1)
-    : Number.NaN;
-metrics.editorHeapGrowthPerIterationMB = growthPerIteration(
-  (read) => read.editorHeapMB,
+metrics.completedIterations = heapSeries.length - 1;
+const end = heapSeries.find(
+  (_, round) => round > 0 && round === budgets.iterations,
 );
-metrics.totalHeapGrowthPerIterationMB = growthPerIteration(
-  (read) => read.totalHeapMB,
-);
+if (end) {
+  metrics.liveEditorsAfterSettle = liveEditorsAfterSettle;
+  metrics.visibleRefreshes = refreshes.length;
+  metrics.editorBootsPerZoomCycle = zoomCycleBoots / budgets.iterations;
+  metrics.previewRemountsPerZoomCycle = zoomCycleRemounts / budgets.iterations;
+  metrics.editorHeapEndMB = end.editorHeapMB;
+  metrics.totalHeapEndMB = end.totalHeapMB;
+  metrics.editorDocumentsEnd = end.editorDocuments;
+  metrics.totalDocumentsEnd = end.totalDocuments;
+  const warmIntervals = metrics.completedIterations - 2;
+  const firstWarmSample = heapSeries.find((_, round) => round === 2);
+  if (firstWarmSample && warmIntervals > 0) {
+    metrics.editorHeapGrowthPerIterationMB =
+      (end.editorHeapMB - firstWarmSample.editorHeapMB) / warmIntervals;
+    metrics.totalHeapGrowthPerIterationMB =
+      (end.totalHeapMB - firstWarmSample.totalHeapMB) / warmIntervals;
+  }
+} else {
+  failedSteps.push(
+    `session completed ${metrics.completedIterations}/${budgets.iterations} iterations`,
+  );
+}
 for (const [name, worst] of Object.entries(worstFrameByStep)) {
   metrics[`${name}WorstFrameMs`] = worst;
 }
+await context.close();
+await measureBigBoard();
 await browser.close();
-await deleteSeededDesign();
+await deleteSeededDesigns();
 console.log(
   `session took ${Math.round((Date.now() - sessionStartedAt) / 1000)}s`,
 );

@@ -8,11 +8,24 @@ on:
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
+      - "packages/actions/**"
+      - "packages/agentkit/**"
       - "packages/core/**"
+      - "packages/core-corpus/**"
+      - "packages/design-system/**"
       - "packages/docs/**"
+      - "packages/recap-cli/**"
+      - "packages/toolkit/**"
       - "scripts/netlify-prebuilt-target.ts"
+      - "scripts/netlify-prebuilt-build.ts"
       - "scripts/netlify-migration-url.ts"
+      - "scripts/netlify-api-error.ts"
+      - "scripts/netlify-api-request.ts"
       - "scripts/netlify-production-sites.json"
+      - "scripts/check-function-size-baseline.mjs"
+      - "scripts/ssr-boot-smoke.mjs"
+      - "scripts/check-production-cache-contract.mjs"
+      - ".github/actions/docs-source-freshness/action.yml"
       - ".github/workflows/deploy-docs-production.yml"
       - ".github/workflows/deploy-netlify-prebuilt.yml"
   workflow_dispatch:
@@ -35,61 +48,174 @@ permissions:
 concurrency:
   group: agent-native-docs-production
   cancel-in-progress: false
+  queue: max
 
 jobs:
-  verify-stable-release:
-    name: Verify coordinated stable release commit
-    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[stable-release]') }}
+  docs-source-freshness:
+    name: Verify docs source before production side effects
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pull-requests: read
     outputs:
-      verified: ${{ steps.verify.outputs.verified }}
+      current: ${{ steps.freshness.outputs.current }}
     steps:
-      - name: Verify the stable release pull request
-        id: verify
+      - name: Verify docs source is current before production side effects
+        id: freshness
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          SOURCE_REF: ${{ inputs.source_ref || github.sha }}
         with:
           script: |
-            const owner = context.repo.owner;
-            const repo = context.repo.repo;
-            if (context.actor !== "builder-io-integration[bot]") {
-              core.setOutput("verified", "false");
+            core.setOutput("current", "false");
+            const sourceRef = process.env.SOURCE_REF.trim().toLowerCase();
+            if (!/^[0-9a-f]{40}$/.test(sourceRef)) {
+              core.setFailed("Docs production source must be a full 40-character commit SHA.");
               return;
             }
 
-            const pullRequests = await github.paginate(
-              "GET /repos/{owner}/{repo}/commits/{commit_sha}/pulls",
-              { owner, repo, commit_sha: context.sha },
-            );
-            const verified = pullRequests.some(
-              (pullRequest) =>
-                pullRequest.base?.ref === "main" &&
-                pullRequest.head?.ref === "changeset-release/main" &&
-                pullRequest.head?.repo?.full_name === `${owner}/${repo}` &&
-                pullRequest.user?.login === "builder-io-integration[bot]" &&
-                pullRequest.merged_at != null &&
-                pullRequest.merge_commit_sha === context.sha &&
-                typeof pullRequest.title === "string" &&
-                pullRequest.title.includes("[stable-release]"),
-            );
-            core.setOutput("verified", verified ? "true" : "false");
-            if (!verified) {
-              core.warning(
-                "The stable-release marker is not backed by the trusted merged release PR; docs will deploy normally.",
-              );
+            const mainSha = (await github.rest.git.getRef({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              ref: "heads/main",
+            })).data.object.sha.toLowerCase();
+            if (sourceRef === mainSha) {
+              core.setOutput("current", "true");
+              return;
             }
+
+            const comparison = await github.rest.repos.compareCommits({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              base: sourceRef,
+              head: mainSha,
+              per_page: 100,
+              page: 1,
+            });
+            const firstPage = comparison.data;
+            if (!["ahead", "identical"].includes(firstPage.status)) {
+              core.setFailed(`Docs production source ${sourceRef} is no longer an ancestor of main ${mainSha}.`);
+              return;
+            }
+
+            const totalCommits = firstPage.total_commits;
+            const files = firstPage.files;
+            if (
+              !Number.isInteger(totalCommits) ||
+              totalCommits < 0 ||
+              !Array.isArray(firstPage.commits) ||
+              !Array.isArray(files) ||
+              !files.every(
+                (file) =>
+                  typeof file?.filename === "string" &&
+                  (file.previous_filename === undefined ||
+                    typeof file.previous_filename === "string"),
+              ) ||
+              files.length >= 300
+            ) {
+              core.setFailed("Cannot verify all newer docs deployment inputs; refusing to publish this queued source.");
+              return;
+            }
+
+            const pageSize = 100;
+            const pageCount = Math.max(1, Math.ceil(totalCommits / pageSize));
+            const commits = [];
+            const commitShas = new Set();
+            for (let page = 1; page <= pageCount; page += 1) {
+              const data = page === 1
+                ? firstPage
+                : (await github.rest.repos.compareCommits({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    base: sourceRef,
+                    head: mainSha,
+                    per_page: pageSize,
+                    page,
+                  })).data;
+              const expectedPageCommits = Math.min(
+                pageSize,
+                totalCommits - commits.length,
+              );
+              if (
+                data.status !== firstPage.status ||
+                data.total_commits !== totalCommits ||
+                !Array.isArray(data.commits) ||
+                data.commits.length !== expectedPageCommits
+              ) {
+                core.setFailed("Cannot verify every newer commit in the docs comparison; refusing to publish this queued source.");
+                return;
+              }
+              for (const commit of data.commits) {
+                if (typeof commit.sha !== "string" || commitShas.has(commit.sha)) {
+                  core.setFailed("Docs comparison returned a missing or duplicate commit; refusing to publish this queued source.");
+                  return;
+                }
+                commitShas.add(commit.sha);
+                commits.push(commit);
+              }
+            }
+            if (commits.length !== totalCommits) {
+              core.setFailed("Cannot verify every newer commit in the docs comparison; refusing to publish this queued source.");
+              return;
+            }
+
+            const docsPaths = [
+              ".nvmrc",
+              "package.json",
+              "pnpm-lock.yaml",
+              "pnpm-workspace.yaml",
+              "packages/actions/**",
+              "packages/agentkit/**",
+              "packages/core/**",
+              "packages/core-corpus/**",
+              "packages/design-system/**",
+              "packages/docs/**",
+              "packages/recap-cli/**",
+              "packages/toolkit/**",
+              "scripts/netlify-prebuilt-target.ts",
+              "scripts/netlify-prebuilt-build.ts",
+              "scripts/netlify-migration-url.ts",
+              "scripts/netlify-api-error.ts",
+              "scripts/netlify-api-request.ts",
+              "scripts/netlify-production-sites.json",
+              "scripts/check-function-size-baseline.mjs",
+              "scripts/ssr-boot-smoke.mjs",
+              "scripts/check-production-cache-contract.mjs",
+              ".github/actions/docs-source-freshness/action.yml",
+              ".github/workflows/deploy-docs-production.yml",
+              ".github/workflows/deploy-netlify-prebuilt.yml",
+            ];
+            const matchesDocsPath = (path) => {
+              if (typeof path !== "string") return false;
+              return docsPaths.some((pattern) => {
+                if (!pattern.endsWith("/**")) return path === pattern;
+                const directory = pattern.slice(0, -3);
+                return path === directory || path.startsWith(`${directory}/`);
+              });
+            };
+            const newerDocsChange = files.some((file) =>
+              [file.filename, file.previous_filename].some(matchesDocsPath),
+            );
+            if (newerDocsChange) {
+              const message = `Docs source ${sourceRef} is stale: main contains newer docs deployment inputs.`;
+              if (context.eventName === "workflow_dispatch") {
+                core.setFailed(`Requested ${message}`);
+                return;
+              }
+              core.notice(`Skipping queued ${message}`);
+              return;
+            }
+
+            core.setOutput("current", "true");
 
   migrate:
     name: Migrate docs production schema
-    needs: [verify-stable-release, pause-netlify-builds]
+    needs: [docs-source-freshness, pause-netlify-builds]
     if: >-
       ${{ always() && !cancelled() &&
-      (needs.verify-stable-release.result == 'skipped' ||
-      (needs.verify-stable-release.result == 'success' &&
-      needs.verify-stable-release.outputs.verified == 'false')) &&
-      needs.pause-netlify-builds.result == 'success' }}
+      needs.docs-source-freshness.result == 'success' &&
+      needs.docs-source-freshness.outputs.current == 'true' &&
+      needs.pause-netlify-builds.result == 'success' &&
+      needs.pause-netlify-builds.outputs.freshness_current == 'true' }}
     permissions:
       contents: read
     uses: ./.github/workflows/deploy-netlify-prebuilt.yml
@@ -109,13 +235,13 @@ jobs:
     name: docs production prebuilt deploy
     permissions:
       contents: read
-    needs: [verify-stable-release, pause-netlify-builds, migrate]
+    needs: [docs-source-freshness, pause-netlify-builds, migrate]
     if: >-
       ${{ always() && !cancelled() &&
-      (needs.verify-stable-release.result == 'skipped' ||
-      (needs.verify-stable-release.result == 'success' &&
-      needs.verify-stable-release.outputs.verified == 'false')) &&
+      needs.docs-source-freshness.result == 'success' &&
+      needs.docs-source-freshness.outputs.current == 'true' &&
       needs.pause-netlify-builds.result == 'success' &&
+      needs.pause-netlify-builds.outputs.freshness_current == 'true' &&
       needs.migrate.result == 'success' }}
     uses: ./.github/workflows/deploy-netlify-prebuilt.yml
     with:
@@ -133,18 +259,19 @@ jobs:
 
   pause-netlify-builds:
     name: Pause docs site's Git-connected Netlify builds
-    needs: [verify-stable-release]
+    needs: [docs-source-freshness]
     if: >-
       ${{ always() && !cancelled() &&
-      (needs.verify-stable-release.result == 'skipped' ||
-      (needs.verify-stable-release.result == 'success' &&
-      needs.verify-stable-release.outputs.verified == 'false')) }}
+      needs.docs-source-freshness.result == 'success' &&
+      needs.docs-source-freshness.outputs.current == 'true' }}
     concurrency:
       group: agent-native-production-site-fw
       cancel-in-progress: false
+      queue: max
     outputs:
       cutover_acquired: ${{ steps.pause.outputs.cutover_acquired }}
       has_git_connected_build: ${{ steps.pause.outputs.has_git_connected_build }}
+      freshness_current: ${{ steps.docs_post_queue_freshness.outputs.current }}
       site_id: ${{ steps.pause.outputs.site_id }}
       was_stopped: ${{ steps.pause.outputs.was_stopped }}
     runs-on: ubuntu-latest
@@ -156,8 +283,25 @@ jobs:
           sparse-checkout: scripts/netlify-production-sites.json
           sparse-checkout-cone-mode: false
 
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: main
+          path: .docs-freshness-action
+          fetch-depth: 1
+          sparse-checkout: .github/actions/docs-source-freshness/action.yml
+          sparse-checkout-cone-mode: false
+
+      - name: Verify docs source is current after waiting for production site
+        id: docs_post_queue_freshness
+        uses: ./.docs-freshness-action/.github/actions/docs-source-freshness
+        with:
+          source-ref: ${{ inputs.source_ref || github.sha }}
+
       - name: Disable the docs site's Git-connected Netlify builds
         id: pause
+        if: >-
+          steps.docs_post_queue_freshness.outcome == 'success' &&
+          steps.docs_post_queue_freshness.outputs.current == 'true'
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
         run: |
@@ -329,16 +473,13 @@ jobs:
 
   restore-netlify-builds:
     name: Restore docs site's Git-connected Netlify builds
-    needs: [verify-stable-release, pause-netlify-builds, migrate, deploy]
-    if: >-
-      ${{ always() && !cancelled() &&
-      (needs.verify-stable-release.result == 'skipped' ||
-      (needs.verify-stable-release.result == 'success' &&
-      needs.verify-stable-release.outputs.verified == 'false')) }}
+    needs: [pause-netlify-builds, migrate, deploy]
+    if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
     concurrency:
       group: agent-native-production-site-fw
       cancel-in-progress: false
+      queue: max
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -436,3 +577,109 @@ jobs:
               },
             });
             core.info(`Handed off current main ${mainSha} to the beta publisher.`);
+
+  report:
+    name: "Report to #dev-agent-native-alerts"
+    needs:
+      [
+        docs-source-freshness,
+        pause-netlify-builds,
+        migrate,
+        deploy,
+        restore-netlify-builds,
+      ]
+    # A manual run reports to whoever started it. A push posts only when docs
+    # production starts failing or publishes again, not once per merge.
+    if: ${{ !cancelled() && github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Compare with the last docs run that deployed or failed
+        id: change
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          DOCS_JOB_RESULTS: ${{ toJSON(needs) }}
+        with:
+          script: |
+            core.setOutput("text", "");
+            const needs = JSON.parse(process.env.DOCS_JOB_RESULTS);
+            // Restoring the Git build setting runs after the deploy, so its
+            // failure does not decide whether docs deployed.
+            const published = needs.deploy.result === "success";
+            const failed = ["docs-source-freshness", "pause-netlify-builds", "migrate", "deploy"].filter(
+              (job) => needs[job].result === "failure",
+            );
+            // Skipped because a newer docs change reached the queue.
+            if (!published && failed.length === 0) return;
+
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const { data } = await github.rest.actions.listWorkflowRuns({
+              owner,
+              repo,
+              workflow_id: "deploy-docs-production.yml",
+              branch: "main",
+              event: "push",
+              status: "completed",
+              per_page: 100,
+            });
+            // Earlier runs are judged by the same jobs, not by the run's
+            // conclusion, which a failed restore or report also sets. A
+            // skipped reusable-workflow job is listed without its " / <job>".
+            const isJob = (job, name) => job.name === name || job.name.startsWith(`${name} / `);
+            const deployPathJobs = [
+              "Verify docs source before production side effects",
+              "Pause docs site's Git-connected Netlify builds",
+              "Migrate docs production schema",
+              "docs production prebuilt deploy",
+            ];
+            let previous = null;
+            for (const run of data.workflow_runs
+              .filter((run) => run.id < context.runId && run.conclusion !== "cancelled")
+              .sort((a, b) => b.id - a.id)) {
+              const { data: jobs } = await github.rest.actions.listJobsForWorkflowRun({
+                owner,
+                repo,
+                run_id: run.id,
+                filter: "latest",
+                per_page: 100,
+              });
+              if (jobs.jobs.some((job) => isJob(job, "docs production prebuilt deploy") && job.conclusion === "success")) {
+                previous = "published";
+                break;
+              }
+              if (
+                jobs.jobs.some(
+                  (job) => job.conclusion === "failure" && deployPathJobs.some((name) => isJob(job, name)),
+                )
+              ) {
+                previous = "failed";
+                break;
+              }
+            }
+
+            const commit = context.sha.slice(0, 10);
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            if (!published && previous !== "failed") {
+              core.setOutput(
+                "text",
+                `:warning: Docs production did not deploy ${commit}: ${failed.join(", ")} failed. www.agent-native.com keeps its last published build. Run: ${runUrl}. Re-run its failed jobs once the cause is fixed; the next docs change to main deploys too. This posts again only after docs deploy.`,
+              );
+            } else if (published && previous === "failed") {
+              core.setOutput("text", `:white_check_mark: Docs production deploys again: ${commit} is live. Run: ${runUrl}`);
+            }
+
+      - name: Post the change
+        if: ${{ steps.change.outputs.text != '' }}
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
+        with:
+          method: chat.postMessage
+          token: ${{ secrets.QA_SLACK_BOT_TOKEN }}
+          payload: |
+            channel: C0C7A1Y2EF6
+            text: ${{ toJSON(steps.change.outputs.text) }}
+            unfurl_links: false
+            unfurl_media: false

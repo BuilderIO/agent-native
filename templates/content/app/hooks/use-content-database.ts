@@ -13,15 +13,18 @@ import type {
   CancelPreparedBuilderSourceUpdateResponse,
   ChangeContentDatabaseSourceRoleRequest,
   ContentDatabaseResponse,
+  ContentDatabaseResponsePayload,
   ContentDatabaseRowMutationResult,
   ContentDatabaseSourceAttachmentAck,
   ContentDatabaseSourceAttachmentResult,
   ContentDatabaseItemsPageResponse,
+  ContentDatabaseNavigationItem,
   ContentDatabaseNavigationPageResponse,
   ContentDatabaseTableQuery,
   ContentDatabaseItem,
   ContentDatabasePersonalViewResponse,
   ContentDatabaseSourceFieldMapping,
+  ContentDatabaseSourceOverlay,
   CreateInlineDatabaseRequest,
   CreateInlineDatabaseResponse,
   DocumentPropertyType,
@@ -58,19 +61,40 @@ import type {
   ValidateBuilderSourceExecutionRequest,
   DocumentPropertyRelationTarget,
 } from "@shared/api";
+import { contentDatabaseViewsShowPageText } from "@shared/database-item-layout";
+import { OPENING_DATABASE_ROW_LIMIT } from "@shared/database-open-table-query";
+import { hydrateContentDatabaseResponse } from "@shared/database-row-properties";
 import type { Query, QueryClient } from "@tanstack/react-query";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutationState,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { useMemo } from "react";
 
 import { documentQueryFilter } from "../lib/document-query";
 import {
+  confirmCreatedFilesRow,
+  forgetCreatedFilesRows,
+  removeCreatedFilesRows,
+} from "../lib/files-navigation";
+import {
+  openingDatabaseQueryKey,
+  usePageOpenCollectionClaim,
+} from "../lib/page-open-collection";
+import {
   contentNavigationBranchFilter,
+  contentNavigationContextInDatabaseFilter,
   contentNavigationContextFilter,
   contentPlacementTargets,
   contentSpaceFilesDatabaseId,
   invalidateContentQueries,
+  SEARCH_QUERY_KEYS,
   useContentActionMutation,
   type ContentQueryTarget,
 } from "./use-content-action-mutation";
+import { removeTrashedFromCachedRecent } from "./use-content-recent";
+import { DELETE_CONTENT_DATABASE_MUTATION_KEY } from "./use-pending-trash";
 
 export function contentDatabaseQueryKey(documentId: string) {
   return ["action", "get-content-database", { documentId }] as const;
@@ -119,10 +143,9 @@ export function applyOptimisticItemToContentDatabase(
   };
 }
 
-export function removeOptimisticItemFromContentDatabase(
-  current: ContentDatabaseResponse | undefined,
-  documentId: string,
-): ContentDatabaseResponse | undefined {
+export function removeOptimisticItemFromContentDatabase<
+  T extends ContentDatabaseResponse | ContentDatabaseItemsPageResponse,
+>(current: T | undefined, documentId: string): T | undefined {
   if (!current) return current;
   const items = current.items.filter(
     (candidate) => candidate.document.id !== documentId,
@@ -244,11 +267,33 @@ export function contentDatabaseItemsContainingDocumentFilter(
         | ContentDatabaseItemsPageResponse
         | ContentDatabaseNavigationPageResponse
         | undefined;
+      if (!data || isContentDatabaseUnavailable(data)) return false;
+      return data.items.some((item) =>
+        "document" in item
+          ? item.document.id === documentId
+          : item.documentId === documentId,
+      );
+    },
+  };
+}
+
+/**
+ * Collection reads whose row for a page shows its page text. The server skips
+ * a first paragraph that repeats the title, so a rename can change that text.
+ */
+export function contentDatabaseExcerptContainingDocumentFilter(
+  documentId: string,
+) {
+  return {
+    queryKey: ["action", "get-content-database"],
+    predicate: (query: Query) => {
+      const data = query.state.data as
+        | Partial<ContentDatabaseResponse>
+        | undefined;
       return (
-        data?.items.some((item) =>
-          "document" in item
-            ? item.document.id === documentId
-            : item.documentId === documentId,
+        data?.items?.some(
+          (item) =>
+            item.document.id === documentId && item.excerpt !== undefined,
         ) === true
       );
     },
@@ -262,6 +307,12 @@ export function invalidateContentDatabaseNavigationQueries(
   void queryClient.invalidateQueries(
     contentDatabaseNavigationQueryFilter(scope),
   );
+  // A path entry's `hasChildren` follows the same view and rows.
+  if (scope.databaseId) {
+    void queryClient.invalidateQueries(
+      contentNavigationContextInDatabaseFilter(scope.databaseId),
+    );
+  }
 }
 
 export function contentDatabaseNavigationQueryFilter(
@@ -287,11 +338,87 @@ export function contentDatabaseNavigationQueryFilter(
   };
 }
 
+/**
+ * Takes pages the server just moved to Trash out of every cached collection
+ * read, collection table page and Files tree page, so Favorites, an open table
+ * and the Files tree don't show them again between the end of the pending move
+ * and their next read. A delete's refresh finds the branches to reread by the
+ * page's cached rows, so this runs after that refresh starts, and a read it
+ * marked stale stays marked.
+ */
+export function removeTrashedPagesFromCachedCollections(
+  queryClient: Pick<QueryClient, "getQueryCache" | "setQueryData">,
+  documentIds: readonly string[],
+) {
+  const trashed = new Set(documentIds);
+  const queryCache = queryClient.getQueryCache();
+  const isNavigationPage = contentDatabaseNavigationQueryFilter().predicate;
+  for (const query of [
+    ...queryCache.findAll({ queryKey: ["action", "get-content-database"] }),
+    ...queryCache.findAll({ queryKey: contentDatabaseItemsPageQueryKey }),
+  ]) {
+    const current = query.state.data;
+    if (!current || isContentDatabaseUnavailable(current)) continue;
+    const next = isNavigationPage(query)
+      ? withoutTrashedNavigationRows(
+          current as ContentDatabaseNavigationPageResponse,
+          trashed,
+        )
+      : documentIds.reduce<
+          ContentDatabaseResponse | ContentDatabaseItemsPageResponse | undefined
+        >(
+          removeOptimisticItemFromContentDatabase,
+          current as ContentDatabaseResponse | ContentDatabaseItemsPageResponse,
+        );
+    if (next === current) continue;
+    const stale = query.state.isInvalidated;
+    queryClient.setQueryData(query.queryKey, next, {
+      updatedAt: query.state.dataUpdatedAt,
+    });
+    if (stale) query.invalidate();
+  }
+}
+
+function withoutTrashedNavigationRows(
+  page: ContentDatabaseNavigationPageResponse,
+  trashed: ReadonlySet<string>,
+) {
+  const listsTrashed = (items: ContentDatabaseNavigationItem[]) =>
+    items.some((item) => trashed.has(item.documentId));
+  if (
+    !listsTrashed(page.items) &&
+    !page.groups?.some((group) => listsTrashed(group.page.items))
+  ) {
+    return page;
+  }
+  const untrashed = (items: ContentDatabaseNavigationItem[]) =>
+    items.filter((item) => !trashed.has(item.documentId));
+  return {
+    ...page,
+    items: untrashed(page.items),
+    ...(page.groups
+      ? {
+          groups: page.groups.map((group) => {
+            const items = untrashed(group.page.items);
+            return items.length === group.page.items.length
+              ? group
+              : {
+                  ...group,
+                  count: group.count - (group.page.items.length - items.length),
+                  page: { ...group.page, items },
+                };
+          }),
+        }
+      : {}),
+  };
+}
+
 export function writeContentDatabaseResponseToCache(
   queryClient: Pick<QueryClient, "setQueryData" | "setQueriesData">,
   documentId: string,
-  data: ContentDatabaseResponse,
+  response: ContentDatabaseResponse | ContentDatabaseResponsePayload,
 ) {
+  const data = hydrateContentDatabaseResponse(response);
   if (!data.pagination) {
     queryClient.setQueryData<ContentDatabaseResponse>(
       contentDatabaseQueryKey(documentId),
@@ -389,7 +516,7 @@ export function applyDocumentPropertyValueToDatabaseResponse<
     relationTargets?: DocumentPropertyRelationTarget[];
   },
 ): T | undefined {
-  if (!current) return current;
+  if (!current || !Array.isArray(current.items)) return current;
   const databaseProperty =
     "properties" in current
       ? current.properties.find(
@@ -504,21 +631,72 @@ export function isContentDatabaseUnavailable(
   );
 }
 
+/**
+ * Unpaged reads (row menus, pickers) leave out page text, so one can't stand
+ * in for the List's read of a collection whose List view shows it.
+ */
+function canSeedContentDatabaseRead(
+  data: ContentDatabaseResponse | undefined,
+): data is ContentDatabaseResponse {
+  if (!data || isContentDatabaseUnavailable(data)) return false;
+  return (
+    !contentDatabaseViewsShowPageText(data.database?.viewConfig?.views ?? []) ||
+    data.items.every((item) => item.excerpt !== undefined)
+  );
+}
+
 export function readCachedContentDatabaseResponse(
   queryClient: Pick<QueryClient, "getQueryData" | "getQueriesData">,
   documentId: string,
+  limit?: number,
 ) {
   const exact = queryClient.getQueryData<ContentDatabaseResponse>(
     contentDatabaseQueryKey(documentId),
   );
-  if (exact && !isContentDatabaseUnavailable(exact)) return exact;
+  const seed = canSeedContentDatabaseRead(exact)
+    ? exact
+    : largestContentDatabaseRead(
+        queryClient.getQueriesData<ContentDatabaseResponse>(
+          contentDatabaseQueryFilter(documentId),
+        ),
+      );
+  return seed && limit !== undefined
+    ? firstContentDatabaseRows(seed, limit)
+    : seed;
+}
 
-  const cached = queryClient
-    .getQueriesData<ContentDatabaseResponse>(
-      contentDatabaseQueryFilter(documentId),
-    )
-    .find(([, data]) => data && !isContentDatabaseUnavailable(data));
-  return cached?.[1];
+function largestContentDatabaseRead(
+  reads: ReadonlyArray<readonly [unknown, ContentDatabaseResponse | undefined]>,
+) {
+  let largest: ContentDatabaseResponse | undefined;
+  for (const [, data] of reads) {
+    if (
+      canSeedContentDatabaseRead(data) &&
+      (!largest || data.items.length > largest.items.length)
+    ) {
+      largest = data;
+    }
+  }
+  return largest;
+}
+
+function firstContentDatabaseRows(
+  response: ContentDatabaseResponse,
+  limit: number,
+): ContentDatabaseResponse {
+  if (response.items.length <= limit) return response;
+  const totalItems = response.pagination?.totalItems ?? response.items.length;
+  return {
+    ...response,
+    items: response.items.slice(0, limit),
+    pagination: {
+      offset: 0,
+      limit,
+      totalItems,
+      returnedItems: limit,
+      hasMore: totalItems > limit,
+    },
+  };
 }
 
 export function clearDeletedContentDatabaseFromCache(
@@ -741,6 +919,15 @@ export function useContentDatabase(
   options?: { refetchOnMount?: "always"; systemRole?: string | null },
 ) {
   const queryClient = useQueryClient();
+  // A mount that refreshes its table every time still takes this open's own
+  // read of it rather than reading it again.
+  const openingRead = usePageOpenCollectionClaim(
+    documentId &&
+      limit === OPENING_DATABASE_ROW_LIMIT &&
+      options?.refetchOnMount === "always"
+      ? openingDatabaseQueryKey(documentId)
+      : null,
+  );
   const baseQuery = useActionQuery<ContentDatabaseResponse>(
     "get-content-database",
     documentId ? { documentId, limit } : undefined,
@@ -753,10 +940,10 @@ export function useContentDatabase(
         }),
       initialData: () =>
         documentId
-          ? readCachedContentDatabaseResponse(queryClient, documentId)
+          ? readCachedContentDatabaseResponse(queryClient, documentId, limit)
           : undefined,
       initialDataUpdatedAt: 0,
-      refetchOnMount: options?.refetchOnMount,
+      refetchOnMount: openingRead === "fresh" ? false : options?.refetchOnMount,
       meta: { contentDatabaseSystemRole: options?.systemRole },
     },
   );
@@ -876,44 +1063,107 @@ export function useContentDatabaseById(
   );
 }
 
+export function useContentDatabaseRowSourceOverlays(
+  databaseId: string | null,
+  rowDocumentId: string,
+):
+  | { state: "pending" }
+  | { state: "unreadable"; retry: () => void }
+  | { state: "read"; overlays: ContentDatabaseSourceOverlay[] } {
+  const read = useActionQuery<ContentDatabaseItemsPageResponse>(
+    "query-content-database-items",
+    databaseId ? { databaseId, rowDocumentId, limit: 1 } : undefined,
+    { enabled: !!databaseId, retry: false },
+  );
+  if (read.data && !isContentDatabaseUnavailable(read.data)) {
+    const row = read.data.items.find(
+      (item) => item.document.id === rowDocumentId,
+    );
+    return { state: "read", overlays: row?.sourceOverlays ?? [] };
+  }
+  if (read.data || read.isError) {
+    return { state: "unreadable", retry: () => void read.refetch() };
+  }
+  return { state: "pending" };
+}
+
+/**
+ * The view a row's full page was opened from, named in the page's address. It
+ * needs only the collection's metadata; what the collection already read shows
+ * it at once. A view that can't be read leaves the page's own layout.
+ */
+export function useContentDatabaseRowView(
+  databaseId: string | null,
+  databaseDocumentId: string | null,
+  viewId: string | null,
+) {
+  const queryClient = useQueryClient();
+  const read = useContentDatabaseById(viewId ? databaseId : null, {
+    limit: 0,
+  });
+  const cached = useMemo(
+    () =>
+      viewId && databaseDocumentId
+        ? readCachedContentDatabaseResponse(queryClient, databaseDocumentId)
+        : undefined,
+    [databaseDocumentId, queryClient, viewId],
+  );
+  const response =
+    read.data && !isContentDatabaseUnavailable(read.data) ? read.data : cached;
+  return {
+    view:
+      response?.database.viewConfig.views.find((view) => view.id === viewId) ??
+      null,
+    pending: !response && read.isLoading,
+  };
+}
+
 export function useCreateContentDatabase(
   documentId: string | null,
   options?: { skipListDocumentsInvalidation?: boolean },
 ) {
   const queryClient = useQueryClient();
-  return useActionMutation<ContentDatabaseResponse, CreateDatabaseRequest>(
-    "create-content-database",
-    {
-      skipActionQueryInvalidation: true,
-      onSuccess: (data, variables) => {
-        if (documentId) {
-          void queryClient.invalidateQueries(documentQueryFilter(documentId));
-          void queryClient.invalidateQueries({
-            queryKey: contentDatabaseQueryKey(documentId),
-          });
-        }
-        void queryClient.invalidateQueries(
-          documentQueryFilter(data.database.documentId),
-        );
-        if (!options?.skipListDocumentsInvalidation) {
-          void queryClient.invalidateQueries({
-            queryKey: ["action", "list-documents"],
-          });
-        }
-        const parentId = variables.parentId ?? null;
-        invalidateContentQueries(queryClient, [
-          ...contentPlacementTargets(queryClient, {
-            documentIds: [data.database.documentId],
-            parentIds: [parentId],
-            databaseId: parentId
-              ? undefined
-              : contentSpaceFilesDatabaseId(queryClient, variables.spaceId),
-          }),
-          ["action", "list-content-databases"],
-        ]);
-      },
+  return useActionMutation<
+    ContentDatabaseResponsePayload,
+    CreateDatabaseRequest
+  >("create-content-database", {
+    skipActionQueryInvalidation: true,
+    onSuccess: (data, variables) => {
+      // Before the rereads below start, so they can settle the sidebar row.
+      confirmCreatedFilesRow(queryClient, data.database.documentId);
+      if (
+        variables.newDocumentId &&
+        variables.newDocumentId !== data.database.documentId
+      ) {
+        removeCreatedFilesRows(queryClient, [variables.newDocumentId]);
+      }
+      if (documentId) {
+        void queryClient.invalidateQueries(documentQueryFilter(documentId));
+        void queryClient.invalidateQueries({
+          queryKey: contentDatabaseQueryKey(documentId),
+        });
+      }
+      void queryClient.invalidateQueries(
+        documentQueryFilter(data.database.documentId),
+      );
+      if (!options?.skipListDocumentsInvalidation) {
+        void queryClient.invalidateQueries({
+          queryKey: ["action", "list-documents"],
+        });
+      }
+      const parentId = variables.parentId ?? null;
+      invalidateContentQueries(queryClient, [
+        ...contentPlacementTargets(queryClient, {
+          documentIds: [data.database.documentId],
+          parentIds: [parentId],
+          databaseId: parentId
+            ? undefined
+            : contentSpaceFilesDatabaseId(queryClient, variables.spaceId),
+        }),
+        ["action", "list-content-databases"],
+      ]);
     },
-  );
+  });
 }
 
 export function contentDatabaseCreationRequest(args: {
@@ -968,8 +1218,20 @@ export function useDeleteContentDatabase() {
     },
     { databaseId: string; activeDocumentId?: string }
   >("delete-content-database", {
-    onSuccess: (data) =>
-      clearDeletedContentDatabaseFromCache(queryClient, data.documentId),
+    mutationKey: DELETE_CONTENT_DATABASE_MUTATION_KEY,
+    onSuccess: (data) => {
+      forgetCreatedFilesRows(queryClient, [data.documentId]);
+      removeTrashedFromCachedRecent(queryClient, {
+        documentIds: [data.documentId],
+        databaseIds: [data.databaseId],
+      });
+      return clearDeletedContentDatabaseFromCache(queryClient, data.documentId);
+    },
+    onSettled: (data) => {
+      if (data) {
+        removeTrashedPagesFromCachedCollections(queryClient, [data.documentId]);
+      }
+    },
     invalidates: (data) => [
       ...contentPlacementTargets(queryClient, {
         documentIds: [data.documentId],
@@ -978,6 +1240,7 @@ export function useDeleteContentDatabase() {
       ["action", "list-trashed-documents"],
       ["action", "list-content-trash"],
       ["action", "get-content-recent"],
+      ...SEARCH_QUERY_KEYS,
     ],
   });
 }
@@ -990,7 +1253,16 @@ export function useRestoreContentDatabase() {
       documentId: string;
       deletedAt: null;
     },
-    { databaseId: string }
+    | { databaseId: string; expectedDeletedAt?: string }
+    | {
+        target: {
+          spaceId: string;
+          databaseId: string;
+          databaseDocumentId: string;
+        };
+        expectedConfigurationRevision: string;
+        idempotencyKey: string;
+      }
   >("restore-content-database", {
     invalidates: (data) => [
       ["action", "get-content-database"],
@@ -1003,6 +1275,7 @@ export function useRestoreContentDatabase() {
       ["action", "get-content-recent"],
       contentDatabaseNavigationQueryFilter(),
       contentNavigationContextFilter([data.documentId]),
+      ...SEARCH_QUERY_KEYS,
     ],
   });
 }
@@ -1059,6 +1332,7 @@ export function useAddDatabaseItem(documentId: string) {
       invalidateContentDatabaseNavigationQueries(queryClient, {
         databaseId: data.receipt.target.databaseId,
       });
+      invalidateContentQueries(queryClient, SEARCH_QUERY_KEYS);
     },
   });
 }
@@ -1070,7 +1344,7 @@ export function useUpdateDatabaseItem(documentId: string) {
     UpdateDatabaseItemRequest
   >("update-database-item", {
     skipActionQueryInvalidation: true,
-    onSuccess: (data) => {
+    onSuccess: (data, variables) => {
       void queryClient.invalidateQueries({
         queryKey: contentDatabaseQueryKey(documentId),
       });
@@ -1083,6 +1357,8 @@ export function useUpdateDatabaseItem(documentId: string) {
       invalidateContentDatabaseNavigationQueries(queryClient, {
         databaseId: data.receipt.target.databaseId,
       });
+      if (variables.title !== undefined)
+        invalidateContentQueries(queryClient, SEARCH_QUERY_KEYS);
     },
   });
 }
@@ -1107,33 +1383,40 @@ export function useSubmitContentDatabaseForm(documentId: string) {
     SubmitContentDatabaseFormResponse,
     SubmitContentDatabaseFormRequest
   >("submit-content-database-form", {
-    invalidates: contentDatabaseRowTargets(documentId),
+    invalidates: [
+      ...contentDatabaseRowTargets(documentId),
+      ...SEARCH_QUERY_KEYS,
+    ],
   });
 }
 
 export function useDuplicateDatabaseItem(documentId: string) {
   return useContentActionMutation<
-    ContentDatabaseResponse,
+    ContentDatabaseResponsePayload,
     DuplicateDatabaseItemRequest
   >("duplicate-database-item", {
-    invalidates: (data) =>
-      contentDatabaseRowTargets(documentId, data.database.id),
+    invalidates: (data) => [
+      ...contentDatabaseRowTargets(documentId, data.database.id),
+      ...SEARCH_QUERY_KEYS,
+    ],
   });
 }
 
 export function useDuplicateDatabaseItems(documentId: string) {
   return useContentActionMutation<
-    ContentDatabaseResponse,
+    ContentDatabaseResponsePayload,
     DatabaseItemsBatchRequest
   >("duplicate-database-items", {
-    invalidates: (data) =>
-      contentDatabaseRowTargets(documentId, data.database.id),
+    invalidates: (data) => [
+      ...contentDatabaseRowTargets(documentId, data.database.id),
+      ...SEARCH_QUERY_KEYS,
+    ],
   });
 }
 
 export function useRemoveDatabaseItems(documentId: string) {
   return useContentActionMutation<
-    ContentDatabaseResponse,
+    ContentDatabaseResponsePayload,
     DatabaseItemsBatchRequest
   >("remove-database-items", {
     invalidates: (data, variables) => {
@@ -1147,9 +1430,10 @@ export function useRemoveDatabaseItems(documentId: string) {
           ["action", "list-document-properties", { documentId: id }],
         ]),
         contentNavigationContextFilter(removed),
+        // Search lists a page in its collection, but not in Favorites.
         ...(data.database.systemRole === "favorites"
           ? [contentNavigationBranchFilter({ documentIds: removed })]
-          : []),
+          : SEARCH_QUERY_KEYS),
       ];
     },
   });
@@ -1157,78 +1441,78 @@ export function useRemoveDatabaseItems(documentId: string) {
 
 export function useMoveDatabaseItem(documentId: string) {
   const queryClient = useQueryClient();
-  return useActionMutation<ContentDatabaseResponse, MoveDatabaseItemRequest>(
-    "move-database-item",
-    {
-      skipActionQueryInvalidation: true,
-      onMutate: async (variables) => {
-        await queryClient.cancelQueries({
-          queryKey: ["action", "get-content-database"],
-        });
-        const previous = queryClient.getQueriesData<ContentDatabaseResponse>({
-          queryKey: ["action", "get-content-database"],
-        });
-        if (variables.itemId) {
-          queryClient.setQueriesData<ContentDatabaseResponse>(
-            { queryKey: ["action", "get-content-database"] },
-            (current) => {
-              if (
-                variables.databaseId &&
-                current?.database.id !== variables.databaseId
-              ) {
-                return current;
-              }
-              return moveOptimisticContentDatabaseItem(
-                current,
-                variables.itemId!,
-                variables.position,
-              );
-            },
-          );
-        }
-        return { previous };
-      },
-      onError: (_error, _variables, context) => {
-        const rollback = context as
-          | {
-              previous?: Array<
-                [readonly unknown[], ContentDatabaseResponse | undefined]
-              >;
+  return useActionMutation<
+    ContentDatabaseResponsePayload,
+    MoveDatabaseItemRequest
+  >("move-database-item", {
+    skipActionQueryInvalidation: true,
+    onMutate: async (variables) => {
+      await queryClient.cancelQueries({
+        queryKey: ["action", "get-content-database"],
+      });
+      const previous = queryClient.getQueriesData<ContentDatabaseResponse>({
+        queryKey: ["action", "get-content-database"],
+      });
+      if (variables.itemId) {
+        queryClient.setQueriesData<ContentDatabaseResponse>(
+          { queryKey: ["action", "get-content-database"] },
+          (current) => {
+            if (
+              variables.databaseId &&
+              current?.database.id !== variables.databaseId
+            ) {
+              return current;
             }
-          | undefined;
-        for (const [queryKey, data] of rollback?.previous ?? []) {
-          queryClient.setQueryData(queryKey, data);
-        }
-      },
-      onSuccess: (data) => {
-        writeContentDatabaseResponseToCache(queryClient, documentId, data);
-        queryClient.setQueryData(
-          contentDatabaseByIdQueryKey(data.database.id),
-          data,
+            return moveOptimisticContentDatabaseItem(
+              current,
+              variables.itemId!,
+              variables.position,
+            );
+          },
         );
-      },
-      onSettled: (_data, _error, variables) => {
-        void queryClient.invalidateQueries({
-          queryKey: contentDatabaseQueryKey(documentId),
-        });
-        if (variables.databaseId) {
-          void queryClient.invalidateQueries({
-            queryKey: contentDatabaseByIdQueryKey(variables.databaseId),
-          });
-        }
-        void queryClient.invalidateQueries({
-          queryKey: ["action", "list-documents"],
-        });
-        invalidateContentDatabaseNavigationQueries(queryClient, {
-          databaseId: variables.databaseId,
-        });
-      },
+      }
+      return { previous };
     },
-  );
+    onError: (_error, _variables, context) => {
+      const rollback = context as
+        | {
+            previous?: Array<
+              [readonly unknown[], ContentDatabaseResponse | undefined]
+            >;
+          }
+        | undefined;
+      for (const [queryKey, data] of rollback?.previous ?? []) {
+        queryClient.setQueryData(queryKey, data);
+      }
+    },
+    onSuccess: (data) => {
+      writeContentDatabaseResponseToCache(queryClient, documentId, data);
+      queryClient.setQueryData(
+        contentDatabaseByIdQueryKey(data.database.id),
+        data,
+      );
+    },
+    onSettled: (_data, _error, variables) => {
+      void queryClient.invalidateQueries({
+        queryKey: contentDatabaseQueryKey(documentId),
+      });
+      if (variables.databaseId) {
+        void queryClient.invalidateQueries({
+          queryKey: contentDatabaseByIdQueryKey(variables.databaseId),
+        });
+      }
+      void queryClient.invalidateQueries({
+        queryKey: ["action", "list-documents"],
+      });
+      invalidateContentDatabaseNavigationQueries(queryClient, {
+        databaseId: variables.databaseId,
+      });
+    },
+  });
 }
 
 export type ContentDatabaseViewSaveResponse =
-  | ContentDatabaseResponse
+  | ContentDatabaseResponsePayload
   | {
       receipt: {
         revisions: {
@@ -1327,6 +1611,8 @@ export function useUpdateContentDatabaseView(documentId: string) {
       void queryClient.invalidateQueries({
         queryKey: contentDatabaseByIdQueryKey(databaseId),
       });
+      // The Files tree, and the paths through it, read the view's filter.
+      invalidateContentDatabaseNavigationQueries(queryClient, { databaseId });
     },
   });
 }
@@ -1572,7 +1858,8 @@ export function writeBuilderAttachPreviewToCache(
   queryClient.setQueriesData<ContentDatabaseResponse>(
     contentDatabaseQueryFilter(documentId),
     (current) => {
-      const base = current ?? fallbackData ?? preview.base;
+      const base =
+        current ?? fallbackData ?? hydrateContentDatabaseResponse(preview.base);
       return base
         ? {
             ...base,
@@ -1596,7 +1883,7 @@ export function writeBuilderAttachPreviewToCache(
 
 export function useChangeContentDatabaseSourceRole(documentId: string) {
   return useContentActionMutation<
-    ContentDatabaseResponse,
+    ContentDatabaseResponsePayload,
     ChangeContentDatabaseSourceRoleRequest
   >("change-content-database-source-role", {
     invalidates: contentDatabaseSourceTargets(documentId),
@@ -1671,7 +1958,7 @@ export function useAddContentDatabaseSourceFieldProperty(documentId: string) {
 export function useMaterializeBuilderRequiredFields(documentId: string) {
   const queryClient = useQueryClient();
   return useContentActionMutation<
-    ContentDatabaseResponse,
+    ContentDatabaseResponsePayload,
     { documentId: string; sourceId: string }
   >("materialize-builder-required-fields", {
     onSuccess: (data) =>
@@ -1830,18 +2117,57 @@ export function useSuggestSourceJoinKey(args: {
   );
 }
 
+const SOURCE_REFRESH_MUTATION_KEY = ["content", "source-refresh"];
+
+export function githubSyncNowMutationOptions(sourceId: string) {
+  return {
+    mutationKey: [...SOURCE_REFRESH_MUTATION_KEY, "sync-github-folder"],
+    meta: { sourceId },
+  };
+}
+
 export function useRefreshContentDatabaseSource(documentId: string) {
   const queryClient = useQueryClient();
   return useActionMutation<
     ContentDatabaseSourceStatusResponse,
     RefreshContentDatabaseSourceRequest
   >("refresh-content-database-source", {
+    mutationKey: [
+      ...SOURCE_REFRESH_MUTATION_KEY,
+      "refresh-content-database-source",
+    ],
     skipActionQueryInvalidation: true,
-    onSuccess: () => {
+    // A GitHub refresh that fails stores the problem on the source first, so
+    // the status line rereads after a failure too.
+    onSettled: () => {
       invalidateContentDatabaseSourceRefreshQueries(queryClient, documentId);
     },
   });
 }
+
+export function useContentDatabaseSourceRefreshing(sourceId: string | null) {
+  const refreshing = useMutationState({
+    filters: {
+      mutationKey: SOURCE_REFRESH_MUTATION_KEY,
+      status: "pending",
+    },
+    select: (mutation) =>
+      mutation.options.meta?.sourceId ??
+      (mutation.state.variables as RefreshContentDatabaseSourceRequest)
+        .sourceId,
+  });
+  return sourceId !== null && refreshing.includes(sourceId);
+}
+
+const rowPageSourcesQueryFilter = {
+  queryKey: ["action", "get-content-database"],
+  predicate: (query: Query) => {
+    const params = query.queryKey[2] as
+      | { databaseId?: unknown; limit?: unknown }
+      | undefined;
+    return params?.databaseId !== undefined && params.limit === 0;
+  },
+};
 
 /**
  * A source-connection write changes the collection's rows, source status, and
@@ -1853,6 +2179,7 @@ function contentDatabaseSourceTargets(
   return [
     contentDatabaseQueryKey(documentId),
     contentDatabaseConstrainedQueryFilter(documentId),
+    rowPageSourcesQueryFilter,
     ["action", "get-content-database-source", { documentId }],
     ["action", "preview-builder-source-review", { documentId }],
     ["action", "list-document-properties"],
@@ -1882,6 +2209,7 @@ export function useProcessBuilderBodyHydration(documentId: string) {
     ProcessBuilderBodyHydrationRequest
   >("process-builder-body-hydration", {
     skipActionQueryInvalidation: true,
+    errorNotification: "caller",
     onSuccess: (data, variables) => {
       if (data.remaining === 0 || variables.documentId) {
         invalidateBuilderBodyHydrationQueries(
@@ -1918,7 +2246,7 @@ export function invalidateBuilderBodyHydrationQueries(
 
 export function useDisconnectContentDatabaseSource(documentId: string) {
   return useContentActionMutation<
-    ContentDatabaseResponse,
+    ContentDatabaseResponsePayload,
     DisconnectContentDatabaseSourceRequest
   >("disconnect-content-database-source", {
     invalidates: contentDatabaseSourceTargets(documentId),
@@ -1927,7 +2255,7 @@ export function useDisconnectContentDatabaseSource(documentId: string) {
 
 export function useStageBuilderRevision(documentId: string) {
   return useContentActionMutation<
-    ContentDatabaseResponse,
+    ContentDatabaseResponsePayload,
     StageBuilderRevisionRequest
   >("stage-builder-revision", {
     invalidates: contentDatabaseSourceTargets(documentId),
@@ -1936,7 +2264,7 @@ export function useStageBuilderRevision(documentId: string) {
 
 export function useReviewContentDatabaseSourceChangeSet(documentId: string) {
   return useContentActionMutation<
-    ContentDatabaseResponse,
+    ContentDatabaseResponsePayload,
     ReviewContentDatabaseSourceChangeSetRequest
   >("review-content-database-source-change-set", {
     invalidates: contentDatabaseSourceTargets(documentId),
@@ -1945,7 +2273,7 @@ export function useReviewContentDatabaseSourceChangeSet(documentId: string) {
 
 export function usePrepareBuilderSourceExecution(documentId: string) {
   return useContentActionMutation<
-    ContentDatabaseResponse,
+    ContentDatabaseResponsePayload,
     PrepareBuilderSourceExecutionRequest
   >("prepare-builder-source-execution", {
     invalidates: contentDatabaseSourceTargets(documentId),
@@ -1963,7 +2291,7 @@ export function useCancelPreparedBuilderSourceUpdate(documentId: string) {
 
 export function useValidateBuilderSourceExecution(documentId: string) {
   return useContentActionMutation<
-    ContentDatabaseResponse,
+    ContentDatabaseResponsePayload,
     ValidateBuilderSourceExecutionRequest
   >("validate-builder-source-execution", {
     invalidates: contentDatabaseSourceTargets(documentId),
@@ -1972,7 +2300,7 @@ export function useValidateBuilderSourceExecution(documentId: string) {
 
 export function useExecuteBuilderSourceExecution(documentId: string) {
   return useContentActionMutation<
-    ContentDatabaseResponse,
+    ContentDatabaseResponsePayload,
     ExecuteBuilderSourceExecutionRequest
   >("execute-builder-source-execution", {
     invalidates: contentDatabaseSourceTargets(documentId),
@@ -1991,7 +2319,7 @@ export function useExecuteBuilderSourceBatch(documentId: string) {
 export function useSetContentDatabaseSourceWriteMode(documentId: string) {
   const queryClient = useQueryClient();
   return useContentActionMutation<
-    ContentDatabaseResponse,
+    ContentDatabaseResponsePayload,
     SetContentDatabaseSourceWriteModeRequest
   >("set-content-database-source-write-mode", {
     onSuccess: (data) =>

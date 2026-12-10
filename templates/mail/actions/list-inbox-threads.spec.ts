@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
   resolveWorkspaceConnectionForApp: vi.fn(),
   readSettings: vi.fn(),
   readInboxThreads: vi.fn(),
+  readInboxTabWindows: vi.fn(),
   readCachedLabels: vi.fn(),
   readSyncAccounts: vi.fn(),
   readInboxPushGeneration: vi.fn(),
@@ -51,8 +52,18 @@ vi.mock("../server/lib/mail-settings.js", () => ({
 
 vi.mock("../server/lib/inbox-store.js", () => ({
   readInboxThreads: mocks.readInboxThreads,
+  readInboxTabWindows: mocks.readInboxTabWindows,
   readCachedLabels: mocks.readCachedLabels,
-  readSyncAccounts: mocks.readSyncAccounts,
+  // Fixtures list only the sync columns a test cares about; the store always
+  // returns the pending and degraded fields.
+  readSyncAccounts: async (...args: unknown[]) =>
+    ((await mocks.readSyncAccounts(...args)) as any[]).map((account) => ({
+      hydratePendingIds: [],
+      archivePendingIds: [],
+      degraded: { hydrate: [], verify: [], kind: null },
+      corrupt: {},
+      ...account,
+    })),
   readInboxPushGeneration: mocks.readInboxPushGeneration,
   readGmailQuotaCooldowns: mocks.readGmailQuotaCooldowns,
   inboxRowToItem: (row: any) => ({
@@ -73,11 +84,28 @@ vi.mock("../server/lib/inbox-store.js", () => ({
     messageCount: row.messageCount ?? 1,
     unreadCount: row.unreadCount ?? (row.isUnread ? 1 : 0),
     messageIds: row.messageIds ?? [row.latestMessageId],
-    isAutomated: !!row.isAutomated,
+    isAutomated: row.isAutomated,
+    classificationNeedsRefresh: row.classificationNeedsRefresh,
   }),
 }));
 
+import { ALL_TAB_ID } from "../shared/inbox-threads.js";
 import action from "./list-inbox-threads";
+
+// The SQL windows are verified against the in-memory partition in
+// server/lib/inbox-store.tab-windows-pglite.spec.ts. Here the same partition
+// stands in for the store so the action's assembly is tested on the same rows.
+mocks.readInboxTabWindows.mockImplementation(async (params: any) => {
+  const { inboxRowToItem } = await import("../server/lib/inbox-store.js");
+  const { inMemoryTabWindows } =
+    await import("../server/lib/inbox-tab-windows.fake.js");
+  const rows = await mocks.readInboxThreads(params.ownerEmail, {
+    accountEmails: params.accountEmails,
+  });
+  return inMemoryTabWindows(rows, params, (row) =>
+    inboxRowToItem(row, undefined),
+  );
+});
 
 const OWNER = "owner@example.com";
 
@@ -148,6 +176,33 @@ beforeEach(() => {
 });
 
 describe("list-inbox-threads action", () => {
+  it("offers older cached classifications for explicit loading", async () => {
+    mocks.readInboxThreads.mockResolvedValue([
+      row({
+        threadId: "legacy",
+        isAutomated: null,
+        classificationNeedsRefresh: true,
+      }),
+    ]);
+    const result = await action.run(
+      { tab: "important", limit: 50, offset: 0 },
+      undefined as unknown as Parameters<typeof action.run>[1],
+    );
+    expect(result.hasLegacyClassification).toBe(true);
+  });
+  it("marks split counts as incomplete while cached classification is unknown", async () => {
+    mocks.readInboxThreads.mockResolvedValue([
+      row({ threadId: "unknown", isAutomated: null }),
+    ]);
+    const result = await action.run(
+      { tab: "important", limit: 50, offset: 0 },
+      undefined as unknown as Parameters<typeof action.run>[1],
+    );
+    expect(result.tabs.find((tab) => tab.id === "important")).toMatchObject({
+      total: 0,
+      totalIsLowerBound: true,
+    });
+  });
   it("reports a Gmail cooldown as read state next to the rows instead of failing", async () => {
     const until = Date.now() + 40_000;
     mocks.readInboxThreads.mockResolvedValue([row({})]);
@@ -343,6 +398,148 @@ describe("list-inbox-threads action", () => {
     expect(result.tabs.find((t) => t.id === "important")?.unread).toBe(1);
   });
 
+  it("inboxFilter narrows the page to the Filter menu's rules and leaves tab counts unchanged", async () => {
+    mocks.readInboxThreads.mockResolvedValue([
+      row({
+        threadId: "t1",
+        latestMessageId: "m1",
+        isUnread: true,
+        unreadCount: 1,
+        isStarred: false,
+      }),
+      row({
+        threadId: "t2",
+        latestMessageId: "m2",
+        isUnread: false,
+        unreadCount: 0,
+        isStarred: true,
+      }),
+      row({
+        threadId: "t3",
+        latestMessageId: "m3",
+        isUnread: false,
+        unreadCount: 0,
+        isStarred: false,
+      }),
+    ]);
+
+    const starred = await action.run({
+      inboxFilter: "r=starred:is_checked",
+      limit: 50,
+      offset: 0,
+    });
+
+    expect(starred.items.map((item) => item.threadId)).toEqual(["t2"]);
+    expect(starred.complete).toBe(false);
+    expect(starred.hasMore).toBe(false);
+    expect(starred.tabs.find((t) => t.id === "important")?.total).toBe(3);
+
+    const either = await action.run({
+      inboxFilter: "match=any&r=unread:is_checked&r=starred:is_checked",
+      limit: 50,
+      offset: 0,
+    });
+
+    expect(either.items.map((item) => item.threadId).sort()).toEqual([
+      "t1",
+      "t2",
+    ]);
+
+    const both = await action.run({
+      inboxFilter: "r=starred:is_checked",
+      unreadOnly: true,
+      limit: 50,
+      offset: 0,
+    });
+
+    expect(both.items).toEqual([]);
+  });
+
+  it("rejects an inboxFilter with no rule the inbox reads instead of returning the whole inbox", async () => {
+    mocks.readInboxThreads.mockResolvedValue([row({ threadId: "t1" })]);
+
+    await expect(
+      action.run({ inboxFilter: "r=label:is_checked", limit: 50, offset: 0 }),
+    ).rejects.toMatchObject({ errorCode: "invalid_inbox_filter" });
+  });
+
+  it("rejects an inboxFilter it can only partly read", async () => {
+    mocks.readInboxThreads.mockResolvedValue([row({ threadId: "t1" })]);
+
+    await expect(
+      action.run({
+        inboxFilter: "r=unread:is_checked&r=unknown:is_checked",
+        limit: 50,
+        offset: 0,
+      }),
+    ).rejects.toMatchObject({ errorCode: "invalid_inbox_filter" });
+    await expect(
+      action.run({
+        inboxFilter:
+          "match=all&match=any&r=unread:is_checked&r=starred:is_checked",
+        limit: 50,
+        offset: 0,
+      }),
+    ).rejects.toMatchObject({ errorCode: "invalid_inbox_filter" });
+  });
+
+  it.each([
+    ["the SQL windows", []],
+    ["the in-memory partition", ["work"]],
+  ])(
+    "reads the whole inbox for a filtered read with no tab while All is hidden, through %s",
+    async (_path, pinnedLabels) => {
+      mocks.readSettings.mockResolvedValue({
+        combineInbox: false,
+        showAllTab: false,
+        pinnedLabels,
+        savedFilters: [],
+        labelAliases: {},
+      });
+      mocks.readInboxThreads.mockResolvedValue([
+        row({ threadId: "t1", latestMessageId: "m1", latestDate: 3 }),
+        row({
+          threadId: "t2",
+          latestMessageId: "m2",
+          latestDate: 2,
+          isAutomated: true,
+        }),
+        row({
+          threadId: "t3",
+          latestMessageId: "m3",
+          latestDate: 1,
+          isUnread: false,
+          unreadCount: 0,
+        }),
+      ]);
+
+      const tabless = await action.run({
+        inboxFilter: "r=unread:is_checked",
+        limit: 50,
+        offset: 0,
+      });
+
+      expect(tabless.items.map((item) => item.threadId)).toEqual(["t1", "t2"]);
+      expect(tabless.activeTabId).toBe(ALL_TAB_ID);
+      expect(tabless.tabs.map((tab) => tab.id)).not.toContain(ALL_TAB_ID);
+      expect(tabless.tabs.find((tab) => tab.id === "other")?.total).toBe(1);
+
+      const important = await action.run({
+        tab: "important",
+        inboxFilter: "r=unread:is_checked",
+        limit: 50,
+        offset: 0,
+      });
+
+      expect(important.items.map((item) => item.threadId)).toEqual(["t1"]);
+      expect(important.activeTabId).toBe("important");
+
+      const unfiltered = await action.run({ limit: 50, offset: 0 });
+
+      expect(unfiltered.activeTabId).toBe("important");
+    },
+  );
+
   it("reports initial progress from SQL without making Gmail or token-refresh calls", async () => {
     mocks.readInboxThreads.mockResolvedValue([]);
     mocks.readSyncAccounts.mockResolvedValue([
@@ -406,6 +603,106 @@ describe("list-inbox-threads action", () => {
     );
   });
 
+  it("reports persisted degraded and pending sync work after a reload, like the sync step", async () => {
+    mocks.readSyncAccounts.mockResolvedValue([
+      {
+        accountEmail: OWNER,
+        status: "idle",
+        historyId: "100",
+        fullSyncPageToken: null,
+        fullSyncPhase: null,
+        hydratePendingIds: ["t9"],
+        archivePendingIds: [],
+        degraded: { hydrate: ["bad"], verify: ["worse"], kind: "http_500" },
+        lastPushGeneration: 0,
+        lastSyncedAt: Date.now(),
+        lastError: null,
+        labels: null,
+      },
+    ]);
+    mocks.readInboxThreads.mockResolvedValue([row({})]);
+
+    const result = await action.run(
+      { limit: 50, offset: 0 } as any,
+      undefined as any,
+    );
+
+    expect(result.accounts[0]).toMatchObject({
+      state: "ready",
+      backfillPending: true,
+      degraded: { count: 2, kind: "http_500" },
+    });
+  });
+
+  it("treats degraded threads as an incomplete list even while no retry is due", async () => {
+    mocks.readSyncAccounts.mockResolvedValue([
+      {
+        accountEmail: OWNER,
+        status: "idle",
+        historyId: "100",
+        fullSyncPageToken: null,
+        fullSyncPhase: null,
+        degraded: {
+          hydrate: ["bad"],
+          verify: [],
+          kind: "http_500",
+          attempts: { "h:bad": { count: 4, nextAt: Date.now() + 3_600_000 } },
+        },
+        lastPushGeneration: 0,
+        lastSyncedAt: Date.now(),
+        lastError: null,
+        labels: null,
+      },
+    ]);
+    mocks.readInboxThreads.mockResolvedValue([row({})]);
+
+    const result = await action.run(
+      { limit: 50, offset: 0 } as any,
+      undefined as any,
+    );
+
+    expect(result.accounts[0].degraded).toMatchObject({ count: 1 });
+    expect(result.syncing).toBe(false);
+    expect(result.complete).toBe(false);
+    expect(result.tabs.find((tab) => tab.id === "__inbox_all__")).toMatchObject(
+      { totalIsLowerBound: true },
+    );
+  });
+
+  it("reports a capped inbox as a lower bound that is not complete", async () => {
+    mocks.readSyncAccounts.mockResolvedValue([
+      {
+        accountEmail: OWNER,
+        status: "idle",
+        historyId: "100",
+        fullSyncPageToken: null,
+        fullSyncPhase: null,
+        inboxCapped: true,
+        lastPushGeneration: 0,
+        lastSyncedAt: Date.now(),
+        lastError: null,
+        labels: null,
+      },
+    ]);
+    mocks.readInboxThreads.mockResolvedValue([row({})]);
+
+    const result = await action.run(
+      { limit: 50, offset: 0 } as any,
+      undefined as any,
+    );
+
+    expect(result.accounts[0]).toMatchObject({
+      state: "ready",
+      reachedCap: true,
+    });
+    expect(result.syncing).toBe(false);
+    expect(result.reachedCap).toBe(true);
+    expect(result.complete).toBe(false);
+    expect(result.tabs.find((tab) => tab.id === "__inbox_all__")).toMatchObject(
+      { totalIsLowerBound: true },
+    );
+  });
+
   it("exposes a pending SQL push generation so the client can request incremental sync", async () => {
     mocks.readSyncAccounts.mockResolvedValue([
       {
@@ -433,7 +730,7 @@ describe("list-inbox-threads action", () => {
     });
   });
 
-  it("uses provider inbox totals and local lower-bound counts for label tabs during backfill", async () => {
+  it("uses observed rows for lower-bound counts during backfill", async () => {
     mocks.readSettings.mockResolvedValue({
       combineInbox: false,
       pinnedLabels: ["projects"],
@@ -487,7 +784,7 @@ describe("list-inbox-threads action", () => {
     );
 
     expect(result.tabs.find((tab) => tab.id === "__inbox_all__")).toMatchObject(
-      { total: 12, unread: 3, totalIsLowerBound: true },
+      { total: 1, unread: 1, totalIsLowerBound: true },
     );
     expect(result.tabs.find((tab) => tab.id === "projects")).toMatchObject({
       total: 1,
@@ -529,6 +826,136 @@ describe("list-inbox-threads action", () => {
     expect(
       result.tabs.find((tab) => tab.id === "__inbox_all__")?.totalIsLowerBound,
     ).toBeUndefined();
+  });
+
+  it("reports the offset cap as reachedCap with no next page", async () => {
+    mocks.readInboxThreads.mockResolvedValue(
+      Array.from({ length: 2_100 }, (_, index) =>
+        row({
+          threadId: `t${index}`,
+          latestMessageId: `m${index}`,
+          latestDate: 1_000_000 - index,
+        }),
+      ),
+    );
+
+    const atCap = await action.run(
+      { tab: "__inbox_all__", limit: 50, offset: 1_950 } as any,
+      undefined as any,
+    );
+    expect(atCap.items).toHaveLength(50);
+    expect(atCap.reachedCap).toBe(true);
+    expect(atCap.hasMore).toBe(false);
+
+    const firstPage = await action.run(
+      { tab: "__inbox_all__", limit: 50, offset: 0 } as any,
+      undefined as any,
+    );
+    expect(firstPage.reachedCap).toBe(false);
+    expect(firstPage.hasMore).toBe(true);
+  });
+
+  it("clamps a page that would run past the cap to the rows below it", async () => {
+    mocks.readInboxThreads.mockResolvedValue(
+      Array.from({ length: 2_100 }, (_, index) =>
+        row({
+          threadId: `t${index}`,
+          latestMessageId: `m${index}`,
+          latestDate: 1_000_000 - index,
+        }),
+      ),
+    );
+
+    const result = await action.run(
+      { tab: "__inbox_all__", limit: 200, offset: 1_999 } as any,
+      undefined as any,
+    );
+
+    expect(result.items.map((item) => item.threadId)).toEqual(["t1999"]);
+    expect(result.reachedCap).toBe(true);
+    expect(result.hasMore).toBe(false);
+  });
+
+  it("keeps automated mail out of Important even with a priority label", async () => {
+    mocks.readCachedLabels.mockResolvedValue({
+      labels: [],
+      labelMapByAccount: new Map([
+        [OWNER, new Map([["Label_ai", "agent-native-important"]])],
+      ]),
+    });
+    mocks.readInboxThreads.mockResolvedValue([
+      row({
+        threadId: "ai-auto",
+        latestMessageId: "m-ai-auto",
+        latestDate: 3000,
+        labelIds: ["Label_ai"],
+        isAutomated: true,
+      }),
+      row({
+        threadId: "plain",
+        latestMessageId: "m-plain",
+        latestDate: 2000,
+        labelIds: [],
+      }),
+      row({
+        threadId: "auto",
+        latestMessageId: "m-auto",
+        latestDate: 1000,
+        labelIds: [],
+        isAutomated: true,
+      }),
+    ]);
+
+    const result = await action.run(
+      { tab: "important", limit: 50, offset: 0 } as any,
+      undefined as any,
+    );
+
+    expect(result.activeTabId).toBe("important");
+    expect(result.tabs.find((t) => t.id === "important")).toMatchObject({
+      total: 1,
+      unread: 1,
+    });
+    expect(result.tabs.find((t) => t.id === "other")?.total).toBe(2);
+    expect(result.items.map((item) => item.threadId)).toEqual(["plain"]);
+    expect(result.items[0]?.isAutomated).toBe(false);
+  });
+
+  it("keeps threads a pinned label or saved filter claims out of Important and Other", async () => {
+    mocks.readSettings.mockResolvedValue({
+      combineInbox: false,
+      pinnedLabels: ["important", "work"],
+      savedFilters: [{ id: "pitches", name: "Pitches", query: "label:pitch" }],
+      labelAliases: {},
+    });
+    mocks.readInboxThreads.mockResolvedValue([
+      row({ threadId: "work", latestDate: 5, labelIds: ["work"] }),
+      row({ threadId: "pitch", latestDate: 4, labelIds: ["pitch"] }),
+      row({
+        threadId: "automated-pitch",
+        latestDate: 3,
+        labelIds: ["pitch"],
+        isAutomated: true,
+      }),
+      row({ threadId: "plain", latestDate: 2 }),
+      row({ threadId: "automated", latestDate: 1, isAutomated: true }),
+    ]);
+    const read = async (tab?: string) =>
+      (
+        await action.run({ ...(tab ? { tab } : {}), limit: 50, offset: 0 })
+      ).items.map((item) => item.threadId);
+
+    expect(await read("important")).toEqual(["plain"]);
+    expect(await read("other")).toEqual(["automated"]);
+    expect(await read("work")).toEqual(["work"]);
+    expect(await read("pitches")).toEqual(["pitch", "automated-pitch"]);
+    expect(await read()).toEqual([
+      "work",
+      "pitch",
+      "automated-pitch",
+      "plain",
+      "automated",
+    ]);
   });
 });
 
@@ -692,9 +1119,9 @@ describe("list-inbox-threads action — local mode (no connected Google account)
     expect(result.tabs.find((t) => t.id === "important")?.total).toBe(0);
   });
 
-  it("a plain sender lands in Important", async () => {
+  it("a personal-category sender lands in Important", async () => {
     mocks.readLocalEmails.mockResolvedValue([
-      localEmail({ id: "m1", threadId: "t1", labelIds: ["inbox"] }),
+      localEmail({ id: "m1", threadId: "t1", labelIds: ["inbox", "personal"] }),
     ]);
 
     const result = await action.run(
@@ -767,5 +1194,23 @@ describe("list-inbox-threads action — managed workspace grant (no per-user OAu
     expect(result.accounts.map((account) => account.accountEmail)).toEqual([
       "managed@example.com",
     ]);
+  });
+
+  it("rejects a pagination offset past the deepest readable page", async () => {
+    const { INBOX_MAX_PAGE_OFFSET } = await import("@shared/inbox-threads.js");
+    const schema = (action as any).schema;
+    // A page must start below the cap: the one starting at it is not readable.
+    expect(
+      schema.safeParse({ limit: 50, offset: INBOX_MAX_PAGE_OFFSET - 1 })
+        .success,
+    ).toBe(true);
+    expect(
+      schema.safeParse({ limit: 50, offset: INBOX_MAX_PAGE_OFFSET }).success,
+    ).toBe(false);
+    expect(
+      schema.safeParse({ limit: 50, offset: INBOX_MAX_PAGE_OFFSET + 1 })
+        .success,
+    ).toBe(false);
+    expect(schema.safeParse({ limit: 50, offset: 1e9 }).success).toBe(false);
   });
 });

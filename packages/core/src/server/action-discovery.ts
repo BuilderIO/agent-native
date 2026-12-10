@@ -1,12 +1,24 @@
 import nodePath from "node:path";
 
+import {
+  isActionReadOnly,
+  isDefinedAction,
+  type DefinedAction,
+} from "@agent-native/actions/contract";
+
 import "../authorization/check-action.js";
+import {
+  defineAction,
+  isActionDefinitionError,
+  namedActionDefinitionError,
+} from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
 import type { ActionTool } from "../agent/types.js";
 import { CORE_ACTION_GROUPS } from "../framework-tools.js";
+import { frameworkMcpTool } from "../mcp/framework-tools.js";
 import { normalizeShellArgs, serializeCliArgs } from "../scripts/parse-args.js";
 import { captureCliOutput } from "./cli-capture.js";
-import { carryExecutionKey } from "./filesystem-action-entry.js";
+import { preserveActionFlags } from "./filesystem-action-entry.js";
 
 let _fs: typeof import("fs") | undefined;
 async function getFs(): Promise<typeof import("fs")> {
@@ -17,6 +29,8 @@ async function getFs(): Promise<typeof import("fs")> {
 }
 import { fileURLToPath } from "node:url";
 
+import { scanActionDir } from "./action-files.js";
+import { createLazyActionEntry, isLazyActionModule } from "./lazy-actions.js";
 import { importRuntimeSourceModule } from "./runtime-source-module.js";
 
 const SKIP_FILES = new Set([
@@ -28,11 +42,16 @@ const SKIP_FILES = new Set([
   "migrate-production",
 ]);
 
-function isRuntimeSourceFile(filename: string): boolean {
-  if (!/\.(ts|js)$/.test(filename)) return false;
-  if (/\.d\.ts$/.test(filename)) return false;
-  if (/\.(test|spec)\.(ts|js)$/.test(filename)) return false;
-  return true;
+// Dev agent chat imports each of these files to read its tool definition, which
+// executes the module. `scripts/` holds CLI scripts with top-level side effects
+// (one closed the shared database at boot), so only `actions/` is listed.
+export async function listDevActionFiles(cwd: string): Promise<string[]> {
+  const fs = await getFs();
+  const actionsDir = nodePath.join(cwd, "actions");
+  if (!fs.existsSync(actionsDir)) return [];
+  return scanActionDir(actionsDir, SKIP_FILES).map((f) =>
+    nodePath.join(actionsDir, f.relPath),
+  );
 }
 
 const PACKAGE_ACTION_REGISTRY_KEY = Symbol.for(
@@ -72,6 +91,81 @@ export function mergePackageActions(
   }
 }
 
+function adaptPortableAction(def: DefinedAction, name: string): ActionEntry {
+  const httpConfig =
+    def.http === false
+      ? false
+      : def.http
+        ? {
+            ...(def.http.method && def.http.method !== "PATCH"
+              ? { method: def.http.method }
+              : {}),
+            ...(def.http.path !== undefined ? { path: def.http.path } : {}),
+          }
+        : undefined;
+  const authorizeFn = def.authorize;
+  const needsApproval = def.needsApproval;
+  const mcpAnnotations =
+    def.destructive !== undefined
+      ? {
+          readOnlyHint: isActionReadOnly(def),
+          destructiveHint: Boolean(def.destructive),
+          openWorldHint: false,
+          ...(def.retrySafe !== undefined
+            ? { idempotentHint: def.retrySafe }
+            : {}),
+        }
+      : undefined;
+
+  // guard:allow-no-output-schema — adapts user-authored portable actions and forwards def.outputSchema when declared
+  const coreDef = defineAction({
+    description: def.description,
+    ...(def.title !== undefined ? { title: def.title } : {}),
+    ...(def.schema !== undefined ? { schema: def.schema } : {}),
+    ...(def.outputSchema !== undefined
+      ? { outputSchema: def.outputSchema }
+      : {}),
+    ...(httpConfig !== undefined ? { http: httpConfig } : {}),
+    ...(def.readOnly !== undefined ? { readOnly: def.readOnly } : {}),
+    ...(def.retrySafe !== undefined ? { retrySafe: def.retrySafe } : {}),
+    ...(def.mcpTool !== undefined ? { mcpTool: def.mcpTool } : {}),
+    ...(def.agentTool !== undefined ? { agentTool: def.agentTool } : {}),
+    ...(def.mcpOutputSchema !== undefined
+      ? { mcpOutputSchema: def.mcpOutputSchema }
+      : {}),
+    ...(mcpAnnotations !== undefined ? { mcpAnnotations } : {}),
+    ...(authorizeFn
+      ? {
+          authorize: (args: unknown, ctx?: unknown) =>
+            authorizeFn(args as never, ctx as never),
+        }
+      : {}),
+    ...(needsApproval !== undefined
+      ? {
+          needsApproval:
+            typeof needsApproval === "function"
+              ? (args: unknown, ctx?: unknown) =>
+                  needsApproval(args as never, ctx as never)
+              : needsApproval,
+        }
+      : {}),
+    run: (args: unknown, ctx?: unknown) => def.run(args as never, ctx as never),
+  } as Parameters<typeof defineAction>[0]);
+
+  if (def.toolSchema && !def.schema && def.toolSchema["type"] === "object") {
+    coreDef.tool.parameters = def.toolSchema as unknown as NonNullable<
+      ActionTool["parameters"]
+    >;
+  }
+
+  return {
+    tool: coreDef.tool,
+    run: coreDef.run,
+    ...(coreDef.http !== undefined ? { http: coreDef.http } : {}),
+    ...preserveActionFlags(coreDef as unknown as Record<string, unknown>, name),
+  };
+}
+
 function wrapDefaultExport(
   name: string,
   defaultFn: (args: string[]) => Promise<void>,
@@ -100,131 +194,6 @@ function wrapDefaultExport(
       return captureCliOutput(() => defaultFn(cliArgs));
     },
   };
-}
-
-function preserveActionFlags(entry: Record<string, any>): Partial<ActionEntry> {
-  const out: Partial<ActionEntry> = {};
-  if (
-    entry.schema &&
-    typeof entry.schema === "object" &&
-    "~standard" in entry.schema
-  ) {
-    out.schema = entry.schema;
-  }
-  if (
-    entry.access &&
-    typeof entry.access === "object" &&
-    !Array.isArray(entry.access)
-  ) {
-    out.access = entry.access;
-  }
-  if (typeof entry.agentTool === "boolean") out.agentTool = entry.agentTool;
-  if (typeof entry.mcpTool === "boolean") out.mcpTool = entry.mcpTool;
-  if (
-    entry.mcpAnnotations &&
-    typeof entry.mcpAnnotations === "object" &&
-    !Array.isArray(entry.mcpAnnotations) &&
-    typeof entry.mcpAnnotations.readOnlyHint === "boolean" &&
-    typeof entry.mcpAnnotations.destructiveHint === "boolean" &&
-    typeof entry.mcpAnnotations.openWorldHint === "boolean"
-  ) {
-    out.mcpAnnotations = entry.mcpAnnotations;
-  }
-  if (typeof entry.deferLoading === "boolean") {
-    out.deferLoading = entry.deferLoading;
-  }
-  if (typeof entry.requiresAuth === "boolean") {
-    out.requiresAuth = entry.requiresAuth;
-  }
-  if (typeof entry.uiOnly === "boolean") out.uiOnly = entry.uiOnly;
-  if (typeof entry.readOnly === "boolean") out.readOnly = entry.readOnly;
-  if (typeof entry.grounding === "boolean") out.grounding = entry.grounding;
-  if (typeof entry.allowInPlanMode === "boolean") {
-    out.allowInPlanMode = entry.allowInPlanMode;
-  }
-  if (
-    entry.planMode &&
-    typeof entry.planMode === "object" &&
-    !Array.isArray(entry.planMode)
-  ) {
-    out.planMode = entry.planMode;
-  }
-  if (typeof entry.changeEvents === "boolean") {
-    out.changeEvents = entry.changeEvents;
-  }
-  if (typeof entry.changeResource === "function") {
-    out.changeResource = entry.changeResource;
-  }
-  if (typeof entry.parallelSafe === "boolean") {
-    out.parallelSafe = entry.parallelSafe;
-  }
-  if (
-    typeof entry.retrySafe === "boolean" ||
-    typeof entry.retrySafe === "function"
-  ) {
-    out.retrySafe = entry.retrySafe;
-  }
-  carryExecutionKey(entry, out);
-  if (typeof entry.endsTurn === "boolean") {
-    out.endsTurn = entry.endsTurn;
-  }
-  if (typeof entry.dedupe === "boolean") {
-    out.dedupe = entry.dedupe;
-  }
-  if (typeof entry.toolCallable === "boolean") {
-    out.toolCallable = entry.toolCallable;
-  }
-  if (typeof entry.agentDiscoveryAvailable === "function") {
-    out.agentDiscoveryAvailable = entry.agentDiscoveryAvailable;
-  }
-  if (
-    Array.isArray(entry.capabilityScopes) &&
-    entry.capabilityScopes.length > 0 &&
-    entry.capabilityScopes.every((scope: unknown) => typeof scope === "string")
-  ) {
-    out.capabilityScopes = entry.capabilityScopes;
-  }
-  if (
-    entry.publicAgent &&
-    typeof entry.publicAgent === "object" &&
-    !Array.isArray(entry.publicAgent)
-  ) {
-    out.publicAgent = entry.publicAgent;
-  }
-  if (typeof entry.link === "function") {
-    out.link = entry.link;
-  }
-  if (
-    entry.mcpApp &&
-    typeof entry.mcpApp === "object" &&
-    !Array.isArray(entry.mcpApp)
-  ) {
-    out.mcpApp = entry.mcpApp;
-  }
-  if (
-    entry.chatUI &&
-    typeof entry.chatUI === "object" &&
-    !Array.isArray(entry.chatUI)
-  ) {
-    out.chatUI = entry.chatUI;
-  }
-  if (typeof entry.timeoutMs === "number") out.timeoutMs = entry.timeoutMs;
-  if (typeof entry.maxResultChars === "number") {
-    out.maxResultChars = entry.maxResultChars;
-  }
-  if (typeof entry.maxBodyBytes === "number") {
-    out.maxBodyBytes = entry.maxBodyBytes;
-  }
-  if (
-    typeof entry.needsApproval === "boolean" ||
-    typeof entry.needsApproval === "function"
-  ) {
-    out.needsApproval = entry.needsApproval;
-  }
-  if (typeof entry.allowPersistentApproval === "boolean") {
-    out.allowPersistentApproval = entry.allowPersistentApproval;
-  }
-  return out;
 }
 
 async function resolveActionsDir(from: string): Promise<string> {
@@ -265,25 +234,12 @@ async function loadActionsIntoRegistry(
   registry: Record<string, ActionEntry>,
   skipExisting: boolean,
 ): Promise<void> {
-  let files: string[];
-  try {
-    const fs = await getFs();
-    if (!fs.existsSync(actionsDir)) return;
-    files = fs.readdirSync(actionsDir);
-  } catch {
-    return;
-  }
+  let actionFiles: { relPath: string; name: string }[];
+  const fs = await getFs();
+  if (!fs.existsSync(actionsDir)) return;
+  actionFiles = scanActionDir(actionsDir, SKIP_FILES);
 
-  const actionFiles = files.filter((f) => {
-    if (!isRuntimeSourceFile(f)) return false;
-    const name = f.replace(/\.(ts|js)$/, "");
-    if (name.startsWith("_")) return false;
-    if (SKIP_FILES.has(name)) return false;
-    return true;
-  });
-
-  for (const file of actionFiles) {
-    const name = file.replace(/\.(ts|js)$/, "");
+  for (const { relPath: file, name } of actionFiles) {
     if (skipExisting && registry[name]) continue;
 
     const filePath = nodePath.join(actionsDir, file);
@@ -295,7 +251,7 @@ async function loadActionsIntoRegistry(
           tool: mod.tool,
           run: mod.run,
           ...(mod.http !== undefined ? { http: mod.http } : {}),
-          ...preserveActionFlags(mod),
+          ...preserveActionFlags(mod, name),
         };
       } else if (
         mod.default &&
@@ -307,12 +263,21 @@ async function loadActionsIntoRegistry(
           tool: mod.default.tool,
           run: mod.default.run,
           ...(mod.default.http !== undefined ? { http: mod.default.http } : {}),
-          ...preserveActionFlags(mod.default),
+          ...preserveActionFlags(mod.default, name),
         };
+      } else if (isDefinedAction(mod.default)) {
+        registry[name] = adaptPortableAction(mod.default, name);
+      } else if (isDefinedAction(mod)) {
+        registry[name] = adaptPortableAction(mod, name);
       } else if (typeof mod.default === "function") {
         registry[name] = wrapDefaultExport(name, mod.default);
       }
     } catch (err) {
+      // A module that imports but defines its action wrongly is a bug in the
+      // action, not a CLI script: fail the load instead of skipping it.
+      if (isActionDefinitionError(err)) {
+        throw namedActionDefinitionError(err, name);
+      }
       const msg =
         err instanceof Error ? (err.stack ?? err.message) : String(err);
       console.warn(
@@ -328,6 +293,10 @@ export function loadActionsFromStaticRegistry(
 ): Record<string, ActionEntry> {
   const registry: Record<string, ActionEntry> = {};
   for (const [name, raw] of Object.entries(modules)) {
+    if (isLazyActionModule(raw)) {
+      registry[name] = createLazyActionEntry(raw, normalizeActionModule);
+      continue;
+    }
     const mod = raw as Record<string, any> | null | undefined;
     if (!mod) continue;
 
@@ -336,7 +305,7 @@ export function loadActionsFromStaticRegistry(
         tool: mod.tool,
         run: mod.run,
         ...(mod.http !== undefined ? { http: mod.http } : {}),
-        ...preserveActionFlags(mod),
+        ...preserveActionFlags(mod, name),
       };
       continue;
     }
@@ -352,8 +321,18 @@ export function loadActionsFromStaticRegistry(
         tool: def.tool,
         run: def.run,
         ...(def.http !== undefined ? { http: def.http } : {}),
-        ...preserveActionFlags(def),
+        ...preserveActionFlags(def, name),
       };
+      continue;
+    }
+
+    if (isDefinedAction(def)) {
+      registry[name] = adaptPortableAction(def, name);
+      continue;
+    }
+
+    if (isDefinedAction(mod)) {
+      registry[name] = adaptPortableAction(mod, name);
       continue;
     }
 
@@ -362,6 +341,13 @@ export function loadActionsFromStaticRegistry(
     }
   }
   return registry;
+}
+
+function normalizeActionModule(
+  name: string,
+  mod: Record<string, unknown>,
+): ActionEntry | undefined {
+  return loadActionsFromStaticRegistry({ [name]: mod })[name];
 }
 
 export async function autoDiscoverActions(
@@ -373,6 +359,7 @@ export async function autoDiscoverActions(
   try {
     await loadActionsIntoRegistry(actionsDir, registry, false);
   } catch (err: any) {
+    if (isActionDefinitionError(err)) throw err;
     console.warn(
       `[autoDiscoverActions] Could not read actions directory: ${actionsDir} — ${err?.message}`,
     );
@@ -402,7 +389,10 @@ export async function autoDiscoverActions(
             `Consider switching to loadActionsFromStaticRegistry(actionsRegistry) for production reliability.`,
         );
       }
-    } catch {
+    } catch (error) {
+      // An action in the registry that defines itself wrongly is not "no
+      // registry": the app would boot with no template tools at all.
+      if (isActionDefinitionError(error)) throw error;
       // No generated registry available — registry stays empty.
     }
   }
@@ -425,13 +415,15 @@ export async function autoDiscoverActions(
     if (ws && ws.actionsDir) {
       await loadActionsIntoRegistry(ws.actionsDir, registry, true);
     }
-  } catch {
+  } catch (error) {
+    if (isActionDefinitionError(error)) throw error;
     // workspace-core discovery unavailable (e.g. edge runtime) — skip.
   }
 
   try {
     await mergeCoreSharingActions(registry);
-  } catch {
+  } catch (error) {
+    if (isActionDefinitionError(error)) throw error;
     // Ignore — templates without sharing still work.
   }
 
@@ -441,24 +433,58 @@ export async function autoDiscoverActions(
 export { CORE_ACTION_GROUPS };
 
 export const ALWAYS_ON_CORE_ACTIONS: ReadonlySet<string> = new Set([
+  // An app page mints the grant its `userTurn` actions accept over MCP.
+  "mint-turn-grant",
   "upload-image",
   "list-mcp-tools",
   "call-mcp-tool",
+  // Connection setup UI needs the workspace prerequisite even in minimal apps.
+  "get-managed-mcp-oauth-readiness",
+  "list-mcp-client-connections",
+  // Any app calling a provider API needs to see which scopes its connection holds.
+  "list-workspace-connection-scopes",
+  "list-google-accounts",
+  "sync-google-connections",
   "get-agentkit-capabilities",
   "get-hosted-harness-config",
   "set-hosted-harness-enabled",
   "set-tool-approval-policy",
+  "decide",
+  "decisions-status",
   // The client's same-tick GET batching depends on it, so it cannot be gated.
   "get-actions-batch",
-  // The shared Report a problem entry calls these in every app.
+  "get-mod-data",
+  "set-mod-data",
+  // Any app can mount ReportProblemButton, which needs these.
   "save-problem-report",
   "read-problem-report",
 ]);
 
-export async function mergeCoreSharingActions(
-  registry: Record<string, ActionEntry>,
-): Promise<void> {
-  const entries: Array<[string, () => Promise<any>]> = [
+/**
+ * The framework actions every app composes, by action name. Each loader imports
+ * one action module. `mergeCoreSharingActions` skips a loader that throws, so
+ * contract tests import this list directly to see a failed or invalid entry.
+ */
+export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
+  return [
+    [
+      "get-mod-data",
+      async () => ({
+        default: (await import("../extensions/mod-data.js")).getModData,
+      }),
+    ],
+    [
+      "set-mod-data",
+      async () => ({
+        default: (await import("../extensions/mod-data.js")).setModData,
+      }),
+    ],
+    ["mint-turn-grant", () => import("../mcp/actions/mint-turn-grant.js")],
+    ["decide", () => import("../decisions/actions/decide.js")],
+    [
+      "decisions-status",
+      () => import("../decisions/actions/decisions-status.js"),
+    ],
     ["share-resource", () => import("../sharing/actions/share-resource.js")],
     [
       "unshare-resource",
@@ -535,6 +561,22 @@ export async function mergeCoreSharingActions(
     ["explain-access", () => import("../org/actions/explain-access.js")],
     ["offboard-member", () => import("../org/actions/offboard-member.js")],
     [
+      "list-organization-members",
+      () => import("../org/actions/list-organization-members.js"),
+    ],
+    [
+      "invite-organization-member",
+      () => import("../org/actions/invite-organization-member.js"),
+    ],
+    [
+      "change-organization-member-role",
+      () => import("../org/actions/change-organization-member-role.js"),
+    ],
+    [
+      "cancel-organization-invitation",
+      () => import("../org/actions/cancel-organization-invitation.js"),
+    ],
+    [
       "get-agentkit-capabilities",
       () => import("../agent/actions/get-agentkit-capabilities.js"),
     ],
@@ -542,6 +584,10 @@ export async function mergeCoreSharingActions(
     [
       "save-problem-report",
       () => import("../problem-report/actions/save-problem-report.js"),
+    ],
+    [
+      "archive-notification",
+      () => import("../notifications/actions/archive-notification.js"),
     ],
     [
       "read-problem-report",
@@ -575,6 +621,20 @@ export async function mergeCoreSharingActions(
       "list-workspace-user-groups",
       () =>
         import("../workspace-connections/actions/list-workspace-user-groups.js"),
+    ],
+    [
+      "list-workspace-connection-scopes",
+      () =>
+        import("../workspace-connections/actions/list-workspace-connection-scopes.js"),
+    ],
+    [
+      "list-google-accounts",
+      () => import("../workspace-connections/actions/list-google-accounts.js"),
+    ],
+    [
+      "sync-google-connections",
+      () =>
+        import("../workspace-connections/actions/sync-google-connections.js"),
     ],
     [
       "upsert-workspace-user-group",
@@ -647,6 +707,8 @@ export async function mergeCoreSharingActions(
     ["get-labs", () => import("../labs/actions/get-labs.js")],
     ["get-lab-states", () => import("../labs/actions/get-lab-states.js")],
     ["set-lab", () => import("../labs/actions/set-lab.js")],
+    ["get-labs-show-all", () => import("../labs/actions/get-labs-show-all.js")],
+    ["set-labs-show-all", () => import("../labs/actions/set-labs-show-all.js")],
     [
       "get-chatgpt-subscription-status",
       () => import("../agent/actions/get-chatgpt-subscription-status.js"),
@@ -662,6 +724,22 @@ export async function mergeCoreSharingActions(
     [
       "select-chatgpt-subscription-account",
       () => import("../agent/actions/select-chatgpt-subscription-account.js"),
+    ],
+    [
+      "get-t3-code-status",
+      () => import("../agent/actions/get-t3-code-status.js"),
+    ],
+    [
+      "disconnect-t3-code",
+      () => import("../agent/actions/disconnect-t3-code.js"),
+    ],
+    [
+      "check-t3-code-address",
+      () => import("../agent/actions/check-t3-code-address.js"),
+    ],
+    [
+      "search-t3-code-threads",
+      () => import("../agent/actions/search-t3-code-threads.js"),
     ],
     [
       "preview-secret-removal",
@@ -693,6 +771,7 @@ export async function mergeCoreSharingActions(
       "list-model-providers",
       () => import("../agent/actions/list-model-providers.js"),
     ],
+    ["describe-models", () => import("../agent/actions/describe-models.js")],
     [
       "get-experiments",
       () => import("../experiments/actions/get-experiments.js"),
@@ -760,6 +839,10 @@ export async function mergeCoreSharingActions(
       () => import("../usage/actions/get-builder-referral-info.js"),
     ],
     [
+      "search-automation-accounts",
+      () => import("../triggers/actions/search-automation-accounts.js"),
+    ],
+    [
       "context-manifest-get",
       () => import("../agent/context-xray/actions/context-manifest-get.js"),
     ],
@@ -780,8 +863,24 @@ export async function mergeCoreSharingActions(
       () => import("../agent/context-xray/actions/context-restore.js"),
     ],
     [
+      "context-leave-out-list",
+      () => import("../agent/context-xray/actions/context-leave-out-list.js"),
+    ],
+    [
+      "context-leave-out-set",
+      () => import("../agent/context-xray/actions/context-leave-out-set.js"),
+    ],
+    [
       "context-report",
       () => import("../agent/context-xray/actions/context-report.js"),
+    ],
+    [
+      "context-compact",
+      () => import("../agent/context-xray/actions/context-compact.js"),
+    ],
+    [
+      "context-compaction-get",
+      () => import("../agent/context-xray/actions/context-compaction-get.js"),
     ],
     [
       "get-localization-preference",
@@ -803,6 +902,10 @@ export async function mergeCoreSharingActions(
       "get-auth-methods",
       () => import("../user-profile/actions/get-auth-methods.js"),
     ],
+    [
+      "get-managed-mcp-oauth-readiness",
+      () => import("../mcp-client/actions/get-managed-mcp-oauth-readiness.js"),
+    ],
     ["set-password", () => import("../user-profile/actions/set-password.js")],
     [
       "change-password",
@@ -815,6 +918,14 @@ export async function mergeCoreSharingActions(
     [
       "change-appearance",
       () => import("../appearance/actions/change-appearance.js"),
+    ],
+    [
+      "get-theme-family",
+      () => import("../appearance/actions/get-theme-family.js"),
+    ],
+    [
+      "set-theme-family",
+      () => import("../appearance/actions/set-theme-family.js"),
     ],
     [
       "list-audit-events",
@@ -833,6 +944,19 @@ export async function mergeCoreSharingActions(
       "export-resource-pack",
       () => import("../resources/actions/export-resource-pack.js"),
     ],
+    [
+      "get-skill-choices",
+      () => import("../resources/actions/get-skill-choices.js"),
+    ],
+    [
+      "get-skill-choice-counts",
+      () => import("../resources/actions/get-skill-choice-counts.js"),
+    ],
+    [
+      "set-skill-switch",
+      () => import("../resources/actions/set-skill-switch.js"),
+    ],
+    ["set-skill-mark", () => import("../resources/actions/set-skill-mark.js")],
     [
       "import-resource-pack",
       () => import("../resources/actions/import-resource-pack.js"),
@@ -961,8 +1085,17 @@ export async function mergeCoreSharingActions(
         import("../review/suggestions/actions/decide-resource-suggestion.js"),
     ],
     [
+      "reopen-resource-suggestion",
+      () =>
+        import("../review/suggestions/actions/reopen-resource-suggestion.js"),
+    ],
+    [
       "create-org-service-token",
       () => import("../mcp/actions/create-org-service-token.js"),
+    ],
+    [
+      "list-mcp-client-connections",
+      () => import("../mcp/actions/list-mcp-client-connections.js"),
     ],
     [
       "list-org-service-tokens",
@@ -984,13 +1117,18 @@ export async function mergeCoreSharingActions(
     ["call-mcp-tool", () => import("../mcp/actions/call-mcp-tool.js")],
     ["get-actions-batch", () => import("./get-actions-batch.js")],
   ];
-  for (const [name, loader] of entries) {
+}
+
+export async function mergeCoreSharingActions(
+  registry: Record<string, ActionEntry>,
+): Promise<void> {
+  for (const [name, loader] of coreActionLoaderEntries()) {
     if (registry[name]) continue;
     try {
       const mod = await loader();
       const def = mod.default;
       if (def && def.tool && typeof def.run === "function") {
-        registry[name] = {
+        registry[name] = frameworkMcpTool({
           tool: def.tool,
           run: def.run,
           ...(def.http !== undefined ? { http: def.http } : {}),
@@ -998,13 +1136,16 @@ export async function mergeCoreSharingActions(
           // mcpApp) plus readOnly/parallelSafe/dedupe. Without this, the sharing
           // actions' `toolCallable: false` (audit-H5) is dropped and the
           // tools-iframe bridge 403 in action-routes.ts never fires.
-          ...preserveActionFlags(def),
+          ...preserveActionFlags(def, name),
           ...(CORE_ACTION_GROUPS[name]
             ? { frameworkGroup: CORE_ACTION_GROUPS[name] }
             : {}),
-        };
+        });
       }
-    } catch {
+    } catch (error) {
+      if (isActionDefinitionError(error)) {
+        throw namedActionDefinitionError(error, name);
+      }
       // Skip any sharing action that fails to import.
     }
   }

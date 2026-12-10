@@ -9,6 +9,7 @@ import listMcpAppAccess from "./list-mcp-app-access.js";
 const modeSchema = z.enum(["all-apps", "selected-apps"]);
 
 export default defineAction({
+  requiresSignedInBrowser: true,
   description:
     "Set which apps are available through Dispatch's unified MCP gateway.",
   schema: z.object({
@@ -20,6 +21,10 @@ export default defineAction({
       .default([])
       .describe("App IDs to expose when mode is selected-apps."),
   }),
+  // It changes who may use an app or what they may do in it: every call
+  // needs the user's approval, and "always allow" is not offered.
+  needsApproval: true,
+  allowPersistentApproval: false,
   run: async (args) => {
     const agents = await discoverAgents("dispatch");
     const knownIds = new Set(["dispatch", ...agents.map((agent) => agent.id)]);

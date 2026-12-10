@@ -4,12 +4,20 @@ import type {
   ContentDatabaseSource,
   ContentDatabaseSourceChangeSet,
 } from "../shared/api";
-import { BUILDER_CMS_SAFE_WRITE_MODEL } from "../shared/api";
-import { BUILDER_CMS_BODY_BLOCKS_HASH_KEY } from "./_builder-cms-source-adapter";
+import {
+  BUILDER_CMS_SAFE_WRITE_MODEL,
+  BUILDER_CMS_WRITABLE_MODELS_LABEL,
+} from "../shared/api";
+import {
+  BUILDER_CMS_BODY_BLOCKS_HASH_KEY,
+  builderCmsReferenceIdKey,
+} from "./_builder-cms-source-adapter";
 import {
   buildBuilderCmsExecutionPlan,
   builderCmsExecutionIntentMarker,
+  builderCmsAutosaveRequestWithLiveData,
   builderCmsExecutionIdempotencyKey,
+  builderCmsPayloadForLivePublication,
   resolveBuilderCmsExecutionPushMode,
   validateBuilderCmsExecutionDryRun,
 } from "./_builder-cms-write-adapter";
@@ -143,7 +151,7 @@ describe("Builder CMS write adapter plan", () => {
       adapter: "builder-cms",
       pushMode: "autosave",
       state: "blocked",
-      lastError: `Live Builder writes are only allowed for ${BUILDER_CMS_SAFE_WRITE_MODEL}.`,
+      lastError: `Live Builder writes are only allowed for ${BUILDER_CMS_WRITABLE_MODELS_LABEL}.`,
       idempotencyKey: "builder-cms:source-1:change-1:autosave",
       payload: {
         sourceTable: "blog_article",
@@ -175,7 +183,7 @@ describe("Builder CMS write adapter plan", () => {
           liveWritesEnabled: false,
           dryRunOnly: true,
           blockers: [
-            `Live Builder writes are only allowed for ${BUILDER_CMS_SAFE_WRITE_MODEL}.`,
+            `Live Builder writes are only allowed for ${BUILDER_CMS_WRITABLE_MODELS_LABEL}.`,
           ],
         },
       },
@@ -220,6 +228,53 @@ describe("Builder CMS write adapter plan", () => {
     expect(plan.payload.request.body).not.toHaveProperty("published");
   });
 
+  it("blocks a push that sets one Builder field to two values", () => {
+    const plan = (propertyValue: string) => {
+      const changeSet = approvedChangeSet();
+      return buildBuilderCmsExecutionPlan({
+        source: source(true, BUILDER_CMS_SAFE_WRITE_MODEL),
+        changeSet: {
+          ...changeSet,
+          fieldChanges: [
+            ...changeSet.fieldChanges,
+            {
+              propertyId: "prop-title",
+              propertyName: "Title",
+              localFieldKey: "prop-title",
+              sourceFieldKey: "data.title",
+              currentValue: "Old title",
+              proposedValue: propertyValue,
+            },
+          ],
+        },
+        pushModeConfirmation: "autosave",
+      });
+    };
+
+    expect(plan("Other title")).toMatchObject({
+      state: "blocked",
+      payload: {
+        safety: {
+          blockers: [
+            "Two changes set Builder's title field to different values. Set one of them back before pushing.",
+          ],
+        },
+      },
+    });
+    expect(plan("New title")).toMatchObject({
+      state: "ready",
+      payload: {
+        operations: [
+          {
+            sourceFieldKey: "data.title",
+            localFieldKey: "title",
+            value: "New title",
+          },
+        ],
+      },
+    });
+  });
+
   it("derives autosave effect from stage-only write mode", () => {
     const plan = buildBuilderCmsExecutionPlan({
       source: source(true, BUILDER_CMS_SAFE_WRITE_MODEL, {
@@ -249,6 +304,121 @@ describe("Builder CMS write adapter plan", () => {
     });
   });
 
+  it("saves a draft entry without autosave so Builder's reads show the edit", () => {
+    const stageOnly = source(true, BUILDER_CMS_SAFE_WRITE_MODEL, {
+      writeMode: "stage_only",
+      pushMode: "autosave",
+      allowedWriteModes: ["autosave"],
+    });
+    const plan = buildBuilderCmsExecutionPlan({
+      source: {
+        ...stageOnly,
+        rows: stageOnly.rows.map((row) => ({
+          ...row,
+          sourceValues: { published: "draft", "data.title": "Old title" },
+        })),
+      },
+      changeSet: approvedChangeSet(),
+      pushModeConfirmation: "autosave",
+    });
+
+    expect(plan).toMatchObject({
+      state: "ready",
+      payload: {
+        effect: "save_draft",
+        request: {
+          method: "PATCH",
+          query: { triggerWebhooks: "false" },
+        },
+      },
+    });
+    expect(plan.payload.request.query).not.toHaveProperty("autoSaveOnly");
+    expect(plan.payload.request.body).not.toHaveProperty("published");
+  });
+
+  it("re-picks the unpublished save from Builder's live publication state", () => {
+    const plan = buildBuilderCmsExecutionPlan({
+      source: source(true, BUILDER_CMS_SAFE_WRITE_MODEL, {
+        writeMode: "stage_only",
+        pushMode: "autosave",
+        allowedWriteModes: ["autosave"],
+      }),
+      changeSet: approvedChangeSet(),
+      pushModeConfirmation: "autosave",
+    });
+    expect(plan.payload.effect).toBe("autosave");
+
+    const asDraft = builderCmsPayloadForLivePublication(plan.payload, "draft");
+    expect(asDraft).toMatchObject({
+      effect: "save_draft",
+      request: {
+        method: plan.payload.request.method,
+        path: plan.payload.request.path,
+        body: plan.payload.request.body,
+        query: { triggerWebhooks: "false" },
+      },
+    });
+    expect(asDraft.request.query).not.toHaveProperty("autoSaveOnly");
+    expect(builderCmsPayloadForLivePublication(asDraft, "published")).toEqual(
+      plan.payload,
+    );
+    expect(builderCmsPayloadForLivePublication(plan.payload, null)).toBe(
+      plan.payload,
+    );
+  });
+
+  it("lays an autosave's changes over the live entry's data", () => {
+    const plan = buildBuilderCmsExecutionPlan({
+      source: source(true, BUILDER_CMS_SAFE_WRITE_MODEL, {
+        writeMode: "stage_only",
+        pushMode: "autosave",
+        allowedWriteModes: ["autosave"],
+      }),
+      changeSet: approvedChangeSet(),
+      pushModeConfirmation: "autosave",
+    });
+    const request = plan.payload.request;
+    const live = { title: "Live title", handle: "live-handle", readTime: 3 };
+
+    const sent = builderCmsAutosaveRequestWithLiveData(request, live);
+    expect(sent.query).toMatchObject({ autoSaveOnly: "true" });
+    expect(sent.body.data).toEqual({
+      ...live,
+      ...(request.body.data as Record<string, unknown>),
+    });
+    expect(request.body.data).not.toHaveProperty("handle");
+    expect(
+      builderCmsAutosaveRequestWithLiveData(
+        { ...request, body: { data: { blocks: [] } } },
+        { title: "Live title", blocksString: "[]" },
+      ).body.data,
+    ).toEqual({ title: "Live title", blocks: [] });
+    expect(() => builderCmsAutosaveRequestWithLiveData(request, null)).toThrow(
+      "current fields",
+    );
+
+    const asDraft = builderCmsPayloadForLivePublication(plan.payload, "draft");
+    expect(builderCmsAutosaveRequestWithLiveData(asDraft.request, live)).toBe(
+      asDraft.request,
+    );
+  });
+
+  it("leaves non-unpublished saves alone when re-picking from live state", () => {
+    const plan = buildBuilderCmsExecutionPlan({
+      source: source(true, BUILDER_CMS_SAFE_WRITE_MODEL, {
+        writeMode: "publish_updates",
+        pushMode: "publish",
+        allowedWriteModes: ["autosave", "publish"],
+      }),
+      changeSet: approvedChangeSet(),
+      pushModeConfirmation: "publish",
+    });
+    expect(plan.payload.effect).toBe("update_in_place");
+    expect(builderCmsPayloadForLivePublication(plan.payload, "draft")).toBe(
+      plan.payload,
+    );
+  });
+
   it("keeps production-model title updates from changing Builder root names", () => {
     const plan = buildBuilderCmsExecutionPlan({
       source: source(true, "blog_article", {
@@ -267,7 +437,31 @@ describe("Builder CMS write adapter plan", () => {
     expect(plan.payload.request.body).not.toHaveProperty("name");
   });
 
-  it("repairs an existing safe-model entry name during a body-only PATCH", () => {
+  it.each([
+    ["autosave", "stage_only", "autosave"],
+    ["update_in_place", "publish_updates", "publish"],
+  ] as const)(
+    "keeps the safe-model entry name when an %s changes the title",
+    (effect, writeMode, pushMode) => {
+      const plan = buildBuilderCmsExecutionPlan({
+        source: source(true, BUILDER_CMS_SAFE_WRITE_MODEL, {
+          writeMode,
+          pushMode,
+          allowedWriteModes: ["autosave", "publish"],
+        }),
+        changeSet: approvedChangeSet(),
+        pushModeConfirmation: pushMode,
+      });
+
+      expect(plan.payload.effect).toBe(effect);
+      expect(plan.payload.request.body).toMatchObject({
+        data: { title: "New title" },
+      });
+      expect(plan.payload.request.body).not.toHaveProperty("name");
+    },
+  );
+
+  it("leaves a safe-model entry name alone during a body-only PATCH", () => {
     const plan = buildBuilderCmsExecutionPlan({
       source: source(true, BUILDER_CMS_SAFE_WRITE_MODEL, {
         writeMode: "publish_updates",
@@ -299,10 +493,10 @@ describe("Builder CMS write adapter plan", () => {
       path: `/api/v1/write/${BUILDER_CMS_SAFE_WRITE_MODEL}/builder-entry-1`,
       query: { triggerWebhooks: "true" },
       body: {
-        name: "Old title",
         data: { blocks: expect.any(Array) },
       },
     });
+    expect(plan.payload.request.body).not.toHaveProperty("name");
     expect(plan.payload.target.entryId).toBe("builder-entry-1");
   });
 
@@ -510,6 +704,106 @@ describe("Builder CMS write adapter plan", () => {
     });
   });
 
+  it("empties a date, image, reference or option cleared in Content", () => {
+    const builderSource = source(true, BUILDER_CMS_SAFE_WRITE_MODEL, {
+      builderModelFields: [
+        { name: "title", type: "string", required: true },
+        { name: "date", type: "date", required: false },
+        { name: "thumbnail", type: "file", required: false },
+        {
+          name: "author",
+          type: "reference",
+          model: "blog-author",
+          required: false,
+        },
+        {
+          name: "topic",
+          type: "string",
+          enum: ["Testing", "Web Development"],
+          required: false,
+        },
+        { name: "tags", type: "tags", required: false },
+      ],
+    });
+    const cleared = (name: string) => ({
+      propertyId: `${name}-property`,
+      propertyName: name,
+      localFieldKey: `${name}-property`,
+      sourceFieldKey: `data.${name}`,
+      currentValue: null,
+      proposedValue: null,
+      builderValueJson: "null",
+    });
+    const plan = buildBuilderCmsExecutionPlan({
+      source: { ...builderSource, rows: [] },
+      changeSet: {
+        ...approvedChangeSet(),
+        pushMode: "draft",
+        fieldChanges: [
+          ...approvedChangeSet().fieldChanges,
+          cleared("date"),
+          cleared("thumbnail"),
+          cleared("author"),
+          cleared("topic"),
+          cleared("tags"),
+        ],
+      },
+      pushModeConfirmation: "draft",
+    });
+
+    expect(plan).toMatchObject({
+      state: "ready",
+      payload: {
+        request: {
+          body: {
+            data: {
+              date: null,
+              thumbnail: null,
+              author: null,
+              topic: null,
+              tags: [],
+            },
+          },
+        },
+        safety: { blockers: [] },
+      },
+    });
+  });
+
+  it("saves a time without a zone as that time in UTC", () => {
+    const plan = buildBuilderCmsExecutionPlan({
+      source: {
+        ...source(true, BUILDER_CMS_SAFE_WRITE_MODEL, {
+          builderModelFields: [
+            { name: "title", type: "string", required: true },
+            { name: "date", type: "date", required: false },
+          ],
+        }),
+        rows: [],
+      },
+      changeSet: {
+        ...approvedChangeSet(),
+        pushMode: "draft",
+        fieldChanges: [
+          ...approvedChangeSet().fieldChanges,
+          {
+            propertyId: "date-property",
+            propertyName: "Date",
+            localFieldKey: "date-property",
+            sourceFieldKey: "data.date",
+            currentValue: null,
+            proposedValue: { start: "2026-11-23T17:00", includeTime: true },
+          },
+        ],
+      },
+      pushModeConfirmation: "draft",
+    });
+
+    expect(plan.payload.request.body).toMatchObject({
+      data: { date: Date.UTC(2026, 10, 23, 17) },
+    });
+  });
+
   it("passes through trimmed labels for free-form Builder Tags fields", () => {
     const plan = buildBuilderCmsExecutionPlan({
       source: {
@@ -634,7 +928,7 @@ describe("Builder CMS write adapter plan", () => {
     expect(plan.payload.request.body).not.toHaveProperty("data.topics");
   });
 
-  it("blocks safe-model creates when a required field is missing", () => {
+  it("creates a safe-model draft without the fields Builder needs to publish", () => {
     const plan = buildBuilderCmsExecutionPlan({
       source: {
         ...source(true, BUILDER_CMS_SAFE_WRITE_MODEL, {
@@ -652,6 +946,48 @@ describe("Builder CMS write adapter plan", () => {
       pushModeConfirmation: "draft",
     });
 
+    expect(plan.payload.effect).toBe("create_draft");
+    expect(plan.payload.safety.blockers).toEqual([]);
+    expect(plan.state).toBe("ready");
+    expect(plan.payload.request).toMatchObject({
+      method: "POST",
+      body: { published: "draft" },
+    });
+    expect(plan.payload.request.body.data).not.toHaveProperty("author");
+  });
+
+  it("still blocks publishing that draft while a required field is missing", () => {
+    const publishSource = source(true, BUILDER_CMS_SAFE_WRITE_MODEL, {
+      writeMode: "publish_updates",
+      pushMode: "publish",
+      allowedWriteModes: ["autosave", "publish"],
+      allowPublicationTransitions: true,
+      builderModelFields: [
+        { name: "title", type: "string", required: true },
+        { name: "author", type: "reference", required: true },
+      ],
+    });
+    expect(
+      buildBuilderCmsExecutionPlan({
+        source: { ...publishSource, rows: [] },
+        changeSet: { ...approvedChangeSet(), pushMode: "publish" },
+        pushModeConfirmation: "publish",
+        publicationTransition: "publish",
+      }).payload.effect,
+    ).toBe("create_draft");
+
+    publishSource.rows = publishSource.rows.map((row) => ({
+      ...row,
+      sourceValues: { "data.title": "Old title", published: "draft" },
+    }));
+    const plan = buildBuilderCmsExecutionPlan({
+      source: publishSource,
+      changeSet: { ...approvedChangeSet(), pushMode: "publish" },
+      pushModeConfirmation: "publish",
+      publicationTransition: "publish",
+    });
+
+    expect(plan.payload.effect).toBe("publish");
     expect(plan).toMatchObject({
       state: "blocked",
       payload: {
@@ -792,6 +1128,7 @@ describe("Builder CMS write adapter plan", () => {
         },
       },
     });
+    expect(plan.payload.request.body).not.toHaveProperty("name");
   });
 
   it("accepts reconciled required fields and a body hash when publishing a partial update", () => {
@@ -807,19 +1144,23 @@ describe("Builder CMS write adapter plan", () => {
         { name: "image", type: "image", required: true },
       ],
     });
-    builderSource.rows[0] = {
-      ...builderSource.rows[0]!,
-      sourceValues: {
-        "data.title": "Old title",
-        "data.author": {
-          "@type": "@builder.io/core:Reference",
-          id: "author-alice",
-          model: "author",
-        },
-        "data.image": "https://example.com/feature.jpg",
-        [BUILDER_CMS_BODY_BLOCKS_HASH_KEY]: "body-hash",
-      },
-    };
+    builderSource.rows = builderSource.rows.map((row, index) =>
+      index > 0
+        ? row
+        : {
+            ...row,
+            sourceValues: {
+              "data.title": "Old title",
+              "data.author": {
+                "@type": "@builder.io/core:Reference",
+                id: "author-alice",
+                model: "author",
+              },
+              "data.image": "https://example.com/feature.jpg",
+              [BUILDER_CMS_BODY_BLOCKS_HASH_KEY]: "body-hash",
+            },
+          },
+    );
 
     const plan = buildBuilderCmsExecutionPlan({
       source: builderSource,
@@ -911,6 +1252,144 @@ describe("Builder CMS write adapter plan", () => {
         },
       },
     });
+    expect(plan.payload.request.body).not.toHaveProperty("name");
+  });
+
+  it("publishes or unpublishes an entry with no field or body change", () => {
+    const transitionOnly = {
+      ...approvedChangeSet(),
+      kind: "metadata_update",
+      pushMode: "publish",
+      fieldChanges: [],
+    } satisfies ContentDatabaseSourceChangeSet;
+    const builderSource = source(true, BUILDER_CMS_SAFE_WRITE_MODEL, {
+      writeMode: "publish_updates",
+      pushMode: "publish",
+      allowedWriteModes: ["autosave", "publish"],
+      allowPublicationTransitions: true,
+    });
+    builderSource.rows = builderSource.rows.map((row, index) =>
+      index > 0
+        ? row
+        : {
+            ...row,
+            sourceValues: { "data.title": "Old title" },
+          },
+    );
+
+    for (const publicationTransition of ["publish", "unpublish"] as const) {
+      const plan = buildBuilderCmsExecutionPlan({
+        source: builderSource,
+        changeSet: {
+          ...transitionOnly,
+          stagedPublicationTransition: publicationTransition,
+        },
+        pushModeConfirmation: "publish",
+        publicationTransition,
+        confirmUnpublish: true,
+      });
+      expect(plan.payload.safety.blockers).toEqual([]);
+      expect(plan.state).toBe("ready");
+      expect(plan.payload.request.body.published).toBe(
+        publicationTransition === "publish" ? "published" : "draft",
+      );
+    }
+    expect(
+      buildBuilderCmsExecutionPlan({
+        source: builderSource,
+        changeSet: transitionOnly,
+        pushModeConfirmation: "publish",
+      }).payload.safety.blockers,
+    ).toContain("No Builder operations are available for this change.");
+  });
+
+  it("blocks a transition-only push once its staged pick is cleared or changed", () => {
+    const transitionOnly = {
+      ...approvedChangeSet(),
+      kind: "metadata_update",
+      pushMode: "publish",
+      fieldChanges: [],
+    } satisfies ContentDatabaseSourceChangeSet;
+    const builderSource = source(true, BUILDER_CMS_SAFE_WRITE_MODEL, {
+      writeMode: "publish_updates",
+      pushMode: "publish",
+      allowedWriteModes: ["autosave", "publish"],
+      allowPublicationTransitions: true,
+    });
+    builderSource.rows = builderSource.rows.map((row, index) =>
+      index > 0
+        ? row
+        : {
+            ...row,
+            sourceValues: { "data.title": "Old title" },
+          },
+    );
+
+    for (const staged of [undefined, "unpublish"] as const) {
+      const plan = buildBuilderCmsExecutionPlan({
+        source: builderSource,
+        changeSet: { ...transitionOnly, stagedPublicationTransition: staged },
+        pushModeConfirmation: "publish",
+        publicationTransition: "publish",
+      });
+      expect(plan.state).toBe("blocked");
+      expect(plan.payload.safety.blockers).toEqual([
+        "This push only sends a publish, and this entry has no publish staged.",
+      ]);
+    }
+    // A push with a field change still publishes on the review's own choice.
+    expect(
+      buildBuilderCmsExecutionPlan({
+        source: builderSource,
+        changeSet: approvedChangeSet(),
+        pushModeConfirmation: "publish",
+        publicationTransition: "publish",
+      }).payload.safety.blockers,
+    ).toEqual([]);
+  });
+
+  it("keeps a required reference the entry holds when a publish leaves it out", () => {
+    const builderSource = source(true, BUILDER_CMS_SAFE_WRITE_MODEL, {
+      writeMode: "publish_updates",
+      pushMode: "publish",
+      allowedWriteModes: ["autosave", "publish"],
+      allowPublicationTransitions: true,
+      builderModelFields: [
+        { name: "title", type: "string", required: true },
+        { name: "author", type: "reference", required: true },
+      ],
+    });
+    const withAuthor = (referenceId: string | null) => {
+      builderSource.rows = builderSource.rows.map((row, index) =>
+        index > 0
+          ? row
+          : {
+              ...row,
+              // Builder's read gives the reference's name; Content keeps its id.
+              sourceValues: {
+                "data.title": "Old title",
+                "data.author": "Alice Moore",
+                ...(referenceId
+                  ? { [builderCmsReferenceIdKey("data.author")]: referenceId }
+                  : {}),
+              },
+            },
+      );
+      return buildBuilderCmsExecutionPlan({
+        source: builderSource,
+        changeSet: { ...approvedChangeSet(), pushMode: "publish" },
+        pushModeConfirmation: "publish",
+        publicationTransition: "publish",
+      });
+    };
+
+    const held = withAuthor("author-alice");
+    expect(held.payload.safety.blockers).toEqual([]);
+    expect(held.state).toBe("ready");
+    expect(held.payload.request.body.data).not.toHaveProperty("author");
+    expect(withAuthor(null).payload.safety.blockers).toEqual([
+      "Required Builder field author is missing or invalid.",
+    ]);
   });
 
   it("encodes Builder write path segments", () => {
@@ -1121,7 +1600,7 @@ describe("Builder CMS write adapter plan", () => {
           liveWritesEnabled: true,
           dryRunOnly: true,
           blockers: [
-            `Live Builder writes are only allowed for ${BUILDER_CMS_SAFE_WRITE_MODEL}.`,
+            `Live Builder writes are only allowed for ${BUILDER_CMS_WRITABLE_MODELS_LABEL}.`,
           ],
         },
       },
@@ -1150,7 +1629,7 @@ describe("Builder CMS write adapter plan", () => {
         effect: "publish",
         safety: {
           blockers: [
-            `Live Builder writes are only allowed for ${BUILDER_CMS_SAFE_WRITE_MODEL}.`,
+            `Live Builder writes are only allowed for ${BUILDER_CMS_WRITABLE_MODELS_LABEL}.`,
           ],
         },
       },
@@ -1276,6 +1755,35 @@ describe("Builder CMS write adapter plan", () => {
     });
   });
 
+  it("names why a body diff could not become Builder blocks", () => {
+    const plan = buildBuilderCmsExecutionPlan({
+      source: source(true, BUILDER_CMS_SAFE_WRITE_MODEL),
+      changeSet: {
+        ...approvedChangeSet(),
+        kind: "body_update",
+        fieldChanges: [],
+        bodyChange: {
+          summary: "Body changed",
+          currentExcerpt: "Old",
+          proposedExcerpt: "New",
+          warnings: ["Unsupported Builder table attribute: table.header-row."],
+        },
+      },
+      pushModeConfirmation: "autosave",
+    });
+
+    expect(plan).toMatchObject({
+      state: "blocked",
+      payload: {
+        safety: {
+          blockers: expect.arrayContaining([
+            "Builder body diff could not be converted to Builder blocks: Unsupported Builder table attribute: table.header-row.",
+          ]),
+        },
+      },
+    });
+  });
+
   it("requires approved outbound changes", () => {
     expect(() =>
       buildBuilderCmsExecutionPlan({
@@ -1286,6 +1794,110 @@ describe("Builder CMS write adapter plan", () => {
         },
       }),
     ).toThrow(/Approve/);
+  });
+
+  it("records the reviewed Builder lastUpdated on the gate's target", () => {
+    const plan = buildBuilderCmsExecutionPlan({
+      source: source(true, BUILDER_CMS_SAFE_WRITE_MODEL),
+      changeSet: approvedChangeSet(),
+      pushModeConfirmation: "autosave",
+    });
+
+    expect(plan.payload.target.reviewedLastUpdated).toBe(
+      "2026-06-08T00:00:00.000Z",
+    );
+    expect(plan.payload.request.body).not.toHaveProperty("__write");
+  });
+
+  it("blocks an existing-entry write whose reviewed lastUpdated is unknown", () => {
+    const builderSource = source(true, BUILDER_CMS_SAFE_WRITE_MODEL);
+    builderSource.rows[0]!.lastSourceUpdatedAt = null;
+
+    const plan = buildBuilderCmsExecutionPlan({
+      source: builderSource,
+      changeSet: approvedChangeSet(),
+      pushModeConfirmation: "autosave",
+    });
+
+    expect(plan).toMatchObject({
+      state: "blocked",
+      payload: { target: { reviewedLastUpdated: null } },
+      lastError:
+        "Refresh this Builder entry before writing so its last update time can be checked.",
+    });
+  });
+
+  it("marks a gate stale when a refresh moved the entry's lastUpdated after review", () => {
+    const reviewed = buildBuilderCmsExecutionPlan({
+      source: source(true, BUILDER_CMS_SAFE_WRITE_MODEL),
+      changeSet: approvedChangeSet(),
+      pushModeConfirmation: "autosave",
+    });
+    const refreshedSource = source(true, BUILDER_CMS_SAFE_WRITE_MODEL);
+    refreshedSource.rows[0]!.lastSourceUpdatedAt = "2026-06-08T00:05:00.000Z";
+    const rebuilt = buildBuilderCmsExecutionPlan({
+      source: refreshedSource,
+      changeSet: approvedChangeSet(),
+      pushModeConfirmation: "autosave",
+    });
+
+    expect(
+      validateBuilderCmsExecutionDryRun({
+        storedPayload: reviewed.payload,
+        plan: rebuilt,
+        now: "2026-06-08T01:00:00.000Z",
+      }),
+    ).toMatchObject({
+      target: { reviewedLastUpdated: "2026-06-08T00:00:00.000Z" },
+      dryRun: {
+        status: "stale",
+        mismatches: [
+          "Builder entry changed since this change was reviewed. Refresh and review it again.",
+        ],
+      },
+    });
+  });
+
+  it("marks a gate stale when the body it was reviewed over is no longer empty", () => {
+    const bodyChange = {
+      summary: "Builder body blocks changed.",
+      currentExcerpt: null,
+      proposedExcerpt: "New",
+      currentHash: null,
+      proposedHash: "next-hash",
+      proposedContent: "New",
+      proposedBlocksJson: JSON.stringify([{ id: "text-1" }]),
+      sidecarsJson: "{}",
+      warnings: [],
+    };
+    const planFor = (change: ContentDatabaseSourceChangeSet["bodyChange"]) =>
+      buildBuilderCmsExecutionPlan({
+        source: source(true, BUILDER_CMS_SAFE_WRITE_MODEL),
+        changeSet: {
+          ...approvedChangeSet(),
+          kind: "body_update",
+          fieldChanges: [],
+          bodyChange: change,
+        },
+        pushModeConfirmation: "autosave",
+      });
+    const overNothing = planFor({ ...bodyChange, currentEmpty: true });
+    const overBody = planFor({ ...bodyChange, currentHash: "builder-hash" });
+    const mismatches = (
+      reviewed: ReturnType<typeof planFor>,
+      rebuilt: ReturnType<typeof planFor>,
+    ) =>
+      validateBuilderCmsExecutionDryRun({
+        storedPayload: reviewed.payload as unknown as Record<string, unknown>,
+        plan: rebuilt,
+        now: "2026-06-08T01:00:00.000Z",
+      }).dryRun?.mismatches;
+
+    expect(mismatches(overNothing, overBody)).toEqual([
+      "Builder body changed since this change was reviewed. Refresh and review it again.",
+    ]);
+    expect(mismatches(overNothing, overNothing)).toEqual([]);
+    expect(mismatches(overBody, overNothing)).toEqual([]);
   });
 
   it("validates a stored dry-run payload when it matches the rebuilt plan", () => {
@@ -1308,6 +1920,36 @@ describe("Builder CMS write adapter plan", () => {
         mismatches: [],
       },
     });
+  });
+
+  it("validates a stored autosave gate against a rebuilt draft save", () => {
+    const stored = buildBuilderCmsExecutionPlan({
+      source: source(false, BUILDER_CMS_SAFE_WRITE_MODEL),
+      changeSet: approvedChangeSet(),
+      pushModeConfirmation: "autosave",
+    });
+    const draftSource = source(false, BUILDER_CMS_SAFE_WRITE_MODEL);
+    const rebuilt = buildBuilderCmsExecutionPlan({
+      source: {
+        ...draftSource,
+        rows: draftSource.rows.map((row) => ({
+          ...row,
+          sourceValues: { published: "draft" },
+        })),
+      },
+      changeSet: approvedChangeSet(),
+      pushModeConfirmation: "autosave",
+    });
+    expect(stored.payload.effect).toBe("autosave");
+    expect(rebuilt.payload.effect).toBe("save_draft");
+
+    expect(
+      validateBuilderCmsExecutionDryRun({
+        storedPayload: stored.payload,
+        plan: rebuilt,
+        now: "2026-06-08T01:00:00.000Z",
+      }),
+    ).toMatchObject({ dryRun: { status: "validated", mismatches: [] } });
   });
 
   it("marks a stored dry-run payload stale when the request no longer matches", () => {
@@ -1340,6 +1982,36 @@ describe("Builder CMS write adapter plan", () => {
         ],
       },
     });
+  });
+
+  it("marks a stored autosave payload stale when its request has no query", () => {
+    const plan = buildBuilderCmsExecutionPlan({
+      source: source(false),
+      changeSet: approvedChangeSet(),
+      pushModeConfirmation: "autosave",
+    });
+    expect(plan.payload.effect).toBe("autosave");
+    const { query: _query, ...requestWithoutQuery } = plan.payload.request;
+
+    for (const request of [
+      requestWithoutQuery,
+      { ...requestWithoutQuery, query: null },
+    ]) {
+      expect(
+        validateBuilderCmsExecutionDryRun({
+          storedPayload: { ...plan.payload, request },
+          plan,
+          now: "2026-06-08T01:00:00.000Z",
+        }),
+      ).toMatchObject({
+        dryRun: {
+          status: "stale",
+          mismatches: [
+            "Stored Builder request no longer matches the approved change.",
+          ],
+        },
+      });
+    }
   });
 
   it("preserves stale stored payloads instead of self-healing them", () => {

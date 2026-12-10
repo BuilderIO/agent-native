@@ -28,10 +28,12 @@ import {
   type BuilderCmsSourceEntry,
 } from "./_builder-cms-source-adapter.js";
 import { lockDatabaseMemberships } from "./_database-membership-lock.js";
+import { assertOrdinaryPropertySetupAllowed } from "./_database-setup-mutation.js";
 import {
   resolveDatabaseForSourceMutation,
   serializeSourceField,
 } from "./_database-source-utils.js";
+import { assertNotGitHubSource } from "./_document-source.js";
 import { nextAppendPosition } from "./_position-utils.js";
 import { nanoid } from "./_property-utils.js";
 
@@ -344,12 +346,15 @@ export default defineAction({
       .optional()
       .describe("Stable source field key for stale field ID fallback"),
   }),
+  mcpTool: "search",
   run: async (
     args: AddContentDatabaseSourceFieldPropertyRequest,
   ): Promise<ContentDatabaseSourceFieldPropertyResponse> => {
     const database = await resolveDatabaseForSourceMutation(args);
     if (!database) throw new Error("Database not found.");
     await assertAccess("document", database.documentId, "editor");
+    // A source attached to Files can't give it a property either.
+    assertOrdinaryPropertySetupAllowed(database);
 
     const db = getDb();
     let [field] = await db
@@ -384,6 +389,7 @@ export default defineAction({
     if (!source) {
       throw new Error("Source field does not belong to this database.");
     }
+    assertNotGitHubSource(source);
     if (field.propertyId) {
       throw new Error("Source field is already mapped to a property.");
     }
@@ -391,15 +397,23 @@ export default defineAction({
       throw new Error("The title source field is already mapped to Name.");
     }
 
-    let federationRole: string | null = null;
+    let sourceMetadata: {
+      builderSpacePublicKey?: unknown;
+      connectionId?: unknown;
+      federation?: { role?: unknown };
+    } = {};
     try {
-      const parsed = JSON.parse(source.metadataJson ?? "{}") as {
-        federation?: { role?: string };
-      };
-      federationRole = parsed.federation?.role ?? null;
+      const parsed = JSON.parse(source.metadataJson ?? "{}") as unknown;
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        sourceMetadata = parsed as typeof sourceMetadata;
+      }
     } catch {
-      federationRole = null;
+      sourceMetadata = {};
     }
+    const federationRole =
+      typeof sourceMetadata.federation?.role === "string"
+        ? sourceMetadata.federation.role
+        : null;
     const isSecondary = federationRole === "secondary";
 
     const materializeProperty = (
@@ -674,9 +688,18 @@ export default defineAction({
 
       const builderRead = await readBuilderCmsContentEntries({
         model: source.sourceTable,
+        expectedSourceSpace:
+          typeof sourceMetadata.builderSpacePublicKey === "string"
+            ? sourceMetadata.builderSpacePublicKey
+            : undefined,
+        expectedSourceConnectionId:
+          typeof sourceMetadata.connectionId === "string"
+            ? sourceMetadata.connectionId
+            : undefined,
         fieldPaths: [field.sourceFieldKey],
         limit: Math.max(BUILDER_FIELD_REFRESH_MINIMUM_LIMIT, error.rowCount),
         offset: 0,
+        requireBoundOAuth: true,
       });
       if (builderRead.state !== "live") {
         throw new Error(

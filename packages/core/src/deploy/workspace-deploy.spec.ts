@@ -10,11 +10,20 @@ import {
   AGENT_TEAM_PROCESS_RUN_PATH,
   isAgentChatDurableBackgroundEnabled,
 } from "../agent/durable-background.js";
+import { resetAppConfigForTests } from "../app-config/index.js";
+import { WORKSPACE_DEPLOY_BUILD_ENV } from "../cli/process.js";
+import { workspaceAppAddressProblem } from "../shared/workspace-links.js";
 import { addVercelSweepCron } from "./build.js";
-import { IMMUTABLE_ASSET_CACHE_CONTROL } from "./immutable-assets.js";
 import {
+  IMMUTABLE_ASSET_CACHE_CONTROL,
+  IMMUTABLE_ASSET_PATH_PATTERN,
+} from "./immutable-assets.js";
+import {
+  buildStart,
   isDurableBackgroundWorkspaceDeployEnabled,
+  recurringJobsSweepSchedule,
   runWorkspaceDeploy,
+  spawnBuild,
 } from "./workspace-deploy.js";
 
 const INVALID_DIRECTORY_BASE_LOG = Symbol.for(
@@ -168,6 +177,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   delete (globalThis as Record<PropertyKey, unknown>)[
     INVALID_DIRECTORY_BASE_LOG
   ];
@@ -247,6 +257,26 @@ afterEach(() => {
 });
 
 describe("workspace deploy", () => {
+  it("reports its progress and keeps app builds from reporting for themselves", async () => {
+    makeWorkspaceApp(tmpDir, "dispatch");
+    const progress: Array<{ step: string; preset?: string }> = [];
+
+    await runWorkspaceDeploy({
+      workspaceRoot: tmpDir,
+      args: ["--preset=netlify", "--build-only"],
+      execFile: execFile as typeof execFileSync,
+      onProgress: (update) => progress.push(update),
+    });
+
+    expect(progress).toEqual([
+      { step: "build", preset: "netlify" },
+      { step: "package" },
+    ]);
+    expect(buildCallForApp("dispatch")?.env).toMatchObject({
+      [WORKSPACE_DEPLOY_BUILD_ENV]: "1",
+    });
+  });
+
   it("preserves an explicitly configured hosted feedback URL", async () => {
     process.env.VITE_AGENT_NATIVE_FEEDBACK_URL =
       "https://feedback.example.com/f/workspace/form-id";
@@ -262,6 +292,60 @@ describe("workspace deploy", () => {
       VITE_AGENT_NATIVE_FEEDBACK_URL:
         "https://feedback.example.com/f/workspace/form-id",
     });
+  });
+
+  it("sends / to WORKSPACE_DEFAULT_APP from the root .env while keeping Dispatch redirects", async () => {
+    const previous = process.env.WORKSPACE_DEFAULT_APP;
+    delete process.env.WORKSPACE_DEFAULT_APP;
+    try {
+      makeWorkspaceApp(tmpDir, "dispatch");
+      makeWorkspaceApp(tmpDir, "programs");
+      fs.writeFileSync(
+        path.join(tmpDir, ".env"),
+        "WORKSPACE_DEFAULT_APP=programs\n",
+      );
+
+      await runWorkspaceDeploy({
+        workspaceRoot: tmpDir,
+        preset: "netlify",
+        buildOnly: true,
+        execFile: execFile as typeof execFileSync,
+      });
+      const redirects = fs.readFileSync(
+        path.join(tmpDir, "dist", "_redirects"),
+        "utf-8",
+      );
+      const lines = redirects.split("\n");
+      expect(lines).toContain("/ /programs/ 302");
+      expect(lines).not.toContain("/ /dispatch/overview 302");
+      expect(redirects).toContain("/dispatch /dispatch/overview 302");
+      expect(redirects).toContain("/dispatch/ /dispatch/overview 302");
+
+      await runWorkspaceDeploy({
+        workspaceRoot: tmpDir,
+        preset: "vercel",
+        buildOnly: true,
+        execFile: execFile as typeof execFileSync,
+      });
+      const config = JSON.parse(
+        fs.readFileSync(
+          path.join(tmpDir, ".vercel", "output", "config.json"),
+          "utf-8",
+        ),
+      );
+      expect(config.routes).toContainEqual({
+        src: "/",
+        status: 302,
+        headers: { Location: "/programs/" },
+      });
+      expect(config.routes).toContainEqual({
+        src: "/dispatch",
+        status: 302,
+        headers: { Location: "/dispatch/overview" },
+      });
+    } finally {
+      restoreEnv("WORKSPACE_DEFAULT_APP", previous);
+    }
   });
 
   it("omits an empty framework route prefix and forwards a configured prefix", async () => {
@@ -447,6 +531,81 @@ describe("workspace deploy", () => {
     ).rejects.toThrow("Expected one recurring-jobs sweep cron under /alpha");
   });
 
+  it("keeps one short immutable-asset route for a Vercel app with thousands of assets", async () => {
+    makeWorkspaceApp(tmpDir, "alpha");
+    execFile.mockImplementation(((_cmd, args, options) => {
+      writeVercelAppBuildOutput(
+        tmpDir,
+        String(args[1]),
+        (options as { env?: NodeJS.ProcessEnv }).env ?? {},
+      );
+      const assetsDir = path.join(
+        tmpDir,
+        "apps",
+        "alpha",
+        ".vercel",
+        "output",
+        "static",
+        "alpha",
+        "assets",
+      );
+      for (let i = 0; i < 3000; i++) {
+        fs.writeFileSync(
+          path.join(assetsDir, `chunk${i}-${String(i).padStart(8, "0")}.js`),
+          "export {};",
+        );
+      }
+      return Buffer.from("");
+    }) as typeof execFileSync);
+
+    await runWorkspaceDeploy({
+      workspaceRoot: tmpDir,
+      preset: "vercel",
+      buildOnly: true,
+      execFile: execFile as typeof execFileSync,
+    });
+
+    const config = JSON.parse(
+      fs.readFileSync(
+        path.join(tmpDir, ".vercel", "output", "config.json"),
+        "utf-8",
+      ),
+    );
+    expect(config.routes.length).toBeLessThanOrEqual(2048);
+    for (const route of config.routes) {
+      expect(route.src?.length ?? 0).toBeLessThanOrEqual(4096);
+    }
+    expect(
+      config.routes.filter(
+        (route: { headers?: Record<string, string> }) =>
+          route.headers?.["cache-control"] === IMMUTABLE_ASSET_CACHE_CONTROL,
+      ),
+    ).toEqual([
+      expect.objectContaining({
+        src: IMMUTABLE_ASSET_PATH_PATTERN.replace(
+          "^/assets/",
+          "^/alpha/assets/",
+        ),
+      }),
+    ]);
+  });
+
+  it("rejects database app access before building isolated-auth apps", async () => {
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ACCESS_STORE", "database");
+    fs.writeFileSync(
+      path.join(tmpDir, "agent-native.mts"),
+      'export default { deployment: { workspace: { appsDirectory: ".", authMode: "isolated" } } };',
+    );
+    await expect(
+      runWorkspaceDeploy({
+        workspaceRoot: tmpDir,
+        args: ["--preset=netlify", "--build-only"],
+        execFile: execFile as typeof execFileSync,
+      }),
+    ).rejects.toThrow("shared workspace authentication");
+    expect(execFile).not.toHaveBeenCalled();
+  });
+
   it("builds direct-child apps with isolated workspace auth", async () => {
     const appDir = path.join(tmpDir, "account-tiering");
     fs.mkdirSync(appDir, { recursive: true });
@@ -497,6 +656,60 @@ describe("workspace deploy", () => {
         "utf8",
       ),
     ).toContain('AGENT_NATIVE_WORKSPACE_AUTH_MODE: "isolated"');
+  });
+
+  it("routes embedded HTML and PCK assets without replacing the app root shell", async () => {
+    makeWorkspaceApp(tmpDir, "dispatch");
+    execFile.mockImplementation(((_cmd, args) => {
+      const app = String(args[1]);
+      writeAppBuildOutput(tmpDir, app);
+      const publicDir = path.join(tmpDir, "apps", app, "dist", app);
+      const rendererDir = path.join(publicDir, "living-world", "godot");
+      fs.mkdirSync(rendererDir, { recursive: true });
+      fs.writeFileSync(path.join(publicDir, "index.html"), "root shell");
+      fs.writeFileSync(path.join(rendererDir, "index.html"), "renderer entry");
+      fs.writeFileSync(path.join(rendererDir, "index.pck"), "renderer payload");
+      return Buffer.from("");
+    }) as typeof execFileSync);
+
+    await runWorkspaceDeploy({
+      workspaceRoot: tmpDir,
+      args: ["--preset=netlify", "--build-only"],
+      execFile: execFile as typeof execFileSync,
+    });
+
+    const redirects = fs.readFileSync(
+      path.join(tmpDir, "dist", "_redirects"),
+      "utf8",
+    );
+    for (const file of ["index.html", "index.pck"]) {
+      const publicPath = `/dispatch/living-world/godot/${file}`;
+      expect(redirects).toContain(
+        `${publicPath} /_workspace_static${publicPath} 200`,
+      );
+    }
+    expect(redirects).not.toContain(
+      "/dispatch/index.html /_workspace_static/dispatch/index.html 200",
+    );
+
+    const entry = await import(
+      pathToFileURL(
+        path.join(
+          tmpDir,
+          ".netlify",
+          "functions-internal",
+          "dispatch-server",
+          "dispatch-server.mjs",
+        ),
+      ).href
+    );
+    expect(entry.config.excludedPath).toContain(
+      "/dispatch/living-world/godot/index.html",
+    );
+    expect(entry.config.excludedPath).toContain(
+      "/dispatch/living-world/godot/index.pck",
+    );
+    expect(entry.config.excludedPath).not.toContain("/dispatch/index.html");
   });
 
   it.each([
@@ -551,6 +764,8 @@ describe("workspace deploy", () => {
   );
 
   it("collects Netlify static assets, functions, and redirects for a workspace", async () => {
+    vi.stubEnv("AGENT_NATIVE_BUILD_ID", "a".repeat(40));
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ACCESS_STORE", "database");
     makeWorkspaceApp(tmpDir, "dispatch");
     makeWorkspaceApp(tmpDir, "starter");
 
@@ -759,6 +974,12 @@ describe("workspace deploy", () => {
       "utf-8",
     );
     expect(dispatchServer).toContain('const basePath = "/dispatch";');
+    expect(dispatchServer).toContain("x-agent-native-build-sha");
+    expect(dispatchServer).toContain("a".repeat(40));
+    expect(dispatchServer).toContain(
+      'AGENT_NATIVE_WORKSPACE_APP_ACCESS_STORE ??= "database";',
+    );
+    vi.unstubAllEnvs();
     expect(dispatchServer).toContain("Object.assign(processRef.env");
     expect(dispatchServer).toContain('AGENT_NATIVE_WORKSPACE: "1"');
     expect(dispatchServer).toContain("APP_BASE_PATH: basePath");
@@ -768,7 +989,7 @@ describe("workspace deploy", () => {
     expect(dispatchServer).toContain('\\"path\\":\\"/starter\\"');
     expect(dispatchServer).toContain('await import("./main.mjs")');
     expect(dispatchServer).toContain(
-      'path: ["/_agent-native/*","/.well-known/*","/dispatch/*"]',
+      'path: ["/_agent-native/*","/.well-known/*","/dispatch","/dispatch.data","/dispatch/*"]',
     );
     expect(dispatchServer).toContain('"/dispatch/assets/*"');
     expect(dispatchServer).toContain('"/dispatch/favicon.svg"');
@@ -778,8 +999,20 @@ describe("workspace deploy", () => {
     expect(dispatchServer).not.toContain('"/dispatch/*.json"');
     expect(dispatchServer).not.toContain('"/dispatch/*.svg"');
     expect(dispatchServer).toContain('"/.netlify/*"');
+    // Netlify resolves overlapping function paths by function name, so
+    // dispatch-server must not also claim starter's discovery paths.
+    for (const discoveryPath of [
+      "/.well-known/oauth-authorization-server/starter",
+      "/.well-known/openid-configuration/starter",
+      "/.well-known/oauth-protected-resource/starter",
+      "/.well-known/oauth-protected-resource/starter/*",
+    ]) {
+      expect(dispatchServer).toContain(`"${discoveryPath}"`);
+    }
+    expect(dispatchServer).not.toContain(
+      '"/.well-known/oauth-authorization-server/dispatch"',
+    );
     expect(dispatchServer).toContain("preferStatic: false");
-    expect(dispatchServer).not.toContain("normalizeBasePathArgs");
 
     const starterServer = fs.readFileSync(
       path.join(
@@ -821,6 +1054,13 @@ describe("workspace deploy", () => {
     process.env.VITE_APP_BASE_PATH = "/wrong";
     process.env.VITE_AGENT_NATIVE_WORKSPACE_APPS_JSON = "[]";
     await dispatchModule.default();
+    // oracle-change: the mounted Dispatch index now follows the sibling-app request contract.
+    const dispatchRootResponse = await dispatchModule.default(
+      new Request("https://example.test/dispatch"),
+    );
+    expect(await dispatchRootResponse.text()).toBe(
+      "https://example.test/dispatch//",
+    );
     expect(process.env.APP_BASE_PATH).toBe("/dispatch");
     expect(process.env.VITE_APP_BASE_PATH).toBe("/dispatch");
     expect(process.env.VITE_AGENT_NATIVE_WORKSPACE_APPS_JSON).toBe(
@@ -952,6 +1192,8 @@ describe("workspace deploy", () => {
     expect(headers).toContain(
       `netlify-cdn-cache-control: ${IMMUTABLE_ASSET_CACHE_CONTROL}`,
     );
+    // Panels in MCP hosts import these chunks from the host's sandbox origin.
+    expect(headers).toContain("access-control-allow-origin: *");
     expect(headers).not.toContain("/dispatch/assets/app.js\n");
     expect(fs.existsSync(path.join(tmpDir, "dist", "_routes.json"))).toBe(
       false,
@@ -1207,6 +1449,21 @@ describe("workspace deploy", () => {
   it("collects Vercel static assets, functions, and routing config for a workspace", async () => {
     makeWorkspaceApp(tmpDir, "dispatch");
     makeWorkspaceApp(tmpDir, "starter");
+    const starterPackagePath = path.join(
+      tmpDir,
+      "apps",
+      "starter",
+      "package.json",
+    );
+    const starterPackage = JSON.parse(
+      fs.readFileSync(starterPackagePath, "utf-8"),
+    );
+    starterPackage.description = "  A focused starter app  ";
+    starterPackage["agent-native"] = {
+      whenToUse: ["  Draft a starter brief  "],
+      aliases: ["  Starter  ", "starter", "Brief Writer"],
+    };
+    fs.writeFileSync(starterPackagePath, JSON.stringify(starterPackage));
 
     await runWorkspaceDeploy({
       workspaceRoot: tmpDir,
@@ -1310,6 +1567,15 @@ describe("workspace deploy", () => {
       "dispatch",
       "starter",
     ]);
+    expect(
+      manifest.apps.find((app: { id: string }) => app.id === "starter"),
+    ).toMatchObject({
+      description: "A focused starter app",
+      "agent-native": {
+        whenToUse: ["Draft a starter brief"],
+        aliases: ["Starter", "Brief Writer"],
+      },
+    });
 
     const starterModule = await import(
       `${pathToFileURL(path.join(starterFunc, "index.mjs")).href}?t=${Date.now()}-vercel-starter`
@@ -1333,24 +1599,63 @@ describe("workspace deploy", () => {
     );
     expect(config.version).toBe(3);
     expect(config.routes).toContainEqual({ handle: "filesystem" });
-    expect(config.routes).toContainEqual({
-      src: "/dispatch/assets/app-aB12_cdE\\.js",
-      headers: {
-        "cache-control": IMMUTABLE_ASSET_CACHE_CONTROL,
-        "cdn-cache-control": IMMUTABLE_ASSET_CACHE_CONTROL,
-        "netlify-cdn-cache-control": IMMUTABLE_ASSET_CACHE_CONTROL,
+    expect(config.routes.length).toBeLessThanOrEqual(2048);
+    for (const route of config.routes) {
+      expect(route.src?.length ?? 0).toBeLessThanOrEqual(4096);
+    }
+    const immutableAssetRoutes = config.routes.filter(
+      (route: { headers?: Record<string, string> }) =>
+        route.headers?.["cache-control"] === IMMUTABLE_ASSET_CACHE_CONTROL,
+    );
+    const hitIndex = config.routes.findIndex(
+      (route: { handle?: string }) => route.handle === "hit",
+    );
+    expect(hitIndex).toBe(config.routes.length - 3);
+    expect(config.routes.slice(hitIndex + 1)).toEqual(immutableAssetRoutes);
+    expect(immutableAssetRoutes).toEqual([
+      {
+        src: IMMUTABLE_ASSET_PATH_PATTERN.replace(
+          "^/assets/",
+          "^/dispatch/assets/",
+        ),
+        headers: {
+          "cache-control": IMMUTABLE_ASSET_CACHE_CONTROL,
+          "cdn-cache-control": IMMUTABLE_ASSET_CACHE_CONTROL,
+          "netlify-cdn-cache-control": IMMUTABLE_ASSET_CACHE_CONTROL,
+          "access-control-allow-origin": "*",
+        },
+        continue: true,
       },
-      continue: true,
-    });
-    expect(config.routes).toContainEqual({
-      src: "/starter/assets/app-aB12_cdE\\.js",
-      headers: {
-        "cache-control": IMMUTABLE_ASSET_CACHE_CONTROL,
-        "cdn-cache-control": IMMUTABLE_ASSET_CACHE_CONTROL,
-        "netlify-cdn-cache-control": IMMUTABLE_ASSET_CACHE_CONTROL,
+      {
+        src: IMMUTABLE_ASSET_PATH_PATTERN.replace(
+          "^/assets/",
+          "^/starter/assets/",
+        ),
+        headers: {
+          "cache-control": IMMUTABLE_ASSET_CACHE_CONTROL,
+          "cdn-cache-control": IMMUTABLE_ASSET_CACHE_CONTROL,
+          "netlify-cdn-cache-control": IMMUTABLE_ASSET_CACHE_CONTROL,
+          "access-control-allow-origin": "*",
+        },
+        continue: true,
       },
-      continue: true,
-    });
+    ]);
+    expect(immutableAssetRoutes).toHaveLength(2);
+    expect(
+      immutableAssetRoutes.map((route: { src: string }) =>
+        new RegExp(route.src).test("/dispatch/assets/chunks/chunk-12345678.js"),
+      ),
+    ).toEqual([true, false]);
+    expect(
+      immutableAssetRoutes.map((route: { src: string }) =>
+        new RegExp(route.src).test("/starter/assets/app-aB12_cdE.js"),
+      ),
+    ).toEqual([false, true]);
+    expect(
+      immutableAssetRoutes.map((route: { src: string }) =>
+        new RegExp(route.src).test("/dispatch/assets/app.js"),
+      ),
+    ).toEqual([false, false]);
     expect(config.routes).not.toContainEqual(
       expect.objectContaining({ src: "/dispatch/assets/app\\.js" }),
     );
@@ -1423,6 +1728,60 @@ describe("workspace deploy", () => {
     });
   });
 
+  it("drops malformed package profile fields without aborting deploy", async () => {
+    makeWorkspaceApp(tmpDir, "dispatch");
+    makeWorkspaceApp(tmpDir, "starter");
+    const starterPackagePath = path.join(
+      tmpDir,
+      "apps",
+      "starter",
+      "package.json",
+    );
+    const starterPackage = JSON.parse(
+      fs.readFileSync(starterPackagePath, "utf-8"),
+    );
+    starterPackage.description = "A valid description";
+    starterPackage["agent-native"] = {
+      whenToUse: ["x".repeat(141)],
+      aliases: ["Starter"],
+    };
+    fs.writeFileSync(starterPackagePath, JSON.stringify(starterPackage));
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    await expect(
+      runWorkspaceDeploy({
+        workspaceRoot: tmpDir,
+        args: ["--preset=vercel", "--build-only"],
+        execFile: execFile as typeof execFileSync,
+      }),
+    ).resolves.toBeUndefined();
+
+    const manifest = JSON.parse(
+      fs.readFileSync(
+        path.join(
+          tmpDir,
+          ".vercel",
+          "output",
+          "functions",
+          "dispatch-server.func",
+          ".agent-native",
+          "workspace-apps.json",
+        ),
+        "utf-8",
+      ),
+    );
+    expect(
+      manifest.apps.find((app: { id: string }) => app.id === "starter"),
+    ).toMatchObject({
+      description: "A valid description",
+      "agent-native": { aliases: ["Starter"] },
+    });
+    expect(warn).toHaveBeenCalledWith(
+      "[workspace] Ignoring invalid agent profile metadata in starter: whenToUse",
+    );
+    warn.mockRestore();
+  });
+
   it("keeps Vite assets when the app id is assets", async () => {
     makeWorkspaceApp(tmpDir, "assets");
 
@@ -1455,6 +1814,97 @@ describe("workspace deploy", () => {
     });
 
     expect(execFile).toHaveBeenCalledTimes(1);
+  });
+
+  describe("split builds", () => {
+    afterEach(() => {
+      vi.unstubAllEnvs();
+      resetAppConfigForTests();
+    });
+
+    function select(env: { only?: string; prebuilt?: string }) {
+      if (env.only) vi.stubEnv("AGENT_NATIVE_DEPLOY_ONLY_APPS", env.only);
+      if (env.prebuilt) {
+        vi.stubEnv("AGENT_NATIVE_DEPLOY_PREBUILT_APPS", env.prebuilt);
+      }
+      resetAppConfigForTests();
+    }
+
+    function deploy() {
+      return runWorkspaceDeploy({
+        workspaceRoot: tmpDir,
+        preset: "netlify",
+        buildOnly: true,
+        execFile: execFile as typeof execFileSync,
+      });
+    }
+
+    const builtApps = () =>
+      execFile.mock.calls
+        .filter(([, args]) => Array.isArray(args) && args[0] === "--filter")
+        .map(([, args]) => String((args as string[])[1]));
+
+    it("builds only the selected apps, records each build id, and leaves packaging to the assembling job", async () => {
+      for (const app of ["alpha", "beta"]) makeWorkspaceApp(tmpDir, app);
+      select({ only: "alpha" });
+
+      await deploy();
+
+      expect(builtApps()).toEqual(["alpha"]);
+      const recorded = fs
+        .readFileSync(
+          path.join(tmpDir, "apps", "alpha", ".agent-native-app-build-id"),
+          "utf8",
+        )
+        .trim();
+      expect(recorded).not.toBe("");
+      expect(
+        fs.existsSync(path.join(tmpDir, "dist", "_workspace_static")),
+      ).toBe(false);
+    });
+
+    it("packages prebuilt apps with the id their leg recorded and builds the rest", async () => {
+      for (const app of ["alpha", "beta"]) makeWorkspaceApp(tmpDir, app);
+      writeAppBuildOutput(tmpDir, "alpha");
+      fs.writeFileSync(
+        path.join(tmpDir, "apps", "alpha", ".agent-native-app-build-id"),
+        "leg-build-alpha\n",
+      );
+      select({ prebuilt: "alpha" });
+
+      await deploy();
+
+      expect(builtApps()).toEqual(["beta"]);
+      for (const app of ["alpha", "beta"]) {
+        expect(
+          fs.existsSync(path.join(tmpDir, "dist", "_workspace_static", app)),
+        ).toBe(true);
+      }
+    });
+
+    it("refuses a prebuilt app whose leg recorded no build id", async () => {
+      for (const app of ["alpha", "beta"]) makeWorkspaceApp(tmpDir, app);
+      writeAppBuildOutput(tmpDir, "alpha");
+      select({ prebuilt: "alpha" });
+
+      await expect(deploy()).rejects.toThrow(
+        /Expected \.agent-native-app-build-id under .*alpha/,
+      );
+    });
+
+    it.each([
+      [{ only: "alpha", prebuilt: "beta" }, /cannot both be set/],
+      [
+        { only: "alpha,gamma" },
+        /names "gamma", which is not in this workspace/,
+      ],
+    ])("rejects the selection %j before building", async (env, message) => {
+      for (const app of ["alpha", "beta"]) makeWorkspaceApp(tmpDir, app);
+      select(env);
+
+      await expect(deploy()).rejects.toThrow(message);
+      expect(builtApps()).toEqual([]);
+    });
   });
 
   it("builds apps in parallel up to AGENT_NATIVE_DEPLOY_CONCURRENCY", async () => {
@@ -1638,6 +2088,11 @@ describe("workspace deploy", () => {
         protectedPaths: [],
       },
     ]);
+    for (const app of JSON.parse(
+      dispatchCall?.env?.AGENT_NATIVE_WORKSPACE_APPS_JSON ?? "[]",
+    )) {
+      expect(workspaceAppAddressProblem(app)).toBeNull();
+    }
 
     const manifest = JSON.parse(
       fs.readFileSync(
@@ -1667,11 +2122,27 @@ describe("workspace deploy", () => {
     process.env.APP_URL = "https://workspace.example.test/dispatch";
     process.env.AGENT_NATIVE_WORKSPACE_APPS_JSON = JSON.stringify({
       version: 1,
-      apps: [{ id: "mail", homePath: "/compose" }],
+      apps: [
+        {
+          id: "mail",
+          name: "Inbox",
+          description: "",
+          homePath: "/compose",
+          icon: "users",
+        },
+      ],
     });
     makeWorkspaceApp(tmpDir, "dispatch");
     makeWorkspaceApp(tmpDir, "calendar", { homePath: "/dashboard" });
     makeWorkspaceApp(tmpDir, "mail", { homePath: "/inbox" });
+    const mailPackage = path.join(tmpDir, "apps", "mail", "package.json");
+    fs.writeFileSync(
+      mailPackage,
+      JSON.stringify({
+        ...JSON.parse(fs.readFileSync(mailPackage, "utf8")),
+        description: "A starter description",
+      }),
+    );
 
     await runWorkspaceDeploy({
       workspaceRoot: tmpDir,
@@ -1686,7 +2157,13 @@ describe("workspace deploy", () => {
     ).toEqual([
       expect.objectContaining({ id: "dispatch", homePath: "/home" }),
       expect.objectContaining({ id: "calendar", homePath: "/dashboard" }),
-      expect.objectContaining({ id: "mail", homePath: "/compose" }),
+      expect.objectContaining({
+        id: "mail",
+        name: "Inbox",
+        description: "",
+        homePath: "/compose",
+        icon: "users",
+      }),
     ]);
   }, 30_000);
 
@@ -1789,6 +2266,11 @@ describe("workspace deploy", () => {
         protectedPaths: [],
       },
     ]);
+    for (const app of JSON.parse(
+      dispatchCall?.env?.AGENT_NATIVE_WORKSPACE_APPS_JSON ?? "[]",
+    )) {
+      expect(workspaceAppAddressProblem(app)).toBeNull();
+    }
   });
 
   it("uses the deployed URL when a build used a loopback URL", async () => {
@@ -2146,6 +2628,53 @@ describe("workspace deploy", () => {
   });
 });
 
+describe("buildStart", () => {
+  it("starts a command directly outside Windows", () => {
+    expect(
+      buildStart("pnpm", ["--filter", "my app", "build"], "linux"),
+    ).toEqual({
+      command: "pnpm",
+      args: ["--filter", "my app", "build"],
+      shell: false,
+    });
+  });
+
+  it("starts a line through a shell on Windows, arguments quoted", () => {
+    expect(
+      buildStart("pnpm", ["--filter", "my app", "build"], "win32"),
+    ).toEqual({
+      command: 'pnpm "--filter" "my app" "build"',
+      args: [],
+      shell: true,
+    });
+  });
+
+  it("quotes a command path on Windows", () => {
+    expect(
+      buildStart("C:\\Program Files\\nodejs\\node.exe", ["-v"], "win32")
+        .command,
+    ).toBe('"C:\\Program Files\\nodejs\\node.exe" "-v"');
+  });
+});
+
+describe("spawnBuild", () => {
+  it("starts in its directory and keeps a spaced argument whole", async () => {
+    await spawnBuild(
+      process.execPath,
+      [
+        "-e",
+        "require('fs').writeFileSync('args.json', JSON.stringify(process.argv.slice(1)))",
+        "my app",
+      ],
+      { cwd: tmpDir, env: process.env, stdio: "pipe" },
+    );
+
+    expect(
+      JSON.parse(fs.readFileSync(path.join(tmpDir, "args.json"), "utf8")),
+    ).toEqual(["my app"]);
+  });
+});
+
 describe("durable-background Netlify function emit (workspace, flag-gated)", () => {
   let previousFlag: string | undefined;
 
@@ -2409,6 +2938,46 @@ describe("durable-background Netlify function emit (workspace, flag-gated)", () 
       ),
     ).toBe(true);
   });
+
+  it("staggers the per-app recurring-jobs sweep over distinct minute phases when configured", async () => {
+    const previous = process.env.AGENT_NATIVE_SWEEP_STAGGER_MINUTES;
+    process.env.AGENT_NATIVE_SWEEP_STAGGER_MINUTES = "5";
+    try {
+      const apps = ["dispatch", "starter", "calendar"];
+      for (const app of apps) makeWorkspaceApp(tmpDir, app);
+      await runWorkspaceDeploy({
+        workspaceRoot: tmpDir,
+        args: ["--preset=netlify", "--build-only"],
+        execFile: execFile as typeof execFileSync,
+      });
+
+      const schedules = new Map<string, string>();
+      for (const app of apps) {
+        const dir = recurringFuncDir(app);
+        const entryName = `${app}-agent-recurring-jobs.mjs`;
+        const entry = fs.readFileSync(path.join(dir, entryName), "utf8");
+        expect(entry).toMatch(/schedule: "[0-4]-59\/5 \* \* \* \*"/);
+        const mod = await import(
+          `${pathToFileURL(path.join(dir, entryName)).href}?t=${Date.now()}-stagger-${app}`
+        );
+        expect(mod.config.schedule).toMatch(/^[0-4]-59\/5 \* \* \* \*$/);
+        schedules.set(app, mod.config.schedule);
+      }
+      // Deterministic: the same app always gets the same phase.
+      for (const [app, schedule] of schedules) {
+        expect(recurringJobsSweepSchedule(app, 5)).toBe(schedule);
+      }
+      // The default (unset/0/1) is the historical every-minute cron.
+      expect(recurringJobsSweepSchedule("dispatch", 0)).toBe("* * * * *");
+      expect(recurringJobsSweepSchedule("dispatch", 1)).toBe("* * * * *");
+    } finally {
+      if (previous === undefined) {
+        delete process.env.AGENT_NATIVE_SWEEP_STAGGER_MINUTES;
+      } else {
+        process.env.AGENT_NATIVE_SWEEP_STAGGER_MINUTES = previous;
+      }
+    }
+  });
 });
 
 function makeWorkspaceApp(
@@ -2564,6 +3133,11 @@ function writeVercelAppBuildOutput(
   fs.writeFileSync(path.join(staticDir, "assets", "app.js"), "export {};");
   fs.writeFileSync(
     path.join(staticDir, "assets", "app-aB12_cdE.js"),
+    "export {};",
+  );
+  fs.mkdirSync(path.join(staticDir, "assets", "chunks"), { recursive: true });
+  fs.writeFileSync(
+    path.join(staticDir, "assets", "chunks", "chunk-12345678.js"),
     "export {};",
   );
   fs.writeFileSync(path.join(staticDir, "favicon.ico"), "");

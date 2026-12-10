@@ -11,7 +11,6 @@ import {
   loadActionsFromStaticRegistry,
   searchToolRegistry,
 } from "@agent-native/core/server";
-import { generateActionRegistryForProject } from "@agent-native/core/vite";
 import { describe, expect, it, vi } from "vitest";
 
 import { DASHBOARD_MUTATION_EXAMPLES } from "../../actions/dashboard-mutation-api";
@@ -42,8 +41,32 @@ vi.mock("@agent-native/core/server", async (importOriginal) => {
  * UNDERSTAND THE ASK rule plus the mutate-dashboard examples (~400t) replaced a
  * skill read on every small panel edit. Deleting the AGENTS.md skills list the
  * skills summary already carries paid back ~650t.
+ *
+ * 18,300 -> 18,750: the dbt Semantic Layer routing the answer-quality fix
+ * requires (AGENTS.md routing bullets and the dbt readiness guidance line, plus
+ * the query-dbt-semantic-metric, bigquery, find-data, and data-source-status
+ * descriptions that route to it), ~440t. Trimming it would remove the fix.
+ *
+ * 18,750 -> 18,850: the readiness and resume rules the review fixes made explicit
+ * (unknown is not disconnected, lookup recovery only under the same metric name,
+ * truncated warehouse reads still checked, cursor resumes for each recoverable
+ * status). Trimming the AGENTS routing bullet and the BigQuery and get-dbt-connection
+ * descriptions, which repeated data-querying, leaves ~55t over the last ratchet.
+ *
+ * 18,925 -> 18,955: the `environment` field on query-agent-native-analytics
+ * (~70t), so a usage read filters production or beta by the dashboards' own
+ * host rule instead of rebuilding it in SQL. Moving that rule's detail into
+ * data-querying and dropping the backend field's repeat of the health-check
+ * rule paid back ~40t.
+ *
+ * 18,950 -> 19,010: mutate-dashboard's `expectedUpdatedAt` and
+ * `idempotencyKey` (~60t), the fence and replay key external MCP clients must
+ * send. Its agent schema is also its MCP schema, so they cannot stay out of the
+ * in-app catalog; each carries one clause, and the protocol itself lives in the
+ * MCP instructions, which no in-app turn pays for.
  */
-const BASELINE_BUDGET_TOKENS = 18_300;
+// oracle-change: save-memory and delete-memory join the first-request tools so "remember this" works on the first turn
+const BASELINE_BUDGET_TOKENS = 19_460;
 
 /** An estimate: real tokenizers differ by model, and JSON runs 3 to 3.5. */
 const CHARS_PER_TOKEN = 3.5;
@@ -73,6 +96,8 @@ const LAZY_TOOLS = [
   "provider-api-request",
   "provider-corpus-job",
   "query-staged-dataset",
+  "query-dbt-semantic-metric",
+  "data-source-status",
   "update-dashboard",
   "compose-dashboard",
   "generate-chart",
@@ -96,7 +121,6 @@ const projectRoot = path.resolve(
   "../..",
 );
 
-generateActionRegistryForProject(projectRoot);
 const { default: actionsRegistry } = await import(
   `${pathToFileURL(path.join(projectRoot, ".generated/actions-registry.ts")).href}?cacheBust=${Date.now()}`
 );
@@ -358,9 +382,16 @@ describe("Analytics first-request baseline", () => {
   });
 
   it("leaves every dropped tool one tool-search away", () => {
-    const found = searchToolRegistry(leanRegistry, { names: LAZY_TOOLS });
+    const batches = Array.from(
+      { length: Math.ceil(LAZY_TOOLS.length / 20) },
+      (_, index) => LAZY_TOOLS.slice(index * 20, (index + 1) * 20),
+    );
     const callable = new Set(
-      found.results.filter((result) => result.callable).map((r) => r.name),
+      batches.flatMap((names) =>
+        searchToolRegistry(leanRegistry, { names })
+          .results.filter((result) => result.callable)
+          .map((result) => result.name),
+      ),
     );
 
     expect(LAZY_TOOLS.filter((name) => !callable.has(name))).toEqual([]);

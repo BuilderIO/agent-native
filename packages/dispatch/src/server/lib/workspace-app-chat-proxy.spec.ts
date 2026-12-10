@@ -1,16 +1,32 @@
+import { ActionContractError } from "@agent-native/core/action";
+import { getRequestContext } from "@agent-native/core/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   getSession: vi.fn(),
+  getRequestIdentityAuthenticatedAtMs: vi.fn(),
   getOrgContext: vi.fn(),
+  getAppProductionUrl: vi.fn(),
+  getForwardedRequestOrigin: vi.fn(),
+  resolveAppRuntimeUrl: vi.fn(),
   createWorkspaceSsoEmbedSession: vi.fn(),
   createGrantedDispatchMcpEmbedSession: vi.fn(),
+  createWorkspaceSsoEmbedSessionForWorkspaceAppChat: vi.fn(),
+  createGrantedDispatchMcpEmbedSessionForWorkspaceAppChat: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/server", async (importOriginal) => {
   const actual =
     await importOriginal<typeof import("@agent-native/core/server")>();
-  return { ...actual, getSession: mocks.getSession };
+  return {
+    ...actual,
+    getAppProductionUrl: mocks.getAppProductionUrl,
+    getForwardedRequestOrigin: mocks.getForwardedRequestOrigin,
+    getSession: mocks.getSession,
+    getRequestIdentityAuthenticatedAtMs:
+      mocks.getRequestIdentityAuthenticatedAtMs,
+    resolveAppRuntimeUrl: mocks.resolveAppRuntimeUrl,
+  };
 });
 
 vi.mock("@agent-native/core/org", () => ({
@@ -21,14 +37,24 @@ vi.mock("./mcp-gateway.js", () => ({
   createWorkspaceSsoEmbedSession: mocks.createWorkspaceSsoEmbedSession,
   createGrantedDispatchMcpEmbedSession:
     mocks.createGrantedDispatchMcpEmbedSession,
+  createWorkspaceSsoEmbedSessionForWorkspaceAppChat:
+    mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat,
+  createGrantedDispatchMcpEmbedSessionForWorkspaceAppChat:
+    mocks.createGrantedDispatchMcpEmbedSessionForWorkspaceAppChat,
 }));
 
 import {
   clearWorkspaceAppChatSessions,
+  exchangeEmbedStartUrl,
   createWorkspaceAppChatProxyHandler,
 } from "./workspace-app-chat-proxy.js";
 
+type WorkspaceAppChatProxyEvent = Parameters<
+  ReturnType<typeof createWorkspaceAppChatProxyHandler>
+>[0];
+
 const APP_ORIGIN = "https://analytics.agent-native.com";
+const WORKSPACE_ORIGIN = "https://beta.agent-workspace.builder.io";
 const START_URL = `${APP_ORIGIN}/_agent-native/embed/start?ticket=ticket-1`;
 
 function embedToken(expiresInSeconds = 3600): string {
@@ -45,7 +71,7 @@ function embedToken(expiresInSeconds = 3600): string {
 
 function proxyEvent(path: string, init: RequestInit = {}) {
   const url = new URL(`https://dispatch.agent-native.com${path}`);
-  return { url, req: new Request(url, init) };
+  return { url, req: new Request(url, init) } as WorkspaceAppChatProxyEvent;
 }
 
 function mountedProxyEvent(
@@ -58,7 +84,7 @@ function mountedProxyEvent(
     url,
     req: new Request(url, init),
     context: { _mountedPathname: mountedPath },
-  };
+  } as WorkspaceAppChatProxyEvent;
 }
 
 function stubFetch(
@@ -66,7 +92,11 @@ function stubFetch(
     url: string,
     init: RequestInit,
   ) => Response | Promise<Response>,
-  options: { token?: string; startStatus?: number } = {},
+  options: {
+    token?: string;
+    startStatus?: number;
+    redirectLocation?: (token: string) => string;
+  } = {},
 ) {
   return vi.fn(async (input: string | URL, init: RequestInit = {}) => {
     const url = String(input);
@@ -78,7 +108,9 @@ function stubFetch(
       return new Response("", {
         status: 302,
         headers: {
-          location: `/?embedded=1&__an_embed_token=${encodeURIComponent(token)}`,
+          location:
+            options.redirectLocation?.(token) ??
+            `/?embedded=1&__an_embed_token=${encodeURIComponent(token)}`,
         },
       });
     }
@@ -89,13 +121,53 @@ function stubFetch(
 describe("workspace app chat proxy", () => {
   beforeEach(() => {
     clearWorkspaceAppChatSessions();
+    mocks.getRequestIdentityAuthenticatedAtMs.mockReturnValue(1700000000000);
     mocks.getSession.mockResolvedValue({ email: "owner@example.com" });
     mocks.getOrgContext.mockResolvedValue({ orgId: "org-1" });
+    mocks.getAppProductionUrl.mockReturnValue(
+      "https://dispatch.agent-native.com",
+    );
+    mocks.getForwardedRequestOrigin.mockReturnValue(
+      "https://dispatch.agent-native.com",
+    );
+    mocks.resolveAppRuntimeUrl.mockReturnValue(
+      "https://workspace.agent-native.com/dispatch",
+    );
     mocks.createWorkspaceSsoEmbedSession.mockResolvedValue({
       startUrl: START_URL,
       app: "analytics",
     });
     mocks.createGrantedDispatchMcpEmbedSession.mockReset();
+    mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat.mockImplementation(
+      async (appId: string) => {
+        const result = await mocks.createWorkspaceSsoEmbedSession({
+          app: appId,
+          path: "/",
+          chrome: "minimal",
+        });
+        return {
+          token: embedToken(),
+          expiresAt: Date.now() + 3600000,
+          targetPath: "/",
+          appBaseUrl: new URL(result.startUrl).origin,
+        };
+      },
+    );
+    mocks.createGrantedDispatchMcpEmbedSessionForWorkspaceAppChat.mockImplementation(
+      async (appId: string) => {
+        const result = await mocks.createGrantedDispatchMcpEmbedSession({
+          app: appId,
+          path: "/",
+          chrome: "minimal",
+        });
+        return {
+          token: embedToken(),
+          expiresAt: Date.now() + 3600000,
+          targetPath: "/",
+          appBaseUrl: new URL(result.startUrl).origin,
+        };
+      },
+    );
     vi.spyOn(console, "warn").mockImplementation(() => undefined);
   });
 
@@ -118,13 +190,217 @@ describe("workspace app chat proxy", () => {
 
     expect(response.status).toBe(200);
     const chatCall = (fetchImpl as unknown as ReturnType<typeof vi.fn>).mock
-      .calls[1];
+      .calls[0];
     expect(chatCall[0]).toBe(`${APP_ORIGIN}/_agent-native/agent-chat`);
     const headers = chatCall[1].headers as Headers;
     expect(headers.get("authorization")).toMatch(/^Bearer /);
-    expect(headers.get("x-agent-native-embed-target")).toBe("/");
+    expect(headers.get("x-agent-native-embed-target")).toBeNull();
     expect(headers.get("x-agent-native-csrf")).toBe("1");
     expect(headers.get("cookie")).toBeNull();
+  });
+
+  it("forwards chat through the Workspace app mount returned by embed exchange", async () => {
+    const appId = "customer-ticket-triage";
+    const appBaseUrl = `${WORKSPACE_ORIGIN}/dispatch/apps/${appId}`;
+    mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat.mockResolvedValue({
+      token: embedToken(),
+      expiresAt: Date.now() + 3600000,
+      targetPath: "/",
+      appBaseUrl,
+    });
+    const fetchImpl = stubFetch(() => new Response("ok", { status: 200 }), {
+      redirectLocation: (token) =>
+        `/dispatch/apps/${appId}/?embedded=1&__an_embed_token=${encodeURIComponent(token)}`,
+    });
+    const handler = createWorkspaceAppChatProxyHandler({ fetchImpl });
+
+    const response = await handler(
+      proxyEvent(`/_agent-native/workspace-app-chat/${appId}`, {
+        method: "POST",
+        body: JSON.stringify({ messages: [] }),
+        headers: { "content-type": "application/json" },
+      }),
+    );
+
+    expect(response.status).toBe(200);
+    const chatCall = (fetchImpl as unknown as ReturnType<typeof vi.fn>).mock
+      .calls[0];
+    expect(chatCall[0]).toBe(`${appBaseUrl}/_agent-native/agent-chat`);
+    expect(
+      (chatCall[1].headers as Headers).get("x-agent-native-embed-target"),
+    ).toBeNull();
+  });
+
+  it.each([
+    [
+      "a sibling app",
+      "/dispatch/apps/other-app/?__an_embed_token=token",
+      "outside its app mount",
+    ],
+    [
+      "encoded traversal",
+      "/dispatch/apps/customer-ticket-triage%2F..%2Fother-app/?__an_embed_token=token",
+      "outside its app mount",
+    ],
+    [
+      "another origin",
+      "https://attacker.example/?__an_embed_token=token",
+      "untrusted origin",
+    ],
+  ])(
+    "keeps document exchange from sending an embed token to %s",
+    async (_name, location, error) => {
+      const fetchImpl = stubFetch(() => new Response("unexpected"), {
+        redirectLocation: () => location,
+      });
+      await expect(
+        exchangeEmbedStartUrl(
+          `${WORKSPACE_ORIGIN}/dispatch/_agent-native/embed/start?ticket=ticket-1`,
+          `${WORKSPACE_ORIGIN}/dispatch/apps/customer-ticket-triage`,
+          fetchImpl,
+        ),
+      ).rejects.toThrow(error);
+      expect(fetchImpl).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it("allows an encoded app mount when the redirect preserves that mount", async () => {
+    const appId = "customer-ticket-triage";
+    const appBaseUrl = `${WORKSPACE_ORIGIN}/dispatch/apps/customer%20ticket-triage`;
+    mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat.mockResolvedValue({
+      token: embedToken(),
+      expiresAt: Date.now() + 3600000,
+      targetPath: "/",
+      appBaseUrl,
+    });
+    const fetchImpl = stubFetch(() => new Response("ok", { status: 200 }), {
+      redirectLocation: (token) =>
+        `/dispatch/apps/customer%20ticket-triage/?embedded=1&__an_embed_token=${encodeURIComponent(token)}`,
+    });
+    const handler = createWorkspaceAppChatProxyHandler({ fetchImpl });
+
+    const response = await handler(
+      proxyEvent(`/_agent-native/workspace-app-chat/${appId}`, {
+        method: "POST",
+      }),
+    );
+
+    expect(response.status).toBe(200);
+    const chatCall = fetchImpl.mock.calls[0];
+    expect(chatCall[0]).toBe(`${appBaseUrl}/_agent-native/agent-chat`);
+  });
+
+  it("preserves a configured request origin for both embed-session signing paths", async () => {
+    const requestOrigin = "https://dispatch.agent-native.com";
+    mocks.createWorkspaceSsoEmbedSession.mockImplementation(async () => {
+      expect(getRequestContext()?.requestOrigin).toBe(requestOrigin);
+      throw new Error("Workspace sign-in is not configured for this app.");
+    });
+    mocks.createGrantedDispatchMcpEmbedSession.mockImplementation(async () => {
+      expect(getRequestContext()?.requestOrigin).toBe(requestOrigin);
+      return { startUrl: START_URL, app: "analytics" };
+    });
+    const handler = createWorkspaceAppChatProxyHandler({
+      fetchImpl: stubFetch(() => new Response("ok", { status: 200 })),
+    });
+
+    const response = await handler(
+      proxyEvent("/_agent-native/workspace-app-chat/analytics"),
+    );
+
+    expect(response.status).toBe(200);
+    expect(mocks.getForwardedRequestOrigin).toHaveBeenCalledTimes(1);
+    expect(mocks.createGrantedDispatchMcpEmbedSession).toHaveBeenCalledTimes(1);
+  });
+
+  it("accepts a request origin from the configured runtime URL", async () => {
+    const runtimeOrigin = "https://workspace.agent-native.com";
+    mocks.getForwardedRequestOrigin.mockReturnValue(runtimeOrigin);
+    const observedOrigins: string[] = [];
+    mocks.createWorkspaceSsoEmbedSession.mockImplementation(async () => {
+      observedOrigins.push(getRequestContext()?.requestOrigin ?? "");
+      return { startUrl: START_URL, app: "analytics" };
+    });
+    const handler = createWorkspaceAppChatProxyHandler({
+      fetchImpl: stubFetch(() => new Response("ok", { status: 200 })),
+    });
+
+    const response = await handler(
+      proxyEvent("/_agent-native/workspace-app-chat/analytics"),
+    );
+
+    expect(response.status).toBe(200);
+    expect(observedOrigins).toEqual([runtimeOrigin]);
+  });
+
+  it("ignores untrusted forwarded origins for context and session caching", async () => {
+    mocks.getSession.mockResolvedValue({
+      email: "owner@example.com",
+      token: "verified-session",
+    });
+    const requestOrigins = [
+      "https://attacker-one.example",
+      "https://attacker-two.example",
+    ];
+    const observedOrigins: string[] = [];
+    mocks.getForwardedRequestOrigin
+      .mockReturnValueOnce(requestOrigins[0])
+      .mockReturnValueOnce(requestOrigins[1]);
+    mocks.createWorkspaceSsoEmbedSession.mockImplementation(async () => {
+      observedOrigins.push(getRequestContext()?.requestOrigin ?? "");
+      return { startUrl: START_URL, app: "analytics" };
+    });
+    const handler = createWorkspaceAppChatProxyHandler({
+      fetchImpl: stubFetch(() => new Response("ok", { status: 200 })),
+    });
+    const send = () =>
+      handler(proxyEvent("/_agent-native/workspace-app-chat/analytics"));
+
+    await send();
+    await send();
+
+    expect(observedOrigins).toEqual(["https://dispatch.agent-native.com"]);
+    expect(mocks.createWorkspaceSsoEmbedSession).toHaveBeenCalledTimes(1);
+  });
+
+  it("uses a valid runtime origin when the configured production URL is invalid", async () => {
+    mocks.getAppProductionUrl.mockReturnValue("not-a-url");
+    mocks.getForwardedRequestOrigin.mockReturnValue("https://attacker.example");
+    const observedOrigins: string[] = [];
+    mocks.createWorkspaceSsoEmbedSession.mockImplementation(async () => {
+      observedOrigins.push(getRequestContext()?.requestOrigin ?? "");
+      return { startUrl: START_URL, app: "analytics" };
+    });
+    const handler = createWorkspaceAppChatProxyHandler({
+      fetchImpl: stubFetch(() => new Response("ok", { status: 200 })),
+    });
+
+    const response = await handler(
+      proxyEvent("/_agent-native/workspace-app-chat/analytics"),
+    );
+
+    expect(response.status).toBe(200);
+    expect(observedOrigins).toEqual(["https://workspace.agent-native.com"]);
+  });
+
+  it("returns a JSON error when no trusted origin is configured", async () => {
+    mocks.getAppProductionUrl.mockReturnValue("not-a-url");
+    mocks.resolveAppRuntimeUrl.mockReturnValue(undefined);
+    mocks.getForwardedRequestOrigin.mockReturnValue("https://attacker.example");
+    const handler = createWorkspaceAppChatProxyHandler({
+      fetchImpl: stubFetch(() => new Response("ok", { status: 200 })),
+    });
+
+    const response = await handler(
+      proxyEvent("/_agent-native/workspace-app-chat/analytics"),
+    );
+
+    expect(response.status).toBe(502);
+    await expect(response.json()).resolves.toMatchObject({
+      error: expect.stringContaining(
+        "Configured application origin is invalid.",
+      ),
+    });
   });
 
   it("forwards agent-chat sub-paths and query strings unchanged", async () => {
@@ -138,7 +414,7 @@ describe("workspace app chat proxy", () => {
     );
 
     const chatCall = (fetchImpl as unknown as ReturnType<typeof vi.fn>).mock
-      .calls[1];
+      .calls[0];
     expect(chatCall[0]).toBe(
       `${APP_ORIGIN}/_agent-native/agent-chat/runs/active?threadId=t-1`,
     );
@@ -157,7 +433,7 @@ describe("workspace app chat proxy", () => {
 
     expect(response.status).toBe(200);
     const chatCall = (fetchImpl as unknown as ReturnType<typeof vi.fn>).mock
-      .calls[1];
+      .calls[0];
     expect(chatCall[0]).toBe(`${APP_ORIGIN}/_agent-native/agent-chat/mode`);
   });
 
@@ -197,6 +473,34 @@ describe("workspace app chat proxy", () => {
     const second = await reader.read();
     expect(new TextDecoder().decode(second.value)).toBe("second");
     expect((await reader.read()).done).toBe(true);
+  });
+
+  it("returns the workspace domain conflict without trying the app grant", async () => {
+    const message = "Workspace organization domain is unavailable.";
+    mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat.mockRejectedValue(
+      new ActionContractError(message, {
+        errorCode: "workspace_organization_domain_unavailable",
+        statusCode: 409,
+      }),
+    );
+    const fetchImpl = stubFetch(() => new Response("ok", { status: 200 }));
+    const handler = createWorkspaceAppChatProxyHandler({ fetchImpl });
+
+    const response = await handler(
+      proxyEvent("/_agent-native/workspace-app-chat/analytics", {
+        method: "POST",
+      }),
+    );
+
+    expect(response.status).toBe(409);
+    expect(await response.json()).toEqual({
+      error: message,
+      errorCode: "workspace_organization_domain_unavailable",
+    });
+    expect(
+      mocks.createGrantedDispatchMcpEmbedSessionForWorkspaceAppChat,
+    ).not.toHaveBeenCalled();
+    expect(fetchImpl).not.toHaveBeenCalled();
   });
 
   it("falls back to the Dispatch app-grant mint before giving up", async () => {
@@ -243,22 +547,11 @@ describe("workspace app chat proxy", () => {
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 
-  it("reports an error when the app rejects the embed ticket exchange", async () => {
-    const fetchImpl = stubFetch(() => new Response("ok", { status: 200 }), {
-      startStatus: 401,
-    });
-    const handler = createWorkspaceAppChatProxyHandler({ fetchImpl });
-
-    const response = await handler(
-      proxyEvent("/_agent-native/workspace-app-chat/analytics", {
-        method: "POST",
-      }),
-    );
-
-    expect(response.status).toBe(502);
-    expect(((await response.json()) as { error: string }).error).toContain(
-      "status 401",
-    );
+  it("retains rejection of a document ticket exchange denied by the app", async () => {
+    const fetchImpl = stubFetch(() => new Response("ok"), { startStatus: 401 });
+    await expect(
+      exchangeEmbedStartUrl(START_URL, APP_ORIGIN, fetchImpl),
+    ).rejects.toThrow("status 401");
   });
 
   it("reports an error when the app's server is unreachable", async () => {
@@ -307,6 +600,10 @@ describe("workspace app chat proxy", () => {
   });
 
   it("reuses one app session across requests and re-mints after a rejection", async () => {
+    mocks.getSession.mockResolvedValue({
+      email: "owner@example.com",
+      token: "verified-session",
+    });
     const chatStatuses = [200, 401, 200];
     let call = 0;
     const fetchImpl = stubFetch(
@@ -328,10 +625,98 @@ describe("workspace app chat proxy", () => {
     expect(mocks.createWorkspaceSsoEmbedSession).toHaveBeenCalledTimes(2);
   });
 
+  it("does not retain token-less sessions, even when authentication timestamps repeat", async () => {
+    mocks.getSession.mockResolvedValue({ email: "owner@example.com" });
+    const handler = createWorkspaceAppChatProxyHandler({
+      fetchImpl: stubFetch(() => new Response("ok")),
+    });
+    for (let i = 0; i < 3; i++) {
+      expect(
+        (
+          await handler(
+            proxyEvent("/_agent-native/workspace-app-chat/analytics/mode"),
+          )
+        ).status,
+      ).toBe(200);
+    }
+    expect(
+      mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat,
+    ).toHaveBeenCalledTimes(3);
+  });
+
+  it("bounds retained sessions and evicts the oldest when the cache fills", async () => {
+    const handler = createWorkspaceAppChatProxyHandler({
+      fetchImpl: stubFetch(() => new Response("ok")),
+    });
+    const send = async (token: string) => {
+      mocks.getSession.mockResolvedValue({ email: "owner@example.com", token });
+      expect(
+        (
+          await handler(
+            proxyEvent("/_agent-native/workspace-app-chat/analytics/mode"),
+          )
+        ).status,
+      ).toBe(200);
+    };
+    for (let i = 0; i < 129; i++) await send(`verified-session-${i}`);
+    expect(
+      mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat,
+    ).toHaveBeenCalledTimes(129);
+    await send("verified-session-128");
+    expect(
+      mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat,
+    ).toHaveBeenCalledTimes(129);
+    await send("verified-session-0");
+    expect(
+      mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat,
+    ).toHaveBeenCalledTimes(130);
+  });
+
+  it("sweeps expired entries before evicting a live session", async () => {
+    let now = 1800000000000;
+    vi.spyOn(Date, "now").mockImplementation(() => now);
+    const handler = createWorkspaceAppChatProxyHandler({
+      fetchImpl: stubFetch(() => new Response("ok")),
+    });
+    const send = async (token: string) => {
+      mocks.getSession.mockResolvedValue({ email: "owner@example.com", token });
+      expect(
+        (
+          await handler(
+            proxyEvent("/_agent-native/workspace-app-chat/analytics/mode"),
+          )
+        ).status,
+      ).toBe(200);
+    };
+    await send("oldest-live");
+    mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat.mockResolvedValueOnce(
+      {
+        appBaseUrl: APP_ORIGIN,
+        token: embedToken(301),
+        expiresAt: now + 301000,
+      },
+    );
+    await send("short-lived");
+    for (let i = 0; i < 126; i++) await send(`other-live-${i}`);
+    now += 302000;
+    await send("new-live");
+    await send("oldest-live");
+    expect(
+      mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat,
+    ).toHaveBeenCalledTimes(129);
+    await send("short-lived");
+    expect(
+      mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat,
+    ).toHaveBeenCalledTimes(130);
+  });
+
   it("refuses an embed token with no readable expiry rather than guessing one", async () => {
-    const fetchImpl = stubFetch(() => new Response("ok", { status: 200 }), {
+    mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat.mockResolvedValue({
+      appBaseUrl: APP_ORIGIN,
+      expiresAt: Date.now() + 3600000,
       token: `${Buffer.from(JSON.stringify({ ownerEmail: "o@e.com" })).toString("base64url")}.sig`,
     });
+    const fetchImpl = stubFetch(() => new Response("ok", { status: 200 }));
     const handler = createWorkspaceAppChatProxyHandler({ fetchImpl });
 
     const response = await handler(
@@ -345,4 +730,125 @@ describe("workspace app chat proxy", () => {
       "no usable expiry",
     );
   });
+  it("does not expose the server-held chat credential or request a browser embed redirect", async () => {
+    const token = embedToken();
+    mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat.mockResolvedValue({
+      token,
+      expiresAt: Date.now() + 3600000,
+      appBaseUrl: APP_ORIGIN,
+      targetPath: "/",
+    });
+    const fetchImpl = vi.fn(
+      async () =>
+        new Response("ok", { headers: { "set-cookie": `chat=${token}` } }),
+    );
+    const response = await createWorkspaceAppChatProxyHandler({ fetchImpl })(
+      proxyEvent("/_agent-native/workspace-app-chat/analytics/mode"),
+    );
+    expect(response.status).toBe(200);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(fetchImpl.mock.calls[0][0]).toBe(
+      `${APP_ORIGIN}/_agent-native/agent-chat/mode`,
+    );
+    expect(response.headers.get("set-cookie")).toBeNull();
+    expect(response.headers.get("location")).toBeNull();
+    expect(await response.text()).toBe("ok");
+  });
+
+  it("does not reuse a cached grant after re-authentication", async () => {
+    const fetchImpl = stubFetch(() => new Response("ok"));
+    const handler = createWorkspaceAppChatProxyHandler({ fetchImpl });
+    expect(
+      (
+        await handler(
+          proxyEvent("/_agent-native/workspace-app-chat/analytics/mode"),
+        )
+      ).status,
+    ).toBe(200);
+    mocks.getRequestIdentityAuthenticatedAtMs.mockReturnValue(1700000001000);
+    expect(
+      (
+        await handler(
+          proxyEvent("/_agent-native/workspace-app-chat/analytics/mode"),
+        )
+      ).status,
+    ).toBe(200);
+    expect(
+      mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat,
+    ).toHaveBeenCalledTimes(2);
+  });
+
+  it("refuses chat when the authenticated identity has no sign-in provenance", async () => {
+    mocks.getSession.mockResolvedValue({ email: "owner@example.com" });
+    mocks.getRequestIdentityAuthenticatedAtMs.mockReturnValue(undefined);
+    const fetchImpl = vi.fn();
+    const response = await createWorkspaceAppChatProxyHandler({ fetchImpl })(
+      proxyEvent("/_agent-native/workspace-app-chat/analytics/mode"),
+    );
+    expect(response.status).toBe(401);
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(
+      mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat,
+    ).not.toHaveBeenCalled();
+    expect(
+      mocks.createGrantedDispatchMcpEmbedSessionForWorkspaceAppChat,
+    ).not.toHaveBeenCalled();
+  });
+  it("reuses a stable verified session despite per-request authentication timestamps, then isolates re-login", async () => {
+    mocks.getSession.mockResolvedValue({
+      email: "owner@example.com",
+      token: "verified-session-one",
+    });
+    const fetchImpl = stubFetch(() => new Response("ok"));
+    const handler = createWorkspaceAppChatProxyHandler({ fetchImpl });
+    const request = () =>
+      handler(proxyEvent("/_agent-native/workspace-app-chat/analytics/mode"));
+    expect((await request()).status).toBe(200);
+    mocks.getRequestIdentityAuthenticatedAtMs.mockReturnValue(1700000001000);
+    expect((await request()).status).toBe(200);
+    expect(
+      mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat,
+    ).toHaveBeenCalledTimes(1);
+    mocks.getSession.mockResolvedValue({
+      email: "owner@example.com",
+      token: "verified-session-two",
+    });
+    expect((await request()).status).toBe(200);
+    expect(
+      mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat,
+    ).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    Object.assign(new Error("Refused"), { status: 401 }),
+    Object.assign(new Error("Refused"), { status: 403 }),
+    Object.assign(new Error("Refused"), { statusCode: 403 }),
+    Object.assign(new Error("Refused"), {
+      name: "TargetMcpAuthenticationRejectedError",
+    }),
+  ])(
+    "never retries a refused private mint through an app grant: %o",
+    async (refusal) => {
+      mocks.createWorkspaceSsoEmbedSessionForWorkspaceAppChat.mockRejectedValue(
+        refusal,
+      );
+      mocks.createGrantedDispatchMcpEmbedSessionForWorkspaceAppChat.mockResolvedValue(
+        {
+          token: embedToken(),
+          expiresAt: Date.now() + 3600000,
+          appBaseUrl: APP_ORIGIN,
+          targetPath: "/",
+        },
+      );
+      const fetchImpl = stubFetch(() => new Response("ok"));
+      const response = await createWorkspaceAppChatProxyHandler({ fetchImpl })(
+        proxyEvent("/_agent-native/workspace-app-chat/analytics/mode"),
+      );
+      expect(response.status).toBe(502);
+      expect(
+        mocks.createGrantedDispatchMcpEmbedSessionForWorkspaceAppChat,
+      ).not.toHaveBeenCalled();
+      expect(fetchImpl).not.toHaveBeenCalled();
+    },
+  );
 });

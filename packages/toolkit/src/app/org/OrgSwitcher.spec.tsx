@@ -2,6 +2,7 @@
 
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => {
@@ -52,6 +53,8 @@ vi.mock("@agent-native/core/client/org", () => ({
   useCreateOrg: () => mocks.createOrg,
   useJoinByDomain: () => mocks.joinByDomain,
   useOrg: mocks.useOrg,
+  // The workspace menu header reads the member count through this hook.
+  useOrgMembers: () => ({ data: { totalCount: 3 }, isLoading: false }),
   useSwitchOrg: (options?: {
     onPersisted?: (orgId: string | null) => void;
   }) => {
@@ -359,8 +362,8 @@ describe("OrgSwitcher (account menu)", () => {
     expect(button.parentElement?.className).not.toContain("flex-1");
     expect(button.textContent).toBe("BL");
     expect(button.getAttribute("title")).toBeNull();
-    // The tooltip and the menu both target this one button. Anything
-    // rendered between the menu trigger and the button eats the click.
+    // The menu trigger stays on the button while the tooltip anchors to its
+    // wrapper, so each popper owns a separate ref target.
     expect(button.getAttribute("aria-haspopup")).toBe("menu");
 
     act(() => {
@@ -443,6 +446,48 @@ describe("OrgSwitcher (account menu)", () => {
       expect(menu.querySelectorAll('[role="separator"]').length).toBe(2);
     },
   );
+
+  it("renders an app-owned menu header above the organizations without adding a menu item", () => {
+    mocks.useOrg.mockReturnValue({ data: ownerOrg, isLoading: false });
+
+    render(<OrgSwitcher menuHeader={<span>Acme · 12 members</span>} />);
+    const menu = openMenu();
+    const header = menu.querySelector("[data-org-switcher-menu-header]");
+
+    expect(header?.textContent).toBe("Acme · 12 members");
+    expect(header?.closest('[role="menuitem"]')).toBeNull();
+    const position = header?.compareDocumentPosition(findItem("Acme")) ?? 0;
+    expect(position & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(menuItemLabels()[0]).toBe("Acme");
+  });
+
+  it("renders no header wrapper when no menu header is passed", () => {
+    mocks.useOrg.mockReturnValue({ data: ownerOrg, isLoading: false });
+
+    render(<OrgSwitcher />);
+
+    expect(
+      openMenu().querySelector("[data-org-switcher-menu-header]"),
+    ).toBeNull();
+  });
+
+  it("keeps the workspace URL as a direct link in the account menu", () => {
+    const workspaceUrl = "https://agent-workspace.builder.io";
+    mocks.useOrg.mockReturnValue({
+      data: { ...ownerOrg, workspaceUrl },
+      isLoading: false,
+    });
+
+    render(<OrgSwitcher />);
+    const menu = openMenu();
+    const link = menu.querySelector<HTMLAnchorElement>(
+      'a[href="https://agent-workspace.builder.io"]',
+    );
+
+    expect(link).not.toBeNull();
+    expect(link?.textContent).toContain("Your workspace");
+    expect(link?.getAttribute("target")).toBeNull();
+  });
 
   it.each([
     { period: "daily", label: "Default daily limit" },
@@ -568,6 +613,35 @@ describe("OrgSwitcher (account menu)", () => {
         'button[aria-label*="Your Builder credits are used up"]',
       ),
     ).not.toBeNull();
+  });
+
+  it("reads no credit balance and shows no meter where commercial surfaces are hidden", () => {
+    vi.stubGlobal("__AGENT_NATIVE_APP_CONFIG__", {
+      billing: { commercialSurfaces: "hide" },
+    });
+    mocks.useOrg.mockReturnValue({ data: ownerOrg, isLoading: false });
+    mocks.useActionQuery.mockReturnValue({
+      data: {
+        state: { kind: "exhausted" },
+        period: "monthly",
+        balance: 0,
+        quota: { period: "monthly", limit: 500, used: 500, remaining: 0 },
+      },
+      isError: false,
+    });
+
+    try {
+      render(<BuilderCreditNotice compact showAtLimitOnly />);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+
+    expect(container.querySelector("button")).toBeNull();
+    expect(mocks.useActionQuery).not.toHaveBeenCalledWith(
+      "get-builder-credit-status",
+      expect.anything(),
+      expect.anything(),
+    );
   });
 
   it("preserves supported fractional Builder credits", () => {
@@ -941,6 +1015,49 @@ describe("OrgSwitcher (account menu)", () => {
     );
   });
 
+  it("hides Create organization when organization creation is closed", () => {
+    mocks.useOrg.mockReturnValue({
+      data: {
+        ...ownerOrg,
+        access: { signup: "invited", orgCreation: "closed" },
+      },
+      isLoading: false,
+    });
+
+    render(<OrgSwitcher />);
+    const menu = openMenu();
+
+    expect(menuItemLabels()).toEqual([
+      "Acme",
+      "Globex",
+      expect.stringMatching(/^Settings(⌘,|Ctrl\+,)$/),
+      "Usage",
+      "Log out",
+    ]);
+    for (const group of menu.querySelectorAll('[role="group"]')) {
+      expect(group.childElementCount).toBeGreaterThan(0);
+    }
+    expect(menu.querySelectorAll('[role="separator"]').length).toBe(2);
+  });
+
+  it("keeps the workspace link when organization creation is closed", () => {
+    const workspaceUrl = "https://agent-workspace.builder.io";
+    mocks.useOrg.mockReturnValue({
+      data: {
+        ...ownerOrg,
+        workspaceUrl,
+        access: { signup: "invited", orgCreation: "closed" },
+      },
+      isLoading: false,
+    });
+
+    render(<OrgSwitcher />);
+    const menu = openMenu();
+
+    expect(menu.querySelector(`a[href="${workspaceUrl}"]`)).not.toBeNull();
+    expect(menuItemLabels()).not.toContain("Create organization");
+  });
+
   it("hides Get apps and extensions unless the app passes utility links", () => {
     mocks.useOrg.mockReturnValue({ data: ownerOrg, isLoading: false });
 
@@ -1069,6 +1186,34 @@ describe("OrgSwitcher (account menu)", () => {
     );
     expect(menuItemLabels()).toContain("Turn off demo mode");
     expect(document.body.textContent).not.toContain("anonymous@builder.io");
+  });
+
+  it("allows another log out attempt when local cleanup fails", async () => {
+    const { registerSignOutCleanup } =
+      await import("@agent-native/core/client/sign-out");
+    const cleanup = vi.fn().mockRejectedValue(new Error("storage unavailable"));
+    const notify = vi.spyOn(toast, "error").mockImplementation(() => "error");
+    const unregister = registerSignOutCleanup(cleanup);
+    mocks.useOrg.mockReturnValue({ data: ownerOrg, isLoading: false });
+    try {
+      render(<OrgSwitcher />);
+      openMenu();
+      await act(async () => {
+        findItem("Log out").click();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+      expect(findItem("Log out").getAttribute("data-disabled")).toBeNull();
+      await act(async () => {
+        findItem("Log out").click();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+      expect(cleanup).toHaveBeenCalledTimes(2);
+      expect(notify).toHaveBeenCalledTimes(2);
+      // oracle-change: the missing key now resolves to the localized error; retry and cleanup assertions stay fixed.
+      expect(notify).toHaveBeenCalledWith("Log out failed");
+    } finally {
+      unregister();
+    }
   });
 
   it("reloads after a failed log out without returning to sign-in", async () => {

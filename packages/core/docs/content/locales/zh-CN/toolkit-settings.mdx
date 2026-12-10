@@ -27,7 +27,7 @@ description: "每个应用都提供一个可搜索的设置页面，包含相同
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------- |
 | 账户     | 个人资料（`profile`）、偏好设置（`preferences`）、安全（`security`）                                                                       | 所有人         |
 | 连接     | 集成（`integrations`，其中 Builder 的页面为 `integrations/builder`）、API 密钥（`api-keys`）                                               | 所有人         |
-| 代理     | 模型（`model`）、说明（`instructions`）、记忆（`memory`）、技能（`skills`）、文件（`files`）、子代理（`sub-agents`）                       | 所有人         |
+| 代理     | 模型（`model`）、审批（`approvals`）、说明（`instructions`）、记忆（`memory`）、技能（`skills`）、文件（`files`）、子代理（`sub-agents`）  | 所有人         |
 | 组织     | 常规（`org`）、成员（`members`）、用量（`usage`）                                                                                          | 所有人         |
 | 组织     | 身份验证（`auth`）、应用（`apps`）、基础设施（`infra`）、审计日志（`audit`）                                                               | 所有者和管理员 |
 | 应用名称 | 常规（`app`）、通知（`notifications`）、自动化（`automations`）、频道（`channels`）、MCP 服务器（`mcp`）、创意上下文（`creative-context`） | 所有人         |
@@ -171,6 +171,12 @@ buildSettingsRoute("model", null, { anchor: "limits" }); // /settings/model#limi
 
 所有者和管理员优先使用组织的提供方密钥和 Builder.io 连接，自己的作为备用；成员优先使用自己的。保存密钥时，所有者和管理员默认保存为组织级，也可以选择**个人**；成员保存为个人。
 
+### 从你自己的界面连接 Builder.io {#builder-connect-flow}
+
+`@agent-native/toolkit/app/settings` 中的 `useBuilderStatus` 和 `useBuilderConnectFlow` 可以让应用在自己的界面上放置 Builder.io 连接按钮。`useBuilderStatus` 返回是否已配置连接；`useBuilderConnectFlow` 返回 `start()`，调用后会打开连接弹窗。
+
+除非需要指定某个确切的连接，否则调用 `start()` 时不要传 `scope`。服务器会根据角色，按照上表进行选择：所有者和管理员为组织连接，成员为个人连接。所有者或管理员传入 `scope: "personal"` 会被拒绝。在每个用户都拥有单人组织的应用中，每个用户都是所有者，因此省略 `scope`，每个用户的连接就会成为其组织的连接。
+
 ## UX 标准 {#ux-standard}
 
 - 持久设置放在“设置”中。代理侧栏应链接到相应页面，而不是在侧栏内直接渲染设置。
@@ -184,6 +190,8 @@ buildSettingsRoute("model", null, { anchor: "limits" }); // /settings/model#limi
 Agent-Native 为符合条件的开源用途采用 OpenAI 官方的 Sign in with ChatGPT 令牌共享流程。该流程授权本地应用使用已登录用户的 ChatGPT 方案，向 OpenAI 的公开 Responses API 发出符合条件的请求。它不会授予应用访问用户 ChatGPT 对话或历史记录的权限。
 
 ChatGPT 方案实验室功能默认关闭。要使用此功能，请前往**设置 → 实验室**开启。个人在本地运行开源应用无需申请合作伙伴批准，也无需预先配置客户端 ID：OpenAI 会在首次登录时签发客户端 ID，应用会将其与该 ChatGPT 账户关联并在之后复用。
+
+访问 ChatGPT 方案需要使用个人账户。在本地开发时，请在首次登录前设置 `access.autoCreateDefaultOrg: false`，以免应用为该账户创建默认组织。如果账户已经属于某个组织，请使用个人账户访问 ChatGPT 方案。
 
 此流程需要 OAuth 通过用户设备上的环回地址 `127.0.0.1` 接收 HTTP 回调，因此不适用于远程托管的应用；`localhost` 也不能替代 `127.0.0.1`。托管在 `*.agent-native.com` 上的网站无法使用此流程。需要合作伙伴批准的是托管应用的运营方，可通过 OpenAI 的[意向申请表](https://openai.com/form/sign-in-with-chatgpt-interest)申请。
 

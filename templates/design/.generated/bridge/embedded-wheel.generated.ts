@@ -25,7 +25,90 @@ export const embeddedWheelBridgeScript: string = `"use strict";
     var lastShiftKey = false;
     var lastAltKey = false;
     var freezeStyle = null;
-    function syncEditingSafetyStyle() {
+    var pendingWheels = [];
+    var wheelAwaitingHost = false;
+    var wheelReadTimer = null;
+    var wheelSeq = 0;
+    var hostAnswersWheels = false;
+    var pendingAnimationCheck = null;
+    var awaitingParsedDocument = false;
+    var refreshFrozenAnimations = false;
+    var frozenAnimationTargets = /* @__PURE__ */ new Set();
+    var frozenAnimationSlots = /* @__PURE__ */ new Set();
+    function managedAnimationNames(rules, names) {
+      for (var i = 0; i < rules.length; i++) {
+        var rule = rules[i];
+        if (rule.type === CSSRule.KEYFRAMES_RULE)
+          names.add(rule.name);
+        else if (rule.type === CSSRule.STYLE_RULE) {
+          for (var name of rule.style.animationName.split(","))
+            if (name.trim() && name.trim() !== "none") names.add(name.trim());
+        } else if ("cssRules" in rule)
+          managedAnimationNames(rule.cssRules, names);
+      }
+    }
+    function animationTargetSelector(element) {
+      var parts = [];
+      for (var current = element; current.parentElement; current = current.parentElement) {
+        var index = 1;
+        for (var sibling = current.previousElementSibling; sibling; sibling = sibling.previousElementSibling)
+          index++;
+        parts.unshift("*:nth-child(" + index + ")");
+      }
+      return ":root" + (parts.length ? ">" + parts.join(">") : "");
+    }
+    var managedNamesCache = null;
+    function managedNames() {
+      if (managedNamesCache) return managedNamesCache;
+      var managed = /* @__PURE__ */ new Set();
+      var styles = document.querySelectorAll("style[data-agent-native-motion]");
+      for (var i = 0; i < styles.length; i++) {
+        var sheet = styles[i].sheet;
+        if (sheet) managedAnimationNames(sheet.cssRules, managed);
+      }
+      managedNamesCache = managed;
+      return managed;
+    }
+    function animationSafetyRules() {
+      managedNamesCache = null;
+      var managed = managedNames();
+      var output = "";
+      var inspected = /* @__PURE__ */ new Set();
+      frozenAnimationTargets.clear();
+      frozenAnimationSlots.clear();
+      for (var animation of document.getAnimations()) {
+        if (!(animation instanceof CSSAnimation)) continue;
+        var effect = animation.effect;
+        if (!effect || !effect.target) continue;
+        var target = effect.target;
+        if (!target.isConnected || target.getRootNode() !== document || target.closest("[data-agent-native-edit-overlay]"))
+          continue;
+        var pseudo = effect.pseudoElement;
+        var selector = animationTargetSelector(target) + (pseudo || "");
+        if (inspected.has(selector)) continue;
+        inspected.add(selector);
+        var style = getComputedStyle(target, pseudo);
+        var names = style.animationName.split(",");
+        var iterations = style.animationIterationCount.split(",");
+        var durations = style.animationDuration.split(",");
+        var suppressed = names.map(function(name, index) {
+          return managed.has(name.trim()) || iterations[index % iterations.length].trim() === "infinite";
+        });
+        if (!suppressed.some(function(value) {
+          return value;
+        }))
+          continue;
+        frozenAnimationTargets.add(target);
+        frozenAnimationSlots.add(selector);
+        output += selector + "{animation-name:" + names.map(function(name, index) {
+          return suppressed[index] ? "none" : name;
+        }).join(",") + "!important;animation-duration:" + names.map(function(_name, index) {
+          return suppressed[index] ? "0s" : durations[index % durations.length];
+        }).join(",") + "!important}";
+      }
+      return output;
+    }
+    function syncEditingSafetyStyle(discover = true) {
       var currentStyle = freezeStyle || document.querySelector(
         "style[data-agent-native-editing-safety-style]"
       );
@@ -34,18 +117,158 @@ export const embeddedWheelBridgeScript: string = `"use strict";
           currentStyle.parentNode.removeChild(currentStyle);
         }
         freezeStyle = null;
+        frozenAnimationTargets.clear();
+        frozenAnimationSlots.clear();
         return;
       }
-      if (currentStyle && currentStyle.isConnected) {
-        freezeStyle = currentStyle;
-        return;
-      }
-      freezeStyle = document.createElement("style");
+      freezeStyle = currentStyle || document.createElement("style");
       freezeStyle.setAttribute("data-agent-native-editing-safety-style", "");
-      freezeStyle.textContent = "html,body{animation:none!important;transition:none!important;scroll-behavior:auto!important}body *:not([data-agent-native-edit-overlay]):not([data-agent-native-edit-overlay] *){animation:none!important;transition:none!important;scroll-behavior:auto!important}body *:not([data-agent-native-edit-overlay]):not([data-agent-native-edit-overlay] *)::before,body *:not([data-agent-native-edit-overlay]):not([data-agent-native-edit-overlay] *)::after{animation:none!important;transition:none!important}";
-      (document.head || document.documentElement).appendChild(freezeStyle);
+      var css = "html,body{transition:none!important;scroll-behavior:auto!important}body *:not([data-agent-native-edit-overlay]):not([data-agent-native-edit-overlay] *){transition:none!important;scroll-behavior:auto!important}body *:not([data-agent-native-edit-overlay]):not([data-agent-native-edit-overlay] *)::before,body *:not([data-agent-native-edit-overlay]):not([data-agent-native-edit-overlay] *)::after{transition:none!important}";
+      var hasFrozenAnimationRules = frozenAnimationTargets.size > 0 || (freezeStyle.textContent || "").indexOf("animation-name:") !== -1;
+      var sheet = freezeStyle.sheet;
+      var disableForRead = !!(sheet && hasFrozenAnimationRules);
+      if (disableForRead && sheet) sheet.disabled = true;
+      try {
+        if (discover) css += animationSafetyRules();
+        if (freezeStyle.textContent !== css) freezeStyle.textContent = css;
+        if (!freezeStyle.isConnected) document.head.appendChild(freezeStyle);
+      } finally {
+        if (disableForRead && sheet) {
+          sheet.disabled = false;
+        }
+      }
     }
-    syncEditingSafetyStyle();
+    function checkAnimationsAfterLayout(refreshFrozen) {
+      if (!editingSafetyEnabled) return;
+      refreshFrozenAnimations || (refreshFrozenAnimations = refreshFrozen);
+      if (pendingAnimationCheck || awaitingParsedDocument) return;
+      if (document.readyState === "loading") {
+        awaitingParsedDocument = true;
+        document.addEventListener("readystatechange", function parsed() {
+          if (document.readyState === "loading") return;
+          document.removeEventListener("readystatechange", parsed);
+          awaitingParsedDocument = false;
+          checkAnimationsAfterLayout(false);
+        });
+        return;
+      }
+      if (typeof ResizeObserver === "undefined") {
+        refreshFrozenAnimations = false;
+        syncEditingSafetyStyle();
+        return;
+      }
+      pendingAnimationCheck = new ResizeObserver(function() {
+        pendingAnimationCheck?.disconnect();
+        pendingAnimationCheck = null;
+        var refresh = refreshFrozenAnimations;
+        refreshFrozenAnimations = false;
+        if (editingSafetyEnabled && (refresh || document.getAnimations().some(function(animation) {
+          return animation instanceof CSSAnimation;
+        })))
+          syncEditingSafetyStyle();
+      });
+      pendingAnimationCheck.observe(document.documentElement);
+    }
+    function refreshEditingSafety() {
+      if (document.readyState === "loading") {
+        syncEditingSafetyStyle(false);
+        checkAnimationsAfterLayout(true);
+      } else {
+        syncEditingSafetyStyle();
+      }
+    }
+    refreshEditingSafety();
+    function inlineAnimationDeclarations(value) {
+      return (value || "").split(";").filter(function(declaration) {
+        return /^\\s*(?:--[\\w-]+|(?:-webkit-)?animation(?:-[\\w-]+)?)\\s*:/.test(
+          declaration
+        );
+      }).join(";");
+    }
+    function containsFrozenAnimationTarget(root) {
+      return Array.from(frozenAnimationTargets).some(function(element) {
+        return root.contains(element);
+      });
+    }
+    new MutationObserver(function(records) {
+      if (!editingSafetyEnabled) return;
+      for (var record of records) {
+        var target = record.target instanceof Element ? record.target : record.target.parentElement;
+        var style = target && target.closest("style");
+        if (style) {
+          if (style !== freezeStyle) {
+            managedNamesCache = null;
+            checkAnimationsAfterLayout(true);
+          }
+          continue;
+        }
+        if (!target || target.closest("[data-agent-native-edit-overlay]"))
+          continue;
+        if (record.type === "attributes") {
+          if (record.attributeName === "style") {
+            if (inlineAnimationDeclarations(record.oldValue) !== inlineAnimationDeclarations(target.getAttribute("style"))) {
+              checkAnimationsAfterLayout(true);
+            }
+          } else {
+            checkAnimationsAfterLayout(containsFrozenAnimationTarget(target));
+          }
+          continue;
+        }
+        if (containsFrozenAnimationTarget(target)) {
+          checkAnimationsAfterLayout(true);
+          continue;
+        }
+        if (freezeStyle && Array.from(record.removedNodes).includes(freezeStyle)) {
+          checkAnimationsAfterLayout(true);
+        }
+        for (var node of [...record.addedNodes, ...record.removedNodes]) {
+          if (!(node instanceof Element) || node === freezeStyle || node.hasAttribute("data-agent-native-edit-overlay"))
+            continue;
+          var hasStyle = node.matches("style") || !!node.querySelector("style");
+          if (hasStyle) managedNamesCache = null;
+          checkAnimationsAfterLayout(
+            hasStyle || containsFrozenAnimationTarget(node)
+          );
+        }
+      }
+    }).observe(document.documentElement, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class", "style"],
+      attributeOldValue: true
+    });
+    window.addEventListener("resize", function() {
+      checkAnimationsAfterLayout(true);
+    });
+    document.addEventListener(
+      "animationstart",
+      function(event) {
+        var target = event.target;
+        if (!editingSafetyEnabled || !(target instanceof Element) || frozenAnimationSlots.has(
+          animationTargetSelector(target) + (event.pseudoElement || "")
+        ))
+          return;
+        var style = getComputedStyle(target, event.pseudoElement || null);
+        var iterations = style.animationIterationCount.split(",");
+        var managed = managedNames();
+        if (style.animationName.split(",").some(function(name, index) {
+          return managed.has(name.trim()) || iterations[index % iterations.length].trim() === "infinite";
+        }))
+          checkAnimationsAfterLayout(true);
+      },
+      true
+    );
+    document.addEventListener(
+      "load",
+      function(event) {
+        if (!(event.target instanceof HTMLLinkElement)) return;
+        managedNamesCache = null;
+        checkAnimationsAfterLayout(true);
+      },
+      true
+    );
     function clamp(value, limit) {
       var number = Number(value) || 0;
       if (number > limit) return limit;
@@ -67,21 +290,95 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       if (!target || !target.closest) return;
       if (target.closest("a[href], area[href]")) stopNativeInteraction(e);
     }
-    function postToParent(message) {
-      try {
-        window.parent.postMessage(message, "*");
-      } catch {
+    var reportedBridgeFailures = {};
+    function reportBridgeFailure(operation, error) {
+      if (reportedBridgeFailures[operation]) return;
+      reportedBridgeFailures[operation] = true;
+      if (typeof console !== "undefined" && typeof console.warn === "function") {
+        console.warn(
+          "[design-embedded-wheel-bridge] " + operation + " failed:",
+          error
+        );
       }
+    }
+    function isExpectedPointerCaptureError(error) {
+      if (!error || typeof error !== "object") return false;
+      var name = error.name;
+      return name === "NotFoundError" || name === "InvalidStateError";
+    }
+    function postToParent(message) {
+      var parentWindow = window.parent;
+      if (!parentWindow || typeof parentWindow.postMessage !== "function") {
+        reportBridgeFailure("postMessage", "window.parent is unavailable");
+        return false;
+      }
+      try {
+        parentWindow.postMessage(message, "*");
+        return true;
+      } catch (error) {
+        reportBridgeFailure("postMessage", error);
+        return false;
+      }
+    }
+    function sendWheel(wheel) {
+      wheelSeq += 1;
+      wheelAwaitingHost = true;
+      if (wheelReadTimer !== null) window.clearTimeout(wheelReadTimer);
+      wheelReadTimer = window.setTimeout(
+        sendNextWheel,
+        hostAnswersWheels ? 1e3 : 100
+      );
+      if (!postToParent({
+        type: "embedded-canvas-wheel",
+        deltaX: wheel.deltaX,
+        deltaY: wheel.deltaY,
+        deltaZ: wheel.deltaZ,
+        deltaMode: wheel.deltaMode,
+        clientX: wheel.clientX,
+        clientY: wheel.clientY,
+        ctrlKey: wheel.ctrlKey,
+        metaKey: wheel.metaKey,
+        shiftKey: wheel.shiftKey,
+        altKey: wheel.altKey,
+        steps: wheel.steps,
+        seq: wheelSeq
+      })) {
+        window.clearTimeout(wheelReadTimer);
+        wheelReadTimer = null;
+        wheelAwaitingHost = false;
+      }
+    }
+    function sendNextWheel() {
+      if (wheelReadTimer !== null) {
+        window.clearTimeout(wheelReadTimer);
+        wheelReadTimer = null;
+      }
+      wheelAwaitingHost = false;
+      var next = pendingWheels.shift();
+      if (next) sendWheel(next);
+    }
+    function onWheelRead(seq) {
+      if (seq !== wheelSeq) return;
+      hostAnswersWheels = true;
+      sendNextWheel();
+    }
+    function resetWheelForwarding() {
+      if (wheelReadTimer !== null) {
+        window.clearTimeout(wheelReadTimer);
+        wheelReadTimer = null;
+      }
+      wheelAwaitingHost = false;
+      pendingWheels = [];
     }
     function onWheel(e) {
       if (interactionMode) return;
       var zoomIntent = !!(e.ctrlKey || e.metaKey);
       if (!wheelEnabled && !zoomIntent) return;
       stopNativeInteraction(e);
-      postToParent({
-        type: "embedded-canvas-wheel",
+      var deltaY = clamp(e.deltaY, 240);
+      var wheel = {
         deltaX: clamp(e.deltaX, 240),
-        deltaY: clamp(e.deltaY, 240),
+        deltaY,
         deltaZ: clamp(e.deltaZ, 240),
         deltaMode: e.deltaMode,
         clientX: clamp(e.clientX, 1e5),
@@ -89,22 +386,41 @@ export const embeddedWheelBridgeScript: string = `"use strict";
         ctrlKey: !!e.ctrlKey,
         metaKey: !!e.metaKey,
         shiftKey: !!e.shiftKey,
-        altKey: !!e.altKey
-      });
+        altKey: !!e.altKey,
+        steps: 1,
+        // MAX_PINCH_DELTA_PX in core's zoom-gesture.
+        notch: zoomIntent && Math.abs(deltaY) >= 40
+      };
+      if (!wheelAwaitingHost) {
+        sendWheel(wheel);
+        return;
+      }
+      var pending = pendingWheels.length > 0 ? pendingWheels[pendingWheels.length - 1] : null;
+      if (pending && pending.steps < 32 && pending.deltaMode === wheel.deltaMode && pending.ctrlKey === wheel.ctrlKey && pending.metaKey === wheel.metaKey && pending.shiftKey === wheel.shiftKey && pending.altKey === wheel.altKey && pending.notch === wheel.notch && (!wheel.notch || Math.sign(pending.deltaY) === Math.sign(wheel.deltaY))) {
+        pending.deltaX += wheel.deltaX;
+        pending.deltaY += wheel.deltaY;
+        pending.deltaZ += wheel.deltaZ;
+        pending.clientX = wheel.clientX;
+        pending.clientY = wheel.clientY;
+        pending.steps += 1;
+        return;
+      }
+      if (pendingWheels.length >= 16) return;
+      pendingWheels.push(wheel);
     }
     function shouldStartPan(e) {
       if (e.button === 1) return true;
       return e.button === 0 && (leftButtonEnabled || temporarySpacePanEnabled);
     }
     function postPan(phase, e) {
-      if (activeButton === null) return;
+      if (activeButton === null) return false;
       lastClientX = clamp(e.clientX, 1e5);
       lastClientY = clamp(e.clientY, 1e5);
       lastCtrlKey = !!e.ctrlKey;
       lastMetaKey = !!e.metaKey;
       lastShiftKey = !!e.shiftKey;
       lastAltKey = !!e.altKey;
-      postToParent({
+      return postToParent({
         type: "embedded-canvas-pan",
         phase,
         pointerId: Math.max(0, Math.min(2147483647, Math.trunc(e.pointerId))),
@@ -121,14 +437,21 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       });
     }
     function releasePointerCapture(pointerId) {
-      if (!captureTarget) return;
-      try {
-        if (captureTarget.hasPointerCapture(pointerId)) {
-          captureTarget.releasePointerCapture(pointerId);
-        }
-      } catch {
-      }
+      var target = captureTarget;
       captureTarget = null;
+      if (!target) return;
+      if (typeof target.hasPointerCapture !== "function" || typeof target.releasePointerCapture !== "function") {
+        return;
+      }
+      try {
+        if (target.hasPointerCapture(pointerId)) {
+          target.releasePointerCapture(pointerId);
+        }
+      } catch (error) {
+        if (!isExpectedPointerCaptureError(error)) {
+          reportBridgeFailure("releasePointerCapture", error);
+        }
+      }
     }
     function scheduleClickSuppressionReset() {
       if (clearSuppressClickTimer !== null) {
@@ -146,13 +469,27 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       activePointerId = e.pointerId;
       activeButton = e.button === 1 ? 1 : 0;
       suppressClick = true;
-      captureTarget = e.target instanceof Element ? e.target : document.documentElement;
-      try {
-        captureTarget.setPointerCapture(e.pointerId);
-      } catch {
+      var target = e.target instanceof Element ? e.target : document.documentElement;
+      if (typeof target.setPointerCapture === "function") {
+        try {
+          target.setPointerCapture(e.pointerId);
+          captureTarget = target;
+        } catch (error) {
+          captureTarget = null;
+          if (!isExpectedPointerCaptureError(error)) {
+            reportBridgeFailure("setPointerCapture", error);
+          }
+        }
+      } else {
+        captureTarget = null;
       }
       stopNativeInteraction(e);
-      postPan("start", e);
+      if (!postPan("start", e)) {
+        releasePointerCapture(e.pointerId);
+        activePointerId = null;
+        activeButton = null;
+        suppressClick = false;
+      }
     }
     function onPointerMove(e) {
       if (activePointerId !== e.pointerId || activeButton === null) return;
@@ -192,7 +529,7 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       return !spaceKeyForwardingEnabled && editingSafetyEnabled && !!document.querySelector("[data-agent-native-editor-chrome-host]");
     }
     function onKeyDown(e) {
-      if (interactionMode || e.key !== " " || e.code !== "Space" || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || isTypingTarget(e.target)) {
+      if (interactionMode || e.key !== " " || e.code !== "Space" || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || isTypingTarget(e.target) || document.querySelector("[data-agent-native-text-editing]")) {
         return;
       }
       temporarySpacePanEnabled = true;
@@ -237,6 +574,10 @@ export const embeddedWheelBridgeScript: string = `"use strict";
         cancelActivePan();
         return;
       }
+      if (e.data.type === "embedded-canvas-wheel-read") {
+        onWheelRead(e.data.seq);
+        return;
+      }
       if (e.data.type === "embedded-canvas-pan-mode") {
         leftButtonEnabled = !!e.data.leftButtonEnabled;
         return;
@@ -244,6 +585,7 @@ export const embeddedWheelBridgeScript: string = `"use strict";
       if (e.data.type === "set-interaction-mode") {
         interactionMode = e.data.interact === true;
         if (interactionMode) {
+          resetWheelForwarding();
           cancelActivePan();
           if (forwardedSpaceKeyDown) {
             forwardedSpaceKeyDown = false;
@@ -268,8 +610,10 @@ export const embeddedWheelBridgeScript: string = `"use strict";
               });
             }
           }
-          editingSafetyEnabled = nextEditingSafetyEnabled;
-          syncEditingSafetyStyle();
+          if (nextEditingSafetyEnabled !== editingSafetyEnabled) {
+            editingSafetyEnabled = nextEditingSafetyEnabled;
+            refreshEditingSafety();
+          }
         }
       }
     }

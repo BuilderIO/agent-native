@@ -23,15 +23,15 @@ description: "每個應用程式都有同一個可搜尋的設定頁面，包含
 頁面 id 是穩定的 URL 路徑片段（`/settings/<page>` 和
 `/settings/<page>/<sub>`），也是搜尋目標及代理對該頁面的稱呼。
 
-| 群組         | 頁面（id）                                                                                                                               | 可見對象       |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
-| 帳戶         | 個人資料（`profile`）、偏好設定（`preferences`）、安全性（`security`）                                                                   | 所有人         |
-| 連線         | 整合（`integrations`，其中 Builder.io 頁面為 `integrations/builder`）、API 金鑰（`api-keys`）                                            | 所有人         |
-| 代理         | 模型（`model`）、指示（`instructions`）、記憶（`memory`）、技能（`skills`）、檔案（`files`）、子代理（`sub-agents`）                     | 所有人         |
-| 組織         | 一般（`org`）、成員（`members`）、用量（`usage`）                                                                                        | 所有人         |
-| 組織         | 驗證（`auth`）、應用程式（`apps`）、基礎設施（`infra`）、稽核記錄（`audit`）                                                             | 擁有者和管理員 |
-| 應用程式名稱 | 一般（`app`）、通知（`notifications`）、自動化（`automations`）、頻道（`channels`）、MCP 伺服器（`mcp`）、創意脈絡（`creative-context`） | 所有人         |
-| 頁尾         | 實驗功能（`labs`）、最新消息（`whats-new`）                                                                                              | 所有人         |
+| 群組         | 頁面（id）                                                                                                                                | 可見對象       |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| 帳戶         | 個人資料（`profile`）、偏好設定（`preferences`）、安全性（`security`）                                                                    | 所有人         |
+| 連線         | 整合（`integrations`，其中 Builder.io 頁面為 `integrations/builder`）、API 金鑰（`api-keys`）                                             | 所有人         |
+| 代理         | 模型（`model`）、審核（`approvals`）、指示（`instructions`）、記憶（`memory`）、技能（`skills`）、檔案（`files`）、子代理（`sub-agents`） | 所有人         |
+| 組織         | 一般（`org`）、成員（`members`）、用量（`usage`）                                                                                         | 所有人         |
+| 組織         | 驗證（`auth`）、應用程式（`apps`）、基礎設施（`infra`）、稽核記錄（`audit`）                                                              | 擁有者和管理員 |
+| 應用程式名稱 | 一般（`app`）、通知（`notifications`）、自動化（`automations`）、頻道（`channels`）、MCP 伺服器（`mcp`）、創意脈絡（`creative-context`）  | 所有人         |
+| 頁尾         | 實驗功能（`labs`）、最新消息（`whats-new`）                                                                                               | 所有人         |
 
 應用程式群組會使用應用程式的名稱和圖示。只有在應用程式提供通知設定時才會顯示「通知」，而「創意脈絡」只會在其實驗功能啟用時顯示。如果檢視者無權查看某個頁面，開啟時會改為顯示「個人資料」。除非連結指定頁面，否則設定會開啟在「個人資料」。隱藏頁面只會影響呈現方式，頁面背後的每個 action 仍會在伺服器上驗證檢視者的角色。
 
@@ -171,6 +171,12 @@ buildSettingsRoute("model", null, { anchor: "limits" }); // /settings/model#limi
 
 擁有者與管理員會優先使用組織的供應商金鑰與 Builder.io 連線，自己的則作為備用；成員會優先使用自己的。儲存金鑰時，擁有者與管理員預設儲存為組織層級，也可以選擇**個人**；成員則儲存為個人。
 
+### 從你自己的畫面連線 Builder.io {#builder-connect-flow}
+
+`@agent-native/toolkit/app/settings` 中的 `useBuilderStatus` 和 `useBuilderConnectFlow` 可讓應用程式在自己的畫面上放置 Builder.io 連線按鈕。`useBuilderStatus` 會傳回是否已設定連線；`useBuilderConnectFlow` 會傳回 `start()`，呼叫後會開啟連線彈出視窗。
+
+除非需要指定某個確切的連線，否則呼叫 `start()` 時不要傳入 `scope`。伺服器會依角色、按照上表選擇：擁有者和管理員為組織連線，成員為個人連線。擁有者或管理員傳入 `scope: "personal"` 會被拒絕。在每位使用者都擁有單人組織的應用程式中，每位使用者都是擁有者，因此省略 `scope`，每位使用者的連線就會成為其組織的連線。
+
 ## 使用者體驗標準 {#ux-standard}
 
 - 長期設定放在「設定」中。代理側邊欄會連到相應頁面，而不是直接呈現設定。
@@ -184,6 +190,8 @@ buildSettingsRoute("model", null, { anchor: "limits" }); // /settings/model#limi
 Agent-Native 會在符合資格的開放原始碼用途上，使用 OpenAI 官方的「使用 ChatGPT 登入」權杖分享流程。此流程會授權本機應用程式，使用已登入使用者的 ChatGPT 方案向 OpenAI 公開的 Responses API 發出符合資格的請求。它不會授予應用程式讀取使用者 ChatGPT 對話或歷史紀錄的權限。
 
 ChatGPT 方案實驗室功能預設為關閉。若要使用此功能，請前往**設定 → 實驗室**開啟。個人在本機執行開放原始碼應用程式，不需要申請合作夥伴核准，也不需要預先設定用戶端 ID：OpenAI 會在首次登入時簽發用戶端 ID，應用程式會將它與該 ChatGPT 帳戶連結，並在之後重複使用。
+
+存取 ChatGPT 方案需要使用個人帳戶。在本機開發時，請在首次登入前設定 `access.autoCreateDefaultOrg: false`，以免應用程式為該帳戶建立預設組織。如果帳戶已屬於某個組織，請使用個人帳戶存取 ChatGPT 方案。
 
 此流程需要透過使用者裝置上的迴路位址 `127.0.0.1` 接收 HTTP OAuth 回呼，因此不適用於遠端託管的應用程式；`localhost` 不能取代 `127.0.0.1`。託管於 `*.agent-native.com` 的網站無法使用此流程。需要申請合作夥伴核准的是託管應用程式的營運者，可透過 OpenAI 的[意願表單](https://openai.com/form/sign-in-with-chatgpt-interest)提出申請。
 

@@ -1,8 +1,8 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
 import type { RefObject } from "react";
-import { toast } from "sonner";
 
-import { isShaderWriteInFlight } from "@/components/design/inspector/GlslShaderPanel";
+import { isShaderWriteInFlight } from "@/components/design/shader-source-coordination";
 import type { ElementInfo } from "@/components/design/types";
 import { uniqueLayerId } from "@/pages/design-editor/canvas-primitive-insert";
 import {
@@ -72,10 +72,15 @@ export function resolvePastedSvgInsertionOptions(args: {
   activeFileId: string;
   baseContent: string;
   point: { x: number; y: number };
+  selectedContainerPosition?: "point" | "origin";
   selectedElement: ElementInfo | null | undefined;
   selectedLayerTargets: readonly SelectedLayerTarget[];
   targetFileId: string;
-}): NonNullable<Parameters<typeof insertClonedHtmlLayers>[2]> {
+}): NonNullable<Parameters<typeof insertClonedHtmlLayers>[2]> & {
+  positionError?:
+    | "paste-position-geometry-unavailable"
+    | "paste-position-geometry-invalid";
+} {
   const selectedLayerTarget =
     args.selectedLayerTargets.length === 1
       ? args.selectedLayerTargets[0]
@@ -99,16 +104,25 @@ export function resolvePastedSvgInsertionOptions(args: {
       ? resolvePastePlacementForSelection({
           content: args.baseContent,
           selectedElement: selectedElementForTarget,
-        })?.placement
+          point: args.point,
+        })
       : undefined;
 
+  if (placement?.positionError)
+    return { positionError: placement.positionError };
+  const position =
+    placement?.position &&
+    placement.placement === "inside" &&
+    args.selectedContainerPosition === "origin"
+      ? { x: 0, y: 0 }
+      : placement?.position;
   return placement
     ? {
         targetSelectors: selectedTargetSelectors,
-        placement,
-        ...(placement === "inside"
-          ? {}
-          : { positions: [{ ...args.point, space: "visual" }] }),
+        placement: placement.placement,
+        ...(position
+          ? { positions: [{ ...position, space: "visual" as const }] }
+          : { stripRootPosition: true }),
       }
     : { positions: [{ ...args.point, space: "visual" }] };
 }
@@ -206,10 +220,19 @@ export function runPastedSvgLayer(
     activeFileId: args.activeFileId,
     baseContent,
     point,
+    selectedContainerPosition: "origin",
     selectedElement: args.selectedElement,
     selectedLayerTargets: args.selectedLayerTargets,
     targetFileId,
   });
+  if (resolvedInsertionOptions.positionError) {
+    toast.add({
+      type: "error",
+      title: args.t("designEditor.toasts.primitiveInsertFailed"),
+      id: resolvedInsertionOptions.positionError,
+    });
+    return true;
+  }
   const targetExists =
     !resolvedInsertionOptions.targetSelectors?.length ||
     Boolean(
@@ -259,7 +282,9 @@ export function runPastedSvgLayer(
       insertionOptions.placement === "after")
   ) {
     if (isShaderWriteInFlight(targetFileId)) {
-      toast.error(args.t("designEditor.toasts.saveConflict"), {
+      toast.add({
+        type: "error",
+        title: args.t("designEditor.toasts.saveConflict"),
         id: `design-source-shader-conflict:${targetFileId}`,
       });
       return true;
@@ -290,13 +315,14 @@ export function runPastedSvgLayer(
     cloneOptions,
   );
   if (!insertion) {
-    toast.error(
-      args.t(
+    toast.add({
+      type: "error",
+      title: args.t(
         unsupportedStructure
           ? "designEditor.componentInstances.linkedStructureUnsupported"
           : "designEditor.toasts.primitiveInsertFailed",
       ),
-    );
+    });
     return true;
   }
   const nextContent = insertion.content;
@@ -311,8 +337,10 @@ export function runPastedSvgLayer(
     });
   }
   if (publication.status !== "accepted") {
-    toast.error(args.t("designEditor.toasts.primitiveInsertFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: args.t("designEditor.toasts.primitiveInsertFailed"),
+      timeout: 4000,
     });
     return true;
   }

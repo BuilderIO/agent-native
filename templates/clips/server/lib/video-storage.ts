@@ -1,7 +1,9 @@
+import { fail } from "@agent-native/core/action";
 import { getDbExec } from "@agent-native/core/db";
 import { isFeatureFlagEnabled } from "@agent-native/core/feature-flags";
 import {
   getActiveFileUploadProviderForRequest,
+  getBuilderUploadCredentialStatus,
   listFileUploadProviders,
   type FileUploadProvider,
 } from "@agent-native/core/file-upload";
@@ -9,7 +11,6 @@ import {
   BUILDER_ASSETS_WRITE_SCOPE,
   canAuthorizeBuilderApiRequest,
   getAppConfig,
-  hasBuilderApiCredentialCustody,
   resolveClipsHostedStorageConfig,
   runWithRequestContext,
 } from "@agent-native/core/server";
@@ -17,6 +18,10 @@ import { getRequestContext } from "@agent-native/core/server/request-context";
 import { and, desc, eq } from "drizzle-orm";
 
 import { CLIPS_HOSTED_FREE_CLIPS_FLAG } from "../../shared/feature-flags.js";
+import {
+  formatUploadBytes,
+  MAX_UPLOAD_BYTES,
+} from "../../shared/upload-limits.js";
 import { getDb, schema } from "../db/index.js";
 import {
   accountHostedClipAdditionalBytes,
@@ -32,8 +37,10 @@ import {
   reserveHostedClipAllowance,
   type HostedClipAllowanceDenialReason,
   type HostedClipAllowancePolicy,
+  type HostedClipReleaseReason,
 } from "./hosted-clip-allowance.js";
 import { HOSTED_CLIP_DISPOSABLE_EMAIL_DOMAINS } from "./hosted-clip-disposable-domains.js";
+import { trackHostedClipEvent } from "./hosted-clip-tracking.js";
 import { ownerEmailMatches } from "./recordings.js";
 import {
   clipsHostedFileUploadProvider,
@@ -117,6 +124,18 @@ function hostedLimits(config: ClipsHostedStorageConfig) {
   };
 }
 
+/** Only hosted paths call this, so a misconfigured bucket never fails users with their own storage. */
+function assertHostedStorageConfigured(config: ClipsHostedStorageConfig): void {
+  try {
+    resolveClipsHostedStorageConfig(config);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error("[clips-hosted] hosted_storage_misconfigured", { message });
+    trackHostedClipEvent("clips_hosted_storage_misconfigured", { message });
+    throw error;
+  }
+}
+
 function requestIdentity(
   input: {
     email?: string | null;
@@ -155,23 +174,26 @@ async function readEmailVerified(
     | { email?: unknown; email_verified?: unknown }
     | undefined;
   if (!row || typeof row.email !== "string") {
-    throw new Error("Authenticated Clips user could not be verified.");
+    fail("Authenticated Clips user could not be verified.", {
+      errorCode: "hosted_identity_unverifiable",
+      statusCode: 500,
+    });
   }
   if (row.email.trim().toLowerCase() !== email.trim().toLowerCase()) {
-    throw new Error(
-      "Authenticated Clips user email does not match the session.",
-    );
+    fail("Authenticated Clips user email does not match the session.", {
+      errorCode: "hosted_identity_mismatch",
+      statusCode: 500,
+    });
   }
   return row.email_verified === true;
 }
 
 async function ownStorageStatus() {
-  const [active, builderConfigured, builderUploadConfigured] =
-    await Promise.all([
-      getActiveFileUploadProviderForRequest(),
-      hasBuilderApiCredentialCustody(),
-      canAuthorizeBuilderApiRequest(BUILDER_ASSETS_WRITE_SCOPE),
-    ]);
+  const [active, builder] = await Promise.all([
+    getActiveFileUploadProviderForRequest(),
+    getBuilderUploadCredentialStatus(),
+  ]);
+  const { builderUploadConfigured } = builder;
   const isBuilderEnvActive = active?.id === "builder";
   const configured = isBuilderEnvActive
     ? builderUploadConfigured
@@ -192,10 +214,7 @@ async function ownStorageStatus() {
     configured,
     active,
     activeProvider,
-    builderConfigured,
-    builderUploadConfigured,
-    builderReauthorizationRequired:
-      builderConfigured && !builderUploadConfigured,
+    ...builder,
   };
 }
 
@@ -209,12 +228,11 @@ export async function resolveClipsVideoStorage(input: {
   recordingId: string;
   email?: string | null;
   userId?: string | null;
+  /** A whole file's size, when known, so an oversized one is refused before a hosted grant is reserved. */
+  sizeBytes?: number;
   requestHeaders?: Headers;
 }): Promise<ClipsVideoStorageResolution> {
   const config = getAppConfig().clips.hostedStorage;
-  // This remains a loud deployment error even when a user has their own
-  // provider: enabling hosted storage without its private bucket is invalid.
-  resolveClipsHostedStorageConfig(config);
   const identity = requestIdentity(input);
   const policy = hostedPolicy(config);
   const limits = hostedLimits(config);
@@ -246,6 +264,7 @@ export async function resolveClipsVideoStorage(input: {
     if (!recording)
       throw new Error("Recording not found for Clips storage resolution.");
     if (recording.storageMode === "hosted") {
+      assertHostedStorageConfigured(config);
       return {
         mode: "hosted",
         provider: clipsHostedFileUploadProvider,
@@ -302,16 +321,29 @@ export async function resolveClipsVideoStorage(input: {
     };
   }
 
+  assertHostedStorageConfigured(config);
+
+  // Refuse before reserving: releasing a grant for a file that cannot fit can
+  // itself fail, and a grant with no recording row is never reclaimed.
+  if (input.sizeBytes !== undefined && input.sizeBytes > config.maxClipBytes) {
+    fail(
+      `This video is ${formatUploadBytes(input.sizeBytes, "up")}, and Clips' free hosted storage takes clips up to ${formatUploadBytes(config.maxClipBytes, "down")}. Connect Builder.io or S3-compatible video storage in Clips settings to upload files up to ${formatUploadBytes(MAX_UPLOAD_BYTES, "down")}, or trim the video and try again.`,
+      {
+        errorCode: "upload_too_large",
+        statusCode: 413,
+        details: {
+          sizeBytes: input.sizeBytes,
+          maxUploadBytes: config.maxClipBytes,
+          storageMode: "hosted",
+        },
+      },
+    );
+  }
+
   const emailVerified = await readEmailVerified(
     identity.userId,
     identity.email,
   );
-  const snapshotBeforeReservation = await getHostedClipAllowanceSnapshot({
-    ...identity,
-    emailVerified,
-    ipPrefix: requestIpPrefix(input.requestHeaders),
-    policy,
-  });
   const reservation = await reserveHostedClipAllowance({
     ...identity,
     emailVerified,
@@ -331,11 +363,7 @@ export async function resolveClipsVideoStorage(input: {
   return {
     mode: "hosted",
     provider: clipsHostedFileUploadProvider,
-    hostedRemaining: Math.max(
-      0,
-      snapshotBeforeReservation.remainingCount -
-        (reservation.alreadyReserved ? 0 : 1),
-    ),
+    hostedRemaining: reservation.remainingCount,
     reservationCreated: !reservation.alreadyReserved,
     ...limits,
   };
@@ -349,7 +377,6 @@ export async function getClipsVideoStorageStatus(
   } = {},
 ) {
   const config = getAppConfig().clips.hostedStorage;
-  resolveClipsHostedStorageConfig(config);
   const ownStorage = await ownStorageStatus();
   const limits = hostedLimits(config);
   const legacyStatus = {
@@ -357,6 +384,7 @@ export async function getClipsVideoStorageStatus(
     builderConfigured: ownStorage.builderConfigured,
     builderUploadConfigured: ownStorage.builderUploadConfigured,
     builderReauthorizationRequired: ownStorage.builderReauthorizationRequired,
+    localSqlChunkScratchAvailable: allowsSqlRecordingChunkScratch(),
   };
 
   if (ownStorage.configured) {
@@ -393,6 +421,7 @@ export async function getClipsVideoStorageStatus(
     };
   }
 
+  assertHostedStorageConfigured(config);
   const emailVerified = await readEmailVerified(
     identity.userId,
     identity.email,
@@ -445,14 +474,11 @@ export async function consumeHostedClipRecording(input: {
   ownerEmail?: string | null;
   actualBytes: number;
 }) {
-  const config = getAppConfig().clips.hostedStorage;
   const userId = await resolveAllowanceUserId(input);
   return consumeHostedClipAllowance({
     recordingId: input.recordingId,
     userId,
     actualBytes: input.actualBytes,
-    globalRetainedByteCap: config.globalRetainedByteCap,
-    retainedByteAlertRatio: config.retainedByteAlertRatio,
   });
 }
 
@@ -462,14 +488,11 @@ export async function adjustHostedClipRecordingBytes(input: {
   ownerEmail?: string | null;
   retainedBytes: number;
 }) {
-  const config = getAppConfig().clips.hostedStorage;
   const userId = await resolveAllowanceUserId(input);
   return adjustHostedClipRetainedBytes({
     recordingId: input.recordingId,
     userId,
     retainedBytes: input.retainedBytes,
-    globalRetainedByteCap: config.globalRetainedByteCap,
-    retainedByteAlertRatio: config.retainedByteAlertRatio,
   });
 }
 
@@ -490,15 +513,14 @@ export async function addHostedClipRecordingBytes(input: {
   userId?: string | null;
   ownerEmail?: string | null;
   additionalBytes: number;
+  whileCharging?: () => Promise<void>;
 }) {
-  const config = getAppConfig().clips.hostedStorage;
   const userId = await resolveAllowanceUserId(input);
   return addHostedClipRetainedBytesWithinCap({
     recordingId: input.recordingId,
     userId,
     additionalBytes: input.additionalBytes,
-    globalRetainedByteCap: config.globalRetainedByteCap,
-    retainedByteAlertRatio: config.retainedByteAlertRatio,
+    ...(input.whileCharging ? { whileCharging: input.whileCharging } : {}),
   });
 }
 
@@ -509,14 +531,11 @@ export async function accountHostedClipAdditionalRecordingBytes(input: {
   ownerEmail?: string | null;
   additionalBytes: number;
 }) {
-  const config = getAppConfig().clips.hostedStorage;
   const userId = await resolveAllowanceUserId(input);
   return accountHostedClipAdditionalBytes({
     recordingId: input.recordingId,
     userId,
     additionalBytes: input.additionalBytes,
-    alertGlobalRetainedByteCap: config.globalRetainedByteCap,
-    retainedByteAlertRatio: config.retainedByteAlertRatio,
   });
 }
 
@@ -527,14 +546,11 @@ export async function accountHostedClipRecordingBytes(input: {
   ownerEmail?: string | null;
   retainedBytes: number;
 }) {
-  const config = getAppConfig().clips.hostedStorage;
   const userId = await resolveAllowanceUserId(input);
   return adjustHostedClipRetainedBytes({
     recordingId: input.recordingId,
     userId,
     retainedBytes: input.retainedBytes,
-    globalRetainedByteCap: config.globalRetainedByteCap,
-    retainedByteAlertRatio: config.retainedByteAlertRatio,
   });
 }
 
@@ -542,11 +558,13 @@ export async function releaseHostedClipRecording(input: {
   recordingId: string;
   userId?: string | null;
   ownerEmail?: string | null;
+  reason: HostedClipReleaseReason;
 }) {
   const userId = await resolveAllowanceUserId(input);
   return releaseHostedClipAllowance({
     recordingId: input.recordingId,
     userId,
+    reason: input.reason,
   });
 }
 
@@ -555,15 +573,11 @@ export async function reacquireHostedClipRecordingForRetry(input: {
   userId?: string | null;
   ownerEmail: string;
 }) {
-  const config = getAppConfig().clips.hostedStorage;
   const userId = await resolveAllowanceUserId(input);
   return reacquireHostedClipAllowanceForRetry({
     recordingId: input.recordingId,
     userId,
     ownerEmail: input.ownerEmail,
-    reservationBytes: config.maxClipBytes,
-    perIdentityClipLimit: config.perIdentityClipLimit,
-    globalRetainedByteCap: config.globalRetainedByteCap,
   });
 }
 

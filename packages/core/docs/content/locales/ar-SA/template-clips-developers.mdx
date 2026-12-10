@@ -257,18 +257,18 @@ pnpm dev
       ],
     },
     {
-      id: "recording_comments",
-      name: "recording_comments",
+      id: "agent_review_comments",
+      name: "agent_review_comments",
       note: "تعليقات مترابطة وذات طابع زمني",
       fields: [
         { name: "id", type: "id", pk: true },
-        { name: "recordingId", type: "id", fk: "recordings.id" },
+        { name: "resourceId", type: "id", fk: "recordings.id" },
         { name: "threadId", type: "id" },
-        { name: "parentId", type: "id", nullable: true },
+        { name: "parentCommentId", type: "id", nullable: true },
         { name: "authorEmail", type: "string" },
-        { name: "content", type: "string" },
-        { name: "videoTimestampMs", type: "int" },
-        { name: "resolved", type: "bool" },
+        { name: "body", type: "string" },
+        { name: "anchorJson", type: "json" },
+        { name: "status", type: "string" },
       ],
     },
     {
@@ -294,7 +294,7 @@ pnpm dev
     { from: "spaces", to: "space_members", kind: "1-n", label: "لديه أعضاء" },
     {
       from: "recordings",
-      to: "recording_comments",
+      to: "agent_review_comments",
       kind: "1-n",
       label: "لديه تعليقات",
     },
@@ -392,7 +392,7 @@ pnpm dev
     },
     {
       path: "server/routes/api/agent-context.json.get.ts",
-      note: "نقاط النهاية القابلة للقراءة من قبل الوكيل، بالإضافة إلى agent-transcript.json وagent-frame.jpg",
+      note: "نقاط النهاية القابلة للقراءة من قبل الوكيل، بالإضافة إلى agent-transcript.json وagent-frame.jpg وagent-frames.jpg",
     },
     {
       path: "server/lib/google-calendar-client.ts",

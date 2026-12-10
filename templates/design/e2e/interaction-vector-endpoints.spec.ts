@@ -69,7 +69,7 @@ async function selectVector(page: Page, nodeId: string) {
     nodeId === "endpoint-line" ? "Endpoint line" : "Endpoint arrow";
   const row = page.getByRole("treeitem").filter({ hasText: layerName }).first();
   await expect(row).toBeVisible();
-  await row.locator("[data-layer-row-button]").click({ force: true });
+  await row.click({ force: true });
   await expect(strokeSection(page)).toBeVisible();
   return vector;
 }
@@ -88,6 +88,7 @@ async function chooseEndpoint(
   await expect(listbox).toBeVisible();
   await listbox.getByRole("option", { name: label, exact: true }).click();
   await expect(trigger).toHaveText(label);
+  await expect(page.getByRole("listbox")).toHaveCount(0);
 }
 
 async function liveEndpoints(page: Page, nodeId: string) {
@@ -134,8 +135,7 @@ function expectedUrl(nodeId: string, side: "start" | "end") {
   return `url(#${expectedMarkerId(nodeId, side)})`;
 }
 
-// fixme: fails in CI on current main: Timeoutlocator.evaluate: Timeout 15000ms exceeded.
-test.fixme("vector endpoint controls cover all styles, swap, paint inheritance, history, and reload", async ({
+test("vector endpoint controls cover all styles, swap, paint inheritance, history, and reload", async ({
   app,
   page,
 }) => {
@@ -336,9 +336,11 @@ test.fixme("vector endpoint controls cover all styles, swap, paint inheritance, 
       end: null,
       style: { end: "none" },
     });
+  await expect
+    .poll(async () => app.savedHtml(designId))
+    .not.toContain(expectedUrl("endpoint-line", "end"));
   const removedSource = await app.savedHtml(designId);
   expect(removedSource).toMatch(/--an-vector-end-point:\s*none/);
-  expect(removedSource).not.toContain(expectedUrl("endpoint-line", "end"));
   await app.settled();
   expectOnlyChanged(before, await app.savedNodes(designId), ["endpoint-line"]);
 });

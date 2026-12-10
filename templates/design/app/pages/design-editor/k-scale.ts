@@ -1,4 +1,5 @@
 import {
+  applyVisualEdit,
   buildCodeLayerProjection,
   type CodeLayerSource,
 } from "@shared/code-layer";
@@ -12,7 +13,53 @@ import {
 
 export type KScaleStylePatchResult =
   | { status: "applied"; content: string }
+  | { status: "unresolved"; selector: string }
   | { status: "failed"; selector: string; reason: string };
+
+const BOX_SHORTHAND_LONGHANDS: Record<string, readonly string[]> = {
+  padding: ["padding-top", "padding-right", "padding-bottom", "padding-left"],
+  margin: ["margin-top", "margin-right", "margin-bottom", "margin-left"],
+  gap: ["row-gap", "column-gap"],
+  "border-radius": [
+    "border-top-left-radius",
+    "border-top-right-radius",
+    "border-bottom-right-radius",
+    "border-bottom-left-radius",
+  ],
+};
+
+// K writes every side of a box it scales; the shorthand it leaves behind is dead text.
+function removeSupersededShorthands(
+  content: string,
+  scaled: ReadonlyArray<{ selector: string; properties: readonly string[] }>,
+  source: CodeLayerSource,
+): string {
+  let next = content;
+  for (const { selector, properties } of scaled) {
+    const written = new Set(
+      properties.map((property) =>
+        property.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`),
+      ),
+    );
+    for (const [shorthand, longhands] of Object.entries(
+      BOX_SHORTHAND_LONGHANDS,
+    )) {
+      if (!longhands.every((longhand) => written.has(longhand))) continue;
+      const removed = applyVisualEdit(
+        next,
+        {
+          kind: "style",
+          operation: "remove",
+          target: { selector },
+          property: shorthand,
+        },
+        { source },
+      );
+      if (removed.result.status === "applied") next = removed.content;
+    }
+  }
+  return next;
+}
 
 export function applyKScaleStyleChanges(
   content: string,
@@ -27,6 +74,7 @@ export function applyKScaleStyleChanges(
   const projection = buildCodeLayerProjection(content, { source });
   const batchEdits: Array<{
     target: { nodeId: string };
+    path: string;
     property: string;
     value: string;
     selector: string;
@@ -39,14 +87,11 @@ export function applyKScaleStyleChanges(
       change.sourceId,
     );
     if (resolved.status !== "resolved") {
-      return {
-        status: "failed",
-        selector: change.selector,
-        reason: resolved.status,
-      };
+      return { status: "unresolved", selector: change.selector };
     }
     for (const [property, value] of Object.entries(change.styles)) {
       batchEdits.push({
+        path: resolved.node.path,
         target: { nodeId: resolved.node.id },
         property,
         value,
@@ -65,7 +110,14 @@ export function applyKScaleStyleChanges(
     })),
   });
   if (batch.status === "applied") {
-    return { status: "applied", content: batch.content };
+    return {
+      status: "applied",
+      content: removeSupersededShorthands(
+        batch.content,
+        scaledNodes(batchEdits),
+        source,
+      ),
+    };
   }
   if (batch.status === "failed") {
     return {
@@ -81,6 +133,7 @@ export function applyKScaleStyleChanges(
   // ponytail: mixed semantic gestures reparse per property; batching their
   // specialized serializers removes that ceiling.
   let nextContent = content;
+  const scaled: Array<{ selector: string; properties: string[] }> = [];
   for (const change of activeChanges) {
     const currentProjection = buildCodeLayerProjection(nextContent, { source });
     const resolved = resolveCodeLayerTargetFromBridge(
@@ -89,21 +142,20 @@ export function applyKScaleStyleChanges(
       change.sourceId,
     );
     if (resolved.status !== "resolved") {
-      return {
-        status: "failed",
-        selector: change.selector,
-        reason: resolved.status,
-      };
+      return { status: "unresolved", selector: change.selector };
     }
 
+    scaled.push({
+      selector: resolved.node.path,
+      properties: Object.keys(change.styles),
+    });
     for (const [property, value] of Object.entries(change.styles)) {
       const patch = applyScopedVisualStyleEdit({
         content: nextContent,
-        target: { nodeId: resolved.node.id },
+        target: { selector: resolved.node.path },
         property,
         value,
         source,
-        upperBoundPx: null,
       });
       if (patch.result.status !== "applied") {
         return {
@@ -116,5 +168,19 @@ export function applyKScaleStyleChanges(
     }
   }
 
-  return { status: "applied", content: nextContent };
+  return {
+    status: "applied",
+    content: removeSupersededShorthands(nextContent, scaled, source),
+  };
+}
+
+function scaledNodes(edits: ReadonlyArray<{ path: string; property: string }>) {
+  const byNode = new Map<string, string[]>();
+  for (const { path, property } of edits) {
+    byNode.set(path, [...(byNode.get(path) ?? []), property]);
+  }
+  return [...byNode].map(([selector, properties]) => ({
+    selector,
+    properties,
+  }));
 }

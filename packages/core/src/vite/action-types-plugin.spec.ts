@@ -10,6 +10,64 @@ import {
   generateActionRegistryForProject,
 } from "./action-types-plugin.js";
 
+describe("generateActionRegistryForProject nested actions", () => {
+  const body = `import { defineAction } from "@agent-native/core/action";\nexport default defineAction({ tool: { description: "ok", parameters: {} }, run: async () => ({ ok: true }) });\n`;
+
+  it("registers subfolder actions in the registry and generated types", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "an-action-nested-"));
+    try {
+      const actionsDir = path.join(root, "actions");
+      fs.mkdirSync(path.join(actionsDir, "billing"), { recursive: true });
+      fs.mkdirSync(path.join(actionsDir, "_shared"));
+      fs.writeFileSync(path.join(root, ".gitignore"), "");
+      fs.writeFileSync(
+        path.join(actionsDir, "billing", "create-invoice.ts"),
+        body,
+      );
+      fs.writeFileSync(path.join(actionsDir, "_shared", "helper.ts"), body);
+
+      generateActionRegistryForProject(root);
+
+      const registry = fs.readFileSync(
+        path.join(root, ".generated", "actions-registry.ts"),
+        "utf-8",
+      );
+      expect(registry).toContain('"billing-create-invoice"');
+      expect(registry).toContain("actions/billing/create-invoice");
+      expect(registry).not.toContain("helper");
+      const types = fs.readFileSync(
+        path.join(root, ".generated", "action-types.d.ts"),
+        "utf-8",
+      );
+      expect(types).toContain('"billing-create-invoice"');
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("throws when a subfolder file collides with a flat file", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "an-action-clash-"));
+    try {
+      const actionsDir = path.join(root, "actions");
+      fs.mkdirSync(path.join(actionsDir, "billing"), { recursive: true });
+      fs.writeFileSync(path.join(root, ".gitignore"), "");
+      fs.writeFileSync(
+        path.join(actionsDir, "billing-create-invoice.ts"),
+        body,
+      );
+      fs.writeFileSync(
+        path.join(actionsDir, "billing", "create-invoice.ts"),
+        body,
+      );
+      expect(() => generateActionRegistryForProject(root)).toThrow(
+        /billing-create-invoice/,
+      );
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
+
 describe("generateActionRegistryForProject", () => {
   it("does not import test files from actions/ into the runtime registry", () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "an-action-registry-"));
@@ -33,6 +91,10 @@ describe("generateActionRegistryForProject", () => {
         path.join(actionsDir, "factory-action.ts"),
         `import { createProviderApiCatalogAction } from "@agent-native/core/provider-api/actions/provider-api";\nexport default createProviderApiCatalogAction({} as any, {} as any);\n`,
       );
+      fs.writeFileSync(
+        path.join(actionsDir, "wrapped-action.ts"),
+        `import { defineAppAction } from "../server/app-action";\nexport default defineAppAction({});\n`,
+      );
 
       generateActionRegistryForProject(root);
 
@@ -42,6 +104,7 @@ describe("generateActionRegistryForProject", () => {
       );
       expect(registry).toContain('"real-action": a_real_action');
       expect(registry).toContain('"factory-action": a_factory_action');
+      expect(registry).toContain('"wrapped-action": a_wrapped_action');
       expect(registry).toContain('"get-localization-preference"');
       expect(registry).toContain('"set-localization-preference"');
       expect(registry).toContain('"get-observability-review-app"');
@@ -51,9 +114,15 @@ describe("generateActionRegistryForProject", () => {
       expect(registry).toContain('"save-observability-review-feedback"');
       expect(registry).toContain('"list-resource-history"');
       expect(registry).toContain('"list-review-comments"');
+      expect(registry).toContain('"list-automations"');
+      expect(registry).toContain('"search-automation-accounts"');
       expect(registry).toContain('"update-review-comment"');
       expect(registry).toContain('"set-review-threads-unread"');
       expect(registry).toContain('"update-resource-suggestion"');
+      expect(registry).toContain('"reopen-resource-suggestion"');
+      expect(registry).toContain(
+        'from "@agent-native/core/review/suggestions/actions/reopen-resource-suggestion"',
+      );
       expect(registry).not.toContain("real-action.spec");
       expect(registry).not.toContain("other.test");
 
@@ -61,6 +130,7 @@ describe("generateActionRegistryForProject", () => {
         path.join(root, ".generated", "action-types.d.ts"),
         "utf-8",
       );
+      expect(types).toContain('"wrapped-action"');
       expect(types).toContain('"get-localization-preference"');
       expect(types).toContain('"set-localization-preference"');
       expect(types).toContain('"get-observability-review-app"');
@@ -70,9 +140,48 @@ describe("generateActionRegistryForProject", () => {
       expect(types).toContain('"save-observability-review-feedback"');
       expect(types).toContain('"list-resource-history"');
       expect(types).toContain('"list-review-comments"');
+      expect(types).toContain('"list-automations"');
+      expect(types).toContain('"search-automation-accounts"');
       expect(types).toContain('"update-review-comment"');
       expect(types).toContain('"set-review-threads-unread"');
       expect(types).toContain('"update-resource-suggestion"');
+      expect(types).toContain(
+        '"reopen-resource-suggestion": ActionEntry<typeof import("@agent-native/core/review/suggestions/actions/reopen-resource-suggestion")>',
+      );
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("registers the Leave out actions in every app's registry and types", () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "an-action-registry-"));
+    try {
+      const actionsDir = path.join(root, "actions");
+      fs.mkdirSync(actionsDir);
+      fs.writeFileSync(path.join(root, ".gitignore"), "");
+      fs.writeFileSync(
+        path.join(actionsDir, "real-action.ts"),
+        `import { defineAction } from "@agent-native/core/action";\nexport default defineAction({ tool: { description: "ok", parameters: {} }, run: async () => ({ ok: true }) });\n`,
+      );
+
+      generateActionRegistryForProject(root);
+
+      const registry = fs.readFileSync(
+        path.join(root, ".generated", "actions-registry.ts"),
+        "utf-8",
+      );
+      const types = fs.readFileSync(
+        path.join(root, ".generated", "action-types.d.ts"),
+        "utf-8",
+      );
+      for (const name of ["context-leave-out-list", "context-leave-out-set"]) {
+        const specifier = `@agent-native/core/agent/context-xray/actions/${name}`;
+        expect(registry).toContain(`from "${specifier}";`);
+        expect(registry).toContain(`"${name}": `);
+        expect(types).toContain(
+          `"${name}": ActionEntry<typeof import("${specifier}")>;`,
+        );
+      }
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
     }

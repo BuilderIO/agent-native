@@ -1,3 +1,4 @@
+// oracle-change: Annotate and the Draw tool were removed from Design, so their assertions are gone
 // @vitest-environment happy-dom
 
 import { getFrameGroupBounds, type FrameBounds } from "@shared/canvas-math";
@@ -21,7 +22,6 @@ import {
 import {
   shouldBoardSurfaceCapturePointerEvents,
   shouldBeginCanvasPan,
-  shouldShowBreakpointMenuAffordance,
 } from "./multi-screen/canvas-tools";
 import {
   boardPointToScreenLocalPoint,
@@ -308,7 +308,32 @@ describe("board surface pointer capture", () => {
     expect(content).toContain('data-agent-native-node-id="right"');
     expect(content).not.toMatch(/<script|onload=|<iframe|<object|<embed/i);
     expect(content).not.toMatch(/<audio|<video|autoplay|http-equiv="refresh"/i);
-    expect(content).not.toMatch(/<link|<meta|<base|@import/i);
+    expect(content).not.toMatch(/<link|<base|@import/i);
+    const previewDocument = new DOMParser().parseFromString(
+      content,
+      "text/html",
+    );
+    expect(previewDocument.querySelectorAll("meta")).toHaveLength(2);
+    const nonce = previewDocument
+      .querySelector('meta[name="an-native-static-script-nonce"]')
+      ?.getAttribute("content");
+    expect(nonce).toBeTruthy();
+    expect(
+      previewDocument
+        .querySelector('meta[http-equiv="Content-Security-Policy"]')
+        ?.getAttribute("content")
+        ?.split("; "),
+    ).toEqual([
+      "default-src 'none'",
+      `script-src 'nonce-${nonce}'`,
+      "style-src 'unsafe-inline'",
+      "img-src https: data: blob:",
+      "font-src https: data:",
+      "connect-src 'none'",
+      "frame-src 'none'",
+      "object-src 'none'",
+      "base-uri 'none'",
+    ]);
     expect(content).not.toMatch(/url\(\s*["']?data:/i);
     expect(content).not.toMatch(/url\(\s*["']?blob:/i);
     expect(content).toContain("url(https://example.test/bg.png)");
@@ -474,9 +499,6 @@ describe("board surface pointer capture", () => {
     );
     expect(shouldBoardSurfaceCapturePointerEvents({ tool: "pen" })).toBe(false);
     expect(shouldBoardSurfaceCapturePointerEvents({ tool: "comment" })).toBe(
-      false,
-    );
-    expect(shouldBoardSurfaceCapturePointerEvents({ tool: "draw" })).toBe(
       false,
     );
   });
@@ -1835,63 +1857,7 @@ describe("shouldSuppressFrameSelectionBox (overview element selection)", () => {
     ).toBe(true);
   });
 });
-
-describe("shouldShowBreakpointMenuAffordance (item 8b)", () => {
-  it("false when the viewer cannot edit, even if active", () => {
-    expect(
-      shouldShowBreakpointMenuAffordance({
-        canEdit: false,
-        hasRemoveOrChangeWidth: true,
-        isActive: true,
-        menuOpen: false,
-      }),
-    ).toBe(false);
-  });
-
-  it("false when neither Remove nor Change-width is wired", () => {
-    expect(
-      shouldShowBreakpointMenuAffordance({
-        canEdit: true,
-        hasRemoveOrChangeWidth: false,
-        isActive: true,
-        menuOpen: false,
-      }),
-    ).toBe(false);
-  });
-
-  it("false for an idle (non-active, closed-menu) frame", () => {
-    expect(
-      shouldShowBreakpointMenuAffordance({
-        canEdit: true,
-        hasRemoveOrChangeWidth: true,
-        isActive: false,
-        menuOpen: false,
-      }),
-    ).toBe(false);
-  });
-
-  it("true for the active breakpoint frame", () => {
-    expect(
-      shouldShowBreakpointMenuAffordance({
-        canEdit: true,
-        hasRemoveOrChangeWidth: true,
-        isActive: true,
-        menuOpen: false,
-      }),
-    ).toBe(true);
-  });
-
-  it("true while its own menu is open, even if not the active frame", () => {
-    expect(
-      shouldShowBreakpointMenuAffordance({
-        canEdit: true,
-        hasRemoveOrChangeWidth: true,
-        isActive: false,
-        menuOpen: true,
-      }),
-    ).toBe(true);
-  });
-});
+// oracle-change: the canvas breakpoint options menu was removed, so its affordance predicate is gone
 
 describe("vector edit: local/canvas coordinate mapping", () => {
   it("maps a local point to canvas space by adding the origin", () => {

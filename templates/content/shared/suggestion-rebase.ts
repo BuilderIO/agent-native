@@ -4,6 +4,12 @@ import DiffMatchPatch, {
   DIFF_INSERT,
 } from "diff-match-patch";
 
+import {
+  coversNumber,
+  maskedOffset,
+  maskListNumbers,
+  unmaskedOffset,
+} from "./list-numbers";
 import { canonicalizeNfm, docToNfm, nfmToDoc } from "./nfm";
 import { suggestionSourceAlignment } from "./suggestion-formatting";
 
@@ -36,6 +42,11 @@ function canonicalFormOf(source: string): CanonicalForm {
   if (lastCanonicalForm?.source !== source)
     lastCanonicalForm = { source, canonical: canonicalizeNfm(source) };
   return lastCanonicalForm;
+}
+
+/** `source` as the editor saves it, cached for `placeInCanonicalForm`. */
+export function canonicalMarkdownOf(source: string) {
+  return canonicalFormOf(source).canonical;
 }
 
 // Context that repeats on the saved page, such as two table rows that read the
@@ -141,17 +152,19 @@ function resolveCanonicalizedRange(
   before: string,
   current: string,
   anchor: Range,
+  replacement?: string,
 ) {
   return canonicalFormOf(before).canonical === current
-    ? placeInCanonicalForm(before, current, anchor)
+    ? placeInCanonicalForm(before, current, anchor, replacement)
     : null;
 }
 
 // `canonical` must be the canonical form of `before`.
-function placeInCanonicalForm(
+export function placeInCanonicalForm(
   before: string,
   canonical: string,
   anchor: Range,
+  replacement?: string,
 ) {
   const target = before.slice(anchor.from, anchor.to);
   if (!target)
@@ -159,7 +172,21 @@ function placeInCanonicalForm(
       resolveCanonicalizedInsertion(before, canonical, anchor.from) ??
       resolveAlignedRange(before, canonical, anchor)
     );
-  if (!target.trim()) return null;
+  if (!target.trim()) {
+    if (
+      replacement === undefined ||
+      !suggestionSourceAlignment(before)?.withinText(anchor, "stored")
+    )
+      return null;
+    const range = resolveAlignedRange(before, canonical, anchor);
+    return range &&
+      canonicalizeNfm(
+        before.slice(0, anchor.from) + replacement + before.slice(anchor.to),
+      ) ===
+        canonical.slice(0, range.from) + replacement + canonical.slice(range.to)
+      ? range
+      : null;
+  }
   const range = resolveUnchangedCanonicalRange(
     before,
     canonical,
@@ -311,6 +338,7 @@ export function resolveMarkdownSuggestionRange(
     before.markdown,
     currentMarkdown,
     anchor,
+    after.changedText,
   );
   if (canonicalRange) return canonicalRange;
 
@@ -318,8 +346,77 @@ export function resolveMarkdownSuggestionRange(
     resolveOutsideChange(before.markdown, currentMarkdown, anchor) ??
     resolveParagraphRange(before.markdown, currentMarkdown, anchor) ??
     resolveAcrossSiblingRanges(before.markdown, currentMarkdown, anchor) ??
-    resolveThroughCanonicalForm(before.markdown, currentMarkdown, anchor)
+    resolveThroughCanonicalForm(
+      before.markdown,
+      currentMarkdown,
+      anchor,
+      after.changedText,
+    ) ??
+    resolveAcrossListNumbers(before.markdown, currentMarkdown, anchor)
   );
+}
+
+function resolveAcrossListNumbers(
+  before: string,
+  currentMarkdown: string,
+  anchor: MarkdownAnchor,
+) {
+  const saved = maskListNumbers(before);
+  const current = maskListNumbers(currentMarkdown);
+  if (
+    (saved.text === before && current.text === currentMarkdown) ||
+    coversNumber(saved, anchor.from, anchor.to)
+  )
+    return null;
+  const from = maskedOffset(saved, anchor.from);
+  const to = maskedOffset(saved, anchor.to);
+  if (from === null || to === null || !linesOccurOnce(saved.text, from, to))
+    return null;
+  const siblingRanges: Range[] = [];
+  for (const sibling of anchor.siblingRanges ?? []) {
+    const siblingFrom = maskedOffset(saved, sibling.from);
+    const siblingTo = maskedOffset(saved, sibling.to);
+    if (siblingFrom === null || siblingTo === null) return null;
+    siblingRanges.push({ from: siblingFrom, to: siblingTo });
+  }
+  const text = saved.text;
+  const masked: MarkdownAnchor = {
+    from,
+    to,
+    prefix: text.slice(Math.max(0, from - anchor.prefix.length), from),
+    suffix: text.slice(to, to + anchor.suffix.length),
+    ...(anchor.siblingRanges && { siblingRanges }),
+  };
+  const index = locateUnrepeatedContext(
+    text,
+    current.text,
+    `${masked.prefix}${text.slice(from, to)}${masked.suffix}`,
+  );
+  const range =
+    index >= 0
+      ? {
+          from: index + masked.prefix.length,
+          to: index + masked.prefix.length + to - from,
+        }
+      : (resolveOutsideChange(text, current.text, masked) ??
+        resolveParagraphRange(text, current.text, masked) ??
+        resolveAcrossSiblingRanges(text, current.text, masked));
+  if (!range || !linesOccurOnce(current.text, range.from, range.to))
+    return null;
+  const placed = {
+    from: unmaskedOffset(current, range.from),
+    to: unmaskedOffset(current, range.to),
+  };
+  return coversNumber(current, placed.from, placed.to) ? null : placed;
+}
+
+function linesOccurOnce(text: string, from: number, to: number) {
+  const start = from === 0 ? 0 : text.lastIndexOf("\n", from - 1) + 1;
+  const end = text.indexOf("\n", to);
+  const lines = `\n${text.slice(start, end < 0 ? text.length : end)}\n`;
+  const padded = `\n${text}\n`;
+  const first = padded.indexOf(lines);
+  return first >= 0 && padded.indexOf(lines, first + 1) < 0;
 }
 
 // A page an agent wrote, with blank lines or a pipe table, is saved in the
@@ -333,10 +430,11 @@ function resolveThroughCanonicalForm(
   before: string,
   current: string,
   anchor: MarkdownAnchor,
+  replacement: string,
 ) {
   const { canonical: context } = canonicalFormOf(before);
   if (context === before) return null;
-  const range = placeInCanonicalForm(before, context, anchor);
+  const range = placeInCanonicalForm(before, context, anchor, replacement);
   if (!range) return null;
   const prefix = context.slice(Math.max(0, range.from - 32), range.from);
   const index = locateUnrepeatedContext(
@@ -382,6 +480,7 @@ export function resolveMarkdownSuggestionRangeInContext(
   if (!resolveMarkdownSuggestionRange(currentMarkdown, operation)) return null;
   // A moved exact quote is enough to review, but not to confirm application.
   const before = operation.before as { markdown: string };
+  const { changedText } = operation.after as { changedText: string };
   const anchor = operation.anchor as MarkdownAnchor;
   if (currentMarkdown === before.markdown)
     return { from: anchor.from, to: anchor.to };
@@ -389,7 +488,12 @@ export function resolveMarkdownSuggestionRangeInContext(
   const contextualRange =
     context === before.markdown
       ? anchor
-      : resolveCanonicalizedRange(before.markdown, context, anchor);
+      : resolveCanonicalizedRange(
+          before.markdown,
+          context,
+          anchor,
+          changedText,
+        );
   if (!contextualRange) return null;
   if (
     blockRanges(context).some(
@@ -404,7 +508,12 @@ export function resolveMarkdownSuggestionRangeInContext(
       ...contextualRange,
     });
   return (
-    resolveCanonicalizedRange(before.markdown, currentMarkdown, anchor) ??
+    resolveCanonicalizedRange(
+      before.markdown,
+      currentMarkdown,
+      anchor,
+      changedText,
+    ) ??
     resolveOutsideChange(before.markdown, currentMarkdown, anchor) ??
     resolveParagraphRange(before.markdown, currentMarkdown, anchor) ??
     resolveAcrossSiblingRanges(before.markdown, currentMarkdown, anchor)
@@ -445,47 +554,38 @@ function resolveAcrossSiblingRanges(
   );
   if (targetSegment < 0 || !fixed[targetSegment]!.text) return null;
 
-  const mapped = new Set<number>();
-  let visited = 0;
-  const visit = (
-    segmentIndex: number,
-    minimum: number,
-    targetStart: number,
-  ) => {
-    if (++visited > 256 || mapped.size > 1) return;
-    if (segmentIndex === fixed.length) {
-      if (minimum <= current.length) mapped.add(targetStart);
-      return;
-    }
-    const segment = fixed[segmentIndex]!;
-    if (!segment.text) {
-      visit(segmentIndex + 1, minimum, targetStart);
-      return;
-    }
-    let position = current.indexOf(segment.text, minimum);
-    while (position >= 0) {
-      if (segmentIndex === 0 && position !== 0) break;
-      if (
-        segmentIndex === fixed.length - 1 &&
-        position + segment.text.length !== current.length
-      ) {
-        position = current.indexOf(segment.text, position + 1);
-        continue;
-      }
-      visit(
-        segmentIndex + 1,
-        position + segment.text.length,
-        segmentIndex === targetSegment
-          ? position + anchor.from - segment.from
-          : targetStart,
-      );
-      if (visited > 256 || mapped.size > 1) return;
-      position = current.indexOf(segment.text, position + 1);
-    }
-  };
-  visit(0, 0, -1);
-  if (visited > 256 || mapped.size !== 1) return null;
-  const from = [...mapped][0]!;
+  // Every way to lay the fixed text out on `current` lies between the earliest
+  // and the latest one, so the target has one place only if those two agree.
+  const last = fixed.length - 1;
+  let earliest = -1;
+  let end = 0;
+  for (const [index, segment] of fixed.entries()) {
+    const { text } = segment;
+    if (!text) continue;
+    let position = current.indexOf(text, end);
+    if (index === 0) position = current.startsWith(text) ? 0 : -1;
+    else if (index === last)
+      position = current.endsWith(text) ? current.length - text.length : -1;
+    if (position < end) return null;
+    if (index === targetSegment)
+      earliest = position + anchor.from - segment.from;
+    end = position + text.length;
+  }
+  let latest = -1;
+  let start = current.length;
+  for (const [index, segment] of [...fixed.entries()].reverse()) {
+    const { text } = segment;
+    if (!text) continue;
+    start =
+      index === 0
+        ? 0
+        : index === last
+          ? current.length - text.length
+          : current.lastIndexOf(text, start - text.length);
+    if (index === targetSegment) latest = start + anchor.from - segment.from;
+  }
+  if (earliest !== latest) return null;
+  const from = earliest;
   const to = from + anchor.to - anchor.from;
   return current.slice(from, to) === before.slice(anchor.from, anchor.to)
     ? { from, to }
@@ -498,6 +598,24 @@ export function resolveOutsideChange(
   anchor: { from: number; to: number },
 ) {
   if (currentMarkdown === before) return { from: anchor.from, to: anchor.to };
+  const { from: changeFrom, to: changeTo } = changedRegion(
+    before,
+    currentMarkdown,
+  );
+  const insertion = anchor.from === anchor.to;
+  const inPrefix = insertion ? anchor.to < changeFrom : anchor.to <= changeFrom;
+  const inSuffix = insertion ? anchor.from > changeTo : anchor.from >= changeTo;
+  if (!inPrefix && !inSuffix) return null;
+  const shift = inPrefix ? 0 : currentMarkdown.length - before.length;
+  return { from: anchor.from + shift, to: anchor.to + shift };
+}
+
+/**
+ * The stretch of `before` that `currentMarkdown` rewrote: from where the two
+ * first differ to where they agree again through the end. Next to repeated
+ * characters it takes in every place the change could have been.
+ */
+export function changedRegion(before: string, currentMarkdown: string) {
   let prefix = 0;
   while (
     prefix < before.length &&
@@ -515,18 +633,14 @@ export function resolveOutsideChange(
   ) {
     suffix += 1;
   }
-  const changeFrom = Math.min(
-    prefix,
-    before.length - suffix,
-    currentMarkdown.length - suffix,
-  );
-  const changeTo =
-    before.length -
-    Math.min(suffix, before.length - prefix, currentMarkdown.length - prefix);
-  const insertion = anchor.from === anchor.to;
-  const inPrefix = insertion ? anchor.to < changeFrom : anchor.to <= changeFrom;
-  const inSuffix = insertion ? anchor.from > changeTo : anchor.from >= changeTo;
-  if (!inPrefix && !inSuffix) return null;
-  const shift = inPrefix ? 0 : currentMarkdown.length - before.length;
-  return { from: anchor.from + shift, to: anchor.to + shift };
+  return {
+    from: Math.min(
+      prefix,
+      before.length - suffix,
+      currentMarkdown.length - suffix,
+    ),
+    to:
+      before.length -
+      Math.min(suffix, before.length - prefix, currentMarkdown.length - prefix),
+  };
 }

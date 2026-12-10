@@ -1,6 +1,67 @@
-import enUS from "./en-US";
+import type { PluralLocaleMessages } from "./en-US";
 
 const frFR = {
+  siteContent: {
+    recipeWhen: "Quand",
+    howOften: "À quelle fréquence",
+    filterRole: "Rôle",
+    filterAll: "Tous",
+    filterEngineering: "Ingénierie",
+    filterProduct: "Produit",
+    filterDesign: "Design",
+    filterMarketing: "Marketing",
+    filterRevops: "RevOps",
+    filterSales: "Ventes",
+    filterFounders: "Fondateurs",
+    filterFinance: "Finance",
+    filterEmpty: "Aucun cas d’usage ne correspond à ces filtres.",
+    filterClear: "Effacer les filtres",
+    browseArticles:
+      "Ou parcourez les {{articles}} pour trouver des modèles et des tutoriels.",
+    articlesLink: "articles",
+    whatYouUse: "Ce que vous utilisez",
+    usedFor: "Pour",
+    whereItBreaks: "Les limites",
+    updatedDate: "Mis à jour le {{date}}",
+    publishedDate: "Publié le {{date}}",
+    useCases: "Cas d’usage",
+    useCasesDescription: "Pages pour les tâches récurrentes, par app",
+    useCasesTitle:
+      "Le travail récurrent, réalisé avec une app Agent-Native et votre agent IA",
+    useCasesIntro:
+      "Choisissez le travail que vous faites encore et encore, ou parcourez les {{articles}} pour trouver des modèles et des tutoriels.",
+    articles: "Articles",
+    articlesIntro:
+      "Des guides et des explications pour le travail récurrent avec des agents IA.",
+    articleCount_one: "{{count}} article",
+    articleCount_many: "{{count}} d’articles",
+    articleCount_other: "{{count}} articles",
+    copyPage: "Copier la page",
+    enlargeImage: "Agrandir l’image",
+    closeImage: "Fermer l’image",
+    copyPrompt: "Copier le prompt",
+    promptHint: "Collez le prompt dans la zone de saisie de {{app}}.",
+    copyLink: "Copier le lien",
+    copied: "Copié",
+    copyFailed: "Impossible de copier. Réessayez.",
+    breadcrumb: "Fil d’Ariane",
+    readTime_one: "{{count}} min de lecture",
+    readTime_many: "{{count}} min de lecture",
+    readTime_other: "{{count}} min de lecture",
+    partOf: "Fait partie de :",
+    moreArticles: "Plus d’articles {{category}}",
+    genericMore: "Plus d’articles",
+    showMore: "Afficher plus d’articles",
+    topics: {
+      clips:
+        "Enregistrements d’écran, réunions et dictées utilisables par votre agent IA",
+      design: "Prototypes interactifs avec votre agent IA",
+      slides: "Présentations conformes à votre marque avec votre agent IA",
+      plans:
+        "Plans visuels et récapitulatifs pour votre agent de développement IA",
+      analytics: "Questions en langage courant, graphiques et tableaux de bord",
+    },
+  },
   agentChat: {
     setup: {
       providerStatusUnavailable: "Impossible de confirmer que l’IA est prête.",
@@ -19,6 +80,7 @@ const frFR = {
   header: {
     docs: "Documents",
     templates: "Apps",
+    download: "Télécharger",
     skills: "Compétences",
     searchAria: "Rechercher dans la documentation",
     searchPlaceholder: "Rechercher...",
@@ -559,11 +621,40 @@ const frFR = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "Messagerie",
+        description: "Lisez, classez et traitez vos e-mails.",
+      },
+      calendar: {
+        name: "Agenda",
+        description: "Planifiez votre semaine et vos réunions.",
+      },
+      content: {
+        name: "Documents",
+        description: "Rédigez et organisez des documents partagés.",
+      },
+      "team-chat": {
+        name: "Chat d’équipe",
+        description:
+          "Échangez en équipe dans des canaux et des fils de discussion.",
+      },
+      design: {
+        name: "Design",
+        description: "Transformez une idée en prototype interactif.",
+      },
+      clips: {
+        name: "Clips",
+        description: "Enregistrez votre écran et partagez la démonstration.",
+      },
+    },
     title: "Applications open source natives pour agents que vous possédez",
     eyebrow:
       "Partez d'une app fonctionnelle et laissez l'agent la faire évoluer.",
     body: "Vous pouvez tout personnaliser.",
     firstPartyTitle: "Créées par Agent-Native",
+    downloadDesktopApp: "Télécharger l’application de bureau",
+    legacyApps: "Anciennes apps",
     community:
       "Vous préférez une app vide ? Commencez de zéro avec le guide du framework.",
     createYourOwn: "Commencer de zéro",
@@ -653,6 +744,9 @@ const frFR = {
     waitlistUnavailable:
       "Les inscriptions à la liste d'attente ne sont pas encore disponibles dans cet environnement. Essayez plutôt le site de documentation hébergé.",
     launchBuilder: "Lancer Builder",
+    newAppPrompt: "Crée une nouvelle application Agent-Native.",
+    customizeTemplatePrompt:
+      "Personnalise le modèle Agent-Native {{template}} selon mon flux de travail.",
   },
   templateCard: {
     pasteIntoTerminal: "Collez dans votre terminal.",
@@ -2216,28 +2310,12 @@ const frFR = {
     runFromSource: "Créez le vôtre",
     runFromSourceBody:
       "Créez une application Agent-Native depuis la ligne de commande et lancez-la localement sur macOS, Windows ou Linux.",
+    comingSoon: "Bientôt disponible",
     platforms: {
       mac: {
         primary: "Télécharger pour Apple Silicon",
-        alternative: "Mac Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Télécharger pour Windows",
-        alternative: "ARM64",
-        gridPrimary: "Installateur x64",
-        gridAlternative: "Installateur Arm64",
-        note: "Windows 10 ou version ultérieure.",
-      },
-      linux: {
-        primary: "Télécharger l'archive Linux",
-        appImage: "Télécharger l'AppImage",
-        deb: "Télécharger le .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universel",
-        gridDeb: "Debian / Ubuntu",
-        note: "L'archive fonctionne sans FUSE. AppImage peut nécessiter FUSE 2 sur certaines distributions.",
       },
     },
   },
@@ -2607,6 +2685,20 @@ const frFR = {
     clientEntryPoints: "Points d'entrée",
     routing: "Routage",
     actions: "Opérations",
+    actionsPackageSection: "Paquet Actions",
+    actionsPackageOverview: "Vue d’ensemble",
+    actionsPackageQuickstart: "Démarrage rapide",
+    actionsPackageWhy: "Pourquoi Actions ?",
+    actionsPackageIntegrations: "Intégrations",
+    actionsPackageNext: "Next.js",
+    actionsPackageVite: "Vite",
+    actionsPackageSolid: "SolidJS",
+    actionsPackageVue: "Vue et Nuxt",
+    actionsPackageSvelte: "Svelte et SvelteKit",
+    actionsPackageServers: "Autres frameworks et serveurs",
+    actionsPackageSurfaces: "CLI, MCP et SDK d’IA",
+    actionsPackageAuthMigration: "Auth et migration",
+    actionsPackageBeyond: "Au-delà des Actions",
     actionsOverview: "Vue d’ensemble",
     actionsDefining: "Définir des actions",
     actionsAccessControl: "Accès et autorisation",
@@ -2619,6 +2711,7 @@ const frFR = {
     databaseProviders: "Fournisseurs de bases de données",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",
@@ -2626,6 +2719,7 @@ const frFR = {
     internationalization: "Internationalisation",
     localFileMode: "Mode fichiers locaux",
     fileUploads: "Téléversements",
+    stagedUploads: "Téléversements par étapes",
     deployment: "Déploiement",
     deploymentOverview: "Vue d’ensemble",
     deploymentProviders: "Fournisseurs d’hébergement",
@@ -2648,6 +2742,7 @@ const frFR = {
     deploymentEnvironmentVariables: "Déploiement : Variables d'Environnement",
     updatingUiInProduction: "Mettre à Jour l'UI en Production",
     environmentVariables: "Variables d'environnement",
+    telemetry: "Télémétrie",
     progress: "Progression",
     authentication: "Authentification",
     multiTenancy: "Multilocation",
@@ -2713,7 +2808,9 @@ const frFR = {
     blueprintInstaller: "Installateur Blueprint",
     chat: "Chat",
     chatOverview: "Vue d'ensemble",
-    chatFirstEdits: "Votre première fonctionnalité",
+    chatFeatures: "Fonctionnalités",
+    chatAgent: "Parler à l'agent",
+    chatIntegrations: "Utilisation multi-apps",
     chatDevelopers: "Guide développeur",
     calendar: "Calendrier",
     calendarOverview: "Vue d'ensemble",
@@ -2787,6 +2884,6 @@ const frFR = {
     docsComponents: "Docs Components",
     formsDevelopers: "Guide développeur",
   },
-} satisfies typeof enUS;
+} satisfies PluralLocaleMessages;
 
 export default frFR;

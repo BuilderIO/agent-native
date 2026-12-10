@@ -35,7 +35,7 @@ Page ids are stable URL segments (`/settings/<page>` and
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
 | Account      | Profile (`profile`), Preferences (`preferences`), Security (`security`)                                                                                         | Everyone          |
 | Connections  | Integrations (`integrations`, with `integrations/builder` for Builder.io), API keys (`api-keys`)                                                                | Everyone          |
-| Agent        | Model (`model`), Instructions (`instructions`), Memory (`memory`), Skills (`skills`), Files (`files`), Sub-agents (`sub-agents`)                                | Everyone          |
+| Agent        | Model (`model`), Approvals (`approvals`), Instructions (`instructions`), Memory (`memory`), Skills (`skills`), Files (`files`), Sub-agents (`sub-agents`)       | Everyone          |
 | Organization | General (`org`), Members (`members`), Usage (`usage`)                                                                                                           | Everyone          |
 | Organization | Authentication (`auth`), Apps (`apps`), Infrastructure (`infra`), Audit log (`audit`)                                                                           | Owners and admins |
 | App name     | General (`app`), Notifications (`notifications`), Automations (`automations`), Channels (`channels`), MCP server (`mcp`), Creative context (`creative-context`) | Everyone          |
@@ -219,6 +219,12 @@ An app's own rows follow the same rule: every control on `generalGroups`,
 
 Owners and admins run on the organization's provider keys and Builder.io connection first, with their own as the fallback; members run on their own first. When saving a key, owners and admins save it for the organization by default and can pick **Personal**; members save personally.
 
+### Connecting Builder.io from your own screen {#builder-connect-flow}
+
+`useBuilderStatus` and `useBuilderConnectFlow` from `@agent-native/toolkit/app/settings` let an app put a Builder.io connect button on its own screen. `useBuilderStatus` reads whether a connection is configured; `useBuilderConnectFlow` returns `start()`, which opens the connect pop-up.
+
+Call `start()` without a `scope` unless you need one exact connection. The server then picks by role, following the table above: owners and admins connect for the organization, members connect personally. Passing `scope: "personal"` as an owner or admin is refused. In an app where every user owns a one-person organization, every user is an owner, so omit `scope` and each user's connection becomes their organization's connection.
+
 ## UX standard {#ux-standard}
 
 - Keep durable settings in Settings. The agent sidebar links into a page
@@ -246,6 +252,11 @@ in **Settings → Labs** before connecting ChatGPT.
 Open-source apps running locally need neither OpenAI partner approval nor a
 preconfigured client ID. At first sign-in, OpenAI issues a client ID, and the
 app saves it for later sign-ins with that ChatGPT account.
+
+ChatGPT plan access requires a personal account. For local development, set
+`access.autoCreateDefaultOrg: false` before the first sign-in so the app does
+not create a default organization for that account. If an account already
+belongs to an organization, use a personal account for ChatGPT plan access.
 
 The OAuth callback must use `http://127.0.0.1` on the user's machine.
 `localhost` is not an accepted substitute. The self-serve flow does not support

@@ -30,6 +30,8 @@ export default defineAction({
     form: z.string().optional().describe("Form ID (legacy alias for formId)"),
   }),
   outputSchema: dataInsightsWidgetResultSchema,
+  outputErrorStrategy: "strict",
+  mcpOutputSchema: true,
   chatUI: {
     renderer: ACTION_CHAT_UI_DATA_INSIGHTS_RENDERER,
     title: "Form preview",
@@ -37,6 +39,7 @@ export default defineAction({
   },
   http: { method: "GET" },
   readOnly: true,
+  mcpTool: "search",
   run: async (args) => {
     const formId = args.formId ?? args.form;
     if (!formId) fail("formId is required", { errorCode: "form_id_required" });

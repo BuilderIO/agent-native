@@ -4,7 +4,8 @@ vi.mock("@agent-native/core/server", () => ({
   OG_FONT_FAMILY: "Liberation Sans",
 }));
 
-import { resolveDashboardFunnelRows } from "../../shared/dashboard-funnel";
+import { resolveDashboardFunnelRows } from "@agent-native/toolkit/dashboard/dashboard-funnel";
+
 import {
   estimateTextWidth,
   REPORT_CHART_FONT_FAMILY,
@@ -264,6 +265,58 @@ describe("renderReportChartSvg", () => {
       "10.00%",
       "0.00%",
     ]);
+  });
+
+  it("formats duration axis ticks as minutes and hours", () => {
+    const svg = renderReportChartSvg({
+      ...base,
+      type: "line",
+      series: [
+        {
+          label: "Median time",
+          data: [600, 1200, 1800, 2400],
+          formatter: "duration",
+        },
+      ],
+    });
+
+    expect(leftAxisTicks(svg)).toEqual([
+      "40 min",
+      "30 min",
+      "20 min",
+      "10 min",
+      "0 sec",
+    ]);
+  });
+
+  it("steps duration axes in whole units so no two labels repeat", () => {
+    const svg = renderReportChartSvg({
+      ...base,
+      type: "line",
+      series: [
+        { label: "Signups", data: [10, 20, 30, 40] },
+        {
+          label: "Median time",
+          data: [30, 119, 45, 80],
+          axis: "right",
+          formatter: "duration",
+        },
+      ],
+    });
+
+    expect(rightAxisTicks(svg)).toEqual(["2 min", "1 min", "0 sec"]);
+    expect(leftAxisTicks(svg)).toEqual(["40", "30", "20", "10", "0"]);
+    expect(
+      leftAxisTicks(
+        renderReportChartSvg({
+          ...base,
+          type: "bar",
+          series: [
+            { label: "Wait", data: [3600, 86400], formatter: "duration" },
+          ],
+        }),
+      ),
+    ).toEqual(["24 hours", "18 hours", "12 hours", "6 hours", "0 sec"]);
   });
 
   it("stacks bars per axis instead of summing two units into one bar", () => {
@@ -776,6 +829,23 @@ describe("renderReportChartSvg events", () => {
     });
     expect(svg).toContain("Beta launch");
     expect(svg).toContain('stroke-dasharray="3 3"');
+  });
+
+  it("keeps only valid hex colors in SVG event markup", () => {
+    const svg = renderReportChartSvg({
+      labels: ["2026-10-12", "2026-10-13", "2026-10-14"],
+      series: [{ label: "WAU", data: [1, 2, 3] }],
+      type: "area",
+      width: 720,
+      height: 320,
+      events: [
+        { index: 1, label: "Valid", color: "#abcd" },
+        { index: 2, label: "Invalid", color: "#12345" },
+      ],
+    });
+
+    expect(svg).toContain('stroke="#abcd"');
+    expect(svg).not.toContain("#12345");
   });
 
   const days = Array.from(

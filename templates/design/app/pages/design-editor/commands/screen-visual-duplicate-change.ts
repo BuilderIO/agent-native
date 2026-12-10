@@ -1,6 +1,6 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { buildCodeLayerProjection } from "@shared/code-layer";
 import { isRunningAppSourceType } from "@shared/source-mode";
-import { toast } from "sonner";
 
 import type { ElementInfo } from "@/components/design/types";
 import type { ClipboardContentMutationPublication } from "@/lib/clipboard-content-lineage";
@@ -64,10 +64,6 @@ export interface ScreenVisualDuplicateChangeArgs {
       insertedHtml?: string;
     },
   ) => void;
-  remapMotionTracksForClone?: (
-    nodeIdMap: Map<string, string>,
-    targetFileId: string,
-  ) => void;
   selectionBefore?: GeometryHistorySelection;
   handleVisualDuplicateChange: (
     selector: string,
@@ -103,7 +99,6 @@ export function runScreenVisualDuplicateChange(
     handleVisualDuplicateChange,
     overviewScreens,
     recordPendingLiveStructureEdit,
-    remapMotionTracksForClone,
     selectionBefore,
     t,
   }: ScreenVisualDuplicateChangeArgs,
@@ -134,7 +129,7 @@ export function runScreenVisualDuplicateChange(
   );
   const canEditScreen =
     canEditDesign ||
-    (screenSourceType === "localhost" && canEditLiveScreen?.(screenId));
+    (isRunningAppSourceType(screenSourceType) && canEditLiveScreen?.(screenId));
   if (!canEditScreen) return false;
   if (isRunningAppSourceType(screenSourceType)) {
     recordPendingLiveStructureEdit(
@@ -166,9 +161,10 @@ export function runScreenVisualDuplicateChange(
   let structureUnsupported = false;
   const onUnsupportedStructure = () => {
     structureUnsupported = true;
-    toast.error(
-      t("designEditor.componentInstances.linkedStructureUnsupported"),
-    );
+    toast.add({
+      type: "error",
+      title: t("designEditor.componentInstances.linkedStructureUnsupported"),
+    });
   };
   const baseContent = getScreenContent(screenId);
   const source = { kind: "design-file" as const, fileId: screenId };
@@ -243,9 +239,6 @@ export function runScreenVisualDuplicateChange(
         selectionNodeIds: linkedPlan.selectionNodeIds,
       },
       linkedSelectionBefore,
-      remapMotionTracksForClone
-        ? () => remapMotionTracksForClone(linkedPlan.nodeIdMap, screenId)
-        : undefined,
     );
     return true;
   }
@@ -256,8 +249,10 @@ export function runScreenVisualDuplicateChange(
   );
   if (structureUnsupported) return false;
   if (!nextContent) {
-    toast.error(t("designEditor.toasts.layerMoveFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
     });
     return false;
   }

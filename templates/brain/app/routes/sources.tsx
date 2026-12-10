@@ -1,16 +1,19 @@
+import { appPath } from "@agent-native/core/client/api-path";
 import {
   useActionMutation,
   useActionQuery,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { ShareButton } from "@agent-native/toolkit/app/sharing";
-import { VisibilityBadge } from "@agent-native/toolkit/sharing";
+import { VisibilityBadge } from "@agent-native/toolkit/app/sharing/VisibilityBadge";
 import {
   IconAlertTriangle,
   IconArchive,
   IconBrandGithub,
   IconBrandSlack,
   IconBrandZoom,
+  IconCalendar,
+  IconMail,
   IconChecks,
   IconChevronDown,
   IconCircleCheck,
@@ -52,6 +55,7 @@ import {
 } from "@/components/brain/Surface";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
   DialogContent,
@@ -128,15 +132,26 @@ import {
 import { cn } from "@/lib/utils";
 
 import {
+  DISTILLATION_HANDOFF_CANCELLED_ERROR,
+  DISTILLATION_HANDOFF_DELIVERY_UNKNOWN_ERROR,
+} from "../../shared/distillation-handoff-errors";
+import {
+  documentImportFormat,
+  DOCUMENT_IMPORT_EXTENSIONS,
+} from "../../shared/document-import";
+import { isGoogleSourceProvider } from "../../shared/google-source-config";
+import {
   sourceListValues,
   validateGitHubRepoInput,
   validateSlackChannelInput,
   type SourceConfigIssue,
 } from "../../shared/source-config-validation";
+import { COMPANY_CONTEXT_INTAKE_KEY } from "../../shared/types";
 import {
   invalidZoomMeetingIds,
   zoomFilterLines,
 } from "../../shared/zoom-meeting-filter";
+import { activeConnectionMasksLocalCredentialFailure } from "./source-readiness";
 
 type Provider =
   | "manual"
@@ -145,7 +160,10 @@ type Provider =
   | "slack"
   | "granola"
   | "github"
-  | "zoom";
+  | "zoom"
+  | "google_calendar"
+  | "gmail"
+  | "google_drive";
 type CaptureStatusFilter = BrainCaptureReviewStatus | "all";
 type BrainT = ReturnType<typeof useT>;
 
@@ -164,6 +182,10 @@ interface SourceFormState {
   githubState: "open" | "closed" | "all";
   githubIncludeIssues: boolean;
   githubIncludePullRequests: boolean;
+  googleConfigExtras: Record<string, unknown>;
+  googleCalendarId: string;
+  googleMailQuery: string;
+  googleDriveFileIds: string;
   workspaceConnectionId: string;
   pollMinutes: string;
   sourceKey: string;
@@ -177,6 +199,19 @@ const providers: Array<{
   detail: string;
   icon: typeof IconDatabaseImport;
 }> = [
+  {
+    value: "google_calendar",
+    label: "",
+    detail: "",
+    icon: IconCalendar,
+  },
+  { value: "gmail", label: "", detail: "", icon: IconMail },
+  {
+    value: "google_drive",
+    label: "",
+    detail: "",
+    icon: IconFolderOpen,
+  },
   {
     value: "slack",
     label: "Slack",
@@ -223,6 +258,12 @@ const providers: Array<{
 
 function defaultTitle(provider: Provider, t?: ReturnType<typeof useT>) {
   switch (provider) {
+    case "google_calendar":
+      return t?.("sources.defaultTitle.google_calendar") ?? "Google Calendar";
+    case "gmail":
+      return t?.("sources.defaultTitle.gmail") ?? "Gmail";
+    case "google_drive":
+      return t?.("sources.defaultTitle.google_drive") ?? "Google Drive";
     case "slack":
       return t?.("sources.defaultTitle.slack") ?? "Slack knowledge channels";
     case "granola":
@@ -262,6 +303,10 @@ function defaultForm(
     githubState: "all",
     githubIncludeIssues: true,
     githubIncludePullRequests: true,
+    googleConfigExtras: {},
+    googleCalendarId: "primary",
+    googleMailQuery: "newer_than:30d",
+    googleDriveFileIds: "",
     workspaceConnectionId: "",
     pollMinutes: "60",
     sourceKey: provider === "generic" || provider === "clips" ? provider : "",
@@ -269,7 +314,8 @@ function defaultForm(
       provider === "slack" ||
       provider === "granola" ||
       provider === "github" ||
-      provider === "zoom",
+      provider === "zoom" ||
+      isGoogleSourceProvider(provider),
     includePublicChannels: false,
   };
 }
@@ -332,6 +378,32 @@ function formFromSource(source: BrainSource): SourceFormState {
         : "all",
     githubIncludeIssues: config.includeIssues !== false,
     githubIncludePullRequests: config.includePullRequests !== false,
+    googleConfigExtras:
+      typeof config.google === "object" &&
+      config.google &&
+      !Array.isArray(config.google)
+        ? (config.google as Record<string, unknown>)
+        : {},
+    googleCalendarId:
+      typeof config.google === "object" &&
+      config.google &&
+      "calendarId" in config.google &&
+      typeof config.google.calendarId === "string"
+        ? config.google.calendarId
+        : "primary",
+    googleMailQuery:
+      typeof config.google === "object" &&
+      config.google &&
+      "query" in config.google &&
+      typeof config.google.query === "string"
+        ? config.google.query
+        : "newer_than:30d",
+    googleDriveFileIds:
+      typeof config.google === "object" &&
+      config.google &&
+      "fileIds" in config.google
+        ? listValue(config.google.fileIds)
+        : "",
     workspaceConnectionId:
       typeof config.workspaceConnectionId === "string"
         ? config.workspaceConnectionId
@@ -395,6 +467,14 @@ function buildConfig(form: SourceFormState) {
     config.limit = numberValue(form.githubLimit, 25, 1, 100);
     config.includeIssues = form.githubIncludeIssues;
     config.includePullRequests = form.githubIncludePullRequests;
+  }
+  if (isGoogleSourceProvider(form.provider)) {
+    config.google = {
+      ...form.googleConfigExtras,
+      calendarId: form.googleCalendarId.trim(),
+      query: form.googleMailQuery.trim(),
+      fileIds: splitLines(form.googleDriveFileIds),
+    };
   }
   config.workspaceConnectionId = form.workspaceConnectionId.trim();
   if (form.sourceKey.trim()) config.sourceKey = form.sourceKey.trim();
@@ -674,7 +754,10 @@ function workspaceStatusClass(status: BrainWorkspaceConnectionStatus) {
 
 function supportsWorkspaceConnectionBinding(provider: Provider) {
   return (
-    provider === "slack" || provider === "granola" || provider === "github"
+    provider === "slack" ||
+    provider === "granola" ||
+    provider === "github" ||
+    isGoogleSourceProvider(provider)
   );
 }
 
@@ -866,6 +949,16 @@ function credentialPathReadiness(
     };
   }
 
+  if (health.status === "unavailable") {
+    return {
+      label: t("sources.credentialPath"),
+      value: t("sources.workspaceStatus.error"),
+      detail: t("sources.readiness.providerUnknown"),
+      tone: "attention",
+      icon: IconAlertTriangle,
+    };
+  }
+
   const available = availableCredentialDetails(provider)[0];
   if (available?.provenance?.source === "workspace_connection") {
     return {
@@ -920,7 +1013,10 @@ function providerConnectionReadiness(
 ): ProviderReadinessItem {
   const workspace = provider.workspaceConnection;
   const health = provider.providerHealth?.status;
-  if (!provider.sourceProviderSupported) {
+  if (
+    !provider.sourceProviderSupported &&
+    provider.rawProviderApi?.available !== true
+  ) {
     return {
       label: t("sources.providerConnection"),
       value: t("sources.providerHealth.metadataOnly"),
@@ -954,8 +1050,15 @@ function providerConnectionReadiness(
   if (health === "unhealthy") {
     return {
       label: t("sources.providerConnection"),
-      value: t("sources.readiness.repair"),
-      detail: t("sources.readiness.reauthorizeProviderConnection"),
+      value: provider.usesBrainLocalCredentials
+        ? t("sources.workspaceStatus.error")
+        : t("sources.readiness.repair"),
+      detail:
+        provider.usesBrainLocalCredentials &&
+        provider.credentialHealth?.status === "unavailable"
+          ? t("sources.readiness.providerUnknown")
+          : (provider.providerHealth?.message ??
+            t("sources.readiness.reauthorizeProviderConnection")),
       tone: "attention",
       icon: IconAlertTriangle,
     };
@@ -982,6 +1085,12 @@ function providerConnectionReadiness(
 }
 
 function providerReadinessItems(provider: BrainConnectionProvider, t: BrainT) {
+  if (provider.usesBrainLocalCredentials) {
+    return [
+      providerConnectionReadiness(provider, t),
+      credentialPathReadiness(provider, t),
+    ];
+  }
   return [
     sharedConnectionReadiness(provider, t),
     appGrantReadiness(provider, t),
@@ -995,10 +1104,51 @@ function providerReadinessCallout(
   t: BrainT,
 ): ProviderReadinessItem & { title: string } {
   const workspace = provider.workspaceConnection;
-  if (!provider.sourceProviderSupported) {
+  if (
+    !provider.sourceProviderSupported &&
+    provider.rawProviderApi?.available !== true
+  ) {
     return {
       ...providerConnectionReadiness(provider, t),
       title: t("sources.connectionMetadataOnly"),
+    };
+  }
+  if (
+    !provider.sourceProviderSupported &&
+    provider.rawProviderApi?.available === true &&
+    provider.providerHealth?.status === "ready"
+  ) {
+    return {
+      label: t("sources.readinessLabel"),
+      value: t("sources.providerHealth.ready"),
+      title: t("sources.scopedCredentialsReady"),
+      detail: t("sources.readiness.scopedCredentialRefsConfigured"),
+      tone: "ready",
+      icon: IconCircleCheck,
+    };
+  }
+  if (
+    provider.usesBrainLocalCredentials &&
+    provider.providerHealth?.status === "unhealthy"
+  ) {
+    return {
+      label: t("sources.readinessLabel"),
+      value: t("sources.workspaceStatus.error"),
+      title: providerHealthLabel(provider, t),
+      detail:
+        provider.credentialHealth?.status === "unavailable"
+          ? t("sources.readiness.providerUnknown")
+          : (provider.providerHealth.message ??
+            t("sources.readiness.providerUnknown")),
+      tone: "attention",
+      icon: IconAlertTriangle,
+    };
+  }
+  if (activeConnectionMasksLocalCredentialFailure(provider)) {
+    return {
+      ...providerConnectionReadiness(provider, t),
+      label: t("sources.readinessLabel"),
+      title: t("sources.connectTheProvider"),
     };
   }
   if (workspace?.hasActiveWorkspaceConnection) {
@@ -1021,7 +1171,10 @@ function providerReadinessCallout(
       icon: IconAlertTriangle,
     };
   }
-  if (scopedCredentialCount(provider)) {
+  if (
+    provider.providerHealth?.status === "ready" &&
+    scopedCredentialCount(provider)
+  ) {
     return {
       label: t("sources.readinessLabel"),
       value: t("sources.readiness.local"),
@@ -1165,7 +1318,9 @@ function ProviderCatalog({
             const GrantIcon = grantStateIcon(grantState);
             const credentialRefs = providerWorkspaceCredentialRefs(provider);
             const missingCredentialMessage =
-              provider.credentialHealth?.missingMessages[0] ?? null;
+              provider.credentialHealth?.status === "unavailable"
+                ? t("sources.readiness.providerUnknown")
+                : (provider.credentialHealth?.missingMessages[0] ?? null);
             const credentialBadges = credentialRefs.length
               ? credentialRefs.map((ref, index) => ({
                   key: `${refLabel(ref)}-${index}`,
@@ -1209,17 +1364,21 @@ function ProviderCatalog({
                       <p className="mt-1 text-xs text-muted-foreground">
                         {provider.hasConfiguredSources
                           ? `${provider.configuredSourceCount.toLocaleString()} configured`
-                          : t("sources.noBrainSourcesYet")}
+                          : provider.rawProviderApi?.available
+                            ? provider.description
+                            : t("sources.noBrainSourcesYet")}
                       </p>
                     </div>
                   </div>
-                  <Badge
-                    variant="outline"
-                    className={`${grantStateClass(grantState)} w-fit max-w-full`}
-                  >
-                    <GrantIcon className="me-1 size-3" />
-                    {grantStateLabel(grantState, t)}
-                  </Badge>
+                  {!provider.usesBrainLocalCredentials ? (
+                    <Badge
+                      variant="outline"
+                      className={`${grantStateClass(grantState)} w-fit max-w-full`}
+                    >
+                      <GrantIcon className="me-1 size-3" />
+                      {grantStateLabel(grantState, t)}
+                    </Badge>
+                  ) : null}
                   <Badge
                     variant="outline"
                     className={`${providerHealthClass(provider)} w-fit max-w-full`}
@@ -1229,8 +1388,10 @@ function ProviderCatalog({
                 </div>
 
                 <p className="text-xs leading-5 text-muted-foreground">
-                  {provider.providerHealth?.message ??
-                    grantStateDetail(provider, grantState, t)}
+                  {provider.credentialHealth?.status === "unavailable"
+                    ? t("sources.readiness.providerUnknown")
+                    : (provider.providerHealth?.message ??
+                      grantStateDetail(provider, grantState, t))}
                 </p>
 
                 <div className="rounded-md border border-border bg-muted/25 p-3">
@@ -1365,18 +1526,30 @@ function ProviderCatalog({
                                 className={
                                   detail.available
                                     ? readinessToneClass("ready")
-                                    : readinessToneClass("danger")
+                                    : detail.checked.some(
+                                          (check) => check.status === "error",
+                                        )
+                                      ? readinessToneClass("attention")
+                                      : readinessToneClass("danger")
                                 }
                               >
                                 {detail.available
                                   ? t("sources.readiness.available")
-                                  : t("sources.readiness.missing")}
+                                  : detail.checked.some(
+                                        (check) => check.status === "error",
+                                      )
+                                    ? t("sources.workspaceStatus.error")
+                                    : t("sources.readiness.missing")}
                               </Badge>
                             </div>
                             <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                              {detail.provenance
-                                ? provenanceLabel(detail.provenance, t)
-                                : detail.missingMessage}
+                              {detail.checked.some(
+                                (check) => check.status === "error",
+                              )
+                                ? t("sources.readiness.providerUnknown")
+                                : detail.provenance
+                                  ? provenanceLabel(detail.provenance, t)
+                                  : detail.missingMessage}
                             </p>
                           </div>
                         ))}
@@ -1452,11 +1625,11 @@ function ProviderCatalog({
                           );
                         })}
                       </div>
-                    ) : (
+                    ) : !provider.usesBrainLocalCredentials ? (
                       <p className="text-xs leading-5 text-muted-foreground">
                         {t("sources.noSharedWorkspaceConnection")}
                       </p>
-                    )}
+                    ) : null}
                     {!provider.sourceProviderSupported &&
                     provider.rawProviderApi?.available !== true ? (
                       <p className="text-xs leading-5 text-muted-foreground">
@@ -1605,21 +1778,13 @@ function SourceFact({ label, value }: { label: string; value: ReactNode }) {
   );
 }
 
-function ingestSourceKey(source: BrainSource) {
-  const sourceKey = source.config?.sourceKey;
-  return typeof sourceKey === "string" && sourceKey.trim()
-    ? sourceKey.trim()
-    : null;
-}
-
 type MarkdownFileSelection = {
   path: string;
   file: File;
+  transcript: boolean | null;
+  capturedAt: string;
+  participants: string;
 };
-
-function isMarkdownFilePath(path: string) {
-  return /\.(?:md|markdown)$/i.test(path);
-}
 
 function actionErrorMessage(error: unknown) {
   return error instanceof Error ? error.message : String(error);
@@ -1638,7 +1803,9 @@ function MarkdownImportDialog({
 }) {
   const t = useT();
   const inputRef = useRef<HTMLInputElement>(null);
+  const filesInputRef = useRef<HTMLInputElement>(null);
   const [files, setFiles] = useState<MarkdownFileSelection[]>([]);
+  const [kind, setKind] = useState<"document" | "transcript">("document");
   const [skippedFileCount, setSkippedFileCount] = useState(0);
   const [result, setResult] = useState<MarkdownImportResponse | null>(null);
   const [readError, setReadError] = useState<string | null>(null);
@@ -1646,14 +1813,22 @@ function MarkdownImportDialog({
     MarkdownImportResponse,
     {
       sourceId: string;
-      files: Array<{ path: string; content: string }>;
+      files: Array<{
+        path: string;
+        content: string;
+        kind?: "document" | "transcript";
+        capturedAt?: string;
+        participants?: string[];
+      }>;
       enqueueDistillation: boolean;
+      kind: "document" | "transcript";
     }
   >("import-markdown-files" as any);
 
   useEffect(() => {
     if (!open) {
       setFiles([]);
+      setKind("document");
       setSkippedFileCount(0);
       setResult(null);
       setReadError(null);
@@ -1665,7 +1840,14 @@ function MarkdownImportDialog({
     const byPath = new Map<string, MarkdownFileSelection>();
     for (const file of selected) {
       const path = file.webkitRelativePath || file.name;
-      if (isMarkdownFilePath(path)) byPath.set(path, { path, file });
+      if (documentImportFormat(path))
+        byPath.set(path, {
+          path,
+          file,
+          transcript: null,
+          capturedAt: "",
+          participants: "",
+        });
     }
     setFiles(Array.from(byPath.values()));
     setSkippedFileCount(selected.length - byPath.size);
@@ -1679,14 +1861,35 @@ function MarkdownImportDialog({
     setReadError(null);
     try {
       const payload = await Promise.all(
-        files.map(async ({ path, file }) => ({
-          path,
-          content: await file.text(),
-        })),
+        files.map(
+          async ({ path, file, transcript, capturedAt, participants }) => ({
+            path,
+            content: await file.text(),
+            ...(transcript === null
+              ? {}
+              : {
+                  kind: transcript
+                    ? ("transcript" as const)
+                    : ("document" as const),
+                }),
+            ...(capturedAt
+              ? { capturedAt: new Date(capturedAt).toISOString() }
+              : {}),
+            ...(participants.trim()
+              ? {
+                  participants: participants
+                    .split(",")
+                    .map((name) => name.trim())
+                    .filter(Boolean),
+                }
+              : {}),
+          }),
+        ),
       );
       const nextResult = await importMarkdownFiles.mutateAsync({
         sourceId: source.id,
         files: payload,
+        kind,
         enqueueDistillation: true,
       });
       setResult(nextResult);
@@ -1698,6 +1901,12 @@ function MarkdownImportDialog({
 
   const resultIssues =
     result?.files.filter((file) => file.status !== "imported") ?? [];
+  const incompleteFiles =
+    result?.files.filter(
+      (file) =>
+        file.status === "imported" &&
+        (file.withheldPassages === null || (file.withheldPassages ?? 0) > 0),
+    ) ?? [];
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -1713,6 +1922,31 @@ function MarkdownImportDialog({
           </DialogHeader>
 
           <div className="grid gap-4">
+            <div className="grid gap-2">
+              <Label htmlFor="manual-import-kind">
+                {t("sources.manualImportKind")}
+              </Label>
+              <Select
+                value={kind}
+                onValueChange={(value) => {
+                  setKind(value as "document" | "transcript");
+                  setResult(null);
+                }}
+                disabled={importMarkdownFiles.isPending}
+              >
+                <SelectTrigger id="manual-import-kind">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="document">
+                    {t("sources.manualImportDocument")}
+                  </SelectItem>
+                  <SelectItem value="transcript">
+                    {t("sources.manualImportTranscript")}
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
             <input
               ref={inputRef}
               type="file"
@@ -1723,6 +1957,14 @@ function MarkdownImportDialog({
                 webkitdirectory: "",
                 directory: "",
               } as { webkitdirectory: string; directory: string })}
+            />
+            <input
+              ref={filesInputRef}
+              type="file"
+              multiple
+              accept={DOCUMENT_IMPORT_EXTENSIONS.join(",")}
+              className="sr-only"
+              onChange={handleFileSelection}
             />
             <div className="flex flex-col gap-3 rounded-md border border-border bg-muted/25 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
@@ -1737,15 +1979,24 @@ function MarkdownImportDialog({
                   {t("sources.manualImportFileLimit")}
                 </p>
               </div>
-              <Button
-                type="button"
-                variant="outline"
-                className="shrink-0"
-                onClick={() => inputRef.current?.click()}
-              >
-                <IconFolderOpen className="size-4" />
-                {t("sources.chooseMarkdownFolder")}
-              </Button>
+              <div className="flex shrink-0 flex-wrap gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => filesInputRef.current?.click()}
+                >
+                  <IconFileText className="size-4" />
+                  {t("sources.chooseDocumentFiles")}
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => inputRef.current?.click()}
+                >
+                  <IconFolderOpen className="size-4" />
+                  {t("sources.chooseMarkdownFolder")}
+                </Button>
+              </div>
             </div>
 
             {skippedFileCount ? (
@@ -1758,18 +2009,68 @@ function MarkdownImportDialog({
 
             {files.length ? (
               <div className="grid max-h-48 gap-1 overflow-y-auto rounded-md border border-border p-3 text-xs text-muted-foreground">
-                {files.slice(0, 20).map(({ path }) => (
-                  <p key={path} className="truncate font-mono">
-                    {path}
-                  </p>
+                {files.map((item) => (
+                  <details key={item.path}>
+                    <summary className="cursor-pointer truncate font-mono">
+                      {item.path}
+                    </summary>
+                    <div className="grid gap-2 py-2">
+                      <label className="grid gap-1">
+                        {t("sources.importCaptureTime")}
+                        <Input
+                          type="datetime-local"
+                          value={item.capturedAt}
+                          onChange={(event) =>
+                            setFiles((current) =>
+                              current.map((entry) =>
+                                entry.path === item.path
+                                  ? { ...entry, capturedAt: event.target.value }
+                                  : entry,
+                              ),
+                            )
+                          }
+                        />
+                      </label>
+                      <label className="grid gap-1">
+                        {t("sources.importParticipants")}
+                        <Input
+                          value={item.participants}
+                          onChange={(event) =>
+                            setFiles((current) =>
+                              current.map((entry) =>
+                                entry.path === item.path
+                                  ? {
+                                      ...entry,
+                                      participants: event.target.value,
+                                    }
+                                  : entry,
+                              ),
+                            )
+                          }
+                        />
+                      </label>
+                      <label className="flex items-center gap-2">
+                        <Checkbox
+                          checked={
+                            item.transcript === null
+                              ? "indeterminate"
+                              : item.transcript
+                          }
+                          onCheckedChange={(checked) =>
+                            setFiles((current) =>
+                              current.map((entry) =>
+                                entry.path === item.path
+                                  ? { ...entry, transcript: checked === true }
+                                  : entry,
+                              ),
+                            )
+                          }
+                        />
+                        {t("sources.importTranscript")}
+                      </label>
+                    </div>
+                  </details>
                 ))}
-                {files.length > 20 ? (
-                  <p>
-                    {t("sources.manualImportMoreFiles", {
-                      count: (files.length - 20).toLocaleString(),
-                    })}
-                  </p>
-                ) : null}
               </div>
             ) : null}
 
@@ -1783,12 +2084,24 @@ function MarkdownImportDialog({
                     blocked: result.summary.blocked.toLocaleString(),
                   })}
                 </p>
+                {incompleteFiles.map((file) => (
+                  <p key={file.path} className="text-xs text-destructive">
+                    <span className="font-mono">{file.path}</span>:{" "}
+                    {t("common.incompleteTranscript", {
+                      count: file.withheldPassages ?? "?",
+                    })}
+                  </p>
+                ))}
                 {resultIssues.length ? (
                   <div className="grid gap-1 text-xs leading-5 text-muted-foreground">
                     {resultIssues.slice(0, 5).map((file) => (
                       <p key={file.path}>
                         <span className="font-mono">{file.path}</span>:{" "}
-                        {file.error ?? t("sources.manualImportBlocked")}
+                        {file.errorCode === "screening_unavailable"
+                          ? t("sources.manualImportScreeningUnavailable")
+                          : file.errorCode === "capture_concurrent"
+                            ? t("sources.manualImportConcurrent")
+                            : (file.error ?? t("sources.manualImportBlocked"))}
                       </p>
                     ))}
                     {resultIssues.length > 5 ? (
@@ -1851,14 +2164,21 @@ function SourceListItem({
   syncPending: boolean;
   onReview: () => void;
   onRotateIngestToken?: () => void;
-  onSync: () => void;
-  onTune: () => void;
+  onSync?: () => void;
+  onTune?: () => void;
   onImportMarkdown?: () => void;
   onArchive?: () => void;
 }) {
   const t = useT();
   const [expanded, setExpanded] = useState(false);
   const Icon = sourceProviderIcon(source.provider);
+  const hasMenuActions = Boolean(
+    onSync ||
+    onTune ||
+    onRotateIngestToken ||
+    (source.provider === "manual" && onImportMarkdown) ||
+    onArchive,
+  );
   const retry = sourceRetryAfter(source);
   const hasSyncNotice = Boolean(
     source.lastError || retry || source.latestRun?.status === "error",
@@ -1939,58 +2259,72 @@ function SourceListItem({
           <ShareButton
             resourceType="brain-source"
             resourceId={source.id}
+            shareUrl={
+              typeof window === "undefined"
+                ? undefined
+                : `${window.location.origin}${appPath(`/sources?sourceId=${encodeURIComponent(source.id)}`)}`
+            }
             allowedRoles={["viewer", "editor", "admin"]}
             resourceTitle={sourceName(source)}
-            triggerClassName="h-8 px-2"
+            triggerClassName="px-2"
           />
 
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                size="icon-sm"
-                variant="ghost"
-                aria-label={t("sources.moreActionsFor", {
-                  source: sourceName(source),
-                })}
-              >
-                <IconDotsVertical className="size-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-40">
-              <DropdownMenuItem
-                disabled={syncPending || updating}
-                onSelect={onSync}
-              >
-                <IconRefresh className="size-4" />
-                {t("sources.syncNow")}
-              </DropdownMenuItem>
-              <DropdownMenuItem disabled={updating} onSelect={onTune}>
-                <IconSettings2 className="size-4" />
-                {t("sources.tuneSource")}
-              </DropdownMenuItem>
-              {onRotateIngestToken ? (
-                <DropdownMenuItem onSelect={onRotateIngestToken}>
-                  <IconRefresh className="size-4" />
-                  {t("sources.rotateIngestToken")}
-                </DropdownMenuItem>
-              ) : null}
-              {source.provider === "manual" && onImportMarkdown ? (
-                <DropdownMenuItem onSelect={onImportMarkdown}>
-                  <IconFolderOpen className="size-4" />
-                  {t("sources.importMarkdownFiles")}
-                </DropdownMenuItem>
-              ) : null}
-              {onArchive ? (
-                <DropdownMenuItem
-                  className="text-destructive focus:text-destructive"
-                  onSelect={onArchive}
+          {hasMenuActions ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  size="icon-sm"
+                  variant="ghost"
+                  aria-label={t("sources.moreActionsFor", {
+                    source: sourceName(source),
+                  })}
                 >
-                  <IconArchive className="size-4" />
-                  {t("sources.archiveSource")}
-                </DropdownMenuItem>
-              ) : null}
-            </DropdownMenuContent>
-          </DropdownMenu>
+                  <IconDotsVertical className="size-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-40">
+                {onSync ? (
+                  <DropdownMenuItem
+                    disabled={syncPending || updating}
+                    onSelect={onSync}
+                  >
+                    <IconRefresh className="size-4" />
+                    {t("sources.syncNow")}
+                  </DropdownMenuItem>
+                ) : null}
+                {onTune ? (
+                  <DropdownMenuItem disabled={updating} onSelect={onTune}>
+                    <IconSettings2 className="size-4" />
+                    {t("sources.tuneSource")}
+                  </DropdownMenuItem>
+                ) : null}
+                {onRotateIngestToken ? (
+                  <DropdownMenuItem
+                    disabled={syncPending || updating}
+                    onSelect={onRotateIngestToken}
+                  >
+                    <IconRefresh className="size-4" />
+                    {t("sources.rotateIngestToken")}
+                  </DropdownMenuItem>
+                ) : null}
+                {source.provider === "manual" && onImportMarkdown ? (
+                  <DropdownMenuItem onSelect={onImportMarkdown}>
+                    <IconFolderOpen className="size-4" />
+                    {t("sources.importMarkdownFiles")}
+                  </DropdownMenuItem>
+                ) : null}
+                {onArchive ? (
+                  <DropdownMenuItem
+                    className="text-destructive focus:text-destructive"
+                    onSelect={onArchive}
+                  >
+                    <IconArchive className="size-4" />
+                    {t("sources.archiveSource")}
+                  </DropdownMenuItem>
+                ) : null}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : null}
 
           <Tooltip>
             <TooltipTrigger asChild>
@@ -2083,6 +2417,19 @@ function SourceListItem({
   );
 }
 
+function isCompanyContextIntake(source: BrainSource): boolean {
+  return source.config?.[COMPANY_CONTEXT_INTAKE_KEY] === true;
+}
+
+function hasErrorCode(error: unknown, code: string): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "errorCode" in error &&
+    error.errorCode === code
+  );
+}
+
 export default function SourcesRoute() {
   const t = useT();
   const dispatchHref = getDispatchHref();
@@ -2092,6 +2439,7 @@ export default function SourcesRoute() {
   const [setupOpen, setSetupOpen] = useState(false);
   const [ingestHandoff, setIngestHandoff] =
     useState<OneTimeIngestHandoff | null>(null);
+  const rotatingIngestToken = useRef(false);
   const [copiedHandoffField, setCopiedHandoffField] = useState<string | null>(
     null,
   );
@@ -2126,6 +2474,13 @@ export default function SourcesRoute() {
     {} as any,
     { resources: ["brain-connection-provider"] },
   );
+  // Separate from the provider list so the intake controls don't wait on
+  // credential checks or disappear when they fail.
+  const adminStatusQuery = useActionQuery<{ isAdmin: boolean }>(
+    "get-brain-admin-status",
+    {},
+  );
+  const isBrainAdmin = adminStatusQuery.data?.isAdmin === true;
   const healthQuery = useActionQuery<BrainHealthResponse>(
     "get-brain-health" as any,
     {} as any,
@@ -2153,12 +2508,17 @@ export default function SourcesRoute() {
   const deleteSource = useActionMutation<unknown, { id: string }>(
     "delete-source" as any,
   );
+  const ensureCompanyContextSource = useActionMutation<
+    { created: boolean; source: BrainSource },
+    Record<string, never>
+  >("ensure-company-context-source", { errorNotification: "caller" });
   const rotateSourceIngestToken = useActionMutation<
-    CreateSourceResponse,
+    CreateSourceResponse & { sourceKey: string; ingestToken: string },
     { sourceId: string }
-  >("rotate-source-ingest-token" as any);
+  >("rotate-source-ingest-token", { errorNotification: "caller" });
   const syncSource = useActionMutation<unknown, { sourceId: string }>(
     "sync-source" as any,
+    { errorNotification: "caller" },
   );
   const syncDueSources = useActionMutation<unknown, { limit: number }>(
     "sync-due-sources" as any,
@@ -2236,7 +2596,10 @@ export default function SourcesRoute() {
     slackChannelIssues.length > 0 ||
     githubRepoIssues.length > 0 ||
     zoomMeetingIdIssues.length > 0 ||
-    zoomMeetingIdsMissing;
+    zoomMeetingIdsMissing ||
+    (isGoogleSourceProvider(form.provider) && !form.workspaceConnectionId) ||
+    (form.provider === "google_drive" &&
+      !splitLines(form.googleDriveFileIds).length);
   const formMissingCredentialKeys =
     formProviderMetadata?.credentialHealth?.status === "missing"
       ? formProviderMetadata.credentialHealth.missingCredentialKeys
@@ -2294,7 +2657,8 @@ export default function SourcesRoute() {
       type === "github" ||
       type === "clips" ||
       type === "manual" ||
-      type === "generic"
+      type === "generic" ||
+      isGoogleSourceProvider(type)
         ? (type as Provider)
         : "slack");
     setEditingSource(null);
@@ -2387,6 +2751,13 @@ export default function SourcesRoute() {
     }
   }
 
+  function openCompanyContextIntake() {
+    ensureCompanyContextSource.mutate(
+      {},
+      { onSuccess: (result) => setMarkdownImportSource(result.source) },
+    );
+  }
+
   async function confirmArchiveSource() {
     if (!archiveSource) return;
     await deleteSource.mutateAsync({ id: archiveSource.id });
@@ -2394,19 +2765,26 @@ export default function SourcesRoute() {
     setArchiveSource(null);
   }
 
-  async function rotateIngestToken(source: BrainSource) {
-    const sourceKey = ingestSourceKey(source);
-    if (!sourceKey) return;
-    const result = await rotateSourceIngestToken.mutateAsync({
-      sourceId: source.id,
-    });
-    const handoff = createOneTimeIngestHandoff({
-      origin: window.location.origin,
-      provider: source.provider ?? "",
-      result,
-      sourceKey,
-    });
-    if (handoff) setIngestHandoff(handoff);
+  function rotateIngestToken(source: BrainSource) {
+    if (rotatingIngestToken.current) return;
+    rotatingIngestToken.current = true;
+    rotateSourceIngestToken.mutate(
+      { sourceId: source.id },
+      {
+        onSuccess: (result) => {
+          const handoff = createOneTimeIngestHandoff({
+            origin: window.location.origin,
+            provider: source.provider ?? "",
+            result,
+            sourceKey: result.sourceKey,
+          });
+          if (handoff) setIngestHandoff(handoff);
+        },
+        onSettled: () => {
+          rotatingIngestToken.current = false;
+        },
+      },
+    );
   }
 
   function toggleCaptureSelection(captureId: string, checked: boolean) {
@@ -2454,6 +2832,21 @@ export default function SourcesRoute() {
               <IconSettings2 className="size-4" />
               {t("sources.advanced")}
             </Button>
+            {isBrainAdmin ? (
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={ensureCompanyContextSource.isPending}
+                onClick={openCompanyContextIntake}
+              >
+                {ensureCompanyContextSource.isPending ? (
+                  <IconLoader2 className="size-4 animate-spin" />
+                ) : (
+                  <IconFolderOpen className="size-4" />
+                )}
+                {t("sources.companyContextUpload")}
+              </Button>
+            ) : null}
             <Button
               size="sm"
               disabled={createSource.isPending}
@@ -2485,14 +2878,32 @@ export default function SourcesRoute() {
                 onRotateIngestToken={
                   (source.provider === "clips" ||
                     source.provider === "generic") &&
-                  ingestSourceKey(source)
-                    ? () => void rotateIngestToken(source)
+                  source.hasIngestSourceKey
+                    ? () => rotateIngestToken(source)
                     : undefined
                 }
-                onSync={() => syncSource.mutate({ sourceId: source.id })}
-                onTune={() => afterBodyPointerUnlock(() => openEdit(source))}
-                onImportMarkdown={() => setMarkdownImportSource(source)}
-                onArchive={() => setArchiveSource(source)}
+                // Manual sources have no remote, so sync only reports an error.
+                onSync={
+                  isCompanyContextIntake(source)
+                    ? undefined
+                    : () => syncSource.mutate({ sourceId: source.id })
+                }
+                onTune={
+                  isCompanyContextIntake(source) && !isBrainAdmin
+                    ? undefined
+                    : () => afterBodyPointerUnlock(() => openEdit(source))
+                }
+                onImportMarkdown={
+                  isCompanyContextIntake(source) && !isBrainAdmin
+                    ? undefined
+                    : () => setMarkdownImportSource(source)
+                }
+                // Archiving the intake is pointless: the upload button restores it.
+                onArchive={
+                  isCompanyContextIntake(source)
+                    ? undefined
+                    : () => setArchiveSource(source)
+                }
               />
             ))}
           </div>
@@ -2509,7 +2920,6 @@ export default function SourcesRoute() {
         connectionProvidersQuery.isError ||
         updateSource.isError ||
         createSource.isError ||
-        rotateSourceIngestToken.isError ||
         syncSource.isError ||
         syncDueSources.isError ||
         enqueueCapturesDistillation.isError ||
@@ -2518,6 +2928,41 @@ export default function SourcesRoute() {
             <EmptyActionState
               title={t("sources.actionFailedTitle")}
               detail={t("sources.actionFailedDetail")}
+            />
+          </div>
+        ) : null}
+
+        {rotateSourceIngestToken.isError ? (
+          <div>
+            <EmptyActionState
+              title={t("sources.actionFailedTitle")}
+              detail={
+                rotateSourceIngestToken.error instanceof Error &&
+                hasErrorCode(
+                  rotateSourceIngestToken.error,
+                  "source_config_conflict",
+                ) &&
+                "status" in rotateSourceIngestToken.error &&
+                rotateSourceIngestToken.error.status === 409
+                  ? t("sources.rotationConflictDetail")
+                  : t("sources.actionFailedDetail")
+              }
+            />
+          </div>
+        ) : null}
+
+        {ensureCompanyContextSource.error ? (
+          <div>
+            <EmptyActionState
+              title={t("sources.actionFailedTitle")}
+              detail={t(
+                hasErrorCode(
+                  ensureCompanyContextSource.error,
+                  "brain_admin_required",
+                )
+                  ? "sources.companyContextAdminOnly"
+                  : "sources.companyContextOpenFailed",
+              )}
             />
           </div>
         ) : null}
@@ -2775,6 +3220,18 @@ export default function SourcesRoute() {
                             <p className="mt-2 truncate text-sm font-medium">
                               {capture.title}
                             </p>
+                            {capture.withheldPassages === null ||
+                            (capture.withheldPassages ?? 0) > 0 ? (
+                              <p className="mt-2 flex items-start gap-2 text-xs leading-5 text-destructive">
+                                <IconAlertTriangle
+                                  aria-hidden="true"
+                                  className="mt-0.5 size-3.5 shrink-0"
+                                />
+                                {t("common.incompleteTranscript", {
+                                  count: capture.withheldPassages ?? "?",
+                                })}
+                              </p>
+                            ) : null}
                             {capture.preview ? (
                               <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">
                                 {capture.preview}
@@ -2814,7 +3271,19 @@ export default function SourcesRoute() {
                                   ) : null}
                                 </div>
                                 {queue.error ? (
-                                  <p className="mt-2">{queue.error}</p>
+                                  <p className="mt-2">
+                                    {queue.error ===
+                                    DISTILLATION_HANDOFF_CANCELLED_ERROR
+                                      ? t(
+                                          "sources.distillationHandoffCancelled",
+                                        )
+                                      : queue.error ===
+                                          DISTILLATION_HANDOFF_DELIVERY_UNKNOWN_ERROR
+                                        ? t(
+                                            "sources.distillationDeliveryUnknown",
+                                          )
+                                        : queue.error}
+                                  </p>
                                 ) : queueIsActive ? (
                                   <p className="mt-2">
                                     {t("sources.waitingForWorker")}
@@ -3055,7 +3524,9 @@ export default function SourcesRoute() {
                 <SelectContent>
                   {selectableProviders.map((provider) => (
                     <SelectItem key={provider.value} value={provider.value}>
-                      {provider.label}
+                      {isGoogleSourceProvider(provider.value)
+                        ? t(`sources.defaultTitle.${provider.value}`)
+                        : provider.label}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -3094,7 +3565,11 @@ export default function SourcesRoute() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="__automatic__">
-                      {t("sources.automaticCredentialSelection")}
+                      {t(
+                        isGoogleSourceProvider(form.provider)
+                          ? "sources.googleConnectionRequired"
+                          : "sources.automaticCredentialSelection",
+                      )}
                     </SelectItem>
                     {formWorkspaceConnections.map((connection) => (
                       <SelectItem key={connection.id} value={connection.id}>
@@ -3366,6 +3841,59 @@ export default function SourcesRoute() {
                 </div>
                 <p className="text-xs leading-5 text-muted-foreground">
                   {t("sources.zoomDescription")}
+                </p>
+              </div>
+            )}
+
+            {isGoogleSourceProvider(form.provider) && (
+              <div className="grid gap-3 rounded-md border border-border p-4">
+                {form.provider === "google_calendar" && (
+                  <div className="grid gap-2">
+                    <Label htmlFor="google-calendar-id">
+                      {t("sources.googleCalendarId")}
+                    </Label>
+                    <Input
+                      id="google-calendar-id"
+                      value={form.googleCalendarId}
+                      onChange={(event) =>
+                        updateForm({ googleCalendarId: event.target.value })
+                      }
+                    />
+                  </div>
+                )}
+                {form.provider === "gmail" && (
+                  <div className="grid gap-2">
+                    <Label htmlFor="google-mail-query">
+                      {t("sources.googleMailQuery")}
+                    </Label>
+                    <Input
+                      id="google-mail-query"
+                      value={form.googleMailQuery}
+                      onChange={(event) =>
+                        updateForm({ googleMailQuery: event.target.value })
+                      }
+                    />
+                  </div>
+                )}
+                {form.provider === "google_drive" && (
+                  <div className="grid gap-2">
+                    <Label htmlFor="google-drive-file-ids">
+                      {t("sources.googleDriveFileIds")}
+                    </Label>
+                    <Textarea
+                      id="google-drive-file-ids"
+                      value={form.googleDriveFileIds}
+                      onChange={(event) =>
+                        updateForm({ googleDriveFileIds: event.target.value })
+                      }
+                    />
+                    <p className="text-xs text-muted-foreground">
+                      {t("sources.googleDriveFileIdsHint")}
+                    </p>
+                  </div>
+                )}
+                <p className="text-xs text-muted-foreground">
+                  {t("sources.googlePrivateSource")}
                 </p>
               </div>
             )}

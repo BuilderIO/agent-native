@@ -26,6 +26,9 @@ vi.mock("../server/db/index.js", () => ({
     }),
   }),
 }));
+vi.mock("../server/lib/design-file-order.js", () => ({
+  readDesignFilesInEditorOrder: async () => mocks.dbRows(),
+}));
 vi.mock("../server/lib/design-export.js", () => ({
   buildStandaloneHtml: () => "<html></html>",
   buildSvgForeignObject: () => "<svg></svg>",
@@ -214,7 +217,10 @@ describe("export png", () => {
   it("records exactly one completed export", async () => {
     mocks.takeDesignScreenshotRun.mockResolvedValue(screenshot);
 
-    await exportPng.run({ designId: "design-1", filename: "index.html" }, ctx);
+    await exportPng.run(
+      { designId: "design-1", filename: "index.html", width: 1440 },
+      ctx,
+    );
 
     expect(exportEvents()).toHaveLength(1);
     expect(exportEvents()[0]![1]).toMatchObject({
@@ -233,7 +239,7 @@ describe("export png", () => {
     });
 
     const result = await exportPng.run(
-      { designId: "design-1", filename: "index.html" },
+      { designId: "design-1", filename: "index.html", width: 1440 },
       ctx,
     );
 
@@ -247,7 +253,10 @@ describe("export png", () => {
     });
 
     mocks.track.mockClear();
-    await exportPng.run({ fileId: "file-1", filename: "index.html" }, ctx);
+    await exportPng.run(
+      { fileId: "file-1", filename: "index.html", width: 1440 },
+      ctx,
+    );
     expect(exportEvents()).toHaveLength(1);
     expect(exportEvents()[0]![1]).not.toHaveProperty("output_id");
 
@@ -255,7 +264,12 @@ describe("export png", () => {
     // the passed design id was never checked against it.
     mocks.track.mockClear();
     await exportPng.run(
-      { designId: "design-other", fileId: "file-1", filename: "index.html" },
+      {
+        designId: "design-other",
+        fileId: "file-1",
+        filename: "index.html",
+        width: 1440,
+      },
       ctx,
     );
     expect(exportEvents()).toHaveLength(1);
@@ -269,8 +283,15 @@ describe("export png", () => {
     });
 
     await expect(
-      exportPng.run({ designId: "design-1", filename: "index.html" }, ctx),
-    ).rejects.toThrow(/file storage/);
+      exportPng.run(
+        { designId: "design-1", filename: "index.html", width: 1440 },
+        ctx,
+      ),
+    ).rejects.toMatchObject({
+      name: "NoWriteError",
+      errorCode: "file_storage_not_configured",
+      noWrite: true,
+    });
 
     expect(exportEvents()).toHaveLength(1);
     expect(exportEvents()[0]![1]).toMatchObject({
@@ -278,5 +299,32 @@ describe("export png", () => {
       status: "failed",
       error_type: "file_storage_not_configured",
     });
+  });
+
+  it("keeps an attempted upload failure as an unknown write outcome", async () => {
+    mocks.takeDesignScreenshotRun.mockResolvedValue({
+      ...screenshot,
+      screenshots: [
+        {
+          ...screenshot.screenshots[0],
+          url: "",
+          uploadError: {
+            code: "file_upload_failed",
+            message: "Configured file storage rejected the screenshot upload.",
+          },
+        },
+      ],
+    });
+
+    const attemptedExport = exportPng.run(
+      { designId: "design-1", filename: "index.html", width: 1440 },
+      ctx,
+    );
+    await expect(attemptedExport).rejects.toMatchObject({
+      name: "ActionContractError",
+      errorCode: "file_upload_failed",
+    });
+
+    await expect(attemptedExport).rejects.not.toHaveProperty("noWrite");
   });
 });

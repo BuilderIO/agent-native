@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { Menu, MenuPopup } from "@agent-native/toolkit/ui/base-ui/menu";
 import {
   Children,
   act,
@@ -10,11 +11,6 @@ import {
 } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
-
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-} from "@/components/ui/dropdown-menu";
 
 import type { EditorActiveScreenAndGeometry } from "../domains/use-editor-active-screen-and-geometry";
 import type { EditorCore } from "../domains/use-editor-core";
@@ -101,6 +97,9 @@ function props({ generating }: { generating: boolean }): ExportMenuItemsProps {
     } as unknown as EditorActiveScreenAndGeometry,
     editorExportAndHandoff: {
       handleDownloadHtml: vi.fn(),
+      handleDownloadHubspotHtml: vi.fn(),
+      hubspotHtmlExporting: false,
+      canExportHubspotHtml: true,
       handleDownloadPng: vi.fn(),
       pngExporting: false,
       handleDownloadSvg: vi.fn(),
@@ -129,10 +128,10 @@ async function mount(generating: boolean) {
   await act(async () => {
     root.render(
       createElement(
-        DropdownMenu,
+        Menu,
         { open: true },
         createElement(
-          DropdownMenuContent,
+          MenuPopup,
           null,
           createElement(ExportMenuItems, props({ generating })),
         ),
@@ -150,6 +149,7 @@ describe("Design export menu", () => {
   it("disables exports until a screen exists", () => {
     expect(disabledByLabel(0)).toEqual({
       "designEditor.downloadHtml": true,
+      "designEditor.exportHubspotHtml": true,
       "designEditor.downloadPng": true,
       "designEditor.downloadSvg": true,
       "designEditor.downloadFigmaSvg": true,
@@ -174,7 +174,7 @@ describe("Design export menu", () => {
     await mount(true);
     const items = document.querySelectorAll('[role="menuitem"]');
 
-    expect(items).toHaveLength(7);
+    expect(items).toHaveLength(8);
     expect(
       [...items].every((item) => item.getAttribute("aria-disabled") === "true"),
     ).toBe(true);
@@ -184,7 +184,7 @@ describe("Design export menu", () => {
     await mount(false);
     const items = document.querySelectorAll('[role="menuitem"]');
 
-    expect(items).toHaveLength(7);
+    expect(items).toHaveLength(8);
     expect(
       [...items].every((item) => item.getAttribute("aria-disabled") !== "true"),
     ).toBe(true);

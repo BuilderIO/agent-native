@@ -1,6 +1,6 @@
 import { type Page } from "@playwright/test";
 
-import { appPath } from "./helpers";
+import { appPath, designFrame } from "./helpers";
 import { expect, expectOnlyChanged, test, type App } from "./rails";
 
 const SCREEN_HTML = `<!doctype html>
@@ -24,13 +24,17 @@ async function worldTransform(page: Page): Promise<Transform> {
 }
 
 /** Waits until the canvas camera stops moving, then returns it. */
-async function settledTransform(page: Page): Promise<Transform> {
+async function settledTransform(
+  page: Page,
+  previousScale?: number,
+): Promise<Transform> {
   let previous = "";
   await expect
     .poll(
       async () => {
-        const now = JSON.stringify(await worldTransform(page));
-        const stable = now === previous;
+        const transform = await worldTransform(page);
+        const now = JSON.stringify(transform);
+        const stable = transform.scale !== previousScale && now === previous;
         previous = now;
         return stable;
       },
@@ -73,6 +77,12 @@ async function openOverview(app: App) {
   await expect(
     app.page.getByRole("button", { name: "Move", exact: true }),
   ).toBeVisible();
+  await expect(
+    designFrame(app.page, fileId).locator(
+      '[data-agent-native-edit-overlay="shield"]',
+    ),
+  ).toBeAttached();
+  await expect(app.page.locator(".loading-screen")).toHaveCount(0);
   await settledTransform(app.page);
   return id;
 }
@@ -111,6 +121,9 @@ test("a burst of plain wheel ticks over screen content pans down by the summed d
 
   for (let tick = 0; tick < 6; tick += 1) await app.page.mouse.wheel(0, 60);
 
+  await expect
+    .poll(async () => (await worldTransform(app.page)).y)
+    .toBeLessThan(before.y);
   const after = await settledTransform(app.page);
   expect(after.y - before.y).toBeCloseTo(-360, 0);
   expect(after.x).toBeCloseTo(before.x, 0);
@@ -128,6 +141,9 @@ test("shift+wheel pans horizontally by the wheel delta", async ({ app }) => {
   await app.page.mouse.wheel(0, 120);
   await app.page.keyboard.up("Shift");
 
+  await expect
+    .poll(async () => (await worldTransform(app.page)).x)
+    .toBeLessThan(before.x);
   const after = await settledTransform(app.page);
   expect(after.x - before.x).toBeCloseTo(-120, 0);
   expect(after.y).toBeCloseTo(before.y, 0);
@@ -163,8 +179,7 @@ test("cmd/ctrl+wheel zooms around the cursor: the point under the cursor stays f
   );
 });
 
-// fixme: fails on current main after the merge: Error: expect(locator).toHaveCount(expected) failed
-test.fixme("middle-mouse drag pans smoothly with 1:1 deltas over empty canvas", async ({
+test("middle-mouse drag pans smoothly with 1:1 deltas over empty canvas", async ({
   app,
 }) => {
   await openOverview(app);
@@ -207,8 +222,7 @@ test("middle-mouse drag across a button and heading pans 1:1 without selecting o
   expectOnlyChanged(saved, await app.savedNodes(id), []);
 });
 
-// fixme: fails on current main after the merge: Error: expect(locator).toHaveCount(expected) failed
-test.fixme("space+drag pans the canvas 1:1", async ({ app }) => {
+test("space+drag pans the canvas 1:1", async ({ app }) => {
   await openOverview(app);
   const start = await emptyCanvasPoint(app.page);
   const before = await worldTransform(app.page);
@@ -235,17 +249,17 @@ test("toolbar and keyboard zoom updates survive a pending fit without refresh", 
   const opened = await worldTransform(app.page);
 
   await app.page.keyboard.press("Shift+1");
-  const fit = await settledTransform(app.page);
+  const fit = await settledTransform(app.page, opened.scale);
   expect(fit.scale).not.toBeCloseTo(opened.scale, 3);
 
   await app.page.keyboard.press("ControlOrMeta+=");
-  const zoomedIn = await settledTransform(app.page);
+  const zoomedIn = await settledTransform(app.page, fit.scale);
   expect(zoomedIn.scale).toBeGreaterThan(fit.scale);
   await expect(readout).toHaveText(`${Math.round(zoomedIn.scale * 100)}%`);
 
   await readout.click();
   await app.page.getByRole("menuitem", { name: "Zoom out" }).click();
-  const zoomedOut = await settledTransform(app.page);
+  const zoomedOut = await settledTransform(app.page, zoomedIn.scale);
   expect(zoomedOut.scale).toBeLessThan(zoomedIn.scale);
   await expect(readout).toHaveText(`${Math.round(zoomedOut.scale * 100)}%`);
 });

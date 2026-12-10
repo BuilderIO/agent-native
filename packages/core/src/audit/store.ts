@@ -8,7 +8,9 @@ import { defineStore } from "../db/store-registry.js";
 import { AGENT_AUDIT_CALLERS } from "./config.js";
 import type {
   AuditActorKind,
+  AuditApproval,
   AuditEvent,
+  AuditIdentityAssurance,
   AuditQueryFilters,
   AuditVisibility,
 } from "./types.js";
@@ -106,6 +108,22 @@ export const auditStore = defineStore({
         );
       },
     },
+    {
+      // Not in the base CREATE either, for the same reason as `app`.
+      name: "mcp-client-attribution",
+      sql: [
+        "ALTER TABLE agent_audit_log ADD COLUMN IF NOT EXISTS reported_client_name TEXT",
+        "ALTER TABLE agent_audit_log ADD COLUMN IF NOT EXISTS reported_client_version TEXT",
+        "ALTER TABLE agent_audit_log ADD COLUMN IF NOT EXISTS oauth_client_id TEXT",
+        "ALTER TABLE agent_audit_log ADD COLUMN IF NOT EXISTS approval TEXT",
+      ],
+    },
+    {
+      name: "a2a-identity-assurance",
+      sql: [
+        "ALTER TABLE agent_audit_log ADD COLUMN IF NOT EXISTS identity_assurance TEXT",
+      ],
+    },
   ],
 });
 
@@ -113,17 +131,43 @@ export function ensureAuditTables(): Promise<void> {
   return auditStore.ready();
 }
 
-export async function insertAuditEvent(event: AuditEvent): Promise<void> {
+// PostgreSQL text cannot hold NUL. One in any value, such as a summary built
+// from the call's arguments, would fail the insert and lose the whole row.
+function storableText(value: unknown): unknown {
+  return typeof value === "string"
+    ? value.replaceAll("\u0000", "\uFFFD")
+    : value;
+}
+
+export function insertAuditEvent(event: AuditEvent): Promise<void> {
+  return insertAuditRow(event, "");
+}
+
+/**
+ * Inserts the row unless one with its id is already there, so a delivery
+ * retried after an unknown outcome writes it once. Throws on failure.
+ */
+export function insertAuditEventOnce(event: AuditEvent): Promise<void> {
+  return insertAuditRow(event, " ON CONFLICT (id) DO NOTHING");
+}
+
+// raw-sql-ok: onConflict is one of the two literal clauses above; every value is bound.
+async function insertAuditRow(
+  event: AuditEvent,
+  onConflict: string,
+): Promise<void> {
   await ensureAuditTables();
   const client = getDbExec();
+  // raw-sql-ok: onConflict is one of the two literal clauses above; every value is bound.
   await client.execute({
     sql: `INSERT INTO agent_audit_log
       (id, created_at, action, caller, actor_kind, actor_email, org_id,
        thread_id, turn_id, target_type, target_id, status, summary, input,
        error_code, owner_email, visibility, run_id, task_id, parent_task_id,
        source_kind, source_platform, source_id, source_url, network_protocol,
-       network_id, network_peer, app)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       network_id, network_peer, app, reported_client_name,
+       reported_client_version, oauth_client_id, approval, identity_assurance)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)${onConflict}`,
     args: [
       event.id,
       event.createdAt,
@@ -153,7 +197,12 @@ export async function insertAuditEvent(event: AuditEvent): Promise<void> {
       event.networkId ?? null,
       event.networkPeer ?? null,
       event.app ?? null,
-    ],
+      event.reportedClientName ?? null,
+      event.reportedClientVersion ?? null,
+      event.oauthClientId ?? null,
+      event.approval ?? null,
+      event.identityAssurance ?? null,
+    ].map(storableText),
   });
 }
 
@@ -224,6 +273,12 @@ function mapRow(row: any): AuditEvent {
     networkId: row.network_id ?? null,
     networkPeer: row.network_peer ?? null,
     app: row.app ?? null,
+    reportedClientName: row.reported_client_name ?? null,
+    reportedClientVersion: row.reported_client_version ?? null,
+    oauthClientId: row.oauth_client_id ?? null,
+    approval: (row.approval ?? null) as AuditApproval | null,
+    identityAssurance: (row.identity_assurance ??
+      null) as AuditIdentityAssurance | null,
   };
 }
 
@@ -293,7 +348,8 @@ const LIST_COLUMNS =
   "thread_id, turn_id, target_type, target_id, status, summary, " +
   "error_code, owner_email, visibility, app, run_id, task_id, " +
   "parent_task_id, source_kind, source_platform, source_id, source_url, " +
-  "network_protocol, network_id, network_peer";
+  "network_protocol, network_id, network_peer, reported_client_name, " +
+  "reported_client_version, oauth_client_id, approval, identity_assurance";
 
 function clampLimit(limit: number | undefined): number {
   return Math.min(Math.max(1, Math.floor(limit ?? DEFAULT_LIMIT)), MAX_LIMIT);

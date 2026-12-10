@@ -7,6 +7,12 @@ import {
 } from "../../credentials/index.js";
 import { isBlockedExtensionUrlWithDns } from "../../extensions/url-safety.js";
 import {
+  resolveAnStudioChatIdentity,
+  tagAnStudioChatEngine,
+  isAnStudioChatEngine,
+  type AnStudioChatIdentity,
+} from "../../server/an-studio-service-account.js";
+import {
   BUILDER_OAUTH_SCOPE,
   hasBuilderOAuthSession,
   resolveBuilderOAuthRequestAccess,
@@ -21,7 +27,9 @@ import {
   prefetchSecrets,
   readDeployCredentialEnv,
   resolveBuilderCredentialsDetailed,
+  isPersonalRunBuilderLookup,
   resolveBuilderGatewayCredentialsDetailed,
+  resolvePersonalRunBuilderOrgId,
   resolveSecretDetailed,
   type BuilderCredentialLookupIdentity,
 } from "../../server/credential-provider.js";
@@ -39,6 +47,13 @@ import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../chatgpt-subscription-contra
 import { readDefaultAgentEngineSetting } from "../default-agent-engine.js";
 import { normalizeModelForEngine } from "../model-version.js";
 import { createProviderEndpointFetch } from "./ai-sdk-engine.js";
+import {
+  type EngineLlmConnectionSource,
+  type EngineCredentialOwner,
+  tagEngineCredentialOrg,
+  tagEngineCredentialOwner,
+  tagEngineLlmConnectionSource,
+} from "./credential-owner.js";
 import {
   AI_SDK_ANTHROPIC_DEFAULT_BASE_URL,
   OLLAMA_DEFAULT_BASE_URL,
@@ -74,6 +89,7 @@ export interface AgentEngineEntry {
   defaultModel: string;
   supportedModels: readonly string[];
   acceptsCustomModels?: boolean;
+  keepsUnlistedModels?: boolean;
   requiredEnvVars: string[];
   alternateRequiredEnvVars?: AgentEngineEnvCredentialSet[];
   create(config: Record<string, unknown>): AgentEngine;
@@ -222,6 +238,7 @@ type ModelResolvableEngine = Pick<
   | "supportedModels"
   | "acceptsCustomModels"
   | "preserveCustomModels"
+  | "keepsUnlistedModels"
 >;
 
 function resolveModelHintForEngine(
@@ -738,9 +755,16 @@ const AI_SDK_PROVIDER_DEFAULT_BASE_URLS: Readonly<Record<string, string>> = {
 async function resolveProviderBaseUrl(
   envVar: string,
   deploymentEndpointAllowed: boolean,
+  credential?: CredentialProvenance,
 ): Promise<ResolvedProviderBaseUrl | undefined> {
+  const allowPrivateOpenAi =
+    envVar === OPENAI_BASE_URL_ENV_VAR && isTrustedSelfHostedRuntime();
   const isOllama = envVar === OLLAMA_BASE_URL_ENV_VAR;
-  const resolved = await resolveSecretDetailed(envVar);
+  // raw-sql-ok: envVar names a provider endpoint secret, never SQL.
+  const resolved = await resolveSecretDetailed(
+    envVar,
+    credential ? { endpointForCredential: credential } : {},
+  );
   const raw = resolved.value;
   const deployValue = canUseDeployCredentialFallbackForRequest(envVar)
     ? readDeployCredentialEnv(envVar)
@@ -774,12 +798,13 @@ async function resolveProviderBaseUrl(
   }
   const allowLocalOllama = isOllama && isTrustedSelfHostedRuntime();
   const baseUrl = await validateProviderBaseUrl(raw, {
-    allowPrivate: isDeployValue,
+    allowPrivate: isDeployValue || allowPrivateOpenAi,
     allowLocalOllama,
     isOllama,
   });
   const allowedPrivateOrigin =
     (isDeployValue ||
+      allowPrivateOpenAi ||
       (allowLocalOllama && isLocalNetworkOllamaEndpoint(baseUrl))) &&
     (await isBlockedExtensionUrlWithDns(baseUrl))
       ? new URL(baseUrl).origin
@@ -794,9 +819,23 @@ async function builderOAuthLaneUsable(
     identity?.userEmail?.trim().toLowerCase() || getRequestUserEmail();
   const orgId =
     identity?.orgId !== undefined ? identity.orgId : getRequestOrgId();
-  const requestOrgId = orgId ?? null;
-  if (!ownerEmail || !(await hasBuilderOAuthSession(ownerEmail, requestOrgId)))
-    return null;
+  let requestOrgId = orgId ?? null;
+  if (!ownerEmail) return null;
+  if (!(await hasBuilderOAuthSession(ownerEmail, requestOrgId))) {
+    // A personal automation run with no sign-in of its own uses its org's.
+    const fallbackOrgId = isPersonalRunBuilderLookup(identity)
+      ? await resolvePersonalRunBuilderOrgId(identity)
+      : undefined;
+    if (
+      !fallbackOrgId ||
+      !(await hasBuilderOAuthSession(ownerEmail, fallbackOrgId, {
+        orgOnly: true,
+      }))
+    ) {
+      return null;
+    }
+    requestOrgId = fallbackOrgId;
+  }
   try {
     return Boolean(
       await resolveBuilderOAuthRequestAccess({
@@ -812,14 +851,23 @@ async function builderOAuthLaneUsable(
   }
 }
 
-async function hasUsableBuilderConnection(
+export async function hasUsableBuilderConnection(
   identity?: BuilderCredentialLookupIdentity,
 ): Promise<boolean> {
   const oauthLane = await builderOAuthLaneUsable(identity);
   if (oauthLane !== null) return oauthLane;
   const creds = await resolveBuilderCredentialsDetailed(identity);
   assertCredentialStoreReadable(creds);
-  return Boolean(creds.privateKey && creds.publicKey);
+  if (creds.privateKey && creds.publicKey) return true;
+  if (
+    !isPersonalRunBuilderLookup(identity) ||
+    !(await resolvePersonalRunBuilderOrgId(identity))
+  ) {
+    return false;
+  }
+  const orgCreds = await resolveBuilderGatewayCredentialsDetailed(identity);
+  assertCredentialStoreReadable(orgCreds);
+  return Boolean(orgCreds.privateKey && orgCreds.publicKey);
 }
 
 async function canRunBuilderEngine(
@@ -856,6 +904,7 @@ async function resolveUsableProviderSecretDetailed(
     value,
     provenance: {
       scope: source === "env" ? "deployment" : (source ?? "deployment"),
+      source: source === "env" ? "env" : "app_secrets",
       ...(resolved.scopeId ? { scopeId: resolved.scopeId } : {}),
     },
   };
@@ -915,6 +964,98 @@ async function apiKeyBelongsToDifferentProvider(
 
 type CredentialResolutionMode = "explicit" | "automatic";
 
+/** @internal exported for unit tests only */
+export function credentialOwnerForEntry(
+  entry: AgentEngineEntry,
+  apiKey: string | undefined,
+  provenance: CredentialProvenance | undefined,
+  config: Record<string, unknown>,
+): EngineCredentialOwner | undefined {
+  if (entry.name === "builder") return "builder";
+  if (entry.name === CHATGPT_SUBSCRIPTION_ENGINE_NAME) return "customer";
+  const envVar = entry.requiredEnvVars[0];
+  // With no key the engine falls back to the deployment key, if one is usable.
+  if (apiKey === undefined) {
+    return envVar &&
+      config.allowEnvFallback !== false &&
+      canUseDeployCredentialFallbackForRequest(envVar) &&
+      readDeployCredentialEnv(envVar)
+      ? "deployment"
+      : undefined;
+  }
+  // The key's value wins over its provenance: a scoped vault entry holding the
+  // deployment key is still funded by the deployment.
+  if (envVar && isDeploymentCredential(envVar, apiKey)) return "deployment";
+  // Only a stored, scoped credential proves the customer owns the key; a
+  // host-supplied key with no provenance may be the deployment's own.
+  if (!provenance) return undefined;
+  return provenance.scope === "deployment" ? "deployment" : "customer";
+}
+
+/**
+ * The org whose stored key a customer-funded engine uses: an org row or that
+ * org's workspace row, never a solo workspace.
+ */
+function credentialOrgIdFor(
+  owner: EngineCredentialOwner | undefined,
+  provenance: CredentialProvenance | undefined,
+): string | undefined {
+  if (owner !== "customer" || !provenance?.scopeId) return undefined;
+  if (provenance.scope === "org") return provenance.scopeId;
+  return provenance.scope === "workspace" &&
+    !provenance.scopeId.startsWith("solo:")
+    ? provenance.scopeId
+    : undefined;
+}
+
+export function createAnStudioChatEngine(
+  identity: AnStudioChatIdentity,
+): AgentEngine {
+  const entry = _registry.get("builder");
+  if (!entry)
+    throw new Error("[agent-engine] Builder engine is not registered.");
+  const engine = entry.create({
+    credentials: { privateKey: null, publicKey: null },
+    anStudio: identity,
+  });
+  tagEngineCredentialOwner(engine, "builder");
+  tagAnStudioChatEngine(engine, identity);
+  return engine;
+}
+
+async function createEngineForEntry(
+  ...args: Parameters<typeof engineCreateConfigForEntry>
+): Promise<AgentEngine> {
+  const { config, credentialOwner, credentialOrgId, connectionSource } =
+    await engineCreateConfigForEntry(...args);
+  const engine = args[0].create(config);
+  tagEngineCredentialOwner(engine, credentialOwner);
+  tagEngineCredentialOrg(engine, credentialOrgId);
+  tagEngineLlmConnectionSource(engine, connectionSource);
+  return engine;
+}
+
+function connectionSourceForProvenance(
+  provenance: CredentialProvenance | undefined,
+): EngineLlmConnectionSource | undefined {
+  if (
+    provenance?.source === "app_secrets" ||
+    provenance?.source === "settings" ||
+    provenance?.source === "env"
+  ) {
+    return provenance.source;
+  }
+  if (provenance?.scope === "deployment") return "env";
+  if (
+    provenance?.scope === "user" ||
+    provenance?.scope === "org" ||
+    provenance?.scope === "workspace"
+  ) {
+    return "app_secrets";
+  }
+  return undefined;
+}
+
 async function engineCreateConfigForEntry(
   entry: AgentEngineEntry,
   apiKey: string | undefined,
@@ -923,8 +1064,14 @@ async function engineCreateConfigForEntry(
   apiKeyEnvVar?: string,
   credentialIdentity?: BuilderCredentialLookupIdentity,
   apiKeyProvenance?: CredentialProvenance,
-): Promise<Record<string, unknown>> {
+): Promise<{
+  config: Record<string, unknown>;
+  credentialOwner: EngineCredentialOwner | undefined;
+  credentialOrgId: string | undefined;
+  connectionSource: EngineLlmConnectionSource | undefined;
+}> {
   const safeExtra = { ...(extra ?? {}) };
+  let connectionSource = connectionSourceForProvenance(apiKeyProvenance);
   if (entry.name === CHATGPT_SUBSCRIPTION_ENGINE_NAME) {
     const email = identityUserEmail(credentialIdentity);
     if (
@@ -1005,6 +1152,7 @@ async function engineCreateConfigForEntry(
       matchingApiKeyProvenance ??= resolvedMatchingCredential?.provenance;
     }
   }
+  connectionSource ??= connectionSourceForProvenance(matchingApiKeyProvenance);
   const aiSdkProvider = entry.name.startsWith("ai-sdk:")
     ? entry.name.slice("ai-sdk:".length)
     : undefined;
@@ -1025,9 +1173,11 @@ async function engineCreateConfigForEntry(
             ? OPENAI_BASE_URL_ENV_VAR
             : undefined;
       if (envVar) {
+        // raw-sql-ok: envVar names a provider endpoint secret, never SQL.
         resolvedEndpoint = await resolveProviderBaseUrl(
           envVar,
           usesDeploymentKey,
+          matchingApiKeyProvenance,
         );
       }
       if (resolvedEndpoint) safeExtra.baseUrl = resolvedEndpoint.baseUrl;
@@ -1113,8 +1263,36 @@ async function engineCreateConfigForEntry(
         lane: creds.lane,
       };
     }
+    connectionSource =
+      creds.source === "env" ? "env" : creds.source ? "app_secrets" : undefined;
   }
-  return engineCreateConfig(entry, matchingApiKey, safeExtra);
+  const config = engineCreateConfig(entry, matchingApiKey, safeExtra);
+  const credentialOwner = credentialOwnerForEntry(
+    entry,
+    matchingApiKey,
+    matchingApiKeyProvenance,
+    config,
+  );
+  // A personal run on its org's Builder connection is paid for by that org.
+  const builderOrgId =
+    entry.name === "builder" && isPersonalRunBuilderLookup(credentialIdentity)
+      ? await resolvePersonalRunBuilderOrgId(credentialIdentity)
+      : undefined;
+  return {
+    config,
+    credentialOwner,
+    credentialOrgId:
+      builderOrgId ??
+      credentialOrgIdFor(credentialOwner, matchingApiKeyProvenance),
+    connectionSource:
+      connectionSource ??
+      (matchingApiKey === undefined &&
+      entry.requiredEnvVars.some((key) =>
+        canUseDeployCredentialFallbackForRequest(key),
+      )
+        ? "env"
+        : undefined),
+  };
 }
 
 export function isStoredEngineUsable(
@@ -1162,6 +1340,7 @@ export async function isResolvedEngineUsableForRequest(
     credentialIdentity?: BuilderCredentialLookupIdentity;
   } = {},
 ): Promise<boolean> {
+  if (isAnStudioChatEngine(engine)) return true;
   const entry = _registry.get(engine.name);
   // Custom engines may have their own credential contract outside the core
   // registry metadata, so do not block them speculatively.
@@ -1278,6 +1457,9 @@ export async function resolveEngine(
     return engineOption as AgentEngine;
   }
 
+  const anStudio = await resolveAnStudioChatIdentity();
+  if (anStudio) return createAnStudioChatEngine(anStudio);
+
   if (
     engineOption &&
     typeof engineOption === "object" &&
@@ -1293,16 +1475,14 @@ export async function resolveEngine(
         `[agent-engine] Unknown engine: "${name}". Registered: ${[..._registry.keys()].join(", ")}`,
       );
     assertAgentEnginePackageInstalled(entry);
-    return entry.create(
-      await engineCreateConfigForEntry(
-        entry,
-        apiKey,
-        engineConfig,
-        "explicit",
-        apiKeyEnvVar,
-        credentialIdentity,
-        apiKeyProvenance,
-      ),
+    return await createEngineForEntry(
+      entry,
+      apiKey,
+      engineConfig,
+      "explicit",
+      apiKeyEnvVar,
+      credentialIdentity,
+      apiKeyProvenance,
     );
   }
 
@@ -1313,16 +1493,14 @@ export async function resolveEngine(
         `[agent-engine] Unknown engine: "${engineOption}". Registered: ${[..._registry.keys()].join(", ")}`,
       );
     assertAgentEnginePackageInstalled(entry);
-    return entry.create(
-      await engineCreateConfigForEntry(
-        entry,
-        apiKey,
-        undefined,
-        "explicit",
-        apiKeyEnvVar,
-        credentialIdentity,
-        apiKeyProvenance,
-      ),
+    return await createEngineForEntry(
+      entry,
+      apiKey,
+      undefined,
+      "explicit",
+      apiKeyEnvVar,
+      credentialIdentity,
+      apiKeyProvenance,
     );
   }
 
@@ -1339,16 +1517,14 @@ export async function resolveEngine(
           credentialIdentity,
         }));
       if (canUseConfiguredEngine) {
-        return entry.create(
-          await engineCreateConfigForEntry(
-            entry,
-            apiKey,
-            undefined,
-            "automatic",
-            apiKeyEnvVar,
-            credentialIdentity,
-            apiKeyProvenance,
-          ),
+        return await createEngineForEntry(
+          entry,
+          apiKey,
+          undefined,
+          "automatic",
+          apiKeyEnvVar,
+          credentialIdentity,
+          apiKeyProvenance,
         );
       }
     }
@@ -1363,16 +1539,14 @@ export async function resolveEngine(
         credentialIdentity,
       }))
     ) {
-      return entry.create(
-        await engineCreateConfigForEntry(
-          entry,
-          apiKey,
-          undefined,
-          "automatic",
-          apiKeyEnvVar,
-          credentialIdentity,
-          apiKeyProvenance,
-        ),
+      return await createEngineForEntry(
+        entry,
+        apiKey,
+        undefined,
+        "automatic",
+        apiKeyEnvVar,
+        credentialIdentity,
+        apiKeyProvenance,
       );
     }
   }
@@ -1398,48 +1572,42 @@ export async function resolveEngine(
         credentialIdentity,
       }))
     ) {
-      return entry.create(
-        await engineCreateConfigForEntry(
-          entry,
-          apiKey,
-          stripInlineApiKeyConfig(
-            storedConfig as Record<string, unknown> | undefined,
-          ),
-          "automatic",
-          apiKeyEnvVar,
-          credentialIdentity,
-          apiKeyProvenance,
+      return await createEngineForEntry(
+        entry,
+        apiKey,
+        stripInlineApiKeyConfig(
+          storedConfig as Record<string, unknown> | undefined,
         ),
+        "automatic",
+        apiKeyEnvVar,
+        credentialIdentity,
+        apiKeyProvenance,
       );
     }
   }
 
   if (detectedFromUser) {
-    return detectedFromUser.create(
-      await engineCreateConfigForEntry(
-        detectedFromUser,
-        apiKey,
-        undefined,
-        "automatic",
-        apiKeyEnvVar,
-        credentialIdentity,
-        apiKeyProvenance,
-      ),
+    return await createEngineForEntry(
+      detectedFromUser,
+      apiKey,
+      undefined,
+      "automatic",
+      apiKeyEnvVar,
+      credentialIdentity,
+      apiKeyProvenance,
     );
   }
 
   const detected = await detectEngineFromEnvForRequest();
   if (detected) {
-    return detected.create(
-      await engineCreateConfigForEntry(
-        detected,
-        apiKey,
-        undefined,
-        "automatic",
-        apiKeyEnvVar,
-        credentialIdentity,
-        apiKeyProvenance,
-      ),
+    return await createEngineForEntry(
+      detected,
+      apiKey,
+      undefined,
+      "automatic",
+      apiKeyEnvVar,
+      credentialIdentity,
+      apiKeyProvenance,
     );
   }
 
@@ -1449,16 +1617,14 @@ export async function resolveEngine(
       "[agent-engine] Default Anthropic engine is not registered. Did builtin.ts fail to load?",
     );
   }
-  return anthropicEntry.create(
-    await engineCreateConfigForEntry(
-      anthropicEntry,
-      apiKey,
-      undefined,
-      "automatic",
-      apiKeyEnvVar,
-      credentialIdentity,
-      apiKeyProvenance,
-    ),
+  return await createEngineForEntry(
+    anthropicEntry,
+    apiKey,
+    undefined,
+    "automatic",
+    apiKeyEnvVar,
+    credentialIdentity,
+    apiKeyProvenance,
   );
 }
 

@@ -32,7 +32,6 @@ const agentUpdate = {
 
 const DEPENDS_ON_CONTENT = [
   "get-design",
-  "get-motion-timeline",
   "index-design-tokens",
   "list-source-files",
   "read-source-file",
@@ -40,17 +39,112 @@ const DEPENDS_ON_CONTENT = [
   "list-designs",
 ];
 const UNRELATED = [
+  "describe-models",
+  "get-resource-access-status",
   "get-lab-states",
   "get-feature-flags",
   "get-agentkit-capabilities",
+  "get-localization-preference",
+  "get-native-shader-approvals",
+  "get-nav-preferences",
+  "get-user-profile",
+  "get-view-settings",
+  "list-design-native-assets",
   "list-localhost-connections",
   "get-localhost-write-consent-request",
   "get-visual-edit-pending",
   "list-resource-shares",
+  "list-review-agent-requests",
   "list-review-comments",
+  "read-brief-titles",
 ];
 
 describe("design sync invalidation", () => {
+  const contextHeartbeat = {
+    source: "action",
+    key: "register-native-render-context",
+  };
+  const contextLedger = {
+    source: "app-state",
+    key: "native-render-contexts-v1",
+  };
+
+  it("refreshes export contexts without refetching source for a registration heartbeat", () => {
+    for (const events of [
+      [contextHeartbeat],
+      [contextLedger, contextHeartbeat],
+    ]) {
+      expect(
+        shouldInvalidateDesignQueryForSync(
+          query("get-native-render-contexts"),
+          events,
+        ),
+      ).toBe(true);
+      for (const name of [...DEPENDS_ON_CONTENT, ...UNRELATED, "get-shader"])
+        expect(shouldInvalidateDesignQueryForSync(query(name), events)).toBe(
+          false,
+        );
+    }
+  });
+
+  it("preserves collaborator file invalidation when a heartbeat shares the batch", () => {
+    const events = [contextLedger, contextHeartbeat, fileSave, yjsUpdate];
+    for (const name of [
+      ...DEPENDS_ON_CONTENT,
+      "get-native-render-contexts",
+      "get-shader",
+    ])
+      expect(shouldInvalidateDesignQueryForSync(query(name), events)).toBe(
+        true,
+      );
+    for (const name of UNRELATED)
+      expect(shouldInvalidateDesignQueryForSync(query(name), events)).toBe(
+        false,
+      );
+  });
+
+  it("preserves broad invalidation for unknown, settings and approval changes beside a heartbeat", () => {
+    for (const other of [
+      { source: "action", key: "unknown-write" },
+      { source: "settings", key: "active-org-id" },
+      { source: "action", key: "edit-native-shader" },
+    ]) {
+      for (const name of [
+        ...DEPENDS_ON_CONTENT,
+        ...UNRELATED,
+        "get-native-render-contexts",
+        "get-shader",
+      ])
+        expect(
+          shouldInvalidateDesignQueryForSync(query(name), [
+            contextHeartbeat,
+            contextLedger,
+            other,
+          ]),
+        ).toBe(true);
+    }
+  });
+
+  it("refreshes native shader approvals without a source-content change", () => {
+    expect(
+      shouldInvalidateDesignQueryForSync(
+        query("get-shader", { source: { designId: "d1", fileId: "f1" } }),
+        [
+          {
+            source: "app-state",
+            key: "design-native-effect-approvals:d1",
+            requestSource: "agent",
+          },
+          {
+            source: "action",
+            key: "edit-native-shader",
+            requestSource: "agent",
+          },
+        ],
+      ),
+    ).toBe(true);
+  });
+
   it("refetches what depends on a collaborator's file save and Yjs updates", () => {
     for (const name of DEPENDS_ON_CONTENT) {
       expect(
@@ -72,7 +166,7 @@ describe("design sync invalidation", () => {
   });
 
   it("leaves unrelated reads alone for a batch of design content only", () => {
-    for (const name of UNRELATED) {
+    for (const name of [...UNRELATED, "get-native-render-contexts"]) {
       expect(
         shouldInvalidateDesignQueryForSync(query(name), [fileSave, yjsUpdate]),
       ).toBe(false);
@@ -155,5 +249,25 @@ describe("design sync invalidation", () => {
     expect(
       shouldInvalidateDesignQueryForSync({ queryKey: ["designs"] }, [fileSave]),
     ).toBe(false);
+  });
+
+  it("refetches only the spotlight read for spotlight actions", () => {
+    const events = [
+      {
+        source: "action",
+        key: "respond-design-spotlight",
+        resourceType: "design",
+        resourceId: "d1",
+        requestSource: "tab-b",
+      },
+    ];
+    expect(
+      shouldInvalidateDesignQueryForSync(query("get-design-spotlight"), events),
+    ).toBe(true);
+    for (const name of ["get-design", "list-designs", "get-view-settings"]) {
+      expect(shouldInvalidateDesignQueryForSync(query(name), events)).toBe(
+        false,
+      );
+    }
   });
 });

@@ -12,6 +12,12 @@ import {
 } from "@agent-native/core/db/schema";
 import { bigint, boolean, check } from "drizzle-orm/pg-core";
 
+export {
+  recordingMediaCleanups,
+  recordingMediaCleanupObjects,
+  recordingMediaProducers,
+} from "./media-cleanup-tables.js";
+
 export const organizationSettings = table("organization_settings", {
   organizationId: text("organization_id").primaryKey(),
   brandColor: text("brand_color").notNull().default("#18181B"),
@@ -21,6 +27,9 @@ export const organizationSettings = table("organization_settings", {
   })
     .notNull()
     .default("public"),
+  enforceDefaultVisibility: boolean("enforce_default_visibility")
+    .notNull()
+    .default(false),
   createdAt: text("created_at").notNull().default(now()),
   updatedAt: text("updated_at").notNull().default(now()),
 });
@@ -158,8 +167,18 @@ export const recordings = table("recordings", {
   videoSizeBytes: integer("video_size_bytes").notNull().default(0),
   width: integer("width").notNull().default(0),
   height: integer("height").notNull().default(0),
+  captureMetadataJson: text("capture_metadata_json"),
   hasAudio: boolean("has_audio").notNull().default(true),
   hasCamera: boolean("has_camera").notNull().default(false),
+  // 'rich' once a recorder's separate tracks were finalized beside the
+  // flattened video (shared/rich-recording.ts). `videoUrl` is still the video
+  // everything plays; the tracks are rows in `recording_tracks`, described by
+  // the manifest file at `richManifestUrl`.
+  mediaFormat: text("media_format", { enum: ["flat", "rich"] })
+    .notNull()
+    .default("flat"),
+  richManifestUrl: text("rich_manifest_url"),
+  richBytes: bigint("rich_bytes", { mode: "number" }).notNull().default(0),
 
   status: text("status", {
     enum: ["uploading", "processing", "ready", "failed"],
@@ -180,8 +199,22 @@ export const recordings = table("recordings", {
   failureReason: text("failure_reason"),
   failureCode: text("failure_code"),
   recordingPlatform: text("recording_platform", {
-    enum: ["web", "desktop", "extension", "mobile", "import", "unknown"],
+    enum: [
+      "web",
+      "desktop",
+      "extension",
+      "mobile",
+      "import",
+      "agent",
+      "unknown",
+    ],
   }),
+  madeBy: text("made_by", { enum: ["person", "agent"] }),
+  madeByAgent: text("made_by_agent"),
+  // Hex SHA-256 of the uploaded file's first megabyte (shared/source-fingerprint),
+  // so an automatic retry of a file the owner already uploaded gets that clip
+  // back instead of a second copy. Null for live recordings.
+  sourceHeadSha256: text("source_head_sha256"),
   loomImportClaimId: text("loom_import_claim_id"),
   loomImportClaimedAt: text("loom_import_claimed_at"),
 
@@ -262,9 +295,43 @@ export const recordingTranscripts = table("recording_transcripts", {
   // New on every import, even of the same file in the same millisecond, so a
   // regenerate replaces only the import it started from.
   importId: text("import_id"),
+  // Set once the owner removes audio recovered from before they started
+  // recording. A capture still running re-sends its whole transcript, so its
+  // later saves drop that audio again.
+  earlierAudioRemovedAt: text("earlier_audio_removed_at"),
   createdAt: text("created_at").notNull().default(now()),
   updatedAt: text("updated_at").notNull().default(now()),
 });
+
+// A ready transcript that an import, a regenerate, or a restore replaced, kept
+// so an editor can bring it back. Rows follow the recording's access and are
+// removed with it.
+export const recordingTranscriptVersions = table(
+  "recording_transcript_versions",
+  {
+    id: text("id").primaryKey(),
+    recordingId: text("recording_id").notNull(),
+    ownerEmail: text("owner_email").notNull(),
+    language: text("language").notNull(),
+    segmentsJson: text("segments_json").notNull(),
+    fullText: text("full_text").notNull(),
+    status: text("status", {
+      enum: ["pending", "streaming", "ready", "failed"],
+    }).notNull(),
+    source: text("source", { enum: ["imported"] }),
+    importId: text("import_id"),
+    reason: text("reason", {
+      enum: ["import", "regenerate", "automatic", "restore"],
+    }).notNull(),
+    replacedBy: text("replaced_by"),
+    createdAt: text("created_at").notNull().default(now()),
+  },
+  (version) => ({
+    recordingCreatedIndex: index(
+      "recording_transcript_versions_recording_created_idx",
+    ).on(version.recordingId, version.createdAt),
+  }),
+);
 
 export const recordingBrowserDiagnostics = table(
   "recording_browser_diagnostics",
@@ -323,6 +390,59 @@ export const recordingBugReports = table("recording_bug_reports", {
   updatedAt: text("updated_at").notNull().default(now()),
 });
 
+// A Clip placed in an Agent-Native Content document. Only an `upload` binding
+// in `active` state lets the document's readers open the Clip; a `link` binding
+// grants nothing, so a pasted Clip keeps its own sharing. `state` carries no
+// CHECK constraint, so lifecycle states can be added without a migration.
+export const recordingContentBindings = table(
+  "recording_content_bindings",
+  {
+    id: text("id").primaryKey(),
+    recordingId: text("recording_id").notNull(),
+    // The Content app's canonical URL, from the issuer of its A2A token.
+    contentApp: text("content_app").notNull(),
+    documentId: text("document_id").notNull(),
+    blockId: text("block_id"),
+    origin: text("origin", { enum: ["upload", "link"] }).notNull(),
+    state: text("state", { enum: ["active", "trashed"] })
+      .notNull()
+      .default("active"),
+    // Content's time for the latest state change, so a transition that
+    // arrives late cannot undo a newer one.
+    stateChangedAt: text("state_changed_at"),
+    createdBy: text("created_by").notNull(),
+    // The file an editor picked, from Content: a start repeated with it
+    // reaches the same upload. Null for a link.
+    uploadKey: text("upload_key"),
+    // What the first start said of that file. A repeat must say the same,
+    // and gets the plan made for it.
+    uploadMimeType: text("upload_mime_type"),
+    uploadSizeBytes: bigint("upload_size_bytes", { mode: "number" }),
+    // When a start of it failed without Clips saying it left nothing: if it
+    // left no recording, the next repeat starts it again under the same id.
+    uploadStartFailedAt: text("upload_start_failed_at"),
+    createdAt: text("created_at").notNull().default(now()),
+    updatedAt: text("updated_at").notNull().default(now()),
+  },
+  (binding) => ({
+    recordingDocumentUnique: uniqueIndex(
+      "recording_content_bindings_recording_document_unique_idx",
+    ).on(binding.recordingId, binding.contentApp, binding.documentId),
+    uploadKeyUnique: uniqueIndex(
+      "recording_content_bindings_upload_key_unique_idx",
+    ).on(
+      binding.contentApp,
+      binding.documentId,
+      binding.createdBy,
+      binding.uploadKey,
+    ),
+    documentIndex: index("recording_content_bindings_document_idx").on(
+      binding.contentApp,
+      binding.documentId,
+    ),
+  }),
+);
+
 export const recordingCtas = table("recording_ctas", {
   id: text("id").primaryKey(),
   recordingId: text("recording_id").notNull(),
@@ -335,22 +455,33 @@ export const recordingCtas = table("recording_ctas", {
   createdAt: text("created_at").notNull().default(now()),
 });
 
-export const recordingComments = table("recording_comments", {
-  id: text("id").primaryKey(),
-  recordingId: text("recording_id").notNull(),
-  organizationId: text("workspace_id").notNull(),
-  threadId: text("thread_id").notNull(),
-  parentId: text("parent_id"),
-  authorEmail: text("author_email").notNull(),
-  authorName: text("author_name"),
-  content: text("content").notNull(),
-  mentionsJson: text("mentions_json"),
-  videoTimestampMs: integer("video_timestamp_ms").notNull().default(0),
-  emojiReactionsJson: text("emoji_reactions_json").notNull().default("{}"),
-  resolved: boolean("resolved").notNull().default(false),
-  createdAt: text("created_at").notNull().default(now()),
-  updatedAt: text("updated_at").notNull().default(now()),
-});
+export const recordingComments = table(
+  "recording_comments",
+  {
+    id: text("id").primaryKey(),
+    recordingId: text("recording_id").notNull(),
+    organizationId: text("workspace_id").notNull(),
+    threadId: text("thread_id").notNull(),
+    parentId: text("parent_id"),
+    authorEmail: text("author_email").notNull(),
+    authorName: text("author_name"),
+    content: text("content").notNull(),
+    mentionsJson: text("mentions_json"),
+    videoTimestampMs: integer("video_timestamp_ms").notNull().default(0),
+    emojiReactionsJson: text("emoji_reactions_json").notNull().default("{}"),
+    resolved: boolean("resolved").notNull().default(false),
+    // The key its author sent with it: a repeat with the same key gets this
+    // comment rather than saving another. Null when none was sent.
+    idempotencyKey: text("idempotency_key"),
+    createdAt: text("created_at").notNull().default(now()),
+    updatedAt: text("updated_at").notNull().default(now()),
+  },
+  (comment) => ({
+    idempotencyKeyUnique: uniqueIndex(
+      "recording_comments_idempotency_key_unique_idx",
+    ).on(comment.authorEmail, comment.idempotencyKey),
+  }),
+);
 
 export const recordingReactions = table("recording_reactions", {
   id: text("id").primaryKey(),
@@ -440,6 +571,58 @@ export const recordingAgentViews = table(
   }),
 );
 
+// Recommended agent frames, cut once and stored so serving one never downloads
+// the video. Bytes live in file storage; `media_key` pins the video and edits
+// the frame was cut from.
+export const recordingAgentFrames = table(
+  "recording_agent_frames",
+  {
+    id: text("id").primaryKey(),
+    recordingId: text("recording_id").notNull(),
+    atMs: integer("at_ms").notNull(),
+    mediaKey: text("media_key").notNull(),
+    storageUrl: text("storage_url").notNull(),
+    storageProvider: text("storage_provider").notNull(),
+    storageId: text("storage_id"),
+    sizeBytes: integer("size_bytes").notNull(),
+    createdAt: text("created_at").notNull().default(now()),
+  },
+  (frame) => ({
+    recordingAgentFrameUnique: uniqueIndex(
+      "recording_agent_frames_recording_at_unique_idx",
+    ).on(frame.recordingId, frame.atMs),
+  }),
+);
+
+// One finalized track of a rich recording (shared/rich-recording.ts). These
+// rows, not the manifest file, are what cleanup, quotas and owner reads use;
+// the bytes live in file storage at `url`, which only the owner's track route
+// serves.
+export const recordingTracks = table(
+  "recording_tracks",
+  {
+    id: text("id").primaryKey(),
+    recordingId: text("recording_id").notNull(),
+    track: text("track").notNull(),
+    ownerEmail: text("owner_email").notNull(),
+    url: text("url").notNull(),
+    contentType: text("content_type").notNull(),
+    bytes: bigint("bytes", { mode: "number" }).notNull().default(0),
+    startMs: integer("start_ms").notNull().default(0),
+    endMs: integer("end_ms").notNull().default(0),
+    complete: boolean("complete").notNull().default(false),
+    // The track's kind-specific manifest fields (codec, size, clock sync...).
+    metaJson: text("meta_json").notNull().default("{}"),
+    createdAt: text("created_at").notNull().default(now()),
+    updatedAt: text("updated_at").notNull().default(now()),
+  },
+  (track) => ({
+    recordingTrackUnique: uniqueIndex(
+      "recording_tracks_recording_track_unique_idx",
+    ).on(track.recordingId, track.track),
+  }),
+);
+
 export const meetings = table("clips_meetings", {
   id: text("id").primaryKey(),
   organizationId: text("organization_id"),
@@ -448,6 +631,7 @@ export const meetings = table("clips_meetings", {
   scheduledEnd: text("scheduled_end"),
   actualStart: text("actual_start"),
   actualEnd: text("actual_end"),
+  captureStopRevision: integer("capture_stop_revision").notNull().default(0),
   endReason: text("end_reason"),
   platform: text("platform", {
     enum: ["zoom", "meet", "teams", "webex", "phone", "adhoc", "other"],
@@ -463,6 +647,7 @@ export const meetings = table("clips_meetings", {
   })
     .notNull()
     .default("idle"),
+  // New meetings insert true; the default stays false so older meetings never opt in.
   shareTranscript: boolean("share_transcript").notNull().default(false),
   summaryMd: text("summary_md").notNull().default(""),
   bulletsJson: text("bullets_json").notNull().default("[]"),
@@ -519,6 +704,7 @@ export const calendarAccounts = table("calendar_accounts", {
   })
     .notNull()
     .default("connected"),
+  enabledCalendarIdsJson: text("enabled_calendar_ids_json"),
   createdAt: text("created_at").notNull().default(now()),
   updatedAt: text("updated_at").notNull().default(now()),
   ...ownableColumns(),
@@ -532,6 +718,7 @@ export const calendarEvents = table("calendar_events", {
   id: text("id").primaryKey(),
   calendarAccountId: text("calendar_account_id").notNull(),
   externalId: text("external_id").notNull(),
+  calendarId: text("calendar_id"),
   title: text("title").notNull().default(""),
   description: text("description").notNull().default(""),
   start: text("start").notNull(),
@@ -798,3 +985,43 @@ export const hostedClipAllowances = table(
     ),
   }),
 );
+export const captureHosts = table("clips_capture_hosts", {
+  id: text("id").primaryKey(),
+  ownerEmail: text("owner_email").notNull(),
+  secretHash: text("secret_hash").notNull(),
+  kind: text("kind").notNull(),
+  label: text("label").notNull(),
+  surface: text("surface").notNull(),
+  state: text("state").notNull(),
+  activeSessionId: text("active_session_id"),
+  expiresAt: text("expires_at").notNull(),
+  createdAt: text("created_at").notNull(),
+});
+
+export const captureSessions = table("clips_capture_sessions", {
+  id: text("id").primaryKey(),
+  ownerEmail: text("owner_email").notNull(),
+  hostId: text("host_id").notNull(),
+  requestId: text("request_id").notNull(),
+  captureMode: text("capture_mode").notNull(),
+  maxDurationMs: integer("max_duration_ms").notNull(),
+  state: text("state").notNull(),
+  recordingId: text("recording_id"),
+  startedAtMs: real("started_at_ms"),
+  startUncertaintyMs: real("start_uncertainty_ms"),
+  observedFrameRate: real("observed_frame_rate"),
+  error: text("error"),
+  pendingOutcome: text("pending_outcome"),
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+});
+
+export const captureMarkers = table("clips_capture_markers", {
+  id: text("id").primaryKey(),
+  sessionId: text("session_id").notNull(),
+  label: text("label").notNull(),
+  kind: text("kind").notNull(),
+  requestedAt: text("requested_at").notNull(),
+  mediaTimeMs: real("media_time_ms"),
+  uncertaintyMs: real("uncertainty_ms"),
+});

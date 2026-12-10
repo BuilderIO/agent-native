@@ -5,11 +5,11 @@ import {
   useBuilderStatus,
 } from "@agent-native/toolkit/app/settings";
 import {
-  BUILDER_CMS_SAFE_WRITE_MODEL,
+  isBuilderCmsWritableModel,
   type BuilderCmsModelSummary,
   type ContentDatabaseItem,
   type ContentDatabaseOpenPagesIn,
-  type ContentDatabaseResponse,
+  type ContentDatabaseResponsePayload,
   type ContentDatabaseSource,
   type ContentDatabaseSourceChangeSet,
   type ContentDatabaseSourceJoinRequest,
@@ -25,11 +25,9 @@ import { evaluateNormalizationFormula } from "@shared/properties";
 import {
   IconArrowLeft,
   IconCheck,
-  IconChevronDown,
   IconChevronRight,
   IconExternalLink,
   IconEye,
-  IconEyeOff,
   IconFileText,
   IconLayoutGrid,
   IconLayoutKanban,
@@ -217,16 +215,16 @@ export function DatabaseSettingsPanelSheet({
   onAttachBuilderSource: (
     model: BuilderCmsModelSummary,
     relationshipMode?: "items" | "details",
-  ) => Promise<ContentDatabaseResponse>;
+  ) => Promise<ContentDatabaseResponsePayload>;
   onFederateSource: (
     candidate: PendingSourceCandidate,
     join: ContentDatabaseSourceJoinRequest,
-  ) => Promise<ContentDatabaseResponse>;
+  ) => Promise<ContentDatabaseResponsePayload>;
   onChangeSourceRole: (
     sourceId: string,
     relationshipMode: "items" | "details",
     join?: ContentDatabaseSourceJoinRequest,
-  ) => Promise<ContentDatabaseResponse>;
+  ) => Promise<ContentDatabaseResponsePayload>;
   onDisconnectSecondary: (sourceId: string) => void;
   onRefreshSource: (sourceId?: string) => void;
   onHydrateBuilderBodies: (sourceId: string) => void;
@@ -482,7 +480,7 @@ export function builderSourceLiveWriteControlState(
 ) {
   const isBuilderSource = source?.sourceType === "builder-cms";
   const safeTarget =
-    isBuilderSource && source?.sourceTable === BUILDER_CMS_SAFE_WRITE_MODEL;
+    isBuilderSource && isBuilderCmsWritableModel(source.sourceTable);
   const enabled = source?.capabilities.liveWritesEnabled === true;
   return {
     safeTarget,
@@ -490,11 +488,11 @@ export function builderSourceLiveWriteControlState(
     showAction: safeTarget,
     actionLabel: enabled ? "Disable" : "Enable",
     description: enabled
-      ? "Enabled for autosave writes to the Agent-Native test collection."
+      ? "Enabled for autosave writes to this Builder model."
       : safeTarget
-        ? "Off by default. Enable only when you are ready to send autosave writes to the Agent-Native test collection."
+        ? "Off by default. Enable only when you are ready to send autosave writes to this Builder model."
         : isBuilderSource
-          ? "Unavailable here; live writes are locked to the Agent-Native test collection."
+          ? "Unavailable here; live writes are limited to Builder's blog article models."
           : "Live writes are not available for this source.",
   };
 }
@@ -541,6 +539,7 @@ export function buildClientBuilderReviewPayload(
       riskLevel: changeSet.riskLevel,
       riskReasons: changeSet.riskReasons,
       conflictState: changeSet.conflictState,
+      stagedPublicationTransition: changeSet.stagedPublicationTransition,
       effect,
       execution: latestExecution,
     };
@@ -646,16 +645,16 @@ function DatabaseSettingsSourcePanel({
   onAttachBuilderSource: (
     model: BuilderCmsModelSummary,
     relationshipMode?: "items" | "details",
-  ) => Promise<ContentDatabaseResponse>;
+  ) => Promise<ContentDatabaseResponsePayload>;
   onFederateSource: (
     candidate: PendingSourceCandidate,
     join: ContentDatabaseSourceJoinRequest,
-  ) => Promise<ContentDatabaseResponse>;
+  ) => Promise<ContentDatabaseResponsePayload>;
   onChangeSourceRole: (
     sourceId: string,
     relationshipMode: "items" | "details",
     join?: ContentDatabaseSourceJoinRequest,
-  ) => Promise<ContentDatabaseResponse>;
+  ) => Promise<ContentDatabaseResponsePayload>;
   onDisconnectSecondary: (sourceId: string) => void;
   onRefreshSource: (sourceId?: string) => void;
   onHydrateBuilderBodies: (sourceId: string) => void;
@@ -756,7 +755,13 @@ function DatabaseSettingsSourcePanel({
         canEdit={canEdit}
         pending={sourceActionPending}
         onAddDetails={() => {
-          if (!secondary || secondary.sourceType === "local-folder") return;
+          if (
+            !secondary ||
+            secondary.sourceType === "local-folder" ||
+            secondary.sourceType === "github" ||
+            secondary.sourceType === "github-pull-requests"
+          )
+            return;
           onNavPush({
             kind: "keyConfirm",
             candidate: {
@@ -1122,6 +1127,8 @@ function DatabaseSettingsSourcePanel({
           source={source}
           canAddDetails={
             source.sourceType !== "local-folder" &&
+            source.sourceType !== "github" &&
+            source.sourceType !== "github-pull-requests" &&
             sources.some(
               (item) => item.id !== source.id && !sourceAddsDetails(item),
             )
@@ -1129,7 +1136,12 @@ function DatabaseSettingsSourcePanel({
           canEdit={canEdit}
           pending={sourceActionPending}
           onAddDetails={() => {
-            if (source.sourceType === "local-folder") return;
+            if (
+              source.sourceType === "local-folder" ||
+              source.sourceType === "github" ||
+              source.sourceType === "github-pull-requests"
+            )
+              return;
             onNavPush({
               kind: "keyConfirm",
               candidate: {
@@ -1660,7 +1672,7 @@ function detailsReasonText(suggestion: SourceJoinSuggestion | null) {
 }
 
 function findDetailsSource(
-  response: ContentDatabaseResponse,
+  response: Pick<ContentDatabaseResponsePayload, "sources">,
   candidate: PendingSourceCandidate,
 ) {
   return (
@@ -2056,7 +2068,7 @@ function SourceDetailsFieldPicker({
                   className={cn(
                     "flex size-4 shrink-0 items-center justify-center rounded border",
                     selected.has(field.id)
-                      ? "border-[#2383e2] bg-[#2383e2] text-white"
+                      ? "border-database-blue bg-database-blue text-database-blue-foreground"
                       : "border-muted-foreground/40 text-transparent",
                   )}
                 >
@@ -2634,7 +2646,7 @@ function DatabaseSettingsSwitch({
       <span
         className={cn(
           "relative h-5 w-9 rounded-full transition-colors",
-          checked ? "bg-[#2383e2]" : "bg-muted-foreground/25",
+          checked ? "bg-database-blue" : "bg-muted-foreground/25",
         )}
       >
         <span
@@ -2673,7 +2685,7 @@ function DatabaseSettingsLayoutPanel({
             className={cn(
               "flex h-16 flex-col items-center justify-center gap-1 rounded-md border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               activeView.type === type
-                ? "border-[#2383e2] bg-[#2383e2]/5 text-[#2383e2]"
+                ? "border-database-blue bg-database-blue/5 text-database-blue"
                 : "border-border text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
             onClick={() => onViewTypeChange(type)}
@@ -2722,20 +2734,17 @@ function DatabaseOpenPagesInSetting({
           </span>
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-72 p-1">
+      <DropdownMenuContent align="end" className="w-72">
         {DATABASE_OPEN_PAGES_IN.map((option) => {
-          const Icon =
-            option === "full_page" ? IconExternalLink : IconLayoutGrid;
           return (
             <DropdownMenuItem
               key={option}
-              className="items-start gap-2 py-2"
+              className="items-start"
               onSelect={(event) => {
                 event.preventDefault();
                 onChange(option);
               }}
             >
-              <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-medium">
                   {databaseOpenPagesInLabel(option)}
@@ -3136,7 +3145,7 @@ export function DatabaseGroupMenu({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuLabel className="text-xs text-muted-foreground">
+        <DropdownMenuLabel className="text-muted-foreground">
           {dbText("groupBy")}
         </DropdownMenuLabel>
         <DropdownMenuItem
@@ -3179,7 +3188,6 @@ export function DatabaseGroupMenu({
                 onHideEmptyGroupsChange(!hideEmptyGroups);
               }}
             >
-              <IconEyeOff className="mr-2 size-4 text-muted-foreground" />
               <span className="flex-1">{dbText("hideEmptyGroups")}</span>
               {hideEmptyGroups ? (
                 <IconCheck className="size-4 text-muted-foreground" />
@@ -3192,7 +3200,6 @@ export function DatabaseGroupMenu({
                 onGroupsCollapsedChange(groupIds, true);
               }}
             >
-              <IconChevronRight className="mr-2 size-4 text-muted-foreground" />
               {dbText("collapseAllGroups")}
             </DropdownMenuItem>
             <DropdownMenuItem
@@ -3202,7 +3209,6 @@ export function DatabaseGroupMenu({
                 onGroupsCollapsedChange(groupIds, false);
               }}
             >
-              <IconChevronDown className="mr-2 size-4 text-muted-foreground" />
               {dbText("expandAllGroups")}
             </DropdownMenuItem>
           </>

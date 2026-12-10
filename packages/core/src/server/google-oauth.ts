@@ -10,6 +10,7 @@ import {
 
 import { getAppConfig } from "../app-config/index.js";
 import { normalizeAnalyticsAnonymousId } from "../shared/analytics-anonymous-id.js";
+import { normalizeAnalyticsSessionId } from "../shared/analytics-session-id.js";
 import { normalizeAppPath } from "../shared/sign-in-journey.js";
 import { getAppBasePathFromViteEnv } from "./app-base-path.js";
 import {
@@ -22,6 +23,7 @@ import {
   hasBetterAuthUserEmail,
   trackSignupEvent,
 } from "./better-auth-instance.js";
+import { requestConsentCategoryState } from "./consent-route.js";
 import { getWorkspaceA2ADerivedSecret } from "./derived-secret.js";
 import { writeDesktopSso } from "./desktop-sso.js";
 import { getPublicFrameworkPathname } from "./framework-request-context.js";
@@ -35,6 +37,12 @@ import {
   isNetlifyDeployPermalinkGoogleOAuthClientOrigin,
   isNetlifyDeployPermalinkGoogleOAuthClientRequest,
 } from "./identity-sso-store.js";
+import { filterMcpSignupAttributionByConsent } from "./mcp-signup-attribution.js";
+import {
+  applyMcpSignupAttribution,
+  sanitizeMcpSignupAttribution,
+  type McpSignupAttribution,
+} from "./mcp-signup-attribution.js";
 import { appendSessionToOAuthReturnUrl } from "./oauth-return-url.js";
 import {
   EXPLICIT_PUBLIC_ORIGIN_ENV_KEYS,
@@ -393,16 +401,91 @@ function getOriginalRequestPath(event: H3Event): string {
   return "/";
 }
 
+/**
+ * The base path a request is actually served under.
+ *
+ * On a host that mounts several apps under one origin (`/<app>/_agent-native/...`), no single
+ * process-wide APP_BASE_PATH can describe every app, so the env value is empty and the request is
+ * the only place the mount is visible. Reading it from the request keeps a provider's registered
+ * redirect_uri — which Zoom, GitHub and friends match exactly — pointing at the app that started
+ * the flow instead of at the host root. Before this, a Zoom connect on `/<app>/` sent
+ * `https://host/_agent-native/...` and Zoom answered 4700 "Invalid redirect url".
+ */
+/** The Referer as sent, whichever way this runtime exposes request headers. */
+function refererHeader(event: H3Event): string | undefined {
+  const fromEvent = getHeader(event, "referer");
+  if (typeof fromEvent === "string" && fromEvent) return fromEvent;
+  const request = (event as unknown as { req?: Request }).req;
+  return request?.headers.get("referer") ?? undefined;
+}
+
+/** The app segment a `/<app>/<root>/...` referer path names, if any. */
+const APP_REFERER_ROOTS = new Set([
+  "app",
+  "admin",
+  "api",
+  "_agent-native",
+  "embed",
+]);
+
+/**
+ * The mount a same-origin referer names, for a host that strips the app prefix
+ * before the app sees the request. Only a page root we recognise counts, and
+ * only from this origin: the redirect_uri must land on the app that actually
+ * started the flow, never on a host a caller chose.
+ */
+function appBasePathFromReferer(event: H3Event): string {
+  const referer = refererHeader(event);
+  if (!referer) return "";
+  let parsed: URL;
+  try {
+    parsed = new URL(referer);
+  } catch {
+    // coercion-ok: an unparseable referer names no app mount.
+    return "";
+  }
+  if (parsed.origin !== getOrigin(event)) return "";
+  const [, first, second] = parsed.pathname.split("/");
+  if (!first || !second) return "";
+  if (first === "_agent-native" || APP_REFERER_ROOTS.has(first)) return "";
+  return APP_REFERER_ROOTS.has(second) ? `/${first}` : "";
+}
+
+function requestAppBasePath(event: H3Event): string {
+  const configured = getAppBasePath();
+  if (configured) return configured;
+  const requestPath = getOriginalRequestPath(event);
+  const match = /^\/([^/]+)\/_agent-native(?:\/|$)/.exec(requestPath);
+  if (match && match[1] !== "_agent-native") return `/${match[1]}`;
+  // Some hosts hand the app a stripped `/_agent-native/...` path; the mount then
+  // survives only on the page that started the flow.
+  if (isFrameworkRootPath(requestPath)) return appBasePathFromReferer(event);
+  return "";
+}
+
+function isFrameworkRootPath(pathname: string): boolean {
+  return (
+    pathname === "/_agent-native" || pathname.startsWith("/_agent-native/")
+  );
+}
+
 function isRequestUnderAppBasePath(event: H3Event): boolean {
-  const basePath = getAppBasePath();
+  const basePath = requestAppBasePath(event);
   if (!basePath) return false;
   const requestPath = getOriginalRequestPath(event);
   const frameworkPrefixes = [
     `${basePath}/_agent-native`,
     `${basePath}${publicFrameworkPath("/_agent-native")}`,
   ];
-  return frameworkPrefixes.some(
+  const underMount = frameworkPrefixes.some(
     (prefix) => requestPath === prefix || requestPath.startsWith(`${prefix}/`),
+  );
+  if (underMount) return true;
+  // A root `/_agent-native/...` request is the workspace's own flow unless the
+  // page that started it names this mount.
+  return (
+    isFrameworkRootPath(requestPath) &&
+    appBasePathFromReferer(event) === basePath
   );
 }
 
@@ -440,7 +523,9 @@ function getDefaultOAuthRedirectUrl(
   if (usesRootOAuthCallback(cleanPath, options)) {
     return `${getOrigin(event)}${publicFrameworkPath(cleanPath)}`;
   }
-  const basePath = isRequestUnderAppBasePath(event) ? getAppBasePath() : "";
+  const basePath = isRequestUnderAppBasePath(event)
+    ? requestAppBasePath(event)
+    : "";
   return `${getOrigin(event)}${basePath}${publicFrameworkPath(cleanPath)}`;
 }
 
@@ -544,6 +629,52 @@ export function resolveOAuthRedirectUri(
   return getDefaultOAuthRedirectUrl(event, defaultPath, options);
 }
 
+/**
+ * Link schemes of the Agent-Native desktop app. A flow it starts runs consent
+ * in the system browser and returns through this link, so the app's own
+ * session (which holds the flow cookie) finishes it.
+ */
+export const DESKTOP_OAUTH_HANDOFF_SCHEMES = [
+  "agentnative-app",
+  "t3code",
+  "t3code-dev",
+  "agent-native-proof",
+] as const;
+export const DESKTOP_OAUTH_HANDOFF_HEADER = "x-agent-native-oauth-handoff";
+
+export function desktopOAuthHandoffScheme(value: unknown): string | undefined {
+  return typeof value === "string" &&
+    (DESKTOP_OAUTH_HANDOFF_SCHEMES as readonly string[]).includes(value)
+    ? value
+    : undefined;
+}
+
+export function workspaceOAuthFlowCookieName(
+  provider: string,
+  flowId: string,
+): string {
+  return `an_workspace_oauth_${provider}_${flowId}`;
+}
+
+/** Sends the system browser's callback query back to the desktop app. */
+export function desktopOAuthHandoffPage(
+  scheme: string,
+  query: string,
+): Response {
+  const href = escapeHtml(`${scheme}://app/oauth-callback?${query}`);
+  return new Response(
+    `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta http-equiv="refresh" content="0;url=${href}"><title>Return to Agent-Native</title></head><body style="background:Canvas;color:CanvasText;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;flex-direction:column;text-align:center"><p style="font-size:16px;margin:0 0 12px 0"><a href="${href}" style="color:inherit">Return to Agent-Native</a></p><p style="font-size:13px;color:GrayText;margin:0">You can close this tab.</p></body></html>`,
+    {
+      status: 200,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-store",
+        "Referrer-Policy": "no-referrer",
+      },
+    },
+  );
+}
+
 export interface OAuthStatePayload {
   redirectUri: string;
   owner?: string;
@@ -560,8 +691,12 @@ export interface OAuthStatePayload {
   desktopVerifierHash?: string;
   desktopBrowserBindingHash?: string;
   desktopWebview?: boolean;
+  handoffScheme?: string;
+  builderSignupAttemptId?: string;
   signupAttribution?: Record<string, string | undefined>;
   signupAnonymousId?: string;
+  signupSessionId?: string;
+  mcpSignupAttribution?: McpSignupAttribution;
 }
 
 let _devStateSigningKey: string | undefined;
@@ -620,8 +755,12 @@ export interface EncodeOAuthStateOptions {
   desktopVerifierHash?: string;
   desktopBrowserBindingHash?: string;
   desktopWebview?: boolean;
+  handoffScheme?: string;
+  builderSignupAttemptId?: string;
   signupAttribution?: Record<string, string | undefined>;
   signupAnonymousId?: string;
+  signupSessionId?: string;
+  mcpSignupAttribution?: McpSignupAttribution;
 }
 
 function sanitizeStateAttribution(
@@ -677,6 +816,7 @@ export function encodeOAuthState(
   const payload: Record<string, unknown> = {
     n: nonce,
     r: opts.redirectUri,
+    t: Math.floor(Date.now() / 1000),
   };
   if (opts.owner) payload.o = opts.owner;
   if (opts.orgId) payload.g = opts.orgId;
@@ -693,11 +833,20 @@ export function encodeOAuthState(
   if (opts.desktopBrowserBindingHash)
     payload.bh = opts.desktopBrowserBindingHash;
   if (opts.desktopWebview) payload.dw = true;
+  const handoffScheme = desktopOAuthHandoffScheme(opts.handoffScheme);
+  if (handoffScheme) payload.hs = handoffScheme;
+  if (opts.builderSignupAttemptId) payload.bs = opts.builderSignupAttemptId;
   if (opts.signupAttribution) payload.ft = opts.signupAttribution;
   const signupAnonymousId = normalizeAnalyticsAnonymousId(
     opts.signupAnonymousId,
   );
   if (signupAnonymousId) payload.ai = signupAnonymousId;
+  const signupSessionId = normalizeAnalyticsSessionId(opts.signupSessionId);
+  if (signupSessionId) payload.si = signupSessionId;
+  const mcpSignupAttribution = sanitizeMcpSignupAttribution(
+    opts.mcpSignupAttribution,
+  );
+  if (mcpSignupAttribution) payload.ms = mcpSignupAttribution;
   const data = Buffer.from(JSON.stringify(payload)).toString("base64url");
   const sig = crypto
     .createHmac("sha256", getOAuthStateSigningKey())
@@ -710,7 +859,11 @@ export type OAuthStateDecodeFailureReason =
   | "missing-state"
   | "missing-delimiter"
   | "bad-signature"
+  | "expired"
   | "malformed-payload";
+
+/** A consent screen left open longer than this has to be started again. */
+export const OAUTH_STATE_MAX_AGE_SECONDS = 30 * 60;
 
 export type DecodeOAuthStateResult =
   | ({ ok: true } & OAuthStatePayload)
@@ -748,6 +901,11 @@ export function decodeOAuthState(
     }
 
     const parsed = JSON.parse(Buffer.from(data, "base64url").toString());
+    const issuedAt = typeof parsed.t === "number" ? parsed.t : NaN;
+    const age = Math.floor(Date.now() / 1000) - issuedAt;
+    if (!(age >= -60 && age <= OAUTH_STATE_MAX_AGE_SECONDS)) {
+      return { ok: false, reason: "expired", redirectUri: fallbackUri };
+    }
     return {
       ok: true,
       redirectUri: parsed.r || fallbackUri,
@@ -767,8 +925,15 @@ export function decodeOAuthState(
       desktopBrowserBindingHash:
         typeof parsed.bh === "string" ? parsed.bh : undefined,
       desktopWebview: parsed.dw === true,
+      handoffScheme: desktopOAuthHandoffScheme(parsed.hs),
+      builderSignupAttemptId:
+        typeof parsed.bs === "string" && parsed.bs.length <= 128
+          ? parsed.bs
+          : undefined,
       signupAttribution: sanitizeStateAttribution(parsed.ft),
       signupAnonymousId: sanitizeStateAnonymousId(parsed.ai),
+      signupSessionId: normalizeAnalyticsSessionId(parsed.si),
+      mcpSignupAttribution: sanitizeMcpSignupAttribution(parsed.ms),
     };
   } catch {
     return { ok: false, reason: "malformed-payload", redirectUri: fallbackUri };
@@ -792,16 +957,64 @@ export interface OAuthOwnerResult {
   hasProductionSession: boolean;
 }
 
+/**
+ * The account an OAuth callback connects to. A browser callback belongs to the
+ * session it arrives with; the signed state's owner stands in only for a
+ * desktop hand-off bound to its browser, which the caller verifies before
+ * this runs.
+ */
+export function oauthCallbackOwner(
+  sessionEmail: string | null | undefined,
+  state: {
+    owner?: string | undefined;
+    desktop?: boolean | undefined;
+    flowId?: string | undefined;
+    desktopBrowserBindingHash?: string | undefined;
+  },
+): string | undefined {
+  if (sessionEmail) {
+    return oauthStateOwnerMatches(sessionEmail, state.owner)
+      ? sessionEmail
+      : undefined;
+  }
+  return state.desktop && state.flowId && state.desktopBrowserBindingHash
+    ? state.owner || undefined
+    : undefined;
+}
+
+function oauthStateOwnerMatches(
+  sessionEmail: string,
+  stateOwner: string | undefined,
+): boolean {
+  return (
+    !stateOwner ||
+    stateOwner.trim().toLowerCase() === sessionEmail.trim().toLowerCase()
+  );
+}
+
 export async function resolveOAuthOwner(
   event: H3Event,
   stateOwner?: string,
+  flow: Pick<
+    OAuthStatePayload,
+    "desktop" | "flowId" | "desktopBrowserBindingHash"
+  > = {},
 ): Promise<OAuthOwnerResult> {
   const { getSession } = await import("./auth.js");
   const existingSession = await getSession(event);
   const hasProductionSession = !!existingSession?.email;
-  const owner = hasProductionSession
-    ? existingSession!.email
-    : stateOwner || undefined;
+  if (
+    existingSession?.email &&
+    !oauthStateOwnerMatches(existingSession.email, stateOwner)
+  ) {
+    throw new Error(
+      "This link was started from a different account. Sign in again and retry.",
+    );
+  }
+  const owner = oauthCallbackOwner(existingSession?.email, {
+    ...flow,
+    owner: stateOwner,
+  });
 
   return { owner, hasProductionSession };
 }
@@ -825,6 +1038,8 @@ export async function createOAuthSession(
       name?: string | null;
       attribution?: Record<string, string | undefined>;
       signupAnonymousId?: string;
+      signupSessionId?: string;
+      mcpSignupAttribution?: McpSignupAttribution;
       isNewUser?: boolean;
     };
   },
@@ -865,26 +1080,52 @@ export async function createOAuthSession(
     }
     if (shouldTrackSignup && opts.trackSignup) {
       const signupCookieHeader = getHeader(event, "cookie") ?? null;
-      const attribution =
-        opts.trackSignup.attribution ??
-        signupAttributionFromCookieHeader(signupCookieHeader);
-      const anonymousId =
-        opts.trackSignup.signupAnonymousId ??
-        readAnalyticsAnonymousId(signupCookieHeader);
-      const sessionId = readAnalyticsSessionId(signupCookieHeader);
+      const consent = {
+        performance: requestConsentCategoryState(event, "performance"),
+        targeting: requestConsentCategoryState(event, "targeting"),
+      };
+      const performanceAllowed = consent.performance === "allowed";
+      const targetingAllowed = consent.targeting === "allowed";
+      const baseAttribution = targetingAllowed
+        ? (opts.trackSignup.attribution ??
+          signupAttributionFromCookieHeader(signupCookieHeader))
+        : undefined;
+      const mcpSignupAttribution = filterMcpSignupAttributionByConsent(
+        opts.trackSignup.mcpSignupAttribution,
+        signupCookieHeader,
+        { performance: performanceAllowed, targeting: targetingAllowed },
+      );
+      const attribution = applyMcpSignupAttribution(
+        baseAttribution,
+        mcpSignupAttribution,
+      );
+      const anonymousId = performanceAllowed
+        ? (opts.trackSignup.signupAnonymousId ??
+          mcpSignupAttribution?.anonymousId ??
+          readAnalyticsAnonymousId(signupCookieHeader))
+        : undefined;
+      const sessionId = performanceAllowed
+        ? (opts.trackSignup.signupSessionId ??
+          mcpSignupAttribution?.sessionId ??
+          readAnalyticsSessionId(signupCookieHeader))
+        : undefined;
       const authUserId =
         (await getBetterAuthUserIdForEmail(email)) ??
         opts.trackSignup.canonicalAuthUserId;
       await trackSignupEvent({
         authProvider: opts.trackSignup.authProvider,
-        origin: "google_oauth",
+        origin: opts.trackSignup.mcpSignupAttribution
+          ? "mcp_oauth"
+          : "google_oauth",
         signupMethod: "google",
         authUserId,
         email,
+        emailVerified: true,
         name: opts.trackSignup.name,
         attribution,
         anonymousId,
         sessionId,
+        consent,
       });
     }
     // Desktop SSO: record this session in the home-dir broker file so
@@ -944,7 +1185,7 @@ export function oauthCallbackResponse(
       headers.append("set-cookie", cookie);
     }
     return new Response(
-      `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><title>Connected</title></head><body style="background:#111;color:#aaa;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0"><p>Connected! Returning to app…</p><script>window.location.href=${JSON.stringify(deepLink)};setTimeout(function(){window.location.href=${JSON.stringify(webFallback)}},1500)</script></body></html>`,
+      `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Connected</title></head><body style="background:Canvas;color:CanvasText;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0"><p>Connected! Returning to app…</p><script>window.location.href=${JSON.stringify(deepLink)};setTimeout(function(){window.location.href=${JSON.stringify(webFallback)}},1500)</script></body></html>`,
       { status: 200, headers },
     );
   }
@@ -1036,10 +1277,16 @@ export function oauthCallbackResponse(
   return response;
 }
 
-export function oauthErrorPage(message: string, status = 400): Response {
+export function oauthErrorPage(
+  message: string,
+  status = 400,
+  options?: { backHref?: string; backLabel?: string },
+): Response {
   const safe = escapeHtml(message);
+  const backHref = escapeHtml(options?.backHref ?? "/");
+  const backLabel = escapeHtml(options?.backLabel ?? "Back to login");
   return htmlResponse(
-    `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Connection failed</title></head><body style="background:#111;color:#ccc;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;flex-direction:column;text-align:center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:14px" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg><p style="font-size:16px;margin:0 0 12px 0;color:#ddd">${safe}</p><p style="font-size:13px;color:#888;margin:0"><a href="/" style="color:#888;text-decoration:underline;text-underline-offset:3px">Back to login</a></p></body></html>`,
+    `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><title>Connection failed</title></head><body style="background:Canvas;color:CanvasText;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;flex-direction:column;text-align:center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:14px" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg><p style="font-size:16px;margin:0 0 12px 0">${safe}</p><p style="font-size:13px;color:GrayText;margin:0"><a href="${backHref}" style="color:inherit;text-decoration:underline;text-underline-offset:3px">${backLabel}</a></p></body></html>`,
     status,
   );
 }

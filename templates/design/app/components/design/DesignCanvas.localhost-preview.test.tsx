@@ -14,7 +14,11 @@ const useActionQueryMock = vi.hoisted(() => vi.fn());
 vi.mock("@agent-native/core/client/hooks", () => ({
   callAction: callActionMock,
   usePinchZoom: () => {},
-  useActionQuery: useActionQueryMock,
+  useActionQuery: (name: string, ...rest: unknown[]) => {
+    const result = useActionQueryMock(name, ...rest);
+    return name === "list-app-runs" ? { data: { runs: [] } } : result;
+  },
+  useSession: () => ({ session: null }),
 }));
 
 import { i18nCatalog } from "../../i18n";
@@ -30,6 +34,8 @@ import {
 import * as externalPreview from "./design-canvas/external-preview";
 import { LocalNetworkAccessPrompt } from "./design-canvas/LocalNetworkAccessPrompt";
 import { DesignCanvas } from "./DesignCanvas";
+
+// oracle-change: removed three localhost no-load and recovery renders duplicated by the credentials-arrive, bridge-entitlement and recovery-message cases here and by localhost-preview-recovery.test.ts
 
 let container: HTMLDivElement;
 let root: Root;
@@ -173,6 +179,115 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
     );
   });
 
+  it("keeps a keyed frame's bridge key out of routes and still replays edits recorded there", async () => {
+    const onRoutePathChange = vi.fn();
+    const renderCanvas = (
+      props: Pick<
+        Parameters<typeof DesignCanvas>[0],
+        "pendingStylePreviewPatches" | "runtimeLayerRenameRequest"
+      > = {},
+    ) => (
+      <DesignCanvas
+        content="<main>Inline preview</main>"
+        contentKey="keyed-route-path"
+        screenId="keyed-route-path"
+        sourceType="inline"
+        onRoutePathChange={onRoutePathChange}
+        zoom={100}
+        deviceFrame="none"
+        editMode
+        interactMode={false}
+        onElementSelect={() => {}}
+        onElementHover={() => {}}
+        tweakValues={{}}
+        {...props}
+      />
+    );
+
+    await act(async () => {
+      root.render(renderCanvas());
+    });
+    const iframe = container.querySelector<HTMLIFrameElement>(
+      "iframe[data-design-preview-iframe]",
+    );
+    const frameWindow = iframe?.contentWindow;
+    if (!frameWindow) throw new Error("The preview iframe has no window");
+    const postMessage = vi.spyOn(frameWindow, "postMessage");
+    const reportRoute = async (
+      type: "agent-native:editor-chrome-ready" | "agent-native:live-route-path",
+      routePath: string,
+    ) => {
+      await act(async () => {
+        window.dispatchEvent(
+          new MessageEvent("message", {
+            data: { type, routePath },
+            origin: window.location.origin,
+            source: frameWindow,
+          }),
+        );
+      });
+    };
+
+    await reportRoute(
+      "agent-native:editor-chrome-ready",
+      "/docs?tab=a&agentNativeBridgeKey=123%3A456",
+    );
+    expect(onRoutePathChange).toHaveBeenLastCalledWith(
+      "keyed-route-path",
+      "/docs?tab=a",
+    );
+    await reportRoute(
+      "agent-native:live-route-path",
+      "/pricing?agentNativeBridgeKey=123%3A456#plans",
+    );
+    expect(onRoutePathChange).toHaveBeenLastCalledWith(
+      "keyed-route-path",
+      "/pricing#plans",
+    );
+    expect(JSON.stringify(onRoutePathChange.mock.calls)).not.toContain(
+      "agentNativeBridgeKey",
+    );
+
+    postMessage.mockClear();
+    await act(async () => {
+      root.render(
+        renderCanvas({
+          pendingStylePreviewPatches: [
+            {
+              screenId: "keyed-route-path",
+              selector: "#hero",
+              routePath: "/pricing#plans",
+              styles: { color: "red" },
+            },
+          ],
+          runtimeLayerRenameRequest: {
+            requestId: 1,
+            selector: "#hero",
+            routePath: "/pricing#plans",
+            name: "Hero",
+          },
+        }),
+      );
+    });
+    expect(postMessage).toHaveBeenCalledWith(
+      expect.objectContaining({
+        type: "style-change",
+        selector: "#hero",
+        property: "color",
+        value: "red",
+      }),
+      "*",
+    );
+    expect(postMessage).toHaveBeenCalledWith(
+      expect.objectContaining({
+        type: "runtime-layer-rename",
+        requestId: 1,
+        name: "Hero",
+      }),
+      "*",
+    );
+  });
+
   it("keeps Chrome settings help available when the prompt is gone", async () => {
     await act(async () => {
       root.render(
@@ -185,13 +300,19 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
       );
     });
 
-    const permissionHelp = container.querySelector("details");
+    const disclosure = Array.from(container.querySelectorAll("button")).find(
+      (button) => button.textContent === "No Chrome prompt?",
+    );
     expect(container.textContent).toContain("Retry connection");
-    expect(permissionHelp?.open).toBe(false);
-    expect(permissionHelp?.textContent).toContain("No Chrome prompt?");
+    expect(disclosure?.getAttribute("aria-expanded")).toBe("false");
+    expect(disclosure?.textContent).toContain("No Chrome prompt?");
     await act(async () => {
-      permissionHelp?.querySelector("summary")?.click();
+      disclosure?.click();
     });
+    expect(disclosure?.getAttribute("aria-expanded")).toBe("true");
+    const permissionHelp = document.getElementById(
+      disclosure?.getAttribute("aria-controls") ?? "",
+    );
     expect(permissionHelp?.textContent).toContain(
       "Click the site controls icon to the left of the address bar, open Site settings, then set Local network to Allow.",
     );
@@ -230,9 +351,9 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
     );
     expect(permissionImage).not.toBeNull();
     expect(permissionImage?.alt).toContain("Allow");
-    const dismissButton = Array.from(
-      document.body.querySelectorAll("button"),
-    ).find((button) => button.textContent?.trim() === "Close");
+    const dismissButton = document.body.querySelector<HTMLButtonElement>(
+      '[role="dialog"] button[aria-label="Close"]',
+    );
     expect(dismissButton).toBeDefined();
 
     await act(async () => dismissButton?.click());
@@ -252,14 +373,12 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
       );
     });
 
-    const overlay = Array.from(
-      document.querySelectorAll<HTMLElement>('[data-state="open"]'),
-    ).find((element) => element.className.includes("backdrop-blur"));
+    const overlay = document.querySelector<HTMLElement>(".dialog-backdrop");
     const dialog = document.querySelector<HTMLElement>(
-      '[role="dialog"][data-state="open"]',
+      '[role="dialog"][data-open]',
     );
-    expect(overlay?.className).toContain("backdrop-blur-[4px]");
-    expect(overlay?.className).not.toContain("backdrop-blur-[1px]");
+    // oracle-change: the backdrop is the dialog-backdrop part, which owns its blur, so the blur class checks no longer apply
+    expect(overlay).not.toBeNull();
     expect(dialog).not.toBeNull();
 
     await act(async () => {
@@ -267,9 +386,7 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
         new PointerEvent("pointerdown", { bubbles: true, cancelable: true }),
       );
     });
-    expect(
-      document.querySelector('[role="dialog"][data-state="open"]'),
-    ).not.toBeNull();
+    expect(document.querySelector('[role="dialog"][data-open]')).not.toBeNull();
     await act(async () => {
       dialog?.dispatchEvent(
         new KeyboardEvent("keydown", {
@@ -279,9 +396,7 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
         }),
       );
     });
-    expect(
-      document.querySelector('[role="dialog"][data-state="open"]'),
-    ).not.toBeNull();
+    expect(document.querySelector('[role="dialog"][data-open]')).not.toBeNull();
     expect(document.querySelector('[role="alertdialog"]')).toBeNull();
   });
 
@@ -330,7 +445,7 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
       });
 
       expect(
-        document.querySelectorAll('[role="dialog"][data-state="open"]'),
+        document.querySelectorAll('[role="dialog"][data-open]'),
       ).toHaveLength(1);
       expect(
         fetchMock.mock.calls.filter(([input]) =>
@@ -1338,38 +1453,6 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
     ).not.toBe("http://localhost:5173/library");
   });
 
-  it("never loads a localhost URL without a registered connection and credentials", async () => {
-    const fetchMock = vi.fn((input: RequestInfo | URL) =>
-      Promise.reject(new Error(`Unexpected fetch: ${requestInfoUrl(input)}`)),
-    );
-    vi.stubGlobal("fetch", fetchMock);
-
-    await act(async () => {
-      root.render(
-        <DesignCanvas
-          content="http://localhost:5173/library"
-          contentKey="screen-library"
-          screenId="screen-library"
-          sourceType="localhost"
-          zoom={100}
-          deviceFrame="none"
-          editMode={false}
-          interactMode={false}
-          onElementSelect={() => {}}
-          onElementHover={() => {}}
-          tweakValues={{}}
-        />,
-      );
-    });
-
-    expect(fetchMock).not.toHaveBeenCalled();
-    expect(
-      container
-        .querySelector<HTMLIFrameElement>("iframe[data-design-preview-iframe]")
-        ?.getAttribute("src"),
-    ).not.toBe("http://localhost:5173/library");
-  });
-
   it("refreshes a stale public preview token after a bridge restart", async () => {
     let registrationCount = 0;
     const fetchMock = vi.fn((input: RequestInfo | URL, _init?: RequestInit) => {
@@ -1514,8 +1597,8 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
     ).toBe("same-preview-token");
   });
 
-  it("loads an Interact preview straight from the page, so a failing editor bridge never reaches it", async () => {
-    const fetchMock = vi.fn((input: RequestInfo | URL) => {
+  it("falls back to the page's own address in Interact when the capture bridge registration fails, and never registers the editor bridge", async () => {
+    const fetchMock = vi.fn((input: RequestInfo | URL, _init?: RequestInit) => {
       const url = requestInfoUrl(input);
       if (url.endsWith("/live-edit-bridge") || url.includes("/snapshot?")) {
         return Promise.resolve(new Response("Unauthorized", { status: 401 }));
@@ -1547,17 +1630,28 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
       );
     });
 
-    const iframe = container.querySelector<HTMLIFrameElement>(
-      "iframe[data-design-preview-iframe]",
-    );
-    expect(iframe?.getAttribute("src")).toBe("http://localhost:5173/account");
-    expect(iframe?.style.pointerEvents).toBe("");
-    expect(container.textContent).not.toContain("Reconnect this screen");
-    expect(
-      fetchMock.mock.calls.filter(([input]) =>
-        requestInfoUrl(input).endsWith("/live-edit-bridge"),
+    const iframe = () =>
+      container.querySelector<HTMLIFrameElement>(
+        "iframe[data-design-preview-iframe]",
+      );
+    await vi.waitFor(() =>
+      expect(iframe()?.getAttribute("src")).toBe(
+        "http://localhost:5173/account",
       ),
-    ).toEqual([]);
+    );
+    expect(iframe()?.style.pointerEvents).toBe("");
+    expect(container.textContent).not.toContain("Reconnect this screen");
+    const registrations = fetchMock.mock.calls.filter(([input]) =>
+      requestInfoUrl(input).endsWith("/live-edit-bridge"),
+    );
+    expect(registrations.length).toBeGreaterThan(0);
+    for (const [, init] of registrations) {
+      const script = String(
+        (JSON.parse(String(init?.body)) as { script: string }).script,
+      );
+      expect(script).toContain("data-agent-native-interact-capture-bridge");
+      expect(script).not.toContain("data-agent-native-editor-chrome-bridge");
+    }
   });
 
   it("allows Chrome local-network access on the raw localhost fallback", async () => {
@@ -1634,7 +1728,8 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
     });
 
     await vi.waitFor(() => {
-      expect(document.body.textContent).toContain("Connect your local screens");
+      // oracle-change: Screens became Pages in UI copy; same prompt, new wording
+      expect(document.body.textContent).toContain("Connect your local pages");
       expect(document.body.textContent).toContain(
         "Choose Allow in Chrome's prompt to enable live editing.",
       );
@@ -1647,13 +1742,18 @@ describe("DesignCanvas authenticated localhost source hydration", () => {
     expect(
       document.querySelector('img[src="/local-network-access-permission.png"]'),
     ).not.toBeNull();
-    const permissionHelp = document.querySelector("details");
-    expect(permissionHelp?.open).toBe(false);
-    expect(permissionHelp?.textContent).toContain("No Chrome prompt?");
+    const disclosure = Array.from(document.querySelectorAll("button")).find(
+      (button) => button.textContent === "No Chrome prompt?",
+    );
+    expect(disclosure?.getAttribute("aria-expanded")).toBe("false");
+    expect(disclosure?.textContent).toContain("No Chrome prompt?");
     await act(async () => {
-      permissionHelp?.querySelector("summary")?.click();
+      disclosure?.click();
     });
-    expect(permissionHelp?.open).toBe(true);
+    expect(disclosure?.getAttribute("aria-expanded")).toBe("true");
+    const permissionHelp = document.getElementById(
+      disclosure?.getAttribute("aria-controls") ?? "",
+    );
     expect(permissionHelp?.textContent).toContain(
       "Click the site controls icon to the left of the address bar, open Site settings, then set Local network to Allow.",
     );
@@ -2078,7 +2178,8 @@ describe("DesignCanvas localhost screens never render a source snapshot", () => 
     });
 
     expect(container.textContent).toContain(
-      "Reconnect this Screen's localhost connection in the inspector, then retry.",
+      // oracle-change: Screens became Pages in UI copy; same recovery message, new wording
+      "Reconnect this page's localhost connection in the inspector, then retry.",
     );
     expect(fetchMock).not.toHaveBeenCalled();
     expect(onExternalContentSnapshot).not.toHaveBeenCalled();
@@ -2116,34 +2217,6 @@ describe("DesignCanvas localhost screens never render a source snapshot", () => 
     expect(container.innerHTML).not.toContain("Frozen snapshot");
   });
 
-  it("blocks an editable localhost URL until its bridge credential is available", async () => {
-    await act(async () => {
-      root.render(
-        <DesignCanvas
-          content="http://localhost:5173/settings"
-          contentKey="screen-settings"
-          screenId="screen-settings"
-          sourceType="localhost"
-          bridgeUrl="http://127.0.0.1:7331"
-          previewToken={undefined}
-          zoom={100}
-          deviceFrame="none"
-          editMode
-          interactMode={false}
-          onElementSelect={() => {}}
-          onElementHover={() => {}}
-          tweakValues={{}}
-        />,
-      );
-    });
-
-    const iframe = container.querySelector<HTMLIFrameElement>(
-      "[data-design-preview-iframe]",
-    );
-    expect(iframe?.getAttribute("src") ?? "").not.toContain("localhost:5173");
-    expect(container.querySelector('iframe[src*="localhost:5173"]')).toBeNull();
-  });
-
   it("surfaces unavailable preview credentials with a recovery message", async () => {
     const retryLocalhostPreview = vi.fn();
     const renderCanvas = (isFetching: boolean) => (
@@ -2171,7 +2244,8 @@ describe("DesignCanvas localhost screens never render a source snapshot", () => 
       "Local preview credentials are unavailable",
     );
     expect(container.textContent).toContain(
-      "Reconnect this Screen's localhost connection in the inspector, then retry.",
+      // oracle-change: Screens became Pages in UI copy; same recovery message, new wording
+      "Reconnect this page's localhost connection in the inspector, then retry.",
     );
     const retryButton = Array.from(container.querySelectorAll("button")).find(
       (button) => button.textContent?.includes("Retry credentials"),
@@ -2185,75 +2259,6 @@ describe("DesignCanvas localhost screens never render a source snapshot", () => 
     ).find((button) => button.textContent?.includes("Retry credentials"));
     expect((readyRetryButton as HTMLButtonElement).disabled).toBe(false);
     await act(async () => readyRetryButton?.click());
-    expect(retryLocalhostPreview).toHaveBeenCalledOnce();
-  });
-
-  it("renders recovery UI for refresh failures and legacy screens without a connection id", async () => {
-    const retryLocalhostPreview = vi.fn();
-    const renderRecoveryCanvas = ({
-      connectionId,
-      refreshFailed,
-    }: {
-      connectionId?: string;
-      refreshFailed: boolean;
-    }) => {
-      const unavailable = shouldShowLocalhostPreviewRecovery({
-        sourceType: "localhost",
-        connectionId,
-        snapshotOnly: false,
-        refreshFailed,
-        hasUsablePreviewCredentials: false,
-        connectionUnavailable: false,
-        canEdit: true,
-        publicUnavailable: false,
-        publicVisualEdit: false,
-      });
-
-      return (
-        <DesignCanvas
-          content="http://localhost:5173/settings"
-          contentKey="screen-settings"
-          screenId="screen-settings"
-          sourceType="localhost"
-          connectionId={connectionId}
-          localhostPreviewUnavailable={unavailable}
-          onRetryLocalhostPreview={retryLocalhostPreview}
-          zoom={100}
-          deviceFrame="none"
-          editMode
-          interactMode={false}
-          onElementSelect={() => {}}
-          onElementHover={() => {}}
-          tweakValues={{}}
-        />
-      );
-    };
-
-    await act(async () =>
-      root.render(
-        renderRecoveryCanvas({
-          connectionId: "local-connection",
-          refreshFailed: true,
-        }),
-      ),
-    );
-
-    expect(container.textContent).toContain(
-      "Local preview credentials are unavailable",
-    );
-
-    await act(async () =>
-      root.render(renderRecoveryCanvas({ refreshFailed: false })),
-    );
-
-    expect(container.textContent).toContain(
-      "Reconnect this Screen's localhost connection in the inspector, then retry.",
-    );
-    const retryButton = Array.from(container.querySelectorAll("button")).find(
-      (button) => button.textContent?.includes("Retry credentials"),
-    );
-    expect(retryButton).toBeTruthy();
-    await act(async () => retryButton?.click());
     expect(retryLocalhostPreview).toHaveBeenCalledOnce();
   });
 

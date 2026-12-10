@@ -4,27 +4,38 @@ import {
   CREDENTIAL_STORE_UNAVAILABLE_ERROR_CODE,
   GATEWAY_UNAVAILABLE_VISITOR_MESSAGE,
 } from "../agent/engine/credential-errors.js";
-import { getAppConfig } from "../app-config/index.js";
 import {
-  getDbExec,
-  isLocalDatabase,
-  isTransientDatabaseError,
-} from "../db/client.js";
+  credentialFailureProvider,
+  ProviderAuthenticationError,
+} from "../agent/engine/provider-auth-error.js";
+import { getAppConfig } from "../app-config/index.js";
+import { getDbExec, isLocalDatabase } from "../db/client.js";
+import { isTransientDatabaseError } from "../db/errors.js";
+import { AppSecretDecryptionError } from "../secrets/errors.js";
+import type { ReadSecretResult } from "../secrets/storage.js";
 import { getOrgSetting } from "../settings/org-settings.js";
+import { ForbiddenError } from "../sharing/errors.js";
 import { BUILDER_CREDENTIAL_KEYS } from "./builder-credential-keys.js";
 import {
   BuilderOAuthScopeError,
   BUILDER_OAUTH_SCOPE,
   getBuilderOAuthSession,
   hasBuilderOAuthSession,
+  hasStoredBuilderOAuthGrantForUse,
 } from "./builder-oauth.js";
 import { readsOrgCredentialFirst } from "./credential-read-order.js";
 import { decideCredentialWriteScope } from "./credential-write-scope.js";
-import { isHostedWorkspaceRuntime } from "./deployment-protection.js";
+import {
+  isFusionPreviewRuntime,
+  isHostedWorkspaceRuntime,
+} from "./deployment-protection.js";
 import {
   isPersonalProviderKeyUseRestricted,
   isPersonalProviderPolicyKey,
+  personalRunBuilderGatewayOrgId,
+  personalRunProviderKeyOrgId,
 } from "./personal-provider-key-policy.js";
+import { PublicServerError } from "./public-server-error.js";
 export {
   isHostedWorkspaceRuntime,
   resolveVercelDeploymentProtectionHeaders,
@@ -64,14 +75,14 @@ async function canReadDesignatedVaultFallback(
 
   try {
     const result = await getDbExec().execute({
+      // A grant names its key itself; legacy grants without `credential_key`
+      // match nothing until they are backfilled.
       sql: `SELECT 1
-        FROM vault_grants AS grants
-        INNER JOIN vault_secrets AS secrets ON secrets.id = grants.secret_id
-        WHERE grants.org_id = ?
-          AND grants.app_id = ?
-          AND grants.status = 'active'
-          AND secrets.org_id = grants.org_id
-          AND secrets.credential_key = ?
+        FROM vault_grants
+        WHERE org_id = ?
+          AND app_id = ?
+          AND status = 'active'
+          AND credential_key = ?
         LIMIT 1`,
       args: [vaultOrgId, appId, credentialKey],
     });
@@ -133,20 +144,34 @@ export class FeatureNotConfiguredError extends Error {
 }
 
 /**
- * The credential store could not be read — which is NOT the same as the
- * credential being absent. Never render this as "not configured": the user has
- * nothing to configure, they have something to retry.
+ * A credential-store availability failure. Failed lookups are distinct from
+ * absent credentials; only availability failures should invite a timed retry.
  */
-export class CredentialStoreUnavailableError extends Error {
+export class CredentialStoreUnavailableError extends PublicServerError {
+  readonly statusCode = 503;
+  readonly headers = { "Retry-After": "5" };
+  readonly data = { code: CREDENTIAL_STORE_UNAVAILABLE_ERROR_CODE };
   readonly errorCode = CREDENTIAL_STORE_UNAVAILABLE_ERROR_CODE;
   readonly retryable = true;
 
   constructor(cause?: unknown) {
     super(
-      "Could not read your saved connections — the app database did not answer. This is temporary; try again in a moment.",
+      "Could not read your saved connections. Try again, or reconnect the connection if the issue continues.",
       { cause },
     );
     this.name = "CredentialStoreUnavailableError";
+  }
+}
+
+export class CredentialStoreLookupError extends PublicServerError {
+  readonly statusCode = 500;
+  readonly errorCode = "credential_store_lookup_failed";
+  readonly data = { code: this.errorCode };
+  readonly retryable = false;
+
+  constructor(cause: unknown) {
+    super("Internal server error", { cause });
+    this.name = "CredentialStoreLookupError";
   }
 }
 
@@ -154,8 +179,17 @@ export function assertCredentialStoreReadable(result: {
   lookupFailed: boolean;
   cause?: unknown;
 }): void {
-  if (result.lookupFailed && isTransientDatabaseError(result.cause)) {
-    throw new CredentialStoreUnavailableError(result.cause);
+  if (result.cause instanceof ForbiddenError) throw result.cause;
+  if (result.lookupFailed) {
+    if (
+      result.cause instanceof CredentialStoreUnavailableError ||
+      result.cause instanceof CredentialStoreLookupError
+    ) {
+      throw result.cause;
+    }
+    throw isTransientDatabaseError(result.cause, { source: "database" })
+      ? new CredentialStoreUnavailableError(result.cause)
+      : new CredentialStoreLookupError(result.cause);
   }
 }
 
@@ -179,6 +213,7 @@ export function readDeployCredentialEnv(key: string): string | undefined {
   ) {
     return undefined;
   }
+  if (isNetlifyAiGatewayInjected(key)) return undefined;
   return process.env[key] || undefined;
 }
 
@@ -196,6 +231,40 @@ const DEPLOY_LLM_PROVIDER_ENV_KEYS = new Set([
   "VOYAGE_API_KEY",
 ]);
 
+const DEPLOY_LLM_BASE_URL_ENV_KEYS = new Set([
+  "ANTHROPIC_BASE_URL",
+  "GOOGLE_GEMINI_BASE_URL",
+  "OPENAI_BASE_URL",
+  "OPENROUTER_BASE_URL",
+  "TYPESAFE_BASE_URL",
+]);
+
+const NETLIFY_AI_GATEWAY_PATH = "/.netlify/ai";
+
+/**
+ * Netlify AI Gateway fills these provider vars at runtime on every credit-based
+ * team that has not opted out, billing the deployer's Netlify credits. They
+ * are not a model credential the app owner chose, and counting them hides the
+ * Connect AI step. Netlify never writes them when the owner set their own, so a
+ * match is always the gateway's.
+ */
+function isNetlifyAiGatewayInjected(key: string): boolean {
+  const value = process.env[key]?.trim();
+  if (!value) return false;
+  if (DEPLOY_LLM_PROVIDER_ENV_KEYS.has(key)) {
+    const gatewayKey = process.env.NETLIFY_AI_GATEWAY_KEY?.trim();
+    return !!gatewayKey && value === gatewayKey;
+  }
+  if (DEPLOY_LLM_BASE_URL_ENV_KEYS.has(key)) {
+    const gatewayUrl = process.env.NETLIFY_AI_GATEWAY_URL?.trim();
+    return (
+      value.includes(NETLIFY_AI_GATEWAY_PATH) ||
+      (!!gatewayUrl && value.startsWith(gatewayUrl))
+    );
+  }
+  return false;
+}
+
 const BUILDER_CREDITS_DEPLOY_ENV_KEYS = new Set([
   "BUILDER_GATEWAY_SPACE_ID",
   "BUILDER_GATEWAY_TOKEN",
@@ -211,6 +280,13 @@ const APP_PROVIDED_DEPLOY_CREDENTIAL_KEYS = new Set([
   "GOOGLE_CLIENT_SECRET",
   "NOTION_CLIENT_ID",
   "NOTION_CLIENT_SECRET",
+  // The meeting-recording app's own OAuth client: the workspace sets the pair in
+  // deploy configuration, exactly like the Google and Notion clients above, so a
+  // signed-in member's connect flow has to read it from the environment.
+  "ZOOM_CLIENT_ID",
+  "ZOOM_CLIENT_SECRET",
+  "GITHUB_INTEGRATION_CLIENT_ID",
+  "GITHUB_INTEGRATION_CLIENT_SECRET",
   "SLACK_BOT_TOKEN",
   // Signs events from the deployed Slack app, not the integration owner's identity.
   "SLACK_SIGNING_SECRET",
@@ -249,8 +325,9 @@ export function canUseDeployCredentialFallbackForRequest(
   ) {
     return false;
   }
+  if (key && isNetlifyAiGatewayInjected(key)) return false;
   if (key && BUILDER_CREDITS_DEPLOY_ENV_KEYS.has(key)) {
-    return isTrustedSelfHostedRuntime();
+    return isBuilderCreditsPairAllowedInRuntime();
   }
   if (key && DEPLOY_LLM_PROVIDER_ENV_KEYS.has(key)) {
     const hostedWorkspace = isHostedWorkspaceRuntime();
@@ -300,6 +377,36 @@ export function isTrustedSelfHostedRuntime(): boolean {
   return isLocalDatabase();
 }
 
+// Fusion mints the preview pod's pair for the project's own space, so the
+// hosted-workspace block on deploy keys must not reach it.
+function isBuilderCreditsPairAllowedInRuntime(): boolean {
+  return isTrustedSelfHostedRuntime() || isFusionPreviewRuntime();
+}
+
+/** Deployed but refused by runtime policy, which is not the same as absent. */
+function isBuilderCreditsPairRefusedByRuntime(): boolean {
+  return (
+    Boolean(process.env[BUILDER_GATEWAY_TOKEN_ENV_VAR]?.trim()) &&
+    Boolean(process.env[BUILDER_GATEWAY_SPACE_ID_ENV_VAR]?.trim()) &&
+    !isBuilderCreditsPairAllowedInRuntime()
+  );
+}
+
+export function builderCreditsRefusalStatus(chatEligible: boolean): {
+  builderCreditsRefused?: true;
+} {
+  return !chatEligible && isBuilderCreditsPairRefusedByRuntime()
+    ? { builderCreditsRefused: true }
+    : {};
+}
+
+let warnedBuilderCreditsRefused = false;
+
+/** @internal Test isolation for the once-per-process refusal warning. */
+export function resetBuilderCreditsRefusedWarningForTests(): void {
+  warnedBuilderCreditsRefused = false;
+}
+
 function canUseBuilderDeployCredentialFallbackForRequest(): boolean {
   const email = getRequestUserEmail();
   if (!email) return true;
@@ -338,6 +445,15 @@ function shouldTraceCredentialResolve(): boolean {
 // ---------------------------------------------------------------------------
 
 type BuilderCredentialSource = "user" | "org" | "workspace" | "env";
+const BUILDER_CONNECTION_KEYS = [
+  "BUILDER_PRIVATE_KEY",
+  "BUILDER_PUBLIC_KEY",
+] as const;
+const BUILDER_CONNECTION_KEY_SET = new Set<string>(BUILDER_CONNECTION_KEYS);
+const BUILDER_METADATA_KEYS = BUILDER_CREDENTIAL_KEYS.filter(
+  (key) => !BUILDER_CONNECTION_KEY_SET.has(key),
+);
+
 interface BuilderResolvedCredentials {
   privateKey: string | null;
   publicKey: string | null;
@@ -350,6 +466,7 @@ interface BuilderResolvedCredentials {
   isEnterprise: boolean | null;
   isFreeAccount: boolean | null;
   source: Exclude<BuilderCredentialSource, "env">;
+  optionalMetadataLookupFailure?: "unreadable" | "unavailable";
 }
 
 async function isCompleteBuilderConnection(
@@ -379,11 +496,38 @@ async function readBuilderCredentialScope(
   scope: "user" | "org" | "workspace",
   scopeId: string,
 ): Promise<BuilderResolvedCredentials> {
-  const secrets = await readAppSecrets({
-    keys: BUILDER_CREDENTIAL_KEYS,
-    scope,
-    scopeId,
-  });
+  const args = { scope, scopeId };
+  let optionalMetadataLookupFailure: "unreadable" | "unavailable" | undefined;
+  let secrets: Map<string, ReadSecretResult>;
+  try {
+    secrets = await readAppSecrets({
+      keys: BUILDER_CREDENTIAL_KEYS,
+      ...args,
+    });
+  } catch (error) {
+    if (!(error instanceof AppSecretDecryptionError)) throw error;
+
+    // A batch failure does not identify which row was unreadable. Re-read the
+    // required pair together so corruption there still fails this scope, then
+    // isolate optional metadata reads and report their failure separately.
+    secrets = await readAppSecrets({ keys: BUILDER_CONNECTION_KEYS, ...args });
+    const metadata = await Promise.all(
+      BUILDER_METADATA_KEYS.map(async (key) => {
+        try {
+          return await readAppSecrets({ keys: [key], ...args });
+        } catch (metadataError) {
+          if (!(metadataError instanceof AppSecretDecryptionError)) {
+            throw metadataError;
+          }
+          optionalMetadataLookupFailure ??= "unreadable";
+          return new Map<string, ReadSecretResult>();
+        }
+      }),
+    );
+    for (const result of metadata) {
+      for (const [key, secret] of result) secrets.set(key, secret);
+    }
+  }
   const value = (key: string): string | null => secrets.get(key)?.value ?? null;
   return {
     privateKey: value("BUILDER_PRIVATE_KEY"),
@@ -397,6 +541,7 @@ async function readBuilderCredentialScope(
     isEnterprise: readOptionalBuilderBoolean(value("BUILDER_IS_ENTERPRISE")),
     isFreeAccount: readOptionalBuilderBoolean(value("BUILDER_IS_FREE_ACCOUNT")),
     source: scope === "workspace" ? "workspace" : scope,
+    ...(optionalMetadataLookupFailure ? { optionalMetadataLookupFailure } : {}),
   };
 }
 
@@ -407,6 +552,7 @@ async function resolveOrgIdForRequestEmail(
     const { resolveOrgIdForEmail } = await import("../org/context.js");
     return { orgId: await resolveOrgIdForEmail(email) };
   } catch (err) {
+    if (err instanceof ForbiddenError) throw err;
     return { orgId: null, cause: err };
   }
 }
@@ -450,6 +596,8 @@ interface ScopedCredentialResult {
   source: "user" | "org" | "workspace" | null;
   cause?: unknown;
   lookupFailed: boolean;
+  /** A host-managed user with no credential: no fallback may stand in. */
+  hostManagedWithoutCredential?: boolean;
 }
 
 const NOT_FOUND: ScopedCredentialResult = {
@@ -458,6 +606,56 @@ const NOT_FOUND: ScopedCredentialResult = {
   lookupFailed: false,
 };
 
+/**
+ * Host hook: an app hosted inside Builder, with Builder as its identity
+ * provider, already holds the caller's own Builder credential. When a
+ * provider answers for the request's user, every Builder-backed feature (the
+ * AI gateway engine, Fusion containers, credits, deploys) uses that
+ * credential instead of a stored per-app Builder connection, so Builder sees
+ * and authorizes the real user in the real space.
+ */
+export interface DelegatedBuilderCredentials {
+  /** The user's own bearer (e.g. a Builder Firebase ID token). */
+  token: string;
+  /** The Builder space the user is acting in. */
+  spaceId: string;
+  userId?: string;
+}
+
+/**
+ * What a host's provider says about a user:
+ * - credentials: the caller's own Builder credential, used for every Builder
+ *   feature;
+ * - `null`: not a host-managed user, so ordinary stored credentials apply;
+ * - `"none"`: a host-managed user with no usable credential right now (it
+ *   expired, or was never exchanged). Lookup stops: a shared or stored
+ *   credential must never stand in for the user's own, and the host asks them
+ *   to sign in again.
+ * A provider that throws is an outage, reported as a failed lookup rather than
+ * as the absence of a credential.
+ * It may answer asynchronously, so a host on serverless can keep the
+ * credential in shared storage rather than per-instance memory.
+ */
+export type DelegatedBuilderCredentialsResult =
+  | DelegatedBuilderCredentials
+  | null
+  | "none";
+
+type DelegatedBuilderCredentialsProvider = (
+  email: string,
+) =>
+  | DelegatedBuilderCredentialsResult
+  | Promise<DelegatedBuilderCredentialsResult>;
+
+let delegatedBuilderCredentials: DelegatedBuilderCredentialsProvider | null =
+  null;
+
+export function registerDelegatedBuilderCredentials(
+  provider: DelegatedBuilderCredentialsProvider | null,
+): void {
+  delegatedBuilderCredentials = provider;
+}
+
 async function resolveScopedBuilderCredential(
   key: string,
   identity?: BuilderCredentialLookupIdentity,
@@ -465,6 +663,38 @@ async function resolveScopedBuilderCredential(
   const email =
     identity === undefined ? getRequestUserEmail() : identity.userEmail?.trim();
   if (!email) return NOT_FOUND;
+  // Without a provider (nearly every deployment) this stays synchronous.
+  let delegated: DelegatedBuilderCredentialsResult = null;
+  if (delegatedBuilderCredentials) {
+    try {
+      delegated = await delegatedBuilderCredentials(email);
+    } catch (cause) {
+      // A host's provider failing is an unreadable store like any other: no
+      // deployment credential may stand in for the user's own.
+      return {
+        value: null,
+        source: null,
+        cause: new CredentialStoreUnavailableError(cause),
+        lookupFailed: true,
+      };
+    }
+  }
+  if (delegated === "none") {
+    return {
+      value: null,
+      source: null,
+      lookupFailed: false,
+      hostManagedWithoutCredential: true,
+    };
+  }
+  if (delegated) {
+    if (key === "BUILDER_PRIVATE_KEY") {
+      return { value: delegated.token, source: "user", lookupFailed: false };
+    }
+    if (key === "BUILDER_PUBLIC_KEY") {
+      return { value: delegated.spaceId, source: "user", lookupFailed: false };
+    }
+  }
 
   const traceLookup = shouldTraceCredentialResolve();
   let scopeAttempted = "user";
@@ -547,8 +777,19 @@ async function resolveScopedBuilderCredential(
         cause: orgLookupCause,
       };
     }
-    const personal = await readPersonal();
-    if (personal && !(await readsOrgCredentialFirst(orgId, email))) {
+    let personal: ScopedCredentialResult | null = null;
+    let personalReadError: AppSecretDecryptionError | undefined;
+    try {
+      personal = await readPersonal();
+    } catch (error) {
+      if (!(error instanceof AppSecretDecryptionError)) throw error;
+      personalReadError = error;
+    }
+    const orgCredentialFirst =
+      Boolean(personal || personalReadError) &&
+      (await readsOrgCredentialFirst(orgId, email));
+    if (personalReadError && !orgCredentialFirst) throw personalReadError;
+    if (personal && !orgCredentialFirst) {
       return personal;
     }
 
@@ -597,6 +838,7 @@ async function resolveScopedBuilderCredential(
         );
       }
     }
+    if (personalReadError) throw personalReadError;
     if (personal) return personal;
 
     // 3. Solo-workspace fallback: always checked, even when an org id was
@@ -629,12 +871,18 @@ async function resolveScopedBuilderCredential(
       );
     }
   } catch (err) {
+    if (err instanceof ForbiddenError) throw err;
     if (traceLookup) {
       console.log(
         `[builder-credential] key=${key} email=${email} scope=${scopeAttempted} error=${(err as Error)?.message ?? err}`,
       );
     }
-    return { value: null, source: null, lookupFailed: true, cause: err };
+    return {
+      value: null,
+      source: null,
+      lookupFailed: true,
+      cause: err,
+    };
   }
   return {
     value: null,
@@ -647,12 +895,10 @@ async function resolveScopedBuilderCredential(
 interface ScopedBuilderCredentialsResult {
   creds: BuilderResolvedCredentials | null;
   cause?: unknown;
-  /**
-   * True when reading the credential store itself threw (db timeout, etc),
-   * as opposed to the store answering cleanly with "no row". Callers must
-   * report this as retryable rather than "not configured".
-   */
+  /** True when a lookup failed, rather than answering cleanly with "no row". */
   lookupFailed: boolean;
+  /** A host-managed user with no credential: no fallback may stand in. */
+  hostManagedWithoutCredential?: boolean;
 }
 
 export interface BuilderCredentialLookupIdentity {
@@ -666,12 +912,50 @@ async function resolveScopedBuilderCredentials(
   const email =
     identity === undefined ? getRequestUserEmail() : identity.userEmail?.trim();
   if (!email) return { creds: null, lookupFailed: false };
+  let delegated: DelegatedBuilderCredentialsResult = null;
+  if (delegatedBuilderCredentials) {
+    try {
+      delegated = await delegatedBuilderCredentials(email);
+    } catch (cause) {
+      return {
+        creds: null,
+        cause: new CredentialStoreUnavailableError(cause),
+        lookupFailed: true,
+      };
+    }
+  }
+  if (delegated === "none") {
+    return {
+      creds: null,
+      lookupFailed: false,
+      hostManagedWithoutCredential: true,
+    };
+  }
+  if (delegated) {
+    return {
+      creds: {
+        privateKey: delegated.token,
+        publicKey: delegated.spaceId,
+        userId: delegated.userId ?? null,
+        orgName: null,
+        orgKind: null,
+        subscription: null,
+        subscriptionLevel: null,
+        subscriptionName: null,
+        isEnterprise: null,
+        isFreeAccount: null,
+        source: "user",
+      },
+      lookupFailed: false,
+    };
+  }
 
   const traceLookup = shouldTraceCredentialResolve();
   let scopeAttempted = "user";
   let orgLookupCause: unknown;
   try {
-    const { readAppSecrets } = await import("../secrets/storage.js");
+    const { prefetchAppSecrets, readAppSecrets } =
+      await import("../secrets/storage.js");
     const traceScope = async (
       creds: BuilderResolvedCredentials,
       scopeId: string,
@@ -768,12 +1052,40 @@ async function resolveScopedBuilderCredentials(
     if (orgLookupCause !== undefined) {
       return { creds: null, lookupFailed: true, cause: orgLookupCause };
     }
-    const personal = await tryPersonal();
-    if (personal && !(await readsOrgCredentialFirst(orgId, email))) {
+    await prefetchAppSecrets({
+      keys: BUILDER_CREDENTIAL_KEYS,
+      scopes: [
+        { scope: "user", scopeId: email },
+        ...(orgId
+          ? [
+              { scope: "org" as const, scopeId: orgId },
+              { scope: "workspace" as const, scopeId: orgId },
+            ]
+          : []),
+        { scope: "workspace", scopeId: `solo:${email}` },
+      ],
+    }).catch(() => undefined);
+    let personal: BuilderResolvedCredentials | null = null;
+    let personalReadError: AppSecretDecryptionError | undefined;
+    try {
+      personal = await tryPersonal();
+    } catch (error) {
+      if (!(error instanceof AppSecretDecryptionError)) throw error;
+      personalReadError = error;
+    }
+    const orgCredentialFirst =
+      Boolean(personal || personalReadError) &&
+      (await readsOrgCredentialFirst(orgId, email));
+    // A member's unreadable personal row still has precedence over shared
+    // keys; returning an org value would silently change the credential used.
+    if (personalReadError && !orgCredentialFirst) throw personalReadError;
+    if (personal && !orgCredentialFirst) {
       return { creds: personal, lookupFailed: false };
     }
-    const creds = (await tryOrg()) ?? personal;
+    const creds = await tryOrg();
     if (creds) return { creds, lookupFailed: false };
+    if (personalReadError) throw personalReadError;
+    if (personal) return { creds: personal, lookupFailed: false };
 
     scopeAttempted = "workspace-solo";
     const soloScopeId = `solo:${email}`;
@@ -793,6 +1105,7 @@ async function resolveScopedBuilderCredentials(
       }
     }
   } catch (err) {
+    if (err instanceof ForbiddenError) throw err;
     if (traceLookup) {
       console.log(
         `[builder-credential] email=${email} scope=${scopeAttempted} credentials error=${(err as Error)?.message ?? err}`,
@@ -812,21 +1125,17 @@ export async function resolveBuilderCredential(
   identity?: BuilderCredentialLookupIdentity,
 ): Promise<string | null> {
   const scoped = await resolveScopedBuilderCredential(key, identity);
+  if (scoped.lookupFailed)
+    throw new CredentialStoreUnavailableError(scoped.cause);
   if (scoped.value) return scoped.value;
+  if (scoped.hostManagedWithoutCredential) return null;
   const storageOnly =
     identity === undefined && getRequestBuilderCredentialScope().storageOnly;
   const envValue =
     !storageOnly && canUseBuilderDeployCredentialFallbackForRequest()
       ? (readDeployCredentialEnv(key) ?? null)
       : null;
-  if (envValue) {
-    // A deploy fallback is still useful, but it must not turn a transient
-    // credential-store failure into a clean connected result for Builder.
-    assertCredentialStoreReadable(scoped);
-    return envValue;
-  }
-  assertCredentialStoreReadable(scoped);
-  return null;
+  return envValue;
 }
 
 export function isBuilderEnvManaged(): boolean {
@@ -849,8 +1158,9 @@ export async function resolveHasBuilderPrivateKey(): Promise<boolean> {
 }
 
 export async function resolveHasCompleteBuilderConnection(): Promise<boolean> {
-  const creds = await resolveBuilderCredentials();
-  return !!(creds.privateKey && creds.publicKey);
+  const { hasUsableBuilderConnection } =
+    await import("../agent/engine/registry.js");
+  return hasUsableBuilderConnection();
 }
 
 /**
@@ -875,12 +1185,13 @@ export interface BuilderCredentialsDetailed {
   isEnterprise: boolean | null;
   isFreeAccount: boolean | null;
   source: BuilderCredentialSource | null;
-  /**
-   * True when reading the credential store itself failed (db timeout, etc).
-   * Callers must report this as retryable rather than "not configured".
-   */
+  /** True when a lookup failed, rather than answering cleanly with "no row". */
   lookupFailed: boolean;
+  /** Optional Builder profile metadata failed after the required key pair was read. */
+  optionalMetadataLookupFailure?: "unreadable" | "unavailable";
   cause?: unknown;
+  /** A host-managed user with no credential: no fallback may stand in. */
+  hostManagedWithoutCredential?: boolean;
 }
 
 export async function resolveBuilderCredentialsDetailed(
@@ -890,6 +1201,7 @@ export async function resolveBuilderCredentialsDetailed(
     creds: scoped,
     lookupFailed,
     cause,
+    hostManagedWithoutCredential,
   } = await resolveScopedBuilderCredentials(identity);
   if (scoped) {
     const {
@@ -918,6 +1230,45 @@ export async function resolveBuilderCredentialsDetailed(
       isFreeAccount,
       source,
       lookupFailed: false,
+      ...(scoped.optionalMetadataLookupFailure
+        ? {
+            optionalMetadataLookupFailure: scoped.optionalMetadataLookupFailure,
+          }
+        : {}),
+    };
+  }
+  if (lookupFailed) {
+    return {
+      privateKey: null,
+      publicKey: null,
+      userId: null,
+      orgName: null,
+      orgKind: null,
+      subscription: null,
+      subscriptionLevel: null,
+      subscriptionName: null,
+      isEnterprise: null,
+      isFreeAccount: null,
+      source: null,
+      lookupFailed: true,
+      cause,
+    };
+  }
+  if (hostManagedWithoutCredential) {
+    return {
+      privateKey: null,
+      publicKey: null,
+      userId: null,
+      orgName: null,
+      orgKind: null,
+      subscription: null,
+      subscriptionLevel: null,
+      subscriptionName: null,
+      isEnterprise: null,
+      isFreeAccount: null,
+      source: null,
+      lookupFailed: false,
+      hostManagedWithoutCredential: true,
     };
   }
   const canUseEnv =
@@ -1012,6 +1363,8 @@ export async function resolveBuilderCredentials(
   subscriptionName: string | null;
   isEnterprise: boolean | null;
   isFreeAccount: boolean | null;
+  lookupFailed?: boolean;
+  optionalMetadataLookupFailure?: "unreadable" | "unavailable";
 }> {
   const {
     privateKey,
@@ -1024,6 +1377,8 @@ export async function resolveBuilderCredentials(
     subscriptionName,
     isEnterprise,
     isFreeAccount,
+    lookupFailed,
+    optionalMetadataLookupFailure,
   } = await resolveBuilderCredentialsDetailed(identity);
   return {
     privateKey,
@@ -1036,6 +1391,8 @@ export async function resolveBuilderCredentials(
     subscriptionName,
     isEnterprise,
     isFreeAccount,
+    ...(lookupFailed ? { lookupFailed: true } : {}),
+    ...(optionalMetadataLookupFailure ? { optionalMetadataLookupFailure } : {}),
   };
 }
 
@@ -1059,7 +1416,18 @@ export async function resolveUsableBuilderGatewayDeployCredentials(): Promise<{
   )
     ? readDeployCredentialEnv(BUILDER_GATEWAY_SPACE_ID_ENV_VAR)
     : undefined;
-  if (!token || !spaceId) return null;
+  if (!token || !spaceId) {
+    if (
+      !warnedBuilderCreditsRefused &&
+      isBuilderCreditsPairRefusedByRuntime()
+    ) {
+      warnedBuilderCreditsRefused = true;
+      console.warn(
+        "[agent-native] BUILDER_GATEWAY_TOKEN and BUILDER_GATEWAY_SPACE_ID are set, but this runtime does not allow Builder.io credits, so chat will ask for an AI connection.",
+      );
+    }
+    return null;
+  }
   const failure = await getProviderCredentialAuthFailure({
     key: BUILDER_GATEWAY_TOKEN_ENV_VAR,
     value: token,
@@ -1068,6 +1436,8 @@ export async function resolveUsableBuilderGatewayDeployCredentials(): Promise<{
 }
 
 export function isBuilderGatewayDeployConfigured(): boolean {
+  // The preview carries the published site's token but is read by the owner.
+  if (isFusionPreviewRuntime()) return false;
   return (
     canUseDeployCredentialFallbackForRequest(BUILDER_GATEWAY_TOKEN_ENV_VAR) &&
     Boolean(readDeployCredentialEnv(BUILDER_GATEWAY_TOKEN_ENV_VAR))
@@ -1081,8 +1451,101 @@ export function gatewayLaneUnavailableMessage(ownerFacing: string): string {
 }
 
 /**
+ * A personal automation run, with no org of its own, for the user a Builder
+ * lookup is for: `identity` (or the request) names neither an org nor
+ * explicitly none. The org is the one chat would use for that user.
+ */
+function personalRunBuilderCandidate(
+  identity?: BuilderCredentialLookupIdentity,
+): { email: string; orgId: string } | undefined {
+  if (identity?.orgId !== undefined) return undefined;
+  const email =
+    identity === undefined ? getRequestUserEmail() : identity.userEmail?.trim();
+  const orgId = personalRunBuilderGatewayOrgId(email);
+  if (!email || !orgId) return undefined;
+  if (
+    identity === undefined &&
+    getRequestBuilderCredentialScope().storageOnly
+  ) {
+    return undefined;
+  }
+  return { email, orgId };
+}
+
+/**
+ * Whether a Builder lookup is for a personal automation run that may fall back
+ * to its org's connection. Synchronous, so every other request skips
+ * `resolvePersonalRunBuilderOrgId` without waiting on it.
+ */
+export function isPersonalRunBuilderLookup(
+  identity?: BuilderCredentialLookupIdentity,
+): boolean {
+  return personalRunBuilderCandidate(identity) !== undefined;
+}
+
+function hasOwnBuilderGatewayCredentials(
+  own: BuilderGatewayCredentialsDetailed,
+): boolean {
+  return (
+    own.lookupFailed ||
+    own.hostManagedWithoutCredential === true ||
+    Boolean(own.privateKey && own.publicKey)
+  );
+}
+
+async function personalRunBuilderFallbackOrgId(
+  identity: BuilderCredentialLookupIdentity | undefined,
+  own: BuilderGatewayCredentialsDetailed,
+): Promise<string | undefined> {
+  if (hasOwnBuilderGatewayCredentials(own)) return undefined;
+  const candidate = personalRunBuilderCandidate(identity);
+  if (!candidate) return undefined;
+  // Even an expired personal sign-in is the run's own: it asks to reconnect.
+  if (await hasStoredBuilderOAuthGrantForUse(candidate.email, null)) {
+    return undefined;
+  }
+  // So is a single `bpk-` key, which single-key setups still authenticate on.
+  if ((await resolveBuilderPrivateKey(identity))?.trim()) return undefined;
+  return candidate.orgId;
+}
+
+/**
+ * The org whose Builder.io connection a personal automation run's model calls
+ * use when the run has none of its own: no personal sign-in, even an expired
+ * one, and no key pair it can use. It is the org chat would use for the run's
+ * creator, so its connection runs their personal automations too, while a run
+ * with a connection of its own keeps it.
+ */
+export async function resolvePersonalRunBuilderOrgId(
+  identity?: BuilderCredentialLookupIdentity,
+): Promise<string | undefined> {
+  if (!personalRunBuilderCandidate(identity)) return undefined;
+  return personalRunBuilderFallbackOrgId(
+    identity,
+    await resolveOwnBuilderGatewayCredentialsDetailed(identity),
+  );
+}
+
+/** An org's own Builder.io key pair: its org row, else its workspace row. */
+async function readOrgBuilderConnection(
+  orgId: string,
+): Promise<BuilderResolvedCredentials | null> {
+  const { readAppSecrets } = await import("../secrets/storage.js");
+  for (const scope of ["org", "workspace"] as const) {
+    const creds = await readBuilderCredentialScope(
+      readAppSecrets,
+      scope,
+      orgId,
+    );
+    if (await isCompleteBuilderConnection(creds)) return creds;
+  }
+  return null;
+}
+
+/**
  * Gateway-lane credentials. Fall-through: the request's own Builder connection,
- * then the deployment's credits pair, then the legacy pair.
+ * then the deployment's credits pair, then the legacy pair, then, for a
+ * personal automation run with none of those, its org's connection.
  *
  * Identity-bearing calls (asset upload, design systems, Admin GraphQL, browser
  * agent) must keep using `resolveBuilderCredentials`: a `['gateway']` token 403s
@@ -1091,7 +1554,26 @@ export function gatewayLaneUnavailableMessage(ownerFacing: string): string {
 export async function resolveBuilderGatewayCredentialsDetailed(
   identity?: BuilderCredentialLookupIdentity,
 ): Promise<BuilderGatewayCredentialsDetailed> {
+  if (!isPersonalRunBuilderLookup(identity)) {
+    return resolveOwnBuilderGatewayCredentialsDetailed(identity);
+  }
+  const own = await resolveOwnBuilderGatewayCredentialsDetailed(identity);
+  try {
+    const orgId = await personalRunBuilderFallbackOrgId(identity, own);
+    const org = orgId ? await readOrgBuilderConnection(orgId) : null;
+    return org ? { ...org, lookupFailed: false, lane: "identity" } : own;
+  } catch (cause) {
+    return { ...own, lookupFailed: true, cause };
+  }
+}
+
+async function resolveOwnBuilderGatewayCredentialsDetailed(
+  identity?: BuilderCredentialLookupIdentity,
+): Promise<BuilderGatewayCredentialsDetailed> {
   const scoped = await resolveBuilderCredentialsDetailed(identity);
+  // A host-managed user with no credential gets none: the shared gateway
+  // deploy credential must not act in their place.
+  if (scoped.hostManagedWithoutCredential) return { ...scoped, lane: null };
   if (scoped.source && scoped.source !== "env") {
     return { ...scoped, lane: "identity" };
   }
@@ -1209,20 +1691,33 @@ export async function resolveBuilderGatewayAuth(
     identity === undefined
       ? getRequestBuilderCredentialScope()
       : { orgId: identity.orgId, storageOnly: false };
-  const orgId = credentialScope.orgId;
+  let orgId = credentialScope.orgId;
+  let orgOnly = credentialScope.storageOnly;
   let hasOAuthSession = false;
   if (ownerEmail) {
     try {
-      hasOAuthSession = credentialScope.storageOnly
+      hasOAuthSession = orgOnly
         ? await hasBuilderOAuthSession(ownerEmail, orgId, { orgOnly: true })
         : await hasBuilderOAuthSession(ownerEmail, orgId);
+      const fallbackOrgId =
+        hasOAuthSession || !isPersonalRunBuilderLookup(identity)
+          ? undefined
+          : await resolvePersonalRunBuilderOrgId(identity);
+      if (fallbackOrgId) {
+        orgId = fallbackOrgId;
+        orgOnly = true;
+        hasOAuthSession = await hasBuilderOAuthSession(ownerEmail, orgId, {
+          orgOnly: true,
+        });
+      }
     } catch (error) {
+      if (error instanceof ForbiddenError) throw error;
       throw new BuilderCredentialLookupError(error);
     }
   }
   if (ownerEmail && hasOAuthSession) {
     try {
-      const session = credentialScope.storageOnly
+      const session = orgOnly
         ? await getBuilderOAuthSession(ownerEmail, orgId, BUILDER_OAUTH_SCOPE, {
             orgOnly: true,
           })
@@ -1235,6 +1730,7 @@ export async function resolveBuilderGatewayAuth(
           }
         : null;
     } catch (error) {
+      if (error instanceof ForbiddenError) throw error;
       if (error instanceof BuilderOAuthScopeError) return null;
       throw new BuilderCredentialLookupError(error);
     }
@@ -1318,6 +1814,7 @@ export const BUILDER_AUTH_FAILURE_TTL_MS = 15 * 60 * 1000;
 export interface BuilderCredentialAuthFailure {
   fingerprint: string;
   message: string;
+  provider?: string;
   status?: number;
   code?: string;
   at: number;
@@ -1367,12 +1864,10 @@ export async function getBuilderCredentialAuthFailure(
     }
     return {
       fingerprint,
-      message:
-        typeof row.message === "string" && row.message
-          ? row.message
-          : "Builder rejected the connected credentials. Sign in to Builder.io again (free tier available).",
-      status: typeof row.status === "number" ? row.status : undefined,
-      code: typeof row.code === "string" ? row.code : undefined,
+      ...new ProviderAuthenticationError(
+        "builder",
+        typeof row.status === "number" ? row.status : undefined,
+      ).details(),
       at,
       ownerEmail:
         typeof row.ownerEmail === "string" ? row.ownerEmail : undefined,
@@ -1400,11 +1895,7 @@ export async function recordBuilderCredentialAuthFailure(details?: {
     const strikes = await nextAuthFailureStrikes(settingKey);
     await putSetting(settingKey, {
       fingerprint,
-      message:
-        details?.message ||
-        "Builder rejected the connected credentials. Sign in to Builder.io again (free tier available).",
-      ...(typeof details?.status === "number" && { status: details.status }),
-      ...(details?.code && { code: details.code }),
+      ...new ProviderAuthenticationError("builder", details?.status).details(),
       strikes,
       at: Date.now(),
       ownerEmail: getRequestUserEmail() ?? null,
@@ -1439,6 +1930,7 @@ export interface ProviderCredentialAuthFailure {
   fingerprint: string;
   key: string;
   message: string;
+  provider?: string;
   status?: number;
   code?: string;
   at: number;
@@ -1485,16 +1977,13 @@ export async function getProviderCredentialAuthFailure(opts: {
     }
     return {
       fingerprint,
-      key:
-        typeof row.key === "string" && row.key
-          ? row.key
-          : key || "UNKNOWN_PROVIDER_KEY",
-      message:
-        typeof row.message === "string" && row.message
-          ? row.message
-          : "The model provider rejected the saved API key.",
-      status: typeof row.status === "number" ? row.status : undefined,
-      code: typeof row.code === "string" ? row.code : undefined,
+      key,
+      ...new ProviderAuthenticationError(
+        key === BUILDER_GATEWAY_TOKEN_ENV_VAR
+          ? "builder"
+          : credentialFailureProvider(key),
+        typeof row.status === "number" ? row.status : undefined,
+      ).details(),
       at,
       ownerEmail:
         typeof row.ownerEmail === "string" ? row.ownerEmail : undefined,
@@ -1506,7 +1995,7 @@ export async function getProviderCredentialAuthFailure(opts: {
   }
 }
 
-/** The recorded message is the provider's own and can echo the key, so it stays server-side. */
+/** Rejection summaries expose only typed metadata and fixed application copy. */
 export interface ProviderCredentialRejection {
   at: number;
   status?: number;
@@ -1564,9 +2053,12 @@ export async function recordProviderCredentialAuthFailure(opts: {
     await putSetting(settingKey, {
       fingerprint,
       key,
-      message: opts.message || "The model provider rejected the saved API key.",
-      ...(typeof opts.status === "number" && { status: opts.status }),
-      ...(opts.code && { code: opts.code }),
+      ...new ProviderAuthenticationError(
+        key === BUILDER_GATEWAY_TOKEN_ENV_VAR
+          ? "builder"
+          : credentialFailureProvider(key),
+        opts.status,
+      ).details(),
       strikes,
       at: Date.now(),
       ownerEmail: getRequestUserEmail() ?? null,
@@ -1623,6 +2115,51 @@ export async function clearBuilderGatewayAuthFailure(creds: {
   });
 }
 
+function automaticSignupReceiptDescription(receipt: string): string {
+  return `Automatic Builder signup: ${receipt}`;
+}
+
+/** Recover only this provider attempt's completed authorized credential write. */
+export async function hasCompletedAutomaticBuilderSignup(
+  email: string,
+  receipt: string,
+  startedAt: number,
+  options?: { orgId?: string | null; role?: string | null },
+): Promise<boolean> {
+  const target = resolveCredentialWriteScope(
+    email,
+    options?.orgId ?? null,
+    options?.role ?? null,
+  );
+  const { readAppSecretMeta, readAppSecrets } =
+    await import("../secrets/storage.js");
+  const meta = await readAppSecretMeta({
+    key: "BUILDER_PRIVATE_KEY",
+    scope: target.scope,
+    scopeId: target.scopeId,
+  });
+  if (
+    !meta ||
+    !meta.last4 ||
+    meta.description !== automaticSignupReceiptDescription(receipt) ||
+    meta.updatedAt < startedAt
+  )
+    return false;
+  const keys = await readAppSecrets({
+    keys: ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"],
+    scope: target.scope,
+    scopeId: target.scopeId,
+  });
+  const privateKey = keys.get("BUILDER_PRIVATE_KEY");
+  const publicKey = keys.get("BUILDER_PUBLIC_KEY");
+  if (!privateKey || !publicKey || privateKey.updatedAt !== meta.updatedAt)
+    return false;
+  return !(await getBuilderCredentialAuthFailure({
+    privateKey: privateKey.value,
+    publicKey: publicKey.value,
+  }));
+}
+
 export async function writeBuilderCredentials(
   email: string,
   creds: {
@@ -1637,7 +2174,11 @@ export async function writeBuilderCredentials(
     isEnterprise?: boolean | null;
     isFreeAccount?: boolean | null;
   },
-  options?: { orgId?: string | null; role?: string | null },
+  options?: {
+    orgId?: string | null;
+    role?: string | null;
+    automaticSignupReceipt?: string;
+  },
 ): Promise<{ scope: "user" | "org"; scopeId: string }> {
   const privateKey = creds.privateKey.trim();
   const publicKey = creds.publicKey.trim();
@@ -1716,8 +2257,15 @@ export async function writeBuilderCredentials(
       value: String(creds.isFreeAccount),
     });
   }
-  await Promise.all(
-    entries.map(({ key, value }) =>
+  // For automatic signup, commit the private key last. Its atomic metadata
+  // receipt proves every other credential write finished before recovery
+  // releases the activation cover, even if the terminal settings write fails.
+  const receipt = options?.automaticSignupReceipt;
+  const firstEntries = receipt
+    ? entries.filter(({ key }) => key !== "BUILDER_PRIVATE_KEY")
+    : entries;
+  const writes = await Promise.allSettled(
+    firstEntries.map(({ key, value }) =>
       writeAppSecret({
         key,
         value,
@@ -1726,6 +2274,21 @@ export async function writeBuilderCredentials(
       }),
     ),
   );
+  const failedWrite = writes.find((result) => result.status === "rejected");
+  if (failedWrite?.status === "rejected") {
+    throw new Error("Could not persist Builder credentials", {
+      cause: failedWrite.reason,
+    });
+  }
+  if (receipt) {
+    await writeAppSecret({
+      key: "BUILDER_PRIVATE_KEY",
+      value: privateKey,
+      scope: target.scope,
+      scopeId: target.scopeId,
+      description: automaticSignupReceiptDescription(receipt),
+    });
+  }
   await clearBuilderCredentialAuthFailure({
     privateKey,
     publicKey,
@@ -1826,22 +2389,22 @@ export async function getBuilderKeyConnections(
 // ---------------------------------------------------------------------------
 
 /**
- * Warm this request's secret memo for many keys with one read per scope.
+ * Warm this request's secret memo for many keys with one statement.
  *
  * `resolveSecret` walks four scopes per key, so a status endpoint asking about
- * a dozen keys costs ~50 round trips against a remote database. Reading each
- * scope once for the whole key set collapses that to four, and the subsequent
- * `resolveSecret` calls answer from the per-request memo — same precedence,
- * same identity scoping, no new cache to invalidate.
+ * a dozen keys costs ~50 round trips against a remote database. Reading every
+ * scope for the whole key set at once collapses that to one, and the
+ * subsequent `resolveSecret` calls answer from the per-request memo — same
+ * precedence, same identity scoping, no new cache to invalidate.
  *
- * Best-effort on purpose: `readAppSecrets` only memoizes keys a statement
- * actually covered, so a failure here leaves each key's own lookup to run and
- * report the failure. It must never turn an unreadable store into "not set".
+ * Best-effort on purpose: a failed statement memoizes nothing, so each key's
+ * own lookup runs and reports the failure. It must never turn an unreadable
+ * store into "not set".
  */
 export async function prefetchSecrets(keys: readonly string[]): Promise<void> {
   const email = getRequestUserEmail();
   if (!email || keys.length === 0) return;
-  const { readAppSecrets } = await import("../secrets/storage.js");
+  const { prefetchAppSecrets } = await import("../secrets/storage.js");
   const syntheticTraffic = getRequestContext()?.isSyntheticTraffic === true;
   const orgId = syntheticTraffic
     ? undefined
@@ -1859,9 +2422,7 @@ export async function prefetchSecrets(keys: readonly string[]): Promise<void> {
   if (!syntheticTraffic) {
     scopes.push({ scope: "workspace", scopeId: `solo:${email}` });
   }
-  await Promise.all(
-    scopes.map((s) => readAppSecrets({ keys, ...s }).catch(() => undefined)),
-  );
+  await prefetchAppSecrets({ keys, scopes }).catch(() => undefined);
 }
 
 /**
@@ -1932,12 +2493,22 @@ export async function resolveSecretPairs(
 
   const email = getRequestUserEmail();
   if (!email) return readEnvironmentPairs();
+  await prefetchSecrets(keyPairs.flat());
 
   let lookupFailed = false;
   let cause: unknown;
+  let personal: [string, string] | null = null;
+  let personalReadError: AppSecretDecryptionError | undefined;
   try {
     let pair: [string, string] | null = null;
-    const personal = allowUserScope ? await readPairs("user", email) : null;
+    if (allowUserScope) {
+      try {
+        personal = await readPairs("user", email);
+      } catch (error) {
+        if (!(error instanceof AppSecretDecryptionError)) throw error;
+        personalReadError = error;
+      }
+    }
 
     let orgId: string | null | undefined = getRequestOrgId();
     if (!orgId) {
@@ -1948,13 +2519,17 @@ export async function resolveSecretPairs(
     }
     // Before the personal answer: without the org, an owner's role is unknown.
     if (lookupFailed) {
+      if (personalReadError) throw personalReadError;
       const environmentPair = readEnvironmentPairs();
       if (environmentPair) return environmentPair;
-      assertCredentialStoreReadable({ lookupFailed, cause });
-      return null;
+      throw cause;
     }
 
-    if (personal && !(await readsOrgCredentialFirst(orgId, email))) {
+    const orgCredentialFirst =
+      Boolean(personal || personalReadError) &&
+      (await readsOrgCredentialFirst(orgId, email));
+    if (personalReadError && !orgCredentialFirst) throw personalReadError;
+    if (personal && !orgCredentialFirst) {
       return personal;
     }
 
@@ -1970,6 +2545,7 @@ export async function resolveSecretPairs(
         if (pair) return pair;
       }
     }
+    if (personalReadError) throw personalReadError;
     if (personal) return personal;
 
     if (allowUserScope) {
@@ -2010,10 +2586,18 @@ export async function resolveSecretPairs(
       }
     }
   } catch (error) {
+    if (error instanceof ForbiddenError) throw error;
     lookupFailed = true;
     cause = error;
   }
 
+  const unreadableSavedCredential = personalReadError ?? cause;
+  if (unreadableSavedCredential instanceof AppSecretDecryptionError) {
+    assertCredentialStoreReadable({
+      lookupFailed: true,
+      cause: unreadableSavedCredential,
+    });
+  }
   const environmentPair = readEnvironmentPairs();
   if (environmentPair) return environmentPair;
   assertCredentialStoreReadable({ lookupFailed, cause });
@@ -2035,34 +2619,104 @@ export interface ResolvedSecretDetail {
   cause?: unknown;
   source?: ResolvedSecretSource;
   scopeId?: string;
+  /** A personal run's org fallback answered, which ranks after the deploy env. */
+  personalRunOrgFallback?: true;
+}
+
+async function readOrgScopedSecret(
+  key: string,
+  orgId: string,
+  email: string,
+): Promise<ResolvedSecretDetail | null> {
+  const traceLookup = shouldTraceCredentialResolve();
+  const { readAppSecret } = await import("../secrets/storage.js");
+  const [orgRead, workspaceRead] = await Promise.allSettled([
+    readAppSecret({ key, scope: "org", scopeId: orgId }),
+    readAppSecret({ key, scope: "workspace", scopeId: orgId }),
+  ]);
+  const unwrap = <T>(settled: PromiseSettledResult<T>): T => {
+    if (settled.status === "rejected") throw settled.reason;
+    return settled.value;
+  };
+
+  const orgSecret = unwrap(orgRead);
+  if (orgSecret?.value) {
+    if (traceLookup) {
+      console.log(
+        `[resolve-secret] key=${key} email=${email} orgId=${orgId} scope=org hit=true`,
+      );
+    }
+    return {
+      value: orgSecret.value,
+      lookupFailed: false,
+      source: "org",
+      scopeId: orgId,
+    };
+  }
+
+  const workspaceSecret = unwrap(workspaceRead);
+  if (workspaceSecret?.value) {
+    if (traceLookup) {
+      console.log(
+        `[resolve-secret] key=${key} email=${email} orgId=${orgId} scope=workspace hit=true`,
+      );
+    }
+    return {
+      value: workspaceSecret.value,
+      lookupFailed: false,
+      source: "workspace",
+      scopeId: orgId,
+    };
+  }
+  return null;
 }
 
 export async function resolveSecretDetailed(
   key: string,
-  options: { skipUserScope?: boolean } = {},
+  options: {
+    skipUserScope?: boolean;
+    /** Provenance of the API key that will be sent to the endpoint `key` names. */
+    endpointForCredential?: { scope: string; scopeId?: string };
+  } = {},
 ): Promise<ResolvedSecretDetail> {
   const traceLookup = shouldTraceCredentialResolve();
   const email = getRequestUserEmail();
   const syntheticTraffic = getRequestContext()?.isSyntheticTraffic === true;
+  const fallbackOrgId = personalRunProviderKeyOrgId(
+    key,
+    options.endpointForCredential,
+  );
   let lookupFailed = false;
   let cause: unknown;
   if (email) {
+    await prefetchSecrets([key]);
     try {
       const { readAppSecret } = await import("../secrets/storage.js");
       // A restricted member's own provider keys stay stored but unused: skip
       // both personal rows (user and pre-org solo workspace), never delete.
       const personalRestricted =
         isPersonalProviderPolicyKey(key) &&
-        (await isPersonalProviderKeyUseRestricted({ email }));
+        (await isPersonalProviderKeyUseRestricted(
+          fallbackOrgId ? { email, orgId: fallbackOrgId } : { email },
+        ));
 
-      const userSecret =
-        options.skipUserScope || personalRestricted
-          ? null
-          : await readAppSecret({
-              key,
-              scope: "user",
-              scopeId: email,
-            });
+      let personalReadError: AppSecretDecryptionError | undefined;
+      let userSecret: ReadSecretResult | null = null;
+      const skipUserScope =
+        options.skipUserScope ||
+        getRequestContext()?.skipUserScopeSecrets === true;
+      if (!skipUserScope && !personalRestricted) {
+        try {
+          userSecret = await readAppSecret({
+            key,
+            scope: "user",
+            scopeId: email,
+          });
+        } catch (error) {
+          if (!(error instanceof AppSecretDecryptionError)) throw error;
+          personalReadError = error;
+        }
+      }
       const personal: ResolvedSecretDetail | null = userSecret?.value
         ? {
             value: userSecret.value,
@@ -2079,8 +2733,12 @@ export async function resolveSecretDetailed(
 
       // The beta suite writes one user-scoped credential and must never turn a
       // rejected or missing test key into a charge against a shared scope.
-      if (syntheticTraffic)
+      if (syntheticTraffic) {
+        if (personalReadError) {
+          return { value: null, lookupFailed: true, cause: personalReadError };
+        }
         return personal ?? { value: null, lookupFailed: false };
+      }
 
       let orgId: string | null | undefined = getRequestOrgId();
       if (!orgId) {
@@ -2096,49 +2754,22 @@ export async function resolveSecretDetailed(
       }
 
       // An owner or admin runs on the organization's key ahead of their own.
-      if (personal && !(await readsOrgCredentialFirst(orgId, email))) {
+      const orgCredentialFirst =
+        Boolean(personal || personalReadError) &&
+        (await readsOrgCredentialFirst(orgId, email));
+      if (personalReadError && !orgCredentialFirst) {
+        return { value: null, lookupFailed: true, cause: personalReadError };
+      }
+      if (personal && !orgCredentialFirst) {
         return personal;
       }
 
       if (orgId) {
-        const [orgRead, workspaceRead] = await Promise.allSettled([
-          readAppSecret({ key, scope: "org", scopeId: orgId }),
-          readAppSecret({ key, scope: "workspace", scopeId: orgId }),
-        ]);
-        const unwrap = <T>(settled: PromiseSettledResult<T>): T => {
-          if (settled.status === "rejected") throw settled.reason;
-          return settled.value;
-        };
-
-        const orgSecret = unwrap(orgRead);
-        if (orgSecret?.value) {
-          if (traceLookup) {
-            console.log(
-              `[resolve-secret] key=${key} email=${email} orgId=${orgId} scope=org hit=true`,
-            );
-          }
-          return {
-            value: orgSecret.value,
-            lookupFailed: false,
-            source: "org",
-            scopeId: orgId,
-          };
-        }
-
-        const workspaceSecret = unwrap(workspaceRead);
-        if (workspaceSecret?.value) {
-          if (traceLookup) {
-            console.log(
-              `[resolve-secret] key=${key} email=${email} orgId=${orgId} scope=workspace hit=true`,
-            );
-          }
-          return {
-            value: workspaceSecret.value,
-            lookupFailed: false,
-            source: "workspace",
-            scopeId: orgId,
-          };
-        }
+        const fromOrg = await readOrgScopedSecret(key, orgId, email);
+        if (fromOrg) return fromOrg;
+      }
+      if (personalReadError) {
+        return { value: null, lookupFailed: true, cause: personalReadError };
       }
       if (personal) return personal;
 
@@ -2147,13 +2778,14 @@ export async function resolveSecretDetailed(
       // here, and must not become unreachable once that org exists. It stays
       // inside this try so a failed org-scoped read still surfaces as
       // retryable instead of being answered by a stale pre-org row.
-      const soloWorkspaceSecret = personalRestricted
-        ? null
-        : await readAppSecret({
-            key,
-            scope: "workspace",
-            scopeId: `solo:${email}`,
-          });
+      const soloWorkspaceSecret =
+        personalRestricted || skipUserScope
+          ? null
+          : await readAppSecret({
+              key,
+              scope: "workspace",
+              scopeId: `solo:${email}`,
+            });
       if (soloWorkspaceSecret?.value) {
         if (traceLookup) {
           console.log(
@@ -2218,6 +2850,7 @@ export async function resolveSecretDetailed(
         }
       }
     } catch (err) {
+      if (err instanceof ForbiddenError) throw err;
       if (traceLookup) {
         console.log(
           `[resolve-secret] key=${key} email=${email} scope=error err=${(err as Error)?.message ?? err}`,
@@ -2226,7 +2859,11 @@ export async function resolveSecretDetailed(
       lookupFailed = true;
       cause = err;
     }
-    if (lookupFailed && !isTrustedSelfHostedRuntime()) {
+    if (
+      lookupFailed &&
+      (cause instanceof AppSecretDecryptionError ||
+        !isTrustedSelfHostedRuntime())
+    ) {
       return { value: null, lookupFailed: true, cause };
     }
     const envFallback = (
@@ -2240,6 +2877,17 @@ export async function resolveSecretDetailed(
       console.log(
         `[resolve-secret] key=${key} email=${email} orgId=${getRequestOrgId() ?? "(none)"} scope=${envFallback ? "env-fallback" : "none"} hit=${!!envFallback}`,
       );
+    }
+    // An endpoint for the org's key takes the org's row over the deployment's,
+    // so that key never reaches the deployment's gateway.
+    const isEndpointLookup = options.endpointForCredential !== undefined;
+    if (fallbackOrgId && !lookupFailed && (!envFallback || isEndpointLookup)) {
+      try {
+        const fromOrg = await readOrgScopedSecret(key, fallbackOrgId, email);
+        if (fromOrg) return { ...fromOrg, personalRunOrgFallback: true };
+      } catch (err) {
+        return { value: null, lookupFailed: true, cause: err };
+      }
     }
     return {
       value: envFallback,
@@ -2273,13 +2921,6 @@ export function getBuilderProxyOrigin(): string {
     process.env.AIR_HOST ||
     process.env.BUILDER_API_HOST ||
     "https://api.builder.io"
-  );
-}
-
-export function getBuilderGatewayBaseUrl(): string {
-  return (
-    process.env.BUILDER_GATEWAY_BASE_URL ||
-    "https://api.builder.io/agent-native/gateway/v1"
   );
 }
 

@@ -1,26 +1,34 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { useSendToAgentChat } from "@agent-native/toolkit/app/chat/composer";
-import { ExtensionSlot } from "@agent-native/toolkit/app/extensions";
 import {
-  IconPlus,
-  IconCheck,
-  IconSettings,
-  IconChevronLeft,
-  IconArrowUp,
-} from "@tabler/icons-react";
-import { useState, useEffect, useRef } from "react";
+  useCreateMcpServer,
+  useMcpServers,
+  type CreateMcpServerArgs,
+} from "@agent-native/core/client/resources";
+import { buildSettingsRoute } from "@agent-native/core/navigation";
+import { ExtensionSlot } from "@agent-native/toolkit/app/extensions";
+import { McpIntegrationDialog } from "@agent-native/toolkit/app/resources";
+import { IconSettings, IconChevronLeft } from "@tabler/icons-react";
+import { useCallback, useState } from "react";
+import { useNavigate } from "react-router";
 
+import {
+  CONTACT_PANEL_SLOT_ID,
+  ContactPanelMenu,
+} from "@/components/email/ContactPanelMenu";
+import {
+  AttachmentsWidget,
+  MeetingsWidget,
+  NotesWidget,
+  RecentWidget,
+  type RecentContactEmail,
+} from "@/components/email/ContactPanelWidgets";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
 } from "@/components/ui/dropdown-menu";
-import {
-  Popover,
-  PopoverTrigger,
-  PopoverContent,
-} from "@/components/ui/popover";
 import { Spinner } from "@/components/ui/spinner";
 import {
   Tooltip,
@@ -28,6 +36,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useApolloPerson } from "@/hooks/use-apollo";
+import { useContactPanelWidgets } from "@/hooks/use-contact-panel";
 import {
   useIntegration,
   useAllIntegrations,
@@ -36,9 +45,12 @@ import {
   usePylonContact,
   isAuthError,
 } from "@/hooks/use-integrations";
+import {
+  canManageGongConnection,
+  hasConnectedGongMcpServer,
+} from "@/lib/gong-connection";
 import type { MailIntegrationStatuses } from "@/lib/integration-status";
 import { isMcpEmbedSurface } from "@/lib/mcp-embed";
-import { cn } from "@/lib/utils";
 
 function safeExternalHref(value?: string | null): string | null {
   if (!value) return null;
@@ -58,9 +70,11 @@ interface IntegrationDef {
   id: ProviderId;
   name: string;
   descriptionKey: string;
-  keyPlaceholder: string;
-  helpUrl: string;
-  helpSteps: string[];
+  keyPlaceholder?: string;
+  keyPlaceholderKey?: string;
+  helpUrl?: string;
+  helpSteps?: string[];
+  helpStepKeys?: string[];
   logo: React.ReactNode;
 }
 
@@ -131,13 +145,9 @@ const INTEGRATIONS: IntegrationDef[] = [
     id: "gong",
     name: "Gong",
     descriptionKey: "mail.integrations.gongDescription",
-    keyPlaceholder: "Gong API key or access_key:secret...",
+    keyPlaceholderKey: "mail.integrations.gongKeyPlaceholder",
     helpUrl: "https://app.gong.io/company/api",
-    helpSteps: [
-      "Go to Gong > Company Settings > API",
-      "Generate API credentials",
-      "Copy the access key (or key:secret)",
-    ],
+    helpStepKeys: ["mail.integrations.gongKeyFormatHint"],
     logo: (
       <svg
         viewBox="0 0 42 42"
@@ -185,17 +195,19 @@ export function IntegrationsSidebar({
   recentEmails,
   recentEmailsError,
   threadId,
+  subject,
   focusedEmailId,
 }: {
   email: string;
   displayName: string;
-  recentEmails: { id: string; subject: string }[];
+  recentEmails: RecentContactEmail[];
   recentEmailsError?: boolean;
   threadId?: string;
+  subject?: string;
   focusedEmailId?: string;
 }) {
-  const t = useT();
   const statuses = useAllIntegrations();
+  const { widgets, loaded } = useContactPanelWidgets();
   const anyConnected =
     statuses.apollo || statuses.hubspot || statuses.gong || statuses.pylon;
 
@@ -224,59 +236,66 @@ export function IntegrationsSidebar({
         </div>
       )}
 
-      {/* Recent emails */}
-      {recentEmailsError ? (
-        <div
-          className="mx-4 border-t border-border/30 px-0 py-3"
-          aria-live="polite"
-        >
-          <p className="text-[11px] text-muted-foreground/70">
-            {t("mail.error.loadTitle")}
-          </p>
-        </div>
-      ) : recentEmails.length > 0 ? (
-        <>
-          <div className="h-px bg-border/30 mx-4" />
-          <div className="px-4 py-3">
-            <h4 className="text-[11px] font-medium text-muted-foreground/50 uppercase tracking-wider mb-2">
-              Recent
-            </h4>
-            {recentEmails.map((e) => (
-              <p
-                key={e.id}
-                className="text-[12px] text-muted-foreground/70 truncate mb-0.5"
-              >
-                {e.subject.length > 40
-                  ? e.subject.slice(0, 40) + "..."
-                  : e.subject}
-              </p>
-            ))}
-          </div>
-        </>
-      ) : null}
+      {loaded && widgets.meetings && <MeetingsWidget email={email} />}
+      {loaded && widgets.notes && (
+        <NotesWidget
+          email={email}
+          name={displayName}
+          threadId={threadId}
+          subject={subject}
+        />
+      )}
+      {loaded && widgets.attachments && <AttachmentsWidget email={email} />}
+      {loaded && widgets.recent && (
+        <RecentWidget emails={recentEmails} error={recentEmailsError} />
+      )}
 
-      {/* Tool extension-point slot — user-installed widgets render here */}
       <ExtensionSlot
-        id="mail.contact-sidebar.bottom"
+        id={CONTACT_PANEL_SLOT_ID}
         context={{
           contactEmail: email,
           contactName: displayName,
           threadId,
           focusedEmailId,
         }}
-        showEmptyAffordance
       />
 
-      {/* Integration setup */}
       <div className="h-px bg-border/30 mx-4" />
-      <IntegrationSetup statuses={statuses} />
+      <PanelSetup statuses={statuses} />
     </div>
   );
 }
 
-function IntegrationSetup({ statuses }: { statuses: MailIntegrationStatuses }) {
-  const [expanded, setExpanded] = useState(false);
+function PanelSetup({ statuses }: { statuses: MailIntegrationStatuses }) {
+  const t = useT();
+  const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
   const [configuring, setConfiguring] = useState<ProviderId | null>(null);
+  const [gongDialogOpen, setGongDialogOpen] = useState(false);
+  const mcpServersQuery = useMcpServers({ defer: true });
+  const createMcpServer = useCreateMcpServer();
+  const mcpServers = mcpServersQuery.data;
+  const canManageGong = canManageGongConnection(mcpServers);
+  const canCreateOrgMcp = Boolean(mcpServers?.orgId && canManageGong);
+  const gongConnected = hasConnectedGongMcpServer(mcpServers);
+  const canRetryGongAccessCheck =
+    mcpServersQuery.isError && (!mcpServers || canManageGong);
+  const handleCreateMcpServer = useCallback(
+    async (args: CreateMcpServerArgs) => {
+      if (args.scope === "org" && !canCreateOrgMcp) {
+        throw new Error(t("mail.error.failedToConnect"));
+      }
+      return createMcpServer.mutateAsync(args);
+    },
+    [canCreateOrgMcp, createMcpServer, t],
+  );
+  const gongPermissionError = canRetryGongAccessCheck ? (
+    <GongPermissionLookupError
+      isRetrying={mcpServersQuery.isFetching}
+      onRetry={() => void mcpServersQuery.refetch()}
+    />
+  ) : null;
+  const showGong = canManageGong || statuses.gong || gongConnected;
 
   if (configuring) {
     const def = INTEGRATIONS.find((i) => i.id === configuring)!;
@@ -285,179 +304,113 @@ function IntegrationSetup({ statuses }: { statuses: MailIntegrationStatuses }) {
     );
   }
 
-  if (!expanded) {
-    const connectedCount = [
-      statuses.apollo,
-      statuses.hubspot,
-      statuses.gong,
-      statuses.pylon,
-    ].filter(Boolean).length;
-    return (
-      <div className="px-4 py-2">
-        <button
-          onClick={() => setExpanded(true)}
-          className="text-[11px] text-muted-foreground/70 hover:text-muted-foreground transition-colors"
-        >
-          {connectedCount > 0
-            ? `Integrations (${connectedCount}/${INTEGRATIONS.length})`
-            : "Add integrations"}
-        </button>
-      </div>
-    );
-  }
+  const configure = (id: ProviderId) => {
+    setMenuOpen(false);
+    if (id === "gong") setGongDialogOpen(true);
+    else setConfiguring(id);
+  };
+
+  const connections = INTEGRATIONS.filter(
+    (def) => def.id !== "gong" || showGong,
+  ).map((def) => (
+    <IntegrationRow
+      key={def.id}
+      def={def}
+      connected={
+        def.id === "gong" ? statuses.gong || gongConnected : statuses[def.id]
+      }
+      mcpConnected={def.id === "gong" && gongConnected}
+      legacyConnected={def.id === "gong" && statuses.gong}
+      canManageMcpSetup={def.id !== "gong" || canManageGong}
+      onManage={() => {
+        setMenuOpen(false);
+        void navigate(buildSettingsRoute("integrations"));
+      }}
+      onConfigure={() => configure(def.id)}
+      onLegacyConfigure={
+        def.id === "gong"
+          ? () => {
+              setMenuOpen(false);
+              setConfiguring("gong");
+            }
+          : undefined
+      }
+    />
+  ));
 
   return (
-    <div className="px-4 py-3">
-      <div className="flex items-center justify-between mb-3">
-        <h4 className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">
-          Integrations
-        </h4>
-        <button
-          onClick={() => setExpanded(false)}
-          className="text-[10px] text-muted-foreground/70 hover:text-muted-foreground transition-colors"
-        >
-          Collapse
-        </button>
-      </div>
-      <div className="space-y-1.5">
-        {INTEGRATIONS.map((def) => {
-          const connected = statuses[def.id];
-          return (
-            <IntegrationRow
-              key={def.id}
-              def={def}
-              connected={connected}
-              onConfigure={() => setConfiguring(def.id)}
-            />
-          );
-        })}
-        <AddIntegrationButton />
-      </div>
+    <div className="px-4 py-2">
+      {gongPermissionError}
+      <ContactPanelMenu
+        open={menuOpen}
+        onOpenChange={setMenuOpen}
+        connections={connections}
+      />
+      <McpIntegrationDialog
+        open={gongDialogOpen}
+        onOpenChange={setGongDialogOpen}
+        initialIntegrationId={gongDialogOpen ? "gong" : null}
+        defaultScope="org"
+        canCreateOrgMcp={canCreateOrgMcp}
+        hasOrg={Boolean(mcpServers?.orgId)}
+        onCreateMcpServer={handleCreateMcpServer}
+        onCreated={() => void mcpServersQuery.refetch()}
+      />
     </div>
   );
 }
 
-function AddIntegrationButton() {
+function GongPermissionLookupError({
+  isRetrying,
+  onRetry,
+}: {
+  isRetrying: boolean;
+  onRetry: () => void;
+}) {
   const t = useT();
-  const [open, setOpen] = useState(false);
-  const [value, setValue] = useState("");
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const { send, codeRequiredDialog } = useSendToAgentChat();
-
-  useEffect(() => {
-    if (open) {
-      setTimeout(() => textareaRef.current?.focus(), 50);
-    } else {
-      setValue("");
-    }
-  }, [open]);
-
-  const handleSubmit = () => {
-    const prompt = value.trim();
-    if (!prompt) return;
-    send({
-      message: `Add a new integration to the sidebar: ${prompt}`,
-      context: `The user wants to add a new integration to the contact sidebar. Their request: "${prompt}". Look at the existing integrations in client/components/email/IntegrationsSidebar.tsx and the pattern in server/routes/ and client/hooks/use-integrations.ts. Add the new provider following the same pattern: server route, hook, sidebar section, and logo. Use the real brand logo SVG if possible.`,
-      submit: true,
-      requiresCode: true,
-    });
-    setValue("");
-    setOpen(false);
-  };
 
   return (
-    <>
-      {codeRequiredDialog}
-      <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <button className="flex items-center gap-2 w-full py-1.5 text-[11px] text-muted-foreground/70 hover:text-muted-foreground transition-colors">
-            <div className="h-7 w-7 rounded-md border border-dashed border-border/40 flex items-center justify-center shrink-0">
-              <IconPlus className="h-3 w-3" />
-            </div>
-            <span>{t("mail.integrations.addIntegration")}</span>
-          </button>
-        </PopoverTrigger>
-        <PopoverContent
-          side="left"
-          align="end"
-          sideOffset={8}
-          className="w-80 p-0 rounded-xl border-border/50 shadow-2xl shadow-black/40 overflow-hidden"
-          collisionPadding={12}
-        >
-          <div className="px-3.5 pt-3 pb-1.5">
-            <span className="text-[12px] font-medium text-foreground/80">
-              {t("mail.integrations.newIntegration")}
-            </span>
-          </div>
-
-          <div className="px-3.5 pb-2">
-            <textarea
-              ref={textareaRef}
-              value={value}
-              onChange={(e) => {
-                setValue(e.target.value);
-                const el = e.target;
-                el.style.height = "auto";
-                el.style.height = Math.min(el.scrollHeight, 200) + "px";
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-                  e.preventDefault();
-                  handleSubmit();
-                }
-              }}
-              placeholder={t("mail.integrations.newIntegrationPlaceholder")}
-              className="w-full bg-transparent text-[12px] text-foreground/90 placeholder:text-muted-foreground/30 outline-none resize-none"
-              rows={3}
-              style={{ maxHeight: "200px" }}
-            />
-          </div>
-
-          <div className="px-3.5 py-2 flex items-center justify-end gap-2 border-t border-border/30">
-            <span className="text-[11px] text-muted-foreground/60">
-              {/Mac|iPhone|iPad/.test(navigator.userAgent) ? "⌘" : "Ctrl"}
-              +Enter {t("mail.compose.toSubmit")}
-            </span>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  onClick={handleSubmit}
-                  disabled={!value.trim()}
-                  className={cn(
-                    "p-1.5 rounded-lg",
-                    value.trim()
-                      ? "bg-primary hover:bg-primary/90 text-primary-foreground"
-                      : "bg-muted/50 text-muted-foreground/30 cursor-not-allowed",
-                  )}
-                  aria-label={t("mail.integrations.submit")}
-                >
-                  <IconArrowUp className="w-4 h-4" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent>
-                {t("mail.integrations.submitShortcut", {
-                  shortcut: `${/Mac|iPhone|iPad/.test(navigator.userAgent) ? "⌘" : "Ctrl"}+Enter`,
-                })}
-              </TooltipContent>
-            </Tooltip>
-          </div>
-        </PopoverContent>
-      </Popover>
-    </>
+    <div className="mb-2 flex items-center justify-between gap-2" role="alert">
+      <p className="text-[11px] text-muted-foreground">
+        {t("mail.integrations.gongAccessCheckFailed")}
+      </p>
+      <Button
+        type="button"
+        variant="ghost"
+        size="sm"
+        className="h-auto shrink-0 px-2 py-1 text-[11px]"
+        onClick={onRetry}
+        disabled={isRetrying}
+      >
+        {t(isRetrying ? "mail.error.retrying" : "mail.error.tryAgain")}
+      </Button>
+    </div>
   );
 }
 
 function IntegrationRow({
   def,
   connected,
+  mcpConnected = false,
+  legacyConnected = false,
+  canManageMcpSetup = true,
+  onManage,
   onConfigure,
+  onLegacyConfigure,
 }: {
   def: IntegrationDef;
   connected: boolean;
+  mcpConnected?: boolean;
+  legacyConnected?: boolean;
+  canManageMcpSetup?: boolean;
+  onManage?: () => void;
   onConfigure: () => void;
+  onLegacyConfigure?: (() => void) | undefined;
 }) {
   const t = useT();
   const { disconnect } = useIntegration(def.id);
+  const showSettings =
+    def.id !== "gong" || canManageMcpSetup || legacyConnected;
 
   return (
     <div className="flex items-center gap-2.5 py-1.5 group relative">
@@ -472,35 +425,73 @@ function IntegrationRow({
       </div>
       {connected ? (
         <div className="flex items-center gap-1 shrink-0">
-          <div className="h-5 w-5 rounded-full bg-emerald-500/20 flex items-center justify-center">
-            <IconCheck className="h-3 w-3 text-emerald-400" />
-          </div>
-          <DropdownMenu>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <DropdownMenuTrigger asChild>
-                  <button className="h-5 w-5 flex items-center justify-center rounded text-muted-foreground/30 hover:text-muted-foreground transition-colors">
-                    <IconSettings className="h-3.5 w-3.5" />
-                  </button>
-                </DropdownMenuTrigger>
-              </TooltipTrigger>
-              <TooltipContent>{t("mail.toolbar.settings")}</TooltipContent>
-            </Tooltip>
-            <DropdownMenuContent align="end" className="w-36">
-              <DropdownMenuItem
-                onClick={() => onConfigure()}
-                className="text-[12px] text-foreground/70"
-              >
-                {t("mail.integrations.updateKey")}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => disconnect.mutate()}
-                className="text-[12px] text-red-400/80"
-              >
-                {t("mail.integrations.disconnect")}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <span className="text-[11px] text-muted-foreground">
+            {t("mail.contactPanel.connected")}
+          </span>
+          {showSettings && (
+            <DropdownMenu>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <DropdownMenuTrigger asChild>
+                    <button
+                      aria-label={t("mail.toolbar.settings")}
+                      className="h-5 w-5 flex items-center justify-center rounded text-muted-foreground/30 hover:text-muted-foreground transition-colors"
+                    >
+                      <IconSettings className="h-3.5 w-3.5" />
+                    </button>
+                  </DropdownMenuTrigger>
+                </TooltipTrigger>
+                <TooltipContent>{t("mail.toolbar.settings")}</TooltipContent>
+              </Tooltip>
+              <DropdownMenuContent align="end" className="w-36">
+                {def.id === "gong" ? (
+                  <>
+                    {canManageMcpSetup && (
+                      <DropdownMenuItem
+                        onClick={mcpConnected ? onManage : onConfigure}
+                        className="text-foreground/70"
+                      >
+                        {mcpConnected
+                          ? t("mail.toolbar.settings")
+                          : t("mail.integrations.connect")}
+                      </DropdownMenuItem>
+                    )}
+                    {legacyConnected && (
+                      <>
+                        <DropdownMenuItem
+                          onClick={onLegacyConfigure}
+                          className="text-foreground/70"
+                        >
+                          {t("mail.integrations.updateKey")}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          onClick={() => disconnect.mutate()}
+                          className="text-[12px] text-destructive/80"
+                        >
+                          {t("mail.integrations.disconnect")}
+                        </DropdownMenuItem>
+                      </>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <DropdownMenuItem
+                      onClick={() => onConfigure()}
+                      className="text-[12px] text-foreground/70"
+                    >
+                      {t("mail.integrations.updateKey")}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onClick={() => disconnect.mutate()}
+                      className="text-[12px] text-destructive/80"
+                    >
+                      {t("mail.integrations.disconnect")}
+                    </DropdownMenuItem>
+                  </>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </div>
       ) : (
         <button
@@ -552,7 +543,11 @@ function IntegrationKeyEntry({
             setApiKey(e.target.value);
             if (connect.error) connect.reset();
           }}
-          placeholder={def.keyPlaceholder}
+          placeholder={
+            def.keyPlaceholderKey
+              ? t(def.keyPlaceholderKey)
+              : def.keyPlaceholder
+          }
           autoFocus
           className="flex-1 min-w-0 rounded-md border border-border bg-background px-2 py-1 text-[12px] outline-none focus:border-primary/50 placeholder:text-muted-foreground/40"
         />
@@ -581,8 +576,11 @@ function IntegrationKeyEntry({
           {t("mail.integrations.getApiKey")}
         </p>
         <ol className="text-[11px] text-muted-foreground/50 space-y-0.5 list-decimal ps-3 mb-1.5">
-          {def.helpSteps.map((step, i) => (
+          {def.helpSteps?.map((step, i) => (
             <li key={i}>{step}</li>
+          ))}
+          {def.helpStepKeys?.map((key) => (
+            <li key={key}>{t(key)}</li>
           ))}
         </ol>
         <a
@@ -610,6 +608,7 @@ function IntegrationNotice({
   error: unknown;
   providerId: ProviderId;
 }) {
+  const t = useT();
   const authErr = isAuthError(error);
   const [reconnecting, setReconnecting] = useState(false);
   const def = INTEGRATIONS.find((i) => i.id === providerId)!;
@@ -641,7 +640,11 @@ function IntegrationNotice({
               setApiKey(e.target.value);
               if (connect.error) connect.reset();
             }}
-            placeholder={def.keyPlaceholder}
+            placeholder={
+              def.keyPlaceholderKey
+                ? t(def.keyPlaceholderKey)
+                : def.keyPlaceholder
+            }
             autoFocus
             className="flex-1 min-w-0 rounded-md border border-border bg-background px-2 py-1 text-[12px] outline-none focus:border-primary/50 placeholder:text-muted-foreground/40"
           />
@@ -1037,11 +1040,10 @@ function GongSection({ email }: { email: string }) {
 
   if (isLoading) return <SectionLoading />;
   if (!calls || calls.length === 0) {
-    if (error) {
+    if (error)
       return (
         <IntegrationNotice email={email} error={error} providerId="gong" />
       );
-    }
     return null;
   }
 

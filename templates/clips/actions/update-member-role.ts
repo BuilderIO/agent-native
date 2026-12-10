@@ -30,6 +30,9 @@ export default defineAction({
     email: z.string().email().describe("Member email"),
     role: ClipsRoleEnum.describe("New role"),
   }),
+  needsApproval: true,
+  allowPersistentApproval: false,
+  mcpTool: "search",
   run: async (args) => {
     const db = getDb();
     const { organizationId } = await requireOrganizationAccess(

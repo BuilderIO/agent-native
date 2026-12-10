@@ -1,8 +1,7 @@
 import path from "path";
 
-import { defineAction, fail } from "@agent-native/core/action";
+import { defineAction, fail, NoWriteError } from "@agent-native/core/action";
 import { MAX_TOOL_RESULT_IMAGE_BASE64_CHARS } from "@agent-native/core/agent/tool-result-images";
-import { writeAppState } from "@agent-native/core/application-state";
 import { startBuilderDesignSystemIndex } from "@agent-native/core/server";
 import {
   getRequestOrgId,
@@ -21,6 +20,7 @@ import {
   uploadPptxSlideImages,
 } from "../server/handlers/import/pptx-assets.js";
 import { upsertBuilderProxyDesignSystem } from "../server/lib/builder-design-system-proxy.js";
+import { deckDataColumns } from "../server/lib/deck-list-columns.js";
 import { assertDesignSystemWorkflowsEnabled } from "../server/lib/design-system-workflows.js";
 import { setupPdfParse } from "../server/lib/pdf-parse-setup.js";
 import { trackSlides } from "../server/lib/slides-tracking.js";
@@ -110,7 +110,9 @@ export default defineAction({
   schema: z.object({
     filePath: z
       .string()
-      .describe("Uploaded file path or opaque hosted upload reference"),
+      .describe(
+        "Uploaded path, hosted reference, exact current attachment name, or a generic reference such as 'the attached document' when exactly one compatible attachment is attached. Format-specific references must match the requested format.",
+      ),
     format: z
       .enum(["pptx", "docx", "pdf", "fig", "image", "auto"])
       .optional()
@@ -137,8 +139,17 @@ export default defineAction({
         "Maximum extracted source characters to return when not importing directly into a deck (default 60000).",
       ),
   }),
+  mcpTool: "search",
   run: async ({ filePath, format, deckId, importIntoDeck, maxChars }, ctx) => {
-    const uploaded = await readUserUploadedFile(filePath, ctx);
+    const expectedExtensions =
+      format === "auto"
+        ? undefined
+        : format === "image"
+          ? [".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"]
+          : [`.${format}`];
+    const uploaded = await readUserUploadedFile(filePath, ctx, {
+      expectedExtensions,
+    });
     const sourceLimit = maxChars ?? DEFAULT_MAX_SOURCE_CHARS;
     const fileBuffer = uploaded.data;
     const filename = uploaded.filename;
@@ -289,7 +300,8 @@ export default defineAction({
           tablesDegraded,
         });
         if (imagesSkipped > 0) {
-          fail(
+          // The images that did upload are orphan blobs, not saved deck data.
+          throw new NoWriteError(
             `Source-faithful PPTX import could not preserve ${imagesSkipped} image(s). No slides were written. Retry with browser-renderable images or use a PDF export for page-faithful preservation.`,
             { errorCode: SOURCE_IMPORT_NO_WRITE_ERROR_CODE },
           );
@@ -305,7 +317,6 @@ export default defineAction({
           deckId,
           title,
           slides,
-          "import-file:pptx",
           aspectRatio,
           sourceImport,
           pptxResults[0]?.sourceText,
@@ -374,7 +385,6 @@ export default defineAction({
           deckId,
           title,
           slides,
-          "import-file:docx",
           undefined,
           undefined,
           doc.text,
@@ -512,7 +522,6 @@ async function importPdfFromSidecar(args: {
     deckId,
     sidecar.title?.trim() || "",
     slides,
-    "import-file:pdf-sidecar",
     aspectRatio,
     undefined,
     undefined,
@@ -723,7 +732,6 @@ async function importPdfPagesWithFidelity(args: {
     deckId,
     title,
     slides,
-    "import-file:pdf",
     aspectRatio,
     sourceImport,
     titleSource,
@@ -938,7 +946,6 @@ async function appendDeckSlides(
     transitionSpeed?: number;
     splitByParagraph?: boolean;
   }>,
-  source: string,
   aspectRatio?: AspectRatio,
   sourceImport?: ReturnType<typeof buildSourceImportMetadata>,
   titleSource?: unknown,
@@ -948,7 +955,7 @@ async function appendDeckSlides(
   await assertAccess("deck", deckId, "editor");
 
   let resolvedTitle = title;
-  const now = await withDeckLock(deckId, async () => {
+  await withDeckLock(deckId, async () => {
     const db = getDb();
     const existing = await db
       .select()
@@ -1000,7 +1007,7 @@ async function appendDeckSlides(
       .update(schema.decks)
       .set({
         title: nextTitle,
-        data: JSON.stringify(data),
+        ...deckDataColumns(data),
         updatedAt: writeNow,
       })
       .where(deckRevisionWhere(schema.decks, deckId, existing[0].updatedAt));
@@ -1010,7 +1017,6 @@ async function appendDeckSlides(
   });
 
   await notifyClients(deckId);
-  await writeAppState("refresh-signal", { ts: now, source });
   return resolvedTitle;
 }
 

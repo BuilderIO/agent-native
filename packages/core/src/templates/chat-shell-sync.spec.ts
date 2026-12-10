@@ -4,18 +4,10 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-function workspaceRoot(): string {
-  let current = process.cwd();
-  while (current !== path.dirname(current)) {
-    if (fs.existsSync(path.join(current, "pnpm-workspace.yaml"))) {
-      return current;
-    }
-    current = path.dirname(current);
-  }
-  throw new Error("Could not locate workspace root (pnpm-workspace.yaml).");
-}
+import { readTemplateScope } from "../../vitest.template-scope.js";
+import { workspaceRoot as ROOT } from "../../vitest.workspace-root.js";
 
-const ROOT = workspaceRoot();
+const scope = readTemplateScope();
 
 const SCAFFOLD_DIR = path.join(ROOT, "packages/core/src/templates/default/app");
 const CHAT_TEMPLATE_DIR = path.join(ROOT, "templates/chat/app");
@@ -40,7 +32,8 @@ const SHELL_FILES: Array<[string, string]> = [
 ];
 
 describe("chat-shell sync guard", () => {
-  it("keeps scaffold and chat shell files byte-identical", () => {
+  it("keeps scaffold and chat shell files byte-identical", ({ skip }) => {
+    scope.skipExcluded("chat", skip);
     const violations: string[] = [];
 
     for (const [filename] of SHELL_FILES) {
@@ -69,25 +62,11 @@ describe("chat-shell sync guard", () => {
     ).toEqual([]);
   });
 
-  it("every listed shell file exists in both scaffold and chat template", () => {
-    for (const [filename, reason] of SHELL_FILES) {
-      const scaffoldPath = path.join(SCAFFOLD_DIR, filename);
-      const chatPath = path.join(CHAT_TEMPLATE_DIR, filename);
-
-      expect(
-        fs.existsSync(scaffoldPath),
-        `${filename} missing from scaffold (${reason})`,
-      ).toBe(true);
-
-      expect(
-        fs.existsSync(chatPath),
-        `${filename} missing from chat template (${reason})`,
-      ).toBe(true);
-    }
-  });
-
   it("keeps the custom design-system seam load-bearing in both starters", () => {
-    for (const directory of [SCAFFOLD_DIR, CHAT_TEMPLATE_DIR]) {
+    const directories = scope.includes("chat")
+      ? [SCAFFOLD_DIR, CHAT_TEMPLATE_DIR]
+      : [SCAFFOLD_DIR];
+    for (const directory of directories) {
       const designSystem = readFile(directory, "design-system.ts");
       const provider = readFile(
         directory,

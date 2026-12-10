@@ -1,9 +1,30 @@
 import { createHash } from "node:crypto";
 
-import { and, asc, eq, inArray, isNull, lt, lte, or, sql } from "drizzle-orm";
+import { fail, isActionContractError } from "@agent-native/core/action";
+import { isTransientDatabaseError } from "@agent-native/core/db";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  inArray,
+  isNull,
+  lt,
+  lte,
+  or,
+  sql,
+  type SQL,
+} from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
-import { bodyRevisionForContent } from "../server/lib/document-body-revision.js";
+import { announceContentRecordsCreated } from "../server/lib/content-record-events.js";
+import {
+  assertUnswitchedCollectionRows,
+  isUnsupportedBodyWriter,
+  lockLegacyBodyWrites,
+} from "../server/lib/document-body-revision.js";
+import { firstRow } from "../server/lib/first-row.js";
+import { syncPageLinks, syncPageLinksMany } from "../server/lib/page-links.js";
 import type {
   ContentDatabase,
   ContentDatabaseBodyHydration,
@@ -44,9 +65,13 @@ import {
   builderReadableBodyToBuilderBlocks,
   builderMdxBodyToBuilderBlocks,
 } from "../shared/builder-mdx.js";
+import { keepRuledOptions } from "../shared/column-rules.js";
 import {
+  documentPropertyDateTimestamp,
+  isDocumentPropertyDateValue,
   normalizePropertyValueWithOptions,
   parsePropertyOptions,
+  parsePropertyValue,
   serializePropertyOptions,
   serializePropertyValue,
   type DocumentPropertyOption,
@@ -63,19 +88,38 @@ import {
   processWithConcurrency,
 } from "./_batch-utils.js";
 import {
+  githubPullRequestsSourceCapabilities,
+  githubPullRequestsSourceStatus,
+} from "./_github-pull-requests-metadata.js";
+import {
+  githubSourceCapabilities,
+  githubSourceStatus,
+} from "./_github-source-metadata.js";
+import {
   LOCAL_FOLDER_SOURCE_TYPE,
   localFolderSourceIdentityFromMetadata,
 } from "./_local-folder-source.js";
 export { bulkChunkSizeForColumnCount } from "./_batch-utils.js";
+import { BUILDER_ARTICLE_AUTOSAVE_UNSETTLED_EXECUTION_STATES } from "./_builder-article-autosave-rules.js";
+import {
+  builderExecutionPayloadReference,
+  isBuilderPrivatePayloadBoundToSource,
+  enqueueBuilderPrivatePayloadCleanup,
+  readBuilderExecutionPayload,
+} from "./_builder-cms-blob-custody.js";
 import {
   BuilderCmsContentEntryReadError,
+  RETRYABLE_BUILDER_SOURCE_BINDING_ERRORS,
   readBuilderCmsContentEntryResult,
   readBuilderCmsContentEntries,
   readBuilderCmsModelFields,
   type BuilderCmsReadProgress,
+  type BuilderCmsReadResult,
   type BuilderCmsReadState,
 } from "./_builder-cms-read-client.js";
 import {
+  BUILDER_CMS_BODY_BASELINE_KEYS,
+  BUILDER_CMS_BODY_BLOCK_COUNT_KEY,
   BUILDER_CMS_BODY_BLOCKS_HASH_KEY,
   BUILDER_CMS_BODY_CONTENT_KEY,
   BUILDER_CMS_BODY_LAST_UPDATED_KEY,
@@ -84,7 +128,10 @@ import {
   BUILDER_CMS_BODY_SIDECARS_KEY,
   BUILDER_CMS_FIXTURE_ROW_PROVENANCE,
   buildBuilderCmsFixtureEntry,
+  builderCmsBodyKnownEmpty,
   builderCmsQualifiedId,
+  builderCmsReferenceIdKey,
+  builderCmsReferenceIdSourceValues,
   builderCmsSourceFieldKey,
   builderCmsSourceMetadata,
   builderCmsSourceRowIdentity,
@@ -92,15 +139,53 @@ import {
   type BuilderCmsSourceEntry,
   type ExistingBuilderSourceRowIdentity,
 } from "./_builder-cms-source-adapter.js";
-import { mergeBuilderCmsWriteSettingsIntoJson } from "./_builder-cms-write-settings.js";
+import {
+  builderCmsBodyStillSavedOver,
+  builderCmsLiveBaselineValues,
+  builderCmsLiveBodyBaseline,
+  builderSourceValuesKeepingUnpublishedChanges,
+  builderCmsEditConflictKey,
+  BUILDER_CMS_EDIT_CONFLICTS_KEY,
+  BUILDER_CMS_TITLE_CONFLICT_KEY,
+  readBuilderCmsEditConflicts,
+  readBuilderCmsPublicationIntent,
+  readBuilderCmsUnpublishedChanges,
+  withBuilderCmsEditConflicts,
+} from "./_builder-cms-unpublished-changes.js";
+import {
+  builderCmsWriteModeConfirmed,
+  builderCmsWriteSettingsFromJson,
+  mergeBuilderCmsWriteSettingsIntoJson,
+} from "./_builder-cms-write-settings.js";
+import { assertNoActiveBuilderSourceExecutions } from "./_builder-source-execution-guard.js";
+import {
+  clearBuilderStatusValues,
+  ensureBuilderStatusProperty,
+  removeBuilderStatusPropertyWithoutSource,
+  writeBuilderStatusValues,
+} from "./_builder-status-property.js";
+import { columnRuleDefinitions } from "./_column-rules.js";
 import { lockContentDatabaseMutation } from "./_content-database-mutation-lock.js";
 import { ensureDocumentsFilesMembership } from "./_content-files.js";
 import {
   organizationContentSpaceId,
   provisionContentSpaces,
 } from "./_content-spaces.js";
-import { lockDatabaseMemberships } from "./_database-membership-lock.js";
+import {
+  enqueueRowCreatedWebhooks,
+  enqueueSourceSyncedWebhooks,
+  sendQueuedContentWebhooks,
+  type ContentSourceSyncTrigger,
+} from "./_content-webhooks.js";
+import {
+  lockDatabaseMemberships,
+  lockExistingDatabaseMemberships,
+} from "./_database-membership-lock.js";
 import { ensureFilesSystemPropertyDefinitions } from "./_files-system-properties.js";
+import {
+  keepInteractiveHtmlBlocks,
+  withPublishedInteractiveHtmlLinks,
+} from "./_interactive-html-blocks.js";
 import {
   createAppendPositionAllocator,
   databaseItemsPositionScope,
@@ -110,6 +195,7 @@ import {
   withPositionLock,
 } from "./_position-utils.js";
 import { listPropertiesForDatabase, nanoid } from "./_property-utils.js";
+import { lockDocumentRows, sortRowIds } from "./_row-lock-order.js";
 import { isEffectivelyEmptyDocumentContent } from "./update-document.js";
 
 type ContentDatabaseRow = typeof schema.contentDatabases.$inferSelect;
@@ -179,11 +265,13 @@ type SourceMetadataRecord = {
   pushModeLabel?: string | null;
   pushModeDescription?: string | null;
   writeMode?: ContentDatabaseSource["metadata"]["writeMode"];
+  writeModeModel?: string | null;
   allowPublicationTransitions?: boolean;
   notes?: string | null;
   readMode?: string | null;
   connectionId?: string | null;
   connectionLabel?: string | null;
+  builderSpacePublicKey?: string | null;
   truthPolicy?: ContentDatabaseSource["metadata"]["truthPolicy"];
   syncPolicy?: "manual" | "keep_in_sync";
   liveBridgeEnabled?: boolean;
@@ -193,15 +281,21 @@ type SourceMetadataRecord = {
   lastReadMatchedRowCount?: number;
   lastReadLimit?: number;
   lastReadFetchedEntryCount?: number;
+  lastReadCollectionCount?: number;
   lastReadPartial?: boolean;
   lastReadHasMore?: boolean;
   lastReadNextOffset?: number;
+  lastReadNextCursor?: string;
   lastReadSuspiciousEmpty?: boolean;
   activeReadSourceRowIds?: string[];
+  activeReadStartedAt?: string;
+  initialImportPending?: true;
   sourceFetchState?: "idle" | "fetching" | "error";
   builderContinuationClaimId?: string;
   builderContinuationClaimOffset?: number;
   builderContinuationClaimedAt?: string;
+  readOnlyRefreshClaimId?: string;
+  readOnlyRefreshClaimedAt?: string;
   allowDraftWrites?: boolean;
   allowPublishWrites?: boolean;
   allowedWriteModes?: ContentDatabaseSourcePushMode[];
@@ -280,6 +374,7 @@ export async function mutateContentDatabaseSourceMetadata(args: {
       .where(
         and(
           eq(schema.contentDatabaseSources.id, args.sourceId),
+          eq(schema.contentDatabaseSources.sourceTable, current.sourceTable),
           eq(
             schema.contentDatabaseSources.capabilitiesJson,
             current.capabilitiesJson,
@@ -438,6 +533,97 @@ export async function renewBuilderCmsSourceRefreshClaim(args: {
   return false;
 }
 
+export const READ_ONLY_SOURCE_REFRESH_CLAIM_LEASE_MS = 2 * 60 * 1000;
+
+export async function claimReadOnlySourceRefresh(args: {
+  sourceId: string;
+  now: string;
+}): Promise<{ claimId: string; metadata: Record<string, unknown> } | null> {
+  const db = getDb();
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    const [current = null] = await db
+      .select({ metadataJson: schema.contentDatabaseSources.metadataJson })
+      .from(schema.contentDatabaseSources)
+      .where(eq(schema.contentDatabaseSources.id, args.sourceId))
+      .limit(1);
+    if (!current) {
+      fail("Content database source not found.", {
+        errorCode: "source_not_found",
+        statusCode: 404,
+      });
+    }
+    const metadata =
+      parseObject<SourceMetadataRecord>(current.metadataJson) ?? {};
+    const claimedAt = metadata.readOnlyRefreshClaimedAt
+      ? Date.parse(metadata.readOnlyRefreshClaimedAt)
+      : Number.NaN;
+    if (
+      metadata.readOnlyRefreshClaimId &&
+      Number.isFinite(claimedAt) &&
+      Date.parse(args.now) - claimedAt < READ_ONLY_SOURCE_REFRESH_CLAIM_LEASE_MS
+    ) {
+      return null;
+    }
+    const claimId = nanoid();
+    const claimed = await db
+      .update(schema.contentDatabaseSources)
+      .set({
+        metadataJson: JSON.stringify({
+          ...metadata,
+          readOnlyRefreshClaimId: claimId,
+          readOnlyRefreshClaimedAt: args.now,
+        }),
+      })
+      .where(
+        and(
+          eq(schema.contentDatabaseSources.id, args.sourceId),
+          eq(schema.contentDatabaseSources.metadataJson, current.metadataJson),
+        ),
+      )
+      .returning({ id: schema.contentDatabaseSources.id });
+    if (claimed.length > 0) return { claimId, metadata };
+  }
+  return null;
+}
+
+function withoutReadOnlyRefreshClaim(
+  metadataJson: string | null,
+  claimId: string,
+): SourceMetadataRecord | null {
+  const metadata = parseObject<SourceMetadataRecord>(metadataJson) ?? {};
+  if (metadata.readOnlyRefreshClaimId !== claimId) return null;
+  delete metadata.readOnlyRefreshClaimId;
+  delete metadata.readOnlyRefreshClaimedAt;
+  return metadata;
+}
+
+export async function recordReadOnlySourceRefreshFailure(args: {
+  sourceId: string;
+  refreshClaimId: string;
+  message: string;
+  now: string;
+}) {
+  await mutateContentDatabaseSourceMetadata({
+    sourceId: args.sourceId,
+    now: args.now,
+    buildPatch: (current) => {
+      const metadata = withoutReadOnlyRefreshClaim(
+        current.metadataJson,
+        args.refreshClaimId,
+      );
+      if (!metadata) return { metadataJson: current.metadataJson };
+      return {
+        metadataJson: JSON.stringify(metadata),
+        syncState: "error",
+        freshness: "stale",
+        lastError: args.message,
+      };
+    },
+    failureMessage:
+      "Source metadata changed repeatedly while saving the error.",
+  });
+}
+
 function parseArray<T>(value: string | null | undefined): T[] {
   if (!value) return [];
   try {
@@ -472,7 +658,9 @@ function normalizeSourceType(
     value === "builder-cms" ||
     value === "local-table" ||
     value === "notion-database" ||
-    value === "local-folder"
+    value === "local-folder" ||
+    value === "github" ||
+    value === "github-pull-requests"
   )
     return value;
   return "mock-local";
@@ -566,6 +754,10 @@ function sourceMetadataLabel(
   if (sourceType === "local-table") return `local.table.${sourceTable}`;
   if (sourceType === "notion-database") return `notion.database.${sourceTable}`;
   if (sourceType === "local-folder") return `local.folder.${sourceTable}`;
+  if (sourceType === "github") return `github.folder.${sourceTable}`;
+  if (sourceType === "github-pull-requests") {
+    return `github.pull-requests.${sourceTable}`;
+  }
   return `mock-local.${sourceTable}`;
 }
 
@@ -747,7 +939,7 @@ function serializeReviewEvent(
 }
 
 function serializeExecution(
-  row: ContentDatabaseSourceExecutionRowDb,
+  row: ContentDatabaseSourceExecutionRowDb & { payloadUnavailable?: true },
 ): ContentDatabaseSourceExecution {
   return {
     id: row.id,
@@ -757,7 +949,10 @@ function serializeExecution(
     state: normalizeExecutionState(row.state),
     idempotencyKey: row.idempotencyKey,
     summary: row.summary,
-    payload: parseObject<Record<string, unknown>>(row.payloadJson) ?? {},
+    payload: row.payloadUnavailable
+      ? { unavailable: true }
+      : (parseObject<Record<string, unknown>>(row.payloadJson) ?? {}),
+    ...(row.payloadUnavailable ? { payloadUnavailable: true } : {}),
     lastError: row.lastError,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
@@ -790,13 +985,82 @@ export function canRefreshLocallyBlockedBuilderReview(
   );
 }
 
+function builderChangeSetFamilyId(changeSetId: string) {
+  const revisionAt = changeSetId.indexOf("-revision-");
+  return revisionAt === -1 ? changeSetId : changeSetId.slice(0, revisionAt);
+}
+
+function builderChangeSetCarries(
+  later: Pick<ContentDatabaseSourceChangeSet, "fieldChanges" | "bodyChange">,
+  earlier: Pick<ContentDatabaseSourceChangeSet, "fieldChanges" | "bodyChange">,
+) {
+  return (
+    (!earlier.bodyChange || !!later.bodyChange) &&
+    earlier.fieldChanges.every((field) =>
+      later.fieldChanges.some(
+        (carried) =>
+          carried.localFieldKey === field.localFieldKey &&
+          stableValueString(carried.proposedValue) ===
+            stableValueString(field.proposedValue),
+      ),
+    )
+  );
+}
+
+export function withoutReplacedBuilderChangeSets<
+  T extends Pick<
+    ContentDatabaseSourceChangeSet,
+    | "id"
+    | "documentId"
+    | "direction"
+    | "state"
+    | "pushMode"
+    | "createdAt"
+    | "fieldChanges"
+    | "bodyChange"
+  >,
+>(
+  changeSets: T[],
+  executionRowsByChangeSetId: ReadonlyMap<
+    string,
+    Array<{ state: string; payloadJson: string; attemptToken?: string | null }>
+  >,
+): T[] {
+  const applied = changeSets.filter(
+    (changeSet) =>
+      changeSet.state === "applied" ||
+      (executionRowsByChangeSetId.get(changeSet.id) ?? []).some(
+        (execution) => execution.state === "succeeded",
+      ),
+  );
+  if (applied.length === 0) return changeSets;
+  return changeSets.filter((changeSet) => {
+    if (changeSet.direction !== "outbound" || changeSet.state !== "approved") {
+      return true;
+    }
+    const executions = executionRowsByChangeSetId.get(changeSet.id) ?? [];
+    if (!canRefreshLocallyBlockedBuilderReview(executions)) return true;
+    const familyId = builderChangeSetFamilyId(changeSet.id);
+    const createdAt = Date.parse(changeSet.createdAt);
+    return !applied.some(
+      (later) =>
+        later.id !== changeSet.id &&
+        later.documentId === changeSet.documentId &&
+        later.pushMode === changeSet.pushMode &&
+        builderChangeSetFamilyId(later.id) === familyId &&
+        Date.parse(later.createdAt) >= createdAt &&
+        builderChangeSetCarries(later, changeSet),
+    );
+  });
+}
+
 export const CANCELLED_BUILDER_EXECUTION_SUMMARY =
   "Cancelled before Builder dispatch.";
 export const CANCELLED_BUILDER_REVIEW_NOTE_PREFIX =
   "Cancelled prepared Builder update before dispatch";
 
 export function builderReferenceIdSourceValueKey(sourceFieldKey: string) {
-  return `__agent_native_builder_reference_id:${sourceFieldKey}`;
+  return builderCmsReferenceIdKey(sourceFieldKey);
 }
 
 function riskRank(level: ContentDatabaseSourceRiskLevel) {
@@ -812,6 +1076,99 @@ function maxRisk(
   return riskRank(next) > riskRank(current) ? next : current;
 }
 
+/** The publish or unpublish staged for a Builder row, while the source allows one. */
+function stagedPublicationTransitionForRow(args: {
+  source: Pick<
+    ContentDatabaseSourceRowDb,
+    "sourceType" | "sourceTable" | "capabilitiesJson" | "metadataJson"
+  >;
+  row:
+    | Pick<ContentDatabaseSourceRecordRowDb, "sourceValuesJson">
+    | null
+    | undefined;
+}) {
+  if (
+    !args.row ||
+    normalizeSourceType(args.source.sourceType) !== "builder-cms"
+  ) {
+    return null;
+  }
+  if (
+    !builderCmsWriteSettingsFromJson(args.source).allowPublicationTransitions
+  ) {
+    return null;
+  }
+  const intent = readBuilderCmsPublicationIntent(
+    parseObject<Record<string, DocumentPropertyValue>>(
+      args.row.sourceValuesJson,
+    ),
+  );
+  return intent.state === "staged" ? intent.transition : null;
+}
+
+/**
+ * The keys Builder changed too that a change set would push over, from its
+ * row's edit-conflicts record, or "invalid" when the row's values or that
+ * record can't be read.
+ */
+export function builderChangeSetEditConflicts(args: {
+  changeSet: Pick<
+    ContentDatabaseSourceChangeSet,
+    "fieldChanges" | "bodyChange"
+  >;
+  sourceValuesJson: string | null | undefined;
+}): string[] | "invalid" {
+  const sourceValues = parseObject<Record<string, DocumentPropertyValue>>(
+    args.sourceValuesJson,
+  );
+  if (args.sourceValuesJson && !sourceValues) return "invalid";
+  const read = readBuilderCmsEditConflicts(sourceValues);
+  if (read.state === "invalid") return "invalid";
+  if (read.state !== "recorded") return [];
+  return read.sourceFieldKeys.filter((key) =>
+    key === BUILDER_CMS_BODY_CONTENT_KEY
+      ? !!args.changeSet.bodyChange
+      : args.changeSet.fieldChanges.some(
+          (change) => builderCmsEditConflictKey(change) === key,
+        ),
+  );
+}
+
+/**
+ * What a review shows of the source's side of a change set: the entry's last
+ * update and the conflicts its row records. A decision compares it across the
+ * collection lock, since a refresh can change it while the decision waits.
+ */
+export async function sourceChangeSetReviewBasis(
+  db: ReturnType<typeof getDb>,
+  changeSet: ContentDatabaseSourceChangeSetRowDb,
+): Promise<string> {
+  if (!changeSet.documentId) return "";
+  // The review reads the page's latest row.
+  const [row = null] = await db
+    .select({
+      lastSourceUpdatedAt: schema.contentDatabaseSourceRows.lastSourceUpdatedAt,
+      sourceValuesJson: schema.contentDatabaseSourceRows.sourceValuesJson,
+    })
+    .from(schema.contentDatabaseSourceRows)
+    .where(
+      and(
+        eq(schema.contentDatabaseSourceRows.sourceId, changeSet.sourceId),
+        eq(schema.contentDatabaseSourceRows.documentId, changeSet.documentId),
+      ),
+    )
+    .orderBy(desc(schema.contentDatabaseSourceRows.createdAt))
+    .limit(1);
+  if (!row) return "";
+  return JSON.stringify([
+    row.lastSourceUpdatedAt,
+    builderChangeSetEditConflicts({
+      changeSet: serializeSourceChangeSet(changeSet),
+      sourceValuesJson: row.sourceValuesJson,
+    }),
+  ]);
+}
+
 function reviewedChangeSet(args: {
   changeSet: ContentDatabaseSourceChangeSet;
   source: ContentDatabaseSourceRowDb;
@@ -821,6 +1178,22 @@ function reviewedChangeSet(args: {
 }): ContentDatabaseSourceChangeSet {
   let riskLevel: ContentDatabaseSourceRiskLevel = "low";
   const riskReasons: string[] = [];
+  const sourceRow = args.changeSet.documentId
+    ? args.rowByDocumentId.get(args.changeSet.documentId)
+    : null;
+  const stagedPublicationTransition =
+    args.changeSet.direction === "outbound" &&
+    args.changeSet.state !== "applied" &&
+    args.changeSet.state !== "rejected"
+      ? stagedPublicationTransitionForRow({
+          source: args.source,
+          row: sourceRow,
+        })
+      : null;
+  if (stagedPublicationTransition) {
+    riskLevel = maxRisk(riskLevel, "high");
+    riskReasons.push(`staged ${stagedPublicationTransition}`);
+  }
 
   if (args.changeSet.bodyChange) {
     riskLevel = maxRisk(riskLevel, "medium");
@@ -839,12 +1212,21 @@ function reviewedChangeSet(args: {
     riskReasons.push("publish mode");
   }
 
-  const sourceRow = args.changeSet.documentId
-    ? args.rowByDocumentId.get(args.changeSet.documentId)
-    : null;
+  const editConflicts =
+    sourceRow &&
+    args.changeSet.direction === "outbound" &&
+    args.changeSet.state !== "applied" &&
+    args.changeSet.state !== "rejected"
+      ? builderChangeSetEditConflicts({
+          changeSet: args.changeSet,
+          sourceValuesJson: sourceRow.sourceValuesJson,
+        })
+      : null;
   const sourceChanged =
-    sourceRow?.lastSourceUpdatedAt &&
-    sourceRow.lastSourceUpdatedAt > args.changeSet.updatedAt;
+    (sourceRow?.lastSourceUpdatedAt &&
+      sourceRow.lastSourceUpdatedAt > args.changeSet.updatedAt) ||
+    editConflicts === "invalid" ||
+    (Array.isArray(editConflicts) && editConflicts.length > 0);
   const conflictState: ContentDatabaseSourceConflictState = sourceChanged
     ? "source_changed"
     : "none";
@@ -858,6 +1240,7 @@ function reviewedChangeSet(args: {
     riskLevel,
     riskReasons: riskReasons.length ? riskReasons : ["single field diff"],
     conflictState,
+    stagedPublicationTransition: stagedPublicationTransition ?? undefined,
     reviewEvents: args.reviewEvents,
     executions: args.executions,
   };
@@ -878,7 +1261,24 @@ function stableValueString(value: unknown): string {
   return JSON.stringify(value);
 }
 
-export function reviewedBuilderChangeSetRevisionId(
+/**
+ * A review id that no stored change set holds. The same change can be pushed
+ * more than once (every publish or unpublish without a field or body change
+ * hashes alike), so the revision hash alone repeats.
+ */
+export function unusedBuilderChangeSetRevisionId(
+  changeSet: ContentDatabaseSourceChangeSet,
+  usedIds: ReadonlySet<string>,
+) {
+  const revisionId = reviewedBuilderChangeSetRevisionId(changeSet);
+  let id = revisionId;
+  for (let repeat = 2; usedIds.has(id); repeat += 1) {
+    id = `${revisionId}-${repeat}`;
+  }
+  return id;
+}
+
+function reviewedBuilderChangeSetRevisionId(
   changeSet: ContentDatabaseSourceChangeSet,
 ) {
   const revision = createHash("sha256")
@@ -932,6 +1332,95 @@ function sameMappedSourceFieldValue(
   return sameSourceFieldValue(normalizedLocalValue, normalizedSourceValue);
 }
 
+/** The Builder title a page's title is compared with. */
+function builderRowTitle(
+  values: Record<string, DocumentPropertyValue>,
+  sourceDisplayKey: string,
+) {
+  const title = values["data.title"];
+  return typeof title === "string" && title.trim()
+    ? title.trim()
+    : sourceDisplayKey.trim();
+}
+
+/**
+ * What a Builder read does to a page's title. An unedited title takes
+ * Builder's. An edited one stays, and is a conflict when Builder retitled the
+ * entry too, as a refresh does for a field.
+ */
+function builderPageTitleRead(args: {
+  localTitle: string;
+  previousValues: Record<string, DocumentPropertyValue>;
+  previousDisplayKey: string;
+  sourceValues: Record<string, DocumentPropertyValue>;
+  displayKey: string;
+}): { title: string | null; conflicted: boolean } {
+  const previousTitle = builderRowTitle(
+    args.previousValues,
+    args.previousDisplayKey,
+  );
+  const nextTitle = builderRowTitle(args.sourceValues, args.displayKey);
+  // The review lists no change for an empty title, so it isn't an edit.
+  if (!args.localTitle || args.localTitle === previousTitle) {
+    return {
+      title: nextTitle && nextTitle !== args.localTitle ? nextTitle : null,
+      conflicted: false,
+    };
+  }
+  if (args.localTitle === nextTitle) return { title: null, conflicted: false };
+  const previousConflicts = readBuilderCmsEditConflicts(args.previousValues);
+  return {
+    title: null,
+    conflicted:
+      nextTitle !== previousTitle ||
+      previousConflicts.state === "invalid" ||
+      (previousConflicts.state === "recorded" &&
+        previousConflicts.sourceFieldKeys.includes(
+          BUILDER_CMS_TITLE_CONFLICT_KEY,
+        )),
+  };
+}
+
+/** The source value a mapped field's local value is compared with. */
+function builderSourceFieldComparisonValue(
+  field: { sourceFieldKey: string; sourceFieldType?: string | null },
+  values: Record<string, DocumentPropertyValue>,
+  localValue?: unknown,
+) {
+  const value = values[field.sourceFieldKey];
+  const sourceFieldType = field.sourceFieldType?.trim().toLowerCase();
+  if (sourceFieldType === "reference") {
+    return (
+      values[builderReferenceIdSourceValueKey(field.sourceFieldKey)] ?? value
+    );
+  }
+  if (
+    (sourceFieldType === "date" || sourceFieldType === "datetime") &&
+    typeof value === "number" &&
+    isDocumentPropertyDateValue(localValue)
+  ) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return value;
+    const start = localValue.start.trim();
+    const same = /^\d{4}-\d{2}-\d{2}$/.test(start)
+      ? date.toISOString().slice(0, 10) === start
+      : documentPropertyDateTimestamp(start) === value;
+    return same ? localValue : value;
+  }
+  if (sourceFieldType === "file" && typeof value === "string") {
+    const links = Array.isArray(localValue) ? localValue : [localValue];
+    return links.length === 1 && canonicalWebLink(links[0]) === value
+      ? localValue
+      : value;
+  }
+  return value;
+}
+
+function canonicalWebLink(value: unknown) {
+  if (typeof value !== "string" || !URL.canParse(value)) return null;
+  return new URL(value).toString();
+}
+
 function stringSourceValue(
   values: Record<string, DocumentPropertyValue>,
   key: string,
@@ -965,11 +1454,16 @@ const BUILDER_BODY_HYDRATION_PROCESS_CONCURRENCY = 72;
 const BUILDER_BODY_HYDRATION_BULK_PRELOAD_MIN_JOBS = 20;
 const BUILDER_BODY_HYDRATION_MAX_ATTEMPTS = 5;
 const BUILDER_BODY_HYDRATION_CLAIM_LEASE_MS = 2 * 60 * 1000;
+const BUILDER_BODY_HYDRATION_RUN_BUDGET_MS = 20 * 1000;
 const BUILDER_BODY_HYDRATION_POSTGRES_BULK_LIMIT = 200;
 const BUILDER_BODY_HYDRATION_MAX_BOUND_PARAMS_PER_ROW = 8;
 const BUILDER_BODY_HYDRATION_CODEC_VERSION =
-  "readable-native-images-authoritative-raw-baseline-v9";
-const BUILDER_CMS_REFRESH_INITIAL_PAGES = 1;
+  "readable-native-images-authoritative-raw-baseline-v10";
+const BUILDER_CMS_REFRESH_PAGES_PER_REQUEST = 1;
+const BUILDER_CMS_CONTINUATION_RESTART_ERRORS = new Set([
+  "builder_source_changed",
+  "builder_source_continuation_mismatch",
+]);
 const BUILDER_BODY_NOT_AVAILABLE_ERROR = "body not yet available from Builder";
 
 class BuilderBodyHydrationError extends Error {
@@ -984,7 +1478,15 @@ class BuilderBodyHydrationError extends Error {
   }
 }
 
-function builderBodyHydrationFailureEvidence(error: unknown) {
+export function builderBodyHydrationFailureEvidence(error: unknown) {
+  if (isUnsupportedBodyWriter(error)) {
+    return {
+      reason: "unsupported_content" as const,
+      providerStatus: "live_copy",
+      retryable: false,
+      message: error.message,
+    };
+  }
   if (
     error instanceof BuilderCmsContentEntryReadError ||
     error instanceof BuilderBodyHydrationError
@@ -995,6 +1497,32 @@ function builderBodyHydrationFailureEvidence(error: unknown) {
       retryable: error.retryable,
       message: error.message,
     } as const;
+  }
+  if (isActionContractError(error)) {
+    return {
+      reason:
+        error.statusCode === 404
+          ? ("not_found" as const)
+          : error.statusCode === 400 ||
+              error.statusCode === 409 ||
+              error.statusCode === 412
+            ? ("access_denied" as const)
+            : ("transient_read_failure" as const),
+      providerStatus: error.errorCode,
+      retryable:
+        RETRYABLE_BUILDER_SOURCE_BINDING_ERRORS.has(error.errorCode) ||
+        error.statusCode === 424 ||
+        error.statusCode >= 500,
+      message: error.message,
+    };
+  }
+  if (isTransientDatabaseError(error)) {
+    return {
+      reason: "transient_read_failure" as const,
+      providerStatus: "database",
+      retryable: true,
+      message: error instanceof Error ? error.message : String(error),
+    };
   }
   return {
     reason: "conversion_failed" as const,
@@ -1114,13 +1642,19 @@ function normalizeHydrationLimit(limit: number | null | undefined) {
   );
 }
 
-function builderBodyIsRawPlaceholderOnly(content: string | null | undefined) {
+// Attribute values can hold "/>", so a tag is matched attribute by attribute.
+// One this can't read counts as authored text, which keeps the body.
+const BUILDER_RAW_BLOCK_TAG =
+  /<BuilderRawBlock(?:\s+[A-Za-z]+=(?:"[^"]*"|\{"(?:[^"\\]|\\.)*"\}))*\s*\/>/g;
+
+/** True when the body is nothing but raw Builder blocks, with no text of its own. */
+export function builderBodyIsRawPlaceholderOnly(
+  content: string | null | undefined,
+) {
   const trimmed = content?.trim() ?? "";
   return (
     trimmed.startsWith("<BuilderRawBlock") &&
-    !trimmed.includes("<BuilderText") &&
-    !trimmed.includes("<BuilderTabbedContent") &&
-    !trimmed.includes("<BuilderCodeBlock")
+    trimmed.replace(BUILDER_RAW_BLOCK_TAG, "").trim() === ""
   );
 }
 
@@ -1389,7 +1923,7 @@ type BuilderLiveBodyReadResult =
       state: "not_found";
       entry: null;
       providerStatus:
-        | "http_404"
+        | "http_200_not_found"
         | "http_200_unexpected_entry"
         | "mcp_not_found";
     };
@@ -1401,6 +1935,8 @@ async function readBuilderEntryWithLiveBodyFromSourceRow(args: {
   >;
   sourceTable: string;
   fallbackTitle: string;
+  expectedSourceSpace?: string | null;
+  expectedSourceConnectionId?: string | null;
 }): Promise<BuilderLiveBodyReadResult> {
   const sourceValues =
     parseObject<Record<string, DocumentPropertyValue>>(
@@ -1410,16 +1946,16 @@ async function readBuilderEntryWithLiveBodyFromSourceRow(args: {
     model: args.sourceTable,
     entryId: args.row.sourceRowId,
     strictEntryIdentity: true,
+    expectedSourceSpace: args.expectedSourceSpace,
+    expectedSourceConnectionId: args.expectedSourceConnectionId,
+    requireBoundOAuth: true,
   });
   if (liveRead.state === "not_found") return liveRead;
   const liveEntry = liveRead.entry;
   const entryWithStoredValues = {
     ...liveEntry,
     title: liveEntry.title || args.fallbackTitle,
-    sourceValues: {
-      ...sourceValues,
-      ...liveEntry.sourceValues,
-    },
+    sourceValues: builderReadOverValues(sourceValues, liveEntry.sourceValues),
   };
   const refreshedEntry = await withBuilderBodySourceValues(
     entryWithStoredValues,
@@ -1651,6 +2187,7 @@ async function enqueueBuilderBodyHydrations(
 async function reenqueueRetryableBuilderBodyHydration(args: {
   sourceId: string;
   documentId?: string | null;
+  includeTerminal?: boolean;
   now: string;
 }) {
   const rows = await getDb()
@@ -1693,8 +2230,15 @@ async function reenqueueRetryableBuilderBodyHydration(args: {
         args.documentId
           ? eq(schema.contentDatabaseSourceRows.documentId, args.documentId)
           : undefined,
-        eq(schema.contentDatabaseItems.bodyHydrationStatus, "error"),
-        eq(schema.contentDatabaseItems.bodyHydrationRetryable, 1),
+        args.includeTerminal
+          ? inArray(schema.contentDatabaseItems.bodyHydrationStatus, [
+              "error",
+              "unavailable",
+            ])
+          : and(
+              eq(schema.contentDatabaseItems.bodyHydrationStatus, "error"),
+              eq(schema.contentDatabaseItems.bodyHydrationRetryable, 1),
+            ),
         isNull(schema.contentDatabaseBodyHydrationQueue.id),
       ),
     );
@@ -1806,6 +2350,7 @@ export async function enqueueBuilderBodyHydrationForItems(args: {
     const entry = args.builderEntriesByDocumentId.get(item.document.id);
     if (!entry) continue;
     const persistedState = persistedStateByDocumentId.get(item.document.id);
+    if (persistedState && persistedState.entry.id !== entry.id) continue;
     const persistedEntry = persistedState?.entry ?? entry;
     const bodyHydrationStatus =
       persistedState?.bodyHydrationStatus ?? item.bodyHydration?.status;
@@ -1916,10 +2461,10 @@ async function enqueueEmptyHydratedBuilderBodiesFromStoredRows(args: {
       sourceTable: args.source.sourceTable,
       fallbackTitle: row.document.title,
     });
-    const refreshedEntry = entry
-      ? await refreshBuilderBodySourceValuesFromStoredLossless(entry)
-      : null;
-    if (!refreshedEntry) continue;
+    // An empty body has nothing to fetch; its stored lossless copy is older.
+    if (!entry || builderCmsBodyKnownEmpty(entry.sourceValues)) continue;
+    const refreshedEntry =
+      await refreshBuilderBodySourceValuesFromStoredLossless(entry);
     requests.push({
       sourceId: args.source.id,
       ownerEmail: row.item.ownerEmail,
@@ -1942,6 +2487,54 @@ async function enqueueEmptyHydratedBuilderBodiesFromStoredRows(args: {
   });
 }
 
+/**
+ * A Builder body read's values over the row's. Every body read goes through
+ * this, so none of them overwrites Content's unpublished saves with the live
+ * values Builder still returns.
+ */
+/**
+ * `base` with a Builder read laid over it. Builder's empty body has no body
+ * keys, so an older body in `base` would show through.
+ */
+function builderReadOverValues(
+  base: Record<string, DocumentPropertyValue>,
+  read: Record<string, DocumentPropertyValue>,
+) {
+  const next = { ...base, ...read };
+  if (builderCmsBodyKnownEmpty(read)) {
+    for (const key of BUILDER_CMS_BODY_BASELINE_KEYS) {
+      if (!Object.prototype.hasOwnProperty.call(read, key)) delete next[key];
+    }
+  }
+  return next;
+}
+
+export function builderBodyReadSourceValues(
+  rowValues: Record<string, DocumentPropertyValue>,
+  entry: Pick<BuilderCmsSourceEntry, "sourceValues" | "rawEntry">,
+) {
+  const builderValues = {
+    ...entry.sourceValues,
+    ...builderCmsReferenceIdSourceValues(entry.rawEntry?.data),
+  };
+  const rowBase = { ...rowValues };
+  // The row's reference id beside a value Builder returned would pair that
+  // value with an id Builder may have replaced.
+  for (const key of Object.keys(builderValues)) {
+    const referenceKey = builderCmsReferenceIdKey(key);
+    if (!Object.prototype.hasOwnProperty.call(builderValues, referenceKey)) {
+      delete rowBase[referenceKey];
+    }
+  }
+  return builderSourceValuesKeepingUnpublishedChanges({
+    incoming: builderReadOverValues(rowBase, builderValues),
+    existing: rowValues,
+    incomingFilledFromRow: true,
+    builderValues,
+    builderRawEntry: entry.rawEntry,
+  });
+}
+
 function parseHydrationEntry(
   row: ContentDatabaseBodyHydrationQueueRowDb,
 ): BuilderCmsSourceEntry | null {
@@ -1957,6 +2550,8 @@ async function processBuilderBodyHydrationJob(
     documentContent?: string | null;
     bodyHydrationVersion?: string | null;
     bodyEntry?: BuilderCmsSourceEntry | null;
+    expectedSourceSpace?: string | null;
+    expectedSourceConnectionId?: string | null;
   },
 ) {
   const db = getDb();
@@ -1970,33 +2565,31 @@ async function processBuilderBodyHydrationJob(
     preloaded?.bodyEntry?.id === entry.id
       ? {
           ...preloaded.bodyEntry,
-          sourceValues: {
-            ...entry.sourceValues,
-            ...preloaded.bodyEntry.sourceValues,
-          },
+          sourceValues: builderReadOverValues(
+            entry.sourceValues,
+            preloaded.bodyEntry.sourceValues,
+          ),
         }
       : entry;
   let activeSourceEntryJson = row.sourceEntryJson;
   let entryWithBody = await refreshBuilderBodySourceValuesFromStoredLossless(
     await withBuilderBodySourceValues(bodyEntry),
   );
-  const sourceRow =
+  const [sourceRow = undefined] =
     preloaded?.sourceRow != null
-      ? (preloaded.sourceRow ?? undefined)
-      : (
-          await db
-            .select()
-            .from(schema.contentDatabaseSourceRows)
-            .where(
-              and(
-                eq(schema.contentDatabaseSourceRows.sourceId, row.sourceId),
-                eq(
-                  schema.contentDatabaseSourceRows.databaseItemId,
-                  row.databaseItemId,
-                ),
+      ? [preloaded.sourceRow]
+      : await db
+          .select()
+          .from(schema.contentDatabaseSourceRows)
+          .where(
+            and(
+              eq(schema.contentDatabaseSourceRows.sourceId, row.sourceId),
+              eq(
+                schema.contentDatabaseSourceRows.databaseItemId,
+                row.databaseItemId,
               ),
-            )
-        )[0];
+            ),
+          );
   const sourceValues =
     parseObject<Record<string, DocumentPropertyValue>>(
       sourceRow?.sourceValuesJson ?? "{}",
@@ -2027,6 +2620,8 @@ async function processBuilderBodyHydrationJob(
       row: sourceRow,
       sourceTable: row.sourceTable,
       fallbackTitle: entry.title,
+      expectedSourceSpace: preloaded?.expectedSourceSpace,
+      expectedSourceConnectionId: preloaded?.expectedSourceConnectionId,
     });
     if (liveRead.state === "not_found") {
       throw new BuilderBodyHydrationError(
@@ -2048,8 +2643,18 @@ async function processBuilderBodyHydrationJob(
   const incomingLastUpdated =
     stringSourceValue(entryWithBody.sourceValues, "lastUpdated") ??
     entryWithBody.updatedAt;
+  const unpublishedChanges = readBuilderCmsUnpublishedChanges(sourceValues);
+  const incomingIsBodySavedOver =
+    unpublishedChanges.state === "pending" &&
+    !!incomingBlocksHash &&
+    builderCmsBodyStillSavedOver(
+      unpublishedChanges.changes,
+      entryWithBody.sourceValues,
+      entryWithBody.rawEntry,
+    );
   if (
     !isCodecMigration &&
+    !incomingIsBodySavedOver &&
     builderBodyBaselineHasSameVersionConflict({
       persistedBlocksHash: stringSourceValue(
         sourceValues,
@@ -2071,17 +2676,20 @@ async function processBuilderBodyHydrationJob(
       "Builder returned inconsistent body variants for the same lastUpdated value; the stored baseline and local document were preserved for retry.",
     );
   }
-  let nextValues = {
-    ...sourceValues,
-    ...entryWithBody.sourceValues,
-  };
+  let nextValues = builderBodyReadSourceValues(sourceValues, entryWithBody);
   let nextContent =
     stringSourceValue(nextValues, BUILDER_CMS_BODY_CONTENT_KEY) ?? "";
   let emptyBodyRead: Extract<
     BuilderLiveBodyReadResult,
     { state: "empty_body" | "not_found" }
   > | null = null;
-  if (!nextContent.trim()) {
+  // A known-empty body is written like any other body. The stored lossless
+  // copy is older than it, so it is never rebuilt over one.
+  const hasBody = (
+    values: Record<string, DocumentPropertyValue>,
+    content: string,
+  ) => !!content.trim() || builderCmsBodyKnownEmpty(values);
+  if (!hasBody(nextValues, nextContent)) {
     const rebuiltBaseEntry = sourceRow
       ? builderEntryFromSourceRow({
           row: sourceRow,
@@ -2093,13 +2701,13 @@ async function processBuilderBodyHydrationJob(
       ? await refreshBuilderBodySourceValuesFromStoredLossless(rebuiltBaseEntry)
       : null;
     if (rebuiltEntry) {
-      const rebuiltValues = {
-        ...sourceValues,
-        ...rebuiltEntry.sourceValues,
-      };
+      const rebuiltValues = builderBodyReadSourceValues(
+        sourceValues,
+        rebuiltEntry,
+      );
       const rebuiltContent =
         stringSourceValue(rebuiltValues, BUILDER_CMS_BODY_CONTENT_KEY) ?? "";
-      if (rebuiltContent.trim()) {
+      if (hasBody(rebuiltValues, rebuiltContent)) {
         const rebuiltSourceEntryJson = JSON.stringify(rebuiltEntry);
         const [upgraded] = await db
           .update(schema.contentDatabaseBodyHydrationQueue)
@@ -2129,21 +2737,22 @@ async function processBuilderBodyHydrationJob(
         nextContent = rebuiltContent;
       }
     }
-    if (!nextContent.trim() && sourceRow) {
+    if (!hasBody(nextValues, nextContent) && sourceRow) {
       const liveRead = await readBuilderEntryWithLiveBodyFromSourceRow({
         row: sourceRow,
         sourceTable: row.sourceTable,
         fallbackTitle: entry.title,
+        expectedSourceSpace: preloaded?.expectedSourceSpace,
+        expectedSourceConnectionId: preloaded?.expectedSourceConnectionId,
       });
-      if (liveRead.state === "body") {
+      if (liveRead.state === "not_found") {
+        emptyBodyRead = liveRead;
+      } else {
         const liveEntry = liveRead.entry;
-        const liveValues = {
-          ...sourceValues,
-          ...liveEntry.sourceValues,
-        };
+        const liveValues = builderBodyReadSourceValues(sourceValues, liveEntry);
         const liveContent =
           stringSourceValue(liveValues, BUILDER_CMS_BODY_CONTENT_KEY) ?? "";
-        if (liveContent.trim()) {
+        if (hasBody(liveValues, liveContent)) {
           const liveSourceEntryJson = JSON.stringify(liveEntry);
           const [upgraded] = await db
             .update(schema.contentDatabaseBodyHydrationQueue)
@@ -2171,177 +2780,211 @@ async function processBuilderBodyHydrationJob(
           entryWithBody = liveEntry;
           nextValues = liveValues;
           nextContent = liveContent;
+        } else if (liveRead.state === "empty_body") {
+          emptyBodyRead = liveRead;
         }
-      } else {
-        emptyBodyRead = liveRead;
       }
     }
-    if (!nextContent.trim()) {
-      const attempts = row.attempts;
-      await db.transaction(async (tx) => {
-        const queueRowCas = builderBodyHydrationQueueOwnershipFilter(
-          row,
-          activeSourceEntryJson,
-        );
-        const markPendingIfReplaced = async () => {
-          const [replacedByNewerJob] = await tx
-            .select({ id: schema.contentDatabaseBodyHydrationQueue.id })
-            .from(schema.contentDatabaseBodyHydrationQueue)
-            .where(eq(schema.contentDatabaseBodyHydrationQueue.id, row.id));
-          if (!replacedByNewerJob) return;
-          await tx
-            .update(schema.contentDatabaseItems)
-            .set({
-              bodyHydrationStatus: "pending",
-              bodyHydrationAttemptedAt: now,
-              bodyHydrationError: null,
-              updatedAt: now,
-            })
-            .where(eq(schema.contentDatabaseItems.id, row.databaseItemId));
-        };
-        if (emptyBodyRead?.state === "empty_body") {
-          const [deleted] = await tx
-            .delete(schema.contentDatabaseBodyHydrationQueue)
-            .where(queueRowCas)
-            .returning({ id: schema.contentDatabaseBodyHydrationQueue.id });
-          if (!deleted) {
-            await markPendingIfReplaced();
-            return;
-          }
-          await tx
-            .update(schema.contentDatabaseSourceRows)
-            .set({
-              sourceValuesJson: JSON.stringify({
-                ...sourceValues,
-                ...emptyBodyRead.entry.sourceValues,
-              }),
-              lastSyncedAt: now,
-              lastSourceUpdatedAt: emptyBodyRead.entry.updatedAt ?? now,
-              updatedAt: now,
-            })
-            .where(
-              and(
-                eq(schema.contentDatabaseSourceRows.sourceId, row.sourceId),
-                eq(
-                  schema.contentDatabaseSourceRows.databaseItemId,
-                  row.databaseItemId,
-                ),
-              ),
-            );
-          await tx
-            .update(schema.contentDatabaseItems)
-            .set({
-              bodyHydrationStatus: "hydrated",
-              bodyHydrationAttemptedAt: now,
-              bodyHydrationError: null,
-              bodyHydrationVersion: builderBodyHydrationVersion(
-                emptyBodyRead.entry,
-              ),
-              bodyHydrationReason: "empty_body",
-              bodyHydrationProviderStatus: emptyBodyRead.providerStatus,
-              bodyHydrationAttemptCount: attempts,
-              bodyHydrationRetryable: 0,
-              updatedAt: now,
-            })
-            .where(eq(schema.contentDatabaseItems.id, row.databaseItemId));
-          return;
-        }
-        if (builderBodyHydrationAttemptIsTerminal(attempts)) {
-          const [deleted] = await tx
-            .delete(schema.contentDatabaseBodyHydrationQueue)
-            .where(queueRowCas)
-            .returning({ id: schema.contentDatabaseBodyHydrationQueue.id });
-          if (!deleted) {
-            await markPendingIfReplaced();
-            return;
-          }
-          const reason =
-            emptyBodyRead?.state === "not_found"
-              ? "not_found"
-              : "conversion_failed";
-          await tx
-            .update(schema.contentDatabaseItems)
-            .set({
-              bodyHydrationStatus: "error",
-              bodyHydrationAttemptedAt: now,
-              bodyHydrationError:
-                reason === "not_found"
-                  ? "Builder no longer returns this source entry. Refresh the source or retry after restoring access."
-                  : reason === "conversion_failed"
-                    ? "Content could not construct a Builder body from the retained source record. Refresh the source to recover the authoritative body."
-                    : null,
-              bodyHydrationVersion:
-                builderBodyUnavailableVersion(entryWithBody),
-              bodyHydrationReason: reason,
-              bodyHydrationProviderStatus: emptyBodyRead
-                ? emptyBodyRead.providerStatus
-                : "local_source_record",
-              bodyHydrationAttemptCount: attempts,
-              bodyHydrationRetryable: reason === "not_found" ? 1 : 0,
-              updatedAt: now,
-            })
-            .where(eq(schema.contentDatabaseItems.id, row.databaseItemId));
-          return;
-        }
-        const [stillOwnsQueueRow] = await tx
-          .update(schema.contentDatabaseBodyHydrationQueue)
+  }
+  if (!hasBody(nextValues, nextContent)) {
+    const attempts = row.attempts;
+    await db.transaction(async (tx) => {
+      // The collection, then the membership before the queue row and the
+      // page, as binding a field, enqueue and a save take them.
+      await lockSourceCollections(tx, [row.sourceId]);
+      await lockExistingDatabaseMemberships(tx, [row.databaseItemId]);
+      const queueRowCas = builderBodyHydrationQueueOwnershipFilter(
+        row,
+        activeSourceEntryJson,
+      );
+      const markPendingIfReplaced = async () => {
+        const [replacedByNewerJob = null] = await tx
+          .select({ id: schema.contentDatabaseBodyHydrationQueue.id })
+          .from(schema.contentDatabaseBodyHydrationQueue)
+          .where(eq(schema.contentDatabaseBodyHydrationQueue.id, row.id));
+        if (!replacedByNewerJob) return;
+        await tx
+          .update(schema.contentDatabaseItems)
           .set({
-            lastAttemptedAt: null,
-            lastError: BUILDER_BODY_NOT_AVAILABLE_ERROR,
-            nextAttemptAt: builderBodyHydrationNextAttemptAt(attempts, now),
+            bodyHydrationStatus: "pending",
+            bodyHydrationAttemptedAt: now,
+            bodyHydrationError: null,
             updatedAt: now,
           })
+          .where(eq(schema.contentDatabaseItems.id, row.databaseItemId));
+      };
+      if (emptyBodyRead?.state === "empty_body") {
+        const [stillOwnsQueueRow = null] = await tx
+          .update(schema.contentDatabaseBodyHydrationQueue)
+          .set({ updatedAt: now })
           .where(queueRowCas)
           .returning({ id: schema.contentDatabaseBodyHydrationQueue.id });
         if (!stillOwnsQueueRow) {
           await markPendingIfReplaced();
           return;
         }
+        await lockDocumentRows(tx as unknown as ReturnType<typeof getDb>, [
+          row.documentId,
+        ]);
+        const [document = null] = await tx
+          .select({ content: schema.documents.content })
+          .from(schema.documents)
+          .where(eq(schema.documents.id, row.documentId));
+        const localContent = document?.content ?? "";
+        // The next refresh compares the version with the row as written.
+        const writtenEntry = {
+          ...emptyBodyRead.entry,
+          updatedAt: emptyBodyRead.entry.updatedAt,
+          // Only a row that stores no Builder body gets here: a body Builder
+          // emptied comes back known-empty and is written like any other. The
+          // page keeps its body, and the review can offer to push it.
+          sourceValues: withBodyReadEditConflict({
+            previousValues: sourceValues,
+            nextValues: {
+              ...builderBodyReadSourceValues(sourceValues, emptyBodyRead.entry),
+              [BUILDER_CMS_BODY_BLOCK_COUNT_KEY]: 0,
+            },
+            bodyKept: !isEffectivelyEmptyDocumentContent(localContent),
+            localContent,
+            nextContent: "",
+          }),
+        };
+        const [updatedSourceRow = null] = await tx
+          .update(schema.contentDatabaseSourceRows)
+          .set({
+            sourceValuesJson: JSON.stringify(writtenEntry.sourceValues),
+            lastSyncedAt: now,
+            lastSourceUpdatedAt: writtenEntry.updatedAt,
+            updatedAt: now,
+          })
+          .where(builderBodyHydrationSourceRowFilter(row, sourceRow))
+          .returning({ id: schema.contentDatabaseSourceRows.id });
+        if (!updatedSourceRow) {
+          await leaveBuilderBodyHydrationPending(tx, {
+            row,
+            queueRowCas,
+            now,
+            error: BUILDER_BODY_HYDRATION_SOURCE_ROW_CHANGED,
+          });
+          return;
+        }
+        await materializeBodyReadFieldValues(tx, {
+          sourceId: row.sourceId,
+          ownerEmail: row.ownerEmail,
+          rows: [
+            { documentId: row.documentId, previousSourceValues: sourceValues },
+          ],
+          now,
+        });
+        const [deleted = null] = await tx
+          .delete(schema.contentDatabaseBodyHydrationQueue)
+          .where(queueRowCas)
+          .returning({ id: schema.contentDatabaseBodyHydrationQueue.id });
+        if (!deleted) {
+          await markPendingIfReplaced();
+          return;
+        }
+        await writeBuilderStatusValues(tx, {
+          sourceId: row.sourceId,
+          rows: [
+            {
+              documentId: row.documentId,
+              sourceValues: writtenEntry.sourceValues,
+            },
+          ],
+          now,
+        });
         await tx
           .update(schema.contentDatabaseItems)
           .set({
-            bodyHydrationStatus: "pending",
+            bodyHydrationStatus: "hydrated",
             bodyHydrationAttemptedAt: now,
-            bodyHydrationError: BUILDER_BODY_NOT_AVAILABLE_ERROR,
-            bodyHydrationReason:
-              emptyBodyRead?.state === "not_found" ? "not_found" : null,
-            bodyHydrationProviderStatus: emptyBodyRead
-              ? emptyBodyRead.providerStatus
-              : null,
+            bodyHydrationError: null,
+            bodyHydrationVersion: builderBodyHydrationVersion(writtenEntry),
+            bodyHydrationReason: "empty_body",
+            bodyHydrationProviderStatus: emptyBodyRead.providerStatus,
             bodyHydrationAttemptCount: attempts,
-            bodyHydrationRetryable: 1,
+            bodyHydrationRetryable: 0,
             updatedAt: now,
           })
           .where(eq(schema.contentDatabaseItems.id, row.databaseItemId));
-      });
-      return;
-    }
+        return;
+      }
+      if (builderBodyHydrationAttemptIsTerminal(attempts)) {
+        const [deleted = null] = await tx
+          .delete(schema.contentDatabaseBodyHydrationQueue)
+          .where(queueRowCas)
+          .returning({ id: schema.contentDatabaseBodyHydrationQueue.id });
+        if (!deleted) {
+          await markPendingIfReplaced();
+          return;
+        }
+        const reason =
+          emptyBodyRead?.state === "not_found"
+            ? "not_found"
+            : "conversion_failed";
+        await tx
+          .update(schema.contentDatabaseItems)
+          .set({
+            bodyHydrationStatus: "error",
+            bodyHydrationAttemptedAt: now,
+            bodyHydrationError:
+              reason === "not_found"
+                ? "Builder no longer returns this source entry. Refresh the source or retry after restoring access."
+                : "Content could not construct a Builder body from the retained source record. Refresh the source to recover the authoritative body.",
+            bodyHydrationVersion: builderBodyUnavailableVersion(entryWithBody),
+            bodyHydrationReason: reason,
+            bodyHydrationProviderStatus: emptyBodyRead
+              ? emptyBodyRead.providerStatus
+              : "local_source_record",
+            bodyHydrationAttemptCount: attempts,
+            bodyHydrationRetryable: reason === "not_found" ? 1 : 0,
+            updatedAt: now,
+          })
+          .where(eq(schema.contentDatabaseItems.id, row.databaseItemId));
+        return;
+      }
+      const [stillOwnsQueueRow = null] = await tx
+        .update(schema.contentDatabaseBodyHydrationQueue)
+        .set({
+          lastAttemptedAt: null,
+          lastError: BUILDER_BODY_NOT_AVAILABLE_ERROR,
+          nextAttemptAt: builderBodyHydrationNextAttemptAt(attempts, now),
+          updatedAt: now,
+        })
+        .where(queueRowCas)
+        .returning({ id: schema.contentDatabaseBodyHydrationQueue.id });
+      if (!stillOwnsQueueRow) {
+        await markPendingIfReplaced();
+        return;
+      }
+      await tx
+        .update(schema.contentDatabaseItems)
+        .set({
+          bodyHydrationStatus: "pending",
+          bodyHydrationAttemptedAt: now,
+          bodyHydrationError: BUILDER_BODY_NOT_AVAILABLE_ERROR,
+          bodyHydrationReason:
+            emptyBodyRead?.state === "not_found" ? "not_found" : null,
+          bodyHydrationProviderStatus: emptyBodyRead
+            ? emptyBodyRead.providerStatus
+            : null,
+          bodyHydrationAttemptCount: attempts,
+          bodyHydrationRetryable: 1,
+          updatedAt: now,
+        })
+        .where(eq(schema.contentDatabaseItems.id, row.databaseItemId));
+    });
+    return;
   }
-  const documentContent =
-    preloaded?.documentContent != null
-      ? preloaded.documentContent
-      : (
-          await db
-            .select({ content: schema.documents.content })
-            .from(schema.documents)
-            .where(eq(schema.documents.id, row.documentId))
-        )[0]?.content;
   const previousContent =
     stringSourceValue(sourceValues, BUILDER_CMS_BODY_CONTENT_KEY) ?? "";
-  const currentContent = documentContent ?? "";
-  const shouldWriteBody =
-    currentContent === "" ||
-    isEffectivelyEmptyDocumentContent(currentContent) ||
-    currentContent === previousContent ||
-    currentContent.trim() === "" ||
-    builderBodyIsRawPlaceholderOnly(currentContent) ||
-    builderBodyHasLegacyPreservedComponentPlaceholders(currentContent) ||
-    builderBodyNeedsSourceComponentWrite({
-      currentContent,
-      nextContent,
-    });
   let wroteBody = false;
   await db.transaction(async (tx) => {
+    // The collection, then the membership before the queue row and the page,
+    // as binding a field, enqueue and a save take them.
+    await lockSourceCollections(tx, [row.sourceId]);
+    await lockExistingDatabaseMemberships(tx, [row.databaseItemId]);
     const queueRowCas = builderBodyHydrationQueueOwnershipFilter(
       row,
       activeSourceEntryJson,
@@ -2373,6 +3016,48 @@ async function processBuilderBodyHydrationJob(
       await markPendingIfReplaced();
       return;
     }
+    // Whether the page keeps its body, and whether that is flagged, rests on
+    // the body as it stands under the page's lock.
+    await lockDocumentRows(tx as unknown as ReturnType<typeof getDb>, [
+      row.documentId,
+    ]);
+    const [document = null] = await tx
+      .select({ content: schema.documents.content })
+      .from(schema.documents)
+      .where(eq(schema.documents.id, row.documentId));
+    const documentContent = document?.content;
+    const currentContent = documentContent ?? "";
+    const keptContent = await keepInteractiveHtmlBlocks({
+      db: tx as unknown as ReturnType<typeof getDb>,
+      documentId: row.documentId,
+      local: currentContent,
+      incoming: nextContent,
+    });
+    if (keptContent !== nextContent) {
+      nextContent = keptContent;
+      nextValues = {
+        ...nextValues,
+        [BUILDER_CMS_BODY_CONTENT_KEY]: keptContent,
+      };
+    }
+    const shouldWriteBody =
+      currentContent === "" ||
+      isEffectivelyEmptyDocumentContent(currentContent) ||
+      currentContent === previousContent ||
+      currentContent.trim() === "" ||
+      builderBodyIsRawPlaceholderOnly(currentContent) ||
+      builderBodyHasLegacyPreservedComponentPlaceholders(currentContent) ||
+      builderBodyNeedsSourceComponentWrite({
+        currentContent,
+        nextContent,
+      });
+    nextValues = withBodyReadEditConflict({
+      previousValues: sourceValues,
+      nextValues,
+      bodyKept: !shouldWriteBody,
+      localContent: currentContent,
+      nextContent,
+    });
     if (shouldWriteBody) {
       const contentCas =
         isEffectivelyEmptyDocumentContent(currentContent) &&
@@ -2381,85 +3066,76 @@ async function processBuilderBodyHydrationJob(
             ? isNull(schema.documents.content)
             : eq(schema.documents.content, documentContent)
           : eq(schema.documents.content, currentContent);
+      const legacy = await lockLegacyBodyWrites(tx, [row.documentId], {
+        operation: "Builder body hydration",
+        content: nextContent,
+      });
       const [updatedDocument] = await tx
         .update(schema.documents)
         .set({
           content: nextContent,
-          bodyRevision: bodyRevisionForContent(nextContent),
+          bodyRevision: legacy.bodyRevision(nextContent),
           updatedAt: now,
         })
         .where(and(eq(schema.documents.id, row.documentId), contentCas))
         .returning({ id: schema.documents.id });
       wroteBody = Boolean(updatedDocument);
+      if (wroteBody) {
+        await syncPageLinks(tx as unknown as ReturnType<typeof getDb>, {
+          documentId: row.documentId,
+          before: currentContent,
+          after: nextContent,
+        });
+      }
     }
     if (shouldWriteBody && !wroteBody) {
-      const [stillQueued] = await tx
-        .update(schema.contentDatabaseBodyHydrationQueue)
-        .set({
-          lastError:
-            "Skipped Builder body hydration because the document changed during sync.",
-          updatedAt: now,
-        })
-        .where(queueRowCas)
-        .returning({ id: schema.contentDatabaseBodyHydrationQueue.id });
-      if (stillQueued) {
-        await tx
-          .update(schema.contentDatabaseItems)
-          .set({
-            bodyHydrationStatus: "pending",
-            bodyHydrationAttemptedAt: now,
-            bodyHydrationError:
-              "Skipped Builder body hydration because the document changed during sync.",
-            updatedAt: now,
-          })
-          .where(eq(schema.contentDatabaseItems.id, row.databaseItemId));
-      }
+      await leaveBuilderBodyHydrationPending(tx, {
+        row,
+        queueRowCas,
+        now,
+        error:
+          "Skipped Builder body hydration because the document changed during sync.",
+      });
       return;
     }
-    const sourceRowWhere = and(
-      eq(schema.contentDatabaseSourceRows.sourceId, row.sourceId),
-      eq(schema.contentDatabaseSourceRows.databaseItemId, row.databaseItemId),
-      sourceRow
-        ? eq(
-            schema.contentDatabaseSourceRows.sourceValuesJson,
-            sourceRow.sourceValuesJson,
-          )
-        : isNull(schema.contentDatabaseSourceRows.id),
-    );
+    // The next refresh compares the version with the row as written.
+    // A queued entry is JSON the queue stored, so its time can be missing.
+    const queuedUpdatedAt = entryWithBody.updatedAt as
+      | string
+      | null
+      | undefined;
+    const writtenEntry = {
+      ...entryWithBody,
+      updatedAt: queuedUpdatedAt ?? now,
+      sourceValues: nextValues,
+    };
     const [updatedSourceRow] = await tx
       .update(schema.contentDatabaseSourceRows)
       .set({
-        sourceValuesJson: JSON.stringify(nextValues),
+        sourceValuesJson: JSON.stringify(writtenEntry.sourceValues),
         lastSyncedAt: now,
-        lastSourceUpdatedAt: entryWithBody.updatedAt ?? now,
+        lastSourceUpdatedAt: writtenEntry.updatedAt,
         updatedAt: now,
       })
-      .where(sourceRowWhere)
+      .where(builderBodyHydrationSourceRowFilter(row, sourceRow))
       .returning({ id: schema.contentDatabaseSourceRows.id });
     if (!updatedSourceRow) {
-      const [stillQueued] = await tx
-        .update(schema.contentDatabaseBodyHydrationQueue)
-        .set({
-          lastError:
-            "Skipped Builder body hydration because the source row changed during sync.",
-          updatedAt: now,
-        })
-        .where(queueRowCas)
-        .returning({ id: schema.contentDatabaseBodyHydrationQueue.id });
-      if (stillQueued) {
-        await tx
-          .update(schema.contentDatabaseItems)
-          .set({
-            bodyHydrationStatus: "pending",
-            bodyHydrationAttemptedAt: now,
-            bodyHydrationError:
-              "Skipped Builder body hydration because the source row changed during sync.",
-            updatedAt: now,
-          })
-          .where(eq(schema.contentDatabaseItems.id, row.databaseItemId));
-      }
+      await leaveBuilderBodyHydrationPending(tx, {
+        row,
+        queueRowCas,
+        now,
+        error: BUILDER_BODY_HYDRATION_SOURCE_ROW_CHANGED,
+      });
       return;
     }
+    await materializeBodyReadFieldValues(tx, {
+      sourceId: row.sourceId,
+      ownerEmail: row.ownerEmail,
+      rows: [
+        { documentId: row.documentId, previousSourceValues: sourceValues },
+      ],
+      now,
+    });
     const [deleted] = await tx
       .delete(schema.contentDatabaseBodyHydrationQueue)
       .where(queueRowCas)
@@ -2482,14 +3158,23 @@ async function processBuilderBodyHydrationJob(
       }
       return;
     }
+    await writeBuilderStatusValues(tx, {
+      sourceId: row.sourceId,
+      rows: [
+        { documentId: row.documentId, sourceValues: writtenEntry.sourceValues },
+      ],
+      now,
+    });
     await tx
       .update(schema.contentDatabaseItems)
       .set({
         bodyHydrationStatus: "hydrated",
         bodyHydrationAttemptedAt: now,
         bodyHydrationError: null,
-        bodyHydrationVersion: builderBodyHydrationVersion(entryWithBody),
-        bodyHydrationReason: null,
+        bodyHydrationVersion: builderBodyHydrationVersion(writtenEntry),
+        bodyHydrationReason: builderCmsBodyKnownEmpty(nextValues)
+          ? "empty_body"
+          : null,
         bodyHydrationProviderStatus: "http_200",
         bodyHydrationAttemptCount: row.attempts,
         bodyHydrationRetryable: 0,
@@ -2504,11 +3189,173 @@ async function processBuilderBodyHydrationJob(
   // repersist the empty state over the newly hydrated Builder body.
 }
 
+/**
+ * An edited body stays, and the row records it when Builder changed the body
+ * too, as a refresh does for a field. With no Builder body stored before, a
+ * body Builder deleted looks like one it never had, so that counts as changed.
+ */
+function withBodyReadEditConflict(args: {
+  previousValues: Record<string, DocumentPropertyValue>;
+  nextValues: Record<string, DocumentPropertyValue>;
+  bodyKept: boolean;
+  localContent: string;
+  nextContent: string;
+}) {
+  const previousContent =
+    stringSourceValue(args.previousValues, BUILDER_CMS_BODY_CONTENT_KEY) ?? "";
+  const previousBodyUnknown =
+    !previousContent.trim() && !builderCmsBodyKnownEmpty(args.previousValues);
+  const previousConflicts = readBuilderCmsEditConflicts(args.previousValues);
+  return withBuilderCmsEditConflicts(args.nextValues, {
+    ownedKeys: [BUILDER_CMS_BODY_CONTENT_KEY],
+    conflictedKeys:
+      args.bodyKept &&
+      args.localContent !== args.nextContent &&
+      (previousBodyUnknown ||
+        previousContent !== args.nextContent ||
+        previousConflicts.state === "invalid" ||
+        (previousConflicts.state === "recorded" &&
+          previousConflicts.sourceFieldKeys.includes(
+            BUILDER_CMS_BODY_CONTENT_KEY,
+          )))
+        ? [BUILDER_CMS_BODY_CONTENT_KEY]
+        : [],
+  });
+}
+
+/**
+ * Takes the collections' locks for these sources, as binding and unbinding a
+ * field take them, so the field mappings read afterwards stay current until
+ * commit. Take it before the rows' membership locks.
+ */
+async function lockSourceCollections(
+  tx: ReturnType<typeof getDb>,
+  sourceIds: string[],
+) {
+  const sources = await tx
+    .select({ databaseId: schema.contentDatabaseSources.databaseId })
+    .from(schema.contentDatabaseSources)
+    .where(inArray(schema.contentDatabaseSources.id, sortRowIds(sourceIds)));
+  for (const databaseId of sortRowIds(
+    sources.map((source: { databaseId: string }) => source.databaseId),
+  )) {
+    await lockContentDatabaseMutation(tx, databaseId);
+  }
+}
+
+/**
+ * A live body read also returns Builder's current field values and title,
+ * which can be newer than the refresh that queued it. The row's properties
+ * and page title follow them as a refresh's do; otherwise the next refresh
+ * would take a value left behind for Content's edit. Call it under
+ * `lockSourceCollections` and the rows' membership locks, after their source
+ * rows are written.
+ */
+async function materializeBodyReadFieldValues(
+  tx: ReturnType<typeof getDb>,
+  args: {
+    sourceId: string;
+    ownerEmail: string;
+    rows: Array<{
+      documentId: string;
+      previousSourceValues: Record<string, DocumentPropertyValue>;
+    }>;
+    now: string;
+  },
+) {
+  await materializeLockedSourceFieldPropertyValues(tx, {
+    database: { ownerEmail: args.ownerEmail },
+    sourceId: args.sourceId,
+    fields: await tx
+      .select()
+      .from(schema.contentDatabaseSourceFields)
+      .where(eq(schema.contentDatabaseSourceFields.sourceId, args.sourceId)),
+    documentIds: args.rows.map((row) => row.documentId),
+    now: args.now,
+    previousSourceValuesByDocumentId: new Map(
+      args.rows.map((row) => [row.documentId, row.previousSourceValues]),
+    ),
+  });
+  const previousByDocumentId = new Map(
+    args.rows.map((row) => [row.documentId, row.previousSourceValues]),
+  );
+  const documentIds = args.rows.map((row) => row.documentId);
+  await lockDocumentRows(tx as ReturnType<typeof getDb>, documentIds);
+  const titleUpdates: Array<{ id: string; value: string }> = [];
+  const editConflicts: Array<{ id: string; value: string }> = [];
+  for (const idChunk of chunks(documentIds, idChunkSize())) {
+    // guard:allow-unscoped — reads the titles of the source's own pages, which this body read locked with their rows.
+    const documents: Array<{ id: string; title: string }> = await tx
+      .select({ id: schema.documents.id, title: schema.documents.title })
+      .from(schema.documents)
+      .where(inArray(schema.documents.id, idChunk));
+    const sourceRows: Array<{
+      id: string;
+      documentId: string;
+      sourceDisplayKey: string;
+      sourceValuesJson: string;
+    }> = await tx
+      .select({
+        id: schema.contentDatabaseSourceRows.id,
+        documentId: schema.contentDatabaseSourceRows.documentId,
+        sourceDisplayKey: schema.contentDatabaseSourceRows.sourceDisplayKey,
+        sourceValuesJson: schema.contentDatabaseSourceRows.sourceValuesJson,
+      })
+      .from(schema.contentDatabaseSourceRows)
+      .where(
+        and(
+          eq(schema.contentDatabaseSourceRows.sourceId, args.sourceId),
+          inArray(schema.contentDatabaseSourceRows.documentId, idChunk),
+        ),
+      );
+    const localTitleById = new Map(
+      documents.map((document) => [document.id, document.title.trim()]),
+    );
+    for (const row of sourceRows) {
+      const localTitle = localTitleById.get(row.documentId);
+      const previousValues = previousByDocumentId.get(row.documentId);
+      if (localTitle === undefined || !previousValues) continue;
+      const sourceValues = parseObject<Record<string, DocumentPropertyValue>>(
+        row.sourceValuesJson,
+      );
+      // Left for the review to flag rather than rewritten from nothing.
+      if (!sourceValues) continue;
+      const read = builderPageTitleRead({
+        localTitle,
+        previousValues,
+        previousDisplayKey: row.sourceDisplayKey,
+        sourceValues,
+        displayKey: row.sourceDisplayKey,
+      });
+      if (read.title) {
+        titleUpdates.push({ id: row.documentId, value: read.title });
+      }
+      const nextSourceValues = withBuilderCmsEditConflicts(sourceValues, {
+        ownedKeys: [BUILDER_CMS_TITLE_CONFLICT_KEY],
+        conflictedKeys: read.conflicted ? [BUILDER_CMS_TITLE_CONFLICT_KEY] : [],
+      });
+      if (
+        stableValueString(nextSourceValues[BUILDER_CMS_EDIT_CONFLICTS_KEY]) !==
+        stableValueString(sourceValues[BUILDER_CMS_EDIT_CONFLICTS_KEY])
+      ) {
+        editConflicts.push({
+          id: row.id,
+          value: JSON.stringify(nextSourceValues),
+        });
+      }
+    }
+  }
+  await writeDocumentTitles(tx, titleUpdates, args.now);
+  await writeSourceValuesJson(tx, editConflicts, args.now);
+}
+
 type PreparedPristineBuilderBodyHydration = {
   job: ContentDatabaseBodyHydrationQueueRowDb;
   sourceRow: ContentDatabaseSourceRecordRowDb;
   documentContent: string;
   content: string;
+  previousSourceValues: Record<string, DocumentPropertyValue>;
+  sourceValues: Record<string, DocumentPropertyValue>;
   sourceValuesJson: string;
   lastSourceUpdatedAt: string;
   bodyHydrationVersion: string;
@@ -2523,6 +3370,103 @@ function hydrationCaseSql<T>(
 ) {
   const cases = values.map(({ id, value }) => sql`WHEN ${id} THEN ${value}`);
   return sql<T>`CASE ${idColumn} ${sql.join(cases, sql` `)} ELSE ${fallbackColumn} END`;
+}
+
+async function writeDocumentTitles(
+  tx: ReturnType<typeof getDb>,
+  updates: Array<{ id: string; value: string }>,
+  now: string,
+) {
+  for (const batch of chunks(updates, bulkChunkSizeForColumnCount(3))) {
+    await tx
+      .update(schema.documents)
+      .set({
+        title: hydrationCaseSql(
+          schema.documents.id,
+          schema.documents.title,
+          batch,
+        ),
+        updatedAt: now,
+      })
+      .where(
+        inArray(
+          schema.documents.id,
+          batch.map((update) => update.id),
+        ),
+      );
+  }
+}
+
+async function writeSourceValuesJson(
+  tx: ReturnType<typeof getDb>,
+  updates: Array<{ id: string; value: string }>,
+  now: string,
+) {
+  for (const batch of chunks(updates, bulkChunkSizeForColumnCount(3))) {
+    await tx
+      .update(schema.contentDatabaseSourceRows)
+      .set({
+        sourceValuesJson: hydrationCaseSql(
+          schema.contentDatabaseSourceRows.id,
+          schema.contentDatabaseSourceRows.sourceValuesJson,
+          batch,
+        ),
+        updatedAt: now,
+      })
+      .where(
+        inArray(
+          schema.contentDatabaseSourceRows.id,
+          batch.map((update) => update.id),
+        ),
+      );
+  }
+}
+
+const BUILDER_BODY_HYDRATION_SOURCE_ROW_CHANGED =
+  "Skipped Builder body hydration because the source row changed during sync.";
+
+/** The source row as the job read it, so a save or refresh since then wins. */
+function builderBodyHydrationSourceRowFilter(
+  job: ContentDatabaseBodyHydrationQueueRowDb,
+  sourceRow: ContentDatabaseSourceRecordRowDb | undefined,
+) {
+  return and(
+    eq(schema.contentDatabaseSourceRows.sourceId, job.sourceId),
+    eq(schema.contentDatabaseSourceRows.databaseItemId, job.databaseItemId),
+    sourceRow
+      ? eq(
+          schema.contentDatabaseSourceRows.sourceValuesJson,
+          sourceRow.sourceValuesJson,
+        )
+      : isNull(schema.contentDatabaseSourceRows.id),
+  );
+}
+
+/** Keeps a job queued, with the reason this attempt skipped its write. */
+async function leaveBuilderBodyHydrationPending(
+  tx: Pick<ReturnType<typeof getDb>, "update">,
+  args: {
+    row: ContentDatabaseBodyHydrationQueueRowDb;
+    queueRowCas: ReturnType<typeof builderBodyHydrationQueueOwnershipFilter>;
+    now: string;
+    error: string;
+  },
+) {
+  const [stillQueued = null] = await tx
+    .update(schema.contentDatabaseBodyHydrationQueue)
+    .set({ lastError: args.error, updatedAt: args.now })
+    .where(args.queueRowCas)
+    .returning({ id: schema.contentDatabaseBodyHydrationQueue.id });
+  if (!stillQueued) return;
+  await tx
+    .update(schema.contentDatabaseItems)
+    .set({
+      bodyHydrationStatus: "pending",
+      bodyHydrationAttemptedAt: args.now,
+      bodyHydrationError: args.error,
+      updatedAt: args.now,
+    })
+    .where(eq(schema.contentDatabaseItems.id, args.row.databaseItemId));
 }
 
 function builderBodyHydrationQueueOwnershipFilter(
@@ -2587,16 +3531,13 @@ async function preparePristineBuilderBodyHydration(args: {
   const entryWithBody = await refreshBuilderBodySourceValuesFromStoredLossless(
     await withBuilderBodySourceValues({
       ...bodyEntry,
-      sourceValues: {
-        ...queuedEntry.sourceValues,
-        ...bodyEntry.sourceValues,
-      },
+      sourceValues: builderReadOverValues(
+        queuedEntry.sourceValues,
+        bodyEntry.sourceValues,
+      ),
     }),
   );
-  const nextValues = {
-    ...sourceValues,
-    ...entryWithBody.sourceValues,
-  };
+  const nextValues = builderBodyReadSourceValues(sourceValues, entryWithBody);
   const content =
     stringSourceValue(nextValues, BUILDER_CMS_BODY_CONTENT_KEY) ?? "";
   if (!content.trim()) return null;
@@ -2605,6 +3546,8 @@ async function preparePristineBuilderBodyHydration(args: {
     sourceRow,
     documentContent: documentContent ?? "",
     content,
+    previousSourceValues: sourceValues,
+    sourceValues: nextValues,
     sourceValuesJson: JSON.stringify(nextValues),
     lastSourceUpdatedAt: entryWithBody.updatedAt ?? new Date().toISOString(),
     bodyHydrationVersion: builderBodyHydrationVersion(entryWithBody),
@@ -2614,15 +3557,32 @@ async function preparePristineBuilderBodyHydration(args: {
 async function persistPristineBuilderBodyHydrationsInBulk(
   prepared: PreparedPristineBuilderBodyHydration[],
   now: string,
+  runDeadline = Number.POSITIVE_INFINITY,
 ) {
   const db = getDb();
   const persistedJobIds = new Set<string>();
   const chunkLimit = builderBodyHydrationBulkChunkLimit();
   for (const batch of chunks(prepared, chunkLimit)) {
+    if (persistedJobIds.size > 0 && Date.now() >= runDeadline) break;
     try {
       await db.transaction(async (tx) => {
         const queueOwnership = batch.map(({ job }) =>
           builderBodyHydrationQueueOwnershipFilter(job),
+        );
+        // Collections, memberships, then pages, each by id, as binding a
+        // field and saves take them; the writes below take pages first and in
+        // scan order.
+        await lockSourceCollections(
+          tx,
+          batch.map((row) => row.job.sourceId),
+        );
+        await lockExistingDatabaseMemberships(
+          tx,
+          batch.map((row) => row.job.databaseItemId),
+        );
+        await lockDocumentRows(
+          tx as unknown as ReturnType<typeof getDb>,
+          batch.map((row) => row.job.documentId),
         );
 
         const hydratedContent = hydrationCaseSql(
@@ -2633,11 +3593,29 @@ async function persistPristineBuilderBodyHydrationsInBulk(
             value: row.content,
           })),
         );
+        const legacy = await lockLegacyBodyWrites(
+          tx,
+          batch.map((row) => row.job.documentId),
+          {
+            operation: "Builder body hydration",
+            content: new Map(
+              batch.map((row) => [row.job.documentId, row.content]),
+            ),
+          },
+        ).catch((error: unknown) => {
+          // The per-row path below refuses that page's job on its own.
+          if (isUnsupportedBodyWriter(error)) {
+            throw new PristineBuilderBodyHydrationCasMiss(
+              "A Builder body hydration page takes body writes through its live copy.",
+            );
+          }
+          throw error;
+        });
         const updatedDocuments = await tx
           .update(schema.documents)
           .set({
             content: hydratedContent,
-            bodyRevision: bodyRevisionForContent(hydratedContent),
+            bodyRevision: legacy.bodyRevision(hydratedContent),
             updatedAt: now,
           })
           .where(
@@ -2656,6 +3634,14 @@ async function persistPristineBuilderBodyHydrationsInBulk(
             "Builder body hydration document changed.",
           );
         }
+        await syncPageLinksMany(
+          tx as unknown as ReturnType<typeof getDb>,
+          batch.map((row) => ({
+            documentId: row.job.documentId,
+            before: row.documentContent,
+            after: row.content,
+          })),
+        );
 
         const updatedSourceRows = await tx
           .update(schema.contentDatabaseSourceRows)
@@ -2761,6 +3747,30 @@ async function persistPristineBuilderBodyHydrationsInBulk(
             "Builder body hydration item changed.",
           );
         }
+        for (const sourceId of new Set(batch.map((row) => row.job.sourceId))) {
+          const sourceBatch = batch.filter(
+            (row) => row.job.sourceId === sourceId,
+          );
+          const [first = null] = sourceBatch;
+          if (!first) continue;
+          await writeBuilderStatusValues(tx, {
+            sourceId,
+            rows: sourceBatch.map((row) => ({
+              documentId: row.job.documentId,
+              sourceValues: row.sourceValues,
+            })),
+            now,
+          });
+          await materializeBodyReadFieldValues(tx, {
+            sourceId,
+            ownerEmail: first.job.ownerEmail,
+            rows: sourceBatch.map((row) => ({
+              documentId: row.job.documentId,
+              previousSourceValues: row.previousSourceValues,
+            })),
+            now,
+          });
+        }
       });
       for (const row of batch) persistedJobIds.add(row.job.id);
     } catch (error) {
@@ -2862,14 +3872,26 @@ export async function processBuilderBodyHydrationQueue(args: {
   preloadedJobs?: ContentDatabaseBodyHydrationQueueRowDb[];
   preloadBodies?: boolean;
   retryFailed?: boolean;
+  retryTerminal?: boolean;
+  runBudgetMs?: number;
 }) {
+  const runDeadline =
+    Date.now() + (args.runBudgetMs ?? BUILDER_BODY_HYDRATION_RUN_BUDGET_MS);
   const db = getDb();
+  const [hydrationSource] = await db
+    .select({ metadataJson: schema.contentDatabaseSources.metadataJson })
+    .from(schema.contentDatabaseSources)
+    .where(eq(schema.contentDatabaseSources.id, args.sourceId));
+  const hydrationSourceMetadata = hydrationSource
+    ? (parseObject<SourceMetadataRecord>(hydrationSource.metadataJson) ?? {})
+    : {};
   const limit = normalizeHydrationLimit(args.limit);
   const now = new Date().toISOString();
   if (args.retryFailed) {
     await reenqueueRetryableBuilderBodyHydration({
       sourceId: args.sourceId,
       documentId: args.documentId,
+      includeTerminal: args.retryTerminal,
       now,
     });
   }
@@ -2895,6 +3917,9 @@ export async function processBuilderBodyHydrationQueue(args: {
         ),
       );
   }
+  const claimLeaseCutoff = new Date(
+    Date.now() - BUILDER_BODY_HYDRATION_CLAIM_LEASE_MS,
+  ).toISOString();
   const persistedJobs = async (queryLimit: number) =>
     db
       .select()
@@ -2905,6 +3930,17 @@ export async function processBuilderBodyHydrationQueue(args: {
             isNull(schema.contentDatabaseBodyHydrationQueue.nextAttemptAt),
             lte(schema.contentDatabaseBodyHydrationQueue.nextAttemptAt, now),
           ),
+          args.preloadBodies === true
+            ? or(
+                isNull(
+                  schema.contentDatabaseBodyHydrationQueue.lastAttemptedAt,
+                ),
+                lt(
+                  schema.contentDatabaseBodyHydrationQueue.lastAttemptedAt,
+                  claimLeaseCutoff,
+                ),
+              )
+            : undefined,
           args.documentId
             ? and(
                 eq(
@@ -2933,7 +3969,10 @@ export async function processBuilderBodyHydrationQueue(args: {
           args.preloadedJobs!.filter(
             (job) =>
               job.sourceId === args.sourceId &&
-              (!job.nextAttemptAt || job.nextAttemptAt <= now),
+              (!job.nextAttemptAt || job.nextAttemptAt <= now) &&
+              (args.preloadBodies !== true ||
+                !job.lastAttemptedAt ||
+                job.lastAttemptedAt < claimLeaseCutoff),
           ),
         ).slice(0, limit);
         return persistedJobs(limit + preloadedJobs.length).then((rows) => {
@@ -2945,9 +3984,6 @@ export async function processBuilderBodyHydrationQueue(args: {
         });
       })()
     : persistedJobs(limit));
-  const claimLeaseCutoff = new Date(
-    Date.now() - BUILDER_BODY_HYDRATION_CLAIM_LEASE_MS,
-  ).toISOString();
 
   let succeeded = 0;
   let failed = 0;
@@ -3107,6 +4143,9 @@ export async function processBuilderBodyHydrationQueue(args: {
           model,
           includeBodies: true,
           limit: 10_000,
+          expectedSourceSpace: hydrationSourceMetadata.builderSpacePublicKey,
+          expectedSourceConnectionId: hydrationSourceMetadata.connectionId,
+          requireBoundOAuth: true,
         }),
       ),
     );
@@ -3144,13 +4183,23 @@ export async function processBuilderBodyHydrationQueue(args: {
   const bulkPersistedJobIds = await persistPristineBuilderBodyHydrationsInBulk(
     preparedPristineHydrations,
     now,
+    runDeadline,
   );
   succeeded += bulkPersistedJobIds.size;
+  let startedJobs = bulkPersistedJobIds.size;
+  let releasedJobs = 0;
   await processWithConcurrency(
     claimedJobs.filter((job) => !bulkPersistedJobIds.has(job.id)),
     BUILDER_BODY_HYDRATION_PROCESS_CONCURRENCY,
     async (job) => {
       const attemptNow = new Date().toISOString();
+      if (startedJobs > 0 && Date.now() >= runDeadline) {
+        if (await releaseBuilderBodyHydrationClaim(job, attemptNow)) {
+          releasedJobs += 1;
+        }
+        return;
+      }
+      startedJobs += 1;
       try {
         const delayMs = builderBodyHydrationDelayMs();
         if (delayMs > 0) await sleep(delayMs);
@@ -3159,6 +4208,8 @@ export async function processBuilderBodyHydrationQueue(args: {
           bodyHydrationVersion:
             bodyHydrationVersionByItemId.get(job.databaseItemId) ?? null,
           bodyEntry: bodyEntryById.get(job.sourceRowId) ?? null,
+          expectedSourceSpace: hydrationSourceMetadata.builderSpacePublicKey,
+          expectedSourceConnectionId: hydrationSourceMetadata.connectionId,
           documentContent: documentContentById.has(job.documentId)
             ? (documentContentById.get(job.documentId) ?? null)
             : undefined,
@@ -3251,27 +4302,83 @@ export async function processBuilderBodyHydrationQueue(args: {
       }
     },
   );
-  const [remaining] = await db
+  const leaseCutoff = new Date(
+    Date.now() - BUILDER_BODY_HYDRATION_CLAIM_LEASE_MS,
+  ).toISOString();
+  const queue = schema.contentDatabaseBodyHydrationQueue;
+  const remainingRows = await db
     .select({
       count: sql<number>`COUNT(*)`,
-      ready: sql<number>`SUM(CASE WHEN ${schema.contentDatabaseBodyHydrationQueue.lastAttemptedAt} IS NULL AND (${schema.contentDatabaseBodyHydrationQueue.nextAttemptAt} IS NULL OR ${schema.contentDatabaseBodyHydrationQueue.nextAttemptAt} <= ${now}) THEN 1 ELSE 0 END)`,
+      ready: sql<number>`SUM(CASE WHEN (${queue.lastAttemptedAt} IS NULL AND (${queue.nextAttemptAt} IS NULL OR ${queue.nextAttemptAt} <= ${now})) OR ${queue.lastAttemptedAt} < ${leaseCutoff} THEN 1 ELSE 0 END)`,
       nextAttemptAt: sql<
         string | null
-      >`MIN(CASE WHEN ${schema.contentDatabaseBodyHydrationQueue.lastAttemptedAt} IS NULL THEN ${schema.contentDatabaseBodyHydrationQueue.nextAttemptAt} END)`,
+      >`MIN(CASE WHEN ${queue.lastAttemptedAt} IS NULL THEN ${queue.nextAttemptAt} END)`,
+      oldestClaimAt: sql<
+        string | null
+      >`MIN(CASE WHEN ${queue.lastAttemptedAt} >= ${leaseCutoff} THEN ${queue.lastAttemptedAt} END)`,
     })
-    .from(schema.contentDatabaseBodyHydrationQueue)
-    .where(
-      eq(schema.contentDatabaseBodyHydrationQueue.sourceId, args.sourceId),
-    );
+    .from(queue)
+    .where(eq(queue.sourceId, args.sourceId));
+  const remaining = remainingRows.length > 0 ? remainingRows[0] : null;
   return {
     sourceId: args.sourceId,
-    processed: claimedJobs.length,
+    processed: claimedJobs.length - releasedJobs,
     succeeded,
     failed,
     remaining: Number(remaining?.count ?? 0),
     ready: Number(remaining?.ready ?? 0),
-    nextAttemptAt: remaining?.nextAttemptAt ?? null,
+    nextAttemptAt: earliestBuilderBodyHydrationAttemptAt(
+      remaining?.nextAttemptAt ?? null,
+      remaining?.oldestClaimAt ?? null,
+    ),
   };
+}
+
+function earliestBuilderBodyHydrationAttemptAt(
+  nextAttemptAt: string | null,
+  oldestClaimAt: string | null,
+) {
+  const claimLapsesAt = oldestClaimAt
+    ? Date.parse(oldestClaimAt) + BUILDER_BODY_HYDRATION_CLAIM_LEASE_MS
+    : Number.NaN;
+  if (!Number.isFinite(claimLapsesAt)) return nextAttemptAt;
+  const lapse = new Date(claimLapsesAt).toISOString();
+  return nextAttemptAt && nextAttemptAt < lapse ? nextAttemptAt : lapse;
+}
+
+async function releaseBuilderBodyHydrationClaim(
+  job: ContentDatabaseBodyHydrationQueueRowDb,
+  now: string,
+) {
+  const db = getDb();
+  const released = await db
+    .update(schema.contentDatabaseBodyHydrationQueue)
+    .set({
+      attempts: Math.max(0, job.attempts - 1),
+      lastAttemptedAt: null,
+      updatedAt: now,
+    })
+    .where(builderBodyHydrationQueueOwnershipFilter(job))
+    .returning({ id: schema.contentDatabaseBodyHydrationQueue.id });
+  if (released.length === 0) return false;
+  const queue = schema.contentDatabaseBodyHydrationQueue;
+  await db
+    .update(schema.contentDatabaseItems)
+    .set({ bodyHydrationStatus: "pending", updatedAt: now })
+    .where(
+      and(
+        eq(schema.contentDatabaseItems.id, job.databaseItemId),
+        eq(schema.contentDatabaseItems.bodyHydrationStatus, "hydrating"),
+        inArray(
+          schema.contentDatabaseItems.id,
+          db
+            .select({ id: queue.databaseItemId })
+            .from(queue)
+            .where(and(eq(queue.id, job.id), isNull(queue.lastAttemptedAt))),
+        ),
+      ),
+    );
+  return true;
 }
 
 export async function withBuilderBodySourceValues(
@@ -3302,19 +4409,80 @@ export async function withBuilderBodiesSourceValues(
   );
 }
 
+type BuilderBodyConversion = {
+  blocksJson: string | null;
+  blocksHash: string | null;
+  warnings: string[];
+};
+
+const BUILDER_BODY_CONVERSION_CACHE_LIMIT = 100;
+const builderBodyConversionCache = new Map<string, BuilderBodyConversion>();
+
+async function convertBuilderBodyCached(
+  inputs: {
+    localContent: string;
+    losslessContent: string | null;
+    sidecars: Record<string, string>;
+    mergeReadableBaseline: boolean;
+  },
+  convert: () => Promise<{ blocks: unknown[] | null; warnings: string[] }>,
+): Promise<BuilderBodyConversion> {
+  const key = createHash("sha256")
+    .update(
+      stableValueString([
+        inputs.mergeReadableBaseline,
+        inputs.localContent,
+        inputs.losslessContent,
+        inputs.sidecars,
+      ]),
+    )
+    .digest("hex");
+  const cached = builderBodyConversionCache.get(key);
+  if (cached) {
+    builderBodyConversionCache.delete(key);
+    builderBodyConversionCache.set(key, cached);
+    return cached;
+  }
+  const converted = await convert();
+  const conversion: BuilderBodyConversion = converted.blocks
+    ? {
+        blocksJson: JSON.stringify(converted.blocks),
+        blocksHash: builderBlocksHash(converted.blocks),
+        warnings: converted.warnings,
+      }
+    : { blocksJson: null, blocksHash: null, warnings: converted.warnings };
+  builderBodyConversionCache.set(key, conversion);
+  if (builderBodyConversionCache.size > BUILDER_BODY_CONVERSION_CACHE_LIMIT) {
+    const oldest = builderBodyConversionCache.keys().next().value;
+    if (oldest !== undefined) builderBodyConversionCache.delete(oldest);
+  }
+  return conversion;
+}
+
 export async function builderBodyChangeForLocalContent(args: {
-  row: Pick<ContentDatabaseSourceRecordRowDb, "sourceValuesJson">;
+  row: Pick<
+    ContentDatabaseSourceRecordRowDb,
+    "documentId" | "sourceValuesJson"
+  >;
   localContent: string | null | undefined;
   usesCurrentHydrationCodec?: boolean;
+  /**
+   * Compare against Builder's live body instead of the row's, which holds
+   * the body Content saved over it. Only its hash is kept, so the body is
+   * converted and compared by hash.
+   */
+  liveBaseline?: { blocksHash: string | null; bodyEmpty: boolean } | null;
+  comparison?: "text" | "blocks";
+  onNeedsBlocks?: () => void;
 }): Promise<ContentDatabaseSourceBodyChange | null> {
   const sourceValues =
     parseObject<Record<string, DocumentPropertyValue>>(
       args.row.sourceValuesJson,
     ) ?? {};
-  const currentHash = stringSourceValue(
-    sourceValues,
-    BUILDER_CMS_BODY_BLOCKS_HASH_KEY,
-  );
+  const liveBaseline = args.liveBaseline ?? null;
+  const currentHash = liveBaseline
+    ? liveBaseline.blocksHash
+    : stringSourceValue(sourceValues, BUILDER_CMS_BODY_BLOCKS_HASH_KEY);
   const currentContent = stringSourceValue(
     sourceValues,
     BUILDER_CMS_BODY_CONTENT_KEY,
@@ -3326,13 +4494,32 @@ export async function builderBodyChangeForLocalContent(args: {
   const sidecarsJson =
     stringSourceValue(sourceValues, BUILDER_CMS_BODY_SIDECARS_KEY) ?? "{}";
   const localContent = args.localContent ?? "";
-  if (!currentHash && !currentContent && !localContent.trim()) return null;
-  if (!currentContent?.trim() && !losslessContent?.trim()) return null;
+  // Over a live baseline, Content saved this body, so an empty one clears
+  // Builder's unless Builder's body was known to be empty too.
+  if (
+    liveBaseline
+      ? liveBaseline.bodyEmpty && !localContent.trim()
+      : !currentHash && !currentContent && !localContent.trim()
+  ) {
+    return null;
+  }
+  // A row with no stored body has an unknown baseline, unless the body is
+  // known to be empty or Builder's live body is the baseline.
+  if (
+    !liveBaseline &&
+    !currentContent?.trim() &&
+    !losslessContent?.trim() &&
+    !builderCmsBodyKnownEmpty(sourceValues)
+  ) {
+    return null;
+  }
   const usesCurrentMediaConverter =
     builderBodyUsesCurrentMediaConverter(localContent);
   const normalizedLocalContent =
     normalizeBuilderBodyBaselineContent(localContent);
+  const comparesStoredContent = !liveBaseline;
   if (
+    comparesStoredContent &&
     args.usesCurrentHydrationCodec &&
     normalizedLocalContent &&
     normalizedLocalContent ===
@@ -3341,6 +4528,7 @@ export async function builderBodyChangeForLocalContent(args: {
     return null;
   }
   if (
+    comparesStoredContent &&
     !usesCurrentMediaConverter &&
     normalizedLocalContent &&
     normalizedLocalContent ===
@@ -3349,12 +4537,45 @@ export async function builderBodyChangeForLocalContent(args: {
     return null;
   }
   if (
+    comparesStoredContent &&
     !usesCurrentMediaConverter &&
     normalizedLocalContent &&
     normalizedLocalContent ===
       normalizeBuilderBodyBaselineContent(losslessContent)
   ) {
     return null;
+  }
+  const currentBodyExcerpt = liveBaseline ? null : bodyExcerpt(currentContent);
+  const emptyBaseline: Pick<ContentDatabaseSourceBodyChange, "currentEmpty"> =
+    !liveBaseline && !currentHash && builderCmsBodyKnownEmpty(sourceValues)
+      ? { currentEmpty: true }
+      : {};
+
+  if (args.comparison === "text") {
+    args.onNeedsBlocks?.();
+    if (
+      liveBaseline ||
+      (normalizedLocalContent &&
+        (normalizedLocalContent ===
+          normalizeBuilderBodyBaselineContent(currentContent) ||
+          normalizedLocalContent ===
+            normalizeBuilderBodyBaselineContent(losslessContent)))
+    ) {
+      return null;
+    }
+    return {
+      summary: "Builder body changed.",
+      currentExcerpt: currentBodyExcerpt,
+      proposedExcerpt: bodyExcerpt(localContent),
+      currentHash,
+      proposedHash: null,
+      proposedContent: localContent,
+      proposedBlocksJson: null,
+      sidecarsJson,
+      warnings: [],
+      textOnly: true,
+      ...emptyBaseline,
+    };
   }
 
   let sidecars: Record<string, string> = {};
@@ -3371,33 +4592,41 @@ export async function builderBodyChangeForLocalContent(args: {
     sidecars = {};
   }
 
+  const builderContent = await withPublishedInteractiveHtmlLinks(
+    args.row.documentId,
+    localContent,
+  );
   try {
     const canMergeReadableBaseline =
       !!losslessContent &&
       !localContent.includes("<Builder") &&
       (args.usesCurrentHydrationCodec || !usesCurrentMediaConverter);
-    const proposed = !canMergeReadableBaseline
-      ? {
-          blocks: await builderMdxBodyToBuilderBlocks(
-            normalizeUnsourcedBuilderCreateMdx(localContent),
-            sidecars,
-          ),
-          warnings: [] as string[],
-        }
-      : canMergeReadableBaseline
-        ? await builderReadableBodyToBuilderBlocks({
-            localContent,
-            losslessContent,
-            sidecars,
-          })
-        : {
-            blocks: await builderMdxBodyToBuilderBlocks(localContent, sidecars),
-            warnings: [] as string[],
-          };
-    if (!proposed.blocks) {
+    const proposed = await convertBuilderBodyCached(
+      {
+        localContent: builderContent,
+        losslessContent: canMergeReadableBaseline ? losslessContent : null,
+        sidecars,
+        mergeReadableBaseline: canMergeReadableBaseline,
+      },
+      async () =>
+        canMergeReadableBaseline
+          ? builderReadableBodyToBuilderBlocks({
+              localContent: builderContent,
+              losslessContent,
+              sidecars,
+            })
+          : {
+              blocks: await builderMdxBodyToBuilderBlocks(
+                normalizeUnsourcedBuilderCreateMdx(builderContent),
+                sidecars,
+              ),
+              warnings: [] as string[],
+            },
+    );
+    if (!proposed.blocksJson) {
       return {
         summary: "Builder body blocks changed, but need attention before push.",
-        currentExcerpt: bodyExcerpt(currentContent),
+        currentExcerpt: currentBodyExcerpt,
         proposedExcerpt: bodyExcerpt(localContent),
         currentHash,
         proposedHash: null,
@@ -3407,19 +4636,19 @@ export async function builderBodyChangeForLocalContent(args: {
         warnings: proposed.warnings,
       };
     }
-    const proposedBlocks = proposed.blocks;
-    const proposedHash = builderBlocksHash(proposedBlocks);
+    const proposedHash = proposed.blocksHash;
     if (currentHash && proposedHash === currentHash) return null;
     return {
       summary: "Builder body blocks changed.",
-      currentExcerpt: bodyExcerpt(currentContent),
+      currentExcerpt: currentBodyExcerpt,
       proposedExcerpt: bodyExcerpt(localContent),
       currentHash,
       proposedHash,
       proposedContent: localContent,
-      proposedBlocksJson: JSON.stringify(proposedBlocks),
+      proposedBlocksJson: proposed.blocksJson,
       sidecarsJson,
       warnings: proposed.warnings,
+      ...emptyBaseline,
     };
   } catch (error) {
     const message =
@@ -3428,7 +4657,7 @@ export async function builderBodyChangeForLocalContent(args: {
         : "Builder body could not be converted.";
     return {
       summary: "Builder body blocks changed, but need attention before push.",
-      currentExcerpt: bodyExcerpt(currentContent),
+      currentExcerpt: currentBodyExcerpt,
       proposedExcerpt: bodyExcerpt(localContent),
       currentHash,
       proposedHash: null,
@@ -3447,25 +4676,81 @@ function htmlMediaAttribute(tag: string, name: string) {
   return match?.[1] ?? match?.[2] ?? null;
 }
 
+function normalizeUnsourcedBuilderCreateProseImages(prose: string) {
+  return prose.replace(
+    /(`+)(?:(?!\n[ \t]*\n)[\s\S])*?\1|<img\b[^>]*\/?\s*>/gi,
+    (tag) => {
+      if (tag.startsWith("`")) return tag;
+      const src = htmlMediaAttribute(tag, "src");
+      if (!src) return tag;
+      const alt = htmlMediaAttribute(tag, "alt") ?? "";
+      return `![${alt.replace(/]/g, "\\]")}](${src.replace(/\)/g, "%29")})`;
+    },
+  );
+}
+
 function normalizeUnsourcedBuilderCreateMdx(content: string) {
-  return content.replace(/<img\b[^>]*\/?\s*>/gi, (tag) => {
-    const src = htmlMediaAttribute(tag, "src");
-    if (!src) return tag;
-    const alt = htmlMediaAttribute(tag, "alt") ?? "";
-    return `![${alt.replace(/]/g, "\\]")}](${src.replace(/\)/g, "%29")})`;
-  });
+  const output: string[] = [];
+  let prose: string[] = [];
+  let fence: { mark: string; length: number } | null = null;
+  const flushProse = () => {
+    if (!prose.length) return;
+    output.push(normalizeUnsourcedBuilderCreateProseImages(prose.join("\n")));
+    prose = [];
+  };
+  for (const line of content.split("\n")) {
+    const marker = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
+    if (fence) {
+      output.push(line);
+      if (
+        marker?.charAt(0) === fence.mark &&
+        marker.length >= fence.length &&
+        line.trim() === marker
+      ) {
+        fence = null;
+      }
+    } else if (marker) {
+      flushProse();
+      output.push(line);
+      fence = { mark: marker.charAt(0), length: marker.length };
+    } else {
+      prose.push(line);
+    }
+  }
+  flushProse();
+  return output.join("\n");
 }
 
 export async function builderBodyChangeForUnsourcedLocalCreate(args: {
+  documentId: string;
   localContent: string | null | undefined;
+  comparison?: "text" | "blocks";
+  onNeedsBlocks?: () => void;
 }): Promise<ContentDatabaseSourceBodyChange | null> {
   const localContent = args.localContent ?? "";
   if (!localContent.trim()) return null;
   const sidecarsJson = "{}";
+  if (args.comparison === "text") {
+    args.onNeedsBlocks?.();
+    return {
+      summary: "Builder draft body ready to create.",
+      currentExcerpt: null,
+      proposedExcerpt: bodyExcerpt(localContent),
+      currentHash: null,
+      proposedHash: null,
+      proposedContent: localContent,
+      proposedBlocksJson: null,
+      sidecarsJson,
+      warnings: [],
+      textOnly: true,
+    };
+  }
 
   try {
     const blocks = await builderMdxBodyToBuilderBlocks(
-      normalizeUnsourcedBuilderCreateMdx(localContent),
+      normalizeUnsourcedBuilderCreateMdx(
+        await withPublishedInteractiveHtmlLinks(args.documentId, localContent),
+      ),
       {},
     );
     return {
@@ -3498,7 +4783,28 @@ export async function builderBodyChangeForUnsourcedLocalCreate(args: {
   }
 }
 
+function builderBodyDiffersFromStored(
+  row: { sourceValuesJson: string },
+  localContent: string | null | undefined,
+) {
+  const sourceValues =
+    parseObject<Record<string, DocumentPropertyValue>>(row.sourceValuesJson) ??
+    {};
+  const local = normalizeBuilderBodyBaselineContent(localContent);
+  const lossless = normalizeBuilderBodyBaselineContent(
+    stringSourceValue(sourceValues, BUILDER_CMS_BODY_LOSSLESS_CONTENT_KEY),
+  );
+  return (
+    local !==
+      normalizeBuilderBodyBaselineContent(
+        stringSourceValue(sourceValues, BUILDER_CMS_BODY_CONTENT_KEY),
+      ) &&
+    (!lossless || local !== lossless)
+  );
+}
+
 export async function builderBodyChangeForSourceSnapshotDocument(args: {
+  documentId: string;
   row?: {
     documentId: string;
     sourceRowId: string;
@@ -3510,27 +4816,60 @@ export async function builderBodyChangeForSourceSnapshotDocument(args: {
   bodyHydrationVersion?: string | null;
   allowUnsourcedCreate: boolean;
   localContent: string | null | undefined;
+  liveBaseline?: { blocksHash: string | null; bodyEmpty: boolean } | null;
+  comparison?: "text" | "blocks";
+  onNeedsBlocks?: () => void;
+  onBodyUnread?: () => void;
 }): Promise<ContentDatabaseSourceBodyChange | null> {
   if (args.row) {
     const identity = builderCmsSourceRowIdentityState({ row: args.row });
     if (identity.isSyntheticFixture) {
       return builderBodyChangeForUnsourcedLocalCreate({
+        documentId: args.documentId,
         localContent: args.localContent,
+        comparison: args.comparison,
+        onNeedsBlocks: args.onNeedsBlocks,
       });
     }
-    if (!args.isHydrated) return null;
+    if (!args.isHydrated) {
+      if (builderBodyDiffersFromStored(args.row, args.localContent)) {
+        args.onBodyUnread?.();
+      }
+      return null;
+    }
     return builderBodyChangeForLocalContent({
       row: args.row,
       localContent: args.localContent,
       usesCurrentHydrationCodec:
         Boolean(args.bodyHydrationVersion) &&
         !builderBodyHydrationIsCodecMigration(args.bodyHydrationVersion),
+      liveBaseline: args.liveBaseline,
+      comparison: args.comparison,
+      onNeedsBlocks: args.onNeedsBlocks,
     });
   }
   if (!args.allowUnsourcedCreate) return null;
   return builderBodyChangeForUnsourcedLocalCreate({
+    documentId: args.documentId,
     localContent: args.localContent,
+    comparison: args.comparison,
+    onNeedsBlocks: args.onNeedsBlocks,
   });
+}
+
+function sameCancelledBodyChange(
+  stored: ContentDatabaseSourceBodyChange | null | undefined,
+  candidate: ContentDatabaseSourceBodyChange | null | undefined,
+) {
+  if (candidate?.textOnly) {
+    return (
+      !!stored &&
+      (stored.proposedContent ?? null) ===
+        (candidate.proposedContent ?? null) &&
+      (stored.currentHash ?? null) === (candidate.currentHash ?? null)
+    );
+  }
+  return stableValueString(stored) === stableValueString(candidate);
 }
 
 export function buildBuilderLocalOutboundChangeSets(args: {
@@ -3590,17 +4929,19 @@ export function buildBuilderLocalOutboundChangeSets(args: {
         stored.pushMode === candidate.pushMode &&
         stableValueString(stored.fieldChanges) ===
           stableValueString(candidate.fieldChanges) &&
-        stableValueString(stored.bodyChange) ===
-          stableValueString(candidate.bodyChange),
+        sameCancelledBodyChange(stored.bodyChange, candidate.bodyChange),
     );
 
+  const storedChangeSetIds = new Set(
+    args.storedChangeSets.map((stored) => stored.id),
+  );
   const withUniqueReviewIdentity = (
     candidate: ContentDatabaseSourceChangeSet,
   ): ContentDatabaseSourceChangeSet =>
-    args.storedChangeSets.some((stored) => stored.id === candidate.id)
+    storedChangeSetIds.has(candidate.id)
       ? {
           ...candidate,
-          id: reviewedBuilderChangeSetRevisionId(candidate),
+          id: unusedBuilderChangeSetRevisionId(candidate, storedChangeSetIds),
         }
       : candidate;
 
@@ -3684,15 +5025,18 @@ export function buildBuilderLocalOutboundChangeSets(args: {
       continue;
     }
 
-    const rowSourceValues =
+    const stagedTransition = stagedPublicationTransitionForRow({
+      source: args.source,
+      row,
+    });
+    const storedSourceValues =
       parseObject<Record<string, DocumentPropertyValue>>(
         row.sourceValuesJson,
       ) ?? {};
-    const sourceTitleValue = rowSourceValues["data.title"];
-    const sourceTitle =
-      typeof sourceTitleValue === "string" && sourceTitleValue.trim()
-        ? sourceTitleValue.trim()
-        : row.sourceDisplayKey.trim();
+    const rowSourceValues = stagedTransition
+      ? builderCmsLiveBaselineValues(storedSourceValues)
+      : storedSourceValues;
+    const sourceTitle = builderRowTitle(rowSourceValues, row.sourceDisplayKey);
     const localTitle = args.documentTitleById.get(row.documentId)?.trim() ?? "";
     const fieldChanges: ContentDatabaseSourceFieldChange[] = [];
     if (localTitle && localTitle !== sourceTitle) {
@@ -3711,16 +5055,14 @@ export function buildBuilderLocalOutboundChangeSets(args: {
         if (!rowLocalValues.has(field.localFieldKey)) continue;
         const localValue = rowLocalValues.get(field.localFieldKey);
         const baseValue = rowSourceValues[field.sourceFieldKey];
-        const comparisonBaseValue =
-          field.sourceFieldType?.trim().toLowerCase() === "reference"
-            ? (rowSourceValues[
-                builderReferenceIdSourceValueKey(field.sourceFieldKey)
-              ] ?? baseValue)
-            : baseValue;
         if (
           sameMappedSourceFieldValue(
             localValue,
-            comparisonBaseValue,
+            builderSourceFieldComparisonValue(
+              field,
+              rowSourceValues,
+              localValue,
+            ),
             field.propertyType,
             field.propertyOptions,
           )
@@ -3744,20 +5086,21 @@ export function buildBuilderLocalOutboundChangeSets(args: {
       }
     }
     const bodyChange = args.bodyChangeByDocumentId?.get(row.documentId) ?? null;
-    if (fieldChanges.length === 0 && !bodyChange) continue;
-    const matchesStoredChange = args.storedChangeSets.some((changeSet) => {
-      if (
-        changeSet.direction !== "outbound" ||
-        changeSet.documentId !== row.documentId ||
-        changeSet.pushMode !== "autosave" ||
-        changeSet.state === "rejected" ||
-        changeSet.state === "applied"
-      ) {
-        return false;
-      }
-      return (
-        changeSet.fieldChanges.some((stored) =>
-          fieldChanges.some((change) => {
+    const transitionOnly = fieldChanges.length === 0 && !bodyChange;
+    if (transitionOnly && !stagedTransition) continue;
+    const openChangeSets = args.storedChangeSets.filter(
+      (changeSet) =>
+        changeSet.direction === "outbound" &&
+        changeSet.documentId === row.documentId &&
+        changeSet.pushMode === "autosave" &&
+        changeSet.state !== "rejected" &&
+        changeSet.state !== "applied",
+    );
+    if (transitionOnly && openChangeSets.length > 0) continue;
+    const pendingFieldChanges = fieldChanges.filter(
+      (change) =>
+        !openChangeSets.some((changeSet) =>
+          changeSet.fieldChanges.some((stored) => {
             if (change.localFieldKey !== stored.localFieldKey) return false;
             const writableField = args.writableFields?.find(
               (field) => field.localFieldKey === change.localFieldKey,
@@ -3776,11 +5119,20 @@ export function buildBuilderLocalOutboundChangeSets(args: {
               sameStoredValue(change.proposedValue, stored.proposedValue)
             );
           }),
-        ) ||
-        (!!bodyChange && !!changeSet.bodyChange)
-      );
-    });
-    if (matchesStoredChange) continue;
+        ),
+    );
+    const pendingBodyChange = openChangeSets.some(
+      (changeSet) => changeSet.bodyChange,
+    )
+      ? null
+      : bodyChange;
+    if (
+      !transitionOnly &&
+      pendingFieldChanges.length === 0 &&
+      !pendingBodyChange
+    ) {
+      continue;
+    }
 
     const now = new Date().toISOString();
     const displayTitle = localTitle || sourceTitle;
@@ -3788,25 +5140,27 @@ export function buildBuilderLocalOutboundChangeSets(args: {
       id: `local-pending-${row.id}-change`,
       databaseItemId: row.databaseItemId,
       documentId: row.documentId,
-      kind:
-        bodyChange && fieldChanges.length === 0
+      kind: transitionOnly
+        ? "metadata_update"
+        : pendingBodyChange && pendingFieldChanges.length === 0
           ? "body_update"
           : "field_update",
       direction: "outbound",
       state: "pending_push",
       pushMode: "autosave",
       localOnly: true,
-      summary:
-        bodyChange && fieldChanges.length === 0
+      summary: transitionOnly
+        ? `Pending local Builder CMS ${stagedTransition} for "${displayTitle}".`
+        : pendingBodyChange && pendingFieldChanges.length === 0
           ? `Pending local Builder CMS body change for "${displayTitle}".`
-          : fieldChanges.length === 1 &&
-              fieldChanges[0]?.localFieldKey === "title"
+          : pendingFieldChanges.length === 1 &&
+              pendingFieldChanges[0]?.localFieldKey === "title"
             ? `Pending local Builder CMS title change for "${localTitle}".`
             : `Pending local Builder CMS changes for "${displayTitle}".`,
-      fieldChanges,
-      bodyChange,
+      fieldChanges: pendingFieldChanges,
+      bodyChange: pendingBodyChange,
       riskLevel: "low",
-      riskReasons: bodyChange ? ["body diff"] : ["single field diff"],
+      riskReasons: pendingBodyChange ? ["body diff"] : ["single field diff"],
       conflictState: "none",
       reviewEvents: [],
       executions: [],
@@ -3980,10 +5334,22 @@ export async function getContentDatabaseSourceSnapshotById(
   });
 }
 
+export type BuilderReviewBodyComparisonOptions = {
+  builderBodyComparison?: "text" | "blocks";
+  blocksCheckDocumentIds?: Set<string>;
+  unreadBodies?: Map<string, BuilderUnreadBody>;
+};
+
+export interface BuilderUnreadBody {
+  failed: boolean;
+  error: string | null;
+}
+
 export async function getContentDatabaseSourceSnapshotForWrite(
   database: ContentDatabaseRow | ContentDatabase,
   sourceId?: string | null,
   documentIds?: string[],
+  comparison: BuilderReviewBodyComparisonOptions = {},
 ): Promise<ContentDatabaseSource | null> {
   const db = getDb();
   if (sourceId) {
@@ -4000,6 +5366,8 @@ export async function getContentDatabaseSourceSnapshotForWrite(
       ? loadSourceSnapshot(source, database, {
           includeHeavyBuilderBodyValues: true,
           documentIds,
+          hydrateExecutionPayloads: documentIds !== undefined,
+          ...comparison,
         })
       : null;
   }
@@ -4015,6 +5383,8 @@ export async function getContentDatabaseSourceSnapshotForWrite(
     ? loadSourceSnapshot(source, database, {
         includeHeavyBuilderBodyValues: true,
         documentIds,
+        hydrateExecutionPayloads: documentIds !== undefined,
+        ...comparison,
       })
     : null;
 }
@@ -4046,6 +5416,7 @@ export function builderReviewSourceValueTextProjection(
 async function findBuilderReviewBodyCandidateDocumentIds(args: {
   database: ContentDatabaseRow | ContentDatabase;
   source: ContentDatabaseSourceRowDb;
+  limit?: number;
 }) {
   const sourceRows = schema.contentDatabaseSourceRows;
   const items = schema.contentDatabaseItems;
@@ -4068,10 +5439,9 @@ async function findBuilderReviewBodyCandidateDocumentIds(args: {
       eq(sourceRows.provenance, BUILDER_CMS_FIXTURE_ROW_PROVENANCE),
     ),
   );
-  const rows = await getDb()
-    .select({
-      documentId: sourceRows.documentId,
-    })
+  const codecSuffix = `:${BUILDER_BODY_HYDRATION_CODEC_VERSION}`;
+  const query = getDb()
+    .select({ documentId: sourceRows.documentId })
     .from(sourceRows)
     .innerJoin(
       items,
@@ -4098,24 +5468,24 @@ async function findBuilderReviewBodyCandidateDocumentIds(args: {
             or(localContentDiffers, usesCurrentMediaConverter),
           ),
         ),
+        or(
+          isSyntheticFixture,
+          localContentDiffers,
+          isNull(items.bodyHydrationVersion),
+          sql<boolean>`RIGHT(${items.bodyHydrationVersion}, CHAR_LENGTH(${codecSuffix})) <> ${codecSuffix}`,
+        ),
       ),
-    );
+    )
+    .orderBy(asc(sourceRows.createdAt));
+  const rows =
+    args.limit === undefined ? await query : await query.limit(args.limit);
   return rows.map((row) => row.documentId);
 }
 
-export async function getContentDatabaseSourceSnapshotForReview(
+async function builderReviewSource(
   database: ContentDatabaseRow | ContentDatabase,
   sourceId?: string | null,
-  documentIds?: string[],
-): Promise<ContentDatabaseSource | null> {
-  if (documentIds?.length) {
-    return getContentDatabaseSourceSnapshotForWrite(
-      database,
-      sourceId,
-      documentIds,
-    );
-  }
-
+): Promise<ContentDatabaseSourceRowDb | undefined> {
   const db = getDb();
   const [source] = sourceId
     ? await db
@@ -4135,48 +5505,153 @@ export async function getContentDatabaseSourceSnapshotForReview(
           asc(schema.contentDatabaseSources.createdAt),
           asc(schema.contentDatabaseSources.id),
         );
+  return source;
+}
+
+export function isReviewableBuilderChangeSet(changeSet: {
+  direction: string;
+  state: string;
+}) {
+  return (
+    changeSet.direction === "outbound" &&
+    (changeSet.state === "pending_push" ||
+      changeSet.state === "staged_revision" ||
+      changeSet.state === "approved")
+  );
+}
+
+export async function builderReviewFirstDocumentIds(
+  database: ContentDatabaseRow | ContentDatabase,
+  sourceId: string | null | undefined,
+  limit: number,
+): Promise<{
+  sourceId: string;
+  sourceTable: string;
+  sourceType: ContentDatabaseSourceType;
+  documentIds: string[];
+} | null> {
+  const source = await builderReviewSource(database, sourceId);
+  if (!source) return null;
+  const found = {
+    sourceId: source.id,
+    sourceTable: source.sourceTable,
+    sourceType: normalizeSourceType(source.sourceType),
+  };
+  const changeSets = await getDb()
+    .select({
+      documentId: schema.contentDatabaseSourceChangeSets.documentId,
+      direction: schema.contentDatabaseSourceChangeSets.direction,
+      state: schema.contentDatabaseSourceChangeSets.state,
+    })
+    .from(schema.contentDatabaseSourceChangeSets)
+    .where(eq(schema.contentDatabaseSourceChangeSets.sourceId, source.id));
+  if (changeSets.some(isReviewableBuilderChangeSet)) {
+    return { ...found, documentIds: [] };
+  }
+  const rejected = new Set(
+    changeSets.flatMap((changeSet) =>
+      changeSet.state === "rejected" && changeSet.documentId
+        ? [changeSet.documentId]
+        : [],
+    ),
+  );
+  const bodyDocumentIds = [
+    ...new Set(
+      await findBuilderReviewBodyCandidateDocumentIds({
+        database,
+        source,
+        limit: limit + rejected.size,
+      }),
+    ),
+  ];
+  return {
+    ...found,
+    documentIds: [
+      ...bodyDocumentIds.filter((documentId) => !rejected.has(documentId)),
+      ...bodyDocumentIds.filter((documentId) => rejected.has(documentId)),
+    ].slice(0, limit),
+  };
+}
+
+export async function builderReviewDocumentScope(
+  database: ContentDatabaseRow | ContentDatabase,
+  sourceId?: string | null,
+): Promise<{
+  source: ContentDatabaseSourceRowDb;
+  lightweight: ContentDatabaseSource;
+  reviewableChangeSetIds: string[];
+  documentIds: string[] | null;
+} | null> {
+  const source = await builderReviewSource(database, sourceId);
   if (!source) return null;
 
   const lightweight = await loadSourceSnapshot(source, database, {
     includeHeavyBuilderBodyValues: false,
   });
   const reviewableChanges = lightweight.changeSets.filter(
-    (changeSet) =>
-      changeSet.direction === "outbound" &&
-      (changeSet.state === "pending_push" ||
-        changeSet.state === "staged_revision" ||
-        changeSet.state === "approved"),
+    isReviewableBuilderChangeSet,
+  );
+  const reviewableChangeSetIds = reviewableChanges.map(
+    (changeSet) => changeSet.id,
   );
   const knownReviewDocumentIds = knownBuilderReviewDocumentIds(
     reviewableChanges,
     100,
   );
   if (knownReviewDocumentIds) {
-    return loadSourceSnapshot(source, database, {
-      includeHeavyBuilderBodyValues: true,
+    return {
+      source,
+      lightweight,
+      reviewableChangeSetIds,
       documentIds: knownReviewDocumentIds,
-    });
+    };
   }
   if (reviewableChanges.some((changeSet) => !changeSet.documentId)) {
-    return loadSourceSnapshot(source, database, {
-      includeHeavyBuilderBodyValues: true,
-    });
+    return { source, lightweight, reviewableChangeSetIds, documentIds: null };
   }
-  const candidateDocumentIds = new Set(
-    reviewableChanges.flatMap((changeSet) =>
+  const candidateDocumentIds = new Set([
+    ...reviewableChanges.flatMap((changeSet) =>
       changeSet.documentId ? [changeSet.documentId] : [],
     ),
-  );
-  for (const documentId of await findBuilderReviewBodyCandidateDocumentIds({
-    database,
+    ...(await findBuilderReviewBodyCandidateDocumentIds({ database, source })),
+  ]);
+  return {
     source,
-  })) {
-    candidateDocumentIds.add(documentId);
-  }
-  if (candidateDocumentIds.size === 0) return lightweight;
-  return loadSourceSnapshot(source, database, {
-    includeHeavyBuilderBodyValues: true,
+    lightweight,
+    reviewableChangeSetIds,
     documentIds: [...candidateDocumentIds],
+  };
+}
+
+export async function getContentDatabaseSourceSnapshotForReview(
+  database: ContentDatabaseRow | ContentDatabase,
+  sourceId?: string | null,
+  documentIds?: string[],
+  comparison: BuilderReviewBodyComparisonOptions = {},
+): Promise<ContentDatabaseSource | null> {
+  if (documentIds?.length) {
+    return getContentDatabaseSourceSnapshotForWrite(
+      database,
+      sourceId,
+      documentIds,
+      comparison,
+    );
+  }
+
+  const scope = await builderReviewDocumentScope(database, sourceId);
+  if (!scope) return null;
+  if (scope.documentIds === null) {
+    return loadSourceSnapshot(scope.source, database, {
+      includeHeavyBuilderBodyValues: true,
+      hydrateExecutionPayloadsForChangeSetIds: scope.reviewableChangeSetIds,
+      ...comparison,
+    });
+  }
+  if (scope.documentIds.length === 0) return scope.lightweight;
+  return loadSourceSnapshot(scope.source, database, {
+    includeHeavyBuilderBodyValues: true,
+    documentIds: scope.documentIds,
+    ...comparison,
   });
 }
 
@@ -4257,6 +5732,7 @@ async function readSourceSnapshotRowsOnce(args: {
           id: schema.contentDatabaseItems.id,
           documentId: schema.contentDatabaseItems.documentId,
           bodyHydrationStatus: schema.contentDatabaseItems.bodyHydrationStatus,
+          bodyHydrationError: schema.contentDatabaseItems.bodyHydrationError,
           bodyHydrationVersion:
             schema.contentDatabaseItems.bodyHydrationVersion,
         })
@@ -4428,10 +5904,102 @@ async function loadSourceSnapshotRowsOptimistically(args: {
   };
 }
 
+async function hydrateSnapshotExecutionRow(
+  row: ContentDatabaseSourceExecutionRowDb,
+): Promise<ContentDatabaseSourceExecutionRowDb> {
+  const read = (current: ContentDatabaseSourceExecutionRowDb) =>
+    readBuilderExecutionPayload({
+      payloadJson: current.payloadJson,
+      binding: {
+        ownerEmail: current.ownerEmail,
+        sourceId: current.sourceId,
+        changeSetId: current.changeSetId,
+        executionId: current.id,
+        idempotencyKey: current.idempotencyKey,
+      },
+    });
+  try {
+    return { ...row, payloadJson: JSON.stringify(await read(row)) };
+  } catch (error) {
+    // Each execution state change stores a new payload blob and deletes the
+    // previous one after commit, so a row read just before that commit can
+    // name a deleted blob. Only a row that has since moved may be re-read.
+    const [current] = await getDb()
+      .select()
+      .from(schema.contentDatabaseSourceExecutions)
+      .where(eq(schema.contentDatabaseSourceExecutions.id, row.id))
+      .limit(1);
+    if (!current || current.payloadJson === row.payloadJson) throw error;
+    return { ...current, payloadJson: JSON.stringify(await read(current)) };
+  }
+}
+
+const SNAPSHOT_EXECUTION_HYDRATION_CONCURRENCY = 4;
+
+export function latestSnapshotExecutionIds(
+  rows: Array<{ id: string; changeSetId: string }>,
+) {
+  const latestIds = new Map<string, string>();
+  for (const row of rows) latestIds.set(row.changeSetId, row.id);
+  return new Set(latestIds.values());
+}
+
+export async function hydrateSnapshotExecutionRows(
+  rows: ContentDatabaseSourceExecutionRowDb[],
+  hydrate: (
+    row: ContentDatabaseSourceExecutionRowDb,
+  ) => Promise<ContentDatabaseSourceExecutionRowDb> = hydrateSnapshotExecutionRow,
+  shouldHydrate: (row: ContentDatabaseSourceExecutionRowDb) => boolean = () =>
+    true,
+): Promise<
+  Array<ContentDatabaseSourceExecutionRowDb & { payloadUnavailable?: true }>
+> {
+  const hydrated = new Array<
+    ContentDatabaseSourceExecutionRowDb & { payloadUnavailable?: true }
+  >(rows.length);
+  let nextIndex = 0;
+  const workerCount = Math.min(
+    SNAPSHOT_EXECUTION_HYDRATION_CONCURRENCY,
+    rows.length,
+  );
+  await Promise.all(
+    Array.from({ length: workerCount }, async () => {
+      while (nextIndex < rows.length) {
+        const index = nextIndex++;
+        const row = rows[index];
+        if (!row) continue;
+        if (!shouldHydrate(row)) {
+          hydrated[index] = {
+            ...row,
+            payloadJson: JSON.stringify({ unavailable: true }),
+            payloadUnavailable: true,
+          };
+          continue;
+        }
+        try {
+          hydrated[index] = await hydrate(row);
+        } catch {
+          hydrated[index] = {
+            ...row,
+            payloadJson: JSON.stringify({ unavailable: true }),
+            payloadUnavailable: true,
+          };
+        }
+      }
+    }),
+  );
+  return hydrated;
+}
+
 async function loadSourceSnapshot(
   source: ContentDatabaseSourceRowDb,
   database: ContentDatabaseRow | ContentDatabase,
-  options: { includeHeavyBuilderBodyValues: boolean; documentIds?: string[] },
+  options: {
+    includeHeavyBuilderBodyValues: boolean;
+    documentIds?: string[];
+    hydrateExecutionPayloads?: boolean;
+    hydrateExecutionPayloadsForChangeSetIds?: string[];
+  } & BuilderReviewBodyComparisonOptions,
 ): Promise<ContentDatabaseSource> {
   const db = getDb();
   const [fieldRows, changeRows, propertyDefs] = await Promise.all([
@@ -4447,9 +6015,28 @@ async function loadSourceSnapshot(
         options.documentIds !== undefined
           ? and(
               eq(schema.contentDatabaseSourceChangeSets.sourceId, source.id),
-              inArray(
-                schema.contentDatabaseSourceChangeSets.documentId,
-                options.documentIds,
+              or(
+                inArray(
+                  schema.contentDatabaseSourceChangeSets.documentId,
+                  options.documentIds,
+                ),
+                // Execution and reconciliation also find a change set by its
+                // row's item alone, so a page holds those too.
+                and(
+                  isNull(schema.contentDatabaseSourceChangeSets.documentId),
+                  inArray(
+                    schema.contentDatabaseSourceChangeSets.databaseItemId,
+                    db
+                      .select({ id: schema.contentDatabaseItems.id })
+                      .from(schema.contentDatabaseItems)
+                      .where(
+                        inArray(
+                          schema.contentDatabaseItems.documentId,
+                          options.documentIds,
+                        ),
+                      ),
+                  ),
+                ),
               ),
             )
           : eq(schema.contentDatabaseSourceChangeSets.sourceId, source.id),
@@ -4543,13 +6130,48 @@ async function loadSourceSnapshot(
     string,
     ContentDatabaseSourceExecution[]
   >();
-  for (const row of executionRows) {
+  const hydrateAllExecutionPayloads = options.hydrateExecutionPayloads === true;
+  const hydrateChangeSetIds =
+    options.hydrateExecutionPayloadsForChangeSetIds !== undefined
+      ? new Set(options.hydrateExecutionPayloadsForChangeSetIds)
+      : null;
+  const executionIdsToHydrate = latestSnapshotExecutionIds(executionRows);
+  const hydratedExecutionRows =
+    hydrateAllExecutionPayloads || hydrateChangeSetIds !== null
+      ? await hydrateSnapshotExecutionRows(
+          executionRows,
+          undefined,
+          (row) =>
+            executionIdsToHydrate.has(row.id) &&
+            (hydrateAllExecutionPayloads ||
+              hydrateChangeSetIds?.has(row.changeSetId) === true),
+        )
+      : executionRows.map((row) => ({
+          ...row,
+          payloadUnavailable: true as const,
+        }));
+  for (const row of hydratedExecutionRows) {
     const executions = executionsByChangeSetId.get(row.changeSetId) ?? [];
     executions.push(serializeExecution(row));
     executionsByChangeSetId.set(row.changeSetId, executions);
   }
   const isBuilderSource =
     normalizeSourceType(source.sourceType) === "builder-cms";
+  const executionRowsByChangeSetId = new Map<
+    string,
+    ContentDatabaseSourceExecutionRowDb[]
+  >();
+  for (const execution of executionRows) {
+    const rows = executionRowsByChangeSetId.get(execution.changeSetId) ?? [];
+    rows.push(execution);
+    executionRowsByChangeSetId.set(execution.changeSetId, rows);
+  }
+  if (isBuilderSource) {
+    storedChangeSets = withoutReplacedBuilderChangeSets(
+      storedChangeSets,
+      executionRowsByChangeSetId,
+    );
+  }
   const {
     rowRows,
     databaseItemRows,
@@ -4679,6 +6301,17 @@ async function loadSourceSnapshot(
         item.bodyHydrationVersion,
       ]),
     );
+    const unreadBodyByDocumentId = new Map(
+      databaseItemRows.map((item) => [
+        item.documentId,
+        {
+          failed:
+            item.bodyHydrationStatus === "error" ||
+            item.bodyHydrationStatus === "unavailable",
+          error: item.bodyHydrationError,
+        },
+      ]),
+    );
     await Promise.all(
       allDocumentIds.map(async (documentId) => {
         const row = sourceRowByDocumentId.get(documentId);
@@ -4688,12 +6321,31 @@ async function loadSourceSnapshot(
           !otherSourceDocumentIds.has(documentId) &&
           !taggedSourceByDocumentId.has(documentId);
         bodyChange = await builderBodyChangeForSourceSnapshotDocument({
+          documentId,
           row,
           isHydrated: hydratedDocumentIds.has(documentId),
           bodyHydrationVersion:
             bodyHydrationVersionByDocumentId.get(documentId) ?? null,
           allowUnsourcedCreate,
           localContent: documentContentById.get(documentId),
+          liveBaseline:
+            row && stagedPublicationTransitionForRow({ source, row })
+              ? builderCmsLiveBodyBaseline(
+                  parseObject<Record<string, DocumentPropertyValue>>(
+                    row.sourceValuesJson,
+                  ) ?? {},
+                )
+              : null,
+          comparison: options.builderBodyComparison,
+          onNeedsBlocks: () => options.blocksCheckDocumentIds?.add(documentId),
+          onBodyUnread: () =>
+            options.unreadBodies?.set(
+              documentId,
+              unreadBodyByDocumentId.get(documentId) ?? {
+                failed: false,
+                error: null,
+              },
+            ),
         });
         if (bodyChange) bodyChangeByDocumentId.set(documentId, bodyChange);
       }),
@@ -4701,15 +6353,6 @@ async function loadSourceSnapshot(
   }
 
   if (isBuilderSource && bodyChangeByDocumentId.size > 0) {
-    const executionRowsByChangeSetId = new Map<
-      string,
-      ContentDatabaseSourceExecutionRowDb[]
-    >();
-    for (const execution of executionRows) {
-      const rows = executionRowsByChangeSetId.get(execution.changeSetId) ?? [];
-      rows.push(execution);
-      executionRowsByChangeSetId.set(execution.changeSetId, rows);
-    }
     storedChangeSets = storedChangeSets.map((changeSet) => {
       if (changeSet.state !== "approved") return changeSet;
       const currentBody = changeSet.documentId
@@ -4732,15 +6375,6 @@ async function loadSourceSnapshot(
       )
       .map((review) => review.changeSetId),
   );
-  const executionRowsByChangeSetId = new Map<
-    string,
-    ContentDatabaseSourceExecutionRowDb[]
-  >();
-  for (const execution of executionRows) {
-    const rows = executionRowsByChangeSetId.get(execution.changeSetId) ?? [];
-    rows.push(execution);
-    executionRowsByChangeSetId.set(execution.changeSetId, rows);
-  }
   const cancelledRejectedChangeSetIds = new Set(
     storedChangeSets
       .filter((changeSet) => {
@@ -4807,14 +6441,18 @@ async function loadSourceSnapshot(
     ),
   ];
   const metadata = parseObject<SourceMetadataRecord>(source.metadataJson) ?? {};
-  const normalizedWriteMode =
-    metadata.writeMode === "read_only" ||
-    metadata.writeMode === "stage_only" ||
-    metadata.writeMode === "publish_updates"
+  const sourceType = normalizeSourceType(source.sourceType);
+  const writeModeUnconfirmed =
+    sourceType === "builder-cms" &&
+    !builderCmsWriteModeConfirmed(source.sourceTable, metadata);
+  const normalizedWriteMode = writeModeUnconfirmed
+    ? "read_only"
+    : metadata.writeMode === "read_only" ||
+        metadata.writeMode === "stage_only" ||
+        metadata.writeMode === "publish_updates"
       ? metadata.writeMode
       : undefined;
   const capabilities = normalizeCapabilities(source.capabilitiesJson);
-  const sourceType = normalizeSourceType(source.sourceType);
   if (sourceType === LOCAL_FOLDER_SOURCE_TYPE) {
     capabilities.liveWritesEnabled =
       metadata.liveBridgeEnabled === true &&
@@ -4855,16 +6493,21 @@ async function loadSourceSnapshot(
       primaryKey: metadata.primaryKey ?? "id",
       titleField: metadata.titleField ?? "title",
       naturalKeyField: metadata.naturalKeyField ?? null,
-      pushMode: metadata.pushMode ?? "none",
-      pushModeLabel: metadata.pushModeLabel ?? null,
-      pushModeDescription: metadata.pushModeDescription ?? null,
+      pushMode: writeModeUnconfirmed ? "none" : (metadata.pushMode ?? "none"),
+      pushModeLabel: writeModeUnconfirmed
+        ? null
+        : (metadata.pushModeLabel ?? null),
+      pushModeDescription: writeModeUnconfirmed
+        ? null
+        : (metadata.pushModeDescription ?? null),
       writeMode: normalizedWriteMode,
       allowPublicationTransitions:
-        metadata.allowPublicationTransitions === true,
+        !writeModeUnconfirmed && metadata.allowPublicationTransitions === true,
       notes: metadata.notes ?? null,
       readMode: metadata.readMode ?? null,
       connectionId: metadata.connectionId ?? null,
       connectionLabel: metadata.connectionLabel ?? null,
+      builderSpacePublicKey: metadata.builderSpacePublicKey ?? null,
       truthPolicy:
         metadata.truthPolicy === "database_primary" ||
         metadata.truthPolicy === "source_primary" ||
@@ -4899,6 +6542,10 @@ async function loadSourceSnapshot(
         typeof metadata.lastReadFetchedEntryCount === "number"
           ? metadata.lastReadFetchedEntryCount
           : undefined,
+      lastReadCollectionCount:
+        typeof metadata.lastReadCollectionCount === "number"
+          ? metadata.lastReadCollectionCount
+          : undefined,
       lastReadPartial:
         typeof metadata.lastReadPartial === "boolean"
           ? metadata.lastReadPartial
@@ -4910,6 +6557,10 @@ async function loadSourceSnapshot(
       lastReadNextOffset:
         typeof metadata.lastReadNextOffset === "number"
           ? metadata.lastReadNextOffset
+          : undefined,
+      activeReadStartedAt:
+        typeof metadata.activeReadStartedAt === "string"
+          ? metadata.activeReadStartedAt
           : undefined,
       lastReadSuspiciousEmpty:
         typeof metadata.lastReadSuspiciousEmpty === "boolean"
@@ -4930,6 +6581,12 @@ async function loadSourceSnapshot(
         : undefined,
       builderModelFields: metadata.builderModelFields,
       federation: normalizeSourceFederation(metadata.federation),
+      github:
+        sourceType === "github" ? githubSourceStatus(metadata) : undefined,
+      githubPullRequests:
+        sourceType === "github-pull-requests"
+          ? githubPullRequestsSourceStatus(metadata)
+          : undefined,
     },
     fields,
     rows,
@@ -5096,10 +6753,12 @@ export function serializeBuilderCmsSourceReadMetadataRecord(args: {
   progress?: BuilderCmsReadProgress;
   sourceFetchState?: "idle" | "fetching" | "error";
   activeReadSourceRowIds?: string[];
+  activeReadStartedAt?: string | undefined;
   suspiciousEmpty?: boolean;
   builderModelFields?: BuilderCmsModelFieldSummary[];
   existingMetadataJson?: string | null;
   completedBuilderContinuationClaimId?: string;
+  initialImport?: boolean;
 }) {
   const existingMetadata = parseObject<SourceMetadataRecord>(
     args.existingMetadataJson,
@@ -5109,19 +6768,30 @@ export function serializeBuilderCmsSourceReadMetadataRecord(args: {
     ...existingMetadata,
     builderModelFields:
       args.builderModelFields ?? existingMetadata?.builderModelFields,
+    builderSpacePublicKey:
+      args.progress?.sourceSpacePublicKey ??
+      existingMetadata?.builderSpacePublicKey,
+    connectionId:
+      args.progress?.sourceConnectionId ?? existingMetadata?.connectionId,
     readMode: args.readState === "live" ? "builder-api" : "fixture",
     liveReadConfigured: args.readState === "live",
     lastReadEntryCount: args.entryCount,
     lastReadMatchedRowCount: args.matchedRowCount,
     lastReadLimit: args.progress?.requestedLimit,
     lastReadFetchedEntryCount: args.progress?.fetchedEntryCount,
+    lastReadCollectionCount: args.progress?.observedCollectionCount,
     lastReadPartial: args.progress?.partial,
     lastReadHasMore: args.progress?.hasMore,
     lastReadNextOffset: args.progress?.nextOffset,
+    lastReadNextCursor: args.progress?.nextCursor,
     lastReadSuspiciousEmpty: args.suspiciousEmpty === true,
     activeReadSourceRowIds: args.suspiciousEmpty
       ? []
       : args.activeReadSourceRowIds,
+    activeReadStartedAt:
+      args.suspiciousEmpty || !args.activeReadSourceRowIds
+        ? undefined
+        : args.activeReadStartedAt,
     sourceFetchState:
       args.sourceFetchState ??
       (args.progress?.partial
@@ -5130,6 +6800,19 @@ export function serializeBuilderCmsSourceReadMetadataRecord(args: {
           ? "error"
           : "idle"),
   };
+  const readCompleted =
+    metadata.sourceFetchState === "idle" &&
+    args.readState === "live" &&
+    args.suspiciousEmpty !== true;
+  if (
+    !readCompleted &&
+    (args.initialImport === true ||
+      existingMetadata?.initialImportPending === true)
+  ) {
+    metadata.initialImportPending = true;
+  } else {
+    delete metadata.initialImportPending;
+  }
   if (
     args.completedBuilderContinuationClaimId &&
     existingMetadata?.builderContinuationClaimId ===
@@ -5140,6 +6823,47 @@ export function serializeBuilderCmsSourceReadMetadataRecord(args: {
     delete metadata.builderContinuationClaimedAt;
   }
   return JSON.stringify(metadata);
+}
+
+export function builderCmsContinuationIdentityProblem(args: {
+  continueOffset: number;
+  activeReadSourceRowIds: string[];
+  entries?: Array<{ id: string }>;
+}) {
+  if (args.continueOffset <= 0) return null;
+  const activeIds = new Set(args.activeReadSourceRowIds);
+  if (
+    activeIds.size !== args.activeReadSourceRowIds.length ||
+    args.activeReadSourceRowIds.length > args.continueOffset
+  ) {
+    return "Builder source continuation identity exceeds its saved provider offset.";
+  }
+  if (args.entries?.some((entry) => activeIds.has(entry.id))) {
+    return "Builder source continuation repeated an entry from an earlier page.";
+  }
+  return null;
+}
+
+export function builderCmsContinuationNeedsRestart(args: {
+  continueOffset: number;
+  activeReadSourceRowIds: string[];
+  savedCollectionCount: number | undefined;
+  read: BuilderCmsReadResult;
+}) {
+  if (args.continueOffset <= 0) return false;
+  if (args.read.state === "error") {
+    return (
+      typeof args.savedCollectionCount === "number" &&
+      BUILDER_CMS_CONTINUATION_RESTART_ERRORS.has(args.read.errorCode ?? "")
+    );
+  }
+  return (
+    builderCmsContinuationIdentityProblem({
+      continueOffset: args.continueOffset,
+      activeReadSourceRowIds: args.activeReadSourceRowIds,
+      entries: args.read.entries,
+    }) !== null
+  );
 }
 
 export function serializeSourceCapabilitiesRecord(
@@ -5165,6 +6889,14 @@ export function sourceCapabilitiesForType(
       liveWritesEnabled: false,
       readOnlyRefresh: true,
     });
+  }
+  if (sourceType === "github") {
+    return serializeSourceCapabilitiesRecord(githubSourceCapabilities());
+  }
+  if (sourceType === "github-pull-requests") {
+    return serializeSourceCapabilitiesRecord(
+      githubPullRequestsSourceCapabilities(),
+    );
   }
   if (sourceType === "notion-database") {
     return serializeSourceCapabilitiesRecord({
@@ -5304,18 +7036,54 @@ export function builderSourcePropertyAssignments(args: {
   });
 }
 
+/**
+ * Replaces a Builder source's field mappings under the collection lock that
+ * binding, unbinding, and staging take, building on the mappings read under
+ * it. A bind that landed since the refresh's first read keeps its property,
+ * and a stage that rechecked a mapping under the lock writes against the
+ * mapping it checked.
+ */
+async function reseedBuilderSourceFields(
+  args: Omit<
+    Parameters<typeof seedMockSourceFields>[0],
+    "existingFields" | "db"
+  > & {
+    databaseId: string;
+  },
+) {
+  const { databaseId, ...seed } = args;
+  await getDb().transaction(async (tx) => {
+    const db = tx as unknown as ReturnType<typeof getDb>;
+    await lockContentDatabaseMutation(db, databaseId);
+    const existingFields = await db
+      .select()
+      .from(schema.contentDatabaseSourceFields)
+      .where(eq(schema.contentDatabaseSourceFields.sourceId, seed.sourceId));
+    await db
+      .delete(schema.contentDatabaseSourceFields)
+      .where(eq(schema.contentDatabaseSourceFields.sourceId, seed.sourceId));
+    await seedMockSourceFields({ ...seed, existingFields, db });
+  });
+}
+
 export async function seedMockSourceFields(args: {
   sourceId: string;
   ownerEmail: string;
   sourceType: ContentDatabaseSourceType;
   properties: DocumentProperty[];
-  builderModelFields?: BuilderCmsModelFieldSummary[];
-  builderSampleEntries?: BuilderCmsSourceEntry[];
-  existingFields?: ContentDatabaseSourceFieldRowDb[];
+  builderModelFields?: BuilderCmsModelFieldSummary[] | undefined;
+  builderSampleEntries?: BuilderCmsSourceEntry[] | undefined;
+  existingFields?: ContentDatabaseSourceFieldRowDb[] | undefined;
   now: string;
+  db?: ReturnType<typeof getDb> | undefined;
 }) {
-  const db = getDb();
+  const db = args.db ?? getDb();
   const isBuilder = args.sourceType === "builder-cms";
+  // Content keeps the Builder status itself; mapped to a field, a refresh
+  // would overwrite it and a save would send it to Builder.
+  const mappableProperties = args.properties.filter(
+    (property) => property.definition.systemRole !== "builder_status",
+  );
   const builderModelFieldBySourceKey = new Map(
     (args.builderModelFields ?? []).map((field) => [
       `data.${field.name.trim()}`,
@@ -5401,10 +7169,10 @@ export async function seedMockSourceFields(args: {
     },
     ...(isBuilder
       ? builderSourcePropertyAssignments({
-          properties: args.properties,
+          properties: mappableProperties,
           existingFields: args.existingFields,
         })
-      : args.properties.map((property) => ({
+      : mappableProperties.map((property) => ({
           property,
           sourceFieldKey: `fields.${slugifySourceField(property.definition.name)}`,
         }))
@@ -5580,6 +7348,12 @@ export async function seedMockSourceRows(args: {
   existingBuilderRows?: Map<string, ExistingBuilderSourceRowIdentity>;
   builderEntriesByDocumentId?: Map<string, BuilderCmsSourceEntry>;
 }) {
+  if (args.sourceType === "builder-cms") {
+    await ensureBuilderStatusProperty({
+      sourceId: args.sourceId,
+      now: args.now,
+    });
+  }
   if (args.items.length === 0) return;
   const db = getDb();
   const rows = mockSourceRowsForSeed(args);
@@ -5589,7 +7363,25 @@ export async function seedMockSourceRows(args: {
       rows.map((row) => row.databaseItemId),
     );
     await insertMockSourceRows(tx, rows, args.now);
+    if (args.sourceType === "builder-cms") {
+      await writeBuilderStatusValues(tx, {
+        sourceId: args.sourceId,
+        rows: builderStatusRows(rows),
+        now: args.now,
+      });
+    }
   });
+}
+
+function builderStatusRows(
+  rows: Array<{ documentId: string; sourceValuesJson: string }>,
+) {
+  return rows.map((row) => ({
+    documentId: row.documentId,
+    sourceValues: parseObject<Record<string, DocumentPropertyValue>>(
+      row.sourceValuesJson,
+    ),
+  }));
 }
 
 function mockSourceRowsForSeed(args: {
@@ -5600,7 +7392,7 @@ function mockSourceRowsForSeed(args: {
   items: ContentDatabaseItem[];
   now: string;
   existingBuilderRows?: Map<string, ExistingBuilderSourceRowIdentity>;
-  builderEntriesByDocumentId?: Map<string, BuilderCmsSourceEntry>;
+  builderEntriesByDocumentId?: Map<string, BuilderCmsSourceEntry> | undefined;
 }) {
   return args.items.map((item, index) => {
     const builderEntry = args.builderEntriesByDocumentId?.get(item.document.id);
@@ -5707,10 +7499,43 @@ export async function replaceMockSourceRows(args: {
   existingBuilderRows?: Map<string, ExistingBuilderSourceRowIdentity>;
   builderEntriesByDocumentId?: Map<string, BuilderCmsSourceEntry>;
   documentIds?: string[];
+  linkedPagesOnly?: boolean;
+  /** Writes the refreshed values into the source's mapped properties. */
+  materializeFields?: boolean;
 }) {
   const db = getDb();
-  const rows = mockSourceRowsForSeed(args);
-  await db.transaction(async (tx) => {
+  const [sourceAtStart = null] = await db
+    .select({ databaseId: schema.contentDatabaseSources.databaseId })
+    .from(schema.contentDatabaseSources)
+    .where(eq(schema.contentDatabaseSources.id, args.sourceId));
+  if (!sourceAtStart) failSourceDisconnected();
+  if (args.sourceType === "builder-cms") {
+    await ensureBuilderStatusProperty({
+      sourceId: args.sourceId,
+      now: args.now,
+    });
+  }
+  const lockRows = mockSourceRowsForSeed(args);
+  const disconnected = await db.transaction(async (tx) => {
+    // Before the memberships. Binding and unbinding a field take it, so the
+    // mappings read below stay current until the refresh commits, and
+    // disconnecting takes it, so rows read from Builder before a disconnect
+    // aren't put back after it.
+    await lockContentDatabaseMutation(tx, sourceAtStart.databaseId);
+    const [source = null] = await tx
+      .select({ databaseId: schema.contentDatabaseSources.databaseId })
+      .from(schema.contentDatabaseSources)
+      .where(eq(schema.contentDatabaseSources.id, args.sourceId));
+    if (!source) {
+      // The status column made above can postdate the disconnect's cleanup.
+      if (args.sourceType === "builder-cms") {
+        await removeBuilderStatusPropertyWithoutSource(tx, {
+          databaseId: sourceAtStart.databaseId,
+          now: args.now,
+        });
+      }
+      return true;
+    }
     const scope = args.documentIds?.length
       ? and(
           eq(schema.contentDatabaseSourceRows.sourceId, args.sourceId),
@@ -5728,11 +7553,252 @@ export async function replaceMockSourceRows(args: {
       .where(scope);
     await lockDatabaseMemberships(tx, [
       ...oldRows.map((row) => row.databaseItemId).filter(Boolean),
-      ...rows.map((row) => row.databaseItemId),
+      ...lockRows.map((row) => row.databaseItemId),
     ]);
-    await tx.delete(schema.contentDatabaseSourceRows).where(scope);
+    // The caller read these rows before this lock, so a save or staged status
+    // change that landed since is only in the locked rows; build on those.
+    const existingBuilderRows = args.existingBuilderRows
+      ? await lockedExistingBuilderRows(tx, scope, args.existingBuilderRows)
+      : null;
+    const builderEntriesByDocumentId = entriesUnlessRowTookAnother({
+      entriesByDocumentId: args.builderEntriesByDocumentId,
+      rowsBeforeLock: args.existingBuilderRows,
+      lockedRows: existingBuilderRows,
+    });
+    const items =
+      existingBuilderRows && args.linkedPagesOnly
+        ? args.items.filter(
+            (item) =>
+              builderEntriesByDocumentId?.has(item.document.id) ||
+              existingBuilderRows.has(item.document.id),
+          )
+        : args.items;
+    const rows = existingBuilderRows
+      ? await refreshBuilderPageTitles(tx, {
+          rows: mockSourceRowsForSeed({
+            ...args,
+            items,
+            existingBuilderRows,
+            builderEntriesByDocumentId,
+          }),
+          previousRows: existingBuilderRows,
+          now: args.now,
+        })
+      : lockRows;
+    const replacedRows = await tx
+      .delete(schema.contentDatabaseSourceRows)
+      .where(
+        args.linkedPagesOnly
+          ? and(scope, sourceRowNotSyncedSince(args.now))
+          : scope,
+      )
+      .returning({ documentId: schema.contentDatabaseSourceRows.documentId });
+    if (args.linkedPagesOnly) {
+      const readDocumentIds = new Set(
+        args.items.map((item) => item.document.id),
+      );
+      const syncedSinceRows = await tx
+        .select({
+          id: schema.contentDatabaseSourceRows.id,
+          documentId: schema.contentDatabaseSourceRows.documentId,
+        })
+        .from(schema.contentDatabaseSourceRows)
+        .where(scope);
+      for (const idChunk of chunks(
+        syncedSinceRows
+          .filter((row) => readDocumentIds.has(row.documentId))
+          .map((row) => row.id),
+        idChunkSize(),
+      )) {
+        replacedRows.push(
+          ...(await tx
+            .delete(schema.contentDatabaseSourceRows)
+            .where(inArray(schema.contentDatabaseSourceRows.id, idChunk))
+            .returning({
+              documentId: schema.contentDatabaseSourceRows.documentId,
+            })),
+        );
+      }
+    }
     await insertMockSourceRows(tx, rows, args.now);
+    await clearBuilderStatusValues(tx, {
+      databaseId: source.databaseId,
+      documentIds: replacedRows
+        .map((row) => row.documentId)
+        .filter((documentId): documentId is string => !!documentId),
+    });
+    if (args.sourceType === "builder-cms") {
+      await writeBuilderStatusValues(tx, {
+        sourceId: args.sourceId,
+        rows: builderStatusRows(rows),
+        now: args.now,
+      });
+    }
+    if (args.materializeFields && rows.length > 0) {
+      // Under the membership lock, so a property saved during the refresh's
+      // Builder read is compared, not overwritten.
+      await materializeLockedSourceFieldPropertyValues(tx, {
+        database: { ownerEmail: args.ownerEmail },
+        sourceId: args.sourceId,
+        fields: await tx
+          .select()
+          .from(schema.contentDatabaseSourceFields)
+          .where(
+            eq(schema.contentDatabaseSourceFields.sourceId, args.sourceId),
+          ),
+        documentIds: rows.map((row) => row.documentId),
+        now: args.now,
+        previousSourceValuesByDocumentId: existingBuilderRows
+          ? new Map(
+              Array.from(existingBuilderRows.values(), (row) => [
+                row.documentId,
+                parseObject<Record<string, DocumentPropertyValue>>(
+                  row.sourceValuesJson,
+                ) ?? {},
+              ]),
+            )
+          : undefined,
+      });
+    }
+    return false;
   });
+  if (disconnected) failSourceDisconnected();
+}
+
+function failSourceDisconnected(): never {
+  fail("This source was disconnected while it refreshed.", {
+    errorCode: "source_disconnected",
+    statusCode: 409,
+  });
+}
+
+/**
+ * Gives each refreshed page Builder's title unless Content edited it. An
+ * edited title stays, and its row records the title when Builder changed it
+ * too, as a refresh does for a field.
+ */
+async function refreshBuilderPageTitles(
+  tx: ReturnType<typeof getDb>,
+  args: {
+    rows: ReturnType<typeof mockSourceRowsForSeed>;
+    previousRows: Map<string, ExistingBuilderSourceRowIdentity>;
+    now: string;
+  },
+) {
+  const refreshed = args.rows.filter((row) =>
+    args.previousRows.has(row.documentId),
+  );
+  if (refreshed.length === 0) return args.rows;
+  // Pages after memberships, as saves take them.
+  await lockDocumentRows(
+    tx as ReturnType<typeof getDb>,
+    refreshed.map((row) => row.documentId),
+  );
+  const localTitleById = new Map<string, string>();
+  for (const idChunk of chunks(
+    refreshed.map((row) => row.documentId),
+    idChunkSize(),
+  )) {
+    // guard:allow-unscoped — reads the titles of the source's own pages, which this refresh locked with their rows.
+    const documents = await tx
+      .select({ id: schema.documents.id, title: schema.documents.title })
+      .from(schema.documents)
+      .where(inArray(schema.documents.id, idChunk));
+    for (const document of documents) {
+      localTitleById.set(document.id, document.title.trim());
+    }
+  }
+  const rows: typeof args.rows = [];
+  const titleUpdates: Array<{ id: string; value: string }> = [];
+  for (const row of args.rows) {
+    const previous = args.previousRows.get(row.documentId);
+    const localTitle = localTitleById.get(row.documentId);
+    if (!previous || localTitle === undefined) {
+      rows.push(row);
+      continue;
+    }
+    const previousValues =
+      parseObject<Record<string, DocumentPropertyValue>>(
+        previous.sourceValuesJson,
+      ) ?? {};
+    const sourceValues =
+      parseObject<Record<string, DocumentPropertyValue>>(
+        row.sourceValuesJson,
+      ) ?? {};
+    const read = builderPageTitleRead({
+      localTitle,
+      previousValues,
+      previousDisplayKey: previous.sourceDisplayKey,
+      sourceValues,
+      displayKey: row.sourceDisplayKey,
+    });
+    if (read.title) {
+      titleUpdates.push({ id: row.documentId, value: read.title });
+    }
+    const nextSourceValues = withBuilderCmsEditConflicts(sourceValues, {
+      ownedKeys: [BUILDER_CMS_TITLE_CONFLICT_KEY],
+      conflictedKeys: read.conflicted ? [BUILDER_CMS_TITLE_CONFLICT_KEY] : [],
+    });
+    rows.push(
+      stableValueString(nextSourceValues[BUILDER_CMS_EDIT_CONFLICTS_KEY]) ===
+        stableValueString(sourceValues[BUILDER_CMS_EDIT_CONFLICTS_KEY])
+        ? row
+        : { ...row, sourceValuesJson: JSON.stringify(nextSourceValues) },
+    );
+  }
+  await writeDocumentTitles(tx, titleUpdates, args.now);
+  return rows;
+}
+
+function sourceRowNotSyncedSince(time: string) {
+  return or(
+    isNull(schema.contentDatabaseSourceRows.lastSyncedAt),
+    lte(schema.contentDatabaseSourceRows.lastSyncedAt, time),
+  );
+}
+
+function entriesUnlessRowTookAnother(args: {
+  entriesByDocumentId: Map<string, BuilderCmsSourceEntry> | undefined;
+  rowsBeforeLock: Map<string, ExistingBuilderSourceRowIdentity> | undefined;
+  lockedRows: Map<string, ExistingBuilderSourceRowIdentity> | null;
+}) {
+  const { entriesByDocumentId, rowsBeforeLock, lockedRows } = args;
+  if (!entriesByDocumentId || !lockedRows) return entriesByDocumentId;
+  return new Map(
+    Array.from(entriesByDocumentId).filter(([documentId, entry]) => {
+      const row = lockedRows.get(documentId);
+      return (
+        !row ||
+        row.sourceRowId === entry.id ||
+        row.sourceRowId === rowsBeforeLock?.get(documentId)?.sourceRowId ||
+        builderCmsSourceRowIdentityState({ row }).isSyntheticFixture
+      );
+    }),
+  );
+}
+
+async function lockedExistingBuilderRows(
+  tx: Pick<ReturnType<typeof getDb>, "select">,
+  scope: SQL | undefined,
+  readBeforeLock: Map<string, ExistingBuilderSourceRowIdentity>,
+) {
+  const locked = await tx
+    .select({
+      documentId: schema.contentDatabaseSourceRows.documentId,
+      sourceRowId: schema.contentDatabaseSourceRows.sourceRowId,
+      sourceQualifiedId: schema.contentDatabaseSourceRows.sourceQualifiedId,
+      sourceDisplayKey: schema.contentDatabaseSourceRows.sourceDisplayKey,
+      provenance: schema.contentDatabaseSourceRows.provenance,
+      lastSourceUpdatedAt: schema.contentDatabaseSourceRows.lastSourceUpdatedAt,
+      sourceValuesJson: schema.contentDatabaseSourceRows.sourceValuesJson,
+    })
+    .from(schema.contentDatabaseSourceRows)
+    .where(scope);
+  const next = new Map(readBeforeLock);
+  for (const row of locked as ExistingBuilderSourceRowIdentity[]) {
+    next.set(row.documentId, row);
+  }
+  return next;
 }
 
 export function sourceValuesForSeededSourceRow(args: {
@@ -5748,34 +7814,20 @@ export function sourceValuesForSeededSourceRow(args: {
     Record<string, DocumentPropertyValue>
   >(args.existingSourceValuesJson);
   if (args.builderEntry?.sourceValues) {
-    const values = builderSourceValuesWithPreservedBodyBaseline({
-      incoming: args.builderEntry.sourceValues,
+    const values = {
+      ...builderSourceValuesWithPreservedBodyBaseline({
+        incoming: args.builderEntry.sourceValues,
+        existing: existingSourceValues,
+        existingLastSourceUpdatedAt: args.existingLastSourceUpdatedAt,
+      }),
+      ...builderCmsReferenceIdSourceValues(args.builderEntry.rawEntry?.data),
+    };
+    return builderSourceValuesKeepingUnpublishedChanges({
+      incoming: values,
       existing: existingSourceValues,
-      existingLastSourceUpdatedAt: args.existingLastSourceUpdatedAt,
+      builderValues: args.builderEntry.sourceValues,
+      builderRawEntry: args.builderEntry.rawEntry,
     });
-    const rawData = args.builderEntry.rawEntry?.data;
-    if (rawData && typeof rawData === "object" && !Array.isArray(rawData)) {
-      for (const [name, rawValue] of Object.entries(rawData)) {
-        if (
-          !rawValue ||
-          typeof rawValue !== "object" ||
-          Array.isArray(rawValue)
-        )
-          continue;
-        const reference = rawValue as Record<string, unknown>;
-        if (
-          reference["@type"] !== "@builder.io/core:Reference" ||
-          typeof reference.id !== "string" ||
-          !reference.id.trim()
-        ) {
-          continue;
-        }
-        const sourceFieldKey = `data.${name}`;
-        values[builderReferenceIdSourceValueKey(sourceFieldKey)] =
-          reference.id.trim();
-      }
-    }
-    return values;
   }
   if (existingSourceValues) return existingSourceValues;
   if (args.sourceType !== "builder-cms") return {};
@@ -5789,7 +7841,7 @@ export function sourceValuesForSeededSourceRow(args: {
 function builderSourceValuesWithPreservedBodyBaseline(args: {
   incoming: Record<string, DocumentPropertyValue>;
   existing?: Record<string, DocumentPropertyValue> | null;
-  existingLastSourceUpdatedAt?: string | null;
+  existingLastSourceUpdatedAt?: string | null | undefined;
 }) {
   const existing = args.existing;
   if (!existing) return args.incoming;
@@ -5823,20 +7875,15 @@ function builderSourceValuesWithPreservedBodyBaseline(args: {
     existingEpoch !== null &&
     incomingEpoch === existingEpoch;
   const next = { ...args.incoming };
+  // A read without the body keeps the stored one; an empty body replaces it.
   const preserveExistingBody =
+    !builderCmsBodyKnownEmpty(args.incoming) &&
     !incomingContent?.trim() &&
     !!existingContent?.trim() &&
     (sameRemoteVersion ||
       !(incomingHash && existingHash && incomingHash !== existingHash));
   if (preserveExistingBody) {
-    for (const key of [
-      BUILDER_CMS_BODY_CONTENT_KEY,
-      BUILDER_CMS_BODY_LOSSLESS_CONTENT_KEY,
-      BUILDER_CMS_BODY_READABLE_MAP_KEY,
-      BUILDER_CMS_BODY_SIDECARS_KEY,
-      BUILDER_CMS_BODY_BLOCKS_HASH_KEY,
-      BUILDER_CMS_BODY_LAST_UPDATED_KEY,
-    ]) {
+    for (const key of BUILDER_CMS_BODY_BASELINE_KEYS) {
       if (existing[key] !== undefined) {
         next[key] = existing[key];
       }
@@ -5848,6 +7895,13 @@ function builderSourceValuesWithPreservedBodyBaseline(args: {
       next[BUILDER_CMS_BODY_LAST_UPDATED_KEY] =
         args.existingLastSourceUpdatedAt;
     }
+  }
+  if (
+    builderCmsBodyKnownEmpty(existing) &&
+    !incomingHash &&
+    !(BUILDER_CMS_BODY_BLOCK_COUNT_KEY in next)
+  ) {
+    next[BUILDER_CMS_BODY_BLOCK_COUNT_KEY] = 0;
   }
   const referenceIdPrefix = "__agent_native_builder_reference_id:";
   for (const [key, value] of Object.entries(existing)) {
@@ -5880,10 +7934,106 @@ export async function materializeSourceFieldPropertyValues(args: {
   const boundFields = args.fields.filter((field) => field.propertyId);
   if (boundFields.length === 0) return;
   const db = getDb();
-  const documentIdSet =
-    args.documentIds && args.documentIds.length > 0
-      ? new Set(args.documentIds)
-      : null;
+  // The scan runs without the lock, so reading every source row of a full
+  // refresh holds up no other writer. It only finds the pages to look at.
+  const candidates = await sourceFieldValueWrites(
+    db,
+    args,
+    boundFields,
+    args.documentIds && args.documentIds.length > 0 ? args.documentIds : null,
+  );
+  if (candidates.values.length === 0) return;
+
+  // Only the write takes the collection's mutation lock, like every other
+  // value write. Under it, the writes for those pages are worked out again
+  // from their bindings, source rows, definitions and values as they are now,
+  // so a refresh, unbinding or guarded write that landed since the scan isn't
+  // overwritten with what it replaced.
+  await db.transaction(async (transaction) => {
+    const tx = transaction as unknown as ReturnType<typeof getDb>;
+    await lockContentDatabaseMutation(tx, args.database.id);
+    const stillBound = (
+      await tx
+        .select()
+        .from(schema.contentDatabaseSourceFields)
+        .where(
+          and(
+            eq(schema.contentDatabaseSourceFields.sourceId, args.sourceId),
+            inArray(
+              schema.contentDatabaseSourceFields.id,
+              boundFields.map((field) => field.id),
+            ),
+          ),
+        )
+    ).filter((field) => field.propertyId);
+    if (stillBound.length === 0) return;
+    const { values } = await sourceFieldValueWrites(
+      tx,
+      args,
+      stillBound,
+      Array.from(new Set(candidates.values.map((write) => write.documentId))),
+    );
+    await upsertSourcePropertyValues(tx, values);
+  });
+}
+
+/**
+ * Writes these pages' source row values into the collection's properties.
+ * Call it in a transaction that holds the collections' locks
+ * (`lockSourceCollections`) and the rows' membership locks, after their
+ * source rows are written. A refresh passes the values its rows held before
+ * it: a property that no longer matches them is Content's unsaved edit, so it
+ * stays, and the row records the field when Builder changed it too.
+ */
+async function materializeLockedSourceFieldPropertyValues(
+  tx: ReturnType<typeof getDb>,
+  args: {
+    database: Pick<ContentDatabaseRow, "ownerEmail">;
+    sourceId: string;
+    fields: ContentDatabaseSourceFieldRowDb[];
+    documentIds: string[];
+    now: string;
+    previousSourceValuesByDocumentId?:
+      | Map<string, Record<string, DocumentPropertyValue>>
+      | undefined;
+  },
+) {
+  const boundFields = args.fields.filter((field) => field.propertyId);
+  if (boundFields.length === 0 || args.documentIds.length === 0) return;
+  const { values, editConflicts } = await sourceFieldValueWrites(
+    tx,
+    args,
+    boundFields,
+    args.documentIds,
+  );
+  await writeSourceValuesJson(tx, editConflicts, args.now);
+  await upsertSourcePropertyValues(tx, values);
+}
+
+/**
+ * The value writes that would make these pages' bound fields hold what the
+ * source says, for every page the source has when documentIds is null. When
+ * two source rows name the same page, the later one wins. A value already
+ * stored keeps its id, so the write updates it in place. With a page's
+ * previous source values, a field edited in Content gets no write, and
+ * `editConflicts` holds each row whose recorded edit conflicts change.
+ */
+async function sourceFieldValueWrites(
+  db: ReturnType<typeof getDb>,
+  args: {
+    database: Pick<ContentDatabaseRow, "ownerEmail">;
+    sourceId: string;
+    now: string;
+    previousSourceValuesByDocumentId?:
+      | Map<string, Record<string, DocumentPropertyValue>>
+      | undefined;
+  },
+  boundFields: ContentDatabaseSourceFieldRowDb[],
+  documentIds: string[] | null,
+): Promise<{
+  values: (typeof schema.documentPropertyValues.$inferInsert)[];
+  editConflicts: Array<{ id: string; value: string }>;
+}> {
   const propertyIds = Array.from(
     new Set(boundFields.map((field) => field.propertyId!)),
   );
@@ -5894,141 +8044,226 @@ export async function materializeSourceFieldPropertyValues(args: {
   const definitionById = new Map(
     definitions.map((definition) => [definition.id, definition]),
   );
+  const sourceRows = schema.contentDatabaseSourceRows;
   const scopedRows: Array<{
+    id: string;
     documentId: string;
     sourceValuesJson: string;
   }> = [];
-  if (documentIdSet) {
-    for (const idChunk of chunks(Array.from(documentIdSet), idChunkSize())) {
-      scopedRows.push(
-        ...(await db
-          .select({
-            documentId: schema.contentDatabaseSourceRows.documentId,
-            sourceValuesJson: schema.contentDatabaseSourceRows.sourceValuesJson,
-          })
-          .from(schema.contentDatabaseSourceRows)
-          .where(
-            and(
-              eq(schema.contentDatabaseSourceRows.sourceId, args.sourceId),
-              inArray(schema.contentDatabaseSourceRows.documentId, idChunk),
-            ),
-          )
-          .orderBy(
-            asc(schema.contentDatabaseSourceRows.updatedAt),
-            asc(schema.contentDatabaseSourceRows.createdAt),
-            asc(schema.contentDatabaseSourceRows.id),
-          )),
-      );
-    }
-  } else {
+  // Each page's rows fall in one chunk, so a later row still wins.
+  for (const idChunk of documentIds
+    ? chunks(documentIds, idChunkSize())
+    : [null]) {
     scopedRows.push(
       ...(await db
         .select({
-          documentId: schema.contentDatabaseSourceRows.documentId,
-          sourceValuesJson: schema.contentDatabaseSourceRows.sourceValuesJson,
+          id: sourceRows.id,
+          documentId: sourceRows.documentId,
+          sourceValuesJson: sourceRows.sourceValuesJson,
         })
-        .from(schema.contentDatabaseSourceRows)
-        .where(eq(schema.contentDatabaseSourceRows.sourceId, args.sourceId))
+        .from(sourceRows)
+        .where(
+          and(
+            eq(sourceRows.sourceId, args.sourceId),
+            idChunk ? inArray(sourceRows.documentId, idChunk) : undefined,
+          ),
+        )
         .orderBy(
-          asc(schema.contentDatabaseSourceRows.updatedAt),
-          asc(schema.contentDatabaseSourceRows.createdAt),
-          asc(schema.contentDatabaseSourceRows.id),
+          asc(sourceRows.updatedAt),
+          asc(sourceRows.createdAt),
+          asc(sourceRows.id),
         )),
     );
   }
-  if (scopedRows.length === 0) return;
+  if (scopedRows.length === 0) return { values: [], editConflicts: [] };
 
-  const existingValues: Array<
-    typeof schema.documentPropertyValues.$inferSelect
-  > = [];
-  const scopedExistingValueChunkSize = documentIdSet
-    ? bulkChunkSizeForColumnCount(2)
-    : idChunkSize();
-  for (const propertyIdChunk of chunks(
+  const stored = await readStoredSourceFieldValues(
+    db,
     propertyIds,
-    scopedExistingValueChunkSize,
-  )) {
-    if (documentIdSet) {
-      for (const documentIdChunk of chunks(
-        Array.from(documentIdSet),
-        scopedExistingValueChunkSize,
-      )) {
-        existingValues.push(
-          ...(await db
-            .select()
-            .from(schema.documentPropertyValues)
-            .where(
-              and(
-                inArray(
-                  schema.documentPropertyValues.propertyId,
-                  propertyIdChunk,
-                ),
-                inArray(
-                  schema.documentPropertyValues.documentId,
-                  documentIdChunk,
-                ),
-              ),
-            )),
-        );
-      }
-    } else {
-      existingValues.push(
-        ...(await db
-          .select()
-          .from(schema.documentPropertyValues)
-          .where(
-            inArray(schema.documentPropertyValues.propertyId, propertyIdChunk),
-          )),
-      );
-    }
-  }
-  const existingByDocumentAndProperty = new Map(
-    existingValues.map((value) => [
-      `${value.documentId}\0${value.propertyId}`,
-      value,
-    ]),
+    documentIds,
   );
-  const upsertsByDocumentAndProperty = new Map<
+  const desired = new Map<
     string,
-    typeof schema.documentPropertyValues.$inferInsert
+    { documentId: string; propertyId: string; valueJson: string }
   >();
-
+  const boundSourceFieldKeys = new Set(
+    boundFields.map((field) => field.sourceFieldKey),
+  );
+  const editConflicts: Array<{ id: string; value: string }> = [];
   for (const row of scopedRows) {
-    const sourceValues =
-      parseObject<Record<string, DocumentPropertyValue>>(
-        row.sourceValuesJson,
-      ) ?? {};
+    const sourceValues = parseObject<Record<string, DocumentPropertyValue>>(
+      row.sourceValuesJson,
+    );
+    // Left for the review to flag rather than rewritten from nothing.
+    if (!sourceValues) continue;
+    const previousSourceValues = args.previousSourceValuesByDocumentId?.get(
+      row.documentId,
+    );
+    const previousConflicts = previousSourceValues
+      ? readBuilderCmsEditConflicts(previousSourceValues)
+      : null;
+    const conflicts = new Set<string>();
     for (const field of boundFields) {
       const propertyId = field.propertyId!;
       const definition = definitionById.get(propertyId);
       if (!definition) continue;
+      const type = definition.type as DocumentProperty["definition"]["type"];
+      const options = parsePropertyOptions(definition.optionsJson);
+      const key = `${row.documentId}\0${propertyId}`;
+      const existing = stored.get(key);
+      if (previousSourceValues && existing) {
+        const localValue = parsePropertyValue(existing.valueJson);
+        const previousValue = builderSourceFieldComparisonValue(
+          field,
+          previousSourceValues,
+          localValue,
+        );
+        const editedInContent =
+          existing.valueJson !==
+            serializePropertyValue(
+              normalizePropertyValueWithOptions(
+                type,
+                previousSourceValues[field.sourceFieldKey],
+                options,
+              ),
+            ) &&
+          !sameMappedSourceFieldValue(localValue, previousValue, type, options);
+        if (editedInContent) {
+          const nextValue = builderSourceFieldComparisonValue(
+            field,
+            sourceValues,
+            localValue,
+          );
+          const flaggedBefore =
+            previousConflicts?.state === "invalid" ||
+            (previousConflicts?.state === "recorded" &&
+              previousConflicts.sourceFieldKeys.includes(field.sourceFieldKey));
+          if (
+            !sameMappedSourceFieldValue(localValue, nextValue, type, options) &&
+            (flaggedBefore ||
+              !sameMappedSourceFieldValue(
+                previousValue,
+                nextValue,
+                type,
+                options,
+              ))
+          ) {
+            conflicts.add(field.sourceFieldKey);
+          }
+          desired.delete(key);
+          continue;
+        }
+      }
       const normalized = normalizePropertyValueWithOptions(
-        definition.type as DocumentProperty["definition"]["type"],
+        type,
         sourceValues[field.sourceFieldKey],
-        parsePropertyOptions(definition.optionsJson),
+        options,
       );
       if (normalized === null) continue;
-      const valueJson = serializePropertyValue(normalized);
-      const key = `${row.documentId}\0${propertyId}`;
-      const existing = existingByDocumentAndProperty.get(key);
-      if (existing?.valueJson === valueJson) continue;
-      upsertsByDocumentAndProperty.set(key, {
-        id: existing?.id ?? nanoid(),
-        ownerEmail: existing?.ownerEmail ?? args.database.ownerEmail,
+      desired.set(key, {
         documentId: row.documentId,
         propertyId,
-        valueJson,
-        createdAt: existing?.createdAt ?? args.now,
-        updatedAt: args.now,
+        valueJson: serializePropertyValue(normalized),
+      });
+    }
+    if (!previousSourceValues) continue;
+    const nextSourceValues = withBuilderCmsEditConflicts(sourceValues, {
+      ownedKeys: boundSourceFieldKeys,
+      conflictedKeys: conflicts,
+    });
+    if (
+      stableValueString(nextSourceValues[BUILDER_CMS_EDIT_CONFLICTS_KEY]) !==
+      stableValueString(sourceValues[BUILDER_CMS_EDIT_CONFLICTS_KEY])
+    ) {
+      editConflicts.push({
+        id: row.id,
+        value: JSON.stringify(nextSourceValues),
       });
     }
   }
-  for (const chunk of chunks(
-    Array.from(upsertsByDocumentAndProperty.values()),
-    bulkChunkSizeForColumnCount(7),
-  )) {
+  const values: (typeof schema.documentPropertyValues.$inferInsert)[] = [];
+  for (const [key, want] of desired) {
+    const current = stored.get(key);
+    if (current?.valueJson === want.valueJson) continue;
+    values.push({
+      id: current?.id ?? nanoid(),
+      ownerEmail: current?.ownerEmail ?? args.database.ownerEmail,
+      documentId: want.documentId,
+      propertyId: want.propertyId,
+      valueJson: want.valueJson,
+      createdAt: current?.createdAt ?? args.now,
+      updatedAt: args.now,
+    });
+  }
+  return { values, editConflicts };
+}
+
+type StoredSourceFieldValue = Pick<
+  typeof schema.documentPropertyValues.$inferSelect,
+  "id" | "ownerEmail" | "valueJson" | "createdAt"
+>;
+
+/** Stored values of these properties, keyed by page and property. */
+async function readStoredSourceFieldValues(
+  db: ReturnType<typeof getDb>,
+  propertyIds: string[],
+  documentIds: string[] | null,
+): Promise<Map<string, StoredSourceFieldValue>> {
+  const values = schema.documentPropertyValues;
+  const columns = {
+    id: values.id,
+    ownerEmail: values.ownerEmail,
+    documentId: values.documentId,
+    propertyId: values.propertyId,
+    valueJson: values.valueJson,
+    createdAt: values.createdAt,
+  };
+  const rows: Array<
+    StoredSourceFieldValue & { documentId: string; propertyId: string }
+  > = [];
+  const chunkSize = documentIds
+    ? bulkChunkSizeForColumnCount(2)
+    : idChunkSize();
+  for (const propertyIdChunk of chunks(propertyIds, chunkSize)) {
+    if (!documentIds) {
+      rows.push(
+        ...(await db
+          .select(columns)
+          .from(values)
+          .where(inArray(values.propertyId, propertyIdChunk))),
+      );
+      continue;
+    }
+    for (const documentIdChunk of chunks(documentIds, chunkSize)) {
+      rows.push(
+        ...(await db
+          .select(columns)
+          .from(values)
+          .where(
+            and(
+              inArray(values.propertyId, propertyIdChunk),
+              inArray(values.documentId, documentIdChunk),
+            ),
+          )),
+      );
+    }
+  }
+  return new Map(
+    rows.map((row) => [`${row.documentId}\0${row.propertyId}`, row]),
+  );
+}
+
+/**
+ * Writes source-managed values in chunked upserts. Pass each existing value's
+ * own id, so a value already stored is updated in place.
+ */
+async function upsertSourcePropertyValues(
+  tx: ReturnType<typeof getDb>,
+  upserts: (typeof schema.documentPropertyValues.$inferInsert)[],
+) {
+  for (const chunk of chunks(upserts, bulkChunkSizeForColumnCount(7))) {
     if (chunk.length === 0) continue;
-    await db
+    await tx
       .insert(schema.documentPropertyValues)
       .values(chunk)
       .onConflictDoUpdate({
@@ -6123,13 +8358,25 @@ export async function findOpenSourceChangeSet(args: {
   return rows.find((row) => openChangeSetKey(row) === args.key) ?? null;
 }
 
-async function deleteSourceChangeSetRecords(args: {
+type SourceChangeSetDeletion = {
   sourceId: string;
   changeSetIds?: string[];
-}) {
-  if (args.changeSetIds && args.changeSetIds.length === 0) return;
+};
 
-  const db = getDb();
+async function deleteSourceChangeSetRecords(args: SourceChangeSetDeletion) {
+  if (args.changeSetIds && args.changeSetIds.length === 0) return;
+  await getDb().transaction((tx) =>
+    deleteSourceChangeSetRecordsInTransaction(
+      tx as unknown as ReturnType<typeof getDb>,
+      args,
+    ),
+  );
+}
+
+async function deleteSourceChangeSetRecordsInTransaction(
+  tx: ReturnType<typeof getDb>,
+  args: SourceChangeSetDeletion,
+) {
   const executionWhere = args.changeSetIds
     ? and(
         eq(schema.contentDatabaseSourceExecutions.sourceId, args.sourceId),
@@ -6155,9 +8402,42 @@ async function deleteSourceChangeSetRecords(args: {
       )
     : eq(schema.contentDatabaseSourceChangeSets.sourceId, args.sourceId);
 
-  await db.delete(schema.contentDatabaseSourceExecutions).where(executionWhere);
-  await db.delete(schema.contentDatabaseSourceChangeReviews).where(reviewWhere);
-  await db.delete(schema.contentDatabaseSourceChangeSets).where(changeSetWhere);
+  const source = firstRow(
+    await tx
+      .select({ databaseId: schema.contentDatabaseSources.databaseId })
+      .from(schema.contentDatabaseSources)
+      .where(eq(schema.contentDatabaseSources.id, args.sourceId)),
+  );
+  if (!source) return;
+  await lockContentDatabaseMutation(tx, source.databaseId);
+  await assertNoActiveBuilderSourceExecutions(
+    tx,
+    [args.sourceId],
+    args.changeSetIds,
+  );
+  const deletedExecutions = await tx
+    .delete(schema.contentDatabaseSourceExecutions)
+    .where(executionWhere)
+    .returning({
+      ownerEmail: schema.contentDatabaseSourceExecutions.ownerEmail,
+      sourceId: schema.contentDatabaseSourceExecutions.sourceId,
+      payloadJson: schema.contentDatabaseSourceExecutions.payloadJson,
+    });
+  for (const row of deletedExecutions) {
+    const reference = builderExecutionPayloadReference(row.payloadJson);
+    if (
+      reference &&
+      isBuilderPrivatePayloadBoundToSource(
+        reference,
+        row.ownerEmail,
+        row.sourceId,
+      )
+    ) {
+      await enqueueBuilderPrivatePayloadCleanup(tx, reference);
+    }
+  }
+  await tx.delete(schema.contentDatabaseSourceChangeReviews).where(reviewWhere);
+  await tx.delete(schema.contentDatabaseSourceChangeSets).where(changeSetWhere);
 }
 
 async function pruneDuplicateOpenSourceChangeSets(sourceId: string) {
@@ -6292,6 +8572,9 @@ export function mapBuilderCmsEntriesToLocalItems(args: {
   sourceTable: string;
   now: string;
   existingRows: ContentDatabaseSourceRecordRowDb[];
+  importedEntriesByDocumentId?:
+    | ReadonlyMap<string, BuilderCmsSourceEntry>
+    | undefined;
 }) {
   const entriesById = new Map(args.entries.map((entry) => [entry.id, entry]));
   const entriesByQualifiedId = new Map(
@@ -6314,9 +8597,28 @@ export function mapBuilderCmsEntriesToLocalItems(args: {
   const existingRowsByDocumentId = new Map(
     args.existingRows.map((row) => [row.documentId, row]),
   );
-  const entriesByDocumentId = new Map<string, BuilderCmsSourceEntry>();
+  const entriesByDocumentId = new Map<string, BuilderCmsSourceEntry>(
+    args.importedEntriesByDocumentId,
+  );
+  const heldEntryIds = new Set(
+    Array.from(entriesByDocumentId.values(), (entry) => entry.id),
+  );
+  for (const row of args.existingRows) {
+    if (builderCmsSourceRowIdentityState({ row }).isSyntheticFixture) continue;
+    const held =
+      entriesById.get(row.sourceRowId) ??
+      entriesByQualifiedId.get(row.sourceQualifiedId);
+    if (held) heldEntryIds.add(held.id);
+  }
+  const unheldEntry = (entry: BuilderCmsSourceEntry | undefined) =>
+    entry && !heldEntryIds.has(entry.id) ? entry : undefined;
+  const naturalKeyMatches: Array<{
+    documentId: string;
+    entry: BuilderCmsSourceEntry;
+  }> = [];
 
   for (const item of args.items) {
+    if (args.importedEntriesByDocumentId?.has(item.document.id)) continue;
     const existing = existingRowsByDocumentId.get(item.document.id);
     const fixtureEntry = buildBuilderCmsFixtureEntry({
       item,
@@ -6330,13 +8632,28 @@ export function mapBuilderCmsEntriesToLocalItems(args: {
     const allowNaturalKeyFallback =
       !existing ||
       builderCmsSourceRowIdentityState({ row: existing }).isSyntheticFixture;
-    const match =
-      exactIdentityMatch ??
-      (allowNaturalKeyFallback
-        ? (entriesByUrlPath.get(fixtureEntry.urlPath.toLowerCase()) ??
-          entriesByTitle.get(item.document.title.trim().toLowerCase()))
-        : null);
-    if (match) entriesByDocumentId.set(item.document.id, match);
+    if (exactIdentityMatch) {
+      entriesByDocumentId.set(item.document.id, exactIdentityMatch);
+      continue;
+    }
+    if (!allowNaturalKeyFallback) continue;
+    const entry =
+      unheldEntry(entriesByUrlPath.get(fixtureEntry.urlPath.toLowerCase())) ??
+      unheldEntry(entriesByTitle.get(item.document.title.trim().toLowerCase()));
+    if (entry) naturalKeyMatches.push({ documentId: item.document.id, entry });
+  }
+
+  const matchCountByEntryId = new Map<string, number>();
+  for (const { entry } of naturalKeyMatches) {
+    matchCountByEntryId.set(
+      entry.id,
+      (matchCountByEntryId.get(entry.id) ?? 0) + 1,
+    );
+  }
+  for (const { documentId, entry } of naturalKeyMatches) {
+    if (matchCountByEntryId.get(entry.id) === 1) {
+      entriesByDocumentId.set(documentId, entry);
+    }
   }
 
   return entriesByDocumentId;
@@ -6395,6 +8712,8 @@ export async function importBuilderCmsEntriesAsDatabaseItems(args: {
   sourceTable: string;
   existingSourceRows?: ContentDatabaseSourceRecordRowDb[];
   skipTitleDedup?: boolean;
+  unmatchedDocumentIds?: ReadonlySet<string>;
+  rowCreatedWebhooks?: boolean;
 }): Promise<{
   imported: number;
   importedEntriesByDocumentId: Map<string, BuilderCmsSourceEntry>;
@@ -6485,7 +8804,11 @@ export async function importBuilderCmsEntriesAsDatabaseItems(args: {
   );
   const existingUnlinkedTitles = new Set(
     currentItems
-      .filter((row) => !representedDocumentIds.has(row.document.id))
+      .filter(
+        (row) =>
+          !representedDocumentIds.has(row.document.id) &&
+          !args.unmatchedDocumentIds?.has(row.document.id),
+      )
       .map((row) => row.document.title.trim().toLowerCase()),
   );
   const currentRowByDocumentId = new Map(
@@ -6701,6 +9024,7 @@ export async function importBuilderCmsEntriesAsDatabaseItems(args: {
             builderEntriesByDocumentId: importedEntriesByDocumentId,
           });
           const insertedItemIds = new Set<string>();
+          let webhookEvents = 0;
           await db.transaction(async (tx) => {
             for (const chunk of chunks(
               documentRows,
@@ -6735,7 +9059,25 @@ export async function importBuilderCmsEntriesAsDatabaseItems(args: {
               args.now,
               args.database.ownerEmail,
             );
+            if (args.rowCreatedWebhooks) {
+              webhookEvents = await enqueueRowCreatedWebhooks(
+                tx as unknown as ReturnType<typeof getDb>,
+                itemRows.flatMap((item) =>
+                  item.id && insertedItemIds.has(item.id)
+                    ? [
+                        {
+                          database: args.database,
+                          itemId: item.id,
+                          documentId: item.documentId,
+                        },
+                      ]
+                    : [],
+                ),
+                "sync",
+              );
+            }
           });
+          sendQueuedContentWebhooks(webhookEvents);
 
           const importedItems: ContentDatabaseItem[] = itemRows
             .filter((item) => insertedItemIds.has(item.id!))
@@ -6774,6 +9116,14 @@ export async function importBuilderCmsEntriesAsDatabaseItems(args: {
                 },
               };
             });
+          await announceContentRecordsCreated(
+            importedItems.map((item) => ({
+              database: args.database,
+              itemId: item.id,
+              documentId: item.document.id,
+            })),
+            "sync",
+          );
           return {
             imported: insertedItemIds.size,
             importedEntriesByDocumentId,
@@ -6784,6 +9134,40 @@ export async function importBuilderCmsEntriesAsDatabaseItems(args: {
   );
 }
 
+async function titlesWithUnsettledBuilderSaves(sourceId: string) {
+  const saves = await getDb()
+    .select({
+      fieldChangesJson: schema.contentDatabaseSourceChangeSets.fieldChangesJson,
+    })
+    .from(schema.contentDatabaseSourceExecutions)
+    .innerJoin(
+      schema.contentDatabaseSourceChangeSets,
+      eq(
+        schema.contentDatabaseSourceChangeSets.id,
+        schema.contentDatabaseSourceExecutions.changeSetId,
+      ),
+    )
+    .where(
+      and(
+        eq(schema.contentDatabaseSourceExecutions.sourceId, sourceId),
+        inArray(schema.contentDatabaseSourceExecutions.state, [
+          ...BUILDER_ARTICLE_AUTOSAVE_UNSETTLED_EXECUTION_STATES,
+        ]),
+      ),
+    );
+  return new Set(
+    saves.flatMap((save) =>
+      parseArray<ContentDatabaseSourceFieldChange>(
+        save.fieldChangesJson,
+      ).flatMap(({ localFieldKey, proposedValue }) =>
+        localFieldKey === "title" && typeof proposedValue === "string"
+          ? [proposedValue.trim().toLowerCase()]
+          : [],
+      ),
+    ),
+  );
+}
+
 export async function resyncBuilderCmsSourceSnapshot(args: {
   database: ContentDatabaseRow;
   source: ContentDatabaseSourceRowDb;
@@ -6791,6 +9175,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
   runFullRefresh?: boolean;
   finishPagination?: boolean;
   refreshClaimId?: string;
+  trigger?: ContentSourceSyncTrigger;
 }) {
   const setupPromise = sourceSetupPayload(args.database.id);
   const db = getDb();
@@ -6801,7 +9186,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     sourceMetadata.activeReadSourceRowIds.every((id) => typeof id === "string")
       ? sourceMetadata.activeReadSourceRowIds
       : [];
-  const continueOffset =
+  const savedContinueOffset =
     (!args.runFullRefresh || args.finishPagination) &&
     sourceMetadata.sourceFetchState === "fetching" &&
     sourceMetadata.lastReadHasMore === true &&
@@ -6810,51 +9195,103 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     sourceMetadata.lastReadNextOffset > 0
       ? sourceMetadata.lastReadNextOffset
       : 0;
+  const continuesInitialImport = sourceMetadata.initialImportPending === true;
   const existingFields = await db
     .select()
     .from(schema.contentDatabaseSourceFields)
     .where(eq(schema.contentDatabaseSourceFields.sourceId, args.source.id));
-  let builderModelFields: BuilderCmsModelFieldSummary[] | undefined;
-  let builderModelFieldsReadFailed = false;
-  if (continueOffset > 0 && sourceMetadata.builderModelFields?.length) {
-    builderModelFields = sourceMetadata.builderModelFields;
-  } else {
+  const builderSourceBinding = {
+    ...(sourceMetadata.builderSpacePublicKey === undefined
+      ? {}
+      : { expectedSourceSpace: sourceMetadata.builderSpacePublicKey }),
+    ...(sourceMetadata.connectionId === undefined
+      ? {}
+      : { expectedSourceConnectionId: sourceMetadata.connectionId }),
+  };
+  const readFreshBuilderModelFields = async (): Promise<{
+    fields: BuilderCmsModelFieldSummary[] | undefined;
+    failed: boolean;
+  }> => {
     try {
-      builderModelFields = await readBuilderCmsModelFields({
+      const refreshed = await readBuilderCmsModelFields({
         model: args.source.sourceTable,
+        ...builderSourceBinding,
       });
-      builderModelFields = mergeBuilderCmsModelFieldsPreservingReferenceModels({
-        existing: sourceMetadata.builderModelFields,
-        refreshed: builderModelFields,
-      });
+      return {
+        fields: mergeBuilderCmsModelFieldsPreservingReferenceModels({
+          ...(sourceMetadata.builderModelFields
+            ? { existing: sourceMetadata.builderModelFields }
+            : {}),
+          refreshed,
+        }),
+        failed: false,
+      };
     } catch (error) {
-      builderModelFieldsReadFailed = true;
       const message = error instanceof Error ? error.message : String(error);
       console.warn(
         `[content] Builder model field read failed for ${args.source.sourceTable}; continuing source row sync without model field metadata. ${message}`,
       );
+      return { fields: undefined, failed: true };
     }
+  };
+  const reusesSavedModelFields =
+    savedContinueOffset > 0 && !!sourceMetadata.builderModelFields?.length;
+  let modelFieldRead = reusesSavedModelFields
+    ? { fields: sourceMetadata.builderModelFields, failed: false }
+    : await readFreshBuilderModelFields();
+  const readBuilderEntriesFrom = (offset: number) => {
+    const continuing = offset > 0;
+    const afterId =
+      continuing && typeof sourceMetadata.lastReadNextCursor === "string"
+        ? sourceMetadata.lastReadNextCursor
+        : undefined;
+    const expectedCollectionCount = continuing
+      ? sourceMetadata.lastReadCollectionCount
+      : undefined;
+    return readBuilderCmsContentEntries({
+      model: args.source.sourceTable,
+      ...builderSourceBinding,
+      fieldPaths: [
+        ...existingFields.map((field) => field.sourceFieldKey),
+        ...(modelFieldRead.fields?.length
+          ? modelFieldRead.fields
+          : (sourceMetadata.builderModelFields ?? [])
+        ).map((field) => `data.${field.name}`),
+      ],
+      ...(args.runFullRefresh && !args.finishPagination
+        ? {}
+        : { maxPages: BUILDER_CMS_REFRESH_PAGES_PER_REQUEST }),
+      ...(args.runFullRefresh ? { limit: 10_000 } : {}),
+      offset,
+      ...(afterId === undefined ? {} : { afterId }),
+      requireBoundOAuth: true,
+      startingFetchedEntryCount: continuing ? activeReadSourceRowIds.length : 0,
+      ...(expectedCollectionCount === undefined
+        ? {}
+        : { expectedCollectionCount }),
+    });
+  };
+  let continueOffset = savedContinueOffset;
+  let builderRead = await readBuilderEntriesFrom(continueOffset);
+  if (
+    builderCmsContinuationNeedsRestart({
+      continueOffset,
+      activeReadSourceRowIds,
+      savedCollectionCount: sourceMetadata.lastReadCollectionCount,
+      read: builderRead,
+    })
+  ) {
+    console.warn(
+      `[content] Builder source ${args.source.id} no longer matches the read saved at entry ${continueOffset}; reading ${args.source.sourceTable} again from its first entry. ${builderRead.message ?? ""}`.trim(),
+    );
+    continueOffset = 0;
+    if (reusesSavedModelFields) {
+      modelFieldRead = await readFreshBuilderModelFields();
+    }
+    builderRead = await readBuilderEntriesFrom(0);
   }
-  const projectionModelFields =
-    builderModelFields && builderModelFields.length > 0
-      ? builderModelFields
-      : (sourceMetadata.builderModelFields ?? []);
-  const existingRowsPromise = db
-    .select()
-    .from(schema.contentDatabaseSourceRows)
-    .where(eq(schema.contentDatabaseSourceRows.sourceId, args.source.id));
-  const builderRead = await readBuilderCmsContentEntries({
-    model: args.source.sourceTable,
-    fieldPaths: [
-      ...existingFields.map((field) => field.sourceFieldKey),
-      ...projectionModelFields.map((field) => `data.${field.name}`),
-    ],
-    maxPages: args.runFullRefresh
-      ? undefined
-      : BUILDER_CMS_REFRESH_INITIAL_PAGES,
-    limit: args.runFullRefresh ? 10_000 : undefined,
-    offset: continueOffset,
-  });
+  const builderModelFields = modelFieldRead.fields;
+  const builderModelFieldsReadFailed = modelFieldRead.failed;
   if (builderRead.state === "error") {
     throw new Error(
       builderRead.message ??
@@ -6880,7 +9317,22 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
   }
   const { properties, response: initialResponse } = await setupPromise;
   let response = initialResponse;
-  const existingRows = await existingRowsPromise;
+  const titlesBeingSaved = await titlesWithUnsettledBuilderSaves(
+    args.source.id,
+  );
+  const existingRows = await db
+    .select()
+    .from(schema.contentDatabaseSourceRows)
+    .where(eq(schema.contentDatabaseSourceRows.sourceId, args.source.id));
+  const settledEntries = builderEntries.filter(
+    (entry) =>
+      !titlesBeingSaved.has(entry.title.trim().toLowerCase()) ||
+      builderCmsEntryAlreadyRepresented({
+        entry,
+        sourceTable: args.source.sourceTable,
+        existingSourceRows: existingRows,
+      }),
+  );
   const readStartOffset = builderRead.progress?.startOffset ?? 0;
   const activeReadSourceRowIdSet = new Set(activeReadSourceRowIds);
   const suspiciousEmptyRead =
@@ -6916,17 +9368,62 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     source: args.source,
     now: args.now,
   });
+  const matchSettledEntries = (
+    importedEntriesByDocumentId?: ReadonlyMap<string, BuilderCmsSourceEntry>,
+  ) =>
+    mapBuilderCmsEntriesToLocalItems({
+      entries: settledEntries,
+      items: response.items,
+      sourceTable: args.source.sourceTable,
+      now: args.now,
+      existingRows,
+      importedEntriesByDocumentId,
+    });
   let importedEntriesByDocumentId = new Map<string, BuilderCmsSourceEntry>();
+  let importedRows = 0;
+  const reportSync = async (state: "synced" | "partial") => {
+    const queued = await enqueueSourceSyncedWebhooks(getDb(), {
+      database: args.database,
+      source: {
+        id: args.source.id,
+        type: args.source.sourceType,
+        name: args.source.sourceName,
+      },
+      trigger: args.trigger ?? "manual",
+      state,
+      firstImport: continuesInitialImport,
+      created: importedRows,
+      updated: null,
+      renamed: 0,
+      trashed: 0,
+      remaining: state === "partial" ? null : 0,
+    }).catch((error: unknown) => {
+      console.warn(
+        "[builder-cms-source] couldn't queue the refresh's source.synced webhooks:",
+        error instanceof Error ? error.message : String(error),
+      );
+      return 0;
+    });
+    sendQueuedContentWebhooks(queued);
+  };
   if (builderRead.state === "live") {
+    const matchedBeforeImport = matchSettledEntries();
     const importResult = await importBuilderCmsEntriesAsDatabaseItems({
       database: args.database,
       sourceId: args.source.id,
-      entries: builderEntries,
+      entries: settledEntries,
       now: args.now,
       sourceTable: args.source.sourceTable,
       existingSourceRows: existingRows,
+      unmatchedDocumentIds: new Set(
+        response.items
+          .map((item) => item.document.id)
+          .filter((documentId) => !matchedBeforeImport.has(documentId)),
+      ),
+      rowCreatedWebhooks: !continuesInitialImport,
     });
     importedEntriesByDocumentId = importResult.importedEntriesByDocumentId;
+    importedRows = importResult.imported;
     if (importResult.imported > 0) {
       const existingItemIds = new Set(response.items.map((item) => item.id));
       const importedItems = importResult.importedItems.filter(
@@ -6940,17 +9437,8 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
   }
   const builderEntriesByDocumentId =
     builderRead.state === "live"
-      ? mapBuilderCmsEntriesToLocalItems({
-          entries: builderEntries,
-          items: response.items,
-          sourceTable: args.source.sourceTable,
-          now: args.now,
-          existingRows,
-        })
+      ? matchSettledEntries(importedEntriesByDocumentId)
       : new Map<string, BuilderCmsSourceEntry>();
-  for (const [documentId, entry] of importedEntriesByDocumentId) {
-    builderEntriesByDocumentId.set(documentId, entry);
-  }
   const existingBuilderRows = new Map<string, ExistingBuilderSourceRowIdentity>(
     existingRows.map((row) => [
       row.documentId,
@@ -6980,17 +9468,14 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     const shouldReseedSourceFields =
       !builderModelFieldsReadFailed || existingFields.length === 0;
     if (shouldReseedSourceFields) {
-      await db
-        .delete(schema.contentDatabaseSourceFields)
-        .where(eq(schema.contentDatabaseSourceFields.sourceId, args.source.id));
-      await seedMockSourceFields({
+      await reseedBuilderSourceFields({
+        databaseId: args.database.id,
         sourceId: args.source.id,
         ownerEmail: args.database.ownerEmail,
         sourceType: "builder-cms",
         properties,
         builderModelFields,
         builderSampleEntries: builderEntries,
-        existingFields,
         now: args.now,
       });
     }
@@ -7010,17 +9495,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
         existingBuilderRows,
         builderEntriesByDocumentId,
         documentIds: fetchedDocumentIds,
-      });
-      const refreshedFields = await db
-        .select()
-        .from(schema.contentDatabaseSourceFields)
-        .where(eq(schema.contentDatabaseSourceFields.sourceId, args.source.id));
-      await materializeSourceFieldPropertyValues({
-        database: args.database,
-        sourceId: args.source.id,
-        fields: refreshedFields,
-        documentIds: fetchedDocumentIds,
-        now: args.now,
+        materializeFields: true,
       });
       await enqueueBuilderBodyHydrationForItems({
         sourceId: args.source.id,
@@ -7032,7 +9507,9 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
         now: args.now,
       });
     }
-    if (!hasMore && nextActiveReadSourceRowIds.length > 0) {
+    const readStartedAt =
+      continueOffset > 0 ? sourceMetadata.activeReadStartedAt : args.now;
+    if (!hasMore && nextActiveReadSourceRowIds.length > 0 && readStartedAt) {
       const activeSourceRowIds = new Set(nextActiveReadSourceRowIds);
       const staleRows = (
         await db
@@ -7049,14 +9526,32 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
           tx,
           staleRows.map((row) => row.databaseItemId).filter(Boolean),
         );
+        const droppedDocumentIds: string[] = [];
         for (const idChunk of chunks(
           staleRows.map((row) => row.id),
           idChunkSize(),
         )) {
-          await tx
+          const dropped = await tx
             .delete(schema.contentDatabaseSourceRows)
-            .where(inArray(schema.contentDatabaseSourceRows.id, idChunk));
+            .where(
+              and(
+                inArray(schema.contentDatabaseSourceRows.id, idChunk),
+                sourceRowNotSyncedSince(readStartedAt),
+              ),
+            )
+            .returning({
+              documentId: schema.contentDatabaseSourceRows.documentId,
+            });
+          droppedDocumentIds.push(
+            ...dropped
+              .map((row) => row.documentId)
+              .filter((documentId): documentId is string => !!documentId),
+          );
         }
+        await clearBuilderStatusValues(tx, {
+          databaseId: args.database.id,
+          documentIds: droppedDocumentIds,
+        });
       });
     }
 
@@ -7077,27 +9572,24 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
       sourceFetchState: hasMore ? "fetching" : "idle",
       syncState: hasMore ? "refreshing" : "idle",
       activeReadSourceRowIds: hasMore ? nextActiveReadSourceRowIds : undefined,
+      activeReadStartedAt: readStartedAt,
       refreshClaimId: args.refreshClaimId,
     });
+    await reportSync(hasMore ? "partial" : "synced");
     return;
   }
 
   const shouldReseedSourceFields =
     !builderModelFieldsReadFailed || existingFields.length === 0;
   if (shouldReseedSourceFields) {
-    await db
-      .delete(schema.contentDatabaseSourceFields)
-      .where(eq(schema.contentDatabaseSourceFields.sourceId, args.source.id));
-  }
-  if (shouldReseedSourceFields) {
-    await seedMockSourceFields({
+    await reseedBuilderSourceFields({
+      databaseId: args.database.id,
       sourceId: args.source.id,
       ownerEmail: args.database.ownerEmail,
       sourceType: "builder-cms",
       properties,
       builderModelFields,
       builderSampleEntries: builderEntries,
-      existingFields,
       now: args.now,
     });
   }
@@ -7124,17 +9616,8 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     now: args.now,
     existingBuilderRows,
     builderEntriesByDocumentId,
-  });
-  const refreshedFields = await db
-    .select()
-    .from(schema.contentDatabaseSourceFields)
-    .where(eq(schema.contentDatabaseSourceFields.sourceId, args.source.id));
-  await materializeSourceFieldPropertyValues({
-    database: args.database,
-    sourceId: args.source.id,
-    fields: refreshedFields,
-    documentIds: itemsToLink.map((item) => item.document.id),
-    now: args.now,
+    linkedPagesOnly: builderRead.state === "live",
+    materializeFields: true,
   });
   if (builderRead.state === "live") {
     await enqueueBuilderBodyHydrationForItems({
@@ -7156,7 +9639,12 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     .from(schema.contentDatabaseSourceChangeSets)
     .where(eq(schema.contentDatabaseSourceChangeSets.sourceId, args.source.id));
   const orphanIds = openChangeSets
-    .filter((row) => row.documentId && !currentDocumentIds.has(row.documentId))
+    .filter(
+      (row) =>
+        row.documentId &&
+        !currentDocumentIds.has(row.documentId) &&
+        row.createdAt <= args.now,
+    )
     .map((row) => row.id);
   if (orphanIds.length > 0) {
     await deleteSourceChangeSetRecords({
@@ -7182,6 +9670,7 @@ export async function resyncBuilderCmsSourceSnapshot(args: {
     syncState: "idle",
     refreshClaimId: args.refreshClaimId,
   });
+  await reportSync("synced");
 }
 
 function valueText(value: DocumentPropertyValue) {
@@ -7249,60 +9738,63 @@ export async function replaceSourceMetadata(args: {
 }) {
   const db = getDb();
   const sourceId = args.source?.id ?? crypto.randomUUID();
-
-  if (args.source) {
-    await deleteSourceChangeSetRecords({ sourceId: args.source.id });
-    await db
-      .delete(schema.contentDatabaseBodyHydrationQueue)
-      .where(
-        eq(schema.contentDatabaseBodyHydrationQueue.sourceId, args.source.id),
-      );
-    await db
-      .delete(schema.contentDatabaseSourceFields)
-      .where(eq(schema.contentDatabaseSourceFields.sourceId, args.source.id));
-  }
-
-  if (args.source) {
-    await db
-      .update(schema.contentDatabaseSources)
-      .set({
-        sourceType: args.sourceType,
-        sourceName: args.sourceName,
-        sourceTable: args.sourceTable,
-        syncState: "linked",
-        freshness: "fresh",
-        capabilitiesJson: sourceCapabilitiesForType(args.sourceType),
-        metadataJson: serializeSourceMetadataRecord({
-          sourceType: args.sourceType,
-          sourceTable: args.sourceTable,
-          existingMetadataJson:
-            args.source.sourceType === args.sourceType &&
-            args.source.sourceTable === args.sourceTable
-              ? args.source.metadataJson
-              : null,
-        }),
-        lastRefreshedAt: args.now,
-        lastSourceUpdatedAt: args.now,
-        lastError: null,
-        updatedAt: args.now,
-      })
-      .where(eq(schema.contentDatabaseSources.id, args.source.id));
-  } else {
-    await db.transaction(async (tx) => {
-      await lockContentDatabaseMutation(
-        tx as unknown as ReturnType<typeof getDb>,
-        args.database.id,
-      );
-      const [existing] = await tx
-        .select({ id: schema.contentDatabaseSources.id })
-        .from(schema.contentDatabaseSources)
-        .where(eq(schema.contentDatabaseSources.databaseId, args.database.id))
-        .limit(1);
-      if (existing) {
-        throw new Error(
-          "Database source state changed before attachment completed.",
+  await db.transaction(async (transaction) => {
+    const tx = transaction as unknown as ReturnType<typeof getDb>;
+    await lockContentDatabaseMutation(tx, args.database.id);
+    await assertUnswitchedCollectionRows(tx, args.database.id, {
+      operation: "attach-content-database-source",
+    });
+    const sources = await tx
+      .select({ id: schema.contentDatabaseSources.id })
+      .from(schema.contentDatabaseSources)
+      .where(eq(schema.contentDatabaseSources.databaseId, args.database.id));
+    if (
+      args.source
+        ? !sources.some((source) => source.id === args.source?.id)
+        : sources.length > 0
+    ) {
+      fail("Database source state changed before attachment completed.", {
+        errorCode: "source_state_changed",
+        statusCode: 409,
+      });
+    }
+    if (args.source) {
+      await deleteSourceChangeSetRecordsInTransaction(tx, {
+        sourceId: args.source.id,
+      });
+      await tx
+        .delete(schema.contentDatabaseBodyHydrationQueue)
+        .where(
+          eq(schema.contentDatabaseBodyHydrationQueue.sourceId, args.source.id),
         );
-      }
+      await tx
+        .delete(schema.contentDatabaseSourceFields)
+        .where(eq(schema.contentDatabaseSourceFields.sourceId, args.source.id));
+      await tx
+        .update(schema.contentDatabaseSources)
+        .set({
+          sourceType: args.sourceType,
+          sourceName: args.sourceName,
+          sourceTable: args.sourceTable,
+          syncState: "linked",
+          freshness: "fresh",
+          capabilitiesJson: sourceCapabilitiesForType(args.sourceType),
+          metadataJson: serializeSourceMetadataRecord({
+            sourceType: args.sourceType,
+            sourceTable: args.sourceTable,
+            existingMetadataJson:
+              args.source.sourceType === args.sourceType &&
+              args.source.sourceTable === args.sourceTable
+                ? args.source.metadataJson
+                : null,
+          }),
+          lastRefreshedAt: args.now,
+          lastSourceUpdatedAt: args.now,
+          lastError: null,
+          updatedAt: args.now,
+        })
+        .where(eq(schema.contentDatabaseSources.id, args.source.id));
+    } else {
       await tx.insert(schema.contentDatabaseSources).values({
         id: sourceId,
         ownerEmail: args.database.ownerEmail,
@@ -7324,8 +9816,8 @@ export async function replaceSourceMetadata(args: {
         createdAt: args.now,
         updatedAt: args.now,
       });
-    });
-  }
+    }
+  });
 
   return sourceId;
 }
@@ -7345,6 +9837,9 @@ export async function insertSecondarySource(args: {
       tx as unknown as ReturnType<typeof getDb>,
       args.database.id,
     );
+    await assertUnswitchedCollectionRows(tx, args.database.id, {
+      operation: "attach-content-database-source",
+    });
     const sources = await tx
       .select({
         id: schema.contentDatabaseSources.id,
@@ -7399,38 +9894,97 @@ export async function storeSecondarySourceRows(args: {
   sourceTable: string;
   entries: BuilderCmsSourceEntry[];
   now: string;
+  keepRowsNotRead?: boolean | { syncedSince: string };
+  refreshClaimId?: string;
 }) {
   const db = getDb();
-  await db
-    .delete(schema.contentDatabaseSourceRows)
-    .where(eq(schema.contentDatabaseSourceRows.sourceId, args.sourceId));
-  if (args.entries.length === 0) return;
-  await db.insert(schema.contentDatabaseSourceRows).values(
-    args.entries.map((entry, index) => ({
-      id: crypto.randomUUID(),
-      ownerEmail: args.ownerEmail,
-      sourceId: args.sourceId,
-      databaseItemId: "",
-      documentId: "",
-      sourceRowId: entry.id || `${args.sourceType}-${index + 1}`,
-      sourceQualifiedId: `${args.sourceType}://${args.sourceTable}/${
-        entry.id || index + 1
-      }`,
-      sourceDisplayKey:
-        entry.title?.trim() || `${args.sourceTable}-${index + 1}`,
-      sourceValuesJson: JSON.stringify(entry.sourceValues ?? {}),
-      provenance:
-        args.sourceType === "notion-database"
-          ? "Notion database read adapter"
-          : "secondary source row",
-      syncState: "linked" as const,
-      freshness: "fresh" as const,
-      lastSyncedAt: args.now,
-      lastSourceUpdatedAt: entry.updatedAt || args.now,
-      createdAt: args.now,
-      updatedAt: args.now,
-    })),
+  const sourceRowIds = args.entries.map(
+    (entry, index) => entry.id || `${args.sourceType}-${index + 1}`,
   );
+  const keep = args.keepRowsNotRead ?? false;
+  const rowsRead =
+    sourceRowIds.length > 0
+      ? inArray(schema.contentDatabaseSourceRows.sourceRowId, sourceRowIds)
+      : undefined;
+  await db.transaction(async (tx) => {
+    if (args.refreshClaimId) {
+      const [claimed = null] = await tx
+        .select({ metadataJson: schema.contentDatabaseSources.metadataJson })
+        .from(schema.contentDatabaseSources)
+        .where(eq(schema.contentDatabaseSources.id, args.sourceId))
+        .for("update");
+      if (
+        !claimed ||
+        !withoutReadOnlyRefreshClaim(claimed.metadataJson, args.refreshClaimId)
+      ) {
+        fail("Source refresh claim was lost before completion.", {
+          errorCode: "source_refresh_claim_lost",
+          statusCode: 409,
+        });
+      }
+    }
+    if (keep === true && !rowsRead) return;
+    const replaced =
+      keep === false
+        ? eq(schema.contentDatabaseSourceRows.sourceId, args.sourceId)
+        : and(
+            eq(schema.contentDatabaseSourceRows.sourceId, args.sourceId),
+            keep === true
+              ? rowsRead
+              : or(
+                  rowsRead,
+                  isNull(schema.contentDatabaseSourceRows.lastSyncedAt),
+                  lt(
+                    schema.contentDatabaseSourceRows.lastSyncedAt,
+                    keep.syncedSince,
+                  ),
+                ),
+          );
+    const oldRows = await tx
+      .select({ documentId: schema.contentDatabaseSourceRows.documentId })
+      .from(schema.contentDatabaseSourceRows)
+      .where(replaced);
+    await tx.delete(schema.contentDatabaseSourceRows).where(replaced);
+    const [source = null] = await tx
+      .select({ databaseId: schema.contentDatabaseSources.databaseId })
+      .from(schema.contentDatabaseSources)
+      .where(eq(schema.contentDatabaseSources.id, args.sourceId));
+    if (source) {
+      await clearBuilderStatusValues(tx, {
+        databaseId: source.databaseId,
+        documentIds: oldRows
+          .map((row) => row.documentId)
+          .filter((documentId): documentId is string => !!documentId),
+      });
+    }
+    if (args.entries.length === 0) return;
+    await tx.insert(schema.contentDatabaseSourceRows).values(
+      args.entries.map((entry, index) => ({
+        id: crypto.randomUUID(),
+        ownerEmail: args.ownerEmail,
+        sourceId: args.sourceId,
+        databaseItemId: "",
+        documentId: "",
+        sourceRowId: entry.id || `${args.sourceType}-${index + 1}`,
+        sourceQualifiedId: `${args.sourceType}://${args.sourceTable}/${
+          entry.id || index + 1
+        }`,
+        sourceDisplayKey:
+          entry.title.trim() || `${args.sourceTable}-${index + 1}`,
+        sourceValuesJson: JSON.stringify(entry.sourceValues),
+        provenance:
+          args.sourceType === "notion-database"
+            ? "Notion database read adapter"
+            : "secondary source row",
+        syncState: "linked" as const,
+        freshness: "fresh" as const,
+        lastSyncedAt: args.now,
+        lastSourceUpdatedAt: entry.updatedAt || args.now,
+        createdAt: args.now,
+        updatedAt: args.now,
+      })),
+    );
+  });
 }
 
 export async function seedSecondarySourceFields(args: {
@@ -7438,7 +9992,7 @@ export async function seedSecondarySourceFields(args: {
   ownerEmail: string;
   sourceType?: ContentDatabaseSourceType;
   modelFields: BuilderCmsModelFieldSummary[];
-  sampleEntry?: BuilderCmsSourceEntry;
+  sampleEntry?: BuilderCmsSourceEntry | undefined;
   now: string;
 }) {
   const db = getDb();
@@ -7545,11 +10099,13 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
   message: string | null;
   progress?: BuilderCmsReadProgress;
   sourceFetchState?: "idle" | "fetching" | "error";
-  activeReadSourceRowIds?: string[];
+  activeReadSourceRowIds?: string[] | undefined;
+  activeReadStartedAt?: string | undefined;
   syncState?: ContentDatabaseSourceSyncState;
-  builderModelFields?: BuilderCmsModelFieldSummary[];
+  builderModelFields?: BuilderCmsModelFieldSummary[] | undefined;
   suspiciousEmpty?: boolean;
-  refreshClaimId?: string;
+  refreshClaimId?: string | undefined;
+  initialImport?: boolean;
 }) {
   const db = getDb();
   for (let attempt = 0; attempt < 5; attempt += 1) {
@@ -7558,11 +10114,18 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
         capabilitiesJson: schema.contentDatabaseSources.capabilitiesJson,
         metadataJson: schema.contentDatabaseSources.metadataJson,
         lastSourceUpdatedAt: schema.contentDatabaseSources.lastSourceUpdatedAt,
+        sourceTable: schema.contentDatabaseSources.sourceTable,
       })
       .from(schema.contentDatabaseSources)
       .where(eq(schema.contentDatabaseSources.id, args.sourceId))
       .limit(1);
     if (!currentSource) throw new Error("Builder source not found.");
+    if (currentSource.sourceTable !== args.sourceTable) {
+      fail(
+        "Builder source now reads a different model; this read is out of date.",
+        { errorCode: "builder_source_model_changed", statusCode: 409 },
+      );
+    }
     const currentMetadata = parseObject<SourceMetadataRecord>(
       currentSource.metadataJson,
     );
@@ -7587,10 +10150,15 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
         progress: args.progress,
         sourceFetchState: args.sourceFetchState,
         activeReadSourceRowIds: args.activeReadSourceRowIds,
+        activeReadStartedAt:
+          (args.progress?.startOffset ?? 0) > 0
+            ? args.activeReadStartedAt
+            : args.now,
         suspiciousEmpty: args.suspiciousEmpty,
         builderModelFields: args.builderModelFields,
         existingMetadataJson: currentSource.metadataJson,
         completedBuilderContinuationClaimId: args.refreshClaimId,
+        initialImport: args.initialImport === true,
       }),
     });
     const updated = await db
@@ -7618,6 +10186,7 @@ export async function updateBuilderCmsSourceReadMetadata(args: {
       .where(
         and(
           eq(schema.contentDatabaseSources.id, args.sourceId),
+          eq(schema.contentDatabaseSources.sourceTable, args.sourceTable),
           currentSource.metadataJson === null
             ? isNull(schema.contentDatabaseSources.metadataJson)
             : eq(
@@ -7639,24 +10208,36 @@ export async function updateReadOnlySourceMetadata(args: {
   fetchedAt: string;
   now: string;
   message: string | null;
-  metadata?: Record<string, unknown>;
+  metadata?: Record<string, unknown> | undefined;
   syncState?: ContentDatabaseSourceSyncState;
+  refreshClaimId?: string;
 }) {
   await mutateContentDatabaseSourceMetadata({
     sourceId: args.sourceId,
     now: args.now,
-    buildPatch: (current) => ({
-      syncState: args.syncState ?? (args.message ? "refreshing" : "linked"),
-      freshness: args.message ? "stale" : "fresh",
-      capabilitiesJson: sourceCapabilitiesForType(args.sourceType),
-      metadataJson: JSON.stringify({
-        ...(parseObject<Record<string, unknown>>(current.metadataJson) ?? {}),
-        ...(args.metadata ?? {}),
-      }),
-      lastRefreshedAt: args.now,
-      lastSourceUpdatedAt: args.fetchedAt,
-      lastError: null,
-    }),
+    buildPatch: (current) => {
+      const currentMetadata = args.refreshClaimId
+        ? withoutReadOnlyRefreshClaim(current.metadataJson, args.refreshClaimId)
+        : (parseObject<Record<string, unknown>>(current.metadataJson) ?? {});
+      if (!currentMetadata) {
+        fail("Source refresh claim was lost before completion.", {
+          errorCode: "source_refresh_claim_lost",
+          statusCode: 409,
+        });
+      }
+      return {
+        syncState: args.syncState ?? (args.message ? "refreshing" : "linked"),
+        freshness: args.message ? "stale" : "fresh",
+        capabilitiesJson: sourceCapabilitiesForType(args.sourceType),
+        metadataJson: JSON.stringify({
+          ...currentMetadata,
+          ...(args.metadata ?? {}),
+        }),
+        lastRefreshedAt: args.now,
+        lastSourceUpdatedAt: args.fetchedAt,
+        lastError: null,
+      };
+    },
     failureMessage:
       "Source metadata changed repeatedly while saving read state.",
   });
@@ -7737,6 +10318,11 @@ const SOURCE_OPTION_PALETTE: DocumentPropertyOptionColor[] = [
   "red",
 ];
 
+/** A new source's color, cycling through the palette. */
+function sourceOptionColor(index: number): DocumentPropertyOptionColor {
+  return SOURCE_OPTION_PALETTE[index % SOURCE_OPTION_PALETTE.length] ?? "gray";
+}
+
 export function sourcePropertyOptionsForSources(
   sources: Array<{ id: string; sourceName: string }>,
   priorOptions: DocumentPropertyOption[],
@@ -7750,9 +10336,7 @@ export function sourcePropertyOptionsForSources(
     ...sources.map((source, index) => ({
       id: source.id,
       name: source.sourceName,
-      color:
-        priorById.get(source.id)?.color ??
-        SOURCE_OPTION_PALETTE[index % SOURCE_OPTION_PALETTE.length],
+      color: priorById.get(source.id)?.color ?? sourceOptionColor(index),
       ...retainDescription(source.id),
     })),
     {
@@ -7777,14 +10361,7 @@ export async function ensureDatabaseSourceProperty(args: {
     return;
   }
   const db = getDb();
-  const sources = await db
-    .select({
-      id: schema.contentDatabaseSources.id,
-      sourceName: schema.contentDatabaseSources.sourceName,
-    })
-    .from(schema.contentDatabaseSources)
-    .where(eq(schema.contentDatabaseSources.databaseId, args.database.id))
-    .orderBy(asc(schema.contentDatabaseSources.createdAt));
+  const sources = await readDatabaseSourceNames(db, args.database.id);
   if (sources.length < 2) return;
 
   const [existing] = await db
@@ -7798,19 +10375,9 @@ export async function ensureDatabaseSourceProperty(args: {
       ),
     );
 
-  const priorOptions = existing
-    ? (parsePropertyOptions(existing.optionsJson).options ?? [])
-    : [];
-  const options = sourcePropertyOptionsForSources(sources, priorOptions);
-  const optionsJson = serializePropertyOptions({ options });
-
   let propertyId: string;
   if (existing) {
     propertyId = existing.id;
-    await db
-      .update(schema.documentPropertyDefinitions)
-      .set({ optionsJson, updatedAt: args.now })
-      .where(eq(schema.documentPropertyDefinitions.id, existing.id));
   } else {
     propertyId = crypto.randomUUID();
     await withPositionLock(
@@ -7830,7 +10397,9 @@ export async function ensureDatabaseSourceProperty(args: {
           name: SOURCE_PROPERTY_NAME,
           type: "select",
           visibility: "always_show",
-          optionsJson,
+          optionsJson: serializePropertyOptions({
+            options: sourcePropertyOptionsForSources(sources, []),
+          }),
           position: nextAppendPosition(maxPos?.max),
           createdAt: args.now,
           updatedAt: args.now,
@@ -7839,58 +10408,177 @@ export async function ensureDatabaseSourceProperty(args: {
     );
   }
 
-  const rows = await db
-    .select({
-      documentId: schema.contentDatabaseSourceRows.documentId,
-      sourceId: schema.contentDatabaseSourceRows.sourceId,
-    })
-    .from(schema.contentDatabaseSourceRows)
-    .where(
-      inArray(
-        schema.contentDatabaseSourceRows.sourceId,
-        sources.map((source) => source.id),
-      ),
+  // As in materializeSourceFieldPropertyValues, the scan runs without the
+  // lock and only finds the rows to look at. Under the lock the column's
+  // options and those rows' Source are both worked out again from the
+  // sources, links and memberships as they are now. So a row moved to another
+  // source, or one whose source was attached, since the scan isn't set back,
+  // and every Source value has its option. A row the scan found correct can
+  // still move before the lock, so the scan runs again after each locked pass,
+  // until one finds nothing to change. The options are set first, under the
+  // lock, so a fill always ends on such a scan, and a move after it waits for
+  // the next fill, like one made after this fill returns.
+  if (!(await lockedSourcePropertyPass(args, propertyId, []))) return;
+  for (let pass = 0; pass < SOURCE_FILL_MAX_PASSES; pass += 1) {
+    const scanSources = await readDatabaseSourceNames(db, args.database.id);
+    if (scanSources.length < 2) return;
+    const candidates = await sourcePropertyWrites(
+      db,
+      args,
+      propertyId,
+      scanSources,
+      null,
     );
-  const ownerSourceIdByDocumentId = new Map<string, string>();
-  for (const row of rows) {
-    if (row.documentId)
-      ownerSourceIdByDocumentId.set(row.documentId, row.sourceId);
+    if (candidates.length === 0) return;
+    const stillFilled = await lockedSourcePropertyPass(
+      args,
+      propertyId,
+      candidates.map((write) => write.documentId),
+    );
+    if (!stillFilled) return;
   }
+}
 
-  const items = await db
-    .select({ documentId: schema.contentDatabaseItems.documentId })
-    .from(schema.contentDatabaseItems)
-    .where(eq(schema.contentDatabaseItems.databaseId, args.database.id));
-  for (const item of items) {
-    const optionId =
-      ownerSourceIdByDocumentId.get(item.documentId) ?? SOURCE_LOCAL_OPTION_ID;
-    const valueJson = serializePropertyValue(optionId);
-    const [existingValue] = await db
-      .select({ id: schema.documentPropertyValues.id })
-      .from(schema.documentPropertyValues)
-      .where(
-        and(
-          eq(schema.documentPropertyValues.documentId, item.documentId),
-          eq(schema.documentPropertyValues.propertyId, propertyId),
+/** Scans the Source fill makes before it leaves later moves to the next fill. */
+const SOURCE_FILL_MAX_PASSES = 3;
+
+/**
+ * Under the collection's lock, sets the Source column's options and these
+ * rows' Source from the sources as they are now. False when the collection
+ * no longer has two sources or the column is gone, so nothing was written.
+ */
+async function lockedSourcePropertyPass(
+  args: { database: ContentDatabaseRow; now: string },
+  propertyId: string,
+  documentIds: string[],
+): Promise<boolean> {
+  return getDb().transaction(async (transaction) => {
+    const tx = transaction as unknown as ReturnType<typeof getDb>;
+    await lockContentDatabaseMutation(tx, args.database.id);
+    const currentSources = await readDatabaseSourceNames(tx, args.database.id);
+    if (currentSources.length < 2) return false;
+    const definitions = schema.documentPropertyDefinitions;
+    const definition = firstRow(
+      await tx
+        .select({ optionsJson: definitions.optionsJson })
+        .from(definitions)
+        .where(eq(definitions.id, propertyId)),
+    );
+    if (!definition) return false;
+    const currentOptions =
+      parsePropertyOptions(definition.optionsJson).options ?? [];
+    await tx
+      .update(definitions)
+      .set({
+        optionsJson: serializePropertyOptions({
+          options: keepRuledOptions(
+            await columnRuleDefinitions(tx, args.database.id),
+            propertyId,
+            currentOptions,
+            sourcePropertyOptionsForSources(currentSources, currentOptions),
+          ),
+        }),
+        updatedAt: args.now,
+      })
+      .where(eq(definitions.id, propertyId));
+    if (documentIds.length > 0) {
+      await upsertSourcePropertyValues(
+        tx,
+        await sourcePropertyWrites(
+          tx,
+          args,
+          propertyId,
+          currentSources,
+          documentIds,
         ),
       );
-    if (existingValue) {
-      await db
-        .update(schema.documentPropertyValues)
-        .set({ valueJson, updatedAt: args.now })
-        .where(eq(schema.documentPropertyValues.id, existingValue.id));
-    } else {
-      await db.insert(schema.documentPropertyValues).values({
-        id: crypto.randomUUID(),
-        ownerEmail: args.database.ownerEmail,
-        documentId: item.documentId,
+    }
+    return true;
+  });
+}
+
+/** A collection's sources, oldest first, as the Source column lists them. */
+function readDatabaseSourceNames(
+  db: ReturnType<typeof getDb>,
+  databaseId: string,
+) {
+  return db
+    .select({
+      id: schema.contentDatabaseSources.id,
+      sourceName: schema.contentDatabaseSources.sourceName,
+    })
+    .from(schema.contentDatabaseSources)
+    .where(eq(schema.contentDatabaseSources.databaseId, databaseId))
+    .orderBy(asc(schema.contentDatabaseSources.createdAt));
+}
+
+/**
+ * The writes that would set these rows' Source, every row's when documentIds
+ * is null: the source that owns the row, else Local.
+ */
+async function sourcePropertyWrites(
+  db: ReturnType<typeof getDb>,
+  args: { database: ContentDatabaseRow; now: string },
+  propertyId: string,
+  sources: Array<{ id: string }>,
+  documentIds: string[] | null,
+): Promise<(typeof schema.documentPropertyValues.$inferInsert)[]> {
+  const links = schema.contentDatabaseSourceRows;
+  const items = schema.contentDatabaseItems;
+  const ownerSourceIdByDocumentId = new Map<string, string>();
+  const memberIds: string[] = [];
+  for (const idChunk of documentIds
+    ? chunks(documentIds, idChunkSize())
+    : [null]) {
+    for (const link of await db
+      .select({ documentId: links.documentId, sourceId: links.sourceId })
+      .from(links)
+      .where(
+        and(
+          inArray(
+            links.sourceId,
+            sources.map((source) => source.id),
+          ),
+          idChunk ? inArray(links.documentId, idChunk) : undefined,
+        ),
+      )) {
+      if (link.documentId)
+        ownerSourceIdByDocumentId.set(link.documentId, link.sourceId);
+    }
+    for (const item of await db
+      .select({ documentId: items.documentId })
+      .from(items)
+      .where(
+        and(
+          eq(items.databaseId, args.database.id),
+          idChunk ? inArray(items.documentId, idChunk) : undefined,
+        ),
+      ))
+      memberIds.push(item.documentId);
+  }
+  const stored = await readStoredSourceFieldValues(
+    db,
+    [propertyId],
+    documentIds,
+  );
+  return memberIds.flatMap((documentId) => {
+    const valueJson = serializePropertyValue(
+      ownerSourceIdByDocumentId.get(documentId) ?? SOURCE_LOCAL_OPTION_ID,
+    );
+    const current = stored.get(`${documentId}\0${propertyId}`);
+    if (current?.valueJson === valueJson) return [];
+    return [
+      {
+        id: current?.id ?? crypto.randomUUID(),
+        ownerEmail: current?.ownerEmail ?? args.database.ownerEmail,
+        documentId,
         propertyId,
         valueJson,
-        createdAt: args.now,
+        createdAt: current?.createdAt ?? args.now,
         updatedAt: args.now,
-      });
-    }
-  }
+      },
+    ];
+  });
 }
 
 export async function getSourceRows(sourceId: string) {

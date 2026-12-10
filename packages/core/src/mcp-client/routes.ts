@@ -32,6 +32,7 @@ import {
 } from "h3";
 
 import type { ActionRunContext } from "../action.js";
+import { AppSecretDecryptionError } from "../secrets/errors.js";
 import { getH3App } from "../server/framework-request-handler.js";
 import { readBody } from "../server/h3-helpers.js";
 import { runWithRequestContext } from "../server/request-context.js";
@@ -58,6 +59,7 @@ import { formatMcpConnectError } from "./errors.js";
 import { fetchHubServers } from "./hub-client.js";
 import {
   buildMcpToolName,
+  fetchMcpOriginBound,
   parseMcpToolName,
   type McpClientManager,
   type McpTool,
@@ -70,6 +72,8 @@ import {
   type McpPrincipal,
 } from "./principal.js";
 import {
+  InvalidMcpHeaderConfigurationError,
+  McpHeaderSecretUnavailableError,
   addRemoteServer,
   listRemoteServers,
   mergedConfigKey,
@@ -79,7 +83,9 @@ import {
   type RemoteMcpScope,
   type StoredRemoteMcpServer,
 } from "./remote-store.js";
+import { maskRemoteUrl } from "./remote-url.js";
 import { isMcpToolAllowedForRequest } from "./visibility.js";
+import { addWorkspaceConnectionMcpServers } from "./workspace-connection-servers.js";
 import { loadWorkspaceMcpServers } from "./workspace-servers.js";
 
 const getOrgContext: (typeof import("../org/context.js"))["getOrgContext"] = (
@@ -110,17 +116,24 @@ function redactHeaders(
   return out;
 }
 
+// An org server's URL often carries its key, so only the people who manage the
+// org see it whole. A missing role is not one of them.
+function canSeeOrgServerUrls(role: string | null): boolean {
+  return role === "owner" || role === "admin";
+}
+
 function projectForClient(
   stored: StoredRemoteMcpServer,
   scope: RemoteMcpScope,
   ownerId: string,
   status: ServerStatus,
+  revealUrl: boolean,
 ): ClientServer {
   return {
     id: stored.id,
     scope,
     name: stored.name,
-    url: stored.url,
+    url: revealUrl ? stored.url : maskRemoteUrl(stored.url),
     headers: redactHeaders(stored.headers),
     authMode: stored.oauthSecretKey
       ? "oauth"
@@ -178,7 +191,7 @@ export interface ClientBuiltinCapability {
 }
 
 type ServerStatus =
-  | { state: "connected"; toolCount: number }
+  | { state: "connected"; toolCount: number; error?: string }
   | { state: "error"; error: string }
   | { state: "unknown" };
 
@@ -186,7 +199,10 @@ function statusFor(manager: McpClientManager, mergedId: string): ServerStatus {
   const snap = manager.getStatus();
   if (snap.connectedServers.includes(mergedId)) {
     const toolCount = snap.tools.filter((t) => t.source === mergedId).length;
-    return { state: "connected", toolCount };
+    const error = snap.errors[mergedId];
+    return error
+      ? { state: "connected", toolCount, error }
+      : { state: "connected", toolCount };
   }
   if (snap.errors[mergedId]) {
     return { state: "error", error: snap.errors[mergedId] };
@@ -265,8 +281,37 @@ export async function buildMergedConfig(
     if (!Array.isArray(list)) continue;
     for (const stored of list) {
       if (!stored || typeof stored.url !== "string" || !stored.name) continue;
-      servers[mergedConfigKey(scope, stored, ownerId)] =
-        await toHttpServerConfigAsync(scope, ownerId, stored);
+      const mergedKey = mergedConfigKey(scope, stored, ownerId);
+      try {
+        servers[mergedKey] = await toHttpServerConfigAsync(
+          scope,
+          ownerId,
+          stored,
+        );
+      } catch (error) {
+        if (
+          !(
+            error instanceof InvalidMcpHeaderConfigurationError ||
+            error instanceof AppSecretDecryptionError ||
+            error instanceof McpHeaderSecretUnavailableError
+          )
+        ) {
+          throw error;
+        }
+        servers[mergedKey] = {
+          type: "http",
+          url: stored.url,
+          ...(stored.firstParty ? { firstParty: true } : {}),
+          ...(stored.firstPartyAppId
+            ? { firstPartyAppId: stored.firstPartyAppId }
+            : {}),
+          ...(stored.firstParty && scope === "org"
+            ? { firstPartyOrgId: ownerId }
+            : {}),
+          description: stored.description,
+          configurationError: error,
+        };
+      }
     }
   }
   if (includeBuiltins) {
@@ -304,6 +349,7 @@ export async function buildMergedConfig(
   for (const [mergedKey, cfg] of Object.entries(workspaceServers)) {
     servers[mergedKey] = cfg;
   }
+  await addWorkspaceConnectionMcpServers(servers, principal);
 
   // Hub-consume: if this app is configured to consume from a remote hub
   // (AGENT_NATIVE_MCP_HUB_URL + AGENT_NATIVE_MCP_HUB_TOKEN), pull its
@@ -367,9 +413,9 @@ async function resolveContextForRequest(event: H3Event): Promise<{
 async function reconfigureManager(
   manager: McpClientManager,
   principal: McpPrincipal,
-): Promise<void> {
+): ReturnType<McpClientManager["reconfigure"]> {
   const merged = await buildMergedConfig(principal);
-  await manager.reconfigure(merged);
+  return manager.reconfigure(merged);
 }
 
 export function mountMcpServersRoutes(
@@ -953,8 +999,10 @@ async function handleList(
   role: string | null;
 }> {
   const { email, orgId, role } = await resolveContextForRequest(event);
-  const userServers = email ? await listRemoteServers("user", email) : [];
-  const orgServers = orgId ? await listRemoteServers("org", orgId) : [];
+  const [userServers, orgServers] = await Promise.all([
+    email ? listRemoteServers("user", email) : [],
+    orgId ? listRemoteServers("org", orgId) : [],
+  ]);
   return {
     user: userServers.map((s) =>
       projectForClient(
@@ -962,6 +1010,7 @@ async function handleList(
         "user",
         email ?? "",
         statusFor(manager, mergedConfigKey("user", s, email ?? "")),
+        true,
       ),
     ),
     org: orgServers.map((s) =>
@@ -970,6 +1019,7 @@ async function handleList(
         "org",
         orgId ?? "",
         statusFor(manager, mergedConfigKey("org", s, orgId ?? "")),
+        canSeeOrgServerUrls(role),
       ),
     ),
     orgId,
@@ -1062,6 +1112,7 @@ async function handleAdd(
       scope,
       scopeId,
       statusFor(manager, mergedId),
+      true,
     ),
   };
 }
@@ -1167,7 +1218,37 @@ async function handleTestExisting(
     setResponseStatus(event, 404);
     return { error: "Server not found" };
   }
-  const config = await toHttpServerConfigAsync(parsedScope, scopeId, server);
+  let config: Awaited<ReturnType<typeof toHttpServerConfigAsync>>;
+  try {
+    config = await toHttpServerConfigAsync(parsedScope, scopeId, server);
+  } catch (error) {
+    if (error instanceof InvalidMcpHeaderConfigurationError) {
+      setResponseStatus(event, 400);
+      return {
+        ok: false,
+        error: error.message,
+        errorCode: error.code,
+      };
+    }
+    if (error instanceof AppSecretDecryptionError) {
+      setResponseStatus(event, 503);
+      return {
+        ok: false,
+        error:
+          "A saved MCP server credential could not be read. Retry or replace it before testing.",
+        errorCode: error.errorCode,
+      };
+    }
+    if (error instanceof McpHeaderSecretUnavailableError) {
+      setResponseStatus(event, 503);
+      return {
+        ok: false,
+        error: error.message,
+        errorCode: error.code,
+      };
+    }
+    throw error;
+  }
   const result = await tryConnect(server.url, config.headers);
   if (result.ok !== true) {
     setResponseStatus(event, 400);
@@ -1189,7 +1270,7 @@ async function handleReconnectExisting(
     setResponseStatus(event, 400);
     return { error: 'scope query param must be "user" or "org"' };
   }
-  const { email, orgId } = await resolveContextForRequest(event);
+  const { email, orgId, role } = await resolveContextForRequest(event);
 
   let scopeId: string | null = null;
   if (parsedScope === "user") {
@@ -1209,10 +1290,31 @@ async function handleReconnectExisting(
     return { error: "Server not found" };
   }
 
-  await reconfigureManager(manager, principal);
+  const { unchanged } = await reconfigureManager(manager, principal);
   const mergedId = mergedConfigKey(parsedScope, server, scopeId);
+  // Reconfiguring leaves a connected server alone, so its held-back tools are
+  // only checked again by listing them over the same connection.
+  if (unchanged.includes(mergedId)) {
+    try {
+      await manager.refreshTools(mergedId);
+    } catch (error) {
+      // A list refused over HTTP, as a revoked grant's 401 is, drops the
+      // connection the way a refused connect does. Its status, answered below
+      // like any reconnect that failed, is what offers OAuth again.
+      if (statusFor(manager, mergedId).state === "connected") {
+        setResponseStatus(event, 502);
+        return { ok: false, error: formatMcpConnectError(error) };
+      }
+    }
+  }
   const status = reconnectStatusForClient(manager, mergedId);
-  const projected = projectForClient(server, parsedScope, scopeId, status);
+  const projected = projectForClient(
+    server,
+    parsedScope,
+    scopeId,
+    status,
+    parsedScope === "user" || canSeeOrgServerUrls(role),
+  );
   return {
     ok: true,
     server: projected,
@@ -1235,6 +1337,8 @@ async function tryConnect(
     }
     const transport = new StreamableHTTPClientTransport(new URL(url), {
       requestInit,
+      fetch: (input, init) =>
+        fetchMcpOriginBound(input, init, new URL(url).origin),
     });
     const client = new Client(
       { name: "agent-native-mcp-client-test", version: "1.0.0" },

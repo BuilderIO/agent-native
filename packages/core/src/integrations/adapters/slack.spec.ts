@@ -2,17 +2,106 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 const installationStoreMocks = vi.hoisted(() => ({
   getActiveIntegrationInstallationByKey: vi.fn(),
+  listIntegrationInstallations: vi.fn(),
+}));
+const fileUploadMocks = vi.hoisted(() => ({
+  findFileUploadProviderOwningUrl: vi.fn(),
+}));
+const credentialProviderMocks = vi.hoisted(() => ({
+  isTrustedSelfHostedRuntime: vi.fn(),
+}));
+const controlStoreMocks = vi.hoisted(() => ({
+  createIntegrationControl: vi.fn(),
 }));
 
-vi.mock("../installations-store.js", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../installations-store.js")>()),
-  getActiveIntegrationInstallationByKey:
-    installationStoreMocks.getActiveIntegrationInstallationByKey,
+vi.mock("../controls-store.js", async (importOriginal) => {
+  const original =
+    await importOriginal<typeof import("../controls-store.js")>();
+  controlStoreMocks.createIntegrationControl.mockImplementation(
+    original.createIntegrationControl,
+  );
+  return {
+    ...original,
+    createIntegrationControl: controlStoreMocks.createIntegrationControl,
+  };
+});
+
+vi.mock("../installations-store.js", async (importOriginal) => {
+  const original =
+    await importOriginal<typeof import("../installations-store.js")>();
+  installationStoreMocks.listIntegrationInstallations.mockImplementation(
+    original.listIntegrationInstallations,
+  );
+  return {
+    ...original,
+    getActiveIntegrationInstallationByKey:
+      installationStoreMocks.getActiveIntegrationInstallationByKey,
+    listIntegrationInstallations:
+      installationStoreMocks.listIntegrationInstallations,
+  };
+});
+vi.mock("../../server/credential-provider.js", async (importOriginal) => {
+  const original =
+    await importOriginal<
+      typeof import("../../server/credential-provider.js")
+    >();
+  credentialProviderMocks.isTrustedSelfHostedRuntime.mockImplementation(
+    original.isTrustedSelfHostedRuntime,
+  );
+  return {
+    ...original,
+    isTrustedSelfHostedRuntime:
+      credentialProviderMocks.isTrustedSelfHostedRuntime,
+  };
+});
+vi.mock("../../file-upload/registry.js", () => ({
+  findFileUploadProviderOwningUrl:
+    fileUploadMocks.findFileUploadProviderOwningUrl,
 }));
 
+import { runWithRequestContext } from "../../server/request-context.js";
 import { resolveSlackBotTokenForIncoming, slackAdapter } from "./slack.js";
 
 const originalNodeEnv = process.env.NODE_ENV;
+
+type SlackBlock = {
+  type: string;
+  block_id?: string;
+  text?: { type: string; text: string };
+  elements?: unknown[];
+};
+type SlackCall = {
+  method: string;
+  body: {
+    chunks?: Array<{ type: string; blocks?: SlackBlock[] }>;
+    blocks?: SlackBlock[];
+    [field: string]: unknown;
+  };
+};
+
+function recordSlackCalls(streamTs?: string): SlackCall[] {
+  const calls: SlackCall[] = [];
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string, init?: RequestInit) => {
+      const method = new URL(url).pathname.split("/").at(-1) ?? "";
+      calls.push({
+        method,
+        body: init?.body
+          ? (JSON.parse(String(init.body)) as SlackCall["body"])
+          : {},
+      });
+      return new Response(
+        JSON.stringify(
+          method === "chat.startStream" && streamTs
+            ? { ok: true, ts: streamTs }
+            : { ok: true },
+        ),
+      );
+    }),
+  );
+  return calls;
+}
 
 describe("slackAdapter", () => {
   afterEach(() => {
@@ -20,6 +109,7 @@ describe("slackAdapter", () => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
     installationStoreMocks.getActiveIntegrationInstallationByKey.mockReset();
+    fileUploadMocks.findFileUploadProviderOwningUrl.mockReset();
     process.env.NODE_ENV = originalNodeEnv;
     delete process.env.SLACK_BOT_TOKEN;
     delete process.env.SLACK_ALLOWED_TEAM_IDS;
@@ -1199,25 +1289,201 @@ describe("slackAdapter", () => {
         }),
       ]),
     );
-    expect(
-      requests.find((request) => request.method === "chat.stopStream"),
-    ).toMatchObject({
+    const stop = requests.find(
+      (request) => request.method === "chat.stopStream",
+    );
+    expect(stop).toMatchObject({
       method: "chat.stopStream",
       body: {
         channel: "C123",
         ts: "999.000",
         session_status: "closed",
-        chunks: expect.arrayContaining([
+        blocks: [
           {
-            type: "markdown_text",
-            text: "Report complete.",
+            type: "section",
+            text: { type: "mrkdwn", text: "Report complete." },
           },
-        ]),
+        ],
       },
     });
+    expect(stop?.body).not.toHaveProperty("markdown_text");
     expect(
-      requests.find((request) => request.method === "chat.stopStream")?.body,
-    ).not.toHaveProperty("markdown_text");
+      stop?.body.chunks.filter(
+        (chunk: { type: string }) => chunk.type === "markdown_text",
+      ),
+    ).toEqual([]);
+  });
+
+  it("shows a finished Slack stream's answer once, in sections Slack accepts", async () => {
+    const requests = recordSlackCalls("999.005");
+    const adapter = slackAdapter({
+      resolveBotToken: async () => "managed-token",
+    });
+    const incoming = {
+      platform: "slack",
+      externalThreadId: "A123:T123:C123:111.222",
+      text: "summarize it",
+      senderId: "U123",
+      tenantId: "T123",
+      timestamp: 1,
+      platformContext: { channelId: "C123", threadTs: "111.222" },
+    };
+    const answer = "Yes, I’m working.";
+    const longAnswer = `${"a".repeat(2_990)}\n${"b".repeat(2_990)}\n${"c".repeat(1_000)}`;
+
+    const short = await adapter.startRunProgress?.(incoming);
+    await short?.complete(
+      { text: answer, platformContext: {} },
+      { idempotencyKey: "integration-response:task-once" },
+    );
+    const long = await adapter.startRunProgress?.(incoming);
+    await long?.complete(
+      { text: longAnswer, platformContext: {} },
+      { idempotencyKey: "integration-response:task-long" },
+    );
+
+    const stops = requests.filter(
+      (request) => request.method === "chat.stopStream",
+    );
+    const shortBody = JSON.stringify(stops.at(0)?.body);
+    expect(shortBody.split(answer)).toHaveLength(2);
+    expect(stops.at(0)?.body.blocks).toEqual([
+      {
+        type: "section",
+        block_id: expect.stringMatching(/^agent_native_terminal_[0-9a-f]{32}$/),
+        text: { type: "mrkdwn", text: answer },
+      },
+    ]);
+    const longSections = stops.at(1)?.body.blocks ?? [];
+    expect(longSections.length).toBeGreaterThan(1);
+    for (const section of longSections) {
+      expect(section.type).toBe("section");
+      expect(section.text?.text.length).toBeLessThanOrEqual(3_000);
+    }
+    expect(
+      JSON.stringify(stops.at(1)?.body).split("c".repeat(1_000)),
+    ).toHaveLength(2);
+  });
+
+  it("swaps the Cancel button out when a Slack stream finishes", async () => {
+    controlStoreMocks.createIntegrationControl.mockResolvedValueOnce(
+      "ctl_cancel",
+    );
+    const requests = recordSlackCalls("999.006");
+    const incoming = {
+      platform: "slack",
+      externalThreadId: "A123:T123:C123:111.222",
+      text: "build it",
+      senderId: "U123",
+      tenantId: "T123",
+      timestamp: 1,
+      platformContext: { channelId: "C123", threadTs: "111.222" },
+    };
+
+    await runWithRequestContext(
+      {
+        userEmail: "owner@example.com",
+        integration: {
+          taskId: "task-cancel",
+          incoming,
+          lineage: { runId: "run-cancel" },
+        },
+      },
+      async () => {
+        const progress = await slackAdapter({
+          resolveBotToken: async () => "managed-token",
+        }).startRunProgress?.(incoming);
+        await progress?.onEvent({ type: "activity", label: "Reading" });
+        await progress?.complete({ text: "Built.", platformContext: {} });
+      },
+    );
+
+    const cancelBlock = {
+      type: "actions",
+      block_id: "agent-native-running-999.006",
+      elements: [
+        expect.objectContaining({
+          action_id: "agent_native_cancel",
+          value: "ctl_cancel",
+        }),
+      ],
+    };
+    const methods = requests.map((request) => request.method);
+    const appends = requests.filter(
+      (request) => request.method === "chat.appendStream",
+    );
+    expect(appends.at(0)?.body.chunks).toEqual([
+      { type: "blocks", blocks: [cancelBlock] },
+    ]);
+    const swapIndex = requests.findIndex(
+      (request) =>
+        request.method === "chat.appendStream" &&
+        request.body.chunks?.at(0)?.blocks?.at(0)?.type === "divider",
+    );
+    expect(requests.at(swapIndex)?.body.chunks).toEqual([
+      {
+        type: "blocks",
+        blocks: [{ type: "divider", block_id: "agent-native-running-999.006" }],
+      },
+    ]);
+    expect(swapIndex).toBe(methods.indexOf("chat.stopStream") - 1);
+    expect(
+      JSON.stringify(
+        requests.find((request) => request.method === "chat.stopStream")?.body,
+      ),
+    ).not.toContain("agent_native_cancel");
+  });
+
+  it("swaps out a resumed stream's Cancel button when it fails", async () => {
+    const requests = recordSlackCalls();
+    const progress = await slackAdapter({
+      resolveBotToken: async () => "managed-token",
+    }).resumeRunProgress?.(
+      {
+        platform: "slack",
+        externalThreadId: "A123:T123:C123:111.222",
+        text: "build it",
+        senderId: "U123",
+        tenantId: "T123",
+        timestamp: 1,
+        platformContext: { channelId: "C123", threadTs: "111.222" },
+      },
+      { kind: "slack-stream", streamTs: "999.007" },
+    );
+
+    await progress?.fail("The request failed.");
+
+    expect(requests.map((request) => request.method).slice(0, 2)).toEqual([
+      "chat.appendStream",
+      "chat.stopStream",
+    ]);
+    expect(requests.at(0)?.body.chunks).toEqual([
+      {
+        type: "blocks",
+        blocks: [{ type: "divider", block_id: "agent-native-running-999.007" }],
+      },
+    ]);
+  });
+
+  it("adds no divider to a stream that never showed a Cancel button", async () => {
+    const requests = recordSlackCalls("999.008");
+    const progress = await slackAdapter({
+      resolveBotToken: async () => "managed-token",
+    }).startRunProgress?.({
+      platform: "slack",
+      externalThreadId: "A123:T123:C123:111.222",
+      text: "build it",
+      senderId: "U123",
+      tenantId: "T123",
+      timestamp: 1,
+      platformContext: { channelId: "C123", threadTs: "111.222" },
+    });
+
+    await progress?.complete({ text: "Built.", platformContext: {} });
+
+    expect(
+      requests.filter((request) => request.method === "chat.appendStream"),
+    ).toEqual([]);
   });
 
   it("resumes a Slack stream without starting a second task card", async () => {
@@ -2067,6 +2333,243 @@ describe("slackAdapter", () => {
     expect(deliveryBodies[0].blocks).toEqual(blocks);
   });
 
+  it("posts HTTPS Markdown images as Slack image blocks with their alt text", async () => {
+    fileUploadMocks.findFileUploadProviderOwningUrl.mockResolvedValue({
+      id: "builder",
+    });
+    const adapter = slackAdapter();
+    const formatted = adapter.formatAgentResponse?.(
+      "Before ![chart](https://example.test/chart.png) after ![private](http://example.test/private.png)",
+    );
+
+    expect(formatted?.text).not.toContain("https://example.test/chart.png");
+    expect(formatted?.text).toContain(
+      "!<http://example.test/private.png|private>",
+    );
+    expect(formatted?.platformContext.imageUrls).toEqual([
+      { url: "https://example.test/chart.png", alt: "chart" },
+    ]);
+    process.env.SLACK_BOT_TOKEN = "xoxb-test";
+    const delivered: any[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string, init?: RequestInit) => {
+        if (String(url).includes("chat.postMessage")) {
+          delivered.push(JSON.parse(String(init?.body ?? "{}")));
+        }
+        return Promise.resolve(
+          new Response(JSON.stringify({ ok: true, ts: "123.456" })),
+        );
+      }),
+    );
+    await adapter.sendResponse?.(formatted!, {
+      platform: "slack",
+      externalThreadId: "C123:123.456",
+      text: "request",
+      timestamp: 1,
+      platformContext: { channelId: "C123", threadTs: "123.456" },
+    });
+    expect(delivered[0].blocks).toContainEqual(
+      expect.objectContaining({
+        type: "image",
+        image_url: "https://example.test/chart.png",
+        alt_text: "chart",
+      }),
+    );
+  });
+
+  it("sends image-only Markdown replies once as a Slack image block", async () => {
+    fileUploadMocks.findFileUploadProviderOwningUrl.mockResolvedValue({
+      id: "builder",
+    });
+    process.env.SLACK_BOT_TOKEN = "xoxb-test";
+    const delivered: any[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string, init?: RequestInit) => {
+        if (String(url).includes("chat.postMessage"))
+          delivered.push(JSON.parse(String(init?.body ?? "{}")));
+        return Promise.resolve(
+          new Response(JSON.stringify({ ok: true, ts: "123.456" })),
+        );
+      }),
+    );
+    const adapter = slackAdapter();
+    const formatted = adapter.formatAgentResponse?.(
+      "![QR code](https://example.test/qr.png)",
+    )!;
+    await adapter.sendResponse?.(formatted, {
+      platform: "slack",
+      externalThreadId: "C123:123.456",
+      text: "request",
+      timestamp: 1,
+      platformContext: { channelId: "C123", threadTs: "123.456" },
+    });
+    expect(delivered).toHaveLength(1);
+    expect(delivered[0].text).toBe("QR code");
+    expect(delivered[0].blocks).toEqual([
+      {
+        type: "image",
+        image_url: "https://example.test/qr.png",
+        alt_text: "QR code",
+      },
+    ]);
+  });
+
+  it("builds first-message sections from the first chunk and preserves auxiliary blocks", async () => {
+    process.env.SLACK_BOT_TOKEN = "xoxb-test";
+    const deliveryBodies: any[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string, init?: RequestInit) => {
+        if (String(url).includes("chat.postMessage")) {
+          deliveryBodies.push(JSON.parse(String(init?.body ?? "{}")));
+        }
+        return Promise.resolve(
+          new Response(JSON.stringify({ ok: true, ts: "123.456" })),
+        );
+      }),
+    );
+
+    const responseText = `${"first chunk ".repeat(450)}follow-up chunk`;
+    const blocks = [
+      { type: "section", text: { type: "mrkdwn", text: "full response" } },
+      {
+        type: "image",
+        image_url: "https://example.test/chart.png",
+        alt_text: "chart",
+      },
+      {
+        type: "actions",
+        elements: [
+          {
+            type: "button",
+            text: { type: "plain_text", text: "Open thread" },
+            url: "https://example.test/thread",
+          },
+        ],
+      },
+    ];
+    await slackAdapter().sendResponse(
+      { text: responseText, platformContext: { blocks } },
+      {
+        platform: "slack",
+        externalThreadId: "C123:123.456",
+        text: "request",
+        timestamp: 1,
+        platformContext: { channelId: "C123", threadTs: "123.456" },
+      },
+    );
+
+    expect(deliveryBodies).toHaveLength(2);
+    const firstSections = deliveryBodies[0].blocks.filter(
+      (block: any) => block.type === "section",
+    );
+    expect(firstSections[0].text.text.length).toBeLessThanOrEqual(3000);
+    expect(responseText.startsWith(firstSections[0].text.text)).toBe(true);
+    expect(
+      firstSections.map((block: any) => block.text.text).join(""),
+    ).not.toContain("follow-up chunk");
+    expect(deliveryBodies[0].blocks).toContainEqual(
+      expect.objectContaining({ type: "image", alt_text: "chart" }),
+    );
+    expect(deliveryBodies[0].blocks).toContainEqual(
+      expect.objectContaining({ type: "actions" }),
+    );
+    expect(deliveryBodies[1].text).toContain("follow-up chunk");
+    expect(deliveryBodies[1].blocks).toBeUndefined();
+  });
+
+  it("keeps unowned Markdown image URLs as links instead of loading them", async () => {
+    fileUploadMocks.findFileUploadProviderOwningUrl.mockResolvedValue(null);
+    process.env.SLACK_BOT_TOKEN = "xoxb-test";
+    const delivered: any[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string, init?: RequestInit) => {
+        if (String(url).includes("chat.postMessage"))
+          delivered.push(JSON.parse(String(init?.body ?? "{}")));
+        return Promise.resolve(
+          new Response(JSON.stringify({ ok: true, ts: "123.456" })),
+        );
+      }),
+    );
+
+    const adapter = slackAdapter();
+    await adapter.sendResponse?.(
+      adapter.formatAgentResponse?.(
+        "![external](https://outside.example.test/image.png)",
+      )!,
+      {
+        platform: "slack",
+        externalThreadId: "C123:123.456",
+        text: "request",
+        timestamp: 1,
+        platformContext: { channelId: "C123", threadTs: "123.456" },
+      },
+    );
+
+    expect(
+      fileUploadMocks.findFileUploadProviderOwningUrl,
+    ).toHaveBeenCalledWith("https://outside.example.test/image.png");
+    expect(delivered).toHaveLength(1);
+    expect(delivered[0].text).toContain(
+      "Image: https://outside.example.test/image.png",
+    );
+    expect(delivered[0].blocks).not.toContainEqual(
+      expect.objectContaining({ type: "image" }),
+    );
+    expect(delivered[0].unfurl_media).toBe(false);
+  });
+
+  it("caps image blocks at Slack's 50-block limit", async () => {
+    fileUploadMocks.findFileUploadProviderOwningUrl.mockResolvedValue({
+      id: "builder",
+    });
+    process.env.SLACK_BOT_TOKEN = "xoxb-test";
+    const delivered: any[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string, init?: RequestInit) => {
+        if (String(url).includes("chat.postMessage"))
+          delivered.push(JSON.parse(String(init?.body ?? "{}")));
+        return Promise.resolve(
+          new Response(JSON.stringify({ ok: true, ts: "123.456" })),
+        );
+      }),
+    );
+    const reply = Array.from(
+      { length: 55 },
+      (_, index) => `![Image ${index}](https://example.test/${index}.png)`,
+    ).join(" ");
+
+    await slackAdapter().sendResponse?.(
+      slackAdapter().formatAgentResponse?.(reply)!,
+      {
+        platform: "slack",
+        externalThreadId: "C123:123.456",
+        text: "request",
+        timestamp: 1,
+        platformContext: { channelId: "C123", threadTs: "123.456" },
+      },
+    );
+
+    expect(delivered).toHaveLength(1);
+    expect(delivered[0].blocks).toHaveLength(50);
+    expect(
+      delivered[0].blocks.every((block: any) => block.type === "image"),
+    ).toBe(true);
+  });
+
+  it("does not send oversized Markdown image URLs as image blocks", async () => {
+    const formatted = slackAdapter().formatAgentResponse?.(
+      `![large](https://example.test/${"a".repeat(3_000)})`,
+    );
+
+    expect(formatted?.platformContext).not.toHaveProperty("imageUrls");
+    expect(formatted?.text).toContain("https://example.test/");
+  });
+
   it("splits Slack section blocks by UTF-8 bytes, not JS character length", async () => {
     process.env.SLACK_BOT_TOKEN = "xoxb-test";
     const deliveryBodies: any[] = [];
@@ -2124,3 +2627,271 @@ function slackEvent(overrides: Record<string, unknown> = {}) {
     },
   } as any;
 }
+
+describe("slackAdapter getStatus", () => {
+  const savedEnv = {
+    SLACK_BOT_TOKEN: process.env.SLACK_BOT_TOKEN,
+    SLACK_SIGNING_SECRET: process.env.SLACK_SIGNING_SECRET,
+  };
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    for (const [key, value] of Object.entries(savedEnv)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
+
+  function saveBotToken(token: string) {
+    process.env.SLACK_BOT_TOKEN = token;
+    process.env.SLACK_SIGNING_SECRET = "signing-secret-example";
+  }
+
+  function stubAuthTest(body: Record<string, unknown>) {
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify(body)));
+    vi.stubGlobal("fetch", fetchMock);
+    return fetchMock;
+  }
+
+  it("reports a saved bot token Slack rejects, without the token", async () => {
+    saveBotToken("xoxb-rejected-status-example");
+    const fetchMock = stubAuthTest({ ok: false, error: "invalid_auth" });
+
+    const status = await slackAdapter().getStatus();
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://slack.com/api/auth.test",
+      expect.objectContaining({
+        method: "POST",
+        redirect: "manual",
+        signal: expect.any(AbortSignal),
+      }),
+    );
+    expect(status.configured).toBe(true);
+    expect(status.details).toMatchObject({
+      hasToken: true,
+      botTokenHealth: "revoked",
+      botTokenError: "invalid_auth",
+    });
+    expect(status.details).not.toHaveProperty("botTokenShared");
+    expect(status.error).toContain(
+      "Slack rejected the saved bot token (invalid_auth)",
+    );
+    expect(JSON.stringify(status)).not.toContain(
+      "xoxb-rejected-status-example",
+    );
+  });
+
+  it("treats an expired token as rejected", async () => {
+    saveBotToken("xoxb-expired-status-example");
+    stubAuthTest({ ok: false, error: "token_expired" });
+
+    const status = await slackAdapter().getStatus();
+
+    expect(status.details).toMatchObject({
+      botTokenHealth: "revoked",
+      botTokenError: "token_expired",
+    });
+  });
+
+  it("keeps other Slack answers out of the status", async () => {
+    saveBotToken("xoxb-other-error-status-example");
+    stubAuthTest({ ok: false, error: "ratelimited" });
+
+    const status = await slackAdapter().getStatus();
+
+    expect(status.details).toMatchObject({
+      botTokenHealth: "degraded",
+      botTokenError: null,
+    });
+    expect(status.error).toBeUndefined();
+  });
+
+  it("reports a working bot token as healthy", async () => {
+    saveBotToken("xoxb-healthy-status-example");
+    stubAuthTest({ ok: true, team_id: "T123", bot_id: "B123" });
+
+    const status = await slackAdapter().getStatus();
+
+    expect(status.details).toMatchObject({
+      botTokenHealth: "healthy",
+      botTokenError: null,
+    });
+    expect(status.error).toBeUndefined();
+  });
+
+  it("doesn't call the token rejected when Slack can't be reached", async () => {
+    saveBotToken("xoxb-unreachable-status-example");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new TypeError("fetch failed");
+      }),
+    );
+
+    const status = await slackAdapter().getStatus();
+
+    expect(status.details).toMatchObject({ botTokenHealth: "degraded" });
+    expect(status.error).toBeUndefined();
+  });
+
+  it("asks Slack once when status requests overlap", async () => {
+    saveBotToken("xoxb-overlapping-status-example");
+    let answer: (response: Response) => void = () => undefined;
+    const fetchMock = vi.fn(
+      () =>
+        new Promise<Response>((resolve) => {
+          answer = resolve;
+        }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const adapter = slackAdapter();
+
+    const statuses = Promise.all([adapter.getStatus(), adapter.getStatus()]);
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    // fixed-sleep-ok: gives the second status call time to make its own Slack request if overlapping checks weren't shared
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    answer(new Response(JSON.stringify({ ok: false, error: "invalid_auth" })));
+
+    for (const status of await statuses) {
+      expect(status.details).toMatchObject({ botTokenHealth: "revoked" });
+    }
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks Slack about a token at most once every five minutes", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-26T12:00:00Z"));
+    saveBotToken("xoxb-cached-status-example");
+    const fetchMock = stubAuthTest({ ok: false, error: "invalid_auth" });
+    const adapter = slackAdapter();
+
+    await adapter.getStatus();
+    vi.setSystemTime(new Date("2026-11-26T12:04:59Z"));
+    await adapter.getStatus();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    vi.setSystemTime(new Date("2026-11-26T12:05:01Z"));
+    await adapter.getStatus();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("asks again after 30 seconds when Slack couldn't be reached", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-26T12:00:00Z"));
+    saveBotToken("xoxb-retry-status-example");
+    const fetchMock = vi.fn(async () => {
+      throw new TypeError("fetch failed");
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const adapter = slackAdapter();
+
+    await adapter.getStatus();
+    vi.setSystemTime(new Date("2026-11-26T12:00:29Z"));
+    await adapter.getStatus();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    vi.setSystemTime(new Date("2026-11-26T12:00:31Z"));
+    await adapter.getStatus();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("checks a replaced token right away", async () => {
+    saveBotToken("xoxb-replaced-old-status-example");
+    stubAuthTest({ ok: false, error: "invalid_auth" });
+    const adapter = slackAdapter();
+    await adapter.getStatus();
+
+    saveBotToken("xoxb-replaced-new-status-example");
+    const fetchMock = stubAuthTest({ ok: true, team_id: "T123" });
+    const status = await adapter.getStatus();
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(status.details).toMatchObject({ botTokenHealth: "healthy" });
+    expect(status.error).toBeUndefined();
+  });
+
+  it("leaves the status alone when a managed workspace is connected", async () => {
+    saveBotToken("xoxb-rejected-with-managed-status-example");
+    stubAuthTest({ ok: false, error: "invalid_auth" });
+    installationStoreMocks.listIntegrationInstallations.mockResolvedValueOnce([
+      {
+        id: "installation-1",
+        status: "connected",
+        teamId: "T123",
+        teamName: "Example",
+        enterpriseId: null,
+        health: "healthy",
+        scopes: ["chat:write"],
+      },
+    ] as never);
+
+    const status = await runWithRequestContext(
+      { userEmail: "owner@example.com" },
+      () => slackAdapter().getStatus(),
+    );
+
+    expect(status.details).toMatchObject({
+      botTokenHealth: "revoked",
+      managedInstallationCount: 1,
+    });
+    expect(status.error).toBeUndefined();
+  });
+
+  it("doesn't count a rejected server-wide token as this workspace's", async () => {
+    saveBotToken("xoxb-shared-rejected-status-example");
+    stubAuthTest({ ok: false, error: "account_inactive" });
+    credentialProviderMocks.isTrustedSelfHostedRuntime.mockReturnValueOnce(
+      false,
+    );
+
+    const status = await slackAdapter().getStatus();
+
+    expect(status.configured).toBe(false);
+    expect(status.details).toMatchObject({
+      hasToken: true,
+      botTokenShared: true,
+      botTokenHealth: "revoked",
+      botTokenError: "account_inactive",
+    });
+    expect(status.error).toContain(
+      "Slack rejected the bot token this server provides (account_inactive)",
+    );
+    expect(status.error).toContain("Connect a Slack workspace with OAuth");
+    expect(status.error).not.toContain("Reinstall the Slack app");
+    expect(status.error).not.toContain("bot token and signing secret");
+    expect(JSON.stringify(status)).not.toContain(
+      "xoxb-shared-rejected-status-example",
+    );
+  });
+
+  it("keeps a working server-wide token configured", async () => {
+    saveBotToken("xoxb-shared-healthy-status-example");
+    stubAuthTest({ ok: true, team_id: "T123", bot_id: "B123" });
+    credentialProviderMocks.isTrustedSelfHostedRuntime.mockReturnValueOnce(
+      false,
+    );
+
+    const status = await slackAdapter().getStatus();
+
+    expect(status.configured).toBe(true);
+    expect(status.details).toMatchObject({
+      botTokenShared: true,
+      botTokenHealth: "healthy",
+    });
+    expect(status.error).toBeUndefined();
+  });
+
+  it("doesn't call Slack when no bot token is saved", async () => {
+    delete process.env.SLACK_BOT_TOKEN;
+    process.env.SLACK_SIGNING_SECRET = "signing-secret-example";
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    const status = await slackAdapter().getStatus();
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(status.details).not.toHaveProperty("botTokenHealth");
+  });
+});

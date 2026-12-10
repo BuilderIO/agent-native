@@ -7,6 +7,7 @@ import {
 import { useT } from "@agent-native/core/client/i18n";
 import { startWorkspaceProviderOAuth } from "@agent-native/core/client/integrations";
 import { openOAuthPopup } from "@agent-native/core/client/oauth-popup";
+import { GoogleServicesCard } from "@agent-native/toolkit/app/setup-connections";
 import {
   IconMail,
   IconX,
@@ -194,7 +195,9 @@ export function GoogleConnectBanner({
       }
       pollHandle = null;
     };
-    void fetch(`${origin}${agentNativePath(endpoint)}?${params.toString()}`, {
+    const startUrl = new URL(agentNativePath(endpoint), origin);
+    startUrl.search = params.toString();
+    void fetch(startUrl, {
       method: "POST",
       credentials: "include",
       headers: { "X-Agent-Native-Desktop-Verifier": verifier },
@@ -500,6 +503,7 @@ export function GoogleConnectBanner({
         <p className="mt-2 max-w-sm text-sm text-muted-foreground leading-relaxed">
           {t("mail.googleConnect.heroDescription")}
         </p>
+        <GoogleServicesCard appId="mail" className="mt-6" />
         {googleStatus.isError ? (
           <Button
             size="sm"

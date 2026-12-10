@@ -1,10 +1,6 @@
 import { configureTracking } from "@agent-native/core/client/analytics";
 import { appPath, appApiPath } from "@agent-native/core/client/api-path";
-import {
-  createAgentNativeQueryClient,
-  useDbSync,
-  useSession,
-} from "@agent-native/core/client/hooks";
+import { createAgentNativeQueryClient } from "@agent-native/core/client/create-query-client";
 import { getEmbedAuthToken } from "@agent-native/core/client/host";
 import {
   DEFAULT_LOCALE,
@@ -18,7 +14,9 @@ import {
   isDynamicImportFailureMessage,
   recoverFromStaleChunkError,
 } from "@agent-native/core/client/route-chunk-recovery";
-import { getThemeInitScript } from "@agent-native/core/client/ui";
+import { getThemeInitScript } from "@agent-native/core/client/theme";
+import { useDbSync } from "@agent-native/core/client/use-db-sync";
+import { useSession } from "@agent-native/core/client/use-session";
 import { ErrorReportActions } from "@agent-native/toolkit/app/feedback";
 import { AppProviders } from "@agent-native/toolkit/app/providers";
 import { AppShellSkeleton } from "@agent-native/toolkit/app/shared";
@@ -42,15 +40,26 @@ import { Button } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
 import { AppToolkitProvider } from "@/components/ui/toolkit-provider";
 import { LABELS_QUERY_KEY, markExternalEmailRefresh } from "@/hooks/use-emails";
-import { invalidateInboxThreads } from "@/hooks/use-inbox-threads";
+import {
+  INBOX_THREADS_QUERY_KEY,
+  invalidateInboxThreads,
+} from "@/hooks/use-inbox-threads";
 import {
   MAIL_INTEGRATION_STATUS_QUERY_KEY,
   mailIntegrationProviderFromAppStateKey,
 } from "@/lib/integration-status";
 import { shouldInvalidateMailQueryForActionEvent } from "@/lib/sync-invalidation";
 import { TAB_ID } from "@/lib/tab-id";
-import { getThreadCacheOwner, setThreadCacheOwner } from "@/lib/thread-cache";
+import {
+  bindThreadCacheQueryClient,
+  getThreadCacheOwner,
+  setThreadCacheOwner,
+} from "@/lib/thread-cache";
 
+import {
+  BUILDER_SIGNUP_EXPERIMENT_ID,
+  BUILDER_SIGNUP_HOSTED_HOSTS,
+} from "../shared/builder-signup.js";
 import { i18nCatalog } from "./i18n";
 
 import stylesheet from "./global.css?url";
@@ -376,6 +385,11 @@ const MAIL_QUERY_MUTATION_ACTIONS = new Set([
   "update-queued-draft",
 ]);
 
+const INTEGRATION_KEY_ACTIONS = new Set([
+  "save-integration-key",
+  "delete-integration-key",
+]);
+
 const SCHEDULED_JOB_MUTATION_ACTIONS = new Set([
   "cancel-scheduled-email",
   "confirm-uncertain-scheduled-email",
@@ -437,7 +451,9 @@ export function createMailSyncEventHandler(qc: QueryClient) {
           queueMicrotask(() => {
             refreshSignalInvalidationScheduled = false;
             void qc.invalidateQueries({ queryKey: LABELS_QUERY_KEY });
-            void invalidateInboxThreads(qc);
+            // Another session's change only needs the SQL read refreshed. It
+            // does not force a Gmail sync; that stays with explicit refresh.
+            void qc.invalidateQueries({ queryKey: INBOX_THREADS_QUERY_KEY });
           });
         }
       }
@@ -477,6 +493,13 @@ export function createMailSyncEventHandler(qc: QueryClient) {
         }
       }
     } else if (data.source === "action") {
+      if (data.key && INTEGRATION_KEY_ACTIONS.has(data.key)) {
+        void qc.invalidateQueries({
+          queryKey: MAIL_INTEGRATION_STATUS_QUERY_KEY,
+        });
+        void qc.invalidateQueries({ queryKey: ["integration-data"] });
+        return;
+      }
       if (!data.key || !MAIL_QUERY_MUTATION_ACTIONS.has(data.key)) return;
       if (SCHEDULED_JOB_MUTATION_ACTIONS.has(data.key)) {
         void qc.invalidateQueries({ queryKey: ["scheduled-jobs"] });
@@ -549,7 +572,7 @@ function AppContent() {
     setCacheOwner(owner);
   }, [owner]);
 
-  if (owner !== cacheOwner) return null;
+  if (status === "loading" || owner !== cacheOwner) return null;
 
   return (
     <>
@@ -576,10 +599,16 @@ export function computeSessionBypass(): boolean {
 }
 
 export default function Root() {
-  const [queryClient] = useState(() => createAgentNativeQueryClient());
+  const [queryClient] = useState(() => {
+    const client = createAgentNativeQueryClient();
+    bindThreadCacheQueryClient(client);
+    return client;
+  });
   return (
     <AppToolkitProvider>
       <AppProviders
+        builderSignupExperiment={BUILDER_SIGNUP_EXPERIMENT_ID}
+        builderSignupHostedHosts={BUILDER_SIGNUP_HOSTED_HOSTS}
         queryClient={queryClient}
         skeletonLayout="mail"
         themeAttribute={["class", "data-theme"]}

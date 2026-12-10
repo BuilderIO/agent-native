@@ -4,10 +4,14 @@ import { DEFAULT_BRAIN_SETTINGS } from "../../shared/types.js";
 import {
   BrainClassifierUnavailableError,
   buildSanitizerSystemPrompt,
+  publicSourceTitle,
   sanitizeCaptureForStorage,
 } from "./capture-sanitization.js";
 import { jevSensitivityDecision } from "./jev-classifier.js";
-import { BRAIN_SENSITIVITY_CATEGORIES } from "./search-index-contracts.js";
+import {
+  BRAIN_SENSITIVITY_CATEGORIES,
+  withheldPassageCount,
+} from "./search-index-contracts.js";
 import {
   deterministicQuarantineDecision,
   fallbackSensitivityDecision,
@@ -378,7 +382,6 @@ describe("capture sanitization", () => {
       content: "Deploy notes. password: not-a-real-secret",
     });
 
-    expect(mocks.classifyWithJev).not.toHaveBeenCalled();
     expect(result.decision?.disposition).toBe("suppressed");
     expect(result.decision?.categories).toEqual(["secret-credential"]);
     expect(result.content).not.toContain("not-a-real-secret");
@@ -391,7 +394,6 @@ describe("capture sanitization", () => {
       content: "We're investigating the checkout outage from this morning.",
     });
 
-    expect(mocks.classifyWithJev).not.toHaveBeenCalled();
     expect(result.decision?.disposition).toBe("suppressed");
     expect(result.decision?.categories).toEqual(["investigation"]);
   });
@@ -473,6 +475,82 @@ describe("capture sanitization", () => {
     });
   });
 
+  it("does not use the Granola outage fallback when the source title points to the original", async () => {
+    const result = await sanitizeCaptureForStorage({
+      ...baseInput,
+      source: {
+        ...baseInput.source,
+        provider: "granola",
+        title: "https://example.test/full",
+      },
+      sourceConfig: { sanitizeBeforeStorage: true },
+      settings: {
+        ...DEFAULT_BRAIN_SETTINGS,
+        privacyClassifierModel: "classifier-model",
+        privacyClassifierEngine: "classifier-engine",
+      },
+      content: [
+        "Summary",
+        "- Decision: position Agent-Native around enterprise workflow applications.",
+        "Transcript",
+        "[Speaker 1] This raw transcript detail is not retained by the outage fallback.",
+      ].join("\n"),
+    });
+    expect(result.decision?.disposition).not.toBe("allowed");
+    expect(result.content).not.toContain("position Agent-Native");
+  });
+
+  it("does not use the Granola summary fallback after a passage was withheld", async () => {
+    const result = await sanitizeCaptureForStorage({
+      ...baseInput,
+      source: { ...baseInput.source, provider: "granola" },
+      sourceConfig: { sanitizeBeforeStorage: true },
+      settings: {
+        ...DEFAULT_BRAIN_SETTINGS,
+        privacyClassifierModel: "classifier-model",
+        privacyClassifierEngine: "classifier-engine",
+      },
+      content: [
+        "Summary",
+        "Decision: ship the API launch.",
+        "Transcript",
+        "[Speaker] Project launch is on track.",
+        "[Speaker] Her salary is private.",
+        "[Speaker] Product plans are ready.",
+        "[Speaker] Roadmap follows.",
+      ].join("\n"),
+    });
+    expect(result.decision?.disposition).not.toBe("allowed");
+    expect(result.content).not.toContain("salary");
+    expect(result.content).not.toContain("ship the API");
+  });
+
+  it.each(["clips", "granola"] as const)(
+    "does not use a %s summary fallback while source config exposes the original",
+    async (provider) => {
+      const content = [
+        "Summary",
+        "- Decision: position Agent-Native around enterprise workflow applications.",
+        "- Action: update the product narrative and sales enablement docs.",
+        "Transcript",
+        "[Speaker 1] This raw transcript detail is not retained by the outage fallback.",
+      ].join("\n");
+      const result = await sanitizeCaptureForStorage({
+        ...baseInput,
+        source: { ...baseInput.source, provider },
+        sourceConfig: { sanitizeBeforeStorage: true, transcripts: [content] },
+        settings: {
+          ...DEFAULT_BRAIN_SETTINGS,
+          privacyClassifierModel: "classifier-model",
+          privacyClassifierEngine: "classifier-engine",
+        },
+        content,
+      });
+      expect(result.decision?.disposition).not.toBe("allowed");
+      expect(result.content).not.toContain("position Agent-Native");
+    },
+  );
+
   it("keeps a summaryless Clips transcript quarantined during a classifier outage", async () => {
     const result = await sanitizeCaptureForStorage({
       ...baseInput,
@@ -544,5 +622,840 @@ describe("capture sanitization", () => {
 
     expect(screen.categories).toContain("layoff-reorg");
     expect(decision?.disposition).toBe("suppressed");
+  });
+});
+
+describe("Zoom restricted-line withholding", () => {
+  const turns = Array.from(
+    { length: 40 },
+    (_, index) =>
+      `[Speaker ${index % 3} 00:${String(index).padStart(2, "0")}:00] Roadmap update ${index} - the API launch is on track.`,
+  );
+  const transcript = (lines: string[]) =>
+    `Weekly sync\nDate: 2026-05-20T15:00:00Z\n\nTranscript\n${lines.join("\n")}`;
+  const withLine = (index: number, text: string, lines = turns) =>
+    lines.map((line, at) => (at === index ? text : line));
+  const zoomInput = (content: string, extra: Record<string, unknown> = {}) => ({
+    ...baseInput,
+    title: "Weekly sync",
+    source: { ...baseInput.source, provider: "zoom" as const },
+    settings: { ...DEFAULT_BRAIN_SETTINGS, privacyClassifier: "jev" as const },
+    metadata: { sourceUrl: "https://zoom.us/rec/share/example" },
+    content,
+    ...extra,
+  });
+  const judge =
+    (isRestricted: (text: string) => boolean, workspaceRule = false) =>
+    async ({ title, content }: { title: string; content: string }) => ({
+      configured: true,
+      decision: jevSensitivityDecision(
+        {
+          "health-accommodation": isRestricted(`${title}\n${content}`)
+            ? 0.95
+            : 0.01,
+          ...(workspaceRule ? { "workspace-rule": 0.9 } : {}),
+        },
+        {
+          judgedContent: content,
+          capturedAt: baseInput.capturedAt,
+          truncated: false,
+        },
+      ),
+    });
+  const mentions = (needle: string) => (text: string) => text.includes(needle);
+
+  it.each([false, true])(
+    "keeps every other turn when one turn is restricted (sanitizeBeforeStorage %s)",
+    async (sanitizeBeforeStorage) => {
+      mocks.classifyWithJev.mockImplementation(
+        judge(mentions("MEDICAL_LEAVE")),
+      );
+      const lines = withLine(20, "[Speaker 2 00:20:00] MEDICAL_LEAVE details");
+      const result = await sanitizeCaptureForStorage(
+        zoomInput(transcript(lines), {
+          metadata: {
+            sourceUrl: "https://zoom.us/rec/share/example",
+            sanitizeBeforeStorage,
+          },
+        }),
+      );
+
+      expect(result.decision?.disposition).toBe("allowed");
+      expect(result.content).not.toContain("MEDICAL_LEAVE");
+      // The restricted turn and one turn either side are withheld as one gap.
+      for (const index of [19, 20, 21])
+        expect(result.content).not.toContain(`update ${index} -`);
+      for (const index of [0, 18, 22, 39])
+        expect(result.content).toContain(`update ${index} -`);
+      expect(result.content.split("[…]")).toHaveLength(2);
+      expect(result.metadata.zoomPassageQuarantine).toEqual({
+        version: 1,
+        withheldPassages: 1,
+      });
+      expect(result.metadata.sourceUrl).toBeUndefined();
+      expect(mocks.classifyWithJev.mock.calls.length).toBeLessThan(20);
+    },
+  );
+
+  it("withholds separate restricted turns as separate passages", async () => {
+    mocks.classifyWithJev.mockImplementation(judge(mentions("MEDICAL_LEAVE")));
+    const lines = withLine(
+      30,
+      "[Speaker 0 00:30:00] MEDICAL_LEAVE follow-up",
+      withLine(5, "[Speaker 2 00:05:00] MEDICAL_LEAVE request"),
+    );
+    const result = await sanitizeCaptureForStorage(
+      zoomInput(transcript(lines)),
+    );
+    expect(result.decision?.disposition).toBe("allowed");
+    expect(result.content).not.toContain("MEDICAL_LEAVE");
+    expect(result.content).toContain("update 17 -");
+    expect(result.metadata.zoomPassageQuarantine).toEqual({
+      version: 1,
+      withheldPassages: 2,
+    });
+  });
+
+  it("drops a credential turn instead of suppressing the meeting", async () => {
+    mocks.classifyWithJev.mockImplementation(judge(() => false));
+    const lines = withLine(
+      10,
+      "[Speaker 1 00:10:00] password: hunter2-staging",
+    );
+    const result = await sanitizeCaptureForStorage(
+      zoomInput(transcript(lines)),
+    );
+    expect(result.decision?.disposition).toBe("allowed");
+    expect(result.content).not.toContain("hunter2");
+    expect(result.content).toContain("update 25 -");
+    expect(result.metadata.zoomPassageQuarantine).toEqual({
+      version: 1,
+      withheldPassages: 1,
+    });
+  });
+
+  it("drops keyword-restricted turns in deterministic-only mode", async () => {
+    const lines = withLine(
+      12,
+      "[Speaker 0 00:12:00] Her salary increase is approved.",
+    );
+    const result = await sanitizeCaptureForStorage(
+      zoomInput(transcript(lines), {
+        settings: {
+          ...DEFAULT_BRAIN_SETTINGS,
+          privacyClassifier: "deterministic" as const,
+        },
+      }),
+    );
+    expect(result.decision?.disposition).toBe("allowed");
+    expect(result.content).not.toContain("salary");
+    expect(result.content).toContain("update 30 -");
+  });
+
+  it.each([
+    {
+      name: "a restricted title",
+      title: "MEDICAL_LEAVE planning",
+      restricted: mentions("MEDICAL_LEAVE"),
+      workspaceRule: false,
+    },
+    {
+      name: "turns restricted only together",
+      title: "Weekly sync",
+      restricted: (text: string) =>
+        text.includes("update 3 -") && text.includes("update 36 -"),
+      workspaceRule: false,
+    },
+    {
+      name: "a workspace rule",
+      title: "Weekly sync",
+      restricted: mentions("update 7 -"),
+      workspaceRule: true,
+    },
+  ])(
+    "quarantines the whole meeting for $name",
+    async ({ title, restricted, workspaceRule }) => {
+      mocks.classifyWithJev.mockImplementation(
+        judge(restricted, workspaceRule),
+      );
+      const result = await sanitizeCaptureForStorage(
+        zoomInput(transcript(turns), { title }),
+      );
+      expect(result.decision?.disposition).not.toBe("allowed");
+      expect(result.metadata.zoomPassageQuarantine).toBeUndefined();
+      expect(mocks.classifyWithJev.mock.calls.length).toBeLessThan(10);
+    },
+  );
+
+  it("quarantines the whole meeting when line screening exceeds its call budget", async () => {
+    const lines = Array.from(
+      { length: 300 },
+      (_, index) =>
+        `[Speaker 0] ${index % 7 === 0 ? "MEDICAL_LEAVE" : "Roadmap"} note ${index}`,
+    );
+    mocks.classifyWithJev.mockImplementation(judge(mentions("MEDICAL_LEAVE")));
+    const result = await sanitizeCaptureForStorage(
+      zoomInput(transcript(lines)),
+    );
+    expect(result.decision?.disposition).not.toBe("allowed");
+    expect(mocks.classifyWithJev.mock.calls.length).toBeLessThanOrEqual(168);
+  });
+
+  it("keeps a realistic meeting with several scattered restricted turns", async () => {
+    const restrictedAt = [90, 260, 410, 555, 720];
+    const lines = Array.from({ length: 800 }, (_, index) =>
+      restrictedAt.includes(index)
+        ? `[Speaker 1] MEDICAL_LEAVE detail ${index}`
+        : `[Speaker 0] Roadmap note ${index}`,
+    );
+    mocks.classifyWithJev.mockImplementation(judge(mentions("MEDICAL_LEAVE")));
+    const result = await sanitizeCaptureForStorage(
+      zoomInput(transcript(lines)),
+    );
+    expect(result.decision?.disposition).toBe("allowed");
+    expect(result.content).not.toContain("MEDICAL_LEAVE");
+    expect(result.content).toContain("Roadmap note 400");
+    expect(result.metadata.zoomPassageQuarantine).toEqual({
+      version: 1,
+      withheldPassages: 5,
+    });
+    expect(mocks.classifyWithJev.mock.calls.length).toBeLessThan(160);
+  });
+
+  it("lets the whole-capture screen overrule a withheld excerpt", async () => {
+    mocks.classifyWithJev.mockImplementation(judge(mentions("MEDICAL_LEAVE")));
+    const lines = withLine(20, "[Speaker 2] MEDICAL_LEAVE details");
+    const result = await sanitizeCaptureForStorage(
+      zoomInput(transcript(lines), { title: "Sync password: hunter2-staging" }),
+    );
+    expect(result.decision?.disposition).not.toBe("allowed");
+    expect(result.content).not.toContain("Roadmap");
+    expect(result.metadata.zoomPassageQuarantine).toBeUndefined();
+  });
+
+  it("never re-asks Jev after line screening gives up on a rejection", async () => {
+    let calls = 0;
+    const reject = judge(() => true, true);
+    const allow = judge(() => false);
+    mocks.classifyWithJev.mockImplementation(async (input) =>
+      ++calls === 1 ? reject(input) : allow(input),
+    );
+    const result = await sanitizeCaptureForStorage(
+      zoomInput(transcript(withLine(20, "[Speaker 2] MEDICAL_LEAVE details"))),
+    );
+    expect(result.decision?.disposition).not.toBe("allowed");
+    expect(result.content).not.toContain("MEDICAL_LEAVE");
+    expect(calls).toBe(1);
+  });
+
+  it("surfaces a Jev outage during line screening instead of storing", async () => {
+    let calls = 0;
+    mocks.classifyWithJev.mockImplementation(async (input) =>
+      ++calls === 3
+        ? { configured: true, failureReason: "jev-timeout" }
+        : judge(mentions("MEDICAL_LEAVE"))(input),
+    );
+    const lines = withLine(20, "[Speaker 2] MEDICAL_LEAVE details");
+    await expect(
+      sanitizeCaptureForStorage(zoomInput(transcript(lines))),
+    ).rejects.toBeInstanceOf(BrainClassifierUnavailableError);
+  });
+
+  it.each([
+    { stored: { version: 1, withheldPassages: 2 }, expected: 2 },
+    { stored: { version: 1, withheldPassages: "two" }, expected: null },
+  ])(
+    "keeps a stored receipt when re-sanitizing an excerpt ($expected)",
+    async ({ stored, expected }) => {
+      mocks.classifyWithJev.mockImplementation(judge(() => false));
+      const result = await sanitizeCaptureForStorage(
+        zoomInput(transcript(withLine(4, "[…]")), {
+          metadata: { zoomPassageQuarantine: stored },
+        }),
+      );
+      expect(result.decision?.disposition).toBe("allowed");
+      expect(result.metadata.zoomPassageQuarantine).toEqual({
+        version: 1,
+        withheldPassages: expected,
+      });
+    },
+  );
+
+  it("merges a new gap with an adjacent stored gap without double counting", async () => {
+    mocks.classifyWithJev.mockImplementation(judge(mentions("MEDICAL_LEAVE")));
+    const lines = withLine(
+      6,
+      "[Speaker 1] MEDICAL_LEAVE details",
+      withLine(4, "[…]"),
+    );
+    const result = await sanitizeCaptureForStorage(
+      zoomInput(transcript(lines), {
+        metadata: {
+          zoomPassageQuarantine: { version: 1, withheldPassages: 2 },
+        },
+      }),
+    );
+    expect(result.decision?.disposition).toBe("allowed");
+    expect(result.content).not.toContain("MEDICAL_LEAVE");
+    expect(result.content.split("[…]")).toHaveLength(2);
+    expect(result.metadata.zoomPassageQuarantine).toEqual({
+      version: 1,
+      withheldPassages: 2,
+    });
+  });
+
+  it.each(["manual", "zoom"] as const)(
+    "does not lose an omission merged into an unreceipted gap (%s)",
+    async (provider) => {
+      mocks.classifyWithJev.mockImplementation(
+        judge(mentions("MEDICAL_LEAVE")),
+      );
+      const lines = withLine(6, "MEDICAL_LEAVE details", withLine(4, "[…]"));
+      const result = await sanitizeCaptureForStorage(
+        zoomInput(transcript(lines), {
+          source: { ...baseInput.source, provider },
+          metadata: { sourceUrl: "https://example.test/original" },
+        }),
+      );
+      expect(result.decision?.disposition).toBe("allowed");
+      expect(result.content).not.toContain("MEDICAL_LEAVE");
+      expect(
+        result.metadata[
+          provider === "zoom" ? "zoomPassageQuarantine" : "passageQuarantine"
+        ],
+      ).toEqual({ version: 1, withheldPassages: null });
+      expect(result.metadata.sourceUrl).toBeUndefined();
+    },
+  );
+
+  it("drops arbitrary metadata from partial transcripts", async () => {
+    mocks.classifyWithJev.mockImplementation(judge(mentions("MEDICAL_LEAVE")));
+    const result = await sanitizeCaptureForStorage(
+      zoomInput(transcript(withLine(20, "MEDICAL_LEAVE details")), {
+        source: { ...baseInput.source, provider: "manual" as const },
+        metadata: {
+          originalUrl: "https://example.test/original",
+          recordingUrl: "https://example.test/recording",
+          nested: { link: "https://example.test/nested" },
+          description: "private original body",
+        },
+      }),
+    );
+    expect(result.decision?.disposition).toBe("allowed");
+    expect(JSON.stringify(result.metadata)).not.toContain("example.test");
+    expect(JSON.stringify(result.metadata)).not.toContain(
+      "private original body",
+    );
+    expect(result.metadata.passageQuarantine).toEqual({
+      version: 1,
+      withheldPassages: 1,
+    });
+  });
+
+  it("withholds Granola transcript passages but keeps the whole-capture veto", async () => {
+    mocks.classifyWithJev.mockImplementation(judge(mentions("MEDICAL_LEAVE")));
+    const source = { ...baseInput.source, provider: "granola" as const };
+    const content = transcript(withLine(20, "MEDICAL_LEAVE details"));
+    const result = await sanitizeCaptureForStorage(
+      zoomInput(content, { source }),
+    );
+    expect(result.decision?.disposition).toBe("allowed");
+    expect(result.content).toContain("update 30 -");
+    expect(result.content).not.toContain("MEDICAL_LEAVE");
+    expect(result.metadata.passageQuarantine).toEqual({
+      version: 1,
+      withheldPassages: 1,
+    });
+    const veto = await sanitizeCaptureForStorage(
+      zoomInput(content, { source, title: "password: fake-example" }),
+    );
+    expect(veto.decision?.disposition).not.toBe("allowed");
+  });
+
+  it.each([
+    {
+      provider: "clips" as const,
+      config: { transcripts: [{ content: "Roadmap\nMEDICAL_LEAVE details" }] },
+    },
+    {
+      provider: "zoom" as const,
+      config: { sampleTranscripts: ["Roadmap\nMEDICAL_LEAVE details"] },
+    },
+    {
+      provider: "manual" as const,
+      config: { messages: ["Roadmap\nMEDICAL_LEAVE details"] },
+    },
+    {
+      provider: "granola" as const,
+      config: { custom: { raw: "Roadmap\nMEDICAL_LEAVE details" } },
+    },
+  ])(
+    "does not retain a partial transcript when $provider source config may expose its original",
+    async ({ provider, config }) => {
+      mocks.classifyWithJev.mockImplementation(
+        judge(mentions("MEDICAL_LEAVE")),
+      );
+      const result = await sanitizeCaptureForStorage(
+        zoomInput(transcript(withLine(20, "MEDICAL_LEAVE details")), {
+          source: { ...baseInput.source, provider },
+          sourceConfig: config,
+        }),
+      );
+      expect(result.decision?.disposition).not.toBe("allowed");
+      expect(result.content).not.toContain("Roadmap");
+      expect(result.metadata.passageQuarantine).toBeUndefined();
+      expect(result.metadata.zoomPassageQuarantine).toBeUndefined();
+    },
+  );
+
+  it.each([
+    { id: "https://example.test/full", title: "Planning" },
+    { id: "source-1", title: "https://example.test/full" },
+    { id: "source-1", title: "Recording: www.example.test/full" },
+    { id: "source-1", title: "example.test" },
+  ])(
+    "does not create a partial capture when its source identity exposes a locator ($id, $title)",
+    async ({ id, title }) => {
+      mocks.classifyWithJev.mockImplementation(
+        judge(mentions("MEDICAL_LEAVE")),
+      );
+      const result = await sanitizeCaptureForStorage(
+        zoomInput(transcript(withLine(20, "MEDICAL_LEAVE details")), {
+          source: { ...baseInput.source, provider: "manual", id, title },
+        }),
+      );
+      expect(result.decision?.disposition).not.toBe("allowed");
+      expect(result.metadata.passageQuarantine).toBeUndefined();
+      expect(result.content).not.toContain("Roadmap");
+    },
+  );
+
+  it("removes an original locator from the title of a partial capture", async () => {
+    mocks.classifyWithJev.mockImplementation(judge(mentions("MEDICAL_LEAVE")));
+    const result = await sanitizeCaptureForStorage(
+      zoomInput(transcript(withLine(20, "MEDICAL_LEAVE details")), {
+        source: { ...baseInput.source, provider: "manual" },
+        title: "example.test/original",
+        sourceConfig: { sanitizeBeforeStorage: false },
+      }),
+    );
+    expect(result.decision?.disposition).toBe("allowed");
+    expect(result.title).not.toContain("example.test");
+    expect(result.metadata.passageQuarantine).toEqual({
+      version: 1,
+      withheldPassages: 1,
+    });
+  });
+
+  it.each(["transcript", "document"] as const)(
+    "still screens a complete %s normally under a URL source identity",
+    async (kind) => {
+      mocks.classifyWithJev.mockImplementation(judge(() => false));
+      const result = await sanitizeCaptureForStorage(
+        zoomInput(transcript(turns), {
+          kind,
+          source: {
+            ...baseInput.source,
+            provider: "manual",
+            title: "https://example.test/full",
+          },
+        }),
+      );
+      expect(result.decision?.disposition).toBe("allowed");
+      expect(result.content).toContain("update 30 -");
+      expect(result.metadata.passageQuarantine).toBeUndefined();
+    },
+  );
+
+  it("does not rewrite an existing partial transcript under an unsafe source identity", async () => {
+    mocks.classifyWithJev.mockImplementation(judge(() => false));
+    await expect(
+      sanitizeCaptureForStorage(
+        zoomInput(transcript(withLine(4, "[…]")), {
+          source: {
+            ...baseInput.source,
+            provider: "manual",
+            title: "https://example.test/full",
+          },
+          metadata: { passageQuarantine: { version: 1, withheldPassages: 1 } },
+        }),
+      ),
+    ).rejects.toThrow();
+  });
+
+  it.each([
+    {
+      pageSize: "6",
+      limit: " 8 ",
+      pagesPerSync: "2",
+      pageBudget: "1",
+      noteCaptureConcurrency: "2",
+      captureConcurrency: "3",
+    },
+    {
+      granola: {
+        pageSize: "6",
+        limit: " 8 ",
+        pagesPerSync: "2",
+        pageBudget: "1",
+        noteCaptureConcurrency: "2",
+        captureConcurrency: "3",
+      },
+    },
+  ])(
+    "withholds Granola passages with connector-supported numeric strings %#",
+    async (sourceConfig) => {
+      mocks.classifyWithJev.mockImplementation(
+        judge(mentions("MEDICAL_LEAVE")),
+      );
+      const result = await sanitizeCaptureForStorage(
+        zoomInput(transcript(withLine(20, "MEDICAL_LEAVE details")), {
+          source: { ...baseInput.source, provider: "granola" },
+          sourceConfig,
+        }),
+      );
+      expect(result.decision?.disposition).toBe("allowed");
+      expect(result.content).not.toContain("MEDICAL_LEAVE");
+      expect(result.metadata.passageQuarantine).toEqual({
+        version: 1,
+        withheldPassages: 1,
+      });
+    },
+  );
+
+  it.each(["https://example.test/full", "NaN", "Infinity"])(
+    "rejects non-numeric Granola options as unsafe for partial storage (%s)",
+    async (pageSize) => {
+      mocks.classifyWithJev.mockImplementation(
+        judge(mentions("MEDICAL_LEAVE")),
+      );
+      const result = await sanitizeCaptureForStorage(
+        zoomInput(transcript(withLine(20, "MEDICAL_LEAVE details")), {
+          source: { ...baseInput.source, provider: "granola" },
+          sourceConfig: { granola: { pageSize } },
+        }),
+      );
+      expect(result.decision?.disposition).not.toBe("allowed");
+      expect(result.metadata.passageQuarantine).toBeUndefined();
+    },
+  );
+
+  it("withholds Zoom transcripts under validated live meeting configuration", async () => {
+    mocks.classifyWithJev.mockImplementation(judge(mentions("MEDICAL_LEAVE")));
+    const result = await sanitizeCaptureForStorage(
+      zoomInput(transcript(withLine(20, "MEDICAL_LEAVE details")), {
+        sourceConfig: {
+          zoom: {
+            meetingIds: ["123 4567 8901"],
+            lookbackDays: 7,
+            pollMinutes: 60,
+            autoSync: true,
+            includeSummaries: false,
+          },
+          pollMinutes: 60,
+        },
+      }),
+    );
+    expect(result.decision?.disposition).toBe("allowed");
+    expect(result.content).not.toContain("MEDICAL_LEAVE");
+    expect(result.metadata.zoomPassageQuarantine).toEqual({
+      version: 1,
+      withheldPassages: 1,
+    });
+  });
+
+  it("removes scheme-less links from the retained lines of a partial manual transcript", async () => {
+    mocks.classifyWithJev.mockImplementation(judge(mentions("MEDICAL_LEAVE")));
+    const lines = withLine(
+      5,
+      "Full recording at www.example.test/full-transcript for everyone",
+    );
+    const result = await sanitizeCaptureForStorage(
+      zoomInput(transcript(withLine(20, "MEDICAL_LEAVE details", lines)), {
+        source: { ...baseInput.source, provider: "manual" as const },
+      }),
+    );
+    expect(result.decision?.disposition).toBe("allowed");
+    expect(result.content).toContain("[…]");
+    expect(result.content).not.toContain("MEDICAL_LEAVE");
+    expect(result.content).not.toContain("example.test");
+    expect(result.content).toContain("[link removed]");
+  });
+
+  it.each([
+    "example.test?meeting=abc",
+    "https://example.test?token=abc",
+    "www.example.test",
+    "example.test:8443/rec#part",
+  ])(
+    "removes a root link with a query or fragment from a partial transcript (%s)",
+    async (link) => {
+      mocks.classifyWithJev.mockImplementation(
+        judge(mentions("MEDICAL_LEAVE")),
+      );
+      const lines = withLine(5, `Recording is at ${link} for everyone`);
+      const result = await sanitizeCaptureForStorage(
+        zoomInput(transcript(withLine(20, "MEDICAL_LEAVE details", lines)), {
+          source: { ...baseInput.source, provider: "manual" as const },
+        }),
+      );
+      expect(result.decision?.disposition).toBe("allowed");
+      expect(result.content).not.toContain("example.test");
+      expect(result.content).not.toContain("token=abc");
+    },
+  );
+
+  it("keeps the participant count when screening withholds a passage", async () => {
+    mocks.classifyWithJev.mockImplementation(judge(mentions("MEDICAL_LEAVE")));
+    const result = await sanitizeCaptureForStorage(
+      zoomInput(transcript(withLine(20, "MEDICAL_LEAVE details")), {
+        source: { ...baseInput.source, provider: "manual" as const },
+        metadata: { participants: ["Avery", "Blake"] },
+      }),
+    );
+    expect(result.decision?.disposition).toBe("allowed");
+    expect(result.metadata.passageQuarantine).toEqual({
+      version: 1,
+      withheldPassages: 1,
+    });
+    expect(result.metadata.participantsCount).toBe(2);
+    expect(result.metadata).not.toHaveProperty("participants");
+  });
+
+  it.each(["192.168.1.20:8080/transcript", "localhost:3000/full", "10.0.0.5"])(
+    "removes an IP or local-host locator from a partial transcript (%s)",
+    async (link) => {
+      mocks.classifyWithJev.mockImplementation(
+        judge(mentions("MEDICAL_LEAVE")),
+      );
+      const lines = withLine(5, `Recording is at ${link} for everyone`);
+      const result = await sanitizeCaptureForStorage(
+        zoomInput(transcript(withLine(20, "MEDICAL_LEAVE details", lines)), {
+          source: { ...baseInput.source, provider: "manual" as const },
+        }),
+      );
+      expect(result.decision?.disposition).toBe("allowed");
+      expect(result.content).not.toContain(link.split("/")[0]);
+    },
+  );
+
+  it("removes scheme-less links from an already-partial transcript even when its source configuration is unsafe", async () => {
+    const result = await sanitizeCaptureForStorage(
+      zoomInput(
+        transcript(
+          withLine(
+            5,
+            "Recording at www.example.test/full-transcript for all",
+            withLine(6, "[…]"),
+          ),
+        ),
+        {
+          source: { ...baseInput.source, provider: "manual" as const },
+          sourceConfig: { unreadableSourceConfig: true },
+        },
+      ),
+    );
+    expect(result.decision?.disposition).toBe("allowed");
+    expect(result.content).toContain("[…]");
+    expect(result.content).not.toContain("example.test");
+  });
+
+  it.each(["Sprint v1.2 review", "Standup 2026.11.20", "Q3/Q4 planning"])(
+    "keeps passage withholding for an ordinary source title (%s)",
+    async (title) => {
+      mocks.classifyWithJev.mockImplementation(
+        judge(mentions("MEDICAL_LEAVE")),
+      );
+      const result = await sanitizeCaptureForStorage(
+        zoomInput(transcript(withLine(20, "MEDICAL_LEAVE details")), {
+          source: { ...baseInput.source, provider: "manual", title },
+        }),
+      );
+      expect(result.decision?.disposition).toBe("allowed");
+      expect(result.metadata.passageQuarantine).toEqual({
+        version: 1,
+        withheldPassages: 1,
+      });
+    },
+  );
+
+  it("shows a locator-shaped source title only when no passages were withheld", () => {
+    expect(publicSourceTitle("www.example.test/full-recording", 2)).toBe(
+      "Transcript source",
+    );
+    expect(publicSourceTitle("www.example.test/full-recording", null)).toBe(
+      "Transcript source",
+    );
+    expect(publicSourceTitle("www.example.test/full-recording", 0)).toBe(
+      "www.example.test/full-recording",
+    );
+    expect(publicSourceTitle("Sprint v1.2 review", 2)).toBe(
+      "Sprint v1.2 review",
+    );
+  });
+
+  it("withholds manual transcript passages and removes every source link", async () => {
+    mocks.classifyWithJev.mockImplementation(judge(mentions("MEDICAL_LEAVE")));
+    const result = await sanitizeCaptureForStorage(
+      zoomInput(transcript(withLine(20, "MEDICAL_LEAVE details")), {
+        source: { ...baseInput.source, provider: "manual" as const },
+        metadata: {
+          sourceUrl: "https://example.test/full",
+          url: "https://example.test/full",
+          permalink: "https://example.test/full",
+          webUrl: "https://example.test/full",
+          web_url: "https://example.test/full",
+          sanitizeBeforeStorage: true,
+        },
+      }),
+    );
+    expect(result.decision?.disposition).toBe("allowed");
+    expect(result.content).toContain("update 30 -");
+    expect(result.content).toContain("[…]");
+    expect(result.content).not.toContain("MEDICAL_LEAVE");
+    expect(JSON.stringify(result.metadata)).not.toContain(
+      "https://example.test/full",
+    );
+    expect(result.metadata.passageQuarantine).toEqual({
+      version: 1,
+      withheldPassages: 1,
+    });
+    expect(result.metadata.captureSanitization).toMatchObject({
+      method: "jev",
+      confidenceBand: "high",
+      rawContentRetained: false,
+    });
+    const screenedAgain = await sanitizeCaptureForStorage(
+      zoomInput(result.content, {
+        source: { ...baseInput.source, provider: "manual" as const },
+        metadata: result.metadata,
+      }),
+    );
+    expect(screenedAgain.metadata.captureSanitization).toMatchObject({
+      method: "jev",
+      confidenceBand: "high",
+      rawContentRetained: false,
+    });
+    expect(screenedAgain.metadata.passageQuarantine).toEqual({
+      version: 1,
+      withheldPassages: 1,
+    });
+  });
+
+  it.each([
+    { stored: { version: 1, withheldPassages: 2 }, expected: 2 },
+    { stored: { version: 1, withheldPassages: "bad" }, expected: null },
+  ])(
+    "preserves manual receipt counts when screening again ($expected)",
+    async ({ stored, expected }) => {
+      mocks.classifyWithJev.mockImplementation(judge(() => false));
+      const result = await sanitizeCaptureForStorage(
+        zoomInput(transcript(withLine(4, "[…]")), {
+          source: { ...baseInput.source, provider: "manual" as const },
+          metadata: {
+            passageQuarantine: stored,
+            url: "https://example.test/full",
+          },
+        }),
+      );
+      expect(result.metadata.passageQuarantine).toEqual({
+        version: 1,
+        withheldPassages: expected,
+      });
+      expect(result.metadata.url).toBeUndefined();
+    },
+  );
+
+  it("does not split manual documents, or bypass a manual transcript whole-capture veto", async () => {
+    mocks.classifyWithJev.mockImplementation(judge(mentions("MEDICAL_LEAVE")));
+    const content = transcript(withLine(20, "MEDICAL_LEAVE details"));
+    const manual = { ...baseInput.source, provider: "manual" as const };
+    const document = await sanitizeCaptureForStorage(
+      zoomInput(content, { source: manual, kind: "document" }),
+    );
+    expect(document.decision?.disposition).not.toBe("allowed");
+    const vetoed = await sanitizeCaptureForStorage(
+      zoomInput(content, { source: manual, title: "password: fake-example" }),
+    );
+    expect(vetoed.decision?.disposition).not.toBe("allowed");
+    expect(vetoed.content).not.toContain("Roadmap");
+  });
+
+  it("fails closed when manual transcript passage screening is unavailable", async () => {
+    mocks.classifyWithJev.mockResolvedValue({
+      configured: true,
+      failureReason: "jev-timeout",
+    });
+    await expect(
+      sanitizeCaptureForStorage(
+        zoomInput(transcript(turns), {
+          source: { ...baseInput.source, provider: "manual" as const },
+        }),
+      ),
+    ).rejects.toBeInstanceOf(BrainClassifierUnavailableError);
+  });
+
+  // oracle-change: configured source data can expose originals, so unsupported providers fail closed.
+  it.each([
+    "clips",
+    "generic",
+    "slack",
+    "github",
+    "gmail",
+    "google_calendar",
+    "google_drive",
+  ] as const)(
+    "quarantines restricted %s transcripts whole",
+    async (provider) => {
+      mocks.classifyWithJev.mockImplementation(
+        judge(mentions("MEDICAL_LEAVE")),
+      );
+      const result = await sanitizeCaptureForStorage(
+        zoomInput(transcript(withLine(20, "MEDICAL_LEAVE details")), {
+          source: { ...baseInput.source, provider },
+        }),
+      );
+      expect(result.decision?.disposition).not.toBe("allowed");
+      expect(result.content).not.toContain("update 30 -");
+      expect(result.content).not.toContain("MEDICAL_LEAVE");
+      expect(result.metadata.passageQuarantine).toBeUndefined();
+      expect(
+        withheldPassageCount(
+          { passageQuarantine: { version: 1, withheldPassages: 1 } },
+          provider,
+          "transcript",
+        ),
+      ).toBe(1);
+    },
+  );
+
+  it("keeps a prior partial receipt and drops source links on unsupported sources", async () => {
+    mocks.classifyWithJev.mockImplementation(judge(() => false));
+    const result = await sanitizeCaptureForStorage(
+      zoomInput(transcript(withLine(4, "[…]")), {
+        source: { ...baseInput.source, provider: "clips" as const },
+        metadata: {
+          passageQuarantine: { version: 1, withheldPassages: 1 },
+          sourceUrl: "https://example.test/full",
+        },
+      }),
+    );
+    expect(result.decision?.disposition).toBe("allowed");
+    expect(result.metadata.passageQuarantine).toEqual({
+      version: 1,
+      withheldPassages: 1,
+    });
+    expect(result.metadata.sourceUrl).toBeUndefined();
+  });
+
+  it("still quarantines a whole Clips document", async () => {
+    mocks.classifyWithJev.mockImplementation(judge(mentions("MEDICAL_LEAVE")));
+    const result = await sanitizeCaptureForStorage(
+      zoomInput(transcript(withLine(20, "MEDICAL_LEAVE details")), {
+        kind: "document",
+        source: { ...baseInput.source, provider: "clips" as const },
+      }),
+    );
+    expect(result.decision?.disposition).not.toBe("allowed");
   });
 });

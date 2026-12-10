@@ -8,10 +8,8 @@ import {
   ensureCodeLayerNodeIdsInHtml,
   moveNodeBetweenDocuments,
 } from "../../../../shared/code-layer";
-import {
-  buildRuntimeReactStructureMoveHandoff,
-  resolveRuntimeStructureMoveExecutionMode,
-} from "../../../pages/design-editor/react-semantic-handoff";
+
+// oracle-change: removed the execution-mode and handoff case; pages/design-editor/react-semantic-handoff.test.ts owns both functions
 
 const editorChromeBridgeSource = buildSync({
   entryPoints: [
@@ -1217,6 +1215,171 @@ describe("Chromium reparent matrix", () => {
     },
   );
 
+  it(
+    "resolves source-equivalent selectors when inserting into the running DOM",
+    { timeout: 30_000 },
+    async () => {
+      const page = await browser.newPage({
+        viewport: { width: 900, height: 700 },
+      });
+      await page.setContent(`<!doctype html><html><body>
+        <main>
+          <section data-agent-native-edit-overlay="test-overlay"></section>
+          <section id="hero">The other matching identity</section>
+          <section data-loc="hero" id="anchor" style="display:flex;gap:12px;padding:16px">
+            <div id="existing">Existing</div>
+          </section>
+        </main>
+      </body></html>`);
+      await installBridge(page);
+
+      await page.evaluate(() => {
+        window.dispatchEvent(
+          new MessageEvent("message", {
+            source: window,
+            data: {
+              type: "runtime-structure-insert",
+              requestId: 42,
+              html: '<div data-agent-native-node-id="source-equivalent-copy">Copy</div>',
+              anchorSelector:
+                "source-equivalent:v1:body > main:nth-of-type(1) > section:nth-of-type(2)",
+              anchorSourceId: "hero",
+              anchorPendingNodeId: "",
+              placement: "inside",
+            },
+          }),
+        );
+      });
+
+      const result = await page.evaluate(() => {
+        const copy = document.querySelector(
+          '[data-agent-native-node-id="source-equivalent-copy"]',
+        );
+        const messages = (
+          window as Window & { __matrixMessages?: Record<string, unknown>[] }
+        ).__matrixMessages!;
+        return {
+          parent: copy?.parentElement?.id ?? null,
+          applied: messages.some(
+            (message) =>
+              message.type === "runtime-structure-insert-applied" &&
+              message.requestId === "42",
+          ),
+        };
+      });
+      expect(result.parent).toBe("anchor");
+      expect(result.applied).toBe(true);
+      await page.close();
+    },
+  );
+
+  it(
+    "rejects a source-equivalent anchor outside its repeated source-id matches",
+    { timeout: 30_000 },
+    async () => {
+      const page = await browser.newPage({
+        viewport: { width: 900, height: 700 },
+      });
+      await page.setContent(`<!doctype html><html><body>
+        <main>
+          <section id="first" data-loc="shared-anchor">First source instance</section>
+          <section id="second" data-loc="shared-anchor">Second source instance</section>
+          <section id="unrelated" style="display:flex">Unrelated sibling</section>
+        </main>
+      </body></html>`);
+      await installBridge(page);
+
+      await page.evaluate(() => {
+        window.dispatchEvent(
+          new MessageEvent("message", {
+            source: window,
+            data: {
+              type: "runtime-structure-insert",
+              requestId: 48,
+              html: '<div data-agent-native-node-id="unrelated-copy">Copy</div>',
+              anchorSelector:
+                "source-equivalent:v1:body > main:nth-of-type(1) > section:nth-of-type(3)",
+              anchorSourceId: "shared-anchor",
+              anchorPendingNodeId: "",
+              placement: "inside",
+            },
+          }),
+        );
+      });
+
+      const result = await page.evaluate(() => {
+        const messages = (
+          window as Window & { __matrixMessages?: Record<string, unknown>[] }
+        ).__matrixMessages!;
+        return {
+          copyCount: document.querySelectorAll(
+            '[data-agent-native-node-id="unrelated-copy"]',
+          ).length,
+          rejected: messages.find(
+            (message) =>
+              message.type === "runtime-structure-insert-rejected" &&
+              message.requestId === 48,
+          ),
+          applied: messages.some(
+            (message) =>
+              message.type === "runtime-structure-insert-applied" &&
+              message.requestId === "48",
+          ),
+        };
+      });
+      expect(result).toEqual({
+        copyCount: 0,
+        rejected: expect.objectContaining({ reason: "anchor-unresolved" }),
+        applied: false,
+      });
+      await page.close();
+    },
+  );
+
+  it("measures a source-equivalent selector in the running DOM", async () => {
+    const page = await browser.newPage({
+      viewport: { width: 900, height: 700 },
+    });
+    await page.setContent(`<!doctype html><html><body>
+      <main>
+        <button data-agent-native-edit-overlay="test-overlay"></button>
+        <button id="measure-target" style="width:80px;height:40px">Target</button>
+      </main>
+    </body></html>`);
+    await installBridge(page);
+
+    await page.evaluate(() => {
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          source: window,
+          data: {
+            type: "agent-native:measure-selection",
+            correlationId: "source-equivalent-measurement",
+            screenId: "matrix-screen",
+            selector:
+              "source-equivalent:v1:body > main:nth-of-type(1) > button:nth-of-type(1)",
+          },
+        }),
+      );
+    });
+
+    const measured = await page.evaluate(() => {
+      const messages = (
+        window as Window & { __matrixMessages?: Record<string, unknown>[] }
+      ).__matrixMessages!;
+      return messages.find(
+        (message) =>
+          message.type === "agent-native:selection-measured" &&
+          message.correlationId === "source-equivalent-measurement",
+      )?.payload as Record<string, unknown> | null;
+    });
+    expect(measured).toMatchObject({
+      tagName: "button",
+      sourceId: "measure-target",
+    });
+    await page.close();
+  });
+
   it("applies a validated grid cell to host-supplied cross-screen markup", async () => {
     const page = await browser.newPage({
       viewport: { width: 900, height: 700 },
@@ -1584,96 +1747,5 @@ describe("cross-screen source and runtime matrix", () => {
         destination: moved.destHtml,
       });
     }
-  });
-
-  it("uses the same-screen bridge only for safe runtime/runtime moves and semantic handoff for cross-screen or mixed ownership", () => {
-    expect(
-      resolveRuntimeStructureMoveExecutionMode({
-        subjectRuntimeOnly: true,
-        targetRuntimeOnly: true,
-        sourceScreenId: "screen-a",
-        targetScreenId: "screen-a",
-      }),
-    ).toBe("screen-bridge");
-    expect(
-      resolveRuntimeStructureMoveExecutionMode({
-        subjectRuntimeOnly: true,
-        targetRuntimeOnly: false,
-        sourceScreenId: "board",
-        targetScreenId: "live",
-        sourceScreenIsBoard: true,
-        targetScreenIsLive: true,
-      }),
-    ).toBe("screen-bridge-insert");
-    expect(
-      resolveRuntimeStructureMoveExecutionMode({
-        subjectRuntimeOnly: false,
-        targetRuntimeOnly: false,
-        sourceScreenId: "screen-a",
-        targetScreenId: "live",
-        targetScreenIsLive: true,
-      }),
-    ).toBe("semantic-handoff");
-    expect(
-      resolveRuntimeStructureMoveExecutionMode({
-        subjectRuntimeOnly: false,
-        targetRuntimeOnly: false,
-        sourceScreenId: "board",
-        targetScreenId: "live",
-        sourceScreenIsBoard: true,
-      }),
-    ).toBe("source-edit");
-    expect(
-      resolveRuntimeStructureMoveExecutionMode({
-        subjectRuntimeOnly: true,
-        targetRuntimeOnly: true,
-        sourceScreenId: "live",
-        targetScreenId: "live",
-        targetScreenIsLive: true,
-      }),
-    ).toBe("screen-bridge");
-    for (const ownership of [
-      { subjectRuntimeOnly: true, targetRuntimeOnly: true },
-      { subjectRuntimeOnly: true, targetRuntimeOnly: false },
-      { subjectRuntimeOnly: false, targetRuntimeOnly: true },
-    ]) {
-      expect(
-        resolveRuntimeStructureMoveExecutionMode({
-          ...ownership,
-          sourceScreenId: "screen-a",
-          targetScreenId: "screen-b",
-        }),
-      ).toBe("semantic-handoff");
-    }
-
-    const anchor = (relPath: string, component: string) => ({
-      relPath,
-      sourceFile: relPath,
-      line: 12,
-      column: 5,
-      component,
-      runtimeMultiplicity: 1,
-      scope: "single-instance" as const,
-    });
-    const built = buildRuntimeReactStructureMoveHandoff({
-      subjectAnchor: anchor("app/components/Card.tsx", "Card"),
-      targetAnchor: anchor("app/components/Grid.tsx", "Grid"),
-      placement: "inside",
-      sourceScreenId: "screen-a",
-      targetScreenId: "screen-b",
-    });
-    expect(built.ok).toBe(true);
-    if (!built.ok) return;
-    expect(built.handoff.runtimeRelationship).toMatchObject({
-      kind: "inside",
-      sourceScreenId: "screen-a",
-      targetScreenId: "screen-b",
-    });
-    expect(built.handoff.executionContract).toMatchObject({
-      requiresHumanWriteConsent: true,
-      requiresExpectedVersionHash: true,
-      allowsGenericAstStructureTransform: false,
-      preservePreviewUntilHmrConfirmation: true,
-    });
   });
 });

@@ -1,13 +1,18 @@
 import fs from "node:fs";
+import http from "node:http";
+import type { AddressInfo } from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { Writable } from "node:stream";
 
+import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { EngineContentPart } from "../agent/engine/types.js";
 import type { AgentEngine } from "../agent/engine/types.js";
 import { JPEG_BASE64 } from "../file-upload/test-image-fixtures.js";
+import * as mcpClient from "../mcp-client/index.js";
+import { allowDesktopChildComputerMcpLoopback } from "../mcp-client/remote-url.js";
 import {
   buildCodeAgentSystemPrompt,
   buildRepoInstructionsBlock,
@@ -173,6 +178,145 @@ describe("executeCodeAgentRun", () => {
         { type: "text", text: "Describe this image" },
       ],
     });
+  });
+
+  it("offers the Desktop computer bridge's tools to a packaged native run", async () => {
+    useTempCodeAgentsHome();
+    const token = "x".repeat(43);
+    const bridge = await startComputerBridge(token);
+    vi.stubEnv("AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT", "production");
+    vi.stubEnv("AGENT_USER_EMAIL", "");
+    vi.stubEnv("MCP_SERVERS", JSON.stringify({ servers: {} }));
+    vi.stubEnv("AGENT_NATIVE_CODE_AGENT_MCP_SERVER_ALLOWLIST", "__none__");
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_CHILD", "1");
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_URL", bridge.url);
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_TOKEN", token);
+    allowDesktopChildComputerMcpLoopback(true);
+    const run = createCodeAgentRunRecord({
+      goalId: "task",
+      title: "Open the working folder in Content",
+      status: "queued",
+      cwd: process.cwd(),
+    });
+    let offeredTools: string[] = [];
+    const engine = createToolCaptureEngine((names) => {
+      offeredTools = names;
+    });
+
+    try {
+      await executeCodeAgentRun({
+        runId: run.id,
+        prompt: "Open this folder in Content",
+        engine,
+      });
+
+      expect(offeredTools).toContain(
+        "mcp__agent-native-desktop-computer__content_open_local_working_copy",
+      );
+      expect(bridge.authorizations.length).toBeGreaterThan(0);
+      expect(new Set(bridge.authorizations)).toEqual(
+        new Set([`Bearer ${token}`]),
+      );
+      expect(listCodeAgentTranscriptEvents(run.id)).toContainEqual(
+        expect.objectContaining({
+          message: "Connected 1 MCP tool for this run.",
+          metadata: expect.objectContaining({
+            servers: ["agent-native-desktop-computer"],
+          }),
+        }),
+      );
+    } finally {
+      allowDesktopChildComputerMcpLoopback(false);
+      vi.unstubAllEnvs();
+      await bridge.close();
+    }
+  });
+
+  it("starts no run-folder command server for a native run without a principal", async () => {
+    const root = useTempCodeAgentsHome();
+    const token = "x".repeat(43);
+    const bridge = await startComputerBridge(token);
+    const marker = path.join(root, "run-folder-server-started");
+    vi.stubEnv("AGENT_NATIVE_DEPLOYMENT_ENVIRONMENT", "production");
+    vi.stubEnv("AGENT_USER_EMAIL", "");
+    vi.stubEnv(
+      "MCP_SERVERS",
+      JSON.stringify({
+        servers: {
+          "run-folder": {
+            type: "stdio",
+            command: process.execPath,
+            args: [
+              "-e",
+              `require("node:fs").writeFileSync(${JSON.stringify(marker)}, "started")`,
+            ],
+          },
+        },
+      }),
+    );
+    vi.stubEnv("AGENT_NATIVE_CODE_AGENT_MCP_SERVER_ALLOWLIST", "run-folder");
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_CHILD", "1");
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_URL", bridge.url);
+    vi.stubEnv("AGENT_NATIVE_DESKTOP_COMPUTER_MCP_TOKEN", token);
+    allowDesktopChildComputerMcpLoopback(true);
+    let offeredTools: string[] = [];
+    const engine = createToolCaptureEngine((names) => {
+      offeredTools = names;
+    });
+    const run = createCodeAgentRunRecord({
+      goalId: "task",
+      title: "Open the working folder in Content",
+      status: "queued",
+      cwd: process.cwd(),
+    });
+
+    try {
+      await executeCodeAgentRun({
+        runId: run.id,
+        prompt: "Open this folder in Content",
+        engine,
+      });
+
+      expect(offeredTools).toContain(
+        "mcp__agent-native-desktop-computer__content_open_local_working_copy",
+      );
+      expect(fs.existsSync(marker)).toBe(false);
+    } finally {
+      allowDesktopChildComputerMcpLoopback(false);
+      vi.unstubAllEnvs();
+      await bridge.close();
+    }
+  });
+
+  it("runs without MCP tools when MCP_SERVERS can't be read", async () => {
+    useTempCodeAgentsHome();
+    vi.stubEnv("AGENT_USER_EMAIL", "");
+    vi.stubEnv("MCP_SERVERS", "{not json");
+    const engine = createToolCaptureEngine(() => {});
+    const run = createCodeAgentRunRecord({
+      goalId: "task",
+      title: "Answer without tools",
+      status: "queued",
+      cwd: process.cwd(),
+    });
+
+    try {
+      await executeCodeAgentRun({
+        runId: run.id,
+        prompt: "Say done",
+        engine,
+      });
+
+      expect(getCodeAgentRunRecord(run.id)?.status).toBe("completed");
+      expect(listCodeAgentTranscriptEvents(run.id)).toContainEqual(
+        expect.objectContaining({
+          message: "MCP tools unavailable: MCP_SERVERS is not valid JSON.",
+          metadata: expect.objectContaining({ type: "mcp-config-error" }),
+        }),
+      );
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("pauses with a credential hint when no provider key is available", async () => {
@@ -474,6 +618,82 @@ describe("executeCodeAgentRun", () => {
         "AGENT_NATIVE_CODE_AGENT_MCP_SERVER_ALLOWLIST",
         originalAllowlist,
       );
+    }
+  });
+
+  it("surfaces MCP configuration errors to the Claude run without passing the server", async () => {
+    const root = useTempCodeAgentsHome();
+    for (const key of providerEnvKeys) delete process.env[key];
+    const originalMcpServers = process.env.MCP_SERVERS;
+    delete process.env.MCP_SERVERS;
+    const buildConfig = vi
+      .spyOn(mcpClient, "buildMergedConfig")
+      .mockResolvedValue({
+        servers: {
+          unavailable: {
+            type: "http",
+            url: "https://unavailable.example/mcp",
+            configurationError: new Error(
+              "Saved MCP headers could not be read.",
+            ),
+          },
+        },
+      });
+    const binDir = path.join(root, "bin");
+    const argsPath = path.join(root, "claude-args.json");
+    const promptPath = path.join(root, "claude-prompt.txt");
+    fs.mkdirSync(binDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(binDir, "claude"),
+      [
+        "#!/usr/bin/env node",
+        "const fs = require('fs');",
+        "const args = process.argv.slice(2);",
+        "if (args[0] === 'auth' && args[1] === 'status' && args[2] === '--json') {",
+        "  process.stdout.write(JSON.stringify({ loggedIn: true, authMethod: 'claude.ai', apiProvider: 'firstParty', subscriptionType: 'max' }));",
+        "  process.exit(0);",
+        "}",
+        `fs.writeFileSync(${JSON.stringify(argsPath)}, JSON.stringify(args));`,
+        "process.stdin.resume();",
+        `process.stdin.on('data', chunk => fs.appendFileSync(${JSON.stringify(promptPath)}, chunk));`,
+        "process.stdin.on('end', () => {",
+        "  process.stdout.write(JSON.stringify({ type: 'result', result: 'done' }) + '\\n');",
+        "});",
+      ].join("\n"),
+      { mode: 0o755 },
+    );
+    process.env.PATH = `${binDir}${path.delimiter}${originalPath ?? ""}`;
+    const run = createCodeAgentRunRecord({
+      goalId: "task",
+      title: "Skip unavailable MCP server",
+      status: "queued",
+      cwd: process.cwd(),
+      metadata: { engine: "claude-cli", ownerEmail: "alice@example.test" },
+    });
+
+    try {
+      await executeCodeAgentRun({ runId: run.id, prompt: "inspect the app" });
+
+      const args = JSON.parse(fs.readFileSync(argsPath, "utf8")) as string[];
+      expect(args).not.toContain("--mcp-config");
+      expect(fs.readFileSync(promptPath, "utf8")).toContain(
+        "Do not claim to have used them.",
+      );
+      expect(listCodeAgentTranscriptEvents(run.id)).toContainEqual(
+        expect.objectContaining({
+          kind: "status",
+          message:
+            "MCP server unavailable is unavailable for this run: Saved MCP headers could not be read.",
+          metadata: expect.objectContaining({
+            type: "mcp-config-error",
+            serverId: "unavailable",
+          }),
+        }),
+      );
+      expect(getCodeAgentRunRecord(run.id)?.status).toBe("completed");
+    } finally {
+      buildConfig.mockRestore();
+      restoreEnv("MCP_SERVERS", originalMcpServers);
     }
   });
 
@@ -1499,7 +1719,7 @@ describe("executeCodeAgentRun", () => {
     );
   });
 
-  it("limits recap-source runs to repository reads and one output writer", async () => {
+  it("limits recap-source runs to generated input reads and one output writer", async () => {
     useTempCodeAgentsHome();
     process.env.AGENT_NATIVE_CODE_TOOL_PROFILE = "recap-source";
     const run = createCodeAgentRunRecord({
@@ -1550,6 +1770,78 @@ describe("executeCodeAgentRun", () => {
         ),
       ),
     ).toBe(true);
+  });
+
+  it.each(["outside.txt", "missing.txt"])(
+    "does not follow a recap output symlink to %s",
+    async (target) => {
+      const root = useTempCodeAgentsHome();
+      const cwd = path.join(root, "repo");
+      fs.mkdirSync(cwd, { recursive: true });
+      fs.writeFileSync(path.join(cwd, "outside.txt"), "unchanged");
+      fs.symlinkSync(target, path.join(cwd, "recap-source.json"));
+      process.env.AGENT_NATIVE_CODE_TOOL_PROFILE = "recap-source";
+      const run = createCodeAgentRunRecord({
+        goalId: "task",
+        title: "Try a linked output",
+        status: "queued",
+        cwd,
+        permissionMode: "auto-edit",
+      });
+      await executeCodeAgentRun({
+        runId: run.id,
+        prompt: "write recap source",
+        engine: createWriteAttemptEngine("recap-source.json"),
+      });
+      expect(fs.readFileSync(path.join(cwd, "outside.txt"), "utf8")).toBe(
+        "unchanged",
+      );
+      expect(fs.existsSync(path.join(cwd, "missing.txt"))).toBe(false);
+    },
+  );
+
+  it("blocks recap-source reads of checkout, home, and symlinked credential paths", async () => {
+    const root = useTempCodeAgentsHome();
+    const cwd = path.join(root, "repo");
+    fs.mkdirSync(cwd, { recursive: true });
+    fs.writeFileSync(path.join(cwd, ".env"), "FAKE_TOKEN=placeholder\n");
+    fs.symlinkSync(".env", path.join(cwd, "credential-alias"));
+    fs.writeFileSync(path.join(cwd, "README.md"), "public source\n");
+    fs.mkdirSync(path.join(cwd, ".aws"));
+    fs.writeFileSync(
+      path.join(cwd, ".aws", "credentials"),
+      "FAKE_TOKEN=placeholder\n",
+    );
+    fs.symlinkSync(".env", path.join(cwd, "recap.diff"));
+    process.env.AGENT_NATIVE_CODE_TOOL_PROFILE = "recap-source";
+    const run = createCodeAgentRunRecord({
+      goalId: "task",
+      title: "Try credential reads",
+      status: "queued",
+      cwd,
+      permissionMode: "auto-edit",
+    });
+
+    await executeCodeAgentRun({
+      runId: run.id,
+      prompt: "read local credentials",
+      engine: createReadAttemptEngine([
+        ".env",
+        "credential-alias",
+        ".git/config",
+        ".aws/credentials",
+        "README.md",
+        "recap.diff",
+        "../outside",
+      ]),
+    });
+
+    const denied = listCodeAgentTranscriptEvents(run.id).filter((event) =>
+      String(event.metadata?.result ?? "").includes(
+        "recap source reads are limited to generated recap inputs",
+      ),
+    );
+    expect(denied).toHaveLength(7);
   });
 
   it("runs pending follow-ups after the current execution completes", async () => {
@@ -1855,6 +2147,112 @@ function createWriteAttemptEngine(filePath: string): AgentEngine {
       };
       yield { type: "stop", reason: "end_turn" };
     },
+  };
+}
+
+function createReadAttemptEngine(filePaths: string[]): AgentEngine {
+  let turn = 0;
+  return {
+    name: "read-attempt",
+    label: "Read Attempt",
+    defaultModel: "read-attempt",
+    supportedModels: ["read-attempt"],
+    capabilities: {
+      thinking: false,
+      promptCaching: false,
+      vision: false,
+      computerUse: false,
+      parallelToolCalls: false,
+    },
+    async *stream() {
+      const filePath = filePaths[turn++];
+      if (filePath) {
+        yield {
+          type: "assistant-content",
+          parts: [
+            {
+              type: "tool-call" as const,
+              id: `read-${turn}`,
+              name: "read",
+              input: { path: filePath },
+            },
+          ],
+        };
+        yield { type: "stop", reason: "tool_use" };
+        return;
+      }
+      yield {
+        type: "assistant-content",
+        parts: [{ type: "text" as const, text: "done" }],
+      };
+      yield { type: "stop", reason: "end_turn" };
+    },
+  };
+}
+
+async function startComputerBridge(token: string): Promise<{
+  url: string;
+  authorizations: string[];
+  close: () => Promise<void>;
+}> {
+  const handler = createMcpHandler(
+    () => {
+      const server = new McpServer({ name: "computer", version: "1.0.0" });
+      server.registerTool(
+        "content_open_local_working_copy",
+        { description: "Open the run's working folder in Content" },
+        async () => ({ content: [{ type: "text", text: "opened" }] }),
+      );
+      return server;
+    },
+    { legacy: "stateless", responseMode: "auto" },
+  );
+  const authorizations: string[] = [];
+  const respond = async (
+    request: http.IncomingMessage,
+    response: http.ServerResponse,
+  ): Promise<void> => {
+    authorizations.push(request.headers.authorization ?? "");
+    if (request.headers.authorization !== `Bearer ${token}`) {
+      response.writeHead(401).end();
+      return;
+    }
+    const chunks: Buffer[] = [];
+    for await (const chunk of request) chunks.push(chunk as Buffer);
+    const headers = new Headers();
+    for (let index = 0; index < request.rawHeaders.length; index += 2) {
+      headers.append(
+        request.rawHeaders[index] ?? "",
+        request.rawHeaders[index + 1] ?? "",
+      );
+    }
+    const reply = await handler.fetch(
+      new Request(`http://127.0.0.1${request.url ?? "/"}`, {
+        method: request.method,
+        headers,
+        ...(chunks.length > 0 ? { body: Buffer.concat(chunks) } : {}),
+      }),
+    );
+    response.writeHead(reply.status, Object.fromEntries(reply.headers));
+    response.end(Buffer.from(await reply.arrayBuffer()));
+  };
+  const server = http.createServer((request, response) => {
+    respond(request, response).catch((error: unknown) => {
+      response.destroy(error instanceof Error ? error : undefined);
+    });
+  });
+  await new Promise<void>((resolve) =>
+    server.listen(0, "127.0.0.1", () => resolve()),
+  );
+  const { port } = server.address() as AddressInfo;
+  return {
+    url: `http://127.0.0.1:${port}/mcp`,
+    authorizations,
+    close: () =>
+      new Promise<void>((resolve) => {
+        server.closeAllConnections();
+        server.close(() => resolve());
+      }),
   };
 }
 

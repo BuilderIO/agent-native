@@ -1,5 +1,8 @@
 import { fail } from "@agent-native/core/action";
-import { getRequestUserEmail } from "@agent-native/core/server/request-context";
+import {
+  getRequestTimezone,
+  getRequestUserEmail,
+} from "@agent-native/core/server/request-context";
 import { accessFilter } from "@agent-native/core/sharing";
 import { and, asc, eq, inArray, isNull, or, sql } from "drizzle-orm";
 
@@ -14,7 +17,10 @@ import type {
   CollectionExportRecord,
 } from "../shared/database-collection-export.js";
 import { databasePropertyValueText } from "../shared/database-csv-export.js";
-import { applyContentDatabaseTableQuery } from "../shared/database-query.js";
+import {
+  applyContentDatabaseTableQuery,
+  contentDatabaseFilterToday,
+} from "../shared/database-query.js";
 import {
   evaluatePropertyFormula,
   formulaValueText,
@@ -34,15 +40,18 @@ import {
 } from "./_database-utils.js";
 import {
   computedPropertyValue,
+  contentFormResponsesByDocumentId,
   listPropertiesForDatabase,
   parseDatabaseViewConfig,
 } from "./_property-utils.js";
+
+export const PRIMARY_BODY_FIELD_ID = "primary-body";
 
 export interface CollectionExportRequest {
   scope:
     | { kind: "all_members" }
     | {
-        kind: "current_view";
+        kind: "current_view" | "view_query";
         viewId: string;
         query: ContentDatabaseTableQuery;
       };
@@ -417,6 +426,22 @@ export async function buildCollectionExportProjection(
   let personalQuery: ContentDatabaseTableQuery | null = null;
   let transientQuery: ContentDatabaseTableQuery | null = null;
   let effectiveSorts: ContentDatabaseTableQuery["sorts"] = [];
+  if (request.scope.kind === "view_query") {
+    const viewQueryScope = request.scope;
+    if (
+      !parseDatabaseViewConfig(database.viewConfigJson).views.some(
+        (view) => view.id === viewQueryScope.viewId,
+      )
+    ) {
+      fail(`Database view "${viewQueryScope.viewId}" not found.`, {
+        errorCode: "collection_export_view_not_found",
+        statusCode: 404,
+      });
+    }
+    transientQuery = viewQueryScope.query;
+    assertValidQuery(transientQuery, new Set(propertyById.keys()));
+    effectiveSorts = transientQuery.sorts;
+  }
   if (request.scope.kind === "current_view") {
     const currentViewScope = request.scope;
     const savedView = parseDatabaseViewConfig(
@@ -550,6 +575,11 @@ export async function buildCollectionExportProjection(
     const rowNumberByDocumentId = new Map(
       candidates.map(({ document, item }) => [document.id, item.rowNumber]),
     );
+    const formResponses = requiredProperties.some(
+      (property) => property.definition.type === "form_response",
+    )
+      ? await contentFormResponsesByDocumentId(database.id, documentIds)
+      : new Map<string, string[]>();
 
     const rollupValues = new Map<string, DocumentPropertyValue>();
     const requiredRollups = requiredProperties.filter(
@@ -724,6 +754,7 @@ export async function buildCollectionExportProjection(
             document as never,
             {
               databaseRowNumber: rowNumberByDocumentId.get(document.id),
+              formResponse: formResponses.get(document.id),
             },
           );
         } else {
@@ -766,6 +797,8 @@ export async function buildCollectionExportProjection(
     ...(personalQuery ? [personalQuery] : []),
     ...(transientQuery ? [{ ...transientQuery, sorts: [] }] : []),
   ];
+  const timeZone = getRequestTimezone();
+  const today = contentDatabaseFilterToday(timeZone);
   const assertBodiesReady = (
     items: ContentDatabaseItem[],
     itemCandidates: Candidate[],
@@ -819,6 +852,7 @@ export async function buildCollectionExportProjection(
         pageItems,
         requiredProperties,
         { ...query, sorts: [] },
+        { today, timeZone, viewerEmail: getRequestUserEmail() },
       );
     }
     const remainingIds = new Set(pageItems.map((item) => item.document.id));
@@ -840,7 +874,7 @@ export async function buildCollectionExportProjection(
     }
   }
 
-  if (request.scope.kind === "current_view" && effectiveSorts.length > 0) {
+  if (request.scope.kind !== "all_members" && effectiveSorts.length > 0) {
     const sortQuery: ContentDatabaseTableQuery = {
       search: "",
       filters: [],
@@ -869,7 +903,7 @@ export async function buildCollectionExportProjection(
     ...(includePrimaryBody
       ? [
           {
-            id: "primary-body",
+            id: PRIMARY_BODY_FIELD_ID,
             name: primaryBlocks?.definition.name ?? "Content",
           },
         ]
@@ -897,7 +931,7 @@ export async function buildCollectionExportProjection(
       ),
       bodyValues: new Map([
         ...(includePrimaryBody
-          ? [["primary-body", item.document.content] as const]
+          ? [[PRIMARY_BODY_FIELD_ID, item.document.content] as const]
           : []),
         ...selectedBlocks.map(
           (property) =>

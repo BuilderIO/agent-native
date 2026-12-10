@@ -21,6 +21,15 @@ Cloudflare Workers。
 
 </Cards>
 
+## 超越函式生命週期的代理 {#durable-agents}
+
+代理回合不依賴於啟動它的函式保持運行狀態。每個
+回合都在你的資料庫中被追蹤，所以到達無伺服器時間限制的回合
+會在新的調用中繼續，重新連接的瀏覽器會
+重新獲得回覆，而在回合中途失敗的函式會被復原而不是讓聊天
+卡住。這就是讓相同的代理在無伺服器主機上經濟地執行、無需程式碼更改即可在提供者之間移動，以及將部署與
+你的應用其餘部分共享的原因。參見[在任何主機上存續的代理](/docs/durable-background-runs#survive-any-host)。
+
 ## 部署前：選擇持久性資料庫 {#persistent-database}
 
 每個已部署的應用程式都需要持久性的 PostgreSQL 資料庫。本機開發可以使用位於 `data/pglite`
@@ -31,7 +40,7 @@ Cloudflare Workers。
 ### 選擇提供者
 
 請使用代管的 PostgreSQL 提供者，例如 [Neon](/docs/neon)、
-[Supabase](/docs/supabase)、Railway、Render、[Amazon RDS for PostgreSQL](/docs/aws-rds)、
+[Supabase](/docs/supabase)、[Prisma Postgres](/docs/prisma-postgres)、Railway、Render、[Amazon RDS for PostgreSQL](/docs/aws-rds)、
 [Cloud SQL for PostgreSQL](/docs/cloud-sql) 或 [Azure Database for PostgreSQL](/docs/azure-postgresql)。
 其他代管服務與自行託管的 PostgreSQL 伺服器請參閱 [Plain Postgres](/docs/postgres) 指南。
 框架會根據連線 URL 設定 PostgreSQL。

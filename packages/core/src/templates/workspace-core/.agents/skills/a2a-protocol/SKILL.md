@@ -14,19 +14,19 @@ metadata:
 ## Rule
 
 Agents call other agents over A2A, a JSON-RPC protocol for discovery and
-delegation. Use it when work belongs to a different agent entirely — not the
-local agent chat.
+delegation. Use it only when the user explicitly asks to involve a peer, or
+the requested outcome requires data, credentials, or a capability owned by
+that peer and unavailable through the local app's actions. The local app's
+actions are the default; a peer's availability or ability to enrich a result
+is not enough. When a peer supplies input, keep authoring and editing artifacts
+native to the local app here.
 
-**No workarounds when A2A feels flaky.** The strong default is `ask_app` (or
-`call-agent`) working reliably, full stop — not apps reaching around it. Do
-not have app A generate and execute raw SQL against app B's database, and do
-not expose B's internal tools directly to A as a substitute for delegation.
-The receiving agent has context, skills, and guardrails the caller doesn't;
-bypassing it to work around a flaky A2A call reintroduces exactly the bugs A2A
-exists to prevent, and makes the real reliability problem invisible instead of
-fixing it. If A2A delegation is unreliable, fix A2A — file it as a bug in the
-delegation path (timeout handling, retries, typed terminal states), don't
-route around it app by app.
+When a handoff qualifies under the rule above, preserve the peer boundary: do
+not have app A generate and execute raw SQL against app B's database, or expose
+B's internal tools directly to A as a substitute for delegation. The receiving
+agent has context, skills, and guardrails the caller doesn't. If a justified
+A2A call is unreliable, fix the delegation path (timeouts, retries, or typed
+terminal states) instead of bypassing it app by app.
 
 Connecting app A to an Agent-Native app B is two independent things, and both
 must be true:
@@ -117,8 +117,9 @@ for one-off calls, useless for @-mentions.
 `GET /_agent-native/agents/probe?url=<base>` reads the peer's card and makes one
 authenticated no-op call, returning `reachable` and `authorized` as independent
 fields. Omit `url` to probe every registered peer. Reachable-but-unauthorized is
-the failure worth looking for: local dev runs the receiver unauthenticated, so a
-mismatched secret only surfaces after deploy. The Connected Agents settings
+the failure worth looking for: a local receiver without `A2A_SECRET` accepts
+unauthenticated calls from the same machine, so a mismatched secret only
+surfaces once the caller is on another host or deployed. The Connected Agents settings
 section calls this on add and on open.
 
 ## Authentication
@@ -144,14 +145,17 @@ The framework supports two credential scopes:
 | Secret | Scope | How it is set |
 | --- | --- | --- |
 | `A2A_SECRET` | User identity across a deployment | env var, **never auto-generated** |
-| org `a2a_secret` | Organization principal only | auto-generated on org creation; Team page UI |
+| org `a2a_secret` | Organization principal, with optional current-member delegation | auto-generated on org creation; Team page UI |
 
-An org-secret JWT proves only that the caller holds the organization's shared
-credential. Its `sub` or email claims are ignored; do not use it to read
+An ordinary org-secret JWT proves only that the caller holds the organization's
+shared credential. Its `sub` or email claims are ignored; do not use it to read
 person-owned data, claim a user's task, invoke a user-scoped action, or carry a
-human approval. Organization-scoped operations can run with this principal.
-Use an `A2A_SECRET`-signed user identity for user-owned operations and
-approval continuations. MCP applies the same distinction.
+human approval. A separate `agent-native-org-member-delegation` assertion may
+carry the identity of any current receiver-org member to a caller holding that
+shared secret, but only when the receiver's owner enables the setting, the org
+secret differs from `A2A_SECRET`, and the audience and short expiry verify. The
+receiver checks the live roster, and delegated org actions are always capped at
+`member`, including when an MCP endpoint accepts the typed assertion.
 
 Organization IDs are local to each app's database. For calls to a peer app,
 bind the token to the trusted `org_domain` and the peer's canonical audience;
@@ -160,17 +164,29 @@ the domain to its own organization row and binds authorization to that local
 ID. An ID-only token is valid only when both sides intentionally share the same
 local organization ID, such as a credential scoped to one local database.
 
+A workspace with no domain has nothing a peer can bind it to. Its members still
+send their own `A2A_SECRET`-signed identity, but with no `org_domain` and no
+`org_id` claim. Unless the person picked their personal space there (or has no
+workspace), the peer runs the call in the workspace they see in that app: their
+saved choice, else their first membership, with its connections (including the
+LLM provider). So a deck Slides creates for a domainless Content workspace lands
+in the person's Slides workspace, or their own Slides space when they have none.
+Personal tasks the person started before their calls moved into that workspace
+stay theirs to poll and cancel. An action the person later approves on the peer's page runs in the
+scope its task ran in, never in the workspace that browser has open. Without a shared `A2A_SECRET` the caller has nothing to sign, and
+`call-agent` reports `a2a_caller_org_domain_missing` with the setup to fix.
+
 The org secret is managed at **Team page → A2A secret** (owner only), where it
-can be revealed, copied, regenerated, and pushed to discovered peers. It is a
-fallback for organization-scoped calls, not a fallback user identity.
+can be revealed, copied, regenerated, and pushed to discovered peers. Its
+member-identity delegation setting is owner-only and defaults off.
 
 `A2A_SECRET` is the deploy-level path. `workspace-deploy` refuses a production
 workspace deploy without it and prints the generator command. Peers that must
-trust user identity assertions need the *same* value on both sides. Keep it
-different from every org `a2a_secret`; a shared value cannot distinguish a
-user assertion from an organization credential. An org secret equal to
-`A2A_SECRET`, or a user token signed only with the org secret, is verified as an
-organization principal and reaches the caller as the typed
+trust deployment-secret user assertions need the *same* value on both sides.
+Keep it different from every org `a2a_secret`; a shared value cannot
+distinguish a deployment user assertion from an organization credential. An
+org secret equal to `A2A_SECRET` is verified as an organization principal and
+reaches the caller as the typed
 `permanent_precondition` error ("no verified user"): an admin/ops fix, never a
 retry. Mismatched `A2A_SECRET` values are rejected with `401`
 (`a2a_auth_rejected`).
@@ -295,8 +311,8 @@ const answer = await callAgent(
 ```
 
 `callAgent` signs nothing on its own — with no `userEmail`/`orgSecret` in opts
-it calls **unauthenticated**, which silently works in local dev and 401s in
-production. `resolveA2ACallerAuth()` pulls the authenticated email, org domain,
+it calls **unauthenticated**, which works only against a receiver on the same
+machine with no `A2A_SECRET` and is refused everywhere else. `resolveA2ACallerAuth()` pulls the authenticated email, org domain,
 and org secret out of request context; pass them explicitly only from CLI or
 cron, where there is no request.
 
@@ -426,6 +442,27 @@ Never infer authorization from request prose or broaden the input. A changed
 recipient, body, attachment, or tool produces a different key and follows the
 receiver's normal approval-required path. Static API keys and unsigned callers
 cannot carry these grants.
+
+### Approving on the peer's own page
+
+When the receiver pauses a delegated task for approval, its `input-required`
+status carries `metadata.agentNativeApproval` (`id`, `tool`, `url`). The `url`
+is the receiver's `/_agent-native/a2a/approvals/<id>` page, which only the task
+owner's signed-in browser can open; approving there runs the action and
+completes the same task. `call-agent` keeps the approval only when that page is
+on the peer's own origin and names that approval, and passes it on the
+`agent_call` event. The chat then shows a card that opens the page and, once
+the person returns, asks the agent to call `call-agent` again with the same
+`taskId` and no message, which returns the approved action's result. The card
+is an `agent-native/agent-call-approval` widget saved with the thread, so it
+survives a reload; it closes once the person dismisses it, once the chat takes
+the Continue message (if the send fails, Continue stays), or once that task
+finishes. Dismissing leaves the approval pending in the peer app. A later call
+that finds the same approval still waiting shows the card again; a call that
+pauses on a different approval gets that approval's own card, and the earlier
+one closes. A failed resume leaves the card up, or brings it back after
+Continue, since the approval may still wait; so does a Continue turn that ends
+without resuming the task. While a resume runs, the card hides in every tab.
 
 ## JSON-RPC Methods
 

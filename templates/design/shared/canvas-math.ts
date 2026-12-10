@@ -86,6 +86,7 @@ export interface DragSnapResult {
 }
 
 export interface ResizeSnapOptions extends CanvasSnapOptions {
+  origin?: FrameGeometry;
   preserveAspectRatio?: boolean;
   minWidth?: number;
   minHeight?: number;
@@ -401,11 +402,17 @@ export function getFrameGroupBounds(
 ): FrameBounds | null {
   if (frames.length === 0) return null;
 
-  const bounds = frames.map((frame) => getFrameBounds(getFrameGeometry(frame)));
-  const left = Math.min(...bounds.map((bound) => bound.left));
-  const top = Math.min(...bounds.map((bound) => bound.top));
-  const right = Math.max(...bounds.map((bound) => bound.right));
-  const bottom = Math.max(...bounds.map((bound) => bound.bottom));
+  let left = Infinity;
+  let top = Infinity;
+  let right = -Infinity;
+  let bottom = -Infinity;
+  for (const frame of frames) {
+    const { x, y, width, height } = getFrameGeometry(frame);
+    left = Math.min(left, x);
+    top = Math.min(top, y);
+    right = Math.max(right, x + width);
+    bottom = Math.max(bottom, y + height);
+  }
   return getFrameBounds({
     x: left,
     y: top,
@@ -561,6 +568,93 @@ export function quantizeToStep(
     return Math.round(value);
   }
   return Math.round(value / step) * step;
+}
+
+const GEOMETRY_PX_PROPERTY =
+  /^(?:left|top|right|bottom|inset(?:-(?:inline|block)(?:-(?:start|end))?)?|(?:min-|max-)?(?:width|height)|translate)$/;
+const PX_LENGTH_TOKEN = /^(?:-?(?:\d+\.?\d*|\.\d+)px|0)$/i;
+
+/**
+ * Lands a plain px value of a layer geometry property on whole pixels.
+ * Strokes, type, effects and non-px lengths keep their authored precision.
+ */
+export function roundGeometryStylePx(property: string, value: string): string {
+  const cssProperty = property
+    .replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
+    .toLowerCase();
+  if (!GEOMETRY_PX_PROPERTY.test(cssProperty)) return value;
+  const tokens = value.trim().split(/\s+/);
+  if (tokens.length === 0 || !tokens.every((t) => PX_LENGTH_TOKEN.test(t))) {
+    return value;
+  }
+  let changed = false;
+  const rounded = tokens.map((token) => {
+    if (token === "0") return token;
+    const parsed = Number.parseFloat(token);
+    const whole = Math.round(parsed) || 0;
+    if (whole !== parsed) changed = true;
+    return `${whole}px`;
+  });
+  return changed ? rounded.join(" ") : value;
+}
+
+const POSITION_PX_PROPERTY =
+  /^(?:left|top|right|bottom|inset(?:-(?:inline|block)(?:-(?:start|end))?)?|translate)$/;
+
+export interface LinearTransform {
+  a: number;
+  b: number;
+  c: number;
+  d: number;
+}
+
+/**
+ * Whether one local px is one screen px, so whole px written inside this
+ * containing block land on whole screen px: true for no transform, flips and
+ * quarter turns. A scale is false even when whole: at 10× (a 24-unit SVG icon
+ * drawn at 240px) whole local px would move a layer in 10px steps.
+ */
+export function keepsPixelGrid(
+  transform: LinearTransform | null | undefined,
+): boolean {
+  if (!transform) return true;
+  return [transform.a, transform.b, transform.c, transform.d].every(
+    (entry) =>
+      Number.isFinite(entry) &&
+      [-1, 0, 1].includes(Math.round(entry)) &&
+      Math.abs(entry - Math.round(entry)) < 1e-6,
+  );
+}
+
+/**
+ * Returns `styles` itself when no geometry value needed rounding. Inside a
+ * containing block that leaves the pixel grid (a 45° rotation) a position
+ * keeps its precision, so a typed X/Y reads back exactly; sizes still round.
+ */
+export function roundGeometryStylesPx<T extends Record<string, string>>(
+  styles: T,
+  options: { containingBlockTransform?: LinearTransform | null } = {},
+): T {
+  const keepPositions = !keepsPixelGrid(options.containingBlockTransform);
+  let next: T | null = null;
+  for (const [property, value] of Object.entries(styles)) {
+    if (typeof value !== "string") continue;
+    if (
+      keepPositions &&
+      POSITION_PX_PROPERTY.test(
+        property
+          .replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
+          .toLowerCase(),
+      )
+    ) {
+      continue;
+    }
+    const rounded = roundGeometryStylePx(property, value);
+    if (rounded === value) continue;
+    next ??= { ...styles };
+    (next as Record<string, string>)[property] = rounded;
+  }
+  return next ?? styles;
 }
 
 export function quantizeCanvasPoint(
@@ -1056,7 +1150,8 @@ export function resizeFrameFromDelta(
     } else if (heightAtLimit && !widthAtLimit) {
       width = Math.min(maxWidth, Math.max(minWidth, height * ratio));
     } else if (widthAtLimit && heightAtLimit) {
-      height = width / ratio;
+      height = Math.min(maxHeight, Math.max(minHeight, width / ratio));
+      width = Math.min(maxWidth, Math.max(minWidth, height * ratio));
     }
   }
 
@@ -1075,7 +1170,6 @@ export function resizeFrameFromDelta(
           origin.width,
           width,
           handleAffectsWest(handle),
-          handleAffectsEast(handle),
           options.resizeFromCenter ||
             (!affectsHorizontal && width !== origin.width),
         ),
@@ -1092,7 +1186,6 @@ export function resizeFrameFromDelta(
           origin.height,
           height,
           handleAffectsNorth(handle),
-          handleAffectsSouth(handle),
           options.resizeFromCenter ||
             (!affectsVertical && height !== origin.height),
         ),
@@ -1623,7 +1716,7 @@ export function computeResizeSnap(
       sizeLimits,
     );
     const snappedFrame = clampFrameSize(
-      applyResizeSnapStep(aspect.frame, aspect.guides, options, true),
+      applyResizeSnapStep(aspect.frame, aspect.guides, handle, options, true),
       handle,
       maximumOnlyFrameSizeLimits(sizeLimits),
     );
@@ -1682,7 +1775,7 @@ export function computeResizeSnap(
   }
 
   const snappedFrame = clampFrameSize(
-    applyResizeSnapStep(nextFrame, guides, options, false),
+    applyResizeSnapStep(nextFrame, guides, handle, options, false),
     handle,
     maximumOnlyFrameSizeLimits(sizeLimits),
   );
@@ -1725,6 +1818,7 @@ function guidesMatchingResizedEdges(
 function applyResizeSnapStep(
   frame: FrameGeometry,
   guides: readonly AlignmentGuide[],
+  handle: ResizeHandle,
   options: ResizeSnapOptions,
   aspectLocked: boolean,
 ): FrameGeometry {
@@ -1732,18 +1826,32 @@ function applyResizeSnapStep(
   if (step <= 0) return frame;
   const claimedX = guides.some((guide) => guide.orientation === "vertical");
   const claimedY = guides.some((guide) => guide.orientation === "horizontal");
+  const fromCenter = options.resizeFromCenter ?? false;
+  function snap(key: "x" | "y" | "width" | "height") {
+    const start = options.origin?.[key];
+    if (start !== undefined && (step === 1 || frame[key] === start)) {
+      return start + Math.round(frame[key] - start);
+    }
+    return quantizeToStep(frame[key], step);
+  }
+  const snapWidth =
+    !claimedX &&
+    !aspectLocked &&
+    (!fromCenter || handleAffectsWest(handle) || handleAffectsEast(handle));
+  const snapHeight =
+    !claimedY &&
+    !aspectLocked &&
+    (!fromCenter || handleAffectsNorth(handle) || handleAffectsSouth(handle));
+  const width = snapWidth ? snap("width") : frame.width;
+  const height = snapHeight ? snap("height") : frame.height;
+  if (fromCenter)
+    return resizeFrameAtAnchor(frame, handle, width, height, true);
   return {
     ...frame,
-    x: claimedX ? frame.x : quantizeToStep(frame.x, step),
-    y: claimedY ? frame.y : quantizeToStep(frame.y, step),
-    width:
-      claimedX || aspectLocked
-        ? frame.width
-        : quantizeToStep(frame.width, step),
-    height:
-      claimedY || aspectLocked
-        ? frame.height
-        : quantizeToStep(frame.height, step),
+    x: claimedX ? frame.x : snap("x"),
+    y: claimedY ? frame.y : snap("y"),
+    width,
+    height,
   };
 }
 
@@ -1901,8 +2009,7 @@ function computeAspectPreservingResizeSnap(
         frame.height,
         nextHeight,
         handleAffectsNorth(handle),
-        handleAffectsSouth(handle),
-        !affectsVertical && nextHeight !== frame.height,
+        sizeLimits.resizeFromCenter || !affectsVertical,
       ),
     };
     return { frame: rescaled, guides: [xCandidate.guide] };
@@ -1925,8 +2032,7 @@ function computeAspectPreservingResizeSnap(
         frame.width,
         nextWidth,
         handleAffectsWest(handle),
-        handleAffectsEast(handle),
-        !affectsHorizontal && nextWidth !== frame.width,
+        sizeLimits.resizeFromCenter || !affectsHorizontal,
       ),
     };
     return { frame: rescaled, guides: [yCandidate.guide] };
@@ -1940,14 +2046,10 @@ function getResizedAxisStart(
   originSize: number,
   nextSize: number,
   affectsStart: boolean,
-  affectsEnd: boolean,
-  fromCenter: boolean,
+  fromCenter = false,
 ) {
-  if (fromCenter && (affectsStart || affectsEnd)) {
-    return originStart - (nextSize - originSize) / 2;
-  }
   if (fromCenter) return originStart + (originSize - nextSize) / 2;
-  if (affectsStart) return originStart + originSize - nextSize;
+  if (affectsStart) return originStart + (originSize - nextSize);
   return originStart;
 }
 
@@ -2301,23 +2403,49 @@ function applyResizeSnapOffset(
     minHeight: MIN_CANVAS_FRAME_HEIGHT,
   },
 ) {
-  if (axis === "x") {
-    return clampFrameSize(
-      handleAffectsWest(handle)
-        ? { ...frame, x: frame.x + offset, width: frame.width - offset }
-        : { ...frame, width: frame.width + offset },
-      handle,
-      sizeLimits,
-    );
-  }
-
+  const fromCenter = sizeLimits.resizeFromCenter ?? false;
+  const affectsStart =
+    axis === "x" ? handleAffectsWest(handle) : handleAffectsNorth(handle);
+  const sizeDelta = offset * (affectsStart ? -1 : 1) * (fromCenter ? 2 : 1);
   return clampFrameSize(
-    handleAffectsNorth(handle)
-      ? { ...frame, y: frame.y + offset, height: frame.height - offset }
-      : { ...frame, height: frame.height + offset },
+    resizeFrameAtAnchor(
+      frame,
+      handle,
+      frame.width + (axis === "x" ? sizeDelta : 0),
+      frame.height + (axis === "y" ? sizeDelta : 0),
+      fromCenter,
+    ),
     handle,
     sizeLimits,
   );
+}
+
+function resizeFrameAtAnchor(
+  frame: FrameGeometry,
+  handle: ResizeHandle,
+  width: number,
+  height: number,
+  fromCenter: boolean,
+): FrameGeometry {
+  return {
+    ...frame,
+    x: getResizedAxisStart(
+      frame.x,
+      frame.width,
+      width,
+      handleAffectsWest(handle),
+      fromCenter,
+    ),
+    y: getResizedAxisStart(
+      frame.y,
+      frame.height,
+      height,
+      handleAffectsNorth(handle),
+      fromCenter,
+    ),
+    width,
+    height,
+  };
 }
 
 function clampFrameSize(
@@ -2337,40 +2465,12 @@ function clampFrameSize(
     resizeFromCenter?: boolean;
   } = {},
 ) {
-  let next = { ...frame };
-  if (next.width < minWidth) {
-    if (handleAffectsWest(handle)) {
-      next.x = next.x + next.width - minWidth;
-    } else if (resizeFromCenter) {
-      next.x -= (minWidth - next.width) / 2;
-    }
-    next.width = minWidth;
-  }
-  if (maxWidth != null && next.width > maxWidth) {
-    if (handleAffectsWest(handle)) {
-      next.x = next.x + next.width - maxWidth;
-    } else if (resizeFromCenter) {
-      next.x += (next.width - maxWidth) / 2;
-    }
-    next.width = maxWidth;
-  }
-  if (next.height < minHeight) {
-    if (handleAffectsNorth(handle)) {
-      next.y = next.y + next.height - minHeight;
-    } else if (resizeFromCenter) {
-      next.y -= (minHeight - next.height) / 2;
-    }
-    next.height = minHeight;
-  }
-  if (maxHeight != null && next.height > maxHeight) {
-    if (handleAffectsNorth(handle)) {
-      next.y = next.y + next.height - maxHeight;
-    } else if (resizeFromCenter) {
-      next.y += (next.height - maxHeight) / 2;
-    }
-    next.height = maxHeight;
-  }
-  return next;
+  const width = Math.min(Math.max(frame.width, minWidth), maxWidth ?? Infinity);
+  const height = Math.min(
+    Math.max(frame.height, minHeight),
+    maxHeight ?? Infinity,
+  );
+  return resizeFrameAtAnchor(frame, handle, width, height, resizeFromCenter);
 }
 
 function getVerticalGuide(

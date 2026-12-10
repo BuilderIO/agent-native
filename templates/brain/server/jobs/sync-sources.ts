@@ -6,6 +6,7 @@ import type { BrainSourceProvider } from "../../shared/types.js";
 import { getDb, schema } from "../db/index.js";
 import { parseJson } from "../lib/brain.js";
 import { runConnectorSync } from "../lib/connectors.js";
+import { personalGoogleSourceFilter } from "../lib/source-access.js";
 
 const DEFAULT_POLL_MINUTES = 60;
 const SYNC_INTERVAL_MS = 60 * 1000;
@@ -16,6 +17,9 @@ const AUTO_SYNC_PROVIDERS: BrainSourceProvider[] = [
   "granola",
   "github",
   "zoom",
+  "google_calendar",
+  "gmail",
+  "google_drive",
 ];
 let skippingLogged = false;
 let running = false;
@@ -46,12 +50,6 @@ function isAutoSyncEnabled(source: SourceRow): boolean {
   return AUTO_SYNC_PROVIDERS.includes(source.provider as BrainSourceProvider);
 }
 
-function transientRetryAt(source: SourceRow) {
-  const cursor = parseJson<Record<string, unknown>>(source.cursorJson, {});
-  const value = cursor.transientRetryAt;
-  return typeof value === "string" ? Date.parse(value) : Number.NaN;
-}
-
 function retryAfterAt(source: SourceRow): number | null {
   const cursor = parseJson<Record<string, unknown>>(source.cursorJson, {});
   const retry = parseJson<Record<string, unknown>>(
@@ -76,8 +74,18 @@ function sourceSyncDueAt(source: SourceRow, nowMs: number): number | null {
   if (source.status === "error") {
     const failedAt = Date.parse(source.updatedAt);
     if (Number.isFinite(failedAt)) pollAt = failedAt + pollIntervalMs;
-    const transientAt = transientRetryAt(source);
-    if (Number.isFinite(transientAt)) pollAt = Math.min(pollAt, transientAt);
+    const cursor = parseJson<Record<string, unknown>>(source.cursorJson, {});
+    const transientAt =
+      typeof cursor.transientRetryAt === "string"
+        ? Date.parse(cursor.transientRetryAt)
+        : Number.NaN;
+    if (Number.isFinite(transientAt)) {
+      const isZoomTimeout =
+        source.provider === "zoom" &&
+        typeof cursor.consecutiveTimeouts === "number" &&
+        cursor.consecutiveTimeouts > 0;
+      pollAt = isZoomTimeout ? transientAt : Math.min(pollAt, transientAt);
+    }
   } else if (source.lastSyncedAt) {
     const lastSynced = Date.parse(source.lastSyncedAt);
     if (Number.isFinite(lastSynced)) pollAt = lastSynced + pollIntervalMs;
@@ -163,7 +171,10 @@ export async function listDueBrainSources(
       // then re-enters each row's owner/org context before syncing.
       eligible
     : and(
-        accessFilter(schema.brainSources, schema.brainSourceShares),
+        and(
+          accessFilter(schema.brainSources, schema.brainSourceShares),
+          personalGoogleSourceFilter(),
+        ),
         eligible,
       );
   return collectDueSources(

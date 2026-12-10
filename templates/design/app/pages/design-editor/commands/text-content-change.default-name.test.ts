@@ -87,6 +87,22 @@ describe("runTextContentChange default text-layer naming", () => {
     );
   });
 
+  it("bounds the generated layer name and saves the complete text", () => {
+    const content = `<body><div data-agent-native-node-id="t1" data-agent-native-layer-name="Text"></div></body>`;
+    const { args, getContent } = buildArgs(content, true);
+    const start = "a".repeat(118);
+    const text = start + "😀" + "\nSecond paragraph & more.".repeat(80);
+
+    runTextContentChange(args, `[data-agent-native-node-id="t1"]`, text);
+
+    const saved = new DOMParser().parseFromString(getContent(), "text/html");
+    const layer = saved.querySelector(`[data-agent-native-node-id="t1"]`);
+    expect(layer?.getAttribute("data-agent-native-layer-name")).toBe(
+      start + "…",
+    );
+    expect(layer?.textContent).toBe(text);
+  });
+
   it("does not rename an already-named text layer on a later edit", () => {
     const content = `<body><div data-agent-native-node-id="t1" data-agent-native-layer-name="Label">Button</div></body>`;
     const { args, nodeId, getContent } = buildArgs(content, false);
@@ -101,6 +117,45 @@ describe("runTextContentChange default text-layer naming", () => {
     );
     expect(nextNode.textSnippet?.trim()).toBe("Sign up");
   });
+});
+
+it.each(["td", "th"])(
+  "clears a %s's text without shifting the other cells in its row",
+  (tag) => {
+    const content = `<body><table><tbody><tr><${tag} data-agent-native-node-id="t1">One</${tag}><${tag} data-agent-native-node-id="t2">Two</${tag}></tr></tbody></table></body>`;
+    const { args, getContent } = buildArgs(content, false);
+
+    expect(
+      runTextContentChange(
+        args,
+        '[data-agent-native-node-id="t1"]',
+        "",
+        undefined,
+        { html: "<br>" },
+      ),
+    ).toBe("accepted");
+
+    const doc = new DOMParser().parseFromString(getContent(), "text/html");
+    expect(
+      Array.from(doc.querySelectorAll("tr > *"), (cell) => cell.textContent),
+    ).toEqual(["", "Two"]);
+  },
+);
+
+it("clears a button's text without removing its control or accessible name", () => {
+  const content = `<body><button data-agent-native-node-id="t1" type="submit" aria-label="Save settings">Save label</button></body>`;
+  const { args, getContent } = buildArgs(content, false);
+  const selector = '[data-agent-native-node-id="t1"]';
+
+  expect(
+    runTextContentChange(args, selector, "", undefined, { html: "" }),
+  ).toBe("accepted");
+
+  const doc = new DOMParser().parseFromString(getContent(), "text/html");
+  const button = doc.querySelector(selector);
+  expect(button).toMatchObject({ tagName: "BUTTON", textContent: "" });
+  expect(button?.getAttribute("type")).toBe("submit");
+  expect(button?.getAttribute("aria-label")).toBe("Save settings");
 });
 
 describe("runTextContentChange selected live element", () => {
@@ -119,6 +174,7 @@ describe("runTextContentChange selected live element", () => {
       isFlexChild: false,
       isFlexContainer: false,
     };
+    selectedElement.current = sourceIdentityInfo;
 
     expect(
       runTextContentChange(
@@ -173,6 +229,7 @@ describe("runTextContentChange selected live element", () => {
         nodes: [{ path: [], styles: { fontSize: "Mixed" } }],
       },
     };
+    selectedElement.current = liveElementInfo;
     const selectionArgs: TextContentChangeArgs = {
       ...args,
       setSelectedElement: (update) => {
@@ -237,5 +294,96 @@ describe("runTextContentChange rejected live-snapshot write", () => {
     );
 
     expect(confirm).not.toHaveBeenCalled();
+  });
+});
+
+describe("runTextContentChange after the selection moved on", () => {
+  const content = `<body><div data-agent-native-node-id="t1">Before</div><div data-agent-native-node-id="t2">Other</div></body>`;
+  const editedInfo: ElementInfo = {
+    tagName: "div",
+    sourceId: "t1",
+    selector: '[data-agent-native-node-id="t1"]',
+    classes: [],
+    computedStyles: {},
+    boundingRect: { x: 0, y: 0, width: 100, height: 24 },
+    isFlexChild: false,
+    isFlexContainer: false,
+  };
+  const otherInfo: ElementInfo = {
+    ...editedInfo,
+    sourceId: "t2",
+    selector: '[data-agent-native-node-id="t2"]',
+  };
+
+  function commitWithSelection(
+    selection: { element: ElementInfo | null; layerIds: string[] },
+    isPendingCreation = false,
+  ) {
+    const { args, nodeId, getContent } = buildArgs(content, isPendingCreation);
+    const state = { ...selection };
+    const status = runTextContentChange(
+      {
+        ...args,
+        setSelectedElement: (update) => {
+          state.element =
+            typeof update === "function" ? update(state.element) : update;
+        },
+        setSelectedLayerIdsState: (update) => {
+          state.layerIds =
+            typeof update === "function" ? update(state.layerIds) : update;
+        },
+      },
+      editedInfo.selector!,
+      "After",
+      editedInfo,
+    );
+    const otherNodeId = buildCodeLayerProjection(getContent(), {
+      source: { kind: "design-file", fileId: "index.html" },
+    }).nodes.find(
+      (node) => node.dataAttributes["data-agent-native-node-id"] === "t2",
+    )!.id;
+    return { status, state, nodeId, otherNodeId, getContent };
+  }
+
+  it("re-selects the edited layer while it is still selected", () => {
+    const { nodeId } = buildArgs(content, false);
+    const { status, state, getContent } = commitWithSelection({
+      element: editedInfo,
+      layerIds: [nodeId],
+    });
+
+    expect(status).toBe("accepted");
+    expect(getContent()).toContain("After");
+    expect(state.layerIds).toEqual([nodeId]);
+    expect(state.element?.textContent).toBe("After");
+  });
+
+  it("stays deselected when an empty-canvas click cleared the selection", () => {
+    const { status, state, getContent } = commitWithSelection({
+      element: null,
+      layerIds: [],
+    });
+
+    expect(status).toBe("accepted");
+    expect(getContent()).toContain("After");
+    expect(state.element).toBeNull();
+    expect(state.layerIds).toEqual([]);
+  });
+
+  it("keeps the layer the user selected while the edit was open", () => {
+    const otherId = buildCodeLayerProjection(content, {
+      source: { kind: "design-file", fileId: "index.html" },
+    }).nodes.find(
+      (node) => node.dataAttributes["data-agent-native-node-id"] === "t2",
+    )!.id;
+    const { status, state, getContent } = commitWithSelection({
+      element: otherInfo,
+      layerIds: [otherId],
+    });
+
+    expect(status).toBe("accepted");
+    expect(getContent()).toContain("After");
+    expect(state.element).toBe(otherInfo);
+    expect(state.layerIds).toEqual([otherId]);
   });
 });

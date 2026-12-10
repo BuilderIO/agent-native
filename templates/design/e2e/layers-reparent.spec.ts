@@ -1,3 +1,5 @@
+import { ok } from "node:assert/strict";
+
 import { type Locator, type Page } from "@playwright/test";
 
 import { childrenOf, expect, expectOnlyChanged, test, type App } from "./rails";
@@ -50,7 +52,7 @@ function layerRowButton(page: Page, name: string) {
 
 function layerRow(page: Page, name: string) {
   return layerRowButton(page, name).locator(
-    'xpath=ancestor::*[@role="treeitem"][1]',
+    'xpath=ancestor-or-self::*[@role="treeitem"][1]',
   );
 }
 
@@ -216,8 +218,7 @@ test.describe("layers menu structure operations", () => {
     ).toEqual(ALPHA);
   });
 
-  // fixme: product bug: Alpha nests correctly but renders at 0,-40, above the screen's top edge. The inspector reads X -40px / Y -288px relative to the frame, so
-  test.fixme("dragging onto an empty container reparents inside and persists after reload", async ({
+  test("dragging onto an empty container reparents inside and persists after reload", async ({
     app,
   }) => {
     const page = app.page;
@@ -266,6 +267,13 @@ test.describe("layers menu structure operations", () => {
     expect(locked.get("beta")?.attrs["data-agent-native-locked"]).toBe("true");
     expectOnlyChanged(before, locked, ["beta"]);
 
+    const lockedHtml = await app.savedHtml(id);
+    await layerRowButton(page, "Beta Button").click();
+    await page.keyboard.press("Delete");
+    await app.settled();
+    expect(await app.savedHtml(id)).toBe(lockedHtml);
+    expect(await app.selectedLayers()).toEqual(["Beta Button"]);
+
     await layerRowButton(page, "Alpha Button").click();
     await layerRowButton(page, "Beta Button").click({ modifiers: [MOD] });
     await expect
@@ -273,6 +281,14 @@ test.describe("layers menu structure operations", () => {
         message: "a locked layer can still be selected in Layers",
       })
       .toEqual(["Alpha Button", "Beta Button"]);
+
+    await page.keyboard.press(`${MOD}+g`);
+    await app.settled();
+    expect(childrenOf(await app.savedNodes(id), "row")).toEqual([
+      "alpha",
+      "beta",
+    ]);
+    expect(await app.selectedLayers()).toEqual(["Alpha Button", "Beta Button"]);
 
     await layerRowButton(page, "Alpha Button").click();
     await expect.poll(() => app.selectedLayers()).toEqual(["Alpha Button"]);
@@ -289,6 +305,50 @@ test.describe("layers menu structure operations", () => {
     expect(await app.savedHtml(id)).toBe(seededHtml);
     await clickCanvas(app, BETA);
     await expect.poll(() => app.selectedLayers()).toEqual(["Beta Button"]);
+
+    await page.keyboard.press("Delete");
+    await app.settled();
+    const after = await app.savedNodes(id);
+    expect(after.has("beta")).toBe(false);
+    expectOnlyChanged(before, after, ["beta", ...childrenOf(before, "beta")]);
+  });
+
+  test("Ungroup preserves a locked group until it is unlocked", async ({
+    app,
+  }) => {
+    const page = app.page;
+    const id = await openSeeded(app);
+    await layerRowButton(page, "Alpha Button").click();
+    await layerRowButton(page, "Beta Button").click({ modifiers: [MOD] });
+    await page.keyboard.press(`${MOD}+g`);
+    await expect.poll(() => app.selectedLayers()).toEqual(["Group"]);
+
+    await clickLayerAction(page, "Group", "Lock layer");
+    await app.settled();
+    const lockedHtml = await app.savedHtml(id);
+    const lockedNodes = await app.savedNodes(id);
+    const [groupId] = childrenOf(lockedNodes, "row");
+    ok(groupId, "the row contains the created group");
+    expect(lockedNodes.get(groupId)?.attrs).toMatchObject({
+      "data-agent-native-group": "true",
+      "data-agent-native-locked": "true",
+    });
+
+    await page.keyboard.press(`${MOD}+Shift+g`);
+    await app.settled();
+    expect(await app.savedHtml(id)).toBe(lockedHtml);
+    expect(await app.selectedLayers()).toEqual(["Group"]);
+
+    await clickLayerAction(page, "Group", "Unlock layer");
+    await page.keyboard.press(`${MOD}+Shift+g`);
+    await app.settled();
+    expect(childrenOf(await app.savedNodes(id), "row")).toEqual([
+      "alpha",
+      "beta",
+    ]);
+    await expect
+      .poll(() => app.selectedLayers())
+      .toEqual(["Alpha Button", "Beta Button"]);
   });
 
   test("hiding a layer keeps panel selection but blocks canvas selection until restored", async ({
@@ -330,5 +390,43 @@ test.describe("layers menu structure operations", () => {
     await expect(app.node("beta")).toBeVisible();
     await clickCanvas(app, BETA);
     await expect.poll(() => app.selectedLayers()).toEqual(["Beta Button"]);
+  });
+
+  test("the Layers menu only offers Show and Unlock for layers with their own state", async ({
+    app,
+  }) => {
+    const page = app.page;
+    const id = await openSeeded(app);
+    const before = await app.savedHtml(id);
+
+    await clickLayerAction(page, "Row", "Lock layer");
+    await clickLayerAction(page, "Row", "Hide layer");
+    await app.settled();
+    const lockedAndHidden = await app.savedNodes(id);
+    expect(lockedAndHidden.get("row")?.attrs).toMatchObject({
+      "data-agent-native-hidden": "true",
+      "data-agent-native-locked": "true",
+    });
+    await expect(app.node("beta")).toBeHidden();
+
+    const show = page.getByRole("menuitem", { name: /^Show/ });
+    const unlock = page.getByRole("menuitem", { name: /^Unlock/ });
+    await layerRowButton(page, "Beta Button").click();
+    await expect.poll(() => app.selectedLayers()).toEqual(["Beta Button"]);
+    await layerRowButton(page, "Beta Button").click({ button: "right" });
+    await expect(show).toBeDisabled();
+    await expect(unlock).toBeDisabled();
+    await page.keyboard.press("Escape");
+
+    await layerRowButton(page, "Row").click();
+    await expect.poll(() => app.selectedLayers()).toEqual(["Row"]);
+    await layerRowButton(page, "Row").click({ button: "right" });
+    await expect(unlock).toBeEnabled();
+    await show.click();
+    await expect(app.node("beta")).toBeVisible();
+    await layerRowButton(page, "Row").click({ button: "right" });
+    await unlock.click();
+    await app.settled();
+    expect(await app.savedHtml(id)).toBe(before);
   });
 });

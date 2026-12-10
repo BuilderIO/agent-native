@@ -25,9 +25,16 @@ export interface IframeImagePasteFile {
   name: string;
 }
 
+export interface IframeImagePasteSkipped {
+  tooMany: number;
+  tooLarge: number;
+  invalid: number;
+}
+
 export interface IframeImagePastePayload {
   files: IframeImagePasteFile[];
   screenId?: string;
+  skipped?: IframeImagePasteSkipped;
 }
 
 export interface IframeContextMenuPayload {
@@ -57,4 +64,14 @@ export interface IframeNodeHtmlPreviewMessage {
 export interface IframeNodeHtmlPreviewAppliedPayload {
   type: "agent-native:node-html-preview-applied";
   proposalId: string;
+}
+
+export interface IframeNodeHtmlPreviewFailedPayload {
+  type: "agent-native:node-html-preview-failed";
+  proposalId: string;
+  reason:
+    | "target-unresolved"
+    | "preview-invalid"
+    | "preview-replacement-failed"
+    | "unknown";
 }

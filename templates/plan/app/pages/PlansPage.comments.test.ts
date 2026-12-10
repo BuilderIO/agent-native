@@ -18,15 +18,17 @@ import {
   canSubmitInlineCommentDraft,
   canEditPlanContentRole,
   commentAuthorEmails,
+  commentMenuIsOpen,
   commentThreadsForVisualSurfaceMode,
   commentThreadsForVisibility,
   defaultInlineCommentDraftForPlanContext,
   isPlanCommentShortcutEditableTarget,
-  mentionQueryAtCaret,
   localPlanBridgeRetryDelay,
   nativeMarkerPlacementForAnchor,
   runtimeAnnotationFromThread,
+  runtimeAnnotationMarkerTitle,
   nativePointForAnchor,
+  planSectionIdForAnchor,
   removePlanCommentFromBundle,
   removePlanCommentThreadFromBundle,
   resolveNativeAnchorTarget,
@@ -110,6 +112,7 @@ function rect(left: number, top: number, width: number, height: number) {
   } as DOMRect;
 }
 
+// oracle-change: the mention-query test went with Plan's own comment editor; the kit's comment box finds mentions now
 describe("plan comment thread UI model", () => {
   it("keeps the plan readable when an action response omits event history", () => {
     const bundle = {
@@ -292,6 +295,45 @@ describe("plan comment thread UI model", () => {
     outside.remove();
   });
 
+  it("keeps the comment popover open for the kit's reaction and row menus", () => {
+    const popover = document.createElement("div");
+    const kitMenu = document.createElement("div");
+    const reaction = document.createElement("button");
+    kitMenu.setAttribute("data-review-popover", "");
+    kitMenu.append(reaction);
+    document.body.append(popover, kitMenu);
+
+    expect(shouldKeepCommentPopoverOpenForTarget(reaction, popover)).toBe(true);
+
+    popover.remove();
+    kitMenu.remove();
+  });
+
+  it("lets an open menu or mention list take Escape before the comment does", () => {
+    const menu = document.createElement("div");
+    menu.setAttribute("data-review-popover", "");
+    document.body.append(menu);
+
+    menu.setAttribute("data-state", "closed");
+    expect(commentMenuIsOpen()).toBe(false);
+    menu.setAttribute("data-state", "open");
+    expect(commentMenuIsOpen()).toBe(true);
+
+    menu.setAttribute("data-review-format-toolbar", "");
+    expect(commentMenuIsOpen()).toBe(false);
+    const linkField = document.createElement("input");
+    menu.append(linkField);
+    expect(commentMenuIsOpen()).toBe(true);
+    linkField.remove();
+
+    menu.removeAttribute("data-review-format-toolbar");
+    menu.removeAttribute("data-review-popover");
+    menu.setAttribute("data-comment-popover-portal", "");
+    expect(commentMenuIsOpen()).toBe(true);
+
+    menu.remove();
+  });
+
   it("filters comment threads for the toolbar visibility modes", () => {
     const openRoot = comment("open-root", {
       createdAt: "2026-06-05T00:00:01.000Z",
@@ -449,6 +491,23 @@ describe("plan comment thread UI model", () => {
         },
       ],
     });
+  });
+
+  it("names a pin with its comment's words, not its Markdown", () => {
+    const root = comment("root", {
+      authorEmail: "damian@example.com",
+      authorName: "Damian",
+      anchor: JSON.stringify({ x: 42, y: 24, sectionTitle: "Summary" }),
+      message:
+        "**Two fixes** for @[Sam Lee](mailto:sam@example.com):\n\n- rename `step-1`",
+    });
+    const [thread] = buildCommentThreads([root]);
+    const annotation = thread && runtimeAnnotationFromThread(thread, 0, {});
+    if (!annotation) throw new Error("expected a pinned thread");
+
+    expect(runtimeAnnotationMarkerTitle(annotation)).toBe(
+      "1 comment by Damian: Two fixes for @Sam Lee: - rename step-1",
+    );
   });
 
   it("collects unique comment author emails for avatar image lookup", () => {
@@ -619,6 +678,15 @@ describe("plan comment thread UI model", () => {
       mentions: [],
       resolutionTarget: "agent",
     });
+  });
+
+  it("keeps an anchor's section id only when it names a plan section", () => {
+    const sections = [{ id: "sec_1" }, { id: "sec_2" }];
+    expect(planSectionIdForAnchor(sections, "sec_2")).toBe("sec_2");
+    // Anchors record the nearest element id, such as a content block's.
+    expect(planSectionIdForAnchor(sections, "section-2")).toBeUndefined();
+    expect(planSectionIdForAnchor(sections, undefined)).toBeUndefined();
+    expect(planSectionIdForAnchor(sections, null)).toBeUndefined();
   });
 
   it("does not submit human-targeted inline comments without a mention", () => {
@@ -1261,28 +1329,5 @@ describe("plan comment thread UI model", () => {
     });
 
     expect(prompt).toBeNull();
-  });
-
-  it("detects mention queries when Chrome splits typed content into text nodes", () => {
-    const root = document.createElement("div");
-    root.contentEditable = "true";
-    root.append(
-      document.createTextNode("@"),
-      document.createTextNode("t"),
-      document.createTextNode("i"),
-    );
-    document.body.append(root);
-    const selection = window.getSelection();
-    const range = document.createRange();
-    range.setStart(root, root.childNodes.length);
-    range.collapse(true);
-    selection?.removeAllRanges();
-    selection?.addRange(range);
-
-    const query = mentionQueryAtCaret(root);
-
-    expect(query?.query).toBe("ti");
-    expect(query?.range.toString()).toBe("@ti");
-    root.remove();
   });
 });

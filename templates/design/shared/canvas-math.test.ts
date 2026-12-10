@@ -16,6 +16,9 @@ import {
   getCameraForBounds,
   getDraftGeometryFromPoints,
   quantizeToStep,
+  keepsPixelGrid,
+  roundGeometryStylePx,
+  roundGeometryStylesPx,
   WHOLE_PIXEL_SNAP_STEP,
   getElementWorldBoundsForZoomFit,
   getFrameBounds,
@@ -79,6 +82,19 @@ describe("canvas camera math", () => {
 });
 
 describe("canvas snap and resize math", () => {
+  it("snaps resize movement from the fractional grab origin", () => {
+    const origin = { x: 20.25, y: 30.5, width: 320.375, height: 200.25 };
+    const frame = { ...origin, width: origin.width + 4.1 };
+    expect(
+      computeResizeSnap(frame, [], "e", {
+        zoom: 100,
+        thresholdScreenPx: 6,
+        snapStep: 1,
+        origin,
+      }).frame,
+    ).toEqual({ ...origin, width: 324.375 });
+  });
+
   it("uses a screen-space snap threshold across zoom levels", () => {
     const stationary = [
       { id: "target", geometry: { x: 200, y: 0, width: 100, height: 100 } },
@@ -290,6 +306,16 @@ describe("canvas snap and resize math", () => {
         { resizeFromCenter: true },
       ),
     ).toEqual({ x: 60, y: 100, width: 400, height: 160 });
+
+    expect(
+      resizeFrameFromDelta(
+        { x: 0, y: 0, width: 400, height: 300 },
+        "se",
+        -390,
+        -390,
+        { preserveAspectRatio: true },
+      ),
+    ).toMatchObject({ width: 160, height: 120 });
   });
 
   it("snaps a move against a rotated sibling's rotated (world-space) AABB", () => {
@@ -1803,6 +1829,68 @@ describe("whole-pixel canvas geometry", () => {
     });
   });
 
+  it("snaps a centered edge resize to a guide without moving the center", () => {
+    const snap = computeResizeSnap(
+      { x: -55, y: 0, width: 430, height: 200 },
+      [
+        {
+          id: "neighbour",
+          geometry: { x: 380, y: 0, width: 240, height: 200 },
+        },
+      ],
+      "e",
+      {
+        zoom: 100,
+        thresholdScreenPx: 6,
+        resizeFromCenter: true,
+        snapStep: WHOLE_PIXEL_SNAP_STEP,
+      },
+    );
+    expect(snap.frame).toEqual({ x: -60, y: 0, width: 440, height: 200 });
+    expect(snap.guides).toEqual([
+      { orientation: "vertical", position: 380, start: 0, end: 200 },
+    ]);
+  });
+
+  it("keeps both axes centered when an aspect-locked corner snaps", () => {
+    const snap = computeResizeSnap(
+      { x: 50, y: 100, width: 400, height: 200 },
+      [{ id: "neighbour", geometry: { x: 46, y: 97, width: 60, height: 60 } }],
+      "nw",
+      {
+        zoom: 100,
+        thresholdScreenPx: 6,
+        resizeFromCenter: true,
+        preserveAspectRatio: true,
+        snapStep: WHOLE_PIXEL_SNAP_STEP,
+      },
+    );
+    expect(snap.frame).toEqual({ x: 44, y: 97, width: 412, height: 206 });
+    expect(snap.guides).toEqual([
+      { orientation: "horizontal", position: 97, start: 46, end: 450 },
+    ]);
+  });
+
+  it("keeps the center and the untouched axis when a resize rounds to the grid", () => {
+    const snap = computeResizeSnap(
+      { x: 40.75, y: 80.25, width: 200.5, height: 100.25 },
+      [],
+      "w",
+      {
+        zoom: 100,
+        thresholdScreenPx: 6,
+        resizeFromCenter: true,
+        snapStep: WHOLE_PIXEL_SNAP_STEP,
+      },
+    );
+    expect(snap.frame).toEqual({
+      x: 40.5,
+      y: 80.25,
+      width: 201,
+      height: 100.25,
+    });
+  });
+
   it("does not quantize until a caller asks for a step", () => {
     const snap = computeResizeSnap(
       { x: 40.6, y: 80.2, width: 320.4, height: 240.7 },
@@ -1910,6 +1998,26 @@ describe("canvas group bounds and camera math", () => {
       height: 120,
       centerX: 35,
       centerY: 80,
+    });
+  });
+
+  it("computes bounds for a very large selection", () => {
+    const frames = Array.from({ length: 150_000 }, (_, i) => ({
+      x: i - 80_000,
+      y: 70_000 - i,
+      width: 100,
+      height: 200,
+    }));
+
+    expect(getFrameGroupBounds(frames)).toEqual({
+      left: -80_000,
+      top: -79_999,
+      right: 70_099,
+      bottom: 70_200,
+      width: 150_099,
+      height: 150_199,
+      centerX: -4_950.5,
+      centerY: -4_899.5,
     });
   });
 
@@ -2330,5 +2438,86 @@ describe("3D transform parse/compose", () => {
         }),
       ).toBe(true);
     });
+  });
+});
+
+describe("roundGeometryStylesPx in a transformed containing block", () => {
+  const half = Math.SQRT1_2;
+  const rotated = { a: half, b: -half, c: half, d: half };
+
+  it("keeps a typed position exact where whole local pixels miss the screen grid", () => {
+    expect(
+      roundGeometryStylesPx(
+        { left: "32.93px", top: "32.93px", width: "20.4px" },
+        { containingBlockTransform: rotated },
+      ),
+    ).toEqual({ left: "32.93px", top: "32.93px", width: "20px" });
+    expect(keepsPixelGrid(rotated)).toBe(false);
+    expect(keepsPixelGrid({ a: 1.5, b: 0, c: 0, d: 1.5 })).toBe(false);
+    // Whole local px at 10x would move a layer in 10px steps.
+    expect(keepsPixelGrid({ a: 10, b: 0, c: 0, d: 10 })).toBe(false);
+  });
+
+  it("still rounds positions in an axis-aligned or quarter-turned block", () => {
+    for (const transform of [
+      undefined,
+      { a: 1, b: 0, c: 0, d: 1 },
+      { a: 0, b: 1, c: -1, d: 0 },
+    ]) {
+      expect(
+        roundGeometryStylesPx(
+          { left: "32.93px", top: "12.5px" },
+          { containingBlockTransform: transform },
+        ),
+      ).toEqual({ left: "33px", top: "13px" });
+    }
+  });
+});
+
+describe("roundGeometryStylePx", () => {
+  it("lands plain px geometry on whole pixels", () => {
+    expect(roundGeometryStylePx("left", "256.96px")).toBe("257px");
+    expect(roundGeometryStylePx("top", "301.29px")).toBe("301px");
+    expect(roundGeometryStylePx("width", "333.33px")).toBe("333px");
+    expect(roundGeometryStylePx("minHeight", "40.5px")).toBe("41px");
+    expect(roundGeometryStylePx("max-width", "99.4px")).toBe("99px");
+    expect(roundGeometryStylePx("insetInlineStart", "-0.4px")).toBe("0px");
+    expect(roundGeometryStylePx("inset", "1.5px 2px 3.25px 0")).toBe(
+      "2px 2px 3px 0",
+    );
+    expect(roundGeometryStylePx("translate", "10.6px -4.2px")).toBe(
+      "11px -4px",
+    );
+  });
+
+  it("leaves non-px geometry values untouched", () => {
+    for (const value of [
+      "50%",
+      "calc(100% - 12.5px)",
+      "auto",
+      "var(--gap)",
+      "1.5em",
+      "2.5rem",
+      "fit-content",
+    ]) {
+      expect(roundGeometryStylePx("width", value)).toBe(value);
+    }
+  });
+
+  it("leaves non-geometry properties untouched", () => {
+    expect(roundGeometryStylePx("borderTopWidth", "0.5px")).toBe("0.5px");
+    expect(roundGeometryStylePx("font-size", "13.5px")).toBe("13.5px");
+    expect(roundGeometryStylePx("letterSpacing", "0.25px")).toBe("0.25px");
+    expect(roundGeometryStylePx("lineHeight", "18.75px")).toBe("18.75px");
+    expect(roundGeometryStylePx("opacity", "0.5")).toBe("0.5");
+    expect(roundGeometryStylePx("filter", "blur(1.5px)")).toBe("blur(1.5px)");
+  });
+
+  it("returns the same map when nothing needed rounding", () => {
+    const styles = { left: "12px", fontSize: "13.5px" };
+    expect(roundGeometryStylesPx(styles)).toBe(styles);
+    expect(
+      roundGeometryStylesPx({ left: "12.4px", fontSize: "13.5px" }),
+    ).toEqual({ left: "12px", fontSize: "13.5px" });
   });
 });

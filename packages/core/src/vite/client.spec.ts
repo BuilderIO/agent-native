@@ -9,9 +9,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { parseChangelog } from "../changelog/parse.js";
 import { DEV_SERVER_RECOVERY_EXIT_CODE } from "../cli/process.js";
+import { devActionDiscoveryFilePath } from "../server/dev-action-discovery.js";
 import { signEmbedSessionToken } from "../server/embed-session.js";
 import { getMissingCoreOptionalPeers } from "../shared/optional-peer-ssr.js";
-import { AGENT_NATIVE_TYPEGEN_ENV } from "../shared/runtime-config.js";
 import { readAgentNativeBuildConfigMarker } from "./agent-native-config-loader.js";
 import {
   _debounceNitroFullReloadHotUpdate,
@@ -25,24 +25,31 @@ import {
   _getReactRouterAliases,
   _installReactRouterVirtualInvalidationMirror,
   _mirrorReactRouterVirtualInvalidation,
+  _nitroDevEnvironmentClosePlugin,
   _nitroModuleGraphSignature,
   _resolveNitroSsrServiceEntry,
   _nitroStartupGate,
   _nitroStartupRecovery,
   _persistent5xxRecovery,
   agentNative,
+  agentNativeStateFsDeny,
   defaultViteWatchIgnored,
   defineConfig,
   isFrameworkDynamicDevPath,
   isFrameworkDevPath,
   stripMountedDevApiPath,
 } from "./client.js";
+import {
+  callHookHandler,
+  callPluginHook,
+  hookIdFilter,
+} from "./plugin-hook.test-helpers.js";
 
 const mockWriteDevActionDiscoveryFile = vi.hoisted(() => vi.fn());
 const mockHashDatabaseKey = vi.hoisted(() =>
   vi.fn((url: string) => `hash:${url}`),
 );
-const mockResolveEmbedSessionTokenForHost = vi.hoisted(() => vi.fn());
+const mockResolveEmbedSessionTokenForOrigin = vi.hoisted(() => vi.fn());
 
 vi.mock("../server/dev-action-bridge.js", () => ({
   hashDatabaseKey: (...args: unknown[]) => mockHashDatabaseKey(...args),
@@ -56,8 +63,8 @@ vi.mock("../server/embed-session.js", async (importOriginal) => {
     await importOriginal<typeof import("../server/embed-session.js")>();
   return {
     ...actual,
-    resolveEmbedSessionTokenForHost: (...args: unknown[]) =>
-      mockResolveEmbedSessionTokenForHost(...args),
+    resolveEmbedSessionTokenForOrigin: (...args: unknown[]) =>
+      mockResolveEmbedSessionTokenForOrigin(...args),
   };
 });
 
@@ -72,6 +79,352 @@ function nitroStartupRecoveryMiddlewares(): unknown[] {
   if (typeof afterNitro === "function") afterNitro();
   return middlewares;
 }
+
+/**
+ * The repository root, found by walking up to `pnpm-workspace.yaml` rather
+ * than a fixed number of levels, so a copy of Core such as the mutation
+ * test's sandbox (`packages/core/.stryker-tmp/sandbox-*`) still finds
+ * `templates/`.
+ */
+function repositoryRoot(): string {
+  let directory = import.meta.dirname;
+  while (!fs.existsSync(path.join(directory, "pnpm-workspace.yaml"))) {
+    const parent = path.dirname(directory);
+    if (parent === directory) throw new Error("no pnpm-workspace.yaml above");
+    directory = parent;
+  }
+  return directory;
+}
+
+describe("Nitro dev server lifecycle", () => {
+  // Without a Nitro environment, a restart or close the lifecycle plugin lets
+  // through goes straight to Vite's own.
+  function lifecycleServer() {
+    const vite = {
+      close: vi.fn(async () => {}),
+      listen: vi.fn(async () => {}),
+      restart: vi.fn(async () => {}),
+    };
+    const server = {
+      ...vite,
+      config: { inlineConfig: {}, logger: { warn: vi.fn(), error: vi.fn() } },
+      environments: {},
+    };
+    _nitroDevEnvironmentClosePlugin().configureServer?.(server as never);
+    return { server, vite };
+  }
+
+  it("restarts through Vite while the server is open", async () => {
+    const { server, vite } = lifecycleServer();
+
+    await server.restart();
+
+    expect(vite.restart).toHaveBeenCalledOnce();
+  });
+
+  it("does not restart a server an explicit close is shutting down", async () => {
+    const { server, vite } = lifecycleServer();
+
+    const closing = server.close();
+    await server.restart();
+    await closing;
+
+    expect(vite.restart).not.toHaveBeenCalled();
+    expect(vite.close).toHaveBeenCalledOnce();
+  });
+});
+
+describe("Nitro dev database lifecycle requests", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  function nitroWorkerServer() {
+    const pluginListeners = new Map<string, Set<(payload?: unknown) => void>>();
+    const emit = (event: string, data?: unknown) => {
+      for (const listener of [...(pluginListeners.get(event) ?? [])]) {
+        listener(data);
+      }
+    };
+    let workerListeners: Map<string, (data?: unknown) => void> | undefined;
+    const held: Array<() => void> = [];
+    const requests: Array<{
+      event: string;
+      requestId?: string;
+      delivered: boolean;
+    }> = [];
+    const worker = {
+      acknowledge: true,
+      load() {
+        const reply = (event: string) => (data?: unknown) => {
+          const requestId =
+            typeof data === "object" &&
+            data !== null &&
+            "requestId" in data &&
+            typeof data.requestId === "string"
+              ? data.requestId
+              : undefined;
+          if (requestId === undefined) return;
+          const acknowledge = () =>
+            queueMicrotask(() => emit(event, { requestId }));
+          if (worker.acknowledge) acknowledge();
+          else held.push(acknowledge);
+        };
+        workerListeners = new Map([
+          [
+            "agent-native:dev-database-close",
+            reply("agent-native:dev-database-closed"),
+          ],
+          [
+            "agent-native:dev-database-resume",
+            reply("agent-native:dev-database-resumed"),
+          ],
+          [
+            "agent-native:dev-database-ready-check",
+            () => worker.announceReady(),
+          ],
+        ]);
+        worker.announceReady();
+      },
+      announceReady() {
+        queueMicrotask(() => emit("agent-native:dev-database-ready"));
+      },
+      releaseHeld() {
+        for (const acknowledge of held.splice(0)) acknowledge();
+      },
+    };
+    const hot = {
+      on(event: string, listener: (payload?: unknown) => void) {
+        const listeners = pluginListeners.get(event) ?? new Set();
+        listeners.add(listener);
+        pluginListeners.set(event, listeners);
+      },
+      off(event: string, listener: (payload?: unknown) => void) {
+        pluginListeners.get(event)?.delete(listener);
+      },
+      send(payload: {
+        type?: string;
+        event: string;
+        data?: { requestId?: string };
+      }) {
+        const listener =
+          payload.type === "custom"
+            ? workerListeners?.get(payload.event)
+            : undefined;
+        requests.push({
+          event: payload.event,
+          ...(payload.data?.requestId === undefined
+            ? {}
+            : { requestId: payload.data.requestId }),
+          delivered: listener !== undefined,
+        });
+        listener?.(payload.data);
+      },
+    };
+    const vite = {
+      close: vi.fn(async () => {}),
+      listen: vi.fn(async () => {}),
+      restart: vi.fn(async () => {}),
+    };
+    const logger = { warn: vi.fn(), error: vi.fn() };
+    const server = {
+      ...vite,
+      config: { inlineConfig: {}, logger },
+      environments: {
+        nitro: { devServer: { closed: false, ready: true }, hot },
+      },
+    };
+    _nitroDevEnvironmentClosePlugin().configureServer?.(server as never);
+    const closeRequests = () =>
+      requests.filter(
+        (request) => request.event === "agent-native:dev-database-close",
+      );
+    const pluginListenerCount = () =>
+      [...pluginListeners.values()].reduce(
+        (total, listeners) => total + listeners.size,
+        0,
+      );
+    return {
+      closeRequests,
+      hot,
+      logger,
+      pluginListenerCount,
+      requests,
+      server,
+      vite,
+      worker,
+    };
+  }
+
+  it("holds a restart's cleanup request until the new worker's listeners are ready", async () => {
+    vi.useFakeTimers();
+    const { closeRequests, logger, requests, server, vite, worker } =
+      nitroWorkerServer();
+
+    const restarting = server.restart();
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(requests).toEqual([
+      { event: "agent-native:dev-database-ready-check", delivered: false },
+    ]);
+    expect(vite.restart).not.toHaveBeenCalled();
+
+    worker.load();
+    await restarting;
+
+    expect(closeRequests()).toEqual([
+      {
+        event: "agent-native:dev-database-close",
+        requestId: expect.any(String),
+        delivered: true,
+      },
+    ]);
+    expect(logger.warn).not.toHaveBeenCalled();
+    expect(vite.restart).toHaveBeenCalledOnce();
+  });
+
+  it("gets a ready worker's acknowledgement to its first request", async () => {
+    vi.useFakeTimers();
+    const { logger, pluginListenerCount, requests, server, vite, worker } =
+      nitroWorkerServer();
+    worker.load();
+    await vi.advanceTimersByTimeAsync(0);
+
+    await server.close();
+
+    expect(pluginListenerCount()).toBe(0);
+    expect(vi.getTimerCount()).toBe(0);
+
+    expect(requests).toEqual([
+      { event: "agent-native:dev-database-ready-check", delivered: true },
+      {
+        event: "agent-native:dev-database-close",
+        requestId: expect.any(String),
+        delivered: true,
+      },
+    ]);
+    expect(logger.warn).not.toHaveBeenCalled();
+    expect(logger.error).not.toHaveBeenCalled();
+    expect(vite.close).toHaveBeenCalledOnce();
+  });
+
+  it("gives a worker that becomes ready late the full acknowledgement wait", async () => {
+    vi.useFakeTimers();
+    const { closeRequests, logger, server, vite, worker } = nitroWorkerServer();
+    worker.acknowledge = false;
+
+    const closing = server.close();
+    await vi.advanceTimersByTimeAsync(4_000);
+    worker.load();
+    await vi.advanceTimersByTimeAsync(4_000);
+    worker.releaseHeld();
+    await closing;
+
+    expect(closeRequests()).toHaveLength(1);
+    expect(logger.warn).not.toHaveBeenCalled();
+    expect(vite.close).toHaveBeenCalledOnce();
+  });
+
+  it("sends its request once when the worker reports ready again before acknowledging", async () => {
+    vi.useFakeTimers();
+    const { closeRequests, server, worker } = nitroWorkerServer();
+    worker.load();
+    await vi.advanceTimersByTimeAsync(0);
+    worker.acknowledge = false;
+
+    const closing = server.close();
+    await vi.advanceTimersByTimeAsync(0);
+    worker.announceReady();
+    await vi.advanceTimersByTimeAsync(0);
+    worker.releaseHeld();
+    await closing;
+
+    expect(closeRequests()).toHaveLength(1);
+  });
+
+  it("sends one request to a worker that becomes ready after an attempt timed out", async () => {
+    vi.useFakeTimers();
+    const { closeRequests, logger, server, worker } = nitroWorkerServer();
+
+    const closing = server.close();
+    await vi.advanceTimersByTimeAsync(5_000);
+    worker.load();
+    await closing;
+
+    expect(logger.warn).toHaveBeenCalledOnce();
+    expect(closeRequests()).toHaveLength(1);
+    expect(logger.error).not.toHaveBeenCalled();
+  });
+
+  it("gives up on a worker that never becomes ready after the bounded attempts", async () => {
+    vi.useFakeTimers();
+    const { closeRequests, logger, requests, server, vite } =
+      nitroWorkerServer();
+
+    const closing = server.close();
+    await vi.advanceTimersByTimeAsync(15_000);
+    await closing;
+
+    expect(logger.warn.mock.calls.map(([message]) => message)).toEqual(
+      Array.from({ length: 3 }, () =>
+        expect.stringContaining(
+          "did not report database cleanup listeners ready",
+        ),
+      ),
+    );
+    expect(logger.error).toHaveBeenCalledOnce();
+    expect(logger.error.mock.calls[0]?.[0]).toContain(
+      "not acknowledged after 3 attempts",
+    );
+    expect(requests).toHaveLength(3);
+    expect(closeRequests()).toEqual([]);
+    expect(vite.close).toHaveBeenCalledOnce();
+  });
+
+  it("gives up on a ready worker that never acknowledges, naming the missing acknowledgement", async () => {
+    vi.useFakeTimers();
+    const { closeRequests, logger, server, vite, worker } = nitroWorkerServer();
+    worker.load();
+    await vi.advanceTimersByTimeAsync(0);
+    worker.acknowledge = false;
+
+    const closing = server.close();
+    await vi.advanceTimersByTimeAsync(15_000);
+    await closing;
+
+    expect(logger.warn.mock.calls.map(([message]) => message)).toEqual(
+      Array.from({ length: 3 }, () =>
+        expect.stringContaining("did not acknowledge database cleanup"),
+      ),
+    );
+    expect(logger.error).toHaveBeenCalledOnce();
+    const sent = closeRequests();
+    expect(sent).toHaveLength(3);
+    expect(new Set(sent.map((request) => request.requestId)).size).toBe(1);
+    expect(vite.close).toHaveBeenCalledOnce();
+  });
+
+  it("reports a hot channel that cannot send without waiting for a timeout", async () => {
+    vi.useFakeTimers();
+    const { hot, logger, pluginListenerCount, server, vite } =
+      nitroWorkerServer();
+    hot.send = () => {
+      throw new Error("worker channel closed");
+    };
+
+    const closing = server.close();
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(pluginListenerCount()).toBe(0);
+    expect(vi.getTimerCount()).toBe(0);
+
+    expect(logger.warn).not.toHaveBeenCalled();
+    expect(logger.error).toHaveBeenCalledOnce();
+    expect(logger.error.mock.calls[0]?.[0]).toContain("worker channel closed");
+    await closing;
+    expect(vite.close).toHaveBeenCalledOnce();
+  });
+});
 
 describe("Nitro dev startup recovery", () => {
   it("requires a continuous 5xx streak before restarting after a long idle", () => {
@@ -122,11 +475,7 @@ describe("Nitro dev startup recovery", () => {
   });
 
   it("finds the fetchable Nitro SSR wrapper before React Router's virtual build", () => {
-    const repositoryRoot = path.resolve(
-      path.dirname(fileURLToPath(import.meta.url)),
-      "../../../..",
-    );
-    const rootDir = path.join(repositoryRoot, "templates/chat");
+    const rootDir = path.join(repositoryRoot(), "templates/chat");
 
     expect(_resolveNitroSsrServiceEntry(rootDir)).toBe(
       path.join(rootDir, "ssr-entry.ts"),
@@ -449,14 +798,28 @@ describe("client optional peer stubs", () => {
         JSON.stringify({ name: "external-app", dependencies: {} }),
       );
       const plugin = _clientOptionalPeerStubPlugin(cwd);
-      const resolveId = plugin?.resolveId as
-        | ((id: string) => string | null)
-        | undefined;
-      const load = plugin?.load as ((id: string) => string | null) | undefined;
-      const id = resolveId?.("@rrweb/record");
+      const id = callPluginHook(plugin?.resolveId, undefined, "@rrweb/record");
       expect(id).toBe("\0agent-native-client-optional-peer-stub:@rrweb/record");
-      expect(load?.(String(id))).toContain(
+      expect(callPluginHook(plugin?.load, undefined, String(id))).toContain(
         'new OptionalPeerDependencyError("@rrweb/record")',
+      );
+      expect(
+        callPluginHook(
+          plugin?.load,
+          undefined,
+          "\0agent-native-client-optional-peer-stub:mermaid",
+        ),
+      ).toContain("export default mermaid;");
+      expect(hookIdFilter(plugin?.resolveId).test("@rrweb/record/x")).toBe(
+        true,
+      );
+      for (const other of ["react", "@rrweb/recorder", "./@rrweb/record"]) {
+        expect(hookIdFilter(plugin?.resolveId).test(other), other).toBe(false);
+        expect(callHookHandler(plugin?.resolveId, undefined, other)).toBe(null);
+      }
+      expect(hookIdFilter(plugin?.load).test("/app/root.tsx")).toBe(false);
+      expect(callHookHandler(plugin?.load, undefined, "/app/root.tsx")).toBe(
+        null,
       );
 
       fs.writeFileSync(
@@ -467,10 +830,9 @@ describe("client optional peer stubs", () => {
         }),
       );
       const presentPlugin = _clientOptionalPeerStubPlugin(cwd);
-      const presentResolveId = presentPlugin?.resolveId as
-        | ((id: string) => string | null)
-        | undefined;
-      expect(presentResolveId?.("@rrweb/record")).toBe(null);
+      expect(
+        callPluginHook(presentPlugin?.resolveId, undefined, "@rrweb/record"),
+      ).toBe(null);
 
       fs.writeFileSync(
         path.join(cwd, "package.json"),
@@ -480,10 +842,9 @@ describe("client optional peer stubs", () => {
         }),
       );
       const optionalPlugin = _clientOptionalPeerStubPlugin(cwd);
-      const optionalResolveId = optionalPlugin?.resolveId as
-        | ((id: string) => string | null)
-        | undefined;
-      expect(optionalResolveId?.("@rrweb/record")).toBe(null);
+      expect(
+        callPluginHook(optionalPlugin?.resolveId, undefined, "@rrweb/record"),
+      ).toBe(null);
     } finally {
       fs.rmSync(cwd, { recursive: true, force: true });
     }
@@ -512,15 +873,49 @@ describe("client optional peer stubs", () => {
         }),
       );
       const plugin = _clientOptionalPeerStubPlugin(cwd);
-      const resolveId = plugin?.resolveId as
-        | ((id: string) => string | null)
-        | undefined;
-      expect(resolveId?.("linkedom/worker")).toBe(null);
+      expect(
+        callPluginHook(plugin?.resolveId, undefined, "linkedom/worker"),
+      ).toBe(null);
     } finally {
       fs.rmSync(cwd, { recursive: true, force: true });
     }
   });
 });
+
+const AGENTKIT_NESTED_PACKAGES = [
+  "ajv",
+  "lowlight",
+  "highlight.js",
+  "@assistant-ui/react",
+  "assistant-stream",
+  "secure-json-parse",
+  "react-markdown",
+  "void-elements",
+  "unified",
+  "extend",
+  "hast-util-to-jsx-runtime",
+  "style-to-js",
+  "remark-parse",
+  "mdast-util-from-markdown",
+  "micromark",
+  "debug",
+  "recharts",
+  "decimal.js-light",
+  "eventemitter3",
+  "react-is",
+  "@tiptap/react",
+  "use-sync-external-store",
+  "tiptap-markdown",
+  "markdown-it-task-lists",
+];
+
+function installStubPackages(root: string, names: readonly string[]): void {
+  for (const name of names) {
+    const dir = path.join(root, "node_modules", ...name.split("/"));
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "package.json"), JSON.stringify({ name }));
+  }
+}
 
 function findPlugin(name: string) {
   const plugins = (defineConfig().plugins ?? [])
@@ -626,10 +1021,7 @@ describe("design system theme plugin", () => {
   it("emits normalized build-time CSS from a virtual module", async () => {
     const appRoot = fs.mkdtempSync(path.join(os.tmpdir(), "an-theme-app-"));
     fs.writeFileSync(path.join(appRoot, "package.json"), "{}");
-    const toolkitRoot = path.resolve(
-      path.dirname(fileURLToPath(import.meta.url)),
-      "../../../toolkit",
-    );
+    const toolkitRoot = path.join(repositoryRoot(), "packages/toolkit");
     const toolkitLink = path.join(
       appRoot,
       "node_modules/@agent-native/toolkit",
@@ -658,10 +1050,28 @@ describe("design system theme plugin", () => {
 
       expect(plugin).toBeDefined();
       await plugin.configResolved?.({} as never);
-      const resolved = await plugin.resolveId("virtual:agent-native-theme.css");
-      const css = await plugin.load(resolved);
+      const resolved = await callPluginHook(
+        plugin.resolveId,
+        undefined,
+        "virtual:agent-native-theme.css",
+      );
+      const css = await callPluginHook(
+        plugin.load,
+        undefined,
+        String(resolved),
+      );
       expect(css).toContain("--primary:");
       expect(css).toContain("--background: 0 0% 6.275%");
+      for (const other of ["react", "virtual:agent-native-theme.css.map"]) {
+        expect(hookIdFilter(plugin.resolveId).test(other), other).toBe(false);
+        expect(callHookHandler(plugin.resolveId, undefined, other)).toBe(
+          undefined,
+        );
+      }
+      for (const other of ["virtual:agent-native-theme.css", "/app/a.css"]) {
+        expect(hookIdFilter(plugin.load).test(other), other).toBe(false);
+        expect(callHookHandler(plugin.load, undefined, other)).toBe(undefined);
+      }
       expect(await plugin.transformIndexHtml()).toEqual([
         expect.objectContaining({
           tag: "style",
@@ -831,7 +1241,7 @@ describe("dev server mounted path helpers", () => {
   const previousSecret = process.env.OAUTH_STATE_SECRET;
 
   beforeEach(() => {
-    mockResolveEmbedSessionTokenForHost.mockReset();
+    mockResolveEmbedSessionTokenForOrigin.mockReset();
   });
 
   afterEach(() => {
@@ -976,7 +1386,7 @@ describe("dev server mounted path helpers", () => {
 
   it("serves base-prefixed Vite module requests for embed sessions", async () => {
     process.env.OAUTH_STATE_SECRET = "vite-embed-test-secret";
-    mockResolveEmbedSessionTokenForHost.mockResolvedValue({});
+    mockResolveEmbedSessionTokenForOrigin.mockResolvedValue({});
     const plugin = findPlugin("agent-native-base-redirect-guard");
     let middleware: Function | null = null;
     const server = {
@@ -1000,7 +1410,7 @@ describe("dev server mounted path helpers", () => {
     const token = signEmbedSessionToken({
       ownerEmail: "owner@example.com",
       targetPath: "/picker?mediaType=image",
-      audienceHost: "beta.calendar.agent-native.com",
+      audienceHost: "http://beta.calendar.agent-native.com",
       ttlSeconds: 60,
     });
     const req = {
@@ -1009,6 +1419,7 @@ describe("dev server mounted path helpers", () => {
         `/assets/@id/__x00__virtual:react-router/browser-manifest` +
         `?__an_embed_token=${token}&__an_mcp_chat_bridge=1`,
       headers: { host: "beta.calendar.agent-native.com" },
+      socket: { remoteAddress: "203.0.113.20" },
     };
     const res = {
       headersSent: false,
@@ -1024,9 +1435,9 @@ describe("dev server mounted path helpers", () => {
     await vi.waitFor(() => expect(res.end).toHaveBeenCalledOnce());
 
     expect(next).not.toHaveBeenCalled();
-    expect(mockResolveEmbedSessionTokenForHost).toHaveBeenCalledWith(
+    expect(mockResolveEmbedSessionTokenForOrigin).toHaveBeenCalledWith(
       token,
-      "beta.calendar.agent-native.com",
+      "http://beta.calendar.agent-native.com",
     );
     expect(server.transformRequest).toHaveBeenCalledWith(
       "\0virtual:react-router/browser-manifest",
@@ -1115,7 +1526,7 @@ describe("dev server mounted path helpers", () => {
 
   it("keeps Vite module queries for mounted static files", async () => {
     process.env.OAUTH_STATE_SECRET = "vite-embed-test-secret";
-    mockResolveEmbedSessionTokenForHost.mockResolvedValue({});
+    mockResolveEmbedSessionTokenForOrigin.mockResolvedValue({});
     const plugin = findPlugin("agent-native-base-redirect-guard");
     let middleware: Function | null = null;
     const server = {
@@ -1134,7 +1545,7 @@ describe("dev server mounted path helpers", () => {
     const token = signEmbedSessionToken({
       ownerEmail: "owner@example.com",
       targetPath: "/picker?mediaType=image",
-      audienceHost: "beta.calendar.agent-native.com",
+      audienceHost: "http://beta.calendar.agent-native.com",
       ttlSeconds: 60,
     });
     const res = {
@@ -1152,6 +1563,7 @@ describe("dev server mounted path helpers", () => {
         method: "GET",
         url: `/assets/app/global.css?url&__an_embed_token=${token}`,
         headers: { host: "beta.calendar.agent-native.com" },
+        socket: { remoteAddress: "203.0.113.20" },
       },
       res,
       next,
@@ -1167,7 +1579,7 @@ describe("dev server mounted path helpers", () => {
   });
 
   it("does not serve a mounted module when its token audience does not match the host", async () => {
-    mockResolveEmbedSessionTokenForHost.mockResolvedValue(null);
+    mockResolveEmbedSessionTokenForOrigin.mockResolvedValue(null);
     const plugin = findPlugin("agent-native-base-redirect-guard");
     let middleware: Function | null = null;
     const server = {
@@ -1183,13 +1595,14 @@ describe("dev server mounted path helpers", () => {
     const token = signEmbedSessionToken({
       ownerEmail: "owner@example.com",
       targetPath: "/picker?mediaType=image",
-      audienceHost: "beta.calendar.agent-native.com",
+      audienceHost: "http://beta.calendar.agent-native.com",
       ttlSeconds: 60,
     });
     const req = {
       method: "GET",
       url: `/assets/@id/__x00__virtual:react-router/browser-manifest?__an_embed_token=${token}`,
       headers: { host: "other.example.com" },
+      socket: { remoteAddress: "203.0.113.20" },
     };
     const res = { headersSent: false, setHeader: vi.fn(), end: vi.fn() };
     const next = vi.fn();
@@ -1197,16 +1610,16 @@ describe("dev server mounted path helpers", () => {
     middleware!(req, res, next);
     await vi.waitFor(() => expect(next).toHaveBeenCalledOnce());
 
-    expect(mockResolveEmbedSessionTokenForHost).toHaveBeenCalledWith(
+    expect(mockResolveEmbedSessionTokenForOrigin).toHaveBeenCalledWith(
       token,
-      "other.example.com",
+      "http://other.example.com",
     );
     expect(server.transformRequest).not.toHaveBeenCalled();
     expect(res.end).not.toHaveBeenCalled();
   });
 
   it("does not serve a mounted module for a revoked embed identity", async () => {
-    mockResolveEmbedSessionTokenForHost.mockResolvedValue(null);
+    mockResolveEmbedSessionTokenForOrigin.mockResolvedValue(null);
     const plugin = findPlugin("agent-native-base-redirect-guard");
     let middleware: Function | null = null;
     const server = {
@@ -1222,7 +1635,7 @@ describe("dev server mounted path helpers", () => {
     const token = signEmbedSessionToken({
       ownerEmail: "owner@example.com",
       targetPath: "/picker?mediaType=image",
-      audienceHost: "beta.calendar.agent-native.com",
+      audienceHost: "http://beta.calendar.agent-native.com",
       ttlSeconds: 60,
     });
     const req = {
@@ -1232,6 +1645,7 @@ describe("dev server mounted path helpers", () => {
         host: "beta.calendar.agent-native.com",
         cookie: `an_embed_session=${encodeURIComponent(token)}`,
       },
+      socket: { remoteAddress: "203.0.113.20" },
     };
     const res = { headersSent: false, setHeader: vi.fn(), end: vi.fn() };
     const next = vi.fn();
@@ -1239,9 +1653,9 @@ describe("dev server mounted path helpers", () => {
     middleware!(req, res, next);
     await vi.waitFor(() => expect(next).toHaveBeenCalledOnce());
 
-    expect(mockResolveEmbedSessionTokenForHost).toHaveBeenCalledWith(
+    expect(mockResolveEmbedSessionTokenForOrigin).toHaveBeenCalledWith(
       token,
-      "beta.calendar.agent-native.com",
+      "http://beta.calendar.agent-native.com",
     );
     expect(server.transformRequest).not.toHaveBeenCalled();
     expect(res.end).not.toHaveBeenCalled();
@@ -1249,7 +1663,7 @@ describe("dev server mounted path helpers", () => {
 
   it("passes embed validation failures to Vite's error handling", async () => {
     const failure = new Error("revocation lookup failed");
-    mockResolveEmbedSessionTokenForHost.mockRejectedValue(failure);
+    mockResolveEmbedSessionTokenForOrigin.mockRejectedValue(failure);
     const plugin = findPlugin("agent-native-base-redirect-guard");
     let middleware: Function | null = null;
     const server = {
@@ -1265,13 +1679,14 @@ describe("dev server mounted path helpers", () => {
     const token = signEmbedSessionToken({
       ownerEmail: "owner@example.com",
       targetPath: "/picker?mediaType=image",
-      audienceHost: "beta.calendar.agent-native.com",
+      audienceHost: "http://beta.calendar.agent-native.com",
       ttlSeconds: 60,
     });
     const req = {
       method: "GET",
       url: `/assets/@id/__x00__virtual:react-router/browser-manifest?__an_embed_token=${token}`,
       headers: { host: "beta.calendar.agent-native.com" },
+      socket: { remoteAddress: "203.0.113.20" },
     };
     const res = { headersSent: false, setHeader: vi.fn(), end: vi.fn() };
     const next = vi.fn();
@@ -1636,6 +2051,41 @@ describe("route warmup config", () => {
     }
   });
 
+  it("defines the build's commit apart from its deploy id", () => {
+    const commit = "A".repeat(40);
+    vi.stubEnv("DEPLOY_ID", "665f1c2e9b1d4a0008a1b2c3");
+    vi.stubEnv("AGENT_NATIVE_BUILD_ID", commit);
+
+    try {
+      const config = defineConfig();
+      expect(config.define?.__AGENT_NATIVE_BUILD_ID__).toBe(
+        JSON.stringify("665f1c2e9b1d4a0008a1b2c3"),
+      );
+      expect(config.define?.__AGENT_NATIVE_COMMIT_SHA__).toBe(
+        JSON.stringify(commit.toLowerCase()),
+      );
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("defines no commit when the build id is not a full commit", () => {
+    vi.stubEnv("AGENT_NATIVE_BUILD_SHA", "");
+    vi.stubEnv("AGENT_NATIVE_BUILD_ID", "665f1c2e9b1d4a0008a1b2c3");
+    vi.stubEnv("COMMIT_REF", "");
+    vi.stubEnv("NETLIFY_COMMIT_REF", "");
+    vi.stubEnv("VERCEL_GIT_COMMIT_SHA", "");
+    vi.stubEnv("CF_PAGES_COMMIT_SHA", "");
+
+    try {
+      expect(defineConfig().define?.__AGENT_NATIVE_COMMIT_SHA__).toBe(
+        JSON.stringify(""),
+      );
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("uses the shared build id precedence for the client bundle", () => {
     vi.stubEnv("DEPLOY_ID", "");
     vi.stubEnv("AGENT_NATIVE_BUILD_ID", " agent-build-123 ");
@@ -1652,6 +2102,42 @@ describe("route warmup config", () => {
     }
   });
 
+  it("lets an app carry its own build id and commit instead of the build's", () => {
+    vi.stubEnv("DEPLOY_ID", "workspace-build");
+    vi.stubEnv("AGENT_NATIVE_BUILD_SHA", "a".repeat(40));
+    const pinned = "B".repeat(40);
+
+    try {
+      const config = defineConfig({
+        buildId: ` ${pinned} `,
+        commitSha: pinned,
+      });
+      expect(config.define?.__AGENT_NATIVE_BUILD_ID__).toBe(
+        JSON.stringify(pinned),
+      );
+      expect(config.define?.__AGENT_NATIVE_COMMIT_SHA__).toBe(
+        JSON.stringify(pinned.toLowerCase()),
+      );
+
+      const buildIdOnly = defineConfig({ buildId: "mount-build" });
+      expect(buildIdOnly.define?.__AGENT_NATIVE_BUILD_ID__).toBe(
+        JSON.stringify("mount-build"),
+      );
+      expect(buildIdOnly.define?.__AGENT_NATIVE_COMMIT_SHA__).toBe(
+        JSON.stringify("a".repeat(40)),
+      );
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("refuses a blank build id or a partial commit instead of falling back", () => {
+    expect(() => defineConfig({ buildId: "  " })).toThrow(/buildId/);
+    expect(() => defineConfig({ commitSha: "abc123" })).toThrow(
+      /full 40-character commit SHA/,
+    );
+  });
+
   it("enables viewport React Router route warmup by default", () => {
     const config = defineConfig();
     const routeWarmup = JSON.parse(
@@ -1665,6 +2151,139 @@ describe("route warmup config", () => {
       selector: 'a[data-an-prefetch="render"][href]',
       maxConcurrent: 8,
     });
+  });
+
+  it("applies workspace cache keys after router environment hooks in resolved config", async () => {
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+    try {
+      const plugin = flatPlugins(agentNative()).find(
+        (p) => p?.name === "agent-native-rolldown-input-fix",
+      )!;
+      const config = await resolveConfig(
+        {
+          configFile: false,
+          envFile: false,
+          plugins: [
+            plugin,
+            {
+              name: "router-environment-fixture",
+              configEnvironment(name, environment) {
+                if (name === "client") {
+                  return {
+                    build: {
+                      rollupOptions: {
+                        output: [
+                          {
+                            entryFileNames: () =>
+                              "assets/home-client-loader-[hash].js",
+                          },
+                        ],
+                      },
+                    },
+                  };
+                }
+              },
+            },
+          ],
+        },
+        "build",
+      );
+      const output = config.environments.client.build.rolldownOptions.output;
+      expect(Array.isArray(output)).toBe(true);
+      expect((output as any)[0].entryFileNames({})).toBe(
+        "assets/home-client-loader-[hash:16].js",
+      );
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("preserves router entry suffixes while retiring its default cache keys", () => {
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+    try {
+      const plugin = flatPlugins(agentNative()).find(
+        (p) => p?.name === "agent-native-rolldown-input-fix",
+      );
+      const config = {
+        build: {
+          rolldownOptions: {
+            output: {
+              entryFileNames: ({ name }: { name: string }) =>
+                `assets/${name}-client-loader-[hash].js`,
+            },
+          },
+        },
+      };
+      (plugin!.configEnvironment as Function)("client", config);
+      expect(
+        config.build.rolldownOptions.output.entryFileNames({ name: "home" }),
+      ).toBe("assets/home-client-loader-[hash:16].js");
+      const ssr = {
+        build: { rolldownOptions: { output: { entryFileNames: "server.js" } } },
+      };
+      (plugin!.configEnvironment as Function)("ssr", ssr);
+      expect(ssr.build.rolldownOptions.output.entryFileNames).toBe("server.js");
+      const legacy = {
+        build: {
+          rollupOptions: {
+            output: { entryFileNames: "assets/legacy-[hash:8].js" },
+          },
+        },
+      };
+      (plugin!.configEnvironment as Function)("client", legacy);
+      expect(
+        (
+          legacy.build.rollupOptions.output
+            .entryFileNames as unknown as Function
+        )({}),
+      ).toBe("assets/legacy-[hash:16].js");
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("gives workspace modules fresh app-local cache keys after shared redirects", () => {
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+    try {
+      const config = defineConfig();
+      expect(config.build?.rolldownOptions?.output).toMatchObject({
+        entryFileNames: "assets/[name]-[hash:16].js",
+        chunkFileNames: "assets/[name]-[hash:16].js",
+        assetFileNames: "assets/[name]-[hash:16][extname]",
+      });
+    } finally {
+      vi.unstubAllEnvs();
+    }
+    expect(defineConfig().build?.rolldownOptions?.output).toBeUndefined();
+  });
+
+  it("enables viewport warmup for workspace child apps by default while respecting overrides", () => {
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+    try {
+      const config = defineConfig();
+      const warmup = JSON.parse(
+        String(config.define?.__AGENT_NATIVE_ROUTE_WARMUP_CONFIG__),
+      );
+      expect(warmup).toMatchObject({
+        strategy: "viewport",
+        data: true,
+        modules: true,
+      });
+      const explicit = defineConfig({ routeWarmup: "intent" });
+      expect(
+        JSON.parse(
+          String(explicit.define?.__AGENT_NATIVE_ROUTE_WARMUP_CONFIG__),
+        ).strategy,
+      ).toBe("intent");
+      const disabled = defineConfig({ routeWarmup: false });
+      expect(
+        JSON.parse(
+          String(disabled.define?.__AGENT_NATIVE_ROUTE_WARMUP_CONFIG__),
+        ).strategy,
+      ).toBe("off");
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("allows apps to choose a route warmup strategy in one Vite config place", () => {
@@ -2232,9 +2851,13 @@ describe("agent-native app config", () => {
     }
   });
 
-  it("skips build diagnostics only for React Router typegen", async () => {
+  // oracle-change: the AGENT_NATIVE_TYPEGEN skip is gone because typecheck's
+  // typegen no longer loads this plugin; the production warning still fires.
+  it("warns about production configuration errors during a production build", async () => {
     const previousCwd = process.cwd();
-    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "an-typegen-config-"));
+    const tmpDir = fs.mkdtempSync(
+      path.join(os.tmpdir(), "an-production-config-"),
+    );
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     fs.writeFileSync(
       path.join(tmpDir, "agent-native.json"),
@@ -2248,11 +2871,6 @@ describe("agent-native app config", () => {
       const configPlugin = flatPlugins(agentNative()).find(
         (plugin) => plugin?.name === "agent-native-config",
       );
-      vi.stubEnv(AGENT_NATIVE_TYPEGEN_ENV, "1");
-      await configPlugin.config({}, { command: "build", mode: "production" });
-      expect(warn).not.toHaveBeenCalled();
-
-      vi.stubEnv(AGENT_NATIVE_TYPEGEN_ENV, undefined);
       await configPlugin.config({}, { command: "build", mode: "production" });
       expect(warn).toHaveBeenCalledOnce();
       expect(warn.mock.calls[0][0]).toContain(
@@ -2260,7 +2878,6 @@ describe("agent-native app config", () => {
       );
     } finally {
       warn.mockRestore();
-      vi.unstubAllEnvs();
       process.chdir(previousCwd);
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
@@ -2470,9 +3087,7 @@ describe("agentNative Vite plugin preset", () => {
 
     const previousCwd = process.cwd();
     let config: any;
-    process.chdir(
-      path.resolve(import.meta.dirname, "../../../..", "templates/chat"),
-    );
+    process.chdir(path.join(repositoryRoot(), "templates/chat"));
     try {
       config = await configPlugin.config(
         {
@@ -2552,6 +3167,198 @@ describe("agentNative Vite plugin preset", () => {
       find: "~",
       replacement: "/tmp/app",
     });
+  });
+
+  it("binds the dev server to loopback while AUTH_DISABLED is on", async () => {
+    const plugins = flatPlugins(agentNative());
+    const configPlugin = plugins.find((p) => p?.name === "agent-native-config");
+    const serverHost = async (host?: string) => {
+      const previousCwd = process.cwd();
+      process.chdir(path.join(repositoryRoot(), "templates/chat"));
+      try {
+        const config = await configPlugin.config(
+          host === undefined ? {} : { server: { host } },
+          { command: "serve", mode: "development" },
+        );
+        return config.server.host;
+      } finally {
+        process.chdir(previousCwd);
+      }
+    };
+
+    vi.stubEnv("AUTH_DISABLED", "");
+    vi.stubEnv("FUSION_ENVIRONMENT", "");
+    vi.stubEnv("FUSION_POD_UID", "");
+    try {
+      expect(await serverHost()).toBe("::");
+      vi.stubEnv("AUTH_DISABLED", "true");
+      expect(await serverHost()).toBe("127.0.0.1");
+      expect(await serverHost("0.0.0.0")).toBe("0.0.0.0");
+      vi.stubEnv("FUSION_POD_UID", "pod-1");
+      expect(await serverHost()).toBe("::");
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("denies the served roots' .agent-native state, scoped to those roots", async () => {
+    const plugins = flatPlugins(agentNative());
+    const configPlugin = plugins.find((p) => p?.name === "agent-native-config");
+    const previousCwd = process.cwd();
+    const chatRoot = path.join(repositoryRoot(), "templates/chat");
+    let config: { server: { fs: { deny: string[] } } };
+    process.chdir(chatRoot);
+    try {
+      config = await configPlugin.config(
+        {},
+        { command: "serve", mode: "development" },
+      );
+    } finally {
+      process.chdir(previousCwd);
+    }
+    expect(config.server.fs.deny).toEqual(
+      expect.arrayContaining(agentNativeStateFsDeny(chatRoot, ["."])),
+    );
+    expect(config.server.fs.deny).not.toContain("**/.agent-native/**");
+
+    const home = fs.realpathSync(
+      fs.mkdtempSync(path.join(os.tmpdir(), "an-fs-deny-")),
+    );
+    try {
+      for (const appRoot of [
+        path.join(home, "app"),
+        path.join(home, ".agent-native", "workspaces", "app"),
+        path.join(home, "a|b (c) [d] {e} !f +g @h"),
+      ]) {
+        fs.mkdirSync(path.join(appRoot, ".agent-native"), { recursive: true });
+        fs.writeFileSync(
+          path.join(appRoot, ".agent-native", "dev-server.json"),
+          JSON.stringify({ token: "secret" }),
+        );
+        fs.writeFileSync(path.join(appRoot, "public.txt"), "visible");
+        const discoveryPath = devActionDiscoveryFilePath(appRoot);
+        fs.mkdirSync(path.dirname(discoveryPath), { recursive: true });
+        fs.writeFileSync(discoveryPath, JSON.stringify({ token: "secret" }));
+        for (const dataDir of ["data/pglite", "db/custom"]) {
+          fs.mkdirSync(path.join(appRoot, dataDir), { recursive: true });
+          fs.writeFileSync(path.join(appRoot, dataDir, "PG_VERSION"), "secret");
+        }
+        const server = await createServer({
+          configFile: false,
+          root: appRoot,
+          logLevel: "silent",
+          server: {
+            host: "127.0.0.1",
+            port: 0,
+            fs: {
+              allow: [appRoot, path.dirname(path.dirname(discoveryPath))],
+              deny: agentNativeStateFsDeny(appRoot, ["."], {
+                databaseUrl: "pglite:./db/custom",
+              }),
+            },
+          },
+        });
+        try {
+          await server.listen();
+          const address = server.httpServer?.address();
+          if (!address || typeof address !== "object") {
+            throw new Error("Vite did not bind a port.");
+          }
+          const get = (pathname: string) =>
+            fetch(`http://127.0.0.1:${address.port}${encodeURI(pathname)}`);
+
+          expect(
+            await (await get(`/@fs${appRoot}/public.txt?raw`)).text(),
+          ).toContain("visible");
+          for (const pathname of [
+            `/@fs${appRoot}/.agent-native/dev-server.json?raw`,
+            `/@fs${appRoot}/.agent-native/dev-server.json?import&raw`,
+            `/@fs${appRoot}/.agent-native/dev-server.json`,
+            "/.agent-native/dev-server.json?raw",
+            "/.agent-native/dev-server.json",
+            `/@fs${fs.realpathSync(discoveryPath)}?raw`,
+            `/@fs${appRoot}/data/pglite/PG_VERSION?raw`,
+            `/@fs${appRoot}/db/custom/PG_VERSION?raw`,
+            "/data/pglite/PG_VERSION",
+          ]) {
+            const response = await get(pathname);
+            expect(await response.text()).not.toContain("secret");
+          }
+        } finally {
+          await server.close();
+          fs.rmSync(discoveryPath, { force: true });
+        }
+      }
+
+      const appRoot = path.join(home, "nested-root-app");
+      const viteRoot = path.join(appRoot, "web");
+      fs.mkdirSync(path.join(viteRoot, ".agent-native"), { recursive: true });
+      fs.writeFileSync(
+        path.join(viteRoot, ".agent-native", "state.json"),
+        "secret",
+      );
+      fs.writeFileSync(path.join(viteRoot, "public.txt"), "visible");
+      const server = await createServer({
+        configFile: false,
+        root: viteRoot,
+        logLevel: "silent",
+        server: {
+          host: "127.0.0.1",
+          port: 0,
+          fs: {
+            allow: ["."],
+            deny: agentNativeStateFsDeny(appRoot, ["."], { root: "web" }),
+          },
+        },
+      });
+      try {
+        await server.listen();
+        const address = server.httpServer?.address();
+        if (!address || typeof address !== "object") {
+          throw new Error("Vite did not bind a port.");
+        }
+        const get = (pathname: string) =>
+          fetch(`http://127.0.0.1:${address.port}${encodeURI(pathname)}`);
+        expect(await (await get("/public.txt?raw")).text()).toContain(
+          "visible",
+        );
+        for (const pathname of [
+          "/.agent-native/state.json?raw",
+          `/@fs${viteRoot}/.agent-native/state.json?raw`,
+        ]) {
+          expect(await (await get(pathname)).text()).not.toContain("secret");
+        }
+      } finally {
+        await server.close();
+      }
+    } finally {
+      fs.rmSync(home, { recursive: true, force: true });
+    }
+  });
+
+  it("resolves the app's aliases before its own, so one can replace an @/ module", async () => {
+    const plugins = flatPlugins(
+      agentNative({
+        aliases: { "@/design-system": "/tmp/alternate/design-system.ts" },
+      }),
+    );
+    const configPlugin = plugins.find((p) => p?.name === "agent-native-config");
+
+    const previousCwd = process.cwd();
+    let config: { resolve: { alias: { find: unknown }[] } };
+    process.chdir(path.join(repositoryRoot(), "templates/chat"));
+    try {
+      config = await configPlugin.config(
+        {},
+        { command: "build", mode: "production" },
+      );
+    } finally {
+      process.chdir(previousCwd);
+    }
+
+    const finds = config.resolve.alias.map((alias) => alias.find);
+    expect(finds.indexOf("@/design-system")).toBeGreaterThanOrEqual(0);
+    expect(finds.indexOf("@/design-system")).toBeLessThan(finds.indexOf("@"));
   });
 
   it("leaves build.sourcemap off and adds no Sentry plugin without upload config", async () => {
@@ -2638,6 +3445,64 @@ describe("agentNative Vite plugin preset", () => {
       dir: "/deps",
       sourcemap: false,
     });
+  });
+
+  it("serves optimized dependencies without Vite's inline identity maps", async () => {
+    const root = fs.mkdtempSync(
+      path.join(fs.realpathSync(os.tmpdir()), "an-dep-sourcemaps-"),
+    );
+    const dep = path.join(root, "node_modules", "fixture-dep");
+    fs.mkdirSync(dep, { recursive: true });
+    fs.writeFileSync(
+      path.join(dep, "package.json"),
+      JSON.stringify({ name: "fixture-dep", main: "index.js" }),
+    );
+    fs.writeFileSync(path.join(dep, "index.js"), 'module.exports = "dep";\n');
+    fs.writeFileSync(
+      path.join(root, "app.ts"),
+      'import value from "fixture-dep"; console.log(value);\n',
+    );
+
+    const plugins = flatPlugins(agentNative());
+    const configPlugin = plugins.find((p) => p?.name === "agent-native-config");
+    const config = await configPlugin.config(
+      {},
+      { command: "serve", mode: "development" },
+    );
+    const server = await createServer({
+      root,
+      configFile: false,
+      server: { host: "127.0.0.1", port: 0, ws: false },
+      plugins: plugins.filter(
+        (p) => p?.name === "agent-native:no-served-dep-sourcemaps",
+      ),
+      optimizeDeps: {
+        ...config.optimizeDeps,
+        noDiscovery: true,
+        include: ["fixture-dep"],
+      },
+    });
+
+    try {
+      await server.listen();
+      const origin = server.resolvedUrls?.local[0];
+      expect(origin).toBeDefined();
+      const request = { headers: { "sec-fetch-dest": "script" } };
+      const app = await fetch(new URL("/app.ts", origin), request);
+      expect(app.status).toBe(200);
+      const source = await app.text();
+      expect(source).toContain("sourceMappingURL=data:");
+      const depUrl = source.match(/"([^"]+\/fixture-dep\.js\?v=[^"]+)"/)?.[1];
+      expect(depUrl).toBeDefined();
+      const dependency = await fetch(new URL(String(depUrl), origin), request);
+      expect(dependency.status).toBe(200);
+      const code = await dependency.text();
+      expect(code).toContain('module.exports = "dep"');
+      expect(code).not.toContain("sourceMappingURL=");
+    } finally {
+      await server.close();
+      fs.rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it("does not re-emit Vite's deprecated rollupOptions alias", async () => {
@@ -2771,13 +3636,24 @@ describe("app changelog raw imports", () => {
     try {
       const plugin = findPlugin("agent-native-app-changelog-raw");
       const importer = path.join(appDir, "root.tsx");
-      const resolved = await plugin.resolveId("../CHANGELOG.md?raw", importer);
+      const resolved = await callPluginHook(
+        plugin.resolveId,
+        undefined,
+        "../CHANGELOG.md?raw",
+        importer,
+      );
       expect(resolved).toBe(`${path.join(tmpDir, "CHANGELOG.md")}?raw`);
+      expect(hookIdFilter(plugin.resolveId).test("./root.tsx")).toBe(false);
+      expect(hookIdFilter(plugin.load).test("/app/root.tsx")).toBe(false);
+      expect(
+        callHookHandler(plugin.load, undefined, "/app/CHANGELOG.md?url"),
+      ).toBeNull();
 
       const watched: string[] = [];
-      const code = await plugin.load.call(
+      const code = await callPluginHook(
+        plugin.load,
         { addWatchFile: (file: string) => watched.push(file) },
-        resolved,
+        String(resolved),
       );
       const markdown = JSON.parse(
         String(code)
@@ -2811,6 +3687,128 @@ describe("app changelog raw imports", () => {
     }
   });
 
+  it("loads an empty changelog without watching a missing CHANGELOG.md", async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "an-changelog-raw-"));
+    const appDir = path.join(tmpDir, "app");
+    fs.mkdirSync(appDir, { recursive: true });
+
+    try {
+      const plugin = findPlugin("agent-native-app-changelog-raw");
+      const importer = path.join(appDir, "root.tsx");
+      const resolved = await callPluginHook(
+        plugin.resolveId,
+        undefined,
+        "../CHANGELOG.md?raw",
+        importer,
+      );
+      expect(resolved).toBe(`${path.join(tmpDir, "CHANGELOG.md")}?raw`);
+
+      const watched: string[] = [];
+      const code = await callPluginHook(
+        plugin.load,
+        { addWatchFile: (file: string) => watched.push(file) },
+        String(resolved),
+      );
+
+      expect(code).toBe('export default "";');
+      expect(watched).toEqual([]);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("picks up a CHANGELOG.md created after the dev server first served it", async () => {
+    const root = fs.realpathSync(
+      fs.mkdtempSync(path.join(os.tmpdir(), "an-changelog-raw-")),
+    );
+    const routesDir = path.join(root, "app", "routes");
+    fs.mkdirSync(routesDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(routesDir, "settings.ts"),
+      'import changelog from "../../CHANGELOG.md?raw";\nexport default changelog;\n',
+    );
+    // A real dev server, because Vite 8 never calls `handleHotUpdate` for a
+    // created file; its module graph has to invalidate the raw module itself.
+    const server = await createServer({
+      root,
+      configFile: false,
+      logLevel: "silent",
+      plugins: [findPlugin("agent-native-app-changelog-raw")],
+      server: {
+        middlewareMode: true,
+        ws: false,
+        watch: { usePolling: true, interval: 20 },
+      },
+      optimizeDeps: { noDiscovery: true, include: [] },
+    });
+    try {
+      const client = server.environments.client;
+      const route = await client.transformRequest("/app/routes/settings.ts");
+      const rawUrl = /from\s+"([^"]*CHANGELOG\.md\?[^"]*)"/.exec(
+        String(route?.code),
+      )?.[1];
+      expect(rawUrl).toBeTruthy();
+      // Main failed here: the watched missing file became an unresolvable import.
+      expect((await client.transformRequest(rawUrl!))?.code).toContain(
+        'export default ""',
+      );
+
+      await vi.waitFor(() => {
+        expect(server.watcher.getWatched()[root]).toContain("app");
+      });
+      fs.writeFileSync(
+        path.join(root, "CHANGELOG.md"),
+        "# Changelog\n\n## 2026-07-01\n\n### Added\n\n- Created later.\n",
+      );
+      await vi.waitFor(
+        async () => {
+          expect((await client.transformRequest(rawUrl!))?.code).toContain(
+            "Created later.",
+          );
+        },
+        { timeout: 5000, interval: 100 },
+      );
+    } finally {
+      await server.close();
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("watches pending changelog entries when CHANGELOG.md is missing", async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "an-changelog-raw-"));
+    const pendingDir = path.join(tmpDir, "changelog");
+    fs.mkdirSync(pendingDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(pendingDir, "2026-07-01-first-entry.md"),
+      "---\ntype: added\n---\n\nFirst visible thing.\n",
+    );
+
+    try {
+      const plugin = findPlugin("agent-native-app-changelog-raw");
+      const watched: string[] = [];
+      const code = await callPluginHook(
+        plugin.load,
+        { addWatchFile: (file: string) => watched.push(file) },
+        `${path.join(tmpDir, "CHANGELOG.md")}?raw`,
+      );
+      const entries = parseChangelog(
+        JSON.parse(
+          String(code)
+            .replace(/^export default /, "")
+            .replace(/;$/, ""),
+        ),
+      );
+
+      expect(watched).toEqual([
+        path.join(pendingDir, "2026-07-01-first-entry.md"),
+      ]);
+      expect(entries.map((entry) => entry.title)).toEqual(["2026-07-01"]);
+      expect(entries[0].body).toContain("First visible thing.");
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
   it("keeps changelog directories visible to the dev watcher", () => {
     const ignored =
       (
@@ -2836,17 +3834,34 @@ describe("app changelog raw imports", () => {
     expect(ignored(path.join(app, ".claude", "settings.json"))).toBe(true);
     expect(ignored(path.join(app, "node_modules", "x", "index.js"))).toBe(true);
     expect(ignored(path.join(app, ".data", "base", "1"))).toBe(true);
+    expect(ignored(path.join(app, ".generated"))).toBe(false);
+    expect(ignored(path.join(app, ".generated", "bridge"))).toBe(false);
+    expect(
+      ignored(path.join(app, ".generated", "bridge", "runtime.generated.ts")),
+    ).toBe(false);
+    expect(
+      ignored(path.join(app, ".generated", "bridge", "node_modules", "x.ts")),
+    ).toBe(true);
+    expect(ignored(path.join(app, ".generated", "actions-registry.ts"))).toBe(
+      true,
+    );
   });
 });
 
 describe("Vite runtime data watcher", () => {
   it("ignores database writes while continuing to watch source edits", async () => {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), "an-vite-watch-"));
+    const root = fs.realpathSync(
+      fs.mkdtempSync(path.join(os.tmpdir(), "an-vite-watch-")),
+    );
     const database = path.join(root, ".data", "base", "5", "16453");
     const source = path.join(root, "app.ts");
+    const bridgeDir = path.join(root, ".generated", "bridge");
+    const bridge = path.join(bridgeDir, "runtime.generated.ts");
     fs.mkdirSync(path.dirname(database), { recursive: true });
+    fs.mkdirSync(bridgeDir, { recursive: true });
     fs.writeFileSync(database, "initial database page");
     fs.writeFileSync(source, "export const value = 1;");
+    fs.writeFileSync(bridge, "export const bridge = 1;");
     const server = await createServer({
       root,
       configFile: false,
@@ -2855,6 +3870,7 @@ describe("Vite runtime data watcher", () => {
         ws: false,
         watch: {
           ...defineConfig().server?.watch,
+          ignored: [defaultViteWatchIgnored(root)],
           usePolling: true,
           interval: 20,
         },
@@ -2866,11 +3882,16 @@ describe("Vite runtime data watcher", () => {
     try {
       await vi.waitFor(() => {
         expect(server.watcher.getWatched()[root]).toContain("app.ts");
+        expect(server.watcher.getWatched()[bridgeDir]).toContain(
+          "runtime.generated.ts",
+        );
       });
       fs.writeFileSync(database, "updated database page");
       fs.writeFileSync(path.join(path.dirname(database), "16454"), "new page");
       fs.writeFileSync(source, "export const value = 2;");
+      fs.writeFileSync(bridge, "export const bridge = 2;");
       await vi.waitFor(() => expect(changes).toContain(source));
+      await vi.waitFor(() => expect(changes).toContain(bridge));
       expect(
         changes.filter((file) => file.includes(`${path.sep}.data${path.sep}`)),
       ).toEqual([]);
@@ -3188,6 +4209,35 @@ describe("Vite connection reset noise", () => {
     expect(() =>
       socketErrorHandler?.(Object.assign(new Error("real socket failure"), {})),
     ).toThrow("real socket failure");
+  });
+
+  it("keeps the dev server up when Windows cancels a write to a closed request", () => {
+    const plugin = findPlugin("agent-native-silence-connection-resets");
+    let connectionHandler: ((socket: { on: Function }) => void) | undefined;
+    let socketErrorHandler: ((err: Error) => void) | undefined;
+    const server = {
+      httpServer: {
+        on: vi.fn((event: string, handler: typeof connectionHandler) => {
+          if (event === "connection") connectionHandler = handler;
+        }),
+      },
+      config: { logger: { error: vi.fn() } },
+    };
+
+    plugin.configureServer(server);
+    connectionHandler?.({
+      on: vi.fn((event: string, handler: typeof socketErrorHandler) => {
+        if (event === "error") socketErrorHandler = handler;
+      }),
+    });
+
+    const err = Object.assign(new Error("write ECANCELED"), {
+      errno: -4081,
+      code: "ECANCELED",
+      syscall: "write",
+    });
+
+    expect(() => socketErrorHandler?.(err)).not.toThrow();
   });
 });
 
@@ -3571,15 +4621,38 @@ describe("Vite SSR stubs", () => {
     );
 
     expect(plugin).toBeDefined();
-    expect(await plugin.resolveId("yjs", undefined, { ssr: true })).toBe(
-      "\0agent-native-ssr-stub",
-    );
     expect(
-      await plugin.resolveId("react", undefined, { ssr: true }),
+      await callPluginHook(plugin.resolveId, undefined, "yjs", undefined, {
+        ssr: true,
+      }),
+    ).toBe("\0agent-native-ssr-stub");
+    expect(
+      await callPluginHook(plugin.resolveId, undefined, "react", undefined, {
+        ssr: true,
+      }),
     ).toBeNull();
-    expect(await plugin.resolveId("yjs", undefined, { ssr: false })).toBeNull();
+    expect(
+      await callPluginHook(plugin.resolveId, undefined, "yjs", undefined, {
+        ssr: false,
+      }),
+    ).toBeNull();
+    expect(hookIdFilter(plugin.resolveId).test("yjs/dist/yjs.mjs")).toBe(true);
+    for (const other of ["react", "yjs-extra", "./yjs"]) {
+      expect(hookIdFilter(plugin.resolveId).test(other), other).toBe(false);
+      expect(
+        callHookHandler(plugin.resolveId, undefined, other, undefined, {
+          ssr: true,
+        }),
+      ).toBeNull();
+    }
+    expect(hookIdFilter(plugin.load).test("\0agent-native-ssr-stub2")).toBe(
+      false,
+    );
+    expect(callHookHandler(plugin.load, undefined, "/app/root.tsx")).toBeNull();
 
-    const code = await plugin.load("\0agent-native-ssr-stub");
+    const code = String(
+      await callPluginHook(plugin.load, undefined, "\0agent-native-ssr-stub"),
+    );
     const stubs = await import(
       `data:text/javascript,${encodeURIComponent(code)}`
     );
@@ -3627,13 +4700,26 @@ describe("Vite SSR stubs", () => {
     ) as any;
 
     expect(plugin).toBeDefined();
-    expect(plugin.resolveId("@better-auth/sso")).toBe(
-      "\0agent-native-enterprise-auth-adapter-stub:@better-auth/sso",
+    expect(
+      callPluginHook(plugin.resolveId, undefined, "@better-auth/sso"),
+    ).toBe("\0agent-native-enterprise-auth-adapter-stub:@better-auth/sso");
+    expect(
+      callPluginHook(plugin.resolveId, undefined, "@better-auth/scim"),
+    ).toBe("\0agent-native-enterprise-auth-adapter-stub:@better-auth/scim");
+    expect(
+      callPluginHook(plugin.resolveId, undefined, "@better-auth/core"),
+    ).toBeNull();
+    for (const other of ["@better-auth/ssox", "react", "@better-auth/core"]) {
+      expect(hookIdFilter(plugin.resolveId).test(other), other).toBe(false);
+      expect(callHookHandler(plugin.resolveId, undefined, other)).toBeNull();
+    }
+    const stubId =
+      "\0agent-native-enterprise-auth-adapter-stub:@better-auth/sso";
+    expect(callPluginHook(plugin.load, undefined, stubId)).toBe(
+      "export const sso = undefined; export const scim = undefined;",
     );
-    expect(plugin.resolveId("@better-auth/scim")).toBe(
-      "\0agent-native-enterprise-auth-adapter-stub:@better-auth/scim",
-    );
-    expect(plugin.resolveId("@better-auth/core")).toBeNull();
+    expect(hookIdFilter(plugin.load).test("/app/root.tsx")).toBe(false);
+    expect(callHookHandler(plugin.load, undefined, "/app/root.tsx")).toBeNull();
     vi.unstubAllEnvs();
   });
 });
@@ -3681,7 +4767,8 @@ describe("Vite SSR optional dependencies", () => {
       );
 
       expect(config.ssr.external).toContain("prettier");
-      expect(config.ssr.external).toContain("xlsx");
+      // oracle-change: xlsx is now a bundled ingestion parser, so an installed copy is bundled rather than left external
+      expect(config.ssr.external).not.toContain("xlsx");
       expect(config.ssr.external).toContain("@sentry/node");
       expect(config.ssr.external).not.toContain("@opentelemetry/api");
       expect(config.build.rolldownOptions.external).toContain("prettier");
@@ -3719,15 +4806,16 @@ describe("Vite SSR optional dependencies", () => {
       );
       const missingPeers = getMissingCoreOptionalPeers(appRoot);
       expect(missingPeers).toContain("prettier");
-      expect(missingPeers).toContain("xlsx");
       expect(missingPeers).toContain("@sentry/node");
       expect(missingPeers).not.toContain("@opentelemetry/api");
       for (const peer of [
         "fast-xml-parser",
         "jszip",
+        "mammoth",
         "officeparser",
         "pdf-parse",
         "pdfjs-dist",
+        "xlsx",
       ]) {
         expect(missingPeers).not.toContain(peer);
       }
@@ -3981,9 +5069,13 @@ describe("Vite SSR optional dependencies", () => {
       expect(clientConfig.build.rolldownOptions.external).not.toContain(
         "@sentry/browser",
       );
-      expect(clientStubPlugin.resolveId("@sentry/browser")).toBe(
-        "\0agent-native-client-optional-peer-stub:@sentry/browser",
-      );
+      expect(
+        callPluginHook(
+          clientStubPlugin.resolveId,
+          undefined,
+          "@sentry/browser",
+        ),
+      ).toBe("\0agent-native-client-optional-peer-stub:@sentry/browser");
       const buildResult: any = await build({
         configFile: false,
         logLevel: "silent",
@@ -4016,10 +5108,7 @@ describe("Vite SSR optional dependencies", () => {
 
   it("keeps the browser-only Tabler icon loader out of SSR chunks", async () => {
     const appRoot = fs.mkdtempSync(path.join(os.tmpdir(), "an-tabler-ssr-"));
-    const coreRoot = path.resolve(
-      path.dirname(fileURLToPath(import.meta.url)),
-      "../..",
-    );
+    const coreRoot = path.join(repositoryRoot(), "packages/core");
     fs.writeFileSync(
       path.join(appRoot, "package.json"),
       JSON.stringify({
@@ -4042,17 +5131,58 @@ describe("Vite SSR optional dependencies", () => {
 
       expect(plugin).toBeDefined();
       expect(
-        await plugin.resolveId("./tabler-chunk-loaders.js", importer, {
-          ssr: true,
-        }),
+        await callPluginHook(
+          plugin.resolveId,
+          undefined,
+          "./tabler-chunk-loaders.js",
+          importer,
+          {
+            ssr: true,
+          },
+        ),
       ).toBe(stubId);
       expect(
-        await plugin.resolveId("./tabler-chunk-loaders.js", importer, {
-          ssr: false,
-        }),
+        await callPluginHook(
+          plugin.resolveId,
+          undefined,
+          "./tabler-chunk-loaders.js",
+          importer,
+          {
+            ssr: false,
+          },
+        ),
       ).toBeNull();
+      const ssr = { ssr: true };
+      const loaders = "./tabler-chunk-loaders.js";
+      expect(
+        callHookHandler(
+          plugin.resolveId,
+          undefined,
+          loaders,
+          `${importer}?v=1`,
+          ssr,
+        ),
+      ).toBe(stubId);
+      for (const [id, from] of [
+        ["./tabler-chunks/a.js", importer],
+        [loaders, path.join(toolkitRoot, "src/icons/ResourceIcon.tsx")],
+        [loaders, path.join(toolkitRoot, "src/icons/missing.ts")],
+        [loaders, undefined],
+      ] as const) {
+        expect(
+          callHookHandler(plugin.resolveId, undefined, id, from, ssr),
+        ).toBeNull();
+      }
+      for (const other of [
+        "./tabler-chunks/a.js",
+        "../tabler-chunk-loaders.js",
+      ]) {
+        expect(hookIdFilter(plugin.resolveId).test(other), other).toBe(false);
+      }
+      expect(hookIdFilter(plugin.load).test(`${stubId}2`)).toBe(false);
+      expect(callHookHandler(plugin.load, undefined, "/app/a.ts")).toBeNull();
       const stub = await import(
-        `data:text/javascript,${encodeURIComponent(await plugin.load(stubId))}`
+        `data:text/javascript,${encodeURIComponent(String(await callPluginHook(plugin.load, undefined, stubId)))}`
       );
       expect(() => stub.default()).toThrow(
         "Tabler icons are available only in the browser",
@@ -4100,17 +5230,29 @@ describe("Vite SSR optional dependencies", () => {
 
       expect(plugin).toBeDefined();
       expect(
-        await plugin.resolveId("./tabler-chunk-loaders.js", catalogPath, {
-          ssr: true,
-        }),
+        await callPluginHook(
+          plugin.resolveId,
+          undefined,
+          "./tabler-chunk-loaders.js",
+          catalogPath,
+          {
+            ssr: true,
+          },
+        ),
       ).toBe(stubId);
       expect(
-        await plugin.resolveId("./tabler-chunk-loaders.js", catalogPath, {
-          ssr: false,
-        }),
+        await callPluginHook(
+          plugin.resolveId,
+          undefined,
+          "./tabler-chunk-loaders.js",
+          catalogPath,
+          {
+            ssr: false,
+          },
+        ),
       ).toBeNull();
       const stub = await import(
-        `data:text/javascript,${encodeURIComponent(await plugin.load(stubId))}`
+        `data:text/javascript,${encodeURIComponent(String(await callPluginHook(plugin.load, undefined, stubId)))}`
       );
       expect(() => stub.default()).toThrow(
         "Tabler icons are available only in the browser",
@@ -4123,31 +5265,70 @@ describe("Vite SSR optional dependencies", () => {
 });
 
 describe("external store client compatibility", () => {
-  it("replaces CommonJS shims with ESM modules only in the client graph", async () => {
+  it("replaces CommonJS shims with ESM modules in the client and server graphs", async () => {
     const plugin = agentNative().find(
       (entry) => entry.name === "agent-native-external-store-esm-shim",
     ) as any;
 
     expect(plugin).toBeDefined();
-    const directEntry = await plugin.resolveId(
+    const directEntry = await callPluginHook(
+      plugin.resolveId,
+      undefined,
       "use-sync-external-store/with-selector.js",
       undefined,
       { ssr: false },
     );
-    const shimEntry = await plugin.resolveId(
+    const shimEntry = await callPluginHook(
+      plugin.resolveId,
+      undefined,
       "use-sync-external-store/shim/with-selector.js",
       undefined,
       { ssr: false },
     );
     expect(directEntry).toMatch(/external-store-shim\.(?:ts|js)$/);
     expect(shimEntry).toBe(directEntry);
+    for (const specifier of [
+      "use-sync-external-store",
+      "use-sync-external-store/shim",
+      "use-sync-external-store/shim/index.js",
+      "use-sync-external-store/with-selector",
+      "use-sync-external-store/with-selector.js",
+      "use-sync-external-store/shim/with-selector",
+    ]) {
+      expect(
+        await callPluginHook(
+          plugin.resolveId,
+          undefined,
+          specifier,
+          undefined,
+          {
+            ssr: false,
+          },
+        ),
+        specifier,
+      ).toBe(directEntry);
+    }
     expect(
-      await plugin.resolveId(
+      callHookHandler(
+        plugin.resolveId,
+        undefined,
+        "use-sync-external-store/package.json",
+        undefined,
+        { ssr: false },
+      ),
+    ).toBeNull();
+    for (const other of ["use-sync-external-storex", "react"]) {
+      expect(hookIdFilter(plugin.resolveId).test(other), other).toBe(false);
+    }
+    expect(
+      await callPluginHook(
+        plugin.resolveId,
+        undefined,
         "use-sync-external-store/shim/with-selector.js",
         undefined,
         { ssr: true },
       ),
-    ).toBeNull();
+    ).toBe(directEntry); // oracle-change: server rendering must share the ESM shim so Base UI stores use the app React copy
   });
 });
 
@@ -4164,6 +5345,18 @@ describe("local-core dev aliases and router dedupe", () => {
     const dedupe = _getClientDedupe(tmpDir);
     expect(dedupe).toContain("react-router");
     expect(dedupe).toContain("react-router/dom");
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it("dedupes sonner when the app depends on it", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "an-vite-dedupe-"));
+    fs.writeFileSync(
+      path.join(tmpDir, "package.json"),
+      JSON.stringify({ dependencies: { sonner: "^2.0.7" } }),
+    );
+
+    expect(_getClientDedupe(tmpDir)).toContain("sonner");
 
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
@@ -4189,14 +5382,13 @@ describe("local-core dev aliases and router dedupe", () => {
 
   it("pre-optimizes core client deps when core is source-aliased", () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "an-vite-optimize-"));
-    const coreRoot = path.resolve(import.meta.dirname, "../..");
+    const coreRoot = path.join(repositoryRoot(), "packages/core");
     fs.writeFileSync(
       path.join(tmpDir, "package.json"),
       JSON.stringify({
         dependencies: {
           "@agent-native/core": pathToFileURL(coreRoot).href,
           "@agent-native/toolkit": "workspace:*",
-          "@paper-design/shaders-react": "0.0.76",
           html2canvas: "^1.4.1",
           "react-dom": "^19.2.7",
           "react-router": "^8.0.1",
@@ -4227,7 +5419,7 @@ describe("local-core dev aliases and router dedupe", () => {
     expect(deps).toContain("@agent-native/toolkit > @codemirror/lang-sql");
     expect(deps).not.toContain("@agent-native/core > @codemirror/lang-sql");
     expect(deps).not.toContain("@agent-native/core > @sentry/browser");
-    expect(deps).toContain(
+    expect(deps).not.toContain(
       "@agent-native/toolkit > @shadcn/react/message-scroller",
     );
     expect(deps).not.toContain("@agent-native/core > @tiptap/react");
@@ -4247,12 +5439,15 @@ describe("local-core dev aliases and router dedupe", () => {
     expect(deps).toContain("@agent-native/toolkit > react-i18next");
     expect(deps).not.toContain("@agent-native/core > react-i18next");
     expect(deps).toContain("@agent-native/toolkit > shiki/core");
-    expect(deps).toContain("@paper-design/shaders-react");
-    expect(deps).not.toContain(
-      "@agent-native/core > @paper-design/shaders-react",
-    );
     expect(deps).toContain("html2canvas");
     expect(deps).not.toContain("@agent-native/core > html2canvas");
+    expect(deps).toEqual(
+      expect.arrayContaining([
+        "@agent-native/core > mdast-util-from-markdown",
+        "@agent-native/core > mdast-util-gfm",
+        "@agent-native/core > micromark-extension-gfm",
+      ]),
+    );
     expect(deps).toContain("react-dom/server");
     expect(deps).toContain("react-router");
     expect(deps).not.toContain("@agent-native/core > react-router");
@@ -4334,6 +5529,26 @@ describe("local-core dev aliases and router dedupe", () => {
         },
       }),
     );
+    const corePackageDir = path.join(
+      tmpDir,
+      "node_modules",
+      "@agent-native",
+      "core",
+    );
+    fs.mkdirSync(corePackageDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(corePackageDir, "package.json"),
+      JSON.stringify({
+        name: "@agent-native/core",
+        main: "index.js",
+        dependencies: { "cron-parser": "^5.5.0", ajv: "^8.20.0" },
+      }),
+    );
+    fs.writeFileSync(path.join(corePackageDir, "index.js"), "export {};\n");
+    installStubPackages(tmpDir, [
+      "@agent-native/toolkit",
+      ...AGENTKIT_NESTED_PACKAGES,
+    ]);
 
     try {
       process.chdir(tmpDir);
@@ -4399,6 +5614,9 @@ describe("local-core dev aliases and router dedupe", () => {
           "@agent-native/toolkit/ui/sheet",
           "@agent-native/toolkit/ui/sonner",
           "@agent-native/toolkit/ui/tooltip",
+          "@agent-native/core/jobs/cron",
+          "@agent-native/core > ajv",
+          "@agent-native/core > ajv/dist/2020.js",
           "@agent-native/toolkit > lowlight > highlight.js/lib/core",
           "@agent-native/toolkit > highlight.js/lib/core",
           "@agent-native/toolkit > highlight.js/lib/languages/bash",
@@ -4445,6 +5663,46 @@ describe("local-core dev aliases and router dedupe", () => {
         ]),
       );
       expect(include).not.toEqual(expect.arrayContaining(["recharts"]));
+    } finally {
+      process.chdir(previousCwd);
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("drops nested Chat prebundle entries the installed tree cannot resolve", () => {
+    const previousCwd = process.cwd();
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "an-vite-npm-tree-"));
+    fs.writeFileSync(
+      path.join(tmpDir, "package.json"),
+      JSON.stringify({
+        dependencies: {
+          "@agent-native/agentkit": "^0.1.0",
+          "@agent-native/agentkit-react": "^0.1.0",
+          "@agent-native/core": "^0.176.0",
+          "@agent-native/toolkit": "^0.19.0",
+          react: "^19.2.0",
+        },
+      }),
+    );
+    installStubPackages(tmpDir, [
+      "@agent-native/core",
+      "@agent-native/toolkit",
+      ...AGENTKIT_NESTED_PACKAGES.filter((name) => name !== "style-to-js"),
+      "style-to-object",
+    ]);
+
+    try {
+      process.chdir(tmpDir);
+      const include =
+        (defineConfig().optimizeDeps as { include?: string[] } | undefined)
+          ?.include ?? [];
+
+      expect(include).not.toContain(
+        "@agent-native/toolkit > react-markdown > hast-util-to-jsx-runtime > style-to-js",
+      );
+      expect(include).toContain(
+        "@agent-native/toolkit > react-markdown > unified > extend",
+      );
     } finally {
       process.chdir(previousCwd);
       fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -4940,11 +6198,7 @@ describe("local-core dev aliases and router dedupe", () => {
 
   it("aliases file:@agent-native/toolkit conditional exports to source", () => {
     const previousCwd = process.cwd();
-    const toolkitRoot = path.resolve(
-      import.meta.dirname,
-      "../../..",
-      "toolkit",
-    );
+    const toolkitRoot = path.join(repositoryRoot(), "packages/toolkit");
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "an-vite-toolkit-"));
     fs.writeFileSync(
       path.join(tmpDir, "package.json"),
@@ -4984,17 +6238,9 @@ describe("local-core dev aliases and router dedupe", () => {
 
   it("source-aliases workspace package dependencies during app builds", () => {
     const previousCwd = process.cwd();
-    const agentkitRoot = path.resolve(
-      import.meta.dirname,
-      "../../..",
-      "agentkit",
-    );
-    const toolkitRoot = path.resolve(
-      import.meta.dirname,
-      "../../..",
-      "toolkit",
-    );
-    const workspaceRoot = path.resolve(import.meta.dirname, "../../../..");
+    const workspaceRoot = repositoryRoot();
+    const agentkitRoot = path.join(workspaceRoot, "packages/agentkit");
+    const toolkitRoot = path.join(workspaceRoot, "packages/toolkit");
     const tmpDir = fs.mkdtempSync(
       path.join(workspaceRoot, ".tmp-an-vite-workspace-"),
     );

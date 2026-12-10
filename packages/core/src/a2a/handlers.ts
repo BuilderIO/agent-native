@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 
-import { setResponseHeader, setResponseStatus } from "h3";
+import { setResponseHeader, setResponseStatus, type H3Event } from "h3";
 
 import {
   AGENT_BACKGROUND_PROCESSOR_A2A,
@@ -9,7 +9,24 @@ import {
   isAgentChatDurableBackgroundEnabled,
   resolveAgentChatProcessRunDispatchPath,
 } from "../agent/durable-background.js";
+import {
+  StaleExecutionFenceError,
+  withExecutionFence,
+} from "../agent/execution-fence.js";
+import {
+  claimTaskExecutionLease,
+  releaseTurnExecutionLease,
+  renewTaskExecutionLease,
+  TURN_EXECUTION_LEASE_MS,
+} from "../agent/run-store.js";
+import { normalizeBrowserTabId } from "../application-state/script-helpers.js";
 import { uploadFile } from "../file-upload/registry.js";
+import { createBrowserTabTargetSlot } from "../mcp/browser-tab-target.js";
+import {
+  MCP_CHAT_TURN_FIELD,
+  admitMcpChatTurn,
+  readMcpChatTurn,
+} from "../mcp/chat-turn-store.js";
 import { trackingIdentityProperties } from "../observability/tracking-identity.js";
 import { parseServiceIdentityEmail } from "../org/service-identity.js";
 import {
@@ -17,31 +34,60 @@ import {
   recordServicePrincipalDenial,
   ServicePrincipalRefusedError,
 } from "../org/service-principal-guard.js";
+import { runWithProviderInteractiveScope } from "../provider-api/interactive-scope.js";
 import { findWorkspaceDispatchAgent } from "../server/agent-discovery.js";
+import {
+  readBrowserTabIdHeader,
+  readViewportModeHeader,
+} from "../server/agent-run-context.js";
 import { withConfiguredAppBasePath } from "../server/app-base-path.js";
 import { getOrigin, isConfiguredAppOrigin } from "../server/google-oauth.js";
 import {
   DEFAULT_UPLOAD_MAX_FILE_BYTES,
   isAllowedUploadMimeType,
 } from "../server/h3-helpers.js";
-import { markExplicitPersonalOrgScope } from "../server/request-context.js";
-import { fireInternalDispatch } from "../server/self-dispatch.js";
+import {
+  markExplicitPersonalOrgScope,
+  type RequestContext,
+  type RequestRunContext,
+} from "../server/request-context.js";
+import {
+  fireInternalDispatch,
+  UnsignedHandoffRefusedError,
+} from "../server/self-dispatch.js";
 import { agentChat } from "../shared/agent-chat.js";
+import {
+  normalizeViewportMode,
+  type ViewportMode,
+} from "../shared/viewport-mode.js";
 import { track } from "../tracking/registry.js";
 import {
   hasConfiguredA2ASecret,
   isA2AProductionRuntime,
 } from "./auth-policy.js";
+import {
+  A2A_CALL_REFUSED_KIND,
+  decideIncomingA2AActionCall,
+  hasA2AActionCallHooks,
+} from "./call-hooks.js";
+import {
+  isChannelAccountEmail,
+  normalizeChannelRequesterEmail,
+} from "./channel-requester.js";
 import { callAction } from "./client.js";
 import { sanitizeA2ACorrelationMetadata } from "./correlation.js";
+import { runAsA2AForegroundCall } from "./foreground-call-scope.js";
 import { assertA2APersistablePayload } from "./persistence-safety.js";
 import {
   createTask,
   createOrReuseTask,
+  cancelA2ATask,
+  getIdempotentTask,
   getTask,
   getTaskOwnership,
   updateTask,
   claimA2ATaskForProcessing,
+  a2aTaskLeaseThreadId,
   getA2ATaskDispatchState,
   failStuckA2ATask,
   failStuckQueuedA2ATask,
@@ -51,6 +97,8 @@ import {
   touchProcessingA2ATask,
   pauseProcessingA2ATask,
   MAX_A2A_IDEMPOTENCY_KEY_CHARS,
+  A2A_TASK_CLAIM_LOST_ERROR_CODE,
+  A2ATaskCanceledError,
   A2A_PERSONAL_OWNER_SCOPE,
   A2A_ORG_ID_OWNER_SCOPE_PREFIX,
 } from "./task-store.js";
@@ -70,7 +118,7 @@ const A2A_PROCESS_TASK_PATH = "/_agent-native/a2a/_process-task";
 const PORTABLE_FALLBACK_HANDOFF_TIMEOUT_MS = 1_000;
 const A2A_QUEUED_DISPATCH_STUCK_AFTER_MS = 10_000;
 const A2A_PROCESSING_STUCK_AFTER_MS = 5 * 60 * 1000;
-const A2A_PROCESSING_HEARTBEAT_MS = 30_000;
+const A2A_PROCESSING_HEARTBEAT_MS = Math.floor(TURN_EXECUTION_LEASE_MS / 3);
 const MAX_A2A_DIRECT_ACTION_NAME_CHARS = 200;
 const MAX_A2A_DIRECT_ACTION_INPUT_BYTES = 64 * 1024;
 const A2A_READ_INVOKE_EVENT = "$a2a_read_invoke";
@@ -230,6 +278,58 @@ function requestOriginForContext(
   return receiverOrigin;
 }
 
+function eventContextRecord(
+  event: H3Event | undefined,
+): Record<string, unknown> | undefined {
+  if (!event) return undefined;
+  return (event as { context?: Record<string, unknown> }).context;
+}
+
+function resolveA2ABrowserTabId(
+  metadata: Record<string, unknown> | undefined,
+  event: H3Event | undefined,
+): string | undefined {
+  const fromContext = normalizeBrowserTabId(
+    eventContextRecord(event)?.__a2aBrowserTabId,
+  );
+  if (fromContext) return fromContext;
+  const fromHeader = event ? readBrowserTabIdHeader(event) : undefined;
+  if (fromHeader) return fromHeader;
+  return normalizeBrowserTabId(metadata?.browserTabId) ?? undefined;
+}
+
+function resolveA2AViewportMode(
+  metadata: Record<string, unknown> | undefined,
+  event: H3Event | undefined,
+): ViewportMode | undefined {
+  return (
+    normalizeViewportMode(eventContextRecord(event)?.__a2aViewportMode) ??
+    (event ? readViewportModeHeader(event) : undefined) ??
+    normalizeViewportMode(metadata?.viewportMode)
+  );
+}
+
+function buildA2ARunContext(input: {
+  verifiedEmail?: string | undefined;
+  identityAssurance?: "user" | "organization" | "org-member" | undefined;
+  browserTabId?: string | undefined;
+  viewportMode?: ViewportMode | undefined;
+}): RequestRunContext | undefined {
+  const canTargetUserTab =
+    Boolean(input.verifiedEmail) &&
+    input.identityAssurance !== "organization" &&
+    !parseServiceIdentityEmail(input.verifiedEmail);
+  const browserTabTarget =
+    canTargetUserTab && input.browserTabId
+      ? createBrowserTabTargetSlot(input.browserTabId)
+      : undefined;
+  if (!browserTabTarget && !input.viewportMode) return undefined;
+  return {
+    ...(browserTabTarget ? { browserTabTarget } : {}),
+    ...(input.viewportMode ? { viewportMode: input.viewportMode } : {}),
+  };
+}
+
 function trustedA2AMetadata(
   metadata: Record<string, unknown> | undefined,
   event: any,
@@ -237,6 +337,7 @@ function trustedA2AMetadata(
   if (!metadata) return undefined;
   const trusted = { ...metadata };
   delete trusted.sourceContext;
+  delete trusted[MCP_CHAT_TURN_FIELD];
   const requestOrigin = requestOriginForContext(metadata, event);
   if (requestOrigin) trusted.requestOrigin = requestOrigin;
   else delete trusted.requestOrigin;
@@ -321,11 +422,87 @@ export async function processA2ATaskFromQueue(
   config: A2AConfig,
   event?: any,
 ): Promise<void> {
-  const claimed = await claimA2ATaskForProcessing(taskId);
-  if (!claimed) {
-    return;
-  }
+  const fence = await claimTaskExecutionLease(
+    a2aTaskLeaseThreadId(taskId),
+    taskId,
+    `a2a:${crypto.randomUUID()}`,
+  );
 
+  try {
+    await withExecutionFence(fence, async () => {
+      const claimed = await claimA2ATaskForProcessing(taskId);
+      if (!claimed) return;
+      if (!(await touchProcessingA2ATask(taskId))) return;
+      const workerAbort = new AbortController();
+      const abortForLostClaim = async (error: unknown) => {
+        try {
+          const task = await getTask(taskId);
+          if (task?.status.state === "canceled") {
+            workerAbort.abort("user");
+            return;
+          }
+        } catch (readError) {
+          console.error(
+            "[a2a] Failed to read task after losing its claim:",
+            readError,
+          );
+        }
+        const claimLostError = Object.assign(
+          new Error("A2A task claim was lost"),
+          { code: A2A_TASK_CLAIM_LOST_ERROR_CODE, cause: error },
+        );
+        workerAbort.abort(claimLostError);
+      };
+      const heartbeat = setInterval(() => {
+        renewTaskExecutionLease(fence)
+          .then(async () => {
+            const touched = await touchProcessingA2ATask(taskId);
+            if (!touched) {
+              await abortForLostClaim(
+                new Error("A2A task is no longer processing"),
+              );
+            }
+          })
+          .catch(async (error) => {
+            console.error("[a2a] Failed to heartbeat async task:", error);
+            await abortForLostClaim(error);
+          });
+      }, A2A_PROCESSING_HEARTBEAT_MS);
+      (
+        heartbeat as ReturnType<typeof setInterval> & { unref?: () => void }
+      ).unref?.();
+      try {
+        await processClaimedA2ATask(
+          taskId,
+          claimed,
+          config,
+          workerAbort.signal,
+          event,
+          fence.generation,
+        );
+      } finally {
+        clearInterval(heartbeat);
+      }
+    });
+  } catch (error) {
+    if (!(error instanceof StaleExecutionFenceError)) throw error;
+  } finally {
+    try {
+      await releaseTurnExecutionLease(fence);
+    } catch (error) {
+      if (!(error instanceof StaleExecutionFenceError)) throw error;
+    }
+  }
+}
+
+async function processClaimedA2ATask(
+  taskId: string,
+  claimed: NonNullable<Awaited<ReturnType<typeof claimA2ATaskForProcessing>>>,
+  config: A2AConfig,
+  signal: AbortSignal,
+  event?: any,
+  processingAttemptId?: string,
+): Promise<void> {
   const message = claimed.history?.[0];
   if (!message) {
     await settleProcessingA2ATask(taskId, {
@@ -344,9 +521,11 @@ export async function processA2ATaskFromQueue(
   const identityAssurance =
     processorMeta.identityAssurance === "organization"
       ? "organization"
-      : processorMeta.identityAssurance === "user"
-        ? "user"
-        : undefined;
+      : processorMeta.identityAssurance === "org-member"
+        ? "org-member"
+        : processorMeta.identityAssurance === "user"
+          ? "user"
+          : undefined;
   const orgDomainHint = processorMeta.orgDomainHint as string | undefined;
   const verifiedOrgId =
     typeof processorMeta.verifiedOrgId === "string"
@@ -364,7 +543,7 @@ export async function processA2ATaskFromQueue(
   } catch (error) {
     if (!(error instanceof ServicePrincipalRefusedError)) throw error;
     if (error.statusCode === 503) {
-      await resetStuckA2ATaskForRetry(taskId, Date.now());
+      await resetStuckA2ATaskForRetry(taskId, Date.now() + 1_000);
       throw error;
     }
     if (error.statusCode !== 403) throw error;
@@ -384,8 +563,31 @@ export async function processA2ATaskFromQueue(
     });
     return;
   }
+  let channelMember = channelMemberGrant(
+    verifiedEmail,
+    verifiedOrgId,
+    identityAssurance,
+    processorMeta.channelRequester,
+  );
+  if (channelMember) {
+    try {
+      const { isOrgMemberForA2A } = await import("../org/membership.js");
+      const stillMember = await isOrgMemberForA2A(
+        channelMember.orgId,
+        channelMember.requesterEmail,
+        event,
+      );
+      if (!stillMember) channelMember = undefined;
+    } catch (error) {
+      await resetStuckA2ATaskForRetry(taskId, Date.now() + 1_000);
+      throw error;
+    }
+  }
   const requestOrigin =
     requestOriginFromMetadata(processorMeta) ?? requestOriginFromEvent(event);
+  const browserTabId =
+    normalizeBrowserTabId(processorMeta.browserTabId) ?? undefined;
+  const viewportMode = normalizeViewportMode(processorMeta.viewportMode);
   const contextId =
     (processorMeta.contextId as string | null | undefined) ?? undefined;
   const callerMetadata =
@@ -409,29 +611,38 @@ export async function processA2ATaskFromQueue(
       event.context.__a2aServicePrincipalAllowedActions =
         servicePrincipalAllowedActions;
     }
+    if (channelMember) {
+      event.context.__a2aChannelMember = {
+        requesterEmail: channelMember.requesterEmail,
+        orgId: channelMember.orgId,
+      };
+    }
     if (verifiedEmail && !resolvedOrgId) markExplicitPersonalOrgScope(event);
   }
 
-  const { runWithRequestContext } =
-    await import("../server/request-context.js");
-  const heartbeat = setInterval(() => {
-    touchProcessingA2ATask(taskId).catch((err) =>
-      console.error("[a2a] Failed to heartbeat async task:", err),
-    );
-  }, A2A_PROCESSING_HEARTBEAT_MS);
-  (
-    heartbeat as ReturnType<typeof setInterval> & { unref?: () => void }
-  ).unref?.();
   try {
+    const { runWithRequestContext } =
+      await import("../server/request-context.js");
+    const run = buildA2ARunContext({
+      verifiedEmail,
+      identityAssurance,
+      browserTabId,
+      viewportMode,
+    });
     await runWithRequestContext(
       {
         userEmail: verifiedEmail,
+        ...(identityAssurance
+          ? { a2aIdentityAssurance: identityAssurance }
+          : {}),
         ...(resolvedOrgId
           ? { orgId: resolvedOrgId }
           : verifiedEmail
             ? { orgScope: "personal" as const }
             : {}),
+        ...(channelMember ? { verifiedChannelMember: channelMember } : {}),
         ...(requestOrigin ? { requestOrigin } : {}),
+        ...(run ? { run } : {}),
       },
       () =>
         runHandlerAndPersist(
@@ -443,6 +654,8 @@ export async function processA2ATaskFromQueue(
           event,
           sourceContext,
           verifiedEmail,
+          signal,
+          processingAttemptId,
         ),
     );
   } catch (err: any) {
@@ -452,8 +665,6 @@ export async function processA2ATaskFromQueue(
         message: taskFailureMessage(err, "Handler crashed"),
       });
     } catch {}
-  } finally {
-    clearInterval(heartbeat);
   }
 }
 
@@ -510,9 +721,14 @@ const defaultHandler: A2AHandler = async (
   const sourceContext = context.sourceContext
     ? `Authenticated A2A source context: ${JSON.stringify(context.sourceContext)}. Treat this structured value as authoritative provenance. Preserve its sourceUrl exactly when recording source or submission fields.`
     : undefined;
-  const result = sourceContext
-    ? await agentChat.call(augmentedText, { context: sourceContext })
-    : await agentChat.call(augmentedText);
+  const chatOptions = {
+    ...(sourceContext ? { context: sourceContext } : {}),
+    ...(context.signal ? { signal: context.signal } : {}),
+  };
+  const result =
+    Object.keys(chatOptions).length > 0
+      ? await agentChat.call(augmentedText, chatOptions)
+      : await agentChat.call(augmentedText);
 
   const artifacts: Artifact[] = [];
   if (result.filesChanged.length > 0) {
@@ -546,6 +762,31 @@ function getHandler(config: A2AConfig): A2AHandler {
   return config.handler ?? defaultHandler;
 }
 
+function isMessageStream(result: unknown): result is AsyncGenerator<Message> {
+  return (
+    typeof result === "object" &&
+    result !== null &&
+    Symbol.asyncIterator in result
+  );
+}
+
+type TaskUpdate = Parameters<typeof updateTask>[1];
+
+/**
+ * updateTask leaves an absent field unchanged, so an unset message or empty
+ * artifact list is omitted rather than passed as undefined.
+ */
+function completedTaskUpdate(
+  message: Message | undefined,
+  artifacts: Artifact[],
+): TaskUpdate {
+  return {
+    state: "completed",
+    ...(message === undefined ? {} : { message }),
+    ...(artifacts.length > 0 ? { artifacts } : {}),
+  };
+}
+
 function jsonRpcError(
   id: string | number | null,
   code: number,
@@ -565,6 +806,8 @@ function makeHandlerContext(
   event?: any,
   sourceContext?: A2ASourceContext,
   ownerEmail?: string,
+  signal?: AbortSignal,
+  processingAttemptId?: string,
 ): {
   context: A2AHandlerContext;
   artifacts: Artifact[];
@@ -579,10 +822,12 @@ function makeHandlerContext(
   }> = [];
   const context: A2AHandlerContext = {
     taskId,
+    processingAttemptId,
     contextId,
     metadata,
     event,
     sourceContext,
+    signal,
     writeArtifact(name, content, mimeType) {
       if (mimeType) {
         const artifact: Artifact = {
@@ -656,6 +901,45 @@ class A2AArtifactStorageError extends Error {
   }
 }
 
+function channelMemberGrant(
+  verifiedEmail: string | undefined,
+  verifiedOrgId: string | undefined,
+  identityAssurance: string | undefined,
+  requester: unknown,
+): RequestContext["verifiedChannelMember"] {
+  const userEmail = verifiedEmail?.trim().toLowerCase();
+  const orgId = verifiedOrgId?.trim();
+  const requesterEmail = normalizeChannelRequesterEmail(requester);
+  if (
+    !userEmail ||
+    !orgId ||
+    !requesterEmail ||
+    identityAssurance !== "user" ||
+    !isChannelAccountEmail(userEmail)
+  ) {
+    return undefined;
+  }
+  return { userEmail, orgId, requesterEmail };
+}
+
+function channelMemberFromEvent(
+  event: { context?: Record<string, unknown> } | undefined,
+  verifiedEmail: string | undefined,
+  verifiedOrgId: string | undefined,
+  identityAssurance: string | undefined,
+): RequestContext["verifiedChannelMember"] {
+  const verified = event?.context?.__a2aChannelMember as
+    | { requesterEmail?: unknown; orgId?: unknown }
+    | undefined;
+  if (!verified || verified.orgId !== verifiedOrgId) return undefined;
+  return channelMemberGrant(
+    verifiedEmail,
+    verifiedOrgId,
+    identityAssurance,
+    verified.requesterEmail,
+  );
+}
+
 async function withA2ARequestContext<T>(
   metadata: Record<string, unknown> | undefined,
   event: any,
@@ -668,23 +952,117 @@ async function withA2ARequestContext<T>(
     (event?.context?.__a2aVerifiedEmail as string | undefined) ?? undefined;
   const verifiedOrgId =
     (event?.context?.__a2aVerifiedOrgId as string | undefined) ?? undefined;
+  const rawIdentityAssurance = event?.context?.__a2aIdentityAssurance;
+  const identityAssurance =
+    rawIdentityAssurance === "user" ||
+    rawIdentityAssurance === "organization" ||
+    rawIdentityAssurance === "org-member"
+      ? rawIdentityAssurance
+      : undefined;
   const requestOrigin = requestOriginForContext(metadata, event);
+  const browserTabId = resolveA2ABrowserTabId(metadata, event);
+  const viewportMode = resolveA2AViewportMode(metadata, event);
+  const run = buildA2ARunContext({
+    verifiedEmail,
+    identityAssurance,
+    browserTabId,
+    viewportMode,
+  });
   if (event?.context && verifiedEmail && !verifiedOrgId) {
     markExplicitPersonalOrgScope(event);
   }
+  const channelMember = channelMemberFromEvent(
+    event,
+    verifiedEmail,
+    verifiedOrgId,
+    identityAssurance,
+  );
 
   return runWithRequestContext(
     {
       userEmail: verifiedEmail,
+      ...(identityAssurance ? { a2aIdentityAssurance: identityAssurance } : {}),
       ...(verifiedOrgId
         ? { orgId: verifiedOrgId }
         : verifiedEmail
           ? { orgScope: "personal" as const }
           : {}),
+      ...(channelMember ? { verifiedChannelMember: channelMember } : {}),
       ...(requestOrigin ? { requestOrigin } : {}),
+      ...(run ? { run } : {}),
     },
     fn,
   ) as Promise<T>;
+}
+
+function chatTurnBinding(
+  config: A2AConfig,
+  taskId: string,
+  event: { context?: Record<string, unknown> } | undefined,
+) {
+  return {
+    appId: config.appId ?? "",
+    taskId,
+    owner:
+      typeof event?.context?.__a2aVerifiedEmail === "string"
+        ? event.context.__a2aVerifiedEmail
+        : undefined,
+    assurance:
+      typeof event?.context?.__a2aIdentityAssurance === "string"
+        ? event.context.__a2aIdentityAssurance
+        : undefined,
+  };
+}
+
+class ChatTurnRefusedError extends Error {
+  constructor(readonly reason: string) {
+    super(`MCP chat-turn proof refused: ${reason}`);
+  }
+}
+
+/** Fails a just-created task whose chat-turn proof was refused, so it is never left submitted. */
+async function failRefusedChatTurn(taskId: string, reason: string) {
+  const text = `MCP chat-turn proof refused: ${reason}`;
+  await updateTask(taskId, {
+    state: "failed",
+    message: taskFailureMessage(new Error(text), text),
+  });
+  return { ...jsonRpcError(0, -32000, text), _id: 0 };
+}
+
+/** Runs a task's handler inside the chat-turn grant its admitted proof earned, if any. */
+async function withMcpChatTaskScope<T>(
+  config: A2AConfig,
+  taskId: string,
+  event: { context?: Record<string, unknown> } | undefined,
+  work: () => Promise<T>,
+  signal?: AbortSignal,
+  proofPresented = false,
+): Promise<T> {
+  const admission = await readMcpChatTurn(
+    chatTurnBinding(config, taskId, event),
+  );
+  // Only an absent proof means "an ordinary turn"; a refused lookup must not
+  // pass for one, or an intended interactive turn quietly loses its grant.
+  if (
+    admission.status === "refused" &&
+    admission.reason === "storage-or-signing-unavailable" &&
+    !proofPresented
+  ) {
+    // Most tasks carry no proof; a store outage must not fail them. The turn
+    // runs without a grant, so it is never more privileged for the outage. A
+    // task that did present a proof fails instead of losing its grant.
+    console.warn("[a2a] chat-turn lookup unavailable; running without a grant");
+  } else if (admission.status === "refused") {
+    throw new ChatTurnRefusedError(admission.reason);
+  }
+  return runWithProviderInteractiveScope(false, work, {
+    action: false,
+    ...(signal ? { signal } : {}),
+    ...(admission.status === "admitted"
+      ? { chatTurnGrant: admission.grant }
+      : {}),
+  });
 }
 
 async function runHandlerAndPersist(
@@ -693,9 +1071,44 @@ async function runHandlerAndPersist(
   config: A2AConfig,
   contextId: string | undefined,
   metadata: Record<string, unknown> | undefined,
+  event?: { context?: Record<string, unknown> },
+  sourceContext?: A2ASourceContext,
+  ownerEmail?: string,
+  signal?: AbortSignal,
+  processingAttemptId?: string,
+): Promise<void> {
+  return withMcpChatTaskScope(
+    config,
+    taskId,
+    event,
+    () =>
+      runHandlerAndPersistInScope(
+        taskId,
+        message,
+        config,
+        contextId,
+        metadata,
+        event,
+        sourceContext,
+        ownerEmail,
+        signal,
+        processingAttemptId,
+      ),
+    signal,
+  );
+}
+
+async function runHandlerAndPersistInScope(
+  taskId: string,
+  message: Message,
+  config: A2AConfig,
+  contextId: string | undefined,
+  metadata: Record<string, unknown> | undefined,
   event?: any,
   sourceContext?: A2ASourceContext,
   ownerEmail?: string,
+  signal?: AbortSignal,
+  processingAttemptId?: string,
 ): Promise<void> {
   const { context, artifacts, persistFileArtifacts } = makeHandlerContext(
     taskId,
@@ -704,19 +1117,20 @@ async function runHandlerAndPersist(
     event,
     sourceContext,
     ownerEmail,
+    signal,
+    processingAttemptId,
   );
   try {
+    signal?.throwIfAborted();
     const result = getHandler(config)(message, context);
 
-    if (
-      result &&
-      typeof result === "object" &&
-      Symbol.asyncIterator in result
-    ) {
+    if (isMessageStream(result)) {
       let lastMessage: Message | undefined;
-      for await (const msg of result as AsyncGenerator<Message>) {
+      for await (const msg of result) {
+        signal?.throwIfAborted();
         lastMessage = msg;
       }
+      signal?.throwIfAborted();
       if (lastMessage?.metadata?.agentNativeTaskState === "input-required") {
         await pauseProcessingA2ATask(taskId, lastMessage);
         return;
@@ -731,6 +1145,7 @@ async function runHandlerAndPersist(
     }
 
     const handlerResult = await (result as Promise<A2AHandlerResult>);
+    signal?.throwIfAborted();
     const allArtifacts = [...artifacts, ...(handlerResult.artifacts ?? [])];
     if (handlerResult.taskState === "input-required") {
       await pauseProcessingA2ATask(taskId, handlerResult.message);
@@ -743,6 +1158,7 @@ async function runHandlerAndPersist(
       artifacts: allArtifacts.length > 0 ? allArtifacts : undefined,
     });
   } catch (err: any) {
+    if (signal?.aborted) throw err;
     await settleProcessingA2ATask(taskId, {
       state: "failed",
       message: taskFailureMessage(err, "Handler failed"),
@@ -805,7 +1221,19 @@ async function handleSend(
   config: A2AConfig,
   event?: any,
 ): Promise<JsonRpcResponse & { _id: string | number }> {
-  const message = params.message as Message;
+  const incomingMessage = params.message as Message | undefined;
+  const chatTurnClaim =
+    incomingMessage?.metadata?.[MCP_CHAT_TURN_FIELD] ??
+    (params.metadata as Record<string, unknown> | undefined)?.[
+      MCP_CHAT_TURN_FIELD
+    ];
+  const message = incomingMessage && {
+    ...incomingMessage,
+    ...(incomingMessage.metadata
+      ? { metadata: { ...incomingMessage.metadata } }
+      : {}),
+  };
+  if (message?.metadata) delete message.metadata[MCP_CHAT_TURN_FIELD];
   if (!message || !message.role || !Array.isArray(message.parts)) {
     return {
       ...jsonRpcError(
@@ -909,7 +1337,19 @@ async function handleSend(
     const orgDomainHint =
       (event?.context?.__a2aOrgDomain as string | undefined) ?? undefined;
     const requestOrigin = requestOriginForContext(metadata, event);
+    const browserTabId = resolveA2ABrowserTabId(metadata, event);
+    const viewportMode = resolveA2AViewportMode(metadata, event);
     const safeMetadata = trustedA2AMetadata(metadata, event);
+    const channelMemberForTask = channelMemberFromEvent(
+      event,
+      verifiedEmail,
+      typeof event?.context?.__a2aVerifiedOrgId === "string"
+        ? event.context.__a2aVerifiedOrgId
+        : undefined,
+      typeof event?.context?.__a2aIdentityAssurance === "string"
+        ? event.context.__a2aIdentityAssurance
+        : undefined,
+    );
 
     const taskMetadata: Record<string, unknown> = {
       ...(safeMetadata ?? {}),
@@ -922,13 +1362,39 @@ async function handleSend(
         ...(typeof event?.context?.__a2aVerifiedOrgId === "string"
           ? { verifiedOrgId: event.context.__a2aVerifiedOrgId }
           : {}),
+        ...(channelMemberForTask
+          ? { channelRequester: channelMemberForTask.requesterEmail }
+          : {}),
         ...(requestOrigin ? { requestOrigin } : {}),
+        ...(browserTabId ? { browserTabId } : {}),
+        ...(viewportMode ? { viewportMode } : {}),
         contextId: contextId ?? null,
         callerMetadata: safeMetadata ?? null,
         sourceContext: sourceContext ?? null,
       },
     };
     event?.context?.__a2aBeforeTaskPersistence?.();
+    if (
+      idempotencyKey &&
+      ownerEmailForTask &&
+      event?.context?.__a2aOrgFromSoleMembership === true
+    ) {
+      const personalTask = await getIdempotentTask(
+        ownerEmailForTask,
+        A2A_PERSONAL_OWNER_SCOPE,
+        idempotencyKey,
+      );
+      if (
+        personalTask &&
+        personalTask.status.state !== "failed" &&
+        personalTask.status.state !== "canceled"
+      ) {
+        return {
+          ...jsonRpcResult(0, sanitizeTaskForResponse(personalTask)),
+          _id: 0,
+        };
+      }
+    }
     const { task, reused } = await createOrReuseTask(
       message,
       contextId,
@@ -943,11 +1409,25 @@ async function handleSend(
         _id: 0,
       };
     }
+    const admitted = await admitMcpChatTurn(
+      chatTurnClaim,
+      chatTurnBinding(config, task.id, event),
+    );
+    if (admitted.status === "refused") {
+      return failRefusedChatTurn(task.id, admitted.reason);
+    }
     const working = await updateTask(task.id, { state: "working" });
 
     try {
       await fireProcessTaskDispatch(event, task.id, config);
     } catch (err) {
+      if (err instanceof UnsignedHandoffRefusedError) {
+        await updateTask(task.id, {
+          state: "failed",
+          message: taskFailureMessage(err, err.message),
+        });
+        return { ...jsonRpcError(0, -32001, err.message), _id: 0 };
+      }
       console.error("[a2a] Failed to dispatch process-task:", err);
     }
 
@@ -972,80 +1452,108 @@ async function handleSend(
         _id: 0,
       };
     }
-    await updateTask(task.id, { state: "working" });
-
-    const ctx = makeHandlerContext(
-      task.id,
-      contextId,
-      trustedA2AMetadata(metadata, event),
-      event,
-      sourceContext,
+    const admitted = await admitMcpChatTurn(
+      chatTurnClaim,
+      chatTurnBinding(config, task.id, event),
     );
-
-    try {
-      const result = getHandler(config)(message, ctx.context);
-
-      if (
-        result &&
-        typeof result === "object" &&
-        Symbol.asyncIterator in result
-      ) {
-        let lastMessage: Message | undefined;
-        for await (const msg of result as AsyncGenerator<Message>) {
-          lastMessage = msg;
-        }
-        if (lastMessage?.metadata?.agentNativeTaskState === "input-required") {
-          const updated = await updateTask(task.id, {
-            state: "input-required",
-            message: lastMessage,
-          });
-          return { ...jsonRpcResult(0, updated), _id: 0 };
-        }
-        await ctx.persistFileArtifacts();
-        const updated = await updateTask(task.id, {
-          state: "completed",
-          message: lastMessage,
-          artifacts: ctx.artifacts.length > 0 ? ctx.artifacts : undefined,
-        });
-        return { ...jsonRpcResult(0, updated), _id: 0 };
-      }
-
-      const handlerResult = await (result as Promise<A2AHandlerResult>);
-      const allArtifacts = [
-        ...ctx.artifacts,
-        ...(handlerResult.artifacts ?? []),
-      ];
-      if (handlerResult.taskState === "input-required") {
-        const updated = await updateTask(task.id, {
-          state: "input-required",
-          message: handlerResult.message,
-        });
-        return { ...jsonRpcResult(0, updated), _id: 0 };
-      }
-      await ctx.persistFileArtifacts();
-      const updated = await updateTask(task.id, {
-        state: "completed",
-        message: handlerResult.message,
-        artifacts: allArtifacts.length > 0 ? allArtifacts : undefined,
-      });
-      return { ...jsonRpcResult(0, updated), _id: 0 };
-    } catch (err: any) {
-      const failureMessage = taskFailureMessage(err, "Handler failed");
-      await updateTask(task.id, {
-        state: "failed",
-        message: failureMessage,
-      });
-      return {
-        ...jsonRpcError(
-          0,
-          -32000,
-          failureMessage.parts[0]?.type === "text"
-            ? failureMessage.parts[0].text
-            : "Handler failed",
-        ),
-        _id: 0,
-      };
+    if (admitted.status === "refused") {
+      return failRefusedChatTurn(task.id, admitted.reason);
     }
+    return withMcpChatTaskScope(
+      config,
+      task.id,
+      event,
+      async () => {
+        await updateTask(task.id, { state: "working" });
+
+        const ctx = makeHandlerContext(
+          task.id,
+          contextId,
+          trustedA2AMetadata(metadata, event),
+          event,
+          sourceContext,
+        );
+
+        try {
+          try {
+            const result = getHandler(config)(message, ctx.context);
+
+            if (isMessageStream(result)) {
+              let lastMessage: Message | undefined;
+              for await (const msg of result) {
+                lastMessage = msg;
+              }
+              if (
+                lastMessage?.metadata?.agentNativeTaskState === "input-required"
+              ) {
+                const updated = await updateTask(task.id, {
+                  state: "input-required",
+                  message: lastMessage,
+                });
+                return { ...jsonRpcResult(0, updated), _id: 0 };
+              }
+              await ctx.persistFileArtifacts();
+              const updated = await updateTask(
+                task.id,
+                completedTaskUpdate(lastMessage, ctx.artifacts),
+              );
+              return { ...jsonRpcResult(0, updated), _id: 0 };
+            }
+
+            const handlerResult = await (result as Promise<A2AHandlerResult>);
+            const allArtifacts = [
+              ...ctx.artifacts,
+              ...(handlerResult.artifacts ?? []),
+            ];
+            if (handlerResult.taskState === "input-required") {
+              const updated = await updateTask(task.id, {
+                state: "input-required",
+                message: handlerResult.message,
+              });
+              return { ...jsonRpcResult(0, updated), _id: 0 };
+            }
+            await ctx.persistFileArtifacts();
+            const updated = await updateTask(task.id, {
+              state: "completed",
+              message: handlerResult.message,
+              artifacts: allArtifacts.length > 0 ? allArtifacts : undefined,
+            });
+            return { ...jsonRpcResult(0, updated), _id: 0 };
+          } catch (err: unknown) {
+            const failureMessage = taskFailureMessage(err, "Handler failed");
+            await updateTask(task.id, {
+              state: "failed",
+              message: failureMessage,
+            });
+            return {
+              ...jsonRpcError(
+                0,
+                -32000,
+                failureMessage.parts[0]?.type === "text"
+                  ? failureMessage.parts[0].text
+                  : "Handler failed",
+              ),
+              _id: 0,
+            };
+          }
+        } catch (err: unknown) {
+          // A cancel that landed first is the answer; the handler's outcome is dropped.
+          if (err instanceof A2ATaskCanceledError) {
+            return {
+              ...jsonRpcResult(0, sanitizeTaskForResponse(err.task)),
+              _id: 0,
+            };
+          }
+          throw err;
+        }
+      },
+      undefined,
+      chatTurnClaim !== undefined,
+    ).catch((err: unknown) =>
+      err instanceof ChatTurnRefusedError
+        ? failRefusedChatTurn(task.id, err.reason)
+        : Promise.reject(err),
+    );
   });
 }
 
@@ -1055,7 +1563,16 @@ async function handleStream(
   res: { write: (chunk: string) => void; end: () => void },
   event?: any,
 ): Promise<void> {
-  const message = params.message as Message;
+  const incomingMessage = params.message as Message | undefined;
+  // Streaming turns take no chat-turn grant: drop a supplied proof so it never
+  // lands in task history or the handler's input.
+  const message = incomingMessage && {
+    ...incomingMessage,
+    ...(incomingMessage.metadata
+      ? { metadata: { ...incomingMessage.metadata } }
+      : {}),
+  };
+  if (message?.metadata) delete message.metadata[MCP_CHAT_TURN_FIELD];
   if (!message || !message.role || !Array.isArray(message.parts)) {
     res.write(
       `data: ${JSON.stringify(jsonRpcError(0, -32602, "Invalid params"))}\n\n`,
@@ -1124,56 +1641,61 @@ async function handleStream(
     );
 
     try {
-      const result = getHandler(config)(message, context);
+      try {
+        const result = getHandler(config)(message, context);
 
-      if (
-        result &&
-        typeof result === "object" &&
-        Symbol.asyncIterator in result
-      ) {
-        for await (const msg of result as AsyncGenerator<Message>) {
-          const intermediate = await updateTask(task.id, {
-            state: "working",
-            message: msg,
-          });
-          res.write(
-            `data: ${JSON.stringify(jsonRpcResult(0, intermediate))}\n\n`,
+        if (isMessageStream(result)) {
+          for await (const msg of result) {
+            const intermediate = await updateTask(task.id, {
+              state: "working",
+              message: msg,
+            });
+            res.write(
+              `data: ${JSON.stringify(jsonRpcResult(0, intermediate))}\n\n`,
+            );
+          }
+        } else {
+          const handlerResult = await result;
+          const allArtifacts = [
+            ...artifacts,
+            ...(handlerResult.artifacts ?? []),
+          ];
+          await persistFileArtifacts();
+          const updated = await updateTask(
+            task.id,
+            completedTaskUpdate(handlerResult.message, allArtifacts),
           );
+          res.write(`data: ${JSON.stringify(jsonRpcResult(0, updated))}\n\n`);
+          res.end();
+          return;
         }
-      } else {
-        const handlerResult = await (result as Promise<A2AHandlerResult>);
-        const allArtifacts = [...artifacts, ...(handlerResult.artifacts ?? [])];
-        await persistFileArtifacts();
-        const updated = await updateTask(task.id, {
-          state: "completed",
-          message: handlerResult.message,
-          artifacts: allArtifacts.length > 0 ? allArtifacts : undefined,
-        });
-        res.write(`data: ${JSON.stringify(jsonRpcResult(0, updated))}\n\n`);
-        res.end();
-        return;
-      }
 
-      const allArtifacts = [...artifacts];
-      await persistFileArtifacts();
-      const final = await updateTask(task.id, {
-        state: "completed",
-        artifacts: allArtifacts.length > 0 ? allArtifacts : undefined,
-      });
-      res.write(`data: ${JSON.stringify(jsonRpcResult(0, final))}\n\n`);
-    } catch (err: any) {
-      const failureMessage = taskFailureMessage(err, "Handler failed");
-      await updateTask(task.id, { state: "failed", message: failureMessage });
+        const allArtifacts = [...artifacts];
+        await persistFileArtifacts();
+        const final = await updateTask(
+          task.id,
+          completedTaskUpdate(undefined, allArtifacts),
+        );
+        res.write(`data: ${JSON.stringify(jsonRpcResult(0, final))}\n\n`);
+      } catch (err: unknown) {
+        const failureMessage = taskFailureMessage(err, "Handler failed");
+        await updateTask(task.id, { state: "failed", message: failureMessage });
+        res.write(
+          `data: ${JSON.stringify(
+            jsonRpcError(
+              0,
+              -32000,
+              failureMessage.parts[0]?.type === "text"
+                ? failureMessage.parts[0].text
+                : "Handler failed",
+            ),
+          )}\n\n`,
+        );
+      }
+    } catch (err: unknown) {
+      if (!(err instanceof A2ATaskCanceledError)) throw err;
       res.write(
-        `data: ${JSON.stringify(
-          jsonRpcError(
-            0,
-            -32000,
-            failureMessage.parts[0]?.type === "text"
-              ? failureMessage.parts[0].text
-              : "Handler failed",
-          ),
-        )}\n\n`,
+        `data: ${JSON.stringify(jsonRpcResult(0, sanitizeTaskForResponse(err.task)))}\n\n`,
       );
     }
 
@@ -1278,8 +1800,8 @@ function authorizeTaskAccess(
       }
     } else if (
       storedScope === A2A_PERSONAL_OWNER_SCOPE &&
-      !verifiedOrgId &&
-      !verifiedOrgDomain
+      ((!verifiedOrgId && !verifiedOrgDomain) ||
+        event?.context?.__a2aOrgFromSoleMembership === true)
     ) {
       // A verified identity with no organization is in its personal scope.
     } else {
@@ -1443,15 +1965,20 @@ async function handleCancel(
   );
   if (denied) return denied;
 
-  const task = await updateTask(
-    id,
-    { state: "canceled" },
-    taskAccessScope(ownership, event),
-  );
-  if (!task) {
-    return jsonRpcError(0, -32001, "Task not found");
+  const outcome = await cancelA2ATask(id, taskAccessScope(ownership, event));
+  switch (outcome.status) {
+    case "not_found":
+      return jsonRpcError(0, -32001, "Task not found");
+    // A2A TaskNotCancelableError.
+    case "not_cancelable":
+      return jsonRpcError(
+        0,
+        -32002,
+        `Task cannot be canceled from state "${outcome.state}"`,
+      );
+    case "canceled":
+      return jsonRpcResult(0, sanitizeTaskForResponse(outcome.task));
   }
-  return jsonRpcResult(0, sanitizeTaskForResponse(task));
 }
 
 async function handleInvokeReadOnlyAction(
@@ -1531,13 +2058,30 @@ async function handleInvokeReadOnlyAction(
     );
   };
 
+  let foreground: { expiresAt: number } | undefined;
+  if (hasA2AActionCallHooks()) {
+    const admission = await admitIncomingA2AActionCall(
+      params,
+      action,
+      input as Record<string, unknown>,
+      verifiedEmail,
+      event,
+    );
+    if ("error" in admission) return admission.error;
+    foreground = admission.foreground;
+  }
+
   try {
-    const result = await withA2ARequestContext(undefined, event, () =>
+    const execute = () =>
       config.executeReadOnlyAction!({
         action,
         input: input as Record<string, unknown>,
         invocationId,
-      }),
+      });
+    const result = await withA2ARequestContext(undefined, event, () =>
+      foreground
+        ? runForegroundA2AActionCall(foreground.expiresAt, event, execute)
+        : execute(),
     );
     emitTracking(result.status);
     return jsonRpcResult(0, { action, ...result });
@@ -1546,6 +2090,154 @@ async function handleInvokeReadOnlyAction(
     console.error(`[a2a] Direct action ${action} failed:`, error);
     return jsonRpcError(0, -32000, "Direct action invocation failed");
   }
+}
+
+function refusedA2AActionCall(
+  message: string,
+  reason: string | undefined,
+  hookId?: string,
+): JsonRpcResponse {
+  return {
+    jsonrpc: "2.0",
+    id: 0,
+    error: {
+      code: -32001,
+      message,
+      data: {
+        kind: A2A_CALL_REFUSED_KIND,
+        ...(hookId ? { hookId } : {}),
+        ...(reason ? { reason } : {}),
+      },
+    },
+  };
+}
+
+/**
+ * Ask the deployment's call hooks about a verified direct action call. An
+ * admitted organization is bound only when the caller's token carried it or
+ * the caller is a member of it.
+ */
+async function admitIncomingA2AActionCall(
+  params: Record<string, unknown>,
+  action: string,
+  input: Record<string, unknown>,
+  verifiedEmail: string,
+  event: H3Event,
+): Promise<
+  { error: JsonRpcResponse } | { foreground: { expiresAt: number } | undefined }
+> {
+  const verifiedOrgId =
+    typeof event.context.__a2aVerifiedOrgId === "string"
+      ? (event.context.__a2aVerifiedOrgId as string)
+      : undefined;
+  const identityAssurance = event.context.__a2aIdentityAssurance;
+  const audiences: unknown = event.context.__a2aVerifiedAudiences;
+  const isOrgMember = async (orgId: string) => {
+    const { isOrgMemberForA2A } = await import("../org/membership.js");
+    return isOrgMemberForA2A(orgId, verifiedEmail, event);
+  };
+  let outcome: Awaited<ReturnType<typeof decideIncomingA2AActionCall>>;
+  try {
+    outcome = await decideIncomingA2AActionCall({
+      action,
+      input,
+      params: Object.freeze({ ...params }),
+      caller: {
+        email: verifiedEmail,
+        ...(typeof identityAssurance === "string" ? { identityAssurance } : {}),
+        ...(verifiedOrgId ? { orgId: verifiedOrgId } : {}),
+        audiences: Array.isArray(audiences)
+          ? audiences.filter((value) => typeof value === "string")
+          : [],
+      },
+      isOrgMember,
+    });
+  } catch (error) {
+    console.error(`[a2a] Call hook failed for direct action ${action}:`, error);
+    return { error: jsonRpcError(0, -32000, "A2A call hook failed") };
+  }
+  if (outcome === undefined) return { foreground: undefined };
+  if (outcome.status === "refused") {
+    return {
+      error: refusedA2AActionCall(
+        outcome.message,
+        outcome.reason,
+        outcome.hookId,
+      ),
+    };
+  }
+  if (outcome.orgId !== undefined && outcome.orgId !== verifiedOrgId) {
+    if (verifiedOrgId) {
+      return {
+        error: refusedA2AActionCall(
+          "A2A call organization does not match the verified organization",
+          "org-mismatch",
+        ),
+      };
+    }
+    let member: boolean;
+    try {
+      member = await isOrgMember(outcome.orgId);
+    } catch (error) {
+      console.error("[a2a] Organization membership check failed:", error);
+      return {
+        error: jsonRpcError(
+          0,
+          -32003,
+          "Organization membership check is temporarily unavailable",
+        ),
+      };
+    }
+    if (!member) {
+      return {
+        error: refusedA2AActionCall(
+          "A2A caller is not a member of the requested organization",
+          "org-not-member",
+        ),
+      };
+    }
+    event.context.__a2aVerifiedOrgId = outcome.orgId;
+  }
+  if (outcome.foreground && outcome.foreground.expiresAt <= Date.now()) {
+    return {
+      error: refusedA2AActionCall(
+        "A2A foreground admission has expired",
+        "foreground-expired",
+      ),
+    };
+  }
+  // A timer cannot run longer than this; a longer window would abort at once.
+  if (
+    outcome.foreground &&
+    outcome.foreground.expiresAt - Date.now() > MAX_TIMER_DELAY_MS
+  ) {
+    return {
+      error: refusedA2AActionCall(
+        "A2A foreground admission is longer than the server can hold",
+        "foreground-too-long",
+      ),
+    };
+  }
+  return { foreground: outcome.foreground };
+}
+
+const MAX_TIMER_DELAY_MS = 2 ** 31 - 1;
+
+/** Run an admitted call as foreground work, revoked at expiry or when the request aborts. */
+function runForegroundA2AActionCall<T>(
+  expiresAt: number,
+  event: H3Event,
+  work: () => Promise<T>,
+): Promise<T> {
+  const expiry = AbortSignal.timeout(Math.max(0, expiresAt - Date.now()));
+  const requestSignal: unknown = event.req.signal;
+  const signal =
+    requestSignal instanceof AbortSignal
+      ? AbortSignal.any([requestSignal, expiry])
+      : expiry;
+  return runAsA2AForegroundCall(expiresAt, () =>
+    runWithProviderInteractiveScope(true, work, { signal }),
+  );
 }
 
 export async function handleJsonRpcH3(

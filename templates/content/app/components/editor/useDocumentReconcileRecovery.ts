@@ -25,6 +25,51 @@ export interface ReconcileRecoveryDraft {
   localTitle: string;
 }
 
+export interface UnsentReconcileSave {
+  unsent: true;
+  writtenTitle?: string;
+}
+
+// After typing overtakes an automatic save, the next one waits for a pause,
+// as the editor's autosave does, but never longer than the cap.
+const AUTOMATIC_SAVE_IDLE_MS = 1_000;
+const AUTOMATIC_SAVE_MAX_WAIT_MS = 5_000;
+
+async function untilTypingPauses(getIdentity: () => string): Promise<void> {
+  const deadline = Date.now() + AUTOMATIC_SAVE_MAX_WAIT_MS;
+  let identity = getIdentity();
+  for (;;) {
+    const wait = Math.min(AUTOMATIC_SAVE_IDLE_MS, deadline - Date.now());
+    if (wait <= 0) return;
+    await new Promise((resolve) => setTimeout(resolve, wait));
+    const next = getIdentity();
+    if (next === identity) return;
+    identity = next;
+  }
+}
+
+const UNSENT_SAVE_RETRY_MS = 1_000;
+const UNSENT_SAVE_MAX_WAIT_MS = 30_000;
+
+async function untilUnsentSaveRetry(since: number): Promise<boolean> {
+  const wait = Math.min(
+    UNSENT_SAVE_RETRY_MS,
+    since + UNSENT_SAVE_MAX_WAIT_MS - Date.now(),
+  );
+  if (wait <= 0) return false;
+  await new Promise((resolve) => setTimeout(resolve, wait));
+  return true;
+}
+
+function baseAfterUnsentSave(
+  base: ReconcileSaveBase | undefined,
+  unsent: UnsentReconcileSave,
+): ReconcileSaveBase | undefined {
+  return base && unsent.writtenTitle !== undefined
+    ? { ...base, title: unsent.writtenTitle }
+    : base;
+}
+
 interface AutomaticSave {
   generation: number;
   newerBase: ReconcileSaveBase | null;
@@ -42,7 +87,7 @@ export function useDocumentReconcileRecovery({
   save: (
     draft: ReconcileRecoveryDraft,
     base?: ReconcileSaveBase,
-  ) => Promise<boolean>;
+  ) => Promise<boolean | UnsentReconcileSave>;
   retain?: (draft: ReconcileRecoveryDraft) => Promise<void>;
   getDraft: () => string;
   getTitle?: () => string;
@@ -129,6 +174,7 @@ export function useDocumentReconcileRecovery({
       const started = generation.current;
       publish({ ...current.current, saving: true });
       let saveBase: ReconcileSaveBase | undefined = base;
+      let unsentSince: number | null = null;
       try {
         while (generation.current === started) {
           const identity = callbacks.current.getSaveIdentity();
@@ -138,10 +184,17 @@ export function useDocumentReconcileRecovery({
             await retainLatest();
             return false;
           }
-          if (!persisted) {
+          if (typeof persisted === "object") {
+            saveBase = baseAfterUnsentSave(saveBase, persisted);
+            unsentSince ??= Date.now();
+            if (await untilUnsentSaveRetry(unsentSince)) continue;
+          } else unsentSince = null;
+          if (persisted !== true) {
             await retainLatest();
+            if (generation.current !== started) return false;
             publish({
-              reason: "conflict",
+              reason:
+                typeof persisted === "object" ? "save-failed" : "conflict",
               localDraft: callbacks.current.getDraft(),
               localTitle: callbacks.current.getTitle?.() ?? "",
               saving: false,
@@ -190,8 +243,8 @@ export function useDocumentReconcileRecovery({
       const started = run.generation;
       let saveBase: ReconcileSaveBase | undefined = base;
       let draft = initialDraft;
-      let attempts = 0;
       let refused = false;
+      let unsentSince: number | null = null;
       try {
         while (generation.current === started && !current.current) {
           if (run.newerBase) {
@@ -201,26 +254,41 @@ export function useDocumentReconcileRecovery({
             draft = latestDraft();
             saveBase = run.newerBase;
             run.newerBase = null;
-            attempts = 0;
-          } else if (refused || attempts === 3) {
+            refused = false;
+          } else if (refused) {
             await retainLatest();
             // A newer merge can hand its page over while the draft is retained.
             if (run.newerBase) continue;
             if (generation.current === started && !current.current) {
-              publish({ reason: "conflict", ...latestDraft(), saving: false });
+              publish({
+                reason: unsentSince === null ? "conflict" : "save-failed",
+                ...latestDraft(),
+                saving: false,
+              });
             }
             return false;
           }
-          attempts += 1;
           const identity = callbacks.current.getSaveIdentity();
           const persisted = await callbacks.current.save(draft, saveBase);
           if (generation.current !== started || current.current) {
             await retainLatest();
             return false;
           }
+          if (typeof persisted === "object") {
+            saveBase = baseAfterUnsentSave(saveBase, persisted);
+            unsentSince ??= Date.now();
+            if (await untilUnsentSaveRetry(unsentSince)) draft = latestDraft();
+            else refused = true;
+            continue;
+          }
+          unsentSince = null;
           if (persisted && callbacks.current.getSaveIdentity() === identity)
             return true;
+          // A save that landed while typing continued is not a retry: counting
+          // those turns steady typing in another tab into a conflict notice.
           refused = !persisted;
+          if (persisted)
+            await untilTypingPauses(() => callbacks.current.getSaveIdentity());
           draft = latestDraft();
           saveBase = undefined;
         }
@@ -243,6 +311,8 @@ export function useDocumentReconcileRecovery({
       } finally {
         inFlight.current = false;
         if (automaticSave.current === run) automaticSave.current = null;
+        if (current.current?.saving)
+          publish({ ...current.current, saving: false });
       }
     },
     [current, latestDraft, publish, retainLatest],

@@ -66,16 +66,17 @@ function booleanCutterStrokeMarkup(content: string, rootId: string): string {
   return content.slice(start, end + 1);
 }
 
+// oracle-change: a Layers row is one treeitem that carries the layer name and node id, with no inner button.
 function layerRow(page: Page, name: string) {
   return page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true });
+    .getByRole("treeitem", { name, exact: true });
 }
 
 function layerTreeItem(page: Page, name: string) {
   return layerRow(page, name)
     .first()
-    .locator('xpath=ancestor::*[@role="treeitem"][1]');
+    .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
 }
 
 function svgSourceTag(content: string, marker: string): string {
@@ -96,17 +97,17 @@ function inspectorSection(page: Page, title: RegExp): Locator {
 }
 
 function addStrokeButton(section: Locator): Locator {
-  return section.locator(
-    '[data-design-inspector-section-header] button[aria-label="Add stroke"]:has(svg)',
-  );
+  // oracle-change: the section header no longer carries data-design-inspector-section-header; the icon-only Add stroke button is told apart from the empty-state heading button by its svg.
+  return section.locator('button[aria-label="Add stroke"]:has(svg)');
 }
 
 async function openBooleanMenu(app: App, selectedNodeId: string) {
   const page = app.page;
-  const rect = await app.designRect(selectedNodeId);
+  const rect = await app.designRect(selectedNodeId, "index.html");
   const point = await app.pagePoint(
     rect.x + rect.width / 2,
     rect.y + rect.height / 2,
+    "index.html",
   );
   await page.mouse.click(point.x, point.y, { button: "right" });
   const menu = page.getByRole("menu").last();
@@ -198,8 +199,7 @@ async function booleanMaskPixels(
 
 test.use({ viewport: { width: 1600, height: 1000 } });
 
-// fixme: fails in CI on current main: Test timeout of 90000ms exceeded.
-test.fixme("Subtract creates an editable, transparent mask with undo and unique duplicate references", async ({
+test("Subtract creates an editable, transparent mask with undo and unique duplicate references", async ({
   app,
   page,
 }) => {
@@ -379,18 +379,19 @@ test.fixme("Subtract creates an editable, transparent mask with undo and unique 
   const halfDiagonal = Math.SQRT1_2;
   const initialMeasuredX = 40 - 40 * halfDiagonal;
   const initialMeasuredY = 40 - 20 * halfDiagonal;
+  // oracle-change: rotated offsets are written to four decimals (position-patches.test.ts), so the saved operand coordinates keep four decimals instead of two.
   const expectedLocalAfterX = Number(
-    (20 + (30 - initialMeasuredX) * halfDiagonal).toFixed(2),
+    (20 + (30 - initialMeasuredX) * halfDiagonal).toFixed(4),
   );
   const localYDelta = (35 - initialMeasuredY) * halfDiagonal;
   const expectedLocalAfterY = {
-    x: Number((expectedLocalAfterX - localYDelta).toFixed(2)),
-    y: Number((expectedLocalAfterX + localYDelta).toFixed(2)),
+    x: Number((expectedLocalAfterX - localYDelta).toFixed(4)),
+    y: Number((expectedLocalAfterX + localYDelta).toFixed(4)),
   };
   const xPosition = page.getByRole("textbox", { name: "X-position" });
   const yPosition = page.getByRole("textbox", { name: "Y-position" });
-  await expect(xPosition).toHaveValue(`${initialMeasuredX.toFixed(2)}px`);
-  await expect(yPosition).toHaveValue(`${initialMeasuredY.toFixed(2)}px`);
+  await expect(xPosition).toHaveValue(String(Math.round(initialMeasuredX)));
+  await expect(yPosition).toHaveValue(String(Math.round(initialMeasuredY)));
 
   const beforePosition = await booleanMaskPixels(frame, 0, true, probes);
   expect(beforePosition.beforeX?.[3]).toBe(0);
@@ -399,8 +400,8 @@ test.fixme("Subtract creates an editable, transparent mask with undo and unique 
   expect(beforePosition.afterY?.[3]).toBeGreaterThan(0);
 
   await setInspectorValue(page, "X-position", "30");
-  await expect(xPosition).toHaveValue("30px");
-  await expect(yPosition).toHaveValue(`${initialMeasuredY.toFixed(2)}px`);
+  await expect(xPosition).toHaveValue("30");
+  await expect(yPosition).toHaveValue(String(Math.round(initialMeasuredY)));
   await expect
     .poll(async () =>
       svgSourceTag(
@@ -439,7 +440,7 @@ test.fixme("Subtract creates an editable, transparent mask with undo and unique 
   expect(afterX.afterY?.[3]).toBeGreaterThan(0);
 
   await setInspectorValue(page, "Y-position", "35");
-  await expect(xPosition).toHaveValue("30px");
+  await expect(xPosition).toHaveValue("30");
   await expectPositionReadback(yPosition, 35);
   await expect
     .poll(async () =>
@@ -497,8 +498,8 @@ test.fixme("Subtract creates an editable, transparent mask with undo and unique 
     )
     .toContain(`x="${expectedLocalAfterX}"`);
   const undoYContent = await designContent(page, designId, "index.html");
-  await expect(xPosition).toHaveValue("30px");
-  await expect(yPosition).toHaveValue(`${initialMeasuredY.toFixed(2)}px`);
+  await expect(xPosition).toHaveValue("30");
+  await expect(yPosition).toHaveValue(String(Math.round(initialMeasuredY)));
   const undoYOperand = svgSourceTag(
     undoYContent,
     'data-agent-native-node-id="cutter"',
@@ -528,8 +529,8 @@ test.fixme("Subtract creates an editable, transparent mask with undo and unique 
       ),
     )
     .toContain('x="20"');
-  await expect(xPosition).toHaveValue(`${initialMeasuredX.toFixed(2)}px`);
-  await expect(yPosition).toHaveValue(`${initialMeasuredY.toFixed(2)}px`);
+  await expect(xPosition).toHaveValue(String(Math.round(initialMeasuredX)));
+  await expect(yPosition).toHaveValue(String(Math.round(initialMeasuredY)));
   const undoXPixels = await booleanMaskPixels(frame, 0, true, probes);
   const undoXOperand = svgSourceTag(
     await designContent(page, designId, "index.html"),
@@ -598,9 +599,9 @@ test.fixme("Subtract creates an editable, transparent mask with undo and unique 
   await expect(
     layerRow(page, "Cutter")
       .first()
-      .locator('xpath=ancestor::*[@role="treeitem"][1]'),
+      .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
   ).toHaveAttribute("aria-selected", "true");
-  await expect(xPosition).toHaveValue("30px");
+  await expect(xPosition).toHaveValue("30");
   await expectPositionReadback(yPosition, 35);
   const redoneXYOperand = svgSourceTag(
     redoneXYContent,
@@ -626,10 +627,10 @@ test.fixme("Subtract creates an editable, transparent mask with undo and unique 
   await layerRow(page, "Cutter").first().click();
   await expect(
     page.locator('input[aria-label="W size in pixels" i]').last(),
-  ).toHaveValue("20px");
+  ).toHaveValue("20");
   await expect(
     page.locator('input[aria-label="X-position" i]').last(),
-  ).toHaveValue("30px");
+  ).toHaveValue("30");
   await expectPositionReadback(
     page.locator('input[aria-label="Y-position" i]').last(),
     35,
@@ -697,12 +698,22 @@ test.fixme("Subtract creates an editable, transparent mask with undo and unique 
   expect(roundedPixels.roundedCorner?.[3]).toBe(0);
   expect(roundedPixels.insideRoundedCorner?.[3]).toBeGreaterThanOrEqual(63);
   expect(roundedPixels.insideRoundedCorner?.[3]).toBeLessThanOrEqual(65);
-  const styledContent = await designContent(page, designId, "index.html");
-  expect(styledContent).toContain("border-radius: 13px");
-  expect(styledContent).toContain("--boolean-result-radius-x: 13px");
-  expect(styledContent).toContain("--boolean-result-radius-y: 13px");
-  expect(styledContent).toContain("opacity: 0.25");
-  expect(styledContent).toMatch(/transform:\s*rotate\(-45deg\)/);
+  const shortcutId = await shortcutRoot.getAttribute(
+    "data-agent-native-node-id",
+  );
+  if (!shortcutId) throw new Error("The shortcut Boolean has no node ID");
+  await expect(async () => {
+    const styledContent = await designContent(page, designId, "index.html");
+    const styledRoot = svgSourceTag(
+      styledContent,
+      `data-agent-native-node-id="${shortcutId}"`,
+    );
+    expect(styledRoot).toContain("border-radius: 13px");
+    expect(styledContent).toContain("--boolean-result-radius-x: 13px");
+    expect(styledContent).toContain("--boolean-result-radius-y: 13px");
+    expect(styledRoot).toContain("opacity: 0.25");
+    expect(styledRoot).toMatch(/transform:\s*rotate\(-45deg\)/);
+  }).toPass({ timeout: 15_000 });
 
   await layerRow(page, "Subtract").first().click();
   await expect(
@@ -737,7 +748,7 @@ test.fixme("Subtract creates an editable, transparent mask with undo and unique 
   const selectedLayerNodeIds = () =>
     page
       .locator(
-        '[role="treeitem"][aria-selected="true"] [data-layer-row-button][data-layer-node-id]',
+        '[role="treeitem"][aria-selected="true"][data-layer-row-button][data-layer-node-id]',
       )
       .evaluateAll((buttons) =>
         buttons.map((button) => button.getAttribute("data-layer-node-id")),

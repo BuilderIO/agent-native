@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { isAgentCaller } from "../../action-caller.js";
 import { defineAction } from "../../action.js";
 import {
   assertVersionedResourceAccess,
@@ -21,6 +22,12 @@ const schema = z.object({
 export default defineAction({
   description: "Create a reusable version-history snapshot for a resource.",
   schema,
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
+  mcpTool: "search",
   run: async (args, ctx) => {
     const actionCtx = ctx as VersionedResourceContext | undefined;
     const access = await assertVersionedResourceAccess(
@@ -83,7 +90,7 @@ function actorKindFromContext(
   ctx: VersionedResourceContext | undefined,
 ): HistoryActorKind {
   const caller = typeof ctx?.caller === "string" ? ctx.caller : "";
-  if (caller === "agent" || caller === "tool") {
+  if (isAgentCaller(caller)) {
     return "agent";
   }
   return ctx?.userEmail ? "human" : "system";

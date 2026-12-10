@@ -239,18 +239,18 @@ Chrome 扩展程序会为录制附加控制台和网络诊断信息，`save-brow
       ],
     },
     {
-      id: "recording_comments",
-      name: "recording_comments",
+      id: "agent_review_comments",
+      name: "agent_review_comments",
       note: "带线索的、带时间戳的评论",
       fields: [
         { name: "id", type: "id", pk: true },
-        { name: "recordingId", type: "id", fk: "recordings.id" },
+        { name: "resourceId", type: "id", fk: "recordings.id" },
         { name: "threadId", type: "id" },
-        { name: "parentId", type: "id", nullable: true },
+        { name: "parentCommentId", type: "id", nullable: true },
         { name: "authorEmail", type: "string" },
-        { name: "content", type: "string" },
-        { name: "videoTimestampMs", type: "int" },
-        { name: "resolved", type: "bool" },
+        { name: "body", type: "string" },
+        { name: "anchorJson", type: "json" },
+        { name: "status", type: "string" },
       ],
     },
     {
@@ -276,7 +276,7 @@ Chrome 扩展程序会为录制附加控制台和网络诊断信息，`save-brow
     { from: "spaces", to: "space_members", kind: "1-n", label: "拥有成员" },
     {
       from: "recordings",
-      to: "recording_comments",
+      to: "agent_review_comments",
       kind: "1-n",
       label: "拥有评论",
     },
@@ -368,7 +368,7 @@ Chrome 扩展程序会为录制附加控制台和网络诊断信息，`save-brow
     },
     {
       path: "server/routes/api/agent-context.json.get.ts",
-      note: "代理可读端点，此外还有 agent-transcript.json 和 agent-frame.jpg",
+      note: "代理可读端点，此外还有 agent-transcript.json、agent-frame.jpg 和 agent-frames.jpg",
     },
     {
       path: "server/lib/google-calendar-client.ts",

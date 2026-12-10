@@ -28,19 +28,84 @@
  * helpers (search for "// keep in sync" comments).
  */
 import { createCanvasGestureController } from "@agent-native/toolkit/canvas-interactions";
-import { originalPositionFor, TraceMap } from "@jridgewell/trace-mapping";
 
+import { editorChromePartStyles } from "../../../../.generated/bridge/editor-chrome-styles.generated";
+import {
+  COMPONENT_ID_ATTR,
+  COMPONENT_NAME_ATTR,
+  COMPONENT_PROP_PREFIX,
+  COMPONENT_REF_ATTR,
+  componentSelectionTone,
+} from "../../../../shared/component-model";
+import { designToolClipboardContent } from "../../../../shared/design-tool-markers";
+import {
+  isResponsiveExportImage,
+  prepareExportImageSource,
+} from "../../../../shared/export-image-source";
 import { relativePositionContainingBlockDirection } from "../../../../shared/relative-position-containing-block";
+import {
+  resolveSourceEquivalentSelector,
+  SOURCE_EQUIVALENT_SELECTOR_PREFIX,
+} from "../../../../shared/source-equivalent-selector";
 import {
   isAutoLayoutDisplay,
   marginHandlesApply,
 } from "../../../../shared/spacing-handle-rule";
+import {
+  isMovableSvgShapeTag,
+  parseSvgShapeTranslate,
+  svgShapeTranslateAfterMove,
+  type SvgLinearMap,
+} from "../../../../shared/svg-shape-offset";
+import { textBaselines } from "../../../../shared/text-baseline";
 import {
   INLINE_TEXT_TAGS,
   padsBox,
   paintsBox,
   TEXT_LAYER_TAGS,
 } from "../../../../shared/text-layer-rule";
+import {
+  mergeVisualLayersAtPoint,
+  visualLayerKindFor,
+  visualLayersOverlapping,
+} from "../../../../shared/visual-layers";
+import {
+  circularCornerRadius,
+  cornerRadiusFromDrag,
+  FULL_CORNER_RADIUS,
+  inwardDiagonalStep,
+  reachesFullCornerRadius,
+} from "../corner-radius";
+import {
+  angleFromDraggedEndpoint,
+  gradientLineEndpoints,
+  gradientStopHandlePoint,
+  gradientStopPoints,
+  stopPercentFromDraggedPoint,
+} from "../multi-screen/gradient-overlay-geometry";
+import {
+  clampHandleInwardReach,
+  CORNER_HIT_REACH_PX,
+  getCornerHitGeometry,
+  HANDLE_MAX_INWARD_FRACTION,
+  ROTATE_HIT_REACH_PX,
+  ROTATE_HANDLE_RADIUS,
+  topReachClearOfLabel,
+  watchOuterHandlePriority,
+} from "../multi-screen/handle-hit-zones";
+import { TEXT_FROM_DATA_ATTRIBUTE } from "./data-bound-text";
+import {
+  elementDebugProvenance,
+  frameworkDebugProvenance,
+  remapReactElementProvenance,
+  type FrameworkDebugProvenance,
+} from "./debug-provenance";
+import { NATIVE_EDITOR_VIEWPORT_CLIP_RULE } from "./native-region-export";
+import { serializeRuntimeLayerSnapshot as serializeSharedRuntimeLayerSnapshot } from "./runtime-layer-snapshot";
+import {
+  collectRuntimeSnapshotResources,
+  inlineRuntimeSnapshotResources,
+} from "./runtime-snapshot-resources";
 
 declare var __READ_ONLY__: boolean;
 declare var __TEXT_EDITING_ENABLED__: boolean;
@@ -774,7 +839,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       "data-agent-native-editor-chrome-host",
       "true",
     );
-    editorChromeHost.setAttribute("aria-hidden", "true");
+    var partStyles = document.createElement("style");
+    partStyles.setAttribute("data-agent-native-editor-part-styles", "");
+    partStyles.textContent = editorChromePartStyles;
+    editorChromeHost.appendChild(partStyles);
     syncEditorChromeHostStyle(editorChromeHost);
     (document.documentElement || document.body).appendChild(editorChromeHost);
     (window as any).__anEditorChromeBridgeHost = editorChromeHost;
@@ -797,7 +865,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
   }
 
-  function appendEditorChromeNode(node: HTMLElement): void {
+  function appendEditorChromeNode(
+    node: HTMLElement,
+    exposeToAccessibility = false,
+  ): void {
+    if (!exposeToAccessibility) node.setAttribute("aria-hidden", "true");
     if (editorChromeNodes.indexOf(node) === -1) {
       editorChromeNodes.push(node);
     }
@@ -948,14 +1020,20 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       '@property --agent-native-editor-chrome-line-scale{syntax:"<number>";inherits:false;initial-value:1}' +
       // A clipped root is a hidden viewport: the wheel reaches a live page in
       // Interact and moves nothing. Interact owns scrolling, so it is released.
-      "html:not([data-agent-native-interact]){overflow:clip}" +
-      '[data-agent-native-edit-overlay="selection"]{transition:border-width 150ms ease-out}' +
+      NATIVE_EDITOR_VIEWPORT_CLIP_RULE +
+      '[data-agent-native-edit-overlay="selection"]{transition:outline-width 150ms ease-out,outline-offset 150ms ease-out}' +
       '[data-agent-native-empty-text-editing="true"] [data-agent-native-edit-overlay="selection"]{display:none!important}' +
       "[data-agent-native-text-editing]{outline:none!important;outline-offset:0!important}" +
       "[data-agent-native-drawn-caret]{caret-color:transparent!important}" +
       "[data-agent-native-inspector-styling-range] ::selection{background:transparent!important}" +
-      "[data-agent-native-edge-handle],[data-agent-native-edit-handle],[data-agent-native-rotate-handle]{transition:width 150ms ease-out,height 150ms ease-out,border-width 150ms ease-out,top 150ms ease-out,bottom 150ms ease-out,left 150ms ease-out,right 150ms ease-out}" +
+      "[data-yield-outer-handles] :is([data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]){pointer-events:none!important}" +
+      "[data-agent-native-edit-handle],[data-agent-native-rotate-handle]{transition:width 150ms ease-out,height 150ms ease-out,border-width 150ms ease-out,top 150ms ease-out,bottom 150ms ease-out,left 150ms ease-out,right 150ms ease-out}" +
       "[data-agent-native-suppress-handle-transition] [data-agent-native-edge-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-edit-handle],[data-agent-native-suppress-handle-transition] [data-agent-native-rotate-handle]{transition:none!important}" +
+      // A selected line is its two ends: no box, no box handles.
+      "[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoint-segment]{display:none}" +
+      "[data-agent-native-line-endpoints]{outline-color:transparent!important}" +
+      "[data-agent-native-line-endpoints]>[data-agent-native-edge-handle],[data-agent-native-line-endpoints]>[data-agent-native-edit-handle],[data-agent-native-line-endpoints]>[data-agent-native-rotate-handle],[data-agent-native-line-endpoints]>[data-agent-native-radius-handle]{display:none!important}" +
+      "[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-handle],[data-agent-native-line-endpoints]>[data-agent-native-line-endpoint-segment]{display:block}" +
       // guard:allow-raw-color — renders inside the design document, which has no app theme tokens.
       '[data-agent-native-runtime-locked="true"]{outline:1px dashed rgba(148,163,184,0.9)!important;outline-offset:0!important;cursor:not-allowed!important}' +
       "[data-agent-native-spacing-line]{position:absolute;display:none;pointer-events:none;border-radius:999px}" +
@@ -1469,444 +1547,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       sourceDocumentProvenanceSnapshot;
   }
 
-  var PROVENANCE_NOISE_SEGMENTS: Record<string, true> = {
-    node_modules: true,
-    dist: true,
-    build: true,
-    ".next": true,
-    public: true,
-    ".vite": true,
-  };
-
-  var PROVENANCE_REACT_RUNTIME_MODULE_RE =
-    /^(?:react|(?:react[-_])?jsx(?:-dev)?-runtime)(?:\.development|\.production(?:\.min)?)?\.(?:m?js|cjs)$/;
-  var PROVENANCE_VITE_DEPS_SEGMENT_RE = /^deps(?:_|$)/;
-
-  function isProvenanceNoisePath(
-    path: string,
-    localServedOutput: boolean,
-  ): boolean {
-    var segments = path.split("/");
-    for (var i = 0; i < segments.length - 1; i += 1) {
-      if (
-        PROVENANCE_VITE_DEPS_SEGMENT_RE.test(segments[i]!) &&
-        PROVENANCE_REACT_RUNTIME_MODULE_RE.test(segments[i + 1]!)
-      ) {
-        return true;
-      }
-    }
-    for (var i = 0; i < segments.length; i += 1) {
-      var segment = segments[i]!;
-      if (localServedOutput && (segment === "dist" || segment === "build")) {
-        continue;
-      }
-      if (PROVENANCE_NOISE_SEGMENTS[segment]) return true;
-      if (segment === "_next" && segments[i + 1] === "static") return true;
-    }
-    return false;
-  }
-
-  function resolveProvenanceFrameUrl(rawUrl: string): {
-    sourceFile: string;
-    servedUrl?: string;
-    localServedOutput: boolean;
-  } | null {
-    if (rawUrl.indexOf("webpack-internal:///") === 0) {
-      var webpackPath = rawUrl
-        .slice("webpack-internal:///".length)
-        .replace(/^\.\//, "");
-      return webpackPath
-        ? { sourceFile: webpackPath, localServedOutput: false }
-        : null;
-    }
-    try {
-      var baseUrl =
-        typeof document !== "undefined" ? document.baseURI : undefined;
-      var url = baseUrl ? new URL(rawUrl, baseUrl) : new URL(rawUrl);
-      var path = decodeURIComponent(url.pathname);
-      var localServedOutput = path.indexOf("/@fs/") === 0;
-      if (path.indexOf("/@fs/") === 0) {
-        path = path.slice("/@fs".length);
-      } else if (url.protocol !== "file:") {
-        path = path.replace(/^\/+/, "");
-      }
-      return path
-        ? {
-            sourceFile: path,
-            servedUrl: url.href,
-            localServedOutput: localServedOutput,
-          }
-        : null;
-    } catch (_error) {
-      // coercion-ok: malformed stack URLs have no source location.
-      return null;
-    }
-  }
-
-  var PROVENANCE_STACK_FRAME_RE =
-    /^\s*at\s+(?:([^\s(]+)\s+\()?([^()\s][^()]*?):(\d+):(\d+)\)?\s*$/;
-
-  function parseProvenanceStackFrame(lineText: string): {
-    sourceFile: string;
-    line: number;
-    column: number;
-    functionName?: string;
-    servedUrl?: string;
-    localServedOutput: boolean;
-  } | null {
-    var match = PROVENANCE_STACK_FRAME_RE.exec(lineText);
-    if (!match) return null;
-    var resolved = resolveProvenanceFrameUrl(match[2]!);
-    if (!resolved) return null;
-    if (
-      isProvenanceNoisePath(resolved.sourceFile, resolved.localServedOutput)
-    ) {
-      return null;
-    }
-    var line = parseInt(match[3]!, 10);
-    var column = parseInt(match[4]!, 10);
-    if (!isFinite(line) || !isFinite(column)) return null;
-    return {
-      sourceFile: resolved.sourceFile,
-      line: line,
-      column: column,
-      functionName: match[1] || undefined,
-      servedUrl: resolved.servedUrl,
-      localServedOutput: resolved.localServedOutput,
-    };
-  }
-
-  function fiberDebugLocation(fiber: any): {
-    sourceFile: string;
-    line: number;
-    column?: number;
-    functionName?: string;
-    structured: boolean;
-    servedUrl?: string;
-  } | null {
-    var source =
-      fiber._debugSource ||
-      (fiber._debugInfo && fiber._debugInfo.source) ||
-      (fiber.stateNode && fiber.stateNode._debugSource) ||
-      (fiber.elementType && fiber.elementType._debugSource);
-    if (source && source.fileName) {
-      return {
-        sourceFile: source.fileName,
-        line: source.lineNumber,
-        column: source.columnNumber,
-        structured: true,
-      };
-    }
-    var stack =
-      (fiber._debugStack && fiber._debugStack.stack) ||
-      (fiber._debugInfo && fiber._debugInfo.stack) ||
-      (fiber.stateNode &&
-        fiber.stateNode._debugStack &&
-        fiber.stateNode._debugStack.stack);
-    if (!stack) return null;
-    var lines = String(stack).split("\n");
-    for (var index = 0; index < lines.length; index += 1) {
-      var parsed = parseProvenanceStackFrame(lines[index]!);
-      if (parsed) {
-        return {
-          sourceFile: parsed.sourceFile,
-          line: parsed.line,
-          column: parsed.column,
-          functionName: parsed.functionName,
-          structured: false,
-          servedUrl: parsed.servedUrl,
-        };
-      }
-    }
-    return null;
-  }
-
-  type FrameworkDebugProvenance = {
-    framework?: "html" | "react" | "vue" | "svelte" | "angular" | "lwc";
-    sourceFile?: string;
-    line?: number;
-    column?: number;
-    component?: string;
-    ownerSourceFile?: string;
-    ownerLine?: number;
-    ownerColumn?: number;
-    ownerComponentName?: string;
-    ownerKey?: string;
-    method?:
-      | "data-attribute"
-      | "debug-source"
-      | "debug-stack"
-      | "debug-stack-remapped"
-      | "vue-inspector"
-      | "svelte-meta";
-    ownerMethod?: "debug-source" | "debug-stack" | "debug-stack-remapped";
-    unavailableReason?: "not-framework" | "no-debug-info";
-  };
-
-  function parentElementOrShadowHost(node: any): Element | null {
-    if (!node) return null;
-    if (node.parentElement) return node.parentElement;
-    if (typeof node.getRootNode !== "function") return null;
-    var rootNode = node.getRootNode();
-    var isShadowRoot =
-      rootNode &&
-      typeof rootNode.host !== "undefined" &&
-      typeof rootNode.mode === "string";
-    return isShadowRoot && rootNode.host ? rootNode.host : null;
-  }
-
-  var reactDebugProvenanceCache =
-    typeof WeakMap !== "undefined"
-      ? new WeakMap<Element, FrameworkDebugProvenance>()
-      : null;
-
-  var REACT_FIBER_KEY_PREFIXES = [
-    "__reactFiber$",
-    "__reactInternalInstance$",
-    "__reactInternalFiberCurrent$",
-    "__reactInternalFiber$",
-  ];
-
-  function reactFiberOf(el: Element): any {
-    var keys = Object.getOwnPropertyNames(el);
-    var fallback = null;
-    for (var i = 0; i < keys.length; i += 1) {
-      for (var j = 0; j < REACT_FIBER_KEY_PREFIXES.length; j += 1) {
-        if (keys[i]!.indexOf(REACT_FIBER_KEY_PREFIXES[j]!) === 0) {
-          var fiber = (el as unknown as Record<string, any>)[keys[i]!];
-          if (!fallback) fallback = fiber;
-          if (fiber && fiber._debugSource) return fiber;
-        }
-      }
-    }
-    return fallback;
-  }
-
-  function reactDebugProvenance(el: Element): FrameworkDebugProvenance {
-    var cached = reactDebugProvenanceCache?.get(el);
-    if (
-      cached !== undefined &&
-      (cached.method === "debug-source" ||
-        cached.method === "debug-stack-remapped")
-    ) {
-      return cached;
-    }
-    var leafFiber = reactFiberOf(el);
-    if (!leafFiber) return { unavailableReason: "not-framework" };
-
-    var elementLocation = fiberDebugLocation(leafFiber);
-    var componentFiber: any = null;
-    var fiber = leafFiber.return || leafFiber.parent || leafFiber._debugOwner;
-    for (var depth = 0; fiber && depth < 12; depth += 1) {
-      if (!componentFiber && typeof fiber.type === "function") {
-        componentFiber = fiber;
-      }
-      if (componentFiber) break;
-      fiber = fiber.return || fiber.parent || fiber._debugOwner;
-    }
-    if (!elementLocation) {
-      return { framework: "react", unavailableReason: "no-debug-info" };
-    }
-
-    var componentName =
-      (componentFiber &&
-        componentFiber.type &&
-        (componentFiber.type.displayName || componentFiber.type.name)) ||
-      elementLocation.functionName ||
-      elementLocation.sourceFile.split("/").pop()?.split(".")[0] ||
-      undefined;
-    var provenance: FrameworkDebugProvenance = {
-      framework: "react",
-      sourceFile: elementLocation.sourceFile,
-      line: elementLocation.line,
-      column: elementLocation.column,
-      component: componentName,
-      method: elementLocation.structured ? "debug-source" : "debug-stack",
-    };
-    if (componentFiber) {
-      var ownerLocation = fiberDebugLocation(componentFiber);
-      if (ownerLocation) {
-        provenance.ownerSourceFile = ownerLocation.sourceFile;
-        provenance.ownerLine = ownerLocation.line;
-        provenance.ownerColumn = ownerLocation.column;
-        provenance.ownerComponentName = componentName;
-        provenance.ownerMethod = ownerLocation.structured
-          ? "debug-source"
-          : "debug-stack";
-      }
-      if (typeof componentFiber.key === "string" && componentFiber.key) {
-        provenance.ownerKey = componentFiber.key;
-      }
-    }
-    reactDebugProvenanceCache?.set(el, provenance);
-    return provenance;
-  }
-
-  var sourceMapPromiseCache =
-    typeof Map !== "undefined" ? new Map<string, Promise<any>>() : null;
-
-  function unavailableProvenanceValue(): null {
-    return null;
-  }
-
-  function sourceMapRequestFailure(_error: unknown): null {
-    return unavailableProvenanceValue();
-  }
-
-  function sourceMapUrlForFrame(servedUrl: string | undefined): string | null {
-    if (!servedUrl) return null;
-    try {
-      var baseUrl =
-        typeof document !== "undefined" ? document.baseURI : undefined;
-      var url = baseUrl ? new URL(servedUrl, baseUrl) : new URL(servedUrl);
-      if (url.protocol !== "http:" && url.protocol !== "https:") return null;
-      url.pathname = url.pathname + ".map";
-      return url.href;
-    } catch (_error) {
-      // coercion-ok: a non-URL stack source has no fetchable source map.
-      return unavailableProvenanceValue();
-    }
-  }
-
-  function loadProvenanceSourceMap(
-    servedUrl: string | undefined,
-  ): Promise<any> {
-    var mapUrl = sourceMapUrlForFrame(servedUrl);
-    if (!mapUrl) return Promise.resolve(null);
-    var cached = sourceMapPromiseCache?.get(mapUrl);
-    if (cached) return cached;
-    var request = fetch(mapUrl, { credentials: "same-origin" })
-      .then(function (response) {
-        return response.ok ? response.json() : null;
-      })
-      .catch(sourceMapRequestFailure);
-    sourceMapPromiseCache?.set(mapUrl, request);
-    return request;
-  }
-
-  function sourceFileFromSourceMap(
-    source: unknown,
-    mapUrl: string,
-    sourceRoot: unknown,
-  ): string | null {
-    if (typeof source !== "string" || !source) return null;
-    try {
-      var base =
-        typeof sourceRoot === "string" && sourceRoot
-          ? new URL(sourceRoot, mapUrl)
-          : new URL(".", mapUrl);
-      var sourceUrl = new URL(source, base);
-      return resolveProvenanceFrameUrl(sourceUrl.href)?.sourceFile || null;
-    } catch (_error) {
-      // coercion-ok: an invalid map source is an unavailable authored path.
-      return unavailableProvenanceValue();
-    }
-  }
-
-  function traceMappedProvenanceLocation(
-    location: ReturnType<typeof fiberDebugLocation>,
-    map: any,
-    mapUrl: string,
-  ): any {
-    if (!location || !map || typeof map !== "object") return null;
-    try {
-      var original = originalPositionFor(new TraceMap(map), {
-        line: location.line,
-        column: Math.max(0, Number(location.column || 1) - 1),
-      });
-      if (
-        !original ||
-        typeof original.source !== "string" ||
-        !Number.isFinite(original.line) ||
-        !Number.isFinite(original.column)
-      ) {
-        return null;
-      }
-      var sourceFile = sourceFileFromSourceMap(
-        original.source,
-        mapUrl,
-        map.sourceRoot,
-      );
-      if (!sourceFile) return null;
-      return {
-        sourceFile: sourceFile,
-        line: original.line,
-        column: original.column + 1,
-        functionName: original.name || location.functionName,
-        structured: false,
-        servedUrl: undefined,
-      };
-    } catch (_error) {
-      // coercion-ok: malformed source maps remain a transformed location.
-      return unavailableProvenanceValue();
-    }
-  }
-
-  function remapProvenanceLocation(
-    location: ReturnType<typeof fiberDebugLocation>,
-  ): Promise<any> {
-    if (!location || location.structured || !location.servedUrl) {
-      return Promise.resolve(null);
-    }
-    var mapUrl = sourceMapUrlForFrame(location.servedUrl);
-    if (!mapUrl) return Promise.resolve(null);
-    return loadProvenanceSourceMap(location.servedUrl).then(function (map) {
-      return traceMappedProvenanceLocation(location, map, mapUrl);
-    });
-  }
-
-  function remapReactElementProvenance(
-    el: Element,
-    provenance: FrameworkDebugProvenance,
-  ): Promise<FrameworkDebugProvenance | null> {
-    if (
-      provenance.framework !== "react" ||
-      (!provenance.sourceFile && !provenance.ownerSourceFile)
-    ) {
-      return Promise.resolve(null);
-    }
-    var leafFiber = reactFiberOf(el);
-    if (!leafFiber) return Promise.resolve(null);
-    var leafLocation = fiberDebugLocation(leafFiber);
-    var componentFiber: any = null;
-    var fiber = leafFiber.return || leafFiber.parent || leafFiber._debugOwner;
-    for (var depth = 0; fiber && depth < 12; depth += 1) {
-      if (typeof fiber.type === "function") {
-        componentFiber = fiber;
-        break;
-      }
-      fiber = fiber.return || fiber.parent || fiber._debugOwner;
-    }
-    var ownerLocation = componentFiber
-      ? fiberDebugLocation(componentFiber)
-      : null;
-    return Promise.all([
-      provenance.method === "debug-stack"
-        ? remapProvenanceLocation(leafLocation)
-        : Promise.resolve(null),
-      provenance.ownerMethod === "debug-stack"
-        ? remapProvenanceLocation(ownerLocation)
-        : Promise.resolve(null),
-    ]).then(function ([mappedLeaf, mappedOwner]) {
-      if (!mappedLeaf && !mappedOwner) return null;
-      var next = { ...provenance };
-      if (mappedLeaf) {
-        next.sourceFile = mappedLeaf.sourceFile;
-        next.line = mappedLeaf.line;
-        next.column = mappedLeaf.column;
-        next.method = "debug-stack-remapped";
-      }
-      if (mappedOwner) {
-        next.ownerSourceFile = mappedOwner.sourceFile;
-        next.ownerLine = mappedOwner.line;
-        next.ownerColumn = mappedOwner.column;
-        next.ownerMethod = "debug-stack-remapped";
-      }
-      reactDebugProvenanceCache?.set(el, next);
-      return next;
-    });
-  }
-
   function remapReactDocumentProvenance(): void {
     if (!runtimeLayerSnapshotEnabled || !document.body) return;
     var elements = Array.prototype.slice.call(
@@ -1929,219 +1569,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     });
   }
 
-  function parseFrameworkDataLoc(
-    value: string,
-  ): { sourceFile: string; line: number; column?: number } | null {
-    var lastColon = value.lastIndexOf(":");
-    if (lastColon < 0) return null;
-    var lastPart = value.slice(lastColon + 1);
-    if (!/^\d+$/.test(lastPart)) return null;
-    var beforeLast = value.slice(0, lastColon);
-    var previousColon = beforeLast.lastIndexOf(":");
-    var previousPart =
-      previousColon >= 0 ? beforeLast.slice(previousColon + 1) : "";
-    var hasColumn = /^\d+$/.test(previousPart);
-    var sourceFile = (
-      hasColumn ? beforeLast.slice(0, previousColon) : beforeLast
-    ).trim();
-    var line = parseInt(hasColumn ? previousPart : lastPart, 10);
-    var column = hasColumn ? parseInt(lastPart, 10) : undefined;
-    if (!sourceFile || !isFinite(line)) return null;
-    if (column !== undefined && !isFinite(column)) return null;
-    return { sourceFile: sourceFile, line: line, column: column };
-  }
-
-  function vueDebugProvenance(el: Element): FrameworkDebugProvenance | null {
-    var node: any = el;
-    var sawVue = false;
-    for (var depth = 0; node && depth < 8; depth += 1) {
-      var vnode = node.__vnode;
-      var component = node.__vueParentComponent;
-      if (vnode || component) sawVue = true;
-      var inspector =
-        vnode && vnode.props && typeof vnode.props.__v_inspector === "string"
-          ? vnode.props.__v_inspector
-          : null;
-      if (inspector) {
-        var parsed = parseFrameworkDataLoc(inspector);
-        if (parsed) {
-          var componentType =
-            (component && component.type) || (vnode && vnode.type);
-          return {
-            framework: "vue",
-            sourceFile: parsed.sourceFile,
-            line: parsed.line,
-            column: parsed.column,
-            component:
-              componentType &&
-              (componentType.name ||
-                componentType.__name ||
-                componentType.displayName),
-            method: "vue-inspector",
-          };
-        }
-      }
-      node = parentElementOrShadowHost(node);
-    }
-    return sawVue
-      ? { framework: "vue", unavailableReason: "no-debug-info" }
-      : null;
-  }
-
-  function svelteDebugProvenance(el: Element): FrameworkDebugProvenance | null {
-    var node: any = el;
-    var sawSvelte = false;
-    for (var depth = 0; node && depth < 8; depth += 1) {
-      var meta = node.__svelte_meta;
-      if (meta) sawSvelte = true;
-      var loc = meta && meta.loc;
-      var sourceFile = loc && (loc.file || loc.filename);
-      var line = loc && Number(loc.line);
-      var column = loc && Number(loc.column);
-      if (sourceFile && isFinite(line)) {
-        return {
-          framework: "svelte",
-          sourceFile: String(sourceFile),
-          line: line,
-          column: isFinite(column) ? column : undefined,
-          component:
-            typeof meta.component === "string"
-              ? meta.component
-              : typeof meta.name === "string"
-                ? meta.name
-                : undefined,
-          method: "svelte-meta",
-        };
-      }
-      node = parentElementOrShadowHost(node);
-    }
-    return sawSvelte
-      ? { framework: "svelte", unavailableReason: "no-debug-info" }
-      : null;
-  }
-
-  function knownUnlocatedFramework(
-    el: Element,
-  ): FrameworkDebugProvenance | null {
-    var node: any = el;
-    for (var depth = 0; node && depth < 8; depth += 1) {
-      if (node.getAttribute && node.attributes) {
-        var tagName =
-          typeof node.tagName === "string" ? node.tagName.toLowerCase() : "";
-        if (
-          node.hasAttribute("ng-version") ||
-          Array.prototype.some.call(node.attributes, function (attribute) {
-            return /^_ng(?:content|host)-/i.test(attribute.name);
-          })
-        ) {
-          return { framework: "angular", unavailableReason: "no-debug-info" };
-        }
-        if (
-          tagName.indexOf("lightning-") === 0 ||
-          Array.prototype.some.call(node.attributes, function (attribute) {
-            return /^lwc-[a-z0-9]+(?:-host)?$/i.test(attribute.name);
-          })
-        ) {
-          return { framework: "lwc", unavailableReason: "no-debug-info" };
-        }
-      }
-      node = parentElementOrShadowHost(node);
-    }
-    return null;
-  }
-
-  function frameworkDebugProvenance(el: Element): FrameworkDebugProvenance {
-    var react = reactDebugProvenance(el);
-    if (react.sourceFile || react.unavailableReason === "no-debug-info") {
-      return react;
-    }
-    var vue = vueDebugProvenance(el);
-    if (vue) return vue;
-    var svelte = svelteDebugProvenance(el);
-    if (svelte) return svelte;
-    var knownUnlocated = knownUnlocatedFramework(el);
-    if (knownUnlocated) return knownUnlocated;
-    return { unavailableReason: "not-framework" };
-  }
-
-  function explicitDebugProvenance(
-    el: Element,
-  ): FrameworkDebugProvenance | null {
-    var node: any = el;
-    var sourceNode: any = null;
-    for (var depth = 0; node && depth < 8; depth += 1) {
-      if (
-        node.getAttribute &&
-        (node.getAttribute("data-source-file") || node.getAttribute("data-loc"))
-      ) {
-        sourceNode = node;
-        break;
-      }
-      node = parentElementOrShadowHost(node);
-    }
-    if (!sourceNode) return null;
-
-    var sourceFile = sourceNode.getAttribute("data-source-file");
-    var lineText = sourceNode.getAttribute("data-source-line");
-    var columnText = sourceNode.getAttribute("data-source-column");
-    var dataLoc = sourceNode.getAttribute("data-loc");
-    if (!sourceFile && dataLoc) {
-      var parsed = parseFrameworkDataLoc(dataLoc);
-      if (parsed) {
-        sourceFile = parsed.sourceFile;
-        lineText = String(parsed.line);
-        columnText = parsed.column !== undefined ? String(parsed.column) : null;
-      }
-    }
-    if (!sourceFile) return null;
-
-    var line = lineText ? parseInt(lineText, 10) : undefined;
-    var column = columnText ? parseInt(columnText, 10) : undefined;
-    var declaredFramework = sourceNode.getAttribute("data-source-framework");
-    var declaredMethod = sourceNode.getAttribute("data-source-method");
-    return {
-      framework:
-        declaredFramework === "react" ||
-        declaredFramework === "vue" ||
-        declaredFramework === "svelte" ||
-        declaredFramework === "angular" ||
-        declaredFramework === "lwc" ||
-        declaredFramework === "html"
-          ? declaredFramework
-          : "html",
-      sourceFile: sourceFile,
-      line: line !== undefined && isFinite(line) ? line : undefined,
-      column: column !== undefined && isFinite(column) ? column : undefined,
-      component: sourceNode.getAttribute("data-component-name") || undefined,
-      method:
-        declaredMethod === "debug-source" ||
-        declaredMethod === "debug-stack" ||
-        declaredMethod === "debug-stack-remapped" ||
-        declaredMethod === "vue-inspector" ||
-        declaredMethod === "svelte-meta"
-          ? declaredMethod
-          : "data-attribute",
-    };
-  }
-
-  function elementDebugProvenance(el: Element): FrameworkDebugProvenance {
-    var framework = frameworkDebugProvenance(el);
-    var explicit = explicitDebugProvenance(el);
-    if (!explicit) return framework;
-
-    explicit.framework =
-      explicit.framework === "html" && framework.framework
-        ? framework.framework
-        : explicit.framework;
-    explicit.ownerSourceFile = framework.ownerSourceFile;
-    explicit.ownerLine = framework.ownerLine;
-    explicit.ownerColumn = framework.ownerColumn;
-    explicit.ownerComponentName = framework.ownerComponentName;
-    explicit.ownerMethod = framework.ownerMethod;
-    explicit.ownerKey = framework.ownerKey;
-    return explicit;
-  }
-
   var runtimeLayerSnapshotTimer: number | null = null;
   var runtimeLayerSnapshotMaxTimer: number | null = null;
   var runtimeLayerSnapshotReservationRequestId = 0;
@@ -2153,8 +1580,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var runtimeLayerSnapshotPendingPostReadinessRequestId: number | null = null;
   var lastRuntimeLayerSnapshotHtml = "";
   var lastRuntimeLayerSnapshotReservationToken = "";
+  var runtimeLayerSnapshotImageSources = new WeakMap<
+    HTMLImageElement,
+    string
+  >();
   var runtimeDocumentId =
     "runtime-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+
+  function runtimeLayerImageSource(image: HTMLImageElement): string {
+    return image.currentSrc || image.src || "";
+  }
 
   function runtimeLayerHash(value: string): string {
     var hash = 0x811c9dc5;
@@ -2233,859 +1668,113 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   function serializeRuntimeLayerSnapshot(
     excludedRoot?: Element,
+    preparedImageSources?: Map<HTMLImageElement, HTMLImageElement>,
+    unavailableImageSources?: Set<HTMLImageElement>,
   ):
     | { ok: true; html: string; nodeCount: number; documentId: string }
     | { ok: false; reason: "snapshot-unavailable" | "snapshot-too-large" } {
-    if (!document.body) return { ok: false, reason: "snapshot-unavailable" };
-    var snapshotFailures: string[] = [];
-
-    function cloneRuntimeStylesheet(
-      sourceNode: HTMLStyleElement | HTMLLinkElement,
-      cloneNode: Element,
-    ): Element {
-      try {
-        if (!sourceNode.sheet) throw new Error("stylesheet unavailable");
-        var cssText = Array.from(sourceNode.sheet.cssRules, function (rule) {
-          return rule.cssText;
-        }).join("\n");
-        if (sourceNode instanceof HTMLStyleElement) {
-          (cloneNode as HTMLStyleElement).textContent = cssText;
-          return cloneNode;
-        }
-        var style = document.createElement("style");
-        Array.from(cloneNode.attributes).forEach(function (attribute) {
-          if (
-            !/^(?:href|rel|crossorigin|integrity|referrerpolicy|fetchpriority|as)$/i.test(
-              attribute.name,
-            )
-          ) {
-            style.setAttribute(attribute.name, attribute.value);
-          }
-        });
-        style.setAttribute(
-          "data-agent-native-stylesheet-base",
-          sourceNode.href,
-        );
-        style.textContent = cssText;
-        return style;
-      } catch {
-        if (!snapshotFailures.includes("stylesheet-cssom-unavailable")) {
-          snapshotFailures.push("stylesheet-cssom-unavailable");
-        }
-        return cloneNode;
-      }
-    }
-
-    var sourceNodes = Array.prototype.slice.call(
-      document.body.querySelectorAll("*"),
-    ) as Element[];
-    var cloneBody = document.body.cloneNode(true) as HTMLElement;
-    var cloneNodes = Array.prototype.slice.call(
-      cloneBody.querySelectorAll("*"),
-    ) as Element[];
-    var nodeCount = 0;
-    for (
-      var index = 0;
-      index < sourceNodes.length && index < cloneNodes.length;
-      index += 1
-    ) {
-      var sourceNode = sourceNodes[index];
-      var cloneNode = cloneNodes[index];
-      var sourceIsStylesheet =
-        sourceNode instanceof HTMLStyleElement ||
-        (sourceNode instanceof HTMLLinkElement &&
-          sourceNode.relList.contains("stylesheet"));
-      if (
-        excludedRoot?.contains(sourceNode) ||
-        (!isRuntimeLayerVisualNode(sourceNode) && !sourceIsStylesheet)
-      ) {
-        cloneNode.setAttribute("data-an-runtime-layer-remove", "true");
-        continue;
-      }
-      if (!isRuntimeLayerVisualNode(sourceNode)) {
-        if (
-          sourceNode instanceof HTMLStyleElement ||
-          sourceNode instanceof HTMLLinkElement
-        ) {
-          var clonedStylesheet = cloneRuntimeStylesheet(sourceNode, cloneNode);
-          if (clonedStylesheet !== cloneNode)
-            cloneNode.replaceWith(clonedStylesheet);
-        }
-        continue;
-      }
-      var runtimeNodeId = ensureRuntimeLayerNodeId(sourceNode);
-      cloneNode.setAttribute("data-agent-native-node-id", runtimeNodeId);
-      cloneNode.removeAttribute("data-agent-native-runtime-locked");
-      if (
-        sourceNode instanceof HTMLInputElement &&
-        cloneNode instanceof HTMLInputElement
-      ) {
-        if (sourceNode.type === "file") {
-          if (sourceNode.files?.length) {
-            snapshotFailures.push("form-state-unavailable");
-          }
-        } else if (sourceNode.type !== "hidden") {
-          var inputValue =
-            sourceNode.type === "password"
-              ? "x".repeat(sourceNode.value.length)
-              : sourceNode.value;
-          cloneNode.setAttribute("value", inputValue);
-          if (sourceNode.checked) cloneNode.setAttribute("checked", "");
-          else cloneNode.removeAttribute("checked");
-          if (sourceNode.indeterminate) {
-            snapshotFailures.push("form-state-unavailable");
-          }
-        }
-      } else if (
-        sourceNode instanceof HTMLTextAreaElement &&
-        cloneNode instanceof HTMLTextAreaElement
-      ) {
-        cloneNode.textContent = sourceNode.value;
-      } else if (
-        sourceNode instanceof HTMLOptionElement &&
-        cloneNode instanceof HTMLOptionElement
-      ) {
-        if (sourceNode.selected) cloneNode.setAttribute("selected", "");
-        else cloneNode.removeAttribute("selected");
-      }
-      if (
-        sourceNode instanceof HTMLVideoElement ||
-        (sourceNode instanceof HTMLAudioElement && sourceNode.controls)
-      ) {
-        snapshotFailures.push("visual-media");
-      }
-      if (sourceNode instanceof HTMLCanvasElement) {
-        snapshotFailures.push("canvas-unavailable");
-      }
-      if (sourceNode instanceof HTMLIFrameElement) {
-        snapshotFailures.push("embedded-document-unavailable");
-      }
-      if (sourceNode.localName === "foreignobject") {
-        snapshotFailures.push("foreign-object-unavailable");
-      }
-      if (
-        sourceNode instanceof HTMLImageElement &&
-        cloneNode instanceof HTMLImageElement
-      ) {
-        if (sourceNode.currentSrc) {
-          cloneNode.setAttribute("src", sourceNode.currentSrc);
-        }
-        cloneNode.removeAttribute("srcset");
-      }
-      var provenance = elementDebugProvenance(sourceNode);
-      if (provenance.sourceFile) {
-        if (provenance.framework) {
-          cloneNode.setAttribute("data-source-framework", provenance.framework);
-        }
-        cloneNode.setAttribute("data-source-file", provenance.sourceFile);
-        cloneNode.setAttribute("data-source-line", String(provenance.line));
-        if (provenance.method) {
-          cloneNode.setAttribute("data-source-method", provenance.method);
-        }
-        if (provenance.column) {
-          cloneNode.setAttribute(
-            "data-source-column",
-            String(provenance.column),
+    var snapshot = serializeSharedRuntimeLayerSnapshot(
+      {
+        isVisualNode: isRuntimeLayerVisualNode,
+        nodeIdFor: ensureRuntimeLayerNodeId,
+        isBridgeHeadStyle: function (style) {
+          return (
+            style.hasAttribute("data-agent-native-editor-chrome-style") ||
+            style.hasAttribute("data-agent-native-runtime-state-previews") ||
+            style.hasAttribute("data-agent-native-editing-safety-style") ||
+            style.hasAttribute("data-agent-native-animations-paused")
           );
-        }
-        if (provenance.component) {
-          cloneNode.setAttribute("data-component-name", provenance.component);
-        }
-        var runtimeComponent = runtimeComponentIdentityForElement(
-          sourceNode,
-          provenance,
-          runtimeNodeId,
-        );
-        if (runtimeComponent) {
-          cloneNode.setAttribute(
-            "data-agent-native-runtime-component-id",
-            runtimeComponent.componentId,
-          );
-          cloneNode.setAttribute(
-            "data-agent-native-runtime-instance-id",
-            runtimeComponent.instanceId,
-          );
-          cloneNode.setAttribute(
-            "data-agent-native-runtime-component-capability",
-            runtimeComponent.writeCapability,
-          );
-        }
-        if (provenance.ownerSourceFile) {
-          cloneNode.setAttribute(
-            "data-source-owner-file",
-            provenance.ownerSourceFile,
-          );
-          cloneNode.setAttribute(
-            "data-source-owner-line",
-            String(provenance.ownerLine),
-          );
-          if (provenance.ownerColumn) {
-            cloneNode.setAttribute(
-              "data-source-owner-column",
-              String(provenance.ownerColumn),
+        },
+        decorateClone: function (source, clone, nodeId) {
+          var provenance = elementDebugProvenance(source);
+          if (provenance.sourceFile) {
+            if (provenance.framework) {
+              clone.setAttribute("data-source-framework", provenance.framework);
+            }
+            clone.setAttribute("data-source-file", provenance.sourceFile);
+            clone.setAttribute("data-source-line", String(provenance.line));
+            if (provenance.method) {
+              clone.setAttribute("data-source-method", provenance.method);
+            }
+            if (provenance.column) {
+              clone.setAttribute(
+                "data-source-column",
+                String(provenance.column),
+              );
+            }
+            if (provenance.component) {
+              clone.setAttribute("data-component-name", provenance.component);
+            }
+            var runtimeComponent = runtimeComponentIdentityForElement(
+              source,
+              provenance,
+              nodeId,
+            );
+            if (runtimeComponent) {
+              clone.setAttribute(
+                "data-agent-native-runtime-component-id",
+                runtimeComponent.componentId,
+              );
+              clone.setAttribute(
+                "data-agent-native-runtime-instance-id",
+                runtimeComponent.instanceId,
+              );
+              clone.setAttribute(
+                "data-agent-native-runtime-component-capability",
+                runtimeComponent.writeCapability,
+              );
+            }
+            if (provenance.ownerSourceFile) {
+              clone.setAttribute(
+                "data-source-owner-file",
+                provenance.ownerSourceFile,
+              );
+              clone.setAttribute(
+                "data-source-owner-line",
+                String(provenance.ownerLine),
+              );
+              if (provenance.ownerColumn) {
+                clone.setAttribute(
+                  "data-source-owner-column",
+                  String(provenance.ownerColumn),
+                );
+              }
+              if (provenance.ownerComponentName) {
+                clone.setAttribute(
+                  "data-source-owner-component",
+                  provenance.ownerComponentName,
+                );
+              }
+              if (provenance.ownerMethod) {
+                clone.setAttribute(
+                  "data-source-owner-method",
+                  provenance.ownerMethod,
+                );
+              }
+            }
+            if (provenance.ownerKey) {
+              clone.setAttribute("data-source-owner-key", provenance.ownerKey);
+            }
+          } else if (provenance.unavailableReason) {
+            clone.setAttribute(
+              "data-source-unavailable",
+              provenance.unavailableReason,
             );
           }
-          if (provenance.ownerComponentName) {
-            cloneNode.setAttribute(
-              "data-source-owner-component",
-              provenance.ownerComponentName,
-            );
-          }
-          if (provenance.ownerMethod) {
-            cloneNode.setAttribute(
-              "data-source-owner-method",
-              provenance.ownerMethod,
-            );
-          }
-        }
-        if (provenance.ownerKey) {
-          cloneNode.setAttribute("data-source-owner-key", provenance.ownerKey);
-        }
-      } else if (provenance.unavailableReason) {
-        cloneNode.setAttribute(
-          "data-source-unavailable",
-          provenance.unavailableReason,
-        );
-      }
-      nodeCount += 1;
-    }
-    cloneBody
-      .querySelectorAll("[data-an-runtime-layer-remove]")
-      .forEach(function (node) {
-        node.remove();
-      });
-    cloneBody
-      .querySelectorAll(
-        "script,template,noscript,meta,title,iframe,object,embed,base,foreignObject,video,audio,source,track,animate,set,link:not([rel~='stylesheet'])",
-      )
-      .forEach(function (node) {
-        node.remove();
-      });
-    [cloneBody]
-      .concat(
-        Array.prototype.slice.call(
-          cloneBody.querySelectorAll("*"),
-        ) as Element[],
-      )
-      .forEach(function (node: Element) {
-        Array.prototype.slice.call(node.attributes).forEach(function (
-          attribute: Attr,
-        ) {
-          var name = String(attribute.name || "").toLowerCase();
-          var value = String(attribute.value || "");
-          if (
-            name.indexOf("on") === 0 ||
-            name === "srcdoc" ||
-            name === "autofocus" ||
-            name === "action" ||
-            name === "formaction" ||
-            /javascript\s*:/i.test(value)
-          ) {
-            node.removeAttribute(attribute.name);
-          }
-        });
-      });
-    cloneBody.setAttribute(
-      "data-agent-native-node-id",
-      ensureRuntimeLayerNodeId(document.body),
+        },
+      },
+      {
+        excludedRoot: excludedRoot,
+        preparedImageSources: preparedImageSources,
+        unavailableImageSources: unavailableImageSources,
+      },
     );
-    cloneBody.setAttribute("data-an-runtime-layer-snapshot", "true");
-    var cloneHtml = document.documentElement.cloneNode(false) as HTMLElement;
-    var cloneHead = document.createElement("head");
-    Array.from(document.head?.children ?? []).forEach(function (node) {
-      if (
-        node instanceof HTMLStyleElement &&
-        (node.hasAttribute("data-agent-native-editor-chrome-style") ||
-          node.hasAttribute("data-agent-native-runtime-state-previews") ||
-          node.hasAttribute("data-agent-native-editing-safety-style"))
-      ) {
-        return;
-      }
-      if (
-        node instanceof HTMLStyleElement ||
-        (node instanceof HTMLLinkElement && node.relList.contains("stylesheet"))
-      ) {
-        if (
-          (node instanceof HTMLStyleElement && node.sheet?.disabled) ||
-          (node instanceof HTMLLinkElement && node.disabled)
-        ) {
-          return;
-        }
-        var cloneNode = node.cloneNode(true) as Element;
-        cloneHead.appendChild(cloneRuntimeStylesheet(node, cloneNode));
-      }
-    });
-    Array.from(document.adoptedStyleSheets ?? []).forEach(function (sheet) {
-      try {
-        var adoptedStyle = document.createElement("style");
-        adoptedStyle.textContent = Array.from(sheet.cssRules, function (rule) {
-          return rule.cssText;
-        }).join("\n");
-        cloneHead.appendChild(adoptedStyle);
-      } catch {
-        snapshotFailures.push("adopted-stylesheet-unavailable");
-      }
-    });
-    if (snapshotFailures.length > 0) {
-      cloneHtml.setAttribute(
-        "data-agent-native-export-resource-failures",
-        snapshotFailures.join(","),
-      );
-    }
-    cloneHtml.appendChild(cloneHead);
-    cloneHtml.appendChild(cloneBody);
-    var html = "<!doctype html>" + cloneHtml.outerHTML; // i18n-ignore serialized runtime-layer HTML payload, not visible UI copy
-    if (html.length > 2_000_000)
-      return { ok: false, reason: "snapshot-too-large" };
+    if (!snapshot.ok) return snapshot;
     return {
       ok: true,
-      html: html,
-      nodeCount: nodeCount,
+      html: snapshot.html,
+      nodeCount: snapshot.nodeCount,
       documentId: runtimeDocumentId,
-    };
-  }
-
-  async function inlineRuntimeSnapshotResources(
-    html: string,
-    maxSerializedRequestBytes?: number,
-  ): Promise<{
-    html: string;
-    complete: boolean;
-    errorCode?: "export_too_large" | "export_resources_unavailable";
-  }> {
-    var resourceAbortController = new AbortController();
-    var resourceSignal = resourceAbortController.signal;
-    var resourceTimedOut = false;
-    var resourceBudgetExceeded = false;
-    var resourceTimeoutSignal = AbortSignal.timeout(15_000);
-    resourceTimeoutSignal.addEventListener(
-      "abort",
-      function () {
-        resourceTimedOut = true;
-        resourceAbortController.abort();
-      },
-      { once: true },
-    );
-    var parsed = new DOMParser().parseFromString(html, "text/html");
-    var resourceData = new Map<string, string>();
-    var resourceRequests = new Map<string, Promise<string | null>>();
-    var totalBytes = 0;
-    var complete = true;
-    var maxResourceBytes = 4_000_000;
-    var maxTotalBytes = 8_000_000;
-    var failures = (
-      parsed.documentElement.getAttribute(
-        "data-agent-native-export-resource-failures",
-      ) || ""
-    )
-      .split(",")
-      .filter(Boolean);
-
-    function markFailure(reason: string): void {
-      complete = false;
-      if (!failures.includes(reason)) failures.push(reason);
-    }
-
-    async function readBoundedBody(response: Response): Promise<Blob | null> {
-      if (!response.body) return new Blob([]);
-      var reader = response.body.getReader();
-      var chunks: BlobPart[] = [];
-      var resourceBytes = 0;
-      try {
-        while (true) {
-          var result = await reader.read();
-          if (result.done) break;
-          var chunk = result.value;
-          if (
-            resourceBytes + chunk.byteLength > maxResourceBytes ||
-            totalBytes + chunk.byteLength > maxTotalBytes
-          ) {
-            resourceBudgetExceeded = true;
-            markFailure("export-resource-size-limit");
-            try {
-              await reader.cancel();
-            } catch {
-              markFailure("resource-cancel");
-            }
-            resourceAbortController.abort();
-            return null;
-          }
-          resourceBytes += chunk.byteLength;
-          totalBytes += chunk.byteLength;
-          chunks.push(
-            chunk.buffer.slice(
-              chunk.byteOffset,
-              chunk.byteOffset + chunk.byteLength,
-            ) as ArrayBuffer,
-          );
-        }
-      } finally {
-        reader.releaseLock();
-      }
-      return new Blob(chunks, {
-        type: response.headers.get("content-type") || "",
-      });
-    }
-
-    function cssCodeMask(css: string): Uint8Array {
-      var mask = new Uint8Array(css.length);
-      for (var index = 0; index < css.length; index += 1) {
-        var character = css[index];
-        if (character === "/" && css[index + 1] === "*") {
-          var commentEnd = css.indexOf("*/", index + 2);
-          index = commentEnd < 0 ? css.length : commentEnd + 1;
-        } else if (character === "'" || character === '"') {
-          var quote = character;
-          for (index += 1; index < css.length; index += 1) {
-            if (css[index] === "\\") index += 1;
-            else if (css[index] === quote) break;
-          }
-        } else if (character === "\\") {
-          index += 1;
-        } else {
-          mask[index] = 1;
-        }
-      }
-      return mask;
-    }
-
-    function cssNameCharacter(character: string | undefined): boolean {
-      return !!character && /[\w-\\]/.test(character);
-    }
-
-    function findCssUrlTokens(
-      css: string,
-    ): Array<{ start: number; end: number; value: string }> {
-      var codeMask = cssCodeMask(css);
-      var tokens: Array<{ start: number; end: number; value: string }> = [];
-      for (var index = 0; index < css.length; index += 1) {
-        if (
-          !codeMask[index] ||
-          css.slice(index, index + 3).toLowerCase() !== "url" ||
-          cssNameCharacter(css[index - 1]) ||
-          css[index + 3] !== "("
-        ) {
-          continue;
-        }
-        var quote = "";
-        var end = -1;
-        for (var cursor = index + 4; cursor < css.length; cursor += 1) {
-          var character = css[cursor];
-          if (character === "/" && css[cursor + 1] === "*") {
-            var commentEnd = css.indexOf("*/", cursor + 2);
-            if (commentEnd < 0) break;
-            cursor = commentEnd + 1;
-          } else if (quote) {
-            if (character === "\\") cursor += 1;
-            else if (character === quote) quote = "";
-          } else if (character === "'" || character === '"') {
-            quote = character;
-          } else if (character === "\\") {
-            cursor += 1;
-          } else if (character === ")") {
-            end = cursor + 1;
-            break;
-          }
-        }
-        if (end < 0) continue;
-        var value = css.slice(index + 4, end - 1).trim();
-        if (value.startsWith("'") || value.startsWith('"')) {
-          var valueQuote = value[0];
-          var valueEnd = -1;
-          for (var valueIndex = 1; valueIndex < value.length; valueIndex += 1) {
-            if (value[valueIndex] === "\\") valueIndex += 1;
-            else if (value[valueIndex] === valueQuote) {
-              valueEnd = valueIndex;
-              break;
-            }
-          }
-          if (valueEnd < 0 || value.slice(valueEnd + 1).trim()) continue;
-          value = value.slice(1, valueEnd);
-        } else {
-          value = value.replace(/\/\*[\s\S]*?\*\//g, "").trim();
-        }
-        if (value) tokens.push({ start: index, end: end, value: value });
-        index = end - 1;
-      }
-      return tokens;
-    }
-
-    async function resourceDataUrl(
-      rawUrl: string,
-      baseUrl: string,
-    ): Promise<string | null> {
-      var url: URL;
-      try {
-        url = new URL(rawUrl, baseUrl);
-      } catch {
-        markFailure("resource-url-invalid");
-        return null;
-      }
-      if (url.protocol === "data:" || rawUrl.startsWith("#")) return rawUrl;
-      if (
-        url.protocol !== "http:" &&
-        url.protocol !== "https:" &&
-        url.protocol !== "blob:"
-      ) {
-        markFailure("resource-protocol-unsupported");
-        return null;
-      }
-      var resourceKind = /\.(?:woff2?|ttf|otf)(?:$|\?)/i.test(url.pathname)
-        ? "font"
-        : /\.(?:png|jpe?g|gif|webp|avif|svg)(?:$|\?)/i.test(url.pathname)
-          ? "image"
-          : /\.css(?:$|\?)/i.test(url.pathname)
-            ? "stylesheet"
-            : "other";
-      var fragment = url.hash;
-      url.hash = "";
-      var key = url.href;
-      var cached = resourceData.get(key);
-      if (cached) return cached + fragment;
-      var pendingRequest = resourceRequests.get(key);
-      if (!pendingRequest) {
-        pendingRequest = (async function () {
-          try {
-            var response = await fetch(key, {
-              credentials: "same-origin",
-              signal: resourceSignal,
-            });
-            if (!response.ok) throw new Error("resource unavailable");
-            var blob = await readBoundedBody(response);
-            if (!blob) return null;
-            var dataUrl: string = await new Promise(function (resolve, reject) {
-              var reader = new FileReader();
-              reader.onload = function () {
-                resolve(typeof reader.result === "string" ? reader.result : "");
-              };
-              reader.onerror = function () {
-                reject(reader.error || new Error("resource encoding failed"));
-              };
-              reader.readAsDataURL(blob);
-            });
-            if (!dataUrl) throw new Error("resource encoding failed");
-            return dataUrl;
-          } catch {
-            markFailure(
-              resourceTimedOut
-                ? "resource-timeout"
-                : resourceBudgetExceeded
-                  ? "export-resource-size-limit"
-                  : "resource-fetch-" + resourceKind,
-            );
-            return null;
-          }
-        })();
-        resourceRequests.set(key, pendingRequest);
-      }
-      try {
-        var dataUrl = await pendingRequest;
-        if (!dataUrl) return null;
-        resourceData.set(key, dataUrl);
-        return dataUrl + fragment;
-      } finally {
-        if (resourceRequests.get(key) === pendingRequest)
-          resourceRequests.delete(key);
-      }
-    }
-
-    async function inlineCssUrls(
-      css: string,
-      baseUrl: string,
-    ): Promise<string> {
-      var matches = findCssUrlTokens(css);
-      var resourceGroups = new Map<string, string>();
-      var resourceKeys: Array<string | null> = [];
-      var resourceFragments: string[] = [];
-      for (var matchIndex = 0; matchIndex < matches.length; matchIndex += 1) {
-        var rawUrl = matches[matchIndex]!.value;
-        if (
-          !rawUrl ||
-          rawUrl.startsWith("#") ||
-          /^(?:data|about):/i.test(rawUrl)
-        ) {
-          resourceKeys.push(null);
-          resourceFragments.push("");
-          continue;
-        }
-        try {
-          var resourceUrl = new URL(rawUrl, baseUrl);
-          var fragment = resourceUrl.hash;
-          resourceUrl.hash = "";
-          var key = resourceUrl.href;
-          resourceGroups.set(key, key);
-          resourceKeys.push(key);
-          resourceFragments.push(fragment);
-        } catch {
-          var invalidKey = "invalid:" + rawUrl;
-          resourceGroups.set(invalidKey, rawUrl);
-          resourceKeys.push(invalidKey);
-          resourceFragments.push("");
-        }
-      }
-      var resourceEntries = Array.from(resourceGroups.entries());
-      var resourceResults = new Map<string, string | null>();
-      var nextResourceIndex = 0;
-      var resourceWorkers = Array.from(
-        { length: Math.min(4, resourceEntries.length) },
-        async function () {
-          while (nextResourceIndex < resourceEntries.length) {
-            var resourceIndex = nextResourceIndex++;
-            var entry = resourceEntries[resourceIndex]!;
-            resourceResults.set(
-              entry[0],
-              await resourceDataUrl(entry[1], baseUrl),
-            );
-          }
-        },
-      );
-      await Promise.all(resourceWorkers);
-      var replacements = matches.map(function (_match, index) {
-        var key = resourceKeys[index];
-        if (!key) return null;
-        var dataUrl = resourceResults.get(key);
-        return dataUrl ? { dataUrl: dataUrl + resourceFragments[index] } : null;
-      });
-      var result = "";
-      var cursor = 0;
-      for (var index = 0; index < matches.length; index += 1) {
-        var match = matches[index]!;
-        var replacement = replacements[index];
-        result += css.slice(cursor, match.start);
-        result += replacement
-          ? 'url("' + replacement.dataUrl + '")'
-          : css.slice(match.start, match.end);
-        cursor = match.end;
-      }
-      return result + css.slice(cursor);
-    }
-
-    async function inlineStylesheet(
-      css: string,
-      baseUrl: string,
-      importedFrom: string[],
-      depth: number,
-    ): Promise<string> {
-      if (depth > 8) {
-        markFailure("stylesheet-import-depth");
-        return css;
-      }
-      var codeMask = cssCodeMask(css);
-      var importExpression =
-        /@import\s+(?:url\(\s*)?(['"]?)([^'")\s]+)\1\s*\)?\s*([^;]*);/gi;
-      var imports = Array.from(css.matchAll(importExpression)).filter(
-        function (match) {
-          var start = match.index ?? 0;
-          return codeMask[start] === 1 && !cssNameCharacter(css[start - 1]);
-        },
-      );
-      if (imports.length === 0) return inlineCssUrls(css, baseUrl);
-
-      var result = "";
-      var cursor = 0;
-      for (
-        var importIndex = 0;
-        importIndex < imports.length;
-        importIndex += 1
-      ) {
-        var importMatch = imports[importIndex]!;
-        var start = importMatch.index ?? cursor;
-        result += css.slice(cursor, start);
-        var rawUrl = String(importMatch[2] || "").trim();
-        if (!rawUrl || /^(?:data|about):/i.test(rawUrl)) {
-          result += importMatch[0];
-          cursor = start + importMatch[0].length;
-          continue;
-        }
-        try {
-          var importedUrl = new URL(rawUrl, baseUrl);
-          importedUrl.hash = "";
-          if (importedFrom.indexOf(importedUrl.href) !== -1) {
-            throw new Error("cyclic stylesheet import");
-          }
-          var importedResponse = await fetch(importedUrl.href, {
-            credentials: "same-origin",
-            signal: resourceSignal,
-          });
-          if (!importedResponse.ok) throw new Error("stylesheet unavailable");
-          var importedBlob = await readBoundedBody(importedResponse);
-          if (!importedBlob) {
-            result += importMatch[0];
-            cursor = start + importMatch[0].length;
-            continue;
-          }
-          var importedCss = await inlineStylesheet(
-            await importedBlob.text(),
-            importedUrl.href,
-            importedFrom.concat(importedUrl.href),
-            depth + 1,
-          );
-          var importedDataUrl: string = await new Promise(
-            function (resolve, reject) {
-              var reader = new FileReader();
-              reader.onload = function () {
-                resolve(typeof reader.result === "string" ? reader.result : "");
-              };
-              reader.onerror = function () {
-                reject(reader.error || new Error("stylesheet encoding failed"));
-              };
-              reader.readAsDataURL(
-                new Blob([importedCss], { type: "text/css;charset=utf-8" }),
-              );
-            },
-          );
-          if (!importedDataUrl) throw new Error("stylesheet encoding failed");
-          var importQualifier = String(importMatch[3] || "").trim();
-          result +=
-            '@import url("' +
-            importedDataUrl +
-            '")' +
-            (importQualifier ? " " + importQualifier : "") +
-            ";";
-        } catch {
-          markFailure(
-            resourceTimedOut
-              ? "resource-timeout"
-              : resourceBudgetExceeded
-                ? "export-resource-size-limit"
-                : "stylesheet-import",
-          );
-          result += importMatch[0];
-        }
-        cursor = start + importMatch[0].length;
-      }
-      result += css.slice(cursor);
-      return inlineCssUrls(result, baseUrl);
-    }
-
-    var externalStylesheets = Array.from(
-      parsed.querySelectorAll<HTMLLinkElement>("link[rel~='stylesheet']"),
-    );
-    for (
-      var sheetIndex = 0;
-      sheetIndex < externalStylesheets.length;
-      sheetIndex += 1
-    ) {
-      var link = externalStylesheets[sheetIndex]!;
-      var replacementStyle = parsed.createElement("style");
-      if (link.media) replacementStyle.media = link.media;
-      if (link.title) replacementStyle.title = link.title;
-      try {
-        var sheetUrl = new URL(
-          link.getAttribute("href") || "",
-          document.baseURI,
-        );
-        var sheetResponse = await fetch(sheetUrl.href, {
-          credentials: "same-origin",
-          signal: resourceSignal,
-        });
-        if (!sheetResponse.ok) throw new Error("stylesheet unavailable");
-        var sheetBlob = await readBoundedBody(sheetResponse);
-        if (!sheetBlob) {
-          link.replaceWith(replacementStyle);
-          continue;
-        }
-        replacementStyle.textContent = await inlineStylesheet(
-          await sheetBlob.text(),
-          sheetUrl.href,
-          [sheetUrl.href],
-          0,
-        );
-      } catch {
-        markFailure(
-          resourceTimedOut
-            ? "resource-timeout"
-            : resourceBudgetExceeded
-              ? "export-resource-size-limit"
-              : "stylesheet-link",
-        );
-      }
-      link.replaceWith(replacementStyle);
-    }
-
-    var styledNodes = Array.from(
-      parsed.querySelectorAll<HTMLElement>("[style], style"),
-    );
-    for (var styleIndex = 0; styleIndex < styledNodes.length; styleIndex += 1) {
-      var styledNode = styledNodes[styleIndex]!;
-      if (styledNode.localName === "style") {
-        var stylesheetBaseUrl =
-          styledNode.getAttribute("data-agent-native-stylesheet-base") ||
-          document.baseURI;
-        styledNode.removeAttribute("data-agent-native-stylesheet-base");
-        styledNode.textContent = await inlineStylesheet(
-          styledNode.textContent || "",
-          stylesheetBaseUrl,
-          [],
-          0,
-        );
-      } else {
-        styledNode.setAttribute(
-          "style",
-          await inlineCssUrls(
-            styledNode.getAttribute("style") || "",
-            document.baseURI,
-          ),
-        );
-      }
-    }
-
-    var imageNodes = Array.from(
-      parsed.querySelectorAll<HTMLElement>(
-        "img[src], image[href], image[xlink\\:href]",
-      ),
-    );
-    for (var imageIndex = 0; imageIndex < imageNodes.length; imageIndex += 1) {
-      var image = imageNodes[imageIndex]!;
-      var attribute = image.hasAttribute("src")
-        ? "src"
-        : image.hasAttribute("href")
-          ? "href"
-          : "xlink:href";
-      var source = image.getAttribute(attribute);
-      if (!source || /^(?:data|about):/i.test(source)) continue;
-      var dataSource = await resourceDataUrl(source, document.baseURI);
-      if (dataSource) image.setAttribute(attribute, dataSource);
-      else markFailure("image-fetch");
-      if (image.localName === "img") image.removeAttribute("srcset");
-    }
-
-    var tooLarge = failures.includes("export-resource-size-limit");
-    var outputHtml = "<!doctype html>" + parsed.documentElement.outerHTML;
-    if (maxSerializedRequestBytes !== undefined) {
-      var requestBody = JSON.stringify({
-        html: outputHtml,
-        width: Number.MAX_SAFE_INTEGER,
-        height: Number.MAX_SAFE_INTEGER,
-        scale: 4,
-      });
-      tooLarge =
-        tooLarge ||
-        new TextEncoder().encode(requestBody).byteLength >
-          maxSerializedRequestBytes;
-      if (tooLarge && !failures.includes("export-request-size-limit")) {
-        failures.push("export-request-size-limit");
-        complete = false;
-      }
-    }
-
-    if (!complete) {
-      parsed.documentElement.setAttribute(
-        "data-agent-native-export-resource-failures",
-        failures.join(","),
-      );
-      outputHtml = "<!doctype html>" + parsed.documentElement.outerHTML;
-    }
-    return {
-      html: outputHtml,
-      complete: complete,
-      ...(!complete
-        ? {
-            errorCode: tooLarge
-              ? ("export_too_large" as const)
-              : ("export_resources_unavailable" as const),
-          }
-        : {}),
     };
   }
 
@@ -3137,50 +1826,53 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       );
       clearPendingPostReadiness();
     }
-    var snapshot = serializeRuntimeLayerSnapshot();
-    if (!snapshot.ok) {
-      (window.parent as Window).postMessage(
-        {
-          type: "agent-native:runtime-layer-snapshot-error",
-          payload: {
-            ...snapshot,
-            requestId,
-            documentId: runtimeDocumentId,
-            ...(Number.isSafeInteger(postReadinessRequestId)
-              ? { readinessRequestId: postReadinessRequestId }
-              : {}),
-            ...(reservationToken ? { reservationToken } : {}),
-          },
-        },
-        "*",
-      );
-      clearPendingPostReadiness();
-      return;
-    }
-    void inlineRuntimeSnapshotResources(snapshot.html, 5_000_000)
-      .then(function (inlined) {
-        if (postGeneration !== runtimeLayerSnapshotPostGeneration) return;
-        snapshot.html = inlined.html;
-        if (
-          inlined.errorCode === "export_too_large" ||
-          snapshot.html.length > 14_000_000
-        ) {
-          postSnapshotTooLargeError();
-          return;
+    var imagePreparationSignal = AbortSignal.timeout(15_000);
+    var responsiveImages = Array.prototype.slice
+      .call(document.querySelectorAll("img"))
+      .filter(isResponsiveExportImage) as HTMLImageElement[];
+    void Promise.all(
+      responsiveImages.map(async function (image) {
+        try {
+          return [
+            image,
+            await prepareExportImageSource(image, imagePreparationSignal),
+          ] as const;
+        } catch {
+          return [image, null] as const;
         }
-        var snapshotReservationToken = reservationToken || "";
-        if (
-          snapshot.html === lastRuntimeLayerSnapshotHtml &&
-          snapshotReservationToken ===
-            lastRuntimeLayerSnapshotReservationToken &&
-          !Number.isSafeInteger(postReadinessRequestId)
-        ) {
+      }),
+    )
+      .then(function (preparedResults) {
+        if (postGeneration !== runtimeLayerSnapshotPostGeneration) return;
+        var preparedImageSources = new Map<
+          HTMLImageElement,
+          HTMLImageElement
+        >();
+        var unavailableImageSources = new Set<HTMLImageElement>();
+        var snapshotImageSources = new Map<HTMLImageElement, string>();
+        preparedResults.forEach(function ([image, prepared]) {
+          if (prepared) preparedImageSources.set(image, prepared);
+          else unavailableImageSources.add(image);
+        });
+        Array.from(document.querySelectorAll("img")).forEach(function (image) {
+          snapshotImageSources.set(
+            image,
+            runtimeLayerImageSource(preparedImageSources.get(image) || image),
+          );
+        });
+        var snapshot = serializeRuntimeLayerSnapshot(
+          undefined,
+          preparedImageSources,
+          unavailableImageSources,
+        );
+        if (!snapshot.ok) {
           (window.parent as Window).postMessage(
             {
-              type: "agent-native:runtime-layer-snapshot-unchanged",
+              type: "agent-native:runtime-layer-snapshot-error",
               payload: {
+                ...snapshot,
                 requestId,
-                documentId: snapshot.documentId,
+                documentId: runtimeDocumentId,
                 ...(Number.isSafeInteger(postReadinessRequestId)
                   ? { readinessRequestId: postReadinessRequestId }
                   : {}),
@@ -3192,26 +1884,73 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           clearPendingPostReadiness();
           return;
         }
-        if (requestId !== undefined) snapshot.requestId = requestId;
-        if (Number.isSafeInteger(postReadinessRequestId)) {
-          snapshot.readinessRequestId = postReadinessRequestId;
-        }
-        if (reservationToken) snapshot.reservationToken = reservationToken;
-        var snapshotMessage = {
-          type: "agent-native:runtime-layer-snapshot",
-          payload: snapshot,
-        };
-        if (
-          new TextEncoder().encode(JSON.stringify(snapshotMessage)).byteLength >
-          5_000_000
-        ) {
-          postSnapshotTooLargeError();
-          return;
-        }
-        lastRuntimeLayerSnapshotHtml = snapshot.html;
-        lastRuntimeLayerSnapshotReservationToken = snapshotReservationToken;
-        (window.parent as Window).postMessage(snapshotMessage, "*");
-        clearPendingPostReadiness();
+        return inlineRuntimeSnapshotResources(snapshot.html, 5_000_000).then(
+          function (inlined) {
+            if (postGeneration !== runtimeLayerSnapshotPostGeneration) return;
+            snapshot.html = inlined.html;
+            if (
+              inlined.errorCode === "export_too_large" ||
+              snapshot.html.length > 14_000_000
+            ) {
+              postSnapshotTooLargeError();
+              return;
+            }
+            var snapshotReservationToken = reservationToken || "";
+            if (
+              snapshot.html === lastRuntimeLayerSnapshotHtml &&
+              snapshotReservationToken ===
+                lastRuntimeLayerSnapshotReservationToken &&
+              !Number.isSafeInteger(postReadinessRequestId)
+            ) {
+              if (inlined.complete) {
+                snapshotImageSources.forEach(function (source, image) {
+                  runtimeLayerSnapshotImageSources.set(image, source);
+                });
+              }
+              (window.parent as Window).postMessage(
+                {
+                  type: "agent-native:runtime-layer-snapshot-unchanged",
+                  payload: {
+                    requestId,
+                    documentId: snapshot.documentId,
+                    ...(Number.isSafeInteger(postReadinessRequestId)
+                      ? { readinessRequestId: postReadinessRequestId }
+                      : {}),
+                    ...(reservationToken ? { reservationToken } : {}),
+                  },
+                },
+                "*",
+              );
+              clearPendingPostReadiness();
+              return;
+            }
+            if (requestId !== undefined) snapshot.requestId = requestId;
+            if (Number.isSafeInteger(postReadinessRequestId)) {
+              snapshot.readinessRequestId = postReadinessRequestId;
+            }
+            if (reservationToken) snapshot.reservationToken = reservationToken;
+            var snapshotMessage = {
+              type: "agent-native:runtime-layer-snapshot",
+              payload: snapshot,
+            };
+            if (
+              new TextEncoder().encode(JSON.stringify(snapshotMessage))
+                .byteLength > 5_000_000
+            ) {
+              postSnapshotTooLargeError();
+              return;
+            }
+            if (inlined.complete) {
+              snapshotImageSources.forEach(function (source, image) {
+                runtimeLayerSnapshotImageSources.set(image, source);
+              });
+            }
+            lastRuntimeLayerSnapshotHtml = snapshot.html;
+            lastRuntimeLayerSnapshotReservationToken = snapshotReservationToken;
+            (window.parent as Window).postMessage(snapshotMessage, "*");
+            clearPendingPostReadiness();
+          },
+        );
       })
       .catch(function () {
         if (postGeneration !== runtimeLayerSnapshotPostGeneration) return;
@@ -3474,6 +2213,35 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       target = target.parentElement;
     }
     return null;
+  }
+
+  // Boolean operands and other editor-built SVGs place their children
+  // themselves; only an editable SVG's shapes move by `translate`.
+  function editableSvgShapeParent(
+    el: Element | null,
+  ): SVGGraphicsElement | null {
+    var parent = el && el.parentElement;
+    if (
+      !el ||
+      !parent ||
+      el.namespaceURI !== "http://www.w3.org/2000/svg" ||
+      parent.namespaceURI !== "http://www.w3.org/2000/svg" ||
+      !isMovableSvgShapeTag(el.tagName)
+    ) {
+      return null;
+    }
+    var root = outermostSvgAncestor(el);
+    return root && root.getAttribute("data-an-primitive") === "pasted-svg"
+      ? (parent as unknown as SVGGraphicsElement)
+      : null;
+  }
+
+  function svgShapeUserUnitsToCanvas(el: Element): SvgLinearMap | null {
+    var parent = editableSvgShapeParent(el);
+    var matrix = parent && parent.getScreenCTM();
+    return matrix
+      ? { a: matrix.a, b: matrix.b, c: matrix.c, d: matrix.d }
+      : null;
   }
 
   function isBoardRootMarqueeSurface(el: Element | null): boolean {
@@ -3748,9 +2516,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   function isGeneratedGroupWrapper(group: Element): boolean {
     if (typeof group.getAttribute !== "function") return false;
+    // Frame selection (Alt+Cmd+G) writes the wrapper marker too, but a Frame
+    // takes clicks the way every other container does.
     var generatedGroupMarker =
       group.getAttribute("data-agent-native-group-wrapper") === "true" &&
-      group.getAttribute("data-agent-native-clone-root") !== "true";
+      group.getAttribute("data-an-primitive") !== "frame" &&
+      (usesDirectScreenSelection() ||
+        group.getAttribute("data-agent-native-clone-root") !== "true");
     var legacyNodeId = group.getAttribute("data-agent-native-node-id");
     var legacyGeneratedGroup =
       /^an-[a-z0-9]+$/i.test(legacyNodeId || "") &&
@@ -3785,7 +2557,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     );
   }
 
+  // A top-level frame on the board is open the way a screen is. Inside a
+  // screen the body is the frame, so its sections are ordinary layers.
   function opensByItself(container: Element): boolean {
+    if (!designCanvasBoardSurface) return false;
     if (container.parentElement !== document.body) return false;
     var primitive = container.getAttribute("data-an-primitive");
     return (
@@ -3861,32 +2636,35 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var svgRoot = outermostSvgAncestor(hit);
     if (svgRoot) return pastedSvgShapeForHit(hit, svgRoot) || svgRoot;
     var target = unwrapTextOverlay(hit);
-    if (
-      typeof target.matches === "function" &&
-      target.matches("span[data-agent-native-motion-text-unit]")
-    ) {
-      var sourceTextTarget = target.parentElement;
-      while (sourceTextTarget && !isDocumentRootElement(sourceTextTarget)) {
-        if (
-          sourceTextTarget.hasAttribute("data-agent-native-node-id") &&
-          !sourceTextTarget.hasAttribute("data-agent-native-motion-text-unit")
-        ) {
-          target = sourceTextTarget;
-          break;
-        }
-        sourceTextTarget = sourceTextTarget.parentElement;
-      }
-    }
     var textPrimitive = nativeTextPrimitiveForHit(target);
     if (textPrimitive) target = textPrimitive;
     if (!descendIntoGroup) {
       var group = target;
       while (group && !isDocumentRootElement(group)) {
-        if (isGeneratedGroupWrapper(group)) return group;
+        if (isGeneratedGroupWrapper(group) && !isEnteredGroup(group)) {
+          return group;
+        }
         group = group.parentElement;
       }
     }
     return target;
+  }
+
+  // A group is entered once the selection or the drill scope is inside it;
+  // its children then take clicks at their own depth.
+  function isEnteredGroup(group: Element): boolean {
+    return Boolean(
+      (selectedEl && selectedEl !== group && group.contains(selectedEl)) ||
+      (selectionContainerScope && group.contains(selectionContainerScope)),
+    );
+  }
+
+  function usesDirectScreenSelection(): boolean {
+    return !readOnly && !designCanvasBoardSurface;
+  }
+
+  function modifierClickSelectionTarget(hit: Element | null): Element | null {
+    return selectionTargetForHit(hit, true);
   }
 
   // Climbs from `el` to the ancestor that is a direct child of `scope`
@@ -3951,31 +2729,84 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       : null;
   }
 
-  /*
-   * Screen contents use direct selection on a plain click:
-   * Screen contents intentionally select the deepest block under a plain
-   * single click, while the infinite-canvas board uses container-first
-   * selection. These are distinct interaction modes.
-   */
-  function plainClickSelectionTarget(hit: Element | null): Element | null {
-    if (!designCanvasBoardSurface) {
-      selectionContainerScope = null;
-      return selectionTargetForHit(hit);
+  function selectedContainerForPlainClick(
+    hit: Element | null,
+    ev?: MouseEvent | null,
+  ): Element | null {
+    if (
+      !ev ||
+      ev.metaKey ||
+      ev.ctrlKey ||
+      ev.shiftKey ||
+      ev.altKey ||
+      !hit ||
+      !selectedEl ||
+      !document.documentElement.contains(selectedEl)
+    ) {
+      return null;
     }
-    return containerFirstSelectionTarget(hit);
+    if (
+      selectionContainerScope &&
+      document.documentElement.contains(selectionContainerScope) &&
+      selectionContainerScope !== selectedEl &&
+      selectionContainerScope.contains(selectedEl)
+    ) {
+      return null;
+    }
+    // The parent echoes an auto-layout selection back through select-element.
+    // After that echo, the next plain click inside the row should select its
+    // child instead of keeping the row selected indefinitely.
+    if (
+      selectionContainerScope === selectedEl &&
+      selectedEl.getAttribute("data-an-primitive") !== "frame" &&
+      selectedEl.getAttribute("data-agent-native-group") !== "true" &&
+      isAutoLayoutElement(selectedEl) &&
+      canOpenSelectionContainer(selectedEl)
+    ) {
+      return null;
+    }
+    if (!hasSelectableLayerChildren(selectedEl)) return null;
+    var target = selectionTargetForHit(hit, true);
+    return target && target !== selectedEl && selectedEl.contains(target)
+      ? selectedEl
+      : null;
+  }
+
+  function rememberAutoLayoutContainerScopeForSelection(
+    target: Element | null,
+  ): void {
+    if (
+      target &&
+      target.getAttribute("data-an-primitive") !== "frame" &&
+      target.getAttribute("data-agent-native-group") !== "true" &&
+      isAutoLayoutElement(target) &&
+      canOpenSelectionContainer(target)
+    ) {
+      selectionContainerScope = target;
+    }
   }
 
   function clickThroughSelectionTarget(
     hit: Element | null,
-    ev: MouseEvent,
+    ev?: MouseEvent | null,
+    repeatedMouseClick = false,
   ): Element | null {
-    if (ev.detail > 1) return null;
-    if (!selectedEl || !document.documentElement.contains(selectedEl)) {
+    var isRepeatedMouseClick = Boolean(
+      repeatedMouseClick || (ev?.type === "mouseup" && ev.detail > 1),
+    );
+    if (
+      !selectedEl ||
+      !document.documentElement.contains(selectedEl) ||
+      !selectionContainerScope ||
+      selectionContainerScope === selectedEl ||
+      !selectionContainerScope.contains(selectedEl)
+    ) {
       return null;
     }
     if (hostSelectedEl === selectedEl) return null;
     if (!hasSelectableLayerChildren(selectedEl)) return null;
     if (collectMoveGroupMembers(selectedEl).length > 1) return null;
+    if (isRepeatedMouseClick) return selectedEl;
     if (!hit || isDocumentRootElement(hit)) return null;
     var svgRoot = outermostSvgAncestor(hit);
     var raw =
@@ -4590,6 +3421,28 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return styles;
   }
 
+  function positionPaddingSize(
+    el: Element,
+    cache: PositionComputedStylesCache,
+  ) {
+    var styles = positionComputedStylesForElement(el, cache);
+    var edges = function (a: string, b: string) {
+      return parseFloat(a) + parseFloat(b);
+    };
+    var borderBox = styles.boxSizing === "border-box";
+    var width = parseFloat(styles.width);
+    var height = parseFloat(styles.height);
+    width += borderBox
+      ? -edges(styles.borderLeftWidth, styles.borderRightWidth)
+      : edges(styles.paddingLeft, styles.paddingRight);
+    height += borderBox
+      ? -edges(styles.borderTopWidth, styles.borderBottomWidth)
+      : edges(styles.paddingTop, styles.paddingBottom);
+    return isFinite(width) && isFinite(height) && width >= 0 && height >= 0
+      ? { width: width, height: height }
+      : undefined;
+  }
+
   function positionContainingBlockForElement(
     el: Element,
     cache: PositionComputedStylesCache,
@@ -4677,6 +3530,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           offset,
         ),
         transform: transform,
+        paddingSize: positionPaddingSize(containingBlock, cache),
         hasContainingBlock: true,
       };
     }
@@ -4699,6 +3553,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         offset,
       ),
       transform: transform,
+      paddingSize: positionPaddingSize(containingBlock, cache),
       hasContainingBlock: true,
     };
   }
@@ -4818,6 +3673,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "outlineStyle",
     "outlineWidth",
     "overflow",
+    "overflowWrap",
     "overflowX",
     "overflowY",
     "padding",
@@ -4836,6 +3692,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "textDecorationStyle",
     "textShadow",
     "textTransform",
+    "textWrap",
     "transform",
     "transformOrigin",
     "verticalAlign",
@@ -4866,7 +3723,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   }
 
   var EDITOR_INTERNAL_CSS_VAR_PREFIXES = [
-    "--design-editor-",
+    "--canvas-",
+    "--surface-app",
     "--agent-native-editor-chrome-",
     "--agent-native-",
   ];
@@ -5706,8 +4564,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     textDecorationStyle: true,
     textShadow: true,
     textTransform: true,
+    textWrap: true,
     whiteSpace: true,
     wordBreak: true,
+    overflowWrap: true,
   };
 
   function portableBorderSidePaints(
@@ -5773,6 +4633,26 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         (el.getAttribute("stroke") || "") +
         ((el as SVGElement).style.cssText || ""),
     );
+  }
+
+  function authoredOpacityForEditor(
+    el: Element,
+    computedOpacity: string,
+  ): string {
+    if (
+      !el.hasAttribute("data-an-native-fill-suppressed") &&
+      !el.hasAttribute("data-an-native-layer-suppressed") &&
+      !el.hasAttribute("data-an-native-scene-suppressed") &&
+      !el.hasAttribute("data-an-native-receiver-suppressed")
+    )
+      return computedOpacity;
+    var saved = el.getAttribute("data-an-native-authored-opacity");
+    var opacity = saved === null || !saved.trim() ? NaN : Number(saved);
+    if (!Number.isFinite(opacity) || opacity < 0 || opacity > 1)
+      throw Object.assign(new Error("Native authored opacity is unavailable"), {
+        code: "native-authored-opacity-unavailable",
+      });
+    return String(opacity);
   }
 
   type TypedStyleValue =
@@ -5973,7 +4853,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
     PORTABLE_STYLE_PROPERTIES.forEach(function (property) {
       if (PORTABLE_STYLE_BOX_SIZE_PROPERTIES[property]) return;
-      var value = cs[property] || cs.getPropertyValue(property);
+      var value =
+        property === "opacity"
+          ? authoredOpacityForEditor(el, cs.opacity)
+          : cs[property] || cs.getPropertyValue(property);
       var inlineValue = hostStyle && hostStyle.getPropertyValue(property);
       if (
         typeof value === "string" &&
@@ -6185,6 +5068,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "overflow",
     "lineHeight",
     "letterSpacing",
+    "fontSize",
+    "fontFamily",
+    "fontWeight",
+    "opacity",
     "gridTemplateColumns",
     "gridTemplateRows",
     "gridAutoFlow",
@@ -6216,6 +5103,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "--an-vector-stroke-gradient",
     "--an-css-border-gradient",
     "--an-css-border-solid-color",
+    "--an-layout-guides",
     "border",
     "borderWidth",
     "borderStyle",
@@ -6341,6 +5229,70 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return styles;
   }
 
+  var CHILD_LAYOUT_LIMIT = 200;
+  var NON_RENDERED_CHILD_TAGS = ["script", "style", "template", "link"];
+
+  // Each direct child as layout placed it, so the editor decides Hug, Fill and
+  // freeform from the same facts the page rendered with. Rects are relative to
+  // the container's padding box, the origin absolute children are placed in.
+  function collectChildLayouts(el: Element, cs: CSSStyleDeclaration) {
+    var origin = el.getBoundingClientRect();
+    var originLeft =
+      origin.left +
+      (Number.parseFloat(cs.borderLeftWidth) || 0) -
+      (el as HTMLElement).scrollLeft;
+    var originTop =
+      origin.top +
+      (Number.parseFloat(cs.borderTopWidth) || 0) -
+      (el as HTMLElement).scrollTop;
+    var children: unknown[] = [];
+    var complete = true;
+    var looseText = false;
+    Array.prototype.forEach.call(el.childNodes, function (node: Node) {
+      if (node.nodeType === 3) {
+        looseText = looseText || Boolean(node.textContent?.trim());
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      var child = node as Element;
+      if (
+        NON_RENDERED_CHILD_TAGS.indexOf(child.tagName.toLowerCase()) !== -1 ||
+        isOverlayElement(child)
+      ) {
+        return;
+      }
+      if (children.length >= CHILD_LAYOUT_LIMIT) {
+        complete = false;
+        return;
+      }
+      var childCs = window.getComputedStyle(child);
+      var rect = child.getBoundingClientRect();
+      var authored = collectAuthoredSizeStyles(child) || {};
+      var inline = (child as HTMLElement).style;
+      children.push({
+        nodeId: isRuntimeOnlyClone(child)
+          ? undefined
+          : getSourceId(child) || undefined,
+        tagName: child.tagName.toLowerCase(),
+        position: childCs.position,
+        display: childCs.display,
+        flexGrow: childCs.flexGrow,
+        alignSelf: childCs.alignSelf,
+        justifySelf: childCs.justifySelf,
+        float: childCs.cssFloat,
+        width: authored.width || (inline && inline.width) || undefined,
+        height: authored.height || (inline && inline.height) || undefined,
+        rect: {
+          x: rect.left - originLeft,
+          y: rect.top - originTop,
+          width: rect.width,
+          height: rect.height,
+        },
+      });
+    });
+    return { children: children, complete: complete, looseText: looseText };
+  }
+
   var liveVisualEditOriginalInlineStyles =
     typeof WeakMap !== "undefined"
       ? new WeakMap<Element, Record<string, string>>()
@@ -6378,16 +5330,27 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return patch;
   }
 
-  function chromeColorForElement(el: Element | null): string {
-    return elementLooksLikeComponent(el)
-      ? "var(--design-editor-component-color)"
-      : "var(--design-editor-accent-color)";
+  function selectionToneForElement(el: Element | null) {
+    return componentSelectionTone({
+      componentId: el?.getAttribute(COMPONENT_ID_ATTR) ?? undefined,
+      componentName: el?.getAttribute(COMPONENT_NAME_ATTR) ?? undefined,
+      componentRef: el?.getAttribute(COMPONENT_REF_ATTR) ?? undefined,
+      variant: el?.getAttribute(COMPONENT_PROP_PREFIX + "variant") ?? undefined,
+    });
   }
 
-  function chromeContrastColorForElement(el: Element | null): string {
-    return elementLooksLikeComponent(el)
-      ? "var(--design-editor-component-contrast-color)"
-      : "var(--design-editor-accent-contrast-color)";
+  function chromeColorForElement(el: Element | null): string {
+    var tone = selectionToneForElement(el);
+    return tone === "object"
+      ? "var(--canvas-accent)"
+      : "var(--canvas-" + tone + "-line,var(--canvas-component))";
+  }
+
+  function applySelectionTone(node: HTMLElement, el: Element | null): void {
+    var tone = selectionToneForElement(el);
+    if (node.getAttribute("data-tone") !== tone) {
+      node.setAttribute("data-tone", tone);
+    }
   }
 
   function marginValueIsAuto(
@@ -6450,6 +5413,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       textAlign: cs.textAlign,
       textTransform: cs.textTransform,
       textDecorationLine: cs.textDecorationLine,
+      textWrap: cs.getPropertyValue("text-wrap"),
+      wordBreak: cs.wordBreak,
+      overflowWrap: cs.overflowWrap,
       display: cs.display,
       overflow: cs.overflow,
       flexDirection: cs.flexDirection,
@@ -6491,6 +5457,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       marginLeft: cs.marginLeft,
       borderWidth: cs.borderWidth,
       borderStyle: cs.borderStyle,
+      boxSizing: cs.boxSizing,
       borderColor: cs.borderColor,
       borderTopWidth: cs.borderTopWidth,
       borderRightWidth: cs.borderRightWidth,
@@ -6761,6 +5728,23 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     };
   }
 
+  // The inspector overlays the previewed state's own rules on these, so they
+  // must be the element's default-state values.
+  function collectDefaultStateComputedStyles(
+    el: Element,
+    cs: CSSStyleDeclaration,
+    paintCs: CSSStyleDeclaration,
+  ): Record<string, string> {
+    var previewState = el.getAttribute("data-an-state-preview");
+    if (!previewState) return collectElementComputedStyles(el, cs, paintCs);
+    el.removeAttribute("data-an-state-preview");
+    try {
+      return collectElementComputedStyles(el, cs, paintCs);
+    } finally {
+      el.setAttribute("data-an-state-preview", previewState);
+    }
+  }
+
   function collectElementComputedStyles(
     el: Element,
     cs: CSSStyleDeclaration,
@@ -6771,6 +5755,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       ? window.getComputedStyle(strokeTarget)
       : paintCs;
     var computed = collectComputedStyles(cs, paintCs, strokeCs);
+    computed.opacity = authoredOpacityForEditor(el, cs.opacity);
+    if (!vectorPaintTarget(el)) computed.vectorOpacity = computed.opacity;
     var paintTarget =
       vectorPaintTarget(el) ||
       (el.tagName.toLowerCase() === "path" &&
@@ -6879,6 +5865,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           positionRenderOffset,
         )
       : undefined;
+    var svgShapeToCanvas = editableSvgShapeParent(el)
+      ? svgShapeUserUnitsToCanvas(el)
+      : undefined;
     var authoredSizeStyles = collectAuthoredSizeStyles(el);
     var parentDisplay = parentStyles ? parentStyles.display : undefined;
     var runtimeOnlyClone = isRuntimeOnlyClone(el);
@@ -6980,11 +5969,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       runtimeSourceId: runtimeSourceId || undefined,
       repeat: repeatInstanceInfo(el) || undefined,
       hasOwnText: hasOwnTextContent(el),
+      textFromData: el.getAttribute(TEXT_FROM_DATA_ATTRIBUTE) || undefined,
       wholeTextStyleRoot: isWholeTextStyleRoot(el),
       pendingNodeId: pendingNodeId || undefined,
       selector: getSelector(el),
       classes: Array.from(el.classList),
-      computedStyles: collectElementComputedStyles(el, cs, paintCs),
+      computedStyles: collectDefaultStateComputedStyles(el, cs, paintCs),
       inlineStyles: collectElementInlineStyles(el),
       authoredSizeStyles: authoredSizeStyles,
       primitiveKind: el.getAttribute("data-an-primitive") || undefined,
@@ -7000,12 +5990,28 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       parentBoundingRect: designParent
         ? rectInfoForElement(designParent)
         : undefined,
+      parentIsDocumentRoot:
+        designParent === el.ownerDocument.body ||
+        designParent === el.ownerDocument.documentElement
+          ? true
+          : undefined,
       ...(positionCoordinateContext && positionReferenceRect
         ? {
             positionReferenceRect: positionReferenceRect,
             positionContainingBlockOrigin: positionCoordinateContext.origin,
             positionContainingBlockTransform:
               positionCoordinateContext.transform,
+            positionContainingBlockSize: positionCoordinateContext.paddingSize,
+          }
+        : {}),
+      ...(svgShapeToCanvas !== undefined
+        ? {
+            svgShapeOffset: svgShapeToCanvas
+              ? parseSvgShapeTranslate(cs.translate)
+              : null,
+            ...(svgShapeToCanvas
+              ? { positionContainingBlockTransform: svgShapeToCanvas }
+              : {}),
           }
         : {}),
       textContent: el.textContent ? el.textContent.slice(0, 200) : undefined,
@@ -7020,6 +6026,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         el.innerHTML && el.innerHTML !== el.textContent
           ? el.innerHTML.length > 4000
           : undefined,
+      childLayouts: collectChildLayouts(el, cs),
       childElementCount: el.children ? el.children.length : 0,
       isFlexContainer: cs.display === "flex" || cs.display === "inline-flex",
       isGridContainer: cs.display === "grid" || cs.display === "inline-grid",
@@ -7057,7 +6064,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       layers.push({
         backgroundColor: paint.backgroundColor,
         backgroundImage: paint.backgroundImage,
-        opacity: paint.opacity,
+        opacity: authoredOpacityForEditor(node, paint.opacity),
         mixBlendMode: paint.mixBlendMode,
       });
       node = node.parentElement;
@@ -7173,21 +6180,66 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     };
   }
 
-  function postElementSelect(el: Element, e?: MouseEvent): void {
+  // The inspector's X/Y follow a move through these; `active: false` hands it
+  // back to the selection's measured geometry.
+  var liveDragPositionEl: Element | null = null;
+  // Set while a move drag runs: measures a dragged layer where it started, so
+  // the inspector's baseline plus the live offset is the live position.
+  var measureAtMoveOrigin: (<T>(el: Element, measure: () => T) => T) | null =
+    null;
+  function postLiveDragPosition(el: Element | null, active: boolean): void {
+    var target = active ? el : liveDragPositionEl;
+    if (!active) liveDragPositionEl = null;
+    var sourceId =
+      target && typeof target.getAttribute === "function"
+        ? target.getAttribute("data-agent-native-node-id")
+        : null;
+    if (!target || !sourceId) return;
+    if (active) liveDragPositionEl = target;
+    var style = (target as HTMLElement).style;
+    (window.parent as Window).postMessage(
+      {
+        type: "agent-native:live-drag-position",
+        sourceId: sourceId,
+        active: active,
+        left: style.left,
+        top: style.top,
+      },
+      "*",
+    );
+  }
+
+  function postElementSelect(
+    el: Element,
+    e?: MouseEvent,
+    hostEcho?: boolean,
+  ): void {
     var selectionGenerationAtPost = ++selectionGeneration;
     rememberLiveVisualEditOriginalStyles(el);
     var intent = e ? selectionIntentFromEvent(e) : undefined;
+    var pointerGeneration =
+      e?.isTrusted && intent?.source === "pointer"
+        ? ++pointerSelectionGeneration
+        : undefined;
+    var payload = getElementInfo(el) as Record<string, unknown>;
+    var effects = effectCandidatesForElement(el);
+    payload.effectCandidates = effects.candidates;
+    if (effects.truncated) payload.effectCandidatesTruncated = true;
     var message: {
       type: string;
       payload: unknown;
+      selectionGeneration?: number;
       intent?: ReturnType<typeof selectionIntentFromEvent>;
       trustedPointer?: boolean;
       focusSafe?: boolean;
+      hostEcho?: boolean;
     } = {
       type: "element-select",
-      payload: getElementInfo(el),
+      payload: payload,
+      selectionGeneration: pointerGeneration,
     };
     if (intent) message.intent = intent;
+    if (hostEcho) message.hostEcho = true;
     if (e?.isTrusted && intent?.source === "pointer") {
       message.trustedPointer = true;
       message.focusSafe = !activeTextEditEl && isCanvasFocusTransferSafe();
@@ -7209,8 +6261,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         ) {
           return;
         }
+        var remapped = getElementInfo(el) as Record<string, unknown>;
+        remapped.effectCandidates = payload.effectCandidates;
+        if (payload.effectCandidatesTruncated) {
+          remapped.effectCandidatesTruncated = true;
+        }
         (window.parent as Window).postMessage(
-          { type: "element-select", payload: getElementInfo(el) },
+          {
+            type: "element-select",
+            payload: remapped,
+            selectionGeneration: pointerGeneration,
+            hostEcho: hostEcho === true || undefined,
+          },
           "*",
         );
         remapReactDocumentProvenance();
@@ -7250,7 +6312,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       if (NON_SELECTABLE_TAGS.indexOf(node.tagName.toLowerCase()) !== -1) {
         return;
       }
-      var target = selectionTargetForHit(node);
+      var target = selectionTargetForHit(node, deep);
       if (target && scope) {
         if (scope.contains(target)) {
           target = containerScopeAncestor(target, scope);
@@ -7265,28 +6327,35 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         isBoardRootMarqueeSurface(target) ||
         isOverlayElement(target) ||
         isLayerInteractionBlocked(target) ||
-        seen.has(target) ||
-        isTemplateCloneElement(target, templateSiblingsByParent) ||
-        isPaddedAwayFromView(target)
+        seen.has(target)
       ) {
         return;
       }
       seen.add(target);
+      if (
+        isTemplateCloneElement(target, templateSiblingsByParent) ||
+        !isMarqueeCandidateVisible(target)
+      ) {
+        return;
+      }
       elements.push(target);
     });
     return elements;
   }
 
-  function isPaddedAwayFromView(el: Element): boolean {
-    var rect = el.getBoundingClientRect();
+  function isMarqueeCandidateVisible(el: Element): boolean {
+    var hasVisibilityCheck = typeof el.checkVisibility === "function";
     if (
-      rect.width >= MIN_SELECTABLE_EXTENT_PX &&
-      rect.height >= MIN_SELECTABLE_EXTENT_PX
+      hasVisibilityCheck &&
+      el.checkVisibility({ visibilityProperty: true, checkVisibilityCSS: true })
     ) {
-      return false;
+      return true;
     }
     var cs = window.getComputedStyle(el);
-    return cs.display === "none" || cs.visibility === "hidden";
+    return (
+      cs.visibility === "visible" &&
+      (cs.display === "contents" || (!hasVisibilityCheck && hasLayoutBox(el)))
+    );
   }
 
   function readSelectablePoint(raw: unknown): SelectablePoint | null {
@@ -7376,7 +6445,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var highlightOverlay = document.createElement("div");
   highlightOverlay.setAttribute("data-agent-native-edit-overlay", "highlight");
   highlightOverlay.style.cssText =
-    "position:fixed;pointer-events:none;z-index:99997;border:1.5px solid var(--design-editor-accent-color);background:transparent;display:none;box-sizing:border-box;";
+    "position:fixed;pointer-events:none;z-index:99997;border-width:1.5px;display:none;";
+  highlightOverlay.className = "canvas-selection-outline";
+  highlightOverlay.setAttribute("data-hovered", "");
   appendEditorChromeNode(highlightOverlay);
 
   var marqueeSelectionOverlay = document.createElement("div");
@@ -7385,7 +6456,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "marquee-selection",
   );
   marqueeSelectionOverlay.style.cssText =
-    "position:fixed;pointer-events:none;z-index:99995;border:1px solid var(--design-editor-accent-color);background:color-mix(in srgb,var(--design-editor-accent-color) 14%,transparent);display:none;box-sizing:border-box;";
+    "position:fixed;pointer-events:none;z-index:99995;border:1px solid var(--canvas-accent);background:color-mix(in srgb,var(--canvas-accent) 14%,transparent);display:none;box-sizing:border-box;";
   appendEditorChromeNode(marqueeSelectionOverlay);
 
   var parentAutoLayoutOverlay = document.createElement("div");
@@ -7394,13 +6465,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "parent-auto-layout",
   );
   parentAutoLayoutOverlay.style.cssText =
-    "position:fixed;pointer-events:none;z-index:99996;border:1px dashed var(--design-editor-accent-color);background:transparent;display:none;box-sizing:border-box;border-radius:2px;opacity:0.68;";
+    "position:fixed;pointer-events:none;z-index:99996;border:1px dashed var(--canvas-accent);background:transparent;display:none;box-sizing:border-box;border-radius:2px;opacity:0.68;";
   appendEditorChromeNode(parentAutoLayoutOverlay);
 
   var selectionOverlay = document.createElement("div");
   selectionOverlay.setAttribute("data-agent-native-edit-overlay", "selection");
   selectionOverlay.style.cssText =
-    "position:fixed;pointer-events:none;z-index:99998;border:1.5px solid var(--design-editor-accent-color);background:transparent;display:none;box-sizing:border-box;cursor:default;";
+    "position:fixed;pointer-events:none;z-index:99998;display:none;cursor:default;";
+  selectionOverlay.className = "canvas-selection-outline";
+  selectionOverlay.setAttribute("data-selected", "");
+  selectionOverlay.setAttribute("data-inset", "");
   ["n", "e", "s", "w"].forEach(function (pos) {
     var edge = document.createElement("span");
     edge.setAttribute("data-agent-native-edge-handle", pos);
@@ -7438,31 +6512,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   ["nw", "ne", "se", "sw"].forEach(function (pos) {
     var handle = document.createElement("span");
     handle.setAttribute("data-agent-native-edit-handle", pos);
-    var cursor =
-      pos === "n" || pos === "s"
-        ? "ns-resize"
-        : pos === "e" || pos === "w"
-          ? "ew-resize"
-          : pos === "nw" || pos === "se"
-            ? "nwse-resize"
-            : "nesw-resize";
-    handle.style.cssText =
-      "position:absolute;z-index:1;width:7px;height:7px;border:1px solid var(--design-editor-accent-color);background:var(--design-editor-accent-contrast-color);box-sizing:border-box;border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--design-editor-accent-color) 25%,transparent);pointer-events:auto;cursor:" +
-      cursor +
-      ";";
-    if (pos.length === 2) handle.style.zIndex = "4";
-    if (pos.indexOf("n") !== -1) handle.style.top = "-4px";
-    if (pos.indexOf("s") !== -1) handle.style.bottom = "-4px";
-    if (pos.indexOf("w") !== -1) handle.style.left = "-4px";
-    if (pos.indexOf("e") !== -1) handle.style.right = "-4px";
-    if (pos === "n" || pos === "s") {
-      handle.style.left = "50%";
-      handle.style.transform = "translateX(-50%)";
-    }
-    if (pos === "e" || pos === "w") {
-      handle.style.top = "50%";
-      handle.style.transform = "translateY(-50%)";
-    }
+    handle.style.cssText = "position:absolute;z-index:4;pointer-events:auto;";
+    handle.style.cursor =
+      pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize";
+    var mark = document.createElement("span");
+    mark.className = "canvas-selection-handle";
+    mark.style.cssText = "position:absolute;pointer-events:none;";
+    handle.appendChild(mark);
     selectionOverlay.appendChild(handle);
   });
   (function () {
@@ -7485,22 +6541,96 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     ["nw", "ne", "se", "sw"].forEach(function (pos) {
       var handle = document.createElement("span");
       handle.setAttribute("data-agent-native-rotate-handle", pos);
-      handle.style.cssText =
-        "position:absolute;width:28px;height:28px;border-radius:999px;pointer-events:auto;";
+      handle.style.cssText = "position:absolute;pointer-events:auto;";
+      handle.style.borderRadius = ROTATE_HANDLE_RADIUS[pos];
       handle.style.cursor = rotateCursorUri(baseAngles[pos]);
-      if (pos.indexOf("n") !== -1) handle.style.top = "-34px";
-      if (pos.indexOf("s") !== -1) handle.style.bottom = "-34px";
-      if (pos.indexOf("w") !== -1) handle.style.left = "-34px";
-      if (pos.indexOf("e") !== -1) handle.style.right = "-34px";
       selectionOverlay.appendChild(handle);
     });
   })();
+  var lineEndpointSegment = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "svg",
+  );
+  lineEndpointSegment.setAttribute(
+    "data-agent-native-line-endpoint-segment",
+    "",
+  );
+  lineEndpointSegment.style.cssText =
+    "position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;";
+  var lineEndpointSegmentLine = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "line",
+  );
+  lineEndpointSegmentLine.setAttribute("stroke", "var(--canvas-accent)");
+  lineEndpointSegment.appendChild(lineEndpointSegmentLine);
+  selectionOverlay.appendChild(lineEndpointSegment);
+  ["start", "end"].forEach(function (end) {
+    var handle = document.createElement("span");
+    handle.setAttribute("data-agent-native-line-endpoint-handle", end);
+    handle.style.cssText =
+      "position:absolute;z-index:4;width:7px;height:7px;border:1px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:2px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);pointer-events:auto;cursor:crosshair;";
+    selectionOverlay.appendChild(handle);
+  });
   var spacingOverlay = document.createElement("div");
   spacingOverlay.setAttribute("data-agent-native-spacing-overlay", "");
   spacingOverlay.style.cssText =
     "position:absolute;inset:0;display:none;pointer-events:none;";
   selectionOverlay.appendChild(spacingOverlay);
   appendEditorChromeNode(selectionOverlay);
+  watchOuterHandlePriority(
+    selectionOverlay,
+    "[data-agent-native-edit-handle],[data-agent-native-edge-handle],[data-agent-native-rotate-handle]",
+    function (stack, point) {
+      if (
+        !selectedEl ||
+        stack.some(function (entry) {
+          return selectedEl.contains(entry);
+        })
+      )
+        return false;
+      var hit = stack.find(function (entry) {
+        return !isOverlayElement(entry);
+      });
+      if (hit?.contains(selectedEl)) {
+        if (!hasStableOwnSource(hit) || isBoardRootMarqueeSurface(hit))
+          return false;
+        var bounds = selectedEl.getBoundingClientRect();
+        var line = chromeLineScale();
+        var towardX = Math.sign(bounds.left + bounds.width / 2 - point.x);
+        var towardY = Math.sign(bounds.top + bounds.height / 2 - point.y);
+        if (
+          document
+            .elementsFromPoint(
+              point.x + towardX * line,
+              point.y + towardY * line,
+            )
+            .some(function (entry) {
+              return selectedEl.contains(entry);
+            })
+        )
+          return false;
+      }
+      return !!(
+        hit &&
+        !Array.from(
+          selectionOverlay.querySelectorAll(
+            "[data-agent-native-edit-handle] > span",
+          ),
+        ).some(function (mark) {
+          var rect = mark.getBoundingClientRect();
+          return (
+            point.x >= rect.left &&
+            point.x < rect.right &&
+            point.y >= rect.top &&
+            point.y < rect.bottom
+          );
+        }) &&
+        !isDocumentRootElement(hit) &&
+        !isLayerInteractionBlocked(hit)
+      );
+    },
+  );
+
   if (readOnly) setSelectionOverlayResizeChromeVisible(false);
 
   // ── Gradient edit overlay (in-iframe counterpart to MultiScreenCanvas's
@@ -7514,60 +6644,57 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   // gradients only, matching MultiScreenCanvas's overlay scope: an
   // unparseable or non-linear `cssValue` renders nothing.
   //
-  // The math below (gradientLineEndpoints/gradientStopPoints/
-  // angleFromDraggedEndpoint/stopPercentFromDraggedPoint) is a direct port
-  // of the same-named pure functions exported from MultiScreenCanvas.tsx —
-  // this file cannot import them (bridge sources may not import/require
-  // anything, see bridge.guard.spec.ts), so the formulas are duplicated
-  // here verbatim. Keep both copies in sync if the math ever changes.
   var gradientOverlay = document.createElement("div");
   gradientOverlay.setAttribute("data-agent-native-edit-overlay", "gradient");
+  gradientOverlay.className = "paint-editor-gradient";
+  gradientOverlay.setAttribute("data-layout", "canvas");
   gradientOverlay.style.cssText =
     "position:fixed;z-index:99998;pointer-events:none;display:none;box-sizing:border-box;";
   var gradientOverlaySvg = document.createElementNS(
     "http://www.w3.org/2000/svg",
     "svg",
   );
+  gradientOverlaySvg.classList.add("paint-editor-gradient-axis");
+  gradientOverlaySvg.setAttribute("aria-hidden", "true");
   gradientOverlaySvg.setAttribute("data-gradient-edit-line", "");
-  gradientOverlaySvg.style.cssText =
-    "position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;";
   var gradientOverlayLineOutline = document.createElementNS(
     "http://www.w3.org/2000/svg",
     "line",
   );
-  gradientOverlayLineOutline.setAttribute("stroke", "rgba(255,255,255,0.95)");
+  gradientOverlayLineOutline.classList.add("paint-editor-gradient-outline");
   var gradientOverlayLine = document.createElementNS(
     "http://www.w3.org/2000/svg",
     "line",
   );
-  gradientOverlayLine.setAttribute(
-    "stroke",
-    "var(--design-editor-accent-color)",
-  );
+  gradientOverlayLine.classList.add("paint-editor-gradient-line");
   gradientOverlaySvg.appendChild(gradientOverlayLineOutline);
   gradientOverlaySvg.appendChild(gradientOverlayLine);
   gradientOverlay.appendChild(gradientOverlaySvg);
   var gradientOverlayStartHandle = document.createElement("span");
+  gradientOverlayStartHandle.className = "paint-editor-gradient-endpoint";
   gradientOverlayStartHandle.setAttribute("data-gradient-endpoint", "start");
   gradientOverlayStartHandle.setAttribute("role", "slider");
+  gradientOverlayStartHandle.setAttribute("aria-valuemin", "0");
+  gradientOverlayStartHandle.setAttribute("aria-valuemax", "360");
+  gradientOverlayStartHandle.tabIndex = 0;
   gradientOverlayStartHandle.setAttribute(
     "aria-label",
     "Gradient start" /* i18n-ignore */,
   );
-  gradientOverlayStartHandle.style.cssText =
-    "position:absolute;pointer-events:auto;cursor:move;border-radius:2px;box-sizing:border-box;background:var(--design-editor-accent-contrast-color);border:1px solid var(--design-editor-accent-color);box-shadow:0 1px 2px rgba(0,0,0,0.3);";
   var gradientOverlayEndHandle = document.createElement("span");
+  gradientOverlayEndHandle.className = "paint-editor-gradient-endpoint";
   gradientOverlayEndHandle.setAttribute("data-gradient-endpoint", "end");
   gradientOverlayEndHandle.setAttribute("role", "slider");
+  gradientOverlayEndHandle.setAttribute("aria-valuemin", "0");
+  gradientOverlayEndHandle.setAttribute("aria-valuemax", "360");
+  gradientOverlayEndHandle.tabIndex = 0;
   gradientOverlayEndHandle.setAttribute(
     "aria-label",
     "Gradient end" /* i18n-ignore */,
   );
-  gradientOverlayEndHandle.style.cssText =
-    gradientOverlayStartHandle.style.cssText;
   gradientOverlay.appendChild(gradientOverlayStartHandle);
   gradientOverlay.appendChild(gradientOverlayEndHandle);
-  appendEditorChromeNode(gradientOverlay);
+  appendEditorChromeNode(gradientOverlay, true);
 
   var transformBadge = document.createElement("div");
   transformBadge.setAttribute("data-agent-native-transform-badge", "");
@@ -7598,8 +6725,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var sizeBadge = document.createElement("div");
   sizeBadge.setAttribute("data-agent-native-edit-overlay", "size-badge");
   sizeBadge.style.cssText =
-    "position:fixed;z-index:100000;display:none;pointer-events:none;border-radius:4px;background:var(--design-editor-accent-color);color:var(--design-editor-accent-contrast-color);font:600 11px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;padding:2px 6px;white-space:nowrap;box-shadow:0 1px 2px color-mix(in srgb,var(--design-editor-accent-color) 15%,transparent);";
+    "position:fixed;z-index:100000;display:none;pointer-events:none;";
+  sizeBadge.className = "canvas-selection-label";
   appendEditorChromeNode(sizeBadge);
+
+  var textBaselineLayer = document.createElement("div");
+  textBaselineLayer.setAttribute(
+    "data-agent-native-edit-overlay",
+    "text-baseline",
+  );
+  textBaselineLayer.style.cssText =
+    "position:fixed;inset:0;z-index:99999;display:none;pointer-events:none;";
+  appendEditorChromeNode(textBaselineLayer);
 
   var insertionGuide = document.createElement("div");
   insertionGuide.setAttribute("data-agent-native-insertion-guide", "");
@@ -7608,7 +6745,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "insertion-guide",
   );
   insertionGuide.style.cssText =
-    "position:fixed;z-index:100000;display:none;pointer-events:none;background:var(--design-editor-accent-color);border-radius:999px;box-shadow:0 0 0 1px var(--design-editor-accent-color);";
+    "position:fixed;z-index:100000;display:none;pointer-events:none;background:var(--canvas-accent);border-radius:999px;box-shadow:0 0 0 1px var(--canvas-accent);";
   appendEditorChromeNode(insertionGuide);
 
   var snapGuideLayer = document.createElement("div");
@@ -7635,7 +6772,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var frameLabelLayer = document.createElement("div");
   frameLabelLayer.setAttribute("data-agent-native-edit-overlay", "frame-label");
   frameLabelLayer.style.cssText =
-    "position:fixed;inset:0;z-index:99992;display:block;pointer-events:none;";
+    "position:fixed;inset:0;z-index:99999;display:block;pointer-events:none;";
   appendEditorChromeNode(frameLabelLayer);
 
   var measurementOverlay = document.createElement("div");
@@ -7645,7 +6782,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "measurement",
   );
   measurementOverlay.style.cssText =
-    "position:fixed;inset:0;z-index:100001;display:none;pointer-events:none;color:var(--design-editor-measure-color);font:11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;";
+    "position:fixed;inset:0;z-index:100001;display:none;pointer-events:none;color:var(--canvas-measure);font:11px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;";
   appendEditorChromeNode(measurementOverlay);
 
   var componentTagOverlay = document.createElement("div");
@@ -7653,6 +6790,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "data-agent-native-edit-overlay",
     "component-tag",
   );
+  componentTagOverlay.className = "canvas-selection-label";
   componentTagOverlay.style.cssText =
     [
       "position:fixed",
@@ -7661,16 +6799,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       "pointer-events:auto",
       "cursor:pointer",
       "padding:2px 6px",
-      "border-radius:4px",
-      "font:11px/1.6 ui-sans-serif,system-ui,sans-serif",
-      "white-space:nowrap",
       "user-select:none",
       "-webkit-user-select:none",
-      "background:var(--design-editor-component-color)",
-      "color:var(--design-editor-component-contrast-color)",
-      "box-shadow:0 1px 4px color-mix(in srgb,var(--design-editor-component-color) 40%,transparent)",
-      "border:1px solid color-mix(in srgb,var(--design-editor-component-strong-color) 60%,transparent)",
-      "outline:2px solid transparent",
       "transition:opacity 0.1s",
     ].join(";") + ";";
   appendEditorChromeNode(componentTagOverlay);
@@ -7712,6 +6842,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       el.id ||
       "";
     componentTagOverlay.textContent = compName + " →";
+    applySelectionTone(componentTagOverlay, el);
     componentTagOverlay.setAttribute("data-component-node-id", nodeId);
     componentTagOverlay.setAttribute("data-component-name", compName);
 
@@ -7736,38 +6867,112 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     componentTagOverlay.style.display = "none";
     componentTagOverlay.removeAttribute("data-component-node-id");
     componentTagOverlay.removeAttribute("data-component-name");
+    sourceChipOverlay.style.display = "none";
   }
+
+  var sourceChipText: string | null = null;
+  var sourceChipAltHeld = false;
+  var sourceChipOverlay = document.createElement("div");
+  sourceChipOverlay.setAttribute("role", "button");
+  sourceChipOverlay.setAttribute(
+    "data-agent-native-edit-overlay",
+    "source-chip",
+  );
+  sourceChipOverlay.className = "canvas-selection-label";
+  sourceChipOverlay.style.cssText =
+    "position:fixed;z-index:100002;display:none;pointer-events:auto;cursor:pointer;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;";
+  appendEditorChromeNode(sourceChipOverlay);
+  sourceChipOverlay.addEventListener("mousedown", function (e) {
+    e.stopPropagation();
+    e.preventDefault();
+  });
+  sourceChipOverlay.addEventListener("click", function (e) {
+    e.stopPropagation();
+    e.preventDefault();
+    window.parent.postMessage(
+      { type: "agent-native:selection-source-chip-click" },
+      "*",
+    );
+  });
+
+  function updateSourceChip(el: Element | null, knownRect?: DOMRect): void {
+    if (!el || !sourceChipText || !sourceChipAltHeld) {
+      sourceChipOverlay.style.display = "none";
+      return;
+    }
+    var rect = knownRect || el.getBoundingClientRect();
+    var line = chromeLineScale();
+    var chipHeight = 20 * line;
+    var top = rect.top - chipHeight - 6 * line;
+    if (top < 4 * line) top = rect.bottom + 6 * line;
+    var left = rect.left;
+    if (componentTagOverlay.style.display !== "none") {
+      left = componentTagOverlay.getBoundingClientRect().right + 4 * line;
+    }
+    sourceChipOverlay.textContent = sourceChipText;
+    applySelectionTone(sourceChipOverlay, el);
+    sourceChipOverlay.style.display = "block";
+    sourceChipOverlay.style.fontSize = 11 * line + "px";
+    sourceChipOverlay.style.lineHeight = chipHeight + "px";
+    sourceChipOverlay.style.height = chipHeight + "px";
+    sourceChipOverlay.style.padding = "0 " + 6 * line + "px";
+    sourceChipOverlay.style.borderRadius = 4 * line + "px";
+    sourceChipOverlay.style.left = left + "px";
+    sourceChipOverlay.style.top = top + "px";
+  }
+
+  function setSourceChipAlt(held: boolean): void {
+    if (held === sourceChipAltHeld) return;
+    sourceChipAltHeld = held;
+    updateSourceChip(selectedEl);
+  }
+
+  window.addEventListener(
+    "keydown",
+    function (e) {
+      if (e.key === "Alt") setSourceChipAlt(true);
+    },
+    true,
+  );
+  window.addEventListener(
+    "keyup",
+    function (e) {
+      if (e.key === "Alt") setSourceChipAlt(false);
+    },
+    true,
+  );
+  window.addEventListener("blur", function () {
+    setSourceChipAlt(false);
+  });
+  window.addEventListener("message", function (e) {
+    if (e.source !== window.parent) return;
+    var data = (e.data ?? {}) as {
+      type?: unknown;
+      text?: unknown;
+      held?: unknown;
+    };
+    if (data.type === "agent-native:selection-source-chip") {
+      sourceChipText =
+        typeof data.text === "string" && data.text ? data.text : null;
+      updateSourceChip(selectedEl);
+    } else if (data.type === "agent-native:selection-source-alt") {
+      setSourceChipAlt(data.held === true);
+    }
+  });
 
   function applyElementOverlayChrome(
     overlay: HTMLElement,
     el: Element | null,
   ): void {
-    var color = chromeColorForElement(el);
-    var contrast = chromeContrastColorForElement(el);
-    var softChrome =
-      overlay.getAttribute("data-agent-native-soft-chrome") === "true";
-    overlay.style.borderColor = softChrome
-      ? "color-mix(in srgb," + color + " 64%,transparent)"
-      : color;
-    if (softChrome) {
-      overlay.style.background =
-        "color-mix(in srgb," + color + " 5%,transparent)";
-    } else if (
-      overlay === highlightOverlay ||
-      overlay.getAttribute("data-agent-native-edit-overlay") ===
-        "multi-selection"
-    ) {
-      overlay.style.background = "transparent";
-    }
-    overlay
-      .querySelectorAll(
-        "[data-agent-native-edit-handle],[data-agent-native-edit-overlay='multi-selection-handle']",
-      )
-      .forEach(function (node) {
-        if (!(node instanceof HTMLElement)) return;
-        node.style.borderColor = color;
-        node.style.background = contrast;
-      });
+    applySelectionTone(overlay, el);
+    overlay.toggleAttribute(
+      "data-soft",
+      overlay.getAttribute("data-agent-native-soft-chrome") === "true",
+    );
+    overlay.toggleAttribute(
+      "data-locked",
+      Boolean(el && isLayerInteractionBlocked(el)),
+    );
   }
 
   function setHighlightOverlayStyle(style: "default" | "soft"): void {
@@ -7785,6 +6990,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   function applySelectionChrome(el: Element | null): void {
     applyElementOverlayChrome(selectionOverlay, el);
+    applySelectionTone(sizeBadge, el);
   }
 
   function hideParentAutoLayoutOverlay(): void {
@@ -7825,6 +7031,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         { type: "agent-native:board-selection-rect", rect: null },
         "*",
       );
+    } else {
+      window.parent.postMessage(
+        {
+          type: "agent-native:screen-selection-bounds",
+          screenId: designCanvasScreenId,
+          rect: null,
+        },
+        "*",
+      );
     }
     hideSizeBadge();
     hideSpacingOverlay();
@@ -7844,6 +7059,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var enteredContainerElement: Element | null = null;
   var hostSelectedEl: Element | null = null;
   var selectionGeneration = 0;
+  var pointerSelectionGeneration = 0;
   var selectionChromeHidden = false;
   var hoveredEl: Element | null = null;
   var measurementModifierActive = false;
@@ -7876,9 +7092,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var activeMarqueeSelection: {
     startX: number;
     startY: number;
-    additive: boolean;
-    deep: boolean;
+    shiftKey: boolean;
+    metaKey: boolean;
+    ctrlKey: boolean;
     scope?: Element | null;
+    selectedBefore: Element | null;
+    passiveBefore: Element[];
     moved: boolean;
     pointerId?: number;
     candidates?: Element[];
@@ -7890,8 +7109,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     pendingMoveEvent?: MouseEvent | null;
     move: string;
     up: string;
+    removePointerCancelListeners: () => void;
     onMove: (ev: MouseEvent) => void;
     onUp: (ev: MouseEvent) => void;
+    onCancel: () => boolean;
   } | null = null;
   var activeTextEditEl: HTMLElement | null = null;
   var activeTextEditRange: Range | null = null;
@@ -7904,6 +7125,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var textEditInspectorFocused = false;
   var activeTextEditOriginalMinWidth = "";
   var activeTextEditOriginalMinHeight = "";
+  var activeTextEditDirty = false;
   var finishActiveTextEdit: ((commit: boolean) => void) | null = null;
   var pendingRuntimeDocumentUpdate: {
     html: string;
@@ -7930,6 +7152,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     nodeId: string;
     repeat: BeginTextEditRepeat | null;
     force: boolean;
+    isTextCreation: boolean;
     commitImmediately: boolean;
     deadline: number;
     raf: number;
@@ -8058,14 +7281,39 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     originalPointerEvents: string;
     lastReorder: { anchor: Element; placement: string; axis?: string } | null;
   } | null = null;
+  // Pointerup detail is always 0, and canceled pointerdown suppresses mousedown.
+  var lastShieldMouseClick: {
+    x: number;
+    y: number;
+    hit: Element;
+    selected: Element | null;
+    timestamp: number;
+  } | null = null;
+  var MOUSE_DOUBLE_CLICK_WINDOW_MS = 500;
+  // The selection a plain click found, before it changed it.
+  var doubleClickStartSelection: {
+    el: Element | null;
+    timestamp: number;
+  } | null = null;
   var suppressNextShieldClick = false;
   var suppressNextShieldClickTimer: ReturnType<typeof setTimeout> | null = null;
+  var lastShieldModifierCyclePoint: { x: number; y: number } | null = null;
+  var lastShieldModifierCycleTarget: Element | null = null;
+  function resetShieldModifierCycleState() {
+    lastShieldModifierCyclePoint = null;
+    lastShieldModifierCycleTarget = null;
+  }
   var hoveredSpacingHandleKey = "";
+  var spacingPreviewKind = "";
   var spacingHoverClearTimer: ReturnType<typeof setTimeout> | null = null;
   var lastSpacingPointerPoint: { x: number; y: number } | null = null;
   var spacingHandleStateByKey: Record<string, { value: number }> = {};
   var spacingHandleNodesByKey: Record<string, Element> = {};
   var spacingHatchNodesByKey: Record<string, Element> = {};
+  var spacingLineNodesByKey: Record<
+    string,
+    { node: HTMLElement; handle: SpacingPillHandle; lit: boolean } | undefined
+  > = {};
   var spacingOverlayRenderKey = "";
   var activeDragCancel: (() => boolean) | null = null;
   var activeDragStartedAt: number | null = null;
@@ -8236,9 +7484,75 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       "-" +
       Math.random().toString(36).slice(2);
     activeDragCancel = cancel;
+    hoveredEl = null;
+    hideHoverOverlay();
     activeDragStartedAt =
       typeof startedAt === "number" ? startedAt : Date.now();
+    detachDragInterruptionListeners();
+    detachDragInterruptionListeners = listenForActiveDragInterruption();
     postEditorDragState(true);
+  }
+
+  var detachDragInterruptionListeners: () => void = function () {};
+
+  function listenForActiveDragInterruption(): () => void {
+    var pointerEnded = false;
+    function interrupt(): void {
+      cancelActiveBridgeDrag();
+    }
+    function onPointerUp(): void {
+      pointerEnded = true;
+    }
+    function onLostPointerCapture(ev: Event): void {
+      var target = ev.target as Node | null;
+      if (pointerEnded || (target && target.isConnected)) return;
+      interrupt();
+    }
+    function onWindowBlur(): void {
+      if (editorWindowLostFocus()) interrupt();
+    }
+    function onVisibilityChange(): void {
+      if (document.visibilityState === "hidden") interrupt();
+    }
+    document.addEventListener("pointerup", onPointerUp, true);
+    document.addEventListener("pointercancel", interrupt, true);
+    document.addEventListener("lostpointercapture", onLostPointerCapture, true);
+    window.addEventListener("blur", onWindowBlur, true);
+    document.addEventListener("visibilitychange", onVisibilityChange, true);
+    return function () {
+      document.removeEventListener("pointerup", onPointerUp, true);
+      document.removeEventListener("pointercancel", interrupt, true);
+      document.removeEventListener(
+        "lostpointercapture",
+        onLostPointerCapture,
+        true,
+      );
+      window.removeEventListener("blur", onWindowBlur, true);
+      document.removeEventListener(
+        "visibilitychange",
+        onVisibilityChange,
+        true,
+      );
+    };
+  }
+
+  // The editor claims keyboard focus from the canvas iframe on its own; only
+  // the whole window losing focus means the release may never arrive here.
+  function editorWindowLostFocus(): boolean {
+    try {
+      return !window.top?.document.hasFocus();
+    } catch (_crossOriginEditor) {
+      return true;
+    }
+  }
+
+  // A layer mid-move is not content yet: the screen's content-size reporter
+  // waits for the drop before it grows the frame around it.
+  function setLayerMoveActive(active: boolean): void {
+    var win = window as Window & { __agentNativeLayerMoveActive?: boolean };
+    if (Boolean(win.__agentNativeLayerMoveActive) === active) return;
+    win.__agentNativeLayerMoveActive = active;
+    window.dispatchEvent(new Event("agent-native:layer-move-change"));
   }
 
   function clearActiveDragCancel(cancel?: () => boolean): void {
@@ -8246,6 +7560,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (!activeDragCancel) return;
     activeDragCancel = null;
     activeDragStartedAt = null;
+    detachDragInterruptionListeners();
     postEditorDragState(false);
     activeEditorDragId = "";
   }
@@ -8254,6 +7569,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var cancel = activeDragCancel;
     if (!cancel) return false;
     activeDragCancel = null;
+    detachDragInterruptionListeners();
     postEditorDragState(false);
     activeEditorDragId = "";
     return cancel();
@@ -8309,6 +7625,37 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }, MOVE_CANCEL_RACE_GRACE_MS);
   }
 
+  // Only a host holding keyboard focus forwards Escape. Its cancel was posted
+  // before the release ran, so a commit behind a self-posted message sees it.
+  var RELEASE_COMMIT_BARRIER = "agent-native:release-commit-barrier";
+  var pendingReleaseCommit: {
+    releasedAt: number;
+    commit: () => void;
+    cancel: () => void;
+  } | null = null;
+  function commitAfterForwardedCancels(
+    releasedAt: number,
+    commit: () => void,
+    cancel: () => void,
+  ): void {
+    if (document.hasFocus()) {
+      commit();
+      return;
+    }
+    pendingReleaseCommit = {
+      releasedAt: releasedAt,
+      commit: commit,
+      cancel: cancel,
+    };
+    window.postMessage({ type: RELEASE_COMMIT_BARRIER }, "*");
+  }
+  window.addEventListener("message", function (e) {
+    if (e.source !== window || e.data?.type !== RELEASE_COMMIT_BARRIER) return;
+    var release = pendingReleaseCommit;
+    pendingReleaseCommit = null;
+    if (release) release.commit();
+  });
+
   // Used ONLY by the "agent-native:cancel-active-drag" message handler, so
   // the grace window above is never reachable from the plain-keydown Escape
   // path (which keeps calling cancelActiveBridgeDrag directly, touching only
@@ -8341,6 +7688,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       if (cancelActiveBridgeDrag()) return true;
     }
     if (
+      pendingReleaseCommit &&
+      typeof pressedAt === "number" &&
+      pressedAt < pendingReleaseCommit.releasedAt
+    ) {
+      var release = pendingReleaseCommit;
+      pendingReleaseCommit = null;
+      release.cancel();
+      return true;
+    }
+    if (
       pendingMoveCommitRevert &&
       typeof pressedAt === "number" &&
       pressedAt < pendingMoveCommitRevert.releasedAt
@@ -8368,8 +7725,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         "multi-selection-handle",
       );
       handle.setAttribute("data-corner", pos);
+      handle.className = "canvas-selection-handle";
       handle.style.cssText =
-        "position:absolute;z-index:1;width:7px;height:7px;border:1px solid var(--design-editor-accent-color);background:var(--design-editor-accent-contrast-color);box-sizing:border-box;border-radius:0;pointer-events:auto;cursor:" +
+        "position:absolute;z-index:1;width:7px;height:7px;pointer-events:auto;cursor:" +
         (pos === "nw" || pos === "se" ? "nwse-resize" : "nesw-resize") +
         ";";
       if (pos.indexOf("n") !== -1) handle.style.top = "-4px";
@@ -8385,7 +7743,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var overlay = document.createElement("div");
     overlay.setAttribute("data-agent-native-edit-overlay", "repeat-instance");
     overlay.style.cssText =
-      "position:fixed;pointer-events:none;z-index:99995;border:1px dashed color-mix(in srgb,var(--design-editor-accent-color) 70%,transparent);background:transparent;display:none;box-sizing:border-box;";
+      "position:fixed;pointer-events:none;z-index:99995;border:1px dashed color-mix(in srgb,var(--canvas-accent) 70%,transparent);background:transparent;display:none;box-sizing:border-box;";
     appendEditorChromeNode(overlay);
     return overlay;
   }
@@ -8427,14 +7785,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   function makePassiveSelectionOverlay(style: "default" | "soft"): HTMLElement {
     var overlay = document.createElement("div");
+    overlay.className = "canvas-selection-outline";
     overlay.setAttribute("data-agent-native-edit-overlay", "multi-selection");
+    overlay.setAttribute("data-selected", "");
     if (style === "soft") {
       overlay.setAttribute("data-agent-native-soft-chrome", "true");
+      overlay.setAttribute("data-soft", "");
     }
     overlay.style.cssText =
-      style === "soft"
-        ? "position:fixed;pointer-events:none;z-index:99996;border:1px solid color-mix(in srgb,var(--design-editor-accent-color) 64%,transparent);background:color-mix(in srgb,var(--design-editor-accent-color) 5%,transparent);display:none;box-sizing:border-box;"
-        : "position:fixed;pointer-events:none;z-index:99996;border:1.5px solid var(--design-editor-accent-color);background:transparent;display:none;box-sizing:border-box;";
+      "position:fixed;pointer-events:none;z-index:99996;display:none;";
     appendEditorChromeNode(overlay);
     return overlay;
   }
@@ -8496,13 +7855,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     elements: Element[],
     style: "default" | "soft" = "default",
   ): void {
-    var nextPassiveEls = elements.filter(function (el, index, all) {
-      return (
-        el &&
-        el !== selectedEl &&
-        document.documentElement.contains(el) &&
-        all.indexOf(el) === index
-      );
+    var seenPassiveEls = new Set<Element>();
+    var nextPassiveEls = elements.filter(function (el) {
+      if (
+        el === selectedEl ||
+        !document.documentElement.contains(el) ||
+        seenPassiveEls.has(el)
+      ) {
+        return false;
+      }
+      seenPassiveEls.add(el);
+      return true;
     });
     if (
       style === passiveSelectionOverlayPoolStyle &&
@@ -8521,6 +7884,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     passiveSelectionOverlayRects = passiveSelectionEls.map(function (el) {
       return el.getBoundingClientRect();
     });
+    var repositioned: Array<{
+      overlay: HTMLElement;
+      el: Element;
+      placement: OverlayPlacement;
+    }> = [];
     passiveSelectionEls.forEach(function (el, index) {
       var overlay = passiveSelectionOverlays[index];
       var previousRect = previousPassiveRects[index];
@@ -8535,8 +7903,20 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         overlay &&
         (poolStyleChanged || previousPassiveEls[index] !== el || boundsChanged)
       ) {
-        positionOverlay(overlay, el);
+        repositioned.push({
+          overlay: overlay,
+          el: el,
+          placement: readOverlayPlacement(el),
+        });
       }
+    });
+    repositioned.forEach(function (entry) {
+      if (entry.placement.kind === "hidden") {
+        entry.overlay.style.display = "none";
+        return;
+      }
+      writeOverlayPlacement(entry.overlay, entry.placement);
+      applyElementOverlayChrome(entry.overlay, entry.el);
     });
     positionMultiSelectionBounds();
   }
@@ -8807,9 +8187,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       for (var t = 0; t < held.length; t += 1) recordSourceTree(held[t]!);
       return;
     }
-    var hasTemplateChild = !!(root as Element).querySelector(
-      ":scope > template",
-    );
+    var hasTemplateChild = false;
+    for (
+      var elChild = (root as Element).firstElementChild;
+      elChild;
+      elChild = elChild.nextElementSibling
+    ) {
+      if (elChild.nodeName === "TEMPLATE") {
+        hasTemplateChild = true;
+        break;
+      }
+    }
     var children = (root as Element).childNodes;
     for (var i = 0; i < children.length; i += 1) {
       var child = children[i]!;
@@ -8901,10 +8289,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     });
 
     var liveNodes = new Map<string, Element[]>();
+    var templateSiblingsByParent = new WeakMap<Element, Element[]>();
     function collectLiveSourceElements(root: Node): void {
       if (root.nodeType !== 1) return;
       var element = root as Element;
-      if (isTemplateCloneElement(element)) return;
+      if (
+        element !== body &&
+        repeatTemplateOwning(element, templateSiblingsByParent)
+      )
+        return;
       var nodeId = element.getAttribute("data-agent-native-node-id");
       if (nodeId) {
         var matches = liveNodes.get(nodeId);
@@ -8937,7 +8330,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var element = matches[0]!;
       if (
         !isSourceOwned(element) ||
-        isTemplateCloneElement(element) ||
         element.tagName.toLowerCase() !== entry.tagName
       ) {
         return;
@@ -9583,7 +8975,23 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (!nextDoc || !nextDoc.body) return;
 
     var persistentNodes = Array.prototype.slice.call(
-      document.querySelectorAll("[data-agent-native-edit-overlay]"),
+      document.querySelectorAll(
+        [
+          "[data-agent-native-edit-overlay]",
+          "script[data-agent-native-shader-runtime]",
+          "script[data-agent-native-shader-fill-preview-bridge]",
+          "script[data-agent-native-tweak-bridge]",
+          "script[data-agent-native-zoom-bridge]",
+          "script[data-agent-native-nav-bridge]",
+          "script[data-agent-native-preview-theme-bridge]",
+          "script[data-agent-native-hit-test-bridge]",
+          "script[data-agent-native-embedded-wheel-bridge]",
+          "script[data-agent-native-animation-pause-bridge]",
+          "script[data-agent-native-editor-theme]",
+          "script[data-agent-native-editor-chrome-bridge]",
+          "script[data-agent-native-content-size-bridge]",
+        ].join(","),
+      ),
     );
     var activeSelector =
       preferredSelector || (selectedEl ? getSelector(selectedEl) : "");
@@ -9608,8 +9016,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (lastSourceHeadHtml === null) {
       // First patch after a srcdoc build. The document already carries the
       // head it was built from, so this seeds the baseline — but it cannot
-      // just adopt: when the first patch is itself a head edit (a breakpoint,
-      // motion or token write, none of which reload the frame any more),
+      // just adopt: when the first patch is itself a head edit (a breakpoint
+      // or token write, neither of which reloads the frame any more),
       // adopting means that stylesheet never reaches the live document and
       // every later diff is measured against a head that was never applied.
       // Insert only what is genuinely new; replaceSourceHeadNodes skips nodes
@@ -9853,6 +9261,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     spacingHandleStateByKey = {};
     spacingHandleNodesByKey = {};
     spacingHatchNodesByKey = {};
+    spacingLineNodesByKey = {};
     spacingOverlayRenderKey = "";
     if (!spacingDrag) spacingBadge.style.display = "none";
   }
@@ -9907,14 +9316,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   }
 
   function spacingColor(kind: string): string {
-    return kind === "gap" ? "#ff4fd8" : "var(--design-editor-accent-color)";
+    return kind === "padding"
+      ? "var(--canvas-accent)"
+      : "var(--canvas-spacing, fuchsia)";
   }
 
   function spacingFill(kind: string, orientation: string): string {
-    var tint =
-      kind === "gap" ? "rgba(255, 79, 216, 0.28)" : "rgba(46, 168, 255, 0.24)";
-    var stripe =
-      kind === "gap" ? "rgba(255, 79, 216, 0.58)" : "rgba(46, 168, 255, 0.52)";
+    var color = spacingColor(kind);
+    var tint = "color-mix(in srgb," + color + " 24%,transparent)";
+    var stripe = "color-mix(in srgb," + color + " 56%,transparent)";
     var angle = orientation === "vertical" ? "135deg" : "45deg";
     var scale = chromeLineScale();
     return (
@@ -9954,7 +9364,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   // pixels; callers multiply by chromeLineScale() so the hit area keeps a
   // constant on-screen size regardless of canvas zoom, matching how the
   // handle line's own thickness (chromeLineScale()) is derived.
-  var PADDING_HANDLE_HIT_TOLERANCE_BASE = 4;
+  var PADDING_HANDLE_HIT_TOLERANCE_BASE = 6;
 
   function hitRectForPaddingHandle(
     line: { x: number; y: number; width: number; height: number } | undefined,
@@ -9970,6 +9380,22 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var hitY = Math.max(minY, line.y - tolerance);
     var hitRight = Math.min(maxX, line.x + line.width + tolerance);
     var hitBottom = Math.min(maxY, line.y + line.height + tolerance);
+    var cornerClearance = 24 * chromeLineScale();
+    if (line.width >= line.height) {
+      var bandLeft = region.x + cornerClearance;
+      var bandRight = region.x + region.width - cornerClearance;
+      if (bandRight - bandLeft > hitRight - hitX) {
+        hitX = bandLeft;
+        hitRight = bandRight;
+      }
+    } else {
+      var bandTop = region.y + cornerClearance;
+      var bandBottom = region.y + region.height - cornerClearance;
+      if (bandBottom - bandTop > hitBottom - hitY) {
+        hitY = bandTop;
+        hitBottom = bandBottom;
+      }
+    }
     return {
       x: hitX,
       y: hitY,
@@ -10053,6 +9479,42 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
               config.elementRect || { width: 0, height: 0 },
             )
           : roundedRegion;
+    if (config.kind === "padding" || config.kind === "margin") {
+      var axis = config.orientation === "vertical" ? "x" : "y";
+      var extent = axis === "x" ? "width" : "height";
+      var near = config.side === "top" || config.side === "left";
+      var boundary =
+        config.kind === "padding"
+          ? roundedRegion[axis] + (near ? 0 : roundedRegion[extent])
+          : near
+            ? 0
+            : config.elementRect[extent];
+      var positive = config.line[axis] + config.line[extent] / 2 > boundary;
+      var band = chromeLineScale();
+      var end = hit[axis] + hit[extent];
+      if (positive) hit[axis] = Math.max(hit[axis], boundary + band);
+      else end = Math.min(end, boundary - band);
+      if (config.kind === "padding" && config.elementRect) {
+        var reach = Math.min(
+          4 * band,
+          config.elementRect[extent] * HANDLE_MAX_INWARD_FRACTION - band,
+        );
+        if (positive) end = Math.max(end, boundary + band + reach);
+        else hit[axis] = Math.min(hit[axis], boundary - band - reach);
+      }
+      hit[extent] = Math.max(0, end - hit[axis]);
+      if (config.kind === "padding") {
+        var edgeGap = 5 * band;
+        var bandStart = positive ? boundary + edgeGap : roundedRegion[axis];
+        var bandEnd = positive
+          ? roundedRegion[axis] + roundedRegion[extent]
+          : boundary - edgeGap;
+        if (bandEnd - bandStart > hit[extent]) {
+          hit[axis] = bandStart;
+          hit[extent] = bandEnd - bandStart;
+        }
+      }
+    }
     return {
       key: config.key,
       groupKey: config.groupKey || config.key,
@@ -10129,6 +9591,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         makeSpacingHandle({
           key: "padding:top",
           kind: "padding",
+          elementRect: rect,
           property: "paddingTop",
           oppositeProperty: "paddingBottom",
           side: "top",
@@ -10154,6 +9617,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         makeSpacingHandle({
           key: "padding:bottom",
           kind: "padding",
+          elementRect: rect,
           property: "paddingBottom",
           oppositeProperty: "paddingTop",
           side: "bottom",
@@ -10179,6 +9643,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         makeSpacingHandle({
           key: "padding:left",
           kind: "padding",
+          elementRect: rect,
           property: "paddingLeft",
           oppositeProperty: "paddingRight",
           side: "left",
@@ -10204,6 +9669,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         makeSpacingHandle({
           key: "padding:right",
           kind: "padding",
+          elementRect: rect,
           property: "paddingRight",
           oppositeProperty: "paddingLeft",
           side: "right",
@@ -10548,14 +10014,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       x = rect.left + handle.region.x + handle.region.width / 2;
       y = rect.top + handle.region.y + handle.region.height / 2;
     }
-    spacingBadge.textContent =
+    var spacingValue =
       handle.kind === "margin" &&
       handle.valueLabel === "auto" &&
       value === handle.value
         ? "auto"
-        : String(clampSpacingValue(value, handle.kind === "margin")) + "px";
+        : String(clampSpacingValue(value, handle.kind === "margin"));
     spacingBadge.style.display = "block";
-    spacingBadge.style.background = spacingColor(handle.kind);
+    spacingBadge.textContent = spacingValue;
+    spacingBadge.style.background =
+      "color-mix(in srgb," + spacingColor(handle.kind) + " 65%, black)";
     spacingBadge.style.fontSize = 10 * line + "px";
     spacingBadge.style.padding = 2 * line + "px " + 4 * line + "px";
     spacingBadge.style.borderRadius = 3 * line + "px";
@@ -10591,26 +10059,26 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     lineNode.setAttribute("data-agent-native-spacing-line", handle.kind);
     lineNode.style.position = "absolute";
     lineNode.style.display = "block";
+    lineNode.style.boxSizing = "border-box";
     lineNode.style.pointerEvents = "none";
-    lineNode.style.borderRadius = "999px";
-    lineNode.style.left = handle.line.x + "px";
-    lineNode.style.top = handle.line.y + "px";
-    lineNode.style.width = handle.line.width + "px";
-    lineNode.style.height = handle.line.height + "px";
-    lineNode.style.background = spacingColor(handle.kind);
+    lineNode.style.zIndex = "4";
+    styleSpacingPill(lineNode, handle, active || hovered);
+    spacingLineNodesByKey[handle.key] = {
+      node: lineNode,
+      handle: handle,
+      lit: active || hovered,
+    };
     spacingOverlay.appendChild(lineNode);
 
-    // Visual-only hatch band over the full padding region. Purely decorative
-    // (pointer-events: none) — it must never intercept clicks, since only the
-    // small hit node below is allowed to start a padding drag. Hatch is a
-    // hover affordance only: it shows the band the user is about to resize,
-    // and disappears the instant a drag starts (kind === "padding" only, per
-    // the reported regression; gap handles are out of scope for this fix).
     // Constant-screen-size chrome: tile the hatch pattern at a size that
     // compensates for the host's iframe scale (matches spacingFill's scaled
     // stripe stops — a fixed 6px tile would clip the scaled pattern).
     var hatchTile = 6 * chromeLineScale() + "px";
-    if (handle.kind === "padding" || handle.kind === "margin") {
+    if (
+      handle.kind === "padding" ||
+      handle.kind === "margin" ||
+      handle.kind === "gap"
+    ) {
       var hatchNode = document.createElement("span");
       hatchNode.setAttribute("data-agent-native-spacing-hatch", handle.kind);
       hatchNode.style.position = "absolute";
@@ -10622,9 +10090,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       hatchNode.style.top = handle.region.y + "px";
       hatchNode.style.width = handle.region.width + "px";
       hatchNode.style.height = handle.region.height + "px";
-      hatchNode.style.background = hovered
-        ? spacingFill(handle.kind, handle.orientation)
-        : "transparent";
+      paintSpacingHatch(hatchNode, handle, hovered, active);
       spacingHatchNodesByKey[handle.key] = hatchNode;
       spacingOverlay.appendChild(hatchNode);
     }
@@ -10638,7 +10104,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     regionNode.style.boxSizing = "border-box";
     regionNode.style.pointerEvents = "auto";
     regionNode.style.zIndex =
-      handle.kind === "padding" ? "3" : handle.kind === "margin" ? "1" : "0";
+      handle.kind === "padding" || handle.kind === "margin" ? "3" : "0";
     regionNode.style.backgroundSize = hatchTile + " " + hatchTile;
     regionNode.style.cursor =
       handle.orientation === "vertical" ? "ew-resize" : "ns-resize";
@@ -10706,11 +10172,78 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
       var hatchNode = spacingHatchNodesByKey[handle.key];
       if (hatchNode) {
-        (hatchNode as HTMLElement).style.background = hovered
-          ? spacingFill(handle.kind, handle.orientation)
-          : "transparent";
+        paintSpacingHatch(hatchNode as HTMLElement, handle, hovered, active);
+      }
+      var pill = spacingLineNodesByKey[handle.key];
+      if (pill) {
+        pill.lit = active || hovered;
+        styleSpacingPill(pill.node, pill.handle, pill.lit);
       }
     });
+  }
+
+  function paintSpacingHatch(
+    node: HTMLElement,
+    handle: { kind: string; orientation: string },
+    hovered: boolean,
+    active: boolean,
+  ): void {
+    var band = handle.kind !== "gap";
+    var filled = band ? hovered || active : hovered && !active;
+    node.style.background = filled
+      ? spacingFill(handle.kind, handle.orientation)
+      : "transparent";
+    node.style.outline =
+      band && active
+        ? chromeLineScale() + "px solid " + spacingColor(handle.kind)
+        : "0";
+    node.style.outlineOffset = -chromeLineScale() + "px";
+  }
+
+  type SpacingPillHandle = {
+    kind: string;
+    line: { x: number; y: number; width: number; height: number } | undefined;
+  };
+
+  function syncSpacingPillVisibility(): void {
+    Object.keys(spacingLineNodesByKey).forEach(function (key) {
+      var pill = spacingLineNodesByKey[key];
+      if (pill) styleSpacingPill(pill.node, pill.handle, pill.lit);
+    });
+  }
+
+  function styleSpacingPill(
+    node: HTMLElement,
+    handle: SpacingPillHandle,
+    emphasized: boolean,
+  ): void {
+    var line = handle.line;
+    if (!line) return;
+    node.style.display =
+      emphasized || measurementModifierActive ? "block" : "none";
+    var scale = chromeLineScale();
+    var horizontal = line.width >= line.height;
+    var tick = Math.max(line.width, line.height) / scale;
+    var length =
+      (Math.min(20, Math.max(8, tick + 2)) + (emphasized ? 4 : 0)) * scale;
+    var thickness = 4 * scale;
+    var width = horizontal ? length : thickness;
+    var height = horizontal ? thickness : length;
+    var color = spacingColor(handle.kind);
+    node.style.left = line.x + line.width / 2 - width / 2 + "px";
+    node.style.top = line.y + line.height / 2 - height / 2 + "px";
+    node.style.width = width + "px";
+    node.style.height = height + "px";
+    node.style.borderRadius = "999px";
+    node.style.background = emphasized
+      ? "color-mix(in srgb," + color + " 80%,black)"
+      : color;
+    node.style.boxShadow =
+      "0 0 0 " +
+      scale +
+      "px var(--canvas-accent-contrast),0 1px 2px color-mix(in srgb," +
+      color +
+      " 25%,transparent)";
   }
 
   function activeSpacingGroupKeys(
@@ -10748,10 +10281,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     handles: ({
       key: string;
       groupKey: string;
+      kind: string;
     } | null)[],
   ): Record<string, boolean> {
     var hoverGroupKeys: Record<string, boolean> = {};
     if (spacingDrag) return hoverGroupKeys;
+    if (spacingPreviewKind) {
+      handles.forEach(function (handle) {
+        if (handle && handle.kind === spacingPreviewKind)
+          hoverGroupKeys[handle.groupKey] = true;
+      });
+    }
     var hoveredKey = hoveredSpacingHandleKey;
     if (!hoveredKey) return hoverGroupKeys;
     var handleByKey: Record<string, { groupKey: string }> = {};
@@ -10778,6 +10318,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       hideSpacingOverlay();
       return;
     }
+    var selectionBorder = window.getComputedStyle(selectionOverlay);
+    spacingOverlay.style.inset = [
+      selectionBorder.borderTopWidth,
+      selectionBorder.borderRightWidth,
+      selectionBorder.borderBottomWidth,
+      selectionBorder.borderLeftWidth,
+    ]
+      .map(function (width) {
+        return -(parseFloat(width) || 0) + "px";
+      })
+      .join(" ");
     var activeHandle = spacingDrag ? spacingDrag.handle : null;
     var activeGroupKeys = activeSpacingGroupKeys(handles, activeHandle);
     var hoverGroupKeys = hoverSpacingGroupKeys(handles);
@@ -10822,6 +10373,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     spacingHandleStateByKey = {};
     spacingHandleNodesByKey = {};
     spacingHatchNodesByKey = {};
+    spacingLineNodesByKey = {};
     handles.forEach(function (handle) {
       renderSpacingHandle(handle, activeGroupKeys, hoverGroupKeys);
     });
@@ -10893,7 +10445,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var spacingKey = spacingKeyFromTarget(
       e.target && e.target.nodeType === 1 ? e.target : null,
     );
-    if (!spacingKey) return;
+    if (!spacingKey) {
+      if (hoveredSpacingHandleKey) {
+        clearSpacingHoverTimer();
+        hoveredSpacingHandleKey = "";
+        updateSpacingOverlay(selectedEl);
+      }
+      return;
+    }
     if (e.altKey) {
       handleShieldPointerMove(e);
       return;
@@ -10902,60 +10461,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     activateSpacingHandle(spacingKey);
   }
 
-  function spacingHandleKeyAtPoint(clientX: number, clientY: number): string {
-    if (!selectedEl || !document.documentElement.contains(selectedEl)) {
-      return "";
-    }
-    var rect = selectedEl.getBoundingClientRect();
-    var localX = clientX - rect.left;
-    var localY = clientY - rect.top;
-    var keys = Object.keys(spacingHandleStateByKey);
-    for (var i = 0; i < keys.length; i += 1) {
-      var handle = spacingHandleStateByKey[keys[i]];
-      if (!handle) continue;
-      var hit = handle.hit || handle.region;
-      if (!hit) continue;
-      if (
-        localX >= hit.x &&
-        localX <= hit.x + hit.width &&
-        localY >= hit.y &&
-        localY <= hit.y + hit.height
-      ) {
-        return handle.key;
-      }
-    }
-    return "";
-  }
-
-  function spacingRegionFromPoint(
-    clientX: number,
-    clientY: number,
-  ): Element | null {
-    var targets = document.elementsFromPoint
-      ? document.elementsFromPoint(clientX, clientY)
-      : [document.elementFromPoint(clientX, clientY)];
-    for (var i = 0; i < targets.length; i += 1) {
-      var target = targets[i];
-      if (!target || target.nodeType !== 1 || !target.closest) continue;
-      var region = target.closest("[data-agent-native-spacing-region]");
-      if (region) return region;
-    }
-    return null;
-  }
-
   function selectedSpacingSurfaceContainsPoint(
     clientX: number,
     clientY: number,
   ): boolean {
     if (!selectedEl || !document.documentElement.contains(selectedEl))
       return false;
-    var region = spacingRegionFromPoint(clientX, clientY);
-    if (region) {
-      var spacingKey = region.getAttribute
-        ? region.getAttribute("data-spacing-key")
-        : "";
-      if (spacingKey) activateSpacingHandle(spacingKey);
-      setHoverToSelectedElementFromSpacingSurface();
+    var spacingKey = spacingKeyFromTarget(
+      document.elementFromPoint(clientX, clientY),
+    );
+    if (spacingKey) {
+      activateSpacingHandle(spacingKey);
       return true;
     }
     var hit = elementFromEditorPoint(clientX, clientY);
@@ -10995,8 +10511,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return false;
   }
 
-  var HANDLE_MAX_INWARD_FRACTION = 0.25;
-
   function isAxisAlignedTransform(transform: string): boolean {
     if (!transform || transform === "none") return true;
     var matrixMatch = /^matrix\(([^)]+)\)$/.exec(transform);
@@ -11030,16 +10544,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       Math.abs(matrix3dValues[11]!) < 0.001 &&
       Math.abs(matrix3dValues[10]! - 1) < 0.001 &&
       Math.abs(matrix3dValues[15]! - 1) < 0.001
-    );
-  }
-
-  function clampHandleInwardReach(nominalInward, elementDimension) {
-    if (!Number.isFinite(elementDimension) || elementDimension <= 0) {
-      return nominalInward;
-    }
-    return Math.min(
-      nominalInward,
-      elementDimension * HANDLE_MAX_INWARD_FRACTION,
     );
   }
 
@@ -11486,10 +10990,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       el.getAttribute("data-agent-native-primitive") ||
       ""
     ).toLowerCase();
-    if (kind !== "rectangle" && kind !== "polygon" && kind !== "star")
+    if (
+      kind !== "frame" &&
+      kind !== "rectangle" &&
+      kind !== "polygon" &&
+      kind !== "star"
+    )
       return [];
     if (!cornerRadiusHasVisiblePaint(el)) return [];
-    if (kind === "rectangle") return ["nw", "ne", "se", "sw"];
+    if (kind === "frame" || kind === "rectangle")
+      return ["nw", "ne", "se", "sw"];
     var path = radiusPathData(el);
     if (!path || path.malformed) return [];
     if (kind === "star") return ["vertex-0"];
@@ -11526,7 +11036,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var handle = document.createElement("span");
       handle.setAttribute("data-agent-native-radius-handle", key);
       handle.style.cssText =
-        "position:absolute;z-index:2;width:9px;height:9px;border:1.5px solid var(--design-editor-accent-color);background:var(--design-editor-accent-contrast-color);box-sizing:border-box;border-radius:999px;box-shadow:0 1px 2px color-mix(in srgb,var(--design-editor-accent-color) 25%,transparent);pointer-events:auto;cursor:pointer;display:none;";
+        "position:absolute;z-index:2;width:9px;height:9px;border:1.5px solid var(--canvas-accent);background:var(--canvas-accent-contrast);box-sizing:border-box;border-radius:999px;box-shadow:0 1px 2px color-mix(in srgb,var(--canvas-accent) 25%,transparent);pointer-events:auto;cursor:pointer;display:none;";
       selectionOverlay.appendChild(handle);
     });
   }
@@ -11701,10 +11211,22 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var line = chromeLineScale();
     var elWidth = NaN;
     var elHeight = NaN;
+    var elRect: DOMRect | null = null;
     if (el && document.documentElement.contains(el)) {
-      var elRect = el.getBoundingClientRect();
+      elRect = el.getBoundingClientRect();
       elWidth = elRect.width;
       elHeight = elRect.height;
+    }
+    var ownLabel = frameLabelRectAbove(el);
+    function topReach(left: number, right: number, outward: number): number {
+      return elRect
+        ? topReachClearOfLabel(
+            { left: left, right: right },
+            elRect.top,
+            ownLabel,
+            outward,
+          )
+        : outward;
     }
 
     selectionOverlay
@@ -11712,7 +11234,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       .forEach(function (edge) {
         var pos = edge.getAttribute("data-agent-native-edge-handle");
         if (pos === "n" || pos === "s") {
-          var outwardY = 5 * sy;
+          var outwardY =
+            pos === "n" && elRect
+              ? topReach(elRect.left, elRect.right, 5 * sy)
+              : 5 * sy;
           var inwardY = clampHandleInwardReach(5 * sy, elHeight);
           edge.style.height = outwardY + inwardY + "px";
           edge.style[pos === "n" ? "top" : "bottom"] = -outwardY + "px";
@@ -11729,25 +11254,38 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       .querySelectorAll("[data-agent-native-edit-handle]")
       .forEach(function (handle) {
         var pos = handle.getAttribute("data-agent-native-edit-handle") || "";
-        var sizeX = 7 * line;
-        var sizeY = 7 * line;
-        var inwardX = clampHandleInwardReach(sizeX - 4 * line, elWidth);
-        var inwardY = clampHandleInwardReach(sizeY - 4 * line, elHeight);
-        handle.style.width = sizeX + "px";
-        handle.style.height = sizeY + "px";
-        handle.style.borderWidth = 1 * line + "px";
-        if (pos.indexOf("n") !== -1) {
-          handle.style.top = inwardY - sizeY + "px";
+        var hit = getCornerHitGeometry(sx, sy, elWidth, elHeight);
+        if (pos.includes("n") && elRect && ownLabel) {
+          var inwardX = hit.width - hit.outwardX;
+          hit = getCornerHitGeometry(
+            sx,
+            sy,
+            elWidth,
+            elHeight,
+            pos.includes("w")
+              ? topReach(
+                  elRect.left - hit.outwardX,
+                  elRect.left + inwardX,
+                  hit.outwardY,
+                )
+              : topReach(
+                  elRect.right - inwardX,
+                  elRect.right + hit.outwardX,
+                  hit.outwardY,
+                ),
+          );
         }
-        if (pos.indexOf("s") !== -1) {
-          handle.style.bottom = inwardY - sizeY + "px";
-        }
-        if (pos.indexOf("w") !== -1) {
-          handle.style.left = inwardX - sizeX + "px";
-        }
-        if (pos.indexOf("e") !== -1) {
-          handle.style.right = inwardX - sizeX + "px";
-        }
+        var vertical = pos.includes("n") ? "top" : "bottom";
+        var horizontal = pos.includes("w") ? "left" : "right";
+        handle.style.width = hit.width + "px";
+        handle.style.height = hit.height + "px";
+        handle.style[horizontal] = -hit.outwardX + "px";
+        handle.style[vertical] = -hit.outwardY + "px";
+        var mark = handle.firstElementChild;
+        mark.style.width = mark.style.height = 7 * line + "px";
+        mark.style.borderWidth = line + "px";
+        mark.style[horizontal] = hit.outwardX - 4 * line + "px";
+        mark.style[vertical] = hit.outwardY - 4 * line + "px";
       });
 
     var radiusHandleKeys = cornerRadiusHandleKeys(el);
@@ -11866,14 +11404,76 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         var yLength = Math.hypot(matrix.c, matrix.d) || 1;
         var signX = west ? 1 : -1;
         var signY = north ? 1 : -1;
-        targetPoint.x +=
-          4 *
-          line *
-          ((signX * matrix.a) / xLength + (signY * matrix.c) / yLength);
-        targetPoint.y +=
-          4 *
-          line *
-          ((signX * matrix.b) / xLength + (signY * matrix.d) / yLength);
+        var sine =
+          Math.abs(matrix.a * matrix.d - matrix.b * matrix.c) /
+          (xLength * yLength);
+        var widthNormal = box.width * xLength * sine;
+        var heightNormal = box.height * yLength * sine;
+        var discClearance = size / 2 + selectionOverlay.clientLeft + 0.5 * line;
+        var clearance = CORNER_HIT_REACH_PX * Math.max(sx, sy) + discClearance;
+        if (radiusPrimitiveKind(el) === "frame") {
+          var frameInset = Math.max(
+            clearance,
+            Math.min(radii.x * xLength, radii.y * yLength) * (1 - Math.SQRT1_2),
+          );
+          var frameX = Math.min(frameInset, (widthNormal - size) / 2);
+          var frameY = Math.min(frameInset, (heightNormal - size) / 2);
+          if (
+            Math.min(frameX, frameY) < 5 * line + discClearance ||
+            Math.max(frameX, frameY) < clearance
+          ) {
+            handle.style.display = "none";
+            return;
+          }
+          targetPoint = radiusLocalBoxPointToViewport(
+            targetGeometry,
+            west
+              ? frameX / (xLength * sine)
+              : box.width - frameX / (xLength * sine),
+            north
+              ? frameY / (yLength * sine)
+              : box.height - frameY / (yLength * sine),
+          );
+        } else {
+          if (
+            Math.min(widthNormal, heightNormal) <
+            2 * (clearance + size / 2)
+          ) {
+            handle.style.display = "none";
+            return;
+          }
+          if (
+            isNewSelectionTarget ||
+            !isRadiusHandleVisible ||
+            handle.radiusInset === undefined
+          ) {
+            var radiusX = radii.x * xLength * sine;
+            var radiusY = radii.y * yLength * sine;
+            var edgeClearance = 5 * Math.max(sx, sy) + discClearance;
+            var desiredInset = Math.max(
+              4 * line * sine,
+              clearance - Math.max(radiusX, radiusY),
+              edgeClearance - Math.min(radiusX, radiusY),
+            );
+            var inset = Math.min(
+              desiredInset,
+              Math.min(widthNormal - radiusX, heightNormal - radiusY) -
+                clearance,
+            );
+            handle.radiusInset = {
+              x: Math.max(edgeClearance - radiusX, inset) / (sine * line),
+              y: Math.max(edgeClearance - radiusY, inset) / (sine * line),
+            };
+          }
+          var insetX = handle.radiusInset.x * line;
+          var insetY = handle.radiusInset.y * line;
+          targetPoint.x +=
+            (insetX * signX * matrix.a) / xLength +
+            (insetY * signY * matrix.c) / yLength;
+          targetPoint.y +=
+            (insetX * signX * matrix.b) / xLength +
+            (insetY * signY * matrix.d) / yLength;
+        }
         var overlayBox = borderBoxDimensions(
           window.getComputedStyle(selectionOverlay),
         );
@@ -11891,9 +11491,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           handle.style.display = "none";
           return;
         }
-        handle.style.left = overlayPoint.x - size / 2 + "px";
-        handle.style.top = overlayPoint.y - size / 2 + "px";
+        handle.style.left =
+          overlayPoint.x - selectionOverlay.clientLeft - size / 2 + "px";
+        handle.style.top =
+          overlayPoint.y - selectionOverlay.clientTop - size / 2 + "px";
       });
+    syncLineEndpointChrome(el);
 
     if (isNewSelectionTarget) {
       void selectionOverlay.offsetHeight;
@@ -11919,8 +11522,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       selectedEl &&
       document.documentElement.contains(selectedEl)
     ) {
-      var threshold = 16 * chromeLineScale();
-      var nearestDistance = threshold;
+      var threshold = 22 * chromeLineScale();
+      var bounds = selectionOverlay.getBoundingClientRect();
+      var insideFrame =
+        radiusPrimitiveKind(selectedEl) === "frame" &&
+        e.clientX >= bounds.left &&
+        e.clientX <= bounds.right &&
+        e.clientY >= bounds.top &&
+        e.clientY <= bounds.bottom;
+      var nearestDistance = insideFrame ? Infinity : threshold;
       selectionOverlay
         .querySelectorAll("[data-agent-native-radius-handle]")
         .forEach(function (handle) {
@@ -11955,7 +11565,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     highlightOverlay.style.borderWidth =
       (highlightOverlayStyle === "soft" ? 1 : 1.5) * line + "px";
     parentAutoLayoutOverlay.style.borderWidth = 1 * line + "px";
-    selectionOverlay.style.borderWidth = 1.5 * line + "px";
+    selectionOverlay.style.outlineWidth = 1.5 * line + "px";
+    selectionOverlay.style.outlineOffset = -1.5 * line + "px";
     marqueeSelectionOverlay.style.borderWidth = 1 * line + "px";
     passiveSelectionOverlays.forEach(scalePassiveSelectionOverlay);
     if (selectedEl) updateSpacingOverlay(selectedEl);
@@ -11974,36 +11585,84 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           handle.style.top = -22 * sy + "px";
           return;
         }
-        var size = Math.min(sx, sy);
-        handle.style.width = 28 * size + "px";
-        handle.style.height = 28 * size + "px";
-        if (pos.indexOf("n") !== -1) handle.style.top = -34 * sy + "px";
-        if (pos.indexOf("s") !== -1) handle.style.bottom = -34 * sy + "px";
-        if (pos.indexOf("w") !== -1) handle.style.left = -34 * sx + "px";
-        if (pos.indexOf("e") !== -1) handle.style.right = -34 * sx + "px";
+        var reachX = ROTATE_HIT_REACH_PX * sx;
+        var reachY = ROTATE_HIT_REACH_PX * sy;
+        handle.style.width = reachX + 2 * sx + "px";
+        handle.style.height = reachY + 2 * sy + "px";
+        handle.style[pos.includes("n") ? "top" : "bottom"] = -reachY + "px";
+        handle.style[pos.includes("w") ? "left" : "right"] = -reachX + "px";
       });
   }
 
-  function positionOverlayForRotatedLocalBox(
-    overlay: HTMLElement,
-    el: Element,
-  ): boolean {
+  type OverlayPlacement =
+    | { kind: "hidden" }
+    | {
+        kind: "rotated";
+        left: number;
+        top: number;
+        width: number;
+        height: number;
+        rotation: number;
+      }
+    | { kind: "box"; rect: DOMRect; box: SelectableBounds };
+
+  function readOverlayPlacement(el: Element | null): OverlayPlacement {
+    if (!el || !document.documentElement.contains(el) || !hasLayoutBox(el)) {
+      return { kind: "hidden" };
+    }
     var elCs = window.getComputedStyle(el);
     var elW = readFinitePx((el as HTMLElement).style.width || elCs.width);
     var elH = readFinitePx((el as HTMLElement).style.height || elCs.height);
     var elRot = currentRotation(el);
-    if (Math.abs(elRot) < 0.01 || elW === null || elH === null) return false;
-    var rect = (el as HTMLElement).getBoundingClientRect();
-    var cx = rect.left + rect.width / 2;
-    var cy = rect.top + rect.height / 2;
+    if (Math.abs(elRot) >= 0.01 && elW !== null && elH !== null) {
+      var projected = radiusViewportLinearTransform(el);
+      if (projected) {
+        var xLength = Math.hypot(projected.a, projected.b);
+        var yLength = Math.hypot(projected.c, projected.d);
+        var dot = projected.a * projected.c + projected.b * projected.d;
+        if (xLength && yLength && Math.abs(dot) < 0.0001 * xLength * yLength) {
+          var borderBox = borderBoxDimensions(elCs);
+          elW = borderBox.width * xLength;
+          elH = borderBox.height * yLength;
+          elRot = (Math.atan2(projected.b, projected.a) * 180) / Math.PI;
+        }
+      }
+      var rotatedRect = (el as HTMLElement).getBoundingClientRect();
+      return {
+        kind: "rotated",
+        left: rotatedRect.left + rotatedRect.width / 2 - elW / 2,
+        top: rotatedRect.top + rotatedRect.height / 2 - elH / 2,
+        width: elW,
+        height: elH,
+        rotation: elRot,
+      };
+    }
+    return {
+      kind: "box",
+      rect: el.getBoundingClientRect(),
+      box: selectableBounds(el),
+    };
+  }
+
+  function writeOverlayPlacement(
+    overlay: HTMLElement,
+    placement: Exclude<OverlayPlacement, { kind: "hidden" }>,
+  ): void {
     overlay.style.display = "block";
-    overlay.style.left = cx - elW / 2 + "px";
-    overlay.style.top = cy - elH / 2 + "px";
-    overlay.style.width = elW + "px";
-    overlay.style.height = elH + "px";
-    overlay.style.transform = "rotate(" + elRot + "deg)";
-    overlay.style.transformOrigin = "50% 50%";
-    return true;
+    if (placement.kind === "rotated") {
+      overlay.style.left = placement.left + "px";
+      overlay.style.top = placement.top + "px";
+      overlay.style.width = placement.width + "px";
+      overlay.style.height = placement.height + "px";
+      overlay.style.transform = "rotate(" + placement.rotation + "deg)";
+      overlay.style.transformOrigin = "50% 50%";
+      return;
+    }
+    overlay.style.top = placement.box.top + "px";
+    overlay.style.left = placement.box.left + "px";
+    overlay.style.width = placement.box.width + "px";
+    overlay.style.height = placement.box.height + "px";
+    overlay.style.transform = "";
   }
 
   function ensureMultiSelectionBoundsOverlay(): HTMLElement {
@@ -12011,8 +11670,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var overlay = document.createElement("div");
     overlay.setAttribute("data-agent-native-edit-overlay", "multi-selection");
     overlay.setAttribute("data-agent-native-multi-selection-bounds", "true");
+    overlay.className = "canvas-selection-outline";
+    overlay.setAttribute("data-selected", "");
     overlay.style.cssText =
-      "position:fixed;pointer-events:none;z-index:99996;border:1.5px solid var(--design-editor-accent-color);background:transparent;display:none;box-sizing:border-box;";
+      "position:fixed;pointer-events:none;z-index:99996;border-width:1.5px;display:none;";
     appendPassiveSelectionHandles(overlay);
     overlay.addEventListener(
       "mousedown",
@@ -12071,7 +11732,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     };
   }
 
-  function positionMultiSelectionBounds(): void {
+  function positionMultiSelectionBounds(moving?: boolean): void {
     var members: Element[] = [];
     if (selectedEl && document.documentElement.contains(selectedEl)) {
       members.push(selectedEl);
@@ -12079,9 +11740,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     passiveSelectionEls.forEach(function (el) {
       if (el && document.documentElement.contains(el)) members.push(el);
     });
-    setSelectionOverlayResizeChromeVisible(
-      !readOnly && !activeTextEditEl && members.length < 2,
-    );
+    if (!moving) {
+      setSelectionOverlayResizeChromeVisible(
+        !readOnly && !activeTextEditEl && members.length < 2,
+      );
+    }
     var laidOutMembers = members.filter(hasLayoutBox);
     if (laidOutMembers.length === 0 || selectionChromeHidden) {
       if (multiSelectionBoundsOverlay) {
@@ -12096,7 +11759,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var right = bounds.right;
     var bottom = bounds.bottom;
     if (selectedEl) showSizeBadge(selectedEl);
-    if (designCanvasBoardSurface && selectedEl) {
+    if (!moving && designCanvasBoardSurface && selectedEl) {
       window.parent.postMessage(
         {
           type: "agent-native:board-selection-bounds",
@@ -12113,6 +11776,21 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             height: Math.max(0, bottom - top),
           },
           rotationDeg: 0,
+        },
+        "*",
+      );
+    } else if (!moving && selectedEl) {
+      // The canvas rulers mark the selected layers' extent on the screen.
+      window.parent.postMessage(
+        {
+          type: "agent-native:screen-selection-bounds",
+          screenId: designCanvasScreenId,
+          rect: {
+            left: left,
+            top: top,
+            width: Math.max(0, right - left),
+            height: Math.max(0, bottom - top),
+          },
         },
         "*",
       );
@@ -12133,8 +11811,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     scalePassiveSelectionOverlay(overlay);
   }
 
-  function positionOverlay(overlay: HTMLElement, el: Element): void {
-    if (!el || !document.documentElement.contains(el) || !hasLayoutBox(el)) {
+  function positionOverlay(
+    overlay: HTMLElement,
+    el: Element,
+    moving?: boolean,
+  ): void {
+    var placement = readOverlayPlacement(el);
+    if (placement.kind === "hidden") {
       overlay.style.display = "none";
       if (overlay === selectionOverlay) {
         hideSelectionOverlay();
@@ -12143,33 +11826,34 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
       return;
     }
-    var placedRotatedLocalBox = positionOverlayForRotatedLocalBox(overlay, el);
-    if (!placedRotatedLocalBox) {
-      var rect =
-        overlay === selectionOverlay ? el.getBoundingClientRect() : undefined;
-      var box = selectableBounds(el);
-      overlay.style.display = "block";
-      overlay.style.top = box.top + "px";
-      overlay.style.left = box.left + "px";
-      overlay.style.width = box.width + "px";
-      overlay.style.height = box.height + "px";
-      overlay.style.transform = "";
-    }
+    var rect =
+      overlay === selectionOverlay && placement.kind === "box"
+        ? placement.rect
+        : undefined;
+    writeOverlayPlacement(overlay, placement);
     if (overlay === selectionOverlay) {
       paintRepeatInstances(el);
-      applySelectionChrome(el);
-      applySelectionHandleHitGeometry(el);
-      updateSpacingOverlay(el);
-      updateGridCellOverlay(el);
       refreshFrameNameLabels();
-      updateComponentTag(el, rect);
-      updateParentAutoLayoutOverlay(el);
-      showSizeBadge(el);
-      if (designCanvasBoardSurface) {
+      if (!moving) {
+        applySelectionChrome(el);
+        applySelectionHandleHitGeometry(el);
+        updateSpacingOverlay(el);
+        updateGridCellOverlay(el);
+      }
+      if (!moving) {
+        updateComponentTag(el, rect);
+        updateSourceChip(el, rect);
+        updateParentAutoLayoutOverlay(el);
+        showSizeBadge(el);
+        syncTextBaselines(el);
+      }
+      if (designCanvasBoardSurface && !moving) {
+        var ownLabel = frameLabelRectAbove(el);
         window.parent.postMessage(
           {
             type: "agent-native:board-selection-rect",
             screenId: designCanvasScreenId,
+            tone: selectionToneForElement(el),
             selector: getSelector(el),
             sourceId: getSourceId(el),
             contentOffsetX: designCanvasContentOffsetX,
@@ -12180,6 +11864,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
               width: parseFloat(overlay.style.width) || 0,
               height: parseFloat(overlay.style.height) || 0,
             },
+            frameLabelRect: ownLabel
+              ? {
+                  left: ownLabel.left,
+                  top: ownLabel.top,
+                  width: ownLabel.width,
+                  height: ownLabel.height,
+                }
+              : undefined,
             rotationDeg: currentRotation(el),
           },
           "*",
@@ -12515,10 +12207,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       String(slot),
     );
     insertionGuide.style.display = "block";
-    insertionGuide.style.background = "var(--design-editor-accent-color)";
+    insertionGuide.style.background = "var(--canvas-accent)";
     insertionGuide.style.border = "0";
-    insertionGuide.style.boxShadow =
-      "0 0 0 1px var(--design-editor-accent-color)";
+    insertionGuide.style.boxShadow = "0 0 0 1px var(--canvas-accent)";
     if (axis === "row") {
       insertionGuide.style.left = layout.rect.left + "px";
       insertionGuide.style.top = coordinate - line / 2 + "px";
@@ -12583,7 +12274,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       handle.style.borderRadius = "3px";
       handle.style.padding = "0";
       handle.style.background =
-        "color-mix(in srgb, var(--design-editor-accent-color) 16%, transparent)";
+        "color-mix(in srgb, var(--canvas-accent) 16%, transparent)";
       handle.style.cursor = "grab";
       if (axis === "row") {
         handle.style.left = layout.rect.left - 18 * line + "px";
@@ -12870,11 +12561,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   }
 
   // ── Frame name labels ───────────────────────────────────────────────────
-  // This chrome paints over the design's own page, never over editor surfaces.
-  // guard:allow-raw-color — a mid grey is legible on white screens and dark boards.
-  var FRAME_LABEL_IDLE_COLOR = "rgba(113,113,122,0.95)";
   var FRAME_PRIMITIVE_SELECTOR = '[data-an-primitive="frame"]';
   var frameLabelRenderKey = "";
+  var editingFrameLabel = false;
+  var frameLabelButtons = new Map<Element, HTMLElement>();
+
+  function frameLabelRectAbove(frame: Element | null): DOMRect | null {
+    var label = frame ? frameLabelButtons.get(frame) : undefined;
+    if (!frame || !label || !label.isConnected) return null;
+    var rect = label.getBoundingClientRect();
+    return rect.bottom <= frame.getBoundingClientRect().top ? rect : null;
+  }
 
   function outermostFrameElements(): Element[] {
     if (!designCanvasBoardSurface) return [];
@@ -12917,6 +12614,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   }
 
   function refreshFrameNameLabels(): void {
+    if (editingFrameLabel) return;
     var frames = outermostFrameElements();
     var line = chromeLineScale();
     var fontSize = 11 * line;
@@ -12928,6 +12626,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       top: number;
       maxWidth: number;
       selected: boolean;
+      tone: ReturnType<typeof selectionToneForElement>;
     }[] = [];
     frames.forEach(function (frame) {
       var rect = frame.getBoundingClientRect();
@@ -12941,6 +12640,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         top: top,
         maxWidth: Math.max(48 * line, rect.width),
         selected: frame === selectedEl,
+        tone: selectionToneForElement(frame),
       });
     });
     var nextKey =
@@ -12952,6 +12652,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             Math.round(placement.top),
             Math.round(placement.maxWidth),
             placement.selected ? "1" : "0",
+            placement.tone,
           ].join(",");
         })
         .join("|") +
@@ -12960,46 +12661,116 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (frameLabelRenderKey === nextKey) return;
     frameLabelRenderKey = nextKey;
     frameLabelLayer.innerHTML = "";
+    frameLabelButtons.clear();
     placements.forEach(function (placement) {
       var label = document.createElement("button");
+      frameLabelButtons.set(placement.frame, label);
       label.type = "button";
       label.setAttribute("data-agent-native-frame-label", "");
+      label.className = "canvas-selection-label";
+      label.setAttribute("data-variant", "ghost");
+      label.setAttribute("data-tone", placement.tone);
+      label.toggleAttribute("data-selected", placement.selected);
       label.textContent = placement.text;
       label.title = placement.text;
       label.style.cssText =
-        "position:absolute;margin:0;padding:0;border:0;background:transparent;" +
+        "position:absolute;margin:0;" +
         "max-width:" +
         placement.maxWidth +
         "px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" +
         "pointer-events:auto;cursor:default;text-align:left;" +
-        "font:500 " +
+        "font-size:" +
         fontSize +
-        "px/" +
+        "px;line-height:" +
         labelHeight +
-        "px ui-sans-serif,system-ui,-apple-system,sans-serif;" +
+        "px;" +
         "left:" +
         placement.left +
         "px;top:" +
         placement.top +
         "px;height:" +
         labelHeight +
-        "px;color:" +
-        (placement.selected
-          ? "var(--design-editor-accent-color)"
-          : FRAME_LABEL_IDLE_COLOR);
+        "px;";
       label.addEventListener("mousedown", function (event) {
         event.stopPropagation();
+        if (!interactionMode && !isLayerInteractionBlocked(placement.frame)) {
+          beginPotentialShieldDrag(event, placement.frame);
+        }
       });
       label.addEventListener("click", function (event) {
         event.preventDefault();
         event.stopPropagation();
         selectFrameFromLabel(placement.frame, event as MouseEvent);
       });
+      label.addEventListener("dblclick", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (
+          readOnly ||
+          interactionMode ||
+          isLayerInteractionBlocked(placement.frame)
+        )
+          return;
+        editingFrameLabel = true;
+        var input = document.createElement("input");
+        input.setAttribute("data-agent-native-frame-label-input", "");
+        input.setAttribute("aria-label", placement.text);
+        input.value = placement.text;
+        input.style.cssText =
+          label.style.cssText +
+          ";font-family:var(--font-family-sans);border:1px solid var(--canvas-accent);background:var(--canvas-field-background);color:var(--canvas-field-foreground);outline:none;";
+        var finished = false;
+        function finish(commit: boolean): void {
+          if (finished) return;
+          finished = true;
+          var name = input.value.trim();
+          editingFrameLabel = false;
+          frameLabelRenderKey = "";
+          refreshFrameNameLabels();
+          if (commit && name && name !== placement.text) {
+            window.parent.postMessage(
+              {
+                type: "frame-label-rename",
+                payload: getElementInfo(placement.frame),
+                name: name,
+              },
+              "*",
+            );
+          }
+        }
+        input.addEventListener("mousedown", function (e) {
+          e.stopPropagation();
+        });
+        input.addEventListener("click", function (e) {
+          e.stopPropagation();
+        });
+        input.addEventListener("dblclick", function (e) {
+          e.stopPropagation();
+        });
+        input.addEventListener("keydown", function (e) {
+          e.stopPropagation();
+          if (e.key === "Enter") {
+            e.preventDefault();
+            finish(true);
+          }
+          if (e.key === "Escape") {
+            e.preventDefault();
+            finish(false);
+          }
+        });
+        input.addEventListener("blur", function () {
+          finish(true);
+        });
+        label.replaceWith(input);
+        input.focus();
+        input.select();
+      });
       frameLabelLayer.appendChild(label);
     });
   }
 
-  function refreshOverlays(): void {
+  function refreshOverlays(moving?: boolean): void {
+    if (moving === undefined) moving = moveDragOwnsOverlays;
     paintRepeatInstances(selectedEl);
     var textEditingEl =
       activeTextEditEl ||
@@ -13026,7 +12797,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       if (selectionChromeHidden) {
         hideSelectionOverlay();
       } else {
-        positionOverlay(selectionOverlay, selectedEl);
+        positionOverlay(selectionOverlay, selectedEl, moving);
       }
     } else {
       hideParentAutoLayoutOverlay();
@@ -13035,8 +12806,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var overlay = passiveSelectionOverlays[index];
       if (overlay) positionOverlay(overlay, el);
     });
-    if (passiveSelectionEls.length > 0) hideSizeBadge();
-    positionMultiSelectionBounds();
+    positionMultiSelectionBounds(moving);
     positionGradientOverlay();
     refreshFrameNameLabels();
     refreshMeasurements();
@@ -13045,8 +12815,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   var refreshOverlaysScheduled = false;
   var refreshOverlaysGeneration = 0;
+  var moveDragOwnsOverlays = false;
   function scheduleRefreshOverlays(): void {
-    if (refreshOverlaysScheduled) return;
+    if (refreshOverlaysScheduled || moveDragOwnsOverlays) return;
     refreshOverlaysScheduled = true;
     var generation = refreshOverlaysGeneration;
     window.requestAnimationFrame(function () {
@@ -13105,6 +12876,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       target instanceof Element ? target : target.parentElement;
     if (targetElement && isOverlayElement(targetElement)) return false;
     if (isSvgMetadataNode(target)) return false;
+    if (
+      record.type === "attributes" &&
+      record.attributeName !== null &&
+      record.attributeName.indexOf("data-an-native-") === 0
+    ) {
+      return false;
+    }
     if (record.type === "childList") {
       var changedNodes = Array.prototype.slice
         .call(record.addedNodes)
@@ -13475,10 +13253,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var line = document.createElement("div");
     var scale = chromeLineScale();
     var border =
-      scale +
-      "px " +
-      (dashed ? "dashed" : "solid") +
-      " var(--design-editor-measure-color);";
+      scale + "px " + (dashed ? "dashed" : "solid") + " var(--canvas-measure);";
     if (horizontal) {
       var left = Math.min(x1, x2);
       var width = Math.abs(x2 - x1);
@@ -13516,7 +13291,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       (horizontal ? "translateX(-50%)" : "translateY(-50%)") +
       ";border-radius:" +
       3 * scale +
-      "px;background:var(--design-editor-measure-color);color:white;padding:" +
+      "px;background:var(--canvas-measure);color:white;padding:" +
       1 * scale +
       "px " +
       4 * scale +
@@ -14301,8 +14076,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     hoveredSpacingHandleKey = "";
     var resolvedClickTarget =
       e.metaKey || e.ctrlKey
-        ? selectionTargetForHit(target)
-        : plainClickSelectionTarget(target);
+        ? modifierClickSelectionTarget(target)
+        : usesDirectScreenSelection()
+          ? selectionTargetForHit(target)
+          : selectedContainerForPlainClick(target, e) ||
+            containerFirstSelectionTarget(target);
     var toggled = resolveShiftClickToggleOff(resolvedClickTarget, e);
     if (toggled !== undefined) {
       postToggledSelection(toggled);
@@ -14316,6 +14094,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       !selectionContainerScope.contains(selectedEl)
     )
       selectionContainerScope = null;
+    rememberAutoLayoutContainerScopeForSelection(selectedEl);
     if (!selectedEl || isLayerInteractionBlocked(selectedEl)) {
       selectedEl = null;
       hideSelectionOverlay();
@@ -14331,6 +14110,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   }
 
   function suppressNextShieldClickBriefly() {
+    armShieldClickSuppression();
+    // A gesture cancelled while the button is still held (Escape mid-drag)
+    // clicks at release, which can come long after the window above.
+    listenForHeldPressRelease(true);
+  }
+
+  function armShieldClickSuppression() {
     suppressNextShieldClick = true;
     if (suppressNextShieldClickTimer !== null) {
       clearTimeout(suppressNextShieldClickTimer);
@@ -14341,12 +14127,34 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }, 250);
   }
 
+  function listenForHeldPressRelease(listen: boolean) {
+    var toggle = listen
+      ? document.addEventListener.bind(document)
+      : document.removeEventListener.bind(document);
+    toggle("pointerup", onHeldPressRelease, true);
+    toggle("mouseup", onHeldPressRelease, true);
+    toggle("pointerdown", onNewPressAfterSuppression, true);
+    toggle("mousedown", onNewPressAfterSuppression, true);
+  }
+
+  function onHeldPressRelease() {
+    listenForHeldPressRelease(false);
+    armShieldClickSuppression();
+  }
+
+  function onNewPressAfterSuppression() {
+    listenForHeldPressRelease(false);
+  }
+
   function clearActiveMarqueeSelection(): void {
     if (!activeMarqueeSelection) return;
+    clearActiveDragCancel(activeMarqueeSelection.onCancel);
+    marqueeSelectionOverlay.style.display = "none";
     if (activeMarqueeSelection.moveFrame != null) {
       window.cancelAnimationFrame(activeMarqueeSelection.moveFrame);
       activeMarqueeSelection.moveFrame = null;
     }
+    activeMarqueeSelection.removePointerCancelListeners();
     document.removeEventListener(
       activeMarqueeSelection.move,
       activeMarqueeSelection.onMove,
@@ -14366,6 +14174,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       } catch (_err) {}
     }
     activeMarqueeSelection = null;
+  }
+
+  function paintMarqueeSelection(primary: Element | null, passive: Element[]) {
+    selectedEl = primary?.isConnected ? primary : null;
+    if (selectedEl) {
+      positionOverlay(selectionOverlay, selectedEl);
+    } else {
+      hideSelectionOverlay();
+    }
+    setPassiveSelectionElements(passive);
   }
 
   function marqueeRectFromPoints(
@@ -14410,7 +14228,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   function postElementMarqueeSelect(
     elements: Element[],
     additive: boolean,
-    e,
+    modifiers: Pick<MouseEvent, "shiftKey" | "metaKey" | "ctrlKey"> | undefined,
     final?: boolean,
     infoCache?: Map<Element, unknown> | null,
     lightInfoCache?: Map<Element, unknown> | null,
@@ -14440,11 +14258,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         }),
         intent: {
           additive: additive,
-          range: Boolean(e && e.shiftKey),
+          range: Boolean(modifiers?.shiftKey),
           source: "marquee",
-          shiftKey: Boolean(e && e.shiftKey),
-          metaKey: Boolean(e && e.metaKey),
-          ctrlKey: Boolean(e && e.ctrlKey),
+          shiftKey: Boolean(modifiers?.shiftKey),
+          metaKey: Boolean(modifiers?.metaKey),
+          ctrlKey: Boolean(modifiers?.ctrlKey),
           final: final === true,
         },
       },
@@ -14454,6 +14272,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   function updateMarqueeSelection(e, final?: boolean): void {
     if (!activeMarqueeSelection) return;
+    var { shiftKey, metaKey, ctrlKey, selectedBefore, passiveBefore } =
+      activeMarqueeSelection;
     var rect = marqueeRectFromPoints(
       activeMarqueeSelection.startX,
       activeMarqueeSelection.startY,
@@ -14468,7 +14288,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
     if (!activeMarqueeSelection.candidates) {
       var collected = collectSelectableElements(
-        activeMarqueeSelection.deep,
+        metaKey || ctrlKey,
         activeMarqueeSelection.scope,
       );
       activeMarqueeSelection.candidates = collected;
@@ -14492,15 +14312,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         hitElements.push(candidates[index]!);
       }
     }
-    var primary = hitElements[hitElements.length - 1] || null;
-    if (primary) {
-      selectedEl = primary;
-      positionOverlay(selectionOverlay, primary);
-    } else if (!activeMarqueeSelection.additive) {
-      selectedEl = null;
-      hideSelectionOverlay();
-    }
-    setPassiveSelectionElements(hitElements);
+    paintMarqueeSelection(
+      hitElements[hitElements.length - 1] || (shiftKey ? selectedBefore : null),
+      shiftKey
+        ? (selectedBefore ? [selectedBefore] : []).concat(
+            passiveBefore,
+            hitElements,
+          )
+        : hitElements,
+    );
     var lastReported = activeMarqueeSelection.lastReportedElements;
     var sameHitSet =
       !!lastReported &&
@@ -14512,8 +14332,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     activeMarqueeSelection.lastReportedElements = hitElements;
     postElementMarqueeSelect(
       hitElements,
-      activeMarqueeSelection.additive,
-      e,
+      shiftKey,
+      activeMarqueeSelection,
       final,
       activeMarqueeSelection.infoCache,
       activeMarqueeSelection.lightInfoCache,
@@ -14524,8 +14344,29 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (e.button !== 0) return;
     if (activeTextEditEl && !exitStaleTextEditSession()) return;
     clearActiveMarqueeSelection();
+    var lastPointerEvent = e;
     var events = dragEventNames(e);
-    var additive = Boolean(e && e.shiftKey);
+    var selectedBefore = selectedEl;
+    var passiveBefore = passiveSelectionEls;
+    function onCancel() {
+      suppressNextShieldClickBriefly();
+      clearActiveMarqueeSelection();
+      paintMarqueeSelection(selectedBefore, passiveBefore);
+      (window.parent as Window).postMessage(
+        {
+          type: "agent-native:layer-marquee-selection",
+          phase: "change",
+          payload: [],
+          intent: {
+            source: "marquee",
+            cancelled: true,
+            restoreHostSelection: true,
+          },
+        },
+        "*",
+      );
+      return true;
+    }
     function flushMarqueeMove() {
       var session = activeMarqueeSelection;
       if (!session) return;
@@ -14540,6 +14381,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
     function onMove(ev) {
       if (!activeMarqueeSelection) return;
+      lastPointerEvent = ev;
       if (
         !activeMarqueeSelection.moved &&
         Math.hypot(
@@ -14551,6 +14393,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
       if (!activeMarqueeSelection.moved) {
         activeMarqueeSelection.moved = true;
+        setActiveDragCancel(onCancel, eventEpochMilliseconds(e));
         suppressNextShieldClickBriefly();
       }
       stopNativeInteraction(ev);
@@ -14580,15 +14423,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         updateMarqueeSelection(ev, true);
         suppressNextShieldClickBriefly();
       }
-      marqueeSelectionOverlay.style.display = "none";
       clearActiveMarqueeSelection();
     }
     activeMarqueeSelection = {
       startX: e.clientX,
       startY: e.clientY,
-      additive: additive,
-      deep: Boolean(e && (e.metaKey || e.ctrlKey)),
+      shiftKey: Boolean(e.shiftKey),
+      metaKey: Boolean(e.metaKey),
+      ctrlKey: Boolean(e.ctrlKey),
       scope: scope || null,
+      selectedBefore,
+      passiveBefore,
       moved: false,
       infoCache: new Map<Element, unknown>(),
       lightInfoCache: new Map<Element, unknown>(),
@@ -14597,8 +14442,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       pointerId: e.pointerId,
       move: events.move,
       up: events.up,
+      removePointerCancelListeners: listenForPointerDragCancellation(
+        e.pointerId ?? null,
+        () => onUp(lastPointerEvent),
+      ),
       onMove: onMove,
       onUp: onUp,
+      onCancel: onCancel,
     };
     if (e.pointerId !== undefined && shieldOverlay.setPointerCapture) {
       try {
@@ -14702,12 +14552,55 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return fallbackTagLayerLabel(candidate.tagName.toLowerCase());
   }
 
+  function isVisualLayerScanExcluded(el: Element): boolean {
+    return (
+      isOverlayElement(el) ||
+      isDocumentRootElement(el) ||
+      isLayerInteractionBlocked(el) ||
+      isTemplateCloneElement(el)
+    );
+  }
+
+  var MAX_EFFECT_CANDIDATES = 5;
+
+  // The layers the agent should weigh before taking a pick at face value: an
+  // effect usually paints on a pointer-events:none canvas or background behind
+  // the wrapper the user actually clicked.
+  function effectCandidatesForElement(el: Element) {
+    var scan = visualLayersOverlapping(
+      el,
+      isVisualLayerScanExcluded,
+      MAX_EFFECT_CANDIDATES,
+    );
+    return {
+      truncated: scan.truncated,
+      candidates: scan.layers.map(function (layer) {
+        return {
+          sourceId: getSourceId(layer.element) || undefined,
+          selector: getSelector(layer.element),
+          tagName: layer.element.tagName.toLowerCase(),
+          kind: layer.kind,
+          relation: layer.relation,
+          coverage: layer.coverage,
+          animated: layer.animated,
+          webgl: layer.kind === "webgl",
+        };
+      }),
+    };
+  }
+
   function collectLayerHitCandidates(
     clientX: number,
     clientY: number,
   ): {
     elements: Element[];
-    layerCandidates: Array<{ key: string; label: string; info: unknown }>;
+    layerCandidates: Array<{
+      key: string;
+      label: string;
+      kind?: string;
+      info: unknown;
+    }>;
+    nativeElements: Element[];
   } {
     var shieldPointerEvents = shieldOverlay.style.pointerEvents;
     var selectionPointerEvents = selectionOverlay.style.pointerEvents;
@@ -14721,11 +14614,27 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     shieldOverlay.style.pointerEvents = shieldPointerEvents;
     selectionOverlay.style.pointerEvents = selectionPointerEvents;
     highlightOverlay.style.pointerEvents = highlightPointerEvents;
+    // Hit testing skips pointer-events:none layers; add the visible ones back
+    // where they paint so a decorative canvas behind a wrapper is reachable.
+    var nativeTargets = pointTargets.filter(function (hit) {
+      return !!hit && !isOverlayElement(hit);
+    });
+    pointTargets = mergeVisualLayersAtPoint(
+      document,
+      clientX,
+      clientY,
+      nativeTargets,
+      isVisualLayerScanExcluded,
+    ).stack;
 
     var elements: Element[] = [];
+    // What native hit testing returned, in stack order: only these can be the
+    // default target. Merged-in layers are alternates, never the pick.
+    var nativeElements: Element[] = [];
     var layerCandidates: Array<{
       key: string;
       label: string;
+      kind?: string;
       info: unknown;
     }> = [];
     // The hit stack is nested, so each candidate's subtree snapshot contains
@@ -14743,11 +14652,19 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           isDocumentRootElement(candidate) ||
           isOverlayElement(candidate) ||
           isLayerInteractionBlocked(candidate) ||
-          isTemplateCloneElement(candidate) ||
-          elements.indexOf(candidate) !== -1
+          isTemplateCloneElement(candidate)
         ) {
           return;
         }
+        // Recorded before the dedupe: a merged layer that resolved to this
+        // candidate first must not hide that native hit also reached it.
+        if (
+          nativeTargets.indexOf(pointTarget) !== -1 &&
+          nativeElements.indexOf(candidate) === -1
+        ) {
+          nativeElements.push(candidate);
+        }
+        if (elements.indexOf(candidate) !== -1) return;
         elements.push(candidate);
         var candidateInfo = getElementInfo(
           candidate,
@@ -14758,9 +14675,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           candidateInfo.sourceId ||
           candidateInfo.selector ||
           String(layerCandidates.length);
+        var kind = visualLayerKindFor(
+          candidate,
+          window.getComputedStyle(candidate),
+        );
         layerCandidates.push({
           key: String(identity) + ":" + String(layerCandidates.length),
           label: String(label).slice(0, 80),
+          ...(kind ? { kind: kind } : {}),
           info: candidateInfo,
         });
       });
@@ -14770,7 +14692,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         portableComputedStylesCache.restoreCssomHooks();
       }
     }
-    return { elements: elements, layerCandidates: layerCandidates };
+    return {
+      elements: elements,
+      layerCandidates: layerCandidates,
+      nativeElements: nativeElements,
+    };
   }
 
   function stackCycleTarget(
@@ -14798,14 +14724,32 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     stopNativeInteraction(e);
     blurActiveTextEditor();
     var collected = collectLayerHitCandidates(e.clientX, e.clientY);
-    var candidateElements = collected.elements;
     var layerCandidates = collected.layerCandidates;
 
-    var target = candidateElements[0] || null;
+    var target = collected.nativeElements[0] || null;
+    // Empty background inside a screen is the screen itself: right-click
+    // selects the frame under the pointer and opens its menu. The board has no such
+    // owner, so its empty canvas keeps the canvas menu.
+    if (!target && !designCanvasBoardSurface && document.body) {
+      target = document.body;
+    }
     var info = null;
     if (target) {
       hoveredSpacingHandleKey = "";
-      selectedEl = selectionTargetForHit(target);
+      // Editable screens follow the hit content; board and read-only menus
+      // retain a selected ancestor under the pointer.
+      var keepsSelection =
+        !!selectedEl &&
+        document.documentElement.contains(selectedEl) &&
+        (selectedEl === target ||
+          (!usesDirectScreenSelection() && selectedEl.contains(target)));
+      selectedEl = keepsSelection
+        ? selectedEl
+        : (isApplePlatformBridge() ? e.metaKey : e.ctrlKey)
+          ? selectionTargetForHit(target)
+          : usesDirectScreenSelection()
+            ? selectionTargetForHit(target)
+            : containerFirstSelectionTarget(target);
       if (selectedEl && !isLayerInteractionBlocked(selectedEl)) {
         info = getElementInfo(selectedEl);
         positionOverlay(selectionOverlay, selectedEl);
@@ -14893,27 +14837,87 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   function resolveNodeHtmlPreviewTarget(target: unknown): Element | null {
     if (!target || typeof target !== "object") return null;
+    var selector = (target as { selector?: unknown }).selector;
+    var isSourceEquivalentSelector =
+      typeof selector === "string" &&
+      selector.indexOf(SOURCE_EQUIVALENT_SELECTOR_PREFIX) === 0;
+    var selectorMatch: Element | null = null;
+    if (isSourceEquivalentSelector) {
+      selectorMatch = resolveSourceEquivalentSelector(
+        document,
+        selector as string,
+      );
+    }
     var nodeId = (target as { nodeId?: unknown }).nodeId;
     if (typeof nodeId === "string" && nodeId) {
-      try {
-        var nodeMatch = document.querySelector(
+      var nodeMatches = document.querySelectorAll(
+        [
           '[data-agent-native-node-id="' + escapeAttribute(nodeId) + '"]',
-        );
-        if (nodeMatch && !isLayerInteractionBlocked(nodeMatch)) {
-          return nodeMatch;
+          '[data-code-layer-id="' + escapeAttribute(nodeId) + '"]',
+          '[data-layer-id="' + escapeAttribute(nodeId) + '"]',
+          '[data-builder-id="' + escapeAttribute(nodeId) + '"]',
+          '[data-loc="' + escapeAttribute(nodeId) + '"]',
+          '[id="' + escapeAttribute(nodeId) + '"]',
+        ].join(","),
+      );
+      if (nodeMatches.length === 1) {
+        var uniqueNodeMatch = nodeMatches[0];
+        return uniqueNodeMatch && !isLayerInteractionBlocked(uniqueNodeMatch)
+          ? uniqueNodeMatch
+          : null;
+      }
+      if (nodeMatches.length > 1) {
+        if (
+          !selectorMatch &&
+          typeof selector === "string" &&
+          selector &&
+          !isSourceEquivalentSelector
+        ) {
+          try {
+            selectorMatch = document.querySelector(selector);
+          } catch (error) {
+            if (
+              typeof error === "object" &&
+              error !== null &&
+              "name" in error &&
+              error.name !== "SyntaxError"
+            ) {
+              throw error;
+            }
+          }
         }
-      } catch (_err) {}
+        if (
+          selectorMatch &&
+          Array.prototype.indexOf.call(nodeMatches, selectorMatch) !== -1 &&
+          !isLayerInteractionBlocked(selectorMatch)
+        ) {
+          return selectorMatch;
+        }
+        return null;
+      }
     }
-    var selector = (target as { selector?: unknown }).selector;
-    if (typeof selector !== "string" || !selector) return null;
-    try {
-      var selectorMatch = document.querySelector(selector);
-      return selectorMatch && !isLayerInteractionBlocked(selectorMatch)
-        ? selectorMatch
-        : null;
-    } catch (_err) {
-      return null;
+    if (
+      !selectorMatch &&
+      typeof selector === "string" &&
+      selector &&
+      !isSourceEquivalentSelector
+    ) {
+      try {
+        selectorMatch = document.querySelector(selector);
+      } catch (error) {
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "name" in error &&
+          error.name !== "SyntaxError"
+        ) {
+          throw error;
+        }
+      }
     }
+    return selectorMatch && !isLayerInteractionBlocked(selectorMatch)
+      ? selectorMatch
+      : null;
   }
 
   function postNodeHtmlPreviewApplied(proposalId: string): void {
@@ -14921,6 +14925,23 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       {
         type: "agent-native:node-html-preview-applied",
         proposalId: proposalId,
+      },
+      "*",
+    );
+  }
+
+  function postNodeHtmlPreviewFailed(
+    proposalId: string,
+    reason:
+      | "target-unresolved"
+      | "preview-invalid"
+      | "preview-replacement-failed",
+  ): void {
+    (window.parent as Window).postMessage(
+      {
+        type: "agent-native:node-html-preview-failed",
+        proposalId: proposalId,
+        reason: reason,
       },
       "*",
     );
@@ -14990,19 +15011,25 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       return;
     }
     var nextElement = parseNodeHtmlPreviewElement(data.html);
-    if (!nextElement) return;
+    if (!nextElement) {
+      postNodeHtmlPreviewFailed(proposalId, "preview-invalid");
+      return;
+    }
     if (
       activeNodeHtmlPreview &&
       activeNodeHtmlPreview.proposalId === proposalId
     ) {
       if (replaceNodeHtmlPreviewElement(activeNodeHtmlPreview, nextElement)) {
         postNodeHtmlPreviewApplied(proposalId);
+      } else {
+        postNodeHtmlPreviewFailed(proposalId, "preview-replacement-failed");
       }
       return;
     }
     if (activeNodeHtmlPreview) restoreActiveNodeHtmlPreview();
     var target = resolveNodeHtmlPreviewTarget(data.target);
     if (!target || !target.parentNode || target === document.documentElement) {
+      postNodeHtmlPreviewFailed(proposalId, "target-unresolved");
       return;
     }
     var originalOuterHTML = target.outerHTML;
@@ -15083,7 +15110,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           }
         } catch (_err) {}
       }
-      if (matches.size > 1) return null;
+      var hasSourceEquivalentSelector =
+        typeof selector === "string" &&
+        selector.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX);
+      if (matches.size > 1 && !hasSourceEquivalentSelector) return null;
       if (matches.size === 1) {
         var sourceMatch = Array.from(matches)[0];
         return sourceMatch &&
@@ -15100,6 +15130,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         !(typeof sourceId === "string" && sourceId) &&
         !(typeof pendingId === "string" && pendingId)
         ? document.body
+        : null;
+    }
+    if (selector.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX)) {
+      var sourceMatch = resolveSourceEquivalentSelector(document, selector);
+      return sourceMatch &&
+        (matches.size === 0 || matches.has(sourceMatch)) &&
+        sourceMatch !== document.documentElement &&
+        (allowDocumentBody || sourceMatch !== document.body) &&
+        !isOverlayElement(sourceMatch) &&
+        !isLayerInteractionBlocked(sourceMatch)
+        ? sourceMatch
         : null;
     }
     try {
@@ -15762,6 +15803,448 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return matrix ? radiusInverseLinearDelta(matrix, screenDx, screenDy) : null;
   }
 
+  // shared/line-segment.ts turns this into the path `d` and viewBox.
+  var LINE_SEGMENT_PROPERTY = "--an-line-segment";
+  var LINE_SEGMENT_PATH =
+    /^\s*M\s*(-?\d+(?:\.\d+)?)[\s,]+(-?\d+(?:\.\d+)?)\s*L\s*(-?\d+(?:\.\d+)?)[\s,]+(-?\d+(?:\.\d+)?)\s*$/i;
+
+  type LinePoint = { x: number; y: number };
+  type LineSegmentFrame = {
+    path: SVGPathElement;
+    /** In the svg's viewBox units. */
+    start: LinePoint;
+    end: LinePoint;
+    viewBox: { x: number; y: number; width: number; height: number };
+    width: number;
+    height: number;
+  };
+
+  // A drawn line or arrow: an svg box stretched over one M…L path.
+  function lineSegmentFrame(el: Element | null): LineSegmentFrame | null {
+    if (!el || el.tagName.toLowerCase() !== "svg") return null;
+    var kind = el.getAttribute("data-an-primitive");
+    if (kind !== "line" && kind !== "arrow") return null;
+    var path = el.querySelector(":scope > path") as SVGPathElement | null;
+    var match = path && LINE_SEGMENT_PATH.exec(path.getAttribute("d") || "");
+    if (!path || !match) return null;
+    var cs = window.getComputedStyle(el);
+    // The drag solves for the box's own `transform`, not these.
+    if (
+      (cs.rotate && cs.rotate !== "none") ||
+      (cs.scale && cs.scale !== "none") ||
+      (cs.translate && cs.translate !== "none")
+    ) {
+      return null;
+    }
+    var width = readFinitePx(cs.width);
+    var height = readFinitePx(cs.height);
+    if (width === null || height === null || !(width > 0) || !(height > 0)) {
+      return null;
+    }
+    var viewBox = { x: 0, y: 0, width: width, height: height };
+    var viewBoxAttribute = el.getAttribute("viewBox");
+    if (viewBoxAttribute) {
+      var parts = viewBoxAttribute
+        .trim()
+        .split(/[\s,]+/)
+        .map(Number);
+      if (
+        parts.length !== 4 ||
+        !parts.every(Number.isFinite) ||
+        !(parts[2]! > 0) ||
+        !(parts[3]! > 0)
+      ) {
+        return null;
+      }
+      var stretches =
+        (el.getAttribute("preserveAspectRatio") || "").trim() === "none" ||
+        Math.abs(parts[2]! / parts[3]! - width / height) < 0.001;
+      if (!stretches) return null;
+      viewBox = {
+        x: parts[0]!,
+        y: parts[1]!,
+        width: parts[2]!,
+        height: parts[3]!,
+      };
+    }
+    var n = match.slice(1, 5).map(Number);
+    return {
+      path: path,
+      start: { x: n[0]!, y: n[1]! },
+      end: { x: n[2]!, y: n[3]! },
+      viewBox: viewBox,
+      width: width,
+      height: height,
+    };
+  }
+
+  function lineFrameBoxPoint(frame: LineSegmentFrame, point: LinePoint) {
+    return {
+      x: ((point.x - frame.viewBox.x) * frame.width) / frame.viewBox.width,
+      y: ((point.y - frame.viewBox.y) * frame.height) / frame.viewBox.height,
+    };
+  }
+
+  function lineSegmentScreenPoints(el: Element, frame: LineSegmentFrame) {
+    var matrix = (el as SVGSVGElement).getScreenCTM();
+    if (!matrix) return null;
+    var at = function (point: LinePoint): LinePoint {
+      return {
+        x: matrix!.a * point.x + matrix!.c * point.y + matrix!.e,
+        y: matrix!.b * point.x + matrix!.d * point.y + matrix!.f,
+      };
+    };
+    return { start: at(frame.start), end: at(frame.end) };
+  }
+
+  // The box's own transform, whose origin is a fraction of the box.
+  function lineBoxTransform(el: Element) {
+    var cs = window.getComputedStyle(el);
+    var transform = { a: 1, b: 0, c: 0, d: 1, originX: 0.5, originY: 0.5 };
+    if (cs.transform && cs.transform !== "none" && window.DOMMatrixReadOnly) {
+      var matrix = new DOMMatrixReadOnly(cs.transform);
+      transform.a = matrix.a;
+      transform.b = matrix.b;
+      transform.c = matrix.c;
+      transform.d = matrix.d;
+    }
+    var origin = (cs.transformOrigin || "").split(/\s+/).map(parseFloat);
+    var width = readFinitePx(cs.width);
+    var height = readFinitePx(cs.height);
+    if (width && Number.isFinite(origin[0])) {
+      transform.originX = origin[0]! / width;
+    }
+    if (height && Number.isFinite(origin[1])) {
+      transform.originY = origin[1]! / height;
+    }
+    return transform;
+  }
+
+  function lineEndpointFrameFor(el: Element | null): LineSegmentFrame | null {
+    if (
+      readOnly ||
+      !el ||
+      el !== selectedEl ||
+      activeTextEditEl ||
+      passiveSelectionEls.length > 0
+    ) {
+      return null;
+    }
+    return lineSegmentFrame(el);
+  }
+
+  function lineReadoutNumber(value: number, decimals: number): string {
+    var scale = Math.pow(10, decimals);
+    var rounded = Math.round(value * scale) / scale;
+    return String(Object.is(rounded, -0) ? 0 : rounded);
+  }
+
+  // Length and Rotation as the inspector shows them.
+  function lineReadoutText(el: Element | null): string | null {
+    var frame = lineEndpointFrameFor(el);
+    if (!el || !frame) return null;
+    var start = lineFrameBoxPoint(frame, frame.start);
+    var end = lineFrameBoxPoint(frame, frame.end);
+    var dx = end.x - start.x;
+    var dy = end.y - start.y;
+    var length = Math.hypot(dx, dy);
+    if (!(length > 0)) return null;
+    var transform = lineBoxTransform(el);
+    var angle =
+      (-Math.atan2(
+        transform.b * dx + transform.d * dy,
+        transform.a * dx + transform.c * dy,
+      ) *
+        180) /
+      Math.PI;
+    return (
+      lineReadoutNumber(length, 0) + " · " + lineReadoutNumber(angle, 1) + "°"
+    );
+  }
+
+  function syncLineEndpointChrome(el: Element | null): void {
+    var frame = lineEndpointFrameFor(el);
+    var points = el && frame ? lineSegmentScreenPoints(el, frame) : null;
+    if (!points) {
+      selectionOverlay.removeAttribute("data-agent-native-line-endpoints");
+      return;
+    }
+    var overlayStyle = window.getComputedStyle(selectionOverlay);
+    var overlayBox = borderBoxDimensions(overlayStyle);
+    var overlayGeometry = radiusViewportBoxGeometry(
+      selectionOverlay,
+      overlayBox.width,
+      overlayBox.height,
+    );
+    var start = radiusViewportPointToLocalBox(
+      overlayGeometry,
+      points.start.x,
+      points.start.y,
+    );
+    var end = radiusViewportPointToLocalBox(
+      overlayGeometry,
+      points.end.x,
+      points.end.y,
+    );
+    if (!start || !end) {
+      selectionOverlay.removeAttribute("data-agent-native-line-endpoints");
+      return;
+    }
+    selectionOverlay.setAttribute("data-agent-native-line-endpoints", "");
+    // Children are placed from the padding edge, inside the border.
+    var insetX = readPx(overlayStyle.borderLeftWidth);
+    var insetY = readPx(overlayStyle.borderTopWidth);
+    var line = chromeLineScale();
+    var size = 7 * line;
+    var ends = { start: start, end: end };
+    selectionOverlay
+      .querySelectorAll("[data-agent-native-line-endpoint-handle]")
+      .forEach(function (handle) {
+        var point =
+          ends[handle.getAttribute("data-agent-native-line-endpoint-handle")!];
+        if (!point || !(handle instanceof HTMLElement)) return;
+        handle.style.width = size + "px";
+        handle.style.height = size + "px";
+        handle.style.borderWidth = 1 * line + "px";
+        handle.style.left = point.x - insetX - size / 2 + "px";
+        handle.style.top = point.y - insetY - size / 2 + "px";
+      });
+    lineEndpointSegmentLine.setAttribute("x1", String(start.x - insetX));
+    lineEndpointSegmentLine.setAttribute("y1", String(start.y - insetY));
+    lineEndpointSegmentLine.setAttribute("x2", String(end.x - insetX));
+    lineEndpointSegmentLine.setAttribute("y2", String(end.y - insetY));
+    lineEndpointSegmentLine.setAttribute("stroke-width", String(1 * line));
+  }
+
+  function startLineEndpointDrag(end: string, e) {
+    if (readOnly || !selectedEl || isLayerInteractionBlocked(selectedEl)) {
+      return;
+    }
+    var lineEl = selectedEl as SVGSVGElement;
+    var frame = lineEndpointFrameFor(lineEl);
+    var screen = frame ? lineSegmentScreenPoints(lineEl, frame) : null;
+    var ctm = lineEl.getScreenCTM();
+    if (!frame || !screen || !ctm) return;
+    var lineFrame = frame;
+    // Box px to viewport px, so a pointer delta maps back into the box.
+    var boxToScreen = {
+      a: (ctm.a * frame.viewBox.width) / frame.width,
+      b: (ctm.b * frame.viewBox.width) / frame.width,
+      c: (ctm.c * frame.viewBox.height) / frame.height,
+      d: (ctm.d * frame.viewBox.height) / frame.height,
+    };
+    if (!radiusTransformInverse(boxToScreen)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var events = dragEventNames(e);
+    var movesStart = end === "start";
+    var original = {
+      position: lineEl.style.position,
+      left: lineEl.style.left,
+      top: lineEl.style.top,
+      width: lineEl.style.width,
+      height: lineEl.style.height,
+      viewBox: lineEl.getAttribute("viewBox"),
+      d: frame.path.getAttribute("d"),
+    };
+    refreshLiveVisualEditOriginalStyles(lineEl);
+    ensurePositionable(lineEl);
+    var cs = window.getComputedStyle(lineEl);
+    var originLeft = readPx(lineEl.style.left || cs.left);
+    var originTop = readPx(lineEl.style.top || cs.top);
+    var transform = lineBoxTransform(lineEl);
+    var fixedBoxPoint = lineFrameBoxPoint(
+      frame,
+      movesStart ? frame.end : frame.start,
+    );
+    var fixedScreen = movesStart ? screen.end : screen.start;
+    var movingScreen = movesStart ? screen.start : screen.end;
+    var startX = e.clientX;
+    var startY = e.clientY;
+    var applied: {
+      left: number;
+      top: number;
+      width: number;
+      height: number;
+      segment: number[];
+    } | null = null;
+
+    function nextGeometry(ev) {
+      var vx = movingScreen.x + ev.clientX - startX - fixedScreen.x;
+      var vy = movingScreen.y + ev.clientY - startY - fixedScreen.y;
+      if (ev.shiftKey) {
+        var length = Math.hypot(vx, vy);
+        var step = Math.PI / 4;
+        var angle = Math.round(Math.atan2(vy, vx) / step) * step;
+        vx = length * Math.cos(angle);
+        vy = length * Math.sin(angle);
+      }
+      var local = radiusInverseLinearDelta(boxToScreen, vx, vy);
+      if (!local) return null;
+      var dx = Math.round(local.x) || 0;
+      var dy = Math.round(local.y) || 0;
+      if (dx === 0 && dy === 0) return null;
+      var width = Math.max(1, Math.abs(dx));
+      var height = Math.max(1, Math.abs(dy));
+      // Each end sits on a box edge, so the fixed end takes the corner the
+      // segment's direction leaves it on.
+      var fixed = { x: dx < 0 ? -dx : 0, y: dy < 0 ? -dy : 0 };
+      var moving = { x: fixed.x + dx, y: fixed.y + dy };
+      // Keep the fixed end on screen: the box transform pivots on its
+      // origin, which moves with the box.
+      var ux =
+        fixed.x -
+        transform.originX * width -
+        (fixedBoxPoint.x - transform.originX * lineFrame.width);
+      var uy =
+        fixed.y -
+        transform.originY * height -
+        (fixedBoxPoint.y - transform.originY * lineFrame.height);
+      var startPoint = movesStart ? moving : fixed;
+      var endPoint = movesStart ? fixed : moving;
+      return {
+        left: Math.round(
+          originLeft -
+            transform.originX * (width - lineFrame.width) -
+            (transform.a * ux + transform.c * uy),
+        ),
+        top: Math.round(
+          originTop -
+            transform.originY * (height - lineFrame.height) -
+            (transform.b * ux + transform.d * uy),
+        ),
+        width: width,
+        height: height,
+        segment: [startPoint.x, startPoint.y, endPoint.x, endPoint.y],
+      };
+    }
+    function boxStyles(geometry) {
+      return {
+        left: geometry.left + "px",
+        top: geometry.top + "px",
+        width: geometry.width + "px",
+        height: geometry.height + "px",
+      };
+    }
+    function postPreview(styles: Record<string, string>) {
+      (window.parent as Window).postMessage(
+        {
+          type: "visual-style-change",
+          phase: "preview",
+          selector: getSelector(lineEl),
+          styles: styles,
+          payload: getElementInfo(lineEl, undefined, false),
+        },
+        "*",
+      );
+    }
+    function restoreLine() {
+      lineEl.style.position = original.position;
+      lineEl.style.left = original.left;
+      lineEl.style.top = original.top;
+      lineEl.style.width = original.width;
+      lineEl.style.height = original.height;
+      if (original.viewBox === null) lineEl.removeAttribute("viewBox");
+      else lineEl.setAttribute("viewBox", original.viewBox);
+      if (original.d !== null) lineFrame.path.setAttribute("d", original.d);
+    }
+    function onMove(ev) {
+      var geometry = nextGeometry(ev);
+      if (!geometry) return;
+      applied = geometry;
+      var styles = boxStyles(geometry);
+      lineEl.style.left = styles.left;
+      lineEl.style.top = styles.top;
+      lineEl.style.width = styles.width;
+      lineEl.style.height = styles.height;
+      lineEl.setAttribute(
+        "viewBox",
+        "0 0 " + geometry.width + " " + geometry.height,
+      );
+      var s = geometry.segment;
+      lineFrame.path.setAttribute(
+        "d",
+        "M " + s[0] + " " + s[1] + " L " + s[2] + " " + s[3],
+      );
+      postPreview(styles);
+      refreshOverlays();
+    }
+    function cleanupLineEndpointDrag() {
+      document.removeEventListener(events.move, onMove, true);
+      document.removeEventListener(events.up, onUp, true);
+      document.removeEventListener("keydown", onLineEndpointKeyDown, true);
+      clearActiveDragCancel(cancelLineEndpointDrag);
+    }
+    function cancelLineEndpointDrag() {
+      cleanupLineEndpointDrag();
+      if (document.documentElement.contains(lineEl)) {
+        restoreLine();
+        if (applied) {
+          var restored = window.getComputedStyle(lineEl);
+          postPreview({
+            left: restored.left,
+            top: restored.top,
+            width: restored.width,
+            height: restored.height,
+          });
+        }
+      }
+      releaseLiveVisualEditOriginalStyles(lineEl);
+      suppressNextShieldClickBriefly();
+      refreshOverlays();
+      return true;
+    }
+    function onLineEndpointKeyDown(ev) {
+      if (ev.key !== "Escape") return;
+      stopNativeInteraction(ev);
+      cancelLineEndpointDrag();
+    }
+    function onUp() {
+      cleanupLineEndpointDrag();
+      suppressNextShieldClickBriefly();
+      var segment = applied ? applied.segment.join(" ") : "";
+      var unchanged =
+        !applied ||
+        (applied.left === originLeft &&
+          applied.top === originTop &&
+          applied.width === lineFrame.width &&
+          applied.height === lineFrame.height &&
+          (original.d || "").replace(/\s+/g, " ").trim() ===
+            "M " +
+              applied.segment.slice(0, 2).join(" ") +
+              " L " +
+              applied.segment.slice(2).join(" "));
+      if (unchanged) {
+        restoreLine();
+        releaseLiveVisualEditOriginalStyles(lineEl);
+        refreshOverlays();
+        return;
+      }
+      var styles: Record<string, string> = boxStyles(applied);
+      if (lineEl.style.position !== original.position) {
+        styles.position = lineEl.style.position;
+      }
+      styles[LINE_SEGMENT_PROPERTY] = segment;
+      (window.parent as Window).postMessage(
+        {
+          type: "visual-style-change",
+          phase: "commit",
+          selector: getSelector(lineEl),
+          styles: styles,
+          originalStyles: originalInlineStylesForPatch(lineEl, styles),
+          payload: getElementInfo(lineEl),
+        },
+        "*",
+      );
+      recordSourceOwnership(lineEl);
+      releaseLiveVisualEditOriginalStyles(lineEl);
+    }
+    document.addEventListener(events.move, onMove, true);
+    document.addEventListener(events.up, onUp, true);
+    document.addEventListener("keydown", onLineEndpointKeyDown, true);
+    setActiveDragCancel(cancelLineEndpointDrag);
+  }
+
   function cornerRadiusMap(cs, width, height) {
     return {
       nw: resolveCornerRadiusXY(cs.borderTopLeftRadius, width, height),
@@ -15867,79 +16350,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return Number.isFinite(num) ? num : null;
   }
 
-  function clampGradientT(t: number): number {
-    if (!Number.isFinite(t)) return 0;
-    return Math.max(0, Math.min(1, t));
-  }
-
-  function gradientLineEndpoints(
-    angleDeg: number,
-    width: number,
-    height: number,
-  ) {
-    var rad = (angleDeg * Math.PI) / 180;
-    var dx = Math.sin(rad);
-    var dy = -Math.cos(rad);
-    var halfLength = Math.abs((width / 2) * dx) + Math.abs((height / 2) * dy);
-    var center = { x: width / 2, y: height / 2 };
-    return {
-      start: { x: center.x - dx * halfLength, y: center.y - dy * halfLength },
-      end: { x: center.x + dx * halfLength, y: center.y + dy * halfLength },
-    };
-  }
-
-  function gradientStopPoints(
-    angleDeg: number,
-    width: number,
-    height: number,
-    stops: Array<{ position: number }>,
-  ) {
-    var line = gradientLineEndpoints(angleDeg, width, height);
-    return stops.map(function (stop) {
-      var t = clampGradientT(stop.position / 100);
-      return {
-        x: line.start.x + (line.end.x - line.start.x) * t,
-        y: line.start.y + (line.end.y - line.start.y) * t,
-        position: stop.position,
-      };
-    });
-  }
-
-  function angleFromDraggedEndpoint(
-    point: { x: number; y: number },
-    width: number,
-    height: number,
-    which: "start" | "end",
-  ): number {
-    var center = { x: width / 2, y: height / 2 };
-    var dx = point.x - center.x;
-    var dy = point.y - center.y;
-    if (dx === 0 && dy === 0) return 0;
-    var deg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
-    if (which === "start") deg += 180;
-    deg = ((deg % 360) + 360) % 360;
-    return deg;
-  }
-
-  function stopPercentFromDraggedPoint(
-    point: { x: number; y: number },
-    angleDeg: number,
-    width: number,
-    height: number,
-  ): number {
-    var line = gradientLineEndpoints(angleDeg, width, height);
-    var lineDx = line.end.x - line.start.x;
-    var lineDy = line.end.y - line.start.y;
-    var lengthSquared = lineDx * lineDx + lineDy * lineDy;
-    if (lengthSquared === 0) return 0;
-    var t =
-      ((point.x - line.start.x) * lineDx + (point.y - line.start.y) * lineDy) /
-      lengthSquared;
-    return clampGradientT(t) * 100;
-  }
-
   var GRADIENT_LINEAR_RE = /^linear-gradient\s*\(([\s\S]*)\)\s*$/i;
   var GRADIENT_ANGLE_RE = /(-?\d+(?:\.\d+)?)deg/;
+  type GradientValue = {
+    angle: number;
+    stops: Array<{ id: string; color: string; position: number }>;
+  };
   function splitGradientTopLevel(input: string): string[] {
     var parts: string[] = [];
     var depth = 0;
@@ -15958,10 +16374,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (current.trim()) parts.push(current.trim());
     return parts;
   }
-  function parseLinearGradientCss(value: string): {
-    angle: number;
-    stops: Array<{ id: string; color: string; position: number }>;
-  } | null {
+  function parseLinearGradientCss(value: string): GradientValue | null {
     var match = String(value || "")
       .trim()
       .match(GRADIENT_LINEAR_RE);
@@ -15990,12 +16403,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       stops.push({ id: "gstop-" + index, color: color, position: position });
     });
     if (stops.length < 2) return null;
-    return { angle: angle, stops: stops };
+    return {
+      angle: angle >= 0 && angle <= 360 ? angle : ((angle % 360) + 360) % 360,
+      stops: stops,
+    };
   }
-  function linearGradientToCss(gradient: {
-    angle: number;
-    stops: Array<{ id: string; color: string; position: number }>;
-  }): string {
+  function linearGradientToCss(gradient: GradientValue): string {
     var sorted = gradient.stops.slice().sort(function (a, b) {
       return a.position - b.position;
     });
@@ -16014,12 +16427,39 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   }
 
   var gradientEditTarget: { nodeId: string; cssValue: string } | null = null;
+  type GradientHandle =
+    | { kind: "endpoint"; which: "start" | "end" }
+    | { kind: "stop"; stopId: string };
   var gradientDrag: {
-    kind: "endpoint" | "stop";
-    which?: "start" | "end";
-    stopId?: string;
+    target: GradientHandle;
+    nodeId: string;
     pointerId: number;
+    element: HTMLElement;
   } | null = null;
+  var gradientModel: {
+    nodeId: string;
+    cssValue: string;
+    value: GradientValue | null;
+  } | null = null;
+  var gradientHandles = new Map<string, HTMLElement>();
+
+  function currentGradient(): GradientValue | null {
+    var target = gradientEditTarget;
+    if (!target) return null;
+    if (
+      !gradientModel ||
+      gradientModel.nodeId !== target.nodeId ||
+      (gradientModel.cssValue !== target.cssValue &&
+        gradientDrag?.nodeId !== target.nodeId)
+    ) {
+      gradientModel = {
+        nodeId: target.nodeId,
+        cssValue: target.cssValue,
+        value: parseLinearGradientCss(target.cssValue),
+      };
+    }
+    return gradientModel.value;
+  }
 
   function gradientEditTargetElement(): HTMLElement | null {
     if (!gradientEditTarget) return null;
@@ -16034,10 +16474,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   function hideGradientOverlay(): void {
     gradientOverlay.style.display = "none";
-    while (gradientOverlay.querySelectorAll("[data-gradient-stop]").length) {
-      var stopEl = gradientOverlay.querySelector("[data-gradient-stop]");
-      if (stopEl && stopEl.parentNode) stopEl.parentNode.removeChild(stopEl);
-    }
+    clearGradientDrag();
+    gradientModel = null;
+    gradientHandles.forEach(function (handle) {
+      handle.remove();
+    });
+    gradientHandles.clear();
   }
 
   function positionGradientOverlay(): void {
@@ -16051,7 +16493,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       hideGradientOverlay();
       return;
     }
-    var gradient = parseLinearGradientCss(target.cssValue);
+    var gradient = currentGradient();
     if (!gradient) {
       hideGradientOverlay();
       return;
@@ -16073,74 +16515,70 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       gradient.stops,
     );
 
-    var line1 = chromeLineScale();
-    var lineStrokeWidth = 1.5 * line1;
-    gradientOverlaySvg.setAttribute("viewBox", "0 0 " + width + " " + height);
+    var scale = chromeLineScale();
+    gradientOverlay.style.setProperty(
+      "--paint-editor-gradient-scale",
+      String(scale),
+    );
     [gradientOverlayLineOutline, gradientOverlayLine].forEach(
-      function (lineEl, index) {
+      function (lineEl) {
         lineEl.setAttribute("x1", String(line.start.x));
         lineEl.setAttribute("y1", String(line.start.y));
         lineEl.setAttribute("x2", String(line.end.x));
         lineEl.setAttribute("y2", String(line.end.y));
-        lineEl.setAttribute(
-          "stroke-width",
-          String(index === 0 ? lineStrokeWidth + 1.5 * line1 : lineStrokeWidth),
-        );
       },
     );
 
-    var endpointSize = 10 * line1;
-    var endpointBorderWidth = 1.5 * line1;
-    [
-      { el: gradientOverlayStartHandle, point: line.start, which: "start" },
-      { el: gradientOverlayEndHandle, point: line.end, which: "end" },
-    ].forEach(function (entry) {
-      entry.el.style.left = entry.point.x - endpointSize / 2 + "px";
-      entry.el.style.top = entry.point.y - endpointSize / 2 + "px";
-      entry.el.style.width = endpointSize + "px";
-      entry.el.style.height = endpointSize + "px";
-      entry.el.style.borderWidth = endpointBorderWidth + "px";
-      entry.el.setAttribute(
-        "aria-valuenow",
-        String(Math.round(gradient.angle)),
-      );
-    });
+    positionGradientHandle(
+      gradientOverlayStartHandle,
+      line.start,
+      gradient.angle,
+    );
+    positionGradientHandle(gradientOverlayEndHandle, line.end, gradient.angle);
 
-    hideGradientOverlayStops();
-    var stopSize = 12 * line1;
-    var stopBorderWidth = 2 * line1;
+    var remaining = new Set(gradientHandles.keys());
     stopPoints.forEach(function (point, index) {
       var stop = gradient.stops[index];
-      if (!stop) return;
-      var stopEl = document.createElement("span");
-      stopEl.setAttribute("data-gradient-stop", stop.id);
-      stopEl.setAttribute("role", "slider");
+      var stopEl = gradientHandles.get(stop.id);
+      remaining.delete(stop.id);
+      if (!stopEl) {
+        stopEl = document.createElement("span");
+        stopEl.className = "paint-editor-stop";
+        stopEl.setAttribute("data-layout", "canvas");
+        stopEl.setAttribute("data-gradient-stop", stop.id);
+        stopEl.setAttribute("role", "slider");
+        stopEl.setAttribute("aria-valuemin", "0");
+        stopEl.setAttribute("aria-valuemax", "100");
+        stopEl.tabIndex = 0;
+        bindGradientHandle(stopEl, { kind: "stop", stopId: stop.id });
+        gradientHandles.set(stop.id, stopEl);
+        gradientOverlay.appendChild(stopEl);
+      }
       stopEl.setAttribute(
         "aria-label",
         stop.color + " at " + Math.round(stop.position) + "%",
       );
-      stopEl.setAttribute("aria-valuenow", String(Math.round(stop.position)));
-      stopEl.style.cssText =
-        "position:absolute;pointer-events:auto;cursor:grab;border-radius:999px;box-sizing:border-box;border:1px solid white;box-shadow:0 0 0 1px rgba(0,0,0,0.25);";
-      stopEl.style.left = point.x - stopSize / 2 + "px";
-      stopEl.style.top = point.y - stopSize / 2 + "px";
-      stopEl.style.width = stopSize + "px";
-      stopEl.style.height = stopSize + "px";
-      stopEl.style.borderWidth = stopBorderWidth + "px";
-      stopEl.style.backgroundColor = stop.color;
-      stopEl.addEventListener("pointerdown", function (ev: PointerEvent) {
-        beginGradientDrag(ev, { kind: "stop", stopId: stop.id });
-      });
-      gradientOverlay.appendChild(stopEl);
+      stopEl.style.setProperty("--paint-editor-stop-color", stop.color);
+      positionGradientHandle(
+        stopEl,
+        gradientStopHandlePoint(point, gradient.angle, scale),
+        stop.position,
+      );
+    });
+    remaining.forEach(function (id) {
+      gradientHandles.get(id)?.remove();
+      gradientHandles.delete(id);
     });
   }
 
-  function hideGradientOverlayStops(): void {
-    Array.prototype.slice
-      .call(gradientOverlay.querySelectorAll("[data-gradient-stop]"))
-      .forEach(function (node: Element) {
-        if (node.parentNode) node.parentNode.removeChild(node);
-      });
+  function positionGradientHandle(
+    element: HTMLElement,
+    point: { x: number; y: number },
+    value: number,
+  ): void {
+    element.style.setProperty("--paint-editor-gradient-x", point.x + "px");
+    element.style.setProperty("--paint-editor-gradient-y", point.y + "px");
+    element.setAttribute("aria-valuenow", String(value));
   }
 
   function gradientOverlayLocalPoint(event: PointerEvent): {
@@ -16152,46 +16590,48 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   }
 
   function emitGradientChange(
-    gradient: {
-      angle: number;
-      stops: Array<{ id: string; color: string; position: number }>;
-    },
+    gradient: GradientValue,
     phase: "preview" | "commit",
   ): void {
     if (!gradientEditTarget) return;
+    var cssValue = linearGradientToCss(gradient);
+    gradientModel = {
+      nodeId: gradientEditTarget.nodeId,
+      cssValue: cssValue,
+      value: gradient,
+    };
     (window.parent as Window).postMessage(
       {
         type: "gradient-edit-change",
         nodeId: gradientEditTarget.nodeId,
-        cssValue: linearGradientToCss(gradient),
+        cssValue: cssValue,
         phase: phase,
       },
       "*",
     );
     gradientEditTarget = {
       nodeId: gradientEditTarget.nodeId,
-      cssValue: linearGradientToCss(gradient),
+      cssValue: cssValue,
     };
   }
 
   function beginGradientDrag(
     event: PointerEvent,
-    kind:
-      | { kind: "endpoint"; which: "start" | "end" }
-      | { kind: "stop"; stopId: string },
+    handle: GradientHandle,
   ): void {
+    if (readOnly || event.button !== 0 || gradientDrag || !gradientEditTarget)
+      return;
+    var element = event.currentTarget as HTMLElement;
     event.stopPropagation();
     event.preventDefault();
+    element.focus({ preventScroll: true });
     gradientDrag = {
-      kind: kind.kind,
-      which: kind.kind === "endpoint" ? kind.which : undefined,
-      stopId: kind.kind === "stop" ? kind.stopId : undefined,
+      target: handle,
+      nodeId: gradientEditTarget.nodeId,
       pointerId: event.pointerId,
+      element: element,
     };
-    var handleEl = event.currentTarget as Element;
-    if (handleEl && (handleEl as HTMLElement).setPointerCapture) {
-      (handleEl as HTMLElement).setPointerCapture(event.pointerId);
-    }
+    element.setPointerCapture(event.pointerId);
     document.addEventListener("pointermove", onGradientDragMove, true);
     document.addEventListener("pointerup", onGradientDragEnd, true);
     document.addEventListener("pointercancel", onGradientDragEnd, true);
@@ -16199,21 +16639,26 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   function onGradientDragMove(event: PointerEvent): void {
     var drag = gradientDrag;
-    var target = gradientEditTarget;
     var el = gradientEditTargetElement();
-    if (!drag || drag.pointerId !== event.pointerId || !target || !el) return;
-    var gradient = parseLinearGradientCss(target.cssValue);
+    if (
+      !drag ||
+      drag.pointerId !== event.pointerId ||
+      drag.nodeId !== gradientEditTarget?.nodeId ||
+      !el
+    )
+      return;
+    var gradient = currentGradient();
     if (!gradient) return;
     var rect = el.getBoundingClientRect();
     var width = Math.max(1, rect.width);
     var height = Math.max(1, rect.height);
     var local = gradientOverlayLocalPoint(event);
-    if (drag.kind === "endpoint" && drag.which) {
+    if (drag.target.kind === "endpoint") {
       var nextAngle = angleFromDraggedEndpoint(
         local,
         width,
         height,
-        drag.which,
+        drag.target.which,
       );
       emitGradientChange(
         { angle: nextAngle, stops: gradient.stops },
@@ -16222,55 +16667,129 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       positionGradientOverlay();
       return;
     }
-    if (drag.kind === "stop" && drag.stopId) {
-      var nextPosition = stopPercentFromDraggedPoint(
-        local,
-        gradient.angle,
-        width,
-        height,
-      );
-      var stopId = drag.stopId;
-      emitGradientChange(
-        {
-          angle: gradient.angle,
-          stops: gradient.stops.map(function (stop) {
-            return stop.id === stopId
-              ? { id: stop.id, color: stop.color, position: nextPosition }
-              : stop;
-          }),
-        },
-        "preview",
-      );
-      positionGradientOverlay();
-    }
+    var nextPosition = stopPercentFromDraggedPoint(
+      local,
+      gradient.angle,
+      width,
+      height,
+    );
+    emitGradientChange(
+      withGradientStopPosition(gradient, drag.target.stopId, nextPosition),
+      "preview",
+    );
+    positionGradientOverlay();
   }
 
   function onGradientDragEnd(event: PointerEvent): void {
     var drag = gradientDrag;
     if (!drag || drag.pointerId !== event.pointerId) return;
+    var gradient =
+      drag.nodeId === gradientEditTarget?.nodeId ? currentGradient() : null;
+    clearGradientDrag();
+    if (gradient) emitGradientChange(gradient, "commit");
+  }
+
+  function clearGradientDrag(): void {
+    var drag = gradientDrag;
+    if (!drag) return;
     gradientDrag = null;
     document.removeEventListener("pointermove", onGradientDragMove, true);
     document.removeEventListener("pointerup", onGradientDragEnd, true);
     document.removeEventListener("pointercancel", onGradientDragEnd, true);
-    var target = gradientEditTarget;
-    if (!target) return;
-    var gradient = parseLinearGradientCss(target.cssValue);
-    if (!gradient) return;
-    emitGradientChange(gradient, "commit");
+    if (drag.element.hasPointerCapture(drag.pointerId))
+      drag.element.releasePointerCapture(drag.pointerId);
   }
 
-  gradientOverlayStartHandle.addEventListener(
-    "pointerdown",
-    function (ev: PointerEvent) {
-      beginGradientDrag(ev, { kind: "endpoint", which: "start" });
-    },
-  );
-  gradientOverlayEndHandle.addEventListener(
-    "pointerdown",
-    function (ev: PointerEvent) {
-      beginGradientDrag(ev, { kind: "endpoint", which: "end" });
-    },
-  );
+  function withGradientStopPosition(
+    gradient: GradientValue,
+    id: string,
+    position: number,
+  ): GradientValue {
+    return {
+      angle: gradient.angle,
+      stops: gradient.stops.map(function (stop) {
+        return stop.id === id ? { ...stop, position: position } : stop;
+      }),
+    };
+  }
+
+  function bindGradientHandle(
+    element: HTMLElement,
+    handle: GradientHandle,
+  ): void {
+    element.addEventListener("pointerdown", function (event: PointerEvent) {
+      beginGradientDrag(event, handle);
+    });
+    element.addEventListener("keydown", function (event: KeyboardEvent) {
+      if (
+        readOnly ||
+        gradientDrag ||
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.keyCode === 229 ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey
+      )
+        return;
+      var gradient = currentGradient();
+      if (!gradient) return;
+      var value =
+        handle.kind === "endpoint"
+          ? gradient.angle
+          : gradient.stops.find(function (stop) {
+              return stop.id === handle.stopId;
+            })?.position;
+      if (value === undefined) return;
+      var max = handle.kind === "endpoint" ? 360 : 100;
+      var step = event.shiftKey ? 10 : 1;
+      var next: number;
+      switch (event.key) {
+        case "ArrowRight":
+        case "ArrowUp":
+          next = value + step;
+          break;
+        case "ArrowLeft":
+        case "ArrowDown":
+          next = value - step;
+          break;
+        case "PageUp":
+          next = value + 10;
+          break;
+        case "PageDown":
+          next = value - 10;
+          break;
+        case "Home":
+          next = 0;
+          break;
+        case "End":
+          next = max;
+          break;
+        default:
+          return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      next = Math.max(0, Math.min(max, next));
+      if (next === value) return;
+      emitGradientChange(
+        handle.kind === "endpoint"
+          ? { angle: next, stops: gradient.stops }
+          : withGradientStopPosition(gradient, handle.stopId, next),
+        "commit",
+      );
+      positionGradientOverlay();
+    });
+  }
+
+  bindGradientHandle(gradientOverlayStartHandle, {
+    kind: "endpoint",
+    which: "start",
+  });
+  bindGradientHandle(gradientOverlayEndHandle, {
+    kind: "endpoint",
+    which: "end",
+  });
 
   function rotationFromTransform(transform) {
     var match = transform.match(/rotate(?:Z)?\((-?\d+(?:\.\d+)?)deg\)/i);
@@ -16305,22 +16824,34 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     );
   }
 
-  function mergeAbsoluteRotation(transform, degrees) {
-    var rotatePattern = /rotate(?:Z)?\((-?\d+(?:\.\d+)?)deg\)/i;
-    if (rotatePattern.test(transform)) {
-      return transform
-        .replace(rotatePattern, "rotate(" + degrees + "deg)")
-        .trim();
+  function rotateTransformBy(transform, computedTransform, delta) {
+    var round = (angle) => Math.round(angle * 1000) / 1000;
+    var rotation = /rotate(?:Z)?\((-?\d+(?:\.\d+)?)deg\)/i;
+    if (rotation.test(transform)) {
+      return transform.replace(
+        rotation,
+        (_, degrees) => "rotate(" + round(Number(degrees) + delta) + "deg)",
+      );
     }
-    if (/^matrix(?:3d)?\(/i.test(transform.trim())) {
-      return "rotate(" + degrees + "deg)";
+    if (!transform || transform === "none")
+      return "rotate(" + round(delta) + "deg)";
+    var matrix = new DOMMatrix(computedTransform);
+    if (
+      matrix.is2D &&
+      Math.abs(Math.hypot(matrix.a, matrix.b) - 1) < 0.00001 &&
+      matrix.a === matrix.d &&
+      matrix.b === -matrix.c &&
+      !matrix.e &&
+      !matrix.f
+    ) {
+      return (
+        "rotate(" + round(rotationFromTransform(transform) + delta) + "deg)"
+      );
     }
-    return (
-      (transform && transform !== "none" ? transform + " " : "") +
-      "rotate(" +
-      degrees +
-      "deg)"
-    ).trim();
+    var rotated = new DOMMatrix().rotate(delta).multiply(matrix);
+    rotated.m41 = matrix.m41;
+    rotated.m42 = matrix.m42;
+    return rotated.toString();
   }
 
   function readScalePair(value) {
@@ -16732,6 +17263,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       {
         type: "text-editing-state",
         active: !!active,
+        dirty: !!active && activeTextEditDirty,
         selector,
         sourceId: el ? getSourceId(el) || undefined : undefined,
         hasRange,
@@ -16751,6 +17283,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
   function insertPlainTextAtSelection(text: string): boolean {
     if (!text) return false;
+    var lines = text.split(/\r\n|\r|\n/);
+    for (var i = 0; i < lines.length; i += 1) {
+      if (i > 0 && !insertLineBreak()) return false;
+      if (lines[i] && !insertTextRunAtSelection(lines[i])) return false;
+    }
+    return true;
+  }
+
+  function insertTextRunAtSelection(text: string): boolean {
     if (
       document.queryCommandSupported &&
       document.queryCommandSupported("insertText")
@@ -16778,18 +17319,34 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return textNode.isConnected === true;
   }
 
-  function insertLineBreak(): void {
+  function selectionPreservesNewlines(): boolean {
+    var node = window.getSelection()?.anchorNode;
+    var el =
+      node && node.nodeType === 1 ? (node as Element) : node?.parentElement;
+    if (!el) return false;
+    return /^(pre|pre-wrap|pre-line|break-spaces)$/.test(
+      window.getComputedStyle(el).whiteSpace,
+    );
+  }
+
+  function insertLineBreak(): boolean {
+    if (selectionPreservesNewlines()) return insertTextRunAtSelection("\n");
     if (
       document.queryCommandSupported &&
-      document.queryCommandSupported("insertText")
+      document.queryCommandSupported("insertLineBreak")
     ) {
-      document.execCommand("insertText", false, "\n");
-      return;
+      var executed = false;
+      try {
+        executed = document.execCommand("insertLineBreak") === true;
+      } catch (_err) {
+        executed = false;
+      }
+      if (executed) return true;
     }
     var selection: Selection | null = window.getSelection
       ? window.getSelection()
       : null;
-    if (!selection || selection.rangeCount === 0) return;
+    if (!selection || selection.rangeCount === 0) return false;
     var range = selection.getRangeAt(0);
     range.deleteContents();
     var br = document.createElement("br");
@@ -16800,7 +17357,70 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     selection.addRange(range);
   }
 
-  function normalizeNestedIdenticalSpans(root: Element | null): void {
+  function unwrapLineBlocksIntoBreaks(
+    root: Element,
+    authoredElements: Element[],
+  ): void {
+    var parents = [root].concat(
+      Array.prototype.slice.call(root.querySelectorAll("*")),
+    ) as Element[];
+    for (var p = parents.length - 1; p >= 0; p -= 1) {
+      var parent = parents[p];
+      var children = Array.prototype.slice.call(parent.childNodes) as Node[];
+      var previousWasBlock = false;
+      for (var i = 0; i < children.length; i += 1) {
+        var child = children[i];
+        if (
+          i === 0 &&
+          parent === root &&
+          child.nodeName === "BR" &&
+          authoredElements.indexOf(child as Element) === -1 &&
+          children[1] &&
+          children[1].nodeName === "DIV" &&
+          authoredElements.indexOf(children[1] as Element) === -1
+        ) {
+          parent.removeChild(child);
+          continue;
+        }
+        var block =
+          child.nodeType === 1 &&
+          (child as Element).tagName === "DIV" &&
+          authoredElements.indexOf(child as Element) === -1;
+        if (i > 0 && (block || previousWasBlock)) {
+          parent.insertBefore(document.createElement("br"), child);
+        }
+        if (block) {
+          var el = child as Element;
+          var leaf: Node = el;
+          var authored = false;
+          while (leaf.childNodes.length === 1 && leaf.firstChild) {
+            leaf = leaf.firstChild;
+            if (
+              leaf.nodeType === 1 &&
+              authoredElements.indexOf(leaf as Element) !== -1
+            )
+              authored = true;
+          }
+          if (
+            i < children.length - 1 &&
+            leaf.nodeName === "BR" &&
+            !authored &&
+            el.firstChild
+          ) {
+            el.removeChild(el.firstChild);
+          }
+          while (el.firstChild) parent.insertBefore(el.firstChild, el);
+          parent.removeChild(el);
+        }
+        previousWasBlock = block;
+      }
+    }
+  }
+
+  function normalizeNestedIdenticalSpans(
+    root: Element | null,
+    authoredElements: Element[],
+  ): void {
     if (!root) return;
     var spans = Array.prototype.slice.call(root.querySelectorAll("span"));
     for (var i = 0; i < spans.length; i += 1) {
@@ -16811,6 +17431,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         parent &&
         parent.nodeType === 1 &&
         (parent as Element).tagName === "SPAN" &&
+        authoredElements.indexOf(parent as Element) === -1 &&
         (parent as Element).childNodes.length === 1 &&
         (parent as Element).getAttribute("style") ===
           span.getAttribute("style") &&
@@ -18066,7 +18687,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return el as HTMLSpanElement;
   }
 
-  function applyTextRangeStyle(property: unknown, value: unknown): boolean {
+  var TEXT_BOX_STYLE_PROPERTIES = new Set(["width", "height", "white-space"]);
+
+  function applyTextRangeStyle(
+    property: unknown,
+    value: unknown,
+    layerTarget?: HTMLElement,
+  ): "box" | "text" | false {
     var target = activeTextEditEl || suspendedTextEditRange?.target || null;
     if (!target || !property) return false;
     var selection: Selection | null = window.getSelection
@@ -18086,6 +18713,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (!range || range.collapsed || !rangeBelongsToElement(range, target)) {
       return false;
     }
+    var cssProperty = normalizeCssPropertyName(property);
+    if (TEXT_BOX_STYLE_PROPERTIES.has(cssProperty)) {
+      return (
+        applyTextLayerStyle(layerTarget || target, cssProperty, value, false) &&
+        "box"
+      );
+    }
+    activeTextEditDirty = true;
+    if (rangeCoversWholeText(range, target)) {
+      return applyTextLayerStyle(target, cssProperty, value, true) && "text";
+    }
     if (
       selection.rangeCount === 0 ||
       selection.isCollapsed ||
@@ -18098,6 +18736,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var reused = exactCoverSpanForRange(range);
     if (reused) {
       if (!applyInlineStyleProperty(reused, property, value)) return false;
+      unwrapTagsResettingStyle(reused, property, value);
       selection.removeAllRanges();
       var reusedRange = document.createRange();
       reusedRange.selectNodeContents(reused);
@@ -18107,7 +18746,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       } else if (suspendedTextEditRange?.target === target) {
         suspendedTextEditRange.range = reusedRange.cloneRange();
       }
-      return true;
+      return "text";
     }
     var span = document.createElement("span");
     applyInlineStyleProperty(span, property, value);
@@ -18119,6 +18758,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       span.appendChild(contents);
       range.insertNode(span);
     }
+    unwrapTagsResettingStyle(span, property, value);
     selection.removeAllRanges();
     var nextRange = document.createRange();
     nextRange.selectNodeContents(span);
@@ -18128,7 +18768,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     } else if (suspendedTextEditRange?.target === target) {
       suspendedTextEditRange.range = nextRange.cloneRange();
     }
-    return true;
+    return "text";
   }
 
   var TEXT_EDIT_FORMATS: Record<
@@ -18194,6 +18834,67 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return sawText ? true : spec.isOn(window.getComputedStyle(rootEl));
   }
 
+  function rangeCoversWholeText(range: Range, target: Element): boolean {
+    var text = target.textContent || "";
+    return !!text.trim() && range.toString() === text;
+  }
+
+  function unwrapTagsResettingStyle(
+    root: Element,
+    property: unknown,
+    value: unknown,
+  ): void {
+    var cssProperty = normalizeCssPropertyName(property);
+    var valueText = String(value ?? "");
+    var tags = "";
+    if (cssProperty === "font-weight" && valueText !== "") {
+      if (valueText === "normal" || Number(valueText) < 600) tags = "b, strong";
+    } else if (cssProperty === "font-style" && valueText === "normal") {
+      tags = "i, em";
+    }
+    if (!tags) return;
+    Array.prototype.forEach.call(
+      root.querySelectorAll(tags),
+      function (child: Element) {
+        child.replaceWith(...Array.from(child.childNodes));
+      },
+    );
+  }
+
+  function applyTextLayerStyle(
+    target: HTMLElement,
+    cssProperty: string,
+    value: unknown,
+    replaceTextRunOverrides: boolean,
+  ): boolean {
+    if (!cssProperty) return false;
+    var styles: Record<string, string> = {};
+    styles[cssProperty] = String(value ?? "");
+    var originalStyles = originalInlineStylesForPatch(target, styles);
+    if (!applyInlineStyleProperty(target, cssProperty, value)) return false;
+    if (replaceTextRunOverrides) {
+      Array.prototype.forEach.call(
+        target.querySelectorAll("[style]"),
+        function (child: HTMLElement) {
+          child.style.removeProperty(cssProperty);
+          if (!child.getAttribute("style")) child.removeAttribute("style");
+        },
+      );
+      unwrapTagsResettingStyle(target, cssProperty, value);
+    }
+    (window.parent as Window).postMessage(
+      {
+        type: "visual-style-change",
+        selector: getSelector(target),
+        styles: styles,
+        originalStyles: originalStyles,
+        payload: getElementInfo(target),
+      },
+      "*",
+    );
+    return true;
+  }
+
   function applyTextEditFormat(key: string): boolean {
     var spec = TEXT_EDIT_FORMATS[key];
     if (!spec) return false;
@@ -18201,7 +18902,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (!selection || selection.rangeCount === 0) return false;
     var range = selection.getRangeAt(0);
     var next = rangeFormatIsOn(range, spec) ? spec.off : spec.on;
-    return applyTextRangeStyle(spec.property, next);
+    return Boolean(applyTextRangeStyle(spec.property, next));
   }
 
   function showTransformBadge(
@@ -18467,6 +19168,21 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       "flex-direction": "column",
       gap: "10px",
     };
+    (window.parent as Window).postMessage(
+      {
+        type: "visual-style-change",
+        selector: getSelector(container),
+        styles: styles,
+        originalStyles: originalInlineStylesForPatch(container, styles),
+        payload: getElementInfo(container),
+      },
+      "*",
+    );
+  }
+
+  function applyContainingBlockForDrop(container: Element): void {
+    (container as HTMLElement).style.position = "relative";
+    var styles = { position: "relative" };
     (window.parent as Window).postMessage(
       {
         type: "visual-style-change",
@@ -19068,7 +19784,45 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   function cloneHtmlForPersistence(el: Element): string {
     var clone = el.cloneNode(true) as Element;
     clone.removeAttribute("data-agent-native-transient-drag-clone");
+    // The clone marker only tells this runtime a node has no source yet; the
+    // persisted copy is a source node like any other.
+    clone.removeAttribute("data-agent-native-clone-root");
+    restoreHeldCopyFlowStyle(clone, el);
     return clone.outerHTML;
+  }
+
+  // A held copy of a flow child is absolutely positioned over its source, so
+  // it takes no slot in the source's parent until the drop places it.
+  var heldCopyFlowStyles = new WeakMap<Element, string | null>();
+  function holdCopyOutOfFlow(
+    copy: HTMLElement,
+    source: Element,
+    sourceSize: { width: string; height: string },
+  ): void {
+    heldCopyFlowStyles.set(copy, copy.getAttribute("style"));
+    copy.style.setProperty("position", "absolute", "important");
+    copy.style.setProperty("width", sourceSize.width, "important");
+    copy.style.setProperty("height", sourceSize.height, "important");
+    copy.style.setProperty("left", "0px", "important");
+    copy.style.setProperty("top", "0px", "important");
+    var placed = copy.getBoundingClientRect();
+    var sourceRect = source.getBoundingClientRect();
+    copy.style.setProperty(
+      "left",
+      sourceRect.left - placed.left + "px",
+      "important",
+    );
+    copy.style.setProperty(
+      "top",
+      sourceRect.top - placed.top + "px",
+      "important",
+    );
+  }
+  function restoreHeldCopyFlowStyle(target: Element, heldCopy: Element): void {
+    if (!heldCopyFlowStyles.has(heldCopy)) return;
+    var style = heldCopyFlowStyles.get(heldCopy);
+    if (typeof style === "string") target.setAttribute("style", style);
+    else target.removeAttribute("style");
   }
 
   var BRIDGE_CONTAINER_TAGS = [
@@ -19970,15 +20724,26 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           ) {
             return betweenChildren;
           }
+          var absoluteContainer =
+            isAbsolutePrimitiveContainer(hit) ||
+            isFreeformRelativeContainer(hit);
+          // The point is on the box itself, so it is clear of every child.
+          var freeAreaOfContentBox =
+            !absoluteContainer &&
+            !isAutoLayoutElement(hit) &&
+            !hit.contains(el) &&
+            !isEmptyDropContainer(hit, dragged);
           return {
             anchor: hit,
             placement: "inside",
             axis: parentFlowAxis(hit),
             dropMode:
-              isAbsolutePrimitiveContainer(hit) ||
-              isFreeformRelativeContainer(hit)
+              absoluteContainer || freeAreaOfContentBox
                 ? "absolute-container"
                 : "flow-insert",
+            needsContainingBlock:
+              freeAreaOfContentBox &&
+              window.getComputedStyle(hit).position === "static",
           };
         }
         return {
@@ -20380,6 +21145,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     excludeEls,
     forceNestedAutoLayout = false,
   ) {
+    if (
+      !(excludeEls && excludeEls.length) &&
+      el?.parentElement &&
+      el.parentElement !== document.body &&
+      isAutoLayoutElement(el.parentElement) &&
+      window.getComputedStyle(el).position === "absolute"
+    ) {
+      return null;
+    }
     var dragged: Element[] = [el].concat(excludeEls || []);
     function isDraggedOrInsideDragged(node) {
       for (var i = 0; i < dragged.length; i += 1) {
@@ -20735,11 +21509,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var insideBorder = 2 * chromeLineScale();
     var rect = target.guideRect || target.anchor.getBoundingClientRect();
     insertionGuide.style.display = "block";
-    insertionGuide.style.background = "var(--design-editor-accent-color)";
+    insertionGuide.style.background = "var(--canvas-accent)";
     insertionGuide.style.border = "0";
     insertionGuide.style.borderRadius = "999px";
-    insertionGuide.style.boxShadow =
-      "0 0 0 1px var(--design-editor-accent-color)";
+    insertionGuide.style.boxShadow = "0 0 0 1px var(--canvas-accent)";
     if (target.guideMode === "grid-line") {
       if (target.axis === "x") {
         var x = target.guidePlacement === "before" ? rect.left : rect.right;
@@ -20762,9 +21535,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       insertionGuide.style.width = rect.width + "px";
       insertionGuide.style.height = rect.height + "px";
       insertionGuide.style.background =
-        "color-mix(in srgb, var(--design-editor-accent-color) 14%, transparent)";
+        "color-mix(in srgb, var(--canvas-accent) 14%, transparent)";
       insertionGuide.style.border =
-        insideBorder + "px solid var(--design-editor-accent-color)";
+        insideBorder + "px solid var(--canvas-accent)";
       insertionGuide.style.borderRadius = "2px";
       insertionGuide.style.boxShadow = "none";
       return;
@@ -20776,9 +21549,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       insertionGuide.style.width = rect.width + "px";
       insertionGuide.style.height = rect.height + "px";
       insertionGuide.style.background =
-        "color-mix(in srgb, var(--design-editor-accent-color) 14%, transparent)";
+        "color-mix(in srgb, var(--canvas-accent) 14%, transparent)";
       insertionGuide.style.border =
-        insideBorder + "px solid var(--design-editor-accent-color)";
+        insideBorder + "px solid var(--canvas-accent)";
       insertionGuide.style.borderRadius = "2px";
       insertionGuide.style.boxShadow = "none";
       return;
@@ -21337,6 +22110,83 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     htmlEl.style.top = Math.round(baseTop + localDy) + "px";
   }
 
+  // An empty-cell drop appends the item, and auto-placement only reaches that
+  // cell when it is the next free one.
+  function pinGridItemToEmptyCell(el: HTMLElement, target): void {
+    var layout = gridTrackLayoutForElement(el.parentElement);
+    if (!layout) return;
+    var rect = el.getBoundingClientRect();
+    var column = gridTrackRangeForRect(rect, layout.columnBounds, "column");
+    var row = gridTrackRangeForRect(rect, layout.rowBounds, "row");
+    if (!column || !row) return;
+    if (
+      column.start === target.gridCell.column &&
+      row.start === target.gridCell.row
+    ) {
+      return;
+    }
+    var placement = {
+      column: target.gridCell.column + 1,
+      columnEnd: target.gridCell.column + 1 + (column.end - column.start),
+      row: target.gridCell.row + 1,
+      rowEnd: target.gridCell.row + 1 + (row.end - row.start),
+    };
+    el.style.gridColumn = `${placement.column} / ${placement.columnEnd}`;
+    el.style.gridRow = `${placement.row} / ${placement.rowEnd}`;
+    target.gridPlacement = placement;
+  }
+
+  // Authored placement pins an item whatever its DOM order, so a line drop
+  // moves it into the cell past the line. A line on the grid's outer edge
+  // leads to no cell and keeps the placement.
+  function placeGridItemBeyondLine(
+    el: HTMLElement,
+    anchor: Element,
+    placement: "before" | "after",
+    target,
+  ): void {
+    var layout = gridTrackLayoutForElement(el.parentElement);
+    if (!layout) return;
+    var column = gridItemAxisPlacement(el, layout, "column");
+    var row = gridItemAxisPlacement(el, layout, "row");
+    if (
+      column.authoredStart === null ||
+      row.authoredStart === null ||
+      column.span !== 1 ||
+      row.span !== 1
+    ) {
+      return;
+    }
+    var anchorRect = anchor.getBoundingClientRect();
+    var anchorColumn = gridTrackRangeForRect(
+      anchorRect,
+      layout.columnBounds,
+      "column",
+    );
+    var anchorRow = gridTrackRangeForRect(anchorRect, layout.rowBounds, "row");
+    if (!anchorColumn || !anchorRow) return;
+    var cellColumn = anchorColumn.start;
+    var cellRow = anchorRow.start;
+    if (placement === "after" && target.axis === "y")
+      cellRow = anchorRow.end + 1;
+    else if (placement === "after") cellColumn = anchorColumn.end + 1;
+    if (
+      cellColumn >= layout.columnBounds.length ||
+      cellRow >= layout.rowBounds.length
+    ) {
+      return;
+    }
+    var gridPlacement = {
+      column: cellColumn + 1,
+      columnEnd: cellColumn + 2,
+      row: cellRow + 1,
+      rowEnd: cellRow + 2,
+    };
+    el.style.gridColumn = `${gridPlacement.column} / ${gridPlacement.columnEnd}`;
+    el.style.gridRow = `${gridPlacement.row} / ${gridPlacement.rowEnd}`;
+    target.gridPlacement = gridPlacement;
+  }
+
   function applyRuntimeReorder(
     el,
     target,
@@ -21444,6 +22294,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         Number.isFinite(rowStart) &&
         Number.isFinite(rowEnd)
       ) {
+        var targetFlowsByColumn =
+          window
+            .getComputedStyle(target.anchor)
+            .gridAutoFlow.split(/\s+/)[0] === "column";
         var allocatedDisplacementPlacements: Array<{
           column: number;
           columnEnd: number;
@@ -21588,22 +22442,36 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
               addCandidateCoordinates(displacementRow, displacementColumn);
             }
           }
-          for (
-            var candidateIndex = 0;
-            candidateIndex < candidateCoordinates.length &&
-            !displacementPlacement;
-            candidateIndex += 1
-          ) {
-            var coordinate = candidateCoordinates[candidateIndex];
-            if (coordinate) {
-              var candidate = {
-                column: coordinate.column,
-                columnEnd: coordinate.column + displacedColumnSpan,
-                row: coordinate.row,
-                rowEnd: coordinate.row + displacedRowSpan,
-              };
-              if (!placementOverlaps(candidate, occupiedGridPlacements)) {
-                displacementPlacement = candidate;
+          // Prefer cells inside the tracks auto-placement cannot grow.
+          var fixedTrackCount = targetFlowsByColumn
+            ? targetGridLayout!.rowBounds.length
+            : targetGridLayout!.columnBounds.length;
+          for (var pass = 0; pass < 2 && !displacementPlacement; pass += 1) {
+            for (
+              var candidateIndex = 0;
+              candidateIndex < candidateCoordinates.length &&
+              !displacementPlacement;
+              candidateIndex += 1
+            ) {
+              var coordinate = candidateCoordinates[candidateIndex];
+              if (coordinate) {
+                var candidate = {
+                  column: coordinate.column,
+                  columnEnd: coordinate.column + displacedColumnSpan,
+                  row: coordinate.row,
+                  rowEnd: coordinate.row + displacedRowSpan,
+                };
+                var fitsFixedTracks =
+                  (targetFlowsByColumn
+                    ? candidate.rowEnd
+                    : candidate.columnEnd) <=
+                  fixedTrackCount + 1;
+                if (
+                  (pass === 1 || fitsFixedTracks) &&
+                  !placementOverlaps(candidate, occupiedGridPlacements)
+                ) {
+                  displacementPlacement = candidate;
+                }
               }
             }
           }
@@ -21645,6 +22513,28 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       } else {
         parent.insertBefore(el, persistenceAnchor.nextSibling);
       }
+    }
+    if (
+      target.gridCell &&
+      !target.gridPlacement &&
+      persistencePlacement === "inside" &&
+      el.parentElement === persistenceAnchor
+    ) {
+      pinGridItemToEmptyCell(el, target);
+    }
+    if (
+      !preview &&
+      !target.gridCell &&
+      !target.gridPlacement &&
+      persistencePlacement !== "inside" &&
+      el.parentElement === persistenceAnchor.parentElement
+    ) {
+      placeGridItemBeyondLine(
+        el,
+        persistenceAnchor,
+        persistencePlacement,
+        target,
+      );
     }
     correctAbsoluteMemberClientPosition(el, desiredDropPoint);
     var runtimeMutationApplied =
@@ -21951,7 +22841,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var prevInlineGridStyles = snapshotInlineGridStyles(member);
       adaptAutoTextColorForNest(member, container);
       if (
-        applyRuntimeReorder(member, memberTarget, preview, members) &&
+        applyRuntimeReorder(member, memberTarget, preview, members.slice(i)) &&
         !preview
       ) {
         postVisualStructureChange(
@@ -22511,7 +23401,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
     var scale = chromeLineScale();
     var line = 1 * scale;
-    var fill = "background:var(--design-editor-measure-color);";
+    var fill = "background:var(--canvas-measure);";
 
     for (var i = 0; i < guides.length; i += 1) {
       var guide = guides[i];
@@ -22675,7 +23565,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       "px;font:" +
       10 * scale +
       "px/1 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;" +
-      "background:var(--design-editor-measure-color);color:white;"
+      "background:var(--canvas-measure);color:white;"
     );
   }
 
@@ -22752,7 +23642,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           length +
           "px;width:0;border-left:") +
       thickness +
-      "px dashed var(--design-editor-accent-color);";
+      "px dashed var(--canvas-accent);";
   }
 
   function showConstraintGuides(el) {
@@ -22854,6 +23744,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var rect = selectionBoundsFromElements(members);
     if (!rect || rect.width <= 0 || rect.height <= 0) return hideSizeBadge();
     var scale = chromeLineScale();
+    var text =
+      lineReadoutText(el) ||
+      Math.round(rect.width) + " × " + Math.round(rect.height);
     var key =
       rect.left +
       "|" +
@@ -22863,12 +23756,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       "|" +
       rect.height +
       "|" +
-      scale;
+      scale +
+      "|" +
+      text;
     if (key === sizeBadgeKey && sizeBadge.style.display === "block") return;
     sizeBadgeKey = key;
     if (!sizeBadge.isConnected) appendEditorChromeNode(sizeBadge);
-    sizeBadge.textContent =
-      Math.round(rect.width) + " × " + Math.round(rect.height);
+    sizeBadge.textContent = text;
     sizeBadge.style.display = "block";
     sizeBadge.style.borderRadius = 3 * scale + "px";
     sizeBadge.style.padding = 2 * scale + "px " + 4 * scale + "px";
@@ -22878,7 +23772,72 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     sizeBadge.style.transform = "translateX(-50%)";
   }
 
+  var textBaselineCanvas: CanvasRenderingContext2D | null = null;
+
+  function hideTextBaselines() {
+    if (textBaselineLayer.style.display === "none") return;
+    textBaselineLayer.style.display = "none";
+    textBaselineLayer.textContent = "";
+  }
+
+  function syncTextBaselines(el) {
+    if (
+      !(el instanceof HTMLElement) ||
+      !document.documentElement.contains(el) ||
+      !isWholeTextStyleRoot(el) ||
+      passiveSelectionEls.length > 0
+    ) {
+      return hideTextBaselines();
+    }
+    var cs = window.getComputedStyle(el);
+    var fontSize = parseFloat(cs.fontSize);
+    if (!(fontSize > 0)) return hideTextBaselines();
+    if (!textBaselineCanvas) {
+      textBaselineCanvas = document.createElement("canvas").getContext("2d");
+    }
+    if (!textBaselineCanvas) return hideTextBaselines();
+    textBaselineCanvas.font =
+      cs.fontStyle +
+      " " +
+      cs.fontWeight +
+      " " +
+      cs.fontSize +
+      " " +
+      cs.fontFamily;
+    var metrics = textBaselineCanvas.measureText("Hg");
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var rects = Array.prototype.slice.call(range.getClientRects());
+    var lines = textBaselines(
+      rects,
+      metrics.fontBoundingBoxAscent,
+      metrics.fontBoundingBoxDescent,
+    );
+    if (lines.length === 0) return hideTextBaselines();
+    var scale = chromeLineScale();
+    textBaselineLayer.style.display = "block";
+    while (textBaselineLayer.children.length > lines.length) {
+      textBaselineLayer.children[
+        textBaselineLayer.children.length - 1
+      ].remove();
+    }
+    for (var i = 0; i < lines.length; i += 1) {
+      var node = textBaselineLayer.children[i] as HTMLElement | undefined;
+      if (!node) {
+        node = document.createElement("div");
+        node.style.cssText =
+          "position:fixed;background:var(--canvas-accent);opacity:0.7;";
+        textBaselineLayer.appendChild(node);
+      }
+      node.style.left = lines[i].left + "px";
+      node.style.width = Math.max(0, lines[i].right - lines[i].left) + "px";
+      node.style.top = lines[i].y - scale / 2 + "px";
+      node.style.height = scale + "px";
+    }
+  }
+
   function hideSizeBadge() {
+    hideTextBaselines();
     if (sizeBadge.style.display === "none") return;
     sizeBadge.style.display = "none";
     sizeBadgeKey = "";
@@ -22890,6 +23849,191 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     snapGuideLayer.style.display = "none";
     snapGuideLayer.innerHTML = "";
     snapGuideNodeCount = 0;
+  }
+
+  // Moves the selected shapes of one editable SVG by their CSS `translate`
+  // (shared/svg-shape-offset.ts). Other selected layers stay where they are.
+  // A shape inside an SVG moves by its `translate` in the SVG's units, and
+  // other layers by their CSS position; one drag can't do both.
+  function moveGroupMixesSvgShapes(gestureEl: Element): boolean {
+    var members = collectMoveGroupMembers(gestureEl);
+    var shapes = members.filter(function (member) {
+      return !!editableSvgShapeParent(member);
+    });
+    return shapes.length > 0 && shapes.length < members.length;
+  }
+
+  function startRejectedDrag(
+    e,
+    reason: string,
+    selectOnRelease: Element | null,
+  ): void {
+    postCrossScreenDrag("cancel");
+    var events = dragEventNames(e);
+    function onRejectedMove(ev) {
+      showRejectedDragBadge(reason, ev.clientX, ev.clientY);
+    }
+    function cleanupRejectedDrag() {
+      document.removeEventListener(events.move, onRejectedMove, true);
+      document.removeEventListener(events.up, onRejectedUp, true);
+      document.removeEventListener("keydown", onRejectedKeyDown, true);
+      clearActiveDragCancel(onRejectedEscape);
+      shieldOverlay.style.cursor = "default";
+    }
+    function onRejectedEscape() {
+      resetBridgeDragModifierStateOnCancel();
+      cleanupRejectedDrag();
+      hideTransformBadge();
+      suppressNextShieldClickBriefly();
+      return true;
+    }
+    function onRejectedKeyDown(ev) {
+      if (ev.key === "Escape") {
+        stopNativeInteraction(ev);
+        onRejectedEscape();
+      }
+    }
+    function onRejectedUp() {
+      cleanupRejectedDrag();
+      hideTransformBadge();
+      if (selectOnRelease) {
+        selectedEl = selectOnRelease;
+        positionOverlay(selectionOverlay, selectedEl);
+      }
+    }
+    shieldOverlay.style.cursor = "not-allowed";
+    showRejectedDragBadge(reason, e.clientX, e.clientY);
+    document.addEventListener(events.move, onRejectedMove, true);
+    document.addEventListener(events.up, onRejectedUp, true);
+    document.addEventListener("keydown", onRejectedKeyDown, true);
+    setActiveDragCancel(onRejectedEscape);
+  }
+
+  function startSvgShapeMove(
+    e,
+    gestureEl: Element,
+    pointerStart?: { clientX: number; clientY: number },
+  ) {
+    // The host holds the pointer for a possible cross-screen drop until told
+    // otherwise, and would treat the next release anywhere as that drop.
+    postCrossScreenDrag("cancel");
+    var events = dragEventNames(e);
+    var startX = pointerStart ? pointerStart.clientX : e.clientX;
+    var startY = pointerStart ? pointerStart.clientY : e.clientY;
+    var DRAG_THRESHOLD = 3;
+    var members = collectMoveGroupMembers(gestureEl);
+    var states = members.map(function (member) {
+      var shape = member as SVGElement;
+      var toCanvas = svgShapeUserUnitsToCanvas(shape);
+      rememberLiveVisualEditOriginalStyles(shape);
+      return {
+        el: shape,
+        toCanvas: toCanvas,
+        offset: toCanvas
+          ? parseSvgShapeTranslate(window.getComputedStyle(shape).translate)
+          : null,
+        originalTranslate: shape.style.translate,
+        originalStyleAttribute: shape.getAttribute("style"),
+      };
+    });
+    // Every member must be movable, or the drag would leave some behind.
+    var rejection: string | null = null;
+    for (var state of states) {
+      if (
+        !state.toCanvas ||
+        (state.offset &&
+          !svgShapeTranslateAfterMove(state.offset, state.toCanvas, {
+            dx: 0,
+            dy: 0,
+          }))
+      ) {
+        rejection = "Can't move hidden shapes";
+        break;
+      }
+      if (!state.offset) rejection = "Can't move shapes offset by a percentage";
+    }
+    if (rejection) {
+      startRejectedDrag(e, rejection, null);
+      return;
+    }
+    var moved = false;
+    function restore() {
+      states.forEach(function (state) {
+        if (state.originalStyleAttribute === null) {
+          state.el.removeAttribute("style");
+        } else {
+          state.el.style.translate = state.originalTranslate;
+        }
+      });
+    }
+    function onMove(ev) {
+      var dx = ev.clientX - startX;
+      var dy = ev.clientY - startY;
+      if (!moved && Math.hypot(dx, dy) <= DRAG_THRESHOLD) return;
+      moved = true;
+      if (ev.shiftKey) {
+        if (Math.abs(dx) >= Math.abs(dy)) dy = 0;
+        else dx = 0;
+      }
+      states.forEach(function (state) {
+        var next =
+          state.toCanvas && state.offset
+            ? svgShapeTranslateAfterMove(state.offset, state.toCanvas, {
+                dx: Math.round(dx),
+                dy: Math.round(dy),
+              })
+            : null;
+        if (next) state.el.style.translate = next;
+      });
+      refreshOverlays();
+    }
+    function cleanup() {
+      document.removeEventListener(events.move, onMove, true);
+      document.removeEventListener(events.up, onUp, true);
+      document.removeEventListener("keydown", onKeyDown, true);
+      clearActiveDragCancel(onEscape);
+    }
+    function onEscape() {
+      resetBridgeDragModifierStateOnCancel();
+      cleanup();
+      restore();
+      suppressNextShieldClickBriefly();
+      refreshOverlays();
+      if (selectedEl) postElementSelect(selectedEl);
+      return true;
+    }
+    function onKeyDown(ev) {
+      if (ev.key !== "Escape") return;
+      stopNativeInteraction(ev);
+      onEscape();
+    }
+    function onUp(ev) {
+      onMove(ev);
+      cleanup();
+      if (!moved) return;
+      suppressNextShieldClickBriefly();
+      states.forEach(function (state) {
+        var styles = { translate: state.el.style.translate };
+        if (styles.translate === state.originalTranslate) return;
+        (window.parent as Window).postMessage(
+          {
+            type: "visual-style-change",
+            selector: getSelector(state.el),
+            styles: styles,
+            originalStyles: originalInlineStylesForPatch(state.el, styles),
+            payload: getElementInfo(state.el),
+          },
+          "*",
+        );
+        recordSourceOwnership(state.el);
+      });
+      refreshOverlays();
+      if (selectedEl) postElementSelect(selectedEl);
+    }
+    document.addEventListener(events.move, onMove, true);
+    document.addEventListener(events.up, onUp, true);
+    document.addEventListener("keydown", onKeyDown, true);
+    setActiveDragCancel(onEscape);
   }
 
   function startMove(
@@ -22908,6 +24052,22 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     e.preventDefault();
     e.stopPropagation();
     if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    // Without this a shape takes the flow-reorder path, which drops it into
+    // the HTML around its SVG, where it no longer renders.
+    if (editableSvgShapeParent(gestureEl)) {
+      if (e.altKey) {
+        startRejectedDrag(e, "Can't duplicate SVG shapes by dragging", null);
+      } else if (moveGroupMixesSvgShapes(gestureEl)) {
+        startRejectedDrag(e, "Can't move SVG shapes with other layers", null);
+      } else {
+        startSvgShapeMove(e, gestureEl, pointerStartParam);
+      }
+      return;
+    }
+    if (!e.altKey && moveGroupMixesSvgShapes(gestureEl)) {
+      startRejectedDrag(e, "Can't move SVG shapes with other layers", null);
+      return;
+    }
     clearGridProjectionCaches();
     var moveGestureId = ++dragGestureSequence;
     var gestureStartedAt = eventEpochMilliseconds(e) ?? Date.now();
@@ -22971,54 +24131,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       isFlowReorderCandidate(gestureEl) &&
       isTemplateCloneElement(gestureEl)
     ) {
-      postCrossScreenDrag("cancel");
-      var rejectedEl = gestureEl;
-      function onRejectedMove(ev) {
-        showRejectedDragBadge(
-          "Can't reorder repeated items",
-          ev.clientX,
-          ev.clientY,
-        );
-      }
-      function cleanupRejectedDrag() {
-        document.removeEventListener(events.move, onRejectedMove, true);
-        document.removeEventListener(events.up, onRejectedUp, true);
-        document.removeEventListener("keydown", onRejectedKeyDown, true);
-        clearActiveDragCancel(onRejectedEscape);
-        shieldOverlay.style.cursor = "default";
-      }
-      function onRejectedEscape() {
-        resetBridgeDragModifierStateOnCancel();
-        cleanupRejectedDrag();
-        hideTransformBadge();
-        suppressNextShieldClickBriefly();
-        return true;
-      }
-      function onRejectedKeyDown(ev) {
-        if (ev.key === "Escape") {
-          stopNativeInteraction(ev);
-          onRejectedEscape();
-        }
-      }
-      function onRejectedUp() {
-        cleanupRejectedDrag();
-        hideTransformBadge();
-        selectTargetAfterRejectedDrag();
-      }
-      function selectTargetAfterRejectedDrag(): void {
-        selectedEl = rejectedEl;
-        positionOverlay(selectionOverlay, selectedEl);
-      }
-      shieldOverlay.style.cursor = "not-allowed";
-      showRejectedDragBadge(
-        "Can't reorder repeated items",
-        e.clientX,
-        e.clientY,
-      );
-      document.addEventListener(events.move, onRejectedMove, true);
-      document.addEventListener(events.up, onRejectedUp, true);
-      document.addEventListener("keydown", onRejectedKeyDown, true);
-      setActiveDragCancel(onRejectedEscape);
+      startRejectedDrag(e, "Can't reorder repeated items", gestureEl);
       return;
     }
     if (isFlowReorderCandidate(gestureEl)) {
@@ -23351,6 +24464,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         clearReorderReflow();
         var sourceEl = reorderEl;
         var sourceRect = sourceEl.getBoundingClientRect();
+        var sourceStyles = window.getComputedStyle(sourceEl);
+        var sourceSize = {
+          width: sourceStyles.width,
+          height: sourceStyles.height,
+        };
         var clone = sourceEl.cloneNode(true) as HTMLElement;
         duplicatedSourceNodeIdMap = resetRuntimeStableIds(clone);
         clone.setAttribute("data-agent-native-clone-root", "true");
@@ -23359,6 +24477,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           sourceEl.parentElement.insertBefore(clone, sourceEl.nextSibling);
         }
         resetFlowDuplicateGridPlacement(clone);
+        reorderStyleSnapshot = collectPortableStyleSnapshot(clone);
+        holdCopyOutOfFlow(clone, sourceEl, sourceSize);
         publishSourceDocumentProvenance(undefined, true);
         duplicatedForDrag = true;
         selectedEl = clone;
@@ -23387,7 +24507,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           x: reorderPointerStart.clientX - reorderRect.left,
           y: reorderPointerStart.clientY - reorderRect.top,
         };
-        reorderStyleSnapshot = collectPortableStyleSnapshot(clone);
         reorderLastTargetKey = null;
         crossScreenClaimedByHost = false;
         postCrossScreenDrag("cancel");
@@ -23611,6 +24730,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         reflowKey = key;
         var originalNextSibling = reorderEl.nextSibling;
         var placeholder = reorderEl.cloneNode(true) as HTMLElement;
+        restoreHeldCopyFlowStyle(placeholder, reorderEl);
         placeholder.removeAttribute("data-agent-native-node-id");
         placeholder.setAttribute("data-agent-native-reflow-placeholder", "");
         placeholder.style.visibility = "hidden";
@@ -23843,6 +24963,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           clearReorderLift();
           clearReorderReflow();
           postEditorDragState(true, { phase: "clear" });
+          reorderLastTargetKey = null;
           showTransformBadge(
             duplicatedForDrag ? "Duplicate layer" : "Move layer",
             cx,
@@ -23895,11 +25016,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         }
       }
       function cleanupReorderDrag() {
+        setLayerMoveActive(false);
         clearGroupGridPreview();
+        detachReorderListeners();
+        clearReorderLift();
+        clearReorderReflow();
+      }
+      function detachReorderListeners() {
         document.removeEventListener(events.move, onReorderMove, true);
         document.removeEventListener(events.up, onReorderUp, true);
         document.removeEventListener("pointercancel", onReorderEscape, true);
-        window.removeEventListener("blur", onReorderEscape, true);
+        window.removeEventListener("blur", onReorderWindowBlur, true);
         document.removeEventListener(
           "visibilitychange",
           onReorderVisibilityChange,
@@ -23908,12 +25035,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         document.removeEventListener("keydown", onReorderKeyDown, true);
         document.removeEventListener("keyup", onReorderKeyUp, true);
         clearActiveDragCancel(onReorderEscape);
-        clearReorderLift();
-        clearReorderReflow();
         suppressNextShieldClickBriefly();
       }
       function onReorderVisibilityChange() {
         if (document.visibilityState === "hidden") onReorderEscape();
+      }
+      function onReorderWindowBlur() {
+        if (!editorWindowLostFocus()) return;
+        onReorderEscape();
       }
       function onReorderEscape() {
         resetBridgeDragModifierStateOnCancel();
@@ -23979,6 +25108,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           onReorderEscape();
           return;
         }
+        detachReorderListeners();
+        commitAfterForwardedCancels(
+          eventEpochMilliseconds(ev) ?? Date.now(),
+          function () {
+            finishReorderRelease(ev);
+          },
+          onReorderEscape,
+        );
+      }
+      function finishReorderRelease(ev) {
         cleanupReorderDrag();
         hideTransformBadge();
         hideInsertionGuide();
@@ -24078,11 +25217,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           resetReorderModifierState();
           return;
         }
+        restoreHeldCopyFlowStyle(reorderEl, reorderEl);
+        heldCopyFlowStyles.delete(reorderEl);
         if (
           currentTarget.needsAutoLayoutConversion &&
           currentTarget.conversionTarget
         ) {
           applyAutoLayoutConversionForDrop(currentTarget.conversionTarget);
+        }
+        if (currentTarget.needsContainingBlock) {
+          applyContainingBlockForDrop(dropContainerForTarget(currentTarget));
         }
         prepareFlowMembersForAbsoluteDrop(
           groupEls,
@@ -24165,7 +25309,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       document.addEventListener(events.move, onReorderMove, true);
       document.addEventListener(events.up, onReorderUp, true);
       document.addEventListener("pointercancel", onReorderEscape, true);
-      window.addEventListener("blur", onReorderEscape, true);
+      window.addEventListener("blur", onReorderWindowBlur, true);
       document.addEventListener(
         "visibilitychange",
         onReorderVisibilityChange,
@@ -24174,6 +25318,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       document.addEventListener("keydown", onReorderKeyDown, true);
       document.addEventListener("keyup", onReorderKeyUp, true);
       setActiveDragCancel(onReorderEscape);
+      setLayerMoveActive(true);
       return;
     }
     var memberStates = groupEls.map(function (member) {
@@ -24193,6 +25338,24 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       return snapshot;
     });
     var liftedClippingAncestors = liftOverflowOnAncestors(groupEls);
+    measureAtMoveOrigin = function (el, measure) {
+      var state = memberStates.find(function (member) {
+        return member.el === el;
+      });
+      if (!state) return measure();
+      var style = state.el.style;
+      var live = [style.position, style.left, style.top];
+      style.position = state.originalPosition;
+      style.left = state.originalLeft;
+      style.top = state.originalTop;
+      try {
+        return measure();
+      } finally {
+        style.position = live[0]!;
+        style.left = live[1]!;
+        style.top = live[2]!;
+      }
+    };
     var gestureState =
       memberStates[groupEls.indexOf(gestureEl)] || memberStates[0];
 
@@ -24203,6 +25366,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var dragEl = gestureEl;
     var gestureViewport = bridgeGestureViewport();
     var DRAG_THRESHOLD = 3;
+    var lastPointerClientX = startX;
+    var lastPointerClientY = startY;
+    var lateAltStartClientX: number | null = null;
+    var lateAltStartClientY: number | null = null;
     var bridgeMoveController = createCanvasGestureController({
       capabilities: { move: true, resize: true },
       drag: {
@@ -24229,6 +25396,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       canvas: { width: gestureViewport.width, height: gestureViewport.height },
     });
     var moved = false;
+    var lastMoveClient = { x: startX, y: startY };
     dndLog("start:free", { el: getSelector(gestureEl), isGroup: isGroupDrag });
     var currentAutoLayoutTarget: {
       anchor: Element;
@@ -24262,6 +25430,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       };
     } | null = null;
     var snapCandidateRects = collectSnapCandidateRects(dragEl, groupOthers);
+    var snapCandidateContainer = dragEl.parentElement;
     var dragElStartRect = (dragEl as HTMLElement).getBoundingClientRect();
     var dragElStartWidth = dragElStartRect.width;
     var dragElStartHeight = dragElStartRect.height;
@@ -24439,6 +25608,22 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           ignoreAutoLayoutHeld(point),
         );
         currentAutoLayoutTarget = applyFreeDropSizeGuard(target, point);
+        // The guides belong to the parent the drag started in; a drop into
+        // another container must not be pulled onto them.
+        var snapContainer =
+          currentAutoLayoutTarget &&
+          currentAutoLayoutTarget.dropMode === "absolute-container"
+            ? currentAutoLayoutTarget.placement === "inside"
+              ? currentAutoLayoutTarget.anchor
+              : currentAutoLayoutTarget.anchor.parentElement
+            : dragEl.parentElement;
+        if (snapContainer !== snapCandidateContainer) {
+          snapCandidateContainer = snapContainer;
+          snapCandidateRects =
+            snapContainer === dragEl.parentElement
+              ? collectSnapCandidateRects(dragEl, groupOthers)
+              : [];
+        }
         if (currentAutoLayoutTarget) {
           showInsertionGuideFor(currentAutoLayoutTarget);
           if (currentAutoLayoutTarget.dropMode !== "absolute-container") {
@@ -24447,23 +25632,11 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             hideSizeBadge();
             hideConstraintGuides();
           } else {
-            dragChromeSuppressed = false;
-            showSnapGuides(
-              point.snapResult.guides,
-              point.snapResult.spacingGuides,
-              point.snapResult.measurements,
-            );
-            showConstraintGuides(dragEl);
+            restoreDragChromeAfterFlowInsert(point.snapResult);
           }
         } else {
           hideInsertionGuide();
-          dragChromeSuppressed = false;
-          showSnapGuides(
-            point.snapResult.guides,
-            point.snapResult.spacingGuides,
-            point.snapResult.measurements,
-          );
-          showConstraintGuides(dragEl);
+          restoreDragChromeAfterFlowInsert(point.snapResult);
         }
       });
     }
@@ -24526,6 +25699,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           },
         });
       }
+    }
+    function restoreDragChromeAfterFlowInsert(snapResult): void {
+      if (!dragChromeSuppressed) return;
+      dragChromeSuppressed = false;
+      showSnapGuides(
+        snapResult.guides,
+        snapResult.spacingGuides,
+        snapResult.measurements,
+      );
+      showConstraintGuides(dragEl);
     }
     function scheduleCrossScreenDragMove(ev): void {
       crossScreenDragMovePendingEv = {
@@ -24614,7 +25797,27 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       positionOverlay(selectionOverlay, selectedEl);
       postElementSelect(selectedEl);
     }
-    function onMove(ev) {
+    var pendingMoveEvent: MouseEvent | PointerEvent | null = null;
+    var pendingMoveFrame = 0;
+    function onMoveCoalesced(ev: MouseEvent | PointerEvent): void {
+      pendingMoveEvent = ev;
+      if (pendingMoveFrame) return;
+      pendingMoveFrame = window.requestAnimationFrame(function () {
+        pendingMoveFrame = 0;
+        flushPendingMove();
+      });
+    }
+    function flushPendingMove(): void {
+      if (pendingMoveFrame) {
+        window.cancelAnimationFrame(pendingMoveFrame);
+        pendingMoveFrame = 0;
+      }
+      var pending = pendingMoveEvent;
+      pendingMoveEvent = null;
+      if (pending) onMove(pending);
+    }
+    function onMove(ev, isRelease) {
+      lastMoveClient = { x: ev.clientX, y: ev.clientY };
       var controllerMove = bridgeMoveController.pointerMove(
         bridgeGesturePointer(ev),
       );
@@ -24625,11 +25828,29 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       ) {
         moved = true;
       }
-      if (ev.altKey && moved && !duplicatedForDrag) {
+      // A late Alt copies on the next real move; the release replay is not one.
+      var movedSinceLateAlt =
+        lateAltStartClientX === null ||
+        ev.clientX !== lateAltStartClientX ||
+        ev.clientY !== lateAltStartClientY;
+      if (
+        ev.type === events.move &&
+        !isRelease &&
+        ev.altKey &&
+        moved &&
+        movedSinceLateAlt &&
+        !duplicatedForDrag
+      ) {
         activateLateDuplicate(ev);
       }
+      lastPointerClientX = ev.clientX;
+      lastPointerClientY = ev.clientY;
       var rawDx = controllerMove.gesture.canvasDelta.x;
       var rawDy = controllerMove.gesture.canvasDelta.y;
+      var lockedAxes = {
+        x: ev.shiftKey && rawDx === 0,
+        y: ev.shiftKey && rawDy === 0,
+      };
       var nextLeft = originLeft + rawDx;
       var nextTop = originTop + rawDy;
       var snapBypass = ignoreAutoLayoutHeld(ev) || isPlatformPrimaryChord(ev);
@@ -24649,7 +25870,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
               snapCandidateRects,
               SNAP_THRESHOLD_PX * chromeLineScale(),
               isGroupDrag,
-              ev.shiftKey ? { x: rawDx === 0, y: rawDy === 0 } : null,
+              lockedAxes,
             )
           : { dx: 0, dy: 0, guides: [], spacingGuides: [], measurements: [] };
       if ((window as any).__DND_DEBUG)
@@ -24672,40 +25893,55 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       nextTop += snapResult.dy / dragElOffsetScaleY;
       var appliedDx = nextLeft - originLeft;
       var appliedDy = nextTop - originTop;
-      var groupAppliedDx = appliedDx;
-      var groupAppliedDy = appliedDy;
+      var gridOriginLeft = originLeft;
+      var gridOriginTop = originTop;
       if (isGroupDrag) {
-        var groupOriginLeft = Infinity;
-        var groupOriginTop = Infinity;
         memberStates.forEach(function (state) {
-          groupOriginLeft = Math.min(groupOriginLeft, state.originLeft);
-          groupOriginTop = Math.min(groupOriginTop, state.originTop);
+          gridOriginLeft = Math.min(gridOriginLeft, state.originLeft);
+          gridOriginTop = Math.min(gridOriginTop, state.originTop);
         });
-        var guideClaimsX = snapResult.guides.some(function (guide) {
-          return guide.orientation === "vertical";
-        });
-        var guideClaimsY = snapResult.guides.some(function (guide) {
-          return guide.orientation === "horizontal";
-        });
-        if (!guideClaimsX) {
-          groupAppliedDx =
-            quantizeToLayoutGrid(groupOriginLeft + appliedDx) - groupOriginLeft;
-        }
-        if (!guideClaimsY) {
-          groupAppliedDy =
-            quantizeToLayoutGrid(groupOriginTop + appliedDy) - groupOriginTop;
-        }
+      }
+      function hasSnapGuide(orientation: string) {
+        return (
+          snapResult.guides.some(
+            (guide) => guide.orientation === orientation,
+          ) ||
+          snapResult.spacingGuides.some(
+            (guide) => guide.orientation === orientation,
+          )
+        );
+      }
+      if (
+        !snapBypass &&
+        !lockedAxes.x &&
+        !snapResult.dx &&
+        !hasSnapGuide("vertical")
+      ) {
+        appliedDx =
+          quantizeToLayoutGrid(gridOriginLeft + appliedDx) - gridOriginLeft;
+      }
+      if (
+        !snapBypass &&
+        !lockedAxes.y &&
+        !snapResult.dy &&
+        !hasSnapGuide("horizontal")
+      ) {
+        appliedDy =
+          quantizeToLayoutGrid(gridOriginTop + appliedDy) - gridOriginTop;
       }
       memberStates.forEach(function (state) {
         state.el.style.left =
-          (isGroupDrag
-            ? state.originLeft + groupAppliedDx
-            : quantizeToLayoutGrid(state.originLeft + appliedDx)) + "px";
+          Math.round(
+            lockedAxes.x ? state.originLeft : state.originLeft + appliedDx,
+          ) + "px";
         state.el.style.top =
-          (isGroupDrag
-            ? state.originTop + groupAppliedDy
-            : quantizeToLayoutGrid(state.originTop + appliedDy)) + "px";
+          Math.round(
+            lockedAxes.y ? state.originTop : state.originTop + appliedDy,
+          ) + "px";
       });
+      if (!isGroupDrag && !duplicatedForDrag) {
+        postLiveDragPosition(dragEl, true);
+      }
       if (!isGroupDrag) {
         scheduleCrossScreenDragMove(ev);
       }
@@ -24756,7 +25992,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       if (duplicatedForDrag) {
         showTransformBadge("Duplicate layer", ev.clientX, ev.clientY);
       }
-      scheduleRefreshOverlays();
+      refreshOverlays(true);
     }
     function restoreSourceDragPosition(): void {
       memberStates.forEach(function (state) {
@@ -24768,14 +26004,25 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       positionOverlay(selectionOverlay, selectedEl);
     }
     function cleanupMoveDrag() {
+      moveDragOwnsOverlays = false;
+      measureAtMoveOrigin = null;
+      postLiveDragPosition(null, false);
+      setLayerMoveActive(false);
       cancelAutoLayoutTargetResolution();
       refreshOverlaysGeneration += 1;
       refreshOverlaysScheduled = false;
-      document.removeEventListener(events.move, onMove, true);
+      detachMoveDrag();
+      restoreOverflowOnAncestors(liftedClippingAncestors);
+      scheduleRefreshOverlays();
+    }
+    function detachMoveDrag() {
+      pendingMoveEvent = null;
+      if (pendingMoveFrame) window.cancelAnimationFrame(pendingMoveFrame);
+      pendingMoveFrame = 0;
+      document.removeEventListener(events.move, onMoveCoalesced, true);
       document.removeEventListener(events.up, onUp, true);
       document.removeEventListener("keydown", onMoveKeyDown, true);
       clearActiveDragCancel(cancelMoveDrag);
-      restoreOverflowOnAncestors(liftedClippingAncestors);
       crossScreenDragMoveScheduled = false;
       crossScreenDragMovePendingEv = null;
       suppressNextShieldClickBriefly();
@@ -24800,19 +26047,43 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         postCrossScreenDrag("cancel");
       } else if (dragEl && document.documentElement.contains(dragEl)) {
         restoreSourceDragPosition();
-        if (!isGroupDrag) postCrossScreenDrag("cancel");
+        if (!isGroupDrag) {
+          postCrossScreenDrag("cancel");
+          // The inspector may have measured the layer mid-drag; give it the
+          // restored geometry instead of that stale reading.
+          if (selectedEl) postElementSelect(selectedEl);
+        }
       }
       suppressNextShieldClickBriefly();
       refreshOverlays();
       return true;
     }
     function onMoveKeyDown(ev) {
+      if (ev.key === "Alt" && !ev.repeat && !duplicatedForDrag) {
+        lateAltStartClientX = lastPointerClientX;
+        lateAltStartClientY = lastPointerClientY;
+      }
       if (ev.key !== "Escape") return;
       stopNativeInteraction(ev);
       cancelMoveDrag();
     }
     function onUp(ev) {
-      onMove(ev);
+      flushPendingMove();
+      // Replay only a release point no move applied: replaying the same point
+      // re-snaps against drop targets resolved since and shifts the layer.
+      if (ev.clientX !== lastMoveClient.x || ev.clientY !== lastMoveClient.y) {
+        onMove(ev, true);
+      }
+      detachMoveDrag();
+      commitAfterForwardedCancels(
+        eventEpochMilliseconds(ev) ?? Date.now(),
+        function () {
+          finishMoveRelease(ev);
+        },
+        cancelMoveDrag,
+      );
+    }
+    function finishMoveRelease(ev) {
       var controllerEnd = bridgeMoveController.pointerUp(
         bridgeGesturePointer(ev),
       );
@@ -24909,6 +26180,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         return;
       }
       if (duplicatedForDrag) {
+        stripAbsolutePositioningForFlowInsert(dragEl, currentAutoLayoutTarget);
         postVisualDuplicateChange(
           originalSelectedEl,
           dragEl,
@@ -24932,6 +26204,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             },
           );
         } else {
+          if (!designCanvasBoardSurface) postCrossScreenDrag("cancel");
           var prevParent = dragEl.parentElement;
           var prevNextSibling = dragEl.nextSibling;
           var prevInlinePositionStyles =
@@ -24957,8 +26230,19 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           }
         }
       } else {
-        dndLog("commit:free-absolute", { count: memberStates.length });
-        memberStates.forEach(function (state) {
+        var movedStates = memberStates.filter(function (state) {
+          return (
+            state.el.style.position !== state.originalPosition ||
+            state.el.style.left !== state.originalLeft ||
+            state.el.style.top !== state.originalTop
+          );
+        });
+        dndLog("commit:free-absolute", { count: movedStates.length });
+        if (!movedStates.length) {
+          if (!isGroupDrag) postCrossScreenDrag("cancel");
+          return;
+        }
+        movedStates.forEach(function (state) {
           var styles = {
             position: state.el.style.position,
             left: state.el.style.left,
@@ -24980,7 +26264,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           moveGestureId,
           performance.timeOrigin + (ev ? ev.timeStamp : performance.now()),
           function () {
-            memberStates.forEach(function (state) {
+            movedStates.forEach(function (state) {
               state.el.style.position = state.originalPosition;
               state.el.style.left = state.originalLeft;
               state.el.style.top = state.originalTop;
@@ -25012,10 +26296,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         if (!isGroupDrag) postCrossScreenDrag("cancel");
       }
     }
-    document.addEventListener(events.move, onMove, true);
+    document.addEventListener(events.move, onMoveCoalesced, true);
     document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onMoveKeyDown, true);
     setActiveDragCancel(cancelMoveDrag, gestureStartedAt);
+    setLayerMoveActive(true);
+    moveDragOwnsOverlays = true;
     // A listener added mid-dispatch never sees the move that started the drag.
     if (pointerStartParam) onMove(e);
   }
@@ -25077,6 +26363,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     typedStyleMap: StylePropertyMap | null,
   ) {
     var inlineValue = (el as HTMLElement).style?.getPropertyValue(property);
+    // Chrome snaps computed border and outline widths to whole device pixels.
+    if (
+      /^(?:border-\w+|outline)-width$/.test(property) &&
+      /px$/i.test(inlineValue || "")
+    ) {
+      return inlineValue;
+    }
     return typedStyleMap
       ? typedStyleMap.get(property)?.toString() || inlineValue || ""
       : inlineValue || "";
@@ -25163,6 +26456,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         !outerSvgViewport?.hasAttribute("viewBox"),
       );
       var isSvgViewBoxContent = isInsideScaledSvgViewBox(el);
+      var computedStyle = window.getComputedStyle(el);
+      var hasOutline =
+        computedStyle.outlineStyle !== "none" &&
+        computedStyle.outlineStyle !== "hidden";
       var borderWidthProperties = [
         "border-top-width",
         "border-right-width",
@@ -25189,6 +26486,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       ) {
         var property = KSCALE_LENGTH_PROPERTIES[propertyIndex];
         if (isSvgViewBoxContent) continue;
+        if (
+          (property === "outline-width" || property === "outline-offset") &&
+          !hasOutline
+        ) {
+          continue;
+        }
         if (
           isSvgViewBoxRoot &&
           (property === "font-size" ||
@@ -25233,19 +26536,32 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         var borderWidthValues = borderWidthProperties.map(function (property) {
           return typedKScaleValue(el, property, typedStyleMap);
         });
-        if (
-          borderWidthValues.every(function (value) {
-            return /^[-+]?\d*\.?\d+px$/i.test(value);
-          }) &&
-          borderWidthValues.some(function (value) {
-            return Number.parseFloat(value) !== 0;
-          })
-        ) {
+        var visibleBorderSides = [0, 1, 2, 3].filter(function (side) {
+          var style = computedStyle.getPropertyValue(
+            borderWidthProperties[side].replace("-width", "-style"),
+          );
+          return (
+            style !== "none" &&
+            style !== "hidden" &&
+            /^[-+]?\d*\.?\d+px$/i.test(borderWidthValues[side]) &&
+            Number.parseFloat(borderWidthValues[side]) !== 0
+          );
+        });
+        if (visibleBorderSides.length === 4) {
           originalStyles["border-width"] = {
             value: el.style.getPropertyValue("border-width"),
             priority: el.style.getPropertyPriority("border-width"),
           };
           scaledStyles["border-width"] = borderWidthValues.join(" ");
+        } else {
+          visibleBorderSides.forEach(function (side) {
+            var property = borderWidthProperties[side];
+            originalStyles[property] = {
+              value: el.style.getPropertyValue(property),
+              priority: el.style.getPropertyPriority(property),
+            };
+            scaledStyles[property] = borderWidthValues[side];
+          });
         }
       }
 
@@ -25455,6 +26771,52 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     refreshOverlays();
   }
 
+  function resizeScale(cs) {
+    var scale = readScalePair(cs.scale) || { x: 1, y: 1 };
+    var matrix = new DOMMatrixReadOnly(
+      cs.transform === "none" ? undefined : cs.transform,
+    );
+    var magnitude = function (value) {
+      return Math.round(Math.abs(value) * 10000) / 10000 || 1;
+    };
+    return {
+      x: magnitude(scale.x * Math.hypot(matrix.a, matrix.b)),
+      y: magnitude(scale.y * Math.hypot(matrix.c, matrix.d)),
+    };
+  }
+
+  function resizeTranslation(el, cs) {
+    var matrix = new DOMMatrixReadOnly(
+      cs.transform === "none" ? undefined : cs.transform,
+    );
+    var scale = readScalePair(cs.scale) || { x: 1, y: 1 };
+    var theta = (independentRotation(cs.rotate || "") * Math.PI) / 180;
+    var x = matrix.e * scale.x;
+    var y = matrix.f * scale.y;
+    var parts =
+      cs.translate && cs.translate !== "none"
+        ? cs.translate.match(/calc\([^)]*\)|\S+/g) || []
+        : [];
+    var relative = function (part, size) {
+      return ((part || "").match(/-?[\d.]+(?=%)/g) || []).reduce(function (
+        total,
+        percent,
+      ) {
+        return total + (Number(percent) / 100) * size;
+      }, 0);
+    };
+    return {
+      x:
+        Math.cos(theta) * x -
+        Math.sin(theta) * y +
+        relative(parts[0], el.offsetWidth || readPx(cs.width)),
+      y:
+        Math.sin(theta) * x +
+        Math.cos(theta) * y +
+        relative(parts[1], el.offsetHeight || readPx(cs.height)),
+    };
+  }
+
   function startResize(handle, e) {
     if (readOnly) return;
     if (!selectedEl) return;
@@ -25492,8 +26854,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       (resizeEl instanceof SVGSVGElement && resizeEl.hasAttribute("viewBox")) ||
       isInsideScaledSvgViewBox(resizeEl);
     var origin = {
-      left: readPx(resizeEl.style.left || cs.left),
-      top: readPx(resizeEl.style.top || cs.top),
+      left: readPx(cs.left),
+      top: readPx(cs.top),
       width: originW,
       height: originH,
       ratio: originW / Math.max(1, originH),
@@ -25501,6 +26863,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var startX = e.clientX;
     var startY = e.clientY;
     var resizeTheta = (currentRotation(resizeEl) * Math.PI) / 180;
+    var resizeCos = Math.cos(resizeTheta);
+    var resizeSin = Math.sin(resizeTheta);
+    var ownScale = resizeScale(cs);
+    var initialBounds = resizeEl.getBoundingClientRect();
+    var initialBox = borderBoxDimensions(cs);
+    var parentMatrix = resizeEl.parentElement
+      ? radiusViewportLinearTransform(resizeEl.parentElement)
+      : null;
+    function parentDelta(x, y) {
+      return radiusInverseLinearDelta(parentMatrix, x, y) || { x: x, y: y };
+    }
     var resizeGestureViewport = bridgeGestureViewport();
     var RESIZE_DRAG_THRESHOLD = 3;
     var bridgeResizeController = createCanvasGestureController({
@@ -25550,26 +26923,22 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       return scaledStyleTargetsCache;
     }
     function nextRect(ev) {
-      var screenDx = ev.clientX - startX;
-      var screenDy = ev.clientY - startY;
-      var cosT = Math.cos(resizeTheta);
-      var sinT = Math.sin(resizeTheta);
-      var dx = screenDx * cosT + screenDy * sinT;
-      var dy = -screenDx * sinT + screenDy * cosT;
-      var left = origin.left;
-      var top = origin.top;
+      var pointerDelta = parentDelta(ev.clientX - startX, ev.clientY - startY);
+      var screenDx = pointerDelta.x;
+      var screenDy = pointerDelta.y;
+      var dx = (screenDx * resizeCos + screenDy * resizeSin) / ownScale.x;
+      var dy = (-screenDx * resizeSin + screenDy * resizeCos) / ownScale.y;
       var width = origin.width;
       var height = origin.height;
+      var grow = ev.altKey ? 2 : 1;
       if (handle.indexOf("w") !== -1) {
-        left = origin.left + dx;
-        width = origin.width - dx;
+        width = origin.width - dx * grow;
       }
-      if (handle.indexOf("e") !== -1) width = origin.width + dx;
+      if (handle.indexOf("e") !== -1) width = origin.width + dx * grow;
       if (handle.indexOf("n") !== -1) {
-        top = origin.top + dy;
-        height = origin.height - dy;
+        height = origin.height - dy * grow;
       }
-      if (handle.indexOf("s") !== -1) height = origin.height + dy;
+      if (handle.indexOf("s") !== -1) height = origin.height + dy * grow;
       if (ev.shiftKey) {
         if (handle === "e" || handle === "w") {
           height = width / origin.ratio;
@@ -25590,28 +26959,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           else width = height * origin.ratio;
         }
       }
-      var anchorLeft =
-        handle.indexOf("w") !== -1 ? origin.left + origin.width : origin.left;
-      var anchorTop =
-        handle.indexOf("n") !== -1 ? origin.top + origin.height : origin.top;
-      var movingLeft =
-        handle.indexOf("w") !== -1 ? anchorLeft - width : anchorLeft + width;
-      var movingTop =
-        handle.indexOf("n") !== -1 ? anchorTop - height : anchorTop + height;
-      var widthCrossed = width < 0;
-      var heightCrossed = height < 0;
-      var flipX = widthCrossed;
-      var flipY = heightCrossed;
-      left = Math.min(anchorLeft, movingLeft);
-      width = Math.max(1, Math.abs(movingLeft - anchorLeft));
-      top = Math.min(anchorTop, movingTop);
-      height = Math.max(1, Math.abs(movingTop - anchorTop));
-      if (ev.altKey) {
-        if (handle.indexOf("w") !== -1 || handle.indexOf("e") !== -1)
-          left = origin.left - (width - origin.width) / 2;
-        if (handle.indexOf("n") !== -1 || handle.indexOf("s") !== -1)
-          top = origin.top - (height - origin.height) / 2;
-      }
+      var flipX = width < 0;
+      var flipY = height < 0;
+      width = Math.max(1, Math.abs(width));
+      height = Math.max(1, Math.abs(height));
       var handlesWidth =
         handle.indexOf("w") !== -1 || handle.indexOf("e") !== -1;
       var handlesHeight =
@@ -25620,8 +26971,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var touchesWidth = handlesWidth || (aspectLocked && handlesHeight);
       var touchesHeight = handlesHeight || (aspectLocked && handlesWidth);
       return {
-        left: left,
-        top: top,
         width: width,
         height: height,
         touchesWidth: touchesWidth,
@@ -25640,12 +26989,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var rect = nextRect(ev);
       if (rect.touchesWidth) widthTouched = true;
       if (rect.touchesHeight) heightTouched = true;
-      resizeEl.style.left = quantizeToLayoutGrid(rect.left) + "px";
-      resizeEl.style.top = quantizeToLayoutGrid(rect.top) + "px";
+      function snapResize(value, start) {
+        return value === start || layoutGridStep <= 1
+          ? start + Math.round(value - start)
+          : quantizeToLayoutGrid(value);
+      }
       if (widthTouched)
-        resizeEl.style.width = quantizeToLayoutGrid(rect.width) + "px";
+        resizeEl.style.width = snapResize(rect.width, origin.width) + "px";
       if (heightTouched)
-        resizeEl.style.height = quantizeToLayoutGrid(rect.height) + "px";
+        resizeEl.style.height = snapResize(rect.height, origin.height) + "px";
       if (rect.flipX || rect.flipY) {
         if (mirrorUsesScale) {
           scaleTouched = true;
@@ -25676,11 +27028,42 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         }
         applyKScaleStyleTargets(kScaleTargetsForMove || [], kScaleFactor);
       }
-      showTransformBadge(
-        Math.round(rect.width) + " x " + Math.round(rect.height),
-        ev.clientX,
-        ev.clientY,
+      var bounds = resizeEl.getBoundingClientRect();
+      var box = borderBoxDimensions(cs);
+      var actualShift = parentDelta(
+        bounds.left -
+          initialBounds.left +
+          (bounds.width - initialBounds.width) / 2,
+        bounds.top -
+          initialBounds.top +
+          (bounds.height - initialBounds.height) / 2,
       );
+      var halfWidthChange =
+        ((rect.flipX ? -box.width : box.width) - initialBox.width) / 2;
+      var halfHeightChange =
+        ((rect.flipY ? -box.height : box.height) - initialBox.height) / 2;
+      var shiftX = ev.altKey
+        ? 0
+        : (handle.includes("w") ? -1 : handle.includes("e") ? 1 : 0) *
+          halfWidthChange *
+          ownScale.x;
+      var shiftY = ev.altKey
+        ? 0
+        : (handle.includes("n") ? -1 : handle.includes("s") ? 1 : 0) *
+          halfHeightChange *
+          ownScale.y;
+      var left =
+        readPx(cs.left) +
+        resizeCos * shiftX -
+        resizeSin * shiftY -
+        actualShift.x;
+      var top =
+        readPx(cs.top) +
+        resizeSin * shiftX +
+        resizeCos * shiftY -
+        actualShift.y;
+      resizeEl.style.left = left + "px";
+      resizeEl.style.top = top + "px";
       var previewStyles: Record<string, string> = {
         position: resizeEl.style.position,
         left: resizeEl.style.left,
@@ -25866,62 +27249,91 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var groupTop = Infinity;
     var groupRight = -Infinity;
     var groupBottom = -Infinity;
+    var geometryProperties = ["position", "left", "top", "width", "height"];
     var memberStates = members.map(function (member) {
       var el = member as HTMLElement;
       var snapshot = {
         el: el,
-        originalInlinePosition: el.style.position,
-        originalInlineLeft: el.style.left,
-        originalInlineTop: el.style.top,
-        originalInlineWidth: el.style.width,
-        originalInlineHeight: el.style.height,
+        originalStyles: geometryProperties.map(function (property) {
+          return {
+            property: property,
+            value: el.style.getPropertyValue(property),
+            priority: el.style.getPropertyPriority(property),
+          };
+        }),
         originLeft: 0,
         originTop: 0,
         originWidth: 0,
         originHeight: 0,
         originCenterX: 0,
         originCenterY: 0,
+        originBoxWidth: 0,
+        originBoxHeight: 0,
+        hugsWidth: false,
+        hugsHeight: false,
+        originTranslation: { x: 0, y: 0 },
       };
-      rememberLiveVisualEditOriginalStyles(el);
-      ensurePositionable(el);
       var cs = window.getComputedStyle(el);
+      snapshot.originTranslation = resizeTranslation(el, cs);
       var rect = el.getBoundingClientRect();
       groupLeft = Math.min(groupLeft, rect.left);
       groupTop = Math.min(groupTop, rect.top);
       groupRight = Math.max(groupRight, rect.right);
       groupBottom = Math.max(groupBottom, rect.bottom);
-      snapshot.originLeft = readPx(el.style.left || cs.left);
-      snapshot.originTop = readPx(el.style.top || cs.top);
+      snapshot.originLeft =
+        cs.position === "static" ? 0 : readPx(el.style.left || cs.left);
+      snapshot.originTop =
+        cs.position === "static" ? 0 : readPx(el.style.top || cs.top);
       snapshot.originWidth = readPx(cs.width);
       snapshot.originHeight = readPx(cs.height);
+      var computedSize = el.computedStyleMap();
+      snapshot.hugsWidth = String(computedSize.get("width")) === "auto";
+      snapshot.hugsHeight = String(computedSize.get("height")) === "auto";
       snapshot.originCenterX = rect.left + rect.width / 2;
       snapshot.originCenterY = rect.top + rect.height / 2;
+      var contentBox = cs.boxSizing !== "border-box";
+      snapshot.originBoxWidth =
+        snapshot.originWidth +
+        (contentBox
+          ? readPx(cs.paddingLeft) +
+            readPx(cs.paddingRight) +
+            readPx(cs.borderLeftWidth) +
+            readPx(cs.borderRightWidth)
+          : 0);
+      snapshot.originBoxHeight =
+        snapshot.originHeight +
+        (contentBox
+          ? readPx(cs.paddingTop) +
+            readPx(cs.paddingBottom) +
+            readPx(cs.borderTopWidth) +
+            readPx(cs.borderBottomWidth)
+          : 0);
       return snapshot;
     });
     var groupWidth = Math.max(1, groupRight - groupLeft);
     var groupHeight = Math.max(1, groupBottom - groupTop);
     var anchorX = handle.indexOf("w") !== -1 ? groupRight : groupLeft;
     var anchorY = handle.indexOf("n") !== -1 ? groupBottom : groupTop;
-    var minMemberWidth = Math.max(
-      1,
-      Math.min.apply(
-        null,
-        memberStates.map(function (state) {
-          return Math.max(1, state.originWidth);
-        }),
-      ),
+    function shrinkFloor(sizes: number[]) {
+      var floors = sizes
+        .filter(function (size) {
+          return size >= 8;
+        })
+        .map(function (size) {
+          return 8 / size;
+        });
+      return floors.length ? Math.max.apply(null, floors) : 1;
+    }
+    var minFactorX = shrinkFloor(
+      memberStates.map(function (state) {
+        return state.originWidth;
+      }),
     );
-    var minMemberHeight = Math.max(
-      1,
-      Math.min.apply(
-        null,
-        memberStates.map(function (state) {
-          return Math.max(1, state.originHeight);
-        }),
-      ),
+    var minFactorY = shrinkFloor(
+      memberStates.map(function (state) {
+        return state.originHeight;
+      }),
     );
-    var minFactorX = 8 / minMemberWidth;
-    var minFactorY = 8 / minMemberHeight;
     var startX = e.clientX;
     var startY = e.clientY;
     var groupGestureViewport = bridgeGestureViewport();
@@ -25930,7 +27342,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       drag: { threshold: 3, duplicateModifier: "alt" },
       minSize: 8,
       adapter: {
-        preview: function () {
+        preview: function (gesture) {
+          previewGroupResize(gesture.pointer);
           return { handled: true };
         },
         commit: function () {
@@ -25961,16 +27374,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       },
     });
 
-    function groupFactors(ev) {
-      var dx = ev.clientX - startX;
-      var dy = ev.clientY - startY;
+    function groupFactors(pointer) {
+      var dx = pointer.x - startX;
+      var dy = pointer.y - startY;
       var nextWidth =
         handle.indexOf("e") !== -1 ? groupWidth + dx : groupWidth - dx;
       var nextHeight =
         handle.indexOf("s") !== -1 ? groupHeight + dy : groupHeight - dy;
       var factorX = nextWidth / groupWidth;
       var factorY = nextHeight / groupHeight;
-      if (ev.shiftKey || scaleToolEnabled) {
+      if (pointer.shiftKey || scaleToolEnabled) {
         var uniform = Math.max(
           Math.max(minFactorX, minFactorY),
           Math.abs(dx) > Math.abs(dy) ? factorX : factorY,
@@ -25986,6 +27399,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var groupKScaleStyleTargetsCache: ReturnType<
       typeof collectKScaleStyleTargets
     > | null = null;
+    var groupPreviewApplied = false;
     var lastKScaleFactor = 1;
     function groupKScaleStyleTargets() {
       if (!groupKScaleStyleTargetsCache) {
@@ -26000,49 +27414,70 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       return groupKScaleStyleTargetsCache;
     }
 
-    function onMove(ev) {
-      var controllerMove = bridgeGroupResizeController.pointerMove(
-        bridgeGesturePointer(ev),
-      );
-      if (controllerMove.phase !== "active") return;
+    function previewGroupResize(pointer) {
       var kScaleTargetsForMove = scaleToolEnabled
         ? groupKScaleStyleTargets()
         : null;
-      var factor = groupFactors(ev);
+      var factor = groupFactors(pointer);
       if (kScaleTargetsForMove) lastKScaleFactor = factor.x;
       memberStates.forEach(function (state) {
+        if (!groupPreviewApplied) {
+          refreshLiveVisualEditOriginalStyles(state.el);
+          ensurePositionable(state.el);
+        }
         var nextCenterX = anchorX + (state.originCenterX - anchorX) * factor.x;
         var nextCenterY = anchorY + (state.originCenterY - anchorY) * factor.y;
         var nextWidth = state.originWidth * factor.x;
         var nextHeight = state.originHeight * factor.y;
+        // K also scales padding and borders, so the whole box grows, not just its content.
+        var growX = scaleToolEnabled
+          ? state.originBoxWidth * (factor.x - 1)
+          : nextWidth - state.originWidth;
+        var growY = scaleToolEnabled
+          ? state.originBoxHeight * (factor.y - 1)
+          : nextHeight - state.originHeight;
         var nextLeft =
-          state.originLeft +
-          (nextCenterX - state.originCenterX) -
-          (nextWidth - state.originWidth) / 2;
+          state.originLeft + (nextCenterX - state.originCenterX) - growX / 2;
         var nextTop =
-          state.originTop +
-          (nextCenterY - state.originCenterY) -
-          (nextHeight - state.originHeight) / 2;
+          state.originTop + (nextCenterY - state.originCenterY) - growY / 2;
+        // A hugging layer's K-scaled font size already resizes it.
+        if (!scaleToolEnabled || !state.hugsWidth)
+          state.el.style.width =
+            (scaleToolEnabled
+              ? nextWidth
+              : Math.max(
+                  Math.min(1, state.originWidth),
+                  Math.round(nextWidth),
+                )) + "px";
+        if (!scaleToolEnabled || !state.hugsHeight)
+          state.el.style.height =
+            (scaleToolEnabled
+              ? nextHeight
+              : Math.max(
+                  Math.min(1, state.originHeight),
+                  Math.round(nextHeight),
+                )) + "px";
+        var translation = resizeTranslation(
+          state.el,
+          window.getComputedStyle(state.el),
+        );
+        nextLeft -= translation.x - state.originTranslation.x;
+        nextTop -= translation.y - state.originTranslation.y;
         state.el.style.left =
           (scaleToolEnabled ? nextLeft : Math.round(nextLeft)) + "px";
         state.el.style.top =
           (scaleToolEnabled ? nextTop : Math.round(nextTop)) + "px";
-        state.el.style.width =
-          (scaleToolEnabled ? nextWidth : Math.round(nextWidth)) + "px";
-        state.el.style.height =
-          (scaleToolEnabled ? nextHeight : Math.round(nextHeight)) + "px";
       });
+      groupPreviewApplied = true;
       if (kScaleTargetsForMove) {
         applyKScaleStyleTargets(kScaleTargetsForMove, factor.x);
       }
-      showTransformBadge(
-        Math.round(groupWidth * factor.x) +
-          " x " +
-          Math.round(groupHeight * factor.y),
-        ev.clientX,
-        ev.clientY,
-      );
+      // The size badge under the selection is the one size readout.
       refreshOverlays();
+    }
+
+    function onMove(ev) {
+      bridgeGroupResizeController.pointerMove(bridgeGesturePointer(ev));
     }
 
     function cleanupGroupResizeDrag() {
@@ -26057,12 +27492,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       cleanupGroupResizeDrag();
       hideTransformBadge();
       memberStates.forEach(function (state) {
+        if (!groupPreviewApplied) return;
+        releaseLiveVisualEditOriginalStyles(state.el);
         if (!document.documentElement.contains(state.el)) return;
-        state.el.style.position = state.originalInlinePosition;
-        state.el.style.left = state.originalInlineLeft;
-        state.el.style.top = state.originalInlineTop;
-        state.el.style.width = state.originalInlineWidth;
-        state.el.style.height = state.originalInlineHeight;
+        state.originalStyles.forEach(function (style) {
+          state.el.style.setProperty(
+            style.property,
+            style.value,
+            style.priority,
+          );
+        });
       });
       restoreKScaleStyleTargets(groupKScaleStyleTargetsCache || []);
       suppressNextShieldClickBriefly();
@@ -26083,7 +27522,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       cleanupGroupResizeDrag();
       hideTransformBadge();
       if (!controllerEnd.committed) return;
-      var rootStylesForMember = function (state, omitEmpty) {
+      var rootStylesForMember = function (state) {
         var styles: Record<string, string> = {
           position: state.el.style.position,
           left: state.el.style.left,
@@ -26091,68 +27530,52 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           width: state.el.style.width,
           height: state.el.style.height,
         };
-        if (omitEmpty) {
-          Object.keys(styles).forEach(function (property) {
-            if (styles[property] === "") delete styles[property];
-          });
-        }
+        Object.keys(styles).forEach(function (property) {
+          if (styles[property] === "") delete styles[property];
+        });
         return styles;
       };
-      if (groupKScaleStyleTargetsCache) {
-        var changes = kScaleStyleChanges(
-          groupKScaleStyleTargetsCache,
-          lastKScaleFactor,
-        );
-        memberStates.forEach(function (state) {
-          var selector = getSelector(state.el);
-          var styles = rootStylesForMember(state, true);
-          var originalStyles = originalInlineStylesForPatch(state.el, styles);
-          var rootChange = changes.find(function (change) {
-            return change.selector === selector;
-          });
-          if (rootChange) {
-            rootChange.styles = Object.assign({}, rootChange.styles, styles);
-            rootChange.originalStyles = Object.assign(
-              {},
-              rootChange.originalStyles || {},
-              originalStyles,
-            );
-          } else {
-            changes.unshift({
-              selector: selector,
-              sourceId: getSourceId(state.el) || undefined,
-              styles: styles,
-              originalStyles: originalStyles,
-              preserveSelection: true,
-            });
-          }
+      var changes = kScaleStyleChanges(
+        groupKScaleStyleTargetsCache || [],
+        lastKScaleFactor,
+      );
+      memberStates.forEach(function (state) {
+        var selector = getSelector(state.el);
+        var styles = rootStylesForMember(state);
+        var originalStyles = originalInlineStylesForPatch(state.el, styles);
+        var rootChange = changes.find(function (change) {
+          return change.selector === selector;
         });
-        (window.parent as Window).postMessage(
-          { type: "visual-style-batch-change", changes: changes },
-          "*",
-        );
-        memberStates.forEach(function (state) {
-          recordSourceOwnership(state.el);
-        });
-        groupKScaleStyleTargetsCache.forEach(function (target) {
-          recordSourceOwnership(target.el);
-        });
-      } else {
-        memberStates.forEach(function (state) {
-          var styles = rootStylesForMember(state, false);
-          (window.parent as Window).postMessage(
-            {
-              type: "visual-style-change",
-              selector: getSelector(state.el),
-              styles: styles,
-              originalStyles: originalInlineStylesForPatch(state.el, styles),
-              payload: getElementInfo(state.el),
-            },
-            "*",
+        if (rootChange) {
+          rootChange.styles = Object.assign({}, rootChange.styles, styles);
+          rootChange.originalStyles = Object.assign(
+            {},
+            rootChange.originalStyles || {},
+            originalStyles,
           );
-          recordSourceOwnership(state.el);
-        });
-      }
+        } else {
+          changes.unshift({
+            selector: selector,
+            sourceId: getSourceId(state.el) || undefined,
+            styles: styles,
+            originalStyles: originalStyles,
+            preserveSelection: true,
+          });
+        }
+      });
+      (window.parent as Window).postMessage(
+        { type: "visual-style-batch-change", changes: changes },
+        "*",
+      );
+      memberStates.forEach(function (state) {
+        recordSourceOwnership(state.el);
+      });
+      (groupKScaleStyleTargetsCache || []).forEach(function (target) {
+        recordSourceOwnership(target.el);
+      });
+      memberStates.forEach(function (state) {
+        releaseLiveVisualEditOriginalStyles(state.el);
+      });
     }
 
     document.addEventListener(events.move, onMove, true);
@@ -26175,10 +27598,17 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     };
     var originAngle =
       (Math.atan2(e.clientY - center.y, e.clientX - center.x) * 180) / Math.PI;
-    var originRotation = currentRotation(selectedEl);
+    var startX = e.clientX;
+    var startY = e.clientY;
     var rotateEl = selectedEl;
     var originalInlineTransform = rotateEl.style.transform;
-    var originalComputedTransform = window.getComputedStyle(rotateEl).transform;
+    var originalComputedStyle = window.getComputedStyle(rotateEl);
+    var originalComputedTransform = originalComputedStyle.transform;
+    var independentAngle = independentRotation(
+      originalComputedStyle.rotate || "",
+    );
+    var originRotation =
+      rotationFromTransform(originalComputedTransform) + independentAngle;
     var baseTransform =
       originalInlineTransform && originalInlineTransform !== "none"
         ? originalInlineTransform
@@ -26188,11 +27618,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var pointerAngle =
         (Math.atan2(ev.clientY - center.y, ev.clientX - center.x) * 180) /
         Math.PI;
-      var next = originRotation + pointerAngle - originAngle;
-      if (ev.shiftKey) next = Math.round(next / 15) * 15;
-      next = Math.round(next);
-      rotateEl.style.transform = mergeAbsoluteRotation(baseTransform, next);
-      showTransformBadge(next + "deg", ev.clientX, ev.clientY);
+      var delta = ((pointerAngle - originAngle + 540) % 360) - 180;
+      if (ev.shiftKey && (ev.clientX !== startX || ev.clientY !== startY)) {
+        delta = Math.round((originRotation + delta) / 15) * 15 - originRotation;
+      }
+      rotateEl.style.transform = delta
+        ? rotateTransformBy(baseTransform, originalComputedTransform, delta)
+        : originalInlineTransform;
+      showTransformBadge(
+        Math.round(originRotation + delta) + "deg",
+        ev.clientX,
+        ev.clientY,
+      );
       refreshOverlays();
     }
     function cleanupRotateDrag() {
@@ -26221,7 +27658,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     function onUp() {
       cleanupRotateDrag();
       hideTransformBadge();
-      if (!rotateEl) return;
+      if (rotateEl.style.transform === originalInlineTransform) return;
       var styles = { transform: rotateEl.style.transform };
       (window.parent as Window).postMessage(
         {
@@ -26241,7 +27678,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     setActiveDragCancel(cancelRotateDrag);
   }
 
-  function listenForRadiusDragCancellation(
+  function listenForPointerDragCancellation(
     pointerId: number | null,
     cancel: () => void,
   ) {
@@ -26297,9 +27734,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var radii = normalizeCornerRadiusMap(authoredRadii, elWidthPx, elHeightPx);
     var radiiWereNormalized = radii !== authoredRadii;
     var originRadius = radii[corner] || { x: 0, y: 0 };
-    var wholeShape = radiusPrimitiveKind(radiusEl) === "rectangle" && !e.altKey;
+    var wholeShape =
+      !e.altKey &&
+      ["rectangle", "frame"].includes(radiusPrimitiveKind(radiusEl));
+    var elliptical = originRadius.x !== originRadius.y;
+    var adjustCorners = radiiWereNormalized || (wholeShape && elliptical);
     var maxRadius =
-      wholeShape && radiiWereNormalized
+      wholeShape && adjustCorners
         ? uniformCornerRadiusMaximums(corner, radii, elWidthPx, elHeightPx)
         : radiusDragMaximums(
             corner,
@@ -26348,47 +27789,48 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         }
       });
     }
-    function applyRadius(nextX, nextY) {
-      var x = Math.max(0, Math.min(maxRadiusX, Math.round(nextX * 100) / 100));
-      var y = Math.max(0, Math.min(maxRadiusY, Math.round(nextY * 100) / 100));
-      var value = x === y ? x + "px" : x + "px " + y + "px";
-      if (wholeShape && radiiWereNormalized) {
-        var deltaX = x - originRadius.x;
-        var deltaY = y - originRadius.y;
+    var cornersMatch = Object.keys(CORNER_RADIUS_PROPERTY_BY_HANDLE).every(
+      function (radiusCorner) {
+        return (
+          circularCornerRadius(radii[radiusCorner] || { x: 0, y: 0 }) ===
+          circularCornerRadius(originRadius)
+        );
+      },
+    );
+    function radiusValue(x, y) {
+      return x === y ? x + "px" : x + "px " + y + "px";
+    }
+    function applyRadius(x, y) {
+      var value = radiusValue(x, y);
+      if (
+        wholeShape &&
+        !elliptical &&
+        cornersMatch &&
+        reachesFullCornerRadius(x, elWidthPx, elHeightPx)
+      ) {
+        radiusEl.style.borderRadius = FULL_CORNER_RADIUS + "px";
+      } else if (adjustCorners) {
         Object.keys(CORNER_RADIUS_PROPERTY_BY_HANDLE).forEach(
           function (radiusCorner) {
-            var radius = radii[radiusCorner] || { x: 0, y: 0 };
-            var nextCornerX = Math.max(
-              0,
-              Math.round((radius.x + deltaX) * 100) / 100,
-            );
-            var nextCornerY = Math.max(
-              0,
-              Math.round((radius.y + deltaY) * 100) / 100,
-            );
-            var cornerValue =
-              nextCornerX === nextCornerY
-                ? nextCornerX + "px"
-                : nextCornerX + "px " + nextCornerY + "px";
+            var other = radii[radiusCorner];
+            var update = wholeShape || radiusCorner === corner;
             radiusEl.style[CORNER_RADIUS_PROPERTY_BY_HANDLE[radiusCorner]] =
-              cornerValue;
+              update
+                ? radiusValue(
+                    Math.max(
+                      0,
+                      Math.round((other.x + x - originRadius.x) * 100) / 100,
+                    ),
+                    Math.max(
+                      0,
+                      Math.round((other.y + y - originRadius.y) * 100) / 100,
+                    ),
+                  )
+                : radiusValue(other.x, other.y);
           },
         );
       } else if (wholeShape) {
-        radiusEl.style.borderRadius = x === y ? value : x + "px / " + y + "px";
-      } else if (radiiWereNormalized) {
-        Object.keys(CORNER_RADIUS_PROPERTY_BY_HANDLE).forEach(
-          function (radiusCorner) {
-            var radius =
-              radiusCorner === corner ? { x: x, y: y } : radii[radiusCorner];
-            var radiusValue =
-              radius.x === radius.y
-                ? radius.x + "px"
-                : radius.x + "px " + radius.y + "px";
-            radiusEl.style[CORNER_RADIUS_PROPERTY_BY_HANDLE[radiusCorner]] =
-              radiusValue;
-          },
-        );
+        radiusEl.style.borderRadius = value;
       } else {
         radiusEl.style[cornerProperty] = value;
       }
@@ -26401,10 +27843,23 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var local = radiusLocalDelta(radiusEl, screenDx, screenDy);
       if (!local) return;
       radiusMoved = true;
-      applyRadius(
-        originRadius.x + local.x * signX,
-        originRadius.y + local.y * signY,
-      );
+      if (elliptical) {
+        applyRadius(
+          Math.max(0, Math.min(maxRadiusX, originRadius.x + local.x * signX)),
+          Math.max(0, Math.min(maxRadiusY, originRadius.y + local.y * signY)),
+        );
+      } else {
+        var radius = cornerRadiusFromDrag(
+          originRadius,
+          inwardDiagonalStep(
+            local,
+            { x: signX, y: signY },
+            radiusViewportLinearTransform(radiusEl),
+          ),
+          { x: maxRadiusX, y: maxRadiusY },
+        );
+        applyRadius(radius, radius);
+      }
       applySelectionHandleHitGeometry(radiusEl);
       refreshOverlays();
     }
@@ -26447,7 +27902,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         return;
       }
       var finalRadius = resolveCornerRadiusXY(
-        wholeShape && !radiiWereNormalized
+        wholeShape && !adjustCorners
           ? radiusEl.style.borderRadius || cs.borderRadius
           : radiusEl.style[cornerProperty] || cs[cornerProperty],
         elWidthPx,
@@ -26464,9 +27919,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         return;
       }
       var styles = {};
-      if (wholeShape && !radiiWereNormalized) {
+      if (wholeShape && !adjustCorners) {
         styles.borderRadius = radiusEl.style.borderRadius;
-      } else if (radiiWereNormalized) {
+      } else if (adjustCorners) {
         Object.keys(CORNER_RADIUS_PROPERTY_BY_HANDLE).forEach(
           function (radiusCorner) {
             var property = CORNER_RADIUS_PROPERTY_BY_HANDLE[radiusCorner];
@@ -26492,7 +27947,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     document.addEventListener(events.move, onMove, true);
     document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onRadiusKeyDown, true);
-    removePointerCancelListeners = listenForRadiusDragCancellation(
+    removePointerCancelListeners = listenForPointerDragCancellation(
       radiusPointerId,
       cancelRadiusDrag,
     );
@@ -26624,7 +28079,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     document.addEventListener(events.move, onMove, true);
     document.addEventListener(events.up, onUp, true);
     document.addEventListener("keydown", onRadiusKeyDown, true);
-    removePointerCancelListeners = listenForRadiusDragCancellation(
+    removePointerCancelListeners = listenForPointerDragCancellation(
       radiusPointerId,
       cancelVectorRadiusDrag,
     );
@@ -26759,7 +28214,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   var crossScreenClaimedByHost = false;
   var lastPointerDownTimestamp = 0;
 
-  function beginPotentialShieldDrag(e) {
+  // A frame's name label sits outside the frame, so a press on it names the
+  // frame directly instead of hit testing the point.
+  function beginPotentialShieldDrag(e, labeledFrame?: Element) {
     if (readOnly) return;
     if (e.type === "mousedown" && Date.now() - lastPointerDownTimestamp < 100) {
       return;
@@ -26773,10 +28230,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     ) {
       return;
     }
+    var pressEndedTextEdit = false;
     if (activeTextEditEl && isTextEditElConnected()) {
       var textEditToFinish = activeTextEditEl;
       if (finishActiveTextEdit) finishActiveTextEdit(true);
       textEditToFinish.blur();
+      pressEndedTextEdit = true;
     }
     stopNativeInteraction(e);
     clearGridProjectionCaches();
@@ -26787,9 +28246,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (e.button !== 0) return;
     if (activeTextEditEl && !exitStaleTextEditSession()) return;
     var events = dragEventNames(e);
-    var hit = elementFromEditorPoint(e.clientX, e.clientY);
-    var hitTarget = selectionTargetForHit(hit);
-    var startsOnContainerBackground = isContainerBackgroundHit(hitTarget, hit);
+    var hit = labeledFrame || elementFromEditorPoint(e.clientX, e.clientY);
+    var hitTarget = labeledFrame || selectionTargetForHit(hit);
+    var startsOnContainerBackground =
+      !labeledFrame && isContainerBackgroundHit(hitTarget, hit);
     if (
       !hit ||
       hit === document.body ||
@@ -26797,6 +28257,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       isBoardRootMarqueeSurface(hitTarget) ||
       startsOnContainerBackground
     ) {
+      // Clicking empty canvas commits a text edit and deselects. The
+      // press lands under the editor, so no shield click follows to clear it.
+      if (pressEndedTextEdit && !startsOnContainerBackground) {
+        clearRuntimeSelection();
+        (window.parent as Window).postMessage({ type: "clear-selection" }, "*");
+      }
       beginMarqueeSelection(e, startsOnContainerBackground ? hitTarget : null);
       return;
     }
@@ -26806,17 +28272,19 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       selectedAlive && selectedEl.getBoundingClientRect
         ? selectedEl.getBoundingClientRect()
         : null;
-    var dragTarget = textBlockOwningRun(
-      dragTargetForPointerDown({
-        selectedEl: selectedEl,
-        selectedAlive: selectedAlive,
-        selectedRect: selectedRect,
-        hitEl: hitTarget,
-        hitRaw: hit,
-        point: { x: e.clientX, y: e.clientY },
-        preferSelected: selectedLayerDragPriorityEnabled,
-      }),
-    );
+    var dragTarget = labeledFrame
+      ? labeledFrame
+      : textBlockOwningRun(
+          dragTargetForPointerDown({
+            selectedEl: selectedEl,
+            selectedAlive: selectedAlive,
+            selectedRect: selectedRect,
+            hitEl: hitTarget,
+            hitRaw: hit,
+            point: { x: e.clientX, y: e.clientY },
+            preferSelected: selectedLayerDragPriorityEnabled,
+          }),
+        );
     if ((window as any).__DND_DEBUG)
       dndLog("shield:down", {
         hit: getSelector(hit),
@@ -26871,6 +28339,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         !selectionContainerScope.contains(selectedEl)
       )
         selectionContainerScope = null;
+      rememberAutoLayoutContainerScopeForSelection(selectedEl);
       positionOverlay(selectionOverlay, selectedEl);
       if (!ev?.shiftKey && passiveSelectionEls.length) {
         setPassiveSelectionElements([]);
@@ -26928,27 +28397,103 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
     function onUp(ev) {
       clearPendingShieldDrag();
-      if (didStartDrag) return;
+      var repeatedMouseClick = Boolean(
+        (ev?.type === "pointerup" &&
+          (ev as PointerEvent).pointerType === "mouse" &&
+          lastShieldMouseClick &&
+          Date.now() - lastShieldMouseClick.timestamp <=
+            MOUSE_DOUBLE_CLICK_WINDOW_MS &&
+          Math.hypot(
+            e.clientX - lastShieldMouseClick.x,
+            e.clientY - lastShieldMouseClick.y,
+          ) <= 4 &&
+          hit === lastShieldMouseClick.hit &&
+          selectedEl === lastShieldMouseClick.selected) ||
+        (ev?.type === "mouseup" && ev.detail > 1),
+      );
+      var isModifierCycleClick = Boolean(
+        !readOnly && (e.metaKey || e.ctrlKey) && !e.shiftKey,
+      );
+      var continuesModifierCycle = Boolean(
+        isModifierCycleClick &&
+        selectedEl &&
+        lastShieldModifierCycleTarget === selectedEl &&
+        lastShieldModifierCyclePoint &&
+        Math.hypot(
+          e.clientX - lastShieldModifierCyclePoint.x,
+          e.clientY - lastShieldModifierCyclePoint.y,
+        ) <= 4,
+      );
+      if (didStartDrag) {
+        lastShieldMouseClick = null;
+        resetShieldModifierCycleState();
+        return;
+      }
       if (!readOnly && !e.altKey) {
         postCrossScreenDrag("cancel");
       }
+      // The label's own click selects its frame.
+      if (labeledFrame) return;
       if (ev) stopNativeInteraction(ev);
-      var cycledEl =
-        !readOnly && (e.metaKey || e.ctrlKey) && !e.shiftKey
-          ? stackCycleTarget(e.clientX, e.clientY, selectedEl)
-          : null;
+      var cycledEl = isModifierCycleClick
+        ? stackCycleTarget(e.clientX, e.clientY, selectedEl)
+        : null;
       var primaryClickTarget =
         !readOnly && (e.metaKey || e.ctrlKey)
-          ? selectionTargetForHit(hit)
-          : !designCanvasBoardSurface
-            ? plainClickSelectionTarget(hit)
+          ? modifierClickSelectionTarget(hit)
+          : usesDirectScreenSelection()
+            ? selectionTargetForHit(hit)
             : (!readOnly && !e.shiftKey
-                ? clickThroughSelectionTarget(hit, ev)
+                ? selectedContainerForPlainClick(hit, ev) ||
+                  clickThroughSelectionTarget(hit, ev, repeatedMouseClick)
                 : null) || containerFirstSelectionTarget(hit);
-      if (cycledEl) {
-        selectTarget(cycledEl, ev, true);
+      var preservesNestedHit = Boolean(
+        isModifierCycleClick &&
+        !continuesModifierCycle &&
+        selectedEl &&
+        hit &&
+        selectedEl.contains(hit) &&
+        primaryClickTarget &&
+        primaryClickTarget !== selectedEl,
+      );
+      var cycleTarget =
+        cycledEl && cycledEl !== selectedEl && !preservesNestedHit
+          ? cycledEl
+          : null;
+      var nextClickTarget = cycleTarget || primaryClickTarget || dragTarget;
+      var plainClick = !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+      if (!plainClick || !repeatedMouseClick) {
+        doubleClickStartSelection = plainClick
+          ? { el: selectedEl, timestamp: Date.now() }
+          : null;
+      }
+      selectTarget(nextClickTarget, ev, true);
+      if (isModifierCycleClick && selectedEl) {
+        lastShieldModifierCyclePoint = {
+          x: e.clientX,
+          y: e.clientY,
+        };
+        lastShieldModifierCycleTarget = selectedEl;
       } else {
-        selectTarget(primaryClickTarget || dragTarget, ev, true);
+        resetShieldModifierCycleState();
+      }
+      if (
+        ev?.type === "pointerup" &&
+        (ev as PointerEvent).pointerType === "mouse" &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.shiftKey &&
+        !e.altKey
+      ) {
+        lastShieldMouseClick = {
+          x: e.clientX,
+          y: e.clientY,
+          hit: hit,
+          selected: selectedEl,
+          timestamp: Date.now(),
+        };
+      } else {
+        lastShieldMouseClick = null;
       }
       suppressNextShieldClickBriefly();
     }
@@ -27073,6 +28618,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "pointerdown",
     function (e) {
       if (readOnly || e.button !== 0) return;
+      if ((e.metaKey || e.ctrlKey) && spacingKeyFromTarget(e.target)) {
+        beginPotentialShieldDrag(e);
+        return;
+      }
       if (rerouteStaleSelectionHandleHitToMove(e)) return;
       if (
         e.pointerId !== undefined &&
@@ -27103,6 +28652,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         e.target.getAttribute("data-spacing-key");
       if (spacingKey) {
         startSpacingDrag(spacingKey, e);
+        return;
+      }
+      var lineEndpoint =
+        e.target &&
+        e.target.getAttribute &&
+        e.target.getAttribute("data-agent-native-line-endpoint-handle");
+      if (lineEndpoint) {
+        startLineEndpointDrag(lineEndpoint, e);
         return;
       }
       var resizeHandle =
@@ -27234,11 +28791,51 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     true,
   );
 
+  // macOS fires contextmenu on Ctrl+press, but Ctrl is also the Ignore Auto
+  // Layout drag modifier: the menu waits for a release that never dragged.
+  var macCtrlPrimaryPress: { x: number; y: number } | null = null;
+  window.addEventListener(
+    "pointerdown",
+    function (e) {
+      macCtrlPrimaryPress =
+        e.button === 0 && e.ctrlKey && isApplePlatformBridge()
+          ? { x: e.clientX, y: e.clientY }
+          : null;
+    },
+    true,
+  );
+  function openContextMenuUnlessCtrlDrag(e) {
+    if (e.target instanceof Node && activeTextEditEl?.contains(e.target))
+      return;
+    var press = macCtrlPrimaryPress;
+    if (!press) {
+      openContextMenuAtEvent(e);
+      return;
+    }
+    stopNativeInteraction(e);
+    window.addEventListener(
+      "pointerup",
+      function (up) {
+        if (macCtrlPrimaryPress !== press) return;
+        macCtrlPrimaryPress = null;
+        if (Math.hypot(up.clientX - press.x, up.clientY - press.y) > 3) return;
+        window.setTimeout(function () {
+          openContextMenuAtEvent(e);
+        }, 0);
+      },
+      { capture: true, once: true },
+    );
+  }
+
   shieldOverlay.addEventListener("click", selectElementAtEvent, true);
-  shieldOverlay.addEventListener("contextmenu", openContextMenuAtEvent, true);
+  shieldOverlay.addEventListener(
+    "contextmenu",
+    openContextMenuUnlessCtrlDrag,
+    true,
+  );
   selectionOverlay.addEventListener(
     "contextmenu",
-    openContextMenuAtEvent,
+    openContextMenuUnlessCtrlDrag,
     true,
   );
   document.addEventListener(
@@ -27246,7 +28843,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     function (e) {
       if (interactionMode) return;
       if (isOverlayElement(e.target)) return;
-      openContextMenuAtEvent(e);
+      openContextMenuUnlessCtrlDrag(e);
     },
     true,
   );
@@ -27382,7 +28979,16 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             }
             try {
               activeTextEditEl.focus();
-              collapseSelectionIntoContents(activeTextEditEl);
+              if (
+                collapseSelectionIntoContents(activeTextEditEl) &&
+                e.key.length === 1 &&
+                !e.ctrlKey &&
+                !e.metaKey &&
+                insertPlainTextAtSelection(e.key)
+              ) {
+                stopNativeInteraction(e);
+                return;
+              }
             } catch (_err) {
               /* focus/selection APIs unavailable — key is still swallowed */
             }
@@ -27424,7 +29030,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     true,
   );
   try {
-    var parentDocument = window.parent.document as Document & {
+    var parentWindow = window.parent as Window & typeof globalThis;
+    var parentDocument = parentWindow.document as Document & {
       __agentNativeDesignModifierListeners?: WeakMap<
         Window,
         { cleanup: () => void }
@@ -27432,11 +29039,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     };
     var modifierListenerWindows =
       parentDocument.__agentNativeDesignModifierListeners ||
-      new WeakMap<Window, { cleanup: () => void }>();
+      new parentWindow.WeakMap<Window, { cleanup: () => void }>();
     parentDocument.__agentNativeDesignModifierListeners =
       modifierListenerWindows;
     modifierListenerWindows.get(window)?.cleanup();
     var onParentModifierKeyDown = function (e) {
+      if (e.key === "Escape" && cancelActiveBridgeDrag()) {
+        stopNativeInteraction(e);
+        return;
+      }
       if (!isApplePlatformBridge() && normalizedHotkeyChar(e) === "s") {
         if (!bridgeIgnoreAutoLayoutKeyPressed) {
           bridgeIgnoreAutoLayoutChangedAt = eventEpochMilliseconds(
@@ -27477,7 +29088,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     modifierListenerWindows.set(window, {
       cleanup: cleanupParentModifierListeners,
     });
-    window.addEventListener("unload", cleanupParentModifierListeners, {
+    window.addEventListener("pagehide", cleanupParentModifierListeners, {
       once: true,
     });
   } catch (_err) {
@@ -27550,24 +29161,6 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     true,
   );
 
-  function hasFigmaClipboardPayload(value) {
-    var content = String(value || "");
-    return (
-      /\((figmeta|figma)\)[\s\S]*?\(\/(figmeta|figma)\)/i.test(content) ||
-      /<[^>]+\sdata-(metadata|buffer)=["'][^"']*\((figmeta|figma)\)[^"']*["']/i.test(
-        content,
-      )
-    );
-  }
-
-  function getFigmaClipboardContent(data) {
-    if (!data || !data.getData) return "";
-    var html = data.getData("text/html") || "";
-    if (hasFigmaClipboardPayload(html)) return html;
-    var text = data.getData("text/plain") || "";
-    return hasFigmaClipboardPayload(text) ? text : "";
-  }
-
   document.addEventListener(
     "paste",
     function (e) {
@@ -27577,9 +29170,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       ) {
         return;
       }
-      var content = getFigmaClipboardContent(e.clipboardData);
-      clearPendingPlainPasteHotkey();
+      // Only a branch that relays the paste may cancel the deferred Cmd+V
+      // hotkey: a paste this listener ignores (a copy that only lives in the
+      // editor's memory) still needs the editor to run its own paste.
+      var content = designToolClipboardContent(e.clipboardData);
       if (content) {
+        clearPendingPlainPasteHotkey();
         stopNativeInteraction(e);
         (window.parent as Window).postMessage(
           {
@@ -27593,12 +29189,34 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
       var svgHtml = e.clipboardData?.getData("text/html") || "";
       var svgText = e.clipboardData?.getData("text/plain") || "";
+      // A Design layer copy carries its payload in a comment marker; the host
+      // parses and trusts it. Relay it whole so an SVG inside the copied HTML
+      // is not pasted on its own.
+      if (
+        svgHtml.indexOf("<!--agent-native-clipboard-v1:") !== -1 ||
+        svgText.indexOf("<!--agent-native-clipboard-v1:") !== -1
+      ) {
+        clearPendingPlainPasteHotkey();
+        stopNativeInteraction(e);
+        (window.parent as Window).postMessage(
+          {
+            type: "figma-clipboard-paste",
+            content: "",
+            html: svgHtml,
+            text: svgText,
+            ...clipboardScreenContext(),
+          },
+          "*",
+        );
+        return;
+      }
       var svgSource = /<svg\b/i.test(svgHtml)
         ? svgHtml
         : /<svg\b/i.test(svgText)
           ? svgText
           : "";
       if (svgSource) {
+        clearPendingPlainPasteHotkey();
         stopNativeInteraction(e);
         (window.parent as Window).postMessage(
           {
@@ -27634,6 +29252,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         );
       });
       if (svgFiles.length > 0 || imageFiles.length > 0) {
+        clearPendingPlainPasteHotkey();
         stopNativeInteraction(e);
         var relayImageFiles = function () {
           if (imageFiles.length === 0) return;
@@ -27718,6 +29337,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         ? e.clipboardData.getData("text/plain") || ""
         : "";
       if (/figma/i.test(pastedHtml) || /figma/i.test(pastedText)) {
+        clearPendingPlainPasteHotkey();
         (window.parent as Window).postMessage(
           {
             type: "figma-clipboard-paste",
@@ -27763,10 +29383,15 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return tag === "img" || tag === "svg" || tag === "canvas";
   }
 
+  type TextEditActivation = {
+    resumeBookmark?: { start: number; end: number; text: string };
+    isTextCreation?: boolean;
+  };
+
   function beginTextEditingFromEvent(
     e,
     forceTextEditing,
-    resumeBookmark?: { start: number; end: number; text: string },
+    { resumeBookmark, isTextCreation }: TextEditActivation = {},
   ) {
     if (activeTextEditEl && e.target && activeTextEditEl.contains(e.target))
       return;
@@ -27815,15 +29440,39 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           descendHit !== document.documentElement &&
           !isLayerInteractionBlocked(descendHit)
         ) {
-          var previousSelectedElForDescend = selectedEl;
-          if (
+          var startSelection = doubleClickStartSelection;
+          doubleClickStartSelection = null;
+          // The double-click's own two clicks can each step into an
+          // auto-layout selection; the drill goes one level from where the
+          // first click began.
+          var previousSelectedElForDescend =
+            startSelection &&
+            startSelection.el &&
+            Date.now() - startSelection.timestamp <=
+              MOUSE_DOUBLE_CLICK_WINDOW_MS * 2 &&
+            document.documentElement.contains(startSelection.el) &&
+            startSelection.el !== descendHit &&
+            startSelection.el.contains(descendHit)
+              ? startSelection.el
+              : selectedEl;
+          var descendsIntoSelection = Boolean(
             previousSelectedElForDescend &&
+            previousSelectedElForDescend !== descendHit &&
             document.documentElement.contains(previousSelectedElForDescend) &&
-            previousSelectedElForDescend.contains(descendHit)
-          ) {
+            previousSelectedElForDescend.contains(descendHit),
+          );
+          if (descendsIntoSelection) {
             selectionContainerScope = previousSelectedElForDescend;
           }
-          var descendTarget = containerFirstSelectionTarget(descendHit, true);
+          // Double-click drills exactly one level into the selection. A Group
+          // never opens through the board's container-first scope, so it must
+          // not be resolved through it either.
+          var descendTarget = descendsIntoSelection
+            ? containerScopeAncestor(
+                selectionTargetForHit(descendHit, true) || descendHit,
+                previousSelectedElForDescend!,
+              )
+            : containerFirstSelectionTarget(descendHit, true);
           if (descendTarget && !isLayerInteractionBlocked(descendTarget)) {
             selectedEl = descendTarget;
             positionOverlay(selectionOverlay, selectedEl);
@@ -27835,6 +29484,18 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             postElementSelect(selectedEl, e);
           }
         }
+      }
+      return;
+    }
+    if (
+      target.closest("[" + TEXT_FROM_DATA_ATTRIBUTE + "]") ||
+      target.querySelector("[" + TEXT_FROM_DATA_ATTRIBUTE + "]")
+    ) {
+      var dataTextFallback = selectionTargetForHit(target);
+      if (dataTextFallback && !isLayerInteractionBlocked(dataTextFallback)) {
+        selectedEl = dataTextFallback;
+        positionOverlay(selectionOverlay, selectedEl);
+        postElementSelect(selectedEl, e);
       }
       return;
     }
@@ -27864,20 +29525,22 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     var programmaticTextEdit = programmaticFlag;
     var originalText = target.textContent || "";
     var originalHtml = target.innerHTML || "";
+    var authoredElements = Array.prototype.slice.call(
+      target.querySelectorAll("*"),
+    ) as Element[];
     var originalMinWidth = target.style.minWidth;
     var originalMinHeight = target.style.minHeight;
-    var originalLineClamp = target.style.getPropertyValue("-webkit-line-clamp");
-    var originalLineClampPriority =
-      target.style.getPropertyPriority("-webkit-line-clamp");
-    var originalOverflow = target.style.getPropertyValue("overflow");
-    var originalOverflowPriority = target.style.getPropertyPriority("overflow");
-    var originalHeight = target.style.getPropertyValue("height");
-    var originalHeightPriority = target.style.getPropertyPriority("height");
     var computedTextStyle = window.getComputedStyle(target);
     var hasLineClamp = /^\d+$/.test(
       computedTextStyle.getPropertyValue("-webkit-line-clamp").trim(),
     );
-    var clampedTextEditHeight = "";
+    var textEditStyleOverrides: Array<[string, string]> = [];
+    if (hasLineClamp || computedTextStyle.textOverflow === "ellipsis") {
+      textEditStyleOverrides.push(
+        ["overflow-x", "visible"],
+        ["overflow-y", "visible"],
+      );
+    }
     if (hasLineClamp) {
       var verticalInset =
         computedTextStyle.boxSizing === "border-box"
@@ -27886,14 +29549,26 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
             parseFloat(computedTextStyle.paddingBottom || "0") +
             parseFloat(computedTextStyle.borderTopWidth || "0") +
             parseFloat(computedTextStyle.borderBottomWidth || "0");
-      clampedTextEditHeight =
-        Math.max(0, target.offsetHeight - verticalInset) + "px";
+      textEditStyleOverrides.push(
+        ["-webkit-line-clamp", "none"],
+        ["height", Math.max(0, target.offsetHeight - verticalInset) + "px"],
+      );
     }
+    var originalTextEditStyles = textEditStyleOverrides.map(function ([
+      property,
+    ]) {
+      return [
+        property,
+        target.style.getPropertyValue(property),
+        target.style.getPropertyPriority(property),
+      ] as const;
+    });
     var originalBorderColor = target.style.borderColor;
     var originalOutline = target.style.outline;
     var originalOutlineOffset = target.style.outlineOffset;
     var committed = false;
     activeTextEditEl = target;
+    activeTextEditDirty = false;
     activeTextEditRange = null;
     activeTextEditStyleSelector = getSelector(selectedEl);
     activeTextEditOriginalMinWidth = originalMinWidth;
@@ -27928,11 +29603,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         "*",
       );
     }
-    if (hasLineClamp) {
-      target.style.setProperty("-webkit-line-clamp", "none", "important");
-      target.style.setProperty("overflow", "visible", "important");
-      target.style.setProperty("height", clampedTextEditHeight, "important");
-    }
+    textEditStyleOverrides.forEach(function ([property, value]) {
+      target.style.setProperty(property, value, "important");
+    });
     postTextEditingState(target, true);
 
     function finish(commit, preserveRangeForInspector) {
@@ -27969,35 +29642,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       target.style.outlineOffset = originalOutlineOffset;
       target.style.minWidth = originalMinWidth;
       target.style.minHeight = originalMinHeight;
-      if (hasLineClamp) {
-        if (originalLineClamp) {
-          target.style.setProperty(
-            "-webkit-line-clamp",
-            originalLineClamp,
-            originalLineClampPriority,
-          );
-        } else {
-          target.style.removeProperty("-webkit-line-clamp");
-        }
-        if (originalOverflow) {
-          target.style.setProperty(
-            "overflow",
-            originalOverflow,
-            originalOverflowPriority,
-          );
-        } else {
-          target.style.removeProperty("overflow");
-        }
-        if (originalHeight) {
-          target.style.setProperty(
-            "height",
-            originalHeight,
-            originalHeightPriority,
-          );
-        } else {
-          target.style.removeProperty("height");
-        }
-      }
+      originalTextEditStyles.forEach(function ([property, value, priority]) {
+        if (value) target.style.setProperty(property, value, priority);
+        else target.style.removeProperty(property);
+      });
       target.style.borderColor = originalBorderColor;
       setTextEditingPointerPassthrough(false);
       setSelectionOverlayResizeChromeVisible(true);
@@ -28026,7 +29674,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         refreshOverlays();
         return;
       }
-      normalizeNestedIdenticalSpans(target);
+      normalizeNestedIdenticalSpans(target, authoredElements);
+      unwrapLineBlocksIntoBreaks(target, authoredElements);
       var next = target.textContent || "";
       var nextHtml = target.innerHTML || "";
       refreshOverlays();
@@ -28034,7 +29683,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         target.isConnected &&
         (next !== originalText ||
           nextHtml !== originalHtml ||
-          (programmaticTextEdit && !hasTextCharacters(target)))
+          (isTextCreation && !hasTextCharacters(target)))
       ) {
         postTextContentChange(
           target,
@@ -28061,13 +29710,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
     var emptyProgrammaticRefocusScheduled = false;
     function refocusEmptyProgrammaticEdit() {
-      if (
-        emptyProgrammaticRefocusScheduled ||
-        !programmaticTextEdit ||
-        (target.textContent || "").trim()
-      ) {
+      if (!isTextCreation || (target.textContent || "").trim()) {
         return false;
       }
+      if (emptyProgrammaticRefocusScheduled) return true;
       emptyProgrammaticRefocusScheduled = true;
       window.setTimeout(function () {
         emptyProgrammaticRefocusScheduled = false;
@@ -28112,7 +29758,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         return;
       }
       if (
-        programmaticTextEdit &&
+        isTextCreation &&
         metaOrCtrl &&
         !ev.altKey &&
         normalizedHotkeyChar(ev) === "z"
@@ -28134,19 +29780,39 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
 
     function onPaste(ev) {
       ev.preventDefault();
-      insertPlainTextAtSelection(
-        (ev.clipboardData && ev.clipboardData.getData("text/plain")) || "",
-      );
+      var text = ev.clipboardData?.getData("text/plain") || "";
+      var inlineText =
+        text.length >= 32_768 &&
+        !hasTextCharacters(target) &&
+        /[\r\n]/.test(text) &&
+        window.getComputedStyle(target).whiteSpace === "pre-wrap"
+          ? text
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/\r\n?/g, "\n")
+              .replace(/\n$/, '<br><br data-an-text-paste-placeholder="true">')
+          : "";
+      if (
+        !inlineText ||
+        !document.execCommand("insertHTML", false, inlineText)
+      ) {
+        insertPlainTextAtSelection(text);
+      }
       scheduleTextEditingChromeUpdate();
     }
 
     function onInput() {
+      activeTextEditDirty = true;
       captureActiveTextEditRange(target);
       clearActiveTextEditRangeIfCollapsed(target);
       scheduleTextEditingChromeUpdate();
     }
 
     function onSelectionChange() {
+      // Editing opens with every character selected; a caret placed inside
+      // the focused editor afterwards must not keep reporting that range.
+      clearActiveTextEditRangeIfCollapsed(target);
       captureActiveTextEditRange(target);
       scheduleTextEditingChromeUpdate();
     }
@@ -28213,9 +29879,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
       resumedSelection.removeAllRanges();
       resumedSelection.addRange(resumedRange);
-    } else if (programmaticTextEdit) {
-      collapseSelectionIntoContents(target);
     } else {
+      // Entering a text layer (double-click or Enter) selects all of
+      // its text, so typing replaces it.
       selectAllTextContents(target);
     }
     captureActiveTextEditRange(target);
@@ -28282,8 +29948,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   function activateProgrammaticTextEdit(
     textTarget: HTMLElement,
     force: boolean,
-    resumeBookmark?: { start: number; end: number; text: string },
+    options: TextEditActivation = {},
   ): void {
+    var resumeBookmark = options.resumeBookmark;
     if (activeTextEditEl && activeTextEditEl === textTarget) {
       if (resumeBookmark) {
         var activeResumeRange = restoreTextRangeBookmark(
@@ -28322,7 +29989,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         stopImmediatePropagation: function () {},
       } as unknown as MouseEvent,
       force,
-      resumeBookmark,
+      options,
     );
   }
   var PENDING_BEGIN_TEXT_EDIT_MS = 5000;
@@ -28336,7 +30003,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         if (entry.buffer) postTextEditInsertResult(entry.nodeId, false);
       }
       if (!activeTextEditEl) {
-        activateProgrammaticTextEdit(node, entry.force);
+        activateProgrammaticTextEdit(node, entry.force, {
+          isTextCreation: entry.isTextCreation,
+        });
         var replayLanded = false;
         if (entry.buffer) {
           replayLanded =
@@ -28371,6 +30040,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     nodeId: string,
     repeat: BeginTextEditRepeat | null,
     force: boolean,
+    isTextCreation: boolean,
     insertText?: string,
     commitImmediately?: boolean,
   ): void {
@@ -28380,8 +30050,10 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       sameBeginTextEditRepeat(pendingBeginTextEdit.repeat, repeat)
     ) {
       pendingBeginTextEdit.force = pendingBeginTextEdit.force || force;
+      pendingBeginTextEdit.isTextCreation ||= isTextCreation;
       pendingBeginTextEdit.deadline = Date.now() + PENDING_BEGIN_TEXT_EDIT_MS;
-      if (insertText) pendingBeginTextEdit.buffer += insertText;
+      if (insertText)
+        pendingBeginTextEdit.buffer = insertText + pendingBeginTextEdit.buffer;
       if (commitImmediately) pendingBeginTextEdit.commitImmediately = true;
       return;
     }
@@ -28390,6 +30062,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       nodeId: nodeId,
       repeat: repeat,
       force: force,
+      isTextCreation,
       commitImmediately: commitImmediately === true,
       deadline: Date.now() + PENDING_BEGIN_TEXT_EDIT_MS,
       raf: window.requestAnimationFrame(pumpPendingBeginTextEdit),
@@ -28444,7 +30117,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     deepSelect: boolean,
   ): Element | null {
     var rawHit = elementFromEditorPoint(clientX, clientY);
-    return deepSelect || !designCanvasBoardSurface
+    return deepSelect || usesDirectScreenSelection()
       ? selectionTargetForHit(rawHit)
       : containerFirstSelectionTarget(rawHit);
   }
@@ -28481,7 +30154,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
   );
   function handleShieldPointerMove(e) {
     if (readOnly || interactionMode) return;
-    measurementModifierActive = Boolean(e.altKey);
+    if (pendingShieldDrag || activeDragCancel) {
+      stopNativeInteraction(e);
+      return;
+    }
+    if (measurementModifierActive !== Boolean(e.altKey)) {
+      measurementModifierActive = Boolean(e.altKey);
+      syncSpacingPillVisibility();
+    }
     var moveKey = [
       e.clientX,
       e.clientY,
@@ -28533,7 +30213,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         clearSpacingHoverTimer();
         lastSpacingPointerPoint = { x: e.clientX, y: e.clientY };
         updateSpacingOverlay(selectedEl);
-        var pointSpacingKey = spacingHandleKeyAtPoint(e.clientX, e.clientY);
+        var pointSpacingKey = spacingKeyFromTarget(e.target);
         if (pointSpacingKey) {
           activateSpacingHandle(pointSpacingKey);
         } else if (hoveredSpacingHandleKey) {
@@ -28570,7 +30250,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "pointermove",
     function (e) {
       lastHoverClientPoint = { x: e.clientX, y: e.clientY };
-      updateRadiusHandleHover(e);
+      if (!pendingShieldDrag && !activeDragCancel) updateRadiusHandleHover(e);
       if (isOverlayElement(e.target)) return;
       if (pendingShieldDrag || activeDragCancel) {
         if (e.cancelable) e.preventDefault();
@@ -28585,7 +30265,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     "mousemove",
     function (e) {
       lastHoverClientPoint = { x: e.clientX, y: e.clientY };
-      updateRadiusHandleHover(e);
+      if (!pendingShieldDrag && !activeDragCancel) updateRadiusHandleHover(e);
       if (isOverlayElement(e.target)) return;
       if (pendingShieldDrag || activeDragCancel) {
         if (e.cancelable) e.preventDefault();
@@ -28631,6 +30311,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
       clearHoverGate();
       measurementModifierActive = false;
+      syncSpacingPillVisibility();
       measurementTargetEl = null;
       if (!spacingDrag) {
         scheduleSpacingHoverClear(e);
@@ -28654,6 +30335,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     function (e) {
       if (e.key === "Alt") {
         measurementModifierActive = false;
+        syncSpacingPillVisibility();
         measurementTargetEl = null;
         hideMeasurements();
         syncOverlayObservers();
@@ -28668,6 +30350,25 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       }
     },
     true,
+  );
+
+  window.addEventListener(
+    "pointerdown",
+    function (e) {
+      if (!e.isTrusted) return;
+      if (
+        activeTextEditEl &&
+        e.target instanceof Node &&
+        activeTextEditEl.contains(e.target)
+      ) {
+        return;
+      }
+      (window.parent as Window).postMessage(
+        { type: "agent-native:board-pointer-down", pointerType: e.pointerType },
+        "*",
+      );
+    },
+    { capture: true, passive: true },
   );
 
   window.addEventListener("message", function (e) {
@@ -28711,6 +30412,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
     if (e.data.type === "measurement-modifier-release") {
       measurementModifierActive = false;
+      syncSpacingPillVisibility();
       measurementTargetEl = null;
       hideMeasurements();
       syncOverlayObservers();
@@ -28772,7 +30474,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var resumeTarget = suspendedForResume.target;
       suspendedTextEditRange = null;
       textEditInspectorFocused = false;
-      activateProgrammaticTextEdit(resumeTarget, false, resumeBookmark);
+      activateProgrammaticTextEdit(resumeTarget, false, { resumeBookmark });
       return;
     }
     if (e.data.type === "design-hotkey") {
@@ -28842,7 +30544,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       );
       if (interactionMode) hideSelectionOverlay();
       else if (selectedEl?.isConnected)
-        positionOverlay(selectionOverlay, selectedEl);
+        positionOverlay(selectionOverlay, selectedEl, moveDragOwnsOverlays);
       return;
     }
     if (e.data.type === "set-interaction-mode") {
@@ -28881,7 +30583,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         setSelectionOverlayResizeChromeVisible(!readOnly);
         syncShieldPointerEvents();
         if (selectedEl?.isConnected)
-          positionOverlay(selectionOverlay, selectedEl);
+          positionOverlay(selectionOverlay, selectedEl, moveDragOwnsOverlays);
         scheduleRuntimeLayerSnapshot();
         window.setTimeout(reportCanvasFocusState, 0);
       }
@@ -28974,6 +30676,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     }
     if (e.data.type === "begin-text-edit") {
       var forceBeginTextEdit = e.data.force === true;
+      var isTextCreation = e.data.isTextCreation === true;
       if ((readOnly || !textEditingEnabled) && !forceBeginTextEdit) return;
       var nodeId: string =
         typeof e.data.nodeId === "string" ? e.data.nodeId : "";
@@ -28989,19 +30692,38 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           nodeId,
           beginTextEditRepeat,
           forceBeginTextEdit,
+          isTextCreation,
           beginInsertText,
           beginCommitImmediately,
         );
         postTextEditPending(nodeId, true);
         return;
       }
+      if (
+        pendingBeginTextEdit?.nodeId === nodeId &&
+        sameBeginTextEditRepeat(
+          pendingBeginTextEdit.repeat,
+          beginTextEditRepeat,
+        )
+      ) {
+        beginInsertText += pendingBeginTextEdit.buffer;
+        beginCommitImmediately ||= pendingBeginTextEdit.commitImmediately;
+        forceBeginTextEdit ||= pendingBeginTextEdit.force;
+        isTextCreation ||= pendingBeginTextEdit.isTextCreation;
+      }
       cancelPendingBeginTextEdit();
-      activateProgrammaticTextEdit(textTarget, forceBeginTextEdit);
+      activateProgrammaticTextEdit(textTarget, forceBeginTextEdit, {
+        isTextCreation,
+      });
       var tookTarget = activeTextEditEl === textTarget;
       var beginInsertLanded = false;
       if (beginInsertText) {
+        // Owed text was typed before anything a left session already put in the node.
+        var beginAtStart =
+          tookTarget && collapseSelectionIntoContents(textTarget, true);
         beginInsertLanded =
           tookTarget && insertPlainTextAtSelection(beginInsertText);
+        if (beginAtStart) collapseSelectionIntoContents(textTarget);
         postTextEditInsertResult(nodeId, beginInsertLanded);
       }
       if (beginCommitImmediately) {
@@ -29210,7 +30932,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       var measureSelector: string =
         typeof e.data.selector === "string" ? e.data.selector : "";
       var measureTarget: Element | null = null;
-      if (measureSelector) {
+      if (measureSelector.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX)) {
+        measureTarget = resolveSourceEquivalentSelector(
+          document,
+          measureSelector,
+        );
+      } else if (measureSelector) {
         try {
           measureTarget = document.querySelector(measureSelector);
         } catch (_err) {
@@ -29227,7 +30954,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
               ? e.data.correlationId
               : "",
           screenId: designCanvasScreenId,
-          payload: measureTarget ? getElementInfo(measureTarget) : null,
+          ready: document.readyState === "complete",
+          payload: !measureTarget
+            ? null
+            : measureAtMoveOrigin
+              ? measureAtMoveOrigin(measureTarget, function () {
+                  return getElementInfo(measureTarget!);
+                })
+              : getElementInfo(measureTarget),
         },
         "*",
       );
@@ -29371,6 +31105,14 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       );
       return;
     }
+    if (e.data.type === "set-spacing-preview") {
+      spacingPreviewKind =
+        e.data.kind === "margin" || e.data.kind === "padding"
+          ? e.data.kind
+          : "";
+      if (selectedEl) updateSpacingOverlay(selectedEl);
+      return;
+    }
     if (e.data.type === "set-selection-chrome-hidden") {
       selectionChromeHidden = !!e.data.hidden;
       if (selectionChromeHidden) {
@@ -29421,6 +31163,13 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       if (!target) return;
       var selectionChangedByHost = target !== selectedEl;
       if (
+        selectionChangedByHost &&
+        typeof e.data.afterSelectionGeneration === "number" &&
+        e.data.afterSelectionGeneration < pointerSelectionGeneration
+      ) {
+        return;
+      }
+      if (
         suspendedTextEditRange &&
         !matchesExactSelectorList(suspendedTextEditRange.target, candidates)
       ) {
@@ -29454,7 +31203,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       positionMultiSelectionBounds();
       if (hoveredEl === selectedEl) highlightOverlay.style.display = "none";
       if (selectionChangedByHost) {
-        postElementSelect(target);
+        postElementSelect(target, undefined, e.data.mirror === true);
       }
       return;
     }
@@ -30082,7 +31831,9 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           move.el.removeAttribute("data-agent-native-transient-drag-clone");
         }
         if (!moveWasInsert && move.el && move.el.isConnected && move.target) {
-          applyRuntimeReorder(move.el, move.target);
+          // Grid placement was decided and saved at drop time; re-deciding it
+          // against the moved DOM would displace peers the save never recorded.
+          applyRuntimeReorder(move.el, { ...move.target, gridCell: undefined });
           selectedEl = move.el;
           positionOverlay(selectionOverlay, selectedEl);
           postElementSelect(selectedEl);
@@ -30398,21 +32149,23 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       (!!activeTextEditEl ||
         !textEditStyleSelector ||
         candidatesForStyle.indexOf(textEditStyleSelector) !== -1);
-    if (
+    var appliedTextRangeStyle =
       prop &&
       styleChangeTargetsActiveTextEdit &&
-      applyTextRangeStyle(prop, val)
-    ) {
-      postTextContentChange(
-        textEditStyleTarget,
-        textEditStyleTarget!.textContent || "",
-        textEditStyleTarget!.innerHTML || "",
-        undefined,
-        undefined,
-        prop && e.data.relativeOperation
-          ? { [prop]: e.data.relativeOperation }
-          : undefined,
-      );
+      applyTextRangeStyle(prop, val, el as HTMLElement);
+    if (appliedTextRangeStyle && textEditStyleTarget) {
+      if (appliedTextRangeStyle === "text") {
+        postTextContentChange(
+          textEditStyleTarget,
+          textEditStyleTarget.textContent || "",
+          textEditStyleTarget.innerHTML || "",
+          undefined,
+          undefined,
+          e.data.relativeOperation
+            ? { [prop]: e.data.relativeOperation }
+            : undefined,
+        );
+      }
       postTextEditingState(
         textEditStyleTarget,
         !!activeTextEditEl,
@@ -30605,6 +32358,25 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         "title",
       ],
     });
+    ["load", "error"].forEach(function (type) {
+      document.addEventListener(
+        type,
+        function (event) {
+          if (!(event.target instanceof HTMLImageElement)) return;
+          var image = event.target;
+          if (isOverlayElement(image)) return;
+          if (
+            event.type === "error" ||
+            isResponsiveExportImage(image) ||
+            runtimeLayerSnapshotImageSources.get(image) !==
+              runtimeLayerImageSource(image)
+          ) {
+            scheduleRuntimeLayerSnapshot();
+          }
+        },
+        true,
+      );
+    });
   }
   var frameLabelRefreshScheduled = false;
   function scheduleFrameNameLabels(): void {
@@ -30711,8 +32483,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
       observeEditorChromeHost();
       repairEditorChromeHost();
     },
-    inlineExportResources: function (html: string) {
-      return inlineRuntimeSnapshotResources(html, 5_000_000);
+    collectExportResources: function (html: string) {
+      return collectRuntimeSnapshotResources(html);
     },
     collectPortableStyleSnapshot: function (
       screenId: string,

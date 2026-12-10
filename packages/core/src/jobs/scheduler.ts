@@ -1,5 +1,6 @@
 import { resolveBackgroundRunHardTimeoutMs } from "../agent/run-manager.js";
 import { getCurrentTurnEventsForThread } from "../agent/run-store.js";
+import { automationRunScopeContext } from "../automations/service.js";
 import { withDbExec, type DbExec } from "../db/client.js";
 import {
   ensureTable as ensureResourcesTable,
@@ -31,10 +32,12 @@ import {
   reservedIdentityMessage,
   runtimeFailureNextRun,
   TRANSIENT_PROBE_RESUME_PATCH,
+  transientPauseProbeAt,
   withDeliveryNote,
   type AutomationFailure,
 } from "./automation-outcome.js";
 import {
+  AutomationRecoveryProjectionDeferredError,
   AutomationRecoveryStorageError,
   deliveryNoteForEvents,
   inspectAutomationRecovery,
@@ -46,6 +49,7 @@ import {
   isBackgroundAutomationRunActive,
   resolveBackgroundAutomationIdentity,
   runBackgroundAutomation,
+  runJobRunner,
   startBackgroundAutomationHistory,
   type BackgroundAutomationContext,
   type BackgroundAutomationDeps,
@@ -72,6 +76,7 @@ import {
   finishRemoteAutomationHistory,
   getRemoteAutomationStatus,
 } from "./remote-execution.js";
+import { automationRunOwnership } from "./run-history-ownership.js";
 import {
   automationRunClaimLeaseMs,
   claimAutomationRun,
@@ -115,6 +120,8 @@ export type RecurringJobContext = BackgroundAutomationContext;
 
 export interface SchedulerDeps extends BackgroundAutomationDeps {
   getInitialToolNames?: (job?: RecurringJobContext) => string[] | undefined;
+  /** Job `appId` values this scheduler runs besides `appId`; the lease and run history stay under `appId`. */
+  additionalJobAppIds?: readonly string[];
 }
 
 const MAX_CONCURRENT_SCHEDULED_JOBS = 8;
@@ -124,11 +131,6 @@ const MAX_PAUSED_RECHECKS_PER_TICK = 8;
 const PAUSED_RECHECK_MS = 15 * 60_000;
 const _activeScheduledJobs = new Set<string>();
 const _preflightingScheduledJobs = new Set<string>();
-
-let _hasJobsCache: boolean | undefined;
-let _lastJobsCheck = 0;
-const JOBS_CHECK_INTERVAL_MS = 5 * 60_000;
-let _emitterSubscribed = false;
 
 async function recordSchedulerHealthForScopes(input: {
   appId?: string;
@@ -159,25 +161,6 @@ async function recordSchedulerHealthForScopes(input: {
       );
     }
   }
-}
-
-function subscribeToJobsResourceEvents(): void {
-  if (_emitterSubscribed) return;
-  _emitterSubscribed = true;
-  import("../resources/emitter.js")
-    .then(({ getResourcesEmitter }) => {
-      getResourcesEmitter().on("resources", (event: any) => {
-        if (typeof event?.path === "string" && event.path.startsWith("jobs/")) {
-          _hasJobsCache = undefined;
-        }
-      });
-    })
-    .catch((err) => {
-      console.warn(
-        "[jobs] resource-event subscription failed:",
-        err instanceof Error ? err.message : err,
-      );
-    });
 }
 
 export async function processRecurringJobs(deps: SchedulerDeps): Promise<void> {
@@ -241,13 +224,73 @@ export async function processRecurringJobs(deps: SchedulerDeps): Promise<void> {
   if (shouldThrowReleaseError) throw releaseErrorToThrow;
 }
 
+/**
+ * When this app's scheduled automations next need a sweep, for the Netlify
+ * idle marker: `now` when one is running, newly enabled, expired, or due;
+ * otherwise the earliest `nextRun`, end date, identity-failure retry, or
+ * transient-pause probe; `null` when none is scheduled. It mirrors the checks
+ * `processRecurringJobs` makes before running a job. Rechecks of a job paused
+ * for a missing credential wait for the idle cap.
+ */
+export async function nextRecurringJobWakeAt(
+  deps: Pick<SchedulerDeps, "appId" | "additionalJobAppIds">,
+  now: number = Date.now(),
+): Promise<number | null> {
+  const jobResources = await resourceListAllOwners("jobs/");
+  let earliest: number | null = null;
+  const wakeAt = (at: number) => {
+    earliest = earliest === null ? at : Math.min(earliest, at);
+  };
+  for (const resource of jobResources) {
+    if (!resource.path.endsWith(".md") || resource.path.endsWith(".keep")) {
+      continue;
+    }
+    const { meta, body } = parseJobFrontmatter(resource.content);
+    if (
+      !jobBelongsToApp(meta, deps.appId, deps.additionalJobAppIds) &&
+      !isRecoveredFactoryJob(meta, resource.path, deps.appId, resource.owner)
+    ) {
+      continue;
+    }
+    if (meta.lastStatus === "running" || hasStalePause(meta)) return now;
+    const isScheduleTrigger =
+      meta.triggerType === undefined || meta.triggerType === "schedule";
+    if (!isScheduleTrigger) continue;
+    if (isPausedByFramework(meta)) {
+      const probeAt = transientPauseProbeAt(meta);
+      if (probeAt === null) continue;
+      if (probeAt <= now) return now;
+      wakeAt(probeAt);
+      continue;
+    }
+    if (!meta.enabled || (!meta.schedule && meta.triggerType === undefined)) {
+      continue;
+    }
+    const expiration = meta.expiresAt ? Date.parse(meta.expiresAt) : NaN;
+    if (Number.isFinite(expiration)) {
+      if (expiration <= now) return now;
+      wakeAt(expiration);
+    }
+    if (invalidScheduledJobReason(meta, body) || !meta.nextRun) return now;
+    const nextRun = Date.parse(meta.nextRun);
+    if (nextRun > now) {
+      wakeAt(nextRun);
+      continue;
+    }
+    if (hasRecentIdentityFailure(meta, new Date(now))) {
+      wakeAt(Date.parse(meta.lastCheck ?? "") + IDENTITY_FAILURE_RETRY_MS);
+      continue;
+    }
+    return now;
+  }
+  return earliest;
+}
+
 async function processRecurringJobsWithLease(
   deps: SchedulerDeps,
   leaseSignal: AbortSignal,
   assertCanStart: () => Promise<void>,
 ): Promise<void> {
-  subscribeToJobsResourceEvents();
-
   try {
     const { runUploadReceiptCleanupOnce } =
       await import("../file-upload/actions/upload-image.js");
@@ -275,17 +318,6 @@ async function processRecurringJobsWithLease(
     orgIds: [],
     checkedAt: nowMs,
   });
-  if (
-    _hasJobsCache === false &&
-    nowMs - _lastJobsCheck < JOBS_CHECK_INTERVAL_MS
-  ) {
-    await recordSchedulerHealthForScopes({
-      appId: deps.appId,
-      orgIds: [],
-      checkedAt: nowMs,
-    });
-    return;
-  }
 
   const reservedJobKeys = new Set<string>();
   const startedJobKeys = new Set<string>();
@@ -294,12 +326,16 @@ async function processRecurringJobsWithLease(
   let dispatchedAt: number | undefined;
 
   try {
+    // Read jobs/ on every tick. Any instance can create an automation, so a
+    // remembered "no jobs" here would hold its first run back until it lapsed.
     const jobResources = await resourceListAllOwners("jobs/");
-    _hasJobsCache = jobResources.some(
-      (r) => r.path.endsWith(".md") && !r.path.endsWith(".keep"),
-    );
-    _lastJobsCheck = nowMs;
-    if (!_hasJobsCache) return;
+    if (
+      !jobResources.some(
+        (r) => r.path.endsWith(".md") && !r.path.endsWith(".keep"),
+      )
+    ) {
+      return;
+    }
     const now = new Date();
 
     const dueJobCandidates: Array<{
@@ -318,7 +354,7 @@ async function processRecurringJobsWithLease(
 
       const { meta, body } = parseJobFrontmatter(resource.content);
       if (
-        !jobBelongsToApp(meta, deps.appId) &&
+        !jobBelongsToApp(meta, deps.appId, deps.additionalJobAppIds) &&
         !isRecoveredFactoryJob(meta, resource.path, deps.appId, resource.owner)
       ) {
         continue;
@@ -336,9 +372,14 @@ async function processRecurringJobsWithLease(
         continue;
       }
 
-      // Settled before the pause check: "Run now" on a paused job leaves it
+      // Legacy jobs have no explicit trigger type. Explicit automations are
+      // acquired here only when they positively declare a schedule trigger.
+      const isScheduleTrigger =
+        meta.triggerType === undefined || meta.triggerType === "schedule";
+
+      // Settled before the enabled check: "Run now" on a paused job leaves it
       // `running`, and only these branches finish that run.
-      if (meta.lastStatus === "running" && meta.executionHostId) {
+      if (meta.lastStatus === "running" && remoteExecutionHostId(meta)) {
         await reconcileRemoteJob(resource, meta, now);
         continue;
       }
@@ -361,7 +402,8 @@ async function processRecurringJobsWithLease(
                     }),
                 )
               : null;
-          if (recovery?.state === "active") continue;
+          if (recovery?.state === "active" || recovery?.state === "other-app")
+            continue;
           if (recovery?.state === "resume") {
             dueJobCandidates.push({
               key: `${resource.owner}:${resource.path}`,
@@ -448,13 +490,15 @@ async function processRecurringJobsWithLease(
         }
         if (await updateResource(resource, meta, body)) {
           await recoverStaleAutomationHistory(
-            resource.owner,
+            staleHistoryOwner(resource, meta),
             resource.path,
             now,
           );
         }
         continue;
       }
+
+      if (!isScheduleTrigger) continue;
 
       if (isPausedByFramework(meta)) {
         const kind = isTransientPauseProbeDue(meta, now)
@@ -469,8 +513,32 @@ async function processRecurringJobsWithLease(
         continue;
       }
 
-      if (!meta.enabled || !meta.schedule) continue;
-      if (!isValidCron(meta.schedule)) continue;
+      if (!meta.enabled || (!meta.schedule && meta.triggerType === undefined)) {
+        continue;
+      }
+
+      // An end date is a promise: once it passes the automation stops, and it
+      // stops on its own so the owner does not have to come back and pause it.
+      const expiration = meta.expiresAt ? Date.parse(meta.expiresAt) : NaN;
+      if (Number.isFinite(expiration) && expiration <= now.getTime()) {
+        meta.enabled = false;
+        delete meta.nextRun;
+        await updateResource(resource, meta, body, {
+          enabled: false,
+          nextRun: undefined,
+        });
+        continue;
+      }
+
+      const configError = invalidScheduledJobReason(meta, body);
+      if (configError) {
+        await disableAutomation(resource, meta, now, {
+          code: CONFIG_INVALID_ERROR_CODE,
+          message: configError,
+          precondition: true,
+        });
+        continue;
+      }
 
       if (meta.nextRun) {
         const nextRunDate = new Date(meta.nextRun);
@@ -481,8 +549,6 @@ async function processRecurringJobsWithLease(
         await updateResource(resource, meta, body);
         continue;
       }
-
-      if (!body.trim()) continue;
 
       if (hasRecentIdentityFailure(meta, now)) continue;
 
@@ -649,8 +715,6 @@ async function processRecurringJobsWithLease(
     const { isConnectionError } = await import("../db/client.js");
     if (isConnectionError(err)) {
       healthError = "The scheduler could not reach the database.";
-      _hasJobsCache = undefined;
-      _lastJobsCheck = 0;
       return;
     }
     const detail =
@@ -671,6 +735,27 @@ async function processRecurringJobsWithLease(
       error: healthError,
     });
   }
+}
+
+/**
+ * The owner the runner recorded this automation's history under: a legacy
+ * shared resource has no organization in its owner, so the resolved execution
+ * identity decides (the organization for an org-bound run, the creator
+ * otherwise). Recovery must query that owner, not the resource owner.
+ */
+function staleHistoryOwner(resource: Resource, meta: JobFrontmatter): string {
+  const effectiveRunAs = meta.runAs ?? "creator";
+  const executionOwner =
+    effectiveRunAs === "creator"
+      ? meta.createdBy?.trim() || resource.owner
+      : resource.owner;
+  return automationRunOwnership(
+    resource.owner,
+    executionOwner,
+    recoveredFactoryOwnerOrgId(meta, resource.path, resource.owner) ??
+      meta.orgId ??
+      null,
+  ).owner;
 }
 
 async function recoverStaleAutomationHistory(
@@ -704,7 +789,7 @@ async function recoverStaleAutomationHistory(
       // Until its claim lease passes, its worker (or the redelivery sweep) can
       // still pick it up, so it is not stale however old the frontmatter lock
       // it inherits is. This reads the stored claim, not the derived status: a
-      // row past the read-liveness ceiling still reports `interrupted`.
+      // claimed row stays live even when its queue age exceeds the ceiling.
       const lastQueueTouch = run.claimedAt ?? run.startedAt;
       const dispatchIsClaimable =
         run.dispatchPending &&
@@ -800,6 +885,13 @@ async function rejectAutomationRecovery(
   return { status: "error", error };
 }
 
+function invalidScheduledJobReason(meta: JobFrontmatter, body: string) {
+  if (!isValidCron(meta.schedule))
+    return "This automation needs a valid schedule.";
+  if (!body.trim()) return "This automation needs instructions.";
+  return undefined;
+}
+
 function isPermanentIdentityFailure(code: string | undefined): boolean {
   return (
     code === OWNER_MISSING_ERROR_CODE ||
@@ -866,6 +958,11 @@ function hasRecentIdentityFailure(meta: JobFrontmatter, now: Date): boolean {
 
 function jobNameOf(resource: Resource): string {
   return resource.path.replace(/^jobs\//, "").replace(/\.md$/, "");
+}
+
+/** A runner job never goes to a host; `runJobRunner` refuses the pair loudly. */
+function remoteExecutionHostId(meta: JobFrontmatter): string | undefined {
+  return meta.runner ? undefined : meta.executionHostId;
 }
 
 function isRecheckDue(meta: JobFrontmatter, now: Date): boolean {
@@ -978,16 +1075,7 @@ async function resumeRecoveredPauses(
         identity.ok &&
         (
           await checkBackgroundAutomationCredentials(
-            {
-              ownerEmail: identity.identity.userEmail,
-              orgId: identity.identity.orgId,
-              ...(identity.identity.orgScope === "personal"
-                ? { orgScope: "personal" as const }
-                : {}),
-              ...(identity.identity.defaultAgentEngineScope === "deployment"
-                ? { defaultAgentEngineScope: "deployment" as const }
-                : {}),
-            },
+            identity.identity,
             deps,
             meta.model,
           )
@@ -1201,6 +1289,7 @@ async function executeJob(
     return { status: "skipped", error };
   }
 
+  const remoteHostId = remoteExecutionHostId(meta);
   let historyId = options.historyId;
   const runningMeta = { ...meta };
   if (!options.resume) {
@@ -1210,9 +1299,14 @@ async function executeJob(
     runningMeta.lastRunAdvanceSchedule = options.advanceSchedule !== false;
   }
   runningMeta.lastStatus = "running";
-  runningMeta.lastError = undefined;
+  if (
+    !isPausedByFramework(meta) ||
+    meta.pausedReason !== "write_tool_outcome_unknown"
+  ) {
+    delete runningMeta.lastError;
+  }
   let markerWritten: boolean;
-  if (!historyId && !meta.executionHostId) {
+  if (!historyId && !remoteHostId) {
     await ensureResourcesTable();
     const conflict = Symbol("automation firing marker conflict");
     let notifyMarker: (() => Promise<void>) | undefined;
@@ -1294,7 +1388,7 @@ async function executeJob(
     ? `[Manual Automation Run: ${jobName}]\nThis run was explicitly started by the automation owner. Execute the following instructions now:\n\n${body}`
     : `[Recurring Job: ${jobName}]\nSchedule: ${describeCron(meta.schedule, effectiveTimezone(meta.timezone))}\n\nExecute the following job instructions:\n\n${body}`;
 
-  if (meta.executionHostId) {
+  if (remoteHostId) {
     try {
       const dispatch = await dispatchRemoteAutomation({
         resource,
@@ -1358,12 +1452,7 @@ async function executeJob(
   }
 
   const requestContext = {
-    ...(identity.identity.orgScope === "personal"
-      ? { orgScope: "personal" as const }
-      : {}),
-    ...(identity.identity.defaultAgentEngineScope === "deployment"
-      ? { defaultAgentEngineScope: "deployment" as const }
-      : {}),
+    ...automationRunScopeContext(identity.identity),
     ...(meta.originScopeId && meta.deliveryPlatform && meta.deliveryDestination
       ? {
           isIntegrationCaller: true as const,
@@ -1392,39 +1481,52 @@ async function executeJob(
 
   let result: BackgroundAutomationRunResult;
   try {
-    result = await runBackgroundAutomation(
-      {
-        automation: jobContext,
-        ownerEmail: jobUserEmail,
-        orgId: jobOrgId,
-        prompt,
-        threadTitle: `${options.manual ? "Automation" : "Job"}: ${jobName} — ${now.toLocaleDateString()}`,
-        runIdPrefix: `${options.manual ? "manual" : "job"}-${jobName}`,
-        usageLabel: `${options.manual ? "manual-automation" : "recurring-job"}:${jobName}`,
-        requestContext,
-        ...(historyId ? { historyId } : {}),
-        assertCanStart: options.assertCanStart,
-        ...(options.resume
-          ? {
-              resume: options.resume,
-              hardDeadlineAt: options.resume.hardDeadlineAt,
-            }
-          : {}),
-        ...(options.manual ? { manual: true } : {}),
-        actionCaller: "automation" as const,
-        actionAutomation: {
-          triggerId: resource.id,
-          triggerName: jobName,
-          ...(meta.delegatedPolicyId
-            ? { policyId: meta.delegatedPolicyId }
-            : {}),
-        },
-      },
-      deps,
-    );
+    result = meta.runner
+      ? await runJobRunner({
+          runnerId: meta.runner,
+          automation: jobContext,
+          ownerEmail: jobUserEmail,
+          orgId: jobOrgId,
+          historyId,
+          requestContext,
+          assertCanStart: options.assertCanStart,
+          ...(options.resume ? { resume: options.resume } : {}),
+          ...(options.manual ? { manual: true } : {}),
+        })
+      : await runBackgroundAutomation(
+          {
+            automation: jobContext,
+            ownerEmail: jobUserEmail,
+            orgId: jobOrgId,
+            prompt,
+            threadTitle: `${options.manual ? "Automation" : "Job"}: ${jobName} — ${now.toLocaleDateString()}`,
+            runIdPrefix: `${options.manual ? "manual" : "job"}-${jobName}`,
+            usageLabel: `${options.manual ? "manual-automation" : "recurring-job"}:${jobName}`,
+            requestContext,
+            ...(historyId ? { historyId } : {}),
+            assertCanStart: options.assertCanStart,
+            ...(options.resume
+              ? {
+                  resume: options.resume,
+                  hardDeadlineAt: options.resume.hardDeadlineAt,
+                }
+              : {}),
+            ...(options.manual ? { manual: true } : {}),
+            actionCaller: "automation" as const,
+            actionAutomation: {
+              triggerId: resource.id,
+              triggerName: jobName,
+              ...(meta.delegatedPolicyId
+                ? { policyId: meta.delegatedPolicyId }
+                : {}),
+            },
+          },
+          deps,
+        );
   } catch (err) {
     const failure = classifyAutomationFailure(err);
     if (err instanceof AutomationSchedulerLeaseLostError) throw err;
+    if (err instanceof AutomationRecoveryProjectionDeferredError) throw err;
     if (err instanceof AutomationRecoveryStorageError) throw err;
     if (failure.code === "background_automation_history_write_failed")
       throw err;
@@ -1484,11 +1586,26 @@ export async function runJobNow(
   const resource = await resourceGetByPath(owner, path);
   if (!resource) throw new Error(`Automation "${name}" not found.`);
   const { meta, body } = parseJobFrontmatter(resource.content);
+  const { historyId } = options;
+  if (
+    isPausedByFramework(meta) &&
+    meta.pausedReason === "write_tool_outcome_unknown"
+  ) {
+    const error =
+      "The automation is paused because a previous write may have applied. Review the earlier write and explicitly resume the automation before running it again.";
+    if (historyId) {
+      await finishAutomationRun(historyId, "skipped", error, undefined, {
+        requirePersisted: true,
+      });
+    }
+    return { status: "skipped", error };
+  }
+
   if (!body.trim())
     throw new Error(`Automation "${name}" has no instructions.`);
   return executeJob(resource, meta, body, deps, new Date(), {
     advanceSchedule: false,
-    historyId: options.historyId,
+    historyId,
     manual: true,
   });
 }
@@ -1583,7 +1700,6 @@ type ExecutionOutcome = Pick<
 interface ExecutionFailure {
   failure: AutomationFailure;
   recordedError?: string;
-  /** A manual run records its cause but never pauses the automation. */
   countTowardPause: boolean;
   eventId?: string;
   pauseImmediately?: boolean;
@@ -1626,7 +1742,12 @@ async function recordExecutionOutcome(
   let extra: JobFrontmatterPatch = {};
   let resumed = false;
   let pausedAfter: number | undefined;
-  if (failed) {
+  const safetyPause =
+    isPausedByFramework(current.meta) &&
+    current.meta.pausedReason === "write_tool_outcome_unknown";
+  if (safetyPause) {
+    extra = { lastStatus: "paused", lastError: current.meta.lastError };
+  } else if (failed) {
     const transition = failed.pauseImmediately
       ? pauseNow(
           {
@@ -1652,8 +1773,6 @@ async function recordExecutionOutcome(
       );
     }
   } else if (outcome.lastStatus === "success") {
-    // A successful run proves the cause is gone: an automation the framework
-    // paused (this can only be a manual run) resumes with a clean slate.
     resumed = isPausedByFramework(current.meta);
     extra = resumed
       ? { ...CLEAR_FAILURE_STATE, enabled: true }

@@ -148,11 +148,17 @@ vi.mock("@agent-native/core/client/i18n", () => ({
       "settings.privacyDeletionDescription":
         "This records a deletion request; it does not delete data immediately. An administrator will verify your identity and complete the request under the deployment's retention and legal obligations.",
       "settings.privacyDocsLink": "Read privacy and data rights",
+      "consentBanner.cookieSettings": "Cookie settings",
       "common.cancel": "Cancel",
       "agentChat.auth.logOut": "Log out",
     }[key] ??
     options?.defaultValue ??
     key,
+}));
+
+const openConsentSettingsMock = vi.hoisted(() => vi.fn());
+vi.mock("@agent-native/core/client/consent", () => ({
+  openConsentSettings: openConsentSettingsMock,
 }));
 
 vi.mock("./SchedulingTimezoneField.js", () => ({
@@ -381,6 +387,84 @@ describe("AccountSettingsForm name editing", () => {
     );
   });
 
+  it("shows the auth server's own reason when the change is refused", async () => {
+    // A deployment with no email provider answers with a sentence, not a generic
+    // failure; the surface used to throw that sentence away.
+    fetchMock.mockResolvedValue({
+      ok: false,
+      json: async () => ({
+        error: "Email delivery is not configured on this deployment.",
+      }),
+    });
+    await act(async () => {
+      root.render(
+        <TooltipProvider>
+          <AccountSettingsForm />
+        </TooltipProvider>,
+      );
+    });
+    const changeButtons = Array.from(
+      container.querySelectorAll<HTMLButtonElement>("button"),
+    ).filter((button) => button.textContent?.trim() === "Change email");
+    await act(async () => {
+      changeButtons[0]?.click();
+    });
+    const input = document.querySelector<HTMLInputElement>(
+      "#agent-native-new-email",
+    );
+    await act(async () => {
+      setInputValue(input!, "new@example.com");
+    });
+    const submit = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("button"),
+    )
+      .filter((button) => button.textContent?.trim() === "Change email")
+      .at(-1);
+    await act(async () => {
+      submit?.click();
+      await Promise.resolve();
+    });
+    expect(document.body.textContent).toContain(
+      "Email delivery is not configured on this deployment.",
+    );
+    expect(document.body.textContent).not.toContain(
+      "Could not send confirmation.",
+    );
+  });
+
+  it("keeps the generic sentence when the refusal carries no reason", async () => {
+    fetchMock.mockResolvedValue({ ok: false, json: async () => ({}) });
+    await act(async () => {
+      root.render(
+        <TooltipProvider>
+          <AccountSettingsForm />
+        </TooltipProvider>,
+      );
+    });
+    const changeButtons = Array.from(
+      container.querySelectorAll<HTMLButtonElement>("button"),
+    ).filter((button) => button.textContent?.trim() === "Change email");
+    await act(async () => {
+      changeButtons[0]?.click();
+    });
+    const input = document.querySelector<HTMLInputElement>(
+      "#agent-native-new-email",
+    );
+    await act(async () => {
+      setInputValue(input!, "new@example.com");
+    });
+    const submit = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("button"),
+    )
+      .filter((button) => button.textContent?.trim() === "Change email")
+      .at(-1);
+    await act(async () => {
+      submit?.click();
+      await Promise.resolve();
+    });
+    expect(document.body.textContent).toContain("Could not send confirmation.");
+  });
+
   it("renders the email-change controls from the active locale", async () => {
     localeOverrides.settings = { emailChange: "E-Mail-Adresse ändern" };
 
@@ -453,5 +537,30 @@ describe("AccountSettingsForm name editing", () => {
     expect(privacyRequestMock).toHaveBeenLastCalledWith({
       requestType: "deletion",
     });
+  });
+
+  it("reopens the cookie banner from Privacy & data", async () => {
+    await act(async () => {
+      root.render(
+        <TooltipProvider>
+          <AccountSettingsForm />
+        </TooltipProvider>,
+      );
+    });
+    act(() => {
+      Array.from(
+        container.querySelectorAll<HTMLButtonElement>("#privacy-data button"),
+      )
+        .find((button) => button.textContent?.trim() === "Manage")
+        ?.click();
+    });
+
+    act(() => {
+      Array.from(document.querySelectorAll<HTMLButtonElement>("button"))
+        .find((button) => button.textContent?.trim() === "Cookie settings")
+        ?.click();
+    });
+
+    expect(openConsentSettingsMock).toHaveBeenCalledTimes(1);
   });
 });

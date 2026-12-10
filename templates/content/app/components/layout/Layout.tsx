@@ -10,6 +10,7 @@ import {
 } from "@agent-native/toolkit/app-shell";
 import { AgentSidebar } from "@agent-native/toolkit/app/chat/AgentSidebar";
 import type { AssistantChatHistoryConfig } from "@agent-native/toolkit/app/chat/chat/history-types";
+import { AGENT_RESOURCE_CONTEXT_KEY } from "@agent-native/toolkit/app/chat/chat/surface-types";
 import { InvitationBanner } from "@agent-native/toolkit/app/org";
 import type { Document } from "@shared/api";
 import { IconMenu2 } from "@tabler/icons-react";
@@ -26,11 +27,14 @@ import {
 import { useLocation, useNavigation } from "react-router";
 import { toast } from "sonner";
 
+import { GitHubLinkDialogHost } from "@/components/editor/database/GitHubLinkDialog";
 import { DocumentEditor } from "@/components/editor/DocumentEditor";
 import { DocumentEditorSkeleton } from "@/components/editor/DocumentEditorSkeleton";
 import { DocumentSidebar } from "@/components/sidebar/DocumentSidebar";
+import { SidebarDrawerContext } from "@/components/sidebar/sidebar-drawer";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { useDocumentPropertyUndoShortcuts } from "@/hooks/document-property-undo";
 import { useCreatePage } from "@/hooks/use-create-page";
 import { useCreativeContextLab } from "@/hooks/use-creative-context-lab";
 import { startPageOpenDocumentReads } from "@/hooks/use-documents";
@@ -45,12 +49,15 @@ import {
   isDocumentCreationConfirmed,
   isDocumentCreationPending,
 } from "@/lib/optimistic-document";
+import { addressDatabaseViewId } from "@/lib/page-open-collection";
 import { retirePageOpenReads } from "@/lib/page-open-reads";
 import {
   readPageIconRowHint,
   readPageShapeHint,
 } from "@/lib/page-startup-hints";
 
+import { AgentPanelHostProvider, useAgentPanelHost } from "./agent-panel-host";
+import { AgentContextLine } from "./AgentContextLine";
 import { Header } from "./Header";
 import { isContentSettingsRoute } from "./settings-route-policy";
 import {
@@ -63,13 +70,12 @@ import {
 import { SidebarTriggerContext } from "./sidebar-trigger";
 import {
   ContentLayoutContext,
-  ContentUtilityRailContext,
   useContentShellLayout,
 } from "./use-content-layout";
 
 // `/home` draws the page placeholder, with its own toolbar, until it opens the
 // landing page.
-const NO_HEADER_PREFIXES = ["/page/", "/extensions", "/home"];
+const NO_HEADER_PREFIXES = ["/page/", "/working-copy", "/extensions", "/home"];
 
 function loadSidebarWidth(): number {
   try {
@@ -118,6 +124,8 @@ function PendingDocumentTransition({
   );
 }
 
+const HIDDEN_COMPOSER_CONTEXT_KEYS = [AGENT_RESOURCE_CONTEXT_KEY];
+
 interface LayoutProps {
   children: ReactNode;
 }
@@ -131,6 +139,7 @@ export function Layout({ children }: LayoutProps) {
   const pendingPathname = navigation.location?.pathname ?? null;
   const chromePathname = pendingPathname ?? location.pathname;
   const t = useT();
+  useDocumentPropertyUndoShortcuts();
   const creativeContextEnabled = useCreativeContextLab();
   const fullWidthSettings = isContentSettingsRoute(chromePathname);
   const currentDocumentId = documentPageIdFromPathname(location.pathname);
@@ -186,10 +195,15 @@ export function Layout({ children }: LayoutProps) {
   useEffect(() => {
     if (!showPendingDocumentSkeleton || !pendingDocumentId) return;
     const search = new URLSearchParams(pendingSearch);
-    startPageOpenDocumentReads(queryClient, pendingDocumentId, {
-      databaseId: search.get("databaseId"),
-      databaseDocumentId: search.get("databaseDocumentId"),
-    });
+    startPageOpenDocumentReads(
+      queryClient,
+      pendingDocumentId,
+      {
+        databaseId: search.get("databaseId"),
+        databaseDocumentId: search.get("databaseDocumentId"),
+      },
+      { databaseViewId: addressDatabaseViewId(pendingSearch) },
+    );
   }, [
     pendingDocumentId,
     pendingSearch,
@@ -281,12 +295,16 @@ export function Layout({ children }: LayoutProps) {
     layout: shellLayout,
     dockedSidebarMaxWidth,
     canDockSidebar,
-    holdUtilityRail,
   } = useContentShellLayout({
     shellRef: layoutShellRef,
     sidebar: { collapsed: userSidebarCollapsed, width: sidebarWidth },
   });
   const isCompactLayout = shellLayout.sidebar === "drawer";
+  const {
+    host: agentPanelHost,
+    panelHost,
+    panelHeadHost,
+  } = useAgentPanelHost();
   const sidebarCollapsed = shellLayout.sidebar === "rail";
 
   const handleSidebarResize = useCallback(
@@ -349,7 +367,7 @@ export function Layout({ children }: LayoutProps) {
         aria-label={t("navigation.openSidebar")}
         aria-expanded={mobileSidebarOpen}
         aria-haspopup="dialog"
-        className="shrink-0 rounded-lg text-muted-foreground"
+        className="shrink-0 rounded-lg text-muted-foreground max-[599.98px]:size-11"
         onClick={() => setMobileSidebarOpen(true)}
       >
         <IconMenu2 size={18} />
@@ -368,7 +386,7 @@ export function Layout({ children }: LayoutProps) {
         <SheetContent
           side="left"
           showClose={false}
-          className="w-[85vw] max-w-80 border-sidebar-border bg-sidebar p-0 text-sidebar-foreground"
+          className="w-[85vw] max-w-[22rem] border-sidebar-border bg-sidebar p-0 text-sidebar-foreground"
           onCloseAutoFocus={(event) => {
             if (openSearchAfterSidebarCloseRef.current) {
               event.preventDefault();
@@ -385,16 +403,18 @@ export function Layout({ children }: LayoutProps) {
           <SheetTitle className="sr-only">
             {t("navigation.openSidebar")}
           </SheetTitle>
-          <DocumentSidebar
-            activeDocumentId={activeDocumentId}
-            collapsed={false}
-            onToggleCollapsed={() => setMobileSidebarOpen(false)}
-            onNavigate={() => setMobileSidebarOpen(false)}
-            onOpenSearch={() => {
-              openSearchAfterSidebarCloseRef.current = true;
-              setMobileSidebarOpen(false);
-            }}
-          />
+          <SidebarDrawerContext.Provider value>
+            <DocumentSidebar
+              activeDocumentId={activeDocumentId}
+              collapsed={false}
+              onToggleCollapsed={() => setMobileSidebarOpen(false)}
+              onNavigate={() => setMobileSidebarOpen(false)}
+              onOpenSearch={() => {
+                openSearchAfterSidebarCloseRef.current = true;
+                setMobileSidebarOpen(false);
+              }}
+            />
+          </SidebarDrawerContext.Provider>
         </SheetContent>
       </Sheet>
     );
@@ -471,6 +491,8 @@ export function Layout({ children }: LayoutProps) {
             <AgentSidebar
               position="right"
               forceOverlay={shellLayout.agentPanel === "overlay"}
+              panelHost={panelHost}
+              panelHeadHost={panelHeadHost}
               defaultOpen={false}
               agentPageHref="/settings/agent"
               emptyStateText={t("chat.emptyState")}
@@ -487,16 +509,25 @@ export function Layout({ children }: LayoutProps) {
                   <CreativeContextComposerChip />
                 ) : undefined
               }
+              composerHeaderSlot={
+                activeDocumentId ? (
+                  <AgentContextLine documentId={activeDocumentId} />
+                ) : undefined
+              }
+              hiddenComposerContextItemKeys={
+                activeDocumentId ? HIDDEN_COMPOSER_CONTEXT_KEYS : undefined
+              }
             >
               <ContentLayoutContext.Provider value={shellLayout}>
-                <ContentUtilityRailContext.Provider value={holdUtilityRail}>
+                <AgentPanelHostProvider value={agentPanelHost}>
                   {page}
-                </ContentUtilityRailContext.Provider>
+                </AgentPanelHostProvider>
               </ContentLayoutContext.Provider>
             </AgentSidebar>
           </>
         )}
       </div>
+      <GitHubLinkDialogHost />
     </HeaderActionsProvider>
   );
 }

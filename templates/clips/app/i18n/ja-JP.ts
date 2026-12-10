@@ -1,6 +1,31 @@
 const messages = {
+  composerSources: {
+    reference: "録画を参照…",
+    group: "録画",
+    authentication: "参照を追加するにはログインしてください。",
+    invalid: "送信する前に有効な参照を選択してください。",
+    unavailable:
+      "選択した参照は利用できなくなりました。削除するか、もう一度選択してください。",
+  },
   meetingAsk: {
     resizeOrDismissAnswers: "回答欄のサイズを変更、または閉じる",
+  },
+  meetingBrowserConfirmation:
+    "Clips はこのブラウザのマイク使用を検出しましたが、会議中のタブを特定できません。",
+  meetingReplacement: {
+    title: "会議メモの確認が必要です",
+    description:
+      "前の会議のメモを保存できませんでした。この会議を開始する前にコピーしてください。",
+    copyAndStart: "メモをコピーして開始",
+    actionFailed: "会議の復旧を続行できませんでした。もう一度お試しください。",
+  },
+  quitRecovery: {
+    title: "会議の終了処理中です",
+    body: "Clips は会議を停止して保存する処理を完了していません。今終了すると、最新の文字起こしが失われる可能性があります。",
+    keepOpen: "Clips を開いたままにする",
+    quitAnyway: "終了する",
+    actionFailed:
+      "Clips の終了時の復旧状態を更新できませんでした。もう一度お試しください。",
   },
   lookbackContext: {
     includeLast: "直前を含める",
@@ -223,7 +248,7 @@ const messages = {
     newFolder: "新規フォルダ",
     noSpaces: "チームの Clips をひとつの場所にまとめましょう",
     noSpacesAdminCta: "組織の管理者に最初のスペース作成を依頼してください。",
-    desktopCta: "デスクトップアプリを入手",
+    desktopCta: "Agent-Native デスクトップアプリ",
     desktopTitle: "Clips デスクトップアプリを入手しましょう。",
     desktopBody:
       "メニューバー、グローバルショートカット、自動更新から録画できます。",
@@ -293,6 +318,48 @@ const messages = {
     clipsRestoreFailed: "{{count}} 件のクリップを復元できませんでした",
     clipsPermanentlyDeleted: "{{count}} 件のクリップを完全に削除しました",
     clipsDeleteFailed: "{{count}} 件のクリップを削除できませんでした",
+    deletedMediaPending:
+      "Clips から動画を削除しました。削除の確認を実行中です。",
+    deletedMediaBlocked:
+      "Clips から動画を削除しました。ファイルの削除を確認できませんでした。",
+    deletedMediaRetained:
+      "録画を削除しました。他の録画で使用中のメディアファイルは残しました。",
+    clipsDeletedMediaPending:
+      "Clips から削除した動画：{{count}} 件。削除の確認を実行中です。",
+    clipsDeletedMediaBlocked:
+      "Clips から削除した動画：{{count}} 件。ファイルの削除を確認できませんでした。",
+    clipsDeletedMediaRetained:
+      "削除した録画：{{count}} 件。他の録画で使用中のメディアファイルは残しました。",
+    deletedMediaFinalizing:
+      "Clips から動画を削除しました。ストレージ使用量の更新を再試行する必要があります。",
+    clipsDeletedMediaFinalizing:
+      "Clips から削除した動画：{{count}} 件。ストレージ使用量の更新を再試行する必要があります。",
+    mediaCleanupFinalizing: "ストレージ使用量の更新を再試行する必要があります",
+    mediaCleanupFinalizingHelp:
+      "ファイル削除の確認は終わりましたが、この動画がまだストレージ上限に算入されている可能性があります。使用量の更新を再試行して、ストレージ合計を更新してください。",
+    mediaCleanupListLabel: "メディアの削除",
+    mediaCleanupPending: "削除の確認を実行中",
+    mediaCleanupPendingHelp:
+      "Clips はバックグラウンドで確認を続けます。このページを離れて、ゴミ箱で更新を確認できます。",
+    mediaCleanupBlocked: "動画ファイルの削除を確認できませんでした",
+    mediaCleanupBlockedHelp:
+      "保存された動画ファイルが残っている可能性があります。「削除を再試行」で再度試行します。このページを離れて、ゴミ箱で結果を確認できます。",
+    mediaCleanupReconnect:
+      "削除した録画のメディアファイルを削除するには、ストレージを再接続してください",
+    mediaCleanupRetained:
+      "削除した録画の共有メディアファイルは、他の録画で使用されている間は保持されます",
+    mediaCleanupHelp: "詳細",
+    mediaCleanupRetryFiles: "削除を再試行",
+    mediaCleanupRetryingFiles: "動画ファイルの削除を再試行しています",
+    mediaCleanupRetryUsage: "使用量の更新を再試行",
+    mediaCleanupRetryingUsage: "ストレージ使用量の更新を再試行しています",
+    mediaCleanupRemoved: "メディアファイルを削除しました",
+    mediaCleanupUsageUpdated: "ストレージ使用量を更新しました",
+    mediaCleanupStillBlocked: "動画ファイルの削除をまだ確認できません",
+    mediaCleanupStillFinalizing: "ストレージ使用量の更新はまだ再試行が必要です",
+    mediaCleanupRetryFailed:
+      "再試行を開始できませんでした。もう一度お試しください。",
+    mediaCleanupLoadFailed: "メディアの削除状況を読み込めませんでした",
   },
   recordingRoute: {
     pageTitle: "クリップ録画 · Clips",
@@ -309,6 +376,17 @@ const messages = {
     noAccess: "このクリップにアクセスできない可能性があります。",
     backToLibrary: "ライブラリに戻る",
     sharedWithYou: "あなたと共有",
+    motionCaptureRequested: "モーションキャプチャをリクエスト済み",
+    captureTrackReported: "トラック報告: {{fps}} fps",
+    captureRateMeasured: "測定値: {{fps}} fps",
+    captureRateUnverified: "フレームレート未検証",
+    captureMarkers: "キャプチャマーカー",
+    captureMarkerActionIntent: "操作の意図",
+    captureMarkerObservedEndpoint: "観測された結果",
+    captureMarkerNote: "メモ",
+    captureMarkerUnmapped: "未割り当て",
+    captureMarkerUncertainty: "±{{milliseconds}} ms",
+    seekToCaptureMarker: "{{timestamp}} の「{{label}}」に移動",
     storageStillDisconnected: "ストレージがまだ接続されていません",
     finishBuilderOrS3:
       "Builder.io ストレージを使用するか、S3 互換ストレージを設定してから再試行してください。",
@@ -328,6 +406,8 @@ const messages = {
     fillerCompleted: "フィラーワードの削除が完了しました",
     workflowReady: "ワークフローの準備ができました",
     workflowFailed: "ワークフローの生成に失敗しました",
+    workflowCancelled: "ワークフローの生成をキャンセルしました",
+    workflowTimedOut: "ワークフローの生成がタイムアウトしました",
     transcriptionCompleted: "文字起こしが完了しました",
     transcriptNotReady: "トランスクリプトはまだ準備ができていません",
     tryAfterTranscription: "文字起こしが完了してからもう一度お試しください。",
@@ -341,6 +421,8 @@ const messages = {
     fillerQueued: "フィラーワードを削除中…",
     silenceQueued: "無音部分を削除中…",
     workflowQueued: "ワークフローを生成中…",
+    workflowStillGenerating: "ワークフローを引き続き生成中…",
+    workflowTakingLonger: "通常より時間がかかっています…",
     pageTitle: "クリップ録画・Clips",
     loomMissingUrl: "この Loom 録音にはソース URL がありません。",
     finalizeFailed: "ファイナライズに失敗しました ({{status}})",
@@ -443,47 +525,13 @@ const messages = {
     passwordProtected: "このクリップはパスワードで保護されています",
     linkExpired: "リンクの有効期限が切れました",
     linkExpiredMessage: "作成者はこの共有リンクに有効期限を設定しました。",
-    privateClip: "非公開クリップ",
-    privateClipMessage:
-      "このクリップは非公開です。アクセスをリクエストすると、所有者に通知されます。",
-    privateClipSignedOutMessage:
-      "このクリップは非公開です。サインインするか、メールアドレスを入力してアクセスをリクエストしてください。",
-    requestAccess: "アクセスをリクエスト",
-    requestAccessDialogTitle: "アクセスをリクエスト",
-    requestAccessDialogDescription:
-      "このクリップを共有するときに、所有者があなたを確認する方法を選択してください。",
-    requestAccessSignIn: "サインインまたは登録",
-    requestAccessOr: "または",
-    requestAccessEmailLabel: "メールアドレス",
-    requestAccessEmailPlaceholder: "you@example.com",
-    requestAccessEmailHint:
-      "アクセスが許可されたら、このメールアドレスでサインインしてクリップを表示します。",
-    requestAccessWithEmail: "メールでリクエスト",
-    requestAccessEmailRequired: "有効なメールアドレスを入力してください。",
-    requestingAccess: "アクセスをリクエスト中...",
-    accessRequested: "アクセスをリクエストしました",
-    accessRequestSent: "クリップの所有者に通知しました。",
-    accessRequestSentWithEmail:
-      "所有者に、このクリップを {{email}} と共有するよう依頼しました。",
-    accessRequestFailed:
-      "アクセスをリクエストできませんでした。もう一度お試しください。",
-    accessApprovalTitle: "アクセスを許可しました",
-    accessApprovalAlreadyTitle: "アクセスはすでに許可されています",
-    accessApprovalMessage:
-      "{{email}} はこのクリップを閲覧できるようになりました。",
-    accessApprovalAlreadyMessage:
-      "{{email}} はすでにこのクリップにアクセスできます。",
-    accessApprovalErrorTitle: "アクセスを許可できませんでした",
-    accessApprovalInvalid: "このアクセスリクエストは無効か、期限切れです。",
-    accessApprovalSignInTitle: "アクセスを許可するにはサインインしてください",
-    accessApprovalSignInMessage:
-      "このリクエストを承認するには、クリップの所有者または管理者としてサインインしてください。",
-    accessApprovalOpenClip: "クリップを開く",
-    accessApprovalSignIn: "サインイン",
-    accessApprovalLoading: "アクセスを許可しています...",
     clipUnavailable: "クリップが使用できません",
-    clipUnavailableMessage:
-      "この録音は公開されていないか、リンクが無効です。自分のクリップの場合は、サインインしてアクセスを確認してください。",
+    clipUnavailableMessage: "このクリップは現在表示できません。",
+    clipNoAccess: "このクリップへのアクセス権がありません",
+    clipMissing: "このクリップは存在しません",
+    clipInTrash: "このクリップはゴミ箱にあります",
+    clipInTrashAskOwner: "オーナーに復元を依頼してください。",
+    goToLibrary: "マイライブラリへ",
     signIn: "ログイン",
     somethingWentWrong: "何か問題が発生しました",
     pleaseTryAgain: "もう一度試してください。",
@@ -553,6 +601,8 @@ const messages = {
     them: "彼ら",
     me: "自分",
     regeneratingNotes: "要約を再生成中",
+    notesAlreadyGenerating:
+      "要約はすでに生成中です。完了するとここに表示されます。",
     meetingRemoved: "会議が削除されました",
     couldNotRemoveMeeting: "会議を削除できませんでした",
     couldNotLoadMeeting: "この会議を読み込めませんでした。",
@@ -578,8 +628,21 @@ const messages = {
     desktopHint:
       "メモを開始するには、メニューバーから Clips Desktop を開いて Start Meeting Notes を選ぶか、リマインダーが表示されたら Start notes をクリックします。Clips はマイクとシステム音声を取り込み、ここに文字起こしを書き込みます。",
     getDesktopApp: "デスクトップアプリを入手",
+    earlierAudioAdded_one: "開始前の {{count}} 分を追加しました",
+    earlierAudioAdded_other: "開始前の {{count}} 分を追加しました",
+    earlierAudioUnreadable:
+      "この文字起こしに開始前の音声が含まれているか確認できませんでした",
+    removeEarlierAudioTitle: "開始前の音声を削除しますか?",
+    removeEarlierAudioDescription:
+      "文字起こしから削除し、要約、アクションアイテム、クリップの説明を作り直します。説明をご自身で書いた場合も作り直されます。自動生成タイトルも作り直されますが、ご自身で選んだタイトルはそのまま残ります。チャプターも削除されます。",
+    couldNotRemoveEarlierAudio: "開始前の音声を削除できませんでした",
     generateNotesFailed:
       "要約を生成できませんでした。もう一度やり直してください。",
+    notesSetupTitle: "要約を生成するには Builder.io を接続してください",
+    notesSetupDescription:
+      "Clips は Builder.io を使って文字起こしから要約とアクションアイテムを作成します。無料クレジットが含まれています。",
+    notesBuilderFailed:
+      "Builder.io は接続されていますが、要約が返されませんでした。もう一度お試しください。",
     attendee_one: "{{count}} 出席者",
     attendee_other: "{{count}} 出席者",
     joinCall: "通話に参加する",
@@ -630,6 +693,10 @@ const messages = {
     noMatches: "一致はありません。",
     noTranscript: "まだトランスクリプトはありません。",
     noTranscriptCaptured: "記録はキャプチャされませんでした。",
+    unreadableDescription:
+      "保存されている文字起こしが破損しています。再生成すると、クリップの音声から新しい文字起こしが作成されます。",
+    partialTranscript:
+      "一部のみの文字起こし: 録画が途中で途切れたため、欠けている部分があるかもしれません。",
     backupFailed:
       "ローカルで音声がキャプチャされておらず、バックアップの文字起こしが完了していません。再試行するか、マイクと音声の許可を確認してください。",
     backupNotSetup:
@@ -677,6 +744,14 @@ const messages = {
     errorOutOfOrder: "{{line}} 行目: この時刻は直前の時刻より前です。",
     errorPastEnd: "{{line}} 行目: この時刻は動画の終了より後です。",
   },
+  transcriptHistory: {
+    title: "以前のトランスクリプト",
+    automatic: "自動",
+    restore: "復元",
+    restored: "トランスクリプトを復元しました",
+    restoreFailed: "トランスクリプトを復元できませんでした",
+    undo: "元に戻す",
+  },
   thumbnailPicker: {
     failedCapture: "フレームのキャプチャに失敗しました",
     failedGif: "GIF の生成に失敗しました - より短い範囲を試してください",
@@ -704,6 +779,10 @@ const messages = {
     saveThumbnail: "サムネイルを保存",
   },
   shareDialog: {
+    enterPassword: "パスワードを入力",
+    showPassword: "パスワードを表示",
+    hidePassword: "パスワードを非表示",
+    copyPassword: "パスワードをコピー",
     redactionsPendingTitle: "共有前にマスキングを適用",
     redactionsPendingBody:
       "未適用のマスキング: {{count}} 件。共有前にエディターで適用してください。動画には元の内容が残っています。",
@@ -729,7 +808,7 @@ const messages = {
     openInCodex: "Codex で開く",
     copyAgentPrompt: "エージェント用プロンプトをコピー",
     agentPrompt:
-      "このClipsエージェントコンテキストURLを読み取ってください: {{agentContextUrl}}。apis.transcriptから完全なトランスクリプトを読み、動画を確認するためrecommendedFrames[].url（またはatMsを指定したapis.frame.urlTemplate）を画像として取得します。idとagent_accessは指定されたとおり保持してください。エラー時はJSON応答のfailureKind、error、nextStepを確認します。failureKind=accessなら、このリンクではアクセスできないと説明し、非公開クリップでは所有者にClipsの共有メニューで{{shareWithAgents}}を選び、生成されたリンクを送ってもらいます。failureKind=mediaでトランスクリプトが読める場合は、保存されたメディアを取得できなかったと説明します。別のリンクでは解決しません。failureKind=processingならnextStepに従います。これはメディアが欠落している、またはリンクが無効であることを意味しません。failureKind=expiredなら、所有者に共有メニューでクリップの有効期限を延長または解除して保存し、その後{{shareWithAgents}}を選んで新しいリンクを送ってもらいます。バグ報告ではbrowserDiagnosticsがあれば確認してください。",
+      "このClipsエージェントコンテキストURLを読み取ってください: {{agentContextUrl}}。apis.transcriptから完全なトランスクリプトを読み、動画を確認するためrecommendedFrames[].url（またはatMsを指定したapis.frame.urlTemplate）を画像として取得します。idとagent_accessは指定されたとおり保持してください。エラー時はJSON応答のfailureKind、error、nextStepを確認します。failureKind=accessなら、このリンクではアクセスできないと説明し、非公開クリップでは所有者にClipsの共有メニューで{{shareWithAgents}}を選び、生成されたリンクを送ってもらいます。failureKind=mediaでトランスクリプトが読める場合は、保存されたメディアを取得できなかったと説明します。別のリンクでは解決しません。failureKind=processingならnextStepに従います。これはメディアが欠落している、またはリンクが無効であることを意味しません。failureKind=expiredなら、所有者に共有メニューでクリップの有効期限を延長または解除して保存し、その後{{shareWithAgents}}を選んで新しいリンクを送ってもらいます。バグ報告ではbrowserDiagnosticsがあれば確認してください。フレームのURLを画像として開けない場合は、利用可能であれば、このコンテキストURLの録画IDを指定してClipsのget-recording-framesツールを呼び出してください。利用できない場合は、{{connectUrl}} でClipsを接続するとフレームを確認できるようになると、ユーザーに伝えてください。",
     agentTokenDescription:
       "このクリップは非公開のため、エージェント用の一時的な読み取り専用リンクです。2 時間で期限切れになります。",
     agentPublicDescription:
@@ -744,12 +823,16 @@ const messages = {
     chooseFile: "ファイルを選択してください",
     remove: "取り除く",
     downloadMp4: "ダウンロード",
-    embedsNeedPublic: "埋め込みにはパブリッククリップが必要です",
-    embedPublicDescription:
-      "このクリップは現在 {{visibility}} です。埋め込まれた iframe は匿名で読み込まれるため、視聴者が視聴できるようにクリップを公開する必要があります。",
-    makingPublic: "公開中…",
-    makePublic: "公開する",
     askOwnerPublic: "所有者に公開するよう依頼してください。",
+    advanced: "詳細",
+    passwordSet: "パスワード設定済み",
+    noPassword: "パスワードなし",
+    linkExpires: "リンクの有効期限",
+    expiresOn: "{{date}} に期限切れ",
+    neverExpires: "期限なし",
+    embedNeedsLinkAccess:
+      "埋め込みプレーヤーはサインインなしで読み込まれるため、リンクを知っている全員が閲覧できる場合にのみ再生されます。",
+    changeGeneralAccess: "一般的なアクセスを変更",
     responsive: "レスポンシブ (16:9)",
     fixedSize: "固定サイズ",
     embedIframeTitle: "Clips動画",
@@ -868,36 +951,10 @@ const messages = {
     saved: "保存済み",
   },
   downloadRoute: {
-    pageTitle: "ダウンロード",
-    description:
-      "システムトレイから画面を録画します。macOS、Windows、Linux 向けの自動更新デスクトップアプリです。",
-    macSublabel: "ユニバーサル (Apple Silicon + Intel)",
-    windowsSublabel: "64 ビット MSI インストーラー",
-    downloadFor: "翻訳済み: Download for {{platform}}",
-    downloadStarted: "ダウンロードを開始しました",
-    downloadAgain: "うまくいきませんでしたか？もう一度ダウンロード",
-    alsoFor: "{{platform}}でもご利用いただけます",
+    pageTitle: "Agent-Native デスクトップアプリをダウンロード",
+    downloadFor: "{{platform}} 用をダウンロード",
     backToLibrary: "ライブラリに戻る",
-    clipsDesktop: "Clips をダウンロード",
-    stable: "安定版",
-    nightly: "Nightly",
-    allPlatforms: "すべてのプラットフォーム",
-    releaseChannel: "リリースチャンネル",
-    switchToNightly: "Nightly ビルドに切り替え",
-    switchToStable: "安定版ビルドに切り替え",
-    retry: "再試行",
-    mountError:
-      "Clips のワークスペース内のパスを特定できませんでした。ワークスペース管理者にアプリのマウント設定を確認してもらってください。",
-    heroDescription:
-      "画面、カメラ、画面+カメラのメニューバーレコーダー。ワンクリックで開始、ドラッグ可能なカメラバブル、停止時のインスタント共有リンク。",
-    versionReleased: "バージョン {{version}} — リリースされた {{date}}",
-    version: "バージョン{{version}}",
-    manifestError:
-      "リリース マニフェストを読み込めませんでした。もう一度お試しください。",
-    loadingRelease: "最新リリースを読み込んでいます…",
     chromeTitle: "ブラウザログ用のChrome拡張子",
-    chromeDescription:
-      "録画と編集されたコンソールが必要な場合、および起動元のタブから診断/フェッチ/XHR 診断が必要な場合は、この拡張機能を使用します。デスクトップ アプリは今でも最もスムーズな日常のレコーダーです。",
     installChrome: "Chrome拡張機能をインストールする",
     chromePending: "Chrome Web Store URL 保留中",
   },
@@ -947,8 +1004,8 @@ const messages = {
     labMeetings: "会議と文字起こし",
     labMeetingsDescription:
       "会議の自動キャプチャと文字起こしをお試しください。",
-    labWisprFlow: "音声入力",
-    labWisprFlowDescription:
+    labVoiceDictation: "音声入力",
+    labVoiceDictationDescription:
       "Clips Desktop の音声入力を表示または非表示にします。",
     labLookbackContext: "以前の画面時間を含める",
     labLookbackContextDescription:
@@ -1072,6 +1129,7 @@ const messages = {
     visibilityDescription:
       "あなたが作成する録画に適用されます。録画ごとに変更できます。",
     useOrgDefault: "{{org}} のデフォルトを使用 ({{visibility}})",
+    enforceOrgDefault: "メンバーが独自のデフォルトを設定できないようにする",
     useDefault: "デフォルトを使用 ({{visibility}})",
     transcriptExport: "文字起こしのエクスポート",
     logoDescription: "共有メールと公開クリップページに表示されます。",
@@ -1086,6 +1144,11 @@ const messages = {
     reconnect: "再接続",
     connectedAs: "{{account}} として接続中",
     needsReconnect: "{{account}} の再接続が必要です。",
+    calendarsDescription:
+      "Clips はオンにしたカレンダーのミーティングを表示します。",
+    mainCalendar: "メインカレンダー",
+    showCalendar: "{{calendar}} のミーティングを表示",
+    calendarsLoadFailed: "このアカウントのカレンダーを読み込めませんでした。",
     disconnectFailed: "カレンダーの接続を解除できませんでした。",
     disconnectCalendarDescription:
       "Clips は {{account}} の今後のミーティングの同期を停止します。",
@@ -1191,6 +1254,42 @@ const messages = {
     trackInDashboard: "ダッシュボードで追跡",
     chooseDashboardAction: "ダッシュボードを選択",
   },
+  libraryFilters: {
+    source: "追加元",
+    sourceShort: "追加元",
+    sourceClips: "Clips で録画",
+    sourceContent: "Content のページからアップロード",
+    sourceAll: "すべての追加元",
+    madeBy: "作成者",
+    madeByPerson: "人",
+    madeByAgent: "エージェント",
+    created: "作成日",
+    sharing: "共有",
+    sharingPrivate: "非公開",
+    sharingOrg: "組織",
+    sharingPublic: "公開",
+    sharingShared: "誰かと共有済み",
+    sharingNotShared: "誰とも共有していない",
+    length: "長さ",
+    lengthUnder1m: "1 分未満",
+    length1To5m: "1〜5 分",
+    length5To20m: "5〜20 分",
+    lengthOver20m: "20 分超",
+    tag: "タグ",
+    tagOne: "タグ",
+    tagOther: "タグ",
+    transcript: "文字起こし",
+    transcriptYes: "文字起こしあり",
+    transcriptNo: "文字起こしなし",
+    matchCount_one: "{{count}} 件のクリップが一致",
+    matchCount_other: "{{count}} 件のクリップが一致",
+    showingWhere: "次の条件に合うクリップを表示",
+    emptyTitle: "これらのフィルターに一致するクリップはありません",
+    emptyBody:
+      "フィルターを変更またはクリアすると、ほかのクリップが表示されます。",
+    showAll: "すべての追加元のクリップを表示",
+    clear: "フィルターをクリア",
+  },
   libraryGrid: {
     spaceRoot: "スペースのルート",
     libraryRoot: "ライブラリのルート",
@@ -1244,6 +1343,8 @@ const messages = {
     connectStorage:
       "録画を結合する前に Builder.io ストレージ（無料プランのストレージと AI）または S3 互換ストレージを使用してください。",
     created: "結合録画を作成しました",
+    timeout:
+      "録画の結合がタイムアウトしました。録画を短くするか、もう一度お試しください。",
     failed: "録画の結合に失敗しました",
     noOtherRecordings: "他に利用できる録画はありません。",
     combineOrder: "結合順序",
@@ -1308,6 +1409,21 @@ const messages = {
     unresolve: "再開",
     delete: "削除",
     moreActions: "{{author}}のコメントのその他の操作",
+    addEmoji: "絵文字を追加",
+    mention: "メンションする",
+    noMatchingMembers: "一致する組織メンバーはいません。",
+    format: {
+      toolbar: "書式",
+      bold: "太字",
+      italic: "斜体",
+      strike: "取り消し線",
+      code: "コード",
+      link: "リンク",
+      linkField: "リンクのアドレス",
+      linkPlaceholder: "リンクを貼り付け",
+      applyLink: "リンクを適用",
+      removeLink: "リンクを削除",
+    },
   },
   shareMeeting: {
     pageTitle: "会議メモ · Clips",
@@ -1321,12 +1437,13 @@ const messages = {
     actionItems: "アクション項目",
     sharedContent: "共有コンテンツ",
     summaryIncluded: "要約、重要ポイント、アクション項目",
-    includeTranscript: "完全な文字起こしを含める",
-    includeTranscriptDescription:
-      "この会議にアクセスできるすべてのユーザーが、文字起こし全文を閲覧できます。",
     transcriptUnavailable: "文字起こしはまだ準備できていません。",
-    agentLinkDescription:
-      "この一時リンクを使うと、会議メモを公開せずにエージェントが読めます。2時間後に期限切れになります。",
+    transcriptOnShareLink: "共有リンクに文字起こしを表示",
+    transcriptOnShareLinkDescription:
+      "招待したユーザーは Clips で常に文字起こしを確認できます。",
+    linkShowsTranscript: "リンクに文字起こしを含む",
+    linkShowsNotesOnly: "リンクはメモのみ表示",
+    copyAgentLink: "エージェント用リンクをコピー",
     transcript: "文字起こし",
     copyTranscript: "文字起こしをコピー",
     transcriptCopied: "文字起こしをコピーしました",
@@ -1377,6 +1494,15 @@ const messages = {
     playClip: "クリップを再生",
     unsupportedFormat:
       "このブラウザではこの動画を再生できません。Chrome、Edge、Firefoxでリンクを開いてみてください。",
+    youtubeLoading: "YouTube プレーヤーを読み込み中",
+    youtubeUnavailable: "この YouTube 動画は非公開か、削除されています。",
+    youtubeEmbedBlocked:
+      "この動画の所有者は YouTube 以外での再生を許可していません。",
+    youtubeInvalid: "この YouTube リンクは再生できる動画を指していません。",
+    youtubePlaybackFailed: "YouTube はここでこの動画を再生できませんでした。",
+    youtubeApiUnavailable:
+      "YouTube プレーヤーを読み込めませんでした。接続やコンテンツブロッカーを確認してから、再読み込みしてください。",
+    watchOnYouTube: "YouTube で見る",
   },
   searchBar: {
     placeholder: "録画を検索…",
@@ -1442,6 +1568,7 @@ const messages = {
   transcriptBubbles: {
     listening: "聞き取り中…",
     noTranscript: "文字起こしはまだありません。",
+    unreadable: "この文字起こしを読み込めませんでした。",
     liveTranscriptDescription:
       "ノートが始まるとライブ文字起こしがここに表示されます。",
     me: "自分",
@@ -1603,6 +1730,9 @@ const messages = {
     disconnected: "マイクが切断されました。",
   },
   storageSetup: {
+    builderStorageOffer:
+      "Builder.io の無料プランには動画ストレージが含まれ、ワンクリックで設定できます。",
+    customKeys: "カスタムキー",
     builderConnectPopupError:
       "Builder.io を開けませんでした。このアプリがチャットに埋め込まれている場合はブラウザーのタブで開き、それ以外の場合はもう一度お試しください。",
     builderConnectError:
@@ -1623,8 +1753,7 @@ const messages = {
       "Builder.io ストレージの準備ができていることを確認できませんでした。もう一度お試しください。",
     builderConnected: "Builder.io 接続済み",
     waitingForBuilder: "Builder を待機中...",
-    description:
-      "録画した動画を Builder.io または S3 互換ストレージに保存します。Builder.io には無料のホスティングと AI クレジットが含まれています。",
+    description: "録画した動画の保存先を選びます。",
     createBuilderAccount: "Builder.io を使う",
     signInWithBuilderAccount: "Builder.io アカウントでサインイン",
     free: "無料",
@@ -1640,28 +1769,43 @@ const messages = {
     chromeDescription: "Chrome 拡張機能でブラウザのタブをキャプチャします。",
     chromePendingDescription:
       "Browser logs option is ready, pending the Chrome Web Store URL. (ローカライズ済み)",
-    desktopTitle: "Desktop app (ローカライズ済み)",
-    desktopDescription: "グローバルショートカットとシステム音声で録画します。",
+    desktopTitle: "Agent-Native デスクトップアプリ",
     openDesktopApp: "Open desktop app (ローカライズ済み)",
   },
   editableTitle: {
-    untitled: "Untitled Clip (ローカライズ済み)",
+    untitled: "無題のクリップ",
     renameFailed: "Failed to rename clip (ローカライズ済み)",
     emptyTitle: "Title cannot be empty (ローカライズ済み)",
-    generatingTitle: "Generating title (ローカライズ済み)",
+    generatingTitle: "タイトルの生成",
     placeholder: "Clip title (ローカライズ済み)",
     editLabel: "Edit clip title (ローカライズ済み)",
   },
+  chapterList: {
+    add: "チャプターを追加",
+    editLabel: "チャプターを編集",
+    placeholder: "0:00 はじめに\n1:30 次のセクション",
+    errorLineShape:
+      "{{line}} 行目: 時間の後にタイトルを入力してください（例: 「0:48 メモの日付を保存」）。",
+    errorBadTime:
+      "{{line}} 行目: 「{{value}}」は 0:48 のような時間ではありません。",
+    errorDuplicate: "{{line}} 行目: {{value}} にはすでにチャプターがあります。",
+    errorPastEnd: "{{line}} 行目: {{value}} はクリップの終わりより後です。",
+    changedWhileEditing:
+      "編集中にチャプターが変更されました。行を確認してから、もう一度保存すると置き換わります。",
+  },
   chapters: {
-    title: "Chapters (ローカライズ済み)",
-    addHere: "Add here (ローカライズ済み)",
-    empty: "No chapters yet. (ローカライズ済み)",
-    remove: "Remove chapter (ローカライズ済み)",
-    saveFailed: "Failed to save chapters (ローカライズ済み)",
-    duplicateAtPoint:
-      "A chapter already exists at this point (ローカライズ済み)",
-    defaultTitle: "Chapter {{count}} (ローカライズ済み)",
-    seekTo: "Seek to {{time}} (ローカライズ済み)",
+    title: "チャプター",
+    addHere: "ここに追加",
+    empty: "チャプターはまだありません。",
+    remove: "チャプターを削除",
+    saveFailed: "チャプターを保存できませんでした",
+    changedElsewhere:
+      "チャプターが別の場所で変更されたため、最後の変更は保存されませんでした。",
+    unreadable:
+      "保存済みのチャプターの一部を読み取れないため、ここでは変更を保存できません。エージェントにチャプターの置き換えを依頼してください。",
+    duplicateAtPoint: "この位置にはすでにチャプターがあります",
+    defaultTitle: "チャプター {{count}}",
+    seekTo: "{{time}} に移動",
   },
   editorToolbar: {
     undoTooltip: "Undo (Cmd/Ctrl+Z) (ローカライズ済み)",
@@ -1769,6 +1913,7 @@ const messages = {
       "Fix camera access or switch to Screen mode before recording. (ローカライズ済み)",
     captureSource: "Capture source (ローカライズ済み)",
     selectedSurface: "{{surface}} selected (ローカライズ済み)",
+    captureFrameRate: "キャプチャのフレームレート",
     change: "Change (ローカライズ済み)",
     audioAndCamera: "Audio & camera (ローカライズ済み)",
     audio: "Audio (ローカライズ済み)",
@@ -1790,7 +1935,7 @@ const messages = {
     unmuteMicrophone: "ミュートを解除",
     uploadVideo: "Upload video (ローカライズ済み)",
     takeScreenshot: "スクリーンショットを撮る",
-    importLoom: "Import Loom (ローカライズ済み)",
+    importLoom: "動画をインポート",
     importing: "Importing... (ローカライズ済み)",
     import: "Import (ローカライズ済み)",
     recordNew: "新規録画",
@@ -1918,6 +2063,7 @@ const messages = {
   recordRoute: {
     freeClipsLeft_one: "無料クリップの残り {{count}} 本",
     freeClipsLeft_other: "無料クリップの残り {{count}} 本",
+    activateBuilder: "Builder.io を有効にする",
     hostedClipsExhaustedTitle: "Builder.io に無料で接続して録画を続ける",
     hostedClipsExhaustedDescription:
       "無料のホスト録画枠を使い切りました。Builder.io ストレージに接続すると、ライブラリへのクリップ保存を続けられます。",
@@ -1931,6 +2077,10 @@ const messages = {
     uploadFailedAtChunk:
       "Upload failed at chunk {{chunk}}/{{total}}: {{message}} (ローカライズ済み)",
     couldNotStartRecording: "Could not start recording (ローカライズ済み)",
+    intakeStorageUnavailable:
+      "このリンクで録画するには、リンクの所有者が動画ストレージを接続する必要があります。所有者に依頼してから、もう一度お試しください。",
+    streamingStorageUnavailable:
+      "現在のストレージは Clips に必要な再開可能なアップロードに対応していません。互換性のあるプロバイダーを設定するか、ワークスペースのオーナーまたは管理者に依頼してから、新しい録画を開始してください。",
     couldNotStartRecorder: "Could not start recorder (ローカライズ済み)",
     openSettings: "Open settings (ローカライズ済み)",
     openedRecorderInNewTab: "Opened recorder in a new tab (ローカライズ済み)",
@@ -1941,6 +2091,8 @@ const messages = {
       "Storage needed to finish Loom import (ローカライズ済み)",
     loomImported: "Loom imported (ローカライズ済み)",
     couldNotImportLoom: "この Loom をインポートできませんでした。",
+    youtubeImported: "YouTube 動画を追加しました",
+    couldNotImportVideo: "この動画をインポートできませんでした。",
     recordingReadyToUpload: "Recording is ready to upload (ローカライズ済み)",
     recordingSaved: "Recording saved (ローカライズ済み)",
     linkCopied: "リンクをコピーしました",
@@ -1962,6 +2114,8 @@ const messages = {
     sessionExpired: "Session expired (ローカライズ済み)",
     sessionExpiredDescription:
       "Your login session has expired. Log in again to start recording. (ローカライズ済み)",
+    accountMismatch:
+      "録画の準備を始めた後に、ログイン中のアカウントが変わりました。最初に使用していたアカウントに戻って、もう一度お試しください。",
     logIn: "Log in (ローカライズ済み)",
     betterInDesktop: "Better in the desktop app (ローカライズ済み)",
     desktopAppDescription:
@@ -1975,8 +2129,8 @@ const messages = {
     openRecorderInTab: "Open recorder in tab (ローカライズ済み)",
     retryUpload: "アップロードを再試行",
     tryAgain: "もう一度試す",
-    storageConnectedReopeningRecorder:
-      "ストレージに接続しました。レコーダーを再度開いています...",
+    storageConnectedRecorderReady:
+      "ストレージに接続しました。準備ができたら、新しい録画を開始してください。",
     connectStorageToFinish:
       "次の画面で Builder.io ストレージ（無料プランのストレージと AI）を使用するか、S3 互換ストレージを設定してください。Clips が保存を完了します。",
     connectStorageToRetryLoom:
@@ -2044,12 +2198,12 @@ const messages = {
       "この録画はまだ処理中のため、Clips はコピーをここに残しました。完了を待つか、もう一度アップロードしてください。",
   },
   importRoute: {
-    pageTitle: "Loom をインポート — Clips",
-    title: "Loom をインポート",
+    pageTitle: "動画をインポート — Clips",
+    title: "動画をインポート",
     urlPlaceholder: "https://www.loom.com/share/...",
     cta: "インポート",
     helperText:
-      "Loom で特に快適に使えます。他の画面録画や動画ファイルのリンクを貼り付けることもできます。",
+      "Loom と YouTube で特に快適に使えます。他の画面録画や動画ファイルのリンクを貼り付けることもできます。",
     stageFetching: "動画を取り込んでいます…",
     stageUploading: "元の映像をアップロードしています…",
     stageTranscript:
@@ -2097,6 +2251,40 @@ const messages = {
     copy: "コピー",
     copied: "コピーしました",
     copyFailed: "コピーできませんでした",
+    flowStarting: "音声入力を開始しています…",
+    flowFinalizing: "音声入力を完了しています…",
+    flowBusy: "前の音声入力を完了しています…",
+    flowTranscribing: "文字起こし中…",
+    flowCleaning: "テキストを整えています…",
+    flowPasting: "テキストを貼り付けています…",
+    flowSavingHistory: "履歴に保存しています…",
+    flowPasted: "貼り付けました",
+    flowCopied: "クリップボードにコピーしました",
+    flowPastedHistoryFailed: "貼り付けましたが、履歴に保存できませんでした",
+    flowCopiedHistoryFailed: "コピーしましたが、履歴に保存できませんでした",
+    flowHistoryNotSaved: "音声入力を履歴に保存できませんでした",
+    flowPermissionFailed: "マイクの使用が許可されていません",
+    flowMicrophoneUnavailable: "マイクを利用できません",
+    flowProviderFailed: "音声を文字起こしできませんでした",
+    flowMeetingCaptureActive:
+      "文字起こしをする前に、会議の録音を停止してください",
+    flowPasteFailed: "文字起こしを貼り付けできませんでした",
+    flowCancelled: "音声入力をキャンセルしました",
+    flowRetryHistory: "履歴の保存を再試行",
+    flowDismiss: "閉じる",
+    flowTranscriptRecovery: "文字起こしの復元",
+    flowOriginalTranscript: "元の文字起こしを表示",
+    flowCleanupSkipped: "テキストの整理を省略し、元の文章を保持しました",
+    flowBacktrackSkipped: "テキスト編集を省略し、認識した文章を保持しました",
+    flowAppleSpeechParakeetMissing: "Apple Speech · Parakeet は未ダウンロード",
+    flowAppleSpeechParakeetDownloading:
+      "Apple Speech · Parakeet をダウンロード中",
+    flowAppleSpeechParakeetLoading: "Apple Speech · Parakeet を読み込み中",
+    flowAppleSpeechParakeetBusy: "Apple Speech · Parakeet は使用中",
+    flowAppleSpeechParakeetFailed:
+      "Apple Speech · Parakeet を読み込めませんでした",
+    flowCancelDictation: "音声入力をキャンセル",
+    flowCopying: "文字起こしをコピーしています…",
     aiProcessed: "AI処理済み",
     aiCleaned: "AIでクリーンアップ済み",
     original: "オリジナル",
@@ -2234,6 +2422,7 @@ const messages = {
     goHome: "ホームへ移動",
     testMic: "マイクをテスト",
     archivePageTitle: "アーカイブ · Clips",
+    openContentPage: "ページを開く",
     insightsPageTitle: "インサイト · Clips",
     folderPageTitle: "フォルダー · Clips",
     spacePageTitle: "スペース · Clips",

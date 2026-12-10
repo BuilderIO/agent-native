@@ -1,5 +1,5 @@
 import { planDocReconcile } from "@agent-native/toolkit/editor";
-import type { Document } from "@shared/api";
+import type { Document, DocumentUpdateResponse } from "@shared/api";
 import { docToNfm, nfmToDoc } from "@shared/nfm";
 import { getSchema } from "@tiptap/core";
 
@@ -24,6 +24,12 @@ export type DocumentContentBase = {
 export type RebasedDocumentSaveResult =
   | { status: "saved"; document: Document; content: string }
   | { status: "displaced"; document: Document; localDraft: string }
+  | {
+      status: "displaced-preserved";
+      document: Document;
+      localDraft: string;
+      checkpointId?: string | undefined;
+    }
   | { status: "superseded"; document: Document }
   | { status: "abandoned" }
   | {
@@ -44,6 +50,7 @@ export async function saveDocumentWithRebase({
   confirmsWrite = () => true,
   canContinue = () => true,
   owner,
+  onMerge,
 }: {
   base: DocumentContentBase;
   content: string;
@@ -70,6 +77,15 @@ export async function saveDocumentWithRebase({
     canPreferLive: (winner: Document) => boolean;
     confirm: (content: string) => void;
   };
+  /**
+   * Called once the save persists, for each merge of it over a newer body,
+   * with how many of that body's hunks the merge set aside (see
+   * `BaseAwareReconcileResult`). A body whose changes the save already holds
+   * counts with none set aside. A save that ends any other way reports none
+   * of its merges.
+   * For counting: it cannot change the save, even by throwing.
+   */
+  onMerge?: (outcome: { setAside: number }) => void;
 }): Promise<RebasedDocumentSaveResult> {
   let attemptedBase = base;
   let candidate = content;
@@ -90,8 +106,16 @@ export async function saveDocumentWithRebase({
       base: current && !ownsCurrentSnapshot() ? undefined : attemptedBase,
     };
   };
+  const merges: { setAside: number }[] = [];
   const confirmed = (document: Document): RebasedDocumentSaveResult => {
     if (owner && ownsCurrentSnapshot()) owner.confirm(document.content);
+    for (const merge of merges) {
+      try {
+        onMerge?.(merge);
+      } catch {
+        // coercion-ok: counting a merge never changes the save.
+      }
+    }
     return { status: "saved", document, content: document.content };
   };
   for (let attempt = 0; attempt <= 2; attempt++) {
@@ -109,6 +133,25 @@ export async function saveDocumentWithRebase({
       };
     }
     if (!isDocumentUpdateConflict(saved)) {
+      // The server kept the other writer's version of a block this body
+      // changed too, and filed the body in History; nothing of it was saved.
+      const intent: DocumentUpdateResponse["bodyIntentOutcome"] =
+        "bodyIntentOutcome" in saved
+          ? (saved as DocumentUpdateResponse).bodyIntentOutcome
+          : undefined;
+      if (intent?.status === "displaced-preserved") {
+        // An editor that moved past this body has a newer save on the way,
+        // and that save's answer decides what to show.
+        if (owner && !ownsCurrentSnapshot()) {
+          return { status: "superseded", document: saved };
+        }
+        return {
+          status: "displaced-preserved",
+          document: saved,
+          localDraft: candidate,
+          checkpointId: intent.displacedCheckpointId,
+        };
+      }
       return confirmed(saved);
     }
     const winner = saved.document;
@@ -126,28 +169,33 @@ export async function saveDocumentWithRebase({
     try {
       contentSchema ??= getSchema(createVisualEditorExtensions());
       const localDoc = contentSchema.nodeFromJSON(nfmToDoc(candidate));
-      let plan = planDocReconcile(
-        localDoc,
-        contentSchema.nodeFromJSON(nfmToDoc(attemptedBase.content)),
-        contentSchema.nodeFromJSON(nfmToDoc(winner.content)),
+      const baseDoc = contentSchema.nodeFromJSON(
+        nfmToDoc(attemptedBase.content),
       );
+      const winnerDoc = contentSchema.nodeFromJSON(nfmToDoc(winner.content));
+      let plan = planDocReconcile(localDoc, baseDoc, winnerDoc);
       if (
         plan.status === "conflict" &&
         owner &&
         ownsCurrentSnapshot() &&
         owner.canPreferLive(winner)
       ) {
-        plan = planDocReconcile(
-          localDoc,
-          contentSchema.nodeFromJSON(nfmToDoc(attemptedBase.content)),
-          contentSchema.nodeFromJSON(nfmToDoc(winner.content)),
-          { overlapPolicy: "prefer-live" },
-        );
+        plan = planDocReconcile(localDoc, baseDoc, winnerDoc, {
+          overlapPolicy: "prefer-live",
+        });
       } else if (plan.status === "conflict" && owner) {
         if (!ownsCurrentSnapshot()) {
           return { status: "superseded", document: winner };
         }
         return { status: "displaced", document: winner, localDraft: candidate };
+      }
+      // Only a newer body that differs from the base is a merge; one with
+      // the base's body (a title change, say) brings nothing to merge.
+      if (
+        (plan.status === "applied" || plan.status === "noop") &&
+        !winnerDoc.eq(baseDoc)
+      ) {
+        merges.push({ setAside: plan.setAside });
       }
       if (plan.status === "applied") {
         candidate = docToNfm(plan.mergedDoc.toJSON());

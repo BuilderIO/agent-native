@@ -1,12 +1,11 @@
 // @vitest-environment happy-dom
 
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act, createElement, type ComponentType } from "react";
 import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import {
   InteractionStateOverrideIndicator,
@@ -95,9 +94,8 @@ describe("InteractionStatePanel", () => {
 
   it("keeps the trigger visually stable when switching states", () => {
     const defaultMarkup = renderPanel({ activeState: null });
+    // oracle-change: state items are now segmented-control tabs using aria-selected, and trigger styling comes from design-system parts
     const hoverMarkup = renderPanel({ activeState: "hover" });
-    expect(defaultMarkup).toContain("design-editor-control-bg");
-    expect(hoverMarkup).toContain("design-editor-control-bg");
     expect(defaultMarkup).toContain('data-interaction-state="default"');
     expect(hoverMarkup).toContain('data-interaction-state="hover"');
   });
@@ -121,7 +119,7 @@ afterEach(async () => {
     mounted.container.remove();
   }
   document.body
-    .querySelectorAll("[data-radix-popper-content-wrapper]")
+    .querySelectorAll("[data-base-ui-portal]")
     .forEach((node) => node.remove());
 });
 
@@ -220,7 +218,7 @@ describe("InteractionStatePanel menu interactions", () => {
     ).toBe("true");
   });
 
-  it("uses the configured state order, icons, and selected trailing dot", async () => {
+  it("uses the configured state order and marks the selected row", async () => {
     const { container } = await mountPanel();
     const trigger = container.querySelector<HTMLButtonElement>(
       'button[aria-label="Interaction state"]',
@@ -229,7 +227,7 @@ describe("InteractionStatePanel menu interactions", () => {
     await openMenu(trigger!);
 
     const items = Array.from(
-      document.body.querySelectorAll<HTMLElement>('[role="menuitemradio"]'),
+      document.body.querySelectorAll<HTMLElement>('[role="option"]'),
     );
     expect(items.map((item) => item.textContent?.trim())).toEqual([
       "Default",
@@ -239,7 +237,7 @@ describe("InteractionStatePanel menu interactions", () => {
       "Pressed",
       "Disabled",
     ]);
-    expect(items.map((item) => item.getAttribute("aria-checked"))).toEqual([
+    expect(items.map((item) => item.getAttribute("aria-selected"))).toEqual([
       "true",
       "false",
       "false",
@@ -247,10 +245,6 @@ describe("InteractionStatePanel menu interactions", () => {
       "false",
       "false",
     ]);
-    expect(items[0]?.querySelector("svg")).toBeNull();
-    for (const item of items.slice(1)) {
-      expect(item.querySelector("svg")).not.toBeNull();
-    }
     expect(items[0]?.querySelector('[aria-hidden="true"]')).not.toBeNull();
   });
 
@@ -263,7 +257,7 @@ describe("InteractionStatePanel menu interactions", () => {
     );
     await openMenu(trigger!);
     const items = Array.from(
-      document.body.querySelectorAll<HTMLElement>('[role="menuitemradio"]'),
+      document.body.querySelectorAll<HTMLElement>('[role="option"]'),
     );
     expect(items.map((item) => item.textContent?.trim())).toEqual([
       "Default",
@@ -282,7 +276,7 @@ describe("InteractionStatePanel menu interactions", () => {
     await openMenu(trigger!);
 
     const items = Array.from(
-      document.body.querySelectorAll<HTMLElement>('[role="menuitemradio"]'),
+      document.body.querySelectorAll<HTMLElement>('[role="option"]'),
     );
     expect(document.activeElement).toBe(items[0]);
     await act(async () => {
@@ -319,7 +313,7 @@ describe("InteractionStatePanel menu interactions", () => {
     const pressed = document.body.querySelector<HTMLElement>(
       '[data-interaction-state-option="active"]',
     );
-    expect(pressed?.getAttribute("aria-checked")).toBe("true");
+    expect(pressed?.getAttribute("aria-selected")).toBe("true");
     expect(pressed?.querySelector('[aria-hidden="true"]')).not.toBeNull();
   });
 
@@ -356,7 +350,7 @@ describe("InteractionStateOverrideIndicator", () => {
       hasOverride: true,
     });
     expect(markup.length).toBeGreaterThan(0);
-    expect(markup).toContain("design-editor-accent-color");
+    expect(markup).toContain("bg-fill-brand");
   });
 
   it("renders a reset affordance when onReset is provided", () => {

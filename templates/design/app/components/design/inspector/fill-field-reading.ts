@@ -1,4 +1,8 @@
-import { formatDisplayP3Css, formatOklchCss } from "@shared/color-spaces";
+import { readPickerColor } from "@agent-native/toolkit/ui/base-ui/color-picker-model";
+import {
+  formatDisplayP3Css,
+  formatOklchCss,
+} from "@agent-native/toolkit/ui/base-ui/color-spaces";
 import {
   isWideGamutNotation,
   normalizeCssColor,
@@ -7,7 +11,6 @@ import {
   rgbaToCss,
 } from "@shared/color-utils";
 
-import { readWideColor } from "./color-picker-model";
 import {
   expandHexShorthand,
   hasHexAlpha,
@@ -60,7 +63,6 @@ export const GRADIENT_NAMES: GradientNames = {
 export function fillPaintName(
   type: DesignPaintType,
   gradients: GradientNames,
-  shaderName?: string,
 ): string {
   switch (type) {
     case "linear":
@@ -71,7 +73,7 @@ export function fillPaintName(
     case "image":
       return "Image"; // i18n-ignore paint type label
     case "shader":
-      return shaderName ?? "Shader"; // i18n-ignore paint type label
+      return "Shader"; // i18n-ignore paint type label
     case "none":
       return "None"; // i18n-ignore paint type label
     default:
@@ -99,7 +101,7 @@ export function readFillField(input: FillFieldInput): FillFieldReading {
       unresolved: input.token.unresolved,
     };
   }
-  const wide = readWideColor(input.value);
+  const wide = readPickerColor(input.value)?.wide;
   if (wide?.notation === "display-p3") {
     return {
       kind: "wide",

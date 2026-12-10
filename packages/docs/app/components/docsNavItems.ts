@@ -150,6 +150,11 @@ const NAV_SECTION_CONFIG: NavSectionConfig[] = [
             slug: "supabase",
           },
           {
+            id: "database-prisma-postgres",
+            labelKey: "databasePrismaPostgres",
+            slug: "prisma-postgres",
+          },
+          {
             id: "database-aws-rds",
             labelKey: "databaseAwsRds",
             slug: "aws-rds",
@@ -224,9 +229,19 @@ const NAV_SECTION_CONFIG: NavSectionConfig[] = [
             slug: "template-chat",
           },
           {
-            id: "template-chat-first-edits",
-            labelKey: "chatFirstEdits",
-            slug: "template-chat-first-edits",
+            id: "template-chat-features",
+            labelKey: "chatFeatures",
+            slug: "template-chat-features",
+          },
+          {
+            id: "template-chat-agent",
+            labelKey: "chatAgent",
+            slug: "template-chat-agent",
+          },
+          {
+            id: "template-chat-integrations",
+            labelKey: "chatIntegrations",
+            slug: "template-chat-integrations",
           },
           {
             id: "template-chat-developers",
@@ -732,6 +747,12 @@ const NAV_SECTION_CONFIG: NavSectionConfig[] = [
       },
       { id: "file-uploads", labelKey: "fileUploads", slug: "file-uploads" },
       {
+        id: "staged-uploads",
+        labelKey: "stagedUploads",
+        slug: "staged-uploads",
+      },
+      { id: "telemetry", labelKey: "telemetry", slug: "telemetry" },
+      {
         id: "environment-variables",
         labelKey: "environmentVariables",
         slug: "environment-variables",
@@ -1133,6 +1154,78 @@ const NAV_SECTION_CONFIG: NavSectionConfig[] = [
         id: "blueprint-installer",
         labelKey: "blueprintInstaller",
         slug: "blueprint-installer",
+      },
+    ],
+  },
+  {
+    id: "actions-package",
+    titleKey: "actionsPackageSection",
+    items: [
+      {
+        id: "actions-package-overview",
+        labelKey: "actionsPackageOverview",
+        slug: "actions-package",
+      },
+      {
+        id: "actions-package-quickstart",
+        labelKey: "actionsPackageQuickstart",
+        slug: "actions-package-quickstart",
+      },
+      {
+        id: "actions-package-why",
+        labelKey: "actionsPackageWhy",
+        slug: "actions-package-why",
+      },
+      {
+        id: "actions-package-integrations",
+        labelKey: "actionsPackageIntegrations",
+        children: [
+          {
+            id: "actions-package-next",
+            labelKey: "actionsPackageNext",
+            slug: "actions-package-next",
+          },
+          {
+            id: "actions-package-vite",
+            labelKey: "actionsPackageVite",
+            slug: "actions-package-vite",
+          },
+          {
+            id: "actions-package-solid",
+            labelKey: "actionsPackageSolid",
+            slug: "actions-package-solid",
+          },
+          {
+            id: "actions-package-vue",
+            labelKey: "actionsPackageVue",
+            slug: "actions-package-vue",
+          },
+          {
+            id: "actions-package-svelte",
+            labelKey: "actionsPackageSvelte",
+            slug: "actions-package-svelte",
+          },
+          {
+            id: "actions-package-servers",
+            labelKey: "actionsPackageServers",
+            slug: "actions-package-servers",
+          },
+        ],
+      },
+      {
+        id: "actions-package-surfaces",
+        labelKey: "actionsPackageSurfaces",
+        slug: "actions-package-surfaces",
+      },
+      {
+        id: "actions-package-auth-migration",
+        labelKey: "actionsPackageAuthMigration",
+        slug: "actions-package-auth-migration",
+      },
+      {
+        id: "actions-package-beyond",
+        labelKey: "actionsPackageBeyond",
+        slug: "actions-package-beyond",
       },
     ],
   },

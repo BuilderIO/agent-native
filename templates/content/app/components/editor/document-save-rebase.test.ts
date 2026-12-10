@@ -57,6 +57,81 @@ describe("document save ownership after a rejected CAS", () => {
     expect(confirm).not.toHaveBeenCalled();
   });
 
+  it("reports a body the server set aside rather than confirming it as saved", async () => {
+    const confirm = vi.fn();
+    const onMerge = vi.fn();
+    const kept = {
+      ...winner,
+      bodyIntentOutcome: {
+        status: "displaced-preserved",
+        displacedCheckpointId: "typing-version",
+      },
+    } as Document;
+    const persist = vi.fn().mockResolvedValue(kept);
+
+    await expect(
+      saveDocumentWithRebase({
+        base,
+        content: draft,
+        persist,
+        onMerge,
+        owner: {
+          version: 1,
+          current: () => ({ version: 1, content: draft }),
+          canPreferLive: () => true,
+          confirm,
+        },
+      }),
+    ).resolves.toEqual({
+      status: "displaced-preserved",
+      document: kept,
+      localDraft: draft,
+      checkpointId: "typing-version",
+    });
+    expect(confirm).not.toHaveBeenCalled();
+    expect(onMerge).not.toHaveBeenCalled();
+  });
+
+  it("leaves a set-aside answer to the newer save when the editor has moved on", async () => {
+    const confirm = vi.fn();
+    const kept = {
+      ...winner,
+      bodyIntentOutcome: {
+        status: "displaced-preserved",
+        displacedCheckpointId: "typing-version",
+      },
+    } as Document;
+    const persist = vi.fn().mockResolvedValue(kept);
+
+    await expect(
+      saveDocumentWithRebase({
+        base,
+        content: draft,
+        persist,
+        owner: {
+          version: 1,
+          current: () => ({ version: 2, content: winner.content }),
+          canPreferLive: () => true,
+          confirm,
+        },
+      }),
+    ).resolves.toEqual({ status: "superseded", document: kept });
+    expect(confirm).not.toHaveBeenCalled();
+  });
+
+  it("confirms a body the server merged in", async () => {
+    const merged = {
+      ...winner,
+      content: draft,
+      bodyIntentOutcome: { status: "applied" },
+    } as Document;
+    const persist = vi.fn().mockResolvedValue(merged);
+
+    await expect(
+      saveDocumentWithRebase({ base, content: draft, persist }),
+    ).resolves.toEqual({ status: "saved", document: merged, content: draft });
+  });
+
   it("keeps a server-preserved edit pending rather than confirming it as saved", async () => {
     const confirm = vi.fn();
     const persist = vi.fn().mockResolvedValue({
@@ -238,6 +313,175 @@ describe("document save ownership after a rejected CAS", () => {
       content: merged,
     });
     expect(persist).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps an indented empty closing line beside the agent's replacement", async () => {
+    const headingBase = { ...base, content: "## Heading" };
+    const localDraft = "## Heading\n\t<empty-block/>";
+    const replaced = { ...winner, content: "Replacement." };
+    const merged = "Replacement.\n\t<empty-block/>";
+    const persist = vi
+      .fn()
+      .mockResolvedValueOnce({ conflict: true, document: replaced })
+      .mockResolvedValueOnce({ ...replaced, content: merged });
+
+    // oracle-change: the indented line is the tab's insertion after the
+    // replaced heading, not inside it, so the agent's replacement merges
+    // instead of being saved over. Read as filler, the line would be lost.
+    await expect(
+      saveDocumentWithRebase({
+        base: headingBase,
+        content: localDraft,
+        persist,
+        owner: {
+          version: 1,
+          current: () => ({ version: 1, content: localDraft }),
+          canPreferLive: () => true,
+          confirm: vi.fn(),
+        },
+      }),
+    ).resolves.toMatchObject({ status: "saved", content: merged });
+    expect(persist).toHaveBeenNthCalledWith(2, merged, {
+      content: replaced.content,
+      updatedAt: replaced.updatedAt,
+    });
+  });
+
+  it("reports each merge of a save over a newer body as kept_all or set_aside", async () => {
+    const owner = (localDraft: string) => ({
+      version: 1,
+      current: () => ({ version: 1, content: localDraft }),
+      canPreferLive: () => true,
+      confirm: vi.fn(),
+    });
+    const onMerge = vi.fn();
+    const overlapping = original.replace("inspect", "discuss");
+    await saveDocumentWithRebase({
+      base,
+      content: overlapping,
+      persist: vi
+        .fn()
+        .mockResolvedValueOnce({ conflict: true, document: winner })
+        .mockResolvedValueOnce({ ...winner, content: overlapping }),
+      owner: owner(overlapping),
+      onMerge,
+    });
+    const suffixed = `${original} Peer suffix.`;
+    await saveDocumentWithRebase({
+      base,
+      content: suffixed,
+      persist: vi
+        .fn()
+        .mockResolvedValueOnce({ conflict: true, document: winner })
+        .mockResolvedValueOnce({ ...winner, content: draft }),
+      owner: owner(suffixed),
+      onMerge,
+    });
+
+    expect(onMerge.mock.calls).toEqual([[{ setAside: 1 }], [{ setAside: 0 }]]);
+  });
+
+  it("reports a newer body whose change the save already holds as kept_all", async () => {
+    const onMerge = vi.fn();
+    const sharedEdit = { ...winner, content: "Alpha edited.\n\nBravo." };
+    const localDraft = "Alpha edited.\n\nBravo local.";
+    const persist = vi
+      .fn()
+      .mockResolvedValueOnce({ conflict: true, document: sharedEdit })
+      .mockResolvedValueOnce({ ...sharedEdit, content: localDraft });
+    const result = await saveDocumentWithRebase({
+      base: { ...base, content: "Alpha.\n\nBravo." },
+      content: localDraft,
+      persist,
+      onMerge,
+    });
+
+    expect(result.status).toBe("saved");
+    expect(persist).toHaveBeenLastCalledWith(
+      localDraft,
+      expect.objectContaining({ content: sharedEdit.content }),
+    );
+    expect(onMerge.mock.calls).toEqual([[{ setAside: 0 }]]);
+  });
+
+  it("does not report a displaced save or a newer revision with the base's body", async () => {
+    const onMerge = vi.fn();
+    const localDraft = original.replace("inspect", "discuss");
+    await saveDocumentWithRebase({
+      base,
+      content: localDraft,
+      persist: vi.fn().mockResolvedValue({ conflict: true, document: winner }),
+      owner: {
+        version: 1,
+        current: () => ({ version: 1, content: localDraft }),
+        canPreferLive: () => false,
+        confirm: vi.fn(),
+      },
+      onMerge,
+    });
+    const retitled = { ...winner, content: original, title: "Renamed" };
+    await saveDocumentWithRebase({
+      base,
+      content: draft,
+      persist: vi
+        .fn()
+        .mockResolvedValueOnce({ conflict: true, document: retitled })
+        .mockResolvedValueOnce({ ...retitled, content: draft }),
+      onMerge,
+    });
+
+    expect(onMerge).not.toHaveBeenCalled();
+  });
+
+  it("does not report a merge whose rebased save never persists", async () => {
+    const onMerge = vi.fn();
+    const localDraft = `${original} Peer suffix.`;
+    const persist = vi.fn().mockResolvedValue({
+      conflict: true,
+      document: winner,
+    });
+    await expect(
+      saveDocumentWithRebase({ base, content: localDraft, persist, onMerge }),
+    ).resolves.toMatchObject({ status: "conflict" });
+    let checks = 0;
+    await expect(
+      saveDocumentWithRebase({
+        base,
+        content: localDraft,
+        persist: vi
+          .fn()
+          .mockResolvedValueOnce({ conflict: true, document: winner }),
+        canContinue: () => checks++ === 0,
+        onMerge,
+      }),
+    ).resolves.toEqual({ status: "abandoned" });
+
+    expect(persist).toHaveBeenCalledTimes(3);
+    expect(onMerge).not.toHaveBeenCalled();
+  });
+
+  it("saves the same merge when the merge report throws", async () => {
+    const localDraft = `${original} Peer suffix.`;
+    const merged = `${accepted} Peer suffix.`;
+    const persist = vi
+      .fn()
+      .mockResolvedValueOnce({ conflict: true, document: winner })
+      .mockResolvedValueOnce({ ...winner, content: merged });
+
+    await expect(
+      saveDocumentWithRebase({
+        base,
+        content: localDraft,
+        persist,
+        onMerge: () => {
+          throw new Error("telemetry failed");
+        },
+      }),
+    ).resolves.toMatchObject({ status: "saved", content: merged });
+    expect(persist).toHaveBeenNthCalledWith(2, merged, {
+      content: winner.content,
+      updatedAt: winner.updatedAt,
+    });
   });
 
   it("does not mistake matching content for confirmation of an unsaved title", async () => {

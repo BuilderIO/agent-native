@@ -173,7 +173,7 @@ Auto-mounted on every app. Speaks the standard MCP handshake (`initialize` → `
 
 </Endpoint>
 
-Si une action déclare `mcpApp`, le serveur annonce également l'extension officielle des applications MCP (`io.modelcontextprotocol/ui`) et prend en charge `resources/list`, `resources/templates/list` et `resources/read` pour la ressource d'application. Les hôtes qui restituent les applications MCP peuvent afficher le UI en ligne ; les hôtes qui ne le font pas peuvent toujours appeler l'outil et utiliser la solution de secours par lien profond. Les produits UI doivent utiliser `embedApp()` afin que la surface en ligne soit la véritable route de l'application React, ou une route ciblée qui restitue un composant React partagé tel qu'un graphique Analytics, et non une implémentation distincte de HTML. Le serveur émet à la fois les métadonnées standard des applications MCP et les métadonnées de compatibilité des applications ChatGPT SDK afin que les hôtes compatibles avec les applications puissent trouver la même ressource `ui://`. La matrice d'extension officielle actuelle comprend Claude, Claude Desktop, VS Code GitHub Copilot, Goose, Postman, MCPJam, ChatGPT et Cursor ; La prise en charge de l'hôte varie selon la version et le forfait, utilisez donc le [External Agents MCP Apps notes](/docs/external-agents#mcp-apps-compatibility) pour obtenir des conseils destinés à l'utilisateur.
+Si une action déclare `mcpApp`, le serveur annonce également l'extension officielle des applications MCP (`io.modelcontextprotocol/ui`) et prend en charge `resources/list`, `resources/templates/list` et `resources/read` pour la ressource d'application. Les hôtes qui restituent les applications MCP peuvent afficher le UI en ligne ; les hôtes qui ne le font pas peuvent toujours appeler l'outil et utiliser la solution de secours par lien profond. Les produits UI doivent utiliser `embedApp()` afin que la surface en ligne soit la véritable route de l'application React, ou une route ciblée qui restitue un composant React partagé tel qu'un graphique Analytics, et non une implémentation distincte de HTML. Le serveur émet à la fois les métadonnées standard des applications MCP et les métadonnées de compatibilité des applications ChatGPT SDK afin que les hôtes compatibles avec les applications puissent trouver la même ressource `ui://`. Consultez [MCP Apps](/docs/mcp-apps#client-support) pour les hôtes compatibles et les clients qui utilisent un lien de secours.
 
 ### Pont d'intégration d'application MCP {#mcp-app-embed-bridge}
 
@@ -244,6 +244,13 @@ durable a échoué. Réessayez `ask_app_status` avec exactement les mêmes
 résultats sans handle doivent réutiliser les mêmes `app` et `taskId` ; ne soumettez jamais à nouveau `ask_app` pour récupérer, car la
 soumission peut dupliquer le travail. Les erreurs permanentes d'authentification,
 d'introuvable et de protocole restent des erreurs.
+
+Un `taskHandle` expire une heure après que `ask_app` l'a renvoyé. Lorsque
+`ask_app_status` rejette un handle comme invalide ou expiré, continuez à
+interroger la même tâche avec les `app` et `taskId` du résultat de `ask_app`,
+sans `taskHandle` ; le message d'erreur l'indique aussi. Sans le handle, l'appel
+de statut retrouve l'application par la découverte : il ne fonctionne donc que
+tant que l'application reste découvrable.
 
 ## Authentification {#authentication}
 

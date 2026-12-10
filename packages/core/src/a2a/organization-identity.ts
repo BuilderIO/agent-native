@@ -1,4 +1,8 @@
+import type { H3Event } from "h3";
 import type { JWTPayload } from "jose";
+
+export const A2A_ORG_MEMBER_DELEGATION_TYPE =
+  "agent-native-org-member-delegation";
 
 export interface VerifiedA2AOrganizationIdentity {
   orgId: string;
@@ -8,11 +12,13 @@ export interface VerifiedA2AOrganizationIdentity {
 export interface A2AOrganizationCredential extends VerifiedA2AOrganizationIdentity {
   orgDomain: string;
   secret: string;
+  a2aMemberDelegationEnabled?: boolean;
 }
 
 /**
  * An organization secret authenticates an organization principal. Its JWT
- * subject is caller-controlled data and must never become a user identity.
+ * subject is caller-controlled data unless it is an opted-in, audience-bound
+ * member delegation verified against the receiver's current roster.
  */
 export function organizationPrincipalClaims(
   payload: JWTPayload,
@@ -91,4 +97,27 @@ export async function verifyA2AOrganizationIdentity(
   // assertion or an org-only service identity; the receiver's membership list
   // is not authoritative for a sibling app's user roster.
   return organization;
+}
+
+/**
+ * A user assertion with no workspace claim comes from a caller whose own
+ * workspace has no domain to send (organization IDs are local to each app).
+ * Unless the person picked their personal space (or has no workspace here),
+ * the call runs in the workspace they see in this app: their saved choice, else
+ * their first membership. That is where their provider connections live, so a
+ * person in several workspaces is not left with none. Otherwise this returns
+ * undefined and the call stays in their personal scope.
+ */
+export async function resolveA2AUserWorkspace(
+  email: string,
+  requestEvent?: H3Event,
+): Promise<string | undefined> {
+  const { resolveCallerWorkspaceForEmail } = await import("../org/context.js");
+  const orgId = await resolveCallerWorkspaceForEmail(email);
+  if (!orgId) return undefined;
+
+  const { isOrgMemberForA2A } = await import("../org/membership.js");
+  return (await isOrgMemberForA2A(orgId, email, requestEvent))
+    ? orgId
+    : undefined;
 }

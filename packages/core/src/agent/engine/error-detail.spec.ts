@@ -8,9 +8,12 @@ import {
   describeErrorWithCauses,
   isBareProviderRejectionMessage,
   isBuilderGatewayInternalErrorMessage,
+  isGenericInternalServerErrorMessage,
   isInvalidAttachmentProviderMessage,
   isProviderConnectionError,
   isProviderConnectionErrorMessage,
+  isRejectedRequestErrorCode,
+  isTerminalRecoveryErrorCode,
 } from "./error-detail.js";
 
 describe("describeErrorWithCauses", () => {
@@ -46,6 +49,26 @@ describe("describeErrorWithCauses", () => {
 
   it("handles non-Error values", () => {
     expect(describeErrorWithCauses("boom")).toBe("boom");
+  });
+});
+
+describe("isGenericInternalServerErrorMessage", () => {
+  it("recognizes generic HTTP 500 stream messages", () => {
+    expect(isGenericInternalServerErrorMessage("Internal Server Error")).toBe(
+      true,
+    );
+    expect(
+      isGenericInternalServerErrorMessage("HTTP 500 Internal Server Error"),
+    ).toBe(true);
+    expect(isGenericInternalServerErrorMessage("500")).toBe(true);
+  });
+
+  it("does not classify arbitrary messages that mention an internal error", () => {
+    expect(
+      isGenericInternalServerErrorMessage(
+        "The internal server error was fixed",
+      ),
+    ).toBe(false);
   });
 });
 
@@ -194,6 +217,15 @@ describe("isProviderConnectionErrorMessage", () => {
     expect(canonicalizeBuilderGatewayErrorCode("rate_limited", envelope)).toBe(
       "rate_limited",
     );
+    expect(
+      canonicalizeBuilderGatewayErrorCode(
+        "invalid_request",
+        "Internal Server Error",
+      ),
+    ).toBe(BUILDER_GATEWAY_INTERNAL_ERROR_CODE);
+    expect(
+      canonicalizeBuilderGatewayErrorCode("invalid_request", "Bad request"),
+    ).toBe("invalid_request");
   });
 
   it("classifies a provider error identically however it arrived", () => {
@@ -460,5 +492,22 @@ describe("classifyProviderError retryAfterMs", () => {
       responseHeaders: { "retry-after": "600" },
     });
     expect(classifyProviderError(apiError).retryAfterMs).toBe(60_000);
+  });
+});
+
+describe("request_not_read", () => {
+  it("is a rejected request, so it is terminal and never resent unchanged", () => {
+    expect(isRejectedRequestErrorCode("request_not_read")).toBe(true);
+    expect(isTerminalRecoveryErrorCode("request_not_read")).toBe(true);
+    expect(isTerminalRecoveryErrorCode("Request_Not_Read")).toBe(true);
+  });
+
+  it("survives Builder gateway canonicalization unchanged", () => {
+    expect(
+      canonicalizeBuilderGatewayErrorCode(
+        "request_not_read",
+        'Model "gpt-test" did not read the request',
+      ),
+    ).toBe("request_not_read");
   });
 });

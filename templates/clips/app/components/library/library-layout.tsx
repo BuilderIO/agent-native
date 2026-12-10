@@ -2,6 +2,7 @@ import { appPath } from "@agent-native/core/client/api-path";
 import { getBrowserTabId } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { useLab } from "@agent-native/core/client/labs";
+import { useIsMcpAppWidgetEmbed } from "@agent-native/core/client/mcp-app-host";
 import { useOrgRole } from "@agent-native/core/client/org";
 import {
   AgentSidebar,
@@ -12,7 +13,11 @@ import {
   AppSidebarFooter,
   AppSidebarHeader,
 } from "@agent-native/toolkit/app/shared";
-import { CLIPS_MEETINGS, CLIPS_WISPRFLOW } from "@shared/labs";
+import {
+  CLIPS_MEETINGS,
+  CLIPS_SCREENSHOTS,
+  CLIPS_VOICE_DICTATION,
+} from "@shared/labs";
 import {
   IconInbox,
   IconPhoto,
@@ -29,11 +34,11 @@ import {
   IconLayoutSidebarLeftExpand,
   IconShare,
   IconDots,
-  IconEdit,
 } from "@tabler/icons-react";
 import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate, useParams } from "react-router";
 
+import { ClipsComposerContextProvider } from "@/components/ClipsComposerContext";
 import {
   Collapsible,
   CollapsibleContent,
@@ -70,6 +75,7 @@ import {
   clipsChromeExtensionUrl,
   useClipsChromeExtensionEnabled,
 } from "@/lib/capture-install-options";
+import { desktopDownloadPath } from "@/lib/desktop-download";
 import { useRecordingSection } from "@/lib/recording-section";
 import { cn } from "@/lib/utils";
 
@@ -194,8 +200,10 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
   const navigate = useNavigate();
   const t = useT();
   const isRecordingRoute = location.pathname.startsWith("/r/");
+  const mcpAppWidgetEmbed = useIsMcpAppWidgetEmbed();
   const meetingsLabEnabled = useLab(CLIPS_MEETINGS);
-  const wisprFlowLabEnabled = useLab(CLIPS_WISPRFLOW);
+  const screenshotsLabEnabled = useLab(CLIPS_SCREENSHOTS);
+  const voiceDictationLabEnabled = useLab(CLIPS_VOICE_DICTATION);
   const recordingScope = useMemo(() => {
     const match = location.pathname.match(/^\/(?:r|share)\/([^/]+)/);
     const recordingId = match?.[1];
@@ -349,7 +357,7 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
           {
             id: "desktop-app",
             label: t("navigation.desktopCta"),
-            href: appPath("/download"),
+            href: appPath(desktopDownloadPath),
             icon: <IconDownload />,
           },
         ]
@@ -468,7 +476,7 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
     label: string;
     icon: React.ComponentType<{ className?: string }>;
     match: (path: string) => boolean;
-    count?: number;
+    count?: number | undefined;
   }[] = [
     {
       to: "/library",
@@ -517,7 +525,7 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
           },
         ]
       : []),
-    ...(wisprFlowLabEnabled
+    ...(voiceDictationLabEnabled
       ? [
           {
             to: "/dictate",
@@ -546,7 +554,10 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
   ];
 
   const primaryNavItems = navItems.filter(
-    ({ to }) => to !== "/archive" && to !== "/trash",
+    ({ to }) =>
+      to !== "/archive" &&
+      to !== "/trash" &&
+      (to !== "/screenshots" || screenshotsLabEnabled),
   );
   const lifecycleNavItems = navItems.filter(
     ({ to }) => to === "/archive" || to === "/trash",
@@ -683,7 +694,7 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
           sidebarOpen
             ? "translate-x-0"
             : "-translate-x-full rtl:translate-x-full md:translate-x-0",
-          settingsOwnsChrome && "hidden",
+          (settingsOwnsChrome || mcpAppWidgetEmbed) && "hidden",
         )}
       >
         <AppSidebarHeader
@@ -784,7 +795,6 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
                                             }, 0);
                                           }}
                                         >
-                                          <IconEdit className="me-2 size-3.5" />
                                           {t("spaceDialog.renameSpace")}
                                         </DropdownMenuItem>
                                         <DropdownMenuItem
@@ -796,7 +806,6 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
                                           }}
                                           className="text-destructive"
                                         >
-                                          <IconTrash className="me-2 size-3.5" />
                                           {t("spaceDialog.deleteSpace")}
                                         </DropdownMenuItem>
                                       </DropdownMenuContent>
@@ -807,7 +816,6 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
                               <ContextMenuContent>
                                 <ContextMenuItem asChild>
                                   <NavLink to={`/spaces/${s.id}`}>
-                                    <IconUsersGroup className="me-2 size-3.5" />
                                     {t("clipsFinalRaw.view")}
                                   </NavLink>
                                 </ContextMenuItem>
@@ -822,7 +830,6 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
                                         }, 0);
                                       }}
                                     >
-                                      <IconEdit className="me-2 size-3.5" />
                                       {t("spaceDialog.renameSpace")}
                                     </ContextMenuItem>
                                     <ContextMenuItem
@@ -834,7 +841,6 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
                                       }}
                                       className="text-destructive focus:text-destructive"
                                     >
-                                      <IconTrash className="me-2 size-3.5" />
                                       {t("spaceDialog.deleteSpace")}
                                     </ContextMenuItem>
                                   </>
@@ -894,9 +900,10 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
       </aside>
 
       <AgentSidebar
+        composerContextProvider={ClipsComposerContextProvider}
         position="right"
         defaultOpen={false}
-        enabled={!isRecordingRoute}
+        enabled={!isRecordingRoute && !mcpAppWidgetEmbed}
         animateDesktop={false}
         showCollapseButton={isMobile}
         emptyStateText={
@@ -934,22 +941,24 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
         <div className="agent-layout-main-surface flex min-h-0 min-w-0 flex-1 flex-col">
           {!pageOwnsToolbar && !settingsOwnsChrome && (
             <header className="flex shrink-0 items-center gap-3 border-b border-border px-5 py-3">
-              <button
-                ref={mobileMenuTriggerRef}
-                type="button"
-                aria-label={t("navigation.expandSidebar")}
-                aria-expanded={sidebarOpen}
-                aria-controls="clips-primary-navigation"
-                onClick={() => setSidebarOpen(true)}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground hover:text-foreground md:hidden"
-              >
-                <IconMenu2 className="h-4 w-4" />
-              </button>
+              {!mcpAppWidgetEmbed ? (
+                <button
+                  ref={mobileMenuTriggerRef}
+                  type="button"
+                  aria-label={t("navigation.expandSidebar")}
+                  aria-expanded={sidebarOpen}
+                  aria-controls="clips-primary-navigation"
+                  onClick={() => setSidebarOpen(true)}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground hover:text-foreground md:hidden"
+                >
+                  <IconMenu2 className="h-4 w-4" />
+                </button>
+              ) : null}
               <div
                 ref={setHeaderSlot}
                 className="flex min-w-0 flex-1 items-center gap-3 overflow-hidden"
               />
-              {!isRecordingRoute ? (
+              {!isRecordingRoute && !mcpAppWidgetEmbed ? (
                 <div className="ms-1 flex items-center border-s border-border ps-2">
                   <ClipsAgentToggleButton />
                 </div>

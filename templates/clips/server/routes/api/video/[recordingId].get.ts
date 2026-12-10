@@ -16,8 +16,13 @@
  *     supplied via `?password=<pw>`, `?t=<token>`, or the protected media
  *     cookie renewed by this route — otherwise 401.
  *   - non-public: caller must have a share grant (owner / viewer / editor /
- *     admin) via `resolveAccess`. Password is still enforced on top.
+ *     admin) via `resolveAccess`. Stored passwords do not gate this access.
  *   - expired recordings 410.
+ *   - a Content playback grant (`content_grant`, from the Content playback
+ *     route) names the reader in place of the browser session and never
+ *     unlocks a password; a grant that does not verify for this recording,
+ *     including an empty one, is a 404, and an expired one is a 403 with
+ *     code `content_grant_expired`.
  *   - earlier-screen-time footage is a private recording of its own that is
  *     shared with the clip it is attached to: every rule above is evaluated
  *     against that clip, and the footage's bytes are served on its behalf.
@@ -33,12 +38,7 @@
  *
  * Route: GET /api/video/:recordingId
  */
-
 import { readAppState } from "@agent-native/core/application-state";
-import {
-  createSsrfSafeDispatcher,
-  isBlockedExtensionUrlWithDns,
-} from "@agent-native/core/extensions/url-safety";
 import { getOrgContext } from "@agent-native/core/org";
 import {
   captureRouteError,
@@ -67,14 +67,38 @@ import {
   loomEmbedUrlWithTimestamp,
   loomEmbedUrlForRecording,
 } from "../../../../shared/loom.js";
+import {
+  youtubeVideoIdForRecording,
+  youtubeWatchUrl,
+} from "../../../../shared/youtube.js";
 import { getDb, schema } from "../../../db/index.js";
+import {
+  readContentPlaybackGrant,
+  refusedContentPlayback,
+  runWithContentPlayback,
+} from "../../../lib/content-playback-grant.js";
 import { contextClipIdForFootage } from "../../../lib/context-footage.js";
 import { allowsLegacyS3ObjectForPersistedMedia } from "../../../lib/media-storage-provenance.js";
 import {
   isHeldForRedaction,
   REDACTION_HOLD_MESSAGE,
 } from "../../../lib/pending-redactions.js";
-import { isRecordingExpiredForViewer } from "../../../lib/recording-page-access.js";
+import {
+  fetchProviderMedia,
+  messageForProviderFetchError,
+  PROVIDER_MEDIA_FETCH_TIMEOUT_MS,
+  providerResponse,
+  statusCodeForProviderFetchError,
+} from "../../../lib/provider-media-fetch.js";
+import {
+  RECORDING_DOWNLOAD_ACCESS_PARAM,
+  resolveRecordingDownloadAccess,
+} from "../../../lib/recording-download-link.js";
+import {
+  isRecordingExpiredForViewer,
+  isRecordingTrashedForViewer,
+  recordingUsesSharePassword,
+} from "../../../lib/recording-page-access.js";
 import { getOrganizationRoleForEmail } from "../../../lib/recordings.js";
 import { fetchS3ObjectByUrl } from "../../../lib/s3-upload-provider.js";
 import {
@@ -99,15 +123,6 @@ interface RecordingRow {
   visibility?: string | null;
 }
 
-const PROXIED_HEADER_NAMES = [
-  "accept-ranges",
-  "content-length",
-  "content-range",
-  "content-type",
-  "etag",
-  "last-modified",
-] as const;
-const PROVIDER_MEDIA_FETCH_TIMEOUT_MS = 30_000;
 const PROTECTED_MEDIA_ACCESS_TTL_SECONDS = 6 * 60 * 60;
 const PROTECTED_MEDIA_COOKIE_PREFIX = "clips_media_";
 
@@ -152,6 +167,7 @@ function setProtectedMediaAccessCookie(
       scopeId,
       password,
       sharePasswordVersion,
+      "public",
     ),
     ttlSeconds: PROTECTED_MEDIA_ACCESS_TTL_SECONDS,
   });
@@ -174,90 +190,6 @@ function isRecursiveVideoRouteUrl(value: string, recordingId: string): boolean {
   } catch {
     return false;
   }
-}
-
-async function fetchProviderMedia(
-  sourceUrl: string,
-  rangeHeader: string | undefined,
-): Promise<Response | { error: string; status: number }> {
-  let currentUrl = sourceUrl;
-  const dispatcher = (await createSsrfSafeDispatcher()) ?? undefined;
-
-  for (let redirects = 0; redirects <= 4; redirects++) {
-    if (await isBlockedExtensionUrlWithDns(currentUrl)) {
-      return {
-        status: 403,
-        error: "Recording media URL points to a private/internal address",
-      };
-    }
-
-    const headers = new Headers();
-    if (rangeHeader?.startsWith("bytes=")) headers.set("Range", rangeHeader);
-
-    const fetchOptions: RequestInit & { dispatcher?: unknown } = {
-      headers,
-      redirect: "manual",
-    };
-    if (dispatcher) fetchOptions.dispatcher = dispatcher;
-
-    const controller = new AbortController();
-    const timeout = setTimeout(
-      () => controller.abort(),
-      PROVIDER_MEDIA_FETCH_TIMEOUT_MS,
-    );
-    let upstream: Response;
-    try {
-      upstream = await fetch(currentUrl, {
-        ...fetchOptions,
-        signal: controller.signal,
-      });
-    } finally {
-      clearTimeout(timeout);
-    }
-    if (upstream.status < 300 || upstream.status >= 400) return upstream;
-
-    const location = upstream.headers.get("location");
-    if (!location) return upstream;
-    currentUrl = new URL(location, currentUrl).href;
-  }
-
-  return { status: 508, error: "Too many media redirects" };
-}
-
-function providerResponse(upstream: Response): Response {
-  const headers = new Headers();
-  for (const name of PROXIED_HEADER_NAMES) {
-    const value = upstream.headers.get(name);
-    if (value) headers.set(name, value);
-  }
-  if (!headers.has("content-type")) {
-    headers.set("content-type", "application/octet-stream");
-  }
-  headers.set("Cache-Control", "private, max-age=0, no-store");
-  headers.set("Referrer-Policy", "no-referrer");
-  headers.set("X-Content-Type-Options", "nosniff");
-
-  return new Response(upstream.body, {
-    status: upstream.status,
-    statusText: upstream.statusText,
-    headers,
-  });
-}
-
-function statusCodeForProviderFetchError(err: unknown): number {
-  if (err instanceof Error && /^SSRF blocked:/i.test(err.message)) return 403;
-  if (err instanceof Error && /abort|timeout/i.test(err.name)) return 504;
-  return 502;
-}
-
-function messageForProviderFetchError(err: unknown): string {
-  if (err instanceof Error && /^SSRF blocked:/i.test(err.message)) {
-    return "Recording media URL is blocked by server safety policy.";
-  }
-  if (err instanceof Error && /abort|timeout/i.test(err.name)) {
-    return "Recording media fetch timed out.";
-  }
-  return "Recording media could not be fetched.";
 }
 
 function escapeHtmlAttribute(value: string): string {
@@ -326,17 +258,65 @@ export default defineEventHandler(async (event: H3Event) => {
     return { error: "Missing recordingId" };
   }
 
+  const contentGrant = await readContentPlaybackGrant(event, recordingId);
+  const refused = refusedContentPlayback(contentGrant);
+  if (refused) {
+    setResponseStatus(event, refused.status);
+    return refused.body;
+  }
+
   const session = await getSession(event).catch(() => null);
   const orgCtx = await getOrgContext(event).catch(() => null);
-  const orgId = orgCtx?.orgId ?? session?.orgId ?? undefined;
+  // A Content grant names the reader in place of the browser's own session.
+  const granted = contentGrant.status === "granted";
+  const orgId = granted
+    ? contentGrant.orgId
+    : (orgCtx?.orgId ?? session?.orgId ?? undefined);
+  const viewerEmail = granted
+    ? (contentGrant.viewerEmail ?? undefined)
+    : session?.email;
+  // Under a grant a 403 means only that the grant expired, so a media URL the
+  // server blocks is the 502 any other unfetchable source gets.
+  const notGrantExpiry = (status: number) =>
+    granted && status === 403 ? 502 : status;
 
-  return runWithRequestContext(
-    { userEmail: session?.email, orgId },
-    async () => {
-      const clipId = await contextClipIdForFootage(recordingId);
+  const requestContext = {
+    ...(viewerEmail !== undefined ? { userEmail: viewerEmail } : {}),
+    ...(orgId !== undefined ? { orgId } : {}),
+  };
+
+  return runWithRequestContext(requestContext, () =>
+    runWithContentPlayback(contentGrant, async () => {
+      const q = getQuery(event) as {
+        [LOOM_START_MS_QUERY_PARAM]?: unknown;
+        [RECORDING_DOWNLOAD_ACCESS_PARAM]?: unknown;
+        password?: string;
+        t?: string;
+      };
+      // A download link stands in for the owner, so it skips the session
+      // lookup entirely; a bad one is refused rather than falling back to it.
+      const downloadToken = firstQueryValue(q[RECORDING_DOWNLOAD_ACCESS_PARAM]);
+      const download = downloadToken
+        ? await resolveRecordingDownloadAccess(recordingId, downloadToken)
+        : null;
+      if (download && !download.ok) {
+        setResponseStatus(event, download.statusCode);
+        setResponseHeader(
+          event,
+          "Cache-Control",
+          "private, max-age=0, no-store",
+        );
+        return { error: download.message, errorCode: download.errorCode };
+      }
+
+      const clipId = download
+        ? null
+        : await contextClipIdForFootage(recordingId);
       // Access, expiry, redaction, and password are the clip's, not the footage's.
       const gateId = clipId ?? recordingId;
-      const access = await resolveAccess("recording", gateId);
+      const access = download
+        ? { role: "owner", resource: download.recording }
+        : await resolveAccess("recording", gateId);
       let recRow: RecordingRow | null =
         (access?.resource as RecordingRow | undefined) ?? null;
       let role: string | null = access?.role ?? null;
@@ -353,11 +333,11 @@ export default defineEventHandler(async (event: H3Event) => {
           return { error: "Not found" };
         }
         let viewerIsOrgMember = false;
-        if (session?.email && row.visibility === "org" && row.organizationId) {
+        if (viewerEmail && row.visibility === "org" && row.organizationId) {
           try {
             const orgRole = await getOrganizationRoleForEmail(
               row.organizationId,
-              session.email,
+              viewerEmail,
             );
             viewerIsOrgMember = Boolean(orgRole);
           } catch {
@@ -365,17 +345,22 @@ export default defineEventHandler(async (event: H3Event) => {
           }
         }
         if (row.visibility !== "public" && !viewerIsOrgMember) {
-          setResponseStatus(event, 403);
-          return { error: "Forbidden" };
+          // A Content reader gets the 404 a missing Clip gets; under a grant
+          // a 403 means only that the grant expired.
+          setResponseStatus(event, granted ? 404 : 403);
+          return { error: granted ? "Not found" : "Forbidden" };
         }
         recRow = row as RecordingRow;
         role = "viewer";
       }
 
       const gate = recRow;
-      // The owner's context panel lists items for a trashed Clip, so the owner
-      // can still play them.
-      if (clipId && gate.trashedAt && role !== "owner") {
+      if (
+        isRecordingTrashedForViewer({
+          trashedAt: gate.trashedAt,
+          viewerIsOwner: role === "owner",
+        })
+      ) {
         setResponseStatus(event, 404);
         return { error: "Not found" };
       }
@@ -397,7 +382,10 @@ export default defineEventHandler(async (event: H3Event) => {
         rec = footage as RecordingRow;
       }
 
-      if (rec.failureCode === "taken_down") {
+      if (
+        gate.failureCode === "taken_down" ||
+        rec.failureCode === "taken_down"
+      ) {
         setResponseStatus(event, 404);
         return { error: "Not found" };
       }
@@ -428,12 +416,17 @@ export default defineEventHandler(async (event: H3Event) => {
       //   - `?password=<pw>` — legacy fallback so existing share pages /
       //     bookmarks keep working during rollout.
       // (audit 11 F-07)
-      const q = getQuery(event) as {
-        [LOOM_START_MS_QUERY_PARAM]?: unknown;
-        password?: string;
-        t?: string;
-      };
-      if (gate.password && role !== "owner") {
+      if (
+        recordingUsesSharePassword(gate.visibility) &&
+        gate.password &&
+        role !== "owner"
+      ) {
+        // A document cannot supply a password, so nothing unlocks one for a
+        // Content reader; the Content playback route refuses it the same way.
+        if (granted) {
+          setResponseStatus(event, 401);
+          return { error: "Password required", passwordRequired: true };
+        }
         const token = typeof q.t === "string" ? q.t : "";
         const cookieToken =
           getCookie(event, protectedMediaCookieName(recordingId)) ?? "";
@@ -444,6 +437,7 @@ export default defineEventHandler(async (event: H3Event) => {
           gateId,
           gate.password,
           gate.sharePasswordVersion,
+          "public",
         );
         if (token) {
           const result = verifyShortLivedToken(token, scopedRecordingId);
@@ -473,6 +467,17 @@ export default defineEventHandler(async (event: H3Event) => {
         );
       }
 
+      const youtubeVideoId = youtubeVideoIdForRecording(rec);
+      if (youtubeVideoId) {
+        setResponseStatus(event, 422);
+        return {
+          error:
+            "This clip plays in YouTube's embedded player. Clips stores no video file for it.",
+          errorCode: "embed_backed_recording",
+          watchUrl: youtubeWatchUrl(youtubeVideoId),
+        };
+      }
+
       if (isLoomEmbedBackedRecording(rec)) {
         let embedUrl = loomEmbedUrlForRecording(rec);
         if (!embedUrl) {
@@ -487,9 +492,20 @@ export default defineEventHandler(async (event: H3Event) => {
         return loomEmbedResponse(embedUrl);
       }
 
-      const blob = await readAppState(`recording-blob-${recordingId}`).catch(
-        () => null,
-      );
+      // Without an upload provider the file sits in the owner's application
+      // state, which a download link (no session) has to read as the owner.
+      const readBlob = () =>
+        // coercion-ok: unchanged playback fallback; an unreadable blob is treated like a missing one and served from videoUrl below
+        readAppState(`recording-blob-${recordingId}`).catch(() => null);
+      const blob = download
+        ? await runWithRequestContext<Awaited<ReturnType<typeof readBlob>>>(
+            {
+              userEmail: download.recording.ownerEmail,
+              orgId: download.recording.organizationId,
+            },
+            readBlob,
+          )
+        : await readBlob();
       const b64 = typeof blob?.data === "string" ? blob.data : null;
       const rangeHeader = getRequestHeader(event, "range");
 
@@ -565,14 +581,17 @@ export default defineEventHandler(async (event: H3Event) => {
             upstream = await fetchProviderMedia(sourceUrl, rangeHeader);
           }
         } catch (err) {
-          setResponseStatus(event, statusCodeForProviderFetchError(err));
+          setResponseStatus(
+            event,
+            notGrantExpiry(statusCodeForProviderFetchError(err)),
+          );
           return { error: messageForProviderFetchError(err) };
         }
         if (!(upstream instanceof Response)) {
-          setResponseStatus(event, upstream.status);
+          setResponseStatus(event, notGrantExpiry(upstream.status));
           return { error: upstream.error };
         }
-        if (upstream.status >= 500) {
+        if (notGrantExpiry(upstream.status) >= 500) {
           captureRouteError(
             new Error(
               `Storage provider returned ${upstream.status} for recording media`,
@@ -675,6 +694,6 @@ export default defineEventHandler(async (event: H3Event) => {
 
       setResponseHeader(event, "Content-Length", String(total));
       return bytes;
-    },
+    }),
   );
 });

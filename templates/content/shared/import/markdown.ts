@@ -20,6 +20,11 @@ import { unified, type Processor } from "unified";
 import { parse as parseYaml } from "yaml";
 
 import {
+  splitMarkdownExportManifest,
+  type ExportManifest,
+  type ExportManifestField,
+} from "../blocks-fields-manifest";
+import {
   nfmToDoc,
   notionSpanAttrs,
   pushAll,
@@ -29,6 +34,11 @@ import {
 } from "../nfm";
 import { legacyMarkdownToNfm } from "../notion-markdown";
 import {
+  pendingWikiLinksAsWikiText,
+  pendingWikiTarget,
+} from "../wiki-link-href";
+import { isExpiringFileUrl } from "./expiring-links";
+import {
   afterHiddenToken,
   HIDDEN_HTML_ELEMENTS,
   type HiddenHtmlElement,
@@ -37,8 +47,26 @@ import {
   type HtmlToken,
 } from "./html-fragment";
 import { describeDataUrl, ImportNoteBag } from "./notes";
-import { classifyImportReference, type ImportReference } from "./paths";
-import type { ImportFrontmatter, ImportedPage, MarkdownDialect } from "./types";
+import {
+  classifyImportReference,
+  type ImportReference,
+  isMarkdownFilePath,
+} from "./paths";
+import type {
+  ImportFrontmatter,
+  ImportedPage,
+  ImportNoteKind,
+  MarkdownDialect,
+} from "./types";
+import {
+  pendingWikiLink,
+  standInWikiLinks,
+  visibleWikiText,
+  type WikiLink,
+  wikiLinkText,
+  type WikiStandIns,
+  type WrittenWikiLink,
+} from "./wiki-links";
 
 /**
  * Prefix for image sources and link targets that wait on an upload or on the
@@ -53,7 +81,8 @@ function newReferencePrefix(): string {
 
 export type ImportReferenceSlot =
   | { role: "asset"; reference: ImportReference; written: string }
-  | { role: "link"; reference: ImportReference; written: string };
+  | { role: "link"; reference: ImportReference; written: string }
+  | { role: "wiki"; link: WikiLink; written: string };
 
 export interface MarkdownImportDraft {
   sourceName: string;
@@ -92,7 +121,10 @@ const NFM_SIGNALS = [
   /^\t*<(?:callout|columns|column|synced_block|synced_block_reference|table_of_contents|page|database)\b/m,
   /<mention-[a-z-]+\b/,
   /\{(?:color|toggle)="[^"]*"\}\s*$/m,
+  // An image copied from Assets keeps its asset id, beside any color.
+  /\{(?:color="[^"]*"\s+)?asset="[^"]*"(?:\s+color="[^"]*")?\}\s*$/m,
   /^\t*<table\s+header-(?:row|column)=/m,
+  /^\t*<details\s[^>]*\bmarkdown="1"/m,
 ];
 
 const GITHUB_ALERTS: Record<string, { icon: string; color: string }> = {
@@ -196,6 +228,10 @@ const HTML_BLOCK_BREAKS = new Set([
 /** Tags a flattened HTML block reproduces faithfully, so they need no note. */
 const FAITHFUL_HTML_TAGS = new Set(["p", "br", "img", "a", "hr", "pre"]);
 const MAX_BLOCK_NESTING = 64;
+const ASIDE_OPEN_RE = /^[ \t]*<aside>[ \t]*$/i;
+const ASIDE_CLOSE_RE = /^[ \t]*<\/aside>[ \t]*$/i;
+const LEADING_EMOJI_RE =
+  /^((?:\p{Extended_Pictographic}|\p{Regional_Indicator}{2})(?:[\uFE0F\u200D\p{Emoji_Modifier}\p{Extended_Pictographic}])*)[ \t\u00A0]+/u;
 /**
  * The parser pairs the emphasis, strikethrough, and link delimiters of one
  * paragraph, heading, or table cell in time that grows with the square of
@@ -270,20 +306,32 @@ export interface ParseMarkdownImportInput {
   sourcePath: string;
   text: string;
   tablePadding: TablePaddingBudget;
+  fallbackTitle?: string;
+  asideCallouts?: boolean;
+  notes?: ReadonlyArray<{ kind: ImportNoteKind; sample?: string }>;
 }
 
 export function parseMarkdownImport(
   input: ParseMarkdownImportInput,
 ): MarkdownImportDraft {
-  const text = input.text.replace(/^﻿/, "").replace(/\r\n?/g, "\n");
+  const exported = splitMarkdownExportManifest(
+    input.text.replace(/^﻿/, "").replace(/\r\n?/g, "\n"),
+  );
+  const text = exported.body;
   const notes = new ImportNoteBag();
+  for (const note of input.notes ?? []) notes.add(note.kind, note.sample);
+  const bodyField = noteExportManifest(exported.manifest, text, notes);
   const frontmatterMatch = FRONTMATTER_RE.exec(text);
   const body = frontmatterMatch ? text.slice(frontmatterMatch[0].length) : text;
   const frontmatter = readFrontmatter(
     frontmatterMatch ? (frontmatterMatch[1] ?? "") : null,
     notes,
   );
-  const dialect: MarkdownDialect = looksLikeNfm(body) ? "nfm" : "markdown";
+  // A Content export is its page's stored Markdown, whatever it looks like. An
+  // unreadable manifest may not be one, so its body is read like any file.
+  const storedForm = exported.manifest.kind === "read";
+  const dialect: MarkdownDialect =
+    storedForm || looksLikeNfm(body) ? "nfm" : "markdown";
   const referencePrefix = newReferencePrefix();
 
   let blocks: PMNode[];
@@ -295,10 +343,15 @@ export function parseMarkdownImport(
       body,
       notes,
       referencePrefix,
+      storedForm,
     );
     blocks = converted.blocks;
     slots = converted.slots;
-    coverage = { kind: "nfm", source: body, accounted: converted.dropped };
+    coverage = {
+      kind: "nfm",
+      source: visibleWikiText(body),
+      accounted: converted.dropped.map(visibleWikiText),
+    };
   } else {
     const converter = new MarkdownConverter(
       input.sourcePath,
@@ -306,6 +359,7 @@ export function parseMarkdownImport(
       notes,
       referencePrefix,
       input.tablePadding,
+      input.asideCallouts === true,
     );
     blocks = converter.convert();
     slots = converter.slots;
@@ -316,7 +370,13 @@ export function parseMarkdownImport(
     };
   }
 
-  const title = takeTitle(blocks, frontmatter.title, input.sourcePath, notes);
+  const title = takeTitle(
+    blocks,
+    frontmatter.title,
+    input.fallbackTitle ?? titleFromFilename(input.sourcePath),
+    notes,
+    bodyOwnsOpeningHeading(body, bodyField),
+  );
   return {
     sourceName: input.sourcePath,
     dialect,
@@ -503,6 +563,72 @@ function withoutCodeSpans(paragraph: string): string {
   return parts.join("");
 }
 
+// The page body is the export's primary field, one per database the page
+// belongs to, each a copy of it. Its other fields, and the block identities of
+// all of them, do not come back: an import is a new page. Returns the field
+// that holds the body, when the manifest has one.
+function noteExportManifest(
+  manifest: ExportManifest,
+  body: string,
+  notes: ImportNoteBag,
+): ExportManifestField | undefined {
+  if (manifest.kind === "unreadable")
+    notes.add("export-manifest-unreadable", manifest.reason);
+  if (manifest.kind !== "read") return undefined;
+  const bodyField =
+    manifest.fields.find((field) => field.primary === true) ??
+    olderExportBodyField(manifest.fields, body);
+  for (const field of manifest.fields) {
+    if (field.primary === true || field === bodyField) continue;
+    if (field.markdown.trim())
+      notes.add("blocks-field-not-imported", field.name);
+  }
+  return bodyField;
+}
+
+// An export heads the body with the page title unless the body already opens
+// with that heading, so a body whose field opens with the same line keeps it.
+function bodyOwnsOpeningHeading(
+  body: string,
+  bodyField: ExportManifestField | undefined,
+): boolean {
+  if (!bodyField) return false;
+  const opening = firstContentLine(body);
+  const stored = firstContentLine(bodyField.markdown);
+  return (
+    /^#\s/.test(opening) &&
+    (opening === stored || opening === pendingWikiLinksAsWikiText(stored))
+  );
+}
+
+function firstContentLine(markdown: string): string {
+  return markdown.replace(/^(?:[ \t]*\r?\n)+/, "").split(/\r?\n/, 1)[0];
+}
+
+// An older export names no primary field; its body ends the file. Another
+// field can end it too, and only one is the body, so the rest are reported.
+function olderExportBodyField(
+  fields: readonly ExportManifestField[],
+  body: string,
+): ExportManifestField | undefined {
+  const end = body.trimEnd();
+  let found: ExportManifestField | undefined;
+  for (const field of fields) {
+    const markdown = field.markdown.trim();
+    if (
+      field.primary !== null ||
+      !markdown ||
+      !(
+        end.endsWith(markdown) ||
+        end.endsWith(pendingWikiLinksAsWikiText(markdown))
+      )
+    )
+      continue;
+    if (!found || markdown.length > found.markdown.trim().length) found = field;
+  }
+  return found;
+}
+
 interface FrontmatterFields {
   title: string | null;
   description: string | null;
@@ -589,8 +715,9 @@ function frontmatterRecord(
 function takeTitle(
   blocks: PMNode[],
   frontmatterTitle: string | null,
-  sourcePath: string,
+  fileTitle: string,
   notes: ImportNoteBag,
+  headingInBody: boolean,
 ): {
   title: string;
   source: ImportedPage["titleSource"];
@@ -617,6 +744,8 @@ function takeTitle(
       heading: duplicate ? headingText : null,
     };
   }
+  if (heading && headingText && headingInBody)
+    return { title: headingText, source: "heading", heading: null };
   if (heading && headingText) {
     blocks.shift();
     if (
@@ -628,11 +757,7 @@ function takeTitle(
     }
     return { title: headingText, source: "heading", heading: headingText };
   }
-  return {
-    title: titleFromFilename(sourcePath),
-    source: "filename",
-    heading: null,
-  };
+  return { title: fileTitle, source: "filename", heading: null };
 }
 
 class MarkdownConverter {
@@ -647,6 +772,9 @@ class MarkdownConverter {
   private readonly footnoteNumbers = new Map<string, number>();
   private depth = 0;
   private root: Root | null = null;
+  private wiki: WikiStandIns | null = null;
+  private linkTextDepth = 0;
+  private cellDepth = 0;
 
   constructor(
     private readonly sourcePath: string,
@@ -654,10 +782,17 @@ class MarkdownConverter {
     private readonly notes: ImportNoteBag,
     private readonly referencePrefix: string,
     private readonly tablePadding: TablePaddingBudget,
+    private readonly asideCallouts: boolean,
   ) {}
 
   convert(): PMNode[] {
-    const root = parseMarkdown(this.source, this.notes);
+    this.wiki = standInWikiLinks(this.source);
+    const root = parseMarkdown(
+      this.wiki?.text ?? this.source,
+      this.notes,
+      this.source,
+    );
+    if (this.wiki) restoreWikiStandIns(root, this.wiki);
     this.root = root;
     walk(root, (node) => {
       if (node.type === "definition") {
@@ -683,7 +818,13 @@ class MarkdownConverter {
 
   /** Every string in the source a reader would see once it renders. */
   visibleText(): string[] {
-    return this.root ? visibleTextOf(this.root) : [];
+    return this.root ? this.visibleTextOf(this.root) : [];
+  }
+
+  private visibleTextOf(node: Nodes): string[] {
+    const texts = visibleTextOf(node);
+    const wiki = this.wiki;
+    return wiki ? texts.map((text) => wiki.visible(text)) : texts;
   }
 
   private numberFootnotes(root: Root) {
@@ -766,6 +907,14 @@ class MarkdownConverter {
           index--;
         }
         continue;
+      }
+      if (this.asideCallouts && ASIDE_OPEN_RE.test(htmlSource(node) ?? "")) {
+        const callout = this.aside(nodes, index);
+        if (callout) {
+          out.push(callout.node);
+          index = callout.end;
+          continue;
+        }
       }
       pushAll(out, this.block(node));
     }
@@ -953,12 +1102,40 @@ class MarkdownConverter {
 
   /** Stored tables hold no images, so an image in a cell keeps its alt text. */
   private cellBlocks(cell: TableCell): PMNode[] {
-    return this.paragraphs(this.inline(cell.children, [])).flatMap((block) => {
+    this.cellDepth += 1;
+    const inline = this.inline(cell.children, []);
+    this.cellDepth -= 1;
+    return this.paragraphs(inline).flatMap((block) => {
       if (block.type !== "image") return [block];
       this.notes.add("unsupported-markdown", this.sourceSlice(cell));
       const alt = String(block.attrs?.alt ?? "");
       return alt ? [{ type: "paragraph", content: [textNode(alt, [])] }] : [];
     });
+  }
+
+  private aside(
+    nodes: readonly RootContent[],
+    start: number,
+  ): { node: PMNode; end: number } | null {
+    let depth = 1;
+    for (let index = start + 1; index < nodes.length; index++) {
+      const html = htmlSource(nodes[index]);
+      if (html === null) continue;
+      if (ASIDE_OPEN_RE.test(html)) depth += 1;
+      else if (ASIDE_CLOSE_RE.test(html)) depth -= 1;
+      if (depth > 0) continue;
+      const content = this.blocks(nodes.slice(start + 1, index));
+      const icon = takeLeadingEmoji(content);
+      return {
+        node: {
+          type: "notionCallout",
+          attrs: { icon: icon ?? "", color: null },
+          content: content.length ? content : [{ type: "paragraph" }],
+        },
+        end: index,
+      };
+    }
+    return null;
   }
 
   /**
@@ -982,7 +1159,7 @@ class MarkdownConverter {
       "before" in closedInHead
         ? closedInHead.before
         : opening.slice(openingTag.length);
-    let summary = "";
+    let title: PMNode[] = [];
     const summaryOpen = /<summary\b[^<>]*>/i.exec(head);
     if (summaryOpen) {
       // One search from the first `<summary>`, not one lazy regex, so many
@@ -992,9 +1169,7 @@ class MarkdownConverter {
       summaryClose.lastIndex = textStart;
       const close = summaryClose.exec(head);
       if (close) {
-        summary = collapseWhitespace(
-          htmlVisibleText(head.slice(textStart, close.index)),
-        );
+        title = this.toggleTitle(head.slice(textStart, close.index));
         head =
           head.slice(0, summaryOpen.index) +
           head.slice(close.index + close[0].length);
@@ -1042,12 +1217,40 @@ class MarkdownConverter {
     return {
       node: {
         type: "notionToggle",
-        attrs: { summary, ...(open ? { open: true } : {}) },
-        content: children,
+        ...(open ? { attrs: { open: true } } : {}),
+        content: [
+          title.length
+            ? { type: "notionToggleSummary", content: title }
+            : { type: "notionToggleSummary" },
+          ...children,
+        ],
       },
       end,
       after,
     };
+  }
+
+  /**
+   * A `<summary>`'s text on the one line a title has, with its formatting and
+   * links. A summary holding blocks keeps only its text.
+   */
+  private toggleTitle(html: string): PMNode[] {
+    const pieces = this.htmlFragment(html);
+    const inline: PMNode[] = [];
+    for (const piece of pieces) {
+      if ("block" in piece || "paragraphBreak" in piece) {
+        const text = collapseWhitespace(htmlVisibleText(html));
+        return text ? [{ type: "text", text }] : [];
+      }
+      if (piece.type === "hardBreak") {
+        inline.push({ type: "text", text: " " });
+      } else if (piece.text) {
+        inline.push({ ...piece, text: piece.text.replace(/\s+/g, " ") });
+      } else {
+        inline.push(piece);
+      }
+    }
+    return normalizeInline(inline);
   }
 
   private inline(
@@ -1063,12 +1266,19 @@ class MarkdownConverter {
 
     for (const node of nodes) {
       if (html.hidden && node.type !== "html") {
-        pushAll(this.accounted, visibleTextOf(node));
+        pushAll(this.accounted, this.visibleTextOf(node));
         continue;
       }
       switch (node.type) {
         case "text":
-          out.push(textNode(joinSoftBreaks(node.value), active()));
+          pushAll(
+            out,
+            this.text(
+              joinSoftBreaks(node.value),
+              active(),
+              html.stack.some((entry) => entry.name === "a"),
+            ),
+          );
           break;
         case "emphasis":
           pushAll(out, this.inline(node.children, [...active(), ITALIC]));
@@ -1405,7 +1615,9 @@ class MarkdownConverter {
     children: (marks: PMMark[]) => InlinePiece[],
   ): InlinePiece[] {
     const mark = this.linkMark(url, title);
+    this.linkTextDepth += 1;
     const pieces = children(mark ? [...marks, mark] : [...marks]);
+    this.linkTextDepth -= 1;
     if (
       mark &&
       pieces.length > 0 &&
@@ -1454,10 +1666,53 @@ class MarkdownConverter {
         ? describeDataUrl(reference.url)
         : url || label;
     const src =
-      reference.kind === "remote"
+      reference.kind === "remote" && !isExpiringFileUrl(reference.url)
         ? reference.url
         : this.slot({ role: "asset", reference, written });
     return { type: "image", attrs: { src, alt: label } };
+  }
+
+  private text(
+    value: string,
+    marks: readonly PMMark[],
+    inAnchor: boolean,
+  ): InlinePiece[] {
+    const wiki = this.wiki;
+    if (!wiki) return [textNode(value, marks)];
+    if (
+      inAnchor ||
+      this.linkTextDepth > 0 ||
+      marks.some((mark) => mark.type === "link" || mark.type === "code")
+    ) {
+      return [textNode(wiki.restore(value), marks)];
+    }
+    return wiki
+      .pieces(value)
+      .map((piece) =>
+        typeof piece === "string"
+          ? textNode(piece, marks)
+          : this.wikiLink(piece, marks),
+      );
+  }
+
+  private wikiLink(
+    { link, written }: WrittenWikiLink,
+    marks: readonly PMMark[],
+  ): InlinePiece {
+    if (link.image && this.cellDepth === 0) {
+      return {
+        block: {
+          type: "image",
+          attrs: {
+            src: this.slot({ role: "wiki", link, written }),
+            alt: link.label ?? "",
+          },
+        },
+      };
+    }
+    return wikiLinkTextNode({ link, written }, marks, (slot) =>
+      this.slot(slot),
+    );
   }
 
   private slot(slot: ImportReferenceSlot): string {
@@ -1484,9 +1739,16 @@ function importedLinkHref(
   notes: ImportNoteBag,
   slot: (value: ImportReferenceSlot) => string,
 ): string | null {
+  const pending = pendingWikiTarget(written);
+  if (pending && !written.includes("?") && !isMarkdownFilePath(pending.name)) {
+    return slot({ role: "wiki", link: pendingWikiLink(pending), written });
+  }
   const reference = classifyImportReference(sourcePath, written);
   switch (reference.kind) {
     case "remote":
+      return isExpiringFileUrl(reference.url)
+        ? slot({ role: "link", reference, written })
+        : reference.url;
     case "anchor":
       return reference.url;
     case "relative":
@@ -1571,21 +1833,28 @@ function convertNfm(
   body: string,
   notes: ImportNoteBag,
   referencePrefix: string,
+  storedForm: boolean,
 ): { blocks: PMNode[]; slots: ImportReferenceSlot[]; dropped: string[] } {
   const dropped: string[] = [];
-  const doc = nfmToDoc(
+  const { text, wiki } = withWikiStandIns(
     dropDeepNfmLines(
-      legacyMarkdownToNfm(indentContainerBodies(body, notes)),
+      // The legacy passes reread other tools' indentation, which would change
+      // what a Content export's own Markdown means.
+      storedForm
+        ? body
+        : legacyMarkdownToNfm(indentContainerBodies(body, notes)),
       notes,
       dropped,
     ),
   );
+  const doc = nfmToDoc(text);
   const slots: ImportReferenceSlot[] = [];
   const slot = (value: ImportReferenceSlot) => {
     slots.push(value);
     return `${referencePrefix}${slots.length - 1}`;
   };
   const visit = (node: PMNode) => {
+    if (wiki) restoreWikiText(node, wiki);
     if (
       (node.type === "image" ||
         node.type === "video" ||
@@ -1604,7 +1873,10 @@ function convertNfm(
       const reference = classifyImportReference(sourcePath, src);
       const written =
         reference.kind === "data-url" ? describeDataUrl(reference.url) : src;
-      if (reference.kind !== "remote") {
+      if (
+        reference.kind !== "remote" ||
+        (node.type === "image" && isExpiringFileUrl(reference.url))
+      ) {
         node.attrs = {
           ...node.attrs,
           src: slot({ role: "asset", reference, written }),
@@ -1636,13 +1908,151 @@ function convertNfm(
     for (const child of node.content ?? []) visit(child);
   };
   for (const block of doc.content) visit(block);
+  const content = wiki
+    ? withWikiLinks(doc.content, wiki, slot, "doc")
+    : doc.content;
   const blocks =
-    doc.content.length === 1 &&
-    doc.content[0].type === "paragraph" &&
-    !doc.content[0].content?.length
+    content.length === 1 &&
+    content.every(
+      (block) => block.type === "paragraph" && !block.content?.length,
+    )
       ? []
-      : doc.content;
+      : content;
   return { blocks, slots, dropped };
+}
+
+function withWikiStandIns(nfm: string): {
+  text: string;
+  wiki: WikiStandIns | null;
+} {
+  const wiki = standInWikiLinks(nfm);
+  return { text: wiki?.text ?? nfm, wiki };
+}
+
+function restoreWikiText(node: PMNode, wiki: WikiStandIns) {
+  if (
+    node.type === "text" &&
+    node.marks?.some((mark) => mark.type === "code" || mark.type === "link")
+  ) {
+    node.text = wiki.restore(node.text ?? "");
+  }
+  const restore = (value: unknown): unknown => {
+    if (typeof value === "string") return wiki.restore(value);
+    if (Array.isArray(value)) return value.map(restore);
+    if (value && typeof value === "object") {
+      return Object.fromEntries(
+        Object.entries(value).map(([key, entry]) => [key, restore(entry)]),
+      );
+    }
+    return value;
+  };
+  const restoreAttrs = (attrs: Record<string, unknown>) =>
+    Object.fromEntries(
+      Object.entries(attrs).map(([key, value]) => [
+        key,
+        key === "attrsJson" && typeof value === "string"
+          ? JSON.stringify(restore(JSON.parse(value)))
+          : restore(value),
+      ]),
+    );
+  if (node.attrs) node.attrs = restoreAttrs(node.attrs);
+  if (node.marks) {
+    node.marks = node.marks.map((mark) =>
+      mark.attrs ? { ...mark, attrs: restoreAttrs(mark.attrs) } : mark,
+    );
+  }
+}
+
+function wikiImageBlock(
+  block: PMNode,
+  wiki: WikiStandIns,
+  slot: (value: ImportReferenceSlot) => string,
+): PMNode | null {
+  const only = onlyItem(block.content ?? []);
+  if (
+    block.type !== "paragraph" ||
+    only?.type !== "text" ||
+    only.marks?.length
+  ) {
+    return null;
+  }
+  const piece = onlyItem(wiki.pieces(only.text ?? ""));
+  if (typeof piece !== "object" || !piece.link.image) return null;
+  return {
+    type: "image",
+    attrs: {
+      src: slot({ role: "wiki", ...piece }),
+      alt: piece.link.label ?? "",
+    },
+  };
+}
+
+function onlyItem<T>(items: readonly T[]): T | undefined {
+  return items.length === 1 ? items[0] : undefined;
+}
+
+const WIKI_IMAGE_PARENTS = new Set([
+  "doc",
+  "notionCallout",
+  "notionColumn",
+  "notionSyncedBlock",
+  "notionToggle",
+]);
+const WIKI_IMAGE_AFTER_FIRST_PARENTS = new Set([
+  "blockquote",
+  "listItem",
+  "taskItem",
+]);
+
+function withWikiLinks(
+  nodes: PMNode[],
+  wiki: WikiStandIns,
+  slot: (value: ImportReferenceSlot) => string,
+  parent: string,
+): PMNode[] {
+  return nodes.flatMap((node, index) => {
+    if (node.type !== "text") {
+      const image =
+        WIKI_IMAGE_PARENTS.has(parent) ||
+        (index > 0 && WIKI_IMAGE_AFTER_FIRST_PARENTS.has(parent))
+          ? wikiImageBlock(node, wiki, slot)
+          : null;
+      if (image) return [image];
+      if (node.content) {
+        node.content = withWikiLinks(node.content, wiki, slot, node.type);
+      }
+      return [node];
+    }
+    const text = node.text ?? "";
+    const marks = node.marks ?? [];
+    if (
+      parent === "codeBlock" ||
+      marks.some((mark) => mark.type === "code" || mark.type === "link")
+    ) {
+      return [{ ...node, text: wiki.restore(text) }];
+    }
+    return wiki
+      .pieces(text)
+      .map((piece) =>
+        typeof piece === "string"
+          ? { ...node, text: piece }
+          : wikiLinkTextNode(piece, marks, slot),
+      );
+  });
+}
+
+function wikiLinkTextNode(
+  { link, written }: WrittenWikiLink,
+  marks: readonly PMMark[],
+  slot: (value: ImportReferenceSlot) => string,
+): PMNode {
+  const href = link.name
+    ? slot({ role: "wiki", link, written })
+    : `#${encodeURIComponent(link.heading ?? "")}`;
+  return textNode(wikiLinkText(link), [
+    ...marks,
+    { type: "link", attrs: { href } },
+  ]);
 }
 
 const TOO_DEEP_NFM_INDENT = "\t".repeat(MAX_BLOCK_NESTING + 1);
@@ -1677,9 +2087,8 @@ const NFM_CONTAINER_OPEN_RE =
 const MAX_REPAIRED_NESTING = 16;
 
 /**
- * NFM nests a container's body one tab deeper than its tags, and the parser
- * drops an untabbed body. Hand-written and agent-written NFM often omits the
- * tab, so indent such a body before parsing instead of losing it.
+ * NFM nests a container's body one tab deeper than its tags. Hand-written and
+ * agent-written NFM often omits the tab, so indent such a body before parsing.
  */
 function indentContainerBodies(nfm: string, notes: ImportNoteBag): string {
   // `base` is the tabs added to the container's own tags; `shift` is the
@@ -1821,7 +2230,11 @@ function withoutInlineDelimiters(this: Processor) {
  * paragraphs, headings, and table cells that hold the most are first replaced
  * with stand-ins the parser reads as text, then restored in the parsed text.
  */
-function parseMarkdown(source: string, notes: ImportNoteBag): Root {
+function parseMarkdown(
+  source: string,
+  notes: ImportNoteBag,
+  original = source,
+): Root {
   if (delimiterCostUpperBound(source) <= INLINE_DELIMITER_BUDGET) {
     return markdownParser().parse(source) as Root;
   }
@@ -1857,7 +2270,7 @@ function parseMarkdown(source: string, notes: ImportNoteBag): Root {
     ranges.push(block);
     notes.add(
       "unsupported-markdown",
-      source.slice(block.start, Math.min(block.end, block.start + 200)),
+      original.slice(block.start, Math.min(block.end, block.start + 200)),
     );
   }
   if (!ranges.length) return markdownParser().parse(source) as Root;
@@ -1923,6 +2336,21 @@ function delimiterCostUpperBound(source: string): number {
     }
   }
   return cost + count * count;
+}
+
+function restoreWikiStandIns(root: Root, wiki: WikiStandIns) {
+  walk(root, (node) => {
+    if (node.type !== "text" && "value" in node) {
+      node.value = wiki.restore(node.value);
+    }
+    if ("url" in node) node.url = wiki.restore(node.url);
+    if ("title" in node && node.title) node.title = wiki.restore(node.title);
+    if ("alt" in node && node.alt) node.alt = wiki.restore(node.alt);
+    if ("label" in node && node.label) node.label = wiki.restore(node.label);
+    if ("identifier" in node) node.identifier = wiki.restore(node.identifier);
+    if ("lang" in node && node.lang) node.lang = wiki.restore(node.lang);
+    if ("meta" in node && node.meta) node.meta = wiki.restore(node.meta);
+  });
 }
 
 /** The text a reader sees in a parsed node and its descendants. */
@@ -2008,6 +2436,28 @@ function normalizeInline(nodes: readonly PMNode[]): PMNode[] {
   // Not `/\s+$/`: it rescans every run of spaces that isn't at the end.
   if (last?.type === "text") last.text = last.text?.trimEnd();
   return out;
+}
+
+function takeLeadingEmoji(blocks: PMNode[]): string | null {
+  if (blocks[0]?.type !== "paragraph") return null;
+  const first = blocks[0];
+  const inline = first.content ?? [];
+  if (inline[0]?.type !== "text") return null;
+  const text = inline[0];
+  const value = text.text ?? "";
+  const match = LEADING_EMOJI_RE.exec(value);
+  const icon = match?.[1];
+  if (!match || !icon) return null;
+  const rest = value.slice(match[0].length);
+  const others = inline.slice(1);
+  const content = rest ? [{ ...text, text: rest }, ...others] : others;
+  if (content.length) blocks[0] = { ...first, content };
+  else blocks.shift();
+  return icon;
+}
+
+function htmlSource(node: RootContent | undefined): string | null {
+  return node?.type === "html" ? node.value : null;
 }
 
 function withLeadingParagraph(blocks: PMNode[]): PMNode[] {

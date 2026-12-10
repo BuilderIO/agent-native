@@ -7,8 +7,8 @@ import {
   IconX,
 } from "@tabler/icons-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { toast } from "sonner";
 
+import { toast } from "../app/shared/toast.js";
 import { Button } from "../ui/button.js";
 import { Textarea } from "../ui/textarea.js";
 import {

@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { z } from "zod";
 
 import {
@@ -7,6 +7,11 @@ import {
 } from "../server/lib/dashboard-github-sync/folder-sync";
 
 export default defineAction({
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: true,
+  },
   description:
     "Export app changes from a linked dashboard folder as one GitHub pull request. Only dashboards " +
     "whose GitHub file is unchanged since the last sync are exported; others are skipped with a reason " +
@@ -16,6 +21,8 @@ export default defineAction({
     folderId: z.string().min(1).describe("Dashboard folder ID"),
   }),
   http: { method: "POST" },
+  mcpTool: "search",
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
   run: async ({ folderId }) =>
     exportFolderSync(folderId, syncCallerFromRequest()),
 });

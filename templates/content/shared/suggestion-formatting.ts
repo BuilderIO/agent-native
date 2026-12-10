@@ -1,7 +1,11 @@
+import { suggestionNodeRole } from "../app/components/editor/suggestions/model";
 import {
   canonicalizeNfm,
   docToNfm,
+  longestRun,
+  nfmContextualSpellings,
   nfmToDoc,
+  pushAll,
   serializeInlineTextNodeWithOffsets,
   type PMNode,
 } from "./nfm";
@@ -12,6 +16,8 @@ type TextRun = {
   markValues: PMNode["marks"];
   serialized: string;
   textOffsets: number[];
+  /** L7 bridge: offsets past a reopened delimiter, each a text boundary. */
+  reopened?: Map<number, number>;
   from: number;
   to: number;
   sourceFrom: number;
@@ -19,8 +25,14 @@ type TextRun = {
   nonTextBefore: boolean;
   verbatim?: boolean;
   emptyCell?: boolean;
+  /** The writer puts a `\` before this run, which belongs to the syntax gap. */
+  escapedBlockMarker?: boolean;
+  /** Its placeholder starts with a digit, as the run's bytes do. */
+  digitLead?: boolean;
+  frame: number;
 };
 type TextRange = { from: number; to: number };
+type FramedRange = TextRange & { frame: number };
 
 export class SuggestionFormattingMappingError extends Error {
   constructor() {
@@ -55,20 +67,41 @@ function withoutMarks(node: PMNode): PMNode {
 }
 
 function longestBacktickRun(text: string): number {
-  return Math.max(0, ...(text.match(/`+/g) ?? []).map((run) => run.length));
+  return longestRun(text, /`+/g);
 }
 
-function formattingRuns(
-  source: string,
-  anchorEmptyCells = false,
-): {
+type FormattingRuns = {
   runs: TextRun[];
   nonTextAfter: boolean;
   restored: string;
   spans: Array<Record<SourceSide, SourceSpan>>;
   emptyCells: Array<{ sourceOffset: number; textOffset: number }>;
-} | null {
+};
+
+// Every suggestion on a Page maps its range through the same Page source, so
+// recent results are kept rather than reparsing the Page per suggestion.
+const recentFormattingRuns = new Map<string, FormattingRuns | null>();
+
+function formattingRuns(
+  source: string,
+  anchorEmptyCells = false,
+): FormattingRuns | null {
+  const key = `${anchorEmptyCells ? 1 : 0}${source}`;
+  if (recentFormattingRuns.has(key))
+    return recentFormattingRuns.get(key) as FormattingRuns | null;
+  const mapped = computeFormattingRuns(source, anchorEmptyCells);
+  if (recentFormattingRuns.size >= 8)
+    recentFormattingRuns.delete(recentFormattingRuns.keys().next().value!);
+  recentFormattingRuns.set(key, mapped);
+  return mapped;
+}
+
+function computeFormattingRuns(
+  source: string,
+  anchorEmptyCells: boolean,
+): FormattingRuns | null {
   const doc = nfmToDoc(source);
+  const spellings = nfmContextualSpellings(doc);
   let markerPrefix = "suggestiontextboundary";
   while (source.includes(markerPrefix)) markerPrefix += "z";
   const runs: TextRun[] = [];
@@ -77,7 +110,10 @@ function formattingRuns(
   // Block syntax between two runs maps to their shared text boundary; an image,
   // rule, or empty block there is a document position of its own and does not.
   let nonTextPending = false;
-  const withMarkers = (node: PMNode): PMNode => {
+  let frame = 0;
+  // `position` is the node's index among its siblings: NFM protects leading
+  // whitespace only in a block's first inline node.
+  const withMarkers = (node: PMNode, position = 0): PMNode => {
     if (node.type === "codeBlock") {
       const text = (node.content ?? [])
         .map((child) => child.text ?? "")
@@ -99,6 +135,7 @@ function formattingRuns(
         sourceTo: -1,
         nonTextBefore: nonTextPending,
         verbatim: true,
+        frame,
       });
       nonTextPending = false;
       offset += text.length;
@@ -119,6 +156,7 @@ function formattingRuns(
       // An empty cell has no text, so a zero-length run gives typing into it
       // a position on both sides.
       const index = runs.length;
+      frame += 1;
       runs.push({
         text: "",
         marks: "[]",
@@ -131,19 +169,29 @@ function formattingRuns(
         sourceTo: -1,
         nonTextBefore: nonTextPending,
         emptyCell: true,
+        frame,
       });
+      frame += 1;
       nonTextPending = true;
       const marker = { type: "text", text: `${markerPrefix}${index}x` };
       return { ...node, content: [{ ...paragraph, content: [marker] }] };
     }
     if (node.type === "text" && node.text) {
       const index = runs.length;
-      const marker = `${markerPrefix}${index}x`;
-      const serialized = serializeInlineTextNodeWithOffsets(node);
+      const serialized = serializeInlineTextNodeWithOffsets(
+        node,
+        spellings.escapedUnderscores.has(node),
+        spellings.escapedTrailingBang.has(node),
+        position === 0,
+      );
       if (!serialized) {
         nonTextPending = true;
         return node;
       }
+      // Inline math before a digit is written in another form, so the
+      // placeholder after it must start with a digit too.
+      const digitLead = /^\d/.test(serialized.source);
+      const marker = `${digitLead ? "0" : ""}${markerPrefix}${index}x`;
       runs.push({
         text: node.text,
         marks: JSON.stringify(node.marks ?? []),
@@ -155,6 +203,9 @@ function formattingRuns(
         sourceFrom: -1,
         sourceTo: -1,
         nonTextBefore: nonTextPending,
+        escapedBlockMarker: spellings.escapedBlockMarker.has(node),
+        digitLead,
+        frame,
       });
       nonTextPending = false;
       offset += node.text.length;
@@ -166,10 +217,11 @@ function formattingRuns(
       !node.content?.length
     )
       nonTextPending = true;
-    return {
-      ...node,
-      ...(node.content ? { content: node.content.map(withMarkers) } : {}),
-    };
+    const isFrame = suggestionNodeRole(node.type) === "frame";
+    if (isFrame) frame += 1;
+    const content = node.content?.map(withMarkers);
+    if (isFrame) frame += 1;
+    return { ...node, ...(content ? { content } : {}) };
   };
   const withPlaceholders = docToNfm({
     type: "doc",
@@ -178,17 +230,19 @@ function formattingRuns(
   let delta = 0;
   const markers: string[] = [];
   const restored = withPlaceholders.replace(
-    new RegExp(`${markerPrefix}(\\d+)\`*x`, "g"),
-    (token, rawIndex: string, position: number) => {
+    new RegExp(`(0?)${markerPrefix}(\\d+)\`*x`, "g"),
+    (token, lead: string, rawIndex: string, position: number) => {
       const index = Number(rawIndex);
       const run = runs[index]!;
       markers[index] = token;
+      if (Boolean(lead) !== Boolean(run.digitLead)) unmappable = true;
       if (run.verbatim && !resolveVerbatimRun(run, withPlaceholders, position))
         unmappable = true;
-      run.sourceFrom = position + delta;
+      const escape = run.escapedBlockMarker ? "\\" : "";
+      run.sourceFrom = position + delta + escape.length;
       run.sourceTo = run.sourceFrom + run.serialized.length;
-      delta += run.serialized.length - token.length;
-      return run.serialized;
+      delta += escape.length + run.serialized.length - token.length;
+      return escape + run.serialized;
     },
   );
   if (unmappable || runs.some((run) => run.sourceFrom < 0)) return null;
@@ -215,12 +269,16 @@ function formattingRuns(
         from: run.sourceFrom,
         to: run.sourceTo,
         textOffsets: run.textOffsets,
+        reopened: run.reopened, // L7 bridge
       },
     })),
   };
 }
 
-type SourceSpan = TextRange & { textOffsets: number[] };
+type SourceSpan = TextRange & {
+  textOffsets: number[];
+  reopened?: Map<number, number>; // L7 bridge
+};
 type SourceSide = "canonical" | "stored";
 
 export type SuggestionSourceAlignment = {
@@ -229,6 +287,7 @@ export type SuggestionSourceAlignment = {
   // Whether the offset is the edge of text both forms hold, including an
   // empty cell, so it maps exactly rather than into the syntax between.
   atTextEdge(offset: number, from: SourceSide): boolean;
+  withinText(range: TextRange, from: SourceSide): boolean;
 };
 
 let lastAlignment: {
@@ -260,7 +319,36 @@ function sourceAlignment(source: string): SuggestionSourceAlignment | null {
       canonical,
       map: (offset) => (inside(offset, source) ? offset : null),
       atTextEdge: (offset) => inside(offset, source),
+      withinText: ({ from, to }) =>
+        inside(from, source) && inside(to, source) && from <= to,
     };
+  // L7 bridge: canonical Markdown drops the editor's trailing empty paragraph,
+  // which a stored page may still hold on its last line; that line has no
+  // image.
+  const lastLine = source.trimEnd().lastIndexOf("\n");
+  const kept = source.slice(0, lastLine).replace(/\r$/, "");
+  if (
+    lastLine >= 0 &&
+    canonicalizeNfm(source.slice(lastLine)) === "<empty-block/>" &&
+    canonicalizeNfm(kept) === canonical
+  ) {
+    const alignment = sourceAlignment(kept);
+    return (
+      alignment && {
+        canonical,
+        map: (offset, from) =>
+          from === "stored" && offset > kept.length
+            ? null
+            : alignment.map(offset, from),
+        atTextEdge: (offset, from) =>
+          !(from === "stored" && offset > kept.length) &&
+          alignment.atTextEdge(offset, from),
+        withinText: (range, from) =>
+          !(from === "stored" && range.to > kept.length) &&
+          alignment.withinText(range, from),
+      }
+    );
+  }
   const mapped = formattingRuns(source, true) ?? formattingRuns(source, false);
   if (!mapped || mapped.restored !== canonical) return null;
   const texts = { canonical, stored: source };
@@ -271,6 +359,9 @@ function sourceAlignment(source: string): SuggestionSourceAlignment | null {
       spans.some(
         (span) => span[from].from === offset || span[from].to === offset,
       ),
+    withinText: ({ from: start, to: end }, from) =>
+      start <= end &&
+      spans.some((span) => span[from].from <= start && end <= span[from].to),
     map(offset, from) {
       if (!inside(offset, texts[from])) return null;
       const to: SourceSide = from === "canonical" ? "stored" : "canonical";
@@ -307,7 +398,11 @@ function sourceAlignment(source: string): SuggestionSourceAlignment | null {
           if (offset === own.from) return other.from;
           if (offset === own.to) return other.to;
           const index = own.textOffsets.indexOf(offset - own.from);
-          return index < 0 ? null : other.from + other.textOffsets[index]!;
+          const boundary =
+            index < 0 ? own.reopened?.get(offset - own.from) : index; // L7 bridge
+          return boundary === undefined
+            ? null
+            : other.from + other.textOffsets[boundary]!;
         }
         previous = { canonical: span.canonical.to, stored: span.stored.to };
       }
@@ -334,6 +429,9 @@ function normalizedSourceGap(source: string, from: number, to: number): string {
 }
 
 const TABLE_TAG = /<\/?(?:table|tr|td|th)\b[^>]*>/;
+const TABLE_TAG_AT = new RegExp(TABLE_TAG.source, "y");
+
+const ASCII_PUNCTUATION = /^[!-/:-@[-`{-~]$/; // L7 bridge
 
 // Canonical NFM writes a stored pipe table as an HTML table. Both reduce to
 // "|" between cells and a newline between rows, with or without the stored
@@ -368,6 +466,17 @@ function mapStoredSourceRuns(
     for (let index = 0; index < token.length; index += 1) {
       if (remainingWork-- <= 0) return false;
       if (source[position + index] !== token[index]) return false;
+    }
+    return true;
+  };
+  // L7 bridge: agents spell emphasis with underscores where the writer uses
+  // stars; the final parse check proves the delimiters pair up the same way.
+  const matchesDelimiters = (token: string, position: number) => {
+    for (let index = 0; index < token.length; index += 1) {
+      if (remainingWork-- <= 0) return false;
+      const stored = source[position + index];
+      if (stored !== token[index] && !(token[index] === "*" && stored === "_"))
+        return false;
     }
     return true;
   };
@@ -407,12 +516,26 @@ function mapStoredSourceRuns(
   let canonicalCursor = 0;
   const pieces: string[] = [];
   // An empty cell has no text to find, so it goes right after the first
-  // pipe that opens a cell, outside the delimiter row, where the gap before
-  // it matches. A row's closing pipe also reads as a row break, so a pipe
-  // opens a cell only when another pipe follows it on its line.
+  // syntax that opens a cell where the gap before it matches: an HTML
+  // table's cell tag, or a pipe outside the delimiter row. A row's closing
+  // pipe also reads as a row break, so a pipe opens a cell only when another
+  // pipe follows it on its line.
   const emptyCellStart = (canonicalTo: number) => {
-    for (let start = cursor + 1; start <= source.length; start += 1) {
-      if (!/[\s|:-]/.test(source[start - 1]!)) return -1;
+    let start = cursor;
+    while (start < source.length) {
+      TABLE_TAG_AT.lastIndex = start;
+      const tag = source[start] === "<" && TABLE_TAG_AT.exec(source);
+      if (tag) {
+        start += tag[0].length;
+        if (
+          /^<t[dh]\b/.test(tag[0]) &&
+          gapMatches(cursor, start, canonicalCursor, canonicalTo)
+        )
+          return start;
+        continue;
+      }
+      if (!/[\s|:-]/.test(source.charAt(start))) return -1;
+      start += 1;
       if (source[start - 1] !== "|") continue;
       const lineFrom = source.lastIndexOf("\n", start - 1) + 1;
       const lineTo = source.indexOf("\n", start);
@@ -440,6 +563,10 @@ function mapStoredSourceRuns(
     }
     const prefix = run.serialized.slice(0, run.textOffsets[0]);
     const suffix = run.serialized.slice(run.textOffsets[run.text.length]);
+    // L7 bridge: adjacent runs with the same formatting read as one, so the
+    // stored source may close and reopen the run's delimiters between two
+    // characters.
+    const reopen = prefix && suffix ? suffix + prefix : "";
     const tokens = run.text
       .split("")
       .map((_character, characterIndex) =>
@@ -451,9 +578,10 @@ function mapStoredSourceRuns(
     let found = false;
     for (let start = cursor; start < source.length; start += 1) {
       if (remainingWork < 0) return false;
-      if (!matches(prefix, start)) continue;
+      if (!matchesDelimiters(prefix, start)) continue; // L7 bridge
       let position = start + prefix.length;
       const textOffsets = [prefix.length];
+      let reopened: Map<number, number> | undefined; // L7 bridge
       let valid = true;
       for (
         let characterIndex = 0;
@@ -462,9 +590,35 @@ function mapStoredSourceRuns(
       ) {
         const token = tokens[characterIndex]!;
         const character = run.text[characterIndex]!;
+        // L7 bridge
+        if (
+          characterIndex > 0 &&
+          reopen &&
+          !matches(token, position) &&
+          matchesDelimiters(reopen, position)
+        ) {
+          position += reopen.length;
+          // The boundary before this character sits on both sides of the
+          // reopened delimiters.
+          (reopened ??= new Map()).set(position - start, characterIndex);
+        }
         if (matches(token, position)) position += token.length;
-        // Inline math is an atom, so a dollar in a parsed text run is literal.
-        else if (token === "\\$" && matches("$", position)) position += 1;
+        else if (
+          ASCII_PUNCTUATION.test(character) &&
+          // Emphasis must match as delimiters, not as escaped literal text.
+          !"*_~".includes(character) &&
+          token === `\\${character}` &&
+          matches(character, position)
+        )
+          position += 1;
+        // L7 bridge: a backslash before any punctuation reads as that
+        // punctuation.
+        else if (
+          ASCII_PUNCTUATION.test(character) &&
+          token === character &&
+          matches(`\\${character}`, position)
+        )
+          position += 2;
         else if (character === "\n" && token.startsWith("\n")) {
           const indent = token.slice(1);
           if (matches(`\r\n${indent}`, position)) position += 2 + indent.length;
@@ -481,7 +635,7 @@ function mapStoredSourceRuns(
         if (!valid) break;
         textOffsets.push(position - start);
       }
-      if (!valid || !matches(suffix, position)) continue;
+      if (!valid || !matchesDelimiters(suffix, position)) continue; // L7 bridge
       position += suffix.length;
       if (!gapMatches(cursor, start, canonicalCursor, run.sourceFrom))
         return false;
@@ -491,6 +645,7 @@ function mapStoredSourceRuns(
       run.sourceFrom = start;
       run.sourceTo = position;
       run.textOffsets = textOffsets;
+      run.reopened = reopened; // L7 bridge
       found = true;
       break;
     }
@@ -529,12 +684,23 @@ function resolveVerbatimRun(
 export type SuggestionFormattingSlicePart =
   | { type: "text"; text: string; marks: NonNullable<PMNode["marks"]> }
   | { type: "break"; text: string }
-  | { type: "indent"; text: string };
+  | { type: "indent"; text: string }
+  | { type: "block"; text: string };
 
+const EMPTY_BLOCK = "<empty-block/>";
+// The syntax that opens a line's block: a heading, list item, task, or quote.
+const BLOCK_MARKER = /^(?:#{1,6} |(?:> )+|[-*+] (?:\[[ xX]\] )?|\d+[.)] )/;
+const WHOLE_LINE_BLOCK =
+  /^(?:(?:-{3,}|\*{3,}|_{3,})[ \t]*|`{3,}[^\r\n`]*|~{3,}[^\r\n]*)(?=\r\n|\r|\n|$)/;
+
+// `blocks` admits block syntax and empty paragraphs. Without it a gap holds
+// only line breaks and indentation, which is what places a zero-width
+// boundary on one side of a gap or the other.
 function structuralGapParts(
   source: string,
   from: number,
   to: number,
+  blocks = true,
 ): SuggestionFormattingSlicePart[] | null {
   const parts: SuggestionFormattingSlicePart[] = [];
   let offset = from;
@@ -557,15 +723,42 @@ function structuralGapParts(
         source.lastIndexOf("\r", offset - 1),
       ) + 1;
     const atLineStart = /^\t*$/.test(source.slice(lineStart, offset));
-    if (!atLineStart || source[offset] !== "\t") return null;
-    const indentFrom = offset;
-    while (offset < to && source[offset] === "\t") offset += 1;
-    parts.push({
-      type: "indent",
-      text: "⇥".repeat(offset - indentFrom),
-    });
-    const heading = /^(?:#{1,6}) /.exec(source.slice(offset, to));
-    if (heading) offset += heading[0].length;
+    if (!atLineStart) return null;
+    if (source[offset] === "\t") {
+      const indentFrom = offset;
+      while (offset < to && source[offset] === "\t") offset += 1;
+      parts.push({
+        type: "indent",
+        text: "⇥".repeat(offset - indentFrom),
+      });
+      const heading = /^(?:#{1,6}) /.exec(source.slice(offset, to));
+      if (heading) offset += heading[0].length;
+      continue;
+    }
+    if (!blocks) return null;
+    // An empty paragraph or a block's opening syntax has no text of its own,
+    // so it is shown as written: a pilcrow for the paragraph, the marker
+    // otherwise. A marker is only whole when the slice holds all of it.
+    const lineEnd = offset + EMPTY_BLOCK.length;
+    if (
+      source.startsWith(EMPTY_BLOCK, offset) &&
+      lineEnd <= to &&
+      (lineEnd === source.length || /[\r\n]/.test(source[lineEnd]!))
+    ) {
+      parts.push({ type: "block", text: "¶" });
+      offset = lineEnd;
+      continue;
+    }
+    const line = WHOLE_LINE_BLOCK.exec(source.slice(offset));
+    if (line && offset + line[0].length <= to) {
+      parts.push({ type: "block", text: line[0] });
+      offset += line[0].length;
+      continue;
+    }
+    const marker = BLOCK_MARKER.exec(source.slice(offset, to));
+    if (!marker) return null;
+    parts.push({ type: "block", text: marker[0] });
+    offset += marker[0].length;
   }
   return parts;
 }
@@ -590,7 +783,7 @@ export function suggestionFormattingSourceSlice(
   const appendStructuralGap = (gapFrom: number, gapTo: number) => {
     const gapParts = structuralGapParts(source, gapFrom, gapTo);
     if (!gapParts) return false;
-    parts.push(...gapParts);
+    pushAll(parts, gapParts);
     return true;
   };
   for (const run of mapped.runs) {
@@ -608,7 +801,7 @@ export function suggestionFormattingSourceSlice(
       for (let index = 0; index <= run.text.length; index += 1) {
         if (textBoundarySourceOffset(run, index) === offset) return index;
       }
-      return null;
+      return run.reopened?.get(offset - run.sourceFrom) ?? null; // L7 bridge
     };
     const start = textIndex(overlapFrom);
     const end = textIndex(overlapTo);
@@ -633,13 +826,16 @@ function textBoundarySourceOffset(run: TextRun, index: number): number | null {
   return offset === undefined ? null : run.sourceFrom + offset;
 }
 
-function mergeRanges(ranges: TextRange[]): TextRange[] {
-  const merged: TextRange[] = [];
+function mergeRanges(ranges: FramedRange[]): FramedRange[] {
+  const merged: FramedRange[] = [];
+  let previous: FramedRange | undefined;
   for (const range of ranges.sort((left, right) => left.from - right.from)) {
-    const previous = merged[merged.length - 1];
-    if (previous && range.from <= previous.to)
+    if (previous?.frame === range.frame && range.from <= previous.to)
       previous.to = Math.max(previous.to, range.to);
-    else merged.push({ ...range });
+    else {
+      previous = { ...range };
+      merged.push(previous);
+    }
   }
   return merged;
 }
@@ -683,14 +879,14 @@ export function suggestionFormattingChanges(
   if (!previous || !next) throw new SuggestionFormattingMappingError();
   let left = 0;
   let right = 0;
-  const changes: TextRange[] = [];
+  const changes: FramedRange[] = [];
   while (left < previous.runs.length && right < next.runs.length) {
     const beforeRun = previous.runs[left]!;
     const afterRun = next.runs[right]!;
     const from = Math.max(beforeRun.from, afterRun.from);
     const to = Math.min(beforeRun.to, afterRun.to);
     if (beforeRun.marks !== afterRun.marks && to > from)
-      changes.push({ from, to });
+      changes.push({ from, to, frame: beforeRun.frame });
     if (beforeRun.to <= afterRun.to) left += 1;
     if (afterRun.to <= beforeRun.to) right += 1;
   }
@@ -773,7 +969,7 @@ export function suggestionFormattingSourceRange(
         sourceTo: run.sourceFrom,
         offset: run.from,
         structural: Boolean(
-          structuralGapParts(source, previousSourceTo, run.sourceFrom),
+          structuralGapParts(source, previousSourceTo, run.sourceFrom, false),
         ),
         afterText: index > 0,
         beforeText: true,
@@ -789,7 +985,7 @@ export function suggestionFormattingSourceRange(
       sourceTo: source.length,
       offset: previousTextTo,
       structural: Boolean(
-        structuralGapParts(source, previousSourceTo, source.length),
+        structuralGapParts(source, previousSourceTo, source.length, false),
       ),
       afterText: mapped.runs.length > 0,
       beforeText: false,
@@ -830,6 +1026,13 @@ export function suggestionFormattingSourceRange(
             affinity: preferredAffinity,
           });
       }
+      // L7 bridge
+      const reopened = run.reopened?.get(offset - run.sourceFrom);
+      if (reopened !== undefined)
+        candidates.push({
+          offset: run.from + reopened,
+          affinity: preferredAffinity,
+        });
     }
     for (const gap of gaps) {
       if (offset < gap.sourceFrom || offset > gap.sourceTo) continue;
@@ -855,13 +1058,13 @@ export function suggestionFormattingSourceRange(
       if (
         gap.afterText &&
         offset > gap.sourceFrom &&
-        structuralGapParts(source, gap.sourceFrom, offset)
+        structuralGapParts(source, gap.sourceFrom, offset, false)
       )
         candidates.push({ offset: gap.offset, affinity: "left" });
       if (
         gap.beforeText &&
         offset < gap.sourceTo &&
-        (structuralGapParts(source, offset, gap.sourceTo) ||
+        (structuralGapParts(source, offset, gap.sourceTo, false) ||
           !/[\r\n]/.test(opening) ||
           (gap.beforeCode && /^[^\r\n]*\r?\n$/.test(opening)))
       )

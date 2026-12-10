@@ -184,16 +184,14 @@ async function selectLayer(
   await expect(button).toBeVisible();
   await button.click(additive ? { modifiers: [PRIMARY] } : {});
   await expect(
-    button.locator('xpath=ancestor::*[@role="treeitem"][1]'),
+    button.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
   ).toHaveAttribute("aria-selected", "true");
 }
 
 async function selectedLayerIds(page: Page): Promise<string[]> {
   return page
     .getByRole("tree", { name: "Layers" })
-    .locator(
-      '[role="treeitem"][aria-selected="true"] [data-layer-row-button][data-layer-node-id]',
-    )
+    .locator('[role="treeitem"][aria-selected="true"][data-layer-node-id]')
     .evaluateAll((buttons) =>
       buttons
         .map((button) => button.getAttribute("data-layer-node-id"))
@@ -481,7 +479,7 @@ test("arrangement keyboard commands use physical brackets and persist across rel
       await page.reload({ waitUntil: "domcontentloaded" });
       await expect(
         page.getByRole("button", { name: "Move", exact: true }),
-      ).toBeVisible({ timeout: 30_000 });
+      ).toBeVisible();
       await enterDirectMode(page);
       await expect
         .poll(() => renderedOrder(page, "stack"))
@@ -553,7 +551,7 @@ test("overview board arrange commands measure, persist, and support context menu
       await page.reload({ waitUntil: "domcontentloaded" });
       await expect(
         page.getByRole("button", { name: "Move", exact: true }),
-      ).toBeVisible({ timeout: 30_000 });
+      ).toBeVisible();
       await expect(
         page.locator(
           "[data-board-surface-layer] iframe[data-design-preview-iframe]",
@@ -588,11 +586,6 @@ test("overview board arrange commands measure, persist, and support context menu
   await page
     .getByRole("menu")
     .last()
-    .getByRole("menuitem", { name: "Arrange" })
-    .hover();
-  await page
-    .getByRole("menu")
-    .last()
     .getByText("Send to back", { exact: true })
     .click();
   await expect
@@ -607,11 +600,6 @@ test("overview board arrange commands measure, persist, and support context menu
     .toEqual(["Red", "Green", "Blue"]);
 
   await rightClickBoardNode(page, "blue");
-  await page
-    .getByRole("menu")
-    .last()
-    .getByRole("menuitem", { name: "Arrange" })
-    .hover();
   await page
     .getByRole("menu")
     .last()

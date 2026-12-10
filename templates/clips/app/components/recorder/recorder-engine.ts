@@ -1,6 +1,6 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
 import { captureClientException } from "@agent-native/core/client/analytics";
-import { appBasePath } from "@agent-native/core/client/api-path";
+import { appApiPath } from "@agent-native/core/client/api-path";
 import { redactBrowserDiagnosticString } from "@shared/browser-diagnostics";
 import {
   errorMessage,
@@ -14,9 +14,14 @@ import {
   isLikelyPhoneMicLabel,
   type AudioInputFallback,
 } from "@shared/media-device-selection";
+import type { RecorderStage } from "@shared/recorder-stage";
 import {
-  SCREEN_CAPTURE_FRAME_RATE,
+  captureFrameRate,
+  trackReportedCaptureFrameRate,
   screenCaptureDisplayOptions,
+  type CaptureQuality,
+  type CaptureStartClockSource,
+  type RecordingCaptureMetadata,
 } from "@shared/recording-capture";
 import {
   classifyUploadResponseError,
@@ -101,17 +106,7 @@ type ExtendedDisplayMediaOptions = DisplayMediaStreamOptions & {
   systemAudio?: "include" | "exclude";
 };
 
-export type RecorderState =
-  | "idle"
-  | "pickingSources"
-  | "countdown"
-  | "recording"
-  | "paused"
-  | "stopping"
-  | "compressing"
-  | "uploading"
-  | "complete"
-  | "error";
+export type RecorderState = RecorderStage;
 
 /** Waits before retrying a failed local-copy write; a full disk never retries. */
 const BACKUP_WRITE_RETRY_DELAYS_MS = [250, 1_000, 3_000] as const;
@@ -151,6 +146,7 @@ const RECORDING_AT_RISK_STATES = new Set<RecorderState>([
 export interface RecorderEngineOptions {
   recordingId: string;
   mode: RecordingMode;
+  captureQuality?: CaptureQuality;
   displaySurface?: DisplaySurface;
   micDeviceId?: string | null;
   micDeviceLabel?: string | null;
@@ -211,6 +207,7 @@ interface RecordingFinalizeMeta {
   dimensions: { width: number; height: number };
   hasAudio: boolean;
   hasCamera: boolean;
+  captureMetadata: RecordingCaptureMetadata;
 }
 
 interface CompressionUploadMeta {
@@ -491,6 +488,9 @@ export class RecorderEngine {
   private chunkIndex = 0;
   private chunkQueue: Promise<unknown> = Promise.resolve();
   private startedAtMs: number | null = null;
+  private startedAtWallClockMs: number | null = null;
+  private startUncertaintyMs: number | null = null;
+  private startClockSource: CaptureStartClockSource | null = null;
   private pausedAccumMs = 0;
   private pausedStartedMs: number | null = null;
   private uploadFailure: Error | null = null;
@@ -555,17 +555,19 @@ export class RecorderEngine {
       chunkIntervalMs: options.chunkIntervalMs ?? DEFAULT_CHUNK_MS,
       uploadUrl:
         options.uploadUrl ??
-        `${appBasePath()}/api/uploads/${options.recordingId}/chunk`,
+        appApiPath(`/api/uploads/${options.recordingId}/chunk`),
       abortUrl:
         options.abortUrl ??
-        `${appBasePath()}/api/uploads/${options.recordingId}/abort`,
+        appApiPath(`/api/uploads/${options.recordingId}/abort`),
       resetUrl:
         options.resetUrl ??
         (options.uploadUrl
           ? options.uploadUrl.replace(/\/chunk(?:\?.*)?$/, "/reset-chunks")
-          : `${appBasePath()}/api/uploads/${options.recordingId}/reset-chunks`),
+          : appApiPath(`/api/uploads/${options.recordingId}/reset-chunks`)),
       ...options,
       maxUploadBytes: options.maxUploadBytes ?? MAX_UPLOAD_BYTES,
+      captureQuality:
+        options.mode === "camera" ? "normal" : options.captureQuality,
     };
   }
 
@@ -575,6 +577,28 @@ export class RecorderEngine {
 
   getMimeType(): string {
     return this.mimeType;
+  }
+
+  getCaptureMetadata(): RecordingCaptureMetadata {
+    const captureMode = this.opts.captureQuality ?? "normal";
+    const settings = this.combinedStream?.getVideoTracks()[0]?.getSettings?.();
+    const positiveNumber = (value: unknown): number | null =>
+      typeof value === "number" && Number.isFinite(value) && value > 0
+        ? value
+        : null;
+    return {
+      captureMode,
+      requestedFrameRate: captureFrameRate(captureMode),
+      trackReportedFrameRate: trackReportedCaptureFrameRate(
+        this.combinedStream,
+      ),
+      observedFrameRate: null,
+      width: positiveNumber(settings?.width),
+      height: positiveNumber(settings?.height),
+      startedAtMs: this.startedAtWallClockMs,
+      startUncertaintyMs: this.startUncertaintyMs,
+      startClockSource: this.startClockSource,
+    };
   }
 
   getCameraStream(): MediaStream | null {
@@ -700,7 +724,7 @@ export class RecorderEngine {
       !!requestedDeviceId &&
       !!actualDeviceId &&
       actualDeviceId !== requestedDeviceId;
-    const phoneLike = isLikelyPhoneMicLabel(track.label);
+    const phoneLike = !requestedDeviceId && isLikelyPhoneMicLabel(track.label);
     if (!mismatched && !phoneLike) return stream;
 
     const replacement = await this.tryExplicitMicFallback(
@@ -812,6 +836,7 @@ export class RecorderEngine {
     hasCamera: boolean;
     ownerEmail: string | null;
     recordingPlatform: LocalRecorderPlatform | null;
+    captureMetadata: RecordingCaptureMetadata;
     whole: boolean;
   } | null {
     const meta = this.lastFinalizeMeta;
@@ -827,6 +852,7 @@ export class RecorderEngine {
       hasCamera: meta.hasCamera,
       ownerEmail: this.backupDetails?.ownerEmail ?? null,
       recordingPlatform: this.backupDetails?.recordingPlatform ?? null,
+      captureMetadata: meta.captureMetadata,
       whole: this.captureComplete,
     };
   }
@@ -910,8 +936,14 @@ export class RecorderEngine {
       const displaySurface = normalizeDisplaySurfaceForRuntime(
         this.opts.displaySurface ?? "window",
       );
-      const displayOptions: ExtendedDisplayMediaOptions =
-        screenCaptureDisplayOptions(displaySurface, wantsMic);
+      const captureQuality = this.opts.captureQuality ?? "normal";
+      let displayOptions: ExtendedDisplayMediaOptions =
+        screenCaptureDisplayOptions(
+          displaySurface,
+          wantsMic,
+          undefined,
+          captureQuality,
+        );
 
       if (wantsMic || wantsDisplay) {
         this.audioMixCtx?.close().catch(() => {});
@@ -920,6 +952,43 @@ export class RecorderEngine {
 
       if (wantsDisplay) {
         try {
+          const nativeCapture = (
+            globalThis as typeof globalThis & {
+              agentNativeDisplayCapture?: {
+                prepare: (
+                  surface: "monitor" | "window",
+                ) => Promise<{ width?: number; height?: number }>;
+              };
+            }
+          ).agentNativeDisplayCapture;
+          if (
+            nativeCapture &&
+            (displaySurface === "monitor" || displaySurface === "window")
+          ) {
+            const prepared = await nativeCapture.prepare(displaySurface);
+            if (this.discarded) {
+              const cancelled = new Error("Recording cancelled");
+              cancelled.name = "AbortError";
+              throw cancelled;
+            }
+            if (displaySurface === "monitor") {
+              const { width, height } = prepared;
+              if (
+                typeof width !== "number" ||
+                typeof height !== "number" ||
+                !Number.isFinite(width) ||
+                !Number.isFinite(height)
+              ) {
+                throw new Error("Could not determine the display resolution.");
+              }
+              displayOptions = screenCaptureDisplayOptions(
+                displaySurface,
+                wantsMic,
+                { width, height },
+                captureQuality,
+              );
+            }
+          }
           this.displayStream =
             await navigator.mediaDevices.getDisplayMedia(displayOptions);
         } catch (err) {
@@ -1067,6 +1136,9 @@ export class RecorderEngine {
       };
     } catch (err) {
       this.cleanupTracks();
+      if (this.discarded) {
+        throw err instanceof Error ? err : this.friendlyError(err);
+      }
       this.transition("error", { reason: errorMessage(err) });
       throw err instanceof Error ? err : this.friendlyError(err);
     }
@@ -1087,7 +1159,7 @@ export class RecorderEngine {
       target.resetUrl ??
       (target.uploadUrl.endsWith("/chunk")
         ? target.uploadUrl.slice(0, -"/chunk".length) + "/reset-chunks"
-        : `${appBasePath()}/api/uploads/${target.recordingId}/reset-chunks`);
+        : appApiPath(`/api/uploads/${target.recordingId}/reset-chunks`));
     this.opts.uploadMode = target.uploadMode ?? "buffered";
     this.opts.maxUploadBytes = target.maxUploadBytes ?? MAX_UPLOAD_BYTES;
     this.uploadAttemptId = null;
@@ -1261,6 +1333,24 @@ export class RecorderEngine {
       this.emitError(err);
     });
 
+    recorder.addEventListener(
+      "start",
+      (event) => {
+        const eventTimestamp = Number(event.timeStamp);
+        const eventWallClockMs =
+          Number.isFinite(eventTimestamp) && eventTimestamp > 1_000_000_000_000
+            ? eventTimestamp
+            : Number.isFinite(eventTimestamp) &&
+                Number.isFinite(performance.timeOrigin)
+              ? performance.timeOrigin + eventTimestamp
+              : Date.now();
+        this.startedAtWallClockMs = eventWallClockMs;
+        this.startUncertaintyMs = 1;
+        this.startClockSource = "media-recorder-start-event";
+      },
+      { once: true },
+    );
+
     if (this.opts.mode === "camera" && !this.hasLiveCameraVideo()) {
       this.cleanupTracks();
       throw new CameraCaptureEndedError();
@@ -1273,6 +1363,9 @@ export class RecorderEngine {
     }
     this.recordedCameraVideo = startsWithCameraVideo;
     this.startedAtMs = performance.now();
+    this.startedAtWallClockMs = Date.now();
+    this.startUncertaintyMs = 5;
+    this.startClockSource = "recorder-start-call";
     this.transition("recording");
   }
 
@@ -1376,6 +1469,11 @@ export class RecorderEngine {
       dimensions,
       hasAudio,
       hasCamera,
+      captureMetadata: {
+        ...this.getCaptureMetadata(),
+        width: dimensions.width || this.getCaptureMetadata().width,
+        height: dimensions.height || this.getCaptureMetadata().height,
+      },
     };
     this.lastFinalizeMeta = finalizeMeta;
     this.captureComplete = backupCaptureComplete;
@@ -1430,6 +1528,7 @@ export class RecorderEngine {
       if (
         COMPRESSION_ENABLED &&
         this.totalRecordedBytes > COMPRESS_THRESHOLD_BYTES &&
+        this.opts.captureQuality !== "motion" &&
         this.uploadMode !== "streaming"
       ) {
         result = await this.compressAndReupload(finalizeMeta);
@@ -1462,6 +1561,7 @@ export class RecorderEngine {
           height: dimensions.height,
           hasAudio,
           hasCamera,
+          captureMetadata: JSON.stringify(finalizeMeta.captureMetadata),
           signal: this.uploadAbort?.signal,
         });
       }
@@ -1581,7 +1681,8 @@ export class RecorderEngine {
   ): Promise<Record<string, unknown> | undefined> {
     if (
       COMPRESSION_ENABLED &&
-      this.totalRecordedBytes > COMPRESS_THRESHOLD_BYTES
+      this.totalRecordedBytes > COMPRESS_THRESHOLD_BYTES &&
+      this.opts.captureQuality !== "motion"
     ) {
       return this.compressAndReupload(meta);
     }
@@ -1794,6 +1895,7 @@ export class RecorderEngine {
   }
 
   async cancel(failureCode = "recording_interrupted"): Promise<void> {
+    const recorderStage = this.state;
     // Before the recorder stops: its final chunk arrives afterwards and must
     // not write a new copy behind the delete.
     this.discarded = true;
@@ -1829,6 +1931,9 @@ export class RecorderEngine {
     this.uploadAttemptId = null;
     this.uploadGenerationId = null;
     this.startedAtMs = null;
+    this.startedAtWallClockMs = null;
+    this.startUncertaintyMs = null;
+    this.startClockSource = null;
     this.pausedAccumMs = 0;
     this.pausedStartedMs = null;
     this.localChunks = [];
@@ -1853,6 +1958,7 @@ export class RecorderEngine {
                     ? "Video storage is not connected yet"
                     : "Recording upload failed",
             failureCode,
+            recorderStage,
             ...(uploadAttemptId ? { attemptId: uploadAttemptId } : {}),
             ...(uploadGenerationId ? { uploadGenerationId } : {}),
           }),
@@ -1961,7 +2067,7 @@ export class RecorderEngine {
       displayStream: this.displayStream!,
       cameraStream: this.cameraStream!,
       bubbleSizeRatio: this.cameraBubbleSizeRatio(),
-      frameRate: SCREEN_CAPTURE_FRAME_RATE,
+      frameRate: captureFrameRate(this.opts.captureQuality ?? "normal"),
     });
     const combined = new MediaStream();
     for (const t of this.cameraComposite.stream.getVideoTracks())
@@ -2133,7 +2239,9 @@ export class RecorderEngine {
     if (!recordingId || recordingId === "__pending__") return null;
 
     const attemptId = this.uploadAttemptId ?? crypto.randomUUID();
-    const resumeUrl = `${appBasePath()}/api/uploads/${recordingId}/resume?attemptId=${encodeURIComponent(attemptId)}`;
+    const resumeUrl = appApiPath(
+      `/api/uploads/${recordingId}/resume?attemptId=${encodeURIComponent(attemptId)}`,
+    );
     let response: Response;
     try {
       response = await fetch(resumeUrl, {
@@ -2252,12 +2360,7 @@ export class RecorderEngine {
   private async uploadBlobInSlices(
     blob: Blob,
     mimeType: string,
-    meta: {
-      durationMs: number;
-      dimensions: { width: number; height: number };
-      hasAudio: boolean;
-      hasCamera: boolean;
-    },
+    meta: RecordingFinalizeMeta,
     signal?: AbortSignal,
   ): Promise<Record<string, unknown> | undefined> {
     void this.uploadThumbnailForBlob(blob, signal);
@@ -2348,6 +2451,7 @@ export class RecorderEngine {
         height: meta.dimensions.height,
         hasAudio: meta.hasAudio,
         hasCamera: meta.hasCamera,
+        captureMetadata: JSON.stringify(meta.captureMetadata),
         signal,
       },
     );
@@ -2363,12 +2467,7 @@ export class RecorderEngine {
   private async uploadBlobInStreamingChunks(
     blob: Blob,
     mimeType: string,
-    meta: {
-      durationMs: number;
-      dimensions: { width: number; height: number };
-      hasAudio: boolean;
-      hasCamera: boolean;
-    },
+    meta: RecordingFinalizeMeta,
     signal?: AbortSignal,
   ): Promise<Record<string, unknown> | undefined> {
     if (blob.size === 0) {
@@ -2397,6 +2496,7 @@ export class RecorderEngine {
               height: meta.dimensions.height,
               hasAudio: meta.hasAudio,
               hasCamera: meta.hasCamera,
+              captureMetadata: JSON.stringify(meta.captureMetadata),
             }
           : {}),
         signal,
@@ -2439,6 +2539,7 @@ export class RecorderEngine {
       height?: number;
       hasAudio?: boolean;
       hasCamera?: boolean;
+      captureMetadata?: string;
       signal?: AbortSignal;
     } = {},
   ): Promise<Record<string, unknown> | undefined> {
@@ -2453,6 +2554,7 @@ export class RecorderEngine {
       hasAudio: extra.hasAudio,
       hasCamera: extra.hasCamera,
       attemptId: this.uploadAttemptId ?? undefined,
+      captureMetadata: extra.captureMetadata,
       uploadGenerationId: this.uploadGenerationId ?? undefined,
     });
 
@@ -2739,6 +2841,7 @@ export class RecorderEngine {
       completedAt,
       state: completedAt ? "recorded-local" : "recording",
       localOnly: this.localOnly,
+      captureMetadata: this.getCaptureMetadata(),
     };
   }
 
@@ -2798,6 +2901,7 @@ export class RecorderEngine {
             savedAt: completedAt,
             completedAt,
             state: "recorded-local",
+            captureMetadata: meta.captureMetadata,
           }),
         );
       })

@@ -3,26 +3,38 @@ import {
   useRecentEdits,
   type AttributedRecentEdit,
 } from "@agent-native/core/client/collab";
+import { useFeatureFlag } from "@agent-native/core/client/feature-flags";
 import {
   callAction,
   getBrowserTabId,
   setClientAppState,
+  useActionQuery,
 } from "@agent-native/core/client/hooks";
 import { isEmbedMcpChatBridgeActive } from "@agent-native/core/client/host";
 import { useT } from "@agent-native/core/client/i18n";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
+import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import { RegistryBlockDataProvider } from "@agent-native/toolkit/app/blocks";
+import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import { RecentEditHighlights } from "@agent-native/toolkit/collab-ui";
 import { type RegistryBlockSideMapBlock } from "@agent-native/toolkit/editor";
 import {
   applyDocSurgically,
   createSharedEditorExtensions,
+  isListItem,
+  RICH_MARKDOWN_PROGRAMMATIC_TRANSACTION,
   TaskListPasteNormalization,
   useCollabReconcile,
   type UseCollabReconcileResult,
 } from "@agent-native/toolkit/editor";
+import type { ContentLinkTarget } from "@shared/api";
 import { appStateKeyForBrowserTab } from "@shared/app-state-tabs";
+import type { EditorBlockIds } from "@shared/block-identity-ids";
+import { isContentClipUploadMimeType } from "@shared/clips-peer-contract";
+import { hasSemanticCollaborationContent } from "@shared/collab-seed";
+import { bodyHoldsChanges } from "@shared/document-intent-merge";
 import type { EditorMountMode } from "@shared/editor-mount-outcomes";
+import { CLIP_EMBED_FLAG } from "@shared/feature-flags";
 import { isMarkdownFilePath } from "@shared/import/paths";
 import { canonicalizeNfm, docToNfm, nfmToDoc } from "@shared/nfm";
 import {
@@ -30,19 +42,26 @@ import {
   parseRegistryBlockData,
   type ParsedRegistryBlock,
 } from "@shared/nfm-registry";
+import type { PublicInteractiveHtml } from "@shared/public-reader";
 import { suggestionFormattingSourceRange } from "@shared/suggestion-formatting";
+import type { SuggestionPlacement } from "@shared/suggestion-placement";
 import {
   suggestionAnchorText,
+  suggestionLinkDestinations,
+  suggestionTextPresentation,
   suggestionTextPresentationForSource,
   type SuggestionPresentationContext,
 } from "@shared/suggestion-text";
+import { isPendingWikiHref, wikiHeadingSlug } from "@shared/wiki-link-href";
 import { IconMusic, IconPhoto, IconVideo } from "@tabler/icons-react";
 import {
+  getSchema,
   isNodeEmpty,
   type Editor as CoreEditor,
   type Extensions,
 } from "@tiptap/core";
 import Blockquote from "@tiptap/extension-blockquote";
+import { isChangeOrigin } from "@tiptap/extension-collaboration";
 import Link from "@tiptap/extension-link";
 import { Table as BaseTable } from "@tiptap/extension-table";
 import { TableCell } from "@tiptap/extension-table-cell";
@@ -55,8 +74,10 @@ import {
   DOMSerializer,
   Fragment,
   Slice,
+  type NodeType,
   type Node as ProseMirrorNode,
   type ResolvedPos,
+  type Schema,
 } from "@tiptap/pm/model";
 import {
   Plugin,
@@ -67,6 +88,7 @@ import {
   TextSelection,
   type Transaction,
 } from "@tiptap/pm/state";
+import { CellSelection, cellAround, isInTable } from "@tiptap/pm/tables";
 import { Decoration, DecorationSet, type EditorView } from "@tiptap/pm/view";
 import {
   useEditor,
@@ -75,7 +97,11 @@ import {
   Node as TiptapNode,
   mergeAttributes,
 } from "@tiptap/react";
-import { prosemirrorToYDoc, yUndoPluginKey } from "@tiptap/y-tiptap";
+import {
+  prosemirrorToYDoc,
+  ySyncPluginKey,
+  yUndoPluginKey,
+} from "@tiptap/y-tiptap";
 import { defaultMarkdownSerializer } from "prosemirror-markdown";
 import {
   useCallback,
@@ -88,33 +114,95 @@ import {
 import { toast } from "sonner";
 import { Markdown } from "tiptap-markdown";
 import { Awareness } from "y-protocols/awareness";
-import { encodeStateAsUpdate, type Doc as YDoc } from "yjs";
+import {
+  encodeStateAsUpdate,
+  type Doc as YDoc,
+  type Transaction as YTransaction,
+} from "yjs";
 
 import { contentBlockRegistry } from "@/blocks/contentBlockRegistry";
 import { FileStorageStatusGate } from "@/components/editor/FileStorageStatusGate";
 import { Button } from "@/components/ui/button";
 import type { CommentThread } from "@/hooks/use-comments";
+import { useStableCallback } from "@/hooks/use-stable-callback";
 import {
   CONTENT_EDITABLE_MARK,
   markStartupMilestone,
 } from "@/lib/startup-timing";
 
-import { BubbleToolbar } from "./BubbleToolbar";
+import {
+  AnalyticsChartPaste,
+  type AnalyticsChartPasteOptions,
+} from "./analytics-chart/analytics-chart-paste";
+import {
+  currentTurnIntoTarget,
+  selectedListItem,
+  turnBlockInto,
+  turnSelectedListItemInto,
+  type TurnIntoTarget,
+} from "./block-actions";
+import {
+  blockLinkId,
+  blockLinkUrl,
+  editorDocBlockIds,
+  heldBlockLinkId,
+  useBlockIdentityStamps,
+  useLinkedBlockReveal,
+  usePublicBlockIds,
+} from "./block-links";
+import type { BlockAt } from "./block-menu-registry";
+import { BlockActionsMenu } from "./BlockActionsMenu";
+import { BubbleToolbar, ReadOnlyCommentBubble } from "./BubbleToolbar";
+import { announceClipCancel } from "./clip-embed/clip-upload-notices";
+import {
+  holdDroppedClipFile,
+  watchClipUploadBlocks,
+} from "./clip-embed/clip-uploads";
+import { CodeBlockToolbar } from "./CodeBlockToolbar";
+import { flushBeforeSave } from "./collab-flush-before-save";
+import { ColumnResizeControls } from "./ColumnResizeControls";
 import {
   buildDocText,
+  captureAnchor,
   resolveAnchor,
   resolveAnchorPoint,
   type CommentTextAnchor,
 } from "./comment-anchors";
+import {
+  commentAnchorBlockAt,
+  commentThreadAt,
+  threadCommentBlock,
+  type CommentBlockTarget,
+} from "./comment-block-anchors";
 import { buildContentSelectionPayload } from "./content-selection";
+import {
+  DesignScreenPaste,
+  type DesignScreenPasteOptions,
+} from "./design-screen/design-screen-paste";
+import { DrawDiagramsContext } from "./draw-diagrams";
 import {
   isEditorDraftSaveAccepted,
   type EditorDraftSaveResult,
 } from "./editor-draft-save";
+import { reportEditorMerge } from "./editor-merge-telemetry";
 import { observeEditorMount } from "./editor-mount-telemetry";
+import {
+  EDITOR_NON_EDIT_META,
+  currentEditorUndoMarker,
+  editorUndoMarker,
+  isActiveSlashCommandDraft,
+  runPersistableHistoryCommand,
+} from "./editor-transaction-meta";
 import { AudioNode } from "./extensions/AudioNode";
+import {
+  BlockIdentityIds,
+  withHeldBlockIdentityIds,
+} from "./extensions/BlockIdentityIds";
 import { BodyElementTiming } from "./extensions/BodyElementTiming";
-import { CodeBlock } from "./extensions/CodeBlockNode";
+import {
+  DrawingCodeBlock,
+  isInteractiveHtmlCodeBlock,
+} from "./extensions/CodeBlockNode";
 import {
   CommentHighlight,
   type CommentHighlightOptions,
@@ -124,7 +212,8 @@ import {
 } from "./extensions/CommentHighlight";
 import { ContentReferenceNode } from "./extensions/ContentReferenceNode";
 import { DragHandle } from "./extensions/DragHandle";
-import { ImageNode } from "./extensions/ImageNode";
+import { ImageNode, type ContentImageOptions } from "./extensions/ImageNode";
+import { ListItemKeys } from "./extensions/ListItemKeys";
 import {
   LOCAL_FILE_USER_EDIT_META,
   LocalMdxComponentNode,
@@ -132,20 +221,33 @@ import {
 import {
   CompatibleCode,
   createNotionEditorExtensions,
-  focusMostRecentEmptyToggleSummary,
+  TOGGLE_SUMMARY_PLACEHOLDER,
+  TOGGLE_TITLE_NODE,
 } from "./extensions/NotionExtensions";
 import { notionFidelityExtensions } from "./extensions/NotionFidelity";
 import {
+  createContentBlockId,
   LockedSourceComponentBlocks,
   RegistryBlockNode,
 } from "./extensions/registryBlocks";
 import {
   SuggestionHighlight,
   acceptedSuggestionAtRange,
+  editorDocumentSource,
+  isProvisionalDraftSpec,
   setSuggestionHighlights,
+  suggestionDecisionHoldsHistory,
+  suggestionHighlightKey,
   type SuggestionHighlightSpec,
 } from "./extensions/SuggestionHighlight";
-import { VideoNode } from "./extensions/VideoNode";
+import { TablePresentation } from "./extensions/TablePresentation";
+import { VideoBlockIds } from "./extensions/VideoBlockIds";
+import { VideoNode, type ContentVideoOptions } from "./extensions/VideoNode";
+import { useFormCanvas } from "./form-canvas/form-canvas-context";
+import {
+  ContentFormPaste,
+  type ContentFormPasteOptions,
+} from "./form-inline/content-form-paste";
 import {
   getImageFiles,
   getAudioFiles,
@@ -156,7 +258,9 @@ import {
   audioUploadErrorMessage,
   completeImageFileUpload,
   createMediaUploadId,
+  ImagePersistenceError,
   ImageRenderError,
+  ImageStorageUnavailableError,
   imageUploadErrorMessage,
   uploadAudioFile,
   uploadImageFile,
@@ -164,20 +268,59 @@ import {
   uploadVideoFile,
   videoUploadErrorMessage,
 } from "./image-upload";
+import {
+  commitImageUploadPreview,
+  failedImageUploadId,
+  failImageUploadPreview,
+  hasAnyImageUploadPreview,
+  hasImageUploadPreview,
+  holdImageUploadPreview,
+  isFailedImageUploadId,
+  noteImageUploadBlockRemoved,
+  releaseImageUploadPreview,
+  releaseImageUploadPreviewsFor,
+  startImageUploadPreview,
+  waitForImageUploadsToSettle,
+  wasImageUploadBlockRemoved,
+} from "./image-upload-previews";
+import { InteractiveHtmlContext } from "./interactive-html/interactive-html-context";
+import {
+  LinkCardPaste,
+  type LinkCardPasteContext,
+  type LinkCardPasteOptions,
+} from "./link-card/link-card-paste";
 import { LinkHoverPreview } from "./LinkHoverPreview";
 import {
   LIVE_BODY_PARITY_QUIET_MS,
   measureLiveBodyParity,
   reportLiveBodyParity,
 } from "./live-body-parity";
+import { usePageChecksActions } from "./page-checks/page-checks-context";
+import { PageCheckMarks } from "./page-checks/PageCheckMarks";
+import { imageDisplaySrc } from "./private-media-src";
 import { SlashCommandMenu } from "./SlashCommandMenu";
+import {
+  expandColumnSpans,
+  isSpreadsheetPicture,
+  parseSpreadsheetText,
+  spreadsheetTableSlice,
+  spreadsheetTextForSlice,
+} from "./spreadsheet-clipboard";
+import { StaticDocumentBody } from "./StaticDocumentBody";
+import { suggestionPlacements } from "./suggestion-placement";
+import { caretAfterPageSwap } from "./suggestions/keep-caret";
 import {
   resolveSuggestionPresentationRange,
   type SuggestionPresentationTransition,
 } from "./suggestions/presentation-rebase";
-import { SuggestingReadOnlyBlocks } from "./suggestions/read-only-blocks";
-import { ContentTableView } from "./table-view";
+import {
+  isSuggestingEdits,
+  SuggestingReadOnlyBlocks,
+} from "./suggestions/read-only-blocks";
+import { ContentTableView, contentTableColumnSizing } from "./table-view";
 import { TableHoverControls } from "./TableHoverControls";
+import { useTurnCollectionIntoTable } from "./use-turn-collection-into-table";
+import { useTurnTableIntoCollection } from "./use-turn-table-into-collection";
 import { WidgetLoadDiagnostic } from "./WidgetLoadDiagnostic";
 
 function compareDocumentBodyRevisions(
@@ -392,6 +535,14 @@ function dispatchLiteralPaste(view: EditorView, slice: Slice): void {
   }
 }
 
+// A table for cells copied as tab-separated text. Suggesting can't add a
+// table, so while suggesting the cells paste as text.
+function spreadsheetTable(editor: CoreEditor, text: string): Slice | null {
+  if (isSuggestingEdits(editor.state)) return null;
+  const rows = parseSpreadsheetText(text);
+  return rows && spreadsheetTableSlice(editor.schema, rows);
+}
+
 const MarkdownPasteDetection = Extension.create({
   name: "markdownPasteDetection",
   addProseMirrorPlugins() {
@@ -400,8 +551,11 @@ const MarkdownPasteDetection = Extension.create({
       new Plugin({
         key: new PluginKey("markdownPasteDetection"),
         props: {
+          transformPastedHTML: expandColumnSpans,
           clipboardTextParser(text, _context, plainText) {
             if (!plainText) {
+              const table = spreadsheetTable(editor, text);
+              if (table) return table;
               const markdown = parseMarkdownClipboardSlice(
                 editor,
                 text,
@@ -410,6 +564,23 @@ const MarkdownPasteDetection = Extension.create({
               if (markdown) return markdown;
             }
             return parsePlainTextClipboardSlice(editor, text, _context);
+          },
+          // A copied table, or cells of one, goes out as tab-separated text,
+          // which spreadsheets paste as cells; anything else as Markdown.
+          // This is the only copy serializer: tiptap-markdown's own copy
+          // transform is off, since its plugin would run ahead of this one.
+          clipboardTextSerializer(slice) {
+            const { serializer } = (
+              editor.storage as unknown as {
+                markdown: {
+                  serializer: { serialize(content: Fragment): string };
+                };
+              }
+            ).markdown;
+            return (
+              spreadsheetTextForSlice(slice, editor.schema) ??
+              serializer.serialize(slice.content)
+            );
           },
           handlePaste(view, event) {
             const context = view.state.selection.$from;
@@ -428,6 +599,18 @@ const MarkdownPasteDetection = Extension.create({
             const html = clipboardData.getData("text/html");
             const plainText = clipboardData.getData("text/plain");
 
+            // Cells copied as text alone. ProseMirror's table plugin fills a
+            // table at the caret from the table clipboardTextParser made;
+            // anywhere else the table goes in literally, so Markdown paste
+            // rules leave the cells' text as it was.
+            const table = html ? null : spreadsheetTable(editor, plainText);
+            if (table) {
+              if (isInTable(view.state)) return false;
+              event.preventDefault();
+              dispatchLiteralPaste(view, table);
+              return true;
+            }
+
             if (!html && plainText && !looksLikeMarkdown(plainText)) {
               const slice = parsePlainTextClipboardSlice(
                 editor,
@@ -443,8 +626,7 @@ const MarkdownPasteDetection = Extension.create({
               return false;
             }
 
-            const div = document.createElement("div");
-            div.innerHTML = html;
+            const div = new DOMParser().parseFromString(html, "text/html").body;
             const hasRichStructure = div.querySelector(
               "h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, table, a, strong, b, em, i, u, s, code, img, picture, video, audio, iframe, object, embed, svg",
             );
@@ -541,6 +723,13 @@ const TypographyReplacements = Extension.create({
         props: {
           handleTextInput(view, from, to, text) {
             const { state } = view;
+            // Code keeps what was typed: `-->` is a Mermaid edge, not an arrow.
+            const $from = state.doc.resolve(from);
+            if (
+              $from.parent.type.spec.code ||
+              $from.marks().some((mark) => mark.type.spec.code)
+            )
+              return false;
             for (const [trigger, replacement] of ARROW_REPLACEMENTS) {
               const lastChar = trigger[trigger.length - 1];
               if (text !== lastChar) continue;
@@ -650,6 +839,56 @@ export function getRecentEditPresenceMarkerRect(
   );
 }
 
+const LIST_ITEM_MARKERS: ReadonlyArray<[RegExp, TurnIntoTarget]> = [
+  [/^[-+*]$/, "bulletedList"],
+  [/^\d+[.)]$/, "numberedList"],
+  [/^\[[ xX]?\]$/, "todoList"],
+  [/^[|"]$/, "quote"],
+];
+
+function turnBlockByMarker(view: EditorView, from: number, text: string) {
+  const { selection } = view.state;
+  const { $from } = selection;
+  if (text !== " " || !selection.empty || $from.parent.type.spec.code) {
+    return false;
+  }
+  const marker = view.state.doc.textBetween($from.start(), from);
+  const item = selectedListItem(selection);
+  const target = item
+    ? LIST_ITEM_MARKERS.find(([pattern]) => pattern.test(marker))?.[1]
+    : $from.parent.type.name === "paragraph" && /^\d+\)$/.test(marker)
+      ? "numberedList"
+      : undefined;
+  if (
+    !target ||
+    (item && currentTurnIntoTarget(item.node, $from.node(-2)) === target)
+  ) {
+    return false;
+  }
+  const tr = view.state.tr.delete($from.start(), from);
+  const turned = item
+    ? turnSelectedListItemInto(tr, target)
+    : turnBlockInto(tr, $from.before(), target);
+  if (!turned) return false;
+  const $caret = tr.selection.$from;
+  if ($caret.depth >= 3 && isListItem($caret.node(-1))) {
+    const start = Number.parseInt(marker, 10);
+    const list = $caret.node(-2);
+    if (
+      list.type.name === "orderedList" &&
+      $caret.index(-2) === 0 &&
+      start > 1
+    ) {
+      tr.setNodeAttribute($caret.before(-2), "start", start);
+    }
+    if (/x/i.test(marker) && "checked" in $caret.node(-1).attrs) {
+      tr.setNodeAttribute($caret.before(-1), "checked", true);
+    }
+  }
+  view.dispatch(tr.scrollIntoView());
+  return true;
+}
+
 const NotionMarkdownShortcuts = Extension.create({
   name: "notionMarkdownShortcuts",
   priority: 1000,
@@ -665,7 +904,14 @@ const NotionMarkdownShortcuts = Extension.create({
       if (!view.state.selection.empty) return null;
 
       const { $from } = view.state.selection;
-      if (!$from.parent.isTextblock) return null;
+      // A Toggle's title is its own line, not a block to turn into another.
+      if (
+        !$from.parent.isTextblock ||
+        $from.parent.type.spec.code ||
+        $from.parent.type.name === TOGGLE_TITLE_NODE
+      ) {
+        return null;
+      }
 
       const blockStart = $from.start();
       const textBeforeCursor = view.state.doc.textBetween(blockStart, from);
@@ -693,6 +939,7 @@ const NotionMarkdownShortcuts = Extension.create({
         key: new PluginKey("notionMarkdownShortcuts"),
         props: {
           handleTextInput(view, from, _to, text) {
+            if (turnBlockByMarker(view, from, text)) return true;
             const shortcut = readBlockShortcut(view, from, text);
             if (!shortcut) return false;
 
@@ -701,29 +948,58 @@ const NotionMarkdownShortcuts = Extension.create({
             if (!paragraph) return false;
 
             if (shortcut.marker === ">") {
-              const toggle = schema.nodes.notionToggle;
-              if (!toggle) return false;
+              const toggle = schema.nodes.notionToggle as NodeType | undefined;
+              const title = schema.nodes[TOGGLE_TITLE_NODE] as
+                | NodeType
+                | undefined;
+              if (!toggle || !title) return false;
 
-              view.dispatch(
-                view.state.tr
-                  .replaceWith(
-                    shortcut.blockFrom,
-                    shortcut.blockTo,
-                    toggle.create({ summary: "", open: true }),
-                  )
-                  .scrollIntoView(),
+              // In a list the item leaves the list and becomes the Toggle.
+              const item = view.state.selection.$from.node(-1);
+              if (["listItem", "taskItem"].includes(item.type.name)) {
+                editor.commands.liftListItem(item.type.name);
+              }
+
+              // The text after the marker becomes the title, as in Notion.
+              const { $from } = view.state.selection;
+              const tr = view.state.tr.replaceWith(
+                $from.before(),
+                $from.after(),
+                toggle.create(
+                  {
+                    open: true,
+                    headingLevel:
+                      $from.parent.type.name === "heading"
+                        ? ($from.parent.attrs.level as number)
+                        : null,
+                  },
+                  title.create(
+                    null,
+                    $from.parent.content.cut($from.parentOffset),
+                  ),
+                ),
               );
-              focusMostRecentEmptyToggleSummary(editor);
+              tr.setSelection(
+                Selection.near(tr.doc.resolve($from.before() + 2)),
+              );
+              view.dispatch(tr.scrollIntoView());
               return true;
             }
 
             const blockquote = schema.nodes.blockquote;
             if (!blockquote) return false;
 
+            const { $from } = view.state.selection;
             const tr = view.state.tr.replaceWith(
               shortcut.blockFrom,
               shortcut.blockTo,
-              blockquote.create(null, paragraph.create()),
+              blockquote.create(
+                null,
+                paragraph.create(
+                  null,
+                  $from.parent.content.cut($from.parentOffset),
+                ),
+              ),
             );
             tr.setSelection(
               Selection.near(tr.doc.resolve(shortcut.blockFrom + 2)),
@@ -738,6 +1014,25 @@ const NotionMarkdownShortcuts = Extension.create({
 });
 
 const CustomTable = BaseTable.extend({
+  addKeyboardShortcuts() {
+    return {
+      ...this.parent?.(),
+      // Escape leaves the editor (`contentEditorEscape`), and Tab can't leave a
+      // table, so from a cell's text the first Escape only selects the cell.
+      Escape: ({ editor }) => {
+        const { selection } = editor.state;
+        if (selection instanceof CellSelection) return false;
+        const $cell = cellAround(selection.$from);
+        if (!$cell) return false;
+        editor.view.dispatch(
+          editor.state.tr.setSelection(
+            CellSelection.create(editor.state.doc, $cell.pos),
+          ),
+        );
+        return true;
+      },
+    };
+  },
   addAttributes() {
     return {
       ...this.parent?.(),
@@ -829,17 +1124,29 @@ const CustomTable = BaseTable.extend({
       },
     };
   },
+  addProseMirrorPlugins() {
+    // Ahead of Table's own `columnResizing`, whose mousedown starts a drag.
+    return [contentTableColumnSizing(), ...(this.parent?.() ?? [])];
+  },
 });
 
 const NotionTableHeader = TableHeader.extend({
   addAttributes() {
     return { ...this.parent?.(), ...tableAlignmentAttribute };
   },
+  // Header cells rendered as <td> before they were <th>, and clipboards may
+  // still hold those. The higher priority puts this rule before tableCell's.
+  parseHTML() {
+    return [
+      { tag: "td.content-table-header-cell", priority: 60 },
+      ...(this.parent?.() ?? []),
+    ];
+  },
   renderHTML({ HTMLAttributes }) {
     return [
-      "td",
+      "th",
       mergeAttributes(this.options.HTMLAttributes, HTMLAttributes, {
-        class: "notion-table-header-cell",
+        class: "content-table-header-cell",
       }),
       0,
     ];
@@ -907,7 +1214,39 @@ function normalizeTableHeaderCells(
     return rowChanged ? row.copy(Fragment.fromArray(normalizedCells)) : row;
   });
 
-  return changed ? table.copy(Fragment.fromArray(normalizedRows)) : table;
+  // Saved tables keep their headers only in these attributes, so update them
+  // whenever they no longer produce the header cells, e.g. after a header
+  // toggle or after deleting the header row.
+  const isHeaderAt = (
+    headerRow: boolean,
+    headerColumn: boolean,
+    rowIndex: number,
+    columnIndex: number,
+  ) => (headerRow && rowIndex === 0) || (headerColumn && columnIndex === 0);
+  const savedHeaderRow = table.attrs.headerRow === true;
+  const savedHeaderColumn = table.attrs.headerColumn === true;
+  const attrsMatchCells = rows.every((row, rowIndex) =>
+    getNodeChildren(row).every(
+      (_cell, columnIndex) =>
+        isHeaderAt(savedHeaderRow, savedHeaderColumn, rowIndex, columnIndex) ===
+        isHeaderAt(hasHeaderRow, hasHeaderColumn, rowIndex, columnIndex),
+    ),
+  );
+
+  if (!changed && attrsMatchCells) return table;
+
+  const content = changed ? Fragment.fromArray(normalizedRows) : table.content;
+  return attrsMatchCells
+    ? table.copy(content)
+    : table.type.create(
+        {
+          ...table.attrs,
+          headerRow: hasHeaderRow,
+          headerColumn: hasHeaderColumn,
+        },
+        content,
+        table.marks,
+      );
 }
 
 const normalizeTableHeadersPluginKey = new PluginKey("normalizeTableHeaders");
@@ -929,11 +1268,20 @@ function buildNormalizeTableHeadersTransaction(state: CoreEditor["state"]) {
       tableHeaderType,
     );
     if (normalizedTable !== node) {
-      transaction = transaction.replaceWith(
-        pos,
-        pos + node.nodeSize,
-        normalizedTable,
-      );
+      // When only the header attributes change, keep the cells, and the
+      // selection inside them, in place.
+      transaction =
+        normalizedTable.content === node.content
+          ? transaction.setNodeMarkup(
+              transaction.mapping.map(pos),
+              undefined,
+              normalizedTable.attrs,
+            )
+          : transaction.replaceWith(
+              transaction.mapping.map(pos),
+              transaction.mapping.map(pos + node.nodeSize),
+              normalizedTable,
+            );
       changed = true;
     }
 
@@ -941,7 +1289,9 @@ function buildNormalizeTableHeadersTransaction(state: CoreEditor["state"]) {
   });
 
   return changed
-    ? transaction.setMeta(normalizeTableHeadersPluginKey, true)
+    ? transaction
+        .setMeta(normalizeTableHeadersPluginKey, true)
+        .setMeta(EDITOR_NON_EDIT_META, true)
     : null;
 }
 
@@ -1169,6 +1519,8 @@ export interface VisualEditorSuggestion {
   anchor: { from: number; prefix: string; suffix: string };
   settlementReadbackContent?: string | null;
   presentation: "draft" | "canonical" | "settling";
+  /** Accepted but not saved yet: its words can't be edited until it is. */
+  frozen?: boolean;
 }
 
 export function acceptedSuggestionRendered(
@@ -1214,7 +1566,7 @@ function suggestionAnchorRange(
   doc: ProseMirrorNode,
   suggestion: VisualEditorSuggestion,
 ): { from: number; to: number } | null {
-  const source = docToNfm(doc.toJSON());
+  const source = editorDocumentSource(doc);
   const rawQuote =
     suggestion.presentation === "draft"
       ? suggestion.afterText
@@ -1353,7 +1705,26 @@ function suggestionAnchorRange(
   const collapsedRange = collapsedDeletionTextblock();
   if (collapsedRange) return collapsedRange;
   if (sourceMatches) {
-    const exactRange = sourceRangeToPm(sourceFrom, sourceTo);
+    // An empty paragraph has no text to map, so a span that opens or closes
+    // with one maps the text beside it, or the place it starts when that's
+    // all it holds.
+    const emptyLine = "<empty-block/>";
+    let mapFrom = sourceFrom;
+    let mapTo = sourceTo;
+    for (;;) {
+      if (
+        mapTo - mapFrom > emptyLine.length &&
+        source.slice(mapTo - emptyLine.length - 1, mapTo) === `\n${emptyLine}`
+      )
+        mapTo -= emptyLine.length + 1;
+      else if (
+        mapTo - mapFrom > emptyLine.length &&
+        source.startsWith(`${emptyLine}\n`, mapFrom)
+      )
+        mapFrom += emptyLine.length + 1;
+      else break;
+    }
+    const exactRange = sourceRangeToPm(mapFrom, mapTo);
     if (exactRange) return exactRange;
   }
   const mappedSource = suggestionAnchorText(source);
@@ -1465,11 +1836,16 @@ export function suggestionHighlightSpec(
     };
   }
   if (suggestion.presentation === "draft") {
+    const newLines = /^\n+$/.test(suggestionAnchorText(suggestion.afterText));
+    // A code line's break is real text, so it takes a highlight. An uneditable
+    // widget beside it would send Chrome's caret, typing and Backspace up a line.
+    const inCode = !!doc.resolve(range.from).parent.type.spec.code;
     if (
-      /^\n+$/.test(suggestionAnchorText(suggestion.afterText)) ||
-      (afterPresentation &&
-        afterPresentation.length > 0 &&
-        afterPresentation.every((node) => node.type === "indent"))
+      !inCode &&
+      (newLines ||
+        (afterPresentation &&
+          afterPresentation.length > 0 &&
+          afterPresentation.every((node) => node.type === "indent")))
     ) {
       return {
         suggestionId: suggestion.id,
@@ -1489,6 +1865,7 @@ export function suggestionHighlightSpec(
         deletedText: suggestion.beforeText,
         deletedPresentation: suggestion.beforePresentation,
         editableBoundary: true,
+        draft: true,
       };
     }
     return {
@@ -1496,6 +1873,7 @@ export function suggestionHighlightSpec(
       kind: "mark",
       from: range.from,
       to: range.to,
+      draft: true,
       deletedText:
         suggestion.kind === "replace_text" ? suggestion.beforeText : undefined,
       deletedPresentation:
@@ -1504,13 +1882,21 @@ export function suggestionHighlightSpec(
           : undefined,
       editableBoundary: suggestion.kind === "replace_text",
       editableText: true,
+      lineBreak: newLines,
     };
   }
+  // Removed syntax with no text, such as indentation, a list marker, or an
+  // empty paragraph, is not in the document text, so it is drawn instead.
   const structuralDeletion =
     /^\n+$/.test(suggestionAnchorText(suggestion.beforeText)) ||
     (beforePresentation &&
       beforePresentation.length > 0 &&
-      beforePresentation.every((node) => node.type === "indent"));
+      beforePresentation.every(
+        (node) =>
+          node.type === "indent" ||
+          node.type === "block" ||
+          (node.type === "text" && /^↵+$/.test(node.value)),
+      ));
   return {
     suggestionId: suggestion.id,
     kind:
@@ -1531,6 +1917,15 @@ export function suggestionHighlightSpec(
     deletedPresentation: structuralDeletion
       ? suggestion.beforePresentation
       : undefined,
+    ...(suggestion.kind === "replace_text"
+      ? {
+          replacedLinks: suggestionLinkDestinations(
+            beforePresentation ??
+              suggestionTextPresentation(suggestion.beforeText),
+          ),
+        }
+      : {}),
+    ...(suggestion.frozen ? { frozen: true } : {}),
   };
 }
 
@@ -1551,6 +1946,20 @@ function writeContentSelectionState(value: unknown) {
   }
 }
 
+/**
+ * Text saved elsewhere to merge into the live document, once per `key`.
+ * `merge` gets the text the user has in the editor (null when it isn't
+ * editable) and `canHold`, which says whether the editor can show a text. It
+ * returns the text to show, or null to leave the editor as is.
+ */
+export interface VisualEditorExternalContent {
+  key: string;
+  merge: (
+    live: string | null,
+    canHold: (text: string) => boolean,
+  ) => string | null;
+}
+
 interface VisualEditorProps {
   visitKey?: string;
   editorMountMode?: EditorMountMode;
@@ -1558,6 +1967,7 @@ interface VisualEditorProps {
   contentSpaceId?: string;
   content: string;
   contentResetKey?: string | null;
+  externalContent?: VisualEditorExternalContent | null;
   contentUpdatedAt?: string | null;
   contentRevision?: string | null;
   acknowledgedLocalSnapshot?: {
@@ -1566,10 +1976,16 @@ interface VisualEditorProps {
     updatedAt: string;
     sequence: number;
   } | null;
+  mergedLocalSave?: {
+    sent: string;
+    value: string;
+    revision: string;
+  } | null;
   collabContentRevision?: string | null;
   requestCollabSync?: () => Promise<{
     status: "synced" | "failed" | "unavailable";
   }>;
+  flushCollabUpdates?: (options?: { editsSoFar?: boolean }) => Promise<boolean>;
   onBaseAwareReconcile?: (result: {
     status: "merged" | "conflict" | "failed";
     content: string;
@@ -1589,6 +2005,13 @@ interface VisualEditorProps {
   ydoc?: YDoc | null;
   /** Shadow mode: compare saves with the body built from the live copy. */
   observeLiveBody?: boolean;
+  /** The page saves no body; its body is the live copy. */
+  bodyIsLiveCopy?: boolean;
+  /**
+   * The stored body is on screen in this editor's place until it draws. Read
+   * when the editor mounts.
+   */
+  replacesStoredBody?: boolean;
   collabSynced?: boolean;
   awareness?: Awareness | null;
   user?: { name: string; color: string; email?: string; avatarUrl?: string };
@@ -1597,8 +2020,16 @@ interface VisualEditorProps {
   suggesting?: boolean;
   widgetLoadDiagnosticsActive?: boolean;
   localFileMode?: boolean;
+  /**
+   * Images pasted, dropped or picked into this body go to private storage
+   * and load only for people who can open the page.
+   */
+  privateImageUploads?: boolean;
+  mediaUploadsBlockedMessage?: string;
   localFilePath?: string | null;
   referenceDepth?: number;
+  drawDiagrams?: boolean;
+  runInteractiveHtml?: boolean;
   onComment?: (
     quotedText: string,
     offsetTop: number,
@@ -1606,10 +2037,16 @@ interface VisualEditorProps {
     range?: { from: number; to: number },
     suggestionId?: string,
   ) => void;
+  onSuggestEdit?:
+    | ((selection: VisualEditorSelectionSnapshot | null) => void)
+    | undefined;
+  /** Starts a comment on a whole block, such as a video. */
+  onBlockComment?: (target: CommentBlockTarget, offsetTop: number) => void;
+  pageCheckMarks?: boolean;
   commentThreads?: CommentThread[];
   activeThreadId?: string | null;
   hoveredThreadId?: string | null;
-  pendingHighlight?: { from: number; to: number } | null;
+  pendingHighlight?: { from: number; to: number; blockId?: string } | null;
   onActivateThread?: (threadId: string) => void;
   suggestions?: VisualEditorSuggestion[];
   acceptedDecisionReadback?: { id: string; content: string } | null;
@@ -1629,6 +2066,8 @@ interface VisualEditorProps {
     actualContent: string,
   ) => void;
   activeSuggestionId?: string | null;
+  /** The suggestions decided together with the active one. */
+  activeSuggestionUnitIds?: readonly string[];
   onActivateSuggestion?: (suggestionId: string) => void;
   onHoverSuggestion?: (suggestionId: string | null) => void;
   onSuggestionReplacementIntent?: (intent: {
@@ -1641,20 +2080,37 @@ interface VisualEditorProps {
   onInitialSelectionApplied?: (selection: VisualEditorInitialSelection) => void;
   onSuggestionAnchorsChange?: (suggestionIds: string[]) => void;
   showCommentIndicators?: boolean;
+  emptyDocumentPlaceholder?: string | null;
   onJoinTitle?: (text: string) => void;
   onOpenNotionPageLink?: (documentId: string) => void;
+  resolveNotionPageLink?: (id: string) => ContentLinkTarget | null;
   notionPageId?: string | null;
   onHistoryControllerChange?: (
     controller: VisualEditorHistoryController | null,
   ) => void;
   onHistoryStateChange?: (state: VisualEditorHistoryState) => void;
+  onUndoBeforeHistory?: () => boolean;
   onSelectionControllerChange?: (
     controller: VisualEditorSelectionController | null,
   ) => void;
   onPersistenceControllerChange?: (
     controller: VisualEditorPersistenceController | null,
   ) => void;
+  blockLinks?: boolean;
+  linkedBlockId?: string | null;
+  linkedBlockFullScreen?: boolean;
+  onFullScreenClosed?: () => void;
+  publicInteractiveHtml?: PublicInteractiveHtml & { documentId: string };
+  onBlockIdentityIds?: (markdown: string, ids: EditorBlockIds) => void;
+  /** Receives a reader for where the editor shows suggestions' words. */
+  onSuggestionPlacementsChange?: (
+    read: VisualEditorSuggestionPlacements | null,
+  ) => void;
 }
+
+export type VisualEditorSuggestionPlacements = (
+  suggestionIds: readonly string[],
+) => Record<string, SuggestionPlacement>;
 
 export interface VisualEditorHistoryState {
   canUndo: boolean;
@@ -1664,10 +2120,13 @@ export interface VisualEditorHistoryState {
 export interface VisualEditorHistoryController {
   undo: () => boolean;
   redo: () => boolean;
+  undoMarker: () => unknown;
+  currentUndoMarker: () => unknown;
   replaceWithAuthoritativeContent: (snapshot: {
     content: string;
     contentUpdatedAt: string;
     contentRevision: string | null;
+    collabContentRevision?: string | null;
   }) => boolean;
 }
 
@@ -1688,6 +2147,52 @@ export interface VisualEditorSelectionController {
   preserveSelection: (snapshot: VisualEditorSelectionSnapshot) => boolean;
   releaseSelectionPreservation: () => void;
   restoreSelection: (snapshot: VisualEditorSelectionSnapshot) => boolean;
+  captureTextSelection: () => VisualEditorTextSelection | null;
+  focus: (at?: VisualEditorTextSelection | null) => boolean;
+}
+
+export interface VisualEditorTextSelection {
+  anchor: { prefix: string; suffix: string; startOffset: number };
+  head: { prefix: string; suffix: string; startOffset: number };
+}
+
+type VisualEditorTextPoint = VisualEditorTextSelection["anchor"];
+
+function captureVisualEditorTextSelection(
+  doc: ProseMirrorNode,
+  selection: Selection,
+): VisualEditorTextSelection | null {
+  if (!(selection instanceof TextSelection)) return null;
+  const point = (position: number): VisualEditorTextPoint => {
+    const { prefix, suffix, startOffset } = captureAnchor(
+      doc,
+      position,
+      position,
+    );
+    return { prefix, suffix, startOffset };
+  };
+  return { anchor: point(selection.anchor), head: point(selection.head) };
+}
+
+function resolveVisualEditorTextPoint(
+  doc: ProseMirrorNode,
+  point: VisualEditorTextPoint,
+) {
+  return (
+    resolveAnchorPoint(doc, point) ??
+    resolveAnchorPoint(doc, { ...point, suffix: "" }) ??
+    resolveAnchorPoint(doc, { ...point, prefix: "" })
+  );
+}
+
+function resolveVisualEditorTextSelection(
+  doc: ProseMirrorNode,
+  kept: VisualEditorTextSelection,
+): TextSelection | null {
+  const anchor = resolveVisualEditorTextPoint(doc, kept.anchor);
+  const head = resolveVisualEditorTextPoint(doc, kept.head);
+  if (anchor == null || head == null) return null;
+  return TextSelection.create(doc, anchor, head);
 }
 
 const visualEditorDocJsonCache = new WeakMap<ProseMirrorNode, string>();
@@ -1733,16 +2238,15 @@ export function resolveVisualEditorSelection(
 
 export interface VisualEditorPersistenceController {
   flushLatest: () => Promise<boolean>;
+  readonly version: object;
 }
 
 export function shouldFlushVisualEditorDraft({
-  editable,
   hasUserEditIntent,
 }: {
-  editable: boolean;
   hasUserEditIntent: boolean;
 }) {
-  return editable && hasUserEditIntent;
+  return hasUserEditIntent;
 }
 
 export function suggestionReplacementIntentForTransaction(
@@ -1831,16 +2335,6 @@ export function suggestionReplacementIntentForTransaction(
   };
 }
 
-function hasSemanticCollaborationContent(value: string): boolean {
-  return (
-    value
-      .split(/\r?\n/)
-      .filter((line) => !/^<empty-block\b[^>]*\/>$/.test(line.trim()))
-      .join("\n")
-      .trim().length > 0
-  );
-}
-
 export function shouldSeedCollaborativeContent({
   content,
   currentMarkdown,
@@ -1856,6 +2350,19 @@ export function shouldSeedCollaborativeContent({
   );
 }
 
+/**
+ * Whether a saved body already holds everything the editor changed since
+ * `base`, as the server's merge of the editor's own save does. The editor
+ * holds canonical NFM, so the saved body is compared in that form.
+ */
+export function savedBodyHoldsLiveChanges(
+  base: string,
+  saved: string,
+  live: string,
+): boolean {
+  return bodyHoldsChanges(base, canonicalizeNfm(saved), live);
+}
+
 export function parseNfmForCollabReconcile(
   editor: CoreEditor,
   value: string,
@@ -1865,6 +2372,14 @@ export function parseNfmForCollabReconcile(
   } catch {
     return null;
   }
+}
+
+export function parseNfmForCollabMerge(
+  editor: CoreEditor,
+  value: string,
+): ProseMirrorNode | null {
+  const parsed = parseNfmForCollabReconcile(editor, value);
+  return parsed && withHeldBlockIdentityIds(parsed, editor.state.doc);
 }
 
 export function shouldApplyExternalContentSync({
@@ -1910,39 +2425,33 @@ export function shouldApplyExternalContentSync({
   return true;
 }
 
-export function shouldPersistLocalFileEditorUpdate({
-  docChanged,
-  editorFocused,
-  explicitLocalFileUserEdit,
-  recentUserEditIntent,
-  transactionUiEvent,
-}: {
-  docChanged: boolean;
-  editorFocused: boolean;
-  explicitLocalFileUserEdit?: boolean;
-  recentUserEditIntent: boolean;
-  transactionUiEvent: unknown;
-}): boolean {
-  if (!docChanged) return false;
-  if (explicitLocalFileUserEdit) return true;
-  if (editorFocused) return true;
-  if (recentUserEditIntent) return true;
-  return Boolean(transactionUiEvent);
+// Another tab's or an agent's change, arriving over the live copy. Undo
+// arrives the same way but is this tab's own.
+function isRemoteCollabChange(transaction: Transaction): boolean {
+  return (
+    isChangeOrigin(transaction) &&
+    !transaction.getMeta(ySyncPluginKey)?.isUndoRedoOperation
+  );
 }
 
-export function shouldPersistCollaborativeEditorUpdate({
-  collab,
-  editorFocused,
-  userInitiated,
-}: {
-  collab: boolean;
-  editorFocused: boolean;
-  userInitiated: boolean;
-}) {
-  return !collab || editorFocused || userInitiated;
+// Every local change to the document saves, wherever focus is, unless it
+// came from another tab or an agent, or the editor made it itself. Tiptap
+// reports a batch under its root, so a click or focus whose appended fix-up
+// changes the document isn't an edit.
+export function isLocalEditorEdit(transaction: Transaction): boolean {
+  return (
+    transaction.docChanged &&
+    !isRemoteCollabChange(transaction) &&
+    !transaction.getMeta(RICH_MARKDOWN_PROGRAMMATIC_TRANSACTION) &&
+    transaction.getMeta(EDITOR_NON_EDIT_META) !== true
+  );
 }
 
-export function isUserInitiatedCollaborativeEditorUpdate({
+// A load or reconcile can briefly look like a local change that empties the
+// editor, so a change that leaves the page empty saves only with this
+// evidence. Commands that can empty a page, such as undo and the table menus,
+// mark their transactions.
+export function hasDirectUserEditEvidence({
   editorFocused,
   explicitUserEdit,
   recentUserEditIntent,
@@ -1976,38 +2485,6 @@ export function shouldPersistEffectivelyEmptyEditorUpdate({
   return userInitiated;
 }
 
-function isActiveSlashCommandDraft(editor: CoreEditor): boolean {
-  const { state } = editor;
-  if (!state.selection.empty) return false;
-  const { from, $from } = state.selection;
-  if (!$from.parent.isTextblock) return false;
-
-  const blockStart = $from.start();
-  const textBefore = state.doc.textBetween(blockStart, from, "\n");
-  return /^\s*\/[a-zA-Z0-9]*$/.test(textBefore);
-}
-
-export function runPersistableHistoryCommand(
-  editor: CoreEditor,
-  command: "undo" | "redo",
-): boolean {
-  let applied = false;
-  for (let index = 0; index < 20; index += 1) {
-    const changed = editor
-      .chain()
-      .focus()
-      .command(({ tr }) => {
-        tr.setMeta(LOCAL_FILE_USER_EDIT_META, true);
-        return true;
-      })
-      [command]()
-      .run();
-    applied ||= changed;
-    if (!changed || !isActiveSlashCommandDraft(editor)) break;
-  }
-  return applied;
-}
-
 interface VisualEditorExtensionOptions {
   documentId?: string;
   ydoc?: YDoc | null;
@@ -2018,20 +2495,35 @@ interface VisualEditorExtensionOptions {
     email?: string;
     avatarUrl?: string;
   } | null;
-  onImageComment?: (quotedText: string, offsetTop: number) => void;
+  /** Starts a comment on the whole image or audio clip at `pos`. */
+  onMediaComment?: ContentImageOptions["onImageComment"];
+  onVideoComment?: ContentVideoOptions["onVideoComment"];
+  canCommentOnVideo?: ContentVideoOptions["canCommentOnVideo"];
   onImageFilePickerRequest?: (request: PendingImagePicker) => void;
+  usesPrivateImageUploads?: () => boolean;
+  onPickedImageFile?: ContentImageOptions["onPickedImageFile"];
   canMutateMedia?: () => boolean;
+  refuseMediaUpload?: () => boolean;
   isSuggesting?: () => boolean;
+  onSuggestionRefused?: () => void;
   onJoinTitle?: (text: string) => void;
   onOpenNotionPageLink?: (documentId: string) => void;
+  resolveNotionPageLink?: (id: string) => ContentLinkTarget | null;
   localFilePath?: string | null;
   referenceDepth?: number;
+  drawDiagrams?: boolean;
   emptyBlockPlaceholder?: string;
+  emptyDocumentPlaceholder?: () => string | null;
   onMediaSourceCommitted?: (
     editor: CoreEditor,
     transaction: Transaction,
   ) => void;
   findCommentQuote?: CommentHighlightOptions["findQuote"];
+  /** Turns a pasted Analytics panel link into a chart while it returns one. */
+  analyticsChartPaste?: AnalyticsChartPasteOptions["getContext"];
+  linkCardPaste?: LinkCardPasteOptions["getContext"];
+  designScreenPaste?: DesignScreenPasteOptions["getContext"];
+  contentFormPaste?: ContentFormPasteOptions["getContext"];
 }
 
 export function hasAncestorType(
@@ -2076,6 +2568,7 @@ function threadAnchor(thread: CommentThread) {
     prefix: thread.prefix ?? undefined,
     suffix: thread.suffix ?? undefined,
     startOffset: thread.startOffset ?? undefined,
+    blockId: thread.block?.blockId,
   };
 }
 
@@ -2116,12 +2609,87 @@ const MediaSourceCommit = Extension.create<{
   },
 });
 
+// Marks the editor's own steps in an image upload, which change a block's
+// upload id without the user removing the block.
+const IMAGE_UPLOAD_STEP_META = "contentImageUploadStep";
+
+function heldImageUploadIds(doc: ProseMirrorNode): Set<string> {
+  const ids = new Set<string>();
+  doc.descendants((node) => {
+    if (
+      node.type.name === "image" &&
+      hasImageUploadPreview(node.attrs.uploadId)
+    ) {
+      ids.add(node.attrs.uploadId as string);
+    }
+    return true;
+  });
+  return ids;
+}
+
+/**
+ * The upload ids of this tab's image blocks inside the ranges `transaction`
+ * replaced, so an edit elsewhere on a long page costs no full scan.
+ */
+function touchedImageUploadIds(transaction: Transaction): Set<string> {
+  const ids = new Set<string>();
+  // The doc before each step. Typed as possibly missing so the index read is
+  // checked; Content's lib predates `.at()`.
+  const docs: readonly (ProseMirrorNode | undefined)[] = transaction.docs;
+  transaction.steps.forEach((step, index) => {
+    const doc = docs[index];
+    if (!doc) return;
+    step.getMap().forEach((oldStart, oldEnd) => {
+      if (oldEnd <= oldStart) return;
+      doc.nodesBetween(oldStart, oldEnd, (node) => {
+        if (
+          node.type.name === "image" &&
+          hasImageUploadPreview(node.attrs.uploadId)
+        ) {
+          ids.add(node.attrs.uploadId as string);
+        }
+        return true;
+      });
+    });
+  });
+  return ids;
+}
+
+/**
+ * Notes when the user deletes a block this tab is uploading an image for, so
+ * its upload doesn't put the block back. A collaborator's change can drop the
+ * block too while the page reconciles; its upload restores it then.
+ */
+const ImageUploadRemovals = Extension.create({
+  name: "imageUploadRemovals",
+  onTransaction({ transaction }) {
+    if (
+      !transaction.docChanged ||
+      !hasAnyImageUploadPreview() ||
+      !isLocalEditorEdit(transaction) ||
+      transaction.getMeta(IMAGE_UPLOAD_STEP_META)
+    ) {
+      return;
+    }
+    const touched = touchedImageUploadIds(transaction);
+    if (touched.size === 0) return;
+    // A moved block was replaced too; only one gone from the page is deleted.
+    const after = heldImageUploadIds(transaction.doc);
+    for (const uploadId of touched) {
+      if (!after.has(uploadId)) noteImageUploadBlockRemoved(uploadId);
+    }
+  },
+});
+
 export function shouldSkipMediaDraftPersistence(editor: CoreEditor): boolean {
   let hasPendingUpload = false;
   editor.state.doc.descendants((node) => {
     if (
       MEDIA_NODE_TYPES.has(node.type.name as MediaNodeType) &&
-      Boolean(node.attrs.uploadId)
+      Boolean(node.attrs.uploadId) &&
+      // A failed upload's block keeps what it had before the upload, which
+      // can save; only this tab can retry it.
+      !isFailedImageUploadId(node.attrs.uploadId)
     ) {
       hasPendingUpload = true;
       return false;
@@ -2154,6 +2722,7 @@ function mediaNodeLabel(typeName: MediaNodeType) {
 interface PendingMediaUpload {
   file: File;
   uploadId: string;
+  position: number;
 }
 
 export interface PendingImagePicker {
@@ -2176,6 +2745,7 @@ function insertPendingMediaNodes(
   typeName: MediaNodeType,
   files: File[],
   position: number,
+  beforeInsert?: (pending: PendingMediaUpload[]) => void,
 ): PendingMediaUpload[] {
   const nodeType = view.state.schema.nodes[typeName];
   if (!nodeType) {
@@ -2195,11 +2765,12 @@ function insertPendingMediaNodes(
         ? { src: null, alt: "", uploadId }
         : { src: null, uploadId },
     );
+    pendingUploads.push({ file, uploadId, position: insertPos });
     tr = tr.insert(insertPos, node);
     insertPos = Math.min(insertPos + node.nodeSize, tr.doc.content.size);
-    pendingUploads.push({ file, uploadId });
   }
 
+  beforeInsert?.(pendingUploads);
   view.dispatch(tr.scrollIntoView());
   return pendingUploads;
 }
@@ -2209,9 +2780,12 @@ function updatePendingMediaNode(
   typeName: MediaNodeType,
   uploadId: string,
   attrs: Record<string, unknown>,
+  { addToHistory = true }: { addToHistory?: boolean } = {},
 ) {
   let found = false;
-  let tr = view.state.tr;
+  let tr = addToHistory
+    ? view.state.tr
+    : view.state.tr.setMeta("addToHistory", false);
 
   view.state.doc.descendants((node, pos) => {
     if (found) return false;
@@ -2228,7 +2802,7 @@ function updatePendingMediaNode(
   });
 
   if (found) {
-    view.dispatch(tr);
+    view.dispatch(tr.setMeta(IMAGE_UPLOAD_STEP_META, true));
   }
   return found;
 }
@@ -2240,7 +2814,11 @@ function replacePendingMediaUploadId(
   nextUploadId: string,
 ) {
   let found = false;
-  let tr = view.state.tr;
+  // Undo leaves the id swap alone: taking it back would read as the user
+  // deleting the upload it starts.
+  let tr = view.state.tr
+    .setMeta(IMAGE_UPLOAD_STEP_META, true)
+    .setMeta("addToHistory", false);
 
   view.state.doc.descendants((node, pos) => {
     if (found) return false;
@@ -2282,7 +2860,7 @@ function insertImageNodeAtPendingPosition(
     if (restoreSelection) {
       tr = tr.setSelection(NodeSelection.create(tr.doc, position));
     }
-    view.dispatch(tr.scrollIntoView());
+    view.dispatch(tr.setMeta(IMAGE_UPLOAD_STEP_META, true).scrollIntoView());
     if (restoreSelection) view.focus();
     return true;
   } catch (error) {
@@ -2302,22 +2880,251 @@ export function ensurePendingImageUpload(
   return insertImageNodeAtPendingPosition(view, request, { uploadId }, false);
 }
 
+/**
+ * Writes an upload's progress into its block: the uploaded copy, the finished
+ * image or the failure. Undo leaves these alone and takes back the user's own
+ * edits, such as adding or deleting the block, since taking back one step
+ * would bring back an upload that has already moved on.
+ */
 export function commitPendingImageUpload(
   view: EditorView,
   request: PendingImagePicker,
   uploadId: string,
   attrs: Record<string, unknown>,
 ) {
-  if (updatePendingMediaNode(view, "image", uploadId, attrs)) return true;
+  if (
+    updatePendingMediaNode(view, "image", uploadId, attrs, {
+      addToHistory: false,
+    })
+  )
+    return true;
   return insertImageNodeAtPendingPosition(view, request, attrs, false);
 }
 
-function findPendingImageElement(view: EditorView, uploadId: string) {
-  return (
+/**
+ * The block's image for `src`, once the block shows it. A block drawing its
+ * upload's preview holds the picked file's image too, which proves nothing
+ * about the uploaded copy.
+ */
+function findPendingImageElement(
+  view: EditorView,
+  uploadId: string,
+  src: string,
+) {
+  const image =
     Array.from(view.dom.querySelectorAll<HTMLElement>("[data-image-upload-id]"))
       .find((element) => element.dataset.imageUploadId === uploadId)
-      ?.querySelector<HTMLImageElement>("img") ?? null
-  );
+      ?.querySelector<HTMLImageElement>("img:not([data-upload-preview])") ??
+    null;
+  return image?.getAttribute("src") === imageDisplaySrc(src) ? image : null;
+}
+
+function hasPendingImageNode(view: EditorView, uploadId: string) {
+  let found = false;
+  view.state.doc.descendants((node) => {
+    if (found) return false;
+    found = node.type.name === "image" && node.attrs.uploadId === uploadId;
+    return !found;
+  });
+  return found;
+}
+
+interface ImageUploadMessages {
+  added: string;
+  addedMany: string;
+  broken: string;
+  someFailed: (failed: number, total: number) => string;
+}
+
+const DEFAULT_IMAGE_UPLOAD_MESSAGES: ImageUploadMessages = {
+  added: "Image added",
+  addedMany: "Images added",
+  broken: "Image could not be loaded",
+  someFailed: (failed, total) => `${failed} of ${total} image uploads failed.`,
+};
+
+export interface ImageUploadOptions {
+  /** Saves the page with the image in it; false when the save failed. */
+  persist?: () => boolean | Promise<boolean>;
+  /** True while the editor can't take the image, such as when suggesting. */
+  isBlocked?: () => boolean;
+  /** Whose previews these are, so they go when that editor closes. */
+  owner?: object;
+  messages?: ImageUploadMessages;
+}
+
+export type ImageUploadOutcome =
+  | { status: "added" }
+  | { status: "stopped" }
+  | { status: "failed"; error: unknown };
+
+interface ImageUploadRun {
+  view: EditorView;
+  file: File;
+  uploadId: string;
+  /** Where the block was and what it held, to restore it from. */
+  request: PendingImagePicker;
+  /** Set on the image along with its uploaded copy, such as an Assets ID. */
+  attrs?: Record<string, unknown> | undefined;
+  upload: (file: File) => Promise<string>;
+  persist: () => boolean | Promise<boolean>;
+  isBlocked?: (() => boolean) | undefined;
+  messages: ImageUploadMessages;
+  /** Without private storage, puts the image in some other way instead. */
+  onStorageUnavailable?: (() => void) | undefined;
+}
+
+function imageUploadFailureMessage(
+  error: unknown,
+  messages: ImageUploadMessages,
+) {
+  return error instanceof ImageRenderError
+    ? messages.broken
+    : imageUploadErrorMessage(error);
+}
+
+function announceImageUpload(
+  outcome: ImageUploadOutcome,
+  messages: ImageUploadMessages,
+) {
+  if (outcome.status === "added") toast.success(messages.added);
+  if (outcome.status === "failed") {
+    toast.error(imageUploadFailureMessage(outcome.error, messages));
+  }
+}
+
+/**
+ * Uploads the file for the block already in the page as `uploadId`: the one
+ * path drops, pastes and the Upload button share. The block draws the picked
+ * file while it waits; the uploaded copy replaces it once that copy has drawn
+ * and the page has saved it. A failed upload keeps the pick in its block,
+ * which offers Retry and Remove, while the page keeps what the block held
+ * before. A block the user deleted stays deleted, however late its upload
+ * answers.
+ */
+export async function runImageUpload(
+  run: ImageUploadRun,
+): Promise<ImageUploadOutcome> {
+  const { view, file, uploadId, request, upload, persist, isBlocked } = run;
+  const attrs = run.attrs ?? {};
+  const closed = () => !view.dom.isConnected;
+  const removed = () =>
+    wasImageUploadBlockRemoved(uploadId) &&
+    !hasPendingImageNode(view, uploadId);
+  const canWrite = () => !closed() && !removed() && !isBlocked?.();
+  // Deleted while it waited behind earlier files in the same drop.
+  if (removed()) {
+    releaseImageUploadPreview(uploadId);
+    return { status: "stopped" };
+  }
+  // The editor stopped taking images, such as by starting to suggest, while
+  // this file waited: its block goes back as it was, and nothing uploads.
+  if (isBlocked?.()) {
+    releaseImageUploadPreview(uploadId);
+    if (!closed() && hasPendingImageNode(view, uploadId)) {
+      restorePendingImagePicker(view, request, uploadId);
+    }
+    return { status: "stopped" };
+  }
+  let stagedSrc: string | null = null;
+  // Set from the upload's callbacks, so it is read through the object.
+  const progress = { committed: false };
+  startImageUploadPreview(uploadId);
+  try {
+    await completeImageFileUpload({
+      file,
+      upload,
+      stageAttributes: (src) => {
+        if (!canWrite()) return;
+        if (
+          commitPendingImageUpload(view, request, uploadId, {
+            ...attrs,
+            src,
+            uploadId,
+          })
+        )
+          stagedSrc = src;
+      },
+      waitForRender: async () => {
+        const src = stagedSrc;
+        if (src === null) throw new Error("The image block isn't available.");
+        await waitForRenderedImage(
+          () => findPendingImageElement(view, uploadId, src),
+          () => closed() || removed() || Boolean(isBlocked?.()),
+        );
+      },
+      commitAttributes: (src) => {
+        if (!canWrite()) return;
+        progress.committed = commitPendingImageUpload(view, request, uploadId, {
+          ...attrs,
+          src,
+          uploadId: null,
+        });
+        if (progress.committed) commitImageUploadPreview(uploadId);
+      },
+      persistCommittedImage: async () =>
+        progress.committed && !closed() && (await persist()),
+    });
+    releaseImageUploadPreview(uploadId);
+    return { status: "added" };
+  } catch (error) {
+    if (closed() || removed()) {
+      releaseImageUploadPreview(uploadId);
+      return { status: "stopped" };
+    }
+    if (progress.committed) {
+      // The image is in the page; only its save failed.
+      releaseImageUploadPreview(uploadId);
+      return { status: "failed", error };
+    }
+    if (isBlocked?.()) {
+      // The editor stopped taking images, such as by starting to suggest:
+      // the block goes back as it was, with nothing to retry or report.
+      releaseImageUploadPreview(uploadId);
+      restorePendingImagePicker(view, request, uploadId);
+      return { status: "stopped" };
+    }
+    if (
+      error instanceof ImageStorageUnavailableError &&
+      run.onStorageUnavailable
+    ) {
+      releaseImageUploadPreview(uploadId);
+      restorePendingImagePicker(view, request, uploadId);
+      run.onStorageUnavailable();
+      return { status: "stopped" };
+    }
+    const failedId = failedImageUploadId(uploadId);
+    // The staged copy may already carry `attrs`, such as an Assets ID and its
+    // alt text, so each one goes back to what the block held.
+    const restored = Object.fromEntries(
+      Object.keys(attrs).map((key) => [key, request.attrs[key] ?? null]),
+    );
+    const kept =
+      hasImageUploadPreview(uploadId) &&
+      commitPendingImageUpload(view, request, uploadId, {
+        ...restored,
+        src: request.attrs.src ?? null,
+        uploadId: failedId,
+      });
+    if (!kept) {
+      releaseImageUploadPreview(uploadId);
+      restorePendingImagePicker(view, request, uploadId);
+      return { status: "failed", error };
+    }
+    failImageUploadPreview(
+      uploadId,
+      error instanceof ImageRenderError ? "render" : "upload",
+      () => {
+        if (isBlocked?.()) return;
+        if (!replacePendingMediaUploadId(view, "image", failedId, uploadId))
+          return;
+        void runImageUpload(run).then((outcome) =>
+          announceImageUpload(outcome, run.messages),
+        );
+      },
+    );
+    return { status: "failed", error };
+  }
 }
 
 export function restorePendingImagePicker(
@@ -2345,7 +3152,11 @@ export function restorePendingImagePicker(
 
   if (found && nodePosition !== null) {
     tr = tr.setSelection(NodeSelection.create(tr.doc, nodePosition));
-    view.dispatch(tr);
+    // Like the pick it closes, undo leaves this alone: bringing the pick's id
+    // back would hold the page's saves with nothing left to finish it.
+    view.dispatch(
+      tr.setMeta(IMAGE_UPLOAD_STEP_META, true).setMeta("addToHistory", false),
+    );
     view.focus();
     return true;
   }
@@ -2370,6 +3181,8 @@ function getVisualEditorPlaceholder({
   hasAnchor: boolean;
   emptyBlockPlaceholder?: string;
 }): string {
+  if (node.type.name === TOGGLE_TITLE_NODE) return TOGGLE_SUMMARY_PLACEHOLDER;
+
   const isToggleBody =
     node.type.name === "paragraph" &&
     hasAncestorType(editor, pos, "notionToggle");
@@ -2409,18 +3222,20 @@ function getVisualEditorPlaceholder({
 
 const VisualEditorPlaceholder = Extension.create<{
   emptyBlockPlaceholder: string;
+  emptyDocumentPlaceholder?: () => string | null;
 }>({
   name: "visualEditorPlaceholder",
 
   addOptions() {
     return {
       emptyBlockPlaceholder: DEFAULT_EMPTY_BLOCK_PLACEHOLDER,
+      emptyDocumentPlaceholder: undefined,
     };
   },
 
   addProseMirrorPlugins() {
     const editor = this.editor;
-    const { emptyBlockPlaceholder } = this.options;
+    const { emptyBlockPlaceholder, emptyDocumentPlaceholder } = this.options;
 
     return [
       new Plugin({
@@ -2428,6 +3243,21 @@ const VisualEditorPlaceholder = Extension.create<{
         props: {
           decorations: ({ doc, selection }) => {
             if (!editor.isEditable) return DecorationSet.empty;
+
+            const documentPlaceholder = emptyDocumentPlaceholder?.();
+            const firstBlock = doc.firstChild;
+            if (
+              documentPlaceholder &&
+              editor.isEmpty &&
+              firstBlock?.type.name === "paragraph"
+            ) {
+              return DecorationSet.create(doc, [
+                Decoration.node(0, firstBlock.nodeSize, {
+                  class: "is-empty is-editor-empty is-new-page-empty",
+                  "data-placeholder": documentPlaceholder,
+                }),
+              ]);
+            }
 
             const { $anchor } = selection;
             let node = $anchor.parent;
@@ -2469,55 +3299,166 @@ const VisualEditorPlaceholder = Extension.create<{
   },
 });
 
+/**
+ * True when some of these files go to the public file store, so they wait
+ * for its setup. Private image uploads go to the page's own image route,
+ * which reports missing private storage itself.
+ */
+function mediaNeedsFileStorage(
+  files: { imageFiles: File[]; videoFiles: File[]; audioFiles: File[] },
+  privateImages: boolean,
+): boolean {
+  return (
+    (files.imageFiles.length > 0 && !privateImages) ||
+    files.videoFiles.length > 0 ||
+    files.audioFiles.length > 0
+  );
+}
+
 export async function uploadAndInsertImageFiles(
   view: EditorView,
   files: File[],
   position: number,
+  upload: (file: File) => Promise<string> = uploadImageFile,
+  {
+    persist = () => true,
+    isBlocked,
+    owner = view,
+    messages = DEFAULT_IMAGE_UPLOAD_MESSAGES,
+  }: ImageUploadOptions = {},
 ): Promise<void> {
   if (files.length === 0) return;
 
   let pendingUploads: PendingMediaUpload[];
+  const heldIds: string[] = [];
   try {
-    pendingUploads = insertPendingMediaNodes(view, "image", files, position);
+    // Held before the blocks exist, so each draws its file from the start.
+    pendingUploads = insertPendingMediaNodes(
+      view,
+      "image",
+      files,
+      position,
+      (pending) => {
+        for (const { uploadId, file } of pending) {
+          holdImageUploadPreview(uploadId, file, owner);
+          heldIds.push(uploadId);
+        }
+      },
+    );
   } catch (error) {
+    for (const uploadId of heldIds) releaseImageUploadPreview(uploadId);
     toast.error(imageUploadErrorMessage(error));
     return;
   }
 
-  const toastId = toast.loading(
-    files.length === 1
-      ? "Uploading image..."
-      : `Uploading ${files.length} images...`,
-  );
-
+  let added = 0;
   let failed = 0;
   let firstError: unknown = null;
+  // A save skips the page while any of its blocks still waits for an upload,
+  // so the batch saves once its last upload has settled, for every image
+  // added meanwhile. A Retry that finishes before then waits for that save;
+  // one after it saves for itself. Set from the uploads' callbacks, so it is
+  // read through the object.
+  const batch = {
+    running: null as string | null,
+    settled: false,
+    saveOwed: false,
+  };
+  let reportBatchSave: (saved: boolean) => void = () => {};
+  const batchSave = new Promise<boolean>((resolve) => {
+    reportBatchSave = resolve;
+  });
+  const persistInBatch = (uploadId: string) => () => {
+    if (batch.settled) return persist();
+    batch.saveOwed = true;
+    return batch.running === uploadId ? true : batchSave;
+  };
 
   for (const pending of pendingUploads) {
-    try {
-      const src = await uploadImageFile(pending.file);
-      if (!view.dom.isConnected) return;
-      updatePendingMediaNode(view, "image", pending.uploadId, { src, alt: "" });
-    } catch (error) {
+    if (!view.dom.isConnected) break;
+    batch.running = pending.uploadId;
+    const outcome = await runImageUpload({
+      view,
+      file: pending.file,
+      uploadId: pending.uploadId,
+      request: {
+        pickerId: pending.uploadId,
+        position: pending.position,
+        attrs: { src: null, alt: "", uploadId: pending.uploadId },
+      },
+      upload,
+      persist: persistInBatch(pending.uploadId),
+      isBlocked,
+      messages,
+    });
+    if (outcome.status === "added") added += 1;
+    if (outcome.status === "failed") {
       failed += 1;
-      firstError ??= error;
-      if (view.dom.isConnected) {
-        updatePendingMediaNode(view, "image", pending.uploadId, {});
-      }
+      firstError ??= outcome.error;
     }
+  }
+  batch.running = null;
+  batch.settled = true;
+  if (!view.dom.isConnected) {
+    reportBatchSave(false);
+    return;
+  }
+  // A Retry may wait on this save, so it settles even when the save throws.
+  const saveBatch = async () => {
+    try {
+      return await persist();
+    } catch (error) {
+      console.error("Could not save the dropped images:", error);
+      return false;
+    }
+  };
+  const saved = !batch.saveOwed || (await saveBatch());
+  reportBatchSave(saved);
+  if (!saved) {
+    toast.error(
+      imageUploadFailureMessage(new ImagePersistenceError(), messages),
+    );
+    return;
   }
 
   if (failed === 0) {
-    toast.success(files.length === 1 ? "Image added" : "Images added", {
-      id: toastId,
-    });
+    if (added > 0) {
+      toast.success(added === 1 ? messages.added : messages.addedMany);
+    }
   } else if (files.length === 1) {
-    toast.error(imageUploadErrorMessage(firstError), { id: toastId });
+    toast.error(imageUploadFailureMessage(firstError, messages));
   } else {
     toast.error(
-      `${failed} of ${files.length} image uploads failed. ${imageUploadErrorMessage(firstError)}`,
-      { id: toastId },
+      `${messages.someFailed(failed, files.length)} ${imageUploadFailureMessage(firstError, messages)}`,
     );
+  }
+}
+
+/**
+ * Video files dropped or pasted while Clips in pages is on: each of a type
+ * Clips takes becomes an empty video block that uploads its file to Clips as
+ * the Upload tab does, never to Content's own file storage. Any other is
+ * refused with `refusedMessage` and gets no block.
+ */
+export function insertVideoFilesForClips(
+  view: EditorView,
+  files: File[],
+  position: number,
+  refusedMessage: string,
+) {
+  const taken = files.filter((file) => isContentClipUploadMimeType(file.type));
+  if (taken.length < files.length) toast.error(refusedMessage);
+  if (taken.length === 0) return;
+  try {
+    // The blocks may start as soon as they're in the page, so their files
+    // must be waiting first.
+    insertPendingMediaNodes(view, "video", taken, position, (pending) => {
+      for (const { uploadId, file } of pending) {
+        holdDroppedClipFile(uploadId, file);
+      }
+    });
+  } catch (error) {
+    toast.error(videoUploadErrorMessage(error));
   }
 }
 
@@ -2630,17 +3571,30 @@ export function createVisualEditorExtensions({
   ydoc,
   localAwareness,
   user,
-  onImageComment,
+  onMediaComment,
+  onVideoComment,
+  canCommentOnVideo,
   onImageFilePickerRequest,
+  usesPrivateImageUploads,
+  onPickedImageFile,
   canMutateMedia,
+  refuseMediaUpload,
   isSuggesting,
+  onSuggestionRefused,
   onJoinTitle,
   onOpenNotionPageLink,
+  resolveNotionPageLink,
   localFilePath,
   referenceDepth = 0,
+  drawDiagrams = true,
   emptyBlockPlaceholder = DEFAULT_EMPTY_BLOCK_PLACEHOLDER,
+  emptyDocumentPlaceholder,
   onMediaSourceCommitted,
   findCommentQuote,
+  analyticsChartPaste,
+  linkCardPaste,
+  designScreenPaste,
+  contentFormPaste,
 }: VisualEditorExtensionOptions = {}): Extensions {
   return createSharedEditorExtensions({
     preset: "content",
@@ -2659,7 +3613,7 @@ export function createVisualEditorExtensions({
       paragraph: false,
       heading: { levels: [1, 2, 3, 4, 5, 6] },
       horizontalRule: {},
-      dropcursor: { color: false, width: 3, class: "notion-dropcursor" },
+      dropcursor: { color: false, width: 3, class: "content-dropcursor" },
     },
     collab:
       ydoc || localAwareness ? { ydoc, awareness: localAwareness, user } : null,
@@ -2667,16 +3621,17 @@ export function createVisualEditorExtensions({
       CompatibleCode,
       EmptyLineParagraph,
       NotionBlockquote,
-      CodeBlock,
+      DrawingCodeBlock.configure({ drawDiagrams }),
       VisualEditorPlaceholder.configure({
         emptyBlockPlaceholder,
+        emptyDocumentPlaceholder,
       }),
       Link.configure({
         openOnClick: false,
-        HTMLAttributes: { class: "notion-link" },
+        HTMLAttributes: { class: "content-link" },
       }),
       TaskList.configure({
-        HTMLAttributes: { class: "notion-task-list" },
+        HTMLAttributes: { class: "content-task-list" },
       }),
       TaskItem.configure({
         nested: true,
@@ -2686,25 +3641,37 @@ export function createVisualEditorExtensions({
         ? [BodyElementTiming.configure({ documentId })]
         : []),
       ImageNode.configure({
-        HTMLAttributes: { class: "notion-image" },
+        HTMLAttributes: { class: "content-image" },
         documentId,
-        onImageComment,
+        onImageComment: onMediaComment,
         onImageFilePickerRequest,
+        usesPrivateImageUploads,
+        onPickedImageFile,
         canMutateMedia,
+        refuseUpload: refuseMediaUpload,
       }),
       VideoNode.configure({
-        HTMLAttributes: { class: "notion-video" },
+        HTMLAttributes: { class: "content-video" },
         documentId,
-        onVideoComment: onImageComment,
+        onVideoComment,
+        canCommentOnVideo,
         canMutateMedia,
+        refuseUpload: refuseMediaUpload,
       }),
+      VideoBlockIds.configure({
+        isEdit: isLocalEditorEdit,
+        canAssign: canMutateMedia,
+      }),
+      BlockIdentityIds.configure({ isEdit: isLocalEditorEdit }),
       AudioNode.configure({
-        HTMLAttributes: { class: "notion-audio" },
+        HTMLAttributes: { class: "content-audio" },
         documentId,
-        onAudioComment: onImageComment,
+        onAudioComment: onMediaComment,
         canMutateMedia,
+        refuseUpload: refuseMediaUpload,
       }),
       MediaSourceCommit.configure({ onMediaSourceCommitted }),
+      ImageUploadRemovals,
       CustomTable.configure({
         resizable: true,
         View: ContentTableView,
@@ -2715,12 +3682,22 @@ export function createVisualEditorExtensions({
       NotionTableCell,
       NormalizeTableHeaders,
       NormalizeTableAlignment,
+      TablePresentation,
       ...(isSuggesting
-        ? [SuggestingReadOnlyBlocks.configure({ isSuggesting })]
+        ? [
+            SuggestingReadOnlyBlocks.configure({
+              isSuggesting,
+              ...(onSuggestionRefused
+                ? { onRefused: onSuggestionRefused }
+                : {}),
+            }),
+          ]
         : []),
       ...createNotionEditorExtensions({
         documentId,
         onOpenPageLink: onOpenNotionPageLink,
+        isEdit: isLocalEditorEdit,
+        resolvePageLink: resolveNotionPageLink,
       }),
       ...notionFidelityExtensions,
       RegistryBlockNode,
@@ -2736,16 +3713,42 @@ export function createVisualEditorExtensions({
       DragHandle,
       TypographyReplacements,
       NotionMarkdownShortcuts,
+      ListItemKeys,
+      ...(analyticsChartPaste
+        ? [AnalyticsChartPaste.configure({ getContext: analyticsChartPaste })]
+        : []),
+      ...(linkCardPaste
+        ? [LinkCardPaste.configure({ getContext: linkCardPaste })]
+        : []),
+      ...(designScreenPaste
+        ? [DesignScreenPaste.configure({ getContext: designScreenPaste })]
+        : []),
+      ...(contentFormPaste
+        ? [ContentFormPaste.configure({ getContext: contentFormPaste })]
+        : []),
       MarkdownPasteDetection,
       SelectAllDocument,
       JoinFirstBodyBlockToTitle.configure({ onJoinTitle }),
       Markdown.configure({
         html: true,
         transformPastedText: false,
-        transformCopiedText: true,
+        // MarkdownPasteDetection writes copied text, as Markdown or as
+        // tab-separated cells.
+        transformCopiedText: false,
       }),
     ],
   });
+}
+
+// Node views draw in the task that mounts the editor. The deadline is for one
+// that never draws, which would otherwise keep the editor hidden.
+const NODE_VIEW_DRAW_DEADLINE_MS = 1000;
+
+let contentEditorSchema: Schema | undefined;
+
+/** The editor's schema, for drawing a body before any editor exists. */
+export function getContentEditorSchema(): Schema {
+  return (contentEditorSchema ??= getSchema(createVisualEditorExtensions()));
 }
 
 interface RegistryBlockStoreEntry {
@@ -2946,6 +3949,12 @@ function useRegistryBlockStore(editor: CoreEditor | null) {
                           __raw: refreshedRaw,
                         },
                       );
+                      // The source still names the id the block was copied
+                      // from. Every tab holding the copy makes this rewrite,
+                      // so saving it would have a tab that only received the
+                      // copy save it again. It reaches the saved page with the
+                      // next edit.
+                      tr.setMeta(EDITOR_NON_EDIT_META, true);
                       editor.view.dispatch(tr);
                       const entry = cacheRef.current.get(blockId);
                       if (entry) entry.rawSource = refreshedRaw;
@@ -3018,7 +4027,6 @@ function useRegistryBlockStore(editor: CoreEditor | null) {
         ...node.attrs,
         __raw: raw,
       });
-      tr.setMeta(LOCAL_FILE_USER_EDIT_META, true);
       editor.view.dispatch(tr);
       bump();
     },
@@ -3038,11 +4046,14 @@ export function VisualEditor({
   contentSpaceId,
   content,
   contentResetKey = null,
+  externalContent = null,
   contentUpdatedAt,
   contentRevision,
   acknowledgedLocalSnapshot,
+  mergedLocalSave,
   collabContentRevision,
   requestCollabSync,
+  flushCollabUpdates,
   onBaseAwareReconcile,
   onRemoteSnapshotChange,
   isEditorClean,
@@ -3052,6 +4063,8 @@ export function VisualEditor({
   onImportFiles,
   ydoc,
   observeLiveBody = false,
+  bodyIsLiveCopy = false,
+  replacesStoredBody = false,
   collabSynced = true,
   awareness,
   user,
@@ -3060,9 +4073,16 @@ export function VisualEditor({
   suggesting = false,
   widgetLoadDiagnosticsActive = false,
   localFileMode = false,
+  privateImageUploads = false,
+  mediaUploadsBlockedMessage,
   localFilePath,
   referenceDepth,
+  drawDiagrams = true,
+  runInteractiveHtml = false,
   onComment,
+  onSuggestEdit,
+  onBlockComment,
+  pageCheckMarks = false,
   commentThreads,
   activeThreadId,
   hoveredThreadId,
@@ -3076,6 +4096,7 @@ export function VisualEditor({
   onProposalDecisionRendered,
   onProposalDecisionReadbackOutdated,
   activeSuggestionId,
+  activeSuggestionUnitIds,
   onActivateSuggestion,
   onHoverSuggestion,
   onSuggestionReplacementIntent,
@@ -3083,15 +4104,41 @@ export function VisualEditor({
   onInitialSelectionApplied,
   onSuggestionAnchorsChange,
   showCommentIndicators = true,
+  emptyDocumentPlaceholder = null,
   onJoinTitle,
   onOpenNotionPageLink,
+  resolveNotionPageLink,
   notionPageId,
   onHistoryControllerChange,
   onHistoryStateChange,
+  onUndoBeforeHistory,
   onSelectionControllerChange,
   onPersistenceControllerChange,
+  onSuggestionPlacementsChange,
+  blockLinks = false,
+  linkedBlockId = null,
+  linkedBlockFullScreen = false,
+  onFullScreenClosed,
+  publicInteractiveHtml,
+  onBlockIdentityIds,
 }: VisualEditorProps) {
   const t = useT();
+  const pageCheckActions = usePageChecksActions();
+  const pageChecksHere = pageCheckMarks && !!pageCheckActions?.enabled;
+  const addCheckAt =
+    pageChecksHere &&
+    pageCheckActions.canEdit &&
+    !suggesting &&
+    !directoryWidgetEditing
+      ? pageCheckActions.openAdd
+      : undefined;
+  const commentFromCheck = useStableCallback(
+    (...args: Parameters<NonNullable<VisualEditorProps["onComment"]>>) => {
+      onComment?.(...args);
+    },
+  );
+  const tRef = useRef(t);
+  tRef.current = t;
   const widgetBridgeActive = isEmbedMcpChatBridgeActive();
   const widgetDiagnosticsActive =
     widgetBridgeActive || widgetLoadDiagnosticsActive;
@@ -3113,6 +4160,81 @@ export function VisualEditor({
   const [isDraggingMedia, setIsDraggingMedia] = useState(false);
   const suggestingRef = useRef(suggesting);
   suggestingRef.current = suggesting;
+  const mediaUploadsBlockedRef = useRef(mediaUploadsBlockedMessage);
+  mediaUploadsBlockedRef.current = mediaUploadsBlockedMessage;
+  const refuseBlockedMediaUpload = useCallback(() => {
+    const message = mediaUploadsBlockedRef.current;
+    if (!message) return false;
+    toast(message, { id: "media-uploads-blocked" });
+    return true;
+  }, []);
+  const privateImageTargetRef = useRef<{ documentId: string } | null>(null);
+  privateImageTargetRef.current =
+    privateImageUploads && documentId ? { documentId } : null;
+  const privateImagesEnabled = privateImageTargetRef.current !== null;
+  const usesPrivateImageUploads = useCallback(
+    () => privateImageTargetRef.current !== null,
+    [],
+  );
+  const uploadBodyImage = useCallback(
+    (file: File) => uploadImageFile(file, privateImageTargetRef.current),
+    [],
+  );
+  // Saves the page once an uploaded image is in it. Set below, once the
+  // editor and its save path exist.
+  const persistUploadedImageRef = useRef<() => Promise<boolean>>(
+    async () => false,
+  );
+  // Whose image previews these are, so closing the editor lets them go.
+  const [imageUploadOwner] = useState(() => ({}));
+  useEffect(
+    () => () => releaseImageUploadPreviewsFor(imageUploadOwner),
+    [imageUploadOwner],
+  );
+  const imageUploadOptions = useCallback(
+    (): Required<ImageUploadOptions> => ({
+      persist: () => persistUploadedImageRef.current(),
+      isBlocked: () => suggestingRef.current,
+      owner: imageUploadOwner,
+      messages: {
+        added: tRef.current("editor.media.imageAdded"),
+        addedMany: tRef.current("editor.media.imagesAdded"),
+        broken: tRef.current("editor.media.imageBroken"),
+        someFailed: (failed, total) =>
+          tRef.current("editor.media.imageUploadsFailed", { failed, total }),
+      },
+    }),
+    [imageUploadOwner],
+  );
+  const uploadBodyImages = useCallback(
+    (view: EditorView, files: File[], position: number) =>
+      uploadAndInsertImageFiles(
+        view,
+        files,
+        position,
+        uploadBodyImage,
+        imageUploadOptions(),
+      ),
+    [imageUploadOptions, uploadBodyImage],
+  );
+  // Set once the editor exists; the image extension needs a stable callback.
+  const uploadPendingImageFileRef =
+    useRef<ContentImageOptions["onPickedImageFile"]>(undefined);
+  const onPickedImageFile = useCallback<
+    NonNullable<ContentImageOptions["onPickedImageFile"]>
+  >(
+    (request, file, attrs, onStorageUnavailable) =>
+      uploadPendingImageFileRef.current?.(
+        request,
+        file,
+        attrs,
+        onStorageUnavailable,
+      ),
+    [],
+  );
+  const clipsEnabled = useFeatureFlag(CLIP_EMBED_FLAG.key);
+  const videosGoToClipsRef = useRef(false);
+  videosGoToClipsRef.current = clipsEnabled && Boolean(documentId);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const imageFileInputRef = useRef<HTMLInputElement>(null);
   const pendingImagePickerRef = useRef<PendingImagePicker | null>(null);
@@ -3161,8 +4283,12 @@ export function VisualEditor({
   useEffect(() => () => clearTimeout(liveBodyParityTimerRef.current), []);
   const onSaveContentRef = useRef(onSaveContent);
   onSaveContentRef.current = onSaveContent;
+  const onBlockIdentityIdsRef = useRef(onBlockIdentityIds);
+  onBlockIdentityIdsRef.current = onBlockIdentityIds;
   const onActivateThreadRef = useRef(onActivateThread);
   onActivateThreadRef.current = onActivateThread;
+  const activeThreadIdRef = useRef(activeThreadId);
+  activeThreadIdRef.current = activeThreadId;
   const onActivateSuggestionRef = useRef(onActivateSuggestion);
   onActivateSuggestionRef.current = onActivateSuggestion;
   const onHoverSuggestionRef = useRef(onHoverSuggestion);
@@ -3176,6 +4302,8 @@ export function VisualEditor({
   );
   const onHistoryStateChangeRef = useRef(onHistoryStateChange);
   onHistoryStateChangeRef.current = onHistoryStateChange;
+  const onUndoBeforeHistoryRef = useRef(onUndoBeforeHistory);
+  onUndoBeforeHistoryRef.current = onUndoBeforeHistory;
   const historyStateNotificationRef = useRef<VisualEditorHistoryState | null>(
     null,
   );
@@ -3233,6 +4361,78 @@ export function VisualEditor({
   );
   const threadsRef = useRef(commentThreads);
   threadsRef.current = commentThreads;
+  const onBlockCommentRef = useRef(onBlockComment);
+  onBlockCommentRef.current = onBlockComment;
+  const canCommentOnBlocks = !!onBlockComment;
+  const savesVideoIds = useCallback(
+    (view: EditorView) => view.editable && !suggestingRef.current,
+    [],
+  );
+  // A tab that can't save an id comments on a video only by the id it already
+  // goes by, so a video that goes by none shows no Comment button there.
+  const canCommentOnVideo = useCallback(
+    (view: EditorView, pos: number) =>
+      savesVideoIds(view) || !!commentAnchorBlockAt(view.state.doc, pos),
+    [savesVideoIds],
+  );
+  const onVideoComment = useMemo<ContentVideoOptions["onVideoComment"]>(
+    () =>
+      canCommentOnBlocks
+        ? (view, pos, offsetTop) => {
+            const { doc } = view.state;
+            const node = doc.nodeAt(pos);
+            if (!node) return;
+            const canWrite = savesVideoIds(view);
+            // A video whose id another video shares goes by none, so it gets
+            // an id of its own before a thread can point at it.
+            const blockId =
+              commentAnchorBlockAt(doc, pos)?.blockId ??
+              (canWrite ? createContentBlockId("video") : null);
+            if (!blockId) return;
+            // A thread names a video saved without an id by its derived id.
+            // Writing that down saves the id with the page, so an agent that
+            // reads the page finds it instead of minting one that strands it.
+            if (node.attrs.blockId !== blockId && canWrite)
+              view.dispatch(
+                view.state.tr
+                  .setNodeAttribute(pos, "blockId", blockId)
+                  .setMeta("addToHistory", false),
+              );
+            onBlockCommentRef.current?.(
+              {
+                blockId,
+                blockType: "video",
+                from: pos,
+                to: pos + node.nodeSize,
+              },
+              offsetTop,
+            );
+          }
+        : undefined,
+    [canCommentOnBlocks, savesVideoIds],
+  );
+  // An image or audio clip goes by an id derived from its file, which nothing
+  // writes down, so any tab that comments can start a thread on one.
+  const onMediaComment = useMemo<ContentImageOptions["onImageComment"]>(
+    () =>
+      canCommentOnBlocks
+        ? (view, pos, offsetTop) => {
+            const node = view.state.doc.nodeAt(pos);
+            const block = commentAnchorBlockAt(view.state.doc, pos);
+            if (!node || !block) return;
+            onBlockCommentRef.current?.(
+              {
+                blockId: block.blockId,
+                blockType: block.blockType,
+                from: pos,
+                to: pos + node.nodeSize,
+              },
+              offsetTop,
+            );
+          }
+        : undefined,
+    [canCommentOnBlocks],
+  );
   const findCommentQuote = useCallback(
     (threadId: string, doc: ProseMirrorNode) => {
       const thread = threadsRef.current?.find((t) => t.threadId === threadId);
@@ -3245,7 +4445,15 @@ export function VisualEditor({
     (request: PendingImagePicker) => {
       runIfMediaCreationAllowed(suggestingRef.current, () => {
         if (pendingImagePickerRef.current) return;
-        if (fileStorageStateRef.current !== "configured") {
+        if (refuseBlockedMediaUpload()) {
+          const view = historyEditorRef.current?.view;
+          if (view) restorePendingImagePicker(view, request);
+          return;
+        }
+        if (
+          !privateImageTargetRef.current &&
+          fileStorageStateRef.current !== "configured"
+        ) {
           if (editor) restorePendingImagePicker(editor.view, request);
           setIsFileStorageSetupOpen(true);
           return;
@@ -3270,11 +4478,7 @@ export function VisualEditor({
       return;
     }
     if (pending.imageFiles.length > 0) {
-      void uploadAndInsertImageFiles(
-        pending.view,
-        pending.imageFiles,
-        pending.position,
-      );
+      void uploadBodyImages(pending.view, pending.imageFiles, pending.position);
     }
     if (pending.videoFiles.length > 0) {
       void uploadAndInsertVideoFiles(
@@ -3290,14 +4494,101 @@ export function VisualEditor({
         pending.position,
       );
     }
-  }, [documentId, fileStorageConfigured]);
+  }, [documentId, fileStorageConfigured, uploadBodyImages]);
   const canMutateMedia = useCallback(() => !suggestingRef.current, []);
   const isSuggesting = useCallback(() => suggestingRef.current, []);
+  const onSuggestionRefused = useCallback(() => {
+    toast(tRef.current("editor.blockMenu.lockedSuggesting"), {
+      id: "suggesting-refused-block",
+    });
+  }, []);
+  const analyticsLinks = useActionQuery(
+    "get-analytics-links",
+    {},
+    {
+      enabled: Boolean(documentId) && editable && !localFileMode,
+      staleTime: Infinity,
+      retry: false,
+    },
+  );
+  const analyticsLinkOriginsRef = useRef<readonly string[]>([]);
+  analyticsLinkOriginsRef.current = analyticsLinks.data?.linkOrigins ?? [];
+  const getAnalyticsChartPasteContext = useCallback(
+    () =>
+      documentId && !localFileMode
+        ? {
+            documentId,
+            canEdit: !suggestingRef.current,
+            linkOrigins: analyticsLinkOriginsRef.current,
+            t: tRef.current,
+          }
+        : null,
+    [documentId, localFileMode],
+  );
+  const linkCardOrigins = useActionQuery(
+    "get-link-card-origins",
+    {},
+    {
+      enabled: Boolean(documentId) && editable && !localFileMode,
+      staleTime: Infinity,
+      retry: false,
+    },
+  );
+  const linkCardAppUrlsRef = useRef<LinkCardPasteContext["appUrls"]>({});
+  useEffect(() => {
+    linkCardAppUrlsRef.current = linkCardOrigins.data ?? {};
+  }, [linkCardOrigins.data]);
+  const getLinkCardPasteContext = useCallback(
+    () =>
+      documentId && !localFileMode
+        ? {
+            canEdit: !suggestingRef.current,
+            appUrls: linkCardAppUrlsRef.current,
+          }
+        : null,
+    [documentId, localFileMode],
+  );
+  const onFormPageRef = useRef(false);
+  onFormPageRef.current = useFormCanvas() !== null;
+  const getContentFormPasteContext = useCallback(
+    () =>
+      documentId && !localFileMode
+        ? {
+            canEdit: !suggestingRef.current,
+            appOrigin: window.location.origin,
+            onFormPage: onFormPageRef.current,
+          }
+        : null,
+    [documentId, localFileMode],
+  );
+  const designLinks = useActionQuery(
+    "get-design-links",
+    {},
+    {
+      enabled: Boolean(documentId) && editable && !localFileMode,
+      staleTime: Infinity,
+      retry: false,
+    },
+  );
+  const designLinkOriginsRef = useRef<readonly string[]>([]);
+  designLinkOriginsRef.current = designLinks.data?.linkOrigins ?? [];
+  const getDesignScreenPasteContext = useCallback(
+    () =>
+      documentId && !localFileMode
+        ? {
+            documentId,
+            canEdit: !suggestingRef.current,
+            linkOrigins: designLinkOriginsRef.current,
+            t: tRef.current,
+          }
+        : null,
+    [documentId, localFileMode],
+  );
   const isVisualEditorFocused = useCallback((editor: CoreEditor) => {
     if (editor.isFocused) return true;
     const activeElement = editor.view.dom.ownerDocument.activeElement;
     return Boolean(
-      activeElement?.matches(".notion-toggle__summary") &&
+      activeElement?.matches(".content-toggle__summary") &&
       editor.view.dom.contains(activeElement),
     );
   }, []);
@@ -3330,6 +4621,11 @@ export function VisualEditor({
   onEscapeRef.current = onEscape;
   const onImportFilesRef = useRef(onImportFiles);
   onImportFilesRef.current = onImportFiles;
+  const emptyDocumentPlaceholderRef = useRef(emptyDocumentPlaceholder);
+  const getEmptyDocumentPlaceholder = useCallback(
+    () => emptyDocumentPlaceholderRef.current,
+    [],
+  );
   const extensions = useMemo(
     () => [
       ...createVisualEditorExtensions({
@@ -3337,21 +4633,65 @@ export function VisualEditor({
         ydoc,
         localAwareness,
         user,
-        onImageComment: onComment,
+        onMediaComment,
+        onVideoComment,
+        canCommentOnVideo,
         onImageFilePickerRequest,
+        usesPrivateImageUploads,
+        onPickedImageFile,
         canMutateMedia,
+        refuseMediaUpload: refuseBlockedMediaUpload,
         isSuggesting,
+        onSuggestionRefused,
         onJoinTitle,
         onOpenNotionPageLink,
+        resolveNotionPageLink,
         localFilePath,
         referenceDepth,
+        drawDiagrams,
         emptyBlockPlaceholder: t("editor.emptyBlockPlaceholder"),
+        emptyDocumentPlaceholder: getEmptyDocumentPlaceholder,
         onMediaSourceCommitted,
         findCommentQuote,
+        analyticsChartPaste: getAnalyticsChartPasteContext,
+        linkCardPaste: getLinkCardPasteContext,
+        designScreenPaste: getDesignScreenPasteContext,
+        contentFormPaste: getContentFormPasteContext,
+      }),
+      Extension.create({
+        name: "suggestingCaretOnPageSwap",
+        addProseMirrorPlugins() {
+          return [
+            new Plugin({
+              // The suggestion draft starting over from a newer Page swaps the
+              // editor's content; the caret stays by the text around it.
+              appendTransaction(transactions, oldState, newState) {
+                if (
+                  !isSuggesting() ||
+                  !guardsRef.current?.isSettingContentRef.current ||
+                  !oldState.selection.empty ||
+                  !transactions.some((transaction) => transaction.docChanged)
+                )
+                  return null;
+                const at = caretAfterPageSwap(
+                  oldState.doc,
+                  oldState.selection.from,
+                  newState.doc,
+                );
+                if (at === null || at === newState.selection.from) return null;
+                return newState.tr.setSelection(
+                  TextSelection.create(newState.doc, at),
+                );
+              },
+            }),
+          ];
+        },
       }),
       Extension.create({
         name: "contentEditorEscape",
-        priority: 0,
+        // Last, so editor Escape handlers such as the table's run first. Not 0:
+        // TipTap reads a priority of 0 as unset, which puts this first instead.
+        priority: 1,
         addProseMirrorPlugins() {
           return [
             new Plugin({
@@ -3381,24 +4721,61 @@ export function VisualEditor({
       ydoc,
       localAwareness,
       user,
-      onComment,
+      onMediaComment,
+      onVideoComment,
+      canCommentOnVideo,
       onImageFilePickerRequest,
+      usesPrivateImageUploads,
+      onPickedImageFile,
       canMutateMedia,
+      refuseBlockedMediaUpload,
       isSuggesting,
+      onSuggestionRefused,
       onJoinTitle,
       onOpenNotionPageLink,
+      resolveNotionPageLink,
       localFilePath,
       referenceDepth,
+      drawDiagrams,
       t,
+      getEmptyDocumentPlaceholder,
       onMediaSourceCommitted,
       findCommentQuote,
+      getAnalyticsChartPasteContext,
+      getLinkCardPasteContext,
+      getDesignScreenPasteContext,
+      getContentFormPasteContext,
     ],
   );
 
   const guardsRef = useRef<UseCollabReconcileResult | null>(null);
   const draftEmissionGenerationRef = useRef(0);
+  // Parent draft emissions are deferred; verification must see document changes synchronously.
+  const documentVersionRef = useRef<object>({});
+  const observedDocumentRef = useRef<ProseMirrorNode | null>(null);
+  const pendingDraftEmissionsRef = useRef<Array<() => void>>([]);
+  const drainPendingDraftEmissions = useCallback(() => {
+    const pending = pendingDraftEmissionsRef.current;
+    pendingDraftEmissionsRef.current = [];
+    for (const emit of pending) emit();
+  }, []);
   const lastUserEditIntentAtRef = useRef(0);
   const hasUserEditIntentRef = useRef(false);
+  // Set by a person's typing that lands before the live copy's seed check
+  // finishes, and cleared when a seed, a restore or another tab replaces it.
+  const unseededEditRef = useRef(false);
+  // The Page text sent up for each version of the editor's document, so the
+  // highlights can tell whether the Page's drafts have caught up with it.
+  const sentContentRef = useRef(new WeakMap<ProseMirrorNode, string>());
+  const lastLocalFileEmissionRef = useRef<{
+    content: string;
+    markdown: string;
+  } | null>(null);
+  const lastLocalFileContentRef = useRef(content);
+  if (lastLocalFileContentRef.current !== content) {
+    lastLocalFileContentRef.current = content;
+    lastLocalFileEmissionRef.current = null;
+  }
   const markUserEditIntent = useCallback(() => {
     lastUserEditIntentAtRef.current = Date.now();
     hasUserEditIntentRef.current = true;
@@ -3423,7 +4800,21 @@ export function VisualEditor({
             : ("unchanged" as const);
         scheduleLiveBodyParity(editorToPersist);
         const normalized = options?.markdown ?? serialized;
-        if (localFileMode && normalized === content)
+        sentContentRef.current.set(editorToPersist.state.doc, normalized);
+        onBlockIdentityIdsRef.current?.(
+          normalized,
+          editorDocBlockIds(editorToPersist.state.doc),
+        );
+        const lastLocalFileEmission = lastLocalFileEmissionRef.current;
+        const localFileBody =
+          lastLocalFileEmission?.content === content
+            ? lastLocalFileEmission.markdown
+            : content;
+        if (
+          localFileMode &&
+          normalized === localFileBody &&
+          options?.strict !== true
+        )
           return "unchanged" as const;
         if (
           !shouldPersistEffectivelyEmptyEditorUpdate({
@@ -3434,15 +4825,18 @@ export function VisualEditor({
           return "unchanged" as const;
         }
         if (options?.immediate && onSaveContentRef.current) {
+          lastLocalFileEmissionRef.current = { content, markdown: normalized };
           return onSaveContentRef.current(normalized);
         }
         if (options?.immediate) return "failed" as const;
         if (!guards.registerEmitted(normalized)) return "unchanged" as const;
+        lastLocalFileEmissionRef.current = { content, markdown: normalized };
         const generation = draftEmissionGenerationRef.current;
-        setTimeout(() => {
+        pendingDraftEmissionsRef.current.push(() => {
           if (generation === draftEmissionGenerationRef.current)
             onChangeRef.current(normalized);
-        }, 0);
+        });
+        setTimeout(drainPendingDraftEmissions, 0);
         return "scheduled" as const;
       } catch (err: any) {
         toast.error(
@@ -3452,7 +4846,24 @@ export function VisualEditor({
         return "failed" as const;
       }
     },
-    [content, localFileMode, scheduleLiveBodyParity, t],
+    [
+      content,
+      drainPendingDraftEmissions,
+      localFileMode,
+      scheduleLiveBodyParity,
+      t,
+    ],
+  );
+  // A remote snapshot is the whole live document, so it already holds local
+  // typing whose deferred report has not run. Reporting that typing first keeps
+  // it a local edit; otherwise the snapshot absorbs it and an older save's
+  // acknowledgment can clear the only journaled copy.
+  const reportRemoteSnapshot = useCallback(
+    (markdown: string) => {
+      drainPendingDraftEmissions();
+      onRemoteSnapshotChange?.(markdown);
+    },
+    [drainPendingDraftEmissions, onRemoteSnapshotChange],
   );
   onMediaSourceCommittedRef.current = async (editorToPersist, transaction) => {
     if (suggestingRef.current) return;
@@ -3467,7 +4878,7 @@ export function VisualEditor({
         throw new Error(t("empty.genericError"));
       }
     } catch (error) {
-      toast.error(t("empty.genericError"));
+      reportWriteFailure(error, { label: t("empty.genericError") });
       console.error("Media source persistence error:", error);
     }
   };
@@ -3478,10 +4889,12 @@ export function VisualEditor({
     content: string;
     contentUpdatedAt: string;
     contentRevision: string | null;
+    collabContentRevision?: string | null;
   } | null>(null);
   const selectionSyncTimerRef = useRef<
     ReturnType<typeof setTimeout> | undefined
   >(undefined);
+  const editableRef = useRef(editable);
   const editor = useEditor({
     onCreate: ({ editor }) => {
       if (editor.isDestroyed || !editor.view.dom.isConnected) return;
@@ -3498,17 +4911,20 @@ export function VisualEditor({
     extensions,
     content: ydoc ? undefined : nfmToDoc(content),
     editorProps: {
-      attributes: {
-        class: "notion-editor",
-      },
+      attributes: () => ({
+        class: "content-editor",
+        ...(editableRef.current ? {} : { role: "none" }),
+      }),
       handleDrop(view, event) {
         const droppedFiles = Array.from(event.dataTransfer?.files ?? []);
         if (
           view.editable &&
           onImportFilesRef.current &&
-          droppedFiles.some((file) => isMarkdownFilePath(file.name))
+          droppedFiles.some(
+            (file) =>
+              isMarkdownFilePath(file.name) || /[.]zip$/i.test(file.name),
+          )
         ) {
-          // Images dropped beside Markdown belong to the import, not the page.
           event.preventDefault();
           setIsDraggingMedia(false);
           onImportFilesRef.current(droppedFiles);
@@ -3528,6 +4944,10 @@ export function VisualEditor({
         ) {
           return false;
         }
+        if (refuseBlockedMediaUpload()) {
+          event.preventDefault();
+          return true;
+        }
         return runIfMediaCreationAllowed(suggestingRef.current, () => {
           event.preventDefault();
           const coords = view.posAtCoords({
@@ -3535,12 +4955,30 @@ export function VisualEditor({
             top: event.clientY,
           });
           const position = coords?.pos ?? view.state.selection.from;
-          if (fileStorageStateRef.current !== "configured") {
+          const videosToClips =
+            videosGoToClipsRef.current && videoFiles.length > 0;
+          const storedVideoFiles = videosToClips ? [] : videoFiles;
+          if (videosToClips) {
+            insertVideoFilesForClips(
+              view,
+              videoFiles,
+              position,
+              tRef.current("clipEmbed.uploadType"),
+            );
+            if (imageFiles.length === 0 && audioFiles.length === 0) return;
+          }
+          if (
+            fileStorageStateRef.current !== "configured" &&
+            mediaNeedsFileStorage(
+              { imageFiles, videoFiles: storedVideoFiles, audioFiles },
+              privateImageTargetRef.current !== null,
+            )
+          ) {
             pendingMediaFilesRef.current = {
               view,
               documentId: documentId ?? null,
               imageFiles,
-              videoFiles,
+              videoFiles: storedVideoFiles,
               audioFiles,
               position,
             };
@@ -3548,10 +4986,10 @@ export function VisualEditor({
             return;
           }
           if (imageFiles.length > 0) {
-            void uploadAndInsertImageFiles(view, imageFiles, position);
+            void uploadBodyImages(view, imageFiles, position);
           }
-          if (videoFiles.length > 0) {
-            void uploadAndInsertVideoFiles(view, videoFiles, position);
+          if (storedVideoFiles.length > 0) {
+            void uploadAndInsertVideoFiles(view, storedVideoFiles, position);
           }
           if (audioFiles.length > 0) {
             void uploadAndInsertAudioFiles(view, audioFiles, position);
@@ -3561,6 +4999,9 @@ export function VisualEditor({
       handlePaste(view, event) {
         if (view.editable) markUserEditIntent();
         if (!view.editable || !event.clipboardData) return false;
+        // Excel puts a picture of the copied cells beside them: paste the
+        // cells as a table, not the picture.
+        if (isSpreadsheetPicture(event.clipboardData)) return false;
 
         const imageFiles = getImageFiles(event.clipboardData.files);
         const videoFiles = getVideoFiles(event.clipboardData.files);
@@ -3572,14 +5013,36 @@ export function VisualEditor({
         ) {
           return false;
         }
+        if (refuseBlockedMediaUpload()) {
+          event.preventDefault();
+          return true;
+        }
         return runIfMediaCreationAllowed(suggestingRef.current, () => {
           event.preventDefault();
-          if (fileStorageStateRef.current !== "configured") {
+          const videosToClips =
+            videosGoToClipsRef.current && videoFiles.length > 0;
+          const storedVideoFiles = videosToClips ? [] : videoFiles;
+          if (videosToClips) {
+            insertVideoFilesForClips(
+              view,
+              videoFiles,
+              view.state.selection.from,
+              tRef.current("clipEmbed.uploadType"),
+            );
+            if (imageFiles.length === 0 && audioFiles.length === 0) return;
+          }
+          if (
+            fileStorageStateRef.current !== "configured" &&
+            mediaNeedsFileStorage(
+              { imageFiles, videoFiles: storedVideoFiles, audioFiles },
+              privateImageTargetRef.current !== null,
+            )
+          ) {
             pendingMediaFilesRef.current = {
               view,
               documentId: documentId ?? null,
               imageFiles,
-              videoFiles,
+              videoFiles: storedVideoFiles,
               audioFiles,
               position: view.state.selection.from,
             };
@@ -3587,16 +5050,12 @@ export function VisualEditor({
             return;
           }
           if (imageFiles.length > 0) {
-            void uploadAndInsertImageFiles(
-              view,
-              imageFiles,
-              view.state.selection.from,
-            );
+            void uploadBodyImages(view, imageFiles, view.state.selection.from);
           }
-          if (videoFiles.length > 0) {
+          if (storedVideoFiles.length > 0) {
             void uploadAndInsertVideoFiles(
               view,
-              videoFiles,
+              storedVideoFiles,
               view.state.selection.from,
             );
           }
@@ -3610,12 +5069,39 @@ export function VisualEditor({
         });
       },
       handleDOMEvents: {
-        beforeinput(view) {
+        beforeinput(view, event) {
+          const historyInput =
+            event.inputType === "historyUndo" ||
+            event.inputType === "historyRedo";
+          if (historyInput && suggestionDecisionHoldsHistory(view.state)) {
+            event.preventDefault();
+            return true;
+          }
+          if (historyInput && view.editable && historyEditorRef.current) {
+            event.preventDefault();
+            const undo = event.inputType === "historyUndo";
+            if (undo && onUndoBeforeHistoryRef.current?.()) return true;
+            runPersistableHistoryCommand(
+              historyEditorRef.current,
+              undo ? "undo" : "redo",
+            );
+            return true;
+          }
           if (view.editable) markUserEditIntent();
           return false;
         },
         keydown(view, event) {
           if (view.editable) markUserEditIntent();
+          if (
+            (event.metaKey || event.ctrlKey) &&
+            !event.altKey &&
+            (event.key.toLowerCase() === "z" ||
+              event.key.toLowerCase() === "y") &&
+            suggestionDecisionHoldsHistory(view.state)
+          ) {
+            event.preventDefault();
+            return true;
+          }
           if (
             view.editable &&
             (event.metaKey || event.ctrlKey) &&
@@ -3624,6 +5110,8 @@ export function VisualEditor({
             historyEditorRef.current
           ) {
             event.preventDefault();
+            if (!event.shiftKey && onUndoBeforeHistoryRef.current?.())
+              return true;
             runPersistableHistoryCommand(
               historyEditorRef.current,
               event.shiftKey ? "redo" : "undo",
@@ -3648,7 +5136,7 @@ export function VisualEditor({
           return runIfMediaCreationAllowed(suggestingRef.current, () => {
             event.preventDefault();
             event.dataTransfer!.dropEffect = "copy";
-            setIsDraggingMedia(true);
+            if (!mediaUploadsBlockedRef.current) setIsDraggingMedia(true);
           });
         },
         dragleave(view, event) {
@@ -3665,7 +5153,11 @@ export function VisualEditor({
       },
     },
     editable,
-    onTransaction: ({ editor }) => {
+    onTransaction: ({ editor, transaction }) => {
+      if (observedDocumentRef.current !== editor.state.doc) {
+        observedDocumentRef.current = editor.state.doc;
+        documentVersionRef.current = {};
+      }
       notifyHistoryStateChange({
         canUndo: editor.can().undo(),
         canRedo: editor.can().redo(),
@@ -3685,28 +5177,8 @@ export function VisualEditor({
     onUpdate: ({ editor, transaction }) => {
       const guards = guardsRef.current;
       guards?.reportRemoteUpdate(transaction);
-      if (!guards || guards.shouldIgnoreUpdate(transaction)) return;
-      if (
-        localFileMode &&
-        transaction.getMeta(normalizeTableHeadersPluginKey)
-      ) {
-        return;
-      }
-      if (
-        localFileMode &&
-        !shouldPersistLocalFileEditorUpdate({
-          docChanged: transaction.docChanged,
-          editorFocused: editor.isFocused,
-          explicitLocalFileUserEdit:
-            transaction.getMeta(LOCAL_FILE_USER_EDIT_META) === true,
-          recentUserEditIntent:
-            Date.now() - lastUserEditIntentAtRef.current < 2000,
-          transactionUiEvent: transaction.getMeta("uiEvent"),
-        })
-      ) {
-        return;
-      }
-      const userInitiated = isUserInitiatedCollaborativeEditorUpdate({
+      if (!guards) return;
+      const userInitiated = hasDirectUserEditEvidence({
         editorFocused: editor.isFocused,
         explicitUserEdit:
           transaction.getMeta(LOCAL_FILE_USER_EDIT_META) === true,
@@ -3714,16 +5186,23 @@ export function VisualEditor({
           Date.now() - lastUserEditIntentAtRef.current < 2000,
         transactionUiEvent: transaction.getMeta("uiEvent"),
       });
-      if (userInitiated) hasUserEditIntentRef.current = true;
-      if (
-        !shouldPersistCollaborativeEditorUpdate({
-          collab: !!ydoc,
-          editorFocused: editor.isFocused,
-          userInitiated,
-        })
-      ) {
+      if (guards.shouldIgnoreUpdate(transaction)) {
+        // The guards drop every edit until the live copy's seed check
+        // finishes, so typing that lands first is saved once it does, unless
+        // the seed replaces it.
+        if (guards.isSettingContentRef.current) {
+          unseededEditRef.current = false;
+        } else if (
+          guards.initialSeedPending &&
+          userInitiated &&
+          isLocalEditorEdit(transaction)
+        ) {
+          unseededEditRef.current = true;
+        }
         return;
       }
+      if (!isLocalEditorEdit(transaction)) return;
+      hasUserEditIntentRef.current = true;
       if (isActiveSlashCommandDraft(editor)) return;
       if (shouldSkipMediaDraftPersistence(editor)) return;
       const priorSelection =
@@ -3738,12 +5217,25 @@ export function VisualEditor({
       if (replacementIntent) {
         onSuggestionReplacementIntentRef.current?.(replacementIntent);
       }
-      void persistEditorContent(editor, {
-        userInitiated,
-      });
+      unseededEditRef.current = false;
+      void persistEditorContent(editor, { userInitiated });
     },
   });
   historyEditorRef.current = editor;
+  const turnTableIntoCollection = useTurnTableIntoCollection({
+    editor,
+    documentId,
+    bodyIsLiveCopy,
+    persist: (markdown) =>
+      Promise.resolve(
+        persistEditorContent(editor, {
+          markdown,
+          immediate: true,
+          userInitiated: true,
+        }),
+      ).then(isEditorDraftSaveAccepted),
+  });
+  const turnCollectionIntoTable = useTurnCollectionIntoTable(editor);
   const appliedContentResetKeyRef = useRef(contentResetKey);
   useLayoutEffect(() => {
     if (!editor || appliedContentResetKeyRef.current === contentResetKey)
@@ -3759,6 +5251,61 @@ export function VisualEditor({
       .setContent(nfmToDoc(content), { emitUpdate: false })
       .run();
   }, [content, contentResetKey, editor, ydoc]);
+  const externalContentRef = useRef(externalContent);
+  externalContentRef.current = externalContent;
+  const externalContentKey = externalContent?.key ?? null;
+  useLayoutEffect(() => {
+    if (!editor || externalContentKey === null) return;
+    let retry: ReturnType<typeof setTimeout> | undefined;
+    const merge = () => {
+      const request = externalContentRef.current;
+      if (editor.isDestroyed || request?.key !== externalContentKey) return;
+      // A slash command or an upload in progress isn't reported yet, and
+      // changing the text mid-composition (an IME) breaks the word being
+      // composed.
+      const live = editable ? serializeEditorDraftForPersistence(editor) : null;
+      if (
+        editable &&
+        (live === null ||
+          isActiveSlashCommandDraft(editor) ||
+          editor.view.composing)
+      ) {
+        retry = setTimeout(merge, 300);
+        return;
+      }
+      // Text the editor can't hold would throw here or empty the editor, so
+      // the merge checks its result before committing it.
+      const parsedTexts = new Map<string, ProseMirrorNode | null>();
+      const parse = (text: string) => {
+        if (!parsedTexts.has(text)) {
+          parsedTexts.set(text, parseNfmForCollabReconcile(editor, text));
+        }
+        return parsedTexts.get(text) ?? null;
+      };
+      const next = request.merge(
+        hasUserEditIntentRef.current ? live : null,
+        (text) => parse(text) !== null,
+      );
+      if (next === null || next === live) return;
+      const parsed = parse(next);
+      if (!parsed) return;
+      // The merge holds everything typed so far, so typing that is still
+      // being reported would only undo it.
+      draftEmissionGenerationRef.current += 1;
+      if (applyDocSurgically(editor, parsed) === "failed") {
+        editor
+          .chain()
+          .command(({ tr }) => {
+            tr.setMeta("addToHistory", false);
+            return true;
+          })
+          .setContent(parsed.toJSON(), { emitUpdate: false })
+          .run();
+      }
+    };
+    merge();
+    return () => clearTimeout(retry);
+  }, [editable, editor, externalContentKey]);
   useEffect(() => {
     if (!editor) return;
     const capture = ({ transaction }: { transaction: Transaction }) => {
@@ -3773,21 +5320,40 @@ export function VisualEditor({
     };
   }, [editor]);
 
+  // It checks the page's blocks at once, so not before the page is in.
+  useEffect(() => {
+    if (!documentId || !collabSynced) return;
+    return watchClipUploadBlocks(editor, documentId, (upload, cancelled) => {
+      void announceClipCancel(cancelled, {
+        recordingId: upload.recordingId,
+        cancelledKey: "clipEmbed.uploadCancelledBlockGone",
+        t: tRef.current,
+      });
+    });
+  }, [collabSynced, documentId, editor]);
+
   useEffect(() => {
     if (!editor) {
       onPersistenceControllerChange?.(null);
       return;
     }
+    if (observedDocumentRef.current !== editor.state.doc) {
+      observedDocumentRef.current = editor.state.doc;
+      documentVersionRef.current = {};
+    }
     onPersistenceControllerChange?.({
+      get version() {
+        return documentVersionRef.current;
+      },
       flushLatest: async () => {
         if (
           !shouldFlushVisualEditorDraft({
-            editable,
             hasUserEditIntent: hasUserEditIntentRef.current,
           })
         ) {
           return true;
         }
+        // The save callback owns permission for drafts entered before an edit lock.
         const result = await Promise.resolve(
           persistEditorContent(editor, {
             immediate: true,
@@ -3801,21 +5367,152 @@ export function VisualEditor({
     return () => onPersistenceControllerChange?.(null);
   }, [editable, editor, onPersistenceControllerChange, persistEditorContent]);
 
+  useBlockIdentityStamps({
+    editor,
+    documentId,
+    enabled: blockLinks && editable && !suggesting,
+  });
+  usePublicBlockIds(editor, publicInteractiveHtml?.blockIds);
+  const linkDocumentId = blockLinks
+    ? documentId
+    : publicInteractiveHtml?.documentId;
+  const fullScreenBlockId = linkedBlockFullScreen ? linkedBlockId : null;
+  const [fullScreenPos, setFullScreenPos] = useState<number | null>(null);
+  const [openedBlockId, setOpenedBlockId] = useState(fullScreenBlockId);
+  if (fullScreenBlockId !== openedBlockId) {
+    setOpenedBlockId(fullScreenBlockId);
+    setFullScreenPos(null);
+  }
+  useLinkedBlockReveal({
+    editor,
+    documentId: linkDocumentId,
+    blockId: linkDocumentId ? linkedBlockId : null,
+    fullScreen: linkedBlockFullScreen,
+    ready: collabSynced,
+    onRevealed: ({ pos, node }) => {
+      if (linkedBlockFullScreen && isInteractiveHtmlCodeBlock(node)) {
+        setFullScreenPos(pos);
+      }
+    },
+    onDeleted: () => toast(tRef.current("editor.blockMenu.linkedBlockDeleted")),
+    onMissing: () =>
+      toast.error(tRef.current("editor.blockMenu.linkedBlockMissing")),
+    onFailed: () =>
+      toast.error(tRef.current("editor.blockMenu.linkedBlockLookupFailed")),
+  });
+  const copyBlockLink = useCallback(
+    (block: BlockAt, options?: { fullScreen?: boolean }) => {
+      if (!linkDocumentId) return;
+      const copy = async (id: string | null) => {
+        if (!id) {
+          toast.error(tRef.current("editor.blockMenu.linkNotReady"));
+          return;
+        }
+        const url = blockLinkUrl(linkDocumentId, id, options);
+        if (await writeClipboardText(url)) {
+          toast.success(tRef.current("editor.blockMenu.linkCopied"));
+        } else {
+          toast.error(tRef.current("editor.blockMenu.copyLinkFailed"));
+        }
+      };
+      const held = heldBlockLinkId(editor.state.doc, block);
+      if (held) {
+        void copy(held);
+        return;
+      }
+      const canWrite = editable && !suggestingRef.current;
+      void blockLinkId({
+        editor,
+        block,
+        documentId: linkDocumentId,
+        stamp: canWrite,
+        save: canWrite
+          ? async () => {
+              if (bodyIsLiveCopy) {
+                if (
+                  flushCollabUpdates &&
+                  !(await flushBeforeSave(() =>
+                    flushCollabUpdates({ editsSoFar: true }),
+                  ))
+                )
+                  return false;
+                await requestCollabSync?.();
+              } else {
+                await persistEditorContent(editor, {
+                  immediate: true,
+                  userInitiated: true,
+                });
+              }
+              return true;
+            }
+          : undefined,
+      }).then(copy, () =>
+        toast.error(tRef.current("editor.blockMenu.linkNotReady")),
+      );
+    },
+    [
+      bodyIsLiveCopy,
+      editable,
+      editor,
+      flushCollabUpdates,
+      linkDocumentId,
+      persistEditorContent,
+      requestCollabSync,
+    ],
+  );
+  const publicDisplaySources = publicInteractiveHtml?.displaySources ?? null;
+  const interactiveHtml = useMemo(
+    () => ({
+      runsOnOpen: runInteractiveHtml,
+      displaySources: publicDisplaySources,
+      fullScreenPos,
+      onFullScreenClosed: () => {
+        setFullScreenPos(null);
+        onFullScreenClosed?.();
+      },
+      copyLink: linkDocumentId
+        ? (pos: number) => {
+            const node = editor.state.doc.nodeAt(pos);
+            if (node) copyBlockLink({ pos, node }, { fullScreen: true });
+          }
+        : null,
+    }),
+    [
+      copyBlockLink,
+      editor,
+      fullScreenPos,
+      linkDocumentId,
+      onFullScreenClosed,
+      publicDisplaySources,
+      runInteractiveHtml,
+    ],
+  );
+
   useEffect(() => {
     if (!editor || editor.isDestroyed) {
       onHistoryControllerChange?.(null);
       return;
     }
     onHistoryControllerChange?.({
-      undo: () => runPersistableHistoryCommand(editor, "undo"),
+      undo: () =>
+        onUndoBeforeHistoryRef.current?.() ||
+        runPersistableHistoryCommand(editor, "undo"),
       redo: () => runPersistableHistoryCommand(editor, "redo"),
+      undoMarker: () => editorUndoMarker(editor),
+      currentUndoMarker: () => currentEditorUndoMarker(editor),
       replaceWithAuthoritativeContent: (snapshot) => {
+        const liveDocumentHoldsSnapshot = Boolean(
+          ydoc &&
+          snapshot.collabContentRevision &&
+          snapshot.collabContentRevision === snapshot.contentRevision,
+        );
         const parsed = parseNfmForCollabReconcile(editor, snapshot.content);
         if (!parsed) return false;
-        applyDocSurgically(editor, parsed);
+        if (!liveDocumentHoldsSnapshot) applyDocSurgically(editor, parsed);
         let applied =
+          liveDocumentHoldsSnapshot ||
           canonicalizeNfm(docToNfm(editor.getJSON() as any)) ===
-          canonicalizeNfm(snapshot.content);
+            canonicalizeNfm(snapshot.content);
         if (!applied) {
           editor
             .chain()
@@ -3830,6 +5527,7 @@ export function VisualEditor({
             canonicalizeNfm(snapshot.content);
         }
         if (applied) {
+          unseededEditRef.current = false;
           draftEmissionGenerationRef.current += 1;
           acknowledgedRestoreRef.current = {
             documentId: documentId ?? null,
@@ -3854,7 +5552,28 @@ export function VisualEditor({
     notifyHistoryStateChange,
     onHistoryControllerChange,
     onHistoryStateChange,
+    ydoc,
   ]);
+
+  useEffect(() => {
+    if (!onSuggestionPlacementsChange) return;
+    onSuggestionPlacementsChange((suggestionIds) =>
+      editor.isDestroyed
+        ? {}
+        : suggestionPlacements(editor.state, suggestionIds),
+    );
+    return () => onSuggestionPlacementsChange(null);
+  }, [editor, onSuggestionPlacementsChange]);
+
+  useEffect(() => {
+    emptyDocumentPlaceholderRef.current = emptyDocumentPlaceholder;
+    if (editor.isDestroyed) return;
+    editor.view.dispatch(
+      editor.state.tr
+        .setMeta("addToHistory", false)
+        .setMeta("visualEditorPlaceholder", emptyDocumentPlaceholder),
+    );
+  }, [editor, emptyDocumentPlaceholder]);
 
   useEffect(() => {
     if (!editor) {
@@ -3946,6 +5665,22 @@ export function VisualEditor({
         lastFocusedSelectionRef.current = snapshot;
         return true;
       },
+      captureTextSelection: () => {
+        if (editor.isDestroyed || !editor.isFocused) return null;
+        return captureVisualEditorTextSelection(
+          editor.state.doc,
+          editor.state.selection,
+        );
+      },
+      focus: (at) => {
+        if (editor.isDestroyed || !editor.isEditable) return false;
+        const selection =
+          at && resolveVisualEditorTextSelection(editor.state.doc, at);
+        if (selection)
+          editor.view.dispatch(editor.state.tr.setSelection(selection));
+        editor.view.focus();
+        return editor.isFocused;
+      },
     });
     return () => {
       editor.off("selectionUpdate", rememberFocusedSelection);
@@ -3966,6 +5701,86 @@ export function VisualEditor({
     };
   }, [documentId]);
 
+  // Uploads `file` as the image `request` placeholds, then sets `attrs` on it.
+  const uploadPendingImageFile = useCallback(
+    async (
+      request: PendingImagePicker,
+      file: File,
+      attrs: Record<string, unknown>,
+      onStorageUnavailable?: () => void,
+    ) => {
+      if (suggestingRef.current) return;
+      if (refuseBlockedMediaUpload()) {
+        restorePendingImagePicker(editor.view, request);
+        return;
+      }
+      if (
+        !privateImageTargetRef.current &&
+        fileStorageStateRef.current !== "configured"
+      ) {
+        restorePendingImagePicker(editor.view, request);
+        setIsFileStorageSetupOpen(true);
+        return;
+      }
+
+      const uploadId = createMediaUploadId("image");
+      const options = imageUploadOptions();
+      // Held before the block takes the upload, so it draws the file at once.
+      holdImageUploadPreview(uploadId, file, imageUploadOwner);
+      if (!ensurePendingImageUpload(editor.view, request, uploadId)) {
+        releaseImageUploadPreview(uploadId);
+        return;
+      }
+
+      const outcome = await runImageUpload({
+        view: editor.view,
+        file,
+        uploadId,
+        request,
+        attrs,
+        upload: uploadBodyImage,
+        persist: options.persist,
+        isBlocked: options.isBlocked,
+        messages: options.messages,
+        onStorageUnavailable,
+      });
+      if (!editor.isDestroyed) announceImageUpload(outcome, options.messages);
+    },
+    [
+      editor,
+      imageUploadOptions,
+      imageUploadOwner,
+      refuseBlockedMediaUpload,
+      uploadBodyImage,
+    ],
+  );
+  persistUploadedImageRef.current = async () => {
+    // The page doesn't save while another of this editor's images is still on
+    // its way, so the save waits for those rather than being skipped.
+    await waitForImageUploadsToSettle(imageUploadOwner);
+    if (editor.isDestroyed || suggestingRef.current) return false;
+    // Strict, so a save the page skips, such as while another block waits on
+    // its picker, reports as failed instead of "Image added".
+    return isEditorDraftSaveAccepted(
+      await persistEditorContent(editor, {
+        immediate: true,
+        userInitiated: true,
+        strict: true,
+      }),
+    );
+  };
+
+  useEffect(() => {
+    uploadPendingImageFileRef.current = (
+      request,
+      file,
+      attrs,
+      onStorageUnavailable,
+    ) => {
+      void uploadPendingImageFile(request, file, attrs, onStorageUnavailable);
+    };
+  }, [uploadPendingImageFile]);
+
   const handleImageFileInputChange = useCallback(
     async (event: Event) => {
       const input = event.currentTarget as HTMLInputElement;
@@ -3973,74 +5788,11 @@ export function VisualEditor({
       input.value = "";
       const request = pendingImagePickerRef.current;
       pendingImagePickerRef.current = null;
-      if (suggestingRef.current) return;
-      if (!editor || !file || !request) return;
-      if (fileStorageStateRef.current !== "configured") {
-        restorePendingImagePicker(editor.view, request);
-        setIsFileStorageSetupOpen(true);
-        return;
-      }
-
-      const uploadId = createMediaUploadId("image");
-      if (!ensurePendingImageUpload(editor.view, request, uploadId)) return;
-
-      const toastId = toast.loading(t("editor.media.uploadingImage"));
-      let staged = false;
-      let committed = false;
-      try {
-        await completeImageFileUpload({
-          file,
-          stageAttributes: (src) => {
-            if (editor.isDestroyed || suggestingRef.current) return;
-            staged = commitPendingImageUpload(editor.view, request, uploadId, {
-              src,
-              uploadId,
-            });
-          },
-          waitForRender: async () => {
-            if (!staged) throw new Error(t("empty.genericError"));
-            await waitForRenderedImage(() =>
-              findPendingImageElement(editor.view, uploadId),
-            );
-          },
-          commitAttributes: (src) => {
-            if (editor.isDestroyed || suggestingRef.current) return;
-            committed = commitPendingImageUpload(
-              editor.view,
-              request,
-              uploadId,
-              { src, uploadId: null },
-            );
-          },
-          persistCommittedImage: async () => {
-            if (!committed || editor.isDestroyed || suggestingRef.current)
-              return false;
-            const result = await persistEditorContent(editor, {
-              immediate: true,
-              userInitiated: true,
-            });
-            return isEditorDraftSaveAccepted(result);
-          },
-        });
-        if (!committed) throw new Error(t("empty.genericError"));
-        toast.success(t("editor.media.imageAdded"), { id: toastId });
-      } catch (error) {
-        if (editor.isDestroyed) {
-          toast.dismiss(toastId);
-          return;
-        }
-        if (!committed) {
-          restorePendingImagePicker(editor.view, request, uploadId);
-        }
-        toast.error(
-          error instanceof ImageRenderError
-            ? t("editor.media.imageBroken")
-            : imageUploadErrorMessage(error),
-          { id: toastId },
-        );
-      }
+      if (!file || !request) return;
+      // A file the author uploads replaces any image copied from Assets.
+      await uploadPendingImageFile(request, file, { assetId: null });
     },
-    [editor, persistEditorContent, t],
+    [uploadPendingImageFile],
   );
 
   const handleImageFileInputCancel = useCallback(() => {
@@ -4110,6 +5862,33 @@ export function VisualEditor({
       } finally {
         seedDoc.destroy();
       }
+    },
+    [documentId],
+  );
+  const requestSnapshotAdoption = useCallback(
+    async ({ revision, update }: { revision: string; update: Uint8Array }) => {
+      if (!documentId)
+        throw new Error("A document ID is required to adopt a snapshot.");
+      let binary = "";
+      for (const byte of update) binary += String.fromCharCode(byte);
+      const result = await callAction<{
+        status: "adopted" | "already-adopted" | "rebase" | "stale";
+        adoptedRevision: string | null;
+        adoptedBody: string | null;
+        stateBase64: string;
+      }>("adopt-document-snapshot", {
+        id: documentId,
+        revision,
+        adoptionUpdateBase64: btoa(binary),
+      });
+      return {
+        status: result.status,
+        adoptedRevision: result.adoptedRevision,
+        adoptedBody: result.adoptedBody,
+        state: Uint8Array.from(atob(result.stateBase64), (char) =>
+          char.charCodeAt(0),
+        ),
+      };
     },
     [documentId],
   );
@@ -4184,27 +5963,136 @@ export function VisualEditor({
       : contentRevision,
     compareContentRevisions: compareDocumentBodyRevisions,
     acknowledgedLocalSnapshot,
+    mergedLocalSave,
     collabContentRevision: propsPredateAcknowledgedRestore
-      ? null
+      ? (acknowledgedRestore?.collabContentRevision ?? null)
       : collabContentRevision,
     requestCollabSync,
     onBaseAwareReconcile,
-    onRemoteSnapshotChange,
+    onBaseAwareMerge: documentId
+      ? (outcome) => reportEditorMerge(documentId, "open_editor", outcome)
+      : undefined,
+    serverHoldsLiveChanges: savedBodyHoldsLiveChanges,
+    onRemoteSnapshotChange: onRemoteSnapshotChange
+      ? reportRemoteSnapshot
+      : undefined,
     isEditorClean,
     requestInitialSeed:
       ydoc && editable && documentId ? requestInitialSeed : undefined,
+    requestSnapshotAdoption:
+      ydoc && editable && documentId ? requestSnapshotAdoption : undefined,
     onInitialSeedError,
     overlapPolicy: "prefer-live",
+    keepTrailingBlankLine: !suggesting,
     editable,
     isEditorFocused: isVisualEditorFocused,
     getMarkdown: getCollabMarkdown,
     setContent: setCollabContent,
     normalizeValue: canonicalizeNfm,
-    parseValue: parseNfmForCollabReconcile,
+    parseValue: parseNfmForCollabMerge,
     shouldSeed: shouldSeedCollabContent,
     initialAppliedUpdatedAt: null,
   });
   guardsRef.current = collabState;
+  useEffect(() => {
+    if (!editor || editor.isDestroyed || !editable) return;
+    if (collabState.initialSeedPending || !unseededEditRef.current) return;
+    unseededEditRef.current = false;
+    hasUserEditIntentRef.current = true;
+    if (isActiveSlashCommandDraft(editor)) return;
+    if (shouldSkipMediaDraftPersistence(editor)) return;
+    void persistEditorContent(editor, { userInitiated: true });
+  }, [collabState.initialSeedPending, editable, editor, persistEditorContent]);
+  // Another tab's change that deletes what this tab wrote replaces the typing.
+  // A change elsewhere on the page merges with it, and the page saves both.
+  useEffect(() => {
+    if (!ydoc) return;
+    const dropReplacedEdit = (transaction: YTransaction) => {
+      if (
+        !transaction.local &&
+        transaction.deleteSet.clients.has(ydoc.clientID)
+      ) {
+        unseededEditRef.current = false;
+      }
+    };
+    ydoc.on("afterTransaction", dropReplacedEdit);
+    return () => ydoc.off("afterTransaction", dropReplacedEdit);
+  }, [ydoc]);
+  // A live copy nobody has opened yet is empty until the server seeds it from
+  // the stored body, a round trip after this editor mounts. The stored body
+  // stands in for it until then, so the page never shows an empty editor.
+  const awaitingInitialSeed =
+    collabState.initialSeedPending &&
+    !!editor &&
+    !!ydoc &&
+    ydoc.getXmlFragment("default").length === 0 &&
+    hasSemanticCollaborationContent(content);
+  // Node views and their images can draw after the editor's DOM mounts. Keep
+  // the already drawn body until its replacement can hold the same layout.
+  const [holdsStoredBody, setHoldsStoredBody] = useState(replacesStoredBody);
+  const awaitingNodeViews = holdsStoredBody && !!editor;
+  useLayoutEffect(() => {
+    if (!editor || !awaitingNodeViews || awaitingInitialSeed) return;
+    const dom = editor.view.dom;
+    const undrawn = () =>
+      [...dom.querySelectorAll(".react-renderer")].filter((renderer) => {
+        if (renderer.parentElement?.closest(".ProseMirror") !== dom)
+          return false;
+        // Before its component renders, a view holds at most its content hole.
+        const first = renderer.firstElementChild;
+        return !first || first.hasAttribute("data-node-view-content-react");
+      });
+    const pendingImages = () => {
+      const loadedSources = new Set(
+        [
+          ...(wrapperRef.current?.querySelectorAll<HTMLImageElement>(
+            "[data-static-document-body] img.media-block__content",
+          ) ?? []),
+        ]
+          .filter((image) => image.complete && image.naturalWidth > 0)
+          .map((image) => image.src),
+      );
+      return [
+        ...dom.querySelectorAll<HTMLImageElement>("img.media-block__content"),
+      ].filter(
+        (image) =>
+          image.closest(".ProseMirror") === dom &&
+          loadedSources.has(image.src) &&
+          !image.complete,
+      );
+    };
+    const pending = () => undrawn().length || pendingImages().length;
+    const drawn = () => setHoldsStoredBody(false);
+    if (!pending()) {
+      drawn();
+      return;
+    }
+    const check = () => {
+      if (pending()) return;
+      cleanup();
+      drawn();
+    };
+    const observer = new MutationObserver(check);
+    observer.observe(dom, { childList: true, subtree: true });
+    dom.addEventListener("load", check, true);
+    dom.addEventListener("error", check, true);
+    const cleanup = () => {
+      observer.disconnect();
+      dom.removeEventListener("load", check, true);
+      dom.removeEventListener("error", check, true);
+      clearTimeout(deadline);
+    };
+    const deadline = setTimeout(() => {
+      cleanup();
+      console.warn("[content] editor body did not draw", {
+        nodeViews: undrawn().map((renderer) => renderer.className),
+        images: pendingImages().length,
+      });
+      drawn();
+    }, NODE_VIEW_DRAW_DEADLINE_MS);
+    return cleanup;
+  }, [editor, awaitingNodeViews, awaitingInitialSeed]);
+  const showStoredBody = awaitingInitialSeed || awaitingNodeViews;
 
   const localClientId = ydoc?.clientID ?? null;
   const { others } = usePresence(localAwareness, localClientId);
@@ -4283,12 +6171,22 @@ export function VisualEditor({
   }, [editor, editable, documentId, visitKey, suggesting, editorMountMode]);
   useEffect(() => {
     if (!editor || editor.isDestroyed) return;
+    editableRef.current = editable;
     editor.setEditable(editable);
-    if (editable && !referenceDepth && !editableMarkedRef.current) {
-      editableMarkedRef.current = true;
-      markStartupMilestone(CONTENT_EDITABLE_MARK, documentId);
-    }
-  }, [editor, editable, referenceDepth, documentId]);
+  }, [editor, editable]);
+  useEffect(() => {
+    if (
+      !editor ||
+      editor.isDestroyed ||
+      !editable ||
+      showStoredBody ||
+      referenceDepth ||
+      editableMarkedRef.current
+    )
+      return;
+    editableMarkedRef.current = true;
+    markStartupMilestone(CONTENT_EDITABLE_MARK, documentId);
+  }, [editor, editable, showStoredBody, referenceDepth, documentId]);
 
   const threadsSignature = useMemo(
     () =>
@@ -4301,7 +6199,7 @@ export function VisualEditor({
     [commentThreads],
   );
   const pendingKey = pendingHighlight
-    ? `${pendingHighlight.from}-${pendingHighlight.to}`
+    ? `${pendingHighlight.from}-${pendingHighlight.to}-${pendingHighlight.blockId ?? ""}`
     : "";
   const resolvedQuotesRef = useRef(new Map<string, string>());
 
@@ -4337,14 +6235,19 @@ export function VisualEditor({
         specs.push(existing);
         continue;
       }
-      const range = resolveAnchor(view.state.doc, anchor);
+      const block = threadCommentBlock(view.state.doc, thread);
+      const range = block
+        ? {
+            from: block.pos,
+            to: block.pos + block.nodeSize,
+            blockId: block.blockId,
+          }
+        : thread.block
+          ? null
+          : resolveAnchor(view.state.doc, anchor);
       if (range) {
         resolvedQuotesRef.current.set(thread.threadId, quote);
-        specs.push({
-          threadId: thread.threadId,
-          from: range.from,
-          to: range.to,
-        });
+        specs.push({ threadId: thread.threadId, ...range });
       } else if (existing) {
         // An edit to the quoted text, such as an accepted suggestion, can
         // reach the editor before the thread's re-anchored quote does.
@@ -4427,31 +6330,75 @@ export function VisualEditor({
         .join("|"),
     [suggestions],
   );
-  const applySuggestionsRef = useRef<((report?: boolean) => void) | null>(null);
+  const applySuggestionsRef = useRef<
+    ((report?: boolean, transaction?: Transaction) => void) | null
+  >(null);
 
   useLayoutEffect(() => {
     if (!editor || editor.isDestroyed) return;
-    const apply = (report = true) => {
+    const apply = (report = true, transaction?: Transaction) => {
       if (editor.isDestroyed) return;
+      const drafting = suggesting && editable;
+      // The Page redraws the author's drafts a frame or two after their
+      // typing, and until then the highlight plugin moves the drafts along
+      // with it. Undo puts the original words back, so it waits instead.
+      const typed =
+        drafting && !transaction?.getMeta("history$")
+          ? (suggestionHighlightKey.getState(editor.state)?.specs ?? [])
+          : [];
+      const sent = sentContentRef.current.get(editor.state.doc);
+      let lagging = !!transaction || (sent !== undefined && sent !== content);
       const specs = suggestions
-        .map((suggestion) =>
-          suggestionHighlightSpec(editor.state.doc, suggestion),
-        )
+        .map((suggestion) => {
+          const spec = suggestionHighlightSpec(editor.state.doc, suggestion);
+          if (!spec && drafting && suggestion.presentation === "draft") {
+            lagging = true;
+            return (
+              typed.find(
+                (held) => held.draft && held.suggestionId === suggestion.id,
+              ) ?? null
+            );
+          }
+          const unitSpec =
+            spec && activeSuggestionUnitIds?.includes(suggestion.id)
+              ? { ...spec, inActiveUnit: true }
+              : spec;
+          // While suggesting, a saved suggestion's text outside the document
+          // is somewhere to type beside, not a control to focus.
+          return unitSpec &&
+            suggesting &&
+            editable &&
+            suggestion.presentation === "canonical"
+            ? { ...unitSpec, editableBoundary: true }
+            : unitSpec;
+        })
         .filter((spec): spec is SuggestionHighlightSpec => spec !== null);
+      if (lagging) specs.push(...typed.filter(isProvisionalDraftSpec));
       if (report)
         onSuggestionAnchorsChange?.(
-          Array.from(new Set(specs.map((spec) => spec.suggestionId))),
+          Array.from(
+            new Set(
+              specs
+                .filter((spec) => !isProvisionalDraftSpec(spec))
+                .map((spec) => spec.suggestionId),
+            ),
+          ),
         );
+      // A decision that's saving keeps its words drawn and held either way.
       const visibleSpecs = showCommentIndicators
         ? specs
-        : specs.filter((spec) => spec.settling);
+        : specs.filter((spec) => spec.settling || spec.frozen);
       const selection = pendingNativeSuggestionSelection(
         editor.view,
         visibleSpecs,
       );
       setSuggestionHighlights(
         editor.view,
-        { specs: visibleSpecs, activeId: activeSuggestionId ?? null },
+        {
+          specs: visibleSpecs,
+          activeId: activeSuggestionId ?? null,
+          drafting,
+        },
         selection.status === "mapped" ? selection.selection : undefined,
       );
     };
@@ -4462,8 +6409,12 @@ export function VisualEditor({
     };
   }, [
     activeSuggestionId,
+    activeSuggestionUnitIds,
+    content,
+    editable,
     editor,
     onSuggestionAnchorsChange,
+    suggesting,
     suggestions,
     suggestionsSignature,
     showCommentIndicators,
@@ -4476,8 +6427,10 @@ export function VisualEditor({
       // While suggesting, the draft reaches the parent a tick after the doc
       // changes, so these are the previous draft's suggestions; reporting
       // their anchors would mark text the author is typing as unplaced.
-      if (transaction.docChanged)
-        applySuggestionsRef.current?.(!suggestingRef.current);
+      // Collaboration redraws an identical Page when the editor's plugins
+      // change, and the highlight plugin keeps its highlights for that.
+      if (transaction.docChanged && !transaction.before.eq(transaction.doc))
+        applySuggestionsRef.current?.(!suggestingRef.current, transaction);
     };
     editor.on("transaction", onTransaction);
     return () => {
@@ -4485,34 +6438,46 @@ export function VisualEditor({
     };
   }, [editor]);
 
+  // Callers build the readbacks inline and render again on every report, so
+  // these checks key on the readbacks' fields and report each divergent body
+  // once: keyed on the objects, each report re-runs its check until React
+  // aborts the render.
+  const acceptedReadbackId = acceptedDecisionReadback?.id ?? null;
+  const acceptedReadbackContent = acceptedDecisionReadback?.content ?? null;
   useLayoutEffect(() => {
-    if (!editor || editor.isDestroyed || !acceptedDecisionReadback) return;
+    if (
+      !editor ||
+      editor.isDestroyed ||
+      acceptedReadbackId === null ||
+      acceptedReadbackContent === null
+    )
+      return;
     const settlingSuggestion = suggestions.find(
-      (suggestion) => suggestion.id === acceptedDecisionReadback.id,
+      (suggestion) => suggestion.id === acceptedReadbackId,
     );
     if (!settlingSuggestion) return;
+    let reported: string | null = null;
     const check = () => {
       if (editor.isDestroyed) return;
       const actualContent = docToNfm(editor.getJSON() as any);
       if (
         acceptedSuggestionRendered(
           actualContent,
-          acceptedDecisionReadback.content,
+          acceptedReadbackContent,
           settlingSuggestion,
         )
       ) {
-        onAcceptedDecisionRendered?.(acceptedDecisionReadback.id);
+        onAcceptedDecisionRendered?.(acceptedReadbackId);
       } else if (
+        actualContent !== reported &&
         acceptedSuggestionReadbackOutdated(
           actualContent,
-          acceptedDecisionReadback.content,
+          acceptedReadbackContent,
           settlingSuggestion,
         )
       ) {
-        onAcceptedDecisionReadbackOutdated?.(
-          acceptedDecisionReadback.id,
-          actualContent,
-        );
+        reported = actualContent;
+        onAcceptedDecisionReadbackOutdated?.(acceptedReadbackId, actualContent);
       }
     };
     editor.on("transaction", check);
@@ -4521,27 +6486,44 @@ export function VisualEditor({
       editor.off("transaction", check);
     };
   }, [
-    acceptedDecisionReadback,
+    acceptedReadbackContent,
+    acceptedReadbackId,
     editor,
     onAcceptedDecisionRendered,
     onAcceptedDecisionReadbackOutdated,
     suggestions,
   ]);
 
+  const proposalReadbackGeneration =
+    proposalDecisionReadback?.generation ?? null;
+  const proposalReadbackContent = proposalDecisionReadback?.content ?? null;
+  const proposalReadbackBefore =
+    proposalDecisionReadback?.beforeContent ?? null;
   useLayoutEffect(() => {
-    if (!editor || editor.isDestroyed || !proposalDecisionReadback) return;
+    if (
+      !editor ||
+      editor.isDestroyed ||
+      proposalReadbackGeneration === null ||
+      proposalReadbackContent === null ||
+      proposalReadbackBefore === null
+    )
+      return;
+    let reported: string | null = null;
     const check = () => {
       if (editor.isDestroyed) return;
       const actual = canonicalizeNfm(docToNfm(editor.getJSON() as any));
-      if (actual === canonicalizeNfm(proposalDecisionReadback.content))
-        onProposalDecisionRendered?.(proposalDecisionReadback.generation);
+      if (actual === canonicalizeNfm(proposalReadbackContent))
+        onProposalDecisionRendered?.(proposalReadbackGeneration);
       else if (
-        actual !== canonicalizeNfm(proposalDecisionReadback.beforeContent)
-      )
+        actual !== reported &&
+        actual !== canonicalizeNfm(proposalReadbackBefore)
+      ) {
+        reported = actual;
         onProposalDecisionReadbackOutdated?.(
-          proposalDecisionReadback.generation,
+          proposalReadbackGeneration,
           actual,
         );
+      }
     };
     editor.on("transaction", check);
     check();
@@ -4552,7 +6534,9 @@ export function VisualEditor({
     editor,
     onProposalDecisionReadbackOutdated,
     onProposalDecisionRendered,
-    proposalDecisionReadback,
+    proposalReadbackBefore,
+    proposalReadbackContent,
+    proposalReadbackGeneration,
   ]);
 
   useEffect(() => {
@@ -4589,9 +6573,55 @@ export function VisualEditor({
   }, [editable, editor, initialSelection, onInitialSelectionApplied]);
 
   useEffect(() => {
+    if (editor.isDestroyed) return;
+    const wanted = headingFromHash(window.location.hash);
+    if (!wanted.text) return;
+    const headingPosition = (): number | null => {
+      const exact: number[] = [];
+      const similar: number[] = [];
+      editor.state.doc.descendants((node, pos) => {
+        if (exact.length) return false;
+        if (node.type.name !== "heading") return true;
+        const text = node.textContent.trim();
+        if (text === wanted.text) exact.push(pos);
+        else if (wanted.slug && wikiHeadingSlug(text) === wanted.slug) {
+          similar.push(pos);
+        }
+        return false;
+      });
+      const [found = null] = exact;
+      const [near = null] = similar;
+      return found ?? near;
+    };
+    const scrollToHeading = () => {
+      const found = headingPosition();
+      if (found === null) return;
+      const dom = editor.view.nodeDOM(found);
+      if (!(dom instanceof HTMLElement) || !dom.getClientRects().length) return;
+      dom.scrollIntoView({ block: "start" });
+      stop();
+    };
+    const resized = new ResizeObserver(scrollToHeading);
+    const stop = () => {
+      resized.disconnect();
+      editor.off("transaction", scrollToHeading);
+      editor.off("focus", stop);
+    };
+    resized.observe(editor.view.dom);
+    editor.on("transaction", scrollToHeading);
+    editor.on("focus", stop);
+    scrollToHeading();
+    return stop;
+  }, [editor]);
+
+  useEffect(() => {
     if (!editor || editor.isDestroyed) return;
     const handleClick = (event: MouseEvent) => {
       const target = event.target instanceof Element ? event.target : null;
+      const link = target?.closest<HTMLAnchorElement>("a.content-link");
+      if (link && isPendingWikiHref(link.getAttribute("href"))) {
+        event.preventDefault();
+      }
       const editBoundary = target?.closest<HTMLElement>(
         "[data-suggestion-edit-boundary]",
       );
@@ -4614,10 +6644,8 @@ export function VisualEditor({
         onActivateSuggestionRef.current?.(suggestion.dataset.suggestionId);
         return;
       }
-      const comment = target?.closest<HTMLElement>("[data-comment-thread]");
-      if (comment?.dataset.commentThread) {
-        onActivateThreadRef.current?.(comment.dataset.commentThread);
-      }
+      const threadId = commentThreadAt(target, activeThreadIdRef.current);
+      if (threadId) onActivateThreadRef.current?.(threadId);
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Enter" && event.key !== " ") return;
@@ -4681,6 +6709,21 @@ export function VisualEditor({
     );
   }
 
+  const suggestEditFromSelection =
+    onSuggestEdit && !suggesting
+      ? () => {
+          const { doc, selection } = editor.state;
+          onSuggestEdit(
+            captureVisualEditorSelection(
+              doc,
+              selection instanceof TextSelection
+                ? selection
+                : TextSelection.between(selection.$anchor, selection.$head),
+            ),
+          );
+        }
+      : undefined;
+
   return (
     <div
       ref={wrapperRef}
@@ -4693,7 +6736,17 @@ export function VisualEditor({
         ttlMs={CONTENT_RECENT_EDIT_TTL_MS}
       />
       {editable ? (
-        <BubbleToolbar editor={editor} onComment={onComment} />
+        <BubbleToolbar
+          editor={editor}
+          onComment={onComment}
+          onSuggestEdit={suggestEditFromSelection}
+        />
+      ) : onComment || suggestEditFromSelection ? (
+        <ReadOnlyCommentBubble
+          editor={editor}
+          onComment={onComment}
+          onSuggestEdit={suggestEditFromSelection}
+        />
       ) : null}
       {editable ? (
         <SlashCommandMenu
@@ -4703,6 +6756,7 @@ export function VisualEditor({
           suggesting={suggesting}
           directoryWidgetEditing={directoryWidgetEditing}
           notionPageId={notionPageId}
+          bodyIsLiveCopy={bodyIsLiveCopy}
           onDraftCommitted={() =>
             Promise.resolve(
               persistEditorContent(editor, { userInitiated: true }),
@@ -4717,10 +6771,35 @@ export function VisualEditor({
               }),
             ).then(isEditorDraftSaveAccepted)
           }
+          onAddCheck={addCheckAt}
         />
       ) : null}
       <LinkHoverPreview editor={editor} editable={editable} />
       {editable && !suggesting ? <TableHoverControls editor={editor} /> : null}
+      {editable && !suggesting ? (
+        <ColumnResizeControls editor={editor} />
+      ) : null}
+      <CodeBlockToolbar editor={editor} canEdit={editable && !suggesting} />
+      {editable ? (
+        <BlockActionsMenu
+          documentId={documentId}
+          editor={editor}
+          onComment={onComment}
+          onCopyLink={blockLinks && documentId ? copyBlockLink : undefined}
+          onAddCheck={addCheckAt ? (block) => addCheckAt(block.pos) : undefined}
+          onTurnTableIntoCollection={
+            documentId && !directoryWidgetEditing
+              ? turnTableIntoCollection
+              : undefined
+          }
+          onTurnCollectionIntoTable={
+            documentId && !directoryWidgetEditing
+              ? turnCollectionIntoTable
+              : undefined
+          }
+          suggesting={suggesting}
+        />
+      ) : null}
       {editable && isDraggingMedia ? (
         <div className="media-drop-overlay">
           <div className="media-drop-overlay__content">
@@ -4737,8 +6816,28 @@ export function VisualEditor({
         onOpenChange={handleFileStorageSetupOpenChange}
       />
       <RegistryBlockDataProvider value={registryBlockDataValue}>
-        <EditorContent editor={editor} />
+        <InteractiveHtmlContext.Provider value={interactiveHtml}>
+          {showStoredBody ? (
+            <StaticDocumentBody
+              schema={editor.schema}
+              content={content}
+              documentId={referenceDepth ? undefined : documentId}
+              runInteractiveHtml={runInteractiveHtml}
+            />
+          ) : null}
+          <DrawDiagramsContext.Provider value={drawDiagrams}>
+            <EditorContent editor={editor} hidden={showStoredBody} />
+          </DrawDiagramsContext.Provider>
+        </InteractiveHtmlContext.Provider>
       </RegistryBlockDataProvider>
+      {pageChecksHere && !showStoredBody ? (
+        <PageCheckMarks
+          editor={editor}
+          wrapperRef={wrapperRef}
+          onComment={onComment ? commentFromCheck : undefined}
+          suggesting={suggesting}
+        />
+      ) : null}
       {collabState.initialSeedFailed ? (
         <div
           role="alert"
@@ -4758,11 +6857,24 @@ export function VisualEditor({
       <input
         ref={imageFileInputRef}
         type="file"
-        disabled={!fileStorageConfigured}
+        disabled={!fileStorageConfigured && !privateImagesEnabled}
         className="hidden"
         tabIndex={-1}
         aria-hidden="true"
       />
     </div>
   );
+}
+
+function headingFromHash(hash: string): { text: string; slug: string } {
+  const text = decodedHash(hash).trim();
+  return { text, slug: wikiHeadingSlug(text) };
+}
+
+function decodedHash(hash: string): string {
+  try {
+    return decodeURIComponent(hash.slice(1));
+  } catch {
+    return hash.slice(1);
+  }
 }

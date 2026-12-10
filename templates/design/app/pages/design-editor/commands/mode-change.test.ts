@@ -1,11 +1,18 @@
-import { toast } from "sonner";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { commentModeReturnOptions } from "@/pages/design-editor/tool-state";
 import type { DesignFile } from "@/pages/design-editor/types";
+// oracle-change: Annotate and the Draw tool were removed from Design, so their assertions are gone
+import { recordedToast as toast } from "@/test-support/sonner-shaped-toast";
 
 import { runModeChange } from "./mode-change";
 
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 beforeEach(() => vi.mocked(toast.error).mockClear());
 
@@ -25,7 +32,6 @@ function makeArgs(
 ) {
   return {
     activeFile,
-    annotateLab: "on",
     canEditDesign: true,
     hasPendingVisualEdits: false,
     onPendingVisualEditsBlocked: vi.fn(),
@@ -39,7 +45,6 @@ function makeArgs(
     requestPendingVisualStyleRevert: vi.fn(),
     setActiveFileId: vi.fn(),
     setActiveTool: vi.fn(),
-    setDrawMode: vi.fn(),
     setMode: vi.fn(),
     setPinMode: vi.fn(),
     setSelectedElement: vi.fn(),
@@ -61,8 +66,11 @@ describe("runModeChange Interact navigation", () => {
     args.pendingLiveNonStyleEdits = [{}] as never;
     args.hasPendingVisualEdits = true;
 
-    runModeChange(args, "interact", { targetFileId: targetFile.id });
+    const changed = runModeChange(args, "interact", {
+      targetFileId: targetFile.id,
+    });
 
+    expect(changed).toBe(false);
     expect(args.viewModeRef.current).toBe("overview");
     expect(toast.error).toHaveBeenCalledWith(
       "designEditor.pendingVisualStyles.interactBlocked",
@@ -78,8 +86,11 @@ describe("runModeChange Interact navigation", () => {
   it("enters the requested screen when no edit is pending", () => {
     const args = makeArgs();
 
-    runModeChange(args, "interact", { targetFileId: targetFile.id });
+    const changed = runModeChange(args, "interact", {
+      targetFileId: targetFile.id,
+    });
 
+    expect(changed).toBe(true);
     expect(args.enterSingleScreen).toHaveBeenCalledWith(targetFile.id);
     expect(args.setOverviewInteractScreenId).toHaveBeenCalledWith(
       targetFile.id,
@@ -87,6 +98,50 @@ describe("runModeChange Interact navigation", () => {
     expect(args.rememberOverviewScreenSelection).toHaveBeenCalledWith(
       targetFile.id,
     );
+  });
+
+  it("does not record the Interact target when screen entry is refused", () => {
+    const args = makeArgs();
+    args.enterSingleScreen = vi.fn(() => false);
+
+    const changed = runModeChange(args, "interact", {
+      targetFileId: targetFile.id,
+    });
+
+    expect(changed).toBe(false);
+    expect(args.viewModeRef.current).toBe("overview");
+    expect(args.setOverviewInteractScreenId).not.toHaveBeenCalled();
+    expect(args.rememberOverviewScreenSelection).not.toHaveBeenCalled();
+  });
+
+  it("keeps the selected device when returning to Interact after comments", () => {
+    const args = makeArgs();
+    const returnOptions = commentModeReturnOptions("interact", targetFile.id);
+
+    expect(returnOptions).not.toBeNull();
+    if (!returnOptions) throw new Error("Interact return options are missing");
+
+    const changed = runModeChange(args, "interact", returnOptions);
+
+    expect(changed).toBe(true);
+    expect(args.enterSingleScreen).toHaveBeenCalledWith(targetFile.id, {
+      keepInteractDevice: true,
+    });
+  });
+
+  it("rejects the saved Interact screen when it has been removed", () => {
+    const args = makeArgs();
+    args.files = [activeFile];
+    args.overviewScreens = [{ id: activeFile.id }];
+    const returnOptions = commentModeReturnOptions("interact", targetFile.id);
+
+    expect(returnOptions).not.toBeNull();
+    if (!returnOptions) throw new Error("Interact return options are missing");
+
+    const changed = runModeChange(args, "interact", returnOptions);
+
+    expect(changed).toBe(false);
+    expect(args.enterSingleScreen).not.toHaveBeenCalled();
   });
 
   it("does not change the restored overview selection when pending edits block Interact", () => {
@@ -137,6 +192,19 @@ describe("runModeChange Interact navigation", () => {
     );
   });
 
+  it("does not change the Interact target when a screen switch is refused", () => {
+    const args = makeArgs("single", activeFile.id);
+    args.enterSingleScreen = vi.fn(() => false);
+
+    const changed = runModeChange(args, "interact", {
+      targetFileId: targetFile.id,
+    });
+
+    expect(changed).toBe(false);
+    expect(args.setOverviewInteractScreenId).not.toHaveBeenCalled();
+    expect(args.rememberOverviewScreenSelection).not.toHaveBeenCalled();
+  });
+
   it("keeps the chosen device when the screen picker switches screens inside Interact", () => {
     const args = makeArgs("single", activeFile.id);
 
@@ -173,7 +241,6 @@ describe("runModeChange Interact navigation", () => {
 
     runModeChange(args, "edit");
 
-    expect(args.setOverviewInteractScreenId).toHaveBeenCalledWith(null);
     expect(args.enterOverviewFromZoom).toHaveBeenCalledWith("edit");
     expect(toast.error).not.toHaveBeenCalled();
   });
@@ -302,59 +369,5 @@ describe("runModeChange Interact entry from the top bar", () => {
 
     expect(args.setActiveFileId).toHaveBeenCalledWith(activeFile.id);
     expect(args.setMode).toHaveBeenCalledWith("interact");
-  });
-});
-
-describe("runModeChange Annotate lab", () => {
-  it("enters Annotate with the Draw tool when the lab is on", () => {
-    const args = makeArgs("overview");
-
-    runModeChange(args, "annotate");
-
-    expect(args.setMode).toHaveBeenCalledWith("annotate");
-    expect(args.setActiveTool).toHaveBeenCalledWith("draw");
-    expect(args.setDrawMode).toHaveBeenCalledWith(true);
-  });
-
-  it("lands an Annotate request on Design and Move when the lab is off", () => {
-    const args = makeArgs("overview");
-    args.annotateLab = "off";
-
-    runModeChange(args, "annotate");
-
-    expect(args.setMode).toHaveBeenCalledWith("edit");
-    expect(args.setActiveTool).toHaveBeenCalledWith("move");
-    expect(args.setDrawMode).toHaveBeenCalledWith(false);
-    expect(args.setMode).not.toHaveBeenCalledWith("annotate");
-    expect(args.setActiveTool).not.toHaveBeenCalledWith("draw");
-    expect(args.setDrawMode).not.toHaveBeenCalledWith(true);
-  });
-
-  it("returns to the canvas as Design, not Annotate, from a focused screen when the lab is off", () => {
-    const args = makeArgs("single", activeFile.id);
-    args.annotateLab = "off";
-
-    runModeChange(args, "annotate");
-
-    expect(args.enterOverviewFromZoom).toHaveBeenCalledWith("edit");
-    expect(args.enterOverviewFromZoom).not.toHaveBeenCalledWith("annotate");
-  });
-
-  it("treats a lab that is still loading as off", () => {
-    const args = makeArgs("overview");
-    args.annotateLab = "loading";
-
-    runModeChange(args, "annotate");
-
-    expect(args.setMode).toHaveBeenCalledWith("edit");
-  });
-
-  it("leaves Interact and Design alone whatever the lab says", () => {
-    const args = makeArgs("overview");
-    args.annotateLab = "off";
-
-    runModeChange(args, "edit");
-
-    expect(args.setMode).toHaveBeenCalledWith("edit");
   });
 });

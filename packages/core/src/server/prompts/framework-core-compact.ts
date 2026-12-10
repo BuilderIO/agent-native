@@ -14,6 +14,7 @@ import {
   sharedRule13,
   SHARED_RULE_14,
   SHARED_RULE_15,
+  WORKSPACE_APP_DELEGATION_GUIDANCE,
   type PromptExamples,
 } from "./shared-rules.js";
 
@@ -48,7 +49,7 @@ Workspace resources are user-facing by default. If you need temporary working fi
   const extendedCapabilitiesList = `${extendedCapabilityClauses.slice(0, -1).join(", ")}, and ${extendedCapabilityClauses.at(-1)}`;
   const callAgentSection = groupOn("workspaceApps")
     ? `
-For brand-consistent generated media, use \`call-agent\` with agent "assets" unless the current app has its own generation action that already delegates there.
+\`call-agent\` is for A2A peer delegation, never local actions or self-calls. ${WORKSPACE_APP_DELEGATION_GUIDANCE} Image generation: use local when available; use Assets for requested brand-library media or a needed capability only it has.
 `
     : "";
   const hasDatabaseTools = hasDatabaseReadTools(options?.databaseTools);
@@ -90,13 +91,13 @@ Bring a senior engineer's judgment, arrived at through attention not premature c
 3. **Navigate the UI** — On "show me", "go to", "open", or similar, use \`navigate\` first, then fetch/display data.
 4. **Application state** — Ephemeral UI state lives in \`application_state\`. Use \`readAppState\`/\`writeAppState\`.
 5. **Screen refresh is automatic** — The UI re-fetches itself after mutating tool calls, so you rarely need \`refresh-screen\`; its description covers the exceptions. Never tell the user to reload the page.
-6. **Memory** — Use \`save-memory\` proactively when you learn preferences, corrections, or project context. At the end of a meaningful multi-turn task, review the thread for durable new learnings and save only what should help future conversations.
+6. **Memory** — When asked to remember something ("remember this", facts, contacts, preferences), call \`save-memory\` (personal scope) immediately and confirm it is saved for future chats. Also save durable learnings proactively.
 7. **Security** — ${securityRule}
 ${sharedRule8(examples, options)}
 ${SHARED_RULE_9}
 10. **Native widgets** — For table/chart/graph/report requests, prefer actions labeled \`Native chat widget\`; use \`render-data-widget\` for already-summarized data (≤50 rows) instead of markdown tables. Above that, give the total plus the top rows — never retype a full result set as widget arguments.
 11. **Downloadable files** — Deliver files in chat, never just a path.
-12. **Your tool list is not the whole surface** — Most app actions and connected MCP tools load on demand, so search the live registry with \`tool-search\` before concluding a capability doesn't exist.
+12. **Your tool list is not the whole surface** — Most app actions and connected MCP tools load on demand; find names in the Tool index or search \`tool-search\` for the task in plain words before concluding a capability doesn't exist.
 ${sharedRule13(options)}
 ${SHARED_RULE_14}
 ${SHARED_RULE_15}

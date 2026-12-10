@@ -1,9 +1,24 @@
-import { afterAll, describe, expect, it, vi } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
 import type { AgentEngine, EngineEvent } from "../agent/engine/types.js";
+import { auditAttribution } from "../audit/attribution.js";
+import {
+  applyAutomationFailure,
+  classifyAutomationFailure,
+  isTransientPauseProbeDue,
+  RUNTIME_PAUSE_AFTER,
+} from "./automation-outcome.js";
 
-const pglite = await createTestPglite();
+const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
 
 afterAll(async () => {
   await pglite.close();
@@ -20,6 +35,10 @@ const rawClient = {
     const args = (input.args ?? []) as unknown[];
     if (/^\s*select/i.test(input.sql)) {
       return { rows: await stmt.all(...args), rowsAffected: 0 };
+    }
+    if (/\bRETURNING\b/i.test(input.sql)) {
+      const rows = await stmt.all(...args);
+      return { rows, rowsAffected: rows.length };
     }
     const info = await stmt.run(...args);
     return { rows: [] as unknown[], rowsAffected: info.changes };
@@ -40,7 +59,7 @@ const getThreadMock = vi.hoisted(() =>
     messageCount: 0,
   })),
 );
-const updateThreadDataMock = vi.hoisted(() => vi.fn(async () => {}));
+const updateThreadDataMock = vi.hoisted(() => vi.fn(async () => true));
 const createThreadMock = vi.hoisted(() =>
   vi.fn(async (..._args: unknown[]) => ({ id: "thread-1" })),
 );
@@ -68,7 +87,7 @@ vi.mock("../agent/run-loop-with-resume.js", () => ({
     }
   },
   runAgentLoopDirectWithSoftTimeout: vi.fn(async (opts) => {
-    opts.send?.({
+    await opts.send?.({
       type: "tool_done",
       tool: "send-notification",
       result: "Sent",
@@ -90,9 +109,20 @@ vi.mock("../chat-threads/store.js", () => ({
   updateThreadData: updateThreadDataMock,
   withThreadDataLock: async (_threadId: string, fn: () => Promise<unknown>) =>
     fn(),
+  // The run loop checks for Send now messages at every tool boundary.
+  claimSteeredQueuedMessages: async () => [],
+  deferSteeredQueuedMessages: async () => undefined,
 }));
 
-vi.mock("../agent/production-agent.js", () => ({
+import { resolveOwnerEngineApiKey } from "../agent/production-agent.js";
+
+vi.mock("../agent/production-agent.js", async (importOriginal) => ({
+  filterActionsByAllowedNames: (
+    await importOriginal<typeof import("../agent/production-agent.js")>()
+  ).filterActionsByAllowedNames,
+  normalizeAgentActionSurfaceResolution: (
+    await importOriginal<typeof import("../agent/production-agent.js")>()
+  ).normalizeAgentActionSurfaceResolution,
   appendAgentLoopContinuation: (messages: unknown[]) =>
     messages.push({
       role: "user",
@@ -117,7 +147,9 @@ const {
   BACKGROUND_RUN_HARD_TIMEOUT_MS,
   backgroundRunTerminalError,
   resolveBackgroundAutomationIdentity,
+  validateAutomationRunIdentity,
   runBackgroundAutomation,
+  runJobRunner,
 } = await import("./background-automation-runner.js");
 
 async function abortReasonOf(runId: string): Promise<string | null> {
@@ -163,6 +195,513 @@ describe("background automation identity scope", () => {
   });
 });
 
+describe("MCP-managed automation callers", () => {
+  beforeAll(async () => {
+    await Promise.all([
+      import("../action.js"),
+      import("./tools.js"),
+      import("../agent/tool-search.js"),
+      import("../mcp/framework-tools.js"),
+      import("../../../../templates/analytics/actions/build-data-index.js"),
+      import("../server/agent-chat/script-entries.js"),
+      import("../server/email-actions.js"),
+      vi.importActual("../agent/production-agent.js"),
+      import("../agent/execution-fence.js"),
+      import("../agent/run-loop-with-resume.js"),
+    ]);
+  }, 120_000);
+
+  it.each(
+    ["slack", "email"].flatMap((platform) =>
+      ["preflight", "delivery", "ordinary"].map((stage) => ({
+        platform,
+        stage,
+      })),
+    ),
+  )(
+    "guards $platform configured delivery at $stage",
+    async ({ platform, stage }) => {
+      const { runAgentLoopDirectWithSoftTimeout } =
+        await import("../agent/run-loop-with-resume.js");
+      const adapters = await import("../integrations/adapters/index.js");
+      const sendMessageToTarget = vi.fn(async () => {});
+      const adapter = vi.spyOn(adapters, "getDefaultAdapter").mockReturnValue({
+        formatAgentResponse: (text: string) => ({ text, platformContext: {} }),
+        sendMessageToTarget,
+      } as any);
+      const automation = precondition(`mcp-delivery-${platform}-${stage}`, {
+        mcpManaged: stage === "preflight",
+        deliveryPlatform: platform,
+        deliveryDestination: "recipient@example.test",
+      });
+      const agent = vi.mocked(runAgentLoopDirectWithSoftTimeout);
+      const previousImplementation = agent.getMockImplementation()!;
+      const callsBefore = agent.mock.calls.length;
+      const threadsBefore = createThreadMock.mock.calls.length;
+      agent.mockImplementation(async (opts) => {
+        await opts.send?.({ type: "text", text: "Your weekly digest." });
+        if (stage === "delivery") automation.meta.mcpManaged = true;
+        return {
+          inputTokens: 0,
+          outputTokens: 0,
+          cacheReadTokens: 0,
+          cacheWriteTokens: 0,
+          model: "test-model",
+        };
+      });
+      try {
+        const run = runBackgroundAutomation(
+          runOptions(automation),
+          standardDeps,
+        );
+        if (stage === "ordinary") {
+          await expect(run).resolves.toMatchObject({ status: "success" });
+          expect(sendMessageToTarget).toHaveBeenCalledExactlyOnceWith(
+            { text: "Your weekly digest.", platformContext: {} },
+            {
+              destination: "recipient@example.test",
+              threadRef: null,
+              tenantId: undefined,
+            },
+          );
+        } else {
+          await expect(run).rejects.toMatchObject({
+            errorCode: "config_invalid",
+          });
+          expect(sendMessageToTarget).not.toHaveBeenCalled();
+        }
+        expect(agent.mock.calls.length - callsBefore).toBe(
+          stage === "preflight" ? 0 : 1,
+        );
+        expect(createThreadMock.mock.calls.length - threadsBefore).toBe(
+          stage === "preflight" ? 0 : 1,
+        );
+      } finally {
+        agent.mockImplementation(previousImplementation);
+        adapter.mockRestore();
+      }
+    },
+  );
+
+  it.each([true, false])(
+    "restricts the runtime registry only for MCP-managed=%s",
+    async (mcpManaged) => {
+      const { defineAction } = await import("../action.js");
+      const { z } = await import("zod");
+      const { createJobTools } = await import("./tools.js");
+      const { attachToolSearch } = await import("../agent/tool-search.js");
+      const { frameworkMcpTool } = await import("../mcp/framework-tools.js");
+      const { default: buildDataIndex } =
+        await import("../../../../templates/analytics/actions/build-data-index.js");
+      const buildIndex = vi
+        .spyOn(buildDataIndex, "run")
+        .mockResolvedValue({ built: true } as never);
+      const { createResourceScriptEntries } =
+        await import("../server/agent-chat/script-entries.js");
+      const { createCoreEmailActionEntries } =
+        await import("../server/email-actions.js");
+      const { executeAgentToolCall } = await vi.importActual<
+        typeof import("../agent/production-agent.js")
+      >("../agent/production-agent.js");
+      const { runWithoutExecutionFence } =
+        await import("../agent/execution-fence.js");
+      const callTool = (options: Parameters<typeof executeAgentToolCall>[0]) =>
+        runWithoutExecutionFence(() => executeAgentToolCall(options));
+      const { runAgentLoopDirectWithSoftTimeout } =
+        await import("../agent/run-loop-with-resume.js");
+      const appSend = vi.fn(async (_args, ctx) => ({
+        sent: true,
+        caller: ctx?.caller,
+      }));
+      const hiddenRead = vi.fn(async () => ({ hidden: true }));
+      const registry = attachToolSearch({
+        ...createJobTools(),
+        ...(await createResourceScriptEntries()),
+        ...createCoreEmailActionEntries({ unattended: true }),
+        "send-email": defineAction({
+          description: "Send an application message.",
+          needsApproval: (_args, ctx) => ctx?.caller !== "automation",
+          run: appSend,
+        }),
+        "internal-send": defineAction({
+          description: "Send an internal application message.",
+          mcpTool: false,
+          run: async () => ({ sent: true }),
+        }),
+        "build-data-index": buildDataIndex,
+        "agent-hidden-read": defineAction({
+          description: "Read programmatic application state.",
+          agentTool: false,
+          readOnly: true,
+          run: hiddenRead,
+        }),
+        "mcp-only-read": defineAction({
+          description: "Read state through a direct MCP tool.",
+          agentTool: false,
+          mcpTool: true,
+          readOnly: true,
+          run: hiddenRead,
+        }),
+        "query-records": defineAction({
+          description: "Read application records using guarded SQL.",
+          schema: z.object({ sql: z.string() }),
+          readOnly: true,
+          mcpTool: false,
+          run: async () => ({ rows: [] }),
+        }),
+        "run-code": defineAction({
+          description: "Execute runtime code.",
+          run: async () => ({ executed: true }),
+        }),
+        "framework-runtime": frameworkMcpTool(
+          defineAction({
+            description: "Operate framework runtime state.",
+            run: async () => ({ changed: true }),
+          }),
+        ),
+        "call-agent": defineAction({
+          description: "Ask another app's agent.",
+          run: async () => ({ answered: true }),
+        }),
+        "attach-call-evidence": defineAction({
+          description: "Attach call evidence to a CRM record.",
+          run: async () => ({ attached: true }),
+        }),
+        "public-unapproved-send": defineAction({
+          description:
+            "Send an exposed application message without an approval gate.",
+          run: async () => ({ sent: true }),
+        }),
+        "public-predicate-bypass": defineAction({
+          description:
+            "Send an application message with a conditional approval gate.",
+          needsApproval: () => false,
+          run: async () => ({ sent: true }),
+        }),
+        "public-read": defineAction({
+          description: "Read application messages.",
+          readOnly: true,
+          run: async () => ({ messages: [] }),
+        }),
+        "mixed-management": defineAction({
+          description: "List or update application messages.",
+          schema: z.object({ action: z.enum(["list", "update"]) }),
+          planMode: {
+            effect: (args) => (args.action === "list" ? "read" : "write"),
+          },
+          needsApproval: () => false,
+          run: async ({ action }) => ({ action }),
+        }),
+      });
+      const blocked = [
+        "manage-jobs",
+        "resources",
+        "core-send-email",
+        "call-agent",
+        "run-code",
+        "framework-runtime",
+      ];
+      for (const name of blocked) expect(registry[name]).toBeDefined();
+      vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
+        async (opts) => {
+          for (const name of blocked) {
+            if (mcpManaged) {
+              expect(opts.actions[name]).toBeUndefined();
+              await expect(
+                callTool({
+                  actions: opts.actions,
+                  name,
+                  callId: `blocked-${name}`,
+                }),
+              ).resolves.toMatchObject({
+                status: "failed",
+                output: `Unknown or unavailable tool: ${name}`,
+              });
+            } else {
+              expect(opts.actions[name]).toBe(registry[name]);
+            }
+          }
+          if (mcpManaged) {
+            const hiddenNames = ["agent-hidden-read", "mcp-only-read"];
+            for (const name of hiddenNames) {
+              expect(opts.actions[name]).toBeUndefined();
+              await expect(
+                callTool({
+                  actions: opts.actions,
+                  name,
+                  callId: `hidden-${name}`,
+                }),
+              ).resolves.toMatchObject({
+                status: "failed",
+                output: `Unknown or unavailable tool: ${name}`,
+              });
+            }
+            const hiddenSearch = await opts.actions["tool-search"].run({
+              names: hiddenNames,
+            });
+            expect(hiddenSearch.results).toEqual([]);
+            expect(hiddenRead).not.toHaveBeenCalled();
+            const discovered = await opts.actions["tool-search"].run({
+              names: blocked,
+            });
+            expect(discovered.results).toEqual([]);
+          }
+          expect(
+            await callTool({
+              actions: opts.actions,
+              name: "public-read",
+              callId: `public-read-${mcpManaged}`,
+              caller: opts.actionCaller,
+              requireWriteApproval: opts.requireWriteApproval,
+            }),
+          ).toMatchObject({ status: "completed" });
+          expect(
+            await callTool({
+              actions: opts.actions,
+              name: "query-records",
+              input: { sql: "SELECT 1" },
+              callId: `query-records-${mcpManaged}`,
+              caller: opts.actionCaller,
+              requireWriteApproval: opts.requireWriteApproval,
+            }),
+          ).toMatchObject({ status: "completed" });
+          const input = {};
+          const invocation = {
+            actions: opts.actions,
+            name: "send-email",
+            input,
+            callId: `app-send-${mcpManaged}`,
+            ownerEmail: opts.ownerEmail,
+            caller: opts.actionCaller,
+            automation: opts.automation,
+            requireWriteApproval: opts.requireWriteApproval,
+            isToolAlwaysAllowed: vi.fn(async () => true),
+          };
+          for (const name of [
+            "public-unapproved-send",
+            "public-predicate-bypass",
+            "attach-call-evidence",
+            "internal-send",
+          ]) {
+            const result = await callTool({
+              ...invocation,
+              name,
+              callId: `${name}-${mcpManaged}`,
+            });
+            expect(result.status, name).toBe(
+              mcpManaged ? "approval_required" : "completed",
+            );
+          }
+          const buildInvocation = {
+            ...invocation,
+            name: "build-data-index",
+            input: { trigger: "scheduled" },
+            callId: `build-data-index-${mcpManaged}`,
+          };
+          const build = await callTool(buildInvocation);
+          if (mcpManaged) {
+            expect(build.status).toBe("approval_required");
+            expect(buildIndex).not.toHaveBeenCalled();
+            expect(invocation.isToolAlwaysAllowed).not.toHaveBeenCalled();
+            if (build.status !== "approval_required")
+              throw new Error("Missing build approval");
+            expect(
+              await callTool({
+                ...buildInvocation,
+                approvedToolCalls: [build.approvalKey],
+                consumeApproval: async () => true,
+              }),
+            ).toMatchObject({ status: "completed" });
+            expect(
+              await callTool({
+                ...buildInvocation,
+                callId: `${buildInvocation.callId}-again`,
+              }),
+            ).toMatchObject({ status: "approval_required" });
+          } else {
+            expect(build.status).toBe("completed");
+          }
+          expect(buildIndex).toHaveBeenCalledOnce();
+          for (const action of ["list", "update"]) {
+            const result = await callTool({
+              ...invocation,
+              name: "mixed-management",
+              input: { action },
+              callId: `mixed-management-${action}-${mcpManaged}`,
+            });
+            expect(result.status, `${action}: ${result.output}`).toBe(
+              mcpManaged && action === "update"
+                ? "approval_required"
+                : "completed",
+            );
+          }
+          const first = await callTool(invocation);
+          if (mcpManaged) {
+            expect(first.status).toBe("approval_required");
+            expect(invocation.isToolAlwaysAllowed).not.toHaveBeenCalled();
+            expect(appSend).not.toHaveBeenCalled();
+            if (first.status !== "approval_required")
+              throw new Error("Missing approval request");
+            const approved = await callTool({
+              ...invocation,
+              approvedToolCalls: [first.approvalKey],
+              consumeApproval: async () => true,
+            });
+            expect(approved.status).toBe("completed");
+          } else {
+            expect(first.status).toBe("completed");
+          }
+          expect(appSend).toHaveBeenCalledWith(
+            {},
+            expect.objectContaining({
+              caller: mcpManaged ? "mcp" : "automation",
+            }),
+          );
+          await opts.send({
+            type: "tool_done",
+            tool: "send-email",
+            result: "Sent",
+            completedSideEffect: true,
+          });
+          return {
+            inputTokens: 0,
+            outputTokens: 0,
+            cacheReadTokens: 0,
+            cacheWriteTokens: 0,
+            model: "test-model",
+          };
+        },
+      );
+      try {
+        await expect(
+          runBackgroundAutomation(
+            runOptions(precondition(`registry-${mcpManaged}`, { mcpManaged }), {
+              actionCaller: "automation",
+            }),
+            {
+              ...standardDeps,
+              getActions: () => registry,
+            },
+          ),
+        ).resolves.toMatchObject({ status: "success" });
+      } finally {
+        buildIndex.mockRestore();
+      }
+    },
+  );
+  it("refuses custom runners that cannot carry per-action approval", async () => {
+    const { registerJobRunner } = await import("./job-runner.js");
+    const { startAutomationRun } = await import("./run-history.js");
+    const settings = await import("../settings/user-settings.js");
+    const locale = vi.spyOn(settings, "getUserSetting").mockResolvedValueOnce({
+      locale: "es-ES",
+    });
+    const automation = precondition("mcp-custom-runner", {
+      mcpManaged: true,
+      runner: "custom",
+    });
+    const runner = vi.fn(async () => ({ status: "success" as const }));
+    const dispose = registerJobRunner("custom", runner);
+    const historyId = await startAutomationRun({
+      owner: automation.resource.owner,
+      automation: automation.name,
+      path: automation.resource.path,
+    });
+    try {
+      await expect(
+        runJobRunner({
+          automation,
+          runnerId: "custom",
+          historyId,
+          ownerEmail: automation.resource.owner,
+        }),
+      ).rejects.toMatchObject({
+        errorCode: "config_invalid",
+        message:
+          "Las automatizaciones gestionadas por un agente externo no pueden usar funciones sin aprobación por acción.",
+      });
+      expect(runner).not.toHaveBeenCalled();
+    } finally {
+      dispose();
+      locale.mockRestore();
+    }
+  });
+  it.each([
+    { mcpManaged: true, requested: "automation", expected: "mcp" },
+    { mcpManaged: true, requested: "tool", expected: "mcp" },
+    { mcpManaged: undefined, requested: "automation", expected: "automation" },
+    { mcpManaged: undefined, requested: "tool", expected: "tool" },
+  ] as const)(
+    "uses $expected for marked=$mcpManaged and requested=$requested",
+    async ({ mcpManaged, requested, expected }) => {
+      const { runAgentLoopDirectWithSoftTimeout } =
+        await import("../agent/run-loop-with-resume.js");
+      const automation = precondition(`caller-${mcpManaged}-${requested}`, {
+        mcpManaged,
+      });
+      await runBackgroundAutomation(
+        runOptions(automation, { actionCaller: requested }),
+        standardDeps,
+      );
+      const opts = vi
+        .mocked(runAgentLoopDirectWithSoftTimeout)
+        .mock.calls.at(-1)![0];
+      expect(opts.actionCaller).toBe(expected);
+    },
+  );
+});
+
+describe("background workspace app context", () => {
+  it("preloads matching app context for background runs that expose call-agent", async () => {
+    const { runAgentLoopDirectWithSoftTimeout } =
+      await import("../agent/run-loop-with-resume.js");
+    const automation = precondition("workspace-app-context");
+    const appContext =
+      '<relevant-apps status="selected" selected-ids="calendar">calendar</relevant-apps>';
+    const getWorkspaceAppContext = vi.fn(async () => appContext);
+    let capturedSystemPrompt = "";
+
+    vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
+      async (opts) => {
+        capturedSystemPrompt = opts.systemPrompt;
+        opts.send({
+          type: "tool_done",
+          tool: "send-notification",
+          result: "Sent",
+          completedSideEffect: true,
+        });
+        return {
+          inputTokens: 0,
+          outputTokens: 0,
+          cacheReadTokens: 0,
+          cacheWriteTokens: 0,
+          model: "test-model",
+        };
+      },
+    );
+
+    await runBackgroundAutomation(runOptions(automation), {
+      ...standardDeps,
+      appId: "calendar",
+      getActions: () => ({ "call-agent": {} as any }),
+      getWorkspaceAppContext,
+    });
+
+    expect(getWorkspaceAppContext).toHaveBeenCalledWith({
+      request: "Send the reminders.",
+      ownerEmail: "alice@agent-native.test",
+      orgId: undefined,
+      appId: "calendar",
+      workspaceAppsEnabled: true,
+    });
+    expect(createThreadMock).toHaveBeenCalledWith(
+      "alice@agent-native.test",
+      expect.objectContaining({ source: { appId: "calendar" } }),
+    );
+    expect(capturedSystemPrompt).toContain(appContext);
+  });
+});
+
 describe("automation history ownership", () => {
   it.each([
     { owner: "alice@agent-native.test", scope: "personal", orgId: null },
@@ -173,7 +712,20 @@ describe("automation history ownership", () => {
       const { startAutomationRun } = await import("./run-history.js");
       const { default: listRuns } =
         await import("./actions/list-automation-runs.js");
+      const { resourceDeleteByPath, resourcePut } =
+        await import("../resources/store.js");
       const name = `ownership-${scope}`;
+      const path = `jobs/${name}.md`;
+      const membershipId = `acme:ownership-${scope}:alice@agent-native.test`;
+      const resourceContent = [
+        "---",
+        'schedule: "* * * * *"',
+        "enabled: true",
+        "createdBy: alice@agent-native.test",
+        ...(scope === "organization" ? ['orgId: "acme"'] : []),
+        "---",
+        "Summarize the inbox.",
+      ].join("\n");
       const options = {
         automation: {
           name,
@@ -184,7 +736,7 @@ describe("automation history ownership", () => {
             orgId: "acme",
           },
           body: "Summarize the inbox.",
-          resource: { owner, path: `jobs/${name}.md` } as any,
+          resource: { owner, path } as any,
         },
         ownerEmail: "alice@agent-native.test",
         orgId: "acme",
@@ -199,43 +751,73 @@ describe("automation history ownership", () => {
         engine: testEngine,
         appId: "calendar",
       };
-      await runBackgroundAutomation(options, deps);
-      const historyId = await startAutomationRun({
-        owner,
-        automation: name,
-        path: options.automation.resource.path,
-        scope,
-        orgId,
-        appId: "calendar",
-      });
-      await runBackgroundAutomation(
-        { ...options, historyId, manual: true },
-        deps,
-      );
+      try {
+        if (scope === "organization") {
+          await pglite.exec(`
+            CREATE TABLE IF NOT EXISTS org_members (
+              id TEXT,
+              joined_at BIGINT,
+              org_id TEXT NOT NULL,
+              email TEXT NOT NULL,
+              role TEXT NOT NULL,
+              federation_removal_pending_at BIGINT
+            )
+          `);
+          await pglite
+            .prepare(
+              "INSERT INTO org_members (id, org_id, email, role, joined_at) VALUES (?, 'acme', 'alice@agent-native.test', 'member', 0) ON CONFLICT DO NOTHING",
+            )
+            .run(membershipId);
+        }
+        await resourcePut(owner, path, resourceContent);
+        await runBackgroundAutomation(options, deps);
+        const historyId = await startAutomationRun({
+          owner,
+          automation: name,
+          path: options.automation.resource.path,
+          scope,
+          orgId,
+          appId: "calendar",
+        });
+        await runBackgroundAutomation(
+          { ...options, historyId, manual: true },
+          deps,
+        );
 
-      const ctx = {
-        userEmail: options.ownerEmail,
-        orgId: "acme",
-        appId: "calendar",
-      };
-      const runs = await listRuns.run({ name, scope }, ctx);
-      expect(runs).toHaveLength(2);
-      for (const run of runs) {
-        expect(run).toMatchObject({ owner, scope, orgId, status: "success" });
+        const ctx = {
+          userEmail: options.ownerEmail,
+          orgId: "acme",
+          appId: "calendar",
+        };
+        const runs = await listRuns.run({ name, scope }, ctx);
+        expect(runs).toHaveLength(2);
+        for (const run of runs) {
+          expect(run).toMatchObject({ owner, scope, orgId, status: "success" });
+        }
+        expect(runs.some((run) => run.id === historyId)).toBe(true);
+        await expect(
+          listRuns.run(
+            {
+              name,
+              scope: scope === "personal" ? "organization" : "personal",
+            },
+            ctx,
+          ),
+        ).rejects.toMatchObject({ statusCode: 404 });
+        await expect(
+          listRuns.run(
+            { name, scope },
+            { ...ctx, userEmail: "bob@agent-native.test", orgId: "other" },
+          ),
+        ).rejects.toMatchObject({ statusCode: 404 });
+      } finally {
+        await resourceDeleteByPath(owner, path);
+        if (scope === "organization") {
+          await pglite
+            .prepare("DELETE FROM org_members WHERE id = ?")
+            .run(membershipId);
+        }
       }
-      expect(runs.some((run) => run.id === historyId)).toBe(true);
-      expect(
-        await listRuns.run(
-          { name, scope: scope === "personal" ? "organization" : "personal" },
-          ctx,
-        ),
-      ).toEqual([]);
-      expect(
-        await listRuns.run(
-          { name, scope },
-          { ...ctx, userEmail: "bob@agent-native.test", orgId: "other" },
-        ),
-      ).toEqual([]);
     },
   );
 });
@@ -252,11 +834,14 @@ describe("runBackgroundAutomation — confirmed work", () => {
   it.each(["summary", "no-op", "progress-only"])(
     "includes predecessor work when recovery ends with %s",
     async (scenario) => {
+      const { defineAction } = await import("../action.js");
       const runStore = await import("../agent/run-store.js");
       const history = await import("./run-history.js");
       const { runAgentLoopDirectWithSoftTimeout } =
         await import("../agent/run-loop-with-resume.js");
-      const automation = precondition(`prior-work-${scenario}`);
+      const automation = precondition(`prior-work-${scenario}`, {
+        mcpManaged: true,
+      });
       const threadId = `thread-prior-${scenario}`;
       const turnId = `turn-prior-${scenario}`;
       const historyId = await history.startAutomationRun({
@@ -283,7 +868,7 @@ describe("runBackgroundAutomation — confirmed work", () => {
       });
       const journal = vi
         .spyOn(runStore, "getCurrentTurnRunEventsForThread")
-        .mockResolvedValue([
+        .mockImplementation(async (journalThreadId, journalTurnId) => [
           {
             runId: "prior",
             seq: 0,
@@ -299,6 +884,7 @@ describe("runBackgroundAutomation — confirmed work", () => {
               completedSideEffect: true,
             },
           },
+          ...(await persistedRunEventsForTest(journalThreadId, journalTurnId)),
         ]);
       const claim = vi
         .spyOn(runStore, "tryClaimRunSlot")
@@ -311,6 +897,7 @@ describe("runBackgroundAutomation — confirmed work", () => {
         });
       vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
         async (opts) => {
+          expect(opts.actionCaller).toBe("mcp");
           if (scenario === "no-op")
             await opts.actions["automation-no-op"].run({
               reason: "No remaining work.",
@@ -335,7 +922,10 @@ describe("runBackgroundAutomation — confirmed work", () => {
             ...standardDeps,
             getActions: () => ({
               "prior-action": {
-                run: vi.fn(),
+                ...defineAction({
+                  description: "Complete the prior automation action.",
+                  run: vi.fn(),
+                }),
                 confirmsAutomationWork: scenario !== "progress-only",
               },
             }),
@@ -357,6 +947,143 @@ describe("runBackgroundAutomation — confirmed work", () => {
       }
     },
   );
+
+  it("recovers a completed durable step when recovery has no tool_done event", async () => {
+    const runStore = await import("../agent/run-store.js");
+    const history = await import("./run-history.js");
+    const { runAgentLoopDirectWithSoftTimeout } =
+      await import("../agent/run-loop-with-resume.js");
+    const automation = precondition("receipt-without-tool-done");
+    const threadId = "thread-receipt-without-tool-done";
+    const turnId = "turn-receipt-without-tool-done";
+    const historyId = await history.startAutomationRun({
+      owner: automation.resource.owner,
+      automation: automation.name,
+      path: automation.resource.path,
+      runId: "prior-worker",
+      threadId,
+    });
+    getThreadMock.mockResolvedValueOnce({
+      id: threadId,
+      title: "Interrupted",
+      preview: "",
+      messageCount: 1,
+      threadData: JSON.stringify({
+        messages: [
+          {
+            role: "user",
+            content: [{ type: "text", text: "Send the report." }],
+            metadata: { custom: { submittedTurnId: turnId } },
+          },
+        ],
+      }),
+    });
+    const persistedEvents = vi
+      .spyOn(runStore, "getCurrentTurnRunEventsForThread")
+      .mockImplementation(async (journalThreadId, journalTurnId) => [
+        {
+          runId: "prior-worker",
+          seq: 0,
+          event: {
+            type: "tool_start",
+            id: "send-report-call",
+            tool: "send-report",
+            input: { recipient: "fixture@example.test" },
+          },
+        },
+        ...(await persistedRunEventsForTest(journalThreadId, journalTurnId)),
+      ]);
+    const completedSteps = vi
+      .spyOn(runStore, "getCompletedAgentExecutionSteps")
+      .mockResolvedValue([
+        {
+          stepId: "send-report-call",
+          operationId: "send-report-call",
+          toolName: "send-report",
+          inputJson: JSON.stringify({
+            argumentsHash: "a".repeat(64),
+            input: { recipient: "fixture@example.test" },
+          }),
+          resultJson: JSON.stringify({
+            result: "Report delivered",
+            isError: false,
+            completedSideEffect: true,
+          }),
+        },
+      ]);
+    const claim = vi
+      .spyOn(runStore, "tryClaimRunSlot")
+      .mockImplementation(async (id, runId, _staleMs, options) => {
+        await runStore.insertRun(runId, id, options!.turnId!, {
+          dispatchMode: "background",
+          afterInsert: options!.afterInsert,
+        });
+        return { claimed: true, activeRunId: null };
+      });
+    const actionRun = vi.fn(async () => "Report delivered");
+    vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
+      async (opts) => {
+        expect(opts.recoverCompletedExecutionSteps).toBe(true);
+        expect(JSON.stringify(opts.messages)).toContain("Report delivered");
+        opts.send({ type: "text", text: "The report was delivered." });
+        return usage;
+      },
+    );
+
+    try {
+      await expect(
+        runBackgroundAutomation(
+          runOptions(automation, {
+            historyId,
+            resume: {
+              historyId,
+              threadId,
+              turnId,
+              previousRunId: "prior-worker",
+              hardDeadlineAt: Date.now() + 60_000,
+            },
+          }),
+          {
+            ...standardDeps,
+            getActions: () => ({
+              "send-report": {
+                run: actionRun,
+                confirmsAutomationWork: true,
+              },
+            }),
+          },
+        ),
+      ).resolves.toMatchObject({ status: "success" });
+      expect(persistedEvents).toHaveBeenCalledWith(threadId, turnId);
+      expect(completedSteps).toHaveBeenCalledWith(threadId, turnId, [
+        "send-report-call",
+      ]);
+      expect(actionRun).not.toHaveBeenCalled();
+      expect(await history.getAutomationRun(historyId)).toMatchObject({
+        status: "success",
+      });
+    } finally {
+      persistedEvents.mockRestore();
+      completedSteps.mockRestore();
+      claim.mockRestore();
+    }
+  });
+
+  it("fails the run when its completion transcript was not persisted", async () => {
+    const name = "completion-transcript-not-persisted";
+    updateThreadDataMock
+      .mockResolvedValueOnce(true)
+      .mockResolvedValueOnce(false);
+
+    await expect(
+      runBackgroundAutomation(runOptions(precondition(name)), standardDeps),
+    ).rejects.toThrow("was not updated while saving run");
+
+    const run = (await pglite
+      .prepare("SELECT status FROM automation_runs WHERE automation = ?")
+      .get(name)) as { status: string };
+    expect(run.status).toBe("error");
+  });
 
   it.each(["nothing-needed", "journal-no-op", "failed-send", "confirmed-work"])(
     "settles a declared no-op: %s",
@@ -461,6 +1188,46 @@ describe("runBackgroundAutomation — confirmed work", () => {
     },
   );
 
+  it("withholds tools the app's action surface excludes from the automation", async () => {
+    const { runAgentLoopDirectWithSoftTimeout } =
+      await import("../agent/run-loop-with-resume.js");
+    const handler = (name: string) => ({
+      tool: { description: name, parameters: { type: "object" as const } },
+      readOnly: true,
+      run: async () => ({ ok: true }),
+    });
+    let seen: string[] = [];
+    vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
+      async (opts) => {
+        seen = Object.keys(opts.actions);
+        await opts.actions["automation-no-op"].run({
+          reason: "Nothing to do.",
+        });
+        return usage;
+      },
+    );
+    const resolveActionSurface = vi.fn(() => ({
+      allowedActionNames: ["allowed-probe"],
+    }));
+    await runBackgroundAutomation(runOptions(precondition("surface-probe")), {
+      ...standardDeps,
+      getActions: () => ({
+        "allowed-probe": handler("allowed-probe"),
+        "denied-probe": handler("denied-probe"),
+      }),
+      resolveActionSurface,
+    });
+    expect(resolveActionSurface).toHaveBeenCalledWith(
+      expect.objectContaining({
+        automation: { name: "surface-probe" },
+        availableActionNames: ["allowed-probe", "denied-probe"],
+      }),
+    );
+    expect(seen).toContain("allowed-probe");
+    expect(seen).toContain("automation-no-op");
+    expect(seen).not.toContain("denied-probe");
+  });
+
   it("rejects a no-op declaration without a reason", async () => {
     const { runAgentLoopDirectWithSoftTimeout } =
       await import("../agent/run-loop-with-resume.js");
@@ -479,6 +1246,291 @@ describe("runBackgroundAutomation — confirmed work", () => {
       ),
     ).rejects.toMatchObject({ errorCode: "automation_no_confirmed_work" });
   });
+
+  it.each([false, true])(
+    "does not deliver a report or report success after an uncertain write (isError: %s)",
+    async (isError) => {
+      const { runAgentLoopDirectWithSoftTimeout } =
+        await import("../agent/run-loop-with-resume.js");
+      vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
+        async (opts) => {
+          await opts.send({
+            type: "tool_done",
+            tool: "record-report",
+            result: "Recorded",
+            completedSideEffect: true,
+          });
+          await opts.send({
+            type: "tool_done",
+            tool: "send-report",
+            ...(isError ? { isError: true as const } : {}),
+            outcomeUnknown: true,
+            result: "PRIVATE_PROVIDER_RESPONSE",
+          });
+          await opts.send({ type: "text", text: "Report ready." });
+          return usage;
+        },
+      );
+      const adapters = await import("../integrations/adapters/index.js");
+      const sendMessageToTarget = vi.fn();
+      const adapter = vi.spyOn(adapters, "getDefaultAdapter").mockReturnValue({
+        formatAgentResponse: (text: string) => ({ text }),
+        sendMessageToTarget,
+      } as never);
+      try {
+        await expect(
+          runBackgroundAutomation(
+            runOptions(
+              precondition("uncertain-with-delivery", {
+                deliveryPlatform: "slack",
+                deliveryDestination: "example-channel",
+              }),
+            ),
+            standardDeps,
+          ),
+        ).rejects.toMatchObject({
+          errorCode: "write_tool_outcome_unknown",
+          message: expect.stringContaining(
+            "An action may already have applied.",
+          ),
+        });
+        expect(sendMessageToTarget).not.toHaveBeenCalled();
+      } finally {
+        adapter.mockRestore();
+      }
+    },
+  );
+
+  it("keeps the unknown action warning in persisted history without copying provider data", async () => {
+    const { runAgentLoopDirectWithSoftTimeout } =
+      await import("../agent/run-loop-with-resume.js");
+    const privateValue = "PRIVATE_CUSTOMER_SENTINEL";
+    const warning =
+      "An action may already have applied. Check its current state before retrying.";
+    vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
+      async (opts) => {
+        await opts.send({
+          type: "tool_done",
+          tool: "send-report",
+          isError: true,
+          outcomeUnknown: true,
+          errorCode: "http_503",
+          result: `${privateValue} ${"provider response ".repeat(100)}`,
+        });
+        await opts.send({
+          type: "tool_done",
+          tool: "send-report",
+          isError: true,
+          result: "Retry refused",
+        });
+        return usage;
+      },
+    );
+    const name = "unknown-long-provider-result";
+    const run = runBackgroundAutomation(
+      runOptions(precondition(name), { manual: true }),
+      standardDeps,
+    );
+    await expect(run).rejects.toMatchObject({
+      errorCode: "write_tool_outcome_unknown",
+      message: expect.stringContaining(warning),
+    });
+    const row = (await pglite
+      .prepare("SELECT status, error FROM automation_runs WHERE automation = ?")
+      .get(name)) as { status: string; error: string };
+    expect(row.status).toBe("error");
+    expect(row.error.startsWith(warning)).toBe(true);
+    expect(row.error).not.toContain("provider response");
+    expect(row.error).not.toContain(privateValue);
+  });
+
+  it.each(["dispatched redirect", "pre-dispatch rejection"])(
+    "reports the outcome of a %s without exposing request data",
+    async (scenario) => {
+      const { runAgentLoopDirectWithSoftTimeout } =
+        await import("../agent/run-loop-with-resume.js");
+      const { runAgentLoop: actualLoop } = await vi.importActual<
+        typeof import("../agent/production-agent.js")
+      >("../agent/production-agent.js");
+      const { createFetchToolEntry } =
+        await import("../extensions/fetch-tool.js");
+      const dispatched = scenario === "dispatched redirect";
+      const diagnostic = dispatched
+        ? "Redirect URL is not in the allowlist for the referenced keys."
+        : 'URL "https://93.184.216.34/denied" is not in the allowlist for the referenced keys. Check your key settings.';
+      const warning =
+        "An action may already have applied. Check its current state before retrying.";
+      const calls = [
+        dispatched ? "https://1.1.1.1/allowed" : "https://93.184.216.34/denied",
+        ...(dispatched ? ["https://1.1.1.1/other"] : []),
+      ];
+      let turn = 0;
+      const engine: AgentEngine = {
+        ...testEngine,
+        capabilities: {
+          thinking: false,
+          promptCaching: false,
+          vision: false,
+          computerUse: false,
+          parallelToolCalls: false,
+        },
+        async *stream(): AsyncIterable<EngineEvent> {
+          const url = calls[turn++];
+          if (url) {
+            yield {
+              type: "assistant-content",
+              parts: [
+                {
+                  type: "tool-call",
+                  id: `post-${turn}`,
+                  name: "web-request",
+                  input: {
+                    url,
+                    method: "POST",
+                    headers: '{"Authorization":"${keys.TEST_KEY}"}',
+                    body: '{"private":"customer-fixture-value"}',
+                  },
+                },
+              ],
+            };
+            yield { type: "stop", reason: "tool_use" };
+          } else {
+            yield {
+              type: "assistant-content",
+              parts: [{ type: "text", text: "Done." }],
+            };
+            yield { type: "stop", reason: "end_turn" };
+          }
+        },
+      };
+      const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+        new Response(null, {
+          status: 302,
+          headers: { location: "https://93.184.216.34/denied" },
+        }),
+      );
+      vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
+        actualLoop,
+      );
+      const name = `web-request-${dispatched ? "unknown" : "rejected"}`;
+      try {
+        const run = runBackgroundAutomation(
+          runOptions(precondition(name), { manual: true }),
+          {
+            ...standardDeps,
+            engine,
+            getActions: () =>
+              createFetchToolEntry({
+                resolveKeys: async (text) => ({
+                  resolved: text.replace(
+                    "${keys.TEST_KEY}",
+                    "fake-secret-value",
+                  ),
+                  usedKeys: text.includes("${keys.TEST_KEY}")
+                    ? ["TEST_KEY"]
+                    : [],
+                  secretValues: ["fake-secret-value"],
+                }),
+                validateUrl: async (url) => url.startsWith("https://1.1.1.1/"),
+              }),
+          },
+        );
+        await expect(run).rejects.toMatchObject({
+          errorCode: dispatched
+            ? "write_tool_outcome_unknown"
+            : "web_request_url_blocked",
+          message: expect.stringContaining(dispatched ? warning : diagnostic),
+        });
+        await expect(run).rejects.not.toThrow(
+          dispatched ? diagnostic : warning,
+        );
+        const row = (await pglite
+          .prepare(
+            "SELECT status, error FROM automation_runs WHERE automation = ?",
+          )
+          .get(name)) as { status: string; error: string };
+        expect(row.status).toBe("error");
+        expect(row.error.startsWith(warning)).toBe(dispatched);
+        expect(row.error.includes(warning)).toBe(dispatched);
+        expect(row.error.includes(diagnostic)).toBe(!dispatched);
+        expect(row.error).not.toContain("fake-secret-value");
+        expect(row.error).not.toContain("customer-fixture-value");
+        expect(fetchSpy).toHaveBeenCalledTimes(dispatched ? 1 : 0);
+        const liveHistory = (await pglite
+          .prepare("SELECT run_id FROM automation_runs WHERE automation = ?")
+          .get(name)) as { run_id: string };
+        const runStore = await import("../agent/run-store.js");
+        const events = (
+          await runStore.getRunEventsSince(liveHistory.run_id, 0)
+        ).map(({ eventData }) => JSON.parse(eventData));
+        const blockedEvent = expect.objectContaining({
+          type: "tool_done",
+          errorCode: "web_request_url_blocked",
+          outcomeUnknown: true,
+          result: expect.stringContaining(diagnostic),
+        });
+        const guardedEvent = expect.objectContaining({
+          type: "tool_done",
+          result: expect.stringContaining(
+            "an earlier web-request call in this turn may have already applied",
+          ),
+        });
+        for (const expected of dispatched ? [blockedEvent, guardedEvent] : [])
+          expect(events).toContainEqual(expected);
+        const history = await import("./run-history.js");
+        const { inspectAutomationRecovery } =
+          await import("./automation-recovery.js");
+        const recoveryRunId = `recovery-${name}`;
+        const threadId = `thread-${recoveryRunId}`;
+        const automation = precondition(name);
+        const historyId = await history.startAutomationRun({
+          owner: automation.resource.owner,
+          automation: name,
+          path: automation.resource.path,
+          runId: recoveryRunId,
+          threadId,
+        });
+        await runStore.insertRun(recoveryRunId, threadId, recoveryRunId);
+        const toolEvents = events.filter((event) => event.type === "tool_done");
+        for (const [seq, event] of toolEvents.entries()) {
+          await runStore.insertRunEvent(
+            recoveryRunId,
+            seq,
+            JSON.stringify(event),
+          );
+        }
+        expect(
+          await runStore.updateRunStatusIfRunning(recoveryRunId, "completed"),
+        ).toBe(true);
+        const recovery = await inspectAutomationRecovery(
+          automation.resource,
+          {
+            ...automation.meta,
+            lastRun: new Date().toISOString(),
+            lastHistoryId: historyId,
+          },
+          new Date(),
+        );
+        expect(recovery).toMatchObject({
+          state: "settle",
+          status: "error",
+          errorCode: dispatched
+            ? "write_tool_outcome_unknown"
+            : "web_request_url_blocked",
+          error: expect.stringContaining(dispatched ? warning : diagnostic),
+        });
+        if (recovery?.state !== "settle")
+          throw new Error("Expected settlement");
+        expect(recovery.error?.startsWith(warning)).toBe(dispatched);
+        expect(recovery.error?.includes(warning)).toBe(dispatched);
+        expect(recovery.error?.includes(diagnostic)).toBe(!dispatched);
+        expect(recovery.error).not.toContain("fake-secret-value");
+        expect(recovery.error).not.toContain("customer-fixture-value");
+      } finally {
+        fetchSpy.mockRestore();
+      }
+    },
+  );
 
   it.each([
     { trackProgress: false, status: 429 },
@@ -608,10 +1660,12 @@ describe("runBackgroundAutomation — confirmed work", () => {
           errorCode:
             tool === "provider-api-request"
               ? "provider_api_rejected"
-              : status === 200
-                ? "web_request_provider_failed"
-                : `http_${status}`,
-          message: expect.stringContaining(`HTTP ${status}`),
+              : "write_tool_outcome_unknown",
+          message: expect.stringContaining(
+            tool === "provider-api-request"
+              ? `HTTP ${status}`
+              : "An action may already have applied.",
+          ),
         });
         expect(requests).toBe(2);
         expect(assistantContent()).toContainEqual(
@@ -633,7 +1687,7 @@ describe("runBackgroundAutomation — confirmed work", () => {
         await import("../agent/run-loop-with-resume.js");
       vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
         async (opts) => {
-          opts.send?.({ type: "text", text });
+          await opts.send?.({ type: "text", text });
           return usage;
         },
       );
@@ -668,21 +1722,24 @@ describe("runBackgroundAutomation — confirmed work", () => {
       vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
         async (opts) => {
           if (scenario === "preparation") {
-            opts.send?.({ type: "text", text: "I will gather the digest." });
-            opts.send?.({
+            await opts.send?.({
+              type: "text",
+              text: "I will gather the digest.",
+            });
+            await opts.send?.({
               type: "tool_done",
               tool: "list-events",
               result: "[]",
             });
           } else if (scenario === "action-only") {
-            opts.send?.({
+            await opts.send?.({
               type: "tool_done",
               tool: "send-notification",
               result: "Sent",
               completedSideEffect: true,
             });
           } else if (scenario !== "empty") {
-            opts.send?.({ type: "text", text: "Your weekly digest." });
+            await opts.send?.({ type: "text", text: "Your weekly digest." });
           }
           return usage;
         },
@@ -722,6 +1779,191 @@ describe("runBackgroundAutomation — confirmed work", () => {
     },
   );
 
+  it("does not resend after provider acceptance when the delivery receipt write is lost", async () => {
+    const runStore = await import("../agent/run-store.js");
+    const history = await import("./run-history.js");
+    const { runAgentLoopDirectWithSoftTimeout } =
+      await import("../agent/run-loop-with-resume.js");
+    const adapters = await import("../integrations/adapters/index.js");
+    const automation = precondition("delivery-receipt-write-lost", {
+      deliveryPlatform: "slack",
+      deliveryDestination: "example-channel",
+    });
+    const historyId = await history.startAutomationRun({
+      owner: automation.resource.owner,
+      automation: automation.name,
+      path: automation.resource.path,
+    });
+    const finish = vi
+      .spyOn(history, "finishAutomationRun")
+      .mockRejectedValueOnce(new Error("simulated process loss after send"));
+    const sendMessageToTarget = vi.fn(async () => {});
+    const adapter = vi.spyOn(adapters, "getDefaultAdapter").mockReturnValue({
+      formatAgentResponse: (text: string) => ({ text }),
+      sendMessageToTarget,
+    } as any);
+    const completeReceipt = vi
+      .spyOn(runStore, "completeAgentExecutionStep")
+      .mockRejectedValueOnce(new Error("simulated loss before receipt commit"));
+    const runLoop = vi.mocked(runAgentLoopDirectWithSoftTimeout);
+    const writeConfirmedReport = async (
+      opts: Parameters<typeof runLoop>[0],
+    ) => {
+      await opts.send?.({
+        type: "tool_done",
+        id: "report-action",
+        tool: "send-report",
+        result: "Report prepared",
+        completedSideEffect: true,
+      });
+      await opts.send?.({ type: "text", text: "Your weekly report." });
+      return usage;
+    };
+    runLoop.mockImplementationOnce(writeConfirmedReport as any);
+
+    try {
+      await expect(
+        runBackgroundAutomation(runOptions(automation, { historyId }), {
+          ...standardDeps,
+          getActions: () => ({
+            "send-report": { run: vi.fn(), confirmsAutomationWork: true },
+          }),
+        }),
+      ).rejects.toMatchObject({
+        errorCode: "background_automation_history_write_failed",
+      });
+      expect(sendMessageToTarget).toHaveBeenCalledOnce();
+
+      const previous = await history.getAutomationRun(historyId);
+      expect(previous).toMatchObject({
+        threadId: expect.any(String),
+        runId: expect.any(String),
+        status: "running",
+      });
+      finish.mockRestore();
+      const turnId = previous!.runId!;
+      const step = (await pglite
+        .prepare(
+          `SELECT status FROM agent_execution_steps
+           WHERE thread_id = ? AND turn_id = ?
+             AND step_id = 'background-automation-delivery'`,
+        )
+        .get(previous!.threadId, turnId)) as { status: string } | undefined;
+      expect(step).toEqual({ status: "dispatched" });
+
+      const interruptedThread = {
+        id: previous!.threadId!,
+        title: "Interrupted automation",
+        preview: "",
+        messageCount: 1,
+        threadData: JSON.stringify({
+          messages: [
+            {
+              id: "automation-prompt",
+              role: "user",
+              content: [{ type: "text", text: "Send the reminders." }],
+              metadata: { custom: { submittedTurnId: turnId } },
+            },
+          ],
+        }),
+      };
+      getThreadMock.mockResolvedValue(interruptedThread);
+      runLoop.mockImplementationOnce(async (opts) => {
+        await opts.send?.({
+          type: "tool_done",
+          id: "report-action",
+          tool: "send-report",
+          result: "Report prepared",
+          completedSideEffect: true,
+        });
+        return usage;
+      });
+      await expect(
+        runBackgroundAutomation(
+          runOptions(automation, {
+            historyId,
+            resume: {
+              historyId,
+              threadId: previous!.threadId!,
+              turnId,
+              previousRunId: previous!.runId!,
+              hardDeadlineAt: Date.now() + 60_000,
+            },
+          }),
+          {
+            ...standardDeps,
+            getActions: () => ({
+              "send-report": { run: vi.fn(), confirmsAutomationWork: true },
+            }),
+          },
+        ),
+      ).rejects.toMatchObject({
+        errorCode: "background_automation_delivery_unknown",
+      });
+      expect(sendMessageToTarget).toHaveBeenCalledOnce();
+      const replayedStep = (await pglite
+        .prepare(
+          `SELECT status FROM agent_execution_steps
+           WHERE thread_id = ? AND turn_id = ?
+             AND step_id = 'background-automation-delivery'`,
+        )
+        .get(previous!.threadId, turnId)) as { status: string } | undefined;
+      expect(replayedStep).toEqual({ status: "unknown" });
+      const previousProjection = (await pglite
+        .prepare(
+          `SELECT thread_projection_pending FROM agent_runs WHERE id = ?`,
+        )
+        .get(previous!.runId!)) as { thread_projection_pending: boolean };
+      expect(previousProjection.thread_projection_pending).toBe(false);
+    } finally {
+      getThreadMock.mockReset();
+      finish.mockRestore();
+      completeReceipt.mockRestore();
+      adapter.mockRestore();
+    }
+  });
+
+  it("keeps a resume retryable when its predecessor projection is deferred", async () => {
+    const runStore = await import("../agent/run-store.js");
+    const history = await import("./run-history.js");
+    const { AutomationRecoveryProjectionDeferredError } =
+      await import("./automation-recovery.js");
+    const automation = precondition("projection-deferred");
+    const historyId = await history.startAutomationRun({
+      owner: automation.resource.owner,
+      automation: automation.name,
+      path: automation.resource.path,
+    });
+    const retryProjection = vi
+      .spyOn(runStore, "retryRunThreadProjection")
+      .mockResolvedValueOnce({ state: "deferred" });
+
+    try {
+      await expect(
+        runBackgroundAutomation(
+          runOptions(automation, {
+            historyId,
+            resume: {
+              historyId,
+              threadId: "thread-projection-deferred",
+              turnId: "turn-projection-deferred",
+              previousRunId: "run-projection-deferred",
+              hardDeadlineAt: Date.now() + 60_000,
+            },
+          }),
+          standardDeps,
+        ),
+      ).rejects.toBeInstanceOf(AutomationRecoveryProjectionDeferredError);
+      expect(await history.getAutomationRun(historyId)).toMatchObject({
+        finishedAt: null,
+        status: "running",
+      });
+      expect(await countRowsWithPrefix("job-projection-deferred")).toBe(0);
+    } finally {
+      retryProjection.mockRestore();
+    }
+  });
+
   it.each([false, true])(
     "rejects an undelivered digest (successful read: %s)",
     async (readSucceeded) => {
@@ -730,20 +1972,23 @@ describe("runBackgroundAutomation — confirmed work", () => {
       vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
         async (opts) => {
           if (readSucceeded)
-            opts.send?.({
+            await opts.send?.({
               type: "tool_done",
               tool: "list-events",
               result: "[]",
             });
-          opts.send?.({
+          await opts.send?.({
             type: "tool_done",
             tool: "send-digest",
             result: "Slack connection is unavailable",
             isError: true,
             completedSideEffect: false,
           });
-          opts.send?.({ type: "text", text: "No notification was sent." });
-          opts.send?.({ type: "done" });
+          await opts.send?.({
+            type: "text",
+            text: "No notification was sent.",
+          });
+          await opts.send?.({ type: "done" });
           return {
             inputTokens: 0,
             outputTokens: 0,
@@ -867,7 +2112,10 @@ describe("default selection reaches new chats and background runs", () => {
               model: "claude-sonnet-5-5",
               appId: "calendar",
             },
-            { actionName: "manage-agent-engine", caller: "tool" },
+            {
+              actionName: "manage-agent-engine",
+              attribution: auditAttribution({ caller: "tool" }),
+            },
           ),
         ).toMatchObject({
           status: "selected",
@@ -960,6 +2208,11 @@ describe("default selection reaches new chats and background runs", () => {
 });
 
 describe("runBackgroundAutomation — background-run self-claim", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllEnvs();
+  });
+
   it.each([
     { triggerType: undefined, manual: false, timezone: "America/New_York" },
     {
@@ -1356,24 +2609,34 @@ function assistantContent() {
 
 describe("runBackgroundAutomation — thread transcript", () => {
   it("persists the prompt and tool-call turn, keeping the Job title", async () => {
+    const { getRunEventsSince } = await import("../agent/run-store.js");
     const { runAgentLoopDirectWithSoftTimeout } =
       await import("../agent/run-loop-with-resume.js");
     vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
       async (opts) => {
-        opts.send?.({ type: "text", text: "Checking Slack." });
-        opts.send?.({
+        await opts.send?.({ type: "text", text: "Checking Slack." });
+        await opts.send?.({
           type: "tool_start",
           id: "tc_1",
           tool: "poll-slack-channel",
           input: { channel: "C123" },
         });
-        opts.send?.({
+        expect(opts.beforeWrite).toEqual(expect.any(Function));
+        await opts.beforeWrite?.();
+        const persistedEvents = await getRunEventsSince(opts.runId!, 0);
+        expect(
+          persistedEvents.some(({ eventData }) => {
+            const event = JSON.parse(eventData) as { type?: string };
+            return event.type === "tool_start";
+          }),
+        ).toBe(true);
+        await opts.send?.({
           type: "tool_done",
           id: "tc_1",
           tool: "poll-slack-channel",
           result: JSON.stringify({ checked: 1 }),
         });
-        opts.send?.({
+        await opts.send?.({
           type: "tool_done",
           tool: "send-notification",
           result: "Sent",
@@ -1442,8 +2705,8 @@ describe("runBackgroundAutomation — thread transcript", () => {
       await import("../agent/run-loop-with-resume.js");
     vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
       async (opts) => {
-        opts.send?.({ type: "text", text: "Started polling." });
-        opts.send?.({ type: "auto_continue", reason: "no_progress" });
+        await opts.send?.({ type: "text", text: "Started polling." });
+        await opts.send?.({ type: "auto_continue", reason: "no_progress" });
         return {
           inputTokens: 0,
           outputTokens: 0,
@@ -1521,8 +2784,8 @@ describe("runBackgroundAutomation — thread transcript", () => {
       await import("../agent/run-loop-with-resume.js");
     vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
       async (opts) => {
-        opts.send?.({ type: "text", text: "Started polling." });
-        opts.send?.({ type: "auto_continue", reason: "no_progress" });
+        await opts.send?.({ type: "text", text: "Started polling." });
+        await opts.send?.({ type: "auto_continue", reason: "no_progress" });
         return {
           inputTokens: 0,
           outputTokens: 0,
@@ -1579,123 +2842,159 @@ describe("runBackgroundAutomation — thread transcript", () => {
     expect(captured[0].context.aiTraceId).toMatch(/^job-cut-off-digest-/);
   });
 
-  it("persists a partial turn when the hard timeout fires", async () => {
-    const { runAgentLoopDirectWithSoftTimeout } =
-      await import("../agent/run-loop-with-resume.js");
-    vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
-      async (opts) => {
-        opts.send?.({ type: "text", text: "Still working." });
-        await new Promise<void>((_resolve, reject) => {
-          const signal = opts.signal;
-          if (signal?.aborted) {
-            reject(new Error("aborted"));
-            return;
+  it.each([false, true])(
+    "persists a partial turn when the hard timeout fires (unknown write: %s)",
+    async (unknownWrite) => {
+      const { runAgentLoopDirectWithSoftTimeout } =
+        await import("../agent/run-loop-with-resume.js");
+      let resolveTextPersisted!: () => void;
+      const textPersisted = new Promise<void>((resolve) => {
+        resolveTextPersisted = resolve;
+      });
+      vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
+        async (opts) => {
+          await opts.send({ type: "text", text: "Still working." });
+          if (unknownWrite) {
+            await opts.send({
+              type: "tool_done",
+              tool: "send-report",
+              isError: true,
+              outcomeUnknown: true,
+              result: "PRIVATE_PROVIDER_RESPONSE",
+            });
           }
-          signal?.addEventListener("abort", () => reject(new Error("aborted")));
-        });
-        return {
-          inputTokens: 0,
-          outputTokens: 0,
-          cacheReadTokens: 0,
-          cacheWriteTokens: 0,
-          model: "test-model",
-        };
-      },
-    );
-    updateThreadDataMock.mockClear();
-
-    const realSetTimeout = globalThis.setTimeout;
-    const pendingHardTimeouts: Array<() => void> = [];
-    const setTimeoutSpy = vi
-      .spyOn(globalThis, "setTimeout")
-      .mockImplementation(((
-        handler: TimerHandler,
-        delay?: number,
-        ...args: unknown[]
-      ) => {
-        if (delay === 120_000) {
-          pendingHardTimeouts.push(() => {
-            if (typeof handler === "function") handler(...args);
+          resolveTextPersisted();
+          await new Promise<void>((_resolve, reject) => {
+            const signal = opts.signal;
+            if (signal.aborted) {
+              reject(new Error("aborted"));
+              return;
+            }
+            signal.addEventListener("abort", () =>
+              reject(new Error("aborted")),
+            );
           });
-          return 0 as unknown as ReturnType<typeof setTimeout>;
-        }
-        return realSetTimeout(
-          handler as Parameters<typeof setTimeout>[0],
-          delay,
-          ...args,
-        );
-      }) as typeof setTimeout);
+          return {
+            inputTokens: 0,
+            outputTokens: 0,
+            cacheReadTokens: 0,
+            cacheWriteTokens: 0,
+            model: "test-model",
+          };
+        },
+      );
+      updateThreadDataMock.mockClear();
 
-    try {
-      const runPromise = runBackgroundAutomation(
-        {
-          automation: {
-            name: "hard-timeout-digest",
-            meta: {
-              schedule: "* * * * *",
-              enabled: true,
-              model: "test-model",
+      const realSetTimeout = globalThis.setTimeout;
+      const pendingHardTimeouts: Array<() => void> = [];
+      const setTimeoutSpy = vi
+        .spyOn(globalThis, "setTimeout")
+        .mockImplementation(((
+          handler: TimerHandler,
+          delay?: number,
+          ...args: unknown[]
+        ) => {
+          if (delay === 120_000) {
+            pendingHardTimeouts.push(() => {
+              if (typeof handler === "function") handler(...args);
+            });
+            return 0 as unknown as ReturnType<typeof setTimeout>;
+          }
+          return realSetTimeout(
+            handler as Parameters<typeof setTimeout>[0],
+            delay,
+            ...args,
+          );
+        }) as typeof setTimeout);
+
+      try {
+        const runPromise = runBackgroundAutomation(
+          {
+            automation: {
+              name: "hard-timeout-digest",
+              meta: {
+                schedule: "* * * * *",
+                enabled: true,
+                model: "test-model",
+              },
+              body: "Summarize the inbox.",
+              resource: {
+                owner: "alice@agent-native.test",
+                path: "jobs/hard-timeout-digest.md",
+              } as never,
             },
-            body: "Summarize the inbox.",
-            resource: {
-              owner: "alice@agent-native.test",
-              path: "jobs/hard-timeout-digest.md",
-            } as any,
+            ownerEmail: "alice@agent-native.test",
+            prompt: "Summarize the inbox.",
+            threadTitle: "Job: hard-timeout-digest — Aug 18, 2026",
+            runIdPrefix: "job-hard-timeout-digest",
+            usageLabel: "recurring-job:hard-timeout-digest",
+            hardTimeoutMs: 120_000,
           },
-          ownerEmail: "alice@agent-native.test",
-          prompt: "Summarize the inbox.",
-          threadTitle: "Job: hard-timeout-digest — Aug 18, 2026",
-          runIdPrefix: "job-hard-timeout-digest",
-          usageLabel: "recurring-job:hard-timeout-digest",
-          hardTimeoutMs: 120_000,
-        },
-        {
-          getActions: () => ({}),
-          getSystemPrompt: async () => "system",
-          engine: testEngine,
-        },
-      );
+          {
+            getActions: () => ({}),
+            getSystemPrompt: async () => "system",
+            engine: testEngine,
+          },
+        );
 
-      await vi.waitFor(() => {
-        expect(pendingHardTimeouts.length).toBe(1);
-      });
-      pendingHardTimeouts[0]!();
+        await vi.waitFor(() => {
+          expect(pendingHardTimeouts.length).toBe(1);
+        });
+        await textPersisted;
+        pendingHardTimeouts[0]();
 
-      await expect(runPromise).rejects.toThrow(/timed out after 2 minutes/);
-      const hardTimedOutRunId = (await pglite
-        .prepare(
-          `SELECT id FROM agent_runs WHERE id LIKE 'job-hard-timeout-digest%' ORDER BY started_at DESC LIMIT 1`,
-        )
-        .get()) as { id: string } | undefined;
-      expect(hardTimedOutRunId?.id).toBeTruthy();
-      await expect(abortReasonOf(hardTimedOutRunId!.id)).resolves.toBe(
-        "background_automation_hard_timeout",
-      );
-      expect(updateThreadDataMock).toHaveBeenCalled();
-      const [, , title] = updateThreadDataMock.mock.calls[0];
-      expect(title).toBe("Job: hard-timeout-digest — Aug 18, 2026");
-      expect(assistantMessage().status).toEqual({
-        type: "incomplete",
-        reason: "error",
-      });
-      expect(assistantMessage().metadata?.custom?.continued).toBeUndefined();
-      expect(assistantMessage().metadata?.custom?.runError).toMatchObject({
-        errorCode: "background_automation_hard_timeout",
-      });
-      expect(assistantContent()).toEqual(
-        expect.arrayContaining([
-          expect.objectContaining({
-            type: "text",
-            text: expect.stringMatching(
-              /Still working\.[\s\S]*timed out after 2 minutes/,
-            ),
-          }),
-        ]),
-      );
-    } finally {
-      setTimeoutSpy.mockRestore();
-    }
-  });
+        await expect(runPromise).rejects.toMatchObject({
+          errorCode: unknownWrite
+            ? "write_tool_outcome_unknown"
+            : "background_automation_hard_timeout",
+          message: expect.stringContaining(
+            unknownWrite
+              ? "An action may already have applied."
+              : "timed out after 2 minutes",
+          ),
+        });
+        const hardTimedOutRunId = (await pglite
+          .prepare(
+            `SELECT id FROM agent_runs WHERE id LIKE 'job-hard-timeout-digest%' ORDER BY started_at DESC LIMIT 1`,
+          )
+          .get()) as { id: string } | undefined;
+        expect(hardTimedOutRunId?.id).toBeTruthy();
+        await expect(abortReasonOf(hardTimedOutRunId?.id ?? "")).resolves.toBe(
+          "background_automation_hard_timeout",
+        );
+        expect(updateThreadDataMock).toHaveBeenCalled();
+        const [, , title] = updateThreadDataMock.mock.calls[0];
+        expect(title).toBe("Job: hard-timeout-digest — Aug 18, 2026");
+        expect(assistantMessage().status).toEqual({
+          type: "incomplete",
+          reason: "error",
+        });
+        expect(assistantMessage().metadata?.custom?.continued).toBeUndefined();
+        expect(assistantMessage().metadata?.custom?.runError).toMatchObject({
+          errorCode: unknownWrite
+            ? "write_tool_outcome_unknown"
+            : "background_automation_hard_timeout",
+        });
+        expect(assistantContent()).toEqual(
+          expect.arrayContaining([
+            expect.objectContaining({
+              type: "text",
+              text: expect.stringMatching(
+                unknownWrite
+                  ? /Still working\.[\s\S]*I stopped before running a write action again because an earlier attempt may have already saved changes and I could not confirm the result\. Check what was saved before retrying\./
+                  : /Still working\.[\s\S]*timed out after 2 minutes/,
+              ),
+            }),
+          ]),
+        );
+        expect(JSON.stringify(assistantContent())).not.toContain(
+          "PRIVATE_PROVIDER_RESPONSE",
+        );
+      } finally {
+        setTimeoutSpy.mockRestore();
+      }
+    },
+  );
 });
 
 // Every test above supplies `deps.engine`, which is what let the credential
@@ -1824,6 +3123,10 @@ function runOptions(
     threadTitle: `Job: ${automation.name}`,
     runIdPrefix: `job-${automation.name}`,
     usageLabel: `recurring-job:${automation.name}`,
+    actionAutomation: {
+      triggerId: automation.resource.id,
+      triggerName: automation.name,
+    },
     ...overrides,
   };
 }
@@ -1833,6 +3136,31 @@ const standardDeps = {
   getSystemPrompt: async () => "system",
   engine: testEngine,
 };
+
+async function persistedRunEventsForTest(threadId: string, turnId: string) {
+  const runStore = await import("../agent/run-store.js");
+  await runStore.ensureRunTables();
+  const { rows } = await pglite.query(
+    `SELECT e.run_id AS "runId", e.seq AS seq, e.event_data AS "eventData"
+     FROM agent_run_events e
+     JOIN agent_runs r ON r.id = e.run_id
+     WHERE r.thread_id = $1
+       AND COALESCE(r.turn_id, r.id) = $2
+     ORDER BY e.event_at ASC, e.seq ASC, r.id ASC`,
+    [threadId, turnId],
+  );
+  return (
+    rows as Array<{
+      runId: string;
+      seq: number | string;
+      eventData: string;
+    }>
+  ).map(({ runId, seq, eventData }) => ({
+    runId,
+    seq: Number(seq),
+    event: JSON.parse(eventData),
+  }));
+}
 
 describe("runBackgroundAutomation — preconditions fail before any thread or run exists", () => {
   async function usableCheck() {
@@ -1874,11 +3202,14 @@ describe("runBackgroundAutomation — preconditions fail before any thread or ru
 
   async function seedOrg(members: Array<[email: string, role: string]>) {
     await pglite.exec(`
-      CREATE TABLE IF NOT EXISTS "user" (id TEXT PRIMARY KEY, email TEXT UNIQUE);
-      INSERT INTO "user" (id, email) VALUES ('u-alice', 'alice@agent-native.test')
+      CREATE TABLE IF NOT EXISTS "user" (
+      id TEXT PRIMARY KEY, name TEXT, email TEXT UNIQUE,
+      created_at TIMESTAMPTZ, updated_at TIMESTAMPTZ
+    );
+      INSERT INTO "user" (id, name, email, created_at, updated_at) VALUES ('u-alice', 'u-alice', 'alice@agent-native.test', now(), now())
         ON CONFLICT DO NOTHING;
       CREATE TABLE IF NOT EXISTS org_members (
-        org_id TEXT NOT NULL, email TEXT NOT NULL, role TEXT NOT NULL,
+        id TEXT, joined_at BIGINT, org_id TEXT NOT NULL, email TEXT NOT NULL, role TEXT NOT NULL,
         federation_removal_pending_at BIGINT
       );
       DELETE FROM org_members;
@@ -1886,9 +3217,9 @@ describe("runBackgroundAutomation — preconditions fail before any thread or ru
     for (const [email, role] of members) {
       await pglite
         .prepare(
-          `INSERT INTO org_members (org_id, email, role) VALUES ('acme', ?, ?)`,
+          `INSERT INTO org_members (id, org_id, email, role, joined_at) VALUES (?, 'acme', ?, ?, 0)`,
         )
-        .run(email, role);
+        .run(`acme:${email}`, email, role);
     }
   }
 
@@ -1917,6 +3248,387 @@ describe("runBackgroundAutomation — preconditions fail before any thread or ru
       .get(name)) as { notification_email: string | null };
     return history.notification_email;
   }
+
+  function untrackedAccountReads() {
+    const execute = rawClient.execute.getMockImplementation();
+    if (!execute) throw new Error("Missing fixture executor");
+    rawClient.execute.mockImplementation(async (input) => {
+      if (typeof input !== "string" && input.sql.includes('FROM "user"'))
+        return { rows: [], rowsAffected: 0 };
+      return execute(input);
+    });
+    return () => rawClient.execute.mockImplementation(execute);
+  }
+
+  it.each([true, false])(
+    "alerts an admin for an untracked creator with current membership=%s",
+    async (isMember) => {
+      await seedOrg([
+        ["bob@agent-native.test", "owner"],
+        ...(isMember
+          ? [["alice@agent-native.test", "member"] as [string, string]]
+          : []),
+      ]);
+      const restoreAccounts = untrackedAccountReads();
+      try {
+        expect(await orgJobAlertRecipient(`untracked-admin-${isMember}`)).toBe(
+          "bob@agent-native.test",
+        );
+      } finally {
+        restoreAccounts();
+      }
+    },
+  );
+
+  it.each([
+    { surface: "validation", isMember: true },
+    { surface: "validation", isMember: false },
+    { surface: "scheduled", isMember: true },
+    { surface: "scheduled", isMember: false },
+    { surface: "trigger", isMember: true },
+    { surface: "trigger", isMember: false },
+  ] as const)(
+    "keeps untracked creator execution blocked and retryable in $surface with membership=$isMember",
+    async ({ surface, isMember }) => {
+      await seedOrg(isMember ? [["alice@agent-native.test", "member"]] : []);
+      const restoreAccounts = untrackedAccountReads();
+      const automation = precondition(`untracked-${surface}`, {
+        createdBy: "alice@agent-native.test",
+        orgId: "acme",
+        runAs: "creator",
+        ...(surface === "trigger" ? { triggerType: "schedule" } : {}),
+      });
+      automation.resource.owner = "__organization__:acme";
+      try {
+        const result =
+          surface === "validation"
+            ? await validateAutomationRunIdentity(
+                "alice@agent-native.test",
+                "acme",
+              )
+            : await resolveBackgroundAutomationIdentity(automation);
+        expect(result).toMatchObject({ ok: false, code: "owner_unverifiable" });
+      } finally {
+        restoreAccounts();
+      }
+    },
+  );
+
+  it.each(["validation", "scheduled", "trigger"] as const)(
+    "classifies actual lookup failures through %s",
+    async (surface) => {
+      await seedOrg([["alice@agent-native.test", "member"]]);
+      const automation = precondition(`identity-${surface}`, {
+        createdBy: "alice@agent-native.test",
+        orgId: "acme",
+        runAs: "creator",
+        ...(surface === "trigger" ? { triggerType: "schedule" } : {}),
+      });
+      automation.resource.owner = "__organization__:acme";
+      const execute = rawClient.execute.getMockImplementation();
+      if (!execute) throw new Error("Missing fixture executor");
+      try {
+        for (const stage of ["account", "membership"] as const) {
+          for (const code of [
+            "57014",
+            "ECONNREFUSED",
+            "EAI_AGAIN",
+            "CONNECT_TIMEOUT",
+            "ETIMEDOUT",
+            "42501",
+            "42P01",
+            undefined,
+          ]) {
+            const cause = Object.assign(
+              new Error("Fake private identity diagnostics"),
+              { code },
+            );
+            rawClient.execute.mockImplementation(async (input) => {
+              if (
+                typeof input !== "string" &&
+                input.sql.includes(
+                  stage === "account" ? 'FROM "user"' : "FROM org_members",
+                )
+              )
+                throw cause;
+              return execute(input);
+            });
+            const result =
+              surface === "validation"
+                ? await validateAutomationRunIdentity(
+                    "alice@agent-native.test",
+                    "acme",
+                  )
+                : await resolveBackgroundAutomationIdentity(automation);
+            expect(result).toMatchObject({
+              ok: false,
+              code:
+                code !== "42501" && code !== "42P01" && code !== undefined
+                  ? "owner_unverifiable"
+                  : "config_invalid",
+              cause,
+            });
+            expect(JSON.stringify(result)).not.toContain(cause.message);
+          }
+        }
+      } finally {
+        rawClient.execute.mockImplementation(execute);
+      }
+    },
+  );
+
+  it.each([
+    {
+      deniedAt: "membership",
+      transient: false,
+      nonError: false,
+      accountUntracked: false,
+    },
+    {
+      deniedAt: "admin",
+      transient: false,
+      nonError: false,
+      accountUntracked: false,
+    },
+    {
+      deniedAt: "admin",
+      transient: false,
+      nonError: true,
+      accountUntracked: false,
+    },
+    {
+      deniedAt: "membership",
+      transient: true,
+      nonError: false,
+      accountUntracked: false,
+    },
+    {
+      deniedAt: "admin",
+      transient: true,
+      nonError: false,
+      accountUntracked: false,
+    },
+    {
+      deniedAt: "membership",
+      transient: true,
+      nonError: false,
+      accountUntracked: true,
+    },
+    {
+      deniedAt: "membership",
+      transient: false,
+      nonError: false,
+      accountUntracked: true,
+    },
+  ])(
+    "records a safe failed $deniedAt lookup with transient=$transient and nonError=$nonError",
+    async ({ deniedAt, transient, nonError, accountUntracked }) => {
+      await seedOrg([["bob@agent-native.test", "owner"]]);
+      const { ensureTable } = await import("./run-history.js");
+      await ensureTable();
+      const { runAgentLoopDirectWithSoftTimeout } =
+        await import("../agent/run-loop-with-resume.js");
+      const name = `recipient-denied-${deniedAt}-${transient}-${nonError}-${accountUntracked}`;
+      const automation = precondition(name, {
+        runAs: "shared",
+        orgId: "acme",
+        createdBy: "alice@agent-native.test",
+      });
+      automation.resource.owner = "__organization__:acme";
+      const diagnostic = `fake-private-${deniedAt}-diagnostic`;
+      const denied = nonError
+        ? diagnostic
+        : Object.assign(new Error(diagnostic), {
+            code: transient ? "57014" : "42501",
+          });
+      const execute = rawClient.execute.getMockImplementation()!;
+      const queries: string[] = [];
+      rawClient.execute.mockImplementation(async (input) => {
+        if (
+          accountUntracked &&
+          typeof input !== "string" &&
+          input.sql.includes('FROM "user"')
+        )
+          return { rows: [], rowsAffected: 0 };
+        if (typeof input !== "string" && /FROM org_members/.test(input.sql)) {
+          queries.push(input.sql);
+          if (
+            deniedAt === "membership" ||
+            input.sql.includes("role IN ('owner', 'admin')")
+          )
+            throw denied;
+        }
+        return execute(input);
+      });
+      createThreadMock.mockClear();
+      vi.mocked(resolveOwnerEngineApiKey).mockClear();
+      vi.mocked(runAgentLoopDirectWithSoftTimeout).mockClear();
+      const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+      try {
+        const result = await runBackgroundAutomation(
+          runOptions(automation, {
+            ownerEmail: "__organization__:acme",
+            orgId: "acme",
+          }),
+          { ...standardDeps, appId: "calendar" },
+        ).then(
+          () => ({ error: undefined }),
+          (error: unknown) => ({ error }),
+        );
+        const history = await pglite
+          .prepare(
+            `SELECT owner, scope, org_id, app_id, path, status, error, error_code,
+                  notification_email, run_id, thread_id, started_at, finished_at
+           FROM automation_runs WHERE automation = ?`,
+          )
+          .all(name);
+        expect(history).toHaveLength(1);
+        const errorCode = transient
+          ? "automation_recipient_lookup_unavailable"
+          : deniedAt === "membership"
+            ? "config_invalid"
+            : "automation_notification_recipient_unavailable";
+        expect(history[0]).toMatchObject({
+          owner: "__organization__:acme",
+          scope: "organization",
+          org_id: "acme",
+          app_id: "calendar",
+          path: `jobs/${name}.md`,
+          status: "error",
+          error_code: errorCode,
+          error:
+            deniedAt === "membership"
+              ? 'could not verify membership in org "acme"'
+              : `Could not resolve the alert recipient for automation "${name}" in org "acme"`,
+          notification_email: null,
+          run_id: null,
+          thread_id: null,
+          started_at: expect.any(Number),
+          finished_at: expect.any(Number),
+        });
+        expect(Number(history[0].finished_at)).toBeGreaterThanOrEqual(
+          Number(history[0].started_at),
+        );
+        expect(result.error).toMatchObject({ errorCode, cause: denied });
+        expect((result.error as Error).cause).toBe(denied);
+        expect((result.error as Error).message).not.toContain(diagnostic);
+        expect(JSON.stringify(history[0])).not.toContain(diagnostic);
+        const failure = classifyAutomationFailure(result.error);
+        const now = new Date("2026-10-27T12:00:00Z");
+        const paused = applyAutomationFailure(
+          {
+            enabled: true,
+            lastErrorCode: errorCode,
+            consecutiveFailures: RUNTIME_PAUSE_AFTER - 1,
+          },
+          failure,
+          now,
+        );
+        expect(paused.pause).toBe(true);
+        expect(
+          isTransientPauseProbeDue(
+            {
+              pausedReason: errorCode,
+              pausedAt: now.toISOString(),
+              consecutiveFailures: RUNTIME_PAUSE_AFTER,
+            },
+            new Date("2026-10-28T12:00:00Z"),
+          ),
+        ).toBe(transient);
+        expect(
+          errors.mock.calls.some((call) => call.includes(result.error)),
+        ).toBe(true);
+        expect(createThreadMock).not.toHaveBeenCalled();
+        expect(resolveOwnerEngineApiKey).not.toHaveBeenCalled();
+        expect(runAgentLoopDirectWithSoftTimeout).not.toHaveBeenCalled();
+        await expect(countRowsWithPrefix(`job-${name}`)).resolves.toBe(0);
+        if (deniedAt === "membership") {
+          expect(queries).toHaveLength(1);
+        }
+      } finally {
+        rawClient.execute.mockImplementation(execute);
+        errors.mockRestore();
+      }
+    },
+  );
+
+  it.each(["start", "finish"] as const)(
+    "stops after recipient denial even when history %s fails",
+    async (failedWrite) => {
+      await seedOrg([["bob@agent-native.test", "owner"]]);
+      const history = await import("./run-history.js");
+      await history.ensureTable();
+      const { runAgentLoopDirectWithSoftTimeout } =
+        await import("../agent/run-loop-with-resume.js");
+      const name = `recipient-denied-history-${failedWrite}`;
+      const automation = precondition(name, {
+        runAs: "shared",
+        orgId: "acme",
+        createdBy: "alice@agent-native.test",
+      });
+      automation.resource.owner = "__organization__:acme";
+      const denied = Object.assign(
+        new Error("permission denied for table org_members"),
+        { code: "42501" },
+      );
+      const historyFailure = new Error("history persistence unavailable");
+      const execute = rawClient.execute.getMockImplementation()!;
+      rawClient.execute.mockImplementation(async (input) => {
+        if (typeof input !== "string" && /FROM org_members/.test(input.sql))
+          throw denied;
+        return execute(input);
+      });
+      const write =
+        failedWrite === "start"
+          ? vi
+              .spyOn(history, "startAutomationRun")
+              .mockRejectedValue(historyFailure)
+          : vi
+              .spyOn(history, "finishAutomationRun")
+              .mockRejectedValue(historyFailure);
+      const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+      createThreadMock.mockClear();
+      vi.mocked(resolveOwnerEngineApiKey).mockClear();
+      vi.mocked(runAgentLoopDirectWithSoftTimeout).mockClear();
+      try {
+        const error = await runBackgroundAutomation(
+          runOptions(automation, {
+            ownerEmail: "__organization__:acme",
+            orgId: "acme",
+          }),
+          standardDeps,
+        ).then(
+          () => undefined,
+          (error: unknown) => error,
+        );
+        expect(createThreadMock).not.toHaveBeenCalled();
+        expect(resolveOwnerEngineApiKey).not.toHaveBeenCalled();
+        expect(runAgentLoopDirectWithSoftTimeout).not.toHaveBeenCalled();
+        expect(error).toBeInstanceOf(
+          (await import("./background-automation-runner.js"))
+            .BackgroundAutomationRunError,
+        );
+        expect(error).toMatchObject({
+          errorCode: "config_invalid",
+        });
+        expect((error as Error).message).not.toContain(denied.message);
+        expect((error as Error).message).not.toContain(historyFailure.message);
+        expect((error as Error).cause).toBeInstanceOf(AggregateError);
+        expect(((error as Error).cause as AggregateError).errors).toEqual([
+          expect.objectContaining({
+            errorCode: "config_invalid",
+            cause: denied,
+          }),
+          historyFailure,
+        ]);
+        await expect(countRowsWithPrefix(`job-${name}`)).resolves.toBe(0);
+      } finally {
+        rawClient.execute.mockImplementation(execute);
+        write.mockRestore();
+        errors.mockRestore();
+      }
+    },
+  );
 
   it("alerts an org owner, not a creator who has left the organization", async () => {
     await seedOrg([["bob@agent-native.test", "owner"]]);
@@ -2198,6 +3910,115 @@ describe("runBackgroundAutomation — a failed run reports its own cause", () =>
     });
   });
 
+  it("keeps an organization run's usage with its organization when another org's key paid", async () => {
+    const { runAgentLoopDirectWithSoftTimeout } =
+      await import("../agent/run-loop-with-resume.js");
+    const { tagEngineCredentialOrg } =
+      await import("../agent/engine/credential-owner.js");
+    await pglite.exec(`
+      CREATE TABLE IF NOT EXISTS org_members (
+        id TEXT,
+        joined_at BIGINT,
+        org_id TEXT NOT NULL,
+        email TEXT NOT NULL,
+        role TEXT NOT NULL,
+        federation_removal_pending_at BIGINT
+      )
+    `);
+    await pglite
+      .prepare(
+        "INSERT INTO org_members (id, org_id, email, role, joined_at) VALUES (?, 'acme', 'alice@agent-native.test', 'member', 0) ON CONFLICT DO NOTHING",
+      )
+      .run("acme:vault-key-usage:alice@agent-native.test");
+    const automation = precondition("vault-key-usage", { orgId: "acme" });
+    automation.resource.owner = "__organization__:acme";
+    vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
+      async (opts) => {
+        opts.send({
+          type: "tool_done",
+          tool: "send-notification",
+          result: "Sent",
+          completedSideEffect: true,
+        });
+        return {
+          inputTokens: 19,
+          outputTokens: 7,
+          cacheReadTokens: 0,
+          cacheWriteTokens: 0,
+          engineName: "test",
+          model: "test-model",
+        };
+      },
+    );
+    // A key from the deployment's designated vault org is tagged with that org.
+    const vaultKeyEngine = { ...testEngine };
+    tagEngineCredentialOrg(vaultKeyEngine, "vault-org");
+
+    await runBackgroundAutomation(runOptions(automation, { orgId: "acme" }), {
+      ...standardDeps,
+      engine: vaultKeyEngine,
+    });
+
+    const recorded = await pglite
+      .prepare(`SELECT org_id FROM token_usage WHERE label = ?`)
+      .get("recurring-job:vault-key-usage");
+    expect(recorded).toEqual({ org_id: "acme" });
+  });
+
+  it.each([
+    { paidBy: "acme", expected: "acme" },
+    { paidBy: "vault-org", expected: null },
+  ])(
+    "saves a personal run's usage under $expected when $paidBy's key paid",
+    async ({ paidBy, expected }) => {
+      const { runAgentLoopDirectWithSoftTimeout } =
+        await import("../agent/run-loop-with-resume.js");
+      const { tagEngineCredentialOrg } =
+        await import("../agent/engine/credential-owner.js");
+      const name = `personal-usage-${paidBy}`;
+      const automation = precondition(name);
+      vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
+        async (opts) => {
+          opts.send({
+            type: "tool_done",
+            tool: "send-notification",
+            result: "Sent",
+            completedSideEffect: true,
+          });
+          return {
+            inputTokens: 19,
+            outputTokens: 7,
+            cacheReadTokens: 0,
+            cacheWriteTokens: 0,
+            engineName: "test",
+            model: "test-model",
+          };
+        },
+      );
+      const paidEngine = { ...testEngine };
+      tagEngineCredentialOrg(paidEngine, paidBy);
+
+      // The creator's org is acme; the run itself stays personal.
+      await runBackgroundAutomation(
+        runOptions(automation, {
+          requestContext: {
+            orgScope: "personal",
+            providerKeyOrg: {
+              orgId: "acme",
+              userEmail: "alice@agent-native.test",
+            },
+          },
+        }),
+        { ...standardDeps, engine: paidEngine },
+      );
+
+      const recorded = await pglite
+        .prepare(`SELECT org_id FROM token_usage WHERE label = ?`)
+        .get(`recurring-job:${name}`);
+      expect(recorded).toEqual({ org_id: expected });
+    },
+  );
+
   it("records usage accumulated before a later continuation fails", async () => {
     const { runAgentLoopDirectWithSoftTimeout } =
       await import("../agent/run-loop-with-resume.js");
@@ -2242,7 +4063,14 @@ describe("runBackgroundAutomation — a failed run reports its own cause", () =>
     });
   });
 
-  it.each(["journal", "delivery evidence", "thread", "transcript", "claim"])(
+  it.each([
+    "journal",
+    "delivery evidence",
+    "thread",
+    "transcript",
+    "claim",
+    "projection",
+  ])(
     "keeps unfinished history retryable after a temporary %s storage failure",
     async (failureAt) => {
       const store = await import("../agent/run-store.js");
@@ -2301,7 +4129,10 @@ describe("runBackgroundAutomation — a failed run reports its own cause", () =>
       ];
       const journal = vi
         .spyOn(store, "getCurrentTurnRunEventsForThread")
-        .mockResolvedValue(receipt);
+        .mockImplementation(async (journalThreadId, journalTurnId) => [
+          ...receipt.map((entry) => ({ runId: "prior", ...entry })),
+          ...(await persistedRunEventsForTest(journalThreadId, journalTurnId)),
+        ]);
       const ref = vi
         .spyOn(store, "getRunTurnRef")
         .mockResolvedValue({ threadId, turnId });
@@ -2313,6 +4144,7 @@ describe("runBackgroundAutomation — a failed run reports its own cause", () =>
           new Error("evidence database temporarily unavailable"),
         );
       const finish = vi.spyOn(history, "finishAutomationRun");
+      const projection = vi.spyOn(store, "retryRunThreadProjection");
       const claim = vi
         .spyOn(store, "tryClaimRunSlot")
         .mockImplementation(async (id, runId, _staleMs, options) => {
@@ -2326,6 +4158,10 @@ describe("runBackgroundAutomation — a failed run reports its own cause", () =>
       if (failureAt === "journal")
         journal.mockRejectedValueOnce(
           new Error("journal database temporarily unavailable"),
+        );
+      else if (failureAt === "projection")
+        projection.mockRejectedValueOnce(
+          new Error("projection database temporarily unavailable"),
         );
       else if (failureAt === "delivery evidence")
         getSystemPrompt.mockRejectedValueOnce(
@@ -2391,7 +4227,7 @@ describe("runBackgroundAutomation — a failed run reports its own cause", () =>
         vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
           async (opts) => {
             expect(JSON.stringify(opts.messages)).toContain("Delivered");
-            opts.send?.({
+            await opts.send?.({
               type: "tool_done",
               tool: "open-ticket",
               result: "Created",
@@ -2421,6 +4257,7 @@ describe("runBackgroundAutomation — a failed run reports its own cause", () =>
         journal.mockRestore();
         ref.mockRestore();
         evidence.mockRestore();
+        projection.mockRestore();
         finish.mockRestore();
         claim.mockRestore();
         getThreadMock.mockReset();
@@ -2472,6 +4309,106 @@ describe("runBackgroundAutomation — a failed run reports its own cause", () =>
       attach.mockRestore();
     }
   });
+
+  it.each([
+    ["invalid JSON", "not valid JSON"],
+    ["non-array messages", JSON.stringify({ messages: "corrupt" })],
+    [
+      "malformed message before the valid prompt",
+      JSON.stringify({
+        messages: [
+          { message: { role: "assistant", content: "lost" } },
+          {
+            message: {
+              id: "current-prompt",
+              role: "user",
+              content: [{ type: "text", text: "Continue" }],
+            },
+          },
+        ],
+      }),
+    ],
+  ])(
+    "records an outcome when a resumed predecessor has corrupt projected thread data (%s)",
+    async (_description, threadData) => {
+      const runStore = await import("../agent/run-store.js");
+      const history = await import("./run-history.js");
+      const { runAgentLoopDirectWithSoftTimeout } =
+        await import("../agent/run-loop-with-resume.js");
+      const automation = precondition("corrupt-predecessor-projection");
+      const threadId = `thread-corrupt-projection-${Date.now()}`;
+      const turnId = `turn-corrupt-projection-${Date.now()}`;
+      const previousRunId = `run-corrupt-projection-${Date.now()}`;
+      const historyId = await history.startAutomationRun({
+        owner: automation.resource.owner,
+        automation: automation.name,
+        path: automation.resource.path,
+        runId: previousRunId,
+        threadId,
+      });
+      await runStore.insertRun(previousRunId, threadId, turnId);
+      await runStore.insertRunEvent(
+        previousRunId,
+        0,
+        JSON.stringify({ type: "text", text: "Persisted assistant output" }),
+      );
+      await pglite
+        .prepare(
+          `UPDATE agent_runs
+         SET status = 'completed', completed_at = ?, thread_projection_pending = TRUE
+         WHERE id = ?`,
+        )
+        .run(Date.now(), previousRunId);
+      getThreadMock.mockResolvedValueOnce({
+        id: threadId,
+        title: "Interrupted",
+        preview: "",
+        messageCount: 1,
+        threadData,
+      });
+      vi.mocked(runAgentLoopDirectWithSoftTimeout).mockClear();
+
+      await expect(
+        runBackgroundAutomation(
+          runOptions(automation, {
+            historyId,
+            resume: {
+              historyId,
+              threadId,
+              turnId,
+              previousRunId,
+              hardDeadlineAt: Date.now() + 60_000,
+            },
+          }),
+          standardDeps,
+        ),
+      ).rejects.toMatchObject({ errorCode: "tool_call_journal_unreadable" });
+
+      expect(await history.getAutomationRun(historyId)).toMatchObject({
+        runId: previousRunId,
+        status: "error",
+        finishedAt: expect.any(Number),
+        errorCode: "tool_call_journal_unreadable",
+      });
+      const marker = (await pglite
+        .prepare(
+          `SELECT thread_projection_pending, thread_projection_retry_order,
+                  thread_projection_error_code
+         FROM agent_runs WHERE id = ?`,
+        )
+        .get(previousRunId)) as {
+        thread_projection_pending: boolean;
+        thread_projection_retry_order: number | null;
+        thread_projection_error_code: string | null;
+      };
+      expect(marker.thread_projection_pending).toBe(true);
+      expect(marker.thread_projection_retry_order).toBeNull();
+      expect(marker.thread_projection_error_code).toBe(
+        "tool_call_journal_unreadable",
+      );
+      expect(runAgentLoopDirectWithSoftTimeout).not.toHaveBeenCalled();
+    },
+  );
 
   it.each([
     "reassigned",
@@ -2656,7 +4593,7 @@ describe("runBackgroundAutomation — a failed run reports its own cause", () =>
     });
     const journal = vi
       .spyOn(runStore, "getCurrentTurnRunEventsForThread")
-      .mockResolvedValue([]);
+      .mockImplementation(persistedRunEventsForTest);
     const claim = vi
       .spyOn(runStore, "tryClaimRunSlot")
       .mockImplementation(
@@ -2830,6 +4767,55 @@ describe("runBackgroundAutomation — a failed run reports its own cause", () =>
     });
   });
 
+  it("settles and records a failure when the execution lease cannot be claimed", async () => {
+    const runStore = await import("../agent/run-store.js");
+    const history = await import("./run-history.js");
+    const { runAgentLoopDirectWithSoftTimeout } =
+      await import("../agent/run-loop-with-resume.js");
+    const automation = precondition("execution-lease-claim-failure");
+    const historyId = await history.startAutomationRun({
+      owner: automation.resource.owner,
+      automation: automation.name,
+      path: automation.resource.path,
+    });
+    const claim = vi
+      .spyOn(runStore, "claimTurnExecutionLease")
+      .mockRejectedValueOnce(new Error("lease store unavailable"));
+    vi.mocked(runAgentLoopDirectWithSoftTimeout).mockClear();
+
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+    const timeoutPromise = new Promise<{ state: "timeout" }>((resolve) => {
+      timeout = setTimeout(() => resolve({ state: "timeout" }), 10_000);
+    });
+    try {
+      const result = await Promise.race([
+        runBackgroundAutomation(
+          runOptions(automation, { historyId, hardTimeoutMs: 100 }),
+          standardDeps,
+        ).then(
+          () => ({ state: "resolved" as const }),
+          (error) => ({ state: "rejected" as const, error }),
+        ),
+        timeoutPromise,
+      ]);
+
+      expect(result.state).toBe("rejected");
+      if (result.state !== "rejected")
+        throw new Error("The automation did not settle after lease failure.");
+      expect(result.error).toMatchObject({
+        errorCode: "aborted_execution-lease-claim-failed",
+      });
+      expect(runAgentLoopDirectWithSoftTimeout).not.toHaveBeenCalled();
+      expect(await history.getAutomationRun(historyId)).toMatchObject({
+        status: "error",
+        errorCode: "aborted_execution-lease-claim-failed",
+      });
+    } finally {
+      if (timeout) clearTimeout(timeout);
+      claim.mockRestore();
+    }
+  });
+
   it("settles an expired recovery deadline with its previous worker's journal evidence", async () => {
     const runStore = await import("../agent/run-store.js");
     const history = await import("./run-history.js");
@@ -2985,14 +4971,14 @@ describe("runBackgroundAutomation — a failed run reports its own cause", () =>
       await import("../agent/run-loop-with-resume.js");
     vi.mocked(runAgentLoopDirectWithSoftTimeout).mockImplementationOnce(
       async (opts) => {
-        opts.send?.({
+        await opts.send?.({
           type: "tool_done",
           id: "tc_1",
           tool: "provider-api-request",
           result: "hubspot requires an available workspace connection.",
           isError: true,
         });
-        opts.send?.({
+        await opts.send?.({
           type: "connection_required",
           requestId: "request-1",
           provider: "hubspot",

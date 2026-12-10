@@ -1,7 +1,7 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CodeLayerNode, CodeLayerTreeNode } from "@shared/code-layer";
 import { applyVisualEdit, buildCodeLayerProjection } from "@shared/code-layer";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 import type * as Y from "yjs";
 
 import { trace } from "@/components/design/design-trace";
@@ -21,8 +21,10 @@ import {
   captureContentUndoStackTop,
   captureYjsUndoStackTop,
   type ContentHistoryEntry,
+  type ContentHistoryChange,
   type ContentHistorySelectionAfterMap,
   stampContentHistorySelectionAfter,
+  stampLocalContentHistorySelectionAfter,
   stampYjsUndoSelection,
   stampYjsUndoSelectionAfter,
   type YjsUndoSelectionSnapshot,
@@ -39,7 +41,7 @@ import {
 export interface GroupSelectionArgs {
   applyLinkedComponentEdit?: ApplyLinkedComponentEdit;
   activeBreakpointWidthState: number | undefined;
-  activeFile: DesignFile;
+  activeFile: DesignFile | undefined;
   applyLocalContentUpdate: (
     nextContent: string,
     options?: {
@@ -69,6 +71,7 @@ export interface GroupSelectionArgs {
   >;
   contentHistorySelectionAfterRef: RefObject<ContentHistorySelectionAfterMap>;
   contentUndoStackRef: RefObject<ContentHistoryEntry[]>;
+  localContentUndoStackRef: RefObject<ContentHistoryChange[]>;
   boardFileId: string | undefined;
   files: DesignFile[];
   getFreshActiveContent: () => string;
@@ -98,6 +101,7 @@ export function runGroupSelection({
   codeLayerOwnerByNodeIdRef,
   contentHistorySelectionAfterRef,
   contentUndoStackRef,
+  localContentUndoStackRef,
   boardFileId,
   files,
   getFreshActiveContent,
@@ -111,32 +115,37 @@ export function runGroupSelection({
 }: GroupSelectionArgs) {
   trace("structure", "group", { layers: selectedLayerIdsState.length });
   if (!canEditDesign || !activeFile) return;
-  const selectedRuntimeLayerIds = selectedLayerIdsState.filter(
-    (layerId) => codeLayerOwnerByNodeIdRef.current.get(layerId)?.runtimeOnly,
+  const fileIds = new Set(files.map((file) => file.id));
+  const nodeIds = selectedLayerIdsState.filter(
+    (id) => !id.startsWith("__") && !fileIds.has(id),
   );
-  if (selectedRuntimeLayerIds.length > 0) {
-    sendRuntimeLayerSemanticHandoff("group", selectedRuntimeLayerIds);
+  if (nodeIds.length === 0) return;
+  const owners = nodeIds.map((id) => codeLayerOwnerByNodeIdRef.current.get(id));
+  if (owners.some((owner) => owner && owner.fileId !== activeFile.id)) return;
+  if (owners.some((owner) => owner?.runtimeOnly)) {
+    if (owners.every((owner) => owner?.runtimeOnly)) {
+      sendRuntimeLayerSemanticHandoff("group", nodeIds);
+    }
     return;
   }
   const baseContent = getFreshActiveContent();
   const source = { kind: "design-file" as const, fileId: activeFile.id };
-  const fileIds = new Set(files.map((f) => f.id));
   const baseProjection = buildCodeLayerProjection(baseContent, { source });
   const activeNodeIdSet = buildActiveFileNodeIdSet(baseProjection);
-  const nodeIds = selectedLayerIdsState.filter(
-    (id) => !id.startsWith("__") && !fileIds.has(id) && activeNodeIdSet.has(id),
-  );
-  if (nodeIds.length === 0) return;
+  if (!nodeIds.every((id) => activeNodeIdSet.has(id))) return;
   const activeIframeId =
     activeBreakpointWidthState !== undefined
       ? getBreakpointIframeId(activeFile.id, activeBreakpointWidthState)
       : activeFile.id;
-  const sizeHints = collectLiveSizeHints(
+  const { hints: sizeHints, unmeasured } = collectLiveSizeHints(
     nodeIds,
     baseProjection,
     activeIframeId,
     boardFileId,
   );
+  if (unmeasured.length > 0) {
+    trace("structure", "group-unmeasured", { unmeasured });
+  }
   const wrapIntent = {
     kind: "wrapNodes" as const,
     targetIds: nodeIds,
@@ -154,14 +163,15 @@ export function runGroupSelection({
     return;
   const patch = applyVisualEdit(baseContent, wrapIntent, { source });
   if (patch.result.status !== "applied") {
-    toast.error(
-      codeLayerPatchMessage(
+    toast.add({
+      type: "error",
+      title: codeLayerPatchMessage(
         patch.result.message,
         t("designEditor.toasts.layerMoveFailed"),
         t,
       ),
-      { duration: 4000 },
-    );
+      timeout: 4000,
+    });
     return;
   }
   const nextContent = patch.content;
@@ -183,6 +193,10 @@ export function runGroupSelection({
   const contentUndoStackTopBeforeGroup = captureContentUndoStackTop(
     contentUndoStackRef.current,
   );
+  const localContentUndoStackTopBeforeGroup =
+    localContentUndoStackRef.current[
+      localContentUndoStackRef.current.length - 1
+    ];
   const submittedProjection = buildCodeLayerProjection(nextContent, { source });
   const submittedWrapper = patch.result.wrapperNodeId
     ? submittedProjection.nodes.find(
@@ -212,7 +226,7 @@ export function runGroupSelection({
     setSelectedElement(elementInfoFromCodeLayerNode(wrapperNode));
     stampYjsUndoSelectionAfter(
       undoManagerRef.current,
-      undoStackTopBeforeGroup,
+      publication.yjsHistoryRecorded === true,
       {
         selectedElement: elementInfoFromCodeLayerNode(wrapperNode),
         selectedLayerIds: [wrapperNode.id],
@@ -226,6 +240,14 @@ export function runGroupSelection({
         overviewSelectedScreenIds,
         selectedLayerIds: [wrapperNode.id],
         activeFileId: activeFile.id,
+      },
+    );
+    stampLocalContentHistorySelectionAfter(
+      localContentUndoStackRef.current,
+      localContentUndoStackTopBeforeGroup,
+      {
+        selectedElement: elementInfoFromCodeLayerNode(wrapperNode),
+        selectedLayerIds: [wrapperNode.id],
       },
     );
   }

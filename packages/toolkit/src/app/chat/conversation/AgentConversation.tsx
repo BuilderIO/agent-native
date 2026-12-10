@@ -3,7 +3,6 @@ import { toolLabel } from "@agent-native/core/client/tool-display";
 import { cn } from "@agent-native/toolkit/utils";
 import {
   IconAlertTriangle,
-  IconArrowDown,
   IconCheck,
   IconChevronDown,
   IconCircleX,
@@ -16,28 +15,27 @@ import React from "react";
 import ReactMarkdown, { defaultUrlTransform } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
+import { Skeleton } from "../../agentkit/react/controls.js";
+import { loadCodeHighlighter } from "../../code-highlighter.js";
 import { ActionChatUiSurface } from "../chat/action-chat-ui-surface.js";
-import { resolveToolRenderer } from "../chat/tool-render-registry.js";
+import { NewTabLinkIndicator } from "../chat/new-tab-link-indicator.js";
+import {
+  resolveToolRenderer,
+  type ToolRendererContext,
+} from "../chat/tool-render-registry.js";
 import {
   isBuiltinConnectRequiredResult,
   resolveBuiltinActionChatRenderer,
   resolveBuiltinFallbackToolRenderer,
   isBuiltinDataWidgetActionRenderer,
 } from "../chat/widgets/builtin-tool-renderers.js";
-import {
-  MessageScroller,
-  MessageScrollerButton,
-  MessageScrollerContent,
-  MessageScrollerItem,
-  MessageScrollerProvider,
-  MessageScrollerViewport,
-} from "../components/ui/message-scroller.js";
 import { HighlightedCodeBlock as SharedHighlightedCodeBlock } from "../HighlightedCodeBlock.js";
 import { McpAppRenderer } from "../mcp-apps/McpAppRenderer.js";
 import {
   SESSION_REPLAY_BLOCK_PROPS,
   SESSION_REPLAY_MASK_PROPS,
 } from "../session-replay-privacy.js";
+import { MessageScroller } from "./MessageScroller.js";
 import type {
   AgentConversationAttachment,
   AgentConversationArtifact,
@@ -65,10 +63,11 @@ export function AgentConversation({
   error,
   className,
   timelineClassName,
-  emptyTitle = "No messages yet",
+  emptyTitle,
   emptyDescription,
   composer,
 }: AgentConversationProps) {
+  const t = useT();
   return (
     <section className={cn("agent-conversation", className)}>
       {error && (
@@ -77,64 +76,48 @@ export function AgentConversation({
           <span {...SESSION_REPLAY_MASK_PROPS}>{error}</span>
         </div>
       )}
-      <MessageScrollerProvider autoScroll>
-        <MessageScroller className="agent-conversation__scroller">
-          <MessageScrollerViewport
-            className={cn("agent-conversation__timeline", timelineClassName)}
-          >
-            <MessageScrollerContent>
-              {loading && messages.length === 0 ? (
-                <MessageScrollerItem>
-                  <ConversationEmpty
-                    icon={
-                      <IconLoader2
-                        size={17}
-                        className="agent-conversation-spin"
-                      />
-                    }
-                    title="Loading session..."
-                  />
-                </MessageScrollerItem>
-              ) : messages.length === 0 ? (
-                <MessageScrollerItem>
-                  <ConversationEmpty
-                    icon={<IconClock size={18} />}
-                    title={emptyTitle}
-                    description={emptyDescription}
-                  />
-                </MessageScrollerItem>
-              ) : (
-                messages.map((message) => (
-                  <MessageScrollerItem
-                    key={message.id}
-                    messageId={message.id}
-                    scrollAnchor={message.role === "user"}
-                  >
-                    <AgentConversationMessageView message={message} />
-                  </MessageScrollerItem>
-                ))
-              )}
-            </MessageScrollerContent>
-          </MessageScrollerViewport>
-          <MessageScrollerButton
-            render={(buttonProps) => (
-              <button
-                {...buttonProps}
-                className={cn(
-                  "agent-conversation__scroll-bottom",
-                  "data-[active=false]:hidden",
-                  buttonProps.className as string | undefined,
-                )}
-                aria-label="Scroll to bottom"
-              >
-                <IconArrowDown size={15} strokeWidth={1.9} />
-              </button>
-            )}
+      <MessageScroller {...(timelineClassName ? { timelineClassName } : {})}>
+        {loading && messages.length === 0 ? (
+          <ConversationLoading label={t("agentChat.conversation.loading")} />
+        ) : messages.length === 0 ? (
+          <ConversationEmpty
+            icon={<IconClock size={18} />}
+            title={emptyTitle ?? t("agentChat.conversation.empty")}
+            {...(emptyDescription ? { description: emptyDescription } : {})}
           />
-        </MessageScroller>
-      </MessageScrollerProvider>
+        ) : (
+          messages.map((message) => (
+            <div
+              key={message.id}
+              data-message-id={message.id}
+              data-scroll-anchor={message.role === "user" ? "" : undefined}
+            >
+              <AgentConversationMessageView message={message} />
+            </div>
+          ))
+        )}
+      </MessageScroller>
       {composer}
     </section>
+  );
+}
+
+function ConversationLoading({ label }: { label: string }) {
+  return (
+    <div className="flex flex-col gap-4 py-4" role="status">
+      <span className="sr-only">{label}</span>
+      <div className="flex justify-end">
+        <Skeleton className="h-9 w-2/5 rounded-2xl" />
+      </div>
+      <div className="flex flex-col gap-2">
+        <Skeleton className="h-4 w-11/12" />
+        <Skeleton className="h-4 w-4/5" />
+        <Skeleton className="h-4 w-3/5" />
+      </div>
+      <div className="flex justify-end">
+        <Skeleton className="h-9 w-1/3 rounded-2xl" />
+      </div>
+    </div>
   );
 }
 
@@ -246,56 +229,7 @@ function ConversationMessagePartView({
   );
 }
 
-type ShikiHighlighter = {
-  codeToHtml: (
-    code: string,
-    options: {
-      lang: string;
-      themes: { light: string; dark: string };
-      defaultColor?: false | "light" | "dark";
-    },
-  ) => string | Promise<string>;
-  getLoadedLanguages: () => string[];
-};
-
-let _highlighterLoader: Promise<ShikiHighlighter> | null = null;
-function loadConversationHighlighter(): Promise<ShikiHighlighter> {
-  if (!_highlighterLoader) {
-    _highlighterLoader = (async () => {
-      const [{ createHighlighterCore }, { createJavaScriptRegexEngine }] =
-        await Promise.all([
-          import("shiki/core"),
-          import("shiki/engine/javascript"),
-        ]);
-      return createHighlighterCore({
-        themes: [
-          import("shiki/themes/github-light-default.mjs"),
-          import("shiki/themes/github-dark-default.mjs"),
-        ],
-        langs: [
-          import("shiki/langs/javascript.mjs"),
-          import("shiki/langs/typescript.mjs"),
-          import("shiki/langs/jsx.mjs"),
-          import("shiki/langs/tsx.mjs"),
-          import("shiki/langs/json.mjs"),
-          import("shiki/langs/css.mjs"),
-          import("shiki/langs/html.mjs"),
-          import("shiki/langs/markdown.mjs"),
-          import("shiki/langs/bash.mjs"),
-          import("shiki/langs/shellscript.mjs"),
-          import("shiki/langs/python.mjs"),
-          import("shiki/langs/yaml.mjs"),
-          import("shiki/langs/sql.mjs"),
-        ],
-        engine: createJavaScriptRegexEngine({ forgiving: true }),
-      }) as unknown as Promise<ShikiHighlighter>;
-    })().catch((err) => {
-      _highlighterLoader = null;
-      throw err;
-    });
-  }
-  return _highlighterLoader;
-}
+const loadConversationHighlighter = loadCodeHighlighter;
 
 function ConversationMarkdown({ text }: { text: string }) {
   return (
@@ -316,6 +250,7 @@ function ConversationMarkdown({ text }: { text: string }) {
                 onClick={(event) => openMarkdownLink(event, href)}
               >
                 {children}
+                <NewTabLinkIndicator />
               </a>
             );
           },
@@ -407,11 +342,17 @@ function parseJsonObject(value: string | undefined): Record<string, unknown> {
 function ConversationToolCall({ tool }: { tool: AgentConversationToolCall }) {
   const t = useT();
   const resultJson = parseJsonText(tool.result);
-  const nativeToolContext = {
+  const nativeToolContext: ToolRendererContext = {
     toolName: tool.name,
     args: tool.args ?? parseJsonObject(tool.input),
     resultText: tool.result,
     resultJson: tool.resultJson ?? resultJson,
+    status:
+      tool.state === "errored"
+        ? undefined
+        : tool.state === "activity"
+          ? "running"
+          : tool.state,
     isRunning: tool.state === "running" || tool.state === "activity",
     chatUI: tool.chatUI,
   };
@@ -489,13 +430,13 @@ function ConversationToolCall({ tool }: { tool: AgentConversationToolCall }) {
         )}
         {tool.input && (
           <pre>
-            <strong>input</strong>
+            <strong>{t("agentChat.conversation.toolInput")}</strong>
             {tool.input}
           </pre>
         )}
         {tool.result && (
           <pre>
-            <strong>result</strong>
+            <strong>{t("agentChat.conversation.toolResult")}</strong>
             <span
               {...(tool.state === "errored" ? SESSION_REPLAY_MASK_PROPS : {})}
             >
@@ -533,6 +474,7 @@ function ConversationArtifact({
 }: {
   artifact: AgentConversationArtifact;
 }) {
+  const t = useT();
   return (
     <div className="agent-conversation-artifact">
       <IconTool size={14} />
@@ -544,7 +486,7 @@ function ConversationArtifact({
       {artifact.url && (
         <a href={artifact.url} target="_blank" rel="noreferrer">
           <IconExternalLink size={13} />
-          Open
+          {t("agentChat.conversation.open")}
         </a>
       )}
     </div>

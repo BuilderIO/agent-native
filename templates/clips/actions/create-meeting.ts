@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { getRequestUserName } from "@agent-native/core/server/request-context";
 import { resolveAccess } from "@agent-native/core/sharing";
@@ -12,6 +12,7 @@ import {
   getDefaultRecordingVisibility,
   nanoid,
 } from "../server/lib/recordings.js";
+import { detectMeetingPlatform } from "../shared/meeting-platform.js";
 
 const PLATFORMS = [
   "zoom",
@@ -70,6 +71,11 @@ export default defineAction({
     .refine((v) => v.title || v.calendarEventId, {
       message: "Provide either title or calendarEventId",
     }),
+  needsApproval: (args, ctx) =>
+    isOutsideAgentCall(ctx) &&
+    args.calendarEventId !== undefined &&
+    args.visibility !== "private",
+  mcpTool: "search",
   run: async (args, actionContext) => {
     const db = getDb();
     const ownerEmail = getCurrentOwnerEmail();
@@ -204,6 +210,7 @@ export default defineAction({
         calendarEventId: calendarEventIdLink,
         recordingId: null,
         transcriptStatus: "idle",
+        shareTranscript: true,
         summaryMd: "",
         bulletsJson: "[]",
         actionItemsJson: "[]",
@@ -254,12 +261,6 @@ export default defineAction({
 });
 
 function inferPlatformFromUrl(url: string): (typeof PLATFORMS)[number] {
-  const lower = url.toLowerCase();
-  if (lower.includes("zoom.us")) return "zoom";
-  if (lower.includes("meet.google.com")) return "meet";
-  if (lower.includes("teams.microsoft.com") || lower.includes("teams.live.com"))
-    return "teams";
-  if (lower.includes("webex")) return "webex";
   if (!url) return "adhoc";
-  return "other";
+  return detectMeetingPlatform(url);
 }

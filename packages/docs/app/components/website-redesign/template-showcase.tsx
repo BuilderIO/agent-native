@@ -14,6 +14,7 @@ import {
 import { Link } from "react-router";
 
 import { sendAhrefsEvent } from "../../lib/ahrefs-analytics";
+import { appsDomainUrl, useAppsDomainCutover } from "../apps-domain-cutover";
 import { BuildOnlinePopover } from "../BuilderWaitlistPopover";
 import { sitePathForLocale } from "../docs-locale";
 import {
@@ -43,9 +44,9 @@ interface ShowcaseApp {
 const APPS: ShowcaseApp[] = [
   { slug: "design", name: "Design", href: "/apps/design" },
   { slug: "slides", name: "Slides", href: "/apps/slides" },
+  { slug: "clips", name: "Clips", href: "/apps/clips" },
   { slug: "analytics", name: "Analytics", href: "/apps/analytics" },
   { slug: "calendar", name: "Calendar", href: "/apps/calendar" },
-  { slug: "clips", name: "Clips", href: "/apps/clips" },
   { slug: "mail", name: "Mail", href: "/apps/mail" },
   { slug: "assets", name: "Assets", href: "/apps/assets" },
   { slug: "content", name: "Content", href: "/apps/content" },
@@ -73,6 +74,7 @@ function CarouselIconButton({
 export function TemplateShowcase() {
   const t = useT();
   const { locale } = useLocale();
+  const appsCutover = useAppsDomainCutover();
   const viewportRef = useRef<HTMLDivElement>(null);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(true);
@@ -148,7 +150,11 @@ export function TemplateShowcase() {
               return (
                 <Link
                   key={app.slug}
-                  to={sitePathForLocale(app.href, locale)}
+                  to={
+                    appsCutover
+                      ? appsDomainUrl(app.slug)
+                      : sitePathForLocale(app.href, locale)
+                  }
                   className={CARD_CLASS}
                   onClick={() =>
                     sendAhrefsEvent("homepage_carousel_card_click", {

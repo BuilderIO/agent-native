@@ -3,13 +3,16 @@ import type {
   AgentLoopFinalResponseGuard,
   ProductionAgentOptions,
 } from "../../agent/production-agent.js";
+import type { ToolLimits } from "../../agent/production-agent.js";
 import type { ActiveRun } from "../../agent/run-manager.js";
 import type { AgentChatScope, MentionProvider } from "../../agent/types.js";
 import type { FrameworkToolsConfig } from "../../framework-tools.js";
 import type { McpActionEntryOptions } from "../../mcp-client/index.js";
 import type { ExternalAgentPolicy } from "../../mcp/external-agent-policy.js";
 import type { DatabaseToolsOption } from "../../scripts/db/tool-mode.js";
+import type { ReasoningEffort } from "../../shared/reasoning-effort.js";
 import type { PromptExamples } from "../prompts/index.js";
+import type { RealtimeVoiceIntelligence } from "../realtime-voice.js";
 import type {
   AgentChatAdditionalActionsExternalSurface,
   ResolveAgentChatAdditionalActions,
@@ -18,7 +21,36 @@ import type { AgentChatMcpIcon, AgentChatMcpOptions } from "./mcp-options.js";
 
 export type NitroPluginDef = (nitroApp: any) => void | Promise<void>;
 
+/** Whether the run's result reached the durable thread. */
+export type AgentChatRunProjectionOutcome =
+  | { status: "updated" }
+  | { status: "failed"; error: unknown };
+
+export interface AgentChatRunCompleteOutcome {
+  turnContinues: boolean;
+  /** Absent when the run had no thread to project into. */
+  projection?: AgentChatRunProjectionOutcome;
+}
+
+export interface AgentChatRunNotStartedDetails {
+  runId: string;
+  turnId: string;
+  threadId: string;
+  failure: { code: string; message: string };
+}
+
 export interface AgentChatPluginOptions {
+  onQueuedSubmissionDrainReady?: (
+    requestDrain: (threadId: string) => void,
+  ) => void;
+  /** Trusted hosts may explicitly aggregate thread access across apps. */
+  threadAccessScope?: "local" | "aggregate";
+  /**
+   * Scope types whose chats stay out of the chat list and chat search unless
+   * the request asks for that scope, for quiet background runs that shouldn't
+   * fill the person's chat history. Opening one of those chats still works.
+   */
+  historyHiddenScopeTypes?: readonly string[];
   onAgentTurnStart?: (
     scope: AgentChatScope,
     run: Pick<ActiveRun, "threadId" | "runId">,
@@ -35,7 +67,14 @@ export interface AgentChatPluginOptions {
   onAgentRunComplete?: (
     scope: AgentChatScope | null | undefined,
     run: ActiveRun,
-    outcome: { turnContinues: boolean },
+    outcome: AgentChatRunCompleteOutcome,
+  ) => void | Promise<void>;
+  /**
+   * A turn was refused before any run started (for example no usable model
+   * credential). `runId` is the id the client already uses for the turn.
+   */
+  onAgentRunNotStarted?: (
+    details: AgentChatRunNotStartedDetails,
   ) => void | Promise<void>;
   actions?:
     | Record<string, ActionEntry>
@@ -59,6 +98,8 @@ export interface AgentChatPluginOptions {
    * model from the rest of the process, which no first-party app does.
    */
   model?: string;
+  /** Fallback effort when a run has no user-selected reasoning effort. */
+  reasoningEffort?: ReasoningEffort;
   runSoftTimeoutMs?: number;
   runNoProgressTimeoutMs?: number;
   /**
@@ -90,6 +131,13 @@ export interface AgentChatPluginOptions {
         | Record<string, MentionProvider>
         | Promise<Record<string, MentionProvider>>);
   appId?: string;
+  /**
+   * Job `appId` values this app's scheduler runs besides `appId`. The scheduler
+   * lease, run history and health rows stay under `appId`, so the extra values
+   * only widen which job files this app picks up; a build that does not list
+   * them skips those files.
+   */
+  additionalJobAppIds?: string[];
   clientCompatibilityVersion?: string;
   connectApps?: boolean;
   backgroundMcpTools?: "requested" | "all";
@@ -134,6 +182,11 @@ export interface AgentChatPluginOptions {
     owner: string,
   ) => string | null | Promise<string | null>;
   finalResponseGuard?: AgentLoopFinalResponseGuard;
+  /** Validate native data widgets before they are returned for publication. */
+  validateDataWidget?: (
+    input: Parameters<ActionEntry["run"]>[0],
+    context: Parameters<ActionEntry["run"]>[1],
+  ) => void | Promise<void>;
   prepareRequest?: ProductionAgentOptions["prepareRequest"];
   resolveActionSurface?: ProductionAgentOptions["resolveActionSurface"];
   /**
@@ -160,6 +213,21 @@ export interface AgentChatPluginOptions {
   leanPrompt?: boolean;
   skipFilesContext?: boolean;
   initialToolNames?: string[];
+  /** Voice chat settings for this app's realtime voice sessions. */
+  realtimeVoice?: {
+    /**
+     * How the voice agent talks and sizes its actions. Both the spoken and the
+     * tool-using model read it, ahead of `systemPrompt`.
+     */
+    instructions?: string;
+    /** Edit tools loaded at session start so they skip `tool-search`. */
+    priorityToolNames?: readonly string[];
+    /**
+     * The intelligence used until the user picks one. `"balanced"` raises
+     * only the tool-using model's reasoning effort.
+     */
+    defaultIntelligence?: RealtimeVoiceIntelligence;
+  };
   corpusTools?: "initial" | "lazy";
   lazyContext?: boolean;
   nativeActionsInDev?: boolean;
@@ -254,11 +322,7 @@ export interface AgentChatPluginOptions {
     bridgeTools?: string[];
   };
 
-  toolLimits?: {
-    timeoutMs?: number;
-    maxResultChars?: number;
-    hardMaxResultChars?: number;
-  };
+  toolLimits?: ToolLimits;
 }
 
 export function resolveA2AAgentDelegationEnabled(

@@ -24,6 +24,21 @@ import {
 } from "@agent-native/creative-context/client";
 import { ShareButton } from "@agent-native/toolkit/app/sharing";
 import { PresenceBar } from "@agent-native/toolkit/collab-ui";
+import { normalizeDashboardConfig } from "@agent-native/toolkit/dashboard/dashboard-config-normalization";
+import {
+  clampDashboardColumns,
+  clampPanelHeight,
+  clampPanelWidth,
+  DEFAULT_DASHBOARD_COLUMNS,
+  MAX_PANEL_HEIGHT,
+  PANEL_HEIGHT_UNIT_PX,
+  mergeUnchangedPanelFields,
+  type DashboardFilter,
+  type FilterPresetEdit,
+  type SqlDashboardConfig,
+  type SqlPanel,
+  type TableColumnConfig,
+} from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import {
   useDroppable,
   DndContext,
@@ -36,7 +51,7 @@ import {
   type DragStartEvent,
   type CollisionDetection,
 } from "@dnd-kit/core";
-import { normalizeDashboardConfig } from "@shared/dashboard-config-normalization";
+import { TRAFFIC_FILTER_ID } from "@shared/traffic-environment";
 import {
   IconArchive,
   IconArrowBackUp,
@@ -47,6 +62,7 @@ import {
   IconGripVertical,
   IconHistory,
   IconInfoCircle,
+  IconCopy,
   IconLock,
   IconMail,
   IconPencil,
@@ -67,7 +83,12 @@ import {
   useMemo,
   useRef,
 } from "react";
-import { useSearchParams, useParams, useNavigate } from "react-router";
+import {
+  useLocation,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from "react-router";
 import { toast } from "sonner";
 
 import { DashboardAnnotationsProvider } from "@/components/dashboard/dashboard-annotations-context";
@@ -101,6 +122,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
+import { Spinner } from "@/components/ui/spinner";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -111,6 +133,8 @@ import {
 } from "@/components/ui/tooltip";
 import {
   useDashboardChatContext,
+  useDashboardPanelSelectable,
+  type DashboardChatContextResult,
   type DashboardPanelChatContextArgs,
   type SelectDashboardPanelOptions,
 } from "@/hooks/use-dashboard-chat-context";
@@ -136,11 +160,13 @@ import {
   resourceCanManage,
   type ResourceAccess,
 } from "@/lib/resource-access";
+import { TrafficEnvironmentContext } from "@/lib/sql-query";
 import { useAutoFocusSelect } from "@/lib/use-auto-focus-select";
 
 import BlankDashboard from "../BlankDashboard";
 import { DashboardSkeleton } from "../DashboardSkeleton";
 import { useAnnotationEditing } from "./annotation-editing";
+import { CitedInMenu } from "./CitedInMenu";
 import {
   canPersistDashboardFilterPreference,
   dashboardFilterParams,
@@ -172,9 +198,11 @@ import {
   type DashboardSaveUndo,
 } from "./dashboard-save-feedback";
 import {
+  DashboardSaveQueueConflictError,
   createDashboardSaveQueue,
   type DashboardSaveOutcome,
   type DashboardSaveQueue,
+  type DashboardSaveResult,
 } from "./dashboard-save-queue";
 import {
   createDashboardAdoptionHold,
@@ -198,28 +226,38 @@ import {
   parseDashboardCertification,
   type FetchedDashboard,
 } from "./fetch-dashboard";
+import { editFilterPresets } from "./filter-vars";
 import { interpolate, interpolateDashboardPanelSql } from "./interpolate";
+import { panelCostChange, usePanelCostNotice } from "./panel-cost-notice";
 import { serializePanelSql } from "./panel-sql";
 import { AddPanelPopover, PanelEditorDialog } from "./PanelEditorDialog";
 import { listReportablePanelIds } from "./report-panel-window";
 import { dashboardTileElementId, SqlChartCard } from "./SqlChartCard";
 import {
-  clampDashboardColumns,
-  DEFAULT_DASHBOARD_COLUMNS,
-  type DashboardFilter,
-  type FilterPreset,
-  type SqlDashboardConfig,
-  type SqlPanel,
-  type TableColumnConfig,
-} from "./types";
+  dashboardFiltersWithTraffic,
+  dashboardTrafficEnvironment,
+  reportFiltersWithTraffic,
+  withOfferedTraffic,
+} from "./traffic-filter";
+import { UnknownTrafficCount } from "./UnknownTrafficCount";
 import { ViewsMenu } from "./ViewsMenu";
 
 const TAB_ID = generateTabId();
+
+const FILTER_PRESET_EVENTS = {
+  add: "dashboard_filter_preset_saved",
+  rename: "dashboard_filter_preset_renamed",
+  delete: "dashboard_filter_preset_deleted",
+} as const satisfies Record<FilterPresetEdit["kind"], string>;
 
 type DashboardTabGroup = {
   name: string;
   tabs: Array<{ value: string; label: string }>;
 };
+
+type DashboardConfigUpdate = (
+  current: SqlDashboardConfig,
+) => SqlDashboardConfig;
 
 function groupDashboardTabs(tabs: string[]): {
   groups: DashboardTabGroup[];
@@ -249,10 +287,14 @@ function DashboardDropLine({
   slot,
   activeSlot,
   disabled,
+  gridColumns,
+  columnOffset = 0,
 }: {
   slot: DashboardDropSlot;
   activeSlot: DashboardDropSlot | null;
   disabled: boolean;
+  gridColumns?: number;
+  columnOffset?: number;
 }) {
   const { setNodeRef } = useDroppable({
     id: dropSlotId(slot),
@@ -264,11 +306,19 @@ function DashboardDropLine({
     <div
       ref={setNodeRef}
       aria-hidden="true"
+      data-disabled={disabled ? "true" : undefined}
       data-active={sameDropSlot(activeSlot, slot) ? "true" : undefined}
       className={
         slot.type === "row"
           ? "dashboard-row-drop-slot"
           : "dashboard-column-drop-slot"
+      }
+      style={
+        slot.type === "column" && gridColumns
+          ? ({
+              "--dashboard-column-offset": `${(columnOffset / gridColumns) * 100}%`,
+            } as React.CSSProperties)
+          : undefined
       }
     />
   );
@@ -287,6 +337,7 @@ function DashboardDragPreview({ panel }: { panel: SqlPanel | null }) {
 
 const PanelCell = memo(function PanelCell({
   panel,
+  gridColumns,
   vars,
   timeRangeFilter,
   remoteEditor,
@@ -297,13 +348,17 @@ const PanelCell = memo(function PanelCell({
   selectedForChat,
   highlighted,
   selectPanelForChat,
+  panelSelectionTarget,
   onRemovePanel,
   onEditPanel,
-  onSavePanel,
+  onSaveSql,
+  onResizePanel,
   onSaveColumns,
+  hasPendingDashboardSave,
   dashboardExtensionContext,
 }: {
   panel: SqlPanel;
+  gridColumns: number;
   vars: Record<string, string>;
   timeRangeFilter: DashboardFilter | undefined;
   remoteEditor: { color: string; name: string } | undefined;
@@ -317,12 +372,46 @@ const PanelCell = memo(function PanelCell({
     panel: DashboardPanelChatContextArgs,
     options?: SelectDashboardPanelOptions,
   ) => void;
+  panelSelectionTarget: DashboardChatContextResult["panelSelectionTarget"];
   onRemovePanel: (panelId: string) => void;
   onEditPanel: (panel: SqlPanel) => void;
-  onSavePanel: (panel: SqlPanel) => Promise<void>;
+  onSaveSql: (panelId: string, sql: string) => Promise<void>;
+  onResizePanel: (
+    panelId: string,
+    axis: "width" | "height",
+    value: number | undefined,
+  ) => Promise<SqlPanel>;
   onSaveColumns: (panelId: string, columns: TableColumnConfig[]) => void;
+  hasPendingDashboardSave: boolean;
   dashboardExtensionContext: Record<string, unknown>;
 }) {
+  const t = useT();
+  const cellRef = useRef<HTMLDivElement>(null);
+  const resizeRef = useRef<{
+    axis: "width" | "height";
+    pointerId: number;
+    startX: number;
+    startY: number;
+    unit: number;
+    initial: { width: number; height: number };
+    preview: { width: number; height: number };
+  } | null>(null);
+  const resizeValuesRef = useRef<{
+    panelId: string;
+    width: number;
+    height?: number;
+  }>({
+    panelId: panel.id,
+    width: clampPanelWidth(panel.width, gridColumns),
+    height: panel.height,
+  });
+  const savedResizeValuesRef = useRef(resizeValuesRef.current);
+  const resizeSaveCountRef = useRef(0);
+  const resizeSaveAxisCountRef = useRef({ width: 0, height: 0 });
+  const resizeSaveSequenceRef = useRef(0);
+  const [resizeSaveGeneration, setResizeSaveGeneration] = useState(0);
+  const [previewWidth, setPreviewWidth] = useState<number | null>(null);
+  const [previewHeight, setPreviewHeight] = useState<number | null>(null);
   const [timeRangeOverride, setTimeRangeOverride] = useState<string | null>(
     null,
   );
@@ -336,6 +425,25 @@ const PanelCell = memo(function PanelCell({
       setTimeRangeOverride(null);
     }
   }, [timeRangeOverride, validTimeRangeOverride]);
+  useEffect(() => {
+    if (resizeSaveCountRef.current > 0 || hasPendingDashboardSave) return;
+    const savedValues = {
+      panelId: panel.id,
+      width: clampPanelWidth(panel.width, gridColumns),
+      height: panel.height,
+    };
+    resizeValuesRef.current = savedValues;
+    savedResizeValuesRef.current = savedValues;
+    setPreviewWidth(null);
+    setPreviewHeight(null);
+  }, [
+    panel.id,
+    panel.width,
+    panel.height,
+    gridColumns,
+    resizeSaveGeneration,
+    hasPendingDashboardSave,
+  ]);
   const effectiveVars = useMemo(
     () =>
       validTimeRangeOverride
@@ -365,42 +473,267 @@ const PanelCell = memo(function PanelCell({
       ),
     [panel.sql, effectiveVars],
   );
+  const panelArgs = useMemo<DashboardPanelChatContextArgs>(
+    () => ({
+      panelId: panel.id,
+      panelTitle: panel.title,
+      panelKind:
+        panel.chartType === "table"
+          ? "table"
+          : panel.chartType === "extension"
+            ? "extension"
+            : "chart",
+      chartType: panel.chartType,
+      source: panel.source,
+      extensionId:
+        panel.chartType === "extension" ? panel.config?.extensionId : undefined,
+    }),
+    [panel],
+  );
+  useDashboardPanelSelectable(
+    panelSelectionTarget,
+    panelArgs,
+    () => cellRef.current,
+  );
   const handleSelectForChat = useCallback(
     (options?: SelectDashboardPanelOptions) => {
-      const extensionId =
-        panel.chartType === "extension" ? panel.config?.extensionId : undefined;
-      selectPanelForChat(
-        {
-          panelId: panel.id,
-          panelTitle: panel.title,
-          panelKind:
-            panel.chartType === "table"
-              ? "table"
-              : panel.chartType === "extension"
-                ? "extension"
-                : "chart",
-          chartType: panel.chartType,
-          source: panel.source,
-          extensionId,
-        },
-        options,
-      );
+      selectPanelForChat(panelArgs, options);
     },
-    [panel, selectPanelForChat],
+    [panelArgs, selectPanelForChat],
   );
+
+  const measuredHeight = () =>
+    clampPanelHeight(
+      Math.round(
+        (cellRef.current?.getBoundingClientRect().height ??
+          PANEL_HEIGHT_UNIT_PX) / PANEL_HEIGHT_UNIT_PX,
+      ),
+    );
+
+  const saveResize = (axis: "width" | "height", value: number | undefined) => {
+    if (axis === "height" && panel.chartType === "section") return;
+    if (axis === "width" && value === undefined) return;
+    const current =
+      resizeValuesRef.current.panelId === panel.id
+        ? resizeValuesRef.current
+        : {
+            panelId: panel.id,
+            width: clampPanelWidth(panel.width, gridColumns),
+            height: panel.height,
+          };
+    const nextValues =
+      axis === "width"
+        ? { ...current, width: value! }
+        : { ...current, height: value };
+    const sequence = ++resizeSaveSequenceRef.current;
+    resizeValuesRef.current = nextValues;
+    resizeSaveCountRef.current += 1;
+    resizeSaveAxisCountRef.current[axis] += 1;
+    if (axis === "width") setPreviewWidth(value!);
+    else setPreviewHeight(value ?? null);
+
+    void onResizePanel(panel.id, axis, value)
+      .then((savedPanel) => {
+        const savedValues = {
+          panelId: savedPanel.id,
+          width: clampPanelWidth(savedPanel.width, gridColumns),
+          height: savedPanel.height,
+        };
+        savedResizeValuesRef.current = savedValues;
+        resizeSaveCountRef.current -= 1;
+        resizeSaveAxisCountRef.current[axis] -= 1;
+        setResizeSaveGeneration((generation) => generation + 1);
+        if (sequence !== resizeSaveSequenceRef.current) return;
+        resizeValuesRef.current = savedValues;
+        setPreviewWidth(null);
+        setPreviewHeight(null);
+      })
+      .catch((err: unknown) => {
+        resizeSaveCountRef.current -= 1;
+        resizeSaveAxisCountRef.current[axis] -= 1;
+        setResizeSaveGeneration((generation) => generation + 1);
+        const savedValues = savedResizeValuesRef.current;
+        if (
+          resizeSaveAxisCountRef.current[axis] === 0 &&
+          savedValues.panelId === panel.id
+        ) {
+          const currentValues =
+            resizeValuesRef.current.panelId === panel.id
+              ? resizeValuesRef.current
+              : savedValues;
+          resizeValuesRef.current = {
+            ...currentValues,
+            [axis]: savedValues[axis],
+          };
+          if (axis === "width") setPreviewWidth(savedValues.width);
+          else setPreviewHeight(savedValues.height ?? null);
+        }
+        toast.error(
+          err instanceof DashboardSaveQueueConflictError ||
+            (err instanceof Error &&
+              err.message === t("sqlDashboard.saveFailed"))
+            ? t("sqlDashboard.saveFailed")
+            : err instanceof Error
+              ? t("sqlDashboard.saveFailedWithMessage", {
+                  message: err.message,
+                })
+              : t("sqlDashboard.saveFailed"),
+        );
+      });
+  };
+
+  const handleResizePointerDown = (
+    axis: "width" | "height",
+    event: React.PointerEvent<HTMLButtonElement>,
+  ) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const cell = cellRef.current;
+    if (!cell) return;
+    const row = cell.closest<HTMLElement>(".dashboard-grid");
+    const current =
+      resizeValuesRef.current.panelId === panel.id
+        ? resizeValuesRef.current
+        : {
+            panelId: panel.id,
+            width: clampPanelWidth(panel.width, gridColumns),
+            height: panel.height,
+          };
+    const initial = {
+      width: current.width,
+      height:
+        current.height === undefined
+          ? measuredHeight()
+          : clampPanelHeight(current.height),
+    };
+    resizeRef.current = {
+      axis,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      unit:
+        axis === "width"
+          ? Math.max(1, (row?.getBoundingClientRect().width ?? 1) / gridColumns)
+          : PANEL_HEIGHT_UNIT_PX,
+      initial,
+      preview: initial,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const handleResizePointerMove = (
+    event: React.PointerEvent<HTMLButtonElement>,
+  ) => {
+    event.stopPropagation();
+    const active = resizeRef.current;
+    if (!active || active.pointerId !== event.pointerId) return;
+    const delta =
+      active.axis === "width"
+        ? event.clientX - active.startX
+        : event.clientY - active.startY;
+    const steps = Math.round(delta / active.unit);
+    const nextValue =
+      active.axis === "width"
+        ? clampPanelWidth(active.initial.width + steps, gridColumns)
+        : clampPanelHeight(active.initial.height + steps);
+    active.preview =
+      active.axis === "width"
+        ? { ...active.preview, width: nextValue }
+        : { ...active.preview, height: nextValue };
+    if (active.axis === "width") setPreviewWidth(nextValue);
+    else setPreviewHeight(nextValue);
+  };
+
+  const finishResize = (event: React.PointerEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    const active = resizeRef.current;
+    if (!active || active.pointerId !== event.pointerId) return;
+    handleResizePointerMove(event);
+    const { axis, initial, preview } = active;
+    resizeRef.current = null;
+    if (preview[axis] === initial[axis]) {
+      if (resizeSaveCountRef.current === 0) {
+        setPreviewWidth(null);
+        setPreviewHeight(null);
+      }
+      return;
+    }
+    saveResize(axis, preview[axis]);
+  };
+
+  const cancelResize = (event: React.PointerEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    if (resizeRef.current?.pointerId !== event.pointerId) return;
+    resizeRef.current = null;
+    setPreviewWidth(null);
+    setPreviewHeight(null);
+  };
+
+  const handleResizeKeyDown = (
+    axis: "width" | "height",
+    event: React.KeyboardEvent<HTMLButtonElement>,
+  ) => {
+    const current =
+      resizeValuesRef.current.panelId === panel.id
+        ? resizeValuesRef.current
+        : {
+            panelId: panel.id,
+            width: clampPanelWidth(panel.width, gridColumns),
+            height: panel.height,
+          };
+    const currentValue =
+      axis === "width"
+        ? current.width
+        : current.height === undefined
+          ? measuredHeight()
+          : clampPanelHeight(current.height);
+    const maxValue = axis === "width" ? gridColumns : MAX_PANEL_HEIGHT;
+    const nextValue =
+      event.key === "Home"
+        ? 1
+        : event.key === "End"
+          ? maxValue
+          : axis === "width" && event.key === "ArrowRight"
+            ? Math.min(maxValue, currentValue + 1)
+            : axis === "width" && event.key === "ArrowLeft"
+              ? Math.max(1, currentValue - 1)
+              : axis === "height" && event.key === "ArrowDown"
+                ? Math.min(maxValue, currentValue + 1)
+                : axis === "height" && event.key === "ArrowUp"
+                  ? Math.max(1, currentValue - 1)
+                  : null;
+    if (nextValue === null || nextValue === currentValue) return;
+    event.preventDefault();
+    event.stopPropagation();
+    saveResize(axis, nextValue);
+  };
+
+  const renderedWidth =
+    previewWidth ?? clampPanelWidth(panel.width, gridColumns);
+  const renderedHeight =
+    panel.chartType === "section"
+      ? null
+      : (previewHeight ??
+        (panel.height === undefined ? null : clampPanelHeight(panel.height)));
 
   return (
     <div
+      ref={cellRef}
       className="dashboard-grid-cell relative h-full"
-      style={
-        remoteEditor
+      data-panel-height={renderedHeight ?? undefined}
+      style={{
+        gridColumn: `span ${renderedWidth}`,
+        ...(renderedHeight !== null
+          ? { height: renderedHeight * PANEL_HEIGHT_UNIT_PX }
+          : {}),
+        ...(remoteEditor
           ? {
               outline: `2px solid ${remoteEditor.color}`,
               outlineOffset: 2,
               borderRadius: 8,
             }
-          : undefined
-      }
+          : {}),
+      }}
     >
       {remoteEditor && (
         <span
@@ -418,7 +751,7 @@ const PanelCell = memo(function PanelCell({
         resolvedSql={resolvedSql}
         onRemove={() => onRemovePanel(panel.id)}
         onEdit={() => onEditPanel(panel)}
-        onSaveSql={(sql) => onSavePanel({ ...panel, sql })}
+        onSaveSql={(sql) => onSaveSql(panel.id, sql)}
         onSaveColumns={(columns) => onSaveColumns(panel.id, columns)}
         editable={editable}
         eagerLoad={eagerLoad}
@@ -454,6 +787,64 @@ const PanelCell = memo(function PanelCell({
             : undefined
         }
       />
+      {editable ? (
+        <>
+          <button
+            type="button"
+            role="slider"
+            aria-label={t("sqlDashboard.resizePanelWidth")}
+            aria-valuemin={1}
+            aria-valuemax={gridColumns}
+            aria-valuenow={renderedWidth}
+            aria-orientation="horizontal"
+            title={t("sqlDashboard.resizePanelWidth")}
+            className="dashboard-panel-resize-handle dashboard-panel-resize-width"
+            onKeyDown={(event) => handleResizeKeyDown("width", event)}
+            onPointerDown={(event) => handleResizePointerDown("width", event)}
+            onPointerMove={handleResizePointerMove}
+            onPointerUp={finishResize}
+            onPointerCancel={cancelResize}
+          >
+            <IconGripVertical className="h-4 w-4" />
+          </button>
+          {panel.chartType !== "section" ? (
+            <button
+              type="button"
+              role="slider"
+              aria-label={t("sqlDashboard.resizePanelHeight")}
+              aria-valuemin={1}
+              aria-valuemax={MAX_PANEL_HEIGHT}
+              aria-valuenow={renderedHeight ?? measuredHeight()}
+              aria-orientation="vertical"
+              title={t("sqlDashboard.resizePanelHeight")}
+              className="dashboard-panel-resize-handle dashboard-panel-resize-height"
+              onKeyDown={(event) => handleResizeKeyDown("height", event)}
+              onPointerDown={(event) =>
+                handleResizePointerDown("height", event)
+              }
+              onPointerMove={handleResizePointerMove}
+              onPointerUp={finishResize}
+              onPointerCancel={cancelResize}
+            >
+              <IconGripVertical className="h-4 w-4 rotate-90" />
+            </button>
+          ) : null}
+          {panel.chartType !== "section" && panel.height !== undefined ? (
+            <button
+              type="button"
+              aria-label={t("sqlDashboard.resetPanelHeight")}
+              title={t("sqlDashboard.resetPanelHeight")}
+              className="dashboard-panel-resize-handle dashboard-panel-reset-height"
+              onClick={(event) => {
+                event.stopPropagation();
+                saveResize("height", undefined);
+              }}
+            >
+              <IconArrowBackUp aria-hidden="true" className="h-3.5 w-3.5" />
+            </button>
+          ) : null}
+        </>
+      ) : null}
     </div>
   );
 });
@@ -542,6 +933,7 @@ function SqlDashboardPageContent({
     id: string;
     config: SqlDashboardConfig | null;
   } | null>(null);
+  const loadedDashboardRef = useRef<typeof loadedDashboard>(null);
   const dashboard = loadedDashboard?.config ?? null;
   const loadedDashboardId = loadedDashboard?.id ?? null;
   const updateDashboard = useCallback(
@@ -549,9 +941,11 @@ function SqlDashboardPageContent({
       id: string,
       update: (current: SqlDashboardConfig | null) => SqlDashboardConfig | null,
     ) => {
-      setLoadedDashboard((loaded) =>
-        loaded?.id === id ? { id, config: update(loaded.config) } : loaded,
-      );
+      const loaded = loadedDashboardRef.current;
+      if (loaded?.id !== id) return;
+      const next = { id, config: update(loaded.config) };
+      loadedDashboardRef.current = next;
+      setLoadedDashboard(next);
     },
     [],
   );
@@ -589,6 +983,10 @@ function SqlDashboardPageContent({
   const [resourceAccess, setResourceAccess] = useState<ResourceAccess | null>(
     null,
   );
+  const [builtinDashboard, setBuiltinDashboard] = useState<{
+    id: string;
+    version: string;
+  } | null>(null);
   const [editingName, setEditingName] = useState(false);
   const [nameInput, setNameInput] = useState("");
   const nameInputRef = useAutoFocusSelect<HTMLInputElement>(editingName);
@@ -606,7 +1004,14 @@ function SqlDashboardPageContent({
   const [redoRevisionIds, setRedoRevisionIds] = useState<string[]>([]);
   const [dashboardActionsOpen, setDashboardActionsOpen] = useState(false);
   const [contextSheetOpen, setContextSheetOpen] = useState(false);
-  const [editMode, setEditMode] = useState(false);
+  // A copy made from a built-in opens ready to edit. The signal rides on the
+  // navigation, not a ref: render may run twice, and the page may remount.
+  const openInEditModeId = (
+    useLocation().state as { openInEditMode?: string } | null
+  )?.openInEditMode;
+  const [editMode, setEditMode] = useState(
+    () => !!dashboardId && openInEditModeId === dashboardId,
+  );
   const [activeDropSlot, setActiveDropSlot] =
     useState<DashboardDropSlot | null>(null);
   const [activeDragPanelId, setActiveDragPanelId] = useState<string | null>(
@@ -626,6 +1031,12 @@ function SqlDashboardPageContent({
   // dashboard you come back to would run its saves alongside the first's.
   const dashboardSaveQueuesRef = useRef(
     new Map<string, DashboardSaveQueue<SqlDashboardConfig>>(),
+  );
+  const [dashboardSavePendingCounts, setDashboardSavePendingCounts] = useState<
+    Record<string, number>
+  >({});
+  const hasPendingDashboardSave = Boolean(
+    dashboardId && dashboardSavePendingCounts[dashboardId],
   );
   const revisionRestoreInFlightRef = useRef(false);
   const canEdit = !reportScreenshot && resourceCanEdit(resourceAccess);
@@ -664,14 +1075,15 @@ function SqlDashboardPageContent({
   const dashboardColumns = clampDashboardColumns(
     dashboard?.columns ?? DEFAULT_DASHBOARD_COLUMNS,
   );
-  const { selectedPanelId, selectPanelForChat } = useDashboardChatContext({
-    id: reportScreenshot ? null : dashboardId,
-    kind: "sql",
-    title: dashboard?.name,
-    panelCount: dashboard?.panels.length,
-    canEdit,
-    editing,
-  });
+  const { selectedPanelIds, selectPanelForChat, panelSelectionTarget } =
+    useDashboardChatContext({
+      id: reportScreenshot ? null : dashboardId,
+      kind: "sql",
+      title: dashboard?.name,
+      panelCount: dashboard?.panels.length,
+      canEdit,
+      editing,
+    });
   const isDemoDashboard = dashboard?.demo?.id === "demo-node-exporter";
   const showDemoIntro =
     isDemoDashboard && searchParams.get("demoIntro") === "1";
@@ -683,6 +1095,27 @@ function SqlDashboardPageContent({
   );
   const { mutateAsync: archiveDashboardAction } =
     useActionMutation("archive-dashboard");
+  const { mutate: duplicateDashboard, isPending: duplicatePending } =
+    useActionMutation("duplicate-dashboard", {
+      onSuccess: (copy: { id: string }) => {
+        void queryClient.invalidateQueries({
+          queryKey: ["sql-dashboards-sidebar", dashboardScope],
+        });
+        void queryClient.invalidateQueries({
+          queryKey: ["sql-dashboards-palette", dashboardScope],
+        });
+        void navigate(`/dashboards/${encodeURIComponent(copy.id)}`, {
+          state: { openInEditMode: copy.id },
+        });
+      },
+      onError: (error: unknown) => {
+        toast.error(
+          error instanceof Error && error.message
+            ? error.message
+            : t("sqlDashboard.duplicateFailed"),
+        );
+      },
+    });
   const {
     mutateAsync: certifyDashboardAction,
     isPending: certificationPending,
@@ -785,6 +1218,7 @@ function SqlDashboardPageContent({
     otherViewers: otherViewerCount(activeUsers, session?.email),
     onUndo: undoLatestSave,
   });
+  const panelCost = usePanelCostNotice(dashboardId);
 
   const updateCachedDashboardConfig = useCallback(
     (updated: SqlDashboardConfig) => {
@@ -825,6 +1259,36 @@ function SqlDashboardPageContent({
     return hold;
   }, [dashboardId, dashboardScope, queryClient]);
 
+  const rollbackFailedDashboardSave = useCallback(
+    (
+      id: string,
+      optimisticConfig: SqlDashboardConfig,
+      queue: DashboardSaveQueue<SqlDashboardConfig>,
+      hold: DashboardAdoptionHold | null,
+    ) => {
+      if (queue.pending() > 0) return false;
+      pendingConfigRef.current = releaseDashboardAdoptionHold(
+        pendingConfigRef.current,
+        hold,
+      );
+      const confirmedConfig = queue.confirmed();
+      const latest = loadedDashboardRef.current;
+      if (
+        confirmedConfig &&
+        latest?.id === id &&
+        latest.config === optimisticConfig
+      ) {
+        updateDashboard(id, () => confirmedConfig);
+        updateCachedDashboardConfig(confirmedConfig);
+      }
+      void queryClient.invalidateQueries({
+        queryKey: ["data", "sql-dashboard", id, dashboardScope],
+      });
+      return true;
+    },
+    [dashboardScope, queryClient, updateCachedDashboardConfig, updateDashboard],
+  );
+
   const [remoteEditingPanels, setRemoteEditingPanels] = useState<
     Map<string, { color: string; name: string }>
   >(new Map());
@@ -863,6 +1327,10 @@ function SqlDashboardPageContent({
           JSON.parse(raw) as Record<string, unknown>,
         ) as unknown as SqlDashboardConfig;
         if (parsed && Array.isArray(parsed.panels)) {
+          const saveQueue = dashboardSaveQueuesRef.current.get(dashboardId);
+          if (saveQueue?.pending() && saveQueue.isLocalSnapshot(parsed)) {
+            return;
+          }
           if (!revisionRestoreInFlightRef.current) {
             resetRevisionNavigation();
           }
@@ -925,7 +1393,7 @@ function SqlDashboardPageContent({
   const [draftsOwnerShown, setDraftsOwnerShown] = useState(draftsOwner);
   if (draftsOwnerShown !== draftsOwner) {
     setDraftsOwnerShown(draftsOwner);
-    setEditMode(false);
+    setEditMode(!!dashboardId && openInEditModeId === dashboardId);
     setEditingName(false);
     setEditingDescription(false);
     setActiveDropSlot(null);
@@ -944,6 +1412,7 @@ function SqlDashboardPageContent({
     filterRestoreProgress.current = { status: "pending" };
     skipFilterPreferenceSave.current = null;
     setLoaded(false);
+    loadedDashboardRef.current = null;
     setLoadedDashboard(null);
     setArchivedAt(null);
     setHiddenAt(null);
@@ -954,6 +1423,7 @@ function SqlDashboardPageContent({
     setDashboardUpdatedAt(null);
     setDashboardUpdatedBy(null);
     setResourceAccess(null);
+    setBuiltinDashboard(null);
     resetRevisionNavigation();
     revisionRestoreInFlightRef.current = false;
     if (!dashboardId) setLoaded(true);
@@ -990,13 +1460,15 @@ function SqlDashboardPageContent({
       resetRevisionNavigation();
     }
     const fetchedConfig = fetched?.config ?? null;
+    const nextLoadedDashboard = { id: dashboardId, config: fetchedConfig };
     const fetchedVisibility =
       fetched?.visibility === "private" ||
       fetched?.visibility === "org" ||
       fetched?.visibility === "public"
         ? fetched.visibility
         : null;
-    setLoadedDashboard({ id: dashboardId, config: fetchedConfig });
+    loadedDashboardRef.current = nextLoadedDashboard;
+    setLoadedDashboard(nextLoadedDashboard);
     setArchivedAt(fetched?.archivedAt ?? null);
     setHiddenAt(fetched?.hiddenAt ?? null);
     setDashboardOrgId(fetched?.orgId ?? null);
@@ -1014,7 +1486,17 @@ function SqlDashboardPageContent({
           }
         : null,
     );
+    setBuiltinDashboard(fetched?.builtin ?? null);
     setLoaded(true);
+    if (fetched?.builtin && fetched.builtin.id !== dashboardId) {
+      // An old copy that became the built-in: show the built-in's own URL.
+      const search = searchParams.toString();
+      void navigate(
+        `/dashboards/${encodeURIComponent(fetched.builtin.id)}${search ? `?${search}` : ""}`,
+        { replace: true },
+      );
+      return;
+    }
     if (
       fetched &&
       !reportScreenshot &&
@@ -1241,21 +1723,59 @@ function SqlDashboardPageContent({
     return queue;
   }, []);
 
+  const trackDashboardSaveQueue = useCallback(
+    (id: string, save: Promise<DashboardSaveResult<SqlDashboardConfig>>) => {
+      setDashboardSavePendingCounts((counts) => ({
+        ...counts,
+        [id]: (counts[id] ?? 0) + 1,
+      }));
+      return save.finally(() => {
+        setDashboardSavePendingCounts((counts) => {
+          const pending = (counts[id] ?? 1) - 1;
+          if (pending > 0) return { ...counts, [id]: pending };
+          const next = { ...counts };
+          delete next[id];
+          return next;
+        });
+      });
+    },
+    [],
+  );
+
   const persist = useCallback(
-    (updated: SqlDashboardConfig) => {
+    (update: DashboardConfigUpdate) => {
       if (!dashboardId) return;
       if (!canEdit) {
         toast.error(t("sqlDashboard.viewOnly"));
         return;
       }
+      const loaded = loadedDashboardRef.current;
+      if (loaded?.id !== dashboardId || !loaded.config) return;
+      const updated = update(loaded.config);
+      if (updated === loaded.config) return;
       resetRevisionNavigation();
       const hold = holdDashboardConfig();
       updateDashboard(dashboardId, () => updated);
       updateCachedDashboardConfig(updated);
       const queue = dashboardSaveQueue(dashboardId);
-      void trackSave(queue.enqueue(updated, dashboardUpdatedAtRef.current))
-        .then(({ isLatest }) => {
+      void trackSave(
+        trackDashboardSaveQueue(
+          dashboardId,
+          queue.enqueue(
+            updated,
+            dashboardUpdatedAtRef.current,
+            update,
+            loaded.config,
+          ),
+        ),
+      )
+        .then(({ isLatest, config: savedConfig }) => {
           if (!isLatest) return;
+          const latest = loadedDashboardRef.current;
+          if (latest?.id === dashboardId && latest.config === updated) {
+            updateDashboard(dashboardId, () => savedConfig);
+            updateCachedDashboardConfig(savedConfig);
+          }
           queryClient.removeQueries({
             queryKey: sqlDashboardPrefetchKey(dashboardId, dashboardScope),
           });
@@ -1273,22 +1793,16 @@ function SqlDashboardPageContent({
           });
         })
         .catch((err) => {
-          // A newer queued save sends the whole config again and reports its
-          // own outcome, so this one no longer says what the dashboard holds.
-          if (queue.pending() > 0) return;
-          pendingConfigRef.current = releaseDashboardAdoptionHold(
-            pendingConfigRef.current,
-            hold,
-          );
-          void queryClient.invalidateQueries({
-            queryKey: ["data", "sql-dashboard", dashboardId, dashboardScope],
-          });
+          // A later save may own the optimistic state, but this save still failed.
+          rollbackFailedDashboardSave(dashboardId, updated, queue, hold);
           toast.error(
-            err instanceof Error
-              ? t("sqlDashboard.saveFailedWithMessage", {
-                  message: err.message,
-                })
-              : t("sqlDashboard.saveFailed"),
+            err instanceof DashboardSaveQueueConflictError
+              ? t("sqlDashboard.saveFailed")
+              : err instanceof Error
+                ? t("sqlDashboard.saveFailedWithMessage", {
+                    message: err.message,
+                  })
+                : t("sqlDashboard.saveFailed"),
           );
         });
     },
@@ -1298,6 +1812,8 @@ function SqlDashboardPageContent({
       canEdit,
       dashboardSaveQueue,
       holdDashboardConfig,
+      rollbackFailedDashboardSave,
+      trackDashboardSaveQueue,
       queryClient,
       resetRevisionNavigation,
       t,
@@ -1308,35 +1824,47 @@ function SqlDashboardPageContent({
   );
 
   const persistThrow = useCallback(
-    async (updated: SqlDashboardConfig) => {
+    async (update: DashboardConfigUpdate) => {
       if (!dashboardId) return;
       if (!canEdit) {
         throw new Error(t("sqlDashboard.viewOnly"));
       }
+      const loaded = loadedDashboardRef.current;
+      if (loaded?.id !== dashboardId || !loaded.config) return;
+      const updated = update(loaded.config);
+      if (updated === loaded.config) return loaded.config;
       resetRevisionNavigation();
       const hold = holdDashboardConfig();
+      updateDashboard(dashboardId, () => updated);
+      updateCachedDashboardConfig(updated);
       const queue = dashboardSaveQueue(dashboardId);
-      let isLatest: boolean;
+      let saveResult: DashboardSaveResult<SqlDashboardConfig>;
       try {
-        ({ isLatest } = await trackSave(
-          queue.enqueue(updated, dashboardUpdatedAtRef.current),
-        ));
+        saveResult = await trackSave(
+          trackDashboardSaveQueue(
+            dashboardId,
+            queue.enqueue(
+              updated,
+              dashboardUpdatedAtRef.current,
+              update,
+              loaded.config,
+            ),
+          ),
+        );
       } catch (err) {
-        // A newer queued save still needs the hold and sends the whole config.
-        if (queue.pending() === 0) {
-          pendingConfigRef.current = releaseDashboardAdoptionHold(
-            pendingConfigRef.current,
-            hold,
-          );
-          void queryClient.invalidateQueries({
-            queryKey: ["data", "sql-dashboard", dashboardId, dashboardScope],
-          });
+        rollbackFailedDashboardSave(dashboardId, updated, queue, hold);
+        if (err instanceof DashboardSaveQueueConflictError) {
+          throw new Error(t("sqlDashboard.saveFailed"));
         }
         throw err;
       }
-      if (!isLatest) return;
-      updateDashboard(dashboardId, () => updated);
-      updateCachedDashboardConfig(updated);
+      const { isLatest, config: savedConfig } = saveResult;
+      if (!isLatest) return savedConfig;
+      const latest = loadedDashboardRef.current;
+      if (latest?.id === dashboardId && latest.config === updated) {
+        updateDashboard(dashboardId, () => savedConfig);
+        updateCachedDashboardConfig(savedConfig);
+      }
       queryClient.removeQueries({
         queryKey: sqlDashboardPrefetchKey(dashboardId, dashboardScope),
       });
@@ -1352,6 +1880,7 @@ function SqlDashboardPageContent({
       void queryClient.invalidateQueries({
         queryKey: ["data", "sql-dashboard", dashboardId, dashboardScope],
       });
+      return savedConfig;
     },
     [
       dashboardId,
@@ -1359,6 +1888,8 @@ function SqlDashboardPageContent({
       canEdit,
       dashboardSaveQueue,
       holdDashboardConfig,
+      rollbackFailedDashboardSave,
+      trackDashboardSaveQueue,
       queryClient,
       resetRevisionNavigation,
       t,
@@ -1529,45 +2060,121 @@ function SqlDashboardPageContent({
 
   const removePanel = useCallback(
     (panelId: string) => {
-      if (!dashboard) return;
-      persist({
-        ...dashboard,
+      persist((current) => ({
+        ...current,
         panels: removePanelFromLayout(
-          dashboard.panels,
+          current.panels,
           panelId,
-          dashboardColumns,
+          clampDashboardColumns(current.columns ?? DEFAULT_DASHBOARD_COLUMNS),
         ),
-      });
+      }));
+      // A removed panel's cost notice would outlive it.
+      panelCost.clear(panelId);
     },
-    [dashboard, dashboardColumns, persist],
+    [panelCost, persist],
   );
 
-  const handleSavePanel = useCallback(
-    async (panel: SqlPanel) => {
-      if (!dashboard) return;
-      const idx = dashboard.panels.findIndex((p) => p.id === panel.id);
-      const nextPanels =
-        idx >= 0
-          ? dashboard.panels.map((p, i) => (i === idx ? panel : p))
-          : [...dashboard.panels, panel];
-      await persistThrow({ ...dashboard, panels: nextPanels });
+  const handleResizePanel = useCallback(
+    async (
+      panelId: string,
+      axis: "width" | "height",
+      value: number | undefined,
+    ): Promise<SqlPanel> => {
+      const savedConfig = await persistThrow((current) => {
+        const panel = current.panels.find((p) => p.id === panelId);
+        if (!panel) return current;
+        return {
+          ...current,
+          panels: current.panels.map((p) => {
+            if (p.id !== panelId) return p;
+            if (axis === "height" && value === undefined) {
+              const resized = { ...p };
+              delete resized.height;
+              return resized;
+            }
+            return { ...p, [axis]: value };
+          }),
+        };
+      });
+      const savedPanel = savedConfig?.panels.find((p) => p.id === panelId);
+      if (!savedPanel) throw new DashboardSaveQueueConflictError();
+      return savedPanel;
     },
-    [dashboard, persistThrow],
+    [persistThrow],
+  );
+  const handleSavePanel = useCallback(
+    async (panel: SqlPanel, editorBaseline?: SqlPanel | null) => {
+      const cost: { change?: ReturnType<typeof panelCostChange> } = {};
+      await persistThrow((current) => {
+        const idx = current.panels.findIndex((p) => p.id === panel.id);
+        if (editorBaseline && idx < 0) {
+          throw new DashboardSaveQueueConflictError();
+        }
+        const nextPanel =
+          editorBaseline !== undefined && idx >= 0
+            ? mergeUnchangedPanelFields(
+                panel,
+                editorBaseline,
+                current.panels[idx],
+              )
+            : panel;
+        cost.change = panelCostChange(
+          idx >= 0 ? current.panels[idx] : null,
+          nextPanel,
+        );
+        const nextPanels =
+          idx >= 0
+            ? current.panels.map((p, i) => (i === idx ? nextPanel : p))
+            : [...current.panels, nextPanel];
+        return { ...current, panels: nextPanels };
+      });
+      if (cost.change === "notify")
+        void panelCost.notify(panel.id, panel.title);
+      // A panel turned into a section no longer costs what its notice said.
+      if (cost.change === "clear") panelCost.clear(panel.id);
+    },
+    [panelCost, persistThrow],
+  );
+  const handleSaveSql = useCallback(
+    async (panelId: string, sql: string) => {
+      const edit: { title?: string } = {};
+      await persistThrow((current) => {
+        const panel = current.panels.find((p) => p.id === panelId);
+        edit.title =
+          panel && serializePanelSql(panel.sql) !== serializePanelSql(sql)
+            ? panel.title
+            : undefined;
+        if (!panel) return current;
+        return {
+          ...current,
+          panels: current.panels.map((p) =>
+            p.id === panelId ? { ...p, sql } : p,
+          ),
+        };
+      });
+      if (edit.title !== undefined) void panelCost.notify(panelId, edit.title);
+    },
+    [panelCost, persistThrow],
+  );
+  const handleSaveEditedPanel = useCallback(
+    async (panel: SqlPanel) => {
+      await handleSavePanel(panel, editingPanel);
+    },
+    [editingPanel, handleSavePanel],
   );
 
   // Column edits apply optimistically through `persist`, the same path as
   // removing a panel; a failed save toasts and refetches the saved config.
   const handleSaveColumns = useCallback(
     (panelId: string, columns: TableColumnConfig[]) => {
-      if (!dashboard) return;
-      persist({
-        ...dashboard,
-        panels: dashboard.panels.map((p) =>
+      persist((current) => ({
+        ...current,
+        panels: current.panels.map((p) =>
           p.id === panelId ? { ...p, config: { ...p.config, columns } } : p,
         ),
-      });
+      }));
     },
-    [dashboard, persist],
+    [persist],
   );
 
   const openEditPanel = useCallback(
@@ -1614,38 +2221,42 @@ function SqlDashboardPageContent({
     (event: DragEndEvent) => {
       setActiveDropSlot(null);
       setActiveDragPanelId(null);
-      if (!dashboard) return;
       const slot = readDropSlot(event.over?.data.current);
       if (!slot) return;
       const panelId = String(event.active.id);
-      const columnExpansion = columnExpansionForDropSlot(
-        buildDashboardPanelGroups(dashboard.panels, dashboardColumns),
-        panelId,
-        slot,
-      );
-      const nextPanels = movePanelToDropSlot(
-        dashboard.panels,
-        panelId,
-        slot,
-        dashboardColumns,
-      );
-      if (nextPanels === dashboard.panels) return;
-      const persistedPanels = columnExpansion?.sectionPanelId
-        ? nextPanels.map((panel) =>
-            panel.id === columnExpansion.sectionPanelId
-              ? { ...panel, columns: columnExpansion.columns }
-              : panel,
-          )
-        : nextPanels;
-      persist({
-        ...dashboard,
-        ...(columnExpansion && !columnExpansion.sectionPanelId
-          ? { columns: columnExpansion.columns }
-          : {}),
-        panels: persistedPanels,
+      persist((current) => {
+        const columns = clampDashboardColumns(
+          current.columns ?? DEFAULT_DASHBOARD_COLUMNS,
+        );
+        const columnExpansion = columnExpansionForDropSlot(
+          buildDashboardPanelGroups(current.panels, columns),
+          panelId,
+          slot,
+        );
+        const nextPanels = movePanelToDropSlot(
+          current.panels,
+          panelId,
+          slot,
+          columns,
+        );
+        if (nextPanels === current.panels) return current;
+        const persistedPanels = columnExpansion?.sectionPanelId
+          ? nextPanels.map((panel) =>
+              panel.id === columnExpansion.sectionPanelId
+                ? { ...panel, columns: columnExpansion.columns }
+                : panel,
+            )
+          : nextPanels;
+        return {
+          ...current,
+          ...(columnExpansion && !columnExpansion.sectionPanelId
+            ? { columns: columnExpansion.columns }
+            : {}),
+          panels: persistedPanels,
+        };
       });
     },
-    [dashboard, dashboardColumns, persist],
+    [persist],
   );
 
   const handleDragCancel = useCallback(() => {
@@ -1654,58 +2265,75 @@ function SqlDashboardPageContent({
   }, []);
 
   const handleSaveName = useCallback(() => {
-    if (!dashboard) return;
     const name = nameInput.trim() || "Untitled Dashboard";
-    persist({ ...dashboard, name });
+    persist((current) => ({ ...current, name }));
     setEditingName(false);
-  }, [dashboard, nameInput, persist]);
+  }, [nameInput, persist]);
 
-  const handleSaveFilterPreset = useCallback(
-    (filterId: string, preset: FilterPreset) => {
+  const handleEditFilterPreset = useCallback(
+    (filterId: string, edit: FilterPresetEdit) => {
       if (!dashboard?.filters) return;
-      persist({
-        ...dashboard,
-        filters: dashboard.filters.map((filter) =>
-          filter.id === filterId
-            ? {
-                ...filter,
-                // The page reads config unvalidated, and the filter bar already
-                // skips a hand-edited `presets` that isn't a list.
-                presets: Array.isArray(filter.presets)
-                  ? [...filter.presets, preset]
-                  : [preset],
-              }
-            : filter,
-        ),
-      });
-      trackEvent("dashboard_filter_preset_saved", {
+      persist((current) =>
+        current.filters
+          ? {
+              ...current,
+              filters: current.filters.map((filter) =>
+                filter.id === filterId
+                  ? {
+                      ...filter,
+                      presets: editFilterPresets(filter.presets, edit),
+                    }
+                  : filter,
+              ),
+            }
+          : current,
+      );
+      trackEvent(FILTER_PRESET_EVENTS[edit.kind], {
         app_name: "analytics",
         template_name: "analytics",
-        value_count: preset.values.length,
+        ...(edit.kind === "add"
+          ? { value_count: edit.preset.values.length }
+          : {}),
       });
     },
     [dashboard, persist],
   );
 
   const handleSaveDescription = useCallback(() => {
-    if (!dashboard) return;
     const description = descriptionInput.trim();
-    persist({
-      ...dashboard,
+    persist((current) => ({
+      ...current,
       description: description || undefined,
-    });
+    }));
     setEditingDescription(false);
-  }, [dashboard, descriptionInput, persist]);
+  }, [descriptionInput, persist]);
+
+  const shownFilters = useMemo(
+    () =>
+      dashboardFiltersWithTraffic(
+        dashboard?.filters,
+        dashboard?.panels ?? [],
+        {
+          label: t("sessions.traffic"),
+          all: t("sessions.allTraffic"),
+          production: t("sessions.productionTraffic"),
+          beta: t("sessions.betaTraffic"),
+        },
+        dashboard?.variables,
+      ),
+    [dashboard?.filters, dashboard?.panels, dashboard?.variables, t],
+  );
 
   const vars = useMemo<Record<string, string>>(() => {
-    const filterValues = dashboard?.filters
-      ? resolveFilterVars(
-          dashboard.filters,
-          (key) => searchParams.get(FILTER_PARAM_PREFIX + key) ?? "",
-        )
-      : {};
-    return { ...(dashboard?.variables ?? {}), ...filterValues };
-  }, [dashboard?.variables, dashboard?.filters, searchParams]);
+    const filterValues = resolveFilterVars(
+      shownFilters,
+      (key) => searchParams.get(FILTER_PARAM_PREFIX + key) ?? "",
+    );
+    return {
+      ...(dashboard?.variables ?? {}),
+      ...withOfferedTraffic(filterValues, shownFilters),
+    };
+  }, [dashboard?.variables, shownFilters, searchParams]);
 
   const timeRangeFilter = useMemo<DashboardFilter | undefined>(
     () => dashboard?.filters?.find((f) => f.id === "timeRange"),
@@ -1723,13 +2351,15 @@ function SqlDashboardPageContent({
   );
 
   const currentReportFilters = useMemo<Record<string, string>>(() => {
-    const out = dashboard?.filters
-      ? extractFilterParams(dashboard.filters, searchParams)
-      : {};
+    const out = reportFiltersWithTraffic(
+      extractFilterParams(shownFilters, searchParams),
+      shownFilters,
+      vars,
+    );
     const tab = searchParams.get("tab");
     if (tab) out.tab = tab;
     return out;
-  }, [dashboard?.filters, searchParams]);
+  }, [shownFilters, searchParams, vars]);
 
   // Reruns on a dashboard change, after the reset closed the dialog, so a
   // report-settings link to another dashboard still opens it.
@@ -2164,7 +2794,37 @@ function SqlDashboardPageContent({
           agentActive={agentActive}
           currentUserEmail={session?.email}
         />
-        {canEdit ? (
+        {builtinDashboard ? (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                size="sm"
+                variant="outline"
+                className="h-8 gap-1.5"
+                disabled={duplicatePending}
+                onClick={() => {
+                  if (!dashboardId) return;
+                  duplicateDashboard({ id: dashboardId });
+                  trackEvent("dashboard_duplicated", {
+                    app_name: "analytics",
+                    template_name: "analytics",
+                    builtin_id: builtinDashboard.id,
+                  });
+                }}
+              >
+                {duplicatePending ? (
+                  <Spinner className="h-3.5 w-3.5" />
+                ) : (
+                  <IconCopy className="h-3.5 w-3.5" />
+                )}
+                {t("sqlDashboard.duplicateToCustomize")}
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              {t("sqlDashboard.duplicateToCustomizeHint")}
+            </TooltipContent>
+          </Tooltip>
+        ) : canEdit ? (
           <ToggleGroup
             type="single"
             value={editing ? "edit" : "view"}
@@ -2212,14 +2872,14 @@ function SqlDashboardPageContent({
           <ViewsMenu dashboardId={dashboardId} canEdit={canEdit} />
         )}
         {annotationEditing.menu}
-        {dashboardId ? (
+        {dashboardId && <CitedInMenu dashboardId={dashboardId} />}
+        {dashboardId && !builtinDashboard ? (
           <ShareButton
             resourceType="dashboard"
             resourceId={dashboardId}
             allowedRoles={["viewer", "editor", "admin"]}
             resourceTitle={dashboard.name}
             variant="compact"
-            triggerClassName="border-0 bg-accent text-accent-foreground hover:bg-accent/80 hover:text-accent-foreground"
             shareUrl={dashboardShareUrl}
             shareTabs={
               creativeContextEnabled
@@ -2708,18 +3368,28 @@ function SqlDashboardPageContent({
       )}
 
       {/* Filters */}
-      {!reportScreenshot &&
-        dashboard.filters &&
-        dashboard.filters.length > 0 && (
-          <DashboardFilterBar
-            filters={dashboard.filters}
-            views={dashboardViewsLoaded ? views : null}
-            viewsRefreshing={dashboardViewsState === "loading"}
-            onSaveView={canEdit ? handleSaveView : undefined}
-            onSavePreset={editing ? handleSaveFilterPreset : undefined}
-            shared={dashboardShared}
-          />
-        )}
+      {!reportScreenshot && shownFilters.length > 0 && (
+        <DashboardFilterBar
+          key={`filters:${loadedDashboardId}`}
+          loadedDashboardId={loadedDashboardId}
+          filters={shownFilters}
+          trailing={
+            shownFilters.some((f) => f.id === TRAFFIC_FILTER_ID) &&
+            dashboardTrafficEnvironment(vars) !== "beta" ? (
+              <UnknownTrafficCount />
+            ) : null
+          }
+          views={dashboardViewsLoaded ? views : null}
+          viewsRefreshing={dashboardViewsState === "loading"}
+          onSaveView={
+            canEdit && loadedDashboardId && loadedDashboardId === dashboardId
+              ? handleSaveView
+              : undefined
+          }
+          onEditPreset={editing ? handleEditFilterPreset : undefined}
+          shared={dashboardShared}
+        />
+      )}
 
       {/* Panels grid */}
       {dashboard.panels.length === 0 ? (
@@ -2831,7 +3501,7 @@ function SqlDashboardPageContent({
                           className="dashboard-grid"
                           style={
                             {
-                              "--dash-cols": row.panels.length,
+                              "--dash-cols": group.columns,
                             } as React.CSSProperties
                           }
                         >
@@ -2844,11 +3514,13 @@ function SqlDashboardPageContent({
                             }}
                             activeSlot={activeDropSlot}
                             disabled={!editing}
+                            gridColumns={group.columns}
                           />
                           {row.panels.map((panel, columnIndex) => (
                             <Fragment key={panel.id}>
                               <PanelCell
                                 panel={panel}
+                                gridColumns={group.columns}
                                 vars={vars}
                                 timeRangeFilter={timeRangeFilter}
                                 remoteEditor={
@@ -2860,13 +3532,20 @@ function SqlDashboardPageContent({
                                 eagerLoad={reportScreenshot}
                                 reportScreenshot={reportScreenshot}
                                 isDragSource={activeDragPanelId === panel.id}
-                                selectedForChat={selectedPanelId === panel.id}
+                                selectedForChat={selectedPanelIds.includes(
+                                  panel.id,
+                                )}
                                 highlighted={highlightedTileId === panel.id}
                                 selectPanelForChat={selectPanelForChat}
+                                panelSelectionTarget={panelSelectionTarget}
                                 onRemovePanel={removePanel}
                                 onEditPanel={openEditPanel}
-                                onSavePanel={handleSavePanel}
+                                onSaveSql={handleSaveSql}
+                                onResizePanel={handleResizePanel}
                                 onSaveColumns={handleSaveColumns}
+                                hasPendingDashboardSave={
+                                  hasPendingDashboardSave
+                                }
                                 dashboardExtensionContext={
                                   dashboardExtensionContext
                                 }
@@ -2880,6 +3559,18 @@ function SqlDashboardPageContent({
                                 }}
                                 activeSlot={activeDropSlot}
                                 disabled={!editing}
+                                gridColumns={group.columns}
+                                columnOffset={row.panels
+                                  .slice(0, columnIndex + 1)
+                                  .reduce(
+                                    (total, item) =>
+                                      total +
+                                      clampPanelWidth(
+                                        item.width,
+                                        group.columns,
+                                      ),
+                                    0,
+                                  )}
                               />
                             </Fragment>
                           ))}
@@ -2903,14 +3594,14 @@ function SqlDashboardPageContent({
           open={editorOpen}
           onOpenChange={handleEditorOpenChange}
           panel={editingPanel}
-          onSave={handleSavePanel}
+          onSave={handleSaveEditedPanel}
           dashboardId={dashboardId ?? ""}
           existingPanelTitles={dashboard.panels.map((p) => p.title)}
         />
       ) : null}
     </DashboardReportCaptureSurface>
   );
-  return (
+  const dashboardPage = (
     <DashboardAnnotationsProvider
       dashboardId={loadedDashboardId}
       annotations={dashboard.annotations}
@@ -2921,5 +3612,12 @@ function SqlDashboardPageContent({
       {content}
       {annotationEditing.dialogs}
     </DashboardAnnotationsProvider>
+  );
+  return (
+    <TrafficEnvironmentContext.Provider
+      value={dashboardTrafficEnvironment(vars)}
+    >
+      {dashboardPage}
+    </TrafficEnvironmentContext.Provider>
   );
 }

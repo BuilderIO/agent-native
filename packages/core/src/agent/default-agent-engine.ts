@@ -7,7 +7,7 @@
  * goes through this module so the scope rules live in one place.
  */
 
-import type { ActionCaller } from "../action.js";
+import type { AuditAttribution } from "../audit/attribution.js";
 import { recordOrgAdminAuditEvent } from "../audit/org-admin.js";
 import {
   getRequestContext,
@@ -62,10 +62,7 @@ export type DefaultAgentEngineAuthority =
 export interface DefaultAgentEngineChangeMeta {
   /** Action or route name recorded on the audit event. */
   actionName: string;
-  caller?: ActionCaller;
-  threadId?: string;
-  turnId?: string;
-  runId?: string;
+  attribution: AuditAttribution;
 }
 
 export interface DefaultAgentEngineSelection {
@@ -99,6 +96,29 @@ function hasEngine(value: Record<string, unknown>): boolean {
   return typeof value.engine === "string" && value.engine.trim().length > 0;
 }
 
+export function isDefaultAgentEngineScopeResolved(
+  ctx: DefaultAgentEngineContext = requestContext(),
+): boolean {
+  return !!(
+    normalizedContext(ctx).orgId ||
+    ctx.orgScope === "personal" ||
+    ctx.defaultAgentEngineScope === "deployment"
+  );
+}
+
+/**
+ * A scoped row answers with what {@link writeDefaultAgentEngineSelection}
+ * saves. Engine `config` there has no recorded owner, so an endpoint in it
+ * must not receive whichever key the run resolves.
+ */
+function scopedDefaultValue(
+  row: Record<string, unknown>,
+): Record<string, unknown> | null {
+  if (!hasEngine(row)) return null;
+  const { config: _unownedConfig, ...value } = row;
+  return value;
+}
+
 /**
  * Read the default that applies to `ctx` (the current request when omitted):
  * the organization's row, else an explicitly personal user's own row, else
@@ -112,17 +132,13 @@ export async function readDefaultAgentEngineSettingDetailed(
   ctx: DefaultAgentEngineContext = requestContext(),
 ): Promise<DefaultAgentEngineRead> {
   const { userEmail, orgId } = normalizedContext(ctx);
-  if (
-    !orgId &&
-    ctx.orgScope !== "personal" &&
-    ctx.defaultAgentEngineScope !== "deployment"
-  ) {
+  if (!isDefaultAgentEngineScopeResolved(ctx)) {
     throw new Error("Organization scope could not be resolved.");
   }
   if (orgId) {
     const scoped = await getOrgSetting(orgId, DEFAULT_AGENT_ENGINE_SETTING_KEY);
     if (scoped) {
-      return { value: hasEngine(scoped) ? scoped : null, source: "org" };
+      return { value: scopedDefaultValue(scoped), source: "org" };
     }
   } else if (userEmail && ctx.orgScope === "personal") {
     const scoped = await getUserSetting(
@@ -130,7 +146,7 @@ export async function readDefaultAgentEngineSettingDetailed(
       DEFAULT_AGENT_ENGINE_SETTING_KEY,
     );
     if (scoped) {
-      return { value: hasEngine(scoped) ? scoped : null, source: "user" };
+      return { value: scopedDefaultValue(scoped), source: "user" };
     }
   }
 
@@ -340,14 +356,11 @@ async function recordDefaultAgentEngineAudit(input: {
     userEmail,
     orgId,
     status,
-    caller: meta.caller,
+    attribution: meta.attribution,
     args: {
       operation,
       ...(selection ?? {}),
       ...(input.reason ? { reason: input.reason } : {}),
     },
-    threadId: meta.threadId,
-    turnId: meta.turnId,
-    runId: meta.runId,
   });
 }

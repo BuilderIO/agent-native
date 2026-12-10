@@ -3,12 +3,13 @@ import { randomUUID } from "node:crypto";
 import { jwtVerify } from "jose";
 
 import { AGENT_AUDIT_LOG_CREATE_SQL } from "../audit/store.js";
+import { defineCache } from "../cache/index.js";
+import { sql } from "../db/sql.js";
 import {
   decryptSecretValue,
   encryptSecretValue,
   isEncryptedSecretValue,
 } from "../secrets/crypto.js";
-import { createTtlCache } from "../shared/ttl-cache.js";
 import {
   IDENTITY_RETIRED_EMAILS_CREATE_SQL,
   identityCredentialLockKey,
@@ -41,6 +42,8 @@ export type IdentityColumn = {
     | "unsupported-oauth";
   /** Email-change behavior. Omitted means rewrite the value to the new address. */
   emailChange?: IdentityEmailChange;
+  /** The other key columns. An email change refuses when the new address already holds the same key. */
+  uniqueWith?: readonly string[];
   /** Offboarding behavior. Omitted means offboard.ts derives it from `mode`. */
   offboard?: IdentityOffboard;
   /** How an organization-scoped offboard finds this organization's rows. Omitted means an `org_id` column. */
@@ -131,6 +134,17 @@ export const IDENTITY_REKEY_COLUMNS: readonly IdentityColumn[] = [
   },
   { table: "agent_turn_initiators", column: "principal_email" },
   { table: "chat_threads", column: "owner_email" },
+  {
+    table: "chat_thread_viewer_state",
+    column: "user_email",
+    emailChange: "rekey",
+    uniqueWith: ["thread_id"],
+    offboard: "delete",
+    orgScope: {
+      column: "thread_id",
+      references: { table: "chat_threads", column: "id", orgColumn: "org_id" },
+    },
+  },
   { table: "chat_thread_shares", column: "principal_id", mode: "user-share" },
   { table: "chat_thread_shares", column: "created_by" },
   { table: "data_programs", column: "owner_email" },
@@ -141,6 +155,8 @@ export const IDENTITY_REKEY_COLUMNS: readonly IdentityColumn[] = [
   { table: "agent_harness_sessions", column: "owner_email" },
   { table: "workspace_apps", column: "owner_email" },
   { table: "private_icon_assets", column: "owner_email" },
+  { table: "private_media", column: "owner_email" },
+  { table: "staged_uploads", column: "owner_email" },
   { table: "application_state", column: "session_id", mode: "state-session" },
   { table: "oauth_tokens", column: "owner", mode: "unsupported-oauth" },
   { table: "workspace_connections", column: "owner_email" },
@@ -153,6 +169,7 @@ export const IDENTITY_REKEY_COLUMNS: readonly IdentityColumn[] = [
   { table: "tool_hidden_extensions", column: "owner_email" },
   { table: "tool_consents", column: "viewer_email", mode: "viewer-consent" },
   { table: "integration_identity_links", column: "user_email" },
+  { table: "integration_user_grants", column: "owner_email" },
   {
     table: "workspace_user_groups",
     column: "member_emails_json",
@@ -187,6 +204,32 @@ export const IDENTITY_REKEY_COLUMNS: readonly IdentityColumn[] = [
   { table: "integration_conversation_scopes", column: "owner_email" },
   { table: "integration_usage_budgets", column: "owner_email" },
   { table: "mcp_device_codes", column: "owner_email", offboard: "delete" },
+  // A removed member's pending MCP approvals have no one left to review them.
+  {
+    table: "mcp_action_approvals",
+    column: "owner_email",
+    offboard: "delete",
+  },
+  {
+    table: "mcp_action_approvals",
+    column: "approver_email",
+    offboard: "retain",
+  },
+  {
+    table: "mcp_script_calls",
+    column: "owner_email",
+    offboard: "retain",
+  },
+  {
+    table: "mcp_script_continuations",
+    column: "owner_email",
+    offboard: "retain",
+  },
+  {
+    table: "mcp_script_approval_batches",
+    column: "owner_email",
+    offboard: "retain",
+  },
   // A missing connect-token row reads as "not revoked", so revoke, never delete.
   { table: "mcp_connect_tokens", column: "owner_email", offboard: "revoke" },
   { table: "mcp_connect_tokens", column: "created_by" },
@@ -228,6 +271,20 @@ export const IDENTITY_REKEY_COLUMNS: readonly IdentityColumn[] = [
     emailChange: "delete",
     offboard: "delete",
   },
+  {
+    table: "automation_sharing_grants",
+    column: "user_email",
+    emailChange: "rekey",
+    offboard: "delete",
+    orgScope: {
+      column: "resource_id",
+      references: {
+        table: "automation_sharing_overlays",
+        column: "resource_id",
+        orgColumn: "organization_id",
+      },
+    },
+  },
   { table: "resource_access_requests", column: "owner_email" },
   { table: "agent_review_comments", column: "author_email" },
   { table: "agent_review_comments", column: "owner_email" },
@@ -247,6 +304,19 @@ export const IDENTITY_REKEY_COLUMNS: readonly IdentityColumn[] = [
     column: "author_email",
   },
   { table: "agent_team_run_queue", column: "owner_email" },
+  // Expired presence state is cleared while its client ownership is retained.
+  {
+    table: "_collab_awareness",
+    column: "actor_email",
+    emailChange: "rekey",
+    offboard: "retain",
+  },
+  // Submission history keeps the original actor as attribution when a member leaves.
+  {
+    table: "agent_chat_submission_inbox",
+    column: "actor_email",
+    offboard: "retain",
+  },
   { table: "sessions", column: "email" },
   { table: "scim_user", column: "primary_email" },
   { table: "agent_native_embed_tickets", column: "owner_email" },
@@ -271,6 +341,12 @@ export const IDENTITY_REKEY_IGNORED_COLUMNS = new Set([
   "tool_history.actor_email",
   "tool_history.owner_email",
   "agent_resource_versions.created_by",
+  // Per-turn grants, chat-turn admissions and mint counters expire within minutes; they lapse instead of rekeying.
+  "mcp_turn_grants.owner_email",
+  "mcp_chat_turn_admissions.owner",
+  "mcp_chat_turn_mints.owner",
+  // Creator attribution on a Vault key, kept as written; the key is owned by its scope.
+  "app_secrets.created_by",
   "agent_review_comments.created_by",
   "agent_human_review_summaries.created_by",
   "organizations.created_by",
@@ -298,6 +374,8 @@ export const IDENTITY_REKEY_IGNORED_COLUMNS = new Set([
   // Browser-extension session ids; the row identity is owner_email.
   "agent_native_browser_sessions.session_id",
   "agent_native_browser_session_requests.session_id",
+  // Stable AgentHarness session primary key; owner email is rekeyed on its parent session row.
+  "agent_harness_session_events.session_id",
 ]);
 
 const IDENTITY_COLUMN_PATTERN =
@@ -317,6 +395,56 @@ function appIdentityRegistry(): Map<string, AppIdentityColumn> {
   return (appIdentityGlobal[APP_IDENTITY_COLUMNS_KEY] ??= new Map());
 }
 
+const FIRST_PARTY_APP_IDENTITY_COLUMNS: readonly AppIdentityColumn[] = [
+  {
+    table: "dispatch_identity_links",
+    column: "owner_email",
+    emailChange: "rekey",
+    offboard: "delete",
+    reason:
+      "A linked chat identity acts as its owner; transferring it would let the departed member act as the successor.",
+  },
+  {
+    table: "dispatch_link_tokens",
+    column: "owner_email",
+    emailChange: "rekey",
+    offboard: "delete",
+    reason:
+      "An unclaimed link token binds a chat identity to its owner; the successor mints their own.",
+  },
+  {
+    table: "identity_sso_authorization_code",
+    column: "email",
+    emailChange: "delete",
+    offboard: "delete",
+    reason:
+      "Unconsumed single-use code that asserts this address to an app; the member signs in again.",
+  },
+  {
+    table: "identity_sso_bootstrap",
+    column: "email",
+    emailChange: "delete",
+    offboard: "delete",
+    reason:
+      "Unconsumed single-use sign-in bootstrap for this address; the member signs in again.",
+  },
+  ...[
+    "dispatch_destinations",
+    "dispatch_dreams",
+    "dispatch_link_tokens",
+    "vault_secrets",
+    "workspace_resources",
+  ].map(
+    (table): AppIdentityColumn => ({
+      table,
+      column: "created_by",
+      emailChange: "retain",
+      offboard: "retain",
+      reason: "Creator attribution; ownership is owner_email.",
+    }),
+  ),
+];
+
 const samePolicy = (a: AppIdentityColumn, b: AppIdentityColumn) =>
   JSON.stringify({ ...a, reason: "" }) === JSON.stringify({ ...b, reason: "" });
 
@@ -333,9 +461,17 @@ export function registerIdentityColumns(
     ...IDENTITY_REKEY_COLUMNS.map(({ table, column }) => `${table}.${column}`),
     ...IDENTITY_REKEY_IGNORED_COLUMNS,
   ]);
+  const firstParty = new Map(
+    FIRST_PARTY_APP_IDENTITY_COLUMNS.map((entry) => [
+      `${entry.table}.${entry.column}`,
+      entry,
+    ]),
+  );
   const registry = appIdentityRegistry();
   for (const entry of columns) {
     const key = `${entry.table}.${entry.column}`;
+    const builtIn = firstParty.get(key);
+    if (builtIn && samePolicy(builtIn, entry)) continue;
     const identifiers = [entry.table, entry.column];
     if (entry.orgScope) {
       identifiers.push(entry.orgScope.column);
@@ -362,7 +498,7 @@ export function registerIdentityColumns(
       throw new Error(
         `Identity column ${key} is secret-scoped; it can only be rekeyed or retained on email change and deleted or retained on offboard.`,
       );
-    if (core.has(key))
+    if (core.has(key) || builtIn)
       throw new Error(
         `Identity column ${key} is owned by the framework registry and cannot be redeclared by an app.`,
       );
@@ -406,7 +542,10 @@ export function resolveIdentityColumns(
 ): IdentityColumn[] {
   const entries: IdentityColumn[] = [
     ...IDENTITY_REKEY_COLUMNS,
-    ...[...appIdentityRegistry().values()].map(
+    ...[
+      ...FIRST_PARTY_APP_IDENTITY_COLUMNS,
+      ...appIdentityRegistry().values(),
+    ].map(
       ({ reason: _reason, mode, ...entry }): IdentityColumn =>
         mode === "secret-scope" ? { ...entry, mode } : entry,
     ),
@@ -471,14 +610,16 @@ export function assertIdentityColumnRows(
   return resolveIdentityColumns(rows);
 }
 
+export const IDENTITY_SCHEMA_COLUMNS_QUERY = sql`
+  SELECT table_name, column_name FROM information_schema.columns
+  WHERE table_schema = 'public'
+  ORDER BY table_name, column_name
+`;
+
 export async function assertIdentityColumnsRegistered(
   db: IdentityRekeyDb,
 ): Promise<IdentityColumn[]> {
-  const rows = await db.unsafe(
-    `SELECT table_name, column_name FROM information_schema.columns
-     WHERE table_schema = 'public'
-     ORDER BY table_name, column_name`,
-  );
+  const rows = await db.unsafe(IDENTITY_SCHEMA_COLUMNS_QUERY.sql);
   return resolveIdentityColumns(rows);
 }
 
@@ -566,19 +707,18 @@ export interface IdentityRekeyResult {
  * retry of a rekey that already failed once.
  */
 const IDLE_REKEY_PROBE_TTL_MS = 15_000;
-const idleRekeyEmails = createTtlCache<true>({
+const idleRekeyEmails = defineCache<true>({
+  name: "identity.idle-rekey",
   ttlMs: IDLE_REKEY_PROBE_TTL_MS,
   maxEntries: 4_096,
 });
-let rekeyLedgerGeneration = 0;
 
 function markRekeyLedgerPending(): void {
-  rekeyLedgerGeneration += 1;
-  idleRekeyEmails.clear();
+  void idleRekeyEmails.clear();
 }
 
 export function __resetIdleIdentityRekeyProbeCacheForTests(): void {
-  idleRekeyEmails.clear();
+  void idleRekeyEmails.clear();
 }
 
 export type IdentityRekeyLedgerStatus = "pending" | "done";
@@ -764,11 +904,13 @@ export async function resumePendingIdentityRekeys(
   options: { ensureLedger?: boolean; cacheIdle?: boolean } = {},
 ): Promise<void> {
   const normalizedEmail = email.trim().toLowerCase();
-  if (options.cacheIdle && idleRekeyEmails.get(normalizedEmail)) return;
-  const generation = rekeyLedgerGeneration;
-  const rememberIdle = () => {
-    if (options.cacheIdle && generation === rekeyLedgerGeneration) {
-      idleRekeyEmails.set(normalizedEmail, true);
+  if (options.cacheIdle && (await idleRekeyEmails.get(normalizedEmail))) {
+    return;
+  }
+  const generation = idleRekeyEmails.generation;
+  const rememberIdle = async () => {
+    if (options.cacheIdle) {
+      await idleRekeyEmails.set(normalizedEmail, true, { generation });
     }
   };
   if (options.ensureLedger !== false) await ensureIdentityRekeyLedger(db);
@@ -791,13 +933,13 @@ export async function resumePendingIdentityRekeys(
           String((error as { message?: unknown }).message ?? error),
         ))
     ) {
-      rememberIdle();
+      await rememberIdle();
       return;
     }
     throw error;
   }
   if (rows.length === 0) {
-    rememberIdle();
+    await rememberIdle();
     return;
   }
   for (const row of rows) {
@@ -1437,6 +1579,19 @@ export async function rekeyIdentity(
           [...args, newEmail],
         );
     } else {
+      if (entry.uniqueWith?.length) {
+        const sameKey = entry.uniqueWith
+          .map((column) => `target.${quote(column)} = source.${quote(column)}`)
+          .join(" AND ");
+        const collisionRows = await db.unsafe(
+          `SELECT 1 FROM ${quote(entry.table)} source JOIN ${quote(entry.table)} target ON ${sameKey} AND LOWER(target.${quote(entry.column)}) = LOWER($2) WHERE LOWER(source.${quote(entry.column)}) = LOWER($1) LIMIT 1`,
+          [oldEmail, newEmail],
+        );
+        if (collisionRows.length)
+          throw new Error(
+            `${entry.table} key collision detected; no identity data was changed.`,
+          );
+      }
       if (!options.dryRun) {
         const update = await db.unsafe(
           `UPDATE ${quote(entry.table)} SET ${quote(entry.column)} = $${args.length + 1} WHERE ${where}`,

@@ -258,11 +258,17 @@ ngrok를 통해 Claude를 테스트할 때 프로덕션 빌드(`pnpm build` 다�
 
 ## 클라이언트 지원 및 캐싱 {#client-support}
 
-현재 공식 MCP 앱 클라이언트 목록에는 Claude, Claude Desktop, VS Code GitHub Copilot, Goose, Postman, MCPJam, ChatGPT 및 Cursor가 포함됩니다. 호스트 지원은 여전히 ​​계획, 릴리스 채널 및 클라이언트 버전에 따라 다르므로 [MCP extension support matrix](https://modelcontextprotocol.io/extensions/client-matrix)를 확인하세요. ChatGPT 맞춤형 MCP 앱은 ChatGPT 웹의 Business 및 Enterprise/Edu 작업 공간용 개발자 모드를 통해 사용할 수 있습니다. OpenAI의 [developer mode and MCP apps](https://help.openai.com/en/articles/12584461-developer-mode-and-full-mcp-apps-in-chatgpt-beta) 노트를 참조하세요.
+MCP Apps를 인라인으로 렌더링하는 호스트에는 웹·데스크톱·모바일의 Claude 채팅과 Claude Desktop의 [Code](https://github.com/anthropics/claude-code/issues/103809) 탭이 포함됩니다. 그 밖의 지원 클라이언트: ChatGPT; VS Code GitHub Copilot (1.109+); Microsoft 365 Copilot; Cursor (2.6+); Goose; Postman; MCPJam; Codex Desktop (26.616+); T3 Code (Codex). 지원 여부는 요금제, 릴리스 채널 및 클라이언트 버전에 따라 다릅니다. 참조: [MCP extension support matrix](https://modelcontextprotocol.io/extensions/client-matrix)를 확인하세요. ChatGPT 맞춤형 MCP 앱은 ChatGPT 웹의 Business 및 Enterprise/Edu 작업 공간용 개발자 모드를 통해 사용할 수 있습니다. OpenAI의 [developer mode and MCP apps](https://help.openai.com/en/articles/12584461-developer-mode-and-full-mcp-apps-in-chatgpt-beta) 노트를 참조하세요.
 
-Claude 코드, Codex 및 기타 CLI/코드 편집기 클라이언트는 MCP 앱을 지원할 때 여전히 동일한 리소스와 메타데이터를 수신하지만 정확한 표면에서 인라인 iframe 렌더링을 확인하지 않는 한 이를 링크아웃 호스트로 처리합니다. 호스트가 iframe을 렌더링하지 않기로 선택한 경우 딥 링크는 안정적인 대체 수단으로 남아 있습니다. 실제로 모든 에이전트 기반 앱은 가능한 호스트에서 인라인 검토/편집을 위한 MCP 앱과 전체 앱으로의 범용 왕복을 위한 `link`를 모두 사용하여 작성되어야 합니다.
+Claude Code 터미널, Cowork, claude.ai 웹의 Code 및 Codex CLI에서는 딥 링크 대체 수단을 사용하세요. [Cowork는 아직 MCP Apps 지원을 선언하지 않으며, 같은 커넥터에서 사용하면 커넥터를 다시 연결할 때까지 Chat의 인라인 앱이 사라질 수 있습니다.](https://github.com/anthropics/claude-code/issues/103924) 호스트가 iframe을 렌더링하지 않기로 선택한 경우 딥 링크는 안정적인 대체 수단으로 남아 있습니다. 실제로 모든 에이전트 기반 앱은 가능한 호스트에서 인라인 검토/편집을 위한 MCP 앱과 전체 앱으로의 범용 왕복을 위한 `link`를 모두 사용하여 작성되어야 합니다.
 
 Claude 및 ChatGPT는 기존 사용자 정의 커넥터에 대한 도구 및 리소스 메타데이터를 캐시할 수 있습니다. MCP 앱 메타데이터를 변경한 후 새로운 도구 호출로 확인하세요. 호스트가 여전히 이전 설명자를 사용하는 경우 Claude 커넥터를 다시 연결하거나 ChatGPT 커넥터를 다시 검색/검토하여 카탈로그를 새로 고치십시오. Claude가 배포 후 도구 설명자에 있는 `_meta.ui.csp` 또는 `_meta.ui.permissions`에 대한 경고를 기록하는 경우 해당 커넥터는 오래된 메타데이터를 사용하고 있는 것입니다. Claude 커넥터를 삭제/다시 연결하고 새로운 채팅을 시작하세요.
+
+## 카드를 받는 사람 {#who-gets-cards}
+
+연결된 채팅 앱은 Claude와 ChatGPT처럼 앱 자체의 OAuth 로그인이나 연결 토큰으로 사람으로 로그인되어 있고 접근 권한에 쓰기(`mcp:write`)가 포함되어 있으면 기본적으로 MCP App 카드(`_meta.ui` 도구 메타데이터와 해당 `ui://` 리소스)를 받습니다. 따로 켤 설정은 없습니다. 카드가 아직 랩이던 때 연결한 채팅 앱은 그곳에서 앱을 다시 연결할 때까지 이전 도구 목록을 유지할 수 있습니다. 카드는 앱 전체를 열 수 있으므로, 그 밖의 연결은 `link` 딥 링크가 포함된 일반 결과를 받습니다. 읽기 전용 연결, 공유 `ACCESS_TOKEN`(`AGENT_NATIVE_OWNER_EMAIL`이 설정되어 있어도), A2A 토큰, 독립 실행형 stdio 서버, 서비스 주체가 여기에 해당합니다.
+
+ChatGPT 앱 디렉터리 카탈로그(`/mcp/directory`)와 `x-agent-native-mcp-inline-apps` 헤더를 보내는 Agent-Native 자체 퍼스트 파티 클라이언트도 카드를 받습니다. `AGENT_NATIVE_MCP_APPS_INLINE` 및 `AGENT_NATIVE_MCP_APPS_INLINE_ALLOW_EMAILS` 환경 변수는 더 이상 읽지 않으므로 어느 것도 카드를 끄지 않습니다. 둘 중 하나라도 설정되어 있으면 서버가 경고를 한 번 기록합니다.
 
 ## 테스트 {#testing}
 

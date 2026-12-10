@@ -6,13 +6,21 @@ import { getDbExec, getScopedDbExec } from "../db/client.js";
 import type { ExtensionChangeTarget } from "../extensions/change-marker.js";
 import { isOrgMember } from "../org/membership.js";
 import { invalidateCollabAccessCache } from "../server/poll.js";
-import { getRequestUserEmail } from "../server/request-context.js";
+import {
+  getRequestOrgId,
+  getRequestUserEmail,
+} from "../server/request-context.js";
 import { assertWorkspaceUserGroupIds } from "../workspace-connections/groups.js";
 import { assertAccess, ForbiddenError } from "./access.js";
 import {
   getExtensionShareChangeTargets,
   notifyExtensionShareChanged,
 } from "./actions/extension-change.js";
+import {
+  isAnyOrgAgent,
+  isShareableAgent,
+  orgAgentName,
+} from "./agent-principals.js";
 import {
   requireShareableResource,
   type ShareableResourceRegistration,
@@ -57,6 +65,16 @@ export async function isOrgMemberOrInvited(
   return invited.rows.length > 0;
 }
 
+/** A person in the org (or invited to it), or one of the org's agents. */
+// raw-sql-ok: only bound args; the flagged flow is the constant column list in listServicePrincipalPolicies.
+export async function isOrgPrincipal(
+  orgId: string,
+  email: string,
+): Promise<boolean> {
+  if (await isOrgMemberOrInvited(orgId, email)) return true;
+  return isShareableAgent(orgId, email);
+}
+
 function nanoid(size = 12): string {
   const chars =
     "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
@@ -94,6 +112,12 @@ export interface GrantResourceAccessInput {
    * Share replaces roles in both directions; approving a request only raises.
    */
   keepStrongerRole?: boolean;
+  /**
+   * The role the acting user needs. Only server code can set it, so an
+   * action that lets editors invite weaker roles passes `editor` and fixes
+   * the granted role itself. Defaults to `admin`.
+   */
+  actorMinRole?: ShareRole;
 }
 
 export interface GrantResourceAccessResult {
@@ -135,7 +159,7 @@ export async function grantResourceAccess(
   const access = await assertAccess(
     input.resourceType,
     input.resourceId,
-    "admin",
+    input.actorMinRole ?? "admin",
   );
   const actor = getRequestUserEmail();
   if (!actor) throw new ForbiddenError("Not signed in");
@@ -152,6 +176,27 @@ export async function grantResourceAccess(
     fail("User shares must use an email address, not an internal user id.", {
       errorCode: "invalid_user_share_principal",
     });
+  }
+  const grantOrgId = access.resource?.orgId as string | undefined | null;
+  if (
+    input.principalType === "user" &&
+    ((grantOrgId && orgAgentName(principalId, grantOrgId) !== null) ||
+      (await isAnyOrgAgent(principalId)))
+  ) {
+    // Agents are suggested only to people acting inside the resource's org,
+    // so an outside collaborator with admin access cannot grant one either.
+    // Another org's agent, or any agent on a resource with no org, is refused.
+    const actingOrgId = getRequestOrgId()?.toLowerCase();
+    if (
+      !grantOrgId ||
+      orgAgentName(principalId, grantOrgId) === null ||
+      actingOrgId !== grantOrgId.toLowerCase() ||
+      !(await isShareableAgent(grantOrgId, principalId))
+    ) {
+      throw new ForbiddenError(
+        `${principalId} can only be added by someone in its organization.`,
+      );
+    }
   }
   if (input.principalType === "group") {
     const resourceOrgId = access.resource?.orgId as string | undefined | null;
@@ -172,7 +217,11 @@ export async function grantResourceAccess(
   // registration cannot be bypassed by a second entry point.
   await reg.assertSharingChange?.({
     resource: access.resource,
-    change: { kind: "grant" },
+    change: {
+      kind: "grant",
+      principalType: input.principalType,
+      principalId,
+    },
   });
   const extensionTargetsBefore = await getExtensionShareChangeTargets(
     input.resourceType,
@@ -187,7 +236,8 @@ export async function grantResourceAccess(
       );
     }
     if (input.principalType === "user") {
-      const ok = await isOrgMemberOrInvited(resourceOrgId, principalId);
+      // raw-sql-ok: only bound args; the flagged flow is the constant column list in listServicePrincipalPolicies.
+      const ok = await isOrgPrincipal(resourceOrgId, principalId);
       if (!ok) {
         throw new ForbiddenError(
           `${principalId} is not in your organization. Invite them to the organization first, then share.`,
@@ -291,7 +341,11 @@ export async function grantResourceAccess(
     try {
       await reg.assertSharingChange?.({
         resource: access.resource,
-        change: { kind: "grant" },
+        change: {
+          kind: "grant",
+          principalType: input.principalType,
+          principalId,
+        },
       });
     } catch (error) {
       if (write.kind === "created") {

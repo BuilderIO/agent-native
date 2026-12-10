@@ -24,6 +24,16 @@ const mockState = vi.hoisted(() => ({
 }));
 
 const mockUploadFile = vi.hoisted(() => vi.fn());
+const mockProbeHasAudioStream = vi.hoisted(() =>
+  vi.fn(async (): Promise<boolean | null> => null),
+);
+const mockProbeMediaInfo = vi.hoisted(() => vi.fn());
+const mockRemuxWebmToSeekable = vi.hoisted(() =>
+  vi.fn(async (bytes: Uint8Array, _options?: unknown) => ({
+    changed: false,
+    bytes,
+  })),
+);
 const mockHostedUploadFile = vi.hoisted(() => vi.fn());
 const mockDeleteS3ObjectByUrl = vi.hoisted(() => vi.fn());
 const mockConsumeHostedClipRecording = vi.hoisted(() => vi.fn());
@@ -34,6 +44,8 @@ const mockFetchS3ObjectByUrl = vi.hoisted(() => vi.fn());
 const mockDispatchPostFinalizeJob = vi.hoisted(() =>
   vi.fn(async () => undefined),
 );
+const mockReconcileMeetingOnRecordingReady = vi.hoisted(() => vi.fn());
+const mockReconcileMeetingOnRecordingFailed = vi.hoisted(() => vi.fn());
 const mockClearSeekableRepairPending = vi.hoisted(() => vi.fn());
 const mockMarkSeekableRepairPending = vi.hoisted(() => vi.fn());
 const mockEnsureRecordingThumbnail = vi.hoisted(() =>
@@ -68,8 +80,23 @@ const mockUpdateWhere = vi.hoisted(() =>
 const mockUpdateSet = vi.hoisted(() =>
   vi.fn(() => ({ where: mockUpdateWhere })),
 );
+const mockInsertReturning = vi.hoisted(() =>
+  vi.fn(async () => {
+    if ((mockState.transcriptRows ?? []).length > 0) return [];
+    mockState.transcriptRows = [
+      {
+        recordingId: "rec_1",
+        status: "pending",
+        updatedAt: new Date().toISOString(),
+        fullText: "",
+        source: null,
+      },
+    ];
+    return [{ recordingId: "rec_1" }];
+  }),
+);
 const mockInsertOnConflictDoNothing = vi.hoisted(() =>
-  vi.fn(async () => undefined),
+  vi.fn(() => ({ returning: mockInsertReturning })),
 );
 const mockInsertValues = vi.hoisted(() =>
   vi.fn(() => ({ onConflictDoNothing: mockInsertOnConflictDoNothing })),
@@ -78,11 +105,8 @@ const mockDb = vi.hoisted(() => ({
   select: vi.fn(() => ({
     from: vi.fn((table: { recordingId?: string }) => ({
       where: vi.fn(async () => {
-        if (
-          table?.recordingId === "recordingTranscripts.recordingId" &&
-          mockState.transcriptRows
-        ) {
-          return mockState.transcriptRows;
+        if (table?.recordingId === "recordingTranscripts.recordingId") {
+          return mockState.transcriptRows ?? [];
         }
         const next = mockState.selectRows.shift();
         return next ?? [mockState.existingRecording];
@@ -143,6 +167,8 @@ vi.mock("@agent-native/core/server", () => ({
     clips: { hostedStorage: { maxClipBytes: mockHostedMaxClipBytes.value } },
   }),
   getRequestOrgId: vi.fn(() => undefined),
+  resolveHasBuilderGatewayCredential: vi.fn(async () => true),
+  BuilderCredentialLookupError: class BuilderCredentialLookupError extends Error {},
 }));
 
 vi.mock("@agent-native/core/server/request-context", () => ({
@@ -184,6 +210,11 @@ vi.mock("../server/db/index.js", () => ({
     },
     recordingTranscripts: {
       recordingId: "recordingTranscripts.recordingId",
+      status: "recordingTranscripts.status",
+      updatedAt: "recordingTranscripts.updatedAt",
+      fullText: "recordingTranscripts.fullText",
+      source: "recordingTranscripts.source",
+      failureReason: "recordingTranscripts.failureReason",
     },
   },
 }));
@@ -210,7 +241,10 @@ vi.mock("../server/lib/post-finalize-dispatch.js", () => ({
 }));
 
 vi.mock("../server/lib/reconcile-meeting-on-finalize.js", () => ({
-  reconcileMeetingOnRecordingReady: vi.fn(async () => undefined),
+  reconcileMeetingOnRecordingFailed: (...args: unknown[]) =>
+    mockReconcileMeetingOnRecordingFailed(...args),
+  reconcileMeetingOnRecordingReady: (...args: unknown[]) =>
+    mockReconcileMeetingOnRecordingReady(...args),
 }));
 
 vi.mock("../server/lib/faststart.js", () => ({
@@ -266,11 +300,10 @@ vi.mock("../server/lib/upload-lease.js", () => ({
 }));
 
 vi.mock("../server/lib/video-remux.js", () => ({
-  probeHasAudioStream: vi.fn(async () => null),
-  remuxWebmToSeekable: vi.fn(async (bytes: Uint8Array) => ({
-    changed: false,
-    bytes,
-  })),
+  probeHasAudioStream: () => mockProbeHasAudioStream(),
+  probeMediaInfo: (...args: unknown[]) => mockProbeMediaInfo(...args),
+  remuxWebmToSeekable: (bytes: Uint8Array, options?: unknown) =>
+    mockRemuxWebmToSeekable(bytes, options),
 }));
 
 vi.mock("../server/lib/video-storage.js", () => ({
@@ -290,7 +323,7 @@ vi.mock("./lib/ensure-seekable-video.js", () => ({
     (videoUrl: string | null | undefined) =>
       typeof videoUrl === "string" && videoUrl.startsWith("https://"),
   ),
-  markRecordingSeekable: vi.fn(),
+  markRecordingSeekable: vi.fn(async () => undefined),
 }));
 
 import {
@@ -321,6 +354,7 @@ describe("finalize-recording chunk completeness", () => {
     mockHostedMaxClipBytes.value = 16;
     mockConsumeHostedClipRecording.mockResolvedValue({ ok: true });
     mockReleaseHostedClipRecording.mockResolvedValue(undefined);
+    mockMarkSeekableRepairPending.mockResolvedValue(undefined);
     mockReadAppState.mockImplementation(async (key: string) => {
       if (key === "recording-upload-rec_1") return mockState.uploadState;
       return null;
@@ -461,6 +495,10 @@ describe("finalize-recording chunk completeness", () => {
         failureReason: expect.stringContaining("missing chunk 1"),
       }),
     );
+    expect(mockReconcileMeetingOnRecordingFailed).toHaveBeenCalledWith({
+      recordingId: "rec_1",
+      ownerEmail: "owner@example.com",
+    });
     expect(
       mockTrack.mock.calls.filter(
         ([eventName]) => eventName === "clips_upload_blocking_failure",
@@ -1038,6 +1076,107 @@ describe("finalize-recording media serve verification", () => {
     );
   });
 
+  it("saves the length, size and missing audio an upload left out, from the file", async () => {
+    seedBufferedRecording();
+    mockState.uploadState = {
+      ...mockState.uploadState,
+      durationMs: 0,
+      width: 0,
+      height: 0,
+    };
+    // A browser's WebM often has no length until the seekable rewrite adds one.
+    const rewritten = new Uint8Array([7, 7, 7]);
+    mockRemuxWebmToSeekable.mockResolvedValueOnce({
+      changed: true,
+      bytes: rewritten,
+    });
+    mockProbeMediaInfo.mockResolvedValueOnce({
+      durationMs: 4200,
+      width: 320,
+      height: 240,
+      hasAudio: false,
+    });
+    mockProbeHasAudioStream.mockResolvedValueOnce(false);
+    vi.mocked(fetch).mockResolvedValue(
+      new Response("public media", {
+        status: 206,
+        headers: { "content-range": "bytes 0-11/12" },
+      }),
+    );
+
+    const result = await finalizeRecording.run({
+      id: "rec_1",
+      mimeType: "video/webm",
+    });
+
+    expect(result).toEqual(expect.objectContaining({ status: "ready" }));
+    expect(mockProbeMediaInfo).toHaveBeenCalledWith(rewritten, "webm");
+    expect(mockUpdateSet).toHaveBeenCalledWith(
+      expect.objectContaining({
+        status: "ready",
+        durationMs: 4200,
+        width: 320,
+        height: 240,
+        hasAudio: false,
+      }),
+    );
+  });
+
+  it("still finishes the upload when reading the file fails", async () => {
+    seedBufferedRecording();
+    mockState.uploadState = {
+      ...mockState.uploadState,
+      durationMs: 0,
+      width: 0,
+      height: 0,
+    };
+    mockProbeMediaInfo.mockRejectedValueOnce(new Error("ENOSPC"));
+    vi.mocked(fetch).mockResolvedValue(
+      new Response("public media", {
+        status: 206,
+        headers: { "content-range": "bytes 0-11/12" },
+      }),
+    );
+
+    const result = await finalizeRecording.run({
+      id: "rec_1",
+      mimeType: "video/webm",
+    });
+
+    expect(result).toEqual(expect.objectContaining({ status: "ready" }));
+    expect(mockUpdateSet).toHaveBeenCalledWith(
+      expect.objectContaining({
+        status: "ready",
+        durationMs: 0,
+        width: 0,
+        height: 0,
+      }),
+    );
+  });
+
+  it("keeps the length and size an upload gave, without reading the file for them", async () => {
+    seedBufferedRecording();
+    mockProbeMediaInfo.mockClear();
+    vi.mocked(fetch).mockResolvedValue(
+      new Response("public media", {
+        status: 206,
+        headers: { "content-range": "bytes 0-11/12" },
+      }),
+    );
+
+    await finalizeRecording.run({ id: "rec_1", mimeType: "video/webm" });
+
+    expect(mockProbeMediaInfo).not.toHaveBeenCalled();
+    expect(mockUpdateSet).toHaveBeenCalledWith(
+      expect.objectContaining({
+        status: "ready",
+        durationMs: 1234,
+        width: 1280,
+        height: 720,
+      }),
+    );
+  });
+
   it("tracks ready with the matching upload state's session without request context", async () => {
     mockState.existingRecording.uploadAttemptId = "attempt-1";
     seedBufferedRecording();
@@ -1272,6 +1411,128 @@ describe("finalize-recording media serve verification", () => {
     );
   });
 
+  it("keeps a stored Motion take Motion when a later finalize declares Normal", async () => {
+    seedBufferedRecording();
+    const stored = JSON.stringify({ captureMode: "motion" });
+    mockState.selectRows[0] = [
+      { ...mockState.existingRecording, captureMetadataJson: stored },
+    ];
+    vi.mocked(fetch).mockResolvedValue(
+      new Response("public media", {
+        status: 206,
+        headers: { "content-range": "bytes 0-11/12" },
+      }),
+    );
+
+    await finalizeRecording.run({
+      id: "rec_1",
+      mimeType: "video/webm",
+      captureMetadata: {
+        captureMode: "normal",
+        requestedFrameRate: 24,
+        trackReportedFrameRate: 24,
+        observedFrameRate: null,
+        width: 1280,
+        height: 720,
+        startedAtMs: null,
+        startUncertaintyMs: null,
+        startClockSource: null,
+      },
+    });
+
+    expect(mockRemuxWebmToSeekable).toHaveBeenCalledWith(
+      expect.any(Uint8Array),
+      { preserveTimestamps: true },
+    );
+    expect(mockUpdateSet).toHaveBeenCalled();
+    for (const [values] of mockUpdateSet.mock.calls) {
+      expect(values).not.toHaveProperty("captureMetadataJson");
+    }
+  });
+
+  it("writes a Motion take's capture metadata when a deferred verification marks it ready", async () => {
+    const captureMetadata = {
+      captureMode: "motion" as const,
+      requestedFrameRate: 60,
+      trackReportedFrameRate: 60,
+      observedFrameRate: null,
+      width: 1280,
+      height: 720,
+      startedAtMs: 1_790_000_000_000,
+      startUncertaintyMs: 4,
+      startClockSource: "media-recorder-start-event" as const,
+    };
+    const captureMetadataJson = JSON.stringify(captureMetadata);
+    seedBufferedRecording();
+    vi.mocked(fetch).mockResolvedValue(new Response("", { status: 500 }));
+
+    await finalizeRecording.run({
+      id: "rec_1",
+      mimeType: "video/webm",
+      captureMetadata,
+    });
+
+    expect(mockUpdateSet).toHaveBeenCalledWith(
+      expect.objectContaining({ status: "processing", captureMetadataJson }),
+    );
+    const published = mockCompareAndSetManyAppState.mock.calls
+      .map(
+        ([operations]) =>
+          operations as Array<{
+            key: string;
+            nextValue: Record<string, unknown>;
+          }>,
+      )
+      .find((operations) =>
+        operations.some(
+          ({ key }) => key === "recording-media-verification-rec_1",
+        ),
+      );
+    const publishedUploadState = published?.find(
+      ({ key }) => key === "recording-upload-rec_1",
+    )?.nextValue;
+    expect(publishedUploadState).toEqual(
+      expect.objectContaining({ captureMetadataJson }),
+    );
+
+    mockUpdateSet.mockClear();
+    Object.assign(mockState.existingRecording, {
+      status: "processing",
+      videoUrl: publishedUploadState?.videoUrl,
+    });
+    mockState.selectRows = [[{ ...mockState.existingRecording }]];
+    mockState.uploadState = publishedUploadState ?? null;
+    const verification = {
+      ...published?.find(
+        ({ key }) => key === "recording-media-verification-rec_1",
+      )?.nextValue,
+      nextAttemptAt: new Date(Date.now() - 1_000).toISOString(),
+      leaseUntil: null,
+    };
+    mockReadAppState.mockImplementation(async (key: string) => {
+      if (key === "recording-upload-rec_1") return mockState.uploadState;
+      if (key === "recording-media-verification-rec_1") return verification;
+      return null;
+    });
+    mockUpdateReturning.mockResolvedValue([{ id: "rec_1" }]);
+    vi.mocked(fetch).mockResolvedValue(
+      new Response("ok", {
+        status: 206,
+        headers: { "content-range": "bytes 0-1/11" },
+      }),
+    );
+
+    await finalizeRecording.run({
+      id: "rec_1",
+      mediaVerificationRetryAttempt: 1,
+      uploadGenerationId: null,
+    });
+
+    expect(mockUpdateSet).toHaveBeenCalledWith(
+      expect.objectContaining({ status: "ready", captureMetadataJson }),
+    );
+  });
+
   it("schedules durable verification when content-length exists without readable media bytes", async () => {
     const chunkKeys = seedBufferedRecording();
     vi.mocked(fetch).mockResolvedValue(
@@ -1465,7 +1726,7 @@ describe("finalize-recording media serve verification", () => {
     }
   });
 
-  it("tracks a terminal media verification failure with the stable recording join", async () => {
+  it("publishes a terminal media failure before surfacing meeting dispatch errors", async () => {
     mockState.existingRecording.status = "processing";
     mockState.existingRecording.uploadAttemptId = "attempt-1";
     mockState.uploadState = {
@@ -1505,19 +1766,40 @@ describe("finalize-recording media serve verification", () => {
       return null;
     });
     mockCompareAndSetAppState.mockResolvedValue(true);
+    const dispatchError = new Error("meeting finalization dispatch failed");
+    mockReconcileMeetingOnRecordingFailed.mockRejectedValueOnce(dispatchError);
     mockUpdateReturning.mockResolvedValueOnce([
       { id: "rec_1", uploadAttemptId: "attempt-1" },
     ]);
     vi.mocked(fetch).mockResolvedValue(new Response("", { status: 500 }));
 
-    const result = await finalizeRecording.run({
-      id: "rec_1",
-      mediaVerificationRetryAttempt: 10,
-      uploadAttemptId: "attempt-1",
-      uploadGenerationId: null,
-    });
+    await expect(
+      finalizeRecording.run({
+        id: "rec_1",
+        mediaVerificationRetryAttempt: 10,
+        uploadAttemptId: "attempt-1",
+        uploadGenerationId: null,
+      }),
+    ).rejects.toBe(dispatchError);
 
-    expect(result).toEqual(expect.objectContaining({ status: "failed" }));
+    expect(mockCompareAndSetManyAppState).toHaveBeenCalledWith(
+      expect.arrayContaining([
+        expect.objectContaining({
+          key: "recording-upload-rec_1",
+          nextValue: expect.objectContaining({
+            status: "failed",
+            pendingMediaVerification: false,
+          }),
+        }),
+      ]),
+    );
+    expect(mockWriteAppState).toHaveBeenCalledWith(
+      "refresh-signal",
+      expect.objectContaining({ ts: expect.any(Number) }),
+    );
+    expect(mockWriteAppState.mock.invocationCallOrder[0]).toBeLessThan(
+      mockReconcileMeetingOnRecordingFailed.mock.invocationCallOrder[0],
+    );
     expect(mockTrack).toHaveBeenCalledWith(
       "clips_upload_blocking_failure",
       expect.objectContaining({
@@ -1679,6 +1961,157 @@ describe("finalize-recording media serve verification", () => {
     mockTrack.mockReset();
   });
 
+  it("surfaces a rejected ready-time meeting dispatch after publishing the recording", async () => {
+    seedBufferedRecording();
+    mockUploadFile.mockResolvedValue({ url: "/api/uploads/rec_1/blob" });
+    mockReconcileMeetingOnRecordingReady.mockRejectedValueOnce(
+      new Error("meeting worker dispatch unavailable"),
+    );
+
+    await expect(
+      finalizeRecording.run({ id: "rec_1", mimeType: "video/webm" }),
+    ).rejects.toThrow("meeting worker dispatch unavailable");
+
+    expect(mockWriteAppState).toHaveBeenCalledWith(
+      "recording-upload-rec_1",
+      expect.objectContaining({ status: "ready" }),
+    );
+  });
+
+  it("replays ready bookkeeping before retrying meeting dispatch for an already-ready recording", async () => {
+    mockState.existingRecording.status = "ready";
+    mockState.existingRecording.videoUrl = "/api/uploads/rec_1/blob";
+    mockState.transcriptRows = [];
+    mockDeleteAppState.mockResolvedValue(undefined);
+    mockWriteAppState.mockResolvedValue(undefined);
+    const assertReadyBookkeeping = () => {
+      expect(mockWriteAppState).toHaveBeenCalledWith(
+        "recording-upload-rec_1",
+        expect.objectContaining({ status: "ready" }),
+      );
+      expect(mockInsertValues).toHaveBeenCalledWith(
+        expect.objectContaining({ recordingId: "rec_1", status: "pending" }),
+      );
+      expect(mockDeleteAppState).toHaveBeenCalledWith(
+        "recording-media-verification-rec_1",
+      );
+      expect(mockWriteAppState).toHaveBeenCalledWith(
+        "refresh-signal",
+        expect.any(Object),
+      );
+      expect(mockDispatchPostFinalizeJob).toHaveBeenCalledWith(
+        expect.objectContaining({ recordingId: "rec_1", kind: "seekable" }),
+      );
+    };
+    mockReconcileMeetingOnRecordingReady
+      .mockImplementationOnce(async () => {
+        assertReadyBookkeeping();
+        throw new Error("meeting worker dispatch unavailable");
+      })
+      .mockImplementationOnce(async () => {
+        assertReadyBookkeeping();
+      });
+
+    await expect(finalizeRecording.run({ id: "rec_1" })).rejects.toThrow(
+      "meeting worker dispatch unavailable",
+    );
+    await expect(finalizeRecording.run({ id: "rec_1" })).resolves.toEqual(
+      expect.objectContaining({ status: "ready" }),
+    );
+    expect(mockReconcileMeetingOnRecordingReady).toHaveBeenCalledWith(
+      expect.objectContaining({ recordingId: "rec_1" }),
+    );
+    expect(mockReconcileMeetingOnRecordingReady).toHaveBeenCalledTimes(2);
+    expect(
+      mockDispatchPostFinalizeJob.mock.calls.filter(
+        ([job]) => (job as { kind?: string }).kind === "transcript",
+      ),
+    ).toHaveLength(1);
+  });
+
+  it("does not dispatch another transcript while the existing request is fresh", async () => {
+    mockState.existingRecording.status = "ready";
+    mockState.existingRecording.videoUrl = "/api/uploads/rec_1/blob";
+    mockState.transcriptRows = [
+      {
+        recordingId: "rec_1",
+        status: "pending",
+        updatedAt: new Date().toISOString(),
+        fullText: "",
+        source: null,
+      },
+    ];
+    mockDeleteAppState.mockResolvedValue(undefined);
+    mockWriteAppState.mockResolvedValue(undefined);
+
+    await finalizeRecording.run({ id: "rec_1" });
+
+    expect(mockDispatchPostFinalizeJob).not.toHaveBeenCalledWith(
+      expect.objectContaining({ kind: "transcript" }),
+    );
+  });
+
+  it("reclaims a failed transcript request when ready bookkeeping replays", async () => {
+    mockState.existingRecording.status = "ready";
+    mockState.existingRecording.videoUrl = "/api/uploads/rec_1/blob";
+    mockState.transcriptRows = [
+      {
+        recordingId: "rec_1",
+        status: "failed",
+        updatedAt: new Date(Date.now() - 60_000).toISOString(),
+        fullText: "",
+        source: null,
+      },
+    ];
+    mockDeleteAppState.mockResolvedValue(undefined);
+    mockWriteAppState.mockResolvedValue(undefined);
+
+    await finalizeRecording.run({ id: "rec_1" });
+
+    expect(mockUpdateSet).toHaveBeenCalledWith(
+      expect.objectContaining({ status: "pending", failureReason: null }),
+    );
+    expect(mockDispatchPostFinalizeJob).toHaveBeenCalledWith(
+      expect.objectContaining({ recordingId: "rec_1", kind: "transcript" }),
+    );
+  });
+
+  it("completes ready bookkeeping when another finalizer wins the ready transition", async () => {
+    seedBufferedRecording();
+    mockState.transcriptRows = [];
+    mockUploadFile.mockResolvedValue({ url: "/api/uploads/rec_1/blob" });
+    mockUpdateReturning
+      .mockResolvedValueOnce([{ id: "rec_1" }])
+      .mockResolvedValueOnce([]);
+    mockState.selectRows[2] = [
+      {
+        status: "ready",
+        uploadAttemptId: null,
+        uploadGenerationId: null,
+      },
+    ];
+    mockReconcileMeetingOnRecordingReady.mockImplementationOnce(async () => {
+      expect(mockWriteAppState).toHaveBeenCalledWith(
+        "recording-upload-rec_1",
+        expect.objectContaining({ status: "ready" }),
+      );
+      expect(mockInsertValues).toHaveBeenCalledWith(
+        expect.objectContaining({ recordingId: "rec_1", status: "pending" }),
+      );
+      expect(mockDeleteAppState).toHaveBeenCalledWith(
+        "recording-media-verification-rec_1",
+      );
+    });
+
+    const result = await finalizeRecording.run({
+      id: "rec_1",
+      mimeType: "video/webm",
+    });
+
+    expect(result).toEqual(expect.objectContaining({ status: "ready" }));
+    expect(mockReconcileMeetingOnRecordingReady).toHaveBeenCalledOnce();
+  });
+
   it("skips verification for app-relative dev media URLs", async () => {
     const chunkKeys = seedBufferedRecording();
     mockUploadFile.mockResolvedValue({ url: "/api/uploads/rec_1/blob" });
@@ -1718,6 +2151,70 @@ describe("finalize-recording media serve verification", () => {
     expect(mockInsertOnConflictDoNothing).toHaveBeenCalledWith({
       target: "recordingTranscripts.recordingId",
     });
+  });
+
+  it("records the setup-needed failure instead of a pending row when no Builder credential is connected", async () => {
+    const { resolveHasBuilderGatewayCredential } =
+      await import("@agent-native/core/server");
+    vi.mocked(resolveHasBuilderGatewayCredential).mockResolvedValueOnce(false);
+    seedBufferedRecording();
+    mockUploadFile.mockResolvedValue({ url: "/api/uploads/rec_1/blob" });
+    mockState.transcriptRows = [];
+
+    const result = await finalizeRecording.run({
+      id: "rec_1",
+      mimeType: "video/webm",
+    });
+
+    expect(result).toEqual(expect.objectContaining({ status: "ready" }));
+    expect(mockInsertValues).toHaveBeenCalledWith(
+      expect.objectContaining({ recordingId: "rec_1", status: "failed" }),
+    );
+    expect(mockInsertValues).not.toHaveBeenCalledWith(
+      expect.objectContaining({ recordingId: "rec_1", status: "pending" }),
+    );
+    expect(mockDispatchPostFinalizeJob).not.toHaveBeenCalledWith(
+      expect.objectContaining({ kind: "transcript" }),
+    );
+  });
+
+  it("queues the transcript job behind a pending row when the Builder credential lookup is unavailable", async () => {
+    const { resolveHasBuilderGatewayCredential, BuilderCredentialLookupError } =
+      await import("@agent-native/core/server");
+    vi.mocked(resolveHasBuilderGatewayCredential).mockRejectedValueOnce(
+      new BuilderCredentialLookupError(),
+    );
+    seedBufferedRecording();
+    mockUploadFile.mockResolvedValue({ url: "/api/uploads/rec_1/blob" });
+    mockState.transcriptRows = [];
+
+    const result = await finalizeRecording.run({
+      id: "rec_1",
+      mimeType: "video/webm",
+    });
+
+    expect(result).toEqual(expect.objectContaining({ status: "ready" }));
+    expect(mockInsertValues).toHaveBeenCalledWith(
+      expect.objectContaining({ recordingId: "rec_1", status: "pending" }),
+    );
+    expect(mockDispatchPostFinalizeJob).toHaveBeenCalledWith(
+      expect.objectContaining({ recordingId: "rec_1", kind: "transcript" }),
+    );
+  });
+
+  it("fails finalization on an unexpected credential error", async () => {
+    const { resolveHasBuilderGatewayCredential } =
+      await import("@agent-native/core/server");
+    vi.mocked(resolveHasBuilderGatewayCredential).mockRejectedValueOnce(
+      new Error("unexpected"),
+    );
+    seedBufferedRecording();
+    mockUploadFile.mockResolvedValue({ url: "/api/uploads/rec_1/blob" });
+    mockState.transcriptRows = [];
+
+    await expect(
+      finalizeRecording.run({ id: "rec_1", mimeType: "video/webm" }),
+    ).rejects.toThrow("unexpected");
   });
 
   it("parks a recording waiting for storage on a days-long lease", async () => {
@@ -1802,6 +2299,8 @@ describe("finalize-recording media serve verification", () => {
     mockState.uploadState = {
       pendingMediaVerification: true,
       mediaVerificationAttempt: 0,
+      mediaVerificationNextAttemptAt: "2026-10-16T17:00:00.000Z",
+      mediaVerificationLastError: "previous verification failure",
       videoUrl: "https://cdn.example.com/rec_1",
       videoSizeBytes: 11,
       sourceSizeBytes: 11,
@@ -1847,6 +2346,20 @@ describe("finalize-recording media serve verification", () => {
     });
 
     expect(result).toEqual(expect.objectContaining({ status: "ready" }));
+    const readyUploadWrite = mockWriteAppState.mock.calls.find(
+      ([key, value]) =>
+        key === "recording-upload-rec_1" &&
+        (value as Record<string, unknown>).status === "ready",
+    )?.[1] as Record<string, unknown> | undefined;
+    expect(readyUploadWrite).toMatchObject({
+      status: "ready",
+      pendingMediaVerification: false,
+    });
+    expect(readyUploadWrite).not.toHaveProperty("mediaVerificationAttempt");
+    expect(readyUploadWrite).not.toHaveProperty(
+      "mediaVerificationNextAttemptAt",
+    );
+    expect(readyUploadWrite).not.toHaveProperty("mediaVerificationLastError");
     expect(mockCompareAndSetAppState).toHaveBeenCalledWith(
       "recording-media-verification-rec_1",
       marker,
@@ -1970,7 +2483,10 @@ describe("finalize-recording resumable recovery", () => {
         retryableInterruption: true,
       }),
     );
-    expect(mockMarkHostedCleanupConfirmed).toHaveBeenCalledWith("rec_1");
+    expect(mockMarkHostedCleanupConfirmed).toHaveBeenCalledWith(
+      "rec_1",
+      "owner@example.com",
+    );
     expect(
       mockReleaseHostedClipRecording.mock.invocationCallOrder[0],
     ).toBeGreaterThan(
@@ -1985,6 +2501,7 @@ describe("finalize-recording resumable recovery", () => {
 
   it("retries a stored-but-unservable completion and retires its session after persistence", async () => {
     vi.clearAllMocks();
+    mockState.existingRecording.storageMode = null;
     const { deleteResumableSession, getResumableSession } =
       await import("../server/lib/resumable-session.js");
     const { resolveResumableUploadProvider } =
@@ -2185,6 +2702,7 @@ describe("finalize-recording resumable recovery", () => {
 
   it("aborts the provider session and preserves the real completion error", async () => {
     vi.clearAllMocks();
+    mockState.existingRecording.storageMode = null;
     const { deleteResumableSession, getResumableSession } =
       await import("../server/lib/resumable-session.js");
     const { resolveResumableUploadProvider } =
@@ -2405,3 +2923,11 @@ describe("finalize-recording resumable recovery", () => {
     expect(mockReleaseHostedClipRecording).not.toHaveBeenCalled();
   });
 });
+vi.mock("../server/lib/recording-media-lifecycle.js", () => ({
+  beginMediaProduction: vi.fn(async () => "fake-producer"),
+  finishMediaProduction: vi.fn(async () => undefined),
+  withRecordingMediaProduction: async (
+    _input: unknown,
+    produce: () => Promise<unknown>,
+  ) => produce(),
+}));

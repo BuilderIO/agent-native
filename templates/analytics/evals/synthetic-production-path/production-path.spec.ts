@@ -18,7 +18,6 @@ import {
   type EvalProductionIdentity,
   type Scorer,
 } from "@agent-native/core/eval";
-import { generateActionRegistryForProject } from "@agent-native/core/vite";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 const syntheticData = vi.hoisted(() => {
@@ -1088,10 +1087,6 @@ type Capture = {
 function evalCaseFor(testCase: SyntheticCase, capture: Capture): Eval {
   const scorer: Scorer<AgentRunOutput> = {
     name: "synthetic-retrieval-rank",
-    preprocess: (output) => {
-      capture.output = output;
-      return output;
-    },
     generateScore: (output) => {
       const reason = reasonForRun(testCase, output, capture.receipt!);
       return ["rank_1", "no_match_expected"].includes(reason) ? 1 : 0;
@@ -1137,6 +1132,7 @@ function makeSyntheticEngine(): AgentEngine {
       parallelToolCalls: false,
     },
     async *stream(options: EngineStreamOptions): AsyncIterable<EngineEvent> {
+      options.onModelDispatchStarted?.();
       const toolResultSeen = options.messages.some((message) =>
         message.content.some((part) => part.type === "tool-result"),
       );
@@ -1230,6 +1226,9 @@ async function runOnce(testCase: SyntheticCase) {
   });
   const report = await runEvals([evalCaseFor(testCase, capture)], runner, {
     persist: false,
+    onRunOutput: (output) => {
+      capture.output = output;
+    },
   });
   if (!capture.output || !capture.receipt) {
     throw new Error("Synthetic production run did not produce its receipt.");
@@ -1340,7 +1339,6 @@ describe("Analytics synthetic production-path retrieval harness", () => {
         await assertCandidateSourceIntegrity(gitRevision);
       }
     }
-    generateActionRegistryForProject(ANALYTICS_PROJECT_ROOT);
   }, 120_000);
 
   beforeEach(() => {

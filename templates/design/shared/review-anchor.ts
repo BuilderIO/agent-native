@@ -1,3 +1,6 @@
+import type { SourceAnchor } from "./app-frames.js";
+import { parseSourceAnchor } from "./source-files.js";
+
 export interface ReviewAnchorPoint {
   xPct: number;
   yPct: number;
@@ -45,13 +48,26 @@ export interface DesignReviewAnchor {
   worldPoint?: ReviewAnchorWorldPoint;
   worldRegion?: ReviewAnchorWorldRegion;
   canvasPoint?: ReviewCanvasPoint;
+  sourceAnchor?: SourceAnchor;
+  captureRunId?: string;
 }
 
 export interface ResolvedReviewAnchor {
   anchor: DesignReviewAnchor;
   point: ReviewAnchorPoint;
   source: "node" | "selector" | "point";
+  selectorResolution?: ReviewAnchorSelectorFailure;
 }
+
+export type ReviewAnchorSelectorResolution =
+  | { status: "matched"; point: ReviewAnchorPoint }
+  | { status: ReviewAnchorSelectorFailure };
+
+export type ReviewAnchorSelectorFailure =
+  | "not-found"
+  | "invalid-selector"
+  | "unavailable"
+  | "invalid-geometry";
 
 export function createElementReviewAnchor(input: {
   nodeId?: string | null;
@@ -152,6 +168,9 @@ export function parseReviewAnchor(value: unknown): DesignReviewAnchor | null {
     !Array.isArray(record.canvasPoint)
       ? (record.canvasPoint as Record<string, unknown>)
       : null;
+  const sourceAnchor = parseSourceAnchor(record.sourceAnchor);
+  const captureRunId =
+    typeof record.captureRunId === "string" ? record.captureRunId.trim() : "";
   const canvasX = canvasPointRecord?.x;
   const canvasY = canvasPointRecord?.y;
   const canvasPoint =
@@ -164,13 +183,17 @@ export function parseReviewAnchor(value: unknown): DesignReviewAnchor | null {
   return {
     ...(nodeId ? { nodeId } : {}),
     ...(selector ? { selector } : {}),
-    ...(screenId && screenPoint ? { screenId, screenPoint } : {}),
+    ...(screenId && (screenPoint || record.screenPoint === undefined)
+      ? { screenId, ...(screenPoint ? { screenPoint } : {}) }
+      : {}),
     point: { xPct, yPct },
     ...(relativePoint ? { relativePoint } : {}),
     ...(region ? { region } : {}),
     ...(worldPoint ? { worldPoint } : {}),
     ...(worldRegion ? { worldRegion } : {}),
     ...(canvasPoint ? { canvasPoint } : {}),
+    ...(sourceAnchor ? { sourceAnchor } : {}),
+    ...(captureRunId ? { captureRunId } : {}),
   };
 }
 
@@ -236,8 +259,9 @@ function parseRegion(value: unknown): ReviewAnchorRegion | null {
 export function resolveReviewAnchor(
   value: unknown,
   resolveNodePoint: (nodeId: string) => ReviewAnchorPoint | null,
-  resolveSelectorPoint: (selector: string) => ReviewAnchorPoint | null = () =>
-    null,
+  resolveSelectorPoint: (
+    selector: string,
+  ) => ReviewAnchorSelectorResolution = () => ({ status: "not-found" }),
   screenId?: string | null,
 ): ResolvedReviewAnchor | null {
   const anchor = parseReviewAnchor(value);
@@ -256,11 +280,14 @@ export function resolveReviewAnchor(
       }
     }
   }
+  let selectorResolution: ReviewAnchorSelectorFailure | undefined;
   if (anchor.selector) {
-    const selectorPoint = resolveSelectorPoint(anchor.selector);
-    if (selectorPoint) {
-      const xPct = inBoundsPercentage(selectorPoint.xPct);
-      const yPct = inBoundsPercentage(selectorPoint.yPct);
+    const resolution = resolveSelectorPoint(anchor.selector);
+    selectorResolution =
+      resolution.status === "matched" ? undefined : resolution.status;
+    if (resolution.status === "matched") {
+      const xPct = inBoundsPercentage(resolution.point.xPct);
+      const yPct = inBoundsPercentage(resolution.point.yPct);
       if (xPct !== null && yPct !== null) {
         return {
           anchor,
@@ -268,11 +295,17 @@ export function resolveReviewAnchor(
           source: "selector",
         };
       }
+      selectorResolution = "invalid-geometry";
     }
   }
   const point =
     screenId && anchor.screenId === screenId && anchor.screenPoint
       ? anchor.screenPoint
       : anchor.point;
-  return { anchor, point, source: "point" };
+  return {
+    anchor,
+    point,
+    source: "point",
+    ...(selectorResolution ? { selectorResolution } : {}),
+  };
 }

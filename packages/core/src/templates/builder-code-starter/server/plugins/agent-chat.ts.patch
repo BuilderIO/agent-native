@@ -1,23 +1,34 @@
 ===================================================================
 --- a/server/plugins/agent-chat.ts
 +++ b/server/plugins/agent-chat.ts
-@@ -4,23 +4,20 @@
+@@ -4,21 +4,14 @@
    loadActionsFromStaticRegistry,
  } from "@agent-native/core/server";
  
  import actionsRegistry from "../../.generated/actions-registry.js";
 +import { appOperationFinalResponseGuard } from "../agent/app-operation-guard.js";
+ import {
+   searchConversationReferences,
+   validateConversationReferences,
+ } from "../lib/composer-references.js";
  
 -const INITIAL_TOOL_NAMES = [
 -  "view-screen",
 -  "navigate",
 -  "hello",
 -  "provider-api-request",
+-  "ask-question",
 -];
 -
  export default createAgentChatPlugin({
    appId: "chat",
+   mentionProviders: {
+     chats: {
+@@ -30,12 +23,15 @@
+     await validateConversationReferences(references);
+   },
    actions: loadActionsFromStaticRegistry(actionsRegistry),
+   mcp: { connectorCatalog: [], appApprovalPage: true },
 -  initialToolNames: INITIAL_TOOL_NAMES,
 +  nativeActionsInDev: true,
 +  finalResponseGuard: appOperationFinalResponseGuard,

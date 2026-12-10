@@ -9,14 +9,18 @@ import {
   IconCode,
   IconLink,
   IconMessageCircle,
+  IconPencil,
 } from "@tabler/icons-react";
 import {
   NodeSelection,
   Plugin,
   PluginKey,
+  Selection,
+  TextSelection,
   type EditorState,
 } from "@tiptap/pm/state";
-import { Decoration, DecorationSet } from "@tiptap/pm/view";
+import { CellSelection } from "@tiptap/pm/tables";
+import { Decoration, DecorationSet, type EditorView } from "@tiptap/pm/view";
 import type { Editor } from "@tiptap/react";
 import { BubbleMenu } from "@tiptap/react/menus";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -34,24 +38,33 @@ import {
 import { cn } from "@/lib/utils";
 
 import {
+  selectedListItem,
+  turnSelectedListItemInto,
+  type TurnIntoTarget,
+} from "./block-actions";
+import {
   captureAnchor,
   trimSelectionRange,
   type CommentTextAnchor,
 } from "./comment-anchors";
-import { LOCAL_FILE_USER_EDIT_META } from "./extensions/LocalMdxComponentNode";
+import { isDrawnCodeBlock } from "./extensions/CodeBlockNode";
+import { rangeTouchesToggleTitle } from "./extensions/NotionExtensions";
 import { suggestionHighlightKey } from "./extensions/SuggestionHighlight";
 
 export type CommentRange = { from: number; to: number };
 
 export interface BubbleToolbarProps {
   editor: Editor;
-  onComment?: (
-    quotedText: string,
-    offsetTop: number,
-    anchor?: CommentTextAnchor,
-    range?: CommentRange,
-    suggestionId?: string,
-  ) => void;
+  onComment?:
+    | ((
+        quotedText: string,
+        offsetTop: number,
+        anchor?: CommentTextAnchor,
+        range?: CommentRange,
+        suggestionId?: string,
+      ) => void)
+    | undefined;
+  onSuggestEdit?: (() => void) | undefined;
 }
 
 // Suggested text exists only in the author's draft, so a page comment anchored
@@ -76,6 +89,7 @@ const BUBBLE_TOOLBAR_EXCLUDED_NODE_TYPES = new Set([
   "audio",
   "contentReference",
   "localMdxComponent",
+  "registryBlock",
 ]);
 
 type SelectionFillRange = {
@@ -83,7 +97,22 @@ type SelectionFillRange = {
   to: number;
 };
 
-type TextStyle = "paragraph" | 1 | 2 | 3 | 4 | 5 | 6;
+type ListStyle = "bulletList" | "orderedList" | "taskList";
+type TextStyle = "paragraph" | 1 | 2 | 3 | 4 | 5 | 6 | ListStyle;
+
+function isListStyle(name: string): name is ListStyle {
+  return name === "bulletList" || name === "orderedList" || name === "taskList";
+}
+
+const TEXT_STYLE_TARGETS: Partial<Record<TextStyle, TurnIntoTarget>> = {
+  paragraph: "text",
+  1: "heading1",
+  2: "heading2",
+  3: "heading3",
+  bulletList: "bulletedList",
+  orderedList: "numberedList",
+  taskList: "todoList",
+};
 type ColorAttribute = "color" | "bgColor";
 type ColorName =
   | "gray"
@@ -151,6 +180,8 @@ export function selectionHasColorableText(
   return hasText;
 }
 
+const COMPACT_BUTTON = "max-[419px]:p-[5px]";
+
 type ToolbarAction = {
   icon: React.ElementType;
   title: string;
@@ -160,19 +191,35 @@ type ToolbarAction = {
 
 function BubbleActionButton({ item }: { item: ToolbarAction }) {
   // Calling preventDefault on pointer-down also skips Radix's own close on
-  // press. An action that hides the bubble, like Comment, then leaves the
-  // tooltip open on a detached trigger, pinned to the top-left of the window.
+  // press, including the open it scheduled when the pointer arrived. An action
+  // that hides the bubble, like Comment, would then leave the tooltip open on
+  // a detached trigger, pinned to the top-left of the window, so a press keeps
+  // it shut until the pointer leaves or focus moves.
   const [tooltipOpen, setTooltipOpen] = useState(false);
+  const pressedRef = useRef(false);
   const { icon: Icon, title, action, isActive } = item;
   return (
-    <Tooltip open={tooltipOpen} onOpenChange={setTooltipOpen}>
+    <Tooltip
+      open={tooltipOpen}
+      onOpenChange={(open) => {
+        if (open && pressedRef.current) return;
+        setTooltipOpen(open);
+      }}
+    >
       <TooltipTrigger asChild>
         <button
           onPointerDown={(event) => {
             event.preventDefault();
             event.stopPropagation();
+            pressedRef.current = true;
             setTooltipOpen(false);
             action();
+          }}
+          onPointerLeave={() => {
+            pressedRef.current = false;
+          }}
+          onBlur={() => {
+            pressedRef.current = false;
           }}
           onClick={(event) => {
             if (event.detail === 0) action();
@@ -180,6 +227,7 @@ function BubbleActionButton({ item }: { item: ToolbarAction }) {
           aria-label={title}
           className={cn(
             "p-2 rounded",
+            COMPACT_BUTTON,
             isActive()
               ? "bg-accent text-accent-foreground"
               : "text-popover-foreground/75 hover:bg-accent hover:text-accent-foreground",
@@ -195,10 +243,7 @@ function BubbleActionButton({ item }: { item: ToolbarAction }) {
 
 function toolbarEditChain(editor: Editor) {
   if (!editor.isEditable) return null;
-  return editor.chain().command(({ tr }) => {
-    tr.setMeta(LOCAL_FILE_USER_EDIT_META, true);
-    return true;
-  });
+  return editor.chain();
 }
 
 export function setSelectionNotionSpanAttribute(
@@ -237,13 +282,15 @@ export function setSelectionNotionSpanAttribute(
   });
 
   if (!transaction.docChanged) return false;
-  transaction.setMeta(LOCAL_FILE_USER_EDIT_META, true);
   editor.view.dispatch(transaction);
   editor.commands.focus();
   return true;
 }
 
 function activeTextStyle(editor: Editor): TextStyle {
+  const item = selectedListItem(editor.state.selection);
+  const list = item && editor.state.doc.resolve(item.pos).parent.type.name;
+  if (list && isListStyle(list)) return list;
   for (const level of [1, 2, 3, 4, 5, 6] as const) {
     if (editor.isActive("heading", { level })) return level;
   }
@@ -259,9 +306,14 @@ function selectionIncludesBubbleToolbarExcludedNode(
   from: number,
   to: number,
 ) {
+  // Selected cells are a rectangle, not the text between from and to: that
+  // range also crosses the cells beside them.
+  if (state.selection instanceof CellSelection) return true;
+  // A selected Mermaid block is its drawing, which has no text to format.
   if (
     state.selection instanceof NodeSelection &&
-    BUBBLE_TOOLBAR_EXCLUDED_NODE_TYPES.has(state.selection.node.type.name)
+    (BUBBLE_TOOLBAR_EXCLUDED_NODE_TYPES.has(state.selection.node.type.name) ||
+      isDrawnCodeBlock(state.selection.node))
   ) {
     return true;
   }
@@ -296,7 +348,156 @@ export function shouldShowBubbleToolbar({
   return !selectionIncludesBubbleToolbarExcludedNode(state, from, to);
 }
 
-export function BubbleToolbar({ editor, onComment }: BubbleToolbarProps) {
+export function selectedSuggestionWidgetId(view: EditorView) {
+  const selection = view.dom.ownerDocument.getSelection();
+  if (!selection || selection.isCollapsed || !selection.rangeCount)
+    return undefined;
+  for (const node of [selection.anchorNode, selection.focusNode]) {
+    if (!node || !view.dom.contains(node)) return undefined;
+  }
+  const range = selection.getRangeAt(0);
+  const { from, to } = view.state.selection;
+  const ids = new Set<string>();
+  for (const widget of view.dom.querySelectorAll<HTMLElement>(
+    ".suggestion-proposed-text[data-suggestion-widget][data-suggestion-id]",
+  )) {
+    if (!range.intersectsNode(widget)) continue;
+    const at = view.state.doc.resolve(view.posAtDOM(widget, 0));
+    const placed = [
+      at.pos,
+      Selection.near(at, 1).head,
+      Selection.near(at, -1).head,
+    ];
+    if (!placed.includes(from) && !placed.includes(to)) continue;
+    if (widget.dataset.suggestionId) ids.add(widget.dataset.suggestionId);
+  }
+  return ids.size === 1 ? [...ids][0] : undefined;
+}
+
+/** Starts a comment on the text in `range`; false when there's nothing to quote. */
+export function startCommentOnRange(
+  editor: Editor,
+  onComment: NonNullable<BubbleToolbarProps["onComment"]>,
+  range: CommentRange,
+  widgetSuggestionId?: string,
+) {
+  const { from, to } = trimSelectionRange(
+    editor.state.doc,
+    range.from,
+    range.to,
+  );
+  // The quote is the anchor's text, which runs blocks together: a selection
+  // across a paragraph break is highlighted and found again in that form.
+  const anchor = captureAnchor(editor.state.doc, from, to);
+  if (!anchor.quotedText.trim()) return false;
+  const suggestionId =
+    draftSuggestionIdInRange(editor.state, from, to) ?? widgetSuggestionId;
+  const coords = editor.view.coordsAtPos(from);
+  const scrollContainer = editor.view.dom.closest(
+    ".flex-1.min-h-0.overflow-auto",
+  );
+  const containerTop = scrollContainer
+    ? scrollContainer.getBoundingClientRect().top
+    : 0;
+  const scrollTop = scrollContainer ? scrollContainer.scrollTop : 0;
+  const offsetTop = coords.top - containerTop + scrollTop;
+  editor.commands.setTextSelection(from);
+  onComment(anchor.quotedText, offsetTop, anchor, { from, to }, suggestionId);
+  return true;
+}
+
+/** Starts a comment on the selected text; false when there's nothing to quote. */
+function useCommentFromSelection(
+  editor: Editor,
+  onComment: BubbleToolbarProps["onComment"],
+) {
+  return useCallback(
+    () =>
+      !!onComment &&
+      startCommentOnRange(
+        editor,
+        onComment,
+        editor.state.selection,
+        selectedSuggestionWidgetId(editor.view),
+      ),
+    [editor, onComment],
+  );
+}
+
+/**
+ * A read-only editor never takes focus, so its menu follows the page's text
+ * selection instead.
+ */
+export function shouldShowReadOnlyCommentBubble({
+  editor,
+  state,
+  from,
+  to,
+}: {
+  editor: Editor;
+  state: EditorState;
+  from: number;
+  to: number;
+}) {
+  if (from === to) return false;
+  const anchorNode = window.getSelection()?.anchorNode;
+  if (!anchorNode || !editor.view.dom.contains(anchorNode)) return false;
+  return !selectionIncludesBubbleToolbarExcludedNode(state, from, to);
+}
+
+/** Readers who can't edit a page can still comment on what they select. */
+export function ReadOnlyCommentBubble({
+  editor,
+  onComment,
+  onSuggestEdit,
+}: Pick<BubbleToolbarProps, "editor" | "onComment" | "onSuggestEdit">) {
+  const t = useT();
+  const [pluginKey] = useState(
+    () => new PluginKey("contentReadOnlyCommentBubble"),
+  );
+  const createCommentFromSelection = useCommentFromSelection(editor, onComment);
+  return (
+    <BubbleMenu
+      editor={editor}
+      pluginKey={pluginKey}
+      className="bubble-toolbar"
+      updateDelay={0}
+      shouldShow={shouldShowReadOnlyCommentBubble}
+    >
+      <div
+        className="flex items-center gap-0.5"
+        onMouseDown={(e) => e.preventDefault()}
+      >
+        {onComment ? (
+          <BubbleActionButton
+            item={{
+              icon: IconMessageCircle,
+              title: t("editor.comment"),
+              action: createCommentFromSelection,
+              isActive: () => false,
+            }}
+          />
+        ) : null}
+        {onSuggestEdit ? (
+          <BubbleActionButton
+            item={{
+              icon: IconPencil,
+              title: t("editor.suggestEdit"),
+              action: onSuggestEdit,
+              isActive: () => false,
+            }}
+          />
+        ) : null}
+      </div>
+    </BubbleMenu>
+  );
+}
+
+export function BubbleToolbar({
+  editor,
+  onComment,
+  onSuggestEdit,
+}: BubbleToolbarProps) {
   const t = useT();
   const [bubbleMenuKey] = useState(() => new PluginKey("contentBubbleToolbar"));
   const [showLinkInput, setShowLinkInput] = useState(false);
@@ -348,30 +549,7 @@ export function BubbleToolbar({ editor, onComment }: BubbleToolbarProps) {
     };
   }, [editor, bubbleMenuKey]);
 
-  const createCommentFromSelection = useCallback(() => {
-    if (!onComment) return false;
-    const { from, to } = trimSelectionRange(
-      editor.state.doc,
-      editor.state.selection.from,
-      editor.state.selection.to,
-    );
-    const text = editor.state.doc.textBetween(from, to, " ");
-    if (!text.trim()) return false;
-    const anchor = captureAnchor(editor.state.doc, from, to);
-    const suggestionId = draftSuggestionIdInRange(editor.state, from, to);
-    const coords = editor.view.coordsAtPos(from);
-    const scrollContainer = editor.view.dom.closest(
-      ".flex-1.min-h-0.overflow-auto",
-    );
-    const containerTop = scrollContainer
-      ? scrollContainer.getBoundingClientRect().top
-      : 0;
-    const scrollTop = scrollContainer ? scrollContainer.scrollTop : 0;
-    const offsetTop = coords.top - containerTop + scrollTop;
-    editor.commands.setTextSelection(from);
-    onComment(text.trim(), offsetTop, anchor, { from, to }, suggestionId);
-    return true;
-  }, [editor, onComment]);
+  const createCommentFromSelection = useCommentFromSelection(editor, onComment);
 
   useEffect(() => {
     if (!onComment) return;
@@ -440,6 +618,24 @@ export function BubbleToolbar({ editor, onComment }: BubbleToolbarProps) {
       menuLabel: "H4",
       label: t("editor.heading4"),
     },
+    {
+      value: "bulletList" as const,
+      shortLabel: t("editor.slash.bulletedList"),
+      menuLabel: "•",
+      label: t("editor.slash.bulletedList"),
+    },
+    {
+      value: "orderedList" as const,
+      shortLabel: t("editor.slash.numberedList"),
+      menuLabel: "1.",
+      label: t("editor.slash.numberedList"),
+    },
+    {
+      value: "taskList" as const,
+      shortLabel: t("editor.slash.todoList"),
+      menuLabel: "[]",
+      label: t("editor.slash.todoList"),
+    },
   ];
   const selectedTextStyle =
     textStyles.find((style) => style.value === textStyle) ??
@@ -455,13 +651,39 @@ export function BubbleToolbar({ editor, onComment }: BubbleToolbarProps) {
   const applyTextStyle = (style: TextStyle) => {
     const chain = toolbarEditChain(editor);
     if (!chain) return;
-    if (textStyleSelection.current) {
-      chain.setTextSelection(textStyleSelection.current);
+    const saved = textStyleSelection.current;
+    const target = TEXT_STYLE_TARGETS[style];
+    const tr = editor.state.tr;
+    if (saved) {
+      const size = tr.doc.content.size;
+      tr.setSelection(
+        TextSelection.create(
+          tr.doc,
+          Math.min(saved.from, size),
+          Math.min(saved.to, size),
+        ),
+      );
     }
-    if (style === "paragraph") {
-      chain.setNode("paragraph").focus().run();
+    if (
+      target &&
+      selectedListItem(tr.selection) &&
+      turnSelectedListItemInto(tr, target)
+    ) {
+      editor.view.dispatch(tr);
+      editor.commands.focus();
     } else {
-      chain.setHeading({ level: style }).focus().run();
+      if (saved) chain.setTextSelection(saved);
+      if (style === "paragraph") {
+        chain.setNode("paragraph").focus().run();
+      } else if (style === "bulletList") {
+        chain.toggleBulletList().focus().run();
+      } else if (style === "orderedList") {
+        chain.toggleOrderedList().focus().run();
+      } else if (style === "taskList") {
+        chain.toggleTaskList().focus().run();
+      } else {
+        chain.setHeading({ level: style }).focus().run();
+      }
     }
     textStyleApplied.current = true;
     setTextStyle(style);
@@ -522,14 +744,16 @@ export function BubbleToolbar({ editor, onComment }: BubbleToolbarProps) {
         )}
       >
         {attribute === "color" ? (
-          <span className={colorName ? `notion-block-color--${colorName}` : ""}>
+          <span
+            className={colorName ? `content-block-color--${colorName}` : ""}
+          >
             A
           </span>
         ) : (
           <span
             className={cn(
               "size-5 rounded border border-border",
-              colorName && `notion-block-bg--${colorName}`,
+              colorName && `content-block-bg--${colorName}`,
             )}
           />
         )}
@@ -595,7 +819,7 @@ export function BubbleToolbar({ editor, onComment }: BubbleToolbarProps) {
           if (!range || range.from === range.to) return DecorationSet.empty;
           return DecorationSet.create(state.doc, [
             Decoration.inline(range.from, range.to, {
-              class: "notion-selection-fill",
+              class: "content-selection-fill",
             }),
           ]);
         },
@@ -627,15 +851,35 @@ export function BubbleToolbar({ editor, onComment }: BubbleToolbarProps) {
       );
     };
 
+    // A click into the unfocused editor focuses it before placing its caret.
+    // Drawing the old selection's fill then redraws the editor, which writes
+    // that selection back over the click; the click's own selection update
+    // draws the fill instead.
+    let pressing = false;
+    const startPress = () => {
+      pressing = true;
+    };
+    const endPress = () => {
+      pressing = false;
+    };
+    const syncAfterFocus = () => {
+      if (!pressing) syncSelectionFill();
+    };
+    const editorDom = editor.view.dom;
+
     editor.on("selectionUpdate", syncSelectionFill);
-    editor.on("focus", syncSelectionFill);
+    editor.on("focus", syncAfterFocus);
     editor.on("blur", syncSelectionFill);
+    editorDom.addEventListener("mousedown", startPress, true);
+    window.addEventListener("mouseup", endPress, true);
     syncSelectionFill();
 
     return () => {
       editor.off("selectionUpdate", syncSelectionFill);
-      editor.off("focus", syncSelectionFill);
+      editor.off("focus", syncAfterFocus);
       editor.off("blur", syncSelectionFill);
+      editorDom.removeEventListener("mousedown", startPress, true);
+      window.removeEventListener("mouseup", endPress, true);
       editor.unregisterPlugin(selectionFillPluginKey);
     };
   }, [editor, openLinkInput]);
@@ -660,8 +904,15 @@ export function BubbleToolbar({ editor, onComment }: BubbleToolbarProps) {
     openLinkInput();
   };
 
-  const items = [
-    { type: "text-style" as const },
+  // A toggle's title can't become another kind of block.
+  const styleItems = [
+    ...(rangeTouchesToggleTitle(
+      editor.state.doc,
+      editor.state.selection.from,
+      editor.state.selection.to,
+    )
+      ? []
+      : [{ type: "text-style" as const }]),
     ...(selectionHasColorableText(
       editor.state,
       editor.state.selection.from,
@@ -669,7 +920,10 @@ export function BubbleToolbar({ editor, onComment }: BubbleToolbarProps) {
     )
       ? [{ type: "color" as const }]
       : []),
-    { type: "divider" as const },
+  ];
+  const items = [
+    ...styleItems,
+    ...(styleItems.length > 0 ? [{ type: "divider" as const }] : []),
     {
       icon: IconBold,
       title: t("editor.bold"),
@@ -720,13 +974,23 @@ export function BubbleToolbar({ editor, onComment }: BubbleToolbarProps) {
       action: toggleLink,
       isActive: () => editor.isActive("link"),
     },
+    ...(onComment || onSuggestEdit ? [{ type: "divider" as const }] : []),
     ...(onComment
       ? [
-          { type: "divider" as const },
           {
             icon: IconMessageCircle,
             title: t("editor.comment"),
             action: createCommentFromSelection,
+            isActive: () => false,
+          },
+        ]
+      : []),
+    ...(onSuggestEdit
+      ? [
+          {
+            icon: IconPencil,
+            title: t("editor.suggestEdit"),
+            action: onSuggestEdit,
             isActive: () => false,
           },
         ]
@@ -754,8 +1018,13 @@ export function BubbleToolbar({ editor, onComment }: BubbleToolbarProps) {
             value={linkUrl}
             onChange={(e) => setLinkUrl(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter") handleSetLink();
+              if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+              if (e.key === "Enter") {
+                e.preventDefault();
+                handleSetLink();
+              }
               if (e.key === "Escape") {
+                e.preventDefault();
                 setShowLinkInput(false);
                 setLinkUrl("");
               }
@@ -817,7 +1086,7 @@ export function BubbleToolbar({ editor, onComment }: BubbleToolbarProps) {
                     <button
                       type="button"
                       aria-label={`${t("editor.slash.turnInto")}: ${selectedTextStyle.label}`}
-                      className="flex h-8 min-w-14 items-center justify-between gap-1 rounded px-2 text-sm font-medium text-popover-foreground/85 hover:bg-accent hover:text-accent-foreground"
+                      className="flex h-8 min-w-14 items-center justify-between gap-1 rounded px-2 text-sm font-medium text-popover-foreground/85 hover:bg-accent hover:text-accent-foreground max-[419px]:h-[26px] max-[419px]:min-w-0 max-[419px]:px-[5px]"
                     >
                       <span>{selectedTextStyle.shortLabel}</span>
                       <IconChevronDown size={14} strokeWidth={2} />
@@ -914,7 +1183,7 @@ export function BubbleToolbar({ editor, onComment }: BubbleToolbarProps) {
                       type="button"
                       aria-label={t("editor.color.label")}
                       className={cn(
-                        "flex size-8 items-center justify-center rounded text-sm font-semibold text-popover-foreground/85 hover:bg-accent hover:text-accent-foreground",
+                        "flex size-8 items-center justify-center rounded text-sm font-semibold text-popover-foreground/85 hover:bg-accent hover:text-accent-foreground max-[419px]:size-[26px]",
                         colorOpen && "bg-accent text-accent-foreground",
                       )}
                     >

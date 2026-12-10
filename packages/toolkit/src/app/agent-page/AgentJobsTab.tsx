@@ -40,7 +40,7 @@ import {
   IconPlayerPlay,
   IconTrash,
 } from "@tabler/icons-react";
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 
 import { AgentAskPopover } from "../chat/index.js";
 import { automationCreationContext } from "../settings/AutomationsSection.js";
@@ -65,40 +65,90 @@ import {
   useRecurringJobs,
   useScheduledTriggerState,
   type Automation,
+  type ManageAutomationInput,
   type RecurringJob,
 } from "./use-jobs.js";
+
+const loadAutomationEditor = () => import("./AutomationEditorDialog.js");
+
+const AutomationEditorDialog = lazy(() =>
+  loadAutomationEditor().then((module) => ({
+    default: module.AutomationEditorDialog,
+  })),
+);
 
 type ListedAutomation =
   | {
       kind: "recurring";
       resource: RecurringJob;
       triggerType: "schedule";
+      canRunNow?: boolean;
     }
   | {
       kind: "automation";
       resource: Automation;
-      triggerType: "event" | "schedule" | "webhook";
+      triggerType: "event" | "schedule" | "manual" | "webhook";
     };
 
-function listRecurringJobs(jobs: RecurringJob[]): ListedAutomation[] {
-  return jobs.map((resource) => ({
-    kind: "recurring",
-    resource,
-    triggerType: "schedule",
-  }));
+function listRecurringJobs(
+  jobs: RecurringJob[],
+  automations: Automation[],
+): ListedAutomation[] {
+  const byId = new Map(
+    automations.map((automation) => [automation.resourceId, automation]),
+  );
+  return jobs.map((job) => {
+    const automation = byId.get(job.id);
+    return {
+      kind: "recurring",
+      resource:
+        automation && !(job.lastStatus === "paused" && !job.enabled)
+          ? {
+              ...job,
+              lastRun: automation.lastRun,
+              lastCheck: automation.lastCheck,
+              lastStatus: automation.lastStatus,
+              lastError: automation.lastError,
+            }
+          : job,
+      triggerType: "schedule",
+      canRunNow: job.capabilities?.canOperate ?? job.canUpdate,
+    };
+  });
 }
 
-function listAutomations(automations: Automation[]): ListedAutomation[] {
-  return automations.map((resource) => ({
-    kind: "automation",
-    resource,
-    triggerType: resource.triggerType,
-  }));
+function listAutomations(
+  automations: Automation[],
+  jobs: RecurringJob[],
+): ListedAutomation[] {
+  const jobIds = new Set(jobs.map((job) => job.id));
+  return automations
+    .filter((resource) => !jobIds.has(resource.resourceId))
+    .map(
+      (resource): ListedAutomation =>
+        resource.classification === "recurring-job"
+          ? {
+              kind: "recurring",
+              resource: {
+                ...resource,
+                instructions: resource.body,
+                canUpdate: false,
+              },
+              triggerType: "schedule",
+              canRunNow: resource.capabilities.canOperate,
+            }
+          : { kind: "automation", resource, triggerType: resource.triggerType },
+    );
 }
 
 type Translate = ReturnType<typeof useT>;
 
 function describeTrigger(entry: ListedAutomation, t: Translate): string {
+  if (entry.kind === "automation" && entry.triggerType === "manual") {
+    return t("jobs.automationManualDetails", {
+      defaultValue: "Runs only when started on demand.",
+    });
+  }
   if (entry.kind === "automation" && entry.triggerType === "event") {
     return t("jobs.automationEventDetails", {
       defaultValue: "Runs when {{event}}.",
@@ -115,6 +165,31 @@ function describeTrigger(entry: ListedAutomation, t: Translate): string {
     entry.resource.schedule ||
     t("jobs.scheduledTrigger", { defaultValue: "Scheduled" })
   );
+}
+
+function sharingLabel(automation: Automation, t: Translate): string {
+  const sharing = automation.sharing;
+  if (automation.effectiveRole !== "owner") {
+    return sharing.visibility === "organization"
+      ? t("jobs.sharingOrganization", { defaultValue: "Organization" })
+      : automation.effectiveRole === "collaborate"
+        ? t("jobs.sharingBadgeSharedCollaborate", {
+            defaultValue: "Shared with you · Collaborate",
+          })
+        : t("jobs.sharingBadgeSharedView", {
+            defaultValue: "Shared with you · View",
+          });
+  }
+  if (sharing.visibility === "organization") {
+    return t("jobs.sharingOrganization", { defaultValue: "Organization" });
+  }
+  if (sharing.visibility === "shared") {
+    return t("jobs.sharingSpecificCount", {
+      defaultValue: "Shared with {{count}} people",
+      count: sharing.grantCount,
+    });
+  }
+  return t("jobs.sharingPersonal", { defaultValue: "Personal" });
 }
 
 function nextRunValue(
@@ -161,11 +236,13 @@ function detailsFields(
     {
       label: t("jobs.trigger", { defaultValue: "Trigger" }),
       value:
-        entry.triggerType === "event"
-          ? t("jobs.eventTrigger", { defaultValue: "Event-triggered" })
-          : entry.triggerType === "webhook"
-            ? t("jobs.webhookTrigger", { defaultValue: "Webhook-triggered" })
-            : t("jobs.scheduledTrigger", { defaultValue: "Scheduled" }),
+        entry.triggerType === "manual"
+          ? t("jobs.manualTrigger", { defaultValue: "On demand" })
+          : entry.triggerType === "event"
+            ? t("jobs.eventTrigger", { defaultValue: "Event-triggered" })
+            : entry.triggerType === "webhook"
+              ? t("jobs.webhookTrigger", { defaultValue: "Webhook-triggered" })
+              : t("jobs.scheduledTrigger", { defaultValue: "Scheduled" }),
     },
   ];
 
@@ -224,6 +301,10 @@ function detailsFields(
 
   if (entry.kind === "automation") {
     fields.push({
+      label: t("jobs.sharingLabel", { defaultValue: "Sharing" }),
+      value: sharingLabel(entry.resource, t),
+    });
+    fields.push({
       label: t("jobs.model", { defaultValue: "Model" }),
       value: entry.resource.model || unset,
     });
@@ -236,13 +317,7 @@ export function organizationAutomationCreationContext(): string {
   return "The user wants to create a new organization automation. Use manage-automations with action=define and scope=organization to create it. Ask clarifying questions if needed about whether it runs on a schedule, event, or webhook, any conditions, and what actions to take.";
 }
 
-export function AgentJobsTab({
-  canManageOrg = false,
-  hideHeader = false,
-  organizationId,
-  organizationName,
-  variant = "page",
-}: AgentPageTabProps & {
+type AgentJobsTabProps = AgentPageTabProps & {
   hideHeader?: boolean;
   organizationId?: string | null;
   /** Titles the organization group in the `"settings"` variant. */
@@ -253,7 +328,15 @@ export function AgentJobsTab({
    * no create button in the body, because the page header carries it.
    */
   variant?: "page" | "settings";
-}) {
+};
+
+export function AgentJobsTab({
+  canManageOrg = false,
+  hideHeader = false,
+  organizationId,
+  organizationName,
+  variant = "page",
+}: AgentJobsTabProps) {
   const settingsVariant = variant === "settings";
   const t = useT();
   const formatters = useFormatters();
@@ -277,10 +360,40 @@ export function AgentJobsTab({
   const [detailsTarget, setDetailsTarget] = useState<ListedAutomation | null>(
     null,
   );
+  const [linkedId, setLinkedId] = useState(() =>
+    typeof window === "undefined"
+      ? null
+      : new URLSearchParams(window.location.search).get("automationId"),
+  );
+  useEffect(() => {
+    const syncLink = () =>
+      setLinkedId(
+        new URLSearchParams(window.location.search).get("automationId"),
+      );
+    window.addEventListener("popstate", syncLink);
+    return () => window.removeEventListener("popstate", syncLink);
+  }, []);
+  useEffect(() => {
+    setDetailsTarget(null);
+  }, [linkedId]);
   const [scheduleTarget, setScheduleTarget] = useState<ListedAutomation | null>(
     null,
   );
+  const [editorTarget, setEditorTarget] = useState<Automation | null>(null);
+  const [editorScope, setEditorScope] =
+    useState<Automation["scope"]>("personal");
+  const [editorOpen, setEditorOpen] = useState(false);
   const [runTarget, setRunTarget] = useState<ListedAutomation | null>(null);
+
+  const openEditor = (
+    automation: Automation | null,
+    scope: Automation["scope"] = automation?.scope ?? "personal",
+  ) => {
+    void loadAutomationEditor();
+    setEditorTarget(automation);
+    setEditorScope(scope);
+    setEditorOpen(true);
+  };
 
   const formatDateTime = (value: string | null) => {
     if (!value || Number.isNaN(new Date(value).getTime())) return null;
@@ -292,14 +405,48 @@ export function AgentJobsTab({
     });
   };
 
+  const personalJobs = personalJobsQuery.data ?? [];
+  const organizationJobs = organizationJobsQuery.data ?? [];
+  const personalAutomations = personalAutomationsQuery.data ?? [];
+  const organizationAutomations = organizationAutomationsQuery.data ?? [];
   const personalEntries = [
-    ...listRecurringJobs(personalJobsQuery.data ?? []),
-    ...listAutomations(personalAutomationsQuery.data ?? []),
+    ...listRecurringJobs(personalJobs, personalAutomations),
+    ...listAutomations(personalAutomations, personalJobs),
   ];
   const organizationEntries = [
-    ...listRecurringJobs(organizationJobsQuery.data ?? []),
-    ...listAutomations(organizationAutomationsQuery.data ?? []),
+    ...listRecurringJobs(organizationJobs, organizationAutomations),
+    ...listAutomations(organizationAutomations, organizationJobs),
   ];
+  const linkedAutomation = linkedId
+    ? [...personalAutomations, ...organizationAutomations].find(
+        (automation) => automation.resourceId === linkedId,
+      )
+    : undefined;
+  const linkedTarget: ListedAutomation | undefined = linkedAutomation
+    ? {
+        kind: "automation",
+        resource: linkedAutomation,
+        triggerType: linkedAutomation.triggerType,
+      }
+    : undefined;
+  const activeDetailsTarget = detailsTarget ?? linkedTarget;
+  const linkedNotFound =
+    linkedId &&
+    !linkedTarget &&
+    !personalAutomationsQuery.isLoading &&
+    !organizationAutomationsQuery.isLoading &&
+    !personalAutomationsQuery.isFetching &&
+    !organizationAutomationsQuery.isFetching &&
+    !personalAutomationsQuery.error &&
+    !organizationAutomationsQuery.error;
+  const closeDetails = () => {
+    setDetailsTarget(null);
+    if (!linkedId) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("automationId");
+    window.history.replaceState(window.history.state, "", url);
+    setLinkedId(null);
+  };
   const mutationPending =
     personalJobsMutation.isPending ||
     personalAutomationsMutation.isPending ||
@@ -314,8 +461,7 @@ export function AgentJobsTab({
   ) => {
     const input = {
       operation,
-      name: entry.resource.name,
-      scope: entry.resource.scope,
+      resourceId: entry.resource.id,
       ...patch,
     };
     const options = onSuccess ? { onSuccess } : undefined;
@@ -333,24 +479,18 @@ export function AgentJobsTab({
     }
   };
 
-  const organizationCreateAction = (
-    <AgentAskPopover
-      context={organizationAutomationCreationContext()}
-      draftScope={organizationDraftScope}
-      prompt={t("jobs.organizationPrompt", {
-        defaultValue:
-          "Create a shared organization automation that does this: ",
-      })}
-      title={t("jobs.automationsCreateTitle", {
-        defaultValue: "Create an automation",
-      })}
-      label={t("jobs.newAutomation", {
-        defaultValue: "New automation",
-      })}
+  const newAutomationButton = (scope: Automation["scope"]) => (
+    <Button
+      type="button"
       variant="outline"
       size={settingsVariant ? "xs" : "sm"}
-    />
+      onClick={() => openEditor(null, scope)}
+    >
+      {t("jobs.newAutomation", { defaultValue: "New automation" })}
+    </Button>
   );
+
+  const organizationCreateAction = newAutomationButton("organization");
 
   const renderRow = (entry: ListedAutomation) => {
     const resource = entry.resource;
@@ -358,27 +498,17 @@ export function AgentJobsTab({
     const lastRun = formatDateTime(resource.lastRun);
     const lastCheck = formatDateTime(resource.lastCheck);
     const nextRun = formatDateTime(resource.nextRun);
-    const triggerDescription =
-      entry.kind === "automation" && entry.triggerType === "event"
-        ? t("jobs.automationEventTrigger", {
-            defaultValue: "On {{event}}",
-            event: entry.resource.event ?? "event",
-          })
-        : entry.kind === "automation" && entry.triggerType === "webhook"
-          ? t("jobs.automationWebhookTrigger", {
-              defaultValue: "On webhook",
-            })
-          : resource.scheduleDescription ||
-            resource.schedule ||
-            t("jobs.scheduledTrigger", {
-              defaultValue: "Scheduled",
-            });
+    const triggerDescription = describeTrigger(entry, t);
     const instructions =
       entry.kind === "automation"
         ? entry.resource.body
         : entry.resource.instructions;
     const failed =
       resource.lastStatus === "error" || resource.lastStatus === "interrupted";
+    const canRunNow =
+      entry.kind === "recurring"
+        ? (entry.canRunNow ?? resource.canUpdate)
+        : resource.canUpdate && entry.resource.capabilities.canOperate;
 
     return (
       <article
@@ -388,6 +518,8 @@ export function AgentJobsTab({
         <div className="mt-0.5 text-muted-foreground">
           {entry.triggerType === "event" ? (
             <IconCalendarEvent className="size-4" />
+          ) : entry.triggerType === "manual" ? (
+            <IconPlayerPlay className="size-4" />
           ) : entry.triggerType === "webhook" ? (
             <IconBolt className="size-4" />
           ) : (
@@ -398,18 +530,23 @@ export function AgentJobsTab({
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="truncate text-sm font-medium">{name}</h3>
             <Badge variant="outline">
-              {entry.triggerType === "event"
-                ? t("jobs.eventTrigger", {
-                    defaultValue: "Event-triggered",
-                  })
-                : entry.triggerType === "webhook"
-                  ? t("jobs.webhookTrigger", {
-                      defaultValue: "Webhook-triggered",
+              {entry.triggerType === "manual"
+                ? t("jobs.manualTrigger", { defaultValue: "On demand" })
+                : entry.triggerType === "event"
+                  ? t("jobs.eventTrigger", {
+                      defaultValue: "Event-triggered",
                     })
-                  : t("jobs.scheduledTrigger", {
-                      defaultValue: "Scheduled",
-                    })}
+                  : entry.triggerType === "webhook"
+                    ? t("jobs.webhookTrigger", {
+                        defaultValue: "Webhook-triggered",
+                      })
+                    : t("jobs.scheduledTrigger", {
+                        defaultValue: "Scheduled",
+                      })}
             </Badge>
+            {entry.kind === "automation" ? (
+              <Badge variant="outline">{sharingLabel(entry.resource, t)}</Badge>
+            ) : null}
             {resource.canUpdate ? null : (
               <Badge variant="outline">
                 {resource.enabled
@@ -508,16 +645,25 @@ export function AgentJobsTab({
                   <IconEye aria-hidden="true" />
                   {t("jobs.details", { defaultValue: "Details" })}
                 </DropdownMenuItem>
+                {canRunNow ? (
+                  <DropdownMenuItem
+                    disabled={runAutomationMutation.isPending}
+                    onSelect={() => setRunTarget(entry)}
+                  >
+                    <IconPlayerPlay aria-hidden="true" />
+                    {t("jobs.runNow", { defaultValue: "Run now" })}
+                  </DropdownMenuItem>
+                ) : null}
                 {resource.canUpdate ? (
                   <>
-                    <DropdownMenuItem
-                      disabled={runAutomationMutation.isPending}
-                      onSelect={() => setRunTarget(entry)}
-                    >
-                      <IconPlayerPlay aria-hidden="true" />
-                      {t("jobs.runNow", { defaultValue: "Run now" })}
-                    </DropdownMenuItem>
-                    {entry.triggerType === "schedule" ? (
+                    {entry.kind === "automation" ? (
+                      <DropdownMenuItem
+                        onSelect={() => openEditor(entry.resource)}
+                      >
+                        <IconPencil aria-hidden="true" />
+                        {t("jobs.edit", { defaultValue: "Edit" })}
+                      </DropdownMenuItem>
+                    ) : entry.triggerType === "schedule" ? (
                       <DropdownMenuItem
                         onSelect={() => setScheduleTarget(entry)}
                       >
@@ -657,6 +803,7 @@ export function AgentJobsTab({
                 </EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
+                {organization ? organizationCreateAction : null}
                 <AgentAskPopover
                   context={
                     organization
@@ -721,39 +868,20 @@ export function AgentJobsTab({
         defaultValue:
           "Manage agent tasks that run on a schedule, in response to events, or from webhooks.",
       })}
-      actions={
-        <AgentAskPopover
-          context={automationCreationContext()}
-          draftScope="agent-jobs:page-create"
-          prompt={t("jobs.automationPrompt", {
-            defaultValue: "Create an automation that does this: ",
-          })}
-          title={t("jobs.automationsCreateTitle", {
-            defaultValue: "Create an automation",
-          })}
-          label={t("jobs.newAutomation", {
-            defaultValue: "New automation",
-          })}
-        />
-      }
+      actions={newAutomationButton("personal")}
     >
       <div className={settingsVariant ? "space-y-8" : "space-y-7"}>
         <ScheduledTriggerNotice state={scheduledTriggerState} />
+        {linkedNotFound ? (
+          <Alert>
+            <AlertDescription>
+              {t("agentChat.settingsShell.integrationDetail.notFoundTitle")}
+            </AlertDescription>
+          </Alert>
+        ) : null}
         {hideHeader && !settingsVariant ? (
           <div className="flex justify-end">
-            <AgentAskPopover
-              context={automationCreationContext()}
-              draftScope="agent-jobs:compact-create"
-              prompt={t("jobs.automationPrompt", {
-                defaultValue: "Create an automation that does this: ",
-              })}
-              title={t("jobs.automationsCreateTitle", {
-                defaultValue: "Create an automation",
-              })}
-              label={t("jobs.newAutomation", {
-                defaultValue: "New automation",
-              })}
-            />
+            {newAutomationButton("personal")}
           </div>
         ) : null}
         {renderSection({
@@ -798,7 +926,11 @@ export function AgentJobsTab({
             organization: true,
           })}
         </div>
-        {mutationError && !deleteTarget && !scheduleTarget && !runTarget ? (
+        {mutationError &&
+        !deleteTarget &&
+        !scheduleTarget &&
+        !editorOpen &&
+        !runTarget ? (
           <Alert variant="destructive">
             <AlertDescription>{mutationErrorText}</AlertDescription>
           </Alert>
@@ -900,8 +1032,7 @@ export function AgentJobsTab({
                 if (!runTarget) return;
                 runAutomationMutation.mutate(
                   {
-                    name: runTarget.resource.name,
-                    scope: runTarget.resource.scope,
+                    resourceId: runTarget.resource.id,
                   },
                   { onSuccess: () => setRunTarget(null) },
                 );
@@ -920,37 +1051,44 @@ export function AgentJobsTab({
         </DialogContent>
       </Dialog>
 
-      {detailsTarget ? (
+      {activeDetailsTarget ? (
         <AutomationDetailsDialog
           open
-          name={detailsTarget.resource.name}
-          scope={
-            detailsTarget.resource.scope === "organization" ? "org" : "user"
+          resourceId={
+            activeDetailsTarget.kind === "automation"
+              ? activeDetailsTarget.resource.resourceId
+              : activeDetailsTarget.resource.id
           }
-          triggerSummary={describeTrigger(detailsTarget, t)}
+          name={activeDetailsTarget.resource.name}
+          scope={
+            activeDetailsTarget.resource.scope === "organization"
+              ? "org"
+              : "user"
+          }
+          triggerSummary={describeTrigger(activeDetailsTarget, t)}
           fields={detailsFields(
-            detailsTarget,
+            activeDetailsTarget,
             t,
             formatDateTime,
             scheduleFiring,
           )}
           condition={
-            detailsTarget.kind === "automation"
-              ? detailsTarget.resource.condition
+            activeDetailsTarget.kind === "automation"
+              ? activeDetailsTarget.resource.condition
               : null
           }
           instructions={
-            detailsTarget.kind === "automation"
-              ? detailsTarget.resource.body
-              : detailsTarget.resource.instructions
+            activeDetailsTarget.kind === "automation"
+              ? activeDetailsTarget.resource.body
+              : activeDetailsTarget.resource.instructions
           }
-          mcpTools={detailsTarget.resource.mcpTools ?? []}
-          lastError={detailsTarget.resource.lastError}
-          lastStatus={detailsTarget.resource.lastStatus}
+          mcpTools={activeDetailsTarget.resource.mcpTools}
+          lastError={activeDetailsTarget.resource.lastError}
+          lastStatus={activeDetailsTarget.resource.lastStatus}
           formatTimestamp={(value) =>
             formatDateTime(new Date(value).toISOString()) ?? String(value)
           }
-          onClose={() => setDetailsTarget(null)}
+          onClose={closeDetails}
         />
       ) : null}
 
@@ -970,6 +1108,71 @@ export function AgentJobsTab({
             )
           }
         />
+      ) : null}
+
+      {editorOpen ? (
+        <Suspense
+          fallback={
+            <Dialog
+              open
+              onOpenChange={(open) => {
+                if (!open) setEditorOpen(false);
+              }}
+            >
+              <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+                <DialogHeader>
+                  <DialogTitle>
+                    {editorTarget
+                      ? t("jobs.editorEditTitle", {
+                          defaultValue: "Edit automation",
+                        })
+                      : t("jobs.editorCreateTitle", {
+                          defaultValue: "Create an automation",
+                        })}
+                  </DialogTitle>
+                  <DialogDescription>
+                    {t("jobs.editorScopeDescription", {
+                      defaultValue:
+                        "This automation is fixed to the {{scope}} scope.",
+                      scope:
+                        editorScope === "organization"
+                          ? t("jobs.editorScopeOrganization", {
+                              defaultValue: "organization",
+                            })
+                          : t("jobs.editorScopePersonal", {
+                              defaultValue: "personal",
+                            }),
+                    })}
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="space-y-6">
+                  <Skeleton className="h-4 w-3/4" />
+                  <Skeleton className="h-9 w-full" />
+                  <Skeleton className="h-20 w-full" />
+                </div>
+                <DialogFooter>
+                  <Skeleton className="h-9 w-24" />
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          }
+        >
+          <AutomationEditorDialog
+            open={editorOpen}
+            scope={editorScope}
+            automation={editorTarget}
+            saving={mutationPending}
+            error={mutationError?.message ?? null}
+            onCancel={() => setEditorOpen(false)}
+            onSave={(input: ManageAutomationInput) => {
+              const mutation =
+                editorScope === "organization"
+                  ? organizationAutomationsMutation
+                  : personalAutomationsMutation;
+              mutation.mutate(input, { onSuccess: () => setEditorOpen(false) });
+            }}
+          />
+        </Suspense>
       ) : null}
     </AgentTabFrame>
   );

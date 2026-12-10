@@ -10,12 +10,15 @@ import type {
 import {
   classifyWithJev,
   isTransientJevFailure,
+  JEV_BLOCK_PROBABILITY,
   jevFailureHttpStatus,
   resolveClassifierPreference,
   type JevClassificationOutcome,
 } from "./jev-classifier.js";
 import {
   BRAIN_SENSITIVITY_POLICY_VERSION,
+  BRAIN_WORKSPACE_RULE_SCORE_KEY,
+  readWithheldPassages,
   type BrainSensitivityDecision,
 } from "./search-index-contracts.js";
 import {
@@ -218,26 +221,35 @@ function isRecruitingSensitiveLine(line: string): boolean {
 
 function deterministicSanitizeContent(
   content: string,
-  options: { dropTranscriptLines?: boolean } = {},
+  options: { dropTranscriptLines?: boolean; preserveGaps?: boolean } = {},
 ): string {
   const source = preferredDeterministicSection(content);
   const hasSummarySection = source !== content;
+  const isGap = (line: string) =>
+    options.preserveGaps === true && line === WITHHELD_MARKER;
   const retained = source
     .split(/\r?\n/g)
     .map((line) => line.trim())
     .filter(Boolean)
-    .filter((line) => !/^chat with meeting transcript:/i.test(line))
     .filter(
       (line) =>
-        !(hasSummarySection || options.dropTranscriptLines) ||
-        !looksLikeRawTranscriptLine(line),
+        isGap(line) ||
+        (!/^chat with meeting transcript:/i.test(line) &&
+          (!(hasSummarySection || options.dropTranscriptLines) ||
+            !looksLikeRawTranscriptLine(line)) &&
+          !isRecruitingSensitiveLine(line) &&
+          COMPANY_SIGNAL.test(line) &&
+          !PERSONAL_SIGNAL.test(line)),
     )
-    .filter((line) => !isRecruitingSensitiveLine(line))
-    .filter((line) => COMPANY_SIGNAL.test(line) && !PERSONAL_SIGNAL.test(line))
-    .map((line) => sanitizeSensitiveText(neutralizeSpeakerLabel(line)))
-    .filter(Boolean);
+    .map((line) =>
+      isGap(line) ? line : sanitizeSensitiveText(neutralizeSpeakerLabel(line)),
+    )
+    .filter(
+      (line, index, lines) =>
+        line && !(isGap(line) && lines[index - 1] === line),
+    );
 
-  if (retained.length === 0) return DEFAULT_SANITIZATION_OUTPUT;
+  if (retained.every(isGap)) return DEFAULT_SANITIZATION_OUTPUT;
   return retained.join("\n").slice(0, 80_000).trim();
 }
 
@@ -250,6 +262,9 @@ function deterministicMeetingOutageFallback(
     decision.disposition !== "allowed" ||
     input.kind !== "transcript" ||
     !["granola", "clips"].includes(input.source.provider) ||
+    !safeSourceIdentity(input.source) ||
+    !safeSourceConfig.safeParse(input.sourceConfig ?? {}).success ||
+    input.content.includes(WITHHELD_MARKER) ||
     !shouldSanitizeCaptureBeforeStorage(input) ||
     !hasSummarySection(decision.safeContent) ||
     PERSONAL_SIGNAL.test(decision.safeContent) ||
@@ -572,8 +587,345 @@ const deterministicPreScreen = (
   unlessAllowed(fallbackSensitivityDecision(input.title, capturedAt, scope)) ??
   deterministicQuarantineDecision(input.content, capturedAt, scope);
 
+const WITHHELD_MARKER = "[…]";
+const ZOOM_EXCERPT_TITLE = "Zoom transcript excerpt";
+const ZOOM_SCREEN_CALL_LIMIT = 160;
+const ZOOM_SCREEN_CONCURRENCY = 8;
+const ZOOM_SCREEN_DEADLINE_MS = 120_000;
+const ZOOM_SCREEN_ROUNDS = 3;
+
+const safeBoolean = z.union([
+  z.boolean(),
+  z.enum(["true", "false", "1", "0", "yes", "no", "on", "off"]),
+]);
+const safeIdentifier = z
+  .string()
+  .min(1)
+  .max(255)
+  .regex(/^[\w.@+-]+$/);
+const safeConfiguredNumber = z.union([
+  z.number().finite(),
+  z.string().refine((value) => Number.isFinite(Number(value))),
+]);
+const safePageOptions = {
+  pageSize: safeConfiguredNumber.optional(),
+  limit: safeConfiguredNumber.optional(),
+  pagesPerSync: safeConfiguredNumber.optional(),
+  pageBudget: safeConfiguredNumber.optional(),
+  noteCaptureConcurrency: safeConfiguredNumber.optional(),
+  captureConcurrency: safeConfiguredNumber.optional(),
+  updatedAfter: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}(?:T[\d:.+Z-]+)?$/)
+    .optional(),
+};
+const safeSourceConfig = z.strictObject({
+  sanitizeBeforeStorage: safeBoolean.optional(),
+  captureSanitizationMaxChars: z.number().optional(),
+  companyContextIntake: z.boolean().optional(),
+  autoSync: z.boolean().optional(),
+  pollMinutes: z.number().optional(),
+  sourceKey: safeIdentifier.optional(),
+  ingestTokenHash: z
+    .string()
+    .regex(/^[a-f0-9]+$/i)
+    .optional(),
+  workspaceConnectionId: safeIdentifier.optional(),
+  answerPolicy: z
+    .strictObject({
+      trustTier: z.enum(["blessed", "standard", "untrusted"]).optional(),
+      answerEligible: z.boolean().optional(),
+      authority: z.number().optional(),
+      freshnessWindowDays: z.number().nullable().optional(),
+      reviewRequired: z.boolean().optional(),
+      conflictBehavior: z
+        .enum([
+          "prefer-higher-authority",
+          "surface-conflicts",
+          "require-review",
+        ])
+        .optional(),
+    })
+    .optional(),
+  zoom: z
+    .strictObject({
+      meetingIds: z
+        .array(z.union([z.number(), z.string().regex(/^[\d ]+$/)]))
+        .optional(),
+      userIds: z.array(safeIdentifier).optional(),
+      lookbackDays: z.number().optional(),
+      pollMinutes: z.number().optional(),
+      autoSync: z.boolean().optional(),
+      includeSummaries: z.boolean().optional(),
+    })
+    .optional(),
+  granola: z.strictObject(safePageOptions).optional(),
+  ...safePageOptions,
+});
+
+const SOURCE_LOCATOR =
+  /[\\\r\n]|%[\da-f]{2}|\b(?:https?|ftp|file|data|mailto):|\b(?:[a-z\d-]+\.)+[a-z]{2,}\b|\b(?:\d{1,3}\.){3}\d{1,3}\b/i;
+
+const BARE_LINK =
+  /(?:\bwww\.|\b(?:[a-z\d-]+\.)+[a-z]{2,}(?::\d+)?[/?#]|\b(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?(?:[/?#]|\b)|\blocalhost(?::\d+)?(?:[/?#]|\b))[^\s<>"')\]]*/gi;
+const LINK_REMOVED = "[link removed]";
+
+export class BrainUnsafeSourceIdentityError extends Error {
+  constructor() {
+    super(
+      "Cannot safely process an incomplete transcript while its source identity may expose the original.",
+    );
+    this.name = "BrainUnsafeSourceIdentityError";
+  }
+}
+
+export function publicCaptureTitle(title: string, partial: boolean): string {
+  return partial && SOURCE_LOCATOR.test(title) ? "Transcript excerpt" : title;
+}
+
+export function publicSourceTitle(
+  title: string,
+  withheldPassages: number | null,
+): string {
+  return withheldPassages !== 0 && SOURCE_LOCATOR.test(title)
+    ? "Transcript source"
+    : title;
+}
+
+function safeSourceIdentity(
+  source: CaptureSanitizationInput["source"],
+): boolean {
+  return (
+    safeIdentifier.safeParse(source.id).success &&
+    source.title.length > 0 &&
+    source.title.length <= 255 &&
+    !SOURCE_LOCATOR.test(source.id) &&
+    !SOURCE_LOCATOR.test(source.title)
+  );
+}
+
+async function withholdRestrictedTranscriptLines(
+  input: CaptureSanitizationInput,
+): Promise<{
+  content: string;
+  withheldPassages: number;
+  jev?: JevClassificationOutcome;
+}> {
+  const lines = input.content.split(/\r?\n/);
+  const turns = lines.flatMap((text, index) =>
+    text.trim() ? [{ index, text }] : [],
+  );
+  type Turn = (typeof turns)[number];
+  const withheld = new Set<number>();
+  const withhold = (turn: Turn) => {
+    // A neighbouring turn often names who or what the restricted turn is about.
+    const position = turns.indexOf(turn);
+    for (const neighbor of turns.slice(Math.max(0, position - 1), position + 2))
+      withheld.add(neighbor.index);
+  };
+  const retained = () => turns.filter((turn) => !withheld.has(turn.index));
+  const gaps = (text: string[]) =>
+    text.filter((line) => line.trim() === WITHHELD_MARKER).length;
+  const render = () => {
+    const out: string[] = [];
+    const partial =
+      withheld.size > 0 ||
+      lines.some((line) => line.trim() === WITHHELD_MARKER);
+    for (const [index, line] of lines.entries()) {
+      const afterGap = out[out.length - 1] === WITHHELD_MARKER;
+      // Gaps from an earlier pass merge with new ones rather than doubling up.
+      if (withheld.has(index) || line.trim() === WITHHELD_MARKER) {
+        if (!afterGap) out.push(WITHHELD_MARKER);
+      } else if (line.trim() || !afterGap) {
+        out.push(partial ? line.replace(BARE_LINK, LINK_REMOVED) : line);
+      }
+    }
+    return {
+      content: out.join("\n"),
+      withheldPassages: gaps(out) - gaps(lines),
+    };
+  };
+  const screenTurns = (scope: DeterministicScreenScope) => {
+    for (const turn of retained()) {
+      if (
+        screenSensitivityDeterministically(turn.text, scope).categories.length
+      )
+        withhold(turn);
+    }
+  };
+
+  let judged:
+    | { content: string; outcome: JevClassificationOutcome }
+    | undefined;
+  const hadEarlierGap = lines.some((line) => line.trim() === WITHHELD_MARKER);
+  const giveUp = () => ({
+    content: hadEarlierGap
+      ? (judged?.content ?? input.content).replace(BARE_LINK, LINK_REMOVED)
+      : (judged?.content ?? input.content),
+    withheldPassages: 0,
+    ...(judged ? { jev: judged.outcome } : {}),
+  });
+  const prefersJev = resolveClassifierPreference(input.settings) === "jev";
+  screenTurns(prefersJev ? "credentials" : "all");
+  if (prefersJev) {
+    let calls = 0;
+    const deadline = Date.now() + ZOOM_SCREEN_DEADLINE_MS;
+    const classify = async (title: string, content: string) => {
+      calls += 1;
+      if (calls > ZOOM_SCREEN_CALL_LIMIT || Date.now() > deadline) return null;
+      const outcome = await classifyWithJev({
+        title,
+        content,
+        settings: input.settings,
+        ownerEmail: input.source.ownerEmail,
+        ...(input.capturedAt === undefined
+          ? {}
+          : { capturedAt: input.capturedAt }),
+        ...(input.source.orgId === undefined
+          ? {}
+          : { orgId: input.source.orgId }),
+      });
+      if (outcome.failureReason)
+        throw new BrainClassifierUnavailableError(outcome.failureReason);
+      return outcome;
+    };
+
+    for (let round = 0; ; round += 1) {
+      if (!retained().length) return giveUp();
+      const content = render().content;
+      const whole = await classify(input.title, content);
+      if (!whole) return giveUp();
+      judged = { content, outcome: whole };
+      const decision = whole.decision;
+      if (!decision || decision.disposition === "allowed") break;
+      if (
+        round === ZOOM_SCREEN_ROUNDS ||
+        // Workspace rules describe whole meetings, so they are never split.
+        (decision.categoryScores?.[BRAIN_WORKSPACE_RULE_SCORE_KEY] ?? 0) >=
+          JEV_BLOCK_PROBABILITY
+      )
+        return giveUp();
+      const isRestricted = async (range: Turn[]) => {
+        const outcome = await classify(
+          input.source.provider === "zoom"
+            ? ZOOM_EXCERPT_TITLE
+            : "Transcript excerpt",
+          range.map((turn) => turn.text).join("\n"),
+        );
+        return outcome && outcome.decision?.disposition !== "allowed";
+      };
+      // Every range in a level is known to be restricted; bisect it to turns.
+      for (let level = [retained()]; level.length; ) {
+        const next: Turn[][] = [];
+        for (let at = 0; at < level.length; at += ZOOM_SCREEN_CONCURRENCY) {
+          const results = await Promise.all(
+            level.slice(at, at + ZOOM_SCREEN_CONCURRENCY).map(async (range) => {
+              if (range.length === 1) return { range, restricted: [] };
+              const middle = Math.ceil(range.length / 2);
+              const halves = [range.slice(0, middle), range.slice(middle)];
+              const verdicts = await Promise.all(halves.map(isRestricted));
+              if (verdicts.includes(null)) return null;
+              return {
+                range,
+                restricted: halves.filter((_, half) => verdicts[half]),
+              };
+            }),
+          );
+          for (const result of results) {
+            if (!result) return giveUp();
+            if (result.range.length === 1) result.range.forEach(withhold);
+            // Restricted only in combination: withhold the smallest such range.
+            else if (!result.restricted.length) result.range.forEach(withhold);
+            else next.push(...result.restricted);
+          }
+        }
+        level = next;
+      }
+    }
+  }
+
+  if (!retained().length) return giveUp();
+  return { ...render(), ...(judged ? { jev: judged.outcome } : {}) };
+}
+
 export async function sanitizeCaptureForStorage(
   input: CaptureSanitizationInput,
+): Promise<CaptureSanitizationResult> {
+  const prior =
+    input.kind === "transcript" && input.metadata
+      ? readWithheldPassages(input.metadata)
+      : undefined;
+  const hadGap =
+    input.kind === "transcript" &&
+    input.content
+      .split(/\r?\n/)
+      .some((line) => line.trim() === WITHHELD_MARKER);
+  const safeIdentity = safeSourceIdentity(input.source);
+  if (
+    input.kind === "transcript" &&
+    !safeIdentity &&
+    (prior !== undefined || hadGap)
+  ) {
+    throw new BrainUnsafeSourceIdentityError();
+  }
+  const screened =
+    input.kind === "transcript" &&
+    ["manual", "zoom", "granola"].includes(input.source.provider) &&
+    safeIdentity &&
+    safeSourceConfig.safeParse(input.sourceConfig ?? {}).success
+      ? await withholdRestrictedTranscriptLines(input)
+      : undefined;
+  const partialWithoutScreening =
+    !screened && input.kind === "transcript" && (prior !== undefined || hadGap);
+  const result = await sanitizeWholeCapture(
+    screened
+      ? { ...input, content: screened.content }
+      : partialWithoutScreening
+        ? { ...input, content: input.content.replace(BARE_LINK, LINK_REMOVED) }
+        : input,
+    screened?.jev,
+  );
+  const withheldNow = screened?.withheldPassages ?? 0;
+  if (
+    result.decision?.disposition !== "allowed" ||
+    (!withheldNow && prior === undefined && !hadGap)
+  )
+    return result;
+  const count =
+    prior === null || (prior === undefined && hadGap)
+      ? null
+      : (prior ?? 0) + withheldNow;
+  const withheldPassages = count !== null && count > 0 ? count : null;
+  const metadata: Record<string, unknown> = {
+    captureSanitization: {
+      sanitizedBeforeStorage: true,
+      rawContentRetained: false,
+      method: result.decision.classifier,
+      disposition: "allowed",
+      categories: result.decision.categories,
+      confidenceBand: result.decision.confidenceBand,
+      policyVersion: result.decision.policyVersion,
+      sanitizedAt: new Date().toISOString(),
+    },
+    [input.source.provider === "zoom"
+      ? "zoomPassageQuarantine"
+      : "passageQuarantine"]: { version: 1, withheldPassages },
+    ...(typeof result.metadata.participantsCount === "number"
+      ? { participantsCount: result.metadata.participantsCount }
+      : {}),
+  };
+  return {
+    ...result,
+    title: SOURCE_LOCATOR.test(result.title)
+      ? "Transcript excerpt"
+      : result.title,
+    metadata,
+  };
+}
+
+async function sanitizeWholeCapture(
+  input: CaptureSanitizationInput,
+  judged?: JevClassificationOutcome,
 ): Promise<CaptureSanitizationResult> {
   const metadata = input.metadata ?? {};
   const { metadata: sanitizedMetadata, strippedKeys } =
@@ -589,14 +941,19 @@ export async function sanitizeCaptureForStorage(
   let classifierOutageFallback = false;
   const jev: JevClassificationOutcome = decision
     ? { configured: false }
-    : await classifyWithJev({
+    : (judged ??
+      (await classifyWithJev({
         title: input.title,
         content: input.content,
-        capturedAt: input.capturedAt,
         settings: input.settings,
         ownerEmail: input.source.ownerEmail,
-        orgId: input.source.orgId,
-      });
+        ...(input.capturedAt === undefined
+          ? {}
+          : { capturedAt: input.capturedAt }),
+        ...(input.source.orgId === undefined
+          ? {}
+          : { orgId: input.source.orgId }),
+      })));
   if (jev.failureReason) {
     throw new BrainClassifierUnavailableError(jev.failureReason);
   }
@@ -658,6 +1015,9 @@ export async function sanitizeCaptureForStorage(
             sanitizeSensitiveText(decision.safeContent),
             {
               dropTranscriptLines: Boolean(input.metadata?.captureSanitization),
+              preserveGaps:
+                input.kind === "transcript" &&
+                input.content.includes(WITHHELD_MARKER),
             },
           )
         : sanitizeSensitiveText(decision.safeContent)

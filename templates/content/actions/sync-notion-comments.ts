@@ -1,8 +1,13 @@
-import { defineAction } from "@agent-native/core/action";
+import {
+  defineAction,
+  fail,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { assertAgentsMayCommentOnPageId } from "./_document-agent-lock.js";
 import { getNotionDocumentOwner } from "./_notion-action-utils.js";
 
 export default defineAction({
@@ -12,9 +17,14 @@ export default defineAction({
     documentId: z.string().optional().describe("Document ID (required)"),
   }),
   http: false,
-  run: async (args) => {
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
+  run: async (args, ctx) => {
     const documentId = args.documentId;
-    if (!documentId) throw new Error("--documentId is required");
+    if (!documentId)
+      fail("--documentId is required", {
+        errorCode: "action_invalid_parameters",
+      });
 
     const {
       getNotionConnectionForOwner,
@@ -23,6 +33,7 @@ export default defineAction({
     } = await import("../server/lib/notion.js");
     const { getSyncLink } = await import("../server/lib/notion-sync.js");
     const owner = await getNotionDocumentOwner(documentId);
+    await assertAgentsMayCommentOnPageId(documentId, ctx);
 
     const syncLink = await getSyncLink(documentId, owner);
     if (!syncLink) {
@@ -40,6 +51,8 @@ export default defineAction({
     const ownerEmail = owner;
 
     const notionComments = await listNotionComments(notionPageId, accessToken);
+    // Notion can take a while; a person may have set Can view meanwhile.
+    await assertAgentsMayCommentOnPageId(documentId, ctx);
     let pulled = 0;
 
     const existingByNotionId = new Map<
@@ -169,6 +182,9 @@ export default defineAction({
           eq(schema.documentComments.ownerEmail, ownerEmail),
           isNull(schema.documentComments.notionCommentId),
           eq(schema.documentComments.resolved, 0),
+          // Notion has one body; a thread in another Blocks field tab (its
+          // replies carry the same field) stays in Content.
+          isNull(schema.documentComments.fieldId),
         ),
       );
     const localComments = [

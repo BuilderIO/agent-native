@@ -4,10 +4,24 @@ let staleSelectRows: Array<{ id: string }> = [];
 const updatedRunIds: string[] = [];
 
 const mockDb = {
+  transaction: async (fn: (tx: any) => Promise<unknown>) => fn(mockDb),
   execute: vi.fn(
     async (statement: string | { sql: string; args?: unknown[] }) => {
       const sql = typeof statement === "string" ? statement : statement.sql;
       const args = typeof statement === "string" ? [] : (statement.args ?? []);
+
+      if (/SELECT thread_id, COALESCE\(turn_id, id\) AS turn_id/i.test(sql)) {
+        return {
+          rows: [{ thread_id: "thread-1", turn_id: args[0] }],
+          rowsAffected: 0,
+        };
+      }
+      if (/SELECT status, worker_generation FROM agent_runs/i.test(sql)) {
+        return {
+          rows: [{ status: "running", worker_generation: null }],
+          rowsAffected: 0,
+        };
+      }
 
       if (
         /SELECT id FROM agent_runs WHERE status = 'running' LIMIT 1/i.test(sql)
@@ -43,12 +57,15 @@ const mockDb = {
 };
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => mockDb,
+  getScopedDbExec: () => undefined,
 }));
 
 vi.mock("../db/ddl-guard.js", () => ({
   ensureColumnExists: vi.fn().mockResolvedValue(undefined),
   ensureTableExists: vi.fn().mockResolvedValue(undefined),
+  ensureIndexExists: vi.fn().mockResolvedValue(undefined),
 }));
 
 vi.mock("../server/capture-error.js", () => ({
@@ -73,7 +90,13 @@ describe("reapAllStaleRuns accounting", () => {
 
     expect(result.failed).toBe(1);
     expect(result.reaped).toBe(0);
-    const nothingStale = { reaped: 0, failed: 0, truncated: false };
+    const nothingStale = {
+      reaped: 0,
+      failed: 0,
+      deferred: 0,
+      stuck: 0,
+      truncated: false,
+    };
     expect(result).not.toEqual(nothingStale);
   });
 
@@ -82,7 +105,13 @@ describe("reapAllStaleRuns accounting", () => {
 
     const result = await reapAllStaleRuns();
 
-    expect(result).toEqual({ reaped: 2, failed: 1, truncated: false });
+    expect(result).toEqual({
+      reaped: 2,
+      failed: 1,
+      deferred: 0,
+      stuck: 0,
+      truncated: false,
+    });
     expect(updatedRunIds).toEqual(["run-a", "run-b"]);
   });
 
@@ -103,6 +132,12 @@ describe("reapAllStaleRuns accounting", () => {
 
     const result = await reapAllStaleRuns();
 
-    expect(result).toEqual({ reaped: 5, failed: 0, truncated: false });
+    expect(result).toEqual({
+      reaped: 5,
+      failed: 0,
+      deferred: 0,
+      stuck: 0,
+      truncated: false,
+    });
   });
 });

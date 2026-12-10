@@ -6,6 +6,8 @@ import {
   cdpScreenshot,
   designFrame,
   expandAllLayers,
+  openAppMenuSubmenu,
+  toastLocator,
 } from "./helpers";
 import { expect, expectOnlyChanged, styleOf, test, type App } from "./rails";
 
@@ -164,14 +166,14 @@ function layerRow(page: Page, name: string) {
     .locator("[data-layer-row-button][data-layer-node-id]")
     .filter({ has: page.locator(`span[title="${name}"]`) })
     .first()
-    .locator('xpath=ancestor::*[@role="treeitem"][1]');
+    .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
 }
 
 async function chooseBoardLayer(page: Page, name: string) {
-  const input = page.getByPlaceholder("Search layers...");
+  const input = page.getByPlaceholder("Search layers");
   if (!(await input.isVisible().catch(() => false))) {
     await page
-      .getByRole("button", { name: "Search layers...", exact: true })
+      .getByRole("button", { name: "Search layers", exact: true })
       .click();
     await expect(input).toBeVisible();
   }
@@ -236,9 +238,7 @@ async function openOverview(
   await page.goto(appPath(`/design/${designId}?view=overview&zoom=100`), {
     waitUntil: "domcontentloaded",
   });
-  await expect(page.locator("[data-screen-shell]").first()).toBeVisible({
-    timeout: 40_000,
-  });
+  await expect(page.locator("[data-screen-shell]").first()).toBeVisible();
   const preview = page.locator(previewSelector).first().contentFrame();
   await expect(preview.locator(contentSelector)).toBeVisible({
     timeout: 20_000,
@@ -306,16 +306,15 @@ async function boardState(page: Page) {
   });
 }
 
-// fixme: product bug: K-scale writes phantom outline-width: 4.50px on frame, fixed and fill children and border-width: 4.50px x4 on the borderless fill child.
-test.fixme("K-dragging a Frame to 1.5x scales its size, borders, spacing and fixed child, keeps Fill flexing, and undoes in one step", async ({
+test("K-dragging a Frame to 1.5x scales its size, borders, spacing and fixed child, keeps Fill flexing, and undoes in one step", async ({
   app,
   page,
 }) => {
   const { designId, fileId } = await seedSizedScreen(app, FRAME_HTML, 400, 400);
   await openAndFit(app, designId);
   await selectOnCanvas(app, "ordinary-frame", "Ordinary Frame");
-  const widthInput = page.getByRole("textbox", { name: "W size in pixels" });
-  await expect(widthInput).toHaveValue("200px");
+  const widthInput = page.getByRole("combobox", { name: "W size in pixels" });
+  await expect(widthInput).toHaveValue("200");
   expect(await renderedBox(app, "ordinary-frame")).toEqual({
     width: 200,
     height: 160,
@@ -341,7 +340,7 @@ test.fixme("K-dragging a Frame to 1.5x scales its size, borders, spacing and fix
     width: 153,
     height: 60,
   });
-  await expect(widthInput).toHaveValue("300px");
+  await expect(widthInput).toHaveValue("300");
   const scaled = await app.savedNodes(designId);
   expectOnlyChanged(before, scaled, [
     "ordinary-frame",
@@ -400,8 +399,7 @@ test.fixme("K-dragging a Frame to 1.5x scales its size, borders, spacing and fix
   });
 });
 
-// fixme: product bug: Same phantom-width family: outline-width 3.80px on all five nodes and border-width 3.80px x4 on the borderless children.
-test.fixme("group K scales a nested Frame batch once and persists one undoable edit", async ({
+test("group K scales a nested Frame batch once and persists one undoable edit", async ({
   app,
   page,
 }) => {
@@ -417,12 +415,8 @@ test.fixme("group K scales a nested Frame batch once and persists one undoable e
     .locator("iframe[data-screen-iframe-id]")
     .first()
     .contentFrame();
-  await layerRow(page, "Nested frame")
-    .locator("[data-layer-row-button]")
-    .click();
-  await layerRow(page, "Other frame")
-    .locator("[data-layer-row-button]")
-    .click({ modifiers: ["Shift"] });
+  await layerRow(page, "Nested frame").click();
+  await layerRow(page, "Other frame").click({ modifiers: ["Shift"] });
   await expect(page.getByText("2 selected")).toBeVisible();
   await expect
     .poll(async () => (await app.selectedLayers()).sort())
@@ -527,8 +521,17 @@ test.fixme("group K scales a nested Frame batch once and persists one undoable e
     ) {
       return false;
     }
-    const body = request.postDataJSON() as { id?: unknown; content?: unknown };
-    return body.id === indexFileId && body.content === originalSource.content;
+    const body = request.postDataJSON() as {
+      id?: unknown;
+      content?: unknown;
+      contentPatch?: unknown;
+    };
+    // Large saves may send a contentPatch; the versionHash below proves the content.
+    return (
+      body.id === indexFileId &&
+      (body.content === originalSource.content ||
+        body.contentPatch !== undefined)
+    );
   });
   await page.keyboard.press(UNDO);
   await expect
@@ -614,8 +617,7 @@ test.fixme("group K scales a nested Frame batch once and persists one undoable e
   });
 });
 
-// fixme: product bug: Phantom outline-width/border-width 4px on board-frame and board-child. The frame also keeps its stale 'gap:8px;padding:6px' shorthands
-test.fixme("board K scales a selected nested Frame through the reserved board file", async ({
+test("board K scales a selected nested Frame through the reserved board file", async ({
   app,
   page,
 }, testInfo) => {
@@ -642,8 +644,8 @@ test.fixme("board K scales a selected nested Frame through the reserved board fi
   await expect(boardFrame).toBeVisible();
   await chooseBoardLayer(page, "Board frame");
   await expect(
-    page.getByRole("textbox", { name: "W size in pixels" }),
-  ).toHaveValue("120px");
+    page.getByRole("combobox", { name: "W size in pixels" }),
+  ).toHaveValue("120");
   const before = await boardState(page);
   expect(before.frame.width).toBeCloseTo(120, 0);
   expect(before.frame.height).toBeCloseTo(90, 0);
@@ -653,8 +655,8 @@ test.fixme("board K scales a selected nested Frame through the reserved board fi
     page.getByRole("button", { name: "Scale", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(
-    page.getByRole("textbox", { name: "W size in pixels" }),
-  ).toHaveValue("120px");
+    page.getByRole("combobox", { name: "W size in pixels" }),
+  ).toHaveValue("120");
   const se = boardFrame
     .first()
     .contentFrame()
@@ -838,13 +840,12 @@ test.fixme("board K scales a selected nested Frame through the reserved board fi
   });
 });
 
-// fixme: product bug: The refusal toast reads the raw status 'absent'. use-editor-screen-rendering passes patch.reason (a resolver status) to
-test.fixme("a refused K-scale source update restores the live preview, saves nothing, and explains the refusal", async ({
+test("a refused K-scale source update restores the live preview, saves nothing, and explains the refusal", async ({
   app,
   page,
 }) => {
   const selectorMissing =
-    "The selected element has no editable match in this screen's source. If a component renders it, apply the change through the agent.";
+    "The selected element has no editable match in this page's source. If a component renders it, apply the change through the agent.";
   app.allowFailure(
     /^error toast The selected element has no editable match/,
     "the scenario's refusal is reported",
@@ -885,7 +886,12 @@ test.fixme("a refused K-scale source update restores the live preview, saves not
 
   await expect(child).toHaveCSS("width", "60px");
   expect(await app.savedHtml(designId)).toBe(savedBefore);
-  await expect(page.getByText(selectorMissing, { exact: true })).toBeVisible();
+  // oracle-change: the refusal is announced in a live region as well as the toast, so the message is read from the toast
+  await expect(
+    toastLocator(page, { error: true }).getByText(selectorMissing, {
+      exact: true,
+    }),
+  ).toBeVisible();
 });
 
 test("a malformed K-scale batch commits none of its valid entries and leaves nothing to undo", async ({
@@ -929,13 +935,11 @@ test("a malformed K-scale batch commits none of its valid entries and leaves not
 
   await expect(child).toHaveCSS("width", "60px");
   expect(await app.savedHtml(designId)).toBe(savedBefore);
-  await page.getByRole("button", { name: "More" }).click();
-  await page.getByRole("menuitem", { name: /^Edit$/ }).hover();
+  await openAppMenuSubmenu(page, "Edit");
   await expect(page.getByRole("menuitem", { name: /Undo/ })).toBeDisabled();
 });
 
-// fixme: product bug: Phantom outline-width 4.50px and border-width 4.50px x4 on both the frame and the borderless SVG.
-test.fixme("K-dragging a Frame to 1.5x scales its SVG child to 120x90, saves it, and undo and redo restore each size", async ({
+test("K-dragging a Frame to 1.5x scales its SVG child to 120x90, saves it, and undo and redo restore each size", async ({
   app,
   page,
 }) => {
@@ -990,8 +994,7 @@ test.fixme("K-dragging a Frame to 1.5x scales its SVG child to 120x90, saves it,
   });
 });
 
-// fixme: product bug: The typed factor rescales from browser-rounded computed borders. Chrome lays out 1.5px/4.5px as 1px/4px, so the saved border-width is
-test.fixme("the inspector Scale factor follows a K-drag to 1.5x and a typed 2 scales the Frame about its centre to twice its original size", async ({
+test("the inspector Scale factor follows a K-drag to 1.5x and a typed 2 scales the Frame about its centre to twice its original size", async ({
   app,
   page,
 }) => {

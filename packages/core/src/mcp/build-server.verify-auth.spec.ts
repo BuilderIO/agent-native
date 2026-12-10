@@ -1,3 +1,4 @@
+import type { H3Event } from "h3";
 import * as jose from "jose";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -39,6 +40,21 @@ vi.mock("./credential-membership.js", () => ({
     checkCredentialEmailRetirementMock(...a),
 }));
 
+const getOAuthGrantStandingMock = vi.fn(async (_grant: unknown) => "active");
+vi.mock("./oauth-store.js", async (importActual) => ({
+  ...(await importActual<typeof import("./oauth-store.js")>()),
+  getOAuthGrantStanding: (grant: unknown) => getOAuthGrantStandingMock(grant),
+  recordOAuthClientActivity: async () => {},
+}));
+
+const isLoopbackRequestMock = vi.fn(
+  (event: H3Event) => (event as { loopback?: boolean }).loopback === true,
+);
+vi.mock("../server/loopback.js", async (importActual) => ({
+  ...(await importActual<typeof import("../server/loopback.js")>()),
+  isLoopbackRequest: (event: H3Event) => isLoopbackRequestMock(event),
+}));
+
 const evaluateServicePrincipalMock = vi.fn();
 const recordServicePrincipalDenialMock = vi.fn();
 vi.mock("../org/service-principal-policy.js", async (importActual) => ({
@@ -56,6 +72,7 @@ vi.mock("../org/service-principal-guard.js", async (importActual) => ({
 const {
   McpIdentityVerificationUnavailableError,
   McpIdentityVerificationRefusedError,
+  hasVerifiedMcpUserIdentity,
   resolveMcpIdentityOrgId,
   verifyAuth,
 } = await import("./build-server.js");
@@ -95,10 +112,12 @@ describe("verifyAuth — connect-token revoke check", () => {
     delete process.env.BETTER_AUTH_SECRET;
     delete process.env.ACCESS_TOKEN;
     delete process.env.ACCESS_TOKENS;
+    delete process.env.AGENT_NATIVE_OWNER_EMAIL;
   });
   afterEach(() => {
     delete process.env.A2A_SECRET;
     delete process.env.BETTER_AUTH_SECRET;
+    delete process.env.AGENT_NATIVE_OWNER_EMAIL;
   });
 
   it("does NOT query the revoke store for an ordinary A2A JWT (hot path untouched)", async () => {
@@ -120,6 +139,23 @@ describe("verifyAuth — connect-token revoke check", () => {
 
     expect(res.authed).toBe(true);
     expect(res.identity?.userEmail).toBe("a@example.com");
+  });
+
+  it("does not accept issue-time claims from an arbitrary A2A user token", async () => {
+    const resourceUrl = "https://assets.example.com/_agent-native/mcp";
+    const token = await sign(
+      {
+        sub: "a@example.com",
+        agent_native_mcp_credential_issued_at_ms: Date.now() - 60_000,
+      },
+      SECRET,
+      { audience: resourceUrl },
+    );
+
+    const res = await verifyAuth(`Bearer ${token}`, undefined, { resourceUrl });
+
+    expect(res.authed).toBe(true);
+    expect(res.identity).not.toHaveProperty("mcpCredentialIssuedAtMs");
   });
 
   it("rejects an ordinary A2A JWT whose audience targets another app", async () => {
@@ -359,22 +395,40 @@ describe("verifyAuth — connect-token revoke check", () => {
     expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
   });
 
-  it("preserves unavailable organization credential lookup instead of returning invalid auth", async () => {
-    process.env.A2A_SECRET = "different-global-secret";
-    resolveA2AOrganizationCredentialsByDomainMock.mockRejectedValue(
-      new Error("database unavailable"),
-    );
-    const token = await sign(
-      { sub: "alice@acme", org_domain: "evil.example" },
-      "org-evil-secret",
-    );
+  it.each([
+    "57014",
+    "ECONNREFUSED",
+    "EAI_AGAIN",
+    "CONNECT_TIMEOUT",
+    "ETIMEDOUT",
+    "42501",
+  ])(
+    "preserves unavailable organization credential lookup instead of returning invalid auth: %s",
+    async (code) => {
+      process.env.A2A_SECRET = "different-global-secret";
+      resolveA2AOrganizationCredentialsByDomainMock.mockRejectedValue(
+        Object.assign(new Error("private database failure"), { code }),
+      );
+      const token = await sign(
+        { sub: "alice@acme", org_domain: "evil.example" },
+        "org-evil-secret",
+      );
 
-    await expect(verifyAuth(`Bearer ${token}`, "alice@acme")).resolves.toEqual({
-      authed: false,
-      unavailable: true,
-    });
-    expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
-  });
+      const result = verifyAuth(`Bearer ${token}`, "alice@acme");
+      if (code !== "42501")
+        await expect(result).resolves.toEqual({
+          authed: false,
+          unavailable: true,
+        });
+      else
+        await expect(result).rejects.toMatchObject({
+          statusCode: 500,
+          retryable: false,
+          cause: expect.objectContaining({ code }),
+        });
+      expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
+    },
+  );
 
   it("rejects identity-scoped SSO JWTs on the MCP endpoint", async () => {
     const token = await sign({
@@ -967,7 +1021,8 @@ describe("verifyAuth — connect-token revoke check", () => {
       "an-earlier-signing-key",
     );
     process.env.ACCESS_TOKEN = staticToken;
-    const res = await verifyAuth(`Bearer ${staticToken}`, "owner@example.com");
+    process.env.AGENT_NATIVE_OWNER_EMAIL = "owner@example.com";
+    const res = await verifyAuth(`Bearer ${staticToken}`);
     expect(res).toMatchObject({
       authed: true,
       identity: { userEmail: "owner@example.com" },
@@ -996,12 +1051,14 @@ describe("verifyAuth — fullSurface (real-caller → full MCP surface)", () => 
     delete process.env.BETTER_AUTH_SECRET;
     delete process.env.ACCESS_TOKEN;
     delete process.env.ACCESS_TOKENS;
+    delete process.env.AGENT_NATIVE_OWNER_EMAIL;
   });
   afterEach(() => {
     delete process.env.A2A_SECRET;
     delete process.env.BETTER_AUTH_SECRET;
     delete process.env.ACCESS_TOKEN;
     delete process.env.ACCESS_TOKENS;
+    delete process.env.AGENT_NATIVE_OWNER_EMAIL;
   });
 
   it("connect-minted JWT → fullSurface true", async () => {
@@ -1032,7 +1089,8 @@ describe("verifyAuth — fullSurface (real-caller → full MCP surface)", () => 
 
   it("matching ACCESS_TOKEN → fullSurface true", async () => {
     process.env.ACCESS_TOKEN = "static-tok";
-    const res = await verifyAuth("Bearer static-tok", "owner@example.com");
+    process.env.AGENT_NATIVE_OWNER_EMAIL = "owner@example.com";
+    const res = await verifyAuth("Bearer static-tok");
     expect(res.authed).toBe(true);
     expect(res.fullSurface).toBe(true);
     expect(res.identity?.userEmail).toBe("owner@example.com");
@@ -1040,16 +1098,16 @@ describe("verifyAuth — fullSurface (real-caller → full MCP surface)", () => 
 
   it("accepts bearer auth scheme case-insensitively with flexible spacing", async () => {
     process.env.ACCESS_TOKEN = "static-tok";
-    const res = await verifyAuth(
-      "  bearer   static-tok  ",
-      "owner@example.com",
-    );
+    process.env.AGENT_NATIVE_OWNER_EMAIL = "owner@example.com";
+    const res = await verifyAuth("  bearer   static-tok  ");
     expect(res.authed).toBe(true);
     expect(res.identity?.userEmail).toBe("owner@example.com");
   });
 
-  it("no auth configured + forwarded owner header (mcp install) → authed, fullSurface true", async () => {
-    const res = await verifyAuth(undefined, "owner@example.com");
+  it("no auth configured + trusted local owner hint (mcp install) → authed, fullSurface true", async () => {
+    const res = await verifyAuth(undefined, "owner@example.com", {
+      allowLocalOwnerHint: true,
+    });
     expect(res.authed).toBe(true);
     expect(res.fullSurface).toBe(true);
   });
@@ -1443,22 +1501,40 @@ describe("verifyAuth — the token's organization must still be the user's", () 
     expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
   });
 
-  it("keeps global org identity unavailable when local metadata cannot be read", async () => {
-    resolveA2AOrganizationMetadataByDomainMock.mockRejectedValueOnce(
-      new Error("database unavailable"),
-    );
-    const token = await sign({
-      sub: "a@example.com",
-      org_domain: "builder.io",
-      org_id: "org_123",
-    });
+  it.each([
+    "57014",
+    "ECONNREFUSED",
+    "EAI_AGAIN",
+    "CONNECT_TIMEOUT",
+    "ETIMEDOUT",
+    "42501",
+  ])(
+    "keeps global org identity unavailable when local metadata cannot be read: %s",
+    async (code) => {
+      resolveA2AOrganizationMetadataByDomainMock.mockRejectedValueOnce(
+        Object.assign(new Error("private database failure"), { code }),
+      );
+      const token = await sign({
+        sub: "a@example.com",
+        org_domain: "builder.io",
+        org_id: "org_123",
+      });
 
-    await expect(verifyAuth(`Bearer ${token}`)).resolves.toEqual({
-      authed: false,
-      unavailable: true,
-    });
-    expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
-  });
+      const result = verifyAuth(`Bearer ${token}`);
+      if (code !== "42501")
+        await expect(result).resolves.toEqual({
+          authed: false,
+          unavailable: true,
+        });
+      else
+        await expect(result).rejects.toMatchObject({
+          statusCode: 500,
+          retryable: false,
+          cause: expect.objectContaining({ code }),
+        });
+      expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
+    },
+  );
 
   it("accepts a domain-only A2A claim for a user absent from receiver membership", async () => {
     resolveA2AOrganizationMetadataByDomainMock.mockResolvedValue({
@@ -1516,7 +1592,73 @@ describe("verifyAuth — the token's organization must still be the user's", () 
     expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
   });
 
+  it("accepts a source issue time only on an audience-checked first-party connect token", async () => {
+    const resourceUrl = "https://assets.example.com/_agent-native/mcp";
+    const sourceIssuedAtMs = Date.now() - 60_000;
+    const token = await sign(
+      {
+        sub: "a@example.com",
+        scope: "mcp-connect",
+        agent_native_first_party_mcp: true,
+        agent_native_mcp_credential_issued_at_ms: sourceIssuedAtMs,
+      },
+      SECRET,
+      { audience: resourceUrl },
+    );
+
+    const res = await verifyAuth(`Bearer ${token}`, undefined, { resourceUrl });
+
+    expect(res).toMatchObject({
+      authed: true,
+      identity: {
+        userEmail: "a@example.com",
+        mcpCredentialIssuedAtMs: sourceIssuedAtMs,
+      },
+    });
+  });
+
+  it("does not report a blank audience candidate as verified", async () => {
+    const blankAudience = " ";
+    const sourceIssuedAtMs = Date.now() - 60_000;
+    const token = await sign(
+      {
+        sub: "a@example.com",
+        scope: "mcp-connect",
+        agent_native_first_party_mcp: true,
+        agent_native_mcp_credential_issued_at_ms: sourceIssuedAtMs,
+      },
+      SECRET,
+      { audience: blankAudience },
+    );
+
+    const res = await verifyAuth(`Bearer ${token}`, undefined, {
+      resourceUrl: blankAudience,
+    });
+
+    expect(res.authed).toBe(true);
+    expect(res.identity).not.toHaveProperty("mcpCredentialIssuedAtMs");
+  });
+
+  it("rejects a first-party delegated issue time more than one second after token iat", async () => {
+    const resourceUrl = "https://assets.example.com/_agent-native/mcp";
+    const token = await sign(
+      {
+        sub: "a@example.com",
+        scope: "mcp-connect",
+        agent_native_first_party_mcp: true,
+        agent_native_mcp_credential_issued_at_ms: Date.now() + 60_000,
+      },
+      SECRET,
+      { audience: resourceUrl },
+    );
+
+    const res = await verifyAuth(`Bearer ${token}`, undefined, { resourceUrl });
+
+    expect(res).toEqual({ authed: false, refusal: "invalid" });
+  });
+
   it("binds a domain-only first-party token to the receiver's local organization", async () => {
+    evaluateServicePrincipalMock.mockResolvedValue({ status: "not-service" });
     resolveA2AOrganizationMetadataByDomainMock.mockResolvedValue({
       orgId: "recipient-org-by-domain",
       orgDomain: "builder.io",
@@ -1551,6 +1693,26 @@ describe("verifyAuth — the token's organization must still be the user's", () 
     expect(checkCredentialOrgMembershipMock).not.toHaveBeenCalled();
   });
 
+  it("keeps an unclaimed first-party token Personal without requiring connect scope", async () => {
+    resolveOrgIdForEmailMock.mockResolvedValue("org-email-must-not-be-granted");
+    const token = await sign(
+      { sub: "member@example.test", agent_native_first_party_mcp: true },
+      SECRET,
+      { audience: "https://assets.example.com/_agent-native/mcp" },
+    );
+    const result = await verifyAuth(`Bearer ${token}`, undefined, {
+      resourceUrl: "https://assets.example.com/_agent-native/mcp",
+    });
+    expect(result).toMatchObject({
+      authed: true,
+      identity: { orgId: null, firstPartyMcp: true },
+    });
+    await expect(
+      resolveMcpIdentityOrgId(result.identity),
+    ).resolves.toBeUndefined();
+    expect(resolveOrgIdForEmailMock).not.toHaveBeenCalled();
+  });
+
   it("preserves Personal scope for an unclaimed first-party token without org claims", async () => {
     const token = await sign(
       {
@@ -1578,6 +1740,282 @@ describe("verifyAuth — the token's organization must still be the user's", () 
   });
 });
 
+describe("verifyAuth — organization-member delegation for MCP", () => {
+  const resource = "https://workspace.example.test/dispatch/mcp";
+  const orgSecret = "delegation-org-secret";
+  const event = {
+    node: {
+      req: {
+        headers: {
+          host: "workspace.example.test",
+          "x-forwarded-proto": "https",
+        },
+      },
+    },
+    context: {},
+  };
+
+  async function delegatedToken(
+    secret = orgSecret,
+    audience = resource,
+    additionalClaims: Record<string, unknown> = {},
+  ): Promise<string> {
+    return new jose.SignJWT({
+      typ: "agent-native-org-member-delegation",
+      sub: "member@example.test",
+      org_domain: "example.test",
+      ...additionalClaims,
+    })
+      .setProtectedHeader({ alg: "HS256" })
+      .setIssuedAt()
+      .setJti("delegation-jti")
+      .setExpirationTime("5m")
+      .setAudience(audience)
+      .sign(new TextEncoder().encode(secret));
+  }
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    evaluateServicePrincipalMock.mockResolvedValue({ status: "not-service" });
+    process.env.A2A_SECRET = SECRET;
+    delete process.env.ACCESS_TOKEN;
+    delete process.env.ACCESS_TOKENS;
+    resolveA2AOrganizationCredentialsByDomainMock.mockResolvedValue({
+      orgId: "receiver-org",
+      orgDomain: "example.test",
+      secret: orgSecret,
+      a2aMemberDelegationEnabled: true,
+    });
+    isOrgMemberForA2AMock.mockResolvedValue(true);
+  });
+
+  afterEach(() => {
+    delete process.env.A2A_SECRET;
+  });
+
+  it("accepts the exact MCP audience only after org opt-in and current membership", async () => {
+    const res = await verifyAuth(
+      `Bearer ${await delegatedToken()}`,
+      undefined,
+      {
+        resourceUrl: resource,
+        requestOrigin: "https://workspace.example.test",
+        event,
+      },
+    );
+
+    expect(res).toMatchObject({
+      authed: true,
+      identity: {
+        userEmail: "member@example.test",
+        identityAssurance: "org-member",
+        orgId: "receiver-org",
+        orgDomain: "example.test",
+      },
+    });
+    expect(isOrgMemberForA2AMock).toHaveBeenCalledWith(
+      "receiver-org",
+      "member@example.test",
+      event,
+    );
+    expect(hasVerifiedMcpUserIdentity(res.identity)).toBe(false);
+  });
+
+  it("ignores issue-time claims on org-member delegation tokens", async () => {
+    const sourceIssuedAtMs = Date.now() - 60_000;
+    const token = await delegatedToken(orgSecret, resource, {
+      agent_native_mcp_credential_issued_at_ms: sourceIssuedAtMs,
+    });
+    const res = await verifyAuth(`Bearer ${token}`, undefined, {
+      resourceUrl: resource,
+      event,
+    });
+    expect(res.authed).toBe(true);
+    expect(res.identity).not.toHaveProperty("mcpCredentialIssuedAtMs");
+    expect(checkCredentialEmailRetirementMock).not.toHaveBeenCalled();
+  });
+
+  it("rejects a first-party source credential whose original identity has been retired", async () => {
+    checkCredentialEmailRetirementMock.mockResolvedValue("retired");
+    const sourceIssuedAtMs = Date.now() - 60_000;
+    const token = await sign(
+      {
+        sub: "member@example.test",
+        scope: "mcp-connect",
+        agent_native_first_party_mcp: true,
+        agent_native_mcp_credential_issued_at_ms: sourceIssuedAtMs,
+      },
+      SECRET,
+      { audience: resource },
+    );
+
+    const res = await verifyAuth(`Bearer ${token}`, undefined, {
+      resourceUrl: resource,
+      event,
+    });
+
+    expect(res).toEqual({ authed: false, refusal: "email-retired" });
+    expect(checkCredentialEmailRetirementMock).toHaveBeenCalledWith({
+      email: "member@example.test",
+      issuedAt: Math.floor(sourceIssuedAtMs / 1000),
+    });
+  });
+
+  it("does not assign a credential issue time to an organization service identity without a user", async () => {
+    const res = await verifyAuth(
+      `Bearer ${await delegatedToken(orgSecret, resource, {
+        agent_native_mcp_credential_issued_at_ms: Date.now() - 60_000,
+        sub: undefined,
+      })}`,
+      undefined,
+      { resourceUrl: resource, event },
+    );
+    expect(res).toEqual({ authed: false, refusal: "invalid" });
+  });
+
+  it("does not assign a user credential issue time to a verified service identity", async () => {
+    evaluateServicePrincipalMock.mockResolvedValue({
+      status: "ungoverned",
+      orgId: "receiver-org",
+      serviceName: "mail-sync",
+    });
+    const res = await verifyAuth(
+      `Bearer ${await delegatedToken(orgSecret, resource, {
+        sub: "svc-mail-sync@service.receiver-org",
+        agent_native_mcp_credential_issued_at_ms: Date.now() - 60_000,
+      })}`,
+      undefined,
+      { resourceUrl: resource, event },
+    );
+    expect(res).toMatchObject({ authed: true });
+    expect(res.identity).not.toHaveProperty("mcpCredentialIssuedAtMs");
+  });
+
+  it("does not grant MCP caller flags from org-member token claims", async () => {
+    const res = await verifyAuth(
+      `Bearer ${await delegatedToken(orgSecret, resource, {
+        agent_native_first_party_mcp: true,
+        catalog_scope: "full",
+      })}`,
+      undefined,
+      { resourceUrl: resource, event },
+    );
+
+    expect(res).toMatchObject({
+      authed: true,
+      identity: {
+        userEmail: "member@example.test",
+        identityAssurance: "org-member",
+        orgId: "receiver-org",
+        orgDomain: "example.test",
+      },
+      fullSurface: true,
+      fullCatalog: false,
+    });
+    expect(res.identity).not.toHaveProperty("firstPartyMcp");
+  });
+
+  it.each([
+    ["member delegation disabled", { a2aMemberDelegationEnabled: false }],
+    ["sender is no longer a member", { member: false }],
+  ])("rejects when %s", async (_label, condition) => {
+    if ("a2aMemberDelegationEnabled" in condition) {
+      resolveA2AOrganizationCredentialsByDomainMock.mockResolvedValue({
+        orgId: "receiver-org",
+        orgDomain: "example.test",
+        secret: orgSecret,
+        a2aMemberDelegationEnabled: false,
+      });
+    } else {
+      isOrgMemberForA2AMock.mockResolvedValue(false);
+    }
+
+    const res = await verifyAuth(
+      `Bearer ${await delegatedToken()}`,
+      undefined,
+      {
+        resourceUrl: resource,
+        event,
+      },
+    );
+
+    expect(res).toEqual({ authed: false, refusal: "invalid" });
+  });
+
+  it("rejects a delegation minted for a different MCP audience", async () => {
+    const res = await verifyAuth(
+      `Bearer ${await delegatedToken(orgSecret, "https://other.example.test/mcp")}`,
+      undefined,
+      { resourceUrl: resource, event },
+    );
+
+    expect(res).toEqual({ authed: false, refusal: "invalid" });
+    expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
+  });
+
+  it("rejects a delegation minted for the same host without the mounted path", async () => {
+    const res = await verifyAuth(
+      `Bearer ${await delegatedToken(
+        orgSecret,
+        "https://workspace.example.test/mcp",
+      )}`,
+      undefined,
+      { resourceUrl: resource, event },
+    );
+
+    expect(res).toEqual({ authed: false, refusal: "invalid" });
+    expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
+  });
+
+  it("does not reclassify a rejected delegation as a static access token", async () => {
+    const token = await delegatedToken(
+      orgSecret,
+      "https://other.example.test/mcp",
+      { scope: "mcp-connect" },
+    );
+    process.env.ACCESS_TOKEN = token;
+
+    const res = await verifyAuth(`Bearer ${token}`, "owner@example.test", {
+      resourceUrl: resource,
+      event,
+    });
+
+    expect(res).toEqual({ authed: false, refusal: "invalid" });
+    expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
+  });
+
+  it("rejects an org secret that equals the receiver deployment secret", async () => {
+    resolveA2AOrganizationCredentialsByDomainMock.mockResolvedValue({
+      orgId: "receiver-org",
+      orgDomain: "example.test",
+      secret: SECRET,
+      a2aMemberDelegationEnabled: true,
+    });
+    const res = await verifyAuth(
+      `Bearer ${await delegatedToken(SECRET)}`,
+      undefined,
+      { resourceUrl: resource, event },
+    );
+
+    expect(res).toEqual({ authed: false, refusal: "invalid" });
+    expect(isOrgMemberForA2AMock).not.toHaveBeenCalled();
+  });
+
+  it("surfaces an unavailable membership lookup as retryable", async () => {
+    isOrgMemberForA2AMock.mockRejectedValue(new Error("database unavailable"));
+    const res = await verifyAuth(
+      `Bearer ${await delegatedToken()}`,
+      undefined,
+      {
+        resourceUrl: resource,
+        event,
+      },
+    );
+
+    expect(res).toEqual({ authed: false, unavailable: true });
+  });
+});
+
 describe("verifyAuth — a credential for an address an email change retired", () => {
   const resource = "https://mail.agent-native.com/mcp";
 
@@ -1595,6 +2033,57 @@ describe("verifyAuth — a credential for an address an email change retired", (
   });
   afterEach(() => {
     delete process.env.A2A_SECRET;
+  });
+
+  it("refuses an access token whose OAuth grant was revoked, however long its TTL", async () => {
+    const signed = () =>
+      signMcpOAuthAccessToken({
+        ownerEmail: "gone@example.com",
+        orgId: null,
+        orgDomain: null,
+        clientId: "client-123",
+        scope: "mcp:read",
+        resource,
+        issuer: "https://mail.agent-native.com",
+      });
+    const token = await signed();
+    getOAuthGrantStandingMock.mockResolvedValue("active");
+    expect(
+      (
+        await verifyAuth(`Bearer ${token}`, undefined, {
+          resourceUrl: resource,
+        })
+      ).authed,
+    ).toBe(true);
+
+    getOAuthGrantStandingMock.mockResolvedValue("revoked");
+    expect(
+      await verifyAuth(`Bearer ${token}`, undefined, { resourceUrl: resource }),
+    ).toEqual({ authed: false, refusal: "revoked" });
+    expect(getOAuthGrantStandingMock).toHaveBeenLastCalledWith({
+      clientId: "client-123",
+      email: "gone@example.com",
+      orgId: null,
+      resource,
+    });
+    getOAuthGrantStandingMock.mockResolvedValue("active");
+  });
+
+  it("answers 503, not an auth challenge, when the grant check cannot run", async () => {
+    getOAuthGrantStandingMock.mockRejectedValue(new Error("db down"));
+    const token = await signMcpOAuthAccessToken({
+      ownerEmail: "a@example.com",
+      orgId: null,
+      orgDomain: null,
+      clientId: "client-123",
+      scope: "mcp:read",
+      resource,
+      issuer: "https://mail.agent-native.com",
+    });
+    expect(
+      await verifyAuth(`Bearer ${token}`, undefined, { resourceUrl: resource }),
+    ).toEqual({ authed: false, unavailable: true });
+    getOAuthGrantStandingMock.mockResolvedValue("active");
   });
 
   it("refuses a Personal OAuth token signed before its address was renamed away", async () => {
@@ -1667,7 +2156,116 @@ describe("verifyAuth — a credential for an address an email change retired", (
   });
 });
 
+describe("verifyAuth — credentials of the local development identity", () => {
+  const resource = "https://mail.agent-native.com/mcp";
+  const hostedEvent = { loopback: false } as unknown as H3Event;
+  const loopbackEvent = { loopback: true } as unknown as H3Event;
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    checkCredentialOrgMembershipMock.mockResolvedValue("member");
+    checkCredentialEmailRetirementMock.mockResolvedValue("current");
+    evaluateServicePrincipalMock.mockResolvedValue({ status: "not-service" });
+    lookupConnectTokenOrgMock.mockResolvedValue({
+      status: "found",
+      kind: "personal",
+      ownerEmail: "dev@local.test",
+      orgId: null,
+    });
+    resolveA2AOrganizationCredentialsByDomainMock.mockResolvedValue(null);
+    resolveA2AOrganizationMetadataByDomainMock.mockResolvedValue(null);
+    resolveA2AOrganizationMetadataByIdMock.mockResolvedValue(null);
+    process.env.A2A_SECRET = SECRET;
+    delete process.env.ACCESS_TOKEN;
+    delete process.env.ACCESS_TOKENS;
+  });
+  afterEach(() => {
+    delete process.env.A2A_SECRET;
+  });
+
+  function oauthToken(clientId = "client-123") {
+    return signMcpOAuthAccessToken({
+      ownerEmail: "dev@local.test",
+      orgId: null,
+      orgDomain: null,
+      clientId,
+      scope: "mcp:read mcp:write",
+      resource,
+      issuer: "https://mail.agent-native.com",
+      jti: "jti-dev",
+    });
+  }
+
+  it("refuses an MCP OAuth token off loopback", async () => {
+    const res = await verifyAuth(`Bearer ${await oauthToken()}`, undefined, {
+      resourceUrl: resource,
+      event: hostedEvent,
+    });
+    expect(res).toEqual({ authed: false, refusal: "local-dev-identity" });
+  });
+
+  it("refuses a connect token off loopback and records no use", async () => {
+    const res = await verifyAuth(
+      `Bearer ${await oauthToken("agent-native-connect")}`,
+      undefined,
+      { resourceUrl: resource, event: hostedEvent },
+    );
+    expect(res).toEqual({ authed: false, refusal: "local-dev-identity" });
+    expect(touchTokenUsedMock).not.toHaveBeenCalled();
+  });
+
+  it("refuses a legacy connect token off loopback", async () => {
+    const token = await sign({
+      sub: "dev@local.test",
+      scope: "mcp-connect",
+      jti: "jti-dev",
+      org_id: null,
+    });
+    const res = await verifyAuth(`Bearer ${token}`, undefined, {
+      event: hostedEvent,
+    });
+    expect(res).toEqual({ authed: false, refusal: "local-dev-identity" });
+  });
+
+  it("refuses the credential when no request is available to check", async () => {
+    const res = await verifyAuth(`Bearer ${await oauthToken()}`, undefined, {
+      resourceUrl: resource,
+    });
+    expect(res).toEqual({ authed: false, refusal: "local-dev-identity" });
+  });
+
+  it("accepts the credential on loopback", async () => {
+    const res = await verifyAuth(
+      `Bearer ${await oauthToken("agent-native-connect")}`,
+      undefined,
+      { resourceUrl: resource, event: loopbackEvent },
+    );
+    expect(res.authed).toBe(true);
+    expect(res.identity?.userEmail).toBe("dev@local.test");
+  });
+
+  it("leaves other owners' credentials alone off loopback", async () => {
+    const token = await signMcpOAuthAccessToken({
+      ownerEmail: "person@example.com",
+      orgId: null,
+      orgDomain: null,
+      clientId: "client-123",
+      scope: "mcp:read",
+      resource,
+      issuer: "https://mail.agent-native.com",
+    });
+    const res = await verifyAuth(`Bearer ${token}`, undefined, {
+      resourceUrl: resource,
+      event: hostedEvent,
+    });
+    expect(res.authed).toBe(true);
+    expect(isLoopbackRequestMock).not.toHaveBeenCalled();
+  });
+});
+
 describe("resolveMcpIdentityOrgId", () => {
+  afterEach(() => vi.restoreAllMocks());
+
   beforeEach(() => {
     vi.clearAllMocks();
     lookupOrgByDomainMock.mockResolvedValue({ status: "not-found" });
@@ -1741,19 +2339,45 @@ describe("resolveMcpIdentityOrgId", () => {
     },
   );
 
-  it("keeps domain lookup failures on the retryable identity path", async () => {
-    const databaseError = new Error("database connection failed");
-    lookupOrgByDomainMock.mockRejectedValue(databaseError);
+  it.each(["ECONNREFUSED", "EAI_AGAIN", "CONNECT_TIMEOUT", "ETIMEDOUT"])(
+    "keeps domain transport %s retryable",
+    async (code) => {
+      const databaseError = Object.assign(
+        new Error("database connection failed"),
+        { code },
+      );
+      lookupOrgByDomainMock.mockRejectedValue(databaseError);
 
-    const error = await resolveMcpIdentityOrgId({
-      userEmail: "alice@example.com",
-      orgDomain: "example.com",
-    }).catch((cause: unknown) => cause);
+      const error = await resolveMcpIdentityOrgId({
+        userEmail: "alice@example.com",
+        orgDomain: "example.com",
+      }).catch((cause: unknown) => cause);
 
-    expect(error).toBeInstanceOf(McpIdentityVerificationUnavailableError);
-    expect(error).toMatchObject({ cause: databaseError });
-    expect(resolveOrgIdForEmailMock).not.toHaveBeenCalled();
-  });
+      expect(error).toBeInstanceOf(McpIdentityVerificationUnavailableError);
+      expect(error).toMatchObject({
+        cause: databaseError,
+        statusCode: 503,
+        retryable: true,
+      });
+      expect(resolveOrgIdForEmailMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(["ECONNREFUSED", "EAI_AGAIN", "CONNECT_TIMEOUT", "ETIMEDOUT"])(
+    "keeps email membership transport %s retryable",
+    async (code) => {
+      const cause = Object.assign(
+        new Error("Fake private network diagnostics"),
+        { code },
+      );
+      resolveOrgIdForEmailMock.mockRejectedValue(cause);
+      const error = await resolveMcpIdentityOrgId({
+        userEmail: "member@example.test",
+      }).catch((error: unknown) => error);
+      expect(error).toMatchObject({ statusCode: 503, retryable: true, cause });
+      expect(lookupOrgByDomainMock).not.toHaveBeenCalled();
+    },
+  );
 
   it("falls back to the verified user email when a token has no org claim", async () => {
     resolveOrgIdForEmailMock.mockResolvedValue("org-email");
@@ -1766,5 +2390,46 @@ describe("resolveMcpIdentityOrgId", () => {
     ).resolves.toBe("org-email");
 
     expect(resolveOrgIdForEmailMock).toHaveBeenCalledWith("alice@example.com");
+  });
+
+  it.each([
+    ['relation "org_members" does not exist', "42P01"],
+    ["permission denied for table org_members", "42501"],
+    ["membership lookup failed", undefined],
+  ] as const)(
+    "keeps real email membership failures unavailable: %s",
+    async (message, code) => {
+      const org =
+        await vi.importActual<typeof import("../org/context.js")>(
+          "../org/context.js",
+        );
+      resolveOrgIdForEmailMock.mockImplementation(org.resolveOrgIdForEmail);
+      const db = await import("../db/client.js");
+      const execute = vi
+        .fn()
+        .mockRejectedValue(Object.assign(new Error(message), { code }));
+      vi.spyOn(db, "getDbExec").mockReturnValue({ execute } as any);
+
+      await expect(
+        resolveMcpIdentityOrgId({ userEmail: "alice@example.test" }),
+      ).rejects.toBeInstanceOf(McpIdentityVerificationUnavailableError);
+      expect(execute).toHaveBeenCalledOnce();
+    },
+  );
+
+  it("preserves Personal after a successful real membership read without rows", async () => {
+    const org =
+      await vi.importActual<typeof import("../org/context.js")>(
+        "../org/context.js",
+      );
+    resolveOrgIdForEmailMock.mockImplementation(org.resolveOrgIdForEmail);
+    const db = await import("../db/client.js");
+    const execute = vi.fn().mockResolvedValue({ rows: [] });
+    vi.spyOn(db, "getDbExec").mockReturnValue({ execute } as any);
+
+    await expect(
+      resolveMcpIdentityOrgId({ userEmail: "alice@example.test" }),
+    ).resolves.toBeUndefined();
+    expect(execute).toHaveBeenCalledOnce();
   });
 });

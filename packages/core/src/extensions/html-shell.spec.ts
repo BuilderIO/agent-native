@@ -25,16 +25,6 @@ import {
 } from "./iframe-csp.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const EXTENSION_HOST_DIR = join(
-  HERE,
-  "..",
-  "..",
-  "..",
-  "toolkit",
-  "src",
-  "app",
-  "extensions",
-);
 
 // The CSP resolves app config, so an unset config has to be the baseline every
 // other assertion in this file measures against.
@@ -63,6 +53,38 @@ describe("buildExtensionHtml", () => {
     expect(EXTENSION_FRAME_ANCESTORS).toContain(
       "https://*.web-sandbox.oaiusercontent.com",
     );
+  });
+
+  it("routes clicked external extension links through a private parent channel", () => {
+    const html = buildExtensionHtml(
+      '<a href="https://docs.example.com/metric">Metric docs</a>',
+      ":root{}",
+      false,
+      "extension-1",
+    );
+
+    expect(html).toContain("if (!event.isTrusted");
+    expect(html).toContain("link.getAttribute('href')");
+    expect(html).toContain(
+      "link.getAttributeNS('http://www.w3.org/1999/xlink', 'href')",
+    );
+    expect(html).toContain("bootstrapScript.remove()");
+    expect(html).toContain("var routeFrameName = window.name;");
+    expect(html).toContain("if (routeNameContainsNonce) window.name = '';");
+    expect(html).not.toContain("history.replaceState(");
+    expect(html).toContain("sendExternalLink(request)");
+    expect(html).toContain("event.preventDefault()");
+    expect(html).toContain(
+      "destination.origin === new URL(document.baseURI).origin",
+    );
+    expect(html).toContain("agent-native-extension.hello-link-channel");
+    expect(html).not.toContain("agent-native-extension.reseed-link-channel");
+    expect(html).toContain("agent-native-extension.open-external-link");
+    expect(html).not.toContain("__agentNativeExtensionLinkNonce");
+    expect(html).toContain("document.addEventListener('submit'");
+    expect(html).not.toContain("link.setAttribute('target'");
+    expect(html).not.toContain("location.assign");
+    expect(html).toContain("window.addEventListener('click'");
   });
 
   it("keeps frame-ancestors in the HTTP header CSP only", () => {
@@ -507,6 +529,8 @@ describe("extension iframe display-only media sources", () => {
     expect(sources(csp, "img-src")).toEqual(["'self'", "https:"]);
     expect(csp).toContain(`frame-ancestors ${EXTENSION_FRAME_ANCESTORS};`);
     expect(csp).not.toContain("frame-ancestors *");
+    expect(csp).toContain("sandbox allow-scripts allow-forms allow-downloads;");
+    expect(csp).not.toContain("allow-same-origin");
   });
 
   // SECURITY: img-src / media-src are the configurable directives. connect-src
@@ -570,52 +594,5 @@ describe("extension iframe display-only media sources", () => {
       defineAppConfig({ extensions: { iframeImageSources: [] } }),
     ).toThrow();
   });
-});
-
-describe("extension iframe sandbox attribute (CI guard)", () => {
-  // SECURITY: the host-side iframe MUST be rendered with a sandbox attribute
-  // that does NOT include `allow-same-origin`. Adding it would let the
-  // attacker-authored content reach the parent's DOM. See audit C1/H3.
-  const HOST_FILES = [
-    "ExtensionViewer.tsx",
-    "EmbeddedExtension.tsx",
-    "InlineExtensionFrame.tsx",
-    "ExtensionEditor.tsx",
-  ];
-
-  for (const file of HOST_FILES) {
-    it(`${file} renders the iframe without allow-same-origin`, () => {
-      const text = readFileSync(join(EXTENSION_HOST_DIR, file), "utf8");
-      const sandboxMatches = text.match(/sandbox="([^"]*)"/g) ?? [];
-      const usesNormalizedSandbox = text.includes(
-        "sandbox={EXTENSION_IFRAME_SANDBOX}",
-      );
-      if (usesNormalizedSandbox) {
-        expect(text).toContain(
-          "normalizeAgentNativeExtensionSandbox(undefined)",
-        );
-      } else {
-        expect(sandboxMatches.length).toBeGreaterThan(0);
-      }
-      for (const sandbox of sandboxMatches) {
-        expect(sandbox).not.toContain("allow-same-origin");
-      }
-    });
-  }
-});
-
-describe("extension chat submission policy (CI guard)", () => {
-  const HOST_SUBMISSION_GUARDS = [
-    ["ExtensionViewer.tsx", "submit: message.submit === true"],
-    ["EmbeddedExtension.tsx", "submit: (message as any).submit === true"],
-    ["InlineExtensionFrame.tsx", "submit: (message as any).submit === true"],
-  ] as const;
-
-  for (const [file, guard] of HOST_SUBMISSION_GUARDS) {
-    it(`${file} requires explicit submission opt-in`, () => {
-      const text = readFileSync(join(EXTENSION_HOST_DIR, file), "utf8");
-      expect(text).toContain(guard);
-      expect(text).not.toContain(guard.replace("=== true", "!== false"));
-    });
-  }
+  // oracle-change: frame host sandbox checks moved to extension-host-frames.spec.ts
 });

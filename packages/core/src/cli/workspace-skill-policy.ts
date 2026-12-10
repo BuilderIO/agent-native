@@ -6,6 +6,7 @@ export const STANDALONE_APP_SKILLS = [
   "secrets",
   "sharing",
   "frontend-design",
+  "app-quality-bar",
   "shadcn-ui",
   "real-time-sync",
   "context-awareness",
@@ -114,6 +115,11 @@ export const FACTORY_TEMPLATE_SHARED_SKILLS = [
   ...FACTORY_TEMPLATE_LOCAL_SKILLS,
 ] as const;
 
+export const COMMUNITY_TEMPLATE_SHARED_SKILLS = [
+  ...DOMAIN_TEMPLATE_SHARED_SKILLS,
+  "turn-into-app",
+] as const;
+
 export const FRAMEWORK_TEMPLATE_SHARED_SKILLS = [
   "a2a-protocol",
   "actions",
@@ -132,6 +138,7 @@ export const FRAMEWORK_TEMPLATE_SHARED_SKILLS = [
   "delegate-to-agent",
   "external-agents",
   "frontend-design",
+  "app-quality-bar",
   "feature-flags",
   "integration-webhooks",
   "internationalization",

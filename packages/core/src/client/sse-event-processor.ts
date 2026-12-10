@@ -8,14 +8,23 @@ import {
 } from "../agent/engine/credential-errors.js";
 import {
   BUILDER_GATEWAY_INTERNAL_ERROR_CODE,
-  PROVIDER_TRANSIENT_REJECTION_ERROR_CODE,
+  isTerminalRecoveryErrorCode,
 } from "../agent/engine/error-detail.js";
-import type { AgentChatRichEventEnvelope } from "../agent/types.js";
+import {
+  UNKNOWN_TOOL_ERROR_CODE,
+  type A2APeerApproval,
+  type AgentChatRichEventEnvelope,
+} from "../agent/types.js";
 import type { ArtifactReceipt } from "../artifacts/detect.js";
 import type { AgentMcpAppPayload } from "../mcp-client/app-result.js";
 import { normalizeConnectRequiredResult } from "../shared/connect-required.js";
+import { isNonProgressEventType } from "../shared/progress-events.js";
 import { toolInputsMatch } from "../shared/tool-inputs.js";
-import { emitChatFirstOpenApp } from "./chat-first-state.js";
+import { getBrowserTabId } from "./browser-tab-id.js";
+import {
+  emitChatFirstOpenApp,
+  emitChatFirstOpenAppStart,
+} from "./chat-first-state.js";
 import { formatChatErrorText, normalizeChatError } from "./error-format.js";
 import {
   humanizeToolLabelText,
@@ -25,7 +34,7 @@ import {
 } from "./tool-display.js";
 
 export type ContentPart =
-  | { type: "text"; text: string }
+  | { type: "text"; text: string; omitFromPersistedHistory?: true }
   | {
       /**
        * Model chain-of-thought / extended-thinking prose. Streamed from
@@ -35,15 +44,23 @@ export type ContentPart =
        */
       type: "reasoning";
       text: string;
+      omitFromPersistedHistory?: true;
     }
   | {
       type: "tool-call";
+      omitFromPersistedHistory?: true;
       toolCallId: string;
       toolName: string;
       argsText: string;
       args: Record<string, string>;
       result?: string;
       isError?: boolean;
+      /**
+       * Machine-readable reason from `tool_done`. `unknown_tool` marks a call
+       * that never ran because the model invented the tool name; chat UIs hide
+       * those cells rather than show the raw identifier.
+       */
+      errorCode?: string;
       approvalPause?: true;
       approvalPauseCandidate?: true;
       approvalResumeCandidate?: true;
@@ -73,6 +90,7 @@ export type ContentPart =
        */
       approval?: {
         approvalKey: string;
+        label?: string;
         dismissed?: boolean;
         askId?: string;
         allowPersistentApproval?: false;
@@ -97,10 +115,13 @@ type AgentChatStreamResult = {
 
 export interface SSEEvent {
   type: string;
+  omitFromPersistedHistory?: true;
+  allText?: boolean;
   text?: string;
   suggestions?: AgentSuggestion[];
   event?: AgentChatRichEventEnvelope;
   tool?: string;
+  navigationKeys?: string[];
   /** Server-assigned call identifier emitted on tool_start / tool_done events. */
   id?: string;
   /** Stable transport identity, preserved when a durable turn is replayed. */
@@ -111,6 +132,7 @@ export interface SSEEvent {
   result?: string;
   isError?: boolean;
   completedSideEffect?: boolean;
+  notExecuted?: boolean;
   approvalPause?: boolean;
   artifacts?: ArtifactReceipt[];
   mcpApp?: AgentMcpAppPayload;
@@ -142,12 +164,15 @@ export interface SSEEvent {
   agentCallId?: string;
   durationMs?: number;
   terminalCode?: string;
+  /** A peer approval on a pending `agent_call` (mirrors AgentChatEvent). */
+  approval?: A2APeerApproval;
   snapshot?: A2AAgentActivitySnapshot;
   reason?: string;
   // Agent task fields
   taskId?: string;
   threadId?: string;
   description?: string;
+  name?: string;
   preview?: string;
   currentStep?: string;
   summary?: string;
@@ -492,11 +517,11 @@ function isMeaningfulProgressEvent(
  * broader background policy, so it cannot be reused for this cursor: raw
  * keepalives and repeated zero-byte preparation are not proof of real work.
  */
-function isDurableProgressEvent(
+export function isDurableProgressEvent(
   ev: SSEEvent,
   actionPreparationProgress?: boolean,
 ): boolean {
-  if (ev.type === "stream_keepalive" || ev.type === "clear") return false;
+  if (isNonProgressEventType(ev.type)) return false;
   if (ev.type === "activity" && isPreparingActionActivity(ev)) {
     return actionPreparationProgress === true;
   }
@@ -944,82 +969,7 @@ function isAutoRecoverableError(ev: SSEEvent, errMsg: string): boolean {
     return false;
   }
 
-  if (
-    code === "context_length_exceeded" ||
-    code === "input_too_long" ||
-    code.startsWith("credits-limit") ||
-    code === "billing_error" ||
-    code === "unauthorized" ||
-    code === "authentication_error" ||
-    code === "permission_error" ||
-    code === "builder_auth_error" ||
-    // The account cannot use this model; another POST picks the same one.
-    code === "builder_model_unauthorized" ||
-    code === "http_401" ||
-    code === "http_403" ||
-    code === "rate_limit_exceeded" ||
-    code === "gateway_not_enabled" ||
-    code === "missing_api_key" ||
-    code === "missing_credentials" ||
-    code === "invalid_request" ||
-    code === "invalid_request_error" ||
-    code === "request_too_large" ||
-    code === "not_found_error" ||
-    code === "model_not_found" ||
-    // The server now owns rate-limit recovery end to end (in-loop retries,
-    // sibling-model fallback, one cooled continuation, then a terminal
-    // `provider_rate_limited`) and caps the continuation chain it hands back
-    // to the client. Auto-recovering a bare `http_429`/`http_529` here would
-    // let an exhausted rate-limit error re-POST as a client continuation,
-    // bypassing that one-hop cap and restarting the retry/fallback budget
-    // the server just spent. Render with the manual Retry affordance like
-    // `provider_rate_limited` below, not auto-continued.
-    code === "http_429" ||
-    code === "http_529" ||
-    // The gateway's own throttle codes, same reasoning.
-    code === "rate_limited" ||
-    code === "too_many_concurrent_requests" ||
-    code === "provider_rate_limited" ||
-    // The server already retried the bare-403 load-shedding signature before
-    // this reached the client; another automatic POST would just hammer the
-    // same throttle. Renders with the manual Retry affordance like
-    // `provider_rate_limited` above, not auto-continued.
-    code === PROVIDER_TRANSIENT_REJECTION_ERROR_CODE ||
-    // `builder_gateway_error` is the no-detail fallback the Builder engine
-    // emits when the gateway returns `{type:"stop",reason:"error"}` with no
-    // explanation — almost always the upstream provider giving up (model
-    // quota hit, account misconfiguration, opaque downstream failure). The
-    // production-agent already retries this synchronously up to MAX_RETRIES
-    // before the error escapes to the SSE stream, so by the time the client
-    // sees it, retrying again with another POST /agent-chat will hit the
-    // same wall. This used to send the chat into a 32-continuation runaway
-    // (each turn cleared+regenerated visible content) for users hitting a
-    // misbehaving Builder route. Surface the error instead.
-    code === "builder_gateway_error" ||
-    // The hosted run exhausted its in-invocation continuation budget without
-    // finishing (run-loop-with-resume.ts). It's flagged `recoverable: true` so
-    // the recovery banner reads "stopped before finishing", but it must NOT
-    // auto-continue: another POST would hit the same ~40s wall and churn. The
-    // user retries deliberately (ideally as a single bulk action).
-    code === "run_budget_exhausted" ||
-    // `aborted_<reason>` is emitted by `terminalEventForAbortReason` for every
-    // abort that is neither a user stop nor a continuation boundary — a Slack
-    // cancel, a stuck-banner auto-retry, an operator kill. Whoever aborted the
-    // run owns the retry; auto-continuing here restarts work someone just
-    // stopped (and double-fires alongside the stuck banner's own retry). They
-    // stay `recoverable: true` so the banner still reads "stopped before
-    // finishing".
-    code.startsWith("aborted_") ||
-    // The run's outcome is genuinely UNKNOWN: its row is gone, or it left
-    // 'running' in a state the server has no terminal event for. Both stay
-    // `recoverable: true` so the banner offers a manual Retry, but an
-    // automatic re-POST would assert the turn did not finish — and it may
-    // well have, side effects included. Replaying it would duplicate them.
-    // The user decides, which is exactly what these errors say to do.
-    code === "run_record_missing" ||
-    code === "unknown_run_status" ||
-    code === "run_terminal_lookup_failed"
-  ) {
+  if (isTerminalRecoveryErrorCode(code)) {
     return false;
   }
 
@@ -1494,6 +1444,14 @@ function hasCompletedUserFacingToolOutput(content: ContentPart[]): boolean {
   return hasCompletedTool && lastCompletedToolIsUserFacing;
 }
 
+export function hasFailedOrUnknownToolResult(content: ContentPart[]): boolean {
+  return content.some(
+    (part) =>
+      part.type === "tool-call" &&
+      (part.isError === true || part.outcome === "unknown"),
+  );
+}
+
 export function appendMissingFinalResponseWarning(
   content: ContentPart[],
   completedToolNames?: Iterable<string>,
@@ -1561,11 +1519,14 @@ export function appendMissingFinalResponseWarning(
 
 interface ProcessEventState {
   completedToolsAfterLastAssistantText: Set<string>;
+  omitFromPersistedHistory?: boolean;
+  assistantTurnBoundaryPending?: boolean;
   /** Set once `agent-chat:stream-progress` has been dispatched for the
    *  current chunk, so a burst of per-token text/reasoning deltas only fires
    *  it once. Cleared by `resetProcessEventState` on a server `clear` retry
    *  so the next batch of real output re-arms it. */
   streamProgressDispatched: boolean;
+  optimisticOpenAppTargets?: Map<string, string>;
 }
 
 function markAssistantText(state: ProcessEventState | undefined) {
@@ -1581,6 +1542,7 @@ function markCompletedToolAfterAssistantText(
 
 function resetProcessEventState(state: ProcessEventState | undefined) {
   state?.completedToolsAfterLastAssistantText.clear();
+  state?.optimisticOpenAppTargets?.clear();
   if (state) state.streamProgressDispatched = false;
 }
 
@@ -1595,7 +1557,81 @@ function shouldDispatchStreamProgress(
   return true;
 }
 
-function emitFirstPartyOpenAppHandoff(ev: SSEEvent): void {
+function readOpenAppString(value: unknown): string | undefined {
+  return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
+
+function openAppHandoffSignature(detail: {
+  app?: string | undefined;
+  path?: string | undefined;
+  url?: string | undefined;
+  view?: string | undefined;
+  focus?: boolean | undefined;
+}): string {
+  return JSON.stringify([
+    detail.app ?? "",
+    detail.path ?? "",
+    detail.url ?? "",
+    detail.view ?? "",
+    detail.focus === true,
+  ]);
+}
+
+function emitOptimisticOpenAppHandoff(
+  rawInput: unknown,
+  toolCallId: string | undefined,
+  state: ProcessEventState | undefined,
+  context?: { runId?: string; turnId?: string },
+): void {
+  if (!rawInput || typeof rawInput !== "object" || Array.isArray(rawInput)) {
+    return;
+  }
+  const input = rawInput as Record<string, unknown>;
+  const app = readOpenAppString(input.app ?? input.appId ?? input.application);
+  const url = readOpenAppString(input.url ?? input.href);
+  if (!app && !url) return;
+  const path = readOpenAppString(input.path ?? input.targetPath);
+  const view = readOpenAppString(input.view);
+  const focus = input.focus === true ? true : undefined;
+  const signature = openAppHandoffSignature({ app, path, url, view, focus });
+  const key = toolCallId ?? "__open_app__";
+  if (state) {
+    state.optimisticOpenAppTargets ??= new Map();
+    if (state.optimisticOpenAppTargets.get(key) === signature) return;
+    state.optimisticOpenAppTargets.set(key, signature);
+  }
+  emitChatFirstOpenAppStart({
+    ...(app ? { app } : {}),
+    ...(path ? { path } : {}),
+    ...(url ? { url } : {}),
+    ...(view ? { view } : {}),
+    ...(focus ? { focus } : {}),
+    optimistic: true,
+    ...(context?.turnId ? { turnId: context.turnId } : {}),
+  });
+}
+
+function tryEmitStreamingOpenAppHandoff(
+  argsText: string,
+  toolCallId: string | undefined,
+  state: ProcessEventState | undefined,
+  context?: { runId?: string; turnId?: string },
+): void {
+  const trimmed = argsText.trim();
+  if (!trimmed.startsWith("{") || !trimmed.endsWith("}")) return;
+  try {
+    const parsed: unknown = JSON.parse(trimmed);
+    emitOptimisticOpenAppHandoff(parsed, toolCallId, state, context);
+  } catch {
+    // coercion-ok: partial streaming tool JSON may not be complete yet.
+  }
+}
+
+function emitFirstPartyOpenAppHandoff(
+  ev: SSEEvent,
+  state: ProcessEventState | undefined,
+  context?: { runId?: string; turnId?: string },
+): void {
   if (ev.type !== "tool_done" || (ev.tool ?? "unknown") !== "open_app") {
     return;
   }
@@ -1625,14 +1661,23 @@ function emitFirstPartyOpenAppHandoff(ev: SSEEvent): void {
     return;
   }
 
-  const readString = (value: unknown): string | undefined =>
-    typeof value === "string" && value.trim() ? value : undefined;
-  const delivery = emitChatFirstOpenApp({
-    app: readString(result.app ?? result.appId ?? result.application),
-    path: readString(result.path ?? result.targetPath),
-    url: readString(result.url ?? result.href),
-    view: readString(result.view),
-  });
+  const app = readOpenAppString(
+    result.app ?? result.appId ?? result.application,
+  );
+  const path = readOpenAppString(result.path ?? result.targetPath);
+  const url = readOpenAppString(result.url ?? result.href);
+  const view = readOpenAppString(result.view);
+  const detail = {
+    ...(app ? { app } : {}),
+    ...(path ? { path } : {}),
+    ...(url ? { url } : {}),
+    ...(view ? { view } : {}),
+    ...(result.focus === true ? { focus: true } : {}),
+    ...(context?.turnId ? { turnId: context.turnId } : {}),
+  };
+  const key = ev.id ?? "__open_app__";
+  state?.optimisticOpenAppTargets?.delete(key);
+  const delivery = emitChatFirstOpenApp(detail);
   if (!delivery.delivered) {
     console.warn(
       `[chat-first] open_app was completed but not delivered (${delivery.reason ?? "unknown"})`,
@@ -1666,10 +1711,34 @@ export function processEvent(
     errorInfo?: AgentAutoContinueErrorInfo;
   };
 } {
+  if (ev.type === "user_message") {
+    if (state) {
+      state.omitFromPersistedHistory = false;
+      state.assistantTurnBoundaryPending = true;
+      state.optimisticOpenAppTargets?.clear();
+    }
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent("agent-native:turn-start", {
+          detail: {
+            tabId,
+            ...(context?.runId ? { runId: context.runId } : {}),
+            ...(context?.turnId ? { turnId: context.turnId } : {}),
+          },
+        }),
+      );
+    }
+  } else if (ev.omitFromPersistedHistory === true && state) {
+    state.omitFromPersistedHistory = true;
+  }
+  const omitFromPersistedHistory =
+    ev.omitFromPersistedHistory === true ||
+    state?.omitFromPersistedHistory === true;
+
   if (ev.type === "clear") {
     // Server is retrying — discard rejected draft text and unfinished tool
     // output while keeping completed tool results visible.
-    clearAssistantDraftContent(content);
+    clearAssistantDraftContent(content, ev.allText === true);
     resetProcessEventState(state);
     dispatchActivityClear(tabId);
     return {
@@ -1691,12 +1760,24 @@ export function processEvent(
       if (shouldDispatchStreamProgress(state)) dispatchStreamProgress(tabId);
     }
     if (ev.text?.trim()) markAssistantText(state);
-    const lastPart = content[content.length - 1];
-    if (lastPart && lastPart.type === "text") {
+    const lastPart = content.at(-1);
+    if (
+      lastPart &&
+      lastPart.type === "text" &&
+      state?.assistantTurnBoundaryPending !== true
+    ) {
       lastPart.text += ev.text ?? "";
+      if (omitFromPersistedHistory) {
+        lastPart.omitFromPersistedHistory = true;
+      }
     } else {
-      content.push({ type: "text", text: ev.text ?? "" });
+      content.push({
+        type: "text",
+        text: ev.text ?? "",
+        ...(omitFromPersistedHistory ? { omitFromPersistedHistory: true } : {}),
+      });
     }
+    if (state) state.assistantTurnBoundaryPending = false;
     return {
       action: "yield",
       result: { content: contentSnapshot(content) },
@@ -1709,12 +1790,24 @@ export function processEvent(
     const delta = ev.text ?? "";
     if (!delta) return { action: "continue" };
     if (shouldDispatchStreamProgress(state)) dispatchStreamProgress(tabId);
-    const lastPart = content[content.length - 1];
-    if (lastPart && lastPart.type === "reasoning") {
+    const lastPart = content.at(-1);
+    if (
+      lastPart &&
+      lastPart.type === "reasoning" &&
+      state?.assistantTurnBoundaryPending !== true
+    ) {
       lastPart.text += delta;
+      if (omitFromPersistedHistory) {
+        lastPart.omitFromPersistedHistory = true;
+      }
     } else {
-      content.push({ type: "reasoning", text: delta });
+      content.push({
+        type: "reasoning",
+        text: delta,
+        ...(omitFromPersistedHistory ? { omitFromPersistedHistory: true } : {}),
+      });
     }
+    if (state) state.assistantTurnBoundaryPending = false;
     return {
       action: "yield",
       result: { content: contentSnapshot(content) },
@@ -1773,6 +1866,9 @@ export function processEvent(
           argsText: "",
           args: {},
           activity: true,
+          ...(omitFromPersistedHistory
+            ? { omitFromPersistedHistory: true }
+            : {}),
         });
       }
     }
@@ -1807,6 +1903,9 @@ export function processEvent(
           argsText: "",
           args: {},
           activity: true,
+          ...(omitFromPersistedHistory
+            ? { omitFromPersistedHistory: true }
+            : {}),
         });
         toolCallIndex = content.length - 1;
       }
@@ -1819,6 +1918,17 @@ export function processEvent(
       }
       if (ev.type === "tool_input_delta" && ev.text) {
         pending.argsText += ev.text;
+        if (tool === "open_app") {
+          tryEmitStreamingOpenAppHandoff(
+            pending.argsText,
+            ev.id ?? pending.toolCallId,
+            state,
+            context,
+          );
+        }
+      }
+      if (omitFromPersistedHistory) {
+        pending.omitFromPersistedHistory = true;
       }
     }
 
@@ -1851,12 +1961,18 @@ export function processEvent(
     if (completedIndex >= 0) {
       const completedPart = content[completedIndex];
       if (completedPart?.type === "tool-call") {
+        if (omitFromPersistedHistory) {
+          completedPart.omitFromPersistedHistory = true;
+        }
         if (completedPart.approvalPause === true) {
           completedPart.approvalResumeCandidate = true;
         }
         delete completedPart.approvalPauseCandidate;
       }
       return { action: "continue" };
+    }
+    if (tool === "open_app") {
+      emitOptimisticOpenAppHandoff(args, ev.id, state, context);
     }
     if (typeof window !== "undefined") {
       window.dispatchEvent(
@@ -1908,6 +2024,7 @@ export function processEvent(
         toolName: tool,
         argsText: JSON.stringify(args),
         args,
+        ...(omitFromPersistedHistory ? { omitFromPersistedHistory: true } : {}),
       };
     } else {
       content.push({
@@ -1916,6 +2033,7 @@ export function processEvent(
         toolName: tool,
         argsText: JSON.stringify(args),
         args,
+        ...(omitFromPersistedHistory ? { omitFromPersistedHistory: true } : {}),
       });
     }
     return {
@@ -1946,6 +2064,7 @@ export function processEvent(
         if (part.type === "tool-call") {
           part.approval = {
             approvalKey,
+            ...(ev.label ? { label: ev.label } : {}),
             ...(ev.askId ? { askId: ev.askId } : {}),
             ...(ev.allowPersistentApproval === false
               ? { allowPersistentApproval: false }
@@ -1974,6 +2093,9 @@ export function processEvent(
       if (completedPart?.type !== "tool-call") {
         return { action: "continue" };
       }
+      if (omitFromPersistedHistory) {
+        completedPart.omitFromPersistedHistory = true;
+      }
       const legacyApprovalPause =
         ev.approvalPause === undefined &&
         completedPart.approvalPauseCandidate === true;
@@ -1994,7 +2116,7 @@ export function processEvent(
         return { action: "continue" };
       }
     }
-    emitFirstPartyOpenAppHandoff(ev);
+    emitFirstPartyOpenAppHandoff(ev, state, context);
     if (typeof window !== "undefined") {
       window.dispatchEvent(
         new CustomEvent("agent-native:tool-done", {
@@ -2003,7 +2125,11 @@ export function processEvent(
             result: ev.result,
             isError: ev.isError === true,
             completedSideEffect: ev.completedSideEffect === true,
+            navigationKeys: ev.navigationKeys,
             tabId,
+            browserTabId: getBrowserTabId(),
+            runId: context?.runId,
+            ...(ev.id ? { toolCallId: ev.id } : {}),
             eventId: ev.eventId ?? ev.id,
           },
         }),
@@ -2020,8 +2146,11 @@ export function processEvent(
         ? approvedResumeIndex
         : findPendingToolCallIndex(content, doneTool, ev.id);
     if (doneIdx >= 0) {
-      const part = content[doneIdx];
-      if (part.type === "tool-call") {
+      const part = content.at(doneIdx);
+      if (part?.type === "tool-call") {
+        if (omitFromPersistedHistory) {
+          part.omitFromPersistedHistory = true;
+        }
         part.result = ev.result ?? "";
         const legacyApprovalPause =
           ev.approvalPause === undefined &&
@@ -2035,6 +2164,12 @@ export function processEvent(
         delete part.approvalPauseCandidate;
         delete part.approvalResumeCandidate;
         if (ev.isError !== undefined) part.isError = ev.isError;
+        if (ev.notExecuted) {
+          part.structuredMeta = { ...part.structuredMeta, notExecuted: true };
+        }
+        if (ev.errorCode === UNKNOWN_TOOL_ERROR_CODE) {
+          part.errorCode = ev.errorCode;
+        }
         if (ev.completedSideEffect !== undefined) {
           part.completedSideEffect = ev.completedSideEffect;
         }
@@ -2046,7 +2181,11 @@ export function processEvent(
         if (ev.chatUIResult !== undefined) {
           part.chatUIResult = ev.chatUIResult;
         }
-        if (part.activity !== true && part.isError !== true) {
+        if (
+          part.activity !== true &&
+          part.isError !== true &&
+          !ev.notExecuted
+        ) {
           markCompletedToolAfterAssistantText(state, part.toolName);
         }
         // Journal/ledger replay merge first (may splice the card at doneIdx —
@@ -2257,6 +2396,12 @@ export function processEvent(
   }
 
   if (ev.type === "auto_continue") {
+    // The continuation reads a fresh stream into this same content array, so
+    // the boundary has to be written before the next text delta glues on.
+    const tail = content.at(-1);
+    if (tail?.type === "text" && tail.text && !tail.text.endsWith("\n\n")) {
+      tail.text += tail.text.endsWith("\n") ? "\n" : "\n\n";
+    }
     const reason =
       ev.reason === "stream_ended" ||
       ev.reason === "loop_limit" ||
@@ -2455,10 +2600,13 @@ export function processEvent(
         },
       };
     }
-    const runWarning = appendMissingFinalResponseWarning(
-      content,
-      state ? state.completedToolsAfterLastAssistantText : undefined,
-    );
+    const runWarning =
+      ev.reason === "action_settled" && !hasFailedOrUnknownToolResult(content)
+        ? null
+        : appendMissingFinalResponseWarning(
+            content,
+            state ? state.completedToolsAfterLastAssistantText : undefined,
+          );
     if (runWarning) {
       return {
         action: "done",
@@ -2491,7 +2639,10 @@ export function processEvent(
  * and started over", and `thread-data-builder` replays this same scoping on
  * rebuild, so the loss survived a reload.
  */
-function clearAssistantDraftContent(content: ContentPart[]): void {
+export function clearAssistantDraftContent(
+  content: ContentPart[],
+  allText = false,
+): void {
   for (let index = content.length - 1; index >= 0; index--) {
     const part = content[index];
     if (!part) continue;
@@ -2500,7 +2651,8 @@ function clearAssistantDraftContent(content: ContentPart[]): void {
       part.activity !== true &&
       part.result !== undefined
     ) {
-      return;
+      if (!allText) return;
+      continue;
     }
     if (part.type === "text" || part.type === "reasoning") {
       content.splice(index, 1);

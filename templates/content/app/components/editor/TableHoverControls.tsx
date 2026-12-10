@@ -1,18 +1,13 @@
 import { useT } from "@agent-native/core/client/i18n";
-import {
-  IconArrowDown,
-  IconArrowLeft,
-  IconArrowRight,
-  IconArrowUp,
-  IconCircleX,
-  IconCopy,
-  IconTableColumn,
-  IconTableRow,
-  IconTrash,
-} from "@tabler/icons-react";
 import { Fragment, type Node as ProseMirrorNode } from "@tiptap/pm/model";
-import { findTable } from "@tiptap/pm/tables";
+import { TextSelection, type Transaction } from "@tiptap/pm/state";
+import {
+  findTable,
+  TableMap,
+  type Rect as TableCellRect,
+} from "@tiptap/pm/tables";
 import { Editor } from "@tiptap/react";
+import { ySyncPluginKey, yUndoPluginKey } from "@tiptap/y-tiptap";
 import {
   useEffect,
   useRef,
@@ -34,6 +29,48 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+
+import { ColorSubmenu } from "./ColorSubmenu";
+import { LOCAL_FILE_USER_EDIT_META } from "./extensions/LocalMdxComponentNode";
+import { instantCloseMenuClass } from "./menu-classes";
+import { MenuSwitchItem } from "./MenuSwitchItem";
+import {
+  anchorTable,
+  findAnchoredTable,
+  type TableAnchor,
+} from "./table-anchor";
+import {
+  deleteTableColumns,
+  deleteTableRows,
+  findTableByIndex,
+  finishTableMove,
+  getColumnColor,
+  getRowColor,
+  getTableHeaders,
+  insertTableColumn,
+  insertTableRow,
+  movedBlockStart,
+  moveTableColumns,
+  moveTableRows,
+  putTableBlock,
+  setColumnColors,
+  setRowColors,
+  setTableColumnCount,
+  setTableHeaders,
+  setTableRowCount,
+  type TableAt,
+  type TableAxis,
+  tableGridSize,
+  tableIndexAt,
+  tableMoveBlock,
+  tableMoveChangesOrder,
+  tableMoveGaps,
+  type TableSpan,
+  tableWithDuplicatedColumn,
+  takeTableBlock,
+  type TakenTableBlock,
+} from "./table-commands";
+import { COLUMN_SIZING_ATTRIBUTE } from "./table-sizing";
 
 interface TableHoverControlsProps {
   editor: Editor;
@@ -71,6 +108,35 @@ interface SelectionOverlayRect {
   width: number;
 }
 
+interface AxisDrag {
+  anchor: TableAnchor;
+  table: HTMLElement;
+  tableIndex: number;
+  cell: TableCellRect;
+  block: TableSpan;
+  grabOffset: number;
+  gap: number | null;
+}
+
+interface AxisPress {
+  kind: TableAxis;
+  pointerId: number;
+  startX: number;
+  startY: number;
+  x: number;
+  y: number;
+  moved: boolean;
+  drag: AxisDrag | null;
+  scrollFrame: number;
+  listeners: AbortController;
+}
+
+interface AxisDragView {
+  source: SelectionOverlayRect;
+  preview: SelectionOverlayRect;
+  dropLine: SelectionOverlayRect | null;
+}
+
 const DRAG_THRESHOLD = 5;
 const MAX_DRAG_COLUMNS = 12;
 const MAX_DRAG_ROWS = 24;
@@ -92,7 +158,9 @@ const ROW_OPTIONS_HIT_WIDTH =
 const ROW_OPTIONS_HIT_HEIGHT =
   ROW_OPTIONS_MARKER_HEIGHT_PX + TABLE_HANDLE_HIT_PADDING * 2;
 const ROW_OPTIONS_MENU_ALIGN_OFFSET = ROW_OPTIONS_HIT_HEIGHT / 2;
-const ROW_OPTIONS_MENU_HEIGHT = 260;
+const ROW_OPTIONS_MENU_HEIGHT = 290;
+// The block grip, in the gutter left of every block.
+const BLOCK_GRIP_WIDTH = 24;
 const EDGE_HANDLE_LENGTH = 56;
 const COLUMN_EDGE_HANDLE_HIT_WIDTH =
   EDGE_HANDLE_THICKNESS + TABLE_HANDLE_HIT_PADDING * 2;
@@ -103,38 +171,37 @@ const ROW_EDGE_HANDLE_HIT_WIDTH =
 const ROW_EDGE_HANDLE_HIT_HEIGHT =
   EDGE_HANDLE_THICKNESS + TABLE_HANDLE_HIT_PADDING * 2;
 const EDGE_HANDLE_TOOLTIP_DELAY = 350;
+const AUTOSCROLL_EDGE = 48;
+const AUTOSCROLL_MAX_STEP = 16;
+const DROP_LINE_THICKNESS = 3;
 const MENU_COLLISION_PADDING = 8;
 
-const menuIconClass = "size-4 shrink-0 text-muted-foreground";
-
+// A reference preview inside a cell brings its own tables, so these keep only
+// the rows and cells that belong to the given table or row.
 function getRows(table: HTMLElement) {
-  return Array.from(table.querySelectorAll("tr")) as HTMLTableRowElement[];
+  return (
+    Array.from(table.querySelectorAll("tr")) as HTMLTableRowElement[]
+  ).filter((row) => row.closest("table") === table);
 }
 
 function getCells(row: HTMLTableRowElement | null | undefined) {
   return row
-    ? (Array.from(row.querySelectorAll("td, th")) as HTMLElement[])
+    ? (Array.from(row.querySelectorAll("td, th")) as HTMLElement[]).filter(
+        (cell) => cell.closest("tr") === row,
+      )
     : [];
 }
 
-function getTableDimensions(table: HTMLElement) {
-  const rows = getRows(table);
-  return {
-    rowCount: rows.length,
-    columnCount: getCells(rows[0]).length,
-  };
+// A reference preview renders its own read-only editor, tables included,
+// inside this one. Those tables aren't in this editor's document.
+function isInEditor(root: HTMLElement, element: Element) {
+  return element.closest(".ProseMirror") === root;
 }
 
-function getLastColumnCell(table: HTMLElement) {
-  const firstRow = getRows(table)[0];
-  const cells = getCells(firstRow);
-  return cells[cells.length - 1] ?? null;
-}
-
-function getLastRowCell(table: HTMLElement) {
-  const rows = getRows(table);
-  const cells = getCells(rows[rows.length - 1]);
-  return cells[0] ?? null;
+export function getEditorTables(root: HTMLElement) {
+  return (Array.from(root.querySelectorAll("table")) as HTMLElement[]).filter(
+    (table) => isInEditor(root, table),
+  );
 }
 
 function getCellAddress(editor: Editor, cell: HTMLElement) {
@@ -142,9 +209,7 @@ function getCellAddress(editor: Editor, cell: HTMLElement) {
   const row = cell.closest("tr") as HTMLTableRowElement | null;
   if (!table || !row) return null;
 
-  const tables = Array.from(
-    editor.view.dom.querySelectorAll("table"),
-  ) as HTMLElement[];
+  const tables = getEditorTables(editor.view.dom);
   const tableIndex = tables.indexOf(table);
   const rowIndex = getRows(table).indexOf(row);
   const columnIndex = getCells(row).indexOf(cell);
@@ -154,7 +219,7 @@ function getCellAddress(editor: Editor, cell: HTMLElement) {
   return { columnIndex, rowIndex, tableIndex };
 }
 
-function getCellAtAddress(
+export function getCellAtAddress(
   tables: HTMLElement[],
   address: SelectedCellAddress | null,
 ) {
@@ -236,26 +301,24 @@ function getChildren(node: ProseMirrorNode) {
   return children;
 }
 
-function findTableNodeByIndex(
-  doc: ProseMirrorNode,
-  tableIndex: number,
-): { node: ProseMirrorNode; pos: number } | null {
-  let currentIndex = -1;
-  let result: { node: ProseMirrorNode; pos: number } | null = null;
+// Where a cell starts in a table that starts at tablePos.
+function getCellPos(
+  table: ProseMirrorNode,
+  tablePos: number,
+  address: SelectedCellAddress,
+) {
+  const row = table.maybeChild(address.rowIndex);
+  if (!row || address.columnIndex >= row.childCount) return null;
 
-  doc.descendants((node, pos) => {
-    if (node.type.name !== "table") return true;
-
-    currentIndex += 1;
-    if (currentIndex === tableIndex) {
-      result = { node, pos };
-      return false;
-    }
-
-    return true;
-  });
-
-  return result;
+  let pos = tablePos + 1;
+  for (let index = 0; index < address.rowIndex; index += 1) {
+    pos += table.child(index).nodeSize;
+  }
+  pos += 1;
+  for (let index = 0; index < address.columnIndex; index += 1) {
+    pos += row.child(index).nodeSize;
+  }
+  return pos;
 }
 
 function copyNode(node: ProseMirrorNode) {
@@ -267,34 +330,12 @@ function createEmptyCell(editor: Editor, cell: ProseMirrorNode) {
   return cell.type.create(cell.attrs, Fragment.from(paragraph), cell.marks);
 }
 
-function isHeaderCellNode(cell: ProseMirrorNode | undefined) {
-  return cell?.type.name === "tableHeader";
-}
-
-function hasHeaderRowAtAddress(
-  doc: ProseMirrorNode,
-  address: SelectedCellAddress | null,
-) {
-  if (!address) return false;
-
-  const table = findTableNodeByIndex(doc, address.tableIndex);
-  const firstRow = table ? getChildren(table.node)[0] : null;
-  const cells = firstRow ? getChildren(firstRow) : [];
-  return cells.length > 0 && cells.every(isHeaderCellNode);
-}
-
-function hasHeaderColumnAtAddress(
-  doc: ProseMirrorNode,
-  address: SelectedCellAddress | null,
-) {
-  if (!address) return false;
-
-  const table = findTableNodeByIndex(doc, address.tableIndex);
-  const rows = table ? getChildren(table.node) : [];
-  return (
-    rows.length > 0 &&
-    rows.every((row) => isHeaderCellNode(getChildren(row)[0]))
-  );
+// The rows and columns a cell covers, counting merged cells.
+function getCellRect(table: TableAt, address: SelectedCellAddress) {
+  const cellPos = getCellPos(table.node, table.pos, address);
+  return cellPos === null
+    ? null
+    : TableMap.get(table.node).findCell(cellPos - table.pos - 1);
 }
 
 function getTargetElement(target: EventTarget | null) {
@@ -325,7 +366,7 @@ function getHoveredTableEdges(editor: Editor, target: EventTarget | null) {
   }
 
   const cell = targetElement.closest("td, th") as HTMLElement | null;
-  if (!cell || !view.dom.contains(cell)) {
+  if (!cell || !isInEditor(view.dom, cell)) {
     return { columnTable: null, rowTable: null };
   }
 
@@ -337,7 +378,11 @@ function getHoveredTableEdges(editor: Editor, target: EventTarget | null) {
 
   const rows = getRows(table);
   const rowCells = getCells(row);
-  const isLastColumn = rowCells[rowCells.length - 1] === cell;
+  // A table wider than its scrollport keeps its add-column control at the
+  // scrollport's edge, beside the column the edge cuts through.
+  const isLastColumn =
+    rowCells[rowCells.length - 1] === cell ||
+    cell.getBoundingClientRect().right > getTableScrollport(table).right + 1;
   const isLastRow = rows[rows.length - 1] === row;
 
   return {
@@ -363,7 +408,7 @@ function getCellFromEditorSelection(editor: Editor) {
 
 function isTableUiTarget(target: Element) {
   return !!target.closest(
-    "table, [data-table-edge-control], .notion-table-axis-trigger, [role='menu']",
+    "table, [data-table-edge-control], .content-table-axis-trigger, [role='menu']",
   );
 }
 
@@ -380,6 +425,182 @@ function getTableOverlayId(table: HTMLElement) {
   return id;
 }
 
+function itemAt<T>(items: readonly T[], index: number): T | undefined {
+  return index >= 0 && index < items.length ? items[index] : undefined;
+}
+
+function getAxisEdges(
+  table: HTMLElement,
+  node: ProseMirrorNode,
+  axis: TableAxis,
+) {
+  const rows = getRows(table);
+  const lastRow = itemAt(rows, rows.length - 1);
+  if (!lastRow || rows.length !== node.childCount) return null;
+  if (axis === "row") {
+    return [
+      ...rows.map((row) => row.getBoundingClientRect().top),
+      lastRow.getBoundingClientRect().bottom,
+    ];
+  }
+
+  const map = TableMap.get(node);
+  const rtl = getComputedStyle(table).direction === "rtl";
+  const edges = new Array<number>(map.width + 1).fill(Number.NaN);
+  node.forEach((row, rowOffset, rowIndex) => {
+    const cells = getCells(rows[rowIndex]);
+    row.forEach((_cell, cellOffset, cellIndex) => {
+      const rect = itemAt(cells, cellIndex)?.getBoundingClientRect();
+      if (!rect) return;
+      const { left, right } = map.findCell(rowOffset + 1 + cellOffset);
+      if (Number.isNaN(edges[left])) edges[left] = rtl ? rect.right : rect.left;
+      if (Number.isNaN(edges[right])) {
+        edges[right] = rtl ? rect.left : rect.right;
+      }
+    });
+  });
+  return edges;
+}
+
+export function nearestMoveGap(edges: number[], gaps: number[], at: number) {
+  let nearest: number | null = null;
+  let distance = Infinity;
+  for (const gap of gaps) {
+    const edge = itemAt(edges, gap);
+    if (edge === undefined || Math.abs(edge - at) >= distance) continue;
+    nearest = gap;
+    distance = Math.abs(edge - at);
+  }
+  return nearest;
+}
+
+function getAutoScrollStep(at: number, start: number, end: number) {
+  const speed = (depth: number) =>
+    Math.ceil(AUTOSCROLL_MAX_STEP * Math.min(1, depth / AUTOSCROLL_EDGE));
+  if (at < start + AUTOSCROLL_EDGE) return -speed(start + AUTOSCROLL_EDGE - at);
+  if (at > end - AUTOSCROLL_EDGE) return speed(at - end + AUTOSCROLL_EDGE);
+  return 0;
+}
+
+function isVerticalScroller(element: HTMLElement) {
+  const { overflowY } = getComputedStyle(element);
+  return (
+    (overflowY === "auto" || overflowY === "scroll") &&
+    element.scrollHeight > element.clientHeight
+  );
+}
+
+function autoScrollForDrag(table: HTMLElement, axis: TableAxis, at: number) {
+  let scroller: HTMLElement | null;
+  let start: number;
+  let end: number;
+  if (axis === "column") {
+    scroller = table.closest(".tableWrapper") as HTMLElement | null;
+    if (!scroller || scroller.scrollWidth <= scroller.clientWidth) return false;
+    ({ left: start, right: end } = scroller.getBoundingClientRect());
+  } else {
+    scroller = table.parentElement;
+    while (scroller && !isVerticalScroller(scroller)) {
+      scroller = scroller.parentElement;
+    }
+    const rect = scroller?.getBoundingClientRect();
+    start = Math.max(rect?.top ?? 0, 0);
+    end = Math.min(rect?.bottom ?? window.innerHeight, window.innerHeight);
+    scroller ??= document.scrollingElement as HTMLElement | null;
+    if (!scroller) return false;
+  }
+
+  const step = getAutoScrollStep(at, start, end);
+  if (step === 0) return false;
+  const before = axis === "column" ? scroller.scrollLeft : scroller.scrollTop;
+  if (axis === "column") scroller.scrollLeft += step;
+  else scroller.scrollTop += step;
+  return (
+    (axis === "column" ? scroller.scrollLeft : scroller.scrollTop) !== before
+  );
+}
+
+function getAxisDragView(
+  press: AxisPress,
+  drag: AxisDrag,
+  edges: number[],
+): AxisDragView | null {
+  const startEdge = itemAt(edges, drag.block.start);
+  const endEdge = itemAt(edges, drag.block.end);
+  if (startEdge === undefined || endEdge === undefined) return null;
+  const tableRect = drag.table.getBoundingClientRect();
+  const scrollport = getTableScrollport(drag.table);
+  const blockStart = Math.min(startEdge, endEdge);
+  const blockSize = Math.abs(endEdge - startEdge);
+  const lineAt = drag.gap === null ? null : (itemAt(edges, drag.gap) ?? null);
+
+  if (press.kind === "row") {
+    const left = Math.max(tableRect.left, scrollport.left);
+    const width = Math.min(tableRect.right, scrollport.right) - left;
+    return {
+      source: { height: blockSize, left, top: blockStart, width },
+      preview: {
+        height: blockSize,
+        left,
+        top: press.y - drag.grabOffset,
+        width,
+      },
+      dropLine:
+        lineAt === null
+          ? null
+          : {
+              height: DROP_LINE_THICKNESS,
+              left,
+              top: lineAt - DROP_LINE_THICKNESS / 2,
+              width,
+            },
+    };
+  }
+
+  const column = (left: number, width: number) => ({
+    height: tableRect.height,
+    left,
+    top: tableRect.top,
+    width,
+  });
+  return {
+    source: clampToScrollport(column(blockStart, blockSize), scrollport),
+    preview: column(press.x - drag.grabOffset, blockSize),
+    dropLine:
+      lineAt === null ||
+      lineAt < scrollport.left - 1 ||
+      lineAt > scrollport.right + 1
+        ? null
+        : column(lineAt - DROP_LINE_THICKNESS / 2, DROP_LINE_THICKNESS),
+  };
+}
+
+function getCellAtGrid(
+  table: TableAt,
+  tableIndex: number,
+  gridRow: number,
+  gridColumn: number,
+) {
+  const map = TableMap.get(table.node);
+  const offset = map.map[gridRow * map.width + gridColumn];
+  let rowOffset = 0;
+  for (let rowIndex = 0; rowIndex < table.node.childCount; rowIndex += 1) {
+    const row = table.node.child(rowIndex);
+    let cellOffset = rowOffset + 1;
+    for (let columnIndex = 0; columnIndex < row.childCount; columnIndex += 1) {
+      if (cellOffset === offset) {
+        return {
+          address: { columnIndex, rowIndex, tableIndex },
+          pos: table.pos + 1 + offset,
+        };
+      }
+      cellOffset += row.child(columnIndex).nodeSize;
+    }
+    rowOffset += row.nodeSize;
+  }
+  return null;
+}
+
 export function TableHoverControls({ editor }: TableHoverControlsProps) {
   const t = useT();
   const selectedCellRef = useRef<HTMLElement | null>(null);
@@ -393,9 +614,14 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
     rowTable: null,
   });
   const pointerResizeRef = useRef<PointerResizeState | null>(null);
+  const axisPressRef = useRef<AxisPress | null>(null);
+  const axisDragEndedAtRef = useRef(0);
   const tablesRef = useRef<HTMLElement[]>([]);
+  const hoveredCellRef = useRef<HTMLElement | null>(null);
+  const menuDismissedOutsideRef = useRef(false);
   const [tables, setTables] = useState<HTMLElement[]>([]);
   const [selectedCell, setSelectedCell] = useState<HTMLElement | null>(null);
+  const [hoveredCell, setHoveredCell] = useState<HTMLElement | null>(null);
   const [hoveredEdges, setHoveredEdges] = useState<HoveredTableEdges>({
     columnTable: null,
     rowTable: null,
@@ -404,6 +630,7 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
   const [rowMenuOpen, setRowMenuOpen] = useState(false);
   const [viewRetry, setViewRetry] = useState(0);
   const [, setGeometryRevision] = useState(0);
+  const [axisDragView, setAxisDragView] = useState<AxisDragView | null>(null);
 
   const holdTableUiSelection = () => {
     tableUiPointerDownRef.current = true;
@@ -416,6 +643,26 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
     tableUiPointerDownRef.current = false;
     setColumnMenuOpen(false);
     setRowMenuOpen(false);
+  };
+
+  // Radix returns focus to the menu's trigger, which strands the keyboard
+  // outside the editor: Ctrl+Z there runs the browser's own undo on cell text.
+  // The menus aren't modal, so a click elsewhere both closes them and lands;
+  // refocusing the editor after it would put back the cell the menu acted on.
+  // Radix refocuses a tick after the menu goes, by which time that click (or
+  // the other table menu, opening) may already hold focus.
+  const returnFocusToEditor = (event: Event) => {
+    event.preventDefault();
+    const dismissedOutside = menuDismissedOutsideRef.current;
+    menuDismissedOutsideRef.current = false;
+    const focusTaken =
+      !!document.activeElement && document.activeElement !== document.body;
+    if (!dismissedOutside && !focusTaken) {
+      getMountedEditorView(editor)?.focus();
+    }
+  };
+  const noteMenuDismissedOutside = () => {
+    menuDismissedOutsideRef.current = true;
   };
 
   const clearSelectedCell = () => {
@@ -442,9 +689,7 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
       return;
     }
 
-    const liveTables = Array.from(
-      view.dom.querySelectorAll("table"),
-    ) as HTMLElement[];
+    const liveTables = getEditorTables(view.dom);
     const nextSelectedCell =
       (selectedCellRef.current?.isConnected
         ? selectedCellRef.current
@@ -510,7 +755,22 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
     setHoveredEdges(nextHoveredEdges);
   };
 
-  const selectCellForCommand = (cell: HTMLElement | null) => {
+  // The row and column options follow the hovered cell, so the pointer keeps
+  // it while crossing onto them or into their menu.
+  const updateHoveredCell = (target: EventTarget | null) => {
+    const element = getTargetElement(target);
+    if (element?.closest(".content-table-axis-trigger, [role='menu']")) return;
+
+    const cell = element?.closest("td, th") as HTMLElement | null;
+    const root = getMountedEditorView(editor)?.dom;
+    const nextCell = cell && root && isInEditor(root, cell) ? cell : null;
+    if (hoveredCellRef.current === nextCell) return;
+
+    hoveredCellRef.current = nextCell;
+    setHoveredCell(nextCell);
+  };
+
+  const selectCellForCommand = (cell: HTMLElement | null, focus = true) => {
     if (!cell || editor.isDestroyed) return false;
 
     const view = getMountedEditorView(editor);
@@ -519,9 +779,7 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
     const pos = view.posAtDOM(cell, 0);
     if (pos < 0) return false;
 
-    editor
-      .chain()
-      .focus()
+    (focus ? editor.chain().focus() : editor.chain())
       .setTextSelection(Math.min(pos + 1, editor.state.doc.content.size))
       .run();
 
@@ -531,26 +789,72 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
     return true;
   };
 
-  const runAtCell = (cell: HTMLElement | null, action: () => void) => {
-    if (!selectCellForCommand(cell)) return;
-    action();
-    requestAnimationFrame(() => {
-      selectedCellRef.current = getCellFromEditorSelection(editor) ?? cell;
-      syncOverlay();
-    });
+  // Without focusing the editor: an unfocused editor takes focus a frame later,
+  // after the menu opened, and the menu closes when focus leaves it. The menu's
+  // commands focus the editor themselves.
+  const selectHoveredCell = () => {
+    const cell = hoveredCellRef.current;
+    if (cell?.isConnected && cell !== selectedCellRef.current) {
+      selectCellForCommand(cell, false);
+    }
+  };
+
+  // The menus and edge controls act while they, not the editor, hold focus, and
+  // Content saves an unfocused change only when it is marked as the user's.
+  // The caret stays put: moved into the table, it would outline that cell.
+  const editTable = (
+    tableIndex: number | undefined,
+    edit: (tr: Transaction, table: TableAt) => void,
+  ) => {
+    const view = getMountedEditorView(editor);
+    if (!view || tableIndex === undefined) return;
+    const table = findTableByIndex(view.state.doc, tableIndex);
+    if (!table) return;
+    const tr = view.state.tr;
+    edit(tr, table);
+    if (tr.docChanged) {
+      view.dispatch(tr.setMeta(LOCAL_FILE_USER_EDIT_META, true));
+    }
+  };
+
+  const getTableIndex = (table: HTMLElement) => {
+    const view = getMountedEditorView(editor);
+    const index = view ? getEditorTables(view.dom).indexOf(table) : -1;
+    return index < 0 ? undefined : index;
   };
 
   const addColumnAtEnd = (table: HTMLElement) => {
-    runAtCell(getLastColumnCell(table), () => {
-      editor.chain().focus().addColumnAfter().run();
+    editTable(getTableIndex(table), (tr, target) => {
+      insertTableColumn(tr, target, TableMap.get(target.node).width);
+    });
+    requestAnimationFrame(() => {
+      const scrollport = table.closest(".tableWrapper");
+      scrollport?.scrollTo({ left: scrollport.scrollWidth });
     });
   };
 
   const addRowAtEnd = (table: HTMLElement) => {
-    runAtCell(getLastRowCell(table), () => {
-      editor.chain().focus().addRowAfter().run();
+    editTable(getTableIndex(table), (tr, target) => {
+      insertTableRow(tr, target, target.node.childCount);
     });
   };
+
+  // Menu actions on the selected cell's row or column. The cell is found when
+  // the action runs, since a collaborator's edit can move it while the menu is
+  // open.
+  const editAtCell = (
+    edit: (tr: Transaction, table: TableAt, cell: TableCellRect) => void,
+  ) => {
+    const context = getTableMutationContext(getSelectedCellElement());
+    if (!context) return;
+    editTable(context.address.tableIndex, (tr, table) => {
+      const cell = getCellRect(table, context.address);
+      if (cell) edit(tr, table, cell);
+    });
+  };
+
+  const deleteTableAt = (tr: Transaction, table: TableAt) =>
+    tr.delete(table.pos, table.pos + table.node.nodeSize);
 
   const getSelectedCellElement = () =>
     selectedCell?.isConnected
@@ -584,12 +888,22 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
       nextTable,
     );
 
+    // Replacing the table moves the selection out of it, and the controls
+    // follow the selected cell: they would unmount, menu and all, until the
+    // next frame selects the cell again.
+    const cellPos = getCellPos(nextTable, tablePos, nextAddress);
+    if (cellPos !== null) {
+      transaction.setSelection(
+        TextSelection.near(transaction.doc.resolve(cellPos + 1)),
+      );
+    }
+    transaction.setMeta(LOCAL_FILE_USER_EDIT_META, true);
     editor.view.dispatch(transaction.scrollIntoView());
     editor.view.focus();
 
     requestAnimationFrame(() => {
       const nextCell = getCellAtAddress(
-        Array.from(editor.view.dom.querySelectorAll("table")) as HTMLElement[],
+        getEditorTables(editor.view.dom),
         nextAddress,
       );
 
@@ -598,7 +912,7 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
         ? getCellAddress(editor, nextCell)
         : nextAddress;
       if (nextCell) {
-        selectCellForCommand(nextCell);
+        selectCellForCommand(nextCell, true);
       } else {
         syncOverlay();
       }
@@ -628,24 +942,18 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
 
   const duplicateColumn = (cell: HTMLElement | null) => {
     const context = getTableMutationContext(cell);
-    if (!context) return;
+    const source = context && getCellRect(context.table, context.address);
+    if (!context || !source) return;
 
-    const nextRows = getChildren(context.table.node).map((row) => {
-      const cells = getChildren(row);
-      const sourceCell = cells[context.address.columnIndex];
-      if (!sourceCell) return row;
-
-      cells.splice(context.address.columnIndex + 1, 0, copyNode(sourceCell));
-      return row.copy(Fragment.fromArray(cells));
-    });
-
+    // A merged cell grows rather than gaining a copy beside it.
+    const copied = source.right - source.left === 1;
     replaceTable(
       context.table.pos,
       context.table.node,
-      context.table.node.copy(Fragment.fromArray(nextRows)),
+      tableWithDuplicatedColumn(context.table.node, source.left),
       {
         ...context.address,
-        columnIndex: context.address.columnIndex + 1,
+        columnIndex: context.address.columnIndex + (copied ? 1 : 0),
       },
     );
   };
@@ -693,127 +1001,29 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
     );
   };
 
-  const toggleHeaderRow = (address: SelectedCellAddress | null) => {
-    if (!address || address.rowIndex !== 0) return;
-
-    const table = findTableNodeByIndex(editor.state.doc, address.tableIndex);
-    if (!table) return;
-
-    const tableCell = editor.schema.nodes.tableCell;
-    const tableHeader = editor.schema.nodes.tableHeader;
-    if (!tableCell || !tableHeader) return;
-
-    const rows = getChildren(table.node);
-    const firstRowCells = getChildren(rows[0]);
-    const enableHeaderRow = !firstRowCells.every(isHeaderCellNode);
-    const keepHeaderColumn =
-      rows.length > 0 &&
-      rows.every((row) => isHeaderCellNode(getChildren(row)[0]));
-
-    const nextRows = rows.map((row, rowIndex) => {
-      if (rowIndex !== 0) return row;
-
-      return row.copy(
-        Fragment.fromArray(
-          getChildren(row).map((rowCell, columnIndex) => {
-            const targetType =
-              enableHeaderRow || (columnIndex === 0 && keepHeaderColumn)
-                ? tableHeader
-                : tableCell;
-            return targetType.create(
-              rowCell.attrs,
-              rowCell.content,
-              rowCell.marks,
-            );
-          }),
-        ),
-      );
+  // The header switches keep their menu open and focused.
+  const toggleHeader = (axis: "row" | "column") => {
+    const context = getTableMutationContext(getSelectedCellElement());
+    editTable(context?.address.tableIndex, (tr, table) => {
+      setTableHeaders(tr, table, {
+        [axis]: !getTableHeaders(table.node)[axis],
+      });
     });
-
-    replaceTable(
-      table.pos,
-      table.node,
-      table.node.copy(Fragment.fromArray(nextRows)),
-      address,
-    );
-  };
-
-  const toggleHeaderColumn = (address: SelectedCellAddress | null) => {
-    if (!address || address.columnIndex !== 0) return;
-
-    const table = findTableNodeByIndex(editor.state.doc, address.tableIndex);
-    if (!table) return;
-
-    const tableCell = editor.schema.nodes.tableCell;
-    const tableHeader = editor.schema.nodes.tableHeader;
-    if (!tableCell || !tableHeader) return;
-
-    const rows = getChildren(table.node);
-    const enableHeaderColumn = !rows.every((row) =>
-      isHeaderCellNode(getChildren(row)[0]),
-    );
-    const keepHeaderRow = getChildren(rows[0]).every(isHeaderCellNode);
-
-    const nextRows = rows.map((row, rowIndex) => {
-      const cells = getChildren(row);
-      const firstCell = cells[0];
-      if (!firstCell) return row;
-
-      const targetType =
-        enableHeaderColumn || (rowIndex === 0 && keepHeaderRow)
-          ? tableHeader
-          : tableCell;
-      cells[0] = targetType.create(
-        firstCell.attrs,
-        firstCell.content,
-        firstCell.marks,
-      );
-      return row.copy(Fragment.fromArray(cells));
-    });
-
-    replaceTable(
-      table.pos,
-      table.node,
-      table.node.copy(Fragment.fromArray(nextRows)),
-      address,
-    );
   };
 
   const adjustColumnCount = (table: HTMLElement, targetCount: number) => {
-    let { columnCount } = getTableDimensions(table);
     const nextCount = Math.max(1, Math.min(MAX_DRAG_COLUMNS, targetCount));
-
-    while (columnCount < nextCount) {
-      if (!selectCellForCommand(getLastColumnCell(table))) break;
-      editor.chain().focus().addColumnAfter().run();
-      columnCount += 1;
-    }
-
-    while (columnCount > nextCount) {
-      if (!selectCellForCommand(getLastColumnCell(table))) break;
-      editor.chain().focus().deleteColumn().run();
-      columnCount -= 1;
-    }
-
+    editTable(getTableIndex(table), (tr, target) => {
+      setTableColumnCount(tr, target, nextCount);
+    });
     requestAnimationFrame(syncOverlay);
   };
 
   const adjustRowCount = (table: HTMLElement, targetCount: number) => {
-    let { rowCount } = getTableDimensions(table);
     const nextCount = Math.max(1, Math.min(MAX_DRAG_ROWS, targetCount));
-
-    while (rowCount < nextCount) {
-      if (!selectCellForCommand(getLastRowCell(table))) break;
-      editor.chain().focus().addRowAfter().run();
-      rowCount += 1;
-    }
-
-    while (rowCount > nextCount) {
-      if (!selectCellForCommand(getLastRowCell(table))) break;
-      editor.chain().focus().deleteRow().run();
-      rowCount -= 1;
-    }
-
+    editTable(getTableIndex(table), (tr, target) => {
+      setTableRowCount(tr, target, nextCount);
+    });
     requestAnimationFrame(syncOverlay);
   };
 
@@ -831,24 +1041,26 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
     current.didResize = true;
     document.documentElement.classList.add(
       current.kind === "column"
-        ? "notion-table-resizing-column"
-        : "notion-table-resizing-row",
+        ? "content-table-resizing-column"
+        : "content-table-resizing-row",
     );
 
+    // Count from where the drag started, not from the table's start: the
+    // column control can sit at a scrollport edge well short of the table's end.
     if (current.kind === "column") {
       const averageWidth = current.tableRect.width / current.baseColumnCount;
-      const target = Math.round(
-        (event.clientX - current.tableRect.left) / averageWidth,
-      );
+      const target =
+        current.baseColumnCount +
+        Math.round((event.clientX - current.startX) / averageWidth);
       if (target !== current.lastTarget) {
         current.lastTarget = target;
         adjustColumnCount(current.table, target);
       }
     } else {
       const averageHeight = current.tableRect.height / current.baseRowCount;
-      const target = Math.round(
-        (event.clientY - current.tableRect.top) / averageHeight,
-      );
+      const target =
+        current.baseRowCount +
+        Math.round((event.clientY - current.startY) / averageHeight);
       if (target !== current.lastTarget) {
         current.lastTarget = target;
         adjustRowCount(current.table, target);
@@ -856,16 +1068,28 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
     }
   };
 
-  const handlePointerUp = () => {
+  const endPointerResize = () => {
     const current = pointerResizeRef.current;
     pointerResizeRef.current = null;
     document.documentElement.classList.remove(
-      "notion-table-resizing-column",
-      "notion-table-resizing-row",
+      "content-table-resizing-column",
+      "content-table-resizing-row",
     );
     window.removeEventListener("pointermove", handlePointerMove);
     window.removeEventListener("pointerup", handlePointerUp);
+    window.removeEventListener("pointercancel", handlePointerCancel);
+    return current;
+  };
 
+  // The browser cancels a touch it takes over, e.g. to scroll. That ends the
+  // drag without the click's added row or column.
+  const handlePointerCancel = () => {
+    endPointerResize();
+    syncOverlay();
+  };
+
+  const handlePointerUp = () => {
+    const current = endPointerResize();
     if (!current) return;
 
     if (!current.didResize) {
@@ -887,7 +1111,16 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
     event.preventDefault();
     event.stopPropagation();
 
-    const { rowCount, columnCount } = getTableDimensions(table);
+    // Counted by the table's grid, as the drag adds and removes them: a
+    // merged cell in the first row takes up every column it spans.
+    const view = getMountedEditorView(editor);
+    const tableIndex = getTableIndex(table);
+    const target =
+      view && tableIndex !== undefined
+        ? findTableByIndex(view.state.doc, tableIndex)
+        : null;
+    if (!target) return;
+    const { rows: rowCount, columns: columnCount } = tableGridSize(target.node);
     pointerResizeRef.current = {
       didResize: false,
       kind,
@@ -902,7 +1135,297 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
 
     window.addEventListener("pointermove", handlePointerMove);
     window.addEventListener("pointerup", handlePointerUp);
+    window.addEventListener("pointercancel", handlePointerCancel);
   };
+
+  const openAxisMenu = (kind: TableAxis) => {
+    holdTableUiSelection();
+    setColumnMenuOpen(kind === "column");
+    setRowMenuOpen(kind === "row");
+  };
+
+  const takeClickAfterDrag = () => {
+    const afterDrag = performance.now() - axisDragEndedAtRef.current < 500;
+    axisDragEndedAtRef.current = 0;
+    return afterDrag;
+  };
+
+  const endAxisPress = () => {
+    const press = axisPressRef.current;
+    axisPressRef.current = null;
+    if (!press) return null;
+    press.listeners.abort();
+    cancelAnimationFrame(press.scrollFrame);
+    document.documentElement.classList.remove("content-table-moving");
+    setAxisDragView(null);
+    if (press.moved) axisDragEndedAtRef.current = performance.now();
+    return press;
+  };
+
+  const cancelAxisPress = (press: AxisPress) => {
+    if (axisPressRef.current !== press) return;
+    endAxisPress();
+    syncOverlay();
+  };
+
+  const startAxisDrag = (press: AxisPress): AxisDrag | null => {
+    const context = getTableMutationContext(
+      selectedCellRef.current?.isConnected
+        ? selectedCellRef.current
+        : getCellAtAddress(tablesRef.current, selectedCellAddressRef.current),
+    );
+    const cell = context && getCellRect(context.table, context.address);
+    const table = context
+      ? getEditorTables(editor.view.dom)[context.address.tableIndex]
+      : null;
+    if (!context || !cell || !table) return null;
+    if (
+      press.kind === "column" &&
+      table.getAttribute(COLUMN_SIZING_ATTRIBUTE) === "cards"
+    ) {
+      return null;
+    }
+
+    const node = context.table.node;
+    const block = tableMoveBlock(
+      node,
+      press.kind,
+      press.kind === "row"
+        ? { start: cell.top, end: cell.bottom }
+        : { start: cell.left, end: cell.right },
+    );
+    const { width, height } = TableMap.get(node);
+    if (
+      block.start === 0 &&
+      block.end === (press.kind === "row" ? height : width)
+    ) {
+      return null;
+    }
+    const edges = getAxisEdges(table, node, press.kind);
+    const startEdge = edges ? itemAt(edges, block.start) : undefined;
+    const endEdge = edges ? itemAt(edges, block.end) : undefined;
+    if (startEdge === undefined || endEdge === undefined) return null;
+
+    closeTableMenus();
+    document.documentElement.classList.add("content-table-moving");
+    const blockStart = Math.min(startEdge, endEdge);
+    return {
+      anchor: anchorTable(editor.state, context.table),
+      table,
+      tableIndex: context.address.tableIndex,
+      cell,
+      block,
+      grabOffset:
+        (press.kind === "row" ? press.startY : press.startX) - blockStart,
+      gap: null,
+    };
+  };
+
+  const findDraggedTable = (drag: AxisDrag) => {
+    const view = getMountedEditorView(editor);
+    const target = view ? findAnchoredTable(view.state, drag.anchor) : null;
+    if (!view || !target) return null;
+    const tableIndex = tableIndexAt(view.state.doc, target.pos);
+    const table = itemAt(getEditorTables(view.dom), tableIndex);
+    if (!table) return null;
+    drag.table = table;
+    drag.tableIndex = tableIndex;
+    return target;
+  };
+
+  const updateAxisDrag = (press: AxisPress) => {
+    const drag = press.drag;
+    const target = drag ? findDraggedTable(drag) : null;
+    if (!drag || !target) {
+      cancelAxisPress(press);
+      return;
+    }
+    const gaps = tableMoveGaps(target.node, press.kind);
+    const edges = getAxisEdges(drag.table, target.node, press.kind);
+    if (
+      !edges ||
+      !gaps.includes(drag.block.start) ||
+      !gaps.includes(drag.block.end)
+    ) {
+      cancelAxisPress(press);
+      return;
+    }
+
+    const gap = nearestMoveGap(
+      edges,
+      gaps,
+      press.kind === "row" ? press.y : press.x,
+    );
+    drag.gap =
+      gap !== null && tableMoveChangesOrder(drag.block, gap) ? gap : null;
+    setAxisDragView(getAxisDragView(press, drag, edges));
+  };
+
+  const autoScrollAxisDrag = (press: AxisPress) => {
+    if (axisPressRef.current !== press || !press.drag) return;
+    const at = press.kind === "row" ? press.y : press.x;
+    if (
+      !press.drag.table.isConnected ||
+      autoScrollForDrag(press.drag.table, press.kind, at)
+    ) {
+      updateAxisDrag(press);
+      if (axisPressRef.current !== press) return;
+    }
+    press.scrollFrame = requestAnimationFrame(() => autoScrollAxisDrag(press));
+  };
+
+  const moveAxisPress = (press: AxisPress, event: PointerEvent) => {
+    if (event.pointerId !== press.pointerId || axisPressRef.current !== press) {
+      return;
+    }
+    press.x = event.clientX;
+    press.y = event.clientY;
+    if (!press.moved) {
+      const distance = Math.hypot(
+        press.x - press.startX,
+        press.y - press.startY,
+      );
+      if (distance < DRAG_THRESHOLD) return;
+      press.moved = true;
+      press.drag = startAxisDrag(press);
+      if (press.drag) autoScrollAxisDrag(press);
+    }
+    if (!press.drag) return;
+    event.preventDefault();
+    updateAxisDrag(press);
+  };
+
+  const dropAxisBlock = (kind: TableAxis, drag: AxisDrag) => {
+    const view = getMountedEditorView(editor);
+    const table = findDraggedTable(drag);
+    const { block, cell, gap } = drag;
+    if (!view || !table || gap === null) return;
+    const gaps = tableMoveGaps(table.node, kind);
+    if (![block.start, block.end, gap].every((edge) => gaps.includes(edge))) {
+      return;
+    }
+
+    let next = null as SelectedCellAddress | null;
+    const moved = movedBlockStart(block, gap) - block.start;
+    const land = (tr: Transaction, target: TableAt) => {
+      const landed = getCellAtGrid(
+        { node: tr.doc.nodeAt(target.pos) ?? target.node, pos: target.pos },
+        drag.tableIndex,
+        cell.top + (kind === "row" ? moved : 0),
+        cell.left + (kind === "column" ? moved : 0),
+      );
+      if (!landed) return;
+      next = landed.address;
+      tr.setSelection(TextSelection.near(tr.doc.resolve(landed.pos + 1)));
+    };
+
+    if (ySyncPluginKey.getState(view.state)?.binding) {
+      const undoManager = yUndoPluginKey.getState(view.state)?.undoManager;
+      let taken = null as TakenTableBlock | null;
+      undoManager?.stopCapturing();
+      editTable(drag.tableIndex, (tr, target) => {
+        taken = takeTableBlock(tr, target, kind, block, gap);
+      });
+      editTable(drag.tableIndex, (tr, target) => {
+        if (!taken) return;
+        putTableBlock(tr, target.pos, taken);
+        finishTableMove(tr, target.pos, table.node, kind, block, gap);
+        land(tr, target);
+      });
+      undoManager?.stopCapturing();
+    } else {
+      editTable(drag.tableIndex, (tr, target) => {
+        if (kind === "row") moveTableRows(tr, target, block, gap);
+        else moveTableColumns(tr, target, block, gap);
+        land(tr, target);
+      });
+    }
+    if (!next) return;
+
+    selectedCellRef.current = null;
+    selectedCellAddressRef.current = next;
+    view.focus();
+    requestAnimationFrame(() => {
+      const nextCell = getCellAtAddress(getEditorTables(view.dom), next);
+      if (nextCell) selectCellForCommand(nextCell, true);
+      else syncOverlay();
+    });
+  };
+
+  const releaseAxisPress = (press: AxisPress, event: PointerEvent) => {
+    if (event.pointerId !== press.pointerId || axisPressRef.current !== press) {
+      return;
+    }
+    endAxisPress();
+    if (press.drag) dropAxisBlock(press.kind, press.drag);
+    else openAxisMenu(press.kind);
+    syncOverlay();
+  };
+
+  const pressAxisHandle = (kind: TableAxis, event: PointerEvent) => {
+    endAxisPress();
+    selectHoveredCell();
+    if (event.button !== 0) {
+      openAxisMenu(kind);
+      return;
+    }
+    holdTableUiSelection();
+
+    const listeners = new AbortController();
+    const press: AxisPress = {
+      kind,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      x: event.clientX,
+      y: event.clientY,
+      moved: false,
+      drag: null,
+      scrollFrame: 0,
+      listeners,
+    };
+    axisPressRef.current = press;
+    const options = { capture: true, signal: listeners.signal };
+    window.addEventListener(
+      "pointermove",
+      (moveEvent) => moveAxisPress(press, moveEvent),
+      options,
+    );
+    window.addEventListener(
+      "pointerup",
+      (upEvent) => releaseAxisPress(press, upEvent),
+      options,
+    );
+    window.addEventListener(
+      "pointercancel",
+      (cancelEvent) => {
+        if (cancelEvent.pointerId === press.pointerId) cancelAxisPress(press);
+      },
+      options,
+    );
+    window.addEventListener(
+      "keydown",
+      (keyEvent) => {
+        if (keyEvent.key !== "Escape" || !press.drag) return;
+        keyEvent.preventDefault();
+        keyEvent.stopPropagation();
+        cancelAxisPress(press);
+      },
+      options,
+    );
+    window.addEventListener("blur", () => cancelAxisPress(press), options);
+  };
+
+  useEffect(
+    () => () => {
+      const press = axisPressRef.current;
+      axisPressRef.current = null;
+      press?.listeners.abort();
+      if (press) cancelAnimationFrame(press.scrollFrame);
+      document.documentElement.classList.remove("content-table-moving");
+    },
+    [],
+  );
 
   useEffect(() => {
     if (!editor || editor.isDestroyed) return;
@@ -919,31 +1442,34 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
       const target = getTargetElement(event.target);
       if (!target) return;
 
-      const columnAxisTrigger = target.closest(
-        '[data-testid="table-column-options"]',
-      );
-      if (columnAxisTrigger) {
+      if (event.type === "click" && takeClickAfterDrag()) {
         event.preventDefault();
         event.stopPropagation();
-        holdTableUiSelection();
-        setColumnMenuOpen(true);
         return;
       }
 
-      const rowAxisTrigger = target.closest(
-        '[data-testid="table-row-options"]',
+      const axisTrigger = target.closest(
+        '[data-testid="table-column-options"], [data-testid="table-row-options"]',
       );
-      if (rowAxisTrigger) {
+      if (axisTrigger) {
         event.preventDefault();
         event.stopPropagation();
-        holdTableUiSelection();
-        setRowMenuOpen(true);
+        const kind: TableAxis =
+          axisTrigger.getAttribute("data-testid") === "table-column-options"
+            ? "column"
+            : "row";
+        if (event.type === "pointerdown") {
+          pressAxisHandle(kind, event as PointerEvent);
+        } else if (event.type === "click") {
+          selectHoveredCell();
+          openAxisMenu(kind);
+        }
         return;
       }
 
       const cell = target.closest("td, th") as HTMLElement | null;
 
-      if (cell && view.dom.contains(cell)) {
+      if (cell && isInEditor(view.dom, cell)) {
         closeTableMenus();
         selectedCellRef.current = cell;
         selectedCellAddressRef.current = getCellAddress(editor, cell);
@@ -963,14 +1489,31 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
         syncOverlay();
       }
     };
+    // The pointer keeps an edge handle shown while it's on the handle.
+    const updateEdgesFromTarget = (target: EventTarget | null) => {
+      if (getTargetElement(target)?.closest("[data-table-edge-control]")) {
+        return;
+      }
+      updateHoveredEdges(getHoveredTableEdges(editor, target));
+    };
     const handleHoverPointerMove = (event: PointerEvent) => {
-      if (pointerResizeRef.current) return;
-      updateHoveredEdges(getHoveredTableEdges(editor, event.target));
+      if (pointerResizeRef.current || axisPressRef.current?.drag) return;
+      // Touch has no hover. A finger that moves during a tap would show a
+      // handle under it before the tap lands, so taps use handleTapEdges.
+      if (event.pointerType !== "touch") updateEdgesFromTarget(event.target);
+      updateHoveredCell(event.target);
+    };
+    // Once a tap has placed the caret, the cell it landed on shows its edge
+    // handles, so a second tap can use them.
+    const handleTapEdges = (event: MouseEvent) => {
+      if (pointerResizeRef.current || axisPressRef.current?.drag) return;
+      updateEdgesFromTarget(event.target);
     };
 
     const handleKeyUp = () => {
       const cell = getCellFromEditorSelection(editor);
-      selectedCellRef.current = cell && view.dom.contains(cell) ? cell : null;
+      selectedCellRef.current =
+        cell && isInEditor(view.dom, cell) ? cell : null;
       selectedCellAddressRef.current = selectedCellRef.current
         ? getCellAddress(editor, selectedCellRef.current)
         : null;
@@ -984,7 +1527,7 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
       }
 
       const cell = getCellFromEditorSelection(editor);
-      if (cell && view.dom.contains(cell)) {
+      if (cell && isInEditor(view.dom, cell)) {
         selectedCellRef.current = cell;
         selectedCellAddressRef.current = getCellAddress(editor, cell);
       } else if (!selectedCellRef.current?.isConnected) {
@@ -1016,6 +1559,7 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
     document.addEventListener("mousedown", handlePointerDown, true);
     document.addEventListener("click", handlePointerDown, true);
     document.addEventListener("pointermove", handleHoverPointerMove, true);
+    document.addEventListener("click", handleTapEdges, true);
     window.addEventListener("resize", handleGeometryChange);
     window.addEventListener("scroll", handleScroll, true);
     view.dom.addEventListener("keyup", handleKeyUp);
@@ -1026,10 +1570,12 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
       document.removeEventListener("mousedown", handlePointerDown, true);
       document.removeEventListener("click", handlePointerDown, true);
       document.removeEventListener("pointermove", handleHoverPointerMove, true);
+      document.removeEventListener("click", handleTapEdges, true);
       window.removeEventListener("resize", handleGeometryChange);
       window.removeEventListener("scroll", handleScroll, true);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointercancel", handlePointerCancel);
       view.dom.removeEventListener("keyup", handleKeyUp);
       editor.off("selectionUpdate", handleSelectionUpdate);
     };
@@ -1074,9 +1620,6 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
     selectedRect && selectedScrollport
       ? clampToScrollport(selectedRect, selectedScrollport)
       : null;
-  const selectedDimensions = selectedTable
-    ? getTableDimensions(selectedTable)
-    : { rowCount: 0, columnCount: 0 };
   const selectedCellAddress = selectedCellAddressRef.current;
   const selectedRowOverlayRect =
     rowMenuOpen && selectedTable
@@ -1088,14 +1631,27 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
       : null;
   const canToggleHeaderColumn = selectedCellAddress?.columnIndex === 0;
   const canToggleHeaderRow = selectedCellAddress?.rowIndex === 0;
-  const headerColumnEnabled =
-    Boolean(selectedTable) && canToggleHeaderColumn
-      ? hasHeaderColumnAtAddress(editor.state.doc, selectedCellAddress)
-      : false;
-  const headerRowEnabled =
-    Boolean(selectedTable) && canToggleHeaderRow
-      ? hasHeaderRowAtAddress(editor.state.doc, selectedCellAddress)
-      : false;
+  const selectedTableAt =
+    selectedTable && selectedCellAddress
+      ? findTableByIndex(editor.state.doc, selectedCellAddress.tableIndex)
+      : null;
+  const selectedHeaders = selectedTableAt
+    ? getTableHeaders(selectedTableAt.node)
+    : { row: false, column: false };
+  const headerColumnEnabled = canToggleHeaderColumn && selectedHeaders.column;
+  const headerRowEnabled = canToggleHeaderRow && selectedHeaders.row;
+  const selectedRowColor =
+    selectedTableAt && selectedCellAddress
+      ? getRowColor(selectedTableAt.node, selectedCellAddress.rowIndex)
+      : null;
+  const selectedCellRect =
+    selectedTableAt && selectedCellAddress
+      ? getCellRect(selectedTableAt, selectedCellAddress)
+      : null;
+  const selectedColumnColor =
+    selectedTableAt && selectedCellRect
+      ? getColumnColor(selectedTableAt.node, selectedCellRect.left)
+      : null;
   const viewportWidth =
     typeof window === "undefined"
       ? Number.POSITIVE_INFINITY
@@ -1118,27 +1674,88 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
         ROW_OPTIONS_MENU_HEIGHT >
       viewportHeight - MENU_COLLISION_PADDING
     : false;
+  const hoveredAxisCell =
+    !columnMenuOpen &&
+    !rowMenuOpen &&
+    hoveredCell?.isConnected &&
+    hoveredCell !== selectedCell
+      ? hoveredCell
+      : null;
+  const hoveredAxisTable = hoveredAxisCell?.closest(
+    "table",
+  ) as HTMLElement | null;
+  const axisTableRect = hoveredAxisTable
+    ? hoveredAxisTable.getBoundingClientRect()
+    : selectedTableRect;
+  const axisScrollport = hoveredAxisTable
+    ? getTableScrollport(hoveredAxisTable)
+    : selectedScrollport;
+  const axisRect =
+    hoveredAxisCell && hoveredAxisTable && axisScrollport
+      ? clampToScrollport(
+          hoveredAxisCell.getBoundingClientRect(),
+          axisScrollport,
+        )
+      : visibleSelectedRect;
   const columnMenuAlign = columnMenuWouldOverflowRight ? "end" : "start";
   const columnMenuAlignOffset = columnMenuWouldOverflowRight
     ? -COLUMN_OPTIONS_MENU_ALIGN_OFFSET
     : COLUMN_OPTIONS_MENU_ALIGN_OFFSET;
+  // A table at the screen's edge leaves its gutter to the block grip, so its
+  // row options take only their half inside the border, which covers no more
+  // of the cell than usual.
+  const rowOptionsInside =
+    !!axisTableRect &&
+    !!axisScrollport &&
+    Math.max(axisTableRect.left, axisScrollport.left) < BLOCK_GRIP_WIDTH;
   const rowMenuAlign = rowMenuWouldOverflowBottom ? "end" : "start";
   const rowMenuAlignOffset = rowMenuWouldOverflowBottom
     ? -ROW_OPTIONS_MENU_ALIGN_OFFSET
     : ROW_OPTIONS_MENU_ALIGN_OFFSET;
 
   const lineButtonClass =
-    "notion-table-axis-trigger group absolute z-40 flex items-center justify-center rounded-md bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+    "content-table-axis-trigger group absolute z-40 flex cursor-grab touch-none items-center justify-center rounded-md bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
   const axisMarkerClass =
     "block rounded-full bg-muted-foreground/55 transition-colors group-hover:bg-primary group-focus-visible:bg-primary";
+  // touch-none lets a finger drag a handle instead of scrolling the page.
   const handleClass =
-    "table-hover-controls group absolute z-40 flex items-center justify-center rounded-md bg-transparent opacity-0 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+    "table-hover-controls group absolute z-40 flex touch-none items-center justify-center rounded-md bg-transparent opacity-0 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
   const edgeHandleMarkerClass =
     "block rounded-full bg-muted-foreground/55 transition-colors group-hover:bg-primary group-focus-visible:bg-primary";
 
+  const overlayStyle = (rect: SelectionOverlayRect) => ({
+    left: rect.left - wrapperRect.left,
+    top: rect.top - wrapperRect.top,
+    width: rect.width,
+    height: rect.height,
+  });
+
   return (
     <>
-      {visibleSelectedRect &&
+      {axisDragView ? (
+        <>
+          <div
+            className="pointer-events-none absolute z-20 rounded-[3px] bg-primary/10"
+            data-testid="table-move-source"
+            style={overlayStyle(axisDragView.source)}
+          />
+          <div
+            className="pointer-events-none absolute z-40 rounded-[3px] border-2 border-primary/60 bg-primary/10 shadow-lg"
+            data-testid="table-move-preview"
+            style={overlayStyle(axisDragView.preview)}
+          />
+          {axisDragView.dropLine ? (
+            <div
+              className="content-table-drop-indicator pointer-events-none absolute z-50"
+              data-testid="table-drop-indicator"
+              style={overlayStyle(axisDragView.dropLine)}
+            />
+          ) : null}
+        </>
+      ) : null}
+
+      {!axisDragView &&
+      visibleSelectedRect &&
       selectedScrollport &&
       selectedTable &&
       selectedTableRect ? (
@@ -1181,38 +1798,42 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
               }}
             />
           ) : null}
+        </>
+      ) : null}
 
-          <DropdownMenu open={columnMenuOpen} onOpenChange={setColumnMenuOpen}>
+      {axisRect && axisScrollport && axisTableRect ? (
+        <>
+          <DropdownMenu
+            open={columnMenuOpen}
+            onOpenChange={(open) => {
+              // Enter, Space and ArrowDown open the menu without a pointer.
+              if (open) selectHoveredCell();
+              setColumnMenuOpen(open);
+            }}
+            modal={false}
+          >
             <DropdownMenuTrigger asChild>
               <button
                 aria-label={t("database.columnOptions")}
                 className={cn(
                   lineButtonClass,
-                  !visibleSelectedRect.width && "invisible",
+                  (!axisRect.width || axisDragView) && "invisible",
                 )}
                 data-testid="table-column-options"
                 onClickCapture={(event) => {
                   event.preventDefault();
                   event.stopPropagation();
-                  holdTableUiSelection();
-                  setRowMenuOpen(false);
-                  setColumnMenuOpen(true);
+                  openAxisMenu("column");
                 }}
                 onMouseDown={(event) => event.preventDefault()}
                 onPointerDownCapture={(event) => {
                   event.preventDefault();
                   event.stopPropagation();
-                  holdTableUiSelection();
-                  setRowMenuOpen(false);
-                  setColumnMenuOpen(true);
                 }}
                 style={{
-                  left:
-                    visibleSelectedRect.left -
-                    wrapperRect.left +
-                    visibleSelectedRect.width / 2,
+                  left: axisRect.left - wrapperRect.left + axisRect.width / 2,
                   top:
-                    selectedTableRect.top -
+                    axisTableRect.top -
                     wrapperRect.top -
                     COLUMN_OPTIONS_HIT_HEIGHT / 2,
                   height: COLUMN_OPTIONS_HIT_HEIGHT,
@@ -1235,133 +1856,117 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
             <DropdownMenuContent
               align={columnMenuAlign}
               alignOffset={columnMenuAlignOffset}
+              className={instantCloseMenuClass}
               collisionPadding={MENU_COLLISION_PADDING}
+              onCloseAutoFocus={returnFocusToEditor}
+              onInteractOutside={noteMenuDismissedOutside}
             >
               <DropdownMenuLabel>{t("database.column")}</DropdownMenuLabel>
               {canToggleHeaderColumn ? (
-                <DropdownMenuItem
-                  className="gap-2"
-                  onKeyDown={(event) => {
-                    if (event.key !== "Enter" && event.key !== " ") return;
-                    event.preventDefault();
-                    event.stopPropagation();
-                    toggleHeaderColumn(selectedCellAddress);
-                  }}
-                  onSelect={(event) => {
-                    event.preventDefault();
-                    toggleHeaderColumn(selectedCellAddress);
-                  }}
+                <MenuSwitchItem
+                  checked={headerColumnEnabled}
+                  onToggle={() => toggleHeader("column")}
+                  switchTestId="header-column-switch"
                 >
-                  <IconTableColumn className={menuIconClass} />
                   {t("database.headerColumn")}
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "ml-auto flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors",
-                      headerColumnEnabled
-                        ? "bg-primary"
-                        : "bg-muted-foreground/25",
-                    )}
-                    data-state={headerColumnEnabled ? "checked" : "unchecked"}
-                    data-testid="header-column-switch"
-                  >
-                    <span
-                      className={cn(
-                        "size-4 rounded-full bg-background shadow-sm transition-transform",
-                        headerColumnEnabled && "translate-x-4",
-                      )}
-                    />
-                  </span>
-                </DropdownMenuItem>
+                </MenuSwitchItem>
               ) : null}
+              <ColorSubmenu
+                onChange={(color) =>
+                  editAtCell((tr, table, cell) =>
+                    setColumnColors(tr, table, cell, color),
+                  )
+                }
+                value={selectedColumnColor}
+              />
               <DropdownMenuItem
-                className="gap-2"
                 onSelect={() =>
-                  runAtCell(getSelectedCellElement(), () => {
-                    editor.chain().focus().addColumnBefore().run();
-                  })
+                  editAtCell((tr, table, cell) =>
+                    insertTableColumn(tr, table, cell.left),
+                  )
                 }
               >
-                <IconArrowLeft className={menuIconClass} />
                 {t("database.insertLeft")}
               </DropdownMenuItem>
               <DropdownMenuItem
-                className="gap-2"
                 onSelect={() =>
-                  runAtCell(getSelectedCellElement(), () => {
-                    editor.chain().focus().addColumnAfter().run();
-                  })
+                  editAtCell((tr, table, cell) =>
+                    insertTableColumn(tr, table, cell.right),
+                  )
                 }
               >
-                <IconArrowRight className={menuIconClass} />
                 {t("database.insertRight")}
               </DropdownMenuItem>
               <DropdownMenuItem
-                className="gap-2"
                 onSelect={() => duplicateColumn(getSelectedCellElement())}
               >
-                <IconCopy className={menuIconClass} />
                 {t("database.duplicate")}
               </DropdownMenuItem>
               <DropdownMenuItem
-                className="gap-2"
                 onSelect={() => clearColumnContents(getSelectedCellElement())}
               >
-                <IconCircleX className={menuIconClass} />
                 {t("database.clearColumn")}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
-                className="gap-2 text-destructive focus:text-destructive"
+                className="text-destructive focus:text-destructive"
                 onSelect={() =>
-                  runAtCell(getSelectedCellElement(), () => {
-                    if (selectedDimensions.columnCount <= 1) {
-                      editor.chain().focus().deleteTable().run();
+                  editAtCell((tr, table, cell) => {
+                    if (
+                      cell.left === 0 &&
+                      cell.right >= TableMap.get(table.node).width
+                    ) {
+                      deleteTableAt(tr, table);
                     } else {
-                      editor.chain().focus().deleteColumn().run();
+                      deleteTableColumns(tr, table, cell);
                     }
                   })
                 }
               >
-                <IconTrash className="size-4 shrink-0" />
                 {t("database.deleteColumn")}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <DropdownMenu open={rowMenuOpen} onOpenChange={setRowMenuOpen}>
+          <DropdownMenu
+            open={rowMenuOpen}
+            onOpenChange={(open) => {
+              // Enter, Space and ArrowDown open the menu without a pointer.
+              if (open) selectHoveredCell();
+              setRowMenuOpen(open);
+            }}
+            modal={false}
+          >
             <DropdownMenuTrigger asChild>
               <button
                 aria-label={t("database.rowOptions")}
-                className={lineButtonClass}
+                className={cn(
+                  lineButtonClass,
+                  rowOptionsInside && "justify-start",
+                  axisDragView && "invisible",
+                )}
                 data-testid="table-row-options"
                 onClickCapture={(event) => {
                   event.preventDefault();
                   event.stopPropagation();
-                  holdTableUiSelection();
-                  setColumnMenuOpen(false);
-                  setRowMenuOpen(true);
+                  openAxisMenu("row");
                 }}
                 onMouseDown={(event) => event.preventDefault()}
                 onPointerDownCapture={(event) => {
                   event.preventDefault();
                   event.stopPropagation();
-                  holdTableUiSelection();
-                  setColumnMenuOpen(false);
-                  setRowMenuOpen(true);
                 }}
                 style={{
                   left:
-                    Math.max(selectedTableRect.left, selectedScrollport.left) -
+                    Math.max(axisTableRect.left, axisScrollport.left) -
                     wrapperRect.left -
-                    ROW_OPTIONS_HIT_WIDTH / 2,
-                  top:
-                    visibleSelectedRect.top -
-                    wrapperRect.top +
-                    visibleSelectedRect.height / 2,
+                    (rowOptionsInside ? 0 : ROW_OPTIONS_HIT_WIDTH / 2),
+                  top: axisRect.top - wrapperRect.top + axisRect.height / 2,
                   height: ROW_OPTIONS_HIT_HEIGHT,
                   transform: "translateY(-50%)",
-                  width: ROW_OPTIONS_HIT_WIDTH,
+                  width: rowOptionsInside
+                    ? ROW_OPTIONS_HIT_WIDTH / 2
+                    : ROW_OPTIONS_HIT_WIDTH,
                 }}
               >
                 <span
@@ -1376,96 +1981,74 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
             <DropdownMenuContent
               align={rowMenuAlign}
               alignOffset={rowMenuAlignOffset}
+              className={instantCloseMenuClass}
               collisionPadding={MENU_COLLISION_PADDING}
+              onCloseAutoFocus={returnFocusToEditor}
+              onInteractOutside={noteMenuDismissedOutside}
               side="right"
             >
               <DropdownMenuLabel>{t("database.row")}</DropdownMenuLabel>
               {canToggleHeaderRow ? (
-                <DropdownMenuItem
-                  className="gap-2"
-                  onKeyDown={(event) => {
-                    if (event.key !== "Enter" && event.key !== " ") return;
-                    event.preventDefault();
-                    event.stopPropagation();
-                    toggleHeaderRow(selectedCellAddress);
-                  }}
-                  onSelect={(event) => {
-                    event.preventDefault();
-                    toggleHeaderRow(selectedCellAddress);
-                  }}
+                <MenuSwitchItem
+                  checked={headerRowEnabled}
+                  onToggle={() => toggleHeader("row")}
+                  switchTestId="header-row-switch"
                 >
-                  <IconTableRow className={menuIconClass} />
                   {t("database.headerRow")}
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "ml-auto flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors",
-                      headerRowEnabled
-                        ? "bg-primary"
-                        : "bg-muted-foreground/25",
-                    )}
-                    data-state={headerRowEnabled ? "checked" : "unchecked"}
-                    data-testid="header-row-switch"
-                  >
-                    <span
-                      className={cn(
-                        "size-4 rounded-full bg-background shadow-sm transition-transform",
-                        headerRowEnabled && "translate-x-4",
-                      )}
-                    />
-                  </span>
-                </DropdownMenuItem>
+                </MenuSwitchItem>
               ) : null}
+              <ColorSubmenu
+                onChange={(color) =>
+                  editAtCell((tr, table, cell) =>
+                    setRowColors(tr, table, cell, color),
+                  )
+                }
+                value={selectedRowColor}
+              />
               <DropdownMenuItem
-                className="gap-2"
                 onSelect={() =>
-                  runAtCell(getSelectedCellElement(), () => {
-                    editor.chain().focus().addRowBefore().run();
-                  })
+                  editAtCell((tr, table, cell) =>
+                    insertTableRow(tr, table, cell.top),
+                  )
                 }
               >
-                <IconArrowUp className={menuIconClass} />
                 {t("database.insertAbove")}
               </DropdownMenuItem>
               <DropdownMenuItem
-                className="gap-2"
                 onSelect={() =>
-                  runAtCell(getSelectedCellElement(), () => {
-                    editor.chain().focus().addRowAfter().run();
-                  })
+                  editAtCell((tr, table, cell) =>
+                    insertTableRow(tr, table, cell.bottom),
+                  )
                 }
               >
-                <IconArrowDown className={menuIconClass} />
                 {t("database.insertBelow")}
               </DropdownMenuItem>
               <DropdownMenuItem
-                className="gap-2"
                 onSelect={() => duplicateRow(getSelectedCellElement())}
               >
-                <IconCopy className={menuIconClass} />
                 {t("database.duplicate")}
               </DropdownMenuItem>
               <DropdownMenuItem
-                className="gap-2"
                 onSelect={() => clearRowContents(getSelectedCellElement())}
               >
-                <IconCircleX className={menuIconClass} />
                 {t("database.clearRow")}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
-                className="gap-2 text-destructive focus:text-destructive"
+                className="text-destructive focus:text-destructive"
                 onSelect={() =>
-                  runAtCell(getSelectedCellElement(), () => {
-                    if (selectedDimensions.rowCount <= 1) {
-                      editor.chain().focus().deleteTable().run();
+                  editAtCell((tr, table, cell) => {
+                    if (
+                      cell.top === 0 &&
+                      cell.bottom >= TableMap.get(table.node).height
+                    ) {
+                      deleteTableAt(tr, table);
                     } else {
-                      editor.chain().focus().deleteRow().run();
+                      deleteTableRows(tr, table, cell);
                     }
                   })
                 }
               >
-                <IconTrash className="size-4 shrink-0" />
                 {t("database.deleteRow")}
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -1481,59 +2064,67 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
         const scrollportRect = getTableScrollport(table);
         const visibleLeft = Math.max(rect.left, scrollportRect.left);
         const visibleRight = Math.min(rect.right, scrollportRect.right);
-        const isTableEndVisible = rect.right <= visibleRight + 1;
         const top = rect.top - wrapperRect.top;
-        const right = rect.right - wrapperRect.left;
+        const right = visibleRight - wrapperRect.left;
         const bottom = rect.bottom - wrapperRect.top;
         const visibleCenter =
           (visibleLeft + visibleRight) / 2 - wrapperRect.left;
-        const isColumnHandleVisible = hoveredEdges.columnTable === table;
+        // A hidden handle lets clicks through to the cell under it. Cards
+        // stack each row's cells, so they have no right edge to add a column
+        // at; the column menu still inserts one.
+        const isColumnHandleVisible =
+          hoveredEdges.columnTable === table &&
+          table.getAttribute(COLUMN_SIZING_ATTRIBUTE) !== "cards";
         const isRowHandleVisible = hoveredEdges.rowTable === table;
 
         return (
           <div key={tableId}>
-            {isTableEndVisible ? (
-              <Tooltip delayDuration={EDGE_HANDLE_TOOLTIP_DELAY}>
-                <TooltipTrigger asChild>
-                  <button
-                    aria-label={t("database.tableColumnHandle")}
-                    className={cn(
-                      handleClass,
-                      "cursor-col-resize -translate-y-1/2",
-                      isColumnHandleVisible && "opacity-100",
-                    )}
-                    data-table-edge-control
-                    data-table-edge="column"
-                    data-table-id={tableId}
-                    data-testid="table-column-handle"
-                    onPointerDown={(event) =>
-                      startHandlePointer("column", table, event)
-                    }
+            <Tooltip delayDuration={EDGE_HANDLE_TOOLTIP_DELAY}>
+              <TooltipTrigger asChild>
+                <button
+                  aria-label={t("database.tableColumnHandle")}
+                  className={cn(
+                    handleClass,
+                    "cursor-col-resize -translate-y-1/2",
+                    isColumnHandleVisible
+                      ? "opacity-100"
+                      : "pointer-events-none",
+                  )}
+                  data-table-edge-control
+                  data-table-edge="column"
+                  data-table-id={tableId}
+                  data-testid="table-column-handle"
+                  // Enter and Space; a pointer adds on release instead.
+                  onClick={(event) => {
+                    if (event.detail === 0) addColumnAtEnd(table);
+                  }}
+                  onPointerDown={(event) =>
+                    startHandlePointer("column", table, event)
+                  }
+                  style={{
+                    height: COLUMN_EDGE_HANDLE_HIT_HEIGHT,
+                    left: right - COLUMN_EDGE_HANDLE_HIT_WIDTH / 2,
+                    top: top + rect.height / 2,
+                    width: COLUMN_EDGE_HANDLE_HIT_WIDTH,
+                  }}
+                  type="button"
+                >
+                  <span
+                    className={edgeHandleMarkerClass}
                     style={{
-                      height: COLUMN_EDGE_HANDLE_HIT_HEIGHT,
-                      left: right - COLUMN_EDGE_HANDLE_HIT_WIDTH / 2,
-                      top: top + rect.height / 2,
-                      width: COLUMN_EDGE_HANDLE_HIT_WIDTH,
+                      height: EDGE_HANDLE_LENGTH,
+                      width: EDGE_HANDLE_THICKNESS,
                     }}
-                    type="button"
-                  >
-                    <span
-                      className={edgeHandleMarkerClass}
-                      style={{
-                        height: EDGE_HANDLE_LENGTH,
-                        width: EDGE_HANDLE_THICKNESS,
-                      }}
-                    />
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <strong>{t("database.click")}</strong>{" "}
-                  {t("database.toAddAColumn")}{" "}
-                  <strong>{t("database.drag")}</strong>{" "}
-                  {t("database.toAddOrRemoveColumns")}
-                </TooltipContent>
-              </Tooltip>
-            ) : null}
+                  />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <strong>{t("database.click")}</strong>{" "}
+                {t("database.toAddAColumn")}{" "}
+                <strong>{t("database.drag")}</strong>{" "}
+                {t("database.toAddOrRemoveColumns")}
+              </TooltipContent>
+            </Tooltip>
 
             <Tooltip delayDuration={EDGE_HANDLE_TOOLTIP_DELAY}>
               <TooltipTrigger asChild>
@@ -1542,12 +2133,15 @@ export function TableHoverControls({ editor }: TableHoverControlsProps) {
                   className={cn(
                     handleClass,
                     "cursor-row-resize -translate-x-1/2",
-                    isRowHandleVisible && "opacity-100",
+                    isRowHandleVisible ? "opacity-100" : "pointer-events-none",
                   )}
                   data-table-edge-control
                   data-table-edge="row"
                   data-table-id={tableId}
                   data-testid="table-row-handle"
+                  onClick={(event) => {
+                    if (event.detail === 0) addRowAtEnd(table);
+                  }}
                   onPointerDown={(event) =>
                     startHandlePointer("row", table, event)
                   }

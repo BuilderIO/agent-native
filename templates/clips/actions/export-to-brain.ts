@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { resolveCredential } from "@agent-native/core/credentials";
 import { ssrfSafeFetch } from "@agent-native/core/extensions/url-safety";
 import {
@@ -11,6 +11,7 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { writeBrainExportState } from "../server/lib/brain-export-state.js";
+import { assertRecordingNotExpired } from "../server/lib/recording-read-access.js";
 import {
   getActiveOrganizationId,
   getCurrentOwnerEmail,
@@ -602,12 +603,12 @@ export default defineAction({
         "Stable continuation cursor returned by the previous backfill page.",
       ),
   }),
+  needsApproval: (_args, ctx) => isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (args) => {
     if (args.recordingId) {
-      const access = await assertAccess(
-        "recording",
-        args.recordingId,
-        "editor",
+      const access = assertRecordingNotExpired(
+        await assertAccess("recording", args.recordingId, "editor"),
       );
       const destinationResult = await resolveBrainDestination();
       if (!destinationResult.destination) {

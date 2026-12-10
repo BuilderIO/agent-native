@@ -7,6 +7,7 @@ import { callAction, useActionQuery } from "@agent-native/core/client/hooks";
 import { useFormatters, useT } from "@agent-native/core/client/i18n";
 import type { FileStorageStatus } from "@agent-native/core/file-upload/storage-settings";
 import type {
+  WorkspaceBuilderIncludedServiceId,
   WorkspaceBuilderOnlyServiceId,
   WorkspaceProviderServiceId,
 } from "@agent-native/core/onboarding/types";
@@ -26,6 +27,7 @@ import {
 } from "@agent-native/toolkit/ui/dialog";
 import { Skeleton } from "@agent-native/toolkit/ui/skeleton";
 import { Spinner } from "@agent-native/toolkit/ui/spinner";
+import { Switch } from "@agent-native/toolkit/ui/switch";
 import {
   IconBox,
   IconBrowser,
@@ -40,9 +42,9 @@ import {
   IconServer,
 } from "@tabler/icons-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState, type ReactNode } from "react";
-import { toast } from "sonner";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 
+import { toast } from "../../shared/toast.js";
 import { ServiceKeyDialog } from "../api-keys/ApiKeyDialogs.js";
 import { DeferredBuilderConnectPopover } from "../deferred-builder-connect-popover.js";
 import type { ModelProvidersListing } from "../model/model-page-state.js";
@@ -145,6 +147,19 @@ const BUILDER_ONLY_SERVICES: Record<
     labelKey: "agentChat.settingsShell.search.browserAutomation",
     whyKey: `${K}whyBrowser`,
     icon: IconBrowser,
+  },
+};
+
+/** Services Builder includes that also have a bring-your-own path. */
+const BUILDER_INCLUDED_SERVICES: Record<
+  WorkspaceBuilderIncludedServiceId,
+  ServiceRowMeta & { rowId: string }
+> = {
+  "web-search": {
+    rowId: "web-search",
+    labelKey: "agentChat.settingsShell.search.webSearch",
+    whyKey: `${K}whyWebSearch`,
+    icon: IconSearch,
   },
 };
 
@@ -266,6 +281,12 @@ function InfrastructurePageContent({
   );
   const [environmentOpen, setEnvironmentOpen] =
     useState<EnvironmentDialogId | null>(null);
+  const [semanticSearchSaving, setSemanticSearchSaving] = useState(false);
+  // The value a failed change tried to set. The server may have saved it
+  // before failing, so the row offers to finish the change.
+  const [semanticSearchRetry, setSemanticSearchRetry] = useState<
+    boolean | null
+  >(null);
 
   // Owners and admins connect Builder.io for the organization (open question
   // 8.1.1); a deploy-level key also powers every service.
@@ -277,6 +298,8 @@ function InfrastructurePageContent({
   const builderUnknown = hasOrg && flow.grants === null;
   const tags = infra.data?.setupTags;
   const storageSourceStatus = storage.data ? storageSource(storage.data) : null;
+  const storageProviderStatusUnknown =
+    storage.data?.activeProviderUnavailable === true;
   const storageBuilderGrantMissing =
     storageSourceStatus?.kind === "none" &&
     builderConnected &&
@@ -318,6 +341,45 @@ function InfrastructurePageContent({
     } catch (cause) {
       if (previous) queryClient.setQueryData(SERVICES_QUERY_KEY, previous);
       throw cause;
+    }
+  };
+
+  // Like setService, but the switch has no dialog to hold a failure.
+  const setSemanticSearch = async (enabled: boolean): Promise<void> => {
+    const previous =
+      queryClient.getQueryData<ServiceProvidersStatus>(SERVICES_QUERY_KEY);
+    void queryClient.cancelQueries({ queryKey: SERVICES_QUERY_KEY });
+    if (previous?.semanticSearch) {
+      queryClient.setQueryData<ServiceProvidersStatus>(SERVICES_QUERY_KEY, {
+        ...previous,
+        semanticSearch: { ...previous.semanticSearch, enabled },
+      });
+    }
+    setSemanticSearchSaving(true);
+    try {
+      const result = await callAction<ServiceProvidersStatus>(
+        "manage-service-providers" as never,
+        { semanticSearch: enabled } as never,
+      );
+      queryClient.setQueryData(SERVICES_QUERY_KEY, result);
+      setSemanticSearchRetry(null);
+      toast.success(
+        t(
+          enabled
+            ? `${K}semanticSearchTurnedOn`
+            : `${K}semanticSearchTurnedOff`,
+        ),
+      );
+    } catch (cause) {
+      if (previous) queryClient.setQueryData(SERVICES_QUERY_KEY, previous);
+      // The server may have saved the setting before failing, so read it.
+      void queryClient.invalidateQueries({ queryKey: SERVICES_QUERY_KEY });
+      setSemanticSearchRetry(enabled);
+      toast.error(t(`${K}semanticSearchSaveFailed`), {
+        description: errorMessage(cause),
+      });
+    } finally {
+      setSemanticSearchSaving(false);
     }
   };
 
@@ -480,20 +542,24 @@ function InfrastructurePageContent({
         ? fileStorageProviderPreset(source.provider)
         : null;
     const text =
-      source.kind === "bucket"
-        ? t(`${K}storageBucket`, {
-            provider:
-              preset?.name ?? t("agentChat.settings.storage.providerOther"),
-            bucket: source.bucket,
-          })
-        : source.kind === "builder"
-          ? BUILDER_LABEL
-          : t(`${K}notSetUp`);
-    const description = storageBuilderGrantMissing
-      ? t(`${K}storageBuilderGrantMissing`)
-      : storageBuilderStatusUnknown
-        ? t(`${K}storageBuilderStatusUnknown`)
-        : rowDescription(text, t(`${K}useUploads`));
+      source.kind === "unknown"
+        ? t("agentChat.settings.storage.unreadable")
+        : source.kind === "bucket"
+          ? t(`${K}storageBucket`, {
+              provider:
+                preset?.name ?? t("agentChat.settings.storage.providerOther"),
+              bucket: source.bucket,
+            })
+          : source.kind === "builder"
+            ? BUILDER_LABEL
+            : t(`${K}notSetUp`);
+    const description = storageProviderStatusUnknown
+      ? t("agentChat.settings.storage.unreadable")
+      : storageBuilderGrantMissing
+        ? t(`${K}storageBuilderGrantMissing`)
+        : storageBuilderStatusUnknown
+          ? t(`${K}storageBuilderStatusUnknown`)
+          : rowDescription(text, t(`${K}useUploads`));
     const Icon = preset?.icon;
     return {
       icon:
@@ -506,20 +572,21 @@ function InfrastructurePageContent({
         ),
       status: source.kind === "none" ? tag(tags?.storage) : undefined,
       description,
-      control: storageBuilderStatusUnknown ? (
-        <div className="flex flex-wrap gap-2">
-          <RowButton onClick={() => void storage.refetch()}>
-            {t(`${K}retry`)}
-          </RowButton>
+      control:
+        storageBuilderStatusUnknown || storageProviderStatusUnknown ? (
+          <div className="flex flex-wrap gap-2">
+            <RowButton onClick={() => void storage.refetch()}>
+              {t(`${K}retry`)}
+            </RowButton>
+            <RowButton onClick={() => setStorageOpen(true)}>
+              {source.kind === "none" ? t(`${K}setUp`) : t(`${K}manage`)}
+            </RowButton>
+          </div>
+        ) : (
           <RowButton onClick={() => setStorageOpen(true)}>
-            {t(`${K}setUp`)}
+            {source.kind === "none" ? t(`${K}setUp`) : t(`${K}manage`)}
           </RowButton>
-        </div>
-      ) : (
-        <RowButton onClick={() => setStorageOpen(true)}>
-          {source.kind === "none" ? t(`${K}setUp`) : t(`${K}manage`)}
-        </RowButton>
-      ),
+        ),
     };
   })();
 
@@ -570,11 +637,91 @@ function InfrastructurePageContent({
     };
   };
 
+  // Services › Semantic search, under Embeddings, whose provider it uses.
+  const semanticSearchRow = () => {
+    if (!services.data) return failedRow(services.refetch);
+    const setting = services.data.semanticSearch;
+    if (!setting) {
+      return {
+        icon: <IconSearch aria-hidden />,
+        description: (
+          <span className="text-destructive">
+            {t(`${K}semanticSearchUnknown`)}
+          </span>
+        ),
+        control: (
+          <RowButton onClick={() => void services.refetch()}>
+            {t(`${K}retry`)}
+          </RowButton>
+        ),
+      };
+    }
+    return {
+      icon: <IconSearch aria-hidden />,
+      description: t(
+        setting.enabled ? `${K}semanticSearchOn` : `${K}semanticSearchOff`,
+      ),
+      control: (
+        <span className="flex items-center gap-2">
+          {semanticSearchRetry === setting.enabled &&
+          services.data.canManage &&
+          !semanticSearchSaving ? (
+            <RowButton onClick={() => void setSemanticSearch(setting.enabled)}>
+              {t(`${K}retry`)}
+            </RowButton>
+          ) : null}
+          <Switch
+            checked={setting.enabled}
+            disabled={!services.data.canManage || semanticSearchSaving}
+            aria-label={t(`${K}semanticSearch`)}
+            onCheckedChange={(checked) => void setSemanticSearch(checked)}
+          />
+        </span>
+      ),
+    };
+  };
+
   const openService: ServiceProviderServiceStatus | null =
     (serviceOpen &&
       services.data?.services.find((item) => item.service === serviceOpen)) ||
     null;
   const openServiceMeta = serviceOpen ? PROVIDER_SERVICES[serviceOpen] : null;
+  const builderProvidedServiceRow = (
+    id: string,
+    entry: ServiceRowMeta & { rowId: string },
+    builderOnly: boolean,
+  ) => (
+    <SettingsRow
+      key={id}
+      id={entry.rowId}
+      icon={
+        builderOnly && builderConnected ? (
+          <BrandLogo logoId="builder-cms" />
+        ) : (
+          <entry.icon aria-hidden />
+        )
+      }
+      label={t(entry.labelKey)}
+      status={
+        builderOnly && !builderConnected ? (
+          <Badge variant="outline" data-builder-only="">
+            {t(`${K}builderOnly`)}
+          </Badge>
+        ) : undefined
+      }
+      description={rowDescription(
+        builderOnly && builderConnected
+          ? BUILDER_LABEL
+          : t(`${K}availableWithBuilder`),
+        t(entry.whyKey),
+      )}
+      control={
+        recommendBuilder
+          ? connectBuilder("outline", t("agentChat.setup.connectBuilder"))
+          : undefined
+      }
+    />
+  );
 
   return (
     <div className="flex flex-col gap-8" data-infrastructure-settings="">
@@ -620,51 +767,34 @@ function InfrastructurePageContent({
               );
             case "provider":
               return hasOrg ? (
-                <SettingsRow
-                  key={service.id}
-                  id={service.id}
-                  label={t(PROVIDER_SERVICES[service.id].labelKey)}
-                  {...serviceRow(service.id)}
-                />
+                <Fragment key={service.id}>
+                  <SettingsRow
+                    id={service.id}
+                    label={t(PROVIDER_SERVICES[service.id].labelKey)}
+                    {...serviceRow(service.id)}
+                  />
+                  {service.id === "embeddings" ? (
+                    <SettingsRow
+                      id="semantic-search"
+                      label={t(`${K}semanticSearch`)}
+                      {...semanticSearchRow()}
+                    />
+                  ) : null}
+                </Fragment>
               ) : null;
             case "builder-only": {
-              const entry = BUILDER_ONLY_SERVICES[service.id];
-              return (
-                <SettingsRow
-                  key={service.id}
-                  id={entry.rowId}
-                  icon={
-                    builderConnected ? (
-                      <BrandLogo logoId="builder-cms" />
-                    ) : (
-                      <entry.icon aria-hidden />
-                    )
-                  }
-                  label={t(entry.labelKey)}
-                  status={
-                    builderConnected ? undefined : (
-                      <Badge variant="outline" data-builder-only="">
-                        {t(`${K}builderOnly`)}
-                      </Badge>
-                    )
-                  }
-                  description={rowDescription(
-                    builderConnected
-                      ? BUILDER_LABEL
-                      : t(`${K}availableWithBuilder`),
-                    t(entry.whyKey),
-                  )}
-                  control={
-                    recommendBuilder
-                      ? connectBuilder(
-                          "outline",
-                          t("agentChat.setup.connectBuilder"),
-                        )
-                      : undefined
-                  }
-                />
+              return builderProvidedServiceRow(
+                service.id,
+                BUILDER_ONLY_SERVICES[service.id],
+                true,
               );
             }
+            case "builder-included":
+              return builderProvidedServiceRow(
+                service.id,
+                BUILDER_INCLUDED_SERVICES[service.id],
+                false,
+              );
           }
         })}
       </SettingsGroup>
@@ -695,9 +825,11 @@ function InfrastructurePageContent({
                 {t(
                   storageBuilderGrantMissing
                     ? `${K}storageBuilderGrantMissing`
-                    : storageBuilderStatusUnknown
-                      ? `${K}storageBuilderStatusUnknown`
-                      : `${K}storageIntro`,
+                    : storageProviderStatusUnknown
+                      ? "agentChat.settings.storage.unreadable"
+                      : storageBuilderStatusUnknown
+                        ? `${K}storageBuilderStatusUnknown`
+                        : `${K}storageIntro`,
                 )}
               </DialogDescription>
             </DialogHeader>
@@ -740,7 +872,7 @@ function InfrastructurePageContent({
                 ) : null}
               </div>
             ) : null}
-            {storageBuilderStatusUnknown ? (
+            {storageBuilderStatusUnknown || storageProviderStatusUnknown ? (
               <Button
                 type="button"
                 variant="secondary"

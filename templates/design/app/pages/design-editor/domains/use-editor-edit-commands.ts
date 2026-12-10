@@ -1,13 +1,8 @@
-import type { MotionAnimationClip } from "@shared/motion-timeline";
-import {
-  copyLayerAnimation,
-  pasteLayerAnimation,
-} from "@shared/motion-timeline";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { toast } from "sonner";
 
-import { type MotionDockTrack } from "@/components/design/MotionDock";
+import { flipScale } from "@/components/design/edit-panel/transform-helpers";
 import { resolveScreenHeightMode } from "@/components/design/multi-screen/screen-height";
 import type {
   RuntimeLayerRenameRequest,
@@ -19,6 +14,7 @@ import {
   findCodeLayerSiblingOrder,
   preferredCodeLayerSelector,
 } from "../code-layer-state";
+import { toastLayoutMoveRefusal } from "../commands/align-selection";
 import { runChangeSelectedZIndex } from "../commands/change-selected-z-index";
 import { copyVisualProperties } from "../commands/copy-properties";
 import { releaseCrossScreenDropAdmission } from "../commands/cross-screen-element-drop";
@@ -36,7 +32,7 @@ import { runRedo } from "../commands/redo";
 import { runUndo } from "../commands/undo";
 import { applyDesignDataOperations } from "../data-operations";
 import { getDesignDataRecord } from "../design-data-geometry-utils";
-import { type UndoRedoOrderKind } from "../editor-state";
+import { designMetadataQueryKey } from "../design-query-key";
 import {
   type ContentHistoryChange,
   type FileDeletionRestoreClaim,
@@ -49,6 +45,7 @@ import {
 import {
   overviewNudgeTargetsElement,
   overviewSelectionTargetsElement,
+  selectionIncludesLockedLayer,
 } from "../selection-state";
 import { type DesignFile } from "../types";
 import type { EditorActiveScreenAndGeometry } from "./use-editor-active-screen-and-geometry";
@@ -137,7 +134,6 @@ export function useEditorEditCommands({
     latestClipboardMutationContentRef,
     clipboardPasteUndoStackRef,
     clipboardPasteRedoStackRef,
-    activeBreakpointWidthStateRef,
     undoManagerRef,
     contentUndoStackRef,
     contentRedoStackRef,
@@ -155,22 +151,21 @@ export function useEditorEditCommands({
     fileHistoryMutationPendingRef,
     historyOrderRef,
     redoOrderRef,
-    selectionUndoStackRef,
-    selectionRedoStackRef,
     clearRedoStacks,
     clearPendingHistoryDirections,
     syncUndoRedoState,
     recordLocalContentHistoryChangeFallback,
     flushPendingFileCreationHistoryEntries,
     discardPendingLiveStructureTransaction,
+    captureCurrentSelection,
   } = editorHistory;
   const {
     restoreSelectionSnapshot,
     resetGeometryCommitCoalescing,
     canEditDesign,
     canEditLiveScreens,
-    rawServerFilesByIdRef,
     historyFilesRef,
+    leaseSources,
     pendingLocalFileContentsRef,
     markPendingLocalFileContent,
     createFileMutation,
@@ -193,13 +188,11 @@ export function useEditorEditCommands({
     updateLiveScreenSnapshotContent,
   } = editorFilesAndSaving;
   const {
-    responsiveEditScopeRef,
     applyGeometryHistoryContentChangesRef,
     enqueueFrameGeometryDataSave,
     writeFrameGeometrySnapshot,
     handleGeometryCommit,
     activeFile,
-    activeBreakpointUpperBoundPx,
     activeCanvasSourceType,
   } = editorActiveScreenAndGeometry;
   const {
@@ -215,9 +208,6 @@ export function useEditorEditCommands({
   } = editorCanvasAndScreens;
   const {
     setContentRenderRevision,
-    motionTracks,
-    setMotionTracks,
-    selectedMotionTargetNodeId,
     canEditLiveScreen,
     replacePreviewContent,
     syncLiveScreenSnapshotPreview,
@@ -226,13 +216,13 @@ export function useEditorEditCommands({
   const {
     contentHistorySelectionAfterRef,
     suppressContentHistoryRef,
-    markMotionTracksDirty,
     applyLocalContentUpdate,
     applyFileContentUpdate,
   } = editorContentAndComponents;
   const { runtimeStructureInsertRevisionRef, selectionRevisionRef } =
     editorToolsAndVectors;
   const {
+    effectiveCodeLayerStateRef,
     selectedLayerTargetsRef,
     canEditActiveVisualScreen,
     applyLinkedComponentEdit,
@@ -245,7 +235,8 @@ export function useEditorEditCommands({
     pendingStructureRedoPreparedEditsRef,
     recordPendingLiveStructureEdit,
   } = editorScreenChangeHandlers;
-  const { handleDeleteSelection } = editorClipboard;
+  const { cancelPendingPastedMediaForHistoryReplay, handleDeleteSelection } =
+    editorClipboard;
   const {
     runtimeStructureDeleteRequest,
     setRuntimeStructureDeleteRequest,
@@ -253,6 +244,9 @@ export function useEditorEditCommands({
     setRuntimeStructureRollbackRequest,
     runtimeStructureRollbackRevisionRef,
     boardFrameGeometry,
+    getActiveFileSelectedNodeIds,
+    measureAlignSelection,
+    commitNodePositions,
   } = editorLayoutAndStructure;
 
   const [runtimeStructureMoveRequest, setRuntimeStructureMoveRequest] =
@@ -265,8 +259,6 @@ export function useEditorEditCommands({
     (RuntimeLayerRenameRequest & { screenId: string; layerId: string }) | null
   >(null);
   const [hasPropsClipboard, setHasPropsClipboard] = useState(false);
-  const copiedLayerAnimationRef = useRef<MotionAnimationClip | null>(null);
-  const [hasAnimationClipboard, setHasAnimationClipboard] = useState(false);
   const copiedStylePropsRef = useRef<Record<string, string> | null>(null);
   const handleRuntimeStructureRollbackResult = useCallback(
     (details: {
@@ -377,8 +369,10 @@ export function useEditorEditCommands({
             : current,
         );
         if (!rollbackIsComplete) {
-          toast.error(t("designEditor.toasts.layerMoveFailed"), {
-            duration: 4000,
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.layerMoveFailed"),
+            timeout: 4000,
           });
         }
         return;
@@ -388,8 +382,10 @@ export function useEditorEditCommands({
           runtimeStructurePendingTransactionRef,
           transactionId,
         );
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
         return;
       }
@@ -406,8 +402,10 @@ export function useEditorEditCommands({
         );
       }
       if (!rollbackIsComplete) {
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
       }
     },
@@ -518,8 +516,8 @@ export function useEditorEditCommands({
           deletedFileSnapshots: FileDeletionHistorySnapshot[],
         ) => void;
       },
-    ) =>
-      runDeleteFiles(
+    ) => {
+      return runDeleteFiles(
         {
           activeFile,
           canvasFrameGeometryById,
@@ -541,15 +539,13 @@ export function useEditorEditCommands({
           files,
           geometryRedoStackRef,
           geometryUndoStackRef,
-          historyOrderRef: historyOrderRef as React.RefObject<
-            UndoRedoOrderKind[]
-          >,
+          historyOrderRef,
           id,
           latestClipboardMutationContentRef,
           localContentRedoStackRef,
           localContentUndoStackRef,
           queryClient,
-          redoOrderRef: redoOrderRef as React.RefObject<UndoRedoOrderKind[]>,
+          redoOrderRef,
           selectionRevisionRef,
           overviewSelectedScreenIds,
           selectedElement,
@@ -564,7 +560,8 @@ export function useEditorEditCommands({
         },
         filesToDelete,
         options,
-      ),
+      );
+    },
     [
       activeFile,
       canvasFrameGeometryById,
@@ -581,39 +578,6 @@ export function useEditorEditCommands({
       writeFrameGeometrySnapshot,
     ],
   );
-  const handleDeleteInlineFile = useCallback(
-    async (fileId: string) => {
-      if (!canEditDesign) return;
-      if (fileHistoryMutationPendingRef.current) {
-        throw new Error(t("common.genericError"));
-      }
-      const queryKey = ["action", "get-design", { id }] as const;
-      let file =
-        files.find((candidate) => candidate.id === fileId) ??
-        rawServerFilesByIdRef.current.get(fileId) ??
-        historyFilesRef.current.find((candidate) => candidate.id === fileId);
-      if (!file) {
-        await queryClient.refetchQueries({ queryKey, exact: true });
-        const refreshed = queryClient.getQueryData<{
-          files?: DesignFile[];
-        }>(queryKey);
-        file = refreshed?.files?.find((candidate) => candidate.id === fileId);
-      }
-      if (!file) throw new Error(t("common.genericError"));
-
-      const targetFile = file;
-      let deleted = false;
-      await performDeleteFiles([targetFile], {
-        recordDeletionHistory: true,
-        onMutationSettled: (deletedFiles) => {
-          deleted = deletedFiles.some((candidate) => candidate.id === fileId);
-        },
-      });
-      if (!deleted) throw new Error(t("common.genericError"));
-    },
-    [canEditDesign, files, id, performDeleteFiles, queryClient, t],
-  );
-
   const handleOverviewNudgeSelection = useCallback(
     (targetScreenIds: string[]) =>
       !overviewNudgeTargetsElement({
@@ -642,12 +606,14 @@ export function useEditorEditCommands({
       const selectedFiles = files.filter(
         (file) => selectedIdSet.has(file.id) && overviewScreenIds.has(file.id),
       );
-      const explicitlySelectedFiles = selectedFiles.filter((file) =>
-        explicitOverviewScreenSelectionRef.current.includes(file.id),
+      const explicitlySelectedIds = selectedIds.filter(
+        (id) =>
+          overviewScreenIds.has(id) &&
+          explicitOverviewScreenSelectionRef.current.includes(id),
       );
       if (
         !explicitScreenDeletion &&
-        explicitlySelectedFiles.length === 0 &&
+        explicitlySelectedIds.length === 0 &&
         overviewSelectionTargetsElement({
           selectedElement,
           selectedLayerIds: selectedLayerIdsState,
@@ -657,37 +623,77 @@ export function useEditorEditCommands({
         handleDeleteSelection();
         return false;
       }
-      const filesToDelete =
-        explicitlySelectedFiles.length > 0
-          ? explicitlySelectedFiles
-          : selectedFiles;
-      if (!filesToDelete.length) return false;
-
+      const intendedIds =
+        explicitlySelectedIds.length > 0
+          ? explicitlySelectedIds
+          : selectedIds.filter((id) => overviewScreenIds.has(id));
+      if (!intendedIds.length) return false;
       const explicitScreenIds = explicitScreenDeletion
-        ? filesToDelete.map((file) => file.id)
-        : explicitlySelectedFiles.map((file) => file.id);
+        ? intendedIds
+        : explicitlySelectedIds;
       const selectionRevisionAtStart = selectionRevisionRef.current;
-      explicitOverviewScreenSelectionRef.current = [];
-      performDeleteFiles(filesToDelete, {
-        recordDeletionHistory: true,
-        onMutationSettled: (deletedFiles) => {
-          if (selectionRevisionRef.current !== selectionRevisionAtStart) return;
-          const deletedIds = new Set(deletedFiles.map((file) => file.id));
-          explicitOverviewScreenSelectionRef.current = explicitScreenIds.filter(
-            (fileId) => !deletedIds.has(fileId),
-          );
+      const deleteScreens = (filesToDelete: DesignFile[]) => {
+        explicitOverviewScreenSelectionRef.current = [];
+        void performDeleteFiles(filesToDelete, {
+          recordDeletionHistory: true,
+          onMutationSettled: (deletedFiles) => {
+            if (selectionRevisionRef.current !== selectionRevisionAtStart)
+              return;
+            const deletedIds = new Set(deletedFiles.map((file) => file.id));
+            explicitOverviewScreenSelectionRef.current =
+              explicitScreenIds.filter((fileId) => !deletedIds.has(fileId));
+          },
+        });
+      };
+      const unloadedIds = intendedIds.filter(
+        (id) => !selectedFiles.some((file) => file.id === id),
+      );
+      if (!unloadedIds.length) {
+        deleteScreens(
+          selectedFiles.filter((file) => intendedIds.includes(file.id)),
+        );
+        return false;
+      }
+      // Undo restores a deleted screen from its source, so load it first.
+      void leaseSources(unloadedIds).then(
+        (release) => {
+          try {
+            if (selectionRevisionRef.current !== selectionRevisionAtStart)
+              return;
+            const loaded = historyFilesRef.current.filter((file) =>
+              intendedIds.includes(file.id),
+            );
+            if (loaded.length !== intendedIds.length)
+              throw new Error("Screen source could not be loaded");
+            deleteScreens(loaded);
+          } catch {
+            toast.add({
+              type: "error",
+              title: t("designEditor.sourceLoadFailed"),
+            });
+          } finally {
+            release();
+          }
         },
-      });
+        () =>
+          toast.add({
+            type: "error",
+            title: t("designEditor.sourceLoadFailed"),
+          }),
+      );
       return false;
     },
     [
       canEditDesign,
       files,
+      historyFilesRef,
+      leaseSources,
       performDeleteFiles,
       handleDeleteSelection,
       overviewScreens,
       selectedElement,
       selectedLayerIdsState,
+      t,
     ],
   );
 
@@ -708,69 +714,31 @@ export function useEditorEditCommands({
     handleStylesChange(styles);
   }, [canEditActiveVisualScreen, handleStylesChange, selectedElement]);
 
-  const handleCopyAnimation = useCallback(() => {
-    if (!selectedMotionTargetNodeId) return;
-    const clip = copyLayerAnimation(motionTracks, selectedMotionTargetNodeId);
-    if (!clip) return;
-    copiedLayerAnimationRef.current = clip;
-    setHasAnimationClipboard(true);
-  }, [motionTracks, selectedMotionTargetNodeId]);
-
-  const handlePasteAnimation = useCallback(() => {
-    if (!canEditDesign) return;
-    const clip = copiedLayerAnimationRef.current;
-    if (!clip || !selectedMotionTargetNodeId) return;
-    const targetNodeId = selectedMotionTargetNodeId;
-    setMotionTracks(
-      (current) =>
-        pasteLayerAnimation(current, clip, targetNodeId) as MotionDockTrack[],
-    );
-    markMotionTracksDirty();
-  }, [canEditDesign, markMotionTracksDirty, selectedMotionTargetNodeId]);
-
-  const parseSelectionScaleValue = useCallback(
-    (value: string | undefined): [number, number] => {
-      const trimmed = (value ?? "").trim();
-      if (!trimmed || trimmed === "none") return [1, 1];
-      const parts = trimmed
-        .split(/\s+/)
-        .filter((token) => token !== "")
-        .map(Number);
-      const sx = Number.isFinite(parts[0]) ? parts[0]! : 1;
-      const sy = Number.isFinite(parts[1]) ? parts[1]! : sx;
-      return [sx, sy];
-    },
-    [],
-  );
-
   const handleFlipHorizontal = useCallback(() => {
     if (!canEditDesign || !selectedElement) return;
-    const [sx, sy] = parseSelectionScaleValue(
-      selectedElement.computedStyles.scale,
+    handleStyleChange(
+      "flipX",
+      flipScale(selectedElement.computedStyles.scale, "flipX"),
     );
-    handleStyleChange("scale", `${sx === -1 ? 1 : -1} ${sy}`);
-  }, [
-    canEditDesign,
-    handleStyleChange,
-    parseSelectionScaleValue,
-    selectedElement,
-  ]);
+  }, [canEditDesign, handleStyleChange, selectedElement]);
 
   const handleFlipVertical = useCallback(() => {
     if (!canEditDesign || !selectedElement) return;
-    const [sx, sy] = parseSelectionScaleValue(
-      selectedElement.computedStyles.scale,
+    handleStyleChange(
+      "flipY",
+      flipScale(selectedElement.computedStyles.scale, "flipY"),
     );
-    handleStyleChange("scale", `${sx} ${sy === -1 ? 1 : -1}`);
-  }, [
-    canEditDesign,
-    handleStyleChange,
-    parseSelectionScaleValue,
-    selectedElement,
-  ]);
+  }, [canEditDesign, handleStyleChange, selectedElement]);
 
   const changeSelectedZIndex = useCallback(
     (mode: "forward" | "front" | "backward" | "back") => {
+      if (
+        selectionIncludesLockedLayer(
+          selectedLayerIdsState,
+          effectiveCodeLayerStateRef.current.lockedIds,
+        )
+      )
+        return;
       if (!canEditDesign && selectedLayerIdsState.length === 1) {
         const selectedId = selectedLayerIdsState[0]!;
         const owner = codeLayerOwnerByNodeIdRef.current.get(selectedId);
@@ -810,12 +778,11 @@ export function useEditorEditCommands({
           return;
         }
       }
+      if (!activeFile && !selectedLayerIdsState.length) return;
       return runChangeSelectedZIndex(
         {
           activeFile,
           applyLinkedComponentEdit,
-          activeBreakpointUpperBoundPx,
-          activeBreakpointWidthStateRef,
           applyLocalContentUpdate,
           canEditDesign,
           codeLayerOwnerByNodeIdRef,
@@ -823,16 +790,26 @@ export function useEditorEditCommands({
           getFreshActiveContent,
           invalidateRenderedElementInfo,
           renderedElementInfoByLayerKeyRef,
+          resolveScreen: (fileId) => {
+            const file = files.find((candidate) => candidate.id === fileId);
+            if (!file) return undefined;
+            return {
+              file,
+              getContent: () => getScreenContent(fileId),
+              applyContent: (nextContent, options) =>
+                applyFileContentUpdate(fileId, nextContent, options),
+            };
+          },
           reportRefusal: (reason) =>
-            toast.error(
-              t(
+            toast.add({
+              type: "error",
+              title: t(
                 reason === "linked-component"
                   ? "designEditor.componentInstances.linkedEditScopeUnsupported"
                   : "designEditor.patchProof.selectorMissing",
               ),
-              { duration: 4000 },
-            ),
-          responsiveEditScopeRef,
+              timeout: 4000,
+            }),
           selectedElement,
           selectedLayerIdsState,
           setSelectedElement,
@@ -842,13 +819,15 @@ export function useEditorEditCommands({
     },
     [
       activeFile,
-      activeBreakpointUpperBoundPx,
       applyLinkedComponentEdit,
       applyLocalContentUpdate,
       canEditDesign,
       canEditLiveScreen,
       commitVisualStyles,
+      files,
       getFreshActiveContent,
+      getScreenContent,
+      applyFileContentUpdate,
       invalidateRenderedElementInfo,
       t,
       selectedElement,
@@ -908,8 +887,16 @@ export function useEditorEditCommands({
   }, [restoreSelectionChrome]);
 
   const handleNudgeSelection = useCallback(
-    (direction: "up" | "right" | "down" | "left", largeStep: boolean) =>
-      runNudgeSelection(
+    (direction: "up" | "right" | "down" | "left", largeStep: boolean) => {
+      if (!activeFile) return;
+      if (
+        selectionIncludesLockedLayer(
+          selectedLayerIdsState,
+          effectiveCodeLayerStateRef.current.lockedIds,
+        )
+      )
+        return;
+      return runNudgeSelection(
         {
           activeFile,
           applyLinkedComponentEdit,
@@ -924,8 +911,12 @@ export function useEditorEditCommands({
           editorPreferences,
           files,
           getFreshActiveContent,
+          getActiveFileSelectedNodeIds,
+          measureAlignSelection,
+          commitNodePositions,
           handleGeometryCommit,
           hideSelectionChromeForNudge,
+          refuseMove: (refusal) => toastLayoutMoveRefusal(t, refusal),
           overviewScreens,
           overviewSelectedScreenIds,
           selectedElement,
@@ -938,7 +929,8 @@ export function useEditorEditCommands({
         },
         direction,
         largeStep,
-      ),
+      );
+    },
     [
       activeCanvasSourceType,
       activeFile,
@@ -952,6 +944,9 @@ export function useEditorEditCommands({
       editorPreferences.nudge,
       files,
       getFreshActiveContent,
+      getActiveFileSelectedNodeIds,
+      measureAlignSelection,
+      commitNodePositions,
       handleGeometryCommit,
       hideSelectionChromeForNudge,
       liveScreenSnapshotsById,
@@ -961,6 +956,7 @@ export function useEditorEditCommands({
       runtimeLayerSnapshotsById,
       selectedElement,
       selectedLayerIdsState,
+      t,
     ],
   );
 
@@ -1003,10 +999,12 @@ export function useEditorEditCommands({
           locallyPinnedHeightIdsRef.current.delete(screenId);
         }
       }
-      queryClient.setQueryData(["action", "get-design", { id }], (old: any) =>
-        old && typeof old === "object"
-          ? { ...old, data: JSON.stringify(nextData) }
-          : old,
+      queryClient.setQueryData(
+        designMetadataQueryKey(id),
+        (old: Record<string, unknown> | undefined) =>
+          old && typeof old === "object"
+            ? { ...old, data: JSON.stringify(nextData) }
+            : old,
       );
       return enqueueFrameGeometryDataSave(operations, {
         restoreClaims: direction === "undo" ? restoreClaims : undefined,
@@ -1018,9 +1016,15 @@ export function useEditorEditCommands({
     for (const change of changes) {
       const content = direction === "undo" ? change.before : change.after;
       if (change.before === change.after) continue;
-      applyFileContentUpdate(change.fileId, content, {
+      const result = applyFileContentUpdate(change.fileId, content, {
         recordHistory: false,
       });
+      if (result.status === "accepted")
+        cancelPendingPastedMediaForHistoryReplay(
+          change.fileId,
+          direction === "undo" ? change.after : change.before,
+          content,
+        );
     }
     if (direction !== "commit") {
       applyDesignDataHistoryChanges(changes, direction);
@@ -1037,8 +1041,10 @@ export function useEditorEditCommands({
         applyGeometryHistoryContentChanges: (changes, direction) =>
           applyGeometryHistoryContentChangesRef.current(changes, direction),
         applyLocalContentUpdate,
+        cancelPendingPastedMediaForHistoryReplay,
         canEditDesign,
         allowPendingLiveEdits: canEditLiveScreens && !canEditDesign,
+        captureCurrentSelection,
         clipboardPasteRedoStackRef,
         clipboardPasteUndoStackRef,
         codeLayerOwnerByNodeIdRef,
@@ -1090,8 +1096,6 @@ export function useEditorEditCommands({
         requestPendingLiveNonStyleRevert,
         requestPendingVisualStyleRevert,
         restoreSelectionSnapshot,
-        selectionRedoStackRef,
-        selectionUndoStackRef,
         setActiveFileId,
         setContentRenderRevision,
         setHoveredElement,
@@ -1113,10 +1117,12 @@ export function useEditorEditCommands({
     [
       ydoc,
       activeFile,
+      captureCurrentSelection,
       applyFileContentUpdate,
       applyDesignDataHistoryChanges,
       applyGeometryHistoryContentChangesRef,
       applyLocalContentUpdate,
+      cancelPendingPastedMediaForHistoryReplay,
       canEditDesign,
       canEditLiveScreens,
       clearPendingHistoryDirections,
@@ -1153,6 +1159,7 @@ export function useEditorEditCommands({
       runRedo({
         activeEditorDragRef,
         activeFile,
+        cancelPendingPastedMediaForHistoryReplay,
         applyFileContentUpdate,
         applyDesignDataHistoryChanges,
         applyGeometryHistoryContentChanges: (changes, direction) =>
@@ -1219,8 +1226,6 @@ export function useEditorEditCommands({
         restoreSelectionSnapshot,
         runtimeStructureInsertRevisionRef,
         runtimeStructureMoveRevisionRef,
-        selectionRedoStackRef,
-        selectionUndoStackRef,
         setContentRenderRevision,
         setHoveredElement,
         setPendingLayerNameReplayRequest,
@@ -1296,17 +1301,13 @@ export function useEditorEditCommands({
     runtimeStructureMoveRevisionRef,
     setRuntimeLayerRenameRequest,
     hasPropsClipboard,
-    hasAnimationClipboard,
     handleRuntimeStructureRollbackResult,
     handleRuntimeLayerRenameApplied,
     runtimeLayerRenameForScreen,
-    handleDeleteInlineFile,
     handleOverviewNudgeSelection,
     handleDeleteOverviewSelection,
     handleCopyProps,
     handlePasteProps,
-    handleCopyAnimation,
-    handlePasteAnimation,
     handleFlipHorizontal,
     handleFlipVertical,
     changeSelectedZIndex,

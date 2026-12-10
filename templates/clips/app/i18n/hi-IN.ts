@@ -1,5 +1,29 @@
 const messages = {
+  composerSources: {
+    reference: "रिकॉर्डिंग का संदर्भ दें…",
+    group: "रिकॉर्डिंग",
+    authentication: "संदर्भ जोड़ने के लिए साइन इन करें।",
+    invalid: "भेजने से पहले एक मान्य संदर्भ चुनें।",
+    unavailable: "चुना गया संदर्भ अब उपलब्ध नहीं है। उसे हटाएँ या फिर से चुनें।",
+  },
   meetingAsk: { resizeOrDismissAnswers: "जवाबों का आकार बदलें या बंद करें" },
+  meetingBrowserConfirmation:
+    "Clips इस ब्राउज़र में माइक्रोफ़ोन गतिविधि देखता है, लेकिन यह नहीं पहचान सकता कि मीटिंग किस टैब में है।",
+  meetingReplacement: {
+    title: "मीटिंग नोट्स पर ध्यान देना ज़रूरी है",
+    description:
+      "पिछली मीटिंग के नोट्स सेव नहीं हो सके। यह मीटिंग शुरू करने से पहले उन्हें कॉपी करें।",
+    copyAndStart: "नोट्स कॉपी करके शुरू करें",
+    actionFailed: "मीटिंग की बहाली जारी नहीं हो सकी। फिर से कोशिश करें।",
+  },
+  quitRecovery: {
+    title: "Clips अभी मीटिंग को पूरा कर रहा है",
+    body: "Clips इस मीटिंग को रोककर सेव करना पूरा नहीं कर पाया है। अभी बंद करने पर सबसे नई ट्रांसक्रिप्ट खो सकती है।",
+    keepOpen: "Clips खुला रखें",
+    quitAnyway: "फिर भी बंद करें",
+    actionFailed:
+      "Clips बंद करने की रिकवरी स्थिति अपडेट नहीं कर सका। फिर से कोशिश करें।",
+  },
   lookbackContext: {
     includeLast: "पिछले शामिल करें",
     whatIsThis: "यह क्या है?",
@@ -215,7 +239,7 @@ const messages = {
     newFolder: "नया फ़ोल्डर",
     noSpaces: "अपनी टीम के Clips को एक जगह लाएँ",
     noSpacesAdminCta: "पहला स्पेस बनाने के लिए संगठन के एडमिन से कहें।",
-    desktopCta: "डेस्कटॉप ऐप पाएँ",
+    desktopCta: "Agent-Native डेस्कटॉप ऐप",
     desktopTitle: "Clips डेस्कटॉप ऐप पाएँ।",
     desktopBody: "मेनू बार, ग्लोबल शॉर्टकट और ऑटो-अपडेट से रिकॉर्ड करें।",
     expandSidebar: "साइडबार फैलाएँ",
@@ -284,6 +308,46 @@ const messages = {
     clipsRestoreFailed: "{{count}} क्लिप पुनर्स्थापित नहीं की जा सकीं",
     clipsPermanentlyDeleted: "{{count}} क्लिप स्थायी रूप से हटा दी गईं",
     clipsDeleteFailed: "{{count}} क्लिप हटाई नहीं जा सकीं",
+    deletedMediaPending: "वीडियो Clips से हटा दिया गया। हटाने की जाँच चल रही है।",
+    deletedMediaBlocked:
+      "वीडियो Clips से हटा दिया गया। फ़ाइलें हटाए जाने की पुष्टि नहीं हो सकी।",
+    deletedMediaRetained:
+      "रिकॉर्डिंग हटा दी गई। जिन मीडिया फ़ाइलों का अन्य रिकॉर्डिंग अब भी उपयोग करती हैं, उन्हें रखा गया।",
+    clipsDeletedMediaPending:
+      "Clips से हटाए गए वीडियो: {{count}}। हटाने की जाँच चल रही है।",
+    clipsDeletedMediaBlocked:
+      "Clips से हटाए गए वीडियो: {{count}}। फ़ाइलें हटाए जाने की पुष्टि नहीं हो सकी।",
+    clipsDeletedMediaRetained:
+      "हटाई गई रिकॉर्डिंग: {{count}}। जिन मीडिया फ़ाइलों का अन्य रिकॉर्डिंग अब भी उपयोग करती हैं, उन्हें रखा गया।",
+    deletedMediaFinalizing:
+      "वीडियो Clips से हटा दिया गया। स्टोरेज उपयोग का अपडेट दोबारा आज़माना होगा।",
+    clipsDeletedMediaFinalizing:
+      "Clips से हटाए गए वीडियो: {{count}}। स्टोरेज उपयोग का अपडेट दोबारा आज़माना होगा।",
+    mediaCleanupFinalizing: "स्टोरेज उपयोग का अपडेट दोबारा आज़माना होगा",
+    mediaCleanupFinalizingHelp:
+      "फ़ाइलें हटाने की जाँच पूरी हो गई है, लेकिन यह वीडियो अभी भी आपकी स्टोरेज सीमा में गिना जा सकता है। अपना कुल स्टोरेज अपडेट करने के लिए उपयोग अपडेट करने का फिर से प्रयास करें।",
+    mediaCleanupListLabel: "मीडिया हटाना",
+    mediaCleanupPending: "हटाने की जाँच जारी है",
+    mediaCleanupPendingHelp:
+      "Clips बैकग्राउंड में जाँच जारी रखता है। आप यह पेज छोड़ सकते हैं और अपडेट के लिए ट्रैश देख सकते हैं।",
+    mediaCleanupBlocked: "वीडियो फ़ाइलें हटाए जाने की पुष्टि नहीं हो सकी",
+    mediaCleanupBlockedHelp:
+      "स्टोर की गई वीडियो फ़ाइलें अभी भी मौजूद हो सकती हैं। हटाने का फिर से प्रयास करने पर एक और कोशिश शुरू होती है। आप यह पेज छोड़ सकते हैं और परिणाम के लिए ट्रैश देख सकते हैं।",
+    mediaCleanupReconnect:
+      "हटाई गई रिकॉर्डिंग की मीडिया फ़ाइलें हटाने के लिए स्टोरेज फिर से कनेक्ट करें",
+    mediaCleanupRetained:
+      "हटाई गई रिकॉर्डिंग की साझा मीडिया फ़ाइलें तब तक रखी जाती हैं जब तक अन्य रिकॉर्डिंग उनका उपयोग करती हैं",
+    mediaCleanupHelp: "अधिक जानकारी",
+    mediaCleanupRetryFiles: "हटाने की दोबारा कोशिश करें",
+    mediaCleanupRetryingFiles: "वीडियो फ़ाइलें हटाने की दोबारा कोशिश हो रही है",
+    mediaCleanupRetryUsage: "उपयोग अपडेट की दोबारा कोशिश करें",
+    mediaCleanupRetryingUsage: "स्टोरेज उपयोग अपडेट की दोबारा कोशिश हो रही है",
+    mediaCleanupRemoved: "मीडिया फ़ाइलें हटा दी गईं",
+    mediaCleanupUsageUpdated: "स्टोरेज उपयोग अपडेट हो गया",
+    mediaCleanupStillBlocked: "वीडियो फ़ाइलें हटाए जाने की पुष्टि अब भी नहीं हो सकी",
+    mediaCleanupStillFinalizing: "स्टोरेज उपयोग का अपडेट अब भी दोबारा आज़माना होगा",
+    mediaCleanupRetryFailed: "दोबारा कोशिश शुरू नहीं हो सकी। फिर से कोशिश करें।",
+    mediaCleanupLoadFailed: "मीडिया हटाने की स्थिति लोड नहीं हो सकी",
   },
   recordingRoute: {
     pageTitle: "क्लिप रिकॉर्डिंग · Clips",
@@ -300,6 +364,17 @@ const messages = {
     noAccess: "हो सकता है कि आपके पास इस क्लिप तक पहुंच न हो.",
     backToLibrary: "लाइब्रेरी पर वापस जाएँ",
     sharedWithYou: "आपके साथ साझा किया गया",
+    motionCaptureRequested: "मोशन कैप्चर का अनुरोध किया गया",
+    captureTrackReported: "ट्रैक ने {{fps}} fps रिपोर्ट किया",
+    captureRateMeasured: "मापा गया: {{fps}} fps",
+    captureRateUnverified: "फ़्रेम दर सत्यापित नहीं है",
+    captureMarkers: "कैप्चर मार्कर",
+    captureMarkerActionIntent: "कार्रवाई का इरादा",
+    captureMarkerObservedEndpoint: "देखा गया नतीजा",
+    captureMarkerNote: "नोट",
+    captureMarkerUnmapped: "मैप नहीं किया गया",
+    captureMarkerUncertainty: "±{{milliseconds}} मि॰से॰",
+    seekToCaptureMarker: "‘{{label}}’ पर जाएँ ({{timestamp}})",
     storageStillDisconnected: "संग्रहण अभी भी कनेक्ट नहीं है",
     finishBuilderOrS3:
       "Builder.io स्टोरेज इस्तेमाल करें या S3-संगत स्टोरेज कॉन्फ़िगर करें, फिर दोबारा कोशिश करें।",
@@ -319,6 +394,8 @@ const messages = {
     fillerCompleted: "भराव शब्द हटाना पूरा हुआ",
     workflowReady: "वर्कफ़्लो तैयार है",
     workflowFailed: "वर्कफ़्लो बनाना विफल रहा",
+    workflowCancelled: "वर्कफ़्लो बनाना रद्द किया गया",
+    workflowTimedOut: "वर्कफ़्लो बनाने का समय समाप्त हो गया",
     transcriptionCompleted: "प्रतिलेखन पूरा हुआ",
     transcriptNotReady: "प्रतिलेख अभी तैयार नहीं है",
     tryAfterTranscription: "प्रतिलेखन समाप्त होने के बाद पुनः प्रयास करें।",
@@ -332,6 +409,8 @@ const messages = {
     fillerQueued: "भराव शब्द हटाए जा रहे हैं…",
     silenceQueued: "मौन हटाया जा रहा है…",
     workflowQueued: "वर्कफ़्लो बनाया जा रहा है…",
+    workflowStillGenerating: "वर्कफ़्लो अभी भी बनाया जा रहा है…",
+    workflowTakingLonger: "इसमें सामान्य से अधिक समय लग रहा है…",
     pageTitle: "क्लिप रिकॉर्डिंग · Clips",
     loomMissingUrl: "इस Loom रिकॉर्डिंग में इसका स्रोत URL गायब है।",
     finalizeFailed: "अंतिम रूप देना विफल ({{status}})",
@@ -427,44 +506,13 @@ const messages = {
     passwordProtected: "यह क्लिप पासवर्ड से सुरक्षित है",
     linkExpired: "लिंक की अवधि समाप्त हो",
     linkExpiredMessage: "निर्माता ने इस शेयर लिंक पर एक समाप्ति तिथि निर्धारित की है।",
-    privateClip: "निजी क्लिप",
-    privateClipMessage:
-      "यह क्लिप निजी है। पहुंच का अनुरोध करें और मालिक को सूचित किया जाएगा।",
-    privateClipSignedOutMessage:
-      "यह क्लिप निजी है। पहुंच का अनुरोध करने के लिए साइन इन करें या अपना ईमेल दर्ज करें।",
-    requestAccess: "पहुंच का अनुरोध करें",
-    requestAccessDialogTitle: "पहुंच का अनुरोध करें",
-    requestAccessDialogDescription:
-      "चुनें कि क्लिप साझा करते समय मालिक आपकी पहचान कैसे करे।",
-    requestAccessSignIn: "साइन इन या साइन अप करें",
-    requestAccessOr: "या",
-    requestAccessEmailLabel: "ईमेल पता",
-    requestAccessEmailPlaceholder: "you@example.com",
-    requestAccessEmailHint:
-      "पहुंच मिलने के बाद क्लिप देखने के लिए इसी ईमेल से साइन इन करें।",
-    requestAccessWithEmail: "ईमेल से अनुरोध करें",
-    requestAccessEmailRequired: "मान्य ईमेल पता दर्ज करें।",
-    requestingAccess: "पहुंच का अनुरोध किया जा रहा है...",
-    accessRequested: "पहुंच का अनुरोध किया गया",
-    accessRequestSent: "क्लिप के मालिक को सूचित कर दिया गया है।",
-    accessRequestSentWithEmail:
-      "मालिक से यह क्लिप {{email}} के साथ साझा करने को कहा गया है।",
-    accessRequestFailed: "पहुंच का अनुरोध नहीं किया जा सका। फिर से कोशिश करें।",
-    accessApprovalTitle: "पहुंच दे दी गई",
-    accessApprovalAlreadyTitle: "पहुंच पहले से दी गई है",
-    accessApprovalMessage: "{{email}} अब इस क्लिप को देख सकते हैं।",
-    accessApprovalAlreadyMessage: "{{email}} के पास इस क्लिप की पहुंच पहले से है।",
-    accessApprovalErrorTitle: "पहुंच नहीं दी जा सकी",
-    accessApprovalInvalid: "यह पहुंच अनुरोध अमान्य या समाप्त हो चुका है।",
-    accessApprovalSignInTitle: "पहुंच देने के लिए साइन इन करें",
-    accessApprovalSignInMessage:
-      "इस अनुरोध को मंजूर करने के लिए क्लिप मालिक या एडमिन के रूप में साइन इन करें।",
-    accessApprovalOpenClip: "क्लिप खोलें",
-    accessApprovalSignIn: "साइन इन करें",
-    accessApprovalLoading: "पहुंच दी जा रही है...",
     clipUnavailable: "क्लिप अनुपलब्ध",
-    clipUnavailableMessage:
-      "यह रिकॉर्डिंग सार्वजनिक नहीं है, या लिंक अमान्य है. यदि यह आपकी क्लिप है, तो पहुंच जांचने के लिए साइन इन करें।",
+    clipUnavailableMessage: "यह क्लिप अभी नहीं दिखाई जा सकती।",
+    clipNoAccess: "आपके पास इस क्लिप का एक्सेस नहीं है",
+    clipMissing: "यह क्लिप मौजूद नहीं है",
+    clipInTrash: "यह क्लिप ट्रैश में है",
+    clipInTrashAskOwner: "मालिक से इसे पुनर्स्थापित करने के लिए कहें।",
+    goToLibrary: "मेरी लाइब्रेरी पर जाएँ",
     signIn: "साइन इन",
     somethingWentWrong: "कुछ गलत हो गया",
     pleaseTryAgain: "कृपया पुन: प्रयास करें।",
@@ -533,6 +581,8 @@ const messages = {
     them: "उन्हें",
     me: "मुझे",
     regeneratingNotes: "सारांश पुन: उत्पन्न कर रहे हैं",
+    notesAlreadyGenerating:
+      "सारांश पहले से बनाया जा रहा है। तैयार होने पर यह यहाँ दिखेगा।",
     meetingRemoved: "मीटिंग हटा दी गई",
     couldNotRemoveMeeting: "मीटिंग को हटाया नहीं जा सका",
     couldNotLoadMeeting: "इस मीटिंग को लोड नहीं किया जा सका.",
@@ -558,7 +608,19 @@ const messages = {
     desktopHint:
       "नोट्स शुरू करने के लिए, मेनू बार से Clips Desktop खोलें और Start Meeting Notes चुनें, या रिमाइंडर आने पर Start notes पर क्लिक करें। Clips माइक्रोफ़ोन और सिस्टम ऑडियो कैप्चर करके यहां ट्रांसक्रिप्ट लिखता है।",
     getDesktopApp: "डेस्कटॉप ऐप प्राप्त करें",
+    earlierAudioAdded_one: "आपके शुरू करने से पहले का {{count}} मिनट जोड़ा गया",
+    earlierAudioAdded_other: "आपके शुरू करने से पहले के {{count}} मिनट जोड़े गए",
+    earlierAudioUnreadable: "इस ट्रांसक्रिप्ट में पहले के ऑडियो की जाँच नहीं हो सकी",
+    removeEarlierAudioTitle: "पहले का ऑडियो हटाएँ?",
+    removeEarlierAudioDescription:
+      "इससे यह ट्रांसक्रिप्ट से हट जाएगा और सारांश, एक्शन आइटम और क्लिप का विवरण फिर से बनेंगे, भले ही वह विवरण आपने खुद लिखा हो। जनरेट किया गया शीर्षक भी फिर से बनेगा; आपका चुना हुआ शीर्षक बना रहेगा। सभी अध्याय भी हटा दिए जाएँगे।",
+    couldNotRemoveEarlierAudio: "पहले का ऑडियो नहीं हटाया जा सका",
     generateNotesFailed: "सारांश जनरेट नहीं किया जा सका. पुनः प्रयास करें।",
+    notesSetupTitle: "सारांश जनरेट करने के लिए Builder.io कनेक्ट करें",
+    notesSetupDescription:
+      "Clips आपके ट्रांसक्रिप्ट से सारांश और कार्य आइटम Builder.io के साथ लिखता है, जिसमें मुफ़्त क्रेडिट शामिल हैं।",
+    notesBuilderFailed:
+      "Builder.io कनेक्ट है, लेकिन उसने कोई सारांश नहीं लौटाया। पुनः प्रयास करें।",
     attendee_one: "{{count}} सहभागी",
     attendee_other: "{{count}} उपस्थितगण",
     joinCall: "कॉल में शामिल हों",
@@ -608,6 +670,10 @@ const messages = {
     noMatches: "कोई मेल नहीं।",
     noTranscript: "अभी तक कोई प्रतिलेख नहीं.",
     noTranscriptCaptured: "कोई प्रतिलेख कैप्चर नहीं किया गया.",
+    unreadableDescription:
+      "सहेजा गया प्रतिलेख खराब हो गया है। इसे फिर से बनाने पर क्लिप के ऑडियो से नया प्रतिलेख बनता है।",
+    partialTranscript:
+      "आंशिक प्रतिलेख: रिकॉर्डिंग कट गई थी, इसलिए कुछ हिस्सा गायब हो सकता है।",
     backupFailed:
       "कोई भी भाषण स्थानीय रूप से कैप्चर नहीं किया गया, और बैकअप ट्रांसक्रिप्शन समाप्त नहीं हुआ। पुनः प्रयास करें या माइक्रोफ़ोन और वाक् अनुमतियाँ जाँचें।",
     backupNotSetup:
@@ -652,6 +718,14 @@ const messages = {
     errorOutOfOrder: "पंक्ति {{line}}: यह समय पिछले समय से पहले का है।",
     errorPastEnd: "पंक्ति {{line}}: यह समय वीडियो के समाप्त होने के बाद का है।",
   },
+  transcriptHistory: {
+    title: "पिछले प्रतिलेख",
+    automatic: "स्वचालित",
+    restore: "पुनर्स्थापित करें",
+    restored: "प्रतिलेख पुनर्स्थापित किया गया",
+    restoreFailed: "प्रतिलेख पुनर्स्थापित नहीं किया जा सका",
+    undo: "पूर्ववत करें",
+  },
   thumbnailPicker: {
     failedCapture: "फ़्रेम कैप्चर करने में विफल",
     failedGif: "GIF उत्पन्न करने में विफल - छोटी रेंज का प्रयास करें",
@@ -679,6 +753,10 @@ const messages = {
     saveThumbnail: "थंबनेल सेव करें",
   },
   shareDialog: {
+    enterPassword: "पासवर्ड दर्ज करें",
+    showPassword: "पासवर्ड दिखाएं",
+    hidePassword: "पासवर्ड छिपाएं",
+    copyPassword: "पासवर्ड कॉपी करें",
     redactionsPendingTitle: "शेयर करने से पहले छिपाए गए हिस्सों को लागू करें",
     redactionsPendingBody:
       "लंबित छिपाए गए हिस्से: {{count}}. शेयर करने से पहले इन्हें एडिटर में लागू करें; वीडियो में अभी भी मूल सामग्री मौजूद है।",
@@ -704,7 +782,7 @@ const messages = {
     openInCodex: "Codex में खोलें",
     copyAgentPrompt: "एजेंट प्रॉम्प्ट कॉपी करें",
     agentPrompt:
-      "यह Clips एजेंट संदर्भ URL पढ़ें: {{agentContextUrl}}। apis.transcript से पूरा ट्रांसक्रिप्ट पढ़ें और recommendedFrames[].url (या atMs के साथ apis.frame.urlTemplate) को इमेज के रूप में प्राप्त करें। id और agent_access को जैसा दिया गया है वैसा ही रखें। हर त्रुटि पर JSON उत्तर में failureKind, error और nextStep देखें। यदि failureKind=access है, बताएं कि लिंक से पहुंच नहीं मिलती; निजी क्लिप के लिए मालिक से Clips Share मेनू में {{shareWithAgents}} चुनकर बनाया गया लिंक भेजने को कहें। यदि failureKind=media है और ट्रांसक्रिप्ट काम कर रहा है, बताएं कि सहेजा गया मीडिया प्राप्त नहीं हो सका; नया लिंक इसे ठीक नहीं करेगा। यदि failureKind=processing है, तो nextStep का पालन करें; इसका अर्थ यह नहीं कि क्लिप गायब है या लिंक अमान्य है। यदि failureKind=expired है, मालिक से Share मेनू में क्लिप की expiry बढ़ाने या हटाने, बदलाव सहेजने, फिर {{shareWithAgents}} चुनकर नया लिंक भेजने को कहें। बग रिपोर्ट में उपलब्ध होने पर browserDiagnostics भी देखें।",
+      "यह Clips एजेंट संदर्भ URL पढ़ें: {{agentContextUrl}}। apis.transcript से पूरा ट्रांसक्रिप्ट पढ़ें और recommendedFrames[].url (या atMs के साथ apis.frame.urlTemplate) को इमेज के रूप में प्राप्त करें। id और agent_access को जैसा दिया गया है वैसा ही रखें। हर त्रुटि पर JSON उत्तर में failureKind, error और nextStep देखें। यदि failureKind=access है, बताएं कि लिंक से पहुंच नहीं मिलती; निजी क्लिप के लिए मालिक से Clips Share मेनू में {{shareWithAgents}} चुनकर बनाया गया लिंक भेजने को कहें। यदि failureKind=media है और ट्रांसक्रिप्ट काम कर रहा है, बताएं कि सहेजा गया मीडिया प्राप्त नहीं हो सका; नया लिंक इसे ठीक नहीं करेगा। यदि failureKind=processing है, तो nextStep का पालन करें; इसका अर्थ यह नहीं कि क्लिप गायब है या लिंक अमान्य है। यदि failureKind=expired है, मालिक से Share मेनू में क्लिप की expiry बढ़ाने या हटाने, बदलाव सहेजने, फिर {{shareWithAgents}} चुनकर नया लिंक भेजने को कहें। बग रिपोर्ट में उपलब्ध होने पर browserDiagnostics भी देखें। यदि आप फ़्रेम URL को इमेज के रूप में नहीं खोल सकते, तो उपलब्ध होने पर इसी संदर्भ URL की रिकॉर्डिंग ID के साथ Clips का get-recording-frames टूल कॉल करें। यदि उपलब्ध नहीं है, तो उपयोगकर्ता को बताएं कि {{connectUrl}} पर Clips को कनेक्ट करने से आप फ़्रेम देख सकेंगे।",
     agentTokenDescription:
       "यह क्लिप सार्वजनिक नहीं है, इसलिए एजेंटों के लिए अस्थायी रीड-ओनली लिंक। 2 घंटे में समाप्त।",
     agentPublicDescription:
@@ -719,12 +797,16 @@ const messages = {
     chooseFile: "फ़ाइल चुनें",
     remove: "हटाएं",
     downloadMp4: "MP4 डाउनलोड करें",
-    embedsNeedPublic: "एंबेड को एक सार्वजनिक क्लिप की आवश्यकता है",
-    embedPublicDescription:
-      "यह क्लिप वर्तमान में {{visibility}} है। एंबेडेड आईफ्रेम गुमनाम रूप से लोड होते हैं, इसलिए दर्शकों के देखने के लिए क्लिप सार्वजनिक होनी चाहिए।",
-    makingPublic: "सार्वजनिक किया जा रहा है...",
-    makePublic: "सार्वजनिक करो",
     askOwnerPublic: "मालिक से इसे सार्वजनिक करने के लिए कहें.",
+    advanced: "उन्नत",
+    passwordSet: "पासवर्ड सेट है",
+    noPassword: "कोई पासवर्ड नहीं",
+    linkExpires: "लिंक की समाप्ति",
+    expiresOn: "{{date}} को समाप्त होगा",
+    neverExpires: "कभी समाप्त नहीं होता",
+    embedNeedsLinkAccess:
+      "एम्बेड किए गए प्लेयर बिना साइन इन के लोड होते हैं, इसलिए वे तभी चलते हैं जब लिंक वाला कोई भी व्यक्ति देख सकता है।",
+    changeGeneralAccess: "सामान्य एक्सेस बदलें",
     responsive: "प्रतिक्रियाशील (16:9)",
     fixedSize: "निश्चित आकार",
     embedIframeTitle: "Clips वीडियो",
@@ -840,35 +922,10 @@ const messages = {
     saved: "सहेजा गया",
   },
   downloadRoute: {
-    pageTitle: "Clips Desktop डाउनलोड करें",
-    description:
-      "सिस्टम ट्रे से अपनी स्क्रीन रिकॉर्ड करें। macOS, Windows और Linux के लिए ऑटो-अपडेटिंग डेस्कटॉप ऐप।",
-    macSublabel: "यूनिवर्सल (Apple Silicon + Intel)",
-    windowsSublabel: "64-बिट MSI इंस्टॉलर",
+    pageTitle: "Agent-Native डेस्कटॉप ऐप डाउनलोड करें",
     downloadFor: "{{platform}} के लिए डाउनलोड करें",
-    downloadStarted: "डाउनलोड शुरू हो गया",
-    downloadAgain: "काम नहीं किया? फिर से डाउनलोड करें",
-    alsoFor: "{{platform}} के लिए भी उपलब्ध है",
     backToLibrary: "लाइब्रेरी पर वापस जाएँ",
-    clipsDesktop: "Clips डाउनलोड करें",
-    stable: "स्थिर",
-    nightly: "Nightly",
-    allPlatforms: "सभी प्लेटफ़ॉर्म",
-    releaseChannel: "रिलीज़ चैनल",
-    switchToNightly: "Nightly बिल्ड पर जाएँ",
-    switchToStable: "स्थिर बिल्ड पर जाएँ",
-    retry: "फिर कोशिश करें",
-    mountError:
-      "Clips को इस वर्कस्पेस में अपना पाथ नहीं मिला। वर्कस्पेस एडमिन से ऐप के माउंट कॉन्फ़िगरेशन की जाँच करने को कहें।",
-    heroDescription:
-      "स्क्रीन, कैमरा और स्क्रीन + कैमरा के लिए एक मेनू-बार रिकॉर्डर। एक-क्लिक प्रारंभ, खींचने योग्य कैमरा बबल, रुकने पर तत्काल-शेयर लिंक।",
-    versionReleased: "संस्करण {{version}} - {{date}} जारी किया गया",
-    version: "संस्करण {{version}}",
-    manifestError: "रिलीज़ मेनिफ़ेस्ट लोड नहीं किया जा सका। फिर कोशिश करें।",
-    loadingRelease: "नवीनतम रिलीज़ लोड हो रहा है...",
     chromeTitle: "ब्राउज़र लॉग के लिए Chrome एक्सटेंशन",
-    chromeDescription:
-      "जब आप जिस टैब से लॉन्च करते हैं उससे रिकॉर्डिंग प्लस रिडक्टेड कंसोल और फ़ेच/एक्सएचआर डायग्नोस्टिक्स चाहते हैं तो एक्सटेंशन का उपयोग करें। डेस्कटॉप ऐप अभी भी सबसे आसान रोजमर्रा का रिकॉर्डर है।",
     installChrome: "Chrome एक्सटेंशन इंस्टॉल करें",
     chromePending: "Chrome Web Store URL लंबित",
   },
@@ -918,8 +975,8 @@ const messages = {
     labVideoEditingDescription: "नया वीडियो संपादक आज़माएँ।",
     labMeetings: "मीटिंग और ट्रांसक्रिप्शन",
     labMeetingsDescription: "स्वचालित मीटिंग कैप्चर और ट्रांसक्रिप्शन आज़माएँ।",
-    labWisprFlow: "वॉइस डिक्टेशन",
-    labWisprFlowDescription: "Clips Desktop में वॉइस डिक्टेशन दिखाएँ या छिपाएँ।",
+    labVoiceDictation: "वॉइस डिक्टेशन",
+    labVoiceDictationDescription: "Clips Desktop में वॉइस डिक्टेशन दिखाएँ या छिपाएँ।",
     labLookbackContext: "पहले का स्क्रीन समय शामिल करें",
     labLookbackContextDescription:
       "रिकॉर्डिंग से पहले के पाँच मिनट तक का स्क्रीन समय स्वचालित संदर्भ के रूप में जोड़ें।",
@@ -1039,6 +1096,7 @@ const messages = {
     visibilityDescription:
       "आपकी बनाई रिकॉर्डिंग पर लागू होती है। आप इसे किसी भी रिकॉर्डिंग पर बदल सकते हैं।",
     useOrgDefault: "{{org}} का डिफ़ॉल्ट इस्तेमाल करें ({{visibility}})",
+    enforceOrgDefault: "सदस्य अपना डिफ़ॉल्ट सेट नहीं कर सकते",
     useDefault: "डिफ़ॉल्ट इस्तेमाल करें ({{visibility}})",
     transcriptExport: "ट्रांसक्रिप्ट एक्सपोर्ट",
     logoDescription: "शेयर ईमेल और सार्वजनिक क्लिप पेजों पर दिखता है।",
@@ -1053,6 +1111,10 @@ const messages = {
     reconnect: "फिर से कनेक्ट करें",
     connectedAs: "{{account}} के रूप में कनेक्टेड",
     needsReconnect: "{{account}} को फिर से कनेक्ट करना होगा।",
+    calendarsDescription: "Clips उन कैलेंडर की मीटिंग दिखाता है जिन्हें आप चालू करते हैं।",
+    mainCalendar: "मुख्य कैलेंडर",
+    showCalendar: "{{calendar}} की मीटिंग दिखाएँ",
+    calendarsLoadFailed: "इस खाते के कैलेंडर लोड नहीं हो सके।",
     disconnectFailed: "कैलेंडर डिस्कनेक्ट नहीं हो सका।",
     disconnectCalendarDescription:
       "Clips {{account}} से आने वाली मीटिंग सिंक करना बंद कर देगा।",
@@ -1156,6 +1218,41 @@ const messages = {
     trackInDashboard: "डैशबोर्ड में ट्रैक करें",
     chooseDashboardAction: "डैशबोर्ड चुनें",
   },
+  libraryFilters: {
+    source: "स्रोत",
+    sourceShort: "स्रोत",
+    sourceClips: "Clips में रिकॉर्ड की गई",
+    sourceContent: "Content पेज से अपलोड की गई",
+    sourceAll: "कहीं से भी",
+    madeBy: "किसने बनाई",
+    madeByPerson: "किसी व्यक्ति ने",
+    madeByAgent: "किसी एजेंट ने",
+    created: "बनाने की तारीख",
+    sharing: "शेयरिंग",
+    sharingPrivate: "निजी",
+    sharingOrg: "संगठन",
+    sharingPublic: "सार्वजनिक",
+    sharingShared: "किसी के साथ शेयर की गई",
+    sharingNotShared: "किसी के साथ शेयर नहीं की गई",
+    length: "अवधि",
+    lengthUnder1m: "1 मिनट से कम",
+    length1To5m: "1 से 5 मिनट",
+    length5To20m: "5 से 20 मिनट",
+    lengthOver20m: "20 मिनट से ज़्यादा",
+    tag: "टैग",
+    tagOne: "टैग",
+    tagOther: "टैग",
+    transcript: "ट्रांसक्रिप्ट",
+    transcriptYes: "ट्रांसक्रिप्ट है",
+    transcriptNo: "कोई ट्रांसक्रिप्ट नहीं",
+    matchCount_one: "{{count}} क्लिप मेल खाती है",
+    matchCount_other: "{{count}} क्लिप मेल खाती हैं",
+    showingWhere: "वे क्लिप दिख रही हैं जहाँ",
+    emptyTitle: "इन फ़िल्टर से कोई क्लिप मेल नहीं खाती",
+    emptyBody: "और क्लिप देखने के लिए फ़िल्टर बदलें या हटाएँ।",
+    showAll: "कहीं से भी आई क्लिप दिखाएँ",
+    clear: "फ़िल्टर हटाएँ",
+  },
   libraryGrid: {
     spaceRoot: "स्पेस रूट",
     libraryRoot: "लाइब्रेरी रूट",
@@ -1209,6 +1306,8 @@ const messages = {
     connectStorage:
       "रिकॉर्डिंग जोड़ने से पहले Builder.io स्टोरेज (मुफ्त स्टोरेज और AI) या S3-संगत स्टोरेज इस्तेमाल करें।",
     created: "सिली हुई रिकॉर्डिंग बनाई गई",
+    timeout:
+      "रिकॉर्डिंग जोड़ने का समय समाप्त हो गया। छोटी रिकॉर्डिंग चुनें या फिर से कोशिश करें।",
     failed: "रिकॉर्डिंग जोड़ने में विफल",
     noOtherRecordings: "कोई अन्य रिकॉर्डिंग उपलब्ध नहीं।",
     combineOrder: "जोड़ने का क्रम",
@@ -1272,6 +1371,21 @@ const messages = {
     unresolve: "फिर से खोलें",
     delete: "हटाएँ",
     moreActions: "{{author}} की टिप्पणी के लिए और कार्रवाइयाँ",
+    addEmoji: "इमोजी जोड़ें",
+    mention: "किसी को मेंशन करें",
+    noMatchingMembers: "कोई मेल खाता संगठन सदस्य नहीं मिला।",
+    format: {
+      toolbar: "फ़ॉर्मैटिंग",
+      bold: "बोल्ड",
+      italic: "इटैलिक",
+      strike: "स्ट्राइकथ्रू",
+      code: "कोड",
+      link: "लिंक",
+      linkField: "लिंक का पता",
+      linkPlaceholder: "लिंक पेस्ट करें",
+      applyLink: "लिंक लागू करें",
+      removeLink: "लिंक हटाएँ",
+    },
   },
   shareMeeting: {
     pageTitle: "मीटिंग नोट्स · Clips",
@@ -1285,12 +1399,13 @@ const messages = {
     actionItems: "कार्य आइटम",
     sharedContent: "साझा की गई सामग्री",
     summaryIncluded: "सारांश, मुख्य बिंदु और कार्य आइटम",
-    includeTranscript: "पूरी ट्रांसक्रिप्ट शामिल करें",
-    includeTranscriptDescription:
-      "इस मीटिंग का एक्सेस रखने वाला कोई भी व्यक्ति पूरी ट्रांसक्रिप्ट पढ़ सकता है।",
     transcriptUnavailable: "ट्रांसक्रिप्ट अभी तैयार नहीं है।",
-    agentLinkDescription:
-      "यह अस्थायी लिंक एजेंट को इन मीटिंग नोट्स को सार्वजनिक किए बिना पढ़ने देता है। यह दो घंटे बाद समाप्त हो जाता है।",
+    transcriptOnShareLink: "शेयर लिंक पर ट्रांसक्रिप्ट",
+    transcriptOnShareLinkDescription:
+      "आपके आमंत्रित लोग Clips में हमेशा ट्रांसक्रिप्ट देखते हैं।",
+    linkShowsTranscript: "लिंक में ट्रांसक्रिप्ट शामिल है",
+    linkShowsNotesOnly: "लिंक केवल नोट्स दिखाता है",
+    copyAgentLink: "एजेंट लिंक कॉपी करें",
     transcript: "ट्रांसक्रिप्ट",
     copyTranscript: "ट्रांसक्रिप्ट कॉपी करें",
     transcriptCopied: "ट्रांसक्रिप्ट कॉपी हो गई",
@@ -1341,6 +1456,15 @@ const messages = {
     playClip: "क्लिप चलाएं",
     unsupportedFormat:
       "यह ब्राउज़र यह वीडियो नहीं चला सकता। कृपया लिंक को Chrome, Edge या Firefox में खोलकर देखें।",
+    youtubeLoading: "YouTube प्लेयर लोड हो रहा है",
+    youtubeUnavailable: "यह YouTube वीडियो निजी है या हटा दिया गया है।",
+    youtubeEmbedBlocked:
+      "इस वीडियो के मालिक ने इसे YouTube के बाहर चलाने की अनुमति नहीं दी है।",
+    youtubeInvalid: "यह YouTube लिंक किसी चलाने योग्य वीडियो का नहीं है।",
+    youtubePlaybackFailed: "YouTube इस वीडियो को यहाँ नहीं चला सका।",
+    youtubeApiUnavailable:
+      "YouTube प्लेयर लोड नहीं हुआ। अपना कनेक्शन या कंटेंट ब्लॉकर जाँचें, फिर पेज रीलोड करें।",
+    watchOnYouTube: "YouTube पर देखें",
   },
   searchBar: {
     placeholder: "रिकॉर्डिंग खोजें…",
@@ -1403,6 +1527,7 @@ const messages = {
   transcriptBubbles: {
     listening: "सुन रहा है…",
     noTranscript: "अभी कोई ट्रांसक्रिप्ट नहीं।",
+    unreadable: "यह ट्रांसक्रिप्ट पढ़ी नहीं जा सकी।",
     liveTranscriptDescription: "नोट्स शुरू होने पर लाइव ट्रांसक्रिप्ट यहां दिखाई देगी।",
     me: "मैं",
     them: "वे",
@@ -1558,6 +1683,9 @@ const messages = {
     disconnected: "माइक्रोफ़ोन डिस्कनेक्ट हो गया।",
   },
   storageSetup: {
+    builderStorageOffer:
+      "Builder.io के मुफ़्त प्लान में वीडियो स्टोरेज शामिल है, जिसे एक क्लिक में सेट अप किया जा सकता है।",
+    customKeys: "कस्टम कुंजियाँ",
     builderConnectPopupError:
       "Builder.io नहीं खुल सका। अगर यह ऐप किसी चैट में एम्बेड है, तो इसे ब्राउज़र टैब में खोलें; अन्यथा फिर कोशिश करें।",
     builderConnectError:
@@ -1577,8 +1705,7 @@ const messages = {
     builderTimeout: "पुष्टि नहीं हो सकी कि Builder.io स्टोरेज तैयार है। फिर कोशिश करें।",
     builderConnected: "Builder.io कनेक्ट है",
     waitingForBuilder: "Builder की प्रतीक्षा...",
-    description:
-      "रिकॉर्ड किए गए वीडियो को Builder.io या S3-संगत स्टोरेज में सहेजें। Builder.io में मुफ़्त होस्टिंग और AI क्रेडिट शामिल हैं।",
+    description: "चुनें कि रिकॉर्ड किए गए वीडियो कहाँ सहेजने हैं।",
     createBuilderAccount: "Builder.io इस्तेमाल करें",
     signInWithBuilderAccount: "Builder.io खाते से साइन इन करें",
     free: "मुफ्त",
@@ -1594,27 +1721,42 @@ const messages = {
     chromeDescription: "Chrome एक्सटेंशन से ब्राउज़र टैब कैप्चर करें।",
     chromePendingDescription:
       "Browser logs option is ready, pending the Chrome Web Store URL. (स्थानीयकृत)",
-    desktopTitle: "Desktop app (स्थानीयकृत)",
-    desktopDescription: "ग्लोबल शॉर्टकट और सिस्टम ऑडियो के साथ रिकॉर्ड करें।",
+    desktopTitle: "Agent-Native डेस्कटॉप ऐप",
     openDesktopApp: "Open desktop app (स्थानीयकृत)",
   },
   editableTitle: {
-    untitled: "Untitled Clip (स्थानीयकृत)",
+    untitled: "शीर्षक रहित क्लिप",
     renameFailed: "Failed to rename clip (स्थानीयकृत)",
     emptyTitle: "Title cannot be empty (स्थानीयकृत)",
-    generatingTitle: "Generating title (स्थानीयकृत)",
+    generatingTitle: "शीर्षक उत्पन्न करना",
     placeholder: "Clip title (स्थानीयकृत)",
     editLabel: "Edit clip title (स्थानीयकृत)",
   },
+  chapterList: {
+    add: "अध्याय जोड़ें",
+    editLabel: "अध्याय संपादित करें",
+    placeholder: "0:00 परिचय\n1:30 अगला भाग",
+    errorLineShape:
+      'पंक्ति {{line}}: पहले समय, फिर शीर्षक लिखें, जैसे "0:48 नोट की तारीखें सहेजी गईं"।',
+    errorBadTime: 'पंक्ति {{line}}: "{{value}}" 0:48 जैसा समय नहीं है।',
+    errorDuplicate: "पंक्ति {{line}}: {{value}} पर पहले से एक अध्याय है।",
+    errorPastEnd: "पंक्ति {{line}}: {{value}} क्लिप के अंत के बाद है।",
+    changedWhileEditing:
+      "आपके संपादन के दौरान अध्याय बदल गए। अपनी पंक्तियाँ जाँचें, फिर बदलने के लिए दोबारा सहेजें।",
+  },
   chapters: {
-    title: "Chapters (स्थानीयकृत)",
-    addHere: "Add here (स्थानीयकृत)",
-    empty: "No chapters yet. (स्थानीयकृत)",
-    remove: "Remove chapter (स्थानीयकृत)",
-    saveFailed: "Failed to save chapters (स्थानीयकृत)",
-    duplicateAtPoint: "A chapter already exists at this point (स्थानीयकृत)",
-    defaultTitle: "Chapter {{count}} (स्थानीयकृत)",
-    seekTo: "Seek to {{time}} (स्थानीयकृत)",
+    title: "अध्याय",
+    addHere: "यहाँ जोड़ें",
+    empty: "अभी कोई अध्याय नहीं है।",
+    remove: "अध्याय हटाएँ",
+    saveFailed: "अध्याय सहेजे नहीं जा सके",
+    changedElsewhere:
+      "अध्याय कहीं और बदल दिए गए, इसलिए आपका पिछला बदलाव सहेजा नहीं गया।",
+    unreadable:
+      "कुछ सहेजे गए अध्याय पढ़े नहीं जा सकते, इसलिए यहाँ बदलाव सहेजे नहीं जा सकते। एजेंट से अध्याय बदलने को कहें।",
+    duplicateAtPoint: "इस बिंदु पर पहले से एक अध्याय है",
+    defaultTitle: "अध्याय {{count}}",
+    seekTo: "{{time}} पर जाएँ",
   },
   editorToolbar: {
     undoTooltip: "Undo (Cmd/Ctrl+Z) (स्थानीयकृत)",
@@ -1722,6 +1864,7 @@ const messages = {
       "Fix camera access or switch to Screen mode before recording. (स्थानीयकृत)",
     captureSource: "Capture source (स्थानीयकृत)",
     selectedSurface: "{{surface}} selected (स्थानीयकृत)",
+    captureFrameRate: "कैप्चर फ़्रेम दर",
     change: "Change (स्थानीयकृत)",
     audioAndCamera: "Audio & camera (स्थानीयकृत)",
     audio: "Audio (स्थानीयकृत)",
@@ -1742,7 +1885,7 @@ const messages = {
     unmuteMicrophone: "माइक चालू करें",
     uploadVideo: "Upload video (स्थानीयकृत)",
     takeScreenshot: "स्क्रीनशॉट लें",
-    importLoom: "Import Loom (स्थानीयकृत)",
+    importLoom: "वीडियो आयात करें",
     importing: "Importing... (स्थानीयकृत)",
     import: "Import (स्थानीयकृत)",
     recordNew: "नई रिकॉर्डिंग",
@@ -1866,6 +2009,7 @@ const messages = {
   recordRoute: {
     freeClipsLeft_one: "{{count}} मुफ़्त क्लिप बाकी",
     freeClipsLeft_other: "{{count}} मुफ़्त क्लिप बाकी",
+    activateBuilder: "Builder.io सक्रिय करें",
     hostedClipsExhaustedTitle:
       "रिकॉर्डिंग जारी रखने के लिए Builder.io को मुफ़्त में कनेक्ट करें",
     hostedClipsExhaustedDescription:
@@ -1879,6 +2023,10 @@ const messages = {
     uploadFailedAtChunk:
       "Upload failed at chunk {{chunk}}/{{total}}: {{message}} (स्थानीयकृत)",
     couldNotStartRecording: "Could not start recording (स्थानीयकृत)",
+    intakeStorageUnavailable:
+      "इस लिंक से रिकॉर्ड करने से पहले इसके मालिक को वीडियो स्टोरेज कनेक्ट करना होगा। उनसे स्टोरेज कनेक्ट करने को कहें, फिर दोबारा कोशिश करें।",
+    streamingStorageUnavailable:
+      "मौजूदा स्टोरेज Clips के लिए ज़रूरी resumable upload का समर्थन नहीं करता। संगत प्रदाता सेट करें या workspace के owner या admin से ऐसा करने को कहें, फिर नई रिकॉर्डिंग शुरू करें।",
     couldNotStartRecorder: "Could not start recorder (स्थानीयकृत)",
     openSettings: "Open settings (स्थानीयकृत)",
     openedRecorderInNewTab: "Opened recorder in a new tab (स्थानीयकृत)",
@@ -1889,6 +2037,8 @@ const messages = {
       "Storage needed to finish Loom import (स्थानीयकृत)",
     loomImported: "Loom imported (स्थानीयकृत)",
     couldNotImportLoom: "उस Loom को आयात नहीं किया जा सका।",
+    youtubeImported: "YouTube वीडियो जोड़ा गया",
+    couldNotImportVideo: "उस वीडियो को आयात नहीं किया जा सका।",
     recordingReadyToUpload: "Recording is ready to upload (स्थानीयकृत)",
     recordingSaved: "Recording saved (स्थानीयकृत)",
     linkCopied: "लिंक कॉपी हो गया",
@@ -1910,6 +2060,8 @@ const messages = {
     sessionExpired: "Session expired (स्थानीयकृत)",
     sessionExpiredDescription:
       "Your login session has expired. Log in again to start recording. (स्थानीयकृत)",
+    accountMismatch:
+      "रिकॉर्डिंग की तैयारी शुरू होने के बाद आपका साइन-इन खाता बदल गया। जिस खाते से आपने शुरुआत की थी, उस पर वापस जाएँ और फिर कोशिश करें।",
     logIn: "Log in (स्थानीयकृत)",
     betterInDesktop: "Better in the desktop app (स्थानीयकृत)",
     desktopAppDescription:
@@ -1923,8 +2075,8 @@ const messages = {
     openRecorderInTab: "Open recorder in tab (स्थानीयकृत)",
     retryUpload: "अपलोड फिर से आज़माएँ",
     tryAgain: "फिर से कोशिश करें",
-    storageConnectedReopeningRecorder:
-      "स्टोरेज कनेक्ट हो गया। रिकॉर्डर फिर से खोला जा रहा है...",
+    storageConnectedRecorderReady:
+      "स्टोरेज कनेक्ट हो गया। तैयार होने पर नई रिकॉर्डिंग शुरू करें।",
     connectStorageToFinish:
       "अगली स्क्रीन पर Builder.io स्टोरेज (मुफ्त स्टोरेज और AI) इस्तेमाल करें या S3-संगत स्टोरेज कॉन्फ़िगर करें। Clips सेव पूरा करेगा।",
     connectStorageToRetryLoom:
@@ -1989,12 +2141,12 @@ const messages = {
       "यह रिकॉर्डिंग अभी प्रोसेस हो रही है, इसलिए Clips ने आपकी कॉपी यहाँ रखी है। इंतज़ार करें या इसे फिर से अपलोड करें।",
   },
   importRoute: {
-    pageTitle: "Loom आयात करें — Clips",
-    title: "Loom आयात करें",
+    pageTitle: "वीडियो आयात करें — Clips",
+    title: "वीडियो आयात करें",
     urlPlaceholder: "https://www.loom.com/share/...",
     cta: "आयात करें",
     helperText:
-      "यह Loom के साथ बहुत अच्छे से काम करता है। आप किसी भी अन्य स्क्रीन रिकॉर्डिंग या वीडियो फ़ाइल का लिंक भी पेस्ट कर सकते हैं।",
+      "यह Loom और YouTube के साथ बहुत अच्छे से काम करता है। आप किसी भी अन्य स्क्रीन रिकॉर्डिंग या वीडियो फ़ाइल का लिंक भी पेस्ट कर सकते हैं।",
     stageFetching: "आपका वीडियो लाया जा रहा है…",
     stageUploading: "मूल फ़ुटेज अपलोड हो रहा है…",
     stageTranscript: "बोली और स्क्रीन के दृश्य को एजेंट-पठनीय बनाया जा रहा है…",
@@ -2040,6 +2192,38 @@ const messages = {
     copy: "कॉपी करें",
     copied: "कॉपी हो गया",
     copyFailed: "कॉपी नहीं हो सका",
+    flowStarting: "डिक्टेशन शुरू हो रहा है…",
+    flowFinalizing: "डिक्टेशन पूरा हो रहा है…",
+    flowBusy: "पिछला डिक्टेशन पूरा किया जा रहा है…",
+    flowTranscribing: "आवाज़ को टेक्स्ट में बदला जा रहा है…",
+    flowCleaning: "टेक्स्ट साफ़ किया जा रहा है…",
+    flowPasting: "टेक्स्ट पेस्ट हो रहा है…",
+    flowSavingHistory: "इतिहास में सेव हो रहा है…",
+    flowPasted: "पेस्ट हो गया",
+    flowCopied: "क्लिपबोर्ड पर कॉपी हो गया",
+    flowPastedHistoryFailed: "पेस्ट हो गया, लेकिन इतिहास में सेव नहीं हुआ",
+    flowCopiedHistoryFailed: "कॉपी हो गया, लेकिन इतिहास में सेव नहीं हुआ",
+    flowHistoryNotSaved: "डिक्टेशन इतिहास में सेव नहीं हुआ",
+    flowPermissionFailed: "माइक्रोफ़ोन की अनुमति बंद है",
+    flowMicrophoneUnavailable: "माइक्रोफ़ोन उपलब्ध नहीं है",
+    flowProviderFailed: "आवाज़ को टेक्स्ट में नहीं बदला जा सका",
+    flowMeetingCaptureActive: "डिक्टेशन शुरू करने से पहले मीटिंग रिकॉर्डिंग रोकें",
+    flowPasteFailed: "ट्रांसक्रिप्ट पेस्ट नहीं हो सका",
+    flowCancelled: "डिक्टेशन रद्द किया गया",
+    flowRetryHistory: "इतिहास सेव करने की फिर कोशिश करें",
+    flowDismiss: "बंद करें",
+    flowTranscriptRecovery: "ट्रांसक्रिप्ट रिकवरी",
+    flowOriginalTranscript: "मूल ट्रांसक्रिप्ट दिखाएँ",
+    flowCleanupSkipped: "टेक्स्ट की सफ़ाई छोड़ी गई; मूल टेक्स्ट रखा गया",
+    flowBacktrackSkipped: "टेक्स्ट संपादन छोड़ा गया; पहचाना गया टेक्स्ट रखा गया",
+    flowAppleSpeechParakeetMissing: "Apple Speech · Parakeet डाउनलोड नहीं हुआ",
+    flowAppleSpeechParakeetDownloading:
+      "Apple Speech · Parakeet डाउनलोड हो रहा है",
+    flowAppleSpeechParakeetLoading: "Apple Speech · Parakeet लोड हो रहा है",
+    flowAppleSpeechParakeetBusy: "Apple Speech · Parakeet व्यस्त है",
+    flowAppleSpeechParakeetFailed: "Apple Speech · Parakeet लोड नहीं हो सका",
+    flowCancelDictation: "डिक्टेशन रद्द करें",
+    flowCopying: "ट्रांसक्रिप्ट कॉपी हो रहा है…",
     aiProcessed: "AI द्वारा प्रोसेस किया गया",
     aiCleaned: "AI से साफ़ किया गया",
     original: "मूल",
@@ -2172,6 +2356,7 @@ const messages = {
     goHome: "होम पर जाएं",
     testMic: "माइक टेस्ट करें",
     archivePageTitle: "आर्काइव · Clips",
+    openContentPage: "पेज खोलें",
     insightsPageTitle: "इनसाइट्स · Clips",
     folderPageTitle: "फ़ोल्डर · Clips",
     spacePageTitle: "स्पेस · Clips",

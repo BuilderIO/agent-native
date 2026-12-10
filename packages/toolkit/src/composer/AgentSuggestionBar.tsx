@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -7,8 +8,12 @@ import {
   type ReactNode,
 } from "react";
 
-import { Button } from "../ui/button.js";
-import { Skeleton } from "../ui/skeleton.js";
+import {
+  normalizeHomeSuggestionRole,
+  type HomeSuggestionClick,
+} from "../app-shell/home-suggestions.js";
+import { Button } from "../ui/base-ui/button.js";
+import { Skeleton } from "../ui/base-ui/skeleton.js";
 import { cn } from "../utils.js";
 
 const useBrowserLayoutEffect =
@@ -27,12 +32,28 @@ export type AgentSuggestionInput = string | AgentSuggestionItem;
 export interface AgentSuggestionBarProps {
   suggestions: readonly AgentSuggestionInput[];
   ariaLabel: string;
+  /** Visible label above the chips; it also names the group. */
+  title?: string;
   onSelect: (suggestion: AgentSuggestionItem) => void;
+  homeTracking?: {
+    appId: string;
+    role?: string | null;
+    seed?: number;
+    shellHandoff?: boolean;
+  };
+  onHomeSuggestionClick?: (click: HomeSuggestionClick) => void;
   renderSuggestion?: (suggestion: AgentSuggestionItem) => ReactNode;
   className?: string;
   loading?: boolean;
   announceUpdates?: boolean;
-  layout?: "wrap" | "single-line";
+  /** "stacked" centres one chip per row with no horizontal scroll. */
+  layout?: "wrap" | "single-line" | "stacked";
+  /**
+   * "pill" is the outlined 24px chip; "filled" is a taller muted row. Defaults
+   * to "pill" so existing hosts keep their look.
+   */
+  variant?: "pill" | "filled";
+  size?: "compact" | "comfortable";
 }
 
 export function normalizeAgentSuggestion(
@@ -142,13 +163,19 @@ function useTwoLineSuggestionTrack(layoutKey: string) {
 export function AgentSuggestionBar({
   suggestions,
   ariaLabel,
+  title,
   onSelect,
+  homeTracking,
+  onHomeSuggestionClick,
   renderSuggestion,
   className,
   loading = false,
   announceUpdates = false,
   layout = "wrap",
+  variant = "pill",
+  size = "compact",
 }: AgentSuggestionBarProps) {
+  const titleId = useId();
   const items = suggestions.map(normalizeAgentSuggestion);
   const { scrollerRef, trackRef, overflow } = useTwoLineSuggestionTrack(
     loading ? "loading" : items.map((item) => item.id).join("\n"),
@@ -157,27 +184,50 @@ export function AgentSuggestionBar({
 
   return (
     <section
-      aria-label={ariaLabel}
+      aria-label={title ? undefined : ariaLabel}
+      aria-labelledby={title ? titleId : undefined}
       aria-busy={loading || undefined}
       aria-live={announceUpdates ? "polite" : undefined}
       data-agent-suggestion-bar="true"
+      data-agent-suggestion-variant={variant}
+      data-home-suggestion-app-id={homeTracking?.appId}
+      data-home-suggestion-seed={homeTracking?.seed}
+      data-home-suggestion-shell-role={
+        homeTracking?.shellHandoff
+          ? normalizeHomeSuggestionRole(homeTracking.role)
+          : undefined
+      }
       className={cn("w-full min-w-0 overflow-hidden px-3 py-2", className)}
     >
+      {title ? (
+        <p
+          id={titleId}
+          data-agent-suggestion-title="true"
+          className="agent-kit-caption-copy mb-1.5 px-0.5 text-fg-muted"
+        >
+          {title}
+        </p>
+      ) : null}
       <div
         ref={scrollerRef}
         data-agent-suggestion-scroller="true"
         data-overflow-start={overflow.start || undefined}
         data-overflow-end={overflow.end || undefined}
-        className="w-full min-w-0 snap-x snap-proximity scroll-px-6 overflow-x-auto overscroll-x-contain px-0.5 py-px [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className={cn(
+          "w-full min-w-0 snap-x snap-proximity scroll-px-6 overscroll-x-contain px-0.5 py-px [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          layout === "stacked" ? "overflow-visible" : "overflow-x-auto",
+        )}
       >
         <div
           ref={trackRef}
           data-agent-suggestion-track="true"
           className={cn(
-            "flex min-w-full gap-1",
-            layout === "single-line" || loading
-              ? "h-7 w-max flex-nowrap items-center"
-              : "w-(--agent-suggestion-track-width) flex-wrap",
+            "flex min-w-full gap-[var(--agent-suggestion-gap,0.25rem)]",
+            layout === "stacked"
+              ? "w-full flex-col items-center gap-2"
+              : layout === "single-line" || loading
+                ? "h-6 w-max flex-nowrap items-center"
+                : "w-(--agent-suggestion-track-width) flex-wrap",
           )}
           onFocus={revealKeyboardFocusedChip}
         >
@@ -187,18 +237,42 @@ export function AgentSuggestionBar({
                   key={index}
                   aria-hidden="true"
                   data-agent-suggestion-placeholder="true"
-                  className={cn("h-7 shrink-0 rounded-full", width)}
+                  className={cn(
+                    "shrink-0",
+                    variant === "filled"
+                      ? "h-7 rounded-md"
+                      : "h-6 rounded-full",
+                    width,
+                  )}
                 />
               ))
-            : items.map((suggestion) => (
+            : items.map((suggestion, index) => (
                 <Button
-                  key={suggestion.id}
+                  key={homeTracking ? index : suggestion.id}
                   type="button"
-                  variant="secondary"
-                  size="sm"
+                  variant={variant === "filled" ? "soft" : "outline"}
+                  radius={variant === "pill" ? "full" : undefined}
+                  color="gray"
+                  size={size === "comfortable" ? "lg" : "md"}
                   disabled={suggestion.disabled}
-                  onClick={() => onSelect(suggestion)}
-                  className="h-7 shrink-0 snap-start whitespace-nowrap rounded-full border-transparent bg-muted/55 px-2.5 text-[11px] font-normal text-foreground/80 shadow-none transition-[border-color,background-color,color] hover:border-border/55 hover:bg-muted hover:text-foreground"
+                  onClick={() => {
+                    if (homeTracking) {
+                      onHomeSuggestionClick?.({
+                        appId: homeTracking.appId,
+                        role: normalizeHomeSuggestionRole(homeTracking.role),
+                        suggestionId: suggestion.id,
+                        position: index + 1,
+                      });
+                    }
+                    onSelect(suggestion);
+                  }}
+                  data-agent-suggestion-chip="true"
+                  data-home-suggestion-id={
+                    homeTracking ? suggestion.id : undefined
+                  }
+                  data-agent-suggestion-position={index + 1}
+                  // The scroller clips overflow, so the focus ring sits inside.
+                  className="snap-start shrink-0 focus-visible:-outline-offset-2"
                 >
                   <span>
                     {renderSuggestion

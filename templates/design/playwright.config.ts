@@ -106,9 +106,7 @@ const ADVANCED_PANEL_SPEC_FILES = [
   /canvas-tools\.spec\.ts$/,
   /code-native-deep-surfaces\.spec\.ts$/,
   /code-native-pr-surfaces\.spec\.ts$/,
-  /code-workbench-local-files\.spec\.ts$/,
 ];
-const HOME_SYSTEM_SELECTION_SPEC = /home-system-selection\.spec\.ts$/;
 const CHROMIUM_PROJECT_USE = {
   ...devices["Desktop Chrome"],
   ...(BROWSER_CHANNEL ? { channel: BROWSER_CHANNEL } : {}),
@@ -122,6 +120,7 @@ const config = defineConfig({
     attachmentStorageControlPort: ATTACHMENT_STORAGE_CONTROL_PORT,
   },
   testDir: "./e2e",
+  grepInvert: BROWSER_CHANNEL ? undefined : /@native-window-focus/,
   testIgnore: SHOW_SECONDARY_PANELS_IN_E2E ? [] : ADVANCED_PANEL_SPEC_FILES,
   timeout: 90_000,
   expect: { timeout: 15_000 },
@@ -133,7 +132,10 @@ const config = defineConfig({
     ...(process.env.E2E_LOG_TEST_PROGRESS === "1" ? [["line"] as const] : []),
     [
       path.join(import.meta.dirname, "e2e", "retry-failure-reporter.ts"),
-      { markerPath: path.join(E2E_RESULTS_DIR, "retry-failure.marker") },
+      {
+        markerPath: path.join(E2E_RESULTS_DIR, "retry-failure.marker"),
+        requiredPinIdentities: process.env.E2E_REQUIRED_PIN_IDENTITIES,
+      },
     ],
   ],
   globalSetup: path.join(import.meta.dirname, "e2e", "global-setup.ts"),
@@ -149,26 +151,14 @@ const config = defineConfig({
   projects: [
     {
       name: BROWSER_CHANNEL ? `chromium-${BROWSER_CHANNEL}` : "chromium",
-      testIgnore: [
-        ...(SHOW_SECONDARY_PANELS_IN_E2E ? [] : ADVANCED_PANEL_SPEC_FILES),
-        HOME_SYSTEM_SELECTION_SPEC,
-      ],
+      testIgnore: SHOW_SECONDARY_PANELS_IN_E2E ? [] : ADVANCED_PANEL_SPEC_FILES,
       use: CHROMIUM_PROJECT_USE,
     },
-    ...(USE_SIDEBAR_LOOPBACK
-      ? [
-          {
-            name: "home-system-selection",
-            testMatch: HOME_SYSTEM_SELECTION_SPEC,
-            use: CHROMIUM_PROJECT_USE,
-          },
-        ]
-      : []),
   ],
   webServer: process.env.E2E_BASE_URL
     ? undefined
     : {
-        command: `APP_NAME=design AGENT_NATIVE_DESIGN_QA_LOCAL_UPLOADS=${USE_SIDEBAR_LOOPBACK ? "0" : "1"} ${USE_SIDEBAR_LOOPBACK ? `AGENT_ENGINE=ai-sdk:openai AGENT_MODEL=agentkit-loopback OPENAI_API_KEY=e2e-loopback-placeholder OPENAI_BASE_URL=http://127.0.0.1:${LOOPBACK_PORT}/v1 E2E_LOOPBACK_PORT=${LOOPBACK_PORT} E2E_ATTACHMENT_STORAGE_ENABLED=1 E2E_ATTACHMENT_STORAGE_URL=${JSON.stringify(ATTACHMENT_STORAGE_URL)} E2E_ATTACHMENT_STORAGE_HTTPS_PORT=${ATTACHMENT_STORAGE_HTTPS_PORT} E2E_ATTACHMENT_STORAGE_CONTROL_PORT=${ATTACHMENT_STORAGE_CONTROL_PORT} E2E_ATTACHMENT_STORAGE_CERT=${JSON.stringify(ATTACHMENT_STORAGE_CERT)} E2E_ATTACHMENT_STORAGE_KEY=${JSON.stringify(ATTACHMENT_STORAGE_KEY)} NODE_EXTRA_CA_CERTS=${JSON.stringify(ATTACHMENT_STORAGE_CERT)} ` : ""}${SECONDARY_PANELS_ENV}DESIGN_DATABASE_URL=${JSON.stringify(E2E_DATABASE_URL)} DATABASE_URL=${JSON.stringify(E2E_DATABASE_URL)} PORT=${PORT} corepack pnpm exec agent-native dev --inspect=${INSPECT_PORT}`,
+        command: `corepack pnpm codegen:bridge && APP_NAME=design AGENT_NATIVE_DESIGN_QA_LOCAL_UPLOADS=${USE_SIDEBAR_LOOPBACK ? "0" : "1"} ${USE_SIDEBAR_LOOPBACK ? `AGENT_ENGINE=ai-sdk:openai AGENT_MODEL=agentkit-loopback OPENAI_API_KEY=e2e-loopback-placeholder OPENAI_BASE_URL=http://127.0.0.1:${LOOPBACK_PORT}/v1 E2E_LOOPBACK_PORT=${LOOPBACK_PORT} E2E_ATTACHMENT_STORAGE_ENABLED=1 E2E_ATTACHMENT_STORAGE_URL=${JSON.stringify(ATTACHMENT_STORAGE_URL)} E2E_ATTACHMENT_STORAGE_HTTPS_PORT=${ATTACHMENT_STORAGE_HTTPS_PORT} E2E_ATTACHMENT_STORAGE_CONTROL_PORT=${ATTACHMENT_STORAGE_CONTROL_PORT} E2E_ATTACHMENT_STORAGE_CERT=${JSON.stringify(ATTACHMENT_STORAGE_CERT)} E2E_ATTACHMENT_STORAGE_KEY=${JSON.stringify(ATTACHMENT_STORAGE_KEY)} NODE_EXTRA_CA_CERTS=${JSON.stringify(ATTACHMENT_STORAGE_CERT)} ` : ""}${SECONDARY_PANELS_ENV}DESIGN_DATABASE_URL=${JSON.stringify(E2E_DATABASE_URL)} DATABASE_URL=${JSON.stringify(E2E_DATABASE_URL)} PORT=${PORT} corepack pnpm exec agent-native dev --inspect=${INSPECT_PORT}`,
         url: BASE_URL,
         reuseExistingServer: false,
         timeout: 300_000,

@@ -3,6 +3,108 @@
 All notable user-facing changes to Agent-Native Dispatch are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-12-03
+
+### Added
+
+- Added a public download page for the Agent-Native desktop app, linked from the account menu.
+- Type @ in the chat composer to tag an app; tagged apps show as chips on your message and set the chat's icon.
+
+## 2026-11-30
+
+### Added
+
+- Notifications, including usage alerts, now appear under Notifications in the sidebar, next to Admin and Settings.
+
+## 2026-11-29
+
+### Added
+
+- Allow Mail, Calendar, and Brain to list Google IDs from a connected Dispatch account when Cross-app Google access is enabled.
+
+## 2026-11-18
+
+### Added
+
+- New hosted signups now set up a Builder account automatically, so AI features are ready on first load.
+
+## 2026-11-13
+
+### Fixed
+
+- Fix a startup error when opening Dispatch.
+
+## 2026-11-09
+
+### Improved
+
+- More save failures now say why, such as being offline or lacking permission.
+
+## 2026-11-05
+
+### Improved
+
+- Failed saves now show a clear error message instead of failing silently.
+
+## 2026-11-02
+
+### Fixed
+
+- Dispatch now opens on the chat home with a smaller heading and more room above it, and the Connect AI card sits inside the composer edges.
+
+## 2026-10-30
+
+### Added
+
+- App lists now group apps into Pinned apps, Workspace apps, and Agent-Native.com hosted apps, every app has a visible pin button, the sidebar shows your pinned apps, and admins can hide Agent-Native.com hosted apps in Settings › Organization › Apps.
+
+### Fixed
+
+- Builder team members can find their workspace from standalone Dispatch.
+
+## 2026-10-29
+
+### Improved
+
+- Sharing is one panel: invite people and your organization's agents from one field, see everyone with access in one list, and find Copy link and Send to at the bottom.
+
+## 2026-10-23
+
+### Fixed
+
+- Workspace app sharing is managed only by app owners and organization admins.
+
+## 2026-10-22
+
+### Improved
+
+- Approval links from a connected agent, such as Claude Code, now open the review inside the app, in its own theme.
+
+## 2026-10-21
+
+### Added
+
+- You can pin a shared chat just for yourself, or hide it from your list and undo that from the toast.
+- Owned and shared chats appear in separate history sections, with each shared chat's owner shown as an avatar and a Copy link action on every chat.
+
+### Improved
+
+- Customer AI credit questions route to account health instead of workspace spend metrics.
+
+### Fixed
+
+- Workspace apps load reliably with organization sign-in, and failures identify the request and status
+
+## 2026-10-19
+
+### Changed
+
+- Apps no longer keep server functions and databases warm by default; set `AGENT_NATIVE_ENABLE_KEEP_WARM=1` to opt in.
+
+### Security
+
+- Vault secrets, grants, link tokens, app access, and workspace connections now ask you to approve each change the agent or another app makes.
+
 ## 2026-10-14
 
 ### Fixed

@@ -8,16 +8,22 @@ import {
   resolveEnvironmentTargets,
   withBuilderUtmTrackingParams,
 } from "@agent-native/core/shared";
+import { resolveWorkspaceLink } from "@agent-native/core/shared/workspace-links";
 
+import { workspaceAppRoute } from "../shared/workspace-app-route";
 import {
   CANONICAL_WORKSPACE_SSO_APP_ORIGINS,
   isWorkspaceSsoAppUrl,
 } from "../shared/workspace-sso";
 
+export { workspaceAppRoute } from "../shared/workspace-app-route";
+
 export interface WorkspaceAppSummary {
   id: string;
+  icon?: string;
   name: string;
   description?: string;
+  whenToUse?: string[];
   defaultDescriptionKey?: string;
   path: string;
   homePath?: string;
@@ -43,6 +49,7 @@ export interface WorkspaceAppSummary {
   archived?: boolean;
   workspaceSso?: boolean;
   source?: WorkspaceAppSource;
+  hiddenFromLaunchers?: boolean;
 }
 
 export type WorkspaceAppSource = "workspace" | "builtin" | "connected";
@@ -57,6 +64,7 @@ export function workspaceAppSourceFromConnected(
 }
 
 interface WorkspaceAppHrefSource {
+  id?: string;
   path?: string | null;
   url?: string | null;
   workspaceSso?: boolean;
@@ -164,9 +172,13 @@ export function isDefaultWorkspaceAppHiddenId(appId: string): boolean {
 }
 
 export function isWorkspaceAppVisibleInDefaultLaunchers(
-  app: Pick<WorkspaceAppSummary, "id" | "isDispatch">,
+  app: Pick<WorkspaceAppSummary, "id" | "isDispatch" | "hiddenFromLaunchers">,
 ): boolean {
-  return !app.isDispatch && !isDefaultWorkspaceAppHiddenId(app.id);
+  return (
+    !app.isDispatch &&
+    !app.hiddenFromLaunchers &&
+    !isDefaultWorkspaceAppHiddenId(app.id)
+  );
 }
 
 const DEFAULT_WORKSPACE_APP_DESCRIPTIONS: Record<
@@ -217,10 +229,6 @@ export function defaultWorkspaceAppUrl(rawUrl: string): string {
     // coercion-ok: malformed default metadata remains an absent navigation target.
     return rawUrl;
   }
-}
-
-export function workspaceAppRoute(appId: string): string {
-  return `/apps/${encodeURIComponent(appId)}`;
 }
 
 function normalizeWorkspaceAppRoutePath(rawPath: string): URL | null {
@@ -280,8 +288,10 @@ export function workspaceAppRouteForChildPath(
       ? parsed.pathname.slice(mountPath.length) || "/"
       : parsed.pathname;
   const routePath = workspaceAppRoute(app.id);
-  const suffix = relativePathname === "/" ? "" : relativePathname;
-  return `${routePath}${suffix}${parsed.search}${parsed.hash}`;
+  const childRoute = `${relativePathname}${parsed.search}${parsed.hash}`;
+  if (childRoute === "/") return routePath;
+  const search = new URLSearchParams([["__workspace_app_path", childRoute]]);
+  return `${routePath}?${search}`;
 }
 
 export function workspaceAppInitialPathFromSplat(
@@ -289,6 +299,14 @@ export function workspaceAppInitialPathFromSplat(
   search: string,
   hash: string,
 ): string | undefined {
+  const appPath = new URLSearchParams(search).get("__workspace_app_path");
+  if (appPath !== null) {
+    const parsed = normalizeWorkspaceAppRoutePath(appPath);
+    if (!parsed) return undefined;
+    const path = `${parsed.pathname}${parsed.search}${parsed.hash}`;
+    return path === "/" ? undefined : path;
+  }
+
   const pathname = routeSplat?.trim()
     ? `/${routeSplat.trim().replace(/^[/\\]+/, "")}`
     : "/";
@@ -296,6 +314,19 @@ export function workspaceAppInitialPathFromSplat(
   if (!parsed) return undefined;
   const path = `${parsed.pathname}${parsed.search}${parsed.hash}`;
   return path === "/" ? undefined : path;
+}
+
+/**
+ * The deep path an `/apps/<id>/<rest>` route carries, for hosts that render the
+ * pane from a layout rather than from the route component itself.
+ */
+export function workspaceAppInitialPathFromPathname(
+  pathname: string,
+  search = "",
+  hash = "",
+): string | undefined {
+  const match = pathname.match(/^\/apps\/[^/]+\/(.+)$/);
+  return workspaceAppInitialPathFromSplat(match?.[1], search, hash);
 }
 
 export function workspaceAppIdFromRoute(pathname: string): string | null {
@@ -307,6 +338,20 @@ export function workspaceAppIdFromRoute(pathname: string): string | null {
   } catch {
     // coercion-ok: malformed app routes are inactive, not app ids.
     return null;
+  }
+}
+
+export function isSameOriginWorkspaceApp(
+  app: Pick<WorkspaceAppSummary, "url">,
+  dispatchOrigin: string | undefined,
+): boolean {
+  const rawUrl = app.url?.trim();
+  if (!rawUrl || !dispatchOrigin) return false;
+  try {
+    return new URL(rawUrl).origin === dispatchOrigin;
+  } catch {
+    // coercion-ok: a URL that does not parse cannot share Dispatch's origin.
+    return false;
   }
 }
 
@@ -325,6 +370,8 @@ export function workspaceAppHref(app: WorkspaceAppSummary): string | null {
 }
 
 export function workspaceAppTargetPath(app: {
+  id?: string;
+  path?: string | null;
   homePath?: string | null;
   url?: string | null;
 }): string {
@@ -373,75 +420,56 @@ export function workspaceAppDirectHref(
   app: WorkspaceAppHrefSource,
   targetPath: string,
 ): string | null {
-  const target = targetPath.trim();
-  if (!target || !target.startsWith("/") || target.startsWith("//")) {
-    return null;
-  }
-
-  let targetUrl: URL;
-  try {
-    targetUrl = new URL(target, "https://agent-native.invalid");
-  } catch {
-    // coercion-ok: invalid relative target input has no safe href.
-    return null;
-  }
-  const targetPathname = targetUrl.pathname || "/";
-
-  let absoluteBase: URL | null = null;
-  const rawUrl = app.url?.trim();
-  if (rawUrl) {
-    try {
-      const parsedBase = new URL(rawUrl);
-      if (parsedBase.protocol === "http:" || parsedBase.protocol === "https:") {
-        absoluteBase = parsedBase;
-      }
-      // coercion-ok: invalid app URLs use the mounted path fallback below.
-    } catch {
-      absoluteBase = null;
-    }
-  }
-
-  const mountedPath = app.path?.trim();
-  const basePath = absoluteBase
-    ? absoluteBase.pathname
-    : mountedPath
-      ? `/${mountedPath.replace(/^[/\\]+/, "").split(/[?#]/, 1)[0]}`
-      : null;
-  if (!basePath) return null;
-
-  const normalizedBasePath = basePath.replace(/\/+$/, "") || "/";
-  const targetIsMountedPath =
-    normalizedBasePath !== "/" &&
-    (targetPathname === normalizedBasePath ||
-      targetPathname.startsWith(`${normalizedBasePath}/`));
-  const resolvedPath = targetIsMountedPath
-    ? targetPathname
-    : normalizedBasePath === "/"
-      ? targetPathname
-      : targetPathname === "/"
-        ? normalizedBasePath
-        : `${normalizedBasePath}/${targetPathname.replace(/^\/+/, "")}`;
-
-  if (absoluteBase) {
-    absoluteBase.pathname = resolvedPath;
-    if (target.includes("?")) absoluteBase.search = targetUrl.search;
-    if (target.includes("#")) absoluteBase.hash = targetUrl.hash;
-    return absoluteBase.toString();
-  }
-
-  return `${resolvedPath}${targetUrl.search}${targetUrl.hash}`;
+  const id = app.id?.trim() || "app";
+  const resolved = resolveWorkspaceLink(
+    {
+      apps: [{ id, path: app.path ?? null, url: app.url ?? null }],
+      fallbackOrigin: "same-origin",
+    },
+    { kind: "app-path", appId: id, path: targetPath.trim() },
+  );
+  return resolved.ok ? resolved.url : null;
 }
 
 export function isPendingBuilderHref(app: WorkspaceAppSummary): boolean {
   return app.status === "pending" && !!app.builderUrl;
 }
 
-export function shouldOpenWorkspaceAppInTopWindow(): boolean {
+export function isInIframe(): boolean {
   if (typeof window === "undefined") return false;
-  return isInBuilderFrame() || getClientSurface() !== "web";
+  try {
+    return window.self !== window.top;
+  } catch {
+    // coercion-ok: cross-origin access error on window.top proves this window is framed.
+    return true;
+  }
 }
 
-export function navigateToWorkspaceApp(href: string): boolean {
+export function isEmbeddedInExternalHost(): boolean {
+  if (typeof window === "undefined") return false;
+  if (isInBuilderFrame() || getClientSurface() !== "web" || isInIframe()) {
+    return true;
+  }
+  const search = window.location.search;
+  return new URLSearchParams(search).get("electron") === "1";
+}
+
+export function shouldOpenWorkspaceAppInTopWindow(): boolean {
+  return isEmbeddedInExternalHost();
+}
+
+export interface NavigateToWorkspaceAppOptions {
+  /**
+   * Replace this window's history entry instead of pushing one. A host's top
+   * window never held Dispatch's entry, so it is still pushed there.
+   */
+  replace?: boolean;
+}
+
+export function navigateToWorkspaceApp(
+  href: string,
+  options: NavigateToWorkspaceAppOptions = {},
+): boolean {
   if (typeof window === "undefined") return false;
 
   try {
@@ -449,9 +477,15 @@ export function navigateToWorkspaceApp(href: string): boolean {
     if (targetUrl.protocol !== "http:" && targetUrl.protocol !== "https:") {
       return false;
     }
-    const targetWindow =
-      shouldOpenWorkspaceAppInTopWindow() && window.top ? window.top : window;
-    targetWindow.location.href = targetUrl.href;
+    const useTopWindow =
+      (isInBuilderFrame() || getClientSurface() !== "web") &&
+      Boolean(window.top);
+    const targetWindow = useTopWindow && window.top ? window.top : window;
+    if (options.replace && targetWindow === window) {
+      window.location.replace(targetUrl.href);
+    } else {
+      targetWindow.location.href = targetUrl.href;
+    }
     return true;
   } catch {
     // coercion-ok: a blocked top-window assignment is an expected fallback signal.
@@ -475,6 +509,7 @@ export function mergeChatFirstWorkspaceApps(
     description?: string | null;
     url?: string | null;
     source?: WorkspaceAppSource;
+    hiddenFromLaunchers?: boolean;
   }[] = [],
 ): WorkspaceAppSummary[] {
   const enabledBuiltins = new Set(
@@ -523,6 +558,7 @@ export function mergeChatFirstWorkspaceApps(
           name: app.name.trim() || existing.name,
           description: app.description ?? existing.description,
           url: app.url?.trim() || existing.url,
+          ...(app.hiddenFromLaunchers ? { hiddenFromLaunchers: true } : {}),
         });
       }
       continue;
@@ -535,6 +571,7 @@ export function mergeChatFirstWorkspaceApps(
       url: app.url?.trim() || null,
       status: "ready",
       source: app.source ?? "connected",
+      ...(app.hiddenFromLaunchers ? { hiddenFromLaunchers: true } : {}),
     });
   }
 

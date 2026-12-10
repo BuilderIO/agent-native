@@ -17,7 +17,8 @@ import {
 } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
-import { bodyRevisionForContent } from "../server/lib/document-body-revision.js";
+import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
+import { firstRow } from "../server/lib/first-row.js";
 import type {
   ContentDatabaseFilter,
   ContentDatabaseFilterMode,
@@ -30,7 +31,10 @@ import type {
   DocumentProperty,
 } from "../shared/api.js";
 import { blocksFieldId } from "../shared/blocks-field-identity.js";
+import { contentDatabaseItemLayoutField } from "../shared/database-item-layout.js";
 import {
+  CONTENT_FORM_RESPONSE_ANONYMOUS,
+  contentFormResponseValue,
   DEFAULT_BLOCKS_FIELD_NAME,
   defaultPropertyOptions,
   evaluatePropertyFormula,
@@ -39,6 +43,7 @@ import {
   isComputedPropertyType,
   isEmptyPropertyValue,
   isPrimaryBlocksField,
+  isSubItemsParentProperty,
   normalizePropertyValue,
   resolveBlocksFieldValue,
   normalizePropertyVisibility,
@@ -50,7 +55,10 @@ import {
   type DocumentPropertyType,
   type DocumentPropertyValue,
 } from "../shared/properties.js";
-import { contentDatabaseSourceManagedPropertyIds } from "../shared/source-field-policy.js";
+import {
+  contentDatabaseSourceManagedPropertyIds,
+  contentDatabaseSourceWritebackPropertyIds,
+} from "../shared/source-field-policy.js";
 import { chunks } from "./_batch-utils.js";
 import { readBlocksFieldIdentities } from "./_blocks-field-identity.js";
 import {
@@ -58,7 +66,15 @@ import {
   propertyDefinitionsPositionScope,
   withPositionLock,
 } from "./_position-utils.js";
-import { withRelationTargets } from "./_relation-values.js";
+import {
+  recordPropertyChangeIds,
+  type StoredPropertyChangeIds,
+} from "./_property-generations.js";
+import {
+  resolveSubItemTargets,
+  withBlockingValues,
+  withRelationTargets,
+} from "./_relation-values.js";
 
 type DocumentRow = InferSelectModel<typeof schema.documents>;
 type ContentDatabaseRow = InferSelectModel<typeof schema.contentDatabases>;
@@ -92,9 +108,14 @@ export type DatabasePropertySchema = {
     propertyId: string | null;
     writeOwner: string;
     readOnly: number;
+    mappingType: string;
+    sourceFieldKey: string;
+    sourceType: string;
+    sourceTable: string;
     sourceMetadataJson: string;
   }>;
   sourceManagedPropertyIds: Set<string>;
+  sourceWritebackPropertyIds: Set<string>;
 };
 
 export async function readDatabasePropertySchema(
@@ -112,6 +133,10 @@ export async function readDatabasePropertySchema(
         propertyId: schema.contentDatabaseSourceFields.propertyId,
         writeOwner: schema.contentDatabaseSourceFields.writeOwner,
         readOnly: schema.contentDatabaseSourceFields.readOnly,
+        mappingType: schema.contentDatabaseSourceFields.mappingType,
+        sourceFieldKey: schema.contentDatabaseSourceFields.sourceFieldKey,
+        sourceType: schema.contentDatabaseSources.sourceType,
+        sourceTable: schema.contentDatabaseSources.sourceTable,
         sourceMetadataJson: schema.contentDatabaseSources.metadataJson,
       })
       .from(schema.contentDatabaseSourceFields)
@@ -129,7 +154,35 @@ export async function readDatabasePropertySchema(
     sourceFields,
     sourceManagedPropertyIds:
       contentDatabaseSourceManagedPropertyIds(sourceFields),
+    sourceWritebackPropertyIds:
+      contentDatabaseSourceWritebackPropertyIds(sourceFields),
   };
+}
+
+export function sourceSavesValueEdits(
+  schema: Pick<DatabasePropertySchema, "sourceWritebackPropertyIds">,
+  propertyId: string,
+  type: string,
+) {
+  return (
+    schema.sourceWritebackPropertyIds.has(propertyId) &&
+    type !== "relation" &&
+    !isBlocksPropertyType(type as DocumentPropertyType)
+  );
+}
+
+export function sourceAllowsValueEdit(
+  schema: Pick<
+    DatabasePropertySchema,
+    "sourceManagedPropertyIds" | "sourceWritebackPropertyIds"
+  >,
+  propertyId: string,
+  type: string,
+) {
+  return (
+    !schema.sourceManagedPropertyIds.has(propertyId) ||
+    sourceSavesValueEdits(schema, propertyId, type)
+  );
 }
 
 export function nanoid(size = 12): string {
@@ -144,9 +197,14 @@ export function nanoid(size = 12): string {
 export function computedPropertyValue(
   type: DocumentPropertyType,
   document: DocumentRow,
-  context: { databaseRowNumber?: number | null } = {},
+  context: {
+    databaseRowNumber?: number | null | undefined;
+    formResponse?: string[] | undefined;
+  } = {},
 ): DocumentPropertyValue {
   switch (type) {
+    case "form_response":
+      return context.formResponse ?? null;
     case "id":
       return context.databaseRowNumber ?? document.id;
     case "created_time":
@@ -387,6 +445,7 @@ function defaultDatabaseView(
     tableColumnOrderIds: values.tableColumnOrderIds ?? [],
     collapsedGroupIds: values.collapsedGroupIds ?? [],
     hideEmptyGroups: values.hideEmptyGroups === true,
+    ...subItemViewFields(values),
     calculations: values.calculations ?? {},
     wrapCells: values.wrapCells === true,
     columnWrapOverrides: normalizeColumnWrapOverrides(
@@ -398,6 +457,21 @@ function defaultDatabaseView(
     rowDensity: normalizeDatabaseRowDensity(values.rowDensity),
     openPagesIn: normalizeDatabaseOpenPagesIn(values.openPagesIn),
     formQuestions: normalizeDatabaseFormQuestions(values.formQuestions),
+    ...contentDatabaseItemLayoutField(values.itemLayout),
+  };
+}
+
+function subItemViewFields(view: {
+  nestSubItems?: unknown;
+  collapsedSubItemIds?: string[] | undefined;
+}): Pick<ContentDatabaseView, "nestSubItems" | "collapsedSubItemIds"> {
+  return {
+    ...(typeof view.nestSubItems === "boolean"
+      ? { nestSubItems: view.nestSubItems }
+      : {}),
+    ...(view.collapsedSubItemIds
+      ? { collapsedSubItemIds: view.collapsedSubItemIds }
+      : {}),
   };
 }
 
@@ -451,6 +525,12 @@ function normalizeDatabaseView(value: unknown): ContentDatabaseView | null {
     tableColumnOrderIds: normalizeStringList(view.tableColumnOrderIds),
     collapsedGroupIds: normalizeStringList(view.collapsedGroupIds),
     hideEmptyGroups: view.hideEmptyGroups === true,
+    ...subItemViewFields({
+      nestSubItems: view.nestSubItems,
+      collapsedSubItemIds: Array.isArray(view.collapsedSubItemIds)
+        ? normalizeStringList(view.collapsedSubItemIds)
+        : undefined,
+    }),
     calculations: normalizeCalculations(view.calculations),
     wrapCells: view.wrapCells === true,
     columnWrapOverrides: normalizeColumnWrapOverrides(view.columnWrapOverrides),
@@ -460,6 +540,7 @@ function normalizeDatabaseView(value: unknown): ContentDatabaseView | null {
     rowDensity: normalizeDatabaseRowDensity(view.rowDensity),
     openPagesIn: normalizeDatabaseOpenPagesIn(view.openPagesIn),
     formQuestions: normalizeDatabaseFormQuestions(view.formQuestions),
+    ...contentDatabaseItemLayoutField(view.itemLayout),
   };
 }
 
@@ -616,6 +697,8 @@ export async function listPropertiesForDocument(
     requireDatabaseAccess?: boolean;
     /** The caller's own resolvePropertyDatabaseForDocument result. */
     database?: ContentDatabaseRow | null;
+    /** Filled with the change IDs of the value rows read. */
+    changeIds?: StoredPropertyChangeIds;
   } = {},
 ) {
   const database =
@@ -630,6 +713,7 @@ export async function listPropertiesForDocument(
   if (!database) return [];
   return listPropertiesForDatabase(database.id, document, {
     includeContainerDerivedValues: options.requireDatabaseAccess !== false,
+    changeIds: options.changeIds,
   });
 }
 
@@ -679,23 +763,44 @@ export async function listPropertiesForAllDocumentDatabases(
   return properties;
 }
 
+function withFormulaValues(properties: DocumentProperty[]) {
+  const valuesByName = Object.fromEntries(
+    properties
+      .filter((property) => property.definition.type !== "formula")
+      .map((property) => [property.definition.name, property.value]),
+  );
+  return properties.map((property) =>
+    property.definition.type === "formula"
+      ? {
+          ...property,
+          value: evaluatePropertyFormula(
+            property.definition.options.formula,
+            valuesByName,
+          ),
+        }
+      : property,
+  );
+}
+
 export async function listPropertiesForDatabase(
   databaseId: string,
   valueDocument?: DocumentRow,
   options: {
     includeContainerDerivedValues?: boolean;
     propertySchema?: DatabasePropertySchema;
+    /** Filled with the change IDs of the value rows read. */
+    changeIds?: StoredPropertyChangeIds;
   } = {},
-) {
+): Promise<DocumentProperty[]> {
   const db = getDb();
-  const { definitions, sourceManagedPropertyIds } =
+  const { definitions, sourceManagedPropertyIds, sourceWritebackPropertyIds } =
     options.propertySchema ??
     (await readDatabasePropertySchema(db, databaseId));
 
   if (definitions.length === 0) return [];
   const includeContainerDerivedValues =
     options.includeContainerDerivedValues !== false;
-  const [values, databaseRowNumber, blockContentByPropertyId] =
+  const [values, databaseRowNumber, blockContentByPropertyId, formResponses] =
     await Promise.all([
       valueDocument
         ? db
@@ -713,7 +818,12 @@ export async function listPropertiesForDatabase(
       valueDocument
         ? blockFieldContentsForDocument(valueDocument.id)
         : new Map<string, string>(),
+      valueDocument &&
+      definitions.some((definition) => definition.type === "form_response")
+        ? contentFormResponsesByDocumentId(databaseId, [valueDocument.id])
+        : new Map<string, string[]>(),
     ]);
+  if (options.changeIds) recordPropertyChangeIds(options.changeIds, values);
 
   const valueByPropertyId = new Map(
     values.map((value) => [value.propertyId, value]),
@@ -759,7 +869,10 @@ export async function listPropertiesForDatabase(
           : storedOptions;
     const value =
       valueDocument && isComputedPropertyType(type) && type !== "formula"
-        ? computedPropertyValue(type, valueDocument, { databaseRowNumber })
+        ? computedPropertyValue(type, valueDocument, {
+            databaseRowNumber,
+            formResponse: formResponses.get(valueDocument.id),
+          })
         : valueDocument && isBlocksPropertyType(type)
           ? resolveBlocksFieldValue({
               options,
@@ -793,7 +906,18 @@ export async function listPropertiesForDatabase(
         includeContainerDerivedValues &&
         !definition.systemRole &&
         !isComputedPropertyType(type) &&
-        !sourceManagedPropertyIds.has(definition.id),
+        sourceAllowsValueEdit(
+          { sourceManagedPropertyIds, sourceWritebackPropertyIds },
+          definition.id,
+          type,
+        ),
+      ...(sourceSavesValueEdits(
+        { sourceWritebackPropertyIds },
+        definition.id,
+        type,
+      )
+        ? { sourceWriteback: true }
+        : {}),
       ...(valueDocument && isBlocksPropertyType(type)
         ? {
             blocksField: blocksFieldIdentityById.get(
@@ -806,37 +930,38 @@ export async function listPropertiesForDatabase(
 
   if (!valueDocument) return properties;
 
-  const valuesByName = Object.fromEntries(
-    properties
-      .filter((property) => property.definition.type !== "formula")
-      .map((property) => [property.definition.name, property.value]),
-  );
-
-  const evaluatedProperties = properties.map((property) =>
-    property.definition.type === "formula"
-      ? {
-          ...property,
-          value: evaluatePropertyFormula(
-            property.definition.options.formula,
-            valuesByName,
-          ),
-        }
-      : property,
-  );
-
   if (!includeContainerDerivedValues) {
-    return evaluatedProperties.map((property) =>
+    return withFormulaValues(properties).map((property) =>
       property.definition.type === "rollup"
         ? { ...property, value: null }
         : property,
     );
   }
-  const [withRollups] = await withRollupValues([evaluatedProperties]);
-  const [withTargets] = await withRelationTargets(db, [withRollups]);
-  return withTargets;
+  const [withBlocking = []] = await withBlockingValues(db, [
+    { documentId: valueDocument.id, properties },
+  ]);
+  const [withRollups = []] = await withRollupValues([
+    withFormulaValues(withBlocking),
+  ]);
+  const [withTargets = []] = await withRelationTargets(db, [withRollups]);
+  return Promise.all(
+    withTargets.map(async (property) =>
+      isSubItemsParentProperty(property.definition) &&
+      property.definition.options.relation?.databaseId === databaseId
+        ? {
+            ...property,
+            subItems: await resolveSubItemTargets(db, {
+              databaseId,
+              propertyId: property.definition.id,
+              documentId: valueDocument.id,
+            }),
+          }
+        : property,
+    ),
+  );
 }
 
-function serializePropertyDefinition(
+export function serializePropertyDefinition(
   definition: typeof schema.documentPropertyDefinitions.$inferSelect,
 ) {
   const type = definition.type as DocumentPropertyType;
@@ -873,12 +998,14 @@ export async function listPropertiesForDatabaseDocuments(
      */
     includeBlocksFieldIdentity: boolean;
     propertySchema?: DatabasePropertySchema;
+    /** Filled with the change IDs of the value rows read. */
+    changeIds?: StoredPropertyChangeIds;
   },
 ): Promise<Map<string, DocumentProperty[]>> {
   const db = getDb();
   const result = new Map<string, DocumentProperty[]>();
   if (valueDocuments.length === 0) return result;
-  const { definitions, sourceManagedPropertyIds } =
+  const { definitions, sourceManagedPropertyIds, sourceWritebackPropertyIds } =
     options.propertySchema ??
     (await readDatabasePropertySchema(db, databaseId));
   if (definitions.length === 0) {
@@ -895,51 +1022,56 @@ export async function listPropertiesForDatabaseDocuments(
       !isPrimaryBlocksField(parsePropertyOptions(definition.optionsJson))
     );
   });
-  const [values, rowNumberByDocumentId, blockContentRows] = await Promise.all([
-    Promise.all(
-      chunks(documentIds, 200).flatMap((documentIdChunk) =>
-        chunks(propertyIds, 200).map((propertyIdChunk) =>
-          db
-            .select()
-            .from(schema.documentPropertyValues)
-            .where(
-              and(
-                inArray(
-                  schema.documentPropertyValues.documentId,
-                  documentIdChunk,
-                ),
-                inArray(
-                  schema.documentPropertyValues.propertyId,
-                  propertyIdChunk,
-                ),
-              ),
-            ),
-        ),
-      ),
-    ).then((groups) => groups.flat()),
-    definitions.some((definition) => definition.type === "id")
-      ? databaseRowNumbersByDocumentId(databaseId)
-      : new Map<string, number>(),
-    hasAdditionalBlocksFields
-      ? Promise.all(
-          chunks(documentIds, 200).map((documentIdChunk) =>
+  const [values, rowNumberByDocumentId, blockContentRows, formResponses] =
+    await Promise.all([
+      Promise.all(
+        chunks(documentIds, 200).flatMap((documentIdChunk) =>
+          chunks(propertyIds, 200).map((propertyIdChunk) =>
             db
-              .select({
-                documentId: schema.documentBlockFieldContents.documentId,
-                propertyId: schema.documentBlockFieldContents.propertyId,
-                content: schema.documentBlockFieldContents.content,
-              })
-              .from(schema.documentBlockFieldContents)
+              .select()
+              .from(schema.documentPropertyValues)
               .where(
-                inArray(
-                  schema.documentBlockFieldContents.documentId,
-                  documentIdChunk,
+                and(
+                  inArray(
+                    schema.documentPropertyValues.documentId,
+                    documentIdChunk,
+                  ),
+                  inArray(
+                    schema.documentPropertyValues.propertyId,
+                    propertyIdChunk,
+                  ),
                 ),
               ),
           ),
-        ).then((groups) => groups.flat())
-      : [],
-  ]);
+        ),
+      ).then((groups) => groups.flat()),
+      definitions.some((definition) => definition.type === "id")
+        ? databaseRowNumbersByDocumentId(databaseId)
+        : new Map<string, number>(),
+      hasAdditionalBlocksFields
+        ? Promise.all(
+            chunks(documentIds, 200).map((documentIdChunk) =>
+              db
+                .select({
+                  documentId: schema.documentBlockFieldContents.documentId,
+                  propertyId: schema.documentBlockFieldContents.propertyId,
+                  content: schema.documentBlockFieldContents.content,
+                })
+                .from(schema.documentBlockFieldContents)
+                .where(
+                  inArray(
+                    schema.documentBlockFieldContents.documentId,
+                    documentIdChunk,
+                  ),
+                ),
+            ),
+          ).then((groups) => groups.flat())
+        : [],
+      definitions.some((definition) => definition.type === "form_response")
+        ? contentFormResponsesByDocumentId(databaseId, documentIds)
+        : new Map<string, string[]>(),
+    ]);
+  if (options.changeIds) recordPropertyChangeIds(options.changeIds, values);
   const valueByDocumentAndProperty = new Map(
     values.map((value) => [
       propertyValueKey(value.documentId, value.propertyId),
@@ -979,9 +1111,11 @@ export async function listPropertiesForDatabaseDocuments(
       })
     : null;
 
-  const propertyLists = valueDocuments.map((document) => {
-    const properties = definitions.map((definition) => {
-      const propertyDefinition = serializePropertyDefinition(definition);
+  // Parsed once and shared by every row: a select's options can be large.
+  const propertyDefinitions = definitions.map(serializePropertyDefinition);
+  const propertyLists = valueDocuments.map((document) =>
+    definitions.map((definition, index) => {
+      const propertyDefinition = propertyDefinitions[index]!;
       const storedValue = valueByDocumentAndProperty.get(
         propertyValueKey(document.id, definition.id),
       );
@@ -990,6 +1124,7 @@ export async function listPropertiesForDatabaseDocuments(
         propertyDefinition.type !== "formula"
           ? computedPropertyValue(propertyDefinition.type, document, {
               databaseRowNumber: rowNumberByDocumentId.get(document.id),
+              formResponse: formResponses.get(document.id),
             })
           : isBlocksPropertyType(propertyDefinition.type)
             ? resolveBlocksFieldValue({
@@ -1000,45 +1135,45 @@ export async function listPropertiesForDatabaseDocuments(
                 ),
               })
             : parsePropertyValue(storedValue?.valueJson);
+      const blocksField =
+        blocksFieldIdentityById && isBlocksPropertyType(propertyDefinition.type)
+          ? blocksFieldIdentityById.get(
+              blocksFieldId(document.id, definition.id),
+            )
+          : undefined;
       return {
         definition: propertyDefinition,
         value,
         editable:
           !definition.systemRole &&
           !isComputedPropertyType(propertyDefinition.type) &&
-          !sourceManagedPropertyIds.has(definition.id),
-        ...(blocksFieldIdentityById &&
-        isBlocksPropertyType(propertyDefinition.type)
-          ? {
-              blocksField: blocksFieldIdentityById.get(
-                blocksFieldId(document.id, definition.id),
-              ),
-            }
+          sourceAllowsValueEdit(
+            { sourceManagedPropertyIds, sourceWritebackPropertyIds },
+            definition.id,
+            propertyDefinition.type,
+          ),
+        ...(sourceSavesValueEdits(
+          { sourceWritebackPropertyIds },
+          definition.id,
+          propertyDefinition.type,
+        )
+          ? { sourceWriteback: true }
           : {}),
+        ...(blocksField ? { blocksField } : {}),
       };
-    });
+    }),
+  );
 
-    const valuesByName = Object.fromEntries(
-      properties
-        .filter((property) => property.definition.type !== "formula")
-        .map((property) => [property.definition.name, property.value]),
-    );
-    return properties.map((property) =>
-      property.definition.type === "formula"
-        ? {
-            ...property,
-            value: evaluatePropertyFormula(
-              property.definition.options.formula,
-              valuesByName,
-            ),
-          }
-        : property,
-    );
-  });
-
+  const withBlocking = await withBlockingValues(
+    db,
+    valueDocuments.map((document, index) => ({
+      documentId: document.id,
+      properties: propertyLists[index] ?? [],
+    })),
+  );
   const withTargets = await withRelationTargets(
     db,
-    await withRollupValues(propertyLists),
+    await withRollupValues(withBlocking.map(withFormulaValues)),
   );
   valueDocuments.forEach((document, index) => {
     result.set(document.id, withTargets[index]!);
@@ -1215,11 +1350,20 @@ async function propertyValuesForLinkedDocuments(
       property.definition.type === "id" && property.definition.databaseId
         ? await databaseRowNumbersByDocumentId(property.definition.databaseId)
         : new Map<string, number>();
+    const formResponses =
+      property.definition.type === "form_response" &&
+      property.definition.databaseId
+        ? await contentFormResponsesByDocumentId(
+            property.definition.databaseId,
+            accessibleDocumentIds,
+          )
+        : new Map<string, string[]>();
     return documentIds.map((documentId) => {
       const doc = docById.get(documentId);
       return doc
         ? computedPropertyValue(property.definition.type, doc, {
             databaseRowNumber: rowNumberByDocumentId.get(documentId),
+            formResponse: formResponses.get(documentId),
           })
         : null;
     });
@@ -1286,6 +1430,67 @@ async function propertyValuesForLinkedDocuments(
   return documentIds.map(
     (documentId) => valueByDocumentId.get(documentId) ?? null,
   );
+}
+
+export async function contentFormResponsesByDocumentId(
+  databaseId: string,
+  documentIds: readonly string[],
+): Promise<Map<string, string[]>> {
+  const responses = new Map<string, string[]>();
+  if (documentIds.length === 0) return responses;
+  const db = getDb();
+  const database = firstRow(
+    await db
+      .select({ viewConfigJson: schema.contentDatabases.viewConfigJson })
+      .from(schema.contentDatabases)
+      .where(eq(schema.contentDatabases.id, databaseId)),
+  );
+  const formNames = new Map(
+    parseDatabaseViewConfig(database?.viewConfigJson)
+      .views.filter((view) => view.type === "form")
+      .map((view) => [view.id, view.name] as const),
+  );
+  const submissions = (
+    await Promise.all(
+      chunks([...documentIds], 200).map((documentIdChunk) =>
+        db
+          .select({
+            documentId: schema.contentFormSubmissions.documentId,
+            viewId: schema.contentFormSubmissions.viewId,
+            senderKind: schema.contentFormSubmissions.senderKind,
+            senderEmail: schema.contentFormSubmissions.senderEmail,
+            createdAt: schema.contentFormSubmissions.createdAt,
+          })
+          .from(schema.contentFormSubmissions)
+          .where(
+            and(
+              eq(schema.contentFormSubmissions.databaseId, databaseId),
+              inArray(
+                schema.contentFormSubmissions.documentId,
+                documentIdChunk,
+              ),
+            ),
+          ),
+      ),
+    )
+  )
+    .flat()
+    .sort((left, right) => left.createdAt.localeCompare(right.createdAt));
+  for (const submission of submissions) {
+    if (responses.has(submission.documentId)) continue;
+    responses.set(
+      submission.documentId,
+      contentFormResponseValue({
+        viewId: submission.viewId,
+        form: formNames.get(submission.viewId) ?? "",
+        sender:
+          submission.senderKind === "signed_in" && submission.senderEmail
+            ? submission.senderEmail
+            : CONTENT_FORM_RESPONSE_ANONYMOUS,
+      }),
+    );
+  }
+  return responses;
 }
 
 async function databaseRowNumbersByDocumentId(databaseId: string) {
@@ -1411,15 +1616,20 @@ export async function writePrimaryBlocksContent(args: {
   now: string;
 }): Promise<void> {
   await assertAccess("document", args.documentId, "editor");
-  const db = getDb();
-  await db
-    .update(schema.documents)
-    .set({
+  await getDb().transaction(async (tx) => {
+    const legacy = await lockLegacyBodyWrites(tx, [args.documentId], {
+      operation: "writePrimaryBlocksContent",
       content: args.content,
-      bodyRevision: bodyRevisionForContent(args.content),
-      updatedAt: args.now,
-    })
-    .where(eq(schema.documents.id, args.documentId));
+    });
+    await tx
+      .update(schema.documents)
+      .set({
+        content: args.content,
+        bodyRevision: legacy.bodyRevision(args.content),
+        updatedAt: args.now,
+      })
+      .where(eq(schema.documents.id, args.documentId));
+  });
 }
 
 export async function getPropertyDefinitionForDatabase(args: {

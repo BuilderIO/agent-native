@@ -4,6 +4,7 @@ import {
   type CanvasResizeHandle,
 } from "@agent-native/toolkit/canvas-interactions";
 
+import { SLIDE_GRID_STEP_PX } from "@/lib/slide-grid";
 import {
   CROP_CSS_ANIMATION_NAME_PREFIX,
   CROP_TRANSITION_ANIMATION_ID_PREFIX,
@@ -246,6 +247,103 @@ export function resolveFreeformSizing(element: HTMLElement): FreeformSizing {
   return "fixed";
 }
 
+/**
+ * Lands a geometry plan on whole slide px. Inside a rotated containing block
+ * whole local px are not whole screen px, so a position keeps its precision
+ * there and the object stays under the pointer; sizes still round.
+ */
+export { SLIDE_GRID_STEP_PX };
+
+/**
+ * The grid in one containing block's `left`/`top` space. `origin` is that
+ * block's offset from the slide, so every block shares one slide-wide grid.
+ */
+export interface SlideGrid {
+  step: number;
+  origin: { x: number; y: number };
+}
+
+export function resolveSlideGrid(
+  containingBlock: HTMLElement,
+  positioningLayer: HTMLElement,
+): SlideGrid {
+  if (containingBlock === positioningLayer) {
+    return { step: SLIDE_GRID_STEP_PX, origin: { x: 0, y: 0 } };
+  }
+  const layerRect = positioningLayer.getBoundingClientRect();
+  const scale = layoutScaleOf(positioningLayer, layerRect);
+  const rect = containingBlock.getBoundingClientRect();
+  return {
+    step: SLIDE_GRID_STEP_PX,
+    origin: {
+      x: (rect.left - layerRect.left) * scale.x + containingBlock.clientLeft,
+      y: (rect.top - layerRect.top) * scale.y + containingBlock.clientTop,
+    },
+  };
+}
+
+export function snapToSlideGrid(
+  value: number,
+  grid: SlideGrid,
+  axis: "x" | "y",
+): number {
+  const origin = grid.origin[axis];
+  return Math.round((value + origin) / grid.step) * grid.step - origin;
+}
+
+/** The next grid line past `value` in `direction`, never `value` itself. */
+export function nextSlideGridLine(
+  value: number,
+  direction: 1 | -1,
+  grid: SlideGrid,
+  axis: "x" | "y",
+): number {
+  const origin = grid.origin[axis];
+  const cell = (value + origin) / grid.step;
+  const line = direction > 0 ? Math.floor(cell) + 1 : Math.ceil(cell) - 1;
+  return line * grid.step - origin;
+}
+
+/**
+ * The pointer delta that lands each edge the handle drives on the grid. An
+ * aspect-locked or centered resize derives the other edges from that one.
+ */
+export function snapSlideObjectResizeDelta(
+  start: SlideObjectGeometry,
+  handle: ResizeHandle,
+  delta: { x: number; y: number },
+  grid: SlideGrid,
+): { x: number; y: number } {
+  const snapEdge = (edge: number, travel: number, axis: "x" | "y") =>
+    snapToSlideGrid(edge + travel, grid, axis) - edge;
+  return {
+    x: handle.includes("e")
+      ? snapEdge(start.x + start.width, delta.x, "x")
+      : handle.includes("w")
+        ? snapEdge(start.x, delta.x, "x")
+        : delta.x,
+    y: handle.includes("s")
+      ? snapEdge(start.y + start.height, delta.y, "y")
+      : handle.includes("n")
+        ? snapEdge(start.y, delta.y, "y")
+        : delta.y,
+  };
+}
+
+export function roundSlideObjectGeometry(
+  geometry: SlideObjectGeometryPlan,
+  { keepPosition = false }: { keepPosition?: boolean } = {},
+): SlideObjectGeometryPlan {
+  return {
+    x: keepPosition ? geometry.x : Math.round(geometry.x),
+    y: keepPosition ? geometry.y : Math.round(geometry.y),
+    width: Math.round(geometry.width),
+    ...(geometry.height === undefined
+      ? {}
+      : { height: Math.round(geometry.height) }),
+  };
+}
+
 export function planSlideObjectGeometry(
   element: HTMLElement,
   geometry: SlideObjectGeometry,
@@ -424,7 +522,14 @@ export type SlidesSelectionMode =
   | "resizing"
   | "canvas";
 
-export type SlidesSelectionTool = "select" | "draw" | "pin" | "text" | "shape";
+export type SlidesSelectionTool =
+  | "select"
+  | "hand"
+  | "scale"
+  | "draw"
+  | "pin"
+  | "text"
+  | "shape";
 
 export interface SlidesSelectionState<TItem> {
   deckId?: string;
@@ -478,6 +583,8 @@ export function createSlidesSelectionState<TItem>({
   pinMode,
   textBoxMode,
   shapeMode = false,
+  handMode = false,
+  scaleMode = false,
   activeTool,
 }: {
   deckId?: string;
@@ -489,6 +596,8 @@ export function createSlidesSelectionState<TItem>({
   pinMode: boolean;
   textBoxMode: boolean;
   shapeMode?: boolean;
+  handMode?: boolean;
+  scaleMode?: boolean;
   activeTool?: SlidesSelectionTool;
 }): SlidesSelectionState<TItem> {
   return {
@@ -499,15 +608,19 @@ export function createSlidesSelectionState<TItem>({
     mode,
     activeTool:
       activeTool ??
-      (drawMode
-        ? "draw"
-        : pinMode
-          ? "pin"
-          : textBoxMode
-            ? "text"
-            : shapeMode
-              ? "shape"
-              : "select"),
+      (scaleMode
+        ? "scale"
+        : handMode
+          ? "hand"
+          : drawMode
+            ? "draw"
+            : pinMode
+              ? "pin"
+              : textBoxMode
+                ? "text"
+                : shapeMode
+                  ? "shape"
+                  : "select"),
     items,
   };
 }
@@ -1378,7 +1491,7 @@ function inlineValuePaints(
     style.setProperty(property, value, "important");
     return computed.getPropertyValue(property) === plain;
   } finally {
-    style.setProperty(property, ...kept);
+    writeInlineStyleDeclaration(element, property, ...kept);
     // Settled before `transition` returns: put back together, they would start
     // a transition from the probe's value.
     computed.getPropertyValue(property);
@@ -1563,8 +1676,17 @@ function writeInlineStyleDeclaration(
   value: string,
   priority: string,
 ): void {
-  if (value) element.style.setProperty(property, value, priority);
-  else element.style.removeProperty(property);
+  const { style } = element;
+  const wasImportant = style.getPropertyPriority(property) === "important";
+  if (!value) {
+    style.removeProperty(property);
+    return;
+  }
+  style.setProperty(property, value, priority);
+  // Chrome 157 keeps an !important inline declaration rewritten in place as a
+  // plain one winning over a stylesheet !important rule. Reparsing the style
+  // re-cascades it; removing and re-adding would reorder the saved HTML.
+  if (wasImportant && priority !== "important") style.cssText = style.cssText;
 }
 
 function restoreTemporaryInlineStyleOverride(
@@ -5058,6 +5180,97 @@ export function resizeTransformedSlideObject(
   };
 }
 
+const SCALE_CORNER_SIGNS: Partial<
+  Record<ResizeHandle, { x: -1 | 1; y: -1 | 1 }>
+> = {
+  nw: { x: -1, y: -1 },
+  ne: { x: 1, y: -1 },
+  sw: { x: -1, y: 1 },
+  se: { x: 1, y: 1 },
+};
+
+/**
+ * Uniform factor for a corner drag, with the pointer delta that yields exactly
+ * that factor. The factor is the pointer's corner projected onto the box
+ * diagonal, so it moves continuously with the pointer. Proportional resizing
+ * that picks whichever axis travelled further jumps whenever the path crosses
+ * |dx| = |dy|, and a wide box then snaps between two very different scales.
+ */
+export function resolveProportionalScale(
+  size: { width: number; height: number },
+  delta: { x: number; y: number },
+  {
+    handle,
+    altKey = false,
+    minSize = MIN_SLIDE_OBJECT_SIZE,
+  }: { handle: ResizeHandle; altKey?: boolean; minSize?: number },
+): { factor: number; delta: { x: number; y: number } } | null {
+  const sign = SCALE_CORNER_SIGNS[handle];
+  if (!sign || !(size.width > 0) || !(size.height > 0)) return null;
+  const reach = altKey ? 2 : 1;
+  const width = size.width + sign.x * delta.x * reach;
+  const height = size.height + sign.y * delta.y * reach;
+  const projected =
+    (width * size.width + height * size.height) /
+    (size.width * size.width + size.height * size.height);
+  // A box already under the minimum can't shrink further, but must not be
+  // forced to grow.
+  const factor = Math.max(
+    projected,
+    Math.min(1, Math.max(minSize / size.width, minSize / size.height)),
+  );
+  return {
+    factor,
+    delta: {
+      x: (sign.x * (factor - 1) * size.width) / reach,
+      y: (sign.y * (factor - 1) * size.height) / reach,
+    },
+  };
+}
+
+/** `resizeTransformedSlideObject` for a uniform corner scale (see `resolveProportionalScale`). */
+export function scaleTransformedSlideObject(
+  start: SlideObjectGeometry,
+  transform: SlideObjectTransformSnapshot,
+  {
+    handle,
+    dx,
+    dy,
+    altKey = false,
+    fitText = false,
+    minSize = MIN_SLIDE_OBJECT_SIZE,
+  }: Omit<ResizeOptions, "preserveAspectRatio"> & {
+    altKey?: boolean;
+    fitText?: boolean;
+  },
+): SlideObjectGeometry | null {
+  const matrix = readSlideObjectTransformMatrix(start, transform.transform);
+  if (!matrix) return null;
+  const [a, b, c, d] = matrix;
+  const determinant = a * d - b * c;
+  if (!Number.isFinite(determinant) || Math.abs(determinant) < 1e-8) {
+    return null;
+  }
+  const scale = resolveProportionalScale(
+    start,
+    {
+      x: (d * dx - c * dy) / determinant,
+      y: (a * dy - b * dx) / determinant,
+    },
+    { handle, altKey, minSize },
+  );
+  if (!scale) return null;
+  return resizeTransformedSlideObject(start, transform, {
+    handle,
+    dx: a * scale.delta.x + c * scale.delta.y,
+    dy: b * scale.delta.x + d * scale.delta.y,
+    altKey,
+    fitText,
+    minSize,
+    preserveAspectRatio: false,
+  });
+}
+
 export function readSlideObjectSelectionFrame(
   element: HTMLElement,
   rect: Pick<
@@ -5966,6 +6179,7 @@ export function snapSlideObjectMove({
     ? SLIDE_OBJECT_SNAP_SCREEN_TOLERANCE / scale
     : SLIDE_OBJECT_SNAP_TOLERANCE,
   bypass = false,
+  grid,
 }: {
   moving: SlideObjectGeometry;
   deltaX: number;
@@ -5976,6 +6190,8 @@ export function snapSlideObjectMove({
   scale?: number;
   tolerance?: number;
   bypass?: boolean;
+  /** Lands an axis no guide claimed on this grid. */
+  grid?: SlideGrid;
 }): SlideObjectSnapResult {
   if (bypass) return { deltaX, deltaY, guides: [] };
 
@@ -6019,8 +6235,14 @@ export function snapSlideObjectMove({
   // Equal spacing only wins when strictly closer, so a tie keeps the edge snap.
   const xEqual = xSpacing && (!xSnap || xSpacing.distance < xSnap.distance);
   const yEqual = ySpacing && (!ySnap || ySpacing.distance < ySnap.distance);
-  const snappedDeltaX = xEqual ? xSpacing.delta : (xSnap?.delta ?? deltaX);
-  const snappedDeltaY = yEqual ? ySpacing.delta : (ySnap?.delta ?? deltaY);
+  const onGrid = (start: number, delta: number, axis: "x" | "y") =>
+    grid ? snapToSlideGrid(start + delta, grid, axis) - start : delta;
+  const snappedDeltaX = xEqual
+    ? xSpacing.delta
+    : (xSnap?.delta ?? onGrid(moving.x, deltaX, "x"));
+  const snappedDeltaY = yEqual
+    ? ySpacing.delta
+    : (ySnap?.delta ?? onGrid(moving.y, deltaY, "y"));
 
   const moved = {
     ...moving,
@@ -6153,6 +6375,120 @@ export function distributeSlideObjectMembers(
 
 export interface CopiedSlideObjects {
   html: string[];
+  /**
+   * Per object: box in layout px relative to the slide root, so a paste keeps
+   * the group's arrangement and, on another slide, lands where it was.
+   */
+  layout?: Pick<DOMRect, "left" | "top" | "width" | "height">[];
+  /**
+   * Per object: the custom properties its markup references and the inherited
+   * text properties, resolved where it was copied. The target slide's root may
+   * not define them, so paste re-applies whatever differs there.
+   */
+  context?: Record<string, string>[];
+}
+
+export function slidePositioningLayerOf(fmdSlide: HTMLElement): HTMLElement {
+  return (
+    Array.from(fmdSlide.children).find(
+      (child): child is HTMLElement =>
+        child instanceof HTMLElement &&
+        child.hasAttribute("data-fmd-autofit-content"),
+    ) ?? fmdSlide
+  );
+}
+
+/** Layout px per viewport px for an element under the editor's zoom. */
+export function layoutScaleOf(
+  element: HTMLElement,
+  rect: Pick<DOMRect, "width" | "height"> = element.getBoundingClientRect(),
+): { x: number; y: number } {
+  return {
+    x:
+      element.offsetWidth > 0 && rect.width > 0
+        ? element.offsetWidth / rect.width
+        : 1,
+    y:
+      element.offsetHeight > 0 && rect.height > 0
+        ? element.offsetHeight / rect.height
+        : 1,
+  };
+}
+
+/**
+ * The element's border box in layout px of the slide root. Unlike a viewport
+ * rect it survives a zoom or scroll between reading and using it.
+ */
+export function slideLayoutBoxOf(
+  element: HTMLElement,
+  fmdSlide: HTMLElement,
+  slideRect: DOMRect = fmdSlide.getBoundingClientRect(),
+): Pick<DOMRect, "left" | "top" | "width" | "height"> {
+  const scale = layoutScaleOf(fmdSlide, slideRect);
+  const rect = element.getBoundingClientRect();
+  return {
+    left: (rect.left - slideRect.left) * scale.x,
+    top: (rect.top - slideRect.top) * scale.y,
+    width: rect.width * scale.x,
+    height: rect.height * scale.y,
+  };
+}
+
+function layoutBoxWithin(
+  element: HTMLElement,
+  fmdSlide: HTMLElement,
+): Pick<DOMRect, "left" | "top" | "width" | "height"> {
+  const box = slideLayoutBoxOf(element, fmdSlide);
+  // `left`/`top` position the margin box, so back the margins out.
+  const computed = element.ownerDocument.defaultView?.getComputedStyle(element);
+  const marginLeft = Number.parseFloat(computed?.marginLeft ?? "") || 0;
+  const marginTop = Number.parseFloat(computed?.marginTop ?? "") || 0;
+  return {
+    ...box,
+    left: box.left - marginLeft,
+    top: box.top - marginTop,
+  };
+}
+
+const SLIDE_OBJECT_INHERITED_PROPERTIES = ["font-family", "color"] as const;
+
+function captureSlideObjectContext(
+  element: HTMLElement,
+  html: string,
+): Record<string, string> {
+  const computed = element.ownerDocument.defaultView?.getComputedStyle(element);
+  const context: Record<string, string> = {};
+  if (!computed) return context;
+  for (const match of html.matchAll(/var\(\s*(--[\w-]+)/g)) {
+    const value = computed.getPropertyValue(match[1]).trim();
+    if (value) context[match[1]] = value;
+  }
+  for (const property of SLIDE_OBJECT_INHERITED_PROPERTIES) {
+    const value = computed.getPropertyValue(property).trim();
+    if (value) context[property] = value;
+  }
+  return context;
+}
+
+/** Pin what the target's containing block would not give the pasted object. */
+export function applySlideObjectContext(
+  element: HTMLElement,
+  context: Record<string, string> | undefined,
+  containingBlock: HTMLElement,
+): void {
+  if (!context) return;
+  // The pasted element still belongs to its template's inert document.
+  const target =
+    containingBlock.ownerDocument.defaultView?.getComputedStyle(
+      containingBlock,
+    );
+  if (!target) return;
+  for (const [property, value] of Object.entries(context)) {
+    if (target.getPropertyValue(property).trim() === value) continue;
+    if (!property.startsWith("--") && element.style.getPropertyValue(property))
+      continue;
+    element.style.setProperty(property, value);
+  }
 }
 
 const SLIDE_OBJECT_CLIPBOARD_MARKER =
@@ -6306,17 +6642,27 @@ export function copySlideObjects(
   elements: HTMLElement[],
   storedForm?: (copy: HTMLElement) => string | null,
 ): CopiedSlideObjects {
-  return {
-    html: normalizeSlideObjectRoots(elements)
-      .filter(isValidSlideClipboardRoot)
-      .map((element) => {
-        const clone = cloneSlideObject(element);
-        const html = storedForm?.(clone);
-        if (html != null) return html;
-        stripSourceStamps(clone);
-        return clone.outerHTML;
-      }),
-  };
+  const roots = normalizeSlideObjectRoots(elements).filter(
+    isValidSlideClipboardRoot,
+  );
+  const html = roots.map((element) => {
+    const clone = cloneSlideObject(element);
+    const stored = storedForm?.(clone);
+    if (stored != null) return stored;
+    stripSourceStamps(clone);
+    return clone.outerHTML;
+  });
+  const context = roots.map((element, index) =>
+    captureSlideObjectContext(element, html[index]),
+  );
+  // Boxes only mean something relative to one shared slide root.
+  const fmdSlide = roots[0]?.closest<HTMLElement>(".fmd-slide");
+  const layout =
+    fmdSlide &&
+    roots.every((element) => element.closest(".fmd-slide") === fmdSlide)
+      ? roots.map((element) => layoutBoxWithin(element, fmdSlide))
+      : undefined;
+  return { html, layout, context };
 }
 
 export const SLIDE_OBJECT_PASTE_OFFSET = 16;

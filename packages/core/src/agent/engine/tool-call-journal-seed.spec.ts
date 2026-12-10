@@ -1,9 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
+import { runAgentLoop } from "../production-agent.js";
+import * as runStore from "../run-store.js";
 import {
   JOURNALED_TOOL_REPLAY_PREFIX,
   RECOVERED_TOOL_REPLAY_PREFIX,
   loadedSkillPagesContext,
+  loadPriorTurnToolCallJournal,
+  overlayCompletedExecutionStepOutcomes,
   seedRepeatedToolErrorCountsFromJournal,
   seedRepeatedToolCallCountsFromJournal,
   type PriorTurnToolCallSequenceEntry,
@@ -59,6 +63,32 @@ describe("seedRepeatedToolCallCountsFromJournal", () => {
         [`check:{"deckId":"deck-1"}`, 1],
       ]),
     );
+  });
+
+  it("resets other repeat counts after a write that failed once its changes saved", () => {
+    const calls: PriorTurnToolCallSequenceEntry[] = [
+      { event: "start", name: "check", input: { deckId: "deck-1" } },
+      {
+        event: "done",
+        name: "check",
+        input: { deckId: "deck-1" },
+        result: "overflow",
+        isError: false,
+        matchedStart: true,
+      },
+      { event: "start", name: "edit", input: { slide: 1 } },
+      {
+        event: "done",
+        name: "edit",
+        input: { slide: 1 },
+        result: "Its changes are already applied: do not retry it.",
+        isError: true,
+        completedSideEffect: true,
+        matchedStart: true,
+      },
+    ];
+
+    expect(seed(calls)).toEqual(new Map([[`edit:{"slide":1}`, 1]]));
   });
 
   it("preserves pending parallel calls across successful-write resets", () => {
@@ -236,6 +266,87 @@ describe("seedRepeatedToolErrorCountsFromJournal", () => {
   const seedErrors = (calls: PriorTurnToolCallSequenceEntry[]) =>
     seedRepeatedToolErrorCountsFromJournal(calls, keyForCall, (error) => error);
 
+  it("does not treat approval pauses or skipped calls as successful executions", () => {
+    const calls: PriorTurnToolCallSequenceEntry[] = [
+      {
+        event: "done",
+        name: "edit",
+        input: {},
+        result: "bad input",
+        isError: true,
+        matchedStart: true,
+      },
+      {
+        event: "done",
+        name: "edit",
+        input: {},
+        result: "approval required",
+        isError: false,
+        approvalPause: true,
+        matchedStart: true,
+      },
+      {
+        event: "done",
+        name: "edit",
+        input: {},
+        result: "not executed",
+        isError: false,
+        notExecuted: true,
+        matchedStart: true,
+      },
+    ];
+    expect(seedErrors(calls).failureStreaks.get("edit")).toBe(1);
+  });
+
+  it("keeps changing errors across continuation and resets only a successful tool", () => {
+    const calls: PriorTurnToolCallSequenceEntry[] = [
+      {
+        event: "done",
+        name: "edit",
+        input: { id: 1 },
+        result: "bad field",
+        isError: true,
+        matchedStart: true,
+      },
+      {
+        event: "done",
+        name: "read",
+        input: {},
+        result: "found",
+        isError: false,
+        matchedStart: true,
+      },
+      {
+        event: "done",
+        name: "edit",
+        input: { id: 2 },
+        result: "bad filter",
+        isError: true,
+        matchedStart: true,
+      },
+      {
+        event: "done",
+        name: "edit",
+        input: { id: 2 },
+        result: "bad filter",
+        isError: true,
+        replayed: true,
+        matchedStart: true,
+      },
+    ];
+    expect(seedErrors(calls).failureStreaks.get("edit")).toBe(2);
+    calls.push({
+      event: "done",
+      name: "edit",
+      input: { id: 3 },
+      result: "saved",
+      isError: false,
+      completedSideEffect: true,
+      matchedStart: true,
+    });
+    expect(seedErrors(calls).failureStreaks.has("edit")).toBe(false);
+  });
+
   it("replays mutation boundaries when seeding repeated errors", () => {
     const result = seedErrors([
       {
@@ -268,7 +379,9 @@ describe("seedRepeatedToolErrorCountsFromJournal", () => {
     expect(result.sameArguments).toEqual(
       new Map([[`read:{"id":1}:same error`, 1]]),
     );
-    expect(result.sameTool).toEqual(new Map([["read:same error", 1]]));
+    expect(result.sameTool).toEqual(
+      new Map([["read", new Map([["same error", 1]])]]),
+    );
   });
 
   it("keeps the successful mutating action's own error counts", () => {
@@ -301,7 +414,36 @@ describe("seedRepeatedToolErrorCountsFromJournal", () => {
     ]);
 
     expect(result.sameArguments.get(`write:{"id":1}:same error`)).toBe(2);
-    expect(result.sameTool.get("write:same error")).toBe(2);
+    expect(result.sameTool.get("write")?.get("same error")).toBe(2);
+  });
+
+  it("counts a committed failure's error and resets the others", () => {
+    const result = seedErrors([
+      {
+        event: "done",
+        name: "read",
+        input: { id: 1 },
+        result: "same error",
+        isError: true,
+        matchedStart: false,
+      },
+      {
+        event: "done",
+        name: "write",
+        input: { id: 1 },
+        result: "do not retry",
+        isError: true,
+        completedSideEffect: true,
+        matchedStart: false,
+      },
+    ]);
+
+    expect(result.sameArguments).toEqual(
+      new Map([[`write:{"id":1}:do not retry`, 1]]),
+    );
+    expect(result.sameTool).toEqual(
+      new Map([["write", new Map([["do not retry", 1]])]]),
+    );
   });
 
   it("applies replayed write boundaries without counting replayed errors", () => {
@@ -350,8 +492,8 @@ describe("seedRepeatedToolErrorCountsFromJournal", () => {
     );
     expect(result.sameTool).toEqual(
       new Map([
-        ["write:same error", 1],
-        ["read:same error", 1],
+        ["write", new Map([["same error", 1]])],
+        ["read", new Map([["same error", 1]])],
       ]),
     );
   });
@@ -499,4 +641,600 @@ describe("loadedSkillPagesContext", () => {
     expect(result.length).toBeLessThanOrEqual(40_000);
     expect(result).toContain("Omitted to fit loaded-skill context");
   });
+});
+
+const SYNTHETIC_PRIVATE_REPLAY_IDENTITY = `hmac-v1:${"a".repeat(64)}`;
+
+describe("private prior-turn recovery", () => {
+  it("resumes a completed private tool pair with an HMAC replay identity without persisting private content", async () => {
+    const read = vi
+      .spyOn(runStore, "getCurrentTurnEventsForThread")
+      .mockResolvedValue([
+        {
+          type: "tool_start",
+          id: "private-call",
+          tool: "write",
+          input: {},
+          omitFromPersistedHistory: true,
+        },
+        {
+          type: "tool_done",
+          id: "private-call",
+          tool: "write",
+          input: {},
+          result: "[Private content omitted]",
+          completedSideEffect: true,
+          privateReplayIdentity: SYNTHETIC_PRIVATE_REPLAY_IDENTITY,
+          omitFromPersistedHistory: true,
+        },
+      ]);
+    try {
+      const result = await loadPriorTurnToolCallJournal("thread", "turn");
+      expect(result).toMatchObject({
+        status: "read",
+        toolCallJournal: {
+          completed: [
+            expect.objectContaining({
+              id: "private-call",
+              tool: "write",
+              result: "[Private content omitted]",
+              committed: true,
+              privateReplayIdentity: SYNTHETIC_PRIVATE_REPLAY_IDENTITY,
+            }),
+          ],
+          interrupted: [],
+        },
+      });
+    } finally {
+      read.mockRestore();
+    }
+  });
+
+  it("resumes a completed private tool pair from its redacted ledger entry", async () => {
+    const read = vi
+      .spyOn(runStore, "getCurrentTurnEventsForThread")
+      .mockResolvedValue([
+        {
+          type: "tool_start",
+          id: "private-call-no-identity",
+          tool: "write",
+          input: {},
+          omitFromPersistedHistory: true,
+        },
+        {
+          type: "tool_done",
+          id: "private-call-no-identity",
+          tool: "write",
+          input: {},
+          result: "[Private content omitted]",
+          completedSideEffect: true,
+          omitFromPersistedHistory: true,
+        },
+      ]);
+    try {
+      expect(
+        await loadPriorTurnToolCallJournal("thread", "turn"),
+      ).toMatchObject({
+        status: "read",
+        priorToolResults: [
+          {
+            name: "write",
+            content: "[Private content omitted]",
+            isError: false,
+          },
+        ],
+      });
+    } finally {
+      read.mockRestore();
+    }
+  });
+
+  it("keeps a recovered private step private", async () => {
+    const steps = vi
+      .spyOn(runStore, "getCompletedAgentExecutionSteps")
+      .mockResolvedValue([
+        {
+          stepId: "private-call",
+          operationId: "private-call",
+          toolName: "write",
+          inputJson: JSON.stringify({
+            argumentsHash: "a".repeat(64),
+            input: {},
+          }),
+          resultJson: JSON.stringify({
+            result: "[Private content omitted]",
+            isError: false,
+            completedSideEffect: true,
+          }),
+        },
+      ]);
+    try {
+      const events = await overlayCompletedExecutionStepOutcomes(
+        "thread",
+        "turn",
+        [
+          {
+            type: "tool_start",
+            id: "private-call",
+            tool: "write",
+            input: {},
+            omitFromPersistedHistory: true,
+          },
+        ],
+      );
+      expect(events.at(-1)).toMatchObject({
+        type: "tool_done",
+        completedSideEffect: true,
+        omitFromPersistedHistory: true,
+      });
+    } finally {
+      steps.mockRestore();
+    }
+  });
+
+  it.each([
+    [
+      "an unfinished private call",
+      [
+        {
+          type: "tool_start" as const,
+          id: "private-call",
+          tool: "write",
+          input: {},
+          omitFromPersistedHistory: true as const,
+        },
+      ],
+    ],
+    [
+      "a private call whose outcome is unknown",
+      [
+        {
+          type: "tool_start" as const,
+          id: "private-call",
+          tool: "write",
+          input: {},
+          omitFromPersistedHistory: true as const,
+        },
+        {
+          type: "tool_done" as const,
+          id: "private-call",
+          tool: "write",
+          input: {},
+          result: "[Private content omitted]",
+          isError: true,
+          outcomeUnknown: true as const,
+          omitFromPersistedHistory: true as const,
+        },
+      ],
+    ],
+    [
+      "a failed private call with no side-effect status",
+      [
+        {
+          type: "tool_start" as const,
+          id: "private-call",
+          tool: "write",
+          input: {},
+          omitFromPersistedHistory: true as const,
+        },
+        {
+          type: "tool_done" as const,
+          id: "private-call",
+          tool: "write",
+          input: {},
+          result: "[Private content omitted]",
+          isError: true,
+          omitFromPersistedHistory: true as const,
+        },
+      ],
+    ],
+  ])("refuses to resume %s", async (_label, events) => {
+    const read = vi
+      .spyOn(runStore, "getCurrentTurnEventsForThread")
+      .mockResolvedValue(events);
+    try {
+      expect(
+        await loadPriorTurnToolCallJournal("thread", "turn"),
+      ).toMatchObject({
+        status: "unreadable",
+        code: "private_history_unrecoverable",
+      });
+    } finally {
+      read.mockRestore();
+    }
+  });
+
+  it("resumes a private approval pause followed by the approved private execution", async () => {
+    const read = vi
+      .spyOn(runStore, "getCurrentTurnEventsForThread")
+      .mockResolvedValue([
+        {
+          type: "tool_start",
+          id: "approval-call",
+          tool: "write",
+          input: {},
+          omitFromPersistedHistory: true,
+        },
+        {
+          type: "tool_done",
+          id: "approval-call",
+          tool: "write",
+          input: {},
+          result: "[Private content omitted]",
+          approvalPause: true,
+          completedSideEffect: false,
+          omitFromPersistedHistory: true,
+        },
+        {
+          type: "tool_start",
+          id: "approval-call",
+          tool: "write",
+          input: {},
+          omitFromPersistedHistory: true,
+        },
+        {
+          type: "tool_done",
+          id: "approval-call",
+          tool: "write",
+          input: {},
+          result: "[Private content omitted]",
+          completedSideEffect: true,
+          privateReplayIdentity: SYNTHETIC_PRIVATE_REPLAY_IDENTITY,
+          omitFromPersistedHistory: true,
+        },
+      ]);
+    try {
+      expect(
+        await loadPriorTurnToolCallJournal("thread", "turn"),
+      ).toMatchObject({
+        status: "read",
+      });
+    } finally {
+      read.mockRestore();
+    }
+  });
+
+  it("refuses to resume an interrupted private tool or unknown private outcome", async () => {
+    for (const events of [
+      [
+        {
+          type: "tool_start" as const,
+          id: "interrupted-private-call",
+          tool: "write",
+          input: {},
+          omitFromPersistedHistory: true as const,
+        },
+      ],
+      [
+        {
+          type: "tool_start" as const,
+          id: "unknown-private-call",
+          tool: "write",
+          input: {},
+          omitFromPersistedHistory: true as const,
+        },
+        {
+          type: "tool_done" as const,
+          id: "unknown-private-call",
+          tool: "write",
+          input: {},
+          result: "[Private content omitted]",
+          outcomeUnknown: true as const,
+          omitFromPersistedHistory: true as const,
+        },
+      ],
+    ]) {
+      const read = vi
+        .spyOn(runStore, "getCurrentTurnEventsForThread")
+        .mockResolvedValue(events);
+      try {
+        expect(
+          await loadPriorTurnToolCallJournal("thread", "turn"),
+        ).toMatchObject({
+          status: "unreadable",
+          code: "private_history_unrecoverable",
+        });
+      } finally {
+        read.mockRestore();
+      }
+    }
+  });
+});
+
+it("resumes a matched private approval pause that did not execute", async () => {
+  const read = vi
+    .spyOn(runStore, "getCurrentTurnEventsForThread")
+    .mockResolvedValue([
+      {
+        type: "tool_start",
+        id: "approval-call",
+        tool: "write",
+        input: {},
+        omitFromPersistedHistory: true,
+      },
+      {
+        type: "tool_done",
+        id: "approval-call",
+        tool: "write",
+        input: {},
+        result: "[Private content omitted]",
+        approvalPause: true,
+        completedSideEffect: false,
+        omitFromPersistedHistory: true,
+      },
+    ]);
+  try {
+    expect(await loadPriorTurnToolCallJournal("thread", "turn")).toMatchObject({
+      status: "read",
+    });
+  } finally {
+    read.mockRestore();
+  }
+});
+
+it("continues to read a public prior tool journal", async () => {
+  const read = vi
+    .spyOn(runStore, "getCurrentTurnEventsForThread")
+    .mockResolvedValue([
+      {
+        type: "tool_start",
+        id: "public-call",
+        tool: "write",
+        input: { id: "public" },
+      },
+      {
+        type: "tool_done",
+        id: "public-call",
+        tool: "write",
+        input: { id: "public" },
+        result: "done",
+        completedSideEffect: true,
+      },
+    ]);
+  try {
+    expect(await loadPriorTurnToolCallJournal("thread", "turn")).toMatchObject({
+      status: "read",
+    });
+  } finally {
+    read.mockRestore();
+  }
+});
+
+it("finishes a resumed private turn without repeating its write", async () => {
+  const read = vi
+    .spyOn(runStore, "getCurrentTurnEventsForThread")
+    .mockResolvedValue([
+      {
+        type: "tool_start",
+        id: "earlier-call",
+        tool: "write",
+        input: {},
+        omitFromPersistedHistory: true,
+      },
+      {
+        type: "tool_done",
+        id: "earlier-call",
+        tool: "write",
+        input: {},
+        result: "[Private content omitted]",
+        completedSideEffect: true,
+        omitFromPersistedHistory: true,
+      },
+    ]);
+  const { z } = await import("zod");
+  const run = vi.fn(async () => "saved");
+  const events: import("../types.js").AgentChatEvent[] = [];
+  const engine: import("./types.js").AgentEngine = {
+    name: "synthetic",
+    label: "Synthetic",
+    defaultModel: "synthetic",
+    supportedModels: ["synthetic"],
+    capabilities: {
+      thinking: false,
+      promptCaching: false,
+      vision: false,
+      computerUse: false,
+      parallelToolCalls: false,
+    },
+    async *stream() {
+      streams += 1;
+      if (streams > 1) {
+        yield { type: "text-delta" as const, text: "Saved your draft." };
+        yield {
+          type: "assistant-content" as const,
+          parts: [{ type: "text" as const, text: "Saved your draft." }],
+        };
+        yield { type: "stop" as const, reason: "end_turn" as const };
+        return;
+      }
+      yield {
+        type: "assistant-content" as const,
+        parts: [
+          {
+            type: "tool-call" as const,
+            id: "new-call",
+            name: "write",
+            input: { text: "synthetic" },
+          },
+        ],
+      };
+      yield { type: "stop" as const, reason: "tool_use" as const };
+    },
+  };
+  let streams = 0;
+  try {
+    await runAgentLoop({
+      engine,
+      model: "synthetic",
+      systemPrompt: "synthetic",
+      tools: [],
+      messages: [
+        { role: "user", content: [{ type: "text", text: "new checkpoint" }] },
+      ],
+      actions: {
+        write: {
+          schema: z.object({ text: z.string() }),
+          tool: {
+            description: "Synthetic write",
+            parameters: {
+              type: "object",
+              properties: { text: { type: "string" } },
+              required: ["text"],
+            },
+          },
+          readOnly: false,
+          persistInChatHistory: false,
+          run,
+        },
+      },
+      threadId: "thread",
+      turnId: "same-turn",
+      historyPrivacyState: { private: true, recorded: true },
+      send: (event) => events.push(event),
+      signal: new AbortController().signal,
+    });
+    expect(run).not.toHaveBeenCalled();
+    expect(events).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          type: "tool_done",
+          id: "new-call",
+          notExecuted: true,
+          completedSideEffect: false,
+        }),
+        expect.objectContaining({ type: "text", text: "Saved your draft." }),
+      ]),
+    );
+    expect(events.some((event) => event.type === "error")).toBe(false);
+  } finally {
+    read.mockRestore();
+  }
+});
+
+it("skips execution-step overlay lookups for already-completed private tool calls", async () => {
+  const read = vi
+    .spyOn(runStore, "getCurrentTurnEventsForThread")
+    .mockResolvedValue([
+      {
+        type: "tool_start",
+        id: "private-done-call",
+        tool: "create-draft",
+        input: {},
+        omitFromPersistedHistory: true,
+      },
+      {
+        type: "tool_done",
+        id: "private-done-call",
+        tool: "create-draft",
+        input: {},
+        result: "[Private content omitted]",
+        completedSideEffect: true,
+        omitFromPersistedHistory: true,
+      },
+    ]);
+  const getCompleted = vi
+    .spyOn(runStore, "getCompletedAgentExecutionSteps")
+    .mockResolvedValue(new Map());
+  try {
+    const result = await loadPriorTurnToolCallJournal("thread", "turn", {
+      recoverCompletedExecutionSteps: true,
+    });
+    expect(result).toMatchObject({ status: "read" });
+    expect(getCompleted).not.toHaveBeenCalled();
+  } finally {
+    read.mockRestore();
+    getCompleted.mockRestore();
+  }
+});
+
+it("rejects duplicate completion for a non-approval private tool id while allowing approval pause followed by completion", async () => {
+  const duplicateRead = vi
+    .spyOn(runStore, "getCurrentTurnEventsForThread")
+    .mockResolvedValue([
+      {
+        type: "tool_start",
+        id: "dup-private",
+        tool: "create-draft",
+        input: {},
+        omitFromPersistedHistory: true,
+      },
+      {
+        type: "tool_done",
+        id: "dup-private",
+        tool: "create-draft",
+        input: {},
+        result: "[Private content omitted]",
+        completedSideEffect: true,
+        omitFromPersistedHistory: true,
+      },
+      {
+        type: "tool_start",
+        id: "dup-private",
+        tool: "create-draft",
+        input: {},
+        omitFromPersistedHistory: true,
+      },
+      {
+        type: "tool_done",
+        id: "dup-private",
+        tool: "create-draft",
+        input: {},
+        result: "[Private content omitted]",
+        completedSideEffect: true,
+        omitFromPersistedHistory: true,
+      },
+    ]);
+  try {
+    expect(await loadPriorTurnToolCallJournal("thread", "turn")).toMatchObject({
+      status: "unreadable",
+      code: "private_history_unrecoverable",
+    });
+  } finally {
+    duplicateRead.mockRestore();
+  }
+
+  const approvedRead = vi
+    .spyOn(runStore, "getCurrentTurnEventsForThread")
+    .mockResolvedValue([
+      {
+        type: "tool_start",
+        id: "approved-private",
+        tool: "create-draft",
+        input: {},
+        omitFromPersistedHistory: true,
+      },
+      {
+        type: "tool_done",
+        id: "approved-private",
+        tool: "create-draft",
+        input: {},
+        result: "[Private content omitted]",
+        approvalPause: true,
+        completedSideEffect: false,
+        omitFromPersistedHistory: true,
+      },
+      {
+        type: "tool_start",
+        id: "approved-private",
+        tool: "create-draft",
+        input: {},
+        omitFromPersistedHistory: true,
+      },
+      {
+        type: "tool_done",
+        id: "approved-private",
+        tool: "create-draft",
+        input: {},
+        result: "[Private content omitted]",
+        completedSideEffect: true,
+        omitFromPersistedHistory: true,
+      },
+    ]);
+  try {
+    expect(await loadPriorTurnToolCallJournal("thread", "turn")).toMatchObject({
+      status: "read",
+    });
+  } finally {
+    approvedRead.mockRestore();
+  }
 });

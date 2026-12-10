@@ -1,3 +1,4 @@
+// oracle-change: Capabilities are published through authorized discovery after removing the standalone route.
 import { createApp, defineEventHandler, type H3Event } from "h3";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -114,6 +115,23 @@ describe("OpenAI plugin domain challenge", () => {
     expect(await response.text()).toBe("challenge-token");
   });
 
+  it("localizes the OAuth popup completion page from the request language", async () => {
+    const app = createApp();
+    app.use("/_agent-native/oauth/popup", createOAuthPopupWaitingHandler());
+
+    const response = await app.fetch(
+      new Request(
+        "http://example.test/_agent-native/oauth/popup?complete=workspace-connection",
+        { headers: { "Accept-Language": "es-ES" } },
+      ),
+    );
+    const html = await response.text();
+
+    expect(response.headers.get("content-language")).toBe("es-ES");
+    expect(html).toContain('<html lang="es-ES" dir="ltr">');
+    expect(html).toContain("<h1>Conexión completada</h1>");
+  });
+
   it("does not expose a challenge until a token is configured", async () => {
     const app = createApp();
     app.use(
@@ -164,7 +182,9 @@ describe("OAuth popup waiting route", () => {
     expect(response.headers.get("cross-origin-opener-policy")).toBe(
       "unsafe-none",
     );
-    expect(await response.text()).not.toContain("script");
+    const html = await response.text();
+    expect(html).not.toContain("script");
+    expect(html).not.toContain("style");
   });
 
   it("notifies the same-origin opener after a workspace OAuth return", async () => {
@@ -178,11 +198,46 @@ describe("OAuth popup waiting route", () => {
     );
 
     expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(response.headers.get("content-language")).toBe("en-US");
     expect(response.headers.get("content-security-policy")).toBe(
-      "default-src 'none'; script-src 'unsafe-inline'; frame-ancestors 'none'",
+      "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'",
     );
-    expect(await response.text()).toContain(
-      'postMessage({type:"agent-native:workspace-connection-complete"},window.location.origin)',
+    const html = await response.text();
+    expect(html).toContain("<title>Connection done</title>");
+    expect(html).toContain('<svg viewBox="0 0 24 24"');
+    expect(html).toContain("<h1>Connection done</h1>");
+    expect(html).toContain("width: 80px; height: 80px; color: #22c55e;");
+    expect(html).toContain("setTimeout(() => window.close(), 2000)");
+    expect(html).toContain(
+      'postMessage({type:"agent-native:workspace-connection-complete"}, window.location.origin)',
+    );
+  });
+
+  it("keeps the completion page's opener alive by matching the framework COOP", async () => {
+    const app = createApp();
+    app.use(createSecurityHeadersMiddleware());
+    app.use("/_agent-native/oauth/popup", createOAuthPopupWaitingHandler());
+    app.use(
+      "/settings",
+      defineEventHandler(() => new Response("<!doctype html>")),
+    );
+
+    const opener = await app.fetch(new Request("http://example.test/settings"));
+    const completion = await app.fetch(
+      new Request(
+        "http://example.test/_agent-native/oauth/popup?complete=workspace-connection",
+      ),
+    );
+
+    // The completion page posts to window.opener. A COOP value that differs
+    // from the opener's severs that handle before the script runs, so the
+    // add-account dialog never closes. The waiting page keeps
+    // `unsafe-none` because the opener has to replace it with the provider URL.
+    expect(completion.headers.get("cross-origin-opener-policy")).toBe(
+      "same-origin-allow-popups",
+    );
+    expect(completion.headers.get("cross-origin-opener-policy")).toBe(
+      opener.headers.get("cross-origin-opener-policy"),
     );
   });
 
@@ -202,11 +257,34 @@ describe("OAuth popup waiting route", () => {
       `localStorage.setItem("agent-native:mcp-connection-completion:${completionId}","1")`,
     );
     expect(html).toContain(
-      `postMessage({type:"agent-native:workspace-connection-complete",completionId:"${completionId}"},window.location.origin)`,
+      `postMessage({type:"agent-native:workspace-connection-complete",completionId:"${completionId}"}, window.location.origin)`,
     );
     expect(html.indexOf("localStorage.setItem")).toBeLessThan(
       html.indexOf("postMessage"),
     );
+  });
+
+  it("also notifies an opener on a listed UI origin", async () => {
+    vi.stubEnv("CORS_ALLOWED_ORIGINS", "app.example.test");
+    const app = createApp();
+    app.use("/_agent-native/oauth/popup", createOAuthPopupWaitingHandler());
+    const completionId = "8d1bd7cf-419e-4ff0-8545-19dedb819154";
+
+    const html = await (
+      await app.fetch(
+        new Request(
+          `http://example.test/_agent-native/oauth/popup?complete=workspace-connection&resume=${completionId}`,
+        ),
+      )
+    ).text();
+
+    expect(html).toContain(
+      `postMessage({type:"agent-native:workspace-connection-complete",completionId:"${completionId}"}, window.location.origin)`,
+    );
+    expect(html).toContain(
+      `for (const origin of ["https://app.example.test"]) window.opener?.postMessage({type:"agent-native:workspace-connection-complete",completionId:"${completionId}"}, origin);`,
+    );
+    vi.unstubAllEnvs();
   });
 
   it("stays reachable from the framework pages that open it", async () => {
@@ -243,6 +321,7 @@ describe("OAuth popup waiting route", () => {
       const token = signEmbedSessionToken({
         ownerEmail: "owner@example.com",
         targetPath: "/_agent-native/oauth/popup",
+        audienceHost: "http://example.test",
         ttlSeconds: 60,
       });
       const app = createApp();
@@ -950,6 +1029,35 @@ describe("buildBuilderWaitlistFormPayload", () => {
         useCase: "design_publish_app",
       },
     });
+  });
+
+  it("sends a page URL with its query and hash scrubbed", () => {
+    const event = createMockEvent(
+      "https://forms.agent-native.com/_agent-native/builder/branch-waitlist",
+    );
+    const dirty =
+      "https://design.agent-native.com/design/abc?utm_source=news&p-key=canary-secret#access_token=canary-secret";
+    const clean =
+      "https://design.agent-native.com/design/abc?utm_source=news&p-key=%3Credacted%3E#access_token=%3Credacted%3E";
+
+    const fromBody = buildBuilderWaitlistFormPayload(event, "a@example.com", {
+      pageUrl: dirty,
+    });
+    const refererEvent = createMockEvent(
+      "https://forms.agent-native.com/_agent-native/builder/branch-waitlist",
+    );
+    refererEvent.req.headers.set("referer", dirty);
+    const fromReferer = buildBuilderWaitlistFormPayload(
+      refererEvent,
+      "a@example.com",
+      {},
+    );
+
+    for (const payload of [fromBody, fromReferer]) {
+      expect(payload.data.appUrl).toBe(clean);
+      expect(payload._meta.pageUrl).toBe(clean);
+      expect(JSON.stringify(payload)).not.toContain("canary-secret");
+    }
   });
 
   it("maps the design make-real waitlist to a supported Design category", () => {

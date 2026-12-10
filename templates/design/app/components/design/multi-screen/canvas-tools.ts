@@ -54,12 +54,7 @@ export function shouldBoardSurfaceCapturePointerEvents(args: {
 }) {
   if (args.gestureActive) return false;
   const tool = normalizeCanvasTool(args.tool as MultiScreenCanvasTool);
-  return (
-    !getDraftCreationTool(tool) &&
-    tool !== "hand" &&
-    tool !== "comment" &&
-    tool !== "draw"
-  );
+  return !getDraftCreationTool(tool) && tool !== "hand" && tool !== "comment";
 }
 
 export function shouldBeginCanvasPan(args: { button: number; tool: string }) {
@@ -67,27 +62,6 @@ export function shouldBeginCanvasPan(args: { button: number; tool: string }) {
     args.button === 1 ||
     (args.button === 0 &&
       normalizeCanvasTool(args.tool as MultiScreenCanvasTool) === "hand")
-  );
-}
-
-export function shouldShowFrameFullViewButton(args: {
-  emphasized: boolean;
-  showFullView?: boolean;
-  childHoverActive?: boolean;
-}) {
-  return args.emphasized || !!args.showFullView || !!args.childHoverActive;
-}
-
-export function shouldShowBreakpointMenuAffordance(args: {
-  canEdit: boolean;
-  hasRemoveOrChangeWidth: boolean;
-  isActive: boolean;
-  menuOpen: boolean;
-}): boolean {
-  return (
-    args.canEdit &&
-    args.hasRemoveOrChangeWidth &&
-    (args.isActive || args.menuOpen)
   );
 }
 

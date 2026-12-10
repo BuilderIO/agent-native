@@ -15,6 +15,7 @@ export {
 export {
   readOAuthCredentialState,
   resolveOAuthCredentialAccess,
+  resolveOAuthTokenBundleAccess,
   markOAuthReconnectRequired,
   revokeOAuthCredential,
   saveOAuthCredential,
@@ -27,5 +28,6 @@ export {
 
 export {
   refreshExpiringGoogleTokens,
+  resolveStoredGoogleAccountTokens,
   startGoogleTokenRefreshLoop,
 } from "./google-refresh.js";

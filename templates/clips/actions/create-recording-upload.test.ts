@@ -9,6 +9,15 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@agent-native/core/action", () => ({
   defineAction: (options: unknown) => options,
+  ActionInputValidationError: class ActionInputValidationError extends Error {
+    constructor(
+      message: string,
+      readonly paths: readonly string[] = [],
+    ) {
+      super(message);
+      this.name = "ActionInputValidationError";
+    }
+  },
 }));
 
 vi.mock("@agent-native/core/server", () => ({
@@ -36,12 +45,18 @@ vi.mock("./create-recording.js", () => ({
 
 import action from "./create-recording-upload";
 
+const uploadAction = action as unknown as {
+  description: string;
+  run: (args: Record<string, unknown>, context: unknown) => Promise<unknown>;
+};
+
 const MIB = 1024 * 1024;
 
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.getRequestContext.mockReturnValue({
     requestOrigin: "https://clips.example",
+    authUserId: "user-1",
   });
   mocks.createRecordingRun.mockResolvedValue({
     id: "rec-1",
@@ -80,6 +95,7 @@ describe("create-recording-upload", () => {
         title: "PR 7419 chart fixes",
         visibility: "private",
         mimeType: "video/mp4",
+        sizeBytes: 7 * MIB,
         width: 1920,
         height: 1080,
         hasAudio: true,
@@ -92,6 +108,7 @@ describe("create-recording-upload", () => {
     expect(mocks.createRecordingUploadTicket).toHaveBeenCalledWith(
       "owner@example.com",
       "rec-1",
+      "user-1",
     );
     expect(
       mocks.createRecordingUploadTicket.mock.invocationCallOrder[0],
@@ -155,16 +172,33 @@ describe("create-recording-upload", () => {
     expect(mocks.releaseRecordingUploadTicket).toHaveBeenCalledWith(
       "owner@example.com",
       "rec-1",
+      "hash",
     );
   });
 
-  it("refuses files over the upload limit before creating a recording", () => {
-    const parsed = (action as any).schema.safeParse({
-      visibility: "org",
-      mimeType: "video/mp4",
-      sizeBytes: 2 * 1024 * MIB + 1,
+  it("refuses files over the upload limit before creating a recording", async () => {
+    await expect(
+      uploadAction.run(
+        {
+          visibility: "org",
+          mimeType: "video/mp4",
+          sizeBytes: 2 * 1024 * MIB + 1,
+        },
+        { caller: "mcp", userEmail: "owner@example.com" },
+      ),
+    ).rejects.toMatchObject({
+      name: "ActionInputValidationError",
+      paths: ["sizeBytes"],
+      message: expect.stringContaining("2 GB"),
     });
-    expect(parsed.success).toBe(false);
+    expect(mocks.createRecordingUploadTicket).not.toHaveBeenCalled();
+    expect(mocks.createRecordingRun).not.toHaveBeenCalled();
+  });
+
+  it("keeps the upload limit out of the action's build-time metadata", () => {
+    expect(uploadAction.description).not.toMatch(
+      /\d+(\.\d+)?\s?(GB|MB)\b(?! by default)/,
+    );
   });
 
   it("requires an explicit visibility and a supported video type", () => {

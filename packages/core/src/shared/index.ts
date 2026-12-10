@@ -1,3 +1,4 @@
+export { parseAgentChatReferences } from "./agent-chat-references.js";
 export {
   agentChat,
   type AgentChatMessage,
@@ -10,7 +11,22 @@ export {
   stripAgentChatContextFromMessage,
   type AgentChatMessageParts,
 } from "./agent-chat-context.js";
+export {
+  AGENT_SELECTION_CONTEXT_KEY_PREFIX,
+  AGENT_SELECTION_STATE_KEY,
+  agentSelectionContextKey,
+  formatAgentSelectionPreamble,
+  isAgentSelectionContextKey,
+  parseAgentSelectionContextKey,
+  type AgentSelectionReference,
+  type AgentSelectionState,
+  type AgentSelectionStateItem,
+} from "./agent-selection.js";
 export { agentEnv, type EnvVar } from "./agent-env.js";
+export {
+  ACTION_BROWSER_PERSIST_ALLOW,
+  ACTION_BROWSER_PERSIST_HEADER,
+} from "./action-browser-persist.js";
 export {
   APP_STATUS,
   DEFAULT_APP_STATUS,
@@ -43,9 +59,93 @@ export {
   composerSourceListSchema,
   composerSourceReferenceSchema,
   composerSourceResultSchema,
+  composerWebsiteUrlSchema,
   type ComposerSourceRequest,
   type ComposerSourceResult,
 } from "./composer-source.js";
+export {
+  LINK_SUMMARY_APPS,
+  LINK_SUMMARY_KINDS,
+  LINK_SUMMARY_MAX_LINKS,
+  LINK_SUMMARY_TITLE_CHARS,
+  LINK_SUMMARY_URL_CHARS,
+  UNAVAILABLE_LINK_SUMMARY,
+  linkSummaryAvailableSchema,
+  linkSummaryItemFromPath,
+  linkSummaryItemFromUrl,
+  linkSummaryRequestSchema,
+  linkSummaryResultSchema,
+  linkSummarySchema,
+  linkSummaryUnavailableSchema,
+  parseLinkSummaryUrl,
+  pathBelowAppBase,
+  type LinkSummary,
+  type LinkSummaryApp,
+  type LinkSummaryItem,
+  type LinkSummaryKind,
+  type LinkSummaryRequest,
+  type LinkSummaryResult,
+} from "./link-summary.js";
+export {
+  ANALYTICS_CAPTURE_CHART_TYPES,
+  ANALYTICS_CAPTURE_MAX_COLORS,
+  ANALYTICS_CAPTURE_MAX_COLUMNS,
+  ANALYTICS_CAPTURE_MAX_EVENTS,
+  ANALYTICS_CAPTURE_MAX_ROWS,
+  ANALYTICS_CAPTURE_MAX_TABLE_ROWS,
+  ANALYTICS_CAPTURE_MAX_TIME_RANGE_DAYS,
+  ANALYTICS_CAPTURE_PANEL_TYPES,
+  ANALYTICS_CAPTURE_SOURCES,
+  analyticsCaptureCellSchema,
+  analyticsCaptureChartConfigSchema,
+  analyticsCaptureEventSchema,
+  analyticsCaptureRecords,
+  analyticsPanelCaptureRequestSchema,
+  analyticsPanelCaptureSchema,
+  analyticsPanelStatusRequestSchema,
+  analyticsPanelStatusSchema,
+  parseAnalyticsPanelLink,
+  type AnalyticsCaptureCell,
+  type AnalyticsCaptureChartConfig,
+  type AnalyticsCaptureChartType,
+  type AnalyticsCaptureEvent,
+  type AnalyticsCapturePanelType,
+  type AnalyticsCaptureSource,
+  type AnalyticsPanelCapture,
+  type AnalyticsPanelCaptureRequest,
+  type AnalyticsPanelStatus,
+  type AnalyticsPanelStatusRequest,
+} from "./analytics-panel-capture.js";
+export {
+  DESIGN_SCREEN_CAPTURE_MAX_IMAGE_BYTES,
+  DESIGN_SCREEN_CAPTURE_MAX_WIDTH,
+  DESIGN_SCREEN_CAPTURE_MIN_WIDTH,
+  designScreenCaptureRequestSchema,
+  designScreenCaptureSchema,
+  designScreenSourceSchema,
+  designScreenStatusRequestSchema,
+  designScreenStatusSchema,
+  designScreenUrl,
+  parseDesignScreenLink,
+  type DesignScreenCapture,
+  type DesignScreenCaptureRequest,
+  type DesignScreenLink,
+  type DesignScreenSource,
+  type DesignScreenStatus,
+  type DesignScreenStatusRequest,
+} from "./design-screen-capture.js";
+export {
+  checkEmbedAudience,
+  isWiderVisibility,
+  type EmbedAudienceCheck,
+  type EmbedAudienceReason,
+  type EmbedAudienceVerdict,
+  type EmbedVisibility,
+} from "./embed-audience.js";
+export {
+  EMBED_COPY_REFRESH_INTERVAL_MS,
+  isEmbedCopyDue,
+} from "./embed-refresh.js";
 export {
   MAX_USER_REGEX_INPUT_LENGTH,
   MAX_USER_REGEX_LENGTH,
@@ -67,12 +167,22 @@ export {
   type ParsedDataUrl,
 } from "./data-url.js";
 export { stripInlineAttachmentPayloads } from "./attachments.js";
+export {
+  assignFirstRunBuilderCreditsV2,
+  FIRST_RUN_BUILDER_CREDITS_V2_EXPERIMENT_ID,
+  FIRST_RUN_BUILDER_CREDITS_V2_FLAG_KEY,
+  FIRST_RUN_BUILDER_CREDITS_V2_VARIANTS,
+  type FirstRunBuilderCreditsV2Assignment,
+  type FirstRunBuilderCreditsV2RequestAssignment,
+  type FirstRunBuilderCreditsV2Variant,
+} from "./first-run-builder-credits-experiment.js";
 export { stripInlineBytes, type InlineBytesPolicy } from "./inline-bytes.js";
 export {
   DEFAULT_REASONING_EFFORT,
   REASONING_EFFORTS,
   getReasoningEffortOptionsForModel,
   isReasoningEffort,
+  isUnsetReasoningEffort,
   reasoningEffortLabel,
   resolveReasoningEffortSelection,
   type ReasoningEffort,
@@ -113,6 +223,7 @@ export {
 } from "./environment-lanes.js";
 export {
   SSR_HTML_CONTENT_TYPE,
+  SSR_MAX_AGE_HEADER,
   SSR_QUERY_CACHE_KEY_HEADER,
   type SsrHtmlContentTypeOptions,
   withSsrHtmlContentType,
@@ -195,6 +306,7 @@ export {
   AGENT_SIDEBAR_QUERY_PARAM,
   AGENT_SIDEBAR_QUERY_VALUE_CLOSED,
   AGENT_SIDEBAR_QUERY_VALUE_OPEN,
+  AGENT_THREAD_QUERY_PARAM,
   isAgentNativeOpenDeepLink,
   withCollapsedAgentSidebarParam,
 } from "./agent-sidebar-url.js";
@@ -272,6 +384,9 @@ export {
 } from "./agent-readable-resource.js";
 export {
   applyTargetedReplace,
+  describeCandidateKinds,
+  editRemovedTextMessage,
+  findEditThatRemovedText,
   findTargetedMatches,
   type TargetedAmbiguousMatch,
   type TargetedCandidate,
@@ -287,3 +402,10 @@ export {
   stripDiagnosticSnippets,
   wrapDiagnosticSnippet,
 } from "./diagnostic-snippet.js";
+export {
+  AGENT_PROFILE_DESCRIPTION_MAX_LENGTH,
+  AGENT_PROFILE_WHEN_TO_USE_MAX_ITEMS,
+  AGENT_PROFILE_WHEN_TO_USE_MAX_LENGTH,
+  parseAgentProfileMetadata,
+  type AgentProfileMetadata,
+} from "./agent-profile.js";

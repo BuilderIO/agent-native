@@ -9,22 +9,11 @@
  * Every credential resolver orders its scopes with this module, so the rule
  * lives here and nowhere else.
  */
+import { requestScopedMap } from "../cache/index.js";
 import { readOrgMemberRole } from "./personal-provider-key-policy.js";
-import { getRequestContext } from "./request-context.js";
 
 // One role read per (email, org) per request: a chat turn resolves many keys.
-const _requestAnswers = new WeakMap<object, Map<string, Promise<boolean>>>();
-
-function requestCache(): Map<string, Promise<boolean>> | null {
-  const ctx = getRequestContext();
-  if (!ctx || typeof ctx !== "object") return null;
-  let cache = _requestAnswers.get(ctx);
-  if (!cache) {
-    cache = new Map();
-    _requestAnswers.set(ctx, cache);
-  }
-  return cache;
-}
+const requestCache = requestScopedMap<Promise<boolean>>();
 
 function isMissingOrgMembersTable(error: unknown): boolean {
   const candidate = error as { code?: unknown; message?: unknown } | null;

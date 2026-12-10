@@ -13,6 +13,7 @@ import {
   normalizeOrigin,
   rewriteRedirectLocation,
 } from "../packages/core/src/cli/gateway-helpers.ts";
+import { pnpmCommand } from "./lib/pnpm-command.ts";
 
 interface TemplateApp {
   id: string;
@@ -129,6 +130,11 @@ function printHelp(): void {
   console.log(`dev-lazy
 
 Start a lazy template gateway for framework repo development.
+
+When agent-native.json declares deployment.workspace, runs
+\`agent-native workspace-dev\` for that workspace's apps instead, unless
+--apps, --all, --desktop, --electron, --dry-run or --watch-core-dist is
+passed.
 
 Usage:
   node scripts/dev-lazy.ts [options]
@@ -1006,46 +1012,44 @@ function startApp(app: TemplateApp): void {
   const basePath = `/${app.id}`;
   let child: ChildProcess;
   try {
-    child = spawn(
-      "pnpm",
-      [
-        "--dir",
-        app.dir,
-        "exec",
-        "vite",
-        "--host",
-        "127.0.0.1",
-        "--port",
-        String(app.port),
-        "--strictPort",
-      ],
-      {
-        cwd: ROOT,
-        stdio: ["ignore", "pipe", "pipe"],
-        detached: process.platform !== "win32",
-        env: devWatcherEnv({
-          ...process.env,
-          ...appDatabaseEnv(app),
-          ...appLocalEnv(app),
-          ...appGoogleOAuthEnv(app),
-          FORCE_COLOR: "1",
-          APP_NAME: app.id,
-          AGENT_NATIVE_WORKSPACE: "1",
-          AGENT_NATIVE_WORKSPACE_APPS_JSON: workspaceAppsJson(),
-          APP_BASE_PATH: basePath,
-          VITE_AGENT_NATIVE_WORKSPACE: "1",
-          VITE_AGENT_NATIVE_WORKSPACE_APPS_JSON: workspaceAppsJson(),
-          VITE_APP_BASE_PATH: basePath,
-          VITE_WORKSPACE_OAUTH_ORIGIN: workspaceOAuthOrigin(
-            process.env,
-            gatewayUrl,
-          ),
-          VITE_WORKSPACE_GATEWAY_URL: gatewayUrl,
-          PORT: String(app.port),
-          WORKSPACE_GATEWAY_URL: gatewayUrl,
-        }),
-      },
-    );
+    const pnpm = pnpmCommand([
+      "--dir",
+      app.dir,
+      "exec",
+      "vite",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      String(app.port),
+      "--strictPort",
+    ]);
+    child = spawn(pnpm.command, pnpm.args, {
+      cwd: ROOT,
+      shell: pnpm.shell,
+      stdio: ["ignore", "pipe", "pipe"],
+      detached: process.platform !== "win32",
+      env: devWatcherEnv({
+        ...process.env,
+        ...appDatabaseEnv(app),
+        ...appLocalEnv(app),
+        ...appGoogleOAuthEnv(app),
+        FORCE_COLOR: "1",
+        APP_NAME: app.id,
+        AGENT_NATIVE_WORKSPACE: "1",
+        AGENT_NATIVE_WORKSPACE_APPS_JSON: workspaceAppsJson(),
+        APP_BASE_PATH: basePath,
+        VITE_AGENT_NATIVE_WORKSPACE: "1",
+        VITE_AGENT_NATIVE_WORKSPACE_APPS_JSON: workspaceAppsJson(),
+        VITE_APP_BASE_PATH: basePath,
+        VITE_WORKSPACE_OAUTH_ORIGIN: workspaceOAuthOrigin(
+          process.env,
+          gatewayUrl,
+        ),
+        VITE_WORKSPACE_GATEWAY_URL: gatewayUrl,
+        PORT: String(app.port),
+        WORKSPACE_GATEWAY_URL: gatewayUrl,
+      }),
+    });
   } catch (error) {
     scheduleAppRestart(app, {
       code: null,
@@ -1564,7 +1568,7 @@ function killPort(port: number): void {
 
 function openBrowser(url: string): void {
   if (!shouldOpen) return;
-  const command =
+  const opener =
     process.platform === "darwin"
       ? "open"
       : process.platform === "win32"
@@ -1572,14 +1576,14 @@ function openBrowser(url: string): void {
         : "xdg-open";
   const openArgs =
     process.platform === "win32" ? ["/c", "start", "", url] : [url];
-  const child = spawn(command, openArgs, {
+  const child = spawn(opener, openArgs, {
     stdio: "ignore",
     detached: true,
   });
   child.on("error", (err: NodeJS.ErrnoException) => {
     if (err.code === "ENOENT") {
       console.warn(
-        `[dev-lazy] Could not auto-open browser (${command} not installed). Open ${url} manually.`,
+        `[dev-lazy] Could not auto-open browser (${opener} not installed). Open ${url} manually.`,
       );
     } else {
       console.warn(`[dev-lazy] Failed to auto-open browser: ${err.message}`);
@@ -1595,10 +1599,10 @@ function killChildProcessTree(
   if (!child?.pid) return;
   try {
     if (process.platform === "win32") {
-      execSync(
-        `taskkill /pid ${child.pid} /T ${signal === "SIGKILL" ? "/F" : ""}`,
-        { stdio: "ignore" },
-      );
+      // Console processes ignore taskkill's polite close, and the fallback
+      // below would stop only the cmd.exe wrapper and orphan pnpm and Vite,
+      // so stop the whole tree by force.
+      execSync(`taskkill /pid ${child.pid} /T /F`, { stdio: "ignore" });
       return;
     }
     process.kill(-child.pid, signal);
@@ -1883,11 +1887,62 @@ async function main(): Promise<void> {
   listen(requestedGatewayPort);
 }
 
+const DEV_LAZY_ONLY_FLAGS = [
+  "--apps",
+  "--all",
+  "--desktop",
+  "--electron",
+  "--dry-run",
+  "--watch-core-dist",
+];
+
+export function shouldUseWorkspaceDev(
+  root: string,
+  args: string[],
+  env: NodeJS.ProcessEnv = process.env,
+): boolean {
+  const configPath = path.join(root, "agent-native.json");
+  if (!fs.existsSync(configPath)) return false;
+  const config = JSON.parse(fs.readFileSync(configPath, "utf8")) as {
+    deployment?: { workspace?: unknown };
+  };
+  if (!config.deployment?.workspace) return false;
+  if (readBooleanEnv(env.WORKSPACE_WATCH_CORE_DIST) === true) return false;
+  return !args.some((arg) =>
+    DEV_LAZY_ONLY_FLAGS.some(
+      (flag) => arg === flag || arg.startsWith(`${flag}=`),
+    ),
+  );
+}
+
+function runWorkspaceDev(): void {
+  const pnpm = pnpmCommand([
+    "exec",
+    "tsx",
+    "packages/core/src/cli/index.ts",
+    "workspace-dev",
+    ...argv,
+    ...(shouldOpen ? [] : ["--no-open"]),
+  ]);
+  const child = spawn(pnpm.command, pnpm.args, {
+    cwd: ROOT,
+    shell: pnpm.shell,
+    stdio: "inherit",
+    detached: process.platform !== "win32",
+  });
+  for (const sig of ["SIGINT", "SIGTERM", "SIGHUP"] as const) {
+    process.once(sig, () => killChildProcessTree(child, sig));
+  }
+  child.on("exit", (code, signal) => process.exit(code ?? (signal ? 1 : 0)));
+}
+
 const isDirectRun =
   process.argv[1] !== undefined &&
   import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
 
-if (isDirectRun) {
+if (isDirectRun && shouldUseWorkspaceDev(ROOT, argv)) {
+  runWorkspaceDev();
+} else if (isDirectRun) {
   void main().catch((err) => {
     console.error(err instanceof Error ? err.message : String(err));
     process.exit(1);

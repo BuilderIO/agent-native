@@ -4,11 +4,17 @@ import { createRequestHandler } from "react-router";
 import { getAppConfig, resolveAppHomePath } from "../app-config/index.js";
 import { isMcpPublicPath } from "../mcp/route-paths.js";
 import {
+  CHUNK_RECOVERY_BROWSER_CACHE_CONTROL,
   DEFAULT_SPECULATION_RULES_PATH,
+  parseSsrMaxAge,
   resolveChunkRecoveryCacheHeaders,
   resolveSsrCacheHeaders,
   resolveSsrCacheKeyHeaders,
+  resolveSsrCachePolicy,
+  SSR_CACHEABLE_ERROR_STATUSES,
+  SSR_MAX_AGE_HEADER,
   SSR_QUERY_CACHE_KEY_HEADER,
+  ssrCacheHeadersWithin,
 } from "../shared/cache-control.js";
 import {
   CHUNK_RECOVERY_PATH_SUFFIX,
@@ -275,7 +281,7 @@ function injectDefaultSocialImageMeta(html: string, imageUrl: string): string {
   return html.slice(0, headCloseIdx) + tags.join("") + html.slice(headCloseIdx);
 }
 
-const CACHEABLE_ERROR_STATUSES = new Set([404, 410]);
+const CACHEABLE_ERROR_STATUSES = new Set(SSR_CACHEABLE_ERROR_STATUSES);
 
 function isSsrHtmlOrDataResponse(
   headers: Headers,
@@ -319,6 +325,11 @@ function isSsrHtmlOrDataResponse(
  * │ PER-USER response variation — no `private`, no `Vary: Cookie`, and no     │
  * │ request-specific content. Recovery keeps a bounded alias and never adds  │
  * │ arbitrary query-key variation to the normally cached shell.               │
+ * │                                                                            │
+ * │ A route whose content can change or be taken down may SHORTEN its own     │
+ * │ window with `SSR_MAX_AGE_HEADER`: one duration for every visitor of that  │
+ * │ route, never longer than the deployment's, so it can't personalize the    │
+ * │ shell or poison a shared key.                                              │
  * └──────────────────────────────────────────────────────────────────────────┘
  *
  * The same sharing rule governs any DIAGNOSTIC header on this response. A
@@ -339,6 +350,8 @@ function applyDefaultSsrCacheHeader(
   const responseRequestsQueryVary =
     headers.get(SSR_QUERY_CACHE_KEY_HEADER)?.trim().toLowerCase() === "query";
   headers.delete(SSR_QUERY_CACHE_KEY_HEADER);
+  const routeMaxAge = parseSsrMaxAge(headers.get(SSR_MAX_AGE_HEADER));
+  headers.delete(SSR_MAX_AGE_HEADER);
   if (!isSsrHtmlOrDataResponse(headers, status, pathname)) return;
 
   // Current recovery uses one fixed path alias. Still-deployed clients use the
@@ -368,8 +381,21 @@ function applyDefaultSsrCacheHeader(
     else headers.delete("vary");
   }
 
-  for (const [name, value] of Object.entries(resolveSsrCacheHeaders())) {
+  const cacheHeaders =
+    routeMaxAge === null
+      ? resolveSsrCacheHeaders()
+      : ssrCacheHeadersWithin(resolveSsrCachePolicy(), routeMaxAge);
+  for (const [name, value] of Object.entries(cacheHeaders)) {
     headers.set(name, value);
+  }
+  // A deployment invalidates the CDN, but cannot invalidate a browser's
+  // week-long stale shell. Revalidate workspace HTML and route data at the CDN;
+  // configured durations continue to control the CDN window.
+  if (
+    getAppConfig().workspace.isWorkspace === true &&
+    !/\b(?:no-store|private)\b/i.test(cacheHeaders["cache-control"])
+  ) {
+    headers.set("cache-control", CHUNK_RECOVERY_BROWSER_CACHE_CONTROL);
   }
   const cacheKeyHeaders = resolveSsrCacheKeyHeaders(undefined, {
     varyByQuery,
@@ -384,6 +410,14 @@ function applyDefaultSsrCacheHeader(
     )) {
       headers.set(name, value);
     }
+  }
+  if (
+    status >= 200 &&
+    status < 400 &&
+    !headers.has("access-control-allow-origin") &&
+    (headers.get("content-type")?.toLowerCase() ?? "").includes("text/html")
+  ) {
+    headers.set("access-control-allow-origin", "*");
   }
 }
 
@@ -451,7 +485,11 @@ async function rewriteMountedResponse(
       getPostHogClientConfigScript(),
       getRealtimeClientConfigScript(),
       getAppOriginClientConfigScript(),
-      pathname === "/"
+      pathname === "/" &&
+      !(
+        getAppConfig().workspace.isWorkspace === true &&
+        getAppConfig().workspace.authMode === "shared"
+      )
         ? getSsrAuthRedirectScript(
             frameworkSessionHintCookieName(
               resolveAuthCookieNamespace().frameworkCookieName,
@@ -522,7 +560,10 @@ export function createH3SSRHandler(getBuild: () => unknown) {
     const isLegacyRecovery = isLegacyChunkRecoveryRequest(event.url);
     const p = stripChunkRecoveryPathSuffix(appPath);
     if (isFrameworkOrAssetPath(p)) {
-      return new Response(null, { status: 404 });
+      return new Response(null, {
+        status: 404,
+        headers: ssrCacheHeadersWithin(resolveSsrCachePolicy(), 0),
+      });
     }
     try {
       const request = requestForAnonymousSsr(

@@ -3,7 +3,7 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 import { createTestPglite } from "../a2a/test-pglite.js";
 import { MAX_AUTO_CONTINUES_PER_TURN } from "./auto-continue.js";
 
-const pglite = await createTestPglite();
+const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
 
 afterAll(async () => {
   await pglite.close();
@@ -39,6 +39,7 @@ rawClient.transaction = async (
 };
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => rawClient,
   isProductionServerlessFunctionRuntime: () => false,
   retryOnDdlRace: (fn: () => any) => fn(),
@@ -79,15 +80,18 @@ describe("automatic continuation admission", () => {
   it("starts the continuation in the same turn and records what it continued", async () => {
     const { thread, turn, run } = await timeLimitStop();
     const { tryClaimRunSlot } = await freshRunStore();
+    const hasPendingQueuedSubmission = vi.fn(async () => true);
 
     const slot = await tryClaimRunSlot(thread, `${run}-next`, undefined, {
       turnId: turn,
       replayCompletedTurn: true,
       dispatchMode: "foreground",
       continueOf: { runId: run, trigger: "auto" },
+      hasPendingQueuedSubmission,
     });
 
     expect(slot).toEqual({ claimed: true, activeRunId: null });
+    expect(hasPendingQueuedSubmission).not.toHaveBeenCalled();
     const row = (await (
       await pglite.prepare(
         `SELECT turn_id, auto_continue_of FROM agent_runs WHERE id = ?`,

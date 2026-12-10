@@ -1,11 +1,7 @@
 import { configureTracking } from "@agent-native/core/client/analytics";
-import { appPath } from "@agent-native/core/client/api-path";
-import {
-  createAgentNativeQueryClient,
-  getBrowserTabId,
-  useDbSync,
-  useSession,
-} from "@agent-native/core/client/hooks";
+import { agentNativePath, appPath } from "@agent-native/core/client/api-path";
+import { getBrowserTabId } from "@agent-native/core/client/browser-tab-id";
+import { createAgentNativeQueryClient } from "@agent-native/core/client/create-query-client";
 import {
   getLocaleInitScript,
   type LocaleCode,
@@ -13,13 +9,15 @@ import {
   type LocalizationPreference,
   useT,
 } from "@agent-native/core/client/i18n";
-import { getThemeInitScript } from "@agent-native/core/client/ui";
+import { getThemeInitScript } from "@agent-native/core/client/theme";
+import { useDbSync } from "@agent-native/core/client/use-db-sync";
+import { useSession } from "@agent-native/core/client/use-session";
 import { resolveLocaleFromRequest } from "@agent-native/core/server";
 import { DevOverlay } from "@agent-native/toolkit/app/dev-overlay";
 import { AppProviders } from "@agent-native/toolkit/app/providers";
 import { IconCheck } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Links,
   Meta,
@@ -30,7 +28,12 @@ import {
   useLocation,
   useRouteLoaderData,
 } from "react-router";
-import type { LinksFunction, LoaderFunctionArgs } from "react-router";
+import type {
+  LinksFunction,
+  LoaderFunctionArgs,
+  ShouldRevalidateFunctionArgs,
+} from "react-router";
+import { toast } from "sonner";
 
 import { BugReportDialog } from "@/components/bug-report/bug-report-dialog";
 import { ClipsCommandMenu } from "@/components/clips-command-menu";
@@ -47,13 +50,21 @@ import {
 import { Toaster } from "@/components/ui/sonner";
 import { AppToolkitProvider } from "@/components/ui/toolkit-provider";
 import { useNavigationState } from "@/hooks/use-navigation-state";
-import { buildClipsExtensionBaseUrl } from "@/lib/extension-auth";
+import {
+  buildClipsExtensionBaseUrl,
+  fetchClipsExtensionSession,
+  type ClipsExtensionSession,
+} from "@/lib/extension-auth";
 import {
   isLegacyRecordingPath,
   isRecordingSharePath,
   isStandalonePublicPath,
 } from "@/lib/public-ssr-paths";
 
+import {
+  BUILDER_SIGNUP_EXPERIMENT_ID,
+  BUILDER_SIGNUP_HOSTED_HOSTS,
+} from "../shared/builder-signup.js";
 import { i18nCatalog } from "./i18n";
 
 import stylesheet from "./global.css?url";
@@ -90,6 +101,13 @@ export async function loader({
     dir: resolved.dir,
     messages,
   };
+}
+
+export function shouldRevalidate({
+  defaultShouldRevalidate,
+  formMethod,
+}: ShouldRevalidateFunctionArgs) {
+  return formMethod ? defaultShouldRevalidate : false;
 }
 
 const THEME_INIT_SCRIPT_SELECTOR = "script[data-agent-native-theme-init]";
@@ -207,23 +225,69 @@ type ExternalChromeRuntime = {
   ) => void;
 };
 
+const EXTENSION_HANDOFF_TIMEOUT_MS = 10_000;
+
 function ClipsExtensionAuthBridge() {
   const location = useLocation();
   const t = useT();
   const [showAuthSuccess, setShowAuthSuccess] = useState(false);
+  const unmountedRef = useRef(false);
+  const startedForRef = useRef<string | null>(null);
+
+  const params = new URLSearchParams(location.search);
+  const requestedExtensionId =
+    params.get("clipsExtensionAuth") === "1"
+      ? params.get("clipsExtensionId")?.trim() || null
+      : null;
 
   useEffect(() => {
-    const params = new URLSearchParams(location.search);
-    if (params.get("clipsExtensionAuth") !== "1") return;
-    const extensionId = params.get("clipsExtensionId")?.trim();
-    if (!extensionId) return;
-    const targetExtensionId = extensionId;
+    unmountedRef.current = false;
+    return () => {
+      unmountedRef.current = true;
+    };
+  }, []);
 
-    let cancelled = false;
+  // Keyed on the requested extension id, not the whole URL: a client redirect
+  // right after landing (onboarding, org selection) drops the query string and
+  // must not abandon a handoff that is already in flight.
+  useEffect(() => {
+    if (!requestedExtensionId) return;
+    if (startedForRef.current === requestedExtensionId) return;
+    startedForRef.current = requestedExtensionId;
+    const targetExtensionId = requestedExtensionId;
+
     let removeBridgeListener: (() => void) | null = null;
+    let settled = false;
+    const isActive = () => !unmountedRef.current && !settled;
+
+    // One deadline for the whole handoff: the session fetch, the direct
+    // extension message, and the page-bridge fallback can each fail to settle.
+    const deadline = window.setTimeout(
+      () =>
+        failExtensionSignIn(new Error("The Clips extension did not respond.")),
+      EXTENSION_HANDOFF_TIMEOUT_MS,
+    );
+
+    const settle = (): boolean => {
+      if (settled) return false;
+      settled = true;
+      window.clearTimeout(deadline);
+      removeBridgeListener?.();
+      removeBridgeListener = null;
+      return true;
+    };
+
+    function failExtensionSignIn(error?: unknown) {
+      if (!settle()) return;
+      startedForRef.current = null;
+      if (unmountedRef.current) return;
+      if (error)
+        console.error("Could not complete Clips extension sign-in.", error);
+      toast.error(t("recordingPage.tryAgainMoment"));
+    }
 
     const completeExtensionSignIn = () => {
-      if (cancelled) return;
+      if (!settle() || unmountedRef.current) return;
       const cleaned = new URL(window.location.href);
       cleaned.searchParams.delete("clipsExtensionAuth");
       cleaned.searchParams.delete("clipsExtensionId");
@@ -238,15 +302,23 @@ function ClipsExtensionAuthBridge() {
         }
       ).chrome?.runtime;
 
-      const response = await fetch(appPath("/_agent-native/auth/session"), {
-        credentials: "include",
-        cache: "no-store",
-      });
-      const session = (await response.json().catch(() => null)) as {
-        email?: string;
-        token?: string;
-      } | null;
-      if (cancelled || !response.ok || !session?.email || !session.token) {
+      let session: ClipsExtensionSession | null;
+      try {
+        session = await fetchClipsExtensionSession(
+          () =>
+            fetch(agentNativePath("/_agent-native/auth/session"), {
+              credentials: "include",
+              cache: "no-store",
+            }),
+          isActive,
+        );
+      } catch (error) {
+        failExtensionSignIn(error);
+        return;
+      }
+      if (!isActive()) return;
+      if (!session) {
+        failExtensionSignIn(new Error("No signed-in Clips session was found."));
         return;
       }
 
@@ -277,9 +349,11 @@ function ClipsExtensionAuthBridge() {
           ) {
             return;
           }
-          removeBridgeListener?.();
-          removeBridgeListener = null;
           if (data.ok === true) completeExtensionSignIn();
+          else
+            failExtensionSignIn(
+              new Error("The extension rejected the session."),
+            );
         };
         removeBridgeListener = () =>
           window.removeEventListener("message", onMessage);
@@ -301,7 +375,7 @@ function ClipsExtensionAuthBridge() {
           clipsBaseUrl: message.clipsBaseUrl,
         },
         (extensionResponse) => {
-          if (cancelled) return;
+          if (!isActive()) return;
           if (!runtime.lastError && extensionResponse?.ok) {
             completeExtensionSignIn();
             return;
@@ -312,11 +386,7 @@ function ClipsExtensionAuthBridge() {
     }
 
     void sendSessionToExtension();
-    return () => {
-      cancelled = true;
-      removeBridgeListener?.();
-    };
-  }, [location.search]);
+  }, [requestedExtensionId, t]);
 
   return (
     <Dialog open={showAuthSuccess} onOpenChange={setShowAuthSuccess}>
@@ -381,6 +451,8 @@ export default function Root() {
   return (
     <AppToolkitProvider>
       <AppProviders
+        builderSignupExperiment={BUILDER_SIGNUP_EXPERIMENT_ID}
+        builderSignupHostedHosts={BUILDER_SIGNUP_HOSTED_HOSTS}
         queryClient={queryClient}
         skeletonLayout="prompt-library"
         isPublicPath={isPublicPath}

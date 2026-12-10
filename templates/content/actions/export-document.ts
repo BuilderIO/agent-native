@@ -3,19 +3,23 @@ import { buildDeepLink } from "@agent-native/core/server";
 import { resolveAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
+import { CONTENT_DATABASE_FILTER_OPERATORS } from "../shared/api.js";
 import { blocksContentHash } from "../shared/blocks-field-identity.js";
-import {
-  renderCollectionCsv,
-  renderCollectionHtml,
-  renderCollectionMarkdownArchive,
-} from "../shared/database-collection-export.js";
-import { buildDocumentExport } from "../shared/document-export.js";
+import type { CollectionExportRecord } from "../shared/database-collection-export.js";
+import { interactiveHtmlAsLinks } from "../shared/interactive-html-fallback.js";
 import {
   isBlocksPropertyType,
   isPrimaryBlocksField,
 } from "../shared/properties.js";
-import { buildCollectionExportProjection } from "./_collection-export.js";
+import {
+  buildCollectionExportProjection,
+  PRIMARY_BODY_FIELD_ID,
+} from "./_collection-export.js";
 import { getDatabaseByDocumentId } from "./_database-utils.js";
+import {
+  interactiveHtmlPageUrl,
+  withInteractiveHtmlLinks,
+} from "./_interactive-html-blocks.js";
 import { listPropertiesForAllDocumentDatabases } from "./_property-utils.js";
 
 const collectionSchema = z.object({
@@ -31,23 +35,12 @@ const collectionSchema = z.object({
             z.object({
               key: z.string(),
               label: z.string(),
-              operator: z.enum([
-                "contains",
-                "equals",
-                "does_not_equal",
-                "greater_than",
-                "less_than",
-                "before",
-                "after",
-                "between",
-                "is_checked",
-                "is_unchecked",
-                "is_empty",
-                "is_not_empty",
-              ]),
+              operator: z.enum(CONTENT_DATABASE_FILTER_OPERATORS),
               value: z.string(),
               filterGroupId: z.string().optional(),
               parentFilterGroupId: z.string().optional(),
+              filterGroupMode: z.enum(["and", "or"]).optional(),
+              parentFilterGroupMode: z.enum(["and", "or"]).optional(),
             }),
           )
           .max(50),
@@ -107,6 +100,7 @@ export default defineAction({
   }),
   readOnly: true,
   publicAgent: { expose: true, readOnly: true, requiresAuth: true },
+  mcpTool: "search",
   run: async ({ id, format, title, content, collection }) => {
     const access = await resolveAccess("document", id);
     if (!access) throw new Error(`Document "${id}" not found`);
@@ -127,6 +121,14 @@ export default defineAction({
       throw new Error("CSV export requires collection options");
     }
     if (effectiveCollection) {
+      // The renderers bring the Tabler icon map, react-dom/server and KaTeX,
+      // megabytes of code a cold server would otherwise load before its first
+      // request of any kind, so they load when an export runs.
+      const {
+        renderCollectionCsv,
+        renderCollectionHtml,
+        renderCollectionMarkdownArchive,
+      } = await import("../shared/database-collection-export.js");
       const projection = await buildCollectionExportProjection(
         doc.id,
         effectiveCollection,
@@ -164,8 +166,23 @@ export default defineAction({
           deepLink,
         };
       }
+      const records: CollectionExportRecord[] = [];
+      for (const record of projection.records) {
+        const bodyValues = new Map<string, string>();
+        for (const [fieldId, body] of record.bodyValues) {
+          bodyValues.set(
+            fieldId,
+            fieldId === PRIMARY_BODY_FIELD_ID
+              ? await withInteractiveHtmlLinks(record.id, body)
+              : interactiveHtmlAsLinks(body, () =>
+                  interactiveHtmlPageUrl(record.id),
+                ),
+          );
+        }
+        records.push({ ...record, bodyValues });
+      }
       return {
-        ...renderCollectionHtml(projection, format),
+        ...renderCollectionHtml({ ...projection, records }, format),
         deepLink,
       };
     }
@@ -202,14 +219,21 @@ export default defineAction({
           propertyId: property.definition.id,
           name: property.definition.name,
           position: property.definition.position,
+          primary: isPrimaryBlocksField(property.definition.options),
           markdown,
           identity,
         };
       });
+    const { buildDocumentExport } =
+      await import("../shared/document-export.js");
+    const body = content ?? doc.content;
     const payload = buildDocumentExport({
       id: doc.id,
       title: title ?? doc.title,
-      content: content ?? doc.content,
+      content:
+        format === "markdown"
+          ? body
+          : await withInteractiveHtmlLinks(doc.id, body),
       updatedAt: doc.updatedAt,
       format,
       blocksFields,

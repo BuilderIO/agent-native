@@ -6,7 +6,11 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import type { ActionEntry } from "../agent/production-agent.js";
 import { closeDbExec, getDbExec } from "../db/client.js";
-import { createAgentNativeEmbeddedPlugin } from "./embedded.js";
+import { orgStore } from "../org/schema-store.js";
+import {
+  configureAgentNativeEmbeddedEnvironment,
+  createAgentNativeEmbeddedPlugin,
+} from "./embedded.js";
 import { getRequestOrgId, getRequestUserEmail } from "./request-context.js";
 
 vi.mock("../deploy/route-discovery.js", () => ({
@@ -101,12 +105,17 @@ async function dispatch(
 
 describe("embedded Agent-Native host fixture", () => {
   let tempDir = "";
+  const embeddedDatabaseUrl = () => `pglite:${join(tempDir, "embedded")}`;
 
-  beforeAll(() => {
-    vi.useFakeTimers();
+  beforeAll(async () => {
     tempDir = mkdtempSync(join(tmpdir(), "agent-native-embedded-"));
     process.env.NODE_ENV = "test";
     process.env.AGENT_MODE = "production";
+    configureAgentNativeEmbeddedEnvironment({
+      databaseUrl: embeddedDatabaseUrl(),
+    });
+    await orgStore.ready();
+    vi.useFakeTimers();
   });
 
   afterAll(async () => {
@@ -142,7 +151,7 @@ describe("embedded Agent-Native host fixture", () => {
     };
     const nitroApp = createNitroApp();
     const plugin = createAgentNativeEmbeddedPlugin({
-      databaseUrl: `pglite:${join(tempDir, "embedded")}`,
+      databaseUrl: embeddedDatabaseUrl(),
       auth: async () => currentUser,
       actions,
       agentChat: {
@@ -171,6 +180,11 @@ describe("embedded Agent-Native host fixture", () => {
         identity_id TEXT
       )
     `);
+    await getDbExec().execute({
+      sql: `INSERT INTO organizations (id, name, created_by, created_at, identity_authority, identity_id)
+        VALUES (?, ?, ?, ?, NULL, NULL)`,
+      args: ["host-org-1", "Host organization", "alice@host.test", Date.now()],
+    });
 
     await getDbExec().execute(`
       CREATE TABLE IF NOT EXISTS org_members (
@@ -652,5 +666,34 @@ describe("embedded Agent-Native host fixture", () => {
       status: 200,
       body: { ok: true },
     });
-  }, 15_000);
+    await getDbExec().execute({
+      sql: `DELETE FROM tool_shares WHERE id IN (?, ?)`,
+      args: [
+        "embedded-extension-editor-share",
+        "embedded-extension-admin-share",
+      ],
+    });
+    for (const email of ["editor@host.test", "admin@host.test"]) {
+      currentUser = { ...currentUser, email, orgRole: "member" };
+      const denied = await dispatch(
+        nitroApp,
+        `/_agent-native/extensions/data/${extensionId}/notes`,
+        {
+          method: "POST",
+          headers: { "X-Agent-Native-CSRF": "1" },
+          body: {
+            id: "revoked-write",
+            scope: "org",
+            data: { text: "Must not persist" },
+          },
+        },
+      );
+      expect(denied.status).toBe(404);
+    }
+    const revokedWrites = await getDbExec().execute({
+      sql: `SELECT id FROM tool_data WHERE tool_id = ? AND id = ?`,
+      args: [extensionId, "revoked-write"],
+    });
+    expect(revokedWrites.rows).toEqual([]);
+  }, 45_000);
 });

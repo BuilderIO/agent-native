@@ -1,15 +1,81 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { tagEngineCredentialOrg } from "../agent/engine/credential-owner.js";
+import { resolveBackgroundRunHardTimeoutMs } from "../agent/run-manager.js";
+import type { RunChunkControl } from "../agent/run-manager.js";
+import type { CurrentTurnRunEvent } from "../agent/run-store.js";
+import {
+  getRequestOrgId,
+  getRequestUserEmail,
+} from "../server/request-context.js";
 import {
   buildTriggerContent,
   parseTriggerFrontmatter,
 } from "../triggers/dispatcher.js";
+import { AutomationRecoveryProjectionDeferredError } from "./automation-recovery.js";
+import { registerJobRunner, type JobRunnerContext } from "./job-runner.js";
 import {
   classifyJobResource,
+  nextRecurringJobWakeAt,
   parseJobResource,
   processRecurringJobs,
   runJobNow,
 } from "./scheduler.js";
+
+function createRunChunkControl(signal: AbortSignal): RunChunkControl {
+  return {
+    turnSignal: signal,
+    chunkSignal: signal,
+    chunkBoundaryReason: () => null,
+    beginChunk: () => signal,
+    flushEvents: async () => {},
+  };
+}
+
+function mockBackgroundExecutionJournal() {
+  beginAgentExecutionStepMock.mockResolvedValue({
+    status: "execute",
+    wasDispatched: false,
+  });
+  markAgentExecutionStepDispatchedMock.mockResolvedValue();
+  completeAgentExecutionStepMock.mockResolvedValue();
+}
+
+async function withMockExecutionFence<T>(
+  fence: {
+    threadId: string;
+    turnId: string;
+    runId: string;
+    generation: string;
+  },
+  work: () => Promise<T>,
+): Promise<T> {
+  currentExecutionFenceMock.mockReturnValue(fence);
+  try {
+    return await work();
+  } finally {
+    currentExecutionFenceMock.mockReset();
+  }
+}
+
+const beginAgentExecutionStepMock = vi.hoisted(() => vi.fn());
+const markAgentExecutionStepDispatchedMock = vi.hoisted(() => vi.fn());
+const completeAgentExecutionStepMock = vi.hoisted(() => vi.fn());
+const currentExecutionFenceMock = vi.hoisted(() => vi.fn());
+const getCurrentTurnRunEventsForThreadMock = vi.hoisted(() => vi.fn());
+
+vi.mock("../agent/execution-fence.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../agent/execution-fence.js")>()),
+  currentExecutionFence: currentExecutionFenceMock,
+}));
+
+vi.mock("../agent/run-store.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../agent/run-store.js")>()),
+  beginAgentExecutionStep: beginAgentExecutionStepMock,
+  markAgentExecutionStepDispatched: markAgentExecutionStepDispatchedMock,
+  completeAgentExecutionStep: completeAgentExecutionStepMock,
+  getCurrentTurnRunEventsForThread: getCurrentTurnRunEventsForThreadMock,
+}));
 
 const resourceListAllOwnersMock = vi.hoisted(() => vi.fn());
 const resourcePutMock = vi.hoisted(() => vi.fn());
@@ -25,7 +91,7 @@ const getThreadMock = vi.hoisted(() =>
     messageCount: 0,
   })),
 );
-const updateThreadDataMock = vi.hoisted(() => vi.fn(async () => {}));
+const updateThreadDataMock = vi.hoisted(() => vi.fn(async () => true));
 const runAgentLoopMock = vi.hoisted(() => vi.fn());
 const recordUsageMock = vi.hoisted(() => vi.fn());
 const dbExecuteMock = vi.hoisted(() => vi.fn());
@@ -164,6 +230,7 @@ const testEngine = {
 function mockOwnerMissing() {
   dbExecuteMock.mockImplementation(async (query: { sql?: string }) => ({
     rows: query.sql?.includes('FROM "user" LIMIT 1') ? [{ "1": 1 }] : [],
+    rowsAffected: 1,
   }));
 }
 
@@ -173,6 +240,37 @@ describe("processRecurringJobs", () => {
   beforeEach(() => {
     process.env = { ...originalEnv };
     vi.clearAllMocks();
+    mockBackgroundExecutionJournal();
+    getCurrentTurnRunEventsForThreadMock.mockImplementation(
+      async (threadId: string, turnId?: string) =>
+        startRunMock.mock.results.flatMap((result, index) => {
+          if (result.type !== "return") return [];
+          const run = result.value as {
+            runId: string;
+            threadId: string;
+            turnId?: string;
+            events?: Array<{
+              seq: number;
+              event: CurrentTurnRunEvent["event"];
+            }>;
+          };
+          const options = startRunMock.mock.calls[index]?.[4] as
+            | { turnId?: string }
+            | undefined;
+          const runTurnId = run.turnId ?? options?.turnId ?? run.runId;
+          if (
+            run.threadId !== threadId ||
+            (turnId !== undefined && runTurnId !== turnId)
+          ) {
+            return [];
+          }
+          return (run.events ?? []).map(({ seq, event }) => ({
+            runId: run.runId,
+            seq,
+            event,
+          }));
+        }),
+    );
     dbExecuteMock.mockResolvedValue({ rows: [{ "1": 1 }], rowsAffected: 1 });
     getDbExecMock.mockReturnValue({
       execute: dbExecuteMock,
@@ -243,15 +341,19 @@ Summarize the inbox.`,
         runFn: (
           send: (event: unknown) => void,
           signal: AbortSignal,
+          control: RunChunkControl,
         ) => Promise<void>,
         onComplete?: (run: { status: string }) => void | Promise<void>,
+        options?: { turnId?: string },
       ) => {
         const abort = new AbortController();
         const activeRun = {
           runId,
           threadId,
+          turnId: options?.turnId ?? runId,
           status: "running",
           abort,
+          finalized: Promise.resolve(),
           events: [
             {
               seq: 0,
@@ -264,9 +366,13 @@ Summarize the inbox.`,
             },
           ],
         };
-        void Promise.resolve().then(async () => {
+        activeRun.finalized = Promise.resolve().then(async () => {
           try {
-            await runFn(vi.fn(), abort.signal);
+            await runFn(
+              vi.fn(),
+              abort.signal,
+              createRunChunkControl(abort.signal),
+            );
             activeRun.status = "completed";
           } catch {
             activeRun.status = "errored";
@@ -368,6 +474,37 @@ Inspect the workspace.`,
     },
   );
 
+  it("disables an automation whose end date has passed instead of running it", async () => {
+    resourceListAllOwnersMock.mockResolvedValue([
+      {
+        id: "resource-expired",
+        owner: "alice+jobs@agent-native.test",
+        path: "jobs/expired-digest.md",
+        content: `---
+schedule: "* * * * *"
+nextRun: "1970-01-01T00:00:00.000Z"
+enabled: true
+expiresAt: "2026-01-01T00:00:00.000Z"
+createdBy: alice+jobs@agent-native.test
+---
+
+Summarize the inbox.`,
+      },
+    ]);
+
+    await processRecurringJobs({
+      getActions: () => ({}),
+      getSystemPrompt: async () => "system",
+      engine: testEngine,
+    });
+
+    expect(startRunMock).not.toHaveBeenCalled();
+    const content: string = resourcePutMock.mock.calls.at(-1)![2];
+    const { meta } = parseJobResource(content);
+    expect(meta.enabled).toBe(false);
+    expect(meta.nextRun).toBeUndefined();
+  });
+
   it("does not manually overlap an active automation", async () => {
     const resource = {
       id: "resource-running",
@@ -401,6 +538,84 @@ Summarize the inbox.`,
     expect(runAgentLoopMock).not.toHaveBeenCalled();
   });
 
+  it("executes a manual automation through run-now", async () => {
+    const manualResource = {
+      id: "manual-run-now",
+      owner: "alice+jobs@agent-native.test",
+      path: "jobs/on-demand-report.md",
+      content: `---
+schedule: ""
+enabled: true
+triggerType: manual
+mode: agentic
+createdBy: alice+jobs@agent-native.test
+---
+
+Build the report.`,
+    };
+    resourceListAllOwnersMock.mockResolvedValue([manualResource]);
+    resourceGetByPathMock.mockResolvedValueOnce(manualResource);
+
+    const result = await runJobNow(manualResource.owner, "on-demand-report", {
+      getActions: () => ({}),
+      getSystemPrompt: async () => "system",
+      engine: testEngine,
+      model: "test-model",
+    });
+
+    expect(result).toMatchObject({ status: "success" });
+    expect(createThreadMock).toHaveBeenCalledWith(
+      manualResource.owner,
+      expect.objectContaining({
+        title: expect.stringContaining("Automation:"),
+      }),
+    );
+    expect(runAgentLoopMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        messages: [
+          expect.objectContaining({
+            content: [
+              expect.objectContaining({
+                text: expect.stringContaining("[Manual Automation Run:"),
+              }),
+            ],
+          }),
+        ],
+      }),
+    );
+  });
+
+  it("never acquires a manual automation even with stale schedule metadata", async () => {
+    resourceListAllOwnersMock.mockResolvedValueOnce([
+      {
+        id: "manual-automation",
+        owner: "alice+jobs@agent-native.test",
+        path: "jobs/on-demand-report.md",
+        content: `---
+schedule: "* * * * *"
+nextRun: "1970-01-01T00:00:00.000Z"
+enabled: true
+triggerType: manual
+mode: agentic
+createdBy: alice+jobs@agent-native.test
+---
+
+Build the report.`,
+      },
+    ]);
+
+    await processRecurringJobs({
+      getActions: () => ({}),
+      getSystemPrompt: async () => "system",
+      engine: testEngine,
+      model: "test-model",
+    });
+
+    expect(resourcePutIfCurrentMock).not.toHaveBeenCalled();
+    expect(createThreadMock).not.toHaveBeenCalled();
+    expect(runAgentLoopMock).not.toHaveBeenCalled();
+  });
+
   it("clears a stale pause without clearing an active run marker", async () => {
     resourceListAllOwnersMock.mockResolvedValueOnce([
       {
@@ -430,6 +645,9 @@ Summarize the inbox.`,
       model: "test-model",
     });
 
+    expect(resourcePutIfCurrentMock).toHaveBeenCalledOnce();
+    expect(createThreadMock).not.toHaveBeenCalled();
+    expect(runAgentLoopMock).not.toHaveBeenCalled();
     expect(runAgentLoopMock).not.toHaveBeenCalled();
     const content: string = resourcePutMock.mock.calls.at(-1)![2];
     const { meta } = parseJobResource(content);
@@ -610,6 +828,66 @@ Process the feedback.`,
     );
   });
 
+  describe("jobs under an additional app id", () => {
+    const jobAt = (path: string, appId: string) => ({
+      id: `resource-${appId}`,
+      owner: "__organization__:org-1",
+      path,
+      content: `---
+schedule: "* * * * *"
+nextRun: "1970-01-01T00:00:00.000Z"
+enabled: true
+triggerType: schedule
+domain: factory
+appId: ${appId}
+createdBy: alice+jobs@agent-native.test
+orgId: org-1
+runAs: creator
+---
+
+Process the feedback.`,
+    });
+    const workflowPath =
+      "jobs/factories/demo-factory/workflow-digest-1a2b3c4d.md";
+    const agentPath = "jobs/factories/demo-factory/factory-pr-governance.md";
+    const deps = {
+      getActions: () => ({}),
+      getSystemPrompt: async () => "system",
+      engine: testEngine,
+      model: "test-model",
+      appId: "factory",
+    };
+
+    it("runs a job under a listed app id beside the scheduler's own", async () => {
+      resourceListAllOwnersMock.mockResolvedValueOnce([
+        jobAt(workflowPath, "factory-workflows"),
+        jobAt(agentPath, "factory"),
+      ]);
+
+      await processRecurringJobs({
+        ...deps,
+        additionalJobAppIds: ["factory-workflows"],
+      });
+
+      expect(
+        new Set(resourcePutMock.mock.calls.map((call) => call[1])),
+      ).toEqual(new Set([workflowPath, agentPath]));
+    });
+
+    it("leaves a job under an unlisted app id alone", async () => {
+      resourceListAllOwnersMock.mockResolvedValueOnce([
+        jobAt(workflowPath, "factory-workflows"),
+        jobAt(agentPath, "factory"),
+      ]);
+
+      await processRecurringJobs(deps);
+
+      expect(resourcePutMock.mock.calls.map((call) => call[1])).toEqual([
+        agentPath,
+      ]);
+    });
+  });
+
   it("records scheduler health under the owner org for a recovered Factory job without orgId", async () => {
     resourceListAllOwnersMock.mockResolvedValueOnce([
       {
@@ -731,8 +1009,35 @@ Process the feedback.`,
       }),
       expect.any(Number),
       expect.any(Object),
-      undefined,
+      expect.objectContaining({
+        flushEvents: expect.any(Function),
+        beginChunk: expect.any(Function),
+      }),
       expect.any(Function),
+    );
+  });
+
+  it("runs an automation another instance created right after a tick that found none", async () => {
+    const deps = {
+      getActions: () => ({}),
+      getSystemPrompt: async () => "system",
+      engine: testEngine,
+      model: "test-model",
+    };
+    resourceListAllOwnersMock.mockResolvedValueOnce([]);
+    await processRecurringJobs(deps);
+    expect(createThreadMock).not.toHaveBeenCalled();
+
+    // The new job (the default due one) was written elsewhere, so this
+    // process saw no resource event for it.
+    await processRecurringJobs(deps);
+
+    expect(resourceListAllOwnersMock).toHaveBeenCalledTimes(2);
+    expect(createThreadMock).toHaveBeenCalledWith(
+      "alice+jobs@agent-native.test",
+      expect.objectContaining({
+        title: expect.stringContaining("Job: daily-report"),
+      }),
     );
   });
 
@@ -1063,7 +1368,9 @@ Run job ${index}.`,
           typeof email === "string" &&
           email.startsWith("blocked-")
         ) {
-          throw new Error("connection terminated");
+          throw Object.assign(new Error("connection terminated"), {
+            code: "08006",
+          });
         }
         return { rows: [{ "1": 1 }], rowsAffected: 1 };
       },
@@ -1365,6 +1672,33 @@ Summarize the inbox.`,
         refId: expect.stringMatching(/^job-daily-report-\d+-[a-z0-9]+$/),
       }),
     );
+    expect(recordUsageMock.mock.calls[0]?.[0]).not.toHaveProperty("orgId");
+  });
+
+  it("charges a personal job's usage to the organization whose key paid", async () => {
+    dbExecuteMock.mockImplementation(async (query: { sql?: string }) =>
+      query.sql?.includes("FROM org_members")
+        ? { rows: [{ org_id: "org-a" }], rowsAffected: 0 }
+        : { rows: [{ "1": 1 }], rowsAffected: 1 },
+    );
+    const orgKeyEngine = { ...testEngine };
+    tagEngineCredentialOrg(orgKeyEngine, "org-a");
+
+    await processRecurringJobs({
+      getActions: () => ({}),
+      getSystemPrompt: async () => "system",
+      engine: orgKeyEngine,
+      model: "test-model",
+      appId: "mail",
+    });
+
+    expect(recordUsageMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        ownerEmail: "alice+jobs@agent-native.test",
+        orgId: "org-a",
+        label: "recurring-job:daily-report",
+      }),
+    );
   });
 
   it("delivers a channel-bound routine through its managed adapter target", async () => {
@@ -1395,19 +1729,54 @@ Post the digest.`,
         runFn: (
           send: (event: unknown) => void,
           signal: AbortSignal,
+          control: RunChunkControl,
         ) => Promise<void>,
         onComplete?: (run: any) => void | Promise<void>,
+        options?: { turnId?: string },
       ) => {
         const abort = new AbortController();
-        const activeRun = { runId, threadId, status: "running", abort };
-        void Promise.resolve().then(async () => {
-          await runFn(vi.fn(), abort.signal);
-          activeRun.status = "completed";
-          await onComplete?.({
-            ...activeRun,
-            events: [{ seq: 0, event: { type: "text", text: "Digest ready" } }],
-          });
-        });
+        const turnId = options?.turnId ?? runId;
+        const activeRun = {
+          runId,
+          threadId,
+          turnId,
+          status: "running",
+          abort,
+          finalized: Promise.resolve(),
+        };
+        activeRun.finalized = withMockExecutionFence(
+          {
+            threadId,
+            turnId,
+            runId,
+            generation: "1",
+          },
+          async () => {
+            await runFn(
+              vi.fn(),
+              abort.signal,
+              createRunChunkControl(abort.signal),
+            );
+            activeRun.status = "completed";
+            const events = [
+              {
+                seq: 0,
+                event: {
+                  type: "tool_done",
+                  tool: "send-notification",
+                  result: "Sent",
+                  completedSideEffect: true,
+                },
+              },
+              { seq: 1, event: { type: "text", text: "Digest ready" } },
+            ];
+            Object.assign(activeRun, { events });
+            await onComplete?.({
+              ...activeRun,
+              events,
+            });
+          },
+        );
         return activeRun;
       },
     );
@@ -1419,6 +1788,8 @@ Post the digest.`,
       model: "test-model",
     });
 
+    expect(startRunMock).toHaveBeenCalledOnce();
+    expect(beginAgentExecutionStepMock).toHaveBeenCalledOnce();
     expect(sendMessageToTargetMock).toHaveBeenCalledWith(
       expect.objectContaining({ text: "Digest ready" }),
       {
@@ -1491,23 +1862,37 @@ Post the digest.`,
         runFn: (
           send: (event: unknown) => void,
           signal: AbortSignal,
+          control: RunChunkControl,
         ) => Promise<void>,
         onComplete?: (run: any) => void | Promise<void>,
       ) => {
         const abort = new AbortController();
-        const activeRun = { runId, threadId, status: "running", abort };
-        void Promise.resolve().then(async () => {
-          await runFn(vi.fn(), abort.signal);
+        const activeRun = {
+          runId,
+          threadId,
+          turnId: runId,
+          status: "running",
+          abort,
+          finalized: Promise.resolve(),
+        };
+        activeRun.finalized = Promise.resolve().then(async () => {
+          await runFn(
+            vi.fn(),
+            abort.signal,
+            createRunChunkControl(abort.signal),
+          );
           activeRun.status = "completed";
+          const events = [
+            { seq: 0, event: { type: "text", text: "Half a digest" } },
+            {
+              seq: 1,
+              event: { type: "auto_continue", reason: "run_timeout" },
+            },
+          ];
+          Object.assign(activeRun, { events });
           await onComplete?.({
             ...activeRun,
-            events: [
-              { seq: 0, event: { type: "text", text: "Half a digest" } },
-              {
-                seq: 1,
-                event: { type: "auto_continue", reason: "run_timeout" },
-              },
-            ],
+            events,
           });
         });
         return activeRun;
@@ -1555,26 +1940,62 @@ Post the digest.`,
         runFn: (
           send: (event: unknown) => void,
           signal: AbortSignal,
+          control: RunChunkControl,
         ) => Promise<void>,
         onComplete?: (run: any) => void | Promise<void>,
+        options?: { turnId?: string },
       ) => {
         const abort = new AbortController();
-        const activeRun = { runId, threadId, status: "running", abort };
-        void Promise.resolve().then(async () => {
-          await runFn(vi.fn(), abort.signal);
-          activeRun.status = "completed";
-          await onComplete?.({
-            ...activeRun,
-            events: [
+        const turnId = options?.turnId ?? runId;
+        const activeRun = {
+          runId,
+          threadId,
+          turnId,
+          status: "running",
+          abort,
+          finalized: Promise.resolve(),
+        };
+        activeRun.finalized = withMockExecutionFence(
+          {
+            threadId,
+            turnId,
+            runId,
+            generation: "1",
+          },
+          async () => {
+            await runFn(
+              vi.fn(),
+              abort.signal,
+              createRunChunkControl(abort.signal),
+            );
+            activeRun.status = "completed";
+            const events = [
               {
                 seq: 0,
-                event: { type: "auto_continue", reason: "network_interrupted" },
+                event: {
+                  type: "auto_continue",
+                  reason: "network_interrupted",
+                },
               },
-              { seq: 1, event: { type: "text", text: "Digest ready" } },
-              { seq: 2, event: { type: "done" } },
-            ],
-          });
-        });
+              {
+                seq: 1,
+                event: {
+                  type: "tool_done",
+                  tool: "send-notification",
+                  result: "Sent",
+                  completedSideEffect: true,
+                },
+              },
+              { seq: 2, event: { type: "text", text: "Digest ready" } },
+              { seq: 3, event: { type: "done" } },
+            ];
+            Object.assign(activeRun, { events });
+            await onComplete?.({
+              ...activeRun,
+              events,
+            });
+          },
+        );
         return activeRun;
       },
     );
@@ -1908,5 +2329,549 @@ Observe Slack.`,
     expect(resourcePutMock.mock.calls.at(-1)![2]).toContain(
       "lastStatus: success",
     );
+  });
+
+  describe("job runner", () => {
+    const OWNER = "alice+jobs@agent-native.test";
+    const deps = {
+      getActions: () => ({}),
+      getSystemPrompt: async () => "system",
+      engine: testEngine,
+      model: "test-model",
+    };
+    const DUE = "2026-10-12T08:00:00.000Z";
+    const runnerJob = (
+      extra = "",
+      name = "wf",
+      runner: string | null = "workflow",
+    ) => ({
+      id: `resource-${name}`,
+      owner: OWNER,
+      path: `jobs/${name}.md`,
+      content: `---
+schedule: "*/5 * * * *"
+nextRun: "${DUE}"
+enabled: true
+${runner ? `runner: ${runner}\n` : ""}createdBy: ${OWNER}
+${extra}---
+
+Runs the saved workflow.`,
+    });
+    // Reads see the content the scheduler last wrote, under the job's own id.
+    const serveJob = (resource: ReturnType<typeof runnerJob>) => {
+      resourceListAllOwnersMock.mockResolvedValue([resource]);
+      resourceGetByPathMock.mockImplementation(
+        async (owner: string, path: string) => {
+          const written = resourcePutMock.mock.calls
+            .filter((call) => call[0] === owner && call[1] === path)
+            .at(-1);
+          return written ? { ...resource, content: written[2] } : resource;
+        },
+      );
+    };
+    const finalContent = (path: string): string =>
+      resourcePutMock.mock.calls.filter((call) => call[1] === path).at(-1)![2];
+    const historyFinishes = () =>
+      dbExecuteMock.mock.calls
+        .filter((call) =>
+          String(call[0]?.sql ?? "").includes(
+            "SET status = ?, finished_at = ?",
+          ),
+        )
+        .map((call) => ({
+          status: call[0].args[0],
+          error: call[0].args[2],
+          code: call[0].args[3],
+        }));
+    let disposers: Array<() => void> = [];
+
+    beforeEach(() => {
+      disposers.splice(0).forEach((dispose) => dispose());
+    });
+    afterEach(() => {
+      vi.mocked(resolveBackgroundRunHardTimeoutMs).mockReturnValue(10 * 60_000);
+    });
+
+    it("runs the registered runner instead of the agent loop and settles history, outcome and schedule", async () => {
+      let seen: JobRunnerContext | undefined;
+      let identity: { email?: string; orgId?: string } = {};
+      disposers.push(
+        registerJobRunner("workflow", async (ctx) => {
+          seen = ctx;
+          identity = { email: getRequestUserEmail(), orgId: getRequestOrgId() };
+          return { status: "success" };
+        }),
+      );
+      serveJob(runnerJob());
+
+      await processRecurringJobs(deps);
+
+      expect(runAgentLoopMock).not.toHaveBeenCalled();
+      expect(createThreadMock).not.toHaveBeenCalled();
+      expect(seen).toMatchObject({
+        name: "wf",
+        path: "jobs/wf.md",
+        ownerEmail: OWNER,
+        manual: false,
+        scheduledFor: DUE,
+        actionAutomation: { triggerId: "resource-wf", triggerName: "wf" },
+      });
+      expect(seen!.historyId).toBe(seen!.meta.lastHistoryId);
+      expect(seen!.hardDeadlineAt - seen!.deadlineAt).toBe(20_000);
+      expect(seen!.signal.aborted).toBe(false);
+      expect(identity).toEqual({ email: OWNER, orgId: undefined });
+      expect(historyFinishes()).toEqual([
+        { status: "success", error: null, code: null },
+      ]);
+      const content = finalContent("jobs/wf.md");
+      const { meta } = parseJobResource(content);
+      expect(meta.lastStatus).toBe("success");
+      expect(meta.runner).toBe("workflow");
+      expect(new Date(meta.nextRun!).getTime()).toBeGreaterThan(Date.now());
+    });
+
+    it("keeps a thrown error's errorCode on the history row and the job, and starts the streak", async () => {
+      disposers.push(
+        registerJobRunner("workflow", async () => {
+          throw Object.assign(new Error("Slack token missing"), {
+            errorCode: "workflow_connection_missing",
+          });
+        }),
+      );
+      serveJob(runnerJob());
+
+      await processRecurringJobs(deps);
+
+      expect(historyFinishes()).toEqual([
+        {
+          status: "error",
+          error: expect.stringContaining("Slack token missing"),
+          code: "workflow_connection_missing",
+        },
+      ]);
+      const { meta } = parseJobResource(finalContent("jobs/wf.md"));
+      expect(meta).toMatchObject({
+        lastStatus: "error",
+        lastErrorCode: "workflow_connection_missing",
+        consecutiveFailures: 1,
+        enabled: true,
+      });
+    });
+
+    it("keeps the history retryable while predecessor projection is deferred", async () => {
+      const deferred = new AutomationRecoveryProjectionDeferredError(
+        "predecessor-run",
+      );
+      disposers.push(
+        registerJobRunner("workflow", async () => {
+          throw deferred;
+        }),
+      );
+      serveJob(runnerJob());
+
+      await expect(runJobNow(OWNER, "wf", deps)).rejects.toBe(deferred);
+
+      expect(historyFinishes()).toHaveLength(0);
+    });
+
+    it("pauses the job on the fifth consecutive failure and says so on the history row", async () => {
+      disposers.push(
+        registerJobRunner("workflow", async () => {
+          throw Object.assign(new Error("boom"), {
+            errorCode: "workflow_failed",
+          });
+        }),
+      );
+      serveJob(
+        runnerJob("lastErrorCode: workflow_failed\nconsecutiveFailures: 4\n"),
+      );
+
+      await processRecurringJobs(deps);
+
+      const { meta } = parseJobResource(finalContent("jobs/wf.md"));
+      expect(meta).toMatchObject({
+        enabled: false,
+        lastStatus: "paused",
+        pausedReason: "workflow_failed",
+      });
+      expect(historyFinishes()[0]!.error).toMatch(
+        /^Paused after 5 consecutive/,
+      );
+    });
+
+    it("fails an unregistered runner id loudly instead of running the stub body as a prompt", async () => {
+      serveJob(runnerJob("", "ghost", "ghost"));
+
+      await processRecurringJobs(deps);
+
+      expect(runAgentLoopMock).not.toHaveBeenCalled();
+      expect(createThreadMock).not.toHaveBeenCalled();
+      expect(historyFinishes()[0]).toMatchObject({
+        status: "error",
+        code: "job_runner_unavailable",
+      });
+      expect(
+        parseJobResource(finalContent("jobs/ghost.md")).meta,
+      ).toMatchObject({
+        lastStatus: "error",
+        lastErrorCode: "job_runner_unavailable",
+      });
+    });
+
+    it("refuses a runner job that also names an execution host, without dispatching or running", async () => {
+      const runner = vi.fn(async () => ({ status: "success" as const }));
+      disposers.push(registerJobRunner("workflow", runner));
+      serveJob(runnerJob("executionHostId: remote-device-laptop\n"));
+
+      await processRecurringJobs(deps);
+
+      expect(dispatchRemoteAutomationMock).not.toHaveBeenCalled();
+      expect(runner).not.toHaveBeenCalled();
+      expect(runAgentLoopMock).not.toHaveBeenCalled();
+      expect(historyFinishes()[0]).toMatchObject({
+        status: "error",
+        code: "config_invalid",
+      });
+    });
+
+    it("records a tick with nothing due as skipped with its reason and still advances the schedule", async () => {
+      disposers.push(
+        registerJobRunner("workflow", async () => ({
+          status: "skipped",
+          reason: "nothing due",
+        })),
+      );
+      serveJob(runnerJob());
+
+      await processRecurringJobs(deps);
+
+      expect(historyFinishes()).toEqual([
+        { status: "skipped", error: "nothing due", code: null },
+      ]);
+      const { meta } = parseJobResource(finalContent("jobs/wf.md"));
+      expect(meta).toMatchObject({
+        lastStatus: "skipped",
+        lastError: "nothing due",
+      });
+      expect(new Date(meta.nextRun!).getTime()).toBeGreaterThan(Date.now());
+    });
+
+    it("hands a manual run to the runner with manual=true and no scheduledFor, and never moves the schedule or the streak", async () => {
+      let seen: JobRunnerContext | undefined;
+      disposers.push(
+        registerJobRunner("workflow", async (ctx) => {
+          seen = ctx;
+          throw Object.assign(new Error("manual boom"), {
+            errorCode: "workflow_failed",
+          });
+        }),
+      );
+      serveJob(runnerJob());
+
+      const result = await runJobNow(OWNER, "wf", deps);
+
+      expect(result.status).toBe("error");
+      expect(seen).toMatchObject({ manual: true, scheduledFor: null });
+      const { meta } = parseJobResource(finalContent("jobs/wf.md"));
+      expect(meta.lastStatus).toBe("error");
+      expect(meta.lastErrorCode).toBe("workflow_failed");
+      expect(meta.consecutiveFailures).toBeUndefined();
+      expect(meta.nextRun).toBe(DUE);
+    });
+
+    it("aborts the runner's signal at the hard deadline and records a timeout", async () => {
+      vi.mocked(resolveBackgroundRunHardTimeoutMs).mockReturnValue(60);
+      let aborted = false;
+      disposers.push(
+        registerJobRunner(
+          "workflow",
+          (ctx) =>
+            new Promise(() => {
+              ctx.signal.addEventListener("abort", () => {
+                aborted = true;
+              });
+            }),
+        ),
+      );
+      serveJob(runnerJob());
+
+      await processRecurringJobs(deps);
+
+      expect(aborted).toBe(true);
+      expect(historyFinishes()).toHaveLength(1);
+      expect(historyFinishes()[0]).toMatchObject({
+        status: "error",
+        code: "background_automation_hard_timeout",
+      });
+    });
+
+    it("leaves a job without a runner on the agent loop", async () => {
+      const runner = vi.fn(async () => ({ status: "success" as const }));
+      disposers.push(registerJobRunner("workflow", runner));
+      serveJob(runnerJob("", "plain", null));
+
+      await processRecurringJobs(deps);
+
+      expect(runner).not.toHaveBeenCalled();
+      expect(runAgentLoopMock).toHaveBeenCalledTimes(1);
+      expect(createThreadMock).toHaveBeenCalledTimes(1);
+    });
+
+    it("does not reconcile a running runner job against a remote host", async () => {
+      const runner = vi.fn(async () => ({ status: "success" as const }));
+      disposers.push(registerJobRunner("workflow", runner));
+      serveJob(
+        runnerJob(
+          `executionHostId: remote-device-laptop\nlastStatus: running\nlastRun: "${new Date().toISOString()}"\nlastHistoryId: history-1\n`,
+        ),
+      );
+
+      await processRecurringJobs(deps);
+
+      expect(getRemoteAutomationStatusMock).not.toHaveBeenCalled();
+      expect(finishRemoteAutomationHistoryMock).not.toHaveBeenCalled();
+    });
+  });
+});
+
+describe("nextRecurringJobWakeAt", () => {
+  const now = Date.parse("2026-11-20T12:00:00.000Z");
+  const job = (path: string, frontmatter: string) => ({
+    id: `resource-${path}`,
+    owner: "alice+jobs@agent-native.test",
+    path,
+    content: `---
+${frontmatter.trim()}
+appId: calendar
+---
+
+Send the digest.`,
+  });
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("answers the earliest enabled scheduled run of this app", async () => {
+    resourceListAllOwnersMock.mockResolvedValueOnce([
+      job(
+        "jobs/hourly.md",
+        `schedule: "0 * * * *"
+nextRun: "2026-11-20T13:00:00.000Z"
+enabled: true
+triggerType: schedule`,
+      ),
+      job(
+        "jobs/morning.md",
+        `schedule: "0 9 * * *"
+nextRun: "2026-11-21T09:00:00.000Z"
+enabled: true`,
+      ),
+      job(
+        "jobs/disabled.md",
+        `schedule: "* * * * *"
+nextRun: "2026-11-20T12:01:00.000Z"
+enabled: false`,
+      ),
+      job(
+        "jobs/on-event.md",
+        `schedule: "* * * * *"
+nextRun: "2026-11-20T12:01:00.000Z"
+enabled: true
+triggerType: event`,
+      ),
+      {
+        ...job(
+          "jobs/other-app.md",
+          `schedule: "* * * * *"
+nextRun: "2026-11-20T12:01:00.000Z"
+enabled: true`,
+        ),
+        content: `---
+schedule: "* * * * *"
+nextRun: "2026-11-20T12:01:00.000Z"
+enabled: true
+appId: mail
+---
+
+Other app.`,
+      },
+    ]);
+
+    await expect(
+      nextRecurringJobWakeAt({ appId: "calendar" }, now),
+    ).resolves.toBe(Date.parse("2026-11-20T13:00:00.000Z"));
+  });
+
+  it("answers null when no automation is scheduled", async () => {
+    resourceListAllOwnersMock.mockResolvedValueOnce([
+      job(
+        "jobs/disabled.md",
+        `schedule: "* * * * *"
+nextRun: "2026-11-20T12:01:00.000Z"
+enabled: false`,
+      ),
+    ]);
+
+    await expect(
+      nextRecurringJobWakeAt({ appId: "calendar" }, now),
+    ).resolves.toBeNull();
+  });
+
+  it.each([
+    [
+      "a run is in flight",
+      `schedule: "0 9 * * *"
+nextRun: "2026-11-21T09:00:00.000Z"
+enabled: true
+lastStatus: running`,
+    ],
+    [
+      "a run is due",
+      `schedule: "0 9 * * *"
+nextRun: "2026-11-20T11:59:00.000Z"
+enabled: true`,
+    ],
+    [
+      "a new automation has no next run yet",
+      `schedule: "0 9 * * *"
+enabled: true`,
+    ],
+    [
+      "a next run does not parse",
+      `schedule: "0 9 * * *"
+nextRun: "not a date"
+enabled: true`,
+    ],
+    [
+      "an automation's end date has passed",
+      `schedule: "0 9 * * *"
+nextRun: "2026-11-21T09:00:00.000Z"
+expiresAt: "2026-11-20T11:00:00.000Z"
+enabled: true`,
+    ],
+  ])("answers now when %s", async (_case, frontmatter) => {
+    resourceListAllOwnersMock.mockResolvedValueOnce([
+      job("jobs/morning.md", frontmatter),
+    ]);
+
+    await expect(
+      nextRecurringJobWakeAt({ appId: "calendar" }, now),
+    ).resolves.toBe(now);
+  });
+
+  it("wakes for a transient pause's probe, not a missing-credential recheck", async () => {
+    resourceListAllOwnersMock.mockResolvedValueOnce([
+      job(
+        "jobs/rate-limited.md",
+        `schedule: "0 9 * * *"
+nextRun: "2026-11-21T09:00:00.000Z"
+enabled: false
+pausedReason: "http_429"
+pausedAt: "2026-11-20T11:00:00.000Z"
+consecutiveFailures: 5`,
+      ),
+      job(
+        "jobs/no-key.md",
+        `schedule: "0 9 * * *"
+nextRun: "2026-11-21T09:00:00.000Z"
+enabled: false
+pausedReason: "missing_credentials"
+lastCheck: "2026-11-20T11:50:00.000Z"`,
+      ),
+      job(
+        "jobs/owner-gone.md",
+        `schedule: "0 9 * * *"
+nextRun: "2026-11-21T09:00:00.000Z"
+enabled: false
+pausedReason: "owner_missing"`,
+      ),
+    ]);
+
+    await expect(
+      nextRecurringJobWakeAt({ appId: "calendar" }, now),
+    ).resolves.toBe(Date.parse("2026-11-20T15:00:00.000Z"));
+  });
+
+  it("answers now for a transient pause whose probe is due", async () => {
+    resourceListAllOwnersMock.mockResolvedValueOnce([
+      job(
+        "jobs/rate-limited.md",
+        `schedule: "0 9 * * *"
+nextRun: "2026-11-21T09:00:00.000Z"
+enabled: false
+pausedReason: "http_429"
+pausedAt: "2026-11-20T07:00:00.000Z"
+consecutiveFailures: 5`,
+      ),
+    ]);
+
+    await expect(
+      nextRecurringJobWakeAt({ appId: "calendar" }, now),
+    ).resolves.toBe(now);
+  });
+
+  it("wakes at an end date that comes before the next run", async () => {
+    resourceListAllOwnersMock.mockResolvedValueOnce([
+      job(
+        "jobs/morning.md",
+        `schedule: "0 9 * * *"
+nextRun: "2026-11-21T09:00:00.000Z"
+expiresAt: "2026-11-20T18:00:00.000Z"
+enabled: true`,
+      ),
+    ]);
+
+    await expect(
+      nextRecurringJobWakeAt({ appId: "calendar" }, now),
+    ).resolves.toBe(Date.parse("2026-11-20T18:00:00.000Z"));
+  });
+
+  it("wakes immediately to pause scheduled jobs with missing instructions", async () => {
+    resourceListAllOwnersMock.mockResolvedValueOnce([
+      {
+        ...job("jobs/empty.md", ""),
+        content: `---
+schedule: "0 9 * * *"
+nextRun: "2026-11-20T11:00:00.000Z"
+enabled: true
+appId: calendar
+---
+`,
+      },
+      {
+        ...job("jobs/empty-unparsable.md", ""),
+        content: `---
+schedule: "0 9 * * *"
+nextRun: "not a date"
+enabled: true
+appId: calendar
+---
+`,
+      },
+    ]);
+
+    await expect(
+      nextRecurringJobWakeAt({ appId: "calendar" }, now),
+    ).resolves.toBe(now);
+  });
+
+  it("waits until the identity failure retry is due", async () => {
+    resourceListAllOwnersMock.mockResolvedValueOnce([
+      job(
+        "jobs/owner-gone.md",
+        `schedule: "0 9 * * *"
+nextRun: "2026-11-20T11:00:00.000Z"
+enabled: true
+lastStatus: error
+lastErrorCode: owner_missing
+lastError: The automation's owner no longer exists.
+lastCheck: "2026-11-20T11:58:00.000Z"`,
+      ),
+    ]);
+
+    await expect(
+      nextRecurringJobWakeAt({ appId: "calendar" }, now),
+    ).resolves.toBe(Date.parse("2026-11-20T12:03:00.000Z"));
   });
 });

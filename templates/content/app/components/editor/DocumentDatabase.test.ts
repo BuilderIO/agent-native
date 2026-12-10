@@ -2,6 +2,7 @@
 
 import type {
   ContentDatabaseItem,
+  ContentDatabaseItemLayout,
   ContentDatabaseSource,
   ContentDatabaseSourceChangeSet,
   ContentDatabaseSourceExecution,
@@ -11,7 +12,9 @@ import type {
   DocumentPropertyType,
   DocumentPropertyValue,
 } from "@shared/api";
-import { describe, expect, it } from "vitest";
+import { compactContentDatabaseItems } from "@shared/database-row-properties";
+import { databaseHeaderFitWidth } from "@shared/database-table-column-sizing";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   DATABASE_NAVIGATION_STATE_MAX_BYTES,
@@ -19,6 +22,7 @@ import {
   databaseNavigationStateFitsKeepaliveBudget,
   fitDatabaseNavigationState,
 } from "./database/navigation-state";
+import { measureDatabaseLabel } from "./database/table-column-widths";
 import {
   addDatabaseView,
   appendDatabaseFilter,
@@ -59,6 +63,8 @@ import {
   databaseNavigationState,
   databaseAttachedBuilderModelNames,
   databaseAttachedBuilderSource,
+  databaseBuilderReviewAfterExecution,
+  databaseBuilderReviewAfterPartialExecution,
   builderReviewableChangeSets,
   builderReviewExecutableRows,
   builderSourceLiveWriteControlState,
@@ -83,7 +89,6 @@ import {
   databaseVisibleGroups,
   databaseGridColumns,
   databaseItemPropertyForColumn,
-  databaseInlineFilterLabel,
   databaseViewSummaries,
   databaseViewItemGroups,
   databaseResultCountLabel,
@@ -91,7 +96,6 @@ import {
   deleteDatabaseView,
   duplicateDatabaseView,
   isDatabasePropertyVisibleInView,
-  moveDatabaseFilter,
   moveDatabaseSort,
   moveDatabaseViewProperty,
   moveDatabaseView,
@@ -99,7 +103,10 @@ import {
   normalizeClientDatabaseRowDensity,
   normalizeClientDatabaseViewConfig,
   orderDatabasePropertiesForView,
+  databaseRowBatches,
+  databaseRowSelectionRange,
   pruneDatabaseRowSelection,
+  setDatabaseRowsSelection,
   reconcileDatabaseViewSelection,
   reorderDatabaseView,
   reorderDatabaseViewProperty,
@@ -395,7 +402,7 @@ describe("database property picker", () => {
     ).toEqual(["number", "checkbox", "date", "end"]);
   });
 
-  it("can omit fields that already have active filters", () => {
+  it("can omit fields that are already sorted", () => {
     expect(
       databasePropertyPickerItems(properties, "", {
         includeName: true,
@@ -405,6 +412,7 @@ describe("database property picker", () => {
   });
 });
 
+// oracle-change: the tests of the new-rule field picker, inline chip labels and filter reordering went with those helpers, which the shared filter kit replaces
 describe("database view filtering", () => {
   it("supports number comparisons", () => {
     expect(
@@ -462,17 +470,6 @@ describe("database view filtering", () => {
         value: JSON.stringify(["2026-05-26", "2026-05-20"]),
       }),
     ).toEqual(["Alpha", "Beta"]);
-    expect(
-      databaseInlineFilterLabel(
-        {
-          key: "date",
-          label: "Publish date",
-          operator: "between",
-          value: JSON.stringify(["2026-05-20", "2026-05-26"]),
-        },
-        properties,
-      ),
-    ).toBe("Publish date: 2026-05-20 to 2026-05-26");
   });
 
   it("supports option-backed select filters by stable id and label", () => {
@@ -730,31 +727,28 @@ describe("database view filtering", () => {
 
     expect(databaseFilterOptionChoices("owner", [ownerProperty], rows)).toEqual(
       [
+        { id: "@me", name: "Me", color: "gray" },
         { id: "alice@example.com", name: "Alice", color: "gray" },
         { id: "Apoorva V", name: "Apoorva V", color: "gray" },
         { id: "Alice Moore", name: "Alice Moore", color: "gray" },
         { id: "Dev", name: "Dev", color: "gray" },
       ],
     );
-    expect(
-      databaseFilterOptionChoices(
-        "owner",
-        [ownerProperty],
+    const ownedByMe = (viewerEmail: string) =>
+      applyDatabaseView(
         rows,
-        "alice@example.com",
-      ),
-    ).toEqual([
-      {
-        id: "__current_user__:alice@example.com",
-        name: "Me",
-        color: "gray",
-        filterValue: "alice@example.com",
-      },
-      { id: "alice@example.com", name: "Alice", color: "gray" },
-      { id: "Apoorva V", name: "Apoorva V", color: "gray" },
-      { id: "Alice Moore", name: "Alice Moore", color: "gray" },
-      { id: "Dev", name: "Dev", color: "gray" },
-    ]);
+        [ownerProperty],
+        "",
+        [{ key: "owner", label: "Owner", operator: "contains", value: "@me" }],
+        [],
+        "and",
+        viewerEmail,
+      ).map((row) => row.document.title);
+    expect([
+      ownedByMe("Alice@Example.com"),
+      ownedByMe("dev@example.com"),
+      ownedByMe(""),
+    ]).toEqual([["Alpha"], [], []]);
     expect(
       databaseFilterOptionPropertyForKey("owner", [ownerProperty])?.definition
         .name,
@@ -791,44 +785,6 @@ describe("database view filtering", () => {
         [],
       ).map((row) => row.document.title),
     ).toEqual(["Gamma"]);
-  });
-
-  it("summarizes inline filter chips with selected values", () => {
-    const ownerProperty = property("owner", "Owner", "person");
-
-    expect(
-      databaseInlineFilterLabel(
-        {
-          key: "owner",
-          label: "Owner",
-          operator: "contains",
-          value: "Alice Moore",
-        },
-        [ownerProperty],
-      ),
-    ).toBe("Owner: Alice Moore");
-    expect(
-      databaseInlineFilterLabel(
-        {
-          key: "owner",
-          label: "Owner",
-          operator: "contains",
-          value: "",
-        },
-        [ownerProperty],
-      ),
-    ).toBe("Owner");
-    expect(
-      databaseInlineFilterLabel(
-        {
-          key: "owner",
-          label: "Owner",
-          operator: "is_empty",
-          value: "",
-        },
-        [ownerProperty],
-      ),
-    ).toBe("Owner: Is empty");
   });
 
   it("can match any active filter instead of requiring every filter", () => {
@@ -1107,6 +1063,149 @@ describe("Builder source settings helpers", () => {
       message: "Builder push failed. The change remains retryable.",
     });
   });
+
+  it("builds a pushed review from every row's own execution response", () => {
+    const rowSource = (
+      id: string,
+      changeSet: Partial<ContentDatabaseSourceChangeSet> = {},
+    ) =>
+      builderSource({
+        capabilities: {
+          ...builderSource().capabilities,
+          liveWritesEnabled: true,
+        },
+        rows: builderSource().rows.map((row) => ({
+          ...row,
+          id: `row-source-${id}`,
+          databaseItemId: `item-${id}`,
+          documentId: id,
+          sourceDisplayKey: `Builder ${id}`,
+        })),
+        changeSets: [
+          builderChangeSet({
+            id: `change-${id}`,
+            databaseItemId: `item-${id}`,
+            documentId: id,
+            fieldChanges: [],
+            ...changeSet,
+          }),
+        ],
+      });
+    const preparedSecond = rowSource("second");
+    const prepared = [rowSource("first"), preparedSecond];
+    const preparedReview = buildClientBuilderReviewPayload(
+      { ...preparedSecond, rows: prepared.flatMap((source) => source.rows) },
+      prepared.flatMap((source) => source.changeSets),
+    );
+    const pushedRow = (id: string) => ({
+      changeSetId: `change-${id}`,
+      source: rowSource(id, {
+        state: "applied",
+        executions: [
+          builderExecution({ changeSetId: `change-${id}`, state: "succeeded" }),
+        ],
+      }),
+    });
+    const pushedFirst = pushedRow("first");
+    const pushed = [pushedFirst, pushedRow("second")];
+
+    const review = databaseBuilderReviewAfterExecution(preparedReview, pushed);
+
+    expect(
+      review?.rows.map((row) => [
+        row.changeSetId,
+        row.title,
+        row.execution?.state,
+      ]),
+    ).toEqual([
+      ["change-first", "Builder first", "succeeded"],
+      ["change-second", "Builder second", "succeeded"],
+    ]);
+    expect(review?.result).toMatchObject({
+      status: "succeeded",
+      message: "Pushed to Builder and reconciled locally.",
+    });
+    expect(
+      databaseBuilderReviewAfterExecution(preparedReview, [
+        pushedFirst,
+        { changeSetId: "change-second", source: pushedFirst.source },
+      ]),
+    ).toBeNull();
+
+    const skipped = databaseBuilderReviewAfterExecution(
+      preparedReview,
+      pushed.slice(1),
+    );
+    expect(
+      skipped?.rows.map((row) => [row.changeSetId, row.execution?.state]),
+    ).toEqual([
+      [
+        "change-first",
+        preparedReview.rows.find((row) => row.changeSetId === "change-first")
+          ?.execution?.state,
+      ],
+      ["change-second", "succeeded"],
+    ]);
+    expect(skipped?.result.status).toBe("succeeded");
+    expect(skipped?.summary).toBe(preparedReview.summary);
+
+    const failedAfterFirst = databaseBuilderReviewAfterPartialExecution(
+      preparedReview,
+      [pushedFirst],
+      "Builder rejected the second entry.",
+    );
+    expect(
+      failedAfterFirst?.rows.map((row) => [
+        row.changeSetId,
+        row.execution?.state,
+      ]),
+    ).toEqual([
+      ["change-first", "succeeded"],
+      [
+        "change-second",
+        preparedReview.rows.find((row) => row.changeSetId === "change-second")
+          ?.execution?.state,
+      ],
+    ]);
+    expect(failedAfterFirst?.result).toEqual({
+      status: "failed",
+      message: "Builder rejected the second entry.",
+    });
+    const unconfirmedSecond = databaseBuilderReviewAfterPartialExecution(
+      preparedReview,
+      [
+        pushedFirst,
+        { changeSetId: "change-second", source: pushedFirst.source },
+      ],
+      "Builder rejected the third entry.",
+    );
+    expect(
+      unconfirmedSecond?.rows.map((row) => [
+        row.changeSetId,
+        row.execution?.state,
+      ]),
+    ).toEqual(
+      failedAfterFirst?.rows.map((row) => [
+        row.changeSetId,
+        row.execution?.state,
+      ]),
+    );
+    expect(unconfirmedSecond?.result.status).toBe("failed");
+    expect(
+      databaseBuilderReviewAfterPartialExecution(
+        preparedReview,
+        [pushedFirst],
+        "Builder execution is already running.",
+      )?.result.status,
+    ).toBe("running");
+    expect(
+      databaseBuilderReviewAfterPartialExecution(
+        preparedReview,
+        [],
+        "Builder rejected the first entry.",
+      ),
+    ).toBeNull();
+  });
 });
 
 describe("database view sorting", () => {
@@ -1276,30 +1375,6 @@ describe("database column filters", () => {
     });
   });
 
-  it("reorders stacked filters", () => {
-    const filters: DatabaseFilter[] = [
-      { key: "name", label: "Name", operator: "contains", value: "a" },
-      {
-        key: "number",
-        label: "Priority",
-        operator: "greater_than",
-        value: "4",
-      },
-      {
-        key: "checkbox",
-        label: "Done",
-        operator: "is_checked",
-        value: "",
-      },
-    ];
-
-    expect(
-      moveDatabaseFilter(filters, 0, "down").map((filter) => filter.key),
-    ).toEqual(["number", "name", "checkbox"]);
-    expect(moveDatabaseFilter(filters, 0, "up")).toBe(filters);
-    expect(moveDatabaseFilter(filters, 2, "down")).toBe(filters);
-  });
-
   it("counts active search, sort, and filter constraints", () => {
     expect(
       activeDatabaseConstraintCount(
@@ -1345,6 +1420,60 @@ describe("new database item defaults", () => {
     ).toEqual({
       status: "published",
       pillars: ["design"],
+    });
+  });
+
+  it("gives a new row every value from repeated multi-select and person filters", () => {
+    const pillarsProperty = property("pillars", "Pillars", "multi_select");
+    const ownerProperty = property("owner", "Owner", "person");
+    const statusProperty = property("status", "Status", "select");
+
+    expect(
+      databasePropertyValuesForNewItem(
+        [
+          {
+            key: "pillars",
+            label: "Pillars",
+            operator: "contains",
+            value: "design",
+          },
+          {
+            key: "pillars",
+            label: "Pillars",
+            operator: "contains",
+            value: JSON.stringify(["research", "design"]),
+          },
+          {
+            key: "owner",
+            label: "Owner",
+            operator: "contains",
+            value: "alice@example.com",
+          },
+          {
+            key: "owner",
+            label: "Owner",
+            operator: "contains",
+            value: "eric@example.com",
+          },
+          {
+            key: "status",
+            label: "Status",
+            operator: "equals",
+            value: "published",
+          },
+          {
+            key: "status",
+            label: "Status",
+            operator: "equals",
+            value: "draft",
+          },
+        ],
+        [pillarsProperty, ownerProperty, statusProperty],
+      ),
+    ).toEqual({
+      pillars: ["design", "research"],
+      owner: ["alice@example.com", "eric@example.com"],
+      status: "published",
     });
   });
 
@@ -1447,6 +1576,36 @@ describe("new database item defaults", () => {
     });
   });
 
+  it("assigns a row added in a Me view to whoever adds it", () => {
+    const ownerProperty = property("owner", "Owner", "person");
+    const meFilter = {
+      key: "owner",
+      label: "Owner",
+      operator: "contains" as const,
+      value: JSON.stringify(["@me", "lin@example.com"]),
+    };
+
+    expect([
+      databasePropertyValuesForNewItem(
+        [meFilter],
+        [ownerProperty],
+        "and",
+        "ada@example.com",
+      ),
+      databasePropertyValuesForNewItem([meFilter], [ownerProperty], "and"),
+      databasePropertyValuesForNewItem(
+        [{ ...meFilter, operator: "equals" }],
+        [ownerProperty],
+        "and",
+        "ada@example.com",
+      ),
+    ]).toEqual([
+      { owner: ["ada@example.com", "lin@example.com"] },
+      { owner: ["lin@example.com"] },
+      { owner: ["ada@example.com", "lin@example.com"] },
+    ]);
+  });
+
   it("copies checkbox filters into new row property values", () => {
     const doneProperty = property("done", "Done", "checkbox");
 
@@ -1505,6 +1664,101 @@ describe("new database item defaults", () => {
     ).toEqual({});
   });
 
+  describe("with filter groups", () => {
+    const groupProperties = [
+      property("status", "Status", "select"),
+      property("done", "Done", "checkbox"),
+      property("pillars", "Pillars", "multi_select"),
+    ];
+    const status: DatabaseFilter = {
+      key: "status",
+      label: "Status",
+      operator: "equals",
+      value: "published",
+    };
+    const done: DatabaseFilter = {
+      key: "done",
+      label: "Done",
+      operator: "is_checked",
+      value: "",
+    };
+    const pillars: DatabaseFilter = {
+      key: "pillars",
+      label: "Pillars",
+      operator: "contains",
+      value: "design",
+    };
+
+    it("seeds the rules every row in an And view must match", () => {
+      expect(
+        databasePropertyValuesForNewItem(
+          [
+            status,
+            { ...done, filterGroupId: "advanced", filterGroupMode: "or" },
+            { ...pillars, filterGroupId: "advanced", filterGroupMode: "or" },
+          ],
+          groupProperties,
+          "and",
+        ),
+      ).toEqual({ status: "published" });
+    });
+
+    it("skips a nested group that combines several rules with Or", () => {
+      expect(
+        databasePropertyValuesForNewItem(
+          [
+            { ...status, filterGroupId: "advanced", filterGroupMode: "and" },
+            {
+              ...done,
+              filterGroupId: "advanced-a",
+              parentFilterGroupId: "advanced",
+              filterGroupMode: "or",
+              parentFilterGroupMode: "and",
+            },
+            {
+              ...pillars,
+              filterGroupId: "advanced-a",
+              parentFilterGroupId: "advanced",
+              filterGroupMode: "or",
+              parentFilterGroupMode: "and",
+            },
+          ],
+          groupProperties,
+          "and",
+        ),
+      ).toEqual({ status: "published" });
+    });
+
+    it("seeds through an Any view whose only member is an And group", () => {
+      expect(
+        databasePropertyValuesForNewItem(
+          [
+            { ...status, filterGroupId: "advanced", filterGroupMode: "and" },
+            { ...done, filterGroupId: "advanced", filterGroupMode: "and" },
+            {
+              ...pillars,
+              filterGroupId: "advanced-a",
+              parentFilterGroupId: "advanced",
+              filterGroupMode: "or",
+              parentFilterGroupMode: "and",
+            },
+            // Inactive, so the nested group still has one member.
+            {
+              ...status,
+              value: "",
+              filterGroupId: "advanced-a",
+              parentFilterGroupId: "advanced",
+              filterGroupMode: "or",
+              parentFilterGroupMode: "and",
+            },
+          ],
+          groupProperties,
+          "or",
+        ),
+      ).toEqual({ status: "published", done: true, pillars: ["design"] });
+    });
+  });
+
   it("ignores filters that cannot safely become default row values", () => {
     const createdProperty = {
       ...property("created", "Created", "created_time"),
@@ -1537,16 +1791,66 @@ describe("new database item defaults", () => {
       ),
     ).toEqual({});
   });
+
+  it("seeds the day a relative date filter names and nothing for ranges", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date(2026, 9, 22, 23, 30));
+      const dueProperty = property("due", "Due", "date");
+      const titleProperty = property("summary", "Summary", "text");
+      const due = (
+        operator: DatabaseFilter["operator"],
+        value: string,
+      ): DatabaseFilter => ({ key: "due", label: "Due", operator, value });
+
+      expect(
+        databasePropertyValuesForNewItem(
+          [due("equals", "today")],
+          [dueProperty],
+        ),
+      ).toEqual({ due: { start: "2026-10-22", includeTime: false } });
+      expect(
+        databasePropertyValuesForNewItem(
+          [due("equals", "tomorrow")],
+          [dueProperty],
+        ),
+      ).toEqual({ due: { start: "2026-10-23", includeTime: false } });
+      for (const filter of [
+        due("on_or_before", "today"),
+        due("on_or_after", "2026-10-22"),
+        due("is_within", "next_7_days"),
+      ]) {
+        expect(
+          databasePropertyValuesForNewItem([filter], [dueProperty]),
+        ).toEqual({});
+      }
+      for (const operator of [
+        "does_not_contain",
+        "starts_with",
+        "ends_with",
+      ] as const) {
+        expect(
+          databasePropertyValuesForNewItem(
+            [{ key: "summary", label: "Summary", operator, value: "Draft" }],
+            [titleProperty],
+          ),
+        ).toEqual({});
+      }
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
 
 describe("database column sizing", () => {
-  it("uses saved column widths in the table grid", () => {
+  it("uses saved column widths and opens a checkbox column at its header", () => {
+    const done = databaseHeaderFitWidth("Done", measureDatabaseLabel);
     expect(
       databaseGridColumns(properties, true, {
         name: 300,
         number: 220,
       }),
-    ).toBe("300px 220px 180px 180px 180px 36px");
+    ).toBe(`300px 220px ${done}px 180px 180px 36px`);
   });
 });
 
@@ -1809,6 +2113,33 @@ describe("database item preview", () => {
       databasePreviewDocumentId: row.document.id,
       databasePreviewTitle: "Launch brief",
     });
+  });
+
+  it("reports a list view's row layout, and null for default rows", () => {
+    const itemLayout: ContentDatabaseItemLayout = {
+      leading: { kind: "checkbox", propertyId: "done" },
+      titleWeight: "bold",
+      line2: { propertyId: null, lines: 1 },
+      line3: [],
+      trailing: [],
+    };
+    const state = (
+      activeView: Parameters<typeof databaseNavigationState>[0]["activeView"],
+    ) =>
+      databaseNavigationState({
+        document: { id: "database-doc", title: "Content calendar" },
+        databaseId: "database",
+        activeView,
+        previewItem: null,
+      }).databaseItemLayout;
+
+    expect(
+      state({ id: "list", name: "List", type: "list", itemLayout }),
+    ).toEqual(itemLayout);
+    expect(state({ id: "list", name: "List", type: "list" })).toBeNull();
+    expect(
+      state({ id: "table", name: "Table", type: "table", itemLayout }),
+    ).toBeUndefined();
   });
 
   it("includes source status in navigation state when a database is source-backed", () => {
@@ -2081,6 +2412,63 @@ describe("database item preview", () => {
     expect(pruneDatabaseRowSelection(emptySelection, [])).toBe(emptySelection);
   });
 
+  it("shift-selects the displayed rows between the last toggled row and the clicked one", () => {
+    const row = (itemId: string, groupId: string | null = null) => ({
+      itemId,
+      groupId,
+    });
+    const order = ["a", "b", "c", "d", "e"].map((id) => row(id));
+
+    expect(databaseRowSelectionRange(order, row("b"), row("d"))).toEqual([
+      "b",
+      "c",
+      "d",
+    ]);
+    expect(databaseRowSelectionRange(order, row("d"), row("b"))).toEqual([
+      "b",
+      "c",
+      "d",
+    ]);
+    expect(databaseRowSelectionRange(order, row("gone"), row("c"))).toEqual([
+      "c",
+    ]);
+
+    const grouped = [
+      row("a", "todo"),
+      row("b", "todo"),
+      row("c", "todo"),
+      row("a", "done"),
+      row("d", "done"),
+      row("e", "done"),
+    ];
+    expect(
+      databaseRowSelectionRange(grouped, row("a", "todo"), row("e", "done")),
+    ).toEqual(["a", "b", "c", "a", "d", "e"]);
+    expect(
+      databaseRowSelectionRange(grouped, row("b", "todo"), row("a", "done")),
+    ).toEqual(["b", "c", "a"]);
+    expect(
+      databaseRowSelectionRange(grouped, row("a", "gone"), row("d", "done")),
+    ).toEqual(["d"]);
+
+    expect(setDatabaseRowsSelection(["e", "b"], ["b", "c", "c"], true)).toEqual(
+      ["e", "b", "c"],
+    );
+    expect(
+      setDatabaseRowsSelection(["a", "b", "c"], ["b", "c"], false),
+    ).toEqual(["a"]);
+  });
+
+  it("splits a bulk edit into batches the server accepts", () => {
+    const rows = Array.from({ length: 250 }, (_, index) => index);
+
+    expect(databaseRowBatches(rows).map((batch) => batch.length)).toEqual([
+      100, 100, 50,
+    ]);
+    expect(databaseRowBatches(rows).flat()).toEqual(rows);
+    expect(databaseRowBatches([])).toEqual([]);
+  });
+
   it("keeps bulk-editable selected row properties to editable non-computed fields", () => {
     const editableStatus = property("status", "Status", "status");
     const computedCreatedTime = property("created", "Created", "created_time");
@@ -2117,23 +2505,33 @@ describe("database item preview", () => {
 
   it("finds the duplicated row returned by a duplicate database item action", () => {
     const alpha = item("alpha", "Alpha", {});
-    const beta = item("beta", "Beta", {});
+    const beta = item("beta", "Beta", { number: 2 });
 
     expect(
       databaseDuplicatedItemFromResponse({
         items: [alpha, beta],
+        properties,
         duplicatedItemId: beta.id,
       })?.document.title,
     ).toBe("Beta");
     expect(
       databaseDuplicatedItemFromResponse({
+        items: compactContentDatabaseItems([alpha, beta]),
+        properties,
+        duplicatedItemId: beta.id,
+      }),
+    ).toEqual(beta);
+    expect(
+      databaseDuplicatedItemFromResponse({
         items: [alpha],
+        properties,
         duplicatedItemId: "missing",
       }),
     ).toBeNull();
     expect(
       databaseDuplicatedItemFromResponse({
         items: [alpha, beta],
+        properties,
       }),
     ).toBeNull();
   });

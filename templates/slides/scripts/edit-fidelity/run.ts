@@ -1,4 +1,4 @@
-import { spawn, type ChildProcess } from "node:child_process";
+import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import {
   existsSync,
@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { parse, type DefaultTreeAdapterTypes as P5 } from "parse5";
 
 import { IN_PLACE_TEXT_UNDO_LIMIT } from "../../app/components/editor/in-place-text-session.ts";
+import { CLIENT_COMPATIBILITY_VERSION } from "../../shared/client-compatibility.ts";
 import {
   pick,
   resolvePnpmEntry,
@@ -28,18 +29,32 @@ import {
   authoringFuzzUnavailableExitCode,
   authoringFuzzProfileIndex,
   canonicalizeAuthoringFuzzPersistence,
+  cleanupNavigationSessionCorrelation,
   formatAuthoringFuzzCleanupIssue,
   formatAuthoringFuzzUnavailable,
+  browserSessionNavigationRequestIdentity,
+  hasActiveCleanupNavigationSessionCompetitor,
+  isCleanupNavigationCompetitionPage,
   isExpectedCleanupNavigationError as isExpectedCleanupNavigationRequestError,
   isExpectedCleanupRecoveryPageBrowserSessionError,
+  cleanupRecoveryClaimRequestAgeMs,
+  isPotentialCleanupRecoveryPageBrowserSessionError,
+  isWithinCleanupRecoveryClaimCorrelationWindow,
   isFirefoxBrowserSessionConsoleError,
   lineNavigationKeys,
   normalizeFirefoxBrowserSessionConsoleError,
+  recordCleanupNavigationSessionCompetitor,
+  removeCleanupNavigationSessionCompetitor,
   recordCleanupRequestOutcome,
+  retiredBrowserSessionPollConsoleGraceMs,
+  redactBrowserSessionRequestPath,
+  redactBrowserSessionSensitiveText,
   retryAuthoringFuzzScratchDeckLookup,
   runAuthoringFuzz,
+  shouldRetainCleanupRecoveryClaimEvidence,
   type AuthoringFuzzPersistence,
 } from "./authoring-fuzz.ts";
+import { deleteScratchDeck } from "./client-action.ts";
 import { devServerListeningUrl } from "./dev-server-url.ts";
 import {
   CHROME_SELECTOR,
@@ -77,7 +92,13 @@ import {
   type StyleDiff,
 } from "./lib/metrics.ts";
 import { isRetryableInfraError } from "./retry-infra.ts";
-import { authoringFilterError, readValueOption } from "./run-options.ts";
+import {
+  authoringFilterError,
+  parseShard,
+  readValueOption,
+  selectShard,
+  type ShardSelection,
+} from "./run-options.ts";
 import {
   ActionTransportError,
   ActionRequestTimeoutError,
@@ -118,10 +139,18 @@ const getSlashListbox = async (page: any, editor: any) => {
     (element: HTMLElement) => {
       const listboxId = element.getAttribute("aria-controls");
       const listbox = listboxId ? document.getElementById(listboxId) : null;
-      return listbox?.getAttribute("role") === "listbox";
+      if (listbox?.getAttribute("role") !== "listbox") return false;
+      const style = getComputedStyle(listbox);
+      const rect = listbox.getBoundingClientRect();
+      return (
+        style.display !== "none" &&
+        style.visibility !== "hidden" &&
+        rect.width > 0 &&
+        rect.height > 0
+      );
     },
     editorHandle,
-    { timeout: 5_000 },
+    { polling: 50, timeout: 5_000 },
   );
   const listboxId = await editor.getAttribute("aria-controls");
   if (!listboxId) throw new Error("slash menu did not expose its listbox");
@@ -151,6 +180,7 @@ const VALUE_FLAGS = new Set([
   "--authoring-source",
   "--authoring-flow",
   "--authoring-case",
+  "--authoring-shard",
   "--line-key-platform",
 ]);
 const opt = (name: string) => {
@@ -217,6 +247,12 @@ const authoringFuzzOnly = argv.includes("--authoring-fuzz");
 const authoringSourceFilter = opt("--authoring-source");
 const authoringFlowFilter = opt("--authoring-flow");
 const authoringCaseFilter = opt("--authoring-case");
+let authoringShard: ShardSelection | undefined;
+try {
+  authoringShard = parseShard(opt("--authoring-shard"));
+} catch (error) {
+  fatal((error as Error).message);
+}
 const authoringFlows = ["slash", "shortcut", "list", "paste"] as const;
 const incompatibleAuthoringFilters = authoringFilterError(
   authoringSourceFilter,
@@ -228,6 +264,9 @@ if ((authoringSourceFilter || authoringFlowFilter) && !authoringCorpusOnly) {
 }
 if (authoringCaseFilter && !authoringOnly) {
   fatal("--authoring-case requires --authoring");
+}
+if (authoringShard && !authoringOnly) {
+  fatal("--authoring-shard requires --authoring");
 }
 if (
   authoringFlowFilter &&
@@ -592,6 +631,18 @@ async function freePort(): Promise<number> {
   });
 }
 
+// The server runs in its own process group, which a negative pid signals. On
+// Windows it runs under cmd.exe with no group, so taskkill stops the tree.
+function killServerTree(pid: number, signal: NodeJS.Signals): void {
+  if (process.platform === "win32") {
+    spawnSync("taskkill", ["/pid", String(pid), "/T", "/F"], {
+      stdio: "ignore",
+    });
+    return;
+  }
+  process.kill(-pid, signal);
+}
+
 async function startServer(): Promise<{
   base: string;
   stop: () => Promise<void>;
@@ -612,6 +663,7 @@ async function startServer(): Promise<{
       "slides-edit-fidelity",
       "--dir",
       "templates/slides",
+      "--ephemeral",
       "--env",
       "AUTH_MODE=local",
       "--env",
@@ -622,7 +674,12 @@ async function startServer(): Promise<{
       String(port),
       "--inspect=0",
     ],
-    { cwd: WORKTREE_ROOT, detached: true, stdio: ["ignore", log, log] },
+    {
+      cwd: WORKTREE_ROOT,
+      detached: true,
+      shell: process.platform === "win32",
+      stdio: ["ignore", log, log],
+    },
   );
   let exited: number | null = null;
   child.on("exit", (code) => {
@@ -633,7 +690,7 @@ async function startServer(): Promise<{
   process.on("exit", () => {
     if (exited === null && child.pid) {
       try {
-        process.kill(-child.pid, "SIGKILL");
+        killServerTree(child.pid, "SIGKILL");
         // coercion-ok: ESRCH means the server group already exited.
       } catch {
         // already gone
@@ -643,7 +700,7 @@ async function startServer(): Promise<{
   const stop = async () => {
     if (exited !== null || !child.pid) return;
     try {
-      process.kill(-child.pid, "SIGTERM");
+      killServerTree(child.pid, "SIGTERM");
       // coercion-ok: ESRCH means the server group already exited.
     } catch {
       return;
@@ -651,7 +708,7 @@ async function startServer(): Promise<{
     for (let i = 0; i < 50 && exited === null; i++) await sleep(200);
     if (exited === null) {
       try {
-        process.kill(-child.pid, "SIGKILL");
+        killServerTree(child.pid, "SIGKILL");
         // coercion-ok: ESRCH means the server group already exited.
       } catch {
         // already gone
@@ -721,6 +778,14 @@ async function action<T = any>(
   method: "DELETE" | "GET" | "POST" = "POST",
   timeoutMs = 30_000,
 ): Promise<T> {
+  if (name === "delete-deck") {
+    return deleteScratchDeck<T>(page, {
+      body,
+      compatibilityVersion: CLIENT_COMPATIBILITY_VERSION,
+      source: `/@fs/${WORKTREE_ROOT.replace(/\\/g, "/")}/packages/core/src/client/use-action.ts`,
+      timeoutMs,
+    });
+  }
   const evaluation = page.evaluate(
     async ({ name, body, method, timeoutMs }: any) => {
       const url =
@@ -1291,6 +1356,7 @@ async function runChatTypingRegression(page: Page, base: string) {
   const problems: string[] = [];
   const submitRoute = /\/_agent-native\/agent-chat(?:\?.*)?$/;
   let submitRequestSeen = false;
+  let submitRequestCount = 0;
   let resolveSubmitRequested!: () => void;
   let releaseSubmit!: () => void;
   let resolveSubmitRouteFinished!: () => void;
@@ -1313,6 +1379,7 @@ async function runChatTypingRegression(page: Page, base: string) {
   await page.route(submitRoute, async (route: any) => {
     if (route.request().method() !== "POST") return route.continue();
     submitRequestSeen = true;
+    submitRequestCount += 1;
     resolveSubmitRequested();
     try {
       await submitGate;
@@ -1479,8 +1546,16 @@ async function runChatTypingRegression(page: Page, base: string) {
             `pending draft mismatch: ${JSON.stringify(pendingText)}`,
           );
         }
+        // A draft sent while the first send is pending queues behind it; it
+        // must never start a second chat request that races the first.
         if (await sendButton.isEnabled()) {
-          problems.push("chat send button stayed enabled during submission");
+          await sendButton.click();
+          await sleep(1000);
+          if (submitRequestCount > 1) {
+            problems.push(
+              "a draft sent during a pending submission started a second chat request",
+            );
+          }
         }
         await page.screenshot({
           path: path.join(outRoot, "chat-input-lock-pending.png"),
@@ -1662,9 +1737,9 @@ async function runMobileImportStatusRegression(page: Page, base: string) {
         "empty mobile live region took space beside the import button",
       );
     }
+    // Import is one button that opens the file dialog for every supported type.
     const fileChooser = page.waitForEvent("filechooser");
     await page.getByRole("button", { name: "Import" }).click();
-    await page.getByRole("menuitem", { name: "PPT" }).click();
     await (await fileChooser).setFiles(fixturePath);
 
     const uploadReached = await Promise.race([
@@ -2059,9 +2134,98 @@ async function runTextSurfaceQa(page: Page, base: string, browserName: string) {
   const deckId = String(created.id ?? created.deckId);
   const readDeck = () =>
     action<any>(page, "get-deck", { id: deckId, compact: "false" }, "GET");
-  const surfaceText = (locator: any) => locator.inputValue();
-  const waitForText = (locator: any, expected: string) =>
+  type TextSurfaceWindow = Window & {
+    __textSurfaceRefs?: Record<string, HTMLElement>;
+  };
+  type TextSurfaceLocator = {
+    evaluate<Result, Arg>(
+      run: (element: HTMLElement, arg: Arg) => Result,
+      arg?: Arg,
+    ): Promise<Result>;
+    fill(text: string): Promise<void>;
+    press(key: string): Promise<void>;
+  };
+  const surfaceText = (locator: TextSurfaceLocator): Promise<string> =>
+    locator.evaluate((element: HTMLElement) =>
+      element.isContentEditable
+        ? Array.from(element.children, (block) => block.textContent).join("\n")
+        : (element as HTMLInputElement | HTMLTextAreaElement).value,
+    );
+  const waitForText = (locator: TextSurfaceLocator, expected: string) =>
     waitFor(async () => (await surfaceText(locator)) === expected, 4000, 50);
+  const caretToEnd = (locator: TextSurfaceLocator) =>
+    locator.evaluate((element: HTMLElement) => {
+      const { editor } = element as HTMLElement & {
+        editor?: { commands: { focus: (position: "end") => boolean } };
+      };
+      if (editor) {
+        editor.commands.focus("end");
+        return;
+      }
+      const field = element as HTMLInputElement | HTMLTextAreaElement;
+      field.setSelectionRange(field.value.length, field.value.length);
+    });
+  const replaceTyped = async (locator: TextSurfaceLocator, text: string) => {
+    if (
+      !(await locator.evaluate(
+        (element: HTMLElement) => element.isContentEditable,
+      ))
+    ) {
+      await locator.fill(text);
+      return;
+    }
+    const current = await surfaceText(locator);
+    let kept = 0;
+    while (
+      kept < current.length &&
+      kept < text.length &&
+      current.charAt(kept) === text.charAt(kept)
+    ) {
+      kept += 1;
+    }
+    for (let index = kept; index < current.length; index += 1) {
+      await locator.press("Backspace");
+    }
+    if (text.length > kept) await page.keyboard.insertText(text.slice(kept));
+  };
+  const surfaceState = (
+    locator: TextSurfaceLocator,
+    ref = "",
+  ): Promise<{
+    value: string;
+    caret: number | null;
+    focused: boolean;
+    sameNode: boolean;
+  }> =>
+    locator.evaluate((element: HTMLElement, key: string) => {
+      const blocksText = (root: ParentNode) =>
+        Array.from(root.children, (block) => block.textContent).join("\n");
+      let value: string;
+      let caret: number | null = null;
+      if (element.isContentEditable) {
+        value = blocksText(element);
+        const selection = window.getSelection();
+        if (selection?.focusNode && element.contains(selection.focusNode)) {
+          const range = document.createRange();
+          range.setStart(element, 0);
+          range.setEnd(selection.focusNode, selection.focusOffset);
+          const head = document.createElement("div");
+          head.append(range.cloneContents());
+          caret = blocksText(head).length;
+        }
+      } else {
+        const field = element as HTMLInputElement | HTMLTextAreaElement;
+        value = field.value;
+        caret = field.selectionStart;
+      }
+      return {
+        value,
+        caret,
+        focused: document.activeElement === element,
+        sameNode:
+          element === (window as TextSurfaceWindow).__textSurfaceRefs?.[key],
+      };
+    }, ref);
   const emitComposition = async (
     locator: any,
     type:
@@ -2114,11 +2278,7 @@ async function runTextSurfaceQa(page: Page, base: string, browserName: string) {
       : null;
     const before = await surfaceText(locator);
     await locator.focus();
-    await locator.evaluate(
-      (element: HTMLInputElement | HTMLTextAreaElement) => {
-        element.setSelectionRange(element.value.length, element.value.length);
-      },
-    );
+    await caretToEnd(locator);
     await locator.evaluate((element: HTMLElement) => {
       (window as any).__textSurfaceCompositionEvents = [];
       for (const type of [
@@ -2150,18 +2310,13 @@ async function runTextSurfaceQa(page: Page, base: string, browserName: string) {
       });
     } else {
       await emitComposition(locator, "compositionstart", "に");
-      await locator.fill(`${before}に`);
+      await replaceTyped(locator, `${before}に`);
       await emitComposition(locator, "beforeinput", "に");
     }
     const candidateVisible = await waitForText(locator, `${before}に`);
     if (!candidateVisible) {
-      const failedCandidate = await locator.evaluate(
-        (element: HTMLInputElement | HTMLTextAreaElement) => ({
-          value: element.value,
-          caret: element.selectionStart,
-          focused: document.activeElement === element,
-        }),
-      );
+      const { value, caret, focused } = await surfaceState(locator);
+      const failedCandidate = { value, caret, focused };
       const events = await page.evaluate(
         () => (window as any).__textSurfaceCompositionEvents ?? [],
       );
@@ -2175,7 +2330,7 @@ async function runTextSurfaceQa(page: Page, base: string, browserName: string) {
           selectionEnd: 0,
         });
       } else {
-        await locator.fill(before);
+        await replaceTyped(locator, before);
         await emitComposition(locator, "compositionend", "");
       }
       await waitFor(
@@ -2217,7 +2372,7 @@ async function runTextSurfaceQa(page: Page, base: string, browserName: string) {
         selectionEnd: 0,
       });
     } else {
-      await locator.fill(before);
+      await replaceTyped(locator, before);
       await emitComposition(locator, "compositionend", "");
     }
     await waitFor(
@@ -2259,25 +2414,25 @@ async function runTextSurfaceQa(page: Page, base: string, browserName: string) {
     locator: any,
     label: string,
     multiline: boolean,
+    // Comment boxes send on Enter, so they start a new line with Shift+Enter.
+    newlineKey = "Enter",
   ) => {
     await locator.waitFor({ state: "visible", timeout: 10_000 });
     await locator.focus();
     const key = `text-surface-${label}`;
-    await locator.evaluate(
-      (element: HTMLInputElement | HTMLTextAreaElement, ref: string) => {
-        (window as any).__textSurfaceRefs ??= {};
-        (window as any).__textSurfaceRefs[ref] = element;
-        element.setSelectionRange(element.value.length, element.value.length);
-      },
-      key,
-    );
+    await locator.evaluate((element: HTMLElement, ref: string) => {
+      const surfaces = window as TextSurfaceWindow;
+      surfaces.__textSurfaceRefs ??= {};
+      surfaces.__textSurfaceRefs[ref] = element;
+    }, key);
+    await caretToEnd(locator);
     const start = await surfaceText(locator);
     await page.evaluate(
       (text: string) => navigator.clipboard.writeText(text),
-      " paste",
+      "paste",
     );
     await locator.press(`${modifier}+V`);
-    let expected = `${start} paste`;
+    let expected = `${start}paste`;
     if (!(await waitForText(locator, expected))) {
       problems.push(
         `${label}: native clipboard paste did not land at the caret`,
@@ -2298,9 +2453,7 @@ async function runTextSurfaceQa(page: Page, base: string, browserName: string) {
       problems.push(`${label}: undo did not restore the pre-paste text`);
     }
 
-    await locator.evaluate((element: HTMLInputElement | HTMLTextAreaElement) =>
-      element.setSelectionRange(element.value.length, element.value.length),
-    );
+    await caretToEnd(locator);
     expected = start;
     await locator.pressSequentially(" fast");
     await sleep(600);
@@ -2312,7 +2465,7 @@ async function runTextSurfaceQa(page: Page, base: string, browserName: string) {
       );
     }
     if (multiline) {
-      await locator.press("Enter");
+      await locator.press(newlineKey);
       await locator.pressSequentially("lineX");
       await locator.press("Backspace");
       await locator.pressSequentially("2");
@@ -2346,7 +2499,7 @@ async function runTextSurfaceQa(page: Page, base: string, browserName: string) {
       });
     } else {
       await emitComposition(locator, "compositionstart", "に");
-      await locator.fill(`${expected}に`);
+      await replaceTyped(locator, `${expected}に`);
       await emitComposition(locator, "beforeinput", "に");
     }
     if (!(await waitForText(locator, `${expected}に`))) {
@@ -2355,22 +2508,15 @@ async function runTextSurfaceQa(page: Page, base: string, browserName: string) {
     if (cdp) {
       await cdp.send("Input.insertText", { text: "日" });
     } else {
-      await locator.fill(`${expected}日`);
+      await replaceTyped(locator, `${expected}日`);
       await emitComposition(locator, "compositionend", "日");
+      await sleep(600);
     }
     expected += "日";
     if (!(await waitForText(locator, expected))) {
       problems.push(`${label}: IME commit changed the text unexpectedly`);
     }
-    const state = await locator.evaluate(
-      (element: HTMLInputElement | HTMLTextAreaElement, ref: string) => ({
-        value: element.value,
-        caret: element.selectionStart,
-        focused: document.activeElement === element,
-        sameNode: element === (window as any).__textSurfaceRefs?.[ref],
-      }),
-      key,
-    );
+    const state = await surfaceState(locator, key);
     if (state.value !== expected)
       problems.push(`${label}: final value did not match the typed text`);
     if (state.caret !== expected.length)
@@ -2727,8 +2873,10 @@ async function runTextSurfaceQa(page: Page, base: string, browserName: string) {
       );
     }
 
-    await page.getByRole("button", { name: "Speaker Notes" }).click();
-    const notes = page.getByPlaceholder("Add speaker notes...");
+    await page
+      .getByRole("button", { name: "Speaker notes", exact: true })
+      .click();
+    const notes = page.getByRole("textbox", { name: "Speaker notes" });
     const expectedNotes = await exerciseControl(notes, "speaker notes", true);
     let notesSlide: { notes?: string } | undefined;
     const notesSaved = await waitFor(
@@ -2765,24 +2913,25 @@ async function runTextSurfaceQa(page: Page, base: string, browserName: string) {
     const commentsHeading = page.getByText("Comments", { exact: true }).last();
     const addComment = commentsHeading.locator("..").locator("button").first();
     await addComment.click();
-    const comment = page.getByPlaceholder("Add a comment...");
+    const comment = page.getByRole("textbox", {
+      name: "Add comment",
+      exact: true,
+    });
     if (!(await composingEscape(comment, "comment composer"))) {
       await addComment.click();
     }
-    await exerciseControl(comment, "comment composer", true);
+    await exerciseControl(comment, "comment composer", true, "Shift+Enter");
     await comment.press("Escape");
     await addComment.click();
-    const rootComposer = page.getByPlaceholder("Add a comment...");
-    await rootComposer.fill("Text surface QA root");
-    await rootComposer.press(`${modifier}+Enter`);
-    const rootComment = page.getByText("Text surface QA root", {
+    await comment.fill("Text surface QA root");
+    await comment.press(`${modifier}+Enter`);
+    const threadCard = page.locator("[data-slide-comment-thread]").filter({
+      has: page.getByText("Text surface QA root", { exact: true }),
+    });
+    await threadCard.waitFor({ state: "visible", timeout: 5000 });
+    const rootComment = threadCard.getByText("Text surface QA root", {
       exact: true,
     });
-    await rootComment.waitFor({ state: "visible", timeout: 5000 });
-    const threadCard = page
-      .locator("[data-slide-comment-thread]")
-      .filter({ has: rootComment });
-    await threadCard.waitFor({ state: "visible", timeout: 5000 });
     await threadCard.hover();
     const replyButton = threadCard.getByRole("button", {
       name: "Reply",
@@ -2790,38 +2939,49 @@ async function runTextSurfaceQa(page: Page, base: string, browserName: string) {
     });
     await replyButton.waitFor({ state: "visible", timeout: 5000 });
     await replyButton.click();
-    const reply = page.getByPlaceholder("Reply...");
+    const reply = page.getByRole("textbox", { name: "Reply", exact: true });
     if (!(await composingEscape(reply, "comment reply"))) {
       await replyButton.click();
       await reply.waitFor({ state: "visible", timeout: 5000 });
     }
-    await exerciseControl(reply, "comment reply", true);
+    await exerciseControl(reply, "comment reply", true, "Shift+Enter");
     await reply.press("Escape");
-    await rootComment.hover();
-    await page.getByRole("button", { name: "Edit comment" }).click();
-    const editComment = page.getByRole("textbox", { name: "Edit comment" });
-    if (!(await composingEscape(editComment, "comment edit"))) {
+    const openEdit = async () => {
       await rootComment.hover();
-      await page.getByRole("button", { name: "Edit comment" }).click();
+      await threadCard.getByRole("button", { name: /^More actions/ }).click();
+      await page
+        .getByRole("menuitem", { name: "Edit comment", exact: true })
+        .click();
+    };
+    await openEdit();
+    const editComment = page.getByRole("textbox", {
+      name: "Edit comment",
+      exact: true,
+    });
+    if (!(await composingEscape(editComment, "comment edit"))) {
+      await openEdit();
     }
-    await exerciseControl(editComment, "comment edit", true);
+    await exerciseControl(editComment, "comment edit", true, "Shift+Enter");
     await editComment.press("Escape");
-    await page.getByRole("button", { name: "More" }).click();
-    await page.locator("[data-toolbar-pin-button]").click();
     const [pinTarget] = await listTargets(page, slideTwo);
     if (!pinTarget)
       throw new Error("second slide has no comment anchor target");
     await page.mouse.click(pinTarget.point.x, pinTarget.point.y);
-    const pinComment = page.locator("[data-pin-popover] textarea");
+    const pinComment = page.locator('[data-pin-popover] [role="textbox"]');
     await pinComment.waitFor({ state: "visible", timeout: 5000 });
     if (!(await composingEscape(pinComment, "pinned comment composer"))) {
       await page.mouse.click(pinTarget.point.x, pinTarget.point.y);
       await pinComment.waitFor({ state: "visible", timeout: 5000 });
     }
-    await exerciseControl(pinComment, "pinned comment composer", true);
+    await exerciseControl(
+      pinComment,
+      "pinned comment composer",
+      true,
+      "Shift+Enter",
+    );
     await pinComment.press("Escape");
-    await page.getByRole("button", { name: "More" }).click();
-    await page.locator("[data-toolbar-pin-button]").click();
+    await page.getByRole("button", { name: "More", exact: true }).click();
+    await page.getByRole("menuitem", { name: /^Comments/ }).click();
 
     const deckTitle = page
       .locator('[data-slides-editor-root="true"] input[type="text"]')
@@ -3071,6 +3231,7 @@ async function runAuthoringParityQa(
   base: string,
   outRoot: string,
   caseFilter?: string,
+  shard?: ShardSelection,
 ) {
   const problems: string[] = [];
   let firstMarkupMismatch = "";
@@ -3148,11 +3309,14 @@ async function runAuthoringParityQa(
     },
     { id: "authoring-soft-break-slash", kind: "soft-break-slash" as const },
   ];
-  const cases = allCases.filter(
-    (test) => !caseFilter || test.id.includes(caseFilter),
+  const cases = selectShard(
+    allCases.filter((test) => !caseFilter || test.id.includes(caseFilter)),
+    shard,
   );
   if (!cases.length) {
-    throw new Error(`no authoring parity cases match ${caseFilter}`);
+    throw new Error(
+      `no authoring parity cases match ${caseFilter ?? "(no filter)"} in shard ${shard ? `${shard.index + 1}/${shard.total}` : "(all)"}`,
+    );
   }
 
   await page.goto(`${base}/home`, { waitUntil: "domcontentloaded" });
@@ -5597,45 +5761,111 @@ async function runAuthoringFuzzQa(
     let createError: unknown = null;
     let seedHarnessUnavailable: CouldNotRun | null = null;
     const unavailableCleanupPages = new Set<Page>();
+    type CleanupSessionIdentity = {
+      kind: "poll" | "heartbeat";
+      sessionId: string;
+      pathname: string;
+    };
     const cleanupRequestStartTimes = new Map<
       any,
-      { page: Page; startedAt: number }
+      {
+        page: Page;
+        startedAt: number;
+        requestSourceIsMainFrame: boolean;
+        requestFrameUrl: string | null;
+        outgoingDocumentUrl: string | null;
+        sessionIdentity: CleanupSessionIdentity | null;
+      }
     >();
     const cleanupRequestFinishedAt = new WeakMap<any, number>();
     const cleanupClaimSequenceByRequest = new WeakMap<any, number>();
+    const cleanupClaimSequenceByPage = new Map<Page, number>();
+    const cleanupClaimSequenceByPageAndUrl = new WeakMap<
+      Page,
+      Map<string, number>
+    >();
+    const cleanupPendingClaimRequestsByPage = new Map<Page, Set<any>>();
+    const cleanupMainFrameNavigationStartsByPage = new Map<Page, number[]>();
     const failedCleanupBrowserSessionClaims: Array<{
       page: Page;
       url: string;
       pathname: string;
       method: string;
+      sessionId: string;
       startedAt: number;
       failedAt: number;
       sameOrigin: boolean;
       sequence: number;
+      competingClaimPendingAtFailure: boolean;
+      competingSameUrlClaimStartedAfterFailure?: boolean;
+      competingSameUrlClaimPendingAtFailure: boolean;
+      requestWasPendingAtNavigation: boolean;
     }> = [];
     let cleanupClaimSequence = 0;
     let cleanupNavigationStarted = false;
     let cleanupNavigationPage: Page | null = null;
+    let cleanupNavigationCompetingPollStarted = false;
     let cleanupNavigationCompetingClaimStarted = false;
-    let cleanupNavigationCompetingRegistrationStarted = false;
+    const cleanupNavigationCompetingClaimUrls = new Set<string>();
     const cleanupNavigationCompetingRequestUrls = new Set<string>();
+    const cleanupNavigationCompetingSessionRequests = new Map<
+      string,
+      Set<object>
+    >();
+    const cleanupNavigationCompetingSessionRequestKeysByRequest = new Map<
+      object,
+      string[]
+    >();
+    const removePendingCleanupClaim = (target: Page, request: any) => {
+      const pendingClaims = cleanupPendingClaimRequestsByPage.get(target);
+      if (!pendingClaims) return;
+      pendingClaims.delete(request);
+      if (pendingClaims.size === 0) {
+        cleanupPendingClaimRequestsByPage.delete(target);
+      }
+    };
+    const cleanupSessionIdentityFor = (
+      request: any,
+    ): CleanupSessionIdentity | null => {
+      const requestUrl = new URL(request.url());
+      if (
+        !/^\/_agent-native\/browser-sessions(?:\/|$)/.test(requestUrl.pathname)
+      ) {
+        return null;
+      }
+      let postData: string | null = null;
+      if (request.method() === "POST") {
+        try {
+          postData = request.postData() ?? null;
+        } catch {
+          postData = null;
+        }
+      }
+      const identity = browserSessionNavigationRequestIdentity(
+        request.method(),
+        requestUrl.pathname,
+        postData,
+      );
+      if (identity?.status === "identified") {
+        return {
+          kind: identity.kind,
+          sessionId: identity.sessionId,
+          pathname: requestUrl.pathname,
+        };
+      }
+      return null;
+    };
     const isBrowserSessionRequest = (request: any) =>
       /^\/_agent-native\/browser-sessions(?:\/|$)/.test(
         new URL(request.url()).pathname,
       );
-    const isBrowserSessionClaimRequest = (request: any) =>
-      request.method() === "POST" &&
-      /^\/_agent-native\/browser-sessions\/[^/]+\/requests\/claim$/.test(
-        new URL(request.url()).pathname,
+    const isCleanupPollRequest = (request: any) => {
+      const requestUrl = new URL(request.url());
+      return (
+        request.method() === "GET" &&
+        requestUrl.pathname === "/_agent-native/poll"
       );
-    const isBrowserSessionRegistrationRequest = (request: any) =>
-      request.method() === "POST" &&
-      (/^\/_agent-native\/browser-sessions$/.test(
-        new URL(request.url()).pathname,
-      ) ||
-        /^\/_agent-native\/browser-sessions\/[^/]+\/heartbeat$/.test(
-          new URL(request.url()).pathname,
-        ));
+    };
     const cleanupRequestTrackingPages = new Map<
       Page,
       {
@@ -5647,46 +5877,138 @@ async function runAuthoringFuzzQa(
     const trackCleanupRequests = (target: Page) => {
       if (cleanupRequestTrackingPages.has(target)) return;
       const onRequest = (request: any) => {
-        if (isBrowserSessionClaimRequest(request)) {
+        let requestFrame: any = null;
+        const sessionIdentity = cleanupSessionIdentityFor(request);
+        try {
+          if (request.serviceWorker() === null) requestFrame = request.frame();
+        } catch {
+          requestFrame = null;
+        }
+        const startedAt = Date.now();
+        let isMainFrameNavigationRequest = false;
+        try {
+          isMainFrameNavigationRequest =
+            request.isNavigationRequest() &&
+            requestFrame === target.mainFrame();
+        } catch {
+          isMainFrameNavigationRequest = false;
+        }
+        if (isMainFrameNavigationRequest) {
+          const navigationStarts =
+            cleanupMainFrameNavigationStartsByPage.get(target) ?? [];
+          navigationStarts.push(startedAt);
+          cleanupMainFrameNavigationStartsByPage.set(
+            target,
+            navigationStarts.slice(-20),
+          );
+        }
+        if (sessionIdentity?.kind === "poll") {
           cleanupClaimSequence += 1;
           cleanupClaimSequenceByRequest.set(request, cleanupClaimSequence);
+          cleanupClaimSequenceByPage.set(target, cleanupClaimSequence);
+          const claimSequencesByUrl =
+            cleanupClaimSequenceByPageAndUrl.get(target) ?? new Map();
+          claimSequencesByUrl.set(request.url(), cleanupClaimSequence);
+          cleanupClaimSequenceByPageAndUrl.set(target, claimSequencesByUrl);
+          const pendingClaims =
+            cleanupPendingClaimRequestsByPage.get(target) ?? new Set();
+          pendingClaims.add(request);
+          cleanupPendingClaimRequestsByPage.set(target, pendingClaims);
         }
-        if (cleanupNavigationStarted && isBrowserSessionRequest(request)) {
+        if (
+          isCleanupNavigationCompetitionPage(
+            target,
+            cleanupNavigationPage,
+            cleanupNavigationStarted,
+          ) &&
+          isBrowserSessionRequest(request)
+        ) {
           cleanupNavigationCompetingRequestUrls.add(request.url());
-          if (isBrowserSessionClaimRequest(request)) {
-            cleanupNavigationCompetingClaimStarted = true;
+          if (sessionIdentity) {
+            recordCleanupNavigationSessionCompetitor(
+              request,
+              sessionIdentity,
+              cleanupNavigationCompetingSessionRequests,
+              cleanupNavigationCompetingSessionRequestKeysByRequest,
+            );
           }
-          if (isBrowserSessionRegistrationRequest(request)) {
-            cleanupNavigationCompetingRegistrationStarted = true;
-          }
+        }
+        if (
+          cleanupNavigationStarted &&
+          target === cleanupNavigationPage &&
+          isCleanupPollRequest(request)
+        ) {
+          cleanupNavigationCompetingPollStarted = true;
+        }
+        if (
+          cleanupNavigationStarted &&
+          target === cleanupNavigationPage &&
+          sessionIdentity?.kind === "poll"
+        ) {
+          cleanupNavigationCompetingClaimStarted = true;
+          cleanupNavigationCompetingClaimUrls.add(request.url());
         }
         cleanupRequestStartTimes.set(request, {
           page: target,
           startedAt: Date.now(),
+          requestSourceIsMainFrame: requestFrame === target.mainFrame(),
+          requestFrameUrl: requestFrame?.url() ?? null,
+          outgoingDocumentUrl: target.url() || null,
+          sessionIdentity,
         });
       };
       const onRequestFinished = (request: any) => {
+        removeCleanupNavigationSessionCompetitor(
+          request,
+          cleanupNavigationCompetingSessionRequests,
+          cleanupNavigationCompetingSessionRequestKeysByRequest,
+        );
         recordCleanupRequestOutcome(
           cleanupRequestFinishedAt,
           request,
           "finished",
           Date.now(),
         );
+        removePendingCleanupClaim(target, request);
         cleanupRequestStartTimes.delete(request);
       };
       const onRequestFailed = (request: any) => {
+        removeCleanupNavigationSessionCompetitor(
+          request,
+          cleanupNavigationCompetingSessionRequests,
+          cleanupNavigationCompetingSessionRequestKeysByRequest,
+        );
         const started = cleanupRequestStartTimes.get(request);
-        if (started && isBrowserSessionClaimRequest(request)) {
+        if (started && started.sessionIdentity?.kind === "poll") {
           const requestUrl = new URL(request.url());
+          const failedAt = Date.now();
           failedCleanupBrowserSessionClaims.push({
             page: target,
             url: request.url(),
             pathname: requestUrl.pathname,
             method: request.method(),
+            sessionId: started.sessionIdentity.sessionId,
             startedAt: started.startedAt,
-            failedAt: Date.now(),
+            failedAt,
             sameOrigin: requestUrl.origin === new URL(base).origin,
             sequence: cleanupClaimSequenceByRequest.get(request) ?? 0,
+            competingClaimPendingAtFailure: [
+              ...(cleanupPendingClaimRequestsByPage.get(target) ?? []),
+            ].some((pendingRequest) => pendingRequest !== request),
+            competingSameUrlClaimPendingAtFailure: [
+              ...(cleanupPendingClaimRequestsByPage.get(target) ?? []),
+            ].some(
+              (pendingRequest) =>
+                pendingRequest !== request &&
+                pendingRequest.url() === request.url(),
+            ),
+            requestWasPendingAtNavigation: (
+              cleanupMainFrameNavigationStartsByPage.get(target) ?? []
+            ).some(
+              (navigationStartedAt) =>
+                started.startedAt <= navigationStartedAt &&
+                navigationStartedAt <= failedAt,
+            ),
           });
         }
         recordCleanupRequestOutcome(
@@ -5695,6 +6017,7 @@ async function runAuthoringFuzzQa(
           "failed",
           Date.now(),
         );
+        removePendingCleanupClaim(target, request);
         cleanupRequestStartTimes.delete(request);
       };
       target.on("request", onRequest);
@@ -5875,7 +6198,8 @@ async function runAuthoringFuzzQa(
       }
     } finally {
       const cleanupErrors: string[] = [];
-      const pendingCleanupConsoleInspections = new Set<Promise<void>>();
+      const pendingCleanupErrorInspections = new Set<Promise<void>>();
+      const pendingRecoveryPageErrors = new Set<{ at: number }>();
       const monitoredPages = new Set<Page>();
       const cleanupPageListeners = new Map<
         Page,
@@ -5892,7 +6216,12 @@ async function runAuthoringFuzzQa(
         pathname: string;
         method: string;
         startedAt: number;
+        sessionIdentity: CleanupSessionIdentity | null;
         sameOrigin: boolean;
+        requestSourceIsMainFrame: boolean;
+        requestFrameUrl: string | null;
+        outgoingDocumentUrl: string | null;
+        retiredSessionId: string | null;
         requestWasPendingAtNavigation: true;
       }> = [];
       let recoveryPage: Page | null = stableCleanupPage;
@@ -5903,7 +6232,9 @@ async function runAuthoringFuzzQa(
         target: Page | null = lastCleanupPage,
       ) => {
         cleanupErrors.push(
-          formatAuthoringFuzzCleanupIssue(label, deckId, error),
+          redactBrowserSessionSensitiveText(
+            formatAuthoringFuzzCleanupIssue(label, deckId, error),
+          ),
         );
         if (
           target &&
@@ -5919,8 +6250,16 @@ async function runAuthoringFuzzQa(
       const getCleanupNavigationCandidates = () => {
         const now = Date.now();
         return cleanupNavigationCandidates.map(
-          ({ request, startedAt, ...candidate }) => {
+          ({ request, startedAt, sessionIdentity, ...candidate }) => {
             const finishedAt = cleanupRequestFinishedAt.get(request);
+            const sessionCorrelation =
+              cleanupNavigationSessionCorrelation(sessionIdentity);
+            const competingSessionRequestStarted = sessionIdentity
+              ? hasActiveCleanupNavigationSessionCompetitor(
+                  sessionIdentity,
+                  cleanupNavigationCompetingSessionRequests,
+                )
+              : cleanupNavigationCompetingRequestUrls.has(candidate.url);
             return {
               ...candidate,
               ageMs: now - startedAt,
@@ -5931,11 +6270,22 @@ async function runAuthoringFuzzQa(
                     settledAgeMs: now - finishedAt,
                   }),
               competingRequestStartedAfterNavigation:
-                cleanupNavigationCompetingRequestUrls.has(candidate.url),
+                candidate.pathname === "/_agent-native/poll"
+                  ? cleanupNavigationCompetingPollStarted
+                  : competingSessionRequestStarted,
               competingClaimStartedAfterNavigation:
+                sessionIdentity?.kind === "poll" &&
                 cleanupNavigationCompetingClaimStarted,
+              competingSameUrlClaimStartedAfterNavigation:
+                cleanupNavigationCompetingClaimUrls.has(candidate.url),
               competingRegistrationStartedAfterNavigation:
-                cleanupNavigationCompetingRegistrationStarted,
+                sessionIdentity?.kind === "heartbeat" &&
+                competingSessionRequestStarted,
+              ...sessionCorrelation,
+              competingSameTypeRequest:
+                sessionIdentity?.kind === "heartbeat"
+                  ? competingSessionRequestStarted
+                  : undefined,
             };
           },
         );
@@ -5944,32 +6294,73 @@ async function runAuthoringFuzzQa(
         target === cleanupNavigationPage
           ? getCleanupNavigationCandidates()
           : [];
-      const recoveryPollCandidatesFor = (target: Page, now = Date.now()) => {
+      const pruneFailedCleanupBrowserSessionClaims = (now = Date.now()) => {
+        const pendingPageErrorAts = Array.from(
+          pendingRecoveryPageErrors,
+          ({ at }) => at,
+        );
         for (
           let index = failedCleanupBrowserSessionClaims.length - 1;
           index >= 0;
           index -= 1
         ) {
-          if (now - failedCleanupBrowserSessionClaims[index].failedAt > 250) {
+          if (
+            !shouldRetainCleanupRecoveryClaimEvidence(
+              failedCleanupBrowserSessionClaims[index].failedAt,
+              now,
+              pendingPageErrorAts,
+            )
+          ) {
             failedCleanupBrowserSessionClaims.splice(index, 1);
           }
         }
+      };
+      const recoveryPollCandidatesFor = (
+        target: Page,
+        pageErrorAt = Date.now(),
+        now = Date.now(),
+      ) => {
+        pruneFailedCleanupBrowserSessionClaims(now);
         return failedCleanupBrowserSessionClaims
-          .filter((candidate) => candidate.page === target)
+          .filter(
+            (candidate) =>
+              candidate.page === target &&
+              isWithinCleanupRecoveryClaimCorrelationWindow(
+                candidate.failedAt,
+                pageErrorAt,
+              ),
+          )
           .map((candidate) => ({
             url: candidate.url,
             pathname: candidate.pathname,
             method: candidate.method,
-            requestAgeMs: now - candidate.startedAt,
-            failureAgeMs: now - candidate.failedAt,
+            sessionId: candidate.sessionId,
+            requestAgeMs: cleanupRecoveryClaimRequestAgeMs(
+              candidate.startedAt,
+              pageErrorAt,
+            ),
+            failureOffsetMs: candidate.failedAt - pageErrorAt,
             sameOrigin: candidate.sameOrigin,
             competingClaimStartedAfterFailure:
-              cleanupClaimSequence > candidate.sequence,
+              (cleanupClaimSequenceByPage.get(target) ?? candidate.sequence) >
+              candidate.sequence,
+            competingClaimPendingAtFailure:
+              candidate.competingClaimPendingAtFailure,
+            competingSameUrlClaimStartedAfterFailure:
+              (cleanupClaimSequenceByPageAndUrl
+                .get(target)
+                ?.get(candidate.url) ?? candidate.sequence) >
+              candidate.sequence,
+            competingSameUrlClaimPendingAtFailure:
+              candidate.competingSameUrlClaimPendingAtFailure,
+            requestWasPendingAtNavigation:
+              candidate.requestWasPendingAtNavigation,
           }));
       };
       const isExpectedCleanupNavigationError = (
         target: Page,
-        message: string,
+        message: string | Error,
+        recoveryPageErrorAt = Date.now(),
       ) => {
         return (
           isExpectedCleanupNavigationRequestError(
@@ -5980,7 +6371,7 @@ async function runAuthoringFuzzQa(
           (target !== page &&
             isExpectedCleanupRecoveryPageBrowserSessionError(
               message,
-              recoveryPollCandidatesFor(target),
+              recoveryPollCandidatesFor(target, recoveryPageErrorAt),
             ))
         );
       };
@@ -6005,28 +6396,74 @@ async function runAuthoringFuzzQa(
           const shouldIgnore = (normalized: string) =>
             isExpectedCleanupNavigationError(target, normalized);
           if (!isFirefoxBrowserSessionConsoleError(text)) {
-            if (!shouldIgnore(text)) cleanupErrors.push(`console: ${text}`);
+            if (!shouldIgnore(text))
+              cleanupErrors.push(
+                redactBrowserSessionSensitiveText(`console: ${text}`),
+              );
             return;
           }
           let inspection: Promise<void>;
           inspection = normalizeFirefoxBrowserSessionConsoleError(message)
             .then((normalized) => {
               if (!shouldIgnore(normalized))
-                cleanupErrors.push(`console: ${normalized}`);
+                cleanupErrors.push(
+                  redactBrowserSessionSensitiveText(`console: ${normalized}`),
+                );
             })
             .catch((error: unknown) => {
-              cleanupErrors.push(`console: ${text} (${String(error)})`);
+              cleanupErrors.push(
+                redactBrowserSessionSensitiveText(
+                  `console: ${text} (${String(error)})`,
+                ),
+              );
             })
-            .finally(() => pendingCleanupConsoleInspections.delete(inspection));
-          pendingCleanupConsoleInspections.add(inspection);
+            .finally(() => pendingCleanupErrorInspections.delete(inspection));
+          pendingCleanupErrorInspections.add(inspection);
         };
         const onPageError = (error: Error) => {
-          if (isExpectedCleanupNavigationError(target, error.message)) return;
-          cleanupErrors.push(`pageerror: ${error.stack ?? String(error)}`);
+          const pageErrorAt = Date.now();
+          if (isPotentialCleanupRecoveryPageBrowserSessionError(error)) {
+            const pendingPageError = { at: pageErrorAt };
+            pendingRecoveryPageErrors.add(pendingPageError);
+            let inspection: Promise<void>;
+            inspection = new Promise<void>((resolve) =>
+              setTimeout(resolve, retiredBrowserSessionPollConsoleGraceMs),
+            )
+              .then(() => {
+                if (
+                  !isExpectedCleanupNavigationError(target, error, pageErrorAt)
+                ) {
+                  cleanupErrors.push(
+                    redactBrowserSessionSensitiveText(
+                      `pageerror: ${error.stack ?? String(error)}`,
+                    ),
+                  );
+                }
+              })
+              .finally(() => {
+                pendingRecoveryPageErrors.delete(pendingPageError);
+                pruneFailedCleanupBrowserSessionClaims();
+                pendingCleanupErrorInspections.delete(inspection);
+              });
+            pendingCleanupErrorInspections.add(inspection);
+            return;
+          }
+          if (isExpectedCleanupNavigationError(target, error, pageErrorAt)) {
+            return;
+          }
+          cleanupErrors.push(
+            redactBrowserSessionSensitiveText(
+              `pageerror: ${error.stack ?? String(error)}`,
+            ),
+          );
         };
         const onResponse = (response: { status(): number; url(): string }) => {
           if (response.status() >= 400) {
-            cleanupErrors.push(`HTTP ${response.status()} ${response.url()}`);
+            cleanupErrors.push(
+              redactBrowserSessionSensitiveText(
+                `HTTP ${response.status()} ${response.url()}`,
+              ),
+            );
           }
         };
         target.on("console", onConsole);
@@ -6178,7 +6615,7 @@ async function runAuthoringFuzzQa(
               ...cleanupRequestStartTimes.entries(),
             ]
               .filter(([, request]) => request.page === cleanupPage)
-              .map(([request, { startedAt }]) => {
+              .map(([request, tracked]) => {
                 const url = request.url();
                 const requestUrl = new URL(url);
                 return {
@@ -6186,8 +6623,13 @@ async function runAuthoringFuzzQa(
                   url,
                   pathname: requestUrl.pathname,
                   method: request.method(),
-                  startedAt,
+                  startedAt: tracked.startedAt,
+                  sessionIdentity: tracked.sessionIdentity,
                   sameOrigin: requestUrl.origin === cleanupUrl.origin,
+                  requestSourceIsMainFrame: tracked.requestSourceIsMainFrame,
+                  requestFrameUrl: tracked.requestFrameUrl,
+                  outgoingDocumentUrl: tracked.outgoingDocumentUrl,
+                  retiredSessionId: tracked.sessionIdentity?.sessionId ?? null,
                   requestWasPendingAtNavigation: true as const,
                 };
               });
@@ -6237,8 +6679,8 @@ async function runAuthoringFuzzQa(
           recordCleanupFailure(label, error, target);
         }
       };
-      while (pendingCleanupConsoleInspections.size) {
-        await Promise.all([...pendingCleanupConsoleInspections]);
+      while (pendingCleanupErrorInspections.size) {
+        await Promise.all([...pendingCleanupErrorInspections]);
       }
       cleanupNavigationCandidates = [];
       if (page) await closePage(page, "could not close authoring page");
@@ -7613,13 +8055,20 @@ async function main() {
             request.method() === "POST" && request.postData()
               ? request.postDataJSON()
               : undefined;
+          const pathname = new URL(request.url()).pathname;
           const response = authoringFuzzBrowserSessionResponse(
             request.method(),
-            new URL(request.url()).pathname,
+            pathname,
             requestBody,
           );
+          const status = response ? (response.ok ? 200 : 400) : 501;
+          if (!response) {
+            console.error(
+              `[edit-fidelity] unexpected browser-session mock request: ${request.method()} ${redactBrowserSessionRequestPath(pathname)} (${status})`,
+            );
+          }
           await route.fulfill({
-            status: response ? (response.ok ? 200 : 400) : 501,
+            status,
             contentType: "application/json",
             headers: corsHeaders,
             body: JSON.stringify(
@@ -7794,6 +8243,7 @@ async function main() {
         base,
         outRoot,
         authoringCaseFilter,
+        authoringShard,
       );
       await page.close();
       if (problems.length) {

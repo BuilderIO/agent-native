@@ -1,6 +1,18 @@
 import { ActionContractError } from "@agent-native/core/action";
 import { getDbExec, type DbExec } from "@agent-native/core/db";
-import { getRequestUserEmail } from "@agent-native/core/server/request-context";
+import {
+  verifiedChannelMemberOrgRole,
+  type OrgRole,
+} from "@agent-native/core/org";
+import {
+  canManageOrg,
+  orgRoleAtLeast,
+} from "@agent-native/core/org/permissions";
+import { readOrgMemberRole } from "@agent-native/core/server";
+import {
+  getRequestContext,
+  getRequestUserEmail,
+} from "@agent-native/core/server/request-context";
 import { and, eq, isNull, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -13,6 +25,29 @@ export type ContentSpaceAccess = {
   role: ContentSpaceRole;
 };
 
+function isDelegatedIdentityMismatch(orgId: string, email: string): boolean {
+  const request = getRequestContext();
+  return (
+    request?.a2aIdentityAssurance === "org-member" &&
+    (request.orgId?.trim() !== orgId.trim() ||
+      request.userEmail?.trim().toLowerCase() !== email.trim().toLowerCase())
+  );
+}
+
+function preserveDelegatedMemberRole(
+  orgId: string,
+  email: string,
+  validatedRole: string,
+  verifiedRole: string,
+): string {
+  const request = getRequestContext();
+  return request?.a2aIdentityAssurance === "org-member" &&
+    request.orgId?.trim() === orgId.trim() &&
+    request.userEmail?.trim().toLowerCase() === email.trim().toLowerCase()
+    ? verifiedRole
+    : validatedRole;
+}
+
 type ContentOrganizationMembership = {
   role: string;
   name: string;
@@ -20,6 +55,22 @@ type ContentOrganizationMembership = {
   identityAuthority: unknown;
   identityId: unknown;
 };
+
+function asOrgRole(role: string): OrgRole | null {
+  return role === "owner" || role === "admin" || role === "member"
+    ? role
+    : null;
+}
+
+export function contentSpaceRoleForOrgRole(role: string): ContentSpaceRole {
+  const orgRole = asOrgRole(role);
+  if (orgRole === "owner") return "owner";
+  return canManageOrg(orgRole) ? "editor" : "viewer";
+}
+
+export function canContributeToOrgSpace(role: string): boolean {
+  return orgRoleAtLeast(asOrgRole(role), "member");
+}
 
 export function normalizeContentSpaceEmail(email: string): string {
   const normalized = email.trim().toLowerCase();
@@ -54,11 +105,73 @@ async function revalidateFederatedMembership(
   };
 }
 
+type ChannelOrganizationRow = {
+  name?: unknown;
+  createdBy?: unknown;
+  identityAuthority?: unknown;
+  identityId?: unknown;
+};
+
+async function readChannelOrganizationRow(
+  orgId: string,
+  exec?: DbExec,
+): Promise<ChannelOrganizationRow | undefined> {
+  const result = await (exec ?? getDbExec()).execute({
+    sql: `SELECT name, created_by AS "createdBy",
+                 identity_authority AS "identityAuthority",
+                 identity_id AS "identityId"
+          FROM organizations WHERE id = $1 LIMIT 1`,
+    args: [orgId],
+  });
+  return result.rows[0] as ChannelOrganizationRow | undefined;
+}
+
+function channelMemberOrganization(
+  row: ChannelOrganizationRow | undefined,
+): ContentOrganizationMembership | null {
+  if (
+    !row ||
+    typeof row.name !== "string" ||
+    typeof row.createdBy !== "string"
+  ) {
+    return null;
+  }
+  return {
+    role: "member",
+    name: row.name,
+    createdBy: row.createdBy,
+    identityAuthority: row.identityAuthority,
+    identityId: row.identityId,
+  };
+}
+
 export async function getContentOrganizationMembership(
   orgId: string,
   userEmail: string,
   options: { db?: any } = {},
 ): Promise<{ role: string; name: string; createdBy: string } | null> {
+  if (isDelegatedIdentityMismatch(orgId, userEmail)) return null;
+  if (verifiedChannelMemberOrgRole(userEmail, orgId)) {
+    if (!options.db) {
+      return channelMemberOrganization(await readChannelOrganizationRow(orgId));
+    }
+    const { organizations } = await import("@agent-native/core/org");
+    const [row] = await options.db
+      .select({
+        name: organizations.name,
+        createdBy: organizations.createdBy,
+        identityAuthority: organizations.identityAuthority,
+        identityId: organizations.identityId,
+      })
+      .from(organizations)
+      .where(eq(organizations.id, orgId))
+      .limit(1);
+    return channelMemberOrganization(row);
+  }
+
+  const verifiedRole = await readOrgMemberRole(orgId, userEmail);
+  if (!verifiedRole) return null;
+
   if (options.db) {
     const { organizations, orgMembers } =
       await import("@agent-native/core/org");
@@ -81,7 +194,7 @@ export async function getContentOrganizationMembership(
       )
       .limit(1);
     if (!row) return null;
-    return revalidateFederatedMembership(orgId, userEmail, {
+    const validated = await revalidateFederatedMembership(orgId, userEmail, {
       role: (typeof row.role === "string"
         ? row.role
         : (JSON.stringify(row.role) ?? "member")
@@ -91,6 +204,17 @@ export async function getContentOrganizationMembership(
       identityAuthority: row.identityAuthority,
       identityId: row.identityId,
     });
+    return validated
+      ? {
+          ...validated,
+          role: preserveDelegatedMemberRole(
+            orgId,
+            userEmail,
+            validated.role,
+            verifiedRole,
+          ),
+        }
+      : null;
   }
   const result = await getDbExec().execute({
     sql: `SELECT m.role AS role, o.name AS name, o.created_by AS "createdBy",
@@ -119,7 +243,7 @@ export async function getContentOrganizationMembership(
   ) {
     return null;
   }
-  return revalidateFederatedMembership(orgId, userEmail, {
+  const validated = await revalidateFederatedMembership(orgId, userEmail, {
     role: (typeof row.role === "string"
       ? row.role
       : (JSON.stringify(row.role) ?? "member")
@@ -129,12 +253,44 @@ export async function getContentOrganizationMembership(
     identityAuthority: row.identityAuthority,
     identityId: row.identityId,
   });
+  return validated
+    ? {
+        ...validated,
+        role: preserveDelegatedMemberRole(
+          orgId,
+          userEmail,
+          validated.role,
+          verifiedRole,
+        ),
+      }
+    : null;
 }
 
 export async function listContentOrganizationMemberships(
   userEmail: string,
   transaction?: DbExec,
 ) {
+  const request = getRequestContext();
+  const normalizedEmail = normalizeContentSpaceEmail(userEmail);
+  const channelOrgId = request?.verifiedChannelMember?.orgId;
+  if (
+    channelOrgId &&
+    verifiedChannelMemberOrgRole(normalizedEmail, channelOrgId)
+  ) {
+    const membership = channelMemberOrganization(
+      await readChannelOrganizationRow(channelOrgId, transaction),
+    );
+    return membership ? [{ orgId: channelOrgId, ...membership }] : [];
+  }
+  const delegated = request?.a2aIdentityAssurance === "org-member";
+  if (
+    delegated &&
+    (!request.orgId?.trim() ||
+      request.userEmail?.trim().toLowerCase() !== normalizedEmail)
+  ) {
+    return [];
+  }
+
   if (transaction) {
     const relation = await transaction.execute({
       sql: "SELECT to_regclass('org_members') AS relation",
@@ -153,8 +309,11 @@ export async function listContentOrganizationMemberships(
           INNER JOIN organizations o ON o.id = m.org_id
           WHERE LOWER(m.email) = $1
             AND m.federation_removal_pending_at IS NULL
+            ${delegated ? "AND m.org_id = $2" : ""}
           ORDER BY m.org_id ASC`,
-      args: [normalizeContentSpaceEmail(userEmail)],
+      args: delegated
+        ? [normalizedEmail, request!.orgId!.trim()]
+        : [normalizedEmail],
     });
   } catch (error) {
     if (error instanceof Error && error.message.includes("does not exist")) {
@@ -174,11 +333,21 @@ export async function listContentOrganizationMemberships(
       identityAuthority: row.identityAuthority ?? row.identity_authority,
       identityId: row.identityId ?? row.identity_id,
     }))
+    .map((row: ContentOrganizationMembership & { orgId?: string }) => ({
+      ...row,
+      role:
+        row.role === "owner" || row.role === "admin" || row.role === "member"
+          ? delegated
+            ? "member"
+            : row.role
+          : null,
+    }))
     .filter(
       (row): row is ContentOrganizationMembership & { orgId: string } =>
         typeof row.orgId === "string" &&
         typeof row.name === "string" &&
-        typeof row.createdBy === "string",
+        typeof row.createdBy === "string" &&
+        row.role !== null,
     );
   return Promise.all(
     memberships.map(async ({ orgId, ...membership }) => {
@@ -187,7 +356,18 @@ export async function listContentOrganizationMemberships(
         userEmail,
         membership,
       );
-      return validated ? { orgId, ...validated } : null;
+      return validated
+        ? {
+            orgId,
+            ...validated,
+            role: preserveDelegatedMemberRole(
+              orgId,
+              normalizedEmail,
+              validated.role,
+              membership.role,
+            ),
+          }
+        : null;
     }),
   ).then((validated) =>
     validated.filter(
@@ -243,17 +423,10 @@ export async function resolveContentSpaceAccess(
       errorCode: "SPACE_NOT_FOUND",
       statusCode: 404,
     });
-  const role: ContentSpaceRole =
-    membership.role === "owner"
-      ? "owner"
-      : membership.role === "admin"
-        ? "editor"
-        : "viewer";
+  const role = contentSpaceRoleForOrgRole(membership.role);
   if (
     requiredRole === "contributor" &&
-    membership.role !== "owner" &&
-    membership.role !== "admin" &&
-    membership.role !== "member"
+    !canContributeToOrgSpace(membership.role)
   ) {
     throw new ActionContractError(
       "Contributor access is required for this Content space.",

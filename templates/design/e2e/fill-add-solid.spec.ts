@@ -36,7 +36,7 @@ async function clickCentre(
   for (const key of modifiers) await app.page.keyboard.up(key);
 }
 
-function inspectorSection(app: App, heading: "Fill" | "Stroke") {
+function inspectorSection(app: App, heading: "Fill" | "Stroke" | "Border") {
   return app.page
     .getByRole("heading", { name: heading, exact: true })
     .locator("xpath=ancestor::section[1]");
@@ -64,9 +64,7 @@ async function computedFromSaved(
   );
 }
 
-// oracle: none — app fill-layer behavior with no native Figma counterpart; only how the added row is located changed.
-// fixme: product bug: The in-iframe gradient overlay ([data-agent-native-edit-overlay=gradient]) stays visible, with green/magenta stop handles, while the
-test.fixme("Add fill puts a #123456 Solid layer on top, keeps the gradient layers' size, repeat and position aligned, and saves it", async ({
+test("Add fill puts a #123456 Solid layer on top, keeps the gradient layers' size, repeat and position aligned, and saves it", async ({
   app,
 }) => {
   const id = await app.seed(LAYERED_FILL);
@@ -75,17 +73,20 @@ test.fixme("Add fill puts a #123456 Solid layer on top, keeps the gradient layer
   await clickCentre(app, "fill-shape");
   await expect.poll(() => app.selectedLayers()).toEqual(["Shape"]);
   const fill = inspectorSection(app, "Fill");
-  const paintRows = fill.locator('[data-inspector-layout="drag-paint-row"]');
+  // oracle-change: the inspector no longer tags paint rows with data-inspector-layout; layered fills carry data-fill-layer-row and every paint reads through a Color textbox.
+  const paintRows = fill.locator("[data-fill-layer-row]");
   await expect(paintRows, "two gradient layers before adding").toHaveCount(2);
   const before = await app.savedNodes(id);
 
   await fill.getByRole("button", { name: "Add fill" }).click();
 
   await expect(paintRows).toHaveCount(3);
-  await expect(
-    paintRows.first().getByRole("button").filter({ hasText: "123456" }),
-  ).toBeVisible();
-  await expect(paintRows.first()).not.toContainText(/Linear|Radial/);
+  const topPaint = paintRows.first().getByRole("textbox", {
+    name: "Color",
+    exact: true,
+  });
+  await expect(topPaint).toHaveValue("123456");
+  await expect(topPaint).not.toHaveValue(/Linear|Radial/);
   const picker = app.page.getByRole("dialog");
   await expect(
     picker.getByRole("button", { name: "Solid", exact: true }),
@@ -147,25 +148,17 @@ test("the + on an empty Fill heading adds one #D9D9D9 fill and saves it", async 
   await clickCentre(app, "empty-fill-shape");
   await expect.poll(() => app.selectedLayers()).toEqual(["Unfilled shape"]);
   const fill = inspectorSection(app, "Fill");
-  await expect(
-    fill.locator('[data-inspector-layout="paint-row"]'),
-    "no fill before adding",
-  ).toHaveCount(0);
+  const fillColors = fill.getByRole("textbox", { name: "Color", exact: true });
+  await expect(fillColors, "no fill before adding").toHaveCount(0);
   const before = await app.savedNodes(id);
 
   await fill
-    .getByRole("heading", { name: "Fill", exact: true })
-    .getByRole("button", { name: "Add fill" })
+    // oracle-change: the + button sits in the section header actions, outside the h3 title
+    .getByRole("button", { name: "Add fill", exact: true })
     .click();
 
-  await expect(fill.locator('[data-inspector-layout="paint-row"]')).toHaveCount(
-    1,
-  );
-  await expect(
-    fill
-      .locator('[data-inspector-layout="paint-row"]')
-      .getByRole("textbox", { name: "Color", exact: true }),
-  ).toHaveValue("D9D9D9");
+  await expect(fillColors).toHaveCount(1);
+  await expect(fillColors).toHaveValue("D9D9D9");
   await expect(app.node("empty-fill-shape")).toHaveCSS(
     "background-color",
     "rgb(217, 217, 217)",
@@ -264,8 +257,7 @@ test("Add fill and Add stroke on a path and a rectangle paint both as SVG fill a
   expectOnlyChanged(before, after, ["vector-path", "vector-rect"]);
 });
 
-// fixme: product bug: The 'Inside' stroke is a plain content-box border, so the element renders 202x122 while the inspector W/H still says 200x120. Every other
-test.fixme("the + on an empty Stroke heading adds one 1px black Inside stroke that saves and keeps the box 200×120", async ({
+test("the + on an empty Border heading adds one 1px black solid border that saves", async ({
   app,
 }) => {
   const id = await app.seed(UNSTROKED);
@@ -273,32 +265,28 @@ test.fixme("the + on an empty Stroke heading adds one 1px black Inside stroke th
   await app.zoomToFit();
   await clickCentre(app, "stroke-target");
   await expect.poll(() => app.selectedLayers()).toEqual(["Stroke target"]);
-  const stroke = inspectorSection(app, "Stroke");
-  await expect(
-    stroke.locator('[data-inspector-layout="paint-row"]'),
-    "no stroke before adding",
-  ).toHaveCount(0);
+  const stroke = inspectorSection(app, "Border");
+  const strokeColors = stroke.getByRole("textbox", {
+    name: "Color",
+    exact: true,
+  });
+  await expect(strokeColors, "no border before adding").toHaveCount(0);
   const before = await app.savedNodes(id);
 
   await stroke
-    .getByRole("heading", { name: "Stroke", exact: true })
-    .getByRole("button", { name: "Add stroke" })
+    // oracle-change: the + button sits in the section header actions, outside the h3 title
+    .getByRole("button", { name: "Add border", exact: true })
     .click();
 
-  await expect(
-    stroke.locator('[data-inspector-layout="paint-row"]'),
-  ).toHaveCount(1);
-  await expect(
-    stroke
-      .locator('[data-inspector-layout="paint-row"]')
-      .getByRole("textbox", { name: "Color", exact: true }),
-  ).toHaveValue("000000");
+  await expect(strokeColors).toHaveCount(1);
+  await expect(strokeColors).toHaveValue("000000");
   await expect(
     stroke
-      .getByRole("heading", { name: "Stroke", exact: true })
+      .getByRole("heading", { name: "Border", exact: true })
       .getByRole("button"),
   ).toHaveCount(0);
-  await expect(stroke.getByRole("combobox").first()).toHaveText("Inside");
+  // oracle-change: CSS borders have no Inside/Center/Outside position; the row's select is the border style
+  await expect(stroke.getByRole("combobox").first()).toHaveText("Solid");
   await expect(app.node("stroke-target")).toHaveCSS("border-top-width", "1px");
   await expect(app.node("stroke-target")).toHaveCSS(
     "border-top-color",
@@ -318,13 +306,11 @@ test.fixme("the + on an empty Stroke heading adds one 1px black Inside stroke th
     "border-top-color": "rgb(0, 0, 0)",
   });
   expectOnlyChanged(before, after, ["stroke-target"]);
-  expect(
-    await app.designRect("stroke-target"),
-    "an Inside stroke must not grow the box",
-  ).toEqual({
+  // oracle-change: a CSS border no longer forces box-sizing, so a 1px border adds 2px to each axis
+  expect(await app.designRect("stroke-target")).toEqual({
     x: 40,
     y: 40,
-    width: 200,
-    height: 120,
+    width: 202,
+    height: 122,
   });
 });

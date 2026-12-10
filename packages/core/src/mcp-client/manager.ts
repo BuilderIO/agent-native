@@ -1,17 +1,131 @@
 import {
   MCP_APP_EXTENSION_ID,
   MCP_APP_MIME_TYPE,
+  noteExternalWrite,
   type ActionAuthorize,
   type ActionRunContext,
 } from "../action.js";
+import { ssrfSafeFetch } from "../extensions/url-safety.js";
+import { isJsonSchemaObject } from "../json-schema/subschemas.js";
+import {
+  plainJsonSnapshot,
+  UnusableSchemaError,
+} from "../json-schema/unusable-schema.js";
+import { assertUsableSchema } from "../json-schema/usable-schema.js";
 import type { McpConfig, McpServerConfig } from "./config.js";
-import { formatMcpConnectError, httpStatusFromError } from "./errors.js";
+import {
+  formatMcpConnectError,
+  httpStatusFromError,
+  isMcpTransportDisconnectError,
+  McpToolCallReplayRefusedError,
+  type McpToolCallDisconnectReason,
+} from "./errors.js";
 import {
   isFirstPartyRemoteEndpointTrusted,
   parseMergedKey,
 } from "./remote-store.js";
+import {
+  isDesktopChildComputerMcpOrigin,
+  isLocalMcpRuntime,
+} from "./remote-url.js";
+import {
+  capabilitiesAdvertiseSkills,
+  extractVerifiedSkillResource,
+  MCP_SKILLS_EXTENSION_ID,
+  McpSkillError,
+  mcpSkillGetResultSchema,
+  mcpSkillListResultSchema,
+  normalizeSha256Digest,
+  parseSkillGetResult,
+  parseSkillListResult,
+  parseSkillUri,
+  type McpSkillGetResult,
+  type McpSkillListOptions,
+  type McpSkillListResult,
+  type McpSkillReadOptions,
+  type McpSkillResourceContent,
+} from "./skills.js";
+import {
+  isWorkspaceConnectionMcpServer,
+  resolveWorkspaceConnectionMcpBearer,
+  type McpWorkspaceConnectionAuth,
+} from "./workspace-connection-servers.js";
 
 export const MCP_TOOL_PREFIX = "mcp__";
+
+function replayableMcpBody(
+  body: BodyInit | null | undefined,
+): BodyInit | undefined {
+  if (
+    typeof body === "string" ||
+    body instanceof URLSearchParams ||
+    body instanceof Blob ||
+    body instanceof ArrayBuffer ||
+    ArrayBuffer.isView(body)
+  ) {
+    return body;
+  }
+  return undefined;
+}
+
+function preparedMcpBody(
+  request: Request,
+  init?: RequestInit,
+): BodyInit | undefined {
+  return replayableMcpBody(init?.body) ?? request.body ?? undefined;
+}
+
+export async function fetchMcpOriginBound(
+  input: RequestInfo | URL,
+  init: RequestInit | undefined,
+  origin: string,
+): Promise<Response> {
+  const request = new Request(input, init);
+  return fetchPreparedMcpRequest(
+    request,
+    origin,
+    preparedMcpBody(request, init),
+  );
+}
+
+function fetchPreparedMcpRequest(
+  request: Request,
+  origin: string,
+  body: BodyInit | undefined,
+): Promise<Response> {
+  if (new URL(request.url).origin !== origin) {
+    throw new Error("MCP destination changed origin");
+  }
+  const requestOptions: RequestInit & { duplex?: "half" } = {
+    method: request.method,
+    headers: request.headers,
+    ...(body !== undefined ? { body } : {}),
+    ...(body instanceof ReadableStream ? { duplex: "half" } : {}),
+    signal: request.signal,
+    cache: request.cache,
+    credentials: request.credentials,
+    integrity: request.integrity,
+    keepalive: request.keepalive,
+    mode: request.mode,
+    referrer: request.referrer,
+    referrerPolicy: request.referrerPolicy,
+  };
+  const parsedOrigin = new URL(origin);
+  const localRuntime = isLocalMcpRuntime();
+  return ssrfSafeFetch(request.url, requestOptions, {
+    ...(localRuntime && parsedOrigin.hostname === "localhost"
+      ? { allowedLocalhostOrigin: origin }
+      : (localRuntime && parsedOrigin.hostname === "127.0.0.1") ||
+          isDesktopChildComputerMcpOrigin(origin)
+        ? { allowedPrivateOrigins: [origin] }
+        : {}),
+    assertUrlAllowed: (candidate) => {
+      if (new URL(candidate).origin !== origin) {
+        throw new Error("MCP destination changed origin");
+      }
+    },
+  });
+}
 
 export interface McpTool {
   source: string;
@@ -33,6 +147,9 @@ interface ServerEntry {
   transport: any;
   tools: McpTool[];
   error?: string;
+  connectErrorStatus?: number;
+  /** Why each listed tool left out of `tools` cannot be offered. */
+  unusableTools?: string[];
   pendingRequests: number;
   pendingRequestsDrained: Promise<void>;
   resolvePendingRequests?: () => void;
@@ -40,6 +157,81 @@ interface ServerEntry {
 }
 
 type ErrorSink = (error: unknown) => void;
+
+/**
+ * Why a listed tool cannot be offered to the model, or null when it can. A
+ * schema `assertUsableSchema` refuses would fail every turn it is sent in or
+ * be widened to accept what it refuses, so the tool is held back and the
+ * reason reported with the server's status instead.
+ */
+function unusableToolReason(tool: {
+  name: string;
+  inputSchema?: unknown;
+}): string | null {
+  if (!isJsonSchemaObject(tool.inputSchema)) return null;
+  try {
+    assertUsableSchema(plainJsonSnapshot(tool.inputSchema));
+    return null;
+  } catch (error) {
+    if (!(error instanceof UnusableSchemaError)) throw error;
+    return `Tool "${tool.name}" is unavailable: its input schema ${error.reason} at ${error.path || "/"}.`;
+  }
+}
+
+type ListedTool = {
+  name: string;
+  title?: string;
+  description?: string;
+  inputSchema?: Record<string, unknown>;
+  outputSchema?: Record<string, unknown>;
+  annotations?: Record<string, unknown>;
+  _meta?: Record<string, unknown>;
+};
+
+/**
+ * The tools a `tools/list` result offers, and why each one it leaves out
+ * cannot be offered. A tool listed exactly as in `previous` keeps its object,
+ * because `callTool` refuses a call whose tool changed while it was being
+ * authorized.
+ */
+function readListedTools(
+  serverId: string,
+  listed: { tools?: ListedTool[] } | undefined,
+  previous: McpTool[] = [],
+): { tools: McpTool[]; unusableTools: string[] } {
+  const tools: McpTool[] = [];
+  const unusableTools: string[] = [];
+  for (const t of listed?.tools ?? []) {
+    const reason = unusableToolReason(t);
+    if (reason) {
+      unusableTools.push(reason);
+      continue;
+    }
+    const name = buildPrefixedName(serverId, t.name);
+    const same = previous.find(
+      (tool) =>
+        tool.name === name && JSON.stringify(tool.raw) === JSON.stringify(t),
+    );
+    tools.push(
+      same ?? {
+        source: serverId,
+        name,
+        originalName: t.name,
+        ...(t.title ? { title: t.title } : {}),
+        description: t.description ?? t.name,
+        inputSchema: (t.inputSchema ?? {
+          type: "object",
+          properties: {},
+        }) as Record<string, unknown>,
+        ...(t.outputSchema ? { outputSchema: t.outputSchema } : {}),
+        ...(t.annotations ? { annotations: t.annotations } : {}),
+        ...(t._meta ? { _meta: t._meta } : {}),
+        raw: { ...t },
+      },
+    );
+  }
+  return { tools, unusableTools };
+}
 
 function isNode(): boolean {
   return (
@@ -73,6 +265,10 @@ export function parseMcpToolName(
 export interface McpClientManagerOptions {
   debug?: boolean;
   connectTimeoutMs?: number;
+  /** Abandons in-flight server connects and closes their transports when it aborts. */
+  signal?: AbortSignal;
+  /** Advertise the MCP Skills extension (`io.modelcontextprotocol/skills`) during client handshake. */
+  enableSkills?: boolean;
 }
 
 export interface McpToolCallOptions {
@@ -80,6 +276,123 @@ export interface McpToolCallOptions {
   context?: ActionRunContext;
   /** Fallback used by standalone action wrappers without a manager resolver. */
   authorize?: ActionAuthorize<Record<string, unknown>>;
+  /**
+   * Explicitly allow reconnecting and replaying this tool call if the session
+   * expires or the transport disconnects after dispatch. Defaults to automatic
+   * replay only when the tool declares `annotations.readOnlyHint === true`.
+   */
+  retryOnDisconnect?: boolean;
+  /**
+   * Explicit replay override. Setting `false` always disables automatic replay
+   * after dispatch, even for tools declaring `readOnlyHint: true`.
+   */
+  allowReplay?: boolean;
+  /**
+   * Explicit idempotency flag. Setting `false` always disables automatic replay
+   * after dispatch, even if `retryOnDisconnect` or `readOnlyHint` is set.
+   */
+  idempotent?: boolean;
+}
+
+/**
+ * Returns true when a dispatched MCP tool call may be automatically replayed
+ * after an expired session or transport disconnect.
+ */
+export function isToolCallReplayable(
+  tool: Pick<McpTool, "annotations">,
+  options: Pick<
+    McpToolCallOptions,
+    "retryOnDisconnect" | "allowReplay" | "idempotent"
+  > = {},
+): boolean {
+  if (
+    options.idempotent === false ||
+    options.allowReplay === false ||
+    options.retryOnDisconnect === false
+  ) {
+    return false;
+  }
+  if (options.retryOnDisconnect === true || options.allowReplay === true) {
+    return true;
+  }
+  return tool.annotations?.readOnlyHint === true;
+}
+
+function classifyCallDisconnect(
+  error: unknown,
+  sessionId: unknown,
+): McpToolCallDisconnectReason | null {
+  if (
+    typeof sessionId === "string" &&
+    sessionId.length > 0 &&
+    httpStatusFromError(error) === 404
+  ) {
+    return "session_expired";
+  }
+  if (isMcpTransportDisconnectError(error)) {
+    return "transport_disconnect";
+  }
+  return null;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function readServerCapabilitiesFromClient(
+  client: unknown,
+): Record<string, unknown> | undefined {
+  if (!isRecord(client)) return undefined;
+  const getCapabilities = client.getServerCapabilities;
+  if (typeof getCapabilities === "function") {
+    const capabilities: unknown = getCapabilities.call(client);
+    if (isRecord(capabilities)) return capabilities;
+  }
+  const getDiscoverResult = client.getDiscoverResult;
+  if (typeof getDiscoverResult === "function") {
+    const discoverResult: unknown = getDiscoverResult.call(client);
+    if (isRecord(discoverResult) && isRecord(discoverResult.capabilities)) {
+      return discoverResult.capabilities;
+    }
+  }
+  return undefined;
+}
+
+function clientAdvertisesSkillsCapability(client: unknown): boolean {
+  if (!isRecord(client)) return false;
+  const getCapabilities = client.getServerCapabilities;
+  if (typeof getCapabilities === "function") {
+    const capabilities: unknown = getCapabilities.call(client);
+    if (capabilitiesAdvertiseSkills(capabilities)) return true;
+  }
+  const getDiscoverResult = client.getDiscoverResult;
+  if (typeof getDiscoverResult === "function") {
+    const discoverResult: unknown = getDiscoverResult.call(client);
+    if (
+      isRecord(discoverResult) &&
+      capabilitiesAdvertiseSkills(discoverResult.capabilities)
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+async function sendClientExtensionRequest(
+  client: unknown,
+  serverId: string,
+  method: string,
+  params: Record<string, unknown>,
+  resultSchema: unknown,
+): Promise<unknown> {
+  if (!isRecord(client) || typeof client.request !== "function") {
+    throw new McpSkillError(
+      "SKILLS_UNSUPPORTED",
+      `MCP server "${serverId}" client does not support extension request "${method}"`,
+      { serverId },
+    );
+  }
+  return client.request.call(client, { method, params }, resultSchema);
 }
 
 export type McpToolAuthorizationResolver = (
@@ -91,12 +404,28 @@ function sameServerConfig(a: McpServerConfig, b: McpServerConfig): boolean {
   const typeB = b.type ?? "stdio";
   if (typeA !== typeB) return false;
   if (typeA === "http" && b.type === "http" && a.type === "http") {
+    const errorIdentity = (error?: Error): string | undefined => {
+      if (!error) return undefined;
+      const metadata = error as Error & { code?: unknown; reason?: unknown };
+      return JSON.stringify([
+        error.name,
+        error.message,
+        metadata.code,
+        metadata.reason,
+      ]);
+    };
     return (
       a.url === b.url &&
       JSON.stringify(a.headers ?? {}) === JSON.stringify(b.headers ?? {}) &&
+      a.secretRequestOrigin === b.secretRequestOrigin &&
+      a.oauthAccessRefresh?.identity === b.oauthAccessRefresh?.identity &&
+      errorIdentity(a.configurationError) ===
+        errorIdentity(b.configurationError) &&
       a.firstParty === b.firstParty &&
       a.firstPartyAppId === b.firstPartyAppId &&
-      a.firstPartyOrgId === b.firstPartyOrgId
+      a.firstPartyOrgId === b.firstPartyOrgId &&
+      JSON.stringify(a.workspaceConnection ?? null) ===
+        JSON.stringify(b.workspaceConnection ?? null)
     );
   }
   if (a.type !== "http" && b.type !== "http") {
@@ -163,36 +492,77 @@ async function withConnectTimeout<T>(
   work: Promise<T>,
   label: string,
   timeoutMs: number,
+  signal?: AbortSignal,
 ): Promise<T> {
-  if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) return work;
+  const timed = Number.isFinite(timeoutMs) && timeoutMs > 0;
+  if (!timed && !signal) return work;
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const timeout = new Promise<never>((_resolve, reject) => {
-    timer = setTimeout(() => {
-      reject(new Error(`${label} timed out after ${timeoutMs}ms`));
-    }, timeoutMs);
-  });
+  let onAbort: (() => void) | undefined;
+  const cutoffs: Array<Promise<never>> = [];
+  if (timed) {
+    cutoffs.push(
+      new Promise<never>((_resolve, reject) => {
+        timer = setTimeout(() => {
+          reject(new Error(`${label} timed out after ${timeoutMs}ms`));
+        }, timeoutMs);
+      }),
+    );
+  }
+  if (signal) {
+    cutoffs.push(
+      new Promise<never>((_resolve, reject) => {
+        if (signal.aborted) {
+          reject(signal.reason);
+          return;
+        }
+        onAbort = () => reject(signal.reason);
+        signal.addEventListener("abort", onAbort, { once: true });
+      }),
+    );
+  }
   try {
-    return await Promise.race([work, timeout]);
+    return await Promise.race([work, ...cutoffs]);
   } finally {
     if (timer) clearTimeout(timer);
+    if (onAbort) signal?.removeEventListener("abort", onAbort);
   }
+}
+
+const TOOL_CALL_NOT_SENT = Symbol("agent-native.mcp.toolCallNotSent");
+
+function markNotSent<E extends Error>(error: E): E {
+  return Object.assign(error, { [TOOL_CALL_NOT_SENT]: true });
+}
+
+/** True when `callTool` refused before sending, so the tool did not run. */
+export function mcpToolCallWasNotSent(error: unknown): boolean {
+  return (
+    error instanceof Error &&
+    (error as Error & { [TOOL_CALL_NOT_SENT]?: true })[TOOL_CALL_NOT_SENT] ===
+      true
+  );
 }
 
 export class McpClientManager {
   private readonly servers: Map<string, ServerEntry> = new Map();
   private readonly debug: boolean;
   private readonly connectTimeoutMs: number | undefined;
+  private readonly signal: AbortSignal | undefined;
+  private readonly enableSkills: boolean;
   private started = false;
   private config: McpConfig | null;
   private sdk: SdkModules | null = null;
   private readonly listeners: Set<() => void> = new Set();
   private resolveToolAuthorization?: McpToolAuthorizationResolver;
   private reconfigureQueue: Promise<unknown> = Promise.resolve();
+  private readonly toolRefreshes = new Map<string, Promise<void>>();
 
   constructor(config: McpConfig | null, options: McpClientManagerOptions = {}) {
     this.config = config;
     this.debug = !!options.debug;
     this.connectTimeoutMs = options.connectTimeoutMs;
+    this.signal = options.signal;
+    this.enableSkills = options.enableSkills === true;
   }
 
   /**
@@ -344,6 +714,8 @@ export class McpClientManager {
       );
     } catch (err: any) {
       entry.error = formatMcpConnectError(err);
+      const status = httpStatusFromError(err);
+      if (status !== undefined) entry.connectErrorStatus = status;
       console.warn(`[mcp-client] failed to connect to ${id}: ${entry.error}`);
     }
   }
@@ -357,32 +729,122 @@ export class McpClientManager {
 
     let transport: any;
     if (cfg.type === "http") {
+      if (cfg.configurationError) throw cfg.configurationError;
       if (!sdk.StreamableHTTPClientTransport) {
         throw new Error("HTTP transport not available");
       }
       const requestInit: Record<string, unknown> = {};
       const staticHeaders = { ...(cfg.headers ?? {}) };
       const transportOptions: Record<string, unknown> = { requestInit };
-      if (this.shouldInjectFirstPartyIdentity(entry)) {
+      if (isWorkspaceConnectionMcpServer(cfg)) {
+        removeAuthorizationHeaders(staticHeaders);
+        if (Object.keys(staticHeaders).length > 0) {
+          requestInit.headers = staticHeaders;
+        }
+        const auth = cfg.workspaceConnection;
+        transportOptions.fetch = async (input: unknown, init?: unknown) =>
+          fetchMcpOriginBound(
+            input as Parameters<typeof fetch>[0],
+            await buildWorkspaceConnectionRequestInit(
+              staticHeaders,
+              init,
+              auth,
+            ),
+            new URL(cfg.url).origin,
+          );
+      } else if (this.shouldInjectFirstPartyIdentity(entry)) {
         const baselineHeaders = { ...staticHeaders };
         removeAuthorizationHeaders(baselineHeaders);
         if (Object.keys(baselineHeaders).length > 0) {
           requestInit.headers = baselineHeaders;
         }
-        if (typeof fetch === "function") {
-          const nativeFetch = fetch.bind(globalThis);
-          transportOptions.fetch = async (input: unknown, init?: unknown) =>
-            nativeFetch(
-              input as Parameters<typeof fetch>[0],
-              await buildFirstPartyRequestInit(
-                staticHeaders,
-                init,
-                this.firstPartyTrust(entry),
-              ),
-            );
+        transportOptions.fetch = async (input: unknown, init?: unknown) => {
+          const trust = this.firstPartyTrust(entry);
+          return fetchMcpOriginBound(
+            input as Parameters<typeof fetch>[0],
+            await buildFirstPartyRequestInit(staticHeaders, init, trust),
+            new URL(cfg.url).origin,
+          );
+        };
+      } else {
+        if (Object.keys(staticHeaders).length > 0) {
+          requestInit.headers = staticHeaders;
         }
-      } else if (Object.keys(staticHeaders).length > 0) {
-        requestInit.headers = staticHeaders;
+        transportOptions.fetch = async (
+          input: RequestInfo | URL,
+          init?: RequestInit,
+        ) => {
+          return fetchMcpOriginBound(
+            input,
+            init,
+            cfg.secretRequestOrigin ?? new URL(cfg.url).origin,
+          );
+        };
+      }
+      if (
+        !this.shouldInjectFirstPartyIdentity(entry) &&
+        cfg.oauthAccessRefresh &&
+        typeof fetch === "function"
+      ) {
+        const refreshAccessToken = cfg.oauthAccessRefresh.refresh;
+        let refreshedAuthorization: string | undefined;
+        transportOptions.fetch = async (
+          input: RequestInfo | URL,
+          init?: RequestInit,
+        ) => {
+          const request = new Request(input, init);
+          if (refreshedAuthorization) {
+            request.headers.set("Authorization", refreshedAuthorization);
+          }
+          const origin = new URL(cfg.url).origin;
+          const retryRequest =
+            input instanceof Request && init?.body === undefined && request.body
+              ? request.clone()
+              : undefined;
+          const body = preparedMcpBody(request, init);
+          let response: Response;
+          try {
+            response = await fetchPreparedMcpRequest(request, origin, body);
+          } catch (error) {
+            void retryRequest?.body?.cancel().catch(() => {});
+            throw error;
+          }
+          if (response.status !== 401) {
+            void retryRequest?.body?.cancel().catch(() => {});
+            return response;
+          }
+          if (body instanceof ReadableStream && !retryRequest) return response;
+
+          let accessToken: string | null;
+          try {
+            accessToken = await refreshAccessToken();
+          } catch {
+            void retryRequest?.body?.cancel().catch(() => {});
+            if (this.debug) {
+              console.warn(
+                `[mcp-client] OAuth refresh failed for ${entry.id}; preserving 401`,
+              );
+            }
+            return response;
+          }
+          if (
+            !accessToken ||
+            request.headers.get("authorization") === `Bearer ${accessToken}`
+          ) {
+            void retryRequest?.body?.cancel().catch(() => {});
+            return response;
+          }
+
+          await response.body?.cancel();
+          refreshedAuthorization = `Bearer ${accessToken}`;
+          request.headers.set("Authorization", refreshedAuthorization);
+          const retryBody = retryRequest?.body ?? body;
+          return fetchPreparedMcpRequest(
+            request,
+            origin,
+            retryBody ?? undefined,
+          );
+        };
       }
       transport = new sdk.StreamableHTTPClientTransport(
         new URL(cfg.url),
@@ -435,6 +897,7 @@ export class McpClientManager {
             [MCP_APP_EXTENSION_ID]: {
               mimeTypes: [MCP_APP_MIME_TYPE],
             },
+            ...(this.enableSkills ? { [MCP_SKILLS_EXTENSION_ID]: {} } : {}),
           },
         },
         versionNegotiation: { mode: "auto" },
@@ -466,6 +929,7 @@ export class McpClientManager {
         Promise.resolve(client.connect(transport)),
         `MCP server ${entry.id} connect`,
         timeoutMs,
+        this.signal,
       );
       if (callbackError) {
         // Auto-negotiation can report its rejected probe before fallback succeeds.
@@ -483,35 +947,15 @@ export class McpClientManager {
         Promise.resolve(client.listTools()),
         `MCP server ${entry.id} tools/list`,
         timeoutMs,
+        this.signal,
       );
       if (callbackError) throw callbackError;
-      const rawTools: Array<{
-        name: string;
-        title?: string;
-        description?: string;
-        inputSchema?: Record<string, unknown>;
-        outputSchema?: Record<string, unknown>;
-        annotations?: Record<string, unknown>;
-        _meta?: Record<string, unknown>;
-      }> = (listed?.tools ?? []) as any[];
+      const { tools, unusableTools } = readListedTools(entry.id, listed);
 
       entry.client = client;
       entry.transport = transport;
-      entry.tools = rawTools.map((t) => ({
-        source: entry.id,
-        name: buildPrefixedName(entry.id, t.name),
-        originalName: t.name,
-        ...(t.title ? { title: t.title } : {}),
-        description: t.description ?? t.name,
-        inputSchema: (t.inputSchema ?? {
-          type: "object",
-          properties: {},
-        }) as Record<string, unknown>,
-        ...(t.outputSchema ? { outputSchema: t.outputSchema } : {}),
-        ...(t.annotations ? { annotations: t.annotations } : {}),
-        ...(t._meta ? { _meta: t._meta } : {}),
-        raw: { ...t },
-      }));
+      entry.unusableTools = unusableTools;
+      entry.tools = tools;
       handshakeComplete = true;
     } catch (err) {
       await safelyClose(client, recordConnectionError);
@@ -710,6 +1154,76 @@ export class McpClientManager {
     return { added, removed, unchanged, reconnected };
   }
 
+  /**
+   * Lists a connected server's tools again over its current connection, so a
+   * tool held back for its schema returns once the server fixes it. Unlike a
+   * reconnect, this leaves the connection and the calls running on it alone.
+   */
+  async refreshTools(serverId: string): Promise<void> {
+    // One list at a time per server: two in flight could commit in the order
+    // they finish and leave the older answer standing.
+    const previous = this.toolRefreshes.get(serverId) ?? Promise.resolve();
+    const task = previous.then(() => this.listToolsAgain(serverId));
+    this.toolRefreshes.set(
+      serverId,
+      task.catch(() => {
+        /* failures surface on the caller, not on the queue */
+      }),
+    );
+    return task;
+  }
+
+  private async listToolsAgain(serverId: string): Promise<void> {
+    const entry = this.servers.get(serverId);
+    if (!entry?.client || entry.error) {
+      throw new Error(
+        `MCP server "${serverId}" is not connected${
+          entry?.error ? `: ${entry.error}` : ""
+        }`,
+      );
+    }
+    await this.withExpiredSessionRetry(entry, async (current) => {
+      const client = current.client;
+      const listed = await withConnectTimeout(
+        Promise.resolve(client.listTools()),
+        `MCP server ${serverId} tools/list`,
+        mcpConnectTimeoutMs(this.connectTimeoutMs),
+      );
+      // A connection that replaced this one meanwhile listed its own tools.
+      if (this.servers.get(serverId) !== current || current.client !== client) {
+        return;
+      }
+      const { tools, unusableTools } = readListedTools(
+        serverId,
+        listed,
+        current.tools,
+      );
+      current.tools = tools;
+      current.unusableTools = unusableTools;
+      this.emitChange();
+    }).catch(async (error: unknown) => {
+      // The SDK records a list that fails at the transport, refused over HTTP
+      // or unable to reach the server, as a connection error. Leave the
+      // server as a failed connect leaves it: none of its tools offered, and
+      // a call to one refused as a call to a server that is not connected
+      // instead of sent over the failed connection. A JSON-RPC error or the
+      // timeout above records none, so the tools listed before stay.
+      const live = this.servers.get(serverId);
+      if (live?.client && live.error) {
+        const { client, transport } = live;
+        Object.assign(live, {
+          client: null,
+          transport: null,
+          tools: [],
+          unusableTools: undefined,
+        });
+        this.emitChange();
+        await this.closeEntry({ ...live, client, transport });
+      }
+      throw error;
+    });
+  }
+
   getTools(): McpTool[] {
     if (!this.enabled) return [];
     const out: McpTool[] = [];
@@ -740,6 +1254,188 @@ export class McpClientManager {
     return !!entry?.client && !entry.error;
   }
 
+  /** Returns the negotiated server capabilities for a connected server, if available. */
+  getServerCapabilities(serverId: string): Record<string, unknown> | undefined {
+    const entry = this.servers.get(serverId);
+    if (!entry?.client || entry.error) return undefined;
+    return readServerCapabilitiesFromClient(entry.client);
+  }
+
+  /** Returns true when a connected server advertises the MCP Skills extension (`io.modelcontextprotocol/skills`). */
+  serverSupportsSkills(serverId: string): boolean {
+    const entry = this.servers.get(serverId);
+    if (!entry?.client || entry.error) return false;
+    return clientAdvertisesSkillsCapability(entry.client);
+  }
+
+  private requireConnectedEntry(serverId: string): ServerEntry {
+    const entry = this.servers.get(serverId);
+    if (!entry || !entry.client || entry.error) {
+      throw new Error(
+        `MCP server "${serverId}" is not connected${
+          entry?.error ? `: ${entry.error}` : ""
+        }`,
+      );
+    }
+    return entry;
+  }
+
+  private assertEntrySupportsSkills(entry: ServerEntry): void {
+    if (!clientAdvertisesSkillsCapability(entry.client)) {
+      throw new McpSkillError(
+        "SKILLS_UNSUPPORTED",
+        `MCP server "${entry.id}" does not advertise the ${MCP_SKILLS_EXTENSION_ID} capability`,
+        { serverId: entry.id },
+      );
+    }
+  }
+
+  /** Lists skills advertised by a connected server supporting `io.modelcontextprotocol/skills`. */
+  async listSkills(
+    serverId: string,
+    options: McpSkillListOptions = {},
+  ): Promise<McpSkillListResult> {
+    const entry = this.requireConnectedEntry(serverId);
+    this.assertEntrySupportsSkills(entry);
+    const params: Record<string, unknown> =
+      options.cursor !== undefined ? { cursor: options.cursor } : {};
+    return this.withExpiredSessionRetry(entry, async (current) => {
+      this.assertEntrySupportsSkills(current);
+      const raw = await sendClientExtensionRequest(
+        current.client,
+        serverId,
+        "skills/list",
+        params,
+        mcpSkillListResultSchema,
+      );
+      return parseSkillListResult(raw, serverId);
+    });
+  }
+
+  /** Fetches the manifest for a single `skill://` URI from a connected skills-capable server. */
+  async getSkill(serverId: string, uri: string): Promise<McpSkillGetResult> {
+    parseSkillUri(uri);
+    const entry = this.requireConnectedEntry(serverId);
+    this.assertEntrySupportsSkills(entry);
+    return this.withExpiredSessionRetry(entry, async (current) => {
+      this.assertEntrySupportsSkills(current);
+      const raw = await sendClientExtensionRequest(
+        current.client,
+        serverId,
+        "skills/get",
+        { uri },
+        mcpSkillGetResultSchema,
+      );
+      return parseSkillGetResult(raw, uri, serverId);
+    });
+  }
+
+  /**
+   * Reads a `skill://` resource from a connected skills-capable server and verifies
+   * its SHA-256 digest (and declared byte length) against the skill manifest.
+   */
+  async readSkillResource(
+    serverId: string,
+    uri: string,
+    options: McpSkillReadOptions = {},
+  ): Promise<McpSkillResourceContent> {
+    const parsedUri = parseSkillUri(uri);
+    let expectedDigest: string;
+    let expectedSize: number | undefined = options.expectedSize;
+    if (options.expectedDigest !== undefined) {
+      expectedDigest = normalizeSha256Digest(options.expectedDigest, {
+        uri,
+        serverId,
+      });
+    } else {
+      const manifestUri = options.skillUri ?? parsedUri.manifestUri;
+      if (options.skillUri !== undefined) {
+        parseSkillUri(options.skillUri);
+      }
+      const { skill } = await this.getSkill(serverId, manifestUri);
+      const manifestEntry = skill.resources.find(
+        (candidate) => candidate.uri === uri,
+      );
+      if (!manifestEntry) {
+        throw new McpSkillError(
+          "RESOURCE_NOT_IN_MANIFEST",
+          `Skill manifest "${manifestUri}" on MCP server "${serverId}" does not declare resource "${uri}"`,
+          { uri, serverId },
+        );
+      }
+      expectedDigest = manifestEntry.digest;
+      expectedSize = manifestEntry.size;
+    }
+    const entry = this.requireConnectedEntry(serverId);
+    this.assertEntrySupportsSkills(entry);
+    const raw = await this.withExpiredSessionRetry(entry, (current) => {
+      this.assertEntrySupportsSkills(current);
+      if (typeof current.client.readResource === "function") {
+        return current.client.readResource({ uri });
+      }
+      if (typeof current.client.request === "function") {
+        return current.client.request({
+          method: "resources/read",
+          params: { uri },
+        });
+      }
+      throw new McpSkillError(
+        "SKILLS_UNSUPPORTED",
+        `MCP server "${serverId}" does not support resources/read`,
+        { uri, serverId },
+      );
+    });
+    return extractVerifiedSkillResource(
+      raw,
+      uri,
+      expectedDigest,
+      expectedSize,
+      serverId,
+    );
+  }
+
+  private async handleNonReplayableDisconnect(
+    entry: ServerEntry,
+    failedTransport: unknown,
+    serverId: string,
+    toolName: string,
+    reason: McpToolCallDisconnectReason,
+    cause: unknown,
+  ): Promise<never> {
+    let reconnected = false;
+    let reconnectError: string | undefined;
+    try {
+      const replacement = await this.reconnectExpiredSession(
+        entry,
+        failedTransport,
+      );
+      reconnected = Boolean(replacement?.client && !replacement.error);
+      if (replacement?.error) {
+        reconnectError = replacement.error;
+      }
+    } catch (err) {
+      reconnectError = formatMcpConnectError(err);
+    }
+    throw new McpToolCallReplayRefusedError({
+      serverId,
+      toolName,
+      reason,
+      reconnected,
+      ...(reconnectError !== undefined ? { reconnectError } : {}),
+      cause,
+    });
+  }
+
+  /**
+   * Rejections this raises before the request reaches the server satisfy
+   * `mcpToolCallWasNotSent`; any other rejection may follow a delivered call.
+   *
+   * After a call crosses the submit boundary, only read-only tools
+   * (`annotations.readOnlyHint === true`) or calls explicitly opted in via
+   * `retryOnDisconnect: true` / `allowReplay: true` are automatically replayed
+   * after session expiry or transport disconnect. Non-replayable calls
+   * reconnect cleanly for subsequent calls and throw `McpToolCallReplayRefusedError`.
+   */
   async callTool(
     prefixedName: string,
     args: unknown,
@@ -753,22 +1449,42 @@ export class McpClientManager {
     }
     const entry = this.servers.get(parsed.serverId);
     if (!entry || !entry.client) {
-      throw new Error(
-        `MCP server "${parsed.serverId}" is not connected${
-          entry?.error ? `: ${entry.error}` : ""
-        }`,
+      throw markNotSent(
+        new Error(
+          `MCP server "${parsed.serverId}" is not connected${
+            entry?.error ? `: ${entry.error}` : ""
+          }`,
+        ),
       );
     }
     const normalizedArgs =
       args && typeof args === "object" ? (args as Record<string, unknown>) : {};
-    // The expired-session retry replays this attempt on a reconnected entry
-    // whose tool metadata was reloaded, so authorization must run per attempt.
-    return this.withExpiredSessionRetry(entry, async (current) => {
+    const failedTransport: unknown = entry.transport;
+    const sessionId: unknown = entry.transport?.sessionId;
+    const state: { dispatched: boolean; dispatchedTool?: McpTool } = {
+      dispatched: false,
+    };
+
+    const runAttempt = async (
+      current: ServerEntry,
+      replayContext?: { reason: McpToolCallDisconnectReason; cause: unknown },
+    ): Promise<unknown> => {
       const known = current.tools.find((t) => t.name === prefixedName);
       if (!known) {
-        throw new Error(
-          `MCP server "${parsed.serverId}" does not expose tool "${parsed.toolName}"`,
+        throw markNotSent(
+          new Error(
+            `MCP server "${parsed.serverId}" does not expose tool "${parsed.toolName}"`,
+          ),
         );
+      }
+      if (replayContext && !isToolCallReplayable(known, options)) {
+        throw new McpToolCallReplayRefusedError({
+          serverId: parsed.serverId,
+          toolName: parsed.toolName,
+          reason: replayContext.reason,
+          reconnected: true,
+          cause: replayContext.cause,
+        });
       }
       const client = current.client;
       const authorize =
@@ -781,7 +1497,7 @@ export class McpClientManager {
           };
           error.name = "ForbiddenError";
           error.statusCode = 403;
-          throw error;
+          throw markNotSent(error);
         }
       }
       const liveEntry = this.servers.get(parsed.serverId);
@@ -793,15 +1509,62 @@ export class McpClientManager {
         liveEntry.client !== client ||
         liveTool !== known
       ) {
-        throw new Error(
-          `MCP server "${parsed.serverId}" changed while authorizing tool "${parsed.toolName}"`,
+        throw markNotSent(
+          new Error(
+            `MCP server "${parsed.serverId}" changed while authorizing tool "${parsed.toolName}"`,
+          ),
         );
       }
+      state.dispatchedTool = known;
+      state.dispatched = true;
+      noteExternalWrite("mcp");
       return client.callTool({
         name: parsed.toolName,
         arguments: normalizedArgs,
       });
-    });
+    };
+
+    try {
+      return await this.runRequest(entry, (current) => runAttempt(current));
+    } catch (error) {
+      if (!state.dispatched) {
+        throw error;
+      }
+      const disconnectReason = classifyCallDisconnect(error, sessionId);
+      if (!disconnectReason) {
+        throw error;
+      }
+      const replayable =
+        state.dispatchedTool !== undefined &&
+        isToolCallReplayable(state.dispatchedTool, options);
+      if (!replayable) {
+        return this.handleNonReplayableDisconnect(
+          entry,
+          failedTransport,
+          parsed.serverId,
+          parsed.toolName,
+          disconnectReason,
+          error,
+        );
+      }
+      const replacement = await this.reconnectExpiredSession(
+        entry,
+        failedTransport,
+      );
+      if (!replacement) {
+        throw error;
+      }
+      if (!replacement.client) {
+        throw new Error(
+          `MCP server "${entry.id}" is not connected${
+            replacement.error ? `: ${replacement.error}` : ""
+          }`,
+        );
+      }
+      return this.runRequest(replacement, (current) =>
+        runAttempt(current, { reason: disconnectReason, cause: error }),
+      );
+    }
   }
 
   async readResource(serverId: string, uri: string): Promise<unknown> {
@@ -858,6 +1621,10 @@ export class McpClientManager {
     await task;
   }
 
+  /**
+   * `errors` holds a server's connection failure, or, for a server that is
+   * still connected, why each of its tools left out of `tools` is unusable.
+   */
   getStatus(): {
     configuredServers: string[];
     connectedServers: string[];
@@ -873,6 +1640,9 @@ export class McpClientManager {
     const errors: Record<string, string> = {};
     for (const entry of this.servers.values()) {
       if (entry.error) errors[entry.id] = entry.error;
+      else if (entry.unusableTools?.length) {
+        errors[entry.id] = entry.unusableTools.join(" ");
+      }
     }
     return {
       configuredServers: this.configuredServers,
@@ -881,6 +1651,10 @@ export class McpClientManager {
       tools,
       errors,
     };
+  }
+
+  getConnectErrorStatus(serverId: string): number | undefined {
+    return this.servers.get(serverId)?.connectErrorStatus;
   }
 
   private shouldInjectFirstPartyIdentity(entry: ServerEntry): boolean {
@@ -929,6 +1703,23 @@ function headersToRecord(value: unknown): Record<string, string> {
     );
   }
   return {};
+}
+
+async function buildWorkspaceConnectionRequestInit(
+  staticHeaders: Record<string, string>,
+  rawInit: unknown,
+  auth: McpWorkspaceConnectionAuth,
+): Promise<RequestInit> {
+  const init =
+    rawInit && typeof rawInit === "object" ? (rawInit as RequestInit) : {};
+  const headers = {
+    ...headersToRecord(staticHeaders),
+    ...headersToRecord(init.headers),
+  };
+  removeAuthorizationHeaders(headers);
+  // Resolved per request so a refreshed token is used as soon as it exists.
+  headers.Authorization = `Bearer ${await resolveWorkspaceConnectionMcpBearer(auth)}`;
+  return { ...init, headers };
 }
 
 async function buildFirstPartyRequestInit(

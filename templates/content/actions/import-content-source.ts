@@ -1,4 +1,8 @@
-import { defineAction } from "@agent-native/core/action";
+import {
+  ActionContractError,
+  defineAction,
+  isOutsideAgentCall,
+} from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import {
   getRequestOrgId,
@@ -9,10 +13,14 @@ import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
-import { bodyRevisionForContent } from "../server/lib/document-body-revision.js";
+import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
 import { nextDocumentUpdatedAt } from "../server/lib/document-updated-at.js";
 import {
-  syncPrivateCalloutReferences,
+  assertLocalFileLinkable,
+  isLocalFileLinkRefused,
+} from "../server/lib/live-body-writer.js";
+import {
+  syncPrivateBodyReferences,
   syncPrivateIconReference,
   verifyPrivateIconAssignment,
 } from "../server/lib/private-icon-references.js";
@@ -25,6 +33,7 @@ import {
 import { inspectNfmFidelity } from "../shared/nfm.js";
 import {
   favoriteDocumentIds,
+  favoriteMembershipIds,
   setFavoriteMembership,
 } from "./_content-favorites.js";
 import { ensureDocumentsFilesMembership } from "./_content-files.js";
@@ -34,10 +43,23 @@ import {
   personalContentSpaceId,
   provisionContentSpaces,
 } from "./_content-spaces.js";
+import { lockDatabaseMemberships } from "./_database-membership-lock.js";
+import { isAgentCall } from "./_document-agent-lock.js";
+import {
+  assertLocalFolderAllowsPageEdit,
+  isSourceReadOnlyRefusal,
+} from "./_document-source.js";
+import { lockDocumentRows, lockOwnerPageTree } from "./_row-lock-order.js";
 
 const MAX_SOURCE_FILES = 500;
 const MAX_SOURCE_FILE_BYTES = 2 * 1024 * 1024;
 const MAX_DOCUMENT_BODY_BYTES = 512 * 1024;
+const TRASHED_PAGE_SKIP =
+  "Skipped update: the page is in Trash. Restore it, then import again.";
+
+type ContentTx = Parameters<
+  Parameters<ReturnType<typeof getDb>["transaction"]>[0]
+>[0];
 
 function nanoid(size = 12): string {
   const chars =
@@ -143,38 +165,33 @@ function hasParentCycle(
   return false;
 }
 
-async function assertParentIsNotDescendant(input: {
-  ownerEmail: string;
-  id: string;
-  parentId: string | null;
-}) {
-  if (!input.parentId) return;
-  const db = getDb();
-  const queue = [input.id];
+async function parentIsDescendant(
+  db: ReturnType<typeof getDb>,
+  input: {
+    ownerEmail: string;
+    id: string;
+    parentId: string;
+  },
+) {
+  // Walks up from the parent, one query per level: the reparent runs this
+  // while it holds the owner's page-tree lock.
   const visited = new Set<string>();
-
-  while (queue.length > 0) {
-    const currentId = queue.shift()!;
-    if (visited.has(currentId)) continue;
+  let currentId: string | null = input.parentId;
+  while (currentId && !visited.has(currentId)) {
+    if (currentId === input.id) return true;
     visited.add(currentId);
-
-    const children = await db
-      .select({ id: schema.documents.id })
+    const [current] = await db
+      .select({ parentId: schema.documents.parentId })
       .from(schema.documents)
       .where(
         and(
+          eq(schema.documents.id, currentId),
           eq(schema.documents.ownerEmail, input.ownerEmail),
-          eq(schema.documents.parentId, currentId),
         ),
       );
-
-    for (const child of children) {
-      if (child.id === input.parentId) {
-        throw new Error("Skipped parent update: cycle.");
-      }
-      queue.push(child.id);
-    }
+    currentId = current?.parentId ?? null;
   }
+  return false;
 }
 
 export default defineAction({
@@ -202,7 +219,9 @@ export default defineAction({
     description:
       "Import local Markdown/MDX source files into editable Content documents.",
   },
-  run: async ({ files, dryRun }) => {
+  needsApproval: ({ dryRun }, ctx) => !dryRun && isOutsideAgentCall(ctx),
+  mcpTool: "search",
+  run: async ({ files, dryRun }, ctx) => {
     const builderPaths = Object.keys(files).filter((filePath) =>
       isBuilderMdxSourcePath(filePath),
     );
@@ -297,8 +316,7 @@ export default defineAction({
     const currentParentById = new Map<string, string | null>();
     const currentPositionById = new Map<string, number>();
 
-    for (let index = 0; index < parsed.length; index += 1) {
-      const file = parsed[index];
+    for (const [index, file] of parsed.entries()) {
       if (file.errors && file.errors.length > 0) {
         errors.push({
           path: file.path,
@@ -348,6 +366,10 @@ export default defineAction({
         continue;
       }
 
+      if (existing?.trashedAt) {
+        skipped.push({ path: file.path, reason: TRASHED_PAGE_SKIP });
+        continue;
+      }
       if (existing) {
         const existingSpaceId = existing.spaceId ?? defaultSpaceId;
         ownerById.set(id, existing.ownerEmail as string);
@@ -409,12 +431,54 @@ export default defineAction({
           continue;
         }
 
+        // A page switched to its live copy refuses the link to its file, and a
+        // membership added while it locked refuses the file. Earlier files have
+        // committed; none of this one lands, and the rest of the import still
+        // does.
+        const refuseFile = (error: unknown) => {
+          if (isSourceReadOnlyRefusal(error)) {
+            skipped.push({ path: file.path, reason: error.message });
+          } else if (
+            isLocalFileLinkRefused(error) ||
+            (error instanceof ActionContractError &&
+              error.errorCode === "DATABASE_MEMBERSHIPS_CHANGED")
+          ) {
+            errors.push({ path: file.path, reason: error.message });
+          } else {
+            throw error;
+          }
+          desiredParentById.delete(id);
+          desiredPositionById.delete(id);
+          return null;
+        };
+        try {
+          await assertLocalFolderAllowsPageEdit(existing);
+        } catch (error) {
+          refuseFile(error);
+          continue;
+        }
+        if (sourceChanged) {
+          try {
+            await assertLocalFileLinkable(id);
+          } catch (error) {
+            refuseFile(error);
+            continue;
+          }
+        }
+
         if (dryRun) {
           updated.push({ id, path: file.path, title: file.title });
           continue;
         }
 
-        const mutation = await db.transaction(async (tx) => {
+        const applyUpdate = async (tx: ContentTx) => {
+          // Removing a favorite deletes its membership, and an edit locks a
+          // page's memberships before the page, so this does too.
+          const heldFavoriteIds =
+            file.isFavorite === false
+              ? await favoriteMembershipIds(tx, currentUserEmail, id)
+              : [];
+          await lockDatabaseMemberships(tx, heldFavoriteIds);
           await tx
             .select({ id: schema.documents.id })
             .from(schema.documents)
@@ -438,6 +502,19 @@ export default defineAction({
           if (!locked) {
             throw new Error(`Document "${id}" no longer exists.`);
           }
+          if (locked.trashedAt) {
+            return {
+              changed: false,
+              visibilityForbidden: false,
+              trashed: true,
+            };
+          }
+          await assertLocalFileLinkable(id, { transaction: tx });
+          await assertLocalFolderAllowsPageEdit(
+            locked,
+            "edit",
+            tx as unknown as ReturnType<typeof getDb>,
+          );
 
           const lockedTitleChanged = file.title !== locked.title;
           const lockedContentChanged = file.content !== locked.content;
@@ -484,6 +561,21 @@ export default defineAction({
           if (!lockedAnyChange) {
             return { changed: false, visibilityForbidden: false };
           }
+          if (
+            (lockedTitleChanged ||
+              lockedContentChanged ||
+              lockedDescriptionChanged ||
+              lockedIconChanged ||
+              lockedSourceChanged) &&
+            locked.agentTextLocked !== 0 &&
+            isAgentCall(ctx)
+          ) {
+            return {
+              changed: false,
+              visibilityForbidden: false,
+              agentTextLocked: true,
+            };
+          }
 
           const updatedAt = nextDocumentUpdatedAt(locked.updatedAt);
           if (lockedTitleChanged || lockedContentChanged) {
@@ -500,8 +592,12 @@ export default defineAction({
           if (lockedSpaceChanged) updates.spaceId = existingSpaceId;
           if (lockedTitleChanged) updates.title = file.title;
           if (lockedContentChanged) {
+            const legacy = await lockLegacyBodyWrites(tx, [id], {
+              operation: "import-content-source",
+              content: file.content,
+            });
             updates.content = file.content;
-            updates.bodyRevision = bodyRevisionForContent(file.content);
+            updates.bodyRevision = legacy.bodyRevision(file.content);
           }
           if (lockedDescriptionChanged) updates.description = file.description;
           if (lockedIconChanged) updates.icon = file.icon ?? null;
@@ -544,7 +640,7 @@ export default defineAction({
             );
           }
           if (lockedContentChanged) {
-            await syncPrivateCalloutReferences(
+            await syncPrivateBodyReferences(
               tx as unknown as ReturnType<typeof getDb>,
               {
                 documentId: id,
@@ -557,6 +653,17 @@ export default defineAction({
             );
           }
           if (lockedFavoriteChanged) {
+            if (
+              file.isFavorite === false &&
+              (await favoriteMembershipIds(tx, currentUserEmail, id)).some(
+                (membershipId) => !heldFavoriteIds.includes(membershipId),
+              )
+            ) {
+              throw new ActionContractError(
+                "The page's Favorites membership changed while it was being imported. Import it again.",
+                { errorCode: "DATABASE_MEMBERSHIPS_CHANGED", statusCode: 409 },
+              );
+            }
             await setFavoriteMembership({
               db: tx,
               userEmail: currentUserEmail,
@@ -566,8 +673,25 @@ export default defineAction({
             });
           }
           return { changed: true, visibilityForbidden: false };
-        });
+        };
+        const mutation = await db.transaction(applyUpdate).catch(refuseFile);
 
+        if (!mutation) continue;
+        if (mutation.trashed) {
+          skipped.push({ path: file.path, reason: TRASHED_PAGE_SKIP });
+          desiredParentById.delete(id);
+          desiredPositionById.delete(id);
+          continue;
+        }
+        if (mutation.agentTextLocked) {
+          skipped.push({
+            path: file.path,
+            reason: `A person has locked the text of document "${id}" against agents.`,
+          });
+          desiredParentById.delete(id);
+          desiredPositionById.delete(id);
+          continue;
+        }
         if (mutation.visibilityForbidden) {
           skipped.push({
             path: file.path,
@@ -620,7 +744,7 @@ export default defineAction({
                 orgId: currentOrgId,
               },
             );
-            await syncPrivateCalloutReferences(
+            await syncPrivateBodyReferences(
               tx as unknown as ReturnType<typeof getDb>,
               {
                 documentId: id,
@@ -633,13 +757,15 @@ export default defineAction({
             );
           });
           if (file.isFavorite) {
-            await setFavoriteMembership({
-              db,
-              userEmail: currentUserEmail,
-              documentId: id,
-              favorite: true,
-              now,
-            });
+            await db.transaction((tx) =>
+              setFavoriteMembership({
+                db: tx,
+                userEmail: currentUserEmail,
+                documentId: id,
+                favorite: true,
+                now,
+              }),
+            );
           }
         } catch (err) {
           errors.push({
@@ -692,19 +818,14 @@ export default defineAction({
             (parentAccess.resource.ownerEmail as string) === ownerEmail &&
             parentAccess.resource.spaceId === spaceById.get(id)
           ) {
-            try {
-              await assertParentIsNotDescendant({ ownerEmail, id, parentId });
-              safeParentId = parentId;
-            } catch (err) {
+            if (await parentIsDescendant(db, { ownerEmail, id, parentId })) {
               skipped.push({
                 path: pathById.get(id) ?? id,
-                reason:
-                  err instanceof Error
-                    ? err.message
-                    : "Skipped parent update: cycle.",
+                reason: "Skipped parent update: cycle.",
               });
               continue;
             }
+            safeParentId = parentId;
           } else {
             skipped.push({
               path: pathById.get(id) ?? id,
@@ -722,25 +843,97 @@ export default defineAction({
           continue;
         }
 
-        await db
-          .update(schema.documents)
-          .set({
-            parentId: safeParentId,
-            position: nextPosition,
-            updatedAt: sql<string>`TO_CHAR(
+        const skippedReason = await db.transaction(async (transaction) => {
+          const tx = transaction as unknown as typeof db;
+          // Rechecked even when the parent is unchanged: a move or Trash
+          // elsewhere can change the page or its parent after the checks
+          // above. move-document serializes on the same tree lock.
+          if (safeParentId) await lockOwnerPageTree(tx, ownerEmail);
+          await lockDocumentRows(tx, safeParentId ? [id, safeParentId] : [id]);
+          const [page] = await tx
+            .select({
+              ownerEmail: schema.documents.ownerEmail,
+              spaceId: schema.documents.spaceId,
+              trashedAt: schema.documents.trashedAt,
+              parentId: schema.documents.parentId,
+              sourceMode: schema.documents.sourceMode,
+              sourceKind: schema.documents.sourceKind,
+            })
+            .from(schema.documents)
+            .where(eq(schema.documents.id, id));
+          if (!page || page.trashedAt) {
+            return "Skipped layout update: the page was deleted or moved to Trash.";
+          }
+          try {
+            await assertLocalFolderAllowsPageEdit({ id, ...page }, "move", tx);
+          } catch (error) {
+            if (isSourceReadOnlyRefusal(error)) return error.message;
+            throw error;
+          }
+          if (
+            page.ownerEmail !== ownerEmail ||
+            (page.spaceId ?? defaultSpaceId) !== spaceById.get(id)
+          ) {
+            return "Skipped layout update: the page moved to another Content space.";
+          }
+          // The layout was planned from the parent read before these locks; a
+          // page moved since would be put back.
+          if ((page.parentId ?? null) !== (currentParentById.get(id) ?? null)) {
+            return "Skipped layout update: the page moved while it was being imported.";
+          }
+          if (safeParentId) {
+            const [parent] = await tx
+              .select({
+                ownerEmail: schema.documents.ownerEmail,
+                spaceId: schema.documents.spaceId,
+                trashedAt: schema.documents.trashedAt,
+              })
+              .from(schema.documents)
+              .where(eq(schema.documents.id, safeParentId));
+            if (parent?.trashedAt) {
+              return `Skipped parent "${safeParentId}" because it is in Trash.`;
+            }
+            if (
+              !parent ||
+              parent.ownerEmail !== ownerEmail ||
+              parent.spaceId !== spaceById.get(id)
+            ) {
+              return `Skipped parent "${safeParentId}" because it is not editable in the same Content space.`;
+            }
+            if (
+              await parentIsDescendant(tx, {
+                ownerEmail,
+                id,
+                parentId: safeParentId,
+              })
+            ) {
+              return "Skipped parent update: cycle.";
+            }
+          }
+          await tx
+            .update(schema.documents)
+            .set({
+              parentId: safeParentId,
+              position: nextPosition,
+              updatedAt: sql<string>`TO_CHAR(
               GREATEST(
                 ${schema.documents.updatedAt}::timestamptz + INTERVAL '1 millisecond',
                 CURRENT_TIMESTAMP
               ) AT TIME ZONE 'UTC',
               'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'
             )`,
-          })
-          .where(
-            and(
-              eq(schema.documents.id, id),
-              eq(schema.documents.ownerEmail, ownerEmail),
-            ),
-          );
+            })
+            .where(
+              and(
+                eq(schema.documents.id, id),
+                eq(schema.documents.ownerEmail, ownerEmail),
+              ),
+            );
+          return null;
+        });
+        if (skippedReason) {
+          skipped.push({ path: pathById.get(id) ?? id, reason: skippedReason });
+        }
       }
 
       await ensureDocumentsFilesMembership(

@@ -1,3 +1,4 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   applyVisualEdit,
   buildCodeLayerProjection,
@@ -5,7 +6,6 @@ import {
 } from "@shared/code-layer";
 import { INLINE_TEXT_TAGS } from "@shared/text-layer-rule";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type {
   ElementInfo,
@@ -24,11 +24,12 @@ import {
   preferredCodeLayerSelector,
 } from "@/pages/design-editor/code-layer-state";
 import type { CanvasLayerClipboardEntry } from "@/pages/design-editor/command-types";
+import type { ApplyLocalContentUpdateResult } from "@/pages/design-editor/commands/apply-local-content-update";
 import { isStandaloneHttpUrl } from "@/pages/design-editor/editor-state";
 import type { DesignFile } from "@/pages/design-editor/types";
 
 export interface PasteToReplaceArgs {
-  activeFile: DesignFile;
+  activeFile: DesignFile | undefined;
   applyLocalContentUpdate: (
     nextContent: string,
     options?: {
@@ -42,6 +43,10 @@ export interface PasteToReplaceArgs {
       updatedAt?: string;
       clipboardMutation?: ClipboardContentMutationPublication;
     },
+  ) => ApplyLocalContentUpdateResult | void;
+  cancelPendingPastedMediaAbsentFromContent?: (
+    screenId: string,
+    content: string,
   ) => void;
   canEditDesign: boolean;
   getCanvasClipboardEntries: () => CanvasLayerClipboardEntry[];
@@ -101,6 +106,7 @@ export function runPasteToReplace(
   {
     activeFile,
     applyLocalContentUpdate,
+    cancelPendingPastedMediaAbsentFromContent,
     canEditDesign,
     getCanvasClipboardEntries,
     getFreshActiveContent,
@@ -126,8 +132,10 @@ export function runPasteToReplace(
     ? undefined
     : portableStyleSnapshotForPasteTarget(entries[0]!, activeFile.id);
   if (styleSnapshot === null) {
-    toast.error(t("designEditor.toasts.layerMoveFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
     });
     return;
   }
@@ -150,8 +158,10 @@ export function runPasteToReplace(
       !livePosition ||
       (getPreparedCloneVisualOffset !== undefined && visualOffset === null)
     ) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
@@ -173,8 +183,10 @@ export function runPasteToReplace(
     );
     const html = prepared?.htmlFragments[0];
     if (!prepared || !html) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       return;
     }
@@ -205,8 +217,10 @@ export function runPasteToReplace(
     node.selectors.includes(targetSelector),
   );
   const failed = () =>
-    toast.error(t("designEditor.toasts.pasteReplaceFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.pasteReplaceFailed"),
+      timeout: 4000,
     });
   if (!selectedNode) {
     failed();
@@ -304,15 +318,24 @@ export function runPasteToReplace(
     { source: insertedProjection.source },
   );
   if (removal.result.status !== "applied") {
-    toast.error(
-      codeLayerPatchMessage(
+    toast.add({
+      type: "error",
+      title: codeLayerPatchMessage(
         removal.result.message,
         t("designEditor.toasts.layerMoveFailed"),
         t,
       ),
-    );
+    });
     return;
   }
-  applyLocalContentUpdate(removal.content, { forcePreviewFullDocument: true });
+  const publication = applyLocalContentUpdate(removal.content, {
+    forcePreviewFullDocument: true,
+  });
+  if (publication?.status === "accepted") {
+    cancelPendingPastedMediaAbsentFromContent?.(
+      activeFile.id,
+      publication.content,
+    );
+  }
   selectInsertedLayers(activeFile.id, removal.content, inserted.rootNodeIds);
 }

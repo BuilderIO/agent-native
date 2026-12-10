@@ -18,6 +18,7 @@ import {
 import { getConfiguredAppBasePath } from "./app-base-path.js";
 import { captureError } from "./capture-error.js";
 import { createCsrfMiddleware } from "./csrf.js";
+import { loadFrameworkDefaultPlugin } from "./default-plugin-loader.js";
 import { getDisabledDefaultPlugins } from "./default-plugins.js";
 import { installDevDatabaseCloseHook } from "./dev-database-lifecycle.js";
 import { PUBLIC_PATHNAME_CONTEXT_KEY } from "./framework-request-context.js";
@@ -31,18 +32,26 @@ import {
   installHttpResponseTelemetryHooks,
   recordFrameworkReadyWait,
 } from "./http-response-telemetry.js";
+import { installNetlifyActivityMarkHook } from "./netlify-activity-mark.js";
+import { PublicServerError } from "./public-server-error.js";
 import {
   getRequestContext,
   markRequestBoundaryInstalled,
   runWithRequestContext,
 } from "./request-context.js";
+import { createRequestMemo } from "./request-memo.js";
 
 const BOOTSTRAPPED = new WeakSet<object>();
 const IN_BOOTSTRAP = new WeakSet<object>();
 const FRAMEWORK_PREFIX = "/_agent-native";
+export const BUILDER_SIGNUP_EXPERIMENT_PATH = `${FRAMEWORK_PREFIX}/auth/builder-signup-experiment`;
 const WELL_KNOWN_PREFIX = "/.well-known";
 const APP_SHIM_KEY = "_agentNativeH3Shim";
 const BOOTSTRAP_PROMISE_KEY = "_agentNativeBootstrapPromise";
+const eventNitroApps = new WeakMap<
+  H3Event,
+  { [BOOTSTRAP_PROMISE_KEY]?: Promise<unknown> }
+>();
 const PLUGIN_READY_KEY = "_agentNativePluginReadyPromise";
 const PLUGIN_READY_PLACEHOLDERS_KEY = "_agentNativePluginReadyPlaceholders";
 const PLUGIN_FAILED_KEY = "_agentNativePluginInitFailures";
@@ -52,6 +61,8 @@ const MIDDLEWARE_DISPATCHER_PATCHED_KEY =
   "_agentNativeMiddlewareDispatcherPatched";
 const REQUEST_CONTEXT_BOUNDARY_KEY = "_agentNativeRequestContextBoundary";
 const RETIRED_PATH_CONTEXT_KEY = "_frameworkRetiredPathname";
+const ROUTE_MIDDLEWARE_BATCH_SIZE = 64;
+const routeMiddlewareBatches = new WeakMap<Function, MountedMiddleware[]>();
 
 const CANONICAL_AUTH_EARLY_PATHS = [
   "/",
@@ -157,6 +168,10 @@ export { getPublicFrameworkPathname } from "./framework-request-context.js";
 export interface H3AppShim {
   use(path: string, handler: EventHandler): void;
   use(handler: EventHandler): void;
+  /** Register many mounted routes behind one middleware layer, in order. */
+  useGroup?(
+    entries: ReadonlyArray<{ path: string; handler: EventHandler }>,
+  ): void;
 }
 
 export function markDefaultPluginProvided(nitroApp: any, stem: string): void {
@@ -190,6 +205,7 @@ export function getH3App(nitroApp: any): H3AppShim {
   installHttpResponseTelemetryHooks(nitroApp);
   installDevConnectionCloseHook(nitroApp);
   installDevDatabaseCloseHook(nitroApp);
+  installNetlifyActivityMarkHook(nitroApp);
 
   const cached = nitroApp[APP_SHIM_KEY] as H3AppShim | undefined;
   if (cached) return cached;
@@ -202,6 +218,9 @@ export function getH3App(nitroApp: any): H3AppShim {
         throw new Error("getH3App.use: handler must be a function");
       }
       registerMiddleware(nitroApp, path, handler);
+    },
+    useGroup(entries) {
+      registerMiddlewareGroup(nitroApp, entries);
     },
   };
 
@@ -253,6 +272,7 @@ export function getH3App(nitroApp: any): H3AppShim {
     registerRequestContextBoundary(nitroApp);
 
     nitroApp.hooks?.hook?.("request", async (event: H3Event) => {
+      eventNitroApps.set(event, nitroApp);
       keepRequestOpenForPluginInit(nitroApp, event);
       translatePublicFrameworkRequest(event);
       const reqPath = event.url?.pathname ?? "";
@@ -301,6 +321,7 @@ function registerRequestContextBoundary(nitroApp: any): void {
   if (h3[REQUEST_CONTEXT_BOUNDARY_KEY]) return;
 
   const middleware = (event: H3Event, next: () => unknown) => {
+    eventNitroApps.set(event, nitroApp);
     translatePublicFrameworkRequest(event);
     if ((event as any).context?.[RETIRED_PATH_CONTEXT_KEY] !== undefined) {
       setResponseStatus(event, 404);
@@ -319,10 +340,12 @@ function registerRequestContextBoundary(nitroApp: any): void {
             ? {}
             : { isSyntheticTraffic: syntheticTraffic }),
           trackingScope,
+          requestMemo: createRequestMemo(),
         }
       : {
           isSyntheticTraffic: syntheticTraffic,
           trackingScope,
+          requestMemo: createRequestMemo(),
         };
     return runWithRequestDbPoolScope(hasCloudflareRuntime(), event.req, () =>
       runWithRequestContext(requestContext, () => next()),
@@ -399,6 +422,35 @@ export async function awaitBootstrap(nitroApp: any): Promise<void> {
   if (promise) await promise;
 }
 
+/**
+ * Request-scoped bootstrap wait. Unlike awaitBootstrap, it does not return early
+ * while bootstrap is running: requests dispatched during bootstrap are not part
+ * of it, so waiting cannot deadlock, and skipping the wait is the bug.
+ */
+export async function awaitFrameworkBootstrapForEvent(
+  event: H3Event,
+): Promise<void> {
+  const promise = eventNitroApps.get(event)?.[BOOTSTRAP_PROMISE_KEY];
+  if (promise) await awaitFrameworkReadyWithinDeadline(promise);
+}
+
+export async function awaitFrameworkReadyWithinDeadline(
+  promise: Promise<unknown>,
+): Promise<void> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const ready = await Promise.race([
+      promise.then(() => true),
+      new Promise<false>((resolve) => {
+        timer = setTimeout(() => resolve(false), frameworkReadyDeadlineMs());
+      }),
+    ]);
+    if (!ready) throw new Error("Framework routes did not become ready");
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 async function awaitFrameworkRoutesReadyForRequest(
   nitroApp: any,
   reqPath: string,
@@ -417,11 +469,16 @@ async function awaitFrameworkRoutesReadyForRequest(
         const earlyPaths = nitroApp[EARLY_FRAMEWORK_PATHS_KEY] as
           | Set<string>
           | undefined;
+        const isBuilderSignupPath = Boolean(
+          resolveMountMatch(reqPath, BUILDER_SIGNUP_EXPERIMENT_PATH),
+        );
         const canDispatchBeforeBootstrap = Boolean(
           earlyPaths?.size &&
-          Array.from(earlyPaths).some((path) =>
-            resolveMountMatch(reqPath, path),
-          ),
+          (isBuilderSignupPath
+            ? earlyPaths.has(BUILDER_SIGNUP_EXPERIMENT_PATH)
+            : Array.from(earlyPaths).some((path) =>
+                resolveMountMatch(reqPath, path),
+              )),
         );
         if (bootstrapPromise && !canDispatchBeforeBootstrap) {
           await bootstrapPromise;
@@ -636,12 +693,9 @@ export async function awaitPluginsReady(
   }
 }
 
-function registerMiddleware(
-  nitroApp: any,
-  path: string,
-  handler: EventHandler,
-  options: { prepend?: boolean } = {},
-) {
+type MountedMiddleware = (event: H3Event, next: () => any) => Promise<any>;
+
+function requireH3Middleware(nitroApp: any): any[] {
   const h3 = nitroApp.h3;
   if (!h3 || !Array.isArray(h3["~middleware"])) {
     throw new Error(
@@ -649,8 +703,76 @@ function registerMiddleware(
         "Make sure you're calling getH3App() from inside a Nitro plugin.",
     );
   }
+  return h3["~middleware"];
+}
 
-  const middleware = async (event: H3Event, next: () => any) => {
+function registerMiddleware(
+  nitroApp: any,
+  path: string,
+  handler: EventHandler,
+  options: { prepend?: boolean } = {},
+) {
+  const chain = requireH3Middleware(nitroApp);
+  const middleware = createMountedMiddleware(path, handler);
+  if (options.prepend) {
+    chain.unshift(middleware);
+  } else if (path) {
+    const last = chain[chain.length - 1] as Function | undefined;
+    const existing = last && routeMiddlewareBatches.get(last);
+    if (existing && existing.length < ROUTE_MIDDLEWARE_BATCH_SIZE) {
+      existing.push(middleware);
+      return;
+    }
+    const batch: MountedMiddleware[] = [middleware];
+    const dispatch = (event: H3Event, next: () => any) => {
+      const run = (index: number): any =>
+        index === batch.length
+          ? Promise.resolve().then(next)
+          : batch[index](event, () => run(index + 1));
+      return run(0);
+    };
+    routeMiddlewareBatches.set(dispatch, batch);
+    chain.push(dispatch);
+  } else {
+    chain.push(middleware);
+  }
+}
+
+/**
+ * Many routes behind one layer. h3 walks its chain by recursive `next()`
+ * calls, so a request that matches none of N separately registered routes
+ * nests N calls deep; with one layer per action (hundreds of them) that
+ * overflows the stack in dev. The group tries its routes in a loop instead,
+ * in registration order, with the same matching and fall-through behaviour.
+ */
+function registerMiddlewareGroup(
+  nitroApp: any,
+  entries: ReadonlyArray<{ path: string; handler: EventHandler }>,
+) {
+  if (entries.length === 0) return;
+  const chain = requireH3Middleware(nitroApp);
+  const members = entries.map((entry) =>
+    createMountedMiddleware(entry.path, entry.handler),
+  );
+  chain.push(async (event: H3Event, next: () => any) => {
+    for (const member of members) {
+      let passedThrough = false;
+      const result = await member(event, () => {
+        passedThrough = true;
+        return undefined;
+      });
+      // Like h3, an undefined result means "not handled here": keep going.
+      if (!passedThrough && result !== undefined) return result;
+    }
+    return next();
+  });
+}
+
+function createMountedMiddleware(
+  path: string,
+  handler: EventHandler,
+): MountedMiddleware {
+  return async (event: H3Event, next: () => any) => {
     let originalPathname: string | undefined;
     let originalEventPath: string | undefined;
     let hadEventPath = false;
@@ -720,12 +842,13 @@ function registerMiddleware(
     } catch (err) {
       const reqPath = originalPathname ?? event.url?.pathname ?? "";
       const e = err as any;
-      const status =
+      const declaredStatus =
         typeof e?.statusCode === "number"
           ? e.statusCode
           : typeof e?.status === "number"
             ? e.status
-            : 500;
+            : undefined;
+      const status = declaredStatus ?? 500;
       if (isClientAbortError(err, event)) {
         debugClientAbort({ method: event.method, route: reqPath, error: err });
         return undefined;
@@ -752,12 +875,30 @@ function registerMiddleware(
       }
       try {
         setResponseStatus(event, status);
+        if (declaredStatus !== undefined && e?.unhandled !== true) {
+          const headers = new Headers(e?.headers);
+          const retryAfter = headers.get("retry-after");
+          if ((status === 429 || status === 503) && retryAfter) {
+            setResponseHeader(event, "retry-after", retryAfter);
+          }
+          const authenticate = headers.get("www-authenticate");
+          if (status === 401 && authenticate) {
+            setResponseHeader(event, "www-authenticate", authenticate);
+          }
+        }
         setResponseHeader(event, "content-type", "application/json");
       } catch {
         // Response already sent — best effort.
       }
       return {
-        error: e?.message || "Internal server error",
+        error:
+          e?.unhandled === true
+            ? "Internal server error"
+            : err instanceof PublicServerError
+              ? err.publicMessage
+              : declaredStatus !== undefined && status < 500
+                ? e?.message || "Internal server error"
+                : "Internal server error",
         // Clients name a failure by its code (no model connected, run slot
         // busy); a bare HTTP status reaches them as an unnamed "forbidden".
         ...(typeof e?.data?.code === "string" ? { code: e.data.code } : {}),
@@ -771,12 +912,6 @@ function registerMiddleware(
       restoreOriginalPath();
     }
   };
-
-  if (options.prepend) {
-    h3["~middleware"].unshift(middleware);
-  } else {
-    h3["~middleware"].push(middleware);
-  }
 }
 
 async function bootstrapDefaultPlugins(nitroApp: any): Promise<void> {
@@ -794,33 +929,6 @@ async function bootstrapDefaultPlugins(nitroApp: any): Promise<void> {
     const missing = undiscovered.filter((stem) => !disabled.includes(stem));
     const refused = undiscovered.filter((stem) => disabled.includes(stem));
     if (missing.length === 0) return;
-
-    const serverModule = await import("./index.js");
-    const terminalModule = await import("../terminal/terminal-plugin.js");
-    const integrationsModule = await import("../integrations/plugin.js");
-    const contextXrayModule = await import("../agent/context-xray/plugin.js");
-    const observationalMemoryModule =
-      await import("../agent/observational-memory/plugin.js");
-    const orgModule = await import("../org/plugin.js");
-    const onboardingModule = await import("../onboarding/plugin.js");
-
-    const frameworkImpls: Record<
-      string,
-      ((nitroApp: any) => void | Promise<void>) | undefined
-    > = {
-      "agent-chat": (serverModule as any).defaultAgentChatPlugin,
-      auth: (serverModule as any).defaultAuthPlugin,
-      "context-xray": (contextXrayModule as any).defaultContextXrayPlugin,
-      "core-routes": (serverModule as any).defaultCoreRoutesPlugin,
-      integrations: (integrationsModule as any).defaultIntegrationsPlugin,
-      "observational-memory": (observationalMemoryModule as any)
-        .defaultObservationalMemoryPlugin,
-      onboarding: (onboardingModule as any).defaultOnboardingPlugin,
-      org: (orgModule as any).defaultOrgPlugin,
-      resources: (serverModule as any).defaultResourcesPlugin,
-      sentry: (serverModule as any).defaultSentryPlugin,
-      terminal: (terminalModule as any).defaultTerminalPlugin,
-    };
 
     let workspaceImpls: Record<
       string,
@@ -875,7 +983,8 @@ async function bootstrapDefaultPlugins(nitroApp: any): Promise<void> {
       );
 
     for (const stem of missing) {
-      const impl = workspaceImpls[stem] ?? frameworkImpls[stem];
+      const impl =
+        workspaceImpls[stem] ?? (await loadFrameworkDefaultPlugin(stem));
       if (typeof impl === "function") {
         try {
           await impl(nitroApp);

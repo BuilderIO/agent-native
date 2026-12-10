@@ -1,13 +1,22 @@
 import type { IconValue } from "@agent-native/core/icons";
 
+import type { AgentLevel } from "./agent-level";
 import type { BlocksFieldIdentity } from "./blocks-field-identity";
+import type { BuilderBodyDiff } from "./builder-body-diff";
+import type { GitHubPullRequestsProblemCode } from "./github-pull-requests";
+import type {
+  GitHubSourceProblemCode,
+  GitHubSourceSkipReason,
+} from "./github-source";
 import type { NfmFidelityReport } from "./nfm";
 import type {
+  DocumentPropertyOption,
   DocumentPropertyOptions,
   DocumentPropertyType,
   DocumentPropertyValue,
   DocumentPropertyVisibility,
 } from "./properties";
+import type { TableCollectionSeed } from "./table-collection-seed";
 
 export type DocumentAccessRole =
   | "owner"
@@ -34,6 +43,11 @@ export interface Document {
   position: number;
   isFavorite: boolean;
   hideFromSearch: boolean;
+  /** A person has set agents to Can comment or Can view on this page. */
+  agentTextLocked?: boolean;
+  /** What agents can do on this page. */
+  agentLevel?: AgentLevel;
+  fullWidth?: boolean;
   notionPageId?: string | null;
   notionPageUrl?: string | null;
   visibility?: "private" | "org" | "public";
@@ -52,17 +66,23 @@ export interface Document {
   databaseMembership?: ContentDatabaseMembership;
   bodyHydration?: ContentDocumentBodyHydration;
   contextPath?: ContentContextPathEntry[];
+  parentNotShared?: boolean;
   createdAt: string;
   updatedAt: string;
   revision?: string;
   bodyRevision?: number;
   collabContentRevision?: string | null;
+  /**
+   * How the page's body is written. On `live_copy` the server derives it from
+   * the collab doc, so the browser sends the body only as collab updates.
+   */
+  writePath?: "live_copy" | "legacy";
   contentHash?: string;
   contentFidelity?: NfmFidelityReport;
 }
 
 export interface DocumentSourceInfo {
-  mode: "database" | "local-files";
+  mode: "database" | "local-files" | "github";
   kind?: "file" | "folder" | (string & {});
   path?: string;
   absolutePath?: string;
@@ -73,6 +93,8 @@ export interface DocumentSourceInfo {
   contentType?: string;
   sizeBytes?: number;
   updatedAt?: string;
+  /** For GitHub-linked pages, the file on GitHub. */
+  url?: string;
 }
 
 export type SyncState = "idle" | "linked" | "syncing" | "error" | "conflict";
@@ -146,7 +168,9 @@ export interface DocumentUpdateRequest {
   editorSessionId?: string;
   editorEditGeneration?: number;
   editorSnapshotTitle?: string;
+  editorSnapshotTitleBase?: string;
   editorSnapshotContent?: string;
+  editorBlockIds?: { shape: string; idsByPath: Record<string, string> };
   description?: string;
   icon?: IconValue | string | null;
   isFavorite?: boolean;
@@ -154,9 +178,35 @@ export interface DocumentUpdateRequest {
   loadedContentWasEmpty?: boolean;
 }
 
+/**
+ * The body part of a browser save on a page whose body is its live copy. The
+ * body was not written: the editor's updates reach the live copy over collab.
+ * `matchesLiveCopy` says whether every submitted, authored and snapshot body
+ * equals the body derived from the live copy at `collabVersion`.
+ */
+export interface LiveCopyBodySave {
+  status: "live_copy";
+  matchesLiveCopy: boolean;
+  bodyRevision: number;
+  collabVersion: number;
+}
+
+/**
+ * What a browser save's body came to when another writer had changed the page
+ * since the body was typed: merged in, or set aside where both changed the
+ * same block, the page keeping the other writer's version and History
+ * keeping the save's body as `displacedCheckpointId`.
+ */
+export interface DocumentBodyIntentOutcome {
+  status: "applied" | "displaced-preserved";
+  displacedCheckpointId?: string | undefined;
+}
+
 export interface DocumentUpdateResponse extends Document {
   urlPath: string;
   softDeletedDatabaseIds: string[];
+  bodySave?: LiveCopyBodySave;
+  bodyIntentOutcome?: DocumentBodyIntentOutcome;
 }
 
 export interface DocumentMoveRequest {
@@ -178,6 +228,12 @@ export interface ContentNavigationPathEntry {
   databaseId: string | null;
   databaseDocumentId: string | null;
   isFavorite: boolean;
+  canMove?: boolean;
+  /**
+   * Whether the Files tree draws children under this page, by the rule its
+   * own navigation row follows. Absent outside a Files database.
+   */
+  hasChildren?: boolean;
   visibility?: "private" | "org" | "public";
   accessRole?: DocumentAccessRole;
   canView?: boolean;
@@ -271,7 +327,8 @@ export interface DocumentPropertyDefinition {
 export type DocumentPropertySystemRole =
   | "files_kind"
   | "files_parent"
-  | "files_source";
+  | "files_source"
+  | "builder_status";
 
 /** A linked row of a relation property, resolved for the current viewer. */
 export interface DocumentPropertyRelationTarget {
@@ -287,6 +344,7 @@ export interface DocumentProperty {
   definition: DocumentPropertyDefinition;
   value: DocumentPropertyValue;
   editable: boolean;
+  sourceWriteback?: boolean;
   blocksField?: BlocksFieldIdentity;
   /**
    * Relation properties only: the linked rows this viewer may see, in value
@@ -294,6 +352,46 @@ export interface DocumentProperty {
    * trashed — deliberately indistinguishable).
    */
   relationTargets?: DocumentPropertyRelationTarget[];
+  subItems?: DocumentPropertyRelationTarget[];
+  subItemParentInTrash?: { parentId: string; nearestAncestorId: string | null };
+  dependencyLinksInTrash?: string[];
+  /**
+   * Builder status only: the statuses this viewer can give the page's Builder
+   * entry. Absent while the status is read-only.
+   */
+  builderStatusChoices?: BuilderEntryStatusChoice[];
+}
+
+/**
+ * A status that can be picked for a Builder entry from Content. Unpublished
+ * changes can be picked only while Builder reports it, to clear a staged change.
+ */
+export type BuilderEntryStatusPick =
+  | "published"
+  | "draft"
+  | "unpublished_changes";
+
+export interface BuilderEntryStatusChoice {
+  status: BuilderEntryStatusPick;
+  /**
+   * False for Published while Builder's editor holds changes Content can't
+   * see, and for Unpublished changes while Builder doesn't report them.
+   */
+  available: boolean;
+}
+
+export interface SetBuilderEntryStatusRequest {
+  databaseId: string;
+  documentId: string;
+  status: BuilderEntryStatusPick;
+  sourceId?: string;
+}
+
+export interface SetBuilderEntryStatusResponse {
+  documentId: string;
+  sourceId: string;
+  /** The publish or unpublish now waiting for review and push, if any. */
+  stagedPublicationTransition: BuilderCmsPublicationTransitionIntent | null;
 }
 
 export interface DocumentPropertiesResponse {
@@ -301,7 +399,16 @@ export interface DocumentPropertiesResponse {
   databaseId: string | null;
   canEditValues?: boolean;
   canManageSchema?: boolean;
+  /** Full access to the collection: column rules, such as a tab's freeze, are theirs to set. */
+  canManageColumnRules?: boolean;
+  canAddProperties?: boolean;
+  addablePropertyTypes?: DocumentPropertyType[];
   properties: DocumentProperty[];
+}
+
+export interface ConfigureDocumentPropertyResponse extends DocumentPropertiesResponse {
+  /** The property the request created or updated. */
+  propertyId: string;
 }
 
 export interface ConfigureDocumentPropertyRequest {
@@ -310,6 +417,9 @@ export interface ConfigureDocumentPropertyRequest {
   databaseId: string;
   name: string;
   type: DocumentPropertyType;
+  expectedType?: DocumentPropertyType;
+  expectedOptions?: Array<Pick<DocumentPropertyOption, "id" | "name">>;
+  expectedName?: string;
   description?: string;
   icon?: IconValue | null;
   visibility?: DocumentPropertyVisibility;
@@ -323,11 +433,16 @@ export interface SetDocumentPropertyRequest {
   propertyId: string;
   value: DocumentPropertyValue;
   expectedBlocksFieldRevision?: number;
+  expectedGeneration?: number;
   /**
    * Client-only hint: titles for relation IDs, shown until the server's
    * resolved targets arrive. The action ignores it.
    */
   relationTargets?: DocumentPropertyRelationTarget[];
+}
+
+export interface SetDocumentPropertyResponse extends DocumentPropertiesResponse {
+  generation?: number;
 }
 
 export interface DuplicateDocumentPropertyRequest {
@@ -371,19 +486,31 @@ export interface ContentDatabaseSort {
   direction: ContentDatabaseSortDirection;
 }
 
+export const CONTENT_DATABASE_FILTER_OPERATORS = [
+  "contains",
+  "does_not_contain",
+  "starts_with",
+  "ends_with",
+  "equals",
+  "does_not_equal",
+  "greater_than",
+  "less_than",
+  "greater_than_or_equal",
+  "less_than_or_equal",
+  "before",
+  "after",
+  "on_or_before",
+  "on_or_after",
+  "between",
+  "is_within",
+  "is_checked",
+  "is_unchecked",
+  "is_empty",
+  "is_not_empty",
+] as const;
+
 export type ContentDatabaseFilterOperator =
-  | "contains"
-  | "equals"
-  | "does_not_equal"
-  | "greater_than"
-  | "less_than"
-  | "before"
-  | "after"
-  | "between"
-  | "is_checked"
-  | "is_unchecked"
-  | "is_empty"
-  | "is_not_empty";
+  (typeof CONTENT_DATABASE_FILTER_OPERATORS)[number];
 
 export interface ContentDatabaseFilter {
   key: "name" | (string & {});
@@ -392,6 +519,8 @@ export interface ContentDatabaseFilter {
   value: string;
   filterGroupId?: string;
   parentFilterGroupId?: string;
+  filterGroupMode?: ContentDatabaseFilterMode;
+  parentFilterGroupMode?: ContentDatabaseFilterMode;
 }
 
 export interface ContentDatabaseTableQuery {
@@ -440,6 +569,29 @@ export interface ContentDatabaseFormQuestion {
   required: boolean;
 }
 
+export type ContentDatabaseItemLeadingKind =
+  | "none"
+  | "page_icon"
+  | "checkbox"
+  | "status";
+export type ContentDatabaseItemTitleWeight = "regular" | "medium" | "bold";
+/** What line 2 shows: a property, or the first lines of each row's page. */
+export type ContentDatabaseItemLine2Source = "property" | "page";
+
+/** Which property fills each part of a list row. */
+export interface ContentDatabaseItemLayout {
+  leading: { kind: ContentDatabaseItemLeadingKind; propertyId: string | null };
+  titleWeight: ContentDatabaseItemTitleWeight;
+  /** A saved layout leaves `source` out when line 2 shows a property. */
+  line2: {
+    source?: ContentDatabaseItemLine2Source;
+    propertyId: string | null;
+    lines: 1 | 2 | 3;
+  };
+  line3: string[];
+  trailing: string[];
+}
+
 export interface ContentDatabaseView {
   id: string;
   name: string;
@@ -457,6 +609,8 @@ export interface ContentDatabaseView {
   tableColumnOrderIds?: string[];
   collapsedGroupIds?: string[];
   hideEmptyGroups?: boolean;
+  nestSubItems?: boolean;
+  collapsedSubItemIds?: string[];
   calculations?: Record<string, ContentDatabaseColumnCalculation>;
   wrapCells?: boolean;
   columnWrapOverrides?: Record<string, boolean>;
@@ -464,6 +618,8 @@ export interface ContentDatabaseView {
   rowDensity?: ContentDatabaseRowDensity;
   openPagesIn?: ContentDatabaseOpenPagesIn;
   formQuestions?: ContentDatabaseFormQuestion[];
+  /** List rows only. Null or absent keeps the default rows. */
+  itemLayout?: ContentDatabaseItemLayout | null;
 }
 
 export interface ContentDatabaseViewConfig {
@@ -579,10 +735,70 @@ export interface ContentDatabaseItem {
   properties: DocumentProperty[];
   workspaceFilesDatabaseId?: string | null;
   bodyHydration?: ContentDatabaseBodyHydration;
+  /**
+   * The first lines of the row's page as plain text. List reads include it
+   * only when a List view of the collection shows page text in line 2.
+   */
+  excerpt?: string;
   sourceRecord?: ContentDatabaseSourceRow;
   canonicalKey?: string | null;
   sourceOverlays?: ContentDatabaseSourceOverlay[];
   rowRevision?: string;
+  /**
+   * Generation of each property, by property ID. It goes up on every change,
+   * A to B to A included; compare for equality only. Pass it back as
+   * expectedPropertyGenerations to write only while the value is unchanged.
+   */
+  propertyGenerations?: Record<string, number>;
+  /**
+   * Change ID of each property's current value, by property ID: it changes
+   * only when that value is written anew, so it identifies one change. Null
+   * when the property has no stored value. Not for guarding writes; use
+   * propertyGenerations for that.
+   */
+  propertyChangeIds?: Record<string, number | null>;
+  /** Open Comment threads on this row, when it has any the viewer can read. */
+  comments?: ContentDatabaseItemComments;
+}
+
+/**
+ * One row's value for one Property in a compact Collection read. The
+ * Property's definition is the read's top-level `properties` entry with this
+ * `propertyId`: a select's options can run to hundreds of kilobytes, so they
+ * go once per read, not once per row.
+ */
+export type ContentDatabaseItemPropertyValue = Omit<
+  DocumentProperty,
+  "definition"
+> & { propertyId: string };
+
+/** A row in a compact Collection read; see `ContentDatabaseItemPropertyValue`. */
+export type ContentDatabaseCompactItem = Omit<
+  ContentDatabaseItem,
+  "properties"
+> & { properties: ContentDatabaseItemPropertyValue[] };
+
+/**
+ * A row as a Collection read sends it. Content's own frontend, and callers
+ * that pass `compactRows`, get compact rows; every other caller gets rows that
+ * carry their definitions.
+ */
+export type ContentDatabaseItemPayload =
+  | ContentDatabaseItem
+  | ContentDatabaseCompactItem;
+
+export interface ContentDatabaseItemComments {
+  /** Open threads on the row's Page, whatever each one targets. */
+  open: number;
+  /** Open threads on each Property, keyed by Property ID. */
+  properties: Record<
+    string,
+    {
+      open: number;
+      /** The most recently started open thread on that Property. */
+      latestThreadId: string;
+    }
+  >;
 }
 
 export interface ContentDatabaseMutationTarget {
@@ -604,6 +820,8 @@ export interface ContentDatabaseMutationContract {
     type: DocumentPropertyType;
     writable: boolean;
     sourceManaged: boolean;
+    /** Set on properties Content maintains itself, such as the Builder status. */
+    systemRole: string | null;
     acceptedShape: string | null;
     options: DocumentPropertyOptions;
   }>;
@@ -627,12 +845,23 @@ export interface ContentDatabaseRowMutationReceipt {
     result: "applied" | "replayed";
     payloadDigest: string;
   };
+  replay?: ContentDatabaseReceiptReplay;
   revisions: { before: string | null; after: string };
   readback: {
     verified: true;
     title: string;
     propertyValues: Record<string, DocumentPropertyValue>;
+    /** Absent on receipts stored before property generations existed. */
+    propertyGenerations?: Record<string, number>;
+    /** Absent on receipts stored before change IDs existed. */
+    propertyChangeIds?: Record<string, number | null>;
   };
+}
+
+export interface ContentDatabaseReceiptReplay {
+  readback: "historical";
+  recordedAt: string;
+  freshRead: { action: "get-content-database"; databaseId: string };
 }
 
 export interface ContentDatabaseRowMutationResult {
@@ -650,6 +879,10 @@ export interface ContentDatabaseRowPatchReceipt {
     verified: true;
     title?: string;
     propertyValues: Record<string, DocumentPropertyValue>;
+    /** Absent on receipts stored before property generations existed. */
+    propertyGenerations?: Record<string, number>;
+    /** Absent on receipts stored before change IDs existed. */
+    propertyChangeIds?: Record<string, number | null>;
   };
 }
 
@@ -663,6 +896,7 @@ export interface ContentDatabaseRowPatchBatchResult {
       result: "applied" | "replayed";
       payloadDigest: string;
     };
+    replay?: ContentDatabaseReceiptReplay;
     counts: { requested: number; updated: number; unchanged: number };
     rows: ContentDatabaseRowPatchReceipt[];
   };
@@ -681,7 +915,9 @@ export type ContentDatabaseSourceType =
   | "builder-cms"
   | "local-table"
   | "notion-database"
-  | "local-folder";
+  | "local-folder"
+  | "github"
+  | "github-pull-requests";
 export type ContentDatabaseSourceTruthPolicy =
   | "database_primary"
   | "source_primary"
@@ -704,6 +940,18 @@ export type ContentDatabaseSourceWriteMode =
   | "publish_updates";
 export type BuilderCmsPublicationTransitionIntent = "publish" | "unpublish";
 export const BUILDER_CMS_SAFE_WRITE_MODEL = "agent-native-blog-article-test";
+export const BUILDER_CMS_BLOG_ARTICLE_MODEL = "blog-article";
+export const BUILDER_CMS_WRITABLE_MODELS: readonly string[] = [
+  BUILDER_CMS_SAFE_WRITE_MODEL,
+  BUILDER_CMS_BLOG_ARTICLE_MODEL,
+];
+export const BUILDER_CMS_WRITABLE_MODELS_LABEL =
+  BUILDER_CMS_WRITABLE_MODELS.join(" and ");
+export function isBuilderCmsWritableModel(model: unknown): boolean {
+  return (
+    typeof model === "string" && BUILDER_CMS_WRITABLE_MODELS.includes(model)
+  );
+}
 export type ContentDatabaseSourceChangeDirection = "incoming" | "outbound";
 export type ContentDatabaseSourceChangeState =
   | "proposed"
@@ -820,6 +1068,8 @@ export interface ContentDatabaseSourceBodyChange {
   proposedBlocksJson?: string | null;
   sidecarsJson?: string | null;
   warnings?: string[];
+  textOnly?: boolean;
+  currentEmpty?: true;
 }
 
 export interface ContentDatabaseSourceReviewEvent {
@@ -841,6 +1091,7 @@ export interface ContentDatabaseSourceExecution {
   idempotencyKey: string;
   summary: string;
   payload: Record<string, unknown>;
+  payloadUnavailable?: true;
   lastError: string | null;
   createdAt: string;
   updatedAt: string;
@@ -861,6 +1112,11 @@ export interface ContentDatabaseSourceChangeSet {
   riskLevel: ContentDatabaseSourceRiskLevel;
   riskReasons: string[];
   conflictState: ContentDatabaseSourceConflictState;
+  /**
+   * A publish or unpublish picked for this row's Builder entry. The review
+   * preselects it; the push still has to send it.
+   */
+  stagedPublicationTransition?: BuilderCmsPublicationTransitionIntent;
   reviewEvents: ContentDatabaseSourceReviewEvent[];
   executions: ContentDatabaseSourceExecution[];
   createdAt: string;
@@ -927,6 +1183,7 @@ export interface ContentDatabaseSource {
     readMode?: "fixture" | "builder-api" | (string & {}) | null;
     connectionId?: string | null;
     connectionLabel?: string | null;
+    builderSpacePublicKey?: string | null;
     truthPolicy?: ContentDatabaseSourceTruthPolicy;
     syncPolicy?: "manual" | "keep_in_sync";
     liveBridgeEnabled?: boolean;
@@ -936,9 +1193,11 @@ export interface ContentDatabaseSource {
     lastReadMatchedRowCount?: number;
     lastReadLimit?: number;
     lastReadFetchedEntryCount?: number;
+    lastReadCollectionCount?: number;
     lastReadPartial?: boolean;
     lastReadHasMore?: boolean;
     lastReadNextOffset?: number;
+    activeReadStartedAt?: string;
     lastReadSuspiciousEmpty?: boolean;
     sourceFetchState?: "idle" | "fetching" | "error";
     allowDraftWrites?: boolean;
@@ -946,6 +1205,8 @@ export interface ContentDatabaseSource {
     allowedWriteModes?: ContentDatabaseSourcePushMode[];
     builderModelFields?: BuilderCmsModelFieldSummary[];
     federation?: ContentDatabaseSourceFederation;
+    github?: ContentGitHubSourceStatus;
+    githubPullRequests?: ContentGitHubPullRequestsSourceStatus;
   };
   fields: ContentDatabaseSourceFieldMapping[];
   rows: ContentDatabaseSourceRow[];
@@ -955,6 +1216,63 @@ export interface ContentDatabaseSource {
     changeSets: "complete" | "page" | "omitted";
   };
   bodyHydration?: ContentDatabaseBodyHydrationSummary;
+}
+
+/** Where a GitHub folder link stands, for its status line and agents. */
+export interface ContentGitHubSourceStatus {
+  owner: string;
+  repo: string;
+  branch: string;
+  path: string;
+  folderUrl: string;
+  mode: "view_only";
+  /** The commit every row matches, once a sync has finished. */
+  syncedCommitSha: string | null;
+  syncedAt: string | null;
+  /** Last time Content asked GitHub whether the branch moved. */
+  checkedAt: string | null;
+  /** A newer commit that's partly applied; refresh again to finish it. */
+  pendingCommitSha: string | null;
+  progress: { done: number; total: number } | null;
+  files: number;
+  /** Up to 50 of the skipped files, with why each was skipped. */
+  skipped: Array<{ path: string; reason: GitHubSourceSkipReason }>;
+  /** How many files were skipped in all. */
+  skippedCount: number;
+  /** Images not shown yet because file storage isn't set up or failed. */
+  imagesWaiting: number;
+  /** Whether file storage is set up but couldn't save some of those images. */
+  imagesFailed: boolean;
+  /** Whether the last sync found file storage set up while images waited. */
+  storageReady: boolean;
+  problem: {
+    code: GitHubSourceProblemCode;
+    message: string;
+    at: string;
+  } | null;
+}
+
+/** Where a GitHub pull requests link stands, for the Sources panel and agents. */
+export interface ContentGitHubPullRequestsSourceStatus {
+  /** The GitHub search the rows follow, or null to keep only added ones. */
+  search: string | null;
+  /** The search on github.com. */
+  searchUrl: string | null;
+  /** Pull requests added by link, which stay after they merge or close. */
+  added: number;
+  mode: "view_only";
+  /** Last time Content asked GitHub. */
+  checkedAt: string | null;
+  /** Last time every row matched GitHub. */
+  syncedAt: string | null;
+  rows: number;
+  /** How many pull requests the search found in all. */
+  searchTotal: number | null;
+  problem: {
+    code: GitHubPullRequestsProblemCode;
+    message: string;
+    at: string;
+  } | null;
 }
 
 export interface ContentDatabaseSourceStatusResponse {
@@ -1045,10 +1363,39 @@ export interface ContentDatabaseResponse {
   };
 }
 
+/**
+ * A Collection read as sent, with rows in either shape (see
+ * `ContentDatabaseItemPayload`). `hydrateContentDatabaseResponse` attaches
+ * the definitions from `properties` to compact rows.
+ */
+export type ContentDatabaseResponsePayload = Omit<
+  ContentDatabaseResponse,
+  "items" | "createdItem" | "duplicatedItems"
+> & {
+  items: ContentDatabaseItemPayload[];
+  createdItem?: ContentDatabaseItemPayload;
+  duplicatedItems?: ContentDatabaseItemPayload[];
+};
+
 export type ContentDatabaseItemsPageResponse = Pick<
   ContentDatabaseResponse,
-  "items" | "source" | "sources" | "pagination" | "tableQueryMode"
+  | "items"
+  | "properties"
+  | "source"
+  | "sources"
+  | "pagination"
+  | "tableQueryMode"
 >;
+
+/**
+ * One page of rows as sent. A compact page carries the definitions its rows
+ * name in `properties`; a page whose rows carry their own has none.
+ */
+export type ContentDatabaseItemsPagePayload = Pick<
+  ContentDatabaseResponsePayload,
+  "items" | "source" | "sources" | "pagination" | "tableQueryMode"
+> &
+  Partial<Pick<ContentDatabaseResponsePayload, "properties">>;
 
 export type ContentDatabaseNavigationSort =
   | "custom"
@@ -1063,10 +1410,11 @@ export interface ContentDatabaseNavigationItem {
   parentId: string | null;
   title: string;
   icon: string | null;
-  type: "page" | "database";
+  type: "page" | "database" | "folder";
   hasChildren: boolean;
   spaceId: string | null;
   sourceKind: string | null;
+  canMove?: boolean;
   isFavorite: boolean;
   canEdit: boolean;
   canManage: boolean;
@@ -1092,13 +1440,23 @@ export interface ContentDatabaseNavigationPageResponse {
    * their own pages.
    */
   branchesTruncated?: boolean;
+  groups?: ContentDatabaseNavigationGroup[];
+  locatedGroupIds?: string[];
 }
 
 /** One Files navigation page on its own, without expanded folders. */
 export type ContentDatabaseNavigationPage = Omit<
   ContentDatabaseNavigationPageResponse,
-  "branches" | "branchesTruncated"
+  "branches" | "branchesTruncated" | "groups" | "locatedGroupIds"
 >;
+
+export interface ContentDatabaseNavigationGroup {
+  id: string;
+  label: string;
+  unset: boolean;
+  count: number;
+  page: ContentDatabaseNavigationPage;
+}
 
 export interface BuilderActionTiming {
   name: string;
@@ -1142,6 +1500,7 @@ export interface CreateInlineDatabaseRequest {
   description?: string;
   newDocumentId?: string;
   ownerBlockId?: string;
+  table?: TableCollectionSeed;
 }
 
 export interface CreateInlineDatabaseResponse {
@@ -1179,6 +1538,7 @@ export interface SubmitContentDatabaseFormRequest {
   content?: string;
   propertyEntries?: Array<{ property: string; value: unknown }>;
   propertyValues?: Record<string, unknown>;
+  idempotencyKey?: string;
 }
 
 export interface SubmitContentDatabaseFormResponse {
@@ -1199,6 +1559,8 @@ export interface DuplicateDatabaseItemRequest {
   title?: string;
 }
 
+export const DATABASE_ROW_BATCH_LIMIT = 100;
+
 export interface DatabaseItemsBatchRequest {
   databaseId?: string;
   documentId?: string;
@@ -1213,6 +1575,8 @@ export interface UpdateDatabaseItemsRequest extends DatabaseItemsBatchRequest {
 
 export interface UpdateDatabaseItemsResponse {
   databaseId: string;
+  /** The page backing the collection. */
+  databaseDocumentId: string;
   propertyId: string;
   updated: number;
   failed: number;
@@ -1220,7 +1584,9 @@ export interface UpdateDatabaseItemsResponse {
     itemId: string;
     documentId: string;
     success: boolean;
+    generation?: number;
     error?: string;
+    errorCode?: string;
   }>;
 }
 
@@ -1269,14 +1635,14 @@ export interface ContentDatabaseSourceAttachmentAck {
 }
 
 export type ContentDatabaseSourceAttachmentResult =
-  | ContentDatabaseResponse
+  | ContentDatabaseResponsePayload
   | ContentDatabaseSourceAttachmentAck;
 
 export interface BuilderCmsAttachPreviewResponse {
   databaseId: string;
   documentId: string;
   sourceTable: string;
-  base: ContentDatabaseResponse;
+  base: ContentDatabaseResponsePayload;
   items: ContentDatabaseItem[];
   fetchedAt: string;
   hasMore: boolean;
@@ -1339,6 +1705,17 @@ export interface ListContentDatabasesResponse {
   databases: ContentDatabaseSummary[];
   pagination: DocumentDiscoveryPagination;
   systemCollections?: ContentSystemCollectionSummary[];
+}
+
+export interface ContentDatabaseRowSearchResponse {
+  databaseId: string;
+  databaseDocumentId: string;
+  rowCreation: {
+    target: ContentDatabaseMutationTarget;
+    schemaRevision: string;
+  } | null;
+  rows: Array<{ documentId: string; title: string; icon: string | null }>;
+  pagination: DocumentDiscoveryPagination;
 }
 
 export interface TrashedContentDatabaseSummary {
@@ -1404,6 +1781,7 @@ export interface RefreshContentDatabaseSourceRequest {
   sourceId?: string;
   fullRefresh?: boolean;
   finishBuilderPagination?: boolean;
+  builderContinuationRetry?: boolean;
   expectedBuilderContinuationOffset?: number;
 }
 
@@ -1461,7 +1839,7 @@ export interface CancelPreparedBuilderSourceUpdateRequest {
   note?: string;
 }
 
-export interface CancelPreparedBuilderSourceUpdateResponse extends ContentDatabaseResponse {
+export interface CancelPreparedBuilderSourceUpdateResponse extends ContentDatabaseResponsePayload {
   cancellation: {
     sourceId: string;
     changeSetId: string;
@@ -1549,6 +1927,7 @@ export interface SetContentDatabaseSourceWriteModeRequest {
   databaseId?: string;
   documentId?: string;
   sourceId?: string;
+  expectedSourceTable?: string;
   liveWritesEnabled?: boolean;
   writeMode?: ContentDatabaseSourceWriteMode;
   allowPublicationTransitions?: boolean;
@@ -1611,12 +1990,78 @@ export interface StageBuilderSourceBulkUpdateResponse {
   review: ContentDatabaseSourceReviewPayload | null;
 }
 
-export type BuilderCmsWriteEffect =
-  | "autosave"
-  | "update_in_place"
-  | "create_draft"
-  | "publish"
-  | "unpublish";
+export const BUILDER_CMS_WRITE_EFFECTS = [
+  "autosave",
+  "save_draft",
+  "update_in_place",
+  "create_draft",
+  "publish",
+  "unpublish",
+] as const;
+
+/**
+ * `autosave` saves unpublished changes to a published entry; `save_draft`
+ * saves a draft entry. Neither changes what is live.
+ */
+export type BuilderCmsWriteEffect = (typeof BUILDER_CMS_WRITE_EFFECTS)[number];
+
+export function isBuilderCmsWriteEffect(
+  value: unknown,
+): value is BuilderCmsWriteEffect {
+  return (BUILDER_CMS_WRITE_EFFECTS as readonly unknown[]).includes(value);
+}
+
+export function builderEntryEditorUrl(entryId: string) {
+  return `https://builder.io/content/${encodeURIComponent(entryId)}`;
+}
+
+export type BuilderArticleAutosaveState =
+  | "idle"
+  | "saving"
+  | "saved"
+  | "waiting"
+  | "failed"
+  | "review";
+
+export type BuilderArticleAutosaveReason =
+  | "builder_editor_changes"
+  | "checking_last_save"
+  | "another_save_running"
+  | "builder_body_unread"
+  | "builder_body_unreadable"
+  | "published"
+  | "needs_review"
+  | "edit_conflict"
+  | "builder_changed"
+  | "save_failed"
+  | "unconfirmed_save";
+
+export interface BuilderArticleAutosaveStatus {
+  enabled: boolean;
+  state: BuilderArticleAutosaveState;
+  reason: BuilderArticleAutosaveReason | null;
+  error: string | null;
+  lastSavedAt: string | null;
+  due: boolean;
+  dueSoon: boolean;
+  canSave: boolean;
+}
+
+export interface BuilderArticleRowStatus {
+  documentId: string;
+  databaseId: string;
+  sourceId: string;
+  databaseItemId: string;
+  entryId: string | null;
+  builderUrl: string | null;
+  autosave: BuilderArticleAutosaveStatus | null;
+}
+
+export interface ListBuilderArticleAutosavesResponse {
+  databaseId: string | null;
+  sourceId: string | null;
+  rows: BuilderArticleRowStatus[];
+}
 
 export interface ContentDatabaseSourceReviewRowSummary {
   changeSetId: string;
@@ -1626,9 +2071,11 @@ export interface ContentDatabaseSourceReviewRowSummary {
   targetEntryId?: string | null;
   fieldChanges: ContentDatabaseSourceFieldChange[];
   bodyChange: ContentDatabaseSourceBodyChange | null;
+  bodyDiff?: BuilderBodyDiff | null;
   riskLevel: ContentDatabaseSourceRiskLevel;
   riskReasons: string[];
   conflictState: ContentDatabaseSourceConflictState;
+  stagedPublicationTransition?: BuilderCmsPublicationTransitionIntent;
   effect: BuilderCmsWriteEffect;
   execution: ContentDatabaseSourceExecution | null;
 }
@@ -1665,6 +2112,9 @@ export interface PreviewBuilderSourceReviewRequest {
   sourceId?: string;
   scope?: "selected" | "all";
   documentIds?: string[];
+  bodyComparison?: "text" | "blocks";
+  batchSize?: number;
+  quickStart?: boolean;
 }
 
 export interface PreviewBuilderSourceReviewResponse {
@@ -1672,6 +2122,11 @@ export interface PreviewBuilderSourceReviewResponse {
   sourceTable: string;
   changeSetIds: string[];
   review: ContentDatabaseSourceReviewPayload | null;
+  bodyComparison?: "text" | "blocks";
+  documentIds?: string[];
+  remainingDocumentIds?: string[];
+  blocksCheckDocumentIds?: string[];
+  timings?: BuilderActionTiming[];
 }
 
 export interface PrepareBuilderSourceReviewResponse {
@@ -1680,6 +2135,7 @@ export interface PrepareBuilderSourceReviewResponse {
     requestedChangeSetId: string;
     preparedChangeSetId: string;
   }>;
+  unchangedChangeSetIds?: string[];
   timings?: BuilderActionTiming[];
 }
 
@@ -1688,6 +2144,7 @@ export interface ProcessBuilderBodyHydrationRequest {
   documentId?: string;
   limit?: number;
   retryFailed?: boolean;
+  retryTerminal?: boolean;
 }
 
 export interface ProcessBuilderBodyHydrationResponse {

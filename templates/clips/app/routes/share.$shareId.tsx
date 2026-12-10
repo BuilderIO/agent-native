@@ -1,14 +1,11 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
 import {
   agentNativePath,
+  appApiPath,
   appBasePath,
   appPath,
 } from "@agent-native/core/client/api-path";
-import {
-  useActionMutation,
-  useSession,
-  getBrowserTabId,
-} from "@agent-native/core/client/hooks";
+import { useSession, getBrowserTabId } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { buildSignInReturnHref } from "@agent-native/core/client/sign-in-return";
 import { usePersistentSidebarCollapsed } from "@agent-native/toolkit/app-shell";
@@ -21,7 +18,7 @@ import {
   isImageRecording,
   screenshotFileExtension,
 } from "@shared/recording-kind";
-import { isDefaultTitle } from "@shared/title-source";
+import { isDefaultTitle, shouldPollGeneratedTitle } from "@shared/title-source";
 import {
   IconAlertTriangle,
   IconDeviceDesktop,
@@ -40,10 +37,8 @@ import {
   useMemo,
   useRef,
   useState,
-  type FormEvent,
   type ReactNode,
 } from "react";
-import { createPortal } from "react-dom";
 import {
   type HeadersArgs,
   type LoaderFunctionArgs,
@@ -60,9 +55,11 @@ import { toast } from "sonner";
 
 import { CaptureInstallButton } from "@/components/capture-install-options";
 import { ClipsAvatar } from "@/components/clips-avatar";
+import { ClipsComposerContextProvider } from "@/components/ClipsComposerContext";
 import { PageBreadcrumb, PageHeader } from "@/components/library/page-header";
 import { RecordingContextSection } from "@/components/lookback/recording-context-panel";
 import { AccessPasswordPrompt } from "@/components/player/access-password-prompt";
+import { ChapterList } from "@/components/player/chapter-list";
 import { ClipAgentWebMcp } from "@/components/player/clip-agent-webmcp";
 import { ClipsShareTrigger } from "@/components/player/clips-share-trigger";
 import { CommentsPanel } from "@/components/player/comments-panel";
@@ -75,9 +72,9 @@ import {
   REACTION_EMOJIS,
   REACTION_NAMES,
 } from "@/components/player/reaction-emojis";
+import { RecordingAccessScreen } from "@/components/player/recording-access-screen";
 import { RecordingSidePanel } from "@/components/player/recording-side-panel";
 import { RecordingViewsBadge } from "@/components/player/recording-views-badge";
-import { RequestAccessDialog } from "@/components/player/request-access-dialog";
 import { ScreenshotStage } from "@/components/player/screenshot-stage";
 import { ShareRecordingPopover } from "@/components/player/share-dialog";
 import {
@@ -117,11 +114,11 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useCommentAccessToken } from "@/hooks/use-comment-access-refresh";
 import { usePlayerShortcuts } from "@/hooks/use-player-shortcuts";
 import { useSonnerLifecycleToast } from "@/hooks/use-sonner-lifecycle-toast";
 import { useViewTracking } from "@/hooks/use-view-tracking";
 import { withMediaVersion } from "@/lib/media-url";
-import { missingShareRetryDelayMs } from "@/lib/missing-share-retry";
 import { parsePlaybackSpeed } from "@/lib/playback-speed";
 import {
   readRecoverableRecordingBackupForServerId,
@@ -140,7 +137,10 @@ import { parseRedactions } from "@/lib/video-redactions";
 
 import { getDb, schema } from "../../server/db";
 import { resolvePlayerThumbnailUrl } from "../../server/lib/player-thumbnail-url";
-import { isRecordingExpired } from "../../server/lib/recording-page-access";
+import {
+  isRecordingExpired,
+  isRecordingTrashedForViewer,
+} from "../../server/lib/recording-page-access";
 import {
   buildAgentApiUrls,
   buildAgentDiscoveryPayload,
@@ -148,6 +148,7 @@ import {
   CLIP_AGENT_ACCESS_TOKEN_PREFIX,
   safeJsonForHtml,
 } from "../../shared/agent-context";
+import { recordingEmbedProvider } from "../../shared/embed-provider";
 import {
   isLoomEmbedBackedRecording,
   isLoomRecordingSource,
@@ -156,10 +157,6 @@ import {
   organizationLogoRoutePath,
   usesOrganizationLogoRoute,
 } from "../../shared/organization-logo.js";
-import {
-  CLIPS_ACCESS_REQUEST_TOKEN_PREFIX,
-  CLIPS_ACCESS_REQUEST_TOKEN_TTL_SECONDS,
-} from "../../shared/recording-link";
 import {
   buildShareContinuationQuery,
   readShareAttribution,
@@ -195,7 +192,6 @@ type SharePageLoaderData = {
   origin: string | null;
   shareUrl: string | null;
   accessDeniedStatus?: 401 | 403;
-  accessRequestToken?: string;
 };
 
 type SharePanel = "comments" | "transcript" | "agent";
@@ -236,34 +232,11 @@ function failureDetail(reason: string | null | undefined): string | null {
   return trimmed.length > 800 ? `${trimmed.slice(0, 800)}...` : trimmed;
 }
 
-function shouldShowGeneratedTitleSkeleton(
-  recording: { title: string | null | undefined; createdAt?: string | null },
-  transcriptStatus?: string,
-): boolean {
-  if (!isDefaultTitle(recording.title)) return false;
-  if (transcriptStatus === "failed") return false;
-
-  const createdAtMs = Date.parse(recording.createdAt ?? "");
-  if (
-    Number.isFinite(createdAtMs) &&
-    Date.now() - createdAtMs > 2 * 60 * 1000 &&
-    transcriptStatus !== "pending"
-  ) {
-    return false;
-  }
-
-  return true;
-}
-
 export async function loader({ params, url }: LoaderFunctionArgs) {
   const id = params.shareId;
   if (!id) return emptyLoaderData(url);
   const [
-    {
-      getRequestUserEmail,
-      signScopedAgentAccessToken,
-      verifyScopedAgentAccessToken,
-    },
+    { getRequestUserEmail, verifyScopedAgentAccessToken },
     { resolveAccess },
     { getRecordingAccessTokenResourceId },
   ] = await Promise.all([
@@ -308,11 +281,18 @@ export async function loader({ params, url }: LoaderFunctionArgs) {
           id,
           rec.password,
           rec.sharePasswordVersion,
+          rec.visibility,
         ),
       }).ok
     : false;
 
-  if (isRecordingExpired(rec.expiresAt)) {
+  if (
+    isRecordingExpired(rec.expiresAt) ||
+    isRecordingTrashedForViewer({
+      trashedAt: rec.trashedAt,
+      viewerIsOwner: false,
+    })
+  ) {
     return shareLoaderData(emptyLoaderData(url), hasAgentAccessToken);
   }
 
@@ -321,14 +301,7 @@ export async function loader({ params, url }: LoaderFunctionArgs) {
     const access = userEmail ? await resolveAccess("recording", id) : null;
     if (!access) {
       const status = userEmail ? 403 : 401;
-      const deniedData = emptyLoaderData(url, status);
-      deniedData.accessRequestToken = signScopedAgentAccessToken({
-        resourceKind: CLIPS_ACCESS_REQUEST_TOKEN_PREFIX,
-        resourceId: id,
-        ...(userEmail ? { viewerEmail: userEmail } : {}),
-        ttlSeconds: CLIPS_ACCESS_REQUEST_TOKEN_TTL_SECONDS,
-      });
-      return privateShareLoaderData(deniedData, status);
+      return privateShareLoaderData(emptyLoaderData(url, status), status);
     }
   }
 
@@ -366,10 +339,7 @@ export async function loader({ params, url }: LoaderFunctionArgs) {
     isLoomEmbedBacked: isLoomEmbedBackedRecording(rec),
   };
   const canExposeAnonymousAgentContext =
-    rec.visibility === "public" &&
-    !rec.password &&
-    !rec.archivedAt &&
-    !rec.trashedAt;
+    rec.visibility === "public" && !rec.password && !rec.archivedAt;
   return shareLoaderData(
     {
       recording,
@@ -617,20 +587,6 @@ export default function ShareRoute() {
   } = useSession();
   const homeHref = session ? appPath("/home") : appPath("/");
   const retriedUnavailableSessionRef = useRef(false);
-  const requestAccess = useActionMutation<
-    {
-      alreadyHasAccess: boolean;
-      alreadyRequested?: boolean;
-      message: string;
-      notifiedOwner: boolean;
-      ok: true;
-    },
-    {
-      accessRequestToken?: string;
-      recordingId: string;
-      requesterEmail?: string;
-    }
-  >("request-recording-access");
   const [accountGateIntent, setAccountGateIntent] =
     useState<AccountGateIntent | null>(null);
   const pendingAccountActionRef = useRef<PendingAccountAction | null>(null);
@@ -655,15 +611,6 @@ export default function ShareRoute() {
     });
   }, [setSidePanelCollapsed]);
   const [downloading, setDownloading] = useState(false);
-  const [accessRequestSent, setAccessRequestSent] = useState(false);
-  const [accessRequestError, setAccessRequestError] = useState<string | null>(
-    null,
-  );
-  const [requestAccessDialogOpen, setRequestAccessDialogOpen] = useState(false);
-  const [requesterEmail, setRequesterEmail] = useState("");
-  const [requestAccessDialogError, setRequestAccessDialogError] = useState<
-    string | null
-  >(null);
   const agentAccessToken = useMemo(() => {
     return searchParams.get(CLIPS_AGENT_ACCESS_PARAM) ?? "";
   }, [searchParams]);
@@ -682,63 +629,6 @@ export default function ShareRoute() {
   });
   const queryClient = useQueryClient();
 
-  const submitAccessRequest = useCallback(
-    (email?: string) => {
-      if (!shareId || accessRequestSent || requestAccess.isPending) return;
-      const normalizedEmail = email?.trim() || undefined;
-      setAccessRequestError(null);
-      setRequestAccessDialogError(null);
-      requestAccess.mutate(
-        {
-          accessRequestToken: loaderData.accessRequestToken,
-          recordingId: shareId,
-          ...(normalizedEmail ? { requesterEmail: normalizedEmail } : {}),
-        },
-        {
-          onSuccess: () => {
-            setAccessRequestSent(true);
-            setRequestAccessDialogOpen(false);
-            toast.success(
-              normalizedEmail
-                ? t("sharePage.accessRequestSentWithEmail", {
-                    email: normalizedEmail,
-                  })
-                : t("sharePage.accessRequestSent"),
-            );
-          },
-          onError: (error: unknown) => {
-            const message =
-              error instanceof Error && error.message
-                ? error.message
-                : t("sharePage.accessRequestFailed");
-            setAccessRequestError(message);
-            setRequestAccessDialogError(message);
-          },
-        },
-      );
-    },
-    [
-      accessRequestSent,
-      loaderData.accessRequestToken,
-      requestAccess,
-      shareId,
-      t,
-    ],
-  );
-
-  const submitGuestAccessRequest = useCallback(
-    (event: FormEvent<HTMLFormElement>) => {
-      event.preventDefault();
-      const email = requesterEmail.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        setRequestAccessDialogError(t("sharePage.requestAccessEmailRequired"));
-        return;
-      }
-      submitAccessRequest(email);
-    },
-    [requesterEmail, submitAccessRequest, t],
-  );
-
   const shareQueryKey = [
     "public-recording",
     shareId,
@@ -750,7 +640,7 @@ export default function ShareRoute() {
     queryKey: shareQueryKey,
     queryFn: async () => {
       const url = new URL(
-        `${appBasePath()}/api/public-recording`,
+        appApiPath("/api/public-recording"),
         window.location.origin,
       );
       url.searchParams.set("id", shareId ?? "");
@@ -773,15 +663,6 @@ export default function ShareRoute() {
     enabled: !!shareId,
     refetchInterval: (q) => {
       const payload = (q.state.data as { data?: any } | undefined)?.data;
-      const status = (q.state.data as { status?: number } | undefined)?.status;
-      const updateCount =
-        queryClient.getQueryState(shareQueryKey)?.dataUpdateCount ?? 0;
-      const retryDelay = missingShareRetryDelayMs({
-        status,
-        updateCount,
-        loaderFoundClip: Boolean(loaderData.accessDeniedStatus),
-      });
-      if (retryDelay !== null) return retryDelay;
       const rec = payload?.recording;
       if (!rec) return false;
       // Poll while the recording is still being assembled / transcoded so the
@@ -822,7 +703,7 @@ export default function ShareRoute() {
         return READY_MEDIA_SETTLE_POLL_INTERVAL_MS;
       }
       if (payload?.transcript?.status === "pending") return 3000;
-      if (shouldShowGeneratedTitleSkeleton(rec, payload?.transcript?.status)) {
+      if (shouldPollGeneratedTitle(rec, payload?.transcript?.status)) {
         return 3000;
       }
       return false;
@@ -831,6 +712,7 @@ export default function ShareRoute() {
   });
 
   const recording = dataQ.data?.data?.recording;
+  const getCommentAccessToken = useCommentAccessToken(dataQ, shareQueryKey);
   const hostedFailureCode = (recording as any)?.failureCode;
   const localizedHostedFailure =
     hostedFailureCode === "global_storage_cap"
@@ -954,6 +836,8 @@ export default function ShareRoute() {
   const transcriptStatus = dataQ.data?.data?.transcript?.status;
   const transcriptFailureReason =
     dataQ.data?.data?.transcript?.failureReason ?? null;
+  const transcriptUnreadable =
+    dataQ.data?.data?.transcript?.segmentsUnreadable === true;
   const ctas = dataQ.data?.data?.ctas ?? [];
   const apiStatus = dataQ.data?.status;
   const apiAccessDeniedStatus =
@@ -990,12 +874,10 @@ export default function ShareRoute() {
   );
   const viewCount = Number(dataQ.data?.data?.viewCount ?? 0);
   const agentViewCount = Number(dataQ.data?.data?.agentViewCount ?? 0);
-  const showTitleSkeleton = recording
-    ? shouldShowGeneratedTitleSkeleton(recording, transcriptStatus)
-    : false;
-  const visibleTitle = recording
-    ? displayRecordingTitle(recording.title)
-    : t("sharePage.untitledClip");
+  const visibleTitle =
+    recording && !isDefaultTitle(recording.title)
+      ? displayRecordingTitle(recording.title)
+      : t("sharePage.untitledClip");
   const shareBreadcrumbItems = [
     { label: t("navigation.library"), to: "/library" },
     { label: visibleTitle },
@@ -1018,7 +900,8 @@ export default function ShareRoute() {
   const visibilityLabel = recording
     ? t(`shareUi.visibility.${recording.visibility}.label`)
     : "";
-  const isLoomEmbedBacked = isLoomEmbedBackedRecording(recording);
+  const embedProvider = recordingEmbedProvider(recording);
+  const isEmbedBacked = embedProvider !== null;
   const unlockedAgentContextUrl =
     typeof dataQ.data?.data?.agentContextUrl === "string"
       ? dataQ.data.data.agentContextUrl
@@ -1027,7 +910,7 @@ export default function ShareRoute() {
     <AgentDiscovery
       recording={recording ?? loaderData.recording}
       agentContextUrl={unlockedAgentContextUrl ?? loaderData.agentContextUrl}
-      frameAvailable={Boolean(recording) && !isLoomEmbedBacked}
+      frameAvailable={Boolean(recording) && !isEmbedBacked}
     />
   );
 
@@ -1091,7 +974,7 @@ export default function ShareRoute() {
     recordingId: shareId ?? "",
     videoEl: trackedVideoEl,
     durationMs: recording?.durationMs ?? 0,
-    trackOpenWithoutVideo: isLoomEmbedBacked,
+    trackOpenWithoutVideo: isEmbedBacked,
   });
 
   const reactToRecording = useCallback(
@@ -1318,19 +1201,7 @@ export default function ShareRoute() {
     retrySession();
   }, [retrySession, sessionStatus, shareNeedsSession]);
 
-  const retryingMissingShare =
-    missingShareRetryDelayMs({
-      status: dataQ.data?.status,
-      updateCount:
-        queryClient.getQueryState(shareQueryKey)?.dataUpdateCount ?? 0,
-      loaderFoundClip: Boolean(loaderData.accessDeniedStatus),
-    }) !== null;
-
-  if (
-    dataQ.isLoading ||
-    retryingMissingShare ||
-    (sessionNeedsRetry && shareNeedsSession)
-  ) {
+  if (dataQ.isLoading || (sessionNeedsRetry && shareNeedsSession)) {
     return (
       <>
         {agentDiscovery}
@@ -1408,78 +1279,39 @@ export default function ShareRoute() {
     );
   }
 
-  if (accessDeniedStatus === 401 || accessDeniedStatus === 403) {
-    const canRequestAccess = accessDeniedStatus === 403 && Boolean(session);
-    const requestSent =
-      accessRequestSent || Boolean(dataQ.data?.data?.alreadyRequested);
-
+  if (
+    accessDeniedStatus === 401 ||
+    accessDeniedStatus === 403 ||
+    dataQ.data?.status === 404
+  ) {
     return (
       <>
         {agentDiscovery}
-        <EndState
-          icon={<IconLock className="h-5 w-5" aria-hidden="true" />}
-          title={t("sharePage.privateClip")}
-          message={t(
-            canRequestAccess
-              ? "sharePage.privateClipMessage"
-              : "sharePage.privateClipSignedOutMessage",
-          )}
-          homeHref={homeHref}
-          error={canRequestAccess ? accessRequestError : null}
-          action={
-            canRequestAccess ? (
-              <Button
-                size="sm"
-                disabled={requestAccess.isPending || requestSent}
-                onClick={() => submitAccessRequest()}
-              >
-                {requestSent
-                  ? t("sharePage.accessRequested")
-                  : requestAccess.isPending
-                    ? t("sharePage.requestingAccess")
-                    : t("sharePage.requestAccess")}
-              </Button>
-            ) : shareId ? (
-              <Button
-                size="sm"
-                onClick={() => {
-                  setAccessRequestError(null);
-                  setRequestAccessDialogError(null);
-                  setRequestAccessDialogOpen(true);
-                }}
-              >
-                {t("sharePage.requestAccess")}
-              </Button>
-            ) : null
+        <RecordingAccessScreen
+          recordingId={recordingId}
+          reloading={dataQ.isFetching}
+          onReload={() => void dataQ.refetch()}
+          onSignIn={() => window.location.assign(signInHref)}
+          loading={<SharePageSkeleton />}
+          unavailable={
+            <EndState
+              title={t("sharePage.clipUnavailable")}
+              message={t("sharePage.clipUnavailableMessage")}
+              homeHref={homeHref}
+            />
           }
-        />
-        {!canRequestAccess && shareId ? (
-          <RequestAccessDialog
-            open={requestAccessDialogOpen}
-            onOpenChange={setRequestAccessDialogOpen}
-            signInHref={signInHref}
-            email={requesterEmail}
-            onEmailChange={(value) => {
-              setRequesterEmail(value);
-              setRequestAccessDialogError(null);
-            }}
-            onSubmit={submitGuestAccessRequest}
-            isSubmitting={requestAccess.isPending}
-            error={requestAccessDialogError}
-          />
-        ) : null}
-      </>
-    );
-  }
-
-  if (dataQ.data?.status === 404) {
-    return (
-      <>
-        {agentDiscovery}
-        <EndState
-          title={t("sharePage.clipUnavailable")}
-          message={t("sharePage.clipUnavailableMessage")}
-          homeHref={homeHref}
+          renderError={(retry) => (
+            <EndState
+              title={t("sharePage.somethingWentWrong")}
+              message={t("sharePage.pleaseTryAgain")}
+              homeHref={homeHref}
+              action={
+                <Button size="sm" onClick={retry}>
+                  {t("sharePage.checkAgain")}
+                </Button>
+              }
+            />
+          )}
         />
       </>
     );
@@ -1653,10 +1485,10 @@ export default function ShareRoute() {
     (isImage
       ? recording.imageUrl || recording.thumbnailUrl
       : recording.videoUrl) &&
-    !isLoomEmbedBacked,
+    !isEmbedBacked,
   );
   const shareVideoUrl =
-    canDownloadRecording || isLoomEmbedBacked ? recording.videoUrl : null;
+    canDownloadRecording || isEmbedBacked ? recording.videoUrl : null;
   const shareControl =
     viewerCanEdit || canReshareLink ? (
       <ShareRecordingPopover
@@ -1668,8 +1500,10 @@ export default function ShareRoute() {
         videoUrl={shareVideoUrl}
         thumbnailUrl={recording.thumbnailUrl}
         animatedThumbnailUrl={recording.animatedThumbnailUrl}
-        isLoomRecording={isLoomEmbedBacked}
-        hasPassword={Boolean(recording.hasPassword)}
+        isLoomRecording={isEmbedBacked}
+        {...(recording.hasPassword !== undefined && {
+          hasPassword: recording.hasPassword,
+        })}
         expiresAt={recording.expiresAt}
         viewerReshareOnly={viewerReshareOnly}
       >
@@ -1764,7 +1598,13 @@ export default function ShareRoute() {
                   className="w-full"
                 />
               ) : (
-                <div className="relative aspect-video w-full">
+                <div
+                  className={cn(
+                    "relative w-full",
+                    // YouTube's controls sit below its player, outside the ratio.
+                    embedProvider !== "youtube" && "aspect-video",
+                  )}
+                >
                   <VideoPlayer
                     ref={playerRef}
                     onVideoElementChange={setTrackedVideoEl}
@@ -1776,7 +1616,7 @@ export default function ShareRoute() {
                       null
                     }
                     videoFormat={recording.videoFormat}
-                    embedProvider={isLoomEmbedBacked ? "loom" : null}
+                    embedProvider={embedProvider}
                     durationMs={recording.durationMs}
                     startMs={resolveStartMs(startMs, recording.durationMs)}
                     persistPlaybackPosition={Boolean(session)}
@@ -1833,40 +1673,41 @@ export default function ShareRoute() {
                     }
                     className="h-full w-full rounded-none sm:rounded-xl"
                   />
-                  {commentOpen && viewerCanComment
-                    ? (() => {
-                        const composer = (
-                          <TimestampedCommentBar
-                            recordingId={recording.id}
-                            atMs={commentAtMs}
-                            draft={commentDraft}
-                            onDraftChange={setCommentDraft}
-                            onClose={() => setCommentOpen(false)}
-                            onAdded={() => {
-                              void dataQ.refetch();
-                              if (
-                                resumedAccountActionRef.current === "comment"
-                              ) {
-                                resumedAccountActionRef.current = null;
-                                trackEvent("share_account_action_completed", {
-                                  surface: "public_share",
-                                  recording_id: recording.id,
-                                  intent: "comment",
-                                });
-                              }
-                            }}
-                          />
-                        );
-                        // The Fullscreen API only paints the player's own element,
-                        // so portal the composer there instead of exiting
-                        // fullscreen when it's open.
-                        const fullscreenContainer =
-                          isPlayerFullscreen && playerRef.current?.container;
-                        return fullscreenContainer
-                          ? createPortal(composer, fullscreenContainer)
-                          : composer;
-                      })()
-                    : null}
+                  <TimestampedCommentBar
+                    open={commentOpen && viewerCanComment}
+                    commentAccessToken={
+                      recording.commentAccessToken ?? undefined
+                    }
+                    getCommentAccessToken={
+                      recording.commentAccessToken
+                        ? getCommentAccessToken
+                        : undefined
+                    }
+                    recordingId={recording.id}
+                    atMs={commentAtMs}
+                    draft={commentDraft}
+                    onDraftChange={setCommentDraft}
+                    onClose={() => setCommentOpen(false)}
+                    onAdded={() => {
+                      void dataQ.refetch();
+                      if (resumedAccountActionRef.current === "comment") {
+                        resumedAccountActionRef.current = null;
+                        trackEvent("share_account_action_completed", {
+                          surface: "public_share",
+                          recording_id: recording.id,
+                          intent: "comment",
+                        });
+                      }
+                    }}
+                    // The Fullscreen API only paints the player's own element,
+                    // so the composer moves there instead of exiting
+                    // fullscreen when it's open.
+                    portalContainer={
+                      isPlayerFullscreen
+                        ? playerRef.current?.container
+                        : undefined
+                    }
+                  />
                 </div>
               )}
             </div>
@@ -1874,16 +1715,9 @@ export default function ShareRoute() {
             <section className="flex shrink-0 flex-col gap-3 px-4 pt-1 sm:px-0">
               <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0 flex-1">
-                  {showTitleSkeleton ? (
-                    <Skeleton
-                      aria-label={t("sharePage.generatingTitle")}
-                      className="h-7 w-72 max-w-full"
-                    />
-                  ) : (
-                    <h1 className="truncate text-xl font-semibold leading-tight tracking-[-0.02em] sm:text-2xl">
-                      {visibleTitle}
-                    </h1>
-                  )}
+                  <h1 className="truncate text-xl font-semibold leading-tight tracking-[-0.02em] sm:text-2xl">
+                    {visibleTitle}
+                  </h1>
                   <div className="mt-2 flex min-w-0 items-center gap-2">
                     <ClipsAvatar
                       email={ownerEmail}
@@ -1979,6 +1813,19 @@ export default function ShareRoute() {
                   ) : null}
                 </div>
               ) : null}
+              {isImage ? null : (
+                <ChapterList
+                  key={recording.id}
+                  recordingId={recording.id}
+                  chapters={chapters}
+                  mediaUpdatedAt={recording.mediaUpdatedAt ?? ""}
+                  updatedAt={recording.updatedAt ?? ""}
+                  editsJson={recording.editsJson}
+                  durationMs={recording.durationMs}
+                  canEdit={false}
+                  onSeek={(ms) => playerRef.current?.seek(ms)}
+                />
+              )}
             </section>
           </div>
         </main>
@@ -2094,6 +1941,14 @@ export default function ShareRoute() {
                     />
                   ) : (
                     <CommentsPanel
+                      getCommentAccessToken={
+                        recording.commentAccessToken
+                          ? getCommentAccessToken
+                          : undefined
+                      }
+                      commentAccessToken={
+                        recording.commentAccessToken ?? undefined
+                      }
                       recordingId={recording.id}
                       comments={comments}
                       currentMs={playbackMs}
@@ -2102,6 +1957,7 @@ export default function ShareRoute() {
                       currentUserName={session?.name}
                       enableComments={recording.enableComments}
                       canComment={viewerCanComment}
+                      canReopenAnyThread={viewerCanEdit}
                       onSeek={(ms) => playerRef.current?.seek(ms)}
                       onUnauthenticated={requireSignIn}
                       queryKey={[
@@ -2133,6 +1989,7 @@ export default function ShareRoute() {
               {sessionStatus === "loading" ||
               sessionStatus === "signing-out" ? null : session ? (
                 <AgentPanel
+                  composerContextProvider={ClipsComposerContextProvider}
                   emptyStateText={t("recordingPage.askAboutClip")}
                   dynamicSuggestions={false}
                   scope={
@@ -2178,6 +2035,7 @@ export default function ShareRoute() {
                 onSeek={(ms) => playerRef.current?.seek(ms)}
                 status={transcriptStatus}
                 failureReason={transcriptFailureReason}
+                unreadable={transcriptUnreadable}
                 recordingTitle={recording.title}
                 audience="viewer"
               />
@@ -2283,7 +2141,7 @@ function PublicCommentsEmptyState({ onSignUp }: { onSignUp: () => void }) {
 
   return (
     <div className="mx-auto flex min-h-0 w-full max-w-sm flex-1 flex-col items-center justify-center gap-4 overflow-y-auto px-5 py-5 text-center">
-      <AgentNativeIcon aria-hidden="true" className="h-5 w-8 text-primary" />
+      <AgentNativeIcon aria-hidden="true" className="h-5 w-8 text-foreground" />
       <h2 className="max-w-64 text-xl leading-6 font-semibold tracking-tight">
         {t("sharePage.commentSignupTitle")}
       </h2>
@@ -2373,14 +2231,12 @@ function EndState({
   icon,
   title,
   message,
-  error,
   action,
   homeHref,
 }: {
   icon?: ReactNode;
   title: string;
   message: string;
-  error?: string | null;
   action?: ReactNode;
   homeHref: string;
 }) {
@@ -2397,14 +2253,6 @@ function EndState({
       <p className="mb-6 max-w-md text-center text-sm text-muted-foreground">
         {message}
       </p>
-      {error ? (
-        <p
-          className="mb-6 max-w-md text-center text-sm text-destructive"
-          role="alert"
-        >
-          {error}
-        </p>
-      ) : null}
       <div className="flex flex-wrap items-center justify-center gap-2">
         {action}
         <Button asChild variant="ghost" size="sm">

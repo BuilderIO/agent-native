@@ -1,3 +1,4 @@
+import { openConsentSettings } from "@agent-native/core/client/consent";
 import {
   useActionMutation,
   useActionQuery,
@@ -374,6 +375,7 @@ function EmailSettings({ email }: { email: string }) {
     status,
     setStatus,
     submit: requestChange,
+    serverMessage,
   } = useEmailChange();
 
   useEffect(() => {
@@ -398,7 +400,7 @@ function EmailSettings({ email }: { email: string }) {
           </span>
         ) : status === "error" ? (
           <span className="text-destructive" role="alert">
-            {t("settings.emailChangeError")}
+            {serverMessage ?? t("settings.emailChangeError")}
           </span>
         ) : (
           email
@@ -579,6 +581,13 @@ function PrivacySettings() {
                   {t("settings.privacyRequestError")}
                 </p>
               )}
+              <button
+                type="button"
+                onClick={openConsentSettings}
+                className="block text-xs font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+              >
+                {t("consentBanner.cookieSettings")}
+              </button>
               <a
                 href={docsUrl("privacy-and-data-rights")}
                 target="_blank"
@@ -613,6 +622,7 @@ export function AccountSettingsForm({
   );
   const updateProfile = useActionMutation<UserProfile, { name: string }>(
     "update-user-profile",
+    { errorNotification: "caller" },
   );
   const {
     avatarUrl,

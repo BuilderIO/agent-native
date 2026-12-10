@@ -9,15 +9,12 @@ import {
 } from "@shared/breakpoint-media";
 import type { InteractionState } from "@shared/interaction-states";
 
-import type { MotionKeyframeCssProperty } from "../inspector";
 import type { ElementInfo } from "../types";
 
 export interface CapturedStyleTarget {
   fileId: string;
   layerId: string;
   elementInfo: ElementInfo;
-  upperBoundPx: number | null;
-  lowerBoundPx: number | null;
 }
 
 export interface CapturedSelectionColorScopeIdentity {
@@ -78,6 +75,7 @@ export interface StyleChangeMeta {
   relativeDelta?: number;
   relativeExpression?: ScrubRelativeExpression;
   relativeDeltaProperties?: string[];
+  relativeConstantProperties?: string[];
   interactionState?: InteractionState;
   breakpointReset?: { property: string; maxWidthPx: number };
   capturedStyleTargets?: CapturedStyleTarget[];
@@ -98,9 +96,21 @@ export type SelectionColorChangeHandler = (
 
 export type ApplyLayoutFlowOutcome = "applied" | "unsupported" | "failed";
 
+/** Style patches keyed by node id; a null value removes the declaration. */
+export type LayoutNodePatches = ReadonlyMap<
+  string,
+  Readonly<Record<string, string | null>>
+>;
+
+/**
+ * Applies `containerStyles` as a layout flow change to the selection (or
+ * `nodeId`), then `nodePatches` as plain style edits, all as one history
+ * entry. Empty `containerStyles` applies only the patches.
+ */
 export type ApplyLayoutFlowHandler = (
   nodeId: string | null,
   containerStyles: Record<string, string>,
+  nodePatches?: LayoutNodePatches,
 ) => ApplyLayoutFlowOutcome;
 
 export type StylesChangeHandler = (
@@ -108,11 +118,21 @@ export type StylesChangeHandler = (
   meta?: StyleChangeMeta,
 ) => void;
 
-export interface MotionKeyframeFieldContext {
-  hasTimeline: boolean;
-  keyframedProperties: readonly string[];
-  onToggle?: (cssProperty: MotionKeyframeCssProperty) => void;
+export interface StyleTargetPatch {
+  fileId: string;
+  layerId: string;
+  styles: Record<string, string>;
 }
+
+export type StylesByTargetHandler = (
+  patches: readonly StyleTargetPatch[],
+) => boolean;
+
+export interface UndoableEdit {
+  undo: () => boolean;
+}
+
+export type TrackUndoableEdit = (edit: () => void) => UndoableEdit | null;
 
 export interface BreakpointOverrideFieldContext {
   nodeId: string | undefined;

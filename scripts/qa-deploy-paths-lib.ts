@@ -88,7 +88,7 @@ export const DEPLOY_DOC_CONTRACTS: Record<
         'npx netlify env:set BETTER_AUTH_SECRET "$BETTER_AUTH_SECRET"',
         "pnpm migrate:production",
         "NITRO_PRESET=netlify pnpm build",
-        "npx netlify deploy --prod --dir=dist --functions=.netlify/functions-internal",
+        "npx netlify deploy --prod --no-build --dir=dist --functions=.netlify/functions-internal",
       ],
     },
   ],
@@ -149,6 +149,108 @@ export const PRESET_SHAPES: Record<
 // removal runs before the write it undoes is known to have landed.
 export function isVercelEnvVarAbsent(output: string): boolean {
   return /Environment Variable\b.*\bwas not found/i.test(output);
+}
+
+export function schedulerCheckIsAfter(
+  value: unknown,
+  deployedAt: number,
+): boolean {
+  if (value == null) return false;
+  const checkedAt =
+    typeof value === "number"
+      ? value
+      : typeof value === "string" && /^\d+$/.test(value)
+        ? Number(value)
+        : Number.NaN;
+  if (!Number.isSafeInteger(checkedAt)) {
+    throw new Error("Scheduler health returned an invalid check timestamp.");
+  }
+  return checkedAt > deployedAt;
+}
+
+export function routeFailureEvidenceSummary(value: unknown): string | null {
+  if (value == null) return null;
+  if (typeof value !== "string") return "routeFailure=unreadable";
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(value);
+  } catch (error) {
+    if (error instanceof SyntaxError) return "routeFailure=unreadable";
+    throw error;
+  }
+  if (!parsed || typeof parsed !== "object") {
+    return "routeFailure=unreadable";
+  }
+  const diagnostic = parsed as {
+    stage?: unknown;
+    evidence?: {
+      format?: unknown;
+      errorMetadata?: unknown;
+      errorName?: unknown;
+      errorCode?: unknown;
+      httpStatus?: unknown;
+      causeName?: unknown;
+    };
+  };
+  if (diagnostic.stage !== "route_threw") return null;
+  const evidence = diagnostic.evidence;
+  if (!evidence || evidence.format !== "route_failure_v1") {
+    return "routeFailure=unclassified";
+  }
+  const fields = [
+    "errorMetadata",
+    "errorName",
+    "errorCode",
+    "httpStatus",
+    "causeName",
+  ] as const;
+  const details = fields.flatMap((field) => {
+    const token = evidence[field];
+    return typeof token === "string" && /^[A-Za-z0-9_]{1,64}$/.test(token)
+      ? [`${field}=${token}`]
+      : [];
+  });
+  return details.length > 0
+    ? `routeFailure=${details.join(" ")}`
+    : "routeFailure=unclassified";
+}
+
+export function diagnosticStageName(value: unknown): string {
+  if (typeof value !== "string") return "unavailable";
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (!parsed || typeof parsed !== "object") return "unavailable";
+    const stage = (parsed as { stage?: unknown }).stage;
+    return typeof stage === "string" && /^[A-Za-z0-9_]{1,64}$/.test(stage)
+      ? stage
+      : "unavailable";
+  } catch (error) {
+    if (error instanceof SyntaxError) return "unavailable";
+    throw error;
+  }
+}
+
+export interface DeployMarkerObservation {
+  consecutiveHits: number;
+}
+
+export function observeDeployMarkerResponse(
+  previous: DeployMarkerObservation,
+  isNewDeploy: boolean,
+): DeployMarkerObservation {
+  return isNewDeploy
+    ? { consecutiveHits: previous.consecutiveHits + 1 }
+    : { consecutiveHits: 0 };
+}
+
+export async function captureDeployReadyBaseline(
+  waitForMarkerSettle: () => Promise<void>,
+  waitForReady: () => Promise<void>,
+  now: () => number = Date.now,
+): Promise<number> {
+  await waitForMarkerSettle();
+  await waitForReady();
+  return now();
 }
 
 export function missingDocCommands(

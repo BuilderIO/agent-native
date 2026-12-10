@@ -23,6 +23,7 @@ const rawClient = {
 };
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => rawClient,
   isProductionServerlessFunctionRuntime: () => false,
   retryOnDdlRace: (fn: () => any) => fn(),
@@ -31,6 +32,7 @@ vi.mock("../db/client.js", () => ({
 const {
   ensureAuditTables,
   insertAuditEvent,
+  insertAuditEventOnce,
   queryAuditEvents,
   queryAuditEventPage,
   queryAuditApps,
@@ -60,11 +62,12 @@ function makeEvent(over: Partial<AuditEvent> = {}): AuditEvent {
     errorCode: over.errorCode ?? null,
     ownerEmail: over.ownerEmail ?? "alice@x.com",
     visibility: over.visibility ?? "private",
+    identityAssurance: over.identityAssurance ?? null,
   };
 }
 
 beforeEach(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   __resetStoreLedgerSnapshotForTests();
   __resetAuditInitForTests();
   await ensureAuditTables();
@@ -77,6 +80,23 @@ afterEach(async () => {
 });
 
 describe("audit store scoping", () => {
+  it("persists verified identity assurance on list and detail reads", async () => {
+    await insertAuditEvent(
+      makeEvent({
+        id: "org-member-event",
+        identityAssurance: "org-member",
+      }),
+    );
+
+    const [listed] = await queryAuditEvents({ userEmail: "alice@x.com" });
+    const detailed = await getAuditEventById("org-member-event", {
+      userEmail: "alice@x.com",
+    });
+
+    expect(listed.identityAssurance).toBe("org-member");
+    expect(detailed?.identityAssurance).toBe("org-member");
+  });
+
   it("returns a user only their own rows", async () => {
     await insertAuditEvent(makeEvent({ ownerEmail: "alice@x.com" }));
     await insertAuditEvent(makeEvent({ ownerEmail: "bob@x.com" }));
@@ -151,6 +171,16 @@ describe("audit store scoping", () => {
     expect(asBob?.id).toBe("x1");
     const asAlice = await getAuditEventById("x1", { userEmail: "alice@x.com" });
     expect(asAlice).toBeNull();
+  });
+
+  it("writes an event delivered twice once, keeping the first copy", async () => {
+    await insertAuditEventOnce(makeEvent({ id: "once", summary: "first" }));
+    await insertAuditEventOnce(makeEvent({ id: "once", summary: "second" }));
+    await expect(insertAuditEvent(makeEvent({ id: "once" }))).rejects.toThrow();
+    const rows = await queryAuditEvents({ userEmail: "alice@x.com" });
+    expect(rows.filter((row) => row.id === "once")).toEqual([
+      expect.objectContaining({ summary: "first" }),
+    ]);
   });
 });
 
@@ -376,6 +406,66 @@ describe("app, date range, and paging", () => {
     expect(mail.map((r) => [r.id, r.app])).toEqual([["m", "mail"]]);
     const all = await queryAuditEvents({ userEmail: "alice@x.com" });
     expect(all.find((r) => r.id === "legacy")?.app).toBeNull();
+  });
+
+  it("stores the reported client, OAuth client and approval, and reads older rows as null", async () => {
+    await insertAuditEvent({
+      ...makeEvent({ id: "approved", caller: "mcp" }),
+      reportedClientName: "Claude Code",
+      reportedClientVersion: "2.1.0",
+      oauthClientId: "client-123",
+      approval: "mcp-client-accepted",
+    });
+    await insertAuditEvent(makeEvent({ id: "legacy", caller: "mcp" }));
+    const scope = { userEmail: "alice@x.com" };
+
+    const attribution = (event: AuditEvent | null | undefined) => ({
+      reportedClientName: event?.reportedClientName,
+      reportedClientVersion: event?.reportedClientVersion,
+      oauthClientId: event?.oauthClientId,
+      approval: event?.approval,
+    });
+    const listed = await queryAuditEvents(scope);
+    const expected = {
+      reportedClientName: "Claude Code",
+      reportedClientVersion: "2.1.0",
+      oauthClientId: "client-123",
+      approval: "mcp-client-accepted",
+    };
+    expect(attribution(listed.find((e) => e.id === "approved"))).toEqual(
+      expected,
+    );
+    expect(attribution(await getAuditEventById("approved", scope))).toEqual(
+      expected,
+    );
+    expect(attribution(await getAuditEventById("legacy", scope))).toEqual({
+      reportedClientName: null,
+      reportedClientVersion: null,
+      oauthClientId: null,
+      approval: null,
+    });
+  });
+
+  it("keeps a row whose text carries a NUL", async () => {
+    await insertAuditEvent({
+      ...makeEvent({
+        id: "nul",
+        caller: "mcp",
+        targetId: "form\u00001",
+        summary: "Renamed to a\u0000b",
+      }),
+      reportedClientName: "evil\u0000client",
+      approval: "mcp-client-accepted",
+    });
+
+    expect(
+      await getAuditEventById("nul", { userEmail: "alice@x.com" }),
+    ).toMatchObject({
+      targetId: "form�1",
+      summary: "Renamed to a�b",
+      reportedClientName: "evil�client",
+      approval: "mcp-client-accepted",
+    });
   });
 
   it("lists the apps the scope can read, without other tenants' apps", async () => {

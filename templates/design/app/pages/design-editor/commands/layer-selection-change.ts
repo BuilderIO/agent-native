@@ -31,7 +31,7 @@ export interface LayerSelectionChangeArgs {
     nextContent: string,
     options?: { recordHistory?: boolean },
   ) => ApplyFileContentUpdateResult;
-  activeFile: DesignFile;
+  activeFile: DesignFile | undefined;
   clearPendingOverviewLayerSelectionTimer: () => void;
   codeLayerOwnerByNodeId: ReadonlyMap<
     string,
@@ -87,13 +87,19 @@ export function runLayerSelectionChange(
     viewModeRef,
   }: LayerSelectionChangeArgs,
   ids: string[],
-  _intent: {
+  intent: {
     additive: boolean;
     currentSelectedIds?: string[];
     id: string;
     range: boolean;
+    preserveMode?: boolean;
   },
 ): string[] {
+  const enterEditMode = () => {
+    if (intent.preserveMode) return;
+    setActiveTool(resolveToolAfterSelection);
+    setMode("edit");
+  };
   const requestedLayerIds = ids.filter((layerId) => !layerId.startsWith("__"));
   pendingOverviewScreenSelectionRef.current = null;
   pendingOverviewLayerSelectionRef.current = null;
@@ -243,6 +249,7 @@ export function runLayerSelectionChange(
       setActiveFileId(codeLayerOwner.fileId);
     }
     const nextSelectionState = getSidebarCodeLayerSelectionState({
+      activeFileId: activeFile?.id,
       currentViewMode: viewModeRef.current,
       ownerFileId: codeLayerOwner.fileId,
       overviewSelectedScreenIds,
@@ -264,8 +271,7 @@ export function runLayerSelectionChange(
       effectiveCodeLayerState.hiddenIds.has(selectedId);
     if (layerCanvasBlocked) {
       setSelectedElement(null);
-      setActiveTool(resolveToolAfterSelection);
-      setMode("edit");
+      enterEditMode();
       return nextLayerIds;
     }
     const selectedNode = selectedElementNode ?? codeLayerOwner.node;
@@ -276,8 +282,7 @@ export function runLayerSelectionChange(
         ownerFileId: codeLayerOwner.fileId,
       }),
     );
-    setActiveTool(resolveToolAfterSelection);
-    setMode("edit");
+    enterEditMode();
     return nextLayerIds;
   }
   if (selectedId.startsWith("element:")) return nextLayerIds;
@@ -285,9 +290,13 @@ export function runLayerSelectionChange(
     ? selectedId.slice("code:".length)
     : selectedId;
   if (screenFileIds.includes(fileId)) {
-    setOverviewSelectedScreenIds(
-      requestedScreenIds.length > 0 ? requestedScreenIds : [fileId],
-    );
+    const stayInSingleScreen =
+      viewModeRef.current === "single" && activeFile?.id === fileId;
+    if (!stayInSingleScreen) {
+      setOverviewSelectedScreenIds(
+        requestedScreenIds.length > 0 ? requestedScreenIds : [fileId],
+      );
+    }
     setActiveFileId(fileId);
     setSelectedElement(null);
     setSelectedLayerIdsState(
@@ -295,10 +304,11 @@ export function runLayerSelectionChange(
         ? nextLayerIds
         : [fileId],
     );
-    setActiveTool(resolveToolAfterSelection);
-    setMode("edit");
-    viewModeRef.current = "overview";
-    setViewMode("overview");
+    enterEditMode();
+    if (!stayInSingleScreen) {
+      viewModeRef.current = "overview";
+      setViewMode("overview");
+    }
   }
   return nextLayerIds;
 }

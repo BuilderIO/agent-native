@@ -1,7 +1,14 @@
-import { cancelActiveScrubInputs } from "@agent-native/toolkit/design-tweaks";
+import { normalizeCanvasHotkeyKey } from "@agent-native/toolkit/canvas-interactions";
 import { useEffect, useLayoutEffect, useRef } from "react";
 
 import { createDesignCanvasInteractionAdapter } from "@/components/design/canvas-interactions/design-canvas-interactions";
+import { cancelActiveScrubInputs } from "@/components/design/inspector/ScrubInput";
+import {
+  hasOpenOverlay,
+  isArrowKeyOwnedByTarget,
+  isOverlayPopupOpen,
+  OVERLAY_POPUP_SELECTOR,
+} from "@/pages/design-editor/dom-guards";
 
 const useIsomorphicLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -17,7 +24,6 @@ export type DesignHotkeyTool =
   | "pen"
   | "hand"
   | "comment"
-  | "draw"
   | "scale";
 
 export type DesignHotkeyDirection = "up" | "right" | "down" | "left";
@@ -71,7 +77,9 @@ export type DesignHotkeyToolHandler = (
 export type DesignHotkeyNudgeHandler = (
   details: DesignHotkeyNudgeDetails,
 ) => void;
-export type DesignHotkeyTabHandler = (details: DesignHotkeyTabDetails) => void;
+export type DesignHotkeyTabHandler = (
+  details: DesignHotkeyTabDetails,
+) => boolean | void;
 export type DesignHotkeyOpacityHandler = (
   details: DesignHotkeyOpacityDetails,
 ) => void;
@@ -82,13 +90,18 @@ export type DesignHotkeyDistributeHandler = (
   details: DesignHotkeyDistributeDetails,
 ) => void;
 
-export interface UseDesignHotkeysProps {
+interface DesignHotkeyOptions {
   enabled?: boolean;
   capture?: boolean;
   target?: DesignHotkeyTarget | null;
   preventDefault?: boolean;
   ignoreEditableTargets?: boolean;
   shouldHandleEvent?: (event: KeyboardEvent) => boolean;
+  opacitySelectionKey?: string | null;
+  canClaimBoundChords?: boolean;
+}
+
+interface DesignHotkeyHandlers {
   onToolChange?: DesignHotkeyToolHandler;
   onMoveTool?: DesignHotkeyHandler;
   onFrameTool?: DesignHotkeyHandler;
@@ -100,14 +113,12 @@ export interface UseDesignHotkeysProps {
   onPenTool?: DesignHotkeyHandler;
   onHandTool?: DesignHotkeyHandler;
   onCommentTool?: DesignHotkeyHandler;
-  onDrawTool?: DesignHotkeyHandler;
   onScaleTool?: DesignHotkeyHandler;
   onCopy?: DesignHotkeyHandler;
   onCopyAsPng?: DesignHotkeyHandler;
   onCut?: DesignHotkeyHandler;
   onPaste?: DesignHotkeyHandler;
   onPasteOver?: DesignHotkeyHandler;
-  onPlaceImage?: DesignHotkeyHandler;
   onCopyProps?: DesignHotkeyHandler;
   onPasteProps?: DesignHotkeyHandler;
   onDuplicate?: DesignHotkeyHandler;
@@ -142,10 +153,11 @@ export interface UseDesignHotkeysProps {
   onCreateComponent?: DesignHotkeyHandler;
   onDetachInstance?: DesignHotkeyHandler;
   onOpacityChange?: DesignHotkeyOpacityHandler;
-  opacitySelectionKey?: string | null;
   onToggleHidden?: DesignHotkeyHandler;
   onToggleLocked?: DesignHotkeyHandler;
   onToggleUnderline?: DesignHotkeyHandler;
+  onToggleBold?: DesignHotkeyHandler;
+  onToggleItalic?: DesignHotkeyHandler;
   onToggleStrikethrough?: DesignHotkeyHandler;
   onFlipHorizontal?: DesignHotkeyHandler;
   onFlipVertical?: DesignHotkeyHandler;
@@ -156,13 +168,18 @@ export interface UseDesignHotkeysProps {
   onDistributeSelection?: DesignHotkeyDistributeHandler;
   onTidyUp?: DesignHotkeyHandler;
   onAddAutoLayout?: DesignHotkeyHandler;
-  canClaimBoundChords?: boolean;
+  onRemoveAutoLayout?: DesignHotkeyHandler;
   onToggleUi?: DesignHotkeyHandler;
   onToggleMinimalUi?: DesignHotkeyHandler;
   onToggleLayoutGrids?: DesignHotkeyHandler;
+  onToggleRulers?: DesignHotkeyHandler;
   onToggleComments?: DesignHotkeyHandler;
   onShowKeyboardShortcuts?: DesignHotkeyHandler;
 }
+
+export type UseDesignHotkeysProps = DesignHotkeyOptions & {
+  [Key in keyof DesignHotkeyHandlers]: DesignHotkeyHandlers[Key] | undefined;
+};
 
 const OPACITY_SEQUENCE_WINDOW_MS = 1000;
 
@@ -188,7 +205,6 @@ const SHIFT_TOOL_SHORTCUTS: Record<
   { tool: DesignHotkeyTool; handler: keyof UseDesignHotkeysProps }
 > = {
   l: { tool: "arrow", handler: "onArrowTool" },
-  y: { tool: "draw", handler: "onDrawTool" },
 };
 
 export function isDesignHotkeyEditableTarget(target: EventTarget | null) {
@@ -231,27 +247,9 @@ export function isDesignHotkeyBlockedByOpenLayer(target: EventTarget | null) {
     return false;
   }
   const targetElement = target instanceof Element ? target : null;
-  const layer = targetElement?.closest(
-    '[role="menu"], [role="listbox"], [role="dialog"], [data-radix-popper-content-wrapper]',
-  );
-  if (
-    layer &&
-    layer.getAttribute("aria-hidden") !== "true" &&
-    !layer.hasAttribute("hidden") &&
-    layer.getAttribute("data-state") !== "closed"
-  ) {
-    return true;
-  }
-  return Boolean(
-    document.querySelector(
-      [
-        '[role="menu"][data-state="open"]:not([aria-hidden="true"]):not([hidden])',
-        '[role="listbox"][data-state="open"]:not([aria-hidden="true"]):not([hidden])',
-        '[role="dialog"][data-state="open"]:not([aria-hidden="true"]):not([hidden])',
-        '[data-radix-popper-content-wrapper] [data-state="open"]',
-      ].join(","),
-    ),
-  );
+  const layer = targetElement?.closest(OVERLAY_POPUP_SELECTOR);
+  if (layer && isOverlayPopupOpen(layer)) return true;
+  return hasOpenOverlay();
 }
 
 export function isDesignHistoryHotkeyTarget(target: EventTarget | null) {
@@ -264,8 +262,31 @@ function isDesignHistoryHotkey(event: KeyboardEvent) {
   return (
     isPlatformPrimaryModifier(event) &&
     !event.altKey &&
-    (normalizeDesignHotkeyKey(event) === "z" ||
-      normalizeDesignHotkeyKey(event) === "y")
+    (normalizeCanvasHotkeyKey(event) === "z" ||
+      normalizeCanvasHotkeyKey(event) === "y")
+  );
+}
+
+export function isOptedInDesignHistoryHotkey(event: KeyboardEvent) {
+  return (
+    isDesignHistoryHotkey(event) && isDesignHistoryHotkeyTarget(event.target)
+  );
+}
+
+/**
+ * A plain Cmd/Ctrl+V pressed in the editor document itself. The editor leaves
+ * it to the native paste event, which carries the clipboard without the async
+ * read's permission prompt; one forwarded from a canvas iframe has no native
+ * paste here and still runs as a hotkey.
+ */
+export function isNativePlainPasteHotkey(event: KeyboardEvent) {
+  return (
+    isPlatformPrimaryModifier(event) &&
+    normalizeCanvasHotkeyKey(event) === "v" &&
+    !event.altKey &&
+    !event.shiftKey &&
+    (event as KeyboardEvent & { __agentNativeIframeHotkey?: boolean })
+      .__agentNativeIframeHotkey !== true
   );
 }
 
@@ -282,7 +303,7 @@ export function isShowKeyboardShortcutsHotkey(event: KeyboardEvent) {
   if (!(event.ctrlKey || event.metaKey) || !event.shiftKey || event.altKey) {
     return false;
   }
-  const key = normalizeDesignHotkeyKey(event);
+  const key = normalizeCanvasHotkeyKey(event);
   return key === "?" || key === "/";
 }
 
@@ -292,6 +313,7 @@ function isFocusableChromeTarget(target: EventTarget | null) {
   if (target === document.body || target === document.documentElement) {
     return false;
   }
+  if (target.matches('[data-hotkeys-scope="canvas"]')) return false;
   if (target.closest("[data-layer-row-button]")) return false;
   return Boolean(
     target.closest(
@@ -372,7 +394,7 @@ export function useDesignHotkeys(props: UseDesignHotkeysProps) {
       if (current.preventDefault !== false) event.preventDefault();
       current.onOpacityChange?.({
         event,
-        key: normalizeDesignHotkeyKey(event),
+        key: normalizeCanvasHotkeyKey(event),
         primary: false,
         shift: false,
         alt: false,
@@ -396,7 +418,7 @@ export function useDesignHotkeys(props: UseDesignHotkeysProps) {
         isDesignHotkeyEditableTarget(event.target) &&
         isPlatformPrimaryModifier(event) &&
         !event.altKey &&
-        ["=", "+", "-", "0"].includes(normalizeDesignHotkeyKey(event))
+        ["=", "+", "-", "0"].includes(normalizeCanvasHotkeyKey(event))
       ) {
         event.preventDefault();
         resetOpacitySequence();
@@ -410,10 +432,7 @@ export function useDesignHotkeys(props: UseDesignHotkeysProps) {
         current.ignoreEditableTargets !== false &&
         isDesignHotkeyEditableTarget(event.target) &&
         !isShowKeyboardShortcutsHotkey(event) &&
-        !(
-          isDesignHistoryHotkey(event) &&
-          isDesignHistoryHotkeyTarget(event.target)
-        )
+        !isOptedInDesignHistoryHotkey(event)
       ) {
         resetOpacitySequence();
         return;
@@ -461,7 +480,7 @@ export function handleDesignHotkey(
   event: KeyboardEvent,
   props: UseDesignHotkeysProps,
 ) {
-  const key = normalizeDesignHotkeyKey(event);
+  const key = normalizeCanvasHotkeyKey(event);
   const primary = isPlatformPrimaryModifier(event);
   const isLayoutGridControlChord =
     event.ctrlKey &&
@@ -600,10 +619,17 @@ export function handleDesignHotkey(
   }
 
   if (event.key.startsWith("Arrow") && !primary && !event.altKey) {
+    if (isArrowKeyOwnedByTarget(event)) return false;
     return runSharedCanvasCommand();
   }
 
-  if (event.key === "Escape") return run(props.onEscape);
+  if (event.key === "Escape") {
+    if (cancelActiveScrubInputs()) {
+      prevent();
+      return true;
+    }
+    return run(props.onEscape);
+  }
   if (event.key === "Enter") {
     if (
       isNativeKeyboardActivationTarget(event.target) &&
@@ -631,8 +657,9 @@ export function handleDesignHotkey(
     !isFocusableChromeTarget(event.target) &&
     !isDesignHotkeyEditableTarget(document.activeElement)
   ) {
+    if (props.onTab({ ...details, backwards: event.shiftKey }) === false)
+      return false;
     prevent();
-    props.onTab({ ...details, backwards: event.shiftKey });
     return true;
   }
   if ((event.key === "Delete" || event.key === "Backspace") && !primary) {
@@ -679,6 +706,12 @@ export function handleDesignHotkey(
   if (primary && !event.altKey && !event.shiftKey && key === "u") {
     return claim(props.onToggleUnderline);
   }
+  if (primary && !event.altKey && !event.shiftKey && key === "b") {
+    return claim(props.onToggleBold);
+  }
+  if (primary && !event.altKey && !event.shiftKey && key === "i") {
+    return claim(props.onToggleItalic);
+  }
 
   if (event.ctrlKey && event.altKey && !event.metaKey && !event.shiftKey) {
     if (key === "h") return runDistribute("horizontal");
@@ -711,9 +744,6 @@ export function handleDesignHotkey(
   }
   if (primary && event.shiftKey && key === "r") {
     return run(props.onPasteToReplace);
-  }
-  if (primary && event.shiftKey && !event.altKey && key === "k") {
-    return claim(props.onPlaceImage);
   }
   if (primary && event.shiftKey && key === "h") {
     return claim(props.onToggleHidden);
@@ -754,6 +784,9 @@ export function handleDesignHotkey(
   if (!primary && event.altKey && !event.shiftKey) {
     if (digit === "1") return run(props.onShowLayersPanel);
     if (digit === "2") return run(props.onShowAssetsPanel);
+  }
+  if (event.shiftKey && !primary && digit === "0") {
+    return run(props.onZoomReset);
   }
   if (event.shiftKey && !primary && digit === "1") {
     return run(props.onZoomToFit);
@@ -823,6 +856,10 @@ export function handleDesignHotkey(
     return run(props.onAddAutoLayout);
   }
 
+  if (!primary && event.altKey && event.shiftKey && key === "a") {
+    return run(props.onRemoveAutoLayout);
+  }
+
   if (primary && !event.altKey && event.code === "Backslash") {
     return event.shiftKey
       ? claim(props.onToggleMinimalUi)
@@ -831,6 +868,10 @@ export function handleDesignHotkey(
 
   if (!primary && !event.altKey && event.shiftKey && key === "c") {
     return run(props.onToggleComments);
+  }
+
+  if (!primary && !event.altKey && event.shiftKey && key === "r") {
+    return run(props.onToggleRulers);
   }
 
   if (event.ctrlKey && !event.metaKey && !event.altKey) {
@@ -844,37 +885,6 @@ export function handleDesignHotkey(
 
   return false;
 }
-
-const DESIGN_HOTKEY_CODE_FALLBACKS: Record<string, string> = {
-  KeyA: "a",
-  KeyB: "b",
-  KeyC: "c",
-  KeyD: "d",
-  KeyE: "e",
-  KeyF: "f",
-  KeyG: "g",
-  KeyH: "h",
-  KeyI: "i",
-  KeyJ: "j",
-  KeyK: "k",
-  KeyL: "l",
-  KeyM: "m",
-  KeyN: "n",
-  KeyO: "o",
-  KeyP: "p",
-  KeyQ: "q",
-  KeyR: "r",
-  KeyS: "s",
-  KeyT: "t",
-  KeyU: "u",
-  KeyV: "v",
-  KeyW: "w",
-  KeyX: "x",
-  KeyY: "y",
-  KeyZ: "z",
-  BracketRight: "]",
-  BracketLeft: "[",
-};
 
 export function isApplePlatform() {
   if (typeof navigator === "undefined") return false;
@@ -892,15 +902,6 @@ export function isPlatformPrimaryModifier(event: KeyboardEvent) {
   return isApplePlatform()
     ? event.metaKey && !event.ctrlKey
     : event.ctrlKey && !event.metaKey;
-}
-
-export function normalizeDesignHotkeyKey(
-  event: Pick<KeyboardEvent, "key" | "code"> & { altKey?: boolean },
-) {
-  if (event.key === " ") return "space";
-  const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-  if (/^[a-z]$/.test(key)) return key;
-  return DESIGN_HOTKEY_CODE_FALLBACKS[event.code] ?? key;
 }
 
 function digitFromEvent(event: KeyboardEvent) {

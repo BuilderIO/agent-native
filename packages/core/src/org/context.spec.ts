@@ -6,6 +6,7 @@ const mockGetUserSetting = vi.fn();
 const mockPutUserSetting = vi.fn();
 const mockGetSetting = vi.fn();
 const mockAppStatePut = vi.fn();
+const mockValidateFederatedMembership = vi.fn();
 
 vi.mock("../db/client.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../db/client.js")>()),
@@ -27,17 +28,25 @@ vi.mock("../settings/store.js", async (importOriginal) => ({
 vi.mock("../application-state/store.js", () => ({
   appStatePut: (...args: any[]) => mockAppStatePut(...args),
 }));
+vi.mock("./federation.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./federation.js")>()),
+  validateFederatedOrganizationMembership: mockValidateFederatedMembership,
+}));
 
 import { markVerifiedServiceIdentityForEvent } from "../server/request-context.js";
 import { runWithRequestContext } from "../server/request-context.js";
+import { ForbiddenError } from "../sharing/access.js";
 import { setActiveOrgId } from "./active-org.js";
 import { __resetDomainMatchCacheForTests } from "./auto-join-domain.js";
 import {
   getOrgContext,
+  getOrgScopeResolutionError,
+  hasForbiddenOrgScope,
   hasOrgScopeResolutionUnavailable,
   resolveOrgIdForEmail,
   resolveOrgScopeForEmail,
   resolveActiveOrgIdForStorageCredential,
+  resolveCallerWorkspaceForEmail,
   resolveOrgIdForEmailViaEvent,
   createOrganization,
   bootstrapAdminOrganization,
@@ -48,6 +57,7 @@ import {
   resolveA2AOrganizationMetadataByDomain,
   isSoleOrgDomain,
   lookupOrgByDomain,
+  listOrgMemberships,
   listOrgMembershipsForEvent,
   markActiveOrgSelectionChanged,
   resolveOrgByDomain,
@@ -89,9 +99,25 @@ function queueSelect(...rows: any[][]) {
   }
 }
 
+describe("fresh membership reads", () => {
+  it("bypasses a cached membership after revocation", async () => {
+    mockExecute.mockReset();
+    mockExecute.mockResolvedValueOnce({
+      rows: [{ orgId: "org-1", role: "member", orgName: "Org" }],
+    });
+    mockExecute.mockResolvedValueOnce({ rows: [] });
+    expect(await listOrgMemberships("alice@example.test")).toHaveLength(1);
+    expect(
+      await listOrgMemberships("alice@example.test", { fresh: true }),
+    ).toEqual([]);
+    expect(mockExecute).toHaveBeenCalledTimes(2);
+  });
+});
+
 describe("getOrgContext", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockValidateFederatedMembership.mockReset();
     mockExecute.mockResolvedValue({ rows: [] });
     mockGetUserSetting.mockResolvedValue(null);
     mockGetSetting.mockResolvedValue(null);
@@ -107,15 +133,15 @@ describe("getOrgContext", () => {
     expect(mockExecute).not.toHaveBeenCalled();
   });
 
-  it("marks a swallowed membership read failure as unavailable org scope", async () => {
+  it("rejects a missing membership table instead of marking Personal scope", async () => {
     mockGetSession.mockResolvedValue({ email: "a@b.com" });
-    mockExecute.mockRejectedValueOnce(
-      new Error('relation "org_members" does not exist'),
-    );
+    const cause = new Error('relation "org_members" does not exist');
+    mockExecute.mockRejectedValueOnce(cause);
 
-    await expect(getOrgContext(EVENT)).resolves.toMatchObject({
-      email: "a@b.com",
-      orgId: null,
+    await expect(getOrgContext(EVENT)).rejects.toMatchObject({
+      name: "SessionResolutionLookupError",
+      statusCode: 500,
+      cause,
     });
     expect(hasOrgScopeResolutionUnavailable(EVENT)).toBe(true);
   });
@@ -158,10 +184,12 @@ describe("getOrgContext", () => {
       orgName: null,
       role: null,
     });
-    expect(mockExecute).toHaveBeenCalledWith({
-      sql: expect.stringContaining("FROM org_members"),
-      args: ["svc-pr-recap@service.org-1"],
-    });
+    expect(
+      mockExecute.mock.calls.map(([query]) => [query.sql, query.args]),
+    ).toContainEqual([
+      expect.stringContaining("FROM org_members"),
+      ["svc-pr-recap@service.org-1"],
+    ]);
   });
 
   it("denies a verified service identity for a federated org", async () => {
@@ -231,6 +259,80 @@ describe("getOrgContext", () => {
       orgName: "Second Co",
       role: "member",
     });
+  });
+
+  it("pins a delegated owner identity to its asserted org and caps it at member", async () => {
+    mockGetSession.mockResolvedValue({
+      email: "owner@example.test",
+      orgId: "other-org",
+      orgRole: "owner",
+    });
+    queueSelect([
+      { orgId: "asserted-org", role: "owner", orgName: "Asserted" },
+      { orgId: "other-org", role: "admin", orgName: "Session" },
+    ]);
+
+    const ctx = await runWithRequestContext(
+      {
+        a2aIdentityAssurance: "org-member",
+        userEmail: "OWNER@example.test",
+        orgId: "asserted-org",
+      },
+      () => getOrgContext(EVENT),
+    );
+
+    expect(ctx).toEqual({
+      email: "owner@example.test",
+      orgId: "asserted-org",
+      orgName: "Asserted",
+      role: "member",
+    });
+    expect(mockGetUserSetting).not.toHaveBeenCalled();
+    expect(mockExecute).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not resolve a delegated identity when the session user does not match", async () => {
+    mockGetSession.mockResolvedValue({
+      email: "other@example.test",
+      orgId: "asserted-org",
+      orgRole: "owner",
+    });
+
+    const lookup = runWithRequestContext(
+      {
+        a2aIdentityAssurance: "org-member",
+        userEmail: "owner@example.test",
+        orgId: "asserted-org",
+      },
+      () => getOrgContext(EVENT),
+    );
+
+    await expect(lookup).rejects.toBeInstanceOf(ForbiddenError);
+    expect(mockExecute).not.toHaveBeenCalled();
+  });
+
+  it("does not fall back to a session org when delegated membership is unreadable", async () => {
+    mockGetSession.mockResolvedValue({
+      email: "owner@example.test",
+      orgId: "other-org",
+      orgRole: "owner",
+    });
+    const cause = Object.assign(new Error("db query timed out"), {
+      code: "57014",
+    });
+    mockExecute.mockRejectedValueOnce(cause);
+
+    const lookup = runWithRequestContext(
+      {
+        a2aIdentityAssurance: "org-member",
+        userEmail: "owner@example.test",
+        orgId: "asserted-org",
+      },
+      () => getOrgContext(EVENT),
+    );
+
+    await expect(lookup).rejects.toMatchObject({ statusCode: 503, cause });
+    expect(hasOrgScopeResolutionUnavailable(EVENT)).toBe(true);
   });
 
   it("drops a session.orgId the user is no longer a member of", async () => {
@@ -508,7 +610,11 @@ describe("getOrgContext", () => {
 
     const calls = mockExecute.mock.calls.map((c) => c[0]);
     expect(calls[1].sql).toContain("LOWER(o.allowed_domain)");
-    expect(calls[1].args).toEqual(["existing@builder.io", "builder.io"]);
+    expect(calls[1].args).toEqual([
+      "existing@builder.io",
+      "existing@builder.io",
+      "builder.io",
+    ]);
     expect(calls[2].sql).toContain("INSERT INTO org_members");
     expect(calls.some((c) => c.sql.includes("INSERT INTO organizations"))).toBe(
       false,
@@ -638,35 +744,57 @@ describe("getOrgContext", () => {
   });
 
   describe("membership-lookup failure (tables missing before migrations)", () => {
-    it("returns the session orgId when present", async () => {
+    it("rejects the lookup even when a session orgId is present", async () => {
       mockGetSession.mockResolvedValue({
         email: "a@b.com",
         orgId: "sess-org",
         orgRole: "admin",
       });
-      mockExecute.mockRejectedValueOnce(
-        new Error('relation "org_members" does not exist'),
-      );
-      const ctx = await getOrgContext(EVENT);
-      expect(ctx).toEqual({
-        email: "a@b.com",
-        orgId: "sess-org",
-        orgName: null,
-        role: "admin",
+      const cause = new Error('relation "org_members" does not exist');
+      mockExecute.mockRejectedValueOnce(cause);
+      await expect(getOrgContext(EVENT)).rejects.toMatchObject({
+        name: "SessionResolutionLookupError",
+        statusCode: 500,
+        cause,
       });
     });
 
-    it("returns a null-org context when there is no session orgId", async () => {
-      mockGetSession.mockResolvedValue({ email: "a@b.com" });
-      mockExecute.mockRejectedValueOnce(
-        new Error('relation "org_members" does not exist'),
-      );
-      const ctx = await getOrgContext(EVENT);
-      expect(ctx).toEqual({
+    it("refuses a claimed session role until membership can be verified", async () => {
+      mockGetSession.mockResolvedValue({
         email: "a@b.com",
-        orgId: null,
-        orgName: null,
-        role: null,
+        orgId: "sess-org",
+        orgRole: "admin",
+      });
+      const cause = Object.assign(new Error("db query timed out"), {
+        code: "57014",
+      });
+      mockExecute.mockRejectedValueOnce(cause);
+      await expect(getOrgContext(EVENT)).rejects.toMatchObject({
+        name: "SessionResolutionUnavailableError",
+        statusCode: 503,
+        cause,
+      });
+      const failure = getOrgScopeResolutionError(EVENT);
+      expect(failure?.cause).toBe(cause);
+      queueSelect([{ orgId: "sess-org", role: "member", orgName: "Verified" }]);
+      await expect(getOrgContext(EVENT)).resolves.toEqual({
+        email: "a@b.com",
+        orgId: "sess-org",
+        orgName: "Verified",
+        role: "member",
+      });
+      expect(hasOrgScopeResolutionUnavailable(EVENT)).toBe(false);
+      expect(getOrgScopeResolutionError(EVENT)).toBeUndefined();
+    });
+
+    it("rejects the lookup when there is no session orgId", async () => {
+      mockGetSession.mockResolvedValue({ email: "a@b.com" });
+      const cause = new Error('relation "org_members" does not exist');
+      mockExecute.mockRejectedValueOnce(cause);
+      await expect(getOrgContext(EVENT)).rejects.toMatchObject({
+        name: "SessionResolutionLookupError",
+        statusCode: 500,
+        cause,
       });
     });
   });
@@ -677,8 +805,13 @@ describe("getOrgContext", () => {
 
     it("surfaces the failure instead of reporting no org", async () => {
       mockGetSession.mockResolvedValue({ email: "tim@b.com" });
-      mockExecute.mockRejectedValueOnce(transient());
-      await expect(getOrgContext(EVENT)).rejects.toThrow("db query timed out");
+      const cause = transient();
+      mockExecute.mockRejectedValueOnce(cause);
+      await expect(getOrgContext(EVENT)).rejects.toMatchObject({
+        name: "SessionResolutionUnavailableError",
+        statusCode: 503,
+        cause,
+      });
     });
 
     it("does not memoize the failure as 'no memberships'", async () => {
@@ -864,6 +997,65 @@ describe("getOrgContext", () => {
       expect(mockAppStatePut).not.toHaveBeenCalled();
     });
 
+    it.each([
+      { phase: "claim", code: "42501" },
+      { phase: "invitation", code: "57014" },
+      { phase: "domain", code: "42501" },
+      { phase: "creation", code: "57014" },
+      { phase: "creation", code: "42501" },
+      { phase: "creation", code: "42P01" },
+    ])(
+      "rejects failed $phase preparation ($code) with its classified cause",
+      async ({ phase, code }) => {
+        mockGetSession.mockResolvedValue({ email: "creator@example.test" });
+        const cause = Object.assign(
+          new Error("private org preparation failure"),
+          { code },
+        );
+        let attempted = false;
+        let orgWriteAttempts = 0;
+        const queries: string[] = [];
+        mockExecute.mockImplementation(async ({ sql }: { sql: string }) => {
+          queries.push(sql);
+          if (sql.includes("INSERT INTO organizations")) orgWriteAttempts += 1;
+          const fails =
+            phase === "claim"
+              ? sql.includes("INSERT INTO settings")
+              : phase === "invitation"
+                ? sql.includes("FROM org_invitations")
+                : phase === "domain"
+                  ? sql.includes("LOWER(allowed_domain)")
+                  : sql.includes("INSERT INTO organizations");
+          if (fails) {
+            attempted = true;
+            throw cause;
+          }
+          return { rows: [] };
+        });
+        const rejected = getOrgContext(EVENT);
+        await expect(rejected).rejects.toMatchObject({
+          statusCode: code === "57014" ? 503 : 500,
+          cause,
+        });
+        expect(attempted).toBe(true);
+        expect(orgWriteAttempts).toBe(phase === "creation" ? 1 : 0);
+        if (phase === "claim")
+          expect(
+            queries.some((sql) => sql.includes("DELETE FROM settings")),
+          ).toBe(false);
+        expect(hasOrgScopeResolutionUnavailable(EVENT)).toBe(true);
+        const failure = getOrgScopeResolutionError(EVENT);
+        expect(failure).toMatchObject({
+          statusCode: code === "57014" ? 503 : 500,
+        });
+        expect(failure?.cause).toBe(cause);
+        await expect(getOrgContext(EVENT)).rejects.toMatchObject({
+          statusCode: code === "57014" ? 503 : 500,
+          cause,
+        });
+      },
+    );
+
     it("provisions a default org for a zero-membership user by default", async () => {
       mockGetSession.mockResolvedValue({
         email: "jane@startup.dev",
@@ -949,11 +1141,14 @@ describe("getOrgContext", () => {
         [], // memberships
         [], // domain auto-join lookup
         [], // acquireClaim INSERT settings
+        [], // recheck memberships under claim
         [{ "1": 1 }], // hasPendingInvitation -> has one
       );
       mockExecute.mockResolvedValueOnce({ rows: [] });
       const ctx = await getOrgContext(EVENT);
       expect(ctx.orgId).toBeNull();
+      expect(hasOrgScopeResolutionUnavailable(EVENT)).toBe(false);
+      expect(getOrgScopeResolutionError(EVENT)).toBeUndefined();
       expect(mockPutUserSetting).not.toHaveBeenCalled();
       const sqls = mockExecute.mock.calls.map((c) => c[0].sql);
       expect(sqls.some((s) => s.includes("INSERT INTO organizations"))).toBe(
@@ -991,7 +1186,155 @@ describe("getOrgContext", () => {
       );
     });
 
-    it("bails (null org) when the auto-create claim is lost to a concurrent request", async () => {
+    it.each(["claim winner", "claim waiter"])(
+      "selects the active workspace after a membership recheck (%s)",
+      async (path) => {
+        mockGetSession.mockResolvedValue({ email: "race@example.test" });
+        mockGetUserSetting.mockResolvedValue({ orgId: "org-b" });
+        let membershipReads = 0;
+        mockExecute.mockImplementation(async ({ sql }) => {
+          if (sql.includes("FROM org_members m")) {
+            membershipReads++;
+            return {
+              rows:
+                membershipReads === 1
+                  ? []
+                  : [
+                      { orgId: "org-a", orgName: "A", role: "owner" },
+                      { orgId: "org-b", orgName: "B", role: "member" },
+                    ],
+            };
+          }
+          if (sql.includes("INSERT INTO settings") && path === "claim waiter")
+            throw new Error("duplicate key");
+          if (sql.includes("UPDATE settings SET value"))
+            return { rows: [], rowsAffected: 0 };
+          return { rows: [] };
+        });
+        expect(await getOrgContext(EVENT)).toMatchObject({
+          orgId: "org-b",
+          role: "member",
+        });
+      },
+    );
+
+    it.each(["claim winner", "claim waiter"])(
+      "validates a newly observed federated membership (%s)",
+      async (path) => {
+        mockGetSession.mockResolvedValue({ email: "race@example.test" });
+        mockValidateFederatedMembership.mockResolvedValue({
+          active: true,
+          role: "member",
+        });
+        let membershipReads = 0;
+        mockExecute.mockImplementation(async ({ sql }) => {
+          if (sql.includes("FROM org_members m")) {
+            membershipReads++;
+            return {
+              rows:
+                membershipReads === 1
+                  ? []
+                  : [
+                      {
+                        orgId: "f",
+                        orgName: "Federated",
+                        role: "owner",
+                        identityAuthority: "https://identity.example.test",
+                        identityId: "f",
+                      },
+                    ],
+            };
+          }
+          if (sql.includes("INSERT INTO settings") && path === "claim waiter")
+            throw new Error("duplicate key");
+          if (sql.includes("UPDATE settings SET value"))
+            return { rows: [], rowsAffected: 0 };
+          return { rows: [] };
+        });
+        expect(await getOrgContext(EVENT)).toMatchObject({
+          orgId: "f",
+          role: "member",
+        });
+        expect(mockValidateFederatedMembership).toHaveBeenCalledWith(EVENT, {
+          orgId: "f",
+          email: "race@example.test",
+        });
+      },
+    );
+
+    it("releases the claim when the membership recheck fails transiently", async () => {
+      mockGetSession.mockResolvedValue({ email: "race@example.test" });
+      let membershipReads = 0;
+      mockExecute.mockImplementation(async ({ sql }) => {
+        if (sql.includes("FROM org_members m") && ++membershipReads === 2) {
+          throw Object.assign(new Error("connection failure"), {
+            code: "08006",
+          });
+        }
+        return { rows: [] };
+      });
+      await expect(getOrgContext(EVENT)).rejects.toMatchObject({
+        statusCode: 503,
+        cause: expect.objectContaining({ code: "08006" }),
+      });
+      expect(hasOrgScopeResolutionUnavailable(EVENT)).toBe(true);
+      // raw-sql-ok: Vitest matcher asserting captured SQL; this statement does not construct or execute a query.
+      expect(mockExecute).toHaveBeenCalledWith({
+        sql: expect.stringContaining("DELETE FROM settings"),
+        args: ["u:race@example.test:auto-create-claim"],
+      });
+    });
+
+    it("waits for concurrent workspace creation before resolving requests", async () => {
+      mockGetSession.mockResolvedValue({ email: "race@example.test" });
+      let org: { orgId: string; orgName: string } | undefined;
+      let membershipReady = false;
+      let claimHeld = false;
+      let enterInsert!: () => void;
+      let finishInsert!: () => void;
+      const inserting = new Promise<void>((resolve) => (enterInsert = resolve));
+      const finish = new Promise<void>((resolve) => (finishInsert = resolve));
+      mockExecute.mockImplementation(async ({ sql, args }) => {
+        if (sql.includes("FROM org_members m")) {
+          return { rows: membershipReady ? [{ ...org, role: "owner" }] : [] };
+        }
+        if (sql.includes("INSERT INTO settings")) {
+          if (claimHeld) throw new Error("duplicate key");
+          claimHeld = true;
+        } else if (sql.includes("UPDATE settings SET value")) {
+          return { rows: [], rowsAffected: 0 };
+        } else if (sql.includes("INSERT INTO organizations")) {
+          org = { orgId: args[0], orgName: args[1] };
+        } else if (sql.includes("INSERT INTO org_members")) {
+          enterInsert();
+          await finish;
+          membershipReady = true;
+        }
+        return { rows: [] };
+      });
+      const first = getOrgContext(makeEvent());
+      await inserting;
+      const others = [getOrgContext(makeEvent()), getOrgContext(makeEvent())];
+      let settled = false;
+      const all = Promise.all(others).then((result) => {
+        settled = true;
+        return result;
+      });
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      try {
+        expect(settled).toBe(false);
+      } finally {
+        finishInsert();
+      }
+      const [created, ...concurrent] = [await first, ...(await all)];
+      expect(created.orgId).toBeTruthy();
+      expect(concurrent.map((ctx) => ctx.orgId)).toEqual([
+        created.orgId,
+        created.orgId,
+      ]);
+    });
+
+    it("fails closed when a concurrent auto-create claim never completes", async () => {
       process.env.AUTO_CREATE_DEFAULT_ORG = "1";
       mockGetSession.mockResolvedValue({
         email: "racer@startup.dev",
@@ -1005,9 +1348,32 @@ describe("getOrgContext", () => {
         ),
       );
       mockExecute.mockResolvedValueOnce({ rowsAffected: 0 });
-      const ctx = await getOrgContext(EVENT);
-      expect(ctx.orgId).toBeNull();
+      await expect(getOrgContext(EVENT)).rejects.toMatchObject({
+        statusCode: 503,
+      });
+      expect(hasOrgScopeResolutionUnavailable(EVENT)).toBe(true);
       expect(mockPutUserSetting).not.toHaveBeenCalled();
+    });
+
+    it("keeps a matching-domain creation deferral distinct from lookup failure", async () => {
+      process.env.AUTO_CREATE_DEFAULT_ORG = "1";
+      mockGetSession.mockResolvedValue({
+        email: "new@company.example.test",
+        emailVerified: false,
+      });
+      queueSelect([], [], [], [{ "1": 1 }], []);
+
+      const ctx = await getOrgContext(EVENT);
+
+      expect(ctx.orgId).toBeNull();
+      expect(hasOrgScopeResolutionUnavailable(EVENT)).toBe(false);
+      expect(getOrgScopeResolutionError(EVENT)).toBeUndefined();
+      expect(mockPutUserSetting).not.toHaveBeenCalled();
+      expect(
+        mockExecute.mock.calls.some(([query]) =>
+          query.sql.includes("INSERT INTO organizations"),
+        ),
+      ).toBe(false);
     });
 
     it("reclaims a STALE claim (TTL-expired) and proceeds to create the org", async () => {
@@ -1029,6 +1395,7 @@ describe("getOrgContext", () => {
       mockExecute.mockResolvedValueOnce({ rows: [] });
       mockExecute.mockResolvedValueOnce({ rows: [] });
       mockExecute.mockResolvedValueOnce({ rows: [] });
+      mockExecute.mockResolvedValueOnce({ rows: [] });
       const ctx = await getOrgContext(EVENT);
       expect(ctx.orgId).toBeTruthy();
       expect(ctx.role).toBe("owner");
@@ -1041,8 +1408,7 @@ describe("getOrgContext", () => {
     });
 
     it("does NOT auto-create when the invitation lookup ERRORS (fail closed)", async () => {
-      // hasPendingInvitation swallows DB errors and returns true so we never
-      // race ahead of an invite we couldn't read. Auto-create must be skipped.
+      // An unreadable invitation must prevent provisioning another workspace.
       process.env.AUTO_CREATE_DEFAULT_ORG = "1";
       mockGetSession.mockResolvedValue({
         email: "maybe-invited@startup.dev",
@@ -1051,12 +1417,14 @@ describe("getOrgContext", () => {
       mockExecute.mockResolvedValueOnce({ rows: [] });
       mockExecute.mockResolvedValueOnce({ rows: [] });
       mockExecute.mockResolvedValueOnce({ rows: [] });
-      mockExecute.mockRejectedValueOnce(
-        new Error('relation "org_invitations" does not exist'),
-      );
       mockExecute.mockResolvedValueOnce({ rows: [] });
-      const ctx = await getOrgContext(EVENT);
-      expect(ctx.orgId).toBeNull();
+      const cause = new Error('relation "org_invitations" does not exist');
+      mockExecute.mockRejectedValueOnce(cause);
+      mockExecute.mockResolvedValueOnce({ rows: [] });
+      await expect(getOrgContext(EVENT)).rejects.toMatchObject({
+        statusCode: 500,
+        cause,
+      });
       expect(mockPutUserSetting).not.toHaveBeenCalled();
       const sqls = mockExecute.mock.calls.map((c) => c[0].sql);
       expect(sqls.some((s) => s.includes("INSERT INTO organizations"))).toBe(
@@ -1065,6 +1433,7 @@ describe("getOrgContext", () => {
     });
 
     it("does NOT auto-create when the flag is explicitly disabled", async () => {
+      process.env.ORG_CREATION = "open";
       process.env.AUTO_CREATE_DEFAULT_ORG = "0";
       mockGetSession.mockResolvedValue({
         email: "loner@startup.dev",
@@ -1073,7 +1442,14 @@ describe("getOrgContext", () => {
       queueSelect([], []);
       const ctx = await getOrgContext(EVENT);
       expect(ctx.orgId).toBeNull();
+      expect(hasForbiddenOrgScope(EVENT)).toBe(false);
+      expect(hasOrgScopeResolutionUnavailable(EVENT)).toBe(false);
       expect(mockGetSetting).not.toHaveBeenCalled();
+      expect(
+        mockExecute.mock.calls.some(([query]) =>
+          query.sql.includes("INSERT INTO organizations"),
+        ),
+      ).toBe(false);
     });
 
     it("does NOT auto-create a personal org when org creation is closed", async () => {
@@ -1088,6 +1464,7 @@ describe("getOrgContext", () => {
       const ctx = await getOrgContext(EVENT);
 
       expect(ctx.orgId).toBeNull();
+      expect(hasForbiddenOrgScope(EVENT)).toBe(true);
       expect(mockGetSetting).not.toHaveBeenCalled();
       expect(
         mockExecute.mock.calls.some(([query]) =>
@@ -1152,6 +1529,88 @@ describe("getOrgContext", () => {
   });
 });
 
+describe("resolveOrgIdForEmailViaEvent membership", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockExecute.mockResolvedValue({ rows: [] });
+    mockGetUserSetting.mockResolvedValue(null);
+  });
+
+  const resolveDelegated = (event: ReturnType<typeof makeEvent>) =>
+    runWithRequestContext(
+      {
+        userEmail: "delegate@example.test",
+        orgId: "delegated-org",
+        a2aIdentityAssurance: "org-member",
+      },
+      () => resolveOrgIdForEmailViaEvent(event, "delegate@example.test"),
+    );
+
+  it.each(["42501", "08006"])(
+    "rejects unavailable delegated membership (%s) instead of returning Personal",
+    async (code) => {
+      const cause = Object.assign(new Error("membership read failed"), {
+        code,
+      });
+      mockExecute.mockRejectedValueOnce(cause);
+      const lookup = resolveDelegated(makeEvent());
+      await expect(lookup).rejects.toThrow();
+      await expect(lookup).rejects.not.toBeInstanceOf(ForbiddenError);
+      await expect(lookup).rejects.toBe(cause);
+    },
+  );
+
+  it("preserves definitive refusal when membership is absent", async () => {
+    await expect(resolveDelegated(makeEvent())).rejects.toBeInstanceOf(
+      ForbiddenError,
+    );
+  });
+
+  it("returns a healthy delegated organization", async () => {
+    queueSelect([
+      { orgId: "delegated-org", role: "member", orgName: "Example" },
+    ]);
+    await expect(resolveDelegated(makeEvent())).resolves.toBe("delegated-org");
+  });
+
+  it.each(["42501", "08006", "42P01"])(
+    "rejects unavailable ordinary membership (%s) without caching Personal scope",
+    async (code) => {
+      const cause = Object.assign(new Error("membership read failed"), {
+        code,
+      });
+      mockExecute.mockRejectedValueOnce(cause);
+      const event = makeEvent();
+      const resolve = () =>
+        runWithRequestContext({ userEmail: "member@example.test" }, () =>
+          resolveOrgIdForEmailViaEvent(event, "member@example.test"),
+        );
+      await expect(resolve()).rejects.toBe(cause);
+      queueSelect([
+        { orgId: "ordinary-org", role: "member", orgName: "Example" },
+      ]);
+      await expect(resolve()).resolves.toBe("ordinary-org");
+    },
+  );
+
+  it("returns Personal when the ordinary membership read succeeds without rows", async () => {
+    await expect(
+      resolveOrgIdForEmailViaEvent(makeEvent(), "personal@example.test"),
+    ).resolves.toBeNull();
+  });
+
+  it("keeps an explicit Personal scope org-less without a membership read", async () => {
+    await expect(
+      runWithRequestContext(
+        { userEmail: "personal@example.test", orgScope: "personal" },
+        () =>
+          resolveOrgIdForEmailViaEvent(makeEvent(), "personal@example.test"),
+      ),
+    ).resolves.toBeNull();
+    expect(mockExecute).not.toHaveBeenCalled();
+  });
+});
+
 describe("resolveOrgIdForEmail", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -1164,6 +1623,72 @@ describe("resolveOrgIdForEmail", () => {
     expect(await resolveOrgIdForEmail("nobody@b.com")).toBeNull();
   });
 
+  it.each(["missing-member", "email-mismatch", "missing-org"])(
+    "refuses delegated %s instead of reporting unavailable or Personal scope",
+    async (scenario) => {
+      const lookup = runWithRequestContext(
+        {
+          userEmail: "delegate@example.test",
+          orgId: scenario === "missing-org" ? undefined : "delegated-org",
+          a2aIdentityAssurance: "org-member",
+        },
+        () =>
+          resolveOrgIdForEmail(
+            scenario === "email-mismatch"
+              ? "other@example.test"
+              : "delegate@example.test",
+          ),
+      );
+      await expect(lookup).rejects.toBeInstanceOf(ForbiddenError);
+      await expect(lookup).rejects.toMatchObject({ statusCode: 403 });
+    },
+  );
+
+  it("refuses a revoked delegation at the scope result boundary", async () => {
+    await expect(
+      runWithRequestContext(
+        {
+          userEmail: "delegate@example.test",
+          orgId: "delegated-org",
+          a2aIdentityAssurance: "org-member",
+        },
+        () => resolveOrgScopeForEmail("delegate@example.test"),
+      ),
+    ).rejects.toBeInstanceOf(ForbiddenError);
+  });
+
+  it("keeps a valid delegation pinned to its organization", async () => {
+    queueSelect([{ role: "owner" }]);
+    await expect(
+      runWithRequestContext(
+        {
+          userEmail: "delegate@example.test",
+          orgId: "delegated-org",
+          a2aIdentityAssurance: "org-member",
+        },
+        () => resolveOrgIdForEmail("delegate@example.test"),
+      ),
+    ).resolves.toBe("delegated-org");
+  });
+
+  it("preserves the actual database failure while checking delegation", async () => {
+    const cause = Object.assign(
+      new Error("permission denied for table org_members"),
+      { code: "42501" },
+    );
+    mockExecute.mockRejectedValueOnce(cause);
+    await expect(
+      runWithRequestContext(
+        {
+          userEmail: "delegate@example.test",
+          orgId: "delegated-org",
+          a2aIdentityAssurance: "org-member",
+        },
+        () => resolveOrgIdForEmail("delegate@example.test"),
+      ),
+    ).rejects.toBe(cause);
+  });
+
   it("confirms personal scope when the membership query succeeds without rows", async () => {
     queueSelect([]);
     await expect(resolveOrgScopeForEmail("nobody@b.com")).resolves.toEqual({
@@ -1172,11 +1697,11 @@ describe("resolveOrgIdForEmail", () => {
   });
 
   it("keeps scope unknown when the membership query is unavailable", async () => {
-    mockExecute.mockRejectedValueOnce(
-      new Error('relation "org_members" does not exist'),
-    );
+    const cause = new Error('relation "org_members" does not exist');
+    mockExecute.mockRejectedValueOnce(cause);
     await expect(resolveOrgScopeForEmail("nobody@b.com")).resolves.toEqual({
       status: "unknown",
+      cause,
     });
   });
 
@@ -1220,12 +1745,40 @@ describe("resolveOrgIdForEmail", () => {
     expect(mockExecute.mock.calls[0][0].args).toEqual(["mixed@case.com"]);
   });
 
-  it("returns null on a DB error (missing tables) rather than throwing", async () => {
-    mockExecute.mockRejectedValueOnce(
-      new Error('relation "org_members" does not exist'),
-    );
-    expect(await resolveOrgIdForEmail("a@b.com")).toBeNull();
+  it.each([
+    new Error('relation "org_members" does not exist'),
+    Object.assign(new Error("permission denied for table org_members"), {
+      code: "42501",
+    }),
+  ])("throws when organization scope is unavailable: %s", async (error) => {
+    mockExecute.mockRejectedValueOnce(error);
+    await expect(resolveOrgIdForEmail("a@b.com")).rejects.toBe(error);
   });
+
+  it("keeps a non-Error membership failure as the cause of an Error", async () => {
+    const cause = { code: "42501", message: "fake membership read failure" };
+    mockExecute.mockRejectedValueOnce(cause);
+    const lookup = resolveOrgIdForEmail("a@b.com");
+    await expect(lookup).rejects.toBeInstanceOf(Error);
+    await expect(lookup).rejects.toMatchObject({
+      message: "Organization scope is unavailable",
+      cause,
+    });
+  });
+
+  it.each(["ECONNREFUSED", "EAI_AGAIN", "CONNECT_TIMEOUT", "ETIMEDOUT"])(
+    "propagates raw membership transport %s without unknown scope",
+    async (code) => {
+      const cause = Object.assign(
+        new Error("Fake private network diagnostics"),
+        { code },
+      );
+      mockExecute.mockRejectedValueOnce(cause);
+      await expect(resolveOrgScopeForEmail("member@example.test")).rejects.toBe(
+        cause,
+      );
+    },
+  );
 
   it("throws when org_members is unreadable, so callers cannot mistake it for 'no org'", async () => {
     mockExecute.mockRejectedValueOnce(
@@ -1289,6 +1842,112 @@ describe("resolveActiveOrgIdForStorageCredential", () => {
     mockGetUserSetting.mockRejectedValueOnce(new Error("setting read failed"));
     await expect(
       resolveActiveOrgIdForStorageCredential("alice@example.com"),
+    ).rejects.toThrow("setting read failed");
+  });
+});
+
+describe("resolveCallerWorkspaceForEmail", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockExecute.mockResolvedValue({ rows: [{ orgId: "only-org" }] });
+    mockGetUserSetting.mockResolvedValue(null);
+  });
+
+  it("returns the person's one current membership", async () => {
+    await expect(
+      resolveCallerWorkspaceForEmail("Alice@Example.com"),
+    ).resolves.toBe("only-org");
+
+    const query = mockExecute.mock.calls[0][0];
+    expect(query.sql).toContain("federation_removal_pending_at IS NULL");
+    expect(query.sql).toContain("INNER JOIN organizations");
+    expect(query.sql).toContain("ORDER BY m.joined_at ASC, m.org_id ASC");
+    expect(query.args).toEqual(["alice@example.com"]);
+    expect(mockGetUserSetting).toHaveBeenCalledWith(
+      "alice@example.com",
+      "active-org-id",
+      { bypassCache: true },
+    );
+  });
+
+  it.each([
+    ["no membership", [], null],
+    ["an explicit Personal choice", [{ orgId: "only-org" }], { orgId: null }],
+  ])("returns no workspace for %s", async (_case, rows, setting) => {
+    mockExecute.mockResolvedValue({ rows });
+    mockGetUserSetting.mockResolvedValue(setting);
+
+    await expect(
+      resolveCallerWorkspaceForEmail("alice@example.com"),
+    ).resolves.toBeUndefined();
+  });
+
+  it("returns the saved workspace when the person has several", async () => {
+    mockExecute.mockResolvedValue({
+      rows: [{ orgId: "org-a" }, { orgId: "org-b" }],
+    });
+    mockGetUserSetting.mockResolvedValue({ orgId: "org-b" });
+
+    await expect(
+      resolveCallerWorkspaceForEmail("alice@example.com"),
+    ).resolves.toBe("org-b");
+  });
+
+  it.each([
+    ["no saved choice", null],
+    ["a saved choice they left", { orgId: "left-org" }],
+  ])(
+    "falls back to the first membership with several and %s",
+    async (_case, setting) => {
+      mockExecute.mockResolvedValue({
+        rows: [{ orgId: "org-a" }, { orgId: "org-b" }],
+      });
+      mockGetUserSetting.mockResolvedValue(setting);
+
+      await expect(
+        resolveCallerWorkspaceForEmail("alice@example.com"),
+      ).resolves.toBe("org-a");
+    },
+  );
+
+  it("returns no workspace for an explicit Personal choice among several", async () => {
+    mockExecute.mockResolvedValue({
+      rows: [{ orgId: "org-a" }, { orgId: "org-b" }],
+    });
+    mockGetUserSetting.mockResolvedValue({ orgId: null });
+
+    await expect(
+      resolveCallerWorkspaceForEmail("alice@example.com"),
+    ).resolves.toBeUndefined();
+  });
+
+  it("keeps the one membership when the saved choice names another workspace", async () => {
+    mockGetUserSetting.mockResolvedValue({ orgId: "stale-org" });
+
+    await expect(
+      resolveCallerWorkspaceForEmail("alice@example.com"),
+    ).resolves.toBe("only-org");
+  });
+
+  it("treats an app without workspace tables as having none", async () => {
+    mockExecute.mockRejectedValueOnce(
+      new Error('relation "org_members" does not exist'),
+    );
+
+    await expect(
+      resolveCallerWorkspaceForEmail("alice@example.com"),
+    ).resolves.toBeUndefined();
+  });
+
+  it("propagates other membership and setting read failures", async () => {
+    mockExecute.mockRejectedValueOnce(new Error("membership read failed"));
+    await expect(
+      resolveCallerWorkspaceForEmail("alice@example.com"),
+    ).rejects.toThrow("membership read failed");
+
+    mockGetUserSetting.mockRejectedValueOnce(new Error("setting read failed"));
+    await expect(
+      resolveCallerWorkspaceForEmail("alice@example.com"),
     ).rejects.toThrow("setting read failed");
   });
 });
@@ -1637,7 +2296,12 @@ describe("domain & A2A secret lookups (A2A receiving-side scoping)", () => {
 
   it("resolves org credentials with normalized domain and preserves lookup failures", async () => {
     queueSelect([
-      { id: "org1", allowed_domain: "Acme.COM", a2a_secret: " secret " },
+      {
+        id: "org1",
+        allowed_domain: "Acme.COM",
+        a2a_secret: " secret ",
+        a2a_member_delegation_enabled: true,
+      },
     ]);
     await expect(
       resolveA2AOrganizationCredentialsByDomain(" ACME.COM "),
@@ -1645,6 +2309,7 @@ describe("domain & A2A secret lookups (A2A receiving-side scoping)", () => {
       orgId: "org1",
       orgDomain: "acme.com",
       secret: "secret",
+      a2aMemberDelegationEnabled: true,
     });
     expect(mockExecute.mock.calls[0]?.[0].args).toEqual(["acme.com"]);
 

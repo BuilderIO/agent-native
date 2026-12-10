@@ -1,5 +1,5 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type { ElementInfo } from "@/components/design/types";
 import { resolveInteractEntry } from "@/pages/design-editor/interact-entry";
@@ -7,11 +7,7 @@ import type {
   PendingLiveNonStyleEdit,
   PendingVisualStyleEdit,
 } from "@/pages/design-editor/pending-edits";
-import {
-  resolveModeChangeView,
-  resolveModeForAnnotateLab,
-  type AnnotateLabStatus,
-} from "@/pages/design-editor/tool-state";
+import { resolveModeChangeView } from "@/pages/design-editor/tool-state";
 import type {
   DesignFile,
   DesignTool,
@@ -19,8 +15,7 @@ import type {
 } from "@/pages/design-editor/types";
 
 export interface ModeChangeArgs {
-  activeFile: DesignFile;
-  annotateLab: AnnotateLabStatus;
+  activeFile: DesignFile | undefined;
   canEditDesign: boolean;
   hasPendingVisualEdits?: boolean;
   onPendingVisualEditsBlocked: () => void;
@@ -29,7 +24,7 @@ export interface ModeChangeArgs {
   enterSingleScreen: (
     fileId?: string | null,
     options?: { keepInteractDevice?: boolean },
-  ) => void;
+  ) => boolean | void;
   files: DesignFile[];
   pendingLiveNonStyleEdits: PendingLiveNonStyleEdit[];
   pendingVisualStyleEdits: PendingVisualStyleEdit[];
@@ -41,7 +36,6 @@ export interface ModeChangeArgs {
   ) => void;
   setActiveFileId: Dispatch<SetStateAction<string | null>>;
   setActiveTool: Dispatch<SetStateAction<DesignTool>>;
-  setDrawMode: Dispatch<SetStateAction<boolean>>;
   setMode: Dispatch<SetStateAction<EditorMode>>;
   setPinMode: Dispatch<SetStateAction<boolean>>;
   setSelectedElement: Dispatch<SetStateAction<ElementInfo | null>>;
@@ -61,7 +55,6 @@ export interface ModeChangeArgs {
 export function runModeChange(
   {
     activeFile,
-    annotateLab,
     canEditDesign,
     clearPendingLiveEditState,
     onPendingVisualEditsBlocked,
@@ -75,7 +68,6 @@ export function runModeChange(
     requestPendingVisualStyleRevert,
     setActiveFileId,
     setActiveTool,
-    setDrawMode,
     setMode,
     setPinMode,
     setSelectedElement,
@@ -97,8 +89,8 @@ export function runModeChange(
     /** A screen change made from inside Interact keeps the chosen device. */
     keepInteractDevice?: boolean;
   },
-) {
-  const next = resolveModeForAnnotateLab(requested, annotateLab);
+): boolean {
+  const next = requested;
   const interactEntry =
     next === "interact"
       ? resolveInteractEntry({
@@ -120,18 +112,17 @@ export function runModeChange(
     : options?.targetFileId
       ? files.find((file) => file.id === options.targetFileId)
       : activeFile;
-  if (!canEditDesign && next === "annotate") return;
   if (interactEntry && !nextActiveFile) {
-    toast.error(
-      t(
+    toast.add({
+      type: "error",
+      title: t(
         interactEntry.kind === "none" && interactEntry.reason === "no-pages"
           ? "designEditor.responsiveInteract.noScreens"
           : "designEditor.responsiveInteract.unknownScreen",
       ),
-    );
-    return;
+    });
+    return false;
   }
-  if (next === "annotate" && !nextActiveFile) return;
   if (
     next === "interact" &&
     hasPendingVisualEdits &&
@@ -139,8 +130,11 @@ export function runModeChange(
     !options?.pendingLiveEditsAlreadyHandled
   ) {
     onPendingVisualEditsBlocked();
-    toast.error(t("designEditor.pendingVisualStyles.interactBlocked"));
-    return;
+    toast.add({
+      type: "error",
+      title: t("designEditor.pendingVisualStyles.interactBlocked"),
+    });
+    return false;
   }
   if (options?.discardPendingLiveEdits) {
     requestPendingVisualStyleRevert(pendingVisualStyleEdits);
@@ -153,31 +147,35 @@ export function runModeChange(
     viewMode: viewModeRef.current,
   });
   if (routing === "enter-single-interact") {
-    rememberOverviewScreenSelection(nextActiveFile!.id);
-    setOverviewInteractScreenId(nextActiveFile!.id);
-    enterSingleScreen(nextActiveFile?.id);
-    return;
+    if (!nextActiveFile) return false;
+    const entered = options?.keepInteractDevice
+      ? enterSingleScreen(nextActiveFile.id, { keepInteractDevice: true })
+      : enterSingleScreen(nextActiveFile.id);
+    if (entered === false) return false;
+    rememberOverviewScreenSelection(nextActiveFile.id);
+    setOverviewInteractScreenId(nextActiveFile.id);
+    return true;
   }
   if (routing === "enter-overview") {
-    setOverviewInteractScreenId(null);
     if (options?.targetFileId) setActiveFileId(options.targetFileId);
     enterOverviewFromZoom(next);
-    return;
+    return true;
   }
   if (next === "interact" && overviewInteractScreenId) {
-    setOverviewInteractScreenId(nextActiveFile!.id);
+    if (!nextActiveFile) return false;
     if (
       options?.targetFileId &&
-      nextActiveFile!.id !== overviewInteractScreenId
+      nextActiveFile.id !== overviewInteractScreenId
     ) {
-      rememberOverviewScreenSelection(nextActiveFile!.id);
-      if (options.keepInteractDevice) {
-        enterSingleScreen(nextActiveFile!.id, { keepInteractDevice: true });
-      } else {
-        enterSingleScreen(nextActiveFile!.id);
-      }
-      return;
+      const entered = options.keepInteractDevice
+        ? enterSingleScreen(nextActiveFile.id, { keepInteractDevice: true })
+        : enterSingleScreen(nextActiveFile.id);
+      if (entered === false) return false;
+      rememberOverviewScreenSelection(nextActiveFile.id);
+      setOverviewInteractScreenId(nextActiveFile.id);
+      return true;
     }
+    setOverviewInteractScreenId(nextActiveFile.id);
   }
   if (options?.targetFileId) setActiveFileId(options.targetFileId);
   else if (
@@ -190,17 +188,7 @@ export function runModeChange(
   setMode(next);
   setSelectedElement(null);
 
-  if (next === "annotate") {
-    setActiveTool("draw");
-    setDrawMode(true);
-    setPinMode(false);
-  } else if (next === "interact") {
-    setActiveTool("move");
-    setDrawMode(false);
-    setPinMode(false);
-  } else {
-    setActiveTool("move");
-    setDrawMode(false);
-    setPinMode(false);
-  }
+  setActiveTool("move");
+  setPinMode(false);
+  return true;
 }

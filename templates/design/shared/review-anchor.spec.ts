@@ -9,6 +9,13 @@ import {
 describe("review anchors", () => {
   const point = { xPct: 24, yPct: 68 };
 
+  it("keeps the run a pin was placed after even when it has no code location", () => {
+    expect(parseReviewAnchor({ point, captureRunId: "run-1" })).toEqual({
+      point,
+      captureRunId: "run-1",
+    });
+  });
+
   it("uses the node position when the node id resolves", () => {
     expect(
       resolveReviewAnchor({ nodeId: "hero-title", point }, (nodeId) =>
@@ -32,7 +39,9 @@ describe("review anchors", () => {
         { selector: "body > main > section", point },
         () => null,
         (selector) =>
-          selector === "body > main > section" ? { xPct: 55, yPct: 35 } : null,
+          selector === "body > main > section"
+            ? { status: "matched", point: { xPct: 55, yPct: 35 } }
+            : { status: "not-found" },
       ),
     ).toMatchObject({
       source: "selector",
@@ -154,7 +163,7 @@ describe("review anchors", () => {
       resolveReviewAnchor(
         anchor,
         () => null,
-        () => null,
+        () => ({ status: "not-found" }),
         "screen-1",
       ),
     ).toMatchObject({ source: "point", point: anchor.screenPoint });
@@ -162,9 +171,54 @@ describe("review anchors", () => {
       resolveReviewAnchor(
         anchor,
         () => null,
-        () => null,
+        () => ({ status: "not-found" }),
         "screen-2",
       ),
     ).toMatchObject({ source: "point", point });
+  });
+
+  it("keeps selector failures distinct while falling back to the stored point", () => {
+    const anchor = { selector: "[", point };
+    const invalid = resolveReviewAnchor(
+      anchor,
+      () => null,
+      () => ({
+        status: "invalid-selector",
+      }),
+    );
+    const missing = resolveReviewAnchor(
+      anchor,
+      () => null,
+      () => ({
+        status: "not-found",
+      }),
+    );
+
+    expect(invalid).toMatchObject({
+      source: "point",
+      point,
+      selectorResolution: "invalid-selector",
+    });
+    expect(missing).toMatchObject({
+      source: "point",
+      point,
+      selectorResolution: "not-found",
+    });
+  });
+});
+
+describe("node-attached anchors", () => {
+  it("keeps the screen id of an anchor that names a node and no screen point", () => {
+    expect(
+      parseReviewAnchor({
+        nodeId: "hero",
+        screenId: "screen-1",
+        point: { xPct: 90, yPct: 10 },
+      }),
+    ).toEqual({
+      nodeId: "hero",
+      screenId: "screen-1",
+      point: { xPct: 90, yPct: 10 },
+    });
   });
 });

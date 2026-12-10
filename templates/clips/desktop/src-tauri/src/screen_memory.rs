@@ -13,7 +13,7 @@ use std::fs::{File, OpenOptions};
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, AtomicU8, Ordering};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Condvar, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 use tauri::{AppHandle, Emitter, Manager};
 
@@ -37,7 +37,10 @@ const EXCLUSION_MARKERS_IN_FLIGHT_MASK: u64 = 0xFFFF << 1;
 const CAPTURE_START_GATE_GENERATION_INCREMENT: u64 = 1 << 17;
 const CAPTURE_START_GATE_GENERATION_MASK: u64 = !(CAPTURE_START_GATE_GENERATION_INCREMENT - 1);
 const SCREEN_MEMORY_MCP_NAME: &str = "clips-screen-memory";
-
+const RETENTION_SWEEP_INTERVAL: Duration = Duration::from_secs(10 * 60);
+/// How long a segment waits to try transcribing again after the local model
+/// turned it away because a meeting's runs hold the other model.
+const TRANSCRIPT_RETRY_AFTER: Duration = Duration::from_secs(60);
 static SEGMENT_COUNTER: AtomicU64 = AtomicU64::new(0);
 
 #[derive(Default)]
@@ -45,10 +48,86 @@ pub struct ScreenMemoryState {
     inner: Mutex<ScreenMemoryRuntime>,
     indexing: Mutex<()>,
     transition: Mutex<()>,
+    // Pruning rewrites the event log through a temporary file, so an append that lands
+    // between its read and its rename would be lost.
+    event_log: Mutex<()>,
+    // A rebuild reads history and then writes its manifest; a Clear History landing between
+    // those steps would have the manifest restore what it removed.
+    chapters: Mutex<()>,
+    history_clear: HistoryClearGate,
     // Exclusion markers increment before locking `inner`; the reservation CAS
     // orders replacement starts against those immediate markers.
     capture_start_gate: Arc<AtomicU64>,
     exclusion_applied_generation: AtomicU64,
+    // Wakes a transcript worker waiting out deferred jobs when a new job
+    // arrives, so the new one does not wait behind them.
+    transcript_wake: Condvar,
+}
+
+// A segment finalized outside `transition` holds `writes` while it persists, and Clear History
+// holds it for its whole removal. The segment either lands before the clear can remove it, or
+// sees the new generation and discards itself.
+#[derive(Default)]
+struct HistoryClearGate {
+    generation: AtomicU64,
+    writes: Mutex<()>,
+}
+
+impl HistoryClearGate {
+    fn generation(&self) -> u64 {
+        self.generation.load(Ordering::Acquire)
+    }
+
+    fn begin_clear(&self) -> Result<MutexGuard<'_, ()>, String> {
+        let writes = self.writes.lock().map_err(|error| error.to_string())?;
+        self.generation.fetch_add(1, Ordering::AcqRel);
+        Ok(writes)
+    }
+
+    fn lock_unless_cleared(&self, generation: u64) -> Result<Option<MutexGuard<'_, ()>>, String> {
+        let writes = self.writes.lock().map_err(|error| error.to_string())?;
+        Ok((self.generation() == generation).then_some(writes))
+    }
+}
+
+// Pruning and consumers decide under this one record, so a pin and a deletion cannot each act
+// on a decision the other has already overturned. A user's explicit delete or Clear History
+// deliberately ignores it: their request to erase history outranks a consumer, which then
+// fails on its next read.
+#[derive(Default)]
+struct SegmentReservations {
+    pins: HashMap<String, BTreeSet<String>>,
+    deleting: BTreeSet<String>,
+}
+
+impl SegmentReservations {
+    fn reserve(&mut self, segment_id: &str, pin_id: &str) -> Result<(), String> {
+        if self.deleting.contains(segment_id) {
+            return Err(format!("Rewind segment {segment_id} is being deleted."));
+        }
+        self.pins
+            .entry(segment_id.to_owned())
+            .or_default()
+            .insert(pin_id.to_owned());
+        Ok(())
+    }
+
+    fn release(&mut self, segment_id: &str, pin_id: &str) {
+        if let Some(pins) = self.pins.get_mut(segment_id) {
+            pins.remove(pin_id);
+            if pins.is_empty() {
+                self.pins.remove(segment_id);
+            }
+        }
+    }
+
+    fn claim_for_deletion(&mut self, segment_id: &str) -> bool {
+        !self.pins.contains_key(segment_id) && self.deleting.insert(segment_id.to_owned())
+    }
+
+    fn finish_deletion(&mut self, segment_id: &str) {
+        self.deleting.remove(segment_id);
+    }
 }
 
 #[derive(Default)]
@@ -69,7 +148,7 @@ struct ScreenMemoryRuntime {
     transcript_worker_running: bool,
     transcript_active_segment: Option<String>,
     transcript_cancelled_segments: BTreeSet<String>,
-    segment_pins: HashMap<String, BTreeSet<String>>,
+    segment_reservations: SegmentReservations,
 }
 
 struct ActiveExclusionGap {
@@ -288,6 +367,9 @@ struct ActiveScreenMemorySegment {
     width: Option<u32>,
     height: Option<u32>,
     capture_mode: RewindCaptureMode,
+    /// The cadence profile this producer was started with. An attached Clip
+    /// can raise the live rate; this stays the passive profile it returns to.
+    capture_profile: native_screen::NativeCaptureProfile,
     exclusion_state: Arc<AtomicU8>,
     graph_epoch_id: String,
     graph_started_elapsed_ms: u64,
@@ -308,6 +390,8 @@ struct ScreenMemoryOcrJob {
 #[derive(Clone)]
 struct ScreenMemoryTranscriptJob {
     segment: ScreenMemorySegmentMetadata,
+    /// Set when the job was deferred: the worker passes over it until then.
+    not_before: Option<Instant>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -414,6 +498,7 @@ pub struct ScreenMemoryActiveSegment {
     pub duration_ms: u128,
     pub width: Option<u32>,
     pub height: Option<u32>,
+    pub capture_mode: RewindCaptureMode,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -483,6 +568,91 @@ pub fn sync_from_config(app: &AppHandle, feature_config: &FeatureConfig) {
     if let Err(err) = ensure_running(app, &config) {
         record_error(app, err);
     }
+}
+
+/// Apply a changed `rewindPassiveFiveFps` flag to the running producer. The
+/// change is a stop/start transition, so it waits while Rewind is off, paused,
+/// suspended for another capture, or shared with an explicit Clip; the Clip's
+/// release, the next rotation, or the next start applies it instead.
+pub(crate) fn sync_remote_capture_profile(app: &AppHandle) -> Result<(), String> {
+    let state = app.state::<ScreenMemoryState>();
+    let _transition = state.transition.lock().map_err(|error| error.to_string())?;
+    let config = normalize_screen_memory_config(crate::config::feature_config(app).screen_memory);
+    if !config.enabled || config.paused || crate::rewind_capture_suspension::is_active(app) {
+        return Ok(());
+    }
+    let current = {
+        let runtime = state.inner.lock().map_err(|error| error.to_string())?;
+        let Some(active) = runtime.active.as_ref() else {
+            return Ok(());
+        };
+        if !capture_profile_transition_due(app, active) {
+            return Ok(());
+        }
+        active.capture_profile
+    };
+    crate::logfile::diagnostic(&format!(
+        "[capture-profile] remote flag transition current={} desired={}",
+        current.name(),
+        desired_capture_profile().name()
+    ));
+    rotate_segment_inner(app, &config)
+}
+
+/// The profile a newly started passive Rewind producer uses.
+fn desired_capture_profile() -> native_screen::NativeCaptureProfile {
+    native_screen::NativeCaptureProfile::rewind(
+        crate::remote_flags::current().rewind_passive_five_fps,
+    )
+}
+
+/// The profile a Rewind producer starts at now. While an explicit Clip is
+/// prepared or recording, a new producer (an audio upgrade, a mode change)
+/// starts at the ordinary rate, never the passive one: the Clip, or a Clip
+/// built from pinned Rewind segments, may depend on it. The post-Clip sync or
+/// the next rotation moves it to the passive profile afterwards.
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+fn starting_capture_profile(app: &AppHandle) -> native_screen::NativeCaptureProfile {
+    starting_capture_profile_decision(desired_capture_profile(), || {
+        crate::rewind_clip::is_prepared_or_active(app)
+    })
+}
+
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+fn starting_capture_profile_decision(
+    desired: native_screen::NativeCaptureProfile,
+    clip_attached: impl FnOnce() -> bool,
+) -> native_screen::NativeCaptureProfile {
+    let ordinary = native_screen::NativeCaptureProfile::rewind(false);
+    if desired != ordinary && clip_attached() {
+        ordinary
+    } else {
+        desired
+    }
+}
+
+/// Whether the running producer should be replaced to reach the flag's
+/// profile now. Never while an explicit Clip shares it: the Clip's own demand
+/// sets the live rate, and replacing the producer would cut its recording.
+/// The producer's own cadence demand is checked as well as the Clip slots:
+/// demand is acquired under Screen Memory's transition lock, which every
+/// caller holds, so it cannot change during this check.
+fn capture_profile_transition_due(app: &AppHandle, active: &ActiveScreenMemorySegment) -> bool {
+    capture_profile_transition_decision(
+        active.capture_profile,
+        desired_capture_profile(),
+        || active.backend.has_cadence_demand(),
+        || crate::rewind_clip::is_prepared_or_active(app),
+    )
+}
+
+fn capture_profile_transition_decision(
+    current: native_screen::NativeCaptureProfile,
+    desired: native_screen::NativeCaptureProfile,
+    cadence_demand_held: impl FnOnce() -> bool,
+    clip_attached: impl FnOnce() -> bool,
+) -> bool {
+    current != desired && !cadence_demand_held() && !clip_attached()
 }
 
 #[tauri::command]
@@ -1131,6 +1301,7 @@ fn build_status(app: &AppHandle) -> Result<ScreenMemoryStatus, String> {
                     duration_ms: active.started_at.elapsed().as_millis(),
                     width: active.width,
                     height: active.height,
+                    capture_mode: active.capture_mode,
                 }),
             guard.last_error.clone(),
             guard.exclusion_active,
@@ -1810,7 +1981,7 @@ fn wait_for_rotation(
             mode_change_retry_at = screen_memory_mode_change_pending(app)?
                 .then(|| mode_change_retry_at.unwrap_or(now + mode_retry_delay));
             if now >= next_sample {
-                append_event(app, event);
+                append_worker_event(app, stop, event);
                 next_sample = now + Duration::from_secs(live_config.sample_interval_seconds.max(1));
             }
             next_exclusion_poll = now + EXCLUSION_POLL_INTERVAL;
@@ -1848,7 +2019,7 @@ fn suspend_for_detected_exclusion(
     reason: &'static str,
 ) -> RotationWait {
     mark_active_segment_exclusion_tainted(app);
-    append_event(app, coverage_gap_event(reason));
+    append_worker_event(app, stop, coverage_gap_event(reason));
     if let Err(error) = suspend_for_exclusion(app) {
         record_error(app, error);
     }
@@ -2212,22 +2383,49 @@ fn remove_discarded_sidecars(paths: &[PathBuf]) -> Result<(), String> {
 }
 
 fn append_event(app: &AppHandle, event: ScreenMemoryEvent) {
-    if let Err(err) = append_event_inner(app, &event) {
+    if let Err(err) = append_event_inner(app, &event, None) {
         eprintln!("[clips-tray] Screen Memory event append failed: {err}");
     }
 }
 
-fn append_event_inner(app: &AppHandle, event: &ScreenMemoryEvent) -> Result<(), String> {
+fn append_worker_event(app: &AppHandle, stop: &AtomicBool, event: ScreenMemoryEvent) {
+    if let Err(err) = append_event_inner(app, &event, Some(stop)) {
+        eprintln!("[clips-tray] Screen Memory event append failed: {err}");
+    }
+}
+
+fn append_event_inner(
+    app: &AppHandle,
+    event: &ScreenMemoryEvent,
+    stop: Option<&AtomicBool>,
+) -> Result<bool, String> {
     let path = screen_memory_events_path(app)?;
+    let state = app.state::<ScreenMemoryState>();
+    append_event_path(&state.event_log, &path, event, stop)
+}
+
+fn append_event_path(
+    event_log: &Mutex<()>,
+    path: &Path,
+    event: &ScreenMemoryEvent,
+    stop: Option<&AtomicBool>,
+) -> Result<bool, String> {
+    let _event_log = event_log.lock().map_err(|error| error.to_string())?;
+    // Clear History stops the producer before taking this same log lock. A
+    // producer already waiting here must not recreate the cleared log.
+    if stop.is_some_and(|stop| stop.load(Ordering::Relaxed)) {
+        return Ok(false);
+    }
     let mut file = OpenOptions::new()
         .create(true)
         .append(true)
-        .open(&path)
+        .open(path)
         .map_err(|e| format!("screen memory events open failed: {e}"))?;
     serde_json::to_writer(&mut file, event)
         .map_err(|e| format!("screen memory event encode failed: {e}"))?;
     file.write_all(b"\n")
-        .map_err(|e| format!("screen memory event write failed: {e}"))
+        .map_err(|e| format!("screen memory event write failed: {e}"))?;
+    Ok(true)
 }
 
 fn rotate_segment(app: &AppHandle, config: &ScreenMemoryConfig) -> Result<(), String> {
@@ -2302,7 +2500,12 @@ fn rotate_segment_inner(app: &AppHandle, config: &ScreenMemoryConfig) -> Result<
             let _ = app.emit(SCREEN_MEMORY_EVENT, ());
             return Ok(());
         }
-        if active.capture_mode == config.capture_mode {
+        // A fence keeps the physical producer, so a pending cadence profile
+        // change takes the same stop/start path as a mode change.
+        if active.capture_mode == config.capture_mode
+            && !capture_profile_transition_due(app, &active)
+        {
+            retry_unapplied_cadence(&active);
             match fence_rotate_segment(app, active) {
                 Ok((segment, next)) => {
                     if let Err(error) = write_segment_metadata(app, &segment) {
@@ -2346,6 +2549,18 @@ fn rotate_segment_inner(app: &AppHandle, config: &ScreenMemoryConfig) -> Result<
         }
     };
     install_rotated_segment(app, next)
+}
+
+/// A fenced rotation keeps the producer, so it is where a live cadence update
+/// that failed gets another try: one attempt per rotation, made under Screen
+/// Memory's transition lock so it stays ordered with a Clip acquiring demand.
+fn retry_unapplied_cadence(active: &ActiveScreenMemorySegment) {
+    if let Err(error) = active.backend.retry_unapplied_cadence() {
+        crate::logfile::diagnostic(&format!(
+            "[capture-profile] code=rewind-passive-cadence-retry-failed segment={} error={error}",
+            active.id
+        ));
+    }
 }
 
 fn rotate_segment_with_capture_mode_change(
@@ -2691,6 +2906,7 @@ fn fence_rotate_segment(
             width: active.width,
             height: active.height,
             capture_mode: active.capture_mode,
+            capture_profile: active.capture_profile,
             exclusion_state: Arc::new(AtomicU8::new(0)),
             graph_epoch_id: active.graph_epoch_id,
             graph_started_elapsed_ms: graph_elapsed_ms(app, boundary),
@@ -2728,20 +2944,12 @@ pub(crate) fn resume_physical_capture(app: &AppHandle) -> Result<(), String> {
     let _transition = state.transition.lock().map_err(|error| error.to_string())?;
     if let Some(suspended) = take_suspended_active_segment(app)? {
         let finalize_app = app.clone();
+        let generation = state.history_clear.generation();
         eprintln!("[clips-tray] finalizing suspended Screen Memory segment in background");
         tauri::async_runtime::spawn_blocking(move || {
-            let result = finalize_active_segment_at(
-                &finalize_app,
-                suspended.active,
-                suspended.ended_at,
-                suspended.ended_at_iso,
-            )
-            .and_then(|segment| {
-                persist_finalized_segment(&finalize_app, segment)?;
-                let _ = finalize_app.emit(SCREEN_MEMORY_EVENT, ());
-                Ok(())
-            });
-            if let Err(error) = result {
+            if let Err(error) =
+                finalize_suspended_unless_cleared(&finalize_app, suspended, generation)
+            {
                 record_error(&finalize_app, error);
             }
         });
@@ -2755,6 +2963,35 @@ pub(crate) fn resume_physical_capture(app: &AppHandle) -> Result<(), String> {
     if config.enabled && !config.paused && !exclusion_active {
         ensure_running_inner(app, &config)?;
     }
+    Ok(())
+}
+
+fn finalize_suspended_unless_cleared(
+    app: &AppHandle,
+    suspended: SuspendedScreenMemorySegment,
+    generation: u64,
+) -> Result<(), String> {
+    let state = app.state::<ScreenMemoryState>();
+    let Some(_writes) = state.history_clear.lock_unless_cleared(generation)? else {
+        let segment_id = suspended.active.id.clone();
+        discard_active_segment(suspended.active);
+        return discard_segment_artifacts(app, &segment_id);
+    };
+    finalize_suspended_segment(app, suspended)
+}
+
+fn finalize_suspended_segment(
+    app: &AppHandle,
+    suspended: SuspendedScreenMemorySegment,
+) -> Result<(), String> {
+    let segment = finalize_active_segment_at(
+        app,
+        suspended.active,
+        suspended.ended_at,
+        suspended.ended_at_iso,
+    )?;
+    persist_finalized_segment(app, segment)?;
+    let _ = app.emit(SCREEN_MEMORY_EVENT, ());
     Ok(())
 }
 
@@ -2952,6 +3189,7 @@ fn start_new_segment(
         let (fallback_width, fallback_height) = native_screen::primary_monitor_size(app);
 
         let visuals_audio = capture_mode == RewindCaptureMode::VisualsAudio;
+        let requested_profile = starting_capture_profile(app);
         match native_screen::start_segmented_custom_screencapturekit_backend_at(
             app,
             &mp4_path,
@@ -2964,6 +3202,7 @@ fn start_new_segment(
             None,
             None,
             false,
+            requested_profile,
         ) {
             Ok((backend, width, height)) => {
                 let started_at = Instant::now();
@@ -2977,6 +3216,7 @@ fn start_new_segment(
                     width: width.or(fallback_width),
                     height: height.or(fallback_height),
                     capture_mode,
+                    capture_profile: requested_profile,
                     exclusion_state: Arc::new(AtomicU8::new(0)),
                     graph_epoch_id: graph_epoch_id(app),
                     graph_started_elapsed_ms: graph_elapsed_ms(app, started_at),
@@ -3017,6 +3257,9 @@ fn start_new_segment(
             width: width.or(fallback_width),
             height: height.or(fallback_height),
             capture_mode,
+            // The legacy fallback has no cadence control and must never be
+            // represented as the flagged passive profile.
+            capture_profile: native_screen::NativeCaptureProfile::rewind(false),
             exclusion_state: Arc::new(AtomicU8::new(0)),
             graph_epoch_id: graph_epoch_id(app),
             graph_started_elapsed_ms: graph_elapsed_ms(app, started_at),
@@ -3449,29 +3692,35 @@ fn enqueue_segment_transcript(app: &AppHandle, segment: ScreenMemorySegmentMetad
         record_error(app, error);
         return;
     }
-    let should_start = app.try_state::<ScreenMemoryState>().is_some_and(|state| {
-        state
-            .inner
-            .lock()
-            .map(|mut runtime| {
-                if runtime.transcript_cancelled_segments.contains(&segment.id) {
-                    return false;
-                }
-                runtime
-                    .transcript_queue
-                    .push_back(ScreenMemoryTranscriptJob { segment });
-                if runtime.transcript_worker_running {
-                    false
-                } else {
-                    runtime.transcript_worker_running = true;
-                    true
-                }
-            })
-            .unwrap_or(false)
-    });
+    let should_start = app
+        .try_state::<ScreenMemoryState>()
+        .is_some_and(|state| queue_transcript_job(&state, segment));
     if should_start {
         let app = app.clone();
         std::thread::spawn(move || run_transcript_queue(app));
+    }
+}
+
+/// Queues a transcript job and says whether a worker must be started for it.
+fn queue_transcript_job(state: &ScreenMemoryState, segment: ScreenMemorySegmentMetadata) -> bool {
+    let Ok(mut runtime) = state.inner.lock() else {
+        return false;
+    };
+    if runtime.transcript_cancelled_segments.contains(&segment.id) {
+        return false;
+    }
+    runtime
+        .transcript_queue
+        .push_back(ScreenMemoryTranscriptJob {
+            segment,
+            not_before: None,
+        });
+    if runtime.transcript_worker_running {
+        state.transcript_wake.notify_one();
+        false
+    } else {
+        runtime.transcript_worker_running = true;
+        true
     }
 }
 
@@ -3499,20 +3748,25 @@ fn run_transcript_queue(app: AppHandle) {
         let Some(state) = app.try_state::<ScreenMemoryState>() else {
             return;
         };
-        let job = {
-            let Ok(mut runtime) = state.inner.lock() else {
-                return;
-            };
-            let Some(job) = take_next_transcript_job(&mut runtime) else {
-                return;
-            };
-            job
-        };
-        let state = app.state::<ScreenMemoryState>();
-        let Ok(_indexing) = state.indexing.lock() else {
+        let Some(job) = wait_for_due_transcript_job(&state) else {
             return;
         };
-        let _ = run_transcript_job(&app, job);
+        let outcome = {
+            let Ok(_indexing) = state.indexing.lock() else {
+                return;
+            };
+            run_transcript_job(&app, &job)
+        };
+        if matches!(outcome, Ok(TranscriptJobOutcome::Deferred)) {
+            if let Ok(mut runtime) = state.inner.lock() {
+                requeue_deferred_transcript(
+                    &mut runtime,
+                    job,
+                    Instant::now() + TRANSCRIPT_RETRY_AFTER,
+                );
+            }
+            continue;
+        }
         if let Ok(mut runtime) = state.inner.lock() {
             if let Some(segment_id) = runtime.transcript_active_segment.take() {
                 runtime.transcript_cancelled_segments.remove(&segment_id);
@@ -3521,16 +3775,71 @@ fn run_transcript_queue(app: AppHandle) {
     }
 }
 
-fn take_next_transcript_job(
+/// Puts a deferred job back at the front of the queue, not due before
+/// `not_before`, unless its segment was deleted while it ran: a delete marks
+/// the active job cancelled. Once queued, a delete removes it from the queue,
+/// so it leaves no file.
+fn requeue_deferred_transcript(
     runtime: &mut ScreenMemoryRuntime,
-) -> Option<ScreenMemoryTranscriptJob> {
-    let job = runtime.transcript_queue.pop_front();
-    if let Some(job) = job.as_ref() {
-        runtime.transcript_active_segment = Some(job.segment.id.clone());
-    } else {
-        runtime.transcript_worker_running = false;
+    mut job: ScreenMemoryTranscriptJob,
+    not_before: Instant,
+) {
+    runtime.transcript_active_segment = None;
+    let cancelled = runtime
+        .transcript_cancelled_segments
+        .remove(&job.segment.id);
+    if !cancelled && job.segment.path.exists() {
+        job.not_before = Some(not_before);
+        runtime.transcript_queue.push_front(job);
     }
-    job
+}
+
+enum NextTranscriptJob {
+    Due(ScreenMemoryTranscriptJob),
+    /// Every queued job was deferred; the earliest is due at this instant.
+    WaitUntil(Instant),
+    Idle,
+}
+
+/// Takes the first queued job that is due, marking it active in the same
+/// mutation. An empty queue marks the worker stopped.
+fn take_next_transcript_job(runtime: &mut ScreenMemoryRuntime, now: Instant) -> NextTranscriptJob {
+    let due = runtime
+        .transcript_queue
+        .iter()
+        .position(|job| job.not_before.is_none_or(|at| at <= now));
+    if let Some(job) = due.and_then(|index| runtime.transcript_queue.remove(index)) {
+        runtime.transcript_active_segment = Some(job.segment.id.clone());
+        return NextTranscriptJob::Due(job);
+    }
+    match runtime
+        .transcript_queue
+        .iter()
+        .filter_map(|job| job.not_before)
+        .min()
+    {
+        Some(at) => NextTranscriptJob::WaitUntil(at),
+        None => {
+            runtime.transcript_worker_running = false;
+            NextTranscriptJob::Idle
+        }
+    }
+}
+
+/// Blocks until a queued job is due, or returns `None` once the queue is
+/// empty and the worker is marked stopped.
+fn wait_for_due_transcript_job(state: &ScreenMemoryState) -> Option<ScreenMemoryTranscriptJob> {
+    let mut runtime = state.inner.lock().ok()?;
+    loop {
+        match take_next_transcript_job(&mut runtime, Instant::now()) {
+            NextTranscriptJob::Due(job) => return Some(job),
+            NextTranscriptJob::WaitUntil(at) => {
+                let wait = at.saturating_duration_since(Instant::now());
+                runtime = state.transcript_wake.wait_timeout(runtime, wait).ok()?.0;
+            }
+            NextTranscriptJob::Idle => return None,
+        }
+    }
 }
 
 fn write_transcript_status(
@@ -3571,7 +3880,19 @@ fn write_transcript_rows(
     Ok(())
 }
 
-fn run_transcript_job(app: &AppHandle, job: ScreenMemoryTranscriptJob) -> Result<(), String> {
+/// How a transcript job ended.
+#[derive(Debug, PartialEq, Eq)]
+enum TranscriptJobOutcome {
+    Finished,
+    /// A meeting's runs hold the other local model, so the slot turned this
+    /// one away. The segment is pending again and tries later.
+    Deferred,
+}
+
+fn run_transcript_job(
+    app: &AppHandle,
+    job: &ScreenMemoryTranscriptJob,
+) -> Result<TranscriptJobOutcome, String> {
     use crate::screen_memory_transcript::ScreenMemoryTranscriptStatus;
 
     if !segment_transcript_eligible(&job.segment) || !job.segment.path.exists() {
@@ -3579,7 +3900,8 @@ fn run_transcript_job(app: &AppHandle, job: ScreenMemoryTranscriptJob) -> Result
             app,
             &job.segment.id,
             &ScreenMemoryTranscriptStatus::skipped(now_iso()),
-        );
+        )
+        .map(|()| TranscriptJobOutcome::Finished);
     }
     let started_at = now_iso();
     write_transcript_status(
@@ -3599,6 +3921,7 @@ fn run_transcript_job(app: &AppHandle, job: ScreenMemoryTranscriptJob) -> Result
                     "segment start timestamp unavailable",
                 ),
             )
+            .map(|()| TranscriptJobOutcome::Finished)
         }
     };
     let duration_ms = u64::try_from(job.segment.duration_ms)
@@ -3617,7 +3940,8 @@ fn run_transcript_job(app: &AppHandle, job: ScreenMemoryTranscriptJob) -> Result
                     now_iso(),
                     format!("{source} sidecar is unavailable"),
                 ),
-            );
+            )
+            .map(|()| TranscriptJobOutcome::Finished);
         };
         match crate::screen_memory_transcript::transcribe_segment(
             app,
@@ -3630,12 +3954,24 @@ fn run_transcript_job(app: &AppHandle, job: ScreenMemoryTranscriptJob) -> Result
             None,
         ) {
             Ok(mut source_rows) => rows.append(&mut source_rows),
+            // Not a failure, and nothing was heard: the segment must not end
+            // up failed, empty or ready, so it is pending until it is retried.
+            #[cfg(target_os = "macos")]
+            Err(error) if error == crate::transcribe_engine::OTHER_MODEL_IN_USE => {
+                write_transcript_status(
+                    app,
+                    &job.segment.id,
+                    &ScreenMemoryTranscriptStatus::pending(),
+                )?;
+                return Ok(TranscriptJobOutcome::Deferred);
+            }
             Err(error) => {
                 return write_transcript_status(
                     app,
                     &job.segment.id,
                     &ScreenMemoryTranscriptStatus::failed(started_at, now_iso(), error),
                 )
+                .map(|()| TranscriptJobOutcome::Finished)
             }
         }
     }
@@ -3647,7 +3983,7 @@ fn run_transcript_job(app: &AppHandle, job: ScreenMemoryTranscriptJob) -> Result
         &ScreenMemoryTranscriptStatus::ready(rows.len(), started_at, now_iso()),
     );
     let _ = refresh_rewind_chapters(app);
-    result
+    result.map(|()| TranscriptJobOutcome::Finished)
 }
 
 fn write_segment_metadata(
@@ -3665,12 +4001,24 @@ fn write_segment_metadata(
 }
 
 fn refresh_rewind_chapters(app: &AppHandle) -> Result<(), String> {
-    let events = read_screen_memory_events(app)?;
-    crate::rewind_chapters::rebuild(
+    refresh_chapters_path(
+        &app.state::<ScreenMemoryState>().chapters,
         &screen_memory_dir(app)?,
-        recent_segments(app, None)?,
-        events,
+        || Ok((recent_segments(app, None)?, read_screen_memory_events(app)?)),
     )
+}
+
+fn refresh_chapters_path(
+    chapters: &Mutex<()>,
+    dir: &Path,
+    read_history: impl FnOnce() -> Result<
+        (Vec<ScreenMemorySegmentMetadata>, Vec<ScreenMemoryEvent>),
+        String,
+    >,
+) -> Result<(), String> {
+    let _chapters = chapters.lock().map_err(|error| error.to_string())?;
+    let (segments, events) = read_history()?;
+    crate::rewind_chapters::rebuild(dir, segments, events)
 }
 
 fn read_screen_memory_events(app: &AppHandle) -> Result<Vec<ScreenMemoryEvent>, String> {
@@ -3764,40 +4112,70 @@ fn segment_overlaps_graph_interval(
 }
 
 pub(crate) fn pin_segment(app: &AppHandle, segment_id: &str, pin_id: &str) -> Result<(), String> {
-    let state = app.state::<ScreenMemoryState>();
-    let mut runtime = state.inner.lock().map_err(|error| error.to_string())?;
-    runtime
-        .segment_pins
-        .entry(sanitize_segment_id(segment_id))
-        .or_default()
-        .insert(pin_id.to_owned());
-    Ok(())
+    reserve_verified_segment(
+        &app.state::<ScreenMemoryState>().inner,
+        &segment_metadata_path(app, segment_id)?,
+        &sanitize_segment_id(segment_id),
+        pin_id,
+    )
 }
 
 pub(crate) fn unpin_segment(app: &AppHandle, segment_id: &str, pin_id: &str) -> Result<(), String> {
     let state = app.state::<ScreenMemoryState>();
     let mut runtime = state.inner.lock().map_err(|error| error.to_string())?;
-    let segment_id = sanitize_segment_id(segment_id);
-    if let Some(pins) = runtime.segment_pins.get_mut(&segment_id) {
-        pins.remove(pin_id);
-        if pins.is_empty() {
-            runtime.segment_pins.remove(&segment_id);
-        }
-    }
+    runtime
+        .segment_reservations
+        .release(&sanitize_segment_id(segment_id), pin_id);
     Ok(())
 }
 
-fn segment_is_pinned(app: &AppHandle, segment_id: &str) -> bool {
-    app.try_state::<ScreenMemoryState>()
-        .and_then(|state| {
-            state.inner.lock().ok().map(|runtime| {
-                runtime
-                    .segment_pins
-                    .get(segment_id)
-                    .is_some_and(|pins| !pins.is_empty())
-            })
-        })
-        .unwrap_or(false)
+fn reserve_verified_segment(
+    runtime: &Mutex<ScreenMemoryRuntime>,
+    metadata_path: &Path,
+    segment_id: &str,
+    pin_id: &str,
+) -> Result<(), String> {
+    runtime
+        .lock()
+        .map_err(|error| error.to_string())?
+        .segment_reservations
+        .reserve(segment_id, pin_id)?;
+    // The reservation already blocks pruning, so this check cannot go stale.
+    let verified = read_segment_metadata_path(metadata_path).and_then(|segment| {
+        std::fs::metadata(&segment.path)
+            .map(|_| ())
+            .map_err(|error| format!("Rewind segment media unavailable: {error}"))
+    });
+    if verified.is_err() {
+        runtime
+            .lock()
+            .map_err(|error| error.to_string())?
+            .segment_reservations
+            .release(segment_id, pin_id);
+    }
+    verified
+}
+
+fn delete_unless_reserved<T>(
+    runtime: &Mutex<ScreenMemoryRuntime>,
+    segment_id: &str,
+    delete: impl FnOnce() -> Result<T, String>,
+) -> Result<bool, String> {
+    let claimed = runtime
+        .lock()
+        .map_err(|error| error.to_string())?
+        .segment_reservations
+        .claim_for_deletion(segment_id);
+    if !claimed {
+        return Ok(false);
+    }
+    let deleted = delete();
+    runtime
+        .lock()
+        .map_err(|error| error.to_string())?
+        .segment_reservations
+        .finish_deletion(segment_id);
+    deleted.map(|_| true)
 }
 
 fn query_screen_memory(
@@ -3926,23 +4304,201 @@ fn export_recent(app: &AppHandle, minutes: u64) -> Result<ScreenMemoryExportResu
     })
 }
 
+pub fn spawn_retention_sweeper(app: AppHandle) {
+    std::thread::spawn(move || loop {
+        if let Err(err) = sweep_expired_history(&app) {
+            eprintln!("[clips-tray] Rewind retention sweep failed: {err}");
+        }
+        std::thread::sleep(RETENTION_SWEEP_INTERVAL);
+    });
+}
+
+fn sweep_expired_history(app: &AppHandle) -> Result<(), String> {
+    let data_dir = app
+        .path()
+        .app_data_dir()
+        .map_err(|e| format!("app data directory unavailable: {e}"))?;
+    if !holds_history(&data_dir.join(SCREEN_MEMORY_DIR))? {
+        return Ok(());
+    }
+    let state = app.state::<ScreenMemoryState>();
+    let _transition = state.transition.lock().map_err(|error| error.to_string())?;
+    let config = normalize_screen_memory_config(crate::config::feature_config(app).screen_memory);
+    if let Err(error) = finalize_expired_suspended_segment(app, &config) {
+        record_error(app, error);
+    }
+    // A running producer prunes on every segment rotation.
+    let capturing = state
+        .inner
+        .lock()
+        .map_err(|error| error.to_string())?
+        .active
+        .is_some();
+    if capturing {
+        return Ok(());
+    }
+    prune_segments(app, &config)
+}
+
+// A segment held for another capture consumer has no metadata for pruning to act on, so it
+// must finalize once it ages out. Pruning then removes it unless a Rewind-derived clip reserved
+// it while finalizing. If finalizing fails, its files are no longer in flight and age out as
+// orphans.
+fn finalize_expired_suspended_segment(
+    app: &AppHandle,
+    config: &ScreenMemoryConfig,
+) -> Result<(), String> {
+    let cutoff = retention_cutoff(config);
+    let state = app.state::<ScreenMemoryState>();
+    let expired = {
+        let mut runtime = state.inner.lock().map_err(|error| error.to_string())?;
+        let is_expired = runtime
+            .suspended_active
+            .as_ref()
+            .map(|suspended| suspended_segment_expired(&suspended.ended_at_iso, cutoff))
+            .transpose()?
+            .unwrap_or(false);
+        if is_expired {
+            runtime.suspended_active.take()
+        } else {
+            None
+        }
+    };
+    match expired {
+        Some(suspended) => finalize_suspended_segment(app, suspended),
+        None => Ok(()),
+    }
+}
+
+fn suspended_segment_expired(ended_at_iso: &str, cutoff: DateTime<Utc>) -> Result<bool, String> {
+    let ended_at = DateTime::parse_from_rfc3339(ended_at_iso)
+        .map_err(|error| format!("held Rewind segment has an unreadable end time: {error}"))?;
+    Ok(ended_at.with_timezone(&Utc) < cutoff)
+}
+
+fn retention_cutoff(config: &ScreenMemoryConfig) -> DateTime<Utc> {
+    Utc::now() - ChronoDuration::hours(config.retention_hours as i64)
+}
+
 fn prune_segments(app: &AppHandle, config: &ScreenMemoryConfig) -> Result<(), String> {
     let segments = recent_segments(app, None)?;
-    let cutoff = Utc::now() - ChronoDuration::hours(config.retention_hours as i64);
+    let cutoff = retention_cutoff(config);
     let mut kept_bytes = 0_u64;
+    let mut live_segment_ids = in_flight_segment_ids(app)?;
+    let state = app.state::<ScreenMemoryState>();
     for segment in segments {
         let ended_at = DateTime::parse_from_rfc3339(&segment.ended_at)
             .map(|value| value.with_timezone(&Utc))
             .ok();
         let expired = ended_at.map(|value| value < cutoff).unwrap_or(false);
         kept_bytes = kept_bytes.saturating_add(segment.bytes);
-        if (expired || kept_bytes > config.max_bytes) && !segment_is_pinned(app, &segment.id) {
-            delete_segment(app, &segment.id)?;
+        let segment_id = sanitize_segment_id(&segment.id);
+        let deleted = (expired || kept_bytes > config.max_bytes)
+            && delete_unless_reserved(&state.inner, &segment_id, || {
+                delete_segment(app, &segment.id)
+            })?;
+        if !deleted {
+            live_segment_ids.insert(segment_id);
         }
     }
+    remove_orphaned_segment_files(
+        &state.inner,
+        &screen_memory_dir(app)?,
+        cutoff.into(),
+        &live_segment_ids,
+    )?;
     prune_events(app, cutoff)?;
     refresh_rewind_chapters(app)?;
     Ok(())
+}
+
+fn in_flight_segment_ids(app: &AppHandle) -> Result<BTreeSet<String>, String> {
+    let state = app.state::<ScreenMemoryState>();
+    let runtime = state.inner.lock().map_err(|error| error.to_string())?;
+    Ok(runtime
+        .active
+        .iter()
+        .chain(
+            runtime
+                .suspended_active
+                .iter()
+                .map(|suspended| &suspended.active),
+        )
+        .map(|active| sanitize_segment_id(&active.id))
+        .collect())
+}
+
+// Files whose metadata is missing or unreadable (a segment cut off by a quit or crash, or one
+// written by an older build) are invisible to the metadata pass, so they age out by their
+// last write. Only segment files match: the event log, chapters, egress log and agent
+// handoffs keep their own lifecycles.
+fn remove_orphaned_segment_files(
+    runtime: &Mutex<ScreenMemoryRuntime>,
+    dir: &Path,
+    cutoff: std::time::SystemTime,
+    live_segment_ids: &BTreeSet<String>,
+) -> Result<(), String> {
+    for entry in
+        std::fs::read_dir(dir).map_err(|e| format!("screen memory directory read failed: {e}"))?
+    {
+        let entry =
+            entry.map_err(|error| format!("screen memory directory entry failed: {error}"))?;
+        let file_name = entry.file_name();
+        let Some(file_name) = file_name.to_str() else {
+            continue;
+        };
+        let segment_id = file_name.split('.').next().unwrap_or(file_name);
+        if !segment_id.starts_with("segment-") || live_segment_ids.contains(segment_id) {
+            continue;
+        }
+        if last_written_before(entry.metadata(), cutoff)? {
+            delete_unless_reserved(runtime, segment_id, || remove_file_if_exists(&entry.path()))?;
+        }
+    }
+    Ok(())
+}
+
+fn holds_history(dir: &Path) -> Result<bool, String> {
+    let entries = match std::fs::read_dir(dir) {
+        Ok(entries) => entries,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(false),
+        Err(err) => return Err(format!("screen memory directory read failed: {err}")),
+    };
+    history_entries_present(entries)
+}
+
+fn history_entries_present(
+    entries: impl IntoIterator<Item = std::io::Result<std::fs::DirEntry>>,
+) -> Result<bool, String> {
+    let mut has_history = false;
+    for entry in entries {
+        let entry =
+            entry.map_err(|error| format!("screen memory directory entry failed: {error}"))?;
+        let file_name = entry.file_name();
+        has_history |= file_name == SCREEN_MEMORY_EVENTS_JSONL
+            || file_name
+                .to_str()
+                .is_some_and(|name| name.starts_with("segment-"));
+    }
+    Ok(has_history)
+}
+
+fn last_written_before(
+    metadata: std::io::Result<std::fs::Metadata>,
+    cutoff: std::time::SystemTime,
+) -> Result<bool, String> {
+    let metadata = match metadata {
+        Ok(metadata) => metadata,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(false),
+        Err(error) => return Err(format!("screen memory file metadata failed: {error}")),
+    };
+    if !metadata.is_file() {
+        return Ok(false);
+    }
+    let modified = metadata
+        .modified()
+        .map_err(|error| format!("screen memory file modification time unavailable: {error}"))?;
+    Ok(modified < cutoff)
 }
 
 fn prune_events(app: &AppHandle, cutoff: DateTime<Utc>) -> Result<(), String> {
@@ -3950,12 +4506,6 @@ fn prune_events(app: &AppHandle, cutoff: DateTime<Utc>) -> Result<(), String> {
     if !path.exists() {
         return Ok(());
     }
-    let file = File::open(&path).map_err(|e| format!("screen memory events open failed: {e}"))?;
-    let retained = BufReader::new(file)
-        .lines()
-        .map_while(Result::ok)
-        .filter_map(|line| serde_json::from_str::<ScreenMemoryEvent>(&line).ok())
-        .collect::<Vec<_>>();
     let mut coverage = recent_segments(app, None)?
         .into_iter()
         .filter_map(|segment| {
@@ -3969,22 +4519,113 @@ fn prune_events(app: &AppHandle, cutoff: DateTime<Utc>) -> Result<(), String> {
             ))
         })
         .collect::<Vec<_>>();
-    if let Some(active) = app
-        .state::<ScreenMemoryState>()
-        .inner
-        .lock()
-        .ok()
-        .and_then(|runtime| {
+    let state = app.state::<ScreenMemoryState>();
+    {
+        let runtime = state.inner.lock().map_err(|error| error.to_string())?;
+        coverage.extend(in_flight_event_coverage(
             runtime
                 .active
                 .as_ref()
-                .map(|active| active.started_at_iso.clone())
-        })
-        .and_then(|started_at| DateTime::parse_from_rfc3339(&started_at).ok())
-    {
-        coverage.push((active.with_timezone(&Utc), Utc::now()));
+                .map(|active| active.started_at_iso.as_str()),
+            runtime.suspended_active.as_ref().map(|suspended| {
+                (
+                    suspended.active.started_at_iso.as_str(),
+                    suspended.ended_at_iso.as_str(),
+                )
+            }),
+            Utc::now(),
+        )?);
     }
-    let retained = retain_events_with_media_coverage(retained, cutoff, &coverage);
+    prune_events_path(&state.event_log, &path, cutoff, &coverage)
+}
+
+fn in_flight_event_coverage(
+    active_started_at: Option<&str>,
+    suspended_range: Option<(&str, &str)>,
+    now: DateTime<Utc>,
+) -> Result<Vec<(DateTime<Utc>, DateTime<Utc>)>, String> {
+    let parse = |value: &str| {
+        DateTime::parse_from_rfc3339(value)
+            .map(|value| value.with_timezone(&Utc))
+            .map_err(|error| format!("screen memory capture time invalid: {error}"))
+    };
+    let mut coverage = Vec::new();
+    if let Some(started_at) = active_started_at {
+        coverage.push((parse(started_at)?, now));
+    }
+    if let Some((started_at, ended_at)) = suspended_range {
+        coverage.push((parse(started_at)?, parse(ended_at)?));
+    }
+    Ok(coverage)
+}
+
+fn prune_events_path(
+    event_log: &Mutex<()>,
+    path: &Path,
+    cutoff: DateTime<Utc>,
+    coverage: &[(DateTime<Utc>, DateTime<Utc>)],
+) -> Result<(), String> {
+    let _event_log = event_log.lock().map_err(|error| error.to_string())?;
+    let file = match File::open(path) {
+        Ok(file) => file,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(()),
+        Err(error) => return Err(format!("screen memory events open failed: {error}")),
+    };
+    prune_events_from_reader(BufReader::new(file), path, cutoff, coverage)
+}
+
+fn prune_events_from_reader(
+    mut reader: impl BufRead,
+    path: &Path,
+    cutoff: DateTime<Utc>,
+    coverage: &[(DateTime<Utc>, DateTime<Utc>)],
+) -> Result<(), String> {
+    let source_modified = std::fs::metadata(path)
+        .and_then(|metadata| metadata.modified())
+        .map_err(|error| format!("screen memory events modification time unavailable: {error}"))?;
+    let mut events = Vec::new();
+    let mut malformed = Vec::new();
+    loop {
+        let mut line = Vec::new();
+        let read = reader
+            .read_until(b'\n', &mut line)
+            .map_err(|error| format!("screen memory events read failed: {error}"))?;
+        if read == 0 {
+            break;
+        }
+        match serde_json::from_slice::<ScreenMemoryEvent>(&line) {
+            Ok(event) => events.push(event),
+            Err(_) => malformed.push(line),
+        }
+    }
+    if !malformed.is_empty() {
+        // The segment prefix gives quarantined records the same bounded orphan-file
+        // retention as interrupted captures, using the source log's last write time.
+        let quarantine = path.with_file_name(format!(
+            "segment-events-quarantine-{}-{}.jsonl",
+            Utc::now().timestamp_millis(),
+            SEGMENT_COUNTER.fetch_add(1, Ordering::Relaxed),
+        ));
+        let mut file = File::options()
+            .write(true)
+            .create_new(true)
+            .open(&quarantine)
+            .map_err(|error| format!("screen memory event quarantine failed: {error}"))?;
+        for line in &malformed {
+            file.write_all(line)
+                .map_err(|error| format!("screen memory event quarantine write failed: {error}"))?;
+        }
+        file.set_modified(source_modified)
+            .map_err(|error| format!("screen memory event quarantine timestamp failed: {error}"))?;
+        file.sync_all()
+            .map_err(|error| format!("screen memory event quarantine sync failed: {error}"))?;
+        eprintln!(
+            "[clips-tray] quarantined {} malformed Screen Memory events in {}",
+            malformed.len(),
+            quarantine.display(),
+        );
+    }
+    let retained = retain_events_with_media_coverage(events, cutoff, coverage);
     let temporary_path = path.with_extension("jsonl.tmp");
     let mut file = File::create(&temporary_path)
         .map_err(|e| format!("screen memory events rewrite failed: {e}"))?;
@@ -4075,8 +4716,7 @@ fn delete_segment(app: &AppHandle, segment_id: &str) -> Result<ScreenMemoryDelet
     crate::rewind_clip::clear_preview_artifacts(app)?;
     if let Some(state) = state.as_ref() {
         if let Ok(mut runtime) = state.inner.lock() {
-            runtime.ocr_cancelled_segments.remove(segment_id);
-            runtime.transcript_cancelled_segments.remove(segment_id);
+            forget_cancellations(&mut runtime, |id| id == segment_id);
         }
     }
     Ok(ScreenMemoryDeleteResult {
@@ -4087,6 +4727,10 @@ fn delete_segment(app: &AppHandle, segment_id: &str) -> Result<ScreenMemoryDelet
 
 fn delete_all_segments(app: &AppHandle) -> Result<ScreenMemoryDeleteResult, String> {
     let state = app.try_state::<ScreenMemoryState>();
+    let _history_clear = state
+        .as_ref()
+        .map(|state| state.history_clear.begin_clear())
+        .transpose()?;
     if let Some(state) = state.as_ref() {
         let mut runtime = state.inner.lock().map_err(|error| error.to_string())?;
         let queued_ocr: Vec<_> = runtime
@@ -4131,27 +4775,63 @@ fn delete_all_segments(app: &AppHandle) -> Result<ScreenMemoryDeleteResult, Stri
         remove_file_if_exists(&segment_metadata_path(app, &segment.id)?)?;
         deleted_segments += 1;
     }
-    for entry in std::fs::read_dir(&dir)
-        .map_err(|e| format!("screen memory directory read failed: {e}"))?
-        .flatten()
-    {
-        let path = entry.path();
-        if path.is_file() {
-            remove_file_if_exists(&path)?;
-        }
-    }
-    crate::rewind_chapters::clear(&dir)?;
+    clear_history_files(
+        &dir,
+        state.as_ref().map(|state| &state.chapters),
+        state.as_ref().map(|state| &state.event_log),
+    )?;
     crate::rewind_clip::clear_preview_artifacts(app)?;
     if let Some(state) = state.as_ref() {
         if let Ok(mut runtime) = state.inner.lock() {
-            runtime.ocr_cancelled_segments.clear();
-            runtime.transcript_cancelled_segments.clear();
+            forget_cancellations(&mut runtime, |_| true);
         }
     }
     Ok(ScreenMemoryDeleteResult {
         deleted_segments,
         deleted_bytes,
     })
+}
+
+// The caller holds `indexing`, so an active job has not started: its worker is waiting on that
+// lock and clears the mark when the job retires. Without the mark, that job would recreate
+// sidecars for the segment that was just deleted.
+fn forget_cancellations(runtime: &mut ScreenMemoryRuntime, deleted: impl Fn(&str) -> bool) {
+    let ocr_active = runtime.ocr_active_segment.as_deref();
+    runtime
+        .ocr_cancelled_segments
+        .retain(|id| !deleted(id) || ocr_active == Some(id.as_str()));
+    let transcript_active = runtime.transcript_active_segment.as_deref();
+    runtime
+        .transcript_cancelled_segments
+        .retain(|id| !deleted(id) || transcript_active == Some(id.as_str()));
+}
+
+fn clear_history_files(
+    dir: &Path,
+    chapters: Option<&Mutex<()>>,
+    event_log: Option<&Mutex<()>>,
+) -> Result<(), String> {
+    let _chapters = chapters
+        .map(|chapters| chapters.lock().map_err(|error| error.to_string()))
+        .transpose()?;
+    let _event_log = event_log
+        .map(|event_log| event_log.lock().map_err(|error| error.to_string()))
+        .transpose()?;
+    let _egress_log = crate::rewind_egress::lock_log()?;
+    for entry in std::fs::read_dir(dir)
+        .map_err(|error| format!("screen memory directory read failed: {error}"))?
+    {
+        let entry =
+            entry.map_err(|error| format!("screen memory directory entry failed: {error}"))?;
+        let path = entry.path();
+        let file_type = entry
+            .file_type()
+            .map_err(|error| format!("screen memory entry type unavailable: {error}"))?;
+        if !file_type.is_dir() {
+            remove_file_if_exists(&path)?;
+        }
+    }
+    Ok(())
 }
 
 fn remove_file_if_exists(path: &Path) -> Result<(), String> {
@@ -4179,6 +4859,77 @@ fn now_iso() -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn passive_profile_transition_waits_for_sole_passive_capture() {
+        use native_screen::NativeCaptureProfile;
+        let ordinary = NativeCaptureProfile::rewind(false);
+        let passive = NativeCaptureProfile::rewind(true);
+        for (current, desired) in [(ordinary, passive), (passive, ordinary)] {
+            assert!(capture_profile_transition_decision(
+                current,
+                desired,
+                || false,
+                || false
+            ));
+            assert!(!capture_profile_transition_decision(
+                current,
+                desired,
+                || false,
+                || true
+            ));
+        }
+        // A producer already at the flag's profile is never replaced, and
+        // neither check runs.
+        for profile in [passive, ordinary] {
+            assert!(!capture_profile_transition_decision(
+                profile,
+                profile,
+                || panic!("no demand check without a profile change"),
+                || panic!("no Clip check without a profile change")
+            ));
+        }
+    }
+
+    #[test]
+    fn held_cadence_demand_defers_the_transition_even_when_no_clip_slot_shows() {
+        use native_screen::NativeCaptureProfile;
+        let ordinary = NativeCaptureProfile::rewind(false);
+        let passive = NativeCaptureProfile::rewind(true);
+        for (current, desired) in [(ordinary, passive), (passive, ordinary)] {
+            assert!(!capture_profile_transition_decision(
+                current,
+                desired,
+                || true,
+                || false
+            ));
+            assert!(!capture_profile_transition_decision(
+                current,
+                desired,
+                || true,
+                || true
+            ));
+        }
+    }
+
+    #[test]
+    fn a_producer_started_while_a_clip_is_attached_uses_the_ordinary_profile() {
+        use native_screen::NativeCaptureProfile;
+        let ordinary = NativeCaptureProfile::rewind(false);
+        let passive = NativeCaptureProfile::rewind(true);
+        assert_eq!(
+            starting_capture_profile_decision(passive, || true),
+            ordinary
+        );
+        assert_eq!(
+            starting_capture_profile_decision(passive, || false),
+            passive
+        );
+        assert_eq!(
+            starting_capture_profile_decision(ordinary, || panic!("flag off needs no Clip check")),
+            ordinary
+        );
+    }
 
     #[test]
     fn screen_memory_start_reports_a_failed_capture_start() {
@@ -4318,18 +5069,159 @@ command = "keep"
             .transcript_queue
             .push_back(ScreenMemoryTranscriptJob {
                 segment: segment("transcript"),
+                not_before: None,
             });
 
         assert_eq!(take_next_ocr_job(&mut runtime).unwrap().segment.id, "ocr");
         assert_eq!(runtime.ocr_active_segment.as_deref(), Some("ocr"));
         assert_eq!(
-            take_next_transcript_job(&mut runtime).unwrap().segment.id,
+            due_transcript(take_next_transcript_job(&mut runtime, Instant::now())),
             "transcript"
         );
         assert_eq!(
             runtime.transcript_active_segment.as_deref(),
             Some("transcript")
         );
+    }
+
+    fn due_transcript(next: NextTranscriptJob) -> String {
+        match next {
+            NextTranscriptJob::Due(job) => job.segment.id,
+            NextTranscriptJob::WaitUntil(_) => panic!("expected a due job, every job is deferred"),
+            NextTranscriptJob::Idle => panic!("expected a due job, the queue is empty"),
+        }
+    }
+
+    #[test]
+    fn a_deferred_transcript_does_not_hold_up_the_jobs_behind_it() {
+        let dir = std::env::temp_dir().join(format!(
+            "clips-screen-memory-deferred-{}",
+            std::process::id()
+        ));
+        std::fs::create_dir_all(&dir).unwrap();
+        let on_disk = |id: &str| {
+            let mut segment = segment(id);
+            segment.path = dir.join(format!("{id}.mp4"));
+            std::fs::write(&segment.path, b"mp4").unwrap();
+            ScreenMemoryTranscriptJob {
+                segment,
+                not_before: None,
+            }
+        };
+        let mut runtime = ScreenMemoryRuntime {
+            transcript_worker_running: true,
+            ..ScreenMemoryRuntime::default()
+        };
+        runtime.transcript_queue.push_back(on_disk("waiting"));
+        runtime.transcript_queue.push_back(on_disk("newer"));
+        let now = Instant::now();
+        let retry_at = now + TRANSCRIPT_RETRY_AFTER;
+
+        let NextTranscriptJob::Due(deferred) = take_next_transcript_job(&mut runtime, now) else {
+            panic!("the first job is due");
+        };
+        requeue_deferred_transcript(&mut runtime, deferred, retry_at);
+        assert_eq!(runtime.transcript_active_segment, None);
+        assert_eq!(
+            due_transcript(take_next_transcript_job(&mut runtime, now)),
+            "newer"
+        );
+        runtime.transcript_active_segment = None;
+
+        assert!(matches!(
+            take_next_transcript_job(&mut runtime, now),
+            NextTranscriptJob::WaitUntil(at) if at == retry_at
+        ));
+        assert!(runtime.transcript_worker_running);
+        assert_eq!(
+            due_transcript(take_next_transcript_job(&mut runtime, retry_at)),
+            "waiting"
+        );
+
+        let deleted = on_disk("deleted");
+        runtime.transcript_active_segment = Some("deleted".to_owned());
+        runtime
+            .transcript_cancelled_segments
+            .insert("deleted".to_owned());
+        requeue_deferred_transcript(&mut runtime, deleted, retry_at);
+        assert!(runtime.transcript_cancelled_segments.is_empty());
+
+        let gone = on_disk("gone");
+        std::fs::remove_file(&gone.segment.path).unwrap();
+        requeue_deferred_transcript(&mut runtime, gone, retry_at);
+        assert!(runtime.transcript_queue.is_empty());
+        assert_eq!(runtime.transcript_active_segment, None);
+        assert!(matches!(
+            take_next_transcript_job(&mut runtime, retry_at),
+            NextTranscriptJob::Idle
+        ));
+        assert!(!runtime.transcript_worker_running);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn a_new_transcript_job_wakes_a_worker_waiting_out_a_deferred_one() {
+        let state = Arc::new(ScreenMemoryState::default());
+        {
+            let mut runtime = state.inner.lock().unwrap();
+            runtime.transcript_worker_running = true;
+            runtime
+                .transcript_queue
+                .push_back(ScreenMemoryTranscriptJob {
+                    segment: segment("deferred"),
+                    not_before: Some(Instant::now() + TRANSCRIPT_RETRY_AFTER),
+                });
+        }
+        let (taken, receive) = std::sync::mpsc::channel();
+        let worker_state = state.clone();
+        std::thread::spawn(move || {
+            let job = wait_for_due_transcript_job(&worker_state);
+            let _ = taken.send(job.map(|job| job.segment.id));
+        });
+
+        std::thread::sleep(Duration::from_millis(50));
+        assert!(!queue_transcript_job(&state, segment("fresh")));
+        assert_eq!(
+            receive.recv_timeout(Duration::from_secs(5)).unwrap(),
+            Some("fresh".to_owned())
+        );
+    }
+
+    fn runtime_with_a_job_waiting_to_run() -> ScreenMemoryRuntime {
+        let cancelled = BTreeSet::from(["waiting".to_string(), "dequeued-earlier".to_string()]);
+        ScreenMemoryRuntime {
+            ocr_active_segment: Some("waiting".to_string()),
+            ocr_cancelled_segments: cancelled.clone(),
+            transcript_active_segment: Some("waiting".to_string()),
+            transcript_cancelled_segments: cancelled,
+            ..ScreenMemoryRuntime::default()
+        }
+    }
+
+    #[test]
+    fn clearing_history_keeps_the_cancellation_of_a_job_waiting_to_run() {
+        let mut runtime = runtime_with_a_job_waiting_to_run();
+
+        forget_cancellations(&mut runtime, |_| true);
+
+        let waiting = BTreeSet::from(["waiting".to_string()]);
+        assert_eq!(runtime.ocr_cancelled_segments, waiting);
+        assert_eq!(runtime.transcript_cancelled_segments, waiting);
+    }
+
+    #[test]
+    fn deleting_a_segment_keeps_its_cancellation_while_its_job_waits_to_run() {
+        let mut runtime = runtime_with_a_job_waiting_to_run();
+
+        forget_cancellations(&mut runtime, |id| id == "waiting");
+        assert!(runtime.ocr_cancelled_segments.contains("waiting"));
+        assert!(runtime.transcript_cancelled_segments.contains("waiting"));
+
+        forget_cancellations(&mut runtime, |id| id == "dequeued-earlier");
+        assert!(!runtime.ocr_cancelled_segments.contains("dequeued-earlier"));
+        assert!(!runtime
+            .transcript_cancelled_segments
+            .contains("dequeued-earlier"));
     }
 
     #[test]
@@ -4608,6 +5500,149 @@ command = "keep"
         std::fs::remove_dir_all(dir).unwrap();
     }
 
+    fn retention_fixture_dir(label: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!(
+            "clips-retention-{label}-{}-{}",
+            std::process::id(),
+            SEGMENT_COUNTER.fetch_add(1, Ordering::Relaxed)
+        ));
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    fn write_aged(path: &Path, age: Duration) {
+        std::fs::write(path, b"history").unwrap();
+        File::options()
+            .write(true)
+            .open(path)
+            .unwrap()
+            .set_modified(std::time::SystemTime::now() - age)
+            .unwrap();
+    }
+
+    const HOUR: Duration = Duration::from_secs(60 * 60);
+
+    #[test]
+    fn orphaned_segment_files_age_out_while_live_and_unrelated_files_stay() {
+        let dir = retention_fixture_dir("orphans");
+        let handoffs = dir.join("agent-handoffs");
+        std::fs::create_dir_all(&handoffs).unwrap();
+        let expired = [
+            "segment-1-0.mov",
+            "segment-1-0.system.wav",
+            "segment-1-0.microphone.wav",
+            "segment-1-0.json",
+            "segment-1-0.ocr.jsonl",
+            "segment-1-0.transcript.jsonl",
+        ];
+        let kept = [
+            "segment-2-0.mov",
+            "segment-3-0.mov",
+            "segment-3-0.json",
+            "events.jsonl",
+            "chapters.json",
+            "egress.jsonl",
+        ];
+        for name in expired {
+            write_aged(&dir.join(name), 9 * HOUR);
+        }
+        write_aged(&dir.join("segment-2-0.mov"), HOUR / 2);
+        for name in &kept[1..] {
+            write_aged(&dir.join(name), 9 * HOUR);
+        }
+        write_aged(&handoffs.join("request.mp4"), 9 * HOUR);
+        let live = BTreeSet::from(["segment-3-0".to_string()]);
+
+        remove_orphaned_segment_files(
+            &reservation_runtime(),
+            &dir,
+            std::time::SystemTime::now() - 8 * HOUR,
+            &live,
+        )
+        .unwrap();
+
+        assert!(expired.iter().all(|name| !dir.join(name).exists()));
+        assert!(kept.iter().all(|name| dir.join(name).exists()));
+        assert!(handoffs.join("request.mp4").exists());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn orphan_cleanup_stays_within_its_bundle_directory() {
+        let dir = retention_fixture_dir("bundle-boundary");
+        let current = dir.join("current").join(SCREEN_MEMORY_DIR);
+        let sibling = dir.join("sibling").join(SCREEN_MEMORY_DIR);
+        for bundle in [&current, &sibling] {
+            std::fs::create_dir_all(bundle).unwrap();
+            write_aged(&bundle.join("segment-1-0.mov"), 25 * HOUR);
+        }
+
+        remove_orphaned_segment_files(
+            &reservation_runtime(),
+            &current,
+            std::time::SystemTime::now() - 8 * HOUR,
+            &BTreeSet::new(),
+        )
+        .unwrap();
+
+        assert!(!current.join("segment-1-0.mov").exists());
+        assert_eq!(
+            std::fs::read(sibling.join("segment-1-0.mov")).unwrap(),
+            b"history"
+        );
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn retention_probe_reports_unreadable_entries_instead_of_absent_history() {
+        let result = history_entries_present([Err(std::io::Error::new(
+            std::io::ErrorKind::PermissionDenied,
+            "injected directory-entry failure",
+        ))]);
+        assert!(result.unwrap_err().contains("directory entry failed"));
+    }
+
+    #[test]
+    fn retention_preserves_metadata_errors_other_than_absence() {
+        let result = last_written_before(
+            Err(std::io::Error::new(
+                std::io::ErrorKind::PermissionDenied,
+                "injected metadata denial",
+            )),
+            std::time::SystemTime::now(),
+        );
+        assert!(result.unwrap_err().contains("injected metadata denial"));
+    }
+
+    // Windows caches DirEntry metadata, so unlinking exercises this lookup only on Unix.
+    #[cfg(unix)]
+    #[test]
+    fn retention_treats_a_vanished_file_as_already_removed() {
+        let dir = retention_fixture_dir("vanished-file");
+        let path = dir.join("segment-1-0.mov");
+        write_aged(&path, 9 * HOUR);
+        let entry = std::fs::read_dir(&dir).unwrap().next().unwrap().unwrap();
+        std::fs::remove_file(&path).unwrap();
+
+        assert!(
+            !last_written_before(entry.metadata(), std::time::SystemTime::now() - 8 * HOUR)
+                .unwrap()
+        );
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn retention_sweep_skips_folders_without_history() {
+        let dir = retention_fixture_dir("no-history");
+        assert!(!holds_history(&dir).unwrap());
+        assert!(!holds_history(&dir.join("missing")).unwrap());
+        std::fs::write(dir.join("egress.jsonl"), b"{}").unwrap();
+        assert!(!holds_history(&dir).unwrap());
+        std::fs::write(dir.join("segment-1-0.mov"), b"history").unwrap();
+        assert!(holds_history(&dir).unwrap());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
     #[test]
     fn segment_metadata_preserves_exclusion_taint_and_defaults_legacy_rows() {
         let tainted: ScreenMemorySegmentMetadata = serde_json::from_value(serde_json::json!({
@@ -4726,6 +5761,552 @@ command = "keep"
         assert!(!rows.exists());
         assert!(!status.exists());
         std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn event_pruning_keeps_the_original_log_when_a_later_line_is_unreadable() {
+        struct UnreadableTail;
+        impl std::io::Read for UnreadableTail {
+            fn read(&mut self, _buffer: &mut [u8]) -> std::io::Result<usize> {
+                Err(std::io::Error::other("injected read failure"))
+            }
+        }
+        let dir = retention_fixture_dir("unreadable-events");
+        let path = dir.join(SCREEN_MEMORY_EVENTS_JSONL);
+        let cutoff = DateTime::parse_from_rfc3339("2026-07-14T12:00:00Z")
+            .unwrap()
+            .with_timezone(&Utc);
+        let mut original = serde_json::to_vec(&event("2026-07-14T11:59:59Z")).unwrap();
+        original.push(b'\n');
+        let first_line_len = original.len();
+        original.extend_from_slice(&serde_json::to_vec(&event("2026-07-14T12:00:01Z")).unwrap());
+        std::fs::write(&path, &original).unwrap();
+
+        let reader = BufReader::new(std::io::Read::chain(
+            std::io::Cursor::new(&original[..first_line_len]),
+            UnreadableTail,
+        ));
+        let result = prune_events_from_reader(
+            reader,
+            &path,
+            cutoff,
+            &[(cutoff, cutoff + ChronoDuration::hours(1))],
+        );
+
+        assert!(result.unwrap_err().contains("events read failed"));
+        assert_eq!(std::fs::read(&path).unwrap(), original);
+        assert!(!path.with_extension("jsonl.tmp").exists());
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 1);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn malformed_events_are_quarantined_without_blocking_retention() {
+        let dir = retention_fixture_dir("invalid-events");
+        let path = dir.join(SCREEN_MEMORY_EVENTS_JSONL);
+        let cutoff = DateTime::parse_from_rfc3339("2026-07-14T12:00:00Z")
+            .unwrap()
+            .with_timezone(&Utc);
+        let mut original = serde_json::to_vec(&event("2026-07-14T11:59:59Z")).unwrap();
+        original.extend_from_slice(b"\n{incomplete event}\n\xff\n");
+        let mut expected = serde_json::to_vec(&event("2026-07-14T12:00:01Z")).unwrap();
+        expected.push(b'\n');
+        original.extend_from_slice(&expected);
+        std::fs::write(&path, original).unwrap();
+        let source_modified = std::fs::metadata(&path).unwrap().modified().unwrap();
+        let event_log = Mutex::new(());
+        let coverage = [(cutoff, cutoff + ChronoDuration::hours(1))];
+
+        prune_events_path(&event_log, &path, cutoff, &coverage).unwrap();
+
+        assert_eq!(std::fs::read(&path).unwrap(), expected);
+        let quarantines = std::fs::read_dir(&dir)
+            .unwrap()
+            .map(|entry| entry.unwrap().path())
+            .filter(|path| {
+                path.file_name()
+                    .unwrap()
+                    .to_str()
+                    .unwrap()
+                    .starts_with("segment-events-quarantine-")
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(quarantines.len(), 1);
+        let quarantine = &quarantines[0];
+        assert_eq!(
+            std::fs::metadata(quarantine).unwrap().modified().unwrap(),
+            source_modified
+        );
+        assert_eq!(
+            std::fs::read(quarantine).unwrap(),
+            b"{incomplete event}\n\xff\n"
+        );
+        prune_events_path(&event_log, &path, cutoff, &coverage).unwrap();
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 2);
+        remove_orphaned_segment_files(
+            &reservation_runtime(),
+            &dir,
+            std::time::SystemTime::now() - 8 * HOUR,
+            &BTreeSet::new(),
+        )
+        .unwrap();
+        assert!(quarantine.exists());
+        File::options()
+            .write(true)
+            .open(quarantine)
+            .unwrap()
+            .set_modified(std::time::SystemTime::now() - 9 * HOUR)
+            .unwrap();
+        remove_orphaned_segment_files(
+            &reservation_runtime(),
+            &dir,
+            std::time::SystemTime::now() - 8 * HOUR,
+            &BTreeSet::new(),
+        )
+        .unwrap();
+        assert!(!quarantine.exists());
+        assert_eq!(std::fs::read(&path).unwrap(), expected);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn event_pruning_rewrites_a_complete_log_with_retained_events() {
+        let dir = retention_fixture_dir("complete-events");
+        let path = dir.join(SCREEN_MEMORY_EVENTS_JSONL);
+        let cutoff = DateTime::parse_from_rfc3339("2026-07-14T12:00:00Z")
+            .unwrap()
+            .with_timezone(&Utc);
+        let mut original = serde_json::to_vec(&event("2026-07-14T11:59:59Z")).unwrap();
+        original.push(b'\n');
+        let retained = serde_json::to_vec(&event("2026-07-14T12:00:01Z")).unwrap();
+        original.extend_from_slice(&retained);
+        std::fs::write(&path, original).unwrap();
+
+        prune_events_path(
+            &Mutex::new(()),
+            &path,
+            cutoff,
+            &[(cutoff, cutoff + ChronoDuration::hours(1))],
+        )
+        .unwrap();
+
+        let mut expected = retained;
+        expected.push(b'\n');
+        assert_eq!(std::fs::read(&path).unwrap(), expected);
+        assert!(!path.with_extension("jsonl.tmp").exists());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn stopped_producer_cannot_recreate_a_cleared_event_log() {
+        let dir = retention_fixture_dir("clear-pending-producer");
+        let path = dir.join(SCREEN_MEMORY_EVENTS_JSONL);
+        std::fs::write(&path, b"old history\n").unwrap();
+        let event_log = Arc::new(Mutex::new(()));
+        let stop = Arc::new(AtomicBool::new(false));
+        let clear = event_log.lock().unwrap();
+        let (pending_tx, pending_rx) = std::sync::mpsc::channel();
+        let worker_log = event_log.clone();
+        let worker_path = path.clone();
+        let worker_stop = stop.clone();
+        let worker = std::thread::spawn(move || {
+            pending_tx.send(()).unwrap();
+            append_event_path(
+                &worker_log,
+                &worker_path,
+                &event("2026-07-14T12:00:00Z"),
+                Some(&worker_stop),
+            )
+        });
+        pending_rx.recv().unwrap();
+        stop.store(true, Ordering::Relaxed);
+        std::fs::remove_file(&path).unwrap();
+        drop(clear);
+
+        assert!(!worker.join().unwrap().unwrap());
+        assert!(!path.exists());
+        assert!(append_event_path(
+            &event_log,
+            &path,
+            &event("2026-07-14T12:01:00Z"),
+            Some(&AtomicBool::new(false)),
+        )
+        .unwrap());
+        assert_eq!(std::fs::read_to_string(&path).unwrap().lines().count(), 1);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn clear_history_removes_dangling_history_links() {
+        let dir = retention_fixture_dir("clear-dangling-link");
+        let path = dir.join("segment-interrupted.mp4");
+        std::os::unix::fs::symlink(dir.join("missing-capture.mp4"), &path).unwrap();
+
+        clear_history_files(&dir, None, None).unwrap();
+
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 0);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn clear_history_removes_entries_whose_metadata_cannot_be_read() {
+        let dir = retention_fixture_dir("clear-unreadable-metadata");
+        std::fs::write(dir.join("segment-broken.json"), b"not metadata").unwrap();
+        std::fs::write(dir.join("segment-broken.mp4"), b"captured screen").unwrap();
+
+        clear_history_files(&dir, None, None).unwrap();
+
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 0);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn clear_history_fails_when_an_entry_cannot_be_removed() {
+        use std::os::unix::fs::PermissionsExt;
+
+        let dir = retention_fixture_dir("clear-locked-entry");
+        std::fs::write(dir.join("segment-locked.mp4"), b"captured screen").unwrap();
+        std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o555)).unwrap();
+
+        let result = clear_history_files(&dir, None, None);
+
+        std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o755)).unwrap();
+        assert!(result.is_err());
+        assert!(dir.join("segment-locked.mp4").exists());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn clear_history_keeps_agent_handoff_directories() {
+        let dir = retention_fixture_dir("clear-keeps-handoffs");
+        let handoffs = dir.join("agent-handoffs");
+        std::fs::create_dir_all(&handoffs).unwrap();
+        std::fs::write(handoffs.join("handoff-1.json"), b"{}").unwrap();
+
+        clear_history_files(&dir, None, None).unwrap();
+
+        assert!(handoffs.join("handoff-1.json").exists());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn clear_history_waits_for_a_chapter_rebuild_that_already_read_history() {
+        let dir = retention_fixture_dir("clear-during-chapter-rebuild");
+        let chapters = Arc::new(Mutex::new(()));
+        let (read_tx, read_rx) = std::sync::mpsc::channel();
+        let (resume_tx, resume_rx) = std::sync::mpsc::channel::<()>();
+        let rebuild_chapters = chapters.clone();
+        let rebuild_dir = dir.clone();
+        let rebuild = std::thread::spawn(move || {
+            refresh_chapters_path(&rebuild_chapters, &rebuild_dir, || {
+                read_tx.send(()).unwrap();
+                resume_rx.recv().unwrap();
+                Ok((vec![segment("segment-before-clear")], Vec::new()))
+            })
+        });
+        read_rx.recv().unwrap();
+        let (finished_tx, finished_rx) = std::sync::mpsc::channel();
+        let clear_chapters = chapters.clone();
+        let clear_dir = dir.clone();
+        let clear = std::thread::spawn(move || {
+            finished_tx
+                .send(clear_history_files(&clear_dir, Some(&clear_chapters), None))
+                .unwrap();
+        });
+
+        assert!(matches!(
+            finished_rx.recv_timeout(Duration::from_millis(100)),
+            Err(std::sync::mpsc::RecvTimeoutError::Timeout)
+        ));
+        resume_tx.send(()).unwrap();
+        rebuild.join().unwrap().unwrap();
+        finished_rx
+            .recv_timeout(Duration::from_secs(5))
+            .unwrap()
+            .unwrap();
+        clear.join().unwrap();
+
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 0);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn a_segment_finalizing_for_earlier_history_cannot_outlive_clear_history() {
+        let gate = HistoryClearGate::default();
+        let before_clear = gate.generation();
+
+        drop(gate.begin_clear().unwrap());
+
+        assert!(gate.lock_unless_cleared(before_clear).unwrap().is_none());
+        assert!(gate
+            .lock_unless_cleared(gate.generation())
+            .unwrap()
+            .is_some());
+    }
+
+    #[test]
+    fn clear_history_waits_for_a_segment_that_is_already_finalizing() {
+        let gate = Arc::new(HistoryClearGate::default());
+        let finalizing = gate
+            .lock_unless_cleared(gate.generation())
+            .unwrap()
+            .unwrap();
+        let (finished_tx, finished_rx) = std::sync::mpsc::channel();
+        let clear_gate = gate.clone();
+        let clear = std::thread::spawn(move || {
+            drop(clear_gate.begin_clear().unwrap());
+            finished_tx.send(()).unwrap();
+        });
+
+        assert!(matches!(
+            finished_rx.recv_timeout(Duration::from_millis(100)),
+            Err(std::sync::mpsc::RecvTimeoutError::Timeout)
+        ));
+        drop(finalizing);
+        finished_rx.recv_timeout(Duration::from_secs(5)).unwrap();
+        clear.join().unwrap();
+    }
+
+    fn write_segment_fixture(dir: &Path, id: &str) -> (PathBuf, PathBuf) {
+        let media_path = dir.join(format!("{id}.mp4"));
+        std::fs::write(&media_path, b"captured screen").unwrap();
+        let mut metadata = segment(id);
+        metadata.path = media_path.clone();
+        let metadata_path = dir.join(format!("{id}.json"));
+        std::fs::write(&metadata_path, serde_json::to_vec(&metadata).unwrap()).unwrap();
+        (metadata_path, media_path)
+    }
+
+    fn reservation_runtime() -> Mutex<ScreenMemoryRuntime> {
+        Mutex::new(ScreenMemoryRuntime::default())
+    }
+
+    #[test]
+    fn orphan_cleanup_keeps_a_file_reserved_since_the_metadata_pass_until_release() {
+        let dir = retention_fixture_dir("orphan-reserved");
+        write_aged(&dir.join("segment-1-0.mov"), 25 * HOUR);
+        write_aged(&dir.join("segment-2-0.mov"), 25 * HOUR);
+        let runtime = reservation_runtime();
+        runtime
+            .lock()
+            .unwrap()
+            .segment_reservations
+            .reserve("segment-1-0", "clip")
+            .unwrap();
+        let sweep = || {
+            remove_orphaned_segment_files(
+                &runtime,
+                &dir,
+                std::time::SystemTime::now() - 8 * HOUR,
+                &BTreeSet::new(),
+            )
+            .unwrap()
+        };
+
+        sweep();
+        assert!(dir.join("segment-1-0.mov").exists());
+        assert!(!dir.join("segment-2-0.mov").exists());
+
+        runtime
+            .lock()
+            .unwrap()
+            .segment_reservations
+            .release("segment-1-0", "clip");
+        sweep();
+        assert!(!dir.join("segment-1-0.mov").exists());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn a_reserved_segment_survives_pruning_until_it_is_released() {
+        let dir = retention_fixture_dir("reserved-survives-prune");
+        let (metadata_path, media_path) = write_segment_fixture(&dir, "segment-kept");
+        let runtime = reservation_runtime();
+        reserve_verified_segment(&runtime, &metadata_path, "segment-kept", "clip").unwrap();
+        let remove_media = || std::fs::remove_file(&media_path).map_err(|e| e.to_string());
+
+        assert!(!delete_unless_reserved(&runtime, "segment-kept", remove_media).unwrap());
+        assert!(media_path.exists());
+
+        runtime
+            .lock()
+            .unwrap()
+            .segment_reservations
+            .release("segment-kept", "clip");
+        assert!(delete_unless_reserved(&runtime, "segment-kept", remove_media).unwrap());
+        assert!(!media_path.exists());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn a_segment_being_pruned_refuses_a_new_reservation() {
+        let dir = retention_fixture_dir("pruning-refuses-pin");
+        let (metadata_path, media_path) = write_segment_fixture(&dir, "segment-going");
+        let runtime = reservation_runtime();
+
+        let deleted = delete_unless_reserved(&runtime, "segment-going", || {
+            // The media is still on disk here, so only the shared claim can refuse this pin.
+            assert!(media_path.exists());
+            assert!(
+                reserve_verified_segment(&runtime, &metadata_path, "segment-going", "clip")
+                    .is_err()
+            );
+            std::fs::remove_file(&media_path).map_err(|e| e.to_string())?;
+            std::fs::remove_file(&metadata_path).map_err(|e| e.to_string())
+        })
+        .unwrap();
+
+        assert!(deleted);
+        assert!(runtime.lock().unwrap().segment_reservations.pins.is_empty());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn a_consumer_cannot_reserve_media_that_is_already_deleted() {
+        let dir = retention_fixture_dir("pin-deleted-media");
+        let (metadata_path, media_path) = write_segment_fixture(&dir, "segment-gone");
+        std::fs::remove_file(&media_path).unwrap();
+        let runtime = reservation_runtime();
+
+        assert!(
+            reserve_verified_segment(&runtime, &metadata_path, "segment-gone", "clip").is_err()
+        );
+        std::fs::remove_file(&metadata_path).unwrap();
+        assert!(
+            reserve_verified_segment(&runtime, &metadata_path, "segment-gone", "clip").is_err()
+        );
+
+        assert!(runtime.lock().unwrap().segment_reservations.pins.is_empty());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn a_failed_deletion_releases_its_claim_and_reports_the_failure() {
+        let runtime = reservation_runtime();
+
+        let result = delete_unless_reserved(&runtime, "segment-stuck", || {
+            Err::<(), _>("locked".to_string())
+        });
+
+        assert_eq!(result, Err("locked".to_string()));
+        assert!(runtime
+            .lock()
+            .unwrap()
+            .segment_reservations
+            .deleting
+            .is_empty());
+    }
+
+    #[test]
+    fn a_held_segment_expires_on_the_same_cutoff_as_finalized_history() {
+        let cutoff = DateTime::parse_from_rfc3339("2026-07-14T12:00:00Z")
+            .unwrap()
+            .with_timezone(&Utc);
+
+        assert!(suspended_segment_expired("2026-07-14T11:59:59Z", cutoff).unwrap());
+        assert!(!suspended_segment_expired("2026-07-14T12:00:00Z", cutoff).unwrap());
+        assert!(!suspended_segment_expired("2026-07-14T12:00:01Z", cutoff).unwrap());
+        assert!(suspended_segment_expired("not a time", cutoff).is_err());
+    }
+
+    #[test]
+    fn clear_history_waits_for_an_event_log_rewrite_before_removing_files() {
+        let dir = retention_fixture_dir("clear-during-rewrite");
+        let path = dir.join(SCREEN_MEMORY_EVENTS_JSONL);
+        let temporary_path = path.with_extension("jsonl.tmp");
+        std::fs::write(&path, b"old history").unwrap();
+        std::fs::write(&temporary_path, b"retained history").unwrap();
+        let event_log = Arc::new(Mutex::new(()));
+        let rewrite = event_log.lock().unwrap();
+        let (started_tx, started_rx) = std::sync::mpsc::channel();
+        let (finished_tx, finished_rx) = std::sync::mpsc::channel();
+        let clear_dir = dir.clone();
+        let clear_log = event_log.clone();
+        let clear = std::thread::spawn(move || {
+            started_tx.send(()).unwrap();
+            finished_tx
+                .send(clear_history_files(&clear_dir, None, Some(&clear_log)))
+                .unwrap();
+        });
+        started_rx.recv().unwrap();
+        assert!(matches!(
+            finished_rx.recv_timeout(Duration::from_millis(100)),
+            Err(std::sync::mpsc::RecvTimeoutError::Timeout)
+        ));
+        std::fs::rename(temporary_path, &path).unwrap();
+        drop(rewrite);
+        finished_rx
+            .recv_timeout(Duration::from_secs(5))
+            .unwrap()
+            .unwrap();
+        clear.join().unwrap();
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 0);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn clear_history_waits_for_an_egress_log_rewrite() {
+        let dir = retention_fixture_dir("clear-during-egress-rewrite");
+        let path = dir.join("egress.jsonl");
+        let temporary_path = path.with_extension("jsonl.sanitize-1");
+        std::fs::write(&path, b"old receipts").unwrap();
+        std::fs::write(&temporary_path, b"rewritten receipts").unwrap();
+        let rewrite = crate::rewind_egress::lock_log().unwrap();
+        let (finished_tx, finished_rx) = std::sync::mpsc::channel();
+        let clear_dir = dir.clone();
+        let clear = std::thread::spawn(move || {
+            finished_tx
+                .send(clear_history_files(&clear_dir, None, None))
+                .unwrap();
+        });
+        assert!(matches!(
+            finished_rx.recv_timeout(Duration::from_millis(100)),
+            Err(std::sync::mpsc::RecvTimeoutError::Timeout)
+        ));
+        std::fs::rename(temporary_path, &path).unwrap();
+        drop(rewrite);
+        finished_rx
+            .recv_timeout(Duration::from_secs(5))
+            .unwrap()
+            .unwrap();
+        clear.join().unwrap();
+        assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 0);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn suspended_segment_events_remain_within_their_exact_capture_coverage() {
+        let cutoff = DateTime::parse_from_rfc3339("2026-07-14T12:00:00Z")
+            .unwrap()
+            .with_timezone(&Utc);
+        let coverage = in_flight_event_coverage(
+            None,
+            Some(("2026-07-14T12:01:00Z", "2026-07-14T12:05:00Z")),
+            cutoff + ChronoDuration::hours(1),
+        )
+        .unwrap();
+        let retained = retain_events_with_media_coverage(
+            vec![
+                event("2026-07-14T11:59:59Z"),
+                event("2026-07-14T12:03:00Z"),
+                event("2026-07-14T12:06:00Z"),
+            ],
+            cutoff,
+            &coverage,
+        );
+        assert_eq!(
+            retained
+                .iter()
+                .map(|event| event.captured_at.as_str())
+                .collect::<Vec<_>>(),
+            ["2026-07-14T12:03:00Z"]
+        );
+        assert!(
+            in_flight_event_coverage(None, Some(("invalid", "2026-07-14T12:05:00Z")), cutoff)
+                .is_err()
+        );
     }
 
     #[test]

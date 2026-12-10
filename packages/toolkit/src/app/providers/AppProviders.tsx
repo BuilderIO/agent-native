@@ -2,17 +2,30 @@ import { ActionQueryCacheGate } from "@agent-native/core/client/action-query-cac
 import {
   agentNativePath,
   frameworkRoutePrefix,
+  isWorkspaceRuntime,
+  resolveAppBasePath,
 } from "@agent-native/core/client/api-path";
+import {
+  injectedAgentNativeAppId,
+  injectedAgentNativeConfig,
+} from "@agent-native/core/client/app-config";
 import {
   AgentNativeI18nProvider,
   type AgentNativeI18nProviderProps,
 } from "@agent-native/core/client/i18n";
+import { isFirstRunOnboardingEnabled } from "@agent-native/core/client/onboarding/first-run-enabled";
 import { AgentNativeRouteWarmup } from "@agent-native/core/client/route-warmup";
 import {
   EMBEDDED_THEME_CHANGE_EVENT,
+  THEME_STORAGE_KEY_ATTRIBUTE,
   applyEmbeddedThemeUpdate,
+  getUrlColorSchemeOverride,
+  isTrustedEmbeddedThemeMessage,
   parseEmbeddedThemeUpdate,
+  themeStorageKeyForApp,
+  type ResolvedTheme,
 } from "@agent-native/core/client/theme";
+import { useThemeFamily } from "@agent-native/core/client/ui";
 import { scheduleAfterPaint } from "@agent-native/core/client/use-after-paint";
 import { useAgentEngineConfigured } from "@agent-native/core/client/use-agent-engine-configured";
 import { useSession } from "@agent-native/core/client/use-session";
@@ -29,24 +42,60 @@ import { Toaster } from "@agent-native/toolkit/ui/sonner";
 import { TooltipProvider } from "@agent-native/toolkit/ui/tooltip";
 import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
 import { ThemeProvider, type Attribute, useTheme } from "next-themes";
-import React, { useContext, useEffect, useRef } from "react";
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useInRouterContext } from "react-router";
 
 import { RequireSession } from "../auth/RequireSession.js";
+import {
+  McpApprovalReviewGate,
+  McpApprovalReviewSkeleton,
+} from "../mcp-approval/McpApprovalReview.js";
+import { getFirstRunFirstPaintScriptBody } from "../onboarding/first-run-first-paint.js";
 import { FirstRunOnboardingStartupGate } from "../onboarding/first-run-startup-gate.js";
 import {
   AppShellSkeleton,
   type AppShellSkeletonLayout,
 } from "../shared/AppShellSkeleton.js";
 import { ClientOnly } from "../shared/ClientOnly.js";
+import { ConsentBanner } from "../shared/ConsentBanner.js";
 import { EnvironmentBadge } from "../shared/EnvironmentBadge.js";
 import { RouteTransitionIndicator } from "../shared/RouteTransitionIndicator.js";
 import { RuntimeConfigNotice } from "../shared/RuntimeConfigNotice.js";
+import {
+  UnsupportedDeviceGate,
+  type UnsupportedDeviceGateProps,
+} from "../shared/UnsupportedDeviceGate.js";
+import { WriteFailureToaster } from "../shared/WriteFailureToaster.js";
+import { BuilderSignupStartupGate } from "./BuilderSignupActivation.js";
+
+declare const __AGENT_NATIVE_APP_CONFIG__: Parameters<
+  typeof isFirstRunOnboardingEnabled
+>[1];
+import {
+  HostedThemeChoiceContext,
+  type HostedThemeChoice,
+} from "./theme-choice.js";
+import {
+  THEME_FAMILY_PENDING_ATTRIBUTE,
+  THEME_FAMILY_PREPAINT_STYLE,
+  themeFamilyPrepaintScript,
+} from "./theme-family-prepaint.js";
 
 export interface AppProvidersProps {
   queryClient: QueryClient;
 
   defaultTheme?: string;
+
+  /** localStorage key for the theme preference; defaults to the app's own key. */
+  themeStorageKey?: string;
 
   themeAttribute?: Attribute | Attribute[];
 
@@ -66,13 +115,52 @@ export interface AppProvidersProps {
 
   isPublicPath?: boolean;
 
+  automaticConsentPrompt?: boolean;
+
   clientOnlyFallback?: React.ReactNode;
 
   skeletonLayout?: AppShellSkeletonLayout;
 
   sessionBypass?: boolean;
 
+  /** See `RequireSessionProps.signedOutHref`. */
+  signedOutHref?: () => string | null;
+
+  /** See `RequireSessionProps.revealWhileLoading`. */
+  revealWhileLoading?: () => boolean;
+
   skipFirstRunOnboarding?: boolean;
+
+  /** Opt in to the app-specific, consented Builder signup experiment. */
+  builderSignupExperiment?: string;
+  /**
+   * Exact hostnames where that experiment runs; elsewhere the startup gate
+   * makes no request. Omit to run it on every host.
+   */
+  builderSignupHostedHosts?: readonly string[];
+  /** App-owned first-run surface, rendered only after positive eligibility. */
+  firstRunOnboarding?: React.ReactNode;
+
+  /**
+   * Replaces the app with a hand-off notice on touch screens smaller than an
+   * iPad. It sits outside the session gate so a phone never signs in just to
+   * be turned away, and applies under `sessionBypass`; omit it where the app
+   * renders inside a host, whose pane width says nothing about the device.
+   */
+  unsupportedDevice?: Omit<UnsupportedDeviceGateProps, "children">;
+
+  /**
+   * False when the app is mounted inside another app's document (an
+   * in-process host). The app then leaves `<html>`, `document.title` and the
+   * document head alone: no next-themes class/color-scheme on the root
+   * element, no title guard, no early boot scripts. The host applies the
+   * theme by toggling `.dark` on the mount node instead.
+   */
+  ownsDocument?: boolean;
+
+  enableThemeFamily?: boolean;
+
+  holdThemeFamilyUntilResolved?: boolean;
 
   documentTitleFallback?: string;
 
@@ -105,10 +193,28 @@ function EarlyBetaRedirectScript() {
 // Marks <html> as an MCP App widget before the server-rendered skeleton below
 // paints, so the widget never flashes the app's own sidebar.
 function McpAppWidgetBootScript() {
+  const workspaceRuntime = isWorkspaceRuntime();
+  // Workspace mount metadata is available to the inline browser script.
   return (
     <script
       data-agent-native-mcp-widget-boot="1"
-      dangerouslySetInnerHTML={{ __html: getMcpAppWidgetEmbedBootScriptBody() }}
+      dangerouslySetInnerHTML={{
+        __html: getMcpAppWidgetEmbedBootScriptBody(
+          workspaceRuntime ? undefined : resolveAppBasePath(),
+          workspaceRuntime,
+        ),
+      }}
+    />
+  );
+}
+
+// Before the server-rendered skeleton paints, so a first-paint home never
+// shows to someone about to see the role question.
+function FirstRunFirstPaintScript() {
+  return (
+    <script
+      data-agent-native-first-run-first-paint="1"
+      dangerouslySetInnerHTML={{ __html: getFirstRunFirstPaintScriptBody() }}
     />
   );
 }
@@ -127,6 +233,36 @@ function EarlySessionBootstrapScript() {
       }}
     />
   );
+}
+
+function AccountThemeFamilyPrepaintHold() {
+  return (
+    <>
+      <script
+        data-agent-native-theme-family-hold="1"
+        dangerouslySetInnerHTML={{ __html: themeFamilyPrepaintScript() }}
+      />
+      <style>{THEME_FAMILY_PREPAINT_STYLE}</style>
+    </>
+  );
+}
+
+function ReleaseThemeFamilyHoldForSessionState() {
+  const { status: sessionStatus } = useSession();
+  const { status: themeFamilyStatus } = useThemeFamily();
+
+  useLayoutEffect(() => {
+    if (
+      themeFamilyStatus !== "loading" ||
+      sessionStatus === "unauthenticated" ||
+      sessionStatus === "unavailable" ||
+      sessionStatus === "signing-out"
+    ) {
+      document.documentElement.removeAttribute(THEME_FAMILY_PENDING_ATTRIBUTE);
+    }
+  }, [sessionStatus, themeFamilyStatus]);
+
+  return null;
 }
 
 function RoutedAppEnhancements({
@@ -300,20 +436,92 @@ function readDocumentTitleFallback(): string {
   return normalizeDocumentTitle(metadataTitle, "Agent-Native");
 }
 
-function EmbeddedThemeSync() {
-  const { setTheme } = useTheme();
+type StoredThemeRead =
+  | { readable: true; value: string | null }
+  | { readable: false };
+
+function readStoredTheme(key: string): StoredThemeRead {
+  try {
+    return { readable: true, value: window.localStorage.getItem(key) };
+  } catch (error) {
+    console.warn(`Couldn't read the saved theme under "${key}".`, error);
+    return { readable: false };
+  }
+}
+
+function writeStoredTheme(key: string, value: string | null): void {
+  try {
+    if (value === null) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, value);
+  } catch (error) {
+    console.warn(`Couldn't save the theme under "${key}".`, error);
+  }
+}
+
+function EmbeddedThemeSync({
+  storageKey,
+  initialUrlTheme,
+  onInitialUrlThemeApplied,
+  children,
+}: {
+  storageKey: string;
+  initialUrlTheme?: ResolvedTheme | undefined;
+  onInitialUrlThemeApplied?: (() => void) | undefined;
+  children: React.ReactNode;
+}) {
+  const { theme, setTheme } = useTheme();
+  const [hostedFrom, setHostedFrom] = useState<{
+    savedChoice: string | undefined;
+  } | null>(null);
+  const themeRef = useRef(theme);
+  const hostVarNamesRef = useRef(new Set<string>());
 
   useEffect(() => {
-    const applyUpdate = (
-      update: ReturnType<typeof parseEmbeddedThemeUpdate>,
-    ) => {
+    themeRef.current = theme;
+  }, [theme]);
+
+  const applyUpdate = useCallback(
+    (update: ReturnType<typeof parseEmbeddedThemeUpdate>) => {
       if (!update) return;
       applyEmbeddedThemeUpdate(document.documentElement, update);
+      for (const name of Object.keys(update.vars ?? {})) {
+        hostVarNamesRef.current.add(name);
+      }
+      setHostedFrom((current) => current ?? { savedChoice: themeRef.current });
+      const savedChoice = readStoredTheme(storageKey);
       setTheme(update.theme);
-    };
+      if (savedChoice.readable) writeStoredTheme(storageKey, savedChoice.value);
+    },
+    [setTheme, storageKey],
+  );
 
+  const hosted = useMemo<HostedThemeChoice | null>(
+    () =>
+      hostedFrom
+        ? {
+            savedChoice: hostedFrom.savedChoice,
+            release: () => {
+              const root = document.documentElement;
+              for (const name of hostVarNamesRef.current) {
+                root.style.removeProperty(name);
+              }
+              hostVarNamesRef.current.clear();
+              setHostedFrom(null);
+            },
+          }
+        : null,
+    [hostedFrom],
+  );
+
+  useEffect(() => {
+    if (!initialUrlTheme) return;
+    applyUpdate({ theme: initialUrlTheme });
+    onInitialUrlThemeApplied?.();
+  }, [applyUpdate, initialUrlTheme, onInitialUrlThemeApplied]);
+
+  useEffect(() => {
     const onMessage = (event: MessageEvent) => {
-      if (window.parent === window || event.source !== window.parent) return;
+      if (!isTrustedEmbeddedThemeMessage(event)) return;
       applyUpdate(parseEmbeddedThemeUpdate(event.data));
     };
 
@@ -328,7 +536,29 @@ function EmbeddedThemeSync() {
       window.removeEventListener("message", onMessage);
       window.removeEventListener(EMBEDDED_THEME_CHANGE_EVENT, onThemeChange);
     };
-  }, [setTheme]);
+  }, [applyUpdate]);
+
+  return (
+    <HostedThemeChoiceContext.Provider value={hosted}>
+      {children}
+    </HostedThemeChoiceContext.Provider>
+  );
+}
+
+function StartupThemeKeySync({ storageKey }: { storageKey: string }) {
+  const { theme } = useTheme();
+
+  useEffect(() => {
+    const startupKey = document.documentElement.getAttribute(
+      THEME_STORAGE_KEY_ATTRIBUTE,
+    );
+    if (!startupKey || startupKey === storageKey) return;
+    const saved = readStoredTheme(storageKey);
+    if (!saved.readable || saved.value === null) return;
+    const startup = readStoredTheme(startupKey);
+    if (startup.readable && startup.value === saved.value) return;
+    writeStoredTheme(startupKey, saved.value);
+  }, [storageKey, theme]);
 
   return null;
 }
@@ -376,9 +606,64 @@ function AgentEngineReadinessBootstrap() {
   return null;
 }
 
+const ThemeFamilySync = React.lazy(() => import("./ThemeFamilySync.js"));
+
+const LazyAgentRunAwareness = React.lazy(() =>
+  import("../chat/run-awareness/AgentRunAwareness.js").then((module) => ({
+    default: module.AgentRunAwareness,
+  })),
+);
+
+function AgentRunAwareness({ persistUnread }: { persistUnread?: boolean }) {
+  return (
+    <React.Suspense fallback={null}>
+      <LazyAgentRunAwareness persistUnread={persistUnread} />
+    </React.Suspense>
+  );
+}
+
+/**
+ * An MCP approval review the URL names replaces the app. It sits outside the
+ * device gate, so a phone can decide, and outside first-run onboarding, so a
+ * new user can decide before setting up the app.
+ */
+function McpApprovalReviewBoundary({
+  appName,
+  themeFamily,
+  children,
+}: {
+  appName: string | undefined;
+  themeFamily: boolean;
+  children: React.ReactNode;
+}) {
+  const name = appName ?? readDocumentTitleFallback();
+  return (
+    <McpApprovalReviewGate
+      appName={name}
+      wrap={(review) => (
+        <RequireSession fallback={<McpApprovalReviewSkeleton appName={name} />}>
+          {themeFamily ? (
+            <React.Suspense fallback={null}>
+              <ThemeFamilySync />
+            </React.Suspense>
+          ) : null}
+          {review}
+        </RequireSession>
+      )}
+    >
+      {children}
+    </McpApprovalReviewGate>
+  );
+}
+
+// Under ClientOnly the script is created by the client, where it never runs
+// and React 19 logs an error for it; the document's head script applies the theme.
+const CLIENT_ONLY_THEME_SCRIPT_PROPS = { type: "application/json" } as const;
+
 function ProvidersInner({
   queryClient,
   defaultTheme = "system",
+  themeStorageKey,
   themeAttribute = "class",
   tooltipDelayDuration,
   toaster = DEFAULT_TOASTER,
@@ -386,15 +671,23 @@ function ProvidersInner({
   disableWebMcp,
   webMcpExcludeActionNames,
   sessionBypass,
+  holdThemeFamilyUntilResolved = false,
   i18n,
   documentTitleFallback,
   showProductionEnvironmentBadge,
   showEnvironmentBadge,
   settingsShortcut,
+  ownsDocument = true,
+  automaticConsentPrompt = true,
+  clientOnly = false,
   children,
 }: {
+  ownsDocument?: boolean;
+  automaticConsentPrompt?: boolean;
+  clientOnly?: boolean;
   queryClient: QueryClient;
   defaultTheme?: string;
+  themeStorageKey?: string;
   themeAttribute?: Attribute | Attribute[];
   tooltipDelayDuration?: number;
   toaster?: React.ReactNode | null;
@@ -402,6 +695,7 @@ function ProvidersInner({
   disableWebMcp: boolean;
   webMcpExcludeActionNames?: readonly string[];
   sessionBypass: boolean;
+  holdThemeFamilyUntilResolved?: boolean;
   i18n?: Omit<AgentNativeI18nProviderProps, "children"> | false;
   documentTitleFallback?: string;
   showProductionEnvironmentBadge: boolean;
@@ -409,41 +703,82 @@ function ProvidersInner({
   settingsShortcut: boolean;
   children: React.ReactNode;
 }) {
+  // The toaster shares the app's locale but must remain outside session gates.
+  const appContent = (
+    <>
+      {children}
+      {ownsDocument ? (
+        <ConsentBanner automaticPrompt={automaticConsentPrompt} />
+      ) : null}
+      <WriteFailureToaster />
+      {toaster}
+      <RuntimeConfigNotice />
+      {showEnvironmentBadge ? (
+        <EnvironmentBadge showProduction={showProductionEnvironmentBadge} />
+      ) : null}
+    </>
+  );
   const localizedChildren =
     i18n === false ? (
-      children
+      appContent
     ) : (
       <AgentNativeI18nProvider {...(i18n ?? {})}>
-        {children}
+        {appContent}
       </AgentNativeI18nProvider>
     );
 
+  const resolvedThemeStorageKey =
+    themeStorageKey ?? themeStorageKeyForApp(injectedAgentNativeAppId());
+  const [pendingInitialUrlTheme, setPendingInitialUrlTheme] = useState<
+    ResolvedTheme | undefined
+  >(() => getUrlColorSchemeOverride() ?? undefined);
+  const clearPendingInitialUrlTheme = useCallback(() => {
+    setPendingInitialUrlTheme(undefined);
+  }, []);
+
+  const content = (
+    <TooltipProvider delayDuration={tooltipDelayDuration}>
+      {holdThemeFamilyUntilResolved ? (
+        <ReleaseThemeFamilyHoldForSessionState />
+      ) : null}
+      {!disableWebMcp && (
+        <AgentNativeWebMcpActionRegistration
+          requireSession={!sessionBypass}
+          excludeActionNames={webMcpExcludeActionNames}
+        />
+      )}
+      {localizedChildren}
+      {ownsDocument ? (
+        <DocumentTitleGuard fallbackTitle={documentTitleFallback} />
+      ) : null}
+      <RoutedAppEnhancements settingsShortcut={settingsShortcut} />
+    </TooltipProvider>
+  );
+
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider
-        attribute={themeAttribute}
-        defaultTheme={defaultTheme}
-        enableSystem
-        disableTransitionOnChange={disableThemeTransitions}
-      >
-        <EmbeddedThemeSync />
-        <TooltipProvider delayDuration={tooltipDelayDuration}>
-          {!disableWebMcp && (
-            <AgentNativeWebMcpActionRegistration
-              requireSession={!sessionBypass}
-              excludeActionNames={webMcpExcludeActionNames}
-            />
-          )}
-          {localizedChildren}
-          <DocumentTitleGuard fallbackTitle={documentTitleFallback} />
-          <RuntimeConfigNotice />
-          <RoutedAppEnhancements settingsShortcut={settingsShortcut} />
-          {showEnvironmentBadge ? (
-            <EnvironmentBadge showProduction={showProductionEnvironmentBadge} />
-          ) : null}
-          {toaster}
-        </TooltipProvider>
-      </ThemeProvider>
+      {ownsDocument ? (
+        <ThemeProvider
+          attribute={themeAttribute}
+          defaultTheme={defaultTheme}
+          forcedTheme={pendingInitialUrlTheme}
+          storageKey={resolvedThemeStorageKey}
+          enableSystem
+          disableTransitionOnChange={disableThemeTransitions}
+          scriptProps={clientOnly ? CLIENT_ONLY_THEME_SCRIPT_PROPS : undefined}
+        >
+          <EmbeddedThemeSync
+            storageKey={resolvedThemeStorageKey}
+            initialUrlTheme={pendingInitialUrlTheme}
+            onInitialUrlThemeApplied={clearPendingInitialUrlTheme}
+          >
+            <StartupThemeKeySync storageKey={resolvedThemeStorageKey} />
+            {content}
+          </EmbeddedThemeSync>
+        </ThemeProvider>
+      ) : (
+        content
+      )}
     </QueryClientProvider>
   );
 }
@@ -458,20 +793,31 @@ function publicPathI18n(
 export function AppProviders({
   queryClient,
   isPublicPath = false,
+  automaticConsentPrompt,
   clientOnlyFallback,
   skeletonLayout,
   sessionBypass = false,
+  signedOutHref,
+  revealWhileLoading,
   skipFirstRunOnboarding = false,
+  builderSignupExperiment,
+  builderSignupHostedHosts,
+  firstRunOnboarding,
+  unsupportedDevice,
   disableWebMcp = false,
   webMcpExcludeActionNames,
   showEnvironmentBadge = false,
   defaultTheme,
+  themeStorageKey,
   themeAttribute,
   tooltipDelayDuration,
   toaster,
   disableThemeTransitions,
   i18n,
   documentTitleFallback,
+  ownsDocument = true,
+  enableThemeFamily = true,
+  holdThemeFamilyUntilResolved: holdThemeFamilyUntilResolvedOverride,
   children,
 }: AppProvidersProps) {
   const fallback = clientOnlyFallback ?? (
@@ -483,6 +829,7 @@ export function AppProviders({
       <ProvidersInner
         queryClient={queryClient}
         defaultTheme={defaultTheme}
+        themeStorageKey={themeStorageKey}
         themeAttribute={themeAttribute}
         tooltipDelayDuration={tooltipDelayDuration}
         toaster={toaster}
@@ -495,43 +842,119 @@ export function AppProviders({
         showProductionEnvironmentBadge={false}
         showEnvironmentBadge={showEnvironmentBadge}
         settingsShortcut={false}
+        ownsDocument={ownsDocument}
+        holdThemeFamilyUntilResolved={false}
       >
         {children}
       </ProvidersInner>
     );
   }
 
+  const accountThemeFamilyDefaults =
+    holdThemeFamilyUntilResolvedOverride ??
+    Object.keys(
+      injectedAgentNativeConfig().themeFamily?.accountDefaultsByEmailDomain ??
+        {},
+    ).length > 0;
+  const holdThemeFamilyUntilResolved =
+    accountThemeFamilyDefaults &&
+    ownsDocument &&
+    enableThemeFamily &&
+    !sessionBypass &&
+    !unsupportedDevice;
+
   const sessionGated = (
-    <RequireSession bypass={sessionBypass} fallback={fallback}>
+    <RequireSession
+      bypass={sessionBypass}
+      fallback={fallback}
+      signedOutHref={signedOutHref}
+      revealWhileLoading={revealWhileLoading}
+    >
       {sessionBypass ? (
-        children
+        <>
+          {ownsDocument ? <AgentRunAwareness persistUnread={false} /> : null}
+          {children}
+        </>
       ) : (
         <>
+          {ownsDocument ? <AgentRunAwareness /> : null}
+          {ownsDocument && enableThemeFamily ? (
+            <React.Suspense fallback={null}>
+              <ThemeFamilySync />
+            </React.Suspense>
+          ) : null}
           <AgentEngineReadinessBootstrap />
-          <FirstRunOnboardingStartupGate
-            suppressSurface={skipFirstRunOnboarding}
-            fallback={fallback}
-          >
-            {children}
-          </FirstRunOnboardingStartupGate>
+          {builderSignupExperiment ? (
+            <BuilderSignupStartupGate
+              experimentId={builderSignupExperiment}
+              hostedHosts={builderSignupHostedHosts}
+              suppressSurface={skipFirstRunOnboarding}
+              cover={fallback}
+              appSurface={firstRunOnboarding}
+            >
+              {children}
+            </BuilderSignupStartupGate>
+          ) : (
+            <FirstRunOnboardingStartupGate
+              suppressSurface={skipFirstRunOnboarding}
+              cover={fallback}
+              appSurface={firstRunOnboarding}
+            >
+              {children}
+            </FirstRunOnboardingStartupGate>
+          )}
         </>
       )}
     </RequireSession>
   );
 
+  const deviceGated = unsupportedDevice ? (
+    <UnsupportedDeviceGate {...unsupportedDevice}>
+      {sessionGated}
+    </UnsupportedDeviceGate>
+  ) : (
+    sessionGated
+  );
+
+  // A token-authenticated embed or an app inside another app's document
+  // never shows a review: neither is the reader's own top-level page.
+  const gated =
+    sessionBypass || !ownsDocument ? (
+      deviceGated
+    ) : (
+      <McpApprovalReviewBoundary
+        appName={documentTitleFallback}
+        themeFamily={enableThemeFamily}
+      >
+        {deviceGated}
+      </McpApprovalReviewBoundary>
+    );
+
   return (
     <>
-      <McpAppWidgetBootScript />
-      {!sessionBypass && (
+      {ownsDocument ? <McpAppWidgetBootScript /> : null}
+      {holdThemeFamilyUntilResolved ? <AccountThemeFamilyPrepaintHold /> : null}
+      {ownsDocument && !sessionBypass && (
         <>
           <EarlySessionBootstrapScript />
           <EarlyBetaRedirectScript />
+          {isFirstRunOnboardingEnabled(
+            (import.meta.env as
+              | Record<string, string | boolean | undefined>
+              | undefined) ?? {},
+            typeof __AGENT_NATIVE_APP_CONFIG__ === "undefined"
+              ? {}
+              : __AGENT_NATIVE_APP_CONFIG__,
+          ) && !skipFirstRunOnboarding ? (
+            <FirstRunFirstPaintScript />
+          ) : null}
         </>
       )}
       <ClientOnly fallback={fallback}>
         <ProvidersInner
           queryClient={queryClient}
           defaultTheme={defaultTheme}
+          themeStorageKey={themeStorageKey}
           themeAttribute={themeAttribute}
           tooltipDelayDuration={tooltipDelayDuration}
           toaster={toaster}
@@ -544,13 +967,17 @@ export function AppProviders({
           showProductionEnvironmentBadge={!sessionBypass}
           showEnvironmentBadge={showEnvironmentBadge}
           settingsShortcut={!sessionBypass}
+          ownsDocument={ownsDocument}
+          automaticConsentPrompt={automaticConsentPrompt}
+          clientOnly
+          holdThemeFamilyUntilResolved={holdThemeFamilyUntilResolved}
         >
           {sessionBypass ? (
-            sessionGated
+            gated
           ) : (
             // Outside RequireSession on purpose: inside it, a signed-out session
             // unmounts the gate before it can clear the stored results.
-            <ActionQueryCacheGate>{sessionGated}</ActionQueryCacheGate>
+            <ActionQueryCacheGate>{gated}</ActionQueryCacheGate>
           )}
         </ProvidersInner>
       </ClientOnly>

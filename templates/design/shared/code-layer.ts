@@ -1,4 +1,4 @@
-import type { Declaration, Root } from "postcss";
+import type { Declaration, Root, Rule } from "postcss";
 import CssSyntaxError from "postcss/lib/css-syntax-error";
 import parseCss from "postcss/lib/parse";
 
@@ -17,9 +17,14 @@ import { parseCssColorExtended } from "./color-utils";
 import {
   linkedComponentRootForNode,
   COMPONENT_ID_ATTR,
+  COMPONENT_NAME_ATTR,
+  COMPONENT_REF_ATTR,
+  COMPONENT_PROP_PREFIX,
+  componentSelectionTone,
   isComponentInstance,
   instanceFromNode,
   type ComponentInstance,
+  type ComponentSelectionTone,
 } from "./component-model";
 import type { TailwindBreakpointPrefix } from "./design-state.js";
 import {
@@ -37,6 +42,22 @@ import {
 import { isStandaloneHttpUrl } from "./html-content.js";
 import { resolveLayerNameAttribute } from "./layer-name.js";
 import {
+  joinFlowPatch,
+  readLayoutModel,
+  writeLayoutChange,
+  type LayoutBoxModel,
+  type LayoutNodeInput,
+  type LayoutRect,
+  type LayoutStylePatch,
+} from "./layout-model";
+import {
+  LINE_SEGMENT_PROPERTY,
+  lineSegmentPathData,
+  lineSegmentViewBox,
+  parseLineSegment,
+} from "./line-segment";
+import { pruneDeletedNativeEffects } from "./native-effect-pruning";
+import {
   parsePenNodes,
   serializePenNodes,
   serializeRoundedPenPath,
@@ -53,6 +74,7 @@ import {
   removePropertyClass,
   utilityStem,
 } from "./responsive-classes.js";
+import { sourceEquivalentSelectorPath } from "./source-equivalent-selector";
 import type { DesignSourceType } from "./source-mode";
 import { commonPrefixLength, commonSuffixLength } from "./string-diff";
 import { parseSvgPathData } from "./svg-path-data";
@@ -155,7 +177,6 @@ export type VisualStyleProperty =
   | "background-size"
   | "background-repeat"
   | "background-position"
-  | "background-clip"
   | "-webkit-background-clip"
   | "-webkit-box-orient"
   | "-webkit-line-clamp"
@@ -204,6 +225,7 @@ export type VisualStyleProperty =
   | "--an-vector-stroke-position"
   | "--an-vector-start-point"
   | "--an-vector-end-point"
+  | "--an-line-segment"
   | "outline"
   | "outline-width"
   | "outline-style"
@@ -243,6 +265,7 @@ export type VisualStyleProperty =
   | "order"
   | "align-self"
   | "align-items"
+  | "place-items"
   | "align-content"
   | "justify-content"
   | "justify-items"
@@ -402,6 +425,7 @@ export interface CodeLayerTreeNode {
   type: CodeLayerTreeNodeType;
   isNativeTextPrimitive?: boolean;
   isComponent?: boolean;
+  selectionTone?: ComponentSelectionTone;
   tag: string;
   selector: string;
   detail: string;
@@ -500,6 +524,7 @@ export interface TextEditIntent {
 
 export interface AttributeEditIntent {
   kind: "attribute";
+  operation?: "remove";
   target: EditIntentTarget;
   name: string;
   value: string;
@@ -552,7 +577,13 @@ export interface AutoLayoutEditIntent {
   gap?: string;
   childRects?: Record<
     string,
-    { x: number; y: number; width: number; height: number }
+    {
+      x: number;
+      y: number;
+      width: number;
+      height: number;
+      box?: LayoutBoxModel;
+    }
   >;
   containerRect?: { width: number; height: number };
 }
@@ -654,6 +685,7 @@ interface ParsedAttribute {
 }
 
 interface ParsedElement {
+  sourceFingerprint: string;
   index: number;
   tag: string;
   start: number;
@@ -747,6 +779,7 @@ const STYLE_PROPERTIES = [
   "--an-vector-stroke-position",
   "--an-vector-start-point",
   "--an-vector-end-point",
+  "--an-line-segment",
   "outline",
   "outline-width",
   "outline-style",
@@ -787,6 +820,7 @@ const STYLE_PROPERTIES = [
   "order",
   "align-self",
   "align-items",
+  "place-items",
   "align-content",
   "justify-content",
   "justify-items",
@@ -1475,9 +1509,8 @@ function dataAttributeRecord(element: ParsedElement): Record<string, string> {
 }
 
 function classList(element: ParsedElement): string[] {
-  return collapseWhitespace(attributeValue(element, "class") ?? "")
-    .split(" ")
-    .filter(Boolean);
+  const classes = collapseWhitespace(attributeValue(element, "class") ?? "");
+  return classes ? classes.split(" ") : [];
 }
 
 function parseStyle(value: string | null): Record<string, string> {
@@ -1738,6 +1771,9 @@ function isSafeStyleValue(
   if (isVectorEndpointProperty(property)) {
     return isVectorEndpointStyle(trimmed);
   }
+  if (property === LINE_SEGMENT_PROPERTY) {
+    return parseLineSegment(trimmed) !== null;
+  }
   if (/expression\s*\(/i.test(trimmed)) return false;
   if (/javascript\s*:/i.test(trimmed)) return false;
   if (/url\s*\(/i.test(trimmed)) {
@@ -1907,6 +1943,8 @@ function parseHtmlElements(html: string): ParsedElement[] {
 
 function parseHtmlElementsUncached(html: string): ParsedElement[] {
   const elements: ParsedElement[] = [];
+  const elementsByIndex: ReadonlyArray<ParsedElement | undefined> = elements;
+  let rootSiblingCount = 0;
   const stack: number[] = [];
   const sameTypeCounts = new Map<string, number>();
   const tagRe =
@@ -1973,6 +2011,7 @@ function parseHtmlElementsUncached(html: string): ParsedElement[] {
         ? findClosingTag(html, tag, match.index + raw.length)
         : null;
     const element: ParsedElement = {
+      sourceFingerprint: "",
       index,
       tag,
       start: match.index,
@@ -1991,16 +2030,21 @@ function parseHtmlElementsUncached(html: string): ParsedElement[] {
       selfClosing,
       attributes: parseAttributes(raw, match.index),
       parentIndex,
-      childIndexes: [],
+      childIndexes: EMPTY_LAYER_VALUES,
       siblingIndex:
         parentIndex === undefined
-          ? elements.filter((item) => item.parentIndex === undefined).length
+          ? rootSiblingCount++
           : (elements[parentIndex]?.childIndexes.length ?? 0),
       nthOfType,
     };
     elements.push(element);
     if (parentIndex !== undefined) {
-      elements[parentIndex]?.childIndexes.push(index);
+      const parent = elementsByIndex[parentIndex];
+      if (parent) {
+        if (parent.childIndexes === EMPTY_LAYER_VALUES)
+          parent.childIndexes = [];
+        parent.childIndexes.push(index);
+      }
     }
     if (rawTextClose) {
       element.closeStart = rawTextClose.closeStart;
@@ -2159,10 +2203,46 @@ function nodeIdentityKey(source: CodeLayerSource): string {
   );
 }
 
+function parsedElementAt(
+  elements: readonly (ParsedElement | undefined)[],
+  index: number,
+): ParsedElement {
+  const element = elements[index];
+  if (!element)
+    throw new Error(`Projection references missing source element ${index}.`);
+  return element;
+}
+
+function fingerprintElements(html: string, elements: ParsedElement[]): void {
+  for (let index = elements.length - 1; index >= 0; index--) {
+    const element = parsedElementAt(elements, index);
+    if (element.sourceFingerprint) continue;
+    if (element.childIndexes.length === 0) {
+      element.sourceFingerprint = hashStable(
+        html.slice(element.start, element.end),
+      );
+      continue;
+    }
+    const parts: string[] = [];
+    let start = element.start;
+    for (const childIndex of element.childIndexes) {
+      const child = parsedElementAt(elements, childIndex);
+      parts.push(
+        hashStable(html.slice(start, child.start)),
+        child.sourceFingerprint,
+      );
+      start = child.end;
+    }
+    parts.push(hashStable(html.slice(start, element.end)));
+    element.sourceFingerprint = hashStable(parts.join("/"));
+  }
+}
+
 function nodeIdFor(
   element: ParsedElement,
   elements: ParsedElement[],
   source: CodeLayerSource,
+  structure: () => string,
 ): string {
   const sourceKey = nodeIdentityKey(source);
   const codeLayerId = stableSourceIdForElement(element);
@@ -2172,7 +2252,9 @@ function nodeIdFor(
   const id = attributeValue(element, "id");
   if (id) return `html:${hashStable(`${sourceKey}:id:${id}`)}`;
   const path = pathSelector(element, elements);
-  return `html:${hashStable(`${sourceKey}:${path}`)}`;
+  if (element.tag === "html" || element.tag === "body")
+    return `html:shell:${hashStable(`${sourceKey}:${path}`)}`;
+  return `html:path:${structure()}:${hashStable(`${sourceKey}:${path}`)}:${element.sourceFingerprint}`;
 }
 
 function stableSourceIdForElement(element: ParsedElement): string | null {
@@ -2187,7 +2269,10 @@ function stableSourceIdForElement(element: ParsedElement): string | null {
 // be mutated once built.
 const SHARED_NODE_PART_MAX = 50_000;
 const sharedStyleTokens = new Map<string, StyleToken>();
-const sharedInlineStyleTokenLists = new Map<string, StyleToken[]>();
+const sharedInlineStyleTokenLists = new WeakMap<
+  StyleDeclarationsRead,
+  StyleToken[]
+>();
 const sharedCapabilityLists = new Map<string, EditCapability[]>();
 
 function sharedNodePart<T>(
@@ -2205,37 +2290,62 @@ function sharedNodePart<T>(
 }
 
 function inlineStyleTokensFor(style: string): StyleToken[] {
-  return sharedNodePart(sharedInlineStyleTokenLists, style, () => {
-    const tokens: StyleToken[] = [];
-    const parsedInlineStyle = readStyleDeclarations(style);
-    for (const declaration of "invalid" in parsedInlineStyle
-      ? []
-      : effectiveStyleDeclarations(parsedInlineStyle)) {
-      const property = normalizeStyleProperty(declaration.prop);
-      if (!property) continue;
-      const value = styleDeclarationValue(declaration);
-      const token = `${declaration.prop}: ${value}`;
-      tokens.push(
-        sharedNodePart(sharedStyleTokens, `inline\n${token}`, () => ({
-          property,
-          value,
-          token,
-          source: "inline-style",
-          confidence: 0.95,
-        })),
-      );
-    }
-    return tokens;
-  });
+  const parsedInlineStyle = readStyleDeclarations(style);
+  const cached = sharedInlineStyleTokenLists.get(parsedInlineStyle);
+  if (cached) return cached;
+  const tokens: StyleToken[] = [];
+  for (const declaration of "invalid" in parsedInlineStyle
+    ? []
+    : effectiveStyleDeclarations(parsedInlineStyle)) {
+    const property = normalizeStyleProperty(declaration.prop);
+    if (!property) continue;
+    const value = styleDeclarationValue(declaration);
+    const token = `${declaration.prop}: ${value}`;
+    tokens.push(
+      sharedNodePart(sharedStyleTokens, `inline\n${token}`, () => ({
+        property,
+        value,
+        token,
+        source: "inline-style",
+        confidence: 0.95,
+      })),
+    );
+  }
+  sharedInlineStyleTokenLists.set(parsedInlineStyle, tokens);
+  return tokens;
 }
 
-function styleTokensFor(element: ParsedElement): StyleToken[] {
-  const inlineTokens = inlineStyleTokensFor(
-    attributeValue(element, "style") ?? "",
-  );
-  const tokens: StyleToken[] = [];
+interface ProjectedClassData {
+  classes: string[];
+  tokens: StyleToken[];
+}
 
-  const classValue = attributeValue(element, "class") ?? "";
+function projectedClassData(
+  element: ParsedElement,
+  byClass?: Map<string, ProjectedClassData>,
+): ProjectedClassData {
+  const value = attributeValue(element, "class") ?? "";
+  const cached = byClass?.get(value);
+  if (cached) return cached;
+  const data = {
+    classes: value ? classList(element) : EMPTY_LAYER_VALUES,
+    tokens: value ? classStyleTokensFor(value) : EMPTY_LAYER_VALUES,
+  };
+  byClass?.set(value, data);
+  return data;
+}
+
+function styleTokensFor(
+  element: ParsedElement,
+  classTokens: StyleToken[],
+): StyleToken[] {
+  const inline = inlineStyleTokensFor(attributeValue(element, "style") ?? "");
+  if (!classTokens.length) return inline;
+  return inline.length ? [...inline, ...classTokens] : classTokens;
+}
+
+function classStyleTokensFor(classValue: string): StyleToken[] {
+  const tokens: StyleToken[] = [];
   const groups = parseClassGroups(classValue);
 
   const propertyMap = new Map<
@@ -2314,7 +2424,7 @@ function styleTokensFor(element: ParsedElement): StyleToken[] {
     );
   }
 
-  return tokens.length === 0 ? inlineTokens : [...inlineTokens, ...tokens];
+  return tokens;
 }
 
 function utilityToStyleProperty(
@@ -2403,7 +2513,19 @@ function layoutFor(
             ? "stretch"
             : classes.has("items-baseline")
               ? "baseline"
-              : undefined);
+              : classes.has("place-items-start")
+                ? "start"
+                : classes.has("place-items-center")
+                  ? "center"
+                  : classes.has("place-items-end")
+                    ? "end"
+                    : classes.has("place-items-stretch")
+                      ? "stretch"
+                      : classes.has("place-items-baseline")
+                        ? "baseline"
+                        : classes.has("place-items-normal")
+                          ? "normal"
+                          : undefined);
   const justifyContent =
     style["justify-content"] ??
     (classes.has("justify-start")
@@ -2538,18 +2660,6 @@ function paintsOwnTextFor(
   elements: readonly ParsedElement[],
 ): boolean {
   if (element.selfClosing) return false;
-  if (
-    element.childIndexes.length > 0 &&
-    element.childIndexes.every((childIndex) => {
-      const child = elements[childIndex];
-      return (
-        child?.tag === "span" &&
-        attributeValue(child, "data-agent-native-motion-text-unit") !== null
-      );
-    })
-  ) {
-    return true;
-  }
   const paintsText = (from: number, to: number) =>
     Boolean(html.slice(from, to).replace(UNPAINTED_SOURCE_RE, "").trim());
   let at = element.contentStart;
@@ -2919,12 +3029,33 @@ function projectedParentIndexFor(
   return at;
 }
 
+const EMPTY_LAYER_VALUES: never[] = [];
+Object.freeze(EMPTY_LAYER_VALUES);
+const EMPTY_PROJECTED_STYLE = Object.freeze({});
+const projectedStylesByDeclarations = new WeakMap<
+  StyleDeclarationsRead,
+  Record<string, string>
+>();
+
+function projectedStyle(value: string | null): Record<string, string> {
+  if (!value) return EMPTY_PROJECTED_STYLE;
+  const declarations = readStyleDeclarations(value);
+  if ("invalid" in declarations) return EMPTY_PROJECTED_STYLE;
+  const reused = projectedStylesByDeclarations.get(declarations);
+  if (reused) return reused;
+  const style = Object.freeze(parseStyle(value));
+  projectedStylesByDeclarations.set(declarations, style);
+  return style;
+}
+
 function buildNodeForElement(
   html: string,
   element: ParsedElement,
   elements: ParsedElement[],
   nodeId: string,
   nodeIdByElementIndex: ReadonlyMap<number, string>,
+  projectedSelectors?: readonly string[],
+  classesByValue?: Map<string, ProjectedClassData>,
 ): CodeLayerNode {
   const parentIndex = projectedParentIndexFor(
     element,
@@ -2938,11 +3069,11 @@ function buildNodeForElement(
       : nodeIdByElementIndex.get(parentIndex);
   const selector = primarySelector(element, elements);
   const path = pathSelector(element, elements);
-  const classes = classList(element);
+  const { classes, tokens } = projectedClassData(element, classesByValue);
   const style = withVectorPaintStyle(
     element,
     elements,
-    parseStyle(attributeValue(element, "style")),
+    projectedStyle(attributeValue(element, "style")),
   );
   const dataAttributes = dataAttributeRecord(element);
   const layerName = layerNameFor(html, element, elements);
@@ -2974,13 +3105,14 @@ function buildNodeForElement(
     wholeTextStyleRoot: wholeTextStyleRootFor(html, element, elements),
     repeatXFor: repeatXForFor(element, elements),
     style,
-    styleTokens: styleTokensFor(element),
+    styleTokens: styleTokensFor(element, tokens),
     parentId,
-    children: [],
+    children: EMPTY_LAYER_VALUES,
     layout: {
       parentId,
       parentSelector: parent
-        ? primarySelector(parent, elements).selector
+        ? (projectedSelectors?.[parent.index] ??
+          primarySelector(parent, elements).selector)
         : undefined,
       ...layoutFor(element, parent),
     },
@@ -3024,12 +3156,24 @@ function buildProjection(
   }
   const candidateNodeIdByElementIndex = new Map<number, string>();
   const candidateNodeIdCounts = new Map<string, number>();
+  let structure: string | undefined;
+  const positionalStructure = () => {
+    if (structure === undefined) {
+      fingerprintElements(html, elements);
+      structure = hashStable(
+        elements
+          .map((item) => `${item.parentIndex ?? ""}:${item.tag}`)
+          .join("|"),
+      );
+    }
+    return structure;
+  };
 
   for (const element of elements) {
     if (NON_VISUAL_TAGS.has(element.tag)) continue;
     if (TRANSPARENT_TAGS.has(element.tag)) continue;
     if (hasSvgAncestor(element, elements)) continue;
-    const nodeId = nodeIdFor(element, elements, source);
+    const nodeId = nodeIdFor(element, elements, source, positionalStructure);
     candidateNodeIdByElementIndex.set(element.index, nodeId);
     candidateNodeIdCounts.set(
       nodeId,
@@ -3051,11 +3195,11 @@ function buildProjection(
     }
 
     const disambiguator = pathSelector(element, elements);
-    const baseId = `html:${hashStable(`${candidateId}:duplicate:${disambiguator}`)}`;
-    let nodeId = baseId;
+    const baseId = `html:path:${positionalStructure()}:${hashStable(`${candidateId}:duplicate:${disambiguator}`)}`;
+    let nodeId = `${baseId}:${element.sourceFingerprint}`;
     let suffix = 1;
     while (usedNodeIds.has(nodeId)) {
-      nodeId = `${baseId}:${suffix}`;
+      nodeId = `${baseId}:${suffix}:${element.sourceFingerprint}`;
       suffix += 1;
     }
     usedNodeIds.add(nodeId);
@@ -3063,19 +3207,23 @@ function buildProjection(
   }
 
   const elementByNodeId = new Map<string, ParsedElement>();
+  const projectedSelectors: string[] = [];
+  const classesByValue = new Map<string, ProjectedClassData>();
 
   for (const element of elements) {
     const nodeId = nodeIdByElementIndex.get(element.index);
     if (!nodeId) continue;
-    nodes.push(
-      buildNodeForElement(
-        html,
-        element,
-        elements,
-        nodeId,
-        nodeIdByElementIndex,
-      ),
+    const node = buildNodeForElement(
+      html,
+      element,
+      elements,
+      nodeId,
+      nodeIdByElementIndex,
+      projectedSelectors,
+      classesByValue,
     );
+    nodes.push(node);
+    projectedSelectors[element.index] = node.selector;
     elementByNodeId.set(nodeId, element);
   }
 
@@ -3087,7 +3235,7 @@ function buildProjection(
     childIdsByParentId.set(node.parentId, childIds);
   }
   for (const node of nodes) {
-    node.children = childIdsByParentId.get(node.id) ?? [];
+    node.children = childIdsByParentId.get(node.id) ?? EMPTY_LAYER_VALUES;
   }
 
   if (nodes.length === 0 && html.trim()) {
@@ -3164,7 +3312,7 @@ interface StructurePreservingEdit {
 }
 
 function classifyStructurePreservingEdit(
-  previous: ProjectionBuild,
+  previous: Pick<ProjectionBuild, "html" | "elements">,
   html: string,
 ): StructurePreservingEdit | null {
   const before = previous.html;
@@ -3263,7 +3411,10 @@ function incrementalProjectionBuild(
     offset === undefined ? undefined : shift(offset);
   const nextElements: ParsedElement[] = new Array(elements.length);
   for (const element of elements) {
-    if (element.end <= prefix && !containers.has(element.index)) {
+    if (
+      !containers.has(element.index) &&
+      (element.end <= prefix || (delta === 0 && element.start >= removedEnd))
+    ) {
       nextElements[element.index] = element;
       continue;
     }
@@ -3271,6 +3422,7 @@ function incrementalProjectionBuild(
       const openingEdit = element === target && nextAttributes !== undefined;
       nextElements[element.index] = {
         ...element,
+        sourceFingerprint: "",
         openEnd: openingEdit ? shift(element.openEnd) : element.openEnd,
         contentStart: openingEdit
           ? shift(element.contentStart)
@@ -3305,13 +3457,27 @@ function incrementalProjectionBuild(
   for (const [nodeId, element] of previous.elementByNodeId) {
     nodeIdByElementIndex.set(element.index, nodeId);
   }
+  const renamed = new Map<string, string>();
+  for (const index of containers) {
+    const oldId = nodeIdByElementIndex.get(index);
+    if (!oldId?.startsWith("html:path:")) continue;
+    const element = parsedElementAt(nextElements, index);
+    if (!element.sourceFingerprint) fingerprintElements(html, nextElements);
+    const newId =
+      oldId.slice(0, oldId.lastIndexOf(":") + 1) + element.sourceFingerprint;
+    if (newId !== oldId) {
+      renamed.set(oldId, newId);
+      nodeIdByElementIndex.set(index, newId);
+    }
+  }
+  const mapped = (id: string) => renamed.get(id) ?? id;
   // A node reads its projected parent's style for layout, so a style edit also
   // re-derives the target's projected children.
   const rebuilt = new Set(containers);
   const targetNodeId = nodeIdByElementIndex.get(target.index);
   if (nextAttributes && targetNodeId) {
     const targetNode = previous.projection.nodes.find(
-      (node) => node.id === targetNodeId,
+      (node) => mapped(node.id) === targetNodeId,
     );
     for (const childId of targetNode?.children ?? []) {
       rebuilt.add(previous.elementByNodeId.get(childId)!.index);
@@ -3322,21 +3488,37 @@ function incrementalProjectionBuild(
   const nodes = previous.projection.nodes.map((node) => {
     const index = previous.elementByNodeId.get(node.id)!.index;
     const element = nextElements[index]!;
-    elementByNodeId.set(node.id, element);
+    const id = mapped(node.id);
+    const children = node.children.some((child) => renamed.has(child))
+      ? node.children.map(mapped)
+      : node.children;
+    const parentId = node.parentId && mapped(node.parentId);
+    elementByNodeId.set(id, element);
     if (rebuilt.has(index)) {
       const next = buildNodeForElement(
         html,
         element,
         nextElements,
-        node.id,
+        id,
         nodeIdByElementIndex,
       );
-      next.children = node.children;
+      next.children = children;
       return next;
     }
-    return element === elements[index]
+    return element === elements[index] &&
+      parentId === node.parentId &&
+      children === node.children
       ? node
-      : { ...node, source: sourceSpanFor(element) };
+      : {
+          ...node,
+          ...(parentId && { parentId }),
+          children,
+          layout:
+            !parentId || parentId === node.parentId
+              ? node.layout
+              : { ...node.layout, parentId },
+          source: sourceSpanFor(element),
+        };
   });
 
   const targetDiagnostic = nextAttributes
@@ -3380,6 +3562,7 @@ function incrementalProjectionBuild(
   return {
     projection: {
       ...previous.projection,
+      rootNodeIds: previous.projection.rootNodeIds.map(mapped),
       projectionId: projectionIdFor(html, source),
       source,
       nodes,
@@ -3483,23 +3666,43 @@ function cachedProjectionBuild(
   return build;
 }
 
-const pinnedDocumentsByOwner = new Map<string, ReadonlySet<string>>();
+const pinnedDocumentsByOwner = new Map<string, ReadonlyMap<string, string>>();
 
 // An open editor re-projects its screens from dozens of call sites and already
 // holds their projections, so evicting their builds frees little and costs a
 // full parse on the next read. The owner replaces its set as screens change.
 export function pinCodeLayerDocuments(
   owner: string,
-  documents: Iterable<string>,
+  documents: Iterable<{ html: string; source?: CodeLayerSource }>,
 ): void {
-  const pinned = new Set(documents);
+  const pinned = new Map<string, string>();
+  for (const { html, source } of documents) {
+    pinned.set(projectionSourceKey(source ?? { kind: "inline-html" }), html);
+  }
   if (pinned.size > 0) pinnedDocumentsByOwner.set(owner, pinned);
   else pinnedDocumentsByOwner.delete(owner);
 }
 
-function isPinnedDocument(html: string): boolean {
+export function releaseCodeLayerEditor(owner: string): void {
+  if (!pinnedDocumentsByOwner.delete(owner) || pinnedDocumentsByOwner.size)
+    return;
+  queueMicrotask(() => {
+    if (!pinnedDocumentsByOwner.size) clearCodeLayerProjectionCache();
+  });
+}
+
+function isPinnedDocument(html: string, sourceKey: string): boolean {
   for (const pinned of pinnedDocumentsByOwner.values()) {
-    if (pinned.has(html)) return true;
+    if (pinned.get(sourceKey) === html) return true;
+  }
+  return false;
+}
+
+function isPinnedForAnySource(html: string): boolean {
+  for (const pinned of pinnedDocumentsByOwner.values()) {
+    for (const pinnedHtml of pinned.values()) {
+      if (pinnedHtml === html) return true;
+    }
   }
   return false;
 }
@@ -3520,7 +3723,6 @@ function storeProjectionBuild(
   );
   projectionCacheChars += projectionCacheEntryChars(html, sourceKey);
   evict: for (const [oldestHtml, oldestBySource] of projectionCache) {
-    if (isPinnedDocument(oldestHtml)) continue;
     for (const oldestSourceKey of oldestBySource.keys()) {
       if (
         projectionCacheChars <= PROJECTION_CACHE_MAX_CHARS ||
@@ -3528,14 +3730,17 @@ function storeProjectionBuild(
       ) {
         break evict;
       }
+      if (isPinnedDocument(oldestHtml, oldestSourceKey)) continue;
       oldestBySource.delete(oldestSourceKey);
       projectionCacheChars -= projectionCacheEntryChars(
         oldestHtml,
         oldestSourceKey,
       );
     }
-    projectionCache.delete(oldestHtml);
-    forgetRecentHtml(oldestHtml);
+    if (oldestBySource.size === 0) {
+      projectionCache.delete(oldestHtml);
+      forgetRecentHtml(oldestHtml);
+    }
   }
 }
 
@@ -3603,6 +3808,42 @@ export function editedStableSourceElement(
     nodeId: attributeValue(stable, "data-agent-native-node-id")!,
     html: next.slice(stable.start, stable.end + edit.delta),
   };
+}
+
+export function mergeMovedTextLeaf(
+  base: string,
+  mine: string,
+  theirs: string,
+): string | null {
+  const htmlDocument = /^\s*(?:<!doctype\s+html\b|<html\b)/i;
+  if (!htmlDocument.test(base) || !htmlDocument.test(mine)) return null;
+  const elements = parseHtmlElements(base);
+  const edit = classifyStructurePreservingEdit(
+    { html: base, elements },
+    theirs,
+  );
+  if (!edit || edit.nextAttributes || edit.target.childIndexes.length !== 0)
+    return null;
+  const { target } = edit;
+  const key = "data-agent-native-node-id";
+  const id = attributeValue(target, key);
+  if (!id) return null;
+  const matches = (element: ParsedElement) =>
+    attributeValue(element, key) === id;
+  if (elements.filter(matches).length !== 1) return null;
+  const destinations = parseHtmlElements(mine).filter(matches);
+  const destination = destinations.length === 1 ? destinations[0] : undefined;
+  if (
+    !destination ||
+    base.slice(target.start, target.end) !==
+      mine.slice(destination.start, destination.end)
+  )
+    return null;
+  return (
+    mine.slice(0, destination.start) +
+    theirs.slice(target.start, target.end + edit.delta) +
+    mine.slice(destination.end)
+  );
 }
 
 // Several bases per identity, because history, snapshots, and edit
@@ -3687,6 +3928,19 @@ function projectionBuildForSameNodeIds(
   return null;
 }
 
+export function releaseRetiredCodeLayerDocument(html: string): void {
+  if (!html || isPinnedForAnySource(html)) return;
+  const builds = projectionCache.get(html);
+  if (builds) {
+    for (const key of builds.keys()) {
+      projectionCacheChars -= projectionCacheEntryChars(html, key);
+    }
+    projectionCache.delete(html);
+    forgetRecentHtml(html);
+  }
+  if (parsedElementsCache.delete(html)) parsedElementsCacheChars -= html.length;
+}
+
 export function clearCodeLayerProjectionCache(): void {
   projectionCache.clear();
   projectionCacheChars = 0;
@@ -3760,6 +4014,92 @@ export function wrapBareTextLeavesInHtml(
     });
   }
   return { content, changed: true, wrapped: edits.length };
+}
+
+const FLATTENABLE_CHILD_TAGS = new Set([
+  "article",
+  "aside",
+  "blockquote",
+  "div",
+  "figure",
+  "footer",
+  "form",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "header",
+  "main",
+  "nav",
+  "ol",
+  "p",
+  "section",
+  "table",
+  "ul",
+]);
+
+/**
+ * Removes `<div>` wrappers that hold exactly one block-level child and carry
+ * no class, style, id, behavior, or name: they render nothing, yet each is a
+ * layer the user has to dig through. Inline children stay wrapped because the
+ * div is what puts them on their own line.
+ */
+// Selectors that match on tree shape: removing a wrapper would change what
+// they select, so any of them in the page's own CSS keeps every wrapper.
+const STRUCTURAL_SELECTOR = /[>+~]|:(?:nth-|first-|last-|only-|empty\b|has\()/;
+
+export function flattenRedundantWrappersInHtml(html: string): {
+  content: string;
+  removed: number;
+} {
+  const pageCss = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)];
+  if (pageCss.some((match) => STRUCTURAL_SELECTOR.test(match[1] ?? ""))) {
+    return { content: html, removed: 0 };
+  }
+  // A linked stylesheet cannot be read here, so it may hold such selectors.
+  // Font stylesheets only declare @font-face.
+  const linkedStylesheets = [...html.matchAll(/<link\b[^>]*>/gi)].filter(
+    (match) =>
+      /\brel\s*=\s*["']?stylesheet\b/i.test(match[0]) &&
+      !/\bhref\s*=\s*["']?https:\/\/fonts\.googleapis\.com\//i.test(match[0]),
+  );
+  if (linkedStylesheets.length > 0) return { content: html, removed: 0 };
+  const elements = parseHtmlElements(html);
+  const ranges: Array<{ start: number; end: number }> = [];
+  for (const element of elements) {
+    if (element.tag !== "div" || element.selfClosing) continue;
+    if (element.parentIndex === undefined) continue;
+    if (element.closeStart === undefined || element.closeEnd === undefined) {
+      continue;
+    }
+    const bare = element.attributes.every(
+      (attribute) =>
+        attribute.lowerName === "data-agent-native-node-id" ||
+        ((attribute.lowerName === "class" || attribute.lowerName === "style") &&
+          (attribute.value === true || attribute.value.trim() === "")),
+    );
+    if (!bare || element.childIndexes.length !== 1) continue;
+    const child = elements[element.childIndexes[0]!];
+    if (!child || !FLATTENABLE_CHILD_TAGS.has(child.tag)) continue;
+    if (
+      html.slice(element.contentStart, child.start).trim() !== "" ||
+      html.slice(child.end, element.contentEnd).trim() !== ""
+    ) {
+      continue;
+    }
+    ranges.push(
+      { start: element.start, end: element.openEnd },
+      { start: element.closeStart, end: element.closeEnd },
+    );
+  }
+  if (ranges.length === 0) return { content: html, removed: 0 };
+  let content = html;
+  for (const range of ranges.sort((a, b) => b.start - a.start)) {
+    content = `${content.slice(0, range.start)}${content.slice(range.end)}`;
+  }
+  return { content, removed: ranges.length / 2 };
 }
 
 const STABLE_NODE_ID_ATTRIBUTE_RE =
@@ -3896,6 +4236,282 @@ export function ensureCodeLayerNodeIdsInHtml(
   return { content, changed: true, stamped: orderedEdits.length };
 }
 
+interface IdHolder {
+  attr: ParsedAttribute;
+  element: ParsedElement;
+}
+
+function idHoldersByValue(
+  elements: readonly ParsedElement[],
+  name: string,
+): Map<string, IdHolder[]> {
+  const byValue = new Map<string, IdHolder[]>();
+  for (const element of elements) {
+    const attr = getAttribute(element, name);
+    const value = typeof attr?.value === "string" ? attr.value.trim() : "";
+    if (!attr || !value) continue;
+    const holder = { attr, element };
+    const holders = byValue.get(value);
+    if (holders) holders.push(holder);
+    else byValue.set(value, [holder]);
+  }
+  for (const holders of byValue.values()) {
+    holders.sort((a, b) => a.attr.start - b.attr.start);
+  }
+  return byValue;
+}
+
+const IDENTITY_ATTRIBUTE_RE =
+  /\s(?:data-agent-native-node-id|id)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s/>]+)/gi;
+
+function identityFreeMarkup(html: string, element: ParsedElement): string {
+  return html
+    .slice(element.start, element.end)
+    .replace(IDENTITY_ATTRIBUTE_RE, "");
+}
+
+/**
+ * Which holders keep an id. A holder whose markup matches one that already had
+ * the id is the original, wherever a copy was inserted. Holders that match
+ * nothing (identical or edited copies) take the rest in document order.
+ */
+function holdersToKeep(
+  previous: readonly string[],
+  next: readonly string[],
+  quota: number,
+): Set<number> {
+  const unmatched = new Map<string, number>();
+  for (const markup of previous) {
+    unmatched.set(markup, (unmatched.get(markup) ?? 0) + 1);
+  }
+  const keep = new Set<number>();
+  next.forEach((markup, index) => {
+    const count = unmatched.get(markup) ?? 0;
+    if (keep.size >= quota || count === 0) return;
+    unmatched.set(markup, count - 1);
+    keep.add(index);
+  });
+  for (let index = 0; keep.size < quota && index < next.length; index += 1) {
+    keep.add(index);
+  }
+  return keep;
+}
+
+const RENAMEABLE_HTML_ID_RE = /^[A-Za-z][\w:.-]*$/;
+const ID_LIST_REFERENCE_ATTRIBUTES = new Set([
+  "aria-activedescendant",
+  "aria-controls",
+  "aria-describedby",
+  "aria-details",
+  "aria-errormessage",
+  "aria-flowto",
+  "aria-labelledby",
+  "aria-owns",
+  "for",
+  "form",
+  "headers",
+  "list",
+]);
+
+function rewriteIdReferences(
+  name: string,
+  value: string,
+  oldId: string,
+  newId: string,
+): string {
+  if (name === "href" || name === "xlink:href") {
+    return value === `#${oldId}` ? `#${newId}` : value;
+  }
+  let next = value;
+  if (ID_LIST_REFERENCE_ATTRIBUTES.has(name)) {
+    next = next.replace(/\S+/g, (token) => (token === oldId ? newId : token));
+  }
+  if (next.includes("url(")) {
+    const escaped = oldId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    next = next.replace(
+      new RegExp(`url\\((['"]?)#${escaped}\\1\\)`, "g"),
+      `url($1#${newId}$1)`,
+    );
+  }
+  return next;
+}
+
+/**
+ * Rewrites references to a renamed id inside the element that was renamed.
+ * `current` holds values already rewritten by a more deeply nested rename, so
+ * the innermost copy's references win.
+ */
+function rewriteReferencesInSubtree(
+  html: string,
+  elements: readonly ParsedElement[],
+  element: ParsedElement,
+  oldId: string,
+  newId: string,
+  current: Map<number, { start: number; end: number; value: string }>,
+): void {
+  for (const candidate of elements) {
+    if (candidate.start < element.start || candidate.start >= element.end) {
+      continue;
+    }
+    for (const attr of candidate.attributes) {
+      if (typeof attr.value !== "string") continue;
+      const raw = html.slice(attr.start, attr.end);
+      const equals = raw.indexOf("=");
+      const afterEquals = raw.slice(equals + 1);
+      const rest = afterEquals.trimStart();
+      const quote = rest.charAt(0);
+      const quoted = quote === '"' || quote === "'";
+      const valueStart =
+        attr.start +
+        equals +
+        1 +
+        (afterEquals.length - rest.length) +
+        (quoted ? 1 : 0);
+      const rawValue = quoted ? rest.slice(1, rest.indexOf(quote, 1)) : rest;
+      const existing = current.get(valueStart)?.value ?? rawValue;
+      const rewritten = rewriteIdReferences(
+        attr.lowerName,
+        existing,
+        oldId,
+        newId,
+      );
+      if (rewritten !== existing) {
+        current.set(valueStart, {
+          start: valueStart,
+          end: valueStart + rawValue.length,
+          value: rewritten,
+        });
+      }
+    }
+  }
+}
+
+/**
+ * An edit that copies an element copies its ids with it. Each id keeps the
+ * holders the write did not add: a holder matching a previous holder's markup
+ * keeps the id, and the others get a fresh node id or, for a markup `id`, the
+ * next free `-N` suffix. A markup `id` is only renamed when it existed before
+ * the write, so a new id repeated across freshly authored markup is left
+ * alone. References to a renamed id inside the renamed subtree follow it.
+ * Copies with identical markup cannot be told apart from their text, so
+ * document order decides which of them keeps the id.
+ */
+export function reconcileIntroducedIdsInHtml(
+  previousHtml: string,
+  nextHtml: string,
+): { content: string; restampedNodeIds: number; renamedHtmlIds: number } {
+  const unchanged = {
+    content: nextHtml,
+    restampedNodeIds: 0,
+    renamedHtmlIds: 0,
+  };
+  if (
+    nextHtml === previousHtml ||
+    !previousHtml.trim() ||
+    isStandaloneHttpUrl(previousHtml) ||
+    isStandaloneHttpUrl(nextHtml)
+  ) {
+    return unchanged;
+  }
+  const previousElements = parseHtmlElements(previousHtml);
+  const nextElements = parseHtmlElements(nextHtml);
+  const edits: Array<{ start: number; end: number; value: string }> = [];
+
+  const previousNodeIds = idHoldersByValue(
+    previousElements,
+    "data-agent-native-node-id",
+  );
+  const nextNodeIds = idHoldersByValue(
+    nextElements,
+    "data-agent-native-node-id",
+  );
+  const usedNodeIds = new Set(nextNodeIds.keys());
+  let restampedNodeIds = 0;
+  for (const [value, holders] of nextNodeIds) {
+    const before = previousNodeIds.get(value) ?? [];
+    const keep = holdersToKeep(
+      before.map((holder) => identityFreeMarkup(previousHtml, holder.element)),
+      holders.map((holder) => identityFreeMarkup(nextHtml, holder.element)),
+      Math.max(before.length, 1),
+    );
+    holders.forEach(({ attr }, index) => {
+      if (keep.has(index)) return;
+      const fresh = freshNodeId(
+        usedNodeIds,
+        `reconciled:${value}:${attr.start}`,
+      );
+      edits.push({
+        start: attr.start,
+        end: attr.end,
+        value: `data-agent-native-node-id="${escapeHtmlAttribute(fresh)}"`,
+      });
+      restampedNodeIds += 1;
+    });
+  }
+
+  const previousHtmlIds = idHoldersByValue(previousElements, "id");
+  const nextHtmlIds = idHoldersByValue(nextElements, "id");
+  const usedHtmlIds = new Set(nextHtmlIds.keys());
+  const renamed: Array<{
+    element: ParsedElement;
+    oldId: string;
+    newId: string;
+  }> = [];
+  for (const [value, holders] of nextHtmlIds) {
+    const before = previousHtmlIds.get(value) ?? [];
+    if (before.length < 1 || !RENAMEABLE_HTML_ID_RE.test(value)) continue;
+    const keep = holdersToKeep(
+      before.map((holder) => identityFreeMarkup(previousHtml, holder.element)),
+      holders.map((holder) => identityFreeMarkup(nextHtml, holder.element)),
+      before.length,
+    );
+    holders.forEach(({ attr, element }, index) => {
+      if (keep.has(index)) return;
+      let suffix = 2;
+      while (usedHtmlIds.has(`${value}-${suffix}`)) suffix += 1;
+      const newId = `${value}-${suffix}`;
+      usedHtmlIds.add(newId);
+      edits.push({
+        start: attr.start,
+        end: attr.end,
+        value: `${attr.name}="${newId}"`,
+      });
+      renamed.push({ element, oldId: value, newId });
+    });
+  }
+
+  const referenceValues = new Map<
+    number,
+    { start: number; end: number; value: string }
+  >();
+  const innermostFirst = [...renamed].sort(
+    (a, b) =>
+      a.element.end - a.element.start - (b.element.end - b.element.start),
+  );
+  for (const { element, oldId, newId } of innermostFirst) {
+    rewriteReferencesInSubtree(
+      nextHtml,
+      nextElements,
+      element,
+      oldId,
+      newId,
+      referenceValues,
+    );
+  }
+  edits.push(...referenceValues.values());
+
+  if (edits.length === 0) return unchanged;
+  let content = nextHtml;
+  for (const edit of edits.sort((a, b) => b.start - a.start)) {
+    content = `${content.slice(0, edit.start)}${edit.value}${content.slice(edit.end)}`;
+  }
+  return {
+    content,
+    restampedNodeIds,
+    renamedHtmlIds: renamed.length,
+  };
+}
+
 export function ensureCodeLayerNodeIdInHtml(
   html: string,
   targetNodeId: string,
@@ -3988,7 +4604,10 @@ export function removeCodeLayerNodeFromHtml(
   const start = node.source.start;
   const end = node.source.end;
   if (start < 0 || end <= start || end > html.length) return null;
-  return `${html.slice(0, start)}${html.slice(end)}`;
+  return pruneDeletedNativeEffects(
+    html,
+    `${html.slice(0, start)}${html.slice(end)}`,
+  );
 }
 
 type CodeLayerTreeFields = Omit<CodeLayerTreeNode, "children">;
@@ -4007,6 +4626,12 @@ function treeFieldsFor(
   const explicitLayerName =
     node.layerNameSource === "attribute" ? node.layerName : undefined;
   const type = treeTypeForNode(node, nodesById);
+  const selectionTone = componentSelectionTone({
+    componentId: node.dataAttributes[COMPONENT_ID_ATTR],
+    componentName: node.dataAttributes[COMPONENT_NAME_ATTR],
+    componentRef: node.dataAttributes[COMPONENT_REF_ATTR],
+    variant: node.dataAttributes[`${COMPONENT_PROP_PREFIX}variant`],
+  });
   const fields: CodeLayerTreeFields = {
     id: node.id,
     name:
@@ -4017,6 +4642,9 @@ function treeFieldsFor(
     type,
     isNativeTextPrimitive: node.dataAttributes["data-an-primitive"] === "text",
     isComponent: treeNodeIsComponent(node),
+    ...(selectionTone !== "object" || type === "component"
+      ? { selectionTone }
+      : {}),
     tag: node.tag,
     selector: node.selector,
     detail: `<${node.tag}>`,
@@ -4126,10 +4754,38 @@ export function buildCodeLayerTree(
 }
 
 function normalizeSelectorForMatch(selector: string): string {
-  return selector
-    .trim()
-    .replace(/\s*>\s*/g, " > ")
-    .replace(/\s+/g, " ");
+  selector = sourceEquivalentSelectorPath(selector);
+  let normalized = "";
+  let quote: string | null = null;
+  let escaped = false;
+  let bracketDepth = 0;
+  let parenDepth = 0;
+  for (const character of selector.trim()) {
+    if (quote) {
+      normalized += character;
+      if (escaped) escaped = false;
+      else if (character === "\\") escaped = true;
+      else if (character === quote) quote = null;
+      continue;
+    }
+    if (character === '"' || character === "'") {
+      quote = character;
+      normalized += character;
+      continue;
+    }
+    if (character === "[") bracketDepth += 1;
+    if (character === "]") bracketDepth -= 1;
+    if (character === "(") parenDepth += 1;
+    if (character === ")") parenDepth -= 1;
+    if (character === ">" && bracketDepth === 0 && parenDepth === 0) {
+      normalized = `${normalized.trimEnd()} > `;
+    } else if (/\s/.test(character) && bracketDepth === 0 && parenDepth === 0) {
+      if (normalized && !normalized.endsWith(" ")) normalized += " ";
+    } else {
+      normalized += character;
+    }
+  }
+  return normalized.trim();
 }
 
 function selectorPartTag(selectorPart: string): string | null {
@@ -4216,12 +4872,186 @@ function unescapeCssAttributeValue(value: string): string {
   return value.replace(/\\"/g, '"').replace(/\\\\/g, "\\");
 }
 
+function splitCssListAtTopLevel(value: string): string[] | null {
+  const result: string[] = [];
+  let start = 0;
+  let quote: string | null = null;
+  let bracketDepth = 0;
+  let parenDepth = 0;
+
+  for (let index = 0; index < value.length; index += 1) {
+    const character = value[index];
+    if (!character) continue;
+    if (character === "\\") {
+      index += 1;
+      continue;
+    }
+    if (quote) {
+      if (character === quote) quote = null;
+      continue;
+    }
+    if (character === '"' || character === "'") {
+      quote = character;
+      continue;
+    }
+    if (character === "[") bracketDepth += 1;
+    else if (character === "]") bracketDepth -= 1;
+    else if (bracketDepth === 0 && character === "(") parenDepth += 1;
+    else if (bracketDepth === 0 && character === ")") parenDepth -= 1;
+    if (bracketDepth < 0 || parenDepth < 0) return null;
+    if (character === "," && bracketDepth === 0 && parenDepth === 0) {
+      result.push(value.slice(start, index).trim());
+      start = index + 1;
+    }
+  }
+  if (quote || bracketDepth !== 0 || parenDepth !== 0) return null;
+  result.push(value.slice(start).trim());
+  return result;
+}
+
+function extractNotPseudoSelectors(
+  selector: string,
+): { selector: string; negatedSelectors: string[] } | null {
+  let remaining = "";
+  const negatedSelectors: string[] = [];
+  let quote: string | null = null;
+  let bracketDepth = 0;
+
+  for (let index = 0; index < selector.length; index += 1) {
+    const character = selector[index];
+    if (!character) continue;
+    if (character === "\\") {
+      remaining += character;
+      const escaped = selector[index + 1];
+      if (escaped) {
+        remaining += escaped;
+        index += 1;
+      }
+      continue;
+    }
+    if (quote) {
+      remaining += character;
+      if (character === quote) quote = null;
+      continue;
+    }
+    if (character === '"' || character === "'") {
+      quote = character;
+      remaining += character;
+      continue;
+    }
+    if (character === "[") bracketDepth += 1;
+    else if (character === "]") bracketDepth -= 1;
+    if (bracketDepth < 0) return null;
+
+    if (
+      bracketDepth === 0 &&
+      selector.slice(index, index + 5).toLowerCase() === ":not("
+    ) {
+      let depth = 1;
+      let innerQuote: string | null = null;
+      let innerBracketDepth = 0;
+      let end = index + 5;
+      for (; end < selector.length; end += 1) {
+        const innerCharacter = selector[end];
+        if (!innerCharacter) continue;
+        if (innerCharacter === "\\") {
+          end += 1;
+          continue;
+        }
+        if (innerQuote) {
+          if (innerCharacter === innerQuote) innerQuote = null;
+          continue;
+        }
+        if (innerCharacter === '"' || innerCharacter === "'") {
+          innerQuote = innerCharacter;
+          continue;
+        }
+        if (innerCharacter === "[") innerBracketDepth += 1;
+        else if (innerCharacter === "]") innerBracketDepth -= 1;
+        else if (innerBracketDepth === 0 && innerCharacter === "(") {
+          depth += 1;
+        } else if (innerBracketDepth === 0 && innerCharacter === ")") {
+          depth -= 1;
+          if (depth === 0) break;
+        }
+      }
+      if (depth !== 0 || innerQuote || innerBracketDepth !== 0) return null;
+      const argumentsList = splitCssListAtTopLevel(
+        selector.slice(index + 5, end),
+      );
+      if (!argumentsList || argumentsList.some((value) => !value)) return null;
+      negatedSelectors.push(...argumentsList);
+      index = end;
+      continue;
+    }
+    remaining += character;
+  }
+  if (quote || bracketDepth !== 0) return null;
+  return { selector: remaining, negatedSelectors };
+}
+
+function isSupportedStaticSelector(selector: string): boolean {
+  const extracted = extractNotPseudoSelectors(selector);
+  if (!extracted) return false;
+  if (
+    extracted.negatedSelectors.some(
+      (nested) => !isSupportedStaticSelector(nested),
+    )
+  ) {
+    return false;
+  }
+  let base = extracted.selector.trim();
+  const nthOfType = base.match(/:nth-of-type\(\d+\)$/);
+  if (nthOfType?.index !== undefined) {
+    base = base.slice(0, nthOfType.index);
+  }
+  if (!base) return true;
+
+  if (base.startsWith("*")) {
+    base = base.slice(1);
+  } else {
+    const tag = base.match(/^[A-Za-z][A-Za-z0-9-]*/);
+    if (tag?.[0]) base = base.slice(tag[0].length);
+  }
+
+  while (base) {
+    const identifier = base.match(/^[.#][A-Za-z_][A-Za-z0-9_-]*/);
+    if (identifier?.[0]) {
+      base = base.slice(identifier[0].length);
+      continue;
+    }
+
+    const attribute = base.match(
+      /^\[([A-Za-z_][A-Za-z0-9_:.-]*)=(?:"(?:\\"|[^"])*"|'(?:\\'|[^'])*')\]/,
+    );
+    if (attribute?.[0]) {
+      base = base.slice(attribute[0].length);
+      continue;
+    }
+
+    return false;
+  }
+  return true;
+}
+
 function simpleSelectorMatchesElement(
   element: ParsedElement,
   selector: string,
 ): boolean {
   let remaining = selector.trim();
   if (!remaining) return false;
+
+  const extractedNotSelectors = extractNotPseudoSelectors(remaining);
+  if (!extractedNotSelectors) return true;
+  remaining = extractedNotSelectors.selector.trim() || "*";
+  for (const negatedSelector of extractedNotSelectors.negatedSelectors) {
+    if (
+      isSupportedStaticSelector(negatedSelector) &&
+      simpleSelectorMatchesElement(element, negatedSelector)
+    ) {
+      return false;
+    }
+  }
 
   const nthMatch = remaining.match(/:nth-of-type\((\d+)\)$/);
   if (nthMatch?.[1]) {
@@ -4234,16 +5064,9 @@ function simpleSelectorMatchesElement(
     return false;
   }
 
-  const idMatch = remaining.match(/#([A-Za-z_][A-Za-z0-9_-]*)/);
-  if (idMatch?.[1] && attributeValue(element, "id") !== idMatch[1]) {
-    return false;
-  }
-
-  const attributes = Array.from(
-    remaining.matchAll(
-      /\[([A-Za-z_][A-Za-z0-9_:.-]*)=(?:"((?:\\"|[^"])*)"|'((?:\\'|[^'])*)')\]/g,
-    ),
-  );
+  const attributeSelectorPattern =
+    /\[([A-Za-z_][A-Za-z0-9_:.-]*)=(?:"((?:\\"|[^"])*)"|'((?:\\'|[^'])*)')\]/g;
+  const attributes = Array.from(remaining.matchAll(attributeSelectorPattern));
   for (const match of attributes) {
     const name = match[1];
     if (!name) return false;
@@ -4251,9 +5074,18 @@ function simpleSelectorMatchesElement(
     if (attributeValue(element, name) !== expected) return false;
   }
 
+  const outsideAttributeValues = remaining.replace(
+    attributeSelectorPattern,
+    " ",
+  );
+  const idMatch = outsideAttributeValues.match(/#([A-Za-z_][A-Za-z0-9_-]*)/);
+  if (idMatch?.[1] && attributeValue(element, "id") !== idMatch[1]) {
+    return false;
+  }
+
   const classes = classList(element);
   const requiredClasses = Array.from(
-    remaining.matchAll(/\.([A-Za-z_][A-Za-z0-9_-]*)/g),
+    outsideAttributeValues.matchAll(/\.([A-Za-z_][A-Za-z0-9_-]*)/g),
     (match) => match[1],
   ).filter((value): value is string => Boolean(value));
   if (requiredClasses.some((className) => !classes.includes(className))) {
@@ -4265,19 +5097,16 @@ function simpleSelectorMatchesElement(
     idMatch ||
     attributes.length > 0 ||
     requiredClasses.length > 0 ||
-    nthMatch,
+    nthMatch ||
+    remaining === "*",
   );
 }
 
 function selectorPathMatchesElement(
   element: ParsedElement | undefined,
-  selector: string,
+  parts: readonly string[],
   elements: readonly ParsedElement[],
 ): boolean {
-  const parts = normalizeSelectorForMatch(selector)
-    .split(" > ")
-    .map((part) => part.trim())
-    .filter(Boolean);
   if (parts.length <= 1) return false;
 
   let current: ParsedElement | undefined = element;
@@ -4337,37 +5166,69 @@ function nodesWithStableSourceId(
   return index.get(sourceId) ?? [];
 }
 
+interface SelectorQuery {
+  normalized: string;
+  hasDirectPath: boolean;
+  pathParts: readonly string[];
+  lastPart: string;
+}
+
+function selectorQuery(selector: string): SelectorQuery {
+  const normalized = normalizeSelectorForMatch(selector);
+  return {
+    normalized,
+    hasDirectPath: normalized.includes(" > "),
+    pathParts: normalizeSelectorForMatch(normalized)
+      .split(" > ")
+      .map((part) => part.trim())
+      .filter(Boolean),
+    lastPart: lastSelectorPart(normalized),
+  };
+}
+
+// A selector lookup tests every node of the screen, so a node's selectors are
+// normalized once per projection, not once per lookup.
+const normalizedSelectorsByNode = new WeakMap<
+  CodeLayerNode,
+  readonly string[]
+>();
+
+function normalizedNodeSelectors(node: CodeLayerNode): readonly string[] {
+  let normalized = normalizedSelectorsByNode.get(node);
+  if (!normalized) {
+    normalized = [node.selector, node.path, ...node.selectors].map(
+      normalizeSelectorForMatch,
+    );
+    normalizedSelectorsByNode.set(node, normalized);
+  }
+  return normalized;
+}
+
 function selectorMatches(
   node: CodeLayerNode,
-  selector: string,
+  query: SelectorQuery,
   element: ParsedElement | undefined,
   elements: readonly ParsedElement[],
 ): boolean {
-  const normalizedSelector = normalizeSelectorForMatch(selector);
-  const normalizedNodeSelectors = [
-    node.selector,
-    node.path,
-    ...node.selectors,
-  ].map(normalizeSelectorForMatch);
-  if (normalizedNodeSelectors.includes(normalizedSelector)) return true;
-  const selectorHasDirectPath = normalizedSelector.includes(" > ");
+  const { normalized: normalizedSelector, hasDirectPath, lastPart } = query;
+  const nodeSelectors = normalizedNodeSelectors(node);
+  if (nodeSelectors.includes(normalizedSelector)) return true;
   if (
-    selectorHasDirectPath &&
-    normalizedNodeSelectors.some((candidate) =>
+    hasDirectPath &&
+    nodeSelectors.some((candidate) =>
       candidate.endsWith(` > ${normalizedSelector}`),
     )
   ) {
     return true;
   }
   if (
-    selectorHasDirectPath &&
-    selectorPathMatchesElement(element, normalizedSelector, elements)
+    hasDirectPath &&
+    selectorPathMatchesElement(element, query.pathParts, elements)
   ) {
     return true;
   }
-  if (selectorHasDirectPath) return false;
+  if (hasDirectPath) return false;
   if (simpleSelectorMatches(node, normalizedSelector)) return true;
-  const lastPart = lastSelectorPart(normalizedSelector);
   return (
     lastPart !== normalizedSelector && simpleSelectorMatches(node, lastPart)
   );
@@ -4378,15 +5239,17 @@ function resolveTarget(
   target: EditIntentTarget,
 ): EditIntentResolution {
   const { projection, elementByNodeId } = build;
-  const matchesForSelector = (value: string): CodeLayerNode[] =>
-    projection.nodes.filter((node) => {
-      return selectorMatches(
+  const matchesForSelector = (value: string): CodeLayerNode[] => {
+    const query = selectorQuery(value);
+    return projection.nodes.filter((node) =>
+      selectorMatches(
         node,
-        value,
+        query,
         elementByNodeId.get(node.id),
         build.elements,
-      );
-    });
+      ),
+    );
+  };
   if (target.nodeId) {
     const matches = nodesWithStableSourceId(projection, target.nodeId);
     if (matches.length === 1 && matches[0]) {
@@ -4406,7 +5269,7 @@ function resolveTarget(
         message: `Node id "${target.nodeId}" matched ${matches.length} code layer nodes.`,
       };
     }
-    if (!target.selector) {
+    if (!target.selector || target.nodeId.startsWith("html:")) {
       return {
         status: "conflict",
         message: `No code layer node exists for nodeId "${target.nodeId}".`,
@@ -4564,6 +5427,95 @@ export function migrateMaxWidthClassBoundsInHtml(
     );
   }
   return nextHtml;
+}
+
+const OLD_DRAG_TEXT_NORMAL_LINE_HEIGHT = 1.2;
+const HEIGHT_ROUNDING_SLACK_PX = 1;
+const OLD_DRAG_TEXT_DEFAULT_FONT_SIZE = 16;
+
+function declaredPx(value: string | undefined): number | null {
+  const match = /^(\d+(?:\.\d+)?)px$/i.exec((value ?? "").trim());
+  return match?.[1] ? Number(match[1]) : null;
+}
+
+function oneLineHeightPx(parsed: ParsedStyleDeclarations): number {
+  const fontSize =
+    declaredPx(lastDeclarationValue(parsed, "font-size")) ??
+    OLD_DRAG_TEXT_DEFAULT_FONT_SIZE;
+  const lineHeight = (lastDeclarationValue(parsed, "line-height") ?? "")
+    .trim()
+    .toLowerCase();
+  if (/^\d+(\.\d+)?$/.test(lineHeight)) return fontSize * Number(lineHeight);
+  if (/^\d+(\.\d+)?%$/.test(lineHeight)) {
+    return (fontSize * Number.parseFloat(lineHeight)) / 100;
+  }
+  return declaredPx(lineHeight) ?? fontSize * OLD_DRAG_TEXT_NORMAL_LINE_HEIGHT;
+}
+
+export function migrateOverflowingFixedTextHeightsInHtml(html: string): string {
+  if (!html.includes("data-an-primitive")) return html;
+  const elements = parseHtmlElements(html);
+  const updates: Array<{ element: ParsedElement; style: string }> = [];
+  for (const element of elements) {
+    if (
+      element.selfClosing ||
+      attributeValue(element, "data-an-primitive") !== "text"
+    ) {
+      continue;
+    }
+    let locked = false;
+    for (
+      let node: ParsedElement | undefined = element;
+      node;
+      node =
+        node.parentIndex === undefined ? undefined : elements[node.parentIndex]
+    ) {
+      const lock = attributeValue(node, "data-agent-native-locked");
+      if (lock !== null && lock !== "false") locked = true;
+    }
+    if (locked) continue;
+    const content = html.slice(element.contentStart, element.contentEnd);
+    if (content.replace(/<[^>]*>/g, "").trim() === "") continue;
+    const styleAttribute = attributeValue(element, "style");
+    if (styleAttribute === null) continue;
+    let parsed: ParsedStyleDeclarations;
+    try {
+      parsed = parseStyleDeclarations(styleAttribute);
+    } catch (error) {
+      if (error instanceof InvalidInlineStyleError) continue;
+      throw error;
+    }
+    const height = declaredPx(lastDeclarationValue(parsed, "height"));
+    if (height === null) continue;
+    const clips = ["overflow", "overflow-y", "text-overflow", "line-clamp"]
+      .concat("-webkit-line-clamp")
+      .some((property) => {
+        const value = (lastDeclarationValue(parsed, property) ?? "")
+          .trim()
+          .toLowerCase();
+        return value !== "" && value !== "visible" && value !== "none";
+      });
+    if (clips) continue;
+    const lines = 1 + (content.match(/<br\b/gi)?.length ?? 0);
+    if (height + HEIGHT_ROUNDING_SLACK_PX >= lines * oneLineHeightPx(parsed)) {
+      continue;
+    }
+    setStyleDeclaration(parsed, "height", "auto");
+    if (lastDeclarationValue(parsed, "min-height") === undefined) {
+      setStyleDeclaration(parsed, "min-height", "1lh");
+    }
+    updates.push({ element, style: serializeStyleDeclarations(parsed) });
+  }
+  let next = html;
+  for (const update of [...updates].reverse()) {
+    next = replaceOrInsertAttribute(
+      next,
+      update.element,
+      "style",
+      update.style,
+    );
+  }
+  return next;
 }
 
 function removeAttributeFromHtml(
@@ -6054,8 +7006,10 @@ function resolveStyleEditTargetRoute(
     return { kind: "released-svg" };
   }
   const paintChild = vectorPaintChild(html, element, intent.property, elements);
+  const isPaintProperty =
+    intent.property.startsWith("fill") || intent.property.startsWith("stroke");
   const useTarget =
-    element.tag === "use"
+    element.tag === "use" && isPaintProperty
       ? element
       : paintChild?.tag === "use"
         ? paintChild
@@ -6069,6 +7023,7 @@ function resolveStyleEditTargetRoute(
   }
   if (
     node.dataAttributes["data-an-primitive"] === "pasted-svg" &&
+    isPaintProperty &&
     !paintChild
   ) {
     return { kind: "unsupported" };
@@ -6112,6 +7067,32 @@ function removeVectorEndpointMarkup(
     result = `${result.slice(0, span.start)}${result.slice(span.end)}`;
   }
   return result;
+}
+
+function applyLineSegmentEdit(
+  html: string,
+  wrapper: ParsedElement,
+  value: string,
+): string | PatchResultStatus {
+  const segment = parseLineSegment(value);
+  const elements = parseHtmlElements(html);
+  const current = elements[wrapper.index];
+  if (
+    !segment ||
+    !current ||
+    current.start !== wrapper.start ||
+    current.tag !== "svg"
+  ) {
+    return "unsupported";
+  }
+  const kind = attributeValue(current, "data-an-primitive");
+  if (kind !== "line" && kind !== "arrow") return "unsupported";
+  const path = vectorShapeChild(current, elements);
+  if (!path || path.tag !== "path") return "unsupported";
+  return patchElementAttributes(html, [
+    { element: current, attributes: { viewBox: lineSegmentViewBox(segment) } },
+    { element: path, attributes: { d: lineSegmentPathData(segment) } },
+  ]);
 }
 
 function applyVectorEndpointEdit(
@@ -6379,6 +7360,14 @@ function applyStyleEdit(
       },
     };
   }
+  if (property === LINE_SEGMENT_PROPERTY) {
+    const content = applyLineSegmentEdit(html, element, value);
+    if (content === "unsupported") return content;
+    return {
+      content,
+      capability: { kind: "style", properties: [property], confidence: 0.9 },
+    };
+  }
   if (property === "--an-vector-stroke-position") {
     const content = applyVectorStrokePositionEdit(html, element, value, intent);
     if (content === "unsupported") return content;
@@ -6445,6 +7434,22 @@ function applyStyleEdit(
     property,
   );
   let content = replaceOrInsertAttribute(html, element, "style", nextStyle);
+  if (isCrossAxisAlignmentProperty(property)) {
+    content = reconcileGeneratedFlexAlignment(
+      content,
+      element,
+      cssPropertyKey(property) === "place-items"
+        ? "place-items-set"
+        : undefined,
+    );
+  }
+  if (property === "fill" || property === "stroke") {
+    content = removeAttributeFromHtml(
+      content,
+      parseHtmlElements(content)[element.index]!,
+      property,
+    );
+  }
   if (property === "stroke" && value.trim().toLowerCase() !== "transparent") {
     content = clearVectorStrokeGradientState(content, element, previousStroke);
   }
@@ -6795,7 +7800,11 @@ function applyStyleRemoveEdit(
   route: StyleEditTargetRoute,
 ): { content: string; capability: EditCapability } | PatchResultStatus {
   const property = normalizeStyleProperty(intent.property);
-  if (!property || property === "--an-vector-stroke-position") {
+  if (
+    !property ||
+    property === "--an-vector-stroke-position" ||
+    property === LINE_SEGMENT_PROPERTY
+  ) {
     return "unsupported";
   }
   if (isVectorEndpointProperty(property)) {
@@ -6859,6 +7868,15 @@ function applyStyleRemoveEdit(
   let content = nextStyle.trim()
     ? replaceOrInsertAttribute(html, styleElement, "style", nextStyle)
     : removeAttributeFromHtml(html, styleElement, "style");
+  if (isCrossAxisAlignmentProperty(property)) {
+    content = reconcileGeneratedFlexAlignment(
+      content,
+      styleElement,
+      cssPropertyKey(property) === "place-items"
+        ? "place-items-remove"
+        : undefined,
+    );
+  }
   if (route.kind === "vector-paint") {
     if (property === "stroke") {
       content = clearVectorStrokeGradientState(
@@ -7533,9 +8551,14 @@ function applyAttributeEdit(
   if (!intent.name || !SAFE_ATTRIBUTE_NAME.test(intent.name)) {
     return "unsupported";
   }
-  if (!isSafeAttributeValue(intent.name, intent.value)) return "unsupported";
+  if (
+    intent.operation !== "remove" &&
+    !isSafeAttributeValue(intent.name, intent.value)
+  ) {
+    return "unsupported";
+  }
   const attributes: Record<string, string | null> = {
-    [intent.name]: intent.value,
+    [intent.name]: intent.operation === "remove" ? null : intent.value,
   };
   if (intent.name.toLowerCase() === "fill-opacity") {
     const marker = updateOpenPenPathFillOpacityAttribute(element, intent.value);
@@ -7716,6 +8739,7 @@ function applyBreakpointStyleEdit(
   const property = normalizeStyleProperty(intent.property);
   if (!property) return "unsupported";
   if (isVectorEndpointProperty(property)) return "unsupported";
+  if (property === LINE_SEGMENT_PROPERTY) return "unsupported";
   if (element.tag === "svg" && BORDER_RADIUS_PROPERTY.test(property)) {
     return "unsupported";
   }
@@ -7791,6 +8815,7 @@ function applyMoveNodeEdit(
   element: ParsedElement,
   anchor: ParsedElement,
   intent: MoveNodeEditIntent,
+  sourceParent: ParsedElement | undefined,
   destinationParent?: ParsedElement,
   moveLayout?: {
     destinationIsFlow?: boolean;
@@ -7824,7 +8849,12 @@ function applyMoveNodeEdit(
     sourceParentIndex !== destinationParent.index;
   const rawFragment = html.slice(element.start, element.end);
   const fragment = entersNewParent
-    ? prepareMovedFragmentForParent(rawFragment, destinationParent, moveLayout)
+    ? prepareMovedFragmentForParent(
+        rawFragment,
+        sourceParent,
+        destinationParent,
+        moveLayout,
+      )
     : rawFragment;
   const withoutTarget = `${html.slice(0, element.start)}${html.slice(
     element.end,
@@ -7844,8 +8874,14 @@ function applyMoveNodeEdit(
     return "unsupported";
   }
 
+  const content = `${withoutTarget.slice(0, insertAt)}${fragment}${withoutTarget.slice(insertAt)}`;
   return {
-    content: `${withoutTarget.slice(0, insertAt)}${fragment}${withoutTarget.slice(insertAt)}`,
+    content: entersNewParent
+      ? pinFixedFlexSiblingsOnOverflow(
+          content,
+          (candidate) => candidate.start === insertAt,
+        )
+      : content,
     capability: {
       kind: "structure",
       operations: ["moveNode"],
@@ -7883,6 +8919,7 @@ function isOutOfFlowElement(element: ParsedElement): boolean {
 
 function prepareMovedFragmentForParent(
   fragment: string,
+  sourceParent: ParsedElement | undefined,
   destinationParent: ParsedElement | undefined,
   moveLayout?: {
     destinationIsFlow?: boolean;
@@ -7898,13 +8935,264 @@ function prepareMovedFragmentForParent(
     moveLayout?.destinationIsFlow ?? isFlowLayoutContainer(destinationParent);
   if (destinationIsFlow) {
     if (moveLayout?.sourceWasIgnoredInFlow) return fragment;
-    return stripAbsolutePositioningFromChild(
+    const inFlow = stripAbsolutePositioningFromChild(
       fragment,
       fragmentRoot,
       moveLayout?.forceRootIntoFlow ?? false,
     );
+    return keepFlexItemSizeInNewParent(
+      inFlow,
+      flexAxisOf(sourceParent),
+      flexAxisOf(destinationParent),
+    );
   }
   return stripFlexItemStylingFromChild(fragment, fragmentRoot);
+}
+
+type FlexAxis = "row" | "column";
+
+function flexAxisOf(element: ParsedElement | undefined): FlexAxis | null {
+  if (!element) return null;
+  const style = parseStyle(attributeValue(element, "style"));
+  const classes = new Set(classList(element));
+  const display =
+    style.display ??
+    (classes.has("flex") || classes.has("inline-flex") ? "flex" : undefined);
+  if (display !== "flex" && display !== "inline-flex") return null;
+  const direction =
+    style["flex-direction"] ??
+    (classes.has("flex-col") || classes.has("flex-col-reverse")
+      ? "column"
+      : "row");
+  return direction.startsWith("column") ? "column" : "row";
+}
+
+interface FlexItemSizing {
+  grow: number;
+  shrink: number;
+  basis: string;
+}
+
+function parseFlexShorthand(value: string): FlexItemSizing | null {
+  const tokens = value.trim().toLowerCase().split(/\s+/);
+  if (tokens.length === 1 && tokens[0] === "none") {
+    return { grow: 0, shrink: 0, basis: "auto" };
+  }
+  if (tokens.length === 1 && tokens[0] === "auto") {
+    return { grow: 1, shrink: 1, basis: "auto" };
+  }
+  if (tokens.length === 1 && tokens[0] === "initial") {
+    return { grow: 0, shrink: 1, basis: "auto" };
+  }
+  const numbers: number[] = [];
+  let basis: string | undefined;
+  for (const token of tokens) {
+    if (basis !== undefined) return null;
+    if (numbers.length < 2 && /^\d*\.?\d+$/.test(token)) {
+      numbers.push(Number(token));
+    } else if (/^(?:auto|content|\d*\.?\d+[a-z%]*)$/.test(token)) {
+      basis = token;
+    } else {
+      return null;
+    }
+  }
+  if (numbers.length === 0) return { grow: 1, shrink: 1, basis: basis! };
+  return {
+    grow: numbers[0]!,
+    shrink: numbers[1] ?? 1,
+    basis: basis ?? "0%",
+  };
+}
+
+// Matches the inspector's Fixed mode: a px main-axis size never shrinks, and a
+// px basis carried from another main axis would size the wrong dimension.
+function keepFlexItemSizeInNewParent(
+  fragment: string,
+  sourceAxis: FlexAxis | null,
+  destinationAxis: FlexAxis | null,
+): string {
+  if (!destinationAxis) return fragment;
+  const root = parseHtmlElements(fragment).find(
+    (element) => element.parentIndex === undefined,
+  );
+  if (!root) return fragment;
+  const declarations = parseStyleDeclarations(attributeValue(root, "style"));
+  const sizing: FlexItemSizing = { grow: 0, shrink: 1, basis: "auto" };
+  let usesShorthand = false;
+  for (const declaration of declarations.declarations) {
+    const property = cssPropertyKey(declaration.prop);
+    if (property === "flex") {
+      const parsed = parseFlexShorthand(declaration.value);
+      if (!parsed) return fragment;
+      Object.assign(sizing, parsed);
+      usesShorthand = true;
+    } else if (property === "flex-grow" || property === "flex-shrink") {
+      const value = Number(declaration.value);
+      if (!Number.isFinite(value)) return fragment;
+      sizing[property === "flex-grow" ? "grow" : "shrink"] = value;
+    } else if (property === "flex-basis") {
+      sizing.basis = declaration.value.trim().toLowerCase();
+    }
+  }
+  if (sizing.grow > 0) return fragment;
+
+  const style = parseStyle(attributeValue(root, "style"));
+  const sizeProperty = (axis: FlexAxis) =>
+    axis === "row" ? "width" : "height";
+  const basisPx = parsePixelLength(sizing.basis);
+  let changed = false;
+  if (basisPx !== null && sourceAxis !== destinationAxis) {
+    const sourceSize = sourceAxis ? sizeProperty(sourceAxis) : null;
+    if (sourceSize && (!style[sourceSize] || style[sourceSize] === "auto")) {
+      setStyleDeclaration(declarations, sourceSize, sizing.basis);
+    }
+    sizing.basis = "auto";
+    changed = true;
+  }
+  const fixedMainSize =
+    parsePixelLength(style[sizeProperty(destinationAxis)]) !== null ||
+    parsePixelLength(sizing.basis) !== null;
+  if (fixedMainSize && sizing.shrink !== 0) {
+    sizing.shrink = 0;
+    changed = true;
+  }
+  if (!changed) return fragment;
+
+  if (usesShorthand) {
+    removeStyleDeclarations(declarations, [
+      "flex-grow",
+      "flex-shrink",
+      "flex-basis",
+    ]);
+    setStyleDeclaration(
+      declarations,
+      "flex",
+      `${sizing.grow} ${sizing.shrink} ${sizing.basis}`,
+    );
+  } else {
+    if (sizing.basis === "auto" && style["flex-basis"]) {
+      setStyleDeclaration(declarations, "flex-basis", "auto");
+    }
+    if (sizing.shrink === 0)
+      setStyleDeclaration(declarations, "flex-shrink", "0");
+  }
+  return replaceOrInsertAttribute(
+    fragment,
+    root,
+    "style",
+    serializeStyleDeclarations(declarations),
+  );
+}
+
+const NON_LAYOUT_TAGS = new Set([
+  "script",
+  "style",
+  "template",
+  "link",
+  "meta",
+]);
+
+function authoredFlexMainSize(
+  element: ParsedElement,
+  axis: FlexAxis,
+): number | null {
+  const style = parseStyle(attributeValue(element, "style"));
+  const basis =
+    style["flex-basis"] ??
+    (style.flex ? parseFlexShorthand(style.flex)?.basis : undefined);
+  return (
+    parsePixelLength(basis) ??
+    parsePixelLength(style[axis === "row" ? "width" : "height"])
+  );
+}
+
+function flexMainAxisInset(style: Record<string, string>, axis: FlexAxis) {
+  const [top = "0", right = top, bottom = top, left = right] = (
+    style.padding ?? ""
+  )
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  const start =
+    axis === "row"
+      ? (style["padding-left"] ?? left)
+      : (style["padding-top"] ?? top);
+  const end =
+    axis === "row"
+      ? (style["padding-right"] ?? right)
+      : (style["padding-bottom"] ?? bottom);
+  return (parsePixelLength(start) ?? 0) + (parsePixelLength(end) ?? 0);
+}
+
+function flexMainAxisGap(style: Record<string, string>, axis: FlexAxis) {
+  const [rowGap, columnGap = rowGap] = (style.gap ?? "").trim().split(/\s+/);
+  const gap =
+    axis === "row"
+      ? (style["column-gap"] ?? columnGap)
+      : (style["row-gap"] ?? rowGap);
+  return parsePixelLength(gap) ?? 0;
+}
+
+// A fixed size never shrinks, so once a flex parent's authored main size can
+// no longer hold its in-flow children, every px-sized sibling is pinned too.
+function pinFixedFlexSiblingsOnOverflow(
+  html: string,
+  isChanged: (element: ParsedElement) => boolean,
+): string {
+  const elements = parseHtmlElements(html);
+  const changed = elements.find(isChanged);
+  if (!changed || changed.parentIndex === undefined) return html;
+  if (isOutOfFlowElement(changed)) return html;
+  const parent = elements[changed.parentIndex]!;
+  const axis = flexAxisOf(parent);
+  if (!axis) return html;
+  const parentStyle = parseStyle(attributeValue(parent, "style"));
+  const mainSize = parsePixelLength(
+    parentStyle[axis === "row" ? "width" : "height"],
+  );
+  if (mainSize === null) return html;
+  const available =
+    parentStyle["box-sizing"] === "border-box"
+      ? mainSize - flexMainAxisInset(parentStyle, axis)
+      : mainSize;
+  const items = parent.childIndexes
+    .map((index) => elements[index]!)
+    .filter(
+      (item) =>
+        !NON_LAYOUT_TAGS.has(item.tag) &&
+        !isOutOfFlowElement(item) &&
+        parseStyle(attributeValue(item, "style")).display !== "none",
+    );
+  const needed =
+    items.reduce(
+      (sum, item) => sum + (authoredFlexMainSize(item, axis) ?? 0),
+      0,
+    ) +
+    flexMainAxisGap(parentStyle, axis) * Math.max(0, items.length - 1);
+  if (needed <= available) return html;
+
+  let next = html;
+  for (const item of [...items].sort((a, b) => b.start - a.start)) {
+    if (item.index === changed.index) continue;
+    const fragment = keepFlexItemSizeInNewParent(
+      next.slice(item.start, item.end),
+      axis,
+      axis,
+    );
+    next = `${next.slice(0, item.start)}${fragment}${next.slice(item.end)}`;
+  }
+  return next;
+}
+
+export function pinFixedFlexSiblingsOfNode(
+  html: string,
+  nodeId: string,
+): string {
+  return pinFixedFlexSiblingsOnOverflow(
+    html,
+    (element) =>
+      attributeValue(element, "data-agent-native-node-id") === nodeId,
+  );
 }
 
 function freshNodeId(usedIds: Set<string>, basis: string): string {
@@ -7929,15 +9217,6 @@ function stripStyleProperties(
   return serializeStyleDeclarations(parsed);
 }
 
-const AUTO_LAYOUT_STRIP_PROPS = [
-  "position",
-  "left",
-  "top",
-  "right",
-  "bottom",
-  "inset",
-] as const;
-
 const FLEX_ITEM_STRIP_PROPS = [
   "flex",
   "flex-grow",
@@ -7946,6 +9225,8 @@ const FLEX_ITEM_STRIP_PROPS = [
   "align-self",
   "order",
 ] as const;
+
+const MEASURED_FLOW_STYLE_ATTR = "data-agent-native-group-flow-style";
 
 const MEASURED_FLOW_REBASE_STRIP_PROPS = [
   "position",
@@ -7973,23 +9254,94 @@ const MEASURED_FLOW_REBASE_STRIP_PROPS = [
   "margin-inline-end",
 ] as const;
 
+function layoutNodeFromParsed(
+  element: ParsedElement,
+  rect: LayoutRect | null = null,
+  box: LayoutBoxModel | null = null,
+): LayoutNodeInput {
+  const styles: Record<string, string> = {};
+  for (const [property, value] of Object.entries(
+    parseStyle(attributeValue(element, "style")),
+  )) {
+    styles[camelCssProperty(property)] = value
+      .replace(/\s*!important\s*$/i, "")
+      .trim();
+  }
+  return {
+    id: attributeValue(element, "data-agent-native-node-id"),
+    tagName: element.tag,
+    primitiveKind:
+      attributeValue(element, "data-an-primitive") ??
+      attributeValue(element, "data-agent-native-primitive") ??
+      undefined,
+    styles,
+    classes: classList(element),
+    rect,
+    box,
+  };
+}
+
+function camelCssProperty(property: string): string {
+  return property.startsWith("--")
+    ? property
+    : property.replace(/-([a-z])/g, (_, letter: string) =>
+        letter.toUpperCase(),
+      );
+}
+
+function kebabCssProperty(property: string): string {
+  return property.startsWith("--")
+    ? property
+    : property.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+}
+
+function applyLayoutStylePatch(
+  declarations: ParsedStyleDeclarations,
+  patch: LayoutStylePatch,
+): void {
+  const removals = Object.keys(patch)
+    .filter((property) => patch[property] === null)
+    .map(kebabCssProperty);
+  if (removals.length > 0) removeStyleDeclarations(declarations, removals);
+  for (const [property, value] of Object.entries(patch)) {
+    if (value !== null) {
+      setStyleDeclaration(declarations, kebabCssProperty(property), value);
+    }
+  }
+}
+
 function stripAbsolutePositioningFromChild(
   html: string,
   child: ParsedElement,
   forceRootIntoFlow = false,
+  renderedSize?: { width: number; height: number; box?: LayoutBoxModel },
 ): string {
   const currentStyle = attributeValue(child, "style");
+  const declarations = parseStyleDeclarations(currentStyle ?? "");
+  const joinPatch = joinFlowPatch(
+    layoutNodeFromParsed(
+      child,
+      renderedSize
+        ? {
+            x: 0,
+            y: 0,
+            width: renderedSize.width,
+            height: renderedSize.height,
+          }
+        : null,
+      renderedSize?.box ?? null,
+    ),
+  );
+  // Without a measurement an inset-sized child cannot keep its size in flow;
+  // it stays absolute inside the frame rather than collapsing.
+  if (joinPatch === null) return html;
+  applyLayoutStylePatch(declarations, joinPatch);
   const isFrame =
     (
       attributeValue(child, "data-an-primitive") ||
       attributeValue(child, "data-agent-native-primitive")
     )?.toLowerCase() === "frame";
-  const strippedStyle = currentStyle
-    ? stripStyleProperties(currentStyle, [...AUTO_LAYOUT_STRIP_PROPS])
-    : "";
-  let nextStyle = strippedStyle;
   if (isFrame || forceRootIntoFlow) {
-    const declarations = parseStyleDeclarations(strippedStyle);
     for (const [property, value] of [
       ["position", "relative !important"],
       ["left", "auto !important"],
@@ -7999,11 +9351,15 @@ function stripAbsolutePositioningFromChild(
     ]) {
       setStyleDeclaration(declarations, property, value);
     }
-    nextStyle = serializeStyleDeclarations(declarations);
   }
   let nextHtml =
     currentStyle || isFrame || forceRootIntoFlow
-      ? replaceOrInsertAttribute(html, child, "style", nextStyle)
+      ? replaceOrInsertAttribute(
+          html,
+          child,
+          "style",
+          serializeStyleDeclarations(declarations),
+        )
       : html;
 
   const reparsed = parseHtmlElements(nextHtml);
@@ -8063,16 +9419,70 @@ function rebaseMeasuredFlowChild(
   top: number,
 ): string {
   const declarations = parseStyleDeclarations(attributeValue(child, "style"));
+  const authored = declarations.declarations
+    .filter((declaration) =>
+      isMeasuredFlowStrippedProp(cssPropertyKey(declaration.prop)),
+    )
+    .map(
+      (declaration) =>
+        `${declaration.prop}: ${styleDeclarationValue(declaration)}`,
+    );
   removeStyleDeclarations(declarations, MEASURED_FLOW_REBASE_STRIP_PROPS);
   setStyleDeclaration(declarations, "position", "absolute");
   setStyleDeclaration(declarations, "left", formatMeasuredPixel(left));
   setStyleDeclaration(declarations, "top", formatMeasuredPixel(top));
-  return replaceOrInsertAttribute(
-    html,
-    child,
-    "style",
-    serializeStyleDeclarations(declarations),
+  return patchElementAttributes(html, [
+    {
+      element: child,
+      attributes: {
+        style: serializeStyleDeclarations(declarations),
+        [MEASURED_FLOW_STYLE_ATTR]:
+          authored.length > 0 ? authored.join("; ") : null,
+      },
+    },
+  ]);
+}
+
+function releaseMeasuredFlowChild(html: string, child: ParsedElement): string {
+  if (parseStyle(attributeValue(child, "style")).position !== "absolute") {
+    return html;
+  }
+  const declarations = parseStyleDeclarations(attributeValue(child, "style"));
+  removeStyleDeclarations(declarations, ["position", "left", "top"]);
+  // A family the user set again while grouped keeps their value: appending the
+  // snapshot's shorthand after a newer longhand would silently override it.
+  const keys = declarations.declarations.map((declaration) =>
+    cssPropertyKey(declaration.prop),
   );
+  const editedMargin = keys.some((key) => key.startsWith("margin"));
+  const editedOffset = keys.some(
+    (key) => isMeasuredFlowStrippedProp(key) && !key.startsWith("margin"),
+  );
+  const saved = parseStyleDeclarations(
+    attributeValue(child, MEASURED_FLOW_STYLE_ATTR),
+  ).declarations;
+  for (const declaration of saved) {
+    const isMargin = cssPropertyKey(declaration.prop).startsWith("margin");
+    if (isMargin ? editedMargin : editedOffset) continue;
+    setStyleDeclaration(
+      declarations,
+      declaration.prop,
+      styleDeclarationValue(declaration),
+    );
+  }
+  return patchElementAttributes(html, [
+    {
+      element: child,
+      attributes: {
+        style: serializeStyleDeclarations(declarations),
+        [MEASURED_FLOW_STYLE_ATTR]: null,
+      },
+    },
+  ]);
+}
+
+function isMeasuredFlowStrippedProp(key: string): boolean {
+  return (MEASURED_FLOW_REBASE_STRIP_PROPS as readonly string[]).includes(key);
 }
 
 function nextSequentialWrapperName(
@@ -8113,26 +9523,52 @@ interface AbsoluteUnionBounds {
   height: number;
 }
 
+interface AbsoluteUnionGeometry extends AbsoluteUnionBounds {
+  /**
+   * Members anchored by right/bottom, %, calc() or utility classes. Their
+   * authored offsets mean nothing inside the new wrapper, so they are pinned
+   * at their measured box instead of rebased.
+   */
+  measuredMembers: Map<ParsedElement, AbsoluteUnionBounds>;
+}
+
 function computeAbsoluteUnionBounds(
   elements: ParsedElement[],
   sizeHints?: ReadonlyMap<ParsedElement, WrapNodeSizeHint>,
-): AbsoluteUnionBounds | null {
+): AbsoluteUnionGeometry | null {
   let minLeft = Infinity;
   let minTop = Infinity;
   let maxRight = -Infinity;
   let maxBottom = -Infinity;
+  const measuredMembers = new Map<ParsedElement, AbsoluteUnionBounds>();
 
   for (const element of elements) {
     const style = parseStyle(attributeValue(element, "style"));
-    if (style.position !== "absolute") return null;
-    const left = parsePixelLength(style.left);
-    const top = parsePixelLength(style.top);
     const hint = sizeHints?.get(element);
+    if (style.position !== "absolute" && !hint?.outOfFlow) return null;
+    const authoredLeft = parsePixelLength(style.left);
+    const authoredTop = parsePixelLength(style.top);
     const width = parsePixelLength(style.width) ?? hint?.width ?? null;
     const height = parsePixelLength(style.height) ?? hint?.height ?? null;
-    if (left === null || top === null || width === null || height === null) {
-      return null;
+    if (width === null || height === null) return null;
+    let left = authoredLeft;
+    let top = authoredTop;
+    if (
+      (left === null || top === null) &&
+      hint &&
+      Number.isFinite(hint.left) &&
+      Number.isFinite(hint.top)
+    ) {
+      left = hint.left!;
+      top = hint.top!;
+      measuredMembers.set(element, {
+        left,
+        top,
+        width: hint.width,
+        height: hint.height,
+      });
     }
+    if (left === null || top === null) return null;
     minLeft = Math.min(minLeft, left);
     minTop = Math.min(minTop, top);
     maxRight = Math.max(maxRight, left + width);
@@ -8149,10 +9585,24 @@ function computeAbsoluteUnionBounds(
   }
 
   return {
-    left: minLeft,
-    top: minTop,
-    width: maxRight - minLeft,
-    height: maxBottom - minTop,
+    ...wholePixelBounds(minLeft, minTop, maxRight, maxBottom),
+    measuredMembers,
+  };
+}
+
+function wholePixelBounds(
+  minLeft: number,
+  minTop: number,
+  maxRight: number,
+  maxBottom: number,
+): AbsoluteUnionBounds {
+  const left = Math.round(minLeft);
+  const top = Math.round(minTop);
+  return {
+    left,
+    top,
+    width: Math.round(maxRight) - left,
+    height: Math.round(maxBottom) - top,
   };
 }
 
@@ -8368,7 +9818,7 @@ function promoteSelectionBackgroundRectangle(
   const children = childFragments.join("");
   if (promotedRoot.selfClosing) {
     const opening = promoted.slice(promotedRoot.start, promotedRoot.openEnd);
-    promoted = `${opening.replace(/\/\>\s*$/, ">")}${children}</${promotedRoot.tag}>`;
+    promoted = `${opening.replace(/\/>\s*$/, ">")}${children}</${promotedRoot.tag}>`;
   } else {
     promoted = `${promoted.slice(0, promotedRoot.contentStart)}${children}${promoted.slice(promotedRoot.contentEnd)}`;
   }
@@ -8426,12 +9876,7 @@ function computeMeasuredFlowBounds(
     return null;
   }
 
-  return {
-    left: minLeft,
-    top: minTop,
-    width: maxRight - minLeft,
-    height: maxBottom - minTop,
-  };
+  return wholePixelBounds(minLeft, minTop, maxRight, maxBottom);
 }
 
 function computeAbsoluteUnionOrigin(
@@ -8449,7 +9894,7 @@ function computeAbsoluteUnionOrigin(
     minTop = Math.min(minTop, top);
   }
   if (!Number.isFinite(minLeft) || !Number.isFinite(minTop)) return null;
-  return { left: minLeft, top: minTop };
+  return { left: Math.round(minLeft), top: Math.round(minTop) };
 }
 
 function applyWrapNodes(
@@ -8587,12 +10032,24 @@ function applyWrapNodes(
       const fragElements = parseHtmlElements(frag);
       const root = fragElements.find((fe) => fe.parentIndex === undefined);
       if (root) {
-        frag = stripAbsolutePositioningFromChild(frag, root);
+        frag = stripAbsolutePositioningFromChild(
+          frag,
+          root,
+          false,
+          sizeHintsByElement.get(el),
+        );
       }
     } else if (targetGeometry) {
       const fragElements = parseHtmlElements(frag);
       const root = fragElements.find((fe) => fe.parentIndex === undefined);
-      if (root) {
+      const measured = targetGeometry.measuredMembers.get(el);
+      if (root && measured) {
+        frag = pinMeasuredAbsoluteChild(frag, root, {
+          ...measured,
+          left: measured.left - targetGeometry.left,
+          top: measured.top - targetGeometry.top,
+        });
+      } else if (root) {
         frag = rebaseChildOffset(
           frag,
           root,
@@ -9070,14 +10527,46 @@ function applyBooleanSubtract(
 
 function parsePixelLength(value: string | undefined): number | null {
   if (!value) return null;
-  const match = /^(-?[\d.]+)px$/.exec(value.trim());
+  const match = /^(-?[\d.]+)px$|^([-+]?0*\.?0+)$/.exec(value.trim());
   if (!match) return null;
-  const parsed = Number(match[1]);
+  const parsed = Number(match[1] ?? match[2]);
   return Number.isFinite(parsed) ? parsed : null;
 }
 
 function formatMeasuredPixel(value: number): string {
-  return `${Number(value.toFixed(4))}px`;
+  return `${Math.round(value)}px`;
+}
+
+function pinMeasuredAbsoluteChild(
+  html: string,
+  child: ParsedElement,
+  box: AbsoluteUnionBounds,
+): string {
+  const declarations = parseStyleDeclarations(attributeValue(child, "style"));
+  const authored = parseStyle(attributeValue(child, "style"));
+  removeStyleDeclarations(declarations, ["inset"]);
+  setStyleDeclaration(declarations, "position", "absolute");
+  setStyleDeclaration(declarations, "margin", "0");
+  setStyleDeclaration(declarations, "left", formatMeasuredPixel(box.left));
+  setStyleDeclaration(declarations, "top", formatMeasuredPixel(box.top));
+  setStyleDeclaration(declarations, "right", "auto");
+  setStyleDeclaration(declarations, "bottom", "auto");
+  if (parsePixelLength(authored.width) === null) {
+    setStyleDeclaration(declarations, "width", formatMeasuredPixel(box.width));
+  }
+  if (parsePixelLength(authored.height) === null) {
+    setStyleDeclaration(
+      declarations,
+      "height",
+      formatMeasuredPixel(box.height),
+    );
+  }
+  return replaceOrInsertAttribute(
+    html,
+    child,
+    "style",
+    serializeStyleDeclarations(declarations),
+  );
 }
 
 function rebaseChildOffset(
@@ -9096,12 +10585,16 @@ function rebaseChildOffset(
     nextStyle = setStyleValue(
       nextStyle,
       "left",
-      `${currentLeft + deltaLeftPx}px`,
+      `${Math.round(currentLeft + deltaLeftPx)}px`,
     );
   }
   const currentTop = parsePixelLength(style.top);
   if (currentTop !== null && deltaTopPx !== 0) {
-    nextStyle = setStyleValue(nextStyle, "top", `${currentTop + deltaTopPx}px`);
+    nextStyle = setStyleValue(
+      nextStyle,
+      "top",
+      `${Math.round(currentTop + deltaTopPx)}px`,
+    );
   }
   if (nextStyle === (currentStyle ?? "")) return html;
   return replaceOrInsertAttribute(html, child, "style", nextStyle);
@@ -9624,9 +11117,20 @@ function applyUnwrap(
   const hasMeasuredFlowOrigin =
     measuredGroupLeft !== null || measuredGroupTop !== null;
   const shouldRebase = hasPositionedOffset || hasMeasuredFlowOrigin;
+  // A measured-flow group only exists around children that were in flow, and
+  // a pinned child is out of flow, so its siblings would reflow around the gap.
+  const releaseIntoFlow = hasMeasuredFlowOrigin && !hasPositionedOffset;
 
   let innerContent = html.slice(element.contentStart, element.contentEnd);
-  if (shouldRebase) {
+  if (releaseIntoFlow) {
+    const fragmentElements = parseHtmlElements(innerContent);
+    const directChildren = fragmentElements.filter(
+      (fe) => fe.parentIndex === undefined,
+    );
+    for (const child of [...directChildren].sort((a, b) => b.start - a.start)) {
+      innerContent = releaseMeasuredFlowChild(innerContent, child);
+    }
+  } else if (shouldRebase) {
     const deltaLeftPx =
       (measuredGroupLeft ?? 0) + (hasPositionedOffset ? (wrapperLeft ?? 0) : 0);
     const deltaTopPx =
@@ -9657,11 +11161,8 @@ function applyUnwrap(
   };
 }
 
-function holdsOpen(value: string, extent: number): boolean {
-  const trimmed = value.trim();
-  if (!/^[\d.]+px$/i.test(trimmed)) return !/^0[a-z%]*$/i.test(trimmed);
-  return Number.parseFloat(trimmed) >= extent;
-}
+const GENERATED_FLEX_ALIGNMENT_ATTRIBUTE =
+  "data-agent-native-generated-flex-align-items";
 
 function applyAutoLayout(
   html: string,
@@ -9680,40 +11181,60 @@ function applyAutoLayout(
   const element = build.elementByNodeId.get(node.id);
   if (!element) return "conflict";
 
+  const childRects = intent.childRects ?? {};
+  const frameNode = layoutNodeFromParsed(element);
+  // The projection, not the inline style alone, knows whether a class or
+  // stylesheet already lays this frame out.
+  const model = readLayoutModel({
+    node: {
+      ...frameNode,
+      styles: {
+        ...frameNode.styles,
+        display: node.layout.isGridContainer
+          ? "grid"
+          : node.layout.isFlexContainer
+            ? "flex"
+            : "block",
+      },
+      resolvedSize: {
+        horizontal: intent.containerRect?.width ?? null,
+        vertical: intent.containerRect?.height ?? null,
+      },
+    },
+    // Without the parent, a full-width section reads as Hug and would be
+    // pinned to a px width when auto layout is removed.
+    parent:
+      element.parentIndex === undefined
+        ? null
+        : {
+            display: node.layout.parentDisplay || "block",
+            ...(node.layout.parentFlexDirection
+              ? { flexDirection: node.layout.parentFlexDirection }
+              : {}),
+          },
+    children: {
+      status: "read",
+      looseText: false,
+      complete: true,
+      children: element.childIndexes.flatMap((index) => {
+        const child = build.elements[index];
+        if (!child) return [];
+        const id = attributeValue(child, "data-agent-native-node-id");
+        const measured = id ? childRects[id] : undefined;
+        return [
+          layoutNodeFromParsed(child, measured ?? null, measured?.box ?? null),
+        ];
+      }),
+    },
+  });
+
   if (!enabled) {
-    const childRects = intent.childRects;
-    const hasRects = !!childRects && Object.keys(childRects).length > 0;
-    if (!hasRects) return "needsAgent";
-    const currentStyle = attributeValue(element, "style");
-    const declarations = parseStyleDeclarations(currentStyle);
-    const setOnContainer = (property: string, value: string) => {
-      setStyleDeclaration(declarations, property, value);
-    };
-    setOnContainer("display", "block");
-    if (hasRects) {
-      const position = effectiveStyleDeclarations(declarations).find(
-        (d) => cssPropertyKey(d.prop) === "position",
-      );
-      if (!position || position.value === "static") {
-        setOnContainer("position", "relative");
-      }
-      const rect = intent.containerRect;
-      if (rect) {
-        for (const [property, value] of [
-          ["min-width", rect.width],
-          ["min-height", rect.height],
-        ] as const) {
-          const existing = effectiveStyleDeclarations(declarations).find(
-            (d) => cssPropertyKey(d.prop) === property,
-          );
-          if (existing && !holdsOpen(existing.value, value)) {
-            setOnContainer(property, `${Math.round(value)}px`);
-          } else if (!existing) {
-            setOnContainer(property, `${Math.round(value)}px`);
-          }
-        }
-      }
-    }
+    const write = writeLayoutChange(model, { kind: "disable-auto-layout" });
+    if (write.status !== "ok") return "needsAgent";
+    const declarations = parseStyleDeclarations(
+      attributeValue(element, "style"),
+    );
+    applyLayoutStylePatch(declarations, write.frame);
     let result = replaceOrInsertAttribute(
       html,
       element,
@@ -9733,23 +11254,15 @@ function applyAutoLayout(
     if (updatedTarget) {
       for (const childIndex of [...updatedTarget.childIndexes].reverse()) {
         const child = updatedElements[childIndex];
-        if (!child) continue;
-        const childId = attributeValue(child, "data-agent-native-node-id");
-        const rect = childId ? childRects[childId] : undefined;
-        if (!rect) continue;
+        const childId = child
+          ? attributeValue(child, "data-agent-native-node-id")
+          : null;
+        const childPatch = childId ? write.children.get(childId) : undefined;
+        if (!child || !childPatch) continue;
         const childDecls = parseStyleDeclarations(
           attributeValue(child, "style"),
         );
-        const setOnChild = (property: string, value: string) => {
-          setStyleDeclaration(childDecls, property, value);
-        };
-        setOnChild("box-sizing", "border-box");
-        setOnChild("margin", "0");
-        setOnChild("position", "absolute");
-        setOnChild("left", `${Math.round(rect.x)}px`);
-        setOnChild("top", `${Math.round(rect.y)}px`);
-        setOnChild("width", `${Math.round(rect.width)}px`);
-        setOnChild("height", `${Math.round(rect.height)}px`);
+        applyLayoutStylePatch(childDecls, childPatch);
         result = replaceOrInsertAttribute(
           result,
           child,
@@ -9784,8 +11297,8 @@ function applyAutoLayout(
   };
   const containerStyles = intent.containerStyles;
   const writtenProperties: VisualStyleProperty[] = [];
+  const declared: Array<[VisualStyleProperty, string]> = [];
   if (containerStyles) {
-    const declared: Array<[VisualStyleProperty, string]> = [];
     for (const [rawProperty, rawValue] of Object.entries(containerStyles)) {
       const property = normalizeStyleProperty(rawProperty);
       if (!property || !isSafeStyleValue(property, rawValue)) {
@@ -9794,6 +11307,34 @@ function applyAutoLayout(
       declared.push([property, rawValue.trim()]);
     }
     if (declared.length === 0) return "needsAgent";
+  }
+
+  const declaresAlignItems = declared.some(
+    ([property]) => cssPropertyKey(property) === "align-items",
+  );
+  const generatedFlexAlignment = attributeValue(
+    element,
+    GENERATED_FLEX_ALIGNMENT_ATTRIBUTE,
+  );
+  const currentAlignItems = effectiveStyleDeclarations(declarations).find(
+    (declaration) => cssPropertyKey(declaration.prop) === "align-items",
+  );
+  const generatedFlexAlignmentWasPresent =
+    generatedFlexAlignment !== null &&
+    currentAlignItems !== undefined &&
+    !currentAlignItems.important &&
+    currentAlignItems.value
+      .replace(/\s*!important\s*$/i, "")
+      .trim()
+      .toLowerCase() === generatedFlexAlignment.trim().toLowerCase();
+  let nextGeneratedFlexAlignment: string | null = null;
+  let removedGeneratedFlexAlignment = false;
+  if (generatedFlexAlignmentWasPresent && !declaresAlignItems) {
+    removeStyleDeclarations(declarations, ["align-items"]);
+    removedGeneratedFlexAlignment = true;
+  }
+
+  if (containerStyles) {
     for (const [property, value] of declared) {
       setOrReplace(property, value);
       writtenProperties.push(property);
@@ -9804,12 +11345,44 @@ function applyAutoLayout(
     setOrReplace("gap", gap);
     writtenProperties.push("display", "flex-direction", "gap");
   }
-  let result = replaceOrInsertAttribute(
-    html,
-    element,
-    "style",
-    serializeStyleDeclarations(declarations),
-  );
+  if (
+    removedGeneratedFlexAlignment &&
+    nextGeneratedFlexAlignment === null &&
+    !writtenProperties.includes("align-items")
+  ) {
+    writtenProperties.push("align-items");
+  }
+  const effectiveDeclarations = effectiveStyleDeclarations(declarations);
+  const hasAuthoredCrossAxisAlignment =
+    effectiveDeclarations.some((declaration) =>
+      isCrossAxisAlignmentProperty(declaration.prop),
+    ) ||
+    (!generatedFlexAlignmentWasPresent &&
+      node.layout.alignItems !== undefined) ||
+    hasCrossAxisAlignmentUtilityClass(element) ||
+    stylesheetMaySetAlignItems(html, element, build.elements);
+  const displayValue = effectiveDeclarations
+    .find((declaration) => cssPropertyKey(declaration.prop) === "display")
+    ?.value.replace(/\s*!important\s*$/i, "")
+    .trim()
+    .toLowerCase();
+  const isFlexContainer = displayValue
+    ? displayValue === "flex" || displayValue === "inline-flex"
+    : node.layout.isFlexContainer;
+  if (isFlexContainer && !hasAuthoredCrossAxisAlignment) {
+    setOrReplace("align-items", "flex-start");
+    nextGeneratedFlexAlignment = "flex-start";
+    writtenProperties.push("align-items");
+  }
+  let result = patchElementAttributes(html, [
+    {
+      element,
+      attributes: {
+        style: serializeStyleDeclarations(declarations),
+        [GENERATED_FLEX_ALIGNMENT_ATTRIBUTE]: nextGeneratedFlexAlignment,
+      },
+    },
+  ]);
 
   const updatedElements = parseHtmlElements(result);
   const stableAttrPairs: Array<[string, string]> = [];
@@ -9834,12 +11407,29 @@ function applyAutoLayout(
   };
   const updatedTarget = findElementInParsed(updatedElements);
 
-  if (updatedTarget) {
+  // Changing direction, gap or alignment on a frame that already lays out
+  // must not drag its intentionally absolute children (badges, overlays)
+  // into flow; only the freeform → auto layout transition does that.
+  if (updatedTarget && model.frame.mode === "none") {
     const childIndexes = [...updatedTarget.childIndexes].reverse();
     for (const childIndex of childIndexes) {
       const child = updatedElements[childIndex];
       if (!child) continue;
-      result = stripAbsolutePositioningFromChild(result, child);
+      const childId = attributeValue(child, "data-agent-native-node-id");
+      const rect = childId ? childRects[childId] : undefined;
+      result = stripAbsolutePositioningFromChild(result, child, false, rect);
+    }
+  }
+  if (!isFlowLayoutContainer(element)) {
+    const columnElements = parseHtmlElements(result);
+    const columnTarget = findElementInParsed(columnElements);
+    if (columnTarget && flexAxisOf(columnTarget) === "column") {
+      for (const childIndex of [...columnTarget.childIndexes].reverse()) {
+        result = keepBlockChildFillingWidth(
+          result,
+          columnElements[childIndex]!,
+        );
+      }
     }
   }
 
@@ -9899,6 +11489,810 @@ function applyAutoLayout(
       confidence: 0.88,
     },
   };
+}
+
+function isCrossAxisAlignmentProperty(property: string): boolean {
+  const key = cssPropertyKey(property);
+  return key === "align-items" || key === "place-items";
+}
+
+function reconcileGeneratedFlexAlignment(
+  html: string,
+  element: ParsedElement,
+  placeItemsAction?: "place-items-set" | "place-items-remove",
+): string {
+  let updatedElement = parseHtmlElements(html)[element.index];
+  if (!updatedElement) return html;
+  const generatedValue = attributeValue(
+    updatedElement,
+    GENERATED_FLEX_ALIGNMENT_ATTRIBUTE,
+  );
+  if (placeItemsAction && generatedValue !== null) {
+    const declarations = parseStyleDeclarations(
+      attributeValue(updatedElement, "style"),
+    );
+    const alignItems = declarations.declarations.filter(
+      (declaration) => cssPropertyKey(declaration.prop) === "align-items",
+    );
+    const currentAlignItems = effectiveStyleDeclarations(declarations).find(
+      (declaration) => cssPropertyKey(declaration.prop) === "align-items",
+    );
+    const isGeneratedAlignment =
+      currentAlignItems !== undefined &&
+      !currentAlignItems.important &&
+      currentAlignItems.value.trim().toLowerCase() ===
+        generatedValue.trim().toLowerCase();
+    let updateStyle = false;
+    let keepMarker = true;
+
+    if (placeItemsAction === "place-items-set") {
+      if (isGeneratedAlignment) {
+        currentAlignItems.remove();
+        updateStyle = true;
+      }
+    } else if (isGeneratedAlignment && currentAlignItems) {
+      if (alignItems.some((declaration) => declaration !== currentAlignItems)) {
+        currentAlignItems.remove();
+        updateStyle = true;
+        keepMarker = false;
+      }
+    } else if (!currentAlignItems) {
+      const elements = parseHtmlElements(html);
+      const displayMode = effectiveDisplayMode(
+        html,
+        updatedElement,
+        elements,
+        declarations,
+      );
+      const hasAuthoredAlignment =
+        hasCrossAxisAlignmentUtilityClass(updatedElement) ||
+        stylesheetMaySetAlignItems(html, updatedElement, elements);
+      if (displayMode === "non-flex") {
+        keepMarker = false;
+      } else if (displayMode === "flex" && !hasAuthoredAlignment) {
+        setStyleDeclaration(declarations, "align-items", generatedValue);
+        updateStyle = true;
+      } else if (displayMode === "flex") {
+        keepMarker = false;
+      }
+    } else {
+      keepMarker = false;
+    }
+
+    if (updateStyle) {
+      const nextStyle = serializeStyleDeclarations(declarations);
+      html = nextStyle.trim()
+        ? replaceOrInsertAttribute(html, updatedElement, "style", nextStyle)
+        : removeAttributeFromHtml(html, updatedElement, "style");
+      updatedElement = parseHtmlElements(html)[element.index];
+    }
+    if (keepMarker) return html;
+  }
+  return updatedElement
+    ? removeAttributeFromHtml(
+        html,
+        updatedElement,
+        GENERATED_FLEX_ALIGNMENT_ATTRIBUTE,
+      )
+    : html;
+}
+
+function hasCrossAxisAlignmentUtilityClass(element: ParsedElement): boolean {
+  return classList(element).some((className) => {
+    if (/(?:^|:)!?\[(?:align-items|place-items):/i.test(className)) {
+      return true;
+    }
+    const variants = className.split(":");
+    const utility = variants[variants.length - 1]?.replace(/^!/, "");
+    return utility?.startsWith("items-") || utility?.startsWith("place-items-");
+  });
+}
+
+type CssSpecificity = readonly [number, number, number, number];
+
+type DisplayCascadeCandidate = {
+  value: string;
+  important: boolean;
+  specificity: CssSpecificity;
+  sourceOrder: number;
+  source: "inline" | "stylesheet" | "utility";
+};
+
+type DisplayMode = "flex" | "non-flex" | "unknown";
+
+const DISPLAY_UTILITY_VALUES: Readonly<Record<string, string>> = {
+  block: "block",
+  contents: "contents",
+  flex: "flex",
+  "flow-root": "flow-root",
+  grid: "grid",
+  hidden: "none",
+  inline: "inline",
+  "inline-block": "inline-block",
+  "inline-flex": "inline-flex",
+  "inline-grid": "inline-grid",
+  "list-item": "list-item",
+  table: "table",
+};
+
+function effectiveDisplayMode(
+  html: string,
+  target: ParsedElement,
+  elements: readonly ParsedElement[],
+  inlineStyle: ParsedStyleDeclarations,
+): DisplayMode {
+  const candidates: DisplayCascadeCandidate[] = effectiveStyleDeclarations(
+    inlineStyle,
+  )
+    .filter((declaration) => cssPropertyKey(declaration.prop) === "display")
+    .map((declaration, sourceOrder) => ({
+      value: declaration.value,
+      important: declaration.important,
+      specificity: [1, 0, 0, 0] as const,
+      sourceOrder,
+      source: "inline",
+    }));
+  const stylesheet = stylesheetPropertyValues(html, target, elements, [
+    "display",
+  ]);
+  const hasInlineImportantDisplay = candidates.some(
+    (candidate) => candidate.important,
+  );
+  if (stylesheet.unknown && !hasInlineImportantDisplay) return "unknown";
+  candidates.push(...stylesheet.declarations);
+
+  const classCandidates: DisplayCascadeCandidate[] = [];
+  for (const token of classList(target)) {
+    const parsed = parseClassToken(token);
+    const variantUtility = parsed.utility.slice(
+      parsed.utility.lastIndexOf(":") + 1,
+    );
+    const important = variantUtility.startsWith("!");
+    const utility = important ? variantUtility.slice(1) : variantUtility;
+    const value = DISPLAY_UTILITY_VALUES[utility];
+    if (!value) {
+      if (/^\[display\s*:/i.test(utility)) {
+        return "unknown";
+      }
+      continue;
+    }
+    if (parsed.prefix !== "base" || parsed.utility.includes(":")) {
+      return "unknown";
+    }
+    classCandidates.push({
+      value,
+      important,
+      specificity: [0, 0, 1, 0],
+      sourceOrder: classCandidates.length,
+      source: "utility",
+    });
+  }
+  candidates.push(...classCandidates);
+
+  for (let leftIndex = 0; leftIndex < candidates.length; leftIndex += 1) {
+    const left = candidates[leftIndex];
+    if (!left) continue;
+    for (
+      let rightIndex = leftIndex + 1;
+      rightIndex < candidates.length;
+      rightIndex += 1
+    ) {
+      const right = candidates[rightIndex];
+      if (
+        !right ||
+        left.value.trim().toLowerCase() === right.value.trim().toLowerCase()
+      ) {
+        continue;
+      }
+      if (
+        left.important === right.important &&
+        compareCssSpecificity(left.specificity, right.specificity) === 0 &&
+        (left.source === "utility" || right.source === "utility")
+      ) {
+        return "unknown";
+      }
+    }
+  }
+
+  let winner: DisplayCascadeCandidate | undefined;
+  for (const candidate of candidates) {
+    if (!winner) {
+      winner = candidate;
+      continue;
+    }
+    if (candidate.important !== winner.important) {
+      if (candidate.important) winner = candidate;
+      continue;
+    }
+    const specificity = compareCssSpecificity(
+      candidate.specificity,
+      winner.specificity,
+    );
+    if (
+      specificity > 0 ||
+      (specificity === 0 && candidate.sourceOrder > winner.sourceOrder)
+    ) {
+      winner = candidate;
+    }
+  }
+
+  if (!winner) return "non-flex";
+  const value = normalizeDisplayValue(winner.value);
+  if (value === null) return "unknown";
+  return value === "flex" || value === "inline-flex" ? "flex" : "non-flex";
+}
+
+function compareCssSpecificity(
+  left: CssSpecificity,
+  right: CssSpecificity,
+): number {
+  for (let index = 0; index < left.length; index += 1) {
+    const difference = left[index]! - right[index]!;
+    if (difference !== 0) return difference;
+  }
+  return 0;
+}
+
+function normalizeDisplayValue(value: string): string | null {
+  const normalized = value.trim().toLowerCase();
+  if (!normalized || /\b(?:var|env|attr)\s*\(/.test(normalized)) return null;
+  if (
+    ["flex", "inline-flex", "block flex", "inline flex"].includes(normalized)
+  ) {
+    return "flex";
+  }
+  if (
+    [
+      "block flow",
+      "block flow-root",
+      "block grid",
+      "block list-item",
+      "block math",
+      "block table",
+      "block",
+      "contents",
+      "flow-root",
+      "grid",
+      "inline",
+      "inline flow",
+      "inline flow-root",
+      "inline grid",
+      "inline-block",
+      "inline-grid",
+      "inline list-item",
+      "inline math",
+      "inline table",
+      "inline-table",
+      "list-item",
+      "math",
+      "none",
+      "ruby",
+      "ruby-base",
+      "ruby-base-container",
+      "ruby-text",
+      "ruby-text-container",
+      "run-in",
+      "table",
+      "table-caption",
+      "table-cell",
+      "table-column",
+      "table-column-group",
+      "table-footer-group",
+      "table-header-group",
+      "table-row",
+      "table-row-group",
+    ].includes(normalized)
+  ) {
+    return normalized;
+  }
+  return null;
+}
+
+function stylesheetMaySetAlignItems(
+  html: string,
+  target: ParsedElement,
+  elements: readonly ParsedElement[],
+): boolean {
+  const result = stylesheetPropertyValues(html, target, elements, [
+    "align-items",
+    "place-items",
+  ]);
+  return result.unknown || result.values.length > 0;
+}
+
+function stylesheetPropertyValues(
+  html: string,
+  target: ParsedElement,
+  elements: readonly ParsedElement[],
+  properties: readonly string[],
+): {
+  unknown: boolean;
+  values: string[];
+  declarations: DisplayCascadeCandidate[];
+} {
+  const values: string[] = [];
+  const declarations: DisplayCascadeCandidate[] = [];
+  let unknown = false;
+  let sourceOrder = 0;
+  const tagRe =
+    /<!--[\s\S]*?-->|<![A-Za-z][^>]*>|<\/?\s*([A-Za-z][A-Za-z0-9:-]*)\b/g;
+  let match: RegExpExecArray | null;
+  while ((match = tagRe.exec(html))) {
+    let raw = match[0];
+    if (raw.startsWith("<!")) continue;
+    const tagEnd = findHtmlTagEnd(html, match.index);
+    raw = html.slice(match.index, tagEnd === -1 ? html.length : tagEnd);
+    tagRe.lastIndex = match.index + raw.length;
+    const tag = match[1]?.toLowerCase();
+    if (!tag || raw.startsWith("</")) continue;
+
+    const inTemplate =
+      (tag === "style" || tag === "link") &&
+      isOffsetInsideTemplateInterior(html, match.index);
+    if (tag === "link") {
+      if (inTemplate) continue;
+      const attributes = parseAttributes(raw, match.index);
+      const rel = attributes.find((attribute) => attribute.lowerName === "rel");
+      const href = attributes.find(
+        (attribute) => attribute.lowerName === "href",
+      );
+      const media = attributes.find(
+        (attribute) => attribute.lowerName === "media",
+      );
+      const relValue =
+        rel && typeof rel.value === "string"
+          ? decodeBasicHtmlEntities(rel.value).toLowerCase()
+          : "";
+      const mediaValue = media
+        ? typeof media.value === "string"
+          ? decodeBasicHtmlEntities(media.value)
+          : ""
+        : null;
+      const hrefValue =
+        typeof href?.value === "string"
+          ? decodeBasicHtmlEntities(href.value).trim()
+          : "";
+      if (
+        relValue.split(/\s+/).includes("stylesheet") &&
+        hrefValue !== "" &&
+        stylesheetHrefCanLoad(hrefValue) &&
+        !isGoogleFontsStylesheet(hrefValue) &&
+        !attributes.some((attribute) => attribute.lowerName === "disabled") &&
+        (mediaValue === null || mediaQueryListMayMatchScreen(mediaValue))
+      ) {
+        return { unknown: true, values, declarations };
+      }
+      continue;
+    }
+
+    if (tag === "style") {
+      const close = findClosingTag(html, "style", match.index + raw.length);
+      const mediaAttribute = parseAttributes(raw, match.index).find(
+        (attribute) => attribute.lowerName === "media",
+      );
+      const mediaValue = mediaAttribute
+        ? typeof mediaAttribute.value === "string"
+          ? decodeBasicHtmlEntities(mediaAttribute.value)
+          : ""
+        : null;
+      const mediaCanApply =
+        mediaValue === null || mediaQueryListMayMatchScreen(mediaValue);
+      const mediaIsUnconditionallyActive =
+        mediaValue === null ||
+        mediaQueryListDefinitelyMatchesScreen(mediaValue);
+      if (!inTemplate && mediaCanApply) {
+        const css = html.slice(
+          match.index + raw.length,
+          close?.closeStart ?? html.length,
+        );
+        try {
+          const stylesheet = parseCss(css, { map: false });
+          let importedStylesheet = false;
+          stylesheet.walkAtRules("import", () => {
+            importedStylesheet = true;
+          });
+          if (importedStylesheet) {
+            return { unknown: true, values, declarations };
+          }
+          stylesheet.walkRules((rule) => {
+            if (!stylesheetRuleMayApplyOnScreen(rule)) return;
+            let winningSpecificity: CssSpecificity | undefined;
+            let uncertainSelector = false;
+            for (const selector of rule.selectors) {
+              const specificity = stylesheetSelectorSpecificity(selector);
+              if (!specificity) {
+                if (
+                  stylesheetSelectorMayMatchElement(selector, target, elements)
+                ) {
+                  uncertainSelector = true;
+                }
+                continue;
+              }
+              if (
+                stylesheetSelectorMayMatchElement(selector, target, elements) &&
+                (!winningSpecificity ||
+                  compareCssSpecificity(specificity, winningSpecificity) > 0)
+              ) {
+                winningSpecificity = specificity;
+              }
+            }
+            for (const declaration of rule.nodes ?? []) {
+              const declarationOrder = sourceOrder;
+              sourceOrder += 1;
+              if (
+                declaration.type !== "decl" ||
+                !properties.includes(cssPropertyKey(declaration.prop))
+              ) {
+                continue;
+              }
+              if (!uncertainSelector && !winningSpecificity) continue;
+              values.push(declaration.value);
+              if (
+                uncertainSelector ||
+                stylesheetRuleHasUnknownCascade(rule) ||
+                !mediaIsUnconditionallyActive
+              ) {
+                unknown = true;
+                continue;
+              }
+              if (winningSpecificity) {
+                declarations.push({
+                  value: declaration.value,
+                  important: declaration.important,
+                  specificity: winningSpecificity,
+                  sourceOrder: declarationOrder,
+                  source: "stylesheet",
+                });
+              }
+            }
+          });
+        } catch (error) {
+          if (!(error instanceof CssSyntaxError)) throw error;
+          const propertyPattern = properties.join("|");
+          if (
+            new RegExp(`@import\\b|\\b(?:${propertyPattern})\\s*:`, "i").test(
+              css,
+            )
+          ) {
+            unknown = true;
+          }
+        }
+      }
+      tagRe.lastIndex = close?.closeEnd ?? html.length;
+      continue;
+    }
+
+    if (["script", "textarea", "title", "noscript"].includes(tag)) {
+      const close = findClosingTag(html, tag, match.index + raw.length);
+      tagRe.lastIndex = close?.closeEnd ?? html.length;
+    }
+  }
+  return { unknown, values, declarations };
+}
+
+function stylesheetSelectorSpecificity(
+  selector: string,
+): CssSpecificity | null {
+  const normalized = normalizeSelectorForMatch(selector);
+  if (!normalized) return null;
+  let ids = 0;
+  let classes = 0;
+  let elements = 0;
+  let canStartType = true;
+
+  for (let index = 0; index < normalized.length; ) {
+    const character = normalized[index];
+    if (!character) return null;
+    if (character === ">" || /\s/.test(character)) {
+      canStartType = true;
+      index += 1;
+      continue;
+    }
+    if (character === "[") {
+      const attribute = normalized
+        .slice(index)
+        .match(
+          /^\[[A-Za-z_][A-Za-z0-9_:.-]*=(?:"(?:\\.|[^"])*"|'(?:\\.|[^'])*')\]/,
+        );
+      if (!attribute) return null;
+      classes += 1;
+      canStartType = false;
+      index += attribute[0].length;
+      continue;
+    }
+    if (character === "#" || character === ".") {
+      const identifier = normalized
+        .slice(index + 1)
+        .match(/^[A-Za-z_][A-Za-z0-9_-]*/)?.[0];
+      if (!identifier) return null;
+      if (character === "#") ids += 1;
+      else classes += 1;
+      canStartType = false;
+      index += identifier.length + 1;
+      continue;
+    }
+    if (character === "*") {
+      if (!canStartType) return null;
+      canStartType = false;
+      index += 1;
+      continue;
+    }
+    if (character === ":") return null;
+    if (canStartType && /[A-Za-z]/.test(character)) {
+      const tag = normalized.slice(index).match(/^[A-Za-z][A-Za-z0-9:-]*/)?.[0];
+      if (!tag) return null;
+      elements += 1;
+      canStartType = false;
+      index += tag.length;
+      continue;
+    }
+    return null;
+  }
+  return [0, ids, classes, elements];
+}
+
+function stylesheetRuleHasUnknownCascade(rule: Rule): boolean {
+  let parent = rule.parent;
+  while (parent) {
+    if (parent.type === "atrule") {
+      if (parent.name.toLowerCase() !== "media") return true;
+      const media = parent.params.trim().toLowerCase();
+      if (!["all", "screen", "not print"].includes(media)) return true;
+    }
+    const ancestor = parent.parent;
+    parent = ancestor && ancestor.type !== "document" ? ancestor : undefined;
+  }
+  return false;
+}
+
+function stylesheetHrefCanLoad(href: string): boolean {
+  try {
+    return new URL(href, "https://design.invalid").protocol !== "javascript:";
+  } catch {
+    // coercion-ok: Invalid hrefs cannot identify a loadable stylesheet.
+    return false;
+  }
+}
+
+function isGoogleFontsStylesheet(href: string): boolean {
+  try {
+    const url = new URL(href, "https://design.invalid");
+    return (
+      url.hostname.toLowerCase() === "fonts.googleapis.com" &&
+      (url.pathname === "/css" || url.pathname === "/css2")
+    );
+  } catch {
+    // coercion-ok: Invalid hrefs are non-matches in this predicate.
+    return false;
+  }
+}
+
+function stylesheetRuleMayApplyOnScreen(rule: Rule): boolean {
+  let parent = rule.parent;
+  while (parent) {
+    if (
+      parent.type === "atrule" &&
+      parent.name.toLowerCase() === "media" &&
+      !mediaQueryListMayMatchScreen(parent.params)
+    ) {
+      return false;
+    }
+    const ancestor = parent.parent;
+    parent = ancestor && ancestor.type !== "document" ? ancestor : undefined;
+  }
+  return true;
+}
+
+function mediaQueryListMayMatchScreen(params: string): boolean {
+  const queries = splitCssListAtTopLevel(params);
+  if (!queries) return true;
+  return queries.some((query) => {
+    let remaining = query.trim();
+    if (!remaining) return true;
+
+    const negated = /^not\b/i.test(remaining);
+    if (negated) remaining = remaining.replace(/^not\b\s*/i, "");
+    else remaining = remaining.replace(/^only\b\s*/i, "");
+
+    const mediaTypeMatch = remaining.match(/^([A-Za-z][A-Za-z0-9-]*)\b/);
+    if (!mediaTypeMatch) return true;
+    const mediaType = mediaTypeMatch[1]?.toLowerCase();
+    if (!mediaType) return true;
+    const hasCondition =
+      remaining.slice(mediaTypeMatch[0].length).trim() !== "";
+    if (negated && hasCondition) return true;
+    if (mediaType === "print" || mediaType === "speech") return negated;
+    if (mediaType === "screen" || mediaType === "all") return !negated;
+    return true;
+  });
+}
+
+function mediaQueryListDefinitelyMatchesScreen(params: string): boolean {
+  const queries = splitCssListAtTopLevel(params);
+  if (!queries) return false;
+  return queries.some((query) => {
+    let remaining = query.trim().toLowerCase();
+    if (!remaining) return false;
+
+    const negated = /^not\b/.test(remaining);
+    if (negated) remaining = remaining.replace(/^not\b\s*/, "");
+    else remaining = remaining.replace(/^only\b\s*/, "");
+
+    const mediaType = remaining.match(/^([a-z][a-z0-9-]*)\b/)?.[1];
+    if (!mediaType || remaining.slice(mediaType.length).trim() !== "") {
+      return false;
+    }
+    if (mediaType === "all" || mediaType === "screen") return !negated;
+    if (mediaType === "print" || mediaType === "speech") return negated;
+    return false;
+  });
+}
+
+function stylesheetSelectorMayMatchElement(
+  selector: string,
+  target: ParsedElement,
+  elements: readonly ParsedElement[],
+): boolean {
+  const normalized = normalizeSelectorForMatch(selector);
+  if (!normalized) return false;
+
+  const parts: Array<{
+    selector: string;
+    relation: "child" | "descendant" | null;
+  }> = [];
+  let current = "";
+  let relation: "child" | "descendant" | null = null;
+  let quote: string | null = null;
+  let bracketDepth = 0;
+  let parenDepth = 0;
+
+  const pushPart = (): boolean => {
+    const value = current.trim();
+    if (!value) return false;
+    parts.push({ selector: value, relation });
+    current = "";
+    relation = null;
+    return true;
+  };
+
+  for (const character of normalized) {
+    if (quote) {
+      current += character;
+      if (character === quote) quote = null;
+      continue;
+    }
+    if (character === '"' || character === "'") {
+      quote = character;
+      current += character;
+      continue;
+    }
+    if (character === "[") bracketDepth += 1;
+    if (character === "]") bracketDepth -= 1;
+    if (character === "(") parenDepth += 1;
+    if (character === ")") parenDepth -= 1;
+    if (bracketDepth < 0 || parenDepth < 0) return true;
+
+    if (bracketDepth === 0 && parenDepth === 0) {
+      if (character === ">") {
+        if (current.trim() && !pushPart()) return true;
+        if (relation === "child") return true;
+        relation = "child";
+        continue;
+      }
+      if (character === "+" || character === "~") return true;
+      if (/\s/.test(character)) {
+        if (current.trim()) {
+          pushPart();
+          relation ??= "descendant";
+        }
+        continue;
+      }
+    }
+    current += character;
+  }
+  if (quote || bracketDepth !== 0 || parenDepth !== 0) return true;
+  if (current.trim()) pushPart();
+  if (relation !== null || parts.length === 0) return true;
+  if (parts.some((part) => !isSupportedStaticSelector(part.selector))) {
+    return true;
+  }
+
+  const matchesAt = (element: ParsedElement, index: number): boolean => {
+    const part = parts[index];
+    if (
+      !part ||
+      (part.selector !== "*" &&
+        !simpleSelectorMatchesElement(element, part.selector))
+    ) {
+      return false;
+    }
+    if (index === 0) return true;
+
+    const previousIndex = index - 1;
+    if (part.relation === "child") {
+      const parent =
+        element.parentIndex === undefined
+          ? undefined
+          : elements[element.parentIndex];
+      return parent ? matchesAt(parent, previousIndex) : false;
+    }
+
+    let parentIndex = element.parentIndex;
+    while (parentIndex !== undefined) {
+      const parent = elements[parentIndex];
+      if (!parent) break;
+      if (matchesAt(parent, previousIndex)) return true;
+      parentIndex = parent.parentIndex;
+    }
+    return false;
+  };
+
+  const lastPart = parts[parts.length - 1];
+  if (!lastPart) return false;
+  if (
+    lastPart.selector !== "*" &&
+    !simpleSelectorMatchesElement(target, lastPart.selector)
+  ) {
+    return false;
+  }
+  return matchesAt(target, parts.length - 1);
+}
+
+const BLOCK_LEVEL_TAGS = new Set([
+  "address",
+  "article",
+  "aside",
+  "blockquote",
+  "div",
+  "dl",
+  "fieldset",
+  "figure",
+  "footer",
+  "form",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "header",
+  "main",
+  "nav",
+  "ol",
+  "p",
+  "pre",
+  "section",
+  "table",
+  "ul",
+]);
+
+// In block flow an auto-width child with an auto inline margin still fills the
+// line; in a flex column the auto margin shrinks it to fit-content instead.
+function keepBlockChildFillingWidth(
+  html: string,
+  child: ParsedElement,
+): string {
+  const style = parseStyle(attributeValue(child, "style"));
+  const display =
+    style.display ?? (BLOCK_LEVEL_TAGS.has(child.tag) ? "block" : "inline");
+  if (!["block", "flex", "grid", "flow-root"].includes(display)) return html;
+  if (style.width && style.width !== "auto") return html;
+  if (isOutOfFlowElement(child)) return html;
+  const [top = "0", right = top, , left = right] = (style.margin ?? "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  const marginLeft = style["margin-left"] ?? left;
+  const marginRight = style["margin-right"] ?? right;
+  if (marginLeft !== "auto" && marginRight !== "auto") return html;
+  const declarations = parseStyleDeclarations(attributeValue(child, "style"));
+  setStyleDeclaration(declarations, "width", "100%");
+  return replaceOrInsertAttribute(
+    html,
+    child,
+    "style",
+    serializeStyleDeclarations(declarations),
+  );
 }
 
 function findAfterNode(
@@ -10404,6 +12798,9 @@ function applyVisualEditUnsafe(
       element,
       anchorElement,
       intent,
+      element.parentIndex === undefined
+        ? undefined
+        : initial.elements[element.parentIndex],
       destinationParent,
       options.moveNode,
     );
@@ -10588,15 +12985,31 @@ export function applyOrdinaryVisualStyleBatch(
     status: "applied",
     content: patchElementAttributes(
       html,
-      [...updatesByElement.values()].map((update) => ({
-        element: update.element,
-        attributes: { style: update.style },
-      })),
+      [...updatesByElement.values()].map((update) => {
+        const editsAlignment = [...update.values.keys()].some(
+          isCrossAxisAlignmentProperty,
+        );
+        return {
+          element: update.element,
+          attributes: {
+            style: update.style,
+            ...(editsAlignment
+              ? { [GENERATED_FLEX_ALIGNMENT_ATTRIBUTE]: null }
+              : {}),
+          },
+        };
+      }),
     ),
   };
 }
 
-const EDITOR_ONLY_ATTRIBUTES: readonly string[] = ["data-agent-native-node-id"];
+export const JUST_THIS_ONE_ATTRIBUTE = "data-agent-native-just-this-one";
+
+const EDITOR_ONLY_ATTRIBUTES: readonly string[] = [
+  "data-agent-native-node-id",
+  JUST_THIS_ONE_ATTRIBUTE,
+  GENERATED_FLEX_ALIGNMENT_ATTRIBUTE,
+];
 
 export function stripEditorOnlyAttributes(html: string): string {
   if (!html || typeof html !== "string") return html ?? "";
@@ -10871,10 +13284,14 @@ export function moveNodeBetweenDocuments(
           : destElements[anchor.parentIndex];
     fragment = prepareMovedFragmentForParent(
       fragment,
+      sourceParent,
       destinationParent,
       fragmentMoveLayout,
     );
-    nextDestHtml = `${destHtml.slice(0, insertAt)}${fragment}${destHtml.slice(insertAt)}`;
+    nextDestHtml = pinFixedFlexSiblingsOnOverflow(
+      `${destHtml.slice(0, insertAt)}${fragment}${destHtml.slice(insertAt)}`,
+      (candidate) => candidate.start === insertAt,
+    );
   } else {
     const bodyEl = destElements.find((el) => el.tag === "body");
     let insertAt = bodyEl
@@ -10887,10 +13304,14 @@ export function moveNodeBetweenDocuments(
     }
     fragment = prepareMovedFragmentForParent(
       fragment,
+      sourceParent,
       bodyEl,
       fragmentMoveLayout,
     );
-    nextDestHtml = `${destHtml.slice(0, insertAt)}${fragment}${destHtml.slice(insertAt)}`;
+    nextDestHtml = pinFixedFlexSiblingsOnOverflow(
+      `${destHtml.slice(0, insertAt)}${fragment}${destHtml.slice(insertAt)}`,
+      (candidate) => candidate.start === insertAt,
+    );
   }
 
   return {

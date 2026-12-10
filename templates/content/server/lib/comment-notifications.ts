@@ -1,3 +1,4 @@
+import { commentExcerpt } from "@agent-native/core/review/plain-text";
 import {
   emailStrong,
   getAppProductionUrl,
@@ -21,7 +22,6 @@ import {
 export type DocumentCommentNotificationResult = ActivityNotificationResult;
 
 const LOG_LABEL = "[content] comment notification";
-const EXCERPT_LIMIT = 240;
 
 function escapeEmailText(value: string): string {
   return value
@@ -32,16 +32,9 @@ function escapeEmailText(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
-function excerpt(content: string): string {
-  const collapsed = content.replace(/\s+/g, " ").trim();
-  return collapsed.length > EXCERPT_LIMIT
-    ? `${collapsed.slice(0, EXCERPT_LIMIT - 1)}…`
-    : collapsed;
-}
-
-function documentUrl(documentId: string): string {
+function commentUrl(documentId: string, threadId: string): string {
   const base = getAppProductionUrl().replace(/\/+$/, "");
-  return `${base}/page/${encodeURIComponent(documentId)}`;
+  return `${base}/page/${encodeURIComponent(documentId)}?comment=${encodeURIComponent(threadId)}`;
 }
 
 async function threadParticipants(
@@ -71,7 +64,15 @@ export interface DocumentCommentNotificationInput {
   submissionSource?: string | null;
   content: string;
   mentions: { email: string; name: string }[];
+  imageCount?: number;
   isReply: boolean;
+}
+
+function commentImagesLine(imageCount: number | undefined): string | null {
+  if (!imageCount || imageCount < 1) return null;
+  return imageCount === 1
+    ? "Includes 1 image."
+    : `Includes ${imageCount} images.`;
 }
 
 export function renderDocumentCommentEmail({
@@ -79,6 +80,7 @@ export function renderDocumentCommentEmail({
   title,
   url,
   content,
+  imageCount,
   isReply,
   wasMentioned,
   submissionSource,
@@ -87,10 +89,12 @@ export function renderDocumentCommentEmail({
   title: string;
   url: string;
   content: string;
+  imageCount?: number;
   isReply: boolean;
   wasMentioned: boolean;
   submissionSource?: string | null;
 }) {
+  const images = commentImagesLine(imageCount);
   const attribution =
     submissionSource === "mcp" || submissionSource === "agent"
       ? commentAttributionMessagesByLocale["en-US"].aiAttribution.replace(
@@ -120,13 +124,12 @@ export function renderDocumentCommentEmail({
         : isReply
           ? "New reply on your document"
           : "New comment",
-      paragraphs: attribution
-        ? [
-            escapeEmailText(attribution),
-            lead,
-            `"${escapeEmailText(excerpt(content))}"`,
-          ]
-        : [lead, `"${escapeEmailText(excerpt(content))}"`],
+      paragraphs: [
+        ...(attribution ? [escapeEmailText(attribution)] : []),
+        lead,
+        `"${escapeEmailText(commentExcerpt(content))}"`,
+        ...(images ? [escapeEmailText(images)] : []),
+      ],
       cta: { label: "Open document", url },
       footer:
         "You received this because you own, were mentioned in, or participated in this thread. Turn these off in Documents settings.",
@@ -181,7 +184,7 @@ async function deliverDocumentCommentEmails(
   });
 
   const actor = input.authorName?.trim() || input.authorEmail;
-  const url = documentUrl(input.documentId);
+  const url = commentUrl(input.documentId, input.threadId);
 
   return notifyActivity({
     candidates: allowed,
@@ -196,6 +199,7 @@ async function deliverDocumentCommentEmails(
           title,
           url,
           content: input.content,
+          imageCount: input.imageCount,
           isReply: input.isReply,
           wasMentioned,
           submissionSource: input.submissionSource,

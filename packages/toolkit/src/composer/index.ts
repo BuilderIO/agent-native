@@ -1,5 +1,14 @@
 export { FileReference } from "./extensions/FileReference.js";
 export {
+  ComposerContextBanner,
+  type ComposerContextBannerProps,
+} from "./ComposerContextBanner.js";
+export {
+  ComposerModePicker,
+  type ComposerModeOption,
+  type ComposerModePickerProps,
+} from "./ComposerModePicker.js";
+export {
   useComposerDefaultActions,
   mergeComposerMenuItems,
 } from "./ComposerPlusMenu.js";
@@ -38,6 +47,12 @@ export {
   type AgentComposerFrameProps,
 } from "./AgentComposerFrame.js";
 export {
+  ComposerNotice,
+  ComposerNoticeScope,
+  type ComposerNoticeProps,
+  type ComposerNoticeTone,
+} from "./composer-notice.js";
+export {
   AgentSuggestionBar,
   agentSuggestionPrompt,
   normalizeAgentSuggestion,
@@ -47,6 +62,7 @@ export {
 } from "./AgentSuggestionBar.js";
 export {
   TiptapComposer,
+  ComposerEnterKeyContext,
   canSubmitComposerContent,
   displayableComposerModeMessage,
   getComposerSubmitIntentForEnterKey,
@@ -58,7 +74,13 @@ export {
   composerDraftSnapshot,
   sameComposerDraft,
   type ComposerDraftSnapshot,
+  type ComposerEnterKey,
+  type ComposerFocusOptions,
+  type ComposerEnterSubmitMode,
   type ComposerSubmitIntent,
+  type ComposerSubmitStart,
+  type ComposerSubmitStartAttachment,
+  type ComposerSubmitStartHandle,
   type TiptapComposerHandle,
   type ComposerTextReference,
   type ComposerTextSelection,
@@ -93,11 +115,7 @@ export {
 export { useEagerFileUploads } from "./use-eager-file-uploads.js";
 export type { ComposerTerminalModeControl } from "./ComposerPlusMenu.js";
 export {
-  RealtimeVoiceModeDock,
-  RealtimeVoiceModeEntry,
   type RealtimeVoiceModeCopy,
-  type RealtimeVoiceModeDockProps,
-  type RealtimeVoiceModeEntryProps,
   type RealtimeVoiceModeInlineSettings,
   type RealtimeVoiceModeSelectSetting,
   type RealtimeVoiceModeSettingOption,
@@ -118,24 +136,34 @@ export {
   type RealtimeVoiceModeApi,
   type RealtimeVoiceModeProviderProps,
   type RealtimeVoiceSessionAnswer,
+  type RealtimeVoiceStartOptions,
   type RealtimeVoiceToolResult,
 } from "./useRealtimeVoiceMode.js";
 export {
   AGENT_PROMPT_MAX_INLINE_IMAGE_BYTES,
   AGENT_PROMPT_MAX_INLINE_TEXT_CHARS,
+  AGENT_PROMPT_MAX_TEXT_FILE_BYTES,
   escapePromptAttachmentAttribute,
   formatPromptWithAttachments,
   isInlineableAgentPromptFile,
+  probeAgentPromptAttachment,
   readAgentPromptAttachment,
   type AgentPromptAttachment,
+  type AgentPromptAttachmentReadError,
   type ReadAgentPromptAttachmentOptions,
 } from "./prompt-attachments.js";
 export { MentionChip, type MentionChipProps } from "./MentionChip.js";
+export {
+  MentionMediaRendererProvider,
+  type MentionMediaRenderer,
+} from "./MentionItemMedia.js";
 export { MentionPopover } from "./MentionPopover.js";
 export { useMentionSearch } from "./use-mention-search.js";
 export {
   ComposerRuntimeAdaptersProvider,
   useComposerRuntimeAdapters,
+  type ComposerModelBilling,
+  type ComposerModelDescription,
   type ComposerRuntimeAdapters,
   type ComposerTranslate,
 } from "./runtime-adapters.js";
@@ -145,7 +173,13 @@ export type {
   SkillResult,
   MentionItem,
   MentionItemMedia,
+  MentionPopoverOptions,
   MentionReferenceInsert,
   Reference,
   SlashCommand,
 } from "./types.js";
+
+export type {
+  WorkspaceComposerMenuOptions,
+  WorkspaceComposerMenuContribution,
+} from "./runtime-adapters.js";

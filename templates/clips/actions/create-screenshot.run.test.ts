@@ -7,29 +7,28 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   rows: [] as Record<string, unknown>[],
   uploadFile: vi.fn(async () => ({ url: "https://store.example/new.png" })),
+  produce: vi.fn(async (_scope: unknown, fn: () => Promise<unknown>) => fn()),
   getDefaultRecordingVisibility: vi.fn(
     async (_orgId?: string, _userEmail?: string, explicit?: string) =>
       explicit ?? "private",
   ),
 }));
 
-vi.mock("@agent-native/core/action", () => ({
+vi.mock("@agent-native/core/action", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/action")>()),
   defineAction: (options: unknown) => options,
-  fail: (message: string, options: Record<string, unknown> = {}): never => {
-    const error = new Error(message) as Error & Record<string, unknown>;
-    Object.assign(error, {
-      actionContractError: true,
-      errorCode: options.errorCode ?? "action_failed",
-      statusCode: options.statusCode ?? 400,
-    });
-    throw error;
-  },
+}));
+vi.mock("@agent-native/core", () => ({
+  isAgentCaller: () => false,
 }));
 vi.mock("@agent-native/core/application-state", () => ({
   writeAppState: async () => undefined,
 }));
 vi.mock("@agent-native/core/file-upload", () => ({
   uploadFile: (...args: unknown[]) => mocks.uploadFile(...(args as [])),
+}));
+vi.mock("../server/lib/recording-media-lifecycle.js", () => ({
+  withRecordingMediaProduction: mocks.produce,
 }));
 vi.mock("../server/lib/recordings.js", () => ({
   getCurrentOwnerEmail: () => "owner@example.com",
@@ -74,6 +73,7 @@ function run(args: Record<string, unknown> = {}) {
 beforeEach(() => {
   mocks.rows = [];
   mocks.uploadFile.mockClear();
+  mocks.produce.mockClear();
   mocks.getDefaultRecordingVisibility.mockClear();
 });
 
@@ -82,6 +82,15 @@ describe("create-screenshot", () => {
     const result = await run();
     expect(result.imageUrl).toMatch(/^\/api\/thumbnail\//);
     expect(JSON.stringify(result)).not.toContain("store.example");
+    expect(mocks.produce).toHaveBeenCalledWith(
+      {
+        recordingId: "id-1",
+        ownerEmail: "owner@example.com",
+        recordAsset: false,
+        newRecording: true,
+      },
+      expect.any(Function),
+    );
   });
 
   it("passes explicit visibility to the resolver", async () => {

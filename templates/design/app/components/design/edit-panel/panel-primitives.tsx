@@ -1,17 +1,21 @@
-import { parseCssColor, withCssColorOpacity } from "@shared/color-utils";
-import { Children, useEffect, useRef, useState, type ReactNode } from "react";
-
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { ColorSwatch } from "@agent-native/toolkit/ui/base-ui/color-swatch";
+import { DesignPropertySection } from "@agent-native/toolkit/ui/base-ui/design-property-inspector";
+import { Input } from "@agent-native/toolkit/ui/base-ui/input";
+import {
+  InspectorGrid,
+  InspectorSelectPopup,
+} from "@agent-native/toolkit/ui/base-ui/inspector";
 import {
   Select,
-  SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Slider } from "@/components/ui/slider";
+} from "@agent-native/toolkit/ui/base-ui/select";
+import { Slider } from "@agent-native/toolkit/ui/base-ui/slider";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import { parseCssColor, withCssColorOpacity } from "@shared/color-utils";
+import { Children, useEffect, useRef, useState, type ReactNode } from "react";
 
 import type { StyleChangeMeta } from "../EditPanel";
 import {
@@ -21,14 +25,14 @@ import {
   type ImageFillValue,
 } from "../inspector";
 import type { DesignColorContrast } from "../inspector/color-picker-contrast";
-import { FillFieldReadingText } from "../inspector/color-picker-fill-field";
 import {
   tokenVarCss,
   type DesignColorToken,
 } from "../inspector/color-picker-tokens";
 import type { DesignPaintType } from "../inspector/DesignColorPicker";
 import { readFillField } from "../inspector/fill-field-reading";
-import type { GlslShaderPanelContext } from "../inspector/GlslShaderPanel";
+import { PaintField } from "../inspector/PaintField";
+import type { ShaderEditorContext } from "../shader-source-coordination";
 import { useDesignColorTokenSource } from "./design-color-tokens";
 import {
   buildGradientLayer,
@@ -42,11 +46,6 @@ import {
   solidToGradientPatch,
   splitCssLayers,
 } from "./fill-gradient-helpers";
-import {
-  InspectorActionRail,
-  InspectorGrid,
-  InspectorGridCell,
-} from "./inspector-grid";
 import { colorHasVisibleAlpha, cssColorOrFallback } from "./position-helpers";
 import { isMixedValue, MIXED_VALUE } from "./selection-helpers";
 
@@ -125,11 +124,9 @@ export function PropInput({
   };
 
   return (
-    <InspectorGrid>
-      <InspectorGridCell span={10} className="flex items-center">
-        <FieldLabel>{label}</FieldLabel>
-      </InspectorGridCell>
-      <InspectorGridCell span={18}>
+    <InspectorGrid className="items-center">
+      <FieldLabel>{label}</FieldLabel>
+      <div className="col-span-2 min-w-0">
         <Input
           type={type}
           value={draft}
@@ -169,9 +166,9 @@ export function PropInput({
             }
           }}
           placeholder={placeholder}
-          className="h-6 w-full min-w-0 rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px] shadow-none focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)] md:!text-[11px]"
+          className="w-full min-w-0"
         />
-      </InspectorGridCell>
+      </div>
     </InspectorGrid>
   );
 }
@@ -197,11 +194,9 @@ export function ColorInput({
   singlePaint = false,
   allowDesignHistoryHotkeys = false,
   onChangeCancel,
-  documentColors,
   supportedPaintTypes,
   pickerKey,
-  glslShaderContext,
-  fillShader,
+  shaderContext,
   authoredValue,
   bindTokens = false,
   boundToken,
@@ -248,13 +243,10 @@ export function ColorInput({
   singlePaint?: boolean;
   allowDesignHistoryHotkeys?: boolean;
   onChangeCancel?: (value: string) => void;
-  documentColors?: string[];
   supportedPaintTypes?: DesignPaintType[];
   pickerKey?: string;
+  shaderContext?: ShaderEditorContext;
   disabled?: boolean;
-  glslShaderContext?: GlslShaderPanelContext;
-  /** The shader painted as this fill: the picker opens on its controls. */
-  fillShader?: { name: string } | null;
   /** The color as written in the design, for the field to read as written. */
   authoredValue?: string;
   /** Offers the design's color tokens in the picker's Libraries pane; picking one writes `var(--token)`. */
@@ -470,11 +462,9 @@ export function ColorInput({
       ? selectedGradient
         ? selectedGradient.type
         : "image"
-      : fillShader
-        ? "shader"
-        : colorHasVisibleAlpha(draft || value)
-          ? "solid"
-          : "none";
+      : colorHasVisibleAlpha(draft || value)
+        ? "solid"
+        : "none";
   const pickerValue = singlePaint
     ? singlePaintGradient
       ? value
@@ -621,16 +611,29 @@ export function ColorInput({
 
   if (isMixedValue(value)) {
     return (
-      <button
-        type="button"
-        className="flex h-6 w-full items-center rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 text-left !text-[11px] text-muted-foreground"
-        onClick={() => onChange("#000000")}
-      >
-        <FillFieldReadingText
-          reading={readFillField({ paint: "solid", value, mixed: true })}
-          mixedLabel={MIXED_VALUE}
-        />
-      </button>
+      <PaintField
+        reading={readFillField({ paint: "solid", value, mixed: true })}
+        swatch={<ColorSwatch size="sm" aria-hidden value="transparent" />}
+        swatchTrigger={({ ariaLabel, children }) => (
+          <IconButton
+            type="button"
+            variant="ghost"
+            color="gray"
+            size="sm"
+            aria-label={ariaLabel}
+            // guard:allow-raw-color — a mixed paint resets to concrete black.
+            onClick={() => onChange("#000000")}
+          >
+            {children}
+          </IconButton>
+        )}
+        opacity={null}
+        alpha={1}
+        ariaLabel={label}
+        hexLabel={label}
+        opacityLabel={label}
+        mixedLabel={MIXED_VALUE}
+      />
     );
   }
 
@@ -670,11 +673,9 @@ export function ColorInput({
       onPaintTypeChange={handlePaintTypeChange}
       gradientType={activeGradient?.type}
       onGradientTypeChange={handleGradientTypeChange}
-      documentColors={documentColors}
       supportedPaintTypes={supportedPaintTypes}
-      glslShaderContext={glslShaderContext}
+      shaderContext={shaderContext}
       authoredValue={authoredValue}
-      paintLabel={fillShader?.name}
       tokens={bindTokens ? tokenSource?.tokens : undefined}
       onRequestTokens={bindTokens ? tokenSource?.request : undefined}
       onPickToken={bindTokens && tokenSource ? bindToken : undefined}
@@ -698,31 +699,29 @@ export function PropSelect({
   options: { value: string; label: string }[];
 }) {
   return (
-    <InspectorGrid>
-      <InspectorGridCell span={10} className="flex items-center">
-        <FieldLabel>{label}</FieldLabel>
-      </InspectorGridCell>
-      <InspectorGridCell span={18}>
-        <Select value={value} onValueChange={onChange}>
-          <SelectTrigger
-            aria-label={label}
-            className="h-6 w-full min-w-0 rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px] shadow-none focus:ring-1 focus:ring-[var(--design-editor-accent-color)]"
-          >
+    <InspectorGrid className="items-center">
+      <FieldLabel>{label}</FieldLabel>
+      <div className="col-span-2 min-w-0">
+        <Select
+          value={value}
+          items={options}
+          onValueChange={(next) => {
+            if (next !== null) onChange(next);
+          }}
+          aria-label={label}
+        >
+          <SelectTrigger className="w-full min-w-0">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
+          <InspectorSelectPopup>
             {options.map((opt) => (
-              <SelectItem
-                key={opt.value}
-                value={opt.value}
-                className="!text-[11px]"
-              >
+              <SelectItem key={opt.value} value={opt.value}>
                 {opt.label}
               </SelectItem>
             ))}
-          </SelectContent>
+          </InspectorSelectPopup>
         </Select>
-      </InspectorGridCell>
+      </div>
     </InspectorGrid>
   );
 }
@@ -745,128 +744,65 @@ export function PropSlider({
   unit?: string;
 }) {
   return (
-    <InspectorGrid>
-      <InspectorGridCell span={10} className="flex items-center">
-        <FieldLabel>{label}</FieldLabel>
-      </InspectorGridCell>
-      <InspectorGridCell span={14} className="flex items-center">
+    <InspectorGrid className="items-center">
+      <FieldLabel>{label}</FieldLabel>
+      <div className="flex min-w-0 items-center">
         <Slider
-          value={[value]}
-          onValueChange={([v]) => onChange(v)}
+          thumbLabel={label}
+          value={value}
+          onValueChange={(next) => onChange(next)}
           min={min}
           max={max}
           step={step}
           className="w-full"
         />
-      </InspectorGridCell>
-      <InspectorGridCell span={4} className="flex items-center justify-center">
-        <span className="text-right !text-[11px] tabular-nums text-muted-foreground">
-          {value}
-          {unit}
-        </span>
-      </InspectorGridCell>
+      </div>
+      <span className="type-label text-right tabular-nums text-fg-muted">
+        {value}
+        {unit}
+      </span>
     </InspectorGrid>
   );
 }
-
-export {
-  INSPECTOR_GRID_COLUMNS,
-  INSPECTOR_GRID_ACTION_GUTTER_SPAN,
-  INSPECTOR_GRID_ACTION_PAIR_SPAN,
-  INSPECTOR_GRID_ACTION_SPAN,
-  INSPECTOR_GRID_MOTION_ACTION_SPAN,
-  INSPECTOR_GRID_MOTION_COMPACT_FIELD_SPAN,
-  INSPECTOR_GRID_MOTION_FIELD_SPAN,
-  INSPECTOR_GRID_MOTION_GUTTER_SPAN,
-  INSPECTOR_GRID_PAIR_GUTTER_SPAN,
-  INSPECTOR_GRID_PAIR_SPAN,
-  INSPECTOR_GRID_ROW_PX,
-  INSPECTOR_GRID_UNIT_PX,
-  InspectorActionPairGrid,
-  InspectorActionRail,
-  InspectorGrid,
-  InspectorGridCell,
-} from "./inspector-grid";
 
 export function PanelSection({
   title,
   actions,
   children,
-  onEmptyTitleClick,
-  emptyTitleActionLabel,
 }: {
   title: string;
   actions?: ReactNode;
   children?: ReactNode;
-  onEmptyTitleClick?: () => void;
-  emptyTitleActionLabel?: string;
 }) {
   const hasContent = Children.toArray(children).length > 0;
-  const heading = (
-    <h3
-      aria-label={title}
-      className="design-sidebar-section-title min-w-0 flex-1 truncate text-foreground"
-    >
-      {onEmptyTitleClick && !hasContent ? (
-        <Button
-          type="button"
-          variant="ghost"
-          aria-label={emptyTitleActionLabel ?? title}
-          className="design-sidebar-section-title h-full w-full min-w-0 justify-start rounded-none bg-transparent p-0 text-left text-inherit shadow-none hover:bg-transparent"
-          onClick={onEmptyTitleClick}
-        >
-          {title}
-        </Button>
-      ) : (
-        title
-      )}
-    </h3>
-  );
-
   return (
-    <section
+    <DesignPropertySection
       data-design-inspector-section
-      className="design-sidebar-section shrink-0"
+      titleLabel={title}
+      title={title}
+      actions={
+        actions ? (
+          <div className="flex items-center gap-1">{actions}</div>
+        ) : undefined
+      }
     >
-      <div data-design-inspector-section-header className="px-2">
-        <InspectorGrid
-          className="min-h-[var(--design-section-height)] items-center"
-          layout={actions ? "header-actions" : "columns"}
-        >
-          <InspectorGridCell span={actions ? 20 : 28}>
-            <div className="flex min-w-0 items-center">{heading}</div>
-          </InspectorGridCell>
-          {actions ? (
-            <InspectorGridCell span={8}>
-              <InspectorActionRail>{actions}</InspectorActionRail>
-            </InspectorGridCell>
-          ) : null}
-        </InspectorGrid>
-      </div>
-      {hasContent ? (
-        <div
-          data-design-inspector-section-content
-          className="design-sidebar-control-text design-sidebar-section-content"
-        >
-          {children}
-        </div>
-      ) : null}
-    </section>
+      {hasContent ? children : null}
+    </DesignPropertySection>
   );
 }
 
 export function FieldLabel({ children }: { children: ReactNode }) {
   return (
-    <Label className="design-sidebar-field-label min-w-0 truncate text-muted-foreground">
+    <Text as="span" textStyle="body-small" color="gray" truncate>
       {children}
-    </Label>
+    </Text>
   );
 }
 
 export function SubsectionLabel({ children }: { children: ReactNode }) {
   return (
-    <p className="design-sidebar-field-label text-muted-foreground">
+    <Text as="p" textStyle="body-small" color="gray">
       {children}
-    </p>
+    </Text>
   );
 }

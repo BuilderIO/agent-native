@@ -1,10 +1,14 @@
 import { agentNativePath } from "@agent-native/core/client/api-path";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { type CodeLayerNode, type CodeLayerTreeNode } from "@shared/code-layer";
 import type { InteractionState } from "@shared/interaction-states";
 import { isRunningAppSourceType } from "@shared/source-mode";
-import { useState, useCallback, useRef, useMemo } from "react";
-import { toast } from "sonner";
+import { useState, useCallback, useEffect, useRef, useMemo } from "react";
 
+import {
+  parseSolidFillLayer,
+  splitCssLayers,
+} from "@/components/design/edit-panel/fill-gradient-helpers";
 import { type LayersPanelMoveIntent } from "@/components/design/LayersPanel";
 import {
   getInitialFrameGeometry,
@@ -26,13 +30,19 @@ import type {
 
 import {
   bridgeSourceIdForCodeLayerNode,
+  canonicalElementInfoForCodeLayerNode,
   elementInfoFromCodeLayerNode,
   findCodeLayerSiblingOrder,
+  hasSettledPortableStyles,
   preferredCodeLayerSelector,
 } from "../code-layer-state";
 import { runCanMoveLayer } from "../commands/can-move-layer";
 import { runLayerMarqueeSelectionChange } from "../commands/layer-marquee-selection-change";
 import { runLayerMove } from "../commands/layer-move";
+import {
+  canMoveLayersToPage,
+  moveLayersToPage,
+} from "../commands/layer-move-to-page";
 import { runLayerMoveToScreen } from "../commands/layer-move-to-screen";
 import { runLayerRename } from "../commands/layer-rename";
 import { runLayerSelectionChange } from "../commands/layer-selection-change";
@@ -43,13 +53,19 @@ import {
   cloneCanvasFrameGeometry,
   getCanvasFrameGeometry,
 } from "../design-data-geometry-utils";
+import { LOCALHOST_WRITE_EXTENSIONS } from "../editor-constants";
 import {
   buildSignInHrefForDesignIntent,
   samePlainData,
 } from "../editor-helpers";
 import { getLocalhostRouteSourceFile } from "../editor-state";
 import { getBodyInlineStyles } from "../html-layer-positioning";
-import { deriveStatePreviewTarget } from "../pending-edits";
+import { isRunningAppScreen } from "../interact-capture-frames";
+import { hasScopedLayerState } from "../layer-state-scope";
+import {
+  deriveStatePreviewTarget,
+  resolveOverviewScreenSourceType,
+} from "../pending-edits";
 import {
   measurePositionCoordinateContext,
   positionCoordinateRenderOffsetForWindow,
@@ -72,8 +88,12 @@ import type { EditorHistory } from "./use-editor-history";
 import type { EditorLayerModels } from "./use-editor-layer-models";
 import type { EditorLayoutAndStructure } from "./use-editor-layout-and-structure";
 import type { EditorLiveEditsAndPresence } from "./use-editor-live-edits-and-presence";
+import type { EditorModes } from "./use-editor-modes";
 import type { EditorSelectionAndStyles } from "./use-editor-selection-and-styles";
 import type { EditorToolsAndVectors } from "./use-editor-tools-and-vectors";
+import { useInteractBatch } from "./use-interact-batch";
+import { useInteractCapture } from "./use-interact-capture";
+import { usePickedSourceAnchor } from "./use-picked-source-anchor";
 
 function readRenderedLayerInfo(
   owner: {
@@ -143,6 +163,7 @@ function readRenderedLayerInfo(
               parentLayout: {
                 ...base.parentLayout,
                 display: parentComputed.display,
+                direction: parentComputed.direction,
               },
             }
           : {}),
@@ -172,7 +193,9 @@ export function useEditorLayerActions({
   editorLayoutAndStructure,
   editorEditCommands,
   editorLayerModels,
+  editorModes,
 }: {
+  editorModes: EditorModes;
   editorCore: EditorCore;
   editorHistory: EditorHistory;
   editorGenerationAndAccess: EditorGenerationAndAccess;
@@ -193,6 +216,7 @@ export function useEditorLayerActions({
     id,
     isSignedIn,
     queryClient,
+    mode,
     setMode,
     setActiveTool,
     viewMode,
@@ -215,6 +239,7 @@ export function useEditorLayerActions({
     setSelectedLayerIdsState,
     renderedElementInfoByLayerKeyRef,
     renderedElementInfoRevisionRef,
+    setRenderedElementInfoVersion,
     rehydrateRenderedElementInfoRef,
     codeLayerOwnerByNodeIdRef,
     overviewSelectedScreenIds,
@@ -238,16 +263,18 @@ export function useEditorLayerActions({
   } = editorHistory;
   const {
     lastMarqueeSelectionSignatureRef,
-    recordSelectionHistoryAroundChange,
-    recordMarqueeSelectionHistoryAroundChange,
+    applySelectionChange,
+    applyMarqueeSelectionChange,
     design,
     canEditDesign,
+    canCommentDesign,
     canEditLiveScreens,
     renameScreenMutation,
   } = editorGenerationAndAccess;
   const {
     serverFiles,
     files,
+    overviewFiles,
     liveScreenSnapshotsById,
     runtimeLayerSnapshotsById,
     designSourceType,
@@ -256,6 +283,7 @@ export function useEditorLayerActions({
     boardFileIdRef,
     overviewScreens,
     updateLiveScreenSnapshotContent,
+    handleScreenRuntimeLayerSnapshot,
   } = editorFilesAndSaving;
   const {
     handleGeometryCommit,
@@ -280,7 +308,6 @@ export function useEditorLayerActions({
     liveScreenIds,
     canEditLiveScreen,
     syncLiveScreenSnapshotPreview,
-    remapMotionTracksForClone,
   } = editorLiveEditsAndPresence;
   const { contentHistorySelectionAfterRef, applyFileContentUpdate } =
     editorContentAndComponents;
@@ -294,23 +321,21 @@ export function useEditorLayerActions({
     applyLinkedComponentEdit,
     getFreshActiveContent,
     handleStyleChange,
+    canvasContextMenuRef,
   } = editorSelectionAndStyles;
   const {
-    handleCopySelection,
-    handleDuplicateSelection,
-    handleDeleteSelection,
-  } = editorClipboard;
-  const { setRuntimeStructureDeleteRequest, getActiveFileSelectedNodeIds } =
-    editorLayoutAndStructure;
+    setRuntimeStructureDeleteRequest,
+    getActiveFileSelectedNodeIds,
+    viewSettings,
+    showComments,
+  } = editorLayoutAndStructure;
   const {
     setRuntimeStructureMoveRequest,
     runtimeStructureMoveRevisionRef,
     setRuntimeLayerRenameRequest,
-    handleFlipHorizontal,
-    handleFlipVertical,
-    changeSelectedZIndex,
   } = editorEditCommands;
   const {
+    codeLayerModelsByFile,
     codeLayerOwnerByNodeId,
     effectiveCodeLayerState,
     visualScreenFileIds,
@@ -416,19 +441,6 @@ export function useEditorLayerActions({
     selectedElementLayerId ??
     activeFile?.id ??
     "";
-  const selectedElementFullViewScreenId =
-    viewMode === "overview" && selectedElement
-      ? selectedElementLayerId
-        ? (codeLayerOwnerByNodeId.get(selectedElementLayerId)?.fileId ??
-          activeFileId)
-        : activeFileId
-      : null;
-  const fullViewScreenIds = useMemo(
-    () =>
-      selectedElementFullViewScreenId ? [selectedElementFullViewScreenId] : [],
-    [selectedElementFullViewScreenId],
-  );
-
   const singleSelectedOverviewScreenId =
     viewMode === "overview" &&
     !selectedElement &&
@@ -482,10 +494,17 @@ export function useEditorLayerActions({
   const inScreenBackgroundImage =
     selectedElement?.inlineStyles?.backgroundImage ??
     selectedElement?.computedStyles.backgroundImage;
+  const inScreenBackgroundLayers = splitCssLayers(
+    inScreenBackgroundImage ?? "",
+  );
+  const onlyBackgroundLayer =
+    inScreenBackgroundLayers.length === 1 ? inScreenBackgroundLayers[0] : null;
+  // The handles rewrite the whole value as one gradient; a solid layer is stored as a linear-gradient too.
   const inScreenGradientEditCssValue =
     inScreenGradientEditNodeId &&
-    inScreenBackgroundImage?.trim().startsWith("linear-gradient(")
-      ? inScreenBackgroundImage
+    onlyBackgroundLayer?.startsWith("linear-gradient(") &&
+    !parseSolidFillLayer(onlyBackgroundLayer)
+      ? onlyBackgroundLayer
       : null;
   const inScreenGradientEditTarget = useMemo<{
     screenId: string;
@@ -591,6 +610,14 @@ export function useEditorLayerActions({
   const activeLayerHidden = Boolean(
     activeLayerId && effectiveCodeLayerState.hiddenIds.has(activeLayerId),
   );
+  const selectionHasDirectLayerState = (
+    stateIds: ReadonlySet<string>,
+    enabled: boolean,
+  ) =>
+    selectedLayerIds.some((layerId) => {
+      const screenId = codeLayerOwnerByNodeId.get(layerId)?.fileId ?? layerId;
+      return hasScopedLayerState(stateIds, screenId, layerId) === enabled;
+    });
 
   const activeScreenIsLocalSource =
     Boolean(activeFile) && activeOverviewScreen?.sourceType === "localhost";
@@ -602,10 +629,6 @@ export function useEditorLayerActions({
     : undefined;
 
   const [addLocalhostScreenOpen, setAddLocalhostScreenOpen] = useState(false);
-  const handleOpenAddLocalhostScreen = useCallback(
-    () => setAddLocalhostScreenOpen(true),
-    [],
-  );
   const addLocalhostScreenFallbackPaths = useMemo(() => {
     const paths = new Set<string>();
     for (const screen of overviewScreens) {
@@ -648,16 +671,24 @@ export function useEditorLayerActions({
     activeScreenRouteSourceFile,
     activeOverviewScreen?.url,
   ]);
+  const activeLocalhostWriteExtension = (
+    activeLocalhostRelPath?.match(/\.[^.]+$/)?.[0] ?? ""
+  ).toLowerCase();
+  const activeLocalhostWritablePath = LOCALHOST_WRITE_EXTENSIONS.has(
+    activeLocalhostWriteExtension,
+  )
+    ? activeLocalhostRelPath
+    : undefined;
   const activeLocalhostSourceSnapshot = activeFile?.id
     ? liveScreenSnapshotsById[activeFile.id]
     : undefined;
   const currentLocalhostPreviewUrl = activeOverviewScreen?.url;
-  const activeLocalhostSourceSnapshotHtml =
-    activeLocalhostSourceSnapshot &&
+  const activeLocalhostWriteSnapshot =
     currentLocalhostPreviewUrl &&
-    activeLocalhostSourceSnapshot.url === currentLocalhostPreviewUrl
-      ? activeLocalhostSourceSnapshot.html
+    activeLocalhostSourceSnapshot?.url === currentLocalhostPreviewUrl
+      ? activeLocalhostSourceSnapshot
       : undefined;
+  const activeLocalhostSourceSnapshotHtml = activeLocalhostWriteSnapshot?.html;
 
   const fileIdSet = new Set(files.map((f) => f.id));
   const selectedDomLayerIds = selectedLayerIds.filter(
@@ -749,8 +780,9 @@ export function useEditorLayerActions({
   );
 
   const handleLayerMoveToScreen = useCallback(
-    (intent: LayersPanelMoveIntent, targetFileId: string) =>
-      runLayerMoveToScreen(
+    (intent: LayersPanelMoveIntent, targetFileId: string) => {
+      if (!activeFile) return;
+      return runLayerMoveToScreen(
         {
           activeBreakpointWidthState,
           activeFileId,
@@ -781,7 +813,8 @@ export function useEditorLayerActions({
         },
         intent,
         targetFileId,
-      ),
+      );
+    },
     [
       activeFileId,
       overviewSelectedScreenIds,
@@ -802,8 +835,9 @@ export function useEditorLayerActions({
   );
 
   const handleLayerMove = useCallback(
-    (intent: LayersPanelMoveIntent) =>
-      runLayerMove(
+    (intent: LayersPanelMoveIntent) => {
+      if (!activeFile) return;
+      return runLayerMove(
         {
           activeBreakpointWidthState,
           activeFileId,
@@ -827,7 +861,6 @@ export function useEditorLayerActions({
           handleScreenLayerMove,
           recordContentHistoryEntry,
           recordLocalContentHistoryEntry,
-          remapMotionTracksForClone,
           runtimeLayerSnapshotsById,
           runtimeStructureInsertRevisionRef,
           runtimeStructureMoveRevisionRef,
@@ -843,7 +876,8 @@ export function useEditorLayerActions({
           visualScreenFileIds,
         },
         intent,
-      ),
+      );
+    },
     [
       activeFileId,
       overviewSelectedScreenIds,
@@ -864,7 +898,6 @@ export function useEditorLayerActions({
       handleScreenLayerMove,
       recordContentHistoryEntry,
       recordLocalContentHistoryEntry,
-      remapMotionTracksForClone,
       runtimeLayerSnapshotsById,
       sendRuntimeLayerMoveSemanticHandoff,
       applyLinkedComponentEdit,
@@ -975,6 +1008,7 @@ export function useEditorLayerActions({
               measured.positionContainingBlockOrigin,
             positionContainingBlockTransform:
               measured.positionContainingBlockTransform,
+            svgShapeOffset: measured.svgShapeOffset,
             relativeContainingBlockDirection:
               measured.relativeContainingBlockDirection,
             computedStyles: {
@@ -1026,14 +1060,69 @@ export function useEditorLayerActions({
           ),
         screenId: owner.fileId,
         selector: preferredCodeLayerSelector(owner.node),
+        share: true,
       }).then((measured) => {
         if (!measured) return;
         cache(layerId, owner, measured);
       });
     }
   }, []);
-  rehydrateRenderedElementInfoRef.current = () =>
+  const measureMultiSelectionLayers = useCallback((ids: string[]) => {
+    if (ids.length < 2) return;
+    const renderedRevision = renderedElementInfoRevisionRef.current;
+    const breakpointWidth = activeBreakpointWidthStateRef.current;
+    const currentBoardFileId = boardFileIdRef.current;
+    const measurements = ids.flatMap((layerId) => {
+      const owner = codeLayerOwnerByNodeIdRef.current.get(layerId);
+      if (!owner) return [];
+      const layerKey = `${owner.fileId}:${owner.node.id}`;
+      const cached = renderedElementInfoByLayerKeyRef.current.get(layerKey);
+      if (hasSettledPortableStyles(cached ?? null)) return [];
+      return [
+        requestSelectionMeasurement({
+          targetWindows: () =>
+            designPreviewWindowsForScreen(
+              owner.fileId,
+              breakpointWidth,
+              currentBoardFileId,
+            ),
+          screenId: owner.fileId,
+          selector: preferredCodeLayerSelector(owner.node),
+          share: true,
+        }).then((measured) => {
+          if (
+            !measured ||
+            renderedElementInfoRevisionRef.current !== renderedRevision ||
+            codeLayerOwnerByNodeIdRef.current.get(layerId)?.node !== owner.node
+          ) {
+            return false;
+          }
+          renderedElementInfoByLayerKeyRef.current.set(
+            layerKey,
+            canonicalElementInfoForCodeLayerNode(
+              measured,
+              owner.node,
+              owner.fileId,
+            ),
+          );
+          return true;
+        }),
+      ];
+    });
+    if (measurements.length === 0) return;
+    void Promise.all(measurements).then((stored) => {
+      if (stored.includes(true)) {
+        setRenderedElementInfoVersion((version) => version + 1);
+      }
+    });
+  }, []);
+  useEffect(() => {
+    measureMultiSelectionLayers(selectedLayerIdsState);
+  }, [measureMultiSelectionLayers, selectedLayerIdsState]);
+  rehydrateRenderedElementInfoRef.current = () => {
     hydrateRenderedLayerInfoForIds(selectedLayerIdsStateRef.current);
+    measureMultiSelectionLayers(selectedLayerIdsStateRef.current);
+  };
 
   const handleLayerSelectionChange = useCallback(
     (
@@ -1043,12 +1132,13 @@ export function useEditorLayerActions({
         currentSelectedIds?: string[];
         id: string;
         range: boolean;
+        preserveMode?: boolean;
       },
     ) => {
       if (!sameStringIds(selectedLayerIdsStateRef.current, ids)) {
         selectionRevisionRef.current += 1;
       }
-      recordSelectionHistoryAroundChange(() => {
+      applySelectionChange(() => {
         explicitOverviewScreenSelectionRef.current = [];
         const effectiveIds = runLayerSelectionChange(
           {
@@ -1057,7 +1147,7 @@ export function useEditorLayerActions({
             clearPendingOverviewLayerSelectionTimer,
             codeLayerOwnerByNodeId,
             effectiveCodeLayerState,
-            files,
+            files: overviewFiles,
             getScreenContent,
             overviewSelectedScreenIds,
             pendingOverviewLayerSelectionRef,
@@ -1088,10 +1178,11 @@ export function useEditorLayerActions({
       codeLayerOwnerByNodeId,
       effectiveCodeLayerState,
       files,
+      overviewFiles,
       getScreenContent,
       activeBreakpointWidthStateRef,
       overviewSelectedScreenIds,
-      recordSelectionHistoryAroundChange,
+      applySelectionChange,
       selectedElement,
       layerSelectionHydrationRevisionRef,
       hydrateRenderedLayerInfoForIds,
@@ -1109,19 +1200,19 @@ export function useEditorLayerActions({
       } = {},
     ) => {
       if (!intent.cancelled) selectionRevisionRef.current += 1;
-      recordMarqueeSelectionHistoryAroundChange(() => {
+      applyMarqueeSelectionChange((before) => {
         if (
           !intent.cancelled &&
           (intent.source !== "marquee" || options.clearExplicitScreenSelection)
         ) {
           explicitOverviewScreenSelectionRef.current = [];
         }
-        if (!intent.cancelled && options.clearExplicitScreenIds?.length) {
+        if (!intent.cancelled && options.clearExplicitScreenIds) {
           const clearedScreenIds = new Set(options.clearExplicitScreenIds);
-          explicitOverviewScreenSelectionRef.current =
-            explicitOverviewScreenSelectionRef.current.filter(
-              (screenId) => !clearedScreenIds.has(screenId),
-            );
+          explicitOverviewScreenSelectionRef.current = (
+            before?.explicitOverviewScreenIds ??
+            explicitOverviewScreenSelectionRef.current
+          ).filter((screenId) => !clearedScreenIds.has(screenId));
         }
         if (
           !intent.cancelled &&
@@ -1164,13 +1255,14 @@ export function useEditorLayerActions({
           },
           selection,
           intent,
+          before ?? undefined,
         );
       }, intent);
     },
     [
       clearPendingOverviewLayerSelectionTimer,
       getCodeLayerProjectionForScreen,
-      recordMarqueeSelectionHistoryAroundChange,
+      applyMarqueeSelectionChange,
     ],
   );
 
@@ -1227,6 +1319,8 @@ export function useEditorLayerActions({
           range: Boolean(intent?.range || intent?.shiftKey),
           source: "marquee",
           final: intent?.final === true,
+          cancelled: intent?.cancelled === true,
+          restoreHostSelection: intent?.restoreHostSelection === true,
           shiftKey: Boolean(intent?.shiftKey),
           metaKey: Boolean(intent?.metaKey),
           ctrlKey: Boolean(intent?.ctrlKey),
@@ -1240,7 +1334,9 @@ export function useEditorLayerActions({
             intent?.shiftKey &&
             intent.metaKey !== true &&
             intent.ctrlKey !== true
-              ? [screenId]
+              ? infos.length
+                ? [screenId]
+                : []
               : undefined,
         },
       );
@@ -1259,6 +1355,7 @@ export function useEditorLayerActions({
 
   const handleLayerRename = useCallback(
     (layerId: string, name: string) => {
+      if (!activeFile) return;
       const owner = codeLayerOwnerByNodeId.get(layerId);
       if (owner && canEditLiveScreen(owner.fileId) && !canEditDesign) {
         runtimeLayerRenameRevisionRef.current += 1;
@@ -1281,6 +1378,7 @@ export function useEditorLayerActions({
           codeLayerOwnerByNodeId,
           designSourceType,
           files,
+          screenFiles: overviewFiles,
           getFreshActiveContent,
           getScreenContent,
           id,
@@ -1307,6 +1405,7 @@ export function useEditorLayerActions({
       getScreenContent,
       id,
       liveScreenSnapshotsById,
+      overviewFiles,
       overviewScreens,
       queryClient,
       renameScreenMutation,
@@ -1319,8 +1418,9 @@ export function useEditorLayerActions({
   );
 
   const handleToggleLayerLocked = useCallback(
-    (layerId: string, locked: boolean) =>
-      runToggleLayerLocked(
+    (layerId: string, locked: boolean) => {
+      if (!activeFile) return;
+      return runToggleLayerLocked(
         {
           activeFile,
           applyFileContentUpdate,
@@ -1330,7 +1430,7 @@ export function useEditorLayerActions({
           codeLayerOwnerByNodeId,
           designSourceType,
           files,
-          getFreshActiveContent,
+          getScreenContent,
           liveScreenSnapshotsById,
           lockedLayerIds,
           overviewScreens,
@@ -1341,7 +1441,8 @@ export function useEditorLayerActions({
         },
         layerId,
         locked,
-      ),
+      );
+    },
     [
       activeFile?.id,
       applyLayerStatePreview,
@@ -1351,7 +1452,7 @@ export function useEditorLayerActions({
       codeLayerOwnerByNodeId,
       designSourceType,
       files,
-      getFreshActiveContent,
+      getScreenContent,
       liveScreenSnapshotsById,
       lockedLayerIds,
       overviewScreens,
@@ -1363,8 +1464,9 @@ export function useEditorLayerActions({
   );
 
   const handleToggleLayerHidden = useCallback(
-    (layerId: string, hidden: boolean) =>
-      runToggleLayerHidden(
+    (layerId: string, hidden: boolean) => {
+      if (!activeFile) return;
+      return runToggleLayerHidden(
         {
           activeFile,
           applyFileContentUpdate,
@@ -1374,7 +1476,7 @@ export function useEditorLayerActions({
           codeLayerOwnerByNodeId,
           designSourceType,
           files,
-          getFreshActiveContent,
+          getScreenContent,
           hiddenLayerIds,
           liveScreenSnapshotsById,
           overviewScreens,
@@ -1385,7 +1487,8 @@ export function useEditorLayerActions({
         },
         layerId,
         hidden,
-      ),
+      );
+    },
     [
       activeFile?.id,
       applyLayerStatePreview,
@@ -1395,7 +1498,7 @@ export function useEditorLayerActions({
       codeLayerOwnerByNodeId,
       designSourceType,
       files,
-      getFreshActiveContent,
+      getScreenContent,
       hiddenLayerIds,
       liveScreenSnapshotsById,
       overviewScreens,
@@ -1418,18 +1521,86 @@ export function useEditorLayerActions({
         if (ownerFileId) url.searchParams.set("screen", ownerFileId);
       }
       if (!navigator.clipboard) {
-        toast.error(t("review.copyLinkFailed"));
+        toast.add({ type: "error", title: t("review.copyLinkFailed") });
         return;
       }
       navigator.clipboard
         .writeText(url.toString())
-        .then(() => toast.success(t("review.linkCopied")))
-        .catch(() => toast.error(t("review.copyLinkFailed")));
+        .then(() =>
+          toast.add({ type: "success", title: t("review.linkCopied") }),
+        )
+        .catch(() =>
+          toast.add({ type: "error", title: t("review.copyLinkFailed") }),
+        );
     },
     [codeLayerOwnerByNodeId, files, t],
   );
 
+  const pageMoveArgs = {
+    canEditDesign,
+    designSourceType,
+    boardFileId,
+    codeLayerOwnerByNodeId,
+    effectiveCodeLayerState,
+    liveScreenIds,
+    lockedLayerIds,
+    visualScreenFileIds,
+  };
+  const movingToPage = useRef(false);
+  const { currentPageId, selectPage } = editorGenerationAndAccess;
+  const canDropLayers = (ids: string[]) =>
+    Boolean(
+      id &&
+      currentPageId &&
+      !movingToPage.current &&
+      canMoveLayersToPage(pageMoveArgs, ids),
+    );
+  const handleMoveLayersToPage = async (ids: string[], pageId: string) => {
+    if (
+      !id ||
+      !currentPageId ||
+      pageId === currentPageId ||
+      !canDropLayers(ids)
+    )
+      return;
+    movingToPage.current = true;
+    try {
+      await moveLayersToPage(
+        {
+          ...pageMoveArgs,
+          designId: id,
+          sourcePageId: currentPageId,
+          pageId,
+          getScreenContent,
+          activeBreakpointWidthState,
+          ...(activeFileId ? { activeFileId } : {}),
+          overviewScreens,
+          flush: editorFilesAndSaving.flushPendingFileContentSavesForBackground,
+        },
+        ids,
+      );
+      await queryClient.invalidateQueries({
+        queryKey: ["action", "get-design"],
+      });
+      if (layerPanelHandlersRef.current.currentPageId === currentPageId) {
+        setSelectedLayerIdsState([]);
+        setOverviewSelectedScreenIds([]);
+        selectPage(pageId);
+      }
+    } catch (error) {
+      console.error("Moving layers to a page failed", error);
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+      });
+    } finally {
+      movingToPage.current = false;
+    }
+  };
   const layerPanelHandlers = {
+    currentPageId,
+    canMoveLayersToPage: canDropLayers,
+    onMoveLayersToPage: handleMoveLayersToPage,
     onRename: handleLayerRename,
     onToggleLocked: handleToggleLayerLocked,
     onToggleHidden: handleToggleLayerHidden,
@@ -1437,19 +1608,15 @@ export function useEditorLayerActions({
     onMoveLayer: handleLayerMove,
     canMoveLayer,
     onSelectionChange: handleLayerSelectionChange,
-    onCopyLayer: handleCopySelection,
-    onCopyLink: handleCopyLayerLink,
-    onDuplicateLayer: handleDuplicateSelection,
-    onDeleteLayer: handleDeleteSelection,
-    onReorderLayer: changeSelectedZIndex,
-    onFlipHorizontal: handleFlipHorizontal,
-    onFlipVertical: handleFlipVertical,
   };
   const layerPanelHandlersRef = useRef(layerPanelHandlers);
   layerPanelHandlersRef.current = layerPanelHandlers;
   const layerPanelCallbacks = useMemo(() => {
     const latest = () => layerPanelHandlersRef.current;
     return {
+      canMoveLayersToPage: (ids: string[]) => latest().canMoveLayersToPage(ids),
+      onMoveLayersToPage: (ids: string[], pageId: string) =>
+        void latest().onMoveLayersToPage(ids, pageId),
       onRename: (...args: Parameters<typeof handleLayerRename>) =>
         latest().onRename(...args),
       onToggleLocked: (...args: Parameters<typeof handleToggleLayerLocked>) =>
@@ -1465,18 +1632,11 @@ export function useEditorLayerActions({
       onSelectionChange: (
         ...args: Parameters<typeof handleLayerSelectionChange>
       ) => latest().onSelectionChange(...args),
-      onCopyLayer: () => latest().onCopyLayer(),
-      onCopyLink: (nodeId: string) => latest().onCopyLink(nodeId),
-      onDuplicateLayer: () => latest().onDuplicateLayer(),
-      onDeleteLayer: () => latest().onDeleteLayer(),
-      onReorderLayer: (
-        _ids: string[],
-        direction: Parameters<typeof changeSelectedZIndex>[0],
-      ) => latest().onReorderLayer(direction),
-      onFlipHorizontal: () => latest().onFlipHorizontal(),
-      onFlipVertical: () => latest().onFlipVertical(),
+      // Layer rows open the canvas menu so both offer the same commands.
+      onOpenContextMenu: (point: { clientX: number; clientY: number }) =>
+        canvasContextMenuRef.current?.openAt(point),
     };
-  }, []);
+  }, [canvasContextMenuRef]);
 
   const handleToggleHiddenForSelection = useCallback(() => {
     if (!canEditDesign && !canEditLiveScreens) return;
@@ -1514,8 +1674,73 @@ export function useEditorLayerActions({
     },
     [boardFileId, handleScreenElementMarqueeSelect],
   );
+  const interactCapture = useInteractCapture({
+    t,
+    designId: id,
+    interactActive: mode === "interact",
+    singleScreenView: viewMode === "single",
+    activeScreen: activeOverviewScreen
+      ? {
+          ...activeOverviewScreen,
+          sourceType: resolveOverviewScreenSourceType(
+            activeOverviewScreen,
+            designSourceType,
+          ),
+        }
+      : null,
+    canEditDesign,
+    canComment: canCommentDesign,
+    commentsHidden: viewSettings.commentsHidden,
+    showComments,
+    getFileModel: (fileId) =>
+      codeLayerModelsByFile.find((model) => model.fileId === fileId) ?? null,
+    selectLayer: (layerId) =>
+      handleLayerSelectionChange([layerId], {
+        additive: false,
+        id: layerId,
+        range: false,
+        preserveMode: true,
+      }),
+    setActiveFileId,
+    onRuntimeLayerSnapshot: handleScreenRuntimeLayerSnapshot,
+    showOnCanvas: editorModes.showScreenOnCanvas,
+    refreshFrame: editorModes.appFrameRefresh,
+  });
+  const interactBatchScreens = useMemo(
+    () =>
+      overviewScreens.map((screen) => ({
+        id: screen.id,
+        name: screen.title || screen.filename,
+        runningApp: isRunningAppScreen({
+          sourceType: resolveOverviewScreenSourceType(screen, designSourceType),
+        }),
+      })),
+    [designSourceType, overviewScreens],
+  );
+  const interactBatch = useInteractBatch({
+    t,
+    designId: id,
+    designTitle: design?.title,
+    interactActive: mode === "interact",
+    activeScreenId: activeOverviewScreen?.id ?? null,
+    pick: interactCapture.pick,
+    screens: interactBatchScreens,
+    startSelect: interactCapture.startSelecting,
+  });
+
+  const interactPickAnchor = usePickedSourceAnchor({
+    enabled: editorModes.interactLocationEnabled && mode === "interact",
+    screenId: interactCapture.pick?.fileId ?? null,
+    pickRect: interactCapture.pick?.anchor ?? null,
+  });
+  const interactPickSource = interactPickAnchor
+    ? `${interactPickAnchor.file.split("/").pop() ?? interactPickAnchor.file}:${interactPickAnchor.line}`
+    : null;
 
   return {
+    interactCapture,
+    interactBatch,
+    interactPickSource,
     publishWaitlistJoined,
     joiningPublishWaitlist,
     publishWaitlistError,
@@ -1523,9 +1748,7 @@ export function useEditorLayerActions({
     pageStyles,
     editableLiveScreenIds,
     handleJoinPublishWaitlist,
-    activeLayerId,
     handleCopyLayerLink,
-    fullViewScreenIds,
     gradientEditTarget,
     inScreenGradientEditTarget,
     handleInScreenGradientEditChange,
@@ -1533,14 +1756,24 @@ export function useEditorLayerActions({
     statePreviewTarget,
     activeLayerLocked,
     activeLayerHidden,
+    canToggleLockedForSelection: selectionHasDirectLayerState(
+      lockedLayerIds,
+      activeLayerLocked,
+    ),
+    canToggleHiddenForSelection: selectionHasDirectLayerState(
+      hiddenLayerIds,
+      activeLayerHidden,
+    ),
     activeScreenIsLocalSource,
     activeScreenRouteSourceFile,
     addLocalhostScreenOpen,
     setAddLocalhostScreenOpen,
-    handleOpenAddLocalhostScreen,
     addLocalhostScreenFallbackPaths,
     handleAddScreenAffordance,
     activeLocalhostRelPath,
+    activeLocalhostWritablePath,
+    activeLocalhostWriteExtension,
+    activeLocalhostWriteSnapshot,
     activeLocalhostSourceSnapshotHtml,
     selectedDomLayerIds,
     selectedActiveFileNodeIds,
@@ -1550,8 +1783,6 @@ export function useEditorLayerActions({
     handleCanvasLayerMarqueeSelectionChange,
     handleScreenElementMarqueeSelect,
     handleElementMarqueeSelect,
-    handleToggleLayerLocked,
-    handleToggleLayerHidden,
     layerPanelCallbacks,
     handleToggleHiddenForSelection,
     handleToggleLockedForSelection,

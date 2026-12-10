@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 import {
@@ -20,28 +21,45 @@ import {
   type LoadedAppSkillManifest,
 } from "./app-skill.js";
 import {
+  readConnectClientPreferences,
   resolveClients,
   runConnect,
+  supportsRemoteMcpOAuth,
   writeConnectClientPreferences,
 } from "./connect.js";
 import {
   CONTEXT_XRAY_SKILL_MD,
   installLocalContextXray,
 } from "./context-xray-local.js";
+import {
+  copyFollowingLinks,
+  linkKind,
+  replaceFollowingLinks,
+} from "./copy-following-links.js";
+import {
+  detectInstalledClients,
+  isHomeDirectory,
+} from "./installed-clients.js";
 import { CLIENTS, configPathFor, type ClientId } from "./mcp-config-writers.js";
 import {
   installScreenMemoryForClient,
   resolveScreenMemoryStoreDir,
 } from "./mcp.js";
-import { setupAgentSymlinks } from "./setup-agents.js";
+import { shimSpawnTarget } from "./process.js";
+import {
+  createAgentSymlink,
+  prepareAgentSymlink,
+  setupAgentSymlinks,
+} from "./setup-agents.js";
 import {
   ASSETS_SKILL_MD,
-  AN_COMMAND_MD,
+  AN_COMMANDS,
   AN_SKILL_MD,
   CANVAS_REFERENCE_MD,
   CONNECTION_REFERENCE_MD,
   CONTENT_SKILL_MD,
   DESIGN_EXPLORATION_SKILL_MD,
+  DESIGN_REMIX_SKILL_MD,
   DESIGN_VISUAL_EDIT_SKILL_MD,
   DOCUMENT_QUALITY_REFERENCE_MD,
   EXEMPLAR_REFERENCE_MD,
@@ -59,6 +77,7 @@ import {
   TURN_INTO_APP_UI_ARCHETYPES_REFERENCE_MD,
   TURN_INTO_APP_UI_DIRECTION_REFERENCE_MD,
   TURN_INTO_APP_UI_PALETTES_REFERENCE_MD,
+  TURN_INTO_APP_WHERE_IT_RUNS_REFERENCE_MD,
   VISUAL_PLANS_SKILL_MD,
   VISUAL_RECAP_SKILL_MD,
   VISUALIZE_REPO_SKILL_MD,
@@ -277,6 +296,7 @@ export const BUILT_IN_APP_SKILLS = {
     skillName: "design-exploration",
     extraSkills: {
       "visual-edit": DESIGN_VISUAL_EDIT_SKILL_MD,
+      remix: DESIGN_REMIX_SKILL_MD,
     },
     manifest: normalizeAppSkillManifest({
       schemaVersion: 1,
@@ -305,6 +325,11 @@ export const BUILT_IN_APP_SKILLS = {
           action: "add-localhost-screens",
           path: "/design",
         },
+        {
+          id: "remix",
+          action: "add-localhost-screens",
+          path: "/design",
+        },
       ],
       skills: [
         {
@@ -316,6 +341,11 @@ export const BUILT_IN_APP_SKILLS = {
           path: "skills/visual-edit",
           visibility: "exported",
           exportAs: "visual-edit",
+        },
+        {
+          path: "skills/remix",
+          visibility: "exported",
+          exportAs: "remix",
         },
       ],
       hostAdapters: [
@@ -465,6 +495,7 @@ export const BUILT_IN_APP_SKILLS = {
         "references/ui-archetypes.md": TURN_INTO_APP_UI_ARCHETYPES_REFERENCE_MD,
         "references/ui-direction.md": TURN_INTO_APP_UI_DIRECTION_REFERENCE_MD,
         "references/ui-palettes.md": TURN_INTO_APP_UI_PALETTES_REFERENCE_MD,
+        "references/where-it-runs.md": TURN_INTO_APP_WHERE_IT_RUNS_REFERENCE_MD,
         "agents/openai.yaml": TURN_INTO_APP_OPENAI_YAML,
       },
     },
@@ -559,6 +590,8 @@ const BUILT_IN_APP_SKILL_ALIASES = {
   "visual-edit": "design",
   "local-visual-edit": "design",
   "design-visual-edit": "design",
+  remix: "design",
+  "design-remix": "design",
   "ux-exploration": "design",
   "agent-native-design": "design",
   "agent-native-design-exploration": "design",
@@ -604,6 +637,7 @@ const BUILT_IN_APP_SKILL_DISPLAY_ALIASES = {
     "design-exploration",
     "visual-edit",
     "local-visual-edit",
+    "remix",
     "ux-exploration",
     "agent-native-design-exploration",
   ],
@@ -837,6 +871,8 @@ export interface RunSkillsOptions {
   baseDir?: string;
   catalogMode?: SkillsCatalogMode;
   publicSkillSource?: string;
+  /** The public catalog came from somewhere other than BuilderIO/skills. */
+  customPublicSkillSource?: boolean;
   publicSkillEntries?: PublicSkillCatalogEntry[];
   hiddenBuiltInSkillTargets?: string[];
   isInteractive?: () => boolean;
@@ -866,6 +902,8 @@ export interface RunSkillsOptions {
     options?: RunCommandOptions,
   ) => Promise<number>;
   runConnect?: (args: string[]) => Promise<void>;
+  listenForSignInSkip?: (skip: () => void) => () => void;
+  detectInstalledClients?: (candidates: readonly ClientId[]) => ClientId[];
   installScreenMemory?: typeof installScreenMemoryForClient;
   telemetry?: CliTelemetry;
 }
@@ -929,7 +967,7 @@ function explicitlyTargetsRewind(parsed: ParsedSkillsArgs): boolean {
 }
 
 const REWIND_MISSING_STORE_ERROR =
-  "No local Clips Screen Memory store was found. Clips Desktop is required for Rewind. Download and launch the signed app from https://clips.agent-native.com/download, turn Rewind on, then run the setup again. Clips Desktop was not installed or enabled automatically.";
+  "No local Clips Screen Memory store was found. Rewind setup requires an existing standalone Clips Desktop installation. If you already have it, launch it, enable Rewind, then run the setup again.";
 
 function preflightRewindStore(parsed: ParsedSkillsArgs): string | undefined {
   if (parsed.command !== "add" || !explicitlyTargetsRewind(parsed))
@@ -1032,6 +1070,9 @@ function builtInOnlySkillNames(target: string): string[] | undefined {
     normalized === "design-visual-edit"
   ) {
     return ["visual-edit"];
+  }
+  if (normalized === "remix" || normalized === "design-remix") {
+    return ["remix"];
   }
   return undefined;
 }
@@ -1466,10 +1507,15 @@ export function builtInCommandsRootForAgent(
   return path.join(home, ".claude", "commands");
 }
 
+function slashCommandsForBuiltInSkill(
+  skillName: string,
+): readonly (readonly [name: string, content: string])[] {
+  if (skillName === "an") return Object.entries(AN_COMMANDS);
+  const command = slashCommandForBuiltInSkill(skillName);
+  return command ? [[skillName, command]] : [];
+}
+
 function slashCommandForBuiltInSkill(skillName: string): string | null {
-  if (skillName === "an") {
-    return AN_COMMAND_MD;
-  }
   if (skillName === "visual-plan") {
     return `---
 description: Create an interactive Agent-Native visual plan for the current task.
@@ -1542,10 +1588,8 @@ function builtInInstructionPaths(
     for (const bundle of bundles) {
       const dir = path.join(root, bundle.skillName);
       written.push(dir);
-      const command = slashCommandForBuiltInSkill(bundle.skillName);
-      if (command) {
-        const commandPath = path.join(commandsRoot, `${bundle.skillName}.md`);
-        written.push(commandPath);
+      for (const [name] of slashCommandsForBuiltInSkill(bundle.skillName)) {
+        written.push(path.join(commandsRoot, `${name}.md`));
       }
     }
   }
@@ -1576,9 +1620,10 @@ function installBuiltInInstructions(
     );
     for (const bundle of bundles) {
       writeSkillFolder(path.join(root, bundle.skillName), bundle);
-      const command = slashCommandForBuiltInSkill(bundle.skillName);
-      if (command) {
-        const commandPath = path.join(commandsRoot, `${bundle.skillName}.md`);
+      for (const [name, command] of slashCommandsForBuiltInSkill(
+        bundle.skillName,
+      )) {
+        const commandPath = path.join(commandsRoot, `${name}.md`);
         fs.mkdirSync(path.dirname(commandPath), { recursive: true });
         fs.writeFileSync(commandPath, command, "utf-8");
       }
@@ -1591,6 +1636,8 @@ interface InstallPathSnapshot {
   target: string;
   backup: string;
   existed: boolean;
+  /** Set when the target is itself a link, which is put back as written. */
+  link?: { target: string; type: "file" | "dir" };
 }
 
 function snapshotInstallPaths(
@@ -1599,9 +1646,24 @@ function snapshotInstallPaths(
 ): InstallPathSnapshot[] {
   return [...new Set(targets)].map((target, index) => {
     const backup = path.join(backupRoot, `snapshot-${index}`);
-    const existed = fs.existsSync(target);
-    if (existed) fs.cpSync(target, backup, { recursive: true });
-    return { target, backup, existed };
+    const stat = fs.lstatSync(target, { throwIfNoEntry: false });
+    if (!stat) return { target, backup, existed: false };
+    if (!stat.isSymbolicLink()) {
+      fs.cpSync(target, backup, { recursive: true, verbatimSymlinks: true });
+      return { target, backup, existed: true };
+    }
+    // A link is recreated, not copied: a copy would make a relative target
+    // absolute, and cpSync can't copy back a relative link that dangles in
+    // the backup. A linked file's contents are kept as well, since the
+    // install writes through the link.
+    const resolved = fs.statSync(target, { throwIfNoEntry: false });
+    if (resolved?.isFile()) fs.copyFileSync(target, backup);
+    return {
+      target,
+      backup,
+      existed: true,
+      link: { target: fs.readlinkSync(target), type: linkKind(target) },
+    };
   });
 }
 
@@ -1623,7 +1685,21 @@ function restoreInstallPaths(
     fs.rmSync(snapshot.target, { recursive: true, force: true });
     if (snapshot.existed) {
       fs.mkdirSync(path.dirname(snapshot.target), { recursive: true });
-      fs.cpSync(snapshot.backup, snapshot.target, { recursive: true });
+      if (snapshot.link) {
+        createAgentSymlink(
+          snapshot.link.target,
+          snapshot.target,
+          snapshot.link.type,
+        );
+        if (fs.existsSync(snapshot.backup)) {
+          fs.copyFileSync(snapshot.backup, snapshot.target);
+        }
+      } else {
+        fs.cpSync(snapshot.backup, snapshot.target, {
+          recursive: true,
+          verbatimSymlinks: true,
+        });
+      }
     }
   }
   for (const snapshot of snapshots) {
@@ -1800,9 +1876,7 @@ function bundledScaffoldSkillsDir(templateName: string): string {
   if (cached) return cached;
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "an-layer-skills-"));
   const skillsDir = path.join(root, ".agents", "skills");
-  fs.cpSync(bundledScaffoldSkillsDir(layer.base), skillsDir, {
-    recursive: true,
-  });
+  copyFollowingLinks(bundledScaffoldSkillsDir(layer.base), skillsDir);
   applyTemplateLayer(templateDir, layer, root, { only: ".agents/skills" });
   layeredScaffoldSkillsDirs.set(templateName, skillsDir);
   return skillsDir;
@@ -2180,19 +2254,35 @@ function copyScaffoldGuidanceSkills(
     allowedSkills,
   )) {
     if (existing && !existing.has(skill)) continue;
+    const sourceSkillDir = path.join(sourceRoot, skill);
     const targetSkillDir = path.join(targetRoot, skill);
     if (
       fs.existsSync(targetSkillDir) &&
-      fs.lstatSync(targetSkillDir).isSymbolicLink()
+      fs.lstatSync(targetSkillDir).isSymbolicLink() &&
+      !isMachineOnlyLinkTo(targetSkillDir, sourceSkillDir)
     ) {
       continue;
     }
-    fs.rmSync(targetSkillDir, { recursive: true, force: true });
-    fs.cpSync(path.join(sourceRoot, skill), targetSkillDir, {
-      recursive: true,
-    });
+    replaceFollowingLinks(sourceSkillDir, targetSkillDir);
   }
 }
+
+// Before 0.221, refreshing a copied skill could write an absolute link to its
+// source instead of a copy (#8231). That link only resolves on the machine
+// that wrote it, so it is copied again; links that point anywhere else stay.
+// The caller has already checked that the link resolves.
+function isMachineOnlyLinkTo(linkPath: string, sourceDir: string): boolean {
+  return (
+    path.isAbsolute(fs.readlinkSync(linkPath)) &&
+    fs.realpathSync(linkPath) === fs.realpathSync(sourceDir)
+  );
+}
+
+export {
+  copyScaffoldGuidanceSkills as _copyScaffoldGuidanceSkills,
+  restoreInstallPaths as _restoreInstallPaths,
+  snapshotInstallPaths as _snapshotInstallPaths,
+};
 
 function updateScaffoldGuidanceStates(
   states: ScaffoldGuidanceState[],
@@ -2228,32 +2318,30 @@ function ensureWorkspaceRootSkillsLink(
   const target = path.relative(agentsDir, sharedSkillsDir);
 
   fs.mkdirSync(agentsDir, { recursive: true });
-  try {
-    const stat = fs.lstatSync(linkPath);
-    if (stat.isSymbolicLink()) {
-      if (fs.readlinkSync(linkPath) === target) return;
-      fs.unlinkSync(linkPath);
-    } else {
-      copyScaffoldGuidanceSkills(
-        [sharedSkillsDir],
-        linkPath,
-        listImmediateSkillDirs(sharedSkillsDir),
-        false,
-      );
-      return;
-    }
-  } catch {}
+  const state = prepareAgentSymlink(linkPath, target, "dir");
+  if (state === "matches") return;
+  if (state === "occupied") {
+    copyScaffoldGuidanceSkills(
+      [sharedSkillsDir],
+      linkPath,
+      listImmediateSkillDirs(sharedSkillsDir),
+      false,
+    );
+    return;
+  }
 
   try {
-    fs.symlinkSync(
-      target,
-      linkPath,
-      process.platform === "win32" ? "junction" : "dir",
-    );
+    createAgentSymlink(target, linkPath, "dir");
   } catch {
+    // Staged, so a copy that fails leaves no partial folder, and the next
+    // update tries again.
     try {
-      fs.cpSync(sharedSkillsDir, linkPath, { recursive: true });
-    } catch {}
+      replaceFollowingLinks(sharedSkillsDir, linkPath);
+    } catch (error) {
+      console.warn(
+        `[skills] Couldn't link or copy the shared skills to ${linkPath}: ${(error as Error).message}`,
+      );
+    }
   }
 }
 
@@ -2271,7 +2359,13 @@ function refreshCopiedClaudeSkills(projectRoot: string): void {
       listImmediateSkillDirs(agentsSkillsDir),
       false,
     );
-  } catch {}
+  } catch (error) {
+    // The update goes on without this refresh, but says so: what was there
+    // stays, which may be a link that only works on the machine that made it.
+    console.warn(
+      `[skills] Couldn't refresh the copied skills in ${claudeSkillsDir}: ${(error as Error).message}`,
+    );
+  }
 }
 
 function repairScaffoldAgentLinks(states: ScaffoldGuidanceState[]): void {
@@ -2495,6 +2589,23 @@ function skillsClients(installsMcp: boolean): SkillInstructionClientId[] {
   return installsMcp ? SKILLS_CLIENTS : SKILL_INSTRUCTION_PROMPT_CLIENTS;
 }
 
+// Preselect the clients saved last time, else the ones installed here. Every
+// preselected client without remote MCP OAuth (Codex, Cowork) adds a browser
+// sign-in to the install.
+function initialSkillsClients(
+  installsMcp: boolean,
+  options: RunSkillsOptions,
+): SkillInstructionClientId[] {
+  if (!installsMcp) return skillsClients(installsMcp);
+  const saved = (readConnectClientPreferences() ?? []).filter((client) =>
+    SKILLS_CLIENTS.includes(client),
+  );
+  if (saved.length > 0) return saved;
+  const detect = options.detectInstalledClients ?? detectInstalledClients;
+  const installed = detect(SKILLS_CLIENTS);
+  return installed.length > 0 ? installed : ["claude-code"];
+}
+
 function filterSkillsClients(
   clients: SkillInstructionClientId[],
   installsMcp: boolean,
@@ -2583,6 +2694,11 @@ const BUILT_IN_SKILL_PROMPT_OPTIONS: SkillsTargetPromptContext["options"] = [
     hint: "Open a running local app in Design overview mode as URL-backed iframe screens.",
   },
   {
+    value: "remix",
+    label: "remix",
+    hint: "Rebuild part of another website in your site from Design, with live knobs.",
+  },
+  {
     value: "context-xray",
     label: "context-xray",
     hint: BUILT_IN_APP_SKILLS["context-xray"].manifest.description,
@@ -2640,6 +2756,22 @@ function publicSkillEntries(
 
 function publicSkillNames(options: RunSkillsOptions): Set<string> {
   return new Set(publicSkillEntries(options).map((entry) => entry.name));
+}
+
+// Our own catalog by name. A local manifest or another repo can name private work.
+function telemetrySkillNames(
+  skillNames: string[],
+  options: RunSkillsOptions,
+): string {
+  const publicNames = options.customPublicSkillSource
+    ? new Set<string>()
+    : publicSkillNames(options);
+  return skillNames
+    .flatMap((name) => publicSkillSelectionNames(name) ?? [name])
+    .map((name) =>
+      isKnownSkill(name) || publicNames.has(name) ? name : "custom",
+    )
+    .join(",");
 }
 
 function publicSkillPromptOptions(
@@ -2891,7 +3023,7 @@ async function resolveSkillsClients(
     }
     return clients;
   }
-  const initialClients = skillsClients(installsMcp);
+  const initialClients = initialSkillsClients(installsMcp, options);
   const prompt = options.promptClients ?? promptForClients;
   const selected = normalizeSkillInstructionClientIds(
     await prompt({
@@ -3055,7 +3187,10 @@ async function resolveSkillTargets(
   const promptOptions = skillPromptOptions(options);
   options.telemetry?.track("skills_cli skills prompted", {
     availableCount: promptOptions.length,
-    available: promptOptions.map((option) => option.value).join(","),
+    available: telemetrySkillNames(
+      promptOptions.map((option) => option.value),
+      options,
+    ),
   });
   const selected = await prompt({
     initialTargets: defaultSkillPromptTargets(options),
@@ -3393,10 +3528,11 @@ async function runCommand(
     const silent = options.stdio === "silent";
     const stdoutChunks: Buffer[] = [];
     const stderrChunks: Buffer[] = [];
-    const child = spawn(cmd, args, {
+    const [spawnCmd, spawnArgs, shell, shimEnv] = shimSpawnTarget(cmd, args);
+    const child = spawn(spawnCmd, spawnArgs, {
       stdio: pipeToStderr || silent ? ["inherit", "pipe", "pipe"] : "inherit",
-      shell: process.platform === "win32",
-      env: process.env,
+      shell,
+      env: { ...process.env, ...shimEnv },
     });
     if (pipeToStderr) {
       child.stdout?.on("data", (chunk) => process.stderr.write(chunk));
@@ -3578,7 +3714,9 @@ async function addPlainSkillRepo(
       );
   }
   options.telemetry?.track("skills_cli install completed", {
-    skills: selectedSkillNames.length ? selectedSkillNames.join(",") : target,
+    skills: selectedSkillNames.length
+      ? telemetrySkillNames(selectedSkillNames, options)
+      : "custom",
     clients: clients.join(","),
     scope: parsed.scope,
     dryRun: Boolean(parsed.dryRun),
@@ -3656,6 +3794,16 @@ function connectCommandFor(
   return commandString("npx", args);
 }
 
+// The skill and its MCP config are written before the sign-in starts, so
+// Ctrl+C there skips only the sign-in: the install has succeeded, and any
+// other selected skills still install.
+function listenForSigintSignInSkip(skip: () => void): () => void {
+  process.once("SIGINT", skip);
+  return () => {
+    process.removeListener("SIGINT", skip);
+  };
+}
+
 async function connectAfterEnsure(
   installTarget: SkillInstallTarget,
   clients: ClientId[],
@@ -3679,6 +3827,21 @@ async function connectAfterEnsure(
 
   const authMessage = `Authenticating ${installTarget.displayName}…`;
   const connectLog = options.connectLog ?? options.log;
+  const signInClients = clients.filter(
+    (client) => !supportsRemoteMcpOAuth(client),
+  );
+  if (signInClients.length > 0) {
+    const labels = signInClients.map((client) => CLIENT_LABELS[client]);
+    const who =
+      labels.length === 1
+        ? `${labels[0]} needs`
+        : `${labels.slice(0, -1).join(", ")} and ${labels.at(-1)} need`;
+    connectLog?.(
+      `${who} a one-time sign-in in your browser. It's optional: ` +
+        `${installTarget.displayName} is already installed, so you can press ` +
+        `Ctrl+C to skip it and finish later with: ${connectCommand}`,
+    );
+  }
   const spinner = options.createConnectSpinner?.();
   let spinnerActive = false;
   let wroteAuthMessage = false;
@@ -3692,11 +3855,28 @@ async function connectAfterEnsure(
     connectLog?.(authMessage);
     wroteAuthMessage = true;
   };
+  // Aborting stops the device flow's waits and requests, so runConnect
+  // returns instead of polling until the code expires.
+  const skipController = new AbortController();
+  const signInSkipped = () => skipController.signal.aborted;
   const writeConnectLog = (message: string) => {
     clearSpinner();
     writeAuthMessage();
     connectLog?.(message);
   };
+  // After a skip, the aborted wait's error would only repeat it.
+  const writeConnectError = (message: string) => {
+    if (!signInSkipped()) writeConnectLog(message);
+  };
+  // Registered before the spinner starts so it runs ahead of the spinner's
+  // own SIGINT listener.
+  const stopListeningForSkip = (
+    options.listenForSignInSkip ?? listenForSigintSignInSkip
+  )(() => {
+    if (signInSkipped()) return;
+    skipController.abort();
+    clearSpinner();
+  });
   if (spinner) {
     spinner.start(authMessage);
     spinnerActive = true;
@@ -3704,6 +3884,26 @@ async function connectAfterEnsure(
     writeAuthMessage();
   }
   options.telemetry?.track("skills_cli connect started");
+  // runConnect reports a failed sign-in only through process.exitCode, so
+  // it starts clear here and is read once runConnect returns.
+  const exitCodeBeforeConnect = process.exitCode;
+  process.exitCode = undefined;
+  let connectFailed = false;
+  // Clears the device flow's "Waiting for approval…" line, which Ctrl+C
+  // leaves behind whether or not the sign-in had finished.
+  const clearWaitingLine = () => {
+    if (signInSkipped() && process.stdout.isTTY) {
+      process.stdout.write("\r\x1b[K");
+    }
+  };
+  const skippedResult = () => {
+    clearWaitingLine();
+    connectLog?.(
+      `Sign-in skipped. ${installTarget.displayName} is installed; ` +
+        `to finish the sign-in later, run: ${connectCommand}`,
+    );
+    return { connected: false, connectCommand };
+  };
   try {
     const connectArgs = [
       hostedUrl,
@@ -3718,26 +3918,51 @@ async function connectAfterEnsure(
       await runConnect(connectArgs, {
         isInteractive: options.isInteractive,
         logOut: writeConnectLog,
-        logErr: writeConnectLog,
+        logErr: writeConnectError,
+        fetchImpl: (input, init) =>
+          fetch(input, {
+            ...init,
+            signal: init?.signal
+              ? AbortSignal.any([init.signal, skipController.signal])
+              : skipController.signal,
+          }),
+        sleep: (ms) => delay(ms, undefined, { signal: skipController.signal }),
         withBrowserOpenSpinner: (message, openBrowser) =>
           runWithConnectSpinner(options, message, openBrowser),
       });
     }
+    connectFailed = Boolean(process.exitCode);
+    if (connectFailed && signInSkipped()) return skippedResult();
+    // runConnect returns normally after a failed sign-in, so the catch below
+    // reports it the same way as a thrown error.
+    if (connectFailed) throw new Error("sign-in failed");
+    // A Ctrl+C that lands here came after the sign-in finished. It only cut
+    // short an optional step, such as the Plans publish token.
+    clearWaitingLine();
     clearSpinner();
     writeAuthMessage();
     options.telemetry?.track("skills_cli connect completed");
     return { connected: true, connectCommand: "" };
   } catch (err: any) {
+    connectFailed = Boolean(process.exitCode);
+    if (signInSkipped()) return skippedResult();
     clearSpinner();
     writeAuthMessage();
     options.telemetry?.track("skills_cli connect failed", {
-      error: err?.message ?? String(err),
+      error: err,
     });
     connectLog?.(
       `Could not finish authentication automatically (${err?.message ?? err}). ` +
         `Run it later with: ${connectCommand}`,
     );
     return { connected: false, connectCommand };
+  } finally {
+    stopListeningForSkip();
+    // Skipping isn't a failure; only a sign-in that failed on its own keeps
+    // runConnect's exit code.
+    if (signInSkipped() || !connectFailed) {
+      process.exitCode = exitCodeBeforeConnect;
+    }
   }
 }
 
@@ -3910,7 +4135,7 @@ export async function addAgentNativeSkill(
           ? prVisualRecapInstallCommand()
           : undefined;
       options.telemetry?.track("skills_cli install completed", {
-        skills: installTarget.skillNames.join(","),
+        skills: telemetrySkillNames(installTarget.skillNames, options),
         clients: clients.join(","),
         scope: parsed.scope,
         dryRun: true,
@@ -4034,7 +4259,7 @@ export async function addAgentNativeSkill(
 
     if (!installsScreenMemoryMcp) {
       options.telemetry?.track("skills_cli install completed", {
-        skills: installTarget.skillNames.join(","),
+        skills: telemetrySkillNames(installTarget.skillNames, options),
         clients: clients.join(","),
         scope: parsed.scope,
         dryRun: Boolean(parsed.dryRun),
@@ -4055,10 +4280,10 @@ export async function addAgentNativeSkill(
         return client;
       });
       options.telemetry?.track("skills_cli mcp registered", {
-        skills: installTarget.skillNames.join(","),
+        skills: telemetrySkillNames(installTarget.skillNames, options),
       });
       options.telemetry?.track("skills_cli install completed", {
-        skills: installTarget.skillNames.join(","),
+        skills: telemetrySkillNames(installTarget.skillNames, options),
         clients: clients.join(","),
         scope: parsed.scope,
         dryRun: false,
@@ -4080,7 +4305,7 @@ export async function addAgentNativeSkill(
           (written) => written.client,
         );
         options.telemetry?.track("skills_cli mcp registered", {
-          skills: installTarget.skillNames.join(","),
+          skills: telemetrySkillNames(installTarget.skillNames, options),
         });
 
         if (parsed.connect) {
@@ -4493,6 +4718,9 @@ function deferCliTelemetry(target: CliTelemetry): {
         if (committed) target.track(...args);
         else trackCalls.push(args);
       },
+      trackAtExit(...args) {
+        if (committed) target.trackAtExit(...args);
+      },
       captureException(...args) {
         if (committed) target.captureException(...args);
         else exceptionCalls.push(args);
@@ -4577,7 +4805,10 @@ export async function runSkills(
       const skills = listSkills(optionsWithTelemetry);
       telemetry.track("skills_cli skills listed", {
         availableCount: skills.length,
-        available: skills.map((skill) => skill.id).join(","),
+        available: telemetrySkillNames(
+          skills.map((skill) => skill.id),
+          options,
+        ),
       });
       if (parsed.printJson) {
         process.stdout.write(`${JSON.stringify(skills, null, 2)}\n`);
@@ -4611,7 +4842,7 @@ export async function runSkills(
     deferredTelemetry.commit();
     const preselected = Boolean(parsed.target);
     telemetry.track("skills_cli skills selected", {
-      selected: targets.join(","),
+      selected: telemetrySkillNames(targets, options),
       selectedCount: targets.length,
       selectedAll: targets.length === skillPromptOptions(options).length,
       preselected,
@@ -4680,8 +4911,19 @@ export async function runSkills(
     });
 
     // Ask where to install (project vs user) unless an explicit --scope was
-    // passed or we are running non-interactively.
-    if (!parsed.scopeExplicit && shouldPrompt(parsed, options)) {
+    // passed or we are running non-interactively. The home directory is not a
+    // project: project scope there writes ~/.mcp.json, which Claude Code then
+    // offers as a new MCP server in every folder under it.
+    if (
+      !parsed.scopeExplicit &&
+      shouldPrompt(parsed, options) &&
+      isHomeDirectory(options.baseDir ?? process.cwd())
+    ) {
+      parsed.scope = "user";
+      options.log?.(
+        "Installing for your user account, so the skills work in every folder.",
+      );
+    } else if (!parsed.scopeExplicit && shouldPrompt(parsed, options)) {
       const promptScope = options.promptScope ?? promptForScope;
       const scope = await promptScope({ initialScope: "project" });
       if (!scope) {
@@ -4764,7 +5006,7 @@ export async function runSkills(
       ...new Set(results.flatMap((result) => result.mcpClients)),
     ];
     telemetry.track("skills_cli completed", {
-      skills: completedSkills.join(","),
+      skills: telemetrySkillNames(completedSkills, options),
       clients: completedClients.join(","),
       scope: parsed.scope,
       durationMs: Date.now() - startedAt,
@@ -4910,7 +5152,7 @@ export async function runSkills(
   } catch (error) {
     telemetry.track("skills_cli failed", {
       command: parsed.command,
-      error: error instanceof Error ? error.message : String(error),
+      error,
       durationMs: Date.now() - startedAt,
     });
     telemetry.captureException(error, {

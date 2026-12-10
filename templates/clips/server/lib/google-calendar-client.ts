@@ -21,6 +21,11 @@ import {
   resolveGoogleProviderCredentialCandidatesWithReader,
 } from "@agent-native/core/server";
 
+import {
+  detectMeetingPlatform,
+  extractMeetingJoinUrl,
+} from "../../shared/meeting-platform.js";
+
 export const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 export const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 export const GOOGLE_USERINFO_URL =
@@ -33,7 +38,6 @@ export const GOOGLE_CALENDAR_SCOPES = [
   "email",
   "profile",
   "https://www.googleapis.com/auth/calendar.readonly",
-  "https://www.googleapis.com/auth/calendar.events.readonly",
 ];
 
 export interface GoogleTokenResponse {
@@ -55,6 +59,7 @@ export interface GoogleUserInfo {
 
 export interface CalendarEvent {
   id: string;
+  iCalUID?: string;
   status?: string;
   summary?: string;
   description?: string;
@@ -275,6 +280,44 @@ async function listEventsPage(
 }
 
 const MAX_EVENT_PAGES = 5;
+const MAX_CALENDAR_LIST_PAGES = 5;
+
+export interface CalendarListEntry {
+  id: string;
+  summary?: string;
+  summaryOverride?: string;
+  backgroundColor?: string;
+  accessRole?: string;
+  primary?: boolean;
+}
+
+export async function listCalendarList(args: {
+  accessToken: string;
+}): Promise<CalendarListEntry[]> {
+  const entries: CalendarListEntry[] = [];
+  let pageToken: string | undefined;
+  for (let page = 0; page < MAX_CALENDAR_LIST_PAGES; page++) {
+    const params = new URLSearchParams({ maxResults: "250" });
+    if (pageToken) params.set("pageToken", pageToken);
+    const res = await fetch(
+      `${GOOGLE_CALENDAR_API}/users/me/calendarList?${params.toString()}`,
+      { headers: { Authorization: `Bearer ${args.accessToken}` } },
+    );
+    if (!res.ok) {
+      // coercion-ok: the thrown status reports the failure; the body only adds detail
+      const text = await res.text().catch(() => "");
+      throw new Error(`Google calendar list failed (${res.status}): ${text}`);
+    }
+    const json = (await res.json()) as {
+      items?: CalendarListEntry[];
+      nextPageToken?: string;
+    };
+    entries.push(...(json.items ?? []));
+    pageToken = json.nextPageToken;
+    if (!pageToken) break;
+  }
+  return entries;
+}
 
 export async function listEvents(
   args: ListEventsArgs,
@@ -303,27 +346,16 @@ export function pickJoinUrl(event: CalendarEvent): string | undefined {
   const video = eps.find((e) => e.entryPointType === "video");
   if (video?.uri) return video.uri;
   for (const ep of eps) {
-    if (
-      ep.uri &&
-      /(zoom\.us|meet\.google|teams\.microsoft|webex\.com)/i.test(ep.uri)
-    ) {
+    if (ep.uri && detectMeetingPlatform(ep.uri) !== "other") {
       return ep.uri;
     }
   }
   const haystack = `${event.description ?? ""}\n${event.location ?? ""}`;
-  const m = haystack.match(
-    /https?:\/\/(?:[a-z0-9-]+\.)?(?:zoom\.us|meet\.google\.com|teams\.microsoft\.com|webex\.com)\/[^\s<>"]+/i,
-  );
-  return m?.[0];
+  return extractMeetingJoinUrl(haystack);
 }
 
 export function detectPlatform(
   joinUrl: string | undefined,
 ): "zoom" | "meet" | "teams" | "webex" | "other" {
-  if (!joinUrl) return "other";
-  if (/meet\.google\.com/i.test(joinUrl)) return "meet";
-  if (/zoom\.us/i.test(joinUrl)) return "zoom";
-  if (/teams\.microsoft\.com/i.test(joinUrl)) return "teams";
-  if (/webex\.com/i.test(joinUrl)) return "webex";
-  return "other";
+  return detectMeetingPlatform(joinUrl);
 }

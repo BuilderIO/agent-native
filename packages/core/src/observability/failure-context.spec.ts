@@ -36,7 +36,7 @@ describe("failure context packet", () => {
     resetAppConfigForTests();
   });
 
-  it("links the thread in the canonical ?thread= form and names app, build and environment", () => {
+  it("links the thread in the canonical ?agentThread= form and names app, build and environment", () => {
     const packet = buildFailureContext({ threadId: "thr_1", runId: "run_1" });
 
     expect(packet).toMatchObject({
@@ -45,7 +45,7 @@ describe("failure context packet", () => {
       environment: "production",
       threadId: "thr_1",
       runId: "run_1",
-      threadUrl: "https://calendar.agent-native.com/?thread=thr_1",
+      threadUrl: "https://calendar.agent-native.com/?agentThread=thr_1",
     });
     expect(Date.parse(packet.occurredAt ?? "")).not.toBeNaN();
   });
@@ -63,7 +63,7 @@ describe("failure context packet", () => {
     expect(packet.threadId).toBe("thr_ambient");
     expect(packet.runId).toBe("run_ambient");
     expect(packet.threadUrl).toBe(
-      "https://calendar.agent-native.com/?thread=thr_ambient",
+      "https://calendar.agent-native.com/?agentThread=thr_ambient",
     );
   });
 
@@ -85,7 +85,7 @@ describe("failure context packet", () => {
     );
 
     expect(packet.threadUrl).toBe(
-      "https://beta.agent-native.com/mail/?thread=thr_1",
+      "https://beta.agent-native.com/mail/?agentThread=thr_1",
     );
   });
 
@@ -119,6 +119,19 @@ describe("failure context packet", () => {
     expect(packet.runId).toBe("run_ambient");
   });
 
+  it("names the request id the person sees on screen, and lets an explicit one win", () => {
+    const ambient = runWithRequestContext({ requestId: "req-ambient" }, () =>
+      buildFailureContext(),
+    );
+    const explicit = runWithRequestContext({ requestId: "req-ambient" }, () =>
+      buildFailureContext({ requestId: "req-explicit" }),
+    );
+
+    expect(ambient.requestId).toBe("req-ambient");
+    expect(explicit.requestId).toBe("req-explicit");
+    expect(buildFailureContext().requestId).toBeUndefined();
+  });
+
   describe("withFailureContext", () => {
     it("derives the packet from what the call site already reports", () => {
       const context = withFailureContext(
@@ -138,7 +151,7 @@ describe("failure context packet", () => {
         errorCode: "gmail_quota_cooldown",
         requestId: "req_1",
         runId: "run_1",
-        threadUrl: "https://calendar.agent-native.com/?thread=thr_1",
+        threadUrl: "https://calendar.agent-native.com/?agentThread=thr_1",
       });
     });
 
@@ -176,7 +189,7 @@ describe("failure context packet", () => {
         automationName: "daily-digest",
         threadId: "thr_job",
         runId: "job-1",
-        threadUrl: "https://calendar.agent-native.com/?thread=thr_job",
+        threadUrl: "https://calendar.agent-native.com/?agentThread=thr_job",
       });
     });
 

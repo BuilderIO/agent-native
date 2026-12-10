@@ -17,7 +17,8 @@
     "generate-source-index": "tsx scripts/generate-source-index.ts",
     "migrate:production": "tsx scripts/migrate-production.ts",
     "validate-doc-blocks": "vitest run app/components/docBlocks.validate.test.tsx",
-    "prebuild": "tsx scripts/generate-source-index.ts && vitest run app/components/docBlocks.validate.test.tsx",
+    "validate-site-content": "tsx scripts/validate-site-content.ts",
+    "prebuild": "tsx scripts/validate-site-content.ts && tsx scripts/generate-source-index.ts && vitest run app/components/docBlocks.validate.test.tsx",
     "build": "agent-native build",
     "start": "agent-native start",
     "typecheck": "agent-native typecheck",
@@ -54,7 +55,7 @@
     "tailwindcss": "^4.1.18",
     "unified": "^11.0.5",
     "yjs": "catalog:",
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@sentry/vite-plugin": "^5.4.0",
@@ -68,7 +69,7 @@
     "tsx": "^4.21.0",
     "typescript-7": "catalog:",
     "vite": "catalog:",
-    "vitest": "^4.1.5"
+    "vitest": "catalog:"
   },
   "agent-native": {
     "workspaceApp": {

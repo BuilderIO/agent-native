@@ -10,9 +10,11 @@ import {
 } from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
 import type { AgentChatAttachment } from "../agent/types.js";
+import { withAuthorizedAgentNavigation } from "../application-state/navigate-write-guard.js";
 import { writeAppState } from "../application-state/script-helpers.js";
 import { getDbExec } from "../db/client.js";
 import { createGetDb } from "../db/create-get-db.js";
+import { frameworkMcpTools } from "../mcp/framework-tools.js";
 import { readResource } from "../resources/script-helpers.js";
 import {
   getRequestOrgId,
@@ -169,7 +171,7 @@ const DEFAULT_EXTENSION_CONTENT_CONTEXT_CHARS = 1_500;
 const MAX_EXTENSION_CONTENT_CONTEXT_CHARS = 4_000;
 
 export function createExtensionActionEntries(): Record<string, ActionEntry> {
-  return {
+  return frameworkMcpTools({
     "list-extensions": {
       tool: {
         description:
@@ -684,12 +686,14 @@ export function createExtensionActionEntries(): Record<string, ActionEntry> {
         if (existing) {
           const existingPath = extensionPath(existing.id, existing.name);
           try {
-            await writeAppState("navigate", {
-              view: "extensions",
-              extensionId: existing.id,
-              path: existingPath,
-              _writeId: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-            });
+            await withAuthorizedAgentNavigation(() =>
+              writeAppState("navigate", {
+                view: "extensions",
+                extensionId: existing.id,
+                path: existingPath,
+                _writeId: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+              }),
+            );
           } catch {
             // Non-fatal — agent can still mention the path in its reply.
           }
@@ -711,12 +715,14 @@ export function createExtensionActionEntries(): Record<string, ActionEntry> {
         const path = extensionPath(extension.id, extension.name);
 
         try {
-          await writeAppState("navigate", {
-            view: "extensions",
-            extensionId: extension.id,
-            path,
-            _writeId: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-          });
+          await withAuthorizedAgentNavigation(() =>
+            writeAppState("navigate", {
+              view: "extensions",
+              extensionId: extension.id,
+              path,
+              _writeId: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+            }),
+          );
         } catch {
           // Non-fatal — agent can still mention the path in its reply.
         }
@@ -1108,6 +1114,7 @@ export function createExtensionActionEntries(): Record<string, ActionEntry> {
           items: result.rows ?? [],
         };
       },
+      readOnly: true,
     },
 
     "delete-extension": {
@@ -1452,7 +1459,7 @@ export function createExtensionActionEntries(): Record<string, ActionEntry> {
       },
       readOnly: true,
     },
-  };
+  });
 }
 
 async function summarizeExtension(

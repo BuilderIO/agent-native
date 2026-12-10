@@ -80,6 +80,12 @@ const review = {
   result: { status: "validated", message: "Ready" },
 } satisfies ContentDatabaseSourceReviewPayload;
 
+function reviewRow(index: number) {
+  const row = review.rows.find((_, rowIndex) => rowIndex === index);
+  if (!row) throw new Error(`No review row ${index}`);
+  return row;
+}
+
 describe("BuilderSourceReviewDialog row selection", () => {
   let container: HTMLDivElement;
   let root: Root;
@@ -202,7 +208,9 @@ describe("BuilderSourceReviewDialog row selection", () => {
 
     const confirmationCta = Array.from(
       document.body.querySelectorAll<HTMLButtonElement>("button"),
-    ).find((button) => button.textContent?.includes("Create draft"));
+    ).find((button) =>
+      button.textContent.includes("database.builderPushVerbCreateOne"),
+    );
     expect(confirmationCta?.disabled).toBe(false);
     act(() => confirmationCta?.click());
     expect(onValidate).toHaveBeenCalledTimes(2);
@@ -275,6 +283,144 @@ describe("BuilderSourceReviewDialog row selection", () => {
       document.body.querySelectorAll<HTMLButtonElement>("button"),
     ).find((button) => button.textContent?.includes("Review details"));
     expect(cta?.disabled).toBe(false);
+  });
+
+  it("preselects a staged publish or unpublish once, so clearing it sticks", () => {
+    const transitionSource = {
+      ...source,
+      metadata: {
+        ...source.metadata,
+        writeMode: "publish_updates",
+        allowPublicationTransitions: true,
+      },
+    } as ContentDatabaseSource;
+    const stagedReview = {
+      ...review,
+      rows: [
+        {
+          ...reviewRow(0),
+          effect: "update_in_place",
+          stagedPublicationTransition: "publish",
+        },
+        {
+          ...reviewRow(1),
+          effect: "update_in_place",
+          stagedPublicationTransition: "unpublish",
+        },
+      ],
+      totalRowCount: 2,
+    } satisfies ContentDatabaseSourceReviewPayload;
+    const onValidate = vi.fn();
+    const render = (current: ContentDatabaseSourceReviewPayload) =>
+      act(() => {
+        root.render(
+          <BuilderSourceReviewDialog
+            open
+            review={current}
+            source={transitionSource}
+            canEdit
+            pending={false}
+            checkedAt={null}
+            autoSelectReviewRows
+            onClose={vi.fn()}
+            onValidate={onValidate}
+          />,
+        );
+      });
+    const pressed = (label: string) =>
+      Array.from(document.body.querySelectorAll<HTMLButtonElement>("button"))
+        .filter((button) => button.textContent === label)
+        .map((button) => button.getAttribute("aria-pressed"));
+
+    render(stagedReview);
+    expect(pressed("Publish")).toEqual(["true", "false"]);
+    expect(pressed("Unpublish")).toEqual(["false", "true"]);
+    const confirm = document.body.querySelector<HTMLButtonElement>(
+      '[aria-label="database.confirmUnpublish"]',
+    );
+    expect(confirm?.getAttribute("data-state")).toBe("unchecked");
+
+    const publish = Array.from(
+      document.body.querySelectorAll<HTMLButtonElement>("button"),
+    ).find((button) => button.textContent === "Publish");
+    if (!publish) throw new Error("No Publish button.");
+    act(() => publish.click());
+    expect(pressed("Publish")).toEqual(["false", "false"]);
+
+    // A narrower or wider review reruns the preselect; the cleared row stays clear.
+    render({
+      ...stagedReview,
+      rows: [
+        ...stagedReview.rows,
+        { ...reviewRow(2), effect: "update_in_place" },
+      ],
+      totalRowCount: 3,
+    });
+    expect(pressed("Publish")).toEqual(["false", "false"]);
+    expect(pressed("Unpublish")).toEqual(["false", "true"]);
+  });
+
+  it("moves a preselection when its staged publish or unpublish changes", () => {
+    const transitionSource = {
+      ...source,
+      metadata: {
+        ...source.metadata,
+        writeMode: "publish_updates",
+        allowPublicationTransitions: true,
+      },
+    } as ContentDatabaseSource;
+    const staged = (
+      transitions: Array<"publish" | "unpublish" | null>,
+    ): ContentDatabaseSourceReviewPayload => ({
+      ...review,
+      rows: review.rows.map((row, index) => ({
+        ...row,
+        effect: "update_in_place",
+        ...(transitions[index]
+          ? { stagedPublicationTransition: transitions[index] }
+          : {}),
+      })),
+    });
+    const render = (current: ContentDatabaseSourceReviewPayload) =>
+      act(() => {
+        root.render(
+          <BuilderSourceReviewDialog
+            open
+            review={current}
+            source={transitionSource}
+            canEdit
+            pending={false}
+            checkedAt={null}
+            autoSelectReviewRows
+            onClose={vi.fn()}
+            onValidate={vi.fn()}
+          />,
+        );
+      });
+    const buttons = (label: string) =>
+      Array.from(
+        document.body.querySelectorAll<HTMLButtonElement>("button"),
+      ).filter((button) => button.textContent === label);
+    const pressed = (label: string) =>
+      buttons(label).map((button) => button.getAttribute("aria-pressed"));
+
+    render(staged(["publish", "publish", "publish"]));
+    expect(pressed("Publish")).toEqual(["true", "true", "true"]);
+    const secondUnpublish = buttons("Unpublish").find(
+      (_, index) => index === 1,
+    );
+    if (!secondUnpublish) throw new Error("No second Unpublish button.");
+    act(() => secondUnpublish.click());
+
+    // The first row's pick turns into an unpublish; the other two are
+    // cleared, and only the second row's selection was changed by hand.
+    render(staged(["unpublish", null, null]));
+    expect(pressed("Publish")).toEqual(["false", "false", "false"]);
+    expect(pressed("Unpublish")).toEqual(["true", "true", "false"]);
+    const confirm = document.body.querySelector<HTMLButtonElement>(
+      '[aria-label="database.confirmUnpublish"]',
+    );
+    expect(confirm?.getAttribute("data-state")).toBe("unchecked");
   });
 
   it("distinguishes loading and failed previews from a true empty diff", () => {
@@ -426,8 +572,12 @@ describe("BuilderSourceReviewDialog row selection", () => {
       );
     });
 
-    expect(document.body.textContent).toContain("1 draft to create");
-    expect(document.body.textContent).not.toContain("No changes");
+    expect(document.body.textContent).toContain(
+      'database.builderIntentNewOne:{"count":1}',
+    );
+    expect(document.body.textContent).not.toContain(
+      "database.builderIntentNone",
+    );
     expect(
       document.body
         .querySelector<HTMLButtonElement>('[role="checkbox"]')
@@ -535,5 +685,214 @@ describe("BuilderSourceReviewDialog row selection", () => {
 
     expect(onCancelPrepared).toHaveBeenCalledOnce();
     expect(onCancelPrepared).toHaveBeenCalledWith("change-1");
+  });
+});
+
+describe("BuilderSourceReviewDialog batched loading", () => {
+  let container: HTMLDivElement;
+  let root: Root;
+
+  beforeEach(() => {
+    (
+      globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+    ).IS_REACT_ACT_ENVIRONMENT = true;
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+  });
+
+  afterEach(() => {
+    act(() => root.unmount());
+    document.body.replaceChildren();
+    (
+      globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+    ).IS_REACT_ACT_ENVIRONMENT = false;
+  });
+
+  const rowsOf = (count: number) => ({
+    ...review,
+    rows: review.rows.slice(0, count),
+    totalRowCount: count,
+  });
+  const rowBoxes = () =>
+    Array.from(
+      document.body.querySelectorAll<HTMLButtonElement>('[role="checkbox"]'),
+    );
+  const renderDialog = (
+    props: Partial<Parameters<typeof BuilderSourceReviewDialog>[0]>,
+  ) =>
+    act(() => {
+      root.render(
+        <BuilderSourceReviewDialog
+          open
+          review={rowsOf(2)}
+          source={source}
+          canEdit
+          pending={false}
+          checkedAt={null}
+          onClose={vi.fn()}
+          onValidate={vi.fn()}
+          {...props}
+        />,
+      );
+    });
+
+  it("keeps loaded rows usable while later pages load", () => {
+    renderDialog({ loadProgress: { kind: "loading", pageCount: 3 } });
+
+    expect(rowBoxes()).toHaveLength(2);
+    expect(rowBoxes().every((box) => !box.disabled)).toBe(true);
+    expect(
+      document.body.querySelector('[aria-live="polite"]')?.textContent,
+    ).toContain('database.builderReviewLoadingMorePages:{"count":3}');
+  });
+
+  it("says when a whole-source review is still finding its pages", () => {
+    renderDialog({ loadProgress: { kind: "listing", pageCount: 0 } });
+
+    expect(rowBoxes().every((box) => !box.disabled)).toBe(true);
+    expect(
+      document.body.querySelector('[aria-live="polite"]')?.textContent,
+    ).toContain("database.builderReviewFindingPages");
+  });
+
+  it("locks rows until the first batch has loaded", () => {
+    renderDialog({ loading: true });
+
+    expect(rowBoxes().every((box) => box.disabled)).toBe(true);
+  });
+
+  it("explains a failed batch and loads it again on Retry", () => {
+    const onRetryLoad = vi.fn();
+    renderDialog({ loadError: "Network down", onRetryLoad });
+
+    const alert = document.body.querySelector('[role="alert"]');
+    expect(alert?.textContent).toContain(
+      'database.builderReviewLoadFailed:{"message":"Network down"}',
+    );
+    expect(rowBoxes().every((box) => !box.disabled)).toBe(true);
+    const retry = Array.from(alert?.querySelectorAll("button") ?? []).find(
+      (button) => button.textContent === "database.retry",
+    );
+    act(() => retry?.click());
+    expect(onRetryLoad).toHaveBeenCalledOnce();
+  });
+
+  it("waits to check until every row has loaded", () => {
+    const cta = () =>
+      Array.from(
+        document.body.querySelectorAll<HTMLButtonElement>("button"),
+      ).find((button) => button.textContent.includes("Review details"));
+    renderDialog({
+      autoSelectReviewRows: true,
+      loadProgress: { kind: "loading", pageCount: 3 },
+    });
+    expect(cta()?.disabled).toBe(true);
+
+    renderDialog({ autoSelectReviewRows: true, loadError: "Network down" });
+    expect(cta()?.disabled).toBe(true);
+
+    renderDialog({ autoSelectReviewRows: true });
+    expect(cta()?.disabled).toBe(false);
+  });
+
+  it("holds Retry while a request is running", () => {
+    renderDialog({
+      loadError: "Network down",
+      onRetryLoad: vi.fn(),
+      pending: true,
+    });
+
+    const retry = Array.from(
+      document.body.querySelectorAll<HTMLButtonElement>("button"),
+    ).find((button) => button.textContent === "database.retry");
+    expect(retry?.disabled).toBe(true);
+  });
+
+  it("selects rows that load later until the reviewer changes the selection", () => {
+    const checked = () =>
+      rowBoxes().map((box) => box.getAttribute("data-state"));
+    renderDialog({ review: rowsOf(1), autoSelectReviewRows: true });
+    expect(checked()).toEqual(["checked"]);
+
+    renderDialog({ review: rowsOf(2), autoSelectReviewRows: true });
+    expect(checked()).toEqual(["checked", "checked"]);
+
+    act(() => rowBoxes()[0]?.click());
+    renderDialog({ review: rowsOf(3), autoSelectReviewRows: true });
+    expect(checked()).toEqual(["unchecked", "checked", "unchecked"]);
+
+    act(() => rowBoxes()[1]?.click());
+    renderDialog({ autoSelectReviewRows: true });
+    expect(checked()).toEqual(["unchecked", "unchecked"]);
+  });
+
+  it("selects nothing new when every row the reviewer kept drops out", () => {
+    const checked = () =>
+      rowBoxes().map((box) => box.getAttribute("data-state"));
+    renderDialog({ review: rowsOf(3), autoSelectReviewRows: true });
+    act(() => rowBoxes()[0]?.click());
+    act(() => rowBoxes()[2]?.click());
+    expect(checked()).toEqual(["unchecked", "checked", "unchecked"]);
+
+    renderDialog({
+      review: {
+        ...review,
+        rows: [reviewRow(0), reviewRow(2)],
+        totalRowCount: 2,
+      },
+      autoSelectReviewRows: true,
+    });
+    expect(checked()).toEqual(["unchecked", "unchecked"]);
+  });
+
+  it("shows a body's changed lines with the changed words marked", () => {
+    const bodyRow = {
+      ...reviewRow(0),
+      effect: "update_in_place",
+      bodyChange: {
+        summary: "Builder body changed.",
+        currentExcerpt: "Intro",
+        proposedExcerpt: "Intro",
+        currentHash: null,
+        proposedHash: null,
+        warnings: [],
+      },
+      bodyDiff: {
+        hunks: [
+          {
+            lines: [
+              { kind: "same", text: "Intro" },
+              {
+                kind: "removed",
+                text: "Old line",
+                changedFrom: 0,
+                changedTo: 3,
+              },
+              { kind: "added", text: "New line", changedFrom: 0, changedTo: 3 },
+            ],
+            omittedLineCount: 0,
+          },
+        ],
+        omittedHunkCount: 1,
+        addedLineCount: 1,
+        removedLineCount: 1,
+      },
+    } as ContentDatabaseSourceReviewPayload["rows"][number];
+    renderDialog({ review: { ...review, rows: [bodyRow], totalRowCount: 1 } });
+
+    const comparison = document.body.querySelector(
+      '[aria-label="database.bodyChangeComparison"]',
+    );
+    expect(
+      Array.from(comparison?.querySelectorAll("mark") ?? []).map(
+        (mark) => mark.textContent,
+      ),
+    ).toEqual(["Old", "New"]);
+    expect(comparison?.textContent).toContain("database.bodyDiffRemoved");
+    expect(comparison?.textContent).toContain("database.bodyDiffAdded");
+    expect(comparison?.textContent).toContain(
+      'database.bodyDiffMoreChangesOne:{"count":1}',
+    );
   });
 });

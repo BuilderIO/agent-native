@@ -1,23 +1,27 @@
 import { OG_FONT_FAMILY } from "@agent-native/core/server";
-
 import {
   estimateTextWidth,
   isCategoryAxis,
   planCategoryAxis,
   spanLabelX,
   trimToWidth,
-} from "../../shared/chart-axis-labels";
+} from "@agent-native/toolkit/dashboard/chart-axis-labels";
 import {
   funnelOutcomeShare,
   type DashboardFunnelItem,
   type DashboardFunnelOutcomeSummary,
-} from "../../shared/dashboard-funnel";
-import { formatDollars } from "../../shared/format-dollars";
+} from "@agent-native/toolkit/dashboard/dashboard-funnel";
+import { formatDollars } from "@agent-native/toolkit/dashboard/format-dollars";
+import {
+  durationTicks,
+  formatDuration,
+} from "@agent-native/toolkit/dashboard/format-duration";
+import { isSafeSvgHexColor } from "@agent-native/toolkit/dashboard/svg-color";
 import {
   FUNNEL_OUTCOME_REPORT_COLORS,
   FUNNEL_OUTCOME_SEGMENTS,
   type FunnelOutcomeSegment,
-} from "../../shared/tokens/funnel-outcome-colors";
+} from "@agent-native/toolkit/dashboard/tokens/funnel-outcome-colors";
 
 export { estimateTextWidth };
 
@@ -45,7 +49,11 @@ export type ReportChartBand = {
 
 export type ReportChartAxis = "left" | "right";
 
-export type ReportChartValueFormatter = "number" | "currency" | "percent";
+export type ReportChartValueFormatter =
+  | "number"
+  | "currency"
+  | "percent"
+  | "duration";
 
 export type ReportChartSeries = {
   label: string;
@@ -110,7 +118,6 @@ export const REPORT_CHART_FONT_FAMILY = OG_FONT_FAMILY;
 const BROWSER_FONT_FAMILY =
   "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
 
-const HEX_COLOR = /^#[0-9a-fA-F]{3,8}$/;
 const NEUTRAL_COLOR = "#71717a";
 
 function escapeXml(value: unknown): string {
@@ -122,12 +129,8 @@ function escapeXml(value: unknown): string {
 }
 
 function safeColor(value: string | undefined, fallback: string): string {
-  const candidate = value?.trim();
-  if (candidate && HEX_COLOR.test(candidate)) return candidate;
-  const fallbackCandidate = fallback?.trim();
-  if (fallbackCandidate && HEX_COLOR.test(fallbackCandidate)) {
-    return fallbackCandidate;
-  }
+  if (isSafeSvgHexColor(value)) return value.trim();
+  if (isSafeSvgHexColor(fallback)) return fallback.trim();
   return NEUTRAL_COLOR;
 }
 
@@ -145,6 +148,7 @@ function formatTick(
     const percent = value <= 1 && value >= -1 ? value * 100 : value;
     return `${percent.toFixed(2)}%`;
   }
+  if (formatter === "duration") return formatDuration(value);
   const abs = Math.abs(value);
   if (abs >= 1_000_000_000) return `${(value / 1_000_000_000).toFixed(1)}b`;
   if (abs >= 1_000_000) return `${(value / 1_000_000).toFixed(1)}m`;
@@ -337,6 +341,8 @@ type ResolvedSeries = {
 type AxisScale = {
   min: number;
   span: number;
+  /** Labelled values, bottom to top. */
+  ticks: number[];
   yFor: (value: number) => number;
   zeroY: number;
 };
@@ -345,14 +351,24 @@ function buildAxisScale(
   values: number[],
   chartBottom: number,
   plotHeight: number,
+  formatter?: ReportChartValueFormatter,
 ): AxisScale {
-  const min = Math.min(0, ...values);
+  const observedMin = Math.min(0, ...values);
   const observedMax = values.length ? Math.max(...values) : 0;
-  const max = observedMax > 0 ? observedMax : min < 0 ? 0 : 1;
+  // Duration axes step in whole units (10 min, 6 hours) like the dashboard
+  // axis, so no two labels round to the same text; others split into quarters.
+  const duration =
+    formatter === "duration" ? durationTicks(observedMin, observedMax) : null;
+  const min = duration?.[0] ?? observedMin;
+  const max =
+    duration?.[duration.length - 1] ??
+    (observedMax > 0 ? observedMax : min < 0 ? 0 : 1);
   const span = max - min || 1;
+  const ticks =
+    duration ?? [0, 1, 2, 3, 4].map((index) => min + span * (index / 4));
   const yFor = (value: number) =>
     chartBottom - ((value - min) / span) * plotHeight;
-  return { min, span, yFor, zeroY: yFor(0) };
+  return { min, span, ticks, yFor, zeroY: yFor(0) };
 }
 
 function stackSegments(
@@ -774,32 +790,53 @@ function renderCartesianChartSvg({
           ),
         );
 
+  // Each axis formats its values like the first series drawn on it.
+  const leftFormatter = series.find(
+    (entry) => entry.axis !== "right",
+  )?.formatter;
+  const rightFormatter = series.find(
+    (entry) => entry.axis === "right",
+  )?.formatter;
   const leftScale = buildAxisScale(
     axisValues(
       dualAxis ? leftAxisIndexes : leftAxisIndexes.concat(rightAxisIndexes),
     ),
     chartBottom,
     plotHeight,
+    leftFormatter,
   );
   const rightScale = dualAxis
-    ? buildAxisScale(axisValues(rightAxisIndexes), chartBottom, plotHeight)
+    ? buildAxisScale(
+        axisValues(rightAxisIndexes),
+        chartBottom,
+        plotHeight,
+        rightFormatter,
+      )
     : leftScale;
-  const leftFormatter = series[leftAxisIndexes[0]]?.formatter;
-  const rightFormatter = series[rightAxisIndexes[0]]?.formatter;
   const scaleFor = (seriesIndex: number): AxisScale =>
     dualAxis && series[seriesIndex].axis === "right" ? rightScale : leftScale;
 
   const labelStep = Math.max(1, Math.ceil(labels.length / 8));
 
-  const grid = Array.from({ length: 5 }, (_, index) => {
-    const fraction = (4 - index) / 4;
-    const value = leftScale.min + leftScale.span * fraction;
-    const y = leftScale.yFor(value);
-    const rightTick = dualAxis
-      ? `<text x="${chartRight + 10}" y="${(y + 4).toFixed(1)}" text-anchor="start" font-size="11" fill="${theme.tickColor}">${escapeXml(formatTick(rightScale.min + rightScale.span * fraction, rightFormatter))}</text>`
-      : "";
-    return `<line x1="${chartLeft}" x2="${chartRight}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${theme.gridColor}" stroke-width="0.8"/><text x="${chartLeft - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="${theme.tickColor}">${escapeXml(formatTick(value, leftFormatter))}</text>${rightTick}`;
-  }).join("");
+  // Gridlines follow the left axis. The right axis labels its own ticks, which
+  // share the left lines unless one side is a duration.
+  const gridLines = [...leftScale.ticks]
+    .reverse()
+    .map((value) => {
+      const y = leftScale.yFor(value);
+      return `<line x1="${chartLeft}" x2="${chartRight}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${theme.gridColor}" stroke-width="0.8"/><text x="${chartLeft - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="${theme.tickColor}">${escapeXml(formatTick(value, leftFormatter))}</text>`;
+    })
+    .join("");
+  const rightTicks = dualAxis
+    ? [...rightScale.ticks]
+        .reverse()
+        .map(
+          (value) =>
+            `<text x="${chartRight + 10}" y="${(rightScale.yFor(value) + 4).toFixed(1)}" text-anchor="start" font-size="11" fill="${theme.tickColor}">${escapeXml(formatTick(value, rightFormatter))}</text>`,
+        )
+        .join("")
+    : "";
+  const grid = gridLines + rightTicks;
 
   const xLabels = categoryAxis
     ? labels

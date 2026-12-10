@@ -1,7 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { sessionResolutionFailure } from "./session-resolution-errors.js";
+
 const mocks = vi.hoisted(() => ({
   awaitBootstrap: vi.fn(async () => {}),
+  captureError: vi.fn(),
+  setResponseHeader: vi.fn(),
   emitter: { on: vi.fn() },
   execute: vi.fn(),
   getH3App: vi.fn(),
@@ -10,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   hasCollabState: vi.fn(),
   resolveAccess: vi.fn(),
   assertAccess: vi.fn(),
+  readCollabBody: vi.fn(async (event: { body?: unknown }) => event.body ?? {}),
   postAwareness: vi.fn(async () => ({ ok: true })),
   getActiveUsers: vi.fn(async () => ({ users: [] })),
   getCollabState: vi.fn(async () => ({ state: "" })),
@@ -36,6 +41,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("h3", () => ({
   defineEventHandler: (handler: unknown) => handler,
   getMethod: (event: { method: string }) => event.method,
+  setResponseHeader: mocks.setResponseHeader,
   setResponseStatus: (event: { status?: number }, status: number) => {
     event.status = status;
   },
@@ -44,6 +50,10 @@ vi.mock("h3", () => ({
 vi.mock("../collab/awareness.js", () => ({
   postAwareness: mocks.postAwareness,
   getActiveUsers: mocks.getActiveUsers,
+}));
+vi.mock("../collab/payload.js", () => ({
+  DEFAULT_COLLAB_MAX_PAYLOAD_BYTES: 2 * 1024 * 1024,
+  readCollabBody: mocks.readCollabBody,
 }));
 vi.mock("../collab/emitter.js", () => ({
   getCollabEmitter: () => mocks.emitter,
@@ -67,6 +77,7 @@ vi.mock("../collab/ydoc-manager.js", () => ({
   seedFromJson: mocks.seedFromJson,
 }));
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => ({
     execute: mocks.execute,
     ...(mocks.transaction ? { transaction: mocks.transaction } : {}),
@@ -82,6 +93,9 @@ vi.mock("../sharing/access.js", () => ({
 }));
 vi.mock("./auth.js", () => ({
   getSession: mocks.getSession,
+}));
+vi.mock("./capture-error.js", () => ({
+  captureError: mocks.captureError,
 }));
 vi.mock("./core-routes-plugin.js", () => ({
   FRAMEWORK_ROUTE_PREFIX: "/_agent-native",
@@ -155,6 +169,26 @@ afterEach(() => {
 });
 
 describe("collab lazy source seeding", () => {
+  it.each([
+    { code: "57014", status: 503 },
+    { code: "42501", status: 500 },
+  ])(
+    "refuses collaboration before using an unreadable org: $code",
+    async ({ code }) => {
+      const cause = Object.assign(new Error("Fake membership failure"), {
+        code,
+      });
+      const error = sessionResolutionFailure(cause);
+      mocks.getOrgContext.mockRejectedValue(error);
+      const handler = await mountCollabHandler();
+      await expect(handler(makeEvent())).rejects.toBe(error);
+      expect(mocks.runWithRequestContext).not.toHaveBeenCalled();
+      expect(mocks.execute).not.toHaveBeenCalled();
+      expect(mocks.getCollabState).not.toHaveBeenCalled();
+      expect(mocks.postCollabUpdate).not.toHaveBeenCalled();
+    },
+  );
+
   it("does not scan source rows during plugin startup", async () => {
     await mountCollabHandler();
     await vi.advanceTimersByTimeAsync(1000);
@@ -360,6 +394,146 @@ describe("collab lazy source seeding", () => {
 
     await expect(handler(makeEvent())).resolves.toEqual({ error: "Not found" });
     expect(mocks.execute).not.toHaveBeenCalled();
+  });
+
+  it("answers a transient database failure during access with a sanitized 503", async () => {
+    const diagnostic =
+      "server login has been failing, cached error: the database system is in recovery mode (server_login_retry)";
+    const cause = Object.assign(new Error(diagnostic), { code: "57P03" });
+    mocks.resolveAccess.mockRejectedValue(cause);
+    const handler = await mountCollabHandler({
+      access: {
+        mode: "resource",
+        resourceType: "design",
+        resolveResourceId: () => "design-1",
+      },
+    });
+    const event = makeEvent() as ReturnType<typeof makeEvent> & {
+      status?: number;
+    };
+
+    const response = await handler(event);
+
+    expect(event.status).toBe(503);
+    expect(mocks.setResponseHeader).toHaveBeenCalledWith(
+      event,
+      "Retry-After",
+      "5",
+    );
+    expect(response).toEqual({
+      error: "The database is temporarily unavailable. Please retry.",
+      code: "database_unavailable",
+    });
+    expect(JSON.stringify(response)).not.toContain("server_login_retry");
+    expect(mocks.captureError).toHaveBeenCalledOnce();
+    expect(mocks.captureError).toHaveBeenCalledWith(
+      expect.objectContaining({ cause }),
+      expect.objectContaining({
+        route: "/_agent-native/collab/:docId/:action",
+        errorMessagePolicy: "omit",
+        tags: expect.objectContaining({ failureClass: "transient-database" }),
+      }),
+    );
+    expect(mocks.getCollabState).not.toHaveBeenCalled();
+  });
+
+  it("rethrows a connection-like error with no database provenance", async () => {
+    const error = new Error("Connection terminated unexpectedly");
+    mocks.resolveAccess.mockRejectedValue(error);
+    const handler = await mountCollabHandler({
+      access: {
+        mode: "resource",
+        resourceType: "design",
+        resolveResourceId: () => "design-1",
+      },
+    });
+    const event = makeEvent();
+
+    await expect(handler(event)).rejects.toBe(error);
+
+    expect(mocks.captureError).not.toHaveBeenCalled();
+    expect(mocks.setResponseHeader).not.toHaveBeenCalledWith(
+      event,
+      "Retry-After",
+      expect.anything(),
+    );
+    expect(mocks.getCollabState).not.toHaveBeenCalled();
+  });
+
+  it("allows viewers to post resource awareness within the payload limit", async () => {
+    mocks.resolveAccess.mockResolvedValue({
+      resource: { ownerEmail: "owner@example.com", orgId: "org-1" },
+    });
+    const handler = await mountCollabHandler({
+      access: {
+        mode: "resource",
+        resourceType: "design",
+        resolveResourceId: () => "design-1",
+      },
+    });
+    const event = makeEvent();
+    event.method = "POST";
+    event.url = new URL("http://localhost/design-file-1/awareness");
+    event.headers.set("content-length", "128");
+
+    await expect(handler(event)).resolves.toEqual({ ok: true });
+
+    expect(mocks.resolveAccess).toHaveBeenCalledWith(
+      "design",
+      "design-1",
+      undefined,
+      { skipResourceBody: true },
+    );
+    expect(mocks.assertAccess).not.toHaveBeenCalled();
+    expect(mocks.postAwareness).toHaveBeenCalledOnce();
+    expect(event.context._collabAwarenessScope).toEqual({
+      resourceType: "design",
+      resourceId: "design-1",
+      owner: "owner@example.com",
+      orgId: "org-1",
+    });
+    expect(event.context._collabMaxPayloadBytes).toBe(2 * 1024 * 1024);
+  });
+
+  it("accepts a stale awareness clear after its resource is deleted", async () => {
+    const handler = await mountCollabHandler({
+      maxPayloadBytes: 64,
+      access: {
+        mode: "resource",
+        resourceType: "design",
+        resolveResourceId: () => null,
+      },
+    });
+    const event = makeEvent();
+    event.method = "POST";
+    event.url = new URL("http://localhost/design-file-1/awareness");
+    event.body = { state: null };
+
+    await expect(handler(event)).resolves.toBeNull();
+
+    expect(event.status).toBe(204);
+    expect(mocks.readCollabBody).toHaveBeenCalledWith(event);
+    expect(event.context._collabMaxPayloadBytes).toBe(64);
+    expect(mocks.postAwareness).not.toHaveBeenCalled();
+  });
+
+  it("keeps presence writes to a deleted resource as not found", async () => {
+    const handler = await mountCollabHandler({
+      access: {
+        mode: "resource",
+        resourceType: "design",
+        resolveResourceId: () => null,
+      },
+    });
+    const event = makeEvent();
+    event.method = "POST";
+    event.url = new URL("http://localhost/design-file-1/awareness");
+    event.body = { state: JSON.stringify({ visible: true }) };
+
+    await expect(handler(event)).resolves.toEqual({ error: "Not found" });
+
+    expect(event.status).toBe(404);
+    expect(mocks.postAwareness).not.toHaveBeenCalled();
   });
 
   it("maps a JSON collab id back to its source row", async () => {

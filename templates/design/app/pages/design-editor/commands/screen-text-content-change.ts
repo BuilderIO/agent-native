@@ -1,11 +1,8 @@
-import {
-  applyVisualEdit,
-  buildCodeLayerProjection,
-  removeCodeLayerNodeFromHtml,
-} from "@shared/code-layer";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { applyVisualEdit, buildCodeLayerProjection } from "@shared/code-layer";
 import { linkedComponentRootForNode } from "@shared/component-links";
+import { isRunningAppSourceType } from "@shared/source-mode";
 import type { Dispatch, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type { ElementInfo } from "@/components/design/types";
 import type { ClipboardContentMutationPublication } from "@/lib/clipboard-content-lineage";
@@ -23,7 +20,10 @@ import type {
   TextCommitStatus,
 } from "@/pages/design-editor/command-types";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
-import type { PendingTextCreationFinalization } from "@/pages/design-editor/history";
+import {
+  NOT_A_TEXT_CREATION,
+  type PendingTextCreationFinalization,
+} from "@/pages/design-editor/history";
 import { setCodeLayerAttributeInHtml } from "@/pages/design-editor/html-layer-positioning";
 import type { PendingRelativeStyleOperation } from "@/pages/design-editor/pending-edits";
 import { resolveOverviewScreenSourceType } from "@/pages/design-editor/pending-edits";
@@ -40,6 +40,10 @@ import {
   mapAcceptedSelectionNode,
   projectAcceptedSource,
 } from "./selection-publication";
+import {
+  removeEmptiedTextLayer,
+  textCommitSelectionMovedOn,
+} from "./text-content-change";
 
 export interface ScreenTextContentChangeArgs {
   activeFile: DesignFile;
@@ -80,6 +84,7 @@ export interface ScreenTextContentChangeArgs {
       originalHtml?: string;
       routePath?: string;
       relativeOperations?: Record<string, PendingRelativeStyleOperation>;
+      owedTextPending?: boolean;
     },
   ) => TextCommitStatus;
   liveScreenSnapshotsById: Record<string, LiveScreenSnapshot>;
@@ -142,6 +147,7 @@ export function runScreenTextContentChange(
     originalHtml?: string;
     routePath?: string;
     relativeOperations?: Record<string, PendingRelativeStyleOperation>;
+    owedTextPending?: boolean;
   },
 ): TextCommitStatus {
   const overviewScreen = overviewScreens.find(
@@ -153,13 +159,13 @@ export function runScreenTextContentChange(
   );
   const canEditScreen =
     canEditDesign ||
-    (screenSourceType === "localhost" && canEditLiveScreen?.(screenId));
+    (isRunningAppSourceType(screenSourceType) && canEditLiveScreen?.(screenId));
   if (screenId === activeFile?.id) {
     if (!canEditScreen) return "refused";
     return handleTextContentChange(selector, value, elementInfo, details);
   }
   if (!canEditScreen) return "refused";
-  if (screenSourceType === "localhost") {
+  if (isRunningAppSourceType(screenSourceType)) {
     recordPendingLiveTextEdit(screenId, selector, value, elementInfo, details);
     setActiveFileId(screenId);
     setActiveTool("move");
@@ -190,8 +196,10 @@ export function runScreenTextContentChange(
     const durableNodeId =
       targetNode.dataAttributes["data-agent-native-node-id"];
     if (!durableNodeId || !applyLinkedComponentEdit) {
-      toast.error(t("designEditor.patchProof.selectorMissing"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.patchProof.selectorMissing"),
+        timeout: 4000,
       });
       return "refused";
     }
@@ -204,11 +212,7 @@ export function runScreenTextContentChange(
     setMode("edit");
     return "accepted";
   }
-  const isEmpty = value.trim().length === 0;
-  const removedContent =
-    isEmpty && targetNode
-      ? removeCodeLayerNodeFromHtml(baseContent, targetNode)
-      : null;
+  const removedContent = removeEmptiedTextLayer(baseContent, targetNode, value);
   const patch = !removedContent
     ? applyVisualEdit(
         baseContent,
@@ -226,13 +230,14 @@ export function runScreenTextContentChange(
     (patch?.result.status === "applied" ? patch.content : null) ??
     updateElementContentInHtml(baseContent, selector, value, details?.html);
   if (!nextContent) {
-    toast.error(
-      codeLayerPatchMessage(
+    toast.add({
+      type: "error",
+      title: codeLayerPatchMessage(
         patch?.result.message,
         t("designEditor.patchProof.selectorMissing"),
       ),
-      { duration: 4000 },
-    );
+      timeout: 4000,
+    });
     return "refused";
   }
   const nextProjection = buildCodeLayerProjection(nextContent, { source });
@@ -253,15 +258,17 @@ export function runScreenTextContentChange(
         defaultTextLayerName(value),
       ) ?? nextContent)
     : nextContent;
-  const finalizedCreation = prepareTextCreationFinalization(
-    screenId,
-    [
-      elementInfo?.sourceId,
-      targetNode?.id,
-      targetNode ? bridgeSourceIdForCodeLayerNode(targetNode) : null,
-    ],
-    namedContent,
-  );
+  const finalizedCreation = details?.owedTextPending
+    ? NOT_A_TEXT_CREATION
+    : prepareTextCreationFinalization(
+        screenId,
+        [
+          elementInfo?.sourceId,
+          targetNode?.id,
+          targetNode ? bridgeSourceIdForCodeLayerNode(targetNode) : null,
+        ],
+        namedContent,
+      );
   const contentToApply = finalizedCreation.isCreationCommit
     ? namedContent
     : nextContent;
@@ -309,8 +316,23 @@ export function runScreenTextContentChange(
         nextNodeCandidate,
       )
     : nextNodeCandidate;
-  if (nextNode) setSelectedLayerIdsState([nextNode.id]);
+  const followsSelection = !finalizedCreation.isCreationCommit;
+  if (nextNode) {
+    const nextLayerId = nextNode.id;
+    setSelectedLayerIdsState((current) =>
+      followsSelection &&
+      textCommitSelectionMovedOn(projection, targetNode, { layerIds: current })
+        ? current
+        : [nextLayerId],
+    );
+  }
   setSelectedElement((previous) => {
+    if (
+      followsSelection &&
+      textCommitSelectionMovedOn(projection, targetNode, { element: previous })
+    ) {
+      return previous;
+    }
     const base =
       elementInfo ?? (previous?.selector === selector ? previous : undefined);
     return base

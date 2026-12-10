@@ -31,6 +31,9 @@ root script test forces a full run.
 
 ## Adding a test
 
+First decide whether the test should exist: `test-audit` owns that gate and
+its junk patterns. This section covers where it lives and what runs it.
+
 - **Put it in the workspace of the code it proves.** Targeted runs test the
   changed packages and their dependents (`...{packages/core}`), so a test
   in another package either runs on unrelated changes or never runs on
@@ -39,8 +42,8 @@ root script test forces a full run.
   function, then a component or `.db.test.ts`, then browser E2E last.
   Some E2E suites, such as Design's, run only after merge and cannot fail
   a PR. Do not restate one assertion at several tiers.
-  `design-editor-architecture` covers failing-first proof and mutation
-  audits.
+  `templates/design/.agents/skills/design-editor-architecture/SKILL.md` covers
+  failing-first proof and mutation audits.
 - **A new test joins an existing lane or job.** It never gets a job of its
   own. A changed root `scripts/*.test.ts`, or the test beside a changed
   guard script, runs in `Security guards` through the `script_tests`
@@ -50,7 +53,26 @@ root script test forces a full run.
   file from disk (a skill, a fixture, a template) will not rerun when only
   that file changes. Import it, or teach `requiresFullCoreFastTests` in
   `scripts/ci-test-lanes.ts` about the path.
+- **Prefer an oracle to hand-picked expected values.** Sometimes a reference
+  decides the right answer: a public spec through a library (RFC 5545 via
+  `rrule`), the schema, or an older implementation. Then write a fast-check
+  property against it. `templates/calendar/server/lib/series-recurrence.oracle.spec.ts`
+  found three recurrence bugs that the example tests had passed over. Mark a
+  confirmed bug `it.fails` with an `// oracle finding:` comment. Never loosen
+  the property instead.
+- **A surviving mutant is a line no test can fail on.** `pnpm mutation:changed`
+  runs Stryker on the lines this branch added in `packages/core/src`. CI runs it
+  as `Mutation test changed Core lines`. It runs only specs named `<module>.*`
+  beside the mutated file (`poll.ts` runs `poll.spec.ts` and
+  `poll.settings-scope.spec.ts`, not `poll-settings-scope.spec.ts`; a dash names
+  a different module). A spec with the wrong prefix passes locally but counts as
+  no coverage there.
+- Snapshot output is for reading; reviewers read its diff beside the code diff.
 - Never skip, disable, or quarantine a test to get green.
+  `guard:no-oracle-loosening` fails a branch that adds `.skip`/`.only`, test
+  retries, or `passWithNoTests`, or that removes more assertions from a test
+  file than it adds. The exception is when an `oracle-change: <reason>` comment
+  says what behaviour changed.
 
 ## Writing a browser E2E test
 
@@ -93,13 +115,13 @@ core. The shared config's 25% default is for laptops, and on CI's 4-vCPU
 runners it meant one worker: a core shard took 542 s at one worker and 201 s
 at four, on the same CPU time. On the 60-slot pool that let two full-width
 lanes replace five, but each lane then ran ~18 min of packages one after
-another. With 500 slots CI plans eight lanes (`LANES` in `ci.yml`): each costs
+another. With 500 slots CI plans twelve lanes (`LANES` in `ci.yml`): each costs
 ~100 s of setup, and the planner balances lanes by test-file count.
 
 - **Large packages are sharded too.** `splitLargePackages` in
   `scripts/ci-test-lanes.ts` splits a package heavier than a fair lane share
   into Vitest `--shard`s, so Design no longer sets the floor for every lane.
-  Only a bare `vitest` test script can be sharded, and no shard drops below
+  Only a `vitest` test script (optionally behind a `pnpm <script> &&` prefix, as Design has) can be sharded, and no shard drops below
   `MIN_SHARD_FILES`.
 
 - **Let CI override the worker count.** A package that pins `maxWorkers`
@@ -108,7 +130,8 @@ another. With 500 slots CI plans eight lanes (`LANES` in `ci.yml`): each costs
 - **Leave headroom for work inside a test body.** Booting PGlite or
   importing a server bundle takes several times longer when every core is
   busy, and a different test crosses the limit each run. The shared config
-  allows 30 s; do not add a stricter per-block timeout.
+  allows 30 s, and `guard:no-wall-clock-assertions` rejects a test or hook
+  timeout below the config's.
 - **Give parallel workers separate databases.** A file that opens the
   database without `DATABASE_URL` gets the default directory, whose lock
   admits one process at a time. Core's Vitest setup gives each worker slot

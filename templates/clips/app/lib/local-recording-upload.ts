@@ -1,6 +1,7 @@
-import { appBasePath } from "@agent-native/core/client/api-path";
+import { appApiPath } from "@agent-native/core/client/api-path";
 import { callAction } from "@agent-native/core/client/hooks";
 import { waitForAcceptedRecordingAfterFinalizeError } from "@shared/finalize-recovery";
+import type { RecordingCaptureMetadata } from "@shared/recording-capture";
 import {
   chunkUploadUrl,
   classifyUploadResponseError,
@@ -250,6 +251,7 @@ export interface LocalUploadOptions {
     /** The account that recorded it; the stored copy's owner wins. */
     ownerEmail?: string | null;
     recordingPlatform?: LocalRecorderPlatform | null;
+    captureMetadata?: RecordingCaptureMetadata | null;
     /** False when the recorder never delivered its final chunk. */
     whole?: boolean;
   };
@@ -323,6 +325,8 @@ export async function uploadLocalRecording(
           ownerEmail: stored?.meta.ownerEmail ?? memorySource.ownerEmail,
           recordingPlatform:
             stored?.meta.recordingPlatform ?? memorySource.recordingPlatform,
+          captureMetadata:
+            memorySource.captureMetadata ?? stored?.meta.captureMetadata,
           recordingId: localId,
           localOnly: stored?.meta.localOnly ?? true,
           bytes: memorySource.blob.size,
@@ -568,6 +572,7 @@ async function createAndUpload(
         width: meta.width,
         height: meta.height,
         mimeType: meta.mimeType,
+        captureMetadata: meta.captureMetadata ?? undefined,
         requestStreaming: true,
         folderId: options.folderId ?? undefined,
         spaceIds: options.spaceIds,
@@ -595,7 +600,9 @@ async function createAndUpload(
       "Clips did not return an upload target.",
     );
   }
-  const abortUrl = `${appBasePath()}${target.abortUrl ?? `/api/uploads/${serverId}/abort`}`;
+  const abortUrl = appApiPath(
+    target.abortUrl ?? `/api/uploads/${serverId}/abort`,
+  );
   const withAbortUrl = (error: unknown) =>
     Object.assign(error as object, { abortUrl });
 
@@ -616,7 +623,7 @@ async function createAndUpload(
     // coercion-ok: the thumbnail sweeper fills in a missing poster later.
   });
 
-  const base = `${appBasePath()}${target.uploadChunkUrl}`;
+  const base = appApiPath(target.uploadChunkUrl);
   const total = Math.max(1, Math.ceil(blob.size / UPLOAD_SLICE_BYTES));
   let finalBody: Record<string, unknown> | null = null;
   try {
@@ -634,6 +641,9 @@ async function createAndUpload(
               height: meta.height,
               hasAudio: meta.hasAudio,
               hasCamera: meta.hasCamera,
+              captureMetadata: meta.captureMetadata
+                ? JSON.stringify(meta.captureMetadata)
+                : undefined,
             }
           : {}),
       });

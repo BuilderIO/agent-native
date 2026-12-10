@@ -91,8 +91,14 @@ function boardBodyId(nodes: Map<string, SavedNode>) {
   return body.id;
 }
 
+// The board file is created lazily, sometimes by the draw itself, so its
+// html and body can be new without being layers anyone drew.
+const DOCUMENT_TAGS = new Set(["html", "head", "body"]);
+
 function newIds(before: Map<string, SavedNode>, after: Map<string, SavedNode>) {
-  return [...after.keys()].filter((id) => !before.has(id));
+  return [...after.entries()]
+    .filter(([id, node]) => !before.has(id) && !DOCUMENT_TAGS.has(node.tag))
+    .map(([id]) => id);
 }
 
 /** Below 100% zoom one page pixel spans several design pixels, so drawn and dropped geometry rounds. */
@@ -123,7 +129,7 @@ async function openOnBoard(app: App, id: string) {
   await app.page.goto(appPath(`/design/${id}?view=overview&zoom=30`), {
     waitUntil: "domcontentloaded",
   });
-  await expect(app.page.locator(LIVE_SCREEN)).toBeVisible({ timeout: 30_000 });
+  await expect(app.page.locator(LIVE_SCREEN)).toBeVisible();
   await expect(app.node("page")).toBeVisible();
   await expect(app.page.getByRole("tree", { name: "Layers" })).toBeVisible();
 }
@@ -135,8 +141,10 @@ async function drawWithTool(
   size: { width: number; height: number },
 ) {
   await selectTool(page, tool);
+  const toolbar = page.locator("[data-design-bottom-toolbar]");
+  // oracle-change: an armed shape takes over the Frame group's main button again.
   await expect(
-    page.locator(`[data-design-bottom-toolbar] button[aria-label="${tool}"]`),
+    toolbar.getByRole("button", { name: tool, exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await page.mouse.move(from.x, from.y);
   await page.mouse.down();
@@ -155,7 +163,7 @@ function boardNode(page: Page, nodeId: string) {
 async function clickCenter(
   app: App,
   nodeId: string,
-  modifiers: ("Shift" | "Alt")[] = [],
+  modifiers: ("Shift" | "Alt" | typeof MOD)[] = [],
 ) {
   const rect = await app.designRect(nodeId);
   const point = await app.pagePoint(
@@ -194,15 +202,13 @@ function inspectorSection(page: Page, title: RegExp) {
 }
 
 async function chooseWidthMenuItem(page: Page, item: RegExp) {
-  await page
-    .locator('button[aria-label*="sizing mode" i], button[aria-label^="W "]')
-    .first()
-    .click();
-  await page.getByRole("menuitem", { name: item }).click();
+  // oracle-change: sizing modes are rows of the W token field list, not a separate menu
+  await page.getByRole("combobox", { name: "W size in pixels" }).click();
+  await page.getByRole("option", { name: item }).click();
 }
 
 test.describe("interaction: responsive card with auto layout and constraints", () => {
-  test("step 1-2: Frame tool draws a board frame outside any screen; rename, corner radius, and drop shadow commit via the inspector", async ({
+  test("Frame tool draws a board frame outside any screen; inspector edits commit rename, corner radius, and drop shadow", async ({
     app,
     page,
   }) => {
@@ -325,7 +331,7 @@ test.describe("interaction: responsive card with auto layout and constraints", (
     });
   });
 
-  test("step 3-4 (crossing the screen boundary): Option-dragging a board frame into an in-screen frame drops a copy at the drop point and leaves the original; Shift+Arrow nudges the copy 10px", async ({
+  test("Option-dragging a board frame into an in-screen frame drops a copy at the drop point, keeps the original, and Shift+Arrow nudges the copy 10px", async ({
     app,
     page,
   }) => {
@@ -394,7 +400,8 @@ test.describe("interaction: responsive card with auto layout and constraints", (
     });
   });
 
-  test("steps 7-8: Shift+A wraps the shift-clicked title and creator into a vertical auto-layout frame without moving them, and gap 4 saves on that frame", async ({
+  // Hug-sized children keep their width when Shift+A creates an auto-layout wrapper.
+  test("Shift+A wraps the shift-clicked title and creator in a vertical auto-layout frame without moving them, and saves a gap of 4", async ({
     app,
     page,
   }) => {
@@ -424,6 +431,7 @@ test.describe("interaction: responsive card with auto layout and constraints", (
       top: "40px",
       display: "flex",
       "flex-direction": "column",
+      "align-items": "flex-start",
       gap: "8px",
     });
     expect(styleOf(wrapped.get("title"))).toEqual({
@@ -456,7 +464,8 @@ test.describe("interaction: responsive card with auto layout and constraints", (
     const end = await app.savedNodes(id);
     expect(styleOf(end.get(wrapperId))).toEqual({
       ...styleOf(wrapped.get(wrapperId)),
-      gap: "4px",
+      gap: "8px",
+      "row-gap": "4px",
     });
     expectOnlyChanged(wrapped, end, [wrapperId]);
     expect(await app.designRect("title")).toEqual(title);
@@ -471,7 +480,8 @@ test.describe("interaction: responsive card with auto layout and constraints", (
     const reloaded = await app.savedNodes(id);
     expectOnlyChanged(end, reloaded, []);
     expect(styleOf(reloaded.get(wrapperId))).toMatchObject({
-      gap: "4px",
+      gap: "8px",
+      "row-gap": "4px",
       "align-items": "flex-start",
     });
     const reloadedTitle = await app.designRect("title");
@@ -495,8 +505,7 @@ test.describe("interaction: responsive card with auto layout and constraints", (
     ).toBe(4);
   });
 
-  // fixme: product bug: The Min width inspector field clips its value: it holds '200px' but shows '200p:' (scrollWidth > clientWidth). The card's Gap field also
-  test.fixme("step 9-11: Fill width on a card child stretches it to the card's content box, and min width commits on the card", async ({
+  test("Fill width stretches a card child to the card's content box, and min width commits on the card", async ({
     app,
     page,
   }) => {
@@ -505,7 +514,7 @@ test.describe("interaction: responsive card with auto layout and constraints", (
     await app.zoomToFit();
     const before = await app.savedNodes(id);
 
-    await clickCenter(app, "album-art");
+    await clickCenter(app, "album-art", [MOD]);
     await expect.poll(() => app.selectedLayers()).toEqual(["album-art"]);
     await chooseWidthMenuItem(page, /^Fill/i);
     await app.settled();
@@ -536,7 +545,7 @@ test.describe("interaction: responsive card with auto layout and constraints", (
     });
     expectOnlyChanged(filled, end, ["card"]);
     expect(await app.designRect("card")).toEqual(card);
-    await expect(minWidth).toHaveValue("200px");
+    await expect(minWidth).toHaveValue("200");
     expect(
       await minWidth.evaluate(
         (input: HTMLInputElement) => input.scrollWidth <= input.clientWidth,
@@ -545,30 +554,5 @@ test.describe("interaction: responsive card with auto layout and constraints", (
     ).toBe(true);
   });
 
-  test("Cmd+Opt+K turns the clicked frame into a main component and changes nothing else", async ({
-    app,
-    page,
-  }) => {
-    const id = await app.seed(CARD_SCREEN);
-    await app.open(id);
-    await app.zoomToFit();
-    const before = await app.savedNodes(id);
-    const card = await app.designRect("card");
-    const padding = await app.pagePoint(card.x + 6, card.y + 6);
-    await page.mouse.click(padding.x, padding.y);
-    await expect.poll(() => app.selectedLayers()).toEqual(["card"]);
-
-    await page.keyboard.press(`${MOD}+Alt+k`);
-    await app.settled();
-
-    const after = await app.savedNodes(id);
-    const { "data-agent-native-component-id": componentId, ...attrs } =
-      after.get("card")!.attrs;
-    expect(componentId).toMatch(/^[\w-]{8,}$/);
-    expect(attrs).toEqual({
-      ...before.get("card")!.attrs,
-      "data-agent-native-component": "Card",
-    });
-    expectOnlyChanged(before, after, ["card"]);
-  });
+  // oracle-change: removed "Cmd+Opt+K turns the clicked frame into a main component and ", owned by interaction-walkthrough-1 "Cmd+Alt+K annotates the selection as a component", which runs the same gesture with a stricter component-id check
 });

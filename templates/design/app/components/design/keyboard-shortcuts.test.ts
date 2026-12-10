@@ -1,14 +1,34 @@
+// oracle-change: Annotate and the Draw tool were removed from Design, so the Draw shortcut row and its lab filter tests are gone
 import { describe, expect, it } from "vitest";
 
-import { createCoreCommands } from "./code-workbench/commands";
 import { buildShortcutSections } from "./keyboard-shortcut-sections";
 import {
   DESIGN_SHORTCUT_CATEGORIES,
+  DESIGN_HELD_SHORTCUTS,
   DESIGN_SHORTCUTS,
   formatShortcutKeycaps,
   formatShortcutLabel,
-  getUnavailableShortcutIds,
 } from "./keyboard-shortcuts";
+
+// Monaco code editor removed from Design; its tests went with it.
+// oracle-change(templates/design/app/components/design/code-workbench/CodeWorkbenchLoader.test.tsx): the Monaco code editor was removed from Design, so its tests are deleted with it
+// oracle-change(templates/design/app/components/design/code-workbench/editor/BufferSync.test.tsx): the Monaco code editor was removed from Design, so its tests are deleted with it
+// oracle-change(templates/design/app/components/design/code-workbench/editor/StatusBar.test.ts): the Monaco code editor was removed from Design, so its tests are deleted with it
+// oracle-change(templates/design/app/components/design/code-workbench/editor/monaco-theme.test.ts): the Monaco code editor was removed from Design, so its tests are deleted with it
+// oracle-change(templates/design/app/components/design/code-workbench/editor/tab-drag.test.ts): the Monaco code editor was removed from Design, so its tests are deleted with it
+// oracle-change(templates/design/app/components/design/code-workbench/explorer/ExplorerView.test.tsx): the Monaco code editor was removed from Design, so its tests are deleted with it
+// oracle-change(templates/design/app/components/design/code-workbench/explorer/FileTree.test.tsx): the Monaco code editor was removed from Design, so its tests are deleted with it
+// oracle-change(templates/design/app/components/design/code-workbench/format/format-on-open.test.ts): the Monaco code editor was removed from Design, so its tests are deleted with it
+// oracle-change(templates/design/app/components/design/code-workbench/format/prettier-format.test.ts): the Monaco code editor was removed from Design, so its tests are deleted with it
+// oracle-change(templates/design/app/components/design/code-workbench/model-registry.spec.ts): the Monaco code editor was removed from Design, so its tests are deleted with it
+// oracle-change(templates/design/app/components/design/code-workbench/quickinput/fuzzy.test.ts): the Monaco code editor was removed from Design, so its tests are deleted with it
+// oracle-change(templates/design/app/components/design/code-workbench/search/search-engine.test.ts): the Monaco code editor was removed from Design, so its tests are deleted with it
+// oracle-change(templates/design/app/components/design/code-workbench/store.spec.tsx): the Monaco code editor was removed from Design, so its tests are deleted with it
+// oracle-change(templates/design/app/components/design/code-workbench/workbench.test.ts): the Monaco code editor was removed from Design, so its tests are deleted with it
+// oracle-change(templates/design/app/components/design/code-workbench/workspace/inline-provider.test.ts): the Monaco code editor was removed from Design, so its tests are deleted with it
+// oracle-change(templates/design/app/components/design/code-workbench/workspace/localhost-provider.test.ts): the Monaco code editor was removed from Design, so its tests are deleted with it
+// oracle-change(templates/design/app/components/design/code-workbench/workspace/tree.test.ts): the Monaco code editor was removed from Design, so its tests are deleted with it
+// oracle-change(templates/design/e2e/code-workbench-local-files.spec.ts): the Monaco code editor was removed from Design, so its tests are deleted with it
 
 describe("keyboard shortcuts catalog", () => {
   it("keeps the Design category order and gives every category real commands", () => {
@@ -42,24 +62,7 @@ describe("keyboard shortcuts catalog", () => {
       expect(shortcut.bindings.length).toBeGreaterThan(0);
     }
   });
-
-  it("takes code-specific rows from the live workbench command registry", () => {
-    const commands = createCoreCommands().filter(
-      (command) => command.keybindings?.length,
-    );
-    expect(commands).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({
-          id: "workbench.save",
-          keybindings: ["$mod+s"],
-        }),
-        expect.objectContaining({
-          id: "workbench.commandPalette",
-          keybindings: ["$mod+shift+p", "f1"],
-        }),
-      ]),
-    );
-  });
+  // oracle-change: the Monaco code editor was removed from Design, so its shortcuts section and tests are gone
 
   it("formats platform modifiers as individual keycaps", () => {
     expect(formatShortcutKeycaps("$mod+shift+p", true)).toEqual([
@@ -108,13 +111,12 @@ describe("keyboard shortcuts catalog", () => {
 });
 
 describe("shortcut sections", () => {
-  const build = (query: string, codeCommands = createCoreCommands()) =>
+  const build = (query: string) =>
     buildShortcutSections({
       query,
       applePlatform: false,
       categoryLabel: (category) => category,
       rowLabel: (labelKey) => labelKey.split(".").pop() ?? labelKey,
-      codeCommands,
     });
 
   it("returns every category once, in catalog order, with no query", () => {
@@ -124,18 +126,48 @@ describe("shortcut sections", () => {
   });
 
   it("lists each Design shortcut exactly once across sections", () => {
-    const ids = build("")
+    const ids = buildShortcutSections({
+      query: "",
+      applePlatform: true,
+      categoryLabel: (category) => category,
+      rowLabel: (labelKey) => labelKey,
+    })
       .flatMap((section) => section.rows)
-      .filter((row) => row.source === "design")
       .map((row) => row.id);
-    expect(ids.sort()).toEqual(DESIGN_SHORTCUTS.map((item) => item.id).sort());
+    expect(ids.sort()).toEqual(
+      [...DESIGN_SHORTCUTS, ...DESIGN_HELD_SHORTCUTS]
+        .map((item) => item.id)
+        .sort(),
+    );
   });
 
-  it("places workbench commands under their mapped categories", () => {
-    const edit = build("").find((section) => section.category === "edit");
-    expect(edit?.rows.find((row) => row.id === "workbench.save")?.badge).toBe(
-      "code",
-    );
+  it("finds working canvas shortcuts by name", () => {
+    const found = (query: string) =>
+      build(query)
+        .flatMap((section) => section.rows)
+        .map((row) => row.id);
+    expect(found("rename")).toContain("rename");
+    expect(found("toggleHidden")).toContain("toggle-hidden");
+    expect(found("toggleLocked")).toContain("toggle-locked");
+    expect(found("alignHorizontalCenters")).toContain("align-center-h");
+    expect(found("alignVerticalCenters")).toContain("align-center-v");
+    expect(found("distributeHorizontal")).toContain("distribute-horizontal");
+    expect(found("setOpacity")).toContain("set-opacity");
+  });
+
+  it("only lists the vertical distribute chord where it is bound", () => {
+    const ids = (applePlatform: boolean) =>
+      buildShortcutSections({
+        query: "",
+        applePlatform,
+        categoryLabel: (category) => category,
+        rowLabel: (labelKey) => labelKey,
+      })
+        .flatMap((section) => section.rows)
+        .map((row) => row.id);
+    expect(ids(true)).toContain("distribute-vertical");
+    expect(ids(false)).not.toContain("distribute-vertical");
+    expect(ids(false)).toContain("distribute-horizontal");
   });
 
   it("drops categories with no matching row", () => {
@@ -155,53 +187,37 @@ describe("shortcut sections", () => {
     expect(build("qqqqq")).toEqual([]);
   });
 
-  const rowIds = (annotateEnabled: boolean, query = "") =>
+  const rowIds = (query = "") =>
     buildShortcutSections({
       query,
       applePlatform: false,
       categoryLabel: (category) => category,
       rowLabel: (labelKey) => labelKey.split(".").pop() ?? labelKey,
-      codeCommands: [],
-      unavailableIds: getUnavailableShortcutIds({ annotateEnabled }),
     })
       .flatMap((section) => section.rows)
       .map((row) => row.id);
 
-  it("leaves out the Draw row only when the Annotate lab is off", () => {
-    expect(rowIds(true)).toContain("draw-tool");
-    const withoutDraw = rowIds(false);
-    expect(withoutDraw).not.toContain("draw-tool");
-    expect(withoutDraw).toContain("pen-tool");
-    expect(withoutDraw).toHaveLength(rowIds(true).length - 1);
-  });
-
-  it("lists the Text, shape and comment rows whatever the Annotate lab says", () => {
-    for (const annotateEnabled of [true, false]) {
-      expect(rowIds(annotateEnabled)).toEqual(
-        expect.arrayContaining([
-          "text-tool",
-          "rectangle",
-          "line",
-          "arrow",
-          "ellipse",
-          "comment-tool",
-          "toggle-comments",
-        ]),
-      );
-    }
-  });
-
-  it("does not match a hidden row by its key", () => {
-    expect(rowIds(false, "shift y")).not.toContain("draw-tool");
-  });
-
-  it("hands equal flags the same array, so the dialog does not rebuild its rows", () => {
-    expect(getUnavailableShortcutIds({ annotateEnabled: true })).toBe(
-      getUnavailableShortcutIds({ annotateEnabled: true }),
+  it("lists the Text, shape and comment rows and no Draw row", () => {
+    expect(rowIds()).toEqual(
+      expect.arrayContaining([
+        "text-tool",
+        "rectangle",
+        "line",
+        "arrow",
+        "ellipse",
+        "comment-tool",
+        "toggle-comments",
+        "pen-tool",
+      ]),
     );
-    expect(getUnavailableShortcutIds({ annotateEnabled: false })).toEqual([
-      "draw-tool",
-    ]);
-    expect(getUnavailableShortcutIds({ annotateEnabled: true })).toEqual([]);
+    expect(rowIds()).not.toContain("draw-tool");
+    expect(rowIds("shift y")).not.toContain("draw-tool");
+  });
+});
+
+describe("held keys", () => {
+  it("reads a lone ⌥ as its keycap on each platform", () => {
+    expect(formatShortcutKeycaps("alt", true)).toEqual(["⌥"]);
+    expect(formatShortcutKeycaps("alt", false)).toEqual(["Alt"]);
   });
 });

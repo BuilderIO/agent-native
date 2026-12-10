@@ -70,7 +70,54 @@ async function installBridge(page: import("@playwright/test").Page) {
   await page.waitForSelector('[data-agent-native-edit-overlay="shield"]');
 }
 
+// These layers sit inside an unnamed row, so a plain click selects the row.
+async function deepSelectAt(
+  page: import("@playwright/test").Page,
+  x: number,
+  y: number,
+) {
+  await page.keyboard.down("Meta");
+  await page.mouse.click(x, y);
+  await page.keyboard.up("Meta");
+}
+
 describe("padding interaction bridge", () => {
+  it("deep-selects the neighboring layer through a margin tick", async () => {
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage();
+      await page.setContent(
+        MARGIN_LEAF.replace(
+          "</body>",
+          '<div id="neighbor" data-agent-native-node-id="neighbor" style="position:absolute;left:240px;top:280px;width:160px;height:30px;background:navy">Neighbor</div></body>',
+        ),
+      );
+      await installBridge(page);
+      await deepSelectAt(page, 320, 230);
+      const margin = page.locator('[data-spacing-key="margin:bottom"]');
+      await margin.waitFor();
+      const box = await margin.boundingBox();
+      if (!box) throw new Error("Missing bottom margin handle");
+      const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+      expect(
+        await page.evaluate(
+          ({ x, y }) =>
+            document.elementFromPoint(x, y)?.getAttribute("data-spacing-key"),
+          point,
+        ),
+      ).toBe("margin:bottom");
+      await deepSelectAt(page, point.x, point.y);
+      const selection = page.locator(
+        '[data-agent-native-edit-overlay="selection"]',
+      );
+      expect(await selection.boundingBox()).toEqual(
+        await page.locator("#neighbor").boundingBox(),
+      );
+    } finally {
+      await browser.close();
+    }
+  });
+
   it("uses one visual tick length for horizontal and vertical padding indicators", async () => {
     const browser = await chromium.launch({ headless: true });
     try {
@@ -305,7 +352,8 @@ describe("padding interaction bridge", () => {
 
       const card = page.locator("#card");
       const cardBox = (await card.boundingBox())!;
-      await page.mouse.click(
+      await deepSelectAt(
+        page,
         cardBox.x + cardBox.width / 2,
         cardBox.y + cardBox.height / 2,
       );
@@ -385,7 +433,8 @@ describe("padding interaction bridge", () => {
 
       const item = page.locator("#leaf");
       const itemBox = (await item.boundingBox())!;
-      await page.mouse.click(
+      await deepSelectAt(
+        page,
         itemBox.x + itemBox.width / 2,
         itemBox.y + itemBox.height / 2,
       );
@@ -507,7 +556,8 @@ describe("padding interaction bridge", () => {
 
       const item = page.locator("#auto");
       const itemBox = (await item.boundingBox())!;
-      await page.mouse.click(
+      await deepSelectAt(
+        page,
         itemBox.x + itemBox.width / 2,
         itemBox.y + itemBox.height / 2,
       );

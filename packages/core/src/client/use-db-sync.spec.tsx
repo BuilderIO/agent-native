@@ -5,7 +5,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getBrowserTabId } from "./browser-tab-id.js";
-import { useChangeVersion } from "./use-change-version.js";
+import { getChangeVersion, useChangeVersion } from "./use-change-version.js";
 import {
   isInteractionCriticalSyncEvent,
   subscribeSyncEvents,
@@ -46,10 +46,30 @@ class QueryClientProbe {
   }
 }
 
+const browserTabIdStateSymbol = Symbol.for(
+  "@agent-native/core/client/browser-tab-id",
+);
+
+function resetBrowserTabIdState() {
+  const state = (globalThis as typeof globalThis & Record<symbol, unknown>)[
+    browserTabIdStateSymbol
+  ];
+  if (!state || typeof state !== "object") return;
+  const tabState = state as {
+    ids: Map<string, string>;
+    aliases?: Map<string, { storageKey: string; id: string }>;
+    pendingId: string | null;
+  };
+  tabState.ids.clear();
+  tabState.aliases?.clear();
+  tabState.pendingId = null;
+}
+
 function SyncProbe({
   queryClient,
   actionInvalidatePredicate,
   suppressActionInvalidationFor,
+  queryKeys,
   onEvent,
 }: {
   queryClient: QueryClientProbe;
@@ -58,6 +78,7 @@ function SyncProbe({
     events: readonly { source?: string; key?: string }[],
   ) => boolean;
   suppressActionInvalidationFor?: string[];
+  queryKeys?: string[];
   onEvent?: (data: any) => void;
 }) {
   useDbSync({
@@ -69,6 +90,7 @@ function SyncProbe({
     pauseWhenHidden: false,
     actionInvalidatePredicate,
     suppressActionInvalidationFor,
+    queryKeys,
     onEvent,
   });
   return null;
@@ -126,6 +148,8 @@ function resultlessActionInvalidations(
   );
 }
 
+// oracle-change: Background polling requires opt-in and action invalidation no longer claims a render.
+// oracle-change(packages/core/src/server/active-turn.spec.ts): The global active-turn heartbeat and its server marker are removed.
 describe("useDbSync", () => {
   let roots: Root[] = [];
   let containers: HTMLDivElement[] = [];
@@ -146,7 +170,11 @@ describe("useDbSync", () => {
     roots = [];
     containers = [];
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
     vi.useRealTimers();
+    window.sessionStorage.clear();
+    window.history.replaceState({}, "", "/");
+    resetBrowserTabIdState();
     _resetSyncTransportRegistryForTests();
   });
 
@@ -185,6 +213,7 @@ describe("useDbSync", () => {
       useDbSync({
         queryClient,
         sseUrl: false,
+        realtime: false,
         onEvent: (event) => observedEvents.push(event),
       });
       return null;
@@ -231,6 +260,389 @@ describe("useDbSync", () => {
     expect(invalidatedQueryKeys(queryClient.calls)).toEqual([
       ["action"],
       ["action"],
+    ]);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("invalidates the originating tab's navigation command on completion of an action that wrote it", async () => {
+    const queryClient = new QueryClientProbe();
+    const fetchMock = vi.fn();
+    const observedEvents: Array<{ source?: string; key?: string }> = [];
+    vi.stubGlobal("fetch", fetchMock);
+
+    function RunProbe() {
+      useDbSync({
+        queryClient,
+        sseUrl: false,
+        realtime: false,
+        onEvent: (event) => observedEvents.push(event),
+      });
+      return null;
+    }
+
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    roots.push(root);
+    containers.push(container);
+
+    await act(async () => {
+      root.render(<RunProbe />);
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent("agent-native:tool-done", {
+          detail: {
+            tool: "create-item",
+            navigationKeys: ["navigate:browser-tab-a"],
+            completedSideEffect: true,
+            tabId: "chat-tab-a",
+            browserTabId: "browser-tab-a",
+          },
+        }),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 260));
+    });
+
+    const keys = invalidatedQueryKeys(queryClient.calls);
+    expect(keys).toContainEqual(["navigate-command", "browser-tab-a"]);
+    expect(keys).not.toContainEqual(["navigate-command", "chat-tab-a"]);
+    expect(keys).not.toContainEqual(["navigate-command"]);
+    expect(keys).not.toContainEqual(["app-state"]);
+    const appStateCall = queryClient.calls.find(
+      (call) => call?.predicate && !call.queryKey,
+    );
+    expect(
+      appStateCall?.predicate?.({
+        queryKey: ["app-state", "navigate:browser-tab-a"],
+      }),
+    ).toBe(true);
+    expect(
+      appStateCall?.predicate?.({
+        queryKey: ["app-state", "selection:chat-tab-a"],
+      }),
+    ).toBe(false);
+    expect(
+      isInteractionCriticalSyncEvent({
+        source: "app-state",
+        key: "navigate:browser-tab-a",
+      }),
+    ).toBe(true);
+    expect(observedEvents).toContainEqual(
+      expect.objectContaining({
+        source: "app-state",
+        key: "navigate:browser-tab-a",
+      }),
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("uses the run's starting mount for navigation invalidation after navigation", async () => {
+    const queryClient = new QueryClientProbe();
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    function RunProbe() {
+      useDbSync({
+        queryClient,
+        sseUrl: false,
+        realtime: false,
+      });
+      return null;
+    }
+
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    roots.push(root);
+    containers.push(container);
+
+    await act(async () => {
+      root.render(<RunProbe />);
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: {
+            isRunning: true,
+            tabId: "chat-tab-a",
+            browserTabId: "browser-tab-risk",
+          },
+        }),
+      );
+      window.dispatchEvent(
+        new CustomEvent("agent-native:tool-done", {
+          detail: {
+            tool: "navigate",
+            completedSideEffect: true,
+            tabId: "chat-tab-a",
+            browserTabId: "browser-tab-chat",
+          },
+        }),
+      );
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: {
+            isRunning: false,
+            tabId: "chat-tab-a",
+            browserTabId: "browser-tab-chat",
+          },
+        }),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 260));
+    });
+
+    const navigateCommandKeys = invalidatedQueryKeys(queryClient.calls).filter(
+      (key) => key?.[0] === "navigate-command",
+    );
+    expect(navigateCommandKeys).toEqual([
+      ["navigate-command", "browser-tab-risk"],
+      ["navigate-command", "browser-tab-risk"],
+    ]);
+    expect(navigateCommandKeys).not.toContainEqual([
+      "navigate-command",
+      "browser-tab-chat",
+    ]);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("resolves a pending run-start identity before navigation invalidation", async () => {
+    window.sessionStorage.clear();
+    resetBrowserTabIdState();
+    vi.stubGlobal("__AGENT_NATIVE_CONFIG__", {
+      workspaceRuntime: true,
+      workspaceAppMountPaths: ["/mail", "/calendar"],
+    });
+    vi.spyOn(performance, "getEntriesByType").mockImplementation((type) =>
+      type === "navigation"
+        ? ([{ type: "reload" }] as PerformanceNavigationTiming[])
+        : [],
+    );
+    window.sessionStorage.setItem(
+      "agent-native:browser-tab-id:/mail",
+      "stored-mail-id",
+    );
+    window.history.replaceState({}, "", "/mail/inbox");
+    expect(getBrowserTabId()).toBe("stored-mail-id");
+    window.history.replaceState({}, "", "/opening");
+    const pendingId = getBrowserTabId();
+
+    const queryClient = new QueryClientProbe();
+    const fetchMock = vi.fn();
+    const observedEvents: SyncEvent[] = [];
+    vi.stubGlobal("fetch", fetchMock);
+
+    function RunProbe() {
+      useDbSync({
+        queryClient,
+        pollUrl: "/poll",
+        sseUrl: false,
+        realtime: false,
+        onEvent: (event) => observedEvents.push(event),
+      });
+      return null;
+    }
+
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    roots.push(root);
+    containers.push(container);
+
+    await act(async () => {
+      root.render(<RunProbe />);
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: {
+            isRunning: true,
+            tabId: "chat-tab-a",
+            browserTabId: pendingId,
+            runId: "run-pending-id",
+          },
+        }),
+      );
+    });
+
+    window.history.replaceState({}, "", "/mail/inbox");
+    expect(getBrowserTabId()).toBe("stored-mail-id");
+    window.history.replaceState({}, "", "/calendar/inbox");
+    const destinationId = getBrowserTabId();
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent("agent-native:tool-done", {
+          detail: {
+            tool: "navigate",
+            completedSideEffect: true,
+            tabId: "chat-tab-a",
+            browserTabId: destinationId,
+            runId: "run-pending-id",
+          },
+        }),
+      );
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: {
+            isRunning: false,
+            tabId: "chat-tab-a",
+            browserTabId: destinationId,
+            runId: "run-pending-id",
+          },
+        }),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 260));
+    });
+
+    const navigateCommandKeys = invalidatedQueryKeys(queryClient.calls).filter(
+      (key) => key?.[0] === "navigate-command",
+    );
+    expect(navigateCommandKeys).toEqual([
+      ["navigate-command", "stored-mail-id"],
+      ["navigate-command", "stored-mail-id"],
+    ]);
+    expect(navigateCommandKeys).not.toContainEqual([
+      "navigate-command",
+      pendingId,
+    ]);
+    expect(navigateCommandKeys).not.toContainEqual([
+      "navigate-command",
+      destinationId,
+    ]);
+    expect(observedEvents).toContainEqual(
+      expect.objectContaining({
+        source: "app-state",
+        key: "navigate:stored-mail-id",
+      }),
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("replaces an interrupted run's starting mount when a new run begins", async () => {
+    const queryClient = new QueryClientProbe();
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    function RunProbe() {
+      useDbSync({
+        queryClient,
+        sseUrl: false,
+        realtime: false,
+      });
+      return null;
+    }
+
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    roots.push(root);
+    containers.push(container);
+
+    await act(async () => {
+      root.render(<RunProbe />);
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: {
+            isRunning: true,
+            tabId: "chat-tab-a",
+            browserTabId: "browser-tab-risk",
+            runId: "run-interrupted",
+          },
+        }),
+      );
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: {
+            isRunning: true,
+            tabId: "chat-tab-a",
+            browserTabId: "browser-tab-calendar",
+          },
+        }),
+      );
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: {
+            isRunning: true,
+            tabId: "chat-tab-a",
+            browserTabId: "browser-tab-calendar",
+            runId: "run-current",
+          },
+        }),
+      );
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: {
+            isRunning: false,
+            tabId: "chat-tab-a",
+            browserTabId: "browser-tab-risk",
+            runId: "run-interrupted",
+          },
+        }),
+      );
+      window.dispatchEvent(
+        new CustomEvent("agent-native:tool-done", {
+          detail: {
+            tool: "navigate",
+            completedSideEffect: true,
+            tabId: "chat-tab-a",
+            browserTabId: "browser-tab-risk",
+            runId: "run-interrupted",
+          },
+        }),
+      );
+      window.dispatchEvent(
+        new CustomEvent("agent-native:tool-done", {
+          detail: {
+            tool: "navigate",
+            completedSideEffect: true,
+            tabId: "chat-tab-a",
+            browserTabId: "browser-tab-mail",
+            runId: "run-current",
+          },
+        }),
+      );
+      window.dispatchEvent(
+        new CustomEvent("agentNative.chatRunning", {
+          detail: {
+            isRunning: false,
+            tabId: "chat-tab-a",
+            browserTabId: "browser-tab-mail",
+            runId: "run-current",
+          },
+        }),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 260));
+    });
+
+    const navigateCommandKeys = invalidatedQueryKeys(queryClient.calls).filter(
+      (key) => key?.[0] === "navigate-command",
+    );
+    expect(navigateCommandKeys).toEqual([
+      ["navigate-command", "browser-tab-calendar"],
+      ["navigate-command", "browser-tab-calendar"],
+    ]);
+    expect(navigateCommandKeys).not.toContainEqual([
+      "navigate-command",
+      "browser-tab-risk",
+    ]);
+    expect(navigateCommandKeys).not.toContainEqual([
+      "navigate-command",
+      "browser-tab-mail",
     ]);
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -346,6 +758,19 @@ describe("useDbSync", () => {
     expect(invalidatedQueryKeys(result.queryClient.calls)).toContainEqual([
       "navigate-command",
     ]);
+  });
+
+  it("bumps the app-state wildcard for an unscoped remote state event", async () => {
+    const before = getChangeVersion("app-state:*");
+    const result = await renderWithEvent({
+      version: before + 1,
+      source: "app-state",
+      type: "change",
+    });
+    roots.push(result.root);
+    containers.push(result.container);
+
+    expect(getChangeVersion("app-state:*")).toBeGreaterThan(before);
   });
 
   it("invalidates only the originating tab's navigate command cache", async () => {
@@ -590,6 +1015,7 @@ describe("useDbSync", () => {
   });
 
   it("still refetches action queries when an action event rides alongside app-state churn", async () => {
+    vi.useFakeTimers();
     const queryClient = new QueryClientProbe();
     const fetchMock = vi.fn(
       async () =>
@@ -622,9 +1048,14 @@ describe("useDbSync", () => {
     containers.push(container);
 
     await act(async () => {
-      root.render(<SyncProbe queryClient={queryClient} />);
+      root.render(
+        <SyncProbe queryClient={queryClient} queryKeys={["sql-chart"]} />,
+      );
       await Promise.resolve();
       await Promise.resolve();
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(250);
     });
 
     const keys = invalidatedQueryKeys(queryClient.calls);
@@ -821,6 +1252,51 @@ describe("useDbSync", () => {
       await Promise.resolve();
     });
     expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
+
+  it("refetches mounted queries and restarts from the current watermark after a resync response", async () => {
+    vi.useFakeTimers();
+    const queryClient = new QueryClientProbe();
+    let calls = 0;
+    const urls: string[] = [];
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      urls.push(String(input));
+      calls++;
+      return calls === 1
+        ? new Response(
+            JSON.stringify({ error: "SYNC_EVENT_READ_UNAVAILABLE" }),
+            { status: 409 },
+          )
+        : new Response(JSON.stringify({ version: 20, events: [] }));
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    roots.push(root);
+    containers.push(container);
+
+    await act(async () => {
+      root.render(
+        <SyncProbe queryClient={queryClient} queryKeys={["sql-chart"]} />,
+      );
+      await Promise.resolve();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(
+      queryClient.calls[0]?.predicate?.({ queryKey: ["action", "list-items"] }),
+    ).toBe(true);
+    expect(queryClient.calls[0]?.predicate?.({ queryKey: ["unrelated"] })).toBe(
+      false,
+    );
+    expect(queryClient.calls[0]?.predicate?.({ queryKey: ["sql-chart"] })).toBe(
+      true,
+    );
+    expect(urls[1]).toContain("since=0");
   });
 
   it("polls at 60s while idle and switches immediately to 2s for an active agent run", async () => {

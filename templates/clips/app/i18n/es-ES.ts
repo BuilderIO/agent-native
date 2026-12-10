@@ -1,6 +1,32 @@
 const messages = {
+  composerSources: {
+    reference: "Referenciar una grabación…",
+    group: "Grabaciones",
+    authentication: "Inicia sesión para añadir una referencia.",
+    invalid: "Elige una referencia válida antes de enviar.",
+    unavailable:
+      "Una referencia seleccionada ya no está disponible. Elimínala o selecciónala de nuevo.",
+  },
   meetingAsk: {
     resizeOrDismissAnswers: "Cambiar el tamaño o cerrar las respuestas",
+  },
+  meetingBrowserConfirmation:
+    "Clips detecta actividad del micrófono en este navegador, pero no puede saber qué pestaña está en la reunión.",
+  meetingReplacement: {
+    title: "Hay notas de reunión que requieren atención",
+    description:
+      "No se pudieron guardar las notas de la reunión anterior. Cópialas antes de empezar esta reunión.",
+    copyAndStart: "Copiar notas y empezar",
+    actionFailed:
+      "No se pudo continuar con la recuperación de la reunión. Inténtalo de nuevo.",
+  },
+  quitRecovery: {
+    title: "Clips aún está terminando la reunión",
+    body: "Clips aún no ha terminado de detener y guardar esta reunión. Si sales ahora, es posible que se pierda la transcripción más reciente.",
+    keepOpen: "Mantener Clips abierto",
+    quitAnyway: "Salir de todos modos",
+    actionFailed:
+      "Clips no pudo actualizar el estado de recuperación. Inténtalo de nuevo.",
   },
   lookbackContext: {
     includeLast: "Incluir los últimos",
@@ -225,7 +251,7 @@ const messages = {
     noSpaces: "Reúne los Clips de tu equipo en un solo lugar",
     noSpacesAdminCta:
       "Pide a un administrador de la organización que cree el primer espacio.",
-    desktopCta: "Obtener la app de escritorio",
+    desktopCta: "Aplicación de escritorio de Agent-Native",
     desktopTitle: "Obtén la app de escritorio de Clips.",
     desktopBody:
       "Graba desde la barra de menús, con atajo global y actualizaciones automáticas.",
@@ -295,6 +321,55 @@ const messages = {
     clipsRestoreFailed: "{{count}} clips no se pudieron restaurar",
     clipsPermanentlyDeleted: "{{count}} clips eliminados permanentemente",
     clipsDeleteFailed: "{{count}} clips no se pudieron eliminar",
+    deletedMediaPending:
+      "Vídeo eliminado de Clips. Se están realizando las comprobaciones de eliminación.",
+    deletedMediaBlocked:
+      "Vídeo eliminado de Clips. No se pudo confirmar la eliminación de los archivos.",
+    deletedMediaRetained:
+      "Grabación eliminada. Se conservaron los archivos multimedia que otras grabaciones aún usan.",
+    clipsDeletedMediaPending:
+      "Vídeos eliminados de Clips: {{count}}. Se están realizando las comprobaciones de eliminación.",
+    clipsDeletedMediaBlocked:
+      "Vídeos eliminados de Clips: {{count}}. No se pudo confirmar la eliminación de los archivos.",
+    clipsDeletedMediaRetained:
+      "Grabaciones eliminadas: {{count}}. Se conservaron los archivos multimedia que otras grabaciones aún usan.",
+    deletedMediaFinalizing:
+      "Vídeo eliminado de Clips. Hay que reintentar la actualización del uso de almacenamiento.",
+    clipsDeletedMediaFinalizing:
+      "Vídeos eliminados de Clips: {{count}}. Hay que reintentar la actualización del uso de almacenamiento.",
+    mediaCleanupFinalizing:
+      "Hay que reintentar la actualización del uso de almacenamiento",
+    mediaCleanupFinalizingHelp:
+      "Las comprobaciones de eliminación de archivos terminaron, pero este vídeo podría seguir contando para tu límite de almacenamiento. Reintenta la actualización del uso para actualizar tu total de almacenamiento.",
+    mediaCleanupListLabel: "Eliminación de archivos multimedia",
+    mediaCleanupPending: "Comprobaciones de eliminación en curso",
+    mediaCleanupPendingHelp:
+      "Clips sigue comprobándolo en segundo plano. Puedes salir de esta página y consultar las actualizaciones en la Papelera.",
+    mediaCleanupBlocked:
+      "No se pudo confirmar la eliminación de los archivos de vídeo",
+    mediaCleanupBlockedHelp:
+      "Los archivos de vídeo almacenados podrían seguir existiendo. Reintentar la eliminación inicia otro intento. Puedes salir de esta página y consultar el resultado en la Papelera.",
+    mediaCleanupReconnect:
+      "Vuelve a conectar el almacenamiento para eliminar los archivos multimedia de grabaciones eliminadas",
+    mediaCleanupRetained:
+      "Los archivos multimedia compartidos de grabaciones eliminadas se conservan mientras otras grabaciones los usen",
+    mediaCleanupHelp: "Más información",
+    mediaCleanupRetryFiles: "Reintentar eliminación",
+    mediaCleanupRetryingFiles:
+      "Reintentando la eliminación de los archivos de vídeo",
+    mediaCleanupRetryUsage: "Reintentar actualización de uso",
+    mediaCleanupRetryingUsage:
+      "Reintentando la actualización del uso de almacenamiento",
+    mediaCleanupRemoved: "Archivos multimedia eliminados",
+    mediaCleanupUsageUpdated: "Uso de almacenamiento actualizado",
+    mediaCleanupStillBlocked:
+      "Todavía no se pudo confirmar la eliminación de los archivos de vídeo",
+    mediaCleanupStillFinalizing:
+      "Todavía hay que reintentar la actualización del uso de almacenamiento",
+    mediaCleanupRetryFailed:
+      "No se pudo iniciar el reintento. Vuelve a intentarlo.",
+    mediaCleanupLoadFailed:
+      "No se pudo cargar el estado de eliminación de archivos multimedia",
   },
   recordingRoute: {
     pageTitle: "Grabación de clip · Clips",
@@ -311,6 +386,17 @@ const messages = {
     noAccess: "Es posible que no tengas acceso a este clip.",
     backToLibrary: "Volver a la biblioteca",
     sharedWithYou: "Compartido contigo",
+    motionCaptureRequested: "Captura de movimiento solicitada",
+    captureTrackReported: "La pista indica {{fps}} fps",
+    captureRateMeasured: "Medición: {{fps}} fps",
+    captureRateUnverified: "Frecuencia de fotogramas sin verificar",
+    captureMarkers: "Marcadores de captura",
+    captureMarkerActionIntent: "Intención de acción",
+    captureMarkerObservedEndpoint: "Resultado observado",
+    captureMarkerNote: "Nota",
+    captureMarkerUnmapped: "Sin asignar",
+    captureMarkerUncertainty: "±{{milliseconds}} ms",
+    seekToCaptureMarker: "Ir a {{label}} en {{timestamp}}",
     storageStillDisconnected: "El almacenamiento aún no está conectado",
     finishBuilderOrS3:
       "Usa el almacenamiento de Builder.io o configura almacenamiento compatible con S3 y vuelve a intentarlo.",
@@ -330,6 +416,9 @@ const messages = {
     fillerCompleted: "Eliminación de palabras de relleno completada",
     workflowReady: "Flujo de trabajo listo",
     workflowFailed: "No se pudo generar el flujo de trabajo",
+    workflowCancelled: "Se canceló la generación del flujo de trabajo",
+    workflowTimedOut:
+      "La generación del flujo de trabajo superó el tiempo límite",
     transcriptionCompleted: "Transcripción completada",
     transcriptNotReady: "La transcripción aún no está lista",
     tryAfterTranscription:
@@ -344,6 +433,8 @@ const messages = {
     fillerQueued: "Eliminando palabras de relleno…",
     silenceQueued: "Eliminando silencios…",
     workflowQueued: "Generando flujo de trabajo…",
+    workflowStillGenerating: "El flujo de trabajo sigue generándose…",
+    workflowTakingLonger: "Esto está tardando más de lo habitual…",
     pageTitle: "Grabación de clips · Clips",
     loomMissingUrl: "A esta grabación Loom le falta su fuente URL.",
     finalizeFailed: "Finalización fallida ({{status}})",
@@ -448,45 +539,13 @@ const messages = {
     linkExpired: "Enlace caducado",
     linkExpiredMessage:
       "El creador estableció una caducidad para este enlace para compartir.",
-    privateClip: "Clip privado",
-    privateClipMessage:
-      "Este clip es privado. Solicita acceso y se notificará al propietario.",
-    privateClipSignedOutMessage:
-      "Este clip es privado. Inicia sesión o introduce tu correo para solicitar acceso.",
-    requestAccess: "Solicitar acceso",
-    requestAccessDialogTitle: "Solicitar acceso",
-    requestAccessDialogDescription:
-      "Elige cómo puede identificarte el propietario al compartir este clip.",
-    requestAccessSignIn: "Iniciar sesión o registrarse",
-    requestAccessOr: "o",
-    requestAccessEmailLabel: "Dirección de correo electrónico",
-    requestAccessEmailPlaceholder: "you@example.com",
-    requestAccessEmailHint:
-      "Cuando se conceda el acceso, inicia sesión con este correo para ver el clip.",
-    requestAccessWithEmail: "Solicitar con correo electrónico",
-    requestAccessEmailRequired: "Introduce una dirección de correo válida.",
-    requestingAccess: "Solicitando acceso...",
-    accessRequested: "Acceso solicitado",
-    accessRequestSent: "Se notificó al propietario del clip.",
-    accessRequestSentWithEmail:
-      "Se pidió al propietario que compartiera este clip con {{email}}.",
-    accessRequestFailed: "No se pudo solicitar el acceso. Inténtalo de nuevo.",
-    accessApprovalTitle: "Acceso concedido",
-    accessApprovalAlreadyTitle: "El acceso ya está concedido",
-    accessApprovalMessage: "{{email}} ya puede ver este clip.",
-    accessApprovalAlreadyMessage: "{{email}} ya tiene acceso a este clip.",
-    accessApprovalErrorTitle: "No se pudo conceder el acceso",
-    accessApprovalInvalid:
-      "Esta solicitud de acceso no es válida o ha caducado.",
-    accessApprovalSignInTitle: "Inicia sesión para permitir el acceso",
-    accessApprovalSignInMessage:
-      "Inicia sesión como propietario o administrador del clip para aprobar esta solicitud.",
-    accessApprovalOpenClip: "Abrir clip",
-    accessApprovalSignIn: "Iniciar sesión",
-    accessApprovalLoading: "Concediendo acceso...",
     clipUnavailable: "Clip no disponible",
-    clipUnavailableMessage:
-      "Esta grabación no es pública o el enlace no es válido. Si es tu clip, inicia sesión para verificar el acceso.",
+    clipUnavailableMessage: "Este clip no se puede mostrar ahora mismo.",
+    clipNoAccess: "No tienes acceso a este clip",
+    clipMissing: "Este clip no existe",
+    clipInTrash: "Este clip está en la papelera",
+    clipInTrashAskOwner: "Pide al propietario que lo restaure.",
+    goToLibrary: "Ir a mi biblioteca",
     signIn: "Iniciar sesión",
     somethingWentWrong: "algo salió mal",
     pleaseTryAgain: "Por favor inténtalo de nuevo.",
@@ -558,6 +617,8 @@ const messages = {
     them: "A ellos",
     me: "A mí",
     regeneratingNotes: "Regenerando resumen",
+    notesAlreadyGenerating:
+      "Ya se está generando un resumen. Aparecerá aquí cuando esté listo.",
     meetingRemoved: "Reunión eliminada",
     couldNotRemoveMeeting: "No se pudo eliminar la reunión",
     couldNotLoadMeeting: "No se pudo cargar esta reunión.",
@@ -583,7 +644,24 @@ const messages = {
     desktopHint:
       "Para iniciar notas, abre Clips Desktop desde la barra de menús y elige Start Meeting Notes, o haz clic en Start notes cuando aparezca el recordatorio. Clips captura micrófono y audio del sistema, y escribe la transcripción aquí.",
     getDesktopApp: "Obtener aplicación de escritorio",
+    earlierAudioAdded_one:
+      "Se añadió {{count}} minuto de antes de que empezaras",
+    earlierAudioAdded_other:
+      "Se añadieron {{count}} minutos de antes de que empezaras",
+    earlierAudioAdded_many:
+      "Se añadieron {{count}} minutos de antes de que empezaras",
+    earlierAudioUnreadable:
+      "No se pudo comprobar si esta transcripción incluye audio anterior",
+    removeEarlierAudioTitle: "¿Quitar el audio anterior?",
+    removeEarlierAudioDescription:
+      "Se quitará de la transcripción y se volverán a generar el resumen, las tareas y la descripción del clip, aunque hayas escrito tú esa descripción. También se regenerará un título generado automáticamente; el que hayas elegido se conserva. También se eliminarán los capítulos.",
+    couldNotRemoveEarlierAudio: "No se pudo quitar el audio anterior",
     generateNotesFailed: "No se pudo generar el resumen. Intentar otra vez.",
+    notesSetupTitle: "Conecta Builder.io para generar el resumen",
+    notesSetupDescription:
+      "Clips escribe el resumen y las tareas a partir de tu transcripción con Builder.io, que incluye créditos gratuitos.",
+    notesBuilderFailed:
+      "Builder.io está conectado, pero no devolvió ningún resumen. Inténtalo de nuevo.",
     attendee_one: "asistente {{count}}",
     attendee_other: "asistentes {{count}}",
     joinCall: "Unirse a la llamada",
@@ -635,6 +713,10 @@ const messages = {
     noMatches: "Sin coincidencias.",
     noTranscript: "Aún no hay transcripción.",
     noTranscriptCaptured: "No se capturó ninguna transcripción.",
+    unreadableDescription:
+      "La transcripción guardada está dañada. Al regenerarla, se crea una nueva a partir del audio del clip.",
+    partialTranscript:
+      "Transcripción parcial: la grabación se cortó, por lo que puede faltar parte.",
     backupFailed:
       "No se capturó ningún discurso localmente y la transcripción de respaldo no finalizó. Vuelva a intentarlo o verifique los permisos de micrófono y voz.",
     backupNotSetup:
@@ -680,6 +762,14 @@ const messages = {
     errorOutOfOrder: "Línea {{line}}: esta hora es anterior a la anterior.",
     errorPastEnd: "Línea {{line}}: esta hora es posterior al final del vídeo.",
   },
+  transcriptHistory: {
+    title: "Transcripciones anteriores",
+    automatic: "Automática",
+    restore: "Restaurar",
+    restored: "Transcripción restaurada",
+    restoreFailed: "No se pudo restaurar la transcripción",
+    undo: "Deshacer",
+  },
   thumbnailPicker: {
     failedCapture: "No se pudo capturar el fotograma",
     failedGif: "No se pudo generar GIF; pruebe con un rango más corto",
@@ -707,6 +797,10 @@ const messages = {
     saveThumbnail: "Guardar miniatura",
   },
   shareDialog: {
+    enterPassword: "Introduce una contraseña",
+    showPassword: "Mostrar contraseña",
+    hidePassword: "Ocultar contraseña",
+    copyPassword: "Copiar contraseña",
     redactionsPendingTitle: "Termina las ocultaciones antes de compartir",
     redactionsPendingBody:
       "Ocultaciones pendientes: {{count}}. Aplícalas en el editor antes de compartir; el video aún contiene el contenido original.",
@@ -732,7 +826,7 @@ const messages = {
     openInCodex: "Abrir en Codex",
     copyAgentPrompt: "Copiar indicación para agente",
     agentPrompt:
-      "Lee esta URL de contexto para agentes de Clips: {{agentContextUrl}}. Lee la transcripción completa con apis.transcript y carga recommendedFrames[].url (o apis.frame.urlTemplate con atMs) como imágenes. Conserva exactamente id y agent_access. Ante cualquier error, consulta failureKind, error y nextStep en la respuesta JSON. Si failureKind=access, explica que el enlace no concede acceso; para un clip privado, pide al propietario que elija {{shareWithAgents}} en el menú Compartir de Clips y envíe el enlace generado. Si failureKind=media y la transcripción funciona, explica que no se pudo recuperar el vídeo almacenado y que otro enlace no lo solucionará. Si failureKind=processing, sigue nextStep; no significa que falte el vídeo ni que el enlace sea inválido. Si failureKind=expired, pide al propietario que amplíe o quite la caducidad del clip en el menú Compartir, guarde el cambio y después elija {{shareWithAgents}} y envíe el enlace nuevo. Usa también browserDiagnostics si está disponible para informar de un error.",
+      "Lee esta URL de contexto para agentes de Clips: {{agentContextUrl}}. Lee la transcripción completa con apis.transcript y carga recommendedFrames[].url (o apis.frame.urlTemplate con atMs) como imágenes. Conserva exactamente id y agent_access. Ante cualquier error, consulta failureKind, error y nextStep en la respuesta JSON. Si failureKind=access, explica que el enlace no concede acceso; para un clip privado, pide al propietario que elija {{shareWithAgents}} en el menú Compartir de Clips y envíe el enlace generado. Si failureKind=media y la transcripción funciona, explica que no se pudo recuperar el vídeo almacenado y que otro enlace no lo solucionará. Si failureKind=processing, sigue nextStep; no significa que falte el vídeo ni que el enlace sea inválido. Si failureKind=expired, pide al propietario que amplíe o quite la caducidad del clip en el menú Compartir, guarde el cambio y después elija {{shareWithAgents}} y envíe el enlace nuevo. Usa también browserDiagnostics si está disponible para informar de un error. Si no puedes abrir las URL de los fotogramas como imágenes, llama a la herramienta get-recording-frames de Clips con el ID de la grabación de esta URL de contexto, si está disponible. Si no, dile al usuario que conectar Clips en {{connectUrl}} te permite ver los fotogramas.",
     agentTokenDescription:
       "Enlace temporal de solo lectura para agentes, porque este clip no es público. Caduca en 2 horas.",
     agentPublicDescription:
@@ -748,12 +842,16 @@ const messages = {
     chooseFile: "Elige el archivo",
     remove: "Eliminar",
     downloadMp4: "Descargar MP4",
-    embedsNeedPublic: "Los elementos insertados necesitan un clip público",
-    embedPublicDescription:
-      "Este clip es actualmente {{visibility}}. Los iframes integrados se cargan de forma anónima, por lo que el clip debe ser público para que los espectadores lo vean.",
-    makingPublic: "Hacer público…",
-    makePublic: "Promulgar",
     askOwnerPublic: "Pídele al propietario que lo haga público.",
+    advanced: "Avanzado",
+    passwordSet: "Con contraseña",
+    noPassword: "Sin contraseña",
+    linkExpires: "El enlace caduca",
+    expiresOn: "Caduca el {{date}}",
+    neverExpires: "No caduca",
+    embedNeedsLinkAccess:
+      "Los reproductores insertados se cargan sin iniciar sesión, así que solo se reproducen si cualquier persona con el enlace puede verlo.",
+    changeGeneralAccess: "Cambiar el acceso general",
     responsive: "Responsivo (16:9)",
     fixedSize: "Tamaño fijo",
     embedIframeTitle: "Video de Clips",
@@ -874,36 +972,10 @@ const messages = {
     saved: "Guardado",
   },
   downloadRoute: {
-    pageTitle: "Descargar Clips Desktop",
-    description:
-      "Graba tu pantalla desde la bandeja del sistema. Aplicación de escritorio con actualización automática para macOS, Windows y Linux.",
-    macSublabel: "Traducido: Universal (Apple Silicon + Intel)",
-    windowsSublabel: "Instalador MSI de 64 bits",
+    pageTitle: "Descargar Agent-Native para escritorio",
     downloadFor: "Descargar para {{platform}}",
-    downloadStarted: "Descarga iniciada",
-    downloadAgain: "¿No funcionó? Intenta descargar de nuevo",
-    alsoFor: "También disponible para {{platform}}",
     backToLibrary: "Volver a la biblioteca",
-    clipsDesktop: "Descargar Clips",
-    stable: "Estable",
-    nightly: "Nightly",
-    allPlatforms: "Todas las plataformas",
-    releaseChannel: "Canal de lanzamiento",
-    switchToNightly: "Cambiar a compilaciones Nightly",
-    switchToStable: "Cambiar a compilaciones estables",
-    retry: "Intentar de nuevo",
-    mountError:
-      "Clips no pudo encontrar su ruta en este espacio de trabajo. Pide al administrador del espacio que revise la configuración de la ruta de la aplicación.",
-    heroDescription:
-      "Una grabadora de barra de menú para pantalla, cámara y pantalla + cámara. Inicio con un clic, burbuja de cámara que se puede arrastrar, enlace para compartir instantáneamente cuando se detiene.",
-    versionReleased: "Versión {{version}} - lanzada {{date}}",
-    version: "Versión {{version}}",
-    manifestError:
-      "No se pudo cargar el manifiesto de lanzamiento. Inténtalo de nuevo.",
-    loadingRelease: "Cargando la última versión...",
     chromeTitle: "Extensión Chrome para registros del navegador",
-    chromeDescription:
-      "Utilice la extensión cuando desee una grabación más una consola redactada y obtenga diagnósticos/XHR desde la pestaña desde la que inicia. La aplicación de escritorio sigue siendo la grabadora diaria más fluida.",
     installChrome: "Instalar la extensión Chrome",
     chromePending: "Chrome Web Store URL pendiente",
   },
@@ -954,8 +1026,8 @@ const messages = {
     labMeetings: "Reuniones y transcripción",
     labMeetingsDescription:
       "Prueba la captura y transcripción automática de reuniones.",
-    labWisprFlow: "Dictado por voz",
-    labWisprFlowDescription:
+    labVoiceDictation: "Dictado por voz",
+    labVoiceDictationDescription:
       "Muestra u oculta el dictado por voz en Clips Desktop.",
     labLookbackContext: "Incluir tiempo de pantalla anterior",
     labLookbackContextDescription:
@@ -1079,6 +1151,8 @@ const messages = {
     visibilityDescription:
       "Se aplica a las grabaciones que creas. Puedes cambiarla en cualquier grabación.",
     useOrgDefault: "Usar el valor predeterminado de {{org}} ({{visibility}})",
+    enforceOrgDefault:
+      "Los miembros no pueden definir su propio valor predeterminado",
     useDefault: "Usar el valor predeterminado ({{visibility}})",
     transcriptExport: "Exportación de transcripciones",
     logoDescription:
@@ -1094,6 +1168,12 @@ const messages = {
     reconnect: "Volver a conectar",
     connectedAs: "Conectado como {{account}}",
     needsReconnect: "Hay que volver a conectar {{account}}.",
+    calendarsDescription:
+      "Clips muestra las reuniones de los calendarios que actives.",
+    mainCalendar: "Calendario principal",
+    showCalendar: "Mostrar reuniones de {{calendar}}",
+    calendarsLoadFailed:
+      "No se pudieron cargar los calendarios de esta cuenta.",
     disconnectFailed: "No se pudo desconectar el calendario.",
     disconnectCalendarDescription:
       "Clips deja de sincronizar las próximas reuniones de {{account}}.",
@@ -1204,6 +1284,42 @@ const messages = {
     trackInDashboard: "Seguir en un panel",
     chooseDashboardAction: "Elegir panel",
   },
+  libraryFilters: {
+    source: "Origen",
+    sourceShort: "Origen",
+    sourceClips: "Grabado en Clips",
+    sourceContent: "Subido desde una página de Content",
+    sourceAll: "Cualquier origen",
+    madeBy: "Creado por",
+    madeByPerson: "Una persona",
+    madeByAgent: "Un agente",
+    created: "Fecha de creación",
+    sharing: "Uso compartido",
+    sharingPrivate: "Privado",
+    sharingOrg: "Organización",
+    sharingPublic: "Público",
+    sharingShared: "Compartido con alguien",
+    sharingNotShared: "No compartido con nadie",
+    length: "Duración",
+    lengthUnder1m: "Menos de 1 minuto",
+    length1To5m: "De 1 a 5 minutos",
+    length5To20m: "De 5 a 20 minutos",
+    lengthOver20m: "Más de 20 minutos",
+    tag: "Etiqueta",
+    tagOne: "etiqueta",
+    tagOther: "etiquetas",
+    transcript: "Transcripción",
+    transcriptYes: "Con transcripción",
+    transcriptNo: "Sin transcripción",
+    matchCount_one: "{{count}} clip coincide",
+    matchCount_many: "{{count}} de clips coinciden",
+    matchCount_other: "{{count}} clips coinciden",
+    showingWhere: "Se muestran los clips donde",
+    emptyTitle: "Ningún clip coincide con estos filtros",
+    emptyBody: "Cambia o borra los filtros para ver más clips.",
+    showAll: "Mostrar clips de cualquier origen",
+    clear: "Borrar filtros",
+  },
   libraryGrid: {
     spaceRoot: "Raíz del espacio",
     libraryRoot: "Raíz de la biblioteca",
@@ -1258,6 +1374,8 @@ const messages = {
     connectStorage:
       "Usa el almacenamiento de Builder.io (almacenamiento e IA en el plan gratuito) o almacenamiento compatible con S3 antes de unir grabaciones.",
     created: "Grabación unida creada",
+    timeout:
+      "Se agotó el tiempo al unir las grabaciones. Prueba con grabaciones más cortas o inténtalo de nuevo.",
     failed: "No se pudieron unir las grabaciones",
     noOtherRecordings: "No hay otras grabaciones disponibles.",
     combineOrder: "Orden de combinación",
@@ -1322,6 +1440,21 @@ const messages = {
     unresolve: "Reabrir",
     delete: "Eliminar",
     moreActions: "Más acciones para el comentario de {{author}}",
+    addEmoji: "Añadir emoji",
+    mention: "Mencionar a alguien",
+    noMatchingMembers: "No hay miembros de la organización coincidentes.",
+    format: {
+      toolbar: "Formato",
+      bold: "Negrita",
+      italic: "Cursiva",
+      strike: "Tachado",
+      code: "Código",
+      link: "Enlace",
+      linkField: "Dirección del enlace",
+      linkPlaceholder: "Pega un enlace",
+      applyLink: "Aplicar enlace",
+      removeLink: "Quitar enlace",
+    },
   },
   shareMeeting: {
     pageTitle: "Notas de reunión · Clips",
@@ -1335,12 +1468,13 @@ const messages = {
     actionItems: "Elementos de acción",
     sharedContent: "Contenido compartido",
     summaryIncluded: "Resumen, puntos clave y elementos de acción",
-    includeTranscript: "Incluir la transcripción completa",
-    includeTranscriptDescription:
-      "Cualquier persona con acceso a esta reunión puede leer la transcripción completa.",
     transcriptUnavailable: "La transcripción aún no está lista.",
-    agentLinkDescription:
-      "Este enlace temporal permite a los agentes leer estas notas de reunión sin hacerlas públicas. Caduca después de dos horas.",
+    transcriptOnShareLink: "Transcripción en el enlace para compartir",
+    transcriptOnShareLinkDescription:
+      "Las personas que invitas siempre ven la transcripción en Clips.",
+    linkShowsTranscript: "El enlace incluye la transcripción",
+    linkShowsNotesOnly: "El enlace solo muestra las notas",
+    copyAgentLink: "Copiar enlace para agente",
     transcript: "Transcripción",
     copyTranscript: "Copiar transcripción",
     transcriptCopied: "Transcripción copiada",
@@ -1392,6 +1526,15 @@ const messages = {
     playClip: "Reproducir clip",
     unsupportedFormat:
       "Este navegador no puede reproducir este video. Prueba a abrir el enlace en Chrome, Edge o Firefox.",
+    youtubeLoading: "Cargando el reproductor de YouTube",
+    youtubeUnavailable: "Este vídeo de YouTube es privado o se ha eliminado.",
+    youtubeEmbedBlocked:
+      "El propietario de este vídeo no permite reproducirlo fuera de YouTube.",
+    youtubeInvalid: "Este enlace de YouTube no lleva a un vídeo reproducible.",
+    youtubePlaybackFailed: "YouTube no ha podido reproducir este vídeo aquí.",
+    youtubeApiUnavailable:
+      "El reproductor de YouTube no se ha cargado. Revisa tu conexión o tu bloqueador de contenido y vuelve a cargar la página.",
+    watchOnYouTube: "Ver en YouTube",
   },
   searchBar: {
     placeholder: "Buscar grabaciones…",
@@ -1457,6 +1600,7 @@ const messages = {
   transcriptBubbles: {
     listening: "Escuchando…",
     noTranscript: "Aún no hay transcripción.",
+    unreadable: "No se pudo leer esta transcripción.",
     liveTranscriptDescription:
       "La transcripción en vivo aparecerá aquí cuando empiecen las notas.",
     me: "Yo",
@@ -1622,6 +1766,9 @@ const messages = {
     disconnected: "Micrófono desconectado.",
   },
   storageSetup: {
+    builderStorageOffer:
+      "El plan gratuito de Builder.io incluye almacenamiento de vídeo y configuración en un clic.",
+    customKeys: "Claves personalizadas",
     builderConnectPopupError:
       "No se pudo abrir Builder.io. Si esta aplicación está integrada en un chat, ábrela en una pestaña del navegador; de lo contrario, inténtalo de nuevo.",
     builderConnectError:
@@ -1643,8 +1790,7 @@ const messages = {
       "No se pudo confirmar que el almacenamiento de Builder.io esté listo. Inténtalo de nuevo.",
     builderConnected: "Builder.io conectado",
     waitingForBuilder: "Esperando a Builder...",
-    description:
-      "Guarda los vídeos grabados con Builder.io o con almacenamiento compatible con S3. Builder.io incluye alojamiento gratuito y créditos de IA.",
+    description: "Elige dónde guardar los vídeos grabados.",
     createBuilderAccount: "Usar Builder.io",
     signInWithBuilderAccount: "Iniciar sesión con una cuenta de Builder.io",
     free: "Gratis",
@@ -1661,27 +1807,42 @@ const messages = {
       "Captura pestañas del navegador con la extensión de Chrome.",
     chromePendingDescription:
       "Browser logs option is ready, pending the Chrome Web Store URL.",
-    desktopTitle: "Desktop app",
-    desktopDescription: "Graba con atajos globales y audio del sistema.",
+    desktopTitle: "Aplicación de escritorio de Agent-Native",
     openDesktopApp: "Open desktop app",
   },
   editableTitle: {
-    untitled: "Untitled Clip",
+    untitled: "Clip sin título",
     renameFailed: "Failed to rename clip",
     emptyTitle: "Title cannot be empty",
-    generatingTitle: "Generating title",
+    generatingTitle: "Generando título",
     placeholder: "Clip title",
     editLabel: "Edit clip title",
   },
+  chapterList: {
+    add: "Añadir capítulos",
+    editLabel: "Editar capítulos",
+    placeholder: "0:00 Introducción\n1:30 Siguiente sección",
+    errorLineShape:
+      'Línea {{line}}: pon una hora y luego un título, p. ej. "0:48 Fechas de notas guardadas".',
+    errorBadTime: 'Línea {{line}}: "{{value}}" no es una hora como 0:48.',
+    errorDuplicate: "Línea {{line}}: ya hay un capítulo en {{value}}.",
+    errorPastEnd: "Línea {{line}}: {{value}} está después del final del clip.",
+    changedWhileEditing:
+      "Los capítulos cambiaron mientras los editabas. Revisa tus líneas y vuelve a guardar para reemplazarlos.",
+  },
   chapters: {
-    title: "Chapters",
-    addHere: "Add here",
-    empty: "No chapters yet.",
-    remove: "Remove chapter",
-    saveFailed: "Failed to save chapters",
-    duplicateAtPoint: "A chapter already exists at this point",
-    defaultTitle: "Chapter {{count}}",
-    seekTo: "Seek to {{time}}",
+    title: "Capítulos",
+    addHere: "Añadir aquí",
+    empty: "Aún no hay capítulos.",
+    remove: "Eliminar capítulo",
+    saveFailed: "No se pudieron guardar los capítulos",
+    changedElsewhere:
+      "Los capítulos se cambiaron en otro lugar, así que tu último cambio no se guardó.",
+    unreadable:
+      "Algunos capítulos guardados no se pueden leer, así que aquí no se pueden guardar cambios. Pide al agente que reemplace los capítulos.",
+    duplicateAtPoint: "Ya hay un capítulo en este punto",
+    defaultTitle: "Capítulo {{count}}",
+    seekTo: "Ir a {{time}}",
   },
   editorToolbar: {
     undoTooltip: "Undo (Cmd/Ctrl+Z)",
@@ -1789,6 +1950,7 @@ const messages = {
       "Fix camera access or switch to Screen mode before recording.",
     captureSource: "Capture source",
     selectedSurface: "{{surface}} selected",
+    captureFrameRate: "Velocidad de fotogramas de captura",
     change: "Change",
     audioAndCamera: "Audio & camera",
     audio: "Audio",
@@ -1810,7 +1972,7 @@ const messages = {
     unmuteMicrophone: "Activar micrófono",
     uploadVideo: "Upload video",
     takeScreenshot: "Hacer captura de pantalla",
-    importLoom: "Import Loom",
+    importLoom: "Importar vídeo",
     importing: "Importing...",
     import: "Import",
     recordNew: "Nueva grabación",
@@ -1937,6 +2099,7 @@ const messages = {
     freeClipsLeft_one: "Te queda {{count}} clip gratis",
     freeClipsLeft_other: "Te quedan {{count}} clips gratis",
     freeClipsLeft_many: "Te quedan {{count}} clips gratis",
+    activateBuilder: "Activar Builder.io",
     hostedClipsExhaustedTitle: "Conecta Builder.io gratis para seguir grabando",
     hostedClipsExhaustedDescription:
       "Has usado todos tus clips alojados gratis. Conecta el almacenamiento de Builder.io para seguir guardando clips en tu biblioteca.",
@@ -1951,6 +2114,10 @@ const messages = {
     uploadFailedAtChunk:
       "Upload failed at chunk {{chunk}}/{{total}}: {{message}}",
     couldNotStartRecording: "Could not start recording",
+    intakeStorageUnavailable:
+      "El propietario debe conectar un almacenamiento de vídeo antes de que puedas grabar desde este enlace. Pídele que lo conecte y vuelve a intentarlo.",
+    streamingStorageUnavailable:
+      "El almacenamiento actual no admite las cargas reanudables de Clips. Configura un proveedor compatible o pide al propietario o administrador del espacio de trabajo que lo haga. Luego, inicia una grabación nueva.",
     couldNotStartRecorder: "Could not start recorder",
     openSettings: "Open settings",
     openedRecorderInNewTab: "Opened recorder in a new tab",
@@ -1961,6 +2128,8 @@ const messages = {
       "Se necesita almacenamiento para completar la importación de Loom",
     loomImported: "Loom imported",
     couldNotImportLoom: "No se pudo importar ese Loom.",
+    youtubeImported: "Vídeo de YouTube añadido",
+    couldNotImportVideo: "No se pudo importar ese vídeo.",
     recordingReadyToUpload: "Recording is ready to upload",
     recordingSaved: "Recording saved",
     linkCopied: "Enlace copiado",
@@ -1980,6 +2149,8 @@ const messages = {
     sessionExpired: "Session expired",
     sessionExpiredDescription:
       "Your login session has expired. Log in again to start recording.",
+    accountMismatch:
+      "La cuenta con la que iniciaste sesión cambió después de comenzar a preparar la grabación. Vuelve a la cuenta original e inténtalo de nuevo.",
     logIn: "Log in",
     betterInDesktop: "Better in the desktop app",
     desktopAppDescription:
@@ -1993,8 +2164,8 @@ const messages = {
     openRecorderInTab: "Open recorder in tab",
     retryUpload: "Reintentar subida",
     tryAgain: "Intentar de nuevo",
-    storageConnectedReopeningRecorder:
-      "Almacenamiento conectado. Volviendo a abrir la grabadora...",
+    storageConnectedRecorderReady:
+      "Almacenamiento conectado. Inicia una nueva grabación cuando quieras.",
     connectStorageToFinish:
       "En la siguiente pantalla, usa el almacenamiento de Builder.io (almacenamiento e IA en el plan gratuito) o configura almacenamiento compatible con S3. Clips terminará de guardarlo.",
     connectStorageToRetryLoom:
@@ -2063,12 +2234,12 @@ const messages = {
       "Esta grabación aún se está procesando, así que Clips conservó tu copia aquí. Espera o súbela de nuevo.",
   },
   importRoute: {
-    pageTitle: "Importar Loom — Clips",
-    title: "Importar Loom",
+    pageTitle: "Importar vídeo — Clips",
+    title: "Importar vídeo",
     urlPlaceholder: "https://www.loom.com/share/...",
     cta: "Importar",
     helperText:
-      "Funciona muy bien con Loom. También puedes pegar un enlace a cualquier otra grabación de pantalla o archivo de vídeo.",
+      "Funciona muy bien con Loom y YouTube. También puedes pegar un enlace a cualquier otra grabación de pantalla o archivo de vídeo.",
     stageFetching: "Trayendo tu vídeo…",
     stageUploading: "Subiendo el material original…",
     stageTranscript:
@@ -2114,6 +2285,39 @@ const messages = {
     copy: "Copiar",
     copied: "Copiado",
     copyFailed: "No se pudo copiar",
+    flowStarting: "Iniciando dictado…",
+    flowFinalizing: "Finalizando el dictado…",
+    flowBusy: "Finalizando el dictado anterior…",
+    flowTranscribing: "Transcribiendo…",
+    flowCleaning: "Revisando el texto…",
+    flowPasting: "Pegando el texto…",
+    flowSavingHistory: "Guardando en el historial…",
+    flowPasted: "Pegado",
+    flowCopied: "Copiado al portapapeles",
+    flowPastedHistoryFailed: "Pegado, pero no se guardó en el historial",
+    flowCopiedHistoryFailed: "Copiado, pero no se guardó en el historial",
+    flowHistoryNotSaved: "El dictado no se guardó en el historial",
+    flowPermissionFailed: "El permiso del micrófono está desactivado",
+    flowMicrophoneUnavailable: "Micrófono no disponible",
+    flowProviderFailed: "No se pudo transcribir el audio",
+    flowMeetingCaptureActive:
+      "Detén la grabación de la reunión antes de dictar",
+    flowPasteFailed: "No se pudo pegar la transcripción",
+    flowCancelled: "Dictado cancelado",
+    flowRetryHistory: "Reintentar guardar el historial",
+    flowDismiss: "Cerrar",
+    flowTranscriptRecovery: "Recuperación de la transcripción",
+    flowOriginalTranscript: "Mostrar transcripción original",
+    flowCleanupSkipped: "Se omitió la revisión y se conservó el texto original",
+    flowBacktrackSkipped:
+      "Se omitió la edición y se conservó el texto reconocido",
+    flowAppleSpeechParakeetMissing: "Apple Speech · Parakeet no descargado",
+    flowAppleSpeechParakeetDownloading: "Apple Speech · Descargando Parakeet",
+    flowAppleSpeechParakeetLoading: "Apple Speech · Cargando Parakeet",
+    flowAppleSpeechParakeetBusy: "Apple Speech · Parakeet ocupado",
+    flowAppleSpeechParakeetFailed: "Apple Speech · No se pudo cargar Parakeet",
+    flowCancelDictation: "Cancelar dictado",
+    flowCopying: "Copiando la transcripción…",
     aiProcessed: "Procesado por IA",
     aiCleaned: "Limpieza con IA",
     original: "Original",
@@ -2250,6 +2454,7 @@ const messages = {
     goHome: "Ir al inicio",
     testMic: "Probar micrófono",
     archivePageTitle: "Archivo · Clips",
+    openContentPage: "Abrir página",
     insightsPageTitle: "Información · Clips",
     folderPageTitle: "Carpeta · Clips",
     spacePageTitle: "Espacio · Clips",

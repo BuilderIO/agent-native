@@ -1,11 +1,20 @@
 import { execFileSync } from "child_process";
 import fs from "fs";
 import { createRequire } from "module";
+import { randomBytes } from "node:crypto";
 import os from "os";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import {
   AGENT_CHAT_PROCESS_RUN_PATH,
@@ -25,14 +34,19 @@ import {
   RECURRING_JOBS_SWEEP_PATH,
   RECURRING_JOBS_SWEEP_TOKEN_SUBJECT,
 } from "../jobs/scheduler-dispatch.js";
+import { signEmbedSessionToken } from "../server/embed-session.js";
 import {
   CHUNK_RECOVERY_BROWSER_CACHE_CONTROL,
   DEFAULT_SSR_CACHE_HEADERS,
   DISABLED_SSR_CACHE_HEADERS,
+  parseSsrCacheSetting,
+  SSR_MAX_AGE_HEADER,
   SSR_QUERY_CACHE_KEY_HEADER,
   ssrCacheHeadersForPolicy,
+  ssrCacheHeadersWithin,
 } from "../shared/cache-control.js";
 import {
+  EMBED_SESSION_COOKIE,
   EMBED_TARGET_QUERY_PARAM,
   EMBED_TOKEN_QUERY_PARAM,
 } from "../shared/embed-auth.js";
@@ -53,6 +67,7 @@ import {
   assertNoCloudflareWorkerStubDynamicImports,
   assertSingleTemplateNetlifyBuildOutput,
   bundleYjsRuntimeForServerlessOutput,
+  prepareVercelFunctionOutputs,
   CLOUDFLARE_SWEEP_CRON,
   CLOUDFLARE_WORKER_ESBUILD_EXTERNALS,
   CLOUDFLARE_MODULE_STUB_MODULES,
@@ -63,14 +78,19 @@ import {
   configureCloudflareModuleWorkerOutput,
   copyInstalledBrowserRuntimePackages,
   copyInstalledExternalSsrPackages,
+  copyPresetRuntimePackages,
+  shouldCopyOnlyUndiciForPreset,
+  resolveCoreUndiciPackageDir,
   copyDrizzleMigrationAssets,
   copyDir,
   createCloudflareModuleStubPlugin,
+  createServerIconEsmPlugin,
   emitSingleTemplateNetlifyBackgroundFunction,
   emitSingleTemplateNetlifyIntegrationRecoveryFunction,
   emitSingleTemplateNetlifyKeepWarmFunction,
   emitSingleTemplateNetlifyRecurringJobsFunction,
   resolveEsbuildCommand,
+  copyInstalledFfmpegStaticPackage,
   findInstalledFfmpegStaticPackage,
   findInstalledPackageRoot,
   findInstalledResvgPackages,
@@ -78,6 +98,9 @@ import {
   isServerlessNativePlatformPackage,
   generateCloudflareModuleWorkerEntry,
   patchCloudflareModuleServerOutput,
+  collectNamedImportsFrom,
+  rewriteModuleImportSpecifier,
+  cloudflareExternalBundleEntry,
   generateProvidedPluginsNitroPluginSource,
   generateAwsLambdaStreamingRuntimeEntry,
   generateWorkerEntry,
@@ -173,17 +196,19 @@ describe("nitroServerCodeSplittingGroupsForPreset", () => {
       "awsAmplify",
     ]) {
       const groups = nitroServerCodeSplittingGroupsForPreset(preset);
-      expect(groups).toHaveLength(1);
+      const coreGroup = groups.find(
+        (group) => group.name("") === "agent-native-core",
+      );
       expect(
-        groups[0]?.test.test("/node_modules/@agent-native/core/server.js"),
+        coreGroup?.test.test("/node_modules/@agent-native/core/server.js"),
       ).toBe(true);
       expect(
-        groups[0]?.test.test(
+        coreGroup?.test.test(
           "/node_modules/@agent-native/creative-context/server.js",
         ),
       ).toBe(true);
       expect(
-        groups[0]?.test.test("/node_modules/@agent-native/toolkit/server.js"),
+        coreGroup?.test.test("/node_modules/@agent-native/toolkit/server.js"),
       ).toBe(false);
     }
     expect(nitroServerCodeSplittingGroupsForPreset("cloudflare-pages")).toEqual(
@@ -191,10 +216,40 @@ describe("nitroServerCodeSplittingGroupsForPreset", () => {
     );
   });
 
-  it("passes the group through Nitro's Rolldown configuration", () => {
+  it("keeps drizzle-orm in one chunk, above every other group", () => {
+    const groups = nitroServerCodeSplittingGroupsForPreset("netlify");
+    const drizzle = groups.find(
+      (group) => group.name("") === "_libs/drizzle-orm",
+    );
+    expect(
+      drizzle?.test.test(
+        "/repo/node_modules/.pnpm/drizzle-orm@0.45.2/node_modules/drizzle-orm/pg-core/query-builders/delete.js",
+      ),
+    ).toBe(true);
+    expect(
+      drizzle?.test.test("C:\\repo\\node_modules\\drizzle-orm\\index.js"),
+    ).toBe(true);
+    expect(
+      drizzle?.test.test("/repo/node_modules/drizzle-orm-extras/index.js"),
+    ).toBe(false);
+    expect(drizzle && "entriesAware" in drizzle).toBe(false);
+    const otherPriorities = groups
+      .filter((group) => group !== drizzle)
+      .map((group) => ("priority" in group ? Number(group.priority) : 0));
+    expect(Math.max(0, ...otherPriorities)).toBeLessThan(
+      Number(drizzle && "priority" in drizzle ? drizzle.priority : 0),
+    );
+  });
+
+  it("passes the groups through Nitro's Rolldown configuration", () => {
     const config = nitroServerCodeSplittingConfigForPreset("vercel");
 
-    expect(config.output?.codeSplitting?.groups).toHaveLength(1);
+    expect(
+      config.output?.codeSplitting?.groups.map((group) => group.name("")),
+    ).toEqual(["_libs/drizzle-orm", "server-initial", "agent-native-core"]);
+    expect(
+      config.output?.codeSplitting?.groups.map((group) => group.debugName),
+    ).toEqual(["drizzle-orm", "server-initial", "agent-native-core"]);
   });
 });
 
@@ -261,8 +316,7 @@ describe("Nitro server code-splitting output", { timeout: 30_000 }, () => {
     const packageChunks = fs
       .readdirSync(outputDir)
       .filter(
-        (file) =>
-          file.startsWith("agent-native-core+") && file.endsWith(".mjs"),
+        (file) => /^agent-native-core[+~]/.test(file) && file.endsWith(".mjs"),
       );
 
     expect(packageChunks).toHaveLength(1);
@@ -273,6 +327,203 @@ describe("Nitro server code-splitting output", { timeout: 30_000 }, () => {
     expect(packageChunk).toContain("core-marker");
     expect(packageChunk).toContain("creative-marker");
     await nitro.close();
+  });
+});
+
+describe("serverless lazy framework chunks", { timeout: 30_000 }, () => {
+  it("keeps optional framework code out of the initial entry graph", async () => {
+    const dir = fs.mkdtempSync(
+      path.join(os.tmpdir(), "lazy-framework-chunks-"),
+    );
+    try {
+      const core = path.join(dir, "node_modules/@agent-native/core");
+      fs.mkdirSync(core, { recursive: true });
+      fs.writeFileSync(
+        path.join(core, "package.json"),
+        JSON.stringify({
+          type: "module",
+          exports: "./index.js",
+        }),
+      );
+      fs.writeFileSync(
+        path.join(core, "index.js"),
+        'export const ready = "ready"; export const optional = () => import("./optional.js");',
+      );
+      fs.writeFileSync(
+        path.join(core, "optional.js"),
+        'globalThis.__optionalFrameworkLoaded = (globalThis.__optionalFrameworkLoaded || 0) + 1; export const value = "optional-framework-marker";',
+      );
+      fs.writeFileSync(
+        path.join(dir, "entry.js"),
+        'export { ready, optional } from "@agent-native/core";',
+      );
+      fs.writeFileSync(
+        path.join(dir, "second.js"),
+        'export { ready, optional } from "@agent-native/core";',
+      );
+      const { rolldown } = await import(
+        createRequire(import.meta.resolve("nitro/builder")).resolve("rolldown")
+      );
+      const bundle = await rolldown({
+        input: {
+          first: path.join(dir, "entry.js"),
+          second: path.join(dir, "second.js"),
+        },
+      });
+      try {
+        const { output } = await bundle.generate({
+          format: "esm",
+          ...nitroServerCodeSplittingConfigForPreset("netlify").output,
+        });
+        const chunks = new Map(
+          output
+            .filter((item) => item.type === "chunk")
+            .map((item) => [item.fileName, item]),
+        );
+        const entries = [...chunks.values()].filter((item) => item.isEntry);
+        expect(entries).toHaveLength(2);
+        const visited = new Set<string>();
+        const visit = (name: string) => {
+          if (visited.has(name)) return;
+          visited.add(name);
+          const chunk = chunks.get(name)!;
+          expect(chunk.code).not.toContain("optional-framework-marker");
+          for (const dependency of chunk.imports) visit(dependency);
+        };
+        for (const entry of entries) visit(entry.fileName);
+        expect(
+          [...chunks.values()].some((chunk) =>
+            chunk.code.includes("optional-framework-marker"),
+          ),
+        ).toBe(true);
+        const out = path.join(dir, "built");
+        fs.mkdirSync(out);
+        for (const chunk of chunks.values()) {
+          fs.writeFileSync(path.join(out, chunk.fileName), chunk.code);
+        }
+        const urls = entries.map(
+          (entry) => pathToFileURL(path.join(out, entry.fileName)).href,
+        );
+        const observed = JSON.parse(
+          execFileSync(
+            process.execPath,
+            [
+              "--input-type=module",
+              "-e",
+              `
+            const [first, second] = await Promise.all(${JSON.stringify(urls)}.map(url => import(url)));
+            const before = globalThis.__optionalFrameworkLoaded || 0;
+            const [one, two] = await Promise.all([first.optional(), second.optional()]);
+            console.log(JSON.stringify({before, after: globalThis.__optionalFrameworkLoaded,
+              same: one === two, value: one.value, ready: first.ready === second.ready}));`,
+            ],
+            { encoding: "utf8" },
+          ),
+        );
+        expect(observed).toEqual({
+          before: 0,
+          after: 1,
+          same: true,
+          value: "optional-framework-marker",
+          ready: true,
+        });
+      } finally {
+        await bundle.close();
+      }
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("server icon ESM resolution", () => {
+  it("uses each importer's installed ESM entry without changing package versions", async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "server-icon-esm-"));
+    try {
+      const plugin = createServerIconEsmPlugin(dir);
+      for (const app of ["first", "second"]) {
+        const root = path.join(dir, app);
+        const pkg = path.join(root, "node_modules/@tabler/icons-react");
+        fs.mkdirSync(pkg, { recursive: true });
+        fs.writeFileSync(
+          path.join(pkg, "package.json"),
+          JSON.stringify({
+            main: "all.cjs",
+            module: "selected.mjs",
+          }),
+        );
+        fs.writeFileSync(
+          path.join(pkg, "all.cjs"),
+          'exports.IconSelected = "selected"; exports.IconUnused = "unused-icon-marker";',
+        );
+        fs.writeFileSync(
+          path.join(pkg, "selected.mjs"),
+          'export const IconSelected = "selected"; export const IconUnused = "unused-icon-marker";',
+        );
+        const entry = path.join(root, "entry.mjs");
+        fs.writeFileSync(
+          entry,
+          'export { IconSelected } from "@tabler/icons-react";',
+        );
+        expect(plugin.resolveId("@tabler/icons-react", entry)).toBe(
+          fs.realpathSync(path.join(pkg, "selected.mjs")),
+        );
+        const { rolldown } = await import(
+          createRequire(import.meta.resolve("nitro/builder")).resolve(
+            "rolldown",
+          )
+        );
+        const bundle = await rolldown({ input: entry, plugins: [plugin] });
+        try {
+          const result = await bundle.generate({ format: "esm" });
+          const code = result.output
+            .filter((x) => x.type === "chunk")
+            .map((x) => x.code)
+            .join("\n");
+          expect(code).toContain("selected");
+          expect(code).not.toContain("unused-icon-marker");
+        } finally {
+          await bundle.close();
+        }
+      }
+      expect(plugin.resolveId("react", path.join(dir, "entry.mjs"))).toBeNull();
+      const noEsm = path.join(dir, "no-esm/node_modules/@tabler/icons-react");
+      fs.mkdirSync(noEsm, { recursive: true });
+      fs.writeFileSync(
+        path.join(noEsm, "package.json"),
+        JSON.stringify({ main: "index.cjs" }),
+      );
+      fs.writeFileSync(path.join(noEsm, "index.cjs"), "module.exports = {};");
+      expect(
+        plugin.resolveId(
+          "@tabler/icons-react",
+          path.join(dir, "no-esm/entry.mjs"),
+        ),
+      ).toBeNull();
+      for (const [app, module] of [
+        ["directory", "."],
+        ["escape", "../../../outside.mjs"],
+      ]) {
+        const pkg = path.join(dir, app!, "node_modules/@tabler/icons-react");
+        fs.mkdirSync(pkg, { recursive: true });
+        fs.writeFileSync(
+          path.join(pkg, "package.json"),
+          JSON.stringify({ module }),
+        );
+        fs.writeFileSync(
+          path.join(dir, app!, "outside.mjs"),
+          "export default 'outside';",
+        );
+        expect(
+          plugin.resolveId(
+            "@tabler/icons-react",
+            path.join(dir, app!, "entry.mjs"),
+          ),
+        ).toBeNull();
+      }
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 
@@ -728,6 +979,24 @@ describe("resolveNitroBuildReplacements", () => {
     expect(
       resolveNitroBuildReplacements({})[
         "process.env.AGENT_NATIVE_BUILD_HARNESS"
+      ],
+    ).toBe(JSON.stringify(""));
+  });
+
+  it("embeds the app's required env names for the configuration probe", () => {
+    expect(
+      resolveNitroBuildReplacements(
+        {},
+        undefined,
+        undefined,
+        "",
+        "",
+        '["NOTION_API_KEY"]',
+      )["process.env.AGENT_NATIVE_BUILD_REQUIRED_ENV"],
+    ).toBe(JSON.stringify('["NOTION_API_KEY"]'));
+    expect(
+      resolveNitroBuildReplacements({})[
+        "process.env.AGENT_NATIVE_BUILD_REQUIRED_ENV"
       ],
     ).toBe(JSON.stringify(""));
   });
@@ -1299,6 +1568,226 @@ export default {
   });
 });
 
+describe("Cloudflare module bare externals", () => {
+  const poolContext = "@agent-native/core/db/request-pool-context";
+
+  it("finds and rewrites the Worker entry's own core import", () => {
+    const entry = generateCloudflareModuleWorkerEntry();
+
+    expect(collectNamedImportsFrom(entry, poolContext)).toEqual([
+      "runWithRequestDbPoolScope",
+    ]);
+    const rewritten = rewriteModuleImportSpecifier(
+      entry,
+      poolContext,
+      "./_libs/_agent-native_core_db_request-pool-context.mjs",
+    );
+    expect(rewritten).toContain(
+      'from"./_libs/_agent-native_core_db_request-pool-context.mjs";',
+    );
+    expect(rewritten).not.toContain(`"${poolContext}"`);
+  });
+
+  it("finds named imports next to a default import", () => {
+    expect(
+      collectNamedImportsFrom('import Def, { a, b as c } from "pkg";', "pkg"),
+    ).toEqual(["a", "b"]);
+    expect(
+      collectNamedImportsFrom(
+        'import Def,{a}from"pkg";import{d}from"pkg";',
+        "pkg",
+      ),
+    ).toEqual(["a", "d"]);
+  });
+
+  it("leaves out a default export imported by name", () => {
+    expect(
+      collectNamedImportsFrom('import{default as d,a}from"pkg";', "pkg"),
+    ).toEqual(["a"]);
+  });
+
+  it("still matches minified imports", () => {
+    const code = 'import{a,b as c}from"pkg";export*from"pkg";';
+
+    expect(collectNamedImportsFrom(code, "pkg")).toEqual(["a", "b"]);
+    expect(rewriteModuleImportSpecifier(code, "pkg", "./_libs/pkg.mjs")).toBe(
+      'import{a,b as c}from"./_libs/pkg.mjs";export*from"./_libs/pkg.mjs";',
+    );
+  });
+
+  it("bundles ES modules without a default export and CommonJS modules", async () => {
+    const dir = makeTempDir();
+    const esm = path.join(dir, "no-default.mjs");
+    const cjs = path.join(dir, "legacy.cjs");
+    fs.writeFileSync(esm, "export function run() { return 'esm'; }\n");
+    fs.writeFileSync(cjs, "module.exports = { run() { return 'cjs'; } };\n");
+    const esbuild = resolveEsbuildCommand();
+    const bundle = async (name: string, entryCode: string) => {
+      const outFile = path.join(dir, `${name}.mjs`);
+      execFileSync(
+        esbuild.executable,
+        [
+          ...esbuild.args,
+          "--bundle",
+          `--outfile=${outFile}`,
+          "--format=esm",
+          "--platform=neutral",
+          "--target=es2022",
+          "--log-level=error",
+        ],
+        { input: entryCode, cwd: dir, stdio: ["pipe", "pipe", "pipe"] },
+      );
+      return import(pathToFileURL(outFile).href);
+    };
+
+    const named = await bundle(
+      "named",
+      cloudflareExternalBundleEntry(esm, ["run"]),
+    );
+    expect(named.run()).toBe("esm");
+    const star = await bundle("star", cloudflareExternalBundleEntry(esm, []));
+    expect(star.run()).toBe("esm");
+    const legacy = await bundle(
+      "legacy",
+      cloudflareExternalBundleEntry(cjs, ["run"]),
+    );
+    expect(legacy.run()).toBe("cjs");
+    expect(legacy.default.run()).toBe("cjs");
+  });
+
+  it("bundles a module whose exports share names with the entry's own bindings", async () => {
+    const dir = makeTempDir();
+    const esm = path.join(dir, "colliding.mjs");
+    fs.writeFileSync(
+      esm,
+      "export const _ns = 'ns';\nexport const _mod = 'mod';\nexport const __ns = 'ns2';\n",
+    );
+    const outFile = path.join(dir, "colliding-bundle.mjs");
+    const esbuild = resolveEsbuildCommand();
+    execFileSync(
+      esbuild.executable,
+      [
+        ...esbuild.args,
+        "--bundle",
+        `--outfile=${outFile}`,
+        "--format=esm",
+        "--platform=neutral",
+        "--target=es2022",
+        "--log-level=error",
+      ],
+      {
+        input: cloudflareExternalBundleEntry(esm, ["_ns", "_mod", "__ns"]),
+        cwd: dir,
+        stdio: ["pipe", "pipe", "pipe"],
+      },
+    );
+    const mod = await import(pathToFileURL(outFile).href);
+
+    expect(mod._ns).toBe("ns");
+    expect(mod._mod).toBe("mod");
+    expect(mod.__ns).toBe("ns2");
+  });
+
+  it("keeps a named export whose value is null instead of the default export's property", async () => {
+    const dir = makeTempDir();
+    const esm = path.join(dir, "null-named.mjs");
+    fs.writeFileSync(
+      esm,
+      "export const value = null;\nexport default { value: 'default', other: 'fallback' };\n",
+    );
+    const outFile = path.join(dir, "null-named-bundle.mjs");
+    const esbuild = resolveEsbuildCommand();
+    execFileSync(
+      esbuild.executable,
+      [
+        ...esbuild.args,
+        "--bundle",
+        `--outfile=${outFile}`,
+        "--format=esm",
+        "--platform=neutral",
+        "--target=es2022",
+        "--log-level=error",
+      ],
+      {
+        input: cloudflareExternalBundleEntry(esm, ["value", "other"]),
+        cwd: dir,
+        stdio: ["pipe", "pipe", "pipe"],
+      },
+    );
+    const mod = await import(pathToFileURL(outFile).href);
+
+    expect(mod.value).toBeNull();
+    expect(mod.other).toBe("fallback");
+  });
+
+  it("keeps a default export whose value is null", async () => {
+    const dir = makeTempDir();
+    const esm = path.join(dir, "null-default.mjs");
+    fs.writeFileSync(
+      esm,
+      "export const value = 'named';\nexport default null;\n",
+    );
+    const outFile = path.join(dir, "null-default-bundle.mjs");
+    const esbuild = resolveEsbuildCommand();
+    execFileSync(
+      esbuild.executable,
+      [
+        ...esbuild.args,
+        "--bundle",
+        `--outfile=${outFile}`,
+        "--format=esm",
+        "--platform=neutral",
+        "--target=es2022",
+        "--log-level=error",
+      ],
+      {
+        input: cloudflareExternalBundleEntry(esm, ["value"]),
+        cwd: dir,
+        stdio: ["pipe", "pipe", "pipe"],
+      },
+    );
+    const mod = await import(pathToFileURL(outFile).href);
+
+    expect(mod.default).toBeNull();
+    expect(mod.value).toBe("named");
+  });
+
+  it("re-exports names that are reserved words", async () => {
+    const dir = makeTempDir();
+    const esm = path.join(dir, "reserved.mjs");
+    fs.writeFileSync(
+      esm,
+      "const c = 'class';\nconst d = 'delete';\nexport { c as class, d as delete };\n",
+    );
+    const entry = 'import{class as C,delete as D}from"pkg";';
+    const names = collectNamedImportsFrom(entry, "pkg");
+    expect(names).toEqual(["class", "delete"]);
+    const outFile = path.join(dir, "reserved-bundle.mjs");
+    const esbuild = resolveEsbuildCommand();
+    execFileSync(
+      esbuild.executable,
+      [
+        ...esbuild.args,
+        "--bundle",
+        `--outfile=${outFile}`,
+        "--format=esm",
+        "--platform=neutral",
+        "--target=es2022",
+        "--log-level=error",
+      ],
+      {
+        input: cloudflareExternalBundleEntry(esm, names),
+        cwd: dir,
+        stdio: ["pipe", "pipe", "pipe"],
+      },
+    );
+    const mod = await import(pathToFileURL(outFile).href);
+
+    expect(mod.class).toBe("class");
+    expect(mod.delete).toBe("delete");
+  });
+});
+
 describe("Vercel sweep cron", () => {
   it("adds the sweep cron to Nitro's Build Output config without duplicating it", () => {
     const outputDir = makeTempDir();
@@ -1623,10 +2112,18 @@ const corePackageRoot = path.resolve(
   "../..",
 );
 
+const COLD_SETUP_TIMEOUT_MS = 120_000;
+
 function linkCorePackageForWorker(dir: string): void {
+  // The plain Node worker needs built exports, which Stryker's sandbox omits.
+  const packageRootForWorker = corePackageRoot.includes(
+    `${path.sep}.stryker-tmp${path.sep}`,
+  )
+    ? path.resolve(corePackageRoot, "../..")
+    : corePackageRoot;
   const packageLink = path.join(dir, "node_modules", "@agent-native", "core");
   fs.mkdirSync(path.dirname(packageLink), { recursive: true });
-  fs.symlinkSync(corePackageRoot, packageLink, "dir");
+  fs.symlinkSync(packageRootForWorker, packageLink, "dir");
 }
 
 describe("Netlify static cache headers", () => {
@@ -1902,6 +2399,15 @@ export function createRequestHandler() {
         },
       });
     }
+    if (url.pathname === "/missing") {
+      return new Response("missing", {
+        status: 404,
+        headers: {
+          "content-type": "text/html; charset=utf-8",
+          ...${JSON.stringify(options.responseHeaders ?? {})},
+        },
+      });
+    }
     if (url.pathname === "/private-html") {
       return new Response("<html></html>", {
         headers: {
@@ -1935,6 +2441,14 @@ export function createRequestHandler() {
 }
 
 describe("generateWorkerEntry", () => {
+  beforeAll(async () => {
+    await import(
+      /* @vite-ignore */ pathToFileURL(
+        path.join(corePackageRoot, "dist/server/edge.js"),
+      ).href
+    );
+  }, COLD_SETUP_TIMEOUT_MS);
+
   beforeEach(() => {
     resetAppConfigForTests();
     defineAppConfig({ app: { homePath: "/home" } });
@@ -2295,16 +2809,13 @@ export default { run: async () => ({ ok: true }) };
       ],
     );
 
+    // oracle-change: Browser-cookie/origin route tests replace assertions about the generated helper's internal name.
     expect(source).toContain(
       "hasUiActionCapability as hasGeneratedUiActionCapability",
     );
     expect(source).toContain(
-      "isSameOriginRequest as isGeneratedSameOriginRequest",
-    );
-    expect(source).toContain(
       "mountUiActionCapabilityRoute as mountGeneratedUiActionCapabilityRoute",
     );
-    expect(source).toContain("!isGeneratedSameOriginRequest(event)");
     expect(source).toContain(
       'setResponseHeader(event, "Cache-Control", "no-" + "store");',
     );
@@ -2407,12 +2918,283 @@ export default {
     const capability = await worker.fetch(
       new Request("https://app.test/_agent-native/ui-capability", {
         method: "GET",
+        headers: { origin: "https://app.test" },
       }),
       {},
       {},
     );
     expect(capability.status).toBe(401);
   });
+
+  it.each([
+    ["needsApproval: true", "frontend", 403, "ui_capability_required"],
+    ["needsApproval: true", "http", 409, "approval_required"],
+    [
+      'needsApproval: (_args, ctx) => ctx.caller !== "frontend"',
+      "frontend bearer",
+      409,
+      "approval_required",
+    ],
+    [
+      'needsApproval: (_args, ctx) => ctx.caller !== "frontend"',
+      "frontend",
+      403,
+      "ui_capability_required",
+    ],
+    [
+      'needsApproval: () => { throw new Error("x"); }',
+      "http",
+      409,
+      "approval_required",
+    ],
+    ["needsApproval: () => false", "http", 200, undefined],
+  ] as const)(
+    "gates %s for a %s caller in generated workers",
+    async (gate, caller, status, errorCode) => {
+      const dir = makeTempDir();
+      const actionPath = path.join(dir, "revoke-action.mjs");
+      fs.writeFileSync(
+        actionPath,
+        `
+export default {
+  ${gate},
+  run: async () => ({ revoked: true }),
+};
+`,
+      );
+      const worker = await importGeneratedWorker(
+        generateWorkerEntry(
+          [],
+          [],
+          [],
+          [{ name: "revoke-thing", absPath: actionPath, method: "post" }],
+        ),
+      );
+
+      const response = await worker.fetch(
+        new Request("https://app.test/_agent-native/actions/revoke-thing", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            ...(caller.startsWith("frontend")
+              ? { "x-agent-native-frontend": "1" }
+              : {}),
+            ...(caller === "frontend bearer"
+              ? { authorization: "Bearer test-session" }
+              : {}),
+          },
+          body: JSON.stringify({ id: "thing-1" }),
+        }),
+        {},
+        {},
+      );
+      expect(response.status).toBe(status);
+      const body = await response.json();
+      if (errorCode) {
+        expect(body).toMatchObject({ errorCode });
+      } else {
+        expect(body).toEqual({ revoked: true });
+      }
+    },
+  );
+
+  it.each(["query", "target-header", "cookie"] as const)(
+    "refuses approval-gated embedded frontend calls with full-app guidance: %s",
+    async (credential) => {
+      vi.stubEnv("OAUTH_STATE_SECRET", randomBytes(32).toString("base64url"));
+      const token = signEmbedSessionToken({
+        ownerEmail: "widget-owner@example.com",
+        audienceHost: "https://app.test",
+        targetPath: "/visual-edit/design-1",
+        scope: "capability:visual-edit:design:design-1",
+      });
+      const dir = makeTempDir();
+      const actionPath = path.join(dir, "approval-action.mjs");
+      fs.writeFileSync(
+        actionPath,
+        `export default {
+  needsApproval: true,
+  run: async () => { throw new Error("An unapproved action must not run"); },
+};`,
+      );
+      const worker = await importGeneratedWorker(
+        generateWorkerEntry(
+          [],
+          [],
+          [],
+          [{ name: "write-record", absPath: actionPath, method: "post" }],
+        ),
+      );
+      const url = new URL(
+        "https://app.test/_agent-native/actions/write-record",
+      );
+      const headers = new Headers({
+        "content-type": "application/json",
+        "x-agent-native-frontend": "1",
+      });
+      if (credential === "query") {
+        url.searchParams.set(EMBED_TOKEN_QUERY_PARAM, token);
+        url.searchParams.set(EMBED_TARGET_QUERY_PARAM, "/visual-edit/design-1");
+      } else if (credential === "target-header") {
+        headers.set("x-agent-native-embed-target", "/visual-edit/design-1");
+      } else {
+        headers.set("cookie", `${EMBED_SESSION_COOKIE}=${token}`);
+      }
+      const response = await worker.fetch(
+        new Request(url, { method: "POST", headers, body: "{}" }),
+        {},
+        {},
+      );
+      expect(response.status).toBe(409);
+      expect(await response.json()).toMatchObject({
+        errorCode: "approval_required",
+        error: expect.stringContaining("Open the full app"),
+      });
+    },
+  );
+
+  it.each([
+    ["an embedded panel", "panel", 403],
+    ["a signed-in browser", "none", 200],
+    ["a signed-in browser with only an embed marker", "marker", 200],
+  ] as const)(
+    "runs a signed-in-browser action from %s in generated workers",
+    async (_caller, credential, status) => {
+      const embedded = credential === "panel";
+      vi.stubEnv("OAUTH_STATE_SECRET", randomBytes(32).toString("base64url"));
+      const dir = makeTempDir();
+      const actionPath = path.join(dir, "rotate-action.mjs");
+      fs.writeFileSync(
+        actionPath,
+        `export default {
+  requiresSignedInBrowser: true,
+  run: async () => ({ rotated: true }),
+};`,
+      );
+      const worker = await importGeneratedWorker(
+        generateWorkerEntry(
+          [],
+          [],
+          [],
+          [{ name: "rotate-key", absPath: actionPath, method: "post" }],
+        ),
+      );
+      const headers = new Headers({ "content-type": "application/json" });
+      if (embedded) {
+        const token = signEmbedSessionToken({
+          ownerEmail: "panel-owner@example.com",
+          audienceHost: "https://app.test",
+          targetPath: "/",
+          scope: "full-app",
+        });
+        headers.set("cookie", `${EMBED_SESSION_COOKIE}=${token}`);
+      }
+      if (credential === "marker") {
+        headers.set("x-agent-native-embed-target", "/");
+      }
+      const response = await worker.fetch(
+        new Request("https://app.test/_agent-native/actions/rotate-key", {
+          method: "POST",
+          headers,
+          body: "{}",
+        }),
+        {},
+        {},
+      );
+      expect(response.status).toBe(status);
+      const body = await response.json();
+      if (embedded) {
+        expect(body).toMatchObject({ errorCode: "signed_in_browser_required" });
+      } else {
+        expect(body).toEqual({ rotated: true });
+      }
+    },
+  );
+
+  it.each([
+    ["a full-app panel with the UI capability", "full-app", true, false, true],
+    [
+      "a full-app panel without the UI capability",
+      "full-app",
+      false,
+      false,
+      false,
+    ],
+    [
+      "a full-app panel's header token from its host's origin",
+      "full-app",
+      false,
+      true,
+      true,
+    ],
+    ["a scoped widget with the UI capability", "widget", true, false, false],
+    ["a full-app panel's non-frontend request", "server", true, true, false],
+  ] as const)(
+    "gives UI-only actions the owner's UI context from %s in generated workers",
+    async (_caller, kind, withCapability, panelBearer, proven) => {
+      const dir = makeTempDir();
+      const actionPath = path.join(dir, "ui-action.mjs");
+      fs.writeFileSync(actionPath, "export default { uiOnly: true };");
+      const source = generateWorkerEntry(
+        [],
+        [],
+        [],
+        [{ name: "save-view", absPath: actionPath, method: "post" }],
+      );
+      const fnSource = source.match(
+        /  async function getGeneratedUiActionContext\(event, embedded\) \{[\s\S]*?\n  \}\n/,
+      )?.[0];
+      expect(fnSource).toBeTruthy();
+      // The live resolver also checks origin binding and revocation in the
+      // database; here it reports the session the panel's token names.
+      const embedSession = {
+        email: "Panel-Owner@example.com",
+        scope:
+          kind === "widget"
+            ? "capability:visual-edit:design:design-1"
+            : "full-app",
+      };
+      const capabilityOwners: string[] = [];
+      const getContext = new Function(
+        "resolveGeneratedEmbedSession",
+        "GENERATED_FULL_APP_EMBED_SCOPE",
+        "presentsGeneratedFullAppEmbedToken",
+        "hasGeneratedSameOriginBrowserEvidence",
+        "hasGeneratedUiActionCapability",
+        "resolveGeneratedOrgId",
+        "getGeneratedBrowserCookieSession",
+        `${fnSource}; return getGeneratedUiActionContext;`,
+      )(
+        async () => embedSession,
+        "full-app",
+        () => panelBearer,
+        () => !panelBearer,
+        (_event: unknown, owner: string) => {
+          capabilityOwners.push(owner);
+          return withCapability;
+        },
+        async () => "org-1",
+        async () => {
+          throw new Error("A panel is not a browser-cookie session");
+        },
+      ) as (event: unknown, embedded: boolean) => Promise<unknown>;
+      const headers = new Headers(
+        kind === "server" ? {} : { "x-agent-native-frontend": "1" },
+      );
+      const context = await getContext({ req: { headers } }, true);
+      if (proven) {
+        expect(context).toEqual({
+          userEmail: "panel-owner@example.com",
+          orgId: "org-1",
+        });
+        expect(capabilityOwners).toEqual(
+          panelBearer ? [] : ["panel-owner@example.com"],
+        );
+      } else {
+        expect(context).toBeNull();
+      }
+    },
+  );
 
   it("pre-marks generated plugin slots before running async plugins", () => {
     const dir = makeTempDir();
@@ -2625,6 +3407,10 @@ export default defineAppConfig({ app: { homePath: "/inbox" } });
     const configPath = path.join(dir, "identity-config.mjs");
     vi.stubEnv("AGENT_NATIVE_WORKSPACE", "true");
     vi.stubEnv(
+      "AGENT_NATIVE_CONFIG_RUNTIME_FRAMEWORK_ROUTE_PREFIX",
+      "/_platform",
+    );
+    vi.stubEnv(
       "AGENT_NATIVE_WORKSPACE_APPS_JSON",
       JSON.stringify([
         { id: "workspace-calendar", path: "/recordings" },
@@ -2652,6 +3438,7 @@ export default defineAppConfig({ app: { id: "calendar</script>&" + String.fromCh
     expect(html).toContain('"workspaceAppPath":"/recordings"');
     expect(html).toContain('"workspaceAppMountPaths":["/recordings","/clips"]');
     expect(html).toContain('"workspaceRuntime":true');
+    expect(html).toContain('"frameworkRoutePrefix":"/_platform"');
   });
 
   it("keeps an idless non-root mount as a sibling in the worker shell config", async () => {
@@ -2757,6 +3544,7 @@ export default defineAppConfig({ app: { workspaceId: "dispatch" } });
 
     expect(html).toContain('"workspaceAppPath":"/"');
     expect(html).toContain('"workspaceAppMountPaths":["/diagrams"]');
+    expect(html).toContain('"explicitRootPath":true');
   });
 
   it("hard-caches SSR HTML for authenticated Cloudflare worker requests just like anonymous ones", async () => {
@@ -3143,6 +3931,92 @@ export default defineAppConfig({ app: { workspaceId: "dispatch" } });
     expect(response.headers.get("netlify-cdn-cache-control")).toBe("no-store");
     expect(response.headers.get("netlify-vary")).toBe("query");
     expect(response.headers.get(SSR_QUERY_CACHE_KEY_HEADER)).toBeNull();
+  });
+
+  it.each([
+    [undefined, "20"],
+    [undefined, "0"],
+    [undefined, "3600"],
+    [undefined, "999999999999"],
+    ["30s", "60"],
+    ["off", "20"],
+  ])(
+    "shortens the window a route asks for like the Nitro handler (AGENT_NATIVE_SSR_CACHE=%s, route %s)",
+    async (setting, routeSeconds) => {
+      if (setting) vi.stubEnv("AGENT_NATIVE_SSR_CACHE", setting);
+      const worker = await importGeneratedWorker(generateWorkerEntry([], []), {
+        responseHeaders: { [SSR_MAX_AGE_HEADER]: routeSeconds },
+      });
+
+      const response = await worker.fetch(
+        new Request("https://app.test/redirect"),
+        {},
+        {},
+      );
+
+      const expected = ssrCacheHeadersWithin(
+        parseSsrCacheSetting(setting),
+        Number(routeSeconds),
+      );
+      for (const [name, value] of Object.entries(expected)) {
+        expect(response.headers.get(name)).toBe(value);
+      }
+      expect(response.headers.get(SSR_MAX_AGE_HEADER)).toBeNull();
+    },
+  );
+
+  it("shortens a route's not-found window like the Nitro handler", async () => {
+    const worker = await importGeneratedWorker(generateWorkerEntry([], []), {
+      responseHeaders: { [SSR_MAX_AGE_HEADER]: "20" },
+    });
+
+    const response = await worker.fetch(
+      new Request("https://app.test/missing"),
+      {},
+      {},
+    );
+
+    expect(response.status).toBe(404);
+    for (const [name, value] of Object.entries(
+      ssrCacheHeadersWithin(parseSsrCacheSetting(undefined), 20),
+    )) {
+      expect(response.headers.get(name)).toBe(value);
+    }
+    expect(response.headers.get(SSR_MAX_AGE_HEADER)).toBeNull();
+  });
+
+  // A missing page is the same for every visitor, so the worker stamps it with
+  // the deployment's policy, as the Nitro handler does.
+  it("caches a not-found answer that sets no window like the Nitro handler", async () => {
+    const worker = await importGeneratedWorker(generateWorkerEntry([], []));
+
+    const response = await worker.fetch(
+      new Request("https://app.test/missing"),
+      {},
+      {},
+    );
+
+    expect(response.status).toBe(404);
+    for (const [name, value] of Object.entries(DEFAULT_SSR_CACHE_HEADERS)) {
+      expect(response.headers.get(name)).toBe(value);
+    }
+  });
+
+  it("stores nothing when a route's max age is malformed", async () => {
+    const worker = await importGeneratedWorker(generateWorkerEntry([], []), {
+      responseHeaders: { [SSR_MAX_AGE_HEADER]: "soon" },
+    });
+
+    const response = await worker.fetch(
+      new Request("https://app.test/redirect"),
+      {},
+      {},
+    );
+
+    for (const [name, value] of Object.entries(DISABLED_SSR_CACHE_HEADERS)) {
+      expect(response.headers.get(name)).toBe(value);
+    }
+    expect(response.headers.get(SSR_MAX_AGE_HEADER)).toBeNull();
   });
 
   it("inlines the disabled SSR cache policy when AGENT_NATIVE_SSR_CACHE is off", async () => {
@@ -3734,6 +4608,7 @@ export default {
     expect(allowHeaders).toContain("X-Agent-Native-Client-Compatibility");
     expect(allowHeaders).toContain("X-Agent-Native-Build-Id");
     expect(allowHeaders).toContain("X-User-Timezone");
+    expect(allowHeaders).toContain("X-User-Locale");
   });
 
   it("mounts an action under its custom http.path, not its name", async () => {
@@ -4038,6 +4913,60 @@ describe("findInstalledFfmpegStaticPackage", () => {
     expect(shouldBundleFfmpegStaticForServerless("win32", "x64", "x64")).toBe(
       false,
     );
+  });
+
+  it("bundles a target-arch ffmpeg from AGENT_NATIVE_FFMPEG_STATIC_DIR", () => {
+    const targetDir = fs.mkdtempSync(path.join(os.tmpdir(), "ffmpeg-target-"));
+    const serverDir = fs.mkdtempSync(path.join(os.tmpdir(), "ffmpeg-server-"));
+    fs.writeFileSync(path.join(targetDir, "ffmpeg"), "linux-x64-binary");
+    const previous = process.env.AGENT_NATIVE_FFMPEG_STATIC_DIR;
+    process.env.AGENT_NATIVE_FFMPEG_STATIC_DIR = targetDir;
+    // Only the media apps pay for the binary; the app id decides.
+    const reset = defineAppConfig({ app: { id: "clips" } });
+    try {
+      copyInstalledFfmpegStaticPackage(serverDir);
+    } finally {
+      reset();
+      resetAppConfigForTests();
+      if (previous === undefined)
+        delete process.env.AGENT_NATIVE_FFMPEG_STATIC_DIR;
+      else process.env.AGENT_NATIVE_FFMPEG_STATIC_DIR = previous;
+    }
+    const bundled = path.join(
+      serverDir,
+      "node_modules",
+      "ffmpeg-static",
+      "ffmpeg",
+    );
+    expect(fs.readFileSync(bundled, "utf8")).toBe("linux-x64-binary");
+    expect(fs.statSync(bundled).mode & 0o111).toBeTruthy();
+    fs.rmSync(targetDir, { recursive: true, force: true });
+    fs.rmSync(serverDir, { recursive: true, force: true });
+  });
+
+  it("does not bundle the ffmpeg into an app that does not need it", () => {
+    const targetDir = fs.mkdtempSync(path.join(os.tmpdir(), "ffmpeg-target-"));
+    const serverDir = fs.mkdtempSync(path.join(os.tmpdir(), "ffmpeg-server-"));
+    fs.writeFileSync(path.join(targetDir, "ffmpeg"), "linux-x64-binary");
+    const previous = process.env.AGENT_NATIVE_FFMPEG_STATIC_DIR;
+    process.env.AGENT_NATIVE_FFMPEG_STATIC_DIR = targetDir;
+    const reset = defineAppConfig({ app: { id: "mail-app" } });
+    try {
+      copyInstalledFfmpegStaticPackage(serverDir);
+    } finally {
+      reset();
+      resetAppConfigForTests();
+      if (previous === undefined)
+        delete process.env.AGENT_NATIVE_FFMPEG_STATIC_DIR;
+      else process.env.AGENT_NATIVE_FFMPEG_STATIC_DIR = previous;
+    }
+    expect(
+      fs.existsSync(
+        path.join(serverDir, "node_modules", "ffmpeg-static", "ffmpeg"),
+      ),
+    ).toBe(false);
+    fs.rmSync(targetDir, { recursive: true, force: true });
+    fs.rmSync(serverDir, { recursive: true, force: true });
   });
 });
 
@@ -4647,6 +5576,46 @@ describe("copyInstalledExternalSsrPackages", () => {
       ),
     ).toBe(true);
   });
+});
+
+describe("Node output runtime dependencies", () => {
+  it.each(["node", "node-server", "koyeb", "render_com"])(
+    "runs an opaque undici import from isolated %s output",
+    (preset) => {
+      const root = fs.mkdtempSync(path.join(os.tmpdir(), "node-runtime-test-"));
+      try {
+        const project = path.join(root, "project");
+        const undici = path.join(project, "node_modules", "undici");
+        const output = path.join(root, "output");
+        fs.mkdirSync(undici, { recursive: true });
+        fs.mkdirSync(output, { recursive: true });
+        fs.writeFileSync(
+          path.join(undici, "package.json"),
+          JSON.stringify({
+            name: "undici",
+            version: "1.0.0",
+            main: "index.js",
+          }),
+        );
+        fs.writeFileSync(
+          path.join(undici, "index.js"),
+          'module.exports = "available";',
+        );
+        const entry = path.join(output, "entry.mjs");
+        fs.writeFileSync(
+          entry,
+          'const specifier = "undici"; const module = await import(specifier); console.log(module.default);',
+        );
+
+        copyPresetRuntimePackages(preset, output, project, () => undici);
+        expect(
+          execFileSync(process.execPath, [entry], { encoding: "utf8" }).trim(),
+        ).toBe("available");
+      } finally {
+        fs.rmSync(root, { recursive: true, force: true });
+      }
+    },
+  );
 });
 
 describe("pruneServerlessFunctionDeadWeight", () => {
@@ -6101,7 +7070,7 @@ describe("runNitroBuildPipeline", () => {
             fs.mkdirSync(serverDir, { recursive: true });
             fs.writeFileSync(
               path.join(serverDir, "main.mjs"),
-              `const stylesheet = "/assets/global-aaaa1111.css";\nconst $9 = ${JSON.stringify(serverManifest)};`,
+              `const stylesheet = "/assets/global-aaaa1111.css";\nconst vendored = { entry: readsAVariable, size: 1 };\nconst unbalanced = { entry: "x" ];\nconst $9 = ${JSON.stringify(serverManifest)};`,
             );
           },
         },
@@ -6164,7 +7133,7 @@ describe("runNitroBuildPipeline", () => {
               fs.mkdirSync(serverDir, { recursive: true });
               fs.writeFileSync(
                 path.join(serverDir, "main.mjs"),
-                "export {};\n",
+                "const vendored = { entry: readsAVariable };\nexport {};\n",
               );
             },
           },
@@ -6174,7 +7143,7 @@ describe("runNitroBuildPipeline", () => {
           cwd,
         }),
       ).rejects.toThrow(
-        "React Router server manifest not found in Nitro output",
+        /React Router server manifest not found in Nitro output[\s\S]*readsAVariable is not defined/,
       );
     } finally {
       if (previous === undefined)
@@ -6598,6 +7567,7 @@ describe("durable-background Netlify function emit (single-template, default-on)
       "AGENT_NATIVE_DISABLE_KEEP_WARM",
       "AGENT_NATIVE_DISABLE_KEEP_WARM_BACKGROUND",
       "AGENT_NATIVE_KEEP_WARM_SCHEDULE",
+      "AGENT_NATIVE_KEEP_WARM_CONCURRENCY",
     ] as const;
     let saved: Record<string, string | undefined> = {};
 
@@ -6705,6 +7675,36 @@ describe("durable-background Netlify function emit (single-template, default-on)
       ]) {
         process.env.AGENT_NATIVE_KEEP_WARM_SCHEDULE = good;
         expect(resolveKeepWarmSchedule()).toBe(good);
+      }
+    });
+
+    it("warms as many server instances as the concurrency setting asks for", async () => {
+      process.env.AGENT_NATIVE_ENABLE_KEEP_WARM = "1";
+      process.env.AGENT_NATIVE_KEEP_WARM_CONCURRENCY = "3";
+      const cwd = setupNetlifyOutput();
+      emitSingleTemplateNetlifyKeepWarmFunction(cwd);
+      const entryPath = path.join(
+        keepWarmDir(cwd),
+        "agent-native-keep-warm.mjs",
+      );
+      const { default: handler } = (await import(
+        pathToFileURL(entryPath).href
+      )) as { default: (request: Request) => Promise<Response> };
+      const fetchMock = vi.fn(async () => new Response("ok"));
+      vi.stubGlobal("fetch", fetchMock);
+      try {
+        const response = await handler(new Request("https://app.test/cron"));
+        expect(response.status).toBe(204);
+        expect(fetchMock).toHaveBeenCalledTimes(3);
+
+        fetchMock.mockImplementation(
+          async () => new Response("down", { status: 503 }),
+        );
+        await expect(
+          handler(new Request("https://app.test/cron")),
+        ).rejects.toThrow(/Health request failed with 503/);
+      } finally {
+        vi.unstubAllGlobals();
       }
     });
 
@@ -7181,6 +8181,113 @@ describe("durable-background Netlify function emit (single-template, default-on)
     );
   });
 
+  function writeIngestionPackage(
+    directory: string,
+    source = "export {};\n",
+  ): void {
+    fs.mkdirSync(directory, { recursive: true });
+    fs.writeFileSync(
+      path.join(directory, "package.json"),
+      JSON.stringify({ main: "index.js" }),
+    );
+    fs.writeFileSync(path.join(directory, "index.js"), source);
+  }
+
+  it("accepts ingestion imports and their transitive imports shipped in the server function", () => {
+    const cwd = setupNetlifyOutput();
+    prepareSingleTemplateNetlifyOutput(cwd);
+    const serverDir = path.dirname(serverEntryPath(cwd));
+    writeIngestionPackage(
+      path.join(serverDir, "node_modules", "officeparser"),
+      'import zip from "jszip";\nexport { zip };\n',
+    );
+    writeIngestionPackage(path.join(serverDir, "node_modules", "jszip"));
+    fs.writeFileSync(
+      path.join(serverDir, "parser.mjs"),
+      'export const parser = import("officeparser");\n',
+    );
+
+    expect(() => assertSingleTemplateNetlifyBuildOutput(cwd)).not.toThrow();
+  });
+
+  it("surfaces an unreadable parser manifest instead of reporting it as unshipped", () => {
+    const cwd = setupNetlifyOutput();
+    prepareSingleTemplateNetlifyOutput(cwd);
+    const serverDir = path.dirname(serverEntryPath(cwd));
+    const parserDir = path.join(serverDir, "node_modules", "officeparser");
+    writeIngestionPackage(parserDir);
+    fs.writeFileSync(path.join(parserDir, "package.json"), "{ invalid json");
+    fs.writeFileSync(
+      path.join(serverDir, "parser.mjs"),
+      'export const parser = import("officeparser");\n',
+    );
+
+    expect(() => assertSingleTemplateNetlifyBuildOutput(cwd)).toThrow(
+      expect.objectContaining({ code: "ERR_INVALID_PACKAGE_CONFIG" }),
+    );
+  });
+
+  it("rejects a missing transitive parser import despite its parent being shipped", () => {
+    const cwd = setupNetlifyOutput();
+    prepareSingleTemplateNetlifyOutput(cwd);
+    const serverDir = path.dirname(serverEntryPath(cwd));
+    writeIngestionPackage(
+      path.join(serverDir, "node_modules", "officeparser"),
+      'import zip from "jszip";\nexport { zip };\n',
+    );
+    fs.writeFileSync(
+      path.join(serverDir, "parser.mjs"),
+      'export const parser = import("officeparser");\n',
+    );
+
+    expect(() => assertSingleTemplateNetlifyBuildOutput(cwd)).toThrow(
+      /jszip .*not shipped inside the server bundle/,
+    );
+  });
+
+  it("rejects a missing parser subpath even when the package entry is shipped", () => {
+    const cwd = setupNetlifyOutput();
+    prepareSingleTemplateNetlifyOutput(cwd);
+    const serverDir = path.dirname(serverEntryPath(cwd));
+    writeIngestionPackage(path.join(serverDir, "node_modules", "pdfjs-dist"));
+    fs.writeFileSync(
+      path.join(serverDir, "parser.mjs"),
+      'export const parser = import("pdfjs-dist/legacy/build/pdf.mjs");\n',
+    );
+
+    expect(() => assertSingleTemplateNetlifyBuildOutput(cwd)).toThrow(
+      /pdfjs-dist\/legacy\/build\/pdf.mjs is not shipped/,
+    );
+  });
+
+  it.each(["ancestor node_modules", "symlink"])(
+    "rejects parser resolution escaping the function through %s",
+    (escape) => {
+      const cwd = setupNetlifyOutput();
+      prepareSingleTemplateNetlifyOutput(cwd);
+      const serverDir = path.dirname(serverEntryPath(cwd));
+      const outsidePackage = path.join(cwd, "node_modules", "officeparser");
+      writeIngestionPackage(outsidePackage);
+      if (escape === "symlink") {
+        const shippedModules = path.join(serverDir, "node_modules");
+        fs.mkdirSync(shippedModules, { recursive: true });
+        fs.symlinkSync(
+          outsidePackage,
+          path.join(shippedModules, "officeparser"),
+          "dir",
+        );
+      }
+      fs.writeFileSync(
+        path.join(serverDir, "parser.mjs"),
+        'export const parser = import("officeparser");\n',
+      );
+
+      expect(() => assertSingleTemplateNetlifyBuildOutput(cwd)).toThrow(
+        /officeparser .*not shipped inside the server bundle/,
+      );
+    },
+  );
+
   it("fails deploy output with bare ingestion runtime imports", () => {
     const cwd = setupNetlifyOutput();
     prepareSingleTemplateNetlifyOutput(cwd);
@@ -7342,6 +8449,66 @@ describe("durable-background Netlify function emit (single-template, default-on)
         throw new Error("missing");
       }),
     ).toThrow(/Could not resolve the esbuild dependency/);
+  });
+
+  it("rejects Vercel function links outside the build output", () => {
+    const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "an-vercel-link-"));
+    dirs.push(cwd);
+    const output = path.join(cwd, "output");
+    const functions = path.join(output, "functions");
+    const outside = path.join(cwd, "outside");
+    fs.mkdirSync(functions, { recursive: true });
+    fs.mkdirSync(outside);
+    fs.symlinkSync(outside, path.join(functions, "escape.func"), "dir");
+    expect(() => prepareVercelFunctionOutputs(output, cwd)).toThrow(
+      /leaves output/,
+    );
+    expect(
+      fs.lstatSync(path.join(functions, "escape.func")).isSymbolicLink(),
+    ).toBe(true);
+  });
+
+  it("prepares copied and linked Vercel functions for deployment", () => {
+    const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "an-vercel-yjs-"));
+    dirs.push(cwd);
+    const output = path.join(cwd, ".vercel", "output");
+    const functions = path.join(output, "functions");
+    const base = path.join(functions, "__server.func");
+    const copied = path.join(functions, "custom.func");
+    fs.mkdirSync(base, { recursive: true });
+    fs.writeFileSync(
+      path.join(base, "index.mjs"),
+      'import * as Y from "yjs"; export { Y };',
+    );
+    fs.cpSync(base, copied, { recursive: true });
+    const linked = path.join(functions, "linked.func");
+    fs.symlinkSync(base, linked, "dir");
+    prepareVercelFunctionOutputs(output, cwd);
+    for (const dir of [base, copied, linked]) {
+      expect(fs.lstatSync(dir).isSymbolicLink()).toBe(false);
+      expect(fs.readFileSync(path.join(dir, "index.mjs"), "utf8")).toContain(
+        "./_libs/yjs-runtime.mjs",
+      );
+      expect(fs.existsSync(path.join(dir, "_libs", "yjs-runtime.mjs"))).toBe(
+        true,
+      );
+    }
+  });
+
+  it("keeps relative links inside a linked Vercel function as written", () => {
+    const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "an-vercel-inner-"));
+    dirs.push(cwd);
+    const output = path.join(cwd, ".vercel", "output");
+    const base = path.join(output, "functions", "__server.func");
+    const dep = path.join(".nitro", "dep@1.0.0");
+    fs.mkdirSync(path.join(base, "node_modules", dep), { recursive: true });
+    fs.writeFileSync(path.join(base, "index.mjs"), "export {};");
+    fs.symlinkSync(dep, path.join(base, "node_modules", "dep"), "dir");
+    const linked = path.join(output, "functions", "linked.func");
+    fs.symlinkSync(base, linked, "dir");
+    prepareVercelFunctionOutputs(output, cwd);
+    expect(fs.lstatSync(linked).isSymbolicLink()).toBe(false);
+    expect(fs.readlinkSync(path.join(linked, "node_modules", "dep"))).toBe(dep);
   });
 
   it("bundles one complete Yjs runtime for every serverless consumer", async () => {
@@ -7632,5 +8799,555 @@ describe("serverless bundle trimming", () => {
 
     expect(fs.existsSync(path.join(pkg, "index.d.ts"))).toBe(false);
     expect(fs.existsSync(path.join(pkg, "index.js"))).toBe(true);
+  });
+});
+
+describe("Node preset external SSR runtime output", { timeout: 60_000 }, () => {
+  const dirs: string[] = [];
+
+  afterEach(() => {
+    for (const directory of dirs.splice(0)) {
+      fs.rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  it("limits the newly covered Node-family presets to undici", () => {
+    for (const preset of ["node", "node-server", "koyeb", "render_com"]) {
+      expect(shouldCopyOnlyUndiciForPreset(preset)).toBe(true);
+    }
+    for (const preset of [
+      "netlify",
+      "vercel",
+      "aws-lambda",
+      "aws_amplify",
+      "cloudflare_module",
+    ]) {
+      expect(shouldCopyOnlyUndiciForPreset(preset)).toBe(false);
+    }
+  });
+
+  it("copies nothing for presets that bundle the runtime instead", () => {
+    const root = fs.mkdtempSync(
+      path.join(os.tmpdir(), "agent-native-bundled-runtime-"),
+    );
+    dirs.push(root);
+    const serverDir = path.join(root, "server");
+    fs.mkdirSync(serverDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(serverDir, "chunk.mjs"),
+      "await import(`undici`);\n",
+    );
+
+    copyPresetRuntimePackages("cloudflare_module", serverDir, root, () => null);
+
+    expect(fs.existsSync(path.join(serverDir, "node_modules"))).toBe(false);
+  });
+
+  it("resolves undici from Core's dependency, not the workspace", () => {
+    const root = fs.mkdtempSync(
+      path.join(os.tmpdir(), "agent-native-core-undici-"),
+    );
+    dirs.push(root);
+    const coreUndici = path.join(root, "core", "node_modules", "undici");
+    fs.mkdirSync(coreUndici, { recursive: true });
+    fs.writeFileSync(
+      path.join(coreUndici, "package.json"),
+      JSON.stringify({ name: "undici", version: "7.28.0" }),
+    );
+
+    expect(
+      resolveCoreUndiciPackageDir((specifier) => {
+        if (specifier !== "undici/package.json") {
+          throw new Error(`unexpected specifier: ${specifier}`);
+        }
+        return path.join(coreUndici, "package.json");
+      }),
+    ).toBe(coreUndici);
+    expect(
+      resolveCoreUndiciPackageDir(() => {
+        throw new Error("not installed");
+      }),
+    ).toBe(null);
+  });
+
+  const writePackage = (dir: string, manifest: Record<string, unknown>) => {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, "package.json"),
+      JSON.stringify({ main: "index.js", ...manifest }),
+    );
+    fs.writeFileSync(path.join(dir, "index.js"), "module.exports = {};\n");
+  };
+  const copiedManifest = (serverDir: string, packageName: string) =>
+    JSON.parse(
+      fs.readFileSync(
+        path.join(
+          serverDir,
+          "node_modules",
+          ...packageName.split("/"),
+          "package.json",
+        ),
+        "utf-8",
+      ),
+    );
+  const undiciFixture = (prefix: string) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+    dirs.push(root);
+    const coreUndici = path.join(root, "core", "node_modules", "undici");
+    writePackage(coreUndici, { name: "undici", version: "7.28.0" });
+    const app = path.join(root, "app");
+    fs.mkdirSync(path.join(app, "node_modules"), { recursive: true });
+    const server = (name: string) => {
+      const serverDir = path.join(root, name);
+      fs.mkdirSync(serverDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(serverDir, "chunk.mjs"),
+        'const specifier = "@agent-native/core-undici";\nconst fallback = "undici";\n',
+      );
+      return serverDir;
+    };
+    return { root, coreUndici, app, server };
+  };
+  const undiciAboveTempFolder = (() => {
+    for (let dir = path.resolve(os.tmpdir()); ; dir = path.dirname(dir)) {
+      if (fs.existsSync(path.join(dir, "node_modules", "undici"))) return true;
+      if (path.dirname(dir) === dir) return false;
+    }
+  })();
+
+  it("copies the app's own undici to the plain path", () => {
+    const { coreUndici, app, server } = undiciFixture(
+      "agent-native-plain-undici-",
+    );
+    writePackage(path.join(app, "node_modules", "undici"), {
+      name: "undici",
+      version: "6.21.0",
+    });
+    const serverDir = server("server");
+
+    copyPresetRuntimePackages("node", serverDir, app, () => coreUndici);
+
+    expect(copiedManifest(serverDir, "undici").version).toBe("6.21.0");
+    expect(copiedManifest(serverDir, "@agent-native/core-undici").version).toBe(
+      "7.28.0",
+    );
+  });
+
+  it("copies a linked app undici with the dependencies beside its real path", () => {
+    const { root, coreUndici, app, server } = undiciFixture(
+      "agent-native-linked-undici-",
+    );
+    const store = path.join(root, "store", "node_modules");
+    writePackage(path.join(store, "undici"), {
+      name: "undici",
+      version: "5.29.0",
+      dependencies: { "@fastify/busboy": "^2.0.0" },
+    });
+    writePackage(path.join(store, "@fastify", "busboy"), {
+      name: "@fastify/busboy",
+      version: "2.1.1",
+    });
+    fs.symlinkSync(
+      path.join(store, "undici"),
+      path.join(app, "node_modules", "undici"),
+      "junction",
+    );
+    const serverDir = server("server");
+
+    copyPresetRuntimePackages("node", serverDir, app, () => coreUndici);
+
+    expect(copiedManifest(serverDir, "undici").version).toBe("5.29.0");
+    expect(copiedManifest(serverDir, "@fastify/busboy").version).toBe("2.1.1");
+  });
+
+  it("copies an npm-aliased app undici and keeps an aliased one already traced", () => {
+    const { coreUndici, app, server } = undiciFixture(
+      "agent-native-aliased-undici-",
+    );
+    writePackage(path.join(app, "node_modules", "undici"), {
+      name: "undici-fork",
+      version: "6.0.0",
+    });
+
+    const serverDir = server("server");
+    fs.writeFileSync(path.join(serverDir, "package.json"), "{}\n");
+    copyPresetRuntimePackages("node", serverDir, app, () => coreUndici);
+    expect(copiedManifest(serverDir, "undici")).toMatchObject({
+      name: "undici-fork",
+      version: "6.0.0",
+    });
+    expect(
+      JSON.parse(fs.readFileSync(path.join(serverDir, "package.json"), "utf-8"))
+        .dependencies,
+    ).toEqual({ undici: "npm:undici-fork@6.0.0" });
+
+    const tracedServer = server("traced-server");
+    writePackage(path.join(tracedServer, "node_modules", "undici"), {
+      name: "undici-fork",
+      version: "5.0.0",
+    });
+    copyPresetRuntimePackages("node", tracedServer, app, () => coreUndici);
+    expect(copiedManifest(tracedServer, "undici").version).toBe("5.0.0");
+    expect(
+      copiedManifest(tracedServer, "@agent-native/core-undici").version,
+    ).toBe("7.28.0");
+  });
+
+  // oracle-change: a new test, skipped when a node_modules/undici above the temp folder would stand in for the app's own and hide the fallback.
+  it.skipIf(undiciAboveTempFolder)(
+    "falls back to Core's undici when the app has none",
+    () => {
+      const { coreUndici, app, server } = undiciFixture(
+        "agent-native-fallback-undici-",
+      );
+      const serverDir = server("server");
+
+      copyPresetRuntimePackages("node", serverDir, app, () => coreUndici);
+
+      expect(copiedManifest(serverDir, "undici").version).toBe("7.28.0");
+      expect(
+        copiedManifest(serverDir, "@agent-native/core-undici").version,
+      ).toBe("7.28.0");
+    },
+  );
+
+  it("fails the Node copy when Core's undici cannot be resolved", () => {
+    const root = fs.mkdtempSync(
+      path.join(os.tmpdir(), "agent-native-core-undici-missing-"),
+    );
+    dirs.push(root);
+    const serverDir = path.join(root, "server");
+    fs.mkdirSync(serverDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(serverDir, "chunk.mjs"),
+      'const specifier = "@agent-native/core-undici";\n',
+    );
+
+    expect(() =>
+      copyPresetRuntimePackages("node", serverDir, root, () => null),
+    ).toThrow(/Could not resolve undici from @agent-native\/core/);
+  });
+
+  it("copies Core's undici through the Node copy step and loads it from the emitted output", async () => {
+    const workspace = fs.mkdtempSync(
+      path.join(os.tmpdir(), "agent-native-node-undici-"),
+    );
+    dirs.push(workspace);
+
+    const appUndici = path.join(workspace, "node_modules", "undici");
+    fs.mkdirSync(appUndici, { recursive: true });
+    fs.writeFileSync(
+      path.join(appUndici, "package.json"),
+      `${JSON.stringify({
+        name: "undici",
+        version: "1.0.0-app",
+        type: "module",
+        main: "index.js",
+      })}\n`,
+    );
+    fs.writeFileSync(
+      path.join(appUndici, "index.js"),
+      'export const undiciMarker = "from-app-workspace";\n',
+    );
+    const appReactDom = path.join(workspace, "node_modules", "react-dom");
+    fs.mkdirSync(appReactDom, { recursive: true });
+    fs.writeFileSync(
+      path.join(appReactDom, "package.json"),
+      JSON.stringify({ name: "react-dom", version: "1.0.0" }),
+    );
+
+    const coreUndici = path.join(workspace, "core", "node_modules", "undici");
+    fs.mkdirSync(coreUndici, { recursive: true });
+    fs.writeFileSync(
+      path.join(coreUndici, "package.json"),
+      `${JSON.stringify({
+        name: "undici",
+        version: "7.28.0",
+        type: "module",
+        main: "index.js",
+      })}\n`,
+    );
+    fs.writeFileSync(
+      path.join(coreUndici, "index.js"),
+      'export const undiciMarker = "from-core-dependency";\n',
+    );
+
+    const appDir = path.join(workspace, "app");
+    const routesDir = path.join(appDir, "server", "routes");
+    fs.mkdirSync(routesDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(routesDir, "index.ts"),
+      'export default defineEventHandler(() => "ok");\n',
+    );
+
+    const { build, createNitro, prepare } = await import("nitro/builder");
+    const nitro = await createNitro({
+      rootDir: appDir,
+      preset: "node",
+      dev: false,
+      minify: false,
+      noExternals: true,
+      serverDir: "./server",
+      rolldownConfig: nitroServerCodeSplittingConfigForPreset("node"),
+    });
+    try {
+      await runNitroBuildPipeline({
+        nitro,
+        hooks: {
+          prepare: async (instance) => {
+            await prepare(instance);
+          },
+          copyPublicAssets: async () => {},
+          nitroBuild: async (instance) => {
+            await build(instance);
+            fs.writeFileSync(
+              path.join(
+                instance.options.output.serverDir,
+                "undici-runtime.mjs",
+              ),
+              'const coreUndiciSpecifier = "@agent-native/core-undici";\n' +
+                "export const { undiciMarker } = await import(" +
+                "/* @vite-ignore */ coreUndiciSpecifier);\n",
+            );
+            fs.writeFileSync(
+              path.join(instance.options.output.serverDir, "ssr-runtime.mjs"),
+              'export * from "react-dom";\n',
+            );
+          },
+        },
+        clientDir: path.join(appDir, "build", "client"),
+        publicOutputDir: undefined,
+        appBasePath: "",
+        cwd: appDir,
+      });
+
+      const serverDir = nitro.options.output.serverDir;
+      copyPresetRuntimePackages("node", serverDir, appDir, () => coreUndici);
+
+      const copied = path.join(
+        serverDir,
+        "node_modules",
+        "@agent-native",
+        "core-undici",
+      );
+      const manifest = JSON.parse(
+        fs.readFileSync(path.join(copied, "package.json"), "utf-8"),
+      );
+      expect(manifest.name).toBe("undici");
+      expect(manifest.version).toBe("7.28.0");
+      expect(fs.readFileSync(path.join(copied, "index.js"), "utf-8")).toContain(
+        "from-core-dependency",
+      );
+      expect(
+        fs.readFileSync(path.join(copied, "index.js"), "utf-8"),
+      ).not.toContain("from-app-workspace");
+      expect(
+        JSON.parse(
+          fs.readFileSync(
+            path.join(serverDir, "node_modules", "undici", "package.json"),
+            "utf-8",
+          ),
+        ).version,
+      ).toBe("1.0.0-app");
+      expect(
+        fs.existsSync(path.join(serverDir, "node_modules", "react-dom")),
+      ).toBe(false);
+
+      fs.rmSync(appUndici, { recursive: true, force: true });
+      fs.rmSync(coreUndici, { recursive: true, force: true });
+      const requireFromOutput = createRequire(
+        path.join(serverDir, "index.mjs"),
+      );
+      expect(requireFromOutput.resolve("@agent-native/core-undici")).toContain(
+        path.join("node_modules", "@agent-native", "core-undici"),
+      );
+      const entrypoint = path.join(serverDir, "load-undici.mjs");
+      fs.writeFileSync(
+        entrypoint,
+        'export const { undiciMarker } = await import("@agent-native/core-undici");\n',
+      );
+      const runtime = await import(pathToFileURL(entrypoint).href);
+      expect(runtime.undiciMarker).toBe("from-core-dependency");
+
+      const appEntrypoint = path.join(serverDir, "load-app-undici.mjs");
+      fs.writeFileSync(
+        appEntrypoint,
+        'export const { undiciMarker } = await import("undici");\n',
+      );
+      const appRuntime = await import(pathToFileURL(appEntrypoint).href);
+      expect(appRuntime.undiciMarker).toBe("from-app-workspace");
+    } finally {
+      await nitro.close();
+    }
+  });
+
+  it("keeps the full SSR package copy for serverless presets", () => {
+    const root = fs.mkdtempSync(
+      path.join(os.tmpdir(), "agent-native-serverless-ssr-"),
+    );
+    dirs.push(root);
+    for (const name of ["undici", "react-dom"]) {
+      const dir = path.join(root, "node_modules", name);
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(
+        path.join(dir, "package.json"),
+        JSON.stringify({ name, version: "1.0.0" }),
+      );
+    }
+    const serverDir = path.join(root, "server");
+    fs.mkdirSync(serverDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(serverDir, "package.json"),
+      JSON.stringify({ name: "server-output", dependencies: {} }),
+    );
+    fs.writeFileSync(
+      path.join(serverDir, "chunk.mjs"),
+      'export * from "react-dom";\nawait import(`undici`);\n',
+    );
+
+    expect(copyInstalledExternalSsrPackages(serverDir, root)).toBe(2);
+    expect(
+      fs.existsSync(path.join(serverDir, "node_modules", "react-dom")),
+    ).toBe(true);
+    expect(fs.existsSync(path.join(serverDir, "node_modules", "undici"))).toBe(
+      true,
+    );
+  });
+
+  it("keeps Core's compatible undici alongside the app's traced undici in the Node output", async () => {
+    const workspace = fs.mkdtempSync(
+      path.join(os.tmpdir(), "agent-native-node-undici-traced-"),
+    );
+    dirs.push(workspace);
+
+    const coreUndici = path.join(workspace, "core", "node_modules", "undici");
+    fs.mkdirSync(coreUndici, { recursive: true });
+    fs.writeFileSync(
+      path.join(coreUndici, "package.json"),
+      `${JSON.stringify({
+        name: "undici",
+        version: "7.28.0",
+        type: "module",
+        main: "index.js",
+      })}\n`,
+    );
+    fs.writeFileSync(
+      path.join(coreUndici, "index.js"),
+      'export const undiciMarker = "from-core-dependency";\n',
+    );
+
+    const appDir = path.join(workspace, "app");
+    const routesDir = path.join(appDir, "server", "routes");
+    fs.mkdirSync(routesDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(routesDir, "index.ts"),
+      'export default defineEventHandler(() => "ok");\n',
+    );
+
+    const { build, createNitro, prepare } = await import("nitro/builder");
+    const nitro = await createNitro({
+      rootDir: appDir,
+      preset: "node",
+      dev: false,
+      minify: false,
+      noExternals: true,
+      serverDir: "./server",
+      rolldownConfig: nitroServerCodeSplittingConfigForPreset("node"),
+    });
+    try {
+      await runNitroBuildPipeline({
+        nitro,
+        hooks: {
+          prepare: async (instance) => {
+            await prepare(instance);
+          },
+          copyPublicAssets: async () => {},
+          nitroBuild: async (instance) => {
+            await build(instance);
+            const tracedUndici = path.join(
+              instance.options.output.serverDir,
+              "node_modules",
+              "undici",
+            );
+            fs.mkdirSync(tracedUndici, { recursive: true });
+            fs.writeFileSync(
+              path.join(tracedUndici, "package.json"),
+              `${JSON.stringify({
+                name: "undici",
+                version: "6.21.0-app",
+                type: "module",
+                main: "index.js",
+              })}\n`,
+            );
+            fs.writeFileSync(
+              path.join(tracedUndici, "index.js"),
+              'export const undiciMarker = "from-app-traced-output";\n',
+            );
+            fs.writeFileSync(
+              path.join(
+                instance.options.output.serverDir,
+                "undici-runtime.mjs",
+              ),
+              'const coreUndiciSpecifier = "@agent-native/core-undici";\n' +
+                "export const { undiciMarker } = await import(" +
+                "/* @vite-ignore */ coreUndiciSpecifier);\n",
+            );
+          },
+        },
+        clientDir: path.join(appDir, "build", "client"),
+        publicOutputDir: undefined,
+        appBasePath: "",
+        cwd: appDir,
+      });
+
+      const serverDir = nitro.options.output.serverDir;
+      copyPresetRuntimePackages("node", serverDir, workspace, () => coreUndici);
+
+      const appUndici = path.join(serverDir, "node_modules", "undici");
+      expect(
+        JSON.parse(
+          fs.readFileSync(path.join(appUndici, "package.json"), "utf-8"),
+        ).version,
+      ).toBe("6.21.0-app");
+      expect(
+        fs.readFileSync(path.join(appUndici, "index.js"), "utf-8"),
+      ).toContain("from-app-traced-output");
+      expect(
+        fs.readFileSync(path.join(appUndici, "index.js"), "utf-8"),
+      ).not.toContain("from-core-dependency");
+
+      const coreUndiciCopy = path.join(
+        serverDir,
+        "node_modules",
+        "@agent-native",
+        "core-undici",
+      );
+      expect(
+        JSON.parse(
+          fs.readFileSync(path.join(coreUndiciCopy, "package.json"), "utf-8"),
+        ).version,
+      ).toBe("7.28.0");
+      expect(
+        fs.readFileSync(path.join(coreUndiciCopy, "index.js"), "utf-8"),
+      ).toContain("from-core-dependency");
+
+      const coreEntry = path.join(serverDir, "load-core-undici.mjs");
+      fs.writeFileSync(
+        coreEntry,
+        'export const { undiciMarker } = await import("@agent-native/core-undici");\n',
+      );
+      const coreRuntime = await import(pathToFileURL(coreEntry).href);
+      expect(coreRuntime.undiciMarker).toBe("from-core-dependency");
+
+      const appEntry = path.join(serverDir, "load-app-undici.mjs");
+      fs.writeFileSync(
+        appEntry,
+        'export const { undiciMarker } = await import("undici");\n',
+      );
+      const appRuntime = await import(pathToFileURL(appEntry).href);
+      expect(appRuntime.undiciMarker).toBe("from-app-traced-output");
+    } finally {
+      await nitro.close();
+    }
   });
 });

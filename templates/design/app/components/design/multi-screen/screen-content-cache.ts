@@ -75,9 +75,14 @@ export function pruneResolvedMetadataCache(
 export function pruneScreenContentCache(
   cache: Map<string, ScreenContentCacheEntry>,
   existingScreenIds: ReadonlySet<string>,
+  currentRenderer?: ScreenContentCacheEntry["renderScreenContent"],
 ) {
-  for (const id of cache.keys()) {
-    if (!existingScreenIds.has(id)) cache.delete(id);
+  for (const [id, entry] of cache) {
+    if (
+      !existingScreenIds.has(id) ||
+      (currentRenderer && entry.renderScreenContent !== currentRenderer)
+    )
+      cache.delete(id);
   }
 }
 
@@ -228,8 +233,8 @@ function deriveSource(
   screen: ScreenFile,
   previewUrl?: string,
 ): ScreenSourceType {
-  const haystack =
-    `${screen.filename} ${screen.content.slice(0, 4000)}`.toLowerCase();
+  // Markup that merely links to a loopback or fusion URL (a media src) is still inline.
+  const haystack = screen.filename.toLowerCase();
   const url = getUrl(previewUrl ?? screen.content);
   if (
     url?.hostname === "localhost" ||

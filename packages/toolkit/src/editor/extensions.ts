@@ -1,4 +1,4 @@
-import type { Extension, Node, Mark } from "@tiptap/core";
+import { Node, type Extension, type Mark } from "@tiptap/core";
 import Collaboration from "@tiptap/extension-collaboration";
 import CollaborationCaret from "@tiptap/extension-collaboration-caret";
 import Link from "@tiptap/extension-link";
@@ -11,6 +11,7 @@ import TaskItem from "@tiptap/extension-task-item";
 import TaskList from "@tiptap/extension-task-list";
 import StarterKit from "@tiptap/starter-kit";
 import type { StarterKitOptions } from "@tiptap/starter-kit";
+import { yUndoPluginKey } from "@tiptap/y-tiptap";
 import bash from "highlight.js/lib/languages/bash";
 import css from "highlight.js/lib/languages/css";
 import javascript from "highlight.js/lib/languages/javascript";
@@ -40,6 +41,13 @@ import type { Awareness } from "y-protocols/awareness";
 import type { Doc as YDoc } from "yjs";
 
 import { createCodeBlockNode } from "./CodeBlockNode.js";
+import { collabSelectionPlugin } from "./collabSelection.js";
+import {
+  foldFollowUpTransactions,
+  repairCollabUndo,
+  writeFollowUps,
+} from "./collabUndo.js";
+import { FocusWithoutScroll } from "./FocusWithoutScroll.js";
 import { createImageExtension, type ImageUploadFn } from "./ImageExtension.js";
 import { TaskListPasteNormalization } from "./TaskListPaste.js";
 
@@ -53,8 +61,24 @@ const CollaborationWithSafeInitialSelection = Collaboration.extend({
     const plugins = this.parent?.() ?? [];
 
     for (const plugin of plugins) {
+      foldFollowUpTransactions(plugin);
       const originalView = plugin.spec.view;
       if (!originalView) continue;
+
+      if (plugin.spec.key === yUndoPluginKey) {
+        plugin.spec.view = (view) => {
+          const pluginView = originalView(view);
+          const releaseRepair = repairCollabUndo(view);
+          return {
+            ...pluginView,
+            destroy: () => {
+              releaseRepair();
+              pluginView.destroy?.();
+            },
+          };
+        };
+        continue;
+      }
 
       plugin.spec.view = (view) => {
         const pluginState = plugin.getState(view.state) as
@@ -76,15 +100,24 @@ const CollaborationWithSafeInitialSelection = Collaboration.extend({
           }
         };
 
+        let pluginView: ReturnType<typeof originalView>;
         try {
-          return originalView(view);
+          pluginView = originalView(view);
         } finally {
           binding._forceRerender = originalForceRerender;
         }
+        writeFollowUps(view);
+        return {
+          ...pluginView,
+          update: (updatedView, previousState) => {
+            pluginView.update?.(updatedView, previousState);
+            writeFollowUps(updatedView, true);
+          },
+        };
       };
     }
 
-    return plugins;
+    return [...plugins, collabSelectionPlugin()];
   },
 });
 
@@ -157,6 +190,37 @@ const DEFAULT_FEATURES: Required<SharedEditorFeatures> = {
   image: false,
 };
 
+const MarkdownText = Node.create({
+  name: "text",
+  group: "inline",
+  addStorage() {
+    return {
+      markdown: {
+        serialize(
+          state: {
+            text: (value: string, escape?: boolean) => void;
+            inAutolink?: boolean;
+          },
+          node: { text: string },
+        ) {
+          // A plain-URL autolink's text is its URL, which CommonMark reads
+          // literally: an escape or entity there would change the saved link.
+          if (state.inAutolink) {
+            state.text(node.text, false);
+            return;
+          }
+          state.text(
+            node.text
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;"),
+          );
+        },
+      },
+    };
+  },
+});
+
 export function createSharedEditorExtensions({
   dialect = "gfm",
   preset: _preset = "plan",
@@ -182,7 +246,10 @@ export function createSharedEditorExtensions({
       dropcursor: { color: "hsl(var(--ring))", width: 2 },
       ...(ydoc || disableHistory ? { undoRedo: false } : {}),
       ...(starterKit ?? {}),
+      text: false,
     }),
+    MarkdownText,
+    FocusWithoutScroll,
   ];
 
   if (feat.codeBlock) {
@@ -260,6 +327,13 @@ export function createSharedEditorExtensions({
         CollaborationCaret.configure({
           provider: { awareness },
           user: user ?? { name: "Anonymous", color: "#999" },
+          // Hand the collaborator's colour to the stylesheet, which tints the
+          // selection's background with it and leaves the text as it is.
+          selectionRender: (selectionUser) => ({
+            nodeName: "span",
+            class: "ProseMirror-yjs-selection",
+            style: `--collaboration-color: ${selectionUser.color}`,
+          }),
         }),
       );
     }

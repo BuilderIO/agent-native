@@ -10,6 +10,11 @@ import {
 } from "../../server/lib/ensure-recording-thumbnail.js";
 import { dispatchPostFinalizeJob } from "../../server/lib/post-finalize-dispatch.js";
 import { trackRecordingFailure } from "../../server/lib/recording-failures.js";
+import {
+  beginMediaProduction,
+  finishMediaProduction,
+  withRecordingMediaProduction,
+} from "../../server/lib/recording-media-lifecycle.js";
 import { ownerEmailMatches } from "../../server/lib/recordings.js";
 import { deleteS3ObjectByUrl } from "../../server/lib/s3-upload-provider.js";
 import { transactionalEmailStore } from "../../server/lib/transactional-email-store.js";
@@ -276,6 +281,7 @@ export async function runLoomImportJob({
   let upload: Awaited<ReturnType<typeof uploadFile>> | null = null;
   let resolvedStorageMode = recording.storageMode;
   let uploadSizeMismatch = false;
+  const mediaActivity = await beginMediaProduction({ recordingId, ownerEmail });
 
   // An upload that never reached recordings.videoUrl is invisible to the
   // reaper, which would leave the object stored and the reservation held.
@@ -422,25 +428,29 @@ export async function runLoomImportJob({
         return { status: "failed", failureReason: lease.failureReason };
       }
 
-      upload = media
-        ? storage.provider
-          ? await storage.provider.upload({
-              data: media.bytes,
-              filename: `${recordingId}.mp4`,
-              mimeType: media.mimeType,
-              ownerEmail,
-              stableUrl: true,
-              recordAsset: false,
-            })
-          : await uploadFile({
-              data: media.bytes,
-              filename: `${recordingId}.mp4`,
-              mimeType: media.mimeType,
-              ownerEmail,
-              stableUrl: true,
-              recordAsset: false,
-            })
-        : null;
+      upload = await withRecordingMediaProduction(
+        { recordingId, ownerEmail, recordAsset: false },
+        () =>
+          media
+            ? storage.provider
+              ? storage.provider.upload({
+                  data: media.bytes,
+                  filename: `${recordingId}.mp4`,
+                  mimeType: media.mimeType,
+                  ownerEmail,
+                  stableUrl: true,
+                  recordAsset: false,
+                })
+              : uploadFile({
+                  data: media.bytes,
+                  filename: `${recordingId}.mp4`,
+                  mimeType: media.mimeType,
+                  ownerEmail,
+                  stableUrl: true,
+                  recordAsset: false,
+                })
+            : Promise.resolve(null),
+      );
       if (media && !upload?.url) {
         // guard:allow-bare-error — invariant: the background job catch persists provider failures on the recording before returning.
         throw new Error(
@@ -536,7 +546,11 @@ export async function runLoomImportJob({
             throw new Error(LOOM_IMPORT_LEASE_LOST_REASON);
           }
           resolvedStorageMode = null;
-          await releaseHostedClipRecording({ recordingId, ownerEmail });
+          await releaseHostedClipRecording({
+            recordingId,
+            ownerEmail,
+            reason: "loom_embed_fallback",
+          });
         }
       }
     }
@@ -562,7 +576,10 @@ export async function runLoomImportJob({
           notTakenDown(),
         ),
       )
-      .returning({ id: schema.recordings.id });
+      .returning({
+        id: schema.recordings.id,
+        mediaUpdatedAt: schema.recordings.mediaUpdatedAt,
+      });
     if (!mediaReady) {
       console.warn("[loom-import] lease lost before ready", {
         recordingId,
@@ -648,14 +665,42 @@ export async function runLoomImportJob({
       };
       // An import can create the row at any point, so this is one guarded
       // upsert rather than a read and then an insert.
-      await db
-        .insert(schema.recordingTranscripts)
-        .values({ recordingId, ...transcriptValues, createdAt: now })
-        .onConflictDoUpdate({
-          target: schema.recordingTranscripts.recordingId,
-          set: transcriptValues,
-          setWhere: notImportedTranscript(),
+      const saved = await db.transaction(async (tx) => {
+        const [locked] = await tx
+          .select({ id: schema.recordings.id })
+          .from(schema.recordings)
+          .where(
+            and(
+              eq(schema.recordings.id, recordingId),
+              eq(schema.recordings.mediaUpdatedAt, mediaReady.mediaUpdatedAt),
+            ),
+          )
+          .for("update");
+        if (!locked) return false;
+        await tx
+          .insert(schema.recordingTranscripts)
+          .values({ recordingId, ...transcriptValues, createdAt: now })
+          .onConflictDoUpdate({
+            target: schema.recordingTranscripts.recordingId,
+            set: transcriptValues,
+            setWhere: notImportedTranscript(),
+          });
+        return true;
+      });
+      if (!saved) {
+        console.info(
+          `[clips] Loom transcript superseded by a media edit for ${recordingId}; queuing transcription for the current media.`,
+        );
+        await dispatchPostFinalizeJob({
+          recordingId,
+          kind: "transcript",
+        }).catch((err) => {
+          console.warn("[clips] Loom transcript retry queue failed", {
+            recordingId,
+            error: err instanceof Error ? err.message : String(err),
+          });
         });
+      }
     } catch (err) {
       console.warn("[clips] Loom transcript persistence skipped", {
         recordingId,
@@ -731,5 +776,6 @@ export async function runLoomImportJob({
     );
   } finally {
     await lease.stop();
+    await finishMediaProduction(mediaActivity, null);
   }
 }

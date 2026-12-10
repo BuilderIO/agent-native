@@ -1,186 +1,109 @@
 import {
+  IconArrowUp,
+  IconLoader2,
   IconMicrophone,
   IconPlayerStopFilled,
-  IconLoader2,
   IconX,
 } from "@tabler/icons-react";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip.js";
-import { RealtimeVoiceModeEntry } from "./RealtimeVoiceMode.js";
-import type { RealtimeVoiceInputMode } from "./RealtimeVoiceMode.js";
+import {
+  Button,
+  IconButton,
+  type IconButtonProps,
+} from "../ui/base-ui/button.js";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "../ui/base-ui/tooltip.js";
+import { cn } from "../utils.js";
+import { ComposerNotice } from "./composer-notice.js";
+import {
+  RealtimeVoiceComposerControls,
+  RealtimeVoiceEndButton,
+} from "./RealtimeVoiceMode.js";
 import { useComposerRuntimeAdapters } from "./runtime-adapters.js";
 import {
+  type RealtimeVoiceModeApi,
   useRealtimeVoiceModeCopy,
   useRealtimeVoiceModeOptional,
 } from "./useRealtimeVoiceMode.js";
 import type { VoiceDictationApi } from "./useVoiceDictation.js";
-
-const VOICE_INPUT_PREFERENCE_KEY = "voice-input-preference";
-
-export function normalizeVoiceInputPreference(
-  value: unknown,
-): RealtimeVoiceInputMode | null {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
-  const mode = (value as { mode?: unknown }).mode;
-  return mode === "realtime" || mode === "dictation" ? mode : null;
-}
-
-function openOpenAiKeySettings(): void {
-  window.location.hash = "#secrets:OPENAI_API_KEY";
-  window.dispatchEvent(new Event("agent-panel:open"));
-  window.dispatchEvent(
-    new CustomEvent("agent-panel:open-settings", {
-      detail: { section: "secrets" },
-    }),
-  );
-}
+import { IconVoiceChat } from "./voice-chat-icon.js";
+import { VoiceLevelWaveform } from "./voice-waveform.js";
 
 export interface VoiceButtonProps {
   voice: VoiceDictationApi;
   isMac: boolean;
   disabled?: boolean;
+  size?: IconButtonProps["size"];
+  /** Overrides for the trigger, such as the larger primary-slot size. */
+  className?: string;
+  /** Show a live voice-chat session's controls in this slot (default: true). */
+  voiceChat?: boolean;
+  /** Name the ⌘⇧M shortcut (default: true); off outside the composer, which it dictates into. */
+  showShortcut?: boolean;
 }
 
-export function isRealtimeVoiceSetupRequired(
-  status: { builder?: boolean; openai?: boolean } | null,
-  builderConfigured: boolean | null,
-): boolean {
-  return (
-    status !== null &&
-    !status.builder &&
-    !status.openai &&
-    builderConfigured !== true
-  );
-}
-
-export function VoiceButton({ voice, isMac, disabled }: VoiceButtonProps) {
-  const adapters = useComposerRuntimeAdapters();
-  const t = adapters.translate!;
-  const { state, start, stop, supported } = voice;
+/**
+ * The composer's dictation control. Idle it is the mic; once dictation starts
+ * it becomes the recording pill in the same toolbar slot. During voice chat
+ * the slot holds the session's status and mute controls instead.
+ */
+export function VoiceButton({
+  voice,
+  isMac,
+  disabled,
+  size = "md",
+  className,
+  voiceChat = true,
+  showShortcut = true,
+}: VoiceButtonProps) {
+  const t = useComposerRuntimeAdapters().translate;
   const realtimeVoice = useRealtimeVoiceModeOptional();
-  const realtimeCopy = useRealtimeVoiceModeCopy();
-  const voiceProviders = adapters.voice!.useProviderStatus!();
-  const builderConnect = adapters.builder!.useConnectFlow!({
-    provisionAccount: true,
-    trackingSource: "realtime_voice",
-    trackingFlow: "voice_transcription",
-    onConnected: () => voiceProviders.refresh(),
-  });
-  const [inputPreference, setInputPreference] = useState<{
-    ready: boolean;
-    mode: RealtimeVoiceInputMode | null;
-  }>({ ready: false, mode: null });
+  const [supportChecked, setSupportChecked] = useState(false);
 
-  useEffect(() => {
-    let cancelled = false;
-    void Promise.resolve(
-      adapters.voice!.readAppState!(VOICE_INPUT_PREFERENCE_KEY),
-    )
-      .then((value) => {
-        if (!cancelled) {
-          setInputPreference({
-            ready: true,
-            mode: normalizeVoiceInputPreference(value),
-          });
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setInputPreference({ ready: true, mode: null });
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [adapters]);
+  useEffect(() => setSupportChecked(true), []);
 
-  const rememberInputPreference = useCallback(
-    (mode: RealtimeVoiceInputMode) => {
-      setInputPreference({ ready: true, mode });
-      void Promise.resolve(
-        adapters.voice!.setAppState!(VOICE_INPUT_PREFERENCE_KEY, { mode }),
-      ).catch(() => undefined);
-    },
-    [adapters],
-  );
-
-  if (!supported) return null;
-
-  const recording = state === "recording" || state === "starting";
-  const transcribing = state === "transcribing";
-
-  if (realtimeVoice?.active && !recording && !transcribing) return null;
-
-  if (realtimeVoice && !recording && !transcribing) {
-    return (
-      <RealtimeVoiceModeEntry
-        copy={realtimeCopy}
-        disabled={disabled}
-        providerStatusPending={voiceProviders.status === null}
-        setupRequired={isRealtimeVoiceSetupRequired(
-          voiceProviders.status,
-          builderConnect.statusResolved ? builderConnect.configured : null,
-        )}
-        openAiConfigured={voiceProviders.status?.openai === true}
-        connectingBuilder={builderConnect.connecting}
-        onConnectBuilder={builderConnect.start}
-        builderConnectFlow={builderConnect}
-        builderConnectPopover={adapters.builder?.BuilderConnectPopover}
-        onUseOpenAiKey={() => {
-          if (voiceProviders.status?.openai) void realtimeVoice.start();
-          else openOpenAiKeySettings();
-        }}
-        onStartVoiceMode={() => void realtimeVoice.start()}
-        onKeepDictating={() => void start()}
-        preferredMode={inputPreference.ready ? inputPreference.mode : null}
-        onRememberPreference={rememberInputPreference}
-      />
-    );
+  if (voiceChat && realtimeVoice?.active) {
+    return <ActiveVoiceChatControls voice={realtimeVoice} />;
+  }
+  if (supportChecked && !voice.supported) return null;
+  if (isVoiceRecordingActive(voice.state)) {
+    return <VoiceDictationPill voice={voice} />;
   }
 
-  const label = recording
-    ? t("agentChat.voice.dictation.stopRecording", {
-        defaultValue: "Stop recording",
+  const shortcut = supportChecked && isMac ? "⌘⇧M" : "Ctrl+Shift+M";
+  const label = showShortcut
+    ? t("agentChat.voice.dictation.start", {
+        shortcut,
+        defaultValue: `Dictate (${shortcut})`,
       })
-    : transcribing
-      ? t("agentChat.voice.dictation.transcribing", {
-          defaultValue: "Transcribing…",
-        })
-      : t("agentChat.voice.dictation.start", {
-          shortcut: isMac ? "⌘⇧M" : "Ctrl+Shift+M",
-          defaultValue: `Dictate (${isMac ? "⌘⇧M" : "Ctrl+Shift+M"})`,
-        });
-
-  const onClick = () => {
-    if (recording) stop();
-    else if (!transcribing) void start();
-  };
+    : t("agentChat.voice.dictation.startPlain", { defaultValue: "Dictate" });
 
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <button
-          type="button"
-          data-agent-composer-slot="voice-button"
-          onClick={onClick}
-          disabled={disabled || transcribing}
-          aria-label={label}
-          aria-pressed={recording}
-          className={`shrink-0 flex h-7 w-7 items-center justify-center rounded-md transition-colors duration-150 disabled:opacity-30 disabled:cursor-not-allowed ${
-            recording
-              ? "text-[#00B5FF] bg-[#00B5FF]/10 hover:bg-[#00B5FF]/20"
-              : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
-          }`}
-        >
-          {transcribing ? (
-            <IconLoader2 className="h-4 w-4 animate-spin" />
-          ) : recording ? (
-            <IconPlayerStopFilled className="h-3.5 w-3.5" />
-          ) : (
+      <TooltipTrigger
+        render={
+          <IconButton
+            type="button"
+            size={size}
+            variant="ghost"
+            color="gray"
+            data-agent-composer-slot="voice-button"
+            onClick={() => {
+              if (supportChecked) void voice.start();
+            }}
+            disabled={disabled || !supportChecked}
+            aria-label={label}
+            className={cn("shrink-0", className)}
+          >
             <IconMicrophone className="h-4 w-4" />
-          )}
-        </button>
-      </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
+          </IconButton>
+        }
+      />
+      <TooltipPopup>{label}</TooltipPopup>
     </Tooltip>
   );
 }
@@ -189,133 +112,269 @@ export interface VoiceRecordingOverlayProps {
   voice: VoiceDictationApi;
 }
 
+/** The dictation failure row. Recording itself renders in the toolbar. */
 export function VoiceRecordingOverlay({ voice }: VoiceRecordingOverlayProps) {
-  const { state, amplitude, durationMs, errorMessage, cancel } = voice;
-  const { dismissError, start } = voice;
+  const { state, errorMessage, dismissError, start } = voice;
   const t = useComposerRuntimeAdapters().translate!;
 
   if (state === "error" && errorMessage) {
     return (
-      <div
+      <ComposerNotice
+        inline
         role="alert"
-        className="mx-2 mt-1 flex items-start gap-2 rounded-md border border-red-500/40 bg-red-500/10 px-2 py-1.5 text-[11px] text-red-500"
-      >
-        <span className="flex-1 min-w-0">{errorMessage}</span>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={() => {
-                dismissError();
-                void start();
-              }}
-              className="shrink-0 cursor-pointer rounded px-1.5 py-0.5 text-[11px] font-medium text-red-500 hover:bg-red-500/20"
-              aria-label={t("agentChat.common.retry", {
-                defaultValue: "Try again",
-              })}
-            >
-              {t("agentChat.common.retry", { defaultValue: "Try again" })}
-            </button>
-          </TooltipTrigger>
-          <TooltipContent>
+        className="mx-2 mt-1"
+        onDismiss={dismissError}
+        dismissLabel={t("agentChat.common.dismiss", {
+          defaultValue: "Dismiss",
+        })}
+        actions={
+          <Button
+            type="button"
+            variant="ghost"
+            color="warning"
+            size="sm"
+            onClick={() => {
+              dismissError();
+              void start();
+            }}
+          >
             {t("agentChat.common.retry", { defaultValue: "Try again" })}
-          </TooltipContent>
-        </Tooltip>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={dismissError}
-              className="shrink-0 flex h-4 w-4 cursor-pointer items-center justify-center rounded text-red-500 hover:bg-red-500/20"
-              aria-label={t("agentChat.common.dismiss", {
-                defaultValue: "Dismiss",
-              })}
-            >
-              <IconX className="h-3 w-3" />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent>
-            {t("agentChat.common.dismiss", { defaultValue: "Dismiss" })}
-          </TooltipContent>
-        </Tooltip>
-      </div>
+          </Button>
+        }
+      >
+        {errorMessage}
+      </ComposerNotice>
     );
   }
 
-  if (state !== "recording" && state !== "starting" && state !== "transcribing")
-    return null;
+  return null;
+}
+
+function ActiveVoiceChatControls({ voice }: { voice: RealtimeVoiceModeApi }) {
+  const copy = useRealtimeVoiceModeCopy();
+  return <RealtimeVoiceComposerControls voice={voice} copy={copy} />;
+}
+
+export function isVoiceRecordingActive(state: VoiceDictationApi["state"]) {
+  return (
+    state === "recording" || state === "starting" || state === "transcribing"
+  );
+}
+
+/**
+ * The mic's recording state: a live waveform and a stop control in a pill that
+ * grows out of the mic's slot. Stop inserts the transcript; Escape, or the
+ * control while the recording transcribes, cancels it.
+ */
+export function VoiceDictationPill({ voice }: VoiceRecordingOverlayProps) {
+  const { state, levels, stop, cancel } = voice;
+  const t = useComposerRuntimeAdapters().translate;
+  const transcribing = state === "transcribing";
+  const controlLabel = transcribing
+    ? t("agentChat.voice.dictation.cancelTranscription", {
+        defaultValue: "Cancel transcription",
+      })
+    : t("agentChat.voice.dictation.stopRecording", {
+        defaultValue: "Stop recording",
+      });
 
   return (
     <div
-      className="flex items-center gap-2 mx-2 mt-2 mb-1 h-[2rem] rounded-md border border-[#00B5FF]/40 bg-[#00B5FF]/10 px-2"
-      aria-live="polite"
+      data-agent-composer-slot="voice-recording"
+      data-voice-state={state}
+      role="group"
+      aria-label={t("agentChat.voice.dictation.recording", {
+        defaultValue: "Dictating",
+      })}
+      className="flex h-[var(--agentkit-composer-toolbar-control-size,1.5rem)] w-[4.5rem] shrink-0 items-center justify-between gap-1.5 overflow-hidden rounded-control bg-fill-neutral ps-2.5 pe-0.5 text-fg transition-[width,background-color] duration-150 ease-out starting:w-[var(--agentkit-composer-toolbar-control-size,1.5rem)] starting:bg-transparent motion-reduce:transition-none"
     >
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <button
-            type="button"
-            onClick={cancel}
-            className="shrink-0 flex h-5 w-5 items-center justify-center rounded text-muted-foreground hover:text-foreground hover:bg-accent/40"
-            aria-label={t("agentChat.voice.dictation.cancelRecording", {
-              defaultValue: "Cancel recording",
-            })}
-          >
-            <IconX className="h-3 w-3" />
-          </button>
-        </TooltipTrigger>
-        <TooltipContent>
-          {t("agentChat.voice.dictation.cancel", {
-            defaultValue: "Cancel (Esc)",
+      {transcribing ? (
+        <span
+          role="status"
+          aria-label={t("agentChat.voice.dictation.transcribing", {
+            defaultValue: "Transcribing…",
           })}
-        </TooltipContent>
+          className="flex flex-1 items-center justify-center text-fg-muted"
+        >
+          <IconLoader2
+            aria-hidden="true"
+            className="size-4 animate-spin motion-reduce:animate-none"
+          />
+        </span>
+      ) : (
+        <VoiceLevelWaveform
+          read={() => levels.getSnapshot().input}
+          live={state === "recording"}
+        />
+      )}
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <IconButton
+              type="button"
+              size="sm"
+              color="gray"
+              data-agent-composer-slot="voice-stop"
+              onClick={state === "recording" ? stop : cancel}
+              aria-label={controlLabel}
+              className="shrink-0"
+            >
+              {transcribing ? (
+                <IconX aria-hidden="true" className="size-3" />
+              ) : (
+                <IconPlayerStopFilled aria-hidden="true" className="size-2.5" />
+              )}
+            </IconButton>
+          }
+        />
+        <TooltipPopup>{controlLabel}</TooltipPopup>
       </Tooltip>
-
-      <div className="flex-1 flex items-center gap-[2px] min-w-0 h-4">
-        {state === "transcribing" ? (
-          <span className="text-[11px] text-muted-foreground">
-            {t("agentChat.voice.dictation.transcribing", {
-              defaultValue: "Transcribing…",
-            })}
-          </span>
-        ) : (
-          <AmplitudeBars amplitude={amplitude} />
-        )}
-      </div>
-
-      <span className="shrink-0 text-[11px] font-medium tabular-nums text-muted-foreground">
-        {state === "transcribing" ? (
-          <IconLoader2 className="h-3 w-3 animate-spin" />
-        ) : (
-          formatDuration(durationMs)
-        )}
-      </span>
     </div>
   );
 }
 
-const BAR_COUNT = 24;
-
-function AmplitudeBars({ amplitude }: { amplitude: number }) {
-  const bars = [];
-  for (let i = 0; i < BAR_COUNT; i++) {
-    const centerDistance =
-      Math.abs(i - (BAR_COUNT - 1) / 2) / ((BAR_COUNT - 1) / 2);
-    const heightPct =
-      Math.max(0.1, amplitude * (1 - centerDistance * 0.6)) * 100;
-    bars.push(
-      <span
-        key={i}
-        className="flex-1 rounded-full bg-[#00B5FF]"
-        style={{ height: `${heightPct}%`, minHeight: 2 }}
-      />,
-    );
-  }
-  return <>{bars}</>;
+export interface ComposerSendButtonProps {
+  onSend: (event: MouseEvent<HTMLButtonElement>) => void;
+  sendDisabled: boolean;
+  sendLabel: string;
+  busy?: boolean;
+  /** Mounts the voice-chat variant; keep it stable for the composer's lifetime. */
+  voiceEnabled?: boolean;
+  /** Nothing to send and no run active, so the slot may offer voice chat. */
+  voiceChatEligible?: boolean;
+  /** Starts voice chat in place of the provider's default start. */
+  onVoiceChatStart?: () => void;
+  disabled?: boolean;
 }
 
-function formatDuration(ms: number): string {
-  const total = Math.floor(ms / 1000);
-  const m = Math.floor(total / 60);
-  const s = total % 60;
-  return `${m}:${s.toString().padStart(2, "0")}`;
+/**
+ * The composer's primary slot. With an empty draft it starts realtime voice
+ * chat when a voice provider is ready; any draft turns it back into Send.
+ */
+export function ComposerSendButton({
+  voiceEnabled = false,
+  ...props
+}: ComposerSendButtonProps) {
+  return voiceEnabled ? (
+    <VoiceChatSendButton {...props} />
+  ) : (
+    <ComposerPrimaryButton
+      mode="send"
+      onClick={props.onSend}
+      disabled={props.sendDisabled}
+      label={props.sendLabel}
+      busy={props.busy}
+    />
+  );
+}
+
+function VoiceChatSendButton({
+  onSend,
+  sendDisabled,
+  sendLabel,
+  busy,
+  voiceChatEligible = false,
+  onVoiceChatStart,
+  disabled,
+}: Omit<ComposerSendButtonProps, "voiceEnabled">) {
+  const adapters = useComposerRuntimeAdapters();
+  const realtimeVoice = useRealtimeVoiceModeOptional();
+  const copy = useRealtimeVoiceModeCopy();
+  const { status } = adapters.voice.useProviderStatus();
+  if (realtimeVoice?.active) {
+    return <RealtimeVoiceEndButton voice={realtimeVoice} copy={copy} />;
+  }
+  const offerVoiceChat =
+    voiceChatEligible &&
+    !busy &&
+    realtimeVoice !== null &&
+    !realtimeVoice.active &&
+    isRealtimeVoiceChatAvailable(status);
+
+  return offerVoiceChat ? (
+    <ComposerPrimaryButton
+      mode="voice-chat"
+      onClick={() =>
+        onVoiceChatStart ? onVoiceChatStart() : void realtimeVoice.start()
+      }
+      disabled={Boolean(disabled)}
+      label={copy.startVoiceMode}
+    />
+  ) : (
+    <ComposerPrimaryButton
+      mode="send"
+      onClick={onSend}
+      disabled={sendDisabled}
+      label={sendLabel}
+      busy={busy}
+    />
+  );
+}
+
+/** Realtime voice needs managed Builder voice or an OpenAI key; unknown is unavailable. */
+export function isRealtimeVoiceChatAvailable(
+  status: { builder?: boolean; openai?: boolean } | null,
+): boolean {
+  return status?.builder === true || status?.openai === true;
+}
+
+function ComposerPrimaryButton({
+  mode,
+  onClick,
+  disabled,
+  label,
+  busy,
+}: {
+  mode: "send" | "voice-chat";
+  onClick: (event: MouseEvent<HTMLButtonElement>) => void;
+  disabled: boolean;
+  label: string;
+  busy?: boolean | undefined;
+}) {
+  const iconClass =
+    "size-[var(--agentkit-composer-primary-icon-size,0.875rem)]";
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <IconButton
+            type="button"
+            onClick={onClick}
+            disabled={disabled}
+            aria-label={label}
+            aria-busy={busy || undefined}
+            size="md"
+            style={{
+              inlineSize:
+                "var(--agentkit-composer-primary-control-size, 1.75rem)",
+              blockSize:
+                "var(--agentkit-composer-primary-control-size, 1.75rem)",
+            }}
+            data-agent-composer-slot="send-button"
+            data-composer-primary={mode}
+            className="agent-composer-send-button shrink-0"
+          >
+            <span
+              key={mode}
+              className="flex items-center justify-center transition-[opacity,scale] duration-150 ease-out starting:scale-75 starting:opacity-0 motion-reduce:transition-none"
+            >
+              {busy ? (
+                <IconLoader2
+                  className={cn(
+                    iconClass,
+                    "animate-spin motion-reduce:animate-none",
+                  )}
+                />
+              ) : mode === "voice-chat" ? (
+                <IconVoiceChat className={iconClass} />
+              ) : (
+                <IconArrowUp className={iconClass} />
+              )}
+            </span>
+          </IconButton>
+        }
+      />
+      <TooltipPopup>{label}</TooltipPopup>
+    </Tooltip>
+  );
 }

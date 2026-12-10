@@ -9,6 +9,7 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { requireFormsPermission } from "../server/lib/app-roles.js";
+import { fieldsRevision } from "../server/lib/merge-fields.js";
 import {
   toPublicFormSettings,
   type FormField,
@@ -124,7 +125,9 @@ function summarizeResponseData(
 export default defineAction({
   description: "See what the user is currently looking at on screen.",
   schema: z.object({}),
+  readOnly: true,
   http: false,
+  mcpTool: "search",
   run: async (_args, ctx) => {
     const navigation = await readAppStateForCurrentTab("navigation", {
       fallbackToGlobal: false,
@@ -201,6 +204,7 @@ export default defineAction({
               : {}),
             createdAt: form.createdAt,
             updatedAt: form.updatedAt,
+            revision: fieldsRevision(form.fields),
             ...(selection ? { selection } : {}),
           };
         }

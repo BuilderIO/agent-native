@@ -7,6 +7,7 @@ import {
   setResponseHeader,
 } from "h3";
 
+import { getAppConfig, resolveAppHomePath } from "../app-config/index.js";
 import { withCollapsedAgentSidebarParam } from "../shared/agent-sidebar-url.js";
 import {
   EMBED_MODE_QUERY_PARAM,
@@ -20,9 +21,15 @@ import {
   isMcpEmbedTransplantOrigin,
   MCP_EMBED_CORS_ALLOW_HEADERS,
 } from "../shared/mcp-embed-headers.js";
+import { isWorkspaceAppChatScope } from "../shared/workspace-app-chat-capability.js";
 import { getConfiguredAppBasePath } from "./app-base-path.js";
 import type { AuthSession } from "./auth.js";
 import { readCorsAllowedOrigins } from "./cors-origins.js";
+import {
+  EMBED_HANDOFF_QUERY_PARAM,
+  embedTicketFromHandoff,
+} from "./embed-handoff.js";
+import { resolveEmbedRequestOrigin } from "./embed-request-origin.js";
 import {
   consumeEmbedSessionTicket,
   type EmbedSessionTicketConsumeDiagnostic,
@@ -31,13 +38,44 @@ import {
   setEmbedSessionCookie,
   signEmbedSessionToken,
 } from "./embed-session.js";
-import { getForwardedRequestHostname } from "./request-origin.js";
 
 function withConfiguredBasePath(path: string): string {
   const base = getConfiguredAppBasePath();
   if (!base) return path;
   if (path === base || path.startsWith(`${base}/`)) return path;
   return `${base}${path}`;
+}
+
+function resolveAuthenticatedEmbedTarget(target: string): string {
+  const config = getAppConfig();
+  const appHomePath = resolveAppHomePath(
+    {
+      ...(config.app.homePath !== undefined
+        ? { homePath: config.app.homePath }
+        : {}),
+      ...(config.app.workspaceId !== undefined
+        ? { workspaceId: config.app.workspaceId }
+        : {}),
+    },
+    {
+      ...(config.workspace.appsJson !== undefined
+        ? { appsJson: config.workspace.appsJson }
+        : {}),
+    },
+  );
+  if (!appHomePath || appHomePath === "/") return target;
+  const base = getConfiguredAppBasePath();
+  const url = new URL(target, "http://agent-native.invalid");
+  const normalizedPathname = url.pathname.replace(/\/+$/, "") || "/";
+  if (normalizedPathname === "/") {
+    url.pathname = appHomePath;
+    return `${url.pathname}${url.search}${url.hash}`;
+  }
+  if (base && normalizedPathname === base) {
+    url.pathname = `${base}${appHomePath}`;
+    return `${url.pathname}${url.search}${url.hash}`;
+  }
+  return target;
 }
 
 function appendEmbedParams(
@@ -331,12 +369,19 @@ export function createEmbedStartRouteHandler(
 
     const query = getQuery(event) ?? {};
     const rawTicket = query.ticket;
-    const ticket = Array.isArray(rawTicket) ? rawTicket[0] : rawTicket;
+    let ticket = Array.isArray(rawTicket) ? rawTicket[0] : rawTicket;
+    const handoff = firstQueryValue(query[EMBED_HANDOFF_QUERY_PARAM]);
+    if (!ticket && handoff) {
+      ticket = (await embedTicketFromHandoff(event, handoff)) ?? undefined;
+      if (!ticket) return expiredEmbedSessionResponse(event);
+    }
     const existingSession = await options
       .getExistingSession?.(event)
       .catch(() => null);
     let consumeDiagnostic: EmbedSessionTicketConsumeDiagnostic | null = null;
+    const audienceHost = resolveEmbedRequestOrigin(event);
     const consumed = await consumeEmbedSessionTicket(ticket, {
+      audienceHost,
       expectedOwnerEmail: existingSession?.email ?? null,
       allowCapabilityIdentityMismatch: true,
       onResult: (diagnostic) => {
@@ -347,6 +392,10 @@ export function createEmbedStartRouteHandler(
       if (consumeDiagnostic) {
         logEmbedConsumeResult(event, consumeDiagnostic, 401);
       }
+      return expiredEmbedSessionResponse(event);
+    }
+
+    if (isWorkspaceAppChatScope(consumed.scope)) {
       return expiredEmbedSessionResponse(event);
     }
 
@@ -362,10 +411,11 @@ export function createEmbedStartRouteHandler(
       ownerEmail: consumed.ownerEmail,
       orgId: consumed.orgId,
       targetPath: target,
-      audienceHost: getForwardedRequestHostname(event),
+      audienceHost,
       scope: consumed.scope,
       ...(consumed.ticketCreatedAtMs != null &&
       (!isEmbedCapabilityScope(consumed.scope) ||
+        isWorkspaceAppChatScope(consumed.scope) ||
         isMcpDirectoryWidgetCapabilityScope(consumed.scope))
         ? { ticketCreatedAtMs: consumed.ticketCreatedAtMs }
         : {}),
@@ -390,7 +440,11 @@ export function createEmbedStartRouteHandler(
       isMcpDirectoryWidgetCapabilityScope(consumed.scope);
     const location = withConfiguredBasePath(
       withCollapsedAgentSidebarParam(
-        appendEmbedParams(target, token, chatBridgeActive),
+        appendEmbedParams(
+          resolveAuthenticatedEmbedTarget(target),
+          token,
+          chatBridgeActive,
+        ),
       ),
     );
     const transplant = wantsTransplantLocationResponse(event);

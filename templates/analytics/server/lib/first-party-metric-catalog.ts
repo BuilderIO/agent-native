@@ -1,7 +1,12 @@
 import { testIdentityEmailSql } from "@agent-native/core/shared";
 
 import {
+  designBuilderSignupQueries,
+  DESIGN_BUILDER_SIGNUP_EVENT_SOURCE,
+} from "./design-builder-signup-metrics.js";
+import {
   JOURNEY_COHORT_EVENT_NAMES,
+  JOURNEY_COHORT_PARTITION_EVENT_NAMES,
   JOURNEY_INTEGRATION_EVENT_NAMES,
   JOURNEY_STEP_EVENT_NAMES,
   SLIDES_GENERATION_ATTEMPT_EVENT_NAMES,
@@ -119,6 +124,8 @@ export const FIRST_PARTY_TEMPLATE_SCOPED_METRIC_KEYS = [
   "signup-method-conversion",
   "onboarding-step-dropoff",
   "onboarding-setup-choice",
+  "onboarding-ab-comparison",
+  "onboarding-ab-connected-trend",
   "sharing-actions-by-app",
 ] as const;
 const FIRST_PARTY_TEMPLATE_SQL_LIST = FIRST_PARTY_TEMPLATE_NAMES.map(
@@ -1020,22 +1027,57 @@ const FUNNEL_EVENTS_CTE = `WITH auth_identity_bridge AS (
     AND NULLIF(e.anonymous_id, '') IS NOT NULL
   GROUP BY NULLIF(e.anonymous_id, '')
   HAVING COUNT(DISTINCT NULLIF(e.properties::jsonb ->> 'auth_user_id', '')) <= 1
+), signup_session_identity AS (
+  -- Visitors in the consent region send no anonymous id until they accept
+  -- analytics cookies, so their pre-signup events reach the signup only
+  -- through the session they share with it.
+  SELECT NULLIF(e.session_id, '') AS session_id,
+    MIN(NULLIF(e.properties::jsonb ->> 'auth_user_id', '')) AS signup_auth_user_id,
+    MIN(
+      CASE
+        WHEN NULLIF(e.user_id, '') LIKE '%@%.%' THEN e.user_id
+        WHEN NULLIF(e.user_key, '') LIKE '%@%.%' THEN e.user_key
+      END
+    ) AS signup_user_email
+  FROM analytics_events e
+  WHERE e.event_name = 'signup'
+    AND ${DASHBOARD_TIME_RANGE_FILTER}
+    AND ${DASHBOARD_APP_FILTER}
+    AND ${FIRST_PARTY_TEMPLATE_FILTER}
+    AND NULLIF(e.session_id, '') IS NOT NULL
+  GROUP BY NULLIF(e.session_id, '')
+  -- A session with two signups can't say whose visit it was.
+  HAVING COUNT(DISTINCT NULLIF(e.properties::jsonb ->> 'auth_user_id', '')) <= 1
+    AND COUNT(
+      DISTINCT CASE
+        WHEN NULLIF(e.user_id, '') LIKE '%@%.%' THEN e.user_id
+        WHEN NULLIF(e.user_key, '') LIKE '%@%.%' THEN e.user_key
+      END
+    ) <= 1
 ), raw_funnel_events AS (
   SELECT e.*,
     COALESCE(
       NULLIF(e.properties::jsonb ->> 'auth_user_id', ''),
       si.signup_auth_user_id,
       si.signup_user_email,
+      ss.signup_auth_user_id,
+      ss.signup_user_email,
       NULLIF(e.user_id, ''),
       NULLIF(e.anonymous_id, '')
     ) AS funnel_user_key,
     COALESCE(
       CASE WHEN NULLIF(e.user_id, '') LIKE '%@%.%' THEN e.user_id END,
       CASE WHEN NULLIF(e.user_key, '') LIKE '%@%.%' THEN e.user_key END,
-      si.signup_user_email
+      si.signup_user_email,
+      ss.signup_user_email
     ) AS funnel_user_email
   FROM analytics_events e
   LEFT JOIN signup_identity si ON si.anonymous_id = NULLIF(e.anonymous_id, '')
+  LEFT JOIN signup_session_identity ss
+    ON NULLIF(e.anonymous_id, '') IS NULL
+    AND NULLIF(e.user_id, '') IS NULL
+    AND NULLIF(e.properties::jsonb ->> 'auth_user_id', '') IS NULL
+    AND ss.session_id = NULLIF(e.session_id, '')
   WHERE ${DASHBOARD_TIME_RANGE_FILTER}
     AND ${DASHBOARD_APP_FILTER}
     AND ${FIRST_PARTY_TEMPLATE_FILTER}
@@ -1055,6 +1097,13 @@ const FUNNEL_EVENTS_CTE = `WITH auth_identity_bridge AS (
   FROM funnel_events e
   JOIN signup_cohort c ON c.funnel_user_key = e.funnel_user_key
 )`;
+function nonProductionHostSql(alias: "e" | "r"): string {
+  const hostname = `lower(coalesce(NULLIF(${alias}.hostname, ''), ''))`;
+  return `(${hostname} LIKE 'beta.%'
+    OR ${hostname} IN ('localhost', '127.0.0.1', '::1', '[::1]')
+    OR ${hostname} LIKE '%.localhost')`;
+}
+
 function buildOnboardingEventsCte(
   options: {
     dateRangeFilter?: string;
@@ -1062,10 +1111,14 @@ function buildOnboardingEventsCte(
     receivedAtCutoffSql?: string;
     includeIdentityBridge?: boolean;
     excludeHttpResponses?: boolean;
+    excludeNonProductionHosts?: boolean;
+    emailFilterSql?: string;
+    eventSource?: "analytics_events" | "builder_signup_source";
   } = {},
 ): string {
   const dateRangeFilter =
     options.dateRangeFilter ?? DASHBOARD_TIME_RANGE_FILTER;
+  const eventSource = options.eventSource ?? "analytics_events";
   const includeIdentityBridge = options.includeIdentityBridge !== false;
   const observationCutoffFilter = options.observationCutoffSql
     ? `\n      AND e.timestamp::timestamptz < ${options.observationCutoffSql}`
@@ -1076,6 +1129,9 @@ function buildOnboardingEventsCte(
   const excludeHttpResponsesFilter = options.excludeHttpResponses
     ? "\n      AND e.event_name != 'http.response'"
     : "";
+  const excludeNonProductionHostsFilter = options.excludeNonProductionHosts
+    ? `\n      AND NOT ${nonProductionHostSql("e")}`
+    : "";
   const identityBridgeCte = includeIdentityBridge
     ? `auth_identity_bridge AS (
   SELECT linked_email, MIN(identities.auth_user_id) AS auth_user_id
@@ -1085,7 +1141,7 @@ function buildOnboardingEventsCte(
       CASE WHEN NULLIF(e.user_id, '') LIKE '%@%.%' THEN e.user_id END
     )) AS linked_email,
     NULLIF(e.properties::jsonb ->> 'auth_user_id', '') AS auth_user_id
-    FROM analytics_events e
+    FROM ${eventSource} e
     WHERE ${dateRangeFilter}${observationCutoffFilter}${receivedAtCutoffFilter}
       AND ${DASHBOARD_APP_FILTER}
       AND ${FIRST_PARTY_TEMPLATE_FILTER}
@@ -1119,19 +1175,22 @@ function buildOnboardingEventsCte(
       CASE WHEN NULLIF(e.user_key, '') LIKE '%@%.%' THEN e.user_key END,
       CASE WHEN NULLIF(e.properties::jsonb ->> 'auth_user_id', '') LIKE '%@%.%' THEN e.properties::jsonb ->> 'auth_user_id' END
     ) AS funnel_user_email
-  FROM analytics_events e
+  FROM ${eventSource} e
   ${identityBridgeJoin}
-  WHERE ${dateRangeFilter}${observationCutoffFilter}${receivedAtCutoffFilter}${excludeHttpResponsesFilter}
+  WHERE ${dateRangeFilter}${observationCutoffFilter}${receivedAtCutoffFilter}${excludeHttpResponsesFilter}${excludeNonProductionHostsFilter}
     AND ${DASHBOARD_APP_FILTER}
     AND ${FIRST_PARTY_TEMPLATE_FILTER}
 ), onboarding_events AS (
   SELECT * FROM scoped_onboarding_events
-  WHERE ${FUNNEL_EMAIL_FILTER}
+  WHERE ${options.emailFilterSql ?? FUNNEL_EMAIL_FILTER}
     AND NOT ${testIdentityEmailSql("funnel_user_email")}
 )`;
 }
 
 const ONBOARDING_EVENTS_CTE = buildOnboardingEventsCte();
+const BUILDER_SIGNUP_QUERIES = designBuilderSignupQueries(
+  `${DESIGN_BUILDER_SIGNUP_EVENT_SOURCE}, ${buildOnboardingEventsCte({ emailFilterSql: "TRUE", eventSource: "builder_signup_source" }).slice(5)}`,
+);
 const SIGNIFICANT_ACTION_FILTER = `((event_name IN ('action_completed', 'core_action_completed') AND COALESCE(properties::jsonb ->> 'success', 'true') = 'true') OR event_name = 'app.first_action' OR (event_name = 'action.response' AND COALESCE(properties::jsonb ->> 'success', '') = 'true' AND COALESCE(upper(properties::jsonb ->> 'method'), '') <> 'GET'))`;
 const ACTION_RESPONSE_WEIGHT_SQL = `CASE WHEN NULLIF(properties::jsonb ->> 'sample_weight', '') IS NOT NULL THEN (properties::jsonb ->> 'sample_weight')::numeric WHEN COALESCE(properties::jsonb ->> 'success', '') = 'true' AND COALESCE((properties::jsonb ->> 'duration_ms')::numeric, 1000) < 1000 AND COALESCE((properties::jsonb ->> 'status_code')::int, 200) < 400 AND NULLIF(properties::jsonb ->> 'framework_ready_wait_ms', '') IS NULL AND NULLIF(properties::jsonb ->> 'startup_db_operation_wall_ms', '') IS NULL THEN 10 ELSE 1 END`;
 const ACTION_RESPONSE_OUTCOME_CLASS_SQL = `CASE WHEN COALESCE(properties::jsonb ->> 'outcome', '') = 'cancelled' THEN 'cancelled' WHEN COALESCE(properties::jsonb ->> 'outcome', '') = 'timeout' AND COALESCE(properties::jsonb ->> 'page_hidden', '') = 'true' THEN 'suspended' WHEN COALESCE(properties::jsonb ->> 'success', '') = 'true' THEN 'success' ELSE 'failure' END`;
@@ -1139,7 +1198,7 @@ const ACTION_RESPONSE_CALL_TYPE_SQL = `CASE WHEN COALESCE(upper(properties::json
 const ACTION_RESPONSE_AUTH_STATE_SQL = `CASE WHEN NULLIF(user_id, '') IS NOT NULL THEN 'signed_in' ELSE 'anonymous' END`;
 const ACTION_RESPONSE_DEPLOYMENT_ENV_SQL = `CASE WHEN hostname LIKE 'beta.%' THEN 'beta' WHEN NULLIF(hostname, '') IS NOT NULL THEN 'prod' ELSE 'unknown' END`;
 const ACTION_RESPONSE_EVENT_FILTER = `event_name = 'action.response' AND ${DASHBOARD_TIME_RANGE_FILTER} AND ${DASHBOARD_EMAIL_FILTER} AND ${DASHBOARD_APP_FILTER} AND ${FIRST_PARTY_TEMPLATE_FILTER}`;
-const ACTIVATION_FUNNEL_SQL = `${FUNNEL_EVENTS_CTE}, funnel_users AS (
+const ACTIVATION_FUNNEL_CHAIN = `${FUNNEL_EVENTS_CTE}, funnel_users AS (
   SELECT DISTINCT funnel_user_key
   FROM funnel_events
   WHERE funnel_user_key IS NOT NULL
@@ -1230,7 +1289,8 @@ const ACTIVATION_FUNNEL_SQL = `${FUNNEL_EVENTS_CTE}, funnel_users AS (
       AND e.timestamp::timestamptz >= s.entered_at
       AND ${FUNNEL_SCOPE_FILTER}
   ) action ON true
-) SELECT 1 AS stage_order, 'Signup page viewed' AS stage, COUNT(*) FILTER (WHERE page_at IS NOT NULL) AS users FROM action_stage UNION ALL SELECT 2, 'Signup CTA clicked', COUNT(*) FILTER (WHERE cta_at IS NOT NULL) FROM action_stage UNION ALL SELECT 3, 'Signed up', COUNT(*) FILTER (WHERE signed_up_at IS NOT NULL) FROM action_stage UNION ALL SELECT 4, 'Onboarding started', COUNT(*) FILTER (WHERE started_at IS NOT NULL) FROM action_stage UNION ALL SELECT 5, 'Onboarding step reached', COUNT(*) FILTER (WHERE step_at IS NOT NULL) FROM action_stage UNION ALL SELECT 6, 'Onboarding completed', COUNT(*) FILTER (WHERE completed_at IS NOT NULL) FROM action_stage UNION ALL SELECT 7, 'Entered app', COUNT(*) FILTER (WHERE entered_at IS NOT NULL) FROM action_stage UNION ALL SELECT 8, 'First significant action', COUNT(*) FILTER (WHERE action_at IS NOT NULL) FROM action_stage ORDER BY stage_order`;
+)`;
+const ACTIVATION_FUNNEL_SQL = `${ACTIVATION_FUNNEL_CHAIN} SELECT 1 AS stage_order, 'Signup page viewed' AS stage, COUNT(*) FILTER (WHERE page_at IS NOT NULL) AS users FROM action_stage UNION ALL SELECT 2, 'Signup CTA clicked', COUNT(*) FILTER (WHERE cta_at IS NOT NULL) FROM action_stage UNION ALL SELECT 3, 'Signed up', COUNT(*) FILTER (WHERE signed_up_at IS NOT NULL) FROM action_stage UNION ALL SELECT 4, 'Onboarding started', COUNT(*) FILTER (WHERE started_at IS NOT NULL) FROM action_stage UNION ALL SELECT 5, 'Onboarding step reached', COUNT(*) FILTER (WHERE step_at IS NOT NULL) FROM action_stage UNION ALL SELECT 6, 'Onboarding completed', COUNT(*) FILTER (WHERE completed_at IS NOT NULL) FROM action_stage UNION ALL SELECT 7, 'Entered app', COUNT(*) FILTER (WHERE entered_at IS NOT NULL) FROM action_stage UNION ALL SELECT 8, 'First significant action', COUNT(*) FILTER (WHERE action_at IS NOT NULL) FROM action_stage ORDER BY stage_order`;
 const SIGNUP_METHOD_CONVERSION_SQL = `${FUNNEL_EVENTS_CTE}, clicks AS (SELECT COALESCE(NULLIF(properties::jsonb ->> 'method', ''), 'unknown') AS method, COUNT(DISTINCT funnel_user_key) AS clicks FROM funnel_events WHERE event_name = 'auth.signup_clicked' AND ${FUNNEL_SCOPE_FILTER} GROUP BY 1), signups AS (SELECT COALESCE(NULLIF(properties::jsonb ->> 'signup_method', ''), CASE WHEN lower(properties::jsonb ->> 'auth_provider') = 'google' THEN 'google' ELSE 'unknown' END) AS method, COUNT(DISTINCT funnel_user_key) AS signups FROM funnel_events WHERE event_name = 'signup' AND ${FUNNEL_SCOPE_FILTER} GROUP BY 1), methods AS (SELECT method FROM clicks UNION SELECT method FROM signups) SELECT methods.method, COALESCE(clicks.clicks, 0) AS clicks, COALESCE(signups.signups, 0) AS signups, COALESCE(signups.signups::float / NULLIF(clicks.clicks, 0), 0) AS conversion_rate FROM methods LEFT JOIN clicks ON clicks.method = methods.method LEFT JOIN signups ON signups.method = methods.method ORDER BY clicks DESC NULLS LAST, methods.method`;
 const ONBOARDING_STEP_DROPOFF_SQL = `${ONBOARDING_EVENTS_CTE}, viewers AS (
   SELECT DISTINCT funnel_user_key,
@@ -1374,6 +1434,73 @@ LEFT JOIN first_choice_summary ON first_choice_summary.method_id = method_list.m
 LEFT JOIN selection_summary ON selection_summary.method_id = method_list.method_id
 LEFT JOIN attempt_summary ON attempt_summary.method_id = method_list.method_id
 ORDER BY method_list.method_id`;
+// Each person is assigned to the variant on their first
+// onboarding_experiment_exposed event (fired only when the user was eligible).
+// A downstream event counts only when it carries that same variant and happened
+// at or after the first exposure, so identity-merged users cannot leak into the
+// opposite arm.
+const ONBOARDING_AB_COHORT_SQL = `${ONBOARDING_EVENTS_CTE}, experiment_events AS (
+  SELECT funnel_user_key, event_name, event_date, id,
+    timestamp::timestamptz AS event_at,
+    NULLIF(properties::jsonb ->> 'experiment_variant', '') AS variant,
+    COALESCE(NULLIF(properties::jsonb ->> 'step_id', ''), '') AS step_id,
+    COALESCE(NULLIF(properties::jsonb ->> 'method_id', ''), '') AS method_id,
+    COALESCE(NULLIF(properties::jsonb ->> 'outcome', ''), '') AS outcome
+  FROM onboarding_events
+  WHERE event_name IN ('onboarding_experiment_exposed', 'onboarding_step_skipped', 'onboarding_method_clicked', 'onboarding_method_outcome', 'onboarding_more_info_opened')
+    AND COALESCE(NULLIF(properties::jsonb ->> 'flow', ''), '') = 'first_run'
+    AND COALESCE(NULLIF(properties::jsonb ->> 'experiment_id', ''), '') = 'first_run_builder_credits'
+    AND NULLIF(properties::jsonb ->> 'experiment_variant', '') IS NOT NULL
+    AND funnel_user_key IS NOT NULL
+), ranked_exposures AS (
+  SELECT funnel_user_key, variant, event_date AS exposed_date, event_at AS exposed_at,
+    ROW_NUMBER() OVER (PARTITION BY funnel_user_key ORDER BY event_at, id) AS exposure_number
+  FROM experiment_events
+  WHERE event_name = 'onboarding_experiment_exposed'
+    AND step_id = 'choice'
+), exposed AS (
+  SELECT funnel_user_key, variant, exposed_date, exposed_at
+  FROM ranked_exposures
+  WHERE exposure_number = 1
+), exposed_flags AS (
+  SELECT exposed.funnel_user_key, exposed.variant, exposed.exposed_date,
+    MAX(CASE WHEN e.event_name = 'onboarding_method_clicked' AND e.method_id = 'builder_create_account' THEN 1 ELSE 0 END) AS activated,
+    MAX(CASE WHEN e.event_name = 'onboarding_method_outcome' AND e.outcome IN ('connected', 'already_connected') THEN 1 ELSE 0 END) AS connected,
+    MAX(CASE WHEN e.event_name = 'onboarding_method_clicked' AND e.method_id = 'custom_keys' THEN 1 ELSE 0 END) AS custom_keys,
+    MAX(CASE WHEN e.event_name = 'onboarding_step_skipped' AND e.step_id = 'choice' THEN 1 ELSE 0 END) AS skipped,
+    MAX(CASE WHEN e.event_name = 'onboarding_more_info_opened' AND e.step_id = 'choice' THEN 1 ELSE 0 END) AS more_info
+  FROM exposed
+  LEFT JOIN experiment_events e
+    ON e.funnel_user_key = exposed.funnel_user_key
+    AND e.event_name <> 'onboarding_experiment_exposed'
+    AND e.variant = exposed.variant
+    AND e.event_at >= exposed.exposed_at
+  GROUP BY exposed.funnel_user_key, exposed.variant, exposed.exposed_date
+)`;
+const ONBOARDING_AB_COMPARISON_SQL = `${ONBOARDING_AB_COHORT_SQL}
+SELECT variant,
+  COUNT(*) AS exposed_users,
+  SUM(activated) AS activated_users,
+  SUM(activated)::float / NULLIF(COUNT(*), 0) AS activated_rate,
+  SUM(connected) AS connected_users,
+  SUM(connected)::float / NULLIF(COUNT(*), 0) AS connected_rate,
+  SUM(custom_keys) AS custom_keys_users,
+  SUM(custom_keys)::float / NULLIF(COUNT(*), 0) AS custom_keys_rate,
+  SUM(skipped) AS skipped_users,
+  SUM(skipped)::float / NULLIF(COUNT(*), 0) AS skipped_rate,
+  CASE WHEN variant = 'credits' THEN SUM(more_info) END AS more_info_users,
+  CASE WHEN variant = 'credits' THEN SUM(more_info)::float / NULLIF(COUNT(*), 0) END AS more_info_rate
+FROM exposed_flags
+GROUP BY variant
+ORDER BY variant`;
+const ONBOARDING_AB_CONNECTED_TREND_SQL = `${ONBOARDING_AB_COHORT_SQL}
+SELECT exposed_date AS date, variant,
+  COUNT(*) AS exposed_users,
+  SUM(connected) AS connected_users,
+  SUM(connected)::float / NULLIF(COUNT(*), 0) AS rate
+FROM exposed_flags
+GROUP BY exposed_date, variant
+ORDER BY date, variant`;
 const sqlNameList = (names: readonly string[]) =>
   names.map((name) => `'${name}'`).join(", ");
 /**
@@ -1405,6 +1532,8 @@ const ONBOARDING_JOURNEY_SCOPE_CTES = `, session_summary AS (
 const ONBOARDING_JOURNEY_INCLUDED_SESSION_FILTER = `has_test = 0
   AND ('{{emailFilter}}' IN ('', 'all') OR ('{{emailFilter}}' = 'exclude_builder' AND has_builder = 0) OR ('{{emailFilter}}' = 'only_builder' AND has_builder = 1))
   AND (has_cohort = 1 OR has_standalone_setup = 1)`;
+const ONBOARDING_JOURNEY_SESSIONLESS_IDENTITY_FILTER = `NOT COALESCE(${testIdentityEmailSql("e.funnel_user_email")}, FALSE)
+    AND ('{{emailFilter}}' IN ('', 'all') OR ('{{emailFilter}}' = 'exclude_builder' AND lower(coalesce(e.funnel_user_email, '')) NOT LIKE '%@builder.io') OR ('{{emailFilter}}' = 'only_builder' AND lower(coalesce(e.funnel_user_email, '')) LIKE '%@builder.io'))`;
 const ONBOARDING_JOURNEY_OUTPUT_LINK_CANDIDATE_FILTER = `${ONBOARDING_JOURNEY_INCLUDED_SESSION_FILTER}
   AND (
     (has_cohort = 1
@@ -1422,6 +1551,7 @@ function buildOnboardingJourneyEventCtes(
     dateRangeFilter?: string;
     observationCutoffSql?: string;
     receivedAtCutoffSql?: string;
+    excludeNonProductionHosts?: boolean;
   } = {},
 ): string {
   const dateRangeFilter =
@@ -1431,6 +1561,9 @@ function buildOnboardingJourneyEventCtes(
     : "";
   const receivedAtCutoffFilter = options.receivedAtCutoffSql
     ? `\n    AND r.received_at::timestamptz < ${options.receivedAtCutoffSql}`
+    : "";
+  const excludeNonProductionHostsFilter = options.excludeNonProductionHosts
+    ? `\n    AND NOT ${nonProductionHostSql("r")}`
     : "";
   const responseTemplateExpr = TEMPLATE_EXPR.replace(
     /\btemplate\b/g,
@@ -1446,7 +1579,7 @@ function buildOnboardingJourneyEventCtes(
       CASE WHEN NULLIF(r.properties::jsonb ->> 'auth_user_id', '') LIKE '%@%.%' THEN r.properties::jsonb ->> 'auth_user_id' END
     ) AS funnel_user_email
   FROM analytics_events r
-  WHERE ${dateRangeFilter}${observationCutoffFilter}${receivedAtCutoffFilter}
+  WHERE ${dateRangeFilter}${observationCutoffFilter}${receivedAtCutoffFilter}${excludeNonProductionHostsFilter}
     AND ('{{appFilter}}' IN ('', 'all') OR lower(${responseTemplateExpr}) = lower('{{appFilter}}'))
     AND ${firstPartyTemplateFilter(responseTemplateExpr)}
     AND r.event_name = 'http.response'
@@ -1483,7 +1616,13 @@ function buildOnboardingJourneyEventCtes(
     CASE WHEN NULLIF(e.session_id, '') IS NOT NULL THEN
       MAX(CASE WHEN e.event_name IN (${sqlNameList(JOURNEY_INTEGRATION_EVENT_NAMES)}) THEN 1 ELSE 0 END)
         OVER (PARTITION BY e.session_id)
-      ELSE 0 END AS has_standalone_setup
+      ELSE 0 END AS has_standalone_setup,
+    CASE WHEN NULLIF(e.session_id, '') IS NOT NULL THEN
+      MIN(lower(e.funnel_user_email)) OVER (PARTITION BY e.session_id)
+    END AS session_email_min,
+    CASE WHEN NULLIF(e.session_id, '') IS NOT NULL THEN
+      MAX(lower(e.funnel_user_email)) OVER (PARTITION BY e.session_id)
+    END AS session_email_max
   FROM onboarding_journey_identity_events e
 ), candidate_onboarding_events AS (
   SELECT e.*,
@@ -1524,16 +1663,28 @@ function buildOnboardingJourneyEventCtes(
     END AS session_id,
     e.timestamp, e.event_name, e.path, e.properties, e.template_name,
     e.template, e.app,
+    CASE WHEN e.session_email_min = e.session_email_max
+      THEN md5(e.session_email_min) END AS session_email_hash,
     CASE
       WHEN NULLIF(e.session_id, '') IS NOT NULL
         THEN CASE WHEN e.has_cohort = 1 THEN 'onboarding' ELSE 'standalone_setup' END
-      ELSE e.unique_link_journey_min
+      ELSE COALESCE(
+        e.unique_link_journey_min,
+        CASE
+          WHEN e.event_name = 'signup'
+            AND COALESCE(NULLIF(e.properties::jsonb ->> 'first_touch_path', ''), '') LIKE '/mcp/oauth%'
+            THEN 'onboarding'
+        END
+      )
     END AS journey_kind
   FROM linked_onboarding_events e
   WHERE (
     NULLIF(e.session_id, '') IS NOT NULL
     AND (${ONBOARDING_JOURNEY_INCLUDED_SESSION_FILTER})
-    AND e.event_name IN (${sqlNameList(JOURNEY_STEP_EVENT_NAMES)})
+    AND e.event_name IN (${sqlNameList([
+      ...JOURNEY_STEP_EVENT_NAMES,
+      ...JOURNEY_COHORT_PARTITION_EVENT_NAMES,
+    ])})
   ) OR (
     NULLIF(e.session_id, '') IS NULL
     AND e.output_id IS NOT NULL
@@ -1552,11 +1703,38 @@ function buildOnboardingJourneyEventCtes(
       OR (e.template_name = 'design'
         AND e.event_name = 'generation_completed')
     )
+  ) OR (
+    NULLIF(e.session_id, '') IS NULL
+    AND e.event_name = 'signup'
+    AND COALESCE(NULLIF(e.properties::jsonb ->> 'first_touch_path', ''), '') LIKE '/mcp/oauth%'
+    AND ${ONBOARDING_JOURNEY_SESSIONLESS_IDENTITY_FILTER}
   )
 )
 `;
 }
-const ONBOARDING_JOURNEY_EVENTS_SUFFIX = `
+/**
+ * A number from the first six hex digits of an md5, written with functions
+ * both engines share. Summed over a read, it fingerprints the read's rows.
+ */
+function sqlMd5Prefix24(hashSql: string): string {
+  return [20, 16, 12, 8, 4, 0]
+    .map(
+      (shift, index) =>
+        `(strpos('0123456789abcdef', substr(${hashSql}, ${index + 1}, 1)) - 1) * ${2 ** shift}`,
+    )
+    .join("\n    + ");
+}
+
+// Every page also counts and fingerprints the whole read, so the caller can
+// tell whether separate OFFSET pages read the same rows in the same order. The
+// fingerprint covers the sort key and the session's email hash.
+const ONBOARDING_JOURNEY_EVENTS_SUFFIX = `, fingerprinted_journey_events AS (
+  SELECT e.*,
+    md5(COALESCE(e.journey_kind, '') || '|' || COALESCE(e.session_id, '')
+      || '|' || e.timestamp::text || '|' || e.id
+      || '|' || COALESCE(e.session_email_hash, '')) AS journey_row_hash
+  FROM journey_events e
+)
 SELECT e.id, e.session_id, e.timestamp::text AS timestamp, e.event_name, e.path,
   e.journey_kind,
   NULLIF(e.properties::jsonb ->> 'auth_user_id', '') AS auth_user_id,
@@ -1577,6 +1755,9 @@ SELECT e.id, e.session_id, e.timestamp::text AS timestamp, e.event_name, e.path,
   NULLIF(e.properties::jsonb ->> 'method_id', '') AS method_id,
   NULLIF(e.properties::jsonb ->> 'outcome', '') AS outcome,
   NULLIF(e.properties::jsonb ->> 'action', '') AS action,
+  NULLIF(e.properties::jsonb ->> 'first_touch_path', '') AS first_touch_path,
+  NULLIF(e.properties::jsonb ->> 'experiment_id', '') AS experiment_id,
+  NULLIF(e.properties::jsonb ->> 'experiment_variant', '') AS experiment_variant,
   CASE
     WHEN e.template_name = 'clips'
       AND e.event_name IN ('recording_started', 'recording_ready')
@@ -1593,8 +1774,13 @@ SELECT e.id, e.session_id, e.timestamp::text AS timestamp, e.event_name, e.path,
   END AS attempt_id,
   NULLIF(e.properties::jsonb ->> 'event_alias_id', '') AS alias_id,
   NULLIF(e.properties::jsonb ->> 'sessionReplayId', '') AS session_replay_id,
-  NULLIF(e.properties::jsonb ->> 'sessionReplayStartedAt', '') AS session_replay_started_at
-FROM journey_events e
+  NULLIF(e.properties::jsonb ->> 'sessionReplayStartedAt', '') AS session_replay_started_at,
+  e.session_email_hash,
+  COUNT(*) OVER () AS journey_total_rows,
+  SUM(
+    ${sqlMd5Prefix24("e.journey_row_hash")}
+  ) OVER () AS journey_rows_fingerprint
+FROM fingerprinted_journey_events e
 ORDER BY e.journey_kind, e.session_id, e.timestamp, e.id
 LIMIT {{journeyLimit}} OFFSET {{journeyOffset}}`;
 
@@ -1621,6 +1807,20 @@ export interface OnboardingJourneyTerminalStep {
 export interface OnboardingJourneyPersonMember extends OnboardingJourneyTerminalStep {
   app: string;
   authUserId: string | null;
+  /**
+   * MD5 of the session's one lowercase email, when all of its emails agree.
+   * The warehouse hashes it, so no address reaches query text or results.
+   */
+  emailHash?: string | null;
+  /**
+   * Every email hash and direct auth ID of the person this member stands for,
+   * when several sessions were joined into one person. Later activity matches
+   * any.
+   */
+  aliases?: {
+    emailHashes: readonly string[];
+    authUserIds: readonly string[];
+  };
 }
 
 export interface OnboardingJourneyEventsFilters {
@@ -1629,6 +1829,7 @@ export interface OnboardingJourneyEventsFilters {
   dateTo: string;
   app: "all" | (typeof FIRST_PARTY_TEMPLATE_NAMES)[number];
   emailFilter: "all" | "exclude_builder" | "only_builder";
+  excludeNonProductionHosts?: boolean;
 }
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -1661,6 +1862,12 @@ function validateOnboardingJourneyFilters(
     !["all", "exclude_builder", "only_builder"].includes(filters.emailFilter)
   ) {
     throw new Error(`Unknown email filter "${filters.emailFilter}"`);
+  }
+  if (
+    filters.excludeNonProductionHosts !== undefined &&
+    typeof filters.excludeNonProductionHosts !== "boolean"
+  ) {
+    throw new Error("excludeNonProductionHosts must be a boolean");
   }
 }
 
@@ -1739,7 +1946,15 @@ export function buildOnboardingJourneyEventsSql(
     journeyLimit: String(page.limit),
     journeyOffset: String(page.offset),
   };
-  let query = ONBOARDING_JOURNEY_EVENTS_SQL;
+  let query = filters.excludeNonProductionHosts
+    ? `${buildOnboardingEventsCte({
+        includeIdentityBridge: false,
+        excludeHttpResponses: true,
+        excludeNonProductionHosts: true,
+      })}${buildOnboardingJourneyEventCtes({
+        excludeNonProductionHosts: true,
+      })}${ONBOARDING_JOURNEY_EVENTS_SUFFIX}`
+    : ONBOARDING_JOURNEY_EVENTS_SQL;
   if (observation) {
     if (options.freezeReceivedAt && !observation.observationWatermark) {
       throw new Error("A frozen observation watermark is required");
@@ -1749,6 +1964,7 @@ export function buildOnboardingJourneyEventsSql(
       observationCutoffSql: "NULLIF('{{observationCutoff}}', '')::timestamptz",
       includeIdentityBridge: false,
       excludeHttpResponses: true,
+      excludeNonProductionHosts: filters.excludeNonProductionHosts,
       ...(options.freezeReceivedAt
         ? {
             receivedAtCutoffSql:
@@ -1759,6 +1975,7 @@ export function buildOnboardingJourneyEventsSql(
     query = `${cte}${buildOnboardingJourneyEventCtes({
       dateRangeFilter: ONBOARDING_JOURNEY_DATE_RANGE_FILTER,
       observationCutoffSql: "NULLIF('{{observationCutoff}}', '')::timestamptz",
+      excludeNonProductionHosts: filters.excludeNonProductionHosts,
       ...(options.freezeReceivedAt
         ? {
             receivedAtCutoffSql:
@@ -1815,6 +2032,7 @@ export function buildOnboardingJourneyFollowupSql(
     dateRangeFilter: ONBOARDING_JOURNEY_DATE_RANGE_FILTER,
     observationCutoffSql: "NULLIF('{{observationCutoff}}', '')::timestamptz",
     includeIdentityBridge: false,
+    excludeNonProductionHosts: filters.excludeNonProductionHosts,
   });
   const query = `${baseCte}${ONBOARDING_JOURNEY_SCOPE_CTES}, cohort_sessions AS (
   SELECT DISTINCT i.session_id
@@ -1896,7 +2114,20 @@ export function onboardingJourneyPersonFollowupDateRange(
   };
 }
 
-/** Cross-session person follow-up uses direct auth IDs and returns aggregates only. */
+/** The email hash a person follow-up can match on, or null. */
+export function onboardingPersonFollowupEmailHash(
+  value: string | null | undefined,
+): string | null {
+  return value && /^[0-9a-f]{32}$/.test(value) ? value : null;
+}
+
+/**
+ * Cross-session person follow-up matches later events by any of the member's
+ * email hashes or direct auth IDs, and returns aggregates only. An unmatched
+ * event in the member's own session counts only when it names no one, with
+ * neither a sign-in ID nor an email; a member with no identity keeps every
+ * event of its session.
+ */
 export function buildOnboardingJourneyPersonFollowupSql(
   filters: OnboardingJourneyEventsFilters,
   members: readonly OnboardingJourneyPersonMember[],
@@ -1914,33 +2145,64 @@ export function buildOnboardingJourneyPersonFollowupSql(
   }
 
   const allowedApps = new Set<string>(FIRST_PARTY_TEMPLATE_NAMES);
-  const terminalRows = members
-    .map((member, index) => {
-      const app = member.app.toLowerCase();
-      const authUserId = member.authUserId;
-      if (
-        !member.sessionId ||
-        !member.stepKey ||
-        !Number.isSafeInteger(member.tsMs) ||
-        !allowedApps.has(app) ||
-        (authUserId !== null &&
-          (!authUserId ||
-            authUserId.trim() !== authUserId ||
-            /^org:/i.test(authUserId)))
-      ) {
-        throw new Error("Invalid onboarding person follow-up member");
-      }
-      const payload = sqlStringLiteral(
+  const isDirectAuthUserId = (value: string) =>
+    value.length > 0 && value.trim() === value && !/^org:/i.test(value);
+  const sessionIds = new Set<string>();
+  const cohortPayloads: string[] = [];
+  for (const member of members) {
+    const app = member.app.toLowerCase();
+    const authUserId = member.authUserId;
+    const emailHash = member.emailHash ?? null;
+    const authUserIds = new Set([
+      ...(authUserId === null ? [] : [authUserId]),
+      ...(member.aliases?.authUserIds ?? []),
+    ]);
+    const emailHashes = new Set([
+      ...(emailHash === null ? [] : [emailHash]),
+      ...(member.aliases?.emailHashes ?? []),
+    ]);
+    if (
+      !member.sessionId ||
+      sessionIds.has(member.sessionId) ||
+      !member.stepKey ||
+      !Number.isSafeInteger(member.tsMs) ||
+      !allowedApps.has(app) ||
+      (authUserId === null && authUserIds.size > 0) ||
+      (emailHash === null && emailHashes.size > 0) ||
+      [...authUserIds].some((value) => !isDirectAuthUserId(value)) ||
+      [...emailHashes].some(
+        (value) => onboardingPersonFollowupEmailHash(value) !== value,
+      )
+    ) {
+      throw new Error("Invalid onboarding person follow-up member");
+    }
+    sessionIds.add(member.sessionId);
+    const authValues = [...authUserIds];
+    const emailValues = [...emailHashes];
+    const rows = Math.max(1, authValues.length, emailValues.length);
+    for (let index = 0; index < rows; index++) {
+      cohortPayloads.push(
         JSON.stringify({
           sessionId: member.sessionId,
           stepKey: member.stepKey,
           app,
           timestamp: new Date(member.tsMs).toISOString(),
-          authUserId,
+          identityStatus:
+            authUserIds.size + emailHashes.size > 0
+              ? "identified"
+              : "unavailable",
+          sessionKey: index === 0 ? member.sessionId : null,
+          authUserId: authValues[index] ?? null,
+          emailHash: emailValues[index] ?? null,
         }),
       );
-      return `SELECT ${payload}${index === 0 ? " AS member_payload" : ""}`;
-    })
+    }
+  }
+  const cohortRows = cohortPayloads
+    .map(
+      (payload, index) =>
+        `SELECT ${sqlStringLiteral(payload)}${index === 0 ? " AS member_payload" : ""}`,
+    )
     .join(" UNION ALL ");
 
   const dateRange = onboardingJourneyPersonFollowupDateRange(
@@ -1955,22 +2217,39 @@ export function buildOnboardingJourneyPersonFollowupSql(
   const appExpression = TEMPLATE_EXPR.replace(/\btemplate\b/g, "e.template")
     .replace(/\bproperties\b/g, "e.properties")
     .replace(/\bapp\b/g, "e.app");
+  const nonProductionActivityFilter = filters.excludeNonProductionHosts
+    ? `\n    AND NOT ${nonProductionHostSql("e")}`
+    : "";
 
-  const query = `WITH terminal_members AS (
-  SELECT ROW_NUMBER() OVER (
-      ORDER BY terminal_row.member_payload::jsonb ->> 'timestamp',
-        terminal_row.member_payload::jsonb ->> 'sessionId',
-        terminal_row.member_payload::jsonb ->> 'stepKey'
-    ) AS member_id,
-    terminal_row.member_payload::jsonb ->> 'sessionId' AS session_id,
-    terminal_row.member_payload::jsonb ->> 'stepKey' AS terminal_step_key,
-    terminal_row.member_payload::jsonb ->> 'app' AS terminal_app,
-    (terminal_row.member_payload::jsonb ->> 'timestamp')::timestamptz AS terminal_at,
-    terminal_row.member_payload::jsonb ->> 'authUserId' AS auth_user_id,
-    CASE WHEN terminal_row.member_payload::jsonb ->> 'authUserId' IS NULL THEN 'unavailable' ELSE 'identified' END AS identity_status
+  // guard:allow-unbounded-read — its CTEs read the cohort's literal rows and the date-bounded events, not a table
+  const query = `WITH match_kinds AS (
+  SELECT 'auth' AS match_kind
+  UNION ALL SELECT 'email'
+  UNION ALL SELECT 'session'
+  UNION ALL SELECT 'unnamed_session'
+), cohort_rows AS (
+  SELECT cohort_row.member_payload::jsonb ->> 'sessionId' AS session_id,
+    cohort_row.member_payload::jsonb ->> 'stepKey' AS terminal_step_key,
+    cohort_row.member_payload::jsonb ->> 'app' AS terminal_app,
+    (cohort_row.member_payload::jsonb ->> 'timestamp')::timestamptz AS terminal_at,
+    cohort_row.member_payload::jsonb ->> 'identityStatus' AS identity_status,
+    cohort_row.member_payload::jsonb ->> 'sessionKey' AS session_key,
+    cohort_row.member_payload::jsonb ->> 'authUserId' AS auth_user_id,
+    cohort_row.member_payload::jsonb ->> 'emailHash' AS email_hash
   FROM (
-  {{terminalRows}}
-  ) terminal_row
+  {{cohortRows}}
+  ) cohort_row
+), cohort_keys AS (
+  SELECT member.session_id, member.terminal_step_key, member.terminal_app,
+    member.terminal_at, member.identity_status, kind.match_kind,
+    CASE
+      WHEN kind.match_kind = 'auth' THEN member.auth_user_id
+      WHEN kind.match_kind = 'email' THEN member.email_hash
+      WHEN kind.match_kind = 'session' AND member.identity_status = 'unavailable' THEN member.session_key
+      WHEN kind.match_kind = 'unnamed_session' AND member.identity_status = 'identified' THEN member.session_key
+    END AS match_value
+  FROM cohort_rows member
+  CROSS JOIN match_kinds kind
 ), activity_events AS (
   SELECT e.session_id, e.timestamp::timestamptz AS event_at,
     lower(${appExpression}) AS activity_app,
@@ -1987,7 +2266,7 @@ export function buildOnboardingJourneyPersonFollowupSql(
     AND e.timestamp::timestamptz < NULLIF('{{activityEnd}}', '')::timestamptz
     AND e.timestamp::timestamptz < NULLIF('{{observationWatermark}}', '')::timestamptz
     AND e.received_at::timestamptz < NULLIF('{{observationWatermark}}', '')::timestamptz
-    AND ${FIRST_PARTY_TEMPLATE_FILTER}
+    AND ${FIRST_PARTY_TEMPLATE_FILTER}${nonProductionActivityFilter}
 ), activity_session_identity AS (
   SELECT session_id,
     MAX(CAST(${testIdentityEmailSql("funnel_user_email")} AS integer)) AS has_test,
@@ -2001,56 +2280,58 @@ export function buildOnboardingJourneyPersonFollowupSql(
   WHERE has_test = 0
     AND ('{{emailFilter}}' IN ('', 'all') OR ('{{emailFilter}}' = 'exclude_builder' AND has_builder = 0) OR ('{{emailFilter}}' = 'only_builder' AND has_builder = 1))
 ), filtered_activity_events AS (
-  SELECT activity.*
+  SELECT activity.session_id, activity.event_at, activity.activity_app,
+    activity.auth_user_id,
+    md5(lower(activity.funnel_user_email)) AS activity_email_hash
   FROM activity_events activity
-  WHERE (
-    NULLIF(activity.session_id, '') IS NOT NULL
-    AND EXISTS (
-      SELECT 1 FROM included_activity_sessions included
-      WHERE included.session_id = activity.session_id
-    )
-  ) OR (
+  LEFT JOIN included_activity_sessions included
+    ON included.session_id = activity.session_id
+  WHERE included.session_id IS NOT NULL OR (
     NULLIF(activity.session_id, '') IS NULL
     AND ${FUNNEL_EMAIL_FILTER.replace(/funnel_user_email/g, "activity.funnel_user_email")}
     AND NOT ${testIdentityEmailSql("activity.funnel_user_email")}
   )
-), activity_evidence AS (
-  SELECT member.member_id, member.terminal_step_key, member.identity_status,
+), event_keys AS (
+  SELECT keyed.session_id, keyed.activity_app, keyed.event_at,
+    keyed.match_kind, keyed.match_value
+  FROM (
+    SELECT later.session_id, later.activity_app, later.event_at, kind.match_kind,
+      CASE
+        WHEN kind.match_kind = 'auth' THEN later.auth_user_id
+        WHEN kind.match_kind = 'email' THEN later.activity_email_hash
+        WHEN kind.match_kind = 'session' THEN NULLIF(later.session_id, '')
+        WHEN later.auth_user_id IS NULL AND later.activity_email_hash IS NULL
+          THEN NULLIF(later.session_id, '')
+      END AS match_value
+    FROM filtered_activity_events later
+    CROSS JOIN match_kinds kind
+  ) keyed
+  WHERE keyed.match_value IS NOT NULL
+), member_evidence AS (
+  SELECT member.session_id, member.terminal_step_key, member.identity_status,
+    member.terminal_at,
     MAX(CASE WHEN later.session_id = member.session_id
       AND later.activity_app = member.terminal_app THEN 1 ELSE 0 END) AS selected_session_activity,
-    MAX(CASE WHEN later.event_at IS NOT NULL AND (
-      later.session_id IS DISTINCT FROM member.session_id
-      OR later.activity_app IS DISTINCT FROM member.terminal_app
-    ) THEN 1 ELSE 0 END) AS outside_session_or_app_activity
-  FROM terminal_members member
-  LEFT JOIN filtered_activity_events later ON
-    later.event_at > member.terminal_at
+    MAX(CASE
+      WHEN later.match_kind IS NULL THEN 0
+      WHEN later.session_id = member.session_id
+        AND later.activity_app = member.terminal_app THEN 0
+      ELSE 1
+    END) AS outside_session_or_app_activity
+  FROM cohort_keys member
+  LEFT JOIN event_keys later
+    ON later.match_kind = member.match_kind
+    AND later.match_value = member.match_value
+    AND later.event_at > member.terminal_at
     AND later.event_at < member.terminal_at + INTERVAL '${ONBOARDING_PERSON_FOLLOWUP_HORIZON_DAYS} days'
-    AND (
-      (member.identity_status = 'identified' AND later.auth_user_id = member.auth_user_id)
-      OR (later.session_id = member.session_id AND (
-        member.identity_status = 'unavailable'
-        OR later.auth_user_id IS NULL
-        OR later.auth_user_id = member.auth_user_id
-      ))
-    )
-  WHERE member.session_id IS NOT NULL
-  GROUP BY member.member_id, member.terminal_step_key, member.identity_status
+  GROUP BY member.session_id, member.terminal_step_key, member.identity_status,
+    member.terminal_at
 ), classified AS (
-  SELECT evidence.*,
-    CASE
-      WHEN evidence.identity_status = 'unavailable' THEN 'identity_unavailable'
-      WHEN evidence.selected_session_activity = 1 AND evidence.outside_session_or_app_activity = 1 THEN 'later_activity_in_selected_and_outside'
-      WHEN evidence.selected_session_activity = 1 THEN 'later_activity_in_selected_session'
-      WHEN evidence.outside_session_or_app_activity = 1 THEN 'later_activity_outside_selected_session_or_app'
-      WHEN NULLIF('{{observationWatermark}}', '')::timestamptz >= member.terminal_at + INTERVAL '${ONBOARDING_PERSON_FOLLOWUP_HORIZON_DAYS} days'
-        THEN 'no_activity_observed_within_horizon'
-      ELSE 'right_censored_horizon'
-    END AS status,
-    CASE WHEN NULLIF('{{observationWatermark}}', '')::timestamptz >= member.terminal_at + INTERVAL '${ONBOARDING_PERSON_FOLLOWUP_HORIZON_DAYS} days' THEN 1 ELSE 0 END AS horizon_fully_observed
-  FROM activity_evidence evidence
-  JOIN terminal_members member USING (member_id)
-  WHERE evidence.member_id IS NOT NULL
+  SELECT terminal_step_key, identity_status, selected_session_activity,
+    outside_session_or_app_activity,
+    CASE WHEN selected_session_activity = 1 OR outside_session_or_app_activity = 1 THEN 1 ELSE 0 END AS later_activity,
+    CASE WHEN NULLIF('{{observationWatermark}}', '')::timestamptz >= terminal_at + INTERVAL '${ONBOARDING_PERSON_FOLLOWUP_HORIZON_DAYS} days' THEN 1 ELSE 0 END AS horizon_fully_observed
+  FROM member_evidence
 )
 SELECT terminal_step_key,
   SUM(CASE WHEN identity_status = 'identified' THEN 1 ELSE 0 END) AS canonical_people,
@@ -2058,19 +2339,18 @@ SELECT terminal_step_key,
   SUM(CASE WHEN identity_status = 'identified' AND selected_session_activity = 1 THEN 1 ELSE 0 END) AS later_activity_in_selected_session,
   SUM(CASE WHEN identity_status = 'identified' AND outside_session_or_app_activity = 1 THEN 1 ELSE 0 END) AS later_activity_outside_selected_session_or_app,
   SUM(CASE WHEN identity_status = 'identified' AND selected_session_activity = 1 AND outside_session_or_app_activity = 1 THEN 1 ELSE 0 END) AS later_activity_in_both_selected_and_outside,
-  SUM(CASE WHEN identity_status = 'identified' AND (selected_session_activity = 1 OR outside_session_or_app_activity = 1) THEN 1 ELSE 0 END) AS later_activity_observed_anywhere,
-  SUM(CASE WHEN identity_status = 'identified' AND status = 'no_activity_observed_within_horizon' THEN 1 ELSE 0 END) AS no_activity_observed_within_horizon,
-  SUM(CASE WHEN identity_status = 'identified' AND status = 'right_censored_horizon' THEN 1 ELSE 0 END) AS right_censored_horizon,
+  SUM(CASE WHEN identity_status = 'identified' AND later_activity = 1 THEN 1 ELSE 0 END) AS later_activity_observed_anywhere,
+  SUM(CASE WHEN identity_status = 'identified' AND later_activity = 0 AND horizon_fully_observed = 1 THEN 1 ELSE 0 END) AS no_activity_observed_within_horizon,
+  SUM(CASE WHEN identity_status = 'identified' AND later_activity = 0 AND horizon_fully_observed = 0 THEN 1 ELSE 0 END) AS right_censored_horizon,
   SUM(CASE WHEN identity_status = 'identified' AND horizon_fully_observed = 1 THEN 1 ELSE 0 END) AS fully_observed_canonical_people,
   SUM(CASE WHEN identity_status = 'unavailable' AND selected_session_activity = 1 THEN 1 ELSE 0 END) AS identity_unavailable_with_selected_session_activity,
   SUM(CASE WHEN identity_status = 'unavailable' AND outside_session_or_app_activity = 1 THEN 1 ELSE 0 END) AS identity_unavailable_with_outside_session_or_app_activity
 FROM classified
-WHERE identity_status IN ('identified', 'unavailable')
 GROUP BY terminal_step_key
 ORDER BY terminal_step_key`;
 
   return fillOnboardingJourneySql(query, {
-    terminalRows,
+    cohortRows,
     activityStartDate,
     activityEndDate,
     activityStart,
@@ -2563,7 +2843,7 @@ const ENTRIES: FirstPartyMetric[] = [
     width: 2,
     windowed: false,
     buildSql: fixed(
-      `WITH pageviews AS (SELECT COALESCE(CASE WHEN NULLIF(hostname, '') IS NOT NULL THEN 'https://' || hostname || COALESCE(NULLIF(path, ''), '/') END, NULLIF(url, ''), NULLIF(path, ''), 'unknown') AS url, CASE WHEN NULLIF(hostname, '') IS NOT NULL THEN 'https://' || hostname || COALESCE(NULLIF(path, ''), '/') WHEN lower(COALESCE(NULLIF(url, ''), '')) LIKE 'http://%' OR lower(COALESCE(NULLIF(url, ''), '')) LIKE 'https://%' THEN url WHEN NULLIF(path, '') IS NOT NULL AND substr(path, 1, 1) = '/' AND substr(path, 1, 2) != '//' THEN path ELSE '' END AS href, COUNT(*) AS views, COUNT(DISTINCT ${USER_KEY_SQL}) AS users, MAX(${EVENT_DATE_SQL}) AS last_seen FROM analytics_events WHERE event_name = 'pageview' AND ${DASHBOARD_TIME_RANGE_FILTER} AND ${DASHBOARD_EMAIL_FILTER} GROUP BY 1, 2) SELECT url, views, users, last_seen, href FROM pageviews ORDER BY views DESC LIMIT 25`,
+      `WITH pageviews AS (SELECT COALESCE(CASE WHEN NULLIF(hostname, '') IS NOT NULL THEN 'https://' || hostname || COALESCE(NULLIF(path, ''), '/') END, NULLIF(url, ''), NULLIF(path, ''), 'unknown') AS url, CASE WHEN COALESCE(path, '') LIKE '%/:%' OR COALESCE(url, '') LIKE '%/:%' THEN '' WHEN NULLIF(hostname, '') IS NOT NULL THEN 'https://' || hostname || COALESCE(NULLIF(path, ''), '/') WHEN lower(COALESCE(NULLIF(url, ''), '')) LIKE 'http://%' OR lower(COALESCE(NULLIF(url, ''), '')) LIKE 'https://%' THEN url WHEN NULLIF(path, '') IS NOT NULL AND substr(path, 1, 1) = '/' AND substr(path, 1, 2) != '//' THEN path ELSE '' END AS href, COUNT(*) AS views, COUNT(DISTINCT ${USER_KEY_SQL}) AS users, MAX(${EVENT_DATE_SQL}) AS last_seen FROM analytics_events WHERE event_name = 'pageview' AND ${DASHBOARD_TIME_RANGE_FILTER} AND ${DASHBOARD_EMAIL_FILTER} GROUP BY 1, 2) SELECT url, views, users, last_seen, href FROM pageviews ORDER BY views DESC LIMIT 25`,
     ),
     config: {
       description:
@@ -2609,7 +2889,8 @@ const ENTRIES: FirstPartyMetric[] = [
     width: 2,
     windowed: false,
     buildSql: fixed(
-      `WITH clip_events AS (SELECT COALESCE(NULLIF(properties::jsonb ->> 'recording_id', ''), NULLIF(path, ''), NULLIF(url, ''), 'unknown') AS clip_key, CASE WHEN lower(COALESCE(NULLIF(url, ''), '')) LIKE 'http://%' OR lower(COALESCE(NULLIF(url, ''), '')) LIKE 'https://%' THEN url WHEN NULLIF(hostname, '') IS NOT NULL THEN 'https://' || hostname || COALESCE(NULLIF(path, ''), '/') WHEN NULLIF(path, '') LIKE '/%' THEN 'https://clips.agent-native.com' || path ELSE '' END AS href, ${USER_KEY_SQL} AS user_key, ${EVENT_DATE_SQL} AS event_date FROM analytics_events WHERE event_name = 'share_view' AND ${DASHBOARD_TIME_RANGE_FILTER} AND ${DASHBOARD_EMAIL_FILTER} AND COALESCE(NULLIF(properties::jsonb ->> 'surface', ''), 'clip') = 'clip'), clip_views AS (SELECT clip_key, COALESCE(MAX(NULLIF(href, '')), clip_key) AS href, COUNT(*) AS views, COUNT(DISTINCT user_key) AS users, MAX(event_date) AS last_seen FROM clip_events GROUP BY clip_key) SELECT CASE WHEN lower(COALESCE(href, '')) LIKE 'http://%' OR lower(COALESCE(href, '')) LIKE 'https://%' THEN href ELSE clip_key END AS clip, views, users, last_seen, href FROM clip_views ORDER BY views DESC LIMIT 25`,
+      // guard:allow-unbounded-read — clip_views selects from the filtered clip_events CTE and the final select has a LIMIT
+      `WITH clip_events AS (SELECT COALESCE(NULLIF(properties::jsonb ->> 'recording_id', ''), NULLIF(path, ''), NULLIF(url, ''), 'unknown') AS clip_key, CASE WHEN COALESCE(path, '') LIKE '%/:%' OR COALESCE(url, '') LIKE '%/:%' THEN '' WHEN lower(COALESCE(NULLIF(url, ''), '')) LIKE 'http://%' OR lower(COALESCE(NULLIF(url, ''), '')) LIKE 'https://%' THEN url WHEN NULLIF(hostname, '') IS NOT NULL THEN 'https://' || hostname || COALESCE(NULLIF(path, ''), '/') WHEN NULLIF(path, '') LIKE '/%' THEN 'https://clips.agent-native.com' || path ELSE '' END AS href, ${USER_KEY_SQL} AS user_key, ${EVENT_DATE_SQL} AS event_date FROM analytics_events WHERE event_name = 'share_view' AND ${DASHBOARD_TIME_RANGE_FILTER} AND ${DASHBOARD_EMAIL_FILTER} AND COALESCE(NULLIF(properties::jsonb ->> 'surface', ''), 'clip') = 'clip'), clip_views AS (SELECT clip_key, COALESCE(MAX(NULLIF(href, '')), clip_key) AS href, COUNT(*) AS views, COUNT(DISTINCT user_key) AS users, MAX(event_date) AS last_seen FROM clip_events GROUP BY clip_key) SELECT CASE WHEN lower(COALESCE(href, '')) LIKE 'http://%' OR lower(COALESCE(href, '')) LIKE 'https://%' THEN href ELSE clip_key END AS clip, views, users, last_seen, CASE WHEN lower(COALESCE(href, '')) LIKE 'http://%' OR lower(COALESCE(href, '')) LIKE 'https://%' THEN href ELSE '' END AS href FROM clip_views ORDER BY views DESC LIMIT 25`,
     ),
     config: {
       description: "Most-viewed shared Clips pages in the selected time range.",
@@ -3072,6 +3353,146 @@ const ENTRIES: FirstPartyMetric[] = [
     },
   },
   {
+    key: "design-builder-signup-ab",
+    title: "Design Builder signup A/B",
+    chartType: "table",
+    source: "first-party",
+    width: 6,
+    windowed: false,
+    buildSql: fixed(BUILDER_SIGNUP_QUERIES.comparison),
+    config: {
+      description:
+        "Visitor-assignment cohorts include signup abandoners. Signup, Builder connection, prompt, and first design are measured within 24 hours of first exposure. Milestones are independent; custom keys can produce a design without connecting Builder. Use the mature first-design rate for comparisons; D1 and D7 use fully observed 24–48h and day 7–8 windows. Null rates mean no eligible denominator. Historical outcome events can supply signup links before enrollment tracking was added.",
+      columns: [
+        { key: "environment", label: "Environment" },
+        { key: "variant", label: "Variant" },
+        { key: "exposed_visitors", label: "Exposed", format: "number" },
+        { key: "signed_up_24h", label: "Signed up", format: "number" },
+        {
+          key: "builder_connected_24h",
+          label: "Builder connected",
+          format: "number",
+        },
+        { key: "first_prompt_24h", label: "First prompt", format: "number" },
+        { key: "first_design_24h", label: "First design", format: "number" },
+        {
+          key: "first_design_rate",
+          label: "First design rate",
+          format: "percent",
+        },
+        {
+          key: "mature_24h_visitors",
+          label: "24h mature visitors",
+          format: "number",
+        },
+        {
+          key: "mature_first_design_rate",
+          label: "Mature first design rate",
+          format: "percent",
+        },
+        { key: "d1_eligible", label: "D1 eligible", format: "number" },
+        {
+          key: "d1_return_rate",
+          label: "D1 return / exposed",
+          format: "percent",
+        },
+        { key: "d7_eligible", label: "D7 eligible", format: "number" },
+        {
+          key: "d7_return_rate",
+          label: "D7 return / exposed",
+          format: "percent",
+        },
+      ],
+    },
+  },
+  {
+    key: "design-builder-signup-outcomes",
+    title: "Design Builder signup outcomes",
+    chartType: "table",
+    source: "first-party",
+    width: 3,
+    windowed: false,
+    buildSql: fixed(BUILDER_SIGNUP_QUERIES.outcomes),
+    config: {
+      description:
+        "Latest recorded outcome per exposed assignment. Replayed responses count once; not_recorded includes signup abandoners and unfinished activations. Missing assignment requests appear separately in tracking health.",
+      columns: [
+        { key: "environment", label: "Environment" },
+        { key: "variant", label: "Variant" },
+        { key: "status", label: "Status" },
+        { key: "code", label: "Reason" },
+        { key: "visitors", label: "Visitors", format: "number" },
+      ],
+    },
+  },
+  {
+    key: "design-builder-signup-tracking-health",
+    title: "Design Builder signup tracking health",
+    chartType: "table",
+    source: "first-party",
+    width: 3,
+    windowed: false,
+    buildSql: fixed(BUILDER_SIGNUP_QUERIES.quality),
+    config: {
+      description:
+        "Tracking completeness within the selected window. No signup link can mean abandonment. Cohort counts honor the employee filter; operational error counters cover all observed Design traffic across environments. Unattributed requests are not assigned to either experiment arm.",
+      columns: [
+        { key: "metric", label: "Metric" },
+        { key: "count", label: "Count", format: "number" },
+      ],
+    },
+  },
+  {
+    key: "onboarding-ab-comparison",
+    title: "Setup A/B: Variant Comparison",
+    chartType: "table",
+    source: "first-party",
+    width: 3,
+    windowed: false,
+    buildSql: fixed(ONBOARDING_AB_COMPARISON_SQL),
+    config: {
+      description:
+        "Experiment first_run_builder_credits. People are assigned to the variant of their first choice-screen view; every rate is that variant's share of exposed people. Connected means a Builder connected or already_connected outcome. Custom keys counts a custom_keys selection, and Opened More info applies to the credits variant only. Events with no experiment variant and test identities are excluded.",
+      columns: [
+        { key: "variant", label: "Variant" },
+        { key: "exposed_users", label: "Exposed", format: "number" },
+        { key: "activated_users", label: "Activated", format: "number" },
+        { key: "activated_rate", label: "Activate rate", format: "percent" },
+        { key: "connected_users", label: "Connected", format: "number" },
+        { key: "connected_rate", label: "Connect rate", format: "percent" },
+        { key: "custom_keys_users", label: "Custom keys", format: "number" },
+        {
+          key: "custom_keys_rate",
+          label: "Custom keys rate",
+          format: "percent",
+        },
+        { key: "skipped_users", label: "Skipped", format: "number" },
+        { key: "skipped_rate", label: "Skip rate", format: "percent" },
+        { key: "more_info_users", label: "Opened More info", format: "number" },
+        { key: "more_info_rate", label: "More info rate", format: "percent" },
+      ],
+    },
+  },
+  {
+    key: "onboarding-ab-connected-trend",
+    title: "Setup A/B: Connected Rate by Day",
+    chartType: "line",
+    source: "first-party",
+    width: 3,
+    windowed: false,
+    buildSql: fixed(ONBOARDING_AB_CONNECTED_TREND_SQL),
+    config: {
+      xKey: "date",
+      yKey: "rate",
+      yFormatter: "percent",
+      pivot: { xKey: "date", seriesKey: "variant", valueKey: "rate" },
+      // guard:allow-raw-color — chart series palette saved in the panel config, not a themed surface
+      colors: ["#64748b", "#10b981"],
+      description:
+        "Share of people first exposed to the choice screen each day who connected, by variant. Recent days keep filling in as people finish setup.",
+    },
+  },
+  {
     key: "chat-readiness-by-app",
     title: "Chat Readiness at Prompt",
     chartType: "table",
@@ -3247,4 +3668,79 @@ export function buildPanel(
     sql,
     config,
   };
+}
+
+export interface FirstPartyDrilldown {
+  sql: string;
+}
+
+const FUNNEL_STAGE_REACHED_AT_SQL = `CASE '{{drillX}}' WHEN 'Signup page viewed' THEN page_at WHEN 'Signup CTA clicked' THEN cta_at WHEN 'Signed up' THEN signed_up_at WHEN 'Onboarding started' THEN started_at WHEN 'Onboarding step reached' THEN step_at WHEN 'Onboarding completed' THEN completed_at WHEN 'Entered app' THEN entered_at WHEN 'First significant action' THEN action_at END`;
+
+const ACTIVATION_FUNNEL_DRILLDOWN_SQL = `${ACTIVATION_FUNNEL_CHAIN}, stage_users AS (
+  SELECT s.*, ${FUNNEL_STAGE_REACHED_AT_SQL} AS stage_reached_at
+  FROM action_stage s
+), visitor_emails AS (
+  SELECT funnel_user_key, MAX(funnel_user_email) AS email
+  FROM funnel_events
+  GROUP BY funnel_user_key
+)
+SELECT COALESCE(v.email, s.funnel_user_key) AS visitor,
+  s.stage_reached_at, s.page_at, s.cta_at, s.signed_up_at, s.started_at,
+  s.step_at, s.completed_at, s.entered_at, s.action_at,
+  s.funnel_user_key, COUNT(*) OVER () AS total_matching
+FROM stage_users s
+LEFT JOIN visitor_emails v ON v.funnel_user_key = s.funnel_user_key
+WHERE s.stage_reached_at IS NOT NULL
+ORDER BY s.stage_reached_at DESC
+LIMIT 500`;
+
+const SIGNUP_DRILLDOWN_SELECT = `SELECT timestamp,
+  COALESCE(NULLIF(user_id, ''), NULLIF(user_key, ''), NULLIF(anonymous_id, '')) AS visitor,
+  ${TEMPLATE_EXPR} AS template,
+  properties::jsonb ->> 'method' AS signup_method,
+  properties::jsonb ->> 'referrer_user' AS referrer_user,
+  anonymous_id, COUNT(*) OVER () AS total_matching
+FROM analytics_events
+WHERE event_name = 'signup'
+  AND ${DASHBOARD_TIME_RANGE_FILTER}
+  AND ${DASHBOARD_EMAIL_FILTER}
+  AND ${FIRST_PARTY_TEMPLATE_FILTER}`;
+
+const DRILLDOWNS: Record<string, FirstPartyDrilldown> = {
+  "activation-funnel": {
+    sql: ACTIVATION_FUNNEL_DRILLDOWN_SQL,
+  },
+  "signups-over-time": {
+    sql: scopeFirstPartyPanelSql(
+      `${SIGNUP_DRILLDOWN_SELECT}
+  AND ${EVENT_DATE_SQL} = '{{drillX}}'
+  AND ('{{drillSeries}}' = '' OR ${TEMPLATE_EXPR} = '{{drillSeries}}')
+ORDER BY timestamp DESC
+LIMIT 500`,
+    ),
+  },
+  "signups-by-template": {
+    sql: scopeFirstPartyPanelSql(
+      `${SIGNUP_DRILLDOWN_SELECT}
+  AND ${TEMPLATE_EXPR} = '{{drillX}}'
+ORDER BY timestamp DESC
+LIMIT 500`,
+    ),
+  },
+};
+
+export function getFirstPartyDrilldown(
+  panelId: string,
+  panelSource: string,
+  panelSql: string,
+): FirstPartyDrilldown | null {
+  if (panelSource !== "first-party") return null;
+
+  const catalogIds = Object.keys(DRILLDOWNS);
+  const catalogId =
+    (catalogIds.includes(panelId) && buildPanel(panelId)?.sql === panelSql
+      ? panelId
+      : catalogIds.find((id) => buildPanel(id)?.sql === panelSql)) ?? null;
+
+  return catalogId ? DRILLDOWNS[catalogId] : null;
 }

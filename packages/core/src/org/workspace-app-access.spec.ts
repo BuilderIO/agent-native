@@ -1,10 +1,17 @@
+import { createHmac } from "node:crypto";
+
+import { jwtVerify } from "jose";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { verifyA2AToken } from "../a2a/server.js";
+import { createTestPglite } from "../a2a/test-pglite.js";
 import { resetAppConfigForTests } from "../app-config/index.js";
+import { runWithRequestContext } from "../server/request-context.js";
 import {
   __resetProcessMemberOrgCacheForTests,
   invalidateMemberOrgCaches,
 } from "./request-org-cache.js";
+import { unbuiltWorkspaceAppIds } from "./workspace-app-access.js";
 
 const mocks = vi.hoisted(() => ({
   execute: vi.fn(),
@@ -13,6 +20,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => ({ execute: mocks.execute }),
 }));
 
@@ -28,11 +36,26 @@ vi.mock("./federation.js", () => ({
 
 import {
   checkWorkspaceAppAccess,
+  checkWorkspaceAppAccessFromRows,
   isWorkspaceAppAccessAllowed,
   WORKSPACE_APP_ACCESS_UNAVAILABLE,
 } from "./workspace-app-access.js";
 
 const CALLER = { email: "member@example.com", orgId: null } as const;
+
+function verifyJwtWithSecret(
+  token: string,
+  secret: string,
+): Record<string, unknown> {
+  const [header, payload, signature] = token.split(".");
+  const expected = createHmac("sha256", secret)
+    .update(`${header}.${payload}`)
+    .digest("base64url");
+  if (signature !== expected || !payload) {
+    throw new Error("JWT signature did not match the provided secret.");
+  }
+  return JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+}
 
 describe("isWorkspaceAppAccessAllowed", () => {
   beforeEach(() => {
@@ -49,6 +72,178 @@ describe("isWorkspaceAppAccessAllowed", () => {
     mocks.execute.mockReset();
     mocks.includeUser.mockReset();
     mocks.validateFederatedOrganizationMembershipForCurrentRequest.mockReset();
+  });
+
+  it.each([
+    {
+      name: "active member",
+      enabled: true,
+      visibility: "org",
+      member: true,
+      org: "org-1",
+      allowed: true,
+    },
+    {
+      name: "disabled app",
+      enabled: false,
+      visibility: "org",
+      member: true,
+      org: "org-1",
+      allowed: false,
+    },
+    {
+      name: "removed member",
+      enabled: true,
+      visibility: "org",
+      member: false,
+      org: "org-1",
+      allowed: false,
+    },
+    {
+      name: "other organization",
+      enabled: true,
+      visibility: "org",
+      member: true,
+      org: "org-2",
+      allowed: false,
+    },
+    {
+      name: "unshared private app",
+      enabled: true,
+      visibility: "private",
+      member: true,
+      org: "org-1",
+      allowed: false,
+    },
+  ])(
+    "uses authoritative shared-database access checks for $name without an HTTP hop",
+    async ({ enabled, visibility, member, org, allowed }) => {
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE_AUTH_MODE", "shared");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ACCESS_STORE", "database");
+      vi.stubEnv(
+        "AGENT_NATIVE_ORG_DIRECTORY_URL",
+        "https://directory.example.test/dispatch",
+      );
+      const fetchMock = vi
+        .fn()
+        .mockRejectedValue(new Error("No directory HTTP read expected"));
+      vi.stubGlobal("fetch", fetchMock);
+      mocks.execute
+        .mockResolvedValue({ rows: [] })
+        .mockResolvedValueOnce({
+          rows: [
+            {
+              owner_email: "owner@example.com",
+              org_id: "org-1",
+              visibility,
+              org_enabled: enabled,
+            },
+          ],
+        })
+        .mockResolvedValueOnce({ rows: member ? [{ role: "member" }] : [] });
+      mocks.includeUser.mockResolvedValue(false);
+      await expect(
+        isWorkspaceAppAccessAllowed("analytics", {
+          email: "member@example.com",
+          orgId: org,
+        }),
+      ).resolves.toBe(allowed);
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect(mocks.execute).toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    { workspace: "0", auth: "shared" },
+    { workspace: "1", auth: "isolated" },
+  ])(
+    "refuses database app-access store outside a shared workspace ($workspace/$auth)",
+    async ({ workspace, auth }) => {
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE", workspace);
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ACCESS_STORE", "database");
+      vi.stubEnv("AGENT_NATIVE_WORKSPACE_AUTH_MODE", auth);
+      vi.stubEnv(
+        "AGENT_NATIVE_ORG_DIRECTORY_URL",
+        "https://directory.example.test/dispatch",
+      );
+      const fetchMock = vi.fn();
+      vi.stubGlobal("fetch", fetchMock);
+      await expect(
+        isWorkspaceAppAccessAllowed("analytics", CALLER),
+      ).rejects.toThrow("shared workspace");
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect(mocks.execute).not.toHaveBeenCalled();
+    },
+  );
+
+  it("keeps the configured HTTP directory authoritative in auto mode", async () => {
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ACCESS_STORE", "auto");
+    vi.stubEnv(
+      "AGENT_NATIVE_ORG_DIRECTORY_URL",
+      "https://directory.example.test/dispatch",
+    );
+    vi.stubEnv("A2A_SECRET", "test-a2a-secret");
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify([{ id: "analytics" }]), {
+        headers: { "content-type": "application/json" },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(
+      isWorkspaceAppAccessAllowed("analytics", CALLER),
+    ).resolves.toBe(true);
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it("denies database app access when its authoritative database fails", async () => {
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE_AUTH_MODE", "shared");
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ACCESS_STORE", "database");
+    mocks.execute.mockRejectedValue(new Error("Database unavailable"));
+    await expect(
+      isWorkspaceAppAccessAllowed("analytics", {
+        email: "member@example.com",
+        orgId: "org-1",
+      }),
+    ).resolves.toBe(false);
+  });
+
+  it("denies a removed federated member in database app-access mode", async () => {
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE", "1");
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE_AUTH_MODE", "shared");
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ACCESS_STORE", "database");
+    mocks.execute
+      .mockResolvedValueOnce({
+        rows: [
+          {
+            owner_email: "owner@example.com",
+            org_id: "org-1",
+            visibility: "org",
+          },
+        ],
+      })
+      .mockResolvedValueOnce({
+        rows: [
+          {
+            role: "member",
+            identityAuthority: "https://identity.example.test",
+            identityId: "org-1",
+          },
+        ],
+      });
+    mocks.validateFederatedOrganizationMembershipForCurrentRequest.mockResolvedValue(
+      { active: false, role: null },
+    );
+    await expect(
+      isWorkspaceAppAccessAllowed("analytics", {
+        email: "member@example.com",
+        orgId: "org-1",
+      }),
+    ).resolves.toBe(false);
+    expect(
+      mocks.validateFederatedOrganizationMembershipForCurrentRequest,
+    ).toHaveBeenCalled();
   });
 
   it("allows the recorded owner in the app organization", async () => {
@@ -182,6 +377,34 @@ describe("isWorkspaceAppAccessAllowed", () => {
         orgId: "org-1",
       }),
     ).resolves.toBe(true);
+  });
+
+  it("fails closed when an organization member role cannot be read", async () => {
+    const consoleError = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+    mocks.execute
+      .mockResolvedValueOnce({
+        rows: [
+          {
+            owner_email: "owner@example.com",
+            org_id: "org-1",
+            visibility: "org",
+          },
+        ],
+      })
+      .mockRejectedValueOnce(new Error("org member query unavailable"));
+
+    try {
+      await expect(
+        isWorkspaceAppAccessAllowed("analytics", {
+          email: "member@example.com",
+          orgId: "org-1",
+        }),
+      ).resolves.toBe(false);
+    } finally {
+      consoleError.mockRestore();
+    }
   });
 
   it("allows a non-owner member to access a migrated ownerless legacy app", async () => {
@@ -377,7 +600,9 @@ describe("isWorkspaceAppAccessAllowed", () => {
   });
 
   it("denies access when the local ACL record is missing", async () => {
-    mocks.execute.mockResolvedValueOnce({ rows: [] });
+    mocks.execute
+      .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [] });
 
     await expect(
       isWorkspaceAppAccessAllowed("unregistered", {
@@ -385,6 +610,37 @@ describe("isWorkspaceAppAccessAllowed", () => {
         orgId: "org-1",
       }),
     ).resolves.toBe(false);
+  });
+
+  it("allows a configured app for a caller whose org does not exist yet", async () => {
+    // On a hosted workspace, a brand-new account's first action was refused with
+    // "You do not have access to this workspace app" while the deny line showed
+    // sharedConfiguredApp=true with no org id — the app is the workspace's own app,
+    // offered to that caller as mode all, and only the missing org id denied it.
+    vi.stubEnv(
+      "AGENT_NATIVE_WORKSPACE_APPS_JSON",
+      JSON.stringify([
+        {
+          id: "account-expert",
+          name: "Account Expert",
+          description: "Account workspace",
+          path: "/account-expert/",
+        },
+      ]),
+    );
+    resetAppConfigForTests();
+    // The row belongs to another organization, which is the normal state once any
+    // org has opened the app; the caller has no org yet.
+    mocks.execute.mockResolvedValue({
+      rows: [{ org_id: "org-other", visibility: "org", org_enabled: 1 }],
+    });
+
+    await expect(
+      isWorkspaceAppAccessAllowed("account-expert", {
+        email: "fresh@example.com",
+        orgId: undefined,
+      }),
+    ).resolves.toBe(true);
   });
 
   it("registers a configured workspace app when its organization owner opens it", async () => {
@@ -428,7 +684,331 @@ describe("isWorkspaceAppAccessAllowed", () => {
     );
   });
 
-  it("does not register a configured workspace app for a regular member", async () => {
+  describe("configured app first visits", () => {
+    let database: Awaited<ReturnType<typeof createTestPglite>>;
+
+    beforeEach(async () => {
+      vi.stubEnv(
+        "AGENT_NATIVE_WORKSPACE_APPS_JSON",
+        JSON.stringify([
+          {
+            id: "account-expert",
+            name: "Account Expert",
+            path: "/account-expert/",
+          },
+        ]),
+      );
+      resetAppConfigForTests();
+      database = await createTestPglite({ reuseEmptyBootstrap: true });
+      await database.exec(`
+        CREATE TABLE workspace_apps (
+          id TEXT PRIMARY KEY, owner_email TEXT NOT NULL, org_id TEXT,
+          visibility TEXT NOT NULL, org_enabled BOOLEAN DEFAULT TRUE,
+          name TEXT, description TEXT, path TEXT, created_at BIGINT, updated_at BIGINT
+        );
+        CREATE TABLE organizations (
+          id TEXT PRIMARY KEY, identity_authority TEXT, identity_id TEXT
+        );
+        CREATE TABLE org_members (
+          org_id TEXT, email TEXT, role TEXT, federation_removal_pending_at BIGINT
+        );
+        INSERT INTO organizations (id) VALUES ('org-1');
+        INSERT INTO org_members (org_id, email, role) VALUES
+          ('org-1', 'member@example.com', 'member'),
+          ('org-1', 'admin@example.com', 'admin');
+      `);
+      mocks.execute.mockImplementation((input) =>
+        database.transaction((tx) => tx.execute(input)),
+      );
+    });
+
+    afterEach(async () => {
+      await database.close();
+    });
+
+    it("allows a member to register the configured app and a later admin to claim it", async () => {
+      await expect(
+        checkWorkspaceAppAccess("account-expert", {
+          email: "member@example.com",
+          orgId: "org-1",
+        }),
+      ).resolves.toBe(true);
+      expect(
+        (
+          await database.query(
+            "SELECT id, org_id, owner_email, visibility, name, path FROM workspace_apps",
+          )
+        ).rows,
+      ).toEqual([
+        {
+          id: "account-expert",
+          org_id: null,
+          owner_email: "",
+          visibility: "org",
+          name: "Account Expert",
+          path: "/account-expert/",
+        },
+      ]);
+
+      await expect(
+        checkWorkspaceAppAccess("account-expert", {
+          email: "admin@example.com",
+          orgId: "org-1",
+        }),
+      ).resolves.toBe(true);
+      expect(
+        (await database.query("SELECT org_id FROM workspace_apps")).rows,
+      ).toEqual([{ org_id: "org-1" }]);
+    });
+
+    it.each([
+      {
+        name: "configured unclaimed app",
+        appId: "account-expert",
+        row: true,
+        owner: "",
+        visibility: "org",
+        resourceOrg: null,
+        email: "member@example.com",
+        allowed: true,
+      },
+      {
+        name: "non-configured missing app",
+        appId: "unregistered",
+        row: false,
+        owner: "",
+        visibility: "org",
+        resourceOrg: null,
+        email: "member@example.com",
+        allowed: false,
+      },
+      {
+        name: "non-configured unclaimed app",
+        appId: "unregistered",
+        row: true,
+        owner: "",
+        visibility: "org",
+        resourceOrg: null,
+        email: "member@example.com",
+        allowed: false,
+      },
+      {
+        name: "non-member with no row",
+        appId: "account-expert",
+        row: false,
+        owner: "",
+        visibility: "org",
+        resourceOrg: null,
+        email: "outsider@example.com",
+        allowed: false,
+      },
+      {
+        name: "non-member with an unclaimed row",
+        appId: "account-expert",
+        row: true,
+        owner: "",
+        visibility: "org",
+        resourceOrg: null,
+        email: "outsider@example.com",
+        allowed: false,
+      },
+      {
+        name: "private configured app",
+        appId: "account-expert",
+        row: true,
+        owner: "",
+        visibility: "private",
+        resourceOrg: null,
+        email: "member@example.com",
+        allowed: false,
+      },
+      {
+        name: "configured app with an owner",
+        appId: "account-expert",
+        row: true,
+        owner: "owner@example.com",
+        visibility: "org",
+        resourceOrg: null,
+        email: "member@example.com",
+        allowed: false,
+      },
+      {
+        name: "non-configured app owned by another org",
+        appId: "unregistered",
+        row: true,
+        owner: "",
+        visibility: "org",
+        resourceOrg: "org-other",
+        email: "member@example.com",
+        allowed: false,
+      },
+    ])(
+      "checks access for $name",
+      async ({
+        appId,
+        row,
+        owner,
+        visibility,
+        resourceOrg,
+        email,
+        allowed,
+      }) => {
+        if (row) {
+          await database.query(
+            "INSERT INTO workspace_apps (id, owner_email, visibility, org_id) VALUES (?, ?, ?, ?)",
+            [appId, owner, visibility, resourceOrg],
+          );
+        }
+        await expect(
+          checkWorkspaceAppAccess(appId, { email, orgId: "org-1" }),
+        ).resolves.toBe(allowed);
+        expect(
+          (await database.query("SELECT org_id FROM workspace_apps")).rows,
+        ).toEqual(row ? [{ org_id: resourceOrg }] : []);
+      },
+    );
+  });
+
+  describe("checkWorkspaceAppAccessFromRows", () => {
+    let database: Awaited<ReturnType<typeof createTestPglite>>;
+    const appRows = async () =>
+      (
+        await database.query(
+          "SELECT id, org_id, owner_email FROM workspace_apps ORDER BY id",
+        )
+      ).rows;
+    const insertClips = (orgId: string | null) =>
+      database.query(
+        "INSERT INTO workspace_apps (id, owner_email, visibility, org_id) VALUES (?, ?, ?, ?)",
+        ["clips", "", "org", orgId],
+      );
+
+    beforeEach(async () => {
+      vi.stubEnv(
+        "AGENT_NATIVE_WORKSPACE_APPS_JSON",
+        JSON.stringify([{ id: "clips", name: "Clips", path: "/clips" }]),
+      );
+      resetAppConfigForTests();
+      database = await createTestPglite({ reuseEmptyBootstrap: true });
+      await database.exec(`
+        CREATE TABLE workspace_apps (
+          id TEXT PRIMARY KEY, owner_email TEXT NOT NULL, org_id TEXT,
+          visibility TEXT NOT NULL, org_enabled BOOLEAN DEFAULT TRUE,
+          name TEXT, description TEXT, path TEXT, created_at BIGINT, updated_at BIGINT
+        );
+        CREATE TABLE organizations (
+          id TEXT PRIMARY KEY, identity_authority TEXT, identity_id TEXT
+        );
+        CREATE TABLE org_members (
+          org_id TEXT, email TEXT, role TEXT, federation_removal_pending_at BIGINT
+        );
+        INSERT INTO organizations (id) VALUES ('org-first'), ('org-second');
+        INSERT INTO org_members (org_id, email, role) VALUES
+          ('org-first', 'first@example.com', 'member'),
+          ('org-second', 'member@example.com', 'member'),
+          ('org-second', 'admin@example.com', 'admin');
+      `);
+      mocks.execute.mockImplementation((input) =>
+        database.transaction((tx) => tx.execute(input)),
+      );
+    });
+
+    afterEach(async () => {
+      await database.close();
+    });
+
+    it("admits another organization's member to a configured app the first organization owns", async () => {
+      await insertClips("org-first");
+
+      await expect(
+        checkWorkspaceAppAccessFromRows("clips", {
+          email: "member@example.com",
+          orgId: "org-second",
+        }),
+      ).resolves.toBe(true);
+      await expect(
+        checkWorkspaceAppAccessFromRows("clips", {
+          email: "new@example.com",
+          orgId: null,
+        }),
+      ).resolves.toBe(true);
+      expect(await appRows()).toEqual([
+        { id: "clips", org_id: "org-first", owner_email: "" },
+      ]);
+    });
+
+    it("denies a caller who isn't a member of the organization they name", async () => {
+      await insertClips("org-first");
+
+      await expect(
+        checkWorkspaceAppAccessFromRows("clips", {
+          email: "stranger@example.com",
+          orgId: "org-second",
+        }),
+      ).resolves.toBe(false);
+    });
+
+    it("decides from the rows without asking a hosted directory", async () => {
+      vi.stubEnv(
+        "AGENT_NATIVE_ORG_DIRECTORY_URL",
+        "https://directory.example.test/dispatch",
+      );
+      resetAppConfigForTests();
+      const fetchMock = vi.fn(
+        async () => new Response("unexpected", { status: 500 }),
+      );
+      vi.stubGlobal("fetch", fetchMock);
+      await insertClips("org-first");
+
+      await expect(
+        checkWorkspaceAppAccessFromRows("clips", {
+          email: "member@example.com",
+          orgId: "org-second",
+        }),
+      ).resolves.toBe(true);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it("denies instead of registering an app that has no row", async () => {
+      await expect(
+        checkWorkspaceAppAccessFromRows("clips", {
+          email: "member@example.com",
+          orgId: "org-second",
+        }),
+      ).resolves.toBe(false);
+      expect(await appRows()).toEqual([]);
+    });
+
+    it("denies an admin instead of claiming an unowned row for their organization", async () => {
+      await insertClips(null);
+
+      await expect(
+        checkWorkspaceAppAccessFromRows("clips", {
+          email: "admin@example.com",
+          orgId: "org-second",
+        }),
+      ).resolves.toBe(false);
+      expect(await appRows()).toEqual([
+        { id: "clips", org_id: null, owner_email: "" },
+      ]);
+    });
+
+    it("admits a member to an unowned configured row without claiming it", async () => {
+      await insertClips(null);
+
+      await expect(
+        checkWorkspaceAppAccessFromRows("clips", {
+          email: "member@example.com",
+          orgId: "org-second",
+        }),
+      ).resolves.toBe(true);
+      expect(await appRows()).toEqual([
+        { id: "clips", org_id: null, owner_email: "" },
+      ]);
+    });
+  });
+
+  it("opens a registered configured workspace app for a member of another org", async () => {
     vi.stubEnv(
       "AGENT_NATIVE_WORKSPACE_APPS_JSON",
       JSON.stringify([
@@ -441,16 +1021,26 @@ describe("isWorkspaceAppAccessAllowed", () => {
     );
     resetAppConfigForTests();
     mocks.execute
-      .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({
+        rows: [
+          {
+            owner_email: "",
+            org_id: "org-builder",
+            visibility: "org",
+            org_enabled: true,
+          },
+        ],
+      })
       .mockResolvedValueOnce({ rows: [{ role: "member" }] });
 
+    // A personal-org member can open a configured workspace app another org
+    // claimed; app data stays scoped to the caller's org and user.
     await expect(
       isWorkspaceAppAccessAllowed("account-expert", {
         email: "member@example.com",
-        orgId: "org-1",
+        orgId: "org-personal",
       }),
-    ).resolves.toBe(false);
-    expect(mocks.execute).toHaveBeenCalledTimes(2);
+    ).resolves.toBe(true);
   });
 
   it("does not register an app missing from the workspace manifest", async () => {
@@ -553,15 +1143,215 @@ describe("isWorkspaceAppAccessAllowed", () => {
     expect(mocks.execute).not.toHaveBeenCalled();
   });
 
+  it("signs user registry reads with the deployment secret when an org secret exists", async () => {
+    vi.stubEnv("A2A_SECRET", "workspace-deployment-secret");
+    vi.stubEnv("APP_URL", "https://dispatch.example.test");
+    vi.stubEnv(
+      "AGENT_NATIVE_ORG_DIRECTORY_URL",
+      "https://dispatch.example.test",
+    );
+    mocks.execute.mockImplementation(async ({ sql }: { sql?: string }) => ({
+      rows: sql?.includes("allowed_domain")
+        ? [{ id: "org-1", allowed_domain: "example.test" }]
+        : sql?.includes("a2a_secret")
+          ? [{ a2a_secret: "dispatch-org-secret" }]
+          : [],
+    }));
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify([{ id: "allowed-app" }]), {
+        headers: { "content-type": "application/json" },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      isWorkspaceAppAccessAllowed("allowed-app", {
+        email: "member@example.com",
+        orgId: "org-1",
+      }),
+    ).resolves.toBe(true);
+
+    const authorization = fetchMock.mock.calls[0]?.[1]?.headers
+      ?.Authorization as string;
+    const token = authorization.slice("Bearer ".length);
+    expect(
+      mocks.execute.mock.calls.filter(([query]) =>
+        query?.sql?.includes("SELECT a2a_secret"),
+      ),
+    ).toHaveLength(1);
+    expect(
+      verifyJwtWithSecret(token, "workspace-deployment-secret"),
+    ).toMatchObject({
+      sub: "member@example.com",
+      org_domain: "example.test",
+      aud: "https://dispatch.example.test",
+    });
+    expect(() => verifyJwtWithSecret(token, "dispatch-org-secret")).toThrow();
+    await expect(verifyA2AToken(token)).resolves.toMatchObject({
+      email: "member@example.com",
+      orgDomain: "example.test",
+      orgId: "org-1",
+    });
+  });
+
+  it("fails closed when the organization secret matches the deployment secret", async () => {
+    vi.stubEnv("A2A_SECRET", "test-shared-a2a-secret");
+    vi.stubEnv("APP_URL", "https://dispatch.example.test");
+    vi.stubEnv(
+      "AGENT_NATIVE_ORG_DIRECTORY_URL",
+      "https://dispatch.example.test",
+    );
+    mocks.execute.mockImplementation(async ({ sql }: { sql?: string }) => ({
+      rows: sql?.includes("allowed_domain")
+        ? [{ id: "org-1", allowed_domain: "example.test" }]
+        : sql?.includes("a2a_secret")
+          ? [{ a2a_secret: "test-shared-a2a-secret" }]
+          : [],
+    }));
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    const outcome = await checkWorkspaceAppAccess("allowed-app", {
+      email: "member@example.com",
+      orgId: "org-1",
+    });
+
+    expect(outcome).toEqual({
+      status: WORKSPACE_APP_ACCESS_UNAVAILABLE,
+      reason: "token-signing-failed",
+      audience: "https://dispatch.example.test",
+      detail:
+        "Organization and deployment A2A secrets must differ for user identity.",
+    });
+    expect(JSON.stringify(outcome)).not.toContain("test-shared-a2a-secret");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("uses the deployment secret when the active organization has no secret", async () => {
+    vi.stubEnv("A2A_SECRET", "workspace-deployment-secret");
+    vi.stubEnv("APP_URL", "https://dispatch.example.test");
+    vi.stubEnv(
+      "AGENT_NATIVE_ORG_DIRECTORY_URL",
+      "https://dispatch.example.test",
+    );
+    mocks.execute.mockImplementation(async ({ sql }: { sql?: string }) => ({
+      rows: sql?.includes("allowed_domain")
+        ? [{ id: "org-without-secret", allowed_domain: "example.test" }]
+        : sql?.includes("a2a_secret")
+          ? [{ a2a_secret: null }]
+          : [],
+    }));
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify([{ id: "allowed-app" }]), {
+        headers: { "content-type": "application/json" },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      isWorkspaceAppAccessAllowed("allowed-app", {
+        email: "member@example.com",
+        orgId: "org-without-secret",
+      }),
+    ).resolves.toBe(true);
+
+    const authorization = fetchMock.mock.calls[0]?.[1]?.headers
+      ?.Authorization as string;
+    const token = authorization.slice("Bearer ".length);
+    expect(
+      verifyJwtWithSecret(token, "workspace-deployment-secret"),
+    ).toMatchObject({
+      sub: "member@example.com",
+      org_domain: "example.test",
+      aud: "https://dispatch.example.test",
+    });
+    await expect(verifyA2AToken(token)).resolves.toMatchObject({
+      email: "member@example.com",
+      orgDomain: "example.test",
+      orgId: "org-without-secret",
+    });
+  });
+
+  it("uses a rotated organization secret after cache invalidation", async () => {
+    vi.stubEnv("A2A_SECRET", "workspace-deployment-secret");
+    vi.stubEnv(
+      "AGENT_NATIVE_ORG_DIRECTORY_URL",
+      "https://dispatch.example.test",
+    );
+    let orgSecret = "first-org-secret";
+    mocks.execute.mockImplementation(async (query: any) => ({
+      rows: query?.sql?.includes("SELECT allowed_domain")
+        ? [{ allowed_domain: "example.test" }]
+        : query?.sql?.includes("SELECT a2a_secret")
+          ? [{ a2a_secret: orgSecret }]
+          : [],
+    }));
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(JSON.stringify([{ id: "allowed-app" }]), {
+          headers: { "content-type": "application/json" },
+        }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const check = () =>
+      runWithRequestContext(
+        {
+          userEmail: "member@example.com",
+          orgId: "org-1",
+          a2aIdentityAssurance: "org-member",
+        },
+        () =>
+          isWorkspaceAppAccessAllowed("allowed-app", {
+            email: "member@example.com",
+            orgId: "org-1",
+          }),
+      );
+
+    await expect(check()).resolves.toBe(true);
+    const firstAuthorization = fetchMock.mock.calls[0]?.[1]?.headers
+      ?.Authorization as string;
+    const firstToken = firstAuthorization.slice("Bearer ".length);
+    expect(verifyJwtWithSecret(firstToken, "first-org-secret")).toMatchObject({
+      org_domain: "example.test",
+      aud: "https://dispatch.example.test",
+    });
+
+    orgSecret = "rotated-org-secret";
+    invalidateMemberOrgCaches();
+
+    await expect(check()).resolves.toBe(true);
+    const secondAuthorization = fetchMock.mock.calls[1]?.[1]?.headers
+      ?.Authorization as string;
+    const secondToken = secondAuthorization.slice("Bearer ".length);
+    expect(
+      verifyJwtWithSecret(secondToken, "rotated-org-secret"),
+    ).toMatchObject({
+      org_domain: "example.test",
+      aud: "https://dispatch.example.test",
+    });
+    expect(() =>
+      verifyJwtWithSecret(firstToken, "rotated-org-secret"),
+    ).toThrow();
+    expect(
+      mocks.execute.mock.calls.filter(([query]) =>
+        query?.sql?.includes("SELECT a2a_secret"),
+      ),
+    ).toHaveLength(2);
+  });
+
   it("omits the sender-local organization ID from registry auth tokens", async () => {
     vi.stubEnv("A2A_SECRET", "test-a2a-secret");
     vi.stubEnv(
       "AGENT_NATIVE_ORG_DIRECTORY_URL",
       "https://dispatch.example.test",
     );
-    mocks.execute
-      .mockResolvedValueOnce({ rows: [] })
-      .mockResolvedValueOnce({ rows: [{ allowed_domain: "example.test" }] });
+    mocks.execute.mockImplementation(async (query: any) => ({
+      rows: query?.sql?.includes("SELECT allowed_domain")
+        ? [{ allowed_domain: "example.test" }]
+        : query?.sql?.includes("SELECT a2a_secret")
+          ? [{ a2a_secret: "test-org-a2a-secret" }]
+          : [],
+    }));
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(JSON.stringify([{ id: "analytics" }]), {
         headers: { "content-type": "application/json" },
@@ -591,27 +1381,120 @@ describe("isWorkspaceAppAccessAllowed", () => {
     expect(claims).not.toHaveProperty("org_id");
   });
 
-  it("does not call the registry with an unscoped token when the active org has no domain", async () => {
+  it("preserves org-member assurance when signing for the hosted workspace registry", async () => {
+    vi.stubEnv("A2A_SECRET", "deployment-secret");
+    vi.stubEnv(
+      "AGENT_NATIVE_ORG_DIRECTORY_URL",
+      "https://delegation-registry.example.test",
+    );
+    mocks.execute
+      .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [{ allowed_domain: "example.test" }] })
+      .mockResolvedValueOnce({ rows: [{ a2a_secret: "sender-org-secret" }] });
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify([{ id: "analytics" }]), {
+        headers: { "content-type": "application/json" },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      runWithRequestContext(
+        {
+          userEmail: "member@example.com",
+          orgId: "delegated-org",
+          a2aIdentityAssurance: "org-member",
+        },
+        () =>
+          isWorkspaceAppAccessAllowed("analytics", {
+            email: "member@example.com",
+            orgId: "delegated-org",
+          }),
+      ),
+    ).resolves.toBe(true);
+
+    const authorization = (fetchMock.mock.calls[0]?.[1] as RequestInit)
+      .headers as Record<string, string>;
+    const token = authorization.Authorization.replace(/^Bearer /, "");
+    const { payload } = await jwtVerify(
+      token,
+      new TextEncoder().encode("sender-org-secret"),
+      { audience: "https://delegation-registry.example.test" },
+    );
+    expect(payload).toMatchObject({
+      typ: "agent-native-org-member-delegation",
+      sub: "member@example.com",
+      org_domain: "example.test",
+      aud: "https://delegation-registry.example.test",
+      jti: expect.any(String),
+    });
+    await expect(
+      jwtVerify(token, new TextEncoder().encode("deployment-secret")),
+    ).rejects.toThrow();
+  });
+
+  it("names the org by id in the registry token when the active org has no domain", async () => {
     vi.stubEnv("A2A_SECRET", "test-a2a-secret");
     vi.stubEnv(
       "AGENT_NATIVE_ORG_DIRECTORY_URL",
       "https://dispatch.example.test",
     );
-    mocks.execute
-      .mockResolvedValueOnce({ rows: [] })
-      .mockResolvedValueOnce({ rows: [] });
+    mocks.execute.mockResolvedValue({ rows: [] });
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify([{ id: "analytics" }]), {
+        headers: { "content-type": "application/json" },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      isWorkspaceAppAccessAllowed("analytics", {
+        email: "member@example.com",
+        orgId: "shared-org",
+      }),
+    ).resolves.toBe(true);
+
+    const authorization = (fetchMock.mock.calls[0]?.[1] as RequestInit)
+      .headers as Record<string, string>;
+    const claims = JSON.parse(
+      Buffer.from(
+        authorization.Authorization.replace(/^Bearer /, "").split(".")[1] ?? "",
+        "base64url",
+      ).toString("utf8"),
+    ) as Record<string, unknown>;
+    expect(claims).toMatchObject({
+      sub: "member@example.com",
+      org_id: "shared-org",
+    });
+    expect(claims).not.toHaveProperty("org_domain");
+  });
+
+  it("still refuses a delegated member when the active org has no domain", async () => {
+    vi.stubEnv("A2A_SECRET", "test-a2a-secret");
+    vi.stubEnv(
+      "AGENT_NATIVE_ORG_DIRECTORY_URL",
+      "https://dispatch.example.test",
+    );
+    mocks.execute.mockResolvedValue({ rows: [] });
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
 
     await expect(
-      checkWorkspaceAppAccess("analytics", {
-        email: "member@example.com",
-        orgId: "sender-local-org",
-      }),
+      runWithRequestContext(
+        {
+          userEmail: "member@example.com",
+          orgId: "shared-org",
+          a2aIdentityAssurance: "org-member",
+        },
+        () =>
+          checkWorkspaceAppAccess("analytics", {
+            email: "member@example.com",
+            orgId: "shared-org",
+          }),
+      ),
     ).resolves.toMatchObject({
       status: WORKSPACE_APP_ACCESS_UNAVAILABLE,
       reason: "org-domain-missing",
-      audience: "https://dispatch.example.test",
     });
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -952,6 +1835,64 @@ describe("isWorkspaceAppAccessAllowed", () => {
     ).resolves.toEqual([true, true, true, true]);
   });
 
+  it("isolates registry cache entries by identity assurance", async () => {
+    vi.stubEnv("A2A_SECRET", "deployment-secret");
+    vi.stubEnv(
+      "AGENT_NATIVE_ORG_DIRECTORY_URL",
+      "https://dispatch.example.test",
+    );
+    mocks.execute.mockImplementation(async (query: any) => ({
+      rows: query?.sql?.includes("SELECT allowed_domain")
+        ? [{ allowed_domain: "example.test" }]
+        : query?.sql?.includes("SELECT a2a_secret")
+          ? [{ a2a_secret: "sender-org-secret" }]
+          : [],
+    }));
+    const pendingResponses: Array<(response: Response) => void> = [];
+    const fetchMock = vi.fn(
+      () =>
+        new Promise<Response>((resolve) => {
+          pendingResponses.push(resolve);
+        }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const call = (assurance: "user" | "org-member") =>
+      runWithRequestContext(
+        {
+          userEmail: "member@example.com",
+          orgId: "org-1",
+          a2aIdentityAssurance: assurance,
+        },
+        () =>
+          isWorkspaceAppAccessAllowed("analytics", {
+            email: "member@example.com",
+            orgId: "org-1",
+          }),
+      );
+
+    const user = call("user");
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    const delegatedMember = call("org-member");
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2), {
+      timeout: 5_000,
+    });
+
+    pendingResponses.forEach((resolve) =>
+      resolve(
+        new Response(JSON.stringify([{ id: "analytics" }]), {
+          headers: { "content-type": "application/json" },
+        }),
+      ),
+    );
+    await expect(Promise.all([user, delegatedMember])).resolves.toEqual([
+      true,
+      true,
+    ]);
+    expect(fetchMock.mock.calls[0]?.[1]).not.toEqual(
+      fetchMock.mock.calls[1]?.[1],
+    );
+  });
+
   it("returns unavailable when the hosted registry list times out", async () => {
     vi.stubEnv("A2A_SECRET", "test-a2a-secret");
     vi.stubEnv(
@@ -1085,11 +2026,13 @@ describe("isWorkspaceAppAccessAllowed", () => {
 
   describe("unavailable outcome names its cause", () => {
     beforeEach(() => {
+      invalidateMemberOrgCaches();
       vi.spyOn(console, "error").mockImplementation(() => {});
     });
 
     afterEach(() => {
       vi.restoreAllMocks();
+      invalidateMemberOrgCaches();
     });
 
     function stubDirectory(origin: string) {
@@ -1115,6 +2058,103 @@ describe("isWorkspaceAppAccessAllowed", () => {
       });
       expect(fetchMock).not.toHaveBeenCalled();
     });
+
+    it("does not use an organization secret as a user identity when the deploy secret is missing", async () => {
+      vi.stubEnv("A2A_SECRET", "");
+      vi.stubEnv(
+        "AGENT_NATIVE_ORG_DIRECTORY_URL",
+        "https://org-secret-only.example.test/dispatch",
+      );
+      mocks.execute.mockImplementation(async ({ sql }: { sql?: string }) => ({
+        rows: sql?.includes("allowed_domain")
+          ? [{ allowed_domain: "example.test" }]
+          : sql?.includes("a2a_secret")
+            ? [{ a2a_secret: "org-only-secret" }]
+            : [],
+      }));
+      const fetchMock = vi.fn();
+      vi.stubGlobal("fetch", fetchMock);
+
+      await expect(
+        checkWorkspaceAppAccess("analytics", {
+          email: "member@example.com",
+          orgId: "org-secret-only",
+        }),
+      ).resolves.toEqual({
+        status: WORKSPACE_APP_ACCESS_UNAVAILABLE,
+        reason: "a2a-secret-missing",
+        audience: "https://org-secret-only.example.test/dispatch",
+      });
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect(
+        mocks.execute.mock.calls.some(([query]) =>
+          query?.sql?.includes("a2a_secret"),
+        ),
+      ).toBe(false);
+    });
+
+    it("reports an organization domain lookup failure without calling the registry", async () => {
+      stubDirectory("https://domain-lookup.example.test/dispatch");
+      mocks.execute.mockRejectedValue(
+        new Error("organization store unavailable"),
+      );
+      const fetchMock = vi.fn();
+      vi.stubGlobal("fetch", fetchMock);
+
+      await expect(
+        checkWorkspaceAppAccess("analytics", {
+          email: "member@example.com",
+          orgId: "org-domain-lookup-failure",
+        }),
+      ).resolves.toEqual({
+        status: WORKSPACE_APP_ACCESS_UNAVAILABLE,
+        reason: "org-domain-lookup-failed",
+        audience: "https://domain-lookup.example.test/dispatch",
+      });
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it.each(["user", "org-member"] as const)(
+      "reports an organization secret lookup failure for %s identity without calling the registry",
+      async (identity) => {
+        stubDirectory("https://secret-lookup.example.test/dispatch");
+        mocks.execute.mockImplementation(async ({ sql }: { sql?: string }) => {
+          if (sql?.includes("SELECT allowed_domain")) {
+            return { rows: [{ allowed_domain: "example.test" }] };
+          }
+          if (sql?.includes("SELECT a2a_secret")) {
+            throw new Error("org secret store unavailable");
+          }
+          throw new Error(`Unexpected org query: ${sql}`);
+        });
+        const fetchMock = vi.fn();
+        vi.stubGlobal("fetch", fetchMock);
+
+        const check = () =>
+          checkWorkspaceAppAccess("analytics", {
+            email: "member@example.com",
+            orgId: "org-secret-lookup-failure",
+          });
+        const outcome =
+          identity === "org-member"
+            ? runWithRequestContext(
+                {
+                  userEmail: "member@example.com",
+                  orgId: "org-secret-lookup-failure",
+                  a2aIdentityAssurance: "org-member",
+                },
+                check,
+              )
+            : check();
+
+        await expect(outcome).resolves.toEqual({
+          status: WORKSPACE_APP_ACCESS_UNAVAILABLE,
+          reason: "org-a2a-secret-lookup-failed",
+          audience: "https://secret-lookup.example.test/dispatch",
+        });
+        expect(fetchMock).not.toHaveBeenCalled();
+      },
+    );
 
     it("reports the registry status, audience, and refusal text when Dispatch refuses the token", async () => {
       stubDirectory("https://refused.example.test/dispatch");
@@ -1284,5 +2324,36 @@ describe("isWorkspaceAppAccessAllowed", () => {
         upstreamStatus: 401,
       });
     });
+  });
+});
+
+describe("unbuiltWorkspaceAppIds", () => {
+  const configured = [
+    { id: "mail-app" },
+    { id: "brain-app" },
+    { id: "dispatch" },
+  ];
+
+  it("names org rows for apps this deployment does not build", () => {
+    // A hosted workspace kept offering a removed app (a 404) in the switcher long after the app
+    // was removed, because the org row outlived the build.
+    expect(
+      unbuiltWorkspaceAppIds(
+        ["mail-app", "slides-app", "brain-app", "old-crm"],
+        configured,
+      ),
+    ).toEqual(["slides-app", "old-crm"]);
+  });
+
+  it("keeps every configured app, row or no row", () => {
+    expect(
+      unbuiltWorkspaceAppIds(["mail-app", "brain-app", "dispatch"], configured),
+    ).toEqual([]);
+    // No row at all for dispatch: still nothing to hide.
+    expect(unbuiltWorkspaceAppIds([], configured)).toEqual([]);
+  });
+
+  it("filters nothing without a configured catalog, so single-app deployments are untouched", () => {
+    expect(unbuiltWorkspaceAppIds(["anything"], [])).toEqual([]);
   });
 });

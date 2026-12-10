@@ -1,4 +1,5 @@
 import { MAX_UPLOAD_BYTES } from "@shared/upload-limits.js";
+import type { H3Event } from "h3";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const RECORDING_TOO_LARGE_REASON = `Recording exceeds the ${Math.round(MAX_UPLOAD_BYTES / (1024 * 1024))} MB size limit. Please record a shorter clip.`;
@@ -36,7 +37,9 @@ const mockSetResumableSession = vi.hoisted(() => vi.fn());
 const mockCompareAndSetResumableSession = vi.hoisted(() => vi.fn());
 const mockRelayChunk = vi.hoisted(() => vi.fn());
 const mockAbortSession = vi.hoisted(() => vi.fn());
+const mockRecordSourceHeadFromFirstChunk = vi.hoisted(() => vi.fn());
 const mockResolveResumableUploadProvider = vi.hoisted(() => vi.fn());
+const mockReconcileMeetingOnRecordingFailed = vi.hoisted(() => vi.fn());
 const mockIsStreamingUploadDisabled = vi.hoisted(() => vi.fn());
 const mockAllowsSqlRecordingChunkScratch = vi.hoisted(() => vi.fn());
 const mockShouldRejectVideoUploadWithoutStorage = vi.hoisted(() => vi.fn());
@@ -45,6 +48,7 @@ const mockGetAppConfig = vi.hoisted(() =>
   vi.fn(() => ({ clips: { hostedStorage: { maxClipBytes: 100_000_000 } } })),
 );
 const mockFinalizeRun = vi.hoisted(() => vi.fn());
+const mockRefuseContentUploadChunk = vi.hoisted(() => vi.fn());
 const mockUpdateSets = vi.hoisted(() => [] as Record<string, unknown>[]);
 const mockUpdateRows = vi.hoisted(() => ({
   current: [] as Array<{
@@ -155,6 +159,9 @@ vi.mock("../../../../db/index.js", () => ({
   },
 }));
 
+vi.mock("../../../../lib/content-uploads.js", () => ({
+  refuseContentUploadChunk: mockRefuseContentUploadChunk,
+}));
 vi.mock("../../../../lib/recording-upload-state.js", async (importOriginal) => {
   const actual =
     await importOriginal<
@@ -173,6 +180,18 @@ vi.mock("../../../../lib/recordings.js", () => ({
   getEventOwnerContext: (...args: unknown[]) =>
     mockGetEventOwnerContext(...args),
   ownerEmailMatches: (...args: unknown[]) => mockOwnerEmailMatches(...args),
+}));
+vi.mock("../../../../lib/reconcile-meeting-on-finalize.js", () => ({
+  reconcileMeetingOnRecordingFailedBestEffort: async (...args: unknown[]) => {
+    try {
+      await mockReconcileMeetingOnRecordingFailed(...args);
+    } catch (error) {
+      console.warn(
+        "[clips-meeting] finalization dispatch failed after upload failure",
+        { error: error instanceof Error ? error.message : String(error) },
+      );
+    }
+  },
 }));
 
 vi.mock("../../../../lib/resumable-session.js", () => ({
@@ -196,6 +215,11 @@ vi.mock("../../../../lib/resumable-upload-provider.js", () => ({
     mockResolveResumableUploadProvider(...args),
 }));
 
+vi.mock("../../../../lib/source-fingerprint.js", () => ({
+  recordSourceHeadFromFirstChunk: (...args: unknown[]) =>
+    mockRecordSourceHeadFromFirstChunk(...args),
+}));
+
 vi.mock("../../../../lib/streaming-upload-mode.js", () => ({
   isStreamingUploadDisabled: (...args: unknown[]) =>
     mockIsStreamingUploadDisabled(...args),
@@ -214,7 +238,7 @@ vi.mock("../../../../lib/video-storage.js", () => ({
   VideoStorageStatusUnavailableError: MockVideoStorageStatusUnavailableError,
 }));
 
-import handler from "./chunk.post";
+import handler, { handleRecordingChunk } from "./chunk.post";
 
 const UPLOAD_KEY = "recording-upload-rec-1";
 const VERIFICATION_KEY = "recording-media-verification-rec-1";
@@ -345,6 +369,42 @@ describe("/api/uploads/:recordingId/chunk route", () => {
         return deleted;
       },
     );
+  });
+
+  it("refuses a chunk for an upload from a Content page before reading it", async () => {
+    mockRefuseContentUploadChunk.mockRejectedValueOnce(
+      Object.assign(new Error("This upload came from a Content page."), {
+        statusCode: 409,
+      }),
+    );
+    setRequest({
+      query: { index: "0", total: "2", isFinal: "0", mimeType: "video/webm" },
+      body: new Uint8Array([1, 2, 3]),
+    });
+
+    await expect(handler({} as H3Event)).rejects.toMatchObject({
+      statusCode: 409,
+    });
+    expect(mockRefuseContentUploadChunk).toHaveBeenCalledWith("rec-1");
+    expect(mockReadRawBody).not.toHaveBeenCalled();
+    expect(mockWriteAppState).not.toHaveBeenCalled();
+  });
+
+  it("leaves an upload's page binding to Content's own chunk route", async () => {
+    setRequest({
+      query: { index: "0", total: "2", isFinal: "0", mimeType: "video/webm" },
+      body: new Uint8Array([1, 2, 3]),
+    });
+
+    await handleRecordingChunk({} as H3Event, {
+      recordingId: "rec-1",
+      ownerEmail: "owner@example.com",
+      orgId: "org-1",
+      fromContentPage: true,
+    });
+
+    expect(mockRefuseContentUploadChunk).not.toHaveBeenCalled();
+    expect(mockReadRawBody).toHaveBeenCalled();
   });
 
   it("rejects chunk indices that cannot fit the exact scratch-key contract", async () => {
@@ -609,6 +669,9 @@ describe("/api/uploads/:recordingId/chunk route", () => {
       uploadGenerationId: "generation-1",
     };
     mockShouldRejectVideoUploadWithoutStorage.mockResolvedValueOnce(true);
+    mockReconcileMeetingOnRecordingFailed.mockRejectedValueOnce(
+      new Error("meeting dispatch unavailable"),
+    );
     mockAppState.set(UPLOAD_KEY, attemptState);
     mockSelectRows.rows[0] = {
       ...mockSelectRows.rows[0],
@@ -1115,6 +1178,30 @@ describe("/api/uploads/:recordingId/chunk route", () => {
 
     await handler({} as any);
 
+    expect(mockRunWithRequestContext).toHaveBeenCalledWith(
+      {
+        userEmail: "owner@example.com",
+        orgId: "org-1",
+        authUserId: "better-auth-user-1",
+      },
+      expect.any(Function),
+    );
+  });
+
+  it("runs a ticketed upload under the auth user id its ticket carries", async () => {
+    setRequest({
+      query: { index: "0", total: "4", mimeType: "video/webm" },
+      body: new Uint8Array([1, 2, 3, 4, 5]),
+    });
+
+    await handleRecordingChunk({} as any, {
+      recordingId: "rec-1",
+      ownerEmail: "owner@example.com",
+      orgId: "org-1",
+      authUserId: "better-auth-user-1",
+    });
+
+    expect(mockGetEventOwnerContext).not.toHaveBeenCalled();
     expect(mockRunWithRequestContext).toHaveBeenCalledWith(
       {
         userEmail: "owner@example.com",
@@ -2017,6 +2104,12 @@ describe("/api/uploads/:recordingId/chunk route", () => {
         err: "state read unavailable",
       }),
     ]);
+    expect(mockReconcileMeetingOnRecordingFailed).toHaveBeenCalledWith(
+      expect.objectContaining({
+        recordingId: "rec-1",
+        ownerEmail: "owner@example.com",
+      }),
+    );
     expect(mockWriteAppState.mock.calls).not.toContainEqual([
       UPLOAD_KEY,
       expect.objectContaining({ status: "failed" }),
@@ -2262,6 +2355,12 @@ describe("/api/uploads/:recordingId/chunk route", () => {
         err: "state read unavailable",
       }),
     ]);
+    expect(mockReconcileMeetingOnRecordingFailed).toHaveBeenCalledWith(
+      expect.objectContaining({
+        recordingId: "rec-1",
+        ownerEmail: "owner@example.com",
+      }),
+    );
     expect(mockCompareAndSetAppState).toHaveBeenCalledTimes(1);
   });
 
@@ -2669,6 +2768,12 @@ describe("/api/uploads/:recordingId/chunk route", () => {
         failureReason: RECORDING_TOO_LARGE_REASON,
       }),
     ]);
+    expect(mockReconcileMeetingOnRecordingFailed).toHaveBeenCalledWith(
+      expect.objectContaining({
+        recordingId: "rec-1",
+        ownerEmail: "owner@example.com",
+      }),
+    );
     expect(mockAppState.get(UPLOAD_KEY)).toEqual(
       expect.objectContaining({
         status: "failed",
@@ -3029,6 +3134,7 @@ describe("/api/uploads/:recordingId/chunk route", () => {
     expect(mockReleaseHostedClipRecording).toHaveBeenCalledWith({
       recordingId: "rec-1",
       userId: "user-1",
+      reason: "upload_failed",
     });
     expect(mockRelayChunk).not.toHaveBeenCalled();
   });
@@ -3111,6 +3217,70 @@ describe("/api/uploads/:recordingId/chunk route", () => {
     expect(mockRelayChunk).not.toHaveBeenCalled();
     expect(mockSetResumableSession).not.toHaveBeenCalled();
     expect(mockFinalizeRun).not.toHaveBeenCalled();
+  });
+
+  it("fingerprints a fresh first resumable chunk before relaying it", async () => {
+    mockGetResumableSession.mockResolvedValue({
+      providerId: "s3",
+      sessionId: "sess-1",
+      meta: { objectKey: "clips/rec-1.webm" },
+      bytesUploaded: 0,
+      lastCommittedIndex: -1,
+    });
+    const bytes = new Uint8Array([1, 2, 3, 4, 5]);
+    setRequest({
+      query: { index: "0", total: "0", mimeType: "video/webm" },
+      body: bytes,
+    });
+    const consoleLog = vi
+      .spyOn(console, "log")
+      .mockImplementation(() => undefined);
+
+    try {
+      await expect(handler({} as H3Event)).resolves.toEqual(
+        expect.objectContaining({ ok: true, index: 0 }),
+      );
+    } finally {
+      consoleLog.mockRestore();
+    }
+
+    expect(mockRecordSourceHeadFromFirstChunk).toHaveBeenCalledWith({
+      recordingId: "rec-1",
+      ownerEmail: "owner@example.com",
+      index: 0,
+      bytes,
+      isFinal: false,
+    });
+    expect(mockRecordSourceHeadFromFirstChunk).toHaveBeenCalledBefore(
+      mockRelayChunk,
+    );
+  });
+
+  it("leaves the fingerprint alone for a replayed first resumable chunk", async () => {
+    mockGetResumableSession.mockResolvedValue({
+      providerId: "s3",
+      sessionId: "sess-1",
+      meta: { objectKey: "clips/rec-1.webm" },
+      bytesUploaded: 5,
+      lastCommittedIndex: 0,
+    });
+    setRequest({
+      query: { index: "0", total: "0", mimeType: "video/webm" },
+      body: new Uint8Array([9, 9, 9, 9, 9]),
+    });
+    const consoleWarn = vi
+      .spyOn(console, "warn")
+      .mockImplementation(() => undefined);
+
+    try {
+      await expect(handler({} as H3Event)).resolves.toEqual(
+        expect.objectContaining({ duplicate: true, index: 0 }),
+      );
+    } finally {
+      consoleWarn.mockRestore();
+    }
+
+    expect(mockRecordSourceHeadFromFirstChunk).not.toHaveBeenCalled();
   });
 
   it("reports an expired provider session without destroying its live generation", async () => {

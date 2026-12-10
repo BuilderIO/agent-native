@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 /**
  * Sandboxed JavaScript execution tool for the agent.
  *
@@ -28,14 +29,18 @@
  * changing this file. The bridge, env scrub, module building, and output
  * formatting stay here in the parent regardless of adapter.
  */
-
-import crypto from "node:crypto";
 import http from "node:http";
 
-import { createRunner, RunError, type HostFunctions } from "run";
+import type { HostFunctions, RunError, Runner } from "run";
 
+import { runActionInvocation } from "../action-invocation.js";
 import type { ActionRunContext } from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
+import {
+  runWithCredentialUseLedger,
+  type CredentialUseLedger,
+} from "../credentials/use-ledger.js";
+import { frameworkMcpTool } from "../mcp/framework-tools.js";
 import { parseServiceIdentityEmail } from "../org/service-identity.js";
 import {
   getRequestContext,
@@ -43,6 +48,7 @@ import {
   getRequestUserEmail,
   runWithRequestContext,
 } from "../server/request-context.js";
+import { runCodeStatusLines } from "./run-code-result.js";
 import {
   failExpiredSandboxExecution,
   getSandboxExecutionForOwner,
@@ -70,21 +76,41 @@ const TOOL_ORCHESTRATION_MAX_PROVIDER_PAGES = 20;
 const BRIDGE_MAX_BODY_BYTES = 10 * 1024 * 1024;
 const RUN_MAX_CONSOLE_OUTPUT_BYTES = 512 * 1024;
 const RUN_MAX_RESULT_BYTES = 2 * 1024 * 1024;
+const RUN_JSON_MAX_BYTES_PER_CHAR = 6;
+const RUN_RESULT_ENVELOPE_BYTES = 1024;
 const RUN_MAX_SOURCE_BYTES = 256 * 1024;
 
-const runEvaluator = createRunner({
-  limits: {
-    memoryLimitBytes: 64 * 1024 * 1024,
-    maxStackSizeBytes: 2 * 1024 * 1024,
-    maxResultBytes: RUN_MAX_RESULT_BYTES,
-    maxConsoleOutputBytes: RUN_MAX_CONSOLE_OUTPUT_BYTES,
-    maxSourceBytes: RUN_MAX_SOURCE_BYTES,
-    maxHostFunctionArgumentsBytes: 1 * 1024 * 1024,
-    maxHostFunctionOutputBytes: 4 * 1024 * 1024,
-    maxBridgeRequests: 256,
-    maxInFlightBridgeRequests: 32,
-  },
-});
+// QuickJS is megabytes of code to compile, and registering these tools runs
+// on a cold instance's first framework request, so it loads on the first run.
+// A failed start isn't kept, so the next run tries again. That recovers a
+// runner that failed to start, not a module whose evaluation threw: Node keeps
+// that error for the life of the process.
+let runRuntime:
+  | Promise<{ runEvaluator: Runner; RunError: typeof RunError }>
+  | undefined;
+function loadRunRuntime() {
+  return (runRuntime ??= import("run")
+    .then(({ createRunner, RunError }) => ({
+      RunError,
+      runEvaluator: createRunner({
+        limits: {
+          memoryLimitBytes: 64 * 1024 * 1024,
+          maxStackSizeBytes: 2 * 1024 * 1024,
+          maxResultBytes: RUN_MAX_RESULT_BYTES,
+          maxConsoleOutputBytes: RUN_MAX_CONSOLE_OUTPUT_BYTES,
+          maxSourceBytes: RUN_MAX_SOURCE_BYTES,
+          maxHostFunctionArgumentsBytes: 1 * 1024 * 1024,
+          maxHostFunctionOutputBytes: 4 * 1024 * 1024,
+          maxBridgeRequests: 256,
+          maxInFlightBridgeRequests: 32,
+        },
+      }),
+    }))
+    .catch((error: unknown) => {
+      runRuntime = undefined;
+      throw error;
+    }));
+}
 
 export type SandboxCodeMode = "run-code" | "tool-orchestration";
 export type SandboxCodeEvaluator = "node" | "run";
@@ -110,7 +136,7 @@ export function createRunCodeEntry(
   const evaluator = opts.evaluator ?? "node";
 
   registerSandboxExecutionRunner({
-    execute: ({ code, timeoutMs, context }) =>
+    execute: ({ code, timeoutMs, context, maxOutputChars }) =>
       executeSandboxCode({
         code,
         timeoutMs,
@@ -118,6 +144,7 @@ export function createRunCodeEntry(
         extraBridgeTools,
         context,
         evaluator,
+        maxStdoutChars: maxOutputChars,
       }),
   });
 
@@ -130,9 +157,16 @@ export function createRunCodeEntry(
       ? "JavaScript source to execute. Top-level await and return are allowed; Node ESM imports are not available. Required unless polling with executionId."
       : "JavaScript source to execute. ESM syntax, top-level await allowed. Required unless polling with executionId.";
 
-  return {
+  return frameworkMcpTool({
     readOnly: true,
     allowInPlanMode: false,
+    // The bridge can write workspace files and send provider and web writes, so
+    // over MCP this is a write that a read-only token cannot reach.
+    mcpAnnotations: {
+      readOnlyHint: false,
+      destructiveHint: true,
+      openWorldHint: true,
+    },
     timeoutMs: MAX_TIMEOUT_MS,
     maxResultChars: MAX_OUTPUT_CHARS,
     tool: {
@@ -242,14 +276,14 @@ export function createRunCodeEntry(
         });
 
       const combined =
-        [stdout ? `stdout:\n${stdout}` : "", stderr ? `stderr:\n${stderr}` : ""]
+        [
+          stdout ? `stdout:\n${stdout.trimEnd()}` : "",
+          stderr ? `stderr:\n${stderr.trimEnd()}` : "",
+        ]
           .filter(Boolean)
           .join("\n\n") || "(no output)";
 
-      const lines: string[] = [];
-      if (timedOut) lines.push(`timedOut: true (${timeoutMs}ms)`);
-      if (exitCode !== 0 && exitCode !== null)
-        lines.push(`exitCode: ${exitCode}`);
+      const lines = runCodeStatusLines({ timedOut, timeoutMs, exitCode });
       if (bridgeToolsUsed.length)
         lines.push(`bridgeToolsUsed: ${bridgeToolsUsed.join(", ")}`);
       lines.push(combined);
@@ -261,7 +295,7 @@ export function createRunCodeEntry(
       }
       return full;
     },
-  };
+  });
 }
 
 export interface ExecuteSandboxCodeOptions {
@@ -273,6 +307,12 @@ export interface ExecuteSandboxCodeOptions {
   maxToolCalls?: number;
   context?: ActionRunContext;
   evaluator?: SandboxCodeEvaluator;
+  /**
+   * Characters of stdout a Run evaluation keeps, when that is more than its
+   * usual console cap. A data program's whole result is one stdout line.
+   */
+  maxStdoutChars?: number;
+  credentialLedger?: CredentialUseLedger;
 }
 
 export interface ExecuteSandboxCodeResult {
@@ -281,6 +321,8 @@ export interface ExecuteSandboxCodeResult {
   exitCode: number | null;
   timedOut: boolean;
   bridgeToolsUsed: string[];
+  /** The evaluator dropped stdout past its cap. */
+  stdoutTruncated?: boolean;
 }
 
 export async function executeSandboxCode(
@@ -298,12 +340,21 @@ export async function executeSandboxCode(
       extraTools: options.extraBridgeTools ?? new Set(),
       mode,
       maxToolCalls: options.maxToolCalls,
+      credentialLedger: options.credentialLedger,
     });
     return executeRunSandboxCode({
       code: options.code,
       timeoutMs: options.timeoutMs,
       mode,
       bridge,
+      maxStdoutChars:
+        options.maxStdoutChars !== undefined &&
+        Number.isFinite(options.maxStdoutChars)
+          ? Math.max(
+              Math.floor(options.maxStdoutChars),
+              RUN_MAX_CONSOLE_OUTPUT_BYTES,
+            )
+          : RUN_MAX_CONSOLE_OUTPUT_BYTES,
     });
   }
 
@@ -321,6 +372,7 @@ export async function executeSandboxCode(
     options.extraBridgeTools ?? new Set(),
     mode,
     options.maxToolCalls,
+    options.credentialLedger,
   );
 
   try {
@@ -337,7 +389,7 @@ export async function executeSandboxCode(
       if (process.env[key]) safeEnv[key] = process.env[key]!;
     }
 
-    const { stdout, stderr, exitCode, timedOut } =
+    const { stdout, stderr, exitCode, timedOut, stdoutTruncated } =
       await resolveExecutionSandboxAdapter().run({
         moduleSource: buildSandboxModule(
           options.code,
@@ -357,6 +409,7 @@ export async function executeSandboxCode(
       exitCode,
       timedOut,
       bridgeToolsUsed: getUsedTools(),
+      ...(stdoutTruncated ? { stdoutTruncated: true } : {}),
     };
   } finally {
     cleanupBridge();
@@ -422,6 +475,8 @@ async function enqueueBackgroundRunCode(input: {
     orgId: input.context?.orgId ?? null,
     threadId: input.context?.threadId ?? null,
     allowedActionNames: getRequestRunContext()?.allowedActionNames,
+    caller: input.context?.caller ?? null,
+    networkProtocol: input.context?.networkProtocol ?? null,
   });
 
   const hasGetTool = Boolean(input.getActions()["get-code-execution"]);
@@ -458,7 +513,8 @@ async function describeSandboxExecutionForOwner(
     });
   }
 
-  let row = await getSandboxExecutionForOwner(executionId, owner);
+  const orgId = context?.orgId ?? getRequestContext()?.orgId ?? null;
+  let row = await getSandboxExecutionForOwner(executionId, owner, orgId);
   if (!row) {
     return structuredRunCodeError({
       executionId,
@@ -534,7 +590,20 @@ async function describeSandboxExecutionForOwner(
       `Executor lease expired after ${row.attemptCount} attempt(s); the execution environment was likely terminated before the code finished. Split the computation into smaller chunks or persist intermediate results (e.g. workspaceWrite) and run again.`,
       now,
     );
-    row = (await getSandboxExecutionForOwner(executionId, owner)) ?? row;
+    const refreshed = await getSandboxExecutionForOwner(
+      executionId,
+      owner,
+      orgId,
+    );
+    if (!refreshed) {
+      return structuredRunCodeError({
+        executionId,
+        code: "execution_not_found",
+        message: `No background execution "${executionId}" exists for this user.`,
+        guidance: "Check the executionId and your current organization access.",
+      });
+    }
+    row = refreshed;
   }
 
   return formatTerminalSandboxExecution(row);
@@ -584,7 +653,9 @@ function formatTerminalSandboxExecution(row: SandboxExecutionRow): string {
 
   const full = `${header}\n\n${combined}`;
   const maxChars =
-    row.maxOutputChars > 0 ? row.maxOutputChars : MAX_OUTPUT_CHARS;
+    row.maxOutputChars > 0
+      ? Math.min(row.maxOutputChars, MAX_OUTPUT_CHARS)
+      : MAX_OUTPUT_CHARS;
   if (full.length > maxChars) {
     const truncated = full.slice(0, maxChars);
     return `${truncated}\n\n...[truncated ${(full.length - maxChars).toLocaleString()} chars]`;
@@ -593,7 +664,7 @@ function formatTerminalSandboxExecution(row: SandboxExecutionRow): string {
 }
 
 export function createGetCodeExecutionEntry(): ActionEntry {
-  return {
+  return frameworkMcpTool({
     readOnly: true,
     dedupe: false,
     tool: {
@@ -624,7 +695,7 @@ export function createGetCodeExecutionEntry(): ActionEntry {
       }
       return describeSandboxExecutionForOwner(executionId, context);
     },
-  };
+  });
 }
 
 interface BridgeResult {
@@ -646,6 +717,7 @@ interface BridgeInvokerOptions {
   extraTools: Set<string>;
   mode: SandboxCodeMode;
   maxToolCalls: number | undefined;
+  credentialLedger?: CredentialUseLedger | undefined;
 }
 
 class BridgeInvocationError extends Error {
@@ -729,6 +801,15 @@ function createBridgeInvoker(options: BridgeInvokerOptions): BridgeInvoker {
       }
     }
 
+    const sharedRunTools = options.credentialLedger?.bridgeTools;
+    if (sharedRunTools && !sharedRunTools.has(toolName)) {
+      usedTools.add(toolName);
+      throw new BridgeInvocationError(
+        403,
+        `A run shared with the org only calls ${Array.from(sharedRunTools).join(", ")}, so "${toolName}" wasn't run. The viewer's own run calls it.`,
+      );
+    }
+
     if (callBudget) callBudget.count += 1;
     usedTools.add(toolName);
     let servicePrincipalRefusedError:
@@ -747,12 +828,18 @@ function createBridgeInvoker(options: BridgeInvokerOptions): BridgeInvoker {
         });
       }
       // Name the child, not `run-code`: a service principal's grant is checked
-      // against the action actually being run.
-      const run = () =>
-        entry.run(
+      // against the action actually being run. Its own frame, so a raw child
+      // records none of the caller's approval.
+      const invokeAction = () =>
+        runActionInvocation(
+          entry,
           childArgs,
           options.context && { ...options.context, actionName: toolName },
         );
+      const ledger = options.credentialLedger;
+      const run = ledger
+        ? () => runWithCredentialUseLedger(ledger, invokeAction)
+        : invokeAction;
       const result =
         options.context?.credentialScope === "org"
           ? await runWithRequestContext(
@@ -812,6 +899,7 @@ async function startBridgeServer(
   extraTools: Set<string>,
   mode: SandboxCodeMode,
   maxToolCalls: number | undefined,
+  credentialLedger: CredentialUseLedger | undefined,
 ): Promise<BridgeResult> {
   const bridge = createBridgeInvoker({
     actions,
@@ -820,6 +908,7 @@ async function startBridgeServer(
     extraTools,
     mode,
     maxToolCalls,
+    credentialLedger,
   });
   const server = http.createServer((req, res) => {
     if (req.method !== "POST" || req.url !== "/tool") {
@@ -946,6 +1035,7 @@ async function executeRunSandboxCode(input: {
   timeoutMs: number;
   mode: SandboxCodeMode;
   bridge: BridgeInvoker;
+  maxStdoutChars: number;
 }): Promise<ExecuteSandboxCodeResult> {
   const hostFunctions = {
     bridge: {
@@ -976,11 +1066,29 @@ async function executeRunSandboxCode(input: {
     },
   } as HostFunctions;
 
+  const { runEvaluator, RunError } = await loadRunRuntime();
   try {
     const result = await runEvaluator.run({
-      source: buildSandboxModule(input.code, 0, "", input.mode, "run"),
+      source: buildSandboxModule(
+        input.code,
+        0,
+        "",
+        input.mode,
+        "run",
+        input.maxStdoutChars,
+      ),
       hostFunctions,
-      limits: { timeoutMs: input.timeoutMs },
+      limits: {
+        timeoutMs: input.timeoutMs,
+        ...(input.maxStdoutChars > RUN_MAX_CONSOLE_OUTPUT_BYTES
+          ? {
+              maxResultBytes:
+                RUN_JSON_MAX_BYTES_PER_CHAR *
+                  (input.maxStdoutChars + RUN_MAX_CONSOLE_OUTPUT_BYTES) +
+                RUN_RESULT_ENVELOPE_BYTES,
+            }
+          : {}),
+      },
     });
 
     if (result.status !== "completed") {
@@ -993,7 +1101,11 @@ async function executeRunSandboxCode(input: {
       };
     }
 
-    const value = result.value as { stdout?: unknown; stderr?: unknown };
+    const value = result.value as {
+      stdout?: unknown;
+      stderr?: unknown;
+      stdoutTruncated?: unknown;
+    };
     if (typeof value?.stdout !== "string" || typeof value.stderr !== "string") {
       return {
         stdout: "",
@@ -1009,12 +1121,13 @@ async function executeRunSandboxCode(input: {
       exitCode: 0,
       timedOut: false,
       bridgeToolsUsed: input.bridge.getUsedTools(),
+      ...(value.stdoutTruncated === true ? { stdoutTruncated: true } : {}),
     };
   } catch (error) {
     const timedOut = RunError.isInstance(error) && error.code === "RUN_TIMEOUT";
     return {
       stdout: "",
-      stderr: formatRunError(error),
+      stderr: formatRunError(RunError, error),
       exitCode: 1,
       timedOut,
       bridgeToolsUsed: input.bridge.getUsedTools(),
@@ -1022,8 +1135,8 @@ async function executeRunSandboxCode(input: {
   }
 }
 
-function formatRunError(error: unknown): string {
-  if (RunError.isInstance(error)) return `${error.code}: ${error.message}`;
+function formatRunError(runError: typeof RunError, error: unknown): string {
+  if (runError.isInstance(error)) return `${error.code}: ${error.message}`;
   return error instanceof Error ? error.message : String(error);
 }
 
@@ -1178,6 +1291,7 @@ function buildSandboxModule(
   bridgeToken: string,
   mode: SandboxCodeMode = "run-code",
   evaluator: SandboxCodeEvaluator = "node",
+  maxStdoutChars: number = RUN_MAX_CONSOLE_OUTPUT_BYTES,
 ): string {
   const orchestrationHelpers =
     mode === "tool-orchestration"
@@ -1294,7 +1408,7 @@ async function _bridgeCall(tool, args) {
       ? `
 let __runStdout = "";
 let __runStderr = "";
-let __runOutputTruncated = false;
+let __runStdoutTruncated = false;
 function __runFormat(value) {
   if (typeof value === "string") return value;
   if (typeof value === "undefined") return "undefined";
@@ -1309,15 +1423,13 @@ function __runFormat(value) {
 function __runWrite(stream, args) {
   const text = args.map(__runFormat).join(" ") + "\\n";
   const current = stream === "stderr" ? __runStderr : __runStdout;
-  const remaining = ${RUN_MAX_CONSOLE_OUTPUT_BYTES} - current.length;
-  if (remaining <= 0) {
-    __runOutputTruncated = true;
-    return;
-  }
-  const next = text.slice(0, remaining);
+  const limit = stream === "stderr" ? ${RUN_MAX_CONSOLE_OUTPUT_BYTES} : ${maxStdoutChars};
+  const next = text.slice(0, Math.max(0, limit - current.length));
   if (stream === "stderr") __runStderr += next;
   else __runStdout += next;
-  if (next.length < text.length) __runOutputTruncated = true;
+  if (next.length < text.length && stream !== "stderr") {
+    __runStdoutTruncated = true;
+  }
 }
 const __runConsole = Object.freeze({
   log: (...args) => __runWrite("stdout", args),
@@ -1336,7 +1448,11 @@ globalThis.console = __runConsole;
 await (async () => {
 ${userCode}
 })();
-return { stdout: __runStdout, stderr: __runStderr };
+return {
+  stdout: __runStdout,
+  stderr: __runStderr,
+  stdoutTruncated: __runStdoutTruncated,
+};
 `
       : `
 // Run user code

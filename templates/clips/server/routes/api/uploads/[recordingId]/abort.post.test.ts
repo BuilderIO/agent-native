@@ -1,8 +1,10 @@
+import type { H3Event } from "h3";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockWriteAppState = vi.hoisted(() => vi.fn());
 const mockReadAppState = vi.hoisted(() => vi.fn());
 const mockCompareAndSetManyAppState = vi.hoisted(() => vi.fn());
+const mockCompareAndSetAppState = vi.hoisted(() => vi.fn());
 const mockTrack = vi.hoisted(() => vi.fn());
 const mockDeleteRecordingChunks = vi.hoisted(() => vi.fn());
 const mockGetRouterParam = vi.hoisted(() => vi.fn());
@@ -14,8 +16,10 @@ const mockDeleteResumableSession = vi.hoisted(() => vi.fn());
 const mockGetResumableSession = vi.hoisted(() => vi.fn());
 const mockAbortSession = vi.hoisted(() => vi.fn());
 const mockResolveResumableUploadProvider = vi.hoisted(() => vi.fn());
+const mockReconcileMeetingOnRecordingFailed = vi.hoisted(() => vi.fn());
 const mockDeleteStoredMediaUrl = vi.hoisted(() => vi.fn());
 const mockReleaseHostedClipRecording = vi.hoisted(() => vi.fn());
+const mockDiscardTrackUploads = vi.hoisted(() => vi.fn());
 const mockUpdateSets = vi.hoisted(() => [] as Record<string, unknown>[]);
 const mockEqCalls = vi.hoisted(() => [] as unknown[][]);
 const mockUpdateRows = vi.hoisted(() => ({
@@ -49,6 +53,8 @@ const mockDb = vi.hoisted(() => ({
 }));
 
 vi.mock("@agent-native/core/application-state", () => ({
+  compareAndSetAppState: (...args: unknown[]) =>
+    mockCompareAndSetAppState(...args),
   compareAndSetManyAppState: (...args: unknown[]) =>
     mockCompareAndSetManyAppState(...args),
   readAppState: (...args: unknown[]) => mockReadAppState(...args),
@@ -111,6 +117,10 @@ vi.mock("../../../../lib/recordings.js", () => ({
     mockGetEventOwnerContext(...args),
   ownerEmailMatches: (...args: unknown[]) => mockOwnerEmailMatches(...args),
 }));
+vi.mock("../../../../lib/reconcile-meeting-on-finalize.js", () => ({
+  reconcileMeetingOnRecordingFailed: (...args: unknown[]) =>
+    mockReconcileMeetingOnRecordingFailed(...args),
+}));
 
 vi.mock("../../../../lib/upload-lease.js", () => ({
   isParkedForStorage: (row: {
@@ -130,12 +140,16 @@ vi.mock("../../../../lib/resumable-session.js", () => ({
   getResumableSession: (...args: unknown[]) => mockGetResumableSession(...args),
 }));
 
+vi.mock("../../../../lib/recording-tracks.js", () => ({
+  discardTrackUploads: (...args: unknown[]) => mockDiscardTrackUploads(...args),
+}));
+
 vi.mock("../../../../lib/resumable-upload-provider.js", () => ({
   resolveResumableUploadProvider: (...args: unknown[]) =>
     mockResolveResumableUploadProvider(...args),
 }));
 
-import handler from "./abort.post";
+import handler, { handleAbortRecordingUpload } from "./abort.post";
 
 describe("/api/uploads/:recordingId/abort route", () => {
   beforeEach(() => {
@@ -162,11 +176,13 @@ describe("/api/uploads/:recordingId/abort route", () => {
     mockOwnerEmailMatches.mockReturnValue("owner-match");
     mockDeleteRecordingChunks.mockResolvedValue(2);
     mockCompareAndSetManyAppState.mockResolvedValue(true);
+    mockCompareAndSetAppState.mockResolvedValue(true);
     mockDeleteResumableSession.mockResolvedValue(undefined);
     mockGetResumableSession.mockResolvedValue(null);
     mockAbortSession.mockResolvedValue(undefined);
     mockDeleteStoredMediaUrl.mockResolvedValue(false);
     mockReleaseHostedClipRecording.mockResolvedValue({ ok: true });
+    mockDiscardTrackUploads.mockResolvedValue([]);
     mockResolveResumableUploadProvider.mockResolvedValue({
       resumable: { abortSession: mockAbortSession },
     });
@@ -196,6 +212,7 @@ describe("/api/uploads/:recordingId/abort route", () => {
 
     expect(mockDeleteRecordingChunks).not.toHaveBeenCalled();
     expect(mockDeleteResumableSession).not.toHaveBeenCalled();
+    expect(mockDiscardTrackUploads).not.toHaveBeenCalled();
     expect(mockCompareAndSetManyAppState).toHaveBeenCalledWith([
       expect.objectContaining({
         key: "recording-upload-rec-1",
@@ -219,6 +236,12 @@ describe("/api/uploads/:recordingId/abort route", () => {
             "Upload was stored-but-unservable: media URL timed out",
         }),
       ]),
+    );
+    expect(mockReconcileMeetingOnRecordingFailed).toHaveBeenCalledWith(
+      expect.objectContaining({
+        recordingId: "rec-1",
+        ownerEmail: "owner@example.com",
+      }),
     );
   });
 
@@ -573,6 +596,39 @@ describe("/api/uploads/:recordingId/abort route", () => {
     expect(JSON.stringify(mockUpdateSets)).not.toContain("<!DOCTYPE html>");
   });
 
+  it("reports the stage a take was abandoned in", async () => {
+    mockReadBody.mockResolvedValue({
+      reason: "The recorder page closed before the recording finished saving.",
+      failureCode: "recording_interrupted",
+      recorderStage: "pickingSources",
+    });
+
+    await handler({} as Parameters<typeof handler>[0]);
+
+    expect(mockTrack).toHaveBeenCalledTimes(1);
+    expect(mockTrack).toHaveBeenCalledWith(
+      "recording_failed",
+      expect.objectContaining({
+        failure_code: "recording_interrupted",
+        recorder_stage: "pickingSources",
+      }),
+      { userId: "owner@example.com" },
+    );
+  });
+
+  it("leaves out a stage it cannot read", async () => {
+    mockReadBody.mockResolvedValue({
+      failureCode: "recording_interrupted",
+      recorderStage: "tab-closed",
+    });
+
+    await handler({} as Parameters<typeof handler>[0]);
+
+    const props = mockTrack.mock.calls[0]?.[1] as Record<string, unknown>;
+    expect(props.failure_code).toBe("recording_interrupted");
+    expect(props).not.toHaveProperty("recorder_stage");
+  });
+
   it("keeps HTML responses classified when the abort payload has no useful code", async () => {
     mockReadBody.mockResolvedValue({
       reason: "Upload failed: <!DOCTYPE html><html>",
@@ -716,6 +772,289 @@ describe("/api/uploads/:recordingId/abort route", () => {
     expect(mockReleaseHostedClipRecording).toHaveBeenCalledWith(
       expect.objectContaining({ recordingId: "rec-1" }),
     );
+  });
+
+  it("cancels the recording's separate track uploads too", async () => {
+    mockSelectRows.rows = [
+      {
+        id: "rec-1",
+        status: "uploading",
+        videoUrl: null,
+        failureReason: null,
+        storageMode: "hosted",
+      },
+    ];
+    mockReadBody.mockResolvedValue({ reason: "Cancelled" });
+
+    await handler({} as H3Event);
+
+    expect(mockDiscardTrackUploads).toHaveBeenCalledWith({
+      id: "rec-1",
+      ownerEmail: "owner@example.com",
+      storageMode: "hosted",
+    });
+    expect(mockReleaseHostedClipRecording).toHaveBeenCalled();
+  });
+
+  it.each([
+    [
+      "storage didn't confirm",
+      () =>
+        mockDiscardTrackUploads.mockResolvedValue([
+          "unfinished screen track upload of rec-1",
+        ]),
+    ],
+    [
+      "the uploads couldn't be read",
+      () =>
+        mockDiscardTrackUploads.mockRejectedValue(
+          new Error("app state unavailable"),
+        ),
+    ],
+  ])(
+    "keeps the hosted reservation while a track upload is left because %s",
+    async (_why, arrange) => {
+      mockSelectRows.rows = [
+        {
+          id: "rec-1",
+          status: "uploading",
+          videoUrl: null,
+          failureReason: null,
+          storageMode: "hosted",
+        },
+      ];
+      mockReadBody.mockResolvedValue({ reason: "Cancelled" });
+      arrange();
+      const warn = vi
+        .spyOn(console, "warn")
+        .mockImplementation(() => undefined);
+      vi.spyOn(console, "error").mockImplementation(() => undefined);
+
+      await expect(handler({} as H3Event)).resolves.toMatchObject({
+        ok: true,
+      });
+
+      expect(mockReleaseHostedClipRecording).not.toHaveBeenCalled();
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining("[abort] not cancelled:"),
+      );
+    },
+  );
+
+  it("takes the request from a caller that read it, and releases the hosted clip", async () => {
+    mockSelectRows.rows = [
+      {
+        id: "rec-1",
+        status: "uploading",
+        videoUrl: null,
+        failureReason: null,
+        uploadAttemptId: "attempt-1",
+        uploadGenerationId: "generation-1",
+        storageMode: "hosted",
+      },
+    ];
+    mockReadAppState.mockResolvedValue({
+      recordingId: "rec-1",
+      status: "uploading",
+      uploadAttemptId: "attempt-1",
+      uploadGenerationId: "generation-1",
+    });
+    mockGetResumableSession.mockResolvedValue({
+      providerId: "clips-hosted",
+      sessionId: "upload-example",
+      meta: { objectKey: "clips/rec-1.webm" },
+      bytesUploaded: 123,
+    });
+
+    await expect(
+      handleAbortRecordingUpload({} as H3Event, {
+        recordingId: "rec-1",
+        ownerEmail: "owner@example.com",
+        orgId: "org-1",
+        authUserId: "user-1",
+        body: {
+          failureCode: "upload_aborted",
+          reason: "The Content page gave up this upload.",
+          attemptId: "attempt-1",
+          uploadGenerationId: "generation-1",
+        },
+      }),
+    ).resolves.toMatchObject({ ok: true, recordingId: "rec-1" });
+
+    expect(mockReadBody).not.toHaveBeenCalled();
+    expect(mockGetEventOwnerContext).not.toHaveBeenCalled();
+    expect(mockUpdateSets).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          status: "failed",
+          failureCode: "upload_aborted",
+          failureReason: "The Content page gave up this upload.",
+        }),
+      ]),
+    );
+    expect(mockReleaseHostedClipRecording).toHaveBeenCalledWith(
+      expect.objectContaining({ recordingId: "rec-1" }),
+    );
+  });
+
+  describe("for Content's cancel, which changes only an upload still uploading", () => {
+    const uploading = {
+      id: "rec-1",
+      status: "uploading",
+      videoUrl: null,
+      failureReason: null,
+      failureCode: null,
+      uploadAttemptId: "attempt-1",
+      uploadGenerationId: "generation-1",
+    };
+    const uploadState = {
+      recordingId: "rec-1",
+      status: "uploading",
+      uploadAttemptId: "attempt-1",
+      uploadGenerationId: "generation-1",
+    };
+    // What a final chunk holds from before it takes the bytes until it has
+    // recorded where the upload went.
+    const claim = {
+      claimId: "claim-1",
+      claimedAt: new Date().toISOString(),
+    };
+    const claimKey = "recording-upload-final-chunk-rec-1";
+
+    function contentCancel() {
+      return handleAbortRecordingUpload({} as H3Event, {
+        recordingId: "rec-1",
+        ownerEmail: "owner@example.com",
+        orgId: "org-1",
+        onlyWhileUploading: true,
+        body: {
+          failureCode: "upload_aborted",
+          reason: "The Content page gave up this upload.",
+          attemptId: "attempt-1",
+          uploadGenerationId: "generation-1",
+        },
+      });
+    }
+
+    /** Each read takes the next value, and the last one stays. */
+    function readStates(
+      states: Array<Record<string, unknown>>,
+      claims: Array<Record<string, unknown> | null> = [null],
+    ) {
+      const next = <T>(values: T[]) =>
+        values.length > 1 ? values.shift() : values[0];
+      mockReadAppState.mockImplementation(async (key: string) =>
+        key === "recording-media-verification-rec-1"
+          ? null
+          : key === claimKey
+            ? (next(claims) ?? null)
+            : next(states),
+      );
+    }
+
+    it("changes nothing while a final chunk holds the upload", async () => {
+      mockSelectRows.rows = [uploading];
+      readStates([uploadState], [claim]);
+
+      await expect(contentCancel()).resolves.toEqual({
+        ok: true,
+        recordingId: "rec-1",
+        phase: "finishing",
+        chunksCleared: 0,
+      });
+
+      expect(mockCompareAndSetAppState).not.toHaveBeenCalled();
+      expect(mockCompareAndSetManyAppState).not.toHaveBeenCalled();
+      expect(mockDb.update).not.toHaveBeenCalled();
+      expect(mockDeleteRecordingChunks).not.toHaveBeenCalled();
+    });
+
+    it("changes nothing once a final chunk claims the upload between the cancel's read and its own claim", async () => {
+      mockSelectRows.rows = [uploading];
+      readStates(
+        [uploadState, { ...uploadState, finalChunkClaimedAt: claim.claimedAt }],
+        [null, claim],
+      );
+      mockCompareAndSetManyAppState.mockResolvedValueOnce(false);
+
+      await expect(contentCancel()).resolves.toEqual({
+        ok: true,
+        recordingId: "rec-1",
+        phase: "finishing",
+        chunksCleared: 0,
+      });
+
+      expect(mockCompareAndSetManyAppState).toHaveBeenCalledTimes(1);
+      expect(mockDb.update).not.toHaveBeenCalled();
+    });
+
+    it("cancels an upload whose final chunk claim is older than the chunk's longest run", async () => {
+      mockSelectRows.rows = [uploading];
+      readStates(
+        [{ ...uploadState, finalChunkClaimedAt: "2026-10-24T00:00:00.000Z" }],
+        [{ claimId: "claim-1", claimedAt: "2026-10-24T00:00:00.000Z" }],
+      );
+
+      await expect(contentCancel()).resolves.toMatchObject({
+        ok: true,
+        recordingId: "rec-1",
+        chunksCleared: 2,
+      });
+
+      expect(mockUpdateSets).toEqual(
+        expect.arrayContaining([expect.objectContaining({ status: "failed" })]),
+      );
+    });
+
+    it("cancels an upload whose final chunk failed, whatever its state said meanwhile", async () => {
+      mockSelectRows.rows = [uploading];
+      readStates([{ ...uploadState, status: "processing" }]);
+
+      await expect(contentCancel()).resolves.toMatchObject({
+        ok: true,
+        recordingId: "rec-1",
+        chunksCleared: 2,
+      });
+
+      expect(mockUpdateSets).toEqual(
+        expect.arrayContaining([expect.objectContaining({ status: "failed" })]),
+      );
+    });
+
+    it("leaves a recording that finalization moved on before verification starts", async () => {
+      mockSelectRows.rows = [{ ...uploading, status: "processing" }];
+      readStates([uploadState]);
+
+      await expect(contentCancel()).resolves.toEqual({
+        ok: true,
+        recordingId: "rec-1",
+        phase: "finished",
+        chunksCleared: 0,
+      });
+
+      expect(mockCompareAndSetManyAppState).not.toHaveBeenCalled();
+      expect(mockDb.update).not.toHaveBeenCalled();
+    });
+
+    it("still cancels while the final chunk isn't in", async () => {
+      mockSelectRows.rows = [uploading];
+      readStates([uploadState]);
+
+      await expect(contentCancel()).resolves.toMatchObject({
+        ok: true,
+        recordingId: "rec-1",
+      });
+
+      expect(mockEqCalls).toContainEqual(["recordings.status", "uploading"]);
+      expect(mockUpdateSets).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            status: "failed",
+            failureCode: "upload_aborted",
+          }),
+        ]),
+      );
+    });
   });
 
   it("aborts provider storage before deleting a resumable session", async () => {

@@ -26,6 +26,7 @@ import type {
   A2AHandlerResult,
   A2ASourceContext,
   A2ASourceContextReference,
+  FilePart,
   Task,
 } from "../a2a/types.js";
 import {
@@ -33,7 +34,7 @@ import {
   isLlmCredentialError,
 } from "../agent/engine/credential-errors.js";
 import type { ActionRunContext } from "../agent/production-agent.js";
-import type { ActionTool } from "../agent/types.js";
+import type { A2APeerApproval, ActionTool } from "../agent/types.js";
 import { A2A_CONTINUATION_QUEUED_MARKER } from "../integrations/a2a-continuation-marker.js";
 import { trackingIdentityProperties } from "../observability/tracking-identity.js";
 import { getOrgDomain, getOrgA2ASecret } from "../org/context.js";
@@ -141,12 +142,15 @@ function terminalTaskError(value: unknown): {
   responseText?: string;
   errorCode?: string;
   connectionProvider?: string;
+  approval?: A2APeerApproval;
 } | null {
   if (!value || typeof value !== "object") return null;
   const candidate = value as Record<string, unknown>;
   if (candidate.name !== "A2ATaskTerminalError") return null;
   const connectionProvider = connectionRequestProvider(candidate.task);
+  const approval = peerApprovalRequest(candidate.task);
   return {
+    ...(approval ? { approval } : {}),
     state: stringifyValue(candidate.state ?? "failed"),
     ...(typeof candidate.taskId === "string"
       ? { taskId: candidate.taskId }
@@ -175,12 +179,16 @@ function recordChildTaskFailure(
   agentName: string,
   terminal: { state: string; errorCode?: string },
   detail: string,
+  agentUrl?: string,
 ): { permanentText?: string; terminalCode: string } {
   const cause =
     terminal.errorCode === "permanent_precondition"
       ? `The ${agentName} agent could not complete this delegated request because one of its actions hit a permanent precondition.`
       : isLlmCredentialError(undefined, terminal.errorCode)
-        ? formatLlmCredentialErrorMessage({ agentName })
+        ? formatLlmCredentialErrorMessage({
+            agentName,
+            connectUrl: peerOrigin(agentUrl),
+          })
         : undefined;
   const permanentText = cause
     ? `${cause} Do not call ${agentName} again this turn; continue with other sources.` +
@@ -223,6 +231,48 @@ function connectionRequestProvider(task: unknown): string | undefined {
   const provider =
     typeof request.provider === "string" ? request.provider.trim() : "";
   return provider && provider.length <= 120 ? provider : undefined;
+}
+
+// The receiver's agent-chat plugin sets this when one of its actions waits for
+// a person to approve it in that app.
+function peerApprovalRequest(task: unknown): A2APeerApproval | undefined {
+  const request = (task as Partial<Task> | undefined)?.status?.message?.metadata
+    ?.agentNativeApproval as Partial<A2APeerApproval> | undefined;
+  if (!request || typeof request !== "object") return undefined;
+  const id = typeof request.id === "string" ? request.id.trim() : "";
+  const tool = typeof request.tool === "string" ? request.tool.trim() : "";
+  const url = typeof request.url === "string" ? request.url.trim() : "";
+  if (!id || id.length > 200 || !tool || tool.length > 200) return undefined;
+  if (!url || url.length > 2_048) return undefined;
+  return { id, tool, url };
+}
+
+// The chat links the person straight to this page, so it must be the peer's
+// own approval page for this approval, on the peer's origin.
+function approvalOnPeerOrigin(
+  approval: A2APeerApproval | undefined,
+  agentUrl: string,
+): A2APeerApproval | undefined {
+  if (!approval) return undefined;
+  let peer: URL;
+  let page: URL;
+  try {
+    peer = new URL(agentUrl);
+    page = new URL(approval.url, peer);
+  } catch {
+    // coercion-ok: an unparseable approval URL gets no card; the text still names it.
+    return undefined;
+  }
+  if (
+    (page.protocol !== "https:" && page.protocol !== "http:") ||
+    page.origin !== peer.origin ||
+    page.username ||
+    page.password ||
+    !page.pathname.endsWith(`/a2a/approvals/${encodeURIComponent(approval.id)}`)
+  ) {
+    return undefined;
+  }
+  return { ...approval, url: page.href };
 }
 
 // A connection is made by the user in the peer app; the model can neither
@@ -287,12 +337,13 @@ class A2AInvocationError extends Error {
  */
 function unresolvableAgentTargetError(
   requestedAgent: string,
-  available: Array<{ id: string; name: string }>,
+  available: Array<{ id: string; name: string; aliases?: string[] }>,
   callerApp: string | undefined,
   correlation: A2ACorrelationMetadata,
   mode: A2AInvocationMode,
 ): A2AInvocationError {
   const connected = available.map((a) => a.id).join(", ");
+  const suggestions = suggestAgentTargets(requestedAgent, available);
   console.error(
     `[call-agent] Unresolvable delegation target "${requestedAgent}" from ${
       callerApp || "unknown"
@@ -311,16 +362,79 @@ function unresolvableAgentTargetError(
   return new A2AInvocationError(
     `No connected agent matches "${requestedAgent}". This is a target-resolution failure, ` +
       "not an outage: do not describe the app as unavailable, down, or temporarily broken. " +
-      `Connected agents: ${connected || "(none)"}. ` +
-      `Retry with one of those exact ids, or tell the user that "${requestedAgent}" is not connected to this workspace.`,
+      (suggestions.length > 0
+        ? `Possible matches: ${suggestions.join(", ")}. Retry with one of those exact ids, or tell the user that "${requestedAgent}" is not connected to this workspace.`
+        : `No close matches were found. Tell the user that "${requestedAgent}" is not connected to this workspace.`),
     { errorCode: "agent_not_found" },
   );
+}
+
+function normalizeAgentSuggestion(value: string): string {
+  return value
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+}
+
+function agentNameDistance(left: string, right: string): number {
+  const previous = Array.from(
+    { length: right.length + 1 },
+    (_, index) => index,
+  );
+  for (let i = 1; i <= left.length; i++) {
+    let diagonal = previous[0]!;
+    previous[0] = i;
+    for (let j = 1; j <= right.length; j++) {
+      const above = previous[j]!;
+      previous[j] = Math.min(
+        previous[j]! + 1,
+        previous[j - 1]! + 1,
+        diagonal + (left[i - 1] === right[j - 1] ? 0 : 1),
+      );
+      diagonal = above;
+    }
+  }
+  return previous[right.length]!;
+}
+
+function suggestAgentTargets(
+  requestedAgent: string,
+  available: Array<{ id: string; name: string; aliases?: string[] }>,
+): string[] {
+  const requested = normalizeAgentSuggestion(requestedAgent);
+  if (!requested) return [];
+  return available
+    .map((agent) => {
+      const labels = [agent.id, agent.name, ...(agent.aliases ?? [])]
+        .map(normalizeAgentSuggestion)
+        .filter(Boolean);
+      const distance = Math.min(
+        ...labels.map((label) =>
+          label.includes(requested) || requested.includes(label)
+            ? 0
+            : agentNameDistance(requested, label),
+        ),
+      );
+      return { id: agent.id, distance };
+    })
+    .filter(
+      ({ distance }) =>
+        distance <= Math.max(2, Math.floor(requested.length / 3)),
+    )
+    .sort(
+      (left, right) =>
+        left.distance - right.distance || left.id.localeCompare(right.id),
+    )
+    .slice(0, 3)
+    .map(({ id }) => id);
 }
 
 function buildMessageIdempotencyKey(
   originatingTurnId: string | undefined,
   target: string,
   exactMessage: string,
+  files: FilePart["file"][],
 ): string | undefined {
   if (!originatingTurnId) return undefined;
   const digest = createHash("sha256")
@@ -329,6 +443,8 @@ function buildMessageIdempotencyKey(
         originatingTurnId,
         target,
         message: exactMessage,
+        // A retry that adds attachments is a different request, not a duplicate.
+        ...(files.length > 0 ? { files } : {}),
       }),
     )
     .digest("hex");
@@ -441,12 +557,29 @@ function integrationSourceContextHint(
   );
 }
 
+function peerOrigin(agentUrl: string | undefined): string | undefined {
+  if (!agentUrl) return undefined;
+  try {
+    const url = new URL(agentUrl);
+    return url.protocol === "https:" || url.protocol === "http:"
+      ? url.origin
+      : undefined;
+  } catch {
+    // coercion-ok: no link is better than a wrong one; the message still names the app.
+    return undefined;
+  }
+}
+
 function formatDownstreamLlmCredentialFailure(
   agentName: string,
   value: unknown,
+  agentUrl?: string,
 ): string | null {
   return isLlmCredentialError(value)
-    ? formatLlmCredentialErrorMessage({ agentName })
+    ? formatLlmCredentialErrorMessage({
+        agentName,
+        connectUrl: peerOrigin(agentUrl),
+      })
     : null;
 }
 
@@ -458,12 +591,18 @@ function remoteAgentAuthFailure(
 ): { message: string; errorCode: string } | null {
   if (value instanceof RemoteAgentCredentialRejectedError) {
     if (!hostedAuthConfigured) {
-      if (callerWorkspace?.orgId && !callerWorkspace.orgDomain?.trim()) {
+      // With A2A_SECRET set, a domainless workspace still sends the user's
+      // personal identity, so a rejection there is an ordinary auth failure.
+      if (
+        callerWorkspace?.orgId &&
+        !callerWorkspace.orgDomain?.trim() &&
+        !getGlobalA2ASecret()
+      ) {
         return {
           message:
             `Error: The ${agentName} agent rejected the A2A request (HTTP ${value.statusCode}). ` +
-            "This workspace has no domain configured, so the caller could not send a workspace-scoped identity. " +
-            "Set the workspace domain or configure explicit credentials for this agent, then retry.",
+            "This workspace has no domain configured and this app has no A2A_SECRET, so the caller could not send a verified identity. " +
+            "Set the same A2A_SECRET on both apps, set the workspace domain, or configure explicit credentials for this agent, then retry.",
           errorCode: "a2a_caller_org_domain_missing",
         };
       }
@@ -494,6 +633,17 @@ function ordinaryPeerAuthFailure(
   agentName: string,
   statusCode: 401 | 403,
 ): { message: string; errorCode: string } {
+  if (getIntegrationRequestContext()?.principalType === "service") {
+    return {
+      message:
+        `Error: The ${agentName} agent refused this request (HTTP ${statusCode}). ` +
+        "It ran as the workspace's shared integration account, not as the person who asked, " +
+        `so ${agentName} may not let it see what they can see. ` +
+        `Tell the user plainly that you can't reach this in ${agentName} from here, and why. ` +
+        "Don't ask them to reconnect anything.",
+      errorCode: "a2a_auth_rejected",
+    };
+  }
   return {
     message:
       `Error: The ${agentName} agent rejected the caller's A2A authentication (HTTP ${statusCode}). ` +
@@ -542,6 +692,34 @@ function parseManagedAgentConfirmations(
     });
   }
   return { confirmations };
+}
+
+export function parseCallAgentAttachments(
+  value: unknown,
+): { files: FilePart["file"][] } | { error: string } {
+  if (value === undefined) return { files: [] };
+  if (!Array.isArray(value)) {
+    return { error: "attachments must be an array of { url, name } objects." };
+  }
+  const files: FilePart["file"][] = [];
+  for (const item of value) {
+    const candidate =
+      item && typeof item === "object" && !Array.isArray(item)
+        ? (item as Record<string, unknown>)
+        : {};
+    const uri = stringifyValue(candidate.url).trim();
+    const name = stringifyValue(candidate.name).trim();
+    const mimeType = stringifyValue(candidate.contentType ?? "").trim();
+    // The receiver fetches this URL itself, so only a public https URL can work.
+    if (!name || !URL.canParse(uri) || new URL(uri).protocol !== "https:") {
+      return {
+        error:
+          "Each attachment needs a name and the https url listed for the uploaded file. Inline data and local paths cannot be sent to another app.",
+      };
+    }
+    files.push({ uri, name, ...(mimeType ? { mimeType } : {}) });
+  }
+  return { files };
 }
 
 interface ManagedAgentRunResult {
@@ -706,7 +884,7 @@ function stringifyManagedAgentApprovalInput(
 export const tool: ActionTool = {
   description:
     "Ask a DIFFERENT, separately-deployed app's agent over A2A. ONLY use it when the user's requested outcome depends on data or a capability only that app can provide, or the user explicitly asks you to involve it; availability alone is not a reason. Use message by default so the receiving specialist interprets the objective with its own instructions, skills, connected sources, data dictionary, and tools. The receiver owns provider, schema, query, join, and SQL decisions. Use action + input only for an exact, explicitly known, bounded read whose complete input schema is already known. Never put a create, update, delete, send, save, publish, or any other side effect in action; omit action and send the objective as message instead; never expose or call a direct action to work around slow or unreliable delegation, and never guess receiver-owned query logic. NEVER use this to call your own app or perform actions you can do with your own tools. Using call-agent on yourself will fail and waste time. " +
-    'For brand-consistent generated media, the first-party Assets agent is available as agent="assets"; use it when another app needs generated heroes, diagrams, product shots, thumbnails, videos, or design imagery, unless the current app has its own generation action that already delegates there. ' +
+    'For generated media, use the current app\'s image-generation action or provider when it has one. Call Assets (agent="assets") only when the user explicitly requests its brand library, or the requested capability is exclusive to Assets and unavailable locally. Assets being available, convenient, or able to enrich imagery is not enough to delegate; keep edits and placement in the current app. ' +
     "IMPORTANT — handling the response: " +
     "(a) If it contains a URL or ID, copy it VERBATIM into your reply. Do not 'correct' or pluralize the path (e.g. /deck/ → /decks/), normalize casing, or change the slug — any edit breaks the link. " +
     '(b) If it does NOT contain a URL/ID and the user asked for one, say so explicitly (e.g. "the agent created the deck/image but didn\'t return a link — open the app directly to view it"). NEVER invent a URL, slug, or path — guessing produces broken links that look real. ' +
@@ -718,12 +896,26 @@ export const tool: ActionTool = {
       agent: {
         type: "string",
         description:
-          "Name or URL of a DIFFERENT deployed agent app (e.g. 'mail', 'calendar', 'analytics'). Must not be the current app's own name.",
+          "Exact id or name of a DIFFERENT connected agent app (e.g. 'mail', 'calendar', 'analytics'); URLs are not supported. Must not be the current app's own name.",
       },
       message: {
         type: "string",
         description:
           "The message/question to send when starting a new task. Omit when taskId is provided.",
+      },
+      attachments: {
+        type: "array",
+        description:
+          "Chat files to send: url, name, contentType exactly as in <chat-file-attachment> or <chat-image-attachment>.",
+        items: {
+          type: "object",
+          properties: {
+            url: { type: "string" },
+            name: { type: "string" },
+            contentType: { type: "string" },
+          },
+          required: ["url", "name"],
+        },
       },
       taskId: {
         type: "string",
@@ -788,6 +980,12 @@ export async function run(
   }
   if (action && (!input || typeof input !== "object" || Array.isArray(input))) {
     return "Error: --input must be an object when --action is provided";
+  }
+  const parsedFiles = parseCallAgentAttachments(args.attachments);
+  if ("error" in parsedFiles) return `Error: ${parsedFiles.error}`;
+  const files = parsedFiles.files;
+  if (files.length > 0 && !message) {
+    return "Error: --attachments must be sent with --message";
   }
 
   if (selfAppId && agentIdOrName.toLowerCase() === selfAppId.toLowerCase()) {
@@ -894,7 +1092,7 @@ export async function run(
   );
   const idempotencyKey =
     message && !taskId
-      ? buildMessageIdempotencyKey(context?.turnId, agent.url, message)
+      ? buildMessageIdempotencyKey(context?.turnId, agent.url, message, files)
       : undefined;
 
   if (agent.kind?.provider === "anthropic-managed-agents" && action) {
@@ -1024,37 +1222,19 @@ export async function run(
     if (context?.send) {
       const callerEmail = getRequestUserEmail();
 
-      const a2aMetadata: Record<string, unknown> = {};
-      if (callerEmail) a2aMetadata.userEmail = callerEmail;
-
       let callerOrgSecret: string | undefined;
       const orgId = getRequestOrgId();
       callerOrgId = orgId;
       if (orgId && !agent.auth) {
         callerOrgDomain = (await getOrgDomain(orgId)) ?? undefined;
-        if (callerOrgDomain) a2aMetadata.orgDomain = callerOrgDomain;
         callerOrgSecret = (await getOrgA2ASecret(orgId)) ?? undefined;
-      }
-
-      if (!agent.auth && process.env.NODE_ENV === "production" && callerEmail) {
-        try {
-          const { listOAuthAccountsByOwner } =
-            await import("../oauth-tokens/store.js");
-          const accounts = await listOAuthAccountsByOwner(
-            "google",
-            callerEmail,
-          );
-          const tokens = accounts[0]?.tokens;
-          if (tokens?.access_token) {
-            a2aMetadata.googleToken = tokens.access_token;
-          }
-        } catch {}
       }
 
       let responseText = "";
       let lastSentLength = 0;
       const agentCallId = randomUUID();
       let terminalStatus: "done" | "pending" | "error" = "done";
+      let pendingApproval: A2APeerApproval | undefined;
       const existingContinuationText = taskId
         ? null
         : await formatExistingIntegrationContinuationIfRetry(agent, message);
@@ -1064,11 +1244,14 @@ export async function run(
         return existingContinuationText;
       }
 
+      // A resume names its task from the start, so the chat can tell which
+      // paused task is running again before the call ends.
       context.send({
         type: "agent_call",
         agent: agent.name,
         status: "start",
         agentCallId,
+        ...(taskId ? { taskId } : {}),
       });
 
       const emitNewText = (newText: string) => {
@@ -1156,6 +1339,7 @@ export async function run(
           ...(taskId ? { taskId } : {}),
           onUpdate: onRemotePollUpdate,
           returnRecoverableArtifactsOnTimeout: false,
+          ...(files.length > 0 ? { files } : {}),
           ...(callTimeoutMs
             ? {
                 timeoutMs: callTimeoutMs,
@@ -1164,8 +1348,11 @@ export async function run(
             : {}),
         });
         responseText =
-          formatDownstreamLlmCredentialFailure(agent.name, responseText) ??
-          responseText;
+          formatDownstreamLlmCredentialFailure(
+            agent.name,
+            responseText,
+            agent.url,
+          ) ?? responseText;
         responseText = expandRelativeUrls(responseText, agent.url);
         if (responseText) emitNewText(responseText);
       } catch (pollErr: any) {
@@ -1214,6 +1401,10 @@ export async function run(
           );
           invocationTerminalCode = inputRequired.terminalCode;
           responseText = inputRequired.text;
+          // Without a taskId there is nothing to continue after approving.
+          pendingApproval = terminal.taskId
+            ? approvalOnPeerOrigin(terminal.approval, agent.url)
+            : undefined;
         } else if (terminalTaskError(pollErr)) {
           terminalStatus = "error";
           const terminal = terminalTaskError(pollErr)!;
@@ -1228,6 +1419,7 @@ export async function run(
             agent.name,
             terminal,
             detail,
+            agent.url,
           );
           invocationTerminalCode = childFailure.terminalCode;
           responseText =
@@ -1249,7 +1441,11 @@ export async function run(
           const reason = pollErr?.message ?? "unknown error";
           responseText =
             authFailure?.message ??
-            formatDownstreamLlmCredentialFailure(agent.name, pollErr) ??
+            formatDownstreamLlmCredentialFailure(
+              agent.name,
+              pollErr,
+              agent.url,
+            ) ??
             `Error: The ${agent.name} agent call failed. (${reason})`;
         }
       }
@@ -1281,6 +1477,9 @@ export async function run(
         durationMs: Date.now() - callStartedAt,
         ...(invocationTerminalCode
           ? { terminalCode: invocationTerminalCode }
+          : {}),
+        ...(terminalStatus === "pending" && pendingApproval
+          ? { approval: pendingApproval }
           : {}),
       });
 
@@ -1334,9 +1533,11 @@ export async function run(
       idempotencyKey,
       ...(taskId ? { taskId } : {}),
       returnRecoverableArtifactsOnTimeout: false,
+      ...(files.length > 0 ? { files } : {}),
     });
     const sanitized =
-      formatDownstreamLlmCredentialFailure(agent.name, response) ?? response;
+      formatDownstreamLlmCredentialFailure(agent.name, response, agent.url) ??
+      response;
     const expanded = expandRelativeUrls(sanitized, agent.url);
     if (!expanded) {
       invocationStatus = "error";
@@ -1388,6 +1589,7 @@ export async function run(
     const credentialMessage = formatDownstreamLlmCredentialFailure(
       agent.name,
       err,
+      agent.url,
     );
     if (credentialMessage) {
       // A typed credential failure returns here before the terminal branch
@@ -1401,6 +1603,7 @@ export async function run(
           agent.name,
           terminal,
           terminal.responseText ?? "",
+          agent.url,
         ).terminalCode;
       }
       return credentialMessage;
@@ -1414,6 +1617,7 @@ export async function run(
         agent.name,
         terminal,
         terminal.responseText ?? "",
+        agent.url,
       );
       invocationTerminalCode = childFailure.terminalCode;
       const detail = terminal.responseText
@@ -1499,8 +1703,8 @@ async function invokeReadOnlyAppAction(
     !getGlobalA2ASecret()
   ) {
     return (
-      `Error calling ${agent.name} action ${action}: this workspace has no domain configured, ` +
-      "so the request cannot include workspace-scoped A2A identity. Set the workspace domain or configure explicit credentials for this agent."
+      `Error calling ${agent.name} action ${action}: this workspace has no domain configured and this app has no A2A_SECRET, ` +
+      "so the request cannot include a verified A2A identity. Set the same A2A_SECRET on both apps, set the workspace domain, or configure explicit credentials for this agent."
     );
   }
 

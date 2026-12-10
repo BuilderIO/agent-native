@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
 
+import type { SqlPanel } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
-import type { SqlPanel } from "@/pages/adhoc/sql-dashboard/types";
 
 const ROWS = vi.hoisted(() => [
   { name: "Ada", count: 3 },
@@ -41,6 +41,7 @@ vi.mock("@/lib/sql-query", () => ({
 vi.mock("@agent-native/toolkit/app/extensions", () => ({
   EmbeddedExtension: () => null,
   ExtensionSlot: () => null,
+  isExtensionApiPath: () => false,
 }));
 
 vi.mock("@/pages/adhoc/sql-dashboard/ViewSqlPopover", () => ({
@@ -49,7 +50,7 @@ vi.mock("@/pages/adhoc/sql-dashboard/ViewSqlPopover", () => ({
 
 import { SqlChartCard } from "@/pages/adhoc/sql-dashboard/SqlChartCard";
 
-import { SqlChart } from "./SqlChart";
+import { SqlChart } from "./SqlChartQuery";
 
 const TABLE: SqlPanel = {
   id: "p",
@@ -88,6 +89,12 @@ describe("SqlChart table column widths", () => {
     const header = container.querySelector("th");
     if (!header) throw new Error("table header not rendered");
     return header;
+  }
+
+  // "name" is the table's first text column, so it takes the spare width and
+  // a width set on it is its minimum, never under 96px.
+  function nameWidth(): string {
+    return nameHeader().style.minWidth;
   }
 
   async function doubleClick(target: Element) {
@@ -204,6 +211,22 @@ describe("SqlChart table column widths", () => {
     ]);
   });
 
+  it("keeps resizable headers sticky", async () => {
+    await act(async () => {
+      root.render(
+        <SqlChart
+          panel={TABLE}
+          resultOverride={{ rows: ROWS }}
+          onSaveColumns={() => {}}
+        />,
+      );
+    });
+    expect(separators()).not.toHaveLength(0);
+    const classes = nameHeader().classList;
+    expect(classes.contains("sticky")).toBe(true);
+    expect(classes.contains("relative")).toBe(false);
+  });
+
   it("draws a viewer's own width over the saved one", async () => {
     await act(async () => {
       root.render(
@@ -215,7 +238,7 @@ describe("SqlChart table column widths", () => {
         />,
       );
     });
-    expect(nameHeader().style.width).toBe("260px");
+    expect(nameWidth()).toBe("260px");
   });
 
   it("lets a viewer size a dashboard table's columns but not rename, reorder, or format them", async () => {
@@ -231,9 +254,9 @@ describe("SqlChart table column widths", () => {
     const [handle] = separators();
     expect(handle?.title).toBe("dashboardMode.columnResizePersonal");
     await drag(handle!, 200);
-    expect(nameHeader().style.width).toBe("200px");
+    expect(nameWidth()).toBe("200px");
     await doubleClick(handle!);
-    expect(nameHeader().style.width).toBe("90px");
+    expect(nameWidth()).toBe("96px");
 
     expect(onSaveColumns).not.toHaveBeenCalled();
   });

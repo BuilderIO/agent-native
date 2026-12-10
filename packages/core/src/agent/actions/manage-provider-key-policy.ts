@@ -47,7 +47,10 @@ async function recordPolicyAudit(
       : input.restricted
         ? "Restricted personal API keys"
         : "Allowed personal API keys";
-  const { recordActionAudit } = await import("../../audit/record.js");
+  const [{ recordActionAudit }, { auditAttribution }] = await Promise.all([
+    import("../../audit/record.js"),
+    import("../../audit/attribution.js"),
+  ]);
   await recordActionAudit({
     config: {
       enabled: true,
@@ -62,18 +65,16 @@ async function recordPolicyAudit(
     args: { set: input.restricted },
     ctx: {
       actionName: ctx?.actionName ?? "manage-provider-key-policy",
-      caller: ctx?.caller,
       userEmail: input.email,
       orgId: input.orgId,
-      threadId: ctx?.threadId,
-      turnId: ctx?.turnId,
-      runId: ctx?.runId,
     },
+    attribution: auditAttribution(ctx),
     status: input.status,
   });
 }
 
 export default defineAction({
+  requiresSignedInBrowser: true,
   description:
     "Read or change the organization's \"Restrict personal API keys\" setting. While restricted, members (not owners or admins) can't use or save their own model provider keys (Anthropic, OpenAI, Gemini, OpenRouter, and the rest) or a personal Builder.io connection, so their chats use organization providers only. Nothing is deleted: turning it off makes their stored keys work again. Omit `set` to read the setting; owners and admins also get `affectedMembers` (each member and the providers that stop working for them). Pass `set` to change it; owners and admins only. Before turning it on, read it first and tell the user who is affected.",
   schema: z.object({
@@ -93,6 +94,12 @@ export default defineAction({
   },
   // Only real changes (and refused ones) are recorded, below.
   audit: { enabled: false },
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    openWorldHint: false,
+  },
+  mcpTool: false,
   run: async (args, ctx): Promise<ProviderKeyPolicyStatus> => {
     const email = ctx?.userEmail?.trim().toLowerCase();
     const orgId = ctx?.orgId?.trim();
@@ -138,7 +145,7 @@ export default defineAction({
       return {
         ...policy,
         canManage,
-        affectedMembers: await listPersonalProviderKeyHolders(orgId),
+        affectedMembers: await listPersonalProviderKeyHolders(orgId, email),
         changed,
       };
     }
@@ -148,7 +155,9 @@ export default defineAction({
       ...policy,
       canManage,
       ...(canManage
-        ? { affectedMembers: await listPersonalProviderKeyHolders(orgId) }
+        ? {
+            affectedMembers: await listPersonalProviderKeyHolders(orgId, email),
+          }
         : {}),
     };
   },

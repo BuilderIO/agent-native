@@ -17,6 +17,7 @@ const mocks = vi.hoisted(() => ({
   getClientFromAccount: vi.fn(),
   startWatch: vi.fn(),
   getDuePendingJobs: vi.fn(),
+  getNextScheduledJobDueAt: vi.fn(),
   markJobCancelled: vi.fn(),
   markJobDone: vi.fn(),
   markJobProcessing: vi.fn(),
@@ -30,6 +31,10 @@ const mocks = vi.hoisted(() => ({
   shouldResurfaceSnoozedThread: vi.fn(),
   getSnoozeThreadId: vi.fn(),
   getDb: vi.fn(),
+  runInboxRetention: vi.fn(),
+  readSetting: vi.fn(),
+  writeSetting: vi.fn(),
+  removeSetting: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/db", async (importOriginal) => {
@@ -43,6 +48,11 @@ vi.mock("@agent-native/core/db", async (importOriginal) => {
 });
 vi.mock("@agent-native/core/event-bus", () => ({
   registerEvent: mocks.registerEvent,
+}));
+vi.mock("@agent-native/core/settings", () => ({
+  readSetting: mocks.readSetting,
+  writeSetting: mocks.writeSetting,
+  removeSetting: mocks.removeSetting,
 }));
 vi.mock("@agent-native/core/oauth-tokens", () => ({
   getOAuthTokens: mocks.getOAuthTokens,
@@ -67,7 +77,11 @@ vi.mock("../lib/ai-filter-rule-undo.js", () => ({
 vi.mock("../lib/automation-engine.js", () => ({
   processAutomationsForAccount: mocks.processAutomationsForAccount,
 }));
+vi.mock("../lib/inbox-retention.js", () => ({
+  runInboxRetention: mocks.runInboxRetention,
+}));
 vi.mock("../lib/google-auth.js", () => ({
+  getConnectedAccountsWithErrors: vi.fn(),
   getClientFromAccount: mocks.getClientFromAccount,
   startWatch: mocks.startWatch,
 }));
@@ -77,6 +91,7 @@ vi.mock("../lib/inbox-store.js", async (importOriginal) => {
 });
 vi.mock("../lib/jobs.js", () => ({
   getDuePendingJobs: mocks.getDuePendingJobs,
+  getNextScheduledJobDueAt: mocks.getNextScheduledJobDueAt,
   getSnoozeThreadId: mocks.getSnoozeThreadId,
   markJobCancelled: mocks.markJobCancelled,
   markJobDone: mocks.markJobDone,
@@ -122,6 +137,12 @@ describe("Mail background job scheduling", () => {
       sweepHandlers.set(id, handler);
       return () => sweepHandlers.delete(id);
     }) as any);
+    mocks.readSetting.mockResolvedValue(null);
+    mocks.writeSetting.mockResolvedValue(undefined);
+    mocks.removeSetting.mockResolvedValue(true);
+    mocks.readSetting.mockResolvedValue(null);
+    mocks.writeSetting.mockResolvedValue(undefined);
+    mocks.removeSetting.mockResolvedValue(true);
     mocks.getOAuthTokens.mockResolvedValue({ access_token: "fake-token" });
     mocks.processMailAiFilterBackfills.mockResolvedValue(undefined);
     mocks.purgeExpiredMailAiFilterBackfills.mockResolvedValue(undefined);
@@ -154,6 +175,17 @@ describe("Mail background job scheduling", () => {
     expect(sweepHandlers.has("mail-ai-filter-backfills")).toBe(true);
     expect(sweepHandlers.has("mail-background-jobs")).toBe(true);
     expect(mocks.startIntervalJob).not.toHaveBeenCalled();
+  });
+
+  it("tells an idle deploy when the next snooze or send-later is due", async () => {
+    const plugin = await loadMailJobsPlugin();
+    plugin();
+
+    expect(mocks.registerRecurringSweepHandler).toHaveBeenCalledWith(
+      "mail-background-jobs",
+      expect.any(Function),
+      { nextDueAt: mocks.getNextScheduledJobDueAt },
+    );
   });
 
   it("runs every durable step despite failures and reports one aggregate failure", async () => {
@@ -596,6 +628,74 @@ describe("Mail background job scheduling", () => {
         "COALESCE(mail_sync_accounts.status, 'idle') <> 'needs_reauth'",
       );
     }
+  });
+
+  it("retries a failed inbox retention pass after a short backoff, not the hourly interval", async () => {
+    const now = vi.spyOn(Date, "now").mockReturnValue(1_000_000);
+    mocks.runInboxRetention
+      .mockRejectedValueOnce(new Error("retention failed"))
+      .mockResolvedValue({ pairs: 0 });
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    const plugin = await loadMailJobsPlugin();
+    plugin();
+    const handler = sweepHandlers.get("mail-inbox-retention")!;
+    const context = { deadlineAt: 10_000_000 };
+
+    await expect(handler(context)).rejects.toThrow("retention failed");
+    now.mockReturnValue(1_000_000 + 60_000);
+    await handler(context);
+    expect(mocks.runInboxRetention).toHaveBeenCalledTimes(1);
+
+    now.mockReturnValue(1_000_000 + 6 * 60_000);
+    await handler(context);
+    expect(mocks.runInboxRetention).toHaveBeenCalledTimes(2);
+
+    now.mockReturnValue(1_000_000 + 30 * 60_000);
+    await handler(context);
+    expect(mocks.runInboxRetention).toHaveBeenCalledTimes(2);
+
+    now.mockReturnValue(1_000_000 + 70 * 60_000);
+    await handler(context);
+    expect(mocks.runInboxRetention).toHaveBeenCalledTimes(3);
+  });
+
+  it("resumes a deadline-cut retention pass at the next sweep without a failure backoff", async () => {
+    const now = vi.spyOn(Date, "now").mockReturnValue(1_000_000);
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    mocks.runInboxRetention
+      .mockResolvedValueOnce({ partial: true, resumeAfter: "owner:acct-7" })
+      .mockResolvedValueOnce({ partial: false, resumeAfter: null });
+    const plugin = await loadMailJobsPlugin();
+    plugin();
+    const handler = sweepHandlers.get("mail-inbox-retention")!;
+
+    await handler({ deadlineAt: 1_050_000 });
+
+    expect(mocks.runInboxRetention).toHaveBeenLastCalledWith(
+      expect.objectContaining({ deadlineAt: 1_050_000, after: undefined }),
+    );
+    expect(mocks.writeSetting).toHaveBeenCalledWith(
+      "mail-inbox-retention-cursor",
+      { after: "owner:acct-7" },
+    );
+
+    // The next sweep runs at once and continues after the stored account.
+    mocks.readSetting.mockResolvedValue({ after: "owner:acct-7" });
+    now.mockReturnValue(1_000_000 + 30_000);
+    await handler({ deadlineAt: 2_000_000 });
+
+    expect(mocks.runInboxRetention).toHaveBeenCalledTimes(2);
+    expect(mocks.runInboxRetention).toHaveBeenLastCalledWith(
+      expect.objectContaining({ after: "owner:acct-7" }),
+    );
+    expect(mocks.removeSetting).toHaveBeenCalledWith(
+      "mail-inbox-retention-cursor",
+    );
+
+    // A complete pass waits out the hourly interval.
+    now.mockReturnValue(1_000_000 + 40 * 60_000);
+    await handler({ deadlineAt: 900_000_000 });
+    expect(mocks.runInboxRetention).toHaveBeenCalledTimes(2);
   });
 
   it("caps the durable AI-filter backfill at the shared deadline and 45 seconds", async () => {

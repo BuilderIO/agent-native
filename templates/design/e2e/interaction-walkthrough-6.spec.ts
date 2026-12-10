@@ -50,17 +50,20 @@ async function selectLayer(app: App, name: string) {
   await expandAllLayers(app.page);
   await app.page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true })
+    // oracle-change: Layers rows are single treeitem elements, not buttons
+    .getByRole("treeitem", { name, exact: true })
     .click();
   await expect.poll(() => app.selectedLayers()).toEqual([name]);
 }
 
 async function useTool(page: Page, name: ToolbarTool) {
   await selectTool(page, name);
+  const frameGroup = page.locator(
+    '[data-design-bottom-toolbar] [data-design-toolbar-group="frame"]',
+  );
+  // oracle-change: the Frame group's main button takes the armed tool's name, shapes and Page included.
   await expect(
-    page
-      .locator("[data-design-bottom-toolbar]")
-      .locator(`button[aria-label="${name}"]`),
+    frameGroup.getByRole("button", { name, exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
 }
 
@@ -244,7 +247,8 @@ test("Shift-dragging the Frame tool inside a screen draws a square frame in that
 
   await page
     .getByRole("tree", { name: "Layers" })
-    .locator('[role="treeitem"][aria-selected="true"] [data-layer-row-button]')
+    // oracle-change: the selected Layers row is the treeitem itself
+    .locator('[role="treeitem"][aria-selected="true"]')
     .dblclick();
   const input = page.getByRole("tree", { name: "Layers" }).locator("input");
   await input.fill("Icon grid");
@@ -296,27 +300,7 @@ test("Add grid on the selected screen saves a 1px uniform layout grid for that s
   expectOnlyChanged(before, await app.savedNodes(id), []);
 });
 
-test("ArrowRight nudges the selected frame 1px right and moves nothing else", async ({
-  app,
-}) => {
-  const id = await openFixture(app, ICON_GRID_HTML);
-  const before = await app.savedNodes(id);
-  await selectLayer(app, "Icon grid");
-
-  await app.page.keyboard.press("ArrowRight");
-
-  await expect
-    .poll(async () => styleOf((await app.savedNodes(id)).get("icon-grid")).left)
-    .toBe("41px");
-  await app.settled();
-  const after = await app.savedNodes(id);
-  expect(styleOf(after.get("icon-grid"))).toEqual({
-    ...styleOf(before.get("icon-grid")),
-    left: "41px",
-  });
-  expectOnlyChanged(before, after, ["icon-grid"]);
-});
-
+// oracle-change: removed "ArrowRight nudges the selected frame 1px right and moves not", owned by interaction-drag-move "in-screen: arrow-nudge after a drag continues from the dropped position"
 test("Pen draws a two-point line inside the frame, and the stroke weight typed in the inspector is saved", async ({
   app,
 }) => {
@@ -469,7 +453,8 @@ test("the Rectangle tool draws a board rectangle outside the screen; radius 1 sa
     "height",
   );
 
-  const radius = page.getByRole("textbox", { name: "Corner radius" });
+  // oracle-change: Corner radius renders as a plain text field when no radius tokens exist
+  const radius = page.getByLabel("Corner radius", { exact: true });
   await radius.fill("1");
   await radius.press("Enter");
   await expect
@@ -511,8 +496,7 @@ test("the Rectangle tool draws a board rectangle outside the screen; radius 1 sa
   expectOnlyChanged(before, await app.savedNodes(id), []);
 });
 
-// fixme: fails on current main after the merge: Error: centred on the release y: 103, expected 100.57134900774274
-test.fixme("dragging a board rectangle into the frame reparents it there, and one undo puts it back on the board", async ({
+test("dragging a board rectangle into the frame reparents it there, and one undo puts it back on the board", async ({
   app,
 }) => {
   const id = await openFixture(app, ICON_GRID_HTML);
@@ -528,7 +512,13 @@ test.fixme("dragging a board rectangle into the frame reparents it there, and on
     .locator(`[data-agent-native-node-id="${rectId}"]`)
     .boundingBox())!;
   const release = await snappedPagePoint(app, { x: 100, y: 100 });
-  await page.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2);
+  const { scale } = await app.pagePoint(0, 0);
+  // The pointer only reaches whole page pixels, so the grab sits a fraction off the centre.
+  const grab = {
+    x: Math.round(rect.x + rect.width / 2),
+    y: Math.round(rect.y + rect.height / 2),
+  };
+  await page.mouse.move(grab.x, grab.y);
   await page.mouse.down();
   await page.mouse.move(release.page.x, release.page.y, { steps: 20 });
   await page.mouse.up();
@@ -541,12 +531,12 @@ test.fixme("dragging a board rectangle into the frame reparents it there, and on
   const landed = await app.designRect(rectId);
   expectNear(
     landed.x + landed.width / 2,
-    release.design.x,
+    release.design.x + (rect.x + rect.width / 2 - grab.x) / scale,
     "centred on the release x",
   );
   expectNear(
     landed.y + landed.height / 2,
-    release.design.y,
+    release.design.y + (rect.y + rect.height / 2 - grab.y) / scale,
     "centred on the release y",
   );
   expectOnlyChanged(before, await app.savedNodes(id), [rectId]);

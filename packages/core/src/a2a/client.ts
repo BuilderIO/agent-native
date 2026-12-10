@@ -12,7 +12,19 @@ import {
   SYNTHETIC_TRAFFIC_HEADER,
 } from "../shared/test-traffic.js";
 import { canonicalA2AAudience } from "./audience.js";
+import {
+  A2A_CALL_REFUSED_KIND,
+  A2ACallRefusedError,
+  collectOutgoingA2AActionCallParams,
+  hasA2AActionCallHooks,
+  type A2AActionCallTarget,
+} from "./call-hooks.js";
+import {
+  A2A_CHANNEL_REQUESTER_CLAIM,
+  channelRequesterForOutgoingToken,
+} from "./channel-requester.js";
 import { sanitizeA2ACorrelationMetadata } from "./correlation.js";
+import { A2A_ORG_MEMBER_DELEGATION_TYPE } from "./organization-identity.js";
 import { RemoteAgentCredentialRejectedError } from "./remote-agent-auth.js";
 import type {
   A2ACorrelationMetadata,
@@ -21,6 +33,7 @@ import type {
   AgentCard,
   A2AProtocolVersion,
   Artifact,
+  FilePart,
   JsonRpcRequest,
   JsonRpcResponse,
   Message,
@@ -212,10 +225,16 @@ export async function signA2AToken(
 
   const appUrl = getAppConfig().app.url ?? "http://localhost:3000";
 
+  const extraClaims = { ...(options?.extraClaims ?? {}) };
+  delete extraClaims[A2A_CHANNEL_REQUESTER_CLAIM];
+  const channelRequester = channelRequesterForOutgoingToken(email);
   const jwt = new jose.SignJWT({
-    ...(options?.extraClaims ?? {}),
+    ...extraClaims,
     sub: email,
     ...(orgDomain ? { org_domain: orgDomain } : {}),
+    ...(channelRequester
+      ? { [A2A_CHANNEL_REQUESTER_CLAIM]: channelRequester }
+      : {}),
   })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuer(appUrl)
@@ -286,6 +305,36 @@ export async function signA2AOrganizationToken(
   return jwt.sign(new TextEncoder().encode(secret));
 }
 
+export async function signA2AOrgMemberDelegationToken(
+  email: string,
+  orgDomain: string,
+  orgSecret: string,
+  audience: string | string[],
+): Promise<string> {
+  const normalizedEmail = email.trim().toLowerCase();
+  const normalizedDomain = orgDomain.trim().toLowerCase();
+  const secret = orgSecret.trim();
+  if (!normalizedEmail || !normalizedDomain || !secret || !audience) {
+    throw new Error(
+      "A member email, organization domain, organization secret, and audience are required.",
+    );
+  }
+
+  const appUrl = getAppConfig().app.url ?? "http://localhost:3000";
+  return new jose.SignJWT({
+    typ: A2A_ORG_MEMBER_DELEGATION_TYPE,
+    sub: normalizedEmail,
+    org_domain: normalizedDomain,
+  })
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuer(appUrl)
+    .setIssuedAt()
+    .setJti(randomUUID())
+    .setExpirationTime("5m")
+    .setAudience(audience)
+    .sign(new TextEncoder().encode(secret));
+}
+
 export function shouldPreferGlobalA2ASecret(orgSecret?: string): boolean {
   return !!getGlobalA2ASecret() || !orgSecret;
 }
@@ -308,6 +357,7 @@ export class A2AClient {
   private cardUrl?: string;
   private protocolVersion?: A2AProtocolVersion;
   private streaming?: boolean;
+  private allowedPrivateOrigins: string[];
 
   constructor(
     baseUrl: string,
@@ -320,6 +370,8 @@ export class A2AClient {
       agentCardUrl?: string;
       protocolVersion?: A2AProtocolVersion;
       a2aVersion?: A2AProtocolVersion;
+      /** Operator-configured origins only; never a value from a request. */
+      allowedPrivateOrigins?: string[];
     },
   ) {
     const normalized = baseUrl.replace(/\/$/, "");
@@ -340,6 +392,7 @@ export class A2AClient {
       ...(options?.fallbackApiKeys ?? []),
     ]);
     this.requestTimeoutMs = options?.requestTimeoutMs;
+    this.allowedPrivateOrigins = options?.allowedPrivateOrigins ?? [];
     this.transportHeaders = {
       ...(options?.transportHeaders ?? {}),
       ...(getRequestContext()?.isSyntheticTraffic === true
@@ -369,7 +422,7 @@ export class A2AClient {
           },
           {
             maxRedirects: 3,
-            allowedPrivateOrigins: workspacePrivateOrigins(),
+            allowedPrivateOrigins: this.privateOrigins(),
             ...(headers["x-vercel-protection-bypass"]
               ? { followRedirects: false }
               : {}),
@@ -625,7 +678,7 @@ export class A2AClient {
       },
       {
         maxRedirects: options?.token ? 0 : 3,
-        allowedPrivateOrigins: workspacePrivateOrigins(),
+        allowedPrivateOrigins: this.privateOrigins(),
         ...(options?.token || headers["x-vercel-protection-bypass"]
           ? { followRedirects: false }
           : {}),
@@ -703,15 +756,33 @@ export class A2AClient {
   async invokeAction(
     action: string,
     input: Record<string, unknown> = {},
-    opts?: { metadata?: A2ACorrelationMetadata },
+    opts?: {
+      metadata?: A2ACorrelationMetadata;
+      /** Extra JSON-RPC params, e.g. from an A2A action call hook. */
+      params?: Record<string, unknown>;
+    },
   ): Promise<A2AReadOnlyActionResult> {
     const metadata = sanitizeA2ACorrelationMetadata(opts?.metadata);
     const response = await this.rpc("actions/invoke", {
+      ...opts?.params,
       action,
       input,
       ...(Object.keys(metadata).length > 0 ? { metadata } : {}),
     });
     if (response.error) {
+      const data = response.error.data as
+        | { kind?: unknown; hookId?: unknown; reason?: unknown }
+        | undefined;
+      if (data?.kind === A2A_CALL_REFUSED_KIND) {
+        throw new A2ACallRefusedError(
+          `A2A error (${response.error.code}): ${response.error.message}`,
+          {
+            code: response.error.code,
+            ...(typeof data.hookId === "string" ? { hookId: data.hookId } : {}),
+            ...(typeof data.reason === "string" ? { reason: data.reason } : {}),
+          },
+        );
+      }
       throw new Error(
         `A2A error (${response.error.code}): ${response.error.message}`,
       );
@@ -1117,7 +1188,7 @@ export class A2AClient {
         },
         {
           maxRedirects: credentialed ? 0 : 3,
-          allowedPrivateOrigins: workspacePrivateOrigins(),
+          allowedPrivateOrigins: this.privateOrigins(),
           ...(credentialed || headers["x-vercel-protection-bypass"]
             ? { followRedirects: false }
             : {}),
@@ -1126,6 +1197,10 @@ export class A2AClient {
     } finally {
       if (timer) clearTimeout(timer);
     }
+  }
+
+  private privateOrigins(): string[] {
+    return [...workspacePrivateOrigins(), ...this.allowedPrivateOrigins];
   }
 
   private transportHeadersFor(targetUrl: string): Record<string, string> {
@@ -1920,6 +1995,7 @@ export async function callAgent(
     pollIntervalMs?: number;
     returnRecoverableArtifactsOnTimeout?: boolean;
     onUpdate?: (task: Task) => void;
+    files?: FilePart["file"][];
   },
 ): Promise<string> {
   const metadata: Record<string, unknown> = { ...opts?.metadata };
@@ -1934,7 +2010,10 @@ export async function callAgent(
     opts?.idempotencyKey ?? (opts?.taskId ? undefined : `auto:${randomUUID()}`);
   const message: Message = {
     role: "user",
-    parts: [{ type: "text", text }],
+    parts: [
+      { type: "text", text },
+      ...(opts?.files ?? []).map((file) => ({ type: "file" as const, file })),
+    ],
   };
 
   const apiKeyAttempts = await buildA2AApiKeyAttempts(
@@ -2075,6 +2154,8 @@ export async function callAction(
     agentCardUrl?: string;
     protocolVersion?: A2AProtocolVersion;
     a2aVersion?: A2AProtocolVersion;
+    /** The discovered peer, passed to A2A action call hooks. */
+    invocationTarget?: A2AActionCallTarget;
   },
 ): Promise<A2AReadOnlyActionResult> {
   const actionName = action.trim();
@@ -2115,8 +2196,20 @@ export async function callAction(
         .filter((token): token is string => token !== undefined),
     );
   }
+  const hookParams = hasA2AActionCallHooks()
+    ? await collectOutgoingA2AActionCallParams({
+        url,
+        audience: invocationAudience,
+        action: actionName,
+        input,
+        ...(opts?.userEmail !== undefined ? { userEmail: opts.userEmail } : {}),
+        ...(opts?.orgId !== undefined ? { orgId: opts.orgId } : {}),
+        ...(opts?.invocationTarget ? { target: opts.invocationTarget } : {}),
+      })
+    : {};
   return client.invokeAction(actionName, input, {
     metadata: sanitizeA2ACorrelationMetadata(opts?.correlation),
+    ...(Object.keys(hookParams).length > 0 ? { params: hookParams } : {}),
   });
 }
 
@@ -2138,16 +2231,27 @@ async function buildA2AApiKeyAttempts(
   };
 
   const globalSecret = getGlobalA2ASecret();
-  if (
-    opts?.userEmail &&
-    globalSecret &&
-    (!opts.orgId || opts.orgDomain?.trim())
-  ) {
+  const isOrgMemberDelegation =
+    getRequestContext()?.a2aIdentityAssurance === "org-member";
+  if (opts?.userEmail && !isOrgMemberDelegation && globalSecret) {
     add(
-      await signA2AToken(opts.userEmail, opts.orgDomain, undefined, {
-        preferGlobalSecret: true,
+      await signA2AToken(
+        opts.userEmail,
+        opts.orgDomain?.trim() || undefined,
+        undefined,
+        { preferGlobalSecret: true, ...(audience ? { audience } : {}) },
+      ),
+    );
+  }
+
+  if (opts?.userEmail && opts.orgDomain && opts.orgSecret && audience) {
+    add(
+      await signA2AOrgMemberDelegationToken(
+        opts.userEmail,
+        opts.orgDomain,
+        opts.orgSecret,
         audience,
-      }),
+      ),
     );
   }
 

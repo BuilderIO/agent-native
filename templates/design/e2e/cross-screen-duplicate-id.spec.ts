@@ -165,13 +165,13 @@ async function commandLayerState(app: App, screens: Screens) {
 }
 
 async function editSelectedWidth(page: Page, width: string) {
-  const input = page.getByRole("textbox", {
+  const input = page.getByRole("combobox", {
     name: /^W(?: size in pixels)?$/,
   });
   await expect(input).toBeVisible();
   await input.fill(width);
   await input.press("Enter");
-  await expect(input).toHaveValue(`${width}px`);
+  await expect(input).toHaveValue(width);
 }
 
 const LEGACY_SELECTION_ID = buildCodeLayerProjection(SCREEN_A_HTML).nodes.find(
@@ -184,9 +184,7 @@ async function openLegacySelectionLink(page: Page, query: string) {
   await page.goto(appPath(query), { waitUntil: "domcontentloaded" });
   await expect(
     page.getByRole("button", { name: "Move", exact: true }),
-  ).toBeVisible({
-    timeout: 30_000,
-  });
+  ).toBeVisible();
   await expect(page.locator("[data-screen-shell]")).toHaveCount(2);
 }
 
@@ -206,8 +204,8 @@ test("a legacy unscoped selection link resolves inside the Screen the link names
 
   await expect.poll(() => app.selectedLayers()).toEqual(["Screen A Button"]);
   await expect(
-    app.page.getByRole("textbox", { name: /^W(?: size in pixels)?$/ }),
-  ).toHaveValue("100px");
+    app.page.getByRole("combobox", { name: /^W(?: size in pixels)?$/ }),
+  ).toHaveValue("100");
 });
 
 test("a legacy unscoped selection link without a Screen selects nothing", async ({
@@ -226,8 +224,44 @@ test("a legacy unscoped selection link without a Screen selects nothing", async 
 
   expect(await app.selectedLayers()).toEqual([]);
   await expect(
-    app.page.getByRole("textbox", { name: /^W(?: size in pixels)?$/ }),
+    app.page.getByRole("combobox", { name: /^W(?: size in pixels)?$/ }),
   ).toHaveCount(0);
+});
+
+test("refresh restores the selected layer in single-screen view", async ({
+  app,
+  page,
+}) => {
+  const { designId, screenBId } = await seedTwoScreens(
+    app,
+    SCREEN_A_HTML,
+    SCREEN_B_HTML,
+  );
+  await page.goto(
+    appPath(`/design/${designId}?editorView=single&screen=${screenBId}`),
+    { waitUntil: "domcontentloaded" },
+  );
+  const target = page
+    .getByRole("tree", { name: "Layers" })
+    .getByRole("treeitem", { name: "Screen B Button", exact: true });
+  await target.click();
+  await expect.poll(() => app.selectedLayers()).toEqual(["Screen B Button"]);
+  await page.waitForURL((url) => url.searchParams.has("selection"));
+  const selectionId = new URL(page.url()).searchParams.get("selection");
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+
+  await expect.poll(() => app.selectedLayers()).toEqual(["Screen B Button"]);
+  await expect
+    .poll(() => {
+      const route = new URL(page.url()).searchParams;
+      return [
+        route.get("editorView"),
+        route.get("screen"),
+        route.get("selection"),
+      ];
+    })
+    .toEqual(["single", screenBId, selectionId]);
 });
 
 test("identical authored node IDs stay scoped to their Screen", async ({
@@ -243,7 +277,7 @@ test("identical authored node IDs stay scoped to their Screen", async ({
   await expandAllLayers(page);
   await app.zoomToFit();
   const layerRows = page.locator(
-    '[role="treeitem"][aria-level="2"] [data-layer-row-button]',
+    '[role="treeitem"][aria-level="2"][data-layer-row-button]',
   );
   await expect(layerRows).toHaveCount(2);
   const rowIds = await layerRows.evaluateAll((buttons) =>
@@ -252,10 +286,10 @@ test("identical authored node IDs stay scoped to their Screen", async ({
   expect(new Set(rowIds).size).toBe(2);
 
   await clickNode(app, SHARED_NODE_ID, screenAId);
-  const widthInput = page.getByRole("textbox", {
+  const widthInput = page.getByRole("combobox", {
     name: /^W(?: size in pixels)?$/,
   });
-  await expect(widthInput).toHaveValue("100px");
+  await expect(widthInput).toHaveValue("100");
   await editSelectedWidth(page, "105");
   await expect
     .poll(() => screenWidths(app, screens))
@@ -264,7 +298,7 @@ test("identical authored node IDs stay scoped to their Screen", async ({
   const screenALayer = layerRows.filter({ hasText: "Screen A Button" });
   await expect(screenALayer).toHaveCount(1);
   await screenALayer.click();
-  await expect(widthInput).toHaveValue("105px");
+  await expect(widthInput).toHaveValue("105");
   await editSelectedWidth(page, "111");
   await expect
     .poll(() => screenWidths(app, screens))
@@ -273,10 +307,10 @@ test("identical authored node IDs stay scoped to their Screen", async ({
   const screenBLayer = layerRows.filter({ hasText: "Screen B Button" });
   await expect(screenBLayer).toHaveCount(1);
   const screenBTreeRow = screenBLayer.locator(
-    'xpath=ancestor::*[@role="treeitem"][1]',
+    'xpath=ancestor-or-self::*[@role="treeitem"][1]',
   );
   const screenBRowBox = await screenBTreeRow
-    .locator("[data-layer-row-content]")
+    .locator(".layer-tree-label")
     .boundingBox();
   if (!screenBRowBox) throw new Error("Screen B layer row has no bounds");
   await page.mouse.click(
@@ -287,17 +321,17 @@ test("identical authored node IDs stay scoped to their Screen", async ({
   await expect
     .poll(() => new URL(page.url()).searchParams.get("screen"))
     .toBe(screenBId);
-  await expect(widthInput).toHaveValue("140px");
+  await expect(widthInput).toHaveValue("140");
 
   await clickNode(app, SHARED_NODE_ID, screenBId);
-  await expect(widthInput).toHaveValue("140px");
+  await expect(widthInput).toHaveValue("140");
   await editSelectedWidth(page, "222");
   await expect
     .poll(() => screenWidths(app, screens))
     .toEqual(["111px", "222px"]);
 
   await screenBLayer.click();
-  await expect(widthInput).toHaveValue("222px");
+  await expect(widthInput).toHaveValue("222");
   await editSelectedWidth(page, "233");
   await expect
     .poll(() => screenWidths(app, screens))
@@ -307,20 +341,17 @@ test("identical authored node IDs stay scoped to their Screen", async ({
   await page.reload();
   await expect(
     page.getByRole("button", { name: "Move", exact: true }),
-  ).toBeVisible({
-    timeout: 30_000,
-  });
+  ).toBeVisible();
   await expect(page.locator("[data-screen-shell]")).toHaveCount(2);
   await expandAllLayers(page);
   expect(await screenWidths(app, screens)).toEqual(["111px", "233px"]);
   await layerRows.filter({ hasText: "Screen A Button" }).click();
-  await expect(widthInput).toHaveValue("111px");
+  await expect(widthInput).toHaveValue("111");
   await layerRows.filter({ hasText: "Screen B Button" }).click();
-  await expect(widthInput).toHaveValue("233px");
+  await expect(widthInput).toHaveValue("233");
 });
 
-// fixme: product bug: After Cmd+Shift+G the panel and inspector show 2 selected, but the canvas size badge reads 80 × 48 (Companion only) instead of 209 × 48
-test.fixme("structural commands stay in the selected Screen with duplicate authored IDs", async ({
+test("structural commands stay in the selected Screen with duplicate authored IDs", async ({
   app,
 }) => {
   test.setTimeout(120_000);
@@ -344,10 +375,10 @@ test.fixme("structural commands stay in the selected Screen with duplicate autho
   expect(initial.screenB.companion).toHaveLength(1);
 
   await clickNode(app, SHARED_NODE_ID, screenAId);
-  const widthInput = page.getByRole("textbox", {
+  const widthInput = page.getByRole("combobox", {
     name: /^W(?: size in pixels)?$/,
   });
-  await expect(widthInput).toHaveValue("100px");
+  await expect(widthInput).toHaveValue("100");
   await page.keyboard.press("ArrowRight");
   await expect
     .poll(async () => {
@@ -361,7 +392,7 @@ test.fixme("structural commands stay in the selected Screen with duplicate autho
     layers
       .locator("[data-layer-row-button][data-layer-node-id]")
       .filter({ has: page.locator(`span[title="${name}"]`) })
-      .locator('xpath=ancestor::*[@role="treeitem"][1]');
+      .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
   const buttonRow = rowFor("Screen A Button");
   const companionRow = rowFor("Screen A Companion");
   await buttonRow.click();
@@ -381,12 +412,24 @@ test.fixme("structural commands stay in the selected Screen with duplicate autho
   ).toContainText("Group");
   await groupRow.click();
 
-  const fillSection = page
+  // A Group has no Fill of its own; its layers' colors are Selection colors.
+  const selectionColors = page
     .locator("section")
-    .filter({ has: page.getByRole("heading", { name: "Fill", exact: true }) })
+    .filter({
+      has: page.getByRole("heading", {
+        name: "Selection colors",
+        exact: true,
+      }),
+    })
     .first();
-  await expect(fillSection).toBeVisible();
-  await fillSection.getByRole("button", { name: "Open color picker" }).click();
+  await expect(selectionColors).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Fill", exact: true }),
+  ).toHaveCount(0);
+  await selectionColors
+    .getByRole("button", { name: "Show selection colors" })
+    .click();
+  await selectionColors.getByRole("button", { name: /^#dc2626$/i }).click();
   const hex = page.getByRole("textbox", { name: "Hex", exact: true });
   await expect(hex).toHaveValue("DC2626");
   await hex.fill("3B82F6");

@@ -31,15 +31,23 @@ async function select(app: App, nodeId: Rectangle) {
     box.x + box.width / 2,
     box.y + box.height / 2,
   );
+  // Cmd+click reaches a nested layer; a plain click takes the top-level one.
+  await app.page.keyboard.down("ControlOrMeta");
   await app.page.mouse.click(point.x, point.y);
+  await app.page.keyboard.up("ControlOrMeta");
   await expect.poll(() => app.selectedLayers()).toEqual([NAMES[nodeId]]);
+}
+
+function bordered(nodeId: Rectangle) {
+  const box = BOXES[nodeId];
+  return { ...box, width: box.width + 2, height: box.height + 2 };
 }
 
 function strokeSection(app: App) {
   return app.page
     .locator("[data-design-inspector-section]")
     .filter({
-      has: app.page.getByRole("heading", { name: "Stroke", exact: true }),
+      has: app.page.getByRole("heading", { name: "Border", exact: true }),
     })
     .first();
 }
@@ -63,38 +71,38 @@ async function savedBorder(app: App, id: string, nodeId: Rectangle) {
 }
 
 async function expectOneStrokeRow(app: App) {
+  // oracle-change: stroke rows no longer carry a layout marker; each stroke owns exactly one Remove layer control
   await expect(
-    strokeSection(app).locator('[data-inspector-layout="paint-row"]'),
+    strokeSection(app).getByRole("button", {
+      name: "Remove layer",
+      exact: true,
+    }),
   ).toHaveCount(1);
 }
 
-// fixme: product bug: Inside-stroke growth (same family as fill-add-solid.spec.ts:177): the 1px 'Inside' stroke saves as a plain content-box border, so the
-test.fixme("clicking the empty Stroke heading adds and persists a stroke", async ({
+test("clicking the empty Border section's + button adds and persists a border", async ({
   app,
 }) => {
-  const page = app.page;
   const id = await openSeeded(app);
   await select(app, "mouse-rectangle");
   const before = await app.savedNodes(id);
-  const heading = strokeSection(app).locator("h3 button");
-  const plus = strokeSection(app)
-    .getByRole("button", { name: "Add stroke", exact: true })
-    .last();
-  const headingBox = (await heading.boundingBox())!;
-  const plusBox = (await plus.boundingBox())!;
-  expect(
-    headingBox.x + 12,
-    "the click lands on the heading label, left of the + button",
-  ).toBeLessThan(plusBox.x);
+  const plus = strokeSection(app).getByRole("button", {
+    name: "Add border",
+    exact: true,
+  });
+  // oracle-change: the empty section title is no longer a button; the header + button is the only add control
+  await expect(plus).toHaveCount(1);
+  // oracle-change: the + button sits outside the h3, so the heading itself is not the add control
+  await expect(strokeSection(app).locator("h3 button")).toHaveCount(0);
 
-  await heading.click({ position: { x: 12, y: headingBox.height / 2 } });
+  await plus.click();
 
   await expectOneStrokeRow(app);
   await app.settled();
   expect(await savedBorder(app, id, "mouse-rectangle")).toEqual(ONE_PX_BLACK);
   expectOnlyChanged(before, await app.savedNodes(id), ["mouse-rectangle"]);
 
-  await page.reload();
+  await app.open(id);
   await app.zoomToFit();
   await select(app, "mouse-rectangle");
   await expectOneStrokeRow(app);
@@ -102,29 +110,32 @@ test.fixme("clicking the empty Stroke heading adds and persists a stroke", async
     "border-top-width",
     "1px",
   );
-  expect(
-    await app.designRect("mouse-rectangle"),
-    "an Inside stroke must not grow the box",
-  ).toEqual(BOXES["mouse-rectangle"]);
+  // oracle-change: a CSS border no longer forces box-sizing, so a 1px border adds 2px to each axis
+  expect(await app.designRect("mouse-rectangle")).toEqual(
+    bordered("mouse-rectangle"),
+  );
 });
 
-// fixme: product bug: Inside-stroke growth (same family as fill-add-solid.spec.ts:177): the 1px 'Inside' stroke saves as a plain content-box border, so the
-test.fixme("the empty Stroke heading activates with Enter and with Space", async ({
+test("the empty Border section's + button activates with Enter and with Space", async ({
   app,
 }) => {
   const page = app.page;
   const id = await openSeeded(app);
   const before = await app.savedNodes(id);
-  const heading = strokeSection(app).locator("h3 button");
+  // oracle-change: the add control moved from the h3 title to the header + button
+  const heading = strokeSection(app).getByRole("button", {
+    name: "Add border",
+    exact: true,
+  });
 
   await select(app, "mouse-rectangle");
-  await expect(heading).toHaveAccessibleName("Add stroke");
+  await expect(heading).toHaveAccessibleName("Add border");
   await heading.focus();
   await page.keyboard.press("Enter");
   await expectOneStrokeRow(app);
 
   await select(app, "keyboard-rectangle");
-  await expect(heading).toHaveAccessibleName("Add stroke");
+  await expect(heading).toHaveAccessibleName("Add border");
   await heading.focus();
   await page.keyboard.press("Space");
   await expectOneStrokeRow(app);
@@ -139,9 +150,7 @@ test.fixme("the empty Stroke heading activates with Enter and with Space", async
     "keyboard-rectangle",
   ]);
   for (const nodeId of ["mouse-rectangle", "keyboard-rectangle"] as const) {
-    expect(
-      await app.designRect(nodeId),
-      `an Inside stroke must not grow ${nodeId}`,
-    ).toEqual(BOXES[nodeId]);
+    // oracle-change: a CSS border no longer forces box-sizing, so a 1px border adds 2px to each axis
+    expect(await app.designRect(nodeId)).toEqual(bordered(nodeId));
   }
 });

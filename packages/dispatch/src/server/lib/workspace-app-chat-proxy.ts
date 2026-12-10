@@ -1,5 +1,18 @@
+import { createHash } from "node:crypto";
+
+import {
+  ActionContractError,
+  isActionContractError,
+} from "@agent-native/core/action";
 import { getOrgContext } from "@agent-native/core/org";
-import { getSession, runWithRequestContext } from "@agent-native/core/server";
+import {
+  getAppProductionUrl,
+  getForwardedRequestOrigin,
+  getSession,
+  getRequestIdentityAuthenticatedAtMs,
+  resolveAppRuntimeUrl,
+  runWithRequestContext,
+} from "@agent-native/core/server";
 import {
   EMBED_START_PATH,
   EMBED_TOKEN_QUERY_PARAM,
@@ -7,17 +20,22 @@ import {
 
 import { parseWorkspaceAppChatProxyPath } from "../../shared/workspace-app-chat.js";
 import {
-  createGrantedDispatchMcpEmbedSession,
-  createWorkspaceSsoEmbedSession,
+  createGrantedDispatchMcpEmbedSessionForWorkspaceAppChat,
+  createWorkspaceSsoEmbedSessionForWorkspaceAppChat,
 } from "./mcp-gateway.js";
 
 const TARGET_CHAT_PATH = "/_agent-native/agent-chat";
+
+function isWorkspaceOrganizationDomainUnavailable(
+  error: unknown,
+): error is ActionContractError {
+  return (
+    isActionContractError(error) &&
+    error.errorCode === "workspace_organization_domain_unavailable"
+  );
+}
 /**
- * `X-Agent-Native-Embed-Target` names the path a bearer embed token was minted
- * for. Without it the target only honours the token on requests whose own path
- * matches, which an agent-chat call never does. Duplicated from
- * `@agent-native/core/shared/embed-auth` because that constant is not part of
- * the package's public export surface.
+ * Browser-supplied document target selectors never cross the chat proxy.
  */
 const EMBED_TARGET_HEADER = "x-agent-native-embed-target";
 const CSRF_MARKER_HEADER = "x-agent-native-csrf";
@@ -56,18 +74,95 @@ const DROPPED_RESPONSE_HEADERS = new Set([
 export interface WorkspaceAppChatSession {
   appBaseUrl: string;
   token: string;
-  embedTarget: string;
   expiresAt: number;
 }
 
-const sessionCache = new Map<string, Promise<WorkspaceAppChatSession>>();
+const SESSION_CACHE_MAX_ENTRIES = 128;
+// Bound in-flight retention as well as completed grants; minting already has a 95s budget.
+const SESSION_CACHE_PENDING_TTL_MS = 100_000;
+interface CachedChatSession {
+  pending: Promise<WorkspaceAppChatSession>;
+  expiresAt: number;
+}
+const sessionCache = new Map<string, CachedChatSession>();
+
+function sweepChatSessionCache(now: number): void {
+  for (const [key, entry] of sessionCache) {
+    if (entry.expiresAt <= now) sessionCache.delete(key);
+  }
+}
+
+interface WorkspaceAppChatProxyEvent {
+  url: URL;
+  req: Request;
+  context?: Record<string, unknown>;
+}
 
 function sessionCacheKey(input: {
   appId: string;
   userEmail: string;
   orgId: string | undefined;
+  requestOrigin: string;
+  identitySessionKey: string;
 }): string {
-  return [input.userEmail, input.orgId ?? "", input.appId].join("\u0000");
+  return [
+    input.userEmail,
+    input.orgId ?? "",
+    input.requestOrigin,
+    input.appId,
+    input.identitySessionKey,
+  ].join("\u0000");
+}
+
+type HttpOriginResult =
+  | { kind: "absent" }
+  | { kind: "invalid"; cause: unknown }
+  | { kind: "valid"; origin: string };
+
+function httpOrigin(value: string | undefined): HttpOriginResult {
+  if (value === undefined) return { kind: "absent" };
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "http:" && url.protocol !== "https:") {
+      return {
+        kind: "invalid",
+        cause: new Error("Application origin must use HTTP or HTTPS."),
+      };
+    }
+    return { kind: "valid", origin: url.origin };
+  } catch (cause) {
+    return { kind: "invalid", cause };
+  }
+}
+
+function trustedWorkspaceRequestOrigin(
+  event: WorkspaceAppChatProxyEvent,
+): string {
+  const configured = httpOrigin(getAppProductionUrl());
+  const runtime = httpOrigin(resolveAppRuntimeUrl());
+  const request = httpOrigin(
+    getForwardedRequestOrigin(
+      event as unknown as Parameters<typeof getForwardedRequestOrigin>[0],
+    ),
+  );
+  const allowedOrigins = new Set(
+    [configured, runtime]
+      .filter(
+        (result): result is Extract<HttpOriginResult, { kind: "valid" }> =>
+          result.kind === "valid",
+      )
+      .map((result) => result.origin),
+  );
+
+  if (request.kind === "valid" && allowedOrigins.has(request.origin)) {
+    return request.origin;
+  }
+  if (configured.kind === "valid") return configured.origin;
+  if (runtime.kind === "valid") return runtime.origin;
+  if (configured.kind === "invalid" || runtime.kind === "invalid") {
+    throw new Error("Configured application origin is invalid.");
+  }
+  throw new Error("No trusted application origin is configured for app chat.");
 }
 
 function errorMessage(error: unknown): string {
@@ -99,13 +194,28 @@ export function embedSessionTokenExpiry(token: string): number {
   return exp * 1000;
 }
 
-async function mintEmbedStartUrl(appId: string): Promise<string> {
-  const input = { app: appId, path: "/", chrome: "minimal" } as const;
+async function mintChatSession(
+  appId: string,
+): Promise<WorkspaceAppChatSession> {
   try {
-    return (await createWorkspaceSsoEmbedSession(input)).startUrl;
+    return await createWorkspaceSsoEmbedSessionForWorkspaceAppChat(appId);
   } catch (ssoError) {
+    if (isWorkspaceOrganizationDomainUnavailable(ssoError)) throw ssoError;
+    if (
+      ssoError &&
+      typeof ssoError === "object" &&
+      (("name" in ssoError &&
+        ssoError.name === "TargetMcpAuthenticationRejectedError") ||
+        ("status" in ssoError &&
+          (ssoError.status === 401 || ssoError.status === 403)) ||
+        ("statusCode" in ssoError &&
+          (ssoError.statusCode === 401 || ssoError.statusCode === 403)))
+    )
+      throw ssoError;
     try {
-      return (await createGrantedDispatchMcpEmbedSession(input)).startUrl;
+      return await createGrantedDispatchMcpEmbedSessionForWorkspaceAppChat(
+        appId,
+      );
     } catch (grantError) {
       throw new Error(
         `Could not create an app session for "${appId}". ` +
@@ -118,6 +228,7 @@ async function mintEmbedStartUrl(appId: string): Promise<string> {
 
 export async function exchangeEmbedStartUrl(
   startUrl: string,
+  expectedAppBaseUrl: string,
   fetchImpl: typeof fetch = fetch,
 ): Promise<WorkspaceAppChatSession> {
   const start = new URL(startUrl);
@@ -125,8 +236,6 @@ export async function exchangeEmbedStartUrl(
   if (startIndex < 0) {
     throw new Error("App session start URL is not an embed start route.");
   }
-  const appBaseUrl = `${start.origin}${start.pathname.slice(0, startIndex)}`;
-
   const response = await fetchImpl(start.toString(), { redirect: "manual" });
   await response.body?.cancel().catch(() => undefined);
   const location = response.headers.get("location");
@@ -137,29 +246,64 @@ export async function exchangeEmbedStartUrl(
   }
 
   const resolved = new URL(location, start);
+  if (resolved.origin !== start.origin) {
+    throw new Error("App session exchange redirected to an untrusted origin.");
+  }
+  const expectedApp = new URL(expectedAppBaseUrl);
+  if (
+    expectedApp.origin !== start.origin ||
+    !isWithinAppMount(expectedApp.pathname, resolved.pathname)
+  ) {
+    throw new Error("App session exchange redirected outside its app mount.");
+  }
   const token = resolved.searchParams.get(EMBED_TOKEN_QUERY_PARAM);
   if (!token) {
     throw new Error("App session exchange returned no embed token.");
   }
   return {
-    appBaseUrl,
+    appBaseUrl: `${expectedApp.origin}${expectedApp.pathname.replace(/\/+$/, "")}`,
     token,
-    embedTarget: resolved.pathname,
     expiresAt: embedSessionTokenExpiry(token),
   };
 }
 
+function appPathSegments(pathname: string): string[] | null {
+  return pathname.split("/").filter(Boolean);
+}
+
+function isWithinAppMount(mountPath: string, targetPath: string): boolean {
+  const mount = appPathSegments(mountPath);
+  const target = appPathSegments(targetPath);
+  return (
+    mount !== null &&
+    target !== null &&
+    mount.length <= target.length &&
+    mount.every((segment, index) => target[index] === segment)
+  );
+}
+
 async function resolveWorkspaceAppChatSession(input: {
+  identityAuthenticatedAtMs: number;
+  identitySessionKey: string | undefined;
   appId: string;
   userEmail: string;
   orgId: string | undefined;
+  requestOrigin: string;
   fetchImpl: typeof fetch;
 }): Promise<WorkspaceAppChatSession> {
-  const key = sessionCacheKey(input);
-  const cached = sessionCache.get(key);
+  sweepChatSessionCache(Date.now());
+  // Authentication timestamps can be request-scoped, so only a verified stable
+  // session token may key a retained grant. Token-less identities mint per request.
+  const key = input.identitySessionKey
+    ? sessionCacheKey({
+        ...input,
+        identitySessionKey: input.identitySessionKey,
+      })
+    : undefined;
+  const cached = key ? sessionCache.get(key) : undefined;
   if (cached) {
     try {
-      const session = await cached;
+      const session = await cached.pending;
       if (session.expiresAt - Date.now() > SESSION_REFRESH_MARGIN_MS) {
         return session;
       }
@@ -168,27 +312,46 @@ async function resolveWorkspaceAppChatSession(input: {
     } catch {
       void 0;
     }
-    sessionCache.delete(key);
+    if (key && sessionCache.get(key) === cached) sessionCache.delete(key);
   }
 
   const pending = Promise.resolve(
     runWithRequestContext(
       {
         userEmail: input.userEmail,
+        identityAuthenticatedAtMs: input.identityAuthenticatedAtMs,
         ...(input.orgId ? { orgId: input.orgId } : {}),
+        requestOrigin: input.requestOrigin,
       },
-      async () =>
-        exchangeEmbedStartUrl(
-          await mintEmbedStartUrl(input.appId),
-          input.fetchImpl,
-        ),
+      async () => {
+        const session = await mintChatSession(input.appId);
+        const expiresAt = embedSessionTokenExpiry(session.token);
+        if (expiresAt <= Date.now())
+          throw new Error("App chat credential has expired.");
+        return {
+          ...session,
+          expiresAt: Math.min(expiresAt, session.expiresAt),
+        };
+      },
     ),
   );
-  sessionCache.set(key, pending);
+  const entry = {
+    pending,
+    expiresAt: Date.now() + SESSION_CACHE_PENDING_TTL_MS,
+  };
+  if (key) {
+    for (const oldest of sessionCache.keys()) {
+      if (sessionCache.size < SESSION_CACHE_MAX_ENTRIES) break;
+      sessionCache.delete(oldest);
+    }
+    sessionCache.set(key, entry);
+  }
   try {
-    return await pending;
+    const session = await pending;
+    entry.expiresAt = session.expiresAt - SESSION_REFRESH_MARGIN_MS;
+    return session;
   } catch (error) {
-    sessionCache.delete(key);
+    if (key && sessionCache.get(key) === entry) sessionCache.delete(key);
     throw error;
   }
 }
@@ -210,24 +373,25 @@ function upstreamRequestHeaders(
     headers.set(name, value);
   }
   headers.set("authorization", `Bearer ${session.token}`);
-  headers.set(EMBED_TARGET_HEADER, session.embedTarget);
   headers.set(CSRF_MARKER_HEADER, "1");
   return headers;
 }
 
-function proxyErrorResponse(status: number, message: string): Response {
-  return new Response(JSON.stringify({ error: message }), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
+function proxyErrorResponse(
+  status: number,
+  message: string,
+  errorCode?: string,
+): Response {
+  return new Response(
+    JSON.stringify({ error: message, ...(errorCode ? { errorCode } : {}) }),
+    {
+      status,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store",
+      },
     },
-  });
-}
-
-interface WorkspaceAppChatProxyEvent {
-  url: URL;
-  req: Request;
+  );
 }
 
 export function createWorkspaceAppChatProxyHandler(
@@ -236,11 +400,9 @@ export function createWorkspaceAppChatProxyHandler(
   const fetchImpl = options.fetchImpl ?? fetch;
   return async (event: WorkspaceAppChatProxyEvent): Promise<Response> => {
     const url = event.url;
-    const mountedPathname = (
-      event as WorkspaceAppChatProxyEvent & {
-        context?: { _mountedPathname?: string };
-      }
-    ).context?._mountedPathname;
+    const rawMountedPathname = event.context?._mountedPathname;
+    const mountedPathname =
+      typeof rawMountedPathname === "string" ? rawMountedPathname : undefined;
     const parsed = parseWorkspaceAppChatProxyPath(
       mountedPathname ?? url.pathname,
     );
@@ -263,15 +425,48 @@ export function createWorkspaceAppChatProxyHandler(
       return proxyErrorResponse(401, "Sign in to Dispatch to use app chat.");
     }
 
+    const identityAuthenticatedAtMs = getRequestIdentityAuthenticatedAtMs(
+      event,
+      session.email,
+    );
+    if (
+      typeof identityAuthenticatedAtMs !== "number" ||
+      !Number.isSafeInteger(identityAuthenticatedAtMs) ||
+      identityAuthenticatedAtMs <= 0 ||
+      identityAuthenticatedAtMs > Date.now()
+    ) {
+      return proxyErrorResponse(
+        401,
+        "Sign in to Dispatch again to use app chat.",
+      );
+    }
+
+    const identitySessionKey =
+      typeof session.token === "string" && session.token
+        ? `session:${createHash("sha256").update(session.token).digest("hex")}`
+        : undefined;
+
+    let requestOrigin: string;
     let appSession: WorkspaceAppChatSession;
     try {
+      requestOrigin = trustedWorkspaceRequestOrigin(event);
       appSession = await resolveWorkspaceAppChatSession({
         appId: parsed.appId,
         userEmail: session.email,
+        identityAuthenticatedAtMs,
+        identitySessionKey,
         orgId,
+        requestOrigin,
         fetchImpl,
       });
     } catch (error) {
+      if (isWorkspaceOrganizationDomainUnavailable(error)) {
+        return proxyErrorResponse(
+          error.statusCode,
+          error.message,
+          error.errorCode,
+        );
+      }
       console.warn("[dispatch] workspace app chat proxy could not connect", {
         app: parsed.appId,
         error: errorMessage(error),
@@ -314,12 +509,17 @@ export function createWorkspaceAppChatProxyHandler(
       );
     }
 
-    if (upstream.status === 401 || upstream.status === 403) {
+    if (
+      identitySessionKey &&
+      (upstream.status === 401 || upstream.status === 403)
+    ) {
       sessionCache.delete(
         sessionCacheKey({
           appId: parsed.appId,
           userEmail: session.email,
           orgId,
+          requestOrigin,
+          identitySessionKey,
         }),
       );
     }

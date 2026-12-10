@@ -81,6 +81,15 @@ describe("mixedElementFromSelection", () => {
     expect(merged?.computedStyles.opacity).toBe(MIXED_VALUE);
   });
 
+  it("drops one layer's child layout instead of passing it off as the selection's", () => {
+    const childLayouts = { children: [], complete: true, looseText: false };
+    const merged = mixedElementFromSelection([
+      makeElement(),
+      makeElement({ childLayouts }),
+    ]);
+    expect(merged?.childLayouts).toBeUndefined();
+  });
+
   it("keeps a shared computedStyles value when all elements agree", () => {
     const a = makeElement({ computedStyles: { opacity: "1" } });
     const b = makeElement({ computedStyles: { opacity: "1" } });
@@ -298,5 +307,36 @@ describe("mixedElementFromSelection", () => {
       width: 220,
       height: 70,
     });
+  });
+});
+
+describe("mixedElementFromSelection tokens", () => {
+  it("lists the inline styles every layer binds to a different token", () => {
+    const merged = mixedElementFromSelection([
+      makeElement({
+        inlineStyles: {
+          fontSize: "var(--font-size-sm)",
+          lineHeight: "var(--leading-tight)",
+          letterSpacing: "1px",
+        },
+      }),
+      makeElement({
+        inlineStyles: {
+          fontSize: "var(--font-size-4xl)",
+          lineHeight: "var(--leading-tight)",
+          letterSpacing: "var(--tracking-wide)",
+        },
+      }),
+    ]);
+    expect(merged?.mixedTokenStyles).toEqual(["fontSize"]);
+    expect(merged?.inlineStyles?.letterSpacing).toBe(MIXED_VALUE);
+  });
+
+  it("leaves it out when no property mixes tokens", () => {
+    const merged = mixedElementFromSelection([
+      makeElement({ inlineStyles: { fontSize: "12px" } }),
+      makeElement({ inlineStyles: { fontSize: "14px" } }),
+    ]);
+    expect(merged?.mixedTokenStyles).toBeUndefined();
   });
 });

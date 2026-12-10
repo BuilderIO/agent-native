@@ -34,11 +34,25 @@ export interface DesignShortcutDefinition {
   labelKey: `designEditor.keyboardShortcuts.commands.${string}`;
   handler: DesignHotkeyHandlerKey;
   context?: "screen";
+  /** Listed only on Apple platforms, where the chord is bound. */
+  appleOnly?: true;
 }
 
 const shortcut = (
   definition: DesignShortcutDefinition,
 ): DesignShortcutDefinition => definition;
+
+export const DESIGN_HELD_SHORTCUTS: readonly Omit<
+  DesignShortcutDefinition,
+  "handler"
+>[] = [
+  {
+    id: "show-source",
+    category: "view",
+    bindings: ["alt"],
+    labelKey: "designEditor.keyboardShortcuts.commands.showSource",
+  },
+];
 
 export const DESIGN_SHORTCUTS: readonly DesignShortcutDefinition[] = [
   shortcut({
@@ -112,13 +126,6 @@ export const DESIGN_SHORTCUTS: readonly DesignShortcutDefinition[] = [
     labelKey: "designEditor.keyboardShortcuts.commands.commentTool",
     handler: "onCommentTool",
   }),
-  shortcut({
-    id: "draw-tool",
-    category: "tools",
-    bindings: ["shift+y"],
-    labelKey: "designEditor.keyboardShortcuts.commands.drawTool",
-    handler: "onDrawTool",
-  }),
 
   shortcut({
     id: "show-layers",
@@ -167,6 +174,13 @@ export const DESIGN_SHORTCUTS: readonly DesignShortcutDefinition[] = [
     labelKey: "designEditor.keyboardShortcuts.commands.toggleLayoutGrids",
     handler: "onToggleLayoutGrids",
   }),
+  shortcut({
+    id: "toggle-rulers",
+    category: "view",
+    bindings: ["shift+r"],
+    labelKey: "designEditor.keyboardShortcuts.commands.toggleRulers",
+    handler: "onToggleRulers",
+  }),
 
   shortcut({
     id: "zoom-in",
@@ -204,6 +218,20 @@ export const DESIGN_SHORTCUTS: readonly DesignShortcutDefinition[] = [
     handler: "onZoomToSelection",
   }),
 
+  shortcut({
+    id: "bold",
+    category: "text",
+    bindings: ["$mod+b"],
+    labelKey: "designEditor.keyboardShortcuts.commands.bold",
+    handler: "onToggleBold",
+  }),
+  shortcut({
+    id: "italic",
+    category: "text",
+    bindings: ["$mod+i"],
+    labelKey: "designEditor.keyboardShortcuts.commands.italic",
+    handler: "onToggleItalic",
+  }),
   shortcut({
     id: "underline",
     category: "text",
@@ -248,13 +276,6 @@ export const DESIGN_SHORTCUTS: readonly DesignShortcutDefinition[] = [
     handler: "onArrowTool",
   }),
 
-  shortcut({
-    id: "place-image",
-    category: "shape",
-    bindings: ["$mod+shift+k"],
-    labelKey: "designEditor.keyboardShortcuts.commands.imageVideo",
-    handler: "onPlaceImage",
-  }),
   shortcut({
     id: "boolean-subtract",
     category: "shape",
@@ -405,6 +426,34 @@ export const DESIGN_SHORTCUTS: readonly DesignShortcutDefinition[] = [
     handler: "onDelete",
   }),
   shortcut({
+    id: "rename",
+    category: "edit",
+    bindings: ["$mod+r"],
+    labelKey: "designEditor.keyboardShortcuts.commands.rename",
+    handler: "onRename",
+  }),
+  shortcut({
+    id: "toggle-hidden",
+    category: "edit",
+    bindings: ["$mod+shift+h"],
+    labelKey: "designEditor.keyboardShortcuts.commands.toggleHidden",
+    handler: "onToggleHidden",
+  }),
+  shortcut({
+    id: "toggle-locked",
+    category: "edit",
+    bindings: ["$mod+shift+l"],
+    labelKey: "designEditor.keyboardShortcuts.commands.toggleLocked",
+    handler: "onToggleLocked",
+  }),
+  shortcut({
+    id: "set-opacity",
+    category: "edit",
+    bindings: ["0-9"],
+    labelKey: "designEditor.keyboardShortcuts.commands.setOpacity",
+    handler: "onOpacityChange",
+  }),
+  shortcut({
     id: "find",
     category: "edit",
     bindings: ["$mod+f"],
@@ -498,6 +547,35 @@ export const DESIGN_SHORTCUTS: readonly DesignShortcutDefinition[] = [
     handler: "onAlignSelection",
   }),
   shortcut({
+    id: "align-center-h",
+    category: "arrange",
+    bindings: ["alt+h"],
+    labelKey: "designEditor.keyboardShortcuts.commands.alignHorizontalCenters",
+    handler: "onAlignSelection",
+  }),
+  shortcut({
+    id: "align-center-v",
+    category: "arrange",
+    bindings: ["alt+v"],
+    labelKey: "designEditor.keyboardShortcuts.commands.alignVerticalCenters",
+    handler: "onAlignSelection",
+  }),
+  shortcut({
+    id: "distribute-horizontal",
+    category: "arrange",
+    bindings: ["ctrl+alt+h"],
+    labelKey: "designEditor.keyboardShortcuts.commands.distributeHorizontal",
+    handler: "onDistributeSelection",
+  }),
+  shortcut({
+    id: "distribute-vertical",
+    category: "arrange",
+    bindings: ["ctrl+alt+v"],
+    labelKey: "designEditor.keyboardShortcuts.commands.distributeVertical",
+    handler: "onDistributeSelection",
+    appleOnly: true,
+  }),
+  shortcut({
     id: "tidy",
     category: "arrange",
     bindings: ["ctrl+alt+t"],
@@ -548,6 +626,13 @@ export const DESIGN_SHORTCUTS: readonly DesignShortcutDefinition[] = [
     labelKey: "designEditor.keyboardShortcuts.commands.autoLayout",
     handler: "onAddAutoLayout",
   }),
+  shortcut({
+    id: "remove-auto-layout",
+    category: "layout",
+    bindings: ["alt+shift+a"],
+    labelKey: "designEditor.keyboardShortcuts.commands.removeAutoLayout",
+    handler: "onRemoveAutoLayout",
+  }),
 ] as const;
 
 const KEY_LABELS: Record<string, string> = {
@@ -562,31 +647,6 @@ const KEY_LABELS: Record<string, string> = {
   plus: "+",
   tab: "Tab",
 };
-
-const UNAVAILABLE_SHORTCUT_IDS = {
-  annotate: ["draw-tool"],
-} as const;
-
-const unavailableShortcutIdCache = new Map<string, readonly string[]>();
-
-/**
- * Ids of the shortcuts the dialog should not list because their tool is not
- * available: Draw without the Annotate lab. Equal inputs return the same array,
- * so the dialog's memoized sections are not rebuilt on every editor render.
- */
-export function getUnavailableShortcutIds({
-  annotateEnabled,
-}: {
-  annotateEnabled: boolean;
-}): readonly string[] {
-  const cacheKey = String(annotateEnabled);
-  let ids = unavailableShortcutIdCache.get(cacheKey);
-  if (!ids) {
-    ids = annotateEnabled ? [] : UNAVAILABLE_SHORTCUT_IDS.annotate;
-    unavailableShortcutIdCache.set(cacheKey, ids);
-  }
-  return ids;
-}
 
 export function formatShortcutKeycaps(
   binding: string,
@@ -607,6 +667,10 @@ export function formatShortcutKeycaps(
     if (held("alt")) keycaps.push("Alt");
     if (held("shift")) keycaps.push("Shift");
   }
+  if (key === "alt") {
+    keycaps.push(applePlatform ? "⌥" : "Alt");
+    return keycaps;
+  }
   keycaps.push(KEY_LABELS[key] ?? (key.length === 1 ? key.toUpperCase() : key));
   return keycaps;
 }
@@ -619,4 +683,50 @@ export function formatShortcutLabel(
   return formatShortcutKeycaps(binding, applePlatform).join(
     applePlatform ? "" : "+",
   );
+}
+
+const ACCESSIBLE_KEY_NAME_BY_TOKEN: Record<string, string> = {
+  alt: "alt",
+  arrowdown: "arrowDown",
+  arrowleft: "arrowLeft",
+  arrowright: "arrowRight",
+  arrowup: "arrowUp",
+  backspace: "backspace",
+  ctrl: "control",
+  delete: "delete",
+  enter: "enter",
+  shift: "shift",
+  tab: "tab",
+  "?": "questionMark",
+  "\\": "backslash",
+  "=": "equals",
+  "-": "minus",
+  "[": "leftBracket",
+  "]": "rightBracket",
+};
+
+export function formatAccessibleShortcut(
+  binding: string,
+  applePlatform: boolean,
+  t: (key: string) => string,
+) {
+  return binding
+    .split("+")
+    .map((rawToken) => {
+      const token = rawToken.toLowerCase();
+      if (token === "$mod") {
+        return t(
+          `designEditor.keyboardShortcuts.keys.${applePlatform ? "command" : "control"}`,
+        );
+      }
+      if (token === "alt" && applePlatform) {
+        return t("designEditor.keyboardShortcuts.keys.option");
+      }
+      const keyName = ACCESSIBLE_KEY_NAME_BY_TOKEN[token];
+      if (keyName) {
+        return t(`designEditor.keyboardShortcuts.keys.${keyName}`);
+      }
+      return rawToken.length === 1 ? rawToken.toLocaleUpperCase() : rawToken;
+    })
+    .join(" ");
 }

@@ -6,7 +6,12 @@ import { prepareCanonicalSourceContent } from "@/pages/design-editor/source-publ
 
 import { collectLiveSizeHints, runFrameSelection } from "./frame-selection";
 
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 const fileId = "active.html";
 const source = { kind: "design-file" as const, fileId };
 const duplicateHtml = `<html><head></head><body>
@@ -86,6 +91,7 @@ function wrap(content: string, origins: string[]) {
     canEditDesign: true,
     contentHistorySelectionAfterRef: { current: new Map() },
     contentUndoStackRef: { current: [] },
+    localContentUndoStackRef: { current: [] },
     files: [file],
     getFreshActiveContent: () => content,
     overviewSelectedScreenIds: [],
@@ -118,7 +124,10 @@ describe("frame size hints preserve projected identity and layout geometry", () 
       .remove();
     expect(
       collectLiveSizeHints([second.id], projection, fileId, undefined),
-    ).toEqual({});
+    ).toEqual({
+      hints: {},
+      unmeasured: [{ nodeId: second.id, reason: "not-found" }],
+    });
   });
   it("wraps only the second duplicate using its own auto size", () => {
     mount(duplicateHtml, [

@@ -1,11 +1,9 @@
-import { BlurView } from "expo-blur";
 import {
   createContext,
   useContext,
   useMemo,
   type PropsWithChildren,
 } from "react";
-import { View, type ViewProps } from "react-native";
 import {
   useAnimatedScrollHandler,
   useSharedValue,
@@ -71,59 +69,4 @@ export function useMinimizeOnScroll() {
       else if (dy < -3) setMinimized(state, 0);
     },
   });
-}
-
-type ProgressiveBlurProps = ViewProps & {
-  intensity?: number;
-  direction?: "top" | "bottom";
-};
-
-const BLUR_HEIGHTS = [
-  "100%",
-  "88%",
-  "76%",
-  "64%",
-  "54%",
-  "44%",
-  "36%",
-  "28%",
-  "22%",
-  "16%",
-] as const;
-
-export function ProgressiveBlur({
-  style,
-  intensity = 5,
-  direction = "top",
-  ...props
-}: ProgressiveBlurProps) {
-  const anchor = direction === "top" ? { top: 0 } : { bottom: 0 };
-  return (
-    <View pointerEvents="none" style={style} {...props}>
-      {BLUR_HEIGHTS.map((height) => (
-        <BlurView
-          intensity={intensity}
-          key={height}
-          style={{
-            position: "absolute",
-            left: 0,
-            right: 0,
-            height,
-            ...anchor,
-          }}
-          tint="dark"
-        />
-      ))}
-      <View
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          experimental_backgroundImage: `linear-gradient(to ${direction === "top" ? "bottom" : "top"}, rgba(0,0,0,0.70) 0%, rgba(0,0,0,0.32) 42%, rgba(0,0,0,0.08) 68%, rgba(0,0,0,0) 88%)`,
-        }}
-      />
-    </View>
-  );
 }

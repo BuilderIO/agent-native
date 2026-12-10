@@ -34,6 +34,7 @@ import { resolveAccess } from "@agent-native/core/sharing";
 import { and, eq, isNull } from "drizzle-orm";
 
 import { getDb, schema } from "../db/index.js";
+import { assertVisualEditCapabilityConnections } from "./visual-edit-capability.js";
 
 const CONNECT_HINT = "npx @agent-native/core@latest design connect";
 const VISUAL_EDIT_CAPABILITY_PREFIX = "capability:visual-edit:design:";
@@ -166,6 +167,7 @@ export async function resolveLocalhostBridgeConnection(args: {
   orgId: string | null;
 }): Promise<LocalhostBridgeConnection> {
   const { connectionId, ownerEmail, orgId } = args;
+  await assertVisualEditCapabilityConnections([connectionId]);
   const db = getDb();
   const [connection] = await db
     .select({
@@ -273,9 +275,25 @@ export function localhostBridgeRequestError(
   }
   return new LocalhostConnectionError(
     "bridge-request-failed",
-    `Bridge ${operation} failed (${status}): ${errText}`,
+    `Bridge ${operation} failed (${status}): ${bridgeErrorDetail(errText)}`,
     424,
   );
+}
+
+function bridgeErrorDetail(errText: string): string {
+  let body: unknown;
+  try {
+    body = JSON.parse(errText);
+  } catch {
+    return errText;
+  }
+  if (!body || typeof body !== "object") return errText;
+  const { error, url, status } = body as Record<string, unknown>;
+  if (typeof error === "string" && error) return error;
+  if (typeof url === "string" && typeof status === "number") {
+    return `${url} responded ${status}.`;
+  }
+  return errText;
 }
 
 export async function fetchLocalhostSnapshot(args: {

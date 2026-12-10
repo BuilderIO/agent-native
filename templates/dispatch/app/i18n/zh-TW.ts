@@ -1,7 +1,15 @@
 import { chatFirstPageTranslations } from "../chat-first-pages";
+import { desktopDownloadTranslations } from "../desktop-download-i18n";
+import { mvpHomeMessages } from "../mvp-home";
+import { mvpMentionsMessages } from "../mvp-mentions";
+import { mvpShellMessages } from "../mvp-shell";
 
 const messages = {
+  desktopDownload: desktopDownloadTranslations["zh-TW"],
   root: {
+    builderWorkspaceNotice:
+      "Builder \u5718\u968a\u61c9\u7528\u7a0b\u5f0f\u4f4d\u65bc Builder \u5de5\u4f5c\u5340\u3002",
+    openBuilderWorkspace: "\u958b\u555f Builder \u5de5\u4f5c\u5340",
     commandActions: "操作",
     commandSearch: "搜尋",
     commandAppearance: "外觀",
@@ -243,6 +251,16 @@ const messages = {
     editGroupAria: "編輯 {{name}}",
   },
   messaging: {
+    slackBotToken: {
+      rejectedStatus: "權杖遭拒",
+      rejectedTitle: "Slack 拒絕了機器人權杖",
+      rejectedReason: "Slack 回應 {{code}}。",
+      rejectedFix:
+        "請重新安裝 Slack 應用程式並儲存新的機器人權杖，或透過「新增至 Slack」連接工作區。",
+      rejected: "已拒絕",
+      sharedRejected:
+        "此伺服器提供的機器人權杖無法使用，請透過「新增至 Slack」連接工作區。",
+    },
     managed: {
       connectionChecked: "已檢查 Slack 連線",
       workspaceDisconnected: "已中斷 Slack 工作區連線",
@@ -291,6 +309,10 @@ const messages = {
     },
   },
   dispatch: {
+    sidebar: {
+      showLocalChats: "顯示本機聊天",
+      showAllChats: "顯示所有聊天",
+    },
     nav: {
       admin: "管理",
       automations: "自動化",
@@ -303,7 +325,13 @@ const messages = {
       agent: "代理",
     },
     pages: {
+      chatFirstCopySessionId: "複製工作階段 ID",
+      chatFirstSessionIdCopied: "已複製工作階段 ID",
+      chatFirstWatchSession: "觀看",
       adminDescription: "工作區控制與營運",
+      appProfileWhenToUse: "使用時機",
+      appProfileWhenToUsePlaceholder: "每行填寫一個範例請求",
+      appProfileWhenToUseHint: "最多 6 個範例，每個不超過 140 個字元。",
       simpleAgentsDescription:
         "幾分鐘內建立可重複使用的代理，或匯入你已在 Claude 或其他代理工具中建立的設定。",
       adminNavigation: "管理導覽",
@@ -317,6 +345,23 @@ const messages = {
       adminAgentPlatform: "代理平台",
       adminWorkspaceExtensions: "工作區擴充功能",
       connectApps: "連接應用程式",
+      communityApps: "社群應用程式",
+      communityAppsEmpty: "目前沒有已審核的社群應用程式。",
+      communityAppsWorkspaceRequired:
+        "請先將此組織連接到工作區，才能安裝此應用程式。",
+      communityAppsBuilderInstallUnavailable:
+        "在生成檔案可供驗證之前，Builder 工作區中的社群應用程式安裝已停用。",
+      communityAppsIdConflict: "此應用程式 ID 已被使用，因此無法安裝。",
+      communityAppsLicense: "授權條款",
+      communityAppsTemplateSource: "查看範本來源",
+      communityAppsInstall: "安裝",
+      communityAppsInstalling: "正在啟動…",
+      communityAppsInstalled: "已安裝",
+      communityAppsPending: "正在安裝",
+      communityAppsInstallStarted: "已開始安裝社群應用程式。",
+      communityAppsAlreadyInstalled: "已安裝此社群應用程式。",
+      communityAppsLocalRequestReady: "社群應用程式請求已準備好交給本機代理。",
+      communityAppsInstallFailed: "無法安裝此社群應用程式。",
       availableApps: "可用應用程式",
       connectApp: "連接應用程式",
       openApp: "開啟應用程式",
@@ -438,8 +483,45 @@ const messages = {
       threadDebugNoThreads: "找不到討論串。",
       threadDebugSelectPrompt: "選取失敗執行或討論串以進行檢查。",
       ...chatFirstPageTranslations["zh-TW"],
+      suggestionCreateAppOperation: "在此工作區建立應用程式",
+      suggestionCustomizeOperation: "自訂",
+      reviewActionSuggestionLabel: "檢視{{label}}",
+      dismissActionSuggestion: "關閉{{label}}",
+      reviewActionSuggestionTitle: "檢視建議的動作",
+      cancelActionSuggestion: "取消",
+      runActionSuggestion: "執行動作",
+      suggestionNullValue: "無",
+      suggestionYesValue: "是",
+      suggestionNoValue: "否",
+      suggestionActionLabel: "操作",
+      suggestionAppLabel: "應用程式",
+      openExistingApp: "開啟應用程式",
+      openInBuilder: "在 Builder 中開啟",
+      actionSuggestionAccepted: "已接受建議。",
+      actionSuggestionContinueInCode: "在 Code 中繼續。",
+      reviewActionSuggestionApproval: "檢視核准要求",
+      actionSuggestionApprovalRequired: "此動作需要核准。",
+      actionSuggestionUnconfirmed:
+        "無法確認建議的動作。請先檢查應用程式再試一次。",
+      pinApp: "釘選 {{name}}",
+      unpinApp: "取消釘選 {{name}}",
+      hostedApps: "Agent-Native.com 託管應用程式",
+      pinnedApps: "已釘選的應用程式",
+      workspaceApps: "工作區應用程式",
+      newApp: "新增應用程式",
+      viewAllApps: "查看全部",
+      manageHostedApps: "管理",
+      manageHostedAppsAdminOnly:
+        "只有組織管理員可以變更 Agent-Native.com 託管應用程式。",
+      showHostedApps: "顯示 Agent-Native.com 託管應用程式",
+      hostedAppsSaveFailed: "無法儲存 Agent-Native.com 託管應用程式設定。",
+      hostedAppsSettingInvalid:
+        "儲存的 Agent-Native.com 託管應用程式設定無效。儲存一個值即可取代它。",
     },
   },
+  mvpShell: mvpShellMessages["zh-TW"],
+  mvpHome: mvpHomeMessages["zh-TW"],
+  mvpMentions: mvpMentionsMessages["zh-TW"],
 };
 
 export default messages;

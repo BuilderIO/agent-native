@@ -1,12 +1,17 @@
+import { noteExternalWrite } from "@agent-native/core/action";
 import { decodeHTML } from "entities";
 
+import { safeExportBaseName } from "../../shared/export-filename.js";
 import { ensureGroupRuntime } from "../../shared/group-runtime.js";
+import { parseEffectsFromHtml } from "../../shared/native-effects.js";
+import { ensureNativeShaderRuntime } from "../../shared/shader-fills.js";
 import {
   isActiveXmlAttributeValue,
   isNonStaticExportElement,
   isStaticXmlAttributeName,
   VOID_NON_STATIC_EXPORT_ELEMENT_RE,
 } from "../../shared/xml-export-attributes.js";
+import { injectSavedTweakStyle } from "./export-tweaks.js";
 
 export interface DesignExportFile {
   filename: string;
@@ -44,7 +49,7 @@ export function injectHiddenLayerExportStyle(html: string): string {
     return html;
   }
   const styleTag = hiddenLayerExportStyleTag();
-  const closeHead = html.lastIndexOf("</head>");
+  const closeHead = html.search(/<\/head\s*>/i);
   if (closeHead !== -1) {
     return `${html.slice(0, closeHead)}${styleTag}\n${html.slice(closeHead)}`;
   }
@@ -67,17 +72,29 @@ function appendToBody(html: string, bodyContent: string): string {
 function injectExportCss(html: string, combinedCss: string): string {
   if (
     !combinedCss.trim() ||
-    /<style[^>]*data-agent-native-export\b/i.test(html)
+    /<style[^>]*data-agent-native-export(?=[\s=/>])/i.test(html)
   ) {
     return html;
   }
   const styleBlock = `<style data-agent-native-export>
 ${combinedCss}
 </style>`;
-  const closeHead = html.lastIndexOf("</head>");
+  const closeHead = html.search(/<\/head\s*>/i);
   return closeHead === -1
     ? `${styleBlock}\n${html}`
     : `${html.slice(0, closeHead)}${styleBlock}\n${html.slice(closeHead)}`;
+}
+
+function ensureNativeExportRuntime(html: string): string {
+  if (!html.includes("application/x-agent-native-effects")) return html;
+  const parsed = parseEffectsFromHtml(html);
+  if (parsed.errors.length)
+    throw new Error(
+      `Native effect manifest is unreadable: ${parsed.errors.join("; ")}`,
+    );
+  return parsed.document?.instances.length
+    ? ensureNativeShaderRuntime(html)
+    : html;
 }
 
 function standaloneScreenDocument(args: {
@@ -87,13 +104,16 @@ function standaloneScreenDocument(args: {
 }): string {
   const { title, content, combinedCss } = args;
   if (/<!doctype html|<html[\s>]/i.test(content)) {
-    return ensureGroupRuntime(
-      injectHiddenLayerExportStyle(injectExportCss(content, combinedCss)),
+    return ensureNativeExportRuntime(
+      ensureGroupRuntime(
+        injectHiddenLayerExportStyle(injectExportCss(content, combinedCss)),
+      ),
     );
   }
   const bodyContent = extractRenderableHtml(content);
 
-  return ensureGroupRuntime(`<!DOCTYPE html>
+  return ensureNativeExportRuntime(
+    ensureGroupRuntime(`<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -112,7 +132,8 @@ function standaloneScreenDocument(args: {
 <body>
   ${bodyContent}
 </body>
-</html>`);
+</html>`),
+  );
 }
 
 function buildStackedScreenHtml(args: {
@@ -120,8 +141,9 @@ function buildStackedScreenHtml(args: {
   screens: DesignExportFile[];
   jsxFiles: DesignExportFile[];
   combinedCss: string;
+  tweakCssVars: Record<string, string>;
 }): string {
-  const { title, screens, jsxFiles, combinedCss } = args;
+  const { title, screens, jsxFiles, combinedCss, tweakCssVars } = args;
   const jsxBody = jsxFiles
     .map((file) => extractRenderableHtml(file.content ?? ""))
     .filter(Boolean)
@@ -131,11 +153,14 @@ function buildStackedScreenHtml(args: {
       const content = screen.content ?? "";
       const screenContent =
         index === 0 && jsxBody ? appendToBody(content, jsxBody) : content;
-      const document = standaloneScreenDocument({
-        title: screen.filename,
-        content: screenContent,
-        combinedCss,
-      });
+      const document = injectSavedTweakStyle(
+        standaloneScreenDocument({
+          title: screen.filename,
+          content: screenContent,
+          combinedCss,
+        }),
+        tweakCssVars,
+      );
       return `<iframe
   data-agent-native-export-screen
   title="${escapeHtml(screen.filename)}"
@@ -170,14 +195,6 @@ function buildStackedScreenHtml(args: {
 </html>`;
 }
 
-export function safeExportBaseName(title: string | null | undefined): string {
-  const safe = (title || "design")
-    .replace(/[^a-zA-Z0-9_-]/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "");
-  return safe || "design";
-}
-
 export function exportFilename(
   title: string | null | undefined,
   extension: string,
@@ -189,8 +206,9 @@ export function buildStandaloneHtml(args: {
   title: string;
   files: DesignExportFile[];
   screenLayout?: "merged" | "stacked";
+  tweakCssVars?: Record<string, string>;
 }): string {
-  const { title, files, screenLayout = "merged" } = args;
+  const { title, files, screenLayout = "merged", tweakCssVars = {} } = args;
   const cssFiles = files.filter((f) => f.fileType === "css");
   const htmlFiles = files.filter((f) => f.fileType === "html");
   const jsxFiles = files.filter((f) => f.fileType === "jsx");
@@ -210,6 +228,7 @@ export function buildStandaloneHtml(args: {
       screens,
       jsxFiles,
       combinedCss,
+      tweakCssVars,
     });
   }
 
@@ -233,14 +252,21 @@ export function buildStandaloneHtml(args: {
 
     html = injectExportCss(html, combinedCss);
 
-    return ensureGroupRuntime(injectHiddenLayerExportStyle(html));
+    return ensureNativeExportRuntime(
+      ensureGroupRuntime(
+        injectSavedTweakStyle(injectHiddenLayerExportStyle(html), tweakCssVars),
+      ),
+    );
   }
 
   const combinedBody = [...htmlFiles, ...jsxFiles]
     .map((f) => extractRenderableHtml(f.content ?? ""))
     .join("\n\n");
 
-  return ensureGroupRuntime(`<!DOCTYPE html>
+  return ensureNativeExportRuntime(
+    ensureGroupRuntime(
+      injectSavedTweakStyle(
+        `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -256,7 +282,11 @@ export function buildStandaloneHtml(args: {
 <body>
   ${combinedBody}
 </body>
-</html>`);
+</html>`,
+        tweakCssVars,
+      ),
+    ),
+  );
 }
 
 function escapeXmlAttribute(value: string): string {
@@ -553,6 +583,7 @@ export async function trySaveExportFile(
   const filePath = path.join(exportDir, filename);
 
   try {
+    noteExternalWrite("local-disk");
     fs.mkdirSync(exportDir, { recursive: true });
     fs.writeFileSync(filePath, contents);
     return { filePath };

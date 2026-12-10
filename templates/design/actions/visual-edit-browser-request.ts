@@ -1,23 +1,17 @@
-import crypto from "node:crypto";
-
 import { fail, type ActionRunContext } from "@agent-native/core/action";
-import { signShortLivedToken } from "@agent-native/core/server";
 import { getRequestContext } from "@agent-native/core/server/request-context";
 import {
   createLocalhostBridgeAudience,
   issueLocalhostBridgeOperationCapability,
 } from "@agent-native/core/visual-edit-bridge-capability";
 
+import { isBuilderIdentityEnabled } from "../server/lib/builder-identity-enabled.js";
+import { isBuilderHostOrigin } from "../shared/builder-host-origins.js";
 import {
   LOCALHOST_BRIDGE_RELAY_HEADER,
   LOCALHOST_BRIDGE_RELAY_MARKER,
-  localhostBridgeRelayChallengeResourceId,
   type LocalhostBridgeRelay,
 } from "../shared/visual-edit-bridge-relay.js";
-import {
-  ensureMotionLocalhostRelayChain,
-  motionLocalhostRelayIdentity,
-} from "./motion-localhost-relay.js";
 
 export function isBrowserVisibleVisualEditRequest(
   ctx?: Pick<ActionRunContext, "caller" | "requestHeaders">,
@@ -63,7 +57,9 @@ export function containsVisualEditBridgeCredentials(value: unknown): boolean {
     if (Array.isArray(candidate)) return candidate.some(visit);
 
     return Object.entries(candidate).some(([key, nested]) => {
-      if (key === "bridgeToken" || key === "previewToken") return true;
+      if (key === "bridgeToken" || key === "previewToken") {
+        return nested !== undefined && nested !== null;
+      }
       return visit(nested);
     });
   };
@@ -113,9 +109,29 @@ export function isSameOriginVisualEditBrowserRequest(
   const requestOrigin = getRequestContext()?.requestOrigin;
   if (!origin || !requestOrigin) return false;
   if (!URL.canParse(origin) || !URL.canParse(requestOrigin)) return false;
-  if (new URL(origin).origin !== new URL(requestOrigin).origin) return false;
+  if (new URL(origin).origin !== new URL(requestOrigin).origin) {
+    return isBuilderHostPageRequest(origin, fetchSite);
+  }
 
   return !fetchSite || fetchSite === "same-origin" || fetchSite === "none";
+}
+
+/**
+ * Behind Builder's `/an/design` proxy the service sees its own host, not the
+ * one in the browser's `Origin`, and forwarded headers are only trusted from a
+ * loopback peer. The browser still marks the request `same-origin`, which a
+ * page on another site cannot do, so a Builder host origin that says so is the
+ * Design page.
+ */
+function isBuilderHostPageRequest(
+  origin: string,
+  fetchSite: string | undefined,
+): boolean {
+  return (
+    fetchSite === "same-origin" &&
+    isBuilderIdentityEnabled() &&
+    isBuilderHostOrigin(origin)
+  );
 }
 
 export function isLocalhostBridgeRelayRequest(
@@ -150,12 +166,11 @@ export async function createLocalhostBridgeRelay(args: {
     | "bridgeRequest"
     | "bridgeOperationCapability"
   >;
-  context?: ActionRunContext;
   bridgeToken: string;
   rootPath: string | null;
   bridgeRequest: Record<string, unknown>;
 }): Promise<never> {
-  const { relay, context, bridgeToken, rootPath, bridgeRequest } = args;
+  const { relay, bridgeToken, rootPath, bridgeRequest } = args;
   if (!rootPath) {
     return fail(
       "The connected local folder is missing. Reconnect this project before continuing.",
@@ -169,21 +184,7 @@ export async function createLocalhostBridgeRelay(args: {
     __agentNativeLocalhostBridge: LOCALHOST_BRIDGE_RELAY_MARKER,
     ...relay,
   } as LocalhostBridgeRelay;
-  let body = { ...bridgeRequest };
-  if (relay.step) {
-    const identity = motionLocalhostRelayIdentity(context);
-    if (!identity || !(await ensureMotionLocalhostRelayChain(identity))) {
-      return fail("The Motion relay chain is not active.", {
-        errorCode: "localhost_bridge_relay_chain_expired",
-        statusCode: 409,
-      });
-    }
-    issuedRelay.chainId = identity.chainId;
-    issuedRelay.actionName = identity.actionName;
-    issuedRelay.inputHash = identity.inputHash;
-    issuedRelay.challenge = issueLocalhostBridgeChallenge(issuedRelay);
-    body = { ...body, motionRelayChallenge: issuedRelay.challenge };
-  }
+  const body = { ...bridgeRequest };
   const capability = issueLocalhostBridgeOperationCapability({
     bridgeToken,
     audience: createLocalhostBridgeAudience(rootPath),
@@ -193,14 +194,4 @@ export async function createLocalhostBridgeRelay(args: {
   issuedRelay.bridgeRequest = body;
   issuedRelay.bridgeOperationCapability = capability.capability;
   return issuedRelay as never;
-}
-
-export function issueLocalhostBridgeChallenge(
-  relay: LocalhostBridgeRelay,
-): string {
-  return signShortLivedToken({
-    resourceId: localhostBridgeRelayChallengeResourceId(relay),
-    agentLabel: crypto.randomBytes(32).toString("hex"),
-    ttlSeconds: 120,
-  });
 }

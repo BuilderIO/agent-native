@@ -4,23 +4,33 @@ import {
   setResponseStatus,
   setResponseHeader,
   getMethod,
+  getQuery,
   getRequestHeader,
 } from "h3";
 
 import { getAppConfig } from "../app-config/store.js";
+import { registerRecurringSweepHandler } from "../jobs/sweep-hooks.js";
+import {
+  readBrowserTabIdHeader,
+  readViewportModeHeader,
+} from "../server/agent-run-context.js";
 import { getConfiguredAppBasePath } from "../server/app-base-path.js";
-import { isLoopbackRequest } from "../server/auth.js";
 import {
   describeBearerCredentialRefusal,
   type BearerCredentialRefusal,
 } from "../server/bearer-credential-refusal.js";
 import { CREDENTIAL_MEMBERSHIP_UNAVAILABLE_MESSAGE } from "../server/credential-membership-unavailable.js";
+import { resolveEmbedRequestOrigin } from "../server/embed-request-origin.js";
 import { getH3App } from "../server/framework-request-handler.js";
 import { getOrigin } from "../server/google-oauth.js";
 import { readBody } from "../server/h3-helpers.js";
-import { trackMcpInitialize } from "./analytics.js";
+import { loadAllLazyActions } from "../server/lazy-actions.js";
+import { isDirectLoopbackRequest } from "../server/loopback.js";
+import { describeRefusedBearer, trackMcpAuthRefused } from "./analytics.js";
+import { warnIfRetiredInlineEnvSet } from "./app-cards.js";
+import { mcpApprovalRoute, mountMcpApprovalRoute } from "./approval-route.js";
+import { mcpApprovalAppId } from "./approval-store.js";
 import {
-  createMCPServerForRequest,
   verifyAuth,
   McpIdentityVerificationUnavailableError,
   McpIdentityVerificationRefusedError,
@@ -38,6 +48,7 @@ import {
   type MCPCallerIdentity,
   type MCPRequestMeta,
 } from "./build-server.js";
+import { handleMcpFetchRequest } from "./framework-fetch-handler.js";
 import {
   buildMcpOAuthChallenge,
   getMcpOAuthAudiences,
@@ -51,9 +62,16 @@ import {
   MCP_ROUTE_PREFIXES,
   joinMcpRoute,
 } from "./route-paths.js";
+import { sweepScriptApprovals } from "./script-approval-store.js";
+import { recoverScriptWrites } from "./script-writes.js";
+import {
+  hasUserTurnActions,
+  isAgentTurnGrantContext,
+  MCP_TURN_GRANT_HEADER,
+} from "./turn-grant-scope.js";
 
+export { createMCPServerForRequest } from "./build-server.js";
 export {
-  createMCPServerForRequest,
   verifyAuth,
   getAccessTokens,
   resolveOrgIdFromDomain,
@@ -62,6 +80,19 @@ export {
   selectMcpDirectoryWidgetWriteActions,
 };
 export type { MCPConfig, MCPCallerIdentity, MCPRequestMeta };
+
+// The URL parameter is for clients that can only be given a URL.
+function requestsScriptCatalogByQuery(event: H3Event): boolean {
+  try {
+    const catalog = getQuery(event).catalog;
+    return (
+      typeof catalog === "string" && catalog.trim().toLowerCase() === "script"
+    );
+  } catch {
+    // coercion-ok: an event without a readable URL asks for no catalog by query.
+    return false;
+  }
+}
 
 function deriveRequestMeta(event: H3Event): MCPRequestMeta {
   const forwardedProto = getRequestHeader(event, "x-forwarded-proto");
@@ -104,9 +135,20 @@ function deriveRequestMeta(event: H3Event): MCPRequestMeta {
     inlineAppsHeader === "1" ||
     inlineAppsHeader === "true" ||
     inlineAppsHeader === "yes";
+  const scriptCatalog =
+    getRequestHeader(event, "x-agent-native-mcp-catalog")
+      ?.trim()
+      .toLowerCase() === "script" || requestsScriptCatalogByQuery(event);
   const basePath = getConfiguredAppBasePath();
+  const turnGrant = getRequestHeader(event, MCP_TURN_GRANT_HEADER);
+  const browserTabId = readBrowserTabIdHeader(event);
+  const viewportMode = readViewportModeHeader(event);
   return {
     origin,
+    ...(turnGrant !== undefined ? { turnGrant } : {}),
+    ...(browserTabId ? { browserTabId } : {}),
+    ...(viewportMode ? { viewportMode } : {}),
+    ...(isAgentTurnGrantContext() ? { turnGrantExcluded: true } : {}),
     ...(basePath ? { basePath } : {}),
     target,
     transport: "http",
@@ -115,23 +157,8 @@ function deriveRequestMeta(event: H3Event): MCPRequestMeta {
     ...(mcpRetryToken ? { mcpRetryToken } : {}),
     ...(fullCatalog ? { fullCatalog } : {}),
     ...(inlineAppsRequested ? { inlineMcpApps: true } : {}),
+    ...(scriptCatalog ? { scriptCatalog: true } : {}),
   };
-}
-
-function isLoopbackOrigin(origin: string | undefined): boolean {
-  if (!origin) return false;
-  try {
-    const hostname = new URL(origin).hostname;
-    return (
-      hostname === "localhost" ||
-      hostname === "127.0.0.1" ||
-      hostname === "::1" ||
-      hostname === "[::1]" ||
-      hostname.startsWith("127.")
-    );
-  } catch {
-    return false;
-  }
 }
 
 function buildWebRequest(
@@ -232,6 +259,8 @@ const directoryLogMethods = new Set([
   "resources/list",
   "resources/templates/list",
   "resources/read",
+  "skills/list",
+  "skills/get",
   "prompts/list",
   "prompts/get",
   "ping",
@@ -292,10 +321,17 @@ function directoryProfileUnavailable(
   };
 }
 
-function identityVerificationUnavailable(event: H3Event): {
+function identityVerificationUnavailable(
+  event: H3Event,
+  error: McpIdentityVerificationUnavailableError,
+): {
   error: string;
-  message: string;
+  message?: string;
 } {
+  if (error.retryable === false) {
+    setResponseStatus(event, 500);
+    return { error: "Internal server error" };
+  }
   setResponseStatus(event, 503);
   setResponseHeader(event, "Retry-After", "5");
   return {
@@ -342,7 +378,8 @@ function identityVerificationRefused(
 async function handleMcpRequestInternal(
   event: H3Event,
   config: MCPConfig,
-  routePath = MCP_PUBLIC_ROUTE_PREFIX,
+  routePath: string,
+  approvalRoute: string,
   onMcpMethod?: (method: string) => void,
 ): Promise<
   Response | string | { error: string } | Record<string, unknown> | undefined
@@ -361,9 +398,15 @@ async function handleMcpRequestInternal(
     "x-agent-native-owner-email",
   );
   const requestMeta = deriveRequestMeta(event);
-  const hasLocalOwnerHint = Boolean(ownerEmailHeader?.trim());
+  const requestOrigin = getRequestHeader(event, "origin");
+  const directLocalRequest =
+    isDirectLoopbackRequest(event, { behindDevProxy: true }) &&
+    (requestOrigin === undefined || requestOrigin === requestMeta.origin);
+  const localOwnerHint = directLocalRequest ? ownerEmailHeader : undefined;
+  const hasLocalOwnerHint = Boolean(localOwnerHint?.trim());
   const directoryProfile =
-    routePath === MCP_DIRECTORY_ROUTE_PREFIX
+    routePath === MCP_DIRECTORY_ROUTE_PREFIX &&
+    config.directoryProfile?.directoryRoute !== false
       ? config.directoryProfile
       : undefined;
   if (routePath === MCP_DIRECTORY_ROUTE_PREFIX && !directoryProfile) {
@@ -385,17 +428,18 @@ async function handleMcpRequestInternal(
     : config;
   let authResult: Awaited<ReturnType<typeof verifyAuth>>;
   try {
-    authResult = await verifyAuth(authHeader, ownerEmailHeader, {
+    authResult = await verifyAuth(authHeader, localOwnerHint, {
+      allowLocalOwnerHint: hasLocalOwnerHint,
       allowDevOpen:
-        isLoopbackRequest(event) &&
-        isLoopbackOrigin(requestMeta.origin) &&
+        directLocalRequest &&
         (hasLocalOwnerHint || getAppConfig().mcp.allowDevOpen),
       resourceUrl: getMcpOAuthAudiences(event, routePath),
       requestOrigin: getOrigin(event),
+      event,
     });
   } catch (error) {
     if (error instanceof McpIdentityVerificationUnavailableError) {
-      return identityVerificationUnavailable(event);
+      return identityVerificationUnavailable(event, error);
     }
     if (error instanceof McpIdentityVerificationRefusedError) {
       return identityVerificationRefused(event, routePath);
@@ -414,6 +458,20 @@ async function handleMcpRequestInternal(
     };
   }
   if (!authResult.authed) {
+    if (authHeader) {
+      try {
+        trackMcpAuthRefused(
+          {
+            source: "http",
+            serverName: config.name,
+            appId: mcpApprovalAppId(config),
+          },
+          describeRefusedBearer(authHeader, authResult.refusal),
+        );
+      } catch (error) {
+        console.error("[mcp-analytics] Failed to record auth refusal:", error);
+      }
+    }
     setResponseStatus(event, 401);
     setResponseHeader(
       event,
@@ -424,18 +482,20 @@ async function handleMcpRequestInternal(
   }
 
   if (
-    authResult.identity?.orgId === undefined &&
-    authResult.identity?.orgDomain !== undefined
+    authResult.identity &&
+    authResult.identity.orgId === undefined &&
+    (authResult.identity.orgDomain !== undefined ||
+      Boolean(authResult.identity.userEmail))
   ) {
     try {
       const orgId = await resolveMcpIdentityOrgId(authResult.identity);
       authResult = {
         ...authResult,
-        identity: { ...authResult.identity, orgId },
+        identity: { ...authResult.identity, orgId: orgId ?? null },
       };
     } catch (error) {
       if (error instanceof McpIdentityVerificationUnavailableError) {
-        return identityVerificationUnavailable(event);
+        return identityVerificationUnavailable(event, error);
       }
       if (error instanceof McpIdentityVerificationRefusedError) {
         return identityVerificationRefused(event, routePath);
@@ -444,37 +504,20 @@ async function handleMcpRequestInternal(
     }
   }
 
+  await loadAllLazyActions();
   const body = method === "POST" ? await readBody(event) : undefined;
   onMcpMethod?.(directoryLogMethod(body) ?? method);
 
-  const initializeRequest = body
-    ? (Array.isArray(body) ? body : [body]).find(
-        (
-          m,
-        ): m is {
-          params?: {
-            capabilities?: unknown;
-            clientInfo?: { name?: unknown; version?: unknown };
-            protocolVersion?: unknown;
-          };
-        } =>
-          typeof m === "object" &&
-          m !== null &&
-          (m as { method?: unknown }).method === "initialize",
-      )
-    : undefined;
-
-  if (getAppConfig().observability.mcpDebugInitialize && initializeRequest) {
-    console.error(
-      "[MCP_DEBUG_INIT] clientInfo=",
-      JSON.stringify(initializeRequest.params?.clientInfo),
-      "capabilities=",
-      JSON.stringify(initializeRequest.params?.capabilities),
-    );
-  }
-
   const serverRequestMeta: MCPRequestMeta = {
     ...requestMeta,
+    resolveEmbedRequestOrigin: () => resolveEmbedRequestOrigin(event),
+    // A turn-grant call's review opens on the app's own page, which reads the
+    // browser session the grant was minted from.
+    approvalRoute:
+      requestMeta.turnGrant !== undefined &&
+      hasUserTurnActions(config.productionActions ?? config.actions)
+        ? mcpApprovalRoute("")
+        : approvalRoute,
     ...(requestConfig.createLocalAgentTaskClient
       ? {
           localAgentTaskClient: requestConfig.createLocalAgentTaskClient(event),
@@ -500,54 +543,19 @@ async function handleMcpRequestInternal(
       return directoryProfileUnavailable(event, error);
     }
   }
-  if (initializeRequest) {
-    const clientInfo = initializeRequest.params?.clientInfo;
-    const protocolVersion = initializeRequest.params?.protocolVersion;
-    trackMcpInitialize({
-      source: "http",
-      serverName: requestConfig.name,
-      serverVersion: requestConfig.version ?? "1.0.0",
-      ...(requestConfig.appId ? { appId: requestConfig.appId } : {}),
-      ...(typeof clientInfo?.name === "string"
-        ? { clientName: clientInfo.name }
-        : {}),
-      ...(typeof clientInfo?.version === "string"
-        ? { clientVersion: clientInfo.version }
-        : {}),
-      ...(requestMeta.clientName
-        ? { clientUserAgent: requestMeta.clientName }
-        : {}),
-      ...(typeof protocolVersion === "string" ? { protocolVersion } : {}),
-      ...(authResult.identity?.userEmail
-        ? { userId: authResult.identity.userEmail }
-        : {}),
-    });
-  }
-
-  const { createMcpHandler } = await import("@modelcontextprotocol/server");
-  const handler = createMcpHandler(
-    () =>
-      createMCPServerForRequest(
-        requestConfig,
-        authResult.identity,
-        serverRequestMeta,
-      ),
-    {
-      legacy: "stateless",
-      responseMode: "auto",
-    },
-  );
   const webRequest = buildWebRequest(event, method, routePath);
-  return handler.fetch(
-    webRequest,
-    method === "POST" ? { parsedBody: body } : undefined,
-  );
+  return handleMcpFetchRequest(webRequest, requestConfig, {
+    identity: authResult.identity,
+    requestMeta: serverRequestMeta,
+    parsedBody: body,
+  });
 }
 
 export async function handleMcpRequest(
   event: H3Event,
   config: MCPConfig,
   routePath = MCP_PUBLIC_ROUTE_PREFIX,
+  approvalRoute = mcpApprovalRoute(),
 ): Promise<
   Response | string | { error: string } | Record<string, unknown> | undefined
 > {
@@ -564,6 +572,7 @@ export async function handleMcpRequest(
       event,
       config,
       routePath,
+      approvalRoute,
       (requestMethod) => {
         method = requestMethod;
       },
@@ -592,17 +601,67 @@ export function mountMCP(
   config: MCPConfig,
   routePrefix = "/_agent-native",
 ): void {
+  warnIfRetiredInlineEnvSet();
   const routePaths =
     routePrefix === "/_agent-native"
       ? [...MCP_ROUTE_PREFIXES]
       : [joinMcpRoute(routePrefix, "/mcp")];
-  if (config.directoryProfile) routePaths.unshift(MCP_DIRECTORY_ROUTE_PREFIX);
+  if (
+    config.directoryProfile &&
+    config.directoryProfile.directoryRoute !== false
+  )
+    routePaths.unshift(MCP_DIRECTORY_ROUTE_PREFIX);
+  if (config.appApprovalPage && routePrefix !== "/_agent-native") {
+    throw new Error(
+      `appApprovalPage needs MCP mounted under /_agent-native, where the app's review page reads approvals, not under ${routePrefix}.`,
+    );
+  }
 
+  mountMcpApprovalRoute(
+    nitroApp,
+    {
+      appId: mcpApprovalAppId(config),
+      // Only a signed-in caller makes a grant, and MCP runs its calls from
+      // `productionActions` when there is one (`selectMcpActionSurface`).
+      actions: config.productionActions ?? config.actions,
+      appPage: config.appApprovalPage === true,
+    },
+    routePrefix,
+  );
+  const approvalActions = config.productionActions ?? config.actions;
+  if (routePrefix === "/_agent-native" && hasUserTurnActions(approvalActions)) {
+    mountMcpApprovalRoute(
+      nitroApp,
+      {
+        appId: mcpApprovalAppId(config),
+        actions: approvalActions,
+        appPage: config.appApprovalPage === true,
+      },
+      "",
+    );
+  }
+  const scriptLedgerAppId = mcpApprovalAppId(config);
+  registerRecurringSweepHandler(
+    `mcp-script-ledger:${scriptLedgerAppId}`,
+    async ({ deadlineAt }) => {
+      await recoverScriptWrites({
+        appId: scriptLedgerAppId,
+        actions: config.productionActions ?? config.actions,
+        deadlineAt,
+      });
+      await sweepScriptApprovals(scriptLedgerAppId);
+    },
+  );
   for (const routePath of routePaths) {
     getH3App(nitroApp).use(
       routePath,
       defineEventHandler(async (event) => {
-        return handleMcpRequest(event as H3Event, config, routePath);
+        return handleMcpRequest(
+          event as H3Event,
+          config,
+          routePath,
+          mcpApprovalRoute(routePrefix),
+        );
       }),
     );
   }

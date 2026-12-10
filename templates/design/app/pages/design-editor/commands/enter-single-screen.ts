@@ -26,7 +26,6 @@ export interface EnterSingleScreenArgs {
   setCreatedOverviewLayerSelection: Dispatch<
     SetStateAction<{ screenId: string; layerId: string } | null>
   >;
-  setDrawMode: Dispatch<SetStateAction<boolean>>;
   setHoveredElement: Dispatch<SetStateAction<ElementInfo | null>>;
   setInteractDeviceName: Dispatch<SetStateAction<string>>;
   setInteractDeviceSize: Dispatch<
@@ -36,7 +35,7 @@ export interface EnterSingleScreenArgs {
   setPinMode: Dispatch<SetStateAction<boolean>>;
   setScreenZoom: Dispatch<SetStateAction<number>>;
   setSelectedElement: Dispatch<SetStateAction<ElementInfo | null>>;
-  setVectorEditingState: (value: null) => void;
+  setVectorEditingState: (value: null) => boolean | void;
   setViewMode: Dispatch<SetStateAction<"single" | "overview">>;
   viewModeRef: RefObject<"single" | "overview">;
 }
@@ -63,7 +62,6 @@ export function runEnterSingleScreen(
     setActiveFileId,
     setActiveTool,
     setCreatedOverviewLayerSelection,
-    setDrawMode,
     setHoveredElement,
     setInteractDeviceName,
     setInteractDeviceSize,
@@ -108,6 +106,7 @@ export function runEnterSingleScreen(
         }
       : undefined,
   );
+  if (setVectorEditingState(null) === false) return false;
   if (
     viewModeRef.current === "single" &&
     (!fileId || fileId === activeFileId)
@@ -130,7 +129,6 @@ export function runEnterSingleScreen(
   pendingOverviewLayerSelectionRef.current = null;
   clearPendingOverviewLayerSelectionTimer();
   setCreatedOverviewLayerSelection(null);
-  setVectorEditingState(null);
   const restoredZoom = resolveScreenEntryZoom(
     targetFileId,
     screenZoomByIdRef.current,
@@ -138,7 +136,6 @@ export function runEnterSingleScreen(
   );
   const enterScreen = () => {
     if (fileId) setActiveFileId(fileId);
-    setDrawMode(false);
     setPinMode(false);
     setMode(entryMode);
     setSelectedElement(null);

@@ -23,6 +23,7 @@ const rawClient = {
 };
 
 vi.mock("../../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => rawClient,
   isProductionServerlessFunctionRuntime: () => false,
   retryOnDdlRace: (fn: () => unknown) => fn(),
@@ -60,6 +61,7 @@ const {
 } = await import("./index.js");
 const { getRequestRunContext, runWithRequestContext } =
   await import("../../server/request-context.js");
+const { stopBackgroundJobs } = await import("../../server/background-jobs.js");
 
 const OWNER = "alice@example.com";
 
@@ -82,6 +84,7 @@ function okRunner(
     exitCode: number | null;
     timedOut: boolean;
     bridgeToolsUsed: string[];
+    stdoutTruncated: boolean;
   }> = {},
 ) {
   const execute = vi.fn(async () => ({
@@ -97,7 +100,7 @@ function okRunner(
 }
 
 beforeEach(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   __resetStoreLedgerSnapshotForTests();
   serverless = false;
   resetSandboxExecutionsStoreForTests();
@@ -162,6 +165,45 @@ describe("driveSandboxExecution", () => {
     expect(execute).toHaveBeenCalledTimes(1);
     expect(fireInternalDispatch).not.toHaveBeenCalled();
   });
+
+  it("lets a closing server wait for an in-process execution to save its result", async () => {
+    let finish!: () => void;
+    const execute = vi.fn(
+      () =>
+        new Promise<{
+          stdout: string;
+          stderr: string;
+          exitCode: number;
+          timedOut: boolean;
+          bridgeToolsUsed: string[];
+        }>((resolve) => {
+          finish = () =>
+            resolve({
+              stdout: "done",
+              stderr: "",
+              exitCode: 0,
+              timedOut: false,
+              bridgeToolsUsed: [],
+            });
+        }),
+    );
+    registerSandboxExecutionRunner({ execute }, { replace: true });
+    const row = await makeExecution();
+    await driveSandboxExecution(row.id);
+    await vi.waitFor(() => expect(execute).toHaveBeenCalledOnce());
+
+    let stopped = false;
+    const stopping = stopBackgroundJobs().then(() => {
+      stopped = true;
+    });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(stopped).toBe(false);
+
+    finish();
+    await stopping;
+    const updated = await getSandboxExecutionInternal(row.id);
+    expect(updated!.status).toBe("succeeded");
+  });
 });
 
 describe("processQueuedSandboxExecution", () => {
@@ -185,12 +227,38 @@ describe("processQueuedSandboxExecution", () => {
     expect(input.context?.userEmail).toBe(OWNER);
     expect(input.context?.orgId).toBe("org-1");
     expect(input.context?.caller).toBe("tool");
+    expect(input.context).not.toHaveProperty("networkProtocol");
 
     const done = await getSandboxExecutionInternal(row.id);
     expect(done!.status).toBe("succeeded");
     expect(done!.stdout).toBe("42");
     expect(done!.bridgeToolsUsed).toEqual(["provider-api-request"]);
     expect(done!.finishedAt).not.toBeNull();
+  });
+
+  it("gives the runner the execution's output budget and keeps its truncation flag", async () => {
+    const execute = okRunner({ stdout: "cut", stdoutTruncated: true });
+    const row = await makeExecution({ maxOutputChars: 4_000_000 });
+
+    await processQueuedSandboxExecution(row.id);
+
+    const input = execute.mock.calls[0][0] as { maxOutputChars?: number };
+    expect(input.maxOutputChars).toBe(4_000_000);
+    expect(await getSandboxExecutionInternal(row.id)).toMatchObject({
+      stdout: "cut",
+      stdoutTruncated: true,
+    });
+  });
+
+  it("runs the code as the caller that queued it, over the same protocol", async () => {
+    const execute = okRunner();
+    const row = await makeExecution({ caller: "mcp", networkProtocol: "mcp" });
+
+    await processQueuedSandboxExecution(row.id);
+
+    expect(execute.mock.calls[0][0]).toMatchObject({
+      context: { caller: "mcp", networkProtocol: "mcp", userEmail: OWNER },
+    });
   });
 
   it("restores the queued action surface before a runner resolves bridge actions", async () => {

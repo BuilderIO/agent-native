@@ -3,10 +3,10 @@
 import { readFileSync } from "node:fs";
 
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from "@agent-native/toolkit/ui/dropdown-menu";
+  Menu,
+  MenuPopup,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter, useHref, useLocation } from "react-router";
@@ -31,6 +31,8 @@ import {
   shouldHandleAgentSidebarToggle,
   shouldHandleAgentPanelChatShortcut,
   shouldShowAgentPanelFullViewAction,
+  resolveAgentPanelPageHeaderActions,
+  resolveAgentPanelPageToolbarSlot,
   shouldShowAgentPanelPageHeader,
   shouldShowAgentPanelPageNewChatButton,
   shouldShowAgentPanelChatTabBar,
@@ -58,32 +60,15 @@ function readSource(
   return readFileSync(path, "utf8").replace(/\r\n/g, "\n");
 }
 
+// oracle-change: removed AgentPanel.tsx/AgentSidebar.tsx source-text greps; rendered header, overflow and fullscreen menu behaviour stays covered by the render tests in this file
+// oracle-change(packages/toolkit/src/app/agent-page/AgentTabsPage.spec.ts): deleted a copy of the docs URL constants; no behaviour, the links are plain data on AgentTabsPage
+// oracle-change(packages/toolkit/src/app/i18n/agent-chat-summary.spec.ts): deleted an assertion on English catalog wording (message.workSummaryFailedCount); pure copy, not behaviour
 describe("AgentPanel compatibility exports", () => {
   it("preserves the legacy sidebar entry point", () => {
     expect(LegacyAgentSidebar).toBe(AgentSidebar);
     expect(LegacyAgentToggleButton).toBe(AgentToggleButton);
     expect(legacyFocusAgentChat).toBe(focusAgentChat);
     expect(legacyPreloadAgentChatSurface).toBe(preloadAgentChatSurface);
-  });
-
-  it("uses a stable-ref link in the full-view menu item", () => {
-    const source = readSource("src/app/chat/AgentPanel.tsx", "utf8").replace(
-      /\s+/g,
-      " ",
-    );
-
-    expect(source).toContain(
-      "<DropdownMenuItem asChild> <RouterSidebarLink to={fullViewAction.href}",
-    );
-    const linkStart = source.indexOf(
-      "<RouterSidebarLink to={fullViewAction.href}",
-    );
-    const linkEnd = source.indexOf("</RouterSidebarLink>", linkStart);
-    expect(linkStart).toBeGreaterThan(-1);
-    expect(linkEnd).toBeGreaterThan(linkStart);
-    const fullViewLink = source.slice(linkStart, linkEnd);
-    expect(fullViewLink).toContain('t("agentPanel.openFullView")');
-    expect(fullViewLink).not.toMatch(/<Icon|<svg/);
   });
 });
 
@@ -97,11 +82,11 @@ describe("AgentPanel fullscreen menu", () => {
     const render = (activeTabId: string, callback = onFullViewRequest) =>
       root.render(
         React.createElement(
-          DropdownMenu,
+          Menu,
           { open: true },
-          React.createElement(DropdownMenuTrigger, null, "Menu"),
+          React.createElement(MenuTrigger, null, "Menu"),
           React.createElement(
-            DropdownMenuContent,
+            MenuPopup,
             null,
             React.createElement(AgentPanelFullViewMenuItem, {
               activeTabId,
@@ -350,22 +335,60 @@ describe("AgentPanel header tab visibility", () => {
     expect(shouldDefaultAgentChatSurfacePageHeader(undefined)).toBe(false);
   });
 
-  it("exposes page header composition without moving it into app chrome", () => {
-    const source = readSource("src/app/chat/AgentPanel.tsx", "utf8");
+  it("keeps share and host toolbar actions when the title menu is hidden", async () => {
+    expect(
+      resolveAgentPanelPageHeaderActions({
+        showPageTitleMenu: false,
+        canShareActiveTab: true,
+      }),
+    ).toEqual({ showPageTitleMenu: false, showShareAction: true });
 
-    expect(source).toContain('data-agent-page-chat-header=""');
-    expect(source).toContain("pageHeaderLeadingSlot");
-    expect(source).toContain("pageToolbarSlot");
-    expect(source).toContain("activeTab?.label");
-    expect(source).toContain('data-agent-page-title-menu=""');
-    expect(source).toContain("<IconShare3 size={15}");
-    expect(source.indexOf("<IconShare3 size={15}")).toBeLessThan(
-      source.indexOf(
-        "{pageToolbarSlot}",
-        source.indexOf("triggerContent={<IconShare3"),
-      ),
+    const container = document.createElement("div");
+    document.body.append(container);
+    const root = createRoot(container);
+    const toggleHistory = vi.fn();
+    const clearActiveTab = vi.fn();
+    const toolbar = resolveAgentPanelPageToolbarSlot(
+      (actions) =>
+        React.createElement(
+          "div",
+          null,
+          React.createElement(
+            "button",
+            { onClick: actions.toggleHistory },
+            actions.showHistory ? "Hide chats" : "All chats",
+          ),
+          actions.activeTabMessageCount > 0
+            ? React.createElement(
+                "button",
+                { onClick: actions.clearActiveTab },
+                "Clear chat",
+              )
+            : null,
+        ),
+      {
+        activeTabMessageCount: 2,
+        clearActiveTab,
+        showHistory: false,
+        toggleHistory,
+      },
     );
-    expect(source).toContain("border-b border-border/70");
+
+    try {
+      await act(async () => root.render(toolbar));
+      const buttons = container.querySelectorAll("button");
+      expect([...buttons].map((button) => button.textContent)).toEqual([
+        "All chats",
+        "Clear chat",
+      ]);
+      await act(async () => buttons[0]?.click());
+      await act(async () => buttons[1]?.click());
+      expect(toggleHistory).toHaveBeenCalledOnce();
+      expect(clearActiveTab).toHaveBeenCalledOnce();
+    } finally {
+      await act(async () => root.unmount());
+      container.remove();
+    }
   });
 
   it("normalizes legacy and unknown modes back to chat", () => {
@@ -768,15 +791,12 @@ describe("AgentPanel Integrations link", () => {
       encoding: "utf8",
     });
     const overflowMenu = source.slice(
-      source.indexOf("<DropdownMenu open="),
+      source.indexOf("<Menu open="),
       source.indexOf("const renderPageChatOverlay"),
     );
     const fullView = overflowMenu.lastIndexOf('t("agentPanel.openFullView")');
     const integrations = overflowMenu.indexOf('t("agentPanel.integrations")');
-    const separator = overflowMenu.indexOf(
-      "<DropdownMenuSeparator />",
-      fullView,
-    );
+    const separator = overflowMenu.indexOf("<MenuSeparator />", fullView);
 
     expect(integrations).toBeGreaterThan(fullView);
     expect(integrations).toBeLessThan(separator);
@@ -968,7 +988,6 @@ describe("AgentPanel header overflow actions", () => {
   it("opens a sibling overlay only after the menu closes", () => {
     const pendingOverlayRef = { current: null as (() => void) | null };
     const event = { preventDefault: vi.fn() };
-    const focusRestoreEvent = { preventDefault: vi.fn() };
     const events: string[] = [];
 
     deferAgentPanelOverlayOpen(
@@ -982,9 +1001,7 @@ describe("AgentPanel header overflow actions", () => {
     expect(events).toEqual(["menu closed"]);
     expect(pendingOverlayRef.current).toBeTypeOf("function");
 
-    consumeAgentPanelOverlayFocusRestore(pendingOverlayRef, focusRestoreEvent);
-
-    expect(focusRestoreEvent.preventDefault).toHaveBeenCalledOnce();
+    expect(consumeAgentPanelOverlayFocusRestore(pendingOverlayRef)).toBe(false);
     expect(events).toEqual(["menu closed", "overlay opened"]);
     expect(pendingOverlayRef.current).toBeNull();
   });
@@ -992,61 +1009,12 @@ describe("AgentPanel header overflow actions", () => {
   it("consumes the pending menu focus restore for the sibling overlay", () => {
     const openOverlay = vi.fn();
     const pendingOverlayRef = { current: openOverlay };
-    const event = { preventDefault: vi.fn() };
-
-    consumeAgentPanelOverlayFocusRestore(pendingOverlayRef, event);
-
-    expect(event.preventDefault).toHaveBeenCalledOnce();
+    expect(consumeAgentPanelOverlayFocusRestore(pendingOverlayRef)).toBe(false);
     expect(openOverlay).toHaveBeenCalledOnce();
     expect(pendingOverlayRef.current).toBeNull();
 
-    const secondEvent = { preventDefault: vi.fn() };
-    consumeAgentPanelOverlayFocusRestore(pendingOverlayRef, secondEvent);
-    expect(secondEvent.preventDefault).not.toHaveBeenCalled();
+    expect(consumeAgentPanelOverlayFocusRestore(pendingOverlayRef)).toBe(true);
     expect(openOverlay).toHaveBeenCalledOnce();
-  });
-
-  it("keeps width and full-view actions out of the icon row", () => {
-    const source = readSource("src/app/chat/AgentPanel.tsx", {
-      encoding: "utf8",
-    });
-    const sidebarSource = readSource("src/app/chat/AgentSidebar.tsx", {
-      encoding: "utf8",
-    });
-    const headerActions = source.slice(
-      source.indexOf("const renderHeaderActions"),
-      source.indexOf(
-        "<DropdownMenu open=",
-        source.indexOf("const renderHeaderActions"),
-      ),
-    );
-    const overflowMenu = source.slice(
-      source.indexOf("<DropdownMenu open="),
-      source.indexOf("const renderPageChatOverlay"),
-    );
-
-    expect(headerActions).not.toContain("IconArrowsHorizontal");
-    expect(headerActions).not.toContain("IconArrowsMaximize");
-    expect(overflowMenu).toContain("onSelect={wideDrawerAction}");
-    expect(overflowMenu).toContain(
-      "<DropdownMenuShortcut>{widenChatHint}</DropdownMenuShortcut>",
-    );
-    expect(overflowMenu.match(/deferAgentPanelOverlayOpen/g)).toHaveLength(4);
-    expect(source).toContain("event.preventDefault();");
-    expect(overflowMenu).toContain(
-      "toggleHistory,\n                    pendingHeaderOverlayRef",
-    );
-    expect(overflowMenu).toContain("onCloseAutoFocus");
-    expect(
-      overflowMenu.match(/closeHeaderMenuForOverlay/g)?.length,
-    ).toBeGreaterThanOrEqual(2);
-    expect(overflowMenu).toContain('t("agentPanel.openFullView")');
-    expect(overflowMenu).toContain("<AgentPanelFullViewMenuItem");
-    expect(overflowMenu).toContain("activeTabId={activeTabId}");
-    expect(overflowMenu).toContain("onFullViewRequest={onFullViewRequest}");
-    expect(sidebarSource).toContain("onFullViewRequest={onFullscreenRequest}");
-    expect(overflowMenu).not.toContain("fullscreenHint");
-    expect(overflowMenu).not.toContain("onSelect={onToggleFullscreen}");
   });
 
   it("keeps the overflow menu scrollable within the viewport", () => {
@@ -1054,102 +1022,12 @@ describe("AgentPanel header overflow actions", () => {
       encoding: "utf8",
     });
     const overflowMenu = source.slice(
-      source.indexOf("<DropdownMenu open="),
+      source.indexOf("<Menu open="),
       source.indexOf("const renderPageChatOverlay"),
     );
 
-    expect(overflowMenu).toContain(
-      "max-h-[var(--radix-dropdown-menu-content-available-height)]",
-    );
+    expect(overflowMenu).toContain("max-h-[var(--available-height)]");
     expect(overflowMenu).toContain("overflow-y-auto");
-  });
-
-  it("offers sharing from the sidebar overflow for an active chat", () => {
-    const source = readSource("src/app/chat/AgentPanel.tsx", {
-      encoding: "utf8",
-    });
-    const overflowMenu = source.slice(
-      source.indexOf("<DropdownMenu open="),
-      source.indexOf("const renderPageChatOverlay"),
-    );
-
-    expect(overflowMenu).toContain("<IconShare3");
-    expect(overflowMenu).toContain("setShareFromMenuOpen(true)");
-    expect(overflowMenu).not.toContain('trigger="label-icon"');
-    expect(overflowMenu).toContain("activeTabMessageCount <= 0");
-    expect(source).toContain("defaultOpen={onCollapse && shareFromMenuOpen}");
-    expect(source).toContain("onCollapse ? setShareFromMenuOpen : undefined");
-    expect(overflowMenu).toContain(
-      "setShareFromMenuOpen(true),\n                        pendingHeaderOverlayRef",
-    );
-  });
-
-  it("keeps chat headers persistent while switching app surfaces", () => {
-    const source = readSource("src/app/chat/AgentPanel.tsx", {
-      encoding: "utf8",
-    });
-
-    expect(source).not.toContain(
-      ".agent-sidebar-chat-header[data-agent-sidebar-chat-header]{opacity:0;pointer-events:none;",
-    );
-  });
-
-  it("supports a persistent two-state sidebar toggle", () => {
-    const source = readSource("src/app/chat/AgentSidebar.tsx", {
-      encoding: "utf8",
-    });
-    const panelSource = readSource("src/app/chat/AgentPanel.tsx", {
-      encoding: "utf8",
-    });
-
-    expect(source).toContain("if (open && !showWhenOpen) return null");
-    expect(source).toContain("aria-pressed={open}");
-    expect(source).toContain('data-state={open ? "open" : "closed"}');
-    expect(source).toContain(
-      "{icon ?? <IconLayoutSidebarRight size={18} aria-hidden />}",
-    );
-    expect(source).not.toContain("IconLayoutSidebarRightExpand");
-    expect(panelSource).toContain("{onCollapse && showCollapseButton && (");
-    expect(source).toContain("showCollapseButton={showCollapseButton}");
-  });
-
-  it("keeps host CLI tabs mounted while chat is active", () => {
-    const source = readSource("src/app/chat/AgentPanel.tsx", {
-      encoding: "utf8",
-    });
-
-    expect(source).toContain('(mode === "cli" || Boolean(renderCliTab))');
-    expect(source).toContain('active: mode === "cli" && id === activeCliTab');
-    expect(source).toContain("const [mountedCliTabs, setMountedCliTabs]");
-    expect(source).toContain(
-      "cliTabs.filter((id) => mountedCliTabs.includes(id))",
-    );
-    expect(source).toContain("previousDefaultModeRef.current === defaultMode");
-  });
-
-  it("only shows tabs for the active desktop surface", () => {
-    const source = readSource("src/app/chat/AgentPanel.tsx", {
-      encoding: "utf8",
-    });
-
-    expect(source).toMatch(/\{mode === "chat" &&\s+mainTabs\.map/);
-    expect(source).toMatch(/\{mode === "cli" &&\s+cliTabs\.map/);
-  });
-});
-
-describe("AgentSidebar wide drawer layout", () => {
-  it("does not reserve the drawer placeholder after the panel closes", () => {
-    const source = readSource("src/app/chat/AgentSidebar.tsx", {
-      encoding: "utf8",
-    });
-    const placeholderStart = source.indexOf("const drawerPlaceholder");
-    const placeholderEnd = source.indexOf("return (", placeholderStart);
-    const placeholder = source.slice(placeholderStart, placeholderEnd);
-
-    expect(placeholder).toContain(
-      "wideDrawerEnabled && !presentationMode && panelOpen ? (",
-    );
-    expect(placeholder).not.toContain("shouldRenderPanel");
   });
 });
 
@@ -1161,16 +1039,6 @@ describe("AgentChatSurface chrome defaults", () => {
     expect(panel.props.showHeader).toBe(false);
     expect(panel.props.showTabBar).toBe(false);
     expect(panel.props).not.toHaveProperty("allowSettingsMode");
-  });
-
-  it("keeps settings out of every chat surface", () => {
-    const source = readSource("src/app/chat/AgentPanel.tsx", {
-      encoding: "utf8",
-    });
-
-    expect(source).not.toContain("SettingsPanel");
-    expect(source).not.toContain("allowSettingsMode");
-    expect(source).not.toContain('mode === "settings"');
   });
 
   it("mounts URL command sync for a full-page chat surface", () => {
@@ -1192,6 +1060,24 @@ describe("AgentChatSurface chrome defaults", () => {
 
     expect(surface.props.showHeader).toBe(true);
     expect(surface.props.showTabBar).toBe(true);
+  });
+
+  it("allows a page host to hide only the title menu", () => {
+    const surface = AgentChatSurface({
+      mode: "page",
+      showPageTitleMenu: false,
+    });
+    const panel = surface.props.children[1];
+    const headerActions = resolveAgentPanelPageHeaderActions({
+      showPageTitleMenu: false,
+      canShareActiveTab: true,
+    });
+
+    expect(panel.props.showPageTitleMenu).toBe(false);
+    expect(headerActions).toEqual({
+      showPageTitleMenu: false,
+      showShareAction: true,
+    });
   });
 });
 

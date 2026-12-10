@@ -1,10 +1,17 @@
-import { orgMembers as distOrgMembers } from "@agent-native/core/org";
+import {
+  orgMembers as distOrgMembers,
+  organizations as distOrganizations,
+} from "@agent-native/core/org";
+import type { SQL } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { registerFeatureFlags } from "../../../packages/core/src/feature-flags/registry.js";
 import { CROSS_APP_ORG_FEDERATION_FLAG } from "../../../packages/core/src/org/feature-flags.js";
-import { orgMembers as sourceOrgMembers } from "../../../packages/core/src/org/schema.js";
+import {
+  orgMembers as sourceOrgMembers,
+  organizations as sourceOrganizations,
+} from "../../../packages/core/src/org/schema.js";
 import { runWithRequestContext } from "../../../packages/core/src/server/request-context.js";
 import { registerShareableResource } from "../../../packages/core/src/sharing/registry.js";
 import * as schema from "../server/db/schema.js";
@@ -14,6 +21,7 @@ const mocks = vi.hoisted(() => ({
   db: undefined as any,
   executedStatements: [] as unknown[],
   linkedOrganization: false,
+  transactionPrincipalType: "user" as "user" | "org",
   restoreClaimInserts: [] as Array<{
     table: unknown;
     values: {
@@ -38,7 +46,6 @@ vi.mock(
 );
 
 vi.mock("../server/lib/design-versions.js", () => ({
-  cleanupPreparedDesignVersionCheckpoint: vi.fn(),
   persistPreparedDesignVersionCheckpoint: vi.fn(),
   prepareDesignVersionBeforeAgentEditInVersionLock: vi.fn(async () => null),
   snapshotDesignBeforeAgentEditInVersionLock: vi.fn(),
@@ -104,6 +111,7 @@ const design = {
 
 function makeChain(transaction: boolean) {
   let table: unknown;
+  let predicate: SQL;
   const chain: any = {
     from(nextTable: unknown) {
       table = nextTable;
@@ -112,7 +120,8 @@ function makeChain(transaction: boolean) {
     innerJoin() {
       return chain;
     },
-    where() {
+    where(condition: SQL) {
+      predicate = condition;
       return chain;
     },
     limit() {
@@ -131,12 +140,26 @@ function makeChain(transaction: boolean) {
             if (mocks.linkedOrganization) return [{ id: "member-1" }];
             throw new Error('relation "org_members" does not exist');
           }
+          if (table === distOrganizations || table === sourceOrganizations) {
+            return mocks.linkedOrganization
+              ? [
+                  {
+                    identityAuthority: "https://dispatch.example.test",
+                    identityId: "dispatch-org-1",
+                  },
+                ]
+              : [];
+          }
           if (table === schema.designFiles) {
-            return transaction ? [file, otherFile] : [file];
+            if (!transaction) return [file];
+            const { params } = new PgDialect().sqlToQuery(predicate);
+            return [file, otherFile].filter((row) => params.includes(row.id));
           }
           if (table === schema.designs) return [design];
           if (table === schema.designShares) {
-            return transaction ? [] : [{ role: "editor" }];
+            return transaction
+              ? []
+              : [{ role: "editor", principalType: "user" }];
           }
           return [];
         })
@@ -177,7 +200,12 @@ function makeDatabase() {
       }
       if (normalizedSql.includes("organizations")) {
         return {
-          rows: [{ identity_authority: "dispatch", identity_id: null }],
+          rows: [
+            {
+              identity_authority: "https://dispatch.example.test",
+              identity_id: "dispatch-org-1",
+            },
+          ],
           rowsAffected: 1,
         };
       }
@@ -195,7 +223,6 @@ function makeDatabase() {
               data_operation_revisions: "{}",
               live_collaboration_enabled: false,
               project_type: "prototype",
-              design_system_id: null,
               created_at: "2026-09-19T00:00:00.000Z",
               updated_at: design.updatedAt,
               owner_email: design.ownerEmail,
@@ -207,7 +234,12 @@ function makeDatabase() {
         };
       }
       if (normalizedSql.includes("design_shares")) {
-        return { rows: [{ role: "editor" }], rowsAffected: 1 };
+        return {
+          rows: [
+            { role: "editor", principal_type: mocks.transactionPrincipalType },
+          ],
+          rowsAffected: 1,
+        };
       }
       return { rows: [], rowsAffected: 0 };
     }),
@@ -233,6 +265,7 @@ describe("delete-file transactional access compatibility", () => {
   beforeEach(() => {
     mocks.executedStatements = [];
     mocks.linkedOrganization = false;
+    mocks.transactionPrincipalType = "user";
     mocks.restoreClaimInserts = [];
     mocks.db = makeDatabase();
     registerFeatureFlags([CROSS_APP_ORG_FEDERATION_FLAG]);
@@ -283,6 +316,7 @@ describe("delete-file transactional access compatibility", () => {
 
   it("translates feature-flag settings placeholders inside the transaction", async () => {
     mocks.linkedOrganization = true;
+    mocks.transactionPrincipalType = "org";
     mocks.db = makeDatabase();
 
     const result = await runWithRequestContext(
@@ -303,14 +337,14 @@ describe("delete-file transactional access compatibility", () => {
       .filter((query) =>
         query?.sql.replaceAll('"', "").includes("public.settings"),
       );
-    expect(settingsQueries).toHaveLength(2);
+    expect(settingsQueries).toHaveLength(1);
     expect(settingsQueries.every((query) => !query?.sql.includes("?"))).toBe(
       true,
     );
-    expect(settingsQueries.map((query) => query?.params)).toEqual(
+    expect(settingsQueries[0]?.params).toEqual(
       expect.arrayContaining([
-        ["o:org-1:feature-flag:organization.cross-app-federation"],
-        ["feature-flag:organization.cross-app-federation"],
+        "o:org-1:feature-flag:organization.cross-app-federation",
+        "feature-flag:organization.cross-app-federation",
       ]),
     );
   });

@@ -21,7 +21,12 @@ import { runScreenVisualDuplicateChange } from "@/pages/design-editor/commands/s
 import { runVisualDuplicateChange } from "@/pages/design-editor/commands/visual-duplicate-change";
 import type { DesignFile } from "@/pages/design-editor/types";
 
-vi.mock("sonner", () => ({ toast: { error: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 const ORIGINAL_NODE_ID = "an-aside-original";
 const CLONE_NODE_ID = "an-copy-dmhhtd51h4jy";
@@ -142,9 +147,11 @@ function duplicateThroughBridgeMessage() {
       activeFile,
       applyLocalContentUpdate: (content) => {
         nextContent = content;
+        return { status: "accepted", content, nodeIdMap: new Map() };
       },
       canEditDesign: true,
       getFreshActiveContent: () => nextContent,
+      localContentUndoStackRef: { current: [] },
       selectedElement: null,
       selectedLayerIdsState: [],
       setSelectedElement: () => {},
@@ -257,9 +264,11 @@ describe("alt-drag clone identity", () => {
         componentLinks: componentContext("screen-a", docs),
         applyLocalContentUpdate: (content) => {
           nextContent = content;
+          return { status: "accepted", content, nodeIdMap: new Map() };
         },
         canEditDesign: true,
         getFreshActiveContent: () => nextContent,
+        localContentUndoStackRef: { current: [] },
         selectedElement: null,
         selectedLayerIdsState: [],
         setSelectedElement: () => {},
@@ -377,6 +386,7 @@ describe("alt-drag clone identity", () => {
           applyLocalContentUpdate,
           canEditDesign: true,
           getFreshActiveContent: () => baseContent,
+          localContentUndoStackRef: { current: [] },
           selectedElement: null,
           selectedLayerIdsState: [],
           setSelectedElement: () => {},

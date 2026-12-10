@@ -26,7 +26,7 @@ Settings Kit は、すべてのアプリに同じ構成の設定ページを1つ
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
 | アカウント   | プロフィール (`profile`)、設定 (`preferences`)、セキュリティ (`security`)                                                                                    | 全員             |
 | 接続         | 連携 (`integrations`、Builder.io は `integrations/builder`)、API キー (`api-keys`)                                                                           | 全員             |
-| エージェント | モデル (`model`)、指示 (`instructions`)、メモリ (`memory`)、スキル (`skills`)、ファイル (`files`)、サブエージェント (`sub-agents`)                           | 全員             |
+| エージェント | モデル (`model`)、承認 (`approvals`)、指示 (`instructions`)、メモリ (`memory`)、スキル (`skills`)、ファイル (`files`)、サブエージェント (`sub-agents`)       | 全員             |
 | 組織         | 一般 (`org`)、メンバー (`members`)、使用状況 (`usage`)                                                                                                       | 全員             |
 | 組織         | 認証 (`auth`)、アプリ (`apps`)、インフラストラクチャ (`infra`)、監査ログ (`audit`)                                                                           | オーナーと管理者 |
 | アプリ名     | 一般 (`app`)、通知 (`notifications`)、自動化 (`automations`)、チャンネル (`channels`)、MCP サーバー (`mcp`)、クリエイティブコンテキスト (`creative-context`) | 全員             |
@@ -170,6 +170,12 @@ buildSettingsRoute("model", null, { anchor: "limits" }); // /settings/model#limi
 
 オーナーと管理者は、組織のプロバイダーキーと Builder.io 接続を優先して使い、自分のものは予備として使います。メンバーは自分のものを優先します。キーを保存するとき、オーナーと管理者は既定で組織用に保存し、**個人** を選ぶこともできます。メンバーは個人用に保存します。
 
+### 自分の画面から Builder.io に接続する {#builder-connect-flow}
+
+`@agent-native/toolkit/app/settings` の `useBuilderStatus` と `useBuilderConnectFlow` を使うと、アプリ独自の画面に Builder.io 接続ボタンを配置できます。`useBuilderStatus` は接続が設定されているかを返し、`useBuilderConnectFlow` は接続ポップアップを開く `start()` を返します。
+
+特定の接続を指定する必要がない限り、`scope` を付けずに `start()` を呼び出してください。その場合、サーバーは上の表に従ってロールで接続先を選びます。オーナーと管理者は組織として接続し、メンバーは個人として接続します。オーナーや管理者が `scope: "personal"` を渡すと拒否されます。すべてのユーザーが一人だけの組織を所有するアプリでは、全ユーザーがオーナーになるため、`scope` を省略すると、各ユーザーの接続はその組織の接続になります。
+
 ## UX の基準 {#ux-standard}
 
 - 長期的に使う設定は設定ページに置きます。エージェントのサイドバーには設定を直接表示せず、該当ページへのリンクを置きます。
@@ -185,6 +191,8 @@ Agent-Native は、条件を満たすオープンソース利用に OpenAI 公�
 ChatGPT プランのラボはデフォルトでオフです。**設定 → Labs** で有効にしてください。
 
 ローカルで実行するオープンソースアプリでは、OpenAI のパートナー承認も、事前設定されたクライアント ID も必要ありません。初回サインイン時に OpenAI がクライアント ID を発行し、アプリはその ChatGPT アカウント用に再利用します。
+
+ChatGPT プランへのアクセスには個人アカウントが必要です。ローカル開発では、初回サインイン前に `access.autoCreateDefaultOrg: false` を設定し、そのアカウント用のデフォルト組織が作成されないようにしてください。アカウントがすでに組織に所属している場合は、ChatGPT プランへのアクセスに個人アカウントを使用してください。
 
 この実装では、OAuth コールバックをユーザーのマシン上のループバックアドレス `127.0.0.1` に設定する必要があります。`localhost` は代わりに使えません。このセルフサービスフローは、ホスト型の `*.agent-native.com` サイトでは利用できません。パートナー承認が必要なのは、ホスト型アプリの運営者です。運営者は OpenAI の[関心フォーム](https://openai.com/form/sign-in-with-chatgpt-interest)から申請できます。
 

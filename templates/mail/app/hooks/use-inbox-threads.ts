@@ -1,8 +1,15 @@
 import {
+  callAction,
   callActionWithRetry,
+  currentActionQueryCacheBinding,
+  recordActionQueryBrowserPersist,
   useActionMutation,
 } from "@agent-native/core/client/hooks";
 import { agentNativeApiDisabledReason } from "@agent-native/core/client/host";
+import {
+  inboxFilterAccepts,
+  type InboxFilterFlags,
+} from "@shared/inbox-filters";
 import type {
   InboxThreadItem,
   InboxSyncAccountStatus,
@@ -10,6 +17,12 @@ import type {
   ListInboxThreadsResult,
 } from "@shared/inbox-threads";
 import {
+  effectiveInboxPageLimit,
+  INBOX_MAX_PAGE_OFFSET,
+  INBOX_SYNC_POLL_MS,
+} from "@shared/inbox-threads";
+import {
+  hashKey,
   skipToken,
   useQuery,
   useQueries,
@@ -39,7 +52,7 @@ export function inboxThreadsQueryKey(input: ListInboxThreadsInput) {
   return ["action", "list-inbox-threads", input] as const;
 }
 
-const SYNCING_POLL_MS = 3_000;
+const SYNCING_POLL_MS = INBOX_SYNC_POLL_MS.pending;
 const IDLE_POLL_MS = 20_000;
 const INBOX_THREADS_STALE_TIME_MS = Infinity;
 const INBOX_THREADS_REQUEST_TIMEOUT_MS = 15_000;
@@ -133,7 +146,10 @@ export function isUnauthorizedError(error: unknown): boolean {
 }
 
 export function inboxThreadsRefetchInterval(query: {
-  state: { error: unknown; data?: { syncing?: boolean } };
+  state: {
+    error: unknown;
+    data?: { syncing?: boolean | undefined } | undefined;
+  };
 }): number | false {
   if (isUnauthorizedError(query.state.error)) return false;
   return IDLE_POLL_MS;
@@ -189,7 +205,13 @@ export function inboxSyncRefetchInterval(query: {
     if (account.state === "initial" || account.pushPending) {
       return [SYNCING_POLL_MS];
     }
-    return [IDLE_POLL_MS];
+    // A steady account syncs at most once per poll window. Without an active
+    // push watch (or when it lapsed) the account keeps the short fallback poll.
+    return [
+      account.pushWatch === "active"
+        ? INBOX_SYNC_POLL_MS.pushActive
+        : INBOX_SYNC_POLL_MS.fallback,
+    ];
   });
   return intervals.length > 0 ? Math.min(...intervals) : IDLE_POLL_MS;
 }
@@ -243,12 +265,34 @@ export function keepInboxProgressOrder(
   return { ...incoming, items };
 }
 
-let nextInboxSnapshotId = 0;
+// Pages restored from the persisted query cache keep the ids of the page load
+// that fetched them, so ids start from the clock and any fetch in this load
+// outranks a restored page instead of losing to it.
+const PAGE_LOAD_INBOX_SNAPSHOT_ID = Date.now();
+let nextInboxSnapshotId = PAGE_LOAD_INBOX_SNAPSHOT_ID;
+
+/** A restored page paints at once but is refetched on mount; this load's pages stay fresh. */
+export function inboxThreadsStaleTime(query: {
+  state: { data?: { clientSnapshotId?: number | undefined } | undefined };
+}): number {
+  return (query.state.data?.clientSnapshotId ?? 0) > PAGE_LOAD_INBOX_SNAPSHOT_ID
+    ? INBOX_THREADS_STALE_TIME_MS
+    : 0;
+}
 
 function readInboxQueryParams(key: QueryKey): Record<string, unknown> | null {
   const params = key[2];
   return params && typeof params === "object"
     ? (params as Record<string, unknown>)
+    : null;
+}
+
+function inboxQueryFilterAccepts(
+  key: QueryKey,
+): ((flags: InboxFilterFlags) => boolean) | null {
+  const filter = readInboxQueryParams(key)?.inboxFilter;
+  return typeof filter === "string" && filter
+    ? inboxFilterAccepts(filter)
     : null;
 }
 
@@ -297,16 +341,49 @@ function fetchInboxThreads(
   queryKey: QueryKey,
 ): Promise<InboxQueryResult> {
   const clientSnapshotId = ++nextInboxSnapshotId;
+  // Ask for no rows past the server's offset cap, the same clamp the action applies.
+  const offset = input.offset ?? 0;
+  const limit = effectiveInboxPageLimit(offset, input.limit ?? INBOX_PAGE_SIZE);
+  const query = qc.getQueryCache().find({ queryKey, exact: true });
+  const cacheBinding = currentActionQueryCacheBinding();
+  let response: Response | undefined;
   return callActionWithRetry<ListInboxThreadsResult>(
     "list-inbox-threads",
-    input,
+    { ...input, offset, limit },
     {
       method: "GET",
       signal,
       timeoutMs: INBOX_THREADS_REQUEST_TIMEOUT_MS,
+      onResponse: (next) => {
+        response = next;
+      },
     },
   ).then((data) => {
+    if (query && !signal.aborted) {
+      recordActionQueryBrowserPersist(query, response, cacheBinding);
+    }
     const incoming = { ...data, clientSnapshotId };
+    // The list read reports a Gmail push that has not been synced yet. Sync
+    // now rather than waiting for the steady poll window. An account in error
+    // or needing reauth is left to the poller's own retry schedule, so a
+    // pending push cannot bypass that backoff on every list refresh.
+    if (
+      incoming.accounts.some(
+        (account) =>
+          (account as InboxSyncAccountStatus & { pushPending?: boolean })
+            .pushPending &&
+          account.state !== "error" &&
+          account.state !== "needs_reauth",
+      )
+    ) {
+      // An in-flight sync is already working on the account and its result is
+      // kept; cancelling it would discard that result while the server keeps
+      // going. Leave it running instead of restarting it.
+      void qc.invalidateQueries(
+        { queryKey: INBOX_SYNC_QUERY_KEY, refetchType: "active" },
+        { cancelRefetch: false },
+      );
+    }
     publishInboxOverview(qc, input.accountEmails, {
       tabs: incoming.tabs,
       syncing: incoming.syncing,
@@ -325,7 +402,13 @@ export function seedInboxTabPreviews(
   input: ListInboxThreadsInput,
   incoming: InboxQueryResult,
 ) {
-  if ((input.offset ?? 0) !== 0 || input.unreadOnly === true) return;
+  if (
+    (input.offset ?? 0) !== 0 ||
+    input.unreadOnly === true ||
+    Boolean(input.inboxFilter)
+  ) {
+    return;
+  }
 
   for (const tab of incoming.tabs) {
     if (input.tab === tab.id) continue;
@@ -361,8 +444,13 @@ export function useInboxThreads(
     enabled: (opts?.enabled ?? true) && !agentNativeApiDisabledReason(),
     retry: false,
     refetchInterval: inboxThreadsRefetchInterval,
-    staleTime: INBOX_THREADS_STALE_TIME_MS,
-    select: (data) => applyInboxMutationOverlay(qc, data) as InboxQueryResult,
+    staleTime: inboxThreadsStaleTime,
+    select: (data) =>
+      applyInboxMutationOverlay(
+        qc,
+        data,
+        input.inboxFilter,
+      ) as InboxQueryResult,
   });
 }
 
@@ -378,6 +466,7 @@ export function useInboxSyncPoller(
   >("sync-inbox", {
     method: "POST",
     skipActionQueryInvalidation: true,
+    errorNotification: "caller",
   });
 
   return useQuery<InboxSyncResult>({
@@ -496,7 +585,11 @@ export function useInboxThreadsPages(
         enabled: (opts?.enabled ?? true) && !agentNativeApiDisabledReason(),
         retry: false,
         select: (data: ListInboxThreadsResult) =>
-          applyInboxMutationOverlay(qc, data) as InboxQueryResult,
+          applyInboxMutationOverlay(
+            qc,
+            data,
+            params.inboxFilter,
+          ) as InboxQueryResult,
         staleTime: 60_000,
       };
     }),
@@ -522,11 +615,19 @@ export function inboxThreadsHasNextPage(
   total: number,
   options?: {
     complete?: boolean;
+    hasMore?: boolean | undefined;
     lastPageLength?: number;
     pageSize?: number;
+    reachedCap?: boolean;
     totalIsLowerBound?: boolean;
   },
 ): boolean {
+  // The server will not read past its offset cap, so asking for more pages
+  // only returns schema errors. Older mail is reached through All Mail.
+  // Loaded count is checked directly: a lower-bound or unread-only total can
+  // leave `reachedCap` unset while the next offset is already at the cap.
+  if (options?.reachedCap || loadedCount >= INBOX_MAX_PAGE_OFFSET) return false;
+  if (options?.hasMore !== undefined) return options.hasMore;
   if (
     options?.totalIsLowerBound ||
     (options?.complete === false && options.lastPageLength !== undefined)
@@ -544,6 +645,24 @@ export function invalidateInboxThreads(qc: QueryClient) {
     qc.invalidateQueries({ queryKey: INBOX_THREADS_QUERY_KEY }),
     qc.invalidateQueries({ queryKey: INBOX_SYNC_QUERY_KEY }),
   ]).then(() => undefined);
+}
+
+/**
+ * Manual refresh, from any view: one explicit sync of every account from Gmail,
+ * then the reads are refreshed. No poller is mounted outside the inbox, so the
+ * sync is sent here directly. A failed sync goes to `onError` and the reads are
+ * still refreshed, so the sync read shows the account's error and retry state.
+ */
+export async function refreshInboxNow(
+  qc: QueryClient,
+  onError: (error: unknown) => void,
+): Promise<void> {
+  try {
+    await callAction<InboxSyncResult>("sync-inbox", { force: true });
+  } catch (error) {
+    onError(error);
+  }
+  await invalidateInboxThreads(qc);
 }
 
 export function snapshotInboxThreads(qc: QueryClient) {
@@ -618,18 +737,21 @@ type InboxMutation =
     }
   | {
       id: string;
+      heldBy: Record<string, string[]>;
       kind: "read";
       providerSnapshotFence: number;
       states: InboxThreadState[];
     }
   | {
       id: string;
+      heldBy: Record<string, string[]>;
       kind: "unread-count";
       providerSnapshotFence: number;
       state: InboxThreadState;
     }
   | {
       id: string;
+      heldBy: Record<string, string[]>;
       isStarred: boolean;
       kind: "star";
       providerSnapshotFence: number;
@@ -650,15 +772,15 @@ type InboxMutationInput =
     >
   | Omit<
       Extract<InboxMutation, { kind: "read" }>,
-      "id" | "providerSnapshotFence"
+      "id" | "heldBy" | "providerSnapshotFence"
     >
   | Omit<
       Extract<InboxMutation, { kind: "unread-count" }>,
-      "id" | "providerSnapshotFence"
+      "id" | "heldBy" | "providerSnapshotFence"
     >
   | Omit<
       Extract<InboxMutation, { kind: "star" }>,
-      "id" | "providerSnapshotFence"
+      "id" | "heldBy" | "providerSnapshotFence"
     >;
 
 const inboxMutationJournals = new WeakMap<
@@ -783,14 +905,41 @@ function currentInboxItem(
   qc: QueryClient,
   threadId: string,
 ): InboxThreadItem | undefined {
-  let item = snapshotInboxThreads(qc)
-    .flatMap(([, data]) => data?.items ?? [])
-    .find((candidate) => threadKeyOf(candidate) === threadId);
+  let item: InboxThreadItem | undefined;
+  let newestSnapshotId = -1;
+  for (const [, data] of snapshotInboxThreads(qc) as Array<
+    [QueryKey, InboxQueryResult | undefined]
+  >) {
+    const snapshotId = data?.clientSnapshotId ?? 0;
+    if (snapshotId <= newestSnapshotId) continue;
+    const candidate = (data?.items ?? []).find(
+      (value) => threadKeyOf(value) === threadId,
+    );
+    if (!candidate) continue;
+    item = candidate;
+    newestSnapshotId = snapshotId;
+  }
   for (const mutation of activeInboxMutations(qc)) {
     if (item) item = applyInboxMutationToItem(item, mutation);
     if (!item) return undefined;
   }
   return item;
+}
+
+function inboxQueriesHolding(
+  qc: QueryClient,
+  threadIds: readonly string[],
+): Record<string, string[]> {
+  const heldBy: Record<string, string[]> = {};
+  for (const [key, data] of snapshotInboxThreads(qc)) {
+    for (const item of data?.items ?? []) {
+      const threadId = threadKeyOf(item);
+      if (threadIds.includes(threadId)) {
+        (heldBy[threadId] ??= []).push(hashKey(key));
+      }
+    }
+  }
+  return heldBy;
 }
 
 function recordInboxMutation(
@@ -802,6 +951,9 @@ function recordInboxMutation(
     ...mutation,
     id,
     providerSnapshotFence: nextInboxSnapshotId,
+    ...(mutation.kind === "remove"
+      ? {}
+      : { heldBy: inboxQueriesHolding(qc, inboxMutationThreadIds(mutation)) }),
   } as InboxMutation;
   inboxMutationJournal(qc).set(id, recorded);
   return recorded;
@@ -923,7 +1075,11 @@ export function settleInboxMutationIfObserved(
     if (
       !mutation.threadIds.every((threadId) => {
         const item = freshItemByThread.get(threadId);
-        return item !== undefined && item.isStarred === mutation.isStarred;
+        return item
+          ? item.isStarred === mutation.isStarred
+          : freshFilterLeavesOut(snapshots, mutation, threadId, {
+              starred: mutation.isStarred,
+            });
       })
     ) {
       return;
@@ -944,11 +1100,12 @@ export function settleInboxMutationIfObserved(
     if (
       !states.every((state) => {
         const item = freshItemByThread.get(state.threadId);
-        return (
-          item !== undefined &&
-          item.isRead === state.isRead &&
-          item.unreadCount === state.unreadCount
-        );
+        return item
+          ? item.isRead === state.isRead &&
+              item.unreadCount === state.unreadCount
+          : freshFilterLeavesOut(snapshots, mutation, state.threadId, {
+              unread: state.unreadCount > 0,
+            });
       })
     ) {
       return;
@@ -957,6 +1114,45 @@ export function settleInboxMutationIfObserved(
 
   supersedeOlderInboxMutations(qc, mutation);
   forgetInboxMutation(qc, id);
+}
+
+function freshFilterLeavesOut(
+  snapshots: ReadonlyArray<[QueryKey, InboxQueryResult | undefined]>,
+  mutation: Exclude<InboxMutation, { kind: "remove" }>,
+  threadId: string,
+  known: Partial<InboxFilterFlags>,
+): boolean {
+  const heldBy = mutation.heldBy[threadId] ?? [];
+  return snapshots.some(([key, data]) => {
+    const accepts = inboxQueryFilterAccepts(key);
+    if (
+      !accepts ||
+      !data ||
+      data.clientSnapshotId <= mutation.providerSnapshotFence ||
+      !heldBy.includes(hashKey(key)) ||
+      data.items.some((item) => threadKeyOf(item) === threadId)
+    ) {
+      return false;
+    }
+    return [true, false].every((unread) =>
+      [true, false].every(
+        (starred) =>
+          !accepts({
+            unread: known.unread ?? unread,
+            starred: known.starred ?? starred,
+          }),
+      ),
+    );
+  });
+}
+
+function inboxMutationThreadIds(mutation: InboxMutationInput): string[] {
+  if (mutation.kind === "read") {
+    return mutation.states.map((state) => state.threadId);
+  }
+  if (mutation.kind === "unread-count") return [mutation.state.threadId];
+  if (mutation.kind === "star") return mutation.threadIds;
+  return [];
 }
 
 export function clearInboxThreadRemoval(
@@ -1117,8 +1313,10 @@ function applyInboxMutation(
 export function applyInboxMutationOverlay(
   qc: QueryClient,
   data: ListInboxThreadsResult,
+  inboxFilter?: string,
 ): ListInboxThreadsResult {
   let result = data;
+  const mutatedThreadIds = new Set<string>();
   const mutations = activeInboxMutations(qc);
   const latestByKey = new Map<string, string>();
   for (const mutation of mutations) {
@@ -1134,9 +1332,20 @@ export function applyInboxMutationOverlay(
   }
   for (const mutation of mutations) {
     const current = currentInboxMutation(mutation, latestByKey);
-    if (current) result = applyInboxMutation(result, current);
+    if (!current) continue;
+    result = applyInboxMutation(result, current);
+    for (const threadId of inboxMutationThreadIds(current)) {
+      mutatedThreadIds.add(threadId);
+    }
   }
-  return result;
+  const accepts = inboxFilter ? inboxFilterAccepts(inboxFilter) : null;
+  if (!accepts || mutatedThreadIds.size === 0) return result;
+  const items = result.items.filter(
+    (item) =>
+      !mutatedThreadIds.has(threadKeyOf(item)) ||
+      accepts({ unread: item.unreadCount > 0, starred: item.isStarred }),
+  );
+  return items.length === result.items.length ? result : { ...result, items };
 }
 
 /**
@@ -1197,6 +1406,13 @@ export function markInboxThreadReadOptimistic(
   });
   notifyInboxQueries(qc);
   return mutation.id;
+}
+
+export function inboxThreadShowsRead(
+  qc: QueryClient,
+  threadId: string,
+): boolean {
+  return currentInboxItem(qc, threadId)?.unreadCount === 0;
 }
 
 export function adjustInboxThreadUnreadOptimistic(

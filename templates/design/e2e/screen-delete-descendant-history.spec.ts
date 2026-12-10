@@ -134,18 +134,15 @@ async function selectedLayerButton(page: Page) {
     .getByRole("tree", { name: "Layers" })
     .locator('[role="treeitem"][aria-selected="true"]');
   await expect(selectedRow).toHaveCount(1);
-  const button = selectedRow.locator(
-    "[data-layer-row-button][data-layer-node-id]",
-  );
-  await expect(button).toHaveCount(1);
-  return button;
+  await expect(selectedRow).toHaveAttribute("data-layer-row-button", "");
+  return selectedRow;
 }
 
 async function selectedLayerNodeId(page: Page): Promise<string | null> {
   const buttons = page
     .getByRole("tree", { name: "Layers" })
     .locator(
-      '[role="treeitem"][aria-selected="true"] [data-layer-row-button][data-layer-node-id]',
+      '[role="treeitem"][aria-selected="true"][data-layer-row-button][data-layer-node-id]',
     );
   if ((await buttons.count()) !== 1) return null;
   return buttons.getAttribute("data-layer-node-id");
@@ -164,7 +161,7 @@ async function selectLayerRowById(page: Page, nodeId: string): Promise<void> {
   await expect(row).toBeVisible();
   await row.click({ force: true });
   await expect(
-    row.locator('xpath=ancestor::*[@role="treeitem"][1]'),
+    row.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
   ).toHaveAttribute("aria-selected", "true");
 }
 
@@ -175,7 +172,7 @@ async function deleteScreenFromLayers(page: Page, screenId: string) {
   await expect(button).toHaveAttribute("data-layer-node-id", screenId);
   await button.click();
   await expect(
-    button.locator('xpath=ancestor::*[@role="treeitem"][1]'),
+    button.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]'),
   ).toHaveAttribute("aria-selected", "true");
   await page.keyboard.press("Delete");
 }
@@ -188,7 +185,6 @@ test("deleted Screen recreation remaps nested text history and duplicate target"
     await action(page, "create-design", {
       title: "Delete Screen descendant history " + Date.now(),
       projectType: "prototype",
-      designSystemId: null,
     }),
     "create-design",
   );
@@ -277,7 +273,7 @@ test("deleted Screen recreation remaps nested text history and duplicate target"
   await expect(sizeInput).toBeVisible();
   await sizeInput.fill("30");
   await sizeInput.press("Enter");
-  await expect(sizeInput).toHaveValue("30px");
+  await expect(sizeInput).toHaveValue("30");
   await expect
     .poll(async () =>
       sourceStyle(
@@ -340,7 +336,8 @@ test("deleted Screen recreation remaps nested text history and duplicate target"
     betaSourceBefore,
   );
 
-  await page.keyboard.press(MOD + "+z");
+  // Selection is not an undo step: the next Undo after the recreate takes back
+  // the Size edit, remapped onto the recreated Screen's node.
   const restoredSource = fileById(
     await readDesign(page, designId),
     restoredAlphaId,
@@ -365,19 +362,6 @@ test("deleted Screen recreation remaps nested text history and duplicate target"
         .evaluate((node) => getComputedStyle(node).fontSize),
     )
     .toBe("30px");
-  await expect
-    .poll(async () => {
-      const selection = await selectedElementState(page);
-      return {
-        exactTarget:
-          selection?.sourceId === SHARED_NODE_ID &&
-          selection?.sourceLayerIdentity?.screenId === restoredAlphaId &&
-          selection?.sourceLayerIdentity?.nodeId === restoredTargetId &&
-          (await selectedLayerNodeId(page)) === restoredTargetId,
-      };
-    })
-    .toEqual({ exactTarget: true });
-
   await page.keyboard.press(MOD + "+z");
   await expect
     .poll(async () =>
@@ -481,8 +465,7 @@ test("deleted Screen recreation remaps nested text history and duplicate target"
   ).toBe(2);
 });
 
-// fixme: fails in CI on current main: app reported http 404: POST /_agent-native/collab/MxtAWHQg35VjZ7zwzLtFz/awareness
-test.fixme("sequential Screen deletion Undo preserves surviving variant order", async ({
+test("sequential Screen deletion Undo preserves surviving variant order", async ({
   page,
 }) => {
   test.setTimeout(120_000);
@@ -490,7 +473,6 @@ test.fixme("sequential Screen deletion Undo preserves surviving variant order", 
     await action(page, "create-design", {
       title: "Sequential Screen history " + Date.now(),
       projectType: "prototype",
-      designSystemId: null,
     }),
     "create-design",
   );
@@ -628,21 +610,14 @@ test.fixme("sequential Screen deletion Undo preserves surviving variant order", 
     .toBe(true);
   if (!restoredCId) throw new Error("Undo did not restore C");
   await expect.poll(memberIds).toEqual([ids.b, restoredCId]);
-
-  await page.keyboard.press(MOD + "+z");
+  // Selection is not an undo step: one Undo brings back C alone, and the next
+  // one brings back A.
   await expect(page.locator("[data-screen-shell]")).toHaveCount(2);
-  await expect.poll(memberIds).toEqual([ids.b, restoredCId]);
-  const afterSelectionUndo = await readDesign(page, designId);
-  expect(afterSelectionUndo.files?.some((file) => file.id === ids.a)).toBe(
-    false,
-  );
-  expect(
-    afterSelectionUndo.files?.some((file) => file.id === restoredCId),
-  ).toBe(true);
-  expect(designData(afterSelectionUndo).screenMetadata?.[ids.b]).toEqual(
-    metadata.b,
-  );
-  expect(designData(afterSelectionUndo).screenMetadata?.[restoredCId]).toEqual(
+  const afterCUndo = await readDesign(page, designId);
+  expect(afterCUndo.files?.some((file) => file.id === ids.a)).toBe(false);
+  expect(afterCUndo.files?.some((file) => file.id === restoredCId)).toBe(true);
+  expect(designData(afterCUndo).screenMetadata?.[ids.b]).toEqual(metadata.b);
+  expect(designData(afterCUndo).screenMetadata?.[restoredCId]).toEqual(
     metadata.c,
   );
 

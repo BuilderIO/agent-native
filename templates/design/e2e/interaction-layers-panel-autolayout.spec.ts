@@ -349,7 +349,7 @@ function layerButton(page: Page, name: string): Locator {
 
 function layerRow(page: Page, name: string): Locator {
   return layerButton(page, name).locator(
-    'xpath=ancestor::*[@role="treeitem"][1]',
+    'xpath=ancestor-or-self::*[@role="treeitem"][1]',
   );
 }
 
@@ -515,13 +515,12 @@ async function heldPanelDrag(
       steps: 24,
     });
     await page.waitForTimeout(350);
-    const indicators = page.locator("[data-layer-drop-indicator]");
+    // oracle-change: the tree marks the held drop on the target row itself as data-drop, with no separate indicator element.
+    const indicators = page.locator("[data-drop]");
     const count = await indicators.count();
     const placement =
       count > 0
-        ? ((await indicators
-            .first()
-            .getAttribute("data-layer-drop-indicator")) ?? "")
+        ? ((await indicators.first().getAttribute("data-drop")) ?? "")
         : "";
     await onHeld?.();
     return { indicator: { placement, count }, sourceBox, targetBox };
@@ -588,8 +587,7 @@ test.describe("Layers-panel auto-layout interaction", () => {
     expect(childrenOf(redone, "flow-origin")).toEqual(["flow-peer"]);
   });
 
-  // fixme: product bug: After the pointer leaves the screen and comes back, the Layers panel preview stays on 'Flow origin' (the original parent) for the whole
-  test.fixme("leaving the screen mid-drag and coming back resumes the Screen-root preview and commits there", async ({
+  test("leaving the screen mid-drag and coming back resumes the Screen-root preview and commits there", async ({
     app,
     page,
   }) => {
@@ -641,8 +639,7 @@ test.describe("Layers-panel auto-layout interaction", () => {
     );
   });
 
-  // fixme: product bug: The child renders 120x120 and overflows Flow target: its row-axis 'flex:0 0 120px' is carried into the column, where the basis sets
-  test.fixme("a canvas drag of a 120x56 row child into a vertical auto-layout frame makes it the frame's last child and keeps it 120x56", async ({
+  test("a canvas drag of a 120x56 row child into a vertical auto-layout frame makes it the frame's last child and keeps it 120x56", async ({
     app,
     page,
   }) => {
@@ -990,6 +987,7 @@ test.describe("Layers-panel auto-layout interaction", () => {
       width: "76px",
       height: "44px",
       background: "#22d3ee",
+      "flex-shrink": "0",
       position: "relative !important",
       left: "auto !important",
       top: "auto !important",
@@ -1050,9 +1048,7 @@ test.describe("Layers-panel auto-layout interaction", () => {
       "H Middle",
       "middle",
       async () => {
-        expect(await page.locator("[data-layer-drop-indicator]").count()).toBe(
-          0,
-        );
+        expect(await page.locator("[data-drop]").count()).toBe(0);
         expect(await directChildren(page, "hrow")).toEqual(before);
         expect(await fileHtml(request, design.id, design.primaryId)).toBe(
           original,

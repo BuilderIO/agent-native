@@ -2,18 +2,21 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const writeAppStateForCurrentTab = vi.hoisted(() => vi.fn());
 const mocks = vi.hoisted(() => ({
-  getJevContextCredentials: vi.fn(),
+  getDecisionsStatus: vi.fn(),
   getRequestUserEmail: vi.fn(),
-  isJevEnabled: vi.fn(),
 }));
 
-vi.mock("@agent-native/core/application-state", () => ({
+vi.mock("@agent-native/core/decisions", () => ({
+  getDecisionsStatus: mocks.getDecisionsStatus,
+}));
+vi.mock("@agent-native/core/application-state", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/application-state")
+  >()),
   writeAppStateForCurrentTab,
 }));
 vi.mock("@agent-native/core/server", () => ({
-  getJevContextCredentials: mocks.getJevContextCredentials,
   getRequestUserEmail: mocks.getRequestUserEmail,
-  isJevEnabled: mocks.isJevEnabled,
 }));
 
 import action from "./navigate";
@@ -21,7 +24,13 @@ import action from "./navigate";
 describe("Mail navigate", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.isJevEnabled.mockResolvedValue(false);
+    mocks.getRequestUserEmail.mockReturnValue("owner@example.com");
+    mocks.getDecisionsStatus.mockResolvedValue({
+      providers: [
+        { provider: "jev", status: "not_configured" },
+        { provider: "openai", status: "not_configured" },
+      ],
+    });
   });
 
   it("writes the command through the requesting tab's ambient state", async () => {
@@ -30,6 +39,71 @@ describe("Mail navigate", () => {
     expect(writeAppStateForCurrentTab).toHaveBeenCalledWith("navigate", {
       view: "sent",
       threadId: "thread-1",
+    });
+  });
+
+  it("opens the inbox with the Unread or Starred filter", async () => {
+    await action.run({ unread: true });
+    expect(writeAppStateForCurrentTab).toHaveBeenLastCalledWith("navigate", {
+      view: "inbox",
+      unread: "true",
+    });
+
+    await action.run({ starred: false, tab: "important" });
+    expect(writeAppStateForCurrentTab).toHaveBeenLastCalledWith("navigate", {
+      view: "inbox",
+      tab: "important",
+      starred: "false",
+    });
+
+    await action.run({ starred: true, tab: "important" });
+    expect(writeAppStateForCurrentTab).toHaveBeenLastCalledWith("navigate", {
+      view: "inbox",
+      tab: "important",
+      starred: "true",
+    });
+  });
+
+  it("opens Starred on All Mail, where archived starred mail still shows", async () => {
+    await action.run({ starred: true });
+    expect(writeAppStateForCurrentTab).toHaveBeenLastCalledWith("navigate", {
+      view: "all",
+      starred: "true",
+    });
+
+    await action.run({ starred: true, unread: true });
+    expect(writeAppStateForCurrentTab).toHaveBeenLastCalledWith("navigate", {
+      view: "all",
+      unread: "true",
+      starred: "true",
+    });
+
+    await action.run({ view: "inbox", starred: true });
+    expect(writeAppStateForCurrentTab).toHaveBeenLastCalledWith("navigate", {
+      view: "inbox",
+      starred: "true",
+    });
+  });
+
+  it("rejects a filter on a view without the Filter menu", async () => {
+    await expect(action.run({ view: "sent", starred: true })).rejects.toThrow(
+      /filter the inbox or all, not sent/,
+    );
+    await expect(
+      action.run({ settingsSection: "rules", unread: true }),
+    ).rejects.toThrow(/filter the inbox or all, not settings/);
+    await expect(
+      action.run({ composeDraftId: "draft-1", starred: true }),
+    ).rejects.toThrow(/filter the inbox or all, not a compose draft/);
+    expect(writeAppStateForCurrentTab).not.toHaveBeenCalled();
+  });
+
+  it("keeps a thread inside the filtered list it opens on", async () => {
+    await action.run({ starred: true, threadId: "t1" });
+    expect(writeAppStateForCurrentTab).toHaveBeenLastCalledWith("navigate", {
+      view: "all",
+      threadId: "t1",
+      starred: "true",
     });
   });
 
@@ -67,17 +141,26 @@ describe("Mail navigate", () => {
     ).toBe(false);
   });
 
-  it("rejects Priority navigation without Jev credentials", async () => {
-    mocks.getRequestUserEmail.mockReturnValue("owner@example.com");
-    mocks.getJevContextCredentials.mockResolvedValue({
-      apiKey: undefined,
-      builderAuth: null,
-      personalApiKey: undefined,
-    });
-
+  it("rejects Priority navigation without a configured decision provider", async () => {
     await expect(action.run({ sort: "priority" })).rejects.toThrow(
-      /Priority sort requires Jev/,
+      /Priority sort requires an AI decision provider/,
     );
     expect(writeAppStateForCurrentTab).not.toHaveBeenCalled();
+  });
+
+  it("allows Priority navigation with OpenAI only", async () => {
+    mocks.getDecisionsStatus.mockResolvedValue({
+      providers: [
+        { provider: "jev", status: "not_configured" },
+        { provider: "openai", status: "ready" },
+      ],
+    });
+
+    await action.run({ sort: "priority" });
+
+    expect(writeAppStateForCurrentTab).toHaveBeenCalledWith("navigate", {
+      view: "inbox",
+      sort: "priority",
+    });
   });
 });

@@ -265,7 +265,7 @@ function IntegrationDetail({
       const action = serverStatus?.enabled ? "disable" : "enable";
       const res = await fetch(
         agentNativePath(`/_agent-native/integrations/${platform.id}/${action}`),
-        { method: "POST" },
+        { method: "POST", headers: { "X-Agent-Native-CSRF": "1" } },
       );
       if (res.ok) {
         onRefresh();
@@ -689,10 +689,18 @@ export function McpServerRows({
             return {
               id: key,
               name: server.name,
-              description:
+              description: [
                 server.scope === "user"
                   ? t("mcpIntegrations.personal")
                   : t("mcpIntegrations.sharedWithWorkspace"),
+                ...(server.status.state === "connected" && server.status.error
+                  ? [
+                      t("mcpIntegrations.connectionErrorReason", {
+                        reason: server.status.error,
+                      }),
+                    ]
+                  : []),
+              ].join(" · "),
               logo: (
                 <McpIntegrationLogo
                   name={server.name}
@@ -1427,6 +1435,12 @@ export function IntegrationsPanel() {
         description={BUILDER_ROW_DESCRIPTION}
         render={({ viewModel }) => {
           const builderConnected = viewModel.status.kind === "connected";
+          const builderManageable =
+            viewModel.configured ||
+            Boolean(
+              viewModel.connectFlow?.grants?.personal ||
+              viewModel.connectFlow?.grants?.org,
+            );
           const builderItem: IntegrationGridItem = {
             id: "builder-cms",
             name: "Builder.io",
@@ -1439,12 +1453,12 @@ export function IntegrationsPanel() {
                 integrationId="builder-cms"
               />
             ),
-            actionKind: builderConnected ? "manage" : "connect",
-            actionLabel: builderConnected
+            actionKind: builderManageable ? "manage" : "connect",
+            actionLabel: builderManageable
               ? t("integrations.manage")
               : t("mcpIntegrations.connect"),
             action:
-              viewModel.configured && viewModel.connectFlow ? (
+              builderManageable && viewModel.connectFlow ? (
                 <BuilderConnectionMenu
                   flow={viewModel.connectFlow}
                   trackingSource="settings_connections"

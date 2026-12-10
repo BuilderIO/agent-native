@@ -1,10 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 
-const roots = [
-  "packages/dispatch/src/components/layout",
-  "packages/desktop-app/src/renderer/components",
-];
+const roots = ["packages/dispatch/src/components/layout"];
 
 const violations = roots.flatMap((root) => {
   let entries: string[];
@@ -75,7 +72,13 @@ const chatHomeUsesDurableHandoff =
       new RegExp(
         String.raw`window\.location\.replace\(\s*appPath\(\s*${chatThreadTarget}\s*\)\s*\)`,
         "s",
-      ).test(chatHomeRedirect)));
+      ).test(chatHomeRedirect)) ||
+    (chatHomeRedirect.includes(
+      'import { appPathFromLocalRoute } from "@agent-native/core/client/api-path";',
+    ) &&
+      chatHomeRedirect.includes(
+        "window.location.replace(appPathFromLocalRoute(chatThreadPath(threadId)));",
+      )));
 
 const chatRailViolations = [
   chatSidebar.includes("<SidebarFooterActions")

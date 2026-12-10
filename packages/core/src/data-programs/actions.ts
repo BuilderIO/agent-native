@@ -1,3 +1,4 @@
+import { z } from "zod";
 /**
  * Actions exposed for the data-programs primitive: save/preview/run/list/get/
  * delete. Mirrors the repo's `defineAction` conventions (see
@@ -11,19 +12,17 @@
  * access-scoped through the sharing helpers.
  */
 
-import { z } from "zod";
-
 import { defineAction } from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
 import type { SandboxCodeEvaluator } from "../coding-tools/run-code.js";
-import { hashDataProgramParams, runDataProgram } from "./execute.js";
+import { frameworkMcpTools } from "../mcp/framework-tools.js";
+import { runDataProgram } from "./execute.js";
+import { getDataProgramDetails, listDataProgramSummaries } from "./read.js";
 import {
   archiveDataProgram,
-  getDataProgram,
-  getLatestRun,
-  listDataPrograms,
   upsertDataProgram,
   MIN_REFRESH_TTL_MS,
+  MIN_SCHEDULED_REFRESH_MS,
 } from "./store.js";
 
 const SLUG_RE = /^[a-z0-9][a-z0-9_-]*$/;
@@ -84,6 +83,12 @@ export function createDataProgramActions(
         .optional()
         .describe(`Minimum ${MIN_REFRESH_TTL_MS}ms.`),
       background: z.boolean().optional(),
+      scheduledRefresh: z
+        .boolean()
+        .optional()
+        .describe(
+          `Rerun the program on the server every refreshTtlMs with its defaultParams and the org's own credentials, so the org's shared run stays fresh with no one viewing it. Needs an organization, refreshMode "ttl", a refreshTtlMs of at least ${MIN_SCHEDULED_REFRESH_MS / 60_000} minutes, and not background. Left out, an existing program keeps its setting.`,
+        ),
     }),
     toolCallable: false,
     run: async (args, ctx) => {
@@ -120,6 +125,7 @@ export function createDataProgramActions(
         refreshMode: args.refreshMode,
         refreshTtlMs: args.refreshTtlMs,
         background: args.background,
+        scheduledRefresh: args.scheduledRefresh,
         ownerEmail: userEmail,
         orgId: ctx?.orgId ?? null,
       });
@@ -223,92 +229,30 @@ export function createDataProgramActions(
     }),
     http: { method: "GET" },
     readOnly: true,
-    run: async (args, ctx) => {
-      const programs = await listDataPrograms(
+    run: async (args, ctx) =>
+      listDataProgramSummaries(
         appId,
-        { userEmail: ctx?.userEmail, orgId: ctx?.orgId ?? undefined },
+        { userEmail: ctx?.userEmail, orgId: ctx?.orgId },
         { includeArchived: args.includeArchived },
-      );
-      return {
-        programs: programs.map((p) => ({
-          id: p.id,
-          name: p.name,
-          title: p.title,
-          description: p.description,
-          refreshMode: p.refreshMode,
-          refreshTtlMs: p.refreshTtlMs,
-          background: p.background,
-          archivedAt: p.archivedAt,
-          updatedAt: p.updatedAt,
-          columns: p.outputColumns ? JSON.parse(p.outputColumns) : [],
-        })),
-      };
-    },
+      ),
   });
 
   const getDataProgramAction = defineAction({
     description:
-      "Get one data program's metadata, code, and last-run summary. Set includeRows to include the last run's cached rows.",
+      "Get one data program's metadata, code, and last finished run. When that run failed, lastGoodRun is the newest successful one. Set includeRows to include their cached rows.",
     schema: z.object({
       programId: z.string().min(1),
       includeRows: z.boolean().optional(),
     }),
     http: { method: "GET" },
     readOnly: true,
-    run: async (args, ctx) => {
-      const program = await getDataProgram(args.programId, appId, {
-        userEmail: ctx?.userEmail,
-        orgId: ctx?.orgId ?? undefined,
-      });
-      if (!program) throw new Error("Data program not found.");
-
-      const { resolveAccess } = await import("../sharing/access.js");
-      const access = await resolveAccess("data_program", args.programId, {
-        userEmail: ctx?.userEmail,
-        orgId: ctx?.orgId ?? undefined,
-      });
-      if (!access) throw new Error("Access denied to this data program.");
-
-      const defaultParams = program.defaultParams
-        ? (JSON.parse(program.defaultParams) as Record<string, unknown>)
-        : {};
-      const hash = hashDataProgramParams(
-        defaultParams,
-        ctx?.userEmail,
-        ctx?.orgId ?? null,
-      );
-      const lastRun = await getLatestRun(program.id, hash);
-
-      return {
-        id: program.id,
-        name: program.name,
-        title: program.title,
-        description: program.description,
-        code: program.code,
-        paramsSchema: program.paramsSchema
-          ? JSON.parse(program.paramsSchema)
-          : null,
-        defaultParams,
-        refreshMode: program.refreshMode,
-        refreshTtlMs: program.refreshTtlMs,
-        background: program.background,
-        archivedAt: program.archivedAt,
-        columns: program.outputColumns ? JSON.parse(program.outputColumns) : [],
-        lastRun: lastRun
-          ? {
-              status: lastRun.status,
-              rowCount: lastRun.rowCount,
-              truncated: lastRun.truncated,
-              errorCode: lastRun.errorCode,
-              errorMessage: lastRun.errorMessage,
-              finishedAt: lastRun.finishedAt,
-              ...(args.includeRows && lastRun.rowsJson
-                ? { rows: JSON.parse(lastRun.rowsJson) }
-                : {}),
-            }
-          : null,
-      };
-    },
+    run: async (args, ctx) =>
+      getDataProgramDetails(
+        args.programId,
+        appId,
+        { userEmail: ctx?.userEmail, orgId: ctx?.orgId },
+        { includeRows: args.includeRows },
+      ),
   });
 
   const deleteDataProgramAction = defineAction({
@@ -332,12 +276,12 @@ export function createDataProgramActions(
     },
   });
 
-  return {
+  return frameworkMcpTools({
     "save-data-program": saveDataProgram as unknown as ActionEntry,
     "preview-data-program": previewDataProgram as unknown as ActionEntry,
     "run-data-program": runDataProgramAction as unknown as ActionEntry,
     "list-data-programs": listDataProgramsAction as unknown as ActionEntry,
     "get-data-program": getDataProgramAction as unknown as ActionEntry,
     "delete-data-program": deleteDataProgramAction as unknown as ActionEntry,
-  };
+  });
 }

@@ -2,14 +2,18 @@ import { trackEvent } from "@agent-native/core/client/analytics";
 import { agentNativePath } from "@agent-native/core/client/api-path";
 import { injectedAgentNativeAppId } from "@agent-native/core/client/app-config";
 import { getCallbackOrigin } from "@agent-native/core/client/frame";
-import { scheduleAfterPaint } from "@agent-native/core/client/hooks";
+import {
+  callAction,
+  scheduleAfterPaint,
+} from "@agent-native/core/client/hooks";
 import { usePollLoop } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { openMcpAppHostLink } from "@agent-native/core/client/mcp-app-host";
 import { oauthPopupWaitingUrl } from "@agent-native/core/client/oauth-popup";
 import { applyBuilderUtmTrackingParams } from "@agent-native/core/shared/builder-link-tracking";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { toast } from "sonner";
+
+import { toast } from "../shared/toast.js";
 
 /**
  * A Builder.io connection: the organization's shared one, or the caller's
@@ -47,6 +51,7 @@ export type BuilderEffectiveConnection =
 
 export interface BuilderStatus {
   configured: boolean;
+  builderReauthorizationRequired?: boolean;
   /**
    * The caller's stored Builder.io connections, org and personal each read on
    * its own. `{}` means none exist; `null` means the server could not read
@@ -78,6 +83,10 @@ export interface BuilderStatus {
   branchProjectId?: string;
   publicKeyConfigured: boolean;
   privateKeyConfigured: boolean;
+  /** A credential lookup failed while determining Builder connection status. */
+  keyLookupFailed?: boolean;
+  /** Optional Builder profile metadata could not be read from its saved row. */
+  optionalMetadataLookupFailure?: "unreadable" | "unavailable";
   userId?: string;
   orgName?: string;
   spaces?: Array<{ id: string; name: string }>;
@@ -88,6 +97,10 @@ export interface BuilderStatus {
   isEnterprise?: boolean;
   isFreeAccount?: boolean;
   connectError?: { message: string; at: number; code?: string };
+  /** This connect attempt linked an existing Builder account to AN Studio. */
+  anStudioLinked?: boolean;
+  /** An existing Builder credential doesn't finish a connect until the AN Studio link lands. */
+  anStudioLinkPending?: boolean;
   authError?: { message: string; at: number };
 }
 
@@ -113,48 +126,44 @@ export function useBuilderStatus({
   const lastGoodStatusRef = useRef<BuilderStatus | null>(null);
   const requestGenerationRef = useRef(0);
 
-  const fetchStatus = useCallback(async () => {
-    if (!enabled) return;
-    const requestGeneration = ++requestGenerationRef.current;
-    const isCurrentRequest = () =>
-      requestGeneration === requestGenerationRef.current;
-    const keepLastGoodStatus = (message: string) => {
-      if (!isCurrentRequest()) return;
-      const lastGoodStatus = lastGoodStatusRef.current;
-      setStatus(lastGoodStatus);
-      setStale(!!lastGoodStatus);
-      setError(message);
-    };
+  const fetchStatus = useCallback(
+    async (fresh = false) => {
+      if (!enabled) return;
+      const requestGeneration = ++requestGenerationRef.current;
+      const isCurrentRequest = () =>
+        requestGeneration === requestGenerationRef.current;
+      const keepLastGoodStatus = (message: string) => {
+        if (!isCurrentRequest()) return;
+        const lastGoodStatus = lastGoodStatusRef.current;
+        setStatus(lastGoodStatus);
+        setStale(!!lastGoodStatus);
+        setError(message);
+      };
 
-    try {
-      const res = await fetch(
-        agentNativePath("/_agent-native/connection-status/builder"),
-        {
-          headers: {
-            "x-agent-native-preview-origin": window.location.origin,
-          },
-        },
-      );
-      if (!res.ok) {
-        keepLastGoodStatus(`Builder status unavailable (${res.status})`);
-        return;
+      try {
+        const read = await readBuilderStatus(fresh);
+        if (!read.ok) {
+          keepLastGoodStatus(`Builder status unavailable (${read.status})`);
+          return;
+        }
+        const nextStatus = read.status;
+        if (!isCurrentRequest()) return;
+        lastGoodStatusRef.current = nextStatus;
+        setStatus(nextStatus);
+        setStale(false);
+        setError(null);
+      } catch (err) {
+        const message =
+          err instanceof Error
+            ? `Builder status unavailable: ${err.message}`
+            : "Builder status unavailable";
+        keepLastGoodStatus(message);
+      } finally {
+        if (isCurrentRequest()) setLoading(false);
       }
-      const nextStatus = (await res.json()) as BuilderStatus;
-      if (!isCurrentRequest()) return;
-      lastGoodStatusRef.current = nextStatus;
-      setStatus(nextStatus);
-      setStale(false);
-      setError(null);
-    } catch (err) {
-      const message =
-        err instanceof Error
-          ? `Builder status unavailable: ${err.message}`
-          : "Builder status unavailable";
-      keepLastGoodStatus(message);
-    } finally {
-      if (isCurrentRequest()) setLoading(false);
-    }
-  }, [enabled]);
+    },
+    [enabled],
+  );
 
   useEffect(() => {
     if (!enabled) {
@@ -198,7 +207,56 @@ export function useBuilderStatus({
     };
   }, [enabled, fetchStatus]);
 
-  return { status, loading, error, stale, refetch: fetchStatus };
+  const refetch = useCallback(() => fetchStatus(true), [fetchStatus]);
+  return { status, loading, error, stale, refetch };
+}
+
+type BuilderStatusRead =
+  | { ok: true; status: BuilderStatus }
+  | { ok: false; status: number };
+
+let builderStatusGeneration = 0;
+let builderStatusRead:
+  | { generation: number; promise: Promise<BuilderStatusRead> }
+  | undefined;
+if (
+  typeof window !== "undefined" &&
+  typeof window.addEventListener === "function" &&
+  typeof document !== "undefined"
+) {
+  const nextGeneration = () => {
+    builderStatusGeneration += 1;
+  };
+  window.addEventListener("agent-engine:configured-changed", nextGeneration);
+  window.addEventListener("focus", nextGeneration);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") nextGeneration();
+  });
+}
+
+function readBuilderStatus(fresh: boolean): Promise<BuilderStatusRead> {
+  if (fresh) builderStatusGeneration += 1;
+  const shared = builderStatusRead;
+  if (shared?.generation === builderStatusGeneration) return shared.promise;
+  const read = {
+    generation: builderStatusGeneration,
+    promise: fetch(
+      agentNativePath("/_agent-native/connection-status/builder"),
+      {
+        headers: { "x-agent-native-preview-origin": window.location.origin },
+        priority: "low",
+      },
+    )
+      .then(async (res): Promise<BuilderStatusRead> => {
+        if (!res.ok) return { ok: false, status: res.status };
+        return { ok: true, status: (await res.json()) as BuilderStatus };
+      })
+      .finally(() => {
+        if (builderStatusRead === read) builderStatusRead = undefined;
+      }),
+  };
+  builderStatusRead = read;
+  return read.promise;
 }
 
 export interface BuilderConnectTransport {
@@ -275,11 +333,14 @@ export interface BuilderConnectFlow {
   errorKind: BuilderConnectErrorKind | null;
   /** The most recent terminal Builder connection attempt error, if any. */
   terminalError: string | null;
+  /** Durable credential rejection, separate from a failed reconnect attempt. */
+  authError?: BuilderStatus["authError"] | null;
   /** The most recent Builder connection-status read failed. */
   statusUnavailable: boolean;
   accountExists: boolean;
   hasFetchedStatus: boolean;
   start: (options?: BuilderConnectStartOptions) => void;
+  disconnect?: (scope: BuilderConnectionScope) => Promise<void>;
   cancel: () => void;
   retry: () => boolean;
 }
@@ -444,6 +505,11 @@ function isAgentNativeDesktop() {
   return /AgentNativeDesktop/i.test(navigator.userAgent || "");
 }
 
+function isDesktopHostRenderer() {
+  if (typeof window === "undefined") return false;
+  return Boolean((window as Window & { electronAPI?: unknown }).electronAPI);
+}
+
 function hasSignedConnectToken(url: string | null | undefined): boolean {
   if (!url || typeof window === "undefined") return false;
   try {
@@ -479,8 +545,10 @@ function createBuilderConnectAttemptId(): string {
 function isCurrentConnectError(
   error: { message: string; at: number } | undefined,
   startedAt: number | null,
+  reauthorizationRequired = false,
 ): error is { message: string; at: number } {
-  if (!error?.message) return false;
+  // An expired existing grant is status, not a failure of the new callback.
+  if (reauthorizationRequired || !error?.message) return false;
   if (!startedAt) return true;
   return typeof error.at !== "number" || error.at >= startedAt - 1000;
 }
@@ -643,12 +711,21 @@ export interface OpenBuilderConnectPopupOptions {
   features?: string;
 }
 
-export function openBuilderConnectPopup({
-  url,
-  source = "builder_connect",
-  flow,
-  features = "noopener,noreferrer",
-}: OpenBuilderConnectPopupOptions = {}): Window | null {
+export function openBuilderConnectPopup(
+  options: OpenBuilderConnectPopupOptions = {},
+): Window | null {
+  return openConnectWindow(options);
+}
+
+function openConnectWindow(
+  {
+    url,
+    source = "builder_connect",
+    flow,
+    features = "noopener,noreferrer",
+  }: OpenBuilderConnectPopupOptions,
+  fallback?: { url: string; onOpened: () => void },
+): Window | null {
   if (typeof window === "undefined") return null;
   const origin = getCallbackOrigin() || window.location.origin;
   const href =
@@ -669,7 +746,18 @@ export function openBuilderConnectPopup({
     connect_url_kind: connectUrlKind,
   });
   try {
-    const opened = window.open(trackedHref, "_blank", features);
+    let opened = window.open(trackedHref, "_blank", features);
+    if (!opened && fallback) {
+      opened = window.open(
+        withBuilderConnectTrackingParams(fallback.url, {
+          source,
+          ...(flow !== undefined ? { flow } : {}),
+        }),
+        "_blank",
+        features,
+      );
+      if (opened) fallback.onOpened();
+    }
     if (!opened && !/AgentNativeDesktop/i.test(navigator.userAgent || "")) {
       trackEvent("builder connect popup blocked", {
         feature: "builder",
@@ -763,21 +851,24 @@ export async function requestBuilderAccountActivation({
 const BUILDER_CONNECTION_SCOPE_PARAM = "scope";
 
 interface BuilderConnectionsState {
+  authError: BuilderStatus["authError"] | null;
   grants: BuilderGrantsStatus | null;
   effective: BuilderEffectiveConnection | null;
   canConnect: Record<BuilderConnectionScope, boolean>;
 }
 
 const NO_BUILDER_CONNECTIONS: BuilderConnectionsState = {
+  authError: null,
   grants: null,
   effective: null,
   canConnect: { org: false, personal: false },
 };
 
 function builderConnectionsFromStatus(
-  s: Pick<BuilderStatus, "grants" | "effective" | "canConnect">,
+  s: Pick<BuilderStatus, "grants" | "effective" | "canConnect" | "authError">,
 ): BuilderConnectionsState {
   return {
+    authError: s.authError ?? null,
     grants: s.grants ?? null,
     effective: s.effective ?? null,
     canConnect: {
@@ -801,12 +892,20 @@ export interface BuilderConnectTarget {
  * is "configured" before their personal connect has even begun.
  */
 export function isBuilderConnectComplete(
-  s: Pick<BuilderStatus, "configured" | "envManaged" | "grants"> & {
+  s: Pick<
+    BuilderStatus,
+    | "configured"
+    | "envManaged"
+    | "grants"
+    | "anStudioLinked"
+    | "anStudioLinkPending"
+  > & {
     credentialSource?: BuilderStatus["credentialSource"] | null;
   },
   target: BuilderConnectTarget | null,
 ): boolean {
-  if (!target) return hasBuilderOAuthCredential(s);
+  if (s.anStudioLinked) return true;
+  if (!target) return !s.anStudioLinkPending && hasBuilderOAuthCredential(s);
   const grant = s.grants?.[target.scope];
   if (!grant || grant.needsReconnect) return false;
   return !target.hadGrant || grant.connectedAt !== target.connectedAtAtStart;
@@ -837,6 +936,8 @@ export function useBuilderConnectFlow(
   );
   // Mirrors `connections` so start() can record the target grant as it was at
   // click time without re-creating the callback on every status read.
+  const disconnectPendingRef = useRef(false);
+  const connectionMutationRevisionRef = useRef(0);
   const connectionsRef = useRef<BuilderConnectionsState>(
     NO_BUILDER_CONNECTIONS,
   );
@@ -852,6 +953,10 @@ export function useBuilderConnectFlow(
   const [builderEnabled, setBuilderEnabled] = useState(false);
   const [orgName, setOrgName] = useState<string | null>(null);
   const [connecting, setConnecting] = useState(false);
+  const [reconciling, setReconciling] = useState<string | null>(null);
+  const pollEpochRef = useRef(0);
+  const [pollEpoch, setPollEpoch] = useState(0);
+  const pendingPollRef = useRef<number | null>(null);
   const errorRevisionRef = useRef(0);
   const [errorState, setErrorState] = useState<{
     kind: BuilderConnectErrorKind;
@@ -884,6 +989,11 @@ export function useBuilderConnectFlow(
   const provisionAccountAttemptRef = useRef(false);
   const connectAttemptIdRef = useRef<string | null>(null);
   const cancelledConnectAttemptIdRef = useRef<string | null>(null);
+  const blockedLaunchRef = useRef<{
+    from: string | null;
+    to: string;
+    revision: number;
+  } | null>(null);
   const activePopupRef = useRef<Window | null>(null);
   const confirmConnectSuccessRef = useRef<(attemptId: string) => Promise<void>>(
     async () => {},
@@ -923,13 +1033,14 @@ export function useBuilderConnectFlow(
     source: trackingSource,
     flow: trackingFlow,
   });
+  // A new generation must not wait for a transport that ignores abort.
   const getConnectPollInterval = useCallback(
     () =>
       Math.min(
         MAX_POLL_INTERVAL_MS,
         POLL_INTERVAL_MS * 2 ** statusPollFailuresRef.current,
       ),
-    [],
+    [pollEpoch],
   );
 
   useEffect(() => {
@@ -1028,6 +1139,7 @@ export function useBuilderConnectFlow(
           | "grants"
           | "effective"
           | "canConnect"
+          | "builderReauthorizationRequired"
           | "connectError"
           | "authError"
           | "privateKeyConfigured"
@@ -1058,6 +1170,7 @@ export function useBuilderConnectFlow(
       setBuilderEnabled(false);
       setOrgName(null);
       setConnecting(false);
+      setReconciling(null);
       setError(null);
       markStatusAvailable();
       setAccountExists(false);
@@ -1075,15 +1188,35 @@ export function useBuilderConnectFlow(
     let refreshGeneration = 0;
     const refresh = async () => {
       const errorRevisionAtStart = errorRevisionRef.current;
+      const attemptIdAtStart = connectAttemptIdRef.current;
       const generation = ++refreshGeneration;
-      const isCurrentRefresh = () => generation === refreshGeneration;
+      const mutationRevision = connectionMutationRevisionRef.current;
+      const isCurrentRefresh = () =>
+        generation === refreshGeneration &&
+        !disconnectPendingRef.current &&
+        mutationRevision === connectionMutationRevisionRef.current;
       const s = await fetchStatus();
-      if (cancelled || !mountedRef.current || !isCurrentRefresh()) return;
-      if (errorRevisionRef.current !== errorRevisionAtStart) return;
+      const blocked = blockedLaunchRef.current;
+      const sameBlockedLaunch =
+        blocked?.from === attemptIdAtStart &&
+        blocked.to === connectAttemptIdRef.current &&
+        blocked.revision === errorRevisionRef.current;
+      if (
+        cancelled ||
+        !mountedRef.current ||
+        !isCurrentRefresh() ||
+        (!sameBlockedLaunch &&
+          (connectAttemptIdRef.current !== attemptIdAtStart ||
+            errorRevisionRef.current !== errorRevisionAtStart))
+      )
+        return;
       setHasFetchedStatus(true);
       setStatusReadSettledCount((count) => count + 1);
       if (!s) {
-        markStatusUnavailable();
+        if (sameBlockedLaunch) {
+          statusUnavailableRef.current = true;
+          setStatusUnavailableRevision(errorRevisionAtStart);
+        } else markStatusUnavailable();
         return;
       }
       if (statusUnavailableRef.current) {
@@ -1098,7 +1231,11 @@ export function useBuilderConnectFlow(
       setCanDisconnect(!!s.canDisconnect);
       setAgentNativeProvisioningEnabled(!!s.agentNativeProvisioningEnabled);
       setAgentNativeProvisioningToken(s.agentNativeProvisioningToken ?? null);
-      setAccountExists(s.connectError?.code === "account_exists");
+      if (
+        !connectAttemptIdRef.current ||
+        cancelledConnectAttemptIdRef.current !== connectAttemptIdRef.current
+      )
+        setAccountExists(s.connectError?.code === "account_exists");
       setBuilderEnabled(!!s.builderEnabled);
       const nextConnectUrl = s.connectUrl ?? null;
       setStatusConnectUrl(nextConnectUrl);
@@ -1112,6 +1249,7 @@ export function useBuilderConnectFlow(
       if (connectComplete) {
         connectStartedAtRef.current = null;
         setConnecting(false);
+        setReconciling(null);
       }
       if (connectComplete && !notifiedConnectedRef.current) {
         notifiedConnectedRef.current = true;
@@ -1127,7 +1265,22 @@ export function useBuilderConnectFlow(
       }
       if (errorRevisionRef.current === errorRevisionAtStart) {
         const activeConnectStartedAt = connectStartedAtRef.current;
-        if (isCurrentConnectError(s.connectError, activeConnectStartedAt)) {
+        if (
+          !activeConnectStartedAt &&
+          s.builderReauthorizationRequired &&
+          s.connectError?.message
+        ) {
+          setError(s.connectError.message);
+        } else if (
+          (!connectAttemptIdRef.current ||
+            cancelledConnectAttemptIdRef.current !==
+              connectAttemptIdRef.current) &&
+          isCurrentConnectError(
+            s.connectError,
+            activeConnectStartedAt,
+            s.builderReauthorizationRequired,
+          )
+        ) {
           setError(s.connectError.message);
         } else if (!activeConnectStartedAt && s.authError?.message) {
           setError(s.authError.message);
@@ -1176,11 +1329,33 @@ export function useBuilderConnectFlow(
     setError,
   ]);
 
+  useEffect(() => {
+    if (!reconciling) return;
+    const timer = setTimeout(
+      () => {
+        if (connectAttemptIdRef.current !== reconciling) return;
+        callbackSuccessCancelRef.current?.cancel();
+        callbackSuccessRequestControllerRef.current?.controller.abort();
+        connectStartedAtRef.current = null;
+        setReconciling(null);
+        if (pendingPollRef.current === pollEpochRef.current)
+          markStatusUnavailable();
+      },
+      POPUP_CLOSED_CONFIRMATION_GRACE_MS +
+        CALLBACK_SUCCESS_STATUS_RETRIES *
+          (STATUS_FETCH_ABORT_MS + CALLBACK_SUCCESS_STATUS_RETRY_MS),
+    );
+    return () => clearTimeout(timer);
+  }, [reconciling, markStatusUnavailable]);
+
   const retry = useCallback(() => retryStatusRef.current(), []);
   const cancel = useCallback(() => {
     const started = connectStartedAtRef.current;
     if (started === null) return;
     const attemptId = connectAttemptIdRef.current;
+    setConnecting(false);
+    setReconciling(attemptId);
+    setPollEpoch(++pollEpochRef.current);
     provisionAccountAttemptRef.current = false;
     cancelledConnectAttemptIdRef.current = attemptId;
     popupClosedAtRef.current ??= Date.now();
@@ -1188,6 +1363,7 @@ export function useBuilderConnectFlow(
       callbackSuccessCancelRef.current.cancel();
     if (callbackSuccessRequestControllerRef.current?.started === started)
       callbackSuccessRequestControllerRef.current.controller.abort();
+    callbackSuccessStartedAtRef.current = null;
     try {
       activePopupRef.current?.close();
     } catch {
@@ -1213,8 +1389,16 @@ export function useBuilderConnectFlow(
   const start = useCallback(
     (startOptions?: BuilderConnectStartOptions) => {
       if (!enabled) return;
+      if (disconnectPendingRef.current) {
+        setError(
+          "Disconnect is still in progress. Try connecting again when it finishes.",
+        );
+        return;
+      }
       const started = Date.now();
+      const previousAttemptId = connectAttemptIdRef.current;
       const connectAttemptId = createBuilderConnectAttemptId();
+      blockedLaunchRef.current = null;
       const clickTrackingSource =
         startOptions?.trackingSource ?? trackingSource;
       const clickTrackingFlow = startOptions?.trackingFlow ?? trackingFlow;
@@ -1240,6 +1424,8 @@ export function useBuilderConnectFlow(
       callbackSuccessRequestControllerRef.current?.controller.abort();
       connectStartedAtRef.current = started;
       connectAttemptIdRef.current = connectAttemptId;
+      setReconciling(null);
+      setPollEpoch(++pollEpochRef.current);
       provisionAccountAttemptRef.current = provisionAccountForStart;
       cancelledConnectAttemptIdRef.current = null;
       statusPollFailuresRef.current = 0;
@@ -1451,7 +1637,7 @@ export function useBuilderConnectFlow(
         cachedFreshUrl ?? signedPropUrl ?? fallbackUrl,
       );
 
-      if (isAgentNativeDesktop()) {
+      if (isAgentNativeDesktop() && (transport || isDesktopHostRenderer())) {
         const openDesktopConnectUrl = transport?.openConnectUrl;
         if (!openDesktopConnectUrl) {
           connectStartedAtRef.current = null;
@@ -1529,14 +1715,82 @@ export function useBuilderConnectFlow(
             );
           }
         })();
+      } else if (isAgentNativeDesktop()) {
+        const openDesktopWebviewUrl = (url: string) => {
+          const opened = openBuilderConnectPopup({
+            url,
+            source: clickTrackingSource,
+            ...(clickTrackingFlow !== undefined
+              ? { flow: clickTrackingFlow }
+              : {}),
+          });
+          if (opened) activePopupRef.current = opened;
+        };
+
+        if (cachedFreshUrl || signedPropUrl) {
+          openDesktopWebviewUrl(directUrl);
+        } else {
+          void (async () => {
+            const status = await fetchStatus(undefined, connectAttemptId);
+            const isCurrentAttempt = () =>
+              mountedRef.current &&
+              connectAttemptIdRef.current === connectAttemptId &&
+              cancelledConnectAttemptIdRef.current !== connectAttemptId;
+            if (!isCurrentAttempt()) return;
+            if (!status) {
+              markStatusUnavailable();
+              connectStartedAtRef.current = null;
+              setConnecting(false);
+              restoreExistingAccount();
+              return;
+            }
+            markStatusAvailable();
+            setHasFetchedStatus(true);
+            setStatusResolved(true);
+            setConfigured(!!status.configured);
+            setCodeChangeConfigured(isCodeChangeConfigured(status));
+            setEnvManaged(!!status.envManaged);
+            setCredentialSource(status.credentialSource ?? null);
+            setConnections(builderConnectionsFromStatus(status));
+            setCanDisconnect(!!status.canDisconnect);
+            setAgentNativeProvisioningEnabled(
+              !!status.agentNativeProvisioningEnabled,
+            );
+            setAgentNativeProvisioningToken(
+              status.agentNativeProvisioningToken ?? null,
+            );
+            setAccountExists(status.connectError?.code === "account_exists");
+            setBuilderEnabled(!!status.builderEnabled);
+            setOrgName(status.orgName ?? null);
+            const nextConnectUrl = status.connectUrl || null;
+            setStatusConnectUrl(nextConnectUrl);
+            statusConnectUrlAtRef.current = nextConnectUrl ? Date.now() : null;
+            openDesktopWebviewUrl(
+              withConnectAttempt(nextConnectUrl || fallbackUrl),
+            );
+          })();
+        }
       } else {
         const embeddedWindow = isEmbeddedWindow();
-        const opened = openBuilderConnectPopup({
-          url: embeddedWindow ? oauthPopupWaitingUrl() : "about:blank",
-          source: clickTrackingSource,
-          flow: clickTrackingFlow,
-          features: "width=600,height=700",
-        });
+        let popupLoadsWaitingPage = embeddedWindow;
+        const opened = openConnectWindow(
+          {
+            url: embeddedWindow ? oauthPopupWaitingUrl() : "about:blank",
+            source: clickTrackingSource,
+            ...(clickTrackingFlow !== undefined
+              ? { flow: clickTrackingFlow }
+              : {}),
+            features: "width=600,height=700",
+          },
+          embeddedWindow
+            ? undefined
+            : {
+                url: oauthPopupWaitingUrl(),
+                onOpened: () => {
+                  popupLoadsWaitingPage = true;
+                },
+              },
+        );
         if (opened) activePopupRef.current = opened;
         if (!opened) {
           if (!embeddedWindow) {
@@ -1547,18 +1801,21 @@ export function useBuilderConnectFlow(
               "Couldn't open Builder. Allow popups and try again.",
               "launch",
             );
+            blockedLaunchRef.current = {
+              from: previousAttemptId,
+              to: connectAttemptId,
+              revision: errorRevisionRef.current,
+            };
             return;
           }
 
+          const isCurrentHostAttempt = () =>
+            mountedRef.current &&
+            connectAttemptIdRef.current === connectAttemptId &&
+            cancelledConnectAttemptIdRef.current !== connectAttemptId;
           void (async () => {
             const s = await fetchStatus(undefined, connectAttemptId);
-            if (
-              !mountedRef.current ||
-              connectAttemptIdRef.current !== connectAttemptId ||
-              cancelledConnectAttemptIdRef.current === connectAttemptId
-            ) {
-              return;
-            }
+            if (!isCurrentHostAttempt()) return;
             if (s) markStatusAvailable();
             else markStatusUnavailable();
             if (s) {
@@ -1595,7 +1852,7 @@ export function useBuilderConnectFlow(
             });
             const openedByHost =
               await openBuilderConnectViaMcpHost(trackedHostUrl);
-            if (!mountedRef.current || openedByHost) return;
+            if (!isCurrentHostAttempt() || openedByHost) return;
             connectStartedAtRef.current = null;
             setConnecting(false);
             if (!s) restoreExistingAccount();
@@ -1610,7 +1867,7 @@ export function useBuilderConnectFlow(
             connectAttemptIdRef.current === connectAttemptId &&
             connectStartedAtRef.current === started &&
             cancelledConnectAttemptIdRef.current !== connectAttemptId;
-          const popupReady = embeddedWindow
+          const popupReady = popupLoadsWaitingPage
             ? waitForBuilderConnectPopupLoad(
                 opened,
                 () => !isCurrentConnectAttempt() || isPopupClosed(opened),
@@ -1734,12 +1991,18 @@ export function useBuilderConnectFlow(
   usePollLoop(
     async (signal) => {
       const started = connectStartedAtRef.current;
-      if (started == null) return;
-      const s = await fetchStatus(
-        signal,
-        connectAttemptIdRef.current ?? undefined,
-      );
-      if (!mountedRef.current || connectStartedAtRef.current !== started) {
+      const attemptId = connectAttemptIdRef.current;
+      const epoch = pollEpochRef.current;
+      if (started == null || !attemptId) return;
+      pendingPollRef.current = epoch;
+      const s = await fetchStatus(signal, attemptId);
+      if (pendingPollRef.current === epoch) pendingPollRef.current = null;
+      if (
+        !mountedRef.current ||
+        connectStartedAtRef.current !== started ||
+        connectAttemptIdRef.current !== attemptId ||
+        pollEpochRef.current !== epoch
+      ) {
         return;
       }
       if (s) {
@@ -1763,7 +2026,8 @@ export function useBuilderConnectFlow(
         setCanDisconnect(!!s.canDisconnect);
         setAgentNativeProvisioningEnabled(!!s.agentNativeProvisioningEnabled);
         setAgentNativeProvisioningToken(s.agentNativeProvisioningToken ?? null);
-        setAccountExists(s.connectError?.code === "account_exists");
+        if (cancelledConnectAttemptIdRef.current !== attemptId)
+          setAccountExists(s.connectError?.code === "account_exists");
         setBuilderEnabled(!!s.builderEnabled);
         const nextConnectUrl = s.connectUrl ?? null;
         setStatusConnectUrl(nextConnectUrl);
@@ -1773,6 +2037,7 @@ export function useBuilderConnectFlow(
       if (s && isBuilderConnectComplete(s, connectTargetRef.current)) {
         setAccountExists(false);
         setConnecting(false);
+        setReconciling(null);
         connectStartedAtRef.current = null;
         notifiedConnectedRef.current = true;
         notifyProvisionedAccount();
@@ -1784,7 +2049,14 @@ export function useBuilderConnectFlow(
           // already flipped; re-arming the flow on a consumer callback failure
           // would reconnect an account that is connected.
         }
-      } else if (isCurrentConnectError(s?.connectError, started)) {
+      } else if (
+        cancelledConnectAttemptIdRef.current !== attemptId &&
+        isCurrentConnectError(
+          s?.connectError,
+          started,
+          s?.builderReauthorizationRequired,
+        )
+      ) {
         connectStartedAtRef.current = null;
         setConnecting(false);
         setAccountExists(s.connectError.code === "account_exists");
@@ -1794,6 +2066,7 @@ export function useBuilderConnectFlow(
             : `Couldn't save Builder credentials: ${s.connectError.message}. Try again or contact support.`,
         );
       } else if (
+        cancelledConnectAttemptIdRef.current !== attemptId &&
         (isPopupClosed(activePopupRef.current) ||
           popupClosedAtRef.current !== null) &&
         callbackSuccessInFlightAtRef.current !== started
@@ -1817,7 +2090,10 @@ export function useBuilderConnectFlow(
           });
           if (s) setError(t("agentChat.settingsShell.builder.setupFailed"));
         }
-      } else if (Date.now() - started > POLL_TIMEOUT_MS) {
+      } else if (
+        cancelledConnectAttemptIdRef.current !== attemptId &&
+        Date.now() - started > POLL_TIMEOUT_MS
+      ) {
         connectStartedAtRef.current = null;
         setConnecting(false);
         const { source, flow } = activeTrackingRef.current;
@@ -1840,7 +2116,7 @@ export function useBuilderConnectFlow(
     {
       intervalMs: getConnectPollInterval,
       leading: false,
-      enabled: enabled && connecting,
+      enabled: enabled && (connecting || !!reconciling),
     },
   );
 
@@ -1855,7 +2131,11 @@ export function useBuilderConnectFlow(
       code: string | undefined,
       attemptId: string | undefined,
     ) => {
-      if (!isCurrentConnectAttempt(attemptId)) return;
+      if (
+        !isCurrentConnectAttempt(attemptId) ||
+        cancelledConnectAttemptIdRef.current === attemptId
+      )
+        return;
       connectStartedAtRef.current = null;
       setConnecting(false);
       setAccountExists(code === "account_exists");
@@ -1889,6 +2169,9 @@ export function useBuilderConnectFlow(
         started,
         cancel: cancelConfirmation,
       };
+      const isActiveConfirmation = () =>
+        callbackSuccessCancelRef.current?.cancel === cancelConfirmation;
+      const wasPopupClosed = () => popupClosedAtRef.current !== null;
       try {
         for (let i = 0; i < CALLBACK_SUCCESS_STATUS_RETRIES; i += 1) {
           const controller =
@@ -1906,10 +2189,7 @@ export function useBuilderConnectFlow(
             : null;
           try {
             s = await Promise.race([
-              fetchStatus(
-                controller?.signal,
-                connectAttemptIdRef.current ?? undefined,
-              ),
+              fetchStatus(controller?.signal, attemptId),
               cancelledPromise,
             ]);
           } finally {
@@ -1924,14 +2204,20 @@ export function useBuilderConnectFlow(
           if (
             cancelled ||
             !mountedRef.current ||
-            connectStartedAtRef.current !== started
+            connectStartedAtRef.current !== started ||
+            connectAttemptIdRef.current !== attemptId
           ) {
             return;
           }
           if (s) markStatusAvailable();
           if (
             (s && isBuilderConnectComplete(s, connectTargetRef.current)) ||
-            isCurrentConnectError(s?.connectError, started)
+            (cancelledConnectAttemptIdRef.current !== attemptId &&
+              isCurrentConnectError(
+                s?.connectError,
+                started,
+                s?.builderReauthorizationRequired,
+              ))
           ) {
             break;
           }
@@ -1944,31 +2230,43 @@ export function useBuilderConnectFlow(
           }
         }
       } finally {
-        if (callbackSuccessCancelRef.current?.started === started) {
+        if (isActiveConfirmation()) {
           callbackSuccessCancelRef.current = null;
-        }
-        if (callbackSuccessRequestControllerRef.current?.started === started) {
-          callbackSuccessRequestControllerRef.current.controller.abort();
-          callbackSuccessRequestControllerRef.current = null;
-        }
-        if (callbackSuccessInFlightAtRef.current === started) {
-          callbackSuccessInFlightAtRef.current = null;
           if (
-            popupClosedAtRef.current !== null &&
-            !(s && isBuilderConnectComplete(s, connectTargetRef.current))
+            callbackSuccessRequestControllerRef.current?.started === started
           ) {
-            popupClosedAtRef.current = Date.now();
+            callbackSuccessRequestControllerRef.current.controller.abort();
+            callbackSuccessRequestControllerRef.current = null;
+          }
+          if (callbackSuccessInFlightAtRef.current === started) {
+            callbackSuccessInFlightAtRef.current = null;
+            if (
+              wasPopupClosed() &&
+              !(s && isBuilderConnectComplete(s, connectTargetRef.current))
+            ) {
+              popupClosedAtRef.current = Date.now();
+            }
           }
         }
       }
-      if (!mountedRef.current || connectStartedAtRef.current !== started) {
+      if (
+        !mountedRef.current ||
+        connectStartedAtRef.current !== started ||
+        connectAttemptIdRef.current !== attemptId
+      ) {
         return;
       }
       if (!s) return;
       if (!isBuilderConnectComplete(s, connectTargetRef.current)) {
-        const connectError = isCurrentConnectError(s?.connectError, started)
-          ? s?.connectError
-          : null;
+        const connectError =
+          cancelledConnectAttemptIdRef.current !== attemptId &&
+          isCurrentConnectError(
+            s.connectError,
+            started,
+            s.builderReauthorizationRequired,
+          )
+            ? s.connectError
+            : null;
         setHasFetchedStatus(true);
         if (s) {
           setStatusResolved(true);
@@ -1986,7 +2284,8 @@ export function useBuilderConnectFlow(
           setAgentNativeProvisioningToken(
             s.agentNativeProvisioningToken ?? null,
           );
-          setAccountExists(s.connectError?.code === "account_exists");
+          if (cancelledConnectAttemptIdRef.current !== attemptId)
+            setAccountExists(s.connectError?.code === "account_exists");
           setBuilderEnabled(!!s.builderEnabled);
           const nextConnectUrl = s.connectUrl ?? null;
           setStatusConnectUrl(nextConnectUrl);
@@ -2023,6 +2322,7 @@ export function useBuilderConnectFlow(
       const org = s.orgName ?? null;
       setOrgName(org);
       setConnecting(false);
+      setReconciling(null);
       connectStartedAtRef.current = null;
       notifyProvisionedAccount();
       notifiedConnectedRef.current = true;
@@ -2086,6 +2386,43 @@ export function useBuilderConnectFlow(
     };
   }, [fetchStatus, markStatusAvailable, notifyProvisionedAccount, setError]);
 
+  const disconnect = async (scope: BuilderConnectionScope) => {
+    if (disconnectPendingRef.current)
+      throw new Error("A Builder disconnect is already in progress");
+    disconnectPendingRef.current = true;
+    ++connectionMutationRevisionRef.current;
+    const previous = connectionsRef.current;
+    const previousConfigured = configured;
+    const previousOrgName = orgName;
+    const grants = { ...previous.grants };
+    delete grants[scope];
+    const effective = previous.effective === scope ? null : previous.effective;
+    setConnections({ ...previous, grants, effective });
+    if (!effective) {
+      setConfigured(false);
+      setOrgName(null);
+    }
+    try {
+      const result = await callAction<{ disconnected: BuilderConnectionScope }>(
+        "manage-builder-connection",
+        { disconnect: scope },
+      );
+      if (result.disconnected !== scope)
+        throw new Error("Disconnect did not confirm success");
+      setError(null);
+      disconnectPendingRef.current = false;
+      notifyAgentEngineConfiguredChanged("builder-disconnect");
+    } catch (error) {
+      setConnections(previous);
+      setConfigured(previousConfigured);
+      setOrgName(previousOrgName);
+      setError(error instanceof Error ? error.message : "Disconnect failed");
+      throw error;
+    } finally {
+      disconnectPendingRef.current = false;
+    }
+  };
+
   const statusReadIsCurrent =
     statusUnavailableRevision !== null &&
     statusUnavailableRevision > (errorState?.revision ?? 0);
@@ -2100,6 +2437,7 @@ export function useBuilderConnectFlow(
     envManaged,
     credentialSource,
     canDisconnect,
+    disconnect,
     grants: connections.grants,
     effective: connections.effective,
     canConnect: connections.canConnect,
@@ -2108,6 +2446,7 @@ export function useBuilderConnectFlow(
     orgName,
     connecting,
     terminalError: error,
+    authError: connections.authError,
     error: statusReadIsCurrent
       ? t("agentChat.settingsShell.integrations.builderStatusFailed")
       : error,

@@ -1,18 +1,55 @@
-import { Extension } from "@tiptap/core";
-import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
+import { type Editor, Extension } from "@tiptap/core";
+import type {
+  Node as ProseMirrorNode,
+  NodeType,
+  ResolvedPos,
+} from "@tiptap/pm/model";
 import {
   Plugin,
   PluginKey,
   NodeSelection,
+  Selection,
   TextSelection,
+  type EditorState,
   type Transaction,
 } from "@tiptap/pm/state";
 import { type EditorView } from "@tiptap/pm/view";
+import { ySyncPluginKey } from "@tiptap/y-tiptap";
+import type {
+  XmlElement as YXmlElement,
+  XmlFragment as YXmlFragment,
+  XmlText as YXmlText,
+} from "yjs";
+
+import {
+  blockRemovalRange,
+  forEachListItemBlock,
+  insertBlockAt,
+  isList,
+  isListItem,
+  moveBlockTransaction,
+  nestedListOffset,
+  positionBelowBlock,
+} from "./listItemBlocks.js";
 
 export const DEFAULT_DRAG_HANDLE_WRAPPER_SELECTOR = ".visual-editor-wrapper";
 
+// The block menu and drag act while focus is outside the editor. Apps that
+// skip unfocused changes nobody marked as the user's (Content's collaborative
+// save) would drop these edits without it. Not "drop": that runs paste rules.
+export const DRAG_HANDLE_UI_EVENT = "dragHandle";
+
+function markUserAction(tr: Transaction) {
+  return tr.setMeta("uiEvent", DRAG_HANDLE_UI_EVENT);
+}
+
 export interface DragHandleOptions {
   wrapperSelector: string;
+  /**
+   * Gives each list item its own grip, menu and drag, as a block of its own,
+   * in place of one for the whole list. Off by default.
+   */
+  listItems?: boolean;
   getDragTransferData?: (context: {
     view: EditorView;
     node: ProseMirrorNode;
@@ -28,7 +65,33 @@ export interface DragHandleOptions {
     },
   ) => void;
   handleDrop?: (data: unknown, context: DragHandleDropContext) => boolean;
+  /**
+   * Opens the app's own block menu in place of the built-in one. Returns a
+   * function that closes it, or null to open the built-in menu.
+   */
+  openMenu?: (request: DragHandleMenuRequest) => (() => void) | null;
 }
+
+export type DragHandleMenuRequest = {
+  view: EditorView;
+  /** The grip's box, or the block's when the grip has none. */
+  anchorRect: DOMRect;
+  /**
+   * The block as it is now, or null once it's gone. In a collaborative
+   * editor the menu lets go of its block once anything but `dispatch` changes
+   * it, and closes.
+   */
+  getBlock: () => { node: ProseMirrorNode; pos: number } | null;
+  /** Applies the menu's own edit to its block. */
+  dispatch: (tr: Transaction) => void;
+  duplicate: () => void;
+  remove: () => void;
+  /** Adds an empty paragraph above the block, with the caret in it. */
+  insertAbove: () => void;
+  insertBelow: () => void;
+  /** Tells the grip the menu closed. */
+  onClose: () => void;
+};
 
 const dragHandleKey = new PluginKey("dragHandle");
 const HOVER_SIDE_OUTSET_REM = 8;
@@ -40,6 +103,7 @@ const DRAG_HANDLE_MENU_STYLE_ID = "an-rich-md-drag-menu-styles";
 const DRAG_HANDLE_MENU_WIDTH = 220;
 const DRAG_HANDLE_MENU_GAP = 6;
 const DRAG_HANDLE_MENU_VIEWPORT_PADDING = 8;
+const MENU_TAP_SLOP_PX = 10;
 
 const tablerIconSvg = (paths: string): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
@@ -66,6 +130,7 @@ type DropTarget = {
   targetPos: number;
   targetNodeSize: number;
   rect: DOMRect;
+  lineLeft: number | null;
 };
 
 export type DragHandleDropPlacement = "before" | "after" | "left" | "right";
@@ -109,11 +174,163 @@ type DragHandleMenuContext = {
   sourceBlock: HTMLElement;
   sourcePos: number;
   sourceNodeSize: number;
+  /** The block's Yjs element, when the editor is collaborative. */
+  yBlock?: YBlock | undefined;
+  /** The open menu, whose block the editor tracks without collaboration. */
+  menu?: object | undefined;
 };
+
+type YBlock = {
+  /** Null while the block has no element yet. */
+  element: YXmlElement | YXmlText | null;
+  /** Set once anything but the menu changes the block. */
+  changedElsewhere: boolean;
+  unwatch: () => void;
+};
+
+type YBinding = {
+  type: YXmlFragment;
+  mapping: Map<unknown, ProseMirrorNode>;
+};
+
+function getYBinding(view: EditorView): YBinding | null {
+  return ySyncPluginKey.getState(view.state)?.binding ?? null;
+}
+
+// In a collaborative editor a block is known by its Yjs element, found by its
+// place among the document's elements. A node can't name it: a duplicate
+// shares its node with the original, and a peer's update draws every block
+// anew, after which ProseMirror can give a deleted block's DOM to the next.
+// Nor can the element alone once something else changes it: y-tiptap writes a
+// move, whether a peer's or a reload of the saved page, by rewriting elements
+// in place, so the element may now hold another block. The menu lets go of
+// its block on any change but its own.
+//
+// A block with no element yet, like a new page's empty first line, is known
+// by its DOM until the document changes at all: a loading document can give
+// its place to another block.
+function watchYBlock(
+  view: EditorView,
+  pos: number,
+  isMenuEdit: () => boolean,
+  onChangedElsewhere: () => void,
+): YBlock | undefined {
+  const binding = getYBinding(view);
+  if (!binding) return undefined;
+  const element = yElementAt(binding, view.state.doc, pos);
+  const watched = element ?? binding.type;
+  const observe = () => {
+    if (isMenuEdit() || block.changedElsewhere) return;
+    block.changedElsewhere = true;
+    onChangedElsewhere();
+  };
+  const block: YBlock = {
+    element,
+    changedElsewhere: false,
+    unwatch: () => watched.unobserveDeep(observe),
+  };
+  watched.observeDeep(observe);
+  return block;
+}
+
+/** The block an open menu acts on, in an editor without collaboration. */
+type TrackedBlock = { menu: object; pos: number; node: ProseMirrorNode };
+
+type DragHandleMeta = {
+  track?: { menu: object; pos: number };
+  menuEdit?: boolean;
+};
+
+// Without collaboration the menu follows its block's position through each
+// edit, and lets go once anything but the menu touches the block. Its DOM
+// can't name it: ProseMirror can hand a deleted block's DOM to the next block.
+function trackMenuBlock(
+  tr: Transaction,
+  tracked: TrackedBlock | null,
+): TrackedBlock | null {
+  const meta = tr.getMeta(dragHandleKey) as DragHandleMeta | undefined;
+  if (meta?.track) {
+    const node = tr.doc.nodeAt(meta.track.pos);
+    return node ? { ...meta.track, node } : null;
+  }
+  if (!tracked || !tr.docChanged) return tracked;
+  if (meta?.menuEdit) {
+    // The menu's own edit can wrap the block, as a list or a quote, or
+    // delete it, which leaves the next block where it began.
+    const from = tr.mapping.map(tracked.pos, 1);
+    const to = tr.mapping.map(tracked.pos + tracked.node.nodeSize, -1);
+    if (from >= to) return null;
+    const start = tr.mapping.map(tracked.pos, -1);
+    const same = tr.doc.nodeAt(start);
+    if (same?.type === tracked.node.type && isListItem(same)) {
+      return { ...tracked, pos: start, node: same };
+    }
+    const $pos = tr.doc.resolve(start);
+    const node = tr.doc.maybeChild($pos.index(0));
+    return node
+      ? { ...tracked, pos: $pos.posAtIndex($pos.index(0), 0), node }
+      : null;
+  }
+  const { pos, deleted } = tr.mapping.mapResult(tracked.pos, 1);
+  return !deleted && tr.doc.nodeAt(pos) === tracked.node
+    ? { ...tracked, pos }
+    : null;
+}
+
+function yElementAt(
+  binding: YBinding,
+  doc: ProseMirrorNode,
+  pos: number,
+): YXmlElement | YXmlText | null {
+  const $pos = doc.resolve(pos);
+  let parent: YXmlFragment | YXmlElement = binding.type;
+  for (let depth = 0; depth <= $pos.depth; depth += 1) {
+    const index = $pos.index(depth);
+    if (index >= parent.length) return null;
+    const candidate = parent.get(index);
+    if (depth === $pos.depth) {
+      return binding.mapping.get(candidate) === $pos.node(depth).child(index)
+        ? candidate
+        : null;
+    }
+    parent = candidate as YXmlElement;
+  }
+  return null;
+}
+
+function findYBlockPos(view: EditorView, block: YBlock) {
+  const binding = getYBinding(view);
+  if (!binding || block.changedElsewhere) return -1;
+  if (!block.element) return null;
+  const path: number[] = [];
+  let current: YXmlElement | YXmlText = block.element;
+  for (;;) {
+    const parent = current.parent as YXmlElement | YXmlFragment | null;
+    const index = parent ? parent.toArray().indexOf(current) : -1;
+    if (!parent || index === -1) return -1;
+    path.unshift(index);
+    if (parent === binding.type) break;
+    current = parent as YXmlElement;
+  }
+  let node = view.state.doc;
+  let pos = 0;
+  for (const [depth, index] of path.entries()) {
+    const child = node.maybeChild(index);
+    if (!child) return -1;
+    let childPos = depth === 0 ? 0 : pos + 1;
+    for (let sibling = 0; sibling < index; sibling += 1) {
+      childPos += node.child(sibling).nodeSize;
+    }
+    node = child;
+    pos = childPos;
+  }
+  return binding.mapping.get(block.element) === node ? pos : -1;
+}
 
 type DragHandleRegistration = {
   view: EditorView;
   wrapperSelector: string;
+  listItems: boolean;
   getDragTransferData?: DragHandleOptions["getDragTransferData"];
   receiveDragTransferData?: DragHandleOptions["receiveDragTransferData"];
   handleDrop?: DragHandleOptions["handleDrop"];
@@ -171,6 +388,127 @@ const collapseAndBlurEditorAfterDrop = (
     activeElement.blur();
   }
   view.dom.blur();
+};
+
+const selectNear = (tr: Transaction, pos: number, bias: -1 | 1) =>
+  tr.setSelection(
+    TextSelection.near(
+      tr.doc.resolve(clamp(pos, 0, tr.doc.content.size)),
+      bias,
+    ),
+  );
+
+const dropPosPastListEdge = (
+  $item: ResolvedPos,
+  direction: -1 | 1,
+): number | null => {
+  const $list = $item.doc.resolve($item.before());
+  if (isListItem($list.parent)) return null;
+  const neighbor = $list.parent.maybeChild($list.index() + direction);
+  if (!neighbor) return null;
+  return direction < 0
+    ? $list.pos - neighbor.nodeSize
+    : $item.after() + neighbor.nodeSize;
+};
+
+const dispatchAndFocus = (view: EditorView, tr: Transaction) => {
+  view.dispatch(tr.scrollIntoView());
+  view.focus();
+};
+
+/**
+ * The edit that puts a copy of the block at `pos` right after it and selects
+ * the copy, or null when the copy doesn't fit there. A menu asking the page's
+ * filters whether it may duplicate must ask about this edit, not a lookalike.
+ */
+export function duplicateBlockTransaction(
+  state: EditorState,
+  pos: number,
+  node: ProseMirrorNode,
+): Transaction | null {
+  const insertPos = pos + node.nodeSize;
+  const tr = state.tr.insert(insertPos, node);
+  if (!tr.docChanged) return null;
+  try {
+    tr.setSelection(NodeSelection.create(tr.doc, insertPos));
+  } catch {
+    selectNear(tr, insertPos, 1);
+  }
+  return markUserAction(tr);
+}
+
+/**
+ * The edit that deletes the block at `pos` and puts the caret where it was.
+ * A list's only item takes its list along, and the page's last block leaves
+ * an empty paragraph.
+ */
+export function deleteBlockTransaction(
+  state: EditorState,
+  pos: number,
+  node: ProseMirrorNode,
+): Transaction {
+  const { from, to } = blockRemovalRange(state.doc, pos, node);
+  // A schema may leave paragraphs out, though its types list every name.
+  const paragraph = state.schema.nodes.paragraph as NodeType | undefined;
+  if (
+    state.doc.childCount <= 1 &&
+    state.doc.resolve(from).depth === 0 &&
+    paragraph
+  ) {
+    const replacement = paragraph.createAndFill() ?? paragraph.create();
+    const tr = state.tr.replaceWith(from, to, replacement);
+    return markUserAction(selectNear(tr, from + 1, 1));
+  }
+  const tr = state.tr.delete(from, to);
+  return markUserAction(
+    selectNear(tr, from, from >= tr.doc.content.size ? -1 : 1),
+  );
+}
+
+const duplicateNodeAt = (
+  view: EditorView,
+  pos: number,
+  node: ProseMirrorNode,
+) => {
+  const tr = duplicateBlockTransaction(view.state, pos, node);
+  if (tr) dispatchAndFocus(view, tr);
+};
+
+// A click on one of these may act on the selected block, so it keeps the
+// selection. A click anywhere else on the page lets go of it.
+const KEEPS_BLOCK_SELECTION = [
+  "button",
+  "[role=button]",
+  "[role=dialog]",
+  "[role=alertdialog]",
+  "[role=listbox]",
+  "[role=menu]",
+  "[role=menubar]",
+  "[role=toolbar]",
+  "[data-radix-popper-content-wrapper]",
+].join(", ");
+
+const showsPosition = (view: EditorView, pos: number) => {
+  const { node } = view.domAtPos(pos);
+  const element = node instanceof Element ? node : node.parentElement;
+  if (!element || !("checkVisibility" in element)) return true;
+  return element.checkVisibility({
+    opacityProperty: true,
+    visibilityProperty: true,
+  });
+};
+
+const visibleCaret = (view: EditorView, $start: ResolvedPos, dir: 1 | -1) => {
+  let caret = Selection.findFrom($start, dir, true);
+  while (caret && !showsPosition(view, caret.from)) {
+    const { $from } = caret;
+    caret = Selection.findFrom(
+      view.state.doc.resolve(dir > 0 ? $from.after() : $from.before()),
+      dir,
+      true,
+    );
+  }
+  return caret;
 };
 
 const editorArea = (registration: DragHandleRegistration) => {
@@ -382,6 +720,71 @@ export const DragHandle = Extension.create<DragHandleOptions>({
       wrapperSelector: DEFAULT_DRAG_HANDLE_WRAPPER_SELECTOR,
       getDragTransferData: undefined,
       receiveDragTransferData: undefined,
+      listItems: false,
+    };
+  },
+
+  addKeyboardShortcuts() {
+    const listItems = this.options.listItems === true;
+    const caretItem = (state: EditorState) => {
+      const { $from, $to } = state.selection;
+      if (!listItems || !$from.sameParent($to) || $from.depth < 2) return null;
+      const node = $from.node(-1);
+      return isListItem(node) && $from.index(-1) === 0
+        ? { node, pos: $from.before(-1) }
+        : null;
+    };
+    const keepCaret = (tr: Transaction, state: EditorState, shift: number) =>
+      tr.setSelection(
+        TextSelection.create(
+          tr.doc,
+          state.selection.anchor + shift,
+          state.selection.head + shift,
+        ),
+      );
+    const duplicateCaretItem = (editor: Editor) => {
+      const item = caretItem(editor.state);
+      if (!item) return false;
+      const tr = duplicateBlockTransaction(editor.state, item.pos, item.node);
+      if (tr) {
+        keepCaret(tr, editor.state, item.node.nodeSize);
+        dispatchAndFocus(editor.view, tr);
+      }
+      return true;
+    };
+    const moveItem = (editor: Editor, direction: -1 | 1) => {
+      const { state } = editor;
+      const item = caretItem(state);
+      if (!item || !editor.isEditable) return false;
+      const $item = state.doc.resolve(item.pos);
+      const sibling = $item.parent.maybeChild($item.index() + direction);
+      const dropPos = !sibling
+        ? dropPosPastListEdge($item, direction)
+        : direction < 0
+          ? item.pos - sibling.nodeSize
+          : item.pos + item.node.nodeSize + sibling.nodeSize;
+      if (dropPos === null) return false;
+      const moved = moveBlockTransaction(state, item.pos, item.node, dropPos);
+      if (!moved) return false;
+      keepCaret(moved.tr, state, moved.pos - item.pos);
+      editor.view.dispatch(markUserAction(moved.tr).scrollIntoView());
+      return true;
+    };
+
+    return {
+      "Mod-d": ({ editor }) => {
+        const { selection } = editor.state;
+        if (!editor.isEditable) return false;
+        if (!(selection instanceof NodeSelection)) {
+          return duplicateCaretItem(editor);
+        }
+        duplicateNodeAt(editor.view, selection.from, selection.node);
+        // Even a copy the document refuses mustn't open the browser's bookmark
+        // dialog over a selected block.
+        return true;
+      },
+      "Mod-Shift-ArrowUp": ({ editor }) => moveItem(editor, -1),
+      "Mod-Shift-ArrowDown": ({ editor }) => moveItem(editor, 1),
     };
   },
 
@@ -391,9 +794,22 @@ export const DragHandle = Extension.create<DragHandleOptions>({
     const getDragTransferData = this.options.getDragTransferData;
     const receiveDragTransferData = this.options.receiveDragTransferData;
     const handleDrop = this.options.handleDrop;
+    const openHostMenu = this.options.openMenu;
+    const listItems = this.options.listItems === true;
     let handle: HTMLElement | null = null;
     let menu: HTMLElement | null = null;
+    let hostMenu: { close: () => void } | null = null;
     let menuContext: DragHandleMenuContext | null = null;
+    let menuView: EditorView | null = null;
+    // Fingers on the screen while a menu is open: a scroll they drive is a
+    // person's pan, not a keyboard opening. So is a scroll after a touch that
+    // moved farther than a tap, since a flick keeps the page moving once its
+    // finger lifts.
+    let menuTouches = 0;
+    let menuTouchStart: { x: number; y: number } | null = null;
+    let menuPanned = false;
+    let menuYBlock: YBlock | null = null;
+    let menuEditing = false;
     let currentBlock: HTMLElement | null = null;
     let dragStartPos: number | null = null;
     let dragSession: DragSession | null = null;
@@ -409,19 +825,58 @@ export const DragHandle = Extension.create<DragHandleOptions>({
       );
     };
 
-    const getTopLevelBlocks = (editorView: EditorView): HoverBlock[] => {
+    const blocksOf = (doc: ProseMirrorNode) => {
+      const blocks: Array<{ node: ProseMirrorNode; pos: number }> = [];
+      const visit = (node: ProseMirrorNode, pos: number) => {
+        blocks.push({ node, pos });
+      };
+      if (listItems) forEachListItemBlock(doc, visit);
+      else doc.forEach(visit);
+      return blocks;
+    };
+
+    const itemRect = (
+      editorView: EditorView,
+      item: ProseMirrorNode,
+      pos: number,
+      dom: HTMLElement,
+    ) => {
+      const rect = dom.getBoundingClientRect();
+      const list = editorView.nodeDOM(
+        editorView.state.doc.resolve(pos).before(),
+      );
+      const left =
+        list instanceof HTMLElement
+          ? list.getBoundingClientRect().left
+          : rect.left;
+      const nestedOffset = nestedListOffset(item);
+      const nested =
+        nestedOffset === null
+          ? null
+          : editorView.nodeDOM(pos + 1 + nestedOffset);
+      const nestedTop =
+        nested instanceof HTMLElement
+          ? nested.getBoundingClientRect().top
+          : rect.bottom;
+      const bottom = clamp(nestedTop, rect.top, rect.bottom);
+      return new DOMRect(left, rect.top, rect.right - left, bottom - rect.top);
+    };
+
+    const getHoverBlocks = (editorView: EditorView): HoverBlock[] => {
       const blocks: HoverBlock[] = [];
 
-      editorView.state.doc.forEach((_node, offset) => {
-        const dom = editorView.nodeDOM(offset);
-        if (!(dom instanceof HTMLElement)) return;
+      for (const { node, pos } of blocksOf(editorView.state.doc)) {
+        const dom = editorView.nodeDOM(pos);
+        if (!(dom instanceof HTMLElement)) continue;
 
         blocks.push({
           node: dom,
-          pmPos: offset,
-          rect: dom.getBoundingClientRect(),
+          pmPos: pos,
+          rect: isListItem(node)
+            ? itemRect(editorView, node, pos, dom)
+            : dom.getBoundingClientRect(),
         });
-      });
+      }
 
       return blocks;
     };
@@ -440,7 +895,7 @@ export const DragHandle = Extension.create<DragHandleOptions>({
       clientX: number,
       clientY: number,
     ): HoverBlock | null => {
-      const blocks = getTopLevelBlocks(editorView);
+      const blocks = getHoverBlocks(editorView);
       if (blocks.length === 0) return null;
 
       const sideOutset = getHoverSideOutset();
@@ -488,28 +943,43 @@ export const DragHandle = Extension.create<DragHandleOptions>({
       }
 
       const wrapperRect = wrapper.getBoundingClientRect();
-      const handleLeft = block.rect.left - wrapperRect.left - 24;
+      // A phone-width page leaves less than the grip's width beside the block.
+      const handleLeft = Math.max(
+        block.rect.left - wrapperRect.left - 24,
+        -wrapperRect.left,
+      );
 
       handle.style.display = "flex";
       handle.style.top = `${block.rect.top - wrapperRect.top + 2}px`;
       handle.style.left = `${handleLeft}px`;
     };
 
-    const selectBlockAt = (editorView: EditorView, pos: number) => {
+    const selectBlockAt = (
+      editorView: EditorView,
+      pos: number,
+      menu?: object,
+    ) => {
+      const tr = editorView.state.tr;
+      if (menu) tr.setMeta(dragHandleKey, { track: { menu, pos } });
       try {
-        const sel = NodeSelection.create(editorView.state.doc, pos);
-        editorView.dispatch(editorView.state.tr.setSelection(sel));
-        editorView.focus();
-        return sel;
+        tr.setSelection(NodeSelection.create(tr.doc, pos));
       } catch {
+        if (menu) editorView.dispatch(tr);
         return null;
       }
+      editorView.dispatch(tr);
+      editorView.focus();
+      return tr.selection;
     };
 
     const cleanupDragVisuals = () => {
       dragSession?.preview?.remove();
       dragSession?.dropLine?.remove();
-      dragSession?.sourceBlock.classList.remove("notion-block--dragging");
+      // Even a class write that changes nothing makes ProseMirror read the
+      // block back, which turns the block a click selected into its text.
+      if (dragSession?.dragging) {
+        dragSession.sourceBlock.classList.remove("notion-block--dragging");
+      }
       document.documentElement.classList.remove("notion-editor-is-dragging");
     };
 
@@ -565,9 +1035,15 @@ export const DragHandle = Extension.create<DragHandleOptions>({
     };
 
     const closeMenu = ({ hideGrip = false }: { hideGrip?: boolean } = {}) => {
+      const openHost = hostMenu;
+      hostMenu = null;
+      openHost?.close();
       menu?.remove();
       menu = null;
       menuContext = null;
+      menuView = null;
+      menuYBlock?.unwatch();
+      menuYBlock = null;
       handle?.setAttribute("aria-expanded", "false");
       document.removeEventListener("mousedown", handleMenuDocumentMouseDown, {
         capture: true,
@@ -575,93 +1051,90 @@ export const DragHandle = Extension.create<DragHandleOptions>({
       document.removeEventListener("keydown", handleMenuKeyDown, {
         capture: true,
       });
-      window.removeEventListener("resize", handleMenuViewportChange);
-      window.removeEventListener("scroll", handleMenuViewportChange, {
-        capture: true,
-      });
+      unwatchMenuViewport();
       if (hideGrip) forceHideHandle();
     };
 
+    // An open app menu resolves its block on every render, so this reads no
+    // layout. The block is found by its identity, not by position: once the
+    // block is gone, its old position holds the next block.
     const resolveMenuContext = (context: DragHandleMenuContext) => {
-      const latestBlock = getTopLevelBlocks(context.view).find(
-        (block) => block.node === context.sourceBlock,
-      );
-      const sourcePos = latestBlock?.pmPos ?? context.sourcePos;
-      const sourceNode = context.view.state.doc.nodeAt(sourcePos);
-      if (!sourceNode) return null;
-
-      return {
-        ...context,
-        sourcePos,
-        sourceNode,
-        sourceNodeSize: sourceNode.nodeSize,
-      };
-    };
-
-    const focusSelectionNear = (
-      view: EditorView,
-      tr: Transaction,
-      pos: number,
-      bias: -1 | 1,
-    ) => {
-      tr.setSelection(
-        TextSelection.near(
-          tr.doc.resolve(clamp(pos, 0, tr.doc.content.size)),
-          bias,
-        ),
-      );
-      view.dispatch(tr.scrollIntoView());
-      view.focus();
+      if (context.menu) {
+        const tracked = dragHandleKey.getState(context.view.state) as
+          | TrackedBlock
+          | null
+          | undefined;
+        return tracked?.menu === context.menu
+          ? {
+              ...context,
+              sourcePos: tracked.pos,
+              sourceNode: tracked.node,
+              sourceNodeSize: tracked.node.nodeSize,
+            }
+          : null;
+      }
+      const { doc } = context.view.state;
+      const yPos = context.yBlock
+        ? findYBlockPos(context.view, context.yBlock)
+        : null;
+      if (yPos === -1) return null;
+      const block =
+        yPos === null
+          ? blocksOf(doc).find(
+              ({ pos }) => context.view.nodeDOM(pos) === context.sourceBlock,
+            )
+          : { node: doc.nodeAt(yPos), pos: yPos };
+      return block?.node
+        ? {
+            ...context,
+            sourcePos: block.pos,
+            sourceNode: block.node,
+            sourceNodeSize: block.node.nodeSize,
+          }
+        : null;
     };
 
     const duplicateBlock = (context: DragHandleMenuContext) => {
       const resolved = resolveMenuContext(context);
       if (!resolved) return;
-
-      const insertPos = resolved.sourcePos + resolved.sourceNodeSize;
-      const tr = resolved.view.state.tr.insert(insertPos, resolved.sourceNode);
-
-      try {
-        tr.setSelection(NodeSelection.create(tr.doc, insertPos));
-        resolved.view.dispatch(tr.scrollIntoView());
-        resolved.view.focus();
-      } catch {
-        focusSelectionNear(resolved.view, tr, insertPos, 1);
-      }
+      duplicateNodeAt(resolved.view, resolved.sourcePos, resolved.sourceNode);
     };
 
     const deleteBlock = (context: DragHandleMenuContext) => {
       const resolved = resolveMenuContext(context);
       if (!resolved) return;
 
-      const { view, sourcePos, sourceNodeSize } = resolved;
-      const paragraph = view.state.schema.nodes.paragraph;
-      const sourceEnd = sourcePos + sourceNodeSize;
-
-      if (view.state.doc.childCount <= 1 && paragraph) {
-        const replacement = paragraph.createAndFill() ?? paragraph.create();
-        const tr = view.state.tr.replaceWith(sourcePos, sourceEnd, replacement);
-        focusSelectionNear(view, tr, sourcePos + 1, 1);
-        return;
-      }
-
-      const tr = view.state.tr.delete(sourcePos, sourceEnd);
-      const selectionBias = sourcePos >= tr.doc.content.size ? -1 : 1;
-      focusSelectionNear(view, tr, sourcePos, selectionBias);
+      const { view, sourcePos, sourceNode } = resolved;
+      dispatchAndFocus(
+        view,
+        deleteBlockTransaction(view.state, sourcePos, sourceNode),
+      );
     };
 
-    const insertParagraphBelow = (context: DragHandleMenuContext) => {
+    const insertParagraph = (
+      context: DragHandleMenuContext,
+      side: "above" | "below",
+    ) => {
       const resolved = resolveMenuContext(context);
       const paragraph = resolved?.view.state.schema.nodes.paragraph;
       if (!resolved || !paragraph) return;
 
-      const insertPos = resolved.sourcePos + resolved.sourceNodeSize;
-      const paragraphNode = paragraph.createAndFill() ?? paragraph.create();
-      const tr = resolved.view.state.tr.insert(insertPos, paragraphNode);
-      tr.setSelection(TextSelection.create(tr.doc, insertPos + 1));
-      resolved.view.dispatch(tr.scrollIntoView());
+      const insertPos =
+        side === "above"
+          ? resolved.sourcePos
+          : resolved.sourcePos + resolved.sourceNodeSize;
+      const item = isListItem(resolved.sourceNode)
+        ? resolved.sourceNode.type.createAndFill()
+        : null;
+      const block = item ?? paragraph.createAndFill() ?? paragraph.create();
+      const tr = resolved.view.state.tr.insert(insertPos, block);
+      tr.setSelection(TextSelection.near(tr.doc.resolve(insertPos + 1)));
+      resolved.view.dispatch(markUserAction(tr).scrollIntoView());
       resolved.view.focus();
     };
+
+    const insertParagraphBelow = (context: DragHandleMenuContext) =>
+      insertParagraph(context, "below");
 
     const resolveMenuAnchorRect = (
       ...candidates: Array<Element | null | undefined>
@@ -750,7 +1223,66 @@ export const DragHandle = Extension.create<DragHandleOptions>({
       if (!resolved) return;
 
       closeMenu();
-      selectBlockAt(resolved.view, resolved.sourcePos);
+      const yBlock = watchYBlock(
+        resolved.view,
+        resolved.sourcePos,
+        () => menuEditing,
+        () => closeMenu({ hideGrip: true }),
+      );
+      menuYBlock = yBlock ?? null;
+      menuView = resolved.view;
+      const menuToken = yBlock ? undefined : {};
+      selectBlockAt(resolved.view, resolved.sourcePos, menuToken);
+
+      const block: DragHandleMenuContext = {
+        view: resolved.view,
+        sourceBlock: resolved.sourceBlock,
+        sourcePos: resolved.sourcePos,
+        sourceNodeSize: resolved.sourceNodeSize,
+        yBlock,
+        menu: menuToken,
+      };
+
+      if (openHostMenu) {
+        const entry = { close: () => {} };
+        const close = openHostMenu({
+          view: resolved.view,
+          anchorRect,
+          getBlock: () => {
+            const latest = resolveMenuContext(block);
+            return latest
+              ? { node: latest.sourceNode, pos: latest.sourcePos }
+              : null;
+          },
+          dispatch: (tr) => {
+            menuEditing = true;
+            try {
+              resolved.view.dispatch(
+                tr.setMeta(dragHandleKey, { menuEdit: true }),
+              );
+            } finally {
+              menuEditing = false;
+            }
+          },
+          duplicate: () => duplicateBlock(block),
+          remove: () => deleteBlock(block),
+          insertAbove: () => insertParagraph(block, "above"),
+          insertBelow: () => insertParagraphBelow(block),
+          onClose: () => {
+            if (hostMenu !== entry) return;
+            hostMenu = null;
+            closeMenu({ hideGrip: true });
+          },
+        });
+        if (close) {
+          entry.close = close;
+          hostMenu = entry;
+          handle?.setAttribute("aria-expanded", "true");
+          watchMenuViewport();
+          return;
+        }
+      }
+
       ensureDragHandleMenuStyles();
 
       const el = document.createElement("div");
@@ -776,12 +1308,7 @@ export const DragHandle = Extension.create<DragHandleOptions>({
       );
 
       menu = el;
-      menuContext = {
-        view: resolved.view,
-        sourceBlock: resolved.sourceBlock,
-        sourcePos: resolved.sourcePos,
-        sourceNodeSize: resolved.sourceNodeSize,
-      };
+      menuContext = block;
       document.body.appendChild(el);
       positionMenu(anchorRect);
       handle?.setAttribute("aria-expanded", "true");
@@ -791,10 +1318,7 @@ export const DragHandle = Extension.create<DragHandleOptions>({
       document.addEventListener("keydown", handleMenuKeyDown, {
         capture: true,
       });
-      window.addEventListener("resize", handleMenuViewportChange);
-      window.addEventListener("scroll", handleMenuViewportChange, {
-        capture: true,
-      });
+      watchMenuViewport();
 
       el.querySelector<HTMLButtonElement>("button")?.focus({
         preventScroll: true,
@@ -846,17 +1370,32 @@ export const DragHandle = Extension.create<DragHandleOptions>({
             : "after";
       }
       const before = placement === "before" || placement === "left";
+      const pos = before
+        ? block.pmPos
+        : registration.listItems
+          ? positionBelowBlock(node, block.pmPos)
+          : block.pmPos + node.nodeSize;
 
       return {
         registration,
         view,
         block: block.node,
         placement,
-        pos: before ? block.pmPos : block.pmPos + node.nodeSize,
+        pos,
         targetPos: block.pmPos,
         targetNodeSize: node.nodeSize,
         rect: block.rect,
+        lineLeft: registration.listItems ? listEdgeAt(view, pos) : null,
       };
+    };
+
+    const listEdgeAt = (view: EditorView, pos: number) => {
+      const $pos = view.state.doc.resolve(pos);
+      if (!isList($pos.parent)) return null;
+      const list = view.nodeDOM($pos.before());
+      return list instanceof HTMLElement
+        ? list.getBoundingClientRect().left
+        : null;
     };
 
     const findAnyDropTarget = (
@@ -958,9 +1497,10 @@ export const DragHandle = Extension.create<DragHandleOptions>({
 
       const top =
         target.placement === "before" ? target.rect.top : target.rect.bottom;
-      session.dropLine.style.left = `${editorRect.left - wrapperRect.left}px`;
+      const lineLeft = target.lineLeft ?? editorRect.left;
+      session.dropLine.style.left = `${lineLeft - wrapperRect.left}px`;
       session.dropLine.style.top = `${top - wrapperRect.top}px`;
-      session.dropLine.style.width = `${editorRect.width}px`;
+      session.dropLine.style.width = `${editorRect.right - lineLeft}px`;
       session.dropLine.style.height = "3px";
     };
 
@@ -986,7 +1526,7 @@ export const DragHandle = Extension.create<DragHandleOptions>({
     };
 
     const hideHandle = () => {
-      if (menu) return;
+      if (menu || hostMenu) return;
       forceHideHandle();
     };
 
@@ -1045,7 +1585,76 @@ export const DragHandle = Extension.create<DragHandleOptions>({
       buttons[nextIndex]?.focus({ preventScroll: true });
     }
 
-    function handleMenuViewportChange() {
+    function countMenuTouches(event: TouchEvent) {
+      menuTouches = event.touches.length;
+      const touch = event.changedTouches.item(0);
+      if (!touch) return;
+      if (event.type === "touchstart") {
+        // Only the latest touch counts: a pan through the menu's own items,
+        // then a tap on its field, still lets the keyboard open.
+        menuTouchStart = { x: touch.clientX, y: touch.clientY };
+        menuPanned = false;
+      } else if (
+        menuTouchStart &&
+        Math.hypot(
+          touch.clientX - menuTouchStart.x,
+          touch.clientY - menuTouchStart.y,
+        ) > MENU_TAP_SLOP_PX
+      ) {
+        menuPanned = true;
+      }
+    }
+
+    function watchMenuViewport() {
+      window.addEventListener("resize", handleMenuViewportChange);
+      window.addEventListener("scroll", handleMenuViewportChange, {
+        capture: true,
+      });
+      for (const type of ["touchstart", "touchend", "touchcancel"] as const) {
+        document.addEventListener(type, countMenuTouches, {
+          capture: true,
+          passive: true,
+        });
+      }
+    }
+
+    function unwatchMenuViewport() {
+      window.removeEventListener("resize", handleMenuViewportChange);
+      window.removeEventListener("scroll", handleMenuViewportChange, {
+        capture: true,
+      });
+      for (const type of ["touchstart", "touchend", "touchcancel"] as const) {
+        document.removeEventListener(type, countMenuTouches, { capture: true });
+      }
+      menuTouches = 0;
+      menuTouchStart = null;
+      menuPanned = false;
+    }
+
+    function handleMenuViewportChange(event: Event) {
+      // Only a scroll that moves the menu's block closes it: not the menu
+      // scrolling its own items, or a sidebar keeping its current row in view.
+      if (
+        event.target instanceof Element &&
+        menuView &&
+        !event.target.contains(menuView.dom)
+      ) {
+        return;
+      }
+      // A touch screen's keyboard, opening for a field in the menu, resizes
+      // the page and scrolls the field into view.
+      const active = document.activeElement;
+      if (
+        menuTouches === 0 &&
+        !menuPanned &&
+        active instanceof Element &&
+        active.matches("input, textarea") &&
+        active.closest('[role="menu"], [role="dialog"]') &&
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(pointer: coarse)").matches
+      ) {
+        return;
+      }
       closeMenu({ hideGrip: true });
     }
 
@@ -1074,6 +1683,7 @@ export const DragHandle = Extension.create<DragHandleOptions>({
           const sourceNode = session.view.state.doc.nodeAt(sourceStart);
           if (sourceNode) {
             let dropCommitted = false;
+            let caretPos = dropPos;
             const sourceRegistration = registrationForView(session.view);
             const transferData = sourceRegistration?.getDragTransferData?.({
               view: session.view,
@@ -1099,19 +1709,38 @@ export const DragHandle = Extension.create<DragHandleOptions>({
 
             if (handled) {
               dropCommitted = true;
+            } else if (target.view === session.view && listItems) {
+              const moved = moveBlockTransaction(
+                session.view.state,
+                sourceStart,
+                sourceNode,
+                dropPos,
+              );
+              if (moved) {
+                caretPos = moved.pos;
+                session.view.dispatch(markUserAction(moved.tr));
+                dropCommitted = true;
+              }
             } else if (target.view === session.view) {
               const insertPos =
                 dropPos > sourceStart ? dropPos - sourceNode.nodeSize : dropPos;
+              // Deleting the old copy shifts later blocks up, so a block moved
+              // down starts at insertPos, not dropPos. The caret follows it.
+              caretPos = insertPos;
               const tr = session.view.state.tr
                 .delete(sourceStart, sourceEnd)
                 .insert(insertPos, sourceNode);
 
-              session.view.dispatch(tr.scrollIntoView());
+              session.view.dispatch(markUserAction(tr));
               dropCommitted = true;
             } else {
               try {
+                const $source = session.view.state.doc.resolve(sourceStart);
+                const sourceBlock = isListItem(sourceNode)
+                  ? $source.parent.type.create(null, sourceNode)
+                  : sourceNode;
                 const targetNode = target.view.state.schema.nodeFromJSON(
-                  sourceNode.toJSON(),
+                  sourceBlock.toJSON(),
                 );
                 target.registration.receiveDragTransferData?.(transferData, {
                   view: target.view,
@@ -1119,17 +1748,26 @@ export const DragHandle = Extension.create<DragHandleOptions>({
                   pos: dropPos,
                   sourceView: session.view,
                 });
-                const insertTr = target.view.state.tr.insert(
-                  dropPos,
-                  targetNode,
-                );
-                target.view.dispatch(insertTr.scrollIntoView());
+                const insertTr = target.view.state.tr;
+                if (!target.registration.listItems) {
+                  insertTr.insert(dropPos, targetNode);
+                } else if (
+                  insertBlockAt(insertTr, dropPos, targetNode) === null
+                ) {
+                  throw new RangeError("The block doesn't fit there");
+                }
+                target.view.dispatch(markUserAction(insertTr).scrollIntoView());
 
-                const deleteTr = session.view.state.tr.delete(
+                const removed = blockRemovalRange(
+                  session.view.state.doc,
                   sourceStart,
-                  sourceEnd,
+                  sourceNode,
                 );
-                session.view.dispatch(deleteTr);
+                const deleteTr = session.view.state.tr.delete(
+                  removed.from,
+                  removed.to,
+                );
+                session.view.dispatch(markUserAction(deleteTr));
                 dropCommitted = true;
               } catch {
                 // If the target schema cannot accept this node, leave the
@@ -1138,7 +1776,7 @@ export const DragHandle = Extension.create<DragHandleOptions>({
             }
 
             if (dropCommitted) {
-              collapseAndBlurEditorAfterDrop(target.view, dropPos);
+              collapseAndBlurEditorAfterDrop(target.view, caretPos);
               if (target.view !== session.view) {
                 collapseAndBlurEditorAfterDrop(session.view, sourceStart);
               }
@@ -1221,15 +1859,24 @@ export const DragHandle = Extension.create<DragHandleOptions>({
     return [
       new Plugin({
         key: dragHandleKey,
+        state: {
+          init: () => null as TrackedBlock | null,
+          apply: trackMenuBlock,
+        },
         view(editorView) {
           const registration: DragHandleRegistration = {
             view: editorView,
             wrapperSelector,
+            listItems,
             getDragTransferData,
             receiveDragTransferData,
             handleDrop,
             canHover: () =>
-              !!handle && !menu && !dragSession && editor.isEditable,
+              !!handle &&
+              !menu &&
+              !hostMenu &&
+              !dragSession &&
+              editor.isEditable,
             findHoverBlock: (clientX, clientY) =>
               findForgivingBlock(editorView, clientX, clientY),
             showHoverBlock: (block) => showHandleForBlock(editorView, block),
@@ -1286,6 +1933,35 @@ export const DragHandle = Extension.create<DragHandleOptions>({
             document.addEventListener("keydown", handleDocumentKeyDown);
           });
 
+          // A selected block keeps its outline when the editor loses focus,
+          // so a click on the page beside it has to let go of it.
+          const releaseBlockSelection = (event: PointerEvent) => {
+            const { selection } = editorView.state;
+            if (event.button !== 0 || !(selection instanceof NodeSelection)) {
+              return;
+            }
+            const target = event.target;
+            if (
+              !(target instanceof Element) ||
+              editorView.dom.contains(target) ||
+              handle?.contains(target) ||
+              target.closest(KEEPS_BLOCK_SELECTION)
+            ) {
+              return;
+            }
+            const caret =
+              visibleCaret(editorView, selection.$from, 1) ??
+              visibleCaret(editorView, selection.$from, -1);
+            if (caret)
+              editorView.dispatch(editorView.state.tr.setSelection(caret));
+          };
+          const ownerDocument = editorView.dom.ownerDocument;
+          ownerDocument.addEventListener(
+            "pointerdown",
+            releaseBlockSelection,
+            true,
+          );
+
           handle.addEventListener("keydown", (e) => {
             if (e.key !== "Enter" && e.key !== " ") return;
             e.preventDefault();
@@ -1318,6 +1994,11 @@ export const DragHandle = Extension.create<DragHandleOptions>({
 
           return {
             destroy() {
+              ownerDocument.removeEventListener(
+                "pointerdown",
+                releaseBlockSelection,
+                true,
+              );
               closeMenu({ hideGrip: true });
               finishDragSession(false);
               releaseGlobalHoverListener();

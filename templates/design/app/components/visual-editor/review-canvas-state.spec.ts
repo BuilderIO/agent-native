@@ -3,9 +3,11 @@ import { describe, expect, it } from "vitest";
 import {
   getReviewPinPosition,
   getReviewPopoverBox,
+  getReviewPopoverOverflow,
   getReviewPopoverPlacement,
   isReviewPointVisible,
   placeReviewDraftPin,
+  reviewPinCardFitsAfter,
   reviewRegionClipPath,
   type ReviewDraftPin,
   type ReviewVisibleRegion,
@@ -185,7 +187,7 @@ describe("review visible region", () => {
     // Opening right of a pin near the right edge shifts it back inside.
     expect(
       getReviewPopoverBox({ x: 900, y: 200 }, region, below, 100),
-    ).toMatchObject({ left: 1000 - 8 - 320 - 900, width: 320 });
+    ).toMatchObject({ left: 1000 - 8 - 360 - 900, width: 360 });
     // Opening left of a pin near the left edge shifts it back inside.
     expect(
       getReviewPopoverBox(
@@ -194,10 +196,10 @@ describe("review visible region", () => {
         { horizontal: "end", vertical: "below" },
         100,
       ),
-    ).toMatchObject({ left: 300 + 8 - 320, width: 320 });
+    ).toMatchObject({ left: 300 + 8 - 320, width: 360 });
     expect(
       getReviewPopoverBox({ x: 400, y: 200 }, region, below, 100),
-    ).toMatchObject({ left: 12, width: 320 });
+    ).toMatchObject({ left: 12, width: 360 });
     expect(
       getReviewPopoverBox(
         { x: 700, y: 200 },
@@ -205,7 +207,49 @@ describe("review visible region", () => {
         { horizontal: "end", vertical: "below" },
         100,
       ),
-    ).toMatchObject({ left: -12 - 320, width: 320 });
+    ).toMatchObject({ left: -12 - 360, width: 360 });
+  });
+
+  it("keeps a locked side and its leading corner as the card grows", () => {
+    const anchor = { x: 400, y: 200 };
+    const aboveStart = { horizontal: "start", vertical: "above" } as const;
+    const peek = getReviewPopoverBox(anchor, region, aboveStart, 90, true);
+    const thread = getReviewPopoverBox(anchor, region, aboveStart, 300, true);
+    expect(getReviewPopoverBox(anchor, region, aboveStart, 300).vertical).toBe(
+      "below",
+    );
+    expect(thread.vertical).toBe("above");
+    expect(thread.left).toBe(peek.left);
+    expect(peek.top + 90).toBe(thread.top + Math.min(300, thread.maxHeight));
+    const below = { horizontal: "start", vertical: "below" } as const;
+    expect(getReviewPopoverBox(anchor, region, below, 90, true).top).toBe(
+      getReviewPopoverBox(anchor, region, below, 300, true).top,
+    );
+  });
+
+  it("measures how far a pin's card hangs past the region, for the canvas to pan by", () => {
+    expect(
+      getReviewPopoverOverflow({ x: 620, y: 200 }, region, below, 300),
+    ).toEqual({ x: 0, y: 0 });
+    expect(
+      getReviewPopoverOverflow({ x: 700, y: 200 }, region, below, 400),
+    ).toEqual({ x: 80, y: 32 });
+    expect(
+      getReviewPopoverOverflow({ x: 400, y: 300 }, region, below, 700),
+    ).toEqual({ x: 0, y: 248 });
+    expect(
+      getReviewPopoverOverflow(
+        { x: 320, y: 200 },
+        region,
+        { horizontal: "end", vertical: "below" },
+        100,
+      ),
+    ).toEqual({ x: -360, y: 0 });
+  });
+
+  it("fits a full pin card past the pin only while the region has room for it", () => {
+    expect(reviewPinCardFitsAfter({ x: 620, y: 200 }, region)).toBe(true);
+    expect(reviewPinCardFitsAfter({ x: 621, y: 200 }, region)).toBe(false);
   });
 
   it("narrows a popover that cannot fit the region", () => {
@@ -222,7 +266,7 @@ describe("review visible region", () => {
     // 300px from y=204 ends at 504, above the toolbar's 580 minus its margin.
     expect(
       getReviewPopoverBox({ x: 400, y: 200 }, region, below, 300),
-    ).toMatchObject({ ...below, left: 12, top: 4, width: 320 });
+    ).toMatchObject({ ...below, left: 12, top: 4, width: 360 });
 
     // Far to the left of the toolbar, only the region limits the height.
     const wide = {
@@ -236,14 +280,14 @@ describe("review visible region", () => {
       ...below,
       left: 12,
       top: 4,
-      width: 320,
+      width: 360,
       maxHeight: 640 - 204,
     });
     expect(getReviewPopoverBox(anchor, wide, above, 120)).toEqual({
       ...above,
       left: 12,
       top: 12 - 120,
-      width: 320,
+      width: 360,
       maxHeight: 212 - 56,
     });
   });

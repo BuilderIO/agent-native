@@ -25,9 +25,9 @@
 @import "./blocks.css";
 @import "./chat-history-list.css";
 @import "./tokens/agent-kit.css";
-@import "../agentkit/react/styles.css";
+@import "../agentkit/react/chat.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 @plugin "@tailwindcss/typography";
 
@@ -98,11 +98,23 @@
 }
 
 .agent-sidebar-panel[data-agent-sidebar-layout="desktop"] {
-  border-inline-start: 1px solid hsl(var(--border) / 0.72);
+  border-inline-start: 1px solid
+    color-mix(in srgb, var(--line-default) 72%, transparent);
+}
+
+/* The panel holds its own floor, so a host layout yields space instead of
+   squeezing the chat below a usable width. The animated panel gets the same
+   floor from its inner column, whose width is clamped to it; a floor on the
+   outer element would make the open slide start at 320px. */
+.agent-sidebar-panel[data-agent-sidebar-layout="desktop"][data-agent-sidebar-state="open"]:not(
+    [data-agent-sidebar-animation="desktop"]
+  ) {
+  min-inline-size: var(--agent-sidebar-min-width, 320px);
 }
 
 .agent-sidebar-panel .agent-sidebar-chat-header {
-  border-bottom: 1px solid hsl(var(--border) / 0.72);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--line-default) 72%, transparent);
   background: var(--agent-kit-nav-surface);
 }
 
@@ -119,9 +131,83 @@
   padding-bottom: 0;
 }
 
+.agent-tabs-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.agent-tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+[data-agent-message-queue-handle="true"]:not(:disabled) {
+  opacity: 1;
+}
+
+/* Fullscreen centers the message stream and composer in the conversation
+   column while the header bar stays full width. */
+[data-agent-fullscreen="true"] .agent-thread-content,
+[data-agent-fullscreen="true"] .agent-running-activity,
+[data-agent-fullscreen="true"] [data-agent-suggestion-bar="true"],
+[data-agent-fullscreen="true"] .agent-composer-area,
+[data-agent-fullscreen="true"] .agent-plan-mode-callout,
+[data-agent-fullscreen="true"] .agent-mcp-connection-suggestion--composer,
+[data-agent-fullscreen="true"]
+  .agent-mcp-connection-suggestion-error--composer {
+  max-width: var(--agent-kit-conversation-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+[data-agent-fullscreen="true"]
+  .agent-composer-area:not(.agent-composer-area--compact) {
+  padding-left: 0;
+  padding-right: 0;
+}
+
 .agent-sidebar-panel .agent-tabs-scroll {
   gap: 0.125rem;
   padding: 0.25rem;
+}
+
+/* Overflowing tab strips fade at the clipped edge instead of cutting a tab. */
+.agent-tabs-scroll[data-overflow-start],
+.agent-tabs-scroll[data-overflow-end] {
+  --agent-tabs-fade-left: 0px;
+  --agent-tabs-fade-right: 0px;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black var(--agent-tabs-fade-left),
+    black calc(100% - var(--agent-tabs-fade-right)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black var(--agent-tabs-fade-left),
+    black calc(100% - var(--agent-tabs-fade-right)),
+    transparent 100%
+  );
+}
+
+.agent-tabs-scroll[data-overflow-start] {
+  --agent-tabs-fade-left: 24px;
+}
+
+.agent-tabs-scroll[data-overflow-end] {
+  --agent-tabs-fade-right: 24px;
+}
+
+.agent-tabs-scroll[data-overflow-start]:not([data-overflow-end]):dir(rtl) {
+  --agent-tabs-fade-left: 0px;
+  --agent-tabs-fade-right: 24px;
+}
+
+.agent-tabs-scroll[data-overflow-end]:not([data-overflow-start]):dir(rtl) {
+  --agent-tabs-fade-left: 24px;
+  --agent-tabs-fade-right: 0px;
 }
 
 .agent-sidebar-panel .agent-tab {
@@ -135,15 +221,19 @@
 }
 
 .agent-sidebar-panel .agent-tab:not(.bg-accent):hover {
-  background: hsl(var(--muted) / 0.65) !important;
-  color: hsl(var(--foreground));
+  background: color-mix(
+    in srgb,
+    var(--fill-neutral) 65%,
+    transparent
+  ) !important;
+  color: var(--fg-default);
 }
 
 .agent-sidebar-panel .agent-tab.bg-accent {
-  border-color: hsl(var(--border));
+  border-color: var(--line-default);
   background: var(--agent-kit-raised-surface) !important;
   box-shadow: var(--agent-kit-control-elevation);
-  color: hsl(var(--foreground));
+  color: var(--fg-default);
 }
 
 .agent-sidebar-panel .agent-chat-scroll {
@@ -159,7 +249,7 @@
 .agent-sidebar-panel .agent-empty-state > svg {
   align-self: center;
   margin-bottom: 0.25rem;
-  color: hsl(var(--muted-foreground) / 0.46);
+  color: color-mix(in srgb, var(--fg-muted) 46%, transparent);
 }
 
 .agent-sidebar-panel .agent-composer-area:not(.agent-composer-area--hero) {
@@ -169,10 +259,7 @@
 }
 
 .agent-sidebar-panel .agent-composer-root:not(.agent-composer-root--hero) {
-  border-radius: 0.875rem;
-  border-color: hsl(var(--border) / 0.9);
-  background: var(--agent-kit-raised-surface);
-  box-shadow: var(--agent-kit-composer-elevation);
+  --composer-surface: var(--agent-kit-raised-surface);
 }
 
 .agent-sidebar-panel .agent-composer-stack {
@@ -192,10 +279,6 @@
 .agent-sidebar-panel .agent-composer-workflow .agent-composer-area {
   border-top: 0;
   background: transparent;
-}
-
-.agent-sidebar-panel [data-agent-message-queue-variant="recessed"] {
-  width: calc(100% - 2.5rem);
 }
 
 .message-scroller-viewport {
@@ -226,6 +309,14 @@
 
 .agent-sidebar-resize-handle {
   background: transparent;
+}
+
+/* The visible line is 1px; widen the grab target without shifting layout. */
+.agent-sidebar-resize-handle::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: -4px;
 }
 
 .agent-sidebar-drawer-placeholder {
@@ -259,6 +350,14 @@
   user-select: none;
 }
 
+/* Docked panels hosted outside AgentSidebar (an editor column) keep the same
+   floor; phones keep their overlay width. */
+@media (min-width: 768px) {
+  .agent-panel-root[data-agent-panel-tab-layout] {
+    min-inline-size: var(--agent-sidebar-min-width, 320px);
+  }
+}
+
 .agent-sidebar-shell[data-agent-sidebar-resizing="true"] iframe,
 .agent-sidebar-shell[data-agent-sidebar-resizing="true"] webview {
   pointer-events: none !important;
@@ -278,7 +377,39 @@
     > .agent-layout-left-drawer {
     order: 2;
     border-inline-end: 0 !important;
-    border-inline-start: 1px solid hsl(var(--sidebar-border)) !important;
+    border-inline-start: 1px solid var(--line-default) !important;
+  }
+
+  /* The moved drawer collapses toward the inline end, so its left-drawer icons turn around,
+     except in RTL, where that end is the left side they already point to. */
+  :is(
+      .agent-layout-shell:not([data-agent-native-shell-variant="custom"]):has(
+          > .agent-sidebar-shell[data-agent-native-hosted-chat="true"]
+        ),
+      .agent-sidebar-shell[data-agent-native-hosted-chat="true"]
+        .agent-layout-shell:not([data-agent-native-shell-variant="custom"])
+    )
+    > .agent-layout-left-drawer
+    :is(
+      .tabler-icon-layout-sidebar-left-collapse,
+      .tabler-icon-layout-sidebar-left-expand
+    ) {
+    scale: -1 1;
+  }
+
+  :is(
+      .agent-layout-shell:not([data-agent-native-shell-variant="custom"]):has(
+          > .agent-sidebar-shell[data-agent-native-hosted-chat="true"]
+        ),
+      .agent-sidebar-shell[data-agent-native-hosted-chat="true"]
+        .agent-layout-shell:not([data-agent-native-shell-variant="custom"])
+    )
+    > .agent-layout-left-drawer
+    :is(
+      .tabler-icon-layout-sidebar-left-collapse,
+      .tabler-icon-layout-sidebar-left-expand
+    ):dir(rtl) {
+    scale: none;
   }
 }
 
@@ -357,6 +488,7 @@
 
 .agent-sidebar-panel[data-agent-sidebar-animation="desktop"] {
   width: 0;
+  min-inline-size: 0;
   overflow: clip;
   transition: width 260ms var(--ease-drawer);
 }
@@ -453,6 +585,15 @@
   }
 }
 
+/* A panel that is already open on first load appears in place; only opens the
+   user asks for slide in. */
+.agent-sidebar-panel[data-agent-sidebar-entry="instant"],
+.agent-sidebar-panel[data-agent-sidebar-entry="instant"]
+  > .agent-sidebar-panel-inner,
+.agent-sidebar-backdrop[data-agent-sidebar-entry="instant"] {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .agent-layout-left-drawer[data-collapsed],
   .agent-sidebar-panel[data-agent-sidebar-animation],
@@ -479,7 +620,7 @@
 
   --color-destructive: hsl(var(--destructive));
   --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-agent-kit-positive: hsl(var(--agent-kit-positive));
+  --color-agent-kit-positive: var(--status-success-fg);
 
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
@@ -553,6 +694,20 @@
   }
 }
 
+/* Templates set display fonts on body; the agent panel keeps the system UI face. */
+.agent-panel-root,
+.agent-sidebar-panel {
+  font-family: var(
+    --agent-kit-panel-font-family,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif
+  );
+}
+
 .agent-kit-density {
   font-size: var(--agent-kit-density-font-size);
   line-height: var(--agent-kit-density-line-height);
@@ -596,7 +751,7 @@
 }
 
 .agent-kit-tone-positive {
-  color: hsl(var(--agent-kit-positive));
+  color: var(--status-success-fg);
 }
 
 .agent-kit-composer-adjacent-width {
@@ -985,21 +1140,24 @@
   }
 }
 
-.agent-composer-root {
-  container-type: inline-size;
-  container-name: agent-composer;
-  background: color-mix(
-    in srgb,
-    var(--agent-kit-subtle-surface) 45%,
-    var(--agent-kit-recessed-surface)
-  );
-}
-@container agent-composer (max-width: 370px) {
-  .agent-composer-model-effort {
-    display: none;
+@layer components {
+  .agent-composer-root {
+    container-type: inline-size;
+    container-name: agent-composer;
+    --composer-line: var(--agent-kit-composer-border-color);
+    --composer-focus-line: var(--agent-kit-composer-focus-border-color);
+    --composer-surface: var(--agent-kit-composer-surface);
+    --composer-shadow: var(--agent-kit-composer-elevation);
+  }
+
+  .agent-composer-root--hero {
+    min-height: var(--agent-kit-composer-min-height);
+    --composer-radius: var(
+      --agentkit-composer-radius,
+      var(--agent-kit-composer-radius)
+    );
   }
 }
-
 .guided-question-flow {
   container-type: inline-size;
   container-name: guided-question-flow;
@@ -1076,6 +1234,10 @@
   animation: agent-builder-setup-card-enter 220ms var(--ease-out-strong) both;
 }
 
+.agent-builder-setup-card--attached.animate-bounce-once {
+  animation: var(--animate-bounce-once);
+}
+
 @keyframes agent-builder-setup-card-enter {
   from {
     opacity: 0;
@@ -1095,8 +1257,8 @@
   border-bottom-right-radius: 0;
   background: color-mix(
     in srgb,
-    hsl(var(--card)) 97%,
-    hsl(var(--foreground)) 3%
+    var(--surface-raised) 97%,
+    var(--fg-default) 3%
   );
   box-shadow: none;
 }
@@ -1132,82 +1294,19 @@
   border-bottom-right-radius: 0;
   background: color-mix(
     in srgb,
-    hsl(var(--card)) 97%,
-    hsl(var(--foreground)) 3%
+    var(--surface-raised) 97%,
+    var(--fg-default) 3%
   );
   box-shadow: none;
-}
-
-.agent-builder-setup-card--sidebar .agent-builder-setup-card__actions {
-  gap: 0.25rem;
-}
-
-.agent-builder-setup-card--sidebar .agent-builder-setup-card__builder-button {
-  justify-content: center;
-  min-height: 2rem;
-}
-
-.agent-builder-setup-card--sidebar .agent-builder-setup-card__key-button {
-  align-self: center;
-  justify-content: center;
-  width: auto;
-  min-height: 1.5rem;
-  height: 1.5rem;
-  border: 0;
-  background: transparent;
-  color: hsl(var(--muted-foreground));
-  padding-inline: 0.25rem;
-}
-
-.agent-builder-setup-card--sidebar .agent-builder-setup-card__key-button:hover {
-  background: transparent;
-  color: hsl(var(--foreground));
-}
-
-@container agent-builder-setup (max-width: 560px) {
-  .agent-builder-setup-card__content {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .agent-builder-setup-card__actions {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 0.5rem;
-    width: 100%;
-  }
-
-  .agent-builder-setup-card__builder-cta {
-    align-items: stretch;
-    width: 100%;
-  }
-
-  .agent-builder-setup-card__builder-button {
-    justify-content: center;
-    min-width: 0;
-    width: 100%;
-  }
-
-  .agent-builder-setup-card__key-button {
-    justify-content: center;
-    flex: 0 0 auto;
-    min-width: 0;
-    width: 100%;
-  }
-
-  .agent-builder-setup-card--sidebar .agent-builder-setup-card__builder-button {
-    width: 100%;
-  }
-
-  .agent-builder-setup-card--sidebar .agent-builder-setup-card__key-button {
-    width: 100%;
-  }
 }
 
 .agent-composer-area--hero {
   padding-inline: 0;
   padding-block: var(--agent-kit-composer-block-padding-start)
-    var(--agent-kit-composer-block-padding-end);
+    var(
+      --agentkit-composer-area-padding-end,
+      var(--agent-kit-composer-block-padding-end)
+    );
 }
 
 [data-agent-fullscreen="true"]
@@ -1239,7 +1338,7 @@
 
 .agentkit-home-intro h1 {
   margin: 0;
-  color: hsl(var(--foreground));
+  color: var(--fg-default);
   font-size: clamp(1.75rem, 4vw, 2.5rem);
   font-weight: 600;
   letter-spacing: 0;
@@ -1249,7 +1348,7 @@
 .agentkit-home-intro p {
   max-width: 48rem;
   margin: 0 auto;
-  color: hsl(var(--muted-foreground));
+  color: var(--fg-muted);
   font-size: 0.9375rem;
   line-height: 1.5;
 }
@@ -1266,10 +1365,30 @@
   pointer-events: auto;
 }
 
+.agent-composer-setup-gated button:disabled {
+  pointer-events: none;
+}
+
 .agent-composer-area--attached-above .agent-composer-root {
   position: relative;
   z-index: 3;
-  background: var(--agent-kit-raised-surface);
+  --composer-surface: var(--agent-kit-raised-surface);
+}
+
+/* Notices render above the composer box, where the setup card's tucked lower
+   edge would otherwise cover them. */
+.agent-composer-area--attached-above .agent-composer-notices {
+  position: relative;
+  z-index: 3;
+}
+
+/* A host may offset the stack with `translate`, which creates a stacking
+   context and traps the composer root's z-index behind the setup card. Raise
+   the stack itself so the box's top edge still hides the card's tucked lower
+   edge, while the card stays above the wrapper that holds the composer. */
+.agent-composer-area--attached-above .agentkit-composer-stack {
+  position: relative;
+  z-index: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1282,59 +1401,106 @@
   }
 }
 
-.agent-composer-root--hero {
-  min-height: var(--agent-kit-composer-min-height);
-  border-radius: var(--agent-kit-composer-radius);
-  border-color: var(--agent-kit-composer-border-color);
-  background: var(
-    --agent-kit-composer-surface,
-    var(--agent-kit-raised-surface)
-  );
-  box-shadow: var(--agent-kit-composer-elevation);
-}
-
-.agent-composer-root--hero:focus-within {
-  border-color: var(--agent-kit-composer-focus-border-color);
-  box-shadow: var(--agent-kit-composer-elevation);
-}
-
+/* The hero composer reads AgentKit's size variables first: inside an AgentKit
+   chat they are always set (docked or large), and a
+   data-agentkit-composer-size="large" wrapper sets them anywhere else. The
+   legacy hero tokens apply only where neither does. */
 .agent-composer-root--hero [data-agent-composer-slot="editor-wrap"] {
-  padding-block: var(--agent-kit-composer-editor-padding-block-start)
+  padding-block: var(
+      --agentkit-composer-editor-padding-top,
+      var(--agent-kit-composer-editor-padding-block-start)
+    )
     var(--agent-kit-composer-editor-padding-block-end);
-  padding-inline: var(--agent-kit-composer-editor-padding-inline);
+  padding-inline: var(
+    --agentkit-composer-inset,
+    var(--agent-kit-composer-editor-padding-inline)
+  );
 }
 
 .agent-composer-root--hero [data-agent-composer-slot="editor-input"] {
-  min-height: var(--agent-kit-composer-editor-min-height);
-  max-height: var(--agent-kit-composer-editor-max-height);
+  min-height: var(
+    --agentkit-composer-editor-min-height,
+    var(--agent-kit-composer-editor-min-height)
+  );
+  max-height: var(
+    --agentkit-composer-editor-max-height,
+    var(--agent-kit-composer-editor-max-height)
+  );
   padding-block: var(--agent-kit-composer-editor-padding-block-end);
   scroll-padding-block: var(--agent-kit-composer-block-padding-start);
-  font-size: var(--agent-kit-composer-font-size);
-  line-height: var(--agent-kit-composer-line-height);
+  font-size: var(
+    --agentkit-composer-font-size,
+    var(--agent-kit-composer-font-size)
+  );
+  line-height: var(
+    --agentkit-composer-line-height,
+    var(--agent-kit-composer-line-height)
+  );
 }
 
-@media (max-width: 767px) {
+/* iOS zooms the page when a focused field's text is under 16px. */
+@media (max-width: 47.999rem) {
   .agent-composer-root--hero [data-agent-composer-slot="editor-input"] {
-    font-size: var(--agent-kit-composer-mobile-font-size);
-    line-height: var(--agent-kit-composer-mobile-line-height);
+    font-size: var(
+      --agentkit-composer-font-size,
+      var(--agent-kit-composer-mobile-font-size)
+    );
+    line-height: var(
+      --agentkit-composer-line-height,
+      var(--agent-kit-composer-mobile-line-height)
+    );
   }
 }
 
+/* Send stays concentric with the corner: AgentKit insets the toolbar 0.25rem
+   less than the text. */
 .agent-composer-root--hero .agent-composer-toolbar {
-  padding-inline: var(--agent-kit-composer-toolbar-padding-inline);
-  padding-block: var(--agent-kit-composer-toolbar-padding-block-start)
-    var(--agent-kit-composer-toolbar-padding-block-end);
+  padding-inline: calc(
+    var(
+        --agentkit-composer-inset,
+        calc(var(--agent-kit-composer-toolbar-padding-inline) + 0.25rem)
+      ) -
+      0.25rem
+  );
+  padding-block: var(
+      --agentkit-composer-toolbar-padding-top,
+      var(--agent-kit-composer-toolbar-padding-block-start)
+    )
+    var(
+      --agentkit-composer-toolbar-padding-bottom,
+      var(--agent-kit-composer-toolbar-padding-block-end)
+    );
 }
 
 .agent-composer-root--hero .agent-composer-send-button {
-  height: var(--agent-kit-composer-control-size);
-  width: var(--agent-kit-composer-control-size);
-  border-radius: 999px;
+  height: var(
+    --agentkit-composer-primary-control-size,
+    var(--agent-kit-composer-control-size)
+  );
+  width: var(
+    --agentkit-composer-primary-control-size,
+    var(--agent-kit-composer-control-size)
+  );
+  border-radius: var(
+    --agent-kit-composer-send-radius,
+    var(--agent-kit-radius-sm, 0.5rem)
+  );
 }
 
 .agent-composer-root:not(.agent-composer-root--hero)
   .agent-composer-send-button {
-  border-radius: 999px;
+  border-radius: var(
+    --agent-kit-composer-send-radius,
+    var(--agent-kit-radius-sm, 0.5rem)
+  );
+}
+
+/* 12px text: plain muted-foreground misses 4.5:1 on dark composer surfaces. */
+.agent-composer-model-effort {
+  color: var(
+    --agentkit-text-muted-strong,
+    color-mix(in srgb, var(--fg-muted) 80%, var(--fg-default))
+  );
 }
 
 .agent-composer-stack {
@@ -1389,7 +1555,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 1.125rem;
-  color: hsl(var(--muted-foreground));
+  color: var(--fg-muted);
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.125rem;
@@ -1425,11 +1591,11 @@
       color: transparent;
       background: linear-gradient(
         90deg,
-        hsl(var(--muted-foreground) / 0.7) 0%,
-        hsl(var(--muted-foreground) / 0.7) 36%,
-        hsl(var(--foreground) / 0.95) 50%,
-        hsl(var(--muted-foreground) / 0.78) 64%,
-        hsl(var(--muted-foreground) / 0.7) 100%
+        color-mix(in srgb, var(--fg-muted) 70%, transparent) 0%,
+        color-mix(in srgb, var(--fg-muted) 70%, transparent) 36%,
+        color-mix(in srgb, var(--fg-default) 95%, transparent) 50%,
+        color-mix(in srgb, var(--fg-muted) 78%, transparent) 64%,
+        color-mix(in srgb, var(--fg-muted) 70%, transparent) 100%
       );
       background-size: 14rem 100%;
       background-position: 0 0;

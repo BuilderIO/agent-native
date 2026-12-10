@@ -35,6 +35,18 @@ export function restrictCodeAgentMcpConfig(
   return { ...config, servers };
 }
 
+export function httpOnlyCodeAgentMcpConfig(
+  config: McpConfig | null,
+): McpConfig | null {
+  if (!config) return null;
+  const servers = Object.fromEntries(
+    Object.entries(config.servers).filter(
+      ([, server]) => server.type === "http",
+    ),
+  );
+  return { ...config, servers };
+}
+
 function codexConfigKey(serverId: string): string {
   const normalized = serverId.replace(/[^A-Za-z0-9_-]/g, "_");
   return normalized || "workspace";
@@ -173,6 +185,22 @@ export function claudeMcpConfig(
   return Object.keys(mcpServers).length > 0 ? { mcpServers } : null;
 }
 
+export function codeAgentMcpConfigurationErrors(
+  config: McpConfig | null,
+  environment: NodeJS.ProcessEnv = process.env,
+): Array<{ serverId: string; message: string }> {
+  const servers =
+    restrictCodeAgentMcpConfig(
+      mergeCodeAgentMcpConfig(config, environment),
+      environment,
+    )?.servers ?? {};
+  return Object.entries(servers).flatMap(([serverId, server]) =>
+    server.type === "http" && server.configurationError
+      ? [{ serverId, message: server.configurationError.message }]
+      : [],
+  );
+}
+
 function codeAgentHttpMcpServers(
   config: McpConfig | null,
   environment: NodeJS.ProcessEnv,
@@ -186,7 +214,15 @@ function codeAgentHttpMcpServers(
   // its credential headers) silently replace another. Reject that instead.
   const idsByKey = new Map<string, string>();
   return Object.entries(servers).flatMap(([serverId, server]) => {
-    if (server.type !== "http" || !server.url) return [];
+    // A workspace-connection server's bearer is resolved per request inside
+    // this process, so a CLI copy would have no credentials.
+    if (
+      server.type !== "http" ||
+      !server.url ||
+      server.configurationError ||
+      server.workspaceConnection
+    )
+      return [];
     const key = codexConfigKey(serverId);
     const existing = idsByKey.get(key);
     if (existing !== undefined) {

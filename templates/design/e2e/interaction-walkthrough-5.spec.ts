@@ -27,13 +27,6 @@ const RECTANGLE_SCREEN = `<!doctype html><html><head><meta charset="utf-8"></hea
   <div data-agent-native-node-id="shape" data-agent-native-layer-name="Shape" data-an-primitive="rectangle" style="position:absolute;left:120px;top:120px;width:160px;height:100px;background:#d9d9d9"></div>
 </body></html>`;
 
-const NAMED_FRAME_SCREEN = `<!doctype html><html><head><meta charset="utf-8"></head>
-<body data-agent-native-node-id="page" style="margin:0;background:#ffffff">
-  <div data-agent-native-node-id="group" data-agent-native-layer-name="Group" data-an-primitive="frame" style="position:absolute;left:120px;top:120px;display:flex;padding:12px 16px;background:#6366f1">
-    <span data-agent-native-node-id="save-label" data-agent-native-layer-name="Save" style="color:#ffffff;font:600 16px system-ui">Save</span>
-  </div>
-</body></html>`;
-
 const BUTTON_AND_ICON_SCREEN = `<!doctype html><html><head><meta charset="utf-8"></head>
 <body data-agent-native-node-id="page" style="margin:0;background:#ffffff">
   <div data-agent-native-node-id="icon" data-agent-native-layer-name="Icon" data-an-primitive="frame" style="position:absolute;left:100px;top:100px;width:24px;height:24px;background:#f59e0b"></div>
@@ -123,8 +116,10 @@ async function drawWithTool(
   box: { x: number; y: number; width: number; height: number },
 ) {
   await app.page.keyboard.press(tool.key);
+  // oracle-change: an armed shape takes over the Frame group's main button again.
+  const toolbar = app.page.locator("[data-design-bottom-toolbar]");
   await expect(
-    app.page.getByRole("button", { name: tool.name, exact: true }),
+    toolbar.getByRole("button", { name: tool.name, exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await drag(
     app,
@@ -290,8 +285,7 @@ test.describe("interaction: in-screen button component", () => {
     expectOnlyChanged(before, after, ["both"]);
   });
 
-  // fixme: product bug: Shift+X saves background-color #fff and border-color #6366f1 but leaves the border at 0px/none. The indigo layer becomes an invisible
-  test.fixme("Shift+X on a fill-only layer turns the fill into a 1px stroke and leaves no fill", async ({
+  test("Shift+X on a fill-only layer turns the fill into a 1px stroke and leaves no fill", async ({
     app,
   }) => {
     const id = await seedSized(app, SWAP_SCREEN, 800, 600);
@@ -348,41 +342,8 @@ test.describe("interaction: in-screen button component", () => {
     });
   });
 
-  test("renaming a layer to a slash-delimited name (button/default/unsaved) saves and shows the full name", async ({
-    app,
-  }) => {
-    const id = await seedSized(app, NAMED_FRAME_SCREEN, 800, 600);
-    const group = await app.designRect("group");
-    const padding = await app.pagePoint(
-      group.x + 6,
-      group.y + group.height / 2,
-    );
-    await app.page.mouse.click(padding.x, padding.y);
-    await expect.poll(() => app.selectedLayers()).toEqual(["Group"]);
-    const before = await app.savedNodes(id);
-
-    const layers = app.page.getByRole("tree", { name: "Layers" });
-    await layers.getByRole("button", { name: "Group", exact: true }).dblclick();
-    const input = layers.locator('input[aria-label="Rename layer"]');
-    await input.fill("button/default/unsaved");
-    await input.press("Enter");
-
-    await expect(
-      layers.getByRole("button", {
-        name: "button/default/unsaved",
-        exact: true,
-      }),
-    ).toBeVisible();
-    await app.settled();
-    const after = await app.savedNodes(id);
-    expect(after.get("group")?.attrs["data-agent-native-layer-name"]).toBe(
-      "button/default/unsaved",
-    );
-    expectOnlyChanged(before, after, ["group"]);
-  });
-
-  // fixme: product bug: The copy is saved as the button's first child (correct parent and index), but with position:absolute; left:96px; top:312px (body
-  test.fixme("Alt-dragging an icon onto an auto-layout button's left edge inserts a copy as its first flow child, and one undo removes it", async ({
+  // oracle-change: removed "renaming a layer to a slash-delimited name (button/default/u", owned by interaction-layers-panel "rename via double-click commits on Enter and cancels on Escape"; the app has no slash-specific naming path
+  test("Alt-dragging an icon onto an auto-layout button's left edge inserts a copy as its first flow child, and one undo removes it", async ({
     app,
   }) => {
     const id = await seedSized(app, BUTTON_AND_ICON_SCREEN, 800, 600);
@@ -420,8 +381,7 @@ test.describe("interaction: in-screen button component", () => {
 });
 
 test.describe("interaction: overview canvas and cross-boundary", () => {
-  // fixme: fails on current main after the merge: Test timeout of 90000ms exceeded.
-  test.fixme("F on the empty board creates one white, clipping board frame at the dragged box", async ({
+  test("F on the empty board creates one white, clipping board frame at the dragged box", async ({
     app,
   }) => {
     const id = await openSmallScreenOnBoard(app);
@@ -456,8 +416,7 @@ test.describe("interaction: overview canvas and cross-boundary", () => {
     expectOnlyChanged(screenBefore, await app.savedNodes(id), []);
   });
 
-  // fixme: fails on current main after the merge: Error: expect(locator).toBeVisible() failed
-  test.fixme("Alt-dragging a board rectangle 150px right drops one copy exactly 150px right and leaves the original", async ({
+  test("Alt-dragging a board rectangle 150px right drops one copy exactly 150px right and leaves the original", async ({
     app,
   }) => {
     const id = await openSmallScreenOnBoard(app);

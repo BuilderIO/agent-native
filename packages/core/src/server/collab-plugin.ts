@@ -1,17 +1,24 @@
 import {
   defineEventHandler,
   getMethod,
+  setResponseHeader,
   setResponseStatus,
   type H3Event,
 } from "h3";
 
 import { postAwareness, getActiveUsers } from "../collab/awareness.js";
 import { getCollabEmitter } from "../collab/emitter.js";
+import { LiveCopyError, type LiveCopyBinding } from "../collab/live-copy.js";
+import {
+  DEFAULT_COLLAB_MAX_PAYLOAD_BYTES,
+  readCollabBody,
+} from "../collab/payload.js";
 import {
   getCollabState,
   postCollabUpdate,
   postCollabText,
   postCollabSearchReplace,
+  type CollabUnwrittenSeeder,
 } from "../collab/routes.js";
 import { hasCollabState } from "../collab/storage.js";
 import {
@@ -21,17 +28,18 @@ import {
 } from "../collab/struct-routes.js";
 import { seedFromText, seedFromJson } from "../collab/ydoc-manager.js";
 import { getDbExec, withDbExec, type DbExec } from "../db/client.js";
+import { isTransientDatabaseError } from "../db/errors.js";
 import { getOrgContext } from "../org/context.js";
 import { resolveAccess, assertAccess } from "../sharing/access.js";
+import { roleSatisfies } from "../sharing/schema.js";
 import { getSession } from "./auth.js";
+import { captureError } from "./capture-error.js";
 import { FRAMEWORK_ROUTE_PREFIX } from "./core-routes-plugin.js";
 import { getH3App, awaitBootstrap } from "./framework-request-handler.js";
 import { recordChange } from "./poll.js";
 import { runWithRequestContext } from "./request-context.js";
 
 type NitroPluginDef = (nitroApp: any) => void | Promise<void>;
-
-const DEFAULT_MAX_PAYLOAD_BYTES = 2 * 1024 * 1024;
 
 type CollabAwarenessScope = {
   owner?: string;
@@ -80,7 +88,24 @@ export interface CollabPluginOptions {
   idColumn?: string;
   autoSeed?: boolean;
   resolveSourceIdFromCollabDocumentId?: (docId: string) => string;
-  onContentSync?: (docId: string, text: string) => Promise<void>;
+  /**
+   * Documents this binding covers are live copies: each update commits with
+   * its derived text, and the text, JSON and search-replace routes refuse
+   * them. Requires `autoSeed: false`; seed with `seedLiveCopy`. Passing the
+   * binding here also imports it at server start, so the refusal holds from
+   * the first request rather than from whenever an action first loads it.
+   */
+  liveCopy?: LiveCopyBinding;
+  /**
+   * Builds the first state of a doc nothing has written yet, when an editor
+   * reads it holding nothing of it either, so the editor opens on that state
+   * instead of building a seed and sending it back before it can type. For
+   * apps whose seed `autoSeed`'s plain text can't express. Resolve true once
+   * the doc holds a seed, yours or one that got there first; resolve false to
+   * leave the doc for the editor to seed. A rejection is logged and read as
+   * false. Viewers' reads never call it.
+   */
+  seedUnwritten?: CollabUnwrittenSeeder;
   contentType?: "text" | "json";
   jsonColumn?: string;
   access?: CollabAccess;
@@ -211,16 +236,148 @@ export function createCollabSourceSeeder(options: {
   };
 }
 
+function sharedUnwrittenSeeds(
+  seed: CollabUnwrittenSeeder,
+): CollabUnwrittenSeeder {
+  const inFlight = new Map<string, Promise<boolean>>();
+  return (docId) => {
+    const existing = inFlight.get(docId);
+    if (existing) return existing;
+    const pending = Promise.resolve()
+      .then(() => seed(docId))
+      .catch((error: unknown) => {
+        console.error(`[collab] seeding unwritten doc ${docId} failed`, error);
+        return false;
+      })
+      .finally(() => {
+        if (inFlight.get(docId) === pending) inFlight.delete(docId);
+      });
+    inFlight.set(docId, pending);
+    return pending;
+  };
+}
+
+// Worker and capacity failures are the server's, so a client may retry them;
+// a task that broke its contract is a server bug, not a bad edit.
+const RETRYABLE_TASK_FAILURES = new Set([
+  "unavailable",
+  "closed",
+  "queue_full",
+  "queue_timeout",
+  "deadline_exceeded",
+  "memory_exceeded",
+  "worker_crashed",
+  "startup_failed",
+]);
+
+export function liveCopyErrorStatus(error: LiveCopyError): number {
+  switch (error.code) {
+    case "write_refused":
+    case "read_refused":
+    case "not_live_copy":
+    case "not_seeded":
+    case "version_conflict":
+      return 409;
+    case "state_too_large":
+      return 413;
+    case "malformed_state":
+    case "unsupported_content":
+    case "derive_refused":
+    case "build_refused":
+      return 422;
+    case "derive_failed":
+    case "build_failed":
+      if (RETRYABLE_TASK_FAILURES.has(error.reason ?? "")) return 503;
+      if (
+        error.reason === "input_too_large" ||
+        error.reason === "output_too_large"
+      ) {
+        return 413;
+      }
+      return 500;
+  }
+}
+
+type CollabErrorBody = { error: string; code: string; reason?: string };
+
+function collabErrorResponse(
+  event: H3Event,
+  error: unknown,
+  route: string,
+): CollabErrorBody | null {
+  if (isTransientDatabaseError(error)) {
+    captureError(
+      new Error("Transient database failure in collab request", {
+        cause: error,
+      }),
+      {
+        route,
+        method: getMethod(event),
+        errorMessagePolicy: "omit",
+        tags: { source: "collab", failureClass: "transient-database" },
+      },
+    );
+    setResponseStatus(event, 503);
+    setResponseHeader(event, "Retry-After", "5");
+    return {
+      error: "The database is temporarily unavailable. Please retry.",
+      code: "database_unavailable",
+    };
+  }
+  if (error instanceof LiveCopyError) {
+    setResponseStatus(event, liveCopyErrorStatus(error));
+    return {
+      error: error.message,
+      code: `live_copy_${error.code}`,
+      ...(error.reason !== undefined ? { reason: error.reason } : {}),
+    };
+  }
+  return null;
+}
+
+async function settleResourceLookup<T>(
+  event: H3Event,
+  route: string,
+  lookup: () => T | Promise<T>,
+): Promise<{ value: T } | { response: CollabErrorBody }> {
+  try {
+    return { value: await lookup() };
+  } catch (error) {
+    const response = isTransientDatabaseError(error)
+      ? collabErrorResponse(event, error, route)
+      : null;
+    if (!response) throw error;
+    return { response };
+  }
+}
+
 export function createCollabPlugin(
   options: CollabPluginOptions = {},
 ): NitroPluginDef {
+  if ("onContentSync" in options) {
+    throw new Error(
+      "createCollabPlugin no longer accepts onContentSync; it was never called. Use liveCopy (defineLiveCopy) to derive a document's text when its live copy changes.",
+    );
+  }
+  if (options.liveCopy) {
+    if (options.autoSeed !== false) {
+      throw new Error(
+        "createCollabPlugin liveCopy requires autoSeed: false; seed live copies with seedLiveCopy.",
+      );
+    }
+    if (options.contentType === "json") {
+      throw new Error(
+        'createCollabPlugin liveCopy derives text from an XML fragment and cannot be combined with contentType: "json".',
+      );
+    }
+  }
   const normalizedAccess = normalizeCollabAccess(options);
   const {
     table = "documents",
     contentColumn = "content",
     idColumn = "id",
     autoSeed = true,
-    maxPayloadBytes = DEFAULT_MAX_PAYLOAD_BYTES,
+    maxPayloadBytes = DEFAULT_COLLAB_MAX_PAYLOAD_BYTES,
   } = options;
   const resolveSourceIdFromCollabDocumentId =
     options.resolveSourceIdFromCollabDocumentId ?? ((docId: string) => docId);
@@ -333,10 +490,14 @@ export function createCollabPlugin(
         },
       })
     : async () => {};
+  const seedUnwritten = options.seedUnwritten
+    ? sharedUnwrittenSeeds(options.seedUnwritten)
+    : undefined;
 
   return async (nitroApp: any) => {
     await awaitBootstrap(nitroApp);
     const P = FRAMEWORK_ROUTE_PREFIX;
+    const collabRoute = `${P}/collab/:docId/:action`;
 
     // Wire collab emitter → poll ring buffer so clients receive Yjs updates.
     // Security: when resourceType is configured, resolve the resource's
@@ -356,13 +517,12 @@ export function createCollabPlugin(
     const collabEmitter = getCollabEmitter();
     collabEmitter.on("collab", async (event) => {
       if (!resourceType) {
-        recordChange(event);
+        recordChange({ ...event, visibility: "public" });
         return;
       }
 
       const docId = event.docId as string | undefined;
       if (!docId) {
-        recordChange(event);
         return;
       }
 
@@ -423,22 +583,48 @@ export function createCollabPlugin(
         }
         const method = getMethod(event);
 
-        const session = await getSession(event).catch(() => null);
+        const session = await getSession(event);
         if (!session?.email) {
           setResponseStatus(event, 401);
           return { error: "Authentication required" };
         }
 
-        const orgCtx = await getOrgContext(event).catch(() => null);
+        const orgCtx = await getOrgContext(event);
         const userEmail = session.email;
         const orgId = orgCtx?.orgId ?? undefined;
 
         return runWithRequestContext({ userEmail, orgId }, async () => {
+          const isWriteAction =
+            (action === "update" && method === "POST") ||
+            (action === "text" && method === "POST") ||
+            (action === "search-replace" && method === "POST") ||
+            (action === "json" && method === "POST") ||
+            (action === "patch" && method === "POST") ||
+            (action === "awareness" && method === "POST");
+
+          if (isWriteAction && event.context) {
+            event.context._collabMaxPayloadBytes = maxPayloadBytes;
+          }
+
+          let canEdit = true;
           if (resourceType) {
-            const resourceId = resolveResourceId
-              ? await resolveResourceId(docId)
-              : docId;
+            const resolved = await settleResourceLookup(
+              event,
+              collabRoute,
+              () => (resolveResourceId ? resolveResourceId(docId) : docId),
+            );
+            if ("response" in resolved) return resolved.response;
+            const resourceId = resolved.value;
             if (!resourceId) {
+              if (action === "awareness" && method === "POST") {
+                const body =
+                  await readCollabBody<Record<string, unknown>>(event);
+                if (body?.state === null) {
+                  // Disposal can race resource deletion; no presence remains to clear.
+                  setResponseStatus(event, 204);
+                  return null;
+                }
+              }
               setResponseStatus(event, 404);
               return { error: "Not found" };
             }
@@ -450,14 +636,16 @@ export function createCollabPlugin(
               (action === "patch" && method === "POST");
 
             if (isWrite) {
-              const access = await assertAccess(
-                resourceType,
-                resourceId,
-                "editor",
-                undefined,
-                { skipResourceBody: true },
+              const checked = await settleResourceLookup(
+                event,
+                collabRoute,
+                () =>
+                  assertAccess(resourceType, resourceId, "editor", undefined, {
+                    skipResourceBody: true,
+                  }),
               );
-              const resource = access.resource;
+              if ("response" in checked) return checked.response;
+              const resource = checked.value.resource;
               const awarenessScope: CollabAwarenessScope = {
                 resourceType,
                 resourceId,
@@ -472,16 +660,21 @@ export function createCollabPlugin(
                 event.context._collabAwarenessScope = awarenessScope;
               }
             } else {
-              const access = await resolveAccess(
-                resourceType,
-                resourceId,
-                undefined,
-                { skipResourceBody: true },
+              const checked = await settleResourceLookup(
+                event,
+                collabRoute,
+                () =>
+                  resolveAccess(resourceType, resourceId, undefined, {
+                    skipResourceBody: true,
+                  }),
               );
+              if ("response" in checked) return checked.response;
+              const access = checked.value;
               if (!access) {
                 setResponseStatus(event, 404);
                 return { error: "Not found" };
               }
+              canEdit = roleSatisfies(access.role, "editor");
               const resource = access.resource;
               const awarenessScope: CollabAwarenessScope = {
                 resourceType,
@@ -499,12 +692,15 @@ export function createCollabPlugin(
             }
           }
 
-          const isWriteAction =
-            (action === "update" && method === "POST") ||
-            (action === "text" && method === "POST") ||
-            (action === "search-replace" && method === "POST") ||
-            (action === "json" && method === "POST") ||
-            (action === "patch" && method === "POST");
+          if (event.context) event.context._collabAwarenessCanEdit = canEdit;
+          if (
+            seedUnwritten &&
+            canEdit &&
+            action === "state" &&
+            method === "GET"
+          ) {
+            event.context._collabSeedUnwritten = seedUnwritten;
+          }
 
           if (isWriteAction) {
             const contentLength = Number(
@@ -516,9 +712,6 @@ export function createCollabPlugin(
                 error: `Payload too large. Maximum is ${maxPayloadBytes} bytes.`,
               };
             }
-            if (event.context) {
-              event.context._collabMaxPayloadBytes = maxPayloadBytes;
-            }
           }
 
           const needsSeed =
@@ -528,26 +721,32 @@ export function createCollabPlugin(
             (action === "search-replace" && method === "POST") ||
             (action === "json" && (method === "GET" || method === "POST")) ||
             (action === "patch" && method === "POST");
-          if (needsSeed) await ensureDocumentSeeded(docId);
+          try {
+            if (needsSeed) await ensureDocumentSeeded(docId);
 
-          if (action === "state" && method === "GET")
-            return getCollabState(event);
-          if (action === "update" && method === "POST")
-            return postCollabUpdate(event);
-          if (action === "text" && method === "POST")
-            return postCollabText(event);
-          if (action === "search-replace" && method === "POST")
-            return postCollabSearchReplace(event);
-          if (action === "json" && method === "POST")
-            return postCollabJson(event);
-          if (action === "json" && method === "GET")
-            return getCollabJson(event);
-          if (action === "patch" && method === "POST")
-            return postCollabPatch(event);
-          if (action === "awareness" && method === "POST")
-            return postAwareness(event);
-          if (action === "users" && method === "GET")
-            return getActiveUsers(event);
+            if (action === "state" && method === "GET")
+              return await getCollabState(event);
+            if (action === "update" && method === "POST")
+              return await postCollabUpdate(event);
+            if (action === "text" && method === "POST")
+              return await postCollabText(event);
+            if (action === "search-replace" && method === "POST")
+              return await postCollabSearchReplace(event);
+            if (action === "json" && method === "POST")
+              return await postCollabJson(event);
+            if (action === "json" && method === "GET")
+              return await getCollabJson(event);
+            if (action === "patch" && method === "POST")
+              return await postCollabPatch(event);
+            if (action === "awareness" && method === "POST")
+              return await postAwareness(event);
+            if (action === "users" && method === "GET")
+              return await getActiveUsers(event);
+          } catch (error) {
+            const response = collabErrorResponse(event, error, collabRoute);
+            if (response) return response;
+            throw error;
+          }
           setResponseStatus(event, 404);
           return { error: "Not found" };
         });

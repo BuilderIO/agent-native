@@ -5,6 +5,7 @@ import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { assertRecordingNotExpired } from "../server/lib/recording-read-access.js";
 import {
   getCurrentOwnerEmail,
   parseSpaceIds,
@@ -38,13 +39,14 @@ export default defineAction({
   description:
     "Move one or more recordings to a different folder (or to the library/space root when folderId is null).",
   schema: moveRecordingSchema,
+  mcpTool: "search",
   run: async (args) => {
     const ids = uniqueRecordingIds(args);
     const primaryId = ids[0];
     if (!primaryId) throw new Error("Provide either id or ids.");
 
     for (const id of ids) {
-      await assertAccess("recording", id, "editor");
+      assertRecordingNotExpired(await assertAccess("recording", id, "editor"));
     }
 
     const db = getDb();

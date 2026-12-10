@@ -43,6 +43,7 @@ vi.mock("@agent-native/core/sharing", async () => {
 });
 vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: localDb.getRequestUserEmail,
+  getRequestAuthCapability: () => undefined,
 }));
 vi.mock("../server/source-workspace.js", () => ({
   designSourceMutationLockKey: (designId: string) =>
@@ -95,7 +96,7 @@ vi.mock("../server/db/index.js", async () => {
     import("drizzle-orm/pg-core"),
   ]);
   const { PGlite } = createRequire(
-    new URL("../../../../packages/core/package.json", import.meta.url),
+    new URL("../../../packages/core/package.json", import.meta.url),
   )("@electric-sql/pglite");
   const designs = pgCore.pgTable("designs", {
     id: pgCore.text("id").primaryKey(),

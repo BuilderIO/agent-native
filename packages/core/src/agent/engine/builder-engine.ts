@@ -1,24 +1,36 @@
 import { isTransientDatabaseError } from "../../db/client.js";
 import {
+  AnStudioAccountError,
+  fetchWithAnStudioKey,
+  getAnStudioKey,
+} from "../../server/an-studio-account.js";
+import {
+  AN_USER_ID_HEADER,
+  type AnStudioChatIdentity,
+} from "../../server/an-studio-service-account.js";
+import {
   BUILDER_OAUTH_SCOPE,
-  hasBuilderOAuthSession,
   markBuilderOAuthReconnectRequired,
-  resolveBuilderOAuthRequestAccess,
+  resolveBuilderOAuthRequestAccessState,
 } from "../../server/builder-oauth.js";
 import { captureError } from "../../server/capture-error.js";
 import {
   clearBuilderGatewayAuthFailure,
   CredentialStoreUnavailableError,
   isBuilderGatewayDeployConfigured,
+  isPersonalRunBuilderLookup,
   resolveBuilderGatewayCredentialsDetailed,
-  getBuilderGatewayBaseUrl,
+  resolvePersonalRunBuilderOrgId,
   recordBuilderGatewayAuthFailure,
   type BuilderGatewayLane,
 } from "../../server/credential-provider.js";
 import {
+  getRequestContext,
   getRequestOrgId,
   getRequestRunContext,
   getRequestUserEmail,
+  runWithRequestContext,
+  type AnStudioRequestContext,
 } from "../../server/request-context.js";
 import { builderSubscriptionUpgradeUrl } from "../../shared/builder-link-tracking.js";
 import {
@@ -30,6 +42,10 @@ import {
   clearBuilderCreditLimitNotice,
   sendBuilderCreditLimitNotice,
 } from "../../usage/builder-credit-notice.js";
+import {
+  getBuilderGatewayBaseUrl,
+  getCachedBuilderSupportedModels,
+} from "../builder-gateway-models.js";
 import { isInBackgroundFunctionRuntime } from "../durable-background.js";
 import { BUILDER_MODEL_CONFIG } from "../model-config.js";
 import { getBuilderGatewayRequestHeaders } from "./builder-gateway-headers.js";
@@ -37,8 +53,10 @@ import {
   gatewayVisitorFacingError,
   LLM_MISSING_CREDENTIALS_ERROR_CODE,
   LLM_MISSING_CREDENTIALS_MESSAGE,
+  LLM_NO_OWNER_CONTEXT_MESSAGE,
 } from "./credential-errors.js";
 import {
+  BUILDER_GATEWAY_INTERNAL_ERROR_CODE,
   classifyTerminalErrorCode,
   canonicalizeBuilderGatewayErrorCode,
   describeErrorWithCauses,
@@ -48,16 +66,25 @@ import {
   isContextOverflowCode,
   isContextOverflowMessage,
   isCreditsLimitErrorCode,
+  isGenericInternalServerErrorMessage,
+  isInvalidAttachmentProviderMessage,
   isProviderConnectionErrorMessage,
+  isRejectedRequestErrorCode,
   PROVIDER_TRANSIENT_REJECTION_ERROR_CODE,
 } from "./error-detail.js";
 import { FIRST_STREAM_EVENT_TIMEOUT_MS } from "./first-event-timeout.js";
+import { inlineOwnedToolResultImages } from "./inline-tool-result-images.js";
 import { limitProviderTools } from "./limit-provider-tools.js";
 import { resolveMaxOutputTokensForEngine } from "./output-tokens.js";
+import {
+  PrivateCompletionError,
+  toPrivateCompletionError,
+} from "./private-completion-error.js";
 import {
   splitSystemPromptForCache,
   stablePrefixCacheControl,
 } from "./prompt-cache.js";
+import { ProviderAuthenticationError } from "./provider-auth-error.js";
 import {
   createProviderToolNameMap,
   toEngineToolName,
@@ -70,6 +97,7 @@ import {
   finalizeStreamedToolInputs,
   observeStreamedToolInput,
 } from "./translate-anthropic.js";
+import { startModelDispatch } from "./types.js";
 import type {
   AgentEngine,
   EngineCapabilities,
@@ -87,10 +115,12 @@ export const BUILDER_CAPABILITIES: EngineCapabilities = {
   parallelToolCalls: true,
 };
 
-export const BUILDER_SUPPORTED_MODELS = BUILDER_MODEL_CONFIG.supportedModels;
-
 const BUILDER_RECONNECT_MESSAGE =
   "Builder authentication failed. Sign in to Builder.io again in Settings (free tier available).";
+const BUILDER_CREDENTIAL_UNREADABLE_ERROR_CODE =
+  "builder_credential_unreadable";
+const BUILDER_CREDENTIAL_UNREADABLE_MESSAGE =
+  "The saved Builder.io sign-in cannot be read with this deployment's encryption key, so it is not known to be expired. Run with the key that saved it, or sign in to Builder.io again in Settings.";
 const DEFAULT_BUILDER_GATEWAY_TIMEOUT_MS = 45_000;
 const MAX_HOSTED_FOREGROUND_BUILDER_GATEWAY_TIMEOUT_MS = 45_000;
 const MAX_BACKGROUND_BUILDER_GATEWAY_TIMEOUT_MS = 14 * 60_000;
@@ -146,12 +176,15 @@ function isExplicitBuilderCreditsLimitCode(errorCode?: string): boolean {
   return errorCode?.trim().toLowerCase().startsWith("credits-limit") === true;
 }
 
-async function clearBuilderCreditLimitAfterSuccess(): Promise<void> {
+async function clearBuilderCreditLimitAfterSuccess(
+  privateContent = false,
+): Promise<void> {
   const ownerEmail = getRequestUserEmail();
   if (!ownerEmail) return;
   try {
     await clearBuilderCreditLimitNotice(ownerEmail, getRequestOrgId());
   } catch (error) {
+    if (privateContent) return;
     console.warn(
       "[builder-engine] could not clear credit limit notice after success",
       error,
@@ -159,14 +192,13 @@ async function clearBuilderCreditLimitAfterSuccess(): Promise<void> {
   }
 }
 
-interface GatewayErrorBody {
-  code?: string;
-  message?: string;
-  usageInfo?: {
-    plan?: string;
-    limitExceeded?: string;
-    isEnterprise?: boolean;
-  };
+interface GatewayErrorDetail {
+  code?: unknown;
+  message?: unknown;
+}
+
+interface GatewayErrorBody extends GatewayErrorDetail {
+  error?: GatewayErrorDetail;
 }
 
 export interface BuilderEngineCredentials {
@@ -186,52 +218,63 @@ class BuilderEngine implements AgentEngine {
   readonly name = "builder";
   readonly label = "Builder.io Gateway";
   readonly defaultModel = BUILDER_DEFAULT_MODEL;
-  readonly supportedModels = BUILDER_SUPPORTED_MODELS;
+  get supportedModels(): readonly string[] {
+    return getCachedBuilderSupportedModels();
+  }
+  readonly keepsUnlistedModels = BUILDER_MODEL_CONFIG.keepsUnlistedModels;
   readonly capabilities = BUILDER_CAPABILITIES;
+  readonly supportsPrivateContent = true;
 
   constructor(
     private readonly configuredCredentials?: BuilderEngineCredentials,
+    private readonly anStudio?: AnStudioChatIdentity,
   ) {}
 
   async *stream(opts: EngineStreamOptions): AsyncIterable<EngineEvent> {
+    if (opts.privateContent === true) {
+      try {
+        for await (const event of this.streamInternal(opts)) {
+          if (event.type === "tool-call-error") {
+            const failure = builderPrivateError();
+            yield failure.stopEvent();
+            throw failure;
+          }
+          yield event;
+        }
+      } catch (error) {
+        throw toPrivateCompletionError(error, "builder");
+      }
+      return;
+    }
+    yield* this.streamInternal(opts);
+  }
+
+  private async *streamInternal(
+    opts: EngineStreamOptions,
+  ): AsyncIterable<EngineEvent> {
+    const privateContent = opts.privateContent === true;
     const creds =
       this.configuredCredentials ??
       (await resolveBuilderGatewayCredentialsDetailed());
-    const ownerEmail = getRequestUserEmail();
-    const orgId = getRequestOrgId() ?? null;
-    let oauthAccess: Awaited<
-      ReturnType<typeof resolveBuilderOAuthRequestAccess>
-    > = null;
-    let hasStoredOAuth = false;
-    if (ownerEmail) {
-      hasStoredOAuth = await hasBuilderOAuthSession(ownerEmail, orgId);
-      if (hasStoredOAuth) {
-        try {
-          oauthAccess = await resolveBuilderOAuthRequestAccess({
-            ownerEmail,
-            requiredScope: BUILDER_OAUTH_SCOPE,
-            orgId,
-          });
-        } catch (error) {
-          if (isTransientDatabaseError(error)) {
-            const unavailable = new CredentialStoreUnavailableError(error);
-            yield gatewayErrorStop(
-              { error: unavailable.message, errorCode: unavailable.errorCode },
-              false,
-            );
+    let studio: AnStudioRequestContext | null = null;
+    if (this.anStudio) {
+      const owner = { email: this.anStudio.email, orgId: this.anStudio.orgId };
+      try {
+        studio = { owner, ...(await getAnStudioKey(owner)) };
+      } catch (error) {
+        if (
+          !(error instanceof AnStudioAccountError) ||
+          error.code !== "account_exists"
+        ) {
+          if (privateContent) {
+            yield builderPrivateStop(500);
             return;
           }
-          // coercion-ok: an unusable grant falls through to the reconnect stop below, never to legacy keys.
-          oauthAccess = null;
-        }
-        // Custody exists but cannot run (expired, revoked, or short of the AI
-        // scope). Reporting it as "no provider connected" sends the reader to
-        // a Connect button that changes nothing.
-        if (!oauthAccess) {
+          if (!(error instanceof AnStudioAccountError)) throw error;
           yield gatewayErrorStop(
             {
-              error: BUILDER_RECONNECT_MESSAGE,
-              errorCode: "builder_auth_error",
+              error: error.message,
+              errorCode: LLM_MISSING_CREDENTIALS_ERROR_CODE,
             },
             false,
           );
@@ -239,15 +282,132 @@ class BuilderEngine implements AgentEngine {
         }
       }
     }
-    const authHeader = oauthAccess
-      ? `Bearer ${oauthAccess.accessToken}`
-      : !hasStoredOAuth && creds.privateKey
-        ? `Bearer ${creds.privateKey}`
-        : null;
-    const spaceId = creds.publicKey;
-    const builderUserId = oauthAccess ? undefined : creds.userId;
-    const creditsLane = oauthAccess ? false : isBuilderCreditsLane(creds);
+    const ownerEmail = this.anStudio?.email ?? getRequestUserEmail();
+    // A personal automation run with no connection of its own uses its org's.
+    const orgId =
+      (this.anStudio ? this.anStudio.orgId : getRequestOrgId()) ??
+      (isPersonalRunBuilderLookup()
+        ? await resolvePersonalRunBuilderOrgId()
+        : undefined) ??
+      null;
+    let oauthAccess:
+      | Extract<
+          Awaited<ReturnType<typeof resolveBuilderOAuthRequestAccessState>>,
+          { kind: "available" }
+        >["access"]
+      | null = null;
+    let hasStoredOAuth = false;
+    if (ownerEmail && !studio) {
+      let accessState: Awaited<
+        ReturnType<typeof resolveBuilderOAuthRequestAccessState>
+      >;
+      try {
+        accessState = await resolveBuilderOAuthRequestAccessState({
+          ownerEmail,
+          requiredScope: BUILDER_OAUTH_SCOPE,
+          orgId,
+        });
+      } catch (error) {
+        if (privateContent) {
+          yield builderPrivateStop(500);
+          return;
+        }
+        if (isTransientDatabaseError(error)) {
+          const unavailable = new CredentialStoreUnavailableError(error);
+          yield gatewayErrorStop(
+            { error: unavailable.message, errorCode: unavailable.errorCode },
+            false,
+          );
+          return;
+        }
+        captureError(error, {
+          route: "/_agent-native/agent-chat",
+          errorMessagePolicy: "omit",
+          tags: {
+            source: "builder-engine",
+            phase: "oauth-access-lookup",
+            model: opts.model,
+            errorCode: "builder_oauth_lookup_failed",
+          },
+          contexts: {
+            builderOAuth: {
+              phase: "access-lookup",
+              requiredScope: BUILDER_OAUTH_SCOPE,
+            },
+          },
+        });
+        yield gatewayErrorStop(
+          {
+            error: BUILDER_RECONNECT_MESSAGE,
+            errorCode: "builder_oauth_lookup_failed",
+          },
+          false,
+        );
+        return;
+      }
+      hasStoredOAuth = accessState.kind !== "not_connected";
+      if (accessState.kind === "unreadable") {
+        yield gatewayErrorStop(
+          {
+            error: BUILDER_CREDENTIAL_UNREADABLE_MESSAGE,
+            errorCode: BUILDER_CREDENTIAL_UNREADABLE_ERROR_CODE,
+          },
+          false,
+        );
+        return;
+      }
+      if (accessState.kind === "available") {
+        oauthAccess = accessState.access;
+      } else if (hasStoredOAuth) {
+        // Custody exists but cannot run (expired, revoked, or short of the AI
+        // scope). Reporting it as "no provider connected" sends the reader to
+        // a Connect button that changes nothing.
+        if (privateContent) {
+          yield builderPrivateAuthStop();
+          return;
+        }
+        yield gatewayErrorStop(
+          {
+            error: BUILDER_RECONNECT_MESSAGE,
+            errorCode: "builder_auth_error",
+          },
+          false,
+        );
+        return;
+      }
+    }
+    const authHeader = studio
+      ? `Bearer ${studio.key.privateKey}`
+      : oauthAccess
+        ? `Bearer ${oauthAccess.accessToken}`
+        : !hasStoredOAuth && creds.privateKey
+          ? `Bearer ${creds.privateKey}`
+          : null;
+    const spaceId = studio ? studio.key.spaceId : creds.publicKey;
+    const builderUserId = studio || oauthAccess ? undefined : creds.userId;
+    const creditsLane =
+      oauthAccess || studio ? false : isBuilderCreditsLane(creds);
     if (!authHeader || (!oauthAccess && !spaceId)) {
+      if (privateContent) {
+        yield builderPrivateStop();
+        return;
+      }
+      // A scheduled or background run has no signed-in member, so no stored
+      // connection can be resolved for it. That is the run's own reason, not
+      // "nothing is connected" (a scheduled run failed with the
+      // generic message while the workspace had Builder connected). The error
+      // code stays missing_credentials because handlers and the visitor copy key
+      // on it; what changes is the reason the reader sees.
+      if (!ownerEmail) {
+        yield gatewayErrorStop(
+          {
+            error: LLM_NO_OWNER_CONTEXT_MESSAGE,
+            errorCode: LLM_MISSING_CREDENTIALS_ERROR_CODE,
+          },
+          creditsLane,
+        );
+        return;
+      }
       yield gatewayErrorStop(
         {
           error: LLM_MISSING_CREDENTIALS_MESSAGE,
@@ -266,10 +426,15 @@ class BuilderEngine implements AgentEngine {
     const toolNameMap = createProviderToolNameMap(opts.tools, opts.messages);
     const providerTools = limitProviderTools(opts.tools);
     const messages = engineMessagesToBuilderGatewayAnthropic(
-      opts.messages,
+      await inlineOwnedToolResultImages(opts.messages),
       toolNameMap,
     );
-    const tools = engineToolsToAnthropic(providerTools, toolNameMap);
+    const anthropicTools = engineToolsToAnthropic(providerTools, toolNameMap);
+    // The gateway sends GPT tools in OpenAI strict mode unless told otherwise,
+    // and strict mode makes the model fill every optional action argument.
+    const tools = /^gpt-/i.test(model)
+      ? anthropicTools.map((tool) => ({ ...tool, strict: false }))
+      : anthropicTools;
     const thinkingBudget =
       opts.providerOptions?.anthropic?.thinking?.budgetTokens;
     const reasoningEffort = normalizeReasoningEffortForModel(
@@ -278,6 +443,15 @@ class BuilderEngine implements AgentEngine {
         (typeof thinkingBudget === "number"
           ? mapReasoningEffort(thinkingBudget)
           : undefined),
+    );
+    const requestReasoningEffort =
+      tools.length > 0 && /^gpt-6-luna$/i.test(model)
+        ? undefined
+        : reasoningEffort;
+    const maxOutputTokens = resolveMaxOutputTokensForEngine(
+      this.name,
+      opts.maxOutputTokens,
+      model,
     );
 
     const cacheEnabled =
@@ -340,23 +514,32 @@ class BuilderEngine implements AgentEngine {
       messages: cachedMessages,
       ...(systemValue !== undefined ? { system: systemValue } : {}),
       ...(cachedTools.length > 0 ? { tools: cachedTools } : {}),
-      max_tokens: resolveMaxOutputTokensForEngine(
-        this.name,
-        opts.maxOutputTokens,
-        model,
-      ),
+      max_tokens: maxOutputTokens,
       ...(samplingAllowed && typeof opts.temperature === "number"
         ? { temperature: opts.temperature }
         : {}),
-      ...(reasoningEffort ? { reasoning_effort: reasoningEffort } : {}),
+      ...(requestReasoningEffort
+        ? { reasoning_effort: requestReasoningEffort }
+        : {}),
     };
 
     const payload = JSON.stringify(body);
+    const encoder = new TextEncoder();
     const requestShape: EngineRequestShape = {
       model,
-      payloadBytes: new TextEncoder().encode(payload).length,
+      payloadBytes: encoder.encode(payload).length,
       toolCount: cachedTools.length,
       messageCount: cachedMessages.length,
+      toolBytes:
+        cachedTools.length > 0
+          ? encoder.encode(JSON.stringify(cachedTools)).length
+          : 0,
+      systemBytes:
+        systemValue !== undefined
+          ? encoder.encode(JSON.stringify(systemValue)).length
+          : 0,
+      maxOutputTokens,
+      reasoningEffort: reasoningEffort ?? null,
     };
 
     const gatewayBaseUrl = getBuilderGatewayBaseUrl();
@@ -367,68 +550,209 @@ class BuilderEngine implements AgentEngine {
     if (spaceId && !oauthAccess) gatewayUrl.searchParams.set("apiKey", spaceId);
     const orgLabel = creds.orgName || "unknown-org";
     const tStart = Date.now();
-    console.log(
-      `[builder-engine] → POST ${gatewayUrl.origin}${gatewayUrl.pathname} model=${model} tools=${tools.length} effort=${reasoningEffort ?? "unset"} org=${orgLabel}`,
-    );
+    if (!privateContent) {
+      console.log(
+        `[builder-engine] → POST ${gatewayUrl.origin}${gatewayUrl.pathname} model=${model} tools=${tools.length} maxOutputTokens=${maxOutputTokens} effort=${reasoningEffort ?? "unset"} org=${orgLabel}`,
+      );
+    }
 
     const gatewayTimeoutMs = getBuilderGatewayTimeoutMs();
     const gatewayAbort = createGatewayAbortSignal(
       opts.abortSignal,
       gatewayTimeoutMs,
     );
-    try {
-      let response: Response;
-      try {
-        response = await fetch(gatewayUrl.toString(), {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: authHeader,
-            ...(spaceId && !oauthAccess
-              ? { "x-builder-api-key": spaceId }
-              : {}),
-            ...getBuilderGatewayRequestHeaders(),
-            ...(builderUserId ? { "x-builder-user-id": builderUserId } : {}),
-          },
-          body: payload,
-          signal: gatewayAbort.signal,
-        });
-      } catch (err) {
-        const timedOut = gatewayAbort.didTimeout();
-        if (gatewayAbort.didTimeout()) {
-          console.warn(
-            `[builder-engine] gateway timed out after ${Date.now() - tStart}ms`,
+    const requestGateway = (authorization: string) => {
+      const init: RequestInit = {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: authorization,
+          ...(spaceId && !oauthAccess ? { "x-builder-api-key": spaceId } : {}),
+          ...getBuilderGatewayRequestHeaders(),
+          ...(studio ? { [AN_USER_ID_HEADER]: studio.anUserId } : {}),
+          ...(builderUserId ? { "x-builder-user-id": builderUserId } : {}),
+        },
+        body: payload,
+        signal: gatewayAbort.signal,
+      };
+      return studio
+        ? (runWithRequestContext(
+            { ...getRequestContext(), anStudio: studio },
+            () => fetchWithAnStudioKey(gatewayUrl.toString(), init),
+          ) as Promise<Response>)
+        : fetch(gatewayUrl.toString(), init);
+    };
+    const startGatewayRequest = (authorization: string) =>
+      startModelDispatch(opts, () => {
+        try {
+          return requestGateway(authorization).then(
+            (response) => ({ status: "fulfilled" as const, response }),
+            (error: unknown) => ({ status: "rejected" as const, error }),
           );
+        } catch (error) {
+          return Promise.resolve({ status: "rejected" as const, error });
         }
-        if (timedOut || isBuilderGatewayNetworkError(err)) {
-          captureBuilderGatewayTransportError(err, {
-            phase: "request",
-            model,
-            gatewayUrl,
-            timeoutMs: gatewayAbort.effectiveTimeoutMs(),
-            timedOut,
-            elapsedMs: Date.now() - tStart,
-          });
-        }
-        yield createBuilderGatewayTimeoutStop(
-          err,
-          timedOut,
-          gatewayAbort.effectiveTimeoutMs(),
-          creditsLane,
-          requestShape,
+      });
+    const gatewayTransportStop = (error: unknown) => {
+      const timedOut = gatewayAbort.didTimeout();
+      if (timedOut) {
+        console.warn(
+          `[builder-engine] gateway timed out after ${Date.now() - tStart}ms`,
         );
+      }
+      if (timedOut || isBuilderGatewayNetworkError(error)) {
+        captureBuilderGatewayTransportError(error, {
+          phase: "request",
+          model,
+          gatewayUrl,
+          timeoutMs: gatewayAbort.effectiveTimeoutMs(),
+          timedOut,
+          elapsedMs: Date.now() - tStart,
+        });
+      }
+      return createBuilderGatewayTimeoutStop(
+        error,
+        timedOut,
+        gatewayAbort.effectiveTimeoutMs(),
+        creditsLane,
+        requestShape,
+      );
+    };
+    try {
+      let dispatch: Awaited<ReturnType<typeof startGatewayRequest>>;
+      try {
+        dispatch = await startGatewayRequest(authHeader);
+      } catch (error) {
+        if (!privateContent) throw error;
+        const privateError = builderPrivateError(500);
+        yield privateError.stopEvent();
+        throw privateError;
+      }
+      if (!dispatch.started) return;
+
+      const result = await dispatch.value;
+      if (result.status === "rejected") {
+        if (privateContent) {
+          const privateError = builderPrivateError(
+            gatewayAbort.didTimeout() ? 504 : 502,
+          );
+          yield privateError.stopEvent();
+          throw privateError;
+        }
+        yield gatewayTransportStop(result.error);
         return;
       }
+      let response = result.response;
+      if (response.status === 401 && oauthAccess && ownerEmail) {
+        let refreshedState: Awaited<
+          ReturnType<typeof resolveBuilderOAuthRequestAccessState>
+        >;
+        try {
+          refreshedState = await resolveBuilderOAuthRequestAccessState({
+            ownerEmail,
+            requiredScope: BUILDER_OAUTH_SCOPE,
+            orgId,
+            forceRefresh: true,
+            connectionId: oauthAccess.connectionId,
+          });
+        } catch (error) {
+          if (privateContent) {
+            await response.body?.cancel().catch(() => {});
+            yield builderPrivateAuthStop();
+            return;
+          }
+          if (isTransientDatabaseError(error)) {
+            const unavailable = new CredentialStoreUnavailableError(error);
+            yield gatewayErrorStop(
+              {
+                error: unavailable.message,
+                errorCode: unavailable.errorCode,
+              },
+              creditsLane,
+              requestShape,
+            );
+            return;
+          }
+          captureError(error, {
+            route: "/_agent-native/agent-chat",
+            errorMessagePolicy: "omit",
+            tags: {
+              source: "builder-engine",
+              phase: "oauth-refresh",
+              model,
+              errorCode: "builder_oauth_refresh_failed",
+            },
+            contexts: {
+              builderOAuth: {
+                phase: "force-refresh",
+                scope: oauthAccess.scope,
+              },
+            },
+          });
+          yield gatewayErrorStop(
+            {
+              error: BUILDER_RECONNECT_MESSAGE,
+              errorCode: "builder_oauth_refresh_failed",
+            },
+            false,
+            requestShape,
+          );
+          return;
+        }
+        if (
+          refreshedState.kind === "available" &&
+          refreshedState.access.accessToken !== oauthAccess.accessToken
+        ) {
+          oauthAccess = refreshedState.access;
+          await response.body?.cancel();
+          const retryDispatch = await startGatewayRequest(
+            `Bearer ${oauthAccess.accessToken}`,
+          );
+          if (!retryDispatch.started) return;
+          const retryResult = await retryDispatch.value;
+          if (retryResult.status === "rejected") {
+            if (privateContent) {
+              const privateError = builderPrivateError(
+                gatewayAbort.didTimeout() ? 504 : 502,
+              );
+              yield privateError.stopEvent();
+              throw privateError;
+            }
+            yield gatewayTransportStop(retryResult.error);
+            return;
+          }
+          response = retryResult.response;
+        } else {
+          await response.body?.cancel().catch(() => {});
+          if (privateContent) {
+            yield builderPrivateAuthStop();
+            return;
+          }
+          yield gatewayErrorStop(
+            {
+              error: BUILDER_RECONNECT_MESSAGE,
+              errorCode: "builder_oauth_refresh_failed",
+              statusCode: 401,
+            },
+            false,
+            requestShape,
+          );
+          return;
+        }
+      }
 
-      console.log(
-        `[builder-engine] ← ${response.status} ${response.statusText} in ${Date.now() - tStart}ms`,
-      );
+      if (!privateContent) {
+        console.log(
+          `[builder-engine] ← ${response.status} ${response.statusText} in ${Date.now() - tStart}ms`,
+        );
+      }
 
       if (!response.ok) {
         yield* emitHttpError(response, {
           creditsLane,
           requestShape,
-          recordLegacyCredentialFailure: !oauthAccess,
+          privateContent,
+          recordLegacyCredentialFailure: !oauthAccess && !studio,
           oauthScope: oauthAccess?.scope,
         });
         return;
@@ -451,6 +775,11 @@ class BuilderEngine implements AgentEngine {
 
       const contentType = response.headers.get("content-type") ?? "";
       if (contentType.includes("text/html")) {
+        if (privateContent) {
+          await response.body?.cancel().catch(() => {});
+          yield builderPrivateStop(502);
+          return;
+        }
         const rawText = await response.text().catch(() => "");
         const status = response.status || 502;
         const error = normalizeGatewayErrorText(rawText, status);
@@ -471,6 +800,10 @@ class BuilderEngine implements AgentEngine {
 
       const reader = response.body?.getReader();
       if (!reader) {
+        if (privateContent) {
+          yield builderPrivateStop(502);
+          return;
+        }
         yield gatewayErrorStop(
           {
             error: "Builder gateway response has no body",
@@ -493,7 +826,8 @@ class BuilderEngine implements AgentEngine {
         gatewayUrl,
         requestStartedAt: tStart,
         requestShape,
-        recordLegacyCredentialFailure: !oauthAccess,
+        privateContent,
+        recordLegacyCredentialFailure: !oauthAccess && !studio,
         oauthScope: oauthAccess?.scope,
       });
     } finally {
@@ -504,11 +838,13 @@ class BuilderEngine implements AgentEngine {
 
 interface GatewayErrorStopDetails {
   error: string;
+  provider?: string;
   errorCode?: string;
   upgradeUrl?: string;
   statusCode?: number;
   providerRetryable?: boolean;
   retryAfterMs?: number;
+  requestId?: string;
 }
 
 const RETRYABLE_GATEWAY_STATUSES = new Set([408, 429, 500, 502, 503, 504, 529]);
@@ -532,7 +868,24 @@ function isTransientGatewayFailure(
     return true;
   }
   if (isBuilderGatewayInternalErrorMessage(rawMessage)) return true;
+  if (isGenericInternalServerErrorMessage(rawMessage)) return true;
   return TRANSIENT_UPSTREAM_PATTERN.test(rawMessage);
+}
+
+function isGatewayAuthenticationFailure(
+  status: unknown,
+  code: unknown,
+): boolean {
+  return (
+    status === 401 ||
+    [
+      "http_401",
+      "unauthorized",
+      "authentication_error",
+      "invalid_api_key",
+      "builder_auth_error",
+    ].includes(typeof code === "string" ? code : "")
+  );
 }
 
 function gatewayErrorStop(
@@ -540,6 +893,25 @@ function gatewayErrorStop(
   creditsLane: boolean | undefined,
   requestShape?: EngineRequestShape,
 ): EngineEvent {
+  if (isGatewayAuthenticationFailure(details.statusCode, details.errorCode)) {
+    const failure = new ProviderAuthenticationError(
+      "builder",
+      details.statusCode ??
+        (details.errorCode === "http_401" ? 401 : undefined),
+    );
+    details = {
+      error: failure.message,
+      errorCode:
+        details.errorCode === "builder_oauth_refresh_failed"
+          ? details.errorCode
+          : failure.code,
+      provider: failure.provider,
+      providerRetryable: false,
+      ...(failure.statusCode !== undefined
+        ? { statusCode: failure.statusCode }
+        : {}),
+    };
+  }
   const { error, errorCode, upgradeUrl, ...retry } = details;
   return {
     type: "stop",
@@ -559,24 +931,70 @@ function gatewayErrorStop(
     ...(isContextOverflowMessage(error) || isContextOverflowCode(errorCode)
       ? { contextOverflow: true }
       : {}),
+    ...(isInvalidAttachmentProviderMessage(error)
+      ? { attachmentRejection: true }
+      : {}),
     ...(requestShape ? { requestShape } : {}),
     ...retry,
   };
 }
 
+/**
+ * Fixed, provider-free stop event for a private completion failure. Only a
+ * canonical status (when one is known) is retained; no raw code, message,
+ * request id, upgrade url, or request shape ever crosses this boundary.
+ */
+function builderPrivateStop(status?: number): EngineEvent {
+  return (
+    status !== undefined
+      ? new PrivateCompletionError("builder", { status })
+      : new PrivateCompletionError("builder")
+  ).stopEvent();
+}
+
+/** Canonical auth failure stop for a private completion (preserves 401). */
+function builderPrivateAuthStop(): EngineEvent {
+  return toPrivateCompletionError(
+    new ProviderAuthenticationError("builder", 401),
+    "builder",
+  ).stopEvent();
+}
+
+function builderPrivateError(status?: number): PrivateCompletionError {
+  return status !== undefined
+    ? new PrivateCompletionError("builder", { status })
+    : new PrivateCompletionError("builder");
+}
+
+/** Maps a non-success streamed stop reason to a canonical HTTP status. */
+function privateStatusForStopReason(
+  reason: unknown,
+  statusCode: unknown,
+): number {
+  if (
+    typeof statusCode === "number" &&
+    Number.isInteger(statusCode) &&
+    statusCode >= 400 &&
+    statusCode <= 599
+  ) {
+    return statusCode;
+  }
+  if (reason === "invalid_request") return 400;
+  if (reason === "rate_limited") return 429;
+  return 500;
+}
+
 async function recordAuthFailureForCurrentLane(opts: {
-  recordLegacyCredentialFailure?: boolean;
-  oauthScope?: "user" | "org";
+  recordLegacyCredentialFailure?: boolean | undefined;
+  oauthScope?: "user" | "org" | undefined;
   status?: number;
   code?: string;
   message?: string;
 }): Promise<void> {
   if (opts.recordLegacyCredentialFailure !== false) {
-    await recordBuilderGatewayAuthFailure({
-      status: opts.status,
-      code: opts.code,
-      message: opts.message,
-    });
+    await recordBuilderGatewayAuthFailure(
+      new ProviderAuthenticationError("builder", opts.status).details(),
+    );
     return;
   }
   const ownerEmail = getRequestUserEmail();
@@ -600,23 +1018,65 @@ async function* emitHttpError(
   opts: {
     creditsLane: boolean;
     requestShape?: EngineRequestShape;
+    privateContent?: boolean;
     recordLegacyCredentialFailure?: boolean;
     oauthScope?: "user" | "org";
   },
 ): AsyncIterable<EngineEvent> {
   const status = response.status;
-  let errBody: GatewayErrorBody = {};
+  if (opts.privateContent === true) {
+    // Fixed status error before any body read or credit side effect.
+    await response.body?.cancel().catch(() => {});
+    if (status === 401) {
+      await recordAuthFailureForCurrentLane({
+        recordLegacyCredentialFailure: opts.recordLegacyCredentialFailure,
+        oauthScope: opts.oauthScope,
+        status,
+      });
+      yield builderPrivateAuthStop();
+      return;
+    }
+    yield builderPrivateStop(status);
+    return;
+  }
+  if (status === 401) {
+    // A rejected credential is the whole answer; the body can echo the request
+    // (prompt text included), so it is never read or recorded.
+    await response.body?.cancel().catch(() => {});
+    await recordAuthFailureForCurrentLane({
+      recordLegacyCredentialFailure: opts.recordLegacyCredentialFailure,
+      oauthScope: opts.oauthScope,
+      status,
+    });
+    yield gatewayErrorStop(
+      {
+        error: BUILDER_RECONNECT_MESSAGE,
+        errorCode: "builder_auth_error",
+        statusCode: status,
+      },
+      opts.creditsLane,
+      opts.requestShape,
+    );
+    return;
+  }
+  let errBody: GatewayErrorBody | null = null;
   const rawText = await response.text().catch(() => "");
   if (rawText) {
     try {
-      errBody = JSON.parse(rawText) as GatewayErrorBody;
+      errBody = JSON.parse(rawText) as GatewayErrorBody | null;
     } catch {
-      errBody.message = normalizeGatewayErrorText(rawText, status);
+      errBody = { message: normalizeGatewayErrorText(rawText, status) };
     }
   }
-  const message = errBody.message ?? `Builder gateway returned ${status}`;
+  const message =
+    [errBody?.message, errBody?.error?.message].find(
+      (value): value is string => typeof value === "string",
+    ) ?? `Builder gateway returned ${status}`;
+  const providerCode = [errBody?.code, errBody?.error?.code].find(
+    (value): value is string => typeof value === "string",
+  );
   const code =
-    canonicalizeBuilderGatewayErrorCode(errBody.code, message) ??
+    canonicalizeBuilderGatewayErrorCode(providerCode, message) ??
     `http_${status}`;
   const retryAfterMs = extractRetryAfterMs({
     responseHeaders: Object.fromEntries(response.headers.entries()),
@@ -658,6 +1118,7 @@ async function* emitHttpError(
     yield stop({
       error: BUILDER_RECONNECT_MESSAGE,
       errorCode: "builder_auth_error",
+      statusCode: status,
     });
     return;
   }
@@ -678,6 +1139,7 @@ async function* emitHttpError(
     yield stop({
       error: BUILDER_RECONNECT_MESSAGE,
       errorCode: "builder_auth_error",
+      statusCode: status,
     });
     return;
   }
@@ -754,6 +1216,7 @@ async function* parseJsonlStream(
     requestStartedAt?: number;
     creditsLane?: boolean;
     requestShape?: EngineRequestShape;
+    privateContent?: boolean;
     recordLegacyCredentialFailure?: boolean;
     oauthScope?: "user" | "org";
   } = {},
@@ -761,6 +1224,7 @@ async function* parseJsonlStream(
   const parts: EngineContentPart[] = [];
   let pendingText = "";
   let pendingThinking: { text: string; signature?: string } | null = null;
+  let reportedOutputTokens: number | undefined;
 
   const flushPendingText = () => {
     if (pendingText) {
@@ -813,6 +1277,10 @@ async function* parseJsonlStream(
       try {
         event = JSON.parse(line);
       } catch {
+        if (captureContext.privateContent === true) {
+          yield builderPrivateStop(502);
+          return;
+        }
         const normalized = normalizeGatewayErrorText(line, 502);
         yield gatewayErrorStop(
           {
@@ -900,12 +1368,23 @@ async function* parseJsonlStream(
         }
 
         case "usage": {
+          if (
+            typeof event.outputTokens === "number" &&
+            Number.isFinite(event.outputTokens) &&
+            event.outputTokens >= 0
+          ) {
+            reportedOutputTokens = event.outputTokens;
+          }
           const cacheWrite =
             (event.cacheCreatedTokens ?? 0) + (event.cacheCreated1hTokens ?? 0);
           if (
             event.creditsUsed !== undefined &&
             (!Number.isFinite(event.creditsUsed) || event.creditsUsed < 0)
           ) {
+            if (captureContext.privateContent === true) {
+              yield builderPrivateStop(502);
+              return;
+            }
             yield gatewayErrorStop(
               {
                 error: "Builder gateway returned invalid credit usage",
@@ -932,11 +1411,83 @@ async function* parseJsonlStream(
         }
 
         case "stop": {
+          const reportedAuthCode =
+            typeof event.errorCode === "string" ? event.errorCode : event.code;
+          if (
+            isGatewayAuthenticationFailure(event.statusCode, reportedAuthCode)
+          ) {
+            const failure = new ProviderAuthenticationError(
+              "builder",
+              event.statusCode === 401 || reportedAuthCode === "http_401"
+                ? 401
+                : undefined,
+            );
+            if (captureContext.privateContent !== true) {
+              console.error(
+                `[builder-engine] authentication failure provider=${failure.provider} code=${failure.code} status=${failure.statusCode ?? "unknown"}`,
+              );
+            }
+            if (
+              isBuilderCredentialAuthErrorInStream(
+                String(event.error || event.message || event.detail || ""),
+              )
+            ) {
+              await recordAuthFailureForCurrentLane({
+                ...(captureContext.recordLegacyCredentialFailure !== undefined
+                  ? {
+                      recordLegacyCredentialFailure:
+                        captureContext.recordLegacyCredentialFailure,
+                    }
+                  : {}),
+                ...(captureContext.oauthScope !== undefined
+                  ? { oauthScope: captureContext.oauthScope }
+                  : {}),
+                ...failure.details(),
+              });
+            }
+            if (captureContext.privateContent === true) {
+              yield builderPrivateAuthStop();
+              return;
+            }
+            yield gatewayErrorStop(
+              {
+                error: failure.message,
+                errorCode: failure.code,
+                ...(failure.statusCode !== undefined
+                  ? { statusCode: failure.statusCode }
+                  : {}),
+              },
+              captureContext.creditsLane,
+              captureContext.requestShape,
+            );
+            return;
+          }
+          const reason = event.reason ?? "end_turn";
+          if (
+            reason === "refusal" ||
+            reason === "content-filter" ||
+            ((reason === "error" || reason === "invalid_request") &&
+              reportedAuthCode === "content_filter")
+          ) {
+            yield { type: "stop", reason: "refusal" };
+            return;
+          }
+          if (
+            captureContext.privateContent === true &&
+            reason !== "end_turn" &&
+            reason !== "tool_use" &&
+            reason !== "max_tokens" &&
+            reason !== "stop_sequence"
+          ) {
+            yield builderPrivateStop(
+              privateStatusForStopReason(reason, event.statusCode),
+            );
+            return;
+          }
           flushPending();
           yield* recoverUndeliveredToolCalls();
           yield { type: "assistant-content", parts };
 
-          const reason = event.reason ?? "end_turn";
           const stop = (details: GatewayErrorStopDetails): EngineEvent =>
             gatewayErrorStop(
               details,
@@ -950,18 +1501,44 @@ async function* parseJsonlStream(
               providerRetryable: true,
             });
           } else if (reason === "invalid_request") {
+            const messageFields: unknown[] = [
+              event.error,
+              event.message,
+              event.detail,
+            ];
             const errMsg =
-              event.error ||
-              event.message ||
-              "Builder gateway rejected the request as malformed.";
-            const errCode =
+              messageFields.find(
+                (value): value is string =>
+                  typeof value === "string" && value.length > 0,
+              ) ??
+              (messageFields.some(
+                (value) => value != null && typeof value !== "string",
+              )
+                ? "Builder gateway returned an invalid error detail."
+                : "Builder gateway rejected the request as malformed.");
+            const gatewayErrCode =
               typeof event.errorCode === "string"
                 ? event.errorCode
                 : typeof event.code === "string"
                   ? event.code
-                  : "invalid_request";
+                  : undefined;
+            const errCode =
+              canonicalizeBuilderGatewayErrorCode(
+                gatewayErrCode,
+                String(errMsg),
+              ) ??
+              gatewayErrCode ??
+              "invalid_request";
+            const gatewayRequestId = isGatewayAuthenticationFailure(
+              event.statusCode,
+              errCode,
+            )
+              ? undefined
+              : typeof event.requestId === "string"
+                ? event.requestId
+                : undefined;
             console.warn(
-              `[builder-engine] stop reason=invalid_request model=${model} code=${errCode} error=${errMsg}`,
+              `[builder-engine] stop reason=invalid_request model=${model} code=${errCode} requestId=${gatewayRequestId ?? "(none)"} requestShape=${JSON.stringify(captureContext.requestShape)} providerMessagePresent=${Boolean(event.error || event.message || event.detail)}`,
             );
             if (isExplicitBuilderCreditsLimitCode(errCode)) {
               await notifyBuilderCreditLimit();
@@ -969,14 +1546,20 @@ async function* parseJsonlStream(
             yield stop({
               error: errMsg,
               errorCode: errCode,
-              providerRetryable: false,
+              // Without a gateway code the masked envelope does not say the fault
+              // was transient, and the rejected request would be sent unchanged.
+              providerRetryable:
+                gatewayErrCode !== undefined &&
+                errCode === BUILDER_GATEWAY_INTERNAL_ERROR_CODE,
+              ...(gatewayRequestId ? { requestId: gatewayRequestId } : {}),
               ...(isCreditsLimitErrorCode(errCode)
                 ? { upgradeUrl: await buildUpgradeUrl() }
                 : {}),
+              ...(gatewayRequestId ? { requestId: gatewayRequestId } : {}),
             });
           } else if (reason === "error") {
             const explicitErrMsg = event.error || event.message || event.detail;
-            const gatewayRequestId =
+            const rawGatewayRequestId =
               typeof event.requestId === "string" ? event.requestId : undefined;
             const errMsg = explicitErrMsg ?? "Gateway error (no detail)";
             const gatewayErrCode = canonicalizeBuilderGatewayErrorCode(
@@ -1013,11 +1596,17 @@ async function* parseJsonlStream(
                       (!explicitErrMsg
                         ? "builder_gateway_error"
                         : classifyTerminalErrorCode(String(errMsg))));
-            const isInvalidRequest =
-              gatewayErrCode === "invalid_request" ||
-              gatewayErrCode === "invalid_request_error";
+            const safeErrCode = event.statusCode === 401 ? "http_401" : errCode;
+            const isAuthenticationFailure = isGatewayAuthenticationFailure(
+              event.statusCode,
+              safeErrCode,
+            );
+            const gatewayRequestId = isAuthenticationFailure
+              ? undefined
+              : rawGatewayRequestId;
+            const isInvalidRequest = isRejectedRequestErrorCode(gatewayErrCode);
             console.error(
-              `[builder-engine] stop reason=error model=${model} code=${errCode ?? "(none)"} requestId=${gatewayRequestId ?? "(none)"} error=${errMsg}`,
+              `[builder-engine] stop reason=error model=${model} code=${safeErrCode ?? "(none)"} requestId=${gatewayRequestId ?? "(none)"} providerMessagePresent=${Boolean(explicitErrMsg)}`,
             );
             if (isCredentialAuthError) {
               await recordAuthFailureForCurrentLane({
@@ -1044,7 +1633,8 @@ async function* parseJsonlStream(
               error: isBareRejection
                 ? "The AI provider temporarily refused this request (HTTP 403 with no reason). Retrying."
                 : String(errMsg),
-              ...(errCode ? { errorCode: errCode } : {}),
+              ...(safeErrCode ? { errorCode: safeErrCode } : {}),
+              ...(event.statusCode === 401 ? { statusCode: 401 } : {}),
               ...(isCreditsLimitErrorCode(errCode)
                 ? { upgradeUrl: await buildUpgradeUrl() }
                 : {}),
@@ -1067,7 +1657,22 @@ async function* parseJsonlStream(
             reason === "max_tokens" ||
             reason === "stop_sequence"
           ) {
-            await clearBuilderCreditLimitAfterSuccess();
+            if (
+              !captureContext.privateContent &&
+              (reason === "end_turn" || reason === "max_tokens") &&
+              !parts.some(
+                (part) =>
+                  part.type === "tool-call" ||
+                  (part.type === "text" && part.text.trim()),
+              )
+            ) {
+              console.warn(
+                `[builder-engine] empty stop reason=${reason} requestShape=${JSON.stringify(captureContext.requestShape)} outputTokens=${reportedOutputTokens ?? "(unreported)"}`,
+              );
+            }
+            await clearBuilderCreditLimitAfterSuccess(
+              captureContext.privateContent === true,
+            );
             yield { type: "stop", reason };
           } else {
             yield stop({ error: `Unknown stop reason: ${reason}` });
@@ -1080,6 +1685,10 @@ async function* parseJsonlStream(
       }
     }
 
+    if (captureContext.privateContent === true) {
+      yield builderPrivateStop(502);
+      return;
+    }
     flushPending();
     yield* recoverUndeliveredToolCalls();
     yield { type: "assistant-content", parts };
@@ -1093,6 +1702,11 @@ async function* parseJsonlStream(
     );
   } catch (err) {
     const timedOut = captureContext.didGatewayTimeout?.() ?? false;
+    if (captureContext.privateContent === true) {
+      const privateError = builderPrivateError(timedOut ? 504 : 502);
+      yield privateError.stopEvent();
+      throw privateError;
+    }
     const gatewayTimeoutMs =
       captureContext.getGatewayTimeoutMs?.() ??
       DEFAULT_BUILDER_GATEWAY_TIMEOUT_MS;
@@ -1190,7 +1804,10 @@ export function createBuilderEngine(
     config.credentials && typeof config.credentials === "object"
       ? (config.credentials as BuilderEngineCredentials)
       : undefined;
-  return new BuilderEngine(configuredCredentials);
+  return new BuilderEngine(
+    configuredCredentials,
+    config.anStudio as AnStudioChatIdentity | undefined,
+  );
 }
 
 function resolveMaxBuilderGatewayTimeoutMs(): number {
@@ -1480,15 +2097,30 @@ function captureBuilderGatewayTransportError(
   });
 }
 
+const NO_DETAIL_PROVIDER_ERROR_CODES = new Set([
+  "overloaded_error",
+  "rate_limited",
+  "rate_limit_exceeded",
+  "too_many_concurrent_requests",
+  "invalid_request",
+  "invalid_request_error",
+  "provider_internal_error",
+  BUILDER_GATEWAY_INTERNAL_ERROR_CODE,
+  "context_length_exceeded",
+  "input_too_long",
+]);
+
 function captureBuilderGatewayNoDetailError(context: {
   requestId?: string;
   model: string;
   gatewayUrl?: URL;
   errorCode?: string;
 }): void {
+  const normalizedErrorCode = context.errorCode?.trim().toLowerCase();
   const providerErrorCode =
-    context.errorCode && /^[a-z\d_.-]{1,64}$/i.test(context.errorCode)
-      ? context.errorCode
+    normalizedErrorCode &&
+    NO_DETAIL_PROVIDER_ERROR_CODES.has(normalizedErrorCode)
+      ? normalizedErrorCode
       : undefined;
   const err = new Error(
     context.requestId
@@ -1504,6 +2136,7 @@ function captureBuilderGatewayNoDetailError(context: {
       phase: "stream",
       model: context.model,
       errorCode: "builder_gateway_error",
+      ...(providerErrorCode ? { providerErrorCode } : {}),
       ...(context.requestId ? { gatewayRequestId: context.requestId } : {}),
     },
     extra: {

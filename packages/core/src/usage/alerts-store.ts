@@ -1,3 +1,5 @@
+import { getAppConfig } from "../app-config/index.js";
+import { commercialSurfacesHidden } from "../client/app-config.js";
 import { getDbExec } from "../db/client.js";
 import {
   ensureColumnExists,
@@ -10,6 +12,7 @@ import {
   deleteNotification,
   notifyWithDelivery,
 } from "../notifications/index.js";
+import { readOrgMemberRole } from "../server/personal-provider-key-policy.js";
 import { ForbiddenError } from "../sharing/access.js";
 import {
   USAGE_ALERT_MIGRATIONS,
@@ -18,9 +21,11 @@ import {
 import { builderCreditsFromCostCents } from "./store.js";
 
 const DAY_MS = 86_400_000;
-const DEFAULT_DAILY_USD = 100;
+const DEFAULT_MONTHLY_USD = 20;
 
-export const USAGE_ALERT_DEFAULT_DAILY_USD = DEFAULT_DAILY_USD;
+export const USAGE_ALERT_DEFAULT_MONTHLY_USD = DEFAULT_MONTHLY_USD;
+/** @deprecated The default is monthly now. Use USAGE_ALERT_DEFAULT_MONTHLY_USD. */
+export const USAGE_ALERT_DEFAULT_DAILY_USD = 100;
 export const USAGE_ALERT_UNIT_SCALE = {
   usd: 100,
   "builder-credits": 1,
@@ -165,10 +170,17 @@ function windowForPeriod(
   return { start, end: start + DAY_MS };
 }
 
+/** Credit-unit rules stay stored but neither show nor notify while credits are hidden. */
+function ruleUnitShown(row: Record<string, unknown>): boolean {
+  return !(
+    stringField(row, "unit") === "builder-credits" && commercialSurfacesHidden()
+  );
+}
+
 function defaultLimit(unit: UsageAlertUnit): number {
-  if (unit === "usd") return DEFAULT_DAILY_USD;
+  if (unit === "usd") return DEFAULT_MONTHLY_USD;
   if (unit === "builder-credits") {
-    return builderCreditsFromCostCents(DEFAULT_DAILY_USD * 100);
+    return builderCreditsFromCostCents(DEFAULT_MONTHLY_USD * 100);
   }
   return 0;
 }
@@ -253,6 +265,7 @@ export const usageAlertsStore = defineStore({
     ...fromMigrationEntries(
       USAGE_ALERT_MIGRATIONS_TABLE,
       USAGE_ALERT_MIGRATIONS,
+      { data: ["usage-alert-default-twenty-a-month"] },
     ),
   ],
 });
@@ -269,15 +282,7 @@ async function resolveScope(
   const orgId = access.orgId?.trim() || null;
   let role: string | null = null;
   if (orgId) {
-    const result = await getDbExec().execute({
-      sql: `SELECT role FROM org_members
-            WHERE org_id = ? AND LOWER(email) = ?
-              AND federation_removal_pending_at IS NULL
-            LIMIT 1`,
-      args: [orgId, ownerEmail],
-    });
-    const candidate = result.rows[0]?.role;
-    role = typeof candidate === "string" ? candidate : null;
+    role = await readOrgMemberRole(orgId, ownerEmail);
   }
   const canManage = scope === "user" || role === "owner" || role === "admin";
   if (scope === "workspace" && !canManage) {
@@ -400,18 +405,19 @@ async function storedRows(
 
 async function ensureDefaultRule(partition: ResolvedScope): Promise<void> {
   const now = Date.now();
+  // raw-sql-ok: static statement, every value is a bound parameter
   await getDbExec().execute({
     sql: `INSERT INTO usage_alert_rules (
         id, scope, owner_email, org_id, app_id, unit, period, limit_value,
         channels, enabled, is_default, dismissed_window_start, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, NULL, 'usd', 'day', ?, ?, 1, 1, NULL, ?, ?)
+      ) VALUES (?, ?, ?, ?, NULL, 'usd', 'month', ?, ?, 1, 1, NULL, ?, ?)
       ON CONFLICT (id) DO NOTHING`,
     args: [
       defaultRuleId(partition),
       partition.scope,
       partition.ownerEmail,
       partition.orgId,
-      DEFAULT_DAILY_USD * USAGE_ALERT_UNIT_SCALE.usd,
+      DEFAULT_MONTHLY_USD * USAGE_ALERT_UNIT_SCALE.usd,
       JSON.stringify(["in-app", "email"]),
       now,
       now,
@@ -504,7 +510,7 @@ export async function listUsageAlerts(
   const appId = normalizedAppId(input.appId);
   const partition = await resolveScope(scope, access);
   await ensureDefaultRule(partition);
-  const rows = await storedRows(partition, appId);
+  const rows = (await storedRows(partition, appId)).filter(ruleUnitShown);
   for (const row of rows) await clearExpiredDismissal(row, partition);
   const rules = await Promise.all(rows.map((row) => rowToRule(row, partition)));
   return rules;
@@ -524,7 +530,10 @@ async function requireRule(
     args: [ruleId, scope, ...partition.partitionArgs],
   });
   const row = result.rows[0] as Record<string, unknown> | undefined;
-  if (!row) throw new Error("Usage alert rule was not found.");
+  // A hidden credit rule is as absent to a mutation as it is to the list.
+  if (!row || !ruleUnitShown(row)) {
+    throw new Error("Usage alert rule was not found.");
+  }
   return row;
 }
 
@@ -538,8 +547,9 @@ async function persistRule(
     : null;
   const unit = (input.unit ??
     (existing ? stringField(existing, "unit") : "usd")) as UsageAlertUnit;
+  // raw-sql-ok: not SQL, the word "period" only names a column read
   const period = (input.period ??
-    (existing ? stringField(existing, "period") : "day")) as UsageAlertPeriod;
+    (existing ? stringField(existing, "period") : "month")) as UsageAlertPeriod;
   const currentLimit = existing
     ? numberField(existing, "limit_value") /
       USAGE_ALERT_UNIT_SCALE[unit as UsageAlertUnit]
@@ -549,6 +559,11 @@ async function persistRule(
     input.channels ??
     (existing ? parseChannels(existing.channels) : ["in-app", "email"]);
   if (!(unit in USAGE_ALERT_UNIT_SCALE)) throw new Error("Unknown alert unit.");
+  if (unit === "builder-credits" && commercialSurfacesHidden()) {
+    throw new Error(
+      "Credit alerts are not available here. Use a dollar or token limit.",
+    );
+  }
   if (period !== "day" && period !== "month") {
     throw new Error("Unknown alert period.");
   }
@@ -762,7 +777,8 @@ async function matchingEvaluationRows(
     const rows = await storedRows(partition, appId);
     for (const row of rows) {
       await clearExpiredDismissal(row, partition);
-      if (booleanField(row, "enabled")) matches.push({ row, partition });
+      if (booleanField(row, "enabled") && ruleUnitShown(row))
+        matches.push({ row, partition });
     }
   }
   return matches;
@@ -842,6 +858,9 @@ async function evaluateUsageAlerts(
 export function enqueueUsageAlertEvaluation(
   record: UsageAlertEvaluationRecord,
 ): void {
+  // A deployment that does not meter usage sends no usage-limit notice on
+  // any channel, not only none in the inbox.
+  if (!getAppConfig().notifications.usageLimitNotices) return;
   if (!shouldEvaluate(record)) return;
   evaluationTail = evaluationTail
     .then(() => evaluateUsageAlerts(record))

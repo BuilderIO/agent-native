@@ -18,7 +18,9 @@ const mocks = vi.hoisted(() => ({
   formatUploadedFileContext: vi.fn(() => ""),
   imageAttachmentsFromUploadedFiles: vi.fn((): string[] => []),
   patchPendingGeneration: vi.fn(),
-  loadDesignSystemGenerationContext: vi.fn(),
+  snapshotGenerationOutputBaseline: vi.fn(
+    (): Array<{ id: string; contentHash: string }> => [],
+  ),
 }));
 
 vi.mock("@/lib/pending-generation", () => ({
@@ -28,15 +30,8 @@ vi.mock("@/lib/pending-generation", () => ({
   isPendingGenerationStale: mocks.isPendingGenerationStale,
   patchPendingGeneration: mocks.patchPendingGeneration,
   readPendingGeneration: mocks.readPendingGeneration,
+  snapshotGenerationOutputBaseline: mocks.snapshotGenerationOutputBaseline,
   shouldSkipPendingGenerationResume: mocks.shouldSkipPendingGenerationResume,
-}));
-
-vi.mock("@agent-native/creative-context/client", () => ({
-  readCreativeContextState: vi.fn(),
-}));
-
-vi.mock("@/pages/design-editor/creative-context-precedent", () => ({
-  designPrecedentDirectives: vi.fn(),
 }));
 
 vi.mock("@/pages/design-editor/generation-prompt-directives", () => ({
@@ -46,22 +41,14 @@ vi.mock("@/pages/design-editor/generation-prompt-directives", () => ({
   designVariantGenerationDirectives: vi.fn(() => []),
   formatUploadedFileContext: mocks.formatUploadedFileContext,
   imageAttachmentsFromUploadedFiles: mocks.imageAttachmentsFromUploadedFiles,
-  loadDesignSystemGenerationContext: mocks.loadDesignSystemGenerationContext,
   promptRequestsVariantExploration: vi.fn(() => false),
-}));
-
-vi.mock("@/pages/design-editor/intake-question-topics", () => ({
-  allIntakeTopicsCovered: vi.fn(() => false),
-  loadIntakeContextFromAppState: vi.fn(),
 }));
 
 import { InvalidCanvasDimensionsError } from "@shared/canvas-dimensions";
 
 import { MissingVisualImagePayloadError } from "@/lib/chat-image-attachments";
-import {
-  SYSTEM_CONTEXT_KEY,
-  TEMPLATE_CONTEXT_KEY,
-} from "@/lib/composer-context";
+import { TEMPLATE_CONTEXT_KEY } from "@/lib/composer-context";
+import { FIGMA_REFERENCE_GENERATION_DIRECTIVE } from "@/lib/figma-attachment";
 import { designGenerationDirectives } from "@/pages/design-editor/generation-prompt-directives";
 
 import { runStartRetryGeneration } from "../commands/start-retry-generation.js";
@@ -69,7 +56,7 @@ import { runResumePendingGeneration } from "./resume-pending-generation.js";
 
 const frozenContext = Object.freeze([
   Object.freeze({
-    key: SYSTEM_CONTEXT_KEY,
+    key: "brand",
     title: "Brand",
     context: "Frozen brand rules",
   }),
@@ -87,9 +74,6 @@ function createArgs(
   return {
     agentSubmit: vi.fn(() => "run-tab"),
     clearGenerationCompleteTimer: vi.fn(),
-    creativeContextEnabled: true,
-    creativeContextLabLoading: true,
-    creativeContextLabError: null,
     design: { title: "New design" } as never,
     files: [],
     generationModelRef: { current: null } as never,
@@ -121,35 +105,23 @@ beforeEach(() => {
   mocks.isPendingGenerationStale.mockReturnValue(false);
 });
 
+// oracle-change: Creative context removed from Design; its assertions no longer apply
 describe("runResumePendingGeneration", () => {
-  it("waits for Labs before consuming a pending generation", () => {
+  it("restores the pending tab without resetting the canonical run tracker", () => {
+    mocks.readPendingGeneration.mockReturnValue({
+      runTabId: "run-tab",
+      previousRunId: "previous-run",
+      previousRunBaselineVerified: false,
+      currentRunId: "current-run",
+      prompt: "Create a design",
+    });
     const args = createArgs();
 
     runResumePendingGeneration(args);
 
-    expect(mocks.readPendingGeneration).not.toHaveBeenCalled();
-    expect(args.agentSubmit).not.toHaveBeenCalled();
-  });
-
-  it("keeps the pending generation and reports an unreadable Labs state", () => {
-    mocks.readPendingGeneration.mockReturnValue({
-      autoGenerate: true,
-      files: [],
-      prompt: "Create a design",
-    });
-    const args = createArgs({
-      creativeContextLabLoading: false,
-      creativeContextLabError: "Could not read Labs settings.",
-    });
-
-    runResumePendingGeneration(args);
-
-    expect(args.setGenerationIssue).toHaveBeenCalledWith(
-      "Could not read Labs settings.",
-    );
+    expect(args.setGenerationChatTabId).toHaveBeenCalledWith("run-tab");
     expect(args.setHasPendingGeneration).toHaveBeenCalledWith(true);
-    expect(args.agentSubmit).not.toHaveBeenCalled();
-    expect(mocks.formatUploadedFileContext).not.toHaveBeenCalled();
+    expect(args.trackAgentGeneration).not.toHaveBeenCalled();
   });
 
   it("shows invalid canvas dimensions instead of leaving a blank pending design", async () => {
@@ -162,10 +134,7 @@ describe("runResumePendingGeneration", () => {
     vi.mocked(designGenerationDirectives).mockImplementationOnce(() => {
       throw new InvalidCanvasDimensionsError("invalid dimensions");
     });
-    const args = createArgs({
-      creativeContextLabLoading: false,
-      creativeContextEnabled: false,
-    });
+    const args = createArgs();
 
     runResumePendingGeneration(args);
 
@@ -188,7 +157,7 @@ describe("runResumePendingGeneration", () => {
     mocks.imageAttachmentsFromUploadedFiles.mockImplementationOnce(() => {
       throw error;
     });
-    const args = createArgs({ creativeContextLabLoading: false });
+    const args = createArgs();
 
     runResumePendingGeneration(args);
 
@@ -215,10 +184,7 @@ describe("runResumePendingGeneration", () => {
         skipQuestions: true,
         templateId,
       });
-      const args = createArgs({
-        creativeContextLabLoading: false,
-        creativeContextEnabled: false,
-      });
+      const args = createArgs();
 
       runResumePendingGeneration(args);
 
@@ -238,15 +204,67 @@ describe("runResumePendingGeneration", () => {
         expect.anything(),
       );
       expect(mocks.formatUploadedFileContext).toHaveBeenCalledWith(files);
-      expect(mocks.loadDesignSystemGenerationContext).not.toHaveBeenCalled();
+      if (templateId) {
+        expect(mocks.snapshotGenerationOutputBaseline).not.toHaveBeenCalled();
+      } else {
+        expect(mocks.snapshotGenerationOutputBaseline).toHaveBeenCalledWith(
+          args.files,
+        );
+        expect(mocks.patchPendingGeneration).toHaveBeenCalledWith(
+          "design-1",
+          expect.objectContaining({ outputBaselineFiles: [] }),
+        );
+      }
     },
   );
+
+  it("tells a new design to use an attached Figma frame's HTML, not redraw it", async () => {
+    mocks.readPendingGeneration.mockReturnValue({
+      prompt: "Make me this Figma design",
+      files: [],
+      contextItems: [
+        {
+          key: "figma-reference:file:Test.fig:1:1",
+          title: "Test.fig",
+          context: "The user attached a Figma design as reference",
+          status: "ready",
+        },
+      ],
+      skipQuestions: true,
+    });
+    const args = createArgs();
+
+    runResumePendingGeneration(args);
+
+    await vi.waitFor(() => expect(args.agentSubmit).toHaveBeenCalledOnce());
+    const context = vi.mocked(args.agentSubmit).mock.calls[0]?.[1] ?? "";
+    expect(context).toContain(FIGMA_REFERENCE_GENERATION_DIRECTIVE);
+  });
+
+  it("adds no Figma directive without a Figma attachment", async () => {
+    mocks.readPendingGeneration.mockReturnValue({
+      prompt: "Keep the original brief",
+      files: [],
+      contextItems: frozenContext,
+      skipQuestions: true,
+    });
+    const args = createArgs();
+
+    runResumePendingGeneration(args);
+
+    await vi.waitFor(() => expect(args.agentSubmit).toHaveBeenCalledOnce());
+    const context = vi.mocked(args.agentSubmit).mock.calls[0]?.[1] ?? "";
+    expect(context).not.toContain(FIGMA_REFERENCE_GENERATION_DIRECTIVE);
+  });
 
   it("reports invalid canvas dimensions and does not start a retry run", async () => {
     const args = {
       ...createArgs(),
       canEditDesign: true,
       clearAutoRetryTimer: vi.fn(),
+      previousRunTabId: null,
+      retryInFlightRef: { current: false },
+      trackActiveRun: vi.fn(),
       setRetryablePrompt: vi.fn(),
     };
     vi.mocked(designGenerationDirectives).mockImplementationOnce(() => {
@@ -256,7 +274,6 @@ describe("runResumePendingGeneration", () => {
       prompt: "Create an ad at 0x600",
       files: [],
       contextItems: frozenContext,
-      designSystemId: null,
       model: "selected-model",
     };
 
@@ -274,6 +291,9 @@ describe("runResumePendingGeneration", () => {
       ...createArgs(),
       canEditDesign: true,
       clearAutoRetryTimer: vi.fn(),
+      previousRunTabId: null,
+      retryInFlightRef: { current: false },
+      trackActiveRun: vi.fn(),
       setRetryablePrompt: vi.fn(),
     };
     const promptState = {
@@ -289,7 +309,6 @@ describe("runResumePendingGeneration", () => {
         },
       ],
       contextItems: frozenContext,
-      designSystemId: "system-1",
       model: "selected-model",
       engine: "builder",
       effort: "high" as const,
@@ -315,7 +334,6 @@ describe("runResumePendingGeneration", () => {
         effort: "high",
       }),
     );
-    expect(mocks.loadDesignSystemGenerationContext).not.toHaveBeenCalled();
   });
 
   it("clears a retry when its image payload is unavailable", async () => {
@@ -327,6 +345,9 @@ describe("runResumePendingGeneration", () => {
       ...createArgs(),
       canEditDesign: true,
       clearAutoRetryTimer: vi.fn(),
+      previousRunTabId: null,
+      retryInFlightRef: { current: false },
+      trackActiveRun: vi.fn(),
       setRetryablePrompt: vi.fn(),
     };
     const promptState = {

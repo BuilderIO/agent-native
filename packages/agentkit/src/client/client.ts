@@ -1,4 +1,6 @@
 import type {
+  AgentUploadFile,
+  AgentUploadDriver,
   AgentActionInvocation,
   AgentActionResult,
   AgentAnnotationSnapshot,
@@ -12,8 +14,12 @@ import type {
   AgentEvent,
   AgentMessage,
   AgentQueuedMessage,
+  AgentQueuedMessageDelivery,
+  AgentQueuedSubmissionStatus,
+  AgentSubmissionReference,
   AgentRequestAttachment,
   AgentRequestContext,
+  AgentSubmissionPayload,
   AgentRunSnapshot,
   AgentRunOptions,
   AgentThread,
@@ -51,7 +57,10 @@ import {
   isPersistableAttachmentUrl,
   MAX_AGENT_REQUEST_ATTACHMENTS,
   parseAgentEvent,
+  parseAgentMessage,
   parseStartRunInput,
+  parseForkThreadInput,
+  fingerprintAgentSubmissionAttachment,
   projectAgentCapabilities,
   resumeEntryFromApproval,
 } from "../protocol/index.js";
@@ -60,6 +69,7 @@ import {
   createAgentThreadState,
   hasActiveAgentRuns,
   selectLatestAgentRun,
+  reconcileFoldedAssistantClaims,
   reduceAgentEvent,
   retireSupersededConnectionRequests,
   settleRunProjection,
@@ -125,12 +135,7 @@ export interface AgentKitClientOptions {
   upload?: AgentKitUploadDriver;
 }
 
-export interface AgentKitUploadFile {
-  name: string;
-  mediaType: string;
-  size: number;
-  body: Blob;
-}
+export type AgentKitUploadFile = AgentUploadFile;
 
 const MAX_QUEUED_IMAGE_UPLOAD_BYTES = 25 * 1024 * 1024;
 
@@ -173,11 +178,7 @@ function requestAttachmentFile(
   };
 }
 
-export type AgentKitUploadDriver = (
-  target: AgentUploadTarget,
-  file: AgentKitUploadFile,
-  context?: AgentRequestContext,
-) => Promise<void>;
+export type AgentKitUploadDriver = AgentUploadDriver;
 
 /**
  * Creates the deterministic AgentKit controller used by every UI binding.
@@ -209,6 +210,7 @@ export interface SendMessageInput {
   text: string;
   attachments?: FilePart[];
   requestAttachments?: AgentRequestAttachment[];
+  references?: AgentSubmissionReference[];
   options?: AgentRunOptions;
   metadata?: Record<string, unknown>;
   /** Whether to queue when a run is active. Defaults to true. */
@@ -217,10 +219,15 @@ export interface SendMessageInput {
   queuedWhileRunActive?: boolean;
   /** Host intent for a send that must interrupt the active run if it hits a server-side slot conflict. */
   interruptActiveRun?: boolean;
-  /** Host-only acknowledgement after the recoverable message enters local state; never sent to the transport. */
+  /** Host intent for a send made during a run to go into that run at its next step. */
+  deliverInActiveRun?: boolean;
+  /** Host-only acknowledgement after a local message is ready for handoff; never sent to the transport. */
   onLocalSubmit?: () => void;
+  /** Host-only handoff acknowledgement; queued messages wait for the queue write. */
+  onSubmissionAccepted?: () => void;
   /** Reuses a host-created optimistic queue row while async preparation finishes. */
   queuedMessageReservationId?: string;
+  onImmediateMessageAppended?: () => void;
   /** Host-only attachment intent for queued submits prepared before upload. */
   queueMessageHasAttachments?: boolean;
   /** One-use proof of queue readiness checked before a host upload. */
@@ -229,11 +236,28 @@ export interface SendMessageInput {
   validateBeforeQueue?: () => void;
 }
 
-export interface AgentRunHandle {
-  runId: RunId;
-  completed: Promise<void>;
-  cancel(): Promise<void>;
-}
+export type AgentRunHandle =
+  | {
+      runId: RunId;
+      completed: Promise<void>;
+      cancel(): Promise<void>;
+    }
+  | {
+      queuedMessageId: string;
+      activeRunId?: RunId;
+      completed: Promise<void>;
+      cancel(): Promise<void>;
+    };
+
+export type AgentQueuedMessageSubmission =
+  | (AgentQueuedMessage & {
+      alreadySubmitted?: false;
+      submittedRunId?: never;
+    })
+  | (AgentQueuedMessage & {
+      alreadySubmitted: true;
+      submittedRunId: RunId;
+    });
 
 function isTerminalRunEvent(event: AgentEvent): boolean {
   return (
@@ -477,6 +501,7 @@ export interface AgentKitController {
       | "text"
       | "attachments"
       | "requestAttachments"
+      | "references"
       | "metadata"
       | "options"
     > & { hasAttachments?: boolean },
@@ -539,7 +564,11 @@ export interface AgentKitController {
   queueMessage(
     input: SendMessageInput,
     context?: AgentRequestContext,
-  ): Promise<AgentQueuedMessage>;
+  ): Promise<AgentQueuedMessageSubmission>;
+  getQueuedSubmissionStatus?(
+    input: { threadId: ThreadId; messageId: string },
+    context?: AgentRequestContext,
+  ): Promise<AgentQueuedSubmissionStatus | null | undefined>;
   /** Adds a text-only local queue row before the host starts async preparation. */
   reserveQueuedMessage(
     input: Pick<SendMessageInput, "threadId" | "text">,
@@ -547,11 +576,27 @@ export interface AgentKitController {
   ): AgentQueuedMessage;
   /** Removes a local-only queue reservation after preparation fails or is canceled. */
   cancelQueuedMessageReservation(threadId: ThreadId, messageId: string): void;
+  /**
+   * Adds or replaces messages that arrive outside a run, such as voice chat
+   * transcripts. A known id updates in place and a new id appends. The
+   * messages stay local until persistThreadSnapshot() saves them.
+   */
+  upsertLocalMessages?(
+    threadId: ThreadId,
+    messages: readonly AgentMessage[],
+  ): void;
+  /**
+   * Folds events for work done outside a server run, such as a voice chat
+   * tool call, into the thread. Each run's sequences must continue from its
+   * last one; already-applied sequences are skipped. The events stay local
+   * until persistThreadSnapshot() saves them.
+   */
+  appendLocalEvents?(threadId: ThreadId, events: readonly AgentEvent[]): void;
   steerQueuedMessage(
     threadId: ThreadId,
     messageId: string,
     context?: AgentRequestContext,
-    options?: { interruptActiveRun?: boolean },
+    options?: AgentKitSteerQueuedMessageOptions,
   ): Promise<AgentRunHandle | void>;
   removeQueuedMessage(
     threadId: ThreadId,
@@ -564,6 +609,14 @@ export interface AgentKitController {
     context?: AgentRequestContext,
   ): Promise<void>;
   supportsQueuedMessageReordering?(): boolean;
+  /** Replace the queue order with every queued id in its new position. */
+  reorderQueuedMessages?(
+    threadId: ThreadId,
+    messageIds: readonly string[],
+    context?: AgentRequestContext,
+  ): Promise<void>;
+  /** True when the transport can persist an arbitrary queue order. */
+  supportsQueuedMessageOrdering?(): boolean;
   continueRun?(
     threadId: ThreadId,
     runId: RunId,
@@ -604,7 +657,23 @@ export interface AgentKitController {
   dispose(): Promise<void>;
 }
 
+export interface AgentKitSteerQueuedMessageOptions {
+  /** Stops the active run before sending. */
+  interruptActiveRun?: boolean;
+  /** Sends into the active run at its next step instead of stopping it. */
+  deliverInActiveRun?: boolean;
+}
+
 export type AgentKitListener = () => void;
+
+/** A send made during a run either stops it or goes into it; never both. */
+function sendSteerOptions(
+  input: Pick<SendMessageInput, "interruptActiveRun" | "deliverInActiveRun">,
+): AgentKitSteerQueuedMessageOptions | undefined {
+  if (input.interruptActiveRun) return { interruptActiveRun: true };
+  if (input.deliverInActiveRun) return { deliverInActiveRun: true };
+  return undefined;
+}
 
 function defaultCreateId(prefix: string): string {
   if (typeof crypto !== "undefined" && crypto.randomUUID) {
@@ -704,7 +773,10 @@ export class AgentKitRunSlotBusyError extends Error {
   public readonly code = "run_slot_busy" as const;
   public readonly retryable = true;
 
-  public constructor(public readonly activeRunId?: RunId) {
+  public constructor(
+    public readonly activeRunId?: RunId,
+    public readonly submittedRunId?: RunId,
+  ) {
     super("The current agent run still owns this thread.");
     this.name = "AgentKitRunSlotBusyError";
   }
@@ -722,6 +794,23 @@ function isAgentKitRunSlotBusyError(
   );
 }
 
+function submittedRunIdFromError(error: unknown): RunId | undefined {
+  const submittedRunId = errorProperty(error, "submittedRunId");
+  const code = errorProperty(error, "code");
+  const isSubmissionReceiptError =
+    isAgentKitRunSlotBusyError(error) ||
+    code === "queued_message_already_submitted" ||
+    (code === undefined && errorProperty(error, "status") === 409);
+  if (
+    typeof submittedRunId !== "string" ||
+    submittedRunId.length === 0 ||
+    !isSubmissionReceiptError
+  ) {
+    return undefined;
+  }
+  return submittedRunId;
+}
+
 function isRetryableQueuePromotionError(error: unknown): boolean {
   return (
     isAgentKitRunSlotBusyError(error) ||
@@ -737,6 +826,20 @@ export class AgentKitOperationError extends Error {
   public constructor(public readonly operation: string) {
     super(`This AgentKit controller does not support ${operation}.`);
     this.name = "AgentKitOperationError";
+  }
+}
+
+/**
+ * A reorder named a different set of messages than the queue holds, because a
+ * message was sent, removed, or added since the caller read it.
+ */
+export class AgentKitQueueOrderStaleError extends Error {
+  public readonly code = "queue_order_stale" as const;
+  public readonly retryable = false;
+
+  public constructor(public readonly threadId: ThreadId) {
+    super("The message queue changed before it could be reordered.");
+    this.name = "AgentKitQueueOrderStaleError";
   }
 }
 
@@ -1798,6 +1901,48 @@ function messagePartsOrderSignature(
   return JSON.stringify(segments);
 }
 
+/**
+ * The streamed body cut back to a replacement's text and reasoning, which a
+ * discarded draft leaves as a prefix of what streamed. Undefined when the
+ * replacement is not a prefix, so the saved parts decide the order instead.
+ */
+function bodyPrefixMatching(
+  body: OrderedToolHistoryPart[],
+  parts: AgentMessage["parts"],
+): OrderedToolHistoryPart[] | undefined {
+  const targets: Array<{ type: "text" | "reasoning"; text: string }> = [];
+  for (const part of parts) {
+    if (part.type !== "text" && part.type !== "reasoning") return undefined;
+    if (!part.text) continue;
+    const previous = targets.at(-1);
+    if (previous?.type === part.type) previous.text += part.text;
+    else targets.push({ type: part.type, text: part.text });
+  }
+  const kept: OrderedToolHistoryPart[] = [];
+  let target = 0;
+  let offset = 0;
+  for (const entry of body) {
+    const goal = targets.at(target);
+    if (!goal) break;
+    const { part } = entry;
+    if (part.type !== goal.type) return undefined;
+    const text = part.text.slice(0, goal.text.length - offset);
+    if (goal.text.slice(offset, offset + text.length) !== text) {
+      return undefined;
+    }
+    kept.push(
+      text === part.text ? entry : { ...entry, part: { ...part, text } },
+    );
+    offset += text.length;
+    if (offset === goal.text.length) {
+      target += 1;
+      offset = 0;
+    }
+    if (text !== part.text) break;
+  }
+  return target === targets.length ? kept : undefined;
+}
+
 function indexToolHistoryEvents(
   eventsNewestFirst: IndexedToolHistoryEvent[],
   toolCallIds: Set<string>,
@@ -1827,7 +1972,9 @@ function indexToolHistoryEvents(
     }
 
     const messageId =
-      eventType === "message.created" || eventType === "message.completed"
+      eventType === "message.created" ||
+      eventType === "message.completed" ||
+      eventType === "message.replaced"
         ? event.message.id
         : eventType === "message.delta" || eventType === "reasoning.delta"
           ? event.messageId
@@ -1847,6 +1994,10 @@ function indexToolHistoryEvents(
         body.parts.push({ part, order: index });
       }
       body.hasMessageEvent = true;
+    } else if (eventType === "message.replaced") {
+      const kept = bodyPrefixMatching(body.parts, event.message.parts);
+      body.parts = kept ?? [];
+      body.hasMessageEvent = kept !== undefined;
     } else if (eventType === "message.delta") {
       body.parts.push({
         part: {
@@ -2294,6 +2445,7 @@ export class AgentKitClient implements AgentKitController {
   private readonly threadLoads = new Map<ThreadId, Promise<AgentThreadState>>();
   private readonly missingThreadStates = new WeakSet<AgentThreadState>();
   private readonly threadLeaseCounts = new Map<ThreadId, number>();
+  private readonly promotionRetries = new Set<string>();
   private readonly queuedMessageOverrides = new Map<
     ThreadId,
     QueuedMessageOverride
@@ -2307,7 +2459,14 @@ export class AgentKitClient implements AgentKitController {
   private readonly queuePromotionTerminalExpedites = new Set<ThreadId>();
   private readonly queuePromotionAfterReconciliation = new Set<ThreadId>();
   private readonly pendingQueueMessageIds = new Set<string>();
-  private readonly queuedMessageReservationIds = new Set<string>();
+  private readonly queuedMessageReservations = new Map<
+    string,
+    AgentQueuedMessage
+  >();
+  private readonly queuedMessageReservationCallbacks = new Map<
+    string,
+    () => void
+  >();
   private readonly queueMessagePreflightTokens = new WeakMap<
     QueueMessagePreflightToken,
     QueueMessagePreflightState
@@ -2338,7 +2497,8 @@ export class AgentKitClient implements AgentKitController {
       ((attempt) => Math.min(250 * 2 ** attempt, 4_000));
     this.onError = options.onError;
     this.onIntegrityReport = options.onIntegrityReport;
-    this.upload = options.upload ?? defaultUploadDriver;
+    this.upload =
+      options.upload ?? options.transport.upload ?? defaultUploadDriver;
     this.snapshot = {
       connection: "idle",
       capabilities: options.transport.capabilities ?? {},
@@ -2606,19 +2766,35 @@ export class AgentKitClient implements AgentKitController {
           hasExistingCatchUp;
         if (run && !this.isTerminalStatus(run.status)) {
           const responseIsBehindCursor = run.lastSequence < appliedSequence;
-          const refreshedRun = {
-            ...(responseIsBehindCursor && snapshotRun
+          const localRun = this.getThread(threadId).runs[runId];
+          const refreshedRun =
+            responseIsBehindCursor && snapshotRun
               ? { ...snapshotRun, ...run, status: snapshotRun.status }
-              : run),
+              : run;
+          const inheritedMessageId = [
+            run.inheritedMessageId,
+            localRun?.inheritedMessageId,
+            snapshotRun?.inheritedMessageId,
+          ].find(
+            (messageId) =>
+              messageId !== undefined &&
+              (refreshedRun.activeMessageId === undefined ||
+                refreshedRun.activeMessageId === messageId),
+          );
+          const refreshedRunWithoutInheritedMessage = { ...refreshedRun };
+          delete refreshedRunWithoutInheritedMessage.inheritedMessageId;
+          const mergedRun = {
+            ...refreshedRunWithoutInheritedMessage,
             lastSequence: appliedSequence,
+            ...(inheritedMessageId === undefined ? {} : { inheritedMessageId }),
           };
-          runSnapshots.set(runId, refreshedRun);
+          runSnapshots.set(runId, mergedRun);
           if (responseIsBehindCursor) {
             if (snapshot?.events !== undefined) {
               eventProjectionRunIds.add(runId);
             }
           } else {
-            refreshedRuns.set(runId, refreshedRun);
+            refreshedRuns.set(runId, mergedRun);
           }
         } else if (run && this.isTerminalStatus(run.status)) {
           if (hasReplayCursor && run.lastSequence > appliedSequence) {
@@ -2732,7 +2908,25 @@ export class AgentKitClient implements AgentKitController {
           // Queue mutations are already optimistic and independently durable.
           // A completed-run snapshot can lag the accepted steer/remove write,
           // so it must not resurrect work the client has already promoted.
-          thread = { ...thread, queuedMessages: queuedOverrideMessages };
+          //
+          // The same rule must not keep a row the server has already delivered: with no run active, a
+          // steering row the snapshot no longer lists is exactly that, and re-applying it here is what
+          // left a stuck "Send now" on screen after a Send now (a reload cleared it
+          // because this in-memory override did not survive).
+          const durableIds = new Set(
+            (durableQueuedMessages ?? []).map((message) => message.id),
+          );
+          const settledSteering = !hasActiveAgentRuns(thread);
+          thread = {
+            ...thread,
+            queuedMessages: settledSteering
+              ? this.settleUndeliveredSteeringRows(
+                  queuedOverrideMessages,
+                  durableIds,
+                  thread.messages,
+                )
+              : queuedOverrideMessages,
+          };
         }
       }
       const current = this.getThread(threadId);
@@ -2931,22 +3125,65 @@ export class AgentKitClient implements AgentKitController {
     const activeRunId = current.activeRunIds.at(-1);
     if (
       expiresAt === undefined &&
-      (input.queueWhileRunning !== false || input.interruptActiveRun) &&
+      (input.queueWhileRunning !== false ||
+        input.interruptActiveRun ||
+        input.deliverInActiveRun) &&
       activeRunId &&
       hasActiveAgentRuns(current) &&
       this.transport.queueMessage
     ) {
-      const queued = await this.queueMessage(
-        { ...input, queuedWhileRunActive: true },
-        requestContext,
-      );
-      if (input.interruptActiveRun) {
+      const queuedMessageId =
+        input.queuedMessageReservationId ?? this.createId("queued-message");
+      let queued: AgentQueuedMessageSubmission;
+      try {
+        queued = await this.queueMessageWithId(
+          { ...input, queuedWhileRunActive: true },
+          requestContext,
+          queuedMessageId,
+        );
+      } catch (queueError) {
+        const submittedRunId = submittedRunIdFromError(queueError);
+        if (submittedRunId) {
+          const queuedMessage: AgentQueuedMessage = {
+            id: queuedMessageId,
+            threadId: input.threadId,
+            text: input.text,
+            createdAt: this.now(),
+            attachments: input.attachments,
+            references: input.references,
+            metadata: input.metadata,
+            options: input.options,
+            ...(input.interruptActiveRun ? { interruptActiveRun: true } : {}),
+          };
+          const userMessageId = this.markQueueMessageSubmitted(
+            input.threadId,
+            queuedMessage,
+          );
+          return this.submittedQueueRunHandle(
+            input.threadId,
+            submittedRunId,
+            userMessageId,
+            requestContext,
+          );
+        }
+        throw queueError;
+      }
+      if (queued.alreadySubmitted) {
+        return this.submittedQueueRunHandle(
+          input.threadId,
+          queued.submittedRunId,
+          queued.id,
+          requestContext,
+        );
+      }
+      const steerOptions = sendSteerOptions(input);
+      if (steerOptions) {
         try {
           const steered = await this.steerQueuedMessage(
             input.threadId,
             queued.id,
             requestContext,
-            { interruptActiveRun: true },
+            steerOptions,
           );
           if (steered) return steered;
         } catch {
@@ -2956,8 +3193,7 @@ export class AgentKitClient implements AgentKitController {
       return {
         runId: activeRunId,
         completed: this.resubscribeRun(input.threadId, activeRunId),
-        cancel: () =>
-          this.removeQueuedMessage(input.threadId, queued.id, requestContext),
+        cancel: () => this.removeQueuedMessage(input.threadId, queued.id),
       };
     }
     await this.assertAiSetupReady(
@@ -2976,15 +3212,24 @@ export class AgentKitClient implements AgentKitController {
     }
     assertSubmissionNotExpired(expiresAt);
     this.assertActive();
-    if (input.queuedMessageReservationId) {
-      this.cancelQueuedMessageReservation(
-        input.threadId,
-        input.queuedMessageReservationId,
-      );
+    let onLocalSubmit = input.onLocalSubmit;
+    const reservationId = input.queuedMessageReservationId;
+    if (reservationId) {
+      if (
+        this.queuedMessageReservations.get(reservationId)?.threadId !==
+        input.threadId
+      ) {
+        throw new TypeError(
+          "Queued message reservation is no longer available.",
+        );
+      }
+      onLocalSubmit ??=
+        this.queuedMessageReservationCallbacks.get(reservationId);
+      this.cancelQueuedMessageReservation(input.threadId, reservationId);
     }
     const currentAfterReadiness = this.getThread(input.threadId);
     const message: AgentMessage = {
-      id: this.createId("message"),
+      id: input.queuedMessageReservationId ?? this.createId("message"),
       role: "user",
       createdAt: this.now(),
       status: "complete",
@@ -2999,10 +3244,20 @@ export class AgentKitClient implements AgentKitController {
       suggestions: [],
       suggestionsPendingTurn: true,
     });
+    this.acknowledgeLocalSubmit(input.onImmediateMessageAppended);
     this.setConnection("connecting");
-
+    let localSubmitAcknowledged = false;
+    let submissionPayload: AgentSubmissionPayload | undefined;
     try {
-      input.onLocalSubmit?.();
+      submissionPayload ??= await this.createSubmissionPayload(
+        input,
+        message.id,
+        expiresAt,
+      );
+      assertSubmissionNotExpired(expiresAt);
+      this.acknowledgeLocalSubmit(onLocalSubmit);
+      this.acknowledgeLocalSubmit(input.onSubmissionAccepted);
+      localSubmitAcknowledged = true;
       const messages = messagesWithToolCallHistory(
         [...currentAfterReadiness.messages, message],
         orderedThreadToolCalls(currentAfterReadiness),
@@ -3016,8 +3271,12 @@ export class AgentKitClient implements AgentKitController {
             ...(input.requestAttachments?.length
               ? { requestAttachments: input.requestAttachments }
               : {}),
+            ...(input.references?.length
+              ? { references: input.references }
+              : {}),
             options: input.options,
             metadata: submissionMetadataAtHandoff(input.metadata, expiresAt),
+            submissionPayload,
           },
           context,
         );
@@ -3028,6 +3287,73 @@ export class AgentKitClient implements AgentKitController {
           capabilities: result.capabilities,
           capabilitiesStatus: "ready",
         });
+      }
+      if (result.queuedSubmission) {
+        const receipt = result.queuedSubmission;
+        const queued = receipt.message;
+        const current = this.getThread(input.threadId);
+        const existingQueueIndex = current.queuedMessages.findIndex(
+          (candidate) => candidate.id === queued.id,
+        );
+        const queuedMessages = current.queuedMessages.slice();
+        if (existingQueueIndex === -1) queuedMessages.push(queued);
+        else queuedMessages[existingQueueIndex] = queued;
+        this.setThread(input.threadId, {
+          ...current,
+          messages: current.messages.filter(
+            (candidate) => candidate.id !== queued.id,
+          ),
+          queuedMessages,
+          suggestionsPendingTurn: false,
+        });
+        this.pendingQueueMessageIds.delete(queued.id);
+        const previousOverride = this.queuedMessageOverrides.get(
+          input.threadId,
+        );
+        const removedIds = new Set(previousOverride?.removedIds);
+        removedIds.delete(queued.id);
+        this.queuedMessageOverrides.set(input.threadId, {
+          messages: queuedMessages,
+          removedIds,
+        });
+        this.setConnection("connected");
+        let activeRunCompletion: Promise<void> | undefined;
+        if (receipt.activeRunId) {
+          const activeRun = this.getThread(input.threadId).runs[
+            receipt.activeRunId
+          ];
+          const activeRunIsTerminal =
+            activeRun && this.isTerminalStatus(activeRun.status);
+          if (!activeRunIsTerminal) {
+            this.markRunStarted(input.threadId, receipt.activeRunId);
+          }
+          activeRunCompletion = this.resubscribeRun(
+            input.threadId,
+            receipt.activeRunId,
+          );
+        }
+        const steerOptions = sendSteerOptions(input);
+        if (steerOptions) {
+          try {
+            const steered = await this.steerQueuedMessage(
+              input.threadId,
+              queued.id,
+              requestContext,
+              steerOptions,
+            );
+            if (steered) return steered;
+          } catch {
+            this.scheduleQueuePromotion(input.threadId);
+          }
+        } else if (!receipt.activeRunId) {
+          this.scheduleQueuePromotion(input.threadId);
+        }
+        return {
+          queuedMessageId: queued.id,
+          ...(receipt.activeRunId ? { activeRunId: receipt.activeRunId } : {}),
+          completed: activeRunCompletion ?? Promise.resolve(),
+          cancel: () => this.removeQueuedMessage(input.threadId, queued.id),
+        };
       }
       this.markRunStarted(input.threadId, result.runId);
       this.submittedUserMessages.set(
@@ -3043,10 +3369,26 @@ export class AgentKitClient implements AgentKitController {
       };
     } catch (error) {
       if (this.disposed) throw error;
+      const submittedRunId = submittedRunIdFromError(error);
+      if (typeof submittedRunId === "string" && submittedRunId.length > 0) {
+        this.markRunStarted(input.threadId, submittedRunId);
+        this.submittedUserMessages.set(
+          this.runKey(input.threadId, submittedRunId),
+          message.id,
+        );
+        const completed = this.resubscribeRun(input.threadId, submittedRunId);
+        return {
+          runId: submittedRunId,
+          completed,
+          cancel: () => this.cancelRun(input.threadId, submittedRunId),
+        };
+      }
       if (
         isAgentKitRunSlotBusyError(error) &&
         expiresAt === undefined &&
-        (input.queueWhileRunning !== false || input.interruptActiveRun)
+        (input.queueWhileRunning !== false ||
+          input.interruptActiveRun ||
+          input.deliverInActiveRun)
       ) {
         try {
           let activeRunId = error.activeRunId;
@@ -3069,7 +3411,7 @@ export class AgentKitClient implements AgentKitController {
               (candidate) => candidate.id !== message.id,
             ),
           });
-          const queued = await this.queueMessage(
+          const queued = await this.queueMessageWithId(
             {
               ...input,
               onLocalSubmit: undefined,
@@ -3077,16 +3419,27 @@ export class AgentKitClient implements AgentKitController {
               queuedWhileRunActive: false,
             },
             requestContext,
+            message.id,
+            submissionPayload,
           );
+          if (queued.alreadySubmitted) {
+            return this.submittedQueueRunHandle(
+              input.threadId,
+              queued.submittedRunId,
+              queued.id,
+              requestContext,
+            );
+          }
           if (activeRunId) this.markRunStarted(input.threadId, activeRunId);
           else this.setConnection("connected");
-          if (input.interruptActiveRun) {
+          const steerOptions = sendSteerOptions(input);
+          if (steerOptions) {
             try {
               const steered = await this.steerQueuedMessage(
                 input.threadId,
                 queued.id,
                 requestContext,
-                { interruptActiveRun: true },
+                steerOptions,
               );
               if (steered) return steered;
             } catch {
@@ -3099,25 +3452,40 @@ export class AgentKitClient implements AgentKitController {
             return {
               runId: queued.id,
               completed: Promise.resolve(),
-              cancel: () =>
-                this.removeQueuedMessage(
-                  input.threadId,
-                  queued.id,
-                  requestContext,
-                ),
+              cancel: () => this.removeQueuedMessage(input.threadId, queued.id),
             };
           }
           return {
             runId: activeRunId,
             completed: this.resubscribeRun(input.threadId, activeRunId),
-            cancel: () =>
-              this.removeQueuedMessage(
-                input.threadId,
-                queued.id,
-                requestContext,
-              ),
+            cancel: () => this.removeQueuedMessage(input.threadId, queued.id),
           };
         } catch (queueError) {
+          const submittedRunId = submittedRunIdFromError(queueError);
+          if (submittedRunId) {
+            const queuedMessage: AgentQueuedMessage = {
+              id: message.id,
+              threadId: input.threadId,
+              text: input.text,
+              createdAt: message.createdAt ?? this.now(),
+              attachments: input.attachments,
+              references: input.references,
+              metadata: input.metadata,
+              options: input.options,
+              ...(input.interruptActiveRun ? { interruptActiveRun: true } : {}),
+            };
+            const userMessageId = this.markQueueMessageSubmitted(
+              input.threadId,
+              queuedMessage,
+              message,
+            );
+            return this.submittedQueueRunHandle(
+              input.threadId,
+              submittedRunId,
+              userMessageId,
+              requestContext,
+            );
+          }
           const current = this.getThread(input.threadId);
           if (
             !current.messages.some((candidate) => candidate.id === message.id)
@@ -3135,13 +3503,14 @@ export class AgentKitClient implements AgentKitController {
         errorProperty(error, "code") === "submission_expired";
       this.setThread(input.threadId, {
         ...failed,
-        messages: submissionExpired
-          ? failed.messages.filter((candidate) => candidate.id !== message.id)
-          : failed.messages.map((candidate) =>
-              candidate.id === message.id
-                ? { ...candidate, status: "error" }
-                : candidate,
-            ),
+        messages:
+          submissionExpired && !localSubmitAcknowledged
+            ? failed.messages.filter((candidate) => candidate.id !== message.id)
+            : failed.messages.map((candidate) =>
+                candidate.id === message.id
+                  ? { ...candidate, status: "error" }
+                  : candidate,
+              ),
         ...(submissionExpired
           ? {
               suggestions: currentAfterReadiness.suggestions,
@@ -3488,6 +3857,48 @@ export class AgentKitClient implements AgentKitController {
     this.assertActive();
   }
 
+  private async createSubmissionPayload(
+    input: SendMessageInput,
+    id: string,
+    expiresAt: number | undefined,
+  ): Promise<AgentSubmissionPayload> {
+    const [attachments, requestAttachments] = await Promise.all([
+      Promise.all(
+        (input.attachments ?? []).map(async (attachment) => ({
+          type: "file" as const,
+          name: attachment.name,
+          ...(attachment.mediaType ? { mediaType: attachment.mediaType } : {}),
+          fingerprint: fingerprintAgentSubmissionAttachment(attachment, "file"),
+        })),
+      ),
+      Promise.all(
+        (input.requestAttachments ?? []).map(async (attachment) => ({
+          type: "image" as const,
+          name: attachment.name,
+          ...(attachment.contentType
+            ? { contentType: attachment.contentType }
+            : {}),
+          fingerprint: fingerprintAgentSubmissionAttachment(
+            attachment,
+            "image",
+          ),
+        })),
+      ),
+    ]);
+    const metadata = submissionMetadataAtHandoff(input.metadata, expiresAt);
+    return {
+      threadId: input.threadId,
+      id,
+      text: input.text,
+      ...(attachments.length ? { attachments } : {}),
+      ...(requestAttachments.length ? { requestAttachments } : {}),
+      ...(input.references?.length ? { references: input.references } : {}),
+      ...(metadata ? { metadata } : {}),
+      ...(input.options ? { options: input.options } : {}),
+      ...(input.interruptActiveRun ? { interruptActiveRun: true } : {}),
+    };
+  }
+
   private async queueSafeRequestAttachments(
     threadId: ThreadId,
     attachments: AgentRequestAttachment[] | undefined,
@@ -3593,7 +4004,7 @@ export class AgentKitClient implements AgentKitController {
     };
     const thread = this.getThread(input.threadId);
     const queuedMessages = [...thread.queuedMessages, reservation];
-    this.queuedMessageReservationIds.add(reservation.id);
+    this.queuedMessageReservations.set(reservation.id, reservation);
     this.pendingQueueMessageIds.add(reservation.id);
     this.setThread(input.threadId, { ...thread, queuedMessages });
     const previousOverride = this.queuedMessageOverrides.get(input.threadId);
@@ -3603,20 +4014,62 @@ export class AgentKitClient implements AgentKitController {
       messages: queuedMessages,
       removedIds,
     });
-    try {
-      onLocalSubmit?.();
-    } catch (error) {
-      this.cancelQueuedMessageReservation(input.threadId, reservation.id);
-      throw error;
+    if (onLocalSubmit) {
+      this.queuedMessageReservationCallbacks.set(reservation.id, onLocalSubmit);
     }
     return reservation;
+  }
+
+  public upsertLocalMessages(
+    threadId: ThreadId,
+    messages: readonly AgentMessage[],
+  ): void {
+    this.assertActive();
+    if (messages.length === 0) return;
+    const incoming = messages.map((message, index) =>
+      parseAgentMessage(message, `messages[${index}]`),
+    );
+    const thread = this.getThread(threadId);
+    const next = [...thread.messages];
+    for (const message of incoming) {
+      const index = next.findIndex((candidate) => candidate.id === message.id);
+      if (index < 0) next.push(message);
+      else next[index] = message;
+    }
+    this.setThread(threadId, { ...thread, messages: next });
+  }
+
+  public appendLocalEvents(
+    threadId: ThreadId,
+    events: readonly AgentEvent[],
+  ): void {
+    this.assertActive();
+    if (events.length === 0) return;
+    const incoming = events.map((event, index) =>
+      parseAgentEvent(event, `events[${index}]`),
+    );
+    let next = this.getThread(threadId);
+    for (const event of incoming) {
+      if (event.threadId !== threadId) {
+        throw new AgentProtocolValidationError(
+          "event.threadId",
+          `must be ${threadId}`,
+        );
+      }
+      next = reduceAgentEvent(next, event);
+    }
+    this.setThread(threadId, next);
   }
 
   public cancelQueuedMessageReservation(
     threadId: ThreadId,
     messageId: string,
   ): void {
-    if (!this.queuedMessageReservationIds.delete(messageId)) return;
+    if (this.queuedMessageReservations.get(messageId)?.threadId !== threadId) {
+      return;
+    }
+    this.queuedMessageReservations.delete(messageId);
+    this.queuedMessageReservationCallbacks.delete(messageId);
     this.pendingQueueMessageIds.delete(messageId);
     const thread = this.getThread(threadId);
     const queuedMessages = thread.queuedMessages.filter(
@@ -3679,7 +4132,111 @@ export class AgentKitClient implements AgentKitController {
   public async queueMessage(
     input: SendMessageInput,
     context?: AgentRequestContext,
-  ): Promise<AgentQueuedMessage> {
+  ): Promise<AgentQueuedMessageSubmission> {
+    const queued = await this.queueMessageWithId(input, context);
+    if (queued.alreadySubmitted) {
+      this.submittedQueueRunHandle(
+        input.threadId,
+        queued.submittedRunId,
+        queued.id,
+        context,
+      );
+    }
+    return queued;
+  }
+
+  public async getQueuedSubmissionStatus(
+    input: { threadId: ThreadId; messageId: string },
+    context?: AgentRequestContext,
+  ): Promise<AgentQueuedSubmissionStatus | null | undefined> {
+    this.assertActive();
+    const requestContext = this.createRequestContext(context);
+    const getQueuedSubmissionStatus = this.transport.getQueuedSubmissionStatus;
+    if (!getQueuedSubmissionStatus) return undefined;
+    await this.requireCapability("messageQueue", requestContext);
+    return this.invokeRequest(requestContext, (context) =>
+      getQueuedSubmissionStatus(input, context),
+    );
+  }
+
+  private markQueueMessageSubmitted(
+    threadId: ThreadId,
+    queued: AgentQueuedMessage,
+    preferredMessage?: AgentMessage,
+  ): string {
+    const thread = this.getThread(threadId);
+    const submittedMessage = thread.messages.find((message) => {
+      const custom = metadataRecord(message.metadata?.custom);
+      return (
+        message.id === queued.id ||
+        custom?.agentNativeQueuedMessageId === queued.id
+      );
+    });
+    const message = submittedMessage ??
+      preferredMessage ?? {
+        id: queued.id,
+        role: "user" as const,
+        createdAt: queued.createdAt,
+        status: "complete" as const,
+        parts: [
+          { type: "text" as const, text: queued.text },
+          ...(queued.attachments ?? []),
+        ],
+        metadata: queued.metadata,
+      };
+    const queuedMessages = thread.queuedMessages.filter(
+      (candidate) => candidate.id !== queued.id,
+    );
+    this.setThread(threadId, {
+      ...thread,
+      messages: submittedMessage
+        ? thread.messages
+        : [...thread.messages, message],
+      queuedMessages,
+    });
+    const previousOverride = this.queuedMessageOverrides.get(threadId);
+    const removedIds = new Set(previousOverride?.removedIds);
+    removedIds.add(queued.id);
+    this.queuedMessageOverrides.set(threadId, {
+      messages: queuedMessages,
+      removedIds,
+    });
+    return message.id;
+  }
+
+  private submittedQueueRunHandle(
+    threadId: ThreadId,
+    runId: RunId,
+    queuedMessageId: string,
+    context?: AgentRequestContext,
+  ): AgentRunHandle {
+    const submittedMessage = this.getThread(threadId).messages.find(
+      (message) => {
+        const custom = metadataRecord(message.metadata?.custom);
+        return (
+          message.id === queuedMessageId ||
+          custom?.agentNativeQueuedMessageId === queuedMessageId
+        );
+      },
+    );
+    this.markRunStarted(threadId, runId);
+    this.submittedUserMessages.set(
+      this.runKey(threadId, runId),
+      submittedMessage?.id ?? queuedMessageId,
+    );
+    return {
+      runId,
+      completed: this.resubscribeRun(threadId, runId),
+      cancel: () => this.cancelRun(threadId, runId, context),
+    };
+  }
+
+  private async queueMessageWithId(
+    input: SendMessageInput,
+    context?: AgentRequestContext,
+    messageIdOverride?: string,
+    submissionPayloadOverride?: AgentSubmissionPayload,
+  ): Promise<AgentQueuedMessageSubmission> {
     this.assertActive();
     const expiresAt = submissionExpiresAt(input.metadata);
     assertSubmissionNotExpired(expiresAt);
@@ -3692,42 +4249,14 @@ export class AgentKitClient implements AgentKitController {
       await this.requireSubmissionDeadlinesCapability(requestContext);
     }
     const queueMessage = this.transport.queueMessage;
-    let reservedMessage = input.queuedMessageReservationId
-      ? threadAtSubmit.queuedMessages.find(
-          (message) => message.id === input.queuedMessageReservationId,
-        )
+    const reservation = input.queuedMessageReservationId
+      ? this.queuedMessageReservations.get(input.queuedMessageReservationId)
       : undefined;
     if (
       input.queuedMessageReservationId &&
-      (!this.queuedMessageReservationIds.has(
-        input.queuedMessageReservationId,
-      ) ||
-        !reservedMessage)
+      reservation?.threadId !== input.threadId
     ) {
       throw new TypeError("Queued message reservation is no longer available.");
-    }
-    if (reservedMessage) {
-      const preparingMessage = {
-        ...reservedMessage,
-        text: input.text,
-        attachments: input.attachments,
-        metadata: input.metadata,
-        options: input.options,
-      };
-      const thread = this.getThread(input.threadId);
-      const queuedMessages = thread.queuedMessages.map((message) =>
-        message.id === preparingMessage.id ? preparingMessage : message,
-      );
-      this.setThread(input.threadId, { ...thread, queuedMessages });
-      const override = this.queuedMessageOverrides.get(input.threadId);
-      if (override) {
-        this.queuedMessageOverrides.set(input.threadId, {
-          messages: override.messages.map((message) =>
-            message.id === preparingMessage.id ? preparingMessage : message,
-          ),
-          removedIds: override.removedIds,
-        });
-      }
     }
     const preflightToken = input.queueMessagePreflightToken;
     const preflight = preflightToken
@@ -3748,41 +4277,24 @@ export class AgentKitClient implements AgentKitController {
     // Render immediately so readiness checks and uploads do not make the send
     // feel like it was ignored. The payload is replaced with durable references
     // before it crosses the transport boundary.
-    if (input.queuedMessageReservationId) {
-      reservedMessage = this.getThread(input.threadId).queuedMessages.find(
-        (message) => message.id === input.queuedMessageReservationId,
-      );
-      if (
-        !this.queuedMessageReservationIds.has(
-          input.queuedMessageReservationId,
-        ) ||
-        !reservedMessage
-      ) {
-        throw new TypeError(
-          "Queued message reservation is no longer available.",
-        );
-      }
-    }
-    const optimisticMessage: AgentQueuedMessage = reservedMessage
-      ? {
-          ...reservedMessage,
-          text: input.text,
-          attachments: input.attachments,
-          metadata: input.metadata,
-          options: input.options,
-        }
-      : {
-          id: this.createId("queued-message"),
-          threadId: input.threadId,
-          text: input.text,
-          createdAt: this.now(),
-          attachments: input.attachments,
-          metadata: input.metadata,
-          options: input.options,
-        };
-    this.pendingQueueMessageIds.add(optimisticMessage.id);
     const localThread = this.getThread(input.threadId);
-    const optimisticQueue = reservedMessage
+    const visibleReservation = reservation
+      ? localThread.queuedMessages.find(({ id }) => id === reservation.id)
+      : undefined;
+    const optimisticMessage: AgentQueuedMessage = {
+      ...(visibleReservation ?? reservation),
+      id:
+        reservation?.id ?? messageIdOverride ?? this.createId("queued-message"),
+      threadId: input.threadId,
+      text: input.text,
+      createdAt: reservation?.createdAt ?? this.now(),
+      ...(input.attachments ? { attachments: input.attachments } : {}),
+      ...(input.references ? { references: input.references } : {}),
+      ...(input.metadata ? { metadata: input.metadata } : {}),
+      ...(input.options ? { options: input.options } : {}),
+    };
+    this.pendingQueueMessageIds.add(optimisticMessage.id);
+    const optimisticQueue = visibleReservation
       ? localThread.queuedMessages.map((message) =>
           message.id === optimisticMessage.id ? optimisticMessage : message,
         )
@@ -3798,7 +4310,19 @@ export class AgentKitClient implements AgentKitController {
       messages: optimisticQueue,
       removedIds,
     });
+    const localSubmit = reservation
+      ? this.queuedMessageReservationCallbacks.get(optimisticMessage.id)
+      : input.onLocalSubmit;
+    this.queuedMessageReservationCallbacks.delete(optimisticMessage.id);
+    this.acknowledgeLocalSubmit(localSubmit);
     try {
+      const submissionPayload =
+        submissionPayloadOverride ??
+        (await this.createSubmissionPayload(
+          input,
+          optimisticMessage.id,
+          expiresAt,
+        ));
       if (!preflightMatches) {
         await this.assertAiSetupReady(
           {
@@ -3819,7 +4343,6 @@ export class AgentKitClient implements AgentKitController {
       if (!queueMessage) {
         throw new AgentKitCapabilityError("messageQueue");
       }
-      if (!reservedMessage) input.onLocalSubmit?.();
       return await this.enqueueQueueMutation(input.threadId, async () => {
         this.assertActive();
         await this.requireCapability("messageQueue", requestContext);
@@ -3868,43 +4391,75 @@ export class AgentKitClient implements AgentKitController {
               text: input.text,
               attachments,
               ...(requestAttachments?.length ? { requestAttachments } : {}),
+              ...(input.references?.length
+                ? { references: input.references }
+                : {}),
               metadata: submissionMetadataAtHandoff(input.metadata, expiresAt),
               options: input.options,
+              submissionPayload,
+              ...(input.interruptActiveRun ? { interruptActiveRun: true } : {}),
             },
             context,
           );
         });
+        this.acknowledgeLocalSubmit(input.onSubmissionAccepted);
         this.assertActive();
-        this.queuedMessageReservationIds.delete(optimisticMessage.id);
+        this.queuedMessageReservations.delete(optimisticMessage.id);
         this.pendingQueueMessageIds.delete(optimisticMessage.id);
-        const thread = this.getThread(input.threadId);
-        const queuedMessages = thread.queuedMessages.map((message) =>
-          message.id === optimisticMessage.id ? result.message : message,
-        );
-        this.setThread(input.threadId, { ...thread, queuedMessages });
-        const queueOverride = this.queuedMessageOverrides.get(input.threadId);
-        const nextRemovedIds = new Set(queueOverride?.removedIds);
-        nextRemovedIds.delete(optimisticMessage.id);
-        nextRemovedIds.delete(result.message.id);
-        this.queuedMessageOverrides.set(input.threadId, {
-          messages: queuedMessages,
-          removedIds: nextRemovedIds,
-        });
+        if (result.alreadySubmitted) {
+          this.markQueueMessageSubmitted(input.threadId, result.message);
+        } else {
+          const thread = this.getThread(input.threadId);
+          const queuedMessages = thread.queuedMessages.map((message) =>
+            message.id === optimisticMessage.id ? result.message : message,
+          );
+          this.setThread(input.threadId, { ...thread, queuedMessages });
+          const queueOverride = this.queuedMessageOverrides.get(input.threadId);
+          const nextRemovedIds = new Set(queueOverride?.removedIds);
+          nextRemovedIds.delete(optimisticMessage.id);
+          nextRemovedIds.delete(result.message.id);
+          this.queuedMessageOverrides.set(input.threadId, {
+            messages: queuedMessages,
+            removedIds: nextRemovedIds,
+          });
+        }
         const updatedThread = this.getThread(input.threadId);
         const runStartedDuringWrite = Object.keys(updatedThread.runs).some(
           (runId) => !runIdsBeforeWrite.has(runId),
         );
         if (
+          !result.alreadySubmitted &&
           !hasActiveAgentRuns(updatedThread) &&
           (runWasActive || runStartedDuringWrite)
         ) {
           this.scheduleQueuePromotion(input.threadId);
         }
-        return result.message;
+        return result.alreadySubmitted
+          ? {
+              ...result.message,
+              alreadySubmitted: true,
+              submittedRunId: result.submittedRunId,
+            }
+          : result.message;
       });
     } catch (error) {
-      this.queuedMessageReservationIds.delete(optimisticMessage.id);
+      this.queuedMessageReservations.delete(optimisticMessage.id);
+      this.queuedMessageReservationCallbacks.delete(optimisticMessage.id);
       this.pendingQueueMessageIds.delete(optimisticMessage.id);
+      const submittedRunId = submittedRunIdFromError(error);
+      if (submittedRunId) {
+        this.acknowledgeLocalSubmit(input.onSubmissionAccepted);
+        const submittedMessage =
+          this.getThread(input.threadId).queuedMessages.find(
+            (message) => message.id === optimisticMessage.id,
+          ) ?? optimisticMessage;
+        this.markQueueMessageSubmitted(input.threadId, submittedMessage);
+        return {
+          ...submittedMessage,
+          alreadySubmitted: true,
+          submittedRunId,
+        };
+      }
       const thread = this.getThread(input.threadId);
       const queuedMessages = thread.queuedMessages.filter(
         (message) => message.id !== optimisticMessage.id,
@@ -4057,6 +4612,90 @@ export class AgentKitClient implements AgentKitController {
     return typeof this.transport.moveQueuedMessageToTop === "function";
   }
 
+  public supportsQueuedMessageOrdering(): boolean {
+    return typeof this.transport.reorderQueuedMessages === "function";
+  }
+
+  public async reorderQueuedMessages(
+    threadId: ThreadId,
+    messageIds: readonly string[],
+    context?: AgentRequestContext,
+  ): Promise<void> {
+    this.assertActive();
+    const requestContext = this.createRequestContext(context);
+    await this.requireCapability("messageQueue", requestContext);
+    const reorderQueuedMessages = this.transport.reorderQueuedMessages;
+    if (!reorderQueuedMessages) {
+      throw new AgentKitOperationError("queue reordering");
+    }
+    return this.enqueueQueueMutation(threadId, async () => {
+      this.assertActive();
+      const previous = this.getThread(threadId);
+      const byId = new Map(
+        previous.queuedMessages.map((message) => [message.id, message]),
+      );
+      const queuedMessages = messageIds.flatMap((id) => {
+        const message = byId.get(id);
+        return message ? [message] : [];
+      });
+      if (
+        messageIds.length !== byId.size ||
+        new Set(messageIds).size !== messageIds.length ||
+        queuedMessages.length !== messageIds.length
+      ) {
+        throw new AgentKitQueueOrderStaleError(threadId);
+      }
+      if (
+        messageIds.every(
+          (id, index) => previous.queuedMessages[index]?.id === id,
+        )
+      ) {
+        return;
+      }
+
+      const previousOverride = this.queuedMessageOverrides.get(threadId);
+      this.setThread(threadId, { ...previous, queuedMessages });
+      this.queuedMessageOverrides.set(threadId, {
+        messages: queuedMessages,
+        removedIds: new Set(previousOverride?.removedIds),
+      });
+
+      try {
+        await this.invokeRequest(requestContext, (request) =>
+          reorderQueuedMessages({ threadId, messageIds }, request),
+        );
+        this.assertActive();
+      } catch (error) {
+        if (this.disposed) throw error;
+        // Put the queue back in its previous order; messages that arrived or
+        // left while the request was in flight keep their current state.
+        const current = this.getThread(threadId);
+        const previousOrder = new Map(
+          previous.queuedMessages.map((message, index) => [message.id, index]),
+        );
+        const restoredQueue = current.queuedMessages
+          .map((message, index) => ({ message, index }))
+          .sort((left, right) => {
+            const leftIndex = previousOrder.get(left.message.id);
+            const rightIndex = previousOrder.get(right.message.id);
+            if (leftIndex === undefined) {
+              return rightIndex === undefined ? left.index - right.index : 1;
+            }
+            if (rightIndex === undefined) return -1;
+            return leftIndex - rightIndex;
+          })
+          .map(({ message }) => message);
+        this.setThread(threadId, { ...current, queuedMessages: restoredQueue });
+        if (previousOverride) {
+          this.queuedMessageOverrides.set(threadId, previousOverride);
+        } else {
+          this.queuedMessageOverrides.delete(threadId);
+        }
+        throw error;
+      }
+    });
+  }
+
   public async moveQueuedMessageToTop(
     threadId: ThreadId,
     messageId: string,
@@ -4139,7 +4778,7 @@ export class AgentKitClient implements AgentKitController {
     threadId: ThreadId,
     messageId: string,
     context?: AgentRequestContext,
-    options?: { interruptActiveRun?: boolean },
+    options?: AgentKitSteerQueuedMessageOptions,
   ): Promise<AgentRunHandle | void> {
     const steeringKey = JSON.stringify([threadId, messageId]);
     const existing = this.queueSteerings.get(steeringKey);
@@ -4183,7 +4822,7 @@ export class AgentKitClient implements AgentKitController {
     threadId: ThreadId,
     messageId: string,
     context?: AgentRequestContext,
-    options?: { interruptActiveRun?: boolean },
+    options?: AgentKitSteerQueuedMessageOptions,
   ): Promise<AgentRunHandle | void> {
     this.assertActive();
     const requestContext = this.createRequestContext(context);
@@ -4218,19 +4857,34 @@ export class AgentKitClient implements AgentKitController {
       const previousError = this.snapshot.error;
       this.setConnection("connecting");
       try {
-        const result = await this.invokeRequest(requestContext, (context) =>
-          steerQueuedMessage(
-            {
-              threadId,
-              messageId,
-              ...(options?.interruptActiveRun
-                ? { interruptActiveRun: true }
-                : {}),
-            },
-            context,
-          ),
-        );
+        let result: Awaited<ReturnType<typeof steerQueuedMessage>>;
+        try {
+          result = await this.invokeRequest(requestContext, (context) =>
+            steerQueuedMessage(
+              {
+                threadId,
+                messageId,
+                ...(options?.interruptActiveRun
+                  ? { interruptActiveRun: true }
+                  : {}),
+                ...(options?.deliverInActiveRun
+                  ? { deliverInActiveRun: true }
+                  : {}),
+              },
+              context,
+            ),
+          );
+        } catch (error) {
+          const submittedRunId = submittedRunIdFromError(error);
+          if (!submittedRunId) throw error;
+          result = { runId: submittedRunId, alreadySubmitted: true };
+        }
         this.assertActive();
+        if (result && "delivery" in result) {
+          this.setQueuedMessageDelivery(threadId, messageId, result.delivery);
+          this.patch({ connection: previousConnection, error: previousError });
+          return;
+        }
         if (result && "alreadyRemoved" in result) {
           this.removeQueuedMessageFromState(threadId, messageId);
           await this.loadThread(threadId, requestContext);
@@ -4323,6 +4977,27 @@ export class AgentKitClient implements AgentKitController {
     });
   }
 
+  private setQueuedMessageDelivery(
+    threadId: ThreadId,
+    messageId: string,
+    delivery: AgentQueuedMessageDelivery,
+  ): void {
+    const current = this.getThread(threadId);
+    const queuedMessages = current.queuedMessages.map((candidate) =>
+      candidate.id === messageId ? { ...candidate, delivery } : candidate,
+    );
+    this.setThread(threadId, { ...current, queuedMessages });
+    const override = this.queuedMessageOverrides.get(threadId);
+    if (override) {
+      this.queuedMessageOverrides.set(threadId, {
+        ...override,
+        messages: override.messages.map((candidate) =>
+          candidate.id === messageId ? { ...candidate, delivery } : candidate,
+        ),
+      });
+    }
+  }
+
   private removeQueuedMessageFromState(
     threadId: ThreadId,
     messageId: string,
@@ -4352,15 +5027,27 @@ export class AgentKitClient implements AgentKitController {
       this.transport.cancelRun({ threadId, runId }, context),
     );
     this.assertActive();
-    const status = this.getThread(threadId).runs[runId]?.status;
-    if (status && this.isTerminalStatus(status)) return;
-    this.markRunCancelled(threadId, runId);
     const key = this.runKey(threadId, runId);
+    const run = this.findRun(threadId, runId);
+    if (run && this.isTerminalStatus(run.status)) {
+      await this.consumers.get(key)?.catch(() => undefined);
+      return;
+    }
+    this.markRunCancelled(threadId, runId);
     const hasOtherConsumers = [...this.consumers.keys()].some(
       (candidate) => candidate !== key,
     );
     this.stopConsumer(threadId, runId, "cancelled");
     if (!hasOtherConsumers) this.setConnection("connected");
+    const persistenceError =
+      await this.persistThreadSnapshotToTransport(threadId);
+    if (
+      persistenceError &&
+      !this.disposed &&
+      !isExpectedThreadSnapshotDeferral(persistenceError.error)
+    ) {
+      this.fail(persistenceError.error, "thread_snapshot_persist_failed");
+    }
   }
 
   public async submitFeedback(
@@ -4401,6 +5088,7 @@ export class AgentKitClient implements AgentKitController {
     context?: AgentRequestContext,
   ): Promise<AgentThread> {
     this.assertActive();
+    const input = parseForkThreadInput({ threadId, fromMessageId, ...options });
     const requestContext = this.createRequestContext(context);
     await this.requireCapability("threadForking", requestContext);
     const forkThread = this.transport.forkThread;
@@ -4408,14 +5096,7 @@ export class AgentKitClient implements AgentKitController {
       throw new AgentKitCapabilityError("threadForking");
     }
     const forked = await this.invokeRequest(requestContext, (context) =>
-      forkThread(
-        {
-          threadId,
-          fromMessageId,
-          ...options,
-        },
-        context,
-      ),
+      forkThread(input, context),
     );
     this.assertActive();
     const current = this.getThread(forked.id);
@@ -4479,7 +5160,8 @@ export class AgentKitClient implements AgentKitController {
     this.queuePromotionRetryAttempts.clear();
     this.queuePromotionTerminalExpedites.clear();
     this.pendingQueueMessageIds.clear();
-    this.queuedMessageReservationIds.clear();
+    this.queuedMessageReservations.clear();
+    this.queuedMessageReservationCallbacks.clear();
     this.queuePromotionAfterReconciliation.clear();
     this.terminalRunCatchUps.clear();
     for (const controller of this.consumerAbortControllers.values()) {
@@ -4594,7 +5276,7 @@ export class AgentKitClient implements AgentKitController {
       updatedAt,
       messages: snapshotMessages,
       queuedMessages: thread.queuedMessages.filter(
-        (message) => !this.queuedMessageReservationIds.has(message.id),
+        (message) => !this.queuedMessageReservations.has(message.id),
       ),
       events: thread.events,
       runs: Object.values(thread.runs).map((run) => ({
@@ -4656,12 +5338,7 @@ export class AgentKitClient implements AgentKitController {
                 "must match the subscribed thread",
               );
             }
-            if (event.runId !== runId) {
-              throw new AgentProtocolValidationError(
-                "event.runId",
-                "must match the subscribed run",
-              );
-            }
+            if (event.runId !== runId) continue;
             this.applyEvent(event);
             if (
               event.type === "approval.requested" ||
@@ -4894,7 +5571,20 @@ export class AgentKitClient implements AgentKitController {
       !hasActiveAgentRuns(terminalThread);
     if (queuedWorkKnown) this.scheduleQueuePromotion(threadId, true);
     const persistenceError = await snapshotPersistence;
-    if (completed) {
+    // A failed or cancelled run may still have taken a steering row; the snapshot says which, so
+    // read it before those rows are settled below.
+    const steeringRowsPending = terminalThread.queuedMessages.some(
+      (message) => message.delivery === "steering",
+    );
+    // Steering rows are settled against the transcript, so a failed or cancelled run settles them
+    // only once that transcript is known to be current.
+    let transcriptCurrent =
+      completed ||
+      Boolean(options.projectionAlreadyCaughtUp) ||
+      !(this.transport.getThreadSnapshot || this.transport.getThread);
+    if (completed || steeringRowsPending) {
+      // A load already in flight is not awaited (it can be waiting on this run); a failed or
+      // cancelled run then leaves its steering rows unsettled.
       const shouldRefreshProjection =
         !options.projectionAlreadyCaughtUp &&
         !this.threadLoads.has(threadId) &&
@@ -4906,13 +5596,73 @@ export class AgentKitClient implements AgentKitController {
             this.createRequestContext(),
             true,
           );
+          transcriptCurrent = true;
         } catch (error) {
           // History hydration reports its own failure; it cannot undo a terminal run.
           if (this.disposed) throw error;
         }
       }
-      if (!queuedWorkKnown && !hasActiveAgentRuns(this.getThread(threadId))) {
+      if (
+        completed &&
+        !queuedWorkKnown &&
+        !hasActiveAgentRuns(this.getThread(threadId))
+      ) {
         this.scheduleQueuePromotion(threadId, true);
+      }
+    }
+    // The post-run refresh merges the optimistic queue override over the snapshot it just read, so a
+    // delivered steering row can be restored after the reconcile above. Pruning here - once the refresh
+    // and the promotion schedule have run - is what actually leaves the server's queue in charge
+    // (pruning before the refresh still left the row on screen in 2 of 3 runs).
+    // The queue the UI renders is the thread's own list; pruning the override alone left the row on
+    // screen (3 of 3 served runs on 8bdea975f2), so the delivered steering rows are dropped from the
+    // thread state too. With no run active a steering row cannot be pending - a waiting row carries
+    // after_reply - so this can only remove rows the server has already delivered.
+    const settledThread = this.getThread(threadId);
+    // A steering row the run never put in the transcript was not taken by the run, whether it completed,
+    // failed or was cancelled. It is kept as after_reply so it stays available to send as the next turn.
+    const untaken = (message: AgentQueuedMessage) =>
+      message.delivery === "steering" &&
+      !settledThread.messages.some(
+        (candidate) =>
+          candidate.id === message.id ||
+          metadataRecord(candidate.metadata?.custom)
+            ?.agentNativeQueuedMessageId === message.id,
+      );
+    const settleRow = (message: AgentQueuedMessage): AgentQueuedMessage =>
+      untaken(message) ? { ...message, delivery: "after_reply" } : message;
+    const rowsChanged = <T>(before: T[], after: T[]) =>
+      after.length !== before.length ||
+      after.some((row, i) => row !== before[i]);
+    if (transcriptCurrent && !hasActiveAgentRuns(settledThread)) {
+      const keptQueued = settledThread.queuedMessages
+        .map(settleRow)
+        .filter((message) => message.delivery !== "steering");
+      if (rowsChanged(settledThread.queuedMessages, keptQueued)) {
+        this.setThread(threadId, {
+          ...settledThread,
+          queuedMessages: keptQueued,
+        });
+      }
+    }
+    const queueOverride = this.queuedMessageOverrides.get(threadId);
+    if (
+      transcriptCurrent &&
+      queueOverride &&
+      !hasActiveAgentRuns(settledThread)
+    ) {
+      const remaining = queueOverride.messages
+        .map(settleRow)
+        .filter((message) => message.delivery !== "steering");
+      if (rowsChanged(queueOverride.messages, remaining)) {
+        if (remaining.length === 0 && queueOverride.removedIds.size === 0) {
+          this.queuedMessageOverrides.delete(threadId);
+        } else {
+          this.queuedMessageOverrides.set(threadId, {
+            ...queueOverride,
+            messages: remaining,
+          });
+        }
       }
     }
     if (
@@ -5035,6 +5785,15 @@ export class AgentKitClient implements AgentKitController {
       (run): run is TerminalRunState =>
         this.isTerminalStatus(run.status) && !pendingCatchUpRunIds.has(run.id),
     );
+    const runAssociatedMessageIds = new Set(
+      runs
+        .flatMap((run) =>
+          this.isTerminalStatus(run.status)
+            ? [run.activeMessageId]
+            : [run.activeMessageId, run.inheritedMessageId],
+        )
+        .filter((messageId): messageId is string => messageId !== undefined),
+    );
     // A snapshot lists a request with the status it had when it was written, so
     // every load re-retires what the live event order already retired.
     const settled = retireSupersededConnectionRequests(
@@ -5083,7 +5842,9 @@ export class AgentKitClient implements AgentKitController {
     return {
       ...settled,
       messages: settled.messages.map((message) =>
-        message.role === "assistant" && message.status === "streaming"
+        message.role === "assistant" &&
+        message.status === "streaming" &&
+        !runAssociatedMessageIds.has(message.id)
           ? { ...message, status: settledMessageStatus }
           : message,
       ),
@@ -5242,6 +6003,9 @@ export class AgentKitClient implements AgentKitController {
           completedAt: authoritativeRun.completedAt ?? currentRun.completedAt,
           activeMessageId:
             authoritativeRun.activeMessageId ?? currentRun.activeMessageId,
+          inheritedMessageId:
+            authoritativeRun.inheritedMessageId ??
+            currentRun.inheritedMessageId,
           usage: authoritativeRun.usage ?? currentRun.usage,
         },
       },
@@ -5304,7 +6068,9 @@ export class AgentKitClient implements AgentKitController {
     catchUp: TerminalRunCatchUp,
   ): { event: AgentEvent; sourceMessageId?: string } {
     const sourceMessageId =
-      event.type === "message.created" || event.type === "message.completed"
+      event.type === "message.created" ||
+      event.type === "message.completed" ||
+      event.type === "message.replaced"
         ? event.message.id
         : event.type === "message.delta" || event.type === "reasoning.delta"
           ? event.messageId
@@ -5351,6 +6117,7 @@ export class AgentKitClient implements AgentKitController {
     switch (event.type) {
       case "message.created":
       case "message.completed":
+      case "message.replaced":
         return { ...event, message: { ...event.message, id: messageId } };
       case "message.delta":
       case "reasoning.delta":
@@ -5472,6 +6239,9 @@ export class AgentKitClient implements AgentKitController {
           ...(eventRun.activeMessageId === undefined
             ? {}
             : { activeMessageId: eventRun.activeMessageId }),
+          ...(eventRun.inheritedMessageId === undefined
+            ? {}
+            : { inheritedMessageId: eventRun.inheritedMessageId }),
           ...(eventRun.usage === undefined ? {} : { usage: eventRun.usage }),
           ...(eventRun.error === undefined ? {} : { error: eventRun.error }),
         };
@@ -5574,7 +6344,7 @@ export class AgentKitClient implements AgentKitController {
         ? latestUser?.id
         : hydrated.suggestionsUserMessageId;
     return this.settleTerminalThread(
-      projected,
+      reconcileFoldedAssistantClaims(projected),
       snapshot,
       this.terminalRunCatchUpIds(snapshot.id),
       this.terminalRunCatchUpFailureIds(snapshot.id),
@@ -5733,19 +6503,20 @@ export class AgentKitClient implements AgentKitController {
     ).filter(
       (runId) => !this.isTerminalStatus(runs[runId]?.status ?? "running"),
     );
+    const mergedMessages =
+      reconciliation &&
+      (preserveLiveMessages || messagesChanged || hasMessageIdRemap)
+        ? reconciliation.messages
+        : loaded.messages.length > 0 || current.messages.length === 0
+          ? loaded.messages
+          : current.messages;
     return {
       ...loaded,
       thread:
         current.thread === baseline.thread ? loaded.thread : current.thread,
       // A snapshot can trail accepted events even when no event arrives
       // during this load.
-      messages:
-        reconciliation &&
-        (preserveLiveMessages || messagesChanged || hasMessageIdRemap)
-          ? reconciliation.messages
-          : loaded.messages.length > 0 || current.messages.length === 0
-            ? loaded.messages
-            : current.messages,
+      messages: mergedMessages,
       queuedMessages:
         current.queuedMessages === baseline.queuedMessages &&
         !snapshotIncludes("queuedMessages")
@@ -5754,6 +6525,8 @@ export class AgentKitClient implements AgentKitController {
               baseline.queuedMessages,
               loaded.queuedMessages,
               live.queuedMessages,
+              !hasActiveAgentRuns(loaded),
+              mergedMessages,
             ),
       runs,
       activeRunIds,
@@ -5894,6 +6667,24 @@ export class AgentKitClient implements AgentKitController {
     const loadedMessages = new Map(
       loaded.messages.map((message) => [message.id, message]),
     );
+    const completedRunMessageIds = new Set(
+      Object.values(thread.runs)
+        .filter((run) => this.isTerminalStatus(run.status))
+        .map((run) => run.activeMessageId)
+        .filter((messageId): messageId is string => messageId !== undefined),
+    );
+    if (
+      thread.messages.some((message) => {
+        const durable = loadedMessages.get(message.id);
+        return (
+          completedRunMessageIds.has(message.id) &&
+          message.status !== "streaming" &&
+          (!durable || durable.status === "streaming")
+        );
+      })
+    ) {
+      return true;
+    }
     return thread.events.some((event) => {
       if (event.type !== "message.completed") return false;
       const currentMessage = thread.messages.find(
@@ -5937,15 +6728,58 @@ export class AgentKitClient implements AgentKitController {
           ? incoming
           : current;
     const lastSequence = Math.max(current.lastSequence, incoming.lastSequence);
-    return preferred.lastSequence === lastSequence
-      ? preferred
-      : { ...preferred, lastSequence };
+    const fallback = preferred === current ? incoming : current;
+    const activeMessageId =
+      preferred.activeMessageId ?? fallback.activeMessageId;
+    const inheritedMessageId = [
+      preferred.inheritedMessageId,
+      fallback.inheritedMessageId,
+    ].find(
+      (messageId) =>
+        messageId !== undefined &&
+        (activeMessageId === undefined || activeMessageId === messageId),
+    );
+    return {
+      ...preferred,
+      lastSequence,
+      startedAt: preferred.startedAt ?? fallback.startedAt,
+      completedAt: preferred.completedAt ?? fallback.completedAt,
+      activeMessageId,
+      inheritedMessageId,
+    };
+  }
+
+  /**
+   * With no run active, a steering row the server no longer lists was taken by its run when the transcript
+   * shows it; it is dropped. A row the transcript does not show was never taken, so it waits as after_reply
+   * for the promotion that is settling to send it as the next turn.
+   */
+  private settleUndeliveredSteeringRows(
+    rows: AgentQueuedMessage[],
+    durableIds: ReadonlySet<string>,
+    transcript: readonly AgentMessage[],
+  ): AgentQueuedMessage[] {
+    const transcriptIds = new Set<unknown>(
+      transcript.flatMap((message) => [
+        message.id,
+        metadataRecord(message.metadata?.custom)?.agentNativeQueuedMessageId,
+      ]),
+    );
+    return rows.flatMap((message) => {
+      if (message.delivery !== "steering" || durableIds.has(message.id)) {
+        return [message];
+      }
+      if (transcriptIds.has(message.id)) return [];
+      return [{ ...message, delivery: "after_reply" as const }];
+    });
   }
 
   private mergeQueuedMessages(
     baseline: AgentQueuedMessage[],
     loaded: AgentQueuedMessage[],
     current: AgentQueuedMessage[],
+    settleDeliveredSteering = false,
+    transcript: AgentMessage[] = [],
   ): AgentQueuedMessage[] {
     const currentIds = new Set(current.map((message) => message.id));
     const removedIds = new Set(
@@ -5953,9 +6787,16 @@ export class AgentKitClient implements AgentKitController {
         .filter((message) => !currentIds.has(message.id))
         .map((message) => message.id),
     );
+    // A "Send now" row is delivered into its run and the server drops it. With no run active, a local
+    // steering row the server no longer lists is that delivered row, and unioning it back is what kept
+    // it on screen as a stuck "Send now" until a reload. Rows the server still
+    // lists, and rows waiting for after_reply, keep the union's behaviour.
+    const durableIds = new Set(loaded.map((message) => message.id));
     return this.mergeItemsById(
       loaded.filter((message) => !removedIds.has(message.id)),
-      current,
+      settleDeliveredSteering
+        ? this.settleUndeliveredSteeringRows(current, durableIds, transcript)
+        : current,
     );
   }
 
@@ -6079,6 +6920,7 @@ export class AgentKitClient implements AgentKitController {
       switch (event.type) {
         case "message.created":
         case "message.completed":
+        case "message.replaced":
           return {
             ...event,
             message: {
@@ -6323,6 +7165,7 @@ export class AgentKitClient implements AgentKitController {
   private markRunStarted(threadId: ThreadId, runId: RunId): void {
     const thread = this.getThread(threadId);
     const run = thread.runs[runId] ?? this.runState(runId);
+    if (this.isTerminalStatus(run.status)) return;
     const activeRunIds = Array.from(new Set([...thread.activeRunIds, runId]));
     this.setThread(threadId, {
       ...thread,
@@ -6371,6 +7214,7 @@ export class AgentKitClient implements AgentKitController {
       usage: run?.usage,
       error: run?.error,
       activeMessageId: run?.activeMessageId,
+      inheritedMessageId: run?.inheritedMessageId,
     };
   }
 
@@ -6387,6 +7231,10 @@ export class AgentKitClient implements AgentKitController {
     status: AgentRunSnapshot["status"],
   ): status is "completed" | "failed" | "cancelled" {
     return ["completed", "failed", "cancelled"].includes(status);
+  }
+
+  private findRun(threadId: ThreadId, runId: RunId): AgentRunState | undefined {
+    return this.getThread(threadId).runs[runId];
   }
 
   private scheduleQueuePromotion(threadId: ThreadId, expedite = false): void {
@@ -6424,7 +7272,12 @@ export class AgentKitClient implements AgentKitController {
     }
     this.queuePromotions.add(threadId);
     let retryAfterBusy = false;
-    void this.steerQueuedMessage(threadId, queued.id)
+    // A queued row is promoted by handing it to a running turn - but when no run is active there is no
+    // turn to hand it to, and steering alone leaves it queued forever (the row stayed
+    // pending after its run ended and the message never reached the transcript). With the thread idle the
+    // row is sent as the next turn instead, which is what "it sends when the run ends" means to a person.
+    const promotion = this.steerQueuedMessage(threadId, queued.id);
+    void promotion
       .then(() => {
         this.queuePromotionRetryAttempts.delete(threadId);
       })
@@ -6453,10 +7306,38 @@ export class AgentKitClient implements AgentKitController {
           return;
         }
         this.queuePromotionRetryAttempts.delete(threadId);
-        // The transport retains the queue item and reports the failure.
+        // A refused steer leaves the row queued with no turn to join. Marking it "after this reply" hands it
+        // to the settle step below, which sends it as the next turn once the thread is idle.
+        if (
+          !this.disposed &&
+          this.getThread(threadId).queuedMessages.some(
+            (message) => message.id === queued.id,
+          )
+        ) {
+          this.setQueuedMessageDelivery(threadId, queued.id, "after_reply");
+        }
       })
       .finally(() => {
         this.queuePromotions.delete(threadId);
+        // A steer that found no live run only marks the row "after this reply"; if that reply has
+        // already ended nothing will ever send it, so the row stays queued forever.
+        // This runs once the promotion has settled, when the run projection is reconciled, and sends
+        // such a row as the next turn.
+        const settledThread = this.getThread(threadId);
+        const settledRow = settledThread.queuedMessages.find(
+          (message) => message.id === queued.id,
+        );
+        if (
+          !this.disposed &&
+          settledRow?.delivery === "after_reply" &&
+          !this.pendingQueueMessageIds.has(queued.id)
+        ) {
+          // The run projection can still read active for a moment after the reply is over, so the idle
+          // check is made on a short bounded wait instead of once, at the settle.
+          void this.sendAfterReplyRowWhenIdle(threadId, queued.id).catch(() => {
+            // The transport keeps the row; the retry path above owns the message.
+          });
+        }
         const terminalExpedite =
           this.queuePromotionTerminalExpedites.delete(threadId);
         if (
@@ -6469,6 +7350,118 @@ export class AgentKitClient implements AgentKitController {
           this.scheduleQueuePromotion(threadId, true);
         }
       });
+  }
+
+  /**
+   * Sends a queued row as the thread's next turn. Used when nothing is running: steering needs a live run,
+   * and without this the row waits for a turn that never starts. The row leaves the queue first so the send
+   * cannot also be promoted a second time.
+   */
+  private async sendQueuedMessageAsTurn(
+    threadId: ThreadId,
+    queued: AgentQueuedMessage,
+  ): Promise<void> {
+    try {
+      await this.removeQueuedMessage(threadId, queued.id);
+    } catch (error) {
+      // A transport that steers but cannot remove still has to deliver the row; dropping it from the
+      // local queue keeps it from being promoted twice once the turn starts.
+      if (!(error instanceof AgentKitCapabilityError)) throw error;
+      this.removeQueuedMessageFromState(threadId, queued.id);
+    }
+    const input: SendMessageInput = {
+      threadId,
+      text: queued.text,
+      ...(queued.attachments?.length
+        ? { attachments: queued.attachments }
+        : {}),
+      ...(queued.requestAttachments?.length
+        ? { requestAttachments: queued.requestAttachments }
+        : {}),
+      ...(queued.references?.length ? { references: queued.references } : {}),
+      ...(queued.options ? { options: queued.options } : {}),
+      ...(queued.metadata ? { metadata: queued.metadata } : {}),
+      queueWhileRunning: false,
+    };
+    const messageIdsBeforeSend = new Set(
+      this.getThread(threadId).messages.map((message) => message.id),
+    );
+    const retryKey = `${threadId}\u0000${queued.text}`;
+    try {
+      await this.sendMessage(input);
+      this.promotionRetries.delete(retryKey);
+    } catch (error) {
+      // The row was removed before the send; a refusal before any transcript
+      // message exists must not lose the user's text and attachments. Once
+      // sendMessage has kept the text as an errored transcript entry, queueing
+      // it again would send it twice.
+      const retainedAsError = this.getThread(threadId).messages.some(
+        (message) =>
+          !messageIdsBeforeSend.has(message.id) &&
+          message.role === "user" &&
+          message.status === "error",
+      );
+      if (!this.disposed && !retainedAsError) {
+        const requeued = await this.queueMessage({
+          ...input,
+          queueWhileRunning: true,
+        }).then(
+          () => true,
+          () => false,
+        );
+        if (requeued) {
+          // The thread is idle, so nothing else would deliver the restored row. One automatic retry:
+          // a failure that persists leaves the row queued for the user instead of looping.
+          if (!this.promotionRetries.has(retryKey)) {
+            this.promotionRetries.add(retryKey);
+            this.scheduleQueuePromotionIfIdle(threadId);
+          }
+        } else {
+          // Requeueing failed too: keep the row, and tell the override the
+          // row is wanted again, or the next snapshot filters it out as removed.
+          const thread = this.getThread(threadId);
+          if (!thread.queuedMessages.some((m) => m.id === queued.id)) {
+            const queuedMessages = [...thread.queuedMessages, queued];
+            this.setThread(threadId, { ...thread, queuedMessages });
+            const previous = this.queuedMessageOverrides.get(threadId);
+            const removedIds = new Set(previous?.removedIds);
+            removedIds.delete(queued.id);
+            this.queuedMessageOverrides.set(threadId, {
+              messages: queuedMessages,
+              removedIds,
+            });
+          }
+        }
+      }
+      throw error;
+    }
+  }
+
+  /**
+   * Sends a row that the transport answered "after this reply" as the next turn, once the thread is idle.
+   * That answer means nothing will deliver it by itself - the reply it waited for is over - and without this
+   * the row stayed on "Send now" with its text never reaching the transcript.
+   */
+  private async sendAfterReplyRowWhenIdle(
+    threadId: ThreadId,
+    messageId: string,
+  ): Promise<void> {
+    for (const delay of [400, 800, 1_500, 3_000, 5_000, 5_000]) {
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      if (this.disposed) return;
+      const thread = this.getThread(threadId);
+      const row = thread.queuedMessages.find(
+        (message) => message.id === messageId,
+      );
+      if (!row) return;
+      if (
+        hasActiveAgentRuns(thread) ||
+        this.pendingQueueMessageIds.has(messageId)
+      )
+        continue;
+      await this.sendQueuedMessageAsTurn(threadId, row);
+      return;
+    }
   }
 
   private scheduleQueuePromotionIfIdle(threadId: ThreadId): void {
@@ -6558,6 +7551,17 @@ export class AgentKitClient implements AgentKitController {
       ? this.preserveTerminalRunDuringCatchUp(reconciled, catchUp)
       : reconciled;
     this.setThread(appliedEvent.threadId, next);
+    // A message sent into a run leaves the queue as it enters the transcript.
+    if (
+      appliedEvent.type === "message.created" &&
+      appliedEvent.message.role === "user" &&
+      next.queuedMessages.some(({ id }) => id === appliedEvent.message.id)
+    ) {
+      this.removeQueuedMessageFromState(
+        appliedEvent.threadId,
+        appliedEvent.message.id,
+      );
+    }
   }
 
   private reconcileSubmittedUserMessage(
@@ -6567,7 +7571,10 @@ export class AgentKitClient implements AgentKitController {
     if (
       (event.type !== "message.created" &&
         event.type !== "message.completed") ||
-      event.message.role !== "user"
+      event.message.role !== "user" ||
+      // A queued message sent into the run is its own message, even when it
+      // repeats the prompt word for word.
+      thread.queuedMessages.some(({ id }) => id === event.message.id)
     ) {
       return thread;
     }
@@ -6644,6 +7651,14 @@ export class AgentKitClient implements AgentKitController {
 
   private report(error: unknown, code: string): void {
     this.onError?.(toError(error, code));
+  }
+
+  private acknowledgeLocalSubmit(callback?: () => void): void {
+    try {
+      callback?.();
+    } catch (error) {
+      this.report(error, "local_submit_ack_failed");
+    }
   }
 
   private reportIntegrity(report: AgentStreamIntegrityReport): void {

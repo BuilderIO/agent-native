@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   WORKSPACE_CONNECTION_PROVIDERS,
+  getWorkspaceConnectionOAuth,
   getWorkspaceConnectionProvider,
   isWorkspaceConnectionProviderId,
   listWorkspaceConnectionProviders,
@@ -17,6 +18,7 @@ describe("workspace connection provider catalog", () => {
       WORKSPACE_CONNECTION_PROVIDERS.map((provider) => provider.id),
     ).toEqual([
       "slack",
+      "zoom",
       "github",
       "figma",
       "notion",
@@ -38,6 +40,20 @@ describe("workspace connection provider catalog", () => {
       "anthropic-managed-agents",
       "generic",
     ]);
+  });
+
+  it("offers personal consent alongside the existing Slack credential setup", () => {
+    const slack = getWorkspaceConnectionProvider("slack");
+    expect(slack?.oauth).toBeUndefined();
+    expect(slack?.credentialKeys).toContainEqual(
+      expect.objectContaining({ key: "SLACK_BOT_TOKEN", required: true }),
+    );
+    expect(getWorkspaceConnectionOAuth(slack)?.provider).toBe("slack");
+    expect(
+      getWorkspaceConnectionOAuth(getWorkspaceConnectionProvider("zoom"))
+        ?.provider,
+    ).toBe("zoom");
+    expect(getWorkspaceConnectionOAuth(undefined)).toBeUndefined();
   });
 
   it("publishes least-privilege OAuth metadata for creative context providers", () => {
@@ -107,10 +123,7 @@ describe("workspace connection provider catalog", () => {
     expect(getWorkspaceConnectionProvider("hubspot")?.oauth).toMatchObject({
       provider: "hubspot",
       tokenUrl: "https://api.hubapi.com/oauth/v3/token",
-      scopes: expect.arrayContaining([
-        "crm.objects.contacts.read",
-        "crm.objects.deals.read",
-      ]),
+      scopes: [],
     });
     expect(getWorkspaceConnectionProvider("salesforce")?.oauth).toMatchObject({
       provider: "salesforce",
@@ -156,7 +169,12 @@ describe("workspace connection provider catalog", () => {
         (provider) => provider.id,
       ),
     ).toContain("sigma");
-    expect(getWorkspaceConnectionProvider("sigma")?.oauth).toBeUndefined();
+    expect(getWorkspaceConnectionProvider("sigma")?.oauth).toMatchObject({
+      provider: "sigma",
+      authorizationUrl: "https://aws-api.sigmacomputing.com/mcp/authorize",
+      tokenUrl: "https://aws-api.sigmacomputing.com/mcp/token",
+      scopes: ["api:access"],
+    });
   });
 
   it("registers dbt's token and non-secret Semantic Layer connection settings", () => {
@@ -224,6 +242,15 @@ describe("workspace connection provider catalog", () => {
         (provider) => provider.id,
       ),
     ).toEqual(expect.arrayContaining(["slack", "github", "sentry"]));
+  });
+
+  // oracle-change: remove tests for the deleted Slides 2 template
+  it("offers the Slides workspace connections", () => {
+    expect(
+      listWorkspaceConnectionProvidersForTemplate("slides").map(
+        (provider) => provider.id,
+      ),
+    ).toEqual(["figma", "google_drive", "google_docs", "google_slides"]);
   });
 
   it("checks provider capabilities without exposing credential values", () => {

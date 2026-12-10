@@ -1,19 +1,24 @@
-import { createHash, randomUUID } from "node:crypto";
+import { createHash, createHmac, randomUUID } from "node:crypto";
 
 import { getDbExec } from "../db/client.js";
+import type { DbExec } from "../db/client.js";
 import {
   ensureColumnExists,
   ensureIndexExists,
   ensureTableExists,
 } from "../db/ddl-guard.js";
+import { sql } from "../db/sql.js";
 import { defineStore } from "../db/store-registry.js";
 import { fromMigrationEntries } from "../db/versioned-store-migrations.js";
-import { hashAgentToolApprovalKey } from "./approval-key.js";
+import { getSecretEncryptionKey } from "../secrets/crypto.js";
+import { withFencedExecutionWrite } from "./execution-fence.js";
+import { agentToolApprovalMachine } from "./tool-approval-lifecycle.js";
 import {
   AGENT_TOOL_APPROVAL_MIGRATIONS,
   AGENT_TOOL_APPROVAL_MIGRATIONS_TABLE,
 } from "./tool-approval-migrations.js";
 import {
+  AGENT_TOOL_APPROVAL_ARGUMENTS_HASH_COLUMN_SQL,
   AGENT_TOOL_APPROVAL_INDEX_SQL,
   AGENT_TOOL_APPROVAL_LOGICAL_INDEX_SQL,
   AGENT_TOOL_APPROVAL_POLICY_INDEX_SQL,
@@ -28,6 +33,16 @@ export { hashAgentToolApprovalKey } from "./approval-key.js";
 
 const APPROVAL_TTL_MS = 60 * 60_000;
 const APPROVAL_CLEANUP_AGE_MS = 24 * 60 * 60_000;
+
+function approvalGrantDigest(
+  purpose: "approval-key" | "arguments",
+  value: string,
+): string {
+  const key = createHmac("sha256", getSecretEncryptionKey())
+    .update("agent-tool-approval-grant-v1")
+    .digest();
+  return `hmac-v1:${createHmac("sha256", key).update(purpose).update("\0").update(value).digest("hex")}`;
+}
 
 export const agentToolApprovalsStore = defineStore({
   id: "agent_tool_approvals",
@@ -67,6 +82,16 @@ export const agentToolApprovalsStore = defineStore({
       AGENT_TOOL_APPROVAL_MIGRATIONS_TABLE,
       AGENT_TOOL_APPROVAL_MIGRATIONS.filter((entry) => entry.version <= 3),
     ),
+    {
+      name: "arguments-hash",
+      run: async () => {
+        await ensureColumnExists(
+          "agent_tool_approvals",
+          "arguments_hash",
+          AGENT_TOOL_APPROVAL_ARGUMENTS_HASH_COLUMN_SQL,
+        );
+      },
+    },
   ],
 });
 
@@ -121,6 +146,8 @@ export interface AgentToolApprovalBinding {
   toolRevision?: string | null;
   callId: string;
   approvalKey: string;
+  /** Fingerprint of the arguments the call runs with; consuming requires the same. */
+  argumentsHash?: string | null;
   approvalId?: string;
   expiresAt?: number;
 }
@@ -160,6 +187,49 @@ export class AgentToolApprovalNotFoundError extends Error {
     super("The approval this grant was requested from was not found.");
     this.name = "AgentToolApprovalNotFoundError";
   }
+}
+
+/** Denial is a durable resolution so queued turns can resume after a pause. */
+export async function denyAgentToolApproval(input: {
+  approvalId: string;
+  ownerEmail: string;
+  orgId?: string | null;
+  threadId: string;
+}): Promise<"denied" | "already_resolved" | "not_applied"> {
+  await ensureAgentToolApprovalTable();
+  const now = Date.now();
+  const updated = await withFencedExecutionWrite(
+    (tx) =>
+      tx.execute(sql`UPDATE agent_tool_approvals
+          SET status = ${sql.value(agentToolApprovalMachine.transition(agentToolApprovalMachine.initial, "deny"))}, updated_at = ${sql.value(now)}
+          WHERE id = ${sql.value(input.approvalId)}
+            AND owner_email = ${sql.value(input.ownerEmail)}
+            AND ((org_id IS NULL AND CAST(${sql.value(input.orgId ?? null)} AS TEXT) IS NULL) OR org_id = CAST(${sql.value(input.orgId ?? null)} AS TEXT))
+            AND thread_id = ${sql.value(input.threadId)}
+            AND status IN ${agentToolApprovalMachine.sqlIn("deny")}`),
+    { threadId: input.threadId },
+  );
+  if (updated.rowsAffected === 1) return "denied";
+
+  const existing = await getDbExec().execute({
+    sql: `SELECT status FROM agent_tool_approvals
+      WHERE id = ?
+        AND owner_email = ?
+        AND ((org_id IS NULL AND CAST(? AS TEXT) IS NULL) OR org_id = CAST(? AS TEXT))
+        AND thread_id = ?
+      LIMIT 1`,
+    args: [
+      input.approvalId,
+      input.ownerEmail,
+      input.orgId ?? null,
+      input.orgId ?? null,
+      input.threadId,
+    ],
+  });
+  const status = (existing.rows[0] as { status?: unknown } | undefined)?.status;
+  if (status === "denied") return "denied";
+  if (status && status !== "pending") return "already_resolved";
+  return "not_applied";
 }
 
 /**
@@ -227,6 +297,52 @@ async function readApprovalRevision(
   return typeof row.tool_revision === "string" ? row.tool_revision : null;
 }
 
+/** One saved "always allow" choice, as the Approvals list reads it. */
+export interface AgentToolApprovalPolicy {
+  toolName: string;
+  toolRevision: string | null;
+  enabled: boolean;
+}
+
+/**
+ * Every "always allow" choice one person saved in one organization, switched
+ * on or off, so the Approvals list can show and undo them.
+ */
+export async function listAgentToolApprovalPolicies(input: {
+  ownerEmail: string;
+  orgId?: string | null;
+}): Promise<AgentToolApprovalPolicy[]> {
+  const ownerEmail = input.ownerEmail.trim().toLowerCase();
+  if (!ownerEmail) throw new Error("Approval policy owner is required.");
+  const orgId = input.orgId?.trim() || null;
+  await ensureAgentToolApprovalPolicyTable();
+  const result = await getDbExec().execute({
+    sql: `SELECT tool_name, tool_revision, enabled FROM agent_tool_approval_policies
+      WHERE owner_email = ?
+        AND ((org_id IS NULL AND CAST(? AS TEXT) IS NULL) OR org_id = CAST(? AS TEXT))`,
+    args: [ownerEmail, orgId, orgId],
+  });
+  return result.rows.flatMap((row) => {
+    const {
+      tool_name: toolName,
+      tool_revision: toolRevision,
+      enabled,
+    } = row as {
+      tool_name?: unknown;
+      tool_revision?: unknown;
+      enabled?: unknown;
+    };
+    if (typeof toolName !== "string") return [];
+    return [
+      {
+        toolName,
+        toolRevision: typeof toolRevision === "string" ? toolRevision : null,
+        enabled: enabled === true || enabled === 1,
+      },
+    ];
+  });
+}
+
 export async function isAgentToolAlwaysAllowed(
   input: AgentToolApprovalPolicyBinding,
 ): Promise<boolean> {
@@ -252,6 +368,76 @@ export async function isAgentToolAlwaysAllowed(
   return (result.rows ?? []).length > 0;
 }
 
+export async function getPendingCurrentTurnApprovals(
+  threadId: string,
+  tx: DbExec,
+  turnId?: string,
+): Promise<Array<{ turnId: string; status: "running" | "completed" }>> {
+  const { rows } = await tx.execute({
+    // Legacy turns can tie without admission metadata; keep every unresolved pause in that group.
+    sql: `WITH turn_runs AS (
+            SELECT DISTINCT ON (COALESCE(turn_id, id))
+                   COALESCE(turn_id, id) AS turn_id, status, admission_order, started_at
+            FROM agent_runs
+            WHERE thread_id = ? AND dispatch_mode IS DISTINCT FROM 'turn-abort'
+            ORDER BY COALESCE(turn_id, id), admission_order DESC NULLS LAST,
+                     COALESCE(continuation_order, 0) DESC, started_at DESC, id DESC
+          ), latest_admission AS (
+            SELECT turn_id, status, started_at FROM turn_runs
+            WHERE admission_order IS NOT DISTINCT FROM (
+              SELECT MAX(admission_order) FROM turn_runs
+            )
+          )
+          SELECT current_turn.turn_id, current_turn.status FROM latest_admission current_turn
+          WHERE current_turn.started_at = (SELECT MAX(started_at) FROM latest_admission)
+            AND current_turn.status IN ('running', 'completed')
+            AND (CAST(? AS TEXT) IS NULL OR current_turn.turn_id = ?)
+            AND EXISTS (
+              SELECT 1 FROM agent_tool_approvals approval
+              WHERE approval.thread_id = ? AND approval.turn_id = current_turn.turn_id
+                AND approval.status = 'pending' AND approval.expires_at > ?
+            )
+            AND NOT EXISTS (
+              SELECT 1 FROM agent_runs stopped
+              WHERE stopped.thread_id = ?
+                AND stopped.turn_id = current_turn.turn_id
+                AND stopped.dispatch_mode = 'turn-abort'
+                AND stopped.status = 'aborted'
+            )`,
+    args: [
+      threadId,
+      turnId ?? null,
+      turnId ?? null,
+      threadId,
+      Date.now(),
+      threadId,
+    ],
+  });
+  return rows.map((result) => {
+    const row = result as { turn_id?: unknown; status?: unknown };
+    if (
+      typeof row.turn_id !== "string" ||
+      !row.turn_id ||
+      (row.status !== "running" && row.status !== "completed")
+    ) {
+      throw new Error(
+        "Pending approval has an invalid turn identity or status",
+      );
+    }
+    return { turnId: row.turn_id, status: row.status };
+  });
+}
+
+export async function hasPendingCurrentTurnApproval(
+  threadId: string,
+  tx: DbExec,
+  turnId?: string,
+): Promise<boolean> {
+  return (
+    (await getPendingCurrentTurnApprovals(threadId, tx, turnId)).length > 0
+  );
+}
+
 export async function resolveAgentToolApprovalTurnId(binding: {
   ownerEmail: string;
   orgId?: string | null;
@@ -265,7 +451,9 @@ export async function resolveAgentToolApprovalTurnId(binding: {
 
   await ensureAgentToolApprovalTable();
   const now = Date.now();
-  const hashes = approvalKeys.map(hashAgentToolApprovalKey);
+  const hashes = approvalKeys.map((key) =>
+    approvalGrantDigest("approval-key", key),
+  );
   const placeholders = hashes.map(() => "?").join(", ");
   const exactApprovalFilter = binding.approvalId ? "AND id = ?" : "";
   const approvalIdArgs = binding.approvalId ? [binding.approvalId] : [];
@@ -318,27 +506,38 @@ export async function createAgentToolApproval(
   const now = Date.now();
   const expiresAt = binding.expiresAt ?? now + APPROVAL_TTL_MS;
   const id = `agent-tool-approval-${randomUUID()}`;
-  await getDbExec().execute({
-    sql: `INSERT INTO agent_tool_approvals
-      (id, owner_email, org_id, thread_id, turn_id, tool_name, tool_revision,
-       call_id, approval_key_hash, status, expires_at, consumed_at, created_at,
-       updated_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, NULL, ?, ?)`,
-    args: [
-      id,
-      binding.ownerEmail,
-      binding.orgId ?? null,
-      binding.threadId ?? null,
-      binding.turnId ?? null,
-      binding.toolName,
-      binding.toolRevision ?? null,
-      binding.callId,
-      hashAgentToolApprovalKey(binding.approvalKey),
-      expiresAt,
-      now,
-      now,
-    ],
-  });
+  await withFencedExecutionWrite(
+    (tx) =>
+      tx.execute({
+        sql: `INSERT INTO agent_tool_approvals
+          (id, owner_email, org_id, thread_id, turn_id, tool_name, tool_revision,
+           call_id, approval_key_hash, status, expires_at, consumed_at, created_at,
+           updated_at, arguments_hash)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?)`,
+        args: [
+          id,
+          binding.ownerEmail,
+          binding.orgId ?? null,
+          binding.threadId ?? null,
+          binding.turnId ?? null,
+          binding.toolName,
+          binding.toolRevision ?? null,
+          binding.callId,
+          approvalGrantDigest("approval-key", binding.approvalKey),
+          agentToolApprovalMachine.initial,
+          expiresAt,
+          now,
+          now,
+          binding.argumentsHash
+            ? approvalGrantDigest("arguments", binding.argumentsHash)
+            : null,
+        ],
+      }),
+    {
+      threadId: binding.threadId ?? undefined,
+      turnId: binding.turnId ?? undefined,
+    },
+  );
 
   try {
     await getDbExec().execute({
@@ -368,43 +567,36 @@ export async function consumeAgentToolApproval(
 ): Promise<boolean> {
   await ensureAgentToolApprovalTable();
   const now = Date.now();
-  const exactApprovalFilter = binding.approvalId ? "AND id = ?" : "";
-  const approvalIdArgs = binding.approvalId ? [binding.approvalId] : [];
-  const result = await getDbExec().execute({
-    sql: `UPDATE agent_tool_approvals
-      SET status = 'consumed', consumed_at = ?, updated_at = ?
-      WHERE id = (
+  const exactApprovalFilter = binding.approvalId
+    ? sql`AND id = ${sql.value(binding.approvalId)}`
+    : sql``;
+  const argumentsDigest = binding.argumentsHash
+    ? approvalGrantDigest("arguments", binding.argumentsHash)
+    : null;
+  const result = await withFencedExecutionWrite(
+    (tx) =>
+      tx.execute(sql`UPDATE agent_tool_approvals
+          SET status = ${sql.value(agentToolApprovalMachine.transition(agentToolApprovalMachine.initial, "consume"))}, consumed_at = ${sql.value(now)}, updated_at = ${sql.value(now)}
+          WHERE id = (
         SELECT MIN(id) FROM agent_tool_approvals
-        WHERE owner_email = ?
-          AND ((org_id IS NULL AND CAST(? AS TEXT) IS NULL) OR org_id = CAST(? AS TEXT))
-          AND ((thread_id IS NULL AND CAST(? AS TEXT) IS NULL) OR thread_id = CAST(? AS TEXT))
-          AND ((turn_id IS NULL AND CAST(? AS TEXT) IS NULL) OR turn_id = CAST(? AS TEXT))
-          AND tool_name = ?
-          AND ((tool_revision IS NULL AND CAST(? AS TEXT) IS NULL) OR tool_revision = ?)
-          AND approval_key_hash = ?
+        WHERE owner_email = ${sql.value(binding.ownerEmail)}
+          AND ((org_id IS NULL AND CAST(${sql.value(binding.orgId ?? null)} AS TEXT) IS NULL) OR org_id = CAST(${sql.value(binding.orgId ?? null)} AS TEXT))
+          AND ((thread_id IS NULL AND CAST(${sql.value(binding.threadId ?? null)} AS TEXT) IS NULL) OR thread_id = CAST(${sql.value(binding.threadId ?? null)} AS TEXT))
+          AND ((turn_id IS NULL AND CAST(${sql.value(binding.turnId ?? null)} AS TEXT) IS NULL) OR turn_id = CAST(${sql.value(binding.turnId ?? null)} AS TEXT))
+          AND tool_name = ${sql.value(binding.toolName)}
+          AND ((tool_revision IS NULL AND CAST(${sql.value(binding.toolRevision ?? null)} AS TEXT) IS NULL) OR tool_revision = ${sql.value(binding.toolRevision ?? null)})
+          AND approval_key_hash = ${sql.value(approvalGrantDigest("approval-key", binding.approvalKey))}
+          AND ((arguments_hash IS NULL AND CAST(${sql.value(argumentsDigest)} AS TEXT) IS NULL) OR arguments_hash = ${sql.value(argumentsDigest)})
           ${exactApprovalFilter}
-          AND status = 'pending'
-          AND expires_at > ?
+          AND status IN ${agentToolApprovalMachine.sqlIn("consume")}
+          AND expires_at > ${sql.value(now)}
         HAVING COUNT(*) = 1
-      )
-      AND status = 'pending'`,
-    args: [
-      now,
-      now,
-      binding.ownerEmail,
-      binding.orgId ?? null,
-      binding.orgId ?? null,
-      binding.threadId ?? null,
-      binding.threadId ?? null,
-      binding.turnId ?? null,
-      binding.turnId ?? null,
-      binding.toolName,
-      binding.toolRevision ?? null,
-      binding.toolRevision ?? null,
-      hashAgentToolApprovalKey(binding.approvalKey),
-      ...approvalIdArgs,
-      now,
-    ],
-  });
+          )
+          AND status IN ${agentToolApprovalMachine.sqlIn("consume")}`),
+    {
+      threadId: binding.threadId ?? undefined,
+      turnId: binding.turnId ?? undefined,
+    },
+  );
   return result.rowsAffected === 1;
 }

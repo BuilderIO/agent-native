@@ -3,14 +3,284 @@
 All notable user-facing changes to Agent-Native Slides are documented here. Open it any
 time from the command menu (Cmd+K → "What's new").
 
+## 2026-11-29
+
+### Fixed
+
+- Deleted-slide Undo toast now disappears after you undo from the keyboard, the presenter timer keeps counting through delayed ticks, and a deck title typed with pauses undoes in one step
+
+## 2026-11-27
+
+### Added
+
+- Agents connected to Slides through MCP can now find and use its tools for comments, imports, exports, templates, deck versions, share links, images and design systems, and they ask you first before deleting a design system, revoking a share link or replacing a deck's slides with an imported PowerPoint.
+
+## 2026-11-24
+
+### Added
+
+- Image search can use a custom search address through the optional GOOGLE_SEARCH_URL setting.
+
+## 2026-11-18
+
+### Improved
+
+- Every new hosted signup now sets up a Builder account automatically, so AI features are ready on first load.
+
+### Fixed
+
+- The agent now learns why a slide edit missed when it wrote line breaks as \n or an earlier edit in the same batch already changed the text, so it can fix the edit instead of failing
+
+## 2026-11-17
+
+### Improved
+
+- Only a comment's author can change what it says, and deleting a thread that holds other people's replies takes edit access.
+
+## 2026-11-15
+
+### Fixed
+
+- Slide edits no longer reject empty regex flags when unused fields are padded.
+
+## 2026-11-13
+
+### Fixed
+
+- Slides opens reliably without a first-run page error.
+- Exiting a live presentation no longer opens an invalid share link.
+- Slide edit errors show relevant context to help you retry safely
+- Selecting an object whose stylesheet locks its rotation no longer makes it briefly spin back to its inline rotation in current Chrome.
+- Slides refreshes AI availability after automatic Builder setup completes.
+
+## 2026-11-10
+
+### Fixed
+
+- Builder account setup can finish after verified sign-in even if the app page closes.
+
+## 2026-11-09
+
+### Improved
+
+- Share controls use a consistent compact layout.
+- More save failures now say why, such as being offline or lacking permission.
+- Some new accounts now connect to Builder automatically during signup, with the Builder terms and privacy notice shown before signup.
+
+## 2026-11-05
+
+### Added
+
+- Added Disconnect Google to the export menu, and a failed Google status check now offers Retry instead of reporting Google as not configured.
+- Deck owners can now see and revoke older snapshot share links from the share panel.
+
+### Improved
+
+- Failed saves now show a clear error message instead of failing silently.
+- Attach Google Slides, decks, and websites as chat context directly from the composer, with workspace integrations grouped separately.
+
+### Fixed
+
+- Brand-library image generation from the CLI now explains why Assets was unavailable instead of only saying no image provider is configured.
+- Deleting a slide that the server refuses no longer leaves a "Slide deleted" toast with Undo next to the save error.
+- Deleting, duplicating, pasting, grouping, reordering, retagging, or adding table rows on a slide with a click-reveal now saves, whether you or the agent makes the edit, and the reveal stays on its element.
+- Further edits to a slide that is still saving, including large slides, now start saving as soon as the tab is hidden or closed
+- PowerPoint and PDF exports now report images that could not be loaded and imported freeform objects that cannot be exported as PowerPoint, instead of dropping them silently.
+- Presenter View now tells you when your browser can't sync it with the audience view instead of opening a window that never updates.
+- Viewers of a private deck no longer see Set as workspace default, which could only fail.
+- Fixed a crash when selecting slide text after the editor updates.
+- Presenter view is no longer offered on shared links, and a blocked popup now shows a message instead of failing silently.
+
+## 2026-11-04
+
+### Improved
+
+- Outside agents like Claude, Codex, and the Agent-Native desktop app now get the slide canvas size and a content budget when they create a deck, so their slides spill off the bottom far less often.
+- The agent finds the right Slides action more often, for example image generation when you ask for a picture.
+- view-screen lists the 20 most recent decks on Home and says how many more there are.
+
+### Fixed
+
+- A quick right-click on a slide object no longer cuts it by accident, and cutting or deleting a text box while editing it now saves cleanly.
+- Width and height fields in the slide toolbar now show the full value instead of cutting it off.
+- Agent comments and reactions are now marked as the agent's, not yours, and the agent must ask before deleting another person's comment.
+- PDF, PowerPoint, and Google Slides export from the editor now work for long decks instead of failing with a 'slide is not currently rendered' error.
+- Building slides from PDFs or notes no longer stops with a placeholder error on some models
+- Pasting a copied slide from the thumbnail rail now works even if you wait a while after copying.
+- PowerPoint imports preserve rounded rectangle corner radii.
+- Presentation links open correctly again
+- Undo no longer fails silently when an earlier change has already been applied; it now says the step was skipped.
+
+## 2026-11-03
+
+### Fixed
+
+- Deleting an asset now removes its stored file and reports a real error when the asset is missing, owned by someone else, or its file cannot be deleted.
+- Fewer failed slide edits when the agent quotes spacing that differs from the stored HTML.
+- HTML and text references stay attached in chat and remain readable beyond their previews.
+- Restore now says when a version was already current, and reports an error instead of success when the deck fails to reload.
+- Slides actions now report failures instead of success when they skip a change: unknown or taken slide IDs are rejected, a duplicated slide keeps its background, transition, and skipped flag, notes save with update-slide, navigate fails without a browser tab, and generate-slides-ai warns when the slide count is capped.
+- The agent now recovers when a PowerPoint import produced no slides, instead of stopping mid-run.
+
+## 2026-11-02
+
+### Fixed
+
+- Exports now include slide text you just typed, even before it has auto-saved.
+- Agent edits to slide comment text no longer get silently dropped when the comment is also resolved or reopened.
+
+## 2026-10-30
+
+### Fixed
+
+- Viewers no longer see Rename, Delete, or Set as workspace default on deck cards, and a refused delete, rename, or upload now reports an error instead of looking successful.
+- Agents on read-only connections can now read decks and design systems, so the share dialog's Open in Claude prompt works for them.
+- Asking to import a file you attached earlier in the chat now finds it, instead of stopping with a setup error.
+- Stars on Home now stay after a reload.
+
+## 2026-10-29
+
+### Added
+
+- Undo the agent's last change from a toast or with Cmd+Z, and review both versions side by side when edits conflict.
+
+### Improved
+
+- Decks open faster, the deck list loads in pages, and collaborators' edits refresh only the slide that changed.
+- Import is one button that opens your files, and pasting a Google Slides link into the home prompt offers to import it.
+- Moving, resizing, drawing and pasting objects snaps to an 8px grid, and inspector values show whole pixels.
+- Sharing is one panel: invite people and your organization's agents from one field, see everyone with access in one list, and find Copy link and Send to at the bottom.
+- Teammates can request edit access, owners choose the role, and presentation links always show the latest on-brand slides.
+- The font menu lists the full Google Fonts library with each font previewed in its own face, and font size offers a type scale.
+
+### Fixed
+
+- Deck actions now return specific errors for missing decks, slides, versions, and comments, and duplicate-deck id collisions no longer expose database details.
+- Fixed text edits saving the editor's height lock into slide HTML, which made edited paragraphs overlap the block below after they grew.
+- Hiding a slide while someone else edits the deck no longer fails to save or loses the slide.
+- Present starts in one click, presentation clickers work, exports warn instead of silently dropping content, images have a Crop button, zoom has Fit to screen and keyboard shortcuts, and new decks no longer report a false failure or generate twice.
+- Pressing Enter on a card edits its first value, new table cells take typing, spreadsheet paste fills table cells, and overflowing text can shrink to fit.
+- Restoring a deck version keeps the deck's design system.
+- Saves keep working after a slide you were editing is deleted elsewhere; the stale edit is dropped instead of blocking every later save.
+- Slides saves edits to large, image-heavy slides when the tab is hidden or closed.
+- Snapshot share links stop working when their deck is deleted or made private, and can be listed and revoked from the share dialog. Snapshot links created before this update are not tied to a deck and stop working; re-share the deck to get a new link.
+- Deck change notifications are now only sent to people who can open the deck, so private decks no longer reveal their ids, slide ids, or editing activity to other users.
+
+## 2026-10-28
+
+### Fixed
+
+- A new deck that asks you a question before generating now waits for your answer instead of showing Generation failed
+- Adding a slide from chat no longer fails on a deck that has no target slide count
+
+## 2026-10-27
+
+### Improved
+
+- Slides now asks how you want to use an attached file before generating slides when your message doesn't say.
+- Presentation ideas appear right away, with a smoother path from prompt to finished deck.
+- Slides now arrive one at a time as the agent writes them, and the canvas follows along, drawing each element's frame in blue before its content appears
+- Start presentations with ready-to-use role-based prompts, then refine, export, or share your first result from the canvas.
+- First-run setup makes free credits the primary path while keeping personal API keys one click away
+
+### Fixed
+
+- PDFs handed off from another app now import instead of being reported as unreadable
+
+## 2026-10-26
+
+### Improved
+
+- The new-deck prompt keeps Send as its main button; the mic still dictates.
+- Voice edits make the smallest matching change, say the new value out loud, and start faster
+
+### Fixed
+
+- The home prompt bar no longer leaves empty space under its controls.
+
+## 2026-10-24
+
+### Added
+
+- Pick slides and slide elements for the agent with the Select button in the chat composer.
+
+### Improved
+
+- The home prompt uses the large composer with dictation, and the agent panel opens on the same default model as the home prompt
+
+## 2026-10-23
+
+### Fixed
+
+- The agent keeps going after a slide edit that would change nothing, instead of stopping the run with an error.
+- The agent retries a slide edit whose text it could not find instead of stopping the run with an error.
+
+## 2026-10-22
+
+### Added
+
+- Outside assistants can clone a slide from existing context and open the copy in the Slides editor.
+
+### Fixed
+
+- New decks and added slides open in the full Slides app from their chat links.
+
+## 2026-10-21
+
+### Improved
+
+- The ownership filter beside search is a lighter button with a filter icon.
+
+### Fixed
+
+- Deleting a deck through an agent requires approval for each deletion.
+
+## 2026-10-20
+
+### Improved
+
+- Phones now see a page that shares or emails the link to a larger screen, instead of an editor that isn't built for small screens.
+
+### Fixed
+
+- Slides handles chat attachments more reliably, including documents with unclear filenames and image links.
+
+## 2026-10-19
+
+### Added
+
+- Speaker notes panel under the slide canvas, with Generate notes and agent quick picks from the toolbar
+
+### Improved
+
+- Slide image generation uses the local provider by default, with Assets available for brand-library requests.
+
+### Fixed
+
+- Generated images stay available when slide insertion fails.
+- Slides image generation stays in Slides and respects its supported reference image limit.
+- Slides owns deck creation and editing, avoiding unnecessary Design handoffs.
+
+### Changed
+
+- Apps no longer keep server functions and databases warm by default; set `AGENT_NATIVE_ENABLE_KEEP_WARM=1` to opt in.
+
 ## 2026-10-16
 
 ### Added
 
 - Animations can now play with the previous one, so several objects appear together in one click
 
+### Improved
+
+- Deck lists use the shared ownership filter, and visibility badges use localized labels.
+- Contextual toolbar: the second row now changes with what is selected (text, shape, image, video, multi-select), and every state ends with an Edit with Agent button with quick picks.
+- The top bar shows a deck's privacy next to its name, Share has People and Agents tabs, and Present opens a menu to start in this tab, full screen, or Presenter View.
+
 ### Fixed
 
+- Preserve PDF text line spacing when importing decks.
+- Search and preview reference decks before choosing one
 - Slides can research public sources when creating presentations
 - Slides keeps the original prompt available if saving a failed generation status does not work.
 
@@ -138,6 +408,7 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Fixed
 
+- Slide outlines generated with Gemini work again: Google retired the model they used.
 - By-paragraph animations now work with native paragraphs and bullet lists.
 - By-paragraph animations reveal multiple paragraphs in a list item one at a time.
 - By-paragraph animations step through nested list items in order, preserving explicit paragraph effects and consistently prioritizing the first configured effect when targets overlap.
@@ -1211,78 +1482,5 @@ time from the command menu (Cmd+K → "What's new").
 - Dropping an image onto a slide and sending it to the agent works even when Builder.io storage isn't connected yet
 - Generated slide images now return hosted file-storage URLs instead of inline data URLs.
 - Undo works after the agent edits a slide, so you can reverse chat-driven changes from the toolbar
-
-## 2026-07-06
-
-### Fixed
-
-- Mobile layouts no longer stack a desktop header under the navigation bar.
-
-## 2026-07-03
-
-### Added
-
-- See the AI working with you: when the agent edits a slide it now shows up as a live collaborator with a presence avatar, an editing indicator, and a highlight on what it just changed
-
-### Improved
-
-- Design system setup now indexes Figma, code, and design.md sources through Builder DSI.
-- Slide editing has direct style controls for selected elements.
-- Slide editing now keeps thumbnails, speaker notes, styling, and the canvas in stable resizable panes with cleaner top controls.
-- Undo/redo is now precise and safe with collaborators: it only reverts your own changes, never a teammate's or the AI's, and unsaved edits flush when you close the tab
-
-## 2026-06-30
-
-### Fixed
-
-- Deck thumbnails collapse cleanly to one column when the chat pane narrows the deck list.
-- PowerPoint downloads now keep slide text editable while preserving the rendered layout for Google Slides imports.
-- Unavailable decks open in a cleaner full-height centered state.
-
-## 2026-06-29
-
-### Improved
-
-- Design system setup now indexes uploaded design files through Builder.
-- Slide layouts adapt when the agent sidebar is open.
-
-### Fixed
-
-- Hosted deck generation and editing chats have a longer background run window, reducing timeouts during complex creative turns.
-
-## 2026-06-28
-
-### Improved
-
-- Left sidebar collapse motion and footer controls now feel smoother and use less divider chrome.
-
-## 2026-06-27
-
-### Improved
-
-- Improved mobile navigation chrome and sidebar drawer motion.
-
-### Fixed
-
-- Traditional Chinese copy now uses Taiwan terminology and clearer technical wording.
-
-## 2026-06-26
-
-### Fixed
-
-- Deck links now use the workspace gateway when available so generated workspace URLs open correctly.
-
-## 2026-06-25
-
-### Fixed
-
-- Read-only decks no longer show editable hover or image replacement cues.
-
-## 2026-06-24
-
-### Added
-
-- A new Settings page gives quick access to language, workspace, and agent preferences.
-- Added a language picker and localized app chrome for supported languages.
 
 For the full list of updates, see the [changelog folder](./changelog/).

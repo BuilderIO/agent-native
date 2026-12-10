@@ -427,7 +427,7 @@ describe("manage-email-rules chat action", () => {
     expect(mocks.createAutomationRule).toHaveBeenCalledWith(
       ownerEmail,
       expect.objectContaining({
-        name: "AI tag: Receipts and order confirmations",
+        name: "AI label: Receipts and order confirmations",
         condition: "Receipts and order confirmations",
         actions: [{ type: "label", labelName: "Receipts" }],
         kind: "ai-filter",
@@ -479,7 +479,7 @@ describe("manage-email-rules chat action", () => {
       id: "rule-1",
       domain: "mail",
       kind: "ai-filter",
-      name: "AI tag: Receipts from online shops",
+      name: "AI label: Receipts from online shops",
       condition: "Receipts from online shops",
       actions: [{ type: "label", labelName: "Receipts" }, { type: "archive" }],
       enabled: true,
@@ -498,7 +498,7 @@ describe("manage-email-rules chat action", () => {
       "rule-1",
       expect.objectContaining({
         kind: "ai-filter",
-        name: "AI tag: Receipts from online shops",
+        name: "AI label: Receipts from online shops",
         condition: "Receipts from online shops",
         actions: [
           { type: "label", labelName: "Receipts" },
@@ -587,6 +587,101 @@ describe("manage-email-rules chat action", () => {
         actions: JSON.stringify([{ type: "label", labelName: "Newsletters" }]),
       }),
     ).rejects.toThrow("write failed");
+  });
+
+  it("shows the model the real shape of actions", () => {
+    const action = createManageEmailRulesAction(true);
+    const actions = (
+      action.tool.parameters as {
+        properties: Record<
+          string,
+          {
+            type?: string;
+            items?: {
+              anyOf?: Array<{ properties: { type: { const: string } } }>;
+            };
+          }
+        >;
+      }
+    ).properties.actions;
+
+    expect(actions?.type).toBe("array");
+    expect(actions?.items?.anyOf?.map((v) => v.properties.type.const)).toEqual([
+      "label",
+      "notify",
+      "archive",
+      "mark_read",
+      "star",
+      "trash",
+    ]);
+  });
+
+  it("names the field and the path when actions is rejected", async () => {
+    const validate = async (actions: unknown) => {
+      const result = await (createManageEmailRulesAction(true) as any).schema[
+        "~standard"
+      ].validate({ action: "create", name: "n", condition: "c", actions });
+      return (
+        (result.issues ?? []) as Array<{
+          path: unknown[];
+          message: string;
+        }>
+      ).map((issue) => ({
+        path: issue.path.join("."),
+        message: issue.message,
+      }));
+    };
+
+    const badJson = await validate("[{bad");
+    expect(badJson).toHaveLength(1);
+    expect(badJson[0]).toMatchObject({ path: "actions" });
+    expect(badJson[0]?.message).toContain("actions is not valid JSON");
+
+    expect(await validate([{ type: "snooze" }])).toMatchObject([
+      { path: "actions.0.type" },
+    ]);
+    expect(await validate([{ type: "label" }])).toMatchObject([
+      { path: "actions.0.labelName" },
+    ]);
+    expect(await validate([])).toMatchObject([{ path: "actions" }]);
+    expect(await validate('[{"type":"star"}]')).toEqual([]);
+  });
+
+  it("ignores actions when a mode builds the rule", async () => {
+    const validate = async (input: Record<string, unknown>) =>
+      (
+        await (createManageEmailRulesAction(true) as any).schema[
+          "~standard"
+        ].validate(input)
+      ).issues ?? [];
+
+    for (const actions of ["[]", "[{bad", [], [{ type: "snooze" }]]) {
+      expect(
+        await validate({
+          action: "create",
+          mode: "tag",
+          sentence: "newsletters",
+          tagName: "News",
+          actions,
+        }),
+      ).toEqual([]);
+    }
+    for (const action of ["list", "delete", "enable", "disable"]) {
+      expect(await validate({ action, id: "r1", actions: "[{bad" })).toEqual(
+        [],
+      );
+    }
+    expect(
+      await validate({ action: "update", id: "r1", actions: [] }),
+    ).toMatchObject([{ path: ["actions"] }]);
+    expect(
+      await validate({
+        action: "create",
+        name: "n",
+        condition: "c",
+        actions: [],
+      }),
+    ).toMatchObject([{ path: ["actions"] }]);
   });
 
   it("keeps the legacy recurring-automation action on plain results", async () => {

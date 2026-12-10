@@ -134,7 +134,7 @@ export function reviewRegionClipPath(region: ReviewVisibleRegion): string {
   return `polygon(${corners.map(([x, y]) => `${x}px ${y}px`).join(", ")})`;
 }
 
-const REVIEW_POPOVER_WIDTH_PX = 320;
+const REVIEW_POPOVER_WIDTH_PX = 360;
 const REVIEW_POPOVER_ANCHOR_GAP_PX = 12;
 const REVIEW_POPOVER_EDGE_MARGIN_PX = 8;
 // Popovers sit beside the 24px pin: one opening down starts 4px below the
@@ -218,7 +218,9 @@ export function getReviewPopoverBox(
   region: ReviewVisibleRegion,
   preferred: ReviewPopoverPlacement,
   height: number,
+  locked = false,
 ): ReviewPopoverBox {
+  if (locked) return reviewPopoverBoxFor(anchor, region, preferred, height);
   const horizontal = preferred.horizontal === "end" ? "start" : "end";
   const vertical = preferred.vertical === "above" ? "below" : "above";
   const placements: ReviewPopoverPlacement[] = [
@@ -234,4 +236,59 @@ export function getReviewPopoverBox(
     boxes.find((box) => height <= box.maxHeight) ??
     boxes.reduce((best, box) => (box.maxHeight > best.maxHeight ? box : best))
   );
+}
+
+export function reviewPinCardFitsAfter(
+  anchor: ReviewCanvasPoint,
+  region: ReviewVisibleRegion,
+): boolean {
+  const width = Math.min(
+    REVIEW_POPOVER_WIDTH_PX,
+    Math.max(0, region.width - 2 * REVIEW_POPOVER_EDGE_MARGIN_PX),
+  );
+  return (
+    anchor.x + REVIEW_POPOVER_ANCHOR_GAP_PX + width <=
+    region.left + region.width - REVIEW_POPOVER_EDGE_MARGIN_PX
+  );
+}
+
+export function getReviewPopoverOverflow(
+  anchor: ReviewCanvasPoint,
+  region: ReviewVisibleRegion,
+  placement: ReviewPopoverPlacement,
+  height: number,
+): ReviewCanvasPoint {
+  const width = Math.min(
+    REVIEW_POPOVER_WIDTH_PX,
+    Math.max(0, region.width - 2 * REVIEW_POPOVER_EDGE_MARGIN_PX),
+  );
+  const left =
+    placement.horizontal === "end"
+      ? anchor.x - REVIEW_POPOVER_ANCHOR_GAP_PX - width
+      : anchor.x + REVIEW_POPOVER_ANCHOR_GAP_PX;
+  const minLeft = region.left + REVIEW_POPOVER_EDGE_MARGIN_PX;
+  const maxRight = region.left + region.width - REVIEW_POPOVER_EDGE_MARGIN_PX;
+  const x =
+    left < minLeft ? left - minLeft : Math.max(0, left + width - maxRight);
+
+  const { bottomNotch } = region;
+  const floor =
+    Math.min(
+      region.top + region.height,
+      bottomNotch !== null &&
+        bottomNotch.left < left - x + width &&
+        left - x < bottomNotch.right
+        ? bottomNotch.top
+        : Number.POSITIVE_INFINITY,
+    ) - REVIEW_POPOVER_EDGE_MARGIN_PX;
+  const ceiling = region.top + REVIEW_POPOVER_EDGE_MARGIN_PX;
+  const top =
+    placement.vertical === "below"
+      ? anchor.y + REVIEW_POPOVER_DOWN_OFFSET_PX
+      : anchor.y + REVIEW_POPOVER_UP_OFFSET_PX - height;
+  const y =
+    top < ceiling
+      ? top - ceiling
+      : Math.min(Math.max(0, top + height - floor), top - ceiling);
+  return { x, y };
 }

@@ -5,12 +5,24 @@ import {
   waitForAcceptedRecordingAfterFinalizeError,
   waitForReadyRecordingAfterFinalizeError,
 } from "../../../shared/finalize-recovery";
+import {
+  captureFrameRate,
+  trackReportedCaptureFrameRate,
+  type CaptureQuality,
+  type CaptureStartClockSource,
+  type RecordingCaptureMetadata,
+} from "../../../shared/recording-capture";
 import { classifyUploadResponseError } from "../../../shared/recording-core";
 import { desktopRecoveryCopy } from "../i18n/en-US";
 import type { LocalRecordingMode } from "../shared/config";
 import { createAudioCue, type AudioCue } from "./audio-cue";
 import { createCameraCompositeStream } from "./camera-composite";
+import {
+  loadCameraCutoutPreference,
+  subscribeCameraCutoutPreference,
+} from "./camera-cutout-preference";
 import { setTakeClipLimitMs } from "./clip-duration-limit";
+import { loadCountdownPreference } from "./countdown-preference";
 import { finalizeAfterDurableBackup } from "./finalization-guard";
 import {
   createLocalRecordingFolderName,
@@ -27,6 +39,7 @@ import {
   getCameraStreamWithFallback,
   shouldRequestSystemAudio,
 } from "./media-capture-constraints";
+import { nativeCaptureError } from "./native-capture-errors";
 import { planNativeFullscreenWarmOverlap } from "./native-recording-warm";
 import {
   createPauseTransitionQueue,
@@ -36,19 +49,23 @@ import { reconcileProcessingBackup } from "./processing-backup-recovery";
 import {
   classifyRecordFirstOpenFailure,
   RecordFirstHandoffResetError,
+  recordFirstSourceHeadSha256,
   stageRecordFirstFile,
   type RecordFirstFile,
 } from "./record-first";
+import { RECORDER_MIC_TRACK_ENDED_EVENT } from "./recorder-events";
 import {
   RECORDER_DISCARD_EVENT,
   recorderStopTargetsRecording,
 } from "./recorder-events";
+import { recordingClockState } from "./recording-clock";
 import {
   buildCreateRecordingRequestHeaders,
   buildCreateRecordingRequestBody,
   RECORDING_SERVER_UNAVAILABLE,
   RECORDING_SESSION_EXPIRED,
-  isStorageSetupFailureMessage,
+  isStorageSetupDenial,
+  notifyStorageSetupRequired,
   type NativeRecordingRequestOptions,
 } from "./recording-request";
 import {
@@ -56,6 +73,7 @@ import {
   guardRecordingStart,
   RECORDING_START_TIMEOUT_MS,
   RecordingStartCancelledError,
+  RecordingTeardownUnconfirmedError,
 } from "./recording-start-guard";
 import { buildCaptureTitle, type CaptureTitleResult } from "./recording-title";
 import { prepareRewindRecordingStart } from "./rewind-recording-start";
@@ -154,6 +172,16 @@ function startBrowserMicLevelEmitter(stream: MediaStream): () => void {
 
   let stopped = false;
   let frame = 0;
+  let trackEnded = false;
+  const microphoneTracks = stream.getAudioTracks();
+  const handleTrackEnded = () => {
+    if (stopped || trackEnded) return;
+    trackEnded = true;
+    emit(RECORDER_MIC_TRACK_ENDED_EVENT, {}).catch(() => {});
+  };
+  microphoneTracks.forEach((track) =>
+    track.addEventListener("ended", handleTrackEnded),
+  );
   const tick = () => {
     if (stopped) return;
     analyser.getByteTimeDomainData(data);
@@ -172,6 +200,9 @@ function startBrowserMicLevelEmitter(stream: MediaStream): () => void {
 
   return () => {
     stopped = true;
+    microphoneTracks.forEach((track) =>
+      track.removeEventListener("ended", handleTrackEnded),
+    );
     window.cancelAnimationFrame(frame);
     source.disconnect();
     analyser.disconnect();
@@ -227,8 +258,10 @@ function shouldUseDevSyntheticCapture(): boolean {
 export interface StartParams {
   serverUrl: string;
   mode: CaptureMode;
+  captureQuality?: CaptureQuality;
   source?: CaptureSource;
   cameraId?: string;
+  cameraLabel?: string;
   micId?: string;
   micLabel?: string;
   authToken?: string;
@@ -238,7 +271,11 @@ export interface StartParams {
   systemAudioOn?: boolean;
   voiceCleanupEnabled?: boolean;
   lookbackEnabled?: boolean;
+  richTracks?: boolean;
   signal?: AbortSignal;
+  maxDurationMs?: number;
+  displayId?: number;
+  confirmBegin?: () => Promise<void>;
   localRecordingMode?: LocalRecordingMode;
   preAcquiredCameraStream?: MediaStream | null;
   preAcquiredDisplayStream?: MediaStream | null;
@@ -246,6 +283,7 @@ export interface StartParams {
   pendingTranscriptionTeardown?: Promise<void> | null;
   countdownAttemptId?: string;
   onCaptureIdentityAvailable?: (captureIdentity: string) => void;
+  onRecordingIdChosen?: (recordingId: string) => void;
   onCaptureStartAttempted?: (recordingId: string | null) => void;
   onCaptureStartRequested?: (
     recordingId: string | null,
@@ -418,9 +456,94 @@ export interface RestartHandoff {
 }
 
 export interface RecorderHandle {
+  getCaptureInfo(): RecorderCaptureInfo | null;
   stop(): Promise<RecorderStopResult>;
   cancel(): Promise<void>;
   discardForRestart(): Promise<RestartHandoff>;
+}
+
+export interface RecorderCaptureInfo {
+  recordingId: string;
+  captureMode: CaptureQuality;
+  requestedFrameRate: number;
+  trackReportedFrameRate: number | null;
+  observedFrameRate: number | null;
+  startedAtMs: number;
+  startUncertaintyMs: number;
+}
+
+function captureInfo({
+  recordingId,
+  captureMode,
+  startedAtMs,
+  source,
+  trackReportedFrameRate,
+  startUncertaintyMs = 0,
+}: {
+  recordingId: string;
+  captureMode: CaptureQuality;
+  startedAtMs: number;
+  source?: MediaStream | MediaStreamTrack | null;
+  trackReportedFrameRate?: number | null;
+  startUncertaintyMs?: number;
+}): RecorderCaptureInfo | null {
+  if (!recordingId || startedAtMs <= 0) return null;
+  return {
+    recordingId,
+    captureMode,
+    requestedFrameRate: captureFrameRate(captureMode),
+    trackReportedFrameRate:
+      trackReportedFrameRate === undefined
+        ? trackReportedCaptureFrameRate(source)
+        : trackReportedFrameRate,
+    observedFrameRate: null,
+    startedAtMs,
+    startUncertaintyMs,
+  };
+}
+
+function recordingCaptureMetadata({
+  captureMode,
+  source,
+  width,
+  height,
+  startedAtMs = null,
+  startUncertaintyMs = null,
+  startClockSource = null,
+}: {
+  captureMode: CaptureQuality;
+  source?: MediaStream | MediaStreamTrack | null;
+  width?: number | null;
+  height?: number | null;
+  startedAtMs?: number | null;
+  startUncertaintyMs?: number | null;
+  startClockSource?: CaptureStartClockSource | null;
+}): RecordingCaptureMetadata {
+  const track =
+    source && "getVideoTracks" in source
+      ? source.getVideoTracks()[0]
+      : (source as MediaStreamTrack | null | undefined);
+  const settings = track?.getSettings();
+  const positive = (value: unknown): number | null =>
+    typeof value === "number" && Number.isFinite(value) && value > 0
+      ? value
+      : null;
+  return {
+    captureMode,
+    requestedFrameRate: captureFrameRate(captureMode),
+    trackReportedFrameRate: trackReportedCaptureFrameRate(source),
+    observedFrameRate: null,
+    width: positive(width) ?? positive(settings?.width),
+    height: positive(height) ?? positive(settings?.height),
+    startedAtMs: positive(startedAtMs),
+    startUncertaintyMs:
+      typeof startUncertaintyMs === "number" &&
+      Number.isFinite(startUncertaintyMs) &&
+      startUncertaintyMs >= 0
+        ? startUncertaintyMs
+        : null,
+    startClockSource,
+  };
 }
 
 export interface RecorderStopResult {
@@ -429,6 +552,15 @@ export interface RecorderStopResult {
   localOnly?: boolean;
   localFolder?: string;
   localFiles?: LocalExportedFile[];
+}
+
+interface NativeFullscreenStartInfo {
+  recordingId: string;
+  width: number | null;
+  height: number | null;
+  frameRate: number;
+  startedAtMs: number;
+  startUncertaintyMs: number;
 }
 
 export interface PendingBrowserRecordingUpload {
@@ -496,6 +628,7 @@ interface UploadOptimizedVideoStream {
 
 function createUploadOptimizedVideoStream(
   source: MediaStream,
+  frameRate = CLOUD_CAPTURE_FRAME_RATE,
 ): UploadOptimizedVideoStream {
   const sourceTrack = source.getVideoTracks()[0];
   if (
@@ -565,11 +698,8 @@ function createUploadOptimizedVideoStream(
     }
   };
 
-  const stream = canvas.captureStream(CLOUD_CAPTURE_FRAME_RATE);
-  const interval = window.setInterval(
-    draw,
-    Math.round(1000 / CLOUD_CAPTURE_FRAME_RATE),
-  );
+  const stream = canvas.captureStream(frameRate);
+  const interval = window.setInterval(draw, Math.round(1000 / frameRate));
   draw();
 
   return {
@@ -1470,7 +1600,7 @@ export async function queueRecordFirstUpload(input: {
     const staged = await getBrowserRecordingBackupMeta(resumed);
     if (staged) return { ...staged, kind: "browser" };
   }
-  const { open, stat } = await import("@tauri-apps/plugin-fs");
+  const { open, SeekMode, stat } = await import("@tauri-apps/plugin-fs");
   let handle: Awaited<ReturnType<typeof open>>;
   try {
     handle = await open(input.file.path, { read: true });
@@ -1500,19 +1630,31 @@ export async function queueRecordFirstUpload(input: {
       );
     }
     if (existing === null) {
-      await createServerRecording(
-        input.serverUrl,
-        input.file.hasCamera,
-        input.file.hasAudio,
-        undefined,
-        {
-          id: recordingId,
-          authToken: input.authToken,
-          mimeType: input.file.mimeType,
-          requestStreaming: true,
-          expectedOwnerEmail: input.ownerEmail,
-        },
-      );
+      const sourceHeadSha256 = await recordFirstSourceHeadSha256({
+        size,
+        read: (buffer) => handle.read(buffer),
+      });
+      await handle.seek(0, SeekMode.Start);
+      try {
+        await createServerRecording(
+          input.serverUrl,
+          input.file.hasCamera,
+          input.file.hasAudio,
+          undefined,
+          {
+            id: recordingId,
+            authToken: input.authToken,
+            mimeType: input.file.mimeType,
+            requestStreaming: true,
+            expectedOwnerEmail: input.ownerEmail,
+            sourceHeadSha256,
+          },
+        );
+      } catch (err) {
+        // This account already has the file as a clip, uploaded some other way.
+        if (err instanceof SourceAlreadyUploadedError) return null;
+        throw err;
+      }
     }
     try {
       // A cut-off earlier staging may have left chunks without metadata.
@@ -1855,14 +1997,25 @@ export async function retryBrowserRecordingBackup(input: {
   }
 }
 
+/** create-recording found this account's clip of the file and made no row. */
+class SourceAlreadyUploadedError extends Error {
+  constructor(recordingId: string) {
+    super(`This file is already uploaded as ${recordingId}.`);
+    this.name = "SourceAlreadyUploadedError";
+  }
+}
+
 async function createServerRecording(
   serverUrl: string,
   hasCamera: boolean,
   hasAudio: boolean,
   titleContext?: CaptureTitleResult,
   options?: NativeRecordingRequestOptions & {
-    authToken?: string;
+    authToken?: string | undefined;
     signal?: AbortSignal;
+    /** Only a start the user is watching may pop the storage banner open. */
+    announceStorageSetup?: boolean;
+    trashIfCancelled?: boolean;
   },
 ) {
   const url = `${serverUrl.replace(/\/+$/, "")}/_agent-native/actions/create-recording`;
@@ -1900,7 +2053,7 @@ async function createServerRecording(
           method: "POST",
           headers: buildCreateRecordingRequestHeaders(options?.authToken),
           credentials: "include",
-          signal: options?.signal,
+          signal: options?.trashIfCancelled ? undefined : options?.signal,
           body: JSON.stringify(
             buildCreateRecordingRequestBody(hasCamera, hasAudio, titleContext, {
               ...options,
@@ -1915,11 +2068,13 @@ async function createServerRecording(
       if (!res.ok) {
         const body = await res.text();
         console.error("[clips-recorder] bad response:", url, res.status, body);
+        // Checked before the status mapping: the hosted-storage denial is a 403.
+        if (isStorageSetupDenial(body)) {
+          if (options?.announceStorageSetup) notifyStorageSetupRequired();
+          throw new Error(body.slice(0, 200));
+        }
         if (res.status === 401 || res.status === 403) {
           throw new Error(RECORDING_SESSION_EXPIRED);
-        }
-        if (res.status >= 500 && isStorageSetupFailureMessage(body)) {
-          throw new Error(body.slice(0, 200));
         }
         if (res.status >= 500) {
           throw new Error(RECORDING_SERVER_UNAVAILABLE);
@@ -1933,20 +2088,34 @@ async function createServerRecording(
           id: string;
           uploadMode?: string;
           maxClipDurationMs?: number | null;
+          storageMode?: string;
+          existingRecording?: boolean;
         };
         id?: string;
         uploadMode?: string;
         maxClipDurationMs?: number | null;
+        storageMode?: string;
+        existingRecording?: boolean;
       };
       const result = data.result ?? data;
       if (!result.id) {
         throw new Error("create-recording did not return an id");
       }
+      // Only a create that sent a file fingerprint gets this answer.
+      if (result.existingRecording === true) {
+        throw new SourceAlreadyUploadedError(result.id);
+      }
       const uploadMode: UploadMode =
         result.uploadMode === "streaming" ? "streaming" : "buffered";
       setTakeClipLimitMs(result.maxClipDurationMs);
-      return { id: result.id, uploadMode };
+      return {
+        id: result.id,
+        uploadMode,
+        ownStorage: result.storageMode === "own",
+      };
     } catch (err) {
+      // Nothing was created, so there is nothing to abort.
+      if (err instanceof SourceAlreadyUploadedError) throw err;
       await abortCreatedRecording(
         cancellationRequested
           ? "Recording cancelled during startup"
@@ -1961,10 +2130,16 @@ async function createServerRecording(
     timeoutMs: null,
     onCancel: cancelCreatedRecording,
     onLateResolve: () => {
-      void abortCreatedRecording(
-        "Recording cancelled during startup",
-        "user_cancelled",
-      );
+      void (options?.trashIfCancelled
+        ? cleanupCancelledRemoteRecording(
+            serverUrl,
+            recordingId,
+            options.authToken,
+          )
+        : abortCreatedRecording(
+            "Recording cancelled during startup",
+            "user_cancelled",
+          ));
     },
   });
 }
@@ -2379,7 +2554,7 @@ async function trashRecording(
   serverUrl: string,
   recordingId: string,
   authToken?: string,
-): Promise<void> {
+): Promise<boolean> {
   try {
     const res = await fetch(
       `${serverUrl.replace(/\/+$/, "")}/_agent-native/actions/trash-recording`,
@@ -2397,8 +2572,10 @@ async function trashRecording(
         await res.text().catch(() => ""),
       );
     }
+    return res.ok;
   } catch (err) {
     console.warn("[clips-recorder] trash recording failed:", err);
+    return false;
   }
 }
 
@@ -2406,7 +2583,7 @@ async function cleanupCancelledRemoteRecording(
   serverUrl: string,
   recordingId: string,
   authToken?: string,
-): Promise<void> {
+): Promise<boolean> {
   await abortRecordingUpload(
     serverUrl,
     recordingId,
@@ -2416,7 +2593,7 @@ async function cleanupCancelledRemoteRecording(
     undefined,
     authToken,
   );
-  await trashRecording(serverUrl, recordingId, authToken);
+  return trashRecording(serverUrl, recordingId, authToken);
 }
 
 class CountdownCancelledError extends Error {
@@ -2852,6 +3029,14 @@ async function runRecordingCountdown(
   callbacks?: { onPresented?: () => void; onShown?: () => void },
   attemptId: string = crypto.randomUUID(),
 ) {
+  if (!loadCountdownPreference()) {
+    throwIfRecordingStartAborted(signal);
+    await showRegionGuidesForRecording(wantsScreen);
+    callbacks?.onShown?.();
+    await invoke("toolbar_set_visible", { visible: true }).catch(() => {});
+    callbacks?.onPresented?.();
+    return;
+  }
   const countdown = await prepareCountdownEventWaiter(signal, attemptId);
   throwIfRecordingStartAborted(signal);
   await showRegionGuidesForRecording(wantsScreen);
@@ -2915,11 +3100,12 @@ function showFinalizingFeedback() {
   // window is no longer shown here.
 }
 
-function emitRecorderSession(
+export function emitRecorderSession(
   serverUrl: string | null,
   recordingId: string | null,
   localOnly: boolean,
   microphoneEnabled: boolean,
+  lookbackEnabled = false,
 ) {
   const viewUrl =
     serverUrl && recordingId
@@ -2930,6 +3116,7 @@ function emitRecorderSession(
     recordingId,
     localOnly,
     microphoneEnabled,
+    lookbackEnabled: !localOnly && lookbackEnabled,
   }).catch(() => {});
 }
 
@@ -3067,7 +3254,11 @@ export function recorderWithCaptureSuspension(
   handle.cancel = async () => {
     if (cancelPromise) return cancelPromise;
     if (stopPromise) {
-      await stopPromise;
+      try {
+        await stopPromise;
+      } finally {
+        await cancel();
+      }
       return;
     }
     cancelPromise = (async () => {
@@ -3203,7 +3394,6 @@ async function tryStartRewindFullscreenRecording(
     const capture = await startTranscriptionCapture(
       { deviceId: params.micId, label: params.micLabel },
       includeSystemAudio,
-      { voiceProcessing: false },
     ).catch((err) => {
       if (params.signal?.aborted) throw err;
       console.warn("[clips-recorder] rewind transcription start failed:", err);
@@ -3241,7 +3431,11 @@ async function tryStartRewindFullscreenRecording(
             mimeType: NATIVE_FULLSCREEN_MIME_TYPE,
             requestStreaming: true,
             streamingUploadClient: "desktop-native",
+            captureMetadata: recordingCaptureMetadata({
+              captureMode: params.captureQuality ?? "normal",
+            }),
             authToken: params.authToken,
+            announceStorageSetup: true,
             signal: params.signal,
           },
         );
@@ -3371,18 +3565,17 @@ async function tryStartRewindFullscreenRecording(
   const emitState = (
     paused = pauseQueue?.getDesiredPaused() ?? pausedAt !== null,
   ) => {
-    const now = Date.now();
-    const pauseStart = pausedAt ?? (paused ? pauseRequestedAt : null);
-    emit("clips:recorder-state", {
-      paused,
-      elapsedMs: Math.max(
-        0,
-        now -
-          startedAt -
-          accumulatedPauseMs -
-          (paused && pauseStart !== null ? now - pauseStart : 0),
-      ),
-    }).catch(() => {});
+    emit(
+      "clips:recorder-state",
+      recordingClockState({
+        paused,
+        now: Date.now(),
+        startedAt,
+        accumulatedPauseMs,
+        pausedAt,
+        pauseRequestedAt,
+      }),
+    ).catch(() => {});
   };
   const cleanupUi = () => {
     pauseQueue?.dispose();
@@ -3436,6 +3629,13 @@ async function tryStartRewindFullscreenRecording(
   };
 
   const handle: RecorderHandle = {
+    getCaptureInfo: () =>
+      captureInfo({
+        recordingId: id,
+        captureMode: "normal",
+        startedAtMs: startedAt,
+        trackReportedFrameRate: null,
+      }),
     async stop() {
       if (stopPromise) return stopPromise;
       if (cancelPromise) {
@@ -3589,7 +3789,9 @@ async function tryStartRewindFullscreenRecording(
     apply: (paused) =>
       invoke(paused ? "rewind_clip_pause" : "rewind_clip_resume"),
     onRequested(paused) {
-      if (paused && pausedAt === null) pauseRequestedAt = Date.now();
+      if (paused && pausedAt === null && pauseRequestedAt === null) {
+        pauseRequestedAt = Date.now();
+      }
       emitState(paused);
     },
     onApplied(paused) {
@@ -3638,6 +3840,7 @@ async function tryStartRewindFullscreenRecording(
         id || null,
         localOnly,
         params.micOn,
+        params.lookbackEnabled === true,
       );
       emitState();
     }),
@@ -3650,6 +3853,7 @@ async function tryStartRewindFullscreenRecording(
     id || null,
     localOnly,
     params.micOn,
+    params.lookbackEnabled === true,
   );
   emitState();
   return handle;
@@ -3668,7 +3872,9 @@ async function startNativeFullscreenRecording(
   const localFolderName = localOnly ? createLocalRecordingFolderName() : "";
   const streamCleanups: Array<() => void> = [() => audioCue.cleanup()];
   let id = "";
+  let warmedRecordingId = "";
   let uploadMode: UploadMode = "buffered";
+  let ownStorage = false;
   let localCameraExport: LocalRecordingExportHandle | null = null;
   let localCameraStream: MediaStream | null = null;
   let localOwnsCameraStream = false;
@@ -3689,6 +3895,7 @@ async function startNativeFullscreenRecording(
     if (startupFailed) throw new RecordingStartCancelledError();
   };
   let startedAt = 0;
+  let nativeStartUncertaintyMs = 0;
   let nativeTranscriptFailureSaved = false;
   const wantsSystemAudio = shouldRequestSystemAudio(true, params.systemAudioOn);
   const wantsRecordedAudio = wantsAudio || wantsSystemAudio;
@@ -3719,7 +3926,6 @@ async function startNativeFullscreenRecording(
           label: micDeviceLabel,
         },
         wantsSystemAudio,
-        { voiceProcessing: false },
       ),
       {
         signal: params.signal,
@@ -3798,9 +4004,11 @@ async function startNativeFullscreenRecording(
       micDeviceId: params.micId || null,
       micDeviceLabel,
       captureRegion,
+      captureFrameRate: captureFrameRate(params.captureQuality ?? "normal"),
     };
     const warmMic = async (recordingId: string) => {
       assertStartupActive();
+      warmedRecordingId = recordingId;
       params.onCaptureIdentityAvailable?.(recordingId);
       const activeCountdown = countdownPromise;
       if (!activeCountdown) {
@@ -3828,12 +4036,17 @@ async function startNativeFullscreenRecording(
       );
       captureSuspensionCleanup.release =
         captureSuspensionReleaser(captureSuspension);
+      if (params.maxDurationMs !== undefined) {
+        assertStartupActive();
+        return;
+      }
       // An IPC timeout does not stop native work. Fail the startup on timeout;
       // never let begin race a warm invoke that is still creating its stream.
       await guardRecordingStart(
         invoke("native_fullscreen_recording_warm", {
           recordingId,
           ...captureParams,
+          ownStorage,
         }),
         { signal: params.signal },
       );
@@ -3859,6 +4072,8 @@ async function startNativeFullscreenRecording(
         const captureTitle = await captureTitlePromise;
         assertStartupActive();
         const createStartedAt = Date.now();
+        const recordingId = crypto.randomUUID();
+        params.onRecordingIdChosen?.(recordingId);
         try {
           return await createServerRecording(
             params.serverUrl,
@@ -3866,10 +4081,16 @@ async function startNativeFullscreenRecording(
             wantsRecordedAudio,
             captureTitle,
             {
+              id: recordingId,
               mimeType: NATIVE_FULLSCREEN_MIME_TYPE,
               requestStreaming: true,
               streamingUploadClient: "desktop-native",
+              captureMetadata: recordingCaptureMetadata({
+                captureMode: params.captureQuality ?? "normal",
+              }),
               authToken: params.authToken,
+              announceStorageSetup: true,
+              trashIfCancelled: params.maxDurationMs !== undefined,
               signal: params.signal,
             },
           );
@@ -3883,6 +4104,7 @@ async function startNativeFullscreenRecording(
         createRecording: async () => {
           const createRes = await recordingPromise;
           assertStartupActive();
+          ownStorage = createRes.ownStorage;
           return createRes;
         },
         startTranscription: async () => {
@@ -3924,15 +4146,33 @@ async function startNativeFullscreenRecording(
 
     await countdownPromise;
     assertStartupActive();
+    await params.confirmBegin?.();
+    assertStartupActive();
     const beginStartedAt = Date.now();
     params.onCaptureStartAttempted?.(localOnly ? null : id || null);
-    const beginPromise = invoke("native_fullscreen_recording_begin", {
-      recordingId: id,
-      ...captureParams,
-      localOnly,
-      hasCamera: wantsCamera,
-    });
-    await guardRecordingStart(beginPromise, { signal: params.signal });
+    const beginPromise = invoke<NativeFullscreenStartInfo>(
+      "native_fullscreen_recording_begin",
+      {
+        recordingId: id,
+        ...captureParams,
+        localOnly,
+        hasCamera: wantsCamera,
+        maxDurationMs: params.maxDurationMs,
+        displayId: params.displayId,
+        uploadMode,
+        ownStorage,
+        richTracks: params.richTracks === true,
+        cameraLabel:
+          params.richTracks === true && wantsCamera
+            ? params.preAcquiredCameraStream?.getVideoTracks()[0]?.label ||
+              params.cameraLabel
+            : undefined,
+      },
+    );
+    const beginInfo = await guardRecordingStart(
+      beginPromise,
+      params.signal ? { signal: params.signal } : {},
+    );
     assertStartupActive();
     params.onCaptureStartRequested?.(localOnly ? null : id || null, id || null);
     console.log(
@@ -3947,13 +4187,15 @@ async function startNativeFullscreenRecording(
         );
       });
     assertStartupActive();
-    startedAt = Date.now();
+    startedAt = beginInfo.startedAtMs;
+    nativeStartUncertaintyMs = beginInfo.startUncertaintyMs;
     emit("clips:toolbar-enabled", true).catch(() => {});
     emitRecorderSession(
       localOnly ? null : params.serverUrl,
       id || null,
       localOnly,
       params.micOn,
+      params.lookbackEnabled === true,
     );
     emit("clips:recorder-state", {
       paused: false,
@@ -3978,7 +4220,16 @@ async function startNativeFullscreenRecording(
           cancelErr,
         );
       });
-    await invoke("native_fullscreen_recording_cancel").catch(() => {});
+    let teardownError: unknown = null;
+    const nativeTakeId = id || warmedRecordingId;
+    if (nativeTakeId) {
+      await invoke("native_fullscreen_recording_cancel", {
+        expectedRecordingId: nativeTakeId,
+        confirmTeardown: params.maxDurationMs !== undefined,
+      }).catch((cancelErr) => {
+        teardownError = cancelErr;
+      });
+    }
     if (bubbleCaptureExcluded) {
       await invoke("set_bubble_capture_excluded", {
         excluded: false,
@@ -3999,6 +4250,9 @@ async function startNativeFullscreenRecording(
         diagnostics.httpStatus,
         params.authToken,
       );
+      if (params.maxDurationMs !== undefined) {
+        await trashRecording(params.serverUrl, id, params.authToken);
+      }
     }
     await captureSuspensionCleanup
       .release?.()
@@ -4008,7 +4262,10 @@ async function startNativeFullscreenRecording(
           releaseError,
         ),
       );
-    throw err;
+    if (teardownError !== null && params.maxDurationMs !== undefined) {
+      throw new RecordingTeardownUnconfirmedError(teardownError);
+    }
+    throw nativeCaptureError(err) ?? err;
   }
 
   let stopped = false;
@@ -4066,25 +4323,45 @@ async function startNativeFullscreenRecording(
   function emitState(
     paused = pauseQueue?.getDesiredPaused() ?? pausedAt !== null,
   ) {
-    const now = Date.now();
-    const displayedPauseStartedAt =
-      pausedAt ?? (paused ? pauseRequestedAt : null);
-    const pausedNowMs =
-      paused && displayedPauseStartedAt !== null
-        ? now - displayedPauseStartedAt
-        : 0;
-    const elapsedMs = Math.max(
-      0,
-      now - startedAt - accumulatedPauseMs - pausedNowMs,
-    );
-    emit("clips:recorder-state", {
-      paused,
-      elapsedMs,
-    }).catch(() => {});
+    emit(
+      "clips:recorder-state",
+      recordingClockState({
+        paused,
+        now: Date.now(),
+        startedAt,
+        accumulatedPauseMs,
+        pausedAt,
+        pauseRequestedAt,
+      }),
+    ).catch(() => {});
   }
 
   const endSession = async () => {
     await invoke("hide_overlays").catch(() => {});
+  };
+
+  const removeDiscardedClip = async (remove: () => Promise<boolean>) => {
+    const clipNotRemoved = (reason: string) =>
+      new Error(
+        `The discarded agent take stopped, but its Clip ${id} could not be removed: ${reason}`,
+      );
+    const removed = await remove().catch((cause: unknown) => {
+      throw clipNotRemoved(
+        cause instanceof Error ? cause.message : String(cause),
+      );
+    });
+    if (!removed) throw clipNotRemoved("Clips refused to trash it.");
+  };
+
+  const removeStoppedAgentTake = async (
+    stopping: Promise<RecorderStopResult>,
+  ) => {
+    await stopping.catch((cause: unknown) => {
+      if (cause instanceof RecordingTeardownUnconfirmedError) throw cause;
+    });
+    await removeDiscardedClip(() =>
+      trashRecording(params.serverUrl, id, params.authToken),
+    );
   };
 
   const discardTake = async (forRestart: boolean): Promise<RestartHandoff> => {
@@ -4106,12 +4383,16 @@ async function startNativeFullscreenRecording(
         );
       });
     await localCameraExport?.cancel().catch(() => {});
+    let teardownError: unknown = null;
     await invoke("native_fullscreen_recording_cancel", {
       preserveDisplayOverride: forRestart,
       preserveWindowOverride: forRestart,
-    }).catch((err) =>
-      console.warn("[clips-recorder] native fullscreen cancel failed:", err),
-    );
+      expectedRecordingId: id,
+      confirmTeardown: params.maxDurationMs !== undefined,
+    }).catch((err) => {
+      teardownError = err;
+      console.warn("[clips-recorder] native fullscreen cancel failed:", err);
+    });
     if (bubbleCaptureExcluded) {
       await invoke("set_bubble_capture_excluded", { excluded: false }).catch(
         () => {},
@@ -4130,7 +4411,14 @@ async function startNativeFullscreenRecording(
     } else {
       await endSession();
     }
-    if (!localOnly && id) {
+    if (teardownError !== null && params.maxDurationMs !== undefined) {
+      throw new RecordingTeardownUnconfirmedError(teardownError);
+    }
+    if (!localOnly && id && params.maxDurationMs !== undefined) {
+      await removeDiscardedClip(() =>
+        cleanupCancelledRemoteRecording(params.serverUrl, id, params.authToken),
+      );
+    } else if (!localOnly && id) {
       void cleanupCancelledRemoteRecording(
         params.serverUrl,
         id,
@@ -4152,6 +4440,14 @@ async function startNativeFullscreenRecording(
   };
 
   const handle: RecorderHandle = {
+    getCaptureInfo: () =>
+      captureInfo({
+        recordingId: id,
+        captureMode: params.captureQuality ?? "normal",
+        startedAtMs: startedAt,
+        trackReportedFrameRate: null,
+        startUncertaintyMs: nativeStartUncertaintyMs,
+      }),
     async stop() {
       if (stopPromise) return stopPromise;
       if (stopped) return { recordingId: id, viewUrl: `/r/${id}` };
@@ -4196,6 +4492,7 @@ async function startNativeFullscreenRecording(
                   folderName: localFolderName,
                   fileRole:
                     localRecordingMode === "composed" ? "composed" : "desktop",
+                  expectedRecordingId: id,
                 },
               ),
               localCameraExport
@@ -4255,9 +4552,10 @@ async function startNativeFullscreenRecording(
             uploadMode,
             hasAudio: wantsRecordedAudio,
             hasCamera: wantsCamera,
+            expectedRecordingId: id,
           },
         );
-        uploadPromise.catch(() => {});
+        uploadPromise.then(signalRecorderFinalized, signalRecorderFinalized);
         try {
           await Promise.race([
             recorderFinalized,
@@ -4291,6 +4589,17 @@ async function startNativeFullscreenRecording(
           try {
             uploadResult = await uploadPromise;
           } catch (err) {
+            if (
+              (err instanceof Error ? err.message : String(err)).includes(
+                "Native recording teardown could not be confirmed",
+              )
+            ) {
+              throw new RecordingTeardownUnconfirmedError(err);
+            }
+            const savedLocally = nativeCaptureError(err);
+            if (savedLocally?.code === "native_take_saved_locally") {
+              throw savedLocally;
+            }
             if (
               await recoverAcceptedNativeRecordingAfterFinalizeError({
                 serverUrl: params.serverUrl,
@@ -4346,7 +4655,12 @@ async function startNativeFullscreenRecording(
         cancelPromise = discardPromise.then(endSession);
         return cancelPromise;
       }
-      if (stopped) return;
+      if (stopped) {
+        if (!stopPromise || localOnly || !id) return;
+        if (params.maxDurationMs === undefined) return;
+        cancelPromise = removeStoppedAgentTake(stopPromise);
+        return cancelPromise;
+      }
       cancelPromise = discardTake(false).then(() => {});
       return cancelPromise;
     },
@@ -4437,6 +4751,7 @@ async function startNativeFullscreenRecording(
         id || null,
         localOnly,
         params.micOn,
+        params.lookbackEnabled === true,
       );
       emitState();
     }),
@@ -4451,6 +4766,7 @@ async function startNativeFullscreenRecording(
     id || null,
     localOnly,
     params.micOn,
+    params.lookbackEnabled === true,
   );
   emitState();
 
@@ -4470,7 +4786,7 @@ async function startNativeFullscreenRecording(
     : handle;
 }
 
-function createSyntheticScreenStream(): {
+function createSyntheticScreenStream(frameRate = CLOUD_CAPTURE_FRAME_RATE): {
   stream: MediaStream;
   cleanup: () => void;
 } {
@@ -4506,7 +4822,7 @@ function createSyntheticScreenStream(): {
   };
   draw();
   const interval = window.setInterval(draw, 250);
-  const stream = canvas.captureStream(CLOUD_CAPTURE_FRAME_RATE);
+  const stream = canvas.captureStream(frameRate);
   return {
     stream,
     cleanup: () => {
@@ -4554,6 +4870,8 @@ function bubbleSizeRatioForName(size: string | null | undefined): number {
   return size === "medium" ? 0.24 : 0.18;
 }
 
+const BOUNDED_START_CLEANUP_MS = 20_000;
+
 export async function startRecording(
   params: StartParams,
   preparedAudioCue?: AudioCue,
@@ -4563,17 +4881,37 @@ export async function startRecording(
   const audioCue = preparedAudioCue ?? createAudioCue();
   const startController = new AbortController();
   let requestedRecordingId: string | null = null;
+  let nativeCaptureIdentity: string | null = null;
   let startupAbortStop: {
     recordingId: string;
     promise: Promise<RecorderStopResult>;
   } | null = null;
-  const cancelStartup = () => {
+  const boundedTake = params.maxDurationMs !== undefined;
+  const cancelStartup = async () => {
     startController.abort();
-    void emit("clips:countdown-cancel", {
-      attemptId: countdownAttemptId,
-    }).catch(() => {});
-    void invoke("native_fullscreen_recording_cancel").catch(() => {});
-    void invoke("hide_recording_chrome").catch(() => {});
+    const captureIdentity = nativeCaptureIdentity;
+    const nativeCancel = captureIdentity
+      ? invoke("native_fullscreen_recording_cancel", {
+          expectedRecordingId: captureIdentity,
+          confirmTeardown: boundedTake,
+        })
+      : Promise.resolve();
+    await Promise.all([
+      emit("clips:countdown-cancel", {
+        attemptId: countdownAttemptId,
+      }).catch(() => {}),
+      boundedTake ? nativeCancel : nativeCancel.catch(() => {}),
+      invoke("hide_recording_chrome").catch(() => {}),
+    ]);
+    if (boundedTake) {
+      await guardRecordingStart(
+        startPromise.then(
+          () => undefined,
+          () => undefined,
+        ),
+        { timeoutMs: BOUNDED_START_CLEANUP_MS },
+      );
+    }
   };
   const cleanupFailedCaptureStart = (recordingId: string) => {
     try {
@@ -4591,6 +4929,10 @@ export async function startRecording(
     {
       ...recordingParams,
       signal: startController.signal,
+      onCaptureIdentityAvailable: (captureIdentity) => {
+        nativeCaptureIdentity = captureIdentity;
+        params.onCaptureIdentityAvailable?.(captureIdentity);
+      },
       onCaptureStartAttempted: (recordingId) => {
         requestedRecordingId = recordingId;
       },
@@ -4618,7 +4960,8 @@ export async function startRecording(
       // Capture has already begun when a start resolves this late: keep what
       // it recorded. Only a confirmed discard deletes a recording.
       onLateResolve: (handle) => {
-        void handle.stop().catch((err) => {
+        const settled = boundedTake ? handle.cancel() : handle.stop();
+        void settled.catch((err) => {
           if (requestedRecordingId) {
             cleanupFailedCaptureStart(requestedRecordingId);
           }
@@ -4705,6 +5048,8 @@ async function startRecordingInner(
     shouldStartLocalRecordingTranscription(wantsAudio);
   const captureSource = params.source ?? "window";
   const localRecordingMode = params.localRecordingMode ?? "off";
+  const captureQuality = params.captureQuality ?? "normal";
+  const requestedFrameRate = captureFrameRate(captureQuality);
   console.log("[clips-recorder] startRecording", {
     serverUrl: params.serverUrl,
     mode: params.mode,
@@ -4720,14 +5065,17 @@ async function startRecordingInner(
     shouldUseNativeFullscreenRecording(captureSource);
   const nativeWindowCapture = shouldUseNativeWindowRecording(captureSource);
   if (wantsScreen && (nativeFullscreenCapture || nativeWindowCapture)) {
-    const rewindRecorder = nativeFullscreenCapture
-      ? await tryStartRewindFullscreenRecording(
-          params,
-          wantsCamera,
-          wantsAudio,
-          audioCue,
-        )
-      : null;
+    const rewindRecorder =
+      nativeFullscreenCapture &&
+      captureQuality === "normal" &&
+      params.maxDurationMs === undefined
+        ? await tryStartRewindFullscreenRecording(
+            params,
+            wantsCamera,
+            wantsAudio,
+            audioCue,
+          )
+        : null;
     if (rewindRecorder) return rewindRecorder;
     return startNativeFullscreenRecording(
       params,
@@ -4780,7 +5128,7 @@ async function startRecordingInner(
             return navigator.mediaDevices.getDisplayMedia(
               buildDesktopDisplayMediaOptions({
                 audio: wantsSystemAudio,
-                frameRate: CLOUD_CAPTURE_FRAME_RATE,
+                frameRate: requestedFrameRate,
                 maxWidth: CLOUD_CAPTURE_MAX_WIDTH,
                 maxHeight: CLOUD_CAPTURE_MAX_HEIGHT,
               }),
@@ -4789,7 +5137,8 @@ async function startRecordingInner(
           console.warn(
             "[clips-recorder] using opt-in dev synthetic screen capture; remove localStorage clips:dev-synthetic-capture to use the native picker",
           );
-          const syntheticDisplay = createSyntheticScreenStream();
+          const syntheticDisplay =
+            createSyntheticScreenStream(requestedFrameRate);
           streamCleanups.push(syntheticDisplay.cleanup);
           return Promise.resolve(syntheticDisplay.stream);
         })()
@@ -4970,7 +5319,7 @@ async function startRecordingInner(
       [displayStream, freshlyAcquiredCameraStream, audioStream].forEach((s) =>
         s?.getTracks().forEach((track) => track.stop()),
       );
-      const syntheticDisplay = createSyntheticScreenStream();
+      const syntheticDisplay = createSyntheticScreenStream(requestedFrameRate);
       displayStream = syntheticDisplay.stream;
       streamCleanups.push(syntheticDisplay.cleanup);
       if (wantsAudio && !audioStream) {
@@ -5031,6 +5380,9 @@ async function startRecordingInner(
             bubbleSizeRatio: bubbleSizeRatioForName(
               await invoke<string>("load_bubble_size").catch(() => "small"),
             ),
+            cutout: loadCameraCutoutPreference(),
+            subscribeCutout: subscribeCameraCutoutPreference,
+            frameRate: requestedFrameRate,
           })
         : null;
     if (recordedScreenCameraStream) {
@@ -5209,6 +5561,13 @@ async function startRecordingInner(
       };
 
       const handle: RecorderHandle = {
+        getCaptureInfo: () =>
+          captureInfo({
+            recordingId: id,
+            captureMode: captureQuality,
+            startedAtMs: startedAt,
+            source: primaryVideo,
+          }),
         async stop() {
           if (stopped) {
             return {
@@ -5297,7 +5656,10 @@ async function startRecordingInner(
       return wrappedHandle;
     }
 
-    const uploadPrimaryVideo = createUploadOptimizedVideoStream(primaryVideo);
+    const uploadPrimaryVideo = createUploadOptimizedVideoStream(
+      primaryVideo,
+      requestedFrameRate,
+    );
     streamCleanups.push(() => uploadPrimaryVideo.cleanup());
 
     const uploadCombined = new MediaStream();
@@ -5324,7 +5686,12 @@ async function startRecordingInner(
       {
         mimeType: mimeType || "video/webm",
         requestStreaming: true,
+        captureMetadata: recordingCaptureMetadata({
+          captureMode: captureQuality,
+          source: uploadCombined,
+        }),
         authToken: params.authToken,
+        announceStorageSetup: true,
         signal: params.signal,
       },
     ).finally(() => {
@@ -5607,7 +5974,13 @@ async function startRecordingInner(
         emit("clips:toolbar-enabled", startedAt > 0 && !stopped).catch(
           () => {},
         );
-        emitRecorderSession(params.serverUrl, id, false, params.micOn);
+        emitRecorderSession(
+          params.serverUrl,
+          id,
+          false,
+          params.micOn,
+          params.lookbackEnabled === true,
+        );
         emitState(pausedAt != null);
       }),
     ]);
@@ -5658,7 +6031,13 @@ async function startRecordingInner(
     startedAt = Date.now();
     tickHandle = setInterval(() => emitState(pausedAt != null), 500);
     emit("clips:toolbar-enabled", true).catch(() => {});
-    emitRecorderSession(params.serverUrl, id, false, params.micOn);
+    emitRecorderSession(
+      params.serverUrl,
+      id,
+      false,
+      params.micOn,
+      params.lookbackEnabled === true,
+    );
     emitState(false);
 
     const performStop = async (): Promise<RecorderStopResult> => {
@@ -5860,6 +6239,17 @@ async function startRecordingInner(
         ...(height ? { height: String(height) } : {}),
         hasAudio: backupMeta.hasAudio ? "1" : "0",
         hasCamera: wantsCamera ? "1" : "0",
+        captureMetadata: JSON.stringify(
+          recordingCaptureMetadata({
+            captureMode: captureQuality,
+            source: uploadCombined,
+            width,
+            height,
+            startedAtMs: startedAt,
+            startUncertaintyMs: 5,
+            startClockSource: "recorder-start-call",
+          }),
+        ),
       });
       console.log("[clips-recorder] finalize POST", finalizeUrl, {
         chunksSent: chunkIndex,
@@ -6059,6 +6449,13 @@ async function startRecordingInner(
     };
 
     handle = {
+      getCaptureInfo: () =>
+        captureInfo({
+          recordingId: id,
+          captureMode: captureQuality,
+          startedAtMs: startedAt,
+          source: combined,
+        }),
       stop: singleFlight(performStop),
 
       async cancel() {
@@ -6104,7 +6501,6 @@ async function startRecordingInner(
                 label: params.micLabel,
               },
               wantsSystemAudio,
-              { voiceProcessing: false },
             )
           : null;
       if (stopped || params.signal?.aborted) {

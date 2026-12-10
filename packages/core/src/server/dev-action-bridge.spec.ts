@@ -3,9 +3,15 @@ import os from "node:os";
 import path from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { z } from "zod";
+
+const approvalAudit = vi.hoisted(() => vi.fn(async (_input: any) => {}));
+vi.mock("../audit/store.js", () => ({ insertAuditEvent: approvalAudit }));
 
 const mockNotifyActionChange = vi.hoisted(() => vi.fn(async () => {}));
-const mockIsLoopbackRequest = vi.hoisted(() => vi.fn(() => true));
+const mockIsLoopbackRequest = vi.hoisted(() =>
+  vi.fn((_event: unknown) => true),
+);
 const mockResolveDeployEnvironment = vi.hoisted(() => vi.fn(() => "local"));
 const mockResolveDevUserEmail = vi.hoisted(() =>
   vi.fn(async () => undefined as string | undefined),
@@ -18,6 +24,8 @@ vi.mock("h3", () => ({
   getHeader: (event: any, name: string) => event._headers?.[name.toLowerCase()],
   getRequestHeader: (event: any, name: string) =>
     event._headers?.[name.toLowerCase()],
+  getRequestHeaders: (event: { _headers?: Record<string, string> }) =>
+    event._headers ?? {},
   getRequestIP: () => "127.0.0.1",
   getRequestURL: (event: any) =>
     new URL(`http://${event._headers?.host ?? "localhost"}/`),
@@ -37,14 +45,22 @@ vi.mock("./action-change.js", () => ({
   ) => entry.readOnly ?? fallback,
   notifyActionChange: (...args: unknown[]) => mockNotifyActionChange(...args),
 }));
-vi.mock("./auth.js", () => ({
-  isLoopbackRequest: (...args: unknown[]) => mockIsLoopbackRequest(...args),
+vi.mock("./loopback.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./loopback.js")>()),
+  isLoopbackPeerRequest: (event: unknown) => mockIsLoopbackRequest(event),
 }));
 vi.mock("./deploy-environment.js", () => ({
   resolveDeployEnvironment: () => mockResolveDeployEnvironment(),
 }));
-vi.mock("../scripts/dev-session.js", () => ({
+vi.mock("../scripts/dev-session.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../scripts/dev-session.js")>()),
   resolveDevUserEmail: () => mockResolveDevUserEmail(),
+}));
+const mockResolveOrgIdForEmail = vi.hoisted(() =>
+  vi.fn(async (_email: string) => null as string | null),
+);
+vi.mock("../org/context.js", () => ({
+  resolveOrgIdForEmail: (email: string) => mockResolveOrgIdForEmail(email),
 }));
 
 const mockRunDbQuery = vi.hoisted(() => vi.fn());
@@ -66,11 +82,17 @@ vi.mock("drizzle-orm/pglite/migrator", () => ({
   migrate: (...args: unknown[]) => mockMigrate(...args),
 }));
 
+import type { H3Event } from "h3";
+
+import { currentInvocationEvidence } from "../action-frame.js";
+import { runActionInvocation } from "../action-invocation.js";
+import { defineAction } from "../action.js";
 import {
   DEV_ACTION_ROUTE,
   DEV_DB_MIGRATE_ROUTE,
   DEV_DB_QUERY_ROUTE,
   DEV_ACTION_ORG_HEADER,
+  DEV_ACTION_ORG_SCOPE_HEADER,
   DEV_ACTION_TOKEN_HEADER,
   DEV_ACTION_USER_HEADER,
   getDevActionToken,
@@ -83,11 +105,46 @@ import {
   removeDevActionDiscoveryFile,
   writeDevActionDiscoveryFile,
 } from "./dev-action-bridge.js";
+import { devActionDiscoveryFilePath } from "./dev-action-discovery.js";
 import {
   getRequestContext,
   getRequestOrgId,
   getRequestUserEmail,
 } from "./request-context.js";
+
+const { isLoopbackPeerRequest } =
+  await vi.importActual<typeof import("./loopback.js")>("./loopback.js");
+
+let fakeHome: string;
+
+beforeEach(() => {
+  fakeHome = fs.mkdtempSync(path.join(os.tmpdir(), "an-dev-action-home-"));
+  vi.spyOn(os, "homedir").mockReturnValue(fakeHome);
+});
+
+afterEach(() => {
+  vi.mocked(os.homedir).mockRestore();
+  fs.rmSync(fakeHome, { recursive: true, force: true });
+});
+
+interface ProxiedEvent {
+  _headers: Record<string, string>;
+  _body: unknown;
+  _status?: number;
+  node: { req: { headers: Record<string, string> } };
+}
+
+function proxiedEvent(
+  extraHeaders: Record<string, string>,
+  body?: unknown,
+): ProxiedEvent {
+  const headers = {
+    host: "localhost:8080",
+    [DEV_ACTION_TOKEN_HEADER]: getDevActionToken() ?? "",
+    ...extraHeaders,
+  };
+  return { _headers: headers, _body: body, node: { req: { headers } } };
+}
 
 describe("dev action browser handoff validation", () => {
   it("accepts only the relative embed path or a loopback APP_URL origin", () => {
@@ -147,7 +204,7 @@ describe("dev action discovery file", () => {
 
   it("writes 0600, is readable back, and removes cleanly", () => {
     writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:4000", "db-key");
-    const filePath = path.join(tmpDir, ".agent-native", "dev-server.json");
+    const filePath = devActionDiscoveryFilePath(tmpDir);
     expect(fs.existsSync(filePath)).toBe(true);
     expect(fs.statSync(filePath).mode & 0o777).toBe(0o600);
 
@@ -166,7 +223,7 @@ describe("dev action discovery file", () => {
 
   it("leaves a discovery file that a newer dev server has replaced", () => {
     writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
-    const filePath = path.join(tmpDir, ".agent-native", "dev-server.json");
+    const filePath = devActionDiscoveryFilePath(tmpDir);
     const replaced = {
       origin: "http://127.0.0.1:2",
       pid: process.pid + 1,
@@ -178,6 +235,23 @@ describe("dev action discovery file", () => {
     removeDevActionDiscoveryFile(tmpDir);
     expect(JSON.parse(fs.readFileSync(filePath, "utf8"))).toEqual(replaced);
     expect(getDevActionToken()).toBeUndefined();
+  });
+
+  it("keeps the token file out of the app root and deletes the legacy one", () => {
+    const legacyPath = path.join(tmpDir, ".agent-native", "dev-server.json");
+    fs.mkdirSync(path.dirname(legacyPath), { recursive: true });
+    fs.writeFileSync(legacyPath, JSON.stringify({ token: "stale" }));
+
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:4000", "db-key");
+
+    const filePath = devActionDiscoveryFilePath(tmpDir);
+    expect(path.relative(tmpDir, filePath).startsWith("..")).toBe(true);
+    expect(filePath.startsWith(fakeHome + path.sep)).toBe(true);
+    expect(fs.existsSync(legacyPath)).toBe(false);
+    expect(fs.readdirSync(tmpDir, { recursive: true })).not.toContain(
+      path.join(".agent-native", "dev-server.json"),
+    );
+    removeDevActionDiscoveryFile(tmpDir);
   });
 
   it("removing twice, or a directory that never had one, is a no-op", () => {
@@ -192,11 +266,10 @@ describe("dev action discovery file", () => {
   });
 
   it("treats malformed JSON as absent rather than throwing", () => {
-    fs.mkdirSync(path.join(tmpDir, ".agent-native"), { recursive: true });
-    fs.writeFileSync(
-      path.join(tmpDir, ".agent-native", "dev-server.json"),
-      "{not valid json",
-    );
+    fs.mkdirSync(path.dirname(devActionDiscoveryFilePath(tmpDir)), {
+      recursive: true,
+    });
+    fs.writeFileSync(devActionDiscoveryFilePath(tmpDir), "{not valid json");
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     expect(readDevActionDiscoveryFile(tmpDir)).toBeUndefined();
     expect(warn).toHaveBeenCalled();
@@ -204,9 +277,11 @@ describe("dev action discovery file", () => {
   });
 
   it("treats a file with the wrong shape as absent rather than throwing", () => {
-    fs.mkdirSync(path.join(tmpDir, ".agent-native"), { recursive: true });
+    fs.mkdirSync(path.dirname(devActionDiscoveryFilePath(tmpDir)), {
+      recursive: true,
+    });
     fs.writeFileSync(
-      path.join(tmpDir, ".agent-native", "dev-server.json"),
+      devActionDiscoveryFilePath(tmpDir),
       JSON.stringify({ origin: "http://x" }),
     );
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -237,9 +312,11 @@ describe("mountDevActionForwardRoute", () => {
     mockResolveDeployEnvironment.mockReturnValue("local");
     mockResolveDevUserEmail.mockReset();
     mockResolveDevUserEmail.mockResolvedValue(undefined);
+    approvalAudit.mockClear();
   });
 
   afterEach(() => {
+    vi.unstubAllEnvs();
     removeDevActionDiscoveryFile(tmpDir);
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
@@ -252,12 +329,504 @@ describe("mountDevActionForwardRoute", () => {
     expect(event._status).toBe(401);
   });
 
+  it.each([undefined, false, "true", 1])(
+    "refuses a gated action without boolean approval (%j)",
+    async (approved) => {
+      writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+      const run = vi.fn();
+      const entry = defineAction({
+        schema: z.object({ action: z.string().default("delete") }),
+        needsApproval: true,
+        audit: { enabled: false },
+        run,
+      });
+      const handler = mountedHandler({ "delete-data": entry });
+      const event: any = {
+        _headers: { [DEV_ACTION_TOKEN_HEADER]: getDevActionToken() },
+        _body: { name: "delete-data", input: {}, approved },
+      };
+      expect(await handler(event)).toEqual({
+        ok: false,
+        errorCode: "approval_required",
+        error:
+          'Action "delete-data" requires human approval. Ask the person, then rerun with --approved.',
+        arguments: { action: "delete" },
+        argumentsHash: expect.any(String),
+      });
+      expect(event._status).toBe(409);
+      expect(run).not.toHaveBeenCalled();
+      expect(mockNotifyActionChange).not.toHaveBeenCalled();
+      expect(approvalAudit).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(["flag", "prompt"])(
+    "runs an explicitly approved call and audits %s outside the input",
+    async (approvalSource) => {
+      writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+      const run = vi.fn(async (args) => args);
+      const entry = defineAction({
+        schema: z.object({ action: z.string().default("delete") }).strict(),
+        needsApproval: true,
+        run,
+      });
+      const handler = mountedHandler({ "delete-data": entry });
+      const challenge = await handler({
+        _headers: { [DEV_ACTION_TOKEN_HEADER]: getDevActionToken() },
+        _body: { name: "delete-data", input: {} },
+      });
+      const response = await handler({
+        _headers: { [DEV_ACTION_TOKEN_HEADER]: getDevActionToken() },
+        _body: {
+          name: "delete-data",
+          input: {},
+          approved: true,
+          approvalSource,
+          ...(approvalSource === "prompt"
+            ? { approvalArgumentsHash: challenge.argumentsHash }
+            : {}),
+        },
+      });
+      expect(response).toEqual({ ok: true, result: { action: "delete" } });
+      expect(run).toHaveBeenCalledWith(
+        { action: "delete" },
+        expect.objectContaining({ caller: "cli" }),
+      );
+      // One row per run: the approval rides on the action's own audit event.
+      expect(approvalAudit).toHaveBeenCalledTimes(1);
+      expect(approvalAudit.mock.calls[0]![0]).toMatchObject({
+        caller: "cli",
+        action: "delete-data",
+        status: "success",
+        approval: approvalSource === "flag" ? "cli-flag" : "cli-prompt",
+      });
+      expect(mockNotifyActionChange).toHaveBeenCalledWith({
+        actionName: "delete-data",
+      });
+    },
+  );
+
+  it("runs the reviewed call on a prompted retry, once, after its dynamic defaults change", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    let destination = "reviewed@example.test";
+    const run = vi.fn(async (args) => args);
+    const handler = mountedHandler({
+      send: defineAction({
+        schema: z.object({
+          destination: z.string().default(() => destination),
+        }),
+        needsApproval: true,
+        audit: { enabled: false },
+        run,
+      }),
+    });
+    const headers = { [DEV_ACTION_TOKEN_HEADER]: getDevActionToken() };
+    const challenge = await handler({
+      _headers: headers,
+      _body: { name: "send", input: {} },
+    });
+    expect(challenge.arguments).toEqual({
+      destination: "reviewed@example.test",
+    });
+    destination = "changed@example.test";
+    const retry = (): any => ({
+      _headers: headers,
+      _body: {
+        name: "send",
+        input: {},
+        approved: true,
+        approvalSource: "prompt",
+        approvalArgumentsHash: challenge.argumentsHash,
+      },
+    });
+    expect(await handler(retry())).toEqual({
+      ok: true,
+      result: { destination: "reviewed@example.test" },
+    });
+    expect(run).toHaveBeenCalledTimes(1);
+
+    // The reviewed call runs once.
+    const replay = retry();
+    expect(await handler(replay)).toMatchObject({
+      ok: false,
+      errorCode: "approval_expired",
+    });
+    expect(replay._status).toBe(409);
+    expect(run).toHaveBeenCalledTimes(1);
+  });
+
+  it("refuses a replayed prompt approval whose arguments didn't change", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const run = vi.fn(async (args) => args);
+    const handler = mountedHandler({
+      "delete-data": defineAction({
+        schema: z.object({ action: z.string().default("delete") }),
+        needsApproval: true,
+        audit: { enabled: false },
+        run,
+      }),
+    });
+    const headers = { [DEV_ACTION_TOKEN_HEADER]: getDevActionToken() };
+    const challenge = await handler({
+      _headers: headers,
+      _body: { name: "delete-data", input: {} },
+    });
+    const retry = (): any => ({
+      _headers: headers,
+      _body: {
+        name: "delete-data",
+        input: {},
+        approved: true,
+        approvalSource: "prompt",
+        approvalArgumentsHash: challenge.argumentsHash,
+      },
+    });
+    expect(await handler(retry())).toEqual({
+      ok: true,
+      result: { action: "delete" },
+    });
+    const replay = retry();
+    expect(await handler(replay)).toMatchObject({
+      ok: false,
+      errorCode: "approval_expired",
+    });
+    expect(replay._status).toBe(409);
+    expect(run).toHaveBeenCalledTimes(1);
+  });
+
+  it("runs each of two identical refusals once", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const run = vi.fn(async (args) => args);
+    const handler = mountedHandler({
+      "delete-data": defineAction({
+        schema: z.object({ action: z.string().default("delete") }),
+        needsApproval: true,
+        audit: { enabled: false },
+        run,
+      }),
+    });
+    const headers = { [DEV_ACTION_TOKEN_HEADER]: getDevActionToken() };
+    const refuse = () =>
+      handler({
+        _headers: headers,
+        _body: { name: "delete-data", input: {} },
+      });
+    const first = await refuse();
+    const second = await refuse();
+    expect(second.argumentsHash).toBe(first.argumentsHash);
+    const confirm = (challenge: { argumentsHash: string }) =>
+      handler({
+        _headers: headers,
+        _body: {
+          name: "delete-data",
+          input: {},
+          approved: true,
+          approvalSource: "prompt",
+          approvalArgumentsHash: challenge.argumentsHash,
+        },
+      });
+    expect(await confirm(first)).toMatchObject({ ok: true });
+    expect(await confirm(second)).toMatchObject({ ok: true });
+    expect(await confirm(second)).toMatchObject({
+      ok: false,
+      errorCode: "approval_expired",
+    });
+    expect(run).toHaveBeenCalledTimes(2);
+
+    // An expired refusal doesn't use up a newer identical one.
+    const now = vi.spyOn(Date, "now");
+    try {
+      now.mockReturnValue(1_000_000);
+      await refuse();
+      now.mockReturnValue(1_000_000 + 10 * 60_000 - 5);
+      const fresh = await refuse();
+      now.mockReturnValue(1_000_000 + 10 * 60_000);
+      expect(await confirm(fresh)).toMatchObject({ ok: true });
+      expect(await confirm(fresh)).toMatchObject({
+        ok: false,
+        errorCode: "approval_expired",
+      });
+      expect(run).toHaveBeenCalledTimes(3);
+    } finally {
+      now.mockRestore();
+    }
+  });
+
+  it("holds a reviewed call for 10 minutes", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const run = vi.fn(async (args) => args);
+    const handler = mountedHandler({
+      "delete-data": defineAction({
+        schema: z.object({ action: z.string().default("delete") }),
+        needsApproval: true,
+        audit: { enabled: false },
+        run,
+      }),
+    });
+    const headers = { [DEV_ACTION_TOKEN_HEADER]: getDevActionToken() };
+    const now = vi.spyOn(Date, "now");
+    try {
+      const confirmAfter = async (elapsedMs: number) => {
+        now.mockReturnValue(1_000_000);
+        const challenge = await handler({
+          _headers: headers,
+          _body: { name: "delete-data", input: {} },
+        });
+        now.mockReturnValue(1_000_000 + elapsedMs);
+        return handler({
+          _headers: headers,
+          _body: {
+            name: "delete-data",
+            input: {},
+            approved: true,
+            approvalSource: "prompt",
+            approvalArgumentsHash: challenge.argumentsHash,
+          },
+        });
+      };
+      expect(await confirmAfter(10 * 60_000 - 1)).toMatchObject({ ok: true });
+      expect(await confirmAfter(10 * 60_000)).toMatchObject({
+        ok: false,
+        errorCode: "approval_expired",
+      });
+      expect(run).toHaveBeenCalledTimes(1);
+    } finally {
+      now.mockRestore();
+    }
+  });
+
+  it("refuses a prompted retry after the action reloads", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const define = (run: () => unknown) =>
+      defineAction({
+        schema: z.object({ action: z.string().default("delete") }),
+        needsApproval: true,
+        audit: { enabled: false },
+        run,
+      });
+    const stale = vi.fn();
+    const reloaded = vi.fn();
+    const actions: Record<string, ReturnType<typeof define>> = {
+      "delete-data": define(stale),
+    };
+    const handler = mountedHandler(actions);
+    const headers = { [DEV_ACTION_TOKEN_HEADER]: getDevActionToken() };
+    const challenge = await handler({
+      _headers: headers,
+      _body: { name: "delete-data", input: {} },
+    });
+    actions["delete-data"] = define(reloaded);
+    expect(
+      await handler({
+        _headers: headers,
+        _body: {
+          name: "delete-data",
+          input: {},
+          approved: true,
+          approvalSource: "prompt",
+          approvalArgumentsHash: challenge.argumentsHash,
+        },
+      }),
+    ).toMatchObject({ ok: false, errorCode: "approval_expired" });
+    expect(stale).not.toHaveBeenCalled();
+    expect(reloaded).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["the server lost the reviewed call", true],
+    ["no refusal showed the call", false],
+  ])("refuses a prompt approval when %s", async (_case, refusedFirst) => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const run = vi.fn();
+    const actions = {
+      "delete-data": defineAction({
+        schema: z.object({ action: z.string().default("delete") }),
+        needsApproval: true,
+        audit: { enabled: false },
+        run,
+      }),
+    };
+    const headers = { [DEV_ACTION_TOKEN_HEADER]: getDevActionToken() };
+    const challenge = refusedFirst
+      ? await mountedHandler(actions)({
+          _headers: headers,
+          _body: { name: "delete-data", input: {} },
+        })
+      : undefined;
+    // A restarted dev server mounts the route again with nothing held.
+    const handler = mountedHandler(actions);
+    const event: any = {
+      _headers: headers,
+      _body: {
+        name: "delete-data",
+        input: {},
+        approved: true,
+        approvalSource: "prompt",
+        ...(challenge
+          ? { approvalArgumentsHash: challenge.argumentsHash }
+          : {}),
+      },
+    };
+    expect(await handler(event)).toEqual({
+      ok: false,
+      errorCode: "approval_expired",
+      error:
+        'Action "delete-data" has no pending confirmation for this call. A confirmation runs once, and expires after 10 minutes or a dev server restart. Run the command again to review it.',
+    });
+    expect(event._status).toBe(409);
+    expect(run).not.toHaveBeenCalled();
+    expect(approvalAudit).not.toHaveBeenCalled();
+  });
+
+  it("preserves audit records for validation failures before a handler runs", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const run = vi.fn();
+    const handler = mountedHandler({
+      invalid: defineAction({ schema: z.object({ name: z.string() }), run }),
+    });
+    const response = await handler({
+      _headers: { [DEV_ACTION_TOKEN_HEADER]: getDevActionToken() },
+      _body: { name: "invalid", input: {} },
+    });
+    expect(response.ok).toBe(false);
+    expect(run).not.toHaveBeenCalled();
+    expect(approvalAudit).toHaveBeenCalledTimes(1);
+    expect(approvalAudit.mock.calls[0]![0]).toMatchObject({
+      action: "invalid",
+      caller: "cli",
+      status: "error",
+      approval: null,
+    });
+  });
+
+  it("evaluates function gates with prepared defaults and cli context", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const run = vi.fn(async (args) => args);
+    const entry = defineAction({
+      schema: z.object({ action: z.string().default("delete") }),
+      needsApproval: (args, ctx) =>
+        ctx?.caller === "cli" && args.action === "delete",
+      audit: { enabled: false },
+      run,
+    });
+    const handler = mountedHandler({ conditional: entry });
+    const call = (input: unknown) =>
+      handler({
+        _headers: { [DEV_ACTION_TOKEN_HEADER]: getDevActionToken() },
+        _body: { name: "conditional", input },
+      });
+    expect(await call({})).toMatchObject({
+      ok: false,
+      errorCode: "approval_required",
+    });
+    expect(run).not.toHaveBeenCalled();
+    expect(await call({ action: "read" })).toEqual({
+      ok: true,
+      result: { action: "read" },
+    });
+    expect(approvalAudit).not.toHaveBeenCalled();
+  });
+
+  it.each([undefined, true])(
+    "does not add an approval audit for ungated calls (%j)",
+    async (approved) => {
+      writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+      const run = vi.fn(async (args) => args);
+      const handler = mountedHandler({
+        ungated: defineAction({
+          schema: z.object({}),
+          audit: { enabled: false },
+          run,
+        }),
+      });
+      expect(
+        await handler({
+          _headers: { [DEV_ACTION_TOKEN_HEADER]: getDevActionToken() },
+          _body: { name: "ungated", input: {}, approved },
+        }),
+      ).toEqual({ ok: true, result: {} });
+      expect(run).toHaveBeenCalledTimes(1);
+      expect(approvalAudit).not.toHaveBeenCalled();
+    },
+  );
+
+  it("fails closed when a predicate throws", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const run = vi.fn();
+    const handler = mountedHandler({
+      gated: {
+        needsApproval: () => {
+          throw new Error("predicate failed");
+        },
+        run,
+      },
+    });
+    expect(
+      await handler({
+        _headers: { [DEV_ACTION_TOKEN_HEADER]: getDevActionToken() },
+        _body: { name: "gated" },
+      }),
+    ).toMatchObject({ ok: false, errorCode: "approval_required" });
+    expect(run).not.toHaveBeenCalled();
+  });
+
   it("rejects a non-loopback request with 401", async () => {
     mockIsLoopbackRequest.mockReturnValue(false);
     const handler = mountedHandler({});
     const event: any = { _headers: {} };
     await expect(handler(event)).resolves.toMatchObject({ ok: false });
     expect(event._status).toBe(401);
+  });
+
+  it.each([
+    { "x-forwarded-for": "203.0.113.7" },
+    { "x-forwarded-host": "preview.example.dev" },
+    { forwarded: "for=203.0.113.7;host=preview.example.dev;proto=https" },
+    { "x-real-ip": "203.0.113.7" },
+    { host: "preview.example.dev" },
+  ])(
+    "refuses a proxied call carrying %j even with the right token",
+    async (headers) => {
+      mockIsLoopbackRequest.mockImplementation((event) =>
+        isLoopbackPeerRequest(event as H3Event),
+      );
+      writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+      const run = vi.fn();
+      const handler = mountedHandler({
+        echo: defineAction({ schema: z.object({}), run }),
+      });
+      const event = proxiedEvent(headers, { name: "echo" });
+      await expect(handler(event)).resolves.toMatchObject({ ok: false });
+      expect(event._status).toBe(401);
+      expect(run).not.toHaveBeenCalled();
+    },
+  );
+
+  it("still runs the local CLI's call, including through a local dev proxy", async () => {
+    mockIsLoopbackRequest.mockImplementation((event) =>
+      isLoopbackPeerRequest(event as H3Event),
+    );
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const run = vi.fn(async () => "ran");
+    const handler = mountedHandler({
+      echo: defineAction({ schema: z.object({}), run }),
+    });
+    for (const headers of [
+      { host: "127.0.0.1:8080" },
+      {
+        host: "127.0.0.1:3001",
+        "x-forwarded-host": "localhost:8080",
+        "x-forwarded-for": "::1",
+        "x-forwarded-proto": "http",
+      },
+    ]) {
+      const event = proxiedEvent(headers, { name: "echo" });
+      await expect(handler(event)).resolves.toMatchObject({
+        ok: true,
+        result: "ran",
+      });
+    }
+    expect(run).toHaveBeenCalledTimes(2);
   });
 
   it("rejects a missing or wrong dev token with 401", async () => {
@@ -369,6 +938,32 @@ describe("mountDevActionForwardRoute", () => {
     });
   });
 
+  it("runs the action in its own frame, without the evidence of an invocation it runs inside", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const seen: unknown[] = [];
+    const handler = mountedHandler({
+      child: { run: async () => seen.push(currentInvocationEvidence()) },
+    });
+    const evidence = {
+      auditOverride: { approval: "a2a-review" as const, threadId: "task-1" },
+    };
+    const outer = {
+      run: () =>
+        handler({
+          _headers: {
+            host: "localhost:8100",
+            [DEV_ACTION_TOKEN_HEADER]: getDevActionToken(),
+            [DEV_ACTION_USER_HEADER]: "owner@example.test",
+          },
+          _body: { name: "child", input: {} },
+        }),
+    };
+
+    const response = await runActionInvocation(outer, {}, undefined, evidence);
+    expect(response.ok).toBe(true);
+    expect(seen).toEqual([undefined]);
+  });
+
   it("forwards a hidden browser handoff without making it enumerable in the result", async () => {
     writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
     const token = getDevActionToken()!;
@@ -408,6 +1003,87 @@ describe("mountDevActionForwardRoute", () => {
     const response = await handler(event);
     expect(mockResolveDevUserEmail).toHaveBeenCalledTimes(1);
     expect((response.result as any).userEmail).toBe("resolved@example.test");
+  });
+
+  it("runs in the org the app would use for the user when no org header is sent", async () => {
+    // Without AGENT_ORG_ID the CLI sends no org header. The action must still
+    // see the rows the user sees in the app, which are scoped to their org.
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const token = getDevActionToken()!;
+    // The org lookup only runs against a local database that exists.
+    vi.stubEnv("DATABASE_URL", `pglite:${tmpDir}`);
+    mockResolveOrgIdForEmail.mockClear();
+    mockResolveOrgIdForEmail.mockResolvedValueOnce("org_ui");
+    const run = vi.fn(async (_params: unknown, ctx: unknown) => ctx);
+    const handler = mountedHandler({ "do-thing": { run } as any });
+
+    const response = await handler({
+      _headers: {
+        [DEV_ACTION_TOKEN_HEADER]: token,
+        [DEV_ACTION_USER_HEADER]: "owner@example.test",
+      },
+      _body: { name: "do-thing" },
+    });
+
+    expect(response.ok).toBe(true);
+    expect(response.result).toMatchObject({
+      userEmail: "owner@example.test",
+      orgId: "org_ui",
+    });
+    expect(mockResolveOrgIdForEmail).toHaveBeenCalledWith("owner@example.test");
+  });
+
+  it("keeps a personal caller out of the user's org", async () => {
+    // A personal agent request's shell runs `pnpm action` with
+    // AGENT_ORG_SCOPE=personal, which the CLI forwards as this header.
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const token = getDevActionToken()!;
+    mockResolveOrgIdForEmail.mockClear();
+    mockResolveOrgIdForEmail.mockResolvedValue("org_ui");
+    const run = vi.fn(async () => ({
+      orgId: getRequestOrgId() ?? null,
+      orgScope: getRequestContext()?.orgScope ?? null,
+    }));
+    const handler = mountedHandler({ "do-thing": { run } as any });
+
+    const response = await handler({
+      _headers: {
+        [DEV_ACTION_TOKEN_HEADER]: token,
+        [DEV_ACTION_USER_HEADER]: "owner@example.test",
+        // An org from the caller's `.env` must not override the personal scope.
+        [DEV_ACTION_ORG_HEADER]: "org_from_env_file",
+        [DEV_ACTION_ORG_SCOPE_HEADER]: "personal",
+      },
+      _body: { name: "do-thing" },
+    });
+
+    expect(response.ok).toBe(true);
+    expect(response.result).toEqual({ orgId: null, orgScope: "personal" });
+    expect(mockResolveOrgIdForEmail).not.toHaveBeenCalled();
+    mockResolveOrgIdForEmail.mockResolvedValue(null);
+  });
+
+  it("reports a failed org lookup like any other action error", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const token = getDevActionToken()!;
+    vi.stubEnv("DATABASE_URL", `pglite:${tmpDir}`);
+    mockResolveOrgIdForEmail.mockRejectedValueOnce(
+      new Error("database is starting up"),
+    );
+    const run = vi.fn();
+    const handler = mountedHandler({ "do-thing": { run } as any });
+    const event: any = {
+      _headers: {
+        [DEV_ACTION_TOKEN_HEADER]: token,
+        [DEV_ACTION_USER_HEADER]: "owner@example.test",
+      },
+      _body: { name: "do-thing" },
+    };
+
+    const response = await handler(event);
+    expect(response).toEqual({ ok: false, error: "database is starting up" });
+    expect(event._status).toBe(500);
+    expect(run).not.toHaveBeenCalled();
   });
 
   it("returns 500 with the thrown message when the action fails, without notifying a change", async () => {
@@ -479,6 +1155,21 @@ describe("mountDevDbQueryForwardRoute", () => {
     mockIsLoopbackRequest.mockReturnValue(false);
     const handler = mountedDbQueryHandler();
     const event: any = { _headers: {} };
+    await expect(handler(event)).resolves.toMatchObject({ ok: false });
+    expect(event._status).toBe(401);
+    expect(mockRunDbQuery).not.toHaveBeenCalled();
+  });
+
+  it("refuses a proxied query even with the right token", async () => {
+    mockIsLoopbackRequest.mockImplementation((event) =>
+      isLoopbackPeerRequest(event as H3Event),
+    );
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const handler = mountedDbQueryHandler();
+    const event = proxiedEvent(
+      { "x-forwarded-for": "203.0.113.7" },
+      { sql: "select 1" },
+    );
     await expect(handler(event)).resolves.toMatchObject({ ok: false });
     expect(event._status).toBe(401);
     expect(mockRunDbQuery).not.toHaveBeenCalled();
@@ -582,6 +1273,85 @@ describe("mountDevDbQueryForwardRoute", () => {
     const response = await handler(event);
     expect(mockResolveDevUserEmail).toHaveBeenCalledTimes(1);
     expect(response.rows).toEqual([{ userEmail: "resolved@example.test" }]);
+  });
+
+  it("runs the query in the org the app would use for the user when no org header is sent", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const token = getDevActionToken()!;
+    // The org lookup only runs against a local database that exists.
+    vi.stubEnv("DATABASE_URL", `pglite:${tmpDir}`);
+    mockResolveOrgIdForEmail.mockClear();
+    mockResolveOrgIdForEmail.mockResolvedValueOnce("org_ui");
+    mockRunDbQuery.mockImplementation(async () => ({
+      rows: [{ userEmail: getRequestUserEmail(), orgId: getRequestOrgId() }],
+      sql: "SELECT 1",
+    }));
+    const handler = mountedDbQueryHandler();
+
+    const response = await handler({
+      _headers: {
+        [DEV_ACTION_TOKEN_HEADER]: token,
+        [DEV_ACTION_USER_HEADER]: "owner@example.test",
+      },
+      _body: { sql: "SELECT 1" },
+    });
+
+    expect(response.rows).toEqual([
+      { userEmail: "owner@example.test", orgId: "org_ui" },
+    ]);
+    expect(mockResolveOrgIdForEmail).toHaveBeenCalledWith("owner@example.test");
+  });
+
+  it("keeps a personal query out of the user's org", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const token = getDevActionToken()!;
+    mockResolveOrgIdForEmail.mockClear();
+    mockResolveOrgIdForEmail.mockResolvedValue("org_ui");
+    mockRunDbQuery.mockImplementation(async () => ({
+      rows: [
+        {
+          orgId: getRequestOrgId() ?? null,
+          orgScope: getRequestContext()?.orgScope ?? null,
+        },
+      ],
+      sql: "SELECT 1",
+    }));
+    const handler = mountedDbQueryHandler();
+
+    const response = await handler({
+      _headers: {
+        [DEV_ACTION_TOKEN_HEADER]: token,
+        [DEV_ACTION_USER_HEADER]: "owner@example.test",
+        [DEV_ACTION_ORG_SCOPE_HEADER]: "personal",
+      },
+      _body: { sql: "SELECT 1" },
+    });
+
+    expect(response.rows).toEqual([{ orgId: null, orgScope: "personal" }]);
+    expect(mockResolveOrgIdForEmail).not.toHaveBeenCalled();
+    mockResolveOrgIdForEmail.mockResolvedValue(null);
+  });
+
+  it("reports a failed org lookup like any other query error", async () => {
+    writeDevActionDiscoveryFile(tmpDir, "http://127.0.0.1:1", "k");
+    const token = getDevActionToken()!;
+    vi.stubEnv("DATABASE_URL", `pglite:${tmpDir}`);
+    mockResolveOrgIdForEmail.mockRejectedValueOnce(
+      new Error("database is starting up"),
+    );
+    const handler = mountedDbQueryHandler();
+    const event: any = {
+      _headers: {
+        [DEV_ACTION_TOKEN_HEADER]: token,
+        [DEV_ACTION_USER_HEADER]: "owner@example.test",
+      },
+      _body: { sql: "SELECT 1" },
+    };
+
+    const response = await handler(event);
+    expect(response).toEqual({ ok: false, error: "database is starting up" });
+    expect(event._status).toBe(500);
+    expect(mockRunDbQuery).not.toHaveBeenCalled();
   });
 
   it("returns 500 with the thrown message when runDbQuery rejects the query", async () => {
@@ -774,7 +1544,7 @@ describe("auth guard exemption", () => {
     expect(index).toBeGreaterThan(-1);
     const bypass = source.slice(index, index + 200);
     expect(bypass).toContain('resolveDeployEnvironment() !== "production"');
-    expect(bypass).toContain("isLoopbackRequest(event)");
+    expect(bypass).toContain("isLoopbackPeerRequest(event)");
   }
 
   it("keeps the loopback dev-action bypass in auth.ts", () => {

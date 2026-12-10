@@ -80,6 +80,7 @@ import {
 import { ProviderDialog } from "./ProviderDialog.js";
 import { RemoveProviderDialog } from "./RemoveProviderDialog.js";
 import { RestrictKeysDialog } from "./RestrictKeysDialog.js";
+import { T3CodeRow } from "./T3CodeRow.js";
 
 const K = "agentChat.settingsModel.";
 // The row labels settings search already uses for these rows.
@@ -351,6 +352,9 @@ export default function ModelSettingsPage(_props: SettingsPageProps) {
           chatgpt={chatgptModels}
           builder={builder}
           hasProvider={!needsProvider}
+          onAddProvider={
+            canAdd ? () => openProviderDialog({ mode: "add" }) : undefined
+          }
         />
       </div>
       <ProviderDialog
@@ -564,6 +568,7 @@ function PersonalProvidersGroup({
           />
         ))}
         <ChatGPTSubscriptionRow />
+        <T3CodeRow />
         {!hasProviderRows && restricted ? (
           <SettingsEmpty icon={IconLock} title={t(`${K}restricted`)} />
         ) : null}
@@ -727,7 +732,22 @@ function KeyProviderRow({
 
   let description: ReactNode;
   let control: ReactNode = null;
-  if (key.rejectedAt) {
+  if (key.unreadable) {
+    description = t(`${K}unreadable`);
+    if (canManage) {
+      control = (
+        <RowButton onClick={onManage}>
+          {t(
+            key.unreadableEndpoint && !key.unreadableKey
+              ? `${K}replaceEndpoint`
+              : `${K}replaceKey`,
+          )}
+        </RowButton>
+      );
+    } else {
+      description = t(`${K}unreadableAskAdmin`);
+    }
+  } else if (key.rejectedAt) {
     const date = formatters.formatDate(key.rejectedAt, {
       month: "short",
       day: "numeric",
@@ -794,12 +814,14 @@ function OrganizationSettingsGroup({
   chatgpt,
   builder,
   hasProvider,
+  onAddProvider,
 }: {
   listing: ModelProvidersListing;
   models: ModelsReadState;
   chatgpt: ChatGPTModelsState;
   builder: BuilderConnectFlow;
   hasProvider: boolean;
+  onAddProvider?: () => void;
 }) {
   const t = useT();
   const hasOrg = listing.hasOrganization;
@@ -815,6 +837,7 @@ function OrganizationSettingsGroup({
         chatgpt={chatgpt}
         builder={builder}
         hasProvider={hasProvider}
+        onAddProvider={onAddProvider}
       />
       {hasOrg && listing.canManageOrg ? <RestrictKeysRow /> : null}
       <MaxIterationsRow />
@@ -828,12 +851,14 @@ function DefaultModelRow({
   chatgpt,
   builder,
   hasProvider,
+  onAddProvider,
 }: {
   listing: ModelProvidersListing;
   models: ModelsReadState;
   chatgpt: ChatGPTModelsState;
   builder: BuilderConnectFlow;
   hasProvider: boolean;
+  onAddProvider?: () => void;
 }) {
   const t = useT();
   const queryClient = useQueryClient();
@@ -957,7 +982,10 @@ function DefaultModelRow({
             className="h-8 w-64 max-w-full"
             data-default-model-loading=""
           />
-        ) : modelsRead.status === "error" ? null : waitingForProvider ||
+        ) : modelsRead.status === "error" ? null : waitingForProvider &&
+          onAddProvider ? (
+          <AddProviderButton variant="outline" onClick={onAddProvider} />
+        ) : waitingForProvider ||
           (listing.canUpdateDefault && allGroups.length === 0) ? (
           <Select disabled>
             <SelectTrigger

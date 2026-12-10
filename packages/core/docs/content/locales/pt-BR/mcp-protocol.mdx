@@ -173,7 +173,7 @@ Auto-mounted on every app. Speaks the standard MCP handshake (`initialize` → `
 
 </Endpoint>
 
-Se uma ação declarar `mcpApp`, o servidor também anunciará a extensão oficial de aplicativos MCP (`io.modelcontextprotocol/ui`) e oferecerá suporte a `resources/list`, `resources/templates/list` e `resources/read` para o recurso do aplicativo. Hosts que renderizam aplicativos MCP podem mostrar o UI inline; hosts que não o fazem ainda podem chamar a ferramenta e usar o fallback de link direto. Os produtos UIs devem usar `embedApp()` para que a superfície inline seja a rota real do aplicativo React ou uma rota focada que renderize um componente React compartilhado, como um gráfico do Analytics, e não uma implementação HTML simples e separada. O servidor emite metadados de aplicativos MCP padrão e metadados de compatibilidade de aplicativos ChatGPT SDK para que hosts compatíveis com aplicativos possam encontrar o mesmo recurso `ui://`. A matriz de extensão oficial atual inclui Claude, Claude Desktop, VS Code GitHub Copilot, Goose, Postman, MCPJam, ChatGPT e Cursor; o suporte do host varia de acordo com a versão e o plano, portanto, use o [External Agents MCP Apps notes](/docs/external-agents#mcp-apps-compatibility) para orientação ao usuário.
+Se uma ação declarar `mcpApp`, o servidor também anunciará a extensão oficial de aplicativos MCP (`io.modelcontextprotocol/ui`) e oferecerá suporte a `resources/list`, `resources/templates/list` e `resources/read` para o recurso do aplicativo. Hosts que renderizam aplicativos MCP podem mostrar o UI inline; hosts que não o fazem ainda podem chamar a ferramenta e usar o fallback de link direto. Os produtos UIs devem usar `embedApp()` para que a superfície inline seja a rota real do aplicativo React ou uma rota focada que renderize um componente React compartilhado, como um gráfico do Analytics, e não uma implementação HTML simples e separada. O servidor emite metadados de aplicativos MCP padrão e metadados de compatibilidade de aplicativos ChatGPT SDK para que hosts compatíveis com aplicativos possam encontrar o mesmo recurso `ui://`. Consulte [MCP Apps](/docs/mcp-apps#client-support) para os hosts compatíveis e os clientes que usam links de fallback.
 
 ### Ponte incorporada do aplicativo MCP {#mcp-app-embed-bridge}
 
@@ -247,6 +247,13 @@ com os mesmos `poll.arguments`, incluindo o `taskHandle` quando presente. Result
 legados sem identificador devem reutilizar o mesmo `app` e `taskId`; nunca reenvie `ask_app` para recuperar,
 pois o envio pode duplicar o trabalho. Erros permanentes de autenticação, de não
 encontrado e de protocolo continuam sendo erros.
+
+Um `taskHandle` expira uma hora depois que `ask_app` o retorna. Quando
+`ask_app_status` rejeitar um identificador como inválido ou expirado, continue
+consultando a mesma tarefa com o `app` e o `taskId` do resultado de `ask_app`
+e sem `taskHandle`; a mensagem de erro também diz isso. Sem o identificador, a
+chamada de status encontra o app novamente pela descoberta, então só funciona
+enquanto o app ainda puder ser descoberto.
 
 ## Autenticação {#authentication}
 

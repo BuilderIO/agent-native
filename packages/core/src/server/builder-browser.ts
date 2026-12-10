@@ -16,6 +16,7 @@ import {
 
 import { ActionContractError } from "../action.js";
 import { getSetting } from "../settings/store.js";
+import { safeJsonForHtml } from "../shared/agent-readable-resource.js";
 import { applyBuilderUtmTrackingParams } from "../shared/builder-link-tracking.js";
 import {
   base64ByteLength,
@@ -109,14 +110,111 @@ export interface BuilderRelayRequestBody {
   credentials: BuilderRelayCredentials;
 }
 
+/** The request never produced an HTTP answer, or the answer was unusable. */
+export type BuilderProvisioningTransportFailure =
+  | "timeout"
+  | "unreachable"
+  | "invalid_response";
+
 export class BuilderAccountProvisioningError extends Error {
   readonly code: string | null;
+  readonly upstreamStatus: number | null;
+  readonly upstreamErrorBody: string | null;
+  readonly upstreamBodyReadErrorType: string | null;
+  readonly transport: BuilderProvisioningTransportFailure | null;
 
-  constructor(message: string, code?: string) {
+  constructor(
+    message: string,
+    code?: string,
+    upstreamStatus: number | null = null,
+    upstreamErrorBody: string | null = null,
+    upstreamBodyReadErrorType: string | null = null,
+    transport: BuilderProvisioningTransportFailure | null = null,
+  ) {
     super(message);
     this.name = "BuilderAccountProvisioningError";
     this.code = code ?? null;
+    this.upstreamStatus = upstreamStatus;
+    this.upstreamErrorBody = upstreamErrorBody;
+    this.upstreamBodyReadErrorType = upstreamBodyReadErrorType;
+    this.transport = transport;
   }
+}
+
+export type BuilderProvisioningFailureCode =
+  | "provision_timeout"
+  | "provision_unreachable"
+  | "provision_invalid_response"
+  | "provision_rejected"
+  | "provision_rate_limited"
+  | "provision_invalid_request"
+  | "provision_upstream_error"
+  | "provision_failed";
+
+/** Each failure mode names itself; only a status we have no reading for is `provision_failed`. */
+export function classifyBuilderProvisioningFailure(
+  error: BuilderAccountProvisioningError | null,
+): { code: BuilderProvisioningFailureCode; message: string } {
+  if (!error) {
+    return {
+      code: "provision_failed",
+      message:
+        "Couldn't create your Builder.io account. Try again or sign in with an existing account.",
+    };
+  }
+  if (error.transport === "timeout") {
+    return {
+      code: "provision_timeout",
+      message: "Builder.io took too long to respond. Try again in a moment.",
+    };
+  }
+  if (error.transport === "unreachable") {
+    return {
+      code: "provision_unreachable",
+      message:
+        "Couldn't reach Builder.io from this app. Check the connection and try again.",
+    };
+  }
+  if (error.transport === "invalid_response") {
+    return {
+      code: "provision_invalid_response",
+      message:
+        "Builder.io answered with an unexpected response while creating your account. Try again or sign in with an existing account.",
+    };
+  }
+  const status = error.upstreamStatus;
+  if (status === 401 || status === 403) {
+    return {
+      code: "provision_rejected",
+      message:
+        "Builder.io rejected account creation from this app. Sign in with an existing Builder.io account instead.",
+    };
+  }
+  if (status === 429) {
+    return {
+      code: "provision_rate_limited",
+      message:
+        "Builder.io is limiting account creation right now. Wait a minute and try again.",
+    };
+  }
+  if (status === 400 || status === 422) {
+    return {
+      code: "provision_invalid_request",
+      message:
+        "Builder.io couldn't accept the account details for this email. Sign in with an existing Builder.io account instead.",
+    };
+  }
+  if (status !== null && status >= 500) {
+    return {
+      code: "provision_upstream_error",
+      message: "Builder.io is having trouble right now. Try again shortly.",
+    };
+  }
+  return {
+    code: "provision_failed",
+    message:
+      "Couldn't create your Builder.io account. Try again or sign in with an existing account.",
+  };
 }
 
 export function isBuilderAccountAlreadyExistsError(error: unknown): boolean {
@@ -790,6 +888,7 @@ export interface BuilderBrowserStatus {
   envManaged: boolean;
   credentialSource?: "user" | "org" | "workspace" | "env";
   canDisconnect?: boolean;
+  builderReauthorizationRequired?: boolean;
   authError?: { message: string; at: number };
   connectError?: { message: string; at: number; code?: string };
   appHost: string;
@@ -1123,6 +1222,33 @@ async function resolveDispatchBuilderProjectId(): Promise<DispatchBuilderProject
   }
 }
 
+type BuilderBranchProjectProvider = () =>
+  | string
+  | undefined
+  | Promise<string | undefined>;
+
+let builderBranchProjectProvider: BuilderBranchProjectProvider | null = null;
+
+/**
+ * A host that binds each view to a Builder project (Design, mounted inside
+ * Builder) names that project here, so a code-change handoff targets the
+ * project the user is looking at rather than one deployment-wide setting.
+ * Return `undefined` when the request has no bound project; the usual
+ * Dispatch, env and secret lookups then apply. See
+ * `resolveBuilderHandoffProjectId`.
+ */
+export function registerBuilderBranchProject(
+  provider: BuilderBranchProjectProvider | null,
+): void {
+  builderBranchProjectProvider = provider;
+}
+
+export const BUILDER_BRANCH_PROJECT_ID_SECRET_KEYS = [
+  "DISPATCH_BUILDER_PROJECT_ID",
+  "BUILDER_BRANCH_PROJECT_ID",
+  "BUILDER_PROJECT_ID",
+] as const;
+
 export async function resolveBuilderBranchProjectId(): Promise<string> {
   const dispatchProject = await resolveDispatchBuilderProjectId();
   if (dispatchProject.status === "unreadable") return "";
@@ -1134,11 +1260,7 @@ export async function resolveBuilderBranchProjectId(): Promise<string> {
 
   try {
     const { resolveSecret } = await import("./credential-provider.js");
-    for (const key of [
-      "DISPATCH_BUILDER_PROJECT_ID",
-      "BUILDER_BRANCH_PROJECT_ID",
-      "BUILDER_PROJECT_ID",
-    ]) {
+    for (const key of BUILDER_BRANCH_PROJECT_ID_SECRET_KEYS) {
       const value = await resolveSecret(key);
       if (value?.trim()) return value.trim();
     }
@@ -1147,6 +1269,26 @@ export async function resolveBuilderBranchProjectId(): Promise<string> {
   }
 
   return "";
+}
+
+/**
+ * The project a code-change handoff targets: the one the host binds to the
+ * current view when it names one, otherwise the deployment's configured
+ * project. Only the handoff uses this. Realtime channels and Builder status
+ * keep the deployment's project, so a view bound elsewhere cannot move them.
+ */
+export async function resolveBuilderHandoffProjectId(): Promise<string> {
+  if (builderBranchProjectProvider) {
+    try {
+      const hostProjectId = (await builderBranchProjectProvider())?.trim();
+      if (hostProjectId) return hostProjectId;
+    } catch {
+      // coercion-ok: fails closed like an unreadable Dispatch setting, so no
+      // other project stands in for the one the host could not name.
+      return "";
+    }
+  }
+  return resolveBuilderBranchProjectId();
 }
 
 export async function resolveIsBuilderBranchingEnabled(): Promise<boolean> {
@@ -1574,6 +1716,11 @@ function getConfiguredBuilderFallbackOrigin(event: H3Event): string | null {
   return isConfiguredAppOrigin(origin) ? origin : null;
 }
 
+function requestProtocol(event: H3Event): "http" | "https" {
+  const socket = event.node?.req.socket as { encrypted?: boolean } | undefined;
+  return socket?.encrypted ? "https" : "http";
+}
+
 export function getBuilderBrowserOriginForEvent(event: H3Event): string {
   const signedPreviewOrigin = getSignedBuilderPreviewOriginFromEvent(event);
   if (signedPreviewOrigin) return signedPreviewOrigin;
@@ -1596,9 +1743,11 @@ export function getBuilderBrowserOriginForEvent(event: H3Event): string {
   const proto =
     rawProto === "http" || rawProto === "https"
       ? rawProto
-      : process.env.NODE_ENV === "production"
-        ? "https"
-        : "http";
+      : isLoopbackBuilderRequestHost(headerHost)
+        ? requestProtocol(event)
+        : process.env.NODE_ENV === "production"
+          ? "https"
+          : "http";
   return `${proto}://${headerHost}`;
 }
 
@@ -1781,7 +1930,16 @@ export function resolveBuilderCallbackReturnUrl(options: {
 const BUILDER_CALLBACK_THEME_SCRIPT = `<script>
 (function () {
   try {
-    var stored = window.localStorage && window.localStorage.getItem("theme");
+    var stored = null;
+    if (window.localStorage) {
+      for (var i = 0; i < window.localStorage.length; i++) {
+        var key = window.localStorage.key(i);
+        if (key === "theme" || (key && key.slice(-6) === ":theme")) {
+          var value = window.localStorage.getItem(key);
+          if (value === "light" || value === "dark") { stored = value; if (key === "theme") break; }
+        }
+      }
+    }
     var resolved;
     if (stored === "light" || stored === "dark") {
       resolved = stored;
@@ -1922,16 +2080,16 @@ export function createBuilderBrowserCallbackPage(
   previewUrl: string,
   opts: { parentOrigin?: string; attemptId?: string } = {},
 ): string {
-  const escapedUrl = JSON.stringify(previewUrl);
-  const escapedAttemptId = JSON.stringify(opts.attemptId ?? null);
+  const escapedUrl = safeJsonForHtml(previewUrl);
+  const escapedAttemptId = safeJsonForHtml(opts.attemptId ?? null);
   const parentOrigin =
     safeOriginFromUrl(opts.parentOrigin) ?? safeOriginFromUrl(previewUrl);
-  const escapedTargetOrigin = JSON.stringify(parentOrigin ?? "*");
+  const escapedTargetOrigin = safeJsonForHtml(parentOrigin ?? "*");
   return `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Builder connected</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1947,7 +2105,7 @@ export function createBuilderBrowserCallbackPage(
       <h1>Builder connected</h1>
       <p>Browser access is now available to your app.</p>
       <p class="muted">You can close this tab and return to the workspace.</p>
-      <a class="btn" href=${escapedUrl}>Open the workspace</a>
+      <a class="btn" href="${escapeHtml(previewUrl)}">Open the workspace</a>
     </main>
     <script>
       // Tell the opener tab the connect succeeded. The parent has two ways
@@ -2001,11 +2159,11 @@ export function createBuilderBrowserCallbackErrorPage(
     attemptId?: string;
   } = {},
 ): string {
-  const escapedMessage = JSON.stringify(message);
-  const escapedCode = JSON.stringify(opts.code ?? null);
-  const escapedAttemptId = JSON.stringify(opts.attemptId ?? null);
+  const escapedMessage = safeJsonForHtml(message);
+  const escapedCode = safeJsonForHtml(opts.code ?? null);
+  const escapedAttemptId = safeJsonForHtml(opts.attemptId ?? null);
   const parentOrigin = safeOriginFromUrl(opts.parentOrigin);
-  const escapedTargetOrigin = JSON.stringify(parentOrigin ?? "*");
+  const escapedTargetOrigin = safeJsonForHtml(parentOrigin ?? "*");
   const title = opts.title ?? "Couldn't save Builder connection";
   const body =
     opts.body ??
@@ -2016,7 +2174,7 @@ export function createBuilderBrowserCallbackErrorPage(
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Builder connect failed</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2374,7 +2532,7 @@ async function fetchBuilderApi(
   } catch (error) {
     const errorName = error instanceof Error ? error.name : "";
     if (errorName === "AbortError" || errorName === "TimeoutError") {
-      throw new Error(
+      throw new BuilderApiTimeoutError(
         `Builder ${operation} timed out after ${BUILDER_API_REQUEST_TIMEOUT_MS}ms`,
         { cause: error },
       );
@@ -2382,6 +2540,8 @@ async function fetchBuilderApi(
     throw error;
   }
 }
+
+class BuilderApiTimeoutError extends Error {}
 
 async function readBuilderApiObject(
   response: Response,
@@ -2514,59 +2674,212 @@ function parseBuilderAccountProvisioningResponse(
 }
 
 export async function provisionBuilderAccount(input: {
+  /** Version 3 is rejected by older servers rather than connecting an existing account. */
+  newAccountOnly?: boolean;
+  studio?: {
+    agentNativeUserId: string;
+    agentNativeOrgId: string;
+    spaceId?: string;
+    builderAccessToken?: string;
+  };
   email: string;
   name?: string;
   agentNativeApp?: string;
   agentNativeTemplate?: string;
 }): Promise<BuilderRelayCredentials> {
-  const email = input.email.trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) {
-    throw new Error("Builder account provisioning requires a valid email.");
-  }
+  const email = normalizeProvisioningEmail(input.email);
   const name =
     input.name?.trim().slice(0, 120) || email.slice(0, email.indexOf("@"));
   const agentNativeApp = cleanTrackingParam(input.agentNativeApp);
   const agentNativeTemplate = cleanTrackingParam(input.agentNativeTemplate);
-  const version =
-    agentNativeApp || agentNativeTemplate
-      ? "agent-native-account-v2"
-      : "agent-native-account-v1";
-  const timestamp = String(Date.now());
-  const requestId = randomBytes(32).toString("base64url");
-  const signaturePayload = [
-    version,
-    timestamp,
-    requestId,
-    email,
-    name,
-    ...(version === "agent-native-account-v2"
-      ? [agentNativeApp ?? "", agentNativeTemplate ?? ""]
-      : []),
-  ].join("\n");
-  const signature = createHmac("sha256", builderAccountProvisioningSecret())
-    .update(signaturePayload)
-    .digest("base64url");
-  const response = await fetchBuilderApi(
-    new URL("/api/v1/accounts/agent-native", getBuilderApiHost()),
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-agent-native-account-version": version,
-        "x-agent-native-account-timestamp": timestamp,
-        "x-agent-native-account-request-id": requestId,
-        "x-agent-native-account-signature": signature,
-      },
-      body: JSON.stringify({
+  const studio = input.studio;
+  const link = Boolean(studio?.builderAccessToken);
+  const version = link
+    ? "agent-native-account-v6"
+    : studio
+      ? "agent-native-account-v4"
+      : input.newAccountOnly
+        ? "agent-native-account-v3"
+        : agentNativeApp || agentNativeTemplate
+          ? "agent-native-account-v2"
+          : "agent-native-account-v1";
+  const { status, parsed, rawErrorBody, bodyReadErrorType } =
+    await postSignedAccountRequest(
+      link
+        ? "/api/v1/accounts/agent-native/link"
+        : "/api/v1/accounts/agent-native",
+      version,
+      [
         email,
         name,
+        ...(version !== "agent-native-account-v1"
+          ? [agentNativeApp ?? "", agentNativeTemplate ?? ""]
+          : []),
+        ...(input.newAccountOnly && !studio ? ["new-account-only"] : []),
+        ...(studio
+          ? [
+              "studio",
+              studio.spaceId ?? "",
+              studio.agentNativeUserId,
+              studio.agentNativeOrgId,
+              ...(link ? [studio.builderAccessToken ?? ""] : []),
+            ]
+          : []),
+      ],
+      {
+        email,
+        name,
+        ...(input.newAccountOnly && !studio ? { newAccountOnly: true } : {}),
+        ...(studio
+          ? {
+              studio: true,
+              agentNativeUserId: studio.agentNativeUserId,
+              agentNativeOrgId: studio.agentNativeOrgId,
+              ...(studio.spaceId ? { spaceId: studio.spaceId } : {}),
+              ...(link
+                ? { builderAccessToken: studio.builderAccessToken }
+                : {}),
+            }
+          : {}),
         ...(agentNativeApp ? { agentNativeApp } : {}),
         ...(agentNativeTemplate ? { agentNativeTemplate } : {}),
-      }),
-    },
-    "account provisioning",
+      },
+    );
+  try {
+    return parseBuilderAccountProvisioningResponse(parsed);
+  } catch (error) {
+    throw new BuilderAccountProvisioningError(
+      error instanceof Error
+        ? error.message
+        : "Builder account provisioning failed",
+      undefined,
+      status,
+      builderProvisioningErrorBody(parsed, rawErrorBody),
+      bodyReadErrorType,
+      "invalid_response",
+    );
+  }
+}
+
+/** Removes a Studio member from one space and deactivates their keys for it. */
+export async function removeBuilderSpaceMember(input: {
+  email: string;
+  spaceId: string;
+  agentNativeUserId?: string | undefined;
+}): Promise<void> {
+  const email = normalizeProvisioningEmail(input.email);
+  const { spaceId, agentNativeUserId } = input;
+  await postSignedAccountRequest(
+    "/api/v1/accounts/agent-native/remove-member",
+    "agent-native-account-v5",
+    [
+      email,
+      "",
+      "",
+      "",
+      "remove-member",
+      spaceId,
+      ...(agentNativeUserId ? [agentNativeUserId] : []),
+    ],
+    { email, spaceId, agentNativeUserId },
   );
-  const parsed = await readBuilderApiObject(response, "account provisioning");
+}
+
+function normalizeProvisioningEmail(raw: string): string {
+  const email = raw.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) {
+    throw new Error("Builder account provisioning requires a valid email.");
+  }
+  return email;
+}
+
+async function postSignedAccountRequest(
+  path: string,
+  version: string,
+  signedFields: string[],
+  body: Record<string, unknown>,
+): Promise<{
+  status: number;
+  parsed: Record<string, unknown>;
+  rawErrorBody: string | null;
+  bodyReadErrorType: string | null;
+}> {
+  const timestamp = String(Date.now());
+  const requestId = randomBytes(32).toString("base64url");
+  const signature = createHmac("sha256", builderAccountProvisioningSecret())
+    .update([version, timestamp, requestId, ...signedFields].join("\n"))
+    .digest("base64url");
+  let response: Response;
+  try {
+    response = await fetchBuilderApi(
+      new URL(path, getBuilderApiHost()),
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-agent-native-account-version": version,
+          "x-agent-native-account-timestamp": timestamp,
+          "x-agent-native-account-request-id": requestId,
+          "x-agent-native-account-signature": signature,
+        },
+        body: JSON.stringify(body),
+      },
+      "account provisioning",
+    );
+  } catch (error) {
+    throw new BuilderAccountProvisioningError(
+      error instanceof Error
+        ? error.message
+        : "Builder account provisioning failed",
+      undefined,
+      null,
+      null,
+      null,
+      error instanceof BuilderApiTimeoutError ? "timeout" : "unreachable",
+    );
+  }
+  const bodyRead = await response
+    .clone()
+    .text()
+    .then(
+      (body) => ({ ok: true as const, body }),
+      (error: unknown) => ({
+        ok: false as const,
+        errorType:
+          error instanceof Error &&
+          /^[A-Za-z][A-Za-z0-9_]{0,63}$/.test(error.name)
+            ? error.name
+            : typeof error,
+      }),
+    );
+  const rawErrorBody = bodyRead.ok ? bodyRead.body : null;
+  const bodyReadErrorType = bodyRead.ok ? null : bodyRead.errorType;
+  let parsed: Record<string, unknown>;
+  try {
+    parsed = await readBuilderApiObject(response, "account provisioning");
+  } catch (error) {
+    if (response.ok) {
+      throw new BuilderAccountProvisioningError(
+        error instanceof Error
+          ? error.message
+          : "Builder account provisioning failed",
+        undefined,
+        response.status,
+        builderProvisioningErrorBody(null, rawErrorBody),
+        bodyReadErrorType,
+        "invalid_response",
+      );
+    }
+    throw new BuilderAccountProvisioningError(
+      error instanceof Error
+        ? error.message
+        : "Builder account provisioning failed",
+      undefined,
+      response.status,
+      builderProvisioningErrorBody(null, rawErrorBody),
+      bodyReadErrorType,
+    );
+  }
   if (!response.ok) {
     throw new BuilderAccountProvisioningError(
       builderApiErrorMessage(
@@ -2574,18 +2887,31 @@ export async function provisionBuilderAccount(input: {
         `Builder account provisioning failed (${response.status})`,
       ),
       typeof parsed.code === "string" ? parsed.code : undefined,
+      response.status,
+      builderProvisioningErrorBody(parsed, rawErrorBody),
+      bodyReadErrorType,
     );
   }
-  return parseBuilderAccountProvisioningResponse(parsed);
+  return { status: response.status, parsed, rawErrorBody, bodyReadErrorType };
 }
 
-function builderApiFailure(status: number, message: string): Error {
-  return status === 401
-    ? new ActionContractError(message, {
-        errorCode: "builder_not_connected",
-        statusCode: 400,
-      })
-    : new Error(message);
+/**
+ * The error for a Builder API call that answered with an error status. Every
+ * one carries that status as `builderStatus`; a 401 is also the reconnectable
+ * `ActionContractError`, whose own `statusCode` is the action's, not Builder's.
+ */
+function builderApiFailure(
+  status: number,
+  message: string,
+): Error & { builderStatus: number } {
+  const error =
+    status === 401
+      ? new ActionContractError(message, {
+          errorCode: "builder_not_connected",
+          statusCode: 400,
+        })
+      : new Error(message);
+  return Object.assign(error, { builderStatus: status });
 }
 
 function builderApiErrorMessage(
@@ -2599,6 +2925,64 @@ function builderApiErrorMessage(
     return parsed.message.trim();
   }
   return fallback;
+}
+
+function redactBuilderDiagnosticText(value: string): string {
+  // Upstream errors can nest escaped JSON several levels deep.
+  let normalizedValue = value;
+  for (let pass = 0; pass < 3; pass += 1) {
+    const unescapedValue = normalizedValue.replace(/\\+(?=["'])/g, "");
+    if (unescapedValue === normalizedValue) break;
+    normalizedValue = unescapedValue;
+  }
+  return normalizedValue
+    .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, "[redacted-email]")
+    .replace(
+      /\bauthorization\b\s*[:=]\s*(?:"[^"]*"|'[^']*'|[^\r\n,};]+)/gi,
+      "Authorization: [redacted]",
+    )
+    .replace(/\bBearer\s+[^\s,"']+/gi, "Bearer [redacted]")
+    .replace(
+      /\b(?:github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,})\b/gi,
+      "[redacted-token]",
+    )
+    .replace(
+      /\b[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}\b/g,
+      "[redacted-token]",
+    )
+    .replace(/\b(?:sk|bpk|space)[_-][A-Za-z0-9_-]{8,}\b/gi, "[redacted-key]")
+    .replace(
+      /(["']?[\w.-]*(?:authorization|access[_-]?(?:key|token)|session[_-]?key|signing[_-]?key|refresh[_-]?token|id[_-]?token|auth[_-]?token|oauth[_-]?token|api[_-]?key|private[_-]?key|client[_-]?secret|jwt|token|secret|password|cookie|credential)[\w.-]*["']?\s*[:=]\s*)("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^,\r\n}&;]+)/gi,
+      "$1[redacted]",
+    )
+    .slice(0, 512);
+}
+
+function builderProvisioningErrorBody(
+  parsed: Record<string, unknown> | null,
+  rawBody: string | null,
+): string | null {
+  if (parsed) {
+    const body: Record<string, string> = {};
+    for (const key of ["code", "error", "message", "detail", "type"]) {
+      const value = parsed[key];
+      if (typeof value === "string" && value.trim()) {
+        body[key] = redactBuilderDiagnosticText(value.trim());
+      }
+    }
+    if (Object.keys(body).length === 0) {
+      body.fields = Object.keys(parsed)
+        .filter(
+          (key) => !/(email|token|secret|password|key|auth|cookie)/i.test(key),
+        )
+        .slice(0, 12)
+        .join(",");
+    }
+    return JSON.stringify(body).slice(0, 2048);
+  }
+  if (rawBody === null) return null;
+  const excerpt = redactBuilderDiagnosticText(rawBody.trim());
+  return excerpt ? JSON.stringify({ text: excerpt }).slice(0, 2048) : null;
 }
 
 /** @deprecated Repository-backed Builder projects are retained for compatibility. */
@@ -2706,6 +3090,25 @@ export async function createBuilderProject(args: {
   return project;
 }
 
+/** Builder Workspace project id this deployment is linked to, if any. */
+export function getBuilderWorkspaceProjectId(
+  env: NodeJS.ProcessEnv = process.env,
+): string | null {
+  return env.BUILDER_WORKSPACE_PROJECT_ID?.trim() || null;
+}
+
+/**
+ * Where a Builder-linked workspace is managed in Builder. Apps for a linked
+ * workspace are created there, not from Dispatch.
+ */
+export function getBuilderWorkspaceUrl(
+  env: NodeJS.ProcessEnv = process.env,
+): string | null {
+  const projectId = getBuilderWorkspaceProjectId(env);
+  if (!projectId) return null;
+  return `${getBuilderAppHost().replace(/\/$/, "")}/app/workspaces/${encodeURIComponent(projectId)}`;
+}
+
 /** @deprecated Repository-backed Builder projects are retained for compatibility. */
 export async function ensureBuilderProject(args: {
   name: string;
@@ -2805,20 +3208,36 @@ export async function runBuilderAgent(
     userId: builderUserId,
   });
 
-  if (
+  const unknownEmail = () =>
     !response.ok &&
-    (response.status === 403 || response.status === 404) &&
-    builderUserEmail &&
-    fallbackUserId
-  ) {
+    Boolean(builderUserEmail) &&
+    (response.status === 403 ||
+      response.status === 404 ||
+      /user not found/i.test(builderApiErrorMessage(parsed, "")));
+
+  let attemptedFallback = false;
+  if (unknownEmail() && fallbackUserId) {
+    attemptedFallback = true;
     ({ response, parsed } = await postRun({ userId: fallbackUserId }));
   }
 
   if (!response.ok) {
-    const msg =
-      typeof parsed.error === "string"
-        ? parsed.error
-        : `Builder agent run failed (${response.status})`;
+    const msg = builderApiErrorMessage(
+      parsed,
+      `Builder agent run failed (${response.status})`,
+    );
+    if (!attemptedFallback && unknownEmail() && /user not found/i.test(msg)) {
+      throw Object.assign(
+        new ActionContractError(
+          `Builder could not find ${builderUserEmail} as a member of this Builder space (${msg}).`,
+          {
+            errorCode: "builder_space_membership_required",
+            statusCode: 400,
+          },
+        ),
+        { builderStatus: response.status },
+      );
+    }
     throw builderApiFailure(response.status, msg);
   }
 

@@ -1,4 +1,5 @@
-import type { StandardSchemaV1 } from "@standard-schema/spec";
+import { createHash } from "node:crypto";
+
 import {
   createError,
   defineEventHandler,
@@ -8,35 +9,53 @@ import {
   getQuery,
   getHeader,
   readBody as readH3Body,
+  type H3Event,
 } from "h3";
 
-import "../authorization/check-action.js";
 import { verifyA2ATokenWithClaims } from "../a2a-claims.js";
 import { isA2AIdentityVerificationUnavailableError } from "../a2a/server.js";
 import {
-  actionCallEmitsChange,
+  actionAlwaysReadOnly,
   actionChangeResource,
 } from "../action-call-classification.js";
 import {
+  actionCallIntent,
   ActionContractError,
+  assertNoNulByteActionArgs,
   isActionContractError,
   isActionExposedToExternalAgents,
   isAgentActionStopError,
-  validateActionArgs,
+  isAuthoredActionError,
+  failedCallEmitsChange,
+  recordInvalidActionCall,
+  preparedCallArguments,
+  preparedCallNeedsApproval,
+  ranCallEmitsChange,
+  runPreparedActionCall,
 } from "../action.js";
-import type { ActionRunContext } from "../action.js";
+import type {
+  ActionCaller,
+  ActionExecutionOutcome,
+  ActionRunContext,
+} from "../action.js";
 import {
   LLM_CREDENTIAL_KEYS,
   LLM_MISSING_CREDENTIALS_ERROR_CODE,
   LLM_MISSING_CREDENTIALS_MESSAGE,
 } from "../agent/engine/credential-errors.js";
 import type { ActionEntry } from "../agent/production-agent.js";
+import { assertActionAccess } from "../authorization/check-action.js";
 import { isTransientDatabaseError } from "../db/client.js";
 import { declaresFeatureFlagDelegation } from "../feature-flags/a2a-action-route.js";
 import { isFeatureFlagAdminEmail } from "../feature-flags/permissions.js";
+import { parseRequestLocale } from "../localization/shared.js";
+import { mcpCallAttribution } from "../mcp/call-attribution.js";
 import {
+  hasForbiddenOrgScope,
+  hasOrgScopeResolutionUnavailable,
   isFederationMembershipValidatedForEvent,
   resolveOrgIdForEmail,
+  resolveOrgScopeForEmail,
 } from "../org/context.js";
 import {
   isWorkspaceAppAccessUnavailable,
@@ -52,8 +71,10 @@ import {
   ACTION_CHANGE_MARKER_HEADER,
 } from "../shared/action-change-marker-header.js";
 import {
+  ACTION_EXECUTION_FAILED_ERROR_CODE,
   LLM_PROVIDER_MISSING_ERROR_CODE,
   LLM_PROVIDER_MISSING_STATUS,
+  UI_CAPABILITY_REQUIRED_ERROR_CODE,
 } from "../shared/action-error-codes.js";
 import {
   agentNativeMcpInstructions,
@@ -69,21 +90,23 @@ import {
   getMcpDirectoryWidgetWriteCapabilityGrant,
   isExpiredMcpDirectoryWidgetWriteCapability,
   isMcpDirectoryWidgetCapabilityScope,
-  isMcpDirectoryWidgetReadCapabilityScope,
   isMcpDirectoryWidgetWriteCapabilityScope,
   normalizeMcpDirectoryWidgetReadActionArguments,
   normalizeMcpDirectoryWidgetWriteActionArguments,
 } from "../shared/embed-auth.js";
 import {
+  corsAllowHeadersFor,
   isMcpEmbedCorsOrigin,
   MCP_EMBED_CORS_ALLOW_HEADERS,
   shouldAllowMcpEmbedCredentials,
 } from "../shared/mcp-embed-headers.js";
+import { PRIVATE_ACTION_SCOPE_HEADER } from "../shared/private-action-scope.js";
 import {
   countActionFailure,
   countCredentialState,
 } from "../tracking/failure-counters.js";
 import { redact, redactErrorStack } from "../tracking/redaction.js";
+import { actionApprovalRequiredError } from "./action-approval.js";
 import { ACTION_ROUTE_PREFIX, bindActionBatch } from "./action-batch.js";
 import { notifyActionChangeForResponse } from "./action-change.js";
 import {
@@ -102,7 +125,11 @@ import {
   readCorsAllowedOrigins,
 } from "./cors-origins.js";
 import {
-  hasExplicitEmbedSessionCredential,
+  FULL_APP_EMBED_SCOPE,
+  hasEmbedSessionRequestMarker,
+  hasFullAppEmbedSession,
+  presentsFullAppEmbedToken,
+  hasPresentedEmbedSessionCredential,
   isExpiredMcpDirectoryWidgetSessionRequest,
   resolveEmbedSessionFromRequest,
   resolvedEmbedCapabilityScope,
@@ -115,11 +142,17 @@ import {
   setHttpRequestTelemetryActionName,
 } from "./http-response-telemetry.js";
 import { consumeOneTimeJti } from "./identity-sso-store.js";
+import { privateActionScopeMatches } from "./private-action-scope.js";
 import {
   getForwardedRequestOrigin,
-  isSameOriginRequest,
+  hasSameOriginBrowserEvidence,
 } from "./request-origin.js";
 import { hasUiActionCapability } from "./ui-action-capability.js";
+import {
+  allowsVisualEditCapabilityResource,
+  isVisualEditCapability,
+  isVisualEditCapabilityAction,
+} from "./visual-edit-capability.js";
 
 declare const __AGENT_NATIVE_BUILD_ID__: string | undefined;
 declare const __AGENT_NATIVE_CLIENT_COMPATIBILITY_VERSION__: string | undefined;
@@ -142,10 +175,16 @@ function currentBuildId(): string {
   return configured?.trim() || "unknown";
 }
 
-import { isLoopbackRequest, registerAuthPublicPaths } from "./auth.js";
+import {
+  getBrowserCookieSession,
+  isLoopbackRequest,
+  registerAuthPublicPaths,
+} from "./auth.js";
 import { getH3App } from "./framework-request-handler.js";
+import { ensureActionEntryLoaded } from "./lazy-actions.js";
 import { isDirectLoopbackRequest } from "./loopback.js";
 import {
+  getVerifiedMcpCredentialFromEvent,
   getVerifiedServiceIdentityFromEvent,
   getRequestIdentityAuthenticatedAtMs,
   getRequestIdentitySessionToken,
@@ -192,6 +231,7 @@ async function resolveFeatureFlagA2ACaller(event: any, actionName: string) {
     owner: claims.email,
     orgId,
     anonymous: false,
+    identityAssurance: claims.identityAssurance,
     delegationJti: claims.jti,
     delegationIssuer: claims.issuer,
   } as ActionRouteResolvedCaller;
@@ -262,6 +302,60 @@ function isFrontendActionRequest(event: any): boolean {
   }
 }
 
+function isAppPageRequest(
+  event: H3Event,
+  caller: ActionCaller,
+  userEmail: string | undefined,
+  embedded: boolean,
+): boolean {
+  return (
+    caller === "frontend" &&
+    !!userEmail &&
+    !embedded &&
+    !getHeader(event, "authorization") &&
+    hasSameOriginBrowserEvidence(event)
+  );
+}
+
+/**
+ * The frontend header is only the client's claim. A request proves it came
+ * from this app's signed-in UI with a browser-cookie identity, a same-origin
+ * request, and the short-lived UI capability minted for the same user.
+ */
+async function isProvenUiRequest(
+  event: any,
+  caller: ActionCaller,
+  userEmail: string | undefined,
+  embedded: boolean,
+  embedSession: ResolvedEmbedSession | null,
+): Promise<boolean> {
+  // A full-app panel's own requests: the host's agent can navigate the panel
+  // but cannot send them, so they carry the owner's UI authority.
+  if (embedSession && embedSession.scope === FULL_APP_EMBED_SCOPE) {
+    return (
+      caller === "frontend" &&
+      !!userEmail &&
+      embedSession.email.trim().toLowerCase() ===
+        userEmail.trim().toLowerCase() &&
+      (presentsFullAppEmbedToken(event, embedSession) ||
+        (hasSameOriginBrowserEvidence(event) &&
+          hasUiActionCapability(event, userEmail)))
+    );
+  }
+  if (
+    caller !== "frontend" ||
+    !userEmail ||
+    embedded ||
+    getHeader(event, "authorization") ||
+    !hasSameOriginBrowserEvidence(event) ||
+    !hasUiActionCapability(event, userEmail)
+  ) {
+    return false;
+  }
+  const session = await getBrowserCookieSession(event);
+  return session?.email.trim().toLowerCase() === userEmail.trim().toLowerCase();
+}
+
 type CorsOrigin = {
   origin: string;
   credentials: boolean;
@@ -313,9 +407,12 @@ function handleOptionsRequest(event: any): string {
     setResponseHeader(
       event,
       "Access-Control-Allow-Headers",
-      cors.credentials
-        ? `Content-Type,Authorization,X-Requested-With,X-Request-Source,X-Content-Save-Origin,X-Agent-Native-Browser-Tab,X-Agent-Native-CSRF,X-User-Timezone,X-Agent-Native-Session-Id,X-Agent-Native-Client-Platform,X-Agent-Native-Tool-Bridge,X-Agent-Native-Tool-Id,X-Agent-Native-Frontend,X-Agent-Native-Client-Compatibility,X-Agent-Native-Build-Id,${EMBED_TARGET_HEADER}`
-        : `${MCP_EMBED_CORS_ALLOW_HEADERS},X-Agent-Native-Tool-Bridge,X-Agent-Native-Tool-Id,X-Agent-Native-Frontend,X-Agent-Native-Client-Compatibility,X-Agent-Native-Build-Id`,
+      corsAllowHeadersFor(
+        getHeader(event, "access-control-request-headers"),
+        cors.credentials
+          ? `Content-Type,Authorization,X-Requested-With,X-Request-Source,X-Content-Save-Origin,X-Agent-Native-Browser-Tab,X-Agent-Native-CSRF,X-User-Timezone,X-User-Locale,X-Agent-Native-Session-Id,X-Agent-Native-Client-Platform,X-Agent-Native-Tool-Bridge,X-Agent-Native-Tool-Id,X-Agent-Native-Frontend,X-Agent-Native-Interactive,X-Agent-Native-Client-Compatibility,X-Agent-Native-Build-Id,${EMBED_TARGET_HEADER}`
+          : `${MCP_EMBED_CORS_ALLOW_HEADERS},X-Agent-Native-Tool-Bridge,X-Agent-Native-Tool-Id,X-Agent-Native-Frontend,X-Agent-Native-Interactive,X-Agent-Native-Client-Compatibility,X-Agent-Native-Build-Id`,
+      ),
     );
   }
 
@@ -336,6 +433,7 @@ export type ActionRouteResolvedCaller = AgentRunOwnerContext & {
    * context.
    */
   orgId?: string | null;
+  identityAssurance?: "user" | "org-member";
   delegationJti?: string;
   delegationIssuer?: string;
 };
@@ -445,7 +543,7 @@ async function storedActiveOrgId(email: string): Promise<string | undefined> {
     return normalizeOrgId(await resolveOrgIdForEmail(email));
   } catch (error) {
     if (
-      isTransientDatabaseError(error) ||
+      isTransientDatabaseError(error, { source: "database" }) ||
       !isFirstBootMissingOrgTableError(error)
     ) {
       throw error;
@@ -469,6 +567,21 @@ const LLM_CREDENTIAL_TERM_RE =
  * absent: the agent engine's broader `isLlmCredentialError` also matches "LLM
  * response missing required field", a real bug that must stay a captured 500.
  */
+function isPgInvalidNulByteError(error: unknown): boolean {
+  if (
+    isActionContractError(error) ||
+    isAgentActionStopError(error) ||
+    isMarkedExpectedError(error)
+  ) {
+    return false;
+  }
+  const codes = [
+    (error as { code?: unknown } | null | undefined)?.code,
+    (error as { cause?: { code?: unknown } } | null | undefined)?.cause?.code,
+  ];
+  return codes.some((code) => code === "22021" || code === "22P05");
+}
+
 function isLlmProviderMissingError(error: unknown): boolean {
   if (
     isActionContractError(error) ||
@@ -536,9 +649,14 @@ function isPublicWebMcpAction(entry: ActionEntry): boolean {
 }
 
 function allowsWebMcpCapability(
+  name: string,
   entry: ActionEntry,
   authCapability: string | undefined,
 ): boolean {
+  if (isVisualEditCapability(authCapability)) {
+    if (!isVisualEditCapabilityAction(name)) return false;
+    if (name === "get-design") return true;
+  }
   if (!authCapability || !Array.isArray(entry.capabilityScopes)) return false;
   return entry.capabilityScopes.some(
     (scope) =>
@@ -551,7 +669,7 @@ function allowsWebMcpCapability(
 function allowsMcpDirectoryWidgetReadManifestAction(
   name: string,
   entry: ActionEntry,
-  authCapability: string | undefined,
+  session: ResolvedEmbedSession,
   options: MountWebMcpActionRoutesOptions | undefined,
 ): boolean {
   const allowedArgumentNames =
@@ -564,37 +682,41 @@ function allowsMcpDirectoryWidgetReadManifestAction(
     (entry.requiresAuth !== false ||
       options?.mcpDirectoryWidgetReadPublicActions?.includes(name) === true) &&
     allowedArgumentNames !== undefined &&
-    allowsMcpDirectoryWidgetReadAction(authCapability, {
+    allowsMcpDirectoryWidgetReadAction(resolvedEmbedCapabilityScope(session), {
       actionName: name,
       appId: options?.mcpDirectoryWidgetAppId ?? options?.appId,
       resourceUri: options?.mcpDirectoryWidgetResourceUri,
+      userEmail: session.email,
+      ...(session.orgId !== undefined ? { orgId: session.orgId } : {}),
       allowedArgumentNames,
       requireArgumentMatch: false,
     })
   );
 }
 
-function allowsWebMcpCapabilityResource(
-  authCapability: string | undefined,
-  params: Record<string, unknown>,
-): boolean {
-  const prefix = "capability:visual-edit:";
-  if (!authCapability?.startsWith(prefix)) return true;
-  const match = /^design:([^:]+)$/.exec(authCapability.slice(prefix.length));
-  if (!match || typeof params.designId !== "string") return false;
-  try {
-    return decodeURIComponent(match[1]) === params.designId;
-  } catch {
-    // coercion-ok: malformed capability scope is invalid and must fail closed.
-    return false;
-  }
-}
-
-async function resolveRequestAuthCapability(
+async function resolveRequestEmbedSession(
   event: any,
-): Promise<string | undefined> {
+  options?: {
+    ignoreUnresolvedCookie?: boolean;
+    preferBrowserSession?: boolean;
+  },
+): Promise<ResolvedEmbedSession | null> {
   const session = await resolveEmbedSessionFromRequest(event);
-  if (!session && hasExplicitEmbedSessionCredential(event)) {
+  // The bridge marks its requests; a site-wide cookie also reaches full-app tabs.
+  if (
+    options?.preferBrowserSession &&
+    !hasEmbedSessionRequestMarker(event) &&
+    resolvedEmbedCapabilityScope(session) &&
+    (await getBrowserCookieSession(event))?.email
+  ) {
+    return null;
+  }
+  if (
+    !session &&
+    (options?.ignoreUnresolvedCookie
+      ? hasEmbedSessionRequestMarker(event)
+      : hasPresentedEmbedSessionCredential(event))
+  ) {
     if (await isExpiredMcpDirectoryWidgetSessionRequest(event)) {
       setResponseHeader(
         event,
@@ -604,13 +726,7 @@ async function resolveRequestAuthCapability(
     }
     throw createError({ statusCode: 401, statusMessage: "Unauthorized" });
   }
-  return resolvedEmbedCapabilityScope(session);
-}
-
-function resolveRequestEmbedSession(
-  event: any,
-): Promise<ResolvedEmbedSession | null> {
-  return resolveEmbedSessionFromRequest(event);
+  return session;
 }
 
 /**
@@ -636,12 +752,25 @@ async function denyWithoutWorkspaceAppAccess(
           ? await storedActiveOrgId(resolvedCaller.owner)
           : undefined))
     : await resolveAgentRunOrgId({ event, ownerContext, resolveOrgId });
-  const workspaceAppAccess = await checkWorkspaceAppAccessForRequest({
-    path: `/_agent-native/actions/${name}`,
-    method: getMethod(event),
-    email: ownerContext.owner,
-    orgId: workspaceOrgId,
-  });
+  const checkWorkspaceAccess = () =>
+    checkWorkspaceAppAccessForRequest({
+      path: `/_agent-native/actions/${name}`,
+      method: getMethod(event),
+      email: ownerContext.owner,
+      orgId: workspaceOrgId,
+    });
+  const workspaceAppAccess =
+    resolvedCaller?.identityAssurance === "org-member"
+      ? await runWithRequestContext(
+          {
+            userEmail: ownerContext.owner,
+            ...(workspaceOrgId ? { orgId: workspaceOrgId } : {}),
+            a2aIdentityAssurance: "org-member",
+            requestOrigin: getForwardedRequestOrigin(event),
+          },
+          checkWorkspaceAccess,
+        )
+      : await checkWorkspaceAccess();
   if (isWorkspaceAppAccessUnavailable(workspaceAppAccess)) {
     return {
       status: 503,
@@ -664,6 +793,12 @@ function mountActionRoutesInternal(
 ) {
   const mounted: string[] = [];
   const app = getH3App(nitroApp);
+  // One layer for every action (see registerMiddlewareGroup): a separate
+  // layer per action makes unmatched requests recurse through all of them.
+  const routeEntries: Array<{
+    path: string;
+    handler: ReturnType<typeof defineEventHandler>;
+  }> = [];
 
   if (!options?.caller && !options?.forcePost && !options?.routePrefix) {
     bindActionBatch({ fetch: (request) => nitroApp.fetch(request), actions });
@@ -705,9 +840,9 @@ function mountActionRoutesInternal(
       registerAuthPublicPaths([routePath], app);
     }
 
-    app.use(
-      routePath,
-      defineEventHandler(async (event) => {
+    routeEntries.push({
+      path: routePath,
+      handler: defineEventHandler(async (event) => {
         const requestAuthenticationStartedAtMs = Date.now();
         setHttpRequestTelemetryActionName(event, name, routeTemplate);
         const reqMethod = getMethod(event);
@@ -731,7 +866,7 @@ function mountActionRoutesInternal(
         setResponseHeader(
           event,
           "Access-Control-Expose-Headers",
-          `X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,Retry-After,${ACTION_BROWSER_PERSIST_HEADER},${ACTION_CHANGE_MARKER_HEADER},${MCP_DIRECTORY_WIDGET_SESSION_EXPIRED_HEADER}`,
+          `X-Agent-Native-Client-Mismatch,X-Agent-Native-Build-Id,X-Agent-Native-Client-Compatibility,X-Agent-Native-Request-Id,X-Agent-Native-Action-Message,Retry-After,${ACTION_BROWSER_PERSIST_HEADER},${ACTION_CHANGE_MARKER_HEADER},${MCP_DIRECTORY_WIDGET_SESSION_EXPIRED_HEADER}`,
         );
 
         const isFrontendMutation =
@@ -740,7 +875,10 @@ function mountActionRoutesInternal(
           FRONTEND_MUTATION_METHODS.has(effectiveMethod);
         if (effectiveMethod !== method && !isFrontendMutation) {
           setResponseStatus(event, 405);
-          return { error: `Method not allowed. Use ${method}.` };
+          return {
+            error: `Method not allowed. Use ${method}.`,
+            ...(actionAlwaysReadOnly(entry) ? { readOnly: true } : {}),
+          };
         }
 
         const requiredCompatibility = requiredClientCompatibilityVersion(
@@ -782,14 +920,23 @@ function mountActionRoutesInternal(
         let userEmail: string | undefined;
         let userName: string | undefined;
         let authUserId: string | undefined;
-        const authCapability = await resolveRequestAuthCapability(event);
+        const embedSession = await resolveRequestEmbedSession(event, {
+          ignoreUnresolvedCookie: true,
+          preferBrowserSession: true,
+        });
+        const presentedCapability = resolvedEmbedCapabilityScope(embedSession);
+        const usesIndependentVisualEditAccount =
+          presentedCapability?.startsWith("capability:visual-edit:") &&
+          !allowsWebMcpCapability(name, entry, presentedCapability);
+        const authCapability = usesIndependentVisualEditAccount
+          ? undefined
+          : presentedCapability;
+        const embedded =
+          Boolean(embedSession) || hasEmbedSessionRequestMarker(event);
         const directoryWidgetWriteCapability =
           isMcpDirectoryWidgetWriteCapabilityScope(authCapability);
         const directoryWidgetCapability =
           isMcpDirectoryWidgetCapabilityScope(authCapability);
-        const embedSession = directoryWidgetCapability
-          ? await resolveRequestEmbedSession(event)
-          : null;
         const directoryWidgetWriteGrant =
           directoryWidgetWriteCapability && embedSession
             ? getMcpDirectoryWidgetWriteCapabilityGrant(authCapability, {
@@ -887,7 +1034,7 @@ function mountActionRoutesInternal(
         let directoryWidgetReadAuthenticatedFallback = false;
         const capabilityAllowed =
           (options?.caller === "webmcp" || isFrontendActionRequest(event)) &&
-          (allowsWebMcpCapability(entry, authCapability) ||
+          (allowsWebMcpCapability(name, entry, authCapability) ||
             directoryWidgetReadAllowed ||
             directoryWidgetWriteAllowed);
         if (
@@ -1086,6 +1233,26 @@ function mountActionRoutesInternal(
             }
           }
         }
+        // An embed credential cannot replace account identity or browser-origin proof.
+        if (usesIndependentVisualEditAccount && entry.requiresAuth !== false) {
+          const browserSession = await getBrowserCookieSession(event);
+          if (
+            !browserSession?.email ||
+            browserSession.email.trim().toLowerCase() !==
+              userEmail?.trim().toLowerCase()
+          ) {
+            throw createError({
+              statusCode: 401,
+              statusMessage: "Unauthorized",
+            });
+          }
+          if (!hasSameOriginBrowserEvidence(event)) {
+            throw createError({
+              statusCode: 403,
+              statusMessage: "Same-origin request required",
+            });
+          }
+        }
         if (
           userEmail &&
           !resolvedCaller &&
@@ -1110,9 +1277,14 @@ function mountActionRoutesInternal(
         // getSession-backed) is deliberately NOT consulted — a request can
         // carry both a valid A2A bearer and an unrelated same-origin browser
         // cookie, and the cookie user's org must not become the org the
-        // token caller's actions execute under. Non-adapter callers keep the
-        // original resolveOrgId-only behavior.
+        // token caller's actions execute under. Cookie callers fall back to
+        // confirmed membership scope when resolveOrgId has no org.
         let orgId: string | undefined;
+        let orgScope: "personal" | undefined = hasExplicitPersonalOrgScope(
+          event,
+        )
+          ? "personal"
+          : undefined;
         if (
           (directoryWidgetReadAllowed || directoryWidgetWriteAllowed) &&
           embedSession
@@ -1129,29 +1301,141 @@ function mountActionRoutesInternal(
             orgId = await storedActiveOrgId(resolvedCaller.owner);
           }
         } else if (!capabilityAllowed || userEmail) {
-          orgId = options?.resolveOrgId
-            ? ((await options.resolveOrgId(event)) ?? undefined)
-            : undefined;
-          if (!hasExplicitPersonalOrgScope(event) && !orgId && userEmail) {
+          const publicRead =
+            entry.requiresAuth === false && entry.readOnly === true;
+          let orgUnavailable = false;
+          try {
+            orgId = options?.resolveOrgId
+              ? ((await options.resolveOrgId(event)) ?? undefined)
+              : undefined;
+          } catch (error) {
+            if (
+              !publicRead ||
+              !(
+                typeof error === "object" &&
+                error !== null &&
+                "statusCode" in error &&
+                error.statusCode === 503
+              )
+            )
+              throw error;
+            orgUnavailable = true;
+          }
+          const orgForbidden = hasForbiddenOrgScope(event);
+          orgUnavailable ||= hasOrgScopeResolutionUnavailable(event);
+          if (orgForbidden || orgUnavailable) {
+            orgId = undefined;
+            orgScope = undefined;
+          }
+          if (orgForbidden && !publicRead) {
+            setResponseStatus(event, 403);
+            return { error: "Organization scope is forbidden." };
+          }
+          if (orgUnavailable && !publicRead) {
+            setResponseStatus(event, 503);
+            return {
+              error: "Organization scope is unavailable. Please retry.",
+            };
+          }
+          if (
+            !orgUnavailable &&
+            !orgForbidden &&
+            !hasExplicitPersonalOrgScope(event) &&
+            !orgId &&
+            userEmail
+          ) {
             orgId = await storedActiveOrgId(userEmail);
+            if (!orgId) {
+              try {
+                const scope = await resolveOrgScopeForEmail(userEmail);
+                if (scope.status === "organization") {
+                  orgId = normalizeOrgId(scope.orgId);
+                } else if (
+                  scope.status === "personal" &&
+                  !hasOrgScopeResolutionUnavailable(event)
+                ) {
+                  orgScope = "personal";
+                }
+              } catch (error) {
+                if (!isFirstBootMissingOrgTableError(error)) throw error;
+              }
+            }
           }
         }
-        const frontendCaller =
-          !options?.caller && !resolvedCaller && isFrontendActionRequest(event);
-        if (
-          entry.uiOnly === true &&
-          (!frontendCaller ||
-            !userEmail ||
-            !isSameOriginRequest(event) ||
-            !hasUiActionCapability(event, userEmail))
-        ) {
+        // A verified MCP credential names the source; the frontend header is
+        // only the client's claim.
+        const verifiedMcpCredential = getVerifiedMcpCredentialFromEvent(event);
+        const mcpCredential =
+          !resolvedCaller &&
+          verifiedMcpCredential &&
+          verifiedMcpCredential.userEmail.toLowerCase() ===
+            userEmail?.trim().toLowerCase()
+            ? verifiedMcpCredential
+            : undefined;
+        const requestCaller: ActionCaller =
+          options?.caller ??
+          (resolvedCaller
+            ? "a2a"
+            : mcpCredential
+              ? "mcp"
+              : isFrontendActionRequest(event)
+                ? "frontend"
+                : "http");
+        const provenUiRequest = await isProvenUiRequest(
+          event,
+          requestCaller,
+          userEmail,
+          embedded,
+          embedSession,
+        );
+        if (entry.uiOnly === true && !provenUiRequest) {
           setResponseStatus(event, 403);
           return {
             error: "This action can only be called from the signed-in app UI.",
-            errorCode: "ui_capability_required",
+            errorCode: embedded
+              ? "ui_only_action"
+              : UI_CAPABILITY_REQUIRED_ERROR_CODE,
           };
         }
+        if (
+          entry.requiresSignedInBrowser === true &&
+          (embedSession?.scope === FULL_APP_EMBED_SCOPE ||
+            hasFullAppEmbedSession(event))
+        ) {
+          setResponseStatus(event, 403);
+          return {
+            error: "Sign in to the app in your browser to do this.",
+            errorCode: "signed_in_browser_required",
+          };
+        }
+        const privateScope = getHeader(event, PRIVATE_ACTION_SCOPE_HEADER);
+        if (
+          privateScope !== undefined &&
+          (method !== "POST" ||
+            entry.uiOnly !== true ||
+            entry.persistInChatHistory !== false ||
+            entry.agentTool !== false ||
+            entry.mcpTool !== false ||
+            entry.toolCallable !== false ||
+            !privateActionScopeMatches(privateScope, {
+              email: userEmail,
+              orgId:
+                orgId ??
+                (orgScope === "personal" || hasExplicitPersonalOrgScope(event)
+                  ? null
+                  : undefined),
+              authUserId,
+            }))
+        ) {
+          setResponseStatus(event, 409);
+          return {
+            error: "Private action scope could not be confirmed.",
+            errorCode: "private_action_scope_mismatch",
+          };
+        }
+        if (privateScope !== undefined && !orgId) orgScope = "personal";
         const timezone = readTimezoneHeader(event);
+        const locale = parseRequestLocale(getHeader(event, "x-user-locale"));
         const browserSessionId = readBrowserSessionIdHeader(event);
         const clientPlatform = readAnalyticsClientPlatformHeader(event);
         const isSyntheticTraffic = readSyntheticTrafficHeader(event);
@@ -1170,14 +1454,24 @@ function mountActionRoutesInternal(
         const verifiedServiceIdentity =
           getVerifiedServiceIdentityFromEvent(event);
 
+        await ensureActionEntryLoaded(entry);
+        const requestId = getHttpRequestTelemetryId(event);
         return runWithRequestContext(
           {
+            ...(requestId ? { requestId } : {}),
             userEmail,
+            provenUiRequest,
+            appPageRequest:
+              provenUiRequest ||
+              isAppPageRequest(event, requestCaller, userEmail, embedded),
             ...(verifiedServiceIdentity &&
             verifiedServiceIdentity.userEmail.trim().toLowerCase() ===
               userEmail?.trim().toLowerCase() &&
             verifiedServiceIdentity.orgId === orgId
               ? { verifiedServiceIdentity }
+              : {}),
+            ...(resolvedCaller?.identityAssurance
+              ? { a2aIdentityAssurance: resolvedCaller.identityAssurance }
               : {}),
             ...(identityAuthenticatedAtMs !== undefined
               ? { identityAuthenticatedAtMs }
@@ -1186,11 +1480,13 @@ function mountActionRoutesInternal(
             ...(authUserId ? { authUserId } : {}),
             userName,
             orgId,
-            ...(hasExplicitPersonalOrgScope(event)
-              ? { orgScope: "personal" as const }
-              : {}),
+            ...(orgScope ? { orgScope } : {}),
             authCapability,
+            ...(authCapability && embedSession?.sessionId
+              ? { capabilitySessionId: embedSession.sessionId }
+              : {}),
             timezone,
+            ...(locale ? { locale } : {}),
             browserSessionId,
             clientPlatform,
             ...(browserTabId || requestWaitUntil
@@ -1269,12 +1565,43 @@ function mountActionRoutesInternal(
               paramsError = "Request body must be a valid JSON object.";
             }
 
+            let runContext: ActionRunContext | undefined;
+            const execution: ActionExecutionOutcome = { refused: false };
+            const publishActionChange = async (
+              callArgs: unknown,
+              result: unknown,
+            ) => {
+              const markerLanded = await notifyActionChangeForResponse({
+                actionName: name,
+                ...actionChangeResource(entry, callArgs, result),
+                ...(userEmail ? { owner: userEmail } : {}),
+                ...(getHeader(event, "x-request-source")
+                  ? {
+                      requestSource: getHeader(
+                        event,
+                        "x-request-source",
+                      ) as string,
+                    }
+                  : {}),
+              });
+              if (!markerLanded) {
+                setResponseHeader(
+                  event,
+                  ACTION_CHANGE_MARKER_HEADER,
+                  ACTION_CHANGE_MARKER_FAILED,
+                );
+              }
+            };
+
             try {
               if (paramsError) {
                 throw new ActionContractError(paramsError, {
                   errorCode: "invalid_action_request_body",
                   statusCode: 400,
                 });
+              }
+              if (!entry.schema) {
+                assertNoNulByteActionArgs(params);
               }
               if (directoryWidgetReadAllowed) {
                 const normalizedArgs =
@@ -1351,9 +1678,11 @@ function mountActionRoutesInternal(
                 params = normalizedArgs;
               }
               if (
-                capabilityAllowed &&
-                !userEmail &&
-                !allowsWebMcpCapabilityResource(authCapability, params)
+                !allowsVisualEditCapabilityResource(
+                  name,
+                  authCapability,
+                  params,
+                )
               ) {
                 throw createError({
                   statusCode: 401,
@@ -1364,13 +1693,8 @@ function mountActionRoutesInternal(
                 ? "mcp-widget"
                 : directoryWidgetWriteAllowed
                   ? "mcp-widget-write"
-                  : (options?.caller ??
-                    (resolvedCaller
-                      ? "a2a"
-                      : isFrontendActionRequest(event)
-                        ? "frontend"
-                        : "http"));
-              const runContext: ActionRunContext = {
+                  : requestCaller;
+              runContext = {
                 userEmail,
                 orgId: orgId ?? null,
                 appId: options?.appId,
@@ -1400,6 +1724,14 @@ function mountActionRoutesInternal(
                   : {}),
                 ...(event.req?.signal ? { signal: event.req.signal } : {}),
                 actionName: name,
+                ...(caller === "mcp"
+                  ? mcpCallAttribution({
+                      request: undefined,
+                      envelope: undefined,
+                      oauthClientId: mcpCredential?.oauthClientId,
+                      userAgent: getHeader(event, "user-agent"),
+                    })
+                  : {}),
                 ...(resolvedCaller?.delegationJti
                   ? {
                       networkProtocol: "a2a" as const,
@@ -1408,59 +1740,18 @@ function mountActionRoutesInternal(
                     }
                   : {}),
               };
-              if (caller === "webmcp" && entry.needsApproval !== undefined) {
-                if (
-                  entry.schema &&
-                  typeof entry.schema === "object" &&
-                  "~standard" in entry.schema
-                ) {
-                  params = await validateActionArgs(
-                    entry.schema as StandardSchemaV1,
-                    params,
-                    entry.tool.parameters,
-                    runContext,
-                  );
-                }
-                let mustApprove = false;
-                try {
-                  mustApprove =
-                    typeof entry.needsApproval === "function"
-                      ? Boolean(
-                          await entry.needsApproval(params, {
-                            userEmail,
-                            orgId: orgId ?? null,
-                            appId: options?.appId,
-                            caller,
-                          }),
-                        )
-                      : entry.needsApproval === true;
-                } catch {
-                  mustApprove = true;
-                }
-                if (mustApprove) {
-                  throw new ActionContractError(
-                    `"${name}" requires human approval for these arguments. WebMCP tool calls cannot grant that approval themselves — ask the user to confirm this action in chat, then call it there.`,
-                    { errorCode: "approval_required", statusCode: 409 },
-                  );
-                }
-              } else if (
-                (directoryWidgetReadAllowed || directoryWidgetWriteAllowed) &&
-                ((directoryWidgetReadAllowed
-                  ? options?.mcpDirectoryWidgetReadActionSchemaArguments?.[name]
-                  : options?.mcpDirectoryWidgetWriteActionSchemaArguments?.[
+              const widgetSchemaArguments = directoryWidgetReadAllowed
+                ? options?.mcpDirectoryWidgetReadActionSchemaArguments?.[name]
+                : directoryWidgetWriteAllowed
+                  ? options?.mcpDirectoryWidgetWriteActionSchemaArguments?.[
                       name
                     ]
-                )?.length ?? 0) > 0
-              ) {
-                const schemaArguments = directoryWidgetReadAllowed
-                  ? options?.mcpDirectoryWidgetReadActionSchemaArguments?.[name]
-                  : options?.mcpDirectoryWidgetWriteActionSchemaArguments?.[
-                      name
-                    ];
+                  : undefined;
+              if ((widgetSchemaArguments?.length ?? 0) > 0) {
                 const maxSchemaArgumentBytes = directoryWidgetWriteAllowed
                   ? MAX_MCP_DIRECTORY_WIDGET_WRITE_SCHEMA_ARGUMENT_BYTES
                   : MAX_MCP_DIRECTORY_WIDGET_SCHEMA_ARGUMENT_BYTES;
-                const oversizedSchemaArgument = schemaArguments?.find(
+                const oversizedSchemaArgument = widgetSchemaArguments?.find(
                   (argumentName) => {
                     if (!Object.hasOwn(params, argumentName)) return false;
                     const serialized = JSON.stringify(params[argumentName]);
@@ -1489,39 +1780,75 @@ function mountActionRoutesInternal(
                     `MCP directory widget action "${name}" requires an input schema.`,
                   );
                 }
-                params = await validateActionArgs(
-                  entry.schema as StandardSchemaV1,
-                  params,
-                  entry.tool.parameters,
-                  runContext,
-                );
               }
-              const result = await entry.run(params, runContext);
-
+              // One preparation: approval decides on, and the run executes,
+              // the arguments the action runs with, defaults applied. An
+              // invalid call is recorded as the action's own validation
+              // failure, with no path to its handler.
+              const prepared = await actionCallIntent(entry, params);
+              if (!prepared.valid) {
+                await recordInvalidActionCall(
+                  entry,
+                  params,
+                  runContext,
+                  prepared.error,
+                );
+                throw prepared.error;
+              }
+              // Each reader below gets its own copy of the prepared
+              // arguments; this one is for a failure's change marker.
+              params = preparedCallArguments(prepared) as Record<string, any>;
+              // Cards retain their scoped execution caller, but approval
+              // predicates must see their external MCP origin.
               if (
-                caller !== "mcp-widget" &&
-                actionCallEmitsChange(entry, params, method === "GET")
+                !provenUiRequest &&
+                (await preparedCallNeedsApproval(entry, prepared, {
+                  ...runContext,
+                  caller: embedded
+                    ? "mcp"
+                    : caller === "frontend"
+                      ? "http"
+                      : caller,
+                }))
               ) {
-                const markerLanded = await notifyActionChangeForResponse({
-                  actionName: name,
-                  ...actionChangeResource(entry, params, result),
-                  ...(userEmail ? { owner: userEmail } : {}),
-                  ...(getHeader(event, "x-request-source")
-                    ? {
-                        requestSource: getHeader(
-                          event,
-                          "x-request-source",
-                        ) as string,
-                      }
-                    : {}),
-                });
-                if (!markerLanded) {
-                  setResponseHeader(
-                    event,
-                    ACTION_CHANGE_MARKER_HEADER,
-                    ACTION_CHANGE_MARKER_FAILED,
+                if (embedded && entry.access) {
+                  await assertActionAccess(
+                    entry.access,
+                    preparedCallArguments(prepared),
+                    runContext,
                   );
                 }
+                throw actionApprovalRequiredError(
+                  name,
+                  caller === "frontend" && getHeader(event, "authorization")
+                    ? "http"
+                    : caller,
+                  Boolean(verifiedServiceIdentity),
+                  embedded,
+                );
+              }
+              const result = await runPreparedActionCall(
+                entry,
+                prepared,
+                runContext,
+                execution,
+              );
+
+              // The change follows what ran in the call, with the arguments
+              // it ran with, defaults applied.
+              const call = execution.record;
+              if (
+                ranCallEmitsChange(
+                  entry,
+                  execution,
+                  preparedCallArguments(prepared),
+                  method === "GET",
+                )
+              ) {
+                await publishActionChange(
+                  call ? call.args : preparedCallArguments(prepared),
+                  result,
+                );
               }
 
               if (typeof result === "string") {
@@ -1535,10 +1862,20 @@ function mountActionRoutesInternal(
 
               return result;
             } catch (err: any) {
+              // Once a write entered its handler, in the call or one nested
+              // in it, other sessions refresh however the call then failed.
+              if (failedCallEmitsChange(entry, err, execution)) {
+                await publishActionChange(
+                  execution.record?.args ?? params,
+                  undefined,
+                );
+              }
               const msg = err?.message ?? String(err);
-              const isValidationError = msg.startsWith(
-                "Invalid action parameters",
-              );
+              const authoredRefusal = isAuthoredActionError(err);
+              const pgNulByteError = isPgInvalidNulByteError(err);
+              const isValidationError =
+                !authoredRefusal &&
+                (msg.startsWith("Invalid action parameters") || pgNulByteError);
               const explicitStatus =
                 typeof err?.statusCode === "number"
                   ? err.statusCode
@@ -1551,25 +1888,27 @@ function mountActionRoutesInternal(
                   ? LLM_PROVIDER_MISSING_STATUS
                   : (explicitStatus ?? (markedExpected ? 409 : 500));
               setResponseStatus(event, status);
+              setResponseHeader(
+                event,
+                "Content-Type",
+                "application/json; charset=utf-8",
+              );
 
-              const failureCaller =
-                options?.caller ??
-                (resolvedCaller
-                  ? "a2a"
-                  : isFrontendActionRequest(event)
-                    ? "frontend"
-                    : "http");
+              const failureCaller = requestCaller;
+              const privateAction = entry.persistInChatHistory === false;
               countActionFailure({
                 action: name,
                 status,
                 caller: failureCaller,
-                errorCode: llmProviderMissing
-                  ? LLM_PROVIDER_MISSING_ERROR_CODE
-                  : typeof err?.errorCode === "string"
-                    ? err.errorCode
-                    : isValidationError
-                      ? "validation"
-                      : undefined,
+                errorCode: privateAction
+                  ? undefined
+                  : llmProviderMissing
+                    ? LLM_PROVIDER_MISSING_ERROR_CODE
+                    : typeof err?.errorCode === "string"
+                      ? err.errorCode
+                      : isValidationError
+                        ? "validation"
+                        : undefined,
               });
               if (llmProviderMissing) {
                 countCredentialState(
@@ -1625,56 +1964,83 @@ function mountActionRoutesInternal(
                 markedExpected ||
                 (explicitStatus !== undefined && explicitStatus < 500);
               if (isUserFacing) {
-                return isActionContractError(err) ||
+                const isContractError =
+                  isActionContractError(err) ||
                   isAgentActionStopError(err) ||
-                  markedExpected
-                  ? {
-                      error: msg,
-                      ...(typeof err.errorCode === "string"
-                        ? { errorCode: err.errorCode }
-                        : {}),
-                      ...(err.details === undefined
-                        ? {}
-                        : { details: err.details }),
-                    }
-                  : {
-                      error: msg,
-                      ...(typeof err?.errorCode === "string"
-                        ? { errorCode: err.errorCode }
-                        : {}),
-                      ...(status === 429 &&
+                  markedExpected;
+                if (authoredRefusal && status >= 400 && status < 500) {
+                  setResponseHeader(
+                    event,
+                    "X-Agent-Native-Action-Message",
+                    "1",
+                  );
+                }
+                const errorCode =
+                  typeof err?.errorCode === "string" && err.errorCode.length > 0
+                    ? err.errorCode
+                    : isValidationError
+                      ? "action_invalid_parameters"
+                      : runContext
+                        ? `action_http_${status}`
+                        : undefined;
+                const details = isContractError
+                  ? err.details
+                  : status === 429 &&
                       typeof retryAfterSeconds === "number" &&
                       Number.isInteger(retryAfterSeconds) &&
                       retryAfterSeconds > 0
-                        ? { details: { retryAfterSeconds } }
-                        : {}),
-                    };
+                    ? { retryAfterSeconds }
+                    : undefined;
+                return {
+                  error:
+                    pgNulByteError || (privateAction && isValidationError)
+                      ? "Invalid action parameters"
+                      : msg,
+                  ...(errorCode === undefined ? {} : { errorCode }),
+                  ...(details === undefined ? {} : { details }),
+                };
               }
-              const requestId = getHttpRequestTelemetryId(event);
-              const captureId = captureError(err, {
-                route: routePath,
-                method: reqMethod,
-                tags: {
-                  action: name,
-                  caller: failureCaller,
-                  status_code: String(status),
+              const captureId = captureError(
+                privateAction ? new Error("Private content omitted") : err,
+                {
+                  ...(privateAction
+                    ? { errorMessagePolicy: "omit" as const }
+                    : {}),
+                  route: routePath,
+                  method: reqMethod,
+                  tags: {
+                    action: name,
+                    caller: failureCaller,
+                    status_code: String(status),
+                  },
+                  ...(requestId ? { extra: { request_id: requestId } } : {}),
                 },
-                ...(requestId ? { extra: { request_id: requestId } } : {}),
-              });
+              );
               console.error(`[agent-native] action '${name}' failed:`, {
                 action: name,
                 ...(requestId ? { requestId } : {}),
                 ...(captureId ? { captureId } : {}),
-                error: redactErrorStack(err) ?? redact(String(err)),
+                error: privateAction
+                  ? "Private content omitted"
+                  : (redactErrorStack(err) ?? redact(String(err))),
               });
-              return { error: "Internal server error" };
+              return {
+                error: "Internal server error",
+                errorCode: ACTION_EXECUTION_FAILED_ERROR_CODE,
+              };
             }
           },
         );
       }),
-    );
+    });
 
     mounted.push(`${method} ${routePath}`);
+  }
+
+  if (app.useGroup) {
+    app.useGroup(routeEntries);
+  } else {
+    for (const entry of routeEntries) app.use(entry.path, entry.handler);
   }
 
   if (mounted.length > 0 && process.env.DEBUG)
@@ -1748,6 +2114,24 @@ function buildWebMcpCompatibilityManifest(
   };
 }
 
+function webMcpManifestEtag(manifest: unknown): string {
+  return `"${createHash("sha256").update(JSON.stringify(manifest)).digest("base64url").slice(0, 32)}"`;
+}
+
+function ifNoneMatchIncludes(
+  header: string | undefined,
+  etag: string,
+): boolean {
+  if (!header) return false;
+  // A compressed response reaches the browser with "-df" on its tag (seen on
+  // our Netlify hosts), and the browser sends that tag back as it received it.
+  return header
+    .split(",")
+    .some(
+      (tag) => tag.trim().replace(/^W\//, "").replace(/-df"$/, '"') === etag,
+    );
+}
+
 export function mountWebMcpActionRoutes(
   nitroApp: any,
   actions: Record<string, ActionEntry>,
@@ -1764,12 +2148,6 @@ export function mountWebMcpActionRoutes(
   const publicEligible = Object.fromEntries(
     Object.entries(eligible).filter(([, entry]) => isPublicWebMcpAction(entry)),
   );
-  const capabilityEligible = Object.fromEntries(
-    Object.entries(eligible).filter(([, entry]) =>
-      Array.isArray(entry.capabilityScopes),
-    ),
-  );
-
   const app = getH3App(nitroApp);
   const actionRoutePrefixes = [WEBMCP_ACTION_ROUTE_PREFIX, "/mcp/tool"];
   const actionRoutePaths = actionRoutePrefixes.flatMap((routePrefix) =>
@@ -1823,23 +2201,28 @@ export function mountWebMcpActionRoutes(
           if (!isAuthResolutionFailure(error)) throw error;
         }
       }
-      const authCapability = await resolveRequestAuthCapability(event);
-      const directoryWidgetReadCapability =
-        isMcpDirectoryWidgetReadCapabilityScope(authCapability);
+      const embedSession = await resolveRequestEmbedSession(event, {
+        ignoreUnresolvedCookie: true,
+      });
+      const authCapability = resolvedEmbedCapabilityScope(embedSession);
+      const directoryWidgetSession =
+        embedSession && isMcpDirectoryWidgetCapabilityScope(authCapability)
+          ? embedSession
+          : null;
       const visibleCapabilityActions = authCapability
         ? Object.fromEntries(
-            Object.entries(capabilityEligible).filter(([, entry]) =>
-              allowsWebMcpCapability(entry, authCapability),
+            Object.entries(eligible).filter(([name, entry]) =>
+              allowsWebMcpCapability(name, entry, authCapability),
             ),
           )
         : {};
-      const visibleDirectoryWidgetReadActions = directoryWidgetReadCapability
+      const visibleDirectoryWidgetReadActions = directoryWidgetSession
         ? Object.fromEntries(
             Object.entries(eligible).filter(([name, entry]) =>
               allowsMcpDirectoryWidgetReadManifestAction(
                 name,
                 entry,
-                authCapability,
+                directoryWidgetSession,
                 options,
               ),
             ),
@@ -1853,19 +2236,32 @@ export function mountWebMcpActionRoutes(
       ) {
         throw createError({ statusCode: 401, statusMessage: "Unauthorized" });
       }
-      setResponseHeader(event, "Cache-Control", "no-store");
-      const visible = directoryWidgetReadCapability
+      const visible = directoryWidgetSession
         ? visibleDirectoryWidgetReadActions
-        : authenticated
-          ? eligible
-          : { ...publicEligible, ...visibleCapabilityActions };
-      return Object.entries(visible).map(([name, entry]) => ({
+        : authCapability?.startsWith("capability:visual-edit:")
+          ? visibleCapabilityActions
+          : authenticated
+            ? eligible
+            : { ...publicEligible, ...visibleCapabilityActions };
+      const manifest = Object.entries(visible).map(([name, entry]) => ({
         name,
         title: agentNativeToolTitle(name, entry.tool.title),
         description: entry.tool.description,
         inputSchema: entry.tool.parameters,
         readOnly: entry.readOnly === true,
       }));
+      // The manifest is hundreds of KB and changes only with the build or the
+      // caller's access, so the browser revalidates it instead of downloading
+      // it again. The tag hashes the body this caller would get, which makes
+      // a 304 correct across sign-in changes without caching per user.
+      const etag = webMcpManifestEtag(manifest);
+      setResponseHeader(event, "Cache-Control", "private, no-cache");
+      setResponseHeader(event, "ETag", etag);
+      if (ifNoneMatchIncludes(getHeader(event, "if-none-match"), etag)) {
+        setResponseStatus(event, 304);
+        return null;
+      }
+      return manifest;
     }),
   );
 

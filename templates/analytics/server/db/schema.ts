@@ -1,4 +1,5 @@
 import {
+  bigint,
   table,
   text,
   integer,
@@ -10,7 +11,7 @@ import {
   uniqueIndex,
 } from "@agent-native/core/db/schema";
 import { sql } from "drizzle-orm";
-import { boolean, check, varchar } from "drizzle-orm/pg-core";
+import { boolean, check, primaryKey, varchar } from "drizzle-orm/pg-core";
 
 export * from "./schema-monitoring.js";
 export * from "./schema-errors.js";
@@ -32,6 +33,32 @@ export const dashboards = table("dashboards", {
   githubSyncState: text("github_sync_state"),
   ...ownableColumns(),
 });
+
+/**
+ * The deploy pass that moved pre-built-in copies onto built-in dashboards
+ * records each copy it checked here, so a hidden copy can be listed and
+ * restored and no copy is decided twice.
+ */
+export const analyticsBuiltinDashboardChecks = table(
+  "analytics_builtin_dashboard_checks",
+  {
+    dashboardId: text("dashboard_id").primaryKey(),
+    builtinId: text("builtin_id").notNull(),
+    outcome: varchar("outcome", { length: 8 }).notNull(),
+    /** JSON array of reasons a copy was kept. */
+    reasons: text("reasons").notNull().default("[]"),
+    ownerEmail: text("owner_email").notNull(),
+    orgId: text("org_id"),
+    rowUpdatedAt: text("row_updated_at").notNull(),
+    checkedAt: text("checked_at").notNull().default(now()),
+    restoredAt: text("restored_at"),
+  },
+  (t) => ({
+    outcomeIdx: index("analytics_builtin_dashboard_checks_outcome_idx").on(
+      t.outcome,
+    ),
+  }),
+);
 
 export const dashboardNameLocks = table("dashboard_name_locks", {
   nameKey: text("name_key").primaryKey(),
@@ -178,6 +205,35 @@ export const analysisRevisions = table(
 );
 
 export const analysisShares = createSharesTable("analysis_shares");
+
+/**
+ * One row per keyed write to a dashboard, analysis, or dashboard folder,
+ * committed in the same transaction as the write, so a retry with the same
+ * idempotency key replays this result instead of writing again.
+ */
+export const analyticsWriteReceipts = table(
+  "analytics_write_receipts",
+  {
+    id: text("id").primaryKey(),
+    ownerEmail: text("owner_email").notNull(),
+    orgId: text("org_id"),
+    targetKind: text("target_kind").notNull(),
+    /** Empty for a create whose id the server assigns. */
+    targetId: text("target_id").notNull(),
+    action: text("action").notNull(),
+    callerScope: text("caller_scope").notNull(),
+    idempotencyKey: text("idempotency_key").notNull(),
+    requestDigest: text("request_digest").notNull(),
+    resultJson: text("result_json").notNull(),
+    createdAt: text("created_at").notNull(),
+  },
+  (t) => ({
+    targetScopeKeyIdx: uniqueIndex(
+      "analytics_write_receipts_target_scope_key_idx",
+    ).on(t.targetKind, t.targetId, t.callerScope, t.idempotencyKey),
+    createdIdx: index("analytics_write_receipts_created_idx").on(t.createdAt),
+  }),
+);
 
 export const bigqueryCache = table("bigquery_cache", {
   key: text("key").primaryKey(),
@@ -627,6 +683,73 @@ export const analyticsPerformanceCoverage = table(
   },
 );
 
+// Each output an app reported making, from `shared/output-use.ts`, and its
+// first use. A null madeAt means only uses have arrived so far; useBy is
+// madeAt plus the use window, so "used in time" compares two stored values.
+export const analyticsOutputOutcomes = table(
+  "analytics_output_outcomes",
+  {
+    id: text("id").primaryKey(),
+    tenantKey: text("tenant_key").notNull(),
+    ownerEmail: text("owner_email").notNull(),
+    orgId: text("org_id"),
+    app: text("app").notNull(),
+    outputType: text("output_type").notNull(),
+    outputId: text("output_id").notNull(),
+    madeAt: text("made_at"),
+    useBy: text("use_by"),
+    madeSessionId: text("made_session_id"),
+    firstUsedAt: text("first_used_at"),
+    usedEvent: text("used_event"),
+    lastSeenAt: text("last_seen_at").notNull(),
+  },
+  (t) => ({
+    outputOutcomeUnique: uniqueIndex("analytics_output_outcomes_key_idx").on(
+      t.tenantKey,
+      t.app,
+      t.outputId,
+    ),
+    madeSessionIdx: index("analytics_output_outcomes_made_session_idx").on(
+      t.tenantKey,
+      t.madeSessionId,
+    ),
+    lastSeenIdx: index("analytics_output_outcomes_last_seen_idx").on(
+      t.lastSeenAt,
+    ),
+  }),
+);
+
+// Event-time spans in which a failed write may have dropped an output's use,
+// so no output made in or before one can read as unused.
+export const analyticsOutputOutcomeGaps = table(
+  "analytics_output_outcome_gaps",
+  {
+    id: text("id").primaryKey(),
+    tenantKey: text("tenant_key").notNull(),
+    ownerEmail: text("owner_email").notNull(),
+    orgId: text("org_id"),
+    firstAt: text("first_at").notNull(),
+    lastAt: text("last_at").notNull(),
+    recordedAt: text("recorded_at").notNull(),
+  },
+  (t) => ({
+    outputOutcomeGapTenantIdx: index(
+      "analytics_output_outcome_gaps_tenant_idx",
+    ).on(t.tenantKey, t.lastAt),
+  }),
+);
+
+// When each tenant's output outcomes began.
+export const analyticsOutputOutcomeCoverage = table(
+  "analytics_output_outcome_coverage",
+  {
+    tenantKey: text("tenant_key").primaryKey(),
+    ownerEmail: text("owner_email").notNull(),
+    orgId: text("org_id"),
+    startedAt: text("started_at").notNull(),
+  },
+);
+
 export const analyticsUserDays = table("analytics_user_days", {
   id: text("id").primaryKey(),
   tenantKey: text("tenant_key").notNull(),
@@ -976,6 +1099,31 @@ export const sessionRecordingSessionAssociations = table(
   }),
 );
 
+// recording_id has no foreign key: a report keeps its saved text after
+// replay retention deletes the recording it cites.
+export const sessionReports = table(
+  "session_reports",
+  {
+    id: text("id").primaryKey(),
+    recordingId: text("recording_id").notNull(),
+    title: text("title").notNull(),
+    summary: text("summary").notNull().default(""),
+    keyMoments: text("key_moments").notNull().default("[]"),
+    reproSteps: text("repro_steps").notNull().default("[]"),
+    errorIssueId: text("error_issue_id"),
+    build: text("build"),
+    fromMs: integer("from_ms"),
+    createdAt: text("created_at").notNull().default(now()),
+    updatedAt: text("updated_at").notNull().default(now()),
+    ...ownableColumns(),
+  },
+  (report) => ({
+    recordingIdx: index("session_reports_recording_idx").on(report.recordingId),
+  }),
+);
+
+export const sessionReportShares = createSharesTable("session_report_shares");
+
 export const sessionReplayChunks = table(
   "session_replay_chunks",
   {
@@ -1018,6 +1166,182 @@ export const sessionReplayIngests = table(
     ).on(ingest.publicKeyId, ingest.createdAt),
     recordingIdx: index("session_replay_ingests_recording_idx").on(
       ingest.recordingId,
+    ),
+  }),
+);
+
+// Content view: one tenant's collection settings, read by the daily job. The
+// stored owner is the identity whose credentials each step resolves.
+export const analyticsContentCollections = table(
+  "analytics_content_collections",
+  {
+    tenantKey: text("tenant_key").primaryKey(),
+    ownerEmail: text("owner_email").notNull(),
+    orgId: text("org_id"),
+    enabled: boolean("enabled").notNull().default(false),
+    config: text("config").notNull().default("{}"),
+    createdAt: text("created_at").notNull().default(now()),
+    updatedAt: text("updated_at").notNull().default(now()),
+  },
+);
+
+export const analyticsContentItems = table(
+  "analytics_content_items",
+  {
+    id: text("id").primaryKey(),
+    tenantKey: text("tenant_key").notNull(),
+    ownerEmail: text("owner_email").notNull(),
+    orgId: text("org_id"),
+    source: text("source").notNull(),
+    externalId: text("external_id").notNull(),
+    url: text("url"),
+    title: text("title"),
+    author: text("author"),
+    authors: text("authors").notNull().default("[]"),
+    publishedAt: text("published_at"),
+    relevance: text("relevance"),
+    metadata: text("metadata").notNull().default("{}"),
+    firstSeenAt: text("first_seen_at").notNull(),
+    updatedAt: text("updated_at").notNull(),
+  },
+  (t) => ({
+    sourceExternalUnique: uniqueIndex("analytics_content_items_key_idx").on(
+      t.tenantKey,
+      t.source,
+      t.externalId,
+    ),
+    tenantPublishedIdx: index("analytics_content_items_published_idx").on(
+      t.tenantKey,
+      t.publishedAt,
+    ),
+  }),
+);
+
+// A row exists only for a value a succeeded run collected. A missing row is
+// "not collected", never zero; the collection runs say which.
+export const analyticsContentMetricSnapshots = table(
+  "analytics_content_metric_snapshots",
+  {
+    id: text("id").primaryKey(),
+    tenantKey: text("tenant_key").notNull(),
+    ownerEmail: text("owner_email").notNull(),
+    orgId: text("org_id"),
+    itemId: text("item_id").notNull(),
+    metricDate: text("metric_date").notNull(),
+    metric: text("metric").notNull(),
+    value: real("value").notNull(),
+    source: text("source").notNull(),
+    runId: text("run_id").notNull(),
+    collectedAt: text("collected_at").notNull(),
+  },
+  (t) => ({
+    snapshotUnique: uniqueIndex(
+      "analytics_content_metric_snapshots_key_idx",
+    ).on(t.tenantKey, t.itemId, t.metricDate, t.metric),
+    tenantDateIdx: index("analytics_content_metric_snapshots_date_idx").on(
+      t.tenantKey,
+      t.metricDate,
+    ),
+  }),
+);
+
+export const analyticsContentCollectionRuns = table(
+  "analytics_content_collection_runs",
+  {
+    id: text("id").primaryKey(),
+    tenantKey: text("tenant_key").notNull(),
+    ownerEmail: text("owner_email").notNull(),
+    orgId: text("org_id"),
+    step: text("step").notNull(),
+    trigger: text("trigger").notNull(),
+    status: text("status").notNull(),
+    windowStart: text("window_start"),
+    windowEnd: text("window_end"),
+    configFingerprint: text("config_fingerprint"),
+    startedAt: text("started_at").notNull(),
+    finishedAt: text("finished_at"),
+    rowCount: integer("row_count"),
+    bytesProcessed: bigint("bytes_processed", { mode: "number" }),
+    bytesCap: bigint("bytes_cap", { mode: "number" }),
+    costUsd: real("cost_usd"),
+    errorCode: text("error_code"),
+    errorMessage: text("error_message"),
+    detail: text("detail"),
+  },
+  (t) => ({
+    tenantStepStartedIdx: index(
+      "analytics_content_collection_runs_step_idx",
+    ).on(t.tenantKey, t.step, t.startedAt),
+  }),
+);
+
+export const analyticsContentSearchQueries = table(
+  "analytics_content_search_queries",
+  {
+    id: text("id").primaryKey(),
+    tenantKey: text("tenant_key").notNull(),
+    ownerEmail: text("owner_email").notNull(),
+    orgId: text("org_id"),
+    itemId: text("item_id").notNull(),
+    weekStart: text("week_start").notNull(),
+    query: text("query").notNull(),
+    clicks: real("clicks").notNull(),
+    impressions: real("impressions").notNull(),
+    positionWeighted: real("position_weighted").notNull(),
+    runId: text("run_id").notNull(),
+    collectedAt: text("collected_at").notNull(),
+  },
+  (t) => ({
+    queryUnique: uniqueIndex("analytics_content_search_queries_key_idx").on(
+      t.tenantKey,
+      t.itemId,
+      t.weekStart,
+      t.query,
+    ),
+    tenantWeekIdx: index("analytics_content_search_queries_week_idx").on(
+      t.tenantKey,
+      t.weekStart,
+    ),
+  }),
+);
+
+/** Observed warehouse jobs, not invoice totals. Unknown byte counts stay null. */
+export const analyticsBigqueryUsage = table(
+  "analytics_bigquery_usage",
+  {
+    projectId: text("project_id").notNull(),
+    jobId: text("job_id").notNull(),
+    location: text("location"),
+    ownerEmail: text("owner_email").notNull(),
+    orgId: text("org_id"),
+    credentialScope: text("credential_scope").notNull(),
+    workload: text("workload").notNull(),
+    dashboardId: text("dashboard_id"),
+    panelId: text("panel_id"),
+    startedAt: text("started_at").notNull(),
+    observedAt: text("observed_at").notNull(),
+    submissionState: text("submission_state").notNull(),
+    usageStatus: text("usage_status").notNull(),
+    providerState: text("provider_state"),
+    outcome: text("outcome"),
+    bytesProcessed: text("bytes_processed"),
+    bytesBilled: text("bytes_billed"),
+    providerCacheHit: boolean("provider_cache_hit"),
+  },
+  (t) => ({
+    jobKey: primaryKey({ columns: [t.projectId, t.jobId] }),
+    started: index("analytics_bigquery_usage_started_idx").on(
+      t.startedAt,
+      t.projectId,
+      t.jobId,
+    ),
+    orgStarted: index("analytics_bigquery_usage_org_started_idx").on(
+      t.orgId,
+      t.startedAt,
+    ),
+    ownerStarted: index("analytics_bigquery_usage_owner_started_idx").on(
+      t.ownerEmail,
+      t.startedAt,
     ),
   }),
 );

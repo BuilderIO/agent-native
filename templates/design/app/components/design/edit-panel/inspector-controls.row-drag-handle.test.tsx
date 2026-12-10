@@ -53,7 +53,7 @@ describe("RowDragHandle", () => {
       expect(line).not.toBeNull();
       expect(handle.contains(line)).toBe(false);
       expect(line!.className).toContain(
-        side === "before" ? "-top-[3px]" : "-bottom-[3px]",
+        side === "before" ? "-top-0.75" : "-bottom-0.75",
       );
     }
   });

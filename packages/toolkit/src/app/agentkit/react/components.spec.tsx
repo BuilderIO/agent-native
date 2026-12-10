@@ -24,6 +24,7 @@ import {
   type AgentKitComposerProps,
   AgentMessageActions,
   AgentMessagePartView,
+  AgentMessageView,
   resolveAgentMessageRequestId,
   safeAgentHref,
   safeAgentImageSrc,
@@ -34,6 +35,102 @@ import {
   type AgentRunFailureRenderProps,
 } from "./context.js";
 import { AgentKitRoot } from "./root.js";
+
+it("restores guided answer receipts and keeps ordinary Q/A text as authored", async () => {
+  const text = "Q: Which report?\nA: qtr_usage\nQ: Which format?\nA: Markdown";
+  const legacyContext =
+    "Treat every question below as settled: do not ask it again, and do not ask for a confirmation of it. Continue the work these answers were blocking.";
+  const client = new AgentKitClient({
+    transport: {
+      async startRun() {
+        return { runId: "run-example" };
+      },
+      async *subscribeToRun() {},
+      async cancelRun() {},
+      async getThreadSnapshot() {
+        return {
+          id: "thread-example",
+          createdAt: "2026-08-29T00:00:00.000Z",
+          updatedAt: "2026-08-29T00:00:00.000Z",
+          messages: [
+            {
+              id: "ask-message",
+              role: "assistant",
+              parts: [{ type: "text", text: "I have two questions." }],
+            },
+            {
+              id: "receipt",
+              role: "user",
+              parts: [
+                {
+                  type: "text",
+                  text: `${text}\n\n<context data-agentkit-context-encoding="entities-v1">\n${legacyContext}\n</context>`,
+                },
+              ],
+            },
+            {
+              id: "ordinary",
+              role: "user",
+              parts: [{ type: "text", text }],
+            },
+          ],
+          events: [
+            {
+              id: "ask-message-completed",
+              threadId: "thread-example",
+              runId: "run-example",
+              occurredAt: "2026-08-29T00:00:00.000Z",
+              sequence: 1,
+              type: "message.completed",
+              message: {
+                id: "ask-message",
+                role: "assistant",
+                parts: [{ type: "text", text: "I have two questions." }],
+              },
+            },
+          ],
+          toolCalls: [
+            {
+              id: "ask-tool",
+              name: "ask-question",
+              status: "completed",
+              runId: "run-example",
+              messageId: "ask-message",
+              input: {
+                questions: JSON.stringify([
+                  {
+                    question: "Which report?",
+                    options: [{ value: "qtr_usage", label: "Quarterly usage" }],
+                  },
+                ]),
+              },
+            },
+          ],
+        };
+      },
+    },
+  });
+  await client.loadThread("thread-example");
+
+  const html = renderToStaticMarkup(
+    <AgentKitProvider
+      controller={client}
+      threadId="thread-example"
+      slots={{ message: AgentMessageView }}
+    >
+      <AgentKitChat composer={false} />
+    </AgentKitProvider>,
+  );
+  expect(html).toContain('<dl class="conversation-answers" data-an-mask="">');
+  expect(html).toContain(
+    '<dt dir="auto">Which report?</dt><dd dir="auto">Quarterly usage</dd>',
+  );
+  expect(html).toContain(
+    '<dt dir="auto">Which format?</dt><dd dir="auto">Markdown</dd>',
+  );
+  expect(html).toContain(text);
+  expect(html).not.toContain(legacyContext);
+});
 
 describe("AgentConnectionErrorView replay privacy", () => {
   it("masks connection and recovery messages while preserving the headline and reconnect control", () => {
@@ -58,17 +155,21 @@ describe("AgentConnectionErrorView replay privacy", () => {
           recover={async () => {}}
           recovering={false}
           recoveryError={new Error("Example Document recovery failed.")}
+          dismiss={() => {}}
         />
       </AgentKitProvider>,
     );
     expect(html).toContain(
       '<span data-an-mask="">Example Person&#x27;s connection failed.</span>',
     );
+    // oracle-change: the work-summary row no longer renders a chevron, so its visibility rule was removed.
     expect(html).toContain(
-      '<span data-an-mask="" class="agentkit-command-error">Example Document recovery failed.</span>',
+      '<span data-an-mask="" class="block">Example Document recovery failed.</span>',
     );
-    expect(html).toContain("<strong>Something went wrong</strong>");
+    expect(html).toContain('data-tone="warning"');
+    expect(html).toContain('role="alert"');
     expect(html).toContain("Reconnect");
+    expect(html).toContain('aria-label="Dismiss"');
   });
 });
 
@@ -150,14 +251,32 @@ describe("AgentMessageActions layout", () => {
     },
   );
 
-  it("clusters user controls at the logical end without changing assistant grouping", () => {
-    const styles = readFileSync(
-      new URL("./styles.css", import.meta.url),
-      "utf8",
-    ).replace(/\r\n/g, "\n");
+  it("drops an older user message's hover row by padding, so the pointer never crosses a gap that ends the hover", () => {
+    const styles = readFileSync(new URL("./chat.css", import.meta.url), "utf8")
+      .replace(/\r\n/g, "\n")
+      .replace(/\/\*[\s\S]*?\*\//g, "");
     const rules = Array.from(styles.matchAll(/([^{}]+)\{([^{}]*)\}/g));
     const rule = (selector: string) =>
-      rules.find((match) => match[1].trim() === selector)?.[2];
+      rules.find(
+        (match) => match[1]?.trim().replace(/\s+/g, " ") === selector,
+      )?.[2];
+    const hoverRow =
+      '.agentkit-message-actions[data-role="user"]:not( [data-latest="true"], [data-has-error="true"] )';
+
+    expect(rule(hoverRow)).toContain("margin-block-start: 0;");
+    expect(rule(hoverRow)).toContain("padding-block-start: 0.25rem;");
+    expect(rule(hoverRow)).toContain("min-block-size: 1.75rem;");
+  });
+
+  it("clusters user controls at the logical end without changing assistant grouping", () => {
+    const styles = readFileSync(new URL("./chat.css", import.meta.url), "utf8")
+      .replace(/\r\n/g, "\n")
+      .replace(/^ {2}/gm, "");
+    const rules = Array.from(styles.matchAll(/([^{}]+)\{([^{}]*)\}/g));
+    const rule = (selector: string) =>
+      rules.find(
+        (match) => match[1].trim().replace(/\s+/g, " ") === selector,
+      )?.[2];
     const user = '.agentkit-message-actions[data-role="user"]';
 
     expect(rule(".agentkit-message-actions")).toContain(
@@ -188,9 +307,6 @@ describe("AgentMessageActions layout", () => {
     );
     expect(rule(`${user} .agentkit-command-error`)).toContain(
       "text-align: end;",
-    );
-    expect(styles).toMatch(
-      /@media \(hover: none\) \{\s*\.agentkit-message-actions\[data-role="user"\],[^{]*\{\s*opacity: 1;/,
     );
   });
 });
@@ -340,15 +456,35 @@ describe("AgentKitChat", () => {
     );
 
     expect(html).toContain('data-agent-suggestion-bar="true"');
-    expect(html).toContain('aria-label="Suggested next actions"');
+    // The visible caption names the chip group.
+    const title = html.match(
+      /<[^>]+id="([^"]+)"[^>]*data-agent-suggestion-title="true"[^>]*>Suggested actions</,
+    );
+    expect(title).not.toBeNull();
+    expect(html).toContain(`aria-labelledby="${title?.[1]}"`);
     expect(html).toContain("Review release summary");
   });
 
+  it("lets a failed source wrap to its whole reason instead of clipping it", () => {
+    const styles = readFileSync(new URL("./chat.css", import.meta.url), "utf8")
+      .replace(/\r\n/g, "\n")
+      .replace(/\/\*[\s\S]*?\*\//g, "");
+    const rules = Array.from(styles.matchAll(/([^{}]+)\{([^{}]*)\}/g));
+    const rule = (selector: string) =>
+      rules.find(
+        (match) => match[1]?.trim().replace(/\s+/g, " ") === selector,
+      )?.[2];
+    const text = rule(".agentkit-work-source-failure-text");
+
+    expect(text).toContain("overflow-wrap: anywhere;");
+    expect(text).not.toContain("line-clamp");
+    expect(text).not.toContain("overflow: hidden");
+  });
+
   it("ships standalone fallbacks for every internally rendered Toolkit surface", () => {
-    const styles = readFileSync(
-      new URL("./styles.css", import.meta.url),
-      "utf8",
-    ).replace(/\r\n/g, "\n");
+    const styles = readFileSync(new URL("./chat.css", import.meta.url), "utf8")
+      .replace(/\r\n/g, "\n")
+      .replace(/^ {2}/gm, "");
 
     expect(styles).toContain('[data-agent-composer-slot="root"]');
     expect(styles).toContain('[data-agent-message-queue="true"]');
@@ -358,15 +494,7 @@ describe("AgentKitChat", () => {
     expect(styles).toContain("margin: 0 auto;");
     expect(styles).not.toContain("margin: 0 auto -1rem;");
     expect(styles).toContain('[data-agent-native-composer-popover="true"]');
-    const feedbackPopoverRule = styles.match(
-      /\.agentkit-feedback-popover \{([^}]*)\}/,
-    )?.[1];
-    expect(feedbackPopoverRule).toMatch(
-      /background:\s*var\(\s*--agent-kit-popover-surface,\s*var\(--agent-kit-raised-surface,\s*Canvas\)\s*\);/,
-    );
-    expect(feedbackPopoverRule).toMatch(
-      /color:\s*var\(--agent-kit-popover-text,\s*var\(--agent-kit-text,\s*CanvasText\)\);/,
-    );
+    expect(styles).toMatch(/^@layer components \{$/m);
     expect(styles).toContain('[data-agent-suggestion-bar="true"]');
     expect(styles).not.toContain("@source");
     expect(styles).not.toContain('@import "@agent-native/toolkit/styles.css"');
@@ -389,57 +517,79 @@ describe("AgentKitChat", () => {
       ".agentkit-transcript {\n  grid-column: 1;\n  grid-row: 2;",
     );
     expect(styles).toMatch(
-      /\.agentkit-transcript \{[\s\S]*inline-size: 100%;[\s\S]*overflow-y: auto;/,
+      /\.agentkit-transcript \{[\s\S]*container-name: agentkit-transcript;[\s\S]*container-type: inline-size;[\s\S]*inline-size: 100%;[\s\S]*overflow-y: auto;/,
+    );
+    expect(styles).toContain(
+      "@container agentkit-transcript (max-width: 74.999rem)",
     );
     expect(styles).not.toMatch(
       /\.agentkit-transcript \{[^}]*inline-size: min\(100%, 47rem\);/,
     );
     expect(styles).toMatch(
-      /\.agentkit-transcript-content \{[\s\S]*inline-size: min\(100%, 47rem\);[\s\S]*margin-inline: auto;[\s\S]*padding: 1\.5rem 1rem;/,
+      /\.agentkit-transcript-content \{[\s\S]*inline-size: min\(100%, var\(--agentkit-lane-width\)\);[\s\S]*margin-inline: auto;[\s\S]*inset-inline-start: clamp\([\s\S]*var\(--agentkit-transcript-lane-offset-inline, 0px\),[\s\S]*padding: var\(--agentkit-transcript-padding\) var\(--agentkit-lane-gutter\);[\s\S]*padding-block-start: var\(\s*--agentkit-transcript-top-inset,\s*var\(--agentkit-transcript-padding\)\s*\);/,
+    );
+    expect(styles).toContain(
+      "margin-block: 0 var(--agentkit-transcript-message-gap, var(--space-5));",
+    );
+    expect(styles).toMatch(
+      /--conversation-font-family:\s*var\(\s*--agentkit-transcript-font-family,\s*var\(--font-family-sans\)\s*\);/,
+    );
+    expect(styles).toMatch(
+      /--conversation-line-height:\s*var\(\s*--agentkit-transcript-message-line-height,\s*var\(--line-height-3\)/,
+    );
+    expect(styles).toContain(
+      "--conversation-bubble-line-height: var(--agentkit-user-bubble-line-height);",
+    );
+    expect(styles).toContain("var(--agentkit-user-bubble-max-width, 38rem)");
+    expect(styles).toContain("--agentkit-user-bubble-padding-block");
+    expect(styles).toContain("--agentkit-user-bubble-padding-inline");
+    expect(styles).toContain(
+      "inset-inline-start: var(--agentkit-user-bubble-offset-inline, 0px);",
+    );
+    expect(styles).toMatch(
+      /@container agentkit-chat \(max-width: 40rem\) \{[\s\S]*--conversation-bubble-width: 94%;/,
     );
     expect(styles).toContain("overflow-anchor: none;");
     expect(styles).toMatch(
-      /\.agentkit-agent \{[\s\S]*padding: 0\.125rem 0\.5rem;[\s\S]*border: 1px solid var\(--agentkit-border\);[\s\S]*border-radius: 999px;[\s\S]*background: var\(--agentkit-subtle\);/,
+      /\.agentkit-agent \{[\s\S]*min-block-size: 1\.25rem;\n\s+padding: 0 0\.5rem;[\s\S]*border: 1px solid var\(--agentkit-border\);[\s\S]*border-radius: var\(--agentkit-radius-xs\);[\s\S]*background: var\(--agentkit-subtle\);/,
     );
     expect(styles).toContain("overscroll-behavior-block: contain;");
-    expect(styles).toContain("max-block-size: 200px;");
+    expect(styles).toContain("max-block-size: 12.5rem;");
     expect(styles).toContain(".agentkit-mention-label {");
     expect(styles).toContain(".agentkit-file-drop-overlay {");
     expect(styles).toContain("scrollbar-color: transparent transparent;");
     expect(styles).toMatch(
-      /\.agentkit-transcript\[data-scrollbar-visible="true"\][\s\S]*var\(--agentkit-text-muted\) 42%/,
+      /\.agentkit-transcript:is\(\[data-scrollbar-visible="true"\], :hover\)[\s\S]*var\(--agentkit-text-muted\) 42%/,
     );
     expect(styles).toMatch(
-      /\.agentkit-transcript\[data-scrollbar-visible="true"\]::\-webkit-scrollbar-thumb/,
+      /\.agentkit-transcript:is\([\s\S]*?\)::-webkit-scrollbar-thumb/,
     );
     expect(styles).toContain("grid-column: 1;");
-    expect(styles).toContain(
-      "grid-template-rows: minmax(0, 1fr) auto 1rem auto minmax(0, 1fr);",
+    expect(styles.replace(/\s+/g, " ")).toContain(
+      "grid-template-rows: minmax(var(--agentkit-chat-header-reserve, 0px), 1fr) auto var(--space-4) auto minmax(0, 1fr);",
+    );
+    // A centered empty state taller than the panel scrolls instead of clipping.
+    expect(styles).toMatch(
+      /\.agentkit-chat\[data-empty="true"\]\[data-empty-composer-placement="center"\] \{\s*overflow-y: auto;/,
     );
 
-    const toolbarRule = styles.match(
-      /\.agentkit-chat-toolbar :where\(button, \[role="button"\]\) \{([^}]*)\}/,
-    )?.[1];
-    expect(toolbarRule).toContain("min-inline-size: 1.75rem");
-    expect(toolbarRule).toContain("padding-inline: 0.5rem");
-    expect(toolbarRule).not.toMatch(/(?:^|\n)\s*inline-size:/);
     expect(styles).toMatch(
-      /\.agentkit-chat-toolbar[\s\S]*:has\(> svg:only-child\)[\s\S]*inline-size: 1\.75rem/,
+      /\.agentkit-chat-header \{[^}]*padding-inline-start: calc\(\s*var\(--agentkit-header-lane-gutter\) \+ var\(--agentkit-lane-gutter\) \+\s*var\(--agentkit-header-lane-offset\)/,
     );
+    expect(styles).toMatch(
+      /\.agentkit-chat-header \{[^}]*padding-inline-end: calc\(\s*var\(--agentkit-header-lane-gutter\) \+ var\(--agentkit-lane-gutter\) -\s*var\(--agentkit-header-lane-offset\)/,
+    );
+    expect(styles).not.toContain(".agentkit-chat-toolbar :where(button");
+    expect(styles).not.toContain(".agentkit-message-toolbar button:hover");
     expect(styles).not.toContain("var(--shadow-color,");
     expect(styles).not.toContain("light-dark(");
     expect(styles).not.toContain("--agentkit-elevation-shadow-color");
     expect(styles).toContain("var(--agent-kit-composer-elevation, none)");
     expect(styles).toContain("--agent-kit-composer-border-color,");
     expect(styles).toContain("--agent-kit-composer-focus-border-color,");
-    expect(styles).toContain(
-      "border: 1px solid var(--agentkit-composer-border)",
+    expect(styles).toMatch(
+      /\.agentkit-composer\[data-agent-composer-slot="root"\],\s*\.agentkit-question \{[^}]*--composer-line: var\(--agentkit-composer-border\);/,
     );
-    expect(styles).toContain(
-      "border-color: var(--agentkit-composer-focus-border)",
-    );
-    expect(styles).toContain("var(--agent-kit-overlay-elevation, none)");
-    expect(styles).toContain("var(--agent-kit-control-elevation, none)");
     expect(styles).toContain("--agent-kit-composer-toolbar-control-font-size,");
     expect(styles).toContain(
       "--agent-kit-composer-toolbar-control-line-height,",
@@ -447,33 +597,29 @@ describe("AgentKitChat", () => {
     expect(styles).toContain(
       "--agent-kit-composer-toolbar-control-font-weight,",
     );
-    const composerButtonRule = styles.match(
-      /\.agentkit-composer button \{([^}]*)\}/,
+    expect(styles).not.toContain(".agentkit-composer button");
+    // Named composer controls carry token-driven utilities; only plain host
+    // toolbar buttons fall back to these rules.
+    const hostToolbarButtonRule = styles.match(
+      /\[data-agent-composer-slot="toolbar"\]\s*> :where\(button:not\(\[data-agent-composer-slot\]\)\) \{([^}]*)\}/,
     )?.[1];
-    expect(composerButtonRule).toContain(
+    expect(hostToolbarButtonRule).toContain(
       "font-size: var(--agentkit-composer-toolbar-control-font-size)",
     );
-    expect(composerButtonRule).toContain(
-      "line-height: var(--agentkit-composer-toolbar-control-line-height)",
+    expect(hostToolbarButtonRule).toContain(
+      "block-size: var(--agentkit-composer-toolbar-control-size)",
     );
-    expect(composerButtonRule).toContain(
-      "font-weight: var(--agentkit-composer-toolbar-control-font-weight)",
+    expect(hostToolbarButtonRule).not.toContain("font: inherit");
+    expect(styles).toContain("--agentkit-composer-model-max-width: 11rem;");
+    // Narrow composers never cap the chip below the room it has.
+    const narrowToolbarRule = styles.match(
+      /@container \(max-width: 24rem\) \{\s*\.agentkit-composer \[data-agent-composer-slot="toolbar"\] \{([^}]*)\}/,
+    )?.[1];
+    expect(narrowToolbarRule).toMatch(
+      /--agentkit-composer-toolbar-control-gap: var\(\s*--agent-kit-composer-toolbar-control-gap-narrow,\s*0\s*\);/,
     );
-    expect(composerButtonRule).not.toContain("font: inherit");
-    expect(styles).toMatch(
-      /@media \(max-width: 40rem\)[\s\S]*\[data-agent-composer-slot="area"\][\s\S]*padding-inline: 0;/,
-    );
-    expect(styles).toMatch(
-      /\[data-agent-composer-slot="model-button"\] \{[\s\S]*max-inline-size: 11rem;/,
-    );
-    expect(styles).toMatch(
-      /\[data-agent-composer-slot="mode-button"\] \{[\s\S]*min-inline-size: 3\.5rem;/,
-    );
-    expect(styles).toMatch(
-      /@media \(max-width: 40rem\)[\s\S]*\[data-agent-composer-slot="model-button"\][\s\S]*max-inline-size: 7\.5rem;/,
-    );
-    expect(styles).toMatch(
-      /@media \(max-width: 40rem\)[\s\S]*\.agent-composer-model-effort[\s\S]*display: none;/,
+    expect(narrowToolbarRule).not.toContain(
+      "--agentkit-composer-model-max-width",
     );
     const composerPopoverRule = styles.match(
       /\[data-agent-native-composer-popover="true"\] \{([^}]*)\}/,
@@ -492,10 +638,10 @@ describe("AgentKitChat", () => {
       '[data-agent-native-composer-popover="true"]\n  > div\n  > div\n  > div:not(:has([data-mention-index]))',
     );
     const composerFocusRule = styles.match(
-      /\.agentkit-composer\[data-agent-composer-slot="root"\]:focus-within \{([^}]*)\}/,
+      /\.agentkit-composer\[data-agent-composer-slot="root"\],\s*\.agentkit-question \{([^}]*)\}/,
     )?.[1];
     expect(composerFocusRule).toContain(
-      "border-color: var(--agentkit-composer-focus-border)",
+      "--composer-focus-line: var(--agentkit-composer-focus-border)",
     );
     expect(composerFocusRule).not.toContain("var(--agentkit-border)");
     expect(composerFocusRule).not.toContain("var(--agentkit-focus)");
@@ -528,8 +674,19 @@ describe("AgentKitChat", () => {
       join(process.cwd(), "src/app/agentkit/react/components.tsx"),
       "utf8",
     ).replace(/\r\n/g, "\n");
-    for (const prop of ["slashCommands", "slashSkills", "onSlashCommand"]) {
-      expect(source).toContain(`${prop}={${prop}}`);
+    // Optional props reach the composer through definedProps, which leaves
+    // out the ones the host did not set.
+    const forwarded = /\{\.\.\.definedProps\(\{([^}]*)\}\)\}/.exec(source);
+    expect(forwarded).not.toBeNull();
+    for (const prop of [
+      "slashCommands",
+      "slashSkills",
+      "onSlashCommand",
+      "autoFocus",
+      "composerRef",
+      "interceptBuildRequestsForBuilder",
+    ]) {
+      expect(forwarded?.[1]).toMatch(new RegExp(`\\b${prop},`));
     }
     expect(source).toContain(
       "includeDefaultSlashCommands={includeDefaultSlashCommands ?? false}",
@@ -538,31 +695,19 @@ describe("AgentKitChat", () => {
       "includeDefaultSlashSkills={includeDefaultSlashSkills ?? false}",
     );
     expect(source).toContain('plusMenuMode ?? "full"');
-    expect(source).toContain("autoFocus={autoFocus}");
-    expect(source).toContain("composerRef={composerRef}");
     expect(source).toContain("onAttachmentError={reportAttachmentError}");
-    expect(source).toContain(
-      "interceptBuildRequestsForBuilder={interceptBuildRequestsForBuilder}",
-    );
     expect(source).toContain(
       'window.dispatchEvent(\n      new CustomEvent("agentkit:attach-files"',
     );
     expect(source).toContain(
       "if (onAttachmentError) onAttachmentError(message)",
     );
-    expect(source).toContain(
-      'className="agentkit-composer-error" role="alert"',
-    );
+    expect(source).toContain('noticeId="submit"');
     expect(source).toContain(".finally(focusComposer)");
-    expect(source).toContain(
-      'execMode={executionMode === "plan" ? "plan" : "build"}',
-    );
     expect(source).toContain("mode: executionMode");
+    expect(source).toContain("sendQueued({ deliverInActiveRun: true })");
     expect(source).toContain(
-      "control.steerQueued(item.id, { interruptActiveRun: true })",
-    );
-    expect(source).toContain(
-      "...(options.steer ? { interruptActiveRun: true } : {}),",
+      "...(options.steer ? { deliverInActiveRun: true } : {}),",
     );
     expect(source).toContain("control.removeQueued(item.id)");
     expect(source).toContain("control.sendMessage({");
@@ -570,7 +715,9 @@ describe("AgentKitChat", () => {
       "await onSubmitOverride(text, files, references, submitOptions)",
     );
     expect(source).not.toContain("await submitMessage(item.text, [], [],");
-    expect(source).toContain("pending={command.pending || Boolean(disabled)}");
+    expect(source).toContain(
+      "pending={command.pending || send.pending || Boolean(disabled)}",
+    );
     expect(source).toContain(
       "const submissionBlocked = Boolean(submissionDisabled) || command.pending",
     );
@@ -582,7 +729,7 @@ describe("AgentKitChat", () => {
     expect(source).toContain(
       "showModelSelector={showModelSelector && canSelectModel}",
     );
-    expect(source).toContain("command.execute");
+    expect(source).toContain("send.execute");
     expect(source.indexOf('className="agentkit-suggestions"')).toBeLessThan(
       source.indexOf("<PromptComposer\n"),
     );
@@ -702,20 +849,26 @@ describe("AgentKitChat", () => {
     );
 
     expect(html).toContain('data-agent-collaboration-feed="true"');
-    expect(html).toContain(
-      'class="agentkit-agent" data-agent-id="agent-planck"',
+    expect(html.match(/agentkit-subagent-step"/g)).toHaveLength(1);
+    // The run ended, so the agent it left "working" has finished.
+    expect(html).toMatch(
+      /class="agentkit-agent" data-agent-id="agent-planck"[^>]*data-status="completed"/,
     );
-    expect(html).toContain('data-agent-id="agent-unregistered"');
+    expect(html).not.toContain(">Running<");
     expect(html).not.toContain("agentkit-agent-avatar");
     expect(html).not.toContain("planck.png");
-    expect(html).toContain("Planck");
-    expect(html).toContain("started working");
+    expect(html.match(/Planck/g)).toHaveLength(1);
+    expect(html).toContain(">finished<");
+    // Its calls wait inside the collapsed step, hidden but findable.
+    const closedContent = html.match(
+      /<div\b[^>]*class="[^"]*agentkit-subagent-content[^"]*"[^>]*>/,
+    )?.[0];
+    expect(closedContent).toContain('data-closed=""');
+    expect(closedContent).toContain('hidden=""');
     expect(html).toContain("Read framework contracts");
-    expect(html).toContain("Agent-Native");
-    expect(html.match(/Read framework contracts/g)).toHaveLength(1);
   });
 
-  it("names a delegated app once per interaction row and shows why it failed", async () => {
+  it("gives each delegated call one step and shows why it failed", async () => {
     const app = { id: "Brain", kind: "agent", label: "Brain" };
     const transport: AgentTransport = {
       capabilities: { multiAgentActivity: true },
@@ -814,24 +967,24 @@ describe("AgentKitChat", () => {
         <AgentKitChat composer={false} />
       </AgentKitProvider>,
     );
-    // Each row is a flat div, so its markup ends at the first closing tag.
-    const rows = html
-      .split('<div class="agentkit-agent-interaction"')
+    const steps = html
+      .split('agentkit-subagent-step"')
       .slice(1)
-      .map((markup) => markup.split("</div>")[0]);
+      .map((markup) => markup.split("agentkit-subagent-step", 1).join(""));
 
-    expect(rows).toHaveLength(3);
-    for (const row of rows) {
-      expect(row.match(/Brain/g)).toHaveLength(1);
-      expect(row).not.toContain("agentkit-object");
+    expect(steps).toHaveLength(2);
+    for (const step of steps) {
+      expect(step.match(/Brain/g)).toHaveLength(1);
+      expect(step).not.toContain("agentkit-object");
     }
-    expect(rows[0]).toContain("delegated work");
-    expect(rows[1]).toContain("finished");
-    expect(rows[2]).toContain("needs attention");
-    expect(rows[2]).toContain("Needs setup first");
+    expect(steps[0]).toContain('data-status="completed"');
+    expect(steps[0]).toContain("finished");
+    expect(steps[1]).toContain('data-status="failed"');
+    expect(steps[1]).toContain("needs attention");
+    expect(steps[1]).toContain("Needs setup first");
   });
 
-  it("names a delegated app once in its activity, task, and message rows", async () => {
+  it("folds a delegated app's message, progress, and task into one step", async () => {
     const app = { id: "Brain", kind: "agent", label: "Brain" };
     const transport: AgentTransport = {
       capabilities: { multiAgentActivity: true },
@@ -920,29 +1073,21 @@ describe("AgentKitChat", () => {
         <AgentKitChat composer={false} />
       </AgentKitProvider>,
     );
-    // Each row is a flat div, so its markup ends at the first closing tag.
-    const row = (className: string) => {
-      const markup = html.match(
-        new RegExp(`<div class="${className}"[^]*?</div>`),
-      )?.[0];
-      expect(markup, className).toBeDefined();
-      return markup!;
-    };
-    const message = row("agentkit-agent-interaction");
-    const activity = row("agentkit-activity-row");
-    const task = row("agentkit-task-row");
+    const stepStart = html.indexOf('agentkit-subagent-step"');
+    expect(stepStart).toBeGreaterThanOrEqual(0);
+    const step = html.slice(stepStart);
 
-    for (const markup of [message, activity, task]) {
-      expect(markup.match(/Brain/g)).toHaveLength(1);
-      expect(markup).not.toContain("agentkit-object");
-    }
-    expect(message).toContain("sent a message");
-    expect(message).toContain("Found the runtime boundary");
-    expect(activity).toContain("Working");
-    expect(activity).toContain("Reading the contract");
+    expect(html.match(/agentkit-subagent-step"/g)).toHaveLength(1);
+    expect(step.match(/Brain/g)).toHaveLength(1);
+    expect(step).not.toContain("agentkit-object");
+    // Progress is a headline only while the agent works.
+    expect(step).toContain(">finished<");
+    expect(step).not.toContain("Reading the contract");
+    expect(html).not.toContain("agentkit-task-row");
+    expect(html).not.toContain("agentkit-tasks");
   });
 
-  it("names a delegated app once in a repeated activity cluster", async () => {
+  it("names a delegated app once in a repeated activity group", async () => {
     const app = { id: "Brain", kind: "agent", label: "Brain" };
     const transport: AgentTransport = {
       capabilities: { multiAgentActivity: true },
@@ -1007,7 +1152,7 @@ describe("AgentKitChat", () => {
       </AgentKitProvider>,
     );
     const summary = html.match(
-      /<summary class="agentkit-activity-row">[^]*?<\/summary>/,
+      /<div class="agentkit-work-group"[^>]*><div class="agentkit-disclosure-row agentkit-activity-row agentkit-work-group-row"[^]*?<\/div>/,
     )?.[0];
 
     expect(summary).toContain("×2");
@@ -1315,7 +1460,13 @@ describe("AgentKitChat", () => {
       </AgentKitProvider>,
     );
 
-    expect(html).toContain('aria-labelledby="approval-1-title"');
+    expect(html).toMatch(
+      /<section class="agentkit-approval [^"]*" aria-label="Publish the dashboard\?"/,
+    );
+    // Layered sheet: the frame's own px-3 utility would win without this.
+    expect(html).toMatch(
+      /data-agent-composer-slot="area" class="[^"]*\bpx-0\b/,
+    );
     expect(html).toContain("Publish the dashboard?");
     expect(html).toContain("Review the workspace changes before continuing.");
     expect(html).toContain('data-widget-kind="workspace-health"');
@@ -1401,12 +1552,16 @@ describe("AgentKitChat", () => {
       </AgentKitProvider>,
     );
 
-    expect(htmlWithoutNavigation).toContain('aria-label="Helpful"');
-    expect(htmlWithoutNavigation).toContain('aria-label="Not helpful"');
-    expect(htmlWithoutNavigation).toContain('aria-label="Copy message"');
-    expect(htmlWithoutNavigation).not.toContain(
-      'aria-label="Fork conversation"',
+    expect(htmlWithoutNavigation).toContain('aria-label="Good response"');
+    expect(htmlWithoutNavigation).toContain('aria-label="Bad response"');
+    expect(htmlWithoutNavigation).toContain(
+      'data-message-action="feedback-positive"',
     );
+    expect(htmlWithoutNavigation).not.toContain('aria-label="Rate response"');
+    expect(htmlWithoutNavigation).toContain('aria-label="Copy message"');
+    expect(htmlWithoutNavigation).not.toContain('aria-label="Fork from here"');
+    // Nothing to swap in without forking or a request ID, so no More toggle.
+    expect(htmlWithoutNavigation).not.toContain('aria-label="More actions"');
 
     const htmlWithNavigation = renderToStaticMarkup(
       <AgentKitProvider
@@ -1423,15 +1578,43 @@ describe("AgentKitChat", () => {
       </AgentKitProvider>,
     );
 
-    expect(htmlWithNavigation).toContain('aria-label="Message actions"');
-    expect(htmlWithNavigation).not.toContain('aria-label="Fork conversation"');
+    expect(htmlWithNavigation).toContain('aria-label="Fork from here"');
+    expect(htmlWithNavigation).toContain('aria-label="More actions"');
+    // The host's trailing action leads the toolbar; the swap and its toggle
+    // stay last so the toggle never moves.
     expect(
-      htmlWithNavigation.indexOf('class="agentkit-message-actions-trailing"'),
+      htmlWithNavigation.lastIndexOf(
+        'class="agentkit-message-actions-trailing"',
+      ),
     ).toBeLessThan(htmlWithNavigation.indexOf('data-testid="history-action"'));
     expect(
       htmlWithNavigation.indexOf('data-testid="history-action"'),
-    ).toBeLessThan(htmlWithNavigation.indexOf('aria-label="Message actions"'));
-    expect(htmlWithNavigation).toContain('aria-label="Regenerate response"');
+    ).toBeLessThan(htmlWithNavigation.indexOf('aria-label="Retry"'));
+    expect(htmlWithNavigation.indexOf('aria-label="Retry"')).toBeLessThan(
+      htmlWithNavigation.indexOf('aria-label="Fork from here"'),
+    );
+    expect(
+      htmlWithNavigation.indexOf('aria-label="Fork from here"'),
+    ).toBeLessThan(htmlWithNavigation.indexOf('aria-label="More actions"'));
+
+    const clientWithoutCapabilities = new AgentKitClient({
+      transport: withAiReadiness({ ...transport, capabilities: {} }),
+    });
+    await clientWithoutCapabilities.loadThread("thread-1");
+    const htmlWithoutCapabilities = renderToStaticMarkup(
+      <AgentKitProvider
+        controller={clientWithoutCapabilities}
+        threadId="thread-1"
+        onThreadForked={() => undefined}
+      >
+        <AgentKitChat composer={false} />
+      </AgentKitProvider>,
+    );
+    expect(htmlWithoutCapabilities).toContain('aria-label="Copy message"');
+    expect(htmlWithoutCapabilities).not.toContain('aria-label="Good response"');
+    expect(htmlWithoutCapabilities).not.toContain(
+      'aria-label="Fork from here"',
+    );
 
     const htmlWithComposer = renderToStaticMarkup(
       <AgentKitProvider
@@ -1677,6 +1860,166 @@ describe("AgentKitChat", () => {
     expect(html).toContain("&quot;kind&quot;:&quot;connect-builder-card&quot;");
   });
 
+  // A live run whose result also arrives as a widget on a message, as the
+  // record-change card of set-resource-visibility does.
+  async function renderLiveResultWithWidget({
+    widgetMessageId,
+    widgetSlot,
+  }: {
+    widgetMessageId: string;
+    widgetSlot: boolean;
+  }) {
+    const transport: AgentTransport = {
+      async startRun() {
+        return { runId: "run-change" };
+      },
+      async *subscribeToRun() {
+        const base = {
+          threadId: "thread-change",
+          runId: "run-change",
+          occurredAt: "2026-11-07T00:00:00.000Z",
+        };
+        const toolCall = {
+          id: "tool-change",
+          name: "set-resource-visibility",
+          output: "Made 7 clips private.",
+          metadata: { chatUI: { renderer: "core.record-change" } },
+        } as const;
+        yield {
+          ...base,
+          id: "event-0",
+          sequence: 1,
+          type: "message.created",
+          message: {
+            id: "assistant-1",
+            role: "assistant",
+            status: "streaming",
+            parts: [{ type: "text", text: "Making them private." }],
+          },
+        } as const;
+        yield {
+          ...base,
+          id: "event-1",
+          sequence: 2,
+          type: "tool.started",
+          toolCall: { ...toolCall, status: "running" },
+        } as const;
+        yield {
+          ...base,
+          id: "event-2",
+          sequence: 3,
+          type: "tool.updated",
+          toolCall: { ...toolCall, status: "completed" },
+        } as const;
+        yield {
+          ...base,
+          id: "event-3",
+          sequence: 4,
+          type: "widget.created",
+          messageId: widgetMessageId,
+          widget: {
+            id: "tool-change:chat-ui",
+            kind: "core.record-change",
+            data: {
+              toolCallId: "tool-change",
+              toolName: "set-resource-visibility",
+            },
+          },
+        } as const;
+        yield {
+          ...base,
+          id: "event-4",
+          sequence: 5,
+          type: "message.completed",
+          message: {
+            id: "assistant-1",
+            role: "assistant",
+            status: "complete",
+            parts: [{ type: "text", text: "Making them private." }],
+          },
+        } as const;
+        yield {
+          ...base,
+          id: "event-5",
+          sequence: 6,
+          type: "run.completed",
+        } as const;
+      },
+      async cancelRun() {},
+    };
+    function ToolResult({ value }: { value: { id: string } }) {
+      return <output data-tool-result={value.id} />;
+    }
+    function Widget({ value }: { value: { id: string } }) {
+      return <output data-widget={value.id} />;
+    }
+    const client = new AgentKitClient({
+      transport: withAiReadiness(transport),
+    });
+    const run = await client.sendMessage({
+      threadId: "thread-change",
+      text: "Make my clips private",
+    });
+    await run.completed;
+
+    return renderToStaticMarkup(
+      <AgentKitProvider
+        controller={client}
+        threadId="thread-change"
+        slots={
+          widgetSlot
+            ? { tool: ToolResult, widget: Widget }
+            : { tool: ToolResult }
+        }
+      >
+        <AgentKitChat composer={false} />
+      </AgentKitProvider>,
+    );
+  }
+
+  it("draws a live result that has a message widget once, as after a reload", async () => {
+    const html = await renderLiveResultWithWidget({
+      widgetMessageId: "assistant-1",
+      widgetSlot: true,
+    });
+
+    // The card shows once, on the message; the call itself stays listed in
+    // the collapsed work details, as a reloaded chat lists it.
+    expect(html.split('data-widget="tool-change:chat-ui"')).toHaveLength(2);
+    expect(html.split('data-tool-result="tool-change"')).toHaveLength(2);
+    const hiddenDetails = html.indexOf(
+      'class="agentkit-disclosure-content" hidden=""',
+    );
+    expect(hiddenDetails).toBeGreaterThan(-1);
+    expect(html.indexOf('data-tool-result="tool-change"')).toBeGreaterThan(
+      hiddenDetails,
+    );
+  });
+
+  it.each([
+    ["is on a message the chat doesn't have", "assistant-gone", true],
+    ["has nothing to draw it", "assistant-1", false],
+  ] as const)(
+    "keeps a live result's card when its widget %s",
+    async (_case, widgetMessageId, widgetSlot) => {
+      const html = await renderLiveResultWithWidget({
+        widgetMessageId,
+        widgetSlot,
+      });
+
+      expect(html).not.toContain('data-widget="tool-change:chat-ui"');
+      expect(html.split('data-tool-result="tool-change"')).toHaveLength(2);
+      const hiddenDetails = html.indexOf(
+        'class="agentkit-disclosure-content" hidden=""',
+      );
+      if (hiddenDetails > -1) {
+        expect(html.indexOf('data-tool-result="tool-change"')).toBeLessThan(
+          hiddenDetails,
+        );
+      }
+    },
+  );
+
   it("passes product slots, labels, and registries through the AgentChat facade", async () => {
     const transport: AgentTransport = {
       capabilities: {
@@ -1761,6 +2104,7 @@ describe("AgentKitChat", () => {
         client={client}
         threadId="thread-slots"
         load="manual"
+        transcriptLayout={{ topInset: 7 }}
         title="Release room"
         toolbar={<button type="button">Share</button>}
         labels={{ conversation: "Release conversation" }}
@@ -1820,6 +2164,7 @@ describe("AgentKitChat", () => {
       expect(html).toContain(`data-slot="${slot}"`);
     }
     expect(html).toContain('aria-label="Release room"');
+    expect(html).toContain("--agentkit-transcript-top-inset:7px");
     expect(html).toContain("Check the deployment");
     expect(html).not.toContain("private context");
     expect(html).not.toContain("private slot context");
@@ -2184,11 +2529,13 @@ describe("AgentKitChat", () => {
       </AgentKitProvider>,
     );
 
-    expect(defaultHtml.match(/class="agentkit-run-failure"/g)).toHaveLength(1);
+    expect(
+      defaultHtml.match(/class="(?:[^"]* )?agentkit-run-failure(?: [^"]*)?"/g),
+    ).toHaveLength(1);
     expect(defaultHtml).toContain('data-run-id="run-failure"');
     expect(defaultHtml).toContain('data-error-code="tool_timeout"');
-    expect(defaultHtml).toContain(
-      '<span data-an-mask="">The dashboard check timed out.</span>',
+    expect(defaultHtml).toMatch(
+      /<p [^>]*data-an-mask="">The dashboard check timed out\.<\/p>/,
     );
     expect(defaultHtml).toContain("<strong>Run failed</strong>");
 

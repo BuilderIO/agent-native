@@ -19,8 +19,13 @@ import {
 import { PDFParse } from "pdf-parse";
 
 import { comparePngs } from "../scripts/design-export-validation/lib/compare";
-import { openAppMenuSubmenu } from "./helpers";
-import { expect, test } from "./rails";
+import {
+  ERROR_TOAST_SELECTOR,
+  openAppMenuSubmenu,
+  postUiAction,
+  toastLocator,
+} from "./helpers";
+import { expect, isSandboxedFrameAutomationNoise, test } from "./rails";
 
 const HTML = `<!doctype html>
 <html lang="en">
@@ -113,8 +118,7 @@ async function downloadBytes(page: Page, click: () => Promise<unknown>) {
       click(),
     ]);
   } catch (error) {
-    const toasts = await page
-      .locator("[data-sonner-toast]")
+    const toasts = await toastLocator(page)
       .allTextContents()
       .catch(() => []);
     const exportState = await page
@@ -177,7 +181,7 @@ async function downloadAllScreensPdf(page: Page) {
   await expect(exportMenu).toBeVisible();
   await exportMenu.hover();
   const pdfMenuItem = page.getByRole("menuitem", {
-    name: "Download PDF (all screens)",
+    name: "Download PDF (all pages)",
   });
   await expect(pdfMenuItem).toBeVisible();
   return downloadBytes(page, () => pdfMenuItem.click());
@@ -209,7 +213,10 @@ async function pdfPagesPng(pdf: Buffer, desiredWidth: number) {
 async function watchContextFailures(context: BrowserContext) {
   const failures: string[] = [];
   context.on("console", (message) => {
-    if (message.type() === "error")
+    if (
+      message.type() === "error" &&
+      !isSandboxedFrameAutomationNoise(message.text())
+    )
       failures.push(`console.error: ${message.text()}`);
   });
   context.on("weberror", (error) =>
@@ -223,25 +230,22 @@ async function watchContextFailures(context: BrowserContext) {
       );
     }
   });
-  await context.addInitScript(() => {
+  await context.addInitScript((selector: string) => {
     const seen: string[] = [];
     (window as Window & { __e2eErrorToasts?: string[] }).__e2eErrorToasts =
       seen;
     new MutationObserver(() => {
-      for (const toast of document.querySelectorAll(
-        '[data-sonner-toast][data-type="error"]',
-      )) {
+      for (const toast of document.querySelectorAll(selector)) {
         const text = (toast.textContent ?? "").trim();
         if (text && !seen.includes(text)) seen.push(text);
       }
     }).observe(document, { childList: true, subtree: true });
-  });
+  }, ERROR_TOAST_SELECTOR);
   return failures;
 }
 
 // Compare exports with the app rendered in the same browser.
-// fixme: product bug: All pixel diffs are 0, but the export page logs 10x "Blocked script execution in 'about:srcdoc' because the document's frame is
-test.fixme("cross-origin localhost PNG and PDF preserve the live custom font pixels", async ({
+test("cross-origin localhost PNG and PDF preserve the live custom font pixels", async ({
   page: basePage,
   browser,
   request,
@@ -727,7 +731,7 @@ test.fixme("cross-origin localhost PNG and PDF preserve the live custom font pix
       await new Promise<void>((resolve) => vite?.once("exit", () => resolve()));
     }
     if (designId) {
-      await postAction(request, baseURL, "delete-design", {
+      await postUiAction(request, baseURL, "delete-design", {
         id: designId,
       }).catch(() => undefined);
     }

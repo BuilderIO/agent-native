@@ -1,7 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 
 import type { ContentDatabaseSource } from "../shared/api";
-import type { BuilderCmsReadResult } from "./_builder-cms-read-client";
+import type {
+  BuilderCmsReadResult,
+  readBuilderCmsContentEntries,
+  readBuilderCmsModelFields,
+} from "./_builder-cms-read-client";
 import { serializeBuilderCmsSourceReadMetadataRecord } from "./_database-source-utils";
 import { normalizeContentDatabasePageOptions } from "./_database-utils";
 import addSourceFieldProperty, {
@@ -35,7 +39,9 @@ import prepareReview, {
 } from "./prepare-builder-source-review";
 import previewReview from "./preview-builder-source-review";
 import previewSourceAttach from "./preview-content-database-source-attach";
-import refreshSource from "./refresh-content-database-source";
+import refreshSource, {
+  sourceRefreshSummary,
+} from "./refresh-content-database-source";
 import reviewChangeSet from "./review-content-database-source-change-set";
 import setWriteMode from "./set-content-database-source-write-mode";
 import stageBuilderRevision from "./stage-builder-revision";
@@ -373,7 +379,6 @@ describe("content database source actions", () => {
 
     expect(calls).toEqual([
       {
-        allowCached: true,
         model: "blog-article",
         fieldPaths: ["topics", "tags"],
         limit: 10_000,
@@ -503,6 +508,62 @@ describe("content database source actions", () => {
     ).rejects.toThrow("model discovery unavailable");
     expect(calls).toEqual(["model-fields", "entries"]);
     expect(existingMappings).toEqual(["data.topics", "data.tags"]);
+  });
+
+  it("binds role-change Builder reads to the attached source connection", async () => {
+    const expectedSourceSpace = "saved-space-key";
+    const expectedSourceConnectionId = "saved-connection-id";
+    let modelFieldArgs: Parameters<typeof readBuilderCmsModelFields>[0] | null =
+      null;
+    let entryArgs: Parameters<typeof readBuilderCmsContentEntries>[0] | null =
+      null;
+
+    await readBuilderCmsEntriesForRoleChange(
+      {
+        model: "blog-article",
+        existingFieldPaths: ["data.author"],
+        expectedSourceSpace,
+        expectedSourceConnectionId,
+      },
+      {
+        readModelFields: async (args) => {
+          modelFieldArgs = args;
+          return [{ name: "title" } as never];
+        },
+        readEntries: async (args) => {
+          entryArgs = args;
+          return {
+            state: "live",
+            entries: [],
+            fetchedAt: "2026-01-01T00:00:00.000Z",
+            message: null,
+            progress: {
+              requestedLimit: 500,
+              pageSize: 100,
+              startOffset: 0,
+              nextOffset: 0,
+              fetchedEntryCount: 0,
+              hasMore: false,
+              partial: false,
+              readMode: "builder-api",
+            },
+          };
+        },
+      },
+    );
+
+    expect(modelFieldArgs).toMatchObject({
+      model: "blog-article",
+      expectedSourceSpace,
+      expectedSourceConnectionId,
+    });
+    expect(entryArgs).toMatchObject({
+      model: "blog-article",
+      fieldPaths: ["data.author", "data.title"],
+      expectedSourceSpace,
+      expectedSourceConnectionId,
+      requireBoundOAuth: true,
+    });
   });
 
   it("marks partial Builder source attachment reads as continuing work", () => {
@@ -1037,5 +1098,105 @@ describe("content database source actions", () => {
     expect(BUILDER_SOURCE_REVIEW_PREPARE_LIMIT).toBe(100);
     expect(review.totalRowCount).toBe(1);
     expect(review.preparedRowLimit).toBe(1);
+
+    const publishReview = buildBuilderSourceReviewPayload({
+      source,
+      changeSets: [
+        {
+          id: "publish-change",
+          databaseItemId: "item",
+          documentId: "doc",
+          fieldChanges: [],
+          bodyChange: null,
+          riskLevel: "low",
+          riskReasons: [],
+          conflictState: "none",
+          executions: [{ payload: { effect: "publish" } }],
+        } as never,
+      ],
+    });
+    expect(publishReview.rows[0]).toMatchObject({
+      effect: "publish",
+      fieldChanges: [],
+    });
+
+    const reviewWithUnavailableExecution = buildBuilderSourceReviewPayload({
+      source: {
+        ...source,
+        capabilities: { ...source.capabilities, liveWritesEnabled: true },
+      },
+      changeSets: [
+        {
+          id: "unavailable-change",
+          databaseItemId: "item",
+          documentId: "doc",
+          fieldChanges: [],
+          bodyChange: null,
+          riskLevel: "low",
+          riskReasons: [],
+          conflictState: "none",
+          executions: [
+            {
+              state: "blocked",
+              payloadUnavailable: true,
+              payload: {},
+            },
+          ],
+        } as never,
+      ],
+    });
+    expect(reviewWithUnavailableExecution.result).toMatchObject({
+      status: "blocked",
+      message: expect.stringContaining("payload is unavailable"),
+    });
+  });
+
+  describe("refresh summary", () => {
+    const summary = (
+      snapshot: Partial<ContentDatabaseSource>,
+      notionStoppedAt: number | null = null,
+    ) =>
+      sourceRefreshSummary({
+        snapshot: {
+          sourceName: "Roadmap",
+          metadata: {},
+          ...snapshot,
+        } as ContentDatabaseSource,
+        githubSummary: null,
+        skippedOverlappingRefresh: false,
+        notionStoppedAt,
+      });
+
+    it("says a Notion read stopped at its cap, not that Builder rows remain", () => {
+      const said = summary(
+        { sourceType: "notion-database", syncState: "refreshing" },
+        500,
+      );
+      expect(said).toBe(
+        "Roadmap refreshed read-only from Notion but stopped at 500 rows; more rows remain in Notion, and the next refresh reads on from there.",
+      );
+      expect(said).not.toContain("Builder");
+    });
+
+    it("says a complete Notion read refreshed", () => {
+      expect(
+        summary({ sourceType: "notion-database", syncState: "linked" }),
+      ).toBe("Roadmap refreshed read-only from Notion.");
+    });
+
+    it("asks to continue only a Builder read that is still fetching", () => {
+      expect(
+        summary({
+          sourceType: "builder-cms",
+          syncState: "refreshing",
+          metadata: { lastReadFetchedEntryCount: 120 },
+        } as Partial<ContentDatabaseSource>),
+      ).toBe(
+        "Roadmap fetched 120 rows. Run refresh again to continue loading the remaining Builder rows.",
+      );
+      expect(
+        summary({ sourceType: "local-table", syncState: "refreshing" }),
+      ).not.toContain("Builder");
+    });
   });
 });

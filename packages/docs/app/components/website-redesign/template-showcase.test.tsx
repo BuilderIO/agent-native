@@ -11,9 +11,9 @@ import { TemplateShowcase } from "./template-showcase";
 const EXPECTED_APP_HREFS = [
   "/apps/design/",
   "/apps/slides/",
+  "/apps/clips/",
   "/apps/analytics/",
   "/apps/calendar/",
-  "/apps/clips/",
   "/apps/mail/",
   "/apps/assets/",
   "/apps/content/",
@@ -67,7 +67,8 @@ describe("TemplateShowcase", () => {
     }
   });
 
-  it("badges every app card with its status", () => {
+  // oracle-change: Design and Clips are beta and carry no badge.
+  it("badges every app card except the beta apps as alpha", () => {
     const { container } = renderShowcase();
 
     const cards = Array.from(
@@ -76,7 +77,10 @@ describe("TemplateShowcase", () => {
     expect(cards).toHaveLength(EXPECTED_APP_HREFS.length);
     for (const card of cards) {
       const heading = within(card).getByRole("heading");
-      expect(heading.textContent).toMatch(/(alpha|beta)$/);
+      const unlabeled = /\/apps\/(design|clips)\/$/.test(
+        card.getAttribute("href") ?? "",
+      );
+      expect(heading.textContent.endsWith("alpha")).toBe(!unlabeled);
     }
   });
 
@@ -97,9 +101,11 @@ describe("TemplateShowcase", () => {
     const buildOnline = within(card).getByRole("link", {
       name: "Build online",
     });
-    expect(buildOnline.getAttribute("href")).toBe(
-      "https://builder.io/signup?initialPrompt=true&useFusion=true",
+    const buildOnlineUrl = new URL(buildOnline.getAttribute("href") ?? "");
+    expect(buildOnlineUrl.searchParams.get("initialPrompt")).toBe(
+      "Create a new Agent-Native app.",
     );
+    expect(buildOnlineUrl.searchParams.get("useFusion")).toBe("true");
     expect(
       within(card).getByRole("link", { name: "Read the docs" }),
     ).toBeTruthy();

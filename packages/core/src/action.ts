@@ -1,33 +1,208 @@
+import {
+  ActionError as PortableActionError,
+  ActionPostCommitError,
+  defineActionErrors as createBaseActionErrors,
+  isActionError,
+  isActionPostCommitError,
+  type ActionFailOptions,
+} from "@agent-native/actions/contract";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
+import { isA2AForegroundCall } from "./a2a/foreground-call-scope.js";
+import {
+  copyActionArguments,
+  snapshotActionArguments,
+} from "./action-arguments-identity.js";
+import {
+  actionCallIsAutomatic,
+  actionCallIsRetrySafe,
+  actionCallReadOnly,
+  actionOutputEffect,
+  classifyActionCall,
+  isMcpReadOnlyTool,
+  type ActionCallClassification,
+} from "./action-call-classification.js";
+import {
+  ACTION_EXECUTION_KEY,
+  actionEntryNotLoaded,
+  actionExecutionKey,
+  pendingActionEntryLoad,
+  actionExecutionStorage,
+  currentActionApproval,
+  currentActionApprovalAskedAt,
+  currentActionAutomation,
+  currentActionOriginCaller,
+  endInvocationEvidence,
+  holdInvocationEvidence,
+  noteObservedWrite,
+  resolvedActionSchema,
+  rethrowLazyActionNotLoaded,
+  currentInvocationEvidence,
+  runOutsideActionInvocation,
+  takeVouchedEvidence,
+  withoutWriteObservation,
+  type ActionExecutionFrame,
+  type ActionExecutionRun,
+  type ActionExecutionState,
+} from "./action-frame.js";
 import { coerceGatewayStringifiedArgs } from "./action-input-coercion.js";
+import {
+  buildActionMcpOutputContract,
+  describeOutputContractIssue,
+  inputSchemaToJsonSchema,
+  maskedIssuePath,
+  outputSchemaToJsonSchema,
+  type JsonSchemaObject,
+  type ActionMcpOutputContract,
+} from "./action-output-contract.js";
 import {
   normalizeActionChatUIConfig,
   type ActionChatUIConfig,
 } from "./action-ui.js";
+import { normalizeOptionalToolPlaceholders } from "./agent/optional-placeholders.js";
+import { getStrictToolInputValidator } from "./agent/strict-tool-input.js";
 import type {
   ActionTool,
   AgentChatAttachment,
   AgentChatEvent,
   AgentNativeJsonSchema,
 } from "./agent/types.js";
+import {
+  buildAgentNavigationKeptResult,
+  isAgentNavigationRefusedError,
+} from "./application-state/navigate-write-guard.js";
+import { isReversibleWriteInlineApprovalAction } from "./approval/reversible-write-policy.js";
 import { normalizeAuditConfig, resolveAuditAttach } from "./audit/config.js";
+import type { RecordActionAuditInput } from "./audit/record.js";
 import type { ActionAuditConfig } from "./audit/types.js";
 import {
   assertRegisteredActionAccess,
   type ActionAccessConfig,
 } from "./authorization/action-access-runtime.js";
+import {
+  writeBoundedJsonValue,
+  type JsonValueWriter,
+} from "./json-schema/json-value.js";
+import { subschemasOf } from "./json-schema/subschemas.js";
+import {
+  jsonTypeOf,
+  plainJsonSnapshot,
+  recordInputSchemaVerdict,
+  UninterpretedSchema,
+  UnusableSchemaError,
+  unusableVerdict,
+} from "./json-schema/unusable-schema.js";
+import { assertUsableSchema } from "./json-schema/usable-schema.js";
+import { describeThrownForLog } from "./mcp/embed-redaction.js";
 import { parseServiceIdentityEmail } from "./org/service-identity.js";
-import { getAsyncLocalStorageCtor } from "./shared/optional-node-builtins.js";
+import { observeOutboundWrites } from "./outbound-write-observation.js";
+import {
+  isDurableProviderInteractiveScope,
+  isProviderInteractiveScope,
+  runWithProviderInteractiveScope,
+} from "./provider-api/interactive-scope.js";
+import { flattenUnionIssues } from "./schema-union-issues.js";
+import { ACTION_EXECUTION_FAILED_ERROR_CODE } from "./shared/action-error-codes.js";
+import type { AgentNativeActionKind } from "./shared/analytics-events.js";
 import { wrapRunWithActionTracking } from "./tracking/action-lifecycle.js";
 
+export { isOutsideAgentCall } from "./action-caller.js";
+export {
+  ACTION_RECEIPT_SCHEMA_VERSION,
+  DOMAIN_EVENT_CONTENT_TYPE,
+  DOMAIN_EVENT_SPEC_VERSION,
+  ActionReceiptValidationError,
+  assertActionDomainEvent,
+  assertActionReceipt,
+  commitAction,
+  createActionDomainEvent,
+  parseActionDomainEvent,
+  parseActionReceipt,
+  serializeActionDomainEvent,
+  serializeActionReceipt,
+} from "./action-receipt.js";
+export type {
+  ActionAtomicAdapter,
+  ActionAtomicContext,
+  ActionAtomicOutcome,
+  ActionDomainEvent,
+  ActionDomainEventDraft,
+  ActionDomainEventReference,
+  ActionJsonPrimitive,
+  ActionJsonValue,
+  ActionReceipt,
+  ActionReceiptProvenance,
+  CommitActionOptions,
+} from "./action-receipt.js";
+export {
+  ACTION_EXECUTION_KEY,
+  currentActionApproval,
+  currentActionApprovalAskedAt,
+  currentActionAutomation,
+  currentActionOriginCaller,
+  withoutWriteObservation,
+};
+export {
+  REVERSIBLE_WRITE_INLINE_APPROVAL_KEY,
+  createReversibleWriteApprovalPolicy,
+  isReversibleWriteInlineApprovalAction,
+  isReversibleWriteNoApprovalsMode,
+  reversibleWriteNeedsApproval,
+  type ReversibleWriteApprovalPredicate,
+} from "./approval/reversible-write-policy.js";
+
 /**
- * Carries an action's execution-frame key across `{ ...entry, run }` wrappers
- * and the registry rebuilds that copy named fields (`preserveActionFlags`).
+ * An action's recorder for a call refused before its run, kept on its
+ * execution key so every copy of the entry that carries the key keeps it, even
+ * one built by another copy of this module.
  */
-export const ACTION_EXECUTION_KEY = Symbol.for(
-  "agent-native.action.executionKey",
+const ACTION_INVALID_CALL_RECORDER = Symbol.for(
+  "agent-native.action.invalidCallRecorder",
 );
+const invalidCallErrors = new WeakMap<object, unknown>();
+
+async function throwInvalidCallError(
+  _args: unknown,
+  ctx?: ActionRunContext,
+): Promise<never> {
+  throw ctx ? invalidCallErrors.get(ctx) : undefined;
+}
+
+/**
+ * Records a call refused before its run, for arguments its caller found
+ * invalid, as the action's own validation failure would be recorded: through
+ * its tracking and audit, with no path to its handler. Returns false, and
+ * logs, when the entry carries no action identity to record it through.
+ */
+export async function recordInvalidActionCall(
+  entry: object,
+  args: unknown,
+  ctx: ActionRunContext,
+  error: unknown,
+): Promise<boolean> {
+  if (actionEntryNotLoaded(entry)) {
+    console.error(
+      `[action] ${ctx.actionName ?? "An action"} refused invalid arguments before its run, but its action has not loaded: its audit and tracking have no record of the call.`,
+    );
+    return false;
+  }
+  const key = actionExecutionKey(entry);
+  const record = key
+    ? (key as Record<symbol, unknown>)[ACTION_INVALID_CALL_RECORDER]
+    : undefined;
+  if (typeof record !== "function") {
+    console.error(
+      `[action] ${ctx.actionName ?? "An action"} refused invalid arguments before its run, but its entry carries no action identity: its audit and tracking have no record of the call.`,
+    );
+    return false;
+  }
+  try {
+    await runOutsideActionInvocation(() => record(args, ctx, error));
+  } catch {
+    // coercion-ok: the caller reports the validation error it already has.
+  }
+  return true;
+}
 
 export type ActionCaller =
   | "tool"
@@ -47,8 +222,36 @@ export interface ActionAutomationContext {
   policyId?: string;
 }
 
+export const DEFAULT_TOOL_RESULT_CHARS = 50_000;
+
+/**
+ * The most characters of a pretty-printed result the agent keeps for a call:
+ * the action's own limit, else the agent-wide limit, else the default, bounded
+ * by any hard limit. The agent loop and actions that fit their own results
+ * resolve it here so they cannot disagree.
+ */
+export function resolveToolMaxResultChars(
+  action: { maxResultChars?: number },
+  limits?: { maxResultChars?: number; hardMaxResultChars?: number },
+): number {
+  const configured =
+    action.maxResultChars ??
+    limits?.maxResultChars ??
+    DEFAULT_TOOL_RESULT_CHARS;
+  return typeof limits?.hardMaxResultChars === "number"
+    ? Math.min(configured, limits.hardMaxResultChars)
+    : configured;
+}
+
 export interface ActionRunContext {
   send?: (event: AgentChatEvent) => void;
+  /** Request a clean empty final after this invocation succeeds. Available only to agent tool calls; does not stop the model or override errors, receipts, or later instructions. */
+  settle?: () => void;
+  /**
+   * Result cap the agent loop enforces on this call, from
+   * `resolveToolMaxResultChars`. Absent outside the agent loop.
+   */
+  maxResultChars?: number;
   userEmail?: string;
   /**
    * Request headers for server-only actions that must delegate to an
@@ -88,7 +291,49 @@ export interface ActionRunContext {
   runId?: string;
   turnId?: string;
   toolCallId?: string;
+  /** Marks calls made after a private action in this agent turn. */
+  omitFromPersistedHistory?: true;
+  /**
+   * Set by the MCP script ledger on a script's write: the call's audit input
+   * comes here instead of the best-effort audit log, and the ledger delivers
+   * the row once it knows whether the write committed.
+   */
+  deferAudit?: (audit: RecordActionAuditInput) => void;
+  /**
+   * Present only for a private tool on a server run with a protected model
+   * dispatch boundary. Register read-only scope checks before reading private
+   * content. Every check must return true before any later model request;
+   * false, rejection, or a thrown value prevents dispatch for the run.
+   * Returns false if this run has already refused a scope check.
+   * Capture identifiers only; callbacks are ephemeral and never persisted.
+   */
+  registerModelInputGuard?: (
+    guard: () => boolean | Promise<boolean>,
+  ) => boolean;
+  /**
+   * The approval the agent loop ran this call under, for approval gates to
+   * check. Audit rows read approval from the invocation's execution frame,
+   * so a child given this context records none.
+   */
   approvedToolCallKey?: string;
+  /**
+   * The client behind a `caller: "mcp"` call. `name` and `version` are its
+   * self-reported `clientInfo`, and `userAgent` its self-reported HTTP
+   * User-Agent. `oauthClientId` is the OAuth client its credential was issued
+   * to.
+   */
+  mcpClient?: {
+    name?: string;
+    version?: string;
+    userAgent?: string;
+    oauthClientId?: string;
+  };
+}
+
+/** What an action's `approvalNotice` runs with. */
+export interface ActionApprovalNoticeContext extends ActionRunContext {
+  /** When the server asked, in epoch milliseconds; the grant records it. */
+  askedAt: number;
 }
 
 export type ActionAuthorize<TArgs> = (
@@ -102,24 +347,33 @@ export interface AgentActionStopOptions {
   toolResult?: string;
 }
 
+export { ActionPostCommitError, isActionError, isActionPostCommitError };
+
+const authoredActionErrors = new WeakSet<object>();
+
 export interface ActionContractErrorOptions {
   errorCode: string;
   details?: Record<string, unknown>;
   statusCode?: number;
+  authored?: boolean;
 }
 
-export class ActionContractError extends Error {
-  readonly actionContractError = true;
-  readonly errorCode: string;
-  readonly details?: Record<string, unknown>;
-  readonly statusCode: number;
-
+export class ActionContractError extends PortableActionError {
   constructor(message: string, options: ActionContractErrorOptions) {
-    super(message);
+    super(message, {
+      errorCode: options.errorCode,
+      statusCode: options.statusCode ?? 409,
+      ...(options.details === undefined ? {} : { details: options.details }),
+    });
     this.name = "ActionContractError";
-    this.errorCode = options.errorCode;
-    this.details = options.details;
-    this.statusCode = options.statusCode ?? 409;
+    if (options.authored === true) {
+      if (this.errorCode === ACTION_EXECUTION_FAILED_ERROR_CODE) {
+        throw new TypeError(
+          `${ACTION_EXECUTION_FAILED_ERROR_CODE} is reserved for unexpected action failures.`,
+        );
+      }
+      authoredActionErrors.add(this);
+    }
   }
 }
 
@@ -128,6 +382,7 @@ export function isActionContractError(
 ): error is ActionContractError {
   return (
     error instanceof ActionContractError ||
+    isActionError(error) ||
     (!!error &&
       typeof error === "object" &&
       (error as { actionContractError?: unknown }).actionContractError ===
@@ -136,18 +391,392 @@ export function isActionContractError(
   );
 }
 
-export interface FailOptions {
-  errorCode?: string;
-  statusCode?: number;
-  details?: Record<string, unknown>;
+export function isAuthoredActionError(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    authoredActionErrors.has(error)
+  );
 }
+
+export type FailOptions = ActionFailOptions;
 
 export function fail(message: string, options: FailOptions = {}): never {
   throw new ActionContractError(message, {
     errorCode: options.errorCode ?? "action_failed",
-    statusCode: options.statusCode ?? 400,
+    statusCode: options.statusCode ?? options.status ?? 400,
     ...(options.details === undefined ? {} : { details: options.details }),
+    authored: true,
   });
+}
+
+/**
+ * The closed set of `errorCode`s an action fails with. Its `fail` and
+ * `noWrite` accept only these codes, so a misspelled code is a compile error
+ * and a caller can switch over the action's failures exhaustively. Pass it to
+ * `defineAction` as `errors` to publish the codes on the definition.
+ */
+export interface ActionErrors<TCode extends string> {
+  readonly codes: readonly TCode[];
+  fail(
+    message: string,
+    errorCode: TCode,
+    options?: Omit<FailOptions, "errorCode">,
+  ): never;
+  noWrite(
+    message: string,
+    errorCode: TCode,
+    options?: Omit<FailOptions, "errorCode">,
+  ): never;
+}
+
+export function defineActionErrors<const TCode extends string>(
+  ...codes: [TCode, ...TCode[]]
+): ActionErrors<TCode> {
+  const base = createBaseActionErrors(...codes);
+  const errors: ActionErrors<TCode> = {
+    codes: base.codes,
+    fail: (message, errorCode, options = {}) =>
+      fail(message, { ...options, errorCode }),
+    noWrite: (message, errorCode, options = {}) => {
+      throw new NoWriteError(message, {
+        ...options,
+        errorCode,
+        authored: true,
+      });
+    },
+  };
+  return Object.freeze(errors);
+}
+
+/**
+ * A rejection raised before the action saved anything that matters, so a
+ * caller can retry with corrected arguments. The framework reads a failure
+ * from the writes it saw, so most rejections need no label. This one is an
+ * override that wins over an observed write, for example when the only thing
+ * written first is something a retry harmlessly repeats, such as uploads
+ * nobody has referenced yet. The framework accepts the claim only for the call
+ * that raised it, and only when no write action nested in that call entered
+ * its handler; otherwise it reads as any other failure.
+ */
+export class NoWriteError extends ActionContractError {
+  readonly noWrite = true;
+
+  constructor(
+    message: string,
+    options: FailOptions & Pick<ActionContractErrorOptions, "authored"> = {},
+  ) {
+    super(message, {
+      ...options,
+      errorCode: options.errorCode ?? "action_failed",
+      statusCode: options.statusCode ?? 400,
+    });
+    this.name = "NoWriteError";
+  }
+}
+
+export function isNoWriteError(error: unknown): error is NoWriteError {
+  return (
+    isActionContractError(error) &&
+    (error as { noWrite?: unknown }).noWrite === true
+  );
+}
+
+/** Each `NoWriteError` the call that raised it was verified to have written nothing in. */
+const verifiedNoWrites = new WeakSet<object>();
+
+export type { ActionMcpOutputContract } from "./action-output-contract.js";
+
+/** What a call that broke its output contract already did. `run` returned
+ *  before the check, so a non-read-only call's changes are applied. */
+export type ActionOutputEffect = "none" | "committed";
+
+export interface ActionOutputContractErrorOptions {
+  actionName?: string;
+  effect: ActionOutputEffect;
+  /** `semantic` is the action's `outputSchema`; `mcp` is the MCP response
+   *  contract derived from it. */
+  contract: "semantic" | "mcp";
+  /** Sanitized `path: code` lines; never values from the output. */
+  issues: readonly string[];
+}
+
+const MAX_REPORTED_OUTPUT_ISSUES = 5;
+const MAX_DETAILED_OUTPUT_ISSUES = 50;
+
+function actionSubject(actionName: string | undefined): string {
+  return actionName ? `"${actionName}"` : "The action";
+}
+
+function effectOutcome(effect: ActionOutputEffect): string {
+  return effect === "committed"
+    ? "Its changes are already applied: do not retry it. Read the current state instead."
+    : "It is read-only and changed nothing.";
+}
+
+/**
+ * A result that broke its declared output contract after `run` returned. It is
+ * typed so no caller mistakes it for a failed call: a write reports `committed`
+ * and tells the caller not to retry.
+ */
+export class ActionOutputContractError extends ActionContractError {
+  readonly outputContractError = true;
+  readonly actionName?: string;
+  readonly effect: ActionOutputEffect;
+  readonly contract: "semantic" | "mcp";
+  readonly issues: readonly string[];
+
+  constructor(options: ActionOutputContractErrorOptions) {
+    const shown = options.issues.slice(0, MAX_REPORTED_OUTPUT_ISSUES);
+    const more = options.issues.length - shown.length;
+    const issueText = `${shown.join("; ")}${more > 0 ? `; and ${more} more` : ""}`;
+    super(
+      `${actionSubject(options.actionName)} returned a result that does not match its declared output contract (${issueText}). ${effectOutcome(options.effect)}`,
+      {
+        errorCode: "output_contract_violation",
+        statusCode: 500,
+        details: {
+          effect: options.effect,
+          contract: options.contract,
+          issues: options.issues.slice(0, MAX_DETAILED_OUTPUT_ISSUES),
+        },
+      },
+    );
+    this.name = "ActionOutputContractError";
+    this.actionName = options.actionName;
+    this.effect = options.effect;
+    this.contract = options.contract;
+    this.issues = options.issues.slice(0, MAX_DETAILED_OUTPUT_ISSUES);
+  }
+}
+
+export function isActionOutputContractError(
+  error: unknown,
+): error is ActionOutputContractError {
+  return (
+    isActionContractError(error) &&
+    (error as { outputContractError?: unknown }).outputContractError === true &&
+    ((error as { effect?: unknown }).effect === "none" ||
+      (error as { effect?: unknown }).effect === "committed")
+  );
+}
+
+/**
+ * What a failed call had already done, when its failure came after `run`
+ * returned: an output-contract error, or a stop or connection signal raised
+ * while its result was checked; or a verified `NoWriteError`. `undefined`
+ * when the failure carries no such evidence, so the caller must not assume
+ * the call changed nothing.
+ */
+export function actionFailureEffect(
+  error: unknown,
+): ActionOutputEffect | undefined {
+  if (
+    error !== null &&
+    typeof error === "object" &&
+    verifiedNoWrites.has(error)
+  ) {
+    return "none";
+  }
+  if (isActionOutputContractError(error)) return error.effect;
+  if (!isAgentActionStopError(error)) return undefined;
+  const effect = (error as { effect?: unknown }).effect;
+  return effect === "none" || effect === "committed" ? effect : undefined;
+}
+
+/**
+ * A value an action's schemas, gates or handler threw, as every consumer gets
+ * it. Any read of it may throw, so one that cannot be classified is replaced
+ * by an untyped error that says only that, and its write evidence decides.
+ */
+function readableFailure(error: unknown): unknown {
+  try {
+    actionFailureEffect(error);
+    isAgentConnectionRequiredError(error);
+    return error;
+  } catch {
+    return Object.assign(
+      new Error("The call failed, and its error could not be read."),
+      { errorCode: "error_unreadable" },
+    );
+  }
+}
+
+/**
+ * Record that the running action call wrote somewhere the framework cannot
+ * watch, such as a socket, a file or a vendor SDK that does not use `fetch`, so
+ * that a later failure of the call is not read as one that saved nothing. Call
+ * it before the write is sent. It only adds evidence: nothing it records can be
+ * cleared, and outside an action call it does nothing. Database writes and
+ * `fetch` requests that are not GET, HEAD or OPTIONS need no call.
+ */
+export function noteExternalWrite(channel: string): void {
+  noteObservedWrite(channel);
+}
+
+/**
+ * A `fetch` that cannot be wrapped hides every HTTP write, so a call that
+ * cannot be watched counts as having sent one and its failure stays `unknown`.
+ */
+function noteUnwatchedFetch(
+  status: ReturnType<typeof observeOutboundWrites>,
+): void {
+  if (status === "fetch-unwritable") noteObservedWrite("http-unwatched");
+}
+
+/** What a dispatched call did, and whether other sessions must refresh. */
+export interface InvocationEffect {
+  /** `unknown`: a write may have run that nothing confirms or rules out. */
+  readonly effect: ActionOutputEffect | "unknown";
+  /** A write that publishes changes entered its handler, or may have. */
+  readonly changed: boolean;
+}
+
+/**
+ * What a dispatched call did, for every transport, from what ran in it by the
+ * time it settled or was abandoned. In order: an action's entry that recorded
+ * no call of the action ran something else, so what it did is unknown; a
+ * write its own declarations cannot speak for (nested in it, or under an
+ * entry that recorded no call) entered its handler, so it may have written;
+ * otherwise the call's own write, from its record or, untracked, its
+ * declaration, which only then a receipt, `retrySafe` or a typed failure the
+ * call raised itself may narrow. A refused call is settled before its error is
+ * read.
+ *
+ * A recorded call that threw by itself needs a write the framework saw it
+ * send as well, not just a write handler having started: a rejection raised
+ * before anything was saved is `none`. Seeing a write only narrows what
+ * entered, so a call declared read-only that writes anyway is no more suspect
+ * than before. A call whose result never came may still be running and write
+ * later, so observing nothing proves nothing and it keeps the entered
+ * evidence alone. So does `changed`: a refresh nothing needed costs less than
+ * a missed one.
+ */
+export function invocationEffect(
+  entry: { changeEvents?: boolean },
+  outcome: ActionExecutionOutcome,
+  settled: {
+    /** The call's classification; `undefined` is a write. */
+    readOnly?: boolean;
+    retrySafe?: boolean;
+    receipt?: { changed: boolean };
+    /**
+     * It failed, with what it threw; `lost` when its result never came;
+     * `reported` when it returned an error result instead, such as an MCP
+     * tool's `isError`, which says the tool did not do its work.
+     */
+    failed?: { error?: unknown; lost?: boolean; reported?: boolean };
+  },
+): InvocationEffect {
+  const { evidence, record } = outcome;
+  const { failed, readOnly } = settled;
+  if (outcome.refused) return { effect: "none", changed: false };
+  if (outcome.keyed && !record) return { effect: "unknown", changed: true };
+  // The report speaks for the tool, not for a write nested in the call.
+  if (failed?.reported && !failed.lost && !evidence?.nestedWriteEntered) {
+    return { effect: "none", changed: false };
+  }
+  // A typed effect speaks for the call that raised it, not for one it passed
+  // through. Untracked, nothing names that call, so it stands.
+  const typed =
+    failed && !failed.lost && (!evidence || evidence.raised === failed.error)
+      ? actionFailureEffect(failed.error)
+      : undefined;
+  const enteredNested =
+    evidence?.writeEntered && (evidence.nestedWriteEntered || !record)
+      ? evidence
+      : undefined;
+  const enteredOwn = record ? record.evidence.writeEntered : readOnly !== true;
+  const changed = enteredNested
+    ? enteredNested.changeEntered
+    : record
+      ? record.evidence.changeEntered && !(failed && typed === "none")
+      : entry.changeEvents !== false &&
+        (failed ? typed === "committed" : enteredOwn);
+  const observed = record !== undefined && failed !== undefined && !failed.lost;
+  if (enteredNested && (!observed || enteredNested.nestedWriteObserved)) {
+    return {
+      effect: !failed || typed === "committed" ? "committed" : "unknown",
+      changed,
+    };
+  }
+  const wrote = enteredOwn && (!observed || record.evidence.writeObserved);
+  const effect = !failed
+    ? (settled.receipt?.changed ?? wrote)
+      ? "committed"
+      : "none"
+    : failed.lost
+      ? wrote || readOnly !== true
+        ? "unknown"
+        : "none"
+      : (typed ?? (wrote && !settled.retrySafe ? "unknown" : "none"));
+  return { effect, changed };
+}
+
+/** Whether a failed call must publish an action change. */
+export function failedCallEmitsChange(
+  entry: { changeEvents?: boolean },
+  error: unknown,
+  outcome: ActionExecutionOutcome,
+): boolean {
+  return invocationEffect(entry, outcome, { failed: { error } }).changed;
+}
+
+/** Whether a call that returned must publish an action change; untracked, by its classification of `args`. */
+export function ranCallEmitsChange(
+  entry: Parameters<typeof actionCallReadOnly>[0] & { changeEvents?: boolean },
+  outcome: ActionExecutionOutcome,
+  args: unknown,
+  fallbackReadOnly: boolean,
+): boolean {
+  const readOnly = actionCallReadOnly(entry, args) ?? fallbackReadOnly;
+  return invocationEffect(entry, outcome, { readOnly }).changed;
+}
+
+/**
+ * PostgreSQL breaks a deadlock (40P01) or a serializable conflict (40001) by
+ * rolling back one whole transaction. Drivers and Drizzle surface that as an
+ * untyped "Failed query", which reads as a bug and hides the rollback, so an
+ * action reports it as a typed conflict. The message must not claim nothing
+ * was saved: an action can commit an earlier transaction or an external write
+ * before the one that rolled back.
+ */
+const TRANSACTION_CONFLICT_SQLSTATES = new Set(["40P01", "40001"]);
+
+/** What a run that threw `error` throws: a transaction conflict as typed. */
+function typedTransactionConflict(error: unknown): unknown {
+  let sqlState: string | null;
+  try {
+    sqlState = transactionConflictSqlState(error);
+  } catch {
+    // Any read of a thrown value may throw. That value goes on as thrown,
+    // so readableFailure reports it as unreadable instead of the read's own
+    // error replacing it.
+    return error;
+  }
+  if (!sqlState) return error;
+  return new ActionContractError(
+    "The database rolled back this action's transaction because it conflicted with another transaction running at the same time. Anything the action saved outside that transaction stays saved, so read the current state and redo only what is missing.",
+    {
+      errorCode: "transaction_conflict",
+      statusCode: 409,
+      details: { sqlState },
+    },
+  );
+}
+
+function transactionConflictSqlState(error: unknown): string | null {
+  if (isActionContractError(error)) return null;
+  let cause = error;
+  for (let depth = 0; depth < 5; depth += 1) {
+    if (!cause || typeof cause !== "object") return null;
+    const code = (cause as { code?: unknown }).code;
+    if (typeof code === "string" && TRANSACTION_CONFLICT_SQLSTATES.has(code)) {
+      return code;
+    }
+    cause = (cause as { cause?: unknown }).cause;
+  }
+  return null;
 }
 
 /**
@@ -184,6 +813,9 @@ export class AgentActionStopError extends Error {
   readonly errorCode?: string;
   readonly details?: Record<string, unknown>;
   readonly toolResult?: string;
+  /** Set by the framework only on a signal raised while the result of a call
+   *  that already ran was checked: what that call had done. */
+  readonly effect?: ActionOutputEffect;
 
   constructor(message: string, options: AgentActionStopOptions = {}) {
     super(message);
@@ -213,6 +845,13 @@ export interface AgentConnectionRequiredOptions {
   reason?: "connect" | "grant" | "reauthorize" | "admin_required";
   appId?: string;
   source?: { id: string; kind?: string; label?: string };
+  /**
+   * Optional app-origin OAuth or connection-setup URL (relative path such as
+   * `/_agent-native/google/auth-url?...` or an absolute URL on a trusted app
+   * origin). MCP hosts that advertise `elicitation.url` can surface this as a
+   * native connect button after validating its origin.
+   */
+  connectUrl?: string | undefined;
   toolResult?: string;
 }
 
@@ -222,6 +861,7 @@ export class AgentConnectionRequiredError extends AgentActionStopError {
   readonly reason: NonNullable<AgentConnectionRequiredOptions["reason"]>;
   readonly appId?: string;
   readonly source?: AgentConnectionRequiredOptions["source"];
+  readonly connectUrl?: string | undefined;
 
   constructor(message: string, options: AgentConnectionRequiredOptions) {
     super(message, {
@@ -233,6 +873,7 @@ export class AgentConnectionRequiredError extends AgentActionStopError {
     this.reason = options.reason ?? "connect";
     this.appId = options.appId;
     this.source = options.source;
+    this.connectUrl = options.connectUrl;
   }
 }
 
@@ -251,6 +892,90 @@ export function isAgentConnectionRequiredError(
   );
 }
 
+const postRunSignalOrigins = new WeakMap<
+  AgentActionStopError,
+  { signal: AgentActionStopError; actionName?: string }
+>();
+
+/**
+ * A stop or connection signal raised while the result of a call that already
+ * ran was checked, as the call reports it. It stays a signal of the same kind,
+ * so callers still stop or ask for the connection, but its message, tool
+ * result and details are replaced: they may repeat the result. A connection
+ * keeps its routing (provider, reason, app, source) in its fields, details and
+ * message, since MCP and HTTP callers see only those. It carries the call's
+ * effect, so a write still refreshes other sessions and is not retried.
+ */
+function postRunSignal(
+  signal: AgentActionStopError,
+  failure: { actionName?: string; effect: ActionOutputEffect },
+): AgentActionStopError {
+  const subject = actionSubject(failure.actionName);
+  const outcome = effectOutcome(failure.effect);
+  let copy: AgentActionStopError;
+  let details: Record<string, unknown> = { effect: failure.effect };
+  if (isAgentConnectionRequiredError(signal)) {
+    const routing = {
+      provider: signal.provider,
+      reason: signal.reason,
+      ...(signal.appId ? { appId: signal.appId } : {}),
+      ...(signal.source ? { source: signal.source } : {}),
+    };
+    const target = [
+      `provider ${JSON.stringify(routing.provider)}`,
+      `reason ${JSON.stringify(routing.reason)}`,
+      ...(routing.appId ? [`app ${JSON.stringify(routing.appId)}`] : []),
+      ...(routing.source
+        ? [`source ${JSON.stringify(routing.source.id)}`]
+        : []),
+    ].join(", ");
+    copy = new AgentConnectionRequiredError(
+      `${subject} needs a connection to finish checking its result (${target}). ${outcome}`,
+      routing,
+    );
+    details = { ...details, ...routing };
+  } else {
+    copy = new AgentActionStopError(
+      `${subject} stopped while its result was checked. ${outcome}`,
+      signal.errorCode ? { errorCode: signal.errorCode } : {},
+    );
+  }
+  Object.assign(copy, { effect: failure.effect, details });
+  postRunSignalOrigins.set(copy, { signal, actionName: failure.actionName });
+  return copy;
+}
+
+/**
+ * A failure that left a call nested in this one, as this call reports it once
+ * a write entered its handler somewhere in this call: a nested call that
+ * changed nothing does not undo what ran beside or around it.
+ */
+function withCommittedEffect(error: unknown): unknown {
+  if (actionFailureEffect(error) !== "none") return error;
+  // Its claim holds only for the call that raised it.
+  if (isNoWriteError(error)) {
+    return new ActionContractError(error.message, {
+      errorCode: error.errorCode,
+      statusCode: error.statusCode,
+      ...(error.details === undefined ? {} : { details: error.details }),
+      authored: isAuthoredActionError(error),
+    });
+  }
+  if (isActionOutputContractError(error)) {
+    return new ActionOutputContractError({
+      actionName: error.actionName,
+      effect: "committed",
+      contract: error.contract,
+      issues: error.issues,
+    });
+  }
+  const origin = postRunSignalOrigins.get(error as AgentActionStopError);
+  return postRunSignal(origin?.signal ?? (error as AgentActionStopError), {
+    actionName: origin?.actionName,
+    effect: "committed",
+  });
+}
+
 export interface ActionHttpConfig {
   method?: "GET" | "POST" | "PUT" | "DELETE";
   path?: string;
@@ -264,6 +989,17 @@ export interface PublicAgentActionConfig {
   title?: string;
   description?: string;
   allowRawQueryInput?: boolean;
+  /**
+   * Lets another app call this write action directly over A2A, as the verified
+   * signed-in user, without running this app's agent. Direct A2A calls are
+   * otherwise read-only. Requires `readOnly: false` and `requiresAuth: true`,
+   * and is refused for consequential actions and actions that need approval.
+   * The call must carry the user's own identity: an organization credential,
+   * including one that asserts a member, is refused.
+   * Keep it to one narrow, owner-scoped, non-destructive write that a sibling
+   * app makes on the user's behalf; the action is left off the agent card.
+   */
+  directWrite?: boolean;
 }
 
 export type ActionPlanModeEffect = "read" | "write" | "unknown";
@@ -339,6 +1075,7 @@ export interface ActionMcpAppResourceConfig {
   title?: string;
   description?: string;
   html: string | ActionMcpAppHtmlBuilder;
+  requiresEmbedSession?: boolean;
   mimeType?: typeof MCP_APP_MIME_TYPE;
   _meta?: Record<string, unknown>;
   csp?: ActionMcpAppCsp | ActionMcpAppCspBuilder;
@@ -365,7 +1102,58 @@ type InferParams<T extends Record<string, ParameterSchema> | undefined> =
     ? { [K in keyof T]?: string }
     : Record<string, string>;
 
+/**
+ * What a result that does not match `outputSchema` does. Defaults to
+ * `"strict"`. `"fallback"` is deprecated: it replaces a broken result with a
+ * value callers cannot tell from a real one.
+ */
 export type ActionOutputErrorStrategy = "strict" | "warn" | "fallback";
+
+/**
+ * What an action with `outputSchema` returns under `TStrategy`. `"warn"` can
+ * pass `run`'s unvalidated value through; `"fallback"` returns
+ * `outputFallback` as given, `undefined` when it is unset.
+ */
+export type ActionOutputResult<
+  TOutputSchema extends StandardSchemaV1,
+  TStrategy extends ActionOutputErrorStrategy,
+> = TStrategy extends "strict"
+  ? StandardSchemaV1.InferOutput<TOutputSchema>
+  :
+      | StandardSchemaV1.InferOutput<TOutputSchema>
+      | StandardSchemaV1.InferInput<TOutputSchema>
+      | (TStrategy extends "fallback" ? undefined : never);
+
+/** An action's MCP decision; `mcpTool` on the action documents each value. */
+export type ActionMcpTool = boolean | "search";
+
+/** Whether `mcpTool` serves the action to external agents, listed or found
+ *  through `tool-search`. */
+export function isMcpToolServed(mcpTool: ActionMcpTool | undefined): boolean {
+  return mcpTool === true || mcpTool === "search";
+}
+
+/**
+ * `"direct"` contract: the action must declare `needsApproval` as a function,
+ * and it must not set `requiresUserTurn`. Over MCP the call is refused
+ * without an admitted user-turn grant; with one, the predicate is asked about
+ * that exact call and the call runs at once only on an answer of `false`.
+ * `true`, a throw, a rejection or any other value sends it to the review page.
+ * Agent runs, A2A and nested calls never carry the grant. The predicate must
+ * read verified current state when ownership or guests matter:
+ *
+ *   defineAction({
+ *     userTurn: "direct",
+ *     schema: z.object({ eventId: z.string(), guests: z.array(z.string()).default([]) }),
+ *     needsApproval: async ({ eventId, guests }, ctx) => {
+ *       if (guests.length > 0) return true;
+ *       const event = await findEventForOwner(eventId, ctx?.userEmail);
+ *       return event === undefined || event.guestCount > 0;
+ *     },
+ *     run: ...
+ *   });
+ */
+export type ActionUserTurn = "read" | "approval" | "direct";
 
 export interface ActionMcpToolAnnotations {
   readOnlyHint: boolean;
@@ -374,10 +1162,206 @@ export interface ActionMcpToolAnnotations {
   idempotentHint?: boolean;
 }
 
+/**
+ * Where a write's own receipt for one call is kept: the receipt the action
+ * commits in the same transaction as its change. The store holds one record
+ * per `scope` and `idempotencyKey`; `payloadDigest` tells whether the
+ * record there is for this call.
+ */
+export interface McpScriptReceiptLocator {
+  /** The resource the receipt belongs to, such as a database id. */
+  scope: string;
+  idempotencyKey: string;
+  /** A digest of the call's canonical payload, so a reused key with other
+   *  arguments is not taken for this call. */
+  payloadDigest: string;
+}
+
+export type McpScriptReconcileResult =
+  | { status: "committed"; receipt: unknown }
+  | { status: "absent" };
+
+export type McpScriptFenceResult =
+  | { status: "committed"; receipt: unknown }
+  | { status: "fenced" };
+
+/**
+ * What a write must say for a script to call it. The script ledger records
+ * the locator before the call runs, so whatever happens to the process after,
+ * `reconcile` can tell whether the write committed. The action awaits all
+ * of its database work before it returns or throws, so a call that fails
+ * with no effect has nothing left that could commit.
+ */
+export interface McpScriptWriteContract<TArgs = unknown> {
+  /** The most rows this call can change, from its validated arguments. A row
+   *  named twice counts twice. Reserved against the script's budget before
+   *  the call runs. */
+  rowBound(args: TArgs): number;
+  /** The receipt this call commits, from its validated arguments. A call
+   *  without an idempotency key has no locator, so it must throw. */
+  receiptLocator(args: TArgs): McpScriptReceiptLocator;
+  /** Reads the receipt as the caller, in the caller's request context, and
+   *  changes nothing. `absent` must mean the transaction that would have
+   *  stored it has not committed. A refusal stored by `fence` is `absent`.
+   *  A record under the key with another `payloadDigest` must throw. */
+  reconcile(
+    locator: McpScriptReceiptLocator,
+  ): Promise<McpScriptReconcileResult>;
+  /**
+   * Closes the key for good unless the write already committed, as the
+   * caller, in the caller's request context. Recovery calls it before it
+   * records a lost write as not applied, so the write can never commit after.
+   *
+   * It must first try to store a refusal under the key, with an insert that
+   * leaves any record already there as it is (in SQL, `INSERT … ON CONFLICT
+   * DO NOTHING`), then read back what holds the key in a new statement:
+   * `fenced` only once a refusal is committed there, `committed` for this
+   * call's receipt, and a throw for anything else, including a record with
+   * another `payloadDigest`. Reading first and storing after can miss a
+   * receipt that commits in between.
+   *
+   * For the refusal to hold, the write stores its receipt with a plain
+   * insert in the transaction that makes its change, never an upsert or an
+   * insert that ignores conflicts, and lets a failed insert fail the whole
+   * transaction. A refusal is never overwritten or deleted. It may go only
+   * with its scope, once nothing can bring that scope back, so a write still
+   * running never finds the key free. A later call with a refused key is
+   * refused and changes nothing.
+   */
+  fence(locator: McpScriptReceiptLocator): Promise<McpScriptFenceResult>;
+  /** A call can remove or overwrite data the caller cannot get back. */
+  destructive: boolean;
+}
+
+/** One change a paused script call would make, as its approval shows it. */
+export interface McpScriptApprovalChange {
+  /** The row or item it changes, as a person names it. */
+  target: string;
+  field: string;
+  /** Its value now and after, as text. */
+  now: string;
+  after: string;
+}
+
+/**
+ * What a script's read noted about one thing it read. `revision` is what a
+ * recheck compares, or null when nothing can be rechecked, such as a search
+ * result or which rows a query matched.
+ */
+export interface McpScriptReadNote {
+  key: string;
+  label: string;
+  revision: string | null;
+}
+
+/**
+ * Lets an action that asks for approval into scripts. A paused call is shown
+ * by `preview`, built from its prepared arguments, and before an approved
+ * call runs, the reads it may rest on are rechecked by `freshness`.
+ */
+export interface McpScriptApprovalContract<TArgs = unknown> {
+  /** The changes this call would make, from its prepared arguments, read as
+   *  the caller. A throw refuses the call before it pauses. */
+  preview(
+    args: TArgs,
+    ctx: ActionRunContext,
+  ):
+    | readonly McpScriptApprovalChange[]
+    | Promise<readonly McpScriptApprovalChange[]>;
+  freshness: {
+    /** The read actions an approval may rest on, by action name, and what
+     *  each one's result names. */
+    reads: Readonly<
+      Record<
+        string,
+        (result: unknown, args: unknown) => readonly McpScriptReadNote[]
+      >
+    >;
+    /** The current revision of each noted key, read as the caller; null
+     *  when it can no longer be read. */
+    recheck(
+      notes: readonly McpScriptReadNote[],
+      ctx: ActionRunContext,
+    ): Promise<ReadonlyArray<{ key: string; revision: string | null }>>;
+    /** What a committed call of this action leaves, so a run's own write
+     *  updates what its later approvals expect. */
+    written?(args: TArgs, result: unknown): readonly McpScriptReadNote[];
+  };
+}
+
+export function isMcpScriptApprovalContract(
+  value: unknown,
+): value is McpScriptApprovalContract {
+  if (typeof value !== "object" || value === null) return false;
+  const contract = value as Record<string, unknown>;
+  const freshness: unknown = contract.freshness;
+  if (typeof freshness !== "object" || freshness === null) return false;
+  const { reads, recheck, written } = freshness as Record<string, unknown>;
+  return (
+    typeof contract.preview === "function" &&
+    typeof reads === "object" &&
+    reads !== null &&
+    Object.values(reads).every((read) => typeof read === "function") &&
+    typeof recheck === "function" &&
+    (written === undefined || typeof written === "function")
+  );
+}
+
+function frozenMcpScriptApprovalContract(
+  contract: McpScriptApprovalContract,
+): McpScriptApprovalContract {
+  const { preview, freshness } = contract;
+  const { recheck, written } = freshness;
+  return Object.freeze({
+    preview: (args: unknown, ctx: ActionRunContext) =>
+      preview.call(contract, args, ctx),
+    freshness: Object.freeze({
+      reads: Object.freeze({ ...freshness.reads }),
+      recheck: (notes: readonly McpScriptReadNote[], ctx: ActionRunContext) =>
+        recheck.call(freshness, notes, ctx),
+      ...(written
+        ? {
+            written: (args: unknown, result: unknown) =>
+              written.call(freshness, args, result),
+          }
+        : {}),
+    }),
+  });
+}
+
+export function isMcpScriptWriteContract(
+  value: unknown,
+): value is McpScriptWriteContract {
+  if (typeof value !== "object" || value === null) return false;
+  const contract = value as Record<string, unknown>;
+  return (
+    typeof contract.rowBound === "function" &&
+    typeof contract.receiptLocator === "function" &&
+    typeof contract.reconcile === "function" &&
+    typeof contract.fence === "function" &&
+    typeof contract.destructive === "boolean"
+  );
+}
+
+function frozenMcpScriptWriteContract(
+  contract: McpScriptWriteContract,
+): McpScriptWriteContract {
+  const { rowBound, receiptLocator, reconcile, fence, destructive } = contract;
+  return Object.freeze({
+    rowBound: (args: unknown) => rowBound.call(contract, args),
+    receiptLocator: (args: unknown) => receiptLocator.call(contract, args),
+    reconcile: (locator: McpScriptReceiptLocator) =>
+      reconcile.call(contract, locator),
+    fence: (locator: McpScriptReceiptLocator) => fence.call(contract, locator),
+    destructive,
+  });
+}
+
 interface DefineActionWithSchema<
   TSchema extends StandardSchemaV1,
   TReturn = any,
   TOutputSchema extends StandardSchemaV1 | undefined = undefined,
+  TStrategy extends ActionOutputErrorStrategy = ActionOutputErrorStrategy,
 > {
   title?: string;
   description: string;
@@ -385,8 +1369,20 @@ interface DefineActionWithSchema<
   parameters?: never;
   agentInputSchema?: StandardSchemaV1;
   outputSchema?: TOutputSchema;
-  outputErrorStrategy?: ActionOutputErrorStrategy;
+  outputErrorStrategy?: TStrategy;
+  /** @deprecated `outputErrorStrategy: "fallback"` hides a broken result
+   *  behind a plausible one. Fix the result or use `"strict"`. */
   outputFallback?: TReturn;
+  /** The action's closed error-code set, from `defineActionErrors`. */
+  errors?: ActionErrors<string>;
+  /** Advertise `outputSchema` to MCP clients as the tool's `outputSchema`
+   *  and validate every `structuredContent` against it. Set it only after
+   *  auditing that every value `run` can return meets the schema; it requires
+   *  `outputErrorStrategy: "strict"`, because a `"warn"` or `"fallback"`
+   *  action would otherwise advertise a contract it does not enforce.
+   *  `defineAction` throws when the schema has no Standard JSON Schema output
+   *  converter or its root cannot become `structuredContent`. */
+  mcpOutputSchema?: boolean;
   run: (
     args: StandardSchemaV1.InferOutput<TSchema>,
     ctx?: ActionRunContext,
@@ -395,6 +1391,16 @@ interface DefineActionWithSchema<
   requiresAuth?: boolean;
   maxBodyBytes?: number;
   uiOnly?: boolean;
+  /** Refuse this action from a full-app embed session, such as an app panel
+   *  in an MCP host: minting credentials, changing passwords, members or
+   *  provider keys needs the owner's own signed-in browser. */
+  requiresSignedInBrowser?: boolean;
+  /** Returns an embed start URL that another app on its own origin minted
+   *  for the caller, which the MCP server keeps instead of re-minting. */
+  opensAnotherAppEmbed?: boolean;
+  /** Marks a write action whose explicit job is opening a view in the UI when
+   *  called by an agent without `intent: "open"`. Ignored on `readOnly` actions. */
+  allowsAgentNavigation?: boolean;
   agentTool?: boolean;
   /** Whether this action is exposed to EXTERNAL agents over MCP (and the direct
    *  A2A action surface, which shares the same policy).
@@ -414,6 +1420,12 @@ interface DefineActionWithSchema<
    *    a template delete its hand-maintained `connectorCatalog` name list.
    *    Paired with `agentTool: false` it makes the action MCP-only — external
    *    agents get it, the app's own agent does not.
+   *  - `"search"` — served to external agents but left out of `tools/list`, so
+   *    the list stays short. `tool-search` finds it and the `call-tool` tool
+   *    runs it, with the same checks as a listed tool; it does not activate
+   *    the connector tier. A catalog that lists it on its own terms still
+   *    does: the full catalog, an app's `mcp.connectorCatalog` naming it, or
+   *    `mcpApp.compactCatalog` in an app with no `connectorCatalog`.
    *  - `undefined` (default) — follows `agentTool`; the tier rules then decide
    *    whether it is advertised up front or found through `tool-search`.
    *
@@ -424,10 +1436,60 @@ interface DefineActionWithSchema<
    *  that an action ending the in-app agent's turn is in-app only by default,
    *  because the user's answer flows back through the in-app chat that an
    *  external caller is not on. */
-  mcpTool?: boolean;
+  mcpTool?: ActionMcpTool;
   mcpAnnotations?: ActionMcpToolAnnotations;
+  /** Lets an MCP connection on the script catalog call this action from
+   *  `run-script`. Nothing is scriptable by default. `defineAction` throws
+   *  when `"read"` is set on an action that is not read-only by
+   *  `isMcpReadOnlyTool`, or either value on one that asks for approval
+   *  without `mcpScriptApproval`, so the declaration can never loosen what
+   *  the action really does. `"write"`
+   *  needs `mcpScriptWrite`, and scripts reach it only where the app turns on
+   *  `mcp.scriptWrites`. */
+  mcpScript?: "read" | "write";
+  /** Required with `mcpScript: "write"`, and refused without it. */
+  mcpScriptWrite?: McpScriptWriteContract<
+    StandardSchemaV1.InferOutput<TSchema>
+  >;
+  /** Lets a script write that asks for approval (`needsApproval` or
+   *  `mcpNeedsApproval`) into scripts: its calls pause and are asked about
+   *  together. Without it, any approval rule keeps the action out of
+   *  scripts. Needs `mcpScript: "write"`. */
+  mcpScriptApproval?: McpScriptApprovalContract<
+    StandardSchemaV1.InferOutput<TSchema>
+  >;
   deferLoading?: boolean;
+  /** Words and short phrases a user says for this action that its name and
+   *  description do not: "auto-archive rule", "canned reply", "reschedule".
+   *  `tool-search` ranks them just below the name. They are never shown to a
+   *  model, so they add no context cost; keep them factual, not a list of
+   *  every request the action might serve. At most 12, each up to 60
+   *  characters. */
+  searchHints?: readonly string[];
+  eagerInputStreaming?: boolean;
+  /** An empty list on this action erases nothing saved, so a call that pads
+   *  unused fields with `null` and `[]` can run as sent. The action must then
+   *  read every `[]` as if the field were left out: a padding model sends it
+   *  for each list it isn't using, so `[]` can't also mean "none" (give that
+   *  its own `true`-only switch). Leave this off for any action that stores a
+   *  list: there, `[]` beside a padded `null` might be a real clear or
+   *  padding, so the call is refused rather than guessed at. */
+  emptyListsEraseNothing?: boolean;
   readOnly?: boolean;
+  /** Lets a verified user turn from an outside MCP client use the app page's
+   *  short-lived turn grant for this action: `"read"` for reads, `"approval"`
+   *  for writes that still need the person's approval on the review page,
+   *  `"direct"` for writes that need an admitted grant and then run at once
+   *  when the `needsApproval` predicate (required, a function) returns
+   *  exactly `false` for that call; any other answer, a throw included,
+   *  sends the call to the review page. Absent means no grant; it is never
+   *  inferred from `readOnly`. Advertised
+   *  in the MCP tool listing as `_meta["agent-native/userTurn"]`. */
+  userTurn?: ActionUserTurn;
+  /** Over MCP, refuse this action unless the call carries an admitted user
+   *  turn grant: client-side approval cannot stand in for it. Needs
+   *  `userTurn: "approval"`. */
+  requiresUserTurn?: boolean;
   grounding?: boolean;
   allowInPlanMode?: boolean;
   planMode?: ActionPlanModeConfig<StandardSchemaV1.InferInput<TSchema>>;
@@ -441,6 +1503,10 @@ interface DefineActionWithSchema<
    *  codes, private data) is never painted from disk on a revisit. Defaults to
    *  persisting. */
   persistInBrowser?: boolean;
+  /** `false` keeps this action's arguments and result out of persisted chat
+   *  history, execution journals, and traces. The live turn still receives the
+   *  full result. Following assistant content in that turn is omitted too. */
+  persistInChatHistory?: boolean;
   /** Names the shareable resource a mutating call changes so the `action`
    *  change event also reaches every collaborator who can read it, not only the
    *  actor. Without it other open sessions are never told and show stale data
@@ -459,11 +1525,39 @@ interface DefineActionWithSchema<
    * agent loop then lets the model correct its arguments and retry instead of
    * ending the run as `write_tool_outcome_unknown`. Pass a predicate when only
    * some inputs qualify. Do not set it on an action that appends, sends, or
-   * charges.
+   * charges, except for inputs carrying an idempotency key the action answers
+   * with its first result. It covers this action's own write: once a write
+   * nested in it entered its handler, a failure stays an unknown outcome. MCP
+   * approval reads it too: a call it covers gets no "already ran" warning.
    */
   retrySafe?:
     | boolean
     | ((input: StandardSchemaV1.InferInput<TSchema>) => boolean);
+  /**
+   * Marks a write the app makes on its own, with no user gesture behind it: on
+   * page load, on mount, on a timer, or experiment and usage bookkeeping. Its
+   * `action_started`, `action_completed`, and `action_failed` events carry
+   * `action_kind: "automatic"` instead of `"write"`, so product-use counts
+   * leave it out. Only a call the action route sees come from the app's own
+   * page can be automatic; a call from an agent, an MCP client, the CLI, or
+   * another app is a person asking and stays a write. Pass a predicate when
+   * only some UI calls are automatic, such as a background sync the poller calls without `force`;
+   * it sees the validated arguments and the call's context. It labels
+   * analytics only: a write stays a write everywhere else, so never set
+   * `readOnly` to quiet one.
+   */
+  automatic?:
+    | boolean
+    | ((
+        input: StandardSchemaV1.InferOutput<TSchema>,
+        ctx: ActionRunContext,
+      ) => boolean);
+  /**
+   * How the action reads an ISO date-time argument that names no zone, so an
+   * approval summary can say so: `"calendar"` means in the calendar's own
+   * time zone. Unset, the summary shows such a time as having no zone given.
+   */
+  zonelessTimes?: "calendar";
   endsTurn?: boolean;
   dedupe?: boolean;
   toolCallable?: boolean;
@@ -480,6 +1574,54 @@ interface DefineActionWithSchema<
         args: StandardSchemaV1.InferOutput<TSchema>,
         ctx?: ActionRunContext,
       ) => boolean | Promise<boolean>);
+  /**
+   * The question the approval card asks for this call, such as "Make 5
+   * recordings public?". Read only when `needsApproval` asks, and kept
+   * synchronous so wording can't hold up the approval. Without it, or when it
+   * throws, the card asks a generic question.
+   */
+  approvalLabel?: (
+    args: StandardSchemaV1.InferOutput<TSchema>,
+    ctx?: ActionRunContext,
+  ) => string;
+  /**
+   * Over MCP only, whether this call needs the person's approval before it
+   * runs, for a reason server state decides rather than what the action does,
+   * such as a spend allowance. It asks through the same grants, prompt and
+   * review page as `needsApproval`, but leaves the action's listing,
+   * annotations, A2A exposure and every other surface as they are, so the
+   * action must refuse on its own wherever no approval reached it (see
+   * `currentActionApproval`). A throw asks.
+   */
+  mcpNeedsApproval?: (
+    args: StandardSchemaV1.InferOutput<TSchema>,
+    ctx?: ActionRunContext,
+  ) => boolean | Promise<boolean>;
+  /**
+   * Facts the MCP approval prompt, review link and review page state that
+   * the call's arguments don't carry, such as a cost, a limit or an expiry.
+   * The server computes it when it asks, never from the call's words, and
+   * date any time-bound fact from `ctx.askedAt`: the grant records that
+   * time as when the person was asked. Returning nothing shows the
+   * arguments alone; a throw, or text over 2,000 characters, fails the call
+   * rather than ask without it.
+   */
+  approvalNotice?: (
+    args: StandardSchemaV1.InferOutput<TSchema>,
+    ctx: ActionApprovalNoticeContext,
+  ) => string | undefined | Promise<string | undefined>;
+  /**
+   * `"review-page"`: over MCP, only the person's approval on the app's review
+   * page approves a call. A client's form answer never does, so the prompt
+   * opens the page or the call returns its link, and no-approvals mode does
+   * not skip the question. A reversible-write inline approval never links to
+   * the page, so `defineAction` refuses the two together.
+   */
+  approvalProof?: "review-page";
+  /**
+   * `false`: every call the `needsApproval` rule asks about asks again. The
+   * card offers no "Always allow", and no-approvals mode does not skip it.
+   */
   allowPersistentApproval?: boolean;
   /**
    * Authorization gate that runs before `run()` on **every** caller — agent
@@ -514,15 +1656,22 @@ interface DefineActionWithParams<
     | Record<string, ParameterSchema>
     | undefined,
   TReturn = any,
+  TOutputSchema extends StandardSchemaV1 | undefined =
+    | StandardSchemaV1
+    | undefined,
+  TStrategy extends ActionOutputErrorStrategy = ActionOutputErrorStrategy,
 > {
   title?: string;
   description: string;
   parameters?: TParams;
   schema?: never;
   agentInputSchema?: never;
-  outputSchema?: StandardSchemaV1;
-  outputErrorStrategy?: ActionOutputErrorStrategy;
+  outputSchema?: TOutputSchema;
+  outputErrorStrategy?: TStrategy;
+  /** @deprecated See `DefineActionWithSchema.outputFallback`. */
   outputFallback?: TReturn;
+  errors?: ActionErrors<string>;
+  mcpOutputSchema?: boolean;
   run: (
     args: InferParams<TParams>,
     ctx?: ActionRunContext,
@@ -531,16 +1680,49 @@ interface DefineActionWithParams<
   requiresAuth?: boolean;
   maxBodyBytes?: number;
   uiOnly?: boolean;
+  /** Refuse this action from a full-app embed session, such as an app panel
+   *  in an MCP host: minting credentials, changing passwords, members or
+   *  provider keys needs the owner's own signed-in browser. */
+  requiresSignedInBrowser?: boolean;
+  /** Returns an embed start URL that another app on its own origin minted
+   *  for the caller, which the MCP server keeps instead of re-minting. */
+  opensAnotherAppEmbed?: boolean;
+  /** Marks a write action whose explicit job is opening a view in the UI when
+   *  called by an agent without `intent: "open"`. Ignored on `readOnly` actions. */
+  allowsAgentNavigation?: boolean;
   agentTool?: boolean;
-  mcpTool?: boolean;
+  mcpTool?: ActionMcpTool;
   mcpAnnotations?: ActionMcpToolAnnotations;
+  /** See `mcpScript` on the schema form above. */
+  mcpScript?: "read" | "write";
+  mcpScriptWrite?: McpScriptWriteContract<InferParams<TParams>>;
+  mcpScriptApproval?: McpScriptApprovalContract<InferParams<TParams>>;
   deferLoading?: boolean;
+  /** See `searchHints` on the schema form above. */
+  searchHints?: readonly string[];
+  eagerInputStreaming?: boolean;
+  emptyListsEraseNothing?: boolean;
   readOnly?: boolean;
+  /** Lets a verified user turn from an outside MCP client use the app page's
+   *  short-lived turn grant for this action: `"read"` for reads, `"approval"`
+   *  for writes that still need the person's approval on the review page,
+   *  `"direct"` for writes that need an admitted grant and then run at once
+   *  when the `needsApproval` predicate (required, a function) returns
+   *  exactly `false` for that call; any other answer, a throw included,
+   *  sends the call to the review page. Absent means no grant; it is never
+   *  inferred from `readOnly`. Advertised
+   *  in the MCP tool listing as `_meta["agent-native/userTurn"]`. */
+  userTurn?: ActionUserTurn;
+  /** Over MCP, refuse this action unless the call carries an admitted user
+   *  turn grant: client-side approval cannot stand in for it. Needs
+   *  `userTurn: "approval"`. */
+  requiresUserTurn?: boolean;
   grounding?: boolean;
   allowInPlanMode?: boolean;
   planMode?: ActionPlanModeConfig<InferParams<TParams>>;
   changeEvents?: boolean;
   persistInBrowser?: boolean;
+  persistInChatHistory?: boolean;
   changeResource?: (
     input: InferParams<TParams>,
     result: TReturn,
@@ -548,6 +1730,12 @@ interface DefineActionWithParams<
   parallelSafe?: boolean;
   /** See `ActionDefinition.retrySafe`. */
   retrySafe?: boolean | ((input: InferParams<TParams>) => boolean);
+  /** See `automatic` on the schema form above. */
+  automatic?:
+    | boolean
+    | ((input: InferParams<TParams>, ctx: ActionRunContext) => boolean);
+  /** See `ActionDefinition.zonelessTimes`. */
+  zonelessTimes?: "calendar";
   endsTurn?: boolean;
   dedupe?: boolean;
   toolCallable?: boolean;
@@ -564,6 +1752,28 @@ interface DefineActionWithParams<
         args: InferParams<TParams>,
         ctx?: ActionRunContext,
       ) => boolean | Promise<boolean>);
+  /**
+   * The question the approval card asks for this call, such as "Make 5
+   * recordings public?". Read only when `needsApproval` asks, and kept
+   * synchronous so wording can't hold up the approval. Without it, or when it
+   * throws, the card asks a generic question.
+   */
+  approvalLabel?: (
+    args: InferParams<TParams>,
+    ctx?: ActionRunContext,
+  ) => string;
+  /** See `DefineActionWithSchema.mcpNeedsApproval`. */
+  mcpNeedsApproval?: (
+    args: InferParams<TParams>,
+    ctx?: ActionRunContext,
+  ) => boolean | Promise<boolean>;
+  /** See `DefineActionWithSchema.approvalNotice`. */
+  approvalNotice?: (
+    args: InferParams<TParams>,
+    ctx: ActionApprovalNoticeContext,
+  ) => string | undefined | Promise<string | undefined>;
+  /** See `DefineActionWithSchema.approvalProof`. */
+  approvalProof?: "review-page";
   allowPersistentApproval?: boolean;
   authorize?: ActionAuthorize<InferParams<TParams>>;
   access?: ActionAccessConfig;
@@ -581,22 +1791,39 @@ export interface ActionDefinition<TInput, TReturn> {
   readonly requiresAuth?: boolean;
   readonly maxBodyBytes?: number;
   readonly uiOnly?: boolean;
+  readonly requiresSignedInBrowser?: boolean;
+  readonly opensAnotherAppEmbed?: boolean;
   readonly agentTool?: boolean;
-  readonly mcpTool?: boolean;
+  readonly mcpTool?: ActionMcpTool;
   readonly mcpAnnotations?: ActionMcpToolAnnotations;
+  readonly mcpScript?: "read" | "write";
+  readonly mcpScriptWrite?: McpScriptWriteContract;
+  readonly mcpScriptApproval?: McpScriptApprovalContract;
   readonly deferLoading?: boolean;
+  readonly searchHints?: readonly string[];
+  readonly eagerInputStreaming?: boolean;
+  readonly emptyListsEraseNothing?: boolean;
   readonly readOnly?: boolean;
+  /** See `userTurn` on the action options. */
+  readonly userTurn?: ActionUserTurn;
+  readonly requiresUserTurn?: boolean;
   readonly grounding?: boolean;
   readonly allowInPlanMode?: boolean;
   readonly planMode?: ActionPlanModeConfig<TInput>;
   readonly changeEvents?: boolean;
   readonly persistInBrowser?: boolean;
+  readonly persistInChatHistory?: boolean;
   readonly changeResource?: (
     input: TInput,
     result: TReturn,
   ) => ActionChangeResource | null | undefined;
   readonly parallelSafe?: boolean;
   readonly retrySafe?: boolean | ((input: TInput) => boolean);
+  /** See `automatic` on the action options. */
+  readonly automatic?:
+    | boolean
+    | ((input: TInput, ctx: ActionRunContext) => boolean);
+  readonly zonelessTimes?: "calendar";
   readonly endsTurn?: boolean;
   readonly dedupe?: boolean;
   readonly toolCallable?: boolean;
@@ -609,80 +1836,302 @@ export interface ActionDefinition<TInput, TReturn> {
   readonly maxResultChars?: number;
   readonly outputSchema?: StandardSchemaV1;
   readonly outputErrorStrategy?: ActionOutputErrorStrategy;
+  /** @deprecated See `DefineActionWithSchema.outputFallback`. */
   readonly outputFallback?: TReturn;
+  /** Present only when the action declared `errors`. */
+  readonly errorCodes?: readonly string[];
+  /** Present only when the action opted in with `mcpOutputSchema: true`. */
+  readonly mcpOutputContract?: ActionMcpOutputContract;
   readonly needsApproval?:
     | boolean
     | ((args: TInput, ctx?: ActionRunContext) => boolean | Promise<boolean>);
+  readonly approvalLabel?: (args: TInput, ctx?: ActionRunContext) => string;
+  readonly mcpNeedsApproval?: (
+    args: TInput,
+    ctx?: ActionRunContext,
+  ) => boolean | Promise<boolean>;
+  readonly approvalNotice?: (
+    args: TInput,
+    ctx: ActionApprovalNoticeContext,
+  ) => string | undefined | Promise<string | undefined>;
+  readonly approvalProof?: "review-page";
   readonly allowPersistentApproval?: boolean;
   readonly audit?: ActionAuditConfig;
   readonly access?: ActionAccessConfig;
 }
 
-export function defineAction<
-  TSchema extends StandardSchemaV1,
-  TReturn,
-  TOutputSchema extends StandardSchemaV1 | undefined = undefined,
->(
-  options: DefineActionWithSchema<TSchema, TReturn, TOutputSchema>,
+const MAX_SEARCH_HINTS = 12;
+const MAX_SEARCH_HINT_CHARS = 60;
+
+/**
+ * An action's own definition is invalid. Loaders never skip such an action or
+ * fall back to wrapping it as a CLI script: the app fails to load, naming the
+ * action, until the definition is fixed.
+ */
+export class ActionDefinitionError extends TypeError {
+  readonly actionDefinitionError = true;
+  readonly actionName: string | undefined;
+
+  constructor(message: string, actionName?: string) {
+    super(actionName ? `Action "${actionName}": ${message}` : message);
+    this.name = "ActionDefinitionError";
+    this.actionName = actionName;
+  }
+}
+
+export function isActionDefinitionError(
+  error: unknown,
+): error is ActionDefinitionError {
+  return (
+    error instanceof ActionDefinitionError ||
+    (!!error &&
+      typeof error === "object" &&
+      (error as { actionDefinitionError?: unknown }).actionDefinitionError ===
+        true)
+  );
+}
+
+/**
+ * The same error naming `actionName`, for a loader that knows the name the
+ * definition itself could not report.
+ */
+export function namedActionDefinitionError(
+  error: ActionDefinitionError,
+  actionName: string,
+): ActionDefinitionError {
+  return error.actionName
+    ? error
+    : new ActionDefinitionError(error.message, actionName);
+}
+
+/** Throws unless `value` is absent or a valid hint list. */
+export function validateSearchHints(
+  value: unknown,
+  actionName?: string,
+): readonly string[] | undefined {
+  if (value === undefined) return undefined;
+  if (
+    !Array.isArray(value) ||
+    value.length > MAX_SEARCH_HINTS ||
+    value.some(
+      (hint) =>
+        typeof hint !== "string" ||
+        hint.trim().length === 0 ||
+        hint.length > MAX_SEARCH_HINT_CHARS,
+    )
+  ) {
+    throw new ActionDefinitionError(
+      `searchHints must be at most ${MAX_SEARCH_HINTS} non-empty strings of up to ${MAX_SEARCH_HINT_CHARS} characters.`,
+      actionName,
+    );
+  }
+  return Object.freeze([...value]);
+}
+
+export function defineAction<TSchema extends StandardSchemaV1, TReturn>(
+  options: DefineActionWithSchema<TSchema, TReturn, undefined>,
 ): ActionDefinition<StandardSchemaV1.InferInput<TSchema>, TReturn>;
 export function defineAction<
   TParams extends Record<string, ParameterSchema> | undefined,
   TReturn,
 >(
-  options: DefineActionWithParams<TParams, TReturn>,
+  options: DefineActionWithParams<TParams, TReturn, undefined>,
 ): ActionDefinition<InferParams<TParams>, TReturn>;
+// With an `outputSchema`, `run` must return the schema's input. Under the
+// default strict strategy the action returns the schema's output; `"warn"`
+// can pass `run`'s value through and `"fallback"` returns `outputFallback`,
+// so those also admit the input shape. These come last, so a `run` whose
+// result does not match is reported against them.
+export function defineAction<
+  TParams extends Record<string, ParameterSchema> | undefined,
+  TOutputSchema extends StandardSchemaV1,
+  TStrategy extends ActionOutputErrorStrategy = "strict",
+>(
+  options: DefineActionWithParams<
+    TParams,
+    StandardSchemaV1.InferInput<TOutputSchema>,
+    TOutputSchema,
+    TStrategy
+  > & { outputSchema: TOutputSchema },
+): ActionDefinition<
+  InferParams<TParams>,
+  ActionOutputResult<TOutputSchema, TStrategy>
+>;
+export function defineAction<
+  TSchema extends StandardSchemaV1,
+  TOutputSchema extends StandardSchemaV1,
+  TStrategy extends ActionOutputErrorStrategy = "strict",
+>(
+  options: DefineActionWithSchema<
+    TSchema,
+    StandardSchemaV1.InferInput<TOutputSchema>,
+    TOutputSchema,
+    TStrategy
+  > & { outputSchema: TOutputSchema },
+): ActionDefinition<
+  StandardSchemaV1.InferInput<TSchema>,
+  ActionOutputResult<TOutputSchema, TStrategy>
+>;
 export function defineAction(options: any) {
   const hasSchema = options.schema && "~standard" in options.schema;
+  if (
+    options.userTurn === "direct" &&
+    (typeof options.needsApproval !== "function" ||
+      options.requiresUserTurn === true)
+  ) {
+    throw new Error(
+      'defineAction: userTurn: "direct" needs a needsApproval predicate (a function) that decides each call, and no requiresUserTurn; a direct write always needs an admitted grant.',
+    );
+  }
+  if (options.requiresUserTurn === true && options.userTurn !== "approval") {
+    throw new Error(
+      'defineAction: requiresUserTurn needs userTurn: "approval"; without it no MCP call could ever run the action.',
+    );
+  }
 
+  if (
+    options.userTurn === "approval" &&
+    options.requiresUserTurn !== true &&
+    (options.needsApproval === undefined || options.needsApproval === false)
+  ) {
+    throw new Error(
+      'defineAction: userTurn: "approval" needs needsApproval (not false) or requiresUserTurn; otherwise a call without an admitted grant would run the write unattended.',
+    );
+  }
+  if (
+    options.approvalProof !== undefined &&
+    options.approvalProof !== "review-page"
+  ) {
+    throw new Error(
+      'defineAction: approvalProof is "review-page" or left out; any other value would weaken the proof it names.',
+    );
+  }
+  if (
+    options.approvalProof === "review-page" &&
+    isReversibleWriteInlineApprovalAction(options)
+  ) {
+    throw new Error(
+      'defineAction: approvalProof: "review-page" can\'t be combined with a reversible-write inline approval, which never links to the review page, so no call could be approved.',
+    );
+  }
+  for (const key of ["mcpNeedsApproval", "approvalNotice"] as const) {
+    if (options[key] !== undefined && typeof options[key] !== "function") {
+      throw new Error(`defineAction: ${key} must be a function.`);
+    }
+  }
+
+  const tool: ActionTool = {
+    ...(typeof options.title === "string" && options.title.trim()
+      ? { title: options.title.trim() }
+      : {}),
+    description: options.description,
+    ...(!hasSchema && options.parameters
+      ? {
+          parameters: {
+            type: "object" as const,
+            properties: options.parameters,
+          },
+        }
+      : {}),
+  };
   // Converting a schema to JSON Schema is the dominant module-scope cost of an
-  // action-heavy app's cold start, so convert only the schema the agent sees.
-  let toolParameters: ActionTool["parameters"];
+  // action-heavy app's cold start, so convert only the schema the agent sees,
+  // and only when something first reads it. `convertedParameters` is the one
+  // place that converts: it records the verdict against this `tool`, so readers
+  // of the verdict read `parameters` first (`usableInputSchema`, `derivedTool`).
+  let convertedParameters: () => ActionTool["parameters"] = () => undefined;
   if (hasSchema) {
-    toolParameters = schemaToJsonSchema(
+    const agentSchema =
       options.agentInputSchema && "~standard" in options.agentInputSchema
         ? options.agentInputSchema
-        : options.schema,
-      options.description,
-    );
-  } else if (options.parameters) {
-    toolParameters = {
-      type: "object" as const,
-      properties: options.parameters,
+        : options.schema;
+    let converted: ConvertedSchema | undefined;
+    convertedParameters = () => {
+      if (!converted) {
+        converted = schemaToJsonSchema(agentSchema, options.description);
+        if (converted.verdict) {
+          recordInputSchemaVerdict(tool, converted.verdict);
+        }
+      }
+      return converted.parameters;
     };
+    Object.defineProperty(tool, "parameters", {
+      enumerable: true,
+      configurable: true,
+      get: convertedParameters,
+      // An assigned schema replaces what the agent sees, as it did when this
+      // was a plain property. The schema's own conversion still runs first, so
+      // its verdict is recorded and validation keeps using it.
+      set(value: ActionTool["parameters"]) {
+        convertedParameters();
+        Object.defineProperty(tool, "parameters", {
+          value,
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
+      },
+    });
   }
 
   const executionKey = {};
-  const handlerRun = async (args: any, ctx?: ActionRunContext) => {
+  const ownFrame = () => {
     const frame = actionExecutionStorage?.getStore()?.frame;
-    if (frame?.key === executionKey) {
+    return frame?.key === executionKey ? frame : undefined;
+  };
+  const handlerRun = async (args: any, ctx?: ActionRunContext) => {
+    const frame = ownFrame();
+    if (frame) {
       frame.handlerEntered = true;
-      if (readOnly !== true) {
-        for (let parent = frame.parent; parent; parent = parent.parent)
-          parent.descendantWriteEntered = true;
+      // Evidence for this call and every call it runs inside, whatever
+      // they were declared to do.
+      if (frame.writes) {
+        for (let f: ActionExecutionFrame | undefined = frame; f; f = f.parent) {
+          f.writeEntered = true;
+          if (f !== frame) f.nestedWriteEntered = true;
+          if (frame.emitsChange) f.changeEntered = true;
+        }
       }
     }
-    return options.run(args, ctx);
+    if (ctx?.caller === "frontend") return options.run(args, ctx);
+    return runWithProviderInteractiveScope(
+      (ctx?.caller === "tool" &&
+        (isProviderInteractiveScope() ||
+          isDurableProviderInteractiveScope())) ||
+        (ctx?.caller === "mcp" &&
+          currentInvocationEvidence()?.providerInteractive === true) ||
+        (ctx?.caller === "a2a" && isA2AForegroundCall()),
+      () => options.run(args, ctx),
+    );
   };
-  const guardedRun =
+  const accessCheckedRun =
     typeof options.authorize === "function" || options.access
       ? wrapRunWithAccess(handlerRun, options.access, options.authorize)
       : handlerRun;
+  // Access checks query the database too, so they convert the same way.
+  const guardedRun = async (
+    args: any,
+    ctx?: ActionRunContext,
+    gateArgs?: () => unknown,
+  ) => {
+    try {
+      return await accessCheckedRun(args, ctx, gateArgs);
+    } catch (error) {
+      throw typedTransactionConflict(error);
+    }
+  };
   const uiOnlyGuardedRun =
     options.uiOnly === true
-      ? async (args: any, ctx?: ActionRunContext) => {
+      ? async (args: any, ctx?: ActionRunContext, gateArgs?: () => unknown) => {
           if (ctx?.caller !== "frontend") {
             fail("This action can only be called from the signed-in app UI.", {
               errorCode: "ui_only_action",
               statusCode: 403,
             });
           }
-          return guardedRun(args, ctx);
+          return guardedRun(args, ctx, gateArgs);
         }
       : guardedRun;
-
-  const inputValidatedRun = hasSchema
-    ? wrapWithValidation(options.schema, uiOnlyGuardedRun, toolParameters)
-    : uiOnlyGuardedRun;
 
   const hasOutputSchema =
     options.outputSchema && "~standard" in options.outputSchema;
@@ -691,16 +2140,7 @@ export function defineAction(options: any) {
     options.outputErrorStrategy === "warn" ||
     options.outputErrorStrategy === "fallback"
       ? options.outputErrorStrategy
-      : "warn";
-  const run = hasOutputSchema
-    ? wrapWithOutputValidation(
-        options.outputSchema,
-        inputValidatedRun,
-        outputErrorStrategy,
-        options.outputFallback,
-        options.description,
-      )
-    : inputValidatedRun;
+      : "strict";
 
   const httpConfig = options.http as ActionHttpConfig | false | undefined;
   const inferredReadOnly =
@@ -713,15 +2153,214 @@ export function defineAction(options: any) {
       : inferredReadOnly
         ? true
         : undefined;
+
+  const checkOutput = hasOutputSchema
+    ? outputValidator(
+        options.outputSchema,
+        outputErrorStrategy,
+        options.outputFallback,
+        options.description,
+      )
+    : undefined;
+  const classificationEntry = {
+    ...(readOnly !== undefined ? { readOnly } : {}),
+    ...(options.planMode !== undefined ? { planMode: options.planMode } : {}),
+  };
+  // Runs inside input validation, so a call is classified from the arguments
+  // `run` receives, defaults applied, and inside audit and tracking, so an
+  // invalid call is still recorded as a failed run.
+  const classifiedRun = async (args: any, ctx?: ActionRunContext) => {
+    // Classify before `run`, which may change `args`: the effect of a call is
+    // what it was asked to do. A prepared call keeps the classification its
+    // gates read.
+    const prepared = takePreparedClassification(ctx, args, executionKey);
+    const callReadOnly = prepared
+      ? prepared.readOnly
+      : actionCallReadOnly(classificationEntry, args);
+    const frame = ownFrame();
+    if (frame) {
+      frame.writes = callReadOnly !== true;
+      frame.emitsChange = options.changeEvents !== false;
+      frame.allowsAgentNavigation =
+        options.allowsAgentNavigation === true && callReadOnly !== true;
+    }
+    // What the call has done so far: whether a write entered its handler in
+    // it or in a call nested in it. Without a frame nothing tracks that, so
+    // its classification stands in, and a write is assumed to have run.
+    const effect = (): ActionOutputEffect =>
+      frame
+        ? frame.writeEntered
+          ? "committed"
+          : "none"
+        : actionOutputEffect(callReadOnly);
+    // Readers after the run, and the gates before the handler, each get
+    // their own copy of a prepared call: one could change what the next
+    // reads, or what the handler runs.
+    const gateArgs = prepared
+      ? () => preparedCallArguments(prepared)
+      : () => args;
+    // A call nested in another with the same context is not the action the
+    // context names, so its failures do not name it. Untracked, nesting
+    // cannot be told, so none does.
+    let actionName: string | undefined;
+    if (frame) {
+      frame.record = {
+        get args() {
+          return gateArgs();
+        },
+        readOnly: callReadOnly,
+        evidence: frame,
+      };
+      if (frame.outcome) frame.outcome.record = frame.record;
+      frame.context = ctx;
+      let nested = false;
+      for (let f = frame.parent; f && !nested; f = f.parent) {
+        nested = ctx !== undefined && f.context === ctx;
+      }
+      if (!nested) actionName = ctx?.actionName;
+      frame.isNavigateAction = actionName === "navigate";
+    }
+    let ran = false;
+    try {
+      const output = await uiOnlyGuardedRun(args, ctx, gateArgs);
+      ran = true;
+      return checkOutput
+        ? await checkOutput(output, { actionName, effect: effect() })
+        : output;
+    } catch (thrown) {
+      if (
+        !ran &&
+        frame?.isNavigateAction &&
+        isAgentNavigationRefusedError(thrown) &&
+        thrown.reason !== "read-only-action"
+      ) {
+        return buildAgentNavigationKeptResult(
+          thrown.reason,
+          thrown.currentView,
+        );
+      }
+      const error = readableFailure(thrown);
+      // Raised by this handler, not passed up through a nested call's
+      // boundary, with no nested write entered.
+      if (
+        !ran &&
+        frame &&
+        isNoWriteError(error) &&
+        !frame.nestedWriteEntered &&
+        actionExecutionStorage?.getStore()?.failures.get(error) === undefined
+      ) {
+        verifiedNoWrites.add(error);
+        frame.raised = error;
+        throw error;
+      }
+      if (!ran && effect() !== "committed") throw error;
+      const raised = ran ? error : withCommittedEffect(error);
+      if (frame) frame.raised = raised;
+      throw raised;
+    }
+  };
+  const run = hasSchema
+    ? wrapWithValidation(
+        options.schema,
+        classifiedRun,
+        convertedParameters,
+        options.persistInChatHistory === false,
+      )
+    : classifiedRun;
+
   const uiOnly: boolean | undefined =
     typeof options.uiOnly === "boolean" ? options.uiOnly : undefined;
 
   const auditConfig = normalizeAuditConfig(options.audit);
-  const finalRun = resolveAuditAttach(auditConfig, readOnly)
-    ? wrapRunWithAudit(run, auditConfig)
+  const actionIsPrivate = options.persistInChatHistory === false;
+  let effectiveAuditConfig: ActionAuditConfig | undefined;
+  if (actionIsPrivate) {
+    const { target: _target, summary: _summary, ...shared } = auditConfig ?? {};
+    effectiveAuditConfig = { ...shared, recordInputs: false };
+  } else {
+    effectiveAuditConfig = auditConfig;
+  }
+  const finalRun = resolveAuditAttach(effectiveAuditConfig, readOnly)
+    ? wrapRunWithAudit(run, effectiveAuditConfig, actionIsPrivate)
     : run;
+  const automatic =
+    typeof options.automatic === "boolean" ||
+    typeof options.automatic === "function"
+      ? options.automatic
+      : undefined;
+  const validatedCopy = async (args: unknown): Promise<unknown> => {
+    const copy = copyActionArguments(snapshotActionArguments(args).value);
+    if (!hasSchema) return copy;
+    const value = await validateActionArgs(
+      options.schema,
+      copy,
+      convertedParameters(),
+    );
+    if (typeof args === "object" && args !== null) {
+      labelValidatedArgs.set(args, { schema: options.schema, value });
+    }
+    return copyActionArguments(snapshotActionArguments(value).value);
+  };
+  const actionKind = async (
+    args: unknown,
+    ctx: ActionRunContext,
+    fromAppUi: boolean,
+  ): Promise<AgentNativeActionKind> => {
+    const prepared = preparedRunFor(ctx, args);
+    const intent = prepared?.key === executionKey ? prepared.intent : undefined;
+    let input: Promise<unknown> | undefined;
+    const callInput = () =>
+      (input ??= intent
+        ? Promise.resolve(preparedCallArguments(intent))
+        : validatedCopy(args));
+    try {
+      const callReadOnly = intent
+        ? intent.readOnly
+        : options.planMode !== undefined &&
+          actionCallReadOnly(classificationEntry, await callInput());
+      if (callReadOnly === true) return "read";
+      if (!fromAppUi) return "write";
+      return actionCallIsAutomatic(
+        { automatic },
+        typeof automatic === "function" ? await callInput() : args,
+        ctx,
+      )
+        ? "automatic"
+        : "write";
+    } catch {
+      // coercion-ok: invalid or uncopyable arguments stay counted as a write.
+      return "write";
+    }
+  };
+  const trackingOptions = {
+    includeOutputId: options.persistInChatHistory !== false,
+    actionKind,
+  };
   const trackedRun = wrapRunWithServicePrincipalGrant(
-    wrapRunWithActionTracking(finalRun, readOnly),
+    wrapRunWithActionTracking(
+      async (args: unknown, ctx?: ActionRunContext) => {
+        try {
+          return await finalRun(args, ctx);
+        } finally {
+          if (typeof args === "object" && args !== null) {
+            labelValidatedArgs.delete(args);
+          }
+        }
+      },
+      readOnly,
+      trackingOptions,
+    ),
+  );
+  const invalidCallRun = wrapRunWithActionTracking(
+    resolveAuditAttach(effectiveAuditConfig, readOnly)
+      ? wrapRunWithAudit(
+          throwInvalidCallError,
+          effectiveAuditConfig,
+          actionIsPrivate,
+        )
+      : throwInvalidCallError,
+    readOnly,
+    trackingOptions,
   );
 
   const toolCallable: boolean | undefined =
@@ -730,8 +2369,10 @@ export function defineAction(options: any) {
       : undefined;
   const agentTool: boolean | undefined =
     typeof options.agentTool === "boolean" ? options.agentTool : undefined;
-  const mcpTool: boolean | undefined =
-    typeof options.mcpTool === "boolean" ? options.mcpTool : undefined;
+  const mcpTool: ActionMcpTool | undefined =
+    typeof options.mcpTool === "boolean" || options.mcpTool === "search"
+      ? options.mcpTool
+      : undefined;
   const mcpAnnotations: ActionMcpToolAnnotations | undefined =
     options.mcpAnnotations === undefined
       ? undefined
@@ -749,10 +2390,100 @@ export function defineAction(options: any) {
               "mcpAnnotations must define boolean readOnlyHint, destructiveHint, and openWorldHint values; idempotentHint is an optional boolean.",
             );
           })();
+  const mcpScript = (() => {
+    if (options.mcpScript === undefined) {
+      if (options.mcpScriptWrite !== undefined) {
+        throw new TypeError('mcpScriptWrite needs mcpScript: "write".');
+      }
+      if (options.mcpScriptApproval !== undefined) {
+        throw new TypeError('mcpScriptApproval needs mcpScript: "write".');
+      }
+      return undefined;
+    }
+    const mode: unknown = options.mcpScript;
+    if (mode !== "read" && mode !== "write") {
+      throw new TypeError(
+        'mcpScript must be "read" or "write" when it is set.',
+      );
+    }
+    const isRead = isMcpReadOnlyTool({
+      readOnly: readOnly === true,
+      ...(options.planMode === undefined ? {} : { planMode: options.planMode }),
+      ...(mcpAnnotations === undefined ? {} : { mcpAnnotations }),
+    });
+    if (mode === "read" && !isRead) {
+      throw new TypeError(
+        'mcpScript: "read" requires a read-only action: readOnly: true, no planMode effect other than "read", and no readOnlyHint: false.',
+      );
+    }
+    if (mode === "write" && isRead) {
+      throw new TypeError(
+        'mcpScript: "write" is for an action that changes data; a read-only action declares mcpScript: "read".',
+      );
+    }
+    if (mode === "read" && mcpAnnotations?.destructiveHint === true) {
+      throw new TypeError(
+        'mcpScript: "read" cannot be set on an action annotated destructiveHint: true.',
+      );
+    }
+    if (options.publicAgent?.isConsequential === true) {
+      throw new TypeError(
+        `mcpScript: "${mode}" cannot be set on an action that asks for approval or is consequential.`,
+      );
+    }
+    const asks =
+      (options.needsApproval !== undefined &&
+        options.needsApproval !== false) ||
+      options.mcpNeedsApproval !== undefined;
+    if (options.mcpScriptApproval !== undefined) {
+      if (mode !== "write") {
+        throw new TypeError('mcpScriptApproval needs mcpScript: "write".');
+      }
+      if (!asks) {
+        throw new TypeError(
+          "mcpScriptApproval is for an action that asks for approval: needsApproval or mcpNeedsApproval.",
+        );
+      }
+      if (
+        options.userTurn !== undefined ||
+        options.requiresUserTurn === true ||
+        options.approvalProof === "review-page"
+      ) {
+        throw new TypeError(
+          "mcpScriptApproval asks in the client's own form, so it cannot be set on an action that needs a user turn or the review page.",
+        );
+      }
+      if (!isMcpScriptApprovalContract(options.mcpScriptApproval)) {
+        throw new TypeError(
+          "mcpScriptApproval needs a preview function and freshness with reads, recheck and an optional written function.",
+        );
+      }
+    } else if (
+      options.needsApproval !== undefined &&
+      options.needsApproval !== false
+    ) {
+      throw new TypeError(
+        `mcpScript: "${mode}" cannot be set on an action that asks for approval or is consequential.`,
+      );
+    }
+    if (mode === "read") {
+      if (options.mcpScriptWrite !== undefined) {
+        throw new TypeError('mcpScriptWrite needs mcpScript: "write".');
+      }
+      return "read" as const;
+    }
+    if (!isMcpScriptWriteContract(options.mcpScriptWrite)) {
+      throw new TypeError(
+        'mcpScript: "write" needs mcpScriptWrite with rowBound, receiptLocator, reconcile and fence functions and a boolean destructive.',
+      );
+    }
+    return "write" as const;
+  })();
   const deferLoading: boolean | undefined =
     typeof options.deferLoading === "boolean"
       ? options.deferLoading
       : undefined;
+  const searchHints = validateSearchHints(options.searchHints);
   const parallelSafe: boolean | undefined =
     typeof options.parallelSafe === "boolean"
       ? options.parallelSafe
@@ -764,6 +2495,8 @@ export function defineAction(options: any) {
       : undefined;
   const endsTurn: boolean | undefined =
     typeof options.endsTurn === "boolean" ? options.endsTurn : undefined;
+  const zonelessTimes =
+    options.zonelessTimes === "calendar" ? options.zonelessTimes : undefined;
   const dedupe: boolean | undefined =
     typeof options.dedupe === "boolean" ? options.dedupe : undefined;
   const publicAgent: PublicAgentActionConfig | undefined =
@@ -784,7 +2517,8 @@ export function defineAction(options: any) {
     }
     if (
       (options.mcpApp.compactCatalog === true ||
-        options.mcpApp.structuredContent === true) &&
+        options.mcpApp.structuredContent === true ||
+        Array.isArray(options.mcpApp.visibility)) &&
       !options.mcpApp.resource
     ) {
       return options.mcpApp as ActionMcpAppConfig;
@@ -801,17 +2535,30 @@ export function defineAction(options: any) {
     return undefined;
   })();
   const chatUI = normalizeActionChatUIConfig(options.chatUI);
+  const mcpOutputContract: ActionMcpOutputContract | undefined = (() => {
+    if (options.mcpOutputSchema !== true) return undefined;
+    if (!hasOutputSchema) {
+      throw new TypeError("mcpOutputSchema requires an outputSchema.");
+    }
+    if (outputErrorStrategy !== "strict") {
+      throw new TypeError(
+        'mcpOutputSchema requires outputErrorStrategy: "strict", so the advertised contract is enforced.',
+      );
+    }
+    return buildActionMcpOutputContract(options.outputSchema, {
+      openLink: Boolean(link || mcpApp?.resource),
+    });
+  })();
 
   const entry = {
-    tool: {
-      ...(typeof options.title === "string" && options.title.trim()
-        ? { title: options.title.trim() }
-        : {}),
-      description: options.description,
-      parameters: toolParameters,
-    },
+    tool,
     run: wrapRunWithExecutionBoundary(trackedRun, executionKey),
     ...(hasSchema ? { schema: options.schema } : {}),
+    ...(hasSchema &&
+    options.agentInputSchema &&
+    "~standard" in options.agentInputSchema
+      ? { agentInputSchema: options.agentInputSchema }
+      : {}),
     ...(options.http !== undefined ? { http: options.http } : {}),
     ...(typeof options.requiresAuth === "boolean"
       ? { requiresAuth: options.requiresAuth }
@@ -820,11 +2567,45 @@ export function defineAction(options: any) {
       ? { maxBodyBytes: options.maxBodyBytes }
       : {}),
     ...(typeof uiOnly === "boolean" ? { uiOnly } : {}),
+    ...(options.requiresSignedInBrowser === true
+      ? { requiresSignedInBrowser: true }
+      : {}),
+    ...(options.opensAnotherAppEmbed === true
+      ? { opensAnotherAppEmbed: true }
+      : {}),
     ...(typeof agentTool === "boolean" ? { agentTool } : {}),
-    ...(typeof mcpTool === "boolean" ? { mcpTool } : {}),
+    ...(mcpTool !== undefined ? { mcpTool } : {}),
     ...(mcpAnnotations ? { mcpAnnotations } : {}),
+    ...(mcpScript ? { mcpScript } : {}),
+    ...(mcpScript === "write"
+      ? {
+          mcpScriptWrite: frozenMcpScriptWriteContract(
+            options.mcpScriptWrite as McpScriptWriteContract,
+          ),
+          ...(options.mcpScriptApproval !== undefined
+            ? {
+                mcpScriptApproval: frozenMcpScriptApprovalContract(
+                  options.mcpScriptApproval as McpScriptApprovalContract,
+                ),
+              }
+            : {}),
+        }
+      : {}),
     ...(typeof deferLoading === "boolean" ? { deferLoading } : {}),
+    ...(searchHints ? { searchHints } : {}),
+    ...(typeof options.eagerInputStreaming === "boolean"
+      ? { eagerInputStreaming: options.eagerInputStreaming }
+      : {}),
+    ...(typeof options.emptyListsEraseNothing === "boolean"
+      ? { emptyListsEraseNothing: options.emptyListsEraseNothing }
+      : {}),
     ...(typeof readOnly === "boolean" ? { readOnly } : {}),
+    ...(options.userTurn === "read" ||
+    options.userTurn === "approval" ||
+    options.userTurn === "direct"
+      ? { userTurn: options.userTurn }
+      : {}),
+    ...(options.requiresUserTurn === true ? { requiresUserTurn: true } : {}),
     ...(typeof options.grounding === "boolean"
       ? { grounding: options.grounding }
       : {}),
@@ -846,11 +2627,16 @@ export function defineAction(options: any) {
     ...(typeof options.persistInBrowser === "boolean"
       ? { persistInBrowser: options.persistInBrowser }
       : {}),
+    ...(typeof options.persistInChatHistory === "boolean"
+      ? { persistInChatHistory: options.persistInChatHistory }
+      : {}),
     ...(typeof options.changeResource === "function"
       ? { changeResource: options.changeResource }
       : {}),
     ...(typeof parallelSafe === "boolean" ? { parallelSafe } : {}),
     ...(retrySafe !== undefined ? { retrySafe } : {}),
+    ...(automatic !== undefined ? { automatic } : {}),
+    ...(zonelessTimes !== undefined ? { zonelessTimes } : {}),
     ...(typeof endsTurn === "boolean" ? { endsTurn } : {}),
     ...(typeof dedupe === "boolean" ? { dedupe } : {}),
     ...(typeof toolCallable === "boolean" ? { toolCallable } : {}),
@@ -877,9 +2663,23 @@ export function defineAction(options: any) {
             : {}),
         }
       : {}),
+    ...(mcpOutputContract ? { mcpOutputContract } : {}),
+    ...(options.errors ? { errorCodes: options.errors.codes } : {}),
     ...(typeof options.needsApproval === "boolean" ||
     typeof options.needsApproval === "function"
       ? { needsApproval: options.needsApproval }
+      : {}),
+    ...(typeof options.approvalLabel === "function"
+      ? { approvalLabel: options.approvalLabel }
+      : {}),
+    ...(typeof options.mcpNeedsApproval === "function"
+      ? { mcpNeedsApproval: options.mcpNeedsApproval }
+      : {}),
+    ...(typeof options.approvalNotice === "function"
+      ? { approvalNotice: options.approvalNotice }
+      : {}),
+    ...(options.approvalProof === "review-page"
+      ? { approvalProof: options.approvalProof }
       : {}),
     ...(typeof options.allowPersistentApproval === "boolean"
       ? { allowPersistentApproval: options.allowPersistentApproval }
@@ -895,32 +2695,40 @@ export function defineAction(options: any) {
     value: executionKey,
     enumerable: true,
   });
-  return entry;
+  Object.defineProperty(executionKey, ACTION_INVALID_CALL_RECORDER, {
+    value: (args: unknown, ctx: ActionRunContext, error: unknown) => {
+      invalidCallErrors.set(ctx, error);
+      return invalidCallRun(args, ctx);
+    },
+  });
+  // `never` input keeps the implementation compatible with every overload,
+  // which `exactOptionalPropertyTypes` rejects for the inferred entry type.
+  return entry as ActionDefinition<never, unknown>;
 }
 
 export function isActionExposedToExternalAgents(entry: {
   agentTool?: boolean;
-  mcpTool?: boolean;
+  mcpTool?: ActionMcpTool;
   endsTurn?: boolean;
   uiOnly?: boolean;
 }): boolean {
   if (entry.uiOnly === true) return false;
   if (entry.endsTurn === true) {
-    return entry.mcpTool === true;
+    return isMcpToolServed(entry.mcpTool);
   }
-  return typeof entry.mcpTool === "boolean"
-    ? entry.mcpTool
-    : entry.agentTool !== false;
+  return entry.mcpTool === undefined
+    ? entry.agentTool !== false
+    : isMcpToolServed(entry.mcpTool);
 }
 
 export function isActionHiddenFromEveryAgentSurface(entry: {
   agentTool?: boolean;
-  mcpTool?: boolean;
+  mcpTool?: ActionMcpTool;
   uiOnly?: boolean;
 }): boolean {
   return (
     entry.uiOnly === true ||
-    (entry.agentTool === false && entry.mcpTool !== true)
+    (entry.agentTool === false && !isMcpToolServed(entry.mcpTool))
   );
 }
 
@@ -928,11 +2736,19 @@ function wrapRunWithAccess(
   run: (args: any, ctx?: ActionRunContext) => any,
   access: ActionAccessConfig | undefined,
   authorize: ActionAuthorize<any> | undefined,
-): (args: any, ctx?: ActionRunContext) => Promise<any> {
-  return async function accessCheckedRun(args: any, ctx?: ActionRunContext) {
-    if (access) await assertRegisteredActionAccess(access, args, ctx);
+): (
+  args: any,
+  ctx?: ActionRunContext,
+  gateArgs?: () => unknown,
+) => Promise<any> {
+  return async function accessCheckedRun(
+    args: any,
+    ctx?: ActionRunContext,
+    gateArgs: () => unknown = () => args,
+  ) {
+    if (access) await assertRegisteredActionAccess(access, gateArgs(), ctx);
     if (authorize) {
-      const verdict = await authorize(args, ctx);
+      const verdict = await authorize(gateArgs() as any, ctx);
       if (verdict === false) {
         const err = new Error("Not authorized") as Error & {
           statusCode: number;
@@ -963,7 +2779,7 @@ function wrapRunWithServicePrincipalGrant(
           orgId: ctx!.orgId,
           // A missing name only passes an unrestricted grant.
           actionName: ctx!.actionName ?? "",
-          caller: ctx!.caller,
+          ownInvocation: ctx!,
         }),
       )
       .then(() => run(args, ctx));
@@ -973,8 +2789,12 @@ function wrapRunWithServicePrincipalGrant(
 function wrapRunWithAudit(
   run: (args: any, ctx?: ActionRunContext) => any,
   auditConfig: ActionAuditConfig | undefined,
+  actionIsPrivate: boolean,
 ): (args: any, ctx?: ActionRunContext) => Promise<any> {
   return async function auditedRun(args: any, ctx?: ActionRunContext) {
+    // The run consumes the preparation, and its handler may change `args`.
+    const prepared = boundActionCallIntent(ctx, args);
+    const recorded = prepared ? preparedCallArguments(prepared) : args;
     let result: any;
     let error: unknown;
     let threw = false;
@@ -985,12 +2805,41 @@ function wrapRunWithAudit(
       threw = true;
     }
     try {
-      const { recordActionAudit } = await import("./audit/record.js");
-      await recordActionAudit(
-        threw
-          ? { config: auditConfig, args, ctx, status: "error", error }
-          : { config: auditConfig, args, ctx, status: "success", result },
-      );
+      const [{ recordActionAudit }, { auditAttribution }] = await Promise.all([
+        import("./audit/record.js"),
+        import("./audit/attribution.js"),
+      ]);
+      const omitFromPersistedHistory =
+        actionIsPrivate || ctx?.omitFromPersistedHistory === true;
+      const {
+        target: _omittedTarget,
+        summary: _omittedSummary,
+        ...kept
+      } = auditConfig ?? {};
+      const effectiveAuditConfig = omitFromPersistedHistory
+        ? { ...kept, recordInputs: false }
+        : auditConfig;
+      const call = {
+        config: effectiveAuditConfig,
+        args: omitFromPersistedHistory ? {} : recorded,
+        ctx,
+        attribution: auditAttribution(ctx),
+      };
+      const audit: RecordActionAuditInput = threw
+        ? {
+            ...call,
+            status: "error",
+            error: omitFromPersistedHistory
+              ? new Error("Private content omitted")
+              : error,
+          }
+        : {
+            ...call,
+            status: "success",
+            ...(!omitFromPersistedHistory ? { result } : {}),
+          };
+      if (ctx?.deferAudit) ctx.deferAudit(audit);
+      else await recordActionAudit(audit);
     } catch {
       // Recorder failed to load/run — never affect the action.
     }
@@ -998,30 +2847,6 @@ function wrapRunWithAudit(
     return result;
   };
 }
-
-const SUBSCHEMA_VALUE_KEYS = [
-  "items",
-  "additionalItems",
-  "contains",
-  "additionalProperties",
-  "not",
-  "if",
-  "then",
-  "else",
-] as const;
-const SUBSCHEMA_ARRAY_KEYS = [
-  "allOf",
-  "anyOf",
-  "oneOf",
-  "prefixItems",
-] as const;
-const SUBSCHEMA_MAP_KEYS = [
-  "properties",
-  "patternProperties",
-  "$defs",
-  "definitions",
-  "dependentSchemas",
-] as const;
 
 /**
  * Remove or rewrite JSON Schema keywords that some providers' function-calling
@@ -1057,30 +2882,18 @@ const SUBSCHEMA_MAP_KEYS = [
  * Expressed as a union of concrete JSON types because that shape is already
  * proven against the live validator: `setFilterDefault.value`, a
  * `z.union([string, number, boolean, null])` sitting in the same tool schema,
- * was never flagged while the typeless sibling next to it was. `true` for
- * `additionalProperties` is a boolean, not a subschema, so it needs no type of
- * its own; array items get one bounded level rather than recursing forever.
+ * was never flagged while the typeless sibling next to it was. The default
+ * writer is bounded (see `json-schema/json-value.ts`); MCP passes a writer
+ * that references an unbounded root definition instead.
+ *
+ * Every rewrite here must only widen what the schema accepts: callers advertise
+ * the result, and a host that validates arguments against it would otherwise
+ * reject calls the action accepts. Removing a keyword widens only in a positive
+ * position, so the keywords whose meaning depends on a sibling are handled
+ * together: `patternProperties` exempts keys from `additionalProperties`,
+ * every in-place applicator feeds `unevaluatedProperties`/`unevaluatedItems`,
+ * and loosening `contains` raises the match count `maxContains` caps.
  */
-const JSON_VALUE_BRANCHES: ReadonlyArray<Record<string, unknown>> = [
-  { type: "string" },
-  { type: "number" },
-  { type: "boolean" },
-  { type: "null" },
-  { type: "object", additionalProperties: true },
-  {
-    type: "array",
-    items: {
-      anyOf: [
-        { type: "string" },
-        { type: "number" },
-        { type: "boolean" },
-        { type: "null" },
-        { type: "object", additionalProperties: true },
-      ],
-    },
-  },
-];
-
 const TYPE_SUBSTITUTE_KEYS = [
   "type",
   "anyOf",
@@ -1108,20 +2921,34 @@ const LOOKAROUND_IN_PATTERN = /\(\?<?[=!]/;
 
 const PROVIDER_REJECTED_KEYWORDS = [
   "propertyNames",
-  "patternProperties",
   "dependentSchemas",
   "dependentRequired",
+  "dependencies",
   "if",
   "then",
   "else",
   "not",
 ] as const;
 
-export function stripUnsupportedSchemaKeywords<T>(node: T): T {
+const EVALUATION_DEPENDENT_KEYWORDS = [
+  "unevaluatedProperties",
+  "unevaluatedItems",
+] as const;
+
+export function stripUnsupportedSchemaKeywords<T>(
+  node: T,
+  writeJsonValue: JsonValueWriter = writeBoundedJsonValue,
+): T {
   if (!node || typeof node !== "object" || Array.isArray(node)) return node;
   const obj = node as Record<string, unknown>;
 
   for (const keyword of PROVIDER_REJECTED_KEYWORDS) delete obj[keyword];
+  for (const keyword of EVALUATION_DEPENDENT_KEYWORDS) delete obj[keyword];
+  if (obj.patternProperties !== undefined) {
+    delete obj.patternProperties;
+    if (obj.additionalProperties !== true) delete obj.additionalProperties;
+  }
+  if (obj.contains !== undefined) delete obj.maxContains;
   if (
     typeof obj.format === "string" &&
     !PROVIDER_SUPPORTED_FORMATS.has(obj.format)
@@ -1135,64 +2962,182 @@ export function stripUnsupportedSchemaKeywords<T>(node: T): T {
     delete obj.pattern;
   }
 
-  for (const key of SUBSCHEMA_VALUE_KEYS) {
-    const value = obj[key];
-    if (Array.isArray(value)) {
-      for (const sub of value) stripUnsupportedSchemaKeywords(sub);
-    } else {
-      stripUnsupportedSchemaKeywords(value);
-    }
-  }
-  for (const key of SUBSCHEMA_ARRAY_KEYS) {
-    const value = obj[key];
-    if (Array.isArray(value)) {
-      for (const sub of value) stripUnsupportedSchemaKeywords(sub);
-    }
-  }
-  for (const key of SUBSCHEMA_MAP_KEYS) {
-    const value = obj[key];
-    if (value && typeof value === "object" && !Array.isArray(value)) {
-      for (const sub of Object.values(value)) {
-        stripUnsupportedSchemaKeywords(sub);
-      }
-    }
+  for (const child of subschemasOf(obj)) {
+    stripUnsupportedSchemaKeywords(child.value, writeJsonValue);
   }
   if (Array.isArray(obj.oneOf)) {
     const existing = Array.isArray(obj.anyOf) ? obj.anyOf : [];
     obj.anyOf = [...existing, ...obj.oneOf];
     delete obj.oneOf;
   }
+  if (Array.isArray(obj.prefixItems)) {
+    if (obj.items === false) delete obj.items;
+    delete obj.maxItems;
+  }
+  // OpenAI rejects an array with no `items` ("array schema missing items"),
+  // which is how `z.tuple` emits, with `prefixItems` alone. Beside
+  // `prefixItems`, `items` only covers elements past the tuple, so the
+  // tuple's own positions keep their schemas.
+  const types = Array.isArray(obj.type) ? obj.type : [obj.type];
+  if (obj.items === undefined && types.includes("array")) {
+    const items: Record<string, unknown> = {};
+    writeJsonValue(items);
+    obj.items = items;
+  }
+  if (obj.type === undefined) typeEnumeratedValues(obj);
+  withStringOnlyEnum(obj);
   if (!TYPE_SUBSTITUTE_KEYS.some((key) => obj[key] !== undefined)) {
-    obj.anyOf = JSON_VALUE_BRANCHES.map((branch) => ({ ...branch }));
+    writeJsonValue(obj);
   }
   return node;
+}
+
+/**
+ * Codex lowers `const` to a one-value `enum` and types a typeless `enum` as
+ * "string" (`sanitize_json_schema` in codex-rs/tools/src/json_schema.rs), so
+ * `{ "const": 1 }` reaches the model as a string and a host checking against
+ * it refuses `1`. The values already fix the type, so writing it accepts
+ * exactly what the schema did. Values of several types split into one typed
+ * anyOf branch per type, the shape every provider took for the JSON-value
+ * union.
+ */
+function typeEnumeratedValues(obj: Record<string, unknown>): void {
+  const values =
+    obj.const !== undefined
+      ? [obj.const]
+      : Array.isArray(obj.enum)
+        ? obj.enum
+        : [];
+  const byType = new Map<string, unknown[]>();
+  for (const value of values) {
+    const type = jsonTypeOf(value);
+    byType.set(type, [...(byType.get(type) ?? []), value]);
+  }
+  // An empty `enum` stays untyped, so `defineAction` and the in-app and MCP
+  // converters refuse one (`assertUsableSchema`) before they run this.
+  if (byType.size === 0) return;
+  if (byType.size === 1) {
+    obj.type = [...byType.keys()][0];
+    return;
+  }
+  const branches = [...byType].map(([type, members]) => {
+    if (type === "null") return { type };
+    const branch = { type, enum: members };
+    withStringOnlyEnum(branch);
+    return branch;
+  });
+  delete obj.const;
+  delete obj.enum;
+  if (obj.anyOf === undefined) obj.anyOf = branches;
+  else {
+    const allOf = Array.isArray(obj.allOf) ? obj.allOf : [];
+    obj.allOf = [...allOf, { anyOf: branches }];
+  }
+}
+
+/**
+ * Gemini's `enum` holds strings only
+ * (https://ai.google.dev/api/generate-content#v1beta.Schema), so an enum
+ * listing any other value goes out as its type, with the values in the
+ * description, as MCP does with `maxItems`: the type stays and only the list
+ * goes, which widens. One value is a `const`, which says the same, and a
+ * `const` beside the enum already names the one value both allow. Before they
+ * run this, `defineAction` and the in-app and MCP converters refuse a `const`
+ * its enum does not list and an enum with no value of its type
+ * (`assertUsableSchema`), so what is left accepts a value.
+ */
+function withStringOnlyEnum(obj: Record<string, unknown>): void {
+  const values = obj.enum;
+  if (!Array.isArray(values)) return;
+  if (values.every((value) => typeof value === "string")) return;
+  delete obj.enum;
+  if (obj.const !== undefined) return;
+  if (values.length === 1) {
+    obj.const = values[0];
+    return;
+  }
+  const allowed = `Allowed values: ${values.map((value) => JSON.stringify(value)).join(", ")}.`;
+  obj.description =
+    typeof obj.description === "string" && obj.description
+      ? `${obj.description} ${allowed}`
+      : allowed;
+}
+
+interface ConvertedSchema {
+  parameters: ActionTool["parameters"];
+  verdict?: UnusableSchemaError | UninterpretedSchema;
 }
 
 function schemaToJsonSchema(
   schema: StandardSchemaV1,
   _description?: string,
-): ActionTool["parameters"] {
+): ConvertedSchema {
   const s = schema as any;
+  const anyObject = { type: "object" as const, properties: {} };
+  try {
+    // Finding the emitter is part of converting: a property that throws is a
+    // schema this cannot convert, not one from a library with no emitter.
+    const jsonSchema = s["~standard"]?.jsonSchema;
+    let emitted: unknown;
+    if (jsonSchema?.input) {
+      emitted = jsonSchema.input({ target: "draft-2020-12" });
+    } else if (s._zod?.def) emitted = zodDefToJsonSchema(s._zod.def);
+    else return { parameters: anyObject };
+    // The emitter's result can be cached and shared, so it is never edited.
+    // Checked before stripping, which can hide what the check finds from the
+    // converters that read the parameters: a `const` loses the non-string
+    // `enum` that does not list it, and `oneOf` becomes `anyOf` under a
+    // reference into it unless that reference is rebased.
+    const verdict = assertUsableSchema(plainJsonSnapshot(emitted));
+    const source =
+      verdict instanceof UninterpretedSchema ? verdict.schema : verdict;
+    delete source.$schema;
+    return {
+      parameters: stripUnsupportedSchemaKeywords<unknown>(
+        source,
+      ) as ActionTool["parameters"],
+      ...(verdict instanceof UninterpretedSchema ? { verdict } : {}),
+    };
+  } catch (error) {
+    // Alone, `anyObject` would claim the schema accepts any object. With the
+    // reason beside it, MCP and the in-app agent leave the action out; A2A
+    // cards, the manifest and tool search still read `anyObject`.
+    return { parameters: anyObject, verdict: unusableVerdict(error) };
+  }
+}
 
-  if (s["~standard"]?.jsonSchema?.input) {
-    try {
-      const result = s["~standard"].jsonSchema.input({
-        target: "draft-07",
-      }) as any;
-      if (result && typeof result === "object") {
-        delete result.$schema;
-      }
-      return stripUnsupportedSchemaKeywords(result) as ActionTool["parameters"];
-    } catch {
-      // Fall through to manual converter
+/**
+ * An action's input schema as its schema library emits it, before
+ * `schemaToJsonSchema` strips what providers reject and rewrites non-string
+ * enums, so it says what validation accepts. The MCP script tools type
+ * their declarations from it, because a script's arguments go to the action
+ * without passing through a provider. Undefined when it cannot be emitted.
+ */
+export function semanticInputSchema(schema: unknown): unknown {
+  if (!isPlainRecord(schema)) return undefined;
+  try {
+    const standard = schema["~standard"];
+    const jsonSchema = isPlainRecord(standard)
+      ? standard.jsonSchema
+      : undefined;
+    if (isPlainRecord(jsonSchema) && typeof jsonSchema.input === "function") {
+      return plainJsonSnapshot(jsonSchema.input({ target: "draft-2020-12" }));
     }
+    const zod = schema._zod;
+    if (isPlainRecord(zod) && zod.def !== undefined) {
+      return plainJsonSnapshot(zodDefToJsonSchema(zod.def));
+    }
+    return undefined;
+  } catch (error) {
+    rethrowLazyActionNotLoaded(error);
+    // coercion-ok: a schema that cannot be emitted leaves the declaration to
+    // the parameters every caller already sees.
+    return undefined;
   }
+}
 
-  if (s._zod?.def) {
-    return stripUnsupportedSchemaKeywords(zodDefToJsonSchema(s._zod.def));
-  }
-
-  return { type: "object" as const, properties: {} };
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
 }
 
 function zodDefToJsonSchema(def: any): any {
@@ -1256,7 +3201,23 @@ function zodDefToJsonSchema(def: any): any {
   }
 
   if (type === "literal") {
-    return { type: typeof def.value, enum: [def.value] };
+    const values = Array.isArray(def.values)
+      ? def.values
+      : def.values instanceof Set
+        ? [...def.values]
+        : [def.value];
+    const jsonTypeOf = (value: unknown) =>
+      value === null ? "null" : typeof value;
+    const uniqueTypes = [...new Set(values.map(jsonTypeOf))];
+    if (uniqueTypes.length === 1) {
+      return { type: uniqueTypes[0], enum: values };
+    }
+    return {
+      anyOf: values.map((value: unknown) => ({
+        type: jsonTypeOf(value),
+        enum: [value],
+      })),
+    };
   }
 
   if (type === "array") {
@@ -1394,31 +3355,175 @@ export function describeToolParameterSignature(
   return `{ ${sig.length > MAX_SIGNATURE_LENGTH ? `${sig.slice(0, MAX_SIGNATURE_LENGTH)}…` : sig} }`;
 }
 
-const preValidatedForContext = new WeakMap<
+/**
+ * Arguments already validated for the run that receives them, so it does not
+ * parse them again. A prepared call is held by its arguments object, which a
+ * wrapper that rebuilds the context still passes through; arguments that are
+ * not an object, and `validateActionArgs`, use the context. From
+ * `actionCallIntent`, the call also carries its classification and the action
+ * it was classified for.
+ */
+function extractNavigationIntent(args: unknown): string | undefined {
+  if (!args || typeof args !== "object" || Array.isArray(args)) {
+    return undefined;
+  }
+  const { navigationMode, intent } = args as {
+    navigationMode?: unknown;
+    intent?: unknown;
+  };
+  if (
+    navigationMode === "open" ||
+    navigationMode === "reveal" ||
+    navigationMode === "keep"
+  ) {
+    return navigationMode;
+  }
+  return typeof intent === "string" ? intent : undefined;
+}
+
+interface PreparedRun {
+  readonly schema: StandardSchemaV1 | undefined;
+  readonly value: unknown;
+  readonly key?: object;
+  readonly intent?: PreparedActionCall;
+  readonly navigationIntent?: string;
+}
+
+const preparedRuns = new WeakMap<object, PreparedRun>();
+const labelValidatedArgs = new WeakMap<
   object,
-  { schema: StandardSchemaV1; value: unknown }
+  { readonly schema: StandardSchemaV1; readonly value: unknown }
 >();
 
-/** Rejected action input; execution phase determines whether effects are possible. */
-export class ActionInputValidationError extends Error {}
+function preparedRunHolder(ctx: unknown, args: unknown): object | undefined {
+  if (args !== null && typeof args === "object" && preparedRuns.has(args)) {
+    return args;
+  }
+  return ctx !== null && typeof ctx === "object" ? ctx : undefined;
+}
 
-type ActionExecutionRun = (args: any, ctx?: ActionRunContext) => Promise<any>;
-type ActionExecutionFrame = {
-  key: object;
-  run: ActionExecutionRun;
-  parent?: ActionExecutionFrame;
-  handlerEntered: boolean;
-  descendantWriteEntered: boolean;
-  boundaryPending?: boolean;
-};
-type ActionExecutionState = {
-  frame?: ActionExecutionFrame;
-  failures: WeakMap<object, ActionExecutionFrame>;
-};
-const ActionExecutionStorage = getAsyncLocalStorageCtor();
-const actionExecutionStorage = ActionExecutionStorage
-  ? new ActionExecutionStorage<ActionExecutionState>()
-  : undefined;
+function preparedRunFor(ctx: unknown, args: unknown): PreparedRun | undefined {
+  const holder = preparedRunHolder(ctx, args);
+  const prepared = holder ? preparedRuns.get(holder) : undefined;
+  return prepared && Object.is(prepared.value, args) ? prepared : undefined;
+}
+
+/** A prepared call, consumed by the run of the action it was classified for. */
+function takePreparedClassification(
+  ctx: ActionRunContext | undefined,
+  args: unknown,
+  executionKey: object,
+): PreparedActionCall | undefined {
+  const prepared = preparedRunFor(ctx, args);
+  if (!prepared?.intent || prepared.key !== executionKey) return undefined;
+  preparedRuns.delete(preparedRunHolder(ctx, args)!);
+  return prepared.intent;
+}
+
+/** What a call, and every call nested in it, has done so far. */
+export interface ActionCallEvidence {
+  /** A write entered its handler. */
+  readonly writeEntered: boolean;
+  /** A write whose action publishes changes entered its handler. */
+  readonly changeEntered: boolean;
+  /** One of those writes was nested in the call, not the call's own. */
+  readonly nestedWriteEntered?: boolean;
+  /** The framework saw the call, or one nested in it, send a write. */
+  readonly writeObserved: boolean;
+  /** One of those observed writes was nested in the call, not the call's own. */
+  readonly nestedWriteObserved?: boolean;
+  /**
+   * The failure this call raised or rebuilt itself; only its typed effect
+   * speaks for the call. Its own, so another call throwing it again cannot
+   * change it.
+   */
+  readonly raised?: unknown;
+}
+
+/** One `defineAction` call as `run` received it, for the transport that made it. */
+export interface ActionCallRecord {
+  /**
+   * The arguments after input validation applied defaults. For a prepared
+   * call, each read is a fresh copy of the arguments it was prepared with.
+   */
+  readonly args: unknown;
+  /** The call's classification, taken before `run`; `undefined` when undeclared. */
+  readonly readOnly: boolean | undefined;
+  /** Live while the call runs. */
+  readonly evidence: ActionCallEvidence;
+}
+
+/**
+ * What a dispatcher observed of one call, live from before it awaits `run`, so
+ * a caller that stops waiting still reads what has run: whether it was
+ * refused before any handler, and the record of the `defineAction` call it
+ * ran. The record lives on the execution frame, not the context, so a wrapper
+ * that rebuilds the context keeps it.
+ */
+export interface ActionExecutionOutcome {
+  refused: boolean;
+  navigationKeys?: Set<string>;
+  record?: ActionCallRecord;
+  /** What the call, and every call nested in it, has done; absent untracked. */
+  evidence?: ActionCallEvidence;
+  /** The entry is a `defineAction` action's, so its run records a call of it. */
+  keyed?: boolean;
+}
+
+/**
+ * Rejected action input; execution phase determines whether effects are possible.
+ * `paths` names the failing fields (`tweaks.2.type`) and never carries values:
+ * a segment the schema does not declare, such as a record key, is `*`.
+ */
+export class ActionInputValidationError extends Error {
+  readonly paths: readonly string[];
+
+  constructor(message: string, paths: readonly string[] = []) {
+    super(message);
+    this.paths = paths;
+  }
+}
+
+function inputValidationFailure(
+  error: unknown,
+  privateAction: boolean,
+): unknown {
+  return privateAction && error instanceof ActionInputValidationError
+    ? new ActionInputValidationError("Invalid action parameters", error.paths)
+    : error;
+}
+
+const inputIssueSchemas = new WeakMap<object, JsonSchemaObject | undefined>();
+
+/** Converted once, and only once an input is rejected: a rejection is the only reader. */
+function inputIssueSchema(
+  schema: StandardSchemaV1,
+): JsonSchemaObject | undefined {
+  if (inputIssueSchemas.has(schema)) return inputIssueSchemas.get(schema);
+  let converted: JsonSchemaObject | undefined;
+  try {
+    converted = inputSchemaToJsonSchema(schema);
+  } catch {
+    // coercion-ok: without a JSON Schema nothing is known to be declared, so
+    // every segment of an issue path is masked.
+  }
+  inputIssueSchemas.set(schema, converted);
+  return converted;
+}
+
+const MAX_TELEMETRY_INVALID_PATHS = 8;
+const MAX_TELEMETRY_INVALID_PATH_LENGTH = 120;
+
+/** Failing field paths bounded for telemetry; undefined when there are none. */
+export function telemetryInvalidPaths(
+  paths: readonly string[],
+): string[] | undefined {
+  if (paths.length === 0) return undefined;
+  // Masking folds sibling record keys into one path, so repeats are common.
+  return [...new Set(paths)]
+    .slice(0, MAX_TELEMETRY_INVALID_PATHS)
+    .map((path) => path.slice(0, MAX_TELEMETRY_INVALID_PATH_LENGTH));
+}
 
 function wrapRunWithExecutionBoundary(
   run: ActionExecutionRun,
@@ -1426,6 +3531,7 @@ function wrapRunWithExecutionBoundary(
 ): ActionExecutionRun {
   const boundaryRun: ActionExecutionRun = async (args, ctx) => {
     if (!actionExecutionStorage) return run(args, ctx);
+    const fetchStatus = observeOutboundWrites();
     const parent = actionExecutionStorage.getStore();
     const frame: ActionExecutionFrame =
       parent?.frame?.boundaryPending &&
@@ -1436,16 +3542,25 @@ function wrapRunWithExecutionBoundary(
             run: boundaryRun,
             parent: parent?.frame,
             handlerEntered: false,
-            descendantWriteEntered: false,
+            writeEntered: false,
+            changeEntered: false,
+            writeObserved: false,
           };
     frame.key = key;
     frame.boundaryPending = false;
     frame.handlerEntered = false;
+    const rawNavigationIntent =
+      extractNavigationIntent(args) ??
+      preparedRunFor(ctx, args)?.navigationIntent;
+    if (rawNavigationIntent !== undefined) {
+      frame.navigationIntent = rawNavigationIntent;
+    }
     const state: ActionExecutionState = {
       frame,
       failures: parent?.failures ?? new WeakMap(),
     };
     return actionExecutionStorage.run(state, async () => {
+      noteUnwatchedFetch(fetchStatus);
       try {
         return await run(args, ctx);
       } catch (error) {
@@ -1464,31 +3579,53 @@ export async function runActionWithExecutionOutcome(
   run: ActionExecutionRun,
   args: unknown,
   ctx: ActionRunContext | undefined,
-  outcome: { refused: boolean },
+  outcome: ActionExecutionOutcome,
   entry?: object,
 ): Promise<any> {
   outcome.refused = false;
-  // A mutable async stack cannot safely attribute overlapping invocations.
+  delete outcome.record;
+  delete outcome.navigationKeys;
+  delete outcome.evidence;
+  delete outcome.keyed;
+  const vouched = takeVouchedEvidence(outcome);
+  const loading = entry ? pendingActionEntryLoad(entry) : undefined;
+  if (loading) {
+    try {
+      await loading;
+    } catch (error) {
+      outcome.refused = true;
+      throw error;
+    }
+  }
+  // A mutable async stack cannot safely attribute overlapping invocations,
+  // so without one no row records the evidence vouched for this one.
   if (!actionExecutionStorage) return run(args, ctx);
+  const fetchStatus = observeOutboundWrites();
   const parent = actionExecutionStorage.getStore();
-  const entryKey = entry
-    ? (entry as Record<symbol, unknown>)[ACTION_EXECUTION_KEY]
-    : undefined;
+  const entryKey = entry ? actionExecutionKey(entry) : undefined;
+  const keyed = entryKey !== undefined;
   const frame: ActionExecutionFrame = {
-    // The entry's own key lets its boundary adopt this frame when an app has
-    // wrapped `run`; an unkeyed entry gets a placeholder nothing can match.
-    key: entryKey !== null && typeof entryKey === "object" ? entryKey : {},
+    key: entryKey ?? {},
     run,
     parent: parent?.frame,
     handlerEntered: true,
-    descendantWriteEntered: false,
+    writeEntered: false,
+    changeEntered: false,
+    writeObserved: false,
     boundaryPending: true,
+    outcome,
   };
+  holdInvocationEvidence(frame, vouched);
+  outcome.evidence = frame;
+  outcome.keyed = keyed;
+  // Read before the action's boundary takes it.
+  const prepared = preparedRunFor(ctx, args)?.intent;
   const state: ActionExecutionState = {
     frame,
     failures: parent?.failures ?? new WeakMap(),
   };
   return actionExecutionStorage.run(state, async () => {
+    noteUnwatchedFetch(fetchStatus);
     try {
       return await run(args, ctx);
     } catch (error) {
@@ -1500,13 +3637,34 @@ export async function runActionWithExecutionOutcome(
       // A keyed entry whose boundary was never entered threw in an app
       // wrapper around `run`, before any handler could start.
       outcome.refused =
-        !frame.descendantWriteEntered &&
+        !frame.writeEntered &&
         ((!frame.handlerEntered && failure === frame) ||
-          (frame.key !== undefined &&
-            frame.boundaryPending === true &&
-            entryKey !== null &&
-            typeof entryKey === "object"));
+          (frame.key !== undefined && frame.boundaryPending === true && keyed));
+      // A typed failure from inside speaks only for the call that raised it,
+      // not for a write beside it, a call the entry never recorded, or an
+      // entry's own untracked write; this call reports its own effect.
+      const mayHaveWritten =
+        !outcome.refused &&
+        actionFailureEffect(error) !== undefined &&
+        invocationEffect(entry ?? {}, outcome, {
+          readOnly: prepared?.readOnly,
+          retrySafe:
+            prepared !== undefined &&
+            actionCallIsRetrySafe(entry ?? {}, preparedCallArguments(prepared)),
+          failed: { error },
+        }).effect !== "none";
+      if (mayHaveWritten) {
+        frame.raised = withCommittedEffect(error);
+        throw frame.raised;
+      }
       throw error;
+    } finally {
+      // A boundary entered once the call settled is a call of its own: it
+      // cannot leave its record on this one. The evidence ends here too,
+      // not when a stream or iterator the call returned is consumed: a
+      // timer, an unawaited promise or that later consumption records none.
+      frame.boundaryPending = false;
+      endInvocationEvidence(frame);
     }
   });
 }
@@ -1517,15 +3675,118 @@ export async function validateActionArgs(
   toolParameters?: ActionTool["parameters"],
   ctx?: object,
 ): Promise<any> {
+  try {
+    return await validatedActionArgs(schema, args, toolParameters, ctx);
+  } catch (error) {
+    throw readableFailure(error);
+  }
+}
+
+const MAX_NUL_BYTE_PATHS = 8;
+
+function findNulBytePaths(root: unknown): Array<readonly (string | number)[]> {
+  const paths: Array<readonly (string | number)[]> = [];
+  const seen = new Set<object>();
+  const stack: Array<{ value: unknown; path: readonly (string | number)[] }> = [
+    { value: root, path: [] },
+  ];
+  while (stack.length > 0 && paths.length < MAX_NUL_BYTE_PATHS) {
+    const current = stack.pop();
+    if (!current) break;
+    const { value, path } = current;
+    if (typeof value === "string") {
+      if (value.includes("\u0000")) {
+        paths.push(path);
+      }
+      continue;
+    }
+    if (
+      !value ||
+      typeof value !== "object" ||
+      value instanceof Date ||
+      value instanceof RegExp ||
+      ArrayBuffer.isView(value) ||
+      seen.has(value)
+    ) {
+      continue;
+    }
+    seen.add(value);
+    if (Array.isArray(value)) {
+      for (let i = value.length - 1; i >= 0; i -= 1) {
+        const desc = Object.getOwnPropertyDescriptor(value, i);
+        if (!desc || "get" in desc || "set" in desc) continue;
+        stack.push({ value: desc.value, path: [...path, i] });
+      }
+      continue;
+    }
+    for (const key of Object.keys(value).reverse()) {
+      const desc = Object.getOwnPropertyDescriptor(value, key);
+      if (!desc || "get" in desc || "set" in desc) continue;
+      const nextPath = [...path, key];
+      if (key.includes("\u0000")) {
+        paths.push(nextPath);
+        if (paths.length >= MAX_NUL_BYTE_PATHS) break;
+        continue;
+      }
+      stack.push({ value: desc.value, path: nextPath });
+    }
+  }
+  return paths;
+}
+
+export function assertNoNulByteActionArgs(
+  value: unknown,
+  schema?: StandardSchemaV1,
+): void {
+  const rawPaths = findNulBytePaths(value);
+  if (rawPaths.length === 0) return;
+  const declared = schema ? inputIssueSchema(schema) : undefined;
+  const paths: string[] = [];
+  const descriptions: string[] = [];
+  for (const segments of rawPaths) {
+    const masked =
+      segments.length > 0 ? maskedIssuePath(segments, declared).join(".") : "";
+    if (masked) paths.push(masked);
+    descriptions.push(
+      masked
+        ? `${masked}: String cannot contain NUL bytes`
+        : "String cannot contain NUL bytes",
+    );
+  }
+  throw new ActionInputValidationError(
+    `Invalid action parameters — ${[...new Set(descriptions)].join("; ")}.`,
+    paths,
+  );
+}
+
+async function validatedActionArgs(
+  schema: StandardSchemaV1,
+  args: unknown,
+  toolParameters?: ActionTool["parameters"],
+  ctx?: object,
+): Promise<any> {
   args = coerceGatewayStringifiedArgs(args, toolParameters);
   const result = await schema["~standard"].validate(args);
   if (result.issues) {
     const missing: string[] = [];
     const other: string[] = [];
-    for (const issue of result.issues) {
+    const paths: string[] = [];
+    const declared = inputIssueSchema(schema);
+    for (const issue of flattenUnionIssues(result.issues)) {
       const pathStr = issue.path
         ? issue.path.map((p) => (typeof p === "object" ? p.key : p)).join(".")
         : "";
+      if (issue.path?.length) {
+        paths.push(
+          maskedIssuePath(
+            issue.path.map((p) => {
+              const key = typeof p === "object" ? p.key : p;
+              return typeof key === "number" ? key : String(key);
+            }),
+            declared,
+          ).join("."),
+        );
+      }
       const msg = String(issue.message ?? "");
       if (
         pathStr &&
@@ -1564,45 +3825,419 @@ export async function validateActionArgs(
 
     throw new ActionInputValidationError(
       `Invalid action parameters — ${parts.join(". ")}. Received: ${received}.${expected}`,
+      paths,
     );
   }
   const value = (result as StandardSchemaV1.SuccessResult<any>).value;
-  if (ctx) preValidatedForContext.set(ctx, { schema, value });
+  assertNoNulByteActionArgs(value, schema);
+  const navigationIntent = extractNavigationIntent(args);
+  if (ctx) {
+    preparedRuns.set(ctx, {
+      schema,
+      value,
+      ...(navigationIntent !== undefined ? { navigationIntent } : {}),
+    });
+  }
   return value;
+}
+
+declare const preparedActionCallBrand: unique symbol;
+
+/**
+ * One call prepared to run: its arguments as its action will run them, input
+ * validation and defaults applied, and the classification of those arguments.
+ * Only `actionCallIntent` makes one, and `runPreparedActionCall` executes
+ * exactly these arguments with this classification, without parsing or
+ * classifying them again. An entry without an input schema runs its arguments
+ * as given.
+ */
+export type PreparedActionCall = {
+  readonly valid: true;
+  /**
+   * Exact identity of the arguments, which approvals, replays and reuse
+   * bind. Read the arguments with `preparedCallArguments`.
+   */
+  readonly argumentsHash: string;
+  readonly [preparedActionCallBrand]: true;
+} & ActionCallClassification;
+
+/**
+ * A call prepared to run, or the error validation refused it with. Gates that
+ * decide whether, how, or how often a call may run read this, never the raw
+ * arguments, which defaults can turn from a read into a write.
+ */
+export type ActionCallIntent =
+  | PreparedActionCall
+  | { readonly valid: false; readonly error: unknown };
+
+/**
+ * What only `actionCallIntent` can vouch for: the schema and action an intent
+ * was prepared with, and the snapshot of its arguments, which no consumer
+ * holds: each reads its own copy.
+ */
+const preparedIntents = new WeakMap<
+  object,
+  {
+    readonly schema: StandardSchemaV1 | undefined;
+    readonly key?: object;
+    readonly snapshot: unknown;
+    readonly navigationIntent?: string;
+  }
+>();
+
+export async function actionCallIntent(
+  entry: {
+    schema?: unknown;
+    tool?: { parameters?: ActionTool["parameters"] };
+    readOnly?: boolean;
+    planMode?: ActionPlanModeConfig<any>;
+    persistInChatHistory?: boolean;
+  },
+  input: unknown,
+): Promise<ActionCallIntent> {
+  const loading = pendingActionEntryLoad(entry);
+  if (loading) await loading;
+  let args = input;
+  const entrySchema = resolvedActionSchema(entry.schema);
+  const schema =
+    entrySchema && typeof entrySchema === "object" && "~standard" in entrySchema
+      ? (entrySchema as StandardSchemaV1)
+      : undefined;
+  const rawNavigationIntent = extractNavigationIntent(input);
+  let snapshot: ReturnType<typeof snapshotActionArguments>;
+  try {
+    const repaired = getStrictToolInputValidator(entry)
+      ? { input, error: undefined }
+      : normalizeOptionalToolPlaceholders(
+          entry.tool?.parameters,
+          coerceGatewayStringifiedArgs(input, entry.tool?.parameters),
+          entry,
+          { nullOnly: true },
+        );
+    if (repaired.error) throw repaired.error;
+    args = repaired.input;
+    if (schema) {
+      args = await validateActionArgs(schema, args, entry.tool?.parameters);
+    }
+    // Arguments with no exact snapshot (an accessor, a Map, a class
+    // instance) are refused: a gate could not be sure it read what runs.
+    snapshot = snapshotActionArguments(args);
+  } catch (error) {
+    return {
+      valid: false,
+      error: inputValidationFailure(
+        error,
+        entry.persistInChatHistory === false,
+      ),
+    };
+  }
+  const intent = {
+    valid: true,
+    argumentsHash: snapshot.hash,
+    ...classifyActionCall(entry, copyActionArguments(snapshot.value)),
+  } as PreparedActionCall;
+  const key = actionExecutionKey(entry);
+  preparedIntents.set(intent, {
+    schema,
+    ...(key ? { key } : {}),
+    snapshot: snapshot.value,
+    ...(rawNavigationIntent !== undefined
+      ? { navigationIntent: rawNavigationIntent }
+      : {}),
+  });
+  return intent;
+}
+
+/**
+ * Whether `call` was prepared for `entry`'s action. An entry
+ * `defineAction` didn't make carries no identity to compare, so it passes.
+ */
+export function preparedCallIsFor(
+  call: PreparedActionCall,
+  entry: object,
+): boolean {
+  const prepared = preparedIntents.get(call);
+  if (!prepared) return false;
+  const key = actionExecutionKey(entry);
+  return key ? prepared.key === key : true;
+}
+
+/**
+ * A fresh, mutable copy of the arguments `call` was prepared with, for one
+ * consumer: a gate, the handler, or a reader after the run. No two consumers
+ * share one, so none can change what another reads.
+ */
+export function preparedCallArguments(call: PreparedActionCall): unknown {
+  const prepared = preparedIntents.get(call);
+  if (!prepared) {
+    throw new TypeError(
+      "Only a call prepared by actionCallIntent has prepared arguments.",
+    );
+  }
+  return copyActionArguments(prepared.snapshot);
+}
+
+/**
+ * `noApprovalsMode: false` decides by the predicate alone, for an approval
+ * only a person's review may give (`approvalProof: "review-page"`).
+ */
+export interface ApprovalDecisionOptions {
+  noApprovalsMode?: false;
+}
+
+async function isNoApprovalsForCall(
+  entry: { allowPersistentApproval?: boolean },
+  ctx: ActionRunContext,
+  options: ApprovalDecisionOptions,
+): Promise<boolean> {
+  if (options.noApprovalsMode === false) return false;
+  if (entry.allowPersistentApproval === false) return false;
+  const { isNoApprovalsMode } = await import("./approval/no-approvals-mode.js");
+  return isNoApprovalsMode(ctx.userEmail);
+}
+
+/**
+ * Whether `call` needs a person's approval before it runs, by the action's
+ * `needsApproval`. Every surface that can run an action decides with this, so
+ * a predicate means the same thing to the agent loop, MCP, and HTTP. Pass the
+ * whole entry: its `allowPersistentApproval` keeps no-approvals mode from
+ * skipping the question.
+ */
+export async function preparedCallNeedsApproval(
+  entry: {
+    needsApproval?:
+      | boolean
+      | ((args: any, ctx?: ActionRunContext) => boolean | Promise<boolean>);
+    allowPersistentApproval?: boolean;
+  },
+  call: PreparedActionCall,
+  ctx: ActionRunContext,
+  options: ApprovalDecisionOptions = {},
+): Promise<boolean> {
+  const gate = entry.needsApproval;
+  if (typeof gate !== "function" && gate !== true) return false;
+  if (await isNoApprovalsForCall(entry, ctx, options)) return false;
+  if (typeof gate !== "function") return true;
+  try {
+    return Boolean(await gate(preparedCallArguments(call), ctx));
+  } catch {
+    // coercion-ok: a predicate that cannot decide fails closed and asks.
+    return true;
+  }
+}
+
+/**
+ * Whether the action's `needsApproval` predicate clears `call` of review: only
+ * an answer of exactly `false` (or no-approvals mode, for an action that
+ * allows it). Anything else, a throw or a non-boolean included, leaves the
+ * call to review, so a direct write never runs on a predicate that could not
+ * decide.
+ */
+export async function preparedCallClearsReview(
+  entry: {
+    needsApproval?:
+      | boolean
+      | ((args: never, ctx?: ActionRunContext) => unknown);
+    allowPersistentApproval?: boolean;
+  },
+  call: PreparedActionCall,
+  ctx: ActionRunContext,
+  options: ApprovalDecisionOptions = {},
+): Promise<boolean> {
+  if (await isNoApprovalsForCall(entry, ctx, options)) return true;
+  const gate = entry.needsApproval;
+  if (typeof gate !== "function") return false;
+  try {
+    return (
+      (await (gate as (args: unknown, ctx?: ActionRunContext) => unknown)(
+        preparedCallArguments(call),
+        ctx,
+      )) === false
+    );
+  } catch {
+    // coercion-ok: a predicate that cannot decide leaves the call to review.
+    return false;
+  }
+}
+
+/**
+ * The question the approval card asks for `call`, by the action's
+ * `approvalLabel`. A label that fails leaves the card's generic question, so
+ * wording can never stop the approval from being asked.
+ */
+export function preparedCallApprovalLabel(
+  entry: {
+    // A method, so an action's label typed for its own arguments still fits.
+    approvalLabel?(args: unknown, ctx?: ActionRunContext): string;
+  },
+  call: PreparedActionCall,
+  ctx: ActionRunContext,
+): string | undefined {
+  if (!entry.approvalLabel) return undefined;
+  try {
+    const label: unknown = entry.approvalLabel(
+      preparedCallArguments(call),
+      ctx,
+    );
+    // coercion-ok: anything but text, a promise included, keeps the generic question.
+    return typeof label === "string" ? label.trim() || undefined : undefined;
+  } catch (error) {
+    rethrowLazyActionNotLoaded(error);
+    // coercion-ok: the approval still runs, with the generic question.
+    return undefined;
+  }
+}
+
+/**
+ * @internal Executes a prepared call: `entry.run` receives its own copy of the
+ * prepared arguments, which the action's input validation and classification
+ * take as prepared instead of repeating. With `outcome`, the run is observed
+ * as `runActionWithExecutionOutcome` observes it.
+ */
+export function runPreparedActionCall(
+  entry: { run(args: any, ctx?: ActionRunContext): unknown },
+  call: PreparedActionCall,
+  ctx: ActionRunContext,
+  outcome?: ActionExecutionOutcome,
+): Promise<any> {
+  const prepared = preparedIntents.get(call);
+  if (!prepared) {
+    throw new TypeError(
+      "Only a call prepared by actionCallIntent can be run as prepared.",
+    );
+  }
+  const args = copyActionArguments(prepared.snapshot);
+  preparedRuns.set(args !== null && typeof args === "object" ? args : ctx, {
+    schema: prepared.schema,
+    value: args,
+    ...(prepared.key ? { key: prepared.key } : {}),
+    intent: call,
+    ...(prepared.navigationIntent !== undefined
+      ? { navigationIntent: prepared.navigationIntent }
+      : {}),
+  });
+  return outcome
+    ? runActionWithExecutionOutcome(
+        entry.run as ActionExecutionRun,
+        args,
+        ctx,
+        outcome,
+        entry,
+      )
+    : Promise.resolve(entry.run(args, ctx));
+}
+
+/** @internal The prepared call a run of these arguments executes, before its action consumes it. */
+export function boundActionCallIntent(
+  ctx: ActionRunContext | undefined,
+  args: unknown,
+): PreparedActionCall | undefined {
+  return preparedRunFor(ctx, args)?.intent;
 }
 
 function wrapWithValidation(
   schema: StandardSchemaV1,
   run: Function,
-  toolParameters?: ActionTool["parameters"],
+  toolParameters: () => ActionTool["parameters"],
+  privateAction: boolean,
 ): (args: any, ctx?: ActionRunContext) => any {
   return async (args: any, ctx?: ActionRunContext) => {
-    const cached =
-      ctx && typeof ctx === "object"
-        ? preValidatedForContext.get(ctx)
+    if (preparedRunFor(ctx, args)?.schema === schema) return run(args, ctx);
+    const labelled =
+      typeof args === "object" && args !== null
+        ? labelValidatedArgs.get(args)
         : undefined;
-    if (cached && cached.schema === schema && Object.is(cached.value, args)) {
-      return run(args, ctx);
+    if (labelled?.schema === schema) {
+      labelValidatedArgs.delete(args);
+      return run(labelled.value, ctx);
     }
-    return run(await validateActionArgs(schema, args, toolParameters), ctx);
+    let validated: unknown;
+    try {
+      validated = await validateActionArgs(schema, args, toolParameters());
+    } catch (error) {
+      throw inputValidationFailure(error, privateAction);
+    }
+    return run(validated, ctx);
   };
 }
 
-function wrapWithOutputValidation(
+function outputValidator(
   outputSchema: StandardSchemaV1,
-  run: (args: any, ctx?: ActionRunContext) => any,
   strategy: ActionOutputErrorStrategy,
   fallback: unknown,
-  description?: string,
-): (args: any, ctx?: ActionRunContext) => any {
-  return async (args: any, ctx?: ActionRunContext) => {
-    const output = await run(args, ctx);
-    const result = await outputSchema["~standard"].validate(output);
+  description: string | undefined,
+): (
+  output: unknown,
+  call: { actionName?: string; effect: ActionOutputEffect },
+) => Promise<unknown> {
+  let semanticSchema: JsonSchemaObject | undefined;
+  const contractSchema = () => {
+    try {
+      semanticSchema ??= outputSchemaToJsonSchema(outputSchema);
+    } catch {
+      // coercion-ok: without a JSON Schema nothing is known to be declared,
+      // so every segment of an issue path is masked.
+    }
+    return semanticSchema;
+  };
+  return async (output, call) => {
+    let result: StandardSchemaV1.Result<unknown>;
+    try {
+      result = await outputSchema["~standard"].validate(output);
+    } catch (error) {
+      // A connection request or stop from a transform is the action's own
+      // signal, not a broken result, so it stops the call under every
+      // strategy: the one way `"warn"` is not non-breaking. `run` already
+      // returned, so it travels as the call's post-run failure.
+      if (
+        isAgentConnectionRequiredError(error) ||
+        isAgentActionStopError(error)
+      ) {
+        throw postRunSignal(error, call);
+      }
+      // A refinement that throws has not judged the output, and its message
+      // may repeat it.
+      if (strategy === "strict") {
+        throw new ActionOutputContractError({
+          actionName: call.actionName,
+          effect: call.effect,
+          contract: "semantic",
+          issues: ["(root): validator_threw"],
+        });
+      }
+      if (strategy === "fallback") return fallback;
+      const label = description ? ` (${description})` : "";
+      console.warn(
+        `Action outputSchema threw while validating the result${label}: ${describeThrownForLog(error)}`,
+      );
+      return output;
+    }
 
     if (!result.issues) {
       return (result as StandardSchemaV1.SuccessResult<any>).value;
     }
 
+    if (strategy === "strict") {
+      const schema = contractSchema();
+      throw new ActionOutputContractError({
+        actionName: call.actionName,
+        effect: call.effect,
+        contract: "semantic",
+        issues: result.issues.map((issue) =>
+          describeOutputContractIssue(
+            (issue.path ?? []).map((p) => {
+              const key = typeof p === "object" ? p.key : p;
+              return typeof key === "number" ? key : String(key);
+            }),
+            (issue as { code?: unknown }).code,
+            schema,
+          ),
+        ),
+      });
+    }
+    if (strategy === "fallback") {
+      return fallback;
+    }
     const issues = result.issues
       .map((issue) => {
         const pathStr = issue.path
@@ -1613,15 +4248,11 @@ function wrapWithOutputValidation(
       })
       .join("; ");
     const label = description ? ` (${description})` : "";
-    const summary = `Action output did not match outputSchema${label}: ${issues}`;
-
-    if (strategy === "strict") {
-      throw new Error(summary);
-    }
-    if (strategy === "fallback") {
-      return fallback;
-    }
-    console.warn(summary);
+    console.warn(
+      `Action output did not match outputSchema${label}: ${describeThrownForLog(issues)}`,
+    );
     return output;
   };
 }
+
+export { flattenUnionIssues } from "./schema-union-issues.js";

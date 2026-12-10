@@ -1,5 +1,4 @@
 import { inspectorFitsViewport } from "./editor-chrome";
-import type { EditorMode } from "./types";
 
 export function hasMinimalInspectorSelection({
   selectedElement,
@@ -17,45 +16,47 @@ export function hasMinimalInspectorSelection({
   );
 }
 
-/**
- * Whether the right inspector is on screen. It is the Design panel: Interact
- * and Annotate have none, and neither does someone who cannot edit, because
- * the Code and Comments tabs that used to give them one are gone. Where the
- * top bar is absent the rail also carries the share controls, so it keeps its
- * place in every mode.
- */
-export function isRightInspectorVisible({
-  hostOwnsChrome,
-  isMobileViewport,
-  uiHidden,
-  initialGenerationChromeLimited,
-  responsiveInteractActive,
-  minimalUi,
-  minimalInspectorHasSelection,
-  topBarVisible,
-  mode,
-  canEdit,
-}: {
+interface RightColumnShell {
   hostOwnsChrome: boolean;
   /** Below md the docked panel is display:none and a sheet carries the inspector. */
   isMobileViewport: boolean;
   uiHidden: boolean;
   initialGenerationChromeLimited: boolean;
-  responsiveInteractActive: boolean;
   minimalUi: boolean;
+}
+
+function rightColumnFits(shell: RightColumnShell): boolean {
+  return (
+    !shell.hostOwnsChrome &&
+    inspectorFitsViewport(shell) &&
+    !shell.uiHidden &&
+    !shell.initialGenerationChromeLimited
+  );
+}
+
+export function isCommentsPanelShown({
+  commentsPanelOpen,
+  commentsAvailable,
+  ...shell
+}: RightColumnShell & {
+  commentsPanelOpen: boolean;
+  commentsAvailable: boolean;
+}): boolean {
+  return commentsPanelOpen && commentsAvailable && rightColumnFits(shell);
+}
+
+export function isRightInspectorVisible({
+  responsiveInteractActive,
+  minimalInspectorHasSelection,
+  ...shell
+}: RightColumnShell & {
+  responsiveInteractActive: boolean;
   minimalInspectorHasSelection: boolean;
-  topBarVisible: boolean;
-  mode: EditorMode;
-  canEdit: boolean;
 }): boolean {
   return (
-    !hostOwnsChrome &&
-    inspectorFitsViewport({ minimalUi, isMobileViewport }) &&
-    !uiHidden &&
-    !initialGenerationChromeLimited &&
+    rightColumnFits(shell) &&
     !responsiveInteractActive &&
-    (!minimalUi || minimalInspectorHasSelection) &&
-    (!topBarVisible || (mode === "edit" && canEdit))
+    (!shell.minimalUi || minimalInspectorHasSelection)
   );
 }
 
@@ -77,11 +78,11 @@ export function rightInspectorCanvasInset({
 }
 
 export const DOCKED_RIGHT_INSPECTOR_CLASSNAME =
-  "absolute inset-y-0 right-0 z-[70] hidden h-full min-h-0 flex-col border-l border-[var(--design-editor-panel-divider-color)] bg-[var(--design-editor-panel-bg)] md:flex";
+  "absolute inset-y-0 right-0 z-[70] hidden h-full min-h-0 flex-col bg-surface-nav md:flex";
 
 // Stops above the bottom toolbar while the pane is too narrow to sit beside it.
 export const FLOATING_RIGHT_INSPECTOR_CLASSNAME =
-  "absolute top-3 right-3 bottom-[76px] z-[70] flex min-h-0 max-w-[calc(100%-1.5rem)] flex-col overflow-hidden rounded-2xl border border-border bg-[var(--design-editor-panel-bg)] shadow-xl min-[1000px]:bottom-3";
+  "absolute top-3 right-3 bottom-[76px] z-[70] flex min-h-0 max-w-[calc(100%-1.5rem)] flex-col overflow-hidden rounded-2xl border border-line bg-surface-nav shadow-elevation-3 min-[1000px]:bottom-3";
 
 export function rightInspectorPanelClassName(minimalUi: boolean): string {
   return minimalUi

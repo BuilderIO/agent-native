@@ -1,14 +1,19 @@
 import type { Document } from "@shared/api";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type {
   PageDraftJournalEntry,
   PageDraftJournalSnapshot,
 } from "../editor/page-draft-journal";
 import {
+  holdPageDraftWriter,
+  writePageDraftJournal,
+} from "../editor/page-draft-journal";
+import {
   mergeCreatedDocumentWithDraft,
   prepareCreatedDraftReplay,
   readDocumentBeforeCreateDiscard,
+  readReplayableDraft,
   retryCreateAfterDraftRead,
   retryCreateAfterIntentWrite,
 } from "./DocumentSidebar";
@@ -78,6 +83,78 @@ describe("document sidebar create recovery", () => {
         throw unavailable;
       }),
     ).rejects.toBe(unavailable);
+  });
+
+  describe("retrying another tab's pending create", () => {
+    const scope = { accountId: "writer@example.test", orgId: "org-1" };
+    const intent = {
+      id: "page-1",
+      parentId: null,
+      spaceId: null,
+      createdAt: "2026-10-08T12:00:00.000Z",
+      status: "pending" as const,
+    };
+    const noDraft = () => null;
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    function stubIntentStorage() {
+      vi.stubGlobal("window", { localStorage: { setItem: vi.fn() } });
+    }
+
+    it("answers it with the page the server already has", async () => {
+      stubIntentStorage();
+      const committed = createdDocument({ content: "Saved by the other tab" });
+      const create = vi.fn(async () => createdDocument());
+
+      await expect(
+        retryCreateAfterIntentWrite(
+          scope,
+          intent,
+          noDraft,
+          async () => committed,
+          create,
+        ),
+      ).resolves.toEqual({ created: committed, draft: null });
+      expect(create).not.toHaveBeenCalled();
+    });
+
+    it("sends it only after the server confirms the page is missing", async () => {
+      stubIntentStorage();
+      const created = createdDocument();
+      const notFound = Object.assign(new Error("not found"), { status: 404 });
+      const unavailable = Object.assign(new Error("unavailable"), {
+        status: 503,
+      });
+      const create = vi.fn(async () => created);
+
+      await expect(
+        retryCreateAfterIntentWrite(
+          scope,
+          intent,
+          noDraft,
+          async () => {
+            throw notFound;
+          },
+          create,
+        ),
+      ).resolves.toEqual({ created, draft: null });
+      expect(create).toHaveBeenCalledOnce();
+
+      await expect(
+        retryCreateAfterIntentWrite(
+          scope,
+          intent,
+          noDraft,
+          async () => {
+            throw unavailable;
+          },
+          create,
+        ),
+      ).rejects.toBe(unavailable);
+      expect(create).toHaveBeenCalledOnce();
+    });
   });
 
   it("overlays a restored draft onto the create response without losing server metadata", () => {
@@ -197,6 +274,9 @@ describe("document sidebar create recovery", () => {
             status: "failed",
           },
           read,
+          async () => {
+            throw Object.assign(new Error("not found"), { status: 404 });
+          },
           create,
         ),
       ).resolves.toEqual({ created, draft: null });
@@ -226,5 +306,97 @@ describe("document sidebar create recovery", () => {
 
     expect(result).toEqual({ created: "created", draft: latestDraft });
     expect(read).toHaveBeenCalledTimes(2);
+  });
+
+  describe("the draft it replays", () => {
+    const held = new Set<string>();
+    const values = new Map<string, string>();
+    const scope = {
+      accountId: "writer@example.test",
+      orgId: null,
+      documentId: "page-1",
+    };
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      held.clear();
+      values.clear();
+    });
+
+    function writeDrafts() {
+      vi.stubGlobal("window", {
+        localStorage: {
+          get length() {
+            return values.size;
+          },
+          getItem: (key: string) => values.get(key) ?? null,
+          key: (index: number) => Array.from(values.keys())[index] ?? null,
+          removeItem: (key: string) => values.delete(key),
+          setItem: (key: string, value: string) => values.set(key, value),
+        },
+      });
+      vi.stubGlobal("navigator", {
+        locks: {
+          request: async (name: string, callback: () => Promise<void>) => {
+            held.add(name);
+            await callback();
+          },
+          query: async () => ({ held: [...held].map((name) => ({ name })) }),
+        },
+      });
+      const snapshot = {
+        title: "",
+        content: "",
+        baseTitle: "",
+        baseContent: "",
+        baseUpdatedAt: null,
+        editGeneration: 1,
+      };
+      // The open tab's draft is the older one, so it is read first unless skipped.
+      const now = vi.spyOn(Date, "now").mockReturnValue(1_000);
+      writePageDraftJournal({
+        scope: { ...scope, writerId: "open-tab" },
+        snapshot: { ...snapshot, content: "Open editor's draft" },
+      });
+      now.mockReturnValue(2_000);
+      writePageDraftJournal({
+        scope: { ...scope, writerId: "closed-tab" },
+        snapshot: { ...snapshot, content: "Orphaned draft" },
+      });
+      now.mockRestore();
+    }
+
+    it("skips a draft whose editor is open in another tab", async () => {
+      writeDrafts();
+      holdPageDraftWriter("open-tab");
+      await new Promise((resolve) => setTimeout(resolve, 0));
+
+      const read = readReplayableDraft(scope);
+      expect((await read())?.snapshot.content).toBe("Orphaned draft");
+    });
+
+    it("asks again which editors are open on each read", async () => {
+      writeDrafts();
+      const read = readReplayableDraft(scope);
+      expect((await read())?.snapshot.content).toBe("Open editor's draft");
+
+      // The editor opens while the page is being created.
+      holdPageDraftWriter("open-tab");
+      await new Promise((resolve) => setTimeout(resolve, 0));
+
+      expect((await read())?.snapshot.content).toBe("Orphaned draft");
+    });
+
+    it("skips a draft whose editor opened between the lock query and the read", async () => {
+      writeDrafts();
+      const query = navigator.locks.query.bind(navigator.locks);
+      vi.spyOn(navigator.locks, "query").mockImplementationOnce(async () => {
+        const answer = await query();
+        holdPageDraftWriter("open-tab");
+        return answer;
+      });
+
+      const read = readReplayableDraft(scope);
+      expect((await read())?.snapshot.content).toBe("Orphaned draft");
+    });
   });
 });

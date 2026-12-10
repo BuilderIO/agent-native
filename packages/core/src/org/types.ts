@@ -57,6 +57,18 @@ export interface OrgInfo {
   requiredAuthProvider: RequiredAuthProvider;
   workspaceAppDefaultVisibility?: WorkspaceAppDefaultVisibility;
   /**
+   * Whether the viewer may invite members to the active org, resolved by the
+   * same policy the invitation route and action enforce. Absent from an older
+   * server, which only ever allows owners and admins.
+   */
+  canInviteMembers?: boolean;
+  /** The active org's invitation policy; absent without an active org. */
+  memberInvitations?: {
+    mode: "admins" | "members" | "org-setting";
+    onlyAdminsCanInvite: boolean;
+    invalid?: boolean;
+  };
+  /**
    * The deployment's sign-in methods. Owners and admins only; absent for
    * everyone else, which is not the same as "no methods".
    */
@@ -67,6 +79,8 @@ export interface OrgInfo {
    * fetches it on demand from `GET /_agent-native/org/a2a-secret`.
    */
   a2aSecretSet?: boolean;
+  /** Owners only; enables current-member assertions signed with the org secret. */
+  a2aMemberDelegationEnabled?: boolean;
   /**
    * Set only when the viewer has no active organization. True on a
    * single-tenant self-hosted deployment, where that viewer manages the
@@ -86,6 +100,13 @@ export interface OrgMember {
   joinedAt: number;
   name?: string | null;
   image?: string | null;
+}
+
+/** A member removed with `deactivate`; they hold no membership. */
+export interface OrgDeactivatedMember {
+  email: string;
+  role: "admin" | "member";
+  deactivatedAt: number;
 }
 
 export interface OrgPendingInvitation {

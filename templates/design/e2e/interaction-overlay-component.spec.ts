@@ -50,10 +50,8 @@ async function setFillColor(page: Page, layerName: string, hex: string) {
     .first();
   let swatch = fill.getByRole("button", { name: "Open color picker" });
   if ((await swatch.count()) === 0) {
-    await fill
-      .locator("[data-inspector-action-rail]")
-      .getByRole("button", { name: "Add fill" })
-      .click();
+    // oracle-change: the inspector has no action rail now; the Add fill button sits in the section header and empty state.
+    await fill.getByRole("button", { name: "Add fill" }).last().click();
     swatch = fill.getByRole("button", { name: "Open color picker" });
   }
   await swatch.click();
@@ -120,7 +118,6 @@ function expectNear(actual: Point, expected: Point, label: string) {
   ).toBeLessThanOrEqual(1.5);
 }
 
-// oracle: none — only the toolbar tool selection changed in this test; its own claim is unmeasured against Figma.
 test("draws an overlaid play triangle, fills both, and converts the grouped layers to a component", async ({
   app,
 }) => {
@@ -133,9 +130,10 @@ test("draws an overlaid play triangle, fills both, and converts the grouped laye
 
   const ellipseFrom = await snappedPagePoint(app, { x: 70, y: 210 });
   const ellipseTo = await snappedPagePoint(app, { x: 150, y: 290 });
+  // oracle-change: shapes live in the Frame group's options menu now; there is no separate Shapes group.
   await page
     .locator("[data-design-bottom-toolbar]")
-    .getByRole("button", { name: "Shapes options" })
+    .getByRole("button", { name: "Frame options" })
     .click();
   await page.getByRole("menuitem", { name: "Ellipse" }).click();
   await page.mouse.move(ellipseFrom.page.x, ellipseFrom.page.y);
@@ -191,7 +189,7 @@ test("draws an overlaid play triangle, fills both, and converts the grouped laye
 
   await page.keyboard.press("ControlOrMeta+Alt+k");
   await expect(
-    page.getByRole("dialog", { name: "Type a command or ask AI..." }),
+    page.getByRole("dialog", { name: "Search commands" }),
   ).toHaveCount(0);
   await expect
     .poll(
@@ -209,8 +207,8 @@ test("draws an overlaid play triangle, fills both, and converts the grouped laye
   );
   expect(
     after.get(groupId)?.parent,
-    "drawn on the screen body, where the shapes were",
-  ).toBe([...after.values()].find((node) => node.tag === "body")!.id);
+    "drawn inside main, the authored container under the shapes",
+  ).toBe("main");
   expect(await savedFills(app, id, ellipseId, vectorId)).toEqual({
     ellipse: "rgb(37, 99, 235)",
     vector: "rgb(255, 255, 255)",

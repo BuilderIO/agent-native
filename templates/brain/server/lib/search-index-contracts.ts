@@ -1,4 +1,91 @@
+import { z } from "zod";
+
 export const BRAIN_SEARCH_INDEX_VERSION = "1";
+
+const passageQuarantineSchema = z.object({
+  version: z.literal(1),
+  withheldPassages: z.number().int().positive().nullable(),
+});
+
+export function parseCaptureMetadata(
+  raw: string | null,
+): Record<string, unknown> | null {
+  if (raw === null) return null;
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return parsed !== null &&
+      typeof parsed === "object" &&
+      !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : null;
+  } catch {
+    // coercion-ok: null is unreadable metadata; callers surface unknown completeness, never zero.
+    return null;
+  }
+}
+
+/** `undefined`: no receipt; `null`: a receipt whose count is unknown. */
+export function readWithheldPassages(
+  metadata: Record<string, unknown>,
+): number | null | undefined {
+  const value =
+    metadata.passageQuarantine !== undefined
+      ? metadata.passageQuarantine
+      : metadata.zoomPassageQuarantine;
+  if (value === undefined) return undefined;
+  const receipt = passageQuarantineSchema.safeParse(value);
+  return receipt.success ? receipt.data.withheldPassages : null;
+}
+
+const OMISSION_MARKER_LINE = /(?:^|\n)[ \t]*\[…\][ \t]*(?:\r?\n|$)/;
+
+export function withOmissionReceipt(
+  metadataJson: string | null,
+  content: string | null | undefined,
+  kind: string,
+): string | null {
+  if (kind !== "transcript" || !content || !OMISSION_MARKER_LINE.test(content))
+    return metadataJson;
+  const metadata = parseCaptureMetadata(metadataJson);
+  if (metadata === null || readWithheldPassages(metadata) !== undefined)
+    return metadataJson;
+  return JSON.stringify({
+    ...metadata,
+    passageQuarantine: { version: 1, withheldPassages: null },
+  });
+}
+
+export function withheldPassageCount(
+  metadata: Record<string, unknown> | null,
+  provider: string,
+  kind: string,
+): number | null {
+  if (provider !== "zoom" && kind !== "transcript") return 0;
+  if (metadata === null) return null;
+  const withheld = readWithheldPassages(metadata);
+  return withheld === undefined ? 0 : withheld;
+}
+
+export function publicCaptureMetadata(
+  metadata: Record<string, unknown> | null,
+): Record<string, unknown> {
+  if (metadata === null) return {};
+  const withheld = readWithheldPassages(metadata);
+  if (withheld === undefined) return metadata;
+  return {
+    passageQuarantine: { version: 1, withheldPassages: withheld },
+  };
+}
+
+export function publicCaptureExternalId(
+  externalId: string | null,
+  metadata: Record<string, unknown> | null,
+  kind: string,
+): string | null {
+  if (metadata === null) return kind === "transcript" ? null : externalId;
+  return readWithheldPassages(metadata) === undefined ? externalId : null;
+}
+
 export const BRAIN_SENSITIVITY_POLICY_VERSION = "2";
 
 export const BRAIN_SENSITIVITY_CATEGORIES = [

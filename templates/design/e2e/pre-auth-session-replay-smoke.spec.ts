@@ -103,16 +103,11 @@ function watchPage(page: Page, baseURL: string) {
       requestFailures.push(`${pathname} ${errorText}`);
     }
   });
-  return {
-    consoleErrors,
-    failedResponses,
-    requestFailures,
-  };
+  return { consoleErrors, failedResponses, requestFailures };
 }
 
 // Coverage is limited to payload privacy and auth continuity.
-// fixme: needs a different environment
-test.fixme("pre-auth recording stays anonymous through signup and masks abandonment", async ({
+test("pre-auth recording stays anonymous through signup and masks abandonment", async ({
   browser,
 }, testInfo) => {
   // The isolated auth setup is a payload-test precondition.
@@ -179,12 +174,14 @@ test.fixme("pre-auth recording stays anonymous through signup and masks abandonm
 
     const signupPayloadCount = payloads.length;
     await page.locator("#signup-form button[type='submit']").click();
-    // Design's development config disables first-run onboarding; this smoke
-    // proves the authenticated session starts separately, not the production setup UI.
-    const signedInUserButton = page
-      .getByRole("button")
-      .filter({ hasText: email });
-    await expect(signedInUserButton).toBeVisible({ timeout: 60_000 });
+    await expect(page).toHaveURL(new URL("/home", baseURL).href, {
+      timeout: 60_000,
+    });
+    const sessionResponse = await context.request.get(
+      new URL("/_agent-native/auth/session", baseURL).href,
+    );
+    await expect(sessionResponse).toBeOK();
+    expect(await sessionResponse.json()).toMatchObject({ email });
     const screenshotPath = path.resolve(
       import.meta.dirname,
       "../../../.tmp/pre-auth-session-replay/design-signed-in-after-signup.png",
@@ -193,9 +190,10 @@ test.fixme("pre-auth recording stays anonymous through signup and masks abandonm
     await page.screenshot({
       path: screenshotPath,
       fullPage: true,
+      caret: "initial",
     });
 
-    await signedInUserButton.click();
+    await page.keyboard.press("Tab");
     await expect
       .poll(() =>
         payloads

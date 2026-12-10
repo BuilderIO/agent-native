@@ -6,8 +6,10 @@ import { fileURLToPath } from "node:url";
 
 import {
   assertDocContract,
+  captureDeployReadyBaseline,
   containerReachableDatabaseUrl,
   databaseUrlFor,
+  diagnosticStageName,
   DEPLOY_DATABASE_NAME_PATTERN,
   DEPLOY_DOC_CONTRACTS,
   DEPLOY_GUIDE_PATHS,
@@ -22,8 +24,11 @@ import {
   findFileUrls,
   isVercelEnvVarAbsent,
   missingDocCommands,
+  observeDeployMarkerResponse,
   PRESET_SHAPES,
   redactSecrets,
+  routeFailureEvidenceSummary,
+  schedulerCheckIsAfter,
   secretsInUrl,
   selectReapable,
   vendorDockerfile,
@@ -232,6 +237,110 @@ describe("reused host projects", () => {
   it("refuses a tag it has no project for, so a dispatch cannot start a new one", () => {
     assert.throws(() => deployProjectSlot("npm", "beta"), /not "beta"/);
     assert.throws(() => deployProjectSlot("npm", "local"), /not "local"/);
+  });
+});
+
+describe("scheduled wake observation", () => {
+  it("requires a scheduler check newer than the deployed app", () => {
+    const deployedAt = 1_791_933_600_000;
+    assert.equal(schedulerCheckIsAfter(null, deployedAt), false);
+    assert.equal(schedulerCheckIsAfter("1791933599999", deployedAt), false);
+    assert.equal(schedulerCheckIsAfter("1791933600001", deployedAt), true);
+  });
+
+  it("fails loudly if the scheduler timestamp is unreadable", () => {
+    assert.throws(
+      () => schedulerCheckIsAfter("not-a-timestamp", 0),
+      /invalid check timestamp/,
+    );
+  });
+});
+
+describe("route failure diagnostics", () => {
+  it("summarizes allowlisted error metadata without logging the raw detail", () => {
+    const summary = routeFailureEvidenceSummary(
+      JSON.stringify({
+        stage: "route_threw",
+        detail: "failure=private provider response",
+        evidence: {
+          format: "route_failure_v1",
+          errorName: "OwnerEngineError",
+          errorCode: "provider_unavailable",
+          httpStatus: "503",
+          causeName: "TimeoutError",
+        },
+      }),
+    );
+    assert.equal(
+      summary,
+      "routeFailure=errorName=OwnerEngineError errorCode=provider_unavailable httpStatus=503 causeName=TimeoutError",
+    );
+    assert.doesNotMatch(summary ?? "", /private provider response/);
+  });
+
+  it("ignores non-route diagnostics and malformed values", () => {
+    assert.equal(
+      routeFailureEvidenceSummary(
+        JSON.stringify({ stage: "worker_setup_step", detail: "apikey_start" }),
+      ),
+      null,
+    );
+    assert.equal(
+      routeFailureEvidenceSummary("not json"),
+      "routeFailure=unreadable",
+    );
+  });
+
+  it("returns only a safe stage name from run diagnostics", () => {
+    assert.equal(
+      diagnosticStageName(
+        JSON.stringify({ stage: "route_threw", detail: "provider response" }),
+      ),
+      "route_threw",
+    );
+    assert.equal(
+      diagnosticStageName(
+        JSON.stringify({
+          stage: "worker_setup_step",
+          detail: "private provider response",
+        }),
+      ),
+      "worker_setup_step",
+    );
+    assert.equal(diagnosticStageName("not json"), "unavailable");
+  });
+});
+
+describe("deploy marker observation", () => {
+  it("counts only consecutive new-deploy marker responses", () => {
+    const first = observeDeployMarkerResponse({ consecutiveHits: 0 }, true);
+    const second = observeDeployMarkerResponse(first, true);
+    const reset = observeDeployMarkerResponse(second, false);
+    const afterReset = observeDeployMarkerResponse(reset, true);
+
+    assert.deepEqual(first, { consecutiveHits: 1 });
+    assert.deepEqual(second, { consecutiveHits: 2 });
+    assert.deepEqual(reset, { consecutiveHits: 0 });
+    assert.equal(afterReset.consecutiveHits, 1);
+  });
+
+  it("captures the scheduler baseline after deploy readiness", async () => {
+    const steps: string[] = [];
+    const deployedAt = await captureDeployReadyBaseline(
+      async () => {
+        steps.push("marker-settled");
+      },
+      async () => {
+        steps.push("ready");
+      },
+      () => {
+        steps.push("baseline");
+        return 400;
+      },
+    );
+
+    assert.deepEqual(steps, ["marker-settled", "ready", "baseline"]);
+    assert.equal(deployedAt, 400);
   });
 });
 

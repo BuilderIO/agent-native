@@ -289,11 +289,12 @@ export default defineAction({
       .where(eq(schema.designLocalhostConnections.id, id))
       .limit(1);
 
-    // Older CLI versions used a non-user-scoped connection ID. Reuse that
-    // credential only when this owner/org has one unambiguous row for the
-    // exact app URL and root; otherwise a new row could mint a token that an
-    // already-running bridge does not have.
-    if (!args.id && !existing[0] && rootPath) {
+    // Older CLI versions used a non-user-scoped connection ID, and a browser
+    // reconnect names only the app URL. Reuse a credential only when this
+    // owner/org has one unambiguous row for the exact app URL (and root, when
+    // given); otherwise a new row could mint a token that an already-running
+    // bridge does not have.
+    if (!args.id && !existing[0]) {
       const priorConnections = await db
         .select({
           id: schema.designLocalhostConnections.id,
@@ -310,7 +311,9 @@ export default defineAction({
           and(
             ownerOrgScope,
             eq(schema.designLocalhostConnections.devServerUrl, devServerUrl),
-            eq(schema.designLocalhostConnections.rootPath, rootPath),
+            ...(rootPath
+              ? [eq(schema.designLocalhostConnections.rootPath, rootPath)]
+              : []),
             ...(requestedBridgeUrl
               ? [
                   eq(
@@ -323,8 +326,9 @@ export default defineAction({
         )
         .limit(2);
       if (priorConnections.length > 1) {
-        throw new Error(
-          "Multiple existing localhost connections match this app. Pass the connection ID to choose which bridge to reuse.",
+        fail(
+          "Multiple existing localhost connections match this app. If authenticated, use list-localhost-connections to identify the intended bridge, then retry open-visual-edit with its connectionId. If signed-out, obtain the ID from trusted bridge setup.",
+          { errorCode: "localhost_bridge_ambiguous", statusCode: 409 },
         );
       }
       const prior = priorConnections[0];
@@ -337,6 +341,7 @@ export default defineAction({
         existing = [prior];
       }
     }
+    routeManifest.rootPath ??= existing[0]?.rootPath ?? undefined;
 
     if (
       existing[0] &&

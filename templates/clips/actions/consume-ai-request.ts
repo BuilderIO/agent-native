@@ -10,6 +10,11 @@ import { z } from "zod";
 import { CLIPS_AI_REQUEST_KINDS } from "../shared/ai-request-status.js";
 
 export default defineAction({
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: true,
+    openWorldHint: false,
+  },
   description:
     "Remove a queued Clips AI request only when its kind and timestamp still match.",
   schema: z.object({
@@ -17,6 +22,7 @@ export default defineAction({
     kind: z.enum(CLIPS_AI_REQUEST_KINDS).describe("Queued request kind"),
     requestedAt: z.string().datetime(),
   }),
+  mcpTool: false,
   run: async ({ recordingId, kind, requestedAt }) => {
     await assertAccess("recording", recordingId, "editor");
     const requestKey = `clips-ai-request-${recordingId}`;

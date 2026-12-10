@@ -8,8 +8,9 @@ import type * as Y from "yjs";
 import type { ElementInfo } from "@/components/design/types";
 
 import type { DesignDataOperation } from "./data-operations";
+import { undoRedoOrderKind, type UndoRedoOrderKind } from "./editor-state";
+import { frameGeometryEquals } from "./geometry-persistence";
 import { captureHistorySelectionSources } from "./history-identity";
-import { selectionHistorySnapshotsEqual } from "./selection-state";
 
 export const MAX_DESIGN_UNDO_STACK = 50;
 
@@ -29,6 +30,26 @@ export function captureYjsUndoStackTop(
 ): YjsUndoStackTop {
   const stack = undoManager?.undoStack;
   return stack?.[stack.length - 1];
+}
+
+export function captureYjsUndoHistoryUpdate<T>(
+  undoManager: Y.UndoManager | null | undefined,
+  run: () => T,
+): { result: T; recorded: boolean } {
+  if (!undoManager) return { result: run(), recorded: false };
+
+  let recorded = false;
+  const markRecorded = () => {
+    recorded = true;
+  };
+  undoManager.on("stack-item-added", markRecorded);
+  undoManager.on("stack-item-updated", markRecorded);
+  try {
+    return { result: run(), recorded };
+  } finally {
+    undoManager.off("stack-item-added", markRecorded);
+    undoManager.off("stack-item-updated", markRecorded);
+  }
 }
 
 export function stampYjsUndoSelection(
@@ -54,12 +75,13 @@ export const YJS_REDO_SELECTION_META_KEY = "design-editor-selection-after";
 
 export function stampYjsUndoSelectionAfter(
   undoManager: Y.UndoManager | null | undefined,
-  previousTop: YjsUndoStackTop,
+  recorded: boolean,
   snapshot: YjsUndoSelectionSnapshot,
 ): void {
+  if (!recorded) return;
   const stack = undoManager?.undoStack;
   const top = stack?.[stack.length - 1];
-  if (!top || top === previousTop) return;
+  if (!top) return;
   top.meta.set(YJS_REDO_SELECTION_META_KEY, snapshot);
 }
 
@@ -191,11 +213,6 @@ export function remapFileCreationHistoryEntryIds(
         }
       : {}),
   };
-}
-
-export interface SelectionHistoryEntry {
-  before: GeometryHistorySelection;
-  after: GeometryHistorySelection;
 }
 
 export interface FileCreationHistoryEntry {
@@ -370,73 +387,6 @@ export function remapFileDeletionHistoryEntryIds(
   };
 }
 
-export function remapSelectionHistoryStackIds(
-  stack: readonly SelectionHistoryEntry[],
-  idMap: ReadonlyMap<string, string>,
-): SelectionHistoryEntry[] {
-  if (idMap.size === 0) return [...stack];
-  const remapSelection = (
-    selection: GeometryHistorySelection,
-  ): GeometryHistorySelection => {
-    const remapId = (fileId: string) => idMap.get(fileId) ?? fileId;
-    return {
-      overviewSelectedScreenIds:
-        selection.overviewSelectedScreenIds.map(remapId),
-      ...(selection.explicitOverviewScreenIds !== undefined
-        ? {
-            explicitOverviewScreenIds:
-              selection.explicitOverviewScreenIds.map(remapId),
-          }
-        : {}),
-      selectedLayerIds: selection.selectedLayerIds.map(remapId),
-      activeFileId: selection.activeFileId
-        ? remapId(selection.activeFileId)
-        : selection.activeFileId,
-    };
-  };
-  return stack.map((entry) => ({
-    before: remapSelection(entry.before),
-    after: remapSelection(entry.after),
-  }));
-}
-
-export function pruneSelectionHistoryStackIds(
-  stack: readonly SelectionHistoryEntry[],
-  deletedIds: ReadonlySet<string>,
-): SelectionHistoryEntry[] {
-  if (deletedIds.size === 0) return [...stack];
-  const pruneSelection = (
-    selection: GeometryHistorySelection,
-  ): GeometryHistorySelection => {
-    const activeFileDeleted =
-      !!selection.activeFileId && deletedIds.has(selection.activeFileId);
-    return {
-      overviewSelectedScreenIds: selection.overviewSelectedScreenIds.filter(
-        (fileId) => !deletedIds.has(fileId),
-      ),
-      ...(selection.explicitOverviewScreenIds !== undefined
-        ? {
-            explicitOverviewScreenIds:
-              selection.explicitOverviewScreenIds.filter(
-                (fileId) => !deletedIds.has(fileId),
-              ),
-          }
-        : {}),
-      selectedLayerIds: activeFileDeleted
-        ? []
-        : selection.selectedLayerIds.filter((id) => !deletedIds.has(id)),
-      activeFileId: activeFileDeleted ? null : selection.activeFileId,
-    };
-  };
-  return stack.flatMap((entry) => {
-    const before = pruneSelection(entry.before);
-    const after = pruneSelection(entry.after);
-    return selectionHistorySnapshotsEqual(before, after)
-      ? []
-      : [{ before, after }];
-  });
-}
-
 export function pruneFileCreationHistoryStack(
   stack: FileCreationHistoryEntry[],
   deletedFilenames: Set<string>,
@@ -555,9 +505,10 @@ export function applyGeometryHistoryDiff(
 ): CanvasFrameGeometryById {
   const from = direction === "undo" ? entry.after : entry.before;
   const to = direction === "undo" ? entry.before : entry.after;
-  const touchedIds = new Set([...Object.keys(from), ...Object.keys(to)]);
+  const frameIds = new Set([...Object.keys(from), ...Object.keys(to)]);
   const next = { ...currentGeometry };
-  for (const frameId of touchedIds) {
+  for (const frameId of frameIds) {
+    if (frameGeometryEquals(from[frameId], to[frameId])) continue;
     const target = to[frameId];
     if (target) {
       next[frameId] = target;
@@ -568,16 +519,16 @@ export function applyGeometryHistoryDiff(
   return next;
 }
 
-export function removeRecentUndoRedoOrderKinds<T extends string>(
+export function removeRecentUndoRedoOrderKinds<T extends UndoRedoOrderKind>(
   order: T[],
-  kind: T,
+  kind: string,
   count: number,
 ): T[] {
   if (count <= 0) return order;
   const next = [...order];
   let remaining = count;
   for (let index = next.length - 1; index >= 0 && remaining > 0; index -= 1) {
-    if (next[index] !== kind) continue;
+    if (undoRedoOrderKind(next[index]) !== kind) continue;
     next.splice(index, 1);
     remaining -= 1;
   }
@@ -594,6 +545,7 @@ export interface ContentHistoryChange {
   };
   isCheckpoint?: boolean;
   selectionBefore?: YjsUndoSelectionSnapshot;
+  selectionAfter?: YjsUndoSelectionSnapshot;
 }
 
 export interface ContentHistoryGroup {
@@ -616,6 +568,26 @@ export function captureContentUndoStackTop(
   return stack[stack.length - 1];
 }
 
+export function stampLocalContentHistorySelectionAfter(
+  stack: ContentHistoryChange[],
+  previousTop: ContentHistoryChange | undefined,
+  snapshot: YjsUndoSelectionSnapshot,
+): void {
+  const top = stack[stack.length - 1];
+  if (!top || top === previousTop) return;
+  top.selectionAfter = snapshot;
+}
+
+export function stampLocalContentHistorySelectionBefore(
+  stack: ContentHistoryChange[],
+  previousTop: ContentHistoryChange | undefined,
+  snapshot: YjsUndoSelectionSnapshot,
+): void {
+  const top = stack[stack.length - 1];
+  if (!top || top === previousTop || top.selectionBefore) return;
+  top.selectionBefore = snapshot;
+}
+
 export function stampContentHistorySelectionAfter(
   stack: readonly ContentHistoryEntry[],
   afterMap: ContentHistorySelectionAfterMap,
@@ -624,12 +596,20 @@ export function stampContentHistorySelectionAfter(
 ): void {
   const top = stack[stack.length - 1];
   if (!top || top === previousTop) return;
+  stampContentHistorySelectionAfterEntry(afterMap, top, after);
+}
+
+export function stampContentHistorySelectionAfterEntry(
+  afterMap: ContentHistorySelectionAfterMap,
+  entry: ContentHistoryEntry,
+  after: GeometryHistorySelection,
+): void {
   afterMap.set(
-    top,
+    entry,
     captureHistorySelectionSources(after, {
       ...after.sourceContentByFileId,
       ...Object.fromEntries(
-        getContentHistoryChanges(top).map((change) => [
+        getContentHistoryChanges(entry).map((change) => [
           change.fileId,
           change.after,
         ]),
@@ -650,6 +630,12 @@ export interface PendingTextCreationFinalization {
   historyHandled: boolean;
   confirm: () => void;
 }
+
+export const NOT_A_TEXT_CREATION: PendingTextCreationFinalization = {
+  isCreationCommit: false,
+  historyHandled: false,
+  confirm: () => {},
+};
 
 export function finalizeTextCreationHistory(
   stack: readonly ContentHistoryEntry[],
@@ -738,10 +724,9 @@ export function partitionContentHistoryEntry(
   return { available, remainder };
 }
 
-export function restoreFileContentHistoryOrderToken<T extends string>(
-  order: T[],
-  remainderExists: boolean,
-): void {
+export function restoreFileContentHistoryOrderToken<
+  T extends string | UndoRedoOrderKind,
+>(order: T[], remainderExists: boolean): void {
   if (remainderExists) order.push("file-content" as T);
 }
 
@@ -775,7 +760,10 @@ export function mergeLocalContentHistoryFallback(
     !last.isCheckpoint &&
     !change.isCheckpoint
   ) {
-    return [...stack.slice(0, -1), { ...last, after: change.after }];
+    const merged = { ...last, after: change.after };
+    if (change.selectionAfter === undefined) delete merged.selectionAfter;
+    else merged.selectionAfter = change.selectionAfter;
+    return [...stack.slice(0, -1), merged];
   }
   return [...stack.slice(-(MAX_DESIGN_UNDO_STACK - 1)), change];
 }
@@ -788,7 +776,9 @@ export interface ContentHistoryReservation {
   cancel: () => void;
 }
 
-export function reserveLinkedComponentContentHistory<T extends string>(args: {
+export function reserveLinkedComponentContentHistory<
+  T extends string | UndoRedoOrderKind,
+>(args: {
   stack: RefObject<ContentHistoryEntry[]>;
   selections: RefObject<(GeometryHistorySelection | undefined)[]>;
   order: RefObject<T[]>;

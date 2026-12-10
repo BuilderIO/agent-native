@@ -173,7 +173,7 @@ Auto-mounted on every app. Speaks the standard MCP handshake (`initialize` → `
 
 </Endpoint>
 
-Wenn eine Aktion `mcpApp` deklariert, kündigt der Server auch die offizielle MCP-Apps-Erweiterung (`io.modelcontextprotocol/ui`) an und unterstützt `resources/list`, `resources/templates/list` und `resources/read` für die App-Ressource. Hosts, die MCP-Apps rendern, können UI inline anzeigen; Hosts, die dies nicht tun, können das Tool trotzdem aufrufen und den Deep-Link-Fallback verwenden. Produkt-UIs sollten `embedApp()` verwenden, damit die Inline-Oberfläche die echte React-App-Route oder eine fokussierte Route ist, die eine gemeinsam genutzte React-Komponente wie ein Analytics-Diagramm rendert, und nicht eine separate einfache HTML-Implementierung. Der Server gibt sowohl standardmäßige MCP Apps-Metadaten als auch ChatGPT Apps SDK-Kompatibilitätsmetadaten aus, sodass App-fähige Hosts dieselbe `ui://`-Ressource finden können. Die aktuelle offizielle Erweiterungsmatrix umfasst Claude, Claude Desktop, VS Code GitHub Copilot, Goose, Postman, MCPJam, ChatGPT und Cursor; Die Hostunterstützung variiert je nach Version und Plan. Verwenden Sie daher [External Agents MCP Apps notes](/docs/external-agents#mcp-apps-compatibility) für die benutzerorientierte Anleitung.
+Wenn eine Aktion `mcpApp` deklariert, kündigt der Server auch die offizielle MCP-Apps-Erweiterung (`io.modelcontextprotocol/ui`) an und unterstützt `resources/list`, `resources/templates/list` und `resources/read` für die App-Ressource. Hosts, die MCP-Apps rendern, können UI inline anzeigen; Hosts, die dies nicht tun, können das Tool trotzdem aufrufen und den Deep-Link-Fallback verwenden. Produkt-UIs sollten `embedApp()` verwenden, damit die Inline-Oberfläche die echte React-App-Route oder eine fokussierte Route ist, die eine gemeinsam genutzte React-Komponente wie ein Analytics-Diagramm rendert, und nicht eine separate einfache HTML-Implementierung. Der Server gibt sowohl standardmäßige MCP Apps-Metadaten als auch ChatGPT Apps SDK-Kompatibilitätsmetadaten aus, sodass App-fähige Hosts dieselbe `ui://`-Ressource finden können. Siehe [MCP Apps](/docs/mcp-apps#client-support) für unterstützte Hosts und Clients mit Link-Fallback.
 
 ### MCP App-Einbettungsbrücke {#mcp-app-embed-bridge}
 
@@ -244,6 +244,13 @@ nicht, dass die dauerhafte Aufgabe fehlgeschlagen ist. Wiederholen Sie
 `taskHandle`, wenn vorhanden. Ältere Ergebnisse ohne Handle müssen dasselbe `app`
 und dieselbe `taskId` wiederverwenden. Reichen Sie zur Wiederherstellung niemals erneut `ask_app` ein, da dies Arbeit duplizieren kann.
 Dauerhafte Authentifizierungs-, Nicht-gefunden- und Protokollfehler bleiben Fehler.
+
+Ein `taskHandle` läuft eine Stunde nach der Rückgabe durch `ask_app` ab.
+Wenn `ask_app_status` ein Handle als ungültig oder abgelaufen ablehnt, fragen
+Sie dieselbe Aufgabe weiter mit dem `app` und der `taskId` aus dem
+`ask_app`-Ergebnis und ohne `taskHandle` ab; das steht auch in der
+Fehlermeldung. Ohne das Handle findet der Statusabruf die App erneut über die
+Discovery, daher funktioniert das nur, solange die App noch auffindbar ist.
 
 ## Authentifizierung {#authentication}
 

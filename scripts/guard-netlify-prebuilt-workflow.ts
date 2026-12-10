@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 import { parse } from "yaml";
 
@@ -11,6 +11,7 @@ const chatNetlifyPath = "templates/chat/netlify.toml";
 const productionPath = ".github/workflows/deploy-production-sites-prebuilt.yml";
 const betaPath = ".github/workflows/deploy-beta-sites-prebuilt.yml";
 const pullRequestPath = ".github/workflows/deploy-netlify-pr-previews.yml";
+const previewSweepPath = ".github/workflows/sweep-netlify-pr-previews.yml";
 const docsProductionPath = ".github/workflows/deploy-docs-production.yml";
 const manageProductionPath = ".github/workflows/manage-production-sites.yml";
 const promotePath = ".github/workflows/promote-netlify-deploy.yml";
@@ -26,7 +27,7 @@ export const PRODUCTION_MAPPED_SITE_GROUP =
 export const PRODUCTION_FLEET_CHILD_GROUP =
   "agent-native-production-fleet-child-${{ matrix.site }}";
 export const PUBLISHED_CACHE_PURGE_CONDITION =
-  "(inputs.target == 'production' || inputs.target == 'beta') && inputs.deploy && inputs.deploy_mode == 'production' && (inputs.target != 'beta' || steps.beta_freshness.outputs.current == 'true') && success()";
+  "(inputs.target == 'production' || inputs.target == 'beta') && inputs.deploy && steps.deploy.outputs.deploy_id != '' && inputs.deploy_mode == 'production' && (inputs.target != 'beta' || steps.beta_freshness.outputs.current == 'true') && success()";
 
 const reusable = readFileSync(reusablePath, "utf8");
 const clipsNetlify = readFileSync(clipsNetlifyPath, "utf8");
@@ -38,6 +39,9 @@ const pullRequest = readFileSync(pullRequestPath, "utf8");
 const docsProduction = readFileSync(docsProductionPath, "utf8");
 const manageProduction = readFileSync(manageProductionPath, "utf8");
 const promote = readFileSync(promotePath, "utf8");
+const previewSweep = existsSync(previewSweepPath)
+  ? readFileSync(previewSweepPath, "utf8")
+  : "";
 
 const issues: string[] = [];
 const parsedWorkflows = new Map<string, Record<string, unknown>>();
@@ -76,7 +80,8 @@ const callOptions = (script: string, call: string): string => {
 export function validateReusableWorkflowConcurrency(
   workflow: Record<string, unknown>,
 ): string[] {
-  const group = asRecord(workflow.concurrency)?.group;
+  const concurrency = asRecord(workflow.concurrency);
+  const group = concurrency?.group;
   if (
     typeof group !== "string" ||
     !group.includes("inputs.caller") ||
@@ -91,10 +96,12 @@ export function validateReusableWorkflowConcurrency(
     !group.includes("inputs.site == 'chat'") ||
     !group.includes("!inputs.deploy") ||
     !group.includes("inputs.deploy_mode != 'production'") ||
-    !group.includes("github.event_name")
+    !group.includes("github.event_name") ||
+    concurrency?.["cancel-in-progress"] !== false ||
+    concurrency?.queue !== "max"
   ) {
     return [
-      "reusable Netlify workflow must serialize beta publishers per site and isolate direct beta dispatches",
+      "reusable Netlify workflow must queue all site publishers and isolate direct beta dispatches",
     ];
   }
   return [];
@@ -231,9 +238,97 @@ export function validateProductionSiteConcurrency(workflows: {
         `${path} ${jobName} job concurrency.cancel-in-progress must be false`,
       );
     }
+    if (concurrency?.queue !== "max") {
+      issues.push(`${path} ${jobName} job concurrency.queue must be max`);
+    }
   }
 
   return issues;
+}
+
+function validateCleanupPreflight(
+  jobs: Record<string, unknown> | null,
+): string[] {
+  const preflight = asRecord(jobs?.["cleanup-preflight"]);
+  const preflightPermissions = asRecord(preflight?.permissions);
+  const preflightSteps = Array.isArray(preflight?.steps)
+    ? preflight.steps.map(asRecord)
+    : [];
+  const checkStep = preflightSteps.find((step) => step?.id === "check");
+  const checkScript = String(asRecord(checkStep?.with)?.script ?? "");
+  const cleanup = asRecord(jobs?.cleanup);
+  const cleanupIf = String(cleanup?.if ?? "");
+  const eligibleSitesMatch = /const eligibleSites = (\[[^\]]+\]);/.exec(
+    checkScript,
+  );
+  let eligibleSitesJson = "";
+  try {
+    eligibleSitesJson = JSON.stringify(
+      JSON.parse(eligibleSitesMatch?.[1] ?? "null"),
+    );
+  } catch {
+    eligibleSitesJson = "";
+  }
+  const issues: string[] = [];
+  if (
+    !preflight ||
+    preflight["runs-on"] !== "ubuntu-latest" ||
+    !String(preflight.if ?? "").includes("github.event.action == 'closed'") ||
+    !String(preflight.if ?? "").includes(
+      "github.event.pull_request.head.repo.full_name == github.repository",
+    ) ||
+    preflightPermissions?.actions !== "read" ||
+    preflightPermissions.deployments !== "read" ||
+    preflightPermissions.issues !== "read" ||
+    Object.keys(preflightPermissions).some(
+      (permission) =>
+        !["actions", "deployments", "issues"].includes(permission),
+    ) ||
+    asRecord(preflight.outputs)?.has_preview !==
+      "${{ steps.check.outputs.has_preview }}" ||
+    eligibleSitesJson !== JSON.stringify(previewEligibleSiteNames()) ||
+    !checkScript.includes("github.rest.repos.listDeployments") ||
+    !checkScript.includes("github.rest.issues.listComments") ||
+    !checkScript.includes("github.rest.actions.listWorkflowRuns") ||
+    !checkScript.includes("created: `>=${recentSince}`")
+  ) {
+    issues.push(
+      `${pullRequestPath} cleanup-preflight must run with read-only permissions and check deployments, comments, and active preview runs for every eligible site`,
+    );
+  }
+  if (
+    !Array.isArray(cleanup?.needs) ||
+    !cleanup.needs.includes("cleanup-preflight") ||
+    !cleanupIf.includes("!cancelled()") ||
+    !cleanupIf.includes("needs.cleanup-preflight.result != 'cancelled'") ||
+    !cleanupIf.includes("needs.cleanup-preflight.result != 'success'") ||
+    !cleanupIf.includes("needs.cleanup-preflight.outputs.has_preview == 'true'")
+  ) {
+    issues.push(
+      `${pullRequestPath} cleanup must depend on cleanup-preflight and fail open when preflight does not report has_preview == false`,
+    );
+  }
+  return issues;
+}
+
+export function validateNetlifyPrPreviewSweep(
+  workflow: Record<string, unknown> | undefined,
+): string[] {
+  const triggers = asRecord(workflow?.on);
+  const steps =
+    (asRecord(asRecord(workflow?.jobs)?.sweep)?.steps as
+      | Array<Record<string, unknown>>
+      | undefined) ?? [];
+  const sweeps = steps.some((step) =>
+    String(step.run ?? "").includes(
+      "scripts/cleanup-netlify-pr-previews.ts --sweep-closed",
+    ),
+  );
+  return Array.isArray(triggers?.schedule) && sweeps
+    ? []
+    : [
+        `${previewSweepPath} must sweep closed PRs' previews on a schedule: a pull_request close event never starts for a conflicted PR`,
+      ];
 }
 
 export function validateNetlifyPrPreviewWorkflow(
@@ -245,8 +340,8 @@ export function validateNetlifyPrPreviewWorkflow(
   const jobs = asRecord(workflow.jobs);
   const issueComment = asRecord(triggers?.issue_comment);
   const issueCommentTypes = issueComment?.types;
-  const pullRequestTarget = asRecord(triggers?.pull_request_target);
-  const pullRequestTargetTypes = pullRequestTarget?.types;
+  const pullRequestClosed = asRecord(triggers?.pull_request);
+  const pullRequestClosedTypes = pullRequestClosed?.types;
   const authorize = asRecord(jobs?.authorize);
   const authorizeSteps =
     (authorize?.steps as Array<Record<string, unknown>> | undefined) ?? [];
@@ -280,7 +375,7 @@ export function validateNetlifyPrPreviewWorkflow(
   const previewSiteConcurrency = previewEligibleSiteNames()
     .map(
       (site) =>
-        `github.event.comment.body == '/preview ${site}' && 'authorized-${site}'`,
+        `contains(fromJSON('${JSON.stringify([`/preview ${site}`, `/preview ${site}\n`, `/preview ${site}\r\n`])}'), github.event.comment.body) && 'authorized-${site}'`,
     )
     .join(" || ");
   const expectedPreviewConcurrencyExpression = `( github.event.comment.author_association == 'OWNER' || github.event.comment.author_association == 'MEMBER' ) && github.event.comment.user.type == 'User' && ( ${previewSiteConcurrency} || format('unrecognized-{0}', github.run_id) ) || format('ignored-{0}', github.run_id)`;
@@ -331,14 +426,13 @@ export function validateNetlifyPrPreviewWorkflow(
     );
   }
   if (
-    asRecord(triggers?.pull_request) ||
-    source.includes("pull_request:") ||
-    !pullRequestTarget ||
-    !Array.isArray(pullRequestTargetTypes) ||
-    pullRequestTargetTypes.length !== 1 ||
-    pullRequestTargetTypes[0] !== "closed" ||
-    !Array.isArray(pullRequestTarget.branches) ||
-    !pullRequestTarget.branches.includes("main")
+    triggers?.pull_request_target !== undefined ||
+    !pullRequestClosed ||
+    !Array.isArray(pullRequestClosedTypes) ||
+    pullRequestClosedTypes.length !== 1 ||
+    pullRequestClosedTypes[0] !== "closed" ||
+    !Array.isArray(pullRequestClosed.branches) ||
+    !pullRequestClosed.branches.includes("main")
   ) {
     issues.push(
       `${pullRequestPath} must disable automatic PR previews and retain only closed-PR cleanup`,
@@ -677,6 +771,7 @@ export function validateNetlifyPrPreviewWorkflow(
       `${pullRequestPath} closed-PR cleanup must use the targeted cleanup script instead of scanning full Netlify deploy history`,
     );
   }
+  issues.push(...validateCleanupPreflight(jobs));
   return issues;
 }
 
@@ -772,6 +867,7 @@ try {
     [docsProductionPath, docsProduction],
     [manageProductionPath, manageProduction],
     [promotePath, promote],
+    [previewSweepPath, previewSweep],
   ] as const) {
     const document = asRecord(parse(source));
     if (!document) {
@@ -817,10 +913,16 @@ issues.push(
     pullRequest,
   ),
 );
+issues.push(
+  ...validateNetlifyPrPreviewSweep(parsedWorkflows.get(previewSweepPath)),
+);
 
-if (asRecord(reusableDocument?.concurrency)?.["cancel-in-progress"] !== false) {
+if (
+  asRecord(reusableDocument?.concurrency)?.["cancel-in-progress"] !== false ||
+  asRecord(reusableDocument?.concurrency)?.queue !== "max"
+) {
   issues.push(
-    `${reusablePath} beta child deploys must keep accepted publishers alive and coalesce pending sources`,
+    `${reusablePath} must keep accepted publishers alive and queue every site deployment`,
   );
 }
 const betaWorkflowConcurrency = asRecord(
@@ -897,7 +999,7 @@ if (
   )
 ) {
   issues.push(
-    `${reusablePath} beta publishes must share one latest-wins child queue per site`,
+    `${reusablePath} beta publishes must share the serialized per-site publisher queue`,
   );
 }
 
@@ -906,20 +1008,23 @@ const productionConcurrency = asRecord(
 );
 if (
   typeof productionConcurrency?.group !== "string" ||
-  !productionConcurrency.group.includes("agent-native-production-fleet")
+  !productionConcurrency.group.includes("agent-native-production-fleet") ||
+  productionConcurrency["cancel-in-progress"] !== false ||
+  productionConcurrency.queue !== "max"
 ) {
   issues.push(
-    `${productionPath} must keep fleet runs in a dedicated production queue`,
+    `${productionPath} must keep every fleet run in its dedicated production queue`,
   );
 }
 const docsProductionDocument = parsedWorkflows.get(docsProductionPath);
 const docsProductionConcurrency = asRecord(docsProductionDocument?.concurrency);
 if (
   docsProductionConcurrency?.group !== "agent-native-docs-production" ||
-  docsProductionConcurrency["cancel-in-progress"] !== false
+  docsProductionConcurrency["cancel-in-progress"] !== false ||
+  docsProductionConcurrency.queue !== "max"
 ) {
   issues.push(
-    `${docsProductionPath} must keep its path-filtered production queue independent`,
+    `${docsProductionPath} must preserve every pending path-filtered production run in its queue`,
   );
 }
 const docsProductionJobs = asRecord(docsProductionDocument?.jobs);
@@ -929,10 +1034,11 @@ for (const jobName of ["pause-netlify-builds", "restore-netlify-builds"]) {
   );
   if (
     concurrency?.group !== "agent-native-production-site-fw" ||
-    concurrency?.["cancel-in-progress"] !== false
+    concurrency?.["cancel-in-progress"] !== false ||
+    concurrency?.queue !== "max"
   ) {
     issues.push(
-      `${docsProductionPath} ${jobName} must share the fw production site queue without cancellation`,
+      `${docsProductionPath} ${jobName} must preserve every publisher in the fw production site queue`,
     );
   }
 }
@@ -969,8 +1075,16 @@ const hasOfflineSecretFreePreviewBuild =
   clipsBuild.includes(
     'if [[ "$TARGET" == "preview" && "$DEPLOY" != "true" ]]; then',
   ) &&
-  clipsBuild.includes("build_args+=(--offline)") &&
-  clipsBuild.includes('netlify "${build_args[@]}"');
+  clipsBuild.includes(
+    'netlify build --context "$BUILD_CONTEXT" --filter "$SOURCE_TEMPLATE" --offline',
+  ) &&
+  clipsBuild.includes("netlify api getEnvVars") &&
+  clipsBuild.includes('\\"scope\\":\\"builds\\"') &&
+  clipsBuild.includes("scripts/netlify-prebuilt-build.ts") &&
+  clipsBuild.includes(
+    "BUILD_BRANCH: ${{ inputs.target == 'beta' && inputs.build_context == 'branch-deploy' && 'main' || '' }}",
+  ) &&
+  clipsBuild.includes('build_options+=(--branch "$BUILD_BRANCH")');
 if (!hasOfflineSecretFreePreviewBuild) {
   issues.push(
     `${reusablePath} must use Netlify offline mode for the secret-free PR build`,
@@ -1685,22 +1799,20 @@ if (
   ) ||
   betaMigrationEnv?.BUILD_CONTEXT !== "production" ||
   betaMigrationEnv?.NETLIFY_MIGRATION_SITE_ID !==
-    "${{ steps.target.outputs.migration_site_id }}" ||
+    "${{ steps.target.outputs.site_id }}" ||
   betaMigrationEnv?.BETA_DATABASE_URL_SECRET !==
-    "${{ secrets[format('NETLIFY_PREVIEW_DATABASE_URL_{0}', steps.target.outputs.source_template)] }}" ||
-  !betaMigrationRun.includes("netlify api getSiteDatabase") ||
-  !betaMigrationRun.includes("netlify api getEnvVars") ||
-  !betaMigrationRun.includes("scripts/netlify-migration-url.ts") ||
+    "${{ secrets[format('BETA_DATABASE_URL_{0}', steps.target.outputs.source_template)] }}" ||
+  !betaMigrationRun.includes("BETA_DATABASE_URL_SECRET:?") ||
+  betaMigrationRun.includes("NETLIFY_PREVIEW_DATABASE_URL") ||
   !betaMigrationRun.includes("BETA_DATABASE_URL_SECRET") ||
-  !betaMigrationRun.includes("brain|factory") ||
-  !betaMigrationRun.includes("@agent-native/docs") ||
+  betaMigrationRun.includes("relying on the strict") ||
   !betaMigrationRun.includes("CONTEXT=production") ||
   !betaMigrationRun.includes("pnpm --filter") ||
   !betaMigrationRun.includes("migrate:production") ||
   !betaMigrationRun.includes("No beta PostgreSQL migration URL")
 ) {
   issues.push(
-    `${reusablePath} must resolve each beta site's database or use the documented shared fallback after artifact validation and before publishing it`,
+    `${reusablePath} must require each beta site's dedicated database mirror after artifact validation and before publishing it`,
   );
 }
 

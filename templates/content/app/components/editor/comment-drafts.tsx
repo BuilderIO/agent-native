@@ -1,4 +1,8 @@
 import {
+  normalizeCommentImage,
+  type CommentImage,
+} from "@shared/comment-images";
+import {
   serializeStoredCommentMentions,
   type CommentAgentMention,
   type CommentMention,
@@ -14,6 +18,7 @@ import {
   useState,
   type Dispatch,
   type HTMLAttributes,
+  type MutableRefObject,
   type ReactNode,
   type SetStateAction,
 } from "react";
@@ -50,10 +55,35 @@ export interface CommentDraft {
   text: string;
   mentions: MentionEntry[];
   aiDraft: CommentAiDraft | null;
+  images?: CommentImage[];
+}
+
+const NO_DRAFT_IMAGES: CommentImage[] = [];
+
+export function draftImages(draft: Pick<CommentDraft, "images">) {
+  return draft.images ?? NO_DRAFT_IMAGES;
+}
+
+function sameImages(left: CommentDraft, right: CommentDraft) {
+  return (
+    JSON.stringify(draftImages(left)) === JSON.stringify(draftImages(right))
+  );
+}
+
+/**
+ * A submission that failed in a way that may still have saved it. Sending the
+ * same request again reuses its operation id, so the server can tell the
+ * repeat from a new comment.
+ */
+export interface UncertainSubmission {
+  payload: string;
+  operationId: string;
 }
 
 export interface CommentDraftRevision extends CommentDraft {
   revision: number;
+  /** Kept with a draft handed back after an uncertain failure. */
+  retry?: UncertainSubmission;
 }
 
 export type CommentHistoryStatus = "all" | "open" | "resolved";
@@ -61,7 +91,6 @@ export type CommentHistoryStatus = "all" | "open" | "resolved";
 interface CommentPanelSession {
   historyStatus: CommentHistoryStatus;
   historyAuthor: string | null;
-  historyScrollTop: number;
 }
 
 interface CommentDraftContextValue {
@@ -79,8 +108,15 @@ interface CommentDraftContextValue {
     operationId: string,
     submittedDraft: CommentDraftRevision,
   ) => CommentDraftRevision;
-  /** False when a newer draft is kept instead of the submitted one. */
-  restoreSubmittedDraft: (key: string, operationId: string) => boolean;
+  /**
+   * False when a newer draft is kept instead of the submitted one. `retry`
+   * keeps the submission with the draft, for a failure that may have saved it.
+   */
+  restoreSubmittedDraft: (
+    key: string,
+    operationId: string,
+    retry?: UncertainSubmission | null,
+  ) => boolean;
   finishSubmission: (operationId: string) => void;
   isSubmittingDraft: (key: string) => boolean;
   resolutionVersion: number;
@@ -91,6 +127,8 @@ interface CommentDraftContextValue {
   panelSession: CommentPanelSession;
   setHistoryStatus: Dispatch<SetStateAction<CommentHistoryStatus>>;
   setPanelSession: Dispatch<SetStateAction<CommentPanelSession>>;
+  /** Where the Discussion was last scrolled, so a remounted panel opens there. */
+  historyScrollTopRef: MutableRefObject<number>;
 }
 
 type CommentDraftStorageState = "ready" | "unavailable" | "unreadable";
@@ -116,7 +154,16 @@ function draftsMatch(left: CommentDraft, right: CommentDraft) {
     left.aiDraft?.selection.model === right.aiDraft?.selection.model &&
     left.aiDraft?.selection.engine === right.aiDraft?.selection.engine &&
     left.aiDraft?.selection.provider === right.aiDraft?.selection.provider &&
-    sameMentions(left.mentions, right.mentions)
+    sameMentions(left.mentions, right.mentions) &&
+    sameImages(left, right)
+  );
+}
+
+function isUncertainSubmission(value: unknown): value is UncertainSubmission {
+  if (!value || typeof value !== "object") return false;
+  const retry = value as Partial<UncertainSubmission>;
+  return (
+    typeof retry.payload === "string" && typeof retry.operationId === "string"
   );
 }
 
@@ -125,6 +172,7 @@ function isCommentDraftRevision(value: unknown): value is CommentDraftRevision {
   const draft = value as Partial<CommentDraftRevision>;
   return (
     typeof draft.text === "string" &&
+    (draft.retry === undefined || isUncertainSubmission(draft.retry)) &&
     Number.isSafeInteger(draft.revision) &&
     (draft.revision ?? -1) >= 0 &&
     Array.isArray(draft.mentions) &&
@@ -137,6 +185,11 @@ function isCommentDraftRevision(value: unknown): value is CommentDraftRevision {
           ? typeof mention.model === "string"
           : typeof mention.email === "string"),
     ) &&
+    (draft.images === undefined ||
+      (Array.isArray(draft.images) &&
+        draft.images.every(
+          (image) => normalizeCommentImage(image) !== null,
+        ))) &&
     (draft.aiDraft === null ||
       (draft.aiDraft !== undefined &&
         typeof draft.aiDraft === "object" &&
@@ -258,8 +311,11 @@ function CommentDraftStore({
   const [panelSession, setPanelSession] = useState<CommentPanelSession>({
     historyStatus: "open",
     historyAuthor: null,
-    historyScrollTop: 0,
   });
+  // A ref, not state: as state, every scroll frame re-rendered the whole
+  // comment tree, and the stale position it wrote back pulled the list
+  // against the reader's scroll.
+  const historyScrollTopRef = useRef(0);
 
   const revision = useRef(
     Math.max(
@@ -307,6 +363,9 @@ function CommentDraftStore({
         next.set(key, {
           ...nextDraft,
           mentions: nextDraft.mentions.map((mention) => ({ ...mention })),
+          ...(nextDraft.images
+            ? { images: nextDraft.images.map((image) => ({ ...image })) }
+            : {}),
           aiDraft: nextDraft.aiDraft
             ? {
                 ...nextDraft.aiDraft,
@@ -359,15 +418,34 @@ function CommentDraftStore({
   }, []);
   const restoreSubmittedDraft = useCallback<
     CommentDraftContextValue["restoreSubmittedDraft"]
-  >((key, operationId) => {
+  >((key, operationId, retry) => {
     const submitted = submittedDrafts.get(operationId);
-    if (!submitted || draftsRef.current.has(key)) return false;
+    if (!submitted) return false;
+    if (draftsRef.current.has(key)) {
+      // The newer draft stays, but takes the latest uncertain submission with
+      // it: typing that comment again must reuse its key, not save a copy.
+      if (retry) {
+        setDrafts((current) => {
+          const newer = current.get(key);
+          if (!newer) return current;
+          const next = new Map(current);
+          next.set(key, { ...newer, retry: { ...retry } });
+          return next;
+        });
+      }
+      return false;
+    }
+    const { retry: _submittedRetry, ...draft } = submitted;
     setDrafts((current) => {
       if (current.has(key)) return current;
       const next = new Map(current);
       next.set(key, {
-        ...submitted,
-        mentions: submitted.mentions.map((mention) => ({ ...mention })),
+        ...draft,
+        mentions: draft.mentions.map((mention) => ({ ...mention })),
+        ...(draft.images
+          ? { images: draft.images.map((image) => ({ ...image })) }
+          : {}),
+        ...(retry ? { retry: { ...retry } } : {}),
         revision: ++revision.current,
       });
       return next;
@@ -381,6 +459,10 @@ function CommentDraftStore({
     for (const [key, currentOperationId] of submittingDrafts) {
       if (currentOperationId === operationId) submittingDrafts.delete(key);
     }
+    // Storage only writes after a change, and a stored draft posted without an
+    // edit has made none. It stays stored until its send is answered, so a
+    // reload before then still finds its key.
+    setDraftMutationVersion((version) => version + 1);
     setSubmissionVersion((version) => version + 1);
   }, []);
   const isSubmittingDraft = useCallback(
@@ -407,6 +489,7 @@ function CommentDraftStore({
       panelSession: { ...panelSession, historyStatus },
       setHistoryStatus,
       setPanelSession,
+      historyScrollTopRef,
     }),
     [
       draftStorageState,
@@ -509,6 +592,15 @@ export function useCommentDraft(
     },
     [context, key],
   );
+  const setImages = useCallback(
+    (images: CommentImage[]) => {
+      context.updateDraft(key, initialRef.current.draft, (current) => ({
+        ...current,
+        images,
+      }));
+    },
+    [context, key],
+  );
   const setAiDraft = useCallback<
     Dispatch<SetStateAction<CommentAiDraft | null>>
   >(
@@ -546,8 +638,10 @@ export function useCommentDraft(
   };
   const beginSubmission = (operationId: string) =>
     context.beginSubmission(key, operationId, draft);
-  const restoreSubmittedDraft = (operationId: string) =>
-    context.restoreSubmittedDraft(key, operationId);
+  const restoreSubmittedDraft = (
+    operationId: string,
+    retry?: UncertainSubmission | null,
+  ) => context.restoreSubmittedDraft(key, operationId, retry);
   const getSubmittedDraft = (operationId: string) =>
     context.submittedDrafts.get(operationId);
 
@@ -555,6 +649,7 @@ export function useCommentDraft(
     draft,
     setText,
     setMentions,
+    setImages,
     setAiDraft,
     clearIfUnchanged,
     clearOnSuccess,
@@ -572,6 +667,7 @@ export function useCommentPanelSession() {
     panelSession,
     setPanelSession,
     setHistoryStatus,
+    historyScrollTopRef,
     isResolving,
     startResolution,
     finishResolution,
@@ -585,16 +681,6 @@ export function useCommentPanelSession() {
       })),
     [setPanelSession],
   );
-  const setHistoryScrollTop = useCallback<Dispatch<SetStateAction<number>>>(
-    (next) =>
-      setPanelSession((current) => ({
-        ...current,
-        historyScrollTop:
-          typeof next === "function" ? next(current.historyScrollTop) : next,
-      })),
-    [setPanelSession],
-  );
-
   return {
     ...panelSession,
     isResolving,
@@ -602,7 +688,7 @@ export function useCommentPanelSession() {
     finishResolution,
     setHistoryStatus,
     setHistoryAuthor,
-    setHistoryScrollTop,
+    historyScrollTopRef,
   };
 }
 
@@ -611,19 +697,28 @@ export function CommentHistoryScrollContainer({
   onScroll,
   ...props
 }: HTMLAttributes<HTMLDivElement>) {
-  const { historyScrollTop, setHistoryScrollTop } = useCommentPanelSession();
+  const { historyScrollTopRef } = useCommentPanelSession();
   const ref = useRef<HTMLDivElement>(null);
+  // The page's rail keeps this scroller mounted and drops the threads while
+  // it's closed. Emptied, the scroller falls back to the top, and that isn't
+  // where the reader left it.
+  const hasThreads = children != null && children !== false;
 
+  // Restore only when the threads appear. The browser owns the position while
+  // the reader scrolls; writing it back from a render that ran behind a
+  // trackpad or wheel scroll makes the list jump.
   useLayoutEffect(() => {
-    if (ref.current) ref.current.scrollTop = historyScrollTop;
-  }, [historyScrollTop]);
+    if (hasThreads && ref.current)
+      ref.current.scrollTop = historyScrollTopRef.current;
+  }, [hasThreads, historyScrollTopRef]);
 
   return (
     <div
       {...props}
       ref={ref}
       onScroll={(event) => {
-        setHistoryScrollTop(event.currentTarget.scrollTop);
+        if (hasThreads)
+          historyScrollTopRef.current = event.currentTarget.scrollTop;
         onScroll?.(event);
       }}
     >

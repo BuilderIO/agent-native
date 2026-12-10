@@ -1,7 +1,11 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, fail } from "@agent-native/core/action";
+import { navigationIntentSchema } from "@agent-native/core/application-state";
 import { z } from "zod";
 
-import { writeAppStateForCurrentTab } from "./_tab-state.js";
+import {
+  getCurrentRequestStateTabId,
+  writeAppStateForCurrentTab,
+} from "./_tab-state.js";
 
 export default defineAction({
   title: "Navigate Slides",
@@ -41,11 +45,14 @@ export default defineAction({
       .describe(
         "Deprecated/internal zero-based slide index. Prefer slideNumber for user-visible slide references.",
       ),
+    intent: navigationIntentSchema,
   }),
   http: false,
   run: async (args) => {
     if (!args.view && !args.deckId) {
-      throw new Error("At least --view or --deckId is required.");
+      fail("At least --view or --deckId is required.", {
+        errorCode: "action_invalid_parameters",
+      });
     }
     if (
       args.view === "templates" &&
@@ -67,6 +74,13 @@ export default defineAction({
       args.slideNumber != null ? args.slideNumber - 1 : args.slideIndex;
     if (internalSlideIndex != null) nav.slideIndex = internalSlideIndex;
     nav._writeId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    // Without a tab the write lands on a key no editor reads, so it would report success while nothing moves.
+    if (!(await getCurrentRequestStateTabId())) {
+      fail(
+        "Nothing was navigated: no browser tab is attached to this request, and no Slides tab was used in the last 12 hours. Open the app in a browser tab and retry.",
+        { errorCode: "no_browser_tab", statusCode: 409 },
+      );
+    }
     await writeAppStateForCurrentTab("navigate", nav);
     return `Navigating to ${args.view || ""}${args.deckId ? ` deck:${args.deckId}` : ""}${internalSlideIndex != null ? ` slide:${internalSlideIndex + 1}` : ""}`;
   },

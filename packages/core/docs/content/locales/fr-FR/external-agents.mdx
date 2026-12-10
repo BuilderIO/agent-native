@@ -99,12 +99,7 @@ Chaque application Agent-Native expose une URL MCP canonique :
 https://<your-app>.agent-native.com/mcp
 ```
 
-Dans l'application, ouvrez **Settings → Connections → Integrations** et recherchez le nom
-d'hôte que vous connaissez déjà : Claude, Claude Cowork, Claude Code,
-Anthropic, ChatGPT, OpenAI, Codex, Grok ou xAI. L'unique résultat d'hôte
-externe ouvre **Settings → MCP server** avec le guide le plus adapté déjà sélectionné.
-Copiez la **MCP server URL** et collez-la dans l'hôte d'IA. L'URL correspond à
-l'URL de base de l'application déployée suivie de `/mcp`.
+Dans l’application, ouvrez **Settings → MCP server** et sélectionnez votre client. Copiez la **MCP server URL** et collez-la dans le client. L’URL correspond à l’adresse de base de l’application suivie de `/mcp`.
 
 Pour le travail dans un espace de travail ou entre applications, utilisez Dispatch :
 
@@ -138,6 +133,8 @@ L’authentification identifie le compte connecté sans élargir ses autorisatio
 
 La réinstallation du connecteur ou la modification du lien de partage public ne résout pas un refus d’autorisation confirmé du compte connecté.
 
+Les images importées dans un document privé sont enregistrées dans son corps sous forme de liens `/api/private-media/<id>`, qui ne se chargent qu'avec une session Content. Quand un agent lit le document via MCP, `get-document`, et `pull-document` en Markdown, renvoient aussi `privateMediaLinks` : chaque lien enregistré associé à une URL qui ouvre cette seule image sans connexion, pendant une heure. Une lecture fournit au plus 200 liens d'images ; `omitted` compte les autres. Relisez le document pour obtenir de nouveaux liens. Conservez les liens enregistrés lorsque vous modifiez le corps.
+
 <a id="access-tab"></a>
 
 ### Le réglage MCP dans l'application {#mcp-settings}
@@ -150,10 +147,13 @@ complète. Utilisez **Settings → MCP server** comme point de départ ou ouvrez
 
 ### Claude et ChatGPT OAuth {#oauth}
 
-Claude / Claude Desktop : ajoutez un connecteur personnalisé, collez le MCP URL, cliquez
-**Connectez-vous**, connectez-vous avec votre compte Agent-Native, approuvez les scopes MCP,
-et activez le connecteur dans un chat. Le code Claude utilise le même URL : ajoutez-le en tant que
-Serveur HTTP MCP distant, exécutez `/mcp`, puis choisissez **Authentifier**.
+Claude et Claude Desktop : **Ajouter à Claude** ouvre **Customize → Connectors**. Si le formulaire est vide, ajoutez un connecteur personnalisé avec le nom de l’application et l’URL MCP. Connectez-vous à Agent-Native, autorisez l’accès et activez le connecteur dans un chat.
+
+Claude Code : exécutez la commande ci-dessous, puis `claude mcp get <server-name>` dans le même terminal pour vérifier l’enregistrement. Ouvrez une nouvelle session, exécutez `/mcp` et choisissez **Authenticate**.
+
+```bash
+claude mcp add --transport http --scope user <server-name> <mcp-url>
+```
 
 ChatGPT : les applications MCP personnalisées nécessitent un espace de travail
 Web ChatGPT compatible. Si vous y avez accès, ouvrez **Settings → Apps →
@@ -179,14 +179,17 @@ que celles décrites plus bas dans
 
 ### Cursor, VS Code et Codex {#install-links}
 
-Les onglets **Cursor** et **VS Code** de **Settings → MCP server** et de
-`/mcp/connect` proposent des boutons d’installation. **Ajouter à Cursor** ouvre
-l’invite **Install MCP server?** de Cursor. **Ajouter à VS Code** et **Ajouter à
-VS Code Insiders** ouvrent une page de serveur avec un bouton **Install**. Un
-lien ne contient que le nom du serveur, le transport et l’URL MCP ; il ne
-contient jamais de jeton, d’en-tête ni d’information de compte. Le client lance
-sa propre connexion OAuth lors de sa première connexion. Dans VS Code, les
-outils apparaissent ensuite dans la vue Chat, en mode Agent.
+Les guides **Claude**, **Cursor** et **VS Code** de **Settings → MCP server** et
+de `/mcp/connect` proposent des boutons d’installation. **Ajouter à Claude**
+ouvre la boîte de dialogue d’ajout de connecteur de Claude avec le nom et l’URL
+déjà remplis. **Ajouter à Cursor** ouvre l’invite **Install MCP server?** de
+Cursor. **Ajouter à VS Code** et **Ajouter à VS Code Insiders** ouvrent une page
+de serveur avec un bouton **Install**. Un lien ne contient qu’un nom et l’URL MCP, ainsi que le transport pour VS Code ; il ne contient jamais de jeton, d’en-tête
+ni d’information de compte. Le client lance sa propre connexion OAuth lors de sa
+première connexion. Dans VS Code, les outils apparaissent ensuite dans la vue
+Chat, en mode Agent. Sans le bouton, exécutez **Chat: Open Customizations**,
+ouvrez **MCP Servers**, sélectionnez **+**, choisissez **HTTP** et collez l’URL
+MCP.
 
 Pour Codex, exécutez `codex mcp add <server-name> --url <mcp-url>`, puis
 `codex mcp login <server-name>` pour vous connecter avec OAuth. L’onglet
@@ -284,7 +287,7 @@ besoin d'un connecteur tel que `npx @agent-native/core@latest connect https://as
 | ---------- | ------------------ | -------------------------- |
 | `assets`   | `image-generation` | génération d'images/vidéos |
 
-La sélection de clients par défaut concerne tous les clients locaux pris en charge ; ajoutez `--client codex`, `--client claude-code` ou une autre cible spécifique pour affiner la configuration. Les hôtes en ligne (ChatGPT, Claude.ai, chat principal du bureau Claude) affichent la grille de sélection/variante dans le chat ; Les hôtes CLI/lien uniquement (Codex, Code Claude, onglet « Code » du bureau Claude) renvoient un lien « Ouvrir dans… → » où l'utilisateur sélectionne dans le navigateur et colle un résumé du transfert.
+La sélection de clients par défaut concerne tous les clients locaux pris en charge ; ajoutez `--client codex`, `--client claude-code` ou une autre cible spécifique pour affiner la configuration. Les hôtes avec affichage intégré (ChatGPT, le chat Claude sur le Web, ordinateur et mobile, ainsi que l’onglet Code de Claude Desktop) affichent le sélecteur ou la grille de variantes dans la conversation ; les hôtes CLI ou à lien uniquement (Codex CLI, terminal Claude Code, Cowork, Code sur claude.ai) renvoient un lien « Ouvrir dans… → ». L’utilisateur choisit dans le navigateur, puis colle un résumé du transfert dans la conversation. [Cowork ne déclare pas encore la prise en charge des MCP Apps et son utilisation avec le même connecteur peut faire disparaître les applications intégrées dans Chat jusqu’à ce que vous reconnectiez le connecteur.](https://github.com/anthropics/claude-code/issues/103924)
 
 Lorsque vous avez vraiment besoin d'une application isolée au lieu de la passerelle d'espace de travail de Dispatch,
 exécutez la même commande avec l'hôte de cette application :
@@ -302,7 +305,7 @@ La connexion est **par utilisateur, limitée et révocable**. Dans le chemin OAu
 
 La mise à jour du lien de propriété OAuth impose à chaque connexion OAuth existante de [se reconnecter une fois](/docs/external-agents#reconnect). Les anciens jetons d'accès OAuth sont refusés après le déploiement. Les anciens jetons d'actualisation sans lien de propriété renvoient `invalid_grant`, et les anciens codes d'autorisation encore en attente doivent reprendre le consentement. Les jetons d'accès nouvellement émis utilisent la durée de validité configurée et les vérifications d'appartenance à chaque requête. Cette transition ne modifie ni les anciens identifiants `mcp-connect` au format A2A ni les jetons A2A entre applications. Les connexions utilisant d’anciens jetons Connect au format OAuth doivent aussi être rétablies.
 
-Une fois connecté, l'authentification doit persister à long terme : les jetons d'accès durent 30 jours par défaut (remplacement par `MCP_OAUTH_ACCESS_TOKEN_TTL` sur le serveur, par exemple `7d` ou `12h`) et les jetons d'actualisation n'ont pas de date d'expiration fixe, les 401 aléatoires devraient donc être rares. Lorsque cela se produit, utilisez la commande légère de reconnexion plutôt que de réinstaller :
+Une fois connecté, l'authentification doit persister à long terme : les jetons d'accès durent 365 jours par défaut (remplacement par `MCP_OAUTH_ACCESS_TOKEN_TTL` sur le serveur, par exemple `7d` ou `12h`) et les jetons d'actualisation n'ont pas de date d'expiration fixe, les 401 aléatoires devraient donc être rares. Lorsque cela se produit, utilisez la commande légère de reconnexion plutôt que de réinstaller :
 
 ```bash
 npx -y @agent-native/core@latest reconnect https://plan.agent-native.com --client codex
@@ -692,7 +695,7 @@ Lorsque l'utilisateur clique sur le lien dans n'importe quel navigateur ou vue W
     "name": "to",
     "in": "query",
     "type": "string",
-    "description": "Optional explicit same-origin relative redirect target. Falls back to `/<view>`, then a per-template `resolveOpenPath`."
+    "description": "Optional explicit same-origin relative redirect target. Falls back to a per-template `resolveOpenPath`, then `/<view>`."
   },
   {
     "name": "compose",
@@ -724,7 +727,7 @@ Resolves the browser session, writes a one-shot `navigate` application-state com
 1. Résout la session **navigateur** via `getSession` (le garde d'authentification contourne le chemin exact `/_agent-native/open`).
 2. Si non authentifié, sert la connexion configurée HTML **au même URL** ; le gestionnaire de réussite du formulaire recharge `window.location`, en entrant à nouveau l'itinéraire authentifié — pas de plomberie `?next=`.
 3. Écrit la commande d'état d'application unique `navigate` existante (charge utile = chaque paramètre de requête non réservé + `view`) limitée à l'e-mail de la session de navigateur avec `requestSource: "deep-link"`, et décode un brouillon d'url base64 `compose` en une clé `compose-<id>`.
-4. 302-redirections vers un chemin relatif sûr de même origine (`to=`, sinon `/<view>`, sinon un `resolveOpenPath` par modèle), transmettant les paramètres de filtre `f_*` afin que les listes/tableaux de bord s'ouvrent pré-filtrés avant même que la commande `navigate` ne soit drainée.
+4. 302-redirections vers un chemin relatif sûr de même origine (`to=`, sinon un `resolveOpenPath` par modèle, sinon `/<view>`), transmettant les paramètres de filtre `f_*` afin que les listes/tableaux de bord s'ouvrent pré-filtrés avant même que la commande `navigate` ne soit drainée.
 
 Les redirections d'origine croisée, `//host` relatives au schéma et les redirections de caractères de contrôle sont rejetées (garde de redirection ouverte). L'itinéraire peut être désactivé par application via `disableOpenRoute`.
 

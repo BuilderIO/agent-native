@@ -11,7 +11,7 @@ import { sourceContentHash } from "@shared/source-workspace";
 import { describe, expect, it, vi } from "vitest";
 
 const shaderWrites = vi.hoisted(() => new Set<string>());
-vi.mock("@/components/design/inspector/GlslShaderPanel", () => ({
+vi.mock("@/components/design/shader-source-coordination", () => ({
   isShaderWriteInFlight: (fileId: string | undefined) =>
     Boolean(fileId && shaderWrites.has(fileId)),
 }));
@@ -152,6 +152,11 @@ function commandArgs() {
     applyFileContentUpdate,
     applyLocalContentUpdate,
     canEditDesign: true,
+    captureCurrentSelection: () => ({
+      overviewSelectedScreenIds: [],
+      selectedLayerIds: [],
+      activeFileId: null,
+    }),
     clipboardPasteRedoStackRef: { current: [] as ContentHistoryChange[] },
     clipboardPasteUndoStackRef: { current: [] as ContentHistoryChange[] },
     codeLayerOwnerByNodeIdRef: { current: new Map() },
@@ -208,8 +213,6 @@ function commandArgs() {
     restoreSelectionSnapshot,
     runtimeStructureInsertRevisionRef: { current: 0 },
     runtimeStructureMoveRevisionRef: { current: 0 },
-    selectionRedoStackRef: { current: [] },
-    selectionUndoStackRef: { current: [] },
     setActiveFileId: vi.fn(),
     setContentRenderRevision: vi.fn(),
     setHoveredElement: vi.fn(),
@@ -926,6 +929,7 @@ it.each(["rejected", "no-op", "committed", "intervening edit"])(
     });
     const queue = createLinkedComponentMutationQueue({
       designId: "design-1",
+      sourceSetChangedMessage: "Source set changed",
       fileIds: () => [...state.content.keys()],
       getContent: (id) => state.content.get(id)!,
       getSourceBaseContent: (id) => state.content.get(id)!,
@@ -1016,7 +1020,6 @@ describe("pending live multi-target style gestures", () => {
 
     runRecordPendingVisualStyleEdit(
       {
-        activeBreakpointUpperBoundPx: null,
         activeBreakpointWidthState: undefined,
         activeFile: { id: "file-a" } as any,
         canEditDesign: true,
@@ -1067,7 +1070,6 @@ describe("pending live multi-target style gestures", () => {
     (state.args as any).activeFile.id = "file-a";
 
     const recordingArgs = {
-      activeBreakpointUpperBoundPx: null,
       activeBreakpointWidthState: undefined,
       activeFile: state.args.activeFile,
       canEditDesign: true,
@@ -1089,7 +1091,6 @@ describe("pending live multi-target style gestures", () => {
       pendingVisualStyleUndoStackRef: state.args.pendingVisualStyleUndoStackRef,
       recordPendingHistoryEntry: (kind: string) =>
         state.args.historyOrderRef.current.push(kind),
-      responsiveEditScopeRef: { current: "cascade-smaller" as const },
       runtimeLayerSnapshotsById: {},
       selectedElement,
       setPatchProof: vi.fn(),
@@ -1126,8 +1127,6 @@ describe("pending live multi-target style gestures", () => {
     const applyLinkedComponentEdit = vi.fn();
     const commitArgs = {
       activeCanvasSourceType: "localhost",
-      activeBreakpointUpperBoundPx: null,
-      activeBreakpointWidthStateRef: { current: undefined },
       activeContent: source,
       activeFile: state.args.activeFile,
       applyFileContentUpdate,
@@ -1141,7 +1140,6 @@ describe("pending live multi-target style gestures", () => {
       getProjectionContentForScreen: () => source,
       lastLocalContentRef: { current: null },
       latestActiveContentRef: { current: null },
-      responsiveEditScopeRef: { current: "cascade-smaller" as const },
       selectedLayerTargetsRef: { current: targets },
       selectedLayerIdsStateRef: {
         current: targets.map((target) => target.layerId),

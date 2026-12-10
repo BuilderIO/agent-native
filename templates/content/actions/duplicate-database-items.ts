@@ -5,14 +5,19 @@ import { and, asc, eq, gte, inArray, isNull, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
+  announceContentRecordsCreated,
+  contentRecordOrigin,
+} from "../server/lib/content-record-events.js";
+import {
   documentCreationAttribution,
   requireDocumentRequestActor,
 } from "../server/lib/document-attribution.js";
 import {
-  syncPrivateCalloutReferences,
+  syncPrivateBodyReferences,
   syncPrivateIconReference,
   verifyPrivateIconCopiedFromDocument,
 } from "../server/lib/private-icon-references.js";
+import { withoutBuilderStatusValues } from "./_builder-status-property.js";
 import {
   lockContentDatabaseMutation,
   touchContentDatabase,
@@ -20,16 +25,26 @@ import {
 import { ensureDocumentsFilesMembership } from "./_content-files.js";
 import { assertNotWorkspaceCatalogDocuments } from "./_content-space-catalog-guards.js";
 import {
+  contentChangeActor,
+  enqueueRowCreatedWebhooks,
+  sendQueuedContentWebhooks,
+} from "./_content-webhooks.js";
+import {
   databaseRowBatchSchema,
   resolveDatabaseRowsForBatch,
 } from "./_database-row-batch.js";
-import { getContentDatabaseResponse } from "./_database-utils.js";
+import {
+  contentDatabaseResponseForCaller,
+  getContentDatabaseResponse,
+} from "./_database-utils.js";
+import { assertCollectionAcceptsNewRows } from "./_document-source.js";
 import { nanoid } from "./_property-utils.js";
 
 export default defineAction({
   description:
     "Duplicate multiple page rows in a content collection in one atomic batch. Use this for two or more selected/named rows instead of looping duplicate-database-item.",
   schema: databaseRowBatchSchema,
+  mcpTool: "search",
   run: async (args, ctx) => {
     const db = getDb();
     const { database, rows } = await resolveDatabaseRowsForBatch(args);
@@ -51,6 +66,7 @@ export default defineAction({
       sourceDocumentIds,
       "duplicated",
     );
+    await assertCollectionAcceptsNewRows(database.id, db);
     const sourceItemIds = rows.map((row) => row.item.id);
     const now = new Date().toISOString();
     const currentUserEmail = requireDocumentRequestActor(ctx);
@@ -71,6 +87,7 @@ export default defineAction({
       duplicatedDocumentId: nanoid(),
     }));
 
+    let rowCreatedEvents = 0;
     await db.transaction(async (tx) => {
       await lockContentDatabaseMutation(
         tx as unknown as ReturnType<typeof getDb>,
@@ -162,7 +179,7 @@ export default defineAction({
         string,
         Array<typeof schema.documentPropertyValues.$inferSelect>
       >();
-      for (const value of values) {
+      for (const value of await withoutBuilderStatusValues(tx, values)) {
         const list = valuesByDocumentId.get(value.documentId) ?? [];
         list.push(value);
         valuesByDocumentId.set(value.documentId, list);
@@ -218,6 +235,7 @@ export default defineAction({
           position: duplicate.position,
           isFavorite: 0,
           hideFromSearch: duplicate.row.document.hideFromSearch,
+          fullWidth: duplicate.row.document.fullWidth,
           visibility: duplicate.row.document.visibility,
           ...documentCreationAttribution(currentUserEmail),
           createdAt: now,
@@ -236,7 +254,7 @@ export default defineAction({
             orgId: duplicate.row.document.orgId,
           },
         );
-        await syncPrivateCalloutReferences(
+        await syncPrivateBodyReferences(
           tx as unknown as ReturnType<typeof getDb>,
           {
             documentId: duplicate.duplicatedDocumentId,
@@ -303,7 +321,26 @@ export default defineAction({
         lockedDuplicates.map((duplicate) => duplicate.duplicatedDocumentId),
         now,
       );
+      rowCreatedEvents = await enqueueRowCreatedWebhooks(
+        tx as unknown as ReturnType<typeof getDb>,
+        lockedDuplicates.map((duplicate) => ({
+          database,
+          itemId: duplicate.duplicatedItemId,
+          documentId: duplicate.duplicatedDocumentId,
+        })),
+        contentRecordOrigin(ctx, "duplicate"),
+        { actor: contentChangeActor(ctx) },
+      );
     });
+    sendQueuedContentWebhooks(rowCreatedEvents);
+    await announceContentRecordsCreated(
+      duplicates.map((duplicate) => ({
+        database,
+        itemId: duplicate.duplicatedItemId,
+        documentId: duplicate.duplicatedDocumentId,
+      })),
+      contentRecordOrigin(ctx, "duplicate"),
+    );
 
     await writeAppState("refresh-signal", { ts: Date.now() });
 
@@ -324,26 +361,29 @@ export default defineAction({
     const duplicatedItems = duplicatedPage.items.filter((item) =>
       duplicatedItemIds.has(item.id),
     );
-    return {
-      ...response,
-      duplicatedItems,
-      duplicatedItemId: duplicates[0]?.duplicatedItemId,
-      duplicatedDocumentId: duplicates[0]?.duplicatedDocumentId,
-      duplicatedItemIds: duplicates.map(
-        (duplicate) => duplicate.duplicatedItemId,
-      ),
-      duplicatedDocumentIds: duplicates.map(
-        (duplicate) => duplicate.duplicatedDocumentId,
-      ),
-      sourceItemIds,
-      sourceDocumentIds,
-      sourceToDuplicate: duplicates.map((duplicate) => ({
-        sourceItemId: duplicate.sourceItemId,
-        sourceDocumentId: duplicate.sourceDocumentId,
-        duplicatedItemId: duplicate.duplicatedItemId,
-        duplicatedDocumentId: duplicate.duplicatedDocumentId,
-      })),
-      duplicatedCount: duplicates.length,
-    };
+    return contentDatabaseResponseForCaller(
+      {
+        ...response,
+        duplicatedItems,
+        duplicatedItemId: duplicates[0]?.duplicatedItemId,
+        duplicatedDocumentId: duplicates[0]?.duplicatedDocumentId,
+        duplicatedItemIds: duplicates.map(
+          (duplicate) => duplicate.duplicatedItemId,
+        ),
+        duplicatedDocumentIds: duplicates.map(
+          (duplicate) => duplicate.duplicatedDocumentId,
+        ),
+        sourceItemIds,
+        sourceDocumentIds,
+        sourceToDuplicate: duplicates.map((duplicate) => ({
+          sourceItemId: duplicate.sourceItemId,
+          sourceDocumentId: duplicate.sourceDocumentId,
+          duplicatedItemId: duplicate.duplicatedItemId,
+          duplicatedDocumentId: duplicate.duplicatedDocumentId,
+        })),
+        duplicatedCount: duplicates.length,
+      },
+      ctx,
+    );
   },
 });

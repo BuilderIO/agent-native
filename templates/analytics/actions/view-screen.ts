@@ -8,16 +8,23 @@ import { z } from "zod";
 
 import {
   buildDashboardAgentContext,
+  buildDashboardSeedAgentContext,
   fitDashboardScreenContext,
 } from "../server/lib/agent-readable-resource-context";
 import { listAnalyticsAlertRules } from "../server/lib/analytics-alerts";
 import { repairKnownFirstPartyDashboardQueries } from "../server/lib/canonical-first-party-dashboard-repair";
 import { loadDashboardAnnotationSummary } from "../server/lib/dashboard-annotation-reads";
 import { storedDashboardAnnotationScope } from "../server/lib/dashboard-annotation-scope";
-import { getAnalysis, getDashboard } from "../server/lib/dashboards-store";
+import { getAnalysis } from "../server/lib/dashboards-store";
 import { getErrorIssue, listErrorIssues } from "../server/lib/error-capture.js";
 import { listAnalyticsPublicKeys } from "../server/lib/first-party-analytics.js";
+import {
+  maskMonitorUrl,
+  UNREADABLE_URL,
+} from "../server/lib/monitor-redaction.js";
+import { openDashboard } from "../server/lib/open-dashboard";
 import { getSessionFrictionDetails } from "../server/lib/session-friction.js";
+import { withSessionsTriage } from "../server/lib/session-replay-triage.js";
 import {
   getSessionRecordingPerformance,
   getSessionReplaySummary,
@@ -35,7 +42,9 @@ import {
   listStatusPages,
 } from "../server/lib/status-pages.js";
 import { getMonitor, listMonitors } from "../server/lib/uptime-monitors.js";
+import { SESSION_FILTER_KEYS } from "../shared/agent-url-keys";
 import { isAnalyticsAskPath } from "../shared/ask-route";
+import { isOutputUseApp, UNUSED_OUTPUT_PARAM } from "../shared/output-use";
 import { sessionDateBound } from "../shared/session-date-bounds";
 import {
   readSessionEventFilters,
@@ -53,28 +62,11 @@ import {
   readRoutePerformanceRange,
   routePerformanceRangeBounds,
 } from "../shared/session-performance";
+import { readTrafficEnvironment } from "../shared/traffic-environment";
 
-const SESSION_FILTER_KEYS = new Set([
-  "range",
-  "app",
-  "q",
-  "fromDate",
-  "toDate",
-  "from",
-  "to",
-  "sort",
-  "page",
-  "triage",
-  "includeZeroMinuteSessions",
-  "minDurationMs",
-  "hideEmpty",
-  "hideInternal",
-  "visitorType",
-  "emailDomain",
-  "hasErrors",
-  "hasNetworkErrors",
-  "hasRageClicks",
-]);
+const SESSION_FILTER_KEY_SET: ReadonlySet<string> = new Set(
+  SESSION_FILTER_KEYS,
+);
 const REPLAY_RANGES = new Set(["24h", "7d", "30d", "90d", "all"]);
 const SESSION_SORTS = new Set([
   "newest",
@@ -132,9 +124,13 @@ export default defineAction({
   schema: z.object({}),
   http: false,
   readOnly: true,
+  mcpTool: "search",
   run: async () => {
-    const navigation = await readAppStateForCurrentTab("navigation");
-    const url = (await readAppStateForCurrentTab("__url__")) as {
+    const [navigation, urlState] = await Promise.all([
+      readAppStateForCurrentTab("navigation"),
+      readAppStateForCurrentTab("__url__"),
+    ]);
+    const url = urlState as {
       pathname?: string;
       search?: string;
       searchParams?: Record<string, string>;
@@ -179,6 +175,17 @@ export default defineAction({
     if (effectiveNavigation) screen.navigation = effectiveNavigation;
     if (url?.pathname) screen.pathname = url.pathname;
     if (selectedObject) screen.selectedObject = selectedObject;
+    // The key can outlive its dashboard (a reload onto a page with no
+    // breakdown table never clears it), so it only counts on that dashboard.
+    const rowBreakdown =
+      nav?.view === "adhoc" && typeof nav.dashboardId === "string"
+        ? ((await readAppStateForCurrentTab("row-breakdown")) as {
+            dashboardId?: unknown;
+          } | null)
+        : null;
+    if (rowBreakdown && rowBreakdown.dashboardId === nav.dashboardId) {
+      screen.rowBreakdown = rowBreakdown;
+    }
 
     if (url?.searchParams) {
       const activeFilters: Record<string, string> = {};
@@ -186,7 +193,7 @@ export default defineAction({
         if (k.startsWith("f_") && v) activeFilters[k] = v;
         if (
           url.pathname?.startsWith("/sessions") &&
-          SESSION_FILTER_KEYS.has(k) &&
+          SESSION_FILTER_KEY_SET.has(k) &&
           v
         ) {
           activeFilters[k] = v;
@@ -202,11 +209,26 @@ export default defineAction({
         const orgId = getRequestOrgId() || null;
         const email = getRequestUserEmail();
         if (email) {
-          const stored = await getDashboard(nav.dashboardId, {
+          const opened = await openDashboard(nav.dashboardId, {
             email,
             orgId,
           });
-          if (stored) {
+          const stored = opened?.saved;
+          if (opened?.builtin) {
+            const builtin = opened.builtin;
+            screen.dashboard = fitDashboardScreenContext(
+              buildDashboardSeedAgentContext(nav.dashboardId, builtin.config, {
+                forAgent: true,
+                annotationSummary: await loadDashboardAnnotationSummary(
+                  { scope: { email, orgId }, editable: true },
+                  nav.dashboardId,
+                  builtin.config,
+                  url?.searchParams,
+                ),
+              }),
+              SCREEN_DASHBOARD_CHAR_BUDGET,
+            );
+          } else if (stored) {
             // The page draws what get-sql-dashboard returns: for a first-party
             // dashboard, the repaired SQL, not the stored SQL.
             const dashboard = {
@@ -229,6 +251,7 @@ export default defineAction({
                         }),
                         dashboard.id,
                         dashboard.config as Record<string, unknown>,
+                        url?.searchParams,
                       )
                     : undefined,
               }),
@@ -286,9 +309,10 @@ export default defineAction({
         const scope = { userEmail: email, orgId: getRequestOrgId() || null };
         try {
           if (nav?.recordingId) {
-            screen.sessionReplay = await getSessionReplaySummary(
-              nav.recordingId,
+            screen.sessionReplay = await withSessionsTriage(
+              await getSessionReplaySummary(nav.recordingId, scope),
               scope,
+              "[view-screen]",
             );
           } else {
             const params = url?.searchParams ?? {};
@@ -318,6 +342,7 @@ export default defineAction({
               hasNetworkErrors: params.hasNetworkErrors === "true",
               hasRageClicks: params.hasRageClicks === "true",
               emailDomain: params.emailDomain || undefined,
+              environment: readTrafficEnvironment(params.environment),
               visitorType:
                 params.visitorType === "internal" ||
                 params.visitorType === "work" ||
@@ -347,8 +372,11 @@ export default defineAction({
             const urlSlow = isSlowSessionFilter(params.slow)
               ? params.slow
               : undefined;
+            const urlUnused = isOutputUseApp(params[UNUSED_OUTPUT_PARAM])
+              ? params[UNUSED_OUTPUT_PARAM]
+              : undefined;
             // Match the page: event conditions, friction filters and sorts,
-            // the slow filter, and row friction and speed hints apply only
+            // the slow and unused filters, and row friction and speed hints apply only
             // with the Lab on. A failed Lab read is reported, and the base
             // list is still read without them.
             let triageLabEnabled = false;
@@ -377,6 +405,7 @@ export default defineAction({
               }
               if (urlFrictionSort) filters.sort = urlFrictionSort;
               if (urlSlow) filters.slow = urlSlow;
+              if (urlUnused) filters.unused = urlUnused;
             }
             const result = await listSessionRecordingsPage(scope, {
               ...filters,
@@ -423,6 +452,16 @@ export default defineAction({
                 ...(speed.status === "fulfilled"
                   ? { performance: speed.value.performance[recording.id] }
                   : {}),
+                ...(result.outputs
+                  ? {
+                      outputs: result.outputs[recording.id],
+                      ...(result.omittedOutputs?.[recording.id]
+                        ? {
+                            omittedOutputs: result.omittedOutputs[recording.id],
+                          }
+                        : {}),
+                    }
+                  : {}),
               }));
             }
             // The URL's sort and Lab conditions are not what was applied
@@ -442,6 +481,9 @@ export default defineAction({
                 filters.frictionSignals;
             }
             if (filters.slow) activeFilters.slow = filters.slow;
+            if (filters.unused) {
+              activeFilters[UNUSED_OUTPUT_PARAM] = filters.unused;
+            }
             if (Object.keys(activeFilters).length > 0) {
               screen.activeFilters = activeFilters;
             }
@@ -467,6 +509,9 @@ export default defineAction({
               ...(performanceCoverageStartedAt !== undefined
                 ? { performanceCoverageStartedAt }
                 : {}),
+              ...(result.outputCoverageStartedAt !== undefined
+                ? { outputCoverageStartedAt: result.outputCoverageStartedAt }
+                : {}),
               ...(urlHasEventConditions && !triageLabEnabled
                 ? { eventConditionsNotApplied: urlEventConditions }
                 : {}),
@@ -481,6 +526,9 @@ export default defineAction({
                 : {}),
               ...(urlSlow && !triageLabEnabled
                 ? { slowFilterNotApplied: urlSlow }
+                : {}),
+              ...(urlUnused && !triageLabEnabled
+                ? { unusedFilterNotApplied: urlUnused }
                 : {}),
               truncated:
                 result.recordings.length <
@@ -713,7 +761,7 @@ export default defineAction({
               screen.monitor = {
                 id: monitor.id,
                 name: monitor.name,
-                url: monitor.url,
+                url: maskMonitorUrl(monitor.url) ?? UNREADABLE_URL,
                 method: monitor.method,
                 enabled: monitor.enabled,
                 severity: monitor.severity,
@@ -746,7 +794,7 @@ export default defineAction({
             screen.monitors = monitors.map((monitor) => ({
               id: monitor.id,
               name: monitor.name,
-              url: monitor.url,
+              url: maskMonitorUrl(monitor.url) ?? UNREADABLE_URL,
               enabled: monitor.enabled,
               lastStatus: monitor.lastStatus,
               lastCheckedAt: monitor.lastCheckedAt,

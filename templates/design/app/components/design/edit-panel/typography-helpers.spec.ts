@@ -14,7 +14,6 @@ import {
   resolveLetterSpacingFieldValue,
   parseTextDecorationLineTokens,
   resolveLineHeightFieldValue,
-  resolveFixedResizeDimension,
   resolveFontFamilyFieldValue,
   resolveFontFamilySelectValue,
   splitFontFamilyList,
@@ -160,34 +159,7 @@ describe("isKnownFontWeight", () => {
   });
 });
 
-describe("resolveFixedResizeDimension", () => {
-  it("preserves an existing authored (non-auto) size verbatim", () => {
-    expect(resolveFixedResizeDimension("240px", false, 999)).toBe("240px");
-  });
-
-  it("falls back to the current rendered bounding size when auto", () => {
-    expect(resolveFixedResizeDimension(undefined, true, 340)).toBe("340px");
-    expect(resolveFixedResizeDimension("max-content", true, 128.4)).toBe(
-      "128px",
-    );
-  });
-
-  it("rounds a fractional bounding size to the nearest whole pixel", () => {
-    expect(resolveFixedResizeDimension(undefined, true, 199.6)).toBe("200px");
-  });
-
-  it("never emits a zero or negative fallback size", () => {
-    expect(resolveFixedResizeDimension(undefined, true, 0)).toBe("1px");
-    expect(resolveFixedResizeDimension(undefined, true, -5)).toBe("1px");
-  });
-
-  it("treats a non-finite bounding size as zero rather than NaN", () => {
-    expect(resolveFixedResizeDimension(undefined, true, Number.NaN)).toBe(
-      "1px",
-    );
-  });
-});
-
+// oracle-change: resolveFixedResizeDimension was removed with the Text box row; Layout owns text sizing
 describe("line-height field values", () => {
   it("preserves authored px and percent values across the computed px fallback", () => {
     expect(resolveLineHeightFieldValue("30%", "24px", "16px")).toEqual({
@@ -196,7 +168,7 @@ describe("line-height field values", () => {
       unit: "%",
     });
     expect(resolveLineHeightFieldValue("30px", "24px", "16px")).toEqual({
-      text: "30px",
+      text: "30",
       value: 30,
       unit: "px",
     });
@@ -210,11 +182,25 @@ describe("line-height field values", () => {
     });
   });
 
-  it("uses computed pixels for Auto scrub steps and accepts pixel or percent input", () => {
+  it("shows an em line height as the percentage it equals, so a bare number still means px", () => {
+    const field = resolveLineHeightFieldValue("1.25em", "20px", "16px");
+    expect(field).toEqual({ text: "125%", value: 125, unit: "%" });
+    expect(parseLineHeightInput("130%", field)).toMatchObject({
+      cssValue: "130%",
+    });
+    expect(parseLineHeightInput("30", field)).toMatchObject({
+      cssValue: "30px",
+    });
+  });
+
+  it("shows normal and auto as Normal, scrubs from computed pixels, and accepts pixel or percent input", () => {
     const auto = resolveLineHeightFieldValue("normal", "19.2px", "16px");
-    expect(auto).toEqual({ text: "Auto", value: 19.2, unit: "px" });
+    expect(auto).toEqual({ text: "Normal", value: 19.2, unit: "px" });
+    expect(resolveLineHeightFieldValue("auto", "19.2px", "16px").text).toBe(
+      "Normal",
+    );
     expect(parseLineHeightInput("30", auto)).toMatchObject({
-      text: "30px",
+      text: "30",
       value: 30,
       unit: "px",
       cssValue: "30px",
@@ -225,36 +211,36 @@ describe("line-height field values", () => {
       unit: "%",
       cssValue: "150%",
     });
-    expect(parseLineHeightInput("Auto", auto)).toMatchObject({
-      text: "Auto",
+    expect(parseLineHeightInput("Normal", auto)).toMatchObject({
+      text: "Normal",
       cssValue: "normal",
     });
   });
 
-  it("uses a measured normal line box when computed CSS remains Auto", () => {
+  it("uses a measured normal line box when computed CSS remains normal", () => {
     expect(
       resolveLineHeightFieldValue("normal", "normal", "16px", "19px"),
-    ).toEqual({ text: "Auto", value: 19, unit: "px" });
+    ).toEqual({ text: "Normal", value: 19, unit: "px" });
   });
 
   it("defaults bare input to pixels from percentage mode", () => {
     expect(parseLineHeightInput("30", { value: 150, unit: "%" })).toMatchObject(
       {
-        text: "30px",
+        text: "30",
         value: 30,
         unit: "px",
         cssValue: "30px",
       },
     );
     expect(parseLineHeightInput("0", { value: 125, unit: "%" })).toMatchObject({
-      text: "0px",
+      text: "0",
       value: 0,
       unit: "px",
       cssValue: "0px",
     });
     expect(parseLineHeightInput("+5", { value: 150, unit: "%" })).toMatchObject(
       {
-        text: "5px",
+        text: "5",
         value: 5,
         unit: "px",
         cssValue: "5px",
@@ -276,10 +262,10 @@ describe("line-height field values", () => {
     expect(parseLineHeightInput("1.5%%", { value: 16, unit: "px" })).toBeNull();
     expect(
       parseLineHeightInput("24px", { value: 16, unit: "px" }),
-    ).toMatchObject({ text: "24px", value: 24, unit: "px", cssValue: "24px" });
+    ).toMatchObject({ text: "24", value: 24, unit: "px", cssValue: "24px" });
     expect(
       parseLineHeightInput("1.5", { value: 16, unit: "px" }),
-    ).toMatchObject({ text: "1.5px", value: 1.5, unit: "px" });
+    ).toMatchObject({ text: "1.5", value: 1.5, unit: "px" });
   });
 });
 
@@ -581,7 +567,7 @@ describe("parseLetterSpacingInput / resolveLetterSpacingFieldValue", () => {
       unit: "%",
     });
     expect(resolveLetterSpacingFieldValue("2px", "2px")).toEqual({
-      text: "2px",
+      text: "2",
       value: 2,
       unit: "px",
     });

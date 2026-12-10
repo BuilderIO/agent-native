@@ -1,3 +1,7 @@
+import {
+  createAgentThreadState,
+  reduceAgentEvent,
+} from "@agent-native/agentkit/client";
 import type {
   AgentActionInvocation,
   AgentActionResult,
@@ -14,8 +18,10 @@ import type {
   AgentEvent,
   AgentInteraction,
   AgentMessage,
+  AgentMessagePart,
   AgentObjectReference,
   AgentParticipant,
+  AgentQueuedSubmissionReceipt,
   AgentRunStatus,
   AgentRequestAttachment,
   AgentTask,
@@ -40,10 +46,11 @@ import {
   inferAgentActivityKind,
   negotiateAgentKitProtocolVersion,
   resumeEntryFromApproval,
+  parseForkThreadInput,
   resumeOptionId,
 } from "@agent-native/agentkit/protocol";
 
-import { approvalKeyForHistory } from "../../agent/approval-key.js";
+import { approvalKeyForPrivateHistory } from "../../agent/approval-key.js";
 import {
   AUTO_CONTINUE_OF_RUN_METADATA_KEY,
   AUTO_CONTINUE_PROMPT,
@@ -53,17 +60,26 @@ import {
   type AutoContinueRefusalCode,
 } from "../../agent/auto-continue.js";
 import type { AgentChatAttachment } from "../../agent/types.js";
+import {
+  RUN_CODE_TOOL_NAME,
+  runCodeResultFailure,
+} from "../../coding-tools/run-code-result.js";
 import { isPersistableAttachmentUrl } from "../../shared/attachments.js";
 import { parseBase64DataUrl } from "../../shared/data-url.js";
 import {
   emitChatFirstOpenApp,
+  emitChatFirstOpenAppStart,
   emitChatFirstOpenBrowser,
 } from "../chat-first-state.js";
+import { toolDisplayName } from "../tool-display.js";
 import {
   decideAfterStreamClosed,
   runOutcomeForCode,
+  transition,
+  type RunPhase,
   type RunAuthorityRead,
   type RunOutcomeReport,
+  type ServerRunState,
   type RunTerminalSource,
   type StreamClosedDecision,
   type TerminalDrain,
@@ -111,6 +127,16 @@ export interface CreateAgentKitProtocolAdapterOptions {
    * changes the run.
    */
   readonly onRunOutcome?: (report: RunOutcomeReport) => void;
+  /**
+   * The text of the reply the server saved for a finished run, or null when it
+   * saved no settled reply for that run. Read only when the run's own events
+   * could not be read to its terminal event, to finish a reply cut short.
+   */
+  readonly readSavedReplyText?: (input: {
+    threadId: string;
+    runId: string;
+    signal: AbortSignal;
+  }) => Promise<string | null>;
   /** Maximum replay events retained for each process-local run. */
   readonly maxRetainedEvents?: number;
   /**
@@ -132,6 +158,11 @@ export interface CreateAgentKitProtocolAdapterOptions {
 }
 
 export interface AgentKitProtocolAdapter extends AgentTransport {
+  replayTerminalRun(input: {
+    threadId: string;
+    runId: string;
+    signal?: AbortSignal;
+  }): Promise<AgentEvent[]>;
   dispose(): Promise<void>;
 }
 
@@ -146,6 +177,7 @@ interface ProtocolRun {
   readonly runId: string;
   readonly threadId: string;
   readonly session: AgentChatRuntimeSession;
+  readonly startMessageId?: string;
   turn: AgentChatRuntimeTurn;
   events: AgentEvent[];
   firstRetainedSequence: number;
@@ -167,8 +199,9 @@ interface ProtocolRun {
   quietAuthorityReads?: number;
   subscribeFailures?: number;
   initialAuthorityRead?: RunAuthorityRead;
+  restoredPendingConnectionRequestId?: string | null;
+  restoredRunStatus?: ServerRunState["status"];
   terminalDrain?: TerminalDrain;
-  readingTerminalDrain?: boolean;
   successorWaitStartedAtMs?: number;
   /** Time-limit stops already sent for continuation, with any refusal. */
   autoContinueAsked?: Map<string, AutoContinueRefusalCode | null>;
@@ -176,13 +209,12 @@ interface ProtocolRun {
   terminalSource?: RunTerminalSource;
   /** A stream of this run closed with no terminal event at least once. */
   pipeClosedBeforeTerminal?: boolean;
-  /** Restored after a reload: its first "stream" is a placeholder, not a pipe. */
-  restoredWithoutStream?: boolean;
-  /**
-   * The runtime run's own interruption, held until the server says whether a
-   * newer run already carries the turn (the stale-run reaper starts one).
-   */
-  heldInterruption?: AgentError;
+  cancelStreamDrained?: boolean;
+  pendingCancellation?: Promise<void>;
+  readerCursors?: Set<{ through: number }>;
+  awaitingReaders?: boolean;
+  /** A restored decline must verify its request against the replayed stream. */
+  requiresRestoredConnectionRequestReplay?: boolean;
   outcomeReported?: boolean;
   pendingWidgets: Map<string, AgentWidget>;
   actions: Map<string, AgentActionInvocation>;
@@ -192,12 +224,24 @@ interface ProtocolRun {
   terminalAppendDepth: number;
   pumpPromise: Promise<void> | null;
   continuationPromise: Promise<void> | null;
-  streamClosed: boolean;
-  terminal: boolean;
-  waitingForContinuation: boolean;
+  phase: RunPhase;
   pendingApprovalId?: string;
   pendingConnectionRequestId?: string;
+  pendingConnectionResponses?: number;
   listeners: Set<() => void>;
+}
+
+function isRunTerminal(run: ProtocolRun): boolean {
+  return run.phase.type === "terminal" || run.phase.type === "disposed";
+}
+
+function isRunCancelling(run: ProtocolRun): boolean {
+  return run.phase.type === "cancelling";
+}
+
+// The phase can change during awaits and event handling, despite local narrowing.
+function isRunPhase(run: ProtocolRun, phase: RunPhase["type"]): boolean {
+  return run.phase.type === phase;
 }
 
 function isTerminalRunStatus(
@@ -213,9 +257,30 @@ const RUNTIME_EVENT_TYPE = "x-core.runtime-event";
 const RUNTIME_USAGE_EVENT_TYPE = "x-core.usage";
 const DEFAULT_MAX_RETAINED_EVENTS = 1_000;
 const DEFAULT_MAX_RETAINED_RUNS = 100;
+const MAX_OMISSION_RANGE = 256;
 const DEFAULT_RETAINED_RUN_TTL_MS = 30 * 60 * 1_000;
 const MAX_DURABLE_RESUME_ATTEMPTS = 3;
 const MAX_TIMER_DELAY_MS = 2_147_483_647;
+const RESTORED_CONNECTION_REQUEST_REPLAY_TIMEOUT_MS = 5_000;
+const CANCEL_STREAM_DRAIN_MS = 3_000;
+const RUN_SETTLING_RUNTIME_EVENTS: ReadonlySet<string> = new Set([
+  "done",
+  "error",
+  "approval-request",
+  "connection-request",
+]);
+const RESTORED_CONNECTION_REQUEST_UNVERIFIED_MESSAGE =
+  "Could not verify whether the restored connection request is still pending.";
+
+function restoredConnectionRequestUnverifiedError() {
+  return Object.assign(
+    new Error(RESTORED_CONNECTION_REQUEST_UNVERIFIED_MESSAGE),
+    {
+      code: "connection_request_unverified" as const,
+      retryable: true as const,
+    },
+  );
+}
 
 const DISCOVERABLE_CAPABILITIES = [
   "actions",
@@ -274,6 +339,7 @@ function runtimeAttachmentFromFilePart(part: FilePart) {
     ...(part.fileId ? { id: part.fileId } : {}),
     ...(mediaType ? { mediaType, contentType: mediaType } : {}),
     ...(part.url ? { url: part.url } : {}),
+    ...(part.omitted ? { omitted: part.omitted } : {}),
   };
 }
 
@@ -286,52 +352,61 @@ function runtimeRequestAttachments(args: {
       part.type === "file" ? [runtimeAttachmentFromFilePart(part)] : [],
     ) ?? [];
   for (const requestAttachment of args.requestAttachments ?? []) {
-    const originalUrl = requestAttachment.referenceUrl;
-    const originalIndex = originalUrl
-      ? attachments.findIndex((attachment) => attachment.url === originalUrl)
+    const referenceUrl = requestAttachment.referenceUrl;
+    const originalUrl = referenceUrl;
+    const originalLookupUrl = originalUrl ?? requestAttachment.url;
+    const originalIndex = originalLookupUrl
+      ? attachments.findIndex(
+          (attachment) => attachment.url === originalLookupUrl,
+        )
       : -1;
-    if (typeof requestAttachment.data === "string") {
-      const imageUrl = requestAttachment.url ?? originalUrl;
-      const keepsOriginalReference =
-        originalUrl !== undefined &&
-        imageUrl !== undefined &&
-        originalUrl !== imageUrl;
-      if (keepsOriginalReference) {
-        const original = originalIndex >= 0 ? attachments[originalIndex] : null;
-        const reference = {
-          type: "file",
-          name: original?.name || requestAttachment.name,
-          contentType: original?.contentType || requestAttachment.contentType,
-          url: originalUrl,
-          referenceOnly: true,
-        };
-        if (originalIndex >= 0) attachments.splice(originalIndex, 1, reference);
-        else attachments.push(reference);
+    const addReferenceOnly = (replaceOriginal: boolean) => {
+      const original = originalIndex >= 0 ? attachments[originalIndex] : null;
+      const reference: AgentChatAttachment = {
+        type: "file",
+        name: original?.name || requestAttachment.name,
+        contentType: original?.contentType || requestAttachment.contentType,
+        ...(original?.id ? { id: original.id } : {}),
+        ...(original?.mediaType ? { mediaType: original.mediaType } : {}),
+        url: originalLookupUrl,
+        referenceOnly: true,
+      };
+      if (replaceOriginal && originalIndex >= 0) {
+        attachments.splice(originalIndex, 1, reference);
+      } else {
+        attachments.push(reference);
       }
-      const image = {
+    };
+    if (typeof requestAttachment.data === "string") {
+      // The image's identity is exactly what the client fingerprinted: its own
+      // url, never one derived from referenceUrl. An original file part is kept
+      // as a reference (even when the image shares its url), so the submitted
+      // file fingerprint still matches the mapped attachments.
+      const imageUrl = requestAttachment.url;
+      const keepsOriginalReference =
+        originalIndex >= 0 ||
+        (originalUrl !== undefined &&
+          imageUrl !== undefined &&
+          originalUrl !== imageUrl);
+      if (keepsOriginalReference) {
+        addReferenceOnly(originalIndex >= 0);
+      }
+      attachments.push({
         type: "image",
         name: requestAttachment.name,
         contentType: requestAttachment.contentType,
         data: requestAttachment.data,
         ...(imageUrl ? { url: imageUrl } : {}),
-      };
-      if (originalIndex >= 0 && !keepsOriginalReference) {
-        attachments.splice(originalIndex, 1, image);
-      } else {
-        attachments.push(image);
-      }
+        ...(referenceUrl ? { referenceUrl } : {}),
+      });
       continue;
     }
 
-    if (originalIndex >= 0 && originalUrl) {
-      const original = attachments[originalIndex]!;
-      attachments.splice(originalIndex, 1, {
-        type: "file",
-        name: original.name || requestAttachment.name,
-        contentType: original.contentType,
-        url: originalUrl,
-        referenceOnly: true,
-      });
+    if (
+      originalUrl &&
+      (originalIndex < 0 || requestAttachment.url !== originalUrl)
+    ) {
+      addReferenceOnly(originalIndex >= 0);
     }
     if (typeof requestAttachment.url === "string") {
       attachments.push({
@@ -339,6 +414,7 @@ function runtimeRequestAttachments(args: {
         name: requestAttachment.name,
         contentType: requestAttachment.contentType,
         url: requestAttachment.url,
+        ...(referenceUrl ? { referenceUrl } : {}),
       });
     }
   }
@@ -441,6 +517,20 @@ function mergeProtocolMetadata(
     merged[AGENT_NATIVE_PROTOCOL_METADATA_KEY] = native;
   }
   return merged;
+}
+
+function withQueuedMessageIdMetadata(
+  metadata: Record<string, unknown> | undefined,
+  messageId: string | undefined,
+): Record<string, unknown> | undefined {
+  if (messageId === undefined) return metadata;
+  return {
+    ...metadata,
+    custom: {
+      ...asRecord(metadata?.custom),
+      agentNativeQueuedMessageId: messageId,
+    },
+  };
 }
 
 const PROTECTED_PROTOCOL_METADATA_KEYS = [
@@ -728,6 +818,92 @@ function runtimeInteractionToProtocol(
   };
 }
 
+const DELEGATED_ACTIVITY_KIND = "agent-native/agent-activity";
+const MAX_DELEGATED_SUMMARY_STEPS = 12;
+const MAX_DELEGATED_REPLY_CHARS = 600;
+
+/** What a delegated agent's tool call touched: a file, path or command. */
+function delegatedToolTarget(input: unknown): string {
+  if (typeof input !== "string" || !input) return "";
+  let target: unknown;
+  try {
+    const parsed = JSON.parse(input) as Record<string, unknown>;
+    target =
+      parsed.file ??
+      parsed.file_path ??
+      parsed.filePath ??
+      parsed.path ??
+      parsed.pattern ??
+      parsed.command;
+  } catch {
+    // coercion-ok: tool input is free text when it is not JSON.
+    return "";
+  }
+  if (typeof target !== "string" || !target.trim()) return "";
+  const oneLine = target.replace(/\s+/g, " ").trim();
+  return oneLine.length > 80 ? `${oneLine.slice(0, 79)}…` : oneLine;
+}
+
+/**
+ * A delegated agent's run as readable steps (its tool calls and what each
+ * touched, then its latest reply) for the expanded activity row. The raw
+ * snapshot has no renderer, so without this the row opens onto nothing.
+ */
+function delegatedActivitySummary(data: unknown): AgentMessagePart[] | null {
+  if (
+    !data ||
+    typeof data !== "object" ||
+    (data as { kind?: unknown }).kind !== DELEGATED_ACTIVITY_KIND
+  ) {
+    return null;
+  }
+  const snapshot = data as {
+    toolCalls?: Array<{ name?: unknown; status?: unknown; input?: unknown }>;
+    responseText?: unknown;
+    response?: unknown;
+  };
+  const tools = Array.isArray(snapshot.toolCalls) ? snapshot.toolCalls : [];
+  const shown = tools.slice(-MAX_DELEGATED_SUMMARY_STEPS);
+  const lines: string[] = [];
+  if (tools.length > shown.length) {
+    lines.push(`- ${tools.length - shown.length} earlier steps`);
+  }
+  for (const tool of shown) {
+    const name =
+      typeof tool.name === "string" && tool.name ? tool.name : "Step";
+    const target = delegatedToolTarget(tool.input);
+    const status =
+      tool.status === "running"
+        ? "running"
+        : tool.status === "error" || tool.status === "failed"
+          ? "failed"
+          : "done";
+    lines.push(`- **${name}**${target ? ` \`${target}\`` : ""} · ${status}`);
+  }
+  const reply =
+    typeof snapshot.responseText === "string"
+      ? snapshot.responseText
+      : Array.isArray(snapshot.response)
+        ? snapshot.response.filter((part) => typeof part === "string").join("")
+        : "";
+  const trimmedReply = reply.trim();
+  const parts: AgentMessagePart[] = [];
+  if (lines.length) {
+    parts.push({ type: "text", text: lines.join("\n"), format: "markdown" });
+  }
+  if (trimmedReply) {
+    parts.push({
+      type: "text",
+      text:
+        trimmedReply.length > MAX_DELEGATED_REPLY_CHARS
+          ? `${trimmedReply.slice(0, MAX_DELEGATED_REPLY_CHARS - 1)}…`
+          : trimmedReply,
+      format: "markdown",
+    });
+  }
+  return parts.length ? parts : null;
+}
+
 function runtimeStructuredActivity(
   activity: Extract<AgentChatRuntimeEvent, { type: "activity" }>["activity"],
 ): AgentActivity {
@@ -748,7 +924,7 @@ function runtimeStructuredActivity(
     ...(activity.data === undefined
       ? {}
       : {
-          summary: [
+          summary: delegatedActivitySummary(activity.data) ?? [
             {
               type: "data",
               data: activity.data,
@@ -854,6 +1030,7 @@ function runtimeFileUrl(
 function runtimePartToProtocolPart(
   part: AgentChatRuntimeContentPart,
   fallbackTextFormat?: TextPart["format"],
+  privateMessage = false,
 ): AgentMessage["parts"][number] {
   switch (part.type) {
     case "text":
@@ -880,7 +1057,13 @@ function runtimePartToProtocolPart(
         mediaType: part.mediaType,
         url: runtimeFileUrl(part),
       } satisfies FilePart;
-    case "tool-call":
+    case "tool-call": {
+      const approvalAskId = approvalKeyForPrivateHistory(part.approval?.askId);
+      const approvalKey = part.approval?.askId
+        ? approvalAskId
+        : privateMessage || part.omitFromPersistedHistory === true
+          ? undefined
+          : part.approval?.approvalKey;
       return {
         type: "data",
         mediaType: AGENT_TOOL_CALL_HISTORY_MEDIA_TYPE,
@@ -889,18 +1072,11 @@ function runtimePartToProtocolPart(
           name: part.toolName,
           input: part.input,
           inputText: part.inputText,
-          ...(part.approval?.approvalKey
-            ? {
-                approvalKey: part.approval.askId
-                  ? approvalKeyForHistory(part.approval.approvalKey)
-                  : part.approval.approvalKey,
-              }
-            : {}),
-          ...(part.approval?.askId
-            ? { approvalAskId: part.approval.askId }
-            : {}),
+          ...(approvalKey ? { approvalKey } : {}),
+          ...(approvalKey && approvalAskId ? { approvalAskId } : {}),
         },
       } satisfies DataPart;
+    }
     case "tool-result":
       return {
         type: "data",
@@ -939,11 +1115,14 @@ function runtimeMessageToProtocolMessage(
 ): AgentMessage {
   const textFormat =
     message.role === "assistant" ? fallbackTextFormat : undefined;
+  const privateMessage =
+    asRecord(asRecord(message.metadata)?.custom)?.omitFromPersistedHistory ===
+    true;
   return {
     id: message.id,
     role: message.role,
     parts: message.content.map((part) =>
-      runtimePartToProtocolPart(part, textFormat),
+      runtimePartToProtocolPart(part, textFormat, privateMessage),
     ),
     createdAt: message.createdAt,
     status: message.status,
@@ -1079,7 +1258,7 @@ function runtimeToolStatus(
 }
 
 function runtimeActivityLabel(name: string): string {
-  const label = name
+  const label = (toolDisplayName(name) ?? name)
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/[_-]+/g, " ")
     .trim();
@@ -1391,19 +1570,24 @@ export function createAgentKitProtocolAdapter(
     sessionId: string;
     runId?: string;
     turnId?: string;
+    includePendingConnectionRequest?: boolean;
+    signal?: AbortSignal;
   }): Promise<RunAuthorityRead> {
     if (!runAuthority) {
       throw new Error("The runtime does not provide run authority.");
     }
+    const { signal, ...request } = input;
     try {
-      return {
-        kind: "read",
-        state: await runAuthority.readRunState({
-          ...input,
-          abortSignal: readers.signal,
-        }),
-      };
+      const state = await runAuthority.readRunState({
+        ...request,
+        abortSignal: signal
+          ? AbortSignal.any([readers.signal, signal])
+          : readers.signal,
+      });
+      signal?.throwIfAborted();
+      return { kind: "read", state };
     } catch (error) {
+      signal?.throwIfAborted();
       const failure = asRecord(error);
       return failure?.retryable === false
         ? {
@@ -1445,7 +1629,7 @@ export function createAgentKitProtocolAdapter(
     const owners = [...runs.values()].filter(
       (run) => run.threadId === threadId && run.turn.id === turnId,
     );
-    const activeOwners = owners.filter((run) => !run.terminal);
+    const activeOwners = owners.filter((run) => !isRunTerminal(run));
     if (activeOwners.length > 1) {
       throw new Error(
         `Turn ${turnId} is owned by multiple active AgentKit runs in thread ${threadId}.`,
@@ -1457,9 +1641,18 @@ export function createAgentKitProtocolAdapter(
   function indexRun(
     run: ProtocolRun,
     runtimeRunId = run.turn.runId ?? run.runId,
-  ): void {
+    allowReplay = false,
+  ): ProtocolRun {
     const existingRun = runs.get(run.runId);
     if (existingRun && existingRun !== run) {
+      if (
+        allowReplay &&
+        existingRun.threadId === run.threadId &&
+        existingRun.turn.id !== undefined &&
+        existingRun.turn.id === run.turn.id
+      ) {
+        return existingRun;
+      }
       throw new Error(`Duplicate AgentKit run id: ${run.runId}`);
     }
     if (runtimeRunId && runtimeRunId !== run.runId) {
@@ -1475,7 +1668,7 @@ export function createAgentKitProtocolAdapter(
         previousRun &&
         previousRun !== run &&
         runs.get(previousRun.runId) === previousRun &&
-        !previousRun.terminal
+        !isRunTerminal(previousRun)
       ) {
         throw new Error(
           `Runtime run id ${runtimeRunId} is already owned by active AgentKit run ${previousRun.runId}.`,
@@ -1484,6 +1677,7 @@ export function createAgentKitProtocolAdapter(
       runtimeRunAliases.set(aliasKey, run);
     }
     runs.set(run.runId, run);
+    return run;
   }
 
   async function resolveRuntimeRunOwner(
@@ -1491,11 +1685,14 @@ export function createAgentKitProtocolAdapter(
     runtimeRunId: string,
     sessionId?: string,
     authorityRead?: RunAuthorityRead,
+    signal?: AbortSignal,
   ): Promise<{ owner?: ProtocolRun; read?: RunAuthorityRead }> {
     if (!runAuthority) return {};
     const candidates = [...runs.values()].filter(
       (run) =>
-        run.threadId === threadId && !run.terminal && Boolean(run.turn.id),
+        run.threadId === threadId &&
+        !isRunTerminal(run) &&
+        Boolean(run.turn.id),
     );
     const candidate = candidates[0];
     const resolvedSessionId = sessionId ?? candidate?.session.id;
@@ -1506,6 +1703,7 @@ export function createAgentKitProtocolAdapter(
       (await readAuthoritativeRunState({
         sessionId: resolvedSessionId,
         runId: runtimeRunId,
+        signal,
       }));
     if (read.kind !== "read") return { read };
     const { state } = read;
@@ -1538,7 +1736,9 @@ export function createAgentKitProtocolAdapter(
 
     const currentCandidates = [...runs.values()].filter(
       (run) =>
-        run.threadId === threadId && !run.terminal && Boolean(run.turn.id),
+        run.threadId === threadId &&
+        !isRunTerminal(run) &&
+        Boolean(run.turn.id),
     );
     const owners = currentCandidates.filter(
       (run) => run.turn.id === state.turnId,
@@ -1575,7 +1775,7 @@ export function createAgentKitProtocolAdapter(
     const nextExpiry = [...runs.values()]
       .filter(
         (run) =>
-          run.terminal &&
+          isRunTerminal(run) &&
           run.activeReaders === 0 &&
           run.terminalAtMs !== undefined,
       )
@@ -1597,7 +1797,7 @@ export function createAgentKitProtocolAdapter(
 
   function pruneRetainedRuns(referenceTimeMs = timeMs()): void {
     const evictable = [...runs.values()].filter(
-      (run) => run.terminal && run.activeReaders === 0,
+      (run) => isRunTerminal(run) && run.activeReaders === 0,
     );
     for (const run of evictable) {
       if (
@@ -1609,12 +1809,7 @@ export function createAgentKitProtocolAdapter(
     }
 
     const retainedCompleted = [...runs.values()]
-      .filter(
-        (run) =>
-          run.terminal &&
-          !run.waitingForContinuation &&
-          run.activeReaders === 0,
-      )
+      .filter((run) => isRunTerminal(run) && run.activeReaders === 0)
       .sort((left, right) => left.lastAccessedAtMs - right.lastAccessedAtMs);
     while (retainedCompleted.length > maxRetainedRuns) {
       const run = retainedCompleted.shift();
@@ -1807,10 +2002,36 @@ export function createAgentKitProtocolAdapter(
     return session;
   }
 
-  async function restoreRunFromRuntime(input: {
-    threadId: string;
-    runId: string;
-  }): Promise<ProtocolRun> {
+  async function restoreRunFromRuntime(
+    input: {
+      threadId: string;
+      runId: string;
+      signal?: AbortSignal;
+    },
+    restoreOptions: { includePendingConnectionRequest?: boolean } = {},
+  ): Promise<ProtocolRun> {
+    const readPendingConnectionRequestState = async (
+      sessionId: string,
+      runId: string,
+    ): Promise<ServerRunState> => {
+      if (!runAuthority) {
+        throw restoredConnectionRequestUnverifiedError();
+      }
+      const read = await readAuthoritativeRunState({
+        sessionId,
+        runId,
+        includePendingConnectionRequest: true,
+        signal: input.signal,
+      });
+      if (
+        read.kind !== "read" ||
+        !("pendingConnectionRequestId" in read.state) ||
+        read.state.pendingConnectionRequestId === undefined
+      ) {
+        throw restoredConnectionRequestUnverifiedError();
+      }
+      return read.state;
+    };
     if (
       capabilities.resumableRuns !== true ||
       (!runtime.resume && !runtime.subscribe)
@@ -1820,23 +2041,82 @@ export function createAgentKitProtocolAdapter(
     const initialResolution = await resolveRuntimeRunOwner(
       input.threadId,
       input.runId,
+      undefined,
+      undefined,
+      input.signal,
     );
-    if (initialResolution.owner) return initialResolution.owner;
+    if (initialResolution.owner) {
+      if (restoreOptions.includePendingConnectionRequest && runAuthority) {
+        const state = await readPendingConnectionRequestState(
+          initialResolution.owner.session.id,
+          initialResolution.owner.turn.runId ?? input.runId,
+        );
+        initialResolution.owner.restoredPendingConnectionRequestId =
+          state.pendingConnectionRequestId;
+        initialResolution.owner.restoredRunStatus = state.status;
+        initialResolution.owner.initialAuthorityRead = { kind: "read", state };
+      }
+      if (restoreOptions.includePendingConnectionRequest) {
+        initialResolution.owner.requiresRestoredConnectionRequestReplay = true;
+      }
+      return initialResolution.owner;
+    }
     const session = await getSession(input.threadId);
+    input.signal?.throwIfAborted();
     const resolution = await resolveRuntimeRunOwner(
       input.threadId,
       input.runId,
       session.id,
       initialResolution.read,
+      input.signal,
     );
-    if (resolution.owner) return resolution.owner;
-    const state =
-      resolution.read?.kind === "read" ? resolution.read.state : undefined;
+    if (resolution.owner) {
+      if (restoreOptions.includePendingConnectionRequest && runAuthority) {
+        const state = await readPendingConnectionRequestState(
+          resolution.owner.session.id,
+          resolution.owner.turn.runId ?? input.runId,
+        );
+        resolution.owner.restoredPendingConnectionRequestId =
+          state.pendingConnectionRequestId;
+        resolution.owner.restoredRunStatus = state.status;
+        resolution.owner.initialAuthorityRead = { kind: "read", state };
+      }
+      if (restoreOptions.includePendingConnectionRequest) {
+        resolution.owner.requiresRestoredConnectionRequestReplay = true;
+      }
+      return resolution.owner;
+    }
+    const restoreRead =
+      restoreOptions.includePendingConnectionRequest && runAuthority
+        ? await readAuthoritativeRunState({
+            sessionId: session.id,
+            runId:
+              resolution.read?.kind === "read" &&
+              resolution.read.state.status !== "missing"
+                ? resolution.read.state.runId
+                : input.runId,
+            includePendingConnectionRequest: true,
+            signal: input.signal,
+          })
+        : resolution.read;
+    if (
+      restoreOptions.includePendingConnectionRequest &&
+      runAuthority &&
+      (restoreRead?.kind !== "read" ||
+        !("pendingConnectionRequestId" in restoreRead.state) ||
+        restoreRead.state.pendingConnectionRequestId === undefined)
+    ) {
+      throw restoredConnectionRequestUnverifiedError();
+    }
+    input.signal?.throwIfAborted();
+    const state = restoreRead?.kind === "read" ? restoreRead.state : undefined;
     const resumeInput = {
       sessionId: session.id,
       runId: input.runId,
       after: 0,
-      abortSignal: readers.signal,
+      abortSignal: input.signal
+        ? AbortSignal.any([readers.signal, input.signal])
+        : readers.signal,
     };
     // With a run authority, a restored run starts as a closed stream so its
     // first read goes through the same server check as every reconnect.
@@ -1858,6 +2138,10 @@ export function createAgentKitProtocolAdapter(
             runId: input.runId,
             events: await runtime.subscribe!(resumeInput),
           };
+    if (input.signal?.aborted) {
+      await closeDiscardedTurnEvents(turn);
+      input.signal.throwIfAborted();
+    }
     const metadata = mergeTrustedProtocolMetadata(options.metadata, {
       [AGENT_NATIVE_PROTOCOL_METADATA_KEY]: {
         observability: {
@@ -1875,6 +2159,9 @@ export function createAgentKitProtocolAdapter(
       runId: input.runId,
       threadId: input.threadId,
       session,
+      ...(state?.status !== "missing" && state?.startMessageId
+        ? { startMessageId: state.startMessageId }
+        : {}),
       turn: runAuthority
         ? turn
         : {
@@ -1899,14 +2186,22 @@ export function createAgentKitProtocolAdapter(
       terminalAppendDepth: 0,
       pumpPromise: null,
       continuationPromise: null,
-      streamClosed: false,
-      terminal: false,
-      waitingForContinuation: false,
-      ...(runAuthority ? { restoredWithoutStream: true } : {}),
+      phase: { type: runAuthority ? "followingSuccessor" : "streaming" },
+      ...(restoreOptions.includePendingConnectionRequest
+        ? { requiresRestoredConnectionRequestReplay: true }
+        : {}),
       listeners: new Set(),
     };
-    indexRun(run, turn.runId ?? input.runId);
-    if (resolution.read) run.initialAuthorityRead = resolution.read;
+    const indexedRun = indexRun(run, turn.runId ?? input.runId, true);
+    if (indexedRun !== run) {
+      await closeDiscardedTurnEvents(turn);
+      return indexedRun;
+    }
+    if (restoreRead) run.initialAuthorityRead = restoreRead;
+    if (state && "pendingConnectionRequestId" in state) {
+      run.restoredPendingConnectionRequestId = state.pendingConnectionRequestId;
+      run.restoredRunStatus = state.status;
+    }
     append(run, {
       type: "run.started",
       agentId: runtime.id,
@@ -1927,25 +2222,33 @@ export function createAgentKitProtocolAdapter(
     turn: AgentChatRuntimeTurn,
     turnMetadata: Record<string, unknown> | undefined,
     observability?: Record<string, unknown>,
+    start: {
+      attachReplayedRun?: boolean;
+      messageId?: string;
+      queuedMessageId?: string;
+    } = {},
   ): Promise<string> {
     const runId = turn.runId ?? turn.id ?? createId("run");
-    const runMetadata = mergeTrustedProtocolMetadata(
-      options.metadata,
-      turnMetadata,
-      turn.metadata,
-      {
-        [AGENT_NATIVE_PROTOCOL_METADATA_KEY]: {
-          observability: {
-            protocolRunId: runId,
-            ...(turn.runId === undefined ? {} : { runtimeRunId: turn.runId }),
-            runtimeId: runtime.id,
-            sessionId: session.id,
-            ...(turn.id === undefined ? {} : { turnId: turn.id }),
-            threadId,
-            ...observability,
-          },
-        } satisfies AgentNativeProtocolMetadata,
-      },
+    const runMetadata = withQueuedMessageIdMetadata(
+      mergeTrustedProtocolMetadata(
+        options.metadata,
+        turnMetadata,
+        turn.metadata,
+        {
+          [AGENT_NATIVE_PROTOCOL_METADATA_KEY]: {
+            observability: {
+              protocolRunId: runId,
+              ...(turn.runId === undefined ? {} : { runtimeRunId: turn.runId }),
+              runtimeId: runtime.id,
+              sessionId: session.id,
+              ...(turn.id === undefined ? {} : { turnId: turn.id }),
+              threadId,
+              ...observability,
+            },
+          } satisfies AgentNativeProtocolMetadata,
+        },
+      ),
+      start.queuedMessageId,
     );
     setRuntimeRunIdMetadata(runMetadata, turn.runId);
     setRuntimeTurnIdMetadata(runMetadata, turn.id);
@@ -1953,6 +2256,9 @@ export function createAgentKitProtocolAdapter(
       runId,
       threadId,
       session,
+      ...(start.messageId === undefined
+        ? {}
+        : { startMessageId: start.messageId }),
       turn,
       events: [],
       firstRetainedSequence: 1,
@@ -1970,9 +2276,7 @@ export function createAgentKitProtocolAdapter(
       terminalAppendDepth: 0,
       pumpPromise: null,
       continuationPromise: null,
-      streamClosed: false,
-      terminal: false,
-      waitingForContinuation: false,
+      phase: { type: "streaming" },
       listeners: new Set(),
     };
     if (disposed) {
@@ -1981,8 +2285,45 @@ export function createAgentKitProtocolAdapter(
         "The AgentKit adapter was disposed during turn creation.",
       );
     }
+    const existingRun = start.attachReplayedRun
+      ? findRun(threadId, runId)
+      : undefined;
+    if (existingRun) {
+      if (
+        start.messageId === undefined ||
+        existingRun.startMessageId !== start.messageId
+      ) {
+        await closeDiscardedTurnEvents(turn);
+        throw new Error(`Duplicate AgentKit run id: ${runId}`);
+      }
+      const isRuntimeAlias = existingRun.runId !== runId;
+      const isSameRuntimeTurn =
+        existingRun.turn.id !== undefined && existingRun.turn.id === turn.id;
+      if (isRuntimeAlias && !isSameRuntimeTurn && !isRunTerminal(existingRun)) {
+        await closeDiscardedTurnEvents(turn);
+        throw new Error(`Duplicate AgentKit run id: ${runId}`);
+      }
+      if (!isRuntimeAlias || isSameRuntimeTurn) {
+        await closeDiscardedTurnEvents(turn);
+        touchRun(existingRun);
+        ensurePump(existingRun);
+        // Protocol run IDs are authoritative. Runtime aliases only match the turn that
+        // created them.
+        return existingRun.runId;
+      }
+    }
     pruneRetainedRuns(run.lastAccessedAtMs);
-    indexRun(run, turn.runId);
+    let indexedRun: ProtocolRun;
+    try {
+      indexedRun = indexRun(run, turn.runId, start.attachReplayedRun === true);
+    } catch (error) {
+      await closeDiscardedTurnEvents(turn);
+      throw error;
+    }
+    if (indexedRun !== run) {
+      await closeDiscardedTurnEvents(turn);
+      return indexedRun.runId;
+    }
     append(run, {
       type: "run.started",
       agentId: runtime.id,
@@ -2001,6 +2342,58 @@ export function createAgentKitProtocolAdapter(
     await session.dispose?.();
   }
 
+  function drainDiscardedTurnEventIterator(
+    iterator: AsyncIterator<AgentChatRuntimeEvent>,
+  ): void {
+    void (async () => {
+      try {
+        while (!(await iterator.next()).done) {}
+      } catch (error) {
+        console.warn(
+          "[agentkit] Could not drain a discarded runtime event stream",
+          error,
+        );
+      }
+    })();
+  }
+
+  async function closeDiscardedTurnEvents(
+    turn: AgentChatRuntimeTurn,
+  ): Promise<void> {
+    const iterator = turn.events[Symbol.asyncIterator]();
+    let drainStarted = false;
+    const drain = () => {
+      if (drainStarted) return;
+      drainStarted = true;
+      drainDiscardedTurnEventIterator(iterator);
+    };
+    if (!turn.closeEvents && !iterator.return) {
+      drain();
+      return;
+    }
+
+    const attemptCleanup = (cleanup: () => unknown) => {
+      try {
+        void Promise.resolve(cleanup()).catch((error) => {
+          console.warn(
+            "[agentkit] Could not close a discarded runtime event stream",
+            error,
+          );
+          drain();
+        });
+      } catch (error) {
+        console.warn(
+          "[agentkit] Could not close a discarded runtime event stream",
+          error,
+        );
+        drain();
+      }
+    };
+
+    if (turn.closeEvents) attemptCleanup(() => turn.closeEvents?.());
+    if (iterator.return) attemptCleanup(() => iterator.return?.());
+  }
+
   function append(run: ProtocolRun, event: ProtocolEventInput): void {
     const lastType = run.events.at(-1)?.type;
     const terminalStatus =
@@ -2015,7 +2408,7 @@ export function createAgentKitProtocolAdapter(
             ? "cancelled"
             : undefined;
     const terminalFollowup =
-      run.terminal &&
+      isRunTerminal(run) &&
       lastType === "run.status" &&
       ((run.status === "completed" && event.type === "run.completed") ||
         (run.status === "failed" && event.type === "run.failed") ||
@@ -2028,7 +2421,7 @@ export function createAgentKitProtocolAdapter(
       return;
     }
     if (
-      run.terminal &&
+      isRunTerminal(run) &&
       run.terminalAppendDepth === 0 &&
       !terminalFollowup &&
       !(terminalStatus && !isTerminalRunStatus(run.status))
@@ -2102,7 +2495,7 @@ export function createAgentKitProtocolAdapter(
         run.completedAt = protocolEvent.occurredAt;
         run.terminalAtMs = timeMs(protocolEvent.occurredAt);
         run.actions.clear();
-        run.terminal = true;
+        run.phase = transition(run.phase, { type: "terminal" });
         becameTerminal = true;
       }
     } else if (protocolEvent.type === "run.started") {
@@ -2115,14 +2508,14 @@ export function createAgentKitProtocolAdapter(
         run.usage = protocolEvent.usage;
       }
       run.actions.clear();
-      run.terminal = true;
+      run.phase = transition(run.phase, { type: "terminal" });
       becameTerminal = true;
     } else if (protocolEvent.type === "run.cancelled") {
       run.status = "cancelled";
       run.completedAt = protocolEvent.occurredAt;
       run.terminalAtMs = timeMs(protocolEvent.occurredAt);
       run.actions.clear();
-      run.terminal = true;
+      run.phase = transition(run.phase, { type: "terminal" });
       becameTerminal = true;
     } else if (protocolEvent.type === "run.failed") {
       run.status = "failed";
@@ -2130,7 +2523,7 @@ export function createAgentKitProtocolAdapter(
       run.terminalAtMs = timeMs(protocolEvent.occurredAt);
       run.error = protocolEvent.error;
       run.actions.clear();
-      run.terminal = true;
+      run.phase = transition(run.phase, { type: "terminal" });
       becameTerminal = true;
     }
     if (
@@ -2153,6 +2546,7 @@ export function createAgentKitProtocolAdapter(
       options.onRunOutcome({
         runId: run.turn.runId ?? run.runId,
         threadId: run.threadId,
+        ...(run.turn.requestTurnId ? { turnId: run.turn.requestTurnId } : {}),
         outcome:
           event.type === "run.completed"
             ? "succeeded"
@@ -2387,6 +2781,20 @@ export function createAgentKitProtocolAdapter(
           },
           ...attachPendingWidgets(event.messageId),
         ];
+      case "message-replace":
+        run.activeMessageId = event.message.id;
+        run.activeMessageRole = event.message.role;
+        run.activeMessageCompleted = false;
+        return [
+          {
+            type: "message.replaced",
+            ...(base.occurredAt === undefined
+              ? {}
+              : { occurredAt: base.occurredAt }),
+            ...(base.metadata === undefined ? {} : { metadata: base.metadata }),
+            message: runtimeMessageToProtocolMessage(event.message, textFormat),
+          },
+        ];
       case "message-done":
         run.activeMessageId = event.message.id;
         run.activeMessageRole = event.message.role;
@@ -2474,10 +2882,16 @@ export function createAgentKitProtocolAdapter(
           },
         ];
       case "tool-done": {
-        const status = runtimeToolStatus(event.status);
+        const exitFailure =
+          event.status === "completed" && event.toolName === RUN_CODE_TOOL_NAME
+            ? runCodeResultFailure(event.resultText ?? event.result)
+            : undefined;
+        const status = exitFailure ? "failed" : runtimeToolStatus(event.status);
         const error = event.error
           ? protocolError(event.error, "tool_error")
-          : undefined;
+          : exitFailure
+            ? { code: "program_failed", message: exitFailure }
+            : undefined;
         const invocation = run.actions.get(event.toolCallId);
         const previousTool = run.activeTools.get(event.toolCallId);
         const metadata =
@@ -2588,12 +3002,14 @@ export function createAgentKitProtocolAdapter(
             `AgentKit run ${run.runId} received approval ${event.approvalId} while approval ${run.pendingApprovalId} is still pending.`,
           );
         }
-        run.waitingForContinuation = true;
+        run.phase = transition(run.phase, {
+          type: "awaitContinuation",
+          streamClosed: true,
+        });
         run.pendingApprovalId = event.approvalId;
         // AG-UI models an approval interrupt as RUN_FINISHED. Close the wire
         // stream while retaining ownership of the paused Core turn so it can
         // still be resumed, cancelled, or disposed.
-        run.streamClosed = true;
         return [
           {
             type: "run.status",
@@ -2618,6 +3034,7 @@ export function createAgentKitProtocolAdapter(
                   ? { allowPersistentApproval: false }
                   : {}),
                 ...(event.askId ? { approvalAskId: event.askId } : {}),
+                ...(event.actionQuestion ? { actionQuestion: true } : {}),
               },
             } satisfies AgentApprovalRequest,
           },
@@ -2645,9 +3062,11 @@ export function createAgentKitProtocolAdapter(
             `AgentKit run ${run.runId} received connection request ${event.requestId} while ${run.pendingConnectionRequestId} is still pending.`,
           );
         }
-        run.waitingForContinuation = true;
+        run.phase = transition(run.phase, {
+          type: "awaitContinuation",
+          streamClosed: true,
+        });
         run.pendingConnectionRequestId = event.requestId;
-        run.streamClosed = true;
         return [
           { type: "run.status", ...base, status: "awaiting_input" },
           {
@@ -3004,10 +3423,10 @@ export function createAgentKitProtocolAdapter(
           capabilities.resumableRuns === true &&
           runOutcomeForCode(error.code) === "interrupted"
         ) {
-          run.heldInterruption = error;
+          run.phase = transition(run.phase, { type: "interrupted", error });
           return [];
         }
-        run.terminal = true;
+        run.phase = transition(run.phase, { type: "terminal" });
         return [
           { type: "run.status", ...base, status: "failed" },
           { type: "run.failed", ...base, error },
@@ -3015,7 +3434,10 @@ export function createAgentKitProtocolAdapter(
       }
       case "done":
         if (!isTerminalReason(event.reason)) {
-          run.waitingForContinuation = true;
+          run.phase = transition(run.phase, {
+            type: "awaitContinuation",
+            streamClosed: false,
+          });
           return [
             {
               type: "run.status",
@@ -3026,7 +3448,7 @@ export function createAgentKitProtocolAdapter(
             },
           ];
         }
-        run.terminal = true;
+        run.phase = transition(run.phase, { type: "terminal" });
         if (event.reason === "cancelled" || event.reason === "interrupted") {
           return [
             { type: "run.status", ...base, status: "cancelled" },
@@ -3073,6 +3495,26 @@ export function createAgentKitProtocolAdapter(
   function dispatchChatFirstOpenFromRuntimeEvent(
     event: AgentChatRuntimeEvent,
   ): void {
+    const readString = (value: unknown) =>
+      typeof value === "string" && value.trim() ? value.trim() : undefined;
+    if (event.type === "tool-start" && event.toolCall.name === "open_app") {
+      const input = asRecord(event.toolCall.input);
+      if (!input) return;
+      const app = readString(input.app ?? input.appId ?? input.application);
+      const url = readString(input.url ?? input.href);
+      if (!app && !url) return;
+      const path = readString(input.path ?? input.targetPath);
+      const view = readString(input.view);
+      emitChatFirstOpenAppStart({
+        ...(app ? { app } : {}),
+        ...(path ? { path } : {}),
+        ...(url ? { url } : {}),
+        ...(view ? { view } : {}),
+        ...(input.focus === true ? { focus: true } : {}),
+        optimistic: true,
+      });
+      return;
+    }
     if (
       event.type !== "tool-done" ||
       event.status !== "completed" ||
@@ -3094,8 +3536,6 @@ export function createAgentKitProtocolAdapter(
       );
       return;
     }
-    const readString = (value: unknown) =>
-      typeof value === "string" && value.trim() ? value : undefined;
     const delivery =
       event.toolName === "open_browser"
         ? emitChatFirstOpenBrowser({
@@ -3107,6 +3547,7 @@ export function createAgentKitProtocolAdapter(
             path: readString(result.path ?? result.targetPath),
             url: readString(result.url ?? result.href),
             view: readString(result.view),
+            ...(result.focus === true ? { focus: true } : {}),
           });
     if (!delivery.delivered) {
       console.warn(
@@ -3138,6 +3579,28 @@ export function createAgentKitProtocolAdapter(
     });
   }
 
+  async function waitForRestoredConnectionRequest(
+    run: ProtocolRun,
+    requestId: string,
+  ): Promise<void> {
+    const isPending = () =>
+      run.pendingConnectionRequestId === requestId &&
+      run.events.some(
+        (event) =>
+          event.type === "connection.requested" &&
+          event.request.id === requestId,
+      );
+    const deadline = Date.now() + RESTORED_CONNECTION_REQUEST_REPLAY_TIMEOUT_MS;
+    while (!isPending() && !isRunTerminal(run) && !readers.signal.aborted) {
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) break;
+      await notifyWhenChanged(run, readers.signal, remaining);
+    }
+    if (!isPending() && !isRunTerminal(run)) {
+      throw restoredConnectionRequestUnverifiedError();
+    }
+  }
+
   async function resumeRuntimeTurn(
     run: ProtocolRun,
     cause?: unknown,
@@ -3161,7 +3624,7 @@ export function createAgentKitProtocolAdapter(
     };
     let lastError: unknown;
     while ((run.resumeAttempts ?? 0) < MAX_DURABLE_RESUME_ATTEMPTS) {
-      if (run.terminal || run.streamClosed) return null;
+      if (run.phase.type !== "followingSuccessor") return null;
       run.resumeAttempts = (run.resumeAttempts ?? 0) + 1;
       try {
         const resumed = runtime.resume
@@ -3201,14 +3664,12 @@ export function createAgentKitProtocolAdapter(
         run,
         stream.failed ? stream.error : undefined,
       );
-      if (resumed || run.terminal || run.streamClosed) return resumed;
-      if (run.waitingForContinuation) return null;
+      if (resumed || run.phase.type !== "followingSuccessor") return resumed;
     } catch (resumeError) {
       failure = { failed: true, error: resumeError };
     }
-    if (run.terminal || run.streamClosed) return null;
-    run.streamClosed = true;
-    run.terminal = true;
+    if (run.phase.type !== "followingSuccessor") return null;
+    run.phase = transition(run.phase, { type: "terminal" });
     run.terminalSource = "pipe";
     append(run, {
       type: "run.failed",
@@ -3232,16 +3693,11 @@ export function createAgentKitProtocolAdapter(
   async function followRunAuthority(
     run: ProtocolRun,
     authority: NonNullable<typeof runAuthority>,
-    stream: { failed: boolean },
   ): Promise<AgentChatRuntimeTurn | null> {
     const stopped = () =>
-      run.terminal || run.streamClosed || readers.signal.aborted;
-    if (run.readingTerminalDrain && run.terminalDrain) {
-      run.readingTerminalDrain = false;
-      if (!stream.failed) {
-        run.terminalDrain = { ...run.terminalDrain, readToEnd: true };
-      }
-    }
+      (run.phase.type !== "followingSuccessor" &&
+        run.phase.type !== "holdingInterruption") ||
+      readers.signal.aborted;
     while (!stopped()) {
       const runtimeRunId = run.turn.runId ?? run.runId;
       const read =
@@ -3255,7 +3711,10 @@ export function createAgentKitProtocolAdapter(
       if (stopped()) return null;
       // An unreachable server says nothing about a successor; keep holding
       // through the usual backoff until it answers.
-      if (run.heldInterruption && read.kind !== "unreachable") {
+      if (
+        run.phase.type === "holdingInterruption" &&
+        read.kind !== "unreachable"
+      ) {
         const successor =
           read.kind === "read" &&
           read.state.status !== "missing" &&
@@ -3264,7 +3723,7 @@ export function createAgentKitProtocolAdapter(
           appendHeldInterruption(run);
           return null;
         }
-        run.heldInterruption = undefined;
+        run.phase = transition(run.phase, { type: "followSuccessor" });
       }
       const decision = decideAfterStreamClosed(read, {
         runId: runtimeRunId,
@@ -3279,7 +3738,9 @@ export function createAgentKitProtocolAdapter(
       });
       run.quietAuthorityReads = (run.quietAuthorityReads ?? 0) + 1;
       if (decision.type === "terminal") {
-        appendAuthorityTerminal(run, decision);
+        const settled = await completeFromSavedReply(run, decision);
+        if (stopped()) return null;
+        appendAuthorityTerminal(run, settled);
         return null;
       }
       if (decision.type === "continue") {
@@ -3301,11 +3762,7 @@ export function createAgentKitProtocolAdapter(
           run.terminalDrain?.runId === decision.runId
             ? run.terminalDrain.attempts
             : 0;
-        run.terminalDrain = {
-          runId: decision.runId,
-          attempts: previous + 1,
-          readToEnd: false,
-        };
+        run.terminalDrain = { runId: decision.runId, attempts: previous + 1 };
       }
       // Keep the turn identity this stream started with; the server's turn id
       // only fills in for a run restored without one.
@@ -3343,7 +3800,6 @@ export function createAgentKitProtocolAdapter(
         connection.abort();
         return null;
       }
-      run.readingTerminalDrain = decision.drain;
       return {
         ...(turnId ? { id: turnId } : {}),
         sessionId: run.session.id,
@@ -3392,7 +3848,8 @@ export function createAgentKitProtocolAdapter(
       );
       if (refusal) asked.set(decision.runId, refusal);
     }
-    if (activity && !run.terminal) {
+    while (isRunCancelling(run)) await notifyWhenChanged(run, readers.signal);
+    if (activity && !isRunTerminal(run)) {
       append(run, {
         type: "activity.completed",
         activity: {
@@ -3404,15 +3861,89 @@ export function createAgentKitProtocolAdapter(
     }
     // A Stop that landed while the request was in flight stopped the whole
     // turn server-side, including the run this request started.
-    return run.terminal || run.streamClosed ? null : next;
+    if (isRunTerminal(run)) {
+      if (next) await closeDiscardedTurnEvents(next);
+      return null;
+    }
+    return next;
+  }
+
+  async function completeFromSavedReply(
+    run: ProtocolRun,
+    decision: Extract<StreamClosedDecision, { type: "terminal" }>,
+  ): Promise<Extract<StreamClosedDecision, { type: "terminal" }>> {
+    if (
+      !("error" in decision) ||
+      decision.error.code !== "run_events_incomplete" ||
+      !options.readSavedReplyText ||
+      run.firstRetainedSequence > 1
+    ) {
+      return decision;
+    }
+    let saved: string | null;
+    try {
+      saved = await options.readSavedReplyText({
+        threadId: run.threadId,
+        runId: savedReplyRunId(run, decision),
+        signal: readers.signal,
+      });
+    } catch (error) {
+      console.warn("[agentkit] Could not read a finished run's saved reply", {
+        runId: run.runId,
+        error,
+      });
+      return decision;
+    }
+    const state = run.events.reduce(
+      reduceAgentEvent,
+      createAgentThreadState(run.threadId),
+    );
+    const shown = (
+      state.messages.filter((message) => message.role === "assistant").at(-1)
+        ?.parts ?? []
+    )
+      .map((part) => (part.type === "text" ? part.text : ""))
+      .join("");
+    if (saved === null || !saved.startsWith(shown)) return decision;
+    const suffix = saved.slice(shown.length);
+    if (!suffix) return { type: "terminal", outcome: "succeeded" };
+    const format = textFormat ? { format: textFormat } : {};
+    let messageId = run.activeMessageId;
+    if (
+      !messageId ||
+      run.activeMessageCompleted ||
+      (run.activeMessageRole ?? "assistant") !== "assistant"
+    ) {
+      messageId = createId("message");
+      run.activeMessageId = messageId;
+      run.activeMessageRole = "assistant";
+      run.activeMessageCompleted = false;
+      append(run, {
+        type: "message.created",
+        message: { id: messageId, role: "assistant", parts: [] },
+      });
+    }
+    append(run, { type: "message.delta", messageId, text: suffix, ...format });
+    return { type: "terminal", outcome: "succeeded" };
+  }
+
+  function savedReplyRunId(
+    run: ProtocolRun,
+    decision: Extract<StreamClosedDecision, { type: "terminal" }>,
+  ): string {
+    const details =
+      "error" in decision ? asRecord(decision.error.details) : undefined;
+    const runId = details?.runId;
+    return typeof runId === "string" && runId
+      ? runId
+      : (run.turn.runId ?? run.runId);
   }
 
   function appendAuthorityTerminal(
     run: ProtocolRun,
     decision: Extract<StreamClosedDecision, { type: "terminal" }>,
   ): void {
-    run.streamClosed = true;
-    run.terminal = true;
+    run.phase = transition(run.phase, { type: "terminal" });
     run.terminalSource = "authority";
     if ("error" in decision) {
       append(run, { type: "run.status", status: "failed" });
@@ -3428,9 +3959,9 @@ export function createAgentKitProtocolAdapter(
 
   /** The runtime run's own interruption, once no newer run carries the turn. */
   function appendHeldInterruption(run: ProtocolRun): void {
-    const error = run.heldInterruption!;
-    run.heldInterruption = undefined;
-    run.terminal = true;
+    if (run.phase.type !== "holdingInterruption") return;
+    const error = run.phase.error;
+    run.phase = transition(run.phase, { type: "terminal" });
     append(run, { type: "run.status", status: "failed" });
     append(run, { type: "run.failed", error });
   }
@@ -3446,73 +3977,152 @@ export function createAgentKitProtocolAdapter(
       run.quietAuthorityReads = 0;
       run.successorWaitStartedAtMs = undefined;
     }
-    run.turn = resumed;
+    // A resumed stream is the same turn; only the response that started it
+    // carries the turn the server stored the run under.
+    run.turn =
+      resumed.requestTurnId || !run.turn.requestTurnId
+        ? resumed
+        : { ...resumed, requestTurnId: run.turn.requestTurnId };
     indexRun(run, resumed.runId);
+  }
+
+  function appendRuntimeEvent(
+    run: ProtocolRun,
+    event: AgentChatRuntimeEvent,
+  ): void {
+    const sequence = event.metadata?.seq;
+    if (
+      typeof sequence === "number" &&
+      (run.runtimeSequence === undefined || sequence > run.runtimeSequence)
+    ) {
+      run.runtimeSequence = sequence;
+      run.resumeAttempts = 0;
+      run.quietAuthorityReads = 0;
+    }
+    for (const protocolEvent of runtimeEventToProtocolEvents(run, event)) {
+      append(run, protocolEvent);
+    }
+  }
+
+  function markCancelStreamDrained(run: ProtocolRun): void {
+    if (run.cancelStreamDrained) return;
+    run.cancelStreamDrained = true;
+    for (const listener of run.listeners) listener();
+  }
+
+  async function waitForCancelStreamDrain(run: ProtocolRun): Promise<void> {
+    if (
+      run.phase.type !== "cancelling" ||
+      run.phase.previous.type !== "streaming"
+    ) {
+      return;
+    }
+    const deadline = Date.now() + CANCEL_STREAM_DRAIN_MS;
+    while (
+      run.pumpPromise &&
+      !run.cancelStreamDrained &&
+      !readers.signal.aborted &&
+      isRunCancelling(run)
+    ) {
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) return;
+      await notifyWhenChanged(run, readers.signal, remaining);
+    }
+    const delivered = run.sequence;
+    const readerBehind = () =>
+      [...(run.readerCursors ?? [])].some(
+        (cursor) => cursor.through < delivered,
+      );
+    run.awaitingReaders = true;
+    try {
+      while (
+        readerBehind() &&
+        !readers.signal.aborted &&
+        isRunCancelling(run)
+      ) {
+        const remaining = deadline - Date.now();
+        if (remaining <= 0) return;
+        await notifyWhenChanged(run, readers.signal, remaining);
+      }
+    } finally {
+      run.awaitingReaders = false;
+    }
   }
 
   function ensurePump(run: ProtocolRun): void {
     if (
       run.pumpPromise ||
-      run.streamClosed ||
-      run.terminal ||
-      !run.turn ||
+      (run.phase.type !== "streaming" &&
+        run.phase.type !== "followingSuccessor") ||
       readers.signal.aborted
     )
       return;
     run.pumpPromise = (async () => {
       try {
-        while (!run.terminal && !run.waitingForContinuation) {
-          const stream: { failed: boolean; error?: unknown } = {
-            failed: false,
-          };
-          try {
-            for await (const event of run.turn.events) {
-              const sequence = event.metadata?.seq;
-              if (
-                typeof sequence === "number" &&
-                (run.runtimeSequence === undefined ||
-                  sequence > run.runtimeSequence)
-              ) {
-                run.runtimeSequence = sequence;
-                run.resumeAttempts = 0;
-                run.quietAuthorityReads = 0;
+        let stream: { failed: boolean; error?: unknown } = { failed: false };
+        for (;;) {
+          while (isRunCancelling(run))
+            await notifyWhenChanged(run, readers.signal);
+          if (run.phase.type === "streaming") {
+            stream = { failed: false };
+            try {
+              for await (const event of run.turn.events) {
+                if (
+                  isRunCancelling(run) &&
+                  !RUN_SETTLING_RUNTIME_EVENTS.has(event.type)
+                ) {
+                  appendRuntimeEvent(run, event);
+                  continue;
+                }
+                if (isRunCancelling(run)) markCancelStreamDrained(run);
+                while (isRunCancelling(run))
+                  await notifyWhenChanged(run, readers.signal);
+                if (!isRunPhase(run, "streaming")) break;
+                appendRuntimeEvent(run, event);
+                if (!isRunPhase(run, "streaming")) break;
               }
-              for (const protocolEvent of runtimeEventToProtocolEvents(
-                run,
-                event,
-              )) {
-                append(run, protocolEvent);
-              }
-              if (
-                run.waitingForContinuation ||
-                run.terminal ||
-                run.heldInterruption
-              ) {
-                break;
-              }
+            } catch (error) {
+              stream = { failed: true, error };
             }
-          } catch (error) {
-            stream.failed = true;
-            stream.error = error;
+            if (isRunCancelling(run)) markCancelStreamDrained(run);
+            while (isRunCancelling(run))
+              await notifyWhenChanged(run, readers.signal);
+            if (isRunPhase(run, "streaming")) {
+              run.pipeClosedBeforeTerminal = true;
+              run.phase = transition(run.phase, {
+                type: stream.failed ? "streamFailed" : "streamEnded",
+              });
+            }
           }
-          if (run.terminal || run.streamClosed || run.waitingForContinuation) {
+          if (
+            run.phase.type !== "followingSuccessor" &&
+            run.phase.type !== "holdingInterruption"
+          )
             break;
-          }
-          if (run.restoredWithoutStream) run.restoredWithoutStream = false;
-          else if (!run.heldInterruption) run.pipeClosedBeforeTerminal = true;
           const resumed =
             runAuthority && capabilities.resumableRuns === true
-              ? await followRunAuthority(run, runAuthority, stream)
+              ? await followRunAuthority(run, runAuthority)
               : await resumeWithoutAuthority(run, stream);
-          if (!resumed || run.terminal || run.waitingForContinuation) break;
+          while (isRunCancelling(run))
+            await notifyWhenChanged(run, readers.signal);
+          if (!resumed) {
+            if (
+              isRunPhase(run, "followingSuccessor") ||
+              isRunPhase(run, "holdingInterruption")
+            )
+              continue;
+            break;
+          }
+          if (run.phase.type !== "followingSuccessor") {
+            await closeDiscardedTurnEvents(resumed);
+            break;
+          }
           setResumedRuntimeTurn(run, resumed);
+          run.phase = transition(run.phase, { type: "streamOpened" });
         }
       } finally {
         run.pumpPromise = null;
         for (const listener of run.listeners) listener();
-        if (!run.streamClosed && !run.terminal && !run.waitingForContinuation) {
-          ensurePump(run);
-        }
       }
     })();
   }
@@ -3525,14 +4135,33 @@ export function createAgentKitProtocolAdapter(
     run.activeReaders += 1;
     touchRun(run);
     let nextSequence = Math.max(1, afterSequence + 1);
+    const cursor = { through: nextSequence - 1 };
+    const cursors = (run.readerCursors ??= new Set());
+    cursors.add(cursor);
+    const wakeWaitingStop = () => {
+      if (!run.awaitingReaders) return;
+      for (const listener of run.listeners) listener();
+    };
     try {
       while (!signal?.aborted) {
-        if (nextSequence < run.firstRetainedSequence) {
-          throw new Error(
-            `AgentKit run ${run.runId} no longer retains sequence ${nextSequence}; the earliest available sequence is ${run.firstRetainedSequence}.`,
-          );
-        }
         while (nextSequence <= run.sequence) {
+          if (nextSequence < run.firstRetainedSequence) {
+            const lastSequence = Math.min(
+              run.firstRetainedSequence - 1,
+              nextSequence + MAX_OMISSION_RANGE - 1,
+            );
+            yield {
+              id: `retention-pruned:${run.runId}:${nextSequence}`,
+              threadId: run.threadId,
+              runId: run.runId,
+              sequence: nextSequence,
+              occurredAt: run.events[0]?.occurredAt ?? now(),
+              type: "x-agent-native.persisted-event-omission-range",
+              payload: { lastSequence, sourceType: "retention_pruned" },
+            } as AgentEvent;
+            nextSequence = lastSequence + 1;
+            continue;
+          }
           const event = run.events[nextSequence - run.firstRetainedSequence];
           nextSequence += 1;
           if (!event) {
@@ -3541,11 +4170,22 @@ export function createAgentKitProtocolAdapter(
             );
           }
           yield event;
+          cursor.through = nextSequence - 1;
+          wakeWaitingStop();
         }
-        if (run.streamClosed || run.terminal) return;
+        if (
+          run.phase.type === "disposed" ||
+          run.phase.type === "terminal" ||
+          (run.phase.type === "awaitingContinuation" &&
+            run.phase.streamClosed &&
+            !run.pendingConnectionResponses)
+        )
+          return;
         await notifyWhenChanged(run, signal);
       }
     } finally {
+      cursors.delete(cursor);
+      wakeWaitingStop();
       run.activeReaders -= 1;
       touchRun(run);
       pruneRetainedRuns();
@@ -3605,14 +4245,21 @@ export function createAgentKitProtocolAdapter(
       const recoveryMetadata = asRecord(latestUserMetadata?.custom);
       const isRecoveryRetry =
         recoveryMetadata?.agentNativeRecoveryAction === "retry";
-      const turnMetadata = mergeTrustedProtocolMetadata(
-        options.metadata,
-        input.metadata,
-        input.options?.metadata,
-        input.options?.agentId ? { agentId: input.options.agentId } : undefined,
-        input.options?.locale ? { locale: input.options.locale } : undefined,
-        input.options?.mode ? { mode: input.options.mode } : undefined,
-        isRecoveryRetry ? { agentNativeInternalContinuation: true } : undefined,
+      const turnMetadata = withQueuedMessageIdMetadata(
+        mergeTrustedProtocolMetadata(
+          options.metadata,
+          input.metadata,
+          input.options?.metadata,
+          input.options?.agentId
+            ? { agentId: input.options.agentId }
+            : undefined,
+          input.options?.locale ? { locale: input.options.locale } : undefined,
+          input.options?.mode ? { mode: input.options.mode } : undefined,
+          isRecoveryRetry
+            ? { agentNativeInternalContinuation: true }
+            : undefined,
+        ),
+        input.queuePromotion?.messageId,
       );
       const queuePromotionKey = input.queuePromotion
         ? JSON.stringify([input.threadId, input.queuePromotion.turnId])
@@ -3632,7 +4279,9 @@ export function createAgentKitProtocolAdapter(
           return { runId: await pendingRun, capabilities };
         }
       }
-      const createRun = async (): Promise<string> => {
+      const createRun = async (): Promise<
+        string | AgentQueuedSubmissionReceipt
+      > => {
         const session = await getSession(input.threadId, turnMetadata);
         const messages = input.messages.map(protocolMessageToRuntimeMessage);
         const attachments = runtimeRequestAttachments({
@@ -3642,6 +4291,11 @@ export function createAgentKitProtocolAdapter(
         const turn = await session.startTurn({
           prompt: latestUserPrompt(input.messages),
           messages,
+          ...(input.options ? { options: input.options } : {}),
+          ...(input.submissionPayload
+            ? { submissionPayload: input.submissionPayload }
+            : {}),
+          ...(input.references?.length ? { references: input.references } : {}),
           ...(input.queuePromotion
             ? { queuePromotion: input.queuePromotion }
             : {}),
@@ -3660,12 +4314,37 @@ export function createAgentKitProtocolAdapter(
           metadata: turnMetadata,
           abortSignal: readers.signal,
         });
-        return openStartedRun(input.threadId, session, turn, turnMetadata);
+        if (turn.queuedSubmission) return turn.queuedSubmission;
+        return openStartedRun(
+          input.threadId,
+          session,
+          turn,
+          turnMetadata,
+          undefined,
+          {
+            attachReplayedRun: true,
+            messageId: latestUserMessage?.id,
+            ...(input.queuePromotion
+              ? { queuedMessageId: input.queuePromotion.messageId }
+              : {}),
+          },
+        );
       };
       if (!queuePromotionKey) {
-        return { runId: await createRun(), capabilities };
+        const started = await createRun();
+        return typeof started === "string"
+          ? { runId: started, capabilities }
+          : { queuedSubmission: started, capabilities };
       }
-      const pendingRun = Promise.resolve().then(createRun);
+      const pendingRun = Promise.resolve().then(async () => {
+        const started = await createRun();
+        if (typeof started !== "string") {
+          throw new TypeError(
+            "A queue promotion cannot be acknowledged as a new queued submission.",
+          );
+        }
+        return started;
+      });
       pendingQueuePromotionRuns.set(queuePromotionKey, pendingRun);
       try {
         return { runId: await pendingRun, capabilities };
@@ -3673,6 +4352,51 @@ export function createAgentKitProtocolAdapter(
         if (pendingQueuePromotionRuns.get(queuePromotionKey) === pendingRun) {
           pendingQueuePromotionRuns.delete(queuePromotionKey);
         }
+      }
+    },
+    async replayTerminalRun(input) {
+      const signal = input.signal;
+      signal?.throwIfAborted();
+      const collect = async () => {
+        const retained = findRun(input.threadId, input.runId);
+        if (
+          retained &&
+          isRunTerminal(retained) &&
+          retained.firstRetainedSequence > 1 &&
+          retained.activeReaders === 0
+        ) {
+          removeRun(retained);
+        }
+        const events: AgentEvent[] = [];
+        for await (const event of transport.subscribeToRun({
+          ...input,
+          afterSequence: 0,
+        })) {
+          events.push(event);
+        }
+        const run = findRun(input.threadId, input.runId);
+        if (
+          signal?.aborted ||
+          !run ||
+          !isRunTerminal(run) ||
+          run.terminalSource
+        ) {
+          throw new Error(
+            `Could not replay durable events for run ${input.runId}.`,
+          );
+        }
+        return events;
+      };
+      if (!signal) return collect();
+      let onAbort: (() => void) | undefined;
+      const aborted = new Promise<never>((_resolve, reject) => {
+        onAbort = () => reject(signal.reason);
+        signal.addEventListener("abort", onAbort, { once: true });
+      });
+      try {
+        return await Promise.race([collect(), aborted]);
+      } finally {
+        if (onAbort) signal.removeEventListener("abort", onAbort);
       }
     },
     async *subscribeToRun(input) {
@@ -3729,33 +4453,51 @@ export function createAgentKitProtocolAdapter(
         run = await restoreRunFromRuntime(input);
       }
       touchRun(run);
-      if (run.terminal) return;
-      const streamWasClosed = run.streamClosed;
+      if (isRunTerminal(run)) return;
+      if (run.pendingCancellation) return run.pendingCancellation;
+      const stopping = run;
       // "user" is the server's turn-wide stop: it also stops any successor
       // run the turn would otherwise hand off to.
-      const cancellation = cancelCoreTurn(run, "user");
-      run.streamClosed = true;
-      run.terminal = true;
-      let result;
-      try {
-        result = await cancellation;
-      } catch (error) {
-        run.streamClosed = streamWasClosed;
-        run.terminal = false;
-        ensurePump(run);
-        throw error;
-      }
-      if (result.status === "unsupported") {
-        run.streamClosed = streamWasClosed;
-        run.terminal = false;
-        ensurePump(run);
-        throw new Error("The Core runtime does not support run cancellation.");
-      }
-      run.waitingForContinuation = false;
-      run.pendingApprovalId = undefined;
-      run.terminalSource = "local";
-      append(run, { type: "run.status", status: "cancelled" });
-      append(run, { type: "run.cancelled" });
+      const cancellation = cancelCoreTurn(stopping, "user");
+      // Keep readers attached until the cancellation has produced its events.
+      stopping.cancelStreamDrained = false;
+      stopping.phase = transition(stopping.phase, { type: "cancelStarted" });
+      const pending = (async () => {
+        try {
+          let result;
+          try {
+            result = await cancellation;
+          } catch (error) {
+            stopping.phase = transition(stopping.phase, {
+              type: "cancelFailed",
+            });
+            throw error;
+          }
+          if (result.status === "unsupported") {
+            stopping.phase = transition(stopping.phase, {
+              type: "cancelFailed",
+            });
+            throw new Error(
+              "The Core runtime does not support run cancellation.",
+            );
+          }
+          if (stopping.phase.type === "disposed") return;
+          await waitForCancelStreamDrain(stopping);
+          if (isRunPhase(stopping, "disposed")) return;
+          delete stopping.pendingApprovalId;
+          stopping.terminalSource = "local";
+          stopping.phase = transition(stopping.phase, {
+            type: "cancelSucceeded",
+          });
+          append(stopping, { type: "run.status", status: "cancelled" });
+          append(stopping, { type: "run.cancelled" });
+        } finally {
+          delete stopping.pendingCancellation;
+          for (const listener of stopping.listeners) listener();
+        }
+      })();
+      stopping.pendingCancellation = pending;
+      return pending;
     },
     async dispose() {
       if (disposed) return;
@@ -3765,9 +4507,7 @@ export function createAgentKitProtocolAdapter(
       // Readers end without a terminal event: this adapter stopped watching,
       // and the server still owns how each run ends.
       for (const run of runs.values()) {
-        run.streamClosed = true;
-        run.terminal = true;
-        run.waitingForContinuation = false;
+        run.phase = transition(run.phase, { type: "dispose" });
         run.pendingApprovalId = undefined;
         for (const listener of run.listeners) listener();
       }
@@ -3864,6 +4604,8 @@ export function createAgentKitProtocolAdapter(
     };
     if (runtime.capabilities.sessions?.fork) {
       transport.forkThread = async (input) => {
+        parseForkThreadInput(input);
+        const boundaryId = input.beforeMessageId ?? input.fromMessageId;
         const source = await getRuntimeSession({ sessionId: input.threadId });
         if (!source?.snapshot) {
           throw new Error(
@@ -3872,23 +4614,24 @@ export function createAgentKitProtocolAdapter(
         }
         const snapshot = await source.snapshot();
         const sourceMessages = snapshot.messages;
-        if (input.fromMessageId && !sourceMessages) {
+        if (boundaryId && !sourceMessages) {
           throw new Error(
             "The Core session snapshot does not include messages.",
           );
         }
-        const throughIndex = input.fromMessageId
-          ? sourceMessages?.findIndex(
-              (message) => message.id === input.fromMessageId,
-            )
+        const throughIndex = boundaryId
+          ? sourceMessages?.findIndex((message) => message.id === boundaryId)
           : undefined;
-        if (input.fromMessageId && throughIndex === -1) {
-          throw new Error(`Unknown message for fork: ${input.fromMessageId}`);
+        if (boundaryId && throughIndex === -1) {
+          throw new Error(`Unknown message for fork: ${boundaryId}`);
         }
         const messages =
           throughIndex === undefined
             ? sourceMessages
-            : sourceMessages?.slice(0, throughIndex + 1);
+            : sourceMessages?.slice(
+                0,
+                throughIndex + (input.beforeMessageId ? 0 : 1),
+              );
         const threadId = createId("thread");
         const metadata = mergeTrustedProtocolMetadata(
           options.metadata,
@@ -3900,7 +4643,9 @@ export function createAgentKitProtocolAdapter(
           threadId,
           title: input.title,
           messages,
-          resumeState: snapshot.resumeState,
+          ...(input.beforeMessageId
+            ? {}
+            : { resumeState: snapshot.resumeState }),
           metadata,
         });
         sessions.set(threadId, Promise.resolve(fork));
@@ -3949,10 +4694,12 @@ export function createAgentKitProtocolAdapter(
       const continuation = (async () => {
         const activePump = run.pumpPromise;
         if (activePump) await activePump;
-        if (run.terminal && !run.waitingForContinuation) {
+        while (isRunCancelling(run))
+          await notifyWhenChanged(run, readers.signal);
+        if (isRunTerminal(run)) {
           throw new Error("The AgentKit run is already terminal.");
         }
-        if (!run.waitingForContinuation) {
+        if (run.phase.type !== "awaitingContinuation") {
           throw new Error("The AgentKit run is not awaiting approval.");
         }
         if (run.pendingApprovalId !== entry.interruptId) {
@@ -3980,6 +4727,12 @@ export function createAgentKitProtocolAdapter(
           },
           abortSignal: readers.signal,
         });
+        while (isRunCancelling(run))
+          await notifyWhenChanged(run, readers.signal);
+        if (!isRunPhase(run, "awaitingContinuation")) {
+          await closeDiscardedTurnEvents(nextTurn);
+          throw new Error("The AgentKit run is already terminal.");
+        }
         const replacementMetadata = mergeTrustedProtocolMetadata(
           run.metadata,
           nextTurn.metadata,
@@ -4005,6 +4758,9 @@ export function createAgentKitProtocolAdapter(
           runId: nextRunId,
           threadId: input.threadId,
           session: run.session,
+          ...(run.startMessageId === undefined
+            ? {}
+            : { startMessageId: run.startMessageId }),
           turn: nextTurn,
           events: [],
           firstRetainedSequence: 1,
@@ -4039,14 +4795,11 @@ export function createAgentKitProtocolAdapter(
           terminalAppendDepth: 0,
           pumpPromise: null,
           continuationPromise: null,
-          streamClosed: false,
-          terminal: false,
-          waitingForContinuation: false,
+          phase: { type: "streaming" },
           listeners: new Set(),
         };
-        run.waitingForContinuation = false;
         run.pendingApprovalId = undefined;
-        run.terminal = true;
+        run.phase = transition(run.phase, { type: "terminal" });
         run.terminalAtMs = timeMs();
         indexRun(replacementRun, nextTurn.runId);
         append(replacementRun, {
@@ -4130,12 +4883,14 @@ export function createAgentKitProtocolAdapter(
         ...(attachments.length ? { attachments } : {}),
         abortSignal: readers.signal,
       });
+      const startMessageId = local?.startMessageId ?? state.startMessageId;
       const runId = await openStartedRun(
         input.threadId,
         session,
         turn,
         undefined,
         { continuedRunId: input.runId },
+        startMessageId === undefined ? {} : { messageId: startMessageId },
       );
       return { runId, capabilities };
     };
@@ -4144,99 +4899,160 @@ export function createAgentKitProtocolAdapter(
   if (runtime.capabilities.rich?.connectionRequests) {
     transport.resolveConnectionRequest = async (input) => {
       pruneRetainedRuns();
-      const run = findRun(input.threadId, input.runId);
+      let run = findRun(input.threadId, input.runId);
+      let restoredThisCall = false;
       if (!run) {
-        throw new Error(`Unknown AgentKit run: ${input.runId}`);
+        if (runs.has(input.runId)) {
+          throw new Error(`Unknown AgentKit run: ${input.runId}`);
+        }
+        run = await restoreRunFromRuntime(input, {
+          includePendingConnectionRequest: input.response.status === "declined",
+        });
+        restoredThisCall = true;
+      }
+      if (
+        input.response.status === "declined" &&
+        run.requiresRestoredConnectionRequestReplay
+      ) {
+        if (
+          run.restoredPendingConnectionRequestId !== undefined &&
+          run.restoredPendingConnectionRequestId !== input.requestId
+        ) {
+          if (
+            typeof run.restoredPendingConnectionRequestId === "string" ||
+            (run.restoredPendingConnectionRequestId === null &&
+              run.restoredRunStatus !== undefined &&
+              run.restoredRunStatus !== "running")
+          ) {
+            return;
+          }
+          throw restoredConnectionRequestUnverifiedError();
+        }
+        await waitForRestoredConnectionRequest(run, input.requestId);
+        run.requiresRestoredConnectionRequestReplay = false;
+      } else if (restoredThisCall && run.pumpPromise) {
+        await run.pumpPromise;
       }
       touchRun(run);
-      if (run.pendingConnectionRequestId !== input.requestId) {
-        throw new Error(
-          `Connection response ${input.requestId} does not match pending request ${run.pendingConnectionRequestId ?? "<none>"}.`,
-        );
-      }
-      const pendingEvent = [...run.events]
-        .reverse()
-        .find(
-          (event) =>
-            event.type === "connection.requested" &&
-            event.request.id === input.requestId,
-        );
-      if (!pendingEvent || pendingEvent.type !== "connection.requested") {
-        throw new Error(`Unknown connection request: ${input.requestId}`);
-      }
-      const update = (status: AgentConnectionRequest["status"]) =>
-        append(run, {
-          type: "connection.updated",
-          request: {
-            ...pendingEvent.request,
-            status,
-            updatedAt: now(),
-          },
-        });
-      if (input.response.status === "failed") {
-        update("failed");
-        run.waitingForContinuation = false;
-        run.pendingConnectionRequestId = undefined;
-        run.streamClosed = true;
-        run.terminalSource = "local";
-        append(run, { type: "run.status", status: "failed" });
-        append(run, {
-          type: "run.failed",
-          error: {
-            code: "connection_failed",
-            message:
-              input.response.message?.trim() ||
-              `Failed to connect ${pendingEvent.request.provider}.`,
-          },
-        });
-        pruneRetainedRuns(run.terminalAtMs);
-        return;
-      }
-      if (!run.session.continueTurn) {
-        throw new Error(
-          "The Core runtime does not support connection continuation.",
-        );
-      }
-      if (run.continuationPromise) {
-        throw new Error("A connection continuation is already in progress.");
-      }
-      update("connecting");
-      const continuation = (async () => {
-        const activePump = run.pumpPromise;
-        if (activePump) await activePump;
-        if (run.terminal) {
+      run.pendingConnectionResponses =
+        (run.pendingConnectionResponses ?? 0) + 1;
+      try {
+        while (isRunCancelling(run))
+          await notifyWhenChanged(run, readers.signal);
+        if (isRunTerminal(run)) {
+          if (input.response.status === "declined") return;
           throw new Error("The AgentKit run is already terminal.");
         }
-        const nextTurn = await run.session.continueTurn!({
-          turnId: run.turn.id,
-          connection: {
-            id: pendingEvent.request.provider,
-            status:
-              input.response.status === "connected" ? "connected" : "declined",
-            connectionId: input.response.connectionId,
-            message: input.response.message,
-          },
-          abortSignal: readers.signal,
-        });
-        run.waitingForContinuation = false;
-        run.pendingConnectionRequestId = undefined;
-        run.turn = nextTurn;
-        indexRun(run, nextTurn.runId);
-        run.streamClosed = false;
-        update(input.response.status);
-        append(run, { type: "run.status", status: "running" });
-        ensurePump(run);
-      })();
-      run.continuationPromise = continuation;
-      try {
-        await continuation;
-      } catch (error) {
-        update("failed");
-        throw error;
-      } finally {
-        if (run.continuationPromise === continuation) {
-          run.continuationPromise = null;
+        if (run.pendingConnectionRequestId !== input.requestId) {
+          const staleDecline =
+            input.response.status === "declined" &&
+            run.initialAuthorityRead?.kind === "read" &&
+            run.initialAuthorityRead.state.status !== "running";
+          if (staleDecline) return;
+          throw new Error(
+            `Connection response ${input.requestId} does not match pending request ${run.pendingConnectionRequestId ?? "<none>"}.`,
+          );
         }
+        const pendingEvent = [...run.events]
+          .reverse()
+          .find(
+            (event) =>
+              event.type === "connection.requested" &&
+              event.request.id === input.requestId,
+          );
+        if (!pendingEvent || pendingEvent.type !== "connection.requested") {
+          throw new Error(`Unknown connection request: ${input.requestId}`);
+        }
+        const update = (status: AgentConnectionRequest["status"]) =>
+          append(run, {
+            type: "connection.updated",
+            request: {
+              ...pendingEvent.request,
+              status,
+              updatedAt: now(),
+            },
+          });
+        if (input.response.status === "failed") {
+          update("failed");
+          delete run.pendingConnectionRequestId;
+          run.phase = transition(run.phase, { type: "terminal" });
+          run.terminalSource = "local";
+          append(run, { type: "run.status", status: "failed" });
+          append(run, {
+            type: "run.failed",
+            error: {
+              code: "connection_failed",
+              message:
+                input.response.message?.trim() ||
+                `Failed to connect ${pendingEvent.request.provider}.`,
+            },
+          });
+          pruneRetainedRuns(run.terminalAtMs);
+          return;
+        }
+        const continueTurn = run.session.continueTurn?.bind(run.session);
+        if (!continueTurn) {
+          throw new Error(
+            "The Core runtime does not support connection continuation.",
+          );
+        }
+        if (run.continuationPromise) {
+          throw new Error("A connection continuation is already in progress.");
+        }
+        update("connecting");
+        const continuation = (async () => {
+          const activePump = run.pumpPromise;
+          if (activePump) await activePump;
+          while (isRunCancelling(run))
+            await notifyWhenChanged(run, readers.signal);
+          if (isRunTerminal(run)) {
+            throw new Error("The AgentKit run is already terminal.");
+          }
+          const nextTurn = await continueTurn({
+            ...(run.turn.id === undefined ? {} : { turnId: run.turn.id }),
+            connection: {
+              id: pendingEvent.request.provider,
+              status:
+                input.response.status === "connected"
+                  ? "connected"
+                  : "declined",
+              ...(input.response.connectionId === undefined
+                ? {}
+                : { connectionId: input.response.connectionId }),
+              ...(input.response.message === undefined
+                ? {}
+                : { message: input.response.message }),
+            },
+            abortSignal: readers.signal,
+          });
+          while (isRunCancelling(run))
+            await notifyWhenChanged(run, readers.signal);
+          if (run.phase.type !== "awaitingContinuation") {
+            await closeDiscardedTurnEvents(nextTurn);
+            throw new Error("The AgentKit run is already terminal.");
+          }
+          delete run.pendingConnectionRequestId;
+          run.turn = nextTurn;
+          indexRun(run, nextTurn.runId);
+          run.phase = transition(run.phase, { type: "continuationResumed" });
+          update(input.response.status);
+          append(run, { type: "run.status", status: "running" });
+          ensurePump(run);
+        })();
+        run.continuationPromise = continuation;
+        try {
+          await continuation;
+        } catch (error) {
+          update("failed");
+          throw error;
+        } finally {
+          if (run.continuationPromise === continuation) {
+            run.continuationPromise = null;
+          }
+        }
+      } finally {
+        run.pendingConnectionResponses -= 1;
+        for (const listener of run.listeners) listener();
       }
     };
   }
@@ -4342,6 +5158,9 @@ export function createAgentKitProtocolAdapter(
     transport.cancelUpload = hostOperations.cancelUpload;
   if (hostOperations?.listQueuedMessages)
     transport.listQueuedMessages = hostOperations.listQueuedMessages;
+  if (hostOperations?.getQueuedSubmissionStatus)
+    transport.getQueuedSubmissionStatus =
+      hostOperations.getQueuedSubmissionStatus;
   if (hostOperations?.queueMessage) {
     transport.queueMessage = (input, context) => {
       const metadata = mergeTrustedProtocolMetadata(
@@ -4363,6 +5182,8 @@ export function createAgentKitProtocolAdapter(
     transport.removeQueuedMessage = hostOperations.removeQueuedMessage;
   if (hostOperations?.moveQueuedMessageToTop)
     transport.moveQueuedMessageToTop = hostOperations.moveQueuedMessageToTop;
+  if (hostOperations?.reorderQueuedMessages)
+    transport.reorderQueuedMessages = hostOperations.reorderQueuedMessages;
   if (hostOperations?.submitFeedback) {
     transport.submitFeedback = (input, context) => {
       const metadata = mergeTrustedProtocolMetadata(

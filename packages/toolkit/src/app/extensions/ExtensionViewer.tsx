@@ -4,6 +4,10 @@ import { getBrowserTabId } from "@agent-native/core/client/hooks";
 import { SESSION_REPLAY_IFRAME_ATTRIBUTE } from "@agent-native/core/client/host";
 import { isEmbedMcpChatBridgeActive } from "@agent-native/core/client/host";
 import { useT } from "@agent-native/core/client/i18n";
+import {
+  reportWriteFailure,
+  writeFailureFromResponse,
+} from "@agent-native/core/client/write-failure";
 import { buildExtensionHtml } from "@agent-native/core/extensions/html-shell";
 import {
   extensionPath,
@@ -53,6 +57,10 @@ import {
   invalidateExtensionRemoval,
 } from "./delete-extension.js";
 import {
+  extensionFrameNameWithLinkNonce,
+  useExternalExtensionLinks,
+} from "./extension-links.js";
+import {
   extensionLoadError,
   extensionLoadErrorStatus,
   shouldRetryExtensionLoad,
@@ -72,6 +80,7 @@ import {
   useOpenUrlLatch,
 } from "./open-extension-link.js";
 import { normalizeAgentNativeExtensionSandbox } from "./portable-extension.js";
+import { useExtensionChatSubmission } from "./use-extension-chat-submission.js";
 
 const THEME_CSS_VARS = [
   "--background",
@@ -104,8 +113,10 @@ const THEME_CSS_VARS = [
   "--sidebar-ring",
 ];
 
-const EXTENSION_IFRAME_SANDBOX =
-  normalizeAgentNativeExtensionSandbox(undefined);
+const EXTENSION_IFRAME_SANDBOX = normalizeAgentNativeExtensionSandbox(
+  undefined,
+  { mode: "nonce" },
+);
 
 function getParentThemeVars(): Record<string, string> {
   const computed = getComputedStyle(document.documentElement);
@@ -181,6 +192,8 @@ function buildExtensionViewerSrcDoc(
   extension: Extension,
   isDark: boolean,
   metaCsp: string,
+  linkNonce: string | undefined,
+  enableExternalLinkBridge: boolean,
 ): string {
   const role = extensionRole(extension.role);
   return buildExtensionHtml(
@@ -197,6 +210,8 @@ function buildExtensionViewerSrcDoc(
       permissions: extension.source?.permissions,
     },
     metaCsp,
+    linkNonce,
+    enableExternalLinkBridge,
   );
 }
 
@@ -550,7 +565,9 @@ function ExtensionHistoryPopover({
         ),
         { method: "POST" },
       );
-      if (!res.ok) throw new Error("Failed to restore extension version");
+      if (!res.ok) {
+        throw writeFailureFromResponse(res);
+      }
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["extension", extensionId] }),
         queryClient.invalidateQueries({ queryKey: ["extensions"] }),
@@ -562,6 +579,8 @@ function ExtensionHistoryPopover({
         }),
       ]);
       onRestored?.();
+    } catch (error) {
+      reportWriteFailure(error);
     } finally {
       setRestoringVersion(null);
     }
@@ -721,6 +740,7 @@ export function ExtensionViewer({
   headerActions = <AgentToggleButton />,
 }: ExtensionViewerProps) {
   const t = useT();
+  const extensionChat = useExtensionChatSubmission();
   const location = useLocation();
   const navigate = useNavigate();
   const [isDark, setIsDark] = useState(false);
@@ -829,7 +849,7 @@ export function ExtensionViewer({
       if (message.type === "agent-native-send-to-chat") {
         const text = serializeChatValue(message.message);
         if (!text?.trim()) return;
-        sendToAgentChat({
+        extensionChat.send({
           message: text,
           context: serializeChatValue(message.context),
           submit: message.submit === true,
@@ -918,7 +938,7 @@ export function ExtensionViewer({
           );
         }
 
-        sendToAgentChat({
+        extensionChat.send({
           message: `Fix runtime errors in this extension. The content snapshot below was just re-read from the database — treat it as authoritative and ignore any prior version you may have generated in this chat. If in doubt, call get-extension first.\n\nErrors:\n${errors.join("\n")}`,
           context: contextParts.join("\n"),
           submit: true,
@@ -1035,6 +1055,39 @@ export function ExtensionViewer({
   });
 
   toolRef.current = extension ?? null;
+  const iframeKey = `${extension?.updatedAt ?? ""}-${refreshKey}`;
+  const usesSrcDoc = !!extension?.content && isEmbedMcpChatBridgeActive();
+  // The srcDoc frame applies the deployment's configured img-src / media-src,
+  // fetched from the server; wait for it rather than loading the frame twice.
+  const iframeMetaCsp = useExtensionIframeMetaCsp(usesSrcDoc);
+  const linkDocumentIdentity = useMemo(
+    () => ({
+      iframeKey,
+      extensionId: usesSrcDoc ? extension?.id : undefined,
+      content: usesSrcDoc ? extension?.content : undefined,
+      ownerEmail: usesSrcDoc ? extension?.ownerEmail : undefined,
+      role: usesSrcDoc ? extension?.role : undefined,
+      sourceMode: usesSrcDoc ? extension?.source?.mode : undefined,
+      permissions: usesSrcDoc ? extension?.source?.permissions : undefined,
+      isDark: usesSrcDoc ? isDark : undefined,
+      metaCsp: usesSrcDoc ? iframeMetaCsp : undefined,
+    }),
+    [
+      extension?.content,
+      extension?.id,
+      extension?.ownerEmail,
+      extension?.role,
+      extension?.source?.mode,
+      extension?.source?.permissions,
+      iframeKey,
+      iframeMetaCsp,
+      isDark,
+      usesSrcDoc,
+    ],
+  );
+  const linkNonce = useExternalExtensionLinks(iframeRef, linkDocumentIdentity, {
+    enabled: true,
+  });
 
   useEffect(() => {
     if (!extension) return;
@@ -1059,22 +1112,23 @@ export function ExtensionViewer({
     return applyCanonicalLink(canonicalPath);
   }, [extension, location.hash, location.pathname, location.search, navigate]);
 
-  const iframeSrc = useMemo(
-    () =>
-      agentNativePath(
-        `/_agent-native/extensions/${extensionId}/render?dark=${document.documentElement.classList.contains("dark")}&v=${encodeURIComponent(extension?.updatedAt ?? "")}&r=${refreshKey}`,
-      ),
-    [extensionId, extension?.updatedAt, refreshKey],
-  );
-  const usesSrcDoc = !!extension?.content && isEmbedMcpChatBridgeActive();
-  // The srcDoc frame applies the deployment's configured img-src / media-src,
-  // fetched from the server; wait for it rather than loading the frame twice.
-  const iframeMetaCsp = useExtensionIframeMetaCsp(usesSrcDoc);
+  const iframeSrc = useMemo(() => {
+    return agentNativePath(
+      `/_agent-native/extensions/${extensionId}/render?dark=${document.documentElement.classList.contains("dark")}&v=${encodeURIComponent(extension?.updatedAt ?? "")}&r=${refreshKey}`,
+    );
+  }, [extensionId, extension?.updatedAt, refreshKey]);
   const iframeSrcDoc = useMemo(() => {
-    if (!extension || !usesSrcDoc || !iframeMetaCsp) return undefined;
-    return buildExtensionViewerSrcDoc(extension, isDark, iframeMetaCsp);
-  }, [extension, iframeMetaCsp, isDark, usesSrcDoc]);
-
+    if (!extension || !usesSrcDoc || !iframeMetaCsp || !linkNonce) {
+      return undefined;
+    }
+    return buildExtensionViewerSrcDoc(
+      extension,
+      isDark,
+      iframeMetaCsp,
+      linkNonce,
+      true,
+    );
+  }, [extension, iframeMetaCsp, isDark, linkNonce, usesSrcDoc]);
   const frameKey = useExtensionFrameKey(
     `${extensionId}|${extension?.updatedAt}|${refreshKey}|${usesSrcDoc ? "" : iframeSrc}|${iframeSrcDoc ?? ""}`,
   );
@@ -1115,16 +1169,23 @@ export function ExtensionViewer({
     );
     setIsRenaming(false);
     try {
-      await fetch(agentNativePath(`/_agent-native/extensions/${extensionId}`), {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: trimmed }),
-      });
+      const res = await fetch(
+        agentNativePath(`/_agent-native/extensions/${extensionId}`),
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: trimmed }),
+        },
+      );
+      if (!res.ok) {
+        reportWriteFailure(writeFailureFromResponse(res));
+      }
       void queryClient.invalidateQueries({
         queryKey: ["extension", extensionId],
       });
       void queryClient.invalidateQueries({ queryKey: ["extensions"] });
-    } catch {
+    } catch (error) {
+      reportWriteFailure(error);
       void queryClient.invalidateQueries({
         queryKey: ["extension", extensionId],
       });
@@ -1305,9 +1366,14 @@ export function ExtensionViewer({
           <iframe
             {...{ [SESSION_REPLAY_IFRAME_ATTRIBUTE]: "" }}
             ref={iframeRef}
-            key={`${extension.updatedAt}-${refreshKey}-${frameKey}`}
-            src={usesSrcDoc ? undefined : iframeSrc}
-            srcDoc={iframeSrcDoc}
+            key={`${extension.updatedAt}-${refreshKey}-${frameKey}-${linkNonce ?? "no-link-nonce"}`}
+            name={
+              extension && !usesSrcDoc && linkNonce
+                ? extensionFrameNameWithLinkNonce(linkNonce)
+                : undefined
+            }
+            src={extension && !usesSrcDoc && linkNonce ? iframeSrc : undefined}
+            srcDoc={usesSrcDoc ? iframeSrcDoc : undefined}
             className="h-full w-full border-0"
             sandbox={EXTENSION_IFRAME_SANDBOX}
             title={extension.name}
@@ -1315,6 +1381,7 @@ export function ExtensionViewer({
               pointerEvents: openPopoverCount > 0 ? "none" : "auto",
             }}
             onLoad={() => {
+              extensionChat.cancel();
               // While the srcDoc frame waits for its CSP lists it has no
               // document yet, so this is the about:blank load. Keep the
               // spinner up until the real document loads.
@@ -1324,6 +1391,7 @@ export function ExtensionViewer({
             }}
           />
         </div>
+        {extensionChat.confirmation}
       </div>
     </TooltipProvider>
   );
@@ -1384,12 +1452,17 @@ function ToolMoreMenu({
 
   const removeFromSlot = async (slotId: string) => {
     try {
-      await fetch(
+      const res = await fetch(
         agentNativePath(
           `/_agent-native/slots/${encodeURIComponent(slotId)}/install/${encodeURIComponent(extensionId)}`,
         ),
         { method: "DELETE" },
       );
+      if (!res.ok) {
+        reportWriteFailure(writeFailureFromResponse(res));
+      }
+    } catch (error) {
+      reportWriteFailure(error);
     } finally {
       void queryClient.invalidateQueries({
         queryKey: ["slot-installs", slotId],

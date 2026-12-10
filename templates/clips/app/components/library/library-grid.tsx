@@ -6,12 +6,9 @@ import {
 import { useT } from "@agent-native/core/client/i18n";
 import { normalizeDocumentTitle } from "@agent-native/core/shared";
 import { FileStorageSetupPopover } from "@agent-native/toolkit/app/chat/FileStorageSetupPopover";
-import {
-  IconAlertTriangle,
-  IconFolderPlus,
-  IconLink,
-  IconUpload,
-} from "@tabler/icons-react";
+import { withLibrarySource } from "@shared/library-filters";
+import { sendRecordingBatches } from "@shared/recording-batch";
+import { IconAlertTriangle, IconFilter, IconPhoto } from "@tabler/icons-react";
 import {
   type DragEvent,
   type ReactElement,
@@ -21,7 +18,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { toast } from "sonner";
 
 import { CreateFolderDialog } from "@/components/library/create-folder-dialog";
@@ -40,6 +37,7 @@ import {
   useFolders,
   useOrganizations,
   useInfiniteRecordings,
+  useLibraryFilterSummary,
   useRecordingsCount,
   useTrashRecording,
   useArchiveRecording,
@@ -64,10 +62,11 @@ import { resolveVideoMimeType } from "@/lib/video-metadata";
 
 import { BulkActionToolbar, type BulkMoveTarget } from "./bulk-action-toolbar";
 import { DroppedUploadCard } from "./dropped-upload-card";
-import { EmptyState } from "./empty-state";
+import { AppEmptyState, EmptyState } from "./empty-state";
 import { FilterChips, type FilterChip } from "./filter-chips";
 import { FolderCard } from "./folder-card";
 import { buildLibraryActionHrefs } from "./library-action-hrefs";
+import { LibraryFilterButton, useLibraryFilter } from "./library-filters";
 import {
   PageBreadcrumb,
   PageHeader,
@@ -86,8 +85,7 @@ interface LibraryGridProps {
   emptyKind?: "library" | "shared" | "folder" | "space" | "archive" | "trash";
   title?: string;
   breadcrumbItems?: readonly PageBreadcrumbItem[];
-  tagFilter?: string | null;
-  onClearTag?: () => void;
+  filterable?: boolean;
   extraActions?: React.ReactNode;
 }
 
@@ -142,7 +140,6 @@ function LibraryCanvasContextMenu({
             setTimeout(onCreateFolder, 0);
           }}
         >
-          <IconFolderPlus className="me-2 size-4" />
           {t("navigation.newFolder")}
         </ContextMenuItem>
         <ContextMenuSeparator />
@@ -152,14 +149,10 @@ function LibraryCanvasContextMenu({
             openUploadPicker(uploadHref);
           }}
         >
-          <IconUpload />
           {t("preRecord.uploadVideo")}
         </ContextMenuItem>
         <ContextMenuItem asChild>
-          <Link to={importLoomHref}>
-            <IconLink />
-            {t("preRecord.importLoom")}
-          </Link>
+          <Link to={importLoomHref}>{t("preRecord.importLoom")}</Link>
         </ContextMenuItem>
       </ContextMenuContent>
       {input}
@@ -203,11 +196,12 @@ export function LibraryGrid({
   emptyKind,
   title,
   breadcrumbItems,
-  tagFilter,
-  onClearTag,
+  filterable = false,
   extraActions,
 }: LibraryGridProps) {
   const t = useT();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const searchQuery = searchParams.get("q")?.trim() || "";
   const recordingsHeading =
     kind === "image" ? t("navigation.screenshots") : t("navigation.recordings");
   const [sort, setSort] = useState<SortKey>("recent");
@@ -219,11 +213,26 @@ export function LibraryGrid({
   const [createFolderTarget, setCreateFolderTarget] =
     useState<CreateFolderTarget | null>(null);
   const [isBulkPending, setIsBulkPending] = useState(false);
+  const [trashingIds, setTrashingIds] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
+  const markTrashing = useCallback((ids: readonly string[], on: boolean) => {
+    setTrashingIds((prev) => {
+      const next = new Set(prev);
+      for (const id of ids) {
+        if (on) next.add(id);
+        else next.delete(id);
+      }
+      return next;
+    });
+  }, []);
   const scrollRootRef = useRef<HTMLDivElement>(null);
   const loadMoreSentinelRef = useRef<HTMLDivElement>(null);
   const nextPageInFlightRef = useRef<string | null>(null);
   const initialPreloadRequestRef = useRef<string | null>(null);
   const [isLargeViewport, setIsLargeViewport] = useState(false);
+  const libraryFilter = useLibraryFilter();
+  const filterQuery = filterable ? libraryFilter.query : undefined;
   const handleSortChange = useCallback(
     (nextSort: SortKey) => {
       setSort(nextSort);
@@ -257,7 +266,7 @@ export function LibraryGrid({
   useEffect(() => {
     setSelected(new Set());
     setLastSelectedId(null);
-  }, [view, kind, folderId, spaceId, tagFilter, sort]);
+  }, [view, kind, folderId, spaceId, filterQuery, searchQuery, sort]);
 
   useEffect(() => {
     if (typeof window.matchMedia !== "function") return;
@@ -284,11 +293,20 @@ export function LibraryGrid({
       kind,
       folderId: folderId ?? null,
       spaceId: spaceId ?? null,
-      tag: tagFilter ?? null,
+      ...(filterQuery === undefined ? {} : { filters: filterQuery }),
+      ...(searchQuery ? { search: searchQuery } : {}),
     }),
-    [view, kind, folderId, spaceId, tagFilter],
+    [view, kind, folderId, spaceId, filterQuery, searchQuery],
   );
   const { data: totalCount } = useRecordingsCount(countArgs);
+  const { data: filterSummary } = useLibraryFilterSummary(countArgs, {
+    enabled: filterable,
+  });
+  const filterHidden = filterSummary?.counts.hiddenByPinned ?? 0;
+  const filtering = filterable && !libraryFilter.isDefault;
+  const filterInUse = filtering || (filterable && filterHidden > 0);
+  const showAllSources = () =>
+    libraryFilter.setState(withLibrarySource(libraryFilter.state, "all"));
 
   const args: ListRecordingsArgs = useMemo(
     () => ({
@@ -296,11 +314,12 @@ export function LibraryGrid({
       kind,
       folderId: folderId ?? null,
       spaceId: spaceId ?? null,
-      tag: tagFilter ?? null,
+      ...(filterQuery === undefined ? {} : { filters: filterQuery }),
+      ...(searchQuery ? { search: searchQuery } : {}),
       sort,
       limit: PAGE_SIZE,
     }),
-    [view, kind, folderId, spaceId, tagFilter, sort],
+    [view, kind, folderId, spaceId, filterQuery, searchQuery, sort],
   );
 
   const totalKnown = typeof totalCount === "number";
@@ -434,20 +453,25 @@ export function LibraryGrid({
   );
   const visibleFolders = useMemo(
     () =>
-      view === "library" || view === "space"
+      (view === "library" || view === "space") && !filtering
         ? ((scopedFolders?.folders ?? []) as FolderTargetRow[]).filter(
-            (folder) => (folder.parentId ?? null) === (folderId ?? null),
+            (folder) =>
+              (folder.parentId ?? null) === (folderId ?? null) &&
+              (!searchQuery ||
+                folder.name.toLowerCase().includes(searchQuery.toLowerCase())),
           )
         : [],
-    [folderId, scopedFolders, view],
+    [filtering, folderId, scopedFolders, searchQuery, view],
   );
   const isEmptyState =
+    !searchQuery &&
     !isLoading &&
     !(view !== "shared" && isFoldersLoading) &&
     !isError &&
     recordings.length === 0 &&
     visibleFolders.length === 0 &&
-    uploads.length === 0;
+    uploads.length === 0 &&
+    !filterInUse;
   const selectedIds = useMemo(() => Array.from(selected), [selected]);
   const moveTargets = useMemo(
     () =>
@@ -652,40 +676,38 @@ export function LibraryGrid({
     }
   };
 
-  const chips: FilterChip[] = [];
-  if (tagFilter) {
-    chips.push({
-      key: `tag:${tagFilter}`,
-      label: `#${tagFilter}`,
-      active: true,
-      onRemove: onClearTag
-        ? () => {
-            trackEvent("recording_filter_changed", {
-              app_name: "clips",
-              template_name: "clips",
-              surface: view,
-              filter_type: "tag",
-              action: "removed",
-            });
-            onClearTag();
-          }
-        : undefined,
-    });
-  }
-
-  const resolvedEmptyKind =
-    emptyKind ??
-    (view === "archive"
-      ? "archive"
-      : view === "trash"
-        ? "trash"
-        : view === "shared"
-          ? "shared"
-          : view === "space"
-            ? "space"
-            : folderId
-              ? "folder"
-              : "library");
+  const chips: FilterChip[] = searchQuery
+    ? [
+        {
+          key: `search:${searchQuery}`,
+          label: `"${searchQuery}"`,
+          active: true,
+          onRemove: () =>
+            setSearchParams(
+              (prev) => {
+                const next = new URLSearchParams(prev);
+                next.delete("q");
+                return next;
+              },
+              { replace: true },
+            ),
+        },
+      ]
+    : [];
+  const resolvedEmptyKind = searchQuery
+    ? "search"
+    : (emptyKind ??
+      (view === "archive"
+        ? "archive"
+        : view === "trash"
+          ? "trash"
+          : view === "shared"
+            ? "shared"
+            : view === "space"
+              ? "space"
+              : folderId
+                ? "folder"
+                : "library"));
 
   return (
     <div className="flex flex-1 flex-col min-h-0">
@@ -709,6 +731,7 @@ export function LibraryGrid({
           recordingId={sharingRec.id}
           pendingRedactions={sharingRec.pendingRedactions ?? 0}
           recordingTitle={sharingRec.title}
+          ownerEmail={sharingRec.ownerEmail}
           initialVisibility={sharingRec.visibility}
           hasPassword={sharingRec.hasPassword}
           expiresAt={sharingRec.expiresAt}
@@ -753,16 +776,23 @@ export function LibraryGrid({
             />
           )}
           <div className="ms-auto flex shrink-0 items-center gap-2 lg:col-start-3 lg:ms-0 lg:justify-self-end">
-            {!isEmptyState && extraActions}
+            {(!isEmptyState || kind === "image") && extraActions}
             {!isEmptyState && (
               <SortMenu value={sort} onChange={handleSortChange} />
             )}
+            {filterable && !isEmptyState ? (
+              <LibraryFilterButton
+                filter={libraryFilter}
+                counts={filterSummary?.counts}
+                tags={filterSummary?.tags}
+              />
+            ) : null}
           </div>
         </div>
       </PageHeader>
 
       {chips.length > 0 && (
-        <div className="border-b border-border px-5 py-2">
+        <div className="px-4">
           <FilterChips chips={chips} />
         </div>
       )}
@@ -830,11 +860,51 @@ export function LibraryGrid({
               ) : recordings.length === 0 &&
                 visibleFolders.length === 0 &&
                 uploads.length === 0 ? (
-                <EmptyState
-                  kind={resolvedEmptyKind}
-                  spaceId={spaceId}
-                  folderId={folderId}
-                />
+                kind === "image" ? (
+                  <AppEmptyState
+                    icon={IconPhoto}
+                    title={t("navigation.screenshots")}
+                  />
+                ) : filtering ? (
+                  <AppEmptyState
+                    icon={IconFilter}
+                    title={t("libraryFilters.emptyTitle")}
+                    description={t("libraryFilters.emptyBody")}
+                    content={
+                      <div className="flex flex-wrap justify-center gap-2">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={libraryFilter.clear}
+                        >
+                          {t("libraryFilters.clear")}
+                        </Button>
+                        {filterHidden > 0 ? (
+                          <Button size="sm" onClick={showAllSources}>
+                            {t("libraryFilters.showAll")}
+                          </Button>
+                        ) : null}
+                      </div>
+                    }
+                  />
+                ) : (
+                  <EmptyState
+                    kind={resolvedEmptyKind}
+                    spaceId={spaceId}
+                    folderId={folderId}
+                    extra={
+                      filterHidden > 0 ? (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={showAllSources}
+                        >
+                          {t("libraryFilters.showAll")}
+                        </Button>
+                      ) : undefined
+                    }
+                  />
+                )
               ) : (
                 <div className="flex flex-col gap-8">
                   {visibleFolders.length > 0 && (
@@ -911,12 +981,17 @@ export function LibraryGrid({
                                   recording: r,
                                 });
                               }}
+                              trashing={trashingIds.has(r.id)}
                               onTrash={
                                 canManageRecordings
                                   ? (rec) => {
+                                      if (trashingIds.has(rec.id)) return;
+                                      markTrashing([rec.id], true);
                                       trashRecording.mutate(
                                         { id: rec.id },
                                         {
+                                          onSettled: () =>
+                                            markTrashing([rec.id], false),
                                           onSuccess: () =>
                                             toast.success(
                                               t("libraryGrid.movedToTrash"),
@@ -1000,18 +1075,12 @@ export function LibraryGrid({
                 onArchive={async () => {
                   setIsBulkPending(true);
                   try {
-                    const ids = Array.from(selected);
-                    const results = await Promise.allSettled(
-                      ids.map((id) =>
+                    const { succeededIds, failedCount, firstError } =
+                      await sendRecordingBatches(Array.from(selected), (ids) =>
                         view === "archive"
-                          ? restoreRecording.mutateAsync({ id })
-                          : archiveRecording.mutateAsync({ id }),
-                      ),
-                    );
-                    const succeededIds = ids.filter(
-                      (_, i) => results[i].status === "fulfilled",
-                    );
-                    const failed = ids.length - succeededIds.length;
+                          ? restoreRecording.mutateAsync({ ids })
+                          : archiveRecording.mutateAsync({ ids }),
+                      );
                     if (succeededIds.length > 0) {
                       toast.success(
                         t(
@@ -1027,14 +1096,15 @@ export function LibraryGrid({
                         return next;
                       });
                     }
-                    if (failed > 0) {
+                    if (failedCount > 0) {
                       toast.error(
                         t(
                           view === "archive"
                             ? "trashRoute.clipsRestoreFailed"
                             : "libraryGrid.clipsArchiveFailed",
-                          { count: failed },
+                          { count: failedCount },
                         ),
+                        { description: firstError ?? undefined },
                       );
                     }
                   } finally {
@@ -1042,16 +1112,17 @@ export function LibraryGrid({
                   }
                 }}
                 onTrash={async () => {
+                  const pendingIds = Array.from(selected).filter(
+                    (id) => !trashingIds.has(id),
+                  );
+                  if (pendingIds.length === 0) return;
                   setIsBulkPending(true);
+                  markTrashing(pendingIds, true);
                   try {
-                    const ids = Array.from(selected);
-                    const results = await Promise.allSettled(
-                      ids.map((id) => trashRecording.mutateAsync({ id })),
-                    );
-                    const succeededIds = ids.filter(
-                      (_, i) => results[i].status === "fulfilled",
-                    );
-                    const failed = ids.length - succeededIds.length;
+                    const { succeededIds, failedCount, firstError } =
+                      await sendRecordingBatches(pendingIds, (ids) =>
+                        trashRecording.mutateAsync({ ids }),
+                      );
                     if (succeededIds.length > 0) {
                       toast.success(
                         t("libraryGrid.clipsMovedToTrash", {
@@ -1064,12 +1135,16 @@ export function LibraryGrid({
                         return next;
                       });
                     }
-                    if (failed > 0) {
+                    if (failedCount > 0) {
                       toast.error(
-                        t("libraryGrid.clipsTrashFailed", { count: failed }),
+                        t("libraryGrid.clipsTrashFailed", {
+                          count: failedCount,
+                        }),
+                        { description: firstError ?? undefined },
                       );
                     }
                   } finally {
+                    markTrashing(pendingIds, false);
                     setIsBulkPending(false);
                   }
                 }}

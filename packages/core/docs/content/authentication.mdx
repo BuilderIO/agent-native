@@ -100,12 +100,12 @@ The browser flow is the same Better Auth flow everywhere — there is **no dev a
 A few flags tune this; full details are in the [Environment Variables](#environment-variables) table:
 
 - `AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT=1` — use the normal signup page in local dev instead of the auto dev account.
-- `AUTH_DISABLED=true` — skip login/signup entirely and run every request as one shared user (local dev / previews / demos only, never production with real users).
+- `AUTH_DISABLED=true` — skip login/signup entirely and run every request as one shared user. Only for local development on a loopback (`localhost`) server; never set it on a hosted preview, demo, or production deployment.
 - `AUTH_MODE=local` — affects only CLI/agent identity (which dev user `pnpm action` runs as); it is **not** a browser login bypass.
 
 <Callout id="doc-block-18jli2j" tone="warning">
 
-`AUTH_DISABLED=true` runs **every request as one shared user**. Use it only for local dev, previews, or demos — never in production with real users, where it would expose all data to anyone.
+`AUTH_DISABLED=true` signs **every request in as one shared user**, so anyone who can reach the server has full access. Use it only for local development on a loopback (`localhost`) server. Hosted previews, demos, and production need real sign-in; for QA previews, `AUTH_SKIP_EMAIL_VERIFICATION=1` removes the email wait without turning auth off.
 
 </Callout>
 
@@ -395,6 +395,76 @@ export default createAuthPlugin({
 });
 ```
 
+Custom authentication must also configure the optional `AuthOptions.getBrowserSession` callback for UI capabilities and browser approvals. It accepts an `H3Event` and returns `AuthSession | null`, like `getSession`, but must read browser cookies only, never bearer tokens, query tokens, or other headers. Without this explicit hook, those browser-only operations return `401`.
+
+With a custom `getSession`, the framework has no sign-in form of its own. `POST /_agent-native/auth/login` returns `501`, and `/_agent-native/auth/logout` clears only the framework's cookies, so users sign in and out through your provider's browser SDK. Two options control the sign-in document:
+
+- `loginHtml`: a complete HTML document served at `/sign-in`, `/login`, `/signup`, and the legacy `/_agent-native/sign-in`, and by framework pages such as MCP connect and OAuth approval when the visitor is signed out. Every visitor gets the same CDN-cached copy, so keep it static and check the session in browser JavaScript. Anonymous visitors to a private page land on `/sign-in` with their destination encoded in the query; `signInJourneyInlineScript()` from `@agent-native/core/shared` decodes and validates it, as in the example below. Without `loginHtml`, these paths show a "Sign in is not configured" page.
+- `rootAuth`: also serve the sign-in document at `/`, with a script that moves a signed-in visitor to the app's home path. It defaults to `true` when `loginHtml` is set, and does nothing when the home path is `/` or in a shared-auth workspace.
+
+Both options work with Better Auth too, where `loginHtml` replaces the built-in sign-in page and `rootAuth` also defaults to `true` when `marketing` is set.
+
+### Clerk example {#byoa-clerk}
+
+Clerk's browser SDK signs the user in and keeps Clerk's `__session` cookie on your app's domain. The server `getSession` verifies that cookie with `@clerk/backend` on API and framework requests; SSR never calls it. First add the email to Clerk's session token (Clerk Dashboard, **Sessions**, **Customize session token**) as `{"primaryEmail": "{{user.primary_email_address}}"}`, so each request is verified without an extra Clerk API call.
+
+```ts filename="server/plugins/auth.ts"
+import { createClerkClient } from "@clerk/backend";
+import {
+  createAuthPlugin,
+  readDeployCredentialEnv,
+} from "@agent-native/core/server";
+import { signInJourneyInlineScript } from "@agent-native/core/shared";
+
+const publishableKey = readDeployCredentialEnv("CLERK_PUBLISHABLE_KEY");
+const frontendApi = readDeployCredentialEnv("CLERK_FRONTEND_API");
+const clerk = createClerkClient({
+  secretKey: readDeployCredentialEnv("CLERK_SECRET_KEY"),
+  publishableKey,
+});
+
+async function clerkSession(request: Request) {
+  const state = await clerk.authenticateRequest(request, {
+    authorizedParties: ["https://app.example.com"],
+  });
+  if (!state.isAuthenticated) return null;
+  const email = state.toAuth().sessionClaims.primaryEmail;
+  return typeof email === "string" ? { email } : null;
+}
+
+export default createAuthPlugin({
+  getSession: (event) => clerkSession(event.req),
+  getBrowserSession: (event) =>
+    clerkSession(
+      new Request(event.req.url, {
+        headers: { cookie: event.req.headers.get("cookie") ?? "" },
+      }),
+    ),
+  loginHtml: `<!doctype html>
+<html>
+  <head>
+    <script defer crossorigin="anonymous" src="https://${frontendApi}/npm/@clerk/ui@1/dist/ui.browser.js"></script>
+    <script defer crossorigin="anonymous" data-clerk-publishable-key="${publishableKey}"
+      src="https://${frontendApi}/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script>
+  </head>
+  <body>
+    <div id="sign-in"></div>
+    <script>${signInJourneyInlineScript()}</script>
+    <script>
+      addEventListener("load", async () => {
+        await Clerk.load({ ui: { ClerkUI: window.__internal_ClerkUICtor } });
+        const target = __anCreateSignInJourney("", "/").journeyForLocation(location).resumeHref;
+        if (Clerk.isSignedIn) location.replace(target);
+        else Clerk.mountSignIn(document.getElementById("sign-in"), { forceRedirectUrl: target });
+      });
+    </script>
+  </body>
+</html>`,
+});
+```
+
+Set `CLERK_SECRET_KEY`, `CLERK_PUBLISHABLE_KEY`, and `CLERK_FRONTEND_API` (the Frontend API host from the Clerk Dashboard), and replace `authorizedParties` with your app's origin. The arguments to `__anCreateSignInJourney` are the app's base path and home path. `getBrowserSession` passes only the cookie header, so a bearer token can't stand in for the browser session. Sign out with `Clerk.signOut()`.
+
 ## Public Workspace Apps {#public-workspace-apps}
 
 Workspace apps are internal by default. To let anonymous visitors load a public
@@ -514,11 +584,11 @@ The default `/_agent-native/google/auth-url` route does this automatically — o
 
 | Variable                                | Purpose                                                                                                                                                |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `BETTER_AUTH_SECRET`                    | Signing key for Better Auth (auto-generated if not set)                                                                                                |
+| `BETTER_AUTH_SECRET`                    | Signing key for sessions and Builder.io connect tokens. Required in production, including with custom auth; local development generates one if unset   |
 | `AUTH_SKIP_EMAIL_VERIFICATION`          | Set to `1` in QA/preview environments to let password-fallback signups proceed without verification; local dev/test skips by default                   |
 | `AUTH_REQUIRE_EMAIL_VERIFICATION`       | Set to `0` or `1` to declare the password-signup verification policy for any environment, production included; outranks `AUTH_SKIP_EMAIL_VERIFICATION` |
 | `AUTH_MAGIC_LINK`                       | Set to `0`, `false`, or `off` to force the email/password fallback even when outbound email is ready                                                   |
-| `AUTH_DISABLED`                         | Set to `true` or `1` to skip login/signup; all requests run as one shared user (local dev/preview only — not for production with real users)           |
+| `AUTH_DISABLED`                         | Set to `true` or `1` to skip login/signup; all requests run as one shared user (loopback local dev only; never on hosted previews or production)       |
 | `AGENT_NATIVE_DISABLE_AUTO_DEV_ACCOUNT` | Set to `1` to disable localhost auto-sign-in on a fresh dev database                                                                                   |
 | `AUTH_MODE`                             | `local` resolves CLI/agent identity only (which dev user `pnpm action` runs as); never a browser login bypass                                          |
 | `COOKIE_DOMAIN`                         | Opt into shared session cookies across same-database subdomains (see [Cookie Realms](#cookie-realms))                                                  |
@@ -534,6 +604,20 @@ The default `/_agent-native/google/auth-url` route does this automatically — o
 | `ACCESS_TOKEN`                          | Static bearer fallback for MCP/connect clients; not browser auth                                                                                       |
 | `ACCESS_TOKENS`                         | Comma-separated static bearer fallbacks for MCP/connect clients; not browser auth                                                                      |
 | `A2A_SECRET`                            | Shared secret for JWT-signed A2A cross-app identity verification and, when present, MCP OAuth access-token signing                                     |
+
+## Auth page customization
+
+The Chat template sets `marketing: false` in `server/plugins/auth.ts`. Replace it with a marketing object to enable the panel. It appears below the form on mobile. `AuthMarketingProps` describes the rendered page props, while the plugin accepts the `marketing` fields shown below. `authHeadHtml` appends trusted app-authored HTML after the built-in styles. Do not pass user input to it.
+
+```ts filename="server/plugins/auth.ts"
+import { createToolkitAuthPlugin } from "@agent-native/toolkit/app/auth/server";
+
+export default createToolkitAuthPlugin({
+  rootAuth: true,
+  marketing: { appName: "My app", tagline: "Make work easier" },
+  authHeadHtml: "<style>.auth-root { font-family: sans-serif; }</style>",
+});
+```
 
 ## What's next
 

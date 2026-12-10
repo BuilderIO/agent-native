@@ -3,11 +3,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { resolveFilterVars } from "../../app/pages/adhoc/sql-dashboard/filter-vars";
 import { interpolateDashboardPanelSql } from "../../app/pages/adhoc/sql-dashboard/interpolate";
 import { serializePanelSql } from "../../app/pages/adhoc/sql-dashboard/panel-sql";
+import { newDashboardTrafficFilter } from "../../shared/traffic-environment";
 
 const mocks = vi.hoisted(() => ({
   resolve: vi.fn(),
   dryRun: vi.fn(),
   credentials: vi.fn(),
+  countReports: vi.fn(),
   planFailure: { current: null as Error | null },
 }));
 
@@ -17,18 +19,29 @@ vi.mock("@agent-native/core/server/request-context", () => ({
 vi.mock("./dashboard-panel-source-resolver", () => ({
   resolveAnalyticsPanelSource: mocks.resolve,
 }));
-vi.mock("./bigquery", () => ({ dryRunQuerySchema: mocks.dryRun }));
-vi.mock("../../shared/panel-render-contract", async (importOriginal) => {
-  const actual =
-    await importOriginal<typeof import("../../shared/panel-render-contract")>();
-  return {
-    ...actual,
-    planPanelRender: (...args: Parameters<typeof actual.planPanelRender>) => {
-      if (mocks.planFailure.current) throw mocks.planFailure.current;
-      return actual.planPanelRender(...args);
-    },
-  };
-});
+vi.mock("./bigquery", () => ({
+  dryRunQuerySchema: mocks.dryRun,
+  BigQueryDryRunPreparationError: class extends Error {},
+}));
+vi.mock("./dashboard-report-subscriptions", () => ({
+  countEnabledDashboardReportSubscriptions: mocks.countReports,
+}));
+vi.mock(
+  "@agent-native/toolkit/dashboard/panel-render-contract",
+  async (importOriginal) => {
+    const actual =
+      await importOriginal<
+        typeof import("@agent-native/toolkit/dashboard/panel-render-contract")
+      >();
+    return {
+      ...actual,
+      planPanelRender: (...args: Parameters<typeof actual.planPanelRender>) => {
+        if (mocks.planFailure.current) throw mocks.planFailure.current;
+        return actual.planPanelRender(...args);
+      },
+    };
+  },
+);
 
 const {
   annotateSummary,
@@ -36,6 +49,7 @@ const {
   formatVerificationFailure,
   isAgentCaller,
   pageDashboardConfig,
+  resolveDashboardPanelQueries,
   resolveVerificationVars,
   touchedPanelIds,
   touchedVisualPanels,
@@ -107,6 +121,8 @@ beforeEach(() => {
     userEmail: "alice@example.com",
     orgId: null,
   });
+  mocks.countReports.mockReset();
+  mocks.countReports.mockResolvedValue(0);
 });
 
 describe("resolveVerificationVars", () => {
@@ -148,6 +164,45 @@ describe("resolveVerificationVars", () => {
   });
 });
 
+describe("resolveDashboardPanelQueries", () => {
+  const panels = [
+    { id: "events", source: "first-party", chartType: "line", sql: "SELECT 1" },
+    { id: "spend", source: "bigquery", chartType: "line", sql: "SELECT 2" },
+  ];
+  const trafficOf = (filters: unknown[], overrides?: Record<string, string>) =>
+    resolveDashboardPanelQueries({ panels, filters }, overrides).map((panel) =>
+      "trafficEnvironment" in panel ? panel.trafficEnvironment : undefined,
+    );
+
+  it("carries the traffic a fresh tab shows to first-party panels only", () => {
+    const traffic = newDashboardTrafficFilter();
+
+    expect(trafficOf([traffic])).toEqual(["production", undefined]);
+    expect(trafficOf([traffic], { traffic_environment: "all" })).toEqual([
+      undefined,
+      undefined,
+    ]);
+    // An older dashboard shows the filter without storing it.
+    expect(trafficOf([], { f_traffic_environment: "beta" })).toEqual([
+      "beta",
+      undefined,
+    ]);
+    expect(trafficOf([])).toEqual([undefined, undefined]);
+  });
+
+  it("fails first-party panels on a traffic value the filter doesn't offer", () => {
+    const resolved = resolveDashboardPanelQueries(
+      { panels, filters: [newDashboardTrafficFilter()] },
+      { f_traffic_environment: "staging" },
+    );
+
+    expect(resolved.map((panel) => "error" in panel && panel.error)).toEqual([
+      'The traffic filter is "staging". Set f_traffic_environment to all, production or beta.',
+      false,
+    ]);
+  });
+});
+
 describe("verifyDashboardPanels", () => {
   it("runs the exact SQL the browser sends for the page's variable state", async () => {
     mocks.resolve.mockResolvedValue(rows(WIDE));
@@ -179,6 +234,61 @@ describe("verifyDashboardPanels", () => {
     );
     expect(request.source).toBe("bigquery");
     expect(context).toEqual({ userEmail: "alice@example.com", orgId: null });
+  });
+
+  it.each([
+    ["its id", { traffic_environment: "beta" }],
+    ["its URL name", { f_traffic_environment: "beta" }],
+  ])("reads the traffic a caller names by %s", async (_form, filters) => {
+    mocks.resolve.mockResolvedValue(rows(WIDE));
+
+    await verifyDashboardPanels(dashboard([panel()]), ["p1"], { filters });
+
+    expect(mocks.resolve.mock.calls[0]?.[0]).toMatchObject({
+      trafficEnvironment: "beta",
+    });
+  });
+
+  it("refuses a traffic value the filter doesn't offer, without running the panel", async () => {
+    mocks.resolve.mockResolvedValue(rows(WIDE));
+
+    const result = await verifyDashboardPanels(dashboard([panel()]), ["p1"], {
+      filters: { f_traffic_environment: "staging" },
+    });
+
+    expect(result.panels[0]).toMatchObject({
+      status: "query-error",
+      error:
+        'The traffic filter is "staging". Set f_traffic_environment to all, production or beta.',
+    });
+    expect(mocks.resolve).not.toHaveBeenCalled();
+  });
+
+  it("refuses a panel the dashboard's traffic default can't load, without running it", async () => {
+    mocks.resolve.mockResolvedValue(rows([{ n: 1 }]));
+    const rollup = { source: "first-party", chartType: "metric" };
+    const config = dashboard(
+      [
+        panel({
+          ...rollup,
+          sql: "SELECT SUM(event_count) AS n FROM analytics_event_daily_rollups",
+        }),
+        panel({
+          ...rollup,
+          id: "p2",
+          sql: "SELECT SUM(event_count) AS n FROM analytics_event_daily_rollups WHERE event_date >= '2026-01-01'",
+        }),
+      ],
+      { filters: [newDashboardTrafficFilter()] },
+    );
+
+    const result = await verifyDashboardPanels(config, ["p1", "p2"]);
+
+    const [undated, dated] = result.panels;
+    expect(undated).toMatchObject({ status: "query-error" });
+    expect(undated?.error).toMatch(/needs a start date/);
+    expect(dated?.status).not.toBe("query-error");
+    expect(mocks.resolve).toHaveBeenCalledTimes(1);
   });
 
   it("reports ok with columns, counts, bounded sample rows and resolved filters", async () => {
@@ -1399,5 +1509,271 @@ describe("section and extension panels", () => {
       expect(message).toContain("Verified: Signups");
       expect(message).toContain("not their data");
     });
+  });
+});
+
+describe("cost of a write", () => {
+  const GIB = 1024 ** 3;
+  const base = dashboard([panel(), panel({ id: "p2", title: "Churn" })]);
+  const editedSql = () => {
+    const next = JSON.parse(JSON.stringify(base));
+    next.panels[0].sql = "SELECT week, signups FROM t2";
+    return next;
+  };
+  /** The estimate's dry run, told apart from verification's by its options. */
+  const isEstimate = (options: unknown) =>
+    (options as { wrapPreparationErrors?: boolean })?.wrapPreparationErrors ===
+    true;
+
+  it("prices only the changed panel and reports monthly runs for its email reports", async () => {
+    const { newBigQueryJobUsage } = await import("./bigquery-usage");
+    mocks.resolve.mockImplementation(async (_request, context) => {
+      expect(
+        newBigQueryJobUsage("fixture-project", "fixture-job", context),
+      ).toMatchObject({
+        workload: "panel-verification",
+        dashboardId: "d1",
+        panelId: "p1",
+      });
+      return rows(WIDE);
+    });
+    mocks.dryRun.mockResolvedValue({
+      error: null,
+      totalBytesProcessed: 2 * GIB,
+    });
+    mocks.countReports.mockResolvedValue(2);
+
+    const verdict = await verifyPanelWrite({
+      base,
+      next: editedSql(),
+      dashboardId: "d1",
+    });
+
+    expect(verdict.verified).toBe(true);
+    expect(mocks.countReports).toHaveBeenCalledWith("d1", {
+      email: "alice@example.com",
+      orgId: null,
+    });
+    expect(verdict.cost).toMatchObject({
+      runsPerMonth: 60,
+      runsPerMonthBasis: "2 enabled daily email reports of yours",
+      total: {
+        estimatedBytes: 2 * GIB,
+        overPerRunThreshold: false,
+        overPerMonthThreshold: false,
+        partial: false,
+      },
+    });
+    expect(verdict.cost?.panels.map((p) => p.panelId)).toEqual(["p1"]);
+    expect(verdictFields(verdict).cost).toBe(verdict.cost);
+    const message = annotateSummary("Saved.", verdict);
+    expect(message).toContain(
+      'Cost of "Signups" at default filters: ~2.0 GiB · $0.01 per refresh · ~$0.73/month for 2 enabled daily email reports of yours.',
+    );
+    expect(message).not.toContain("tell the user");
+  });
+
+  it("tells the agent to give the user a cost over the threshold, and shows it on too_expensive", async () => {
+    mocks.dryRun.mockResolvedValue({
+      error: null,
+      totalBytesProcessed: 200 * GIB,
+    });
+
+    const verdict = await verifyPanelWrite({
+      base,
+      next: editedSql(),
+      dashboardId: "d1",
+    });
+
+    expect(verdict.verified).toBe(false);
+    expect(mocks.resolve).not.toHaveBeenCalled();
+    expect(verdict.unverified[0]).toMatchObject({
+      panelId: "p1",
+      note: "too_expensive",
+    });
+    expect(verdict.unverified[0].reason).toContain(
+      "(~200.0 GiB, $1.22 per refresh)",
+    );
+    const message = annotateSummary("Saved.", verdict);
+    expect(message).toContain("~200.0 GiB · $1.22 per refresh");
+    expect(message).toContain("no email reports scheduled");
+    expect(message).toContain(
+      "That is over the $1.00/run threshold; tell the user this cost.",
+    );
+  });
+
+  it("says when a changed panel could not be priced", async () => {
+    mocks.resolve.mockResolvedValue(rows(WIDE));
+    mocks.dryRun.mockResolvedValue({ error: null });
+
+    const verdict = await verifyPanelWrite({
+      base,
+      next: editedSql(),
+      dashboardId: "d1",
+    });
+
+    expect(verdict.cost?.total.partial).toBe(true);
+    expect(annotateSummary("Saved.", verdict)).toContain(
+      "Cost: 1 changed panel(s) could not be priced",
+    );
+  });
+
+  it("saves as before but says the panel went unpriced when the estimate itself fails", async () => {
+    mocks.resolve.mockResolvedValue(rows(WIDE));
+    mocks.countReports.mockRejectedValue(new Error("db down"));
+
+    const verdict = await verifyPanelWrite({
+      base,
+      next: editedSql(),
+      dashboardId: "d1",
+    });
+
+    expect(verdict.verified).toBe(true);
+    expect(verdict.cost?.total.partial).toBe(true);
+    expect(verdict.cost?.panels).toEqual([
+      expect.objectContaining({
+        panelId: "p1",
+        status: "failed",
+        failure: "no_estimate",
+      }),
+    ]);
+    expect(annotateSummary("Saved.", verdict)).toContain(
+      "Cost: 1 changed panel(s) could not be priced",
+    );
+  });
+
+  it("prices nothing without a dashboard id or a changed query", async () => {
+    mocks.resolve.mockResolvedValue(rows(WIDE));
+    const renamed = JSON.parse(JSON.stringify(base));
+    renamed.panels[0].title = "Renamed";
+    const restyled = JSON.parse(JSON.stringify(base));
+    restyled.panels[0].chartType = "bar";
+    restyled.panels[0].config = { xKey: "week", yKeys: ["signups"] };
+
+    const unsaved = await verifyPanelWrite({ base, next: editedSql() });
+    const untouched = await verifyPanelWrite({
+      base,
+      next: renamed,
+      dashboardId: "d1",
+    });
+    const sameQuery = await verifyPanelWrite({
+      base,
+      next: restyled,
+      dashboardId: "d1",
+    });
+
+    expect(unsaved.cost).toBeUndefined();
+    expect(untouched.cost).toBeUndefined();
+    expect(sameQuery.cost).toBeUndefined();
+    expect(mocks.countReports).not.toHaveBeenCalled();
+  });
+
+  it("prices a section that becomes a chart and keeps its query", async () => {
+    mocks.resolve.mockResolvedValue(rows(WIDE));
+    mocks.dryRun.mockResolvedValue({
+      error: null,
+      totalBytesProcessed: 2 * GIB,
+    });
+    const sectionFirst = JSON.parse(JSON.stringify(base));
+    sectionFirst.panels[0].chartType = "section";
+
+    const verdict = await verifyPanelWrite({
+      base: sectionFirst,
+      next: base,
+      dashboardId: "d1",
+    });
+
+    expect(verdict.cost?.panels.map((p) => p.panelId)).toEqual(["p1"]);
+  });
+
+  it("stops waiting for a slow estimate once the save is verified", async () => {
+    vi.useFakeTimers();
+    try {
+      mocks.resolve.mockResolvedValue(rows(WIDE));
+      let estimateSignal: AbortSignal | undefined;
+      mocks.dryRun.mockImplementation(
+        (_sql: string, options: { signal?: AbortSignal }) => {
+          if (!isEstimate(options)) return Promise.resolve({ error: null });
+          estimateSignal = options.signal;
+          return new Promise(() => {});
+        },
+      );
+
+      const pending = verifyPanelWrite({
+        base,
+        next: editedSql(),
+        dashboardId: "d1",
+      });
+      await vi.advanceTimersByTimeAsync(3_000);
+      const verdict = await pending;
+
+      expect(verdict.verified).toBe(true);
+      expect(estimateSignal?.aborted).toBe(true);
+      expect(verdict.cost?.panels).toEqual([
+        expect.objectContaining({ panelId: "p1", failure: "timeout" }),
+      ]);
+      expect(annotateSummary("Saved.", verdict)).toContain(
+        "Cost: 1 changed panel(s) could not be priced",
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps the panels it priced when the others run past the save", async () => {
+    vi.useFakeTimers();
+    try {
+      mocks.resolve.mockResolvedValue(rows(WIDE));
+      mocks.dryRun.mockImplementation((sql: string, options: unknown) => {
+        if (!isEstimate(options)) return Promise.resolve({ error: null });
+        return sql.includes("slow_table")
+          ? new Promise(() => {})
+          : Promise.resolve({ error: null, totalBytesProcessed: 2 * GIB });
+      });
+      const next = editedSql();
+      next.panels[1].sql = "SELECT week, signups FROM slow_table";
+
+      const pending = verifyPanelWrite({ base, next, dashboardId: "d1" });
+      await vi.advanceTimersByTimeAsync(3_000);
+      const verdict = await pending;
+
+      expect(verdict.cost?.panels).toEqual([
+        expect.objectContaining({
+          panelId: "p1",
+          status: "estimated",
+          estimatedBytes: 2 * GIB,
+        }),
+        expect.objectContaining({ panelId: "p2", failure: "timeout" }),
+      ]);
+      expect(verdict.cost?.total).toMatchObject({
+        estimatedBytes: 2 * GIB,
+        partial: true,
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("stops the estimate when verification refuses the write", async () => {
+    mocks.resolve.mockResolvedValue(rows(WIDE));
+    let estimateSignal: AbortSignal | undefined;
+    mocks.dryRun.mockImplementation(
+      (_sql: string, options: { signal?: AbortSignal }) => {
+        if (!isEstimate(options)) return Promise.resolve({ error: null });
+        estimateSignal = options.signal;
+        return new Promise(() => {});
+      },
+    );
+    const next = editedSql();
+    next.panels[0].config = {
+      pivot: { xKey: "week", seriesKey: "app", valueKey: "n" },
+    };
+
+    await expect(
+      verifyPanelWrite({ base, next, dashboardId: "d1" }),
+    ).rejects.toMatchObject({
+      errorCode: "dashboard_panel_verification_failed",
+    });
+    await vi.waitFor(() => expect(estimateSignal?.aborted).toBe(true));
   });
 });

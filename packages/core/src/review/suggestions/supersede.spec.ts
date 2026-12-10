@@ -32,6 +32,7 @@ const client = {
 };
 const resolveThread = vi.fn();
 vi.mock("../../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => client,
   isProductionServerlessFunctionRuntime: () => false,
 }));
@@ -40,6 +41,8 @@ vi.mock("../registry.js", () => ({
     role: "commenter",
     ownerEmail: "owner@example.com",
   })),
+  REVIEW_SUGGESTION_ANCHOR_KIND: "review-suggestion",
+  reviewSuggestionAuthorRole: () => "commenter",
 }));
 vi.mock("../notifications.js", () => ({ notifyReviewComment: vi.fn() }));
 vi.mock("../store.js", () => ({
@@ -56,7 +59,9 @@ vi.mock("./registry.js", () => ({
   }),
 }));
 
-const { createResourceSuggestion } = await import("./actions.js");
+const { createResourceSuggestion, createResourceSuggestionProposal } =
+  await import("./actions.js");
+const { insertReviewCommentWithClient } = await import("../store.js");
 const {
   insertSuggestion,
   getSuggestion,
@@ -109,7 +114,7 @@ const revise = (supersedes: string[], idempotencyKey = "revision-1") =>
   );
 
 beforeEach(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   __resetStoreLedgerSnapshotForTests();
   __resetSuggestionTablesForTests();
   resolveThread.mockReset();
@@ -126,6 +131,13 @@ describe("superseding earlier suggestions", () => {
     const revised = await revise([earlier.id]);
 
     expect(revised.status).toBe("pending");
+    expect(insertReviewCommentWithClient).toHaveBeenCalledWith(
+      expect.objectContaining({
+        anchor: [null],
+        anchorKind: "review-suggestion",
+      }),
+      expect.anything(),
+    );
     expect((await getSuggestion(earlier.id))?.status).toBe("superseded");
     expect(
       await getDecision(client, `revision-1:supersedes:${earlier.id}`),
@@ -186,6 +198,74 @@ describe("superseding earlier suggestions", () => {
       id: first.id,
     });
     await expect(revise([])).rejects.toThrow("different suggestion");
+    expect(resolveThread).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("superseding earlier suggestions with a proposal", () => {
+  const propose = (supersedes: string[]) =>
+    createResourceSuggestionProposal.run(
+      {
+        resourceType: "document",
+        resourceId: "doc-1",
+        adapterKind: "test",
+        baseRevision: "base-1",
+        summary: "Revised edits",
+        idempotencyKey: "proposal-revision-1",
+        suggestions: ["first", "second"].map((after) => ({
+          summary: `Use ${after}`,
+          operations: [{ ...operation, after }],
+        })),
+        supersedes,
+      },
+      author,
+    );
+
+  it("replaces every pending edit of the earlier proposal in the same step", async () => {
+    const earlier = [await seed(), await seed()];
+
+    const revised = await propose(earlier.map((suggestion) => suggestion.id));
+
+    expect(revised.suggestions.map((suggestion) => suggestion.status)).toEqual([
+      "pending",
+      "pending",
+    ]);
+    for (const suggestion of earlier) {
+      expect((await getSuggestion(suggestion.id))?.status).toBe("superseded");
+      expect(
+        await getDecision(
+          client,
+          `proposal-revision-1:supersedes:${suggestion.id}`,
+        ),
+      ).toMatchObject({
+        outcome: "superseded",
+        detail: revised.suggestions[0]!.id,
+      });
+    }
+    expect(resolveThread).toHaveBeenCalledTimes(2);
+  });
+
+  it("refuses another author's suggestion and creates no proposal", async () => {
+    const theirs = await seed({ authorEmail: "other@example.com" });
+
+    await expect(propose([theirs.id])).rejects.toThrow(
+      "Only the author can supersede",
+    );
+
+    const rows = await pglite.query(
+      "SELECT COUNT(*)::int AS count FROM agent_review_suggestions",
+    );
+    expect(rows.rows[0]).toEqual({ count: 1 });
+  });
+
+  it("replays an exact retry without superseding twice", async () => {
+    const earlier = await seed();
+    const first = await propose([earlier.id]);
+
+    await expect(propose([earlier.id])).resolves.toMatchObject({
+      proposal: { id: first.proposal.id },
+    });
+    await expect(propose([])).rejects.toThrow("different proposal creation");
     expect(resolveThread).toHaveBeenCalledTimes(1);
   });
 });

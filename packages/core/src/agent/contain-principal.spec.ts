@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const executeMock = vi.fn();
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => ({ execute: executeMock }),
 }));
 vi.mock("../chat-threads/store.js", () => ({
@@ -41,7 +42,7 @@ describe("containServicePrincipal", () => {
     expect(res).toEqual({ abortedRuns: 2, containmentErrors: [] });
   });
 
-  it("reports a run that is still running after the abort (abortRunDurably swallows write failures)", async () => {
+  it("reports a run that is still running after the abort", async () => {
     statusMock
       .mockResolvedValueOnce("running")
       .mockResolvedValueOnce("aborted");

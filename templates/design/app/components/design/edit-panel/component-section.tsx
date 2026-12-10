@@ -3,11 +3,53 @@ import {
   useActionQuery,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import { withBuilderUtmTrackingParams } from "@agent-native/core/shared";
 import {
   BuilderConnectPopover,
   useBuilderConnectFlow,
 } from "@agent-native/toolkit/app/settings";
+import {
+  Button,
+  ButtonLink,
+  IconButton,
+} from "@agent-native/toolkit/ui/base-ui/button";
+import { SelectionLabel } from "@agent-native/toolkit/ui/base-ui/canvas-selection";
+import { Code } from "@agent-native/toolkit/ui/base-ui/code";
+import { DesignPropertySection } from "@agent-native/toolkit/ui/base-ui/design-property-inspector";
+import { Input } from "@agent-native/toolkit/ui/base-ui/input";
+import {
+  InspectorGrid,
+  InspectorSelectPopup,
+} from "@agent-native/toolkit/ui/base-ui/inspector";
+import {
+  Popover,
+  PopoverPopup,
+  PopoverTrigger,
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import {
+  Select,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@agent-native/toolkit/ui/base-ui/select";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
+import { Switch } from "@agent-native/toolkit/ui/base-ui/switch";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import {
+  ArrowRightIcon,
+  CodeIcon,
+  Component1Icon,
+  ExternalLinkIcon,
+  LinkBreak2Icon,
+  ReloadIcon,
+} from "@radix-ui/react-icons";
 import {
   buildCodeLayerProjection,
   type CodeLayerNode,
@@ -21,44 +63,13 @@ import {
   COMPONENT_ID_ATTR,
   COMPONENT_OVERRIDES_ATTR,
   COMPONENT_REF_ATTR,
+  componentSelectionTone,
   componentNodeIdMatches,
   propNameToDataAttribute,
 } from "@shared/component-model";
-import {
-  IconArrowRight,
-  IconArrowsLeftRight,
-  IconCode,
-  IconComponents,
-  IconExternalLink,
-  IconLoader2,
-  IconRefresh,
-  IconUnlink,
-} from "@tabler/icons-react";
+import { IconArrowsLeftRight } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { toast } from "sonner";
-
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 
 import type { LocalhostWriteConsentPayload } from "../LocalhostWriteConsentDialog";
 import { findCanvasIframeForScreen } from "../multi-screen/iframe-targeting";
@@ -69,11 +80,8 @@ import {
   replaceAlpineDataKeyValue,
   serializeAlpineDataObject,
 } from "./code-inspect-helpers";
-import {
-  InspectorActionRail,
-  InspectorGrid,
-  InspectorGridCell,
-} from "./inspector-grid";
+
+const DETACH_SHORTCUT = "⌥⌘B";
 
 function isLocalhostWriteConsentError(error: unknown): boolean {
   return (
@@ -149,12 +157,14 @@ function MakeItRealCard({
     },
   });
 
-  const migrateMutation = useActionMutation("migrate-inline-design-to-app");
+  const migrateMutation = useActionMutation("migrate-inline-design-to-app", {
+    errorNotification: "caller",
+  });
 
   if (isLoading || !data) {
     return (
-      <div className="flex h-7 items-center rounded-[5px] bg-[var(--design-editor-control-bg)] px-2">
-        <div className="h-3 w-28 animate-pulse rounded bg-muted/40" />
+      <div className="flex items-center rounded-control bg-fill-neutral px-2 py-1">
+        <Skeleton className="w-28" />
       </div>
     );
   }
@@ -188,24 +198,26 @@ function MakeItRealCard({
 
   if (migrateResult?.status === "processing" && migrateResult.url) {
     return (
-      <div className="flex items-center gap-2 rounded-[5px] border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-2 py-1.5">
-        <IconLoader2 className="size-3.5 shrink-0 animate-spin text-[var(--design-editor-accent-color)]" />
-        <p className="design-sidebar-field-label min-w-0 flex-1 truncate text-muted-foreground">
+      <div className="flex items-center gap-2 rounded-control border border-line bg-fill-neutral px-2 py-1.5">
+        <Spinner className="shrink-0 text-fg-brand" />
+        <p className="type-body-small min-w-0 flex-1 truncate text-fg-muted">
           {migrateResult.message ??
             `Generating ${migrateResult.branchName ?? "React app"}.`}
         </p>
-        <a
+        <ButtonLink
           href={withBuilderUtmTrackingParams(migrateResult.url, {
             campaign: "product",
             content: "design_migration",
           })}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-6 shrink-0 items-center gap-1 rounded-md px-1.5 text-[10px] font-semibold text-[var(--design-editor-accent-color)] hover:bg-[var(--design-editor-panel-raised-bg)]"
+          variant="ghost"
+          size="sm"
+          className="shrink-0"
         >
           {t("designEditor.makeItRealCard.open")}
-          <IconExternalLink className="size-2.5" />
-        </a>
+          <ExternalLinkIcon />
+        </ButtonLink>
       </div>
     );
   }
@@ -220,14 +232,14 @@ function MakeItRealCard({
       : t("designEditor.makeItRealCard.connect");
 
   return (
-    <div className="space-y-1">
-      <div className="flex items-center gap-2 rounded-[5px] border border-dashed border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)]/70 px-2 py-1.5">
+    <div className="flex flex-col gap-1">
+      <div className="flex items-center gap-2 rounded-control border border-dashed border-line bg-fill-neutral px-2 py-1.5">
         <span
-          className="size-1.5 shrink-0 rounded-full bg-[var(--design-editor-accent-color)]"
+          className="size-1.5 shrink-0 rounded-full bg-fill-brand"
           aria-hidden="true"
         />
         <p
-          className="design-sidebar-field-label min-w-0 flex-1 truncate text-muted-foreground"
+          className="type-body-small min-w-0 flex-1 truncate text-fg-muted"
           title={summary}
         >
           {summary}
@@ -238,10 +250,10 @@ function MakeItRealCard({
               type="button"
               size="sm"
               title={cta.primaryAction}
-              className="h-6 shrink-0 gap-1 rounded-md bg-[var(--design-editor-accent-color)] px-1.5 text-[10px] font-semibold text-primary-foreground hover:bg-[var(--design-editor-accent-hover-color)]"
+              className="shrink-0"
             >
               {primaryLabel}
-              <IconArrowRight className="size-2.5" />
+              <ArrowRightIcon />
             </Button>
           </BuilderConnectPopover>
         ) : (
@@ -250,10 +262,10 @@ function MakeItRealCard({
             size="sm"
             onClick={handlePrimary}
             title={cta.primaryAction}
-            className="h-6 shrink-0 gap-1 rounded-md bg-[var(--design-editor-accent-color)] px-1.5 text-[10px] font-semibold text-primary-foreground hover:bg-[var(--design-editor-accent-hover-color)]"
+            className="shrink-0"
           >
             {primaryLabel}
-            <IconArrowRight className="size-2.5" />
+            <ArrowRightIcon />
           </Button>
         )}
 
@@ -262,14 +274,15 @@ function MakeItRealCard({
           <Button
             type="button"
             variant="ghost"
+            color="gray"
             size="sm"
             onClick={handleMigrate}
             disabled={isPending}
-            className="h-6 shrink-0 gap-1 rounded-md px-1.5 text-[10px] font-semibold text-muted-foreground hover:text-foreground disabled:cursor-wait disabled:opacity-60"
+            className="shrink-0"
           >
             {isPending ? (
               <>
-                <IconLoader2 className="size-2.5 animate-spin" />
+                <Spinner />
                 {t("designEditor.makeItRealCard.generating")}
               </>
             ) : (
@@ -279,7 +292,7 @@ function MakeItRealCard({
         )}
       </div>
       {migrateError ? (
-        <p className="px-2 text-[10px] text-destructive">
+        <p className="px-2 type-caption text-fg-danger">
           {migrateError instanceof Error
             ? migrateError.message
             : t("designEditor.makeItRealCard.migrationFailed")}
@@ -303,6 +316,8 @@ interface ComponentDetailsResult {
     alpineData?: string | null;
     nodeId?: string;
     selector?: string;
+    componentId?: string;
+    componentRef?: string;
   } | null;
   capabilities: {
     canResolveToFile: boolean;
@@ -342,13 +357,6 @@ export interface RuntimeComponentDetails {
   isMain?: boolean;
   sourceLocation?: { filePath: string; exportName?: string };
   local?: ComponentLocalSource;
-}
-
-interface GoToMainComponentResult {
-  isMain?: boolean;
-  ctaRequired?: boolean;
-  ctaMessage?: string;
-  note?: string;
 }
 
 interface SwapComponentInstanceResult {
@@ -517,6 +525,7 @@ export function ComponentSection({
   hasLocalOverrides = false,
   onResetOverrides,
   onRestoreComponent,
+  onGoToMainComponent,
   onComponentPropApplied,
   sourceCapabilities = [],
   runtime,
@@ -528,13 +537,16 @@ export function ComponentSection({
   previewFrameId?: string;
   activeContent?: string;
   activeFileUpdatedAt?: string | null;
-  getExpectedFiles?: () => Array<{ fileId: string; versionHash: string }>;
+  getExpectedFiles?: () => Promise<
+    Array<{ fileId: string; versionHash: string }>
+  >;
   componentDetailsReady?: boolean;
   nodeId: string;
   swapPickerRequest?: number;
   hasLocalOverrides?: boolean;
   onResetOverrides?: () => void;
   onRestoreComponent?: () => void;
+  onGoToMainComponent?: () => void;
   onComponentPropApplied?: (
     fileId: string,
     content: string,
@@ -625,7 +637,6 @@ export function ComponentSection({
 
   const openSourceMutation = useActionMutation("open-component-source");
   const applyPropMutation = useActionMutation("apply-component-prop-edit");
-  const goToMainMutation = useActionMutation("go-to-main-component");
   const detachMutation = useActionMutation("detach-component-instance");
   const swapMutation = useActionMutation("swap-component-instance");
 
@@ -674,31 +685,6 @@ export function ComponentSection({
       : undefined;
   };
 
-  const handleGoToMainComponent = () => {
-    goToMainMutation.mutate(
-      { designId, nodeId, ...(fileId ? { fileId } : {}) },
-      {
-        onSuccess: (result: GoToMainComponentResult) => {
-          if (result.ctaRequired) {
-            toast.error(
-              result.ctaMessage ??
-                t("designEditor.componentInstances.goToMainUnavailable"),
-            );
-            return;
-          }
-          if (result.isMain) {
-            toast(
-              result.note ??
-                t("designEditor.componentInstances.onlyKnownInstance"),
-            );
-          }
-        },
-        onError: () =>
-          toast.error(t("designEditor.componentInstances.resolveMainFailed")),
-      },
-    );
-  };
-
   const handleDetachInstance = () => {
     const source = sourceForMutation();
     detachMutation.mutate(
@@ -711,20 +697,27 @@ export function ComponentSection({
       {
         onSuccess: (result: DetachComponentInstanceResult) => {
           if (result.conflict || result.ctaRequired) {
-            toast.error(
-              result.error ??
+            toast.add({
+              type: "error",
+              title:
+                result.error ??
                 result.ctaMessage ??
                 t("designEditor.componentInstances.detachFailed"),
-            );
+            });
             return;
           }
           if (result.detached) {
-            toast(result.note ?? t("designEditor.componentInstances.detached"));
+            toast.add({
+              title:
+                result.note ?? t("designEditor.componentInstances.detached"),
+            });
             refreshAfterInstanceMutation(result);
           }
         },
-        onError: () =>
-          toast.error(t("designEditor.componentInstances.detachFailed")),
+        onError: (error) =>
+          reportWriteFailure(error, {
+            label: t("designEditor.componentInstances.detachFailed"),
+          }),
       },
     );
   };
@@ -742,27 +735,32 @@ export function ComponentSection({
       {
         onSuccess: (result: SwapComponentInstanceResult) => {
           if (result.conflict || result.ctaRequired) {
-            toast.error(
-              result.error ??
+            toast.add({
+              type: "error",
+              title:
+                result.error ??
                 result.ctaMessage ??
                 t("designEditor.componentInstances.swapFailed"),
-            );
+            });
             return;
           }
           if (result.swapped) {
-            toast(
-              result.note ??
+            toast.add({
+              title:
+                result.note ??
                 t("designEditor.componentInstances.swappedFor", {
                   name: targetComponentName,
                 }),
-            );
+            });
             setSwapPickerOpen(false);
             setSwapQuery("");
             refreshAfterInstanceMutation(result);
           }
         },
-        onError: () =>
-          toast.error(t("designEditor.componentInstances.swapFailed")),
+        onError: (error) =>
+          reportWriteFailure(error, {
+            label: t("designEditor.componentInstances.swapFailed"),
+          }),
       },
     );
   };
@@ -887,7 +885,6 @@ export function ComponentSection({
             ...(latestSource.revision
               ? { revision: latestSource.revision }
               : {}),
-            ...(getExpectedFiles ? { expectedFiles: getExpectedFiles() } : {}),
           }
         : undefined;
     const payload = {
@@ -904,8 +901,11 @@ export function ComponentSection({
           : edit,
       ...(mutationSource ? { source: mutationSource } : {}),
     };
-    const submit = (retriedAfterConsent = false) => {
-      applyPropMutation.mutate(payload, {
+    const submit = (
+      retriedAfterConsent = false,
+      request: Parameters<typeof applyPropMutation.mutate>[0] = payload,
+    ) => {
+      applyPropMutation.mutate(request, {
         onSuccess: (result) => {
           const response = result as {
             content?: unknown;
@@ -934,11 +934,13 @@ export function ComponentSection({
             (typeof resultStatus === "string" && resultStatus !== "applied")
           ) {
             rollbackPreview();
-            toast.error(
-              typeof response.error === "string"
-                ? response.error
-                : t("designEditor.toasts.componentCreateFailed"),
-            );
+            toast.add({
+              type: "error",
+              title:
+                typeof response.error === "string"
+                  ? response.error
+                  : t("designEditor.toasts.componentCreateFailed"),
+            });
             return;
           }
           if (edit.kind === "attribute") {
@@ -979,17 +981,19 @@ export function ComponentSection({
           ) {
             requestLocalhostWrite({
               files: [effectiveRuntime.local.path],
-              onGranted: () => submit(true),
+              onGranted: () => submit(true, request),
               onCancel: rollbackPreview,
             });
             return;
           }
           rollbackPreview();
-          toast.error(
-            error instanceof Error
-              ? error.message
-              : t("designEditor.toasts.componentCreateFailed"),
-          );
+          toast.add({
+            type: "error",
+            title:
+              error instanceof Error
+                ? error.message
+                : t("designEditor.toasts.componentCreateFailed"),
+          });
         },
         onSettled: () => {
           void queryClient.invalidateQueries({
@@ -999,7 +1003,31 @@ export function ComponentSection({
         },
       });
     };
-    submit();
+    if (
+      !getExpectedFiles ||
+      !mutationSource ||
+      !("currentContent" in mutationSource)
+    ) {
+      submit();
+      return;
+    }
+    getExpectedFiles().then(
+      (expectedFiles) =>
+        submit(false, {
+          ...payload,
+          source: { ...mutationSource, expectedFiles },
+        }),
+      (error: unknown) => {
+        rollbackPreview();
+        toast.add({
+          type: "error",
+          title:
+            error instanceof Error
+              ? error.message
+              : t("designEditor.toasts.componentCreateFailed"),
+        });
+      },
+    );
   };
 
   useEffect(() => {
@@ -1020,17 +1048,12 @@ export function ComponentSection({
     };
   }, [refetch]);
 
-  if (isLoading || !componentDetailsReady) {
+  if (isLoading || (!componentDetailsReady && !data)) {
     return (
-      <section className="shrink-0 border-t border-[var(--design-editor-control-border)] first:border-t-0">
-        <div className="flex min-h-[var(--design-section-height)] items-center gap-2 px-2">
-          <div className="h-3 w-24 animate-pulse rounded bg-muted/50" />
-        </div>
-        <div className="design-sidebar-section-content pt-0">
-          <div className="h-5 w-full animate-pulse rounded bg-muted/40" />
-          <div className="h-5 w-3/4 animate-pulse rounded bg-muted/40" />
-        </div>
-      </section>
+      <DesignPropertySection title={<Skeleton className="w-24" />}>
+        <Skeleton className="w-full" />
+        <Skeleton className="w-3/4" />
+      </DesignPropertySection>
     );
   }
 
@@ -1046,14 +1069,23 @@ export function ComponentSection({
     capabilities,
     canRestore: serverCanRestore,
   } = data;
+  const selectionTone = componentSelectionTone({
+    componentId: instance?.componentId,
+    componentName: name,
+    componentRef: instance?.componentRef,
+    variant: observedProps.find(({ name }) => name === "variant")?.value,
+  });
   const canRestore =
     sourceRestoreState === "unreadable"
       ? serverCanRestore
       : sourceRestoreState === "valid";
 
   const isInline = sourceType === "inline";
-  const editingEnabled =
+  const editingSupported =
     (isInline || Boolean(effectiveRuntime?.local)) && capabilities.canEditProps;
+  // Cached details can predate a pending save; an edit built from them
+  // rewrites the source over that save.
+  const editingEnabled = editingSupported && componentDetailsReady;
   const alpineData = parseAlpineDataObject(instance?.alpineData);
 
   const rows: PropRow[] = buildComponentPropRows({
@@ -1079,7 +1111,10 @@ export function ComponentSection({
         const nextData = { ...(alpineData ?? {}), [row.name]: nextValue };
         serialized = serializeAlpineDataObject(nextData);
       } else {
-        toast.error(t("designEditor.componentProps.alpineTooComplexToEdit"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.componentProps.alpineTooComplexToEdit"),
+        });
         return;
       }
 
@@ -1107,48 +1142,38 @@ export function ComponentSection({
     : (sourceLocation?.filePath ?? null);
 
   return (
-    <section
-      className="design-sidebar-section shrink-0"
+    <DesignPropertySection
       data-testid="component-section"
-    >
-      {/* ── Section header ── */}
-      <div className="px-2">
-        <InspectorGrid
-          className="min-h-[var(--design-section-height)] items-center"
-          layout="header-actions"
-        >
-          <InspectorGridCell span={20}>
-            <div className="flex min-w-0 items-center gap-2">
-              {/* Accent diamond matching the workbench artboard component rows */}
-              <span
-                className="size-2 shrink-0 rotate-45 rounded-[2px] bg-[var(--design-editor-component-color)]"
-                aria-hidden="true"
-              />
-              <h3 className="design-sidebar-section-title min-w-0 flex-1 truncate text-foreground">
-                {name}
-              </h3>
-            </div>
-          </InspectorGridCell>
-          <InspectorGridCell span={8}>
-            <InspectorActionRail>
-              {/* Instance operations: Go to main component / Swap instance /
-            Detach instance. These operations apply to inline/Alpine designs
-            only — the underlying actions fail closed for real-app
-            sources, so hide them entirely there rather than show a
-            perpetually-disabled button. */}
-              {isInline && !data.isMain && (
-                <>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
+      title={
+        <span className="flex min-w-0 items-center gap-2">
+          <SelectionLabel
+            variant="ghost"
+            showTone
+            tone={selectionTone}
+            className="shrink-0"
+            aria-hidden="true"
+          >
+            <span className="block size-2 rotate-45 bg-current" />
+          </SelectionLabel>
+          <span className="min-w-0 flex-1 truncate">{name}</span>
+        </span>
+      }
+      actions={
+        <div className="flex shrink-0 items-center gap-1">
+          <>
+            {isInline && !data.isMain && (
+              <>
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <IconButton
                         type="button"
                         variant="ghost"
-                        size="icon"
-                        className="size-6 rounded-md text-muted-foreground hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
+                        color="gray"
                         disabled={
                           canRestore
                             ? !onRestoreComponent
-                            : goToMainMutation.isPending
+                            : !onGoToMainComponent
                         }
                         aria-label={t(
                           canRestore
@@ -1156,130 +1181,130 @@ export function ComponentSection({
                             : "designEditor.componentInstances.goToMain",
                         )}
                         onClick={
-                          canRestore
-                            ? onRestoreComponent
-                            : handleGoToMainComponent
+                          canRestore ? onRestoreComponent : onGoToMainComponent
                         }
-                      >
-                        {canRestore ? (
-                          <IconRefresh className="size-3.5" />
-                        ) : (
-                          <IconComponents className="size-3.5" />
-                        )}
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      {t(
-                        canRestore
-                          ? "designEditor.componentInstances.restore"
-                          : "designEditor.componentInstances.goToMain",
-                      )}
-                    </TooltipContent>
-                  </Tooltip>
-
-                  <Popover
-                    open={swapPickerOpen}
-                    onOpenChange={(open) => {
-                      setSwapPickerOpen(open);
-                      if (!open) setSwapQuery("");
-                    }}
+                      />
+                    }
                   >
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <PopoverTrigger asChild>
+                    {canRestore ? <ReloadIcon /> : <Component1Icon />}
+                  </TooltipTrigger>
+                  <TooltipPopup>
+                    {t(
+                      canRestore
+                        ? "designEditor.componentInstances.restore"
+                        : "designEditor.componentInstances.goToMain",
+                    )}
+                  </TooltipPopup>
+                </Tooltip>
+
+                <Popover
+                  open={swapPickerOpen}
+                  onOpenChange={(open) => {
+                    setSwapPickerOpen(open);
+                    if (!open) setSwapQuery("");
+                  }}
+                >
+                  <Tooltip>
+                    <TooltipTrigger
+                      render={
+                        <PopoverTrigger
+                          render={
+                            <IconButton
+                              type="button"
+                              variant="ghost"
+                              color="gray"
+                              disabled={
+                                !editingEnabled || swapMutation.isPending
+                              }
+                              aria-label={t(
+                                "designEditor.componentInstances.swap",
+                              )}
+                            />
+                          }
+                        />
+                      }
+                    >
+                      <IconArrowsLeftRight />
+                    </TooltipTrigger>
+                    <TooltipPopup>
+                      {t("designEditor.componentInstances.swap")}
+                    </TooltipPopup>
+                  </Tooltip>
+                  <PopoverPopup align="end" className="w-56">
+                    <Input
+                      autoFocus
+                      value={swapQuery}
+                      onChange={(e) => setSwapQuery(e.target.value)}
+                      placeholder={t(
+                        "designEditor.componentInstances.searchComponents",
+                      )}
+                      className="mb-1.5"
+                    />
+                    <div className="max-h-52 overflow-y-auto">
+                      {swapCatalogLoading ? (
+                        <div className="px-2 py-1.5 text-fg-muted">
+                          {t("designEditor.componentInstances.loading")}
+                        </div>
+                      ) : swapCandidates.length === 0 ? (
+                        <div className="px-2 py-1.5 text-fg-muted">
+                          {t(
+                            "designEditor.componentInstances.noOtherComponents",
+                          )}
+                        </div>
+                      ) : (
+                        swapCandidates.map((candidate) => (
                           <Button
+                            key={candidate.name}
                             type="button"
                             variant="ghost"
-                            size="icon"
-                            className="size-6 rounded-md text-muted-foreground hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
-                            disabled={!editingEnabled || swapMutation.isPending}
-                            aria-label={t(
-                              "designEditor.componentInstances.swap",
-                            )}
+                            color="gray"
+                            disabled={swapMutation.isPending}
+                            onClick={() => handleSwapInstance(candidate.name)}
+                            className="w-full justify-between"
                           >
-                            <IconArrowsLeftRight className="size-3.5" />
+                            <span className="min-w-0 flex-1 truncate">
+                              {candidate.name}
+                            </span>
+                            <span className="type-body-small shrink-0 text-fg-muted">
+                              {candidate.instanceCount}
+                            </span>
                           </Button>
-                        </PopoverTrigger>
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        {t("designEditor.componentInstances.swap")}
-                      </TooltipContent>
-                    </Tooltip>
-                    <PopoverContent
-                      align="end"
-                      className="w-56 rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-panel-bg)] p-1.5 text-[11px]"
-                    >
-                      <Input
-                        autoFocus
-                        value={swapQuery}
-                        onChange={(e) => setSwapQuery(e.target.value)}
-                        placeholder={t(
-                          "designEditor.componentInstances.searchComponents",
-                        )}
-                        className="mb-1.5 h-7 !text-[11px]"
-                      />
-                      <div className="max-h-52 overflow-y-auto">
-                        {swapCatalogLoading ? (
-                          <div className="px-2 py-1.5 text-muted-foreground">
-                            {t("designEditor.componentInstances.loading")}
-                          </div>
-                        ) : swapCandidates.length === 0 ? (
-                          <div className="px-2 py-1.5 text-muted-foreground">
-                            {t(
-                              "designEditor.componentInstances.noOtherComponents",
-                            )}
-                          </div>
-                        ) : (
-                          swapCandidates.map((candidate) => (
-                            <button
-                              key={candidate.name}
-                              type="button"
-                              disabled={swapMutation.isPending}
-                              onClick={() => handleSwapInstance(candidate.name)}
-                              className="flex w-full items-center justify-between gap-2 rounded-[4px] px-2 py-1.5 text-left hover:bg-[var(--design-editor-selection-color)] hover:text-primary-foreground disabled:cursor-wait disabled:opacity-60"
-                            >
-                              <span className="min-w-0 flex-1 truncate">
-                                {candidate.name}
-                              </span>
-                              <span className="design-sidebar-field-label shrink-0 text-muted-foreground">
-                                {candidate.instanceCount}
-                              </span>
-                            </button>
-                          ))
-                        )}
-                      </div>
-                    </PopoverContent>
-                  </Popover>
+                        ))
+                      )}
+                    </div>
+                  </PopoverPopup>
+                </Popover>
 
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <IconButton
                         type="button"
                         variant="ghost"
-                        size="icon"
-                        className="size-6 rounded-md text-muted-foreground hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
+                        color="gray"
                         disabled={!editingEnabled || detachMutation.isPending}
                         aria-label={t("designEditor.componentInstances.detach")}
                         onClick={handleDetachInstance}
-                      >
-                        <IconUnlink className="size-3.5" />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      {t("designEditor.componentInstances.detach")}
-                      <span className="ms-1.5 text-muted-foreground/70">
-                        {"⌥⌘B" /* i18n-ignore keyboard shortcut */}
-                      </span>
-                    </TooltipContent>
-                  </Tooltip>
-                  {hasLocalOverrides && onResetOverrides ? (
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button
+                      />
+                    }
+                  >
+                    <LinkBreak2Icon />
+                  </TooltipTrigger>
+                  <TooltipPopup>
+                    {t("designEditor.componentInstances.detach")}
+                    <span className="ms-1.5 text-fg-subtle">
+                      {DETACH_SHORTCUT}
+                    </span>
+                  </TooltipPopup>
+                </Tooltip>
+                {hasLocalOverrides && onResetOverrides ? (
+                  <Tooltip>
+                    <TooltipTrigger
+                      render={
+                        <IconButton
                           type="button"
                           variant="ghost"
-                          size="icon"
-                          className="size-6 rounded-md text-muted-foreground hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
+                          color="gray"
                           disabled={
                             !editingEnabled || applyPropMutation.isPending
                           }
@@ -1287,25 +1312,25 @@ export function ComponentSection({
                             "editPanel.interactionStates.resetOverride",
                           )}
                           onClick={onResetOverrides}
-                        >
-                          <IconRefresh className="size-3.5" />
-                        </Button>
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        {t("editPanel.interactionStates.resetOverride")}
-                      </TooltipContent>
-                    </Tooltip>
-                  ) : null}
-                </>
-              )}
-              {/* Jump-to-source action */}
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
+                        />
+                      }
+                    >
+                      <ReloadIcon />
+                    </TooltipTrigger>
+                    <TooltipPopup>
+                      {t("editPanel.interactionStates.resetOverride")}
+                    </TooltipPopup>
+                  </Tooltip>
+                ) : null}
+              </>
+            )}
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <IconButton
                     type="button"
                     variant="ghost"
-                    size="icon"
-                    className="size-6 rounded-md text-muted-foreground hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
+                    color="gray"
                     disabled={!canJumpToSource}
                     aria-label={t("designEditor.componentSource.editSource")}
                     onClick={() => {
@@ -1315,34 +1340,32 @@ export function ComponentSection({
                         ...(fileId ? { fileId } : {}),
                       });
                     }}
-                  >
-                    <IconExternalLink className="size-3.5" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  {canJumpToSource
-                    ? t("designEditor.componentSource.editSource")
-                    : (capabilities.ctaMessage ??
-                      t("designEditor.componentSource.needsConnectedApp"))}
-                </TooltipContent>
-              </Tooltip>
-            </InspectorActionRail>
-          </InspectorGridCell>
-        </InspectorGrid>
-      </div>
-
-      {/* ── Body ── */}
-      <div className="design-sidebar-section-content !text-[11px]">
-        {/* Source path chip */}
+                  />
+                }
+              >
+                <ExternalLinkIcon />
+              </TooltipTrigger>
+              <TooltipPopup>
+                {canJumpToSource
+                  ? t("designEditor.componentSource.editSource")
+                  : (capabilities.ctaMessage ??
+                    t("designEditor.componentSource.needsConnectedApp"))}
+              </TooltipPopup>
+            </Tooltip>
+          </>
+        </div>
+      }
+    >
+      <>
         {sourceChip && (
           <div
-            className="flex items-center gap-1 rounded bg-[var(--design-editor-control-bg)] px-2 py-1"
+            className="flex items-center gap-1 rounded-control bg-fill-neutral px-2 py-1"
             title={sourceChip}
           >
-            <IconCode className="size-3 shrink-0 text-muted-foreground/60" />
-            <span className="design-sidebar-field-label min-w-0 flex-1 truncate font-mono text-muted-foreground">
+            <CodeIcon className="size-3 shrink-0 text-fg-subtle" />
+            <Code className="min-w-0 flex-1 truncate text-fg-muted">
               {sourceChip}
-            </span>
+            </Code>
           </div>
         )}
 
@@ -1350,42 +1373,44 @@ export function ComponentSection({
             through apply-component-prop-edit; real-app sources are read-only
             until the deeper source-prop controls land. */}
         {hasRows && (
-          <div className="design-sidebar-control-stack">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground/70">
+          <div className="flex min-w-0 flex-col gap-2">
+            <p className="type-label-small uppercase text-fg-subtle">
               {t("designEditor.componentProps.label")}
             </p>
             {rows.map((row) => {
-              const hasOptions = (row.options?.length ?? 0) > 0;
+              const options = row.options ?? [];
+              const hasOptions = options.length > 0;
               const isBoolean = !hasOptions && isBooleanPropValue(row.value);
               const disabled = !editingEnabled || applyPropMutation.isPending;
               return (
                 <InspectorGrid key={row.name} className="items-center">
-                  <InspectorGridCell span={8}>
-                    <Label className="design-sidebar-field-label min-w-0 truncate capitalize text-muted-foreground">
-                      {row.name}
-                    </Label>
-                  </InspectorGridCell>
-                  <InspectorGridCell span={20}>
+                  <span className="type-body-small min-w-0 truncate capitalize text-fg-muted">
+                    {row.name}
+                  </span>
+                  <div className="col-span-2 min-w-0">
                     {hasOptions ? (
                       <Select
-                        value={row.value || row.options![0] || ""}
-                        onValueChange={(v) => commitProp(row, v)}
+                        value={row.value || options[0] || ""}
+                        items={options.map((opt) => ({
+                          value: opt,
+                          label: opt,
+                        }))}
+                        aria-label={row.name}
+                        onValueChange={(v) => {
+                          if (v !== null) commitProp(row, v);
+                        }}
                         disabled={disabled}
                       >
-                        <SelectTrigger className="h-6 w-full min-w-0 rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px] shadow-none focus:ring-1 focus:ring-[var(--design-editor-accent-color)]">
+                        <SelectTrigger className="w-full min-w-0">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent>
-                          {row.options!.map((opt) => (
-                            <SelectItem
-                              key={opt}
-                              value={opt}
-                              className="!text-[11px]"
-                            >
+                        <InspectorSelectPopup>
+                          {options.map((opt) => (
+                            <SelectItem key={opt} value={opt}>
                               {opt}
                             </SelectItem>
                           ))}
-                        </SelectContent>
+                        </InspectorSelectPopup>
                       </Select>
                     ) : isBoolean ? (
                       <div className="flex min-w-0 items-center">
@@ -1395,10 +1420,7 @@ export function ComponentSection({
                             commitProp(row, checked ? "true" : "false")
                           }
                           disabled={disabled}
-                          size="sm"
-                          aria-label={
-                            row.name /* i18n-ignore dynamic prop name */
-                          }
+                          aria-label={row.name}
                         />
                       </div>
                     ) : (
@@ -1413,24 +1435,24 @@ export function ComponentSection({
                             e.currentTarget.blur();
                           }
                         }}
-                        className="h-6 w-full min-w-0 rounded-md border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 !text-[11px] shadow-none focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)] md:!text-[11px]"
+                        aria-label={row.name}
+                        className="w-full min-w-0"
                       />
                     )}
-                  </InspectorGridCell>
+                  </div>
                 </InspectorGrid>
               );
             })}
           </div>
         )}
 
-        {/* Connect-Builder CTA (only when prop editing is actually gated). */}
-        {capabilities.ctaRequired && !editingEnabled && (
+        {capabilities.ctaRequired && !editingSupported && (
           <MakeItRealCard
             designId={designId}
             featureLabel="component source jump and typed prop metadata"
           />
         )}
-      </div>
-    </section>
+      </>
+    </DesignPropertySection>
   );
 }

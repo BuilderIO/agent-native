@@ -1,15 +1,16 @@
 import {
   cancelBackgroundAgentSession,
   getBackgroundAgentSessionStatus,
+  localizeKnownChatErrorText,
   requestAgentChatThreadOpen,
   startBackgroundAgentSession,
   type BackgroundAgentSessionStartOptions,
   type BackgroundAgentSessionSnapshot,
   type BackgroundAgentSessionStatus,
 } from "@agent-native/core/client/agent-chat";
+import { normalizeChatError } from "@agent-native/core/client/chat-errors";
 import { callAction, useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import { InlineMarkdown } from "@agent-native/toolkit/app/review";
 import type {
   CommentAiIntent,
   CommentAiRequest,
@@ -18,7 +19,18 @@ import type {
 } from "@shared/comment-ai";
 import { IconCircleCheck } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type FocusEvent,
+  type PointerEvent,
+  type RefObject,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
@@ -28,12 +40,11 @@ import { cn } from "@/lib/utils";
 
 import {
   AgentAvatar,
-  agentDisplayName,
   commentAiModelLabel,
   modelDisplayName,
 } from "./agent-identity";
 import { trimDiffContext, wordDiff } from "./comment-ai-diff";
-import { CommentAgentBadge, CommentRow } from "./CommentRow";
+import { CommentAgentBadge, CommentRow, renderCommentBody } from "./CommentRow";
 
 const ACTIVE_STATUSES = new Set<CommentAiRequest["status"]>([
   "classifying",
@@ -116,6 +127,23 @@ export interface CommentAiContinuationState {
   error?: string;
 }
 
+const RETRY_REFUSALS: Record<string, string> = {
+  comment_ai_already_active: "comments.aiRetryRefusedNewer",
+  comment_ai_operation_conflict: "comments.aiRetryRefusedStarted",
+  comment_ai_thread_resolved: "comments.aiRetryRefusedResolved",
+  comment_ai_edit_applied: "comments.aiRetryRefusedEditApplied",
+  AGENT_VIEW_ONLY: "comments.aiRetryRefusedViewOnly",
+};
+
+class CommentAiConversationUnavailableError extends Error {
+  readonly cause: unknown;
+
+  constructor(message: string, cause: unknown) {
+    super(message);
+    this.cause = cause;
+  }
+}
+
 interface CommentAiDispatchRecovery {
   options: BackgroundAgentSessionStartOptions;
   phase?: "classification" | "execution";
@@ -124,6 +152,12 @@ interface CommentAiDispatchRecovery {
 
 export interface CommentAiController {
   requests: CommentAiRequest[];
+  /**
+   * The requests as the server last reported them, before a local dispatch
+   * or continuation error shows one as needing review. What a run wrote to
+   * the page or its comments follows these.
+   */
+  serverRequests: CommentAiRequest[];
   startingThreadIds: ReadonlySet<string>;
   stoppingRequestIds: ReadonlySet<string>;
   continuations: ReadonlyMap<string, CommentAiContinuationState>;
@@ -160,6 +194,75 @@ function isAppliedResolution(request: CommentAiRequest) {
     Boolean(request.result?.editApplied) &&
     !request.result?.undone
   );
+}
+
+/**
+ * Whether any of these requests made in the thread changed the page and
+ * hasn't undone it, whether it resolved the thread or left it for review.
+ * Deleting the thread deletes all of its requests, not just the latest,
+ * while the change stays in the page. The client sees only the viewer's own
+ * requests; someone else's applied change leaves their receipt reply in the
+ * thread, which already keeps its author from deleting it.
+ */
+export function threadHasAppliedAiChange(
+  requests: readonly CommentAiRequest[] | undefined,
+  threadId: string,
+) {
+  return !!requests?.some(
+    (request) =>
+      request.threadId === threadId &&
+      !!request.result?.editApplied &&
+      !request.result.undone,
+  );
+}
+
+/**
+ * The comments finished requests wrote, such as AI's reply or the receipt
+ * for its suggestion or change, that the loaded threads don't have yet, as
+ * one sorted string so a caller can read the list again once per new set.
+ * Nothing counts as missing before the threads first load.
+ */
+export function missingCommentAiReplyIds(
+  requests: readonly CommentAiRequest[],
+  threads: readonly { comments: readonly { id: string }[] }[] | undefined,
+) {
+  if (!threads) return "";
+  const loaded = new Set(
+    threads.flatMap((thread) => thread.comments.map((comment) => comment.id)),
+  );
+  return requests
+    .flatMap((request) =>
+      !ACTIVE_STATUSES.has(request.status) && request.result?.commentId
+        ? [request.result.commentId]
+        : [],
+    )
+    .filter((id) => !loaded.has(id))
+    .sort()
+    .join(" ");
+}
+
+/**
+ * Records each request's status in `known` and says whether one that was
+ * running when last seen has since finished with a change to the page.
+ */
+export function noteCommentAiPageChanges(
+  known: Map<string, CommentAiRequest["status"]>,
+  requests: readonly CommentAiRequest[],
+) {
+  let changed = false;
+  for (const request of requests) {
+    const prior = known.get(request.operationId);
+    known.set(request.operationId, request.status);
+    if (
+      prior !== undefined &&
+      ACTIVE_STATUSES.has(prior) &&
+      !ACTIVE_STATUSES.has(request.status) &&
+      request.result?.editApplied &&
+      !request.result.undone
+    )
+      changed = true;
+  }
+  return changed;
 }
 
 /**
@@ -213,6 +316,174 @@ export function useFreshAiResolutions(
     [requests],
   );
   return { freshResolutions, dismissResolution };
+}
+
+/** How long a fresh AI result stays open once it's left alone. */
+export const AI_RESULT_LEFT_ALONE_MS = 5_000;
+/**
+ * How long the Resolved by AI mark holds once left alone, then fades for. The
+ * fade matches the mark's `duration-1600` class.
+ */
+export const AI_RESOLVED_MARK_HOLD_MS = 3_200;
+export const AI_RESOLVED_MARK_FADE_MS = 1_600;
+
+/**
+ * Whether focus on `element` came from the keyboard. Tabbing to an AI result
+ * holds it open the way a pointer does; the focus a click leaves behind
+ * doesn't, or a result would never go once its card had been clicked.
+ */
+function isKeyboardFocus(element: Element) {
+  return element.matches(":focus-visible");
+}
+
+/**
+ * Counts down while neither the pointer, keyboard focus nor an open menu is
+ * on `ref`'s element: after `holdMs` it starts `fading`, and `fadeMs` later
+ * calls `onGone`. A pointer or focus that comes back at any point stops the count
+ * and brings the element back; leaving again starts it over. Spread
+ * `handlers` on the element. React counts a menu it opens in a portal as
+ * part of it.
+ */
+export function useLeftAloneCountdown({
+  ref,
+  enabled,
+  holdMs,
+  fadeMs = 0,
+  onGone,
+}: {
+  ref: RefObject<HTMLElement | null>;
+  enabled: boolean;
+  holdMs: number;
+  fadeMs?: number;
+  onGone: () => void;
+}) {
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState<Element | null>(null);
+  const [fading, setFading] = useState(false);
+  // Where the element's events last put the pointer and keyboard focus,
+  // tracked while the count is off too: a menu it opened in a portal sits
+  // outside it on the page, so only its events can say presence is there.
+  const presence = useRef<{ pointer: Element | null; focus: Element | null }>({
+    pointer: null,
+    focus: null,
+  });
+  const onGoneRef = useRef(onGone);
+  useEffect(() => {
+    onGoneRef.current = onGone;
+  });
+  // A card the pointer or keyboard focus is already on when its result
+  // arrives, or a mark that appears under the pointer, starts out held.
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!enabled || !element) return;
+    const { pointer, focus } = presence.current;
+    setHovered(
+      element.matches(":hover") ||
+        Boolean(pointer?.isConnected && pointer.matches(":hover")),
+    );
+    const active = document.activeElement;
+    setFocused(
+      active &&
+        isKeyboardFocus(active) &&
+        (element.contains(active) || active === focus)
+        ? active
+        : null,
+    );
+    setFading(false);
+  }, [enabled, ref]);
+  // Focus that leaves with its element sends no blur, so watch for the
+  // element going, and start the count over when it does.
+  useEffect(() => {
+    if (!enabled || !focused) return;
+    const release = () => {
+      if (!focused.isConnected) setFocused(null);
+    };
+    const observer = new MutationObserver(release);
+    observer.observe(document.body, { childList: true, subtree: true });
+    release();
+    return () => observer.disconnect();
+  }, [enabled, focused]);
+  // Likewise a portal menu item taken from under the pointer sends no
+  // pointerleave, so the hover would hold the count forever.
+  useEffect(() => {
+    if (!enabled || !hovered) return;
+    const release = () => {
+      const { pointer } = presence.current;
+      if (!pointer || pointer.isConnected) return;
+      presence.current.pointer = null;
+      if (!ref.current?.matches(":hover")) setHovered(false);
+    };
+    const observer = new MutationObserver(release);
+    observer.observe(document.body, { childList: true, subtree: true });
+    release();
+    return () => observer.disconnect();
+  }, [enabled, hovered, ref]);
+  // A menu opened by mouse stays open once the pointer leaves it, and the
+  // focus it takes isn't keyboard focus, so a trigger inside the element
+  // whose menu is open holds the count too.
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    const element = ref.current;
+    if (!enabled || !element) return;
+    const update = () =>
+      setMenuOpen(
+        element.querySelector('[aria-haspopup][aria-expanded="true"]') !== null,
+      );
+    const observer = new MutationObserver(update);
+    observer.observe(element, {
+      attributes: true,
+      attributeFilter: ["aria-expanded"],
+      childList: true,
+      subtree: true,
+    });
+    update();
+    return () => observer.disconnect();
+  }, [enabled, ref]);
+  useEffect(() => {
+    if (!enabled || hovered || menuOpen || focused?.isConnected) return;
+    let fadeTimer: ReturnType<typeof setTimeout> | undefined;
+    const holdTimer = setTimeout(() => {
+      if (fadeMs <= 0) {
+        onGoneRef.current();
+        return;
+      }
+      setFading(true);
+      fadeTimer = setTimeout(() => onGoneRef.current(), fadeMs);
+    }, holdMs);
+    return () => {
+      clearTimeout(holdTimer);
+      clearTimeout(fadeTimer);
+    };
+  }, [enabled, hovered, menuOpen, focused, holdMs, fadeMs]);
+  return {
+    fading: enabled && fading && !hovered && !menuOpen && focused === null,
+    handlers: {
+      onPointerOver: (event: PointerEvent<HTMLElement>) => {
+        if (event.target instanceof Element)
+          presence.current.pointer = event.target;
+      },
+      onPointerEnter: () => {
+        if (!enabled) return;
+        setHovered(true);
+        setFading(false);
+      },
+      onPointerLeave: () => {
+        presence.current.pointer = null;
+        if (enabled) setHovered(false);
+      },
+      onFocus: (event: FocusEvent<HTMLElement>) => {
+        if (!isKeyboardFocus(event.target)) return;
+        presence.current.focus = event.target;
+        if (!enabled) return;
+        setFocused(event.target);
+        setFading(false);
+      },
+      onBlur: () => {
+        presence.current.focus = null;
+        if (enabled) setFocused(null);
+      },
+    },
+  };
 }
 
 export function startCommentAiSubmission(
@@ -429,6 +700,9 @@ export function useCommentAiRequests(
       options: BackgroundAgentSessionStartOptions,
       phase?: "classification" | "execution",
     ) => {
+      const owns = (current: Record<string, CommentAiDispatchRecovery>) =>
+        (current[requestId] as CommentAiDispatchRecovery | undefined)?.options
+          .threadId === options.threadId;
       setDispatchRecoveryRecord((current) => ({
         ...current,
         [requestId]: { options, phase },
@@ -437,7 +711,7 @@ export function useCommentAiRequests(
       try {
         await handle.accepted;
         setDispatchRecoveryRecord((current) => {
-          if (!current[requestId]) return current;
+          if (!owns(current)) return current;
           const next = { ...current };
           delete next[requestId];
           return next;
@@ -453,7 +727,7 @@ export function useCommentAiRequests(
         }
         if (snapshot && shouldReconcileCommentAiSnapshot(snapshot)) {
           setDispatchRecoveryRecord((current) => {
-            if (!current[requestId]) return current;
+            if (!owns(current)) return current;
             const next = { ...current };
             delete next[requestId];
             return next;
@@ -461,21 +735,27 @@ export function useCommentAiRequests(
           await refetchRef.current();
           return;
         }
-        setDispatchRecoveryRecord((current) => ({
-          ...current,
-          [requestId]: {
-            options,
-            phase,
-            error: [
-              error instanceof Error
-                ? error.message
-                : t("comments.aiRequestCouldNotBeConfirmed"),
-              statusError instanceof Error ? statusError.message : undefined,
-            ]
-              .filter(Boolean)
-              .join(" · "),
-          },
-        }));
+        setDispatchRecoveryRecord((current) =>
+          owns(current)
+            ? {
+                ...current,
+                [requestId]: {
+                  options,
+                  ...(phase ? { phase } : {}),
+                  error: [
+                    error instanceof Error
+                      ? error.message
+                      : t("comments.aiRequestCouldNotBeConfirmed"),
+                    statusError instanceof Error
+                      ? statusError.message
+                      : undefined,
+                  ]
+                    .filter(Boolean)
+                    .join(" · "),
+                },
+              }
+            : current,
+        );
       }
     },
     [setDispatchRecoveryRecord],
@@ -513,24 +793,22 @@ export function useCommentAiRequests(
   useEffect(() => {
     for (const request of serverRequests) {
       const receipt = sessionReceipt(request);
-      if (
-        !ACTIVE_STATUSES.has(request.status) ||
-        !receipt ||
-        monitoredRequestsRef.current.has(request.operationId)
-      )
-        continue;
-      monitoredRequestsRef.current.add(request.operationId);
+      if (!ACTIVE_STATUSES.has(request.status) || !receipt) continue;
+      const monitorKey = `${request.operationId}:${receipt.turnId}`;
+      if (monitoredRequestsRef.current.has(monitorKey)) continue;
+      monitoredRequestsRef.current.add(monitorKey);
+      const watching = () =>
+        mountedRef.current &&
+        serverRequestsRef.current.some(
+          (current) =>
+            current.operationId === request.operationId &&
+            ACTIVE_STATUSES.has(current.status) &&
+            sessionReceipt(current)?.turnId === receipt.turnId,
+        );
       void (async () => {
         let retryDelay = ACTIVE_REQUEST_REFETCH_INTERVAL_MS;
         try {
-          while (
-            mountedRef.current &&
-            serverRequestsRef.current.some(
-              (current) =>
-                current.operationId === request.operationId &&
-                ACTIVE_STATUSES.has(current.status),
-            )
-          ) {
+          while (watching()) {
             let snapshot;
             try {
               snapshot = await getBackgroundAgentSessionStatus(receipt);
@@ -541,6 +819,7 @@ export function useCommentAiRequests(
               continue;
             }
             if (shouldReconcileCommentAiSnapshot(snapshot)) {
+              if (!watching()) return;
               await reconcile(
                 request,
                 receipt.threadId,
@@ -556,7 +835,7 @@ export function useCommentAiRequests(
             );
           }
         } finally {
-          monitoredRequestsRef.current.delete(request.operationId);
+          monitoredRequestsRef.current.delete(monitorKey);
         }
       })();
     }
@@ -575,9 +854,18 @@ export function useCommentAiRequests(
       continuationOfRequestId,
       requestId: retryRequestId,
     }) => {
-      const recovery = retryRequestId
-        ? dispatchRecoveryRecord[retryRequestId]
+      const savedRecovery = retryRequestId
+        ? (dispatchRecoveryRecord[retryRequestId] as
+            | CommentAiDispatchRecovery
+            | undefined)
         : undefined;
+      const recovery =
+        savedRecovery?.phase === "classification" &&
+        serverRequestsRef.current.find(
+          (request) => request.operationId === retryRequestId,
+        )?.status !== "classifying"
+          ? undefined
+          : savedRecovery;
       const continuationRecovery = retryRequestId
         ? continuationRecordRef.current[retryRequestId]
         : undefined;
@@ -721,9 +1009,14 @@ export function useCommentAiRequests(
           ? { continuationOfRequestId: request.continuationOfRequestId }
           : {}),
         requestId: request.requestId,
-      }).catch(() => resumedPendingRequestsRef.current.delete(resumeKey));
+      })
+        .then((outcome) => {
+          if (outcome === "busy")
+            resumedPendingRequestsRef.current.delete(resumeKey);
+        })
+        .catch(() => resumedPendingRequestsRef.current.delete(resumeKey));
     }
-  }, [serverRequests, start, t]);
+  }, [serverRequests, start, startingThreadIds, t]);
 
   const monitorContinuation = useCallback(
     async (request: CommentAiRequest, receipt: CommentAiContinuationState) => {
@@ -731,9 +1024,15 @@ export function useCommentAiRequests(
       monitoredContinuationsRef.current.add(receipt.turnId);
       let retryDelay = ACTIVE_REQUEST_REFETCH_INTERVAL_MS;
       try {
+        const replaced = () =>
+          (
+            continuationRecordRef.current[request.operationId] as
+              | CommentAiContinuationState
+              | undefined
+          )?.turnId !== receipt.turnId;
         for (;;) {
           await new Promise((resolve) => setTimeout(resolve, retryDelay));
-          if (!mountedRef.current) return;
+          if (!mountedRef.current || replaced()) return;
           let snapshot;
           try {
             snapshot = await getBackgroundAgentSessionStatus({
@@ -746,6 +1045,7 @@ export function useCommentAiRequests(
             retryDelay = Math.min(retryDelay * 2, 10_000);
             continue;
           }
+          if (replaced()) return;
           if (snapshot.status !== "unavailable") {
             updateContinuation(request.operationId, {
               ...receipt,
@@ -803,13 +1103,20 @@ export function useCommentAiRequests(
       try {
         // Background sessions submit an empty model history. Rehydrate a
         // bounded transcript from this request's protected thread instead.
-        const priorConversation = boundedContinuationContext(
-          await loadCommentAiConversation({
+        let turns: Awaited<ReturnType<typeof loadCommentAiConversation>>;
+        try {
+          turns = await loadCommentAiConversation({
             operationId: request.operationId,
             agentThreadId: request.agentThreadId,
             initialTurnId: "",
-          }),
-        );
+          });
+        } catch (error) {
+          throw new CommentAiConversationUnavailableError(
+            t("comments.aiConversationUnavailable"),
+            error,
+          );
+        }
+        const priorConversation = boundedContinuationContext(turns);
         const options = {
           message,
           operationId,
@@ -826,7 +1133,7 @@ export function useCommentAiRequests(
             (priorConversation
               ? `\n\nProtected conversation context:\n\n${priorConversation}`
               : ""),
-          ...(request.model ? { model: request.model } : {}),
+          ...continuationModel(request),
           usageLabel:
             mode === "resume"
               ? "content:comment-ai-resume"
@@ -879,7 +1186,7 @@ export function useCommentAiRequests(
         throw error;
       }
     },
-    [monitorContinuation, updateContinuation],
+    [monitorContinuation, t, updateContinuation],
   );
 
   const continueConversation = useCallback<CommentAiController["continue"]>(
@@ -894,10 +1201,18 @@ export function useCommentAiRequests(
 
   const retryConversation = useCallback<CommentAiController["retry"]>(
     async (request) => {
-      const continuation = continuationRecordRef.current[request.operationId];
+      const continuation = continuationRecordRef.current[
+        request.operationId
+      ] as CommentAiContinuationState | undefined;
+      const stored = serverRequestsRef.current.find(
+        (current) => current.operationId === request.operationId,
+      );
       if (
-        (continuation?.status === "unavailable" && continuation.options) ||
-        dispatchRecoveryRecord[request.operationId]
+        continuation?.status === "unavailable" &&
+        continuation.options &&
+        (stored?.status === "replied" ||
+          stored?.status === "suggested" ||
+          stored?.status === "resolved")
       ) {
         await start({
           threadId: request.threadId,
@@ -918,9 +1233,43 @@ export function useCommentAiRequests(
         });
         return;
       }
-      await resumeConversation(request);
+      const restarted = await callAction<StartCommentAiResult>(
+        "retry-comment-ai-request",
+        { requestId: request.requestId, expectedUpdatedAt: request.updatedAt },
+      );
+      const forget = <T,>(current: Record<string, T>) => {
+        if (!current[request.operationId]) return current;
+        const next = { ...current };
+        delete next[request.operationId];
+        return next;
+      };
+      setDispatchRecoveryRecord(forget);
+      continuationRecordRef.current = forget(continuationRecordRef.current);
+      setContinuationRecord(forget);
+      for (const status of ["classifying", "classified"]) {
+        resumedPendingRequestsRef.current.delete(
+          `${request.operationId}:${status}`,
+        );
+      }
+      resumedPendingRequestsRef.current.add(
+        `${restarted.operationId}:${restarted.status}`,
+      );
+      const { pendingSession } = restarted;
+      void dispatch(
+        restarted.operationId,
+        {
+          message: pendingSession.prompt,
+          ...(pendingSession.context === undefined
+            ? {}
+            : { instructions: pendingSession.context }),
+          ...pendingSession.backgroundSession,
+          usageLabel: "content:comment-ai",
+        },
+        pendingSession.phase,
+      );
+      await refetchRef.current();
     },
-    [dispatchRecoveryRecord, resumeConversation, start, t],
+    [dispatch, setContinuationRecord, setDispatchRecoveryRecord, start, t],
   );
 
   const stop = useCallback<CommentAiController["stop"]>(
@@ -1011,6 +1360,7 @@ export function useCommentAiRequests(
   return useMemo(
     () => ({
       requests,
+      serverRequests,
       startingThreadIds,
       stoppingRequestIds,
       continuations,
@@ -1027,6 +1377,7 @@ export function useCommentAiRequests(
     }),
     [
       requests,
+      serverRequests,
       startingThreadIds,
       stoppingRequestIds,
       continuations,
@@ -1044,24 +1395,101 @@ export function useCommentAiRequests(
   );
 }
 
+/** "Claude Haiku 5.5 is working…": the model the run uses. */
+function workingLabel(
+  model: string | null | undefined,
+  t: ReturnType<typeof useT>,
+  queued = false,
+) {
+  if (!model?.trim())
+    return t(queued ? "comments.aiQueued" : "comments.aiWorking");
+  return t(queued ? "comments.aiQueuedNamed" : "comments.aiWorkingNamed", {
+    name: modelDisplayName(model),
+  });
+}
+
+function continuationModel(request: CommentAiRequest) {
+  const model = request.model ?? request.submittedModel;
+  return {
+    ...(model ? { model } : {}),
+    ...(request.submittedEngine ? { engine: request.submittedEngine } : {}),
+  };
+}
+
 function requestStatusLabel(
   request: CommentAiRequest,
   t: ReturnType<typeof useT>,
+  brief = false,
 ) {
+  // Until a run starts, only the model the comment was sent to is known.
+  const model = brief ? null : (request.model ?? request.submittedModel);
   if (request.status === "classifying" || request.status === "classified")
-    return t("comments.aiWorking");
-  if (request.status === "queued") return t("comments.aiQueued");
-  if (request.status === "running") return t("comments.aiWorking");
-  if (request.status === "refreshing") return t("comments.aiRefreshing");
+    return workingLabel(model, t);
+  if (request.status === "queued") return workingLabel(model, t, true);
+  if (request.status === "running") return workingLabel(model, t);
+  if (request.status === "refreshing")
+    return t(brief ? "comments.aiWorking" : "comments.aiRefreshing");
   if (request.status === "failed") return t("comments.aiFailed");
   if (request.status === "cancelled") return t("comments.aiCancelled");
   if (request.status === "needs-review") return t("comments.aiNeedsReview");
-  if (request.status === "suggested") return t("comments.aiSuggestionReady");
   if (request.status === "resolved")
     return request.result?.undone
       ? t("comments.aiChangeUndone")
       : t("comments.aiChangesApplied");
   return t("comments.aiReplied");
+}
+
+const BARE_FAILURE_REASON = /^(?:(?:error|aborted):)?([a-z0-9_.-]+)$/i;
+
+const STOP_REASON_KEYS: ReadonlyMap<string, string> = new Map([
+  ["run_timeout", "comments.aiStoppedTimeLimit"],
+  ["gateway_timeout", "comments.aiStoppedEarly"],
+  ["run_budget_exhausted", "comments.aiStoppedEarly"],
+  ["rate_limited", "comments.aiStoppedRateLimited"],
+  ["loop_limit", "comments.aiStoppedEarly"],
+  ["no_progress", "comments.aiStoppedEarly"],
+  ["max_tokens", "comments.aiStoppedEarly"],
+  ["stream_ended", "comments.aiStoppedEarly"],
+  ["agent_run_stream_ended", "comments.aiStoppedEarly"],
+  ["network_interrupted", "comments.aiStoppedEarly"],
+]);
+
+export function commentAiFailureReason(
+  error: string | null | undefined,
+  t: ReturnType<typeof useT>,
+) {
+  const text = error?.trim();
+  if (!text) return null;
+  const code = BARE_FAILURE_REASON.exec(text)?.[1];
+  if (!code) return text;
+  const stopKey = STOP_REASON_KEYS.get(code.toLowerCase());
+  if (stopKey) return t(stopKey);
+  const { message } = normalizeChatError(text, code);
+  return message === text || BARE_FAILURE_REASON.test(message)
+    ? t("comments.aiFailedNoReason")
+    : localizeKnownChatErrorText(message, t);
+}
+
+export function CommentAiSuggestionReady({
+  request,
+}: {
+  request: CommentAiRequest;
+}) {
+  const t = useT();
+  return (
+    <div
+      className="flex min-h-7 min-w-0 items-center gap-2.5"
+      data-comment-ai-status="suggested"
+    >
+      <AgentAvatar model={request.model} className="size-7" />
+      <span
+        role="status"
+        className="min-w-0 flex-1 truncate text-sm text-muted-foreground"
+      >
+        {t("comments.aiSuggestionReady")}
+      </span>
+    </div>
+  );
 }
 
 export function CommentAiRequestStatus({
@@ -1072,6 +1500,7 @@ export function CommentAiRequestStatus({
   onStop,
   onUndo,
   onDone,
+  singleLine = false,
 }: {
   request: CommentAiRequest;
   continuation?: CommentAiContinuationState;
@@ -1080,6 +1509,7 @@ export function CommentAiRequestStatus({
   onStop: () => Promise<void>;
   onUndo?: () => Promise<void>;
   onDone?: () => void;
+  singleLine?: boolean;
 }) {
   const t = useT();
   if (
@@ -1107,16 +1537,20 @@ export function CommentAiRequestStatus({
     continuation?.status === "unavailable";
   const continuationLabel = continuation
     ? continuation.status === "queued" || continuation.status === "running"
-      ? t("comments.aiWorking")
+      ? workingLabel(singleLine ? null : continuationModel(request).model, t)
       : continuation.status === "aborted"
         ? t("comments.aiCancelled")
         : continuation.status === "completed"
-          ? t("comments.aiReplied")
+          ? request.status === "failed" || request.status === "needs-review"
+            ? requestStatusLabel(request, t)
+            : t("comments.aiReplied")
           : t("comments.aiFailed")
     : null;
   const label = stopping
     ? t("comments.aiStopping")
-    : (continuationLabel ?? requestStatusLabel(request, t));
+    : (continuationLabel ?? requestStatusLabel(request, t, singleLine));
+  const error = continuation?.error ?? request.error;
+  const reason = failed ? commentAiFailureReason(error, t) : null;
   // A finished reply already reads as the agent's own row; only show status
   // while work is in flight, when it needs attention, or for non-reply results.
   if (!active && !failed && request.status === "replied" && !continuation)
@@ -1133,10 +1567,36 @@ export function CommentAiRequestStatus({
           "flex min-w-0 flex-1 items-center gap-1.5 text-sm",
           failed ? "text-destructive" : "text-muted-foreground",
         )}
-        title={continuation?.error ?? request.error ?? undefined}
       >
         {active ? <Spinner aria-hidden className="size-3.5 shrink-0" /> : null}
-        <span className="min-w-0 flex-1 truncate">{label}</span>
+        {singleLine ? (
+          <span className="flex min-w-0 flex-1 items-baseline gap-1.5">
+            <span className="truncate">{label}</span>
+            {reason ? (
+              <span
+                className="min-w-0 flex-1 basis-0 truncate text-xs text-muted-foreground"
+                data-comment-ai-reason
+              >
+                {reason}
+              </span>
+            ) : null}
+          </span>
+        ) : null}
+        {/* Wraps rather than truncates: in a narrow card, "Claude Haiku 5.5
+            is working…" would otherwise lose the words that say what it's doing. */}
+        {singleLine ? null : (
+          <span className="min-w-0 flex-1 break-words">
+            {label}
+            {reason ? (
+              <span
+                className="mt-0.5 block text-xs text-muted-foreground"
+                data-comment-ai-reason
+              >
+                {reason}
+              </span>
+            ) : null}
+          </span>
+        )}
       </div>
       {active ? (
         <Button
@@ -1153,7 +1613,25 @@ export function CommentAiRequestStatus({
           type="button"
           variant="ghost"
           size="sm"
-          onClick={() => void onRetry()}
+          onClick={() => {
+            void (async () => {
+              try {
+                await onRetry();
+              } catch (error) {
+                const refusal =
+                  RETRY_REFUSALS[
+                    String((error as { errorCode?: unknown } | null)?.errorCode)
+                  ];
+                toast.error(
+                  refusal
+                    ? t(refusal)
+                    : error instanceof CommentAiConversationUnavailableError
+                      ? error.message
+                      : t("empty.genericError"),
+                );
+              }
+            })();
+          }}
         >
           {t("comments.retry")}
         </Button>
@@ -1335,10 +1813,8 @@ export function CommentAiConversation({
             }}
             name={
               <>
-                <span className="sr-only">
-                  {agentDisplayName(request.model)}:{" "}
-                </span>
-                <span aria-hidden>{agentDisplayName(request.model)}</span>
+                <span className="sr-only">{modelLabel}: </span>
+                <span aria-hidden>{modelLabel}</span>
               </>
             }
             badge={
@@ -1355,7 +1831,7 @@ export function CommentAiConversation({
               ) : null
             }
           >
-            <InlineMarkdown content={turn.assistantText!} />
+            {renderCommentBody(turn.assistantText ?? "", [])}
           </CommentRow>
         ))}
     </div>

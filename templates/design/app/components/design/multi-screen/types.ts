@@ -12,6 +12,8 @@ import type { SourceNodeProvenance } from "@shared/preview-source-provenance";
 import type { VectorEndpointStyle } from "@shared/vector-endpoints";
 import type { ReactNode, RefObject } from "react";
 
+import type { ReviewActiveThreadReporter } from "@/components/visual-editor/review-active-thread-reporter";
+import type { ReviewThreadAgentAction } from "@/lib/review-thread-agent-actions";
 import type { TextCommitStatus } from "@/pages/design-editor/command-types";
 
 import type {
@@ -34,6 +36,8 @@ export interface ScreenFile {
   id: string;
   filename: string;
   content: string;
+  contentBytes?: number | null;
+  sourceState?: "unloaded" | "loading" | "deferred" | "ready" | "error";
   source?: string;
   sourceType?: string;
   lod?: string;
@@ -47,6 +51,7 @@ export interface ScreenFile {
   heightMode?: ScreenHeightMode;
   url?: string;
   previewUrl?: string;
+  tunnelUrl?: string;
   bridgeUrl?: string;
   codeLayerSource?: CodeLayerSource;
   connectionId?: string;
@@ -96,7 +101,6 @@ export type MultiScreenCanvasTool =
   | "pen"
   | "hand"
   | "comment"
-  | "draw"
   | "scale";
 
 export interface CanvasToolProps {
@@ -168,11 +172,19 @@ export interface ScreenContentRenderOptions {
   onBootStart?: () => void;
   onBootReady?: () => void;
   onRuntimeReload?: () => void;
+  onReviewPanToReveal?: (overflow: { x: number; y: number }) => void;
   cacheKey?: string | number | null;
 }
 
 export interface MultiScreenCanvasProps {
   screens: ScreenFile[];
+  /** Pinned sources are held; preview sources load after them, nearest first. */
+  onSourceDemandChange?: (demand: {
+    pinned: readonly string[];
+    preview: readonly string[];
+    inView: readonly string[];
+  }) => void;
+  onSourceRetry?: (screenId: string) => void;
   zoom: number;
   activeId?: string | null;
   selectedScreenIds?: string[];
@@ -181,9 +193,11 @@ export interface MultiScreenCanvasProps {
   selectedPenPathNodeId?: string | null;
   hiddenScreenIds?: ReadonlySet<string> | readonly string[];
   lockedScreenIds?: ReadonlySet<string> | readonly string[];
-  fullViewScreenIds?: string[];
   pendingReviewScreenIds?: ReadonlySet<string> | readonly string[];
   onReviewPendingScreen?: (screenId: string) => void;
+  appFrameLabels?: Record<string, AppFrameLabel>;
+  pendingCountsByScreenId?: PendingCounts;
+  onOpenAppFrame?: (screenId: string) => void;
   interactMode?: boolean;
   interactScreenId?: string | null;
   focusedInteractViewport?: { width: number; height: number } | null;
@@ -212,9 +226,13 @@ export interface MultiScreenCanvasProps {
     threadId?: string;
   } | null;
   reviewCurrentUserEmail?: string | null;
+  onReviewActiveThreadChange?: ReviewActiveThreadReporter;
   onExitReviewPinMode?: () => void;
   onDispatchCommentToAgent?: (comment: ReviewComment) => void;
-  onSendThreadToAgent?: (thread: ReviewThread) => void;
+  onSendThreadToAgent?: (
+    thread: ReviewThread,
+    action: ReviewThreadAgentAction,
+  ) => void;
   reviewSendingThreadId?: string | null;
   reviewDesignTitle?: string;
   toolProps?: CanvasToolProps;
@@ -226,6 +244,7 @@ export interface MultiScreenCanvasProps {
   ) => void;
   onSelectForGesture?: (id: string) => void;
   onEdit?: (id: string) => void;
+  onRenameScreen?: (id: string, name: string) => void;
   metadataById?: Record<string, ScreenMetadata | undefined>;
   screenRootComputedStylesById?: Record<string, Record<string, string>>;
   getScreenMetadata?: (screen: ScreenFile) => ScreenMetadata | undefined;
@@ -262,6 +281,14 @@ export interface MultiScreenCanvasProps {
   onPrimitiveCreated?: (
     screenId: string,
     nodeId: string,
+    options?: {
+      nextTool?: "move" | "pen";
+      preserveActiveTool?: boolean;
+    },
+  ) => void;
+  onPrimitivesCreated?: (
+    created: ReadonlyArray<{ screenId: string; nodeId: string }>,
+    selected?: { screenId: string; nodeId: string },
     options?: {
       nextTool?: "move" | "pen";
       preserveActiveTool?: boolean;
@@ -318,17 +345,9 @@ export interface MultiScreenCanvasProps {
   ) => void;
   selectAllRequest?: number;
   clearSelectionRequest?: number;
-  onAddBreakpoint?: (widthPx: number) => void;
-  breakpointMutationPending?: boolean;
   onActiveBreakpointChange?: (
     screenId: string,
     widthPx: number | undefined,
-  ) => void;
-  onRemoveBreakpoint?: (screenId: string, widthPx: number) => void;
-  onChangeBreakpointWidth?: (
-    screenId: string,
-    widthPx: number,
-    nextWidthPx: number,
   ) => void;
   onEditBreakpoint?: (screenId: string, widthPx: number) => void;
   onSelectionChange?: (
@@ -362,7 +381,6 @@ export interface MultiScreenCanvasProps {
     targetAbsoluteOrigin?: CrossScreenHitTestOrigin;
     targetCanvasPoint?: Point;
     targetLocalPoint?: Point;
-    targetOutsideBoardContentBounds?: boolean;
     sourcePointerOffset?: Point;
     sourceComputedSize?: { width?: number; height?: number };
     sourceHtmlSnapshot?: string;
@@ -373,6 +391,13 @@ export interface MultiScreenCanvasProps {
   }) => void;
   boardFileId?: string;
   canvasBackground?: string | null;
+  /**
+   * While a run is generating into this design, its id: a screen streaming in
+   * from `generate-design` is drawn where it will land, beside the others.
+   */
+  generatingDesignId?: string | null;
+  /** The design on this canvas; a settling preview never outlives it. */
+  activeDesignId?: string | undefined;
   boardFileContent?: string;
   boardCodeLayerSource?: CodeLayerSource;
   boardFrameGeometry?: FrameGeometry;
@@ -431,6 +456,7 @@ export interface MultiScreenCanvasProps {
   onBoardElementHover?: (info: ElementInfo | null) => void;
   onBoardElementClear?: () => void;
   onBoardElementDblClickText?: (info: ElementInfo) => void;
+  onBoardFrameLabelRename?: (info: ElementInfo, name: string) => void;
   onBoardIframeHotkey?: (event: IframeHotkeyPayload) => void;
   onBoardFigmaClipboardPaste?: (
     event: IframeFigmaClipboardPastePayload,
@@ -505,12 +531,14 @@ export interface MultiScreenCanvasProps {
   gradientEditTarget?: GradientEditOverlayTarget | null;
   onDropFiles?: (
     files: File[],
-    target: { canvasPoint: Point; frameId?: string },
+    target: { point: Point; screenId?: string },
   ) => void;
   cameraCommand?: {
     fitBounds: FrameBounds;
     canvasZoom?: number;
     paddingScreenPx?: number;
+    /** Pan at the current zoom, and only when no part of `fitBounds` is in view. */
+    revealOnly?: boolean;
     nonce: number;
   } | null;
   suppressLineupRecenter?: {
@@ -548,6 +576,7 @@ export type MultiScreenCanvasReviewProps = Pick<
   | "reviewTargetId"
   | "reviewFocusRequest"
   | "reviewCurrentUserEmail"
+  | "onReviewActiveThreadChange"
   | "onExitReviewPinMode"
   | "onDispatchCommentToAgent"
   | "onSendThreadToAgent"
@@ -579,6 +608,7 @@ export type MultiScreenCanvasBoardProps = Pick<
   | "onBoardElementHover"
   | "onBoardElementClear"
   | "onBoardElementDblClickText"
+  | "onBoardFrameLabelRename"
   | "onBoardIframeHotkey"
   | "onBoardFigmaClipboardPaste"
   | "onBoardImagePaste"
@@ -601,11 +631,7 @@ export type MultiScreenCanvasBoardProps = Pick<
 
 export type MultiScreenCanvasBreakpointsProps = Pick<
   MultiScreenCanvasProps,
-  | "onAddBreakpoint"
-  | "breakpointMutationPending"
   | "onActiveBreakpointChange"
-  | "onRemoveBreakpoint"
-  | "onChangeBreakpointWidth"
   | "onEditBreakpoint"
   | "renderBreakpointContent"
   | "onBreakpointContentHeightChange"
@@ -633,6 +659,7 @@ export type MultiScreenCanvasCreationProps = Pick<
   | "onActiveToolChange"
   | "onCreatePrimitive"
   | "onPrimitiveCreated"
+  | "onPrimitivesCreated"
   | "onUpdatePenPath"
   | "onPrimitiveReparent"
   | "onCreateScreenFrame"
@@ -739,39 +766,13 @@ export interface VectorEditOverlayState {
   onExit: () => void;
 }
 
-/**
- * On-canvas gradient editing handles (follow-up to IP21's
- * inspector-only `GradientEditor`). Supplied by the parent (DesignEditor)
- * whenever a fill's gradient tab is open in the inspector for a selected
- * board/draft primitive or screen frame this canvas renders chrome for; see
- * `GradientEditSessionTarget` in `inspector/GradientEditor.tsx` for the full
- * wiring contract both sides agree on. `frameOrDraftId` must match a
- * currently-selected draft primitive id or screen id for the overlay to
- * render — this component does not itself resolve "the selection", it only
- * draws chrome for whichever single selected frame/draft's id matches.
- *
- * Scope note: this renders in the *parent-DOM* chrome layer (same layer as
- * `SelectionBox`/`VectorEditOverlay`), so it only covers overview-canvas
- * board/draft primitives and screen-frame-level selections. Gradient handles
- * for elements *inside* a screen's iframe content are a separate follow-up
- * (an in-iframe bridge overlay, analogous to how `boardEditMode` element
- * selection already bridges into iframe content) — not implemented here.
- *
- * Linear-gradient only for now: `GradientEditor` also supports radial/
- * angular/diamond kinds, but this overlay only draws handles when `cssValue`
- * parses as `linear-gradient(...)`. Non-linear values (or values that fail
- * to parse) render nothing, matching the "no behavior change" contract for
- * every other unrecognized/absent target.
- */
 export interface GradientEditOverlayTarget {
   frameOrDraftId: string;
   cssValue: string;
   onChange: (nextCss: string, meta?: { phase: "preview" | "commit" }) => void;
 }
 
-export interface GradientLinePoint extends Point {
-  position: number;
-}
+export type { GradientLinePoint } from "./gradient-overlay-geometry";
 
 export type DraftPrimitiveKind =
   | "frame"
@@ -866,6 +867,8 @@ export interface ResizeDragState {
   type: "resize";
   originClient: Point;
   originFrames: FrameGeometryById;
+  startFrames: FrameGeometryById;
+  savedFrames: FrameGeometryById;
   originBounds: FrameGeometry;
   targetIds: string[];
   handle: ResizeHandle;
@@ -1101,6 +1104,13 @@ export type {
   RuntimeStructureInsertRequest,
   RuntimeStructureRollbackRequest,
 };
+
+export type PendingCounts = Readonly<Record<string, number>> | "unknown";
+
+export interface AppFrameLabel {
+  page: string;
+  badge: "code-changed" | "status-unknown" | undefined;
+}
 
 export interface ResolvedScreenMetadata {
   source: ScreenSourceType;

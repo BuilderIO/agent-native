@@ -4,24 +4,37 @@ import {
   buildAgentShareDeepLink,
   type AgentShareDestination,
 } from "@agent-native/toolkit/sharing";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   buildCodeLayerProjection,
   buildCodeLayerTree,
 } from "@shared/code-layer";
+import { safeExportBaseName } from "@shared/export-filename";
+import { MAX_EXPORT_RESOURCE_BYTES } from "@shared/export-limits";
+import { readFusionApp } from "@shared/full-app";
 import { normalizeDesignSourceType } from "@shared/source-mode";
 import { useState, useCallback, useRef, useMemo } from "react";
-import { toast } from "sonner";
 
 import { type ExportSettingsValue } from "@/components/design/inspector";
 import { type LayersPanelHandle } from "@/components/design/LayersPanel";
 import { getBreakpointIframeId } from "@/components/design/multi-screen/iframe-targeting";
 import type { ElementInfo } from "@/components/design/types";
 import { type BrowserDesignExportContext } from "@/lib/design-export-tracking";
+import { saveDesignZip, type SaveFilePicker } from "@/lib/design-zip-save";
 import {
   type LiveFigmaSvgSnapshot,
   type LiveFigmaSvgSource,
 } from "@/lib/figma-svg-copy";
 
+import {
+  composeApplyHandoff,
+  deliveredLocalRecords,
+  getDurableApplyHandoff,
+  styleHandoffRecord,
+  tweakHandoffRecord,
+  type ApplyHandoff,
+  type VisualEditHandoffRecord,
+} from "../apply-handoff";
 import { elementInfoFromCodeLayerNode } from "../code-layer-state";
 import type { CodingHandoffResult } from "../command-types";
 import { runApplyPendingVisualStylesWithAgent } from "../commands/apply-pending-visual-styles-with-agent";
@@ -33,20 +46,36 @@ import { runDownloadPdf } from "../commands/download-pdf";
 import { runDownloadPng } from "../commands/download-png";
 import { runDownloadSvg } from "../commands/download-svg";
 import {
-  resolveSelectedScreensExportBounds,
+  runRenderPngCapture,
   runRenderPngBlob,
+  type RenderPngBlobArgs,
+  type PngCaptureResult,
+  type PngRenderOptions,
 } from "../commands/render-png-blob";
 import {
   runSelectAll,
   explicitScreenTargetsAfterSelectAll,
 } from "../commands/select-all";
+import type { VisualEditClearFence } from "../commands/visual-edit-publication-fence";
+import { flushCommitsAfterPaint } from "../commit-after-paint";
 import { getDesignDataRecord } from "../design-data-geometry-utils";
 import {
   previewUrlAtLiveRoute,
   pageHasWebMcpHost,
 } from "../design-editor-shared";
 import { isCurrentRuntimeLayerSnapshot } from "../export-snapshot-frame";
+import {
+  removePendingHistoryOrderEntries,
+  removedPendingVisualStyleHistoryEntries,
+  retainPendingVisualStyleUndoTargets,
+} from "../history-cleanup";
+import {
+  captureNativeCurrentFramePng,
+  NativeCurrentFramePngError,
+} from "../native-current-frame-png";
 import { NativeExportRenderError } from "../native-export-render";
+import { uploadNativePngAttachment } from "../native-png-attachment-client";
+import { NativePngEncodingError } from "../native-png-encoding";
 import {
   formatPendingVisualStylePrompt,
   formatVisualEditClipboardPrompt,
@@ -54,6 +83,11 @@ import {
   shouldShowPendingVisualStyleApply,
 } from "../pending-edits";
 import { PngCaptureError, type PngCaptureScope } from "../png-export-render";
+import {
+  NativeLocalExportClientError,
+  useNativeLocalExportRequests,
+  type NativeLocalExportHandler,
+} from "../use-native-local-export-requests";
 import { type VisualEditPromptResult } from "../VisualEditWebMcp";
 import type { EditorActiveScreenAndGeometry } from "./use-editor-active-screen-and-geometry";
 import type { EditorCanvasAndScreens } from "./use-editor-canvas-and-screens";
@@ -65,6 +99,7 @@ import type { EditorHistory } from "./use-editor-history";
 import type { EditorLiveEditsAndPresence } from "./use-editor-live-edits-and-presence";
 import type { EditorSelectionAndStyles } from "./use-editor-selection-and-styles";
 import type { EditorToolsAndVectors } from "./use-editor-tools-and-vectors";
+import { useHubspotHtmlExport } from "./use-hubspot-html-export";
 
 export function useEditorExportAndHandoff({
   editorCore,
@@ -116,11 +151,14 @@ export function useEditorExportAndHandoff({
   } = editorCore;
   const {
     pendingVisualStyleEdits,
+    setPendingVisualStyleEdits,
     pendingLiveNonStyleEdits,
     setPendingLiveNonStyleEdits,
     pendingLiveNonStyleEditsRef,
+    pendingVisualStyleEditsRef,
     stagedSourceHandoffRef,
     stagedHandoffStartTimerRef,
+    stagedHandoffStartedRef,
     setApplyingViaHost,
     clearPendingLiveEditState,
     setActiveLeftPanel,
@@ -135,13 +173,14 @@ export function useEditorExportAndHandoff({
   } = editorHistory;
   const {
     setRuntimeLayerSnapshotRequest,
-    recordSelectionHistoryAroundChange,
-    setDrawMode,
+    applySelectionChange,
     setPinMode,
     design,
+    designDataReady,
     canEditDesign,
     exportHtmlMutation,
     exportZipMutation,
+    leaseHydratedSource,
   } = editorGenerationAndAccess;
   const {
     files,
@@ -151,8 +190,10 @@ export function useEditorExportAndHandoff({
     runtimeLayerSnapshotsByIdRef,
     designDataJson,
     designSourceType,
+    pendingTweakChanges,
     boardFileId,
     overviewScreens,
+    flushPendingFileContentSavesForBackground,
   } = editorFilesAndSaving;
   const {
     exportCanvasFrameGeometryById,
@@ -167,12 +208,14 @@ export function useEditorExportAndHandoff({
     exportPreviewScreenIdRef,
     runtimeLayerSnapshotReadinessByIdRef,
     canvasIframeRef,
+    getScreenContent,
   } = editorCanvasAndScreens;
   const { activeCodeLayerProjection, selectedElementLayerId } =
     editorLiveEditsAndPresence;
   const { setUiHidden } = editorContentAndComponents;
   const { selectionRevisionRef, selectedScreenIds } = editorToolsAndVectors;
-  const { getFreshActiveContent } = editorSelectionAndStyles;
+  const { effectiveCodeLayerStateRef, getFreshActiveContent } =
+    editorSelectionAndStyles;
 
   const [pendingAgentHandoffBusy, setPendingAgentHandoffBusy] = useState(false);
   const pendingAgentHandoffBusyRef = useRef(false);
@@ -180,11 +223,15 @@ export function useEditorExportAndHandoff({
   const pendingVisualEditPublicationQueueRef = useRef<Promise<void>>(
     Promise.resolve(),
   );
+  const pendingVisualEditClearFenceRef = useRef<VisualEditClearFence | null>(
+    null,
+  );
   const [overviewSelectAllRequest, setOverviewSelectAllRequest] = useState(0);
   const [pngExporting, setPngExporting] = useState(false);
   const [exportPreviewScreenId, setExportPreviewScreenId] = useState<
     string | null
   >(null);
+  const exportPreviewScreenLeaseRef = useRef<symbol | null>(null);
   const [svgExporting, setSvgExporting] = useState(false);
   const [figmaSvgExporting, setFigmaSvgExporting] = useState(false);
   const pngExportingRef = useRef(false);
@@ -195,6 +242,10 @@ export function useEditorExportAndHandoff({
     null,
   );
   const [codingHandoffLoading, setCodingHandoffLoading] = useState(false);
+  const clearCodingHandoffError = useCallback(
+    () => setCodingHandoffError(null),
+    [],
+  );
   const layersPanelRef = useRef<LayersPanelHandle | null>(null);
   const exportTracking = useMemo<BrowserDesignExportContext>(
     () => ({ designId: id, signedIn: isSignedIn }),
@@ -202,7 +253,9 @@ export function useEditorExportAndHandoff({
   );
 
   const handleSelectAllFrames = useCallback(() => {
-    recordSelectionHistoryAroundChange(() => {
+    applySelectionChange(() => {
+      const { lockedIds, hiddenIds } = effectiveCodeLayerStateRef.current;
+      const excludedIds = new Set([...lockedIds, ...hiddenIds]);
       const projection = activeFile
         ? buildCodeLayerProjection(getFreshActiveContent(), {
             source: codeLayerSourceForScreen(activeFile.id),
@@ -215,6 +268,7 @@ export function useEditorExportAndHandoff({
             nonLayerIds: new Set(files.map((file) => file.id)),
             fallback:
               viewModeRef.current === "single" ? "top-level-layers" : "screens",
+            excludedIds,
           })
         : ({ kind: "screens" } as const);
       if (projection && decision.kind === "layers") {
@@ -233,13 +287,14 @@ export function useEditorExportAndHandoff({
       }
       if (!overviewScreens.length) return;
       selectionRevisionRef.current += 1;
-      setDrawMode(false);
       setPinMode(false);
       setMode("edit");
       setActiveTool("move");
       viewModeRef.current = "overview";
       setViewMode("overview");
-      const selectedScreenIds = overviewScreens.map((screen) => screen.id);
+      const selectedScreenIds = overviewScreens
+        .map((screen) => screen.id)
+        .filter((screenId) => !excludedIds.has(screenId));
       explicitOverviewScreenSelectionRef.current = selectedScreenIds;
       setOverviewSelectedScreenIds(selectedScreenIds);
       setOverviewSelectAllRequest((request) => request + 1);
@@ -250,8 +305,9 @@ export function useEditorExportAndHandoff({
     files,
     getFreshActiveContent,
     overviewScreens,
-    recordSelectionHistoryAroundChange,
+    applySelectionChange,
     selectedLayerIdsState,
+    effectiveCodeLayerStateRef,
   ]);
 
   const handleShowLayersPanel = useCallback(() => {
@@ -264,6 +320,21 @@ export function useEditorExportAndHandoff({
     handleShowLayersPanel();
     window.requestAnimationFrame(() => layersPanelRef.current?.focusSearch());
   }, [handleShowLayersPanel]);
+
+  const handleBeginLayerRename = useCallback(
+    (layerId: string) => {
+      handleShowLayersPanel();
+      window.requestAnimationFrame(() => {
+        layersPanelRef.current?.beginRename(layerId);
+      });
+    },
+    [handleShowLayersPanel],
+  );
+
+  const flushEditsForServerExport = useCallback(async () => {
+    flushCommitsAfterPaint();
+    await flushPendingFileContentSavesForBackground();
+  }, [flushPendingFileContentSavesForBackground]);
 
   const ensureCodingHandoff = useCallback(
     async (options?: { refresh?: boolean; silent?: boolean }) => {
@@ -288,7 +359,7 @@ export function useEditorExportAndHandoff({
             ? error.message
             : t("designEditor.toasts.codingHandoffError");
         setCodingHandoffError(message);
-        if (!options?.silent) toast.error(message);
+        if (!options?.silent) toast.add({ type: "error", title: message });
         return null;
       } finally {
         setCodingHandoffLoading(false);
@@ -309,24 +380,54 @@ export function useEditorExportAndHandoff({
   );
 
   const refreshCodingHandoffText = useCallback(async () => {
+    try {
+      await flushEditsForServerExport();
+    } catch (error) {
+      toast.add({
+        type: "error",
+        title:
+          error instanceof Error && error.message
+            ? error.message
+            : t("designEditor.toasts.codingHandoffError"),
+      });
+      return "";
+    }
     const text = getCodingHandoffClipboardText(
       await ensureCodingHandoff({ refresh: true }),
     );
-    if (!text) toast.error(t("designEditor.toasts.codingHandoffError"));
+    if (!text)
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.codingHandoffError"),
+      });
     return text;
-  }, [ensureCodingHandoff, getCodingHandoffClipboardText, t]);
+  }, [
+    ensureCodingHandoff,
+    flushEditsForServerExport,
+    getCodingHandoffClipboardText,
+    t,
+  ]);
 
   const handleCopyCodingHandoff = useCallback(async () => {
     const text = await refreshCodingHandoffText();
     if (!text) return;
     try {
       if (!(await writeClipboardText(text))) {
-        toast.error(t("designEditor.toasts.clipboardBlocked"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.clipboardBlocked"),
+        });
         return;
       }
-      toast.success(t("designEditor.toasts.codingHandoffCopied"));
+      toast.add({
+        type: "success",
+        title: t("designEditor.toasts.codingHandoffCopied"),
+      });
     } catch {
-      toast.error(t("designEditor.toasts.clipboardBlocked"));
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.clipboardBlocked"),
+      });
     }
   }, [refreshCodingHandoffText, t]);
 
@@ -362,6 +463,7 @@ export function useEditorExportAndHandoff({
   }, [designDataJson]);
   const showPendingVisualStyleApply = useMemo(
     () =>
+      pendingTweakChanges.length > 0 ||
       shouldShowPendingVisualStyleApply({
         edits: pendingVisualStyleEdits,
         liveEdits: pendingLiveNonStyleEdits,
@@ -373,42 +475,99 @@ export function useEditorExportAndHandoff({
       designSourceType,
       pendingLiveNonStyleEdits,
       pendingVisualStyleEdits,
+      pendingTweakChanges,
       pendingVisualStyleScreenSourceTypes,
     ],
   );
-  const pendingVisualStylePrompt = useMemo(
-    () =>
-      formatPendingVisualStylePrompt({
-        designId: id,
-        designTitle: design?.title,
-        activeFileId: activeFile?.id,
-        activeFilename: activeFile?.filename,
-        localhostConnectionId: activeOverviewScreen?.connectionId,
-        edits: pendingVisualStyleEdits,
-        liveEdits: pendingLiveNonStyleEdits,
-        audience: "coding-agent",
-        screenRoutes: screenRoutesById,
-      }),
-    [
-      activeFile?.filename,
-      activeFile?.id,
-      activeOverviewScreen?.connectionId,
-      design?.title,
-      id,
-      pendingLiveNonStyleEdits,
-      pendingVisualStyleEdits,
-      screenRoutesById,
-    ],
+  const isFullAppDesign = useMemo(
+    () => readFusionApp(designDataJson) !== null,
+    [designDataJson],
   );
+  const localHandoffRecords = useMemo(() => {
+    const promptContext = {
+      designId: id ?? null,
+      designTitle: design?.title ?? null,
+      activeFileId: activeFile?.id ?? null,
+      activeFilename: activeFile?.filename ?? null,
+      localhostConnectionId: activeOverviewScreen?.connectionId ?? null,
+      audience: "coding-agent" as const,
+      screenRoutes: screenRoutesById,
+    };
+    return [
+      ...pendingVisualStyleEdits.map((edit) =>
+        styleHandoffRecord(
+          `style:${edit.screenId}:${edit.selector}:${edit.updatedAt}`,
+          formatPendingVisualStylePrompt({
+            ...promptContext,
+            edits: [edit],
+            liveEdits: [],
+          }),
+        ),
+      ),
+      ...pendingLiveNonStyleEdits.map((edit) =>
+        styleHandoffRecord(
+          `live:${edit.kind}:${edit.screenId}:${edit.selector}:${edit.updatedAt}`,
+          formatPendingVisualStylePrompt({
+            ...promptContext,
+            edits: [],
+            liveEdits: [edit],
+          }),
+        ),
+      ),
+      ...pendingTweakChanges.map(tweakHandoffRecord),
+    ];
+  }, [
+    activeFile?.filename,
+    activeFile?.id,
+    activeOverviewScreen?.connectionId,
+    design?.title,
+    id,
+    pendingLiveNonStyleEdits,
+    pendingTweakChanges,
+    pendingVisualStyleEdits,
+    screenRoutesById,
+  ]);
+  const composeHandoff = useCallback(
+    (remote?: {
+      prompt: string;
+      revision?: number;
+      records?: VisualEditHandoffRecord[];
+      reviewOnly?: boolean;
+    }): ApplyHandoff =>
+      remote?.reviewOnly
+        ? { prompt: remote.prompt, records: [], remote: false }
+        : composeApplyHandoff({
+            ...(remote
+              ? {
+                  remote: {
+                    records: remote.records ?? [],
+                    ...(remote.revision !== undefined
+                      ? { revision: remote.revision }
+                      : {}),
+                  },
+                }
+              : {}),
+            local: localHandoffRecords,
+            fullApp: {
+              enabled: isFullAppDesign,
+              ...(id ? { designId: id } : {}),
+            },
+          }),
+    [id, isFullAppDesign, localHandoffRecords],
+  );
+  const localApplyHandoff = useMemo(() => composeHandoff(), [composeHandoff]);
+  const pendingApplyPrompt = localApplyHandoff.prompt;
+  const durableApplyHandoff = getDurableApplyHandoff(localApplyHandoff);
+  const pendingApplyEditCount = durableApplyHandoff?.pendingEditCount ?? 0;
   const visualEditPromptResult = useCallback<
     () => VisualEditPromptResult
   >(() => {
-    if (pendingVisualEditCount > 0) {
+    if (pendingVisualEditCount > 0 || pendingTweakChanges.length > 0) {
       return {
         designId: id ?? null,
-        pendingEditCount: pendingVisualEditCount,
+        pendingEditCount: pendingVisualEditCount + pendingTweakChanges.length,
         status: "ready",
-        prompt: pendingVisualStylePrompt,
+        prompt: pendingApplyPrompt,
       };
     }
     const recoveryMarker = pendingEditSessionRecoveryMarker;
@@ -441,66 +600,136 @@ export function useEditorExportAndHandoff({
       designId: id ?? null,
       pendingEditCount: 0,
       status: "empty",
-      prompt: pendingVisualStylePrompt,
+      prompt: pendingApplyPrompt,
     };
   }, [
     id,
     pendingEditSessionMarker,
     pendingEditSessionRecoveryMarker,
     pendingVisualEditCount,
-    pendingVisualStylePrompt,
+    pendingApplyPrompt,
+    pendingTweakChanges.length,
   ]);
   const handleApplyPendingVisualStylesWithAgent = useCallback(
-    async (promptOverride?: string) =>
-      runApplyPendingVisualStylesWithAgent({
+    async (remote?: {
+      prompt: string;
+      revision?: number;
+      records?: VisualEditHandoffRecord[];
+      reviewOnly?: boolean;
+    }) => {
+      const handoff = composeHandoff(remote);
+      const deliveredStyleKeys = deliveredLocalRecords(
+        handoff,
+        localHandoffRecords,
+      )
+        .filter((record) => record.kind === "style")
+        .map((record) => record.key);
+      return runApplyPendingVisualStylesWithAgent({
         cancelPendingStructureVerification,
-        clearPendingLiveEditState,
         id,
         overviewScreens,
         pendingAgentHandoffBusyRef,
-        pendingLiveNonStyleEdits,
+        pendingLiveNonStyleEdits: remote?.reviewOnly
+          ? []
+          : pendingLiveNonStyleEdits,
         stagedHandoffStartTimerRef,
         stagedSourceHandoffRef,
+        stagedHandoffStartedRef,
         pendingStructureVerificationRevisionRef,
         pendingStructureVerificationSessionRef,
         pendingStructureVerificationSnapshotsRef,
         pendingLiveNonStyleEditsRef,
+        pendingVisualStyleEditsRef,
         pendingStructureVerificationStatus,
-        pendingVisualStyleEdits,
-        pendingVisualStylePrompt: promptOverride ?? pendingVisualStylePrompt,
-        allowPromptOnly: promptOverride !== undefined,
+        pendingVisualStyleEdits: remote?.reviewOnly
+          ? []
+          : pendingVisualStyleEdits,
+        pendingVisualStylePrompt: handoff.prompt,
+        includedVisualEditIds: deliveredStyleKeys,
+        finalizeIncludedHistory: (includedIds) => {
+          const included = new Set(includedIds);
+          const removedHistoryEntries = new Set<string>();
+          const styleStacks = [
+            editorHistory.pendingVisualStyleUndoStackRef,
+            editorHistory.pendingVisualStyleRedoStackRef,
+          ];
+          for (const stack of styleStacks) {
+            for (const entry of removedPendingVisualStyleHistoryEntries(
+              stack.current,
+              included,
+            )) {
+              removedHistoryEntries.add(entry.id);
+            }
+            stack.current = stack.current.flatMap((entry) => {
+              const kept = retainPendingVisualStyleUndoTargets(entry, included);
+              return kept ? [kept] : [];
+            });
+          }
+          const liveStacks = [
+            editorHistory.pendingLiveNonStyleUndoStackRef,
+            editorHistory.pendingLiveNonStyleRedoStackRef,
+          ];
+          for (const stack of liveStacks) {
+            stack.current = stack.current.filter((entry) => {
+              const edit = entry.edit;
+              const key = `live:${edit.kind}:${edit.screenId}:${edit.selector}:${edit.updatedAt}`;
+              if (!included.has(key)) return true;
+              if (entry.historyOrderEntry) {
+                removedHistoryEntries.add(entry.historyOrderEntry.id);
+              }
+              return false;
+            });
+          }
+          for (const order of [
+            editorHistory.historyOrderRef,
+            editorHistory.redoOrderRef,
+          ]) {
+            order.current = removePendingHistoryOrderEntries(
+              order.current,
+              removedHistoryEntries,
+            );
+          }
+        },
+        hasStandalonePrompt: handoff.remote || Boolean(remote?.reviewOnly),
+        hasPendingTweakChanges:
+          !remote?.reviewOnly && pendingTweakChanges.length > 0,
         setActiveLeftPanel,
         setApplyingViaHost,
         setPendingAgentHandoffBusy,
         setPendingLiveNonStyleEdits,
+        setPendingVisualStyleEdits,
         setPendingStructureAckRequest,
         setPendingStructureVerificationStatus,
         setPendingVisualStyleBaselineResetRequest,
         setPendingVisualStyleRevertRequest,
         setRuntimeStructureVerificationRequest,
         t,
-      }),
+      });
+    },
     [
       cancelPendingStructureVerification,
       clearPendingLiveEditState,
+      composeHandoff,
       id,
+      localHandoffRecords,
       overviewScreens,
       pendingLiveNonStyleEdits,
       pendingStructureVerificationStatus,
       pendingVisualStyleEdits,
-      pendingVisualStylePrompt,
+      pendingTweakChanges,
       t,
     ],
   );
   const handleCopyPendingVisualStylePrompt = useCallback(
-    async (promptOverride?: string, fullPrompt = true) => {
-      if (
-        promptOverride === undefined &&
-        pendingVisualStyleEdits.length === 0 &&
-        pendingLiveNonStyleEdits.length === 0
-      ) {
-        return;
-      }
+    async (
+      remote?: {
+        prompt: string;
+        revision?: number;
+        records?: VisualEditHandoffRecord[];
+        reviewOnly?: boolean;
+      },
+      fullPrompt = true,
+    ) => {
       try {
         await pendingVisualEditPublicationQueueRef.current;
         const host =
@@ -510,33 +739,37 @@ export function useEditorExportAndHandoff({
             : pageHasWebMcpHost()
               ? "webmcp"
               : null;
-        const clipboardPrompt = formatVisualEditClipboardPrompt(
-          promptOverride ?? pendingVisualStylePrompt,
-          host,
-          fullPrompt,
-          id,
-        );
+        const handoff = composeHandoff(remote);
+        const clipboardPrompt = remote?.reviewOnly
+          ? handoff.prompt
+          : formatVisualEditClipboardPrompt(
+              handoff.prompt,
+              host,
+              fullPrompt,
+              id,
+            );
         if (!(await writeClipboardText(clipboardPrompt))) {
-          toast.error(t("designEditor.toasts.clipboardBlocked"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.clipboardBlocked"),
+          });
           return;
         }
-        toast.success(t("designEditor.pendingVisualStyles.copiedToast"), {
+        toast.add({
+          type: "success",
+          title: t("designEditor.pendingVisualStyles.copiedToast"),
           description: t(
             "designEditor.pendingVisualStyles.copiedToastDescription",
           ),
         });
       } catch {
-        toast.error(t("designEditor.toasts.clipboardBlocked"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.clipboardBlocked"),
+        });
       }
     },
-    [
-      pendingLiveNonStyleEdits.length,
-      pendingVisualStyleEdits.length,
-      pendingVisualStylePrompt,
-      externalAgentHost,
-      id,
-      t,
-    ],
+    [composeHandoff, externalAgentHost, id, t],
   );
 
   const triggerBlobDownload = useCallback((blob: Blob, filename: string) => {
@@ -553,58 +786,116 @@ export function useEditorExportAndHandoff({
 
   const fallbackExportName = useCallback(
     (extension: string, suffix = "") => {
-      const safeTitle =
-        design?.title?.replace(/[^a-zA-Z0-9_-]/g, "-") || "design";
-      const safeSuffix = suffix.trim().replace(/[^a-zA-Z0-9@._-]/g, "-");
-      return `${safeTitle}${safeSuffix ? `-${safeSuffix}` : ""}.${extension}`;
+      const safeSuffix = suffix.trim().replace(/[^\p{L}\p{M}\p{N}@._-]/gu, "-");
+      return `${safeExportBaseName(design?.title)}${safeSuffix ? `-${safeSuffix}` : ""}.${extension}`;
     },
     [design?.title],
   );
 
-  const handleDownloadHtml = useCallback(() => {
+  const handleDownloadHtml = useCallback(async () => {
     if (!id) return;
+    try {
+      await flushEditsForServerExport();
+    } catch (error) {
+      toast.add({
+        type: "error",
+        title:
+          error instanceof Error && error.message
+            ? error.message
+            : t("designEditor.toasts.htmlExportError"),
+      });
+      return;
+    }
     exportHtmlMutation.mutate({ id } as any, {
       onSuccess: (result: any) => {
         if (typeof result?.html !== "string") {
-          toast.error(t("designEditor.toasts.htmlCreateError"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.htmlCreateError"),
+          });
           return;
         }
         triggerBlobDownload(
           new Blob([result.html], { type: "text/html;charset=utf-8" }),
           result.filename || fallbackExportName("html"),
         );
-        toast.success(t("designEditor.toasts.htmlDownloaded"));
+        toast.add({
+          type: "success",
+          title: t("designEditor.toasts.htmlDownloaded"),
+        });
       },
       onError: (error) => {
-        toast.error(error.message || t("designEditor.toasts.htmlExportError"));
+        toast.add({
+          type: "error",
+          title: error.message || t("designEditor.toasts.htmlExportError"),
+        });
       },
     });
-  }, [exportHtmlMutation, fallbackExportName, id, t, triggerBlobDownload]);
+  }, [
+    exportHtmlMutation,
+    fallbackExportName,
+    flushEditsForServerExport,
+    id,
+    t,
+    triggerBlobDownload,
+  ]);
 
-  const handleDownloadZip = useCallback(() => {
-    if (!id) return;
-    exportZipMutation.mutate({ id } as any, {
-      onSuccess: (result: any) => {
-        if (typeof result?.zipBase64 !== "string") {
-          toast.error(t("designEditor.toasts.zipCreateError"));
-          return;
+  const hubspotHtmlExport = useHubspotHtmlExport({
+    designId: id,
+    selectedFile:
+      viewMode === "single"
+        ? activeFile
+        : selectedScreenIds.length === 1
+          ? files.find((file) => file.id === selectedScreenIds[0])
+          : undefined,
+    getScreenContent,
+    flushPendingFileContentSaves: flushPendingFileContentSavesForBackground,
+    triggerBlobDownload,
+    t,
+  });
+
+  const handleDownloadZip = useCallback(
+    async (picker?: SaveFilePicker) => {
+      if (!id) return;
+      try {
+        const status = await saveDesignZip({
+          picker,
+          suggestedName: fallbackExportName("zip"),
+          createZip: async () => {
+            await flushEditsForServerExport();
+            const result = await exportZipMutation.mutateAsync({ id });
+            if (typeof result.zipBase64 !== "string" || !result.zipBase64) {
+              throw new Error(t("designEditor.toasts.zipCreateError"));
+            }
+            return result;
+          },
+          download: triggerBlobDownload,
+        });
+        if (status === "saved") {
+          toast.add({
+            type: "success",
+            title: t("designEditor.toasts.zipDownloaded"),
+          });
         }
-        const binary = window.atob(result.zipBase64);
-        const bytes = new Uint8Array(binary.length);
-        for (let i = 0; i < binary.length; i += 1) {
-          bytes[i] = binary.charCodeAt(i);
-        }
-        triggerBlobDownload(
-          new Blob([bytes], { type: "application/zip" }),
-          result.filename || fallbackExportName("zip"),
-        );
-        toast.success(t("designEditor.toasts.zipDownloaded"));
-      },
-      onError: (error) => {
-        toast.error(error.message || t("designEditor.toasts.zipExportError"));
-      },
-    });
-  }, [exportZipMutation, fallbackExportName, id, t, triggerBlobDownload]);
+      } catch (error) {
+        toast.add({
+          type: "error",
+          title:
+            error instanceof Error && error.message
+              ? error.message
+              : t("designEditor.toasts.zipExportError"),
+        });
+      }
+    },
+    [
+      exportZipMutation,
+      fallbackExportName,
+      flushEditsForServerExport,
+      id,
+      t,
+      triggerBlobDownload,
+    ],
+  );
 
   const pngSelectedElements = useMemo(() => {
     const selectedIds = new Set(selectedLayerIdsState);
@@ -661,6 +952,7 @@ export function useEditorExportAndHandoff({
   );
   const markScreenForExport = useCallback(
     (screenId: string) => {
+      const lease = Symbol(`screen export: ${screenId}`);
       if (exportPreviewScreenIdRef.current !== screenId) {
         runtimeLayerSnapshotReadinessByIdRef.current[screenId] = {
           status: "loading",
@@ -670,7 +962,18 @@ export function useEditorExportAndHandoff({
         }
       }
       exportPreviewScreenIdRef.current = screenId;
+      exportPreviewScreenLeaseRef.current = lease;
       setExportPreviewScreenId(screenId);
+      return lease;
+    },
+    [setExportPreviewScreenId],
+  );
+  const releaseScreenFromExport = useCallback(
+    (lease: symbol) => {
+      if (exportPreviewScreenLeaseRef.current !== lease) return;
+      exportPreviewScreenLeaseRef.current = null;
+      exportPreviewScreenIdRef.current = null;
+      setExportPreviewScreenId(null);
     },
     [setExportPreviewScreenId],
   );
@@ -682,20 +985,27 @@ export function useEditorExportAndHandoff({
       const sourceType =
         normalizeDesignSourceType(screen?.sourceType) ?? activeCanvasSourceType;
       if (sourceType === "inline") return null;
-      markScreenForExport(screenId);
-      return await resolveSnapshotExportSource(screenId);
+      const screenLease = markScreenForExport(screenId);
+      try {
+        const snapshotSource = await resolveSnapshotExportSource(screenId);
+        if (!snapshotSource) {
+          releaseScreenFromExport(screenLease);
+          return null;
+        }
+        return { screenLease, snapshotSource };
+      } catch (error) {
+        releaseScreenFromExport(screenLease);
+        throw error;
+      }
     },
     [
       activeCanvasSourceType,
       markScreenForExport,
       overviewScreens,
+      releaseScreenFromExport,
       resolveSnapshotExportSource,
     ],
   );
-  const releaseScreenFromExport = useCallback(() => {
-    exportPreviewScreenIdRef.current = null;
-    setExportPreviewScreenId(null);
-  }, [setExportPreviewScreenId]);
 
   const resolvePngCaptureTarget = useCallback(
     async (scope: PngCaptureScope, requestedScreenId?: string) => {
@@ -754,18 +1064,19 @@ export function useEditorExportAndHandoff({
             selectedElement?.sourceLayerIdentity?.screenId ??
             (selectedScreenIds.length === 1 ? selectedScreenIds[0] : null) ??
             activeFile?.id;
-          const snapshotSource = screenId
+          const preparedSnapshot = screenId
             ? await prepareSelectedScreenForExport(screenId)
             : null;
           const screen = screenId
             ? overviewScreens.find((candidate) => candidate.id === screenId)
             : undefined;
-          if (snapshotSource) {
+          if (preparedSnapshot) {
             return {
               cropSelection,
               doc: null,
               iframe,
-              snapshotSource,
+              screenLease: preparedSnapshot.screenLease,
+              snapshotSource: preparedSnapshot.snapshotSource,
               snapshotWidth: screen?.width ?? iframe.clientWidth,
               snapshotHeight: screen?.height ?? iframe.clientHeight,
             };
@@ -795,57 +1106,23 @@ export function useEditorExportAndHandoff({
     ],
   );
 
-  const resolveSelectedScreensBounds = useCallback(() => {
-    if (viewMode !== "overview") return null;
-    const iframeSizeById = new Map(
-      selectedScreenIds.flatMap((screenId) => {
-        const iframe = document.querySelector<HTMLIFrameElement>(
-          `iframe[data-screen-iframe-id="${CSS.escape(screenId)}"]`,
-        );
-        return iframe
-          ? [
-              [
-                screenId,
-                { width: iframe.clientWidth, height: iframe.clientHeight },
-              ] as const,
-            ]
-          : [];
-      }),
-    );
-    return resolveSelectedScreensExportBounds({
-      selectedScreenIds,
-      overviewScreens,
+  const pngCaptureArgs = useMemo<RenderPngBlobArgs>(
+    () => ({
+      activeCanvasSourceType,
+      designId: id,
+      fileId: activeFile?.id,
+      canEditDesign,
       canvasFrameGeometryById: exportCanvasFrameGeometryById,
-      iframeSizeById,
-    });
-  }, [
-    exportCanvasFrameGeometryById,
-    overviewScreens,
-    selectedScreenIds,
-    viewMode,
-  ]);
-
-  const renderPngBlob = useCallback(
-    async (arg0: {
-      scope: PngCaptureScope;
-      settings?: Partial<ExportSettingsValue>;
-      format?: "png" | "jpg" | "webp";
-    }): Promise<Blob> =>
-      runRenderPngBlob(
-        {
-          activeCanvasSourceType,
-          canEditDesign,
-          canvasFrameGeometryById: exportCanvasFrameGeometryById,
-          overviewScreens,
-          releaseScreenFromExport,
-          resolvePngCaptureTarget,
-          selectedScreenIds,
-          viewMode,
-        },
-        arg0,
-      ),
+      overviewScreens,
+      releaseScreenFromExport,
+      resolvePngCaptureTarget,
+      selectedScreenIds,
+      viewMode,
+    }),
     [
       activeCanvasSourceType,
+      id,
+      activeFile?.id,
       canEditDesign,
       exportCanvasFrameGeometryById,
       overviewScreens,
@@ -856,13 +1133,26 @@ export function useEditorExportAndHandoff({
       viewMode,
     ],
   );
+  const renderPngCapture = useCallback(
+    (options: PngRenderOptions): Promise<PngCaptureResult> =>
+      runRenderPngCapture(pngCaptureArgs, options),
+    [pngCaptureArgs],
+  );
+  const renderPngBlob = useCallback(
+    (options: PngRenderOptions): Promise<Blob> =>
+      runRenderPngBlob(pngCaptureArgs, options),
+    [pngCaptureArgs],
+  );
 
   const showRasterCaptureError = useCallback(
     (error: unknown, format: "png" | "pdf" = "png") => {
       if (error instanceof PngCaptureError) {
         console.error(`${format.toUpperCase()} capture failed:`, error);
         if (format === "pdf") {
-          toast.error(t("designEditor.toasts.pdfExportError"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.pdfExportError"),
+          });
           return;
         }
         const copy = {
@@ -883,7 +1173,7 @@ export function useEditorExportAndHandoff({
                 : error.code === "selection-unresolved"
                   ? copy.selectionUnresolved
                   : copy.noPreview;
-        toast.error(t(key));
+        toast.add({ type: "error", title: t(key) });
         return;
       }
       console.error(`${format.toUpperCase()} capture failed:`, error);
@@ -895,6 +1185,12 @@ export function useEditorExportAndHandoff({
         export_render_busy: "designEditor.toasts.exportBusy",
         export_chromium_unavailable:
           "designEditor.toasts.exportChromiumUnavailable",
+        export_storage_unavailable:
+          "designEditor.toasts.exportStorageUnavailable",
+        export_file_too_large: "designEditor.toasts.exportFileTooLarge",
+        export_download_blocked: "designEditor.toasts.exportDownloadBlocked",
+        export_owned_resource_refused:
+          "designEditor.toasts.exportResourcesUnavailable",
       } as const;
       const errorCode =
         error instanceof NativeExportRenderError ? error.code : undefined;
@@ -904,7 +1200,12 @@ export function useEditorExportAndHandoff({
           : format === "pdf"
             ? "designEditor.toasts.pdfExportError"
             : "designEditor.toasts.pngExportError";
-      toast.error(t(errorKey));
+      toast.add({
+        type: "error",
+        title: t(errorKey, {
+          limit: Math.floor(MAX_EXPORT_RESOURCE_BYTES / (1024 * 1024)),
+        }),
+      });
     },
     [t],
   );
@@ -940,6 +1241,113 @@ export function useEditorExportAndHandoff({
     ],
   );
 
+  const handleNativeLocalPng = useCallback<NativeLocalExportHandler>(
+    async (request, signal) => {
+      const iframe = canvasIframeRef.current;
+      if (
+        !id ||
+        !iframe?.isConnected ||
+        viewMode !== "single" ||
+        activeCanvasSourceType !== "inline" ||
+        activeFile?.id !== request.fileId ||
+        iframe.clientWidth !== request.export.viewport.width ||
+        iframe.clientHeight !== request.export.viewport.height
+      )
+        throw new NativeLocalExportClientError(
+          "scene-unavailable",
+          "scene-unavailable",
+        );
+      const frameWindow = iframe.contentWindow as
+        | (Window & {
+            __agentNativeSourceProvenance?: { versionHash?: string };
+          })
+        | null;
+      if (
+        frameWindow?.__agentNativeSourceProvenance?.versionHash !==
+        request.expectedVersionHash
+      )
+        throw new NativeLocalExportClientError("source-stale", "source-stale");
+      if (pngExportingRef.current)
+        throw new NativeLocalExportClientError(
+          "client-unavailable",
+          "client-unavailable",
+        );
+      if (!request.ownerDocumentId)
+        throw new NativeLocalExportClientError(
+          "client-unavailable",
+          "client-unavailable",
+        );
+      pngExportingRef.current = true;
+      setPngExporting(true);
+      try {
+        const blob = await captureNativeCurrentFramePng({
+          designId: id,
+          fileId: request.fileId,
+          iframe,
+          pixelRatio: request.export.pixelRatio,
+          cropRect: request.export.cropRect,
+          selectedNodeIds: request.export.selectedNodeIds,
+          signal,
+        });
+        if (signal.aborted) throw signal.reason;
+        let attachment;
+        try {
+          attachment = await uploadNativePngAttachment({
+            designId: id,
+            requestId: request.requestId,
+            documentId: request.ownerDocumentId,
+            tabId: request.tabId,
+            png: blob,
+            signal,
+          });
+        } catch {
+          if (signal.aborted) throw signal.reason;
+          throw new NativeLocalExportClientError(
+            "upload-failed",
+            "upload-failed",
+          );
+        }
+        triggerBlobDownload(blob, fallbackExportName("png"));
+        return attachment;
+      } catch (error) {
+        if (error instanceof NativePngEncodingError)
+          throw new NativeLocalExportClientError("encode-failed", error.code);
+        if (error instanceof NativeCurrentFramePngError)
+          throw new NativeLocalExportClientError(
+            error.code === "source-stale"
+              ? "source-stale"
+              : error.code === "scene-unavailable"
+                ? "scene-unavailable"
+                : "render-failed",
+            error.code,
+          );
+        throw error;
+      } finally {
+        pngExportingRef.current = false;
+        setPngExporting(false);
+      }
+    },
+    [
+      activeCanvasSourceType,
+      activeFile?.id,
+      canvasIframeRef,
+      fallbackExportName,
+      id,
+      triggerBlobDownload,
+      viewMode,
+    ],
+  );
+
+  useNativeLocalExportRequests({
+    designId: id,
+    isSignedIn,
+    enabled: Boolean(id && isSignedIn && designDataReady),
+    onExport: handleNativeLocalPng,
+    onError: (error) => {
+      console.error("Native export request watcher failed:", error);
+    },
+  });
+
   const handleDownloadPdf = useCallback(
     async (
       settings?: Partial<ExportSettingsValue>,
@@ -950,10 +1358,7 @@ export function useEditorExportAndHandoff({
           exportTracking,
           fallbackExportName,
           pngExportingRef,
-          renderPngBlob,
-          resolveSelectedScreensBounds,
-          resolvePngCaptureTarget,
-          releaseScreenFromExport,
+          renderPngCapture,
           setPngExporting,
           showRasterCaptureError,
           t,
@@ -965,10 +1370,7 @@ export function useEditorExportAndHandoff({
     [
       exportTracking,
       fallbackExportName,
-      renderPngBlob,
-      resolveSelectedScreensBounds,
-      resolvePngCaptureTarget,
-      releaseScreenFromExport,
+      renderPngCapture,
       t,
       triggerBlobDownload,
     ],
@@ -983,6 +1385,7 @@ export function useEditorExportAndHandoff({
         exportTracking,
         fallbackExportName,
         overviewScreens,
+        leaseHydratedSource,
         prepareScreenForExport: markScreenForExport,
         resolveSnapshotExportSource,
         releaseScreenFromExport,
@@ -998,7 +1401,9 @@ export function useEditorExportAndHandoff({
       exportCanvasFrameGeometryById,
       exportTracking,
       fallbackExportName,
+      pngExportingRef,
       overviewScreens,
+      leaseHydratedSource,
       markScreenForExport,
       resolveSnapshotExportSource,
       releaseScreenFromExport,
@@ -1192,10 +1597,17 @@ export function useEditorExportAndHandoff({
           : exportScreenId;
       return runDownloadSvg(
         {
+          activeCanvasSourceType,
           activePreviewFrameId,
           design,
+          requireContentSizeReport: viewMode === "overview",
           exportTracking,
+          exportScreenId,
+          exportScreenSourceType: exportScreen?.sourceType,
           fallbackExportName,
+          pngExportingRef,
+          prepareScreenForExport: markScreenForExport,
+          releaseScreenFromExport,
           selectedElement,
           setSvgExporting,
           t,
@@ -1206,12 +1618,16 @@ export function useEditorExportAndHandoff({
     },
     [
       activeBreakpointWidthState,
+      activeCanvasSourceType,
       activeOverviewScreenId,
       design?.title,
       exportTracking,
       fallbackExportName,
+      pngExportingRef,
       overviewScreens,
       overviewSelectedScreenIds,
+      markScreenForExport,
+      releaseScreenFromExport,
       selectedElement,
       t,
       triggerBlobDownload,
@@ -1254,6 +1670,7 @@ export function useEditorExportAndHandoff({
   return {
     pendingAgentHandoffBusy,
     pendingVisualEditPublicationQueueRef,
+    pendingVisualEditClearFenceRef,
     overviewSelectAllRequest,
     pngExporting,
     exportPreviewScreenId,
@@ -1261,20 +1678,25 @@ export function useEditorExportAndHandoff({
     figmaSvgExporting,
     codingHandoffResult,
     codingHandoffError,
+    clearCodingHandoffError,
     codingHandoffLoading,
     layersPanelRef,
     handleSelectAllFrames,
     handleShowLayersPanel,
     handleFindLayers,
+    handleBeginLayerRename,
     getCodingHandoffClipboardText,
     handleCopyCodingHandoff,
     handleSendCodingHandoff,
     showPendingVisualStyleApply,
-    pendingVisualStylePrompt,
+    pendingApplyPrompt,
+    pendingApplyRecords: localApplyHandoff.records,
+    pendingApplyEditCount,
     visualEditPromptResult,
     handleApplyPendingVisualStylesWithAgent,
     handleCopyPendingVisualStylePrompt,
     handleDownloadHtml,
+    ...hubspotHtmlExport,
     handleDownloadZip,
     handleDownloadPng,
     handleDownloadAllScreensPdf,
@@ -1290,3 +1712,10 @@ export function useEditorExportAndHandoff({
 export type EditorExportAndHandoff = ReturnType<
   typeof useEditorExportAndHandoff
 >;
+
+/**
+ * A full-app design's screens are a Builder branch container: its source is
+ * changed by Builder, not by Design's localhost source tools.
+ * Say so in the handoff itself, so applying never depends on the agent
+ * inferring it from the prompt's localhost-oriented steps.
+ */

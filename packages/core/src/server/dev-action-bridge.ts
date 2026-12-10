@@ -10,15 +10,6 @@
  * running, forward the call to it over loopback instead: the server already
  * holds the connection and the action registry, so the CLI never needs its
  * own.
- *
- * Protocol: the dev server writes `<appRoot>/.agent-native/dev-server.json`
- * (mode 0600) while listening, and the CLI reads it before touching the
- * database. The two sides only proceed when the file's `databaseKey` (a hash
- * of the resolved `DATABASE_URL`) matches the CLI's own — a stale file from a
- * different app/database in the same directory must never be trusted. The
- * bearer token in that file is also kept in the server's own process memory
- * (never persisted anywhere else) and compared with a timing-safe check on
- * every request.
  */
 
 import crypto from "node:crypto";
@@ -29,19 +20,32 @@ import { defineEventHandler, getHeader, readBody, setResponseStatus } from "h3";
 import type { H3Event } from "h3";
 
 import { actionCallEmitsChange } from "../action-call-classification.js";
-import type { ActionRunContext } from "../action.js";
+import {
+  actionCallIntent,
+  preparedCallArguments,
+  preparedCallNeedsApproval,
+  recordInvalidActionCall,
+} from "../action.js";
+import type { ActionRunContext, PreparedActionCall } from "../action.js";
 import type { ActionEntry } from "../agent/production-agent.js";
 import { getAppConfig } from "../app-config/index.js";
+import { runApprovedCliAction } from "../cli/action-approval.js";
 import { getRuntimeDatabaseUrl } from "../db/client.js";
-import { resolveDevUserEmail } from "../scripts/dev-session.js";
+import {
+  type DevOrgChoice,
+  resolveDevOrgScope,
+  resolveDevUserEmail,
+} from "../scripts/dev-session.js";
 import { notifyActionChange } from "./action-change.js";
 import { resolveDeployEnvironment } from "./deploy-environment.js";
 import {
-  DEV_ACTION_DISCOVERY_PATH,
   type DevActionDiscovery,
+  devActionDiscoveryFilePath,
+  LEGACY_DEV_ACTION_DISCOVERY_PATH,
   readDevActionDiscoveryFile,
 } from "./dev-action-discovery.js";
 import { getH3App } from "./framework-request-handler.js";
+import { isLoopbackPeerRequest } from "./loopback.js";
 import {
   getRequestOrgId,
   getRequestUserEmail,
@@ -55,8 +59,41 @@ export const DEV_DB_MIGRATE_ROUTE = "/_agent-native/dev/db-migrate";
 export const DEV_ACTION_TOKEN_HEADER = "x-agent-native-dev-token";
 export const DEV_ACTION_USER_HEADER = "x-agent-native-dev-user";
 export const DEV_ACTION_ORG_HEADER = "x-agent-native-dev-org";
+/** "personal" when the CLI caller acts in no org; see AGENT_ORG_SCOPE_ENV. */
+export const DEV_ACTION_ORG_SCOPE_HEADER = "x-agent-native-dev-org-scope";
 
-export { readDevActionDiscoveryFile } from "./dev-action-discovery.js";
+export {
+  devActionDiscoveryFilePath,
+  readDevActionDiscoveryFile,
+} from "./dev-action-discovery.js";
+
+function devOrgChoiceFromHeaders(event: H3Event): DevOrgChoice {
+  return {
+    orgId: getHeader(event, DEV_ACTION_ORG_HEADER) || undefined,
+    personal: getHeader(event, DEV_ACTION_ORG_SCOPE_HEADER) === "personal",
+  };
+}
+
+/**
+ * The caller's org scope, or the route's usual error response when the org
+ * lookup fails, so the CLI shows the database's message.
+ */
+async function resolveDevOrgScopeForRoute(
+  event: H3Event,
+  userEmail: string | undefined,
+): Promise<
+  { orgId?: string; orgScope?: "personal" } | { ok: false; error: string }
+> {
+  try {
+    return await resolveDevOrgScope(userEmail, devOrgChoiceFromHeaders(event));
+  } catch (error) {
+    setResponseStatus(event, 500);
+    return {
+      ok: false,
+      error: error instanceof Error ? error.message : String(error),
+    };
+  }
+}
 
 export function hashDatabaseKey(databaseUrl: string): string {
   return crypto.createHash("sha256").update(databaseUrl).digest("hex");
@@ -173,6 +210,12 @@ function resolveExpectedDevActionToken(): string | undefined {
   );
 }
 
+/**
+ * Records this dev server for the CLI at `devActionDiscoveryFilePath`, never
+ * inside a directory the dev server serves. The CLI forwards only when the
+ * file's `databaseKey` matches its own database, and the bearer token is
+ * checked against this process's memory with a timing-safe compare.
+ */
 export function writeDevActionDiscoveryFile(
   appRoot: string,
   origin: string,
@@ -180,7 +223,8 @@ export function writeDevActionDiscoveryFile(
 ): void {
   const token = crypto.randomBytes(32).toString("hex");
   devBridgeProcess.__agentNativeDevActionToken = token;
-  const filePath = path.join(appRoot, DEV_ACTION_DISCOVERY_PATH);
+  removeLegacyDevActionDiscoveryFile(appRoot);
+  const filePath = devActionDiscoveryFilePath(appRoot);
   const discovery: DevActionDiscovery = {
     origin,
     pid: process.pid,
@@ -188,8 +232,9 @@ export function writeDevActionDiscoveryFile(
     databaseKey,
   };
   try {
-    fs.mkdirSync(path.dirname(filePath), { recursive: true });
+    fs.mkdirSync(path.dirname(filePath), { recursive: true, mode: 0o700 });
     fs.writeFileSync(filePath, JSON.stringify(discovery), { mode: 0o600 });
+    fs.chmodSync(filePath, 0o600);
   } catch (error) {
     console.warn(
       "[agent-native] could not write dev action discovery file:",
@@ -204,12 +249,25 @@ export function writeDevActionDiscoveryFile(
   }
 }
 
+function removeLegacyDevActionDiscoveryFile(appRoot: string): void {
+  try {
+    fs.unlinkSync(path.join(appRoot, LEGACY_DEV_ACTION_DISCOVERY_PATH));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
+      console.warn(
+        "[agent-native] could not remove the legacy dev action discovery file:",
+        error,
+      );
+    }
+  }
+}
+
 export function removeDevActionDiscoveryFile(appRoot: string): void {
   devBridgeProcess.__agentNativeDevActionToken = undefined;
   const current = readDevActionDiscoveryFile(appRoot);
   if (!current || current.pid !== process.pid) return;
   try {
-    fs.unlinkSync(path.join(appRoot, DEV_ACTION_DISCOVERY_PATH));
+    fs.unlinkSync(devActionDiscoveryFilePath(appRoot));
   } catch (error) {
     if ((error as NodeJS.ErrnoException)?.code !== "ENOENT") {
       console.warn(
@@ -230,15 +288,59 @@ export interface MountDevActionForwardRouteOptions {
   appId?: string;
 }
 
+// How long a refused call waits for its prompted retry.
+const REVIEWED_CALL_TTL_MS = 10 * 60_000;
+
 export function mountDevActionForwardRoute(
   nitroApp: any,
   actions: Record<string, ActionEntry>,
   options?: MountDevActionForwardRouteOptions,
 ): void {
+  // The calls each refusal showed, so a prompted retry runs what the person
+  // reviewed, defaults included, instead of preparing it again. The hash is
+  // taken after defaults, so calls under one key are identical: concurrent
+  // refusals of the same call queue there, and each retry takes one.
+  const reviewedCalls = new Map<
+    string,
+    { entry: ActionEntry; prepared: PreparedActionCall; expires: number }[]
+  >();
+  const reviewedCallKey = (
+    name: string,
+    ctx: ActionRunContext,
+    argumentsHash: string,
+  ) => JSON.stringify([name, ctx.userEmail, ctx.orgId ?? null, argumentsHash]);
+  const liveReviewedCalls = (key: string, now: number) => {
+    const live = (reviewedCalls.get(key) ?? []).filter(
+      (reviewed) => reviewed.expires > now,
+    );
+    if (live.length > 0) reviewedCalls.set(key, live);
+    else reviewedCalls.delete(key);
+    return live;
+  };
+  // A reloaded action prepares its call again.
+  const takeReviewedCall = (key: string, entry: ActionEntry) => {
+    const live = liveReviewedCalls(key, Date.now());
+    const reviewed = live.shift();
+    if (live.length === 0) reviewedCalls.delete(key);
+    return reviewed?.entry === entry ? reviewed.prepared : undefined;
+  };
+  const rememberReviewedCall = (
+    key: string,
+    entry: ActionEntry,
+    prepared: PreparedActionCall,
+  ) => {
+    const now = Date.now();
+    for (const stale of [...reviewedCalls.keys()]) {
+      liveReviewedCalls(stale, now);
+    }
+    reviewedCalls.set(key, [
+      ...(reviewedCalls.get(key) ?? []),
+      { entry, prepared, expires: now + REVIEWED_CALL_TTL_MS },
+    ]);
+  };
   getH3App(nitroApp).use(
     DEV_ACTION_ROUTE,
     defineEventHandler(async (event: H3Event) => {
-      const { isLoopbackRequest } = await import("./auth.js");
       // No discovery token is ever generated outside a local dev server, so
       // this also fails closed in practice without the explicit check —
       // it's kept explicit so a production deploy never even compares tokens.
@@ -246,7 +348,7 @@ export function mountDevActionForwardRoute(
         setResponseStatus(event, 401);
         return { ok: false, error: "Not available outside local development." };
       }
-      if (!isLoopbackRequest(event)) {
+      if (!isLoopbackPeerRequest(event)) {
         setResponseStatus(event, 401);
         return {
           ok: false,
@@ -272,6 +374,9 @@ export function mountDevActionForwardRoute(
       const body = (await readBody(event).catch(() => null)) as {
         name?: unknown;
         input?: unknown;
+        approved?: unknown;
+        approvalSource?: unknown;
+        approvalArgumentsHash?: unknown;
       } | null;
       const name = body?.name;
       if (typeof name !== "string") {
@@ -297,11 +402,12 @@ export function mountDevActionForwardRoute(
       const userEmail =
         getHeader(event, DEV_ACTION_USER_HEADER) ||
         (await resolveDevUserEmail());
-      const orgId = getHeader(event, DEV_ACTION_ORG_HEADER) || undefined;
+      const orgScope = await resolveDevOrgScopeForRoute(event, userEmail);
+      if ("error" in orgScope) return orgScope;
 
       const context = {
         userEmail,
-        orgId,
+        ...orgScope,
         requestOrigin: getForwardedRequestOrigin(event),
       };
       return runWithRequestContext(context, async () => {
@@ -313,7 +419,62 @@ export function mountDevActionForwardRoute(
             caller: "cli",
             actionName: name,
           };
-          const result = await entry.run(params, ctx);
+          // A yes at the prompt answers one refusal, so it runs the call that
+          // refusal showed, once.
+          const promptApproval =
+            body?.approved === true && body.approvalSource === "prompt";
+          const approvalHash = body?.approvalArgumentsHash;
+          const reviewed =
+            promptApproval && typeof approvalHash === "string"
+              ? takeReviewedCall(
+                  reviewedCallKey(name, ctx, approvalHash),
+                  entry,
+                )
+              : undefined;
+          if (promptApproval && !reviewed) {
+            setResponseStatus(event, 409);
+            return {
+              ok: false,
+              errorCode: "approval_expired",
+              error: `Action "${name}" has no pending confirmation for this call. A confirmation runs once, and expires after 10 minutes or a dev server restart. Run the command again to review it.`,
+            };
+          }
+          const prepared = reviewed ?? (await actionCallIntent(entry, params));
+          if (!prepared.valid) {
+            await recordInvalidActionCall(entry, params, ctx, prepared.error);
+            throw prepared.error;
+          }
+          const needsApproval = await preparedCallNeedsApproval(
+            entry,
+            prepared,
+            ctx,
+          );
+          if (needsApproval && body?.approved !== true) {
+            rememberReviewedCall(
+              reviewedCallKey(name, ctx, prepared.argumentsHash),
+              entry,
+              prepared,
+            );
+            setResponseStatus(event, 409);
+            return {
+              ok: false,
+              errorCode: "approval_required",
+              error: `Action "${name}" requires human approval. Ask the person, then rerun with --approved.`,
+              arguments: preparedCallArguments(prepared),
+              argumentsHash: prepared.argumentsHash,
+            };
+          }
+          const approval = needsApproval
+            ? promptApproval
+              ? "prompt"
+              : "flag"
+            : undefined;
+          const result = await runApprovedCliAction(
+            entry,
+            prepared,
+            ctx,
+            approval,
+          );
           if (actionCallEmitsChange(entry, params, false)) {
             await notifyActionChange({ actionName: name }).catch(() => {});
           }
@@ -335,12 +496,11 @@ export function mountDevActionForwardRoute(
 async function rejectNonDevRequest(
   event: H3Event,
 ): Promise<{ ok: false; error: string } | null> {
-  const { isLoopbackRequest } = await import("./auth.js");
   if (resolveDeployEnvironment() === "production") {
     setResponseStatus(event, 401);
     return { ok: false, error: "Not available outside local development." };
   }
-  if (!isLoopbackRequest(event)) {
+  if (!isLoopbackPeerRequest(event)) {
     setResponseStatus(event, 401);
     return {
       ok: false,
@@ -385,9 +545,11 @@ export function mountDevDbQueryForwardRoute(nitroApp: any): void {
       const userEmail =
         getHeader(event, DEV_ACTION_USER_HEADER) ||
         (await resolveDevUserEmail());
-      const orgId = getHeader(event, DEV_ACTION_ORG_HEADER) || undefined;
+      const orgScope = await resolveDevOrgScopeForRoute(event, userEmail);
+      if ("error" in orgScope) return orgScope;
 
-      return runWithRequestContext({ userEmail, orgId }, async () => {
+      const context = { ...(userEmail ? { userEmail } : {}), ...orgScope };
+      return runWithRequestContext(context, async () => {
         try {
           const { runDbQuery } = await import("../scripts/db/query.js");
           const databaseUrl = getRuntimeDatabaseUrl("pglite:./data/pglite");

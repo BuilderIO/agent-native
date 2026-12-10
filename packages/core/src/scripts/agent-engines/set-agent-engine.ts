@@ -8,6 +8,11 @@ import {
   normalizeAgentAppModelDefaultAppId,
   readAgentAppModelDefaultSettings,
 } from "../../agent/app-model-defaults.js";
+import {
+  assertBuilderModelsSelectable,
+  BuilderModelNotSelectableError,
+  ensureBuilderModelKnown,
+} from "../../agent/builder-gateway-models.js";
 import { CHATGPT_SUBSCRIPTION_ENGINE_NAME } from "../../agent/chatgpt-subscription-contract.js";
 import {
   recordDefaultAgentEngineRefusal,
@@ -36,6 +41,7 @@ import {
 } from "../../agent/engine/index.js";
 import type { ActionTool } from "../../agent/types.js";
 import { getAppConfig } from "../../app-config/index.js";
+import { auditAttribution } from "../../audit/attribution.js";
 import { CHATGPT_SUBSCRIPTION_LAB } from "../../labs/core-labs.js";
 import { getUserLabEnabled } from "../../labs/store.js";
 import { defaultModelMessagesForUser } from "../../localization/default-model-messages.js";
@@ -293,12 +299,26 @@ export async function selectDefaultAgentEngine(
       };
     }
   }
+  if (engineName === "builder" && requestedModel) {
+    await ensureBuilderModelKnown(requestedModel);
+  }
   const acceptsCustomModels = await resolveEngineAcceptsCustomModels(entry);
   const preserveCustomModels = await resolveEnginePreservesCustomModels(entry);
   const resolvedModel = normalizeModelForEngine(entry, requestedModel, {
     acceptsCustomModels,
     preserveCustomModels,
   });
+  if (engineName === "builder") {
+    try {
+      await assertBuilderModelsSelectable([resolvedModel]);
+    } catch (error) {
+      if (!(error instanceof BuilderModelNotSelectableError)) throw error;
+      return {
+        status: error.statusCode === 503 ? "unavailable" : "invalid",
+        message: error.message,
+      };
+    }
+  }
 
   const config = getAppConfig();
   const appIdInput =
@@ -338,10 +358,7 @@ export async function run(
     { ...args, appId: context?.appId ?? args.appId },
     {
       actionName: context?.actionName ?? "manage-agent-engine",
-      caller: context?.caller,
-      threadId: context?.threadId,
-      turnId: context?.turnId,
-      runId: context?.runId,
+      attribution: auditAttribution(context),
     },
   );
 

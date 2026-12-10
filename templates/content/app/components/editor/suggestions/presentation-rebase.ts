@@ -1,7 +1,16 @@
 import type { ResourceSuggestion } from "@agent-native/core/review";
 import { canonicalizeNfm } from "@shared/nfm";
-import { markdownSuggestionOperations } from "@shared/suggestion-diff";
-import { SuggestionFormattingMappingError } from "@shared/suggestion-formatting";
+import { operationOnText } from "@shared/suggestion-apply";
+import {
+  joinRewrittenParagraphs,
+  listNumberDifferences,
+  markdownSuggestionOperations,
+  type MarkdownSuggestionOperation,
+} from "@shared/suggestion-diff";
+import {
+  SuggestionFormattingMappingError,
+  suggestionSourceAlignment,
+} from "@shared/suggestion-formatting";
 import {
   resolveMarkdownSuggestionRange,
   resolveOutsideChange,
@@ -75,6 +84,18 @@ function intersects(left: Range, right: Range) {
     : left.from < right.to && left.to > right.from;
 }
 
+// An edit that only touches another, even an insertion at another insertion's
+// offset, still has one place beside it.
+function overlaps(left: Range, right: Range) {
+  return left.from < right.to && left.to > right.from;
+}
+
+// Acceptance holds every accepted range fixed and places a pending edit in the
+// first stretch of text between them that contains it.
+function placedAfter(change: Range, target: Range) {
+  return change.to <= target.from && change.from < target.to;
+}
+
 function reconstruct(before: string, changes: Change[]) {
   let cursor = 0;
   let result = "";
@@ -113,9 +134,44 @@ function verifiedTransition(transition: SuggestionPresentationTransition) {
   );
 }
 
+// Saved operations keep their identity across renders, and each one diffs a
+// full Page, so a Page with many suggestions reuses the result.
+const presentationOperationsBySaved = new WeakMap<
+  object,
+  ReturnType<typeof computeSuggestionPresentationOperations>
+>();
+
+function suggestionPresentationOperations(operation: MarkdownOperation) {
+  const cached = presentationOperationsBySaved.get(operation);
+  if (cached !== undefined) return cached;
+  const computed = computeSuggestionPresentationOperations(operation);
+  presentationOperationsBySaved.set(operation, computed);
+  return computed;
+}
+
+/** A saved operation cut down to the words each of its changes touches. */
 export function preciseSuggestionPresentationOperations(
   operation: MarkdownOperation,
 ) {
+  const computed = suggestionPresentationOperations(operation);
+  return computed ? computed.precise : null;
+}
+
+/**
+ * The changes to draw for a saved operation: its precise changes, with each
+ * paragraph they mostly rewrite drawn as one. Storing joins such a paragraph,
+ * so drawing it split would show word pieces after all. Rebasing keeps the
+ * precise changes: a joined change also covers the words it keeps, so another
+ * edit to those words would seem to collide with it.
+ */
+export function drawnSuggestionPresentationOperations(
+  operation: MarkdownOperation,
+) {
+  const computed = suggestionPresentationOperations(operation);
+  return computed ? computed.drawn : null;
+}
+
+function computeSuggestionPresentationOperations(operation: MarkdownOperation) {
   const identity = operation as MarkdownOperation & {
     targetId?: unknown;
     kind?: unknown;
@@ -139,33 +195,41 @@ export function preciseSuggestionPresentationOperations(
   )
     return null;
   try {
-    const precise = markdownSuggestionOperations(
+    const siblings =
+      (operation.anchor as { siblingRanges?: Range[] }).siblingRanges ?? [];
+    const spans = (pieces: MarkdownSuggestionOperation[]) => {
+      const changes = pieces.map((span) => ({
+        from: span.anchor.from,
+        to: span.anchor.to,
+        beforeText: span.before.changedText,
+        afterText: span.after.changedText,
+      }));
+      if (
+        pieces.length === 0 ||
+        changes.some(
+          (span) =>
+            span.from < checked.range.from || span.to > checked.range.to,
+        ) ||
+        reconstruct(checked.before.markdown, changes) !== checked.after.markdown
+      )
+        return null;
+      return pieces.map((span) => ({
+        ...span,
+        anchor: {
+          ...span.anchor,
+          siblingRanges: [...(span.anchor.siblingRanges ?? []), ...siblings],
+        },
+      }));
+    };
+    const pieces = markdownSuggestionOperations(
       checked.before.markdown,
       checked.after.markdown,
     );
-    const changes = precise.map((span) => ({
-      from: span.anchor.from,
-      to: span.anchor.to,
-      beforeText: span.before.changedText,
-      afterText: span.after.changedText,
-    }));
-    if (
-      precise.length === 0 ||
-      changes.some(
-        (span) => span.from < checked.range.from || span.to > checked.range.to,
-      ) ||
-      reconstruct(checked.before.markdown, changes) !== checked.after.markdown
-    )
-      return null;
-    const siblings =
-      (operation.anchor as { siblingRanges?: Range[] }).siblingRanges ?? [];
-    return precise.map((span) => ({
-      ...span,
-      anchor: {
-        ...span.anchor,
-        siblingRanges: [...(span.anchor.siblingRanges ?? []), ...siblings],
-      },
-    }));
+    const precise = spans(pieces);
+    if (!precise) return null;
+    const joined = joinRewrittenParagraphs(checked.before.markdown, pieces);
+    const drawn = joined === pieces ? precise : spans(joined);
+    return { precise, drawn: drawn ?? precise };
   } catch (error) {
     if (!(error instanceof SuggestionFormattingMappingError)) throw error;
     return null;
@@ -217,6 +281,126 @@ export function createObservedSuggestionPresentationTransition(
   return verifiedTransition(transition) ? transition : null;
 }
 
+// A draft's operations address the stored Page, but the editor shows them on
+// the Page's canonical form, which can differ, as a pipe table does.
+export function createDraftSuggestionPresentationTransition(
+  drafts: Array<Pick<ResourceSuggestion, "operations">>,
+  draftMarkdown: string,
+): SuggestionPresentationTransition | null {
+  const operations = drafts.flatMap((draft) => draft.operations);
+  const base =
+    operations[0] && checkedOperation(operations[0])?.before.markdown;
+  const alignment = base === undefined ? null : suggestionSourceAlignment(base);
+  if (!alignment) return null;
+  const changes: Change[] = [];
+  for (const operation of operations) {
+    const checked = checkedOperation(operation);
+    if (!checked || checked.before.markdown !== base) return null;
+    const from = alignment.map(checked.range.from, "stored");
+    const to = alignment.map(checked.range.to, "stored");
+    if (from === null || to === null) return null;
+    changes.push({
+      from,
+      to,
+      beforeText: alignment.canonical.slice(from, to),
+      afterText: checked.after.changedText,
+    });
+  }
+  changes.sort((left, right) => left.from - right.from || left.to - right.to);
+  const numbered = withListNumberChanges(
+    alignment.canonical,
+    changes,
+    draftMarkdown,
+  );
+  if (!numbered) return null;
+  const transition = {
+    before: alignment.canonical,
+    after: draftMarkdown,
+    changes: numbered,
+  };
+  return verifiedTransition(transition) ? transition : null;
+}
+
+function itemAt<T>(items: readonly T[], index: number): T | undefined {
+  return items[index];
+}
+
+function withListNumberChanges(
+  before: string,
+  changes: Change[],
+  after: string,
+): Change[] | null {
+  const edits = joinedChanges(before, changes);
+  if (!edits) return null;
+  const proposed = reconstruct(before, edits);
+  if (proposed === null) return null;
+  if (proposed === after) return edits;
+  const numbers = listNumberDifferences(proposed, after);
+  if (!numbers) return null;
+  const numberChanges: Change[] = [];
+  const numbersInsideEdits = new Map<
+    Change,
+    Array<{ from: number; to: number; number: string }>
+  >();
+  let index = 0;
+  let delta = 0;
+  for (const number of numbers) {
+    for (; index < edits.length; index += 1) {
+      const passed = itemAt(edits, index);
+      if (
+        !passed ||
+        passed.from + delta + passed.afterText.length > number.from
+      )
+        break;
+      delta += passed.afterText.length - (passed.to - passed.from);
+    }
+    const edit = itemAt(edits, index);
+    if (edit && edit.from + delta < number.to) {
+      const offset = number.from - edit.from - delta;
+      const end = offset + number.to - number.from;
+      if (offset < 0 || end > edit.afterText.length) return null;
+      const inside = numbersInsideEdits.get(edit) ?? [];
+      inside.push({ from: offset, to: end, number: number.number });
+      numbersInsideEdits.set(edit, inside);
+      continue;
+    }
+    const from = number.from - delta;
+    const to = number.to - delta;
+    numberChanges.push({
+      from,
+      to,
+      beforeText: before.slice(from, to),
+      afterText: number.number,
+    });
+  }
+  for (const [edit, inside] of numbersInsideEdits)
+    for (const number of inside.reverse())
+      edit.afterText =
+        edit.afterText.slice(0, number.from) +
+        number.number +
+        edit.afterText.slice(number.to);
+  return joinedChanges(before, [...edits, ...numberChanges]);
+}
+
+function joinedChanges(before: string, changes: Change[]): Change[] | null {
+  const merged: Change[] = [];
+  for (const change of [...changes].sort(
+    (left, right) => left.from - right.from || left.to - right.to,
+  )) {
+    const previous = merged.length > 0 ? merged[merged.length - 1] : null;
+    if (!previous || !intersects(previous, change)) {
+      merged.push({ ...change });
+      continue;
+    }
+    if (change.from < previous.to) return null;
+    previous.afterText +=
+      before.slice(previous.to, change.from) + change.afterText;
+    previous.to = change.to;
+    previous.beforeText = before.slice(previous.from, previous.to);
+  }
+  return merged;
+}
+
 function dependentOperation(
   operation: MarkdownOperation,
   transition: SuggestionPresentationTransition,
@@ -226,7 +410,7 @@ function dependentOperation(
   if (
     !checked ||
     checked.before.markdown !== transition.before ||
-    transition.changes.some((change) => intersects(checked.range, change))
+    transition.changes.some((change) => overlaps(checked.range, change))
   )
     return null;
   return checked;
@@ -339,9 +523,78 @@ export function retainCommittedSuggestionPresentationTransitions(
   return next;
 }
 
+function placesOnResult(
+  operation: MarkdownOperation,
+  transition: SuggestionPresentationTransition,
+) {
+  const precise = dependentPresentationOperations(operation, transition);
+  return (
+    precise !== null &&
+    precise.every(
+      (span) =>
+        resolveSuggestionPresentationRange(
+          transition.after,
+          span,
+          transition,
+        ) !== null,
+    )
+  );
+}
+
+// A piece can depend on several accepted edits at once, such as the rest of its
+// own edit and a neighboring one. None of them alone explains the Page then, but
+// together they can. Records that only repeat one another add no proof.
+function jointTransition(
+  operation: MarkdownOperation,
+  transitions: SuggestionPresentationTransition[],
+) {
+  const [first = null, ...rest] = transitions;
+  if (!first || rest.length === 0) return null;
+  const joint = rest.reduce<SuggestionPresentationTransition | null>(
+    (all, transition) => all && combinePresentationTransitions(all, transition),
+    first,
+  );
+  return joint &&
+    transitions.every(({ changes }) => joint.changes.length > changes.length) &&
+    placesOnResult(operation, joint)
+    ? joint
+    : null;
+}
+
+type SavedOperation = ResourceSuggestion["operations"][number];
+const operationsOnBasis = new WeakMap<
+  SavedOperation,
+  Map<string, SavedOperation | null>
+>();
+
+function firstOperation(suggestion: {
+  operations: SavedOperation[];
+}): SavedOperation | undefined {
+  return suggestion.operations[0];
+}
+
+function operationOnBasis(operation: SavedOperation, basis: string) {
+  let moved = operationsOnBasis.get(operation);
+  if (!moved) operationsOnBasis.set(operation, (moved = new Map()));
+  const known = moved.get(basis);
+  if (known !== undefined) return known;
+  const anchor = operation.anchor as {
+    prefix?: unknown;
+    suffix?: unknown;
+  } | null;
+  const result =
+    typeof anchor?.prefix === "string" && typeof anchor.suffix === "string"
+      ? operationOnText(operation, basis)
+      : null;
+  moved.set(basis, result);
+  return result;
+}
+
 export function hydrateSuggestionPresentationTransitions(
   current: SuggestionPresentationTransitions,
-  suggestions: PendingSuggestion[],
+  suggestions: Array<
+    PendingSuggestion & { proposalId?: ResourceSuggestion["proposalId"] }
+  >,
   committed: Array<
     Pick<ResourceSuggestion, "status" | "operations"> & {
       proposalId?: ResourceSuggestion["proposalId"];
@@ -357,28 +610,46 @@ export function hydrateSuggestionPresentationTransitions(
       !retained.has(suggestionPresentationTransitionKey(suggestion)),
   );
   if (missing.length === 0) return retained;
-  const bases = new Set(
-    missing.map(
-      (suggestion) =>
-        checkedOperation(suggestion.operations[0]!)?.before.markdown,
-    ),
-  );
-  const groups = new Map<string, typeof committed>();
-  committed.forEach((suggestion, index) => {
-    const operation = suggestion.operations[0];
+  const bases = new Set<string>();
+  const proposalBases = new Map<string, Set<string>>();
+  for (const suggestion of missing) {
+    const [operation] = suggestion.operations;
     const basis = operation && checkedOperation(operation)?.before.markdown;
-    if (
-      suggestion.status !== "accepted" ||
-      basis === undefined ||
-      !bases.has(basis)
-    )
-      return;
-    const key = suggestion.proposalId
-      ? JSON.stringify([suggestion.proposalId, basis])
-      : `record:${index}`;
+    if (basis === undefined) continue;
+    bases.add(basis);
+    if (!suggestion.proposalId) continue;
+    const known = proposalBases.get(suggestion.proposalId) ?? new Set();
+    proposalBases.set(suggestion.proposalId, known.add(basis));
+  }
+  const groups = new Map<string, typeof committed>();
+  const group = (key: string, member: (typeof committed)[number]) => {
     const members = groups.get(key) ?? [];
-    members.push(suggestion);
+    members.push(member);
     groups.set(key, members);
+  };
+  committed.forEach((suggestion, index) => {
+    const operation = firstOperation(suggestion);
+    if (!operation || suggestion.status !== "accepted") return;
+    const basis = checkedOperation(operation)?.before.markdown;
+    if (basis === undefined) return;
+    if (bases.has(basis))
+      group(
+        suggestion.proposalId
+          ? JSON.stringify([suggestion.proposalId, basis])
+          : `record:${index}`,
+        suggestion,
+      );
+    const late = suggestion.proposalId
+      ? proposalBases.get(suggestion.proposalId)
+      : undefined;
+    for (const onto of late ?? []) {
+      const moved = onto === basis ? null : operationOnBasis(operation, onto);
+      if (moved)
+        group(JSON.stringify([suggestion.proposalId, onto]), {
+          ...suggestion,
+          operations: [moved],
+        });
+    }
   });
   const candidates = [...groups.values()]
     .map(createCommittedSuggestionPresentationTransition)
@@ -390,22 +661,13 @@ export function hydrateSuggestionPresentationTransitions(
   let next: Map<string, SuggestionPresentationTransition> | undefined;
   for (const suggestion of missing) {
     const operation = suggestion.operations[0]!;
-    const matching = candidates.filter((transition) => {
-      const precise = dependentPresentationOperations(operation, transition);
-      return (
-        precise &&
-        precise.every(
-          (span) =>
-            resolveSuggestionPresentationRange(
-              transition.after,
-              span,
-              transition,
-            ) !== null,
-        )
-      );
-    });
-    if (matching.length !== 1) continue;
-    const transition = matching[0]!;
+    const matching = candidates.filter((transition) =>
+      placesOnResult(operation, transition),
+    );
+    const [only, ...others] = matching;
+    const transition =
+      others.length === 0 ? only : jointTransition(operation, matching);
+    if (!transition) continue;
     const precise = dependentPresentationOperations(operation, transition)!;
     if (
       canonical !== canonicalizeNfm(transition.before) &&
@@ -463,7 +725,7 @@ export function resolveSuggestionPresentationRange(
     .sort((left, right) => left.from - right.from || left.to - right.to);
   const union: Range[] = [];
   for (const sibling of siblings) {
-    if (intersects(checked.range, sibling)) return null;
+    if (overlaps(checked.range, sibling)) return null;
     const previous = union[union.length - 1];
     if (previous && sibling.from <= previous.to)
       previous.to = Math.max(previous.to, sibling.to);
@@ -475,7 +737,7 @@ export function resolveSuggestionPresentationRange(
   });
   // Masked context must agree with the exact committed edits and unchanged target.
   const shift = transition.changes
-    .filter((change) => change.to <= checked.range.from)
+    .filter((change) => placedAfter(change, checked.range))
     .reduce(
       (delta, change) =>
         delta + change.afterText.length - change.beforeText.length,
@@ -534,4 +796,33 @@ export function resolveSuggestionPresentationRange(
       suffix: source.slice(projectedRange.to, projectedRange.to + 32),
     },
   });
+}
+
+// Text typed at a saved suggestion's spot splits the context that places it on
+// the draft, so place it on the draft's base and carry it across the draft's
+// edits. The editor maps a highlight past text typed at its position, so a
+// saved edit stays after a draft insertion at the same offset.
+export function resolveSuggestionPresentationRangeInDraft(
+  draft: SuggestionPresentationTransition,
+  operation: MarkdownOperation,
+  transition?: SuggestionPresentationTransition,
+  observedTransition?: SuggestionPresentationTransition,
+): Range | null {
+  if (!verifiedTransition(draft)) return null;
+  const range = resolveSuggestionPresentationRange(
+    draft.before,
+    operation,
+    transition,
+    observedTransition,
+  );
+  if (!range || draft.changes.some((change) => overlaps(range, change)))
+    return null;
+  const shift = draft.changes
+    .filter((change) => change.to <= range.from)
+    .reduce(
+      (delta, change) =>
+        delta + change.afterText.length - change.beforeText.length,
+      0,
+    );
+  return { from: range.from + shift, to: range.to + shift };
 }

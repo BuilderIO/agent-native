@@ -1,8 +1,16 @@
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+
+import { sql as budgetSql, withSqlBudget } from "./sql.js";
 
 async function resetAppConfig(): Promise<void> {
   const { resetAppConfigForTests } = await import("../app-config/store.js");
@@ -15,6 +23,7 @@ describe("PGlite dev reloads", () => {
     __agentNativePgliteClientsPendingClose?: Map<string, { client: unknown }>;
     __agentNativePgliteProcessLocks?: Map<string, unknown>;
     __agentNativePgliteProcessExitCleanupRegistered?: boolean;
+    __agentNativePgliteLockProbeAnswerer?: boolean;
   };
   let dataDir = "";
 
@@ -28,6 +37,7 @@ describe("PGlite dev reloads", () => {
     delete processState.__agentNativePgliteClientsPendingClose;
     delete processState.__agentNativePgliteProcessLocks;
     delete processState.__agentNativePgliteProcessExitCleanupRegistered;
+    delete processState.__agentNativePgliteLockProbeAnswerer;
     vi.doUnmock("@electric-sql/pglite");
     vi.resetModules();
     if (dataDir) rmSync(dataDir, { recursive: true, force: true });
@@ -76,6 +86,59 @@ describe("PGlite dev reloads", () => {
 
     expect(reloaded).toBe(first);
     expect(create).toHaveBeenCalledTimes(1);
+  });
+
+  it("reclaims an own-pid lock no live thread answers for, but not one that is answered", async () => {
+    dataDir = mkdtempSync(join(tmpdir(), "agent-native-pglite-thread-lock-"));
+    const lockPath = `${dataDir}.agent-native-pglite.lock`;
+    const create = vi.fn(async () => ({ close: vi.fn(async () => {}) }));
+    vi.doMock("@electric-sql/pglite", () => ({ PGlite: { create } }));
+    const { getPgliteClient } = await import("./client.js");
+    const { BroadcastChannel } = await import("node:worker_threads");
+    const liveThread = new BroadcastChannel(
+      "agent-native-pglite-process-locks",
+    );
+    const held = new Set(["live"]);
+    const writeLock = (token: string) =>
+      writeFileSync(lockPath, JSON.stringify({ pid: process.pid, token }));
+    const readLock = () => JSON.parse(readFileSync(lockPath, "utf8"));
+    let onHeld: (held: unknown) => void = () => {};
+    liveThread.onmessage = (event) => {
+      const data = (event as { data: { probe?: string; held?: string } }).data;
+      if (data.held) onHeld(data.held);
+      if (data.probe === "taken-while-probing") {
+        writeLock("racer");
+        held.add("racer");
+      } else if (data.probe && held.has(data.probe)) {
+        liveThread.postMessage({ held: data.probe });
+      }
+    };
+    try {
+      writeLock("live");
+      await expect(getPgliteClient(`pglite:${dataDir}`)).rejects.toThrow(
+        /already owned by process/,
+      );
+      expect(readLock().token).toBe("live");
+
+      writeLock("taken-while-probing");
+      await expect(getPgliteClient(`pglite:${dataDir}`)).rejects.toThrow(
+        /already owned by process/,
+      );
+      expect(readLock().token).toBe("racer");
+
+      writeLock("dead");
+      await getPgliteClient(`pglite:${dataDir}`);
+      const reclaimed = readLock();
+      expect(reclaimed.pid).toBe(process.pid);
+      expect(reclaimed.token).toMatch(new RegExp(`^${process.pid}:`));
+
+      const answer = new Promise((resolve) => (onHeld = resolve));
+      liveThread.postMessage({ probe: "not-held" });
+      liveThread.postMessage({ probe: reclaimed.token });
+      await expect(answer).resolves.toBe(reclaimed.token);
+    } finally {
+      liveThread.close();
+    }
   });
 
   it("keeps the process lock until an interrupted PGlite client closes", async () => {
@@ -221,6 +284,183 @@ describe("PGlite dev reloads", () => {
   );
 });
 
+describe("enclosing transaction executor", () => {
+  afterEach(async () => {
+    const { closeDbExec } = await import("./client.js");
+    await closeDbExec();
+    vi.unstubAllEnvs();
+    vi.doUnmock("@neondatabase/serverless");
+    vi.doUnmock("@electric-sql/pglite");
+    await resetAppConfig();
+    vi.resetModules();
+  });
+
+  it("recognizes scoped Drizzle transaction handles but not ordinary scopes", async () => {
+    const {
+      getEnclosingTransactionDbExec,
+      getScopedDbExec,
+      markDrizzleTransactionExec,
+      withDbExec,
+    } = await import("./client.js");
+    const execute = vi.fn(async () => ({ rows: [], rowsAffected: 0 }));
+    const ordinary = { execute };
+    const transaction = markDrizzleTransactionExec({ execute });
+
+    expect(getEnclosingTransactionDbExec()).toBeUndefined();
+    await withDbExec(ordinary, async () => {
+      expect(getEnclosingTransactionDbExec()).toBeUndefined();
+      await withDbExec(transaction, async () => {
+        const enclosing = getEnclosingTransactionDbExec();
+        expect(enclosing).toBe(getScopedDbExec());
+        if (!enclosing) throw new Error("Expected a scoped transaction");
+        await enclosing.execute("SELECT 1");
+        await withDbExec(ordinary, async () => {
+          expect(getEnclosingTransactionDbExec()).toBeUndefined();
+        });
+        expect(getEnclosingTransactionDbExec()).toBe(enclosing);
+      });
+      expect(getEnclosingTransactionDbExec()).toBeUndefined();
+    });
+    expect(execute).toHaveBeenCalledWith("SELECT 1");
+    expect(getEnclosingTransactionDbExec()).toBeUndefined();
+  });
+
+  it("requires a transaction callback to scope its own handle unless explicitly opted out", async () => {
+    vi.stubEnv(
+      "DATABASE_URL",
+      "postgresql://user:pass@ep-test.us-east-1.aws.neon.tech/db",
+    );
+    vi.stubEnv("AGENT_NATIVE_WORKSPACE_APP_ID", "");
+    vi.stubEnv("NETLIFY_DATABASE_URL", "");
+    await resetAppConfig();
+    const query = vi.fn(async (_statement: string) => ({
+      rows: [],
+      rowCount: 0,
+    }));
+    const client = { query, release: vi.fn() };
+    const pool = {
+      connect: vi.fn(async () => client),
+      end: vi.fn(async () => {}),
+      on: vi.fn(),
+    };
+    const Pool = vi.fn(function MockPool() {
+      return pool;
+    });
+    vi.doMock("@neondatabase/serverless", () => ({
+      Pool,
+      neon: vi.fn(),
+      neonConfig: {},
+    }));
+
+    const {
+      getDbExec,
+      getEnclosingTransactionDbExec,
+      getScopedDbExec,
+      withDbExec,
+    } = await import("./client.js");
+    const unrelated = {
+      execute: vi.fn(async () => ({ rows: [], rowsAffected: 0 })),
+    };
+    const exec = getDbExec();
+    if (!exec.transaction) throw new Error("Expected transaction support");
+    await exec.transaction(async (tx) => {
+      expect(() => getEnclosingTransactionDbExec()).toThrow(
+        "Scope this transaction's handle with withDbExec(tx, …)",
+      );
+      expect(
+        getEnclosingTransactionDbExec({ allowUnscoped: true }),
+      ).toBeUndefined();
+      await withDbExec(unrelated, async () => {
+        expect(() => getEnclosingTransactionDbExec()).toThrow(
+          "Scope this transaction's handle with withDbExec(tx, …)",
+        );
+        expect(
+          getEnclosingTransactionDbExec({ allowUnscoped: true }),
+        ).toBeUndefined();
+      });
+      await withDbExec(tx, async () => {
+        const enclosing = getEnclosingTransactionDbExec();
+        expect(enclosing).toBe(getScopedDbExec());
+        if (!enclosing) throw new Error("Expected a scoped transaction");
+        expect(getEnclosingTransactionDbExec({ allowUnscoped: true })).toBe(
+          enclosing,
+        );
+        await enclosing.execute("SELECT 1");
+      });
+      expect(() => getEnclosingTransactionDbExec()).toThrow();
+    });
+    expect(query.mock.calls.map(([statement]) => statement)).toContain(
+      "SELECT 1",
+    );
+    expect(unrelated.execute).not.toHaveBeenCalled();
+    expect(getEnclosingTransactionDbExec()).toBeUndefined();
+  });
+
+  it("joins only the PGlite transaction for the runtime database", async () => {
+    const dataDir = mkdtempSync(
+      join(tmpdir(), "agent-native-transaction-scope-"),
+    );
+    const runtimeUrl = `pglite:${join(dataDir, "runtime")}`;
+    const otherUrl = `pglite:${join(dataDir, "other")}`;
+    vi.stubEnv("DATABASE_URL", runtimeUrl);
+    await resetAppConfig();
+    const runtimeQuery = vi.fn(async () => ({
+      rows: [{ database: "runtime" }],
+    }));
+    const otherQuery = vi.fn(async () => ({ rows: [{ database: "other" }] }));
+    const createClient = (query: typeof runtimeQuery) => ({
+      query,
+      transaction: async (run: (tx: unknown) => Promise<unknown>) =>
+        run({ query }),
+      close: vi.fn(async () => {}),
+    });
+    const runtimeClient = createClient(runtimeQuery);
+    const otherClient = createClient(otherQuery);
+    vi.doMock("@electric-sql/pglite", () => ({
+      PGlite: {
+        create: vi.fn(async (dir: string) =>
+          dir === join(dataDir, "runtime") ? runtimeClient : otherClient,
+        ),
+      },
+    }));
+    const {
+      closeDbExec,
+      createDbExec,
+      getDbExec,
+      getEnclosingTransactionDbExec,
+    } = await import("./client.js");
+    try {
+      const runtime = await createDbExec({ url: runtimeUrl });
+      const other = await createDbExec({ url: otherUrl });
+      if (!runtime.transaction || !other.transaction) {
+        throw new Error("Expected PGlite transaction support");
+      }
+
+      expect(getEnclosingTransactionDbExec()).toBeUndefined();
+      await other.transaction(async () => {
+        expect(getEnclosingTransactionDbExec()).toBeUndefined();
+        await expect(getDbExec().execute("SELECT 1")).resolves.toMatchObject({
+          rows: [{ database: "runtime" }],
+        });
+        await runtime.transaction(async () => {
+          const enclosing = getEnclosingTransactionDbExec();
+          if (!enclosing) throw new Error("Expected the runtime transaction");
+          await expect(enclosing.execute("SELECT 2")).resolves.toMatchObject({
+            rows: [{ database: "runtime" }],
+          });
+        });
+        expect(getEnclosingTransactionDbExec()).toBeUndefined();
+      });
+      expect(runtimeQuery).toHaveBeenCalledTimes(2);
+      expect(otherQuery).not.toHaveBeenCalled();
+      expect(getEnclosingTransactionDbExec()).toBeUndefined();
+    } finally {
+      await closeDbExec();
+      rmSync(dataDir, { recursive: true, force: true });
+    }
+  });
+});
+
 describe("db/client Postgres URL handling", () => {
   let originalEnv: NodeJS.ProcessEnv;
 
@@ -271,6 +511,21 @@ describe("db/client Postgres URL handling", () => {
     const { getDatabaseUrl } = await import("./client.js");
     expect(getDatabaseUrl("postgres://fallback.example/db")).toBe(
       "postgres://netlify.example/db",
+    );
+  });
+
+  it("uses only DATABASE_URL when an explicit database is required", async () => {
+    vi.stubEnv("APP_NAME", "plan");
+    vi.stubEnv("DATABASE_URL", "");
+    vi.stubEnv("PLAN_DATABASE_URL", "postgres://plan.example/db");
+    vi.stubEnv("NETLIFY_DATABASE_URL", "postgres://netlify.example/db");
+    const { getDatabaseUrl } = await import("./client.js");
+
+    expect(getDatabaseUrl("", { explicitOnly: true })).toBe("");
+
+    vi.stubEnv("DATABASE_URL", "postgres://selected.example/db");
+    expect(getDatabaseUrl("", { explicitOnly: true })).toBe(
+      "postgres://selected.example/db",
     );
   });
 
@@ -408,6 +663,27 @@ describe("db/client Postgres URL handling", () => {
     vi.stubEnv("CF_PAGES", "");
     expect(pgPoolOptions("postgres://example.test/db").max).toBe(3);
     expect(neonPoolMax()).toBe(3);
+  });
+
+  it("keeps idle Neon connections between requests on long-running servers", async () => {
+    vi.stubEnv("NETLIFY", "");
+    vi.stubEnv("NETLIFY_FUNCTION_NAME", "");
+    vi.stubEnv("VERCEL", "");
+    vi.stubEnv("AWS_LAMBDA_FUNCTION_NAME", "");
+    vi.stubEnv("LAMBDA_TASK_ROOT", "");
+    vi.stubEnv("CF_PAGES", "");
+    const { neonPoolOptions } = await import("./client.js");
+
+    expect(neonPoolOptions()).toMatchObject({
+      idleTimeoutMillis: 240_000,
+      maxLifetimeSeconds: 1800,
+    });
+    expect(neonPoolOptions()).not.toHaveProperty(
+      "idle_in_transaction_session_timeout",
+    );
+
+    vi.stubEnv("NETLIFY", "true");
+    expect(neonPoolOptions()).not.toHaveProperty("idleTimeoutMillis");
   });
 
   it("uses the runtime defaults when the database pool override is absent", async () => {
@@ -1320,6 +1596,18 @@ describe("initClient hosted-runtime local database guard", () => {
 });
 
 describe("toPostgresParams", () => {
+  it("rewrites only generated SQL fragment bind markers", async () => {
+    const { toPostgresParams } = await import("./client.js");
+    const { getSqlFragmentParameterOffsets, sql } = await import("./sql.js");
+    const fragment = sql`SELECT payload ? 'key', payload ?| ARRAY['tag'], payload ?& ARRAY['tag'] FROM records WHERE id = ${sql.value("thread-1")}`;
+
+    expect(
+      toPostgresParams(fragment.sql, getSqlFragmentParameterOffsets(fragment)),
+    ).toBe(
+      "SELECT payload ? 'key', payload ?| ARRAY['tag'], payload ?& ARRAY['tag'] FROM records WHERE id = $1",
+    );
+  });
+
   it("converts placeholders while preserving question marks inside SQL literals", async () => {
     const { toPostgresParams } = await import("./client.js");
 
@@ -1344,6 +1632,16 @@ describe("toPostgresParams", () => {
     );
   });
 
+  it("does not treat dollar delimiters inside identifiers as dollar quotes", async () => {
+    const { toPostgresParams } = await import("./client.js");
+    const { getSqlFragmentParameterOffsets, sql } = await import("./sql.js");
+    const fragment = sql`SELECT foo$bar$col FROM records WHERE id = ${sql.value("record-1")}`;
+
+    expect(
+      toPostgresParams(fragment.sql, getSqlFragmentParameterOffsets(fragment)),
+    ).toBe("SELECT foo$bar$col FROM records WHERE id = $1");
+  });
+
   it("converts placeholders after a backslash SQL string literal", async () => {
     const { toPostgresParams } = await import("./client.js");
 
@@ -1354,6 +1652,16 @@ describe("toPostgresParams", () => {
     ).toBe(
       "SELECT * FROM org_members WHERE email LIKE $1 ESCAPE '\\' AND role = $2 LIMIT $3 OFFSET $4",
     );
+  });
+
+  it("converts fragment bind markers after escaped quotes in PostgreSQL E strings", async () => {
+    const { toPostgresParams } = await import("./client.js");
+    const { getSqlFragmentParameterOffsets, sql } = await import("./sql.js");
+    const fragment = sql`SELECT E'it\'s' WHERE id = ${sql.value("member-1")}`;
+
+    expect(
+      toPostgresParams(fragment.sql, getSqlFragmentParameterOffsets(fragment)),
+    ).toBe("SELECT E'it\\'s' WHERE id = $1");
   });
 });
 
@@ -1740,6 +2048,36 @@ describe("Neon foreground statement budgets", () => {
     expect(pool.connect).toHaveBeenCalledOnce();
   });
 
+  it("applies a budgeted fragment to connection timeout and retry count", async () => {
+    vi.useFakeTimers();
+    vi.stubEnv("NETLIFY", "true");
+    const pool = {
+      connect: vi.fn(() => new Promise(() => {})),
+      end: vi.fn(async () => {}),
+      on: vi.fn(),
+    };
+    const Pool = vi.fn(function MockPool() {
+      return pool;
+    });
+    vi.doMock("@neondatabase/serverless", () => ({
+      Pool,
+      neon: vi.fn(),
+      neonConfig: {},
+    }));
+    const { createDbExec } = await import("./client.js");
+    const db = await createDbExec({
+      url: "postgresql://user:pass@ep-test.us-east-1.aws.neon.tech/db",
+    });
+    const pending = expect(
+      db.execute(
+        withSqlBudget(budgetSql`SELECT 1`, { timeoutMs: 25, maxAttempts: 1 }),
+      ),
+    ).rejects.toThrow("DB connect timed out after 25ms");
+    await vi.advanceTimersByTimeAsync(25);
+    await pending;
+    expect(pool.connect).toHaveBeenCalledOnce();
+  });
+
   it("sets and resets a server-side timeout for an explicitly budgeted query", async () => {
     vi.useFakeTimers();
     vi.stubEnv("NETLIFY", "true");
@@ -1954,6 +2292,9 @@ describe("Neon foreground statement budgets", () => {
       if (sql.includes(";") && args !== undefined) {
         throw new Error("multi-command queries require the simple protocol");
       }
+      if (sql.includes("current_setting")) {
+        return { rows: [{ previous: "0", previous_ms: "0" }], rowCount: 1 };
+      }
       return sql === "SELECT 1"
         ? { rows: [{ value: 1 }], rowCount: 1 }
         : { rows: [], rowCount: 0 };
@@ -1991,11 +2332,18 @@ describe("Neon foreground statement budgets", () => {
       ),
     ).resolves.toEqual({ rows: [{ value: 1 }], rowsAffected: 1 });
 
-    expect(query.mock.calls.map(([sql]) => sql)).toEqual([
-      "BEGIN; SET LOCAL idle_in_transaction_session_timeout = 30000",
-      "SET LOCAL statement_timeout = 900",
-      "SELECT 1",
-      "COMMIT",
+    expect(query.mock.calls.map(([sql, args]) => [sql, args])).toEqual([
+      [
+        "BEGIN; SET LOCAL idle_in_transaction_session_timeout = 30000",
+        undefined,
+      ],
+      [
+        expect.stringContaining("current_setting('statement_timeout')"),
+        [900, "900ms"],
+      ],
+      ["SELECT 1", []],
+      ["SELECT set_config('statement_timeout', $1, true)", ["0"]],
+      ["COMMIT", []],
     ]);
     expect(client.release).toHaveBeenCalledWith(undefined);
   });
@@ -2191,66 +2539,12 @@ describe("Neon background HTTP statement budgets", () => {
   });
 });
 
-describe("isTransientDatabaseError", () => {
-  it("classifies Neon connection exhaustion as retryable", async () => {
-    const { isConnectionError, isTransientDatabaseError } =
-      await import("./client.js");
-    const error = {
-      code: "EMAXCONN",
-      message: "(EMAXCONN) max client connections reached, limit: 200",
-      stack:
-        "Co: (EMAXCONN) max client connections reached\n at drizzle-orm/neon-serverless",
-    };
-
-    expect(isConnectionError(error)).toBe(true);
-    expect(isTransientDatabaseError(error)).toBe(true);
-    expect(isTransientDatabaseError({ code: "EMAXCONN" })).toBe(true);
-  });
-
-  it("classifies statement timeouts without making them connection retries", async () => {
-    const { isTransientDatabaseError, isConnectionError } =
-      await import("./client.js");
-    const error = new Error("canceling statement due to statement timeout");
-
-    expect(isTransientDatabaseError(error)).toBe(true);
-    expect(isConnectionError(error)).toBe(false);
-  });
-
-  it("classifies pool checkout timeouts", async () => {
-    const { isTransientDatabaseError } = await import("./client.js");
-
-    expect(isTransientDatabaseError({ code: "ECHECKOUTTIMEOUT" })).toBe(true);
-  });
-
-  it("does not misclassify generic provider network failures", async () => {
-    const { isTransientDatabaseError } = await import("./client.js");
-
-    expect(
-      isTransientDatabaseError({
-        code: "ECONNRESET",
-        stack: "Error: socket hang up\n at providerFetch (gong.ts:42:7)",
-      }),
-    ).toBe(false);
-  });
-
-  it("classifies database-driver connection failures", async () => {
-    const { isTransientDatabaseError } = await import("./client.js");
-
-    expect(
-      isTransientDatabaseError({
-        code: "ECONNRESET",
-        stack: "Error: connection reset\n at @neondatabase/serverless/index.js",
-      }),
-    ).toBe(true);
-  });
-
-  it("does not classify ordinary database errors as transient", async () => {
-    const { isTransientDatabaseError } = await import("./client.js");
-
-    expect(isTransientDatabaseError(new Error("duplicate key value"))).toBe(
-      false,
-    );
-  });
+// oracle-change: classifier assertions move unchanged to db/errors.spec.ts with their extracted owner; public exports remain checked here.
+it("preserves the db/client error-classifier exports", async () => {
+  const client = await import("./client.js");
+  const errors = await import("./errors.js");
+  expect(client.isConnectionError).toBe(errors.isConnectionError);
+  expect(client.isTransientDatabaseError).toBe(errors.isTransientDatabaseError);
 });
 
 describe("annotateMissingTable", () => {
@@ -2375,6 +2669,168 @@ describe("db/client postgres-js request pool recovery", () => {
     Reflect.deleteProperty(globalThis as Record<string, unknown>, "__cf_env");
     Reflect.deleteProperty(globalThis as Record<string, unknown>, "__env__");
     vi.resetModules();
+  });
+
+  it("bounds a budgeted transaction statement on the server, and only that statement", async () => {
+    vi.stubEnv("DATABASE_URL", "postgres://db.test/app");
+    vi.stubEnv("DATABASE_URL_UNPOOLED", "");
+    vi.stubEnv("NETLIFY_DATABASE_URL", "");
+    vi.stubEnv("NETLIFY_DATABASE_URL_UNPOOLED", "");
+    vi.stubGlobal("__env__", {});
+    const statements: string[] = [];
+    const txSql = {
+      unsafe: vi.fn((query: string, args?: unknown[]) => {
+        statements.push(args?.length ? `${query} [${args.join(", ")}]` : query);
+        return Promise.resolve(
+          Object.assign(
+            query.includes("current_setting")
+              ? [{ previous: "2s", previous_ms: "2000" }]
+              : [],
+            { count: 1 },
+          ),
+        );
+      }),
+    };
+    const postgres = vi.fn(() =>
+      Object.assign(() => undefined, {
+        unsafe: vi.fn(),
+        begin: vi.fn(async (fn: (tx: typeof txSql) => Promise<unknown>) =>
+          fn(txSql),
+        ),
+        end: vi.fn(async () => {}),
+      }),
+    );
+    vi.doMock("postgres", () => ({ default: postgres }));
+    const [{ getDbExec }, { runWithRequestDbPoolScope }] = await Promise.all([
+      import("./client.js"),
+      import("./request-pool-context.js"),
+    ]);
+
+    await runWithRequestDbPoolScope(true, undefined, () =>
+      getDbExec().transaction!(async (tx) => {
+        await tx.execute({
+          sql: "UPDATE agent_execution_leases SET updated_at = now()",
+          timeoutMs: 4_000,
+          maxAttempts: 1,
+        });
+        await tx.execute({ sql: "SELECT 1" });
+      }),
+    );
+
+    expect(statements).toEqual([
+      expect.stringMatching(
+        /current_setting\('statement_timeout'\)[\s\S]*set_config\([\s\S]*CAST\(\$1 AS BIGINT\)[\s\S]* \[3750, 3750ms\]$/,
+      ),
+      "UPDATE agent_execution_leases SET updated_at = now()",
+      "SELECT set_config('statement_timeout', $1, true) [2s]",
+      "SELECT 1",
+    ]);
+  });
+
+  it("tightens the server cap when the setup round trip ate into a short budget", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.stubEnv("DATABASE_URL", "postgres://db.test/app");
+    vi.stubEnv("DATABASE_URL_UNPOOLED", "");
+    vi.stubEnv("NETLIFY_DATABASE_URL", "");
+    vi.stubEnv("NETLIFY_DATABASE_URL_UNPOOLED", "");
+    vi.stubGlobal("__env__", {});
+    const statements: string[] = [];
+    const txSql = {
+      unsafe: vi.fn((query: string, args?: unknown[]) => {
+        statements.push(args?.length ? `${query} [${args.join(", ")}]` : query);
+        if (query.includes("current_setting")) {
+          vi.advanceTimersByTime(200);
+          return Promise.resolve(
+            Object.assign([{ previous: "0", previous_ms: "0" }], { count: 1 }),
+          );
+        }
+        return Promise.resolve(Object.assign([], { count: 1 }));
+      }),
+    };
+    const postgres = vi.fn(() =>
+      Object.assign(() => undefined, {
+        unsafe: vi.fn(),
+        begin: vi.fn(async (fn: (tx: typeof txSql) => Promise<unknown>) =>
+          fn(txSql),
+        ),
+        end: vi.fn(async () => {}),
+      }),
+    );
+    vi.doMock("postgres", () => ({ default: postgres }));
+    const [{ getDbExec }, { runWithRequestDbPoolScope }] = await Promise.all([
+      import("./client.js"),
+      import("./request-pool-context.js"),
+    ]);
+
+    try {
+      await runWithRequestDbPoolScope(true, undefined, () =>
+        getDbExec().transaction!((tx) =>
+          tx.execute({ sql: "SELECT 1", timeoutMs: 1_000, maxAttempts: 1 }),
+        ),
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+
+    expect(statements.slice(1)).toEqual([
+      "SELECT set_config('statement_timeout', $1, true) [720ms]",
+      "SELECT 1",
+      "SELECT set_config('statement_timeout', $1, true) [0]",
+    ]);
+  });
+
+  it("never starts a statement whose budget the tightening round trip spent", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.stubEnv("DATABASE_URL", "postgres://db.test/app");
+    vi.stubEnv("DATABASE_URL_UNPOOLED", "");
+    vi.stubEnv("NETLIFY_DATABASE_URL", "");
+    vi.stubEnv("NETLIFY_DATABASE_URL_UNPOOLED", "");
+    vi.stubGlobal("__env__", {});
+    const statements: string[] = [];
+    const txSql = {
+      unsafe: vi.fn((query: string, args?: unknown[]) => {
+        statements.push(args?.length ? `${query} [${args.join(", ")}]` : query);
+        if (query.includes("set_config")) vi.advanceTimersByTime(300);
+        return Promise.resolve(
+          Object.assign(
+            query.includes("current_setting")
+              ? [{ previous: "0", previous_ms: "0" }]
+              : [],
+            { count: 1 },
+          ),
+        );
+      }),
+    };
+    const postgres = vi.fn(() =>
+      Object.assign(() => undefined, {
+        unsafe: vi.fn(),
+        begin: vi.fn(async (fn: (tx: typeof txSql) => Promise<unknown>) =>
+          fn(txSql),
+        ),
+        end: vi.fn(async () => {}),
+      }),
+    );
+    vi.doMock("postgres", () => ({ default: postgres }));
+    const [{ getDbExec }, { runWithRequestDbPoolScope }] = await Promise.all([
+      import("./client.js"),
+      import("./request-pool-context.js"),
+    ]);
+
+    try {
+      await expect(
+        runWithRequestDbPoolScope(true, undefined, () =>
+          getDbExec().transaction!((tx) =>
+            tx.execute({ sql: "SELECT 1", timeoutMs: 1_000, maxAttempts: 1 }),
+          ),
+        ),
+      ).rejects.toMatchObject({ code: "STATEMENT_BUDGET_EXHAUSTED" });
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(statements).not.toContain("SELECT 1");
+    expect(statements.at(-1)).toBe(
+      "SELECT set_config('statement_timeout', $1, true) [0]",
+    );
   });
 
   it("keeps the shared facade stable after a request pool times out", async () => {
@@ -2550,5 +3006,101 @@ describe("retryOnConnectionError budget", () => {
 
     expect(value).toBe("ok");
     expect(attempt).toHaveBeenCalledTimes(3);
+  });
+
+  it.each(["57P03", "08001", "08004", "ECONNREFUSED", "EAI_AGAIN"])(
+    "retries a connection the database refused before any statement ran: %s",
+    async (code) => {
+      vi.useFakeTimers();
+      vi.stubEnv("DB_OP_TIMEOUT_MS", "15000");
+      const { retryOnConnectionError } = await import("./client.js");
+      const attempt = vi
+        .fn<() => Promise<string>>()
+        .mockRejectedValueOnce(
+          Object.assign(new Error("the database system is starting up"), {
+            code,
+          }),
+        )
+        .mockResolvedValue("ok");
+
+      const { value } = await runUntilSettled(() =>
+        retryOnConnectionError(attempt),
+      );
+
+      expect(value).toBe("ok");
+      expect(attempt).toHaveBeenCalledTimes(2);
+    },
+  );
+
+  it("fails with the same transient error when the database keeps refusing", async () => {
+    vi.useFakeTimers();
+    vi.stubEnv("DB_OP_TIMEOUT_MS", "15000");
+    const { isTransientDatabaseError, retryOnConnectionError } =
+      await import("./client.js");
+    const refusal = Object.assign(
+      new Error("the database system is starting up"),
+      { code: "57P03" },
+    );
+    const attempt = vi.fn<() => Promise<string>>().mockRejectedValue(refusal);
+
+    const { error } = await runUntilSettled(() =>
+      retryOnConnectionError(attempt),
+    );
+
+    expect(error).toBe(refusal);
+    expect(attempt).toHaveBeenCalledTimes(3);
+    expect(isTransientDatabaseError(error)).toBe(true);
+  });
+
+  it.each([
+    {
+      code: "23505",
+      message:
+        'duplicate key value violates unique constraint "connection_closed_events_pkey"',
+    },
+    { code: "57014", message: "canceling statement due to statement timeout" },
+    {
+      code: "57P01",
+      message: "terminating connection due to administrator command",
+    },
+  ])(
+    "does not retry a $code error a retry could repeat or make worse",
+    async ({ code, message }) => {
+      vi.useFakeTimers();
+      vi.stubEnv("DB_OP_TIMEOUT_MS", "15000");
+      const { retryOnConnectionError } = await import("./client.js");
+      const failure = Object.assign(new Error(message), { code });
+      const attempt = vi.fn<() => Promise<string>>().mockRejectedValue(failure);
+
+      const { error } = await runUntilSettled(() =>
+        retryOnConnectionError(attempt),
+      );
+
+      expect(error).toBe(failure);
+      expect(attempt).toHaveBeenCalledTimes(1);
+    },
+  );
+});
+
+describe("isUniqueViolation", () => {
+  it("sees a unique violation that Drizzle wrapped as the cause", async () => {
+    const { isUniqueViolation } = await import("./client.js");
+    const driverError = Object.assign(
+      new Error(
+        'duplicate key value violates unique constraint "design_files_design_filename_unique_idx"',
+      ),
+      { code: "23505" },
+    );
+    const wrapped = new Error("Failed query: insert into design_files", {
+      cause: driverError,
+    });
+    expect(isUniqueViolation(driverError)).toBe(true);
+    expect(isUniqueViolation(wrapped)).toBe(true);
+    expect(
+      isUniqueViolation(
+        new Error("Failed query", { cause: new Error("connection reset") }),
+      ),
+    ).toBe(false);
+    expect(isUniqueViolation(undefined)).toBe(false);
   });
 });

@@ -14,6 +14,30 @@ import {
   vi,
 } from "vitest";
 
+import { analyticsChartBlockRaw } from "../shared/analytics-chart-block.js";
+
+const beforeRowLock = vi.hoisted(() => ({
+  run: null as null | ((tx: unknown) => Promise<unknown>),
+}));
+
+vi.mock("../server/lib/document-body-revision.js", async (importOriginal) => {
+  const actual =
+    await importOriginal<
+      typeof import("../server/lib/document-body-revision.js")
+    >();
+  return {
+    ...actual,
+    lockLegacyBodyWrites: async (
+      ...args: Parameters<typeof actual.lockLegacyBodyWrites>
+    ) => {
+      const run = beforeRowLock.run;
+      beforeRowLock.run = null;
+      await run?.(args[0]);
+      return actual.lockLegacyBodyWrites(...args);
+    },
+  };
+});
+
 const durableLock = vi.hoisted(() => ({ entered: false }));
 const flushOpenDocumentEditorToSql = vi.hoisted(() => vi.fn());
 
@@ -51,6 +75,11 @@ let terminalAction: typeof import("./manage-content-database-migration.js").defa
 let lockContentDatabaseMutation: typeof import("./_content-database-mutation-lock.js").lockContentDatabaseMutation;
 let touchContentDatabase: typeof import("./_content-database-mutation-lock.js").touchContentDatabase;
 let serializeMigrationValue: typeof import("./_content-database-row-migration.js").serializeMigrationValue;
+let snapshotMigration: typeof import("./_content-database-row-migration.js").snapshotMigration;
+let snapshotDigest: typeof import("./_content-database-row-migration.js").snapshotDigest;
+let putPageOnLiveCopy: typeof import("../server/test-support/live-copy-page.js").putPageOnLiveCopy;
+let liveCopyVersionOf: typeof import("../server/test-support/live-copy-page.js").liveCopyVersionOf;
+let turnLiveCopyFlagsOff: typeof import("../server/test-support/live-copy-page.js").turnLiveCopyFlagsOff;
 let maxMigrationFlushConcurrency: number;
 const now = () => new Date().toISOString();
 
@@ -59,9 +88,8 @@ beforeAll(async () => {
   const database = await import("../server/db/index.js");
   getDb = database.getDb;
   schema = database.schema;
-  serializeMigrationValue = (
-    await import("./_content-database-row-migration.js")
-  ).serializeMigrationValue;
+  ({ serializeMigrationValue, snapshotMigration, snapshotDigest } =
+    await import("./_content-database-row-migration.js"));
   action = (await import("./migrate-content-database-rows.js")).default;
   maxMigrationFlushConcurrency = (
     await import("./migrate-content-database-rows.js")
@@ -70,6 +98,8 @@ beforeAll(async () => {
     .default;
   ({ lockContentDatabaseMutation, touchContentDatabase } =
     await import("./_content-database-mutation-lock.js"));
+  ({ putPageOnLiveCopy, liveCopyVersionOf, turnLiveCopyFlagsOff } =
+    await import("../server/test-support/live-copy-page.js"));
   await (await import("../server/plugins/db.js")).default(undefined as any);
 }, 60_000);
 
@@ -85,7 +115,7 @@ afterAll(() => {
   expect(existsSync(TEST_DB_PATH)).toBe(false);
 });
 
-async function fixture(rowCount = 20) {
+async function fixture(rowCount = 20, firstRowBody?: string) {
   const db = getDb();
   const stamp = now();
   const key = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
@@ -139,7 +169,10 @@ async function fixture(rowCount = 20) {
       spaceId: "synthetic_space",
       parentId: databaseDocumentId,
       title: `Synthetic ${index}`,
-      content: `# Synthetic heading ${index % 5}`,
+      content:
+        index === 0 && firstRowBody !== undefined
+          ? firstRowBody
+          : `# Synthetic heading ${index % 5}`,
       visibility: "private",
       hideFromSearch: 1,
       position: index,
@@ -524,6 +557,92 @@ describe("migrate-content-database-rows", () => {
     expect(durableLock.entered).toBe(false);
   });
 
+  it("refuses an agent's apply and rollback over a locked row, and keeps an applied plan's replay", async () => {
+    const seed = await fixture(2);
+    const input = plan(seed);
+    const db = getDb();
+    const lockRow = (agentTextLocked: number) =>
+      db
+        .update(schema.documents)
+        .set({ agentTextLocked })
+        .where(eq(schema.documents.id, seed.rows[0].documentId));
+    const agent = { caller: "mcp" as const, userEmail: OWNER };
+    const refused = { errorCode: "AGENT_TEXT_LOCKED" };
+
+    await lockRow(1);
+    await expect(
+      runWithRequestContext({ userEmail: OWNER }, () =>
+        action.run({ phase: "apply", plan: input }, agent),
+      ),
+    ).rejects.toMatchObject(refused);
+
+    await lockRow(0);
+    const applied = await runWithRequestContext({ userEmail: OWNER }, () =>
+      action.run({ phase: "apply", plan: input }, agent),
+    );
+
+    await lockRow(1);
+    const replayed = await runWithRequestContext({ userEmail: OWNER }, () =>
+      action.run({ phase: "apply", plan: input }, agent),
+    );
+    expect(replayed.postDigest).toBe(applied.postDigest);
+    await expect(
+      runWithRequestContext({ userEmail: OWNER }, () =>
+        terminalAction.run(
+          {
+            phase: "rollback",
+            databaseId: seed.databaseId,
+            idempotencyKey: input.idempotencyKey,
+            expectedPostDigest: applied.postDigest,
+          },
+          agent,
+        ),
+      ),
+    ).rejects.toMatchObject(refused);
+  });
+
+  it("refuses an agent's apply and rollback when a row locks just before the row locks are taken", async () => {
+    const seed = await fixture(2);
+    const input = plan(seed);
+    const lockInTransaction = (tx: unknown) =>
+      (tx as ReturnType<typeof getDb>)
+        .update(schema.documents)
+        .set({ agentTextLocked: 1 })
+        .where(eq(schema.documents.id, seed.rows[0].documentId));
+    const agent = { caller: "mcp" as const, userEmail: OWNER };
+    const refused = { errorCode: "AGENT_TEXT_LOCKED" };
+    const before = await readFixtureState(seed);
+
+    beforeRowLock.run = lockInTransaction;
+    await expect(
+      runWithRequestContext({ userEmail: OWNER }, () =>
+        action.run({ phase: "apply", plan: input }, agent),
+      ),
+    ).rejects.toMatchObject(refused);
+    expect(await readFixtureState(seed)).toEqual(before);
+
+    const applied = await runWithRequestContext({ userEmail: OWNER }, () =>
+      action.run({ phase: "apply", plan: input }, agent),
+    );
+    const after = await readFixtureState(seed);
+
+    beforeRowLock.run = lockInTransaction;
+    await expect(
+      runWithRequestContext({ userEmail: OWNER }, () =>
+        terminalAction.run(
+          {
+            phase: "rollback",
+            databaseId: seed.databaseId,
+            idempotencyKey: input.idempotencyKey,
+            expectedPostDigest: applied.postDigest,
+          },
+          agent,
+        ),
+      ),
+    ).rejects.toMatchObject(refused);
+    expect(await readFixtureState(seed)).toEqual(after);
+  });
+
   it("validates without writes, applies all 20 synthetic rows, and replays without versions", async () => {
     const seed = await fixture();
     const input = plan(seed);
@@ -676,6 +795,29 @@ describe("migrate-content-database-rows", () => {
           ),
         ),
     ).toHaveLength(20);
+  });
+
+  it("lets a URL value be a t3-thread link and refuses other app schemes", () => {
+    const definition = {
+      id: "open",
+      name: "Open",
+      type: "url",
+      visibility: "always_show",
+    } as const;
+    const threadLink = "t3-thread://v1/thread-1";
+    expect(serializeMigrationValue(definition, threadLink)).toBe(
+      JSON.stringify(threadLink),
+    );
+    // Row writes refuse padding, so a migrated value is stored trimmed.
+    expect(serializeMigrationValue(definition, ` ${threadLink} `)).toBe(
+      JSON.stringify(threadLink),
+    );
+    expect(serializeMigrationValue(definition, " https://example.com/a ")).toBe(
+      JSON.stringify("https://example.com/a"),
+    );
+    expect(() => serializeMigrationValue(definition, "ms-msdt:/id")).toThrow(
+      "must be an http/https URL or a t3-thread link",
+    );
   });
 
   it("refuses unauthorised, stale, and unknown-option plans before a write", async () => {
@@ -1248,8 +1390,104 @@ describe("migrate-content-database-rows", () => {
     ).toHaveLength(input.legacyPropertyIds.length);
   });
 
+  it("keeps a row's chart citations in step through apply and rollback", async () => {
+    const db = getDb();
+    const chart = (dashboardId: string) =>
+      analyticsChartBlockRaw(`analytics-chart-${dashboardId}`, {
+        dashboard: {
+          id: dashboardId,
+          title: dashboardId,
+          url: `https://analytics.example.test/dashboards/${dashboardId}`,
+          visibility: "org",
+        },
+        panel: {
+          id: "wau",
+          title: "Weekly active users",
+          type: "line",
+          fingerprint: "0123456789ab",
+          url: `https://analytics.example.test/dashboards/${dashboardId}?tile=wau`,
+        },
+        filters: {},
+        columns: ["week", "Users"],
+        rows: [["2026-10-05", 120]],
+        chart: {},
+        truncated: false,
+        capturedAt: "2026-11-07T16:40:00.000Z",
+      });
+    const seed = await fixture(1, `# Before\n\n${chart("dash_before")}`);
+    const [row] = seed.rows;
+    await db.insert(schema.analyticsChartCitations).values({
+      documentId: row.documentId,
+      dashboardId: "dash_before",
+    });
+    const cited = async (documentId: string) =>
+      (
+        await db
+          .select({ dashboardId: schema.analyticsChartCitations.dashboardId })
+          .from(schema.analyticsChartCitations)
+          .where(eq(schema.analyticsChartCitations.documentId, documentId))
+      ).map(({ dashboardId }: { dashboardId: string }) => dashboardId);
+    const migrationPlan = plan(seed);
+    const applied = (await runWithRequestContext({ userEmail: OWNER }, () =>
+      action.run({ phase: "apply", plan: migrationPlan }),
+    )) as { postDigest: string };
+    expect(await cited(row.documentId)).toEqual([]);
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      terminalAction.run({
+        phase: "rollback",
+        databaseId: seed.databaseId,
+        idempotencyKey: migrationPlan.idempotencyKey,
+        expectedPostDigest: applied.postDigest,
+      }),
+    );
+    expect(await cited(row.documentId)).toEqual(["dash_before"]);
+
+    const added = await fixture(1);
+    const [addedRow] = added.rows;
+    const addedPlan = {
+      ...plan(added),
+      rows: [
+        {
+          ...addedRow,
+          content: `${addedRow.content}\n\n${chart("dash_added")}`,
+        },
+      ],
+    };
+    const addedApplied = (await runWithRequestContext(
+      { userEmail: OWNER },
+      () => action.run({ phase: "apply", plan: addedPlan }),
+    )) as { postDigest: string };
+    expect(await cited(addedRow.documentId)).toEqual(["dash_added"]);
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      terminalAction.run({
+        phase: "rollback",
+        databaseId: added.databaseId,
+        idempotencyKey: addedPlan.idempotencyKey,
+        expectedPostDigest: addedApplied.postDigest,
+      }),
+    );
+    expect(await cited(addedRow.documentId)).toEqual([]);
+  });
+
   it("performs guarded rollback/finalize and refuses drift", async () => {
     const db = getDb();
+    // Tombstones on these rows whose property no longer exists.
+    const orphanedTombstones = (seed: {
+      rows: Array<{ documentId: string }>;
+    }) =>
+      db
+        .select()
+        .from(schema.documentPropertyValueTombstones)
+        .where(
+          and(
+            inArray(
+              schema.documentPropertyValueTombstones.documentId,
+              seed.rows.map((row) => row.documentId),
+            ),
+            sql`NOT EXISTS (SELECT 1 FROM document_property_definitions
+              WHERE id = ${schema.documentPropertyValueTombstones.propertyId})`,
+          ),
+        );
     const rollbackSeed = await fixture();
     const rollbackPlan: any = structuredClone(plan(rollbackSeed));
     const beforeRollback = await readFixtureState(rollbackSeed);
@@ -1279,6 +1517,7 @@ describe("migrate-content-database-rows", () => {
     expect(withoutDocumentBodyRevisions(afterRollback)).toEqual(
       withoutDocumentBodyRevisions(beforeRollback),
     );
+    expect(await orphanedTombstones(rollbackSeed)).toEqual([]);
     const rollbackStateBeforeReplay =
       await readDurableMigrationState(rollbackSeed);
     const rollbackReplay: any = await runWithRequestContext(
@@ -1428,6 +1667,7 @@ describe("migrate-content-database-rows", () => {
           ),
         ),
     ).toHaveLength(0);
+    expect(await orphanedTombstones(finalizeSeed)).toEqual([]);
     const driftSeed = await fixture();
     const driftPlan: any = structuredClone(plan(driftSeed));
     const drifted: any = await runWithRequestContext({ userEmail: OWNER }, () =>
@@ -1496,5 +1736,231 @@ describe("migrate-content-database-rows", () => {
         eq(schema.contentDatabaseMigrationReceipts.databaseId, seed.databaseId),
       );
     expect(["rolled_back", "finalized"]).toContain(receipt.state);
+  });
+
+  it("refuses an apply that would write the body of a row on its live copy, migrating no row", async () => {
+    const seed = await fixture(3);
+    const liveRowId = seed.rows[1].documentId;
+    await putPageOnLiveCopy(liveRowId);
+    const before = await readDurableMigrationState(seed);
+    const liveCopyVersion = await liveCopyVersionOf(liveRowId);
+
+    await expect(
+      runWithRequestContext({ userEmail: OWNER }, () =>
+        action.run({ phase: "apply", plan: plan(seed) }),
+      ),
+    ).rejects.toMatchObject({
+      errorCode: "LIVE_BODY_WRITER_UNSUPPORTED",
+      statusCode: 409,
+      details: {
+        documentId: liveRowId,
+        operation: "migrate-content-database-rows",
+      },
+    });
+    expect(await readDurableMigrationState(seed)).toEqual(before);
+    expect(before.versions).toHaveLength(0);
+    expect(before.receipts).toHaveLength(0);
+    expect(await liveCopyVersionOf(liveRowId)).toBe(liveCopyVersion);
+  });
+
+  it("refuses a plan that copies a video with its id, migrating no row", async () => {
+    const seed = await fixture(2);
+    const video = (caption: string) =>
+      `<video src="https://synthetic.example.test/a.mp4" id="video-original">${caption}</video>`;
+    const [row] = seed.rows;
+    await getDb()
+      .update(schema.documents)
+      .set({ content: video("Demo") })
+      .where(eq(schema.documents.id, row.documentId));
+    row.content = `${video("Demo")}\n${video("Copy")}`;
+    const before = await readDurableMigrationState(seed);
+
+    for (const phase of ["validate", "apply"] as const)
+      await expect(
+        runWithRequestContext({ userEmail: OWNER }, () =>
+          action.run({ phase, plan: plan(seed) }),
+        ),
+      ).rejects.toMatchObject({
+        errorCode: "DOCUMENT_VIDEO_ID_SHARED",
+        statusCode: 422,
+        details: { blockId: "video-original" },
+      });
+    expect(await readDurableMigrationState(seed)).toEqual(before);
+  });
+
+  it("refuses an agent's plan with an interactive block that would not work, migrating no row", async () => {
+    const seed = await fixture(2);
+    seed.rows[0].content =
+      '```html interactive\n<script src="https://unpkg.com/x"></script>\n```';
+    const before = await readDurableMigrationState(seed);
+
+    for (const phase of ["validate", "apply"] as const)
+      await expect(
+        runWithRequestContext({ userEmail: OWNER }, () =>
+          action.run(
+            { phase, plan: plan(seed) },
+            { caller: "mcp", userEmail: OWNER },
+          ),
+        ),
+      ).rejects.toMatchObject({ errorCode: "INTERACTIVE_HTML_BLOCK_REFUSED" });
+    expect(await readDurableMigrationState(seed)).toEqual(before);
+  });
+
+  it("refuses a rollback that would restore the body of a row now on its live copy, leaving rows as migrated", async () => {
+    const seed = await fixture(3);
+    const input = plan(seed);
+    await turnLiveCopyFlagsOff();
+    const applied: any = await runWithRequestContext({ userEmail: OWNER }, () =>
+      action.run({ phase: "apply", plan: input }),
+    );
+    const liveRowId = seed.rows[1].documentId;
+    await putPageOnLiveCopy(liveRowId);
+    const migrated = await readDurableMigrationState(seed);
+    const liveCopyVersion = await liveCopyVersionOf(liveRowId);
+
+    await expect(
+      runWithRequestContext({ userEmail: OWNER }, () =>
+        terminalAction.run({
+          phase: "rollback",
+          databaseId: seed.databaseId,
+          idempotencyKey: input.idempotencyKey,
+          expectedPostDigest: applied.postDigest,
+        }),
+      ),
+    ).rejects.toMatchObject({
+      errorCode: "LIVE_BODY_WRITER_UNSUPPORTED",
+      statusCode: 409,
+      details: {
+        documentId: liveRowId,
+        operation: "migrate-content-database-rows",
+      },
+    });
+    expect(await readDurableMigrationState(seed)).toEqual(migrated);
+    expect(
+      migrated.documents.find((document: any) => document.id === liveRowId)
+        ?.content,
+    ).toBe(input.rows[1].content);
+    expect(migrated.receipts).toEqual([
+      expect.objectContaining({ state: "applied" }),
+    ]);
+    expect(await liveCopyVersionOf(liveRowId)).toBe(liveCopyVersion);
+  });
+
+  it("lets an apply migrate a switched row while its flags are off (SF-11)", async () => {
+    const seed = await fixture(3);
+    const input = plan(seed);
+    const liveRowId = seed.rows[1].documentId;
+    await putPageOnLiveCopy(liveRowId);
+    await turnLiveCopyFlagsOff();
+
+    await expect(
+      runWithRequestContext({ userEmail: OWNER }, () =>
+        action.run({ phase: "apply", plan: input }),
+      ),
+    ).resolves.toMatchObject({ state: "applied", written: 3 });
+    const [liveRow] = await getDb()
+      .select({ content: schema.documents.content })
+      .from(schema.documents)
+      .where(eq(schema.documents.id, liveRowId));
+    expect(liveRow.content).toBe(input.rows[1].content);
+  });
+
+  describe("with a column rule", () => {
+    const ruleInUse = { errorCode: "COLUMN_RULE_IN_USE", statusCode: 409 };
+
+    /** Cluster becomes a select column, and a Review tab freezes while it's Blue. */
+    async function ruleOnCluster(seed: Awaited<ReturnType<typeof fixture>>) {
+      const db = getDb();
+      const cluster = seed.definitions[1].id;
+      await db
+        .update(schema.documentPropertyDefinitions)
+        .set({
+          type: "select",
+          optionsJson: JSON.stringify({
+            options: [{ id: "blue", name: "Blue", color: "blue" }],
+          }),
+        })
+        .where(eq(schema.documentPropertyDefinitions.id, cluster));
+      await db.insert(schema.documentPropertyDefinitions).values({
+        id: `review_${seed.key}`,
+        ownerEmail: OWNER,
+        databaseId: seed.databaseId,
+        name: "Review",
+        type: "blocks",
+        systemRole: null,
+        visibility: "always_show",
+        optionsJson: JSON.stringify({
+          blocks: { freezeWhen: { propertyId: cluster, optionIds: ["blue"] } },
+        }),
+        position: 3,
+        createdAt: now(),
+        updatedAt: now(),
+      });
+    }
+
+    it("refuses a plan that deletes a column a rule keys on, before a write", async () => {
+      const seed = await fixture(3);
+      await ruleOnCluster(seed);
+      const before = await readFixtureState(seed);
+      await expect(
+        runWithRequestContext({ userEmail: OWNER }, () =>
+          action.run({ phase: "apply", plan: plan(seed) }),
+        ),
+      ).rejects.toMatchObject(ruleInUse);
+      expect(await readFixtureState(seed)).toEqual(before);
+    });
+
+    it("refuses to finalize when a rule keys on a legacy column, keeping it", async () => {
+      const db = getDb();
+      const seed = await fixture(3);
+      const input = plan(seed);
+      const applied = (await runWithRequestContext({ userEmail: OWNER }, () =>
+        action.run({ phase: "apply", plan: input }),
+      )) as { postDigest: string };
+      await runWithRequestContext({ userEmail: OWNER }, () =>
+        action.run({
+          phase: "verify",
+          databaseId: seed.databaseId,
+          idempotencyKey: input.idempotencyKey,
+          expectedPostDigest: applied.postDigest,
+        }),
+      );
+      // As a plan applied by code from before rules would leave it: the rule
+      // was there all along, so the receipt's digest includes it.
+      await ruleOnCluster(seed);
+      const postDigest = snapshotDigest(
+        await snapshotMigration(db, seed.databaseId),
+      );
+      await db
+        .update(schema.contentDatabaseMigrationReceipts)
+        .set({ postDigest })
+        .where(
+          eq(
+            schema.contentDatabaseMigrationReceipts.databaseId,
+            seed.databaseId,
+          ),
+        );
+      await expect(
+        runWithRequestContext({ userEmail: OWNER }, () =>
+          terminalAction.run({
+            phase: "finalize",
+            databaseId: seed.databaseId,
+            idempotencyKey: input.idempotencyKey,
+            expectedPostDigest: postDigest,
+          }),
+        ),
+      ).rejects.toMatchObject(ruleInUse);
+      expect(
+        await db
+          .select({ id: schema.documentPropertyDefinitions.id })
+          .from(schema.documentPropertyDefinitions)
+          .where(
+            inArray(
+              schema.documentPropertyDefinitions.id,
+              input.legacyPropertyIds,
+            ),
+          ),
+      ).toHaveLength(2);
+    });
   });
 });

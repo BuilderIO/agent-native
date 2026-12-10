@@ -1,6 +1,11 @@
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
+import { keepsPixelGrid } from "@shared/canvas-math";
 import type { MoveNodeEditIntent } from "@shared/code-layer";
-import { applyVisualEdit } from "@shared/code-layer";
+import { applyVisualEdit, buildCodeLayerProjection } from "@shared/code-layer";
+import {
+  parseSvgShapeTranslate,
+  svgShapeTranslateAfterMove,
+} from "@shared/svg-shape-offset";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 
 import { trace } from "@/components/design/design-trace";
@@ -13,12 +18,23 @@ import {
   elementInfoFromCodeLayerNode,
   resolveCodeLayerNodeFromElementInfo,
 } from "@/pages/design-editor/code-layer-state";
+import type {
+  CommitNodeStylePatches,
+  LayoutMoveRefusal,
+  MeasureAlignSelection,
+} from "@/pages/design-editor/commands/align-selection";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
 import {
   cloneCanvasFrameGeometry,
   getCanvasFrameGeometry,
 } from "@/pages/design-editor/design-data-geometry-utils";
 import type { DesignEditorPreferences } from "@/pages/design-editor/editor-preferences";
+import {
+  invertLinear,
+  offsetStylePatch,
+  planSharedMoves,
+  type MeasuredAlignNode,
+} from "@/pages/design-editor/layout-operations";
 import {
   resolveElementNudgeIntent,
   resolveNudgeIntent,
@@ -66,12 +82,16 @@ export interface NudgeSelectionArgs {
   editorPreferences: DesignEditorPreferences;
   files: DesignFile[];
   getFreshActiveContent: () => string;
+  getActiveFileSelectedNodeIds: (content: string) => string[];
+  measureAlignSelection: MeasureAlignSelection;
+  commitNodePositions: CommitNodeStylePatches;
   handleGeometryCommit: (
     before: CanvasFrameGeometryById,
     after: CanvasFrameGeometryById,
     options?: { source?: "pointer" | "keyboard" },
   ) => void;
   hideSelectionChromeForNudge: () => void;
+  refuseMove: (refusal: LayoutMoveRefusal) => void;
   overviewScreens: OverviewScreen[];
   overviewSelectedScreenIds: string[];
   selectedElement: ElementInfo | null;
@@ -99,18 +119,22 @@ export function resolveNudgeTarget(
         selectedElement?.sourceId === target.layerId ||
         selectedElement?.sourceId === target.node.id,
     ) ??
-    selectedLayerTargets[0];
-  return (
-    (selectedLayerTarget
-      ? renderedElementInfoByLayerKey.get(
-          `${selectedLayerTarget.fileId}:${selectedLayerTarget.layerId}`,
-        )
-      : undefined) ??
-    (selectedElement?.selector
-      ? selectedElement
-      : selectedLayerTarget?.elementInfo) ??
-    null
-  );
+    (selectedLayerTargets.length > 0 ? selectedLayerTargets[0] : undefined);
+  const selected = selectedElement?.selector ? selectedElement : null;
+  if (!selectedLayerTarget) return selected;
+  const { fileId, layerId, elementInfo } = selectedLayerTarget;
+  const rendered = renderedElementInfoByLayerKey.get(`${fileId}:${layerId}`);
+  if (!rendered) return selected ?? elementInfo;
+  const flexDirection = elementInfo.parentLayout?.flexDirection;
+  if (rendered.parentLayout?.flexDirection || !flexDirection) {
+    return rendered;
+  }
+  const parentDisplay = rendered.parentDisplay ?? elementInfo.parentDisplay;
+  return {
+    ...rendered,
+    ...(parentDisplay !== undefined ? { parentDisplay } : {}),
+    parentLayout: { ...rendered.parentLayout, flexDirection },
+  };
 }
 
 export function runNudgeSelection(
@@ -128,8 +152,12 @@ export function runNudgeSelection(
     editorPreferences,
     files,
     getFreshActiveContent,
+    getActiveFileSelectedNodeIds,
+    measureAlignSelection,
+    commitNodePositions,
     handleGeometryCommit,
     hideSelectionChromeForNudge,
+    refuseMove,
     overviewScreens,
     overviewSelectedScreenIds,
     selectedElement,
@@ -197,6 +225,148 @@ export function runNudgeSelection(
     return;
   }
 
+  const fileIds = new Set(files.map((file) => file.id));
+  const selectedIds = selectedLayerIdsState.filter(
+    (id) => !id.startsWith("__") && !fileIds.has(id),
+  );
+  if (selectedIds.length > 1) {
+    if (!canEditDesign || isRunningAppSource) {
+      refuseMove("unsupported-position");
+      return;
+    }
+    const content = getFreshActiveContent();
+    const source = { kind: "design-file" as const, fileId: activeFile.id };
+    const projection = buildCodeLayerProjection(content, { source });
+    const ids = getActiveFileSelectedNodeIds(content);
+    const nodes = ids.map((id) =>
+      projection.nodes.find((node) => node.id === id),
+    );
+    if (ids.length !== selectedIds.length || nodes.some((node) => !node)) {
+      refuseMove("unmeasurable");
+      return;
+    }
+    const measurement = measureAlignSelection(
+      nodes.filter((node) => node !== undefined),
+      { checkNestedLayers: true },
+    );
+    if (measurement.status !== "measured") {
+      refuseMove("unmeasurable");
+      return;
+    }
+    for (const node of measurement.nodes) {
+      if (
+        node.selectedAncestorId ||
+        node.layout.kind !== "offset" ||
+        node.layout.position !== "static"
+      )
+        continue;
+      const target = selectedLayerTargetsRef.current.find(
+        (item) => item.node.id === node.id && item.fileId === activeFile.id,
+      );
+      const info =
+        target &&
+        (renderedElementInfoByLayerKeyRef.current.get(
+          `${target.fileId}:${target.layerId}`,
+        ) ??
+          target.elementInfo);
+      if (
+        !info ||
+        resolveElementNudgeIntent({
+          content,
+          source,
+          selectedElement: info,
+          direction,
+          largeStep,
+          amounts: nudgeAmounts,
+        }).kind !== "translate"
+      ) {
+        refuseMove("auto-layout-children");
+        return;
+      }
+    }
+    const selectionKey = `${activeFile.id}:${[...ids].sort().join("\n")}`;
+    if (multiNudgeSelectionKey !== selectionKey) {
+      multiNudgeChains.clear();
+      multiNudgeSelectionKey = selectionKey;
+    }
+    const continued = new Map<string, MultiNudgeChain>();
+    const measured = measurement.nodes.map((node) => {
+      const chain = multiNudgeChains.get(node.id);
+      const sourceNode = projection.nodes.find(
+        (candidate) => candidate.id === node.id,
+      );
+      const position = measuredNudgePosition(node);
+      if (!chain || !sourceNode || !position) return node;
+      const sourceMatches = Object.entries(chain.styles).every(
+        ([key, value]) => sourceNode.style[key] === value,
+      );
+      if (
+        !sourceMatches ||
+        !chain.positions.some((previous) => samePosition(previous, position))
+      )
+        return node;
+      const last = chain.positions.slice(-1).pop();
+      if (!last) return node;
+      continued.set(node.id, chain);
+      if (node.layout.kind === "offset")
+        return {
+          ...node,
+          layout: { ...node.layout, left: last.left, top: last.top },
+        };
+      if (node.layout.kind === "svg-shape")
+        return {
+          ...node,
+          layout: { ...node.layout, offset: { x: last.left, y: last.top } },
+        };
+      return node;
+    });
+    const plan = planSharedMoves(
+      measured,
+      new Map(ids.map((id) => [id, { dx, dy }])),
+    );
+    if (plan.status !== "planned") {
+      refuseMove(plan.blocker);
+      return;
+    }
+    hideSelectionChromeForNudge();
+    const committed = commitNodePositions(content, plan.patches, source);
+    if (!committed.applied) {
+      refuseMove("commit-failed");
+      return;
+    }
+    for (const node of measured) {
+      const patch = plan.patches.get(node.id);
+      const position = measuredNudgePosition(node);
+      if (!patch || !position) continue;
+      const previous = continued.get(node.id);
+      const styles = Object.fromEntries(patch);
+      const translate = styles.translate
+        ? parseSvgShapeTranslate(styles.translate)
+        : null;
+      const next = translate
+        ? { left: translate.x, top: translate.y }
+        : {
+            left: styles.left ? parseFloat(styles.left) : position.left,
+            top: styles.top ? parseFloat(styles.top) : position.top,
+          };
+      const renderedNode = measurement.nodes.find(
+        (item) => item.id === node.id,
+      );
+      const rendered = renderedNode
+        ? measuredNudgePosition(renderedNode)
+        : null;
+      const caughtUp = rendered && samePosition(rendered, position);
+      multiNudgeChains.set(node.id, {
+        styles: { ...previous?.styles, ...styles },
+        positions:
+          previous && !caughtUp
+            ? [...previous.positions, next]
+            : [position, next],
+      });
+    }
+    return;
+  }
+
   const nudgeTarget = resolveNudgeTarget(
     selectedElement,
     selectedLayerTargetsRef.current,
@@ -204,35 +374,63 @@ export function runNudgeSelection(
   );
   if (!nudgeTarget?.selector) return;
 
-  if (isRunningAppSource && canEditLiveScreen) {
+  if (nudgeTarget.svgShapeOffset !== undefined) {
+    // The render still reports the offset from before a quick previous tap;
+    // the source already holds it.
+    const sourceNode = !isRunningAppSource
+      ? resolveCodeLayerNodeFromElementInfo(
+          buildCodeLayerProjection(getFreshActiveContent(), {
+            source: { kind: "design-file", fileId: activeFile.id },
+          }),
+          nudgeTarget,
+        )
+      : null;
+    const authored = sourceNode?.style.translate;
+    const offset =
+      authored === undefined
+        ? nudgeTarget.svgShapeOffset
+        : parseSvgShapeTranslate(authored);
+    const translate = offset
+      ? svgShapeTranslateAfterMove(
+          offset,
+          nudgeTarget.positionContainingBlockTransform ?? {
+            a: 1,
+            b: 0,
+            c: 0,
+            d: 1,
+          },
+          { dx, dy },
+        )
+      : null;
+    if (!translate) {
+      refuseMove("unsupported-position");
+      return;
+    }
     hideSelectionChromeForNudge();
-    const left = parseFloat(nudgeTarget.computedStyles.left || "0") || 0;
-    const top = parseFloat(nudgeTarget.computedStyles.top || "0") || 0;
     commitVisualStyles(
       nudgeTarget.selector,
-      {
-        position:
-          nudgeTarget.computedStyles.position === "static"
-            ? "relative"
-            : nudgeTarget.computedStyles.position || "relative",
-        left: `${Math.round(left + dx)}px`,
-        top: `${Math.round(top + dy)}px`,
-      },
+      { translate },
       { elementInfo: nudgeTarget },
     );
     return;
   }
 
-  const intent = resolveElementNudgeIntent({
-    content: activeFile ? getFreshActiveContent() : "",
-    source: activeFile
-      ? { kind: "design-file", fileId: activeFile.id }
-      : undefined,
-    selectedElement: nudgeTarget,
-    direction,
-    largeStep,
-    amounts: nudgeAmounts,
-  });
+  const liveNudge = isRunningAppSource && canEditLiveScreen;
+  const content = liveNudge ? "" : getFreshActiveContent();
+  const source = { kind: "design-file" as const, fileId: activeFile.id };
+  const projection = content
+    ? buildCodeLayerProjection(content, { source })
+    : undefined;
+  const intent = liveNudge
+    ? { kind: "translate" as const, dx, dy }
+    : resolveElementNudgeIntent({
+        content,
+        ...(projection ? { projection } : {}),
+        selectedElement: nudgeTarget,
+        direction,
+        largeStep,
+        amounts: nudgeAmounts,
+      });
   if (intent.kind === "none") return;
   if (intent.kind === "reorder") {
     if (
@@ -277,21 +475,146 @@ export function runNudgeSelection(
       ) ??
       resolveCodeLayerNodeFromElementInfo(patch.projection, selectedElement);
     if (movedNode) {
-      setSelectedElement(elementInfoFromCodeLayerNode(movedNode));
+      const movedElement = elementInfoFromCodeLayerNode(movedNode);
+      setSelectedElement({
+        ...movedElement,
+        ...(nudgeTarget.parentDisplay !== undefined
+          ? { parentDisplay: nudgeTarget.parentDisplay }
+          : {}),
+        ...(nudgeTarget.parentLayout !== undefined
+          ? { parentLayout: nudgeTarget.parentLayout }
+          : {}),
+      });
       setSelectedLayerIdsState([movedNode.id]);
     }
     return;
   }
 
+  const sourceNode =
+    projection && resolveCodeLayerNodeFromElementInfo(projection, nudgeTarget);
+  const measure = sourceNode ? measureAlignSelection([sourceNode]) : undefined;
+  const layout =
+    measure?.status === "measured" ? measure.nodes[0]?.layout : undefined;
+  const offset = layout?.kind === "offset" ? layout : undefined;
+  const transform = nudgeTarget.positionContainingBlockTransform;
+  const local = invertLinear(transform ?? { a: 1, b: 0, c: 0, d: 1 }, intent);
+  if (!local) {
+    refuseMove("unsupported-position");
+    return;
+  }
+  const rendered = {
+    left:
+      offset?.left ?? (parseFloat(nudgeTarget.computedStyles.left || "0") || 0),
+    top:
+      offset?.top ?? (parseFloat(nudgeTarget.computedStyles.top || "0") || 0),
+  };
+  const key = `${activeFile.id}:${nudgeTarget.selector}`;
+  const sourceStyles = sourceNode?.style;
+  const chain = continuedTranslateNudgeChain(key, sourceStyles, rendered);
+  const base = chain?.positions[chain.positions.length - 1] ?? rendered;
+  const pixelGrid = keepsPixelGrid(transform);
+  const format = (value: number) =>
+    `${pixelGrid ? Math.round(value) : Number(value.toFixed(6))}px`;
+  const threshold = pixelGrid ? 0.5 : 1e-6;
+  const position = nudgeTarget.computedStyles.position;
+  const newlyPositioned = position === "static" || !position;
+  const styles: Record<string, string> = offset
+    ? Object.fromEntries(
+        offsetStylePatch({ ...offset, ...base }, local, transform),
+      )
+    : {
+        ...(newlyPositioned ? { position: "relative" } : {}),
+        ...(newlyPositioned || Math.abs(local.dx) >= threshold
+          ? { left: format(base.left + local.dx) }
+          : {}),
+        ...(newlyPositioned || Math.abs(local.dy) >= threshold
+          ? { top: format(base.top + local.dy) }
+          : {}),
+      };
+  if (Object.keys(styles).length === 0) return;
   hideSelectionChromeForNudge();
-  const left = parseFloat(nudgeTarget.computedStyles.left || "0") || 0;
-  const top = parseFloat(nudgeTarget.computedStyles.top || "0") || 0;
-  commitVisualStyles(nudgeTarget.selector, {
-    position:
-      nudgeTarget.computedStyles.position === "static"
-        ? "relative"
-        : nudgeTarget.computedStyles.position || "relative",
-    left: `${Math.round(left + intent.dx)}px`,
-    top: `${Math.round(top + intent.dy)}px`,
+  commitVisualStyles(nudgeTarget.selector, styles, {
+    elementInfo: nudgeTarget,
   });
+  if (sourceStyles) {
+    const positionStyles: Partial<Record<string, string>> = styles;
+    const { left, top } = positionStyles;
+    const next = {
+      left: left === undefined ? base.left : parseFloat(left),
+      top: top === undefined ? base.top : parseFloat(top),
+    };
+    translateNudgeChain = {
+      key,
+      styles: Object.fromEntries(
+        ["position", "left", "right", "top", "bottom", "width", "height"].map(
+          (property) => [
+            property,
+            positionStyles[property] ?? sourceStyles[property],
+          ],
+        ),
+      ),
+      positions:
+        chain && !samePosition(rendered, base)
+          ? [...chain.positions, next]
+          : [rendered, next],
+    };
+  }
+}
+
+function measuredNudgePosition(node: MeasuredAlignNode): NudgePosition | null {
+  if (node.layout.kind === "offset")
+    return { left: node.layout.left, top: node.layout.top };
+  if (node.layout.kind === "svg-shape")
+    return { left: node.layout.offset.x, top: node.layout.offset.y };
+  return null;
+}
+
+interface MultiNudgeChain {
+  styles: Record<string, string>;
+  positions: NudgePosition[];
+}
+let multiNudgeSelectionKey = "";
+const multiNudgeChains = new Map<string, MultiNudgeChain>();
+
+interface NudgePosition {
+  left: number;
+  top: number;
+}
+
+interface TranslateNudgeChain {
+  key: string;
+  styles: Partial<Record<string, string>>;
+  positions: NudgePosition[];
+}
+
+const samePosition = (a: NudgePosition, b: NudgePosition) =>
+  a.left === b.left && a.top === b.top;
+
+// A nudged layer's rendered position comes back from its iframe after the
+// commit, so a quick next tap still reads the position from before the last
+// one and would overwrite it. The chain continues from what this command wrote
+// only while the source still holds the last tap's position and the render is
+// one the chain passed through; any other edit (undo, a drag, a peer, a
+// breakpoint-scoped write) breaks that and the next tap reads the render again.
+let translateNudgeChain: TranslateNudgeChain | null = null;
+
+function continuedTranslateNudgeChain(
+  key: string,
+  sourceStyles: Partial<Record<string, string>> | undefined,
+  rendered: NudgePosition,
+): TranslateNudgeChain | null {
+  const chain = translateNudgeChain;
+  if (
+    !chain ||
+    chain.key !== key ||
+    !sourceStyles ||
+    !Object.entries(chain.styles).every(
+      ([property, value]) => sourceStyles[property] === value,
+    )
+  ) {
+    return null;
+  }
+  return chain.positions.some((position) => samePosition(position, rendered))
+    ? chain
+    : null;
 }

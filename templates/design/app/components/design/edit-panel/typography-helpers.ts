@@ -31,8 +31,6 @@ export function isKnownFontWeight(value: string): boolean {
   return FONT_WEIGHT_OPTIONS.some((option) => option.value === value);
 }
 
-export type TextResizeMode = "auto-width" | "auto-height" | "fixed";
-
 export type LineHeightUnit = "px" | "%";
 
 export interface LineHeightFieldValue {
@@ -165,7 +163,7 @@ export function resolveLineHeightFieldValue(
   const raw = authored || computedLineHeight?.trim() || "normal";
   if (/^(?:normal|auto)$/i.test(raw)) {
     return {
-      text: "Auto",
+      text: "Normal",
       value: lineHeightPixels(computedLineHeight, fontSize, resolvedNormalPx),
       unit: "px",
     };
@@ -176,7 +174,23 @@ export function resolveLineHeightFieldValue(
     const value = Number(explicit[1]);
     if (Number.isFinite(value) && value >= 0) {
       const unit = explicit[2]!.toLowerCase() as LineHeightUnit;
-      return { text: formatScrubValue(value, { unit }), value, unit };
+      return {
+        text: formatScrubValue(value, { unit, displayUnit: shownUnit(unit) }),
+        value,
+        unit,
+      };
+    }
+  }
+
+  const em = raw.match(/^([+]?(?:\d*\.)?\d+)\s*em$/i);
+  if (em) {
+    const value = Number(em[1]) * 100;
+    if (Number.isFinite(value) && value >= 0) {
+      return {
+        text: formatScrubValue(value, { unit: "%", precision: 2 }),
+        value,
+        unit: "%",
+      };
     }
   }
 
@@ -194,9 +208,12 @@ export function resolveLineHeightFieldValue(
   }
 
   const computedPx = raw === computedLineHeight ? raw : computedLineHeight;
+  const value = lineHeightPixels(computedPx, fontSize, resolvedNormalPx);
   return {
-    text: raw,
-    value: lineHeightPixels(computedPx, fontSize, resolvedNormalPx),
+    text: /px$/i.test(raw)
+      ? formatScrubValue(value, { unit: "px", displayUnit: "", precision: 2 })
+      : raw,
+    value,
     unit: "px",
   };
 }
@@ -210,6 +227,11 @@ function singleUnitToken(
   return { unit: matches?.[0]?.toLowerCase() };
 }
 
+// Inspector px fields show a bare number; % keeps its sign.
+function shownUnit(unit: string): string {
+  return unit === "px" ? "" : unit;
+}
+
 export function parseLineHeightInput(
   input: string,
   current: Pick<LineHeightFieldValue, "value" | "unit">,
@@ -217,7 +239,7 @@ export function parseLineHeightInput(
   const raw = input.trim();
   if (/^(?:auto|normal)$/i.test(raw)) {
     return {
-      text: "Auto",
+      text: "Normal",
       value: current.value,
       unit: "px",
       cssValue: "normal",
@@ -237,8 +259,16 @@ export function parseLineHeightInput(
   });
   if (!parsed) return null;
   const value = parsed.value;
-  const text = formatScrubValue(value, { unit, precision: 2 });
-  return { text, value, unit, cssValue: text };
+  return {
+    text: formatScrubValue(value, {
+      unit,
+      displayUnit: shownUnit(unit),
+      precision: 2,
+    }),
+    value,
+    unit,
+    cssValue: formatScrubValue(value, { unit, precision: 2 }),
+  };
 }
 
 export type LetterSpacingUnit = "px" | "%";
@@ -285,7 +315,11 @@ export function resolveLetterSpacingFieldValue(
     ? parseNumericValue(computedLetterSpacing)
     : 0;
   return {
-    text: formatScrubValue(value, { unit: "px", precision: 2 }),
+    text: formatScrubValue(value, {
+      unit: "px",
+      displayUnit: "",
+      precision: 2,
+    }),
     value,
     unit: "px",
   };
@@ -320,7 +354,11 @@ export function parseLetterSpacingInput(
     explicitUnit === "em"
       ? Number((parsed.value * 100).toFixed(2))
       : parsed.value;
-  const text = formatScrubValue(value, { unit, precision: 2 });
+  const text = formatScrubValue(value, {
+    unit,
+    displayUnit: shownUnit(unit),
+    precision: 2,
+  });
   return { text, value, unit, cssValue: letterSpacingCssValue(value, unit) };
 }
 
@@ -329,16 +367,6 @@ export function letterSpacingScrubCssValue(
   unit: LetterSpacingUnit,
 ): string {
   return letterSpacingCssValue(value, unit);
-}
-
-export function resolveFixedResizeDimension(
-  authoredValue: string | undefined,
-  isAuto: boolean,
-  boundingSizePx: number,
-): string {
-  if (authoredValue && !isAuto) return authoredValue;
-  const size = Number.isFinite(boundingSizePx) ? Math.round(boundingSizePx) : 0;
-  return `${Math.max(1, size)}px`;
 }
 
 export function resolveFontFamilyFieldValue(

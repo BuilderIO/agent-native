@@ -73,7 +73,7 @@ export default defineAction({
 });
 ```
 
-Das ist derselbe Katalog wie die Liste `mcp: { connectorCatalog: [...] }` des Plugins, nur an der Action deklariert statt in einem separaten Array, das bei jeder Umbenennung nachgezogen werden muss. Beide Formen funktionieren, und eine App kann Action für Action umstellen. Alles, was ausgelassen wird, bleibt über `tool-search` auffindbar.
+Das ist derselbe Katalog wie die Liste `mcp: { connectorCatalog: [...] }` des Plugins, nur an der Action deklariert statt in einem separaten Array, das bei jeder Umbenennung nachgezogen werden muss. Beide Formen funktionieren, und eine App kann Action für Action umstellen. Eine ausgelassene Action steht nicht im Standardkatalog externer Agenten. `mcpTool: "search"` stellt eine Action bereit, ohne sie aufzulisten: `tool-search` findet sie, und `call-tool` führt sie aus. Für jede andere Action, die Ihr Agent aufrufen kann, nennt `tool-search` passende Treffer als nicht bereitgestellt, damit ein angemeldeter externer Agent die Aufgabe an `ask_app` übergeben kann.
 
 Die umgekehrte Kombination – `agentTool: false` mit `mcpTool: true` – macht eine Action **MCP-only**: Externe Agenten bekommen sie, der Agent Ihrer eigenen App sieht sie nie. Nutzen Sie das für den Export, die Synchronisierung oder die Übergabe, die ein externes Tool braucht und Ihr eigener Agent nie aufrufen muss.
 
@@ -166,13 +166,15 @@ Eine Handvoll Actions sind zu folgenreich, um den Agenten sie allein ausführen 
 
 Wenn `needsApproval` weggelassen wird, bleibt das Verhalten byte-für-byte unverändert. Auf dem üblichen Pfad entstehen keine zusätzlichen Kosten.
 
-Das funktioniert genauso für Actions im alten `parameters`-Stil wie für schemabasierte Actions. Es funktioniert auch genauso für den In-App-Agenten, Sub-Agenten, A2A- und MCP-Aufrufer, da jede Agent-Oberfläche durch dieselbe Schleife läuft.
+Das funktioniert genauso für Actions im alten `parameters`-Stil wie für schema-basierte Actions. Der In-App-Agent und seine Subagenten pausieren in der Agent-Schleife. MCP und A2A nutzen eigene Freigabeabläufe.
+
+Direkte Aufrufe über die [HTTP API](/docs/http-api) können keine menschliche Freigabe erteilen. Die Route führt eine geschützte Aktion nur für die nachgewiesene App-UI oder das MCP-Verzeichnis-Widget der App aus. Andere direkte HTTP-Aufrufe erhalten `409` mit `errorCode: "approval_required"`. Eine Service-Identität kann nicht freigeben. Der gemeinsame Client sendet bei angemeldeten Schreibzugriffen eine kurzlebige UI-Berechtigung mit. Ein Aufruf ohne Nachweis erhält `403` mit `errorCode: "ui_capability_required"`; danach holt der Client die Berechtigung und versucht es einmal erneut. A2A-Aufgaben verwenden einen eigenen Freigabeablauf statt dieser HTTP-Antwort. Die Aufgabe wartet auf die Freigabe ihres Eigentümers und führt den genehmigten Tool-Aufruf danach erneut aus. Der lokale CLI-Befehl `pnpm action ...` prüft `needsApproval` ebenfalls anhand der vorbereiteten, geparsten Eingabe mit Standardwerten und Aufrufer `cli`. Er verlangt eine Terminalbestätigung oder einen von der Person genehmigten erneuten Aufruf mit `--approved`. Siehe [CLI-Freigabe](/docs/actions-other-surfaces#cli). Behandle dieses Feld als Freigabeablauf, nicht als Autorisierungsgrenze.
 
 ### Wie die Schleife pausiert {#loop}
 
 Wenn der Agent eine gesperrte Action aufruft und dieser konkrete Aufruf **noch nicht** genehmigt wurde, führt die Schleife `run()` **nicht** aus. Stattdessen:
 
-1. Löst sie die Sperre auf. Bei einem Prädikat ruft die Schleife `needsApproval(input, ctx)` auf. Wenn dieser Aufruf einen Fehler wirft, behandelt die Schleife ihn wie ein `true`-Ergebnis, sodass die Action eine Genehmigung verlangt.
+1. Löst sie die Sperre auf. Zuerst bereitet die Schleife den Aufruf vor: Sie validiert die Argumente und wendet die Standardwerte und Umwandlungen des Schemas an. Ein ungültiger Aufruf endet hier mit seinem Validierungsfehler, und niemand wird um Genehmigung gebeten. Bei einem Prädikat ruft die Schleife dann `needsApproval(args, ctx)` mit den vorbereiteten Argumenten auf, also denen, die `run()` erhalten würde. Wenn dieser Aufruf einen Fehler wirft, behandelt die Schleife ihn wie ein `true`-Ergebnis, sodass die Action eine Genehmigung verlangt.
 2. Sendet sie ein `tool_start`-Ereignis (damit die UI den Aufruf anzeigt), unmittelbar gefolgt von einem **`approval_required`**-Ereignis, und stoppt dann den Turn. Die Nebenwirkung der Action tritt nie ein.
 
 Das `approval_required`-Ereignis trägt alles, was der Client braucht, um ein Bedienelement darzustellen:
@@ -205,6 +207,8 @@ Bei `approval_required` rendert die Chat-UI ein **Genehmigen / Ablehnen**-Bedien
 - **Ablehnen** verwirft das Bedienelement lokal. Es wird nichts erneut ausgegeben, sodass die Action nie läuft.
 
 `approvedToolCalls` ist ein Feld der Chat-Anfrage (`AgentChatRequest.approvedToolCalls`). Schlüssel, die darin nicht vorhanden sind, bleiben pausiert. Die Genehmigung eines Aufrufs genehmigt nie einen anderen Aufruf. Da der Schlüssel inhaltsadressiert ist, autorisiert eine Genehmigung nur genau diesen Aufruf mit genau diesen Argumenten. Wenn das Modell später einen anderen Versand vorschlägt, wird das zu einem neuen Schlüssel und braucht seine eigene, frische Genehmigung.
+
+Der erneut ausgegebene Turn trägt außerdem die ID der ausstehenden Anfrage des Aufrufs in `approvedToolCallAskIds`. Der Server führt den Aufruf nur aus, solange diese Anfrage für denselben Benutzer und denselben Thread noch aussteht. Ein Schlüssel allein genehmigt also nichts, und nur die eigenen Seiten der App können eine Genehmigung über `agentNative.submitChat` weiterreichen.
 
 ### End-to-End {#flow}
 
@@ -405,12 +409,12 @@ Eine Create-Action ruft keinen der beiden Helfer auf. Sie muss beim Einfügen de
 
 Die vier Mechanismen sind nicht austauschbar:
 
-| Mechanismus                       | Frage, die er beantwortet                                         | Gilt für                                      |
-| --------------------------------- | ----------------------------------------------------------------- | --------------------------------------------- |
-| `access`                          | Hält der Aufrufer die deklarierte Rolle oder Mitgliedschaft?      | Alle sechs Dispatch-Stellen                   |
-| `authorize`                       | Darf dieser Aufrufer die Operation überhaupt ausführen?           | Alle sechs Dispatch-Stellen                   |
-| `needsApproval`                   | Soll ein Mensch diesen konkreten erlaubten Aufruf genehmigen?     | Nur die Agentenschleife                       |
-| `accessFilter()`/`assertAccess()` | Welche Zeilen darf dieser erlaubte Aufrufer sehen oder schreiben? | Innerhalb von `run()`, pro Abfrage oder Zeile |
+| Mechanismus                       | Frage, die er beantwortet                                         | Gilt für                                                  |
+| --------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------- |
+| `access`                          | Hält der Aufrufer die deklarierte Rolle oder Mitgliedschaft?      | Alle sechs Dispatch-Stellen                               |
+| `authorize`                       | Darf dieser Aufrufer die Operation überhaupt ausführen?           | Alle sechs Dispatch-Stellen                               |
+| `needsApproval`                   | Soll ein Mensch diesen konkreten erlaubten Aufruf genehmigen?     | Agent, MCP, A2A, CLI. HTTP schützt Aufrufe ohne Nachweis. |
+| `accessFilter()`/`assertAccess()` | Welche Zeilen darf dieser erlaubte Aufrufer sehen oder schreiben? | Innerhalb von `run()`, pro Abfrage oder Zeile             |
 
 Eine eingeschränkte Write-Action braucht typischerweise sowohl `authorize` als auch eine Zeilenprüfung. Das eine hält Nicht-Coaches aus der Operation heraus. Das andere hält einen Coach aus dem Plan einer anderen Org heraus. Die Zeilenprüfung ist `assertAccess()`, oder `access`, wenn die ID der Zeile ein Eingabefeld ist. `needsApproval` ist eine separate Achse. Es schränkt nie ein, wer aufrufen darf, sondern nur, ob der Agent unbeaufsichtigt fortfahren darf.
 

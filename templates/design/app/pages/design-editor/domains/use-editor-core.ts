@@ -1,12 +1,5 @@
-import {
-  isAssistantChatHistoryVersion,
-  type AssistantChatHistoryVersion,
-} from "@agent-native/core/client/agent-chat";
 import { useSession } from "@agent-native/core/client/hooks";
-import {
-  getBuilderParentOrigin,
-  isEmbedAuthActive,
-} from "@agent-native/core/client/host";
+import { isEmbedAuthActive } from "@agent-native/core/client/host";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   useIsMcpAppWidgetEmbed,
@@ -14,7 +7,7 @@ import {
 } from "@agent-native/core/client/mcp-app-host";
 import { useFileUploadStatus } from "@agent-native/core/client/uploads";
 import { useExternalAgentHost } from "@agent-native/toolkit/app/chat";
-import { type AssistantChatHistoryConfig } from "@agent-native/toolkit/app/chat/chat/history-types";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   useState,
@@ -26,7 +19,6 @@ import {
   type SetStateAction,
 } from "react";
 import { useParams, useLocation } from "react-router";
-import { toast } from "sonner";
 
 import type { PreviewThemeStatus } from "@/components/design/design-canvas/preview-theme";
 import { formatShortcutLabel } from "@/components/design/keyboard-shortcuts";
@@ -37,11 +29,15 @@ import type {
 } from "@/components/design/types";
 import { useDetectedFigmaComposerLink } from "@/components/editor/FigmaLinkComposerBubble";
 import { useApplePlatform } from "@/hooks/use-shortcut-label";
+import { getDesignHostChannel } from "@/host/design-host-channel";
 import {
   builderSelectionChip,
   sendBuilderSelectionContext,
 } from "@/lib/builder-host-chat";
 import { isBuilderHostEmbed } from "@/lib/builder-host-origin";
+import { leaveCanvasOutcomeDesign } from "@/lib/canvas-load-outcome";
+import { setCanvasOutcomeContext } from "@/lib/canvas-outcome-tracking";
+import { createDesignChatHistory } from "@/lib/design-chat-history";
 import { isEmbedChromeRequested } from "@/lib/embed-chrome";
 import { SHELL_DESIGN_ID } from "@/lib/shell-design";
 
@@ -76,6 +72,7 @@ import {
 import { usePerformanceBufferGuard } from "../performance-buffer-guard";
 import { endedTextEditClosesActiveSession } from "../text-edit-utils";
 import { type DesignTool, type EditorMode } from "../types";
+import { readVisualEditPublisherSession } from "../visual-edit-publisher-session";
 
 export function useEditorCore() {
   const t = useT();
@@ -89,6 +86,13 @@ export function useEditorCore() {
   const isSignedIn = Boolean(session?.email);
   const sessionResolved = !sessionLoading;
   const location = useLocation();
+  useEffect(() => {
+    setCanvasOutcomeContext({
+      designId: id,
+      signedIn: sessionResolved ? isSignedIn : undefined,
+    });
+  }, [id, isSignedIn, sessionResolved]);
+  useEffect(() => leaveCanvasOutcomeDesign, []);
   usePerformanceBufferGuard();
   const initialEditorUrlRef = useRef<{
     designId: string | undefined;
@@ -130,6 +134,7 @@ export function useEditorCore() {
       embedded,
       embedChromeRequested,
       widgetEmbed,
+      minimalUiRequested: searchParams.get("minimalUi") === "1",
     });
   const [builderHostConfirmed, setBuilderHostConfirmed] = useState(() =>
     isBuilderHostEmbed(),
@@ -150,10 +155,10 @@ export function useEditorCore() {
             height: Math.round(box.height),
           }
         : null;
-    window.parent.postMessage(
-      { type: HOST_CHAT_SLOT_MESSAGE, data: { rect } },
-      getBuilderParentOrigin() ?? "*",
-    );
+    getDesignHostChannel().send({
+      type: HOST_CHAT_SLOT_MESSAGE,
+      data: { rect },
+    });
   }, [hostEmbeddedEditor]);
   const attachHostChatSlot = useCallback(
     (node: HTMLDivElement | null) => {
@@ -174,10 +179,10 @@ export function useEditorCore() {
     window.addEventListener("resize", postHostChatSlotRect);
     return () => {
       window.removeEventListener("resize", postHostChatSlotRect);
-      window.parent.postMessage(
-        { type: HOST_CHAT_SLOT_MESSAGE, data: { rect: null } },
-        getBuilderParentOrigin() ?? "*",
-      );
+      getDesignHostChannel().send({
+        type: HOST_CHAT_SLOT_MESSAGE,
+        data: { rect: null },
+      });
     };
   }, [hostEmbeddedEditor, postHostChatSlotRect]);
 
@@ -185,38 +190,10 @@ export function useEditorCore() {
     () => (id ? ({ type: "design" as const, id } as const) : null),
     [id],
   );
-  const designChatHistory = useMemo<
-    AssistantChatHistoryConfig | undefined
-  >(() => {
-    if (!designChatScope) return undefined;
-    const designId = designChatScope.id;
-    return {
-      list: {
-        action: "list-design-versions",
-        args: (threadId) => ({
-          designId,
-          limit: 100,
-          ...(threadId ? { threadId } : {}),
-        }),
-        getVersions: (result: unknown) => {
-          const versions =
-            result && typeof result === "object"
-              ? (result as { versions?: unknown }).versions
-              : undefined;
-          return Array.isArray(versions)
-            ? versions.filter(isAssistantChatHistoryVersion)
-            : null;
-        },
-      },
-      restore: {
-        action: "restore-design-version",
-        args: (version: AssistantChatHistoryVersion) => ({
-          designId,
-          versionId: version.id,
-        }),
-      },
-    };
-  }, [designChatScope]);
+  const designChatHistory = useMemo(
+    () => (id ? createDesignChatHistory(id) : undefined),
+    [id],
+  );
   const {
     link: detectedFigmaComposerLink,
     onComposerTextChange: handleComposerTextChange,
@@ -379,8 +356,10 @@ export function useEditorCore() {
             requestTransactionId: next.transactionId ?? null,
           });
         }
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
         return;
       }
@@ -437,6 +416,7 @@ export function useEditorCore() {
           (status.kind === "unavailable" ||
             (previous.kind === "ready" &&
               previous.scheme === status.scheme &&
+              previous.authored === status.authored &&
               previous.darkStyles === status.darkStyles))
         ) {
           return current;
@@ -469,7 +449,7 @@ export function useEditorCore() {
   ] = useState<number | null>(null);
   const pendingVisualEditPublicationRevisionRef = useRef(0);
   const pendingVisualEditBridgeRevisionSyncKeyRef = useRef<string | null>(null);
-  const pendingVisualEditPublisherIdRef = useRef(crypto.randomUUID());
+  const pendingVisualEditPublisherIdRef = useRef<string>(crypto.randomUUID());
   const pendingVisualEditClearRequestedRef = useRef<string | null>(null);
   const pendingVisualEditHadPendingRef = useRef<string | null>(null);
   const pendingVisualEditHandoffPublicationRef =
@@ -485,9 +465,10 @@ export function useEditorCore() {
   const pendingVisualEditReloadedHandoffRef =
     useRef<VisualEditHandoffPublicationState | null>(null);
   useEffect(() => {
-    pendingVisualEditPublicationRevisionRef.current = 0;
+    const publisherSession = readVisualEditPublisherSession(id);
+    pendingVisualEditPublicationRevisionRef.current = publisherSession.revision;
     pendingVisualEditBridgeRevisionSyncKeyRef.current = null;
-    pendingVisualEditPublisherIdRef.current = crypto.randomUUID();
+    pendingVisualEditPublisherIdRef.current = publisherSession.publisherId;
     pendingVisualEditClearRequestedRef.current = null;
     pendingVisualEditHadPendingRef.current = null;
     pendingVisualEditHandoffPublicationRef.current = null;

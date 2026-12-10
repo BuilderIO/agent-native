@@ -1,16 +1,15 @@
 // @vitest-environment happy-dom
 
+import { TooltipProvider } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import { act, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 import enUS from "../../../i18n/en-US";
 import {
   BLEND_MODE_GROUPS,
   BLEND_MODE_OPTIONS,
-} from "./color-picker-paint-types";
+} from "../edit-panel/style-options";
 import { DesignColorPicker } from "./DesignColorPicker";
 
 vi.mock("@agent-native/core/client/i18n", () => ({
@@ -76,7 +75,8 @@ const popover = () =>
     '[data-design-chrome-region="right-panel"]',
   )!;
 const paintRow = () =>
-  popover().querySelector<HTMLElement>("div.border-b.h-10")!;
+  popover().querySelector<HTMLElement>('button[aria-label="Solid"]')
+    ?.parentElement as HTMLElement;
 const rowLabels = () =>
   Array.from(paintRow().querySelectorAll("button")).map((button) =>
     button.getAttribute("aria-label"),
@@ -85,10 +85,29 @@ const rowButton = (label: string) =>
   paintRow().querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`)!;
 
 describe("paint row", () => {
+  it("limits a native paint to its declared stop count inside the normal picker", () => {
+    renderPicker({
+      value: `linear-gradient(90deg, ${Array.from({ length: 8 }, (_, index) => `#ff0000 ${(index * 100) / 7}%`).join(", ")})`,
+      supportedPaintTypes: ["solid", "linear", "radial", "angular", "diamond"],
+      maxGradientStops: 8,
+    });
+    expect(rowLabels()).toEqual(["Solid", "Gradient"]);
+    expect(
+      popover().querySelector('button[aria-label="Gradient settings"]'),
+    ).not.toBeNull();
+    expect(
+      popover().querySelector<HTMLButtonElement>(
+        'button[aria-label="Add stop"]',
+      )?.disabled,
+    ).toBe(true);
+    expect(
+      popover().querySelector('[role="combobox"][aria-label="Type"]'),
+    ).not.toBeNull();
+  });
   it("has Solid, Gradient, Image and Shader on the left, and no per-kind gradient icons", () => {
     renderPicker({
       supportedPaintTypes: ["solid", "linear", "radial", "image", "shader"],
-      glslShaderContext: { designId: "d1" },
+      shaderContext: { designId: "d1" },
     });
     expect(rowLabels()).toEqual(["Solid", "Gradient", "Image", "Shader"]);
     for (const kind of ["Linear", "Radial", "Angular", "Diamond"]) {
@@ -98,15 +117,10 @@ describe("paint row", () => {
     }
   });
 
-  it("keeps None reachable where a caller allows it, after the four paints", () => {
-    renderPicker({ glslShaderContext: { designId: "d1" } });
-    expect(rowLabels()).toEqual([
-      "Solid",
-      "Gradient",
-      "Image",
-      "Shader",
-      "None",
-    ]);
+  // oracle-change: the paint row no longer offers None, so its clear-fill test is gone
+  it("offers no None paint in the row", () => {
+    renderPicker({ shaderContext: { designId: "d1" } });
+    expect(rowLabels()).toEqual(["Solid", "Gradient", "Image", "Shader"]);
   });
 
   it("puts Blend and Contrast on the right, in that order, when both apply", () => {
@@ -137,7 +151,7 @@ describe("paint row", () => {
 
   it("has no row when there is one paint to choose and nothing to the right", () => {
     renderPicker({ supportedPaintTypes: ["solid"] });
-    expect(popover().querySelector("div.border-b.h-10")).toBeNull();
+    expect(popover().querySelector('button[aria-label="Solid"]')).toBeNull();
   });
 
   it("shows the Gradient paint as active for any gradient kind", () => {
@@ -164,13 +178,6 @@ describe("paint row", () => {
     });
     act(() => rowButton("Gradient").click());
     expect(onPaintTypeChange).not.toHaveBeenCalled();
-  });
-
-  it("clears the fill from None", () => {
-    const onChange = vi.fn();
-    renderPicker({ onChange, onChangeComplete: vi.fn() });
-    act(() => rowButton("None").click());
-    expect(onChange).toHaveBeenCalledWith("transparent");
   });
 });
 

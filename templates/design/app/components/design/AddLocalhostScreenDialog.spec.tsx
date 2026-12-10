@@ -40,6 +40,10 @@ vi.mock("@agent-native/core/client/i18n", () => ({
         (
           {
             "designEditor.addLocalhostScreen.noRoutes": "No matching routes",
+            "designEditor.addLocalhostScreen.noDiscoveredRoutes":
+              "This app has no discovered routes. Type a path to add a screen.",
+            "designEditor.import.localDescription":
+              "Connect any running local app with /visual-edit.",
             "common.genericError": "Something went wrong",
           } as Record<string, string>
         )[key] ??
@@ -53,17 +57,16 @@ vi.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ invalidateQueries: mocks.invalidateQueries }),
 }));
 
-vi.mock("@tabler/icons-react", () => ({
-  IconDeviceDesktop: () => null,
-  IconDeviceMobile: () => null,
-  IconPlus: () => null,
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: vi.fn(), success: vi.fn() },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
-vi.mock("sonner", () => ({
-  toast: { error: vi.fn(), success: vi.fn() },
-}));
-
-vi.mock("@/components/ui/button", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/button", () => ({
   Button: ({
     children,
     onClick,
@@ -77,51 +80,71 @@ vi.mock("@/components/ui/button", () => ({
   ),
 }));
 
-vi.mock("@/components/ui/command", () => ({
-  Command: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
-  ),
-  CommandEmpty: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
-  ),
-  CommandGroup: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
-  ),
-  CommandInput: ({
-    value,
-    onValueChange,
-    placeholder,
-  }: {
+vi.mock("@agent-native/toolkit/ui/base-ui/autocomplete", async () => {
+  const React = await import("react");
+  const Context = React.createContext<{
+    items: unknown[];
     value: string;
-    onValueChange: (value: string) => void;
-    placeholder: string;
-  }) => (
-    <input
-      value={value}
-      onChange={(event) => onValueChange(event.currentTarget.value)}
-      placeholder={placeholder}
-    />
-  ),
-  CommandItem: ({
-    children,
-    onSelect,
-  }: {
-    children: React.ReactNode;
-    onSelect?: () => void;
-  }) => (
-    <button type="button" onClick={onSelect}>
-      {children}
-    </button>
-  ),
-  CommandList: ({ children }: { children: React.ReactNode }) => (
-    <div>{children}</div>
-  ),
-}));
+    onValueChange: (value: string, details: { reason: string }) => void;
+  }>({ items: [], value: "", onValueChange: () => {} });
+  return {
+    Autocomplete: ({
+      children,
+      items,
+      value,
+      onValueChange,
+    }: {
+      children: React.ReactNode;
+      items: unknown[];
+      value: string;
+      onValueChange: (value: string, details: { reason: string }) => void;
+    }) => (
+      <Context.Provider value={{ items, value, onValueChange }}>
+        <div>{children}</div>
+      </Context.Provider>
+    ),
+    AutocompleteInput: ({ placeholder }: { placeholder: string }) => {
+      const { value, onValueChange } = React.useContext(Context);
+      return (
+        <input
+          value={value}
+          onChange={(event) =>
+            onValueChange(event.currentTarget.value, { reason: "input-change" })
+          }
+          placeholder={placeholder}
+        />
+      );
+    },
+    AutocompleteEmpty: ({ children }: { children: React.ReactNode }) => {
+      const { items } = React.useContext(Context);
+      return items.length === 0 ? <div>{children}</div> : null;
+    },
+    AutocompleteList: ({
+      children,
+    }: {
+      children: (item: unknown) => React.ReactNode;
+    }) => {
+      const { items } = React.useContext(Context);
+      return <div>{items.map((item) => children(item))}</div>;
+    },
+    AutocompleteItem: ({
+      children,
+      onClick,
+    }: {
+      children: React.ReactNode;
+      onClick?: () => void;
+    }) => (
+      <button type="button" onClick={onClick}>
+        {children}
+      </button>
+    ),
+  };
+});
 
-vi.mock("@/components/ui/dialog", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/dialog", () => ({
   Dialog: ({ open, children }: { open: boolean; children: React.ReactNode }) =>
     open ? <div>{children}</div> : null,
-  DialogContent: ({ children }: { children: React.ReactNode }) => (
+  DialogPopup: ({ children }: { children: React.ReactNode }) => (
     <div>{children}</div>
   ),
   DialogDescription: ({ children }: { children: React.ReactNode }) => (
@@ -135,11 +158,11 @@ vi.mock("@/components/ui/dialog", () => ({
   ),
 }));
 
-vi.mock("@/components/ui/select", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/select", () => ({
   Select: ({ children }: { children: React.ReactNode }) => (
     <div>{children}</div>
   ),
-  SelectContent: ({ children }: { children: React.ReactNode }) => (
+  SelectPopup: ({ children }: { children: React.ReactNode }) => (
     <div>{children}</div>
   ),
   SelectItem: ({ children }: { children: React.ReactNode }) => (
@@ -151,7 +174,7 @@ vi.mock("@/components/ui/select", () => ({
   SelectValue: () => null,
 }));
 
-vi.mock("@/components/ui/skeleton", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/skeleton", () => ({
   Skeleton: () => <div data-testid="skeleton" />,
 }));
 
@@ -213,6 +236,26 @@ describe("AddLocalhostScreenDialog localhost route selection", () => {
     expect(container.textContent).not.toContain('Add "/login"');
   });
 
+  it("explains missing connections before search and shows route empty state after", () => {
+    mocks.connectionResult = {
+      data: { connections: [] },
+      isFetching: false,
+    };
+    renderDialog();
+
+    expect(container.textContent).toContain(
+      "Connect any running local app with /visual-edit.",
+    );
+    expect(container.textContent).not.toContain("No matching routes");
+
+    searchFor("/login");
+
+    expect(container.textContent).toContain("No matching routes");
+    expect(container.textContent).not.toContain(
+      "Connect any running local app with /visual-edit.",
+    );
+  });
+
   it("does not use cached routes while the connection request is loading", () => {
     mocks.connectionResult = {
       data: {
@@ -264,6 +307,28 @@ describe("AddLocalhostScreenDialog localhost route selection", () => {
     expect(container.textContent).toContain("No matching routes");
     expect(container.textContent).not.toContain('Add "/login"');
     expect(mocks.mutate).not.toHaveBeenCalled();
+  });
+
+  it("explains when a selected app has no discovered routes", () => {
+    mocks.connectionResult = {
+      data: {
+        connections: [{ id: "localhost-1", name: "Local app", routes: [] }],
+      },
+      isFetching: false,
+    };
+    renderDialog("localhost-1");
+
+    expect(container.textContent).toContain(
+      "This app has no discovered routes. Type a path to add a screen.",
+    );
+    expect(container.textContent).not.toContain('Add "/login"');
+
+    searchFor("/login");
+
+    expect(container.textContent).not.toContain(
+      "This app has no discovered routes. Type a path to add a screen.",
+    );
+    expect(container.textContent).toContain('Add "/login"');
   });
 
   it("adds a custom route through the selected localhost connection", () => {

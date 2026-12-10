@@ -1,10 +1,9 @@
-import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { invoke } from "@tauri-apps/api/core";
 import React from "react";
 import ReactDOM from "react-dom/client";
 
-import { i18nCatalog } from "../../app/i18n";
 import { App, installAuthFetchInterceptor } from "./app";
+import { DesktopProviders } from "./desktop-providers";
 import { installBrowserPreview } from "./dev/browser-preview";
 import { initDesktopSentry } from "./lib/sentry";
 import { asDesktopSettingsTab } from "./lib/settings-navigation";
@@ -16,6 +15,7 @@ import { MeetingNotification } from "./overlays/meeting-notification";
 import { MeetingNub } from "./overlays/meeting-nub";
 import { MonitorPicker } from "./overlays/monitor-picker";
 import { Preparing } from "./overlays/preparing";
+import { QuitRecoveryDialog } from "./overlays/quit-recovery-dialog";
 import { RecordingPill } from "./overlays/record-pill";
 import { MeetingPill } from "./overlays/recording-pill";
 import { RegionGuideEditor, RegionGuides } from "./overlays/region-guides";
@@ -196,8 +196,11 @@ if (rootEl) {
   installBeforeUnloadCleanup();
   installHeapDebugLog();
   ReactDOM.createRoot(rootEl).render(
-    <AgentNativeI18nProvider catalog={i18nCatalog} persistPreference={false}>
+    <DesktopProviders>
       {pickRoute(route)}
-    </AgentNativeI18nProvider>,
+      {route === "popover" || route === "settings" ? (
+        <QuitRecoveryDialog />
+      ) : null}
+    </DesktopProviders>,
   );
 }

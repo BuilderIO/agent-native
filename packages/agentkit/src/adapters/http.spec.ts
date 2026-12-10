@@ -27,6 +27,37 @@ const sseEvent = (sequence: number): AgentEvent => ({
 });
 
 describe("AgentKit HTTP adapter", () => {
+  it("reads the durable status for a queued submission receipt", async () => {
+    const getQueuedSubmissionStatus = vi.fn(async () => ({
+      state: "expired" as const,
+    }));
+    const handler = createAgentKitHttpHandler({
+      transport: {
+        async startRun() {
+          return { runId: "run-1" };
+        },
+        async *subscribeToRun() {},
+        async cancelRun() {},
+        getQueuedSubmissionStatus,
+      },
+    });
+    const transport = createAgentKitHttpTransport({
+      baseUrl: "https://agentkit.test/agentkit",
+      fetch: (input, init) => handler(new Request(input, init)),
+    });
+
+    await expect(
+      transport.getQueuedSubmissionStatus?.({
+        threadId: "thread-1",
+        messageId: "queued-1",
+      }),
+    ).resolves.toEqual({ state: "expired" });
+    expect(getQueuedSubmissionStatus).toHaveBeenCalledWith(
+      { threadId: "thread-1", messageId: "queued-1" },
+      expect.anything(),
+    );
+  });
+
   it("round-trips commands and resumable SSE through Fetch primitives", async () => {
     const events: AgentEvent[] = [
       {
@@ -573,6 +604,55 @@ describe("AgentKit HTTP adapter", () => {
     await expect(response.text()).rejects.toThrow(
       "must be contiguous after sequence 1",
     );
+  });
+
+  it("streams an omission range as a contiguous cursor jump and skips another run's events", async () => {
+    const base = {
+      threadId: "thread-1",
+      occurredAt: "2026-08-29T00:00:00.000Z",
+    };
+    const handler = createAgentKitHttpHandler({
+      transport: {
+        async startRun() {
+          return { runId: "run-1" };
+        },
+        async *subscribeToRun() {
+          yield {
+            ...base,
+            id: "omitted",
+            runId: "run-1",
+            sequence: 1,
+            type: "x-agent-native.persisted-event-omission-range",
+            payload: { lastSequence: 200 },
+          } as AgentEvent;
+          yield {
+            ...base,
+            id: "stale",
+            runId: "run-old",
+            sequence: 3,
+            type: "run.started",
+          } as AgentEvent;
+          yield {
+            ...base,
+            id: "done",
+            runId: "run-1",
+            sequence: 201,
+            type: "run.completed",
+          } as AgentEvent;
+        },
+        async cancelRun() {},
+      },
+    });
+
+    const response = await handler(
+      new Request(
+        "https://agentkit.test/agentkit/runs/run-1/events?threadId=thread-1",
+      ),
+    );
+    const text = await response.text();
+    expect(text).toContain("id: 1\n");
+    expect(text).toContain("id: 201\n");
+    expect(text).not.toContain("run-old");
   });
 
   it("propagates one correlation id through request envelopes, headers, and errors", async () => {
@@ -1257,6 +1337,68 @@ describe("AgentKit HTTP adapter", () => {
       { threadId: "thread-1", messageId: "message-1" },
       expect.anything(),
     );
+  });
+
+  it("persists a whole-queue reorder through the protocol route", async () => {
+    const reorderQueuedMessages = vi.fn(async () => undefined);
+    const handler = createAgentKitHttpHandler({
+      transport: {
+        async startRun() {
+          return { runId: "run-1" };
+        },
+        async *subscribeToRun() {},
+        async cancelRun() {},
+        reorderQueuedMessages,
+      },
+    });
+    const transport = createAgentKitHttpTransport({
+      baseUrl: "https://agentkit.test/agentkit",
+      fetch: (input, init) => handler(new Request(input, init)),
+    });
+
+    await transport.reorderQueuedMessages?.({
+      threadId: "thread-1",
+      messageIds: ["b", "a"],
+    });
+
+    expect(reorderQueuedMessages).toHaveBeenCalledWith(
+      { threadId: "thread-1", messageIds: ["b", "a"] },
+      expect.anything(),
+    );
+  });
+
+  it("rejects a reorder that repeats an id or names another thread", async () => {
+    const reorderQueuedMessages = vi.fn(async () => undefined);
+    const handler = createAgentKitHttpHandler({
+      transport: {
+        async startRun() {
+          return { runId: "run-1" };
+        },
+        async *subscribeToRun() {},
+        async cancelRun() {},
+        reorderQueuedMessages,
+      },
+    });
+    const put = (threadId: string, body: unknown) =>
+      handler(
+        new Request(
+          `https://agentkit.test/agentkit/threads/${threadId}/queue`,
+          {
+            method: "PUT",
+            body: JSON.stringify(createAgentProtocolEnvelope("request", body)),
+          },
+        ),
+      );
+
+    expect(
+      (await put("thread-1", { threadId: "thread-1", messageIds: ["a", "a"] }))
+        .status,
+    ).toBe(400);
+    expect(
+      (await put("thread-1", { threadId: "thread-2", messageIds: ["a"] }))
+        .status,
+    ).toBe(400);
+    expect(reorderQueuedMessages).not.toHaveBeenCalled();
   });
 
   it("negotiates explicit capability status over the discovery endpoint", async () => {

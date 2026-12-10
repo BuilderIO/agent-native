@@ -2,12 +2,14 @@ import { createHash } from "node:crypto";
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { connectionClientKey } from "./agent-connected.js";
+
 const trackMock = vi.hoisted(() => vi.fn());
 const connectionClaims = new Map<string, Record<string, unknown>>();
 vi.mock("../tracking/registry.js", () => ({
   isTrackingSuppressed: () => false,
   track: trackMock,
-  listTrackingProviders: () => ["test"],
+  listTrackingProviders: () => ["agent-native-analytics"],
 }));
 vi.mock("../settings/store.js", () => ({
   mutateSetting: async (
@@ -23,6 +25,12 @@ beforeEach(() => {
   trackMock.mockClear();
   connectionClaims.clear();
 });
+const trackedCalls = (matches: (name: string) => boolean) =>
+  trackMock.mock.calls.filter(([name]) => matches(String(name)));
+const agentConnectedCalls = () =>
+  trackedCalls((name) => name === "agent_connected");
+const authorizeFunnelCalls = () =>
+  trackedCalls((name) => name.startsWith("$mcp_oauth_"));
 
 const ssrfSafeFetchMock = vi.hoisted(() => vi.fn());
 
@@ -49,9 +57,19 @@ const getConfiguredLoginHtmlMock = vi.fn(() => ({
   html: "<form>Sign in</form>",
   status: 200,
 }));
+type HostEvent = { headers?: Record<string, string> };
+const isLoopbackRequestMock = vi.fn((event: HostEvent) =>
+  /^(localhost|127\.|\[?::1\]?)(:|$)/i.test(event.headers?.host ?? ""),
+);
 vi.mock("../server/auth.js", () => ({
   getSession: (...a: any[]) => getSessionMock(...a),
   getConfiguredLoginHtml: (...a: any[]) => getConfiguredLoginHtmlMock(...a),
+}));
+vi.mock("../server/loopback.js", () => ({
+  isLoopbackRequest: (event: HostEvent) => isLoopbackRequestMock(event),
+}));
+vi.mock("../server/better-auth-instance.js", () => ({
+  getAuthSecret: () => "mcp-oauth-test-secret",
 }));
 
 const getOrgDomainMock = vi.fn(async () => "builder.io");
@@ -388,7 +406,7 @@ describe("MCP OAuth route", () => {
         code_challenge_method: "S256",
       };
       const consent = await handleMcpOAuth(
-        event({ query: params }),
+        event({ query: params, headers: { "x-country": "US" } }),
         "/authorize",
       );
       const consentToken = (await consent.text()).match(
@@ -444,7 +462,7 @@ describe("MCP OAuth route", () => {
     };
     await connect();
     await connect();
-    expect(trackMock.mock.calls).toEqual([
+    expect(agentConnectedCalls()).toEqual([
       [
         "agent_connected",
         {
@@ -456,11 +474,195 @@ describe("MCP OAuth route", () => {
         { userId: "steve@example.com" },
       ],
     ]);
+    // The funnel events share the client key agent_connected reports.
+    expect(
+      new Set(authorizeFunnelCalls().map(([, props]) => props.$mcp_client_key)),
+    ).toEqual(new Set(["claude"]));
+  });
+
+  describe("AUTH_DISABLED identity", () => {
+    const verifier = "d".repeat(50);
+    const LOCAL = { host: "localhost:3000" };
+
+    async function authorizeParams(headers: Record<string, string> = {}) {
+      const client = await (
+        await handleMcpOAuth(
+          event({
+            method: "POST",
+            headers,
+            body: {
+              redirect_uris: ["http://localhost:5555/callback"],
+            } as unknown as Record<string, string>,
+          }),
+          "/register",
+        )
+      ).json();
+      return {
+        response_type: "code",
+        client_id: client.client_id,
+        redirect_uri: "http://localhost:5555/callback",
+        resource: getMcpOAuthAudiences(event({ headers }))[0],
+        code_challenge: challenge(verifier),
+        code_challenge_method: "S256",
+      };
+    }
+
+    async function connectOnLoopback() {
+      const params = await authorizeParams(LOCAL);
+      const consent = await handleMcpOAuth(
+        event({ query: params, headers: LOCAL }),
+        "/authorize",
+      );
+      expect(consent.status).toBe(200);
+      const consentToken =
+        /name="consent_token" value="([^"]+)"/.exec(
+          await consent.text(),
+        )?.[1] ?? "";
+      expect(consentToken).not.toBe("");
+      const approved = await handleMcpOAuth(
+        event({
+          method: "POST",
+          headers: LOCAL,
+          body: { ...params, decision: "approve", consent_token: consentToken },
+        }),
+        "/authorize",
+      );
+      const location = approved.headers.get("location") ?? "";
+      expect(location).not.toBe("");
+      const code = new URL(location).searchParams.get("code") ?? "";
+      expect(code).not.toBe("");
+      return { params, code };
+    }
+
+    beforeEach(() => {
+      getSessionMock.mockResolvedValue({ email: "dev@local.test" });
+    });
+
+    it("refuses consent and approval off loopback", async () => {
+      const params = await authorizeParams();
+      const consent = await handleMcpOAuth(
+        event({ query: params }),
+        "/authorize",
+      );
+      expect(consent.status).toBe(403);
+      expect(await consent.json()).toMatchObject({
+        error: "access_denied",
+        error_description: expect.stringMatching(/local development identity/),
+      });
+
+      const approve = await handleMcpOAuth(
+        event({
+          method: "POST",
+          body: { ...params, decision: "approve", consent_token: "forged" },
+        }),
+        "/authorize",
+      );
+      expect(approve.status).toBe(403);
+      expect(codes.size).toBe(0);
+    });
+
+    it("still completes consent and token exchange on loopback", async () => {
+      const { params, code } = await connectOnLoopback();
+      const token = await handleMcpOAuth(
+        event({
+          method: "POST",
+          headers: LOCAL,
+          body: {
+            grant_type: "authorization_code",
+            client_id: params.client_id,
+            redirect_uri: params.redirect_uri,
+            code,
+            code_verifier: verifier,
+          },
+        }),
+        "/token",
+      );
+      expect(token.status).toBe(200);
+      const refreshed = await handleMcpOAuth(
+        event({
+          method: "POST",
+          headers: LOCAL,
+          body: {
+            grant_type: "refresh_token",
+            client_id: params.client_id,
+            refresh_token: (await token.json()).refresh_token,
+          },
+        }),
+        "/token",
+      );
+      expect(refreshed.status).toBe(200);
+    });
+
+    it("refuses to exchange or refresh a dev identity grant off loopback", async () => {
+      const { params, code } = await connectOnLoopback();
+      const codeBody = {
+        grant_type: "authorization_code",
+        client_id: params.client_id,
+        redirect_uri: params.redirect_uri,
+        code,
+        code_verifier: verifier,
+      };
+      const hostedExchange = await handleMcpOAuth(
+        event({ method: "POST", body: codeBody }),
+        "/token",
+      );
+      expect(hostedExchange.status).toBe(400);
+      expect(await hostedExchange.json()).toMatchObject({
+        error: "invalid_grant",
+      });
+
+      const token = await handleMcpOAuth(
+        event({ method: "POST", headers: LOCAL, body: codeBody }),
+        "/token",
+      );
+      expect(token.status).toBe(200);
+      const hostedRefresh = await handleMcpOAuth(
+        event({
+          method: "POST",
+          body: {
+            grant_type: "refresh_token",
+            client_id: params.client_id,
+            refresh_token: (await token.json()).refresh_token,
+          },
+        }),
+        "/token",
+      );
+      expect(hostedRefresh.status).toBe(400);
+      expect(await hostedRefresh.json()).toMatchObject({
+        error: "invalid_grant",
+      });
+    });
+  });
+
+  it("counts token-endpoint refusals by reason and client kind without the token", async () => {
+    const response = await handleMcpOAuth(
+      event({
+        method: "POST",
+        body: {
+          grant_type: "refresh_token",
+          client_id: "https://client.example.com/metadata.json",
+          refresh_token: "secret-refresh-token-value",
+        },
+      }),
+      "/token",
+    );
+    expect(response.status).toBe(400);
+    const calls = trackedCalls((name) => name === "$mcp_token_grant");
+    expect(calls).toHaveLength(1);
+    expect(calls[0][1]).toMatchObject({
+      $mcp_oauth_grant_type: "refresh_token",
+      $mcp_oauth_outcome: "invalid_grant",
+      $mcp_oauth_reason: "unknown_or_revoked_refresh_token",
+      $mcp_client_kind: "cimd",
+    });
+    expect(JSON.stringify(trackMock.mock.calls)).not.toContain(
+      "secret-refresh-token-value",
+    );
   });
 
   it("does not record OAuth consent, invalid grants or failed issuance", async () => {
     await openConsent();
-    expect(trackMock).not.toHaveBeenCalled();
+    expect(agentConnectedCalls()).toEqual([]);
     const response = await handleMcpOAuth(
       event({
         method: "POST",
@@ -475,7 +677,7 @@ describe("MCP OAuth route", () => {
       "/token",
     );
     expect(response.status).toBe(400);
-    expect(trackMock).not.toHaveBeenCalled();
+    expect(agentConnectedCalls()).toEqual([]);
   });
 
   it("serves protected-resource and authorization-server metadata", async () => {
@@ -514,6 +716,28 @@ describe("MCP OAuth route", () => {
       await expect(protectedRes.json()).resolves.toMatchObject({
         resource: "https://mail.agent-native.com/dispatch/mcp",
       });
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("answers the RFC 9728 path-inserted URL of a mounted app's resource", async () => {
+    vi.stubEnv("VITE_APP_BASE_PATH", "/dispatch");
+    try {
+      const pathForm = handleMcpOAuthProtectedResourceMetadata(
+        event({
+          pathname: "/.well-known/oauth-protected-resource/dispatch/mcp",
+        }),
+      );
+      expect(pathForm.status).toBe(200);
+      await expect(pathForm.json()).resolves.toMatchObject({
+        resource: "https://mail.agent-native.com/dispatch/mcp",
+        authorization_servers: ["https://mail.agent-native.com/dispatch"],
+      });
+      const otherApp = handleMcpOAuthProtectedResourceMetadata(
+        event({ pathname: "/.well-known/oauth-protected-resource/mail/mcp" }),
+      );
+      expect(otherApp.status).toBe(404);
     } finally {
       vi.unstubAllEnvs();
     }
@@ -1078,6 +1302,329 @@ describe("MCP OAuth route", () => {
     );
     expect(res.status).toBe(200);
     await expect(res.text()).resolves.toContain("Sign in");
+  });
+
+  describe("authorize funnel events", () => {
+    const chatgptRedirect = "https://chatgpt.com/connector/oauth/abc123";
+    const verifier = "v".repeat(50);
+
+    async function openAuthorize(
+      query: Record<string, string> = {},
+      resource = "https://mail.agent-native.com/mcp/directory",
+      connector = { name: "ChatGPT", redirect: chatgptRedirect },
+      headers: Record<string, string> = { "x-country": "US" },
+    ) {
+      const client = await (
+        await handleMcpOAuth(
+          event({
+            method: "POST",
+            body: {
+              client_name: connector.name,
+              redirect_uris: [connector.redirect],
+            } as any,
+          }),
+          "/register",
+        )
+      ).json();
+      const params = {
+        response_type: "code",
+        client_id: client.client_id,
+        redirect_uri: connector.redirect,
+        resource,
+        code_challenge: challenge(verifier),
+        code_challenge_method: "S256",
+        state: "secret-state",
+        ...query,
+      };
+      const response = await handleMcpOAuth(
+        event({ query: params, headers }),
+        "/authorize",
+        { appId: "agent-native-mail", appName: "Mail" },
+      );
+      return { response, params };
+    }
+
+    it("counts a signed-out open as an open and a login wall, tagged by client and route", async () => {
+      getSessionMock.mockResolvedValueOnce(null);
+      const { response } = await openAuthorize();
+
+      expect(response.status).toBe(200);
+      const tags = {
+        $mcp_oauth_route: "directory",
+        $mcp_app_id: "mail",
+        $mcp_server_name: "Mail",
+        $mcp_client_name: "ChatGPT",
+        $mcp_client_key: connectionClientKey("ChatGPT"),
+        $mcp_redirect_host: "chatgpt.com",
+        $mcp_vendor_client: "openai",
+        $mcp_vendor_source: "redirect_host",
+      };
+      expect(authorizeFunnelCalls()).toEqual([
+        [
+          "$mcp_oauth_authorize_opened",
+          expect.objectContaining({ ...tags, $mcp_oauth_signed_in: false }),
+          expect.objectContaining({
+            anonymousId: expect.stringMatching(/^mcp_/),
+            sessionId: expect.stringMatching(/^mcp_/),
+          }),
+        ],
+        [
+          "$mcp_oauth_login_wall_shown",
+          expect.objectContaining(tags),
+          expect.objectContaining({
+            anonymousId: expect.stringMatching(/^mcp_/),
+            sessionId: expect.stringMatching(/^mcp_/),
+          }),
+        ],
+      ]);
+
+      const openSource = authorizeFunnelCalls()[0][2] as {
+        anonymousId: string;
+        sessionId: string;
+      };
+      const wallSource = authorizeFunnelCalls()[1][2];
+      expect(wallSource).toEqual(openSource);
+      const cookies = response.headers.get("set-cookie") ?? "";
+      expect(cookies).toContain("an_aid=");
+      expect(cookies).toContain("an_sid=");
+      expect(cookies).toContain("an_mcp_signup=");
+      expect(cookies).toContain("HttpOnly");
+      const mcpToken = cookies.match(/(?:^|,\s*)an_mcp_signup=([^;,]+)/)?.[1];
+      const { decodeMcpSignupAttribution } =
+        await import("../server/mcp-signup-attribution.js");
+      expect(
+        decodeMcpSignupAttribution(mcpToken, "mcp-oauth-test-secret"),
+      ).toMatchObject({
+        signupOrigin: "mcp_oauth",
+        vendorHint: "openai",
+        anonymousId: openSource.anonymousId,
+        sessionId: openSource.sessionId,
+        firstTouchPathAllowed: true,
+      });
+    });
+
+    it("expires analytics identifiers without performance consent", async () => {
+      getSessionMock.mockResolvedValueOnce(null);
+      const { response } = await openAuthorize({}, undefined, undefined, {
+        cookie: "an_consent=1.p0.t1; an_sid=old-session; an_aid=old-anonymous",
+      });
+
+      expect(response.status).toBe(200);
+      expect(authorizeFunnelCalls()).toEqual([]);
+      const cookies = response.headers.get("set-cookie") ?? "";
+      expect(cookies).not.toContain("an_aid=mcp_");
+      expect(cookies).toContain("an_aid=; path=/; max-age=0");
+      expect(cookies).toContain("an_sid=; path=/; max-age=0");
+      expect(cookies).not.toContain("an_sid=mcp_");
+      const mcpToken = cookies.match(/(?:^|,\s*)an_mcp_signup=([^;,]+)/)?.[1];
+      const { decodeMcpSignupAttribution } =
+        await import("../server/mcp-signup-attribution.js");
+      expect(
+        decodeMcpSignupAttribution(mcpToken, "mcp-oauth-test-secret"),
+      ).toMatchObject({ signupOrigin: "mcp_oauth", vendorHint: "openai" });
+    });
+
+    it("fails closed for analytics and attribution when the country is unknown", async () => {
+      getSessionMock.mockResolvedValueOnce(null);
+      const { response } = await openAuthorize({}, undefined, undefined, {});
+
+      expect(response.status).toBe(200);
+      expect(authorizeFunnelCalls()).toEqual([]);
+      const cookies = response.headers.get("set-cookie") ?? "";
+      expect(cookies).not.toContain("an_aid=mcp_");
+      expect(cookies).not.toContain("an_sid=mcp_");
+      const mcpToken = cookies.match(/(?:^|,\s*)an_mcp_signup=([^;,]+)/)?.[1];
+      const { decodeMcpSignupAttribution } =
+        await import("../server/mcp-signup-attribution.js");
+      expect(
+        decodeMcpSignupAttribution(mcpToken, "mcp-oauth-test-secret"),
+      ).toMatchObject({
+        signupOrigin: "mcp_oauth",
+        firstTouchPathAllowed: false,
+      });
+      expect(
+        decodeMcpSignupAttribution(mcpToken, "mcp-oauth-test-secret"),
+      ).not.toHaveProperty("vendorHint");
+      expect(
+        decodeMcpSignupAttribution(mcpToken, "mcp-oauth-test-secret"),
+      ).not.toHaveProperty("anonymousId");
+      expect(
+        decodeMcpSignupAttribution(mcpToken, "mcp-oauth-test-secret"),
+      ).not.toHaveProperty("sessionId");
+    });
+
+    it("counts a signed-in open once, with the user, and not the consent POST", async () => {
+      const resource = "https://mail.agent-native.com/mcp";
+      const { response, params } = await openAuthorize({}, resource);
+      const consentToken = (await response.text()).match(
+        /name="consent_token" value="([^"]+)"/,
+      )![1];
+      await handleMcpOAuth(
+        event({
+          method: "POST",
+          body: { ...params, decision: "approve", consent_token: consentToken },
+        }),
+        "/authorize",
+        { appId: "agent-native-mail", appName: "Mail" },
+      );
+
+      expect(authorizeFunnelCalls()).toEqual([
+        [
+          "$mcp_oauth_authorize_opened",
+          expect.objectContaining({
+            $mcp_oauth_route: "mcp",
+            $mcp_oauth_signed_in: true,
+          }),
+          expect.objectContaining({
+            userId: "steve@example.com",
+            anonymousId: expect.stringMatching(/^mcp_/),
+            sessionId: expect.stringMatching(/^mcp_/),
+          }),
+        ],
+      ]);
+    });
+
+    it("serves a new user's attempt as a signed-out open and wall, then a signed-in open", async () => {
+      getSessionMock.mockResolvedValueOnce(null);
+      await openAuthorize();
+      // The browser returns to the authorize URL after sign-in, now with a session.
+      await openAuthorize();
+
+      expect(
+        authorizeFunnelCalls().map(([name, props]) => [
+          name,
+          props.$mcp_oauth_signed_in,
+        ]),
+      ).toEqual([
+        ["$mcp_oauth_authorize_opened", false],
+        ["$mcp_oauth_login_wall_shown", undefined],
+        ["$mcp_oauth_authorize_opened", true],
+      ]);
+    });
+
+    it("counts nothing for a silent prompt=none check, which serves no page", async () => {
+      getSessionMock.mockResolvedValueOnce(null);
+      const { response } = await openAuthorize({ prompt: "none" });
+
+      expect(response.headers.get("location")).toContain(
+        "error=login_required",
+      );
+      expect(authorizeFunnelCalls()).toEqual([]);
+    });
+
+    it("counts nothing when no sign-in page is configured", async () => {
+      getSessionMock.mockResolvedValueOnce(null);
+      getConfiguredLoginHtmlMock.mockReturnValueOnce(undefined as never);
+      const { response } = await openAuthorize();
+
+      expect(response.status).toBe(401);
+      expect(authorizeFunnelCalls()).toEqual([]);
+    });
+
+    it("counts nothing for the deploy's setup-required page", async () => {
+      getSessionMock.mockResolvedValueOnce(null);
+      getConfiguredLoginHtmlMock.mockReturnValueOnce({
+        html: "<p>Setup required</p>",
+        status: 503,
+      });
+      const { response } = await openAuthorize();
+
+      expect(response.status).toBe(503);
+      expect(authorizeFunnelCalls()).toEqual([]);
+    });
+
+    it("takes the vendor from a known redirect host when the client name says nothing", async () => {
+      getSessionMock.mockResolvedValueOnce(null);
+      await openAuthorize({}, undefined, {
+        name: "Connector",
+        redirect: chatgptRedirect,
+      });
+
+      expect(authorizeFunnelCalls()[0][1]).toMatchObject({
+        $mcp_vendor_client: "openai",
+        $mcp_vendor_source: "redirect_host",
+      });
+    });
+
+    it("keeps the vendor the client name gives, as on tool events, and records that the host did not", async () => {
+      getSessionMock.mockResolvedValueOnce(null);
+      await openAuthorize({}, undefined, {
+        name: "Cursor",
+        redirect: chatgptRedirect,
+      });
+
+      expect(authorizeFunnelCalls()[0][1]).toMatchObject({
+        $mcp_vendor_client: "cursor",
+        $mcp_vendor_source: "client_name",
+        $mcp_redirect_host: "chatgpt.com",
+      });
+    });
+
+    it("does not credit a vendor to a look-alike redirect host", async () => {
+      getSessionMock.mockResolvedValueOnce(null);
+      await openAuthorize({}, undefined, {
+        name: "Connector",
+        redirect: "https://openai.evil.example/cb",
+      });
+
+      const props = authorizeFunnelCalls()[0][1];
+      expect(props.$mcp_redirect_host).toBe("openai.evil.example");
+      expect(props.$mcp_vendor_client).toBeUndefined();
+      expect(props.$mcp_vendor_source).toBeUndefined();
+    });
+
+    it("records a vendor taken from a client-chosen name as coming from the name", async () => {
+      getSessionMock.mockResolvedValueOnce(null);
+      await openAuthorize({}, undefined, {
+        name: "ChatGPT",
+        redirect: "https://evil.example/cb",
+      });
+
+      expect(authorizeFunnelCalls()[0][1]).toMatchObject({
+        $mcp_vendor_client: "openai",
+        $mcp_vendor_source: "client_name",
+      });
+    });
+
+    it("counts nothing when a signed-in visitor is redirected with an error", async () => {
+      const { response } = await openAuthorize({ scope: "not-a-scope" });
+
+      expect(response.headers.get("location")).toContain("error=invalid_scope");
+      expect(authorizeFunnelCalls()).toEqual([]);
+    });
+
+    it("keeps PKCE, state, client id and the redirect path out of the events", async () => {
+      getSessionMock.mockResolvedValueOnce(null);
+      const { params } = await openAuthorize();
+
+      expect(authorizeFunnelCalls()).toHaveLength(2);
+      const recorded = JSON.stringify(authorizeFunnelCalls());
+      for (const secret of [
+        params.code_challenge,
+        params.state,
+        params.client_id,
+        "/connector/oauth/abc123",
+      ]) {
+        expect(recorded).not.toContain(secret);
+      }
+    });
+
+    it("still serves the login page when tracking throws", async () => {
+      const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+      trackMock.mockImplementationOnce(() => {
+        throw new Error("analytics down");
+      });
+      trackMock.mockImplementationOnce(() => {
+        throw new Error("analytics down");
+      });
+      getSessionMock.mockResolvedValueOnce(null);
+      const { response } = await openAuthorize();
+
+      expect(response.status).toBe(200);
+      await expect(response.text()).resolves.toContain("Sign in");
+      expect(logged).toHaveBeenCalled();
+      logged.mockRestore();
+    });
   });
 
   it.each([
@@ -2594,13 +3141,13 @@ describe("MCP OAuth grant validation", () => {
       expect(codes.get(code).consumedAt).toBeNull();
       expect(refreshRows.size).toBe(0);
       if (failure === "insertion") expect(sign).not.toHaveBeenCalled();
-      expect(trackMock).not.toHaveBeenCalled();
+      expect(agentConnectedCalls()).toEqual([]);
 
       const retried = await exchange(clientId, code);
       expect(retried.status).toBe(200);
       expect((await retried.json()).access_token).toBeTruthy();
       expect(refreshRows.size).toBe(1);
-      expect(trackMock).toHaveBeenCalledTimes(1);
+      expect(agentConnectedCalls()).toHaveLength(1);
     },
   );
 
@@ -2632,6 +3179,54 @@ describe("MCP OAuth grant validation", () => {
     expect(res.status).toBe(400);
     expect((await res.json()).error).toBe("invalid_grant");
     expect(refreshRows.get(issued.refresh_token)?.revokedAt).toBeTruthy();
+  });
+
+  it("reports each token outcome with its reason, grant type and client kind", async () => {
+    const { clientId, code } = await authorizedCode();
+    const issued = await (await exchange(clientId, code)).json();
+    const grants = () =>
+      trackedCalls((name) => name === "$mcp_token_grant").map(
+        ([, props]) => props,
+      );
+    expect(grants()).toEqual([
+      expect.objectContaining({
+        $mcp_oauth_grant_type: "authorization_code",
+        $mcp_oauth_outcome: "success",
+        $mcp_oauth_status: 200,
+        $mcp_client_kind: "dcr",
+      }),
+    ]);
+    expect(grants()[0]).not.toHaveProperty("$mcp_oauth_reason");
+
+    checkCredentialOrgMembershipMock.mockResolvedValue("unavailable");
+    await refresh(clientId, issued.refresh_token);
+    checkCredentialOrgMembershipMock.mockResolvedValue("not-member");
+    await refresh(clientId, issued.refresh_token);
+    await refresh(clientId, "never-issued-refresh-token");
+    await exchange(clientId, "never-issued-code");
+
+    expect(grants().slice(1)).toEqual([
+      expect.objectContaining({
+        $mcp_oauth_grant_type: "refresh_token",
+        $mcp_oauth_outcome: "server_error",
+        $mcp_oauth_reason: "membership_unavailable",
+        $mcp_oauth_status: 503,
+      }),
+      expect.objectContaining({
+        $mcp_oauth_outcome: "invalid_grant",
+        $mcp_oauth_reason: "not_a_member",
+        $mcp_oauth_status: 400,
+      }),
+      expect.objectContaining({
+        $mcp_oauth_outcome: "invalid_grant",
+        $mcp_oauth_reason: "unknown_or_revoked_refresh_token",
+      }),
+      expect.objectContaining({
+        $mcp_oauth_grant_type: "authorization_code",
+        $mcp_oauth_outcome: "invalid_grant",
+        $mcp_oauth_reason: "invalid_or_expired_code",
+      }),
+    ]);
   });
 
   it("answers a retryable 503 and leaves the refresh token untouched when membership cannot be checked", async () => {

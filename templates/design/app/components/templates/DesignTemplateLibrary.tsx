@@ -1,41 +1,43 @@
+import { appPath } from "@agent-native/core/client/api-path";
 import {
   actionErrorMessage,
   useActionMutation,
   useActionQuery,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import {
-  TemplateLibraryGrid,
-  TemplatePreviewDialog,
-} from "@agent-native/toolkit/app-shell";
-import { ShareButton } from "@agent-native/toolkit/app/sharing";
-import { designTemplateRetryKey } from "@shared/design-template-retry";
-import { IconDots } from "@tabler/icons-react";
-import { useQueryClient } from "@tanstack/react-query";
-import { nanoid } from "nanoid";
-import { useRef, useState, type RefObject } from "react";
-import { useNavigate, useSearchParams } from "react-router";
-import { toast } from "sonner";
-
+import { TemplatePreviewDialog } from "@agent-native/toolkit/app-shell";
 import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
-  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
-  AlertDialogHeader,
+  AlertDialogPopup,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
+} from "@agent-native/toolkit/ui/base-ui/alert-dialog";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Menu,
+  MenuSeparator,
+  MenuItem,
+  MenuPopup,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { DotsHorizontalIcon } from "@radix-ui/react-icons";
+import { designTemplateRetryKey } from "@shared/design-template-retry";
+import { useQueryClient } from "@tanstack/react-query";
+import { nanoid } from "nanoid";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { useNavigate, useSearchParams } from "react-router";
 
+import { openDesignPath } from "@/lib/design-editor-route";
+
+import {
+  DesignShare,
+  type DesignShareHandle,
+} from "../design/share/DesignShare";
+import { DesignTemplateGrid } from "./DesignTemplateGrid";
 import { TemplatePreview } from "./TemplatePreview";
 
 export interface DesignLibraryTemplate {
@@ -78,9 +80,11 @@ function previewFilenameForHref(
 export function DesignTemplateLibrary({
   templates,
   loading = false,
+  previewParam = "templateId",
 }: {
   templates: readonly DesignLibraryTemplate[];
   loading?: boolean;
+  previewParam?: string;
 }) {
   const t = useT();
   const navigate = useNavigate();
@@ -92,16 +96,17 @@ export function DesignTemplateLibrary({
   const pending = useRef(false);
   const retryIds = useRef(new Map<string, { key: string; id: string }>());
   const preview = templates.find(
-    (template) => template.id === params.get("templateId"),
+    (template) => template.id === params.get(previewParam),
   );
   const [deleting, setDeleting] = useState<DesignLibraryTemplate | null>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
   const selectPreview = (id: string | null) => {
+    if (id === params.get(previewParam)) return;
     setParams(
       (current) => {
         const next = new URLSearchParams(current);
-        if (id) next.set("templateId", id);
-        else next.delete("templateId");
+        if (id) next.set(previewParam, id);
+        else next.delete(previewParam);
         return next;
       },
       { replace: true },
@@ -135,9 +140,12 @@ export function DesignTemplateLibrary({
       void queryClient.invalidateQueries({
         queryKey: ["action", "list-designs"],
       });
-      void navigate(`/design/${result.id}`);
+      openDesignPath(navigate, `/design/${result.id}`);
     } catch (error) {
-      toast.error(actionErrorMessage(error) ?? t("templatesPage.createFailed"));
+      toast.add({
+        type: "error",
+        title: actionErrorMessage(error) ?? t("templatesPage.createFailed"),
+      });
     } finally {
       pending.current = false;
       setPendingId(null);
@@ -151,48 +159,38 @@ export function DesignTemplateLibrary({
       await queryClient.invalidateQueries({
         queryKey: ["action", "list-design-templates"],
       });
-      toast.success(t("templatesPage.deleted"));
+      toast.add({ type: "success", title: t("templatesPage.deleted") });
     } catch (error) {
-      toast.error(actionErrorMessage(error) ?? t("templatesPage.deleteFailed"));
+      toast.add({
+        type: "error",
+        title: actionErrorMessage(error) ?? t("templatesPage.deleteFailed"),
+      });
     }
   };
   return (
     <>
-      <TemplateLibraryGrid
-        items={templates}
+      <DesignTemplateGrid
+        templates={templates}
         loading={loading}
         pendingId={pendingId}
         pendingLabel={t("templatesPage.opening")}
         disabled={Boolean(pendingId)}
         selectedId={preview?.id}
-        onSelect={(template) => void copy(template)}
-        labels={{
-          loading: t("templatesPage.loading"),
-          empty: t("promptDialog.noTemplatesFound"),
-          retry: t("homeContext.retry"),
+        loadingLabel={t("templatesPage.loading")}
+        emptyLabel={t("promptDialog.noTemplatesFound")}
+        onSelect={(template, element) => {
+          restoreFocusRef.current = element;
+          selectPreview(template.id);
         }}
-        renderPreview={(template) => (
-          <div className="design-library-card-preview">
-            <TemplatePreview
-              html={template.previewHtml}
-              title={template.title}
-              width={template.width}
-              height={template.height}
-              className="h-full w-full"
+        renderActions={(template) =>
+          !template.isBuiltIn && template.isOwner ? (
+            <TemplateMenu
+              template={template}
+              disabled={pendingId !== null}
+              onDelete={() => setDeleting(template)}
             />
-          </div>
-        )}
-        renderActions={(template) => (
-          <TemplateMenu
-            template={template}
-            disabled={pendingId !== null}
-            onDelete={() => setDeleting(template)}
-            onPreview={(trigger) => {
-              restoreFocusRef.current = trigger;
-              selectPreview(template.id);
-            }}
-          />
-        )}
+          ) : null
+        }
       />
       {preview ? (
         <DesignTemplatePreviewDialog
@@ -209,24 +207,20 @@ export function DesignTemplateLibrary({
         open={Boolean(deleting)}
         onOpenChange={(open) => !open && setDeleting(null)}
       >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              {t("templatesPage.deleteTitle")}
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              {t("templatesPage.deleteDescription", {
-                title: deleting?.title ?? "",
-              })}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
+        <AlertDialogPopup>
+          <AlertDialogTitle>{t("templatesPage.deleteTitle")}</AlertDialogTitle>
+          <AlertDialogDescription>
+            {t("templatesPage.deleteDescription", {
+              title: deleting?.title ?? "",
+            })}
+          </AlertDialogDescription>
           <AlertDialogFooter>
             <AlertDialogCancel>{t("home.cancel")}</AlertDialogCancel>
             <AlertDialogAction onClick={() => void deleteSelected()}>
               {t("home.delete")}
             </AlertDialogAction>
           </AlertDialogFooter>
-        </AlertDialogContent>
+        </AlertDialogPopup>
       </AlertDialog>
     </>
   );
@@ -235,68 +229,57 @@ export function DesignTemplateLibrary({
 function TemplateMenu({
   template,
   disabled,
-  onPreview,
   onDelete,
 }: {
   template: DesignLibraryTemplate;
   disabled: boolean;
-  onPreview: (trigger: HTMLElement | null) => void;
   onDelete: () => void;
 }) {
   const t = useT();
-  const trigger = useRef<HTMLButtonElement>(null);
-  const openingPreview = useRef(false);
+  const shareRef = useRef<DesignShareHandle>(null);
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild disabled={disabled}>
-        <Button
-          ref={trigger}
-          variant="ghost"
-          size="icon"
+    <>
+      <Menu>
+        <MenuTrigger
           disabled={disabled}
-          aria-label={t("templatesPage.templateActions", {
-            title: template.title,
-          })}
-        >
-          <IconDots />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="end"
-        onCloseAutoFocus={(event) => {
-          if (openingPreview.current) {
-            event.preventDefault();
-            openingPreview.current = false;
+          render={
+            <IconButton
+              ref={setAnchor}
+              variant="soft"
+              disabled={disabled}
+              aria-label={t("templatesPage.templateActions", {
+                title: template.title,
+              })}
+              color="gray"
+            />
           }
-        }}
-      >
-        <DropdownMenuGroup>
-          <DropdownMenuItem
-            disabled={disabled}
-            onSelect={() => {
-              openingPreview.current = true;
-              onPreview(trigger.current);
-            }}
-          >
-            {t("creativeContext.preview")}
-          </DropdownMenuItem>
-          {!template.isBuiltIn && template.isOwner ? (
-            <>
-              <ShareButton
-                resourceType="design-template"
-                resourceId={template.id}
-                allowedRoles={["viewer", "editor", "admin"]}
-                resourceTitle={template.title}
-                trigger="label"
-              />
-              <DropdownMenuItem disabled={disabled} onSelect={onDelete}>
-                {t("home.delete")}
-              </DropdownMenuItem>
-            </>
-          ) : null}
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+        >
+          <DotsHorizontalIcon aria-hidden />
+        </MenuTrigger>
+        <MenuPopup size="sm" align="end">
+          <MenuItem onClick={() => shareRef.current?.open()}>
+            {t("designEditor.share")}…
+          </MenuItem>
+          <MenuSeparator />
+          <MenuItem color="danger" disabled={disabled} onClick={onDelete}>
+            {t("home.delete")}…
+          </MenuItem>
+        </MenuPopup>
+      </Menu>
+      <DesignShare
+        actionRef={shareRef}
+        anchor={anchor}
+        resourceType="design-template"
+        resourceId={template.id}
+        shareUrl={
+          typeof window === "undefined"
+            ? undefined
+            : `${window.location.origin}${appPath(`/templates?templateId=${encodeURIComponent(template.id)}`)}`
+        }
+        allowedRoles={["viewer", "editor", "admin"]}
+      />
+    </>
   );
 }
 
@@ -321,12 +304,38 @@ function DesignTemplatePreviewDialog({
     { templateId: template.id },
   );
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const files =
-    data && "files" in data
-      ? data.files.filter((file) => file.fileType === "html")
-      : [];
+  const files = useMemo(
+    () =>
+      data && "files" in data
+        ? data.files.filter((file) => file.fileType === "html")
+        : [],
+    [data],
+  );
   const active =
     files.find((file) => file.templateFileId === selectedId) ?? files[0];
+  const activeId = active?.templateFileId;
+  useEffect(() => {
+    if (files.length < 2) return;
+    const step = (event: KeyboardEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.altKey ||
+        event.metaKey ||
+        event.ctrlKey
+      )
+        return;
+      const offset =
+        event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+      if (!offset) return;
+      const index = files.findIndex((file) => file.templateFileId === activeId);
+      const next = files[(index + offset + files.length) % files.length];
+      if (!next) return;
+      event.preventDefault();
+      setSelectedId(next.templateFileId);
+    };
+    window.addEventListener("keydown", step);
+    return () => window.removeEventListener("keydown", step);
+  }, [files, activeId]);
   return (
     <TemplatePreviewDialog
       open

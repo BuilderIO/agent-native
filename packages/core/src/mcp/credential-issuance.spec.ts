@@ -1,12 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { resetAppConfigForTests } from "../app-config/index.js";
 import type { DbExec } from "../db/client.js";
+import { runWithRequestContext } from "../server/request-context.js";
 
 const state = vi.hoisted(() => ({
   membership: vi.fn(),
   db: undefined as DbExec | undefined,
 }));
-vi.mock("../db/client.js", () => ({ getDbExec: () => state.db }));
+vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
+  getDbExec: () => state.db,
+}));
 vi.mock("./credential-membership.js", () => ({
   checkCredentialOrgMembership: state.membership,
 }));
@@ -65,6 +70,24 @@ describe("MCP credential issuance", () => {
       }),
       transaction,
     };
+  });
+
+  it("refuses refreshing a personal grant outside the deployment domain policy", async () => {
+    const previous = process.env.AUTH_ALLOWED_EMAIL_DOMAINS;
+    process.env.AUTH_ALLOWED_EMAIL_DOMAINS = "builder.io";
+    resetAppConfigForTests();
+    const mint = vi.fn();
+    try {
+      await expect(
+        withMcpCredentialIssuance(input, mint),
+      ).rejects.toMatchObject({ reason: "not-member" });
+      expect(mint).not.toHaveBeenCalled();
+      expect(transaction).not.toHaveBeenCalled();
+    } finally {
+      if (previous === undefined) delete process.env.AUTH_ALLOWED_EMAIL_DOMAINS;
+      else process.env.AUTH_ALLOWED_EMAIL_DOMAINS = previous;
+      resetAppConfigForTests();
+    }
   });
 
   it("validates authority before starting the transaction and locks the owner's address, then the live member, before materialization", async () => {
@@ -136,6 +159,49 @@ describe("MCP credential issuance", () => {
     await expect(
       withMcpCredentialIssuance({ ...input, roles: ["owner", "admin"] }, mint),
     ).resolves.toBe("service-token");
+  });
+
+  it("caps a delegated owner at member when rechecking a manager-only credential", async () => {
+    memberRows = [{ role: "owner" }];
+    const mint = vi.fn(async () => "service-token");
+
+    await expect(
+      runWithRequestContext(
+        {
+          a2aIdentityAssurance: "org-member",
+          userEmail: "owner@example.test",
+          orgId: "org-1",
+        },
+        () =>
+          withMcpCredentialIssuance(
+            { ...input, roles: ["owner", "admin"] },
+            mint,
+          ),
+      ),
+    ).rejects.toMatchObject({ reason: "not-member" });
+    expect(mint).not.toHaveBeenCalled();
+  });
+
+  it("refuses delegated issuance for a different email or organization before membership lookup", async () => {
+    const mint = vi.fn();
+
+    await expect(
+      runWithRequestContext(
+        {
+          a2aIdentityAssurance: "org-member",
+          userEmail: "owner@example.test",
+          orgId: "org-1",
+        },
+        () =>
+          withMcpCredentialIssuance(
+            { ...input, email: "other@example.test" },
+            mint,
+          ),
+      ),
+    ).rejects.toMatchObject({ reason: "not-member" });
+    expect(state.membership).not.toHaveBeenCalled();
+    expect(transaction).not.toHaveBeenCalled();
+    expect(mint).not.toHaveBeenCalled();
   });
 
   it("keeps Personal issuance free of membership checks but behind the owner's address lock", async () => {

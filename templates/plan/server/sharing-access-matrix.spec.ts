@@ -5,7 +5,6 @@ import path from "node:path";
 
 import { runWithRequestContext } from "@agent-native/core/server/request-context";
 import {
-  accessFilter,
   registerShareableResource,
   resolveAccess,
 } from "@agent-native/core/sharing";
@@ -51,6 +50,7 @@ import {
   LOCAL_PLAN_OWNER_EMAIL,
   resolvePlanAccessContext,
 } from "./lib/local-identity.js";
+import { listPlanCommentRows } from "./lib/plan-comments.js";
 import { PLANS_TABLE_DDL } from "./test-support/plans-test-schema.js";
 
 vi.setConfig({ testTimeout: 60_000 });
@@ -723,6 +723,24 @@ describe("public review link", () => {
     expect((await rawPlan(planId)).title).toBe("Plan");
   });
 
+  it("serves a stored legacy document to viewers without its handlers", async () => {
+    const planId = await createPlanAs(OWNER, undefined);
+    await setVisibility(OWNER, undefined, planId, "public");
+    await db
+      .update(planSchema.plans)
+      .set({
+        html: "<!doctype html><html><body><h1>Legacy</h1><svg/onload=run()></svg></body></html>",
+      })
+      .where(eq(planSchema.plans.id, planId));
+
+    const got = await asUser({ userEmail: OTHER }, () =>
+      getVisualPlan.run({ id: planId }),
+    );
+    const served = [got.html, got.plan.html].join("\n");
+    expect(served).toContain("<h1>Legacy</h1>");
+    expect(served).not.toMatch(/onload/i);
+  });
+
   it("an anonymous public-link VIEWER can read but cannot comment", async () => {
     const planId = await createPlanAs(OWNER, undefined);
     await setVisibility(OWNER, undefined, planId, "public");
@@ -822,10 +840,14 @@ describe("public review link", () => {
 });
 
 describe("org visibility", () => {
+  beforeEach(async () => {
+    await seedOrg(ORG, "Sharing matrix organization");
+    await seedOrgMember(ORG, VIEWER);
+  });
+
   it("an org-visible plan is readable by same-org members, not other orgs", async () => {
     const planId = await createPlanAs(OWNER, ORG);
     await setVisibility(OWNER, ORG, planId, "org");
-    await seedOrgMember(ORG, VIEWER);
 
     const got = await asUser({ userEmail: VIEWER, orgId: ORG }, () =>
       getVisualPlan.run({ id: planId }),
@@ -842,7 +864,6 @@ describe("org visibility", () => {
   it("org visibility grants read but not edit to a non-owner org member", async () => {
     const planId = await createPlanAs(OWNER, ORG);
     await setVisibility(OWNER, ORG, planId, "org");
-    await seedOrgMember(ORG, VIEWER);
 
     await expect(
       asUser({ userEmail: VIEWER, orgId: ORG }, () =>
@@ -1025,11 +1046,10 @@ describe("adversarial", () => {
       ),
     ).rejects.toMatchObject({ statusCode: 403 });
 
-    const [row] = await db
-      .select()
-      .from(planSchema.planComments)
-      .where(eq(planSchema.planComments.id, commentId));
-    expect((row as any).consumedAt).toBeNull();
+    const stored = (await listPlanCommentRows(planId)).find(
+      (row) => row.id === commentId,
+    );
+    expect(stored?.consumedAt).toBeNull();
   });
 });
 

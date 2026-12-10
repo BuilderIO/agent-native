@@ -1,10 +1,11 @@
+// oracle-change: Annotate and the Draw tool were removed from Design, so their assertions are gone
 // @vitest-environment happy-dom
 
-import { VisualScrubInput } from "@agent-native/toolkit/design-tweaks";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it, vi } from "vitest";
 
+import { ScrubInput } from "@/components/design/inspector/ScrubInput";
 import { isEditorHotkeyBlockedByShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
 
 import {
@@ -12,12 +13,14 @@ import {
   isDesignHotkeyEditableTarget,
   isDesignHistoryHotkeyTarget,
   isNativeKeyboardActivationTarget,
+  isNativePlainPasteHotkey,
+  isOptedInDesignHistoryHotkey,
   useDesignHotkeys,
   type UseDesignHotkeysProps,
 } from "./useDesignHotkeys";
 
 describe("isDesignHotkeyEditableTarget", () => {
-  it("treats Monaco-style textbox elements as editable targets", () => {
+  it("treats ARIA textbox elements as editable targets", () => {
     const root = document.createElement("div");
     root.setAttribute("data-hotkeys-scope", "text");
     const textbox = document.createElement("div");
@@ -44,29 +47,78 @@ describe("isDesignHotkeyEditableTarget", () => {
   });
 });
 
-describe("isDesignHotkeyBlockedByOpenLayer", () => {
-  it("blocks canvas keys while a menu or popover is open", () => {
-    const target = document.createElement("div");
-    const menu = document.createElement("div");
-    menu.setAttribute("role", "menu");
-    menu.setAttribute("data-state", "open");
-    document.body.append(target, menu);
+describe("isOptedInDesignHistoryHotkey", () => {
+  it("hands Undo and Redo from an opted-in open picker to the editor, and nothing else", async () => {
+    const picker = document.createElement("div");
+    // oracle-change: fixture is a Base UI popover popup (data-open), not a Radix wrapper.
+    picker.setAttribute("data-slot", "popover-content");
+    picker.setAttribute("data-open", "");
+    picker.setAttribute("data-design-history-hotkeys", "true");
+    const slider = document.createElement("div");
+    picker.append(slider);
+    const plainPicker = document.createElement("div");
+    plainPicker.setAttribute("data-slot", "popover-content");
+    plainPicker.setAttribute("data-open", "");
+    const plainSlider = document.createElement("div");
+    plainPicker.append(plainSlider);
+    document.body.append(picker, plainPicker);
+    const keydown = (target: Element, init: KeyboardEventInit) => {
+      const event = new KeyboardEvent("keydown", { bubbles: true, ...init });
+      Object.defineProperty(event, "target", { value: target });
+      return event;
+    };
 
-    expect(isDesignHotkeyBlockedByOpenLayer(target)).toBe(true);
+    await withNavigatorPlatform("MacIntel", () => {
+      expect(isDesignHotkeyBlockedByOpenLayer(slider)).toBe(true);
+      for (const init of [
+        { key: "z", metaKey: true },
+        { key: "z", metaKey: true, shiftKey: true },
+        { key: "y", metaKey: true },
+      ]) {
+        expect(isOptedInDesignHistoryHotkey(keydown(slider, init))).toBe(true);
+        expect(isOptedInDesignHistoryHotkey(keydown(plainSlider, init))).toBe(
+          false,
+        );
+      }
+      expect(
+        isOptedInDesignHistoryHotkey(
+          keydown(slider, { key: "z", metaKey: true, altKey: true }),
+        ),
+      ).toBe(false);
+      expect(
+        isOptedInDesignHistoryHotkey(
+          keydown(slider, { key: "d", metaKey: true }),
+        ),
+      ).toBe(false);
+    });
 
-    menu.setAttribute("data-state", "closed");
-    const popover = document.createElement("div");
-    popover.setAttribute("role", "dialog");
-    popover.setAttribute("data-state", "open");
-    document.body.append(popover);
-    expect(isDesignHotkeyBlockedByOpenLayer(target)).toBe(true);
-
-    popover.setAttribute("data-state", "closed");
-    expect(isDesignHotkeyBlockedByOpenLayer(target)).toBe(false);
-    target.remove();
-    menu.remove();
-    popover.remove();
+    picker.remove();
+    plainPicker.remove();
   });
+});
+
+describe("isDesignHotkeyBlockedByOpenLayer", () => {
+  it.each(["menu", "listbox", "dialog", "alertdialog"])(
+    "blocks canvas keys when an open %s owns focus",
+    (role) => {
+      const layer = document.createElement("div");
+      const button = document.createElement("button");
+      layer.setAttribute("role", role);
+      // oracle-change: Base UI popups mark open with data-open, not Radix data-state.
+      layer.setAttribute("data-open", "");
+      layer.append(button);
+      document.body.append(layer);
+
+      expect(isDesignHotkeyBlockedByOpenLayer(button)).toBe(true);
+      expect(isDesignHotkeyBlockedByOpenLayer(document.body)).toBe(true);
+
+      layer.removeAttribute("data-open");
+      layer.setAttribute("data-closed", "");
+      expect(isDesignHotkeyBlockedByOpenLayer(button)).toBe(false);
+      expect(isDesignHotkeyBlockedByOpenLayer(document.body)).toBe(false);
+      layer.remove();
+    },
+  );
 });
 
 describe("isNativeKeyboardActivationTarget", () => {
@@ -205,7 +257,7 @@ describe("useDesignHotkeys — drawing tool bindings", () => {
       root.render(
         <>
           <Probe onUndo={() => events.push("undo")} />
-          <VisualScrubInput
+          <ScrubInput
             label="Width"
             value={10}
             onChange={(_value, meta) => events.push(meta.phase)}
@@ -214,30 +266,70 @@ describe("useDesignHotkeys — drawing tool bindings", () => {
       );
     });
 
-    const input = container.querySelector<HTMLInputElement>("input")!;
-    const dragContainer = input.parentElement as HTMLDivElement;
-    dragContainer.setPointerCapture = vi.fn();
-    dragContainer.hasPointerCapture = vi.fn(() => true);
-    dragContainer.releasePointerCapture = vi.fn();
-    const pointer = (type: string) =>
-      Object.assign(new Event(type, { bubbles: true }), {
+    const area = container.querySelector<HTMLElement>(
+      ".number-field-scrub-area",
+    );
+    const scrub = (movementX: number) => {
+      const move = new PointerEvent("pointermove", {
+        bubbles: true,
         pointerId: 4,
-        clientX: type === "pointerdown" ? 0 : 10,
-        button: 0,
-        altKey: true,
-      }) as unknown as PointerEvent;
+      });
+      Object.defineProperty(move, "movementX", { value: movementX });
+      Object.defineProperty(move, "movementY", { value: 0 });
+      act(() => {
+        window.dispatchEvent(move);
+      });
+    };
 
     try {
-      act(() => input.dispatchEvent(pointer("pointerdown")));
-      act(() => dragContainer.dispatchEvent(pointer("pointermove")));
+      act(() => {
+        area?.dispatchEvent(
+          new PointerEvent("pointerdown", {
+            bubbles: true,
+            pointerId: 4,
+            pointerType: "mouse",
+            button: 0,
+          }),
+        );
+      });
+      scrub(10);
       const undoEvent = dispatchKey("z", { metaKey: true });
       expect(undoEvent.defaultPrevented).toBe(true);
-      expect(events).toEqual(["preview", "preview", "cancel", "undo"]);
-      act(() => dragContainer.dispatchEvent(pointer("pointerup")));
-      expect(events).toEqual(["preview", "preview", "cancel", "undo"]);
+      expect(events).toEqual(["preview", "cancel", "undo"]);
+      act(() => {
+        window.dispatchEvent(
+          new PointerEvent("pointerup", { bubbles: true, pointerId: 4 }),
+        );
+      });
+      expect(events).toEqual(["preview", "cancel", "undo"]);
     } finally {
       await act(async () => root.unmount());
       container.remove();
+    }
+  });
+
+  it("leaves placement arrows to the comment plane while keeping tool shortcuts", async () => {
+    const plane = document.createElement("button");
+    plane.setAttribute("data-review-click-plane", "");
+    document.body.append(plane);
+    const onNudge = vi.fn();
+    const onMoveTool = vi.fn();
+    try {
+      await withHotkeys({ onNudge, onMoveTool }, () => {
+        expect(dispatchKey("ArrowRight", {}, plane).defaultPrevented).toBe(
+          false,
+        );
+        expect(
+          dispatchKey("ArrowUp", { shiftKey: true }, plane).defaultPrevented,
+        ).toBe(false);
+        expect(onNudge).not.toHaveBeenCalled();
+        dispatchKey("v", {}, plane);
+        expect(onMoveTool).toHaveBeenCalledOnce();
+        dispatchKey("ArrowRight", {}, document.body);
+        expect(onNudge).toHaveBeenCalledOnce();
+      });
+    } finally {
+      plane.remove();
     }
   });
 
@@ -527,21 +619,7 @@ describe("useDesignHotkeys — drawing tool bindings", () => {
     expect(onTextTool).toHaveBeenCalledTimes(1);
   });
 
-  it("Shift+Y arms the annotation/draw tool and a bare Y does not", async () => {
-    const onDrawTool = vi.fn();
-    const onToolChange = vi.fn();
-    await withHotkeys({ onDrawTool, onToolChange }, () => {
-      dispatchKey("y");
-      dispatchKey("y", { shiftKey: true });
-    });
-    expect(onDrawTool).toHaveBeenCalledTimes(1);
-    expect(onToolChange).toHaveBeenCalledWith(
-      "draw",
-      expect.objectContaining({ key: "y" }),
-    );
-  });
-
-  it("leaves Shift+Y alone when no draw handler is wired (Annotate lab off)", async () => {
+  it("leaves Shift+Y unbound", async () => {
     const onMoveTool = vi.fn();
     let shiftY: KeyboardEvent | undefined;
     await withHotkeys({ onMoveTool }, () => {
@@ -831,6 +909,47 @@ describe("useDesignHotkeys — selection toggles (Cmd+Shift+H / Cmd+Shift+L)", (
   });
 });
 
+describe("useDesignHotkeys — rulers (Shift+R)", () => {
+  it("Shift+R toggles rulers and leaves plain R to the Rectangle tool", async () => {
+    const onToggleRulers = vi.fn();
+    const onRectangleTool = vi.fn();
+    await withHotkeys({ onToggleRulers, onRectangleTool }, () => {
+      dispatchKey("R", { shiftKey: true, code: "KeyR" });
+    });
+    expect(onToggleRulers).toHaveBeenCalledTimes(1);
+    expect(onRectangleTool).not.toHaveBeenCalled();
+    await withHotkeys({ onToggleRulers, onRectangleTool }, () => {
+      dispatchKey("r", { code: "KeyR" });
+    });
+    expect(onRectangleTool).toHaveBeenCalledTimes(1);
+    expect(onToggleRulers).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("useDesignHotkeys — bold and italic (Cmd+B / Cmd+I)", () => {
+  it("fires onToggleBold for Cmd+B and keeps Cmd+Alt+B for detach", async () => {
+    const onToggleBold = vi.fn();
+    const onDetachInstance = vi.fn();
+    await withHotkeys({ onToggleBold, onDetachInstance }, () => {
+      dispatchKey("b", { metaKey: true });
+      dispatchKey("b", { metaKey: true, altKey: true });
+    });
+    expect(onToggleBold).toHaveBeenCalledTimes(1);
+    expect(onDetachInstance).toHaveBeenCalledTimes(1);
+  });
+
+  it("fires onToggleItalic for Cmd+I and keeps plain I for the eyedropper", async () => {
+    const onToggleItalic = vi.fn();
+    const onEyedropper = vi.fn();
+    await withHotkeys({ onToggleItalic, onEyedropper }, () => {
+      dispatchKey("i", { metaKey: true });
+      dispatchKey("i");
+    });
+    expect(onToggleItalic).toHaveBeenCalledTimes(1);
+    expect(onEyedropper).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("useDesignHotkeys — typography toggles (Cmd+U / Cmd+Shift+X)", () => {
   it("fires onToggleUnderline for Cmd+U", async () => {
     const onToggleUnderline = vi.fn();
@@ -974,6 +1093,16 @@ describe("useDesignHotkeys Boolean Subtract", () => {
 });
 
 describe("useDesignHotkeys — zoom keys", () => {
+  it("Shift+0 zooms to 100% without also setting opacity", async () => {
+    const onZoomReset = vi.fn();
+    const onOpacityChange = vi.fn();
+    await withHotkeys({ onZoomReset, onOpacityChange }, () => {
+      dispatchKey(")", { shiftKey: true, code: "Digit0" });
+    });
+    expect(onZoomReset).toHaveBeenCalledTimes(1);
+    expect(onOpacityChange).not.toHaveBeenCalled();
+  });
+
   it("plain = / + zoom in with no modifiers", async () => {
     const onZoomIn = vi.fn();
     await withHotkeys({ onZoomIn }, () => {
@@ -1503,5 +1632,35 @@ describe("useDesignHotkeys — minimize UI and show/hide comments", () => {
       event = dispatchKey("v", { metaKey: true, code: "KeyV" });
     });
     expect(event?.defaultPrevented).toBe(false);
+  });
+
+  it("leaves a parent-document Cmd+V to the native paste event but runs one forwarded from a canvas iframe", async () => {
+    const onPaste = vi.fn();
+    let native: KeyboardEvent | undefined;
+    await withNavigatorPlatform("MacIntel", () =>
+      withHotkeys(
+        {
+          onPaste,
+          shouldHandleEvent: (event) => !isNativePlainPasteHotkey(event),
+        },
+        () => {
+          native = dispatchKey("v", { metaKey: true, code: "KeyV" });
+          expect(onPaste).not.toHaveBeenCalled();
+          const forwarded = new KeyboardEvent("keydown", {
+            key: "v",
+            code: "KeyV",
+            metaKey: true,
+            bubbles: true,
+            cancelable: true,
+          });
+          Object.defineProperty(forwarded, "__agentNativeIframeHotkey", {
+            value: true,
+          });
+          window.dispatchEvent(forwarded);
+        },
+      ),
+    );
+    expect(native?.defaultPrevented).toBe(false);
+    expect(onPaste).toHaveBeenCalledTimes(1);
   });
 });

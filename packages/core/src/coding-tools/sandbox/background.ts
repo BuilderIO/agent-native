@@ -32,8 +32,9 @@
 
 import crypto from "node:crypto";
 
-import type { ActionRunContext } from "../../action.js";
+import type { ActionCaller, ActionRunContext } from "../../action.js";
 import { isServerlessRuntime } from "../../db/client.js";
+import { registerBackgroundJobStop } from "../../server/background-jobs.js";
 import { runWithRequestContext } from "../../server/request-context.js";
 import { fireInternalDispatch } from "../../server/self-dispatch.js";
 import type { SandboxAdapter, SandboxRunResult } from "./adapter.js";
@@ -45,6 +46,7 @@ import {
   getSandboxExecutionInternal,
   listDueSandboxExecutions,
   renewSandboxExecutionLease,
+  type SandboxExecutionNetworkProtocol,
   type SandboxExecutionRow,
 } from "./executions-store.js";
 
@@ -61,6 +63,8 @@ export interface SandboxExecutionRunInput {
   code: string;
   timeoutMs: number;
   context?: ActionRunContext;
+  /** Characters of each stream the execution keeps once it finishes. */
+  maxOutputChars?: number;
 }
 
 export interface SandboxExecutionRunOutput {
@@ -69,6 +73,7 @@ export interface SandboxExecutionRunOutput {
   exitCode: number | null;
   timedOut: boolean;
   bridgeToolsUsed: string[];
+  stdoutTruncated?: boolean;
 }
 
 export interface SandboxExecutionRunner {
@@ -122,6 +127,8 @@ export interface EnqueueSandboxExecutionInput {
   orgId?: string | null;
   threadId?: string | null;
   allowedActionNames?: readonly string[];
+  caller?: ActionCaller | null;
+  networkProtocol?: SandboxExecutionNetworkProtocol | null;
 }
 
 export interface EnqueueSandboxExecutionResult {
@@ -140,6 +147,8 @@ export async function enqueueSandboxExecution(
     timeoutMs: input.timeoutMs,
     maxOutputChars: input.maxOutputChars,
     allowedActionNames: input.allowedActionNames,
+    caller: input.caller ?? null,
+    networkProtocol: input.networkProtocol ?? null,
   });
   let driveNote: string | undefined;
   try {
@@ -170,12 +179,30 @@ export async function driveSandboxExecution(
     });
     return;
   }
-  void processQueuedSandboxExecution(executionId).catch((err) => {
+  const execution = processQueuedSandboxExecution(executionId).catch((err) => {
     console.error(
       `[run-code] in-process background execution ${executionId} failed:`,
       err,
     );
   });
+  inProcessExecutions.add(execution);
+  void execution.finally(() => inProcessExecutions.delete(execution));
+  // A closing server waits for it (within the shutdown deadline) before a
+  // dev server closes the database it saves its result to.
+  registerBackgroundJobStop(waitForInProcessSandboxExecutions);
+}
+
+/** Executions this process started in the background and hasn't finished. */
+const inProcessExecutions = new Set<Promise<unknown>>();
+
+/**
+ * Resolves once no execution this process started in the background is
+ * still running, including any started while it waits.
+ */
+export async function waitForInProcessSandboxExecutions(): Promise<void> {
+  while (inProcessExecutions.size > 0) {
+    await Promise.all(inProcessExecutions);
+  }
 }
 
 export interface ProcessSandboxExecutionResult {
@@ -249,7 +276,10 @@ export async function processQueuedSandboxExecution(
 
   try {
     const context: ActionRunContext = {
-      caller: "tool",
+      caller: claimed.caller ?? "tool",
+      ...(claimed.networkProtocol === null
+        ? {}
+        : { networkProtocol: claimed.networkProtocol }),
       userEmail: claimed.owner,
       orgId: claimed.orgId,
       threadId: claimed.threadId ?? undefined,
@@ -269,6 +299,7 @@ export async function processQueuedSandboxExecution(
           code: claimed.code,
           timeoutMs: claimed.timeoutMs,
           context,
+          maxOutputChars: claimed.maxOutputChars,
         }),
     );
     const finalStatus = output.timedOut
@@ -280,6 +311,7 @@ export async function processQueuedSandboxExecution(
       status: finalStatus,
       stdout: output.stdout,
       stderr: output.stderr,
+      ...(output.stdoutTruncated ? { stdoutTruncated: true } : {}),
       exitCode: output.exitCode,
       timedOut: output.timedOut,
       bridgeToolsUsed: output.bridgeToolsUsed,

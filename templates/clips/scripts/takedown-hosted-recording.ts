@@ -1,4 +1,6 @@
 import { randomUUID } from "node:crypto";
+import { realpathSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 
 import {
   insertAuditEvent,
@@ -14,6 +16,7 @@ import {
   deleteStoredMediaUrl,
   recordingMediaUrls,
 } from "../server/lib/recording-media-cleanup.js";
+import { deleteStoredRecordingTracks } from "../server/lib/recording-tracks.js";
 import { ownerEmailMatches } from "../server/lib/recordings.js";
 import { abortRecordingResumableSession } from "../server/lib/resumable-upload-cleanup.js";
 import { isS3ObjectUrlBoundToRecording } from "../server/lib/s3-upload-provider.js";
@@ -222,6 +225,14 @@ async function main(): Promise<void> {
           failures.push(error instanceof Error ? error.message : String(error));
         }
 
+        // A rich recording's separate tracks, its unfinished track uploads and
+        // its manifest hold the same media.
+        try {
+          failures.push(...(await deleteStoredRecordingTracks(takedownRow)));
+        } catch (error) {
+          failures.push(error instanceof Error ? error.message : String(error));
+        }
+
         if (failures.length > 0) {
           await writeAudit({
             actorEmail,
@@ -247,6 +258,8 @@ async function main(): Promise<void> {
             animatedThumbnailUrl: null,
             filmstripUrl: null,
             videoSizeBytes: 0,
+            mediaFormat: "flat",
+            richBytes: 0,
             updatedAt: new Date().toISOString(),
           })
           .where(
@@ -277,6 +290,7 @@ async function main(): Promise<void> {
           await releaseHostedClipRecording({
             recordingId,
             ownerEmail: current.ownerEmail,
+            reason: "takedown",
           });
         } else if (allowance?.status === "consumed") {
           await adjustHostedClipRecordingBytes({
@@ -332,9 +346,21 @@ async function main(): Promise<void> {
   );
 }
 
-loadEnv();
-try {
-  await main();
-} finally {
-  await closeDbExec();
+// The dev server imports every file in scripts/ during action discovery; only a
+// direct CLI run may execute main() and close the shared database.
+function isDirectRun(): boolean {
+  const entrypoint = process.argv[1];
+  return Boolean(
+    entrypoint &&
+    import.meta.url === pathToFileURL(realpathSync(entrypoint)).href,
+  );
+}
+
+if (isDirectRun()) {
+  loadEnv();
+  try {
+    await main();
+  } finally {
+    await closeDbExec();
+  }
 }

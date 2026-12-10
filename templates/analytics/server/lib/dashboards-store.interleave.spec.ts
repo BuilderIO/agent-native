@@ -85,13 +85,23 @@ const state = vi.hoisted(() => ({
   revisions: [] as any[],
   analysisRevisions: [] as any[],
   otherDashboards: [] as DashboardRow[],
+  hideBeforeNextMutation: false,
   loseNextCas: false,
   alwaysLoseCas: false,
   updateAttempts: 0,
   peerAfterNextUpdate: false,
   inTransaction: false,
+  saveBeforeNextTransaction: false,
+  legacySettings: null as Record<string, unknown> | null,
   writes: [] as Array<{ table: string; inTransaction: boolean }>,
 }));
+
+function hideBeforeMutation() {
+  if (!state.hideBeforeNextMutation) return;
+  state.hideBeforeNextMutation = false;
+  state.dashboard.hiddenAt = "2026-10-01T00:00:00.000Z";
+  state.dashboard.hiddenBy = "analytics:builtin-dashboards";
+}
 
 function columnName(column: unknown): string | null {
   if (!column || typeof column !== "object") return null;
@@ -105,7 +115,13 @@ function matchesRow(predicate: unknown, row: Record<string, unknown>): boolean {
     column?: unknown;
     value?: unknown;
     conditions?: unknown[];
+    strings?: string[];
+    values?: unknown[];
   };
+  if (p.kind === "sql" && p.strings?.join("").includes("IS DISTINCT FROM")) {
+    const name = columnName(p.values?.[0]);
+    return name ? row[name] !== p.values?.[1] : false;
+  }
   if (p.kind === "and") {
     return (p.conditions ?? []).every((condition) =>
       matchesRow(condition, row),
@@ -122,31 +138,52 @@ function rowsResult(rows: unknown[]) {
   const result: any = Promise.resolve(rows);
   result.orderBy = () => rowsResult(rows);
   result.limit = () => rowsResult(rows);
+  result.for = () => {
+    hideBeforeMutation();
+    return rowsResult(
+      rows.map((row: any) =>
+        row.id === state.dashboard.id ? { ...state.dashboard } : row,
+      ),
+    );
+  };
   return result;
 }
 
+// raw-sql-ok: this Drizzle SQL-tag mock records fragments for in-memory predicates and never executes SQL.
 vi.mock("drizzle-orm", () => ({
   eq: (column: unknown, value: unknown) => ({ kind: "eq", column, value }),
   and: (...conditions: unknown[]) => ({ kind: "and", conditions }),
   desc: (column: unknown) => ({ kind: "desc", column }),
   isNull: (column: unknown) => ({ kind: "isNull", column }),
   isNotNull: (column: unknown) => ({ kind: "isNotNull", column }),
-  sql: (strings: TemplateStringsArray, ...values: unknown[]) => ({
-    kind: "sql",
-    strings: [...strings],
-    values,
-  }),
+  sql: Object.assign(
+    (strings: TemplateStringsArray, ...values: unknown[]) => ({
+      kind: "sql",
+      strings: [...strings],
+      values,
+    }),
+    { raw: (value: string) => ({ kind: "raw", value }) },
+  ),
 }));
 
-vi.mock("@agent-native/core/server", () => ({
+vi.mock("@agent-native/core/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@agent-native/core/server")>()),
   getRequestRunContext: () => undefined,
+  getRequestUserEmail: () => "alice@example.com",
+  getRequestOrgId: () => "org-1",
   recordChange: () => undefined,
+}));
+
+vi.mock("./first-party-analytics.js", () => ({
+  queryFirstPartyAnalytics: vi.fn(),
+  scopedAnalyticsSql: vi.fn(),
+  validateFirstPartyAnalyticsSqlForScope: vi.fn(),
 }));
 
 vi.mock("@agent-native/core/settings", () => ({
   listSettingsByPrefix: async () => [],
-  getOrgSetting: async () => null,
-  getUserSetting: async () => null,
+  getOrgSetting: vi.fn(async () => state.legacySettings),
+  getUserSetting: vi.fn(async () => state.legacySettings),
   deleteOrgSetting: async () => undefined,
   deleteUserSetting: async () => undefined,
 }));
@@ -309,6 +346,12 @@ vi.mock("../db/index.js", () => {
     execute: async () => undefined,
     delete: (table: unknown) => ({
       where: async (predicate: unknown) => {
+        if (table === schema.dashboards) {
+          hideBeforeMutation();
+          return {
+            rowsAffected: matchesRow(predicate, state.dashboard) ? 1 : 0,
+          };
+        }
         if (table === schema.dashboardRevisions) {
           state.revisions = state.revisions.filter(
             (r) => !matchesRow(predicate, r),
@@ -341,6 +384,7 @@ vi.mock("../db/index.js", () => {
               return { rowsAffected: 1 };
             }
             if (table !== schema.dashboards) return { rowsAffected: 0 };
+            hideBeforeMutation();
             state.updateAttempts += 1;
             state.writes.push({
               table: "dashboards",
@@ -403,6 +447,14 @@ vi.mock("../db/index.js", () => {
       }),
     }),
     transaction: async (callback: (transactionDb: any) => unknown) => {
+      if (state.saveBeforeNextTransaction) {
+        state.saveBeforeNextTransaction = false;
+        state.dashboard = {
+          ...state.dashboard,
+          config: JSON.stringify({ name: "Traffic", panels: [panel("peer")] }),
+          updatedAt: "2026-07-09T00:00:00.001Z",
+        };
+      }
       state.inTransaction = true;
       try {
         return await callback(db);
@@ -417,6 +469,14 @@ vi.mock("../db/index.js", () => {
 
 const {
   getDashboard,
+  assertDashboardEditable,
+  archiveDashboard,
+  hideDashboard,
+  unhideDashboard,
+  removeDashboard,
+  certifyDashboardWithRetry,
+  saveDashboardView,
+  deleteDashboardView,
   upsertDashboard,
   upsertDashboardOutcome,
   upsertDashboardWithRetry,
@@ -444,6 +504,7 @@ function readPanelIds(): string[] {
 
 beforeEach(() => {
   state.dashboard = baseDashboard();
+  state.legacySettings = null;
   state.analysis = {
     ...state.analysis,
     updatedAt: "2026-07-09T00:00:00.000Z",
@@ -451,15 +512,204 @@ beforeEach(() => {
   state.revisions = [];
   state.analysisRevisions = [];
   state.otherDashboards = [];
+  state.hideBeforeNextMutation = false;
   state.loseNextCas = false;
   state.alwaysLoseCas = false;
   state.updateAttempts = 0;
   state.peerAfterNextUpdate = false;
   state.inTransaction = false;
+  state.saveBeforeNextTransaction = false;
   state.writes = [];
 });
 
 describe("dashboards-store concurrency", () => {
+  it("snapshots the version read under the lock after a concurrent save", async () => {
+    state.saveBeforeNextTransaction = true;
+
+    await createDashboardRevisionSnapshot("traffic", ctx);
+
+    expect(state.revisions).toHaveLength(1);
+    expect(
+      JSON.parse(state.revisions[0].config).panels.map((p: any) => p.id),
+    ).toEqual(["peer"]);
+    expect(state.writes).toEqual([
+      { table: "dashboardRevisions", inTransaction: true },
+    ]);
+  });
+  it.each([
+    ["save", () => upsertDashboard("traffic", "sql", { name: "Changed" }, ctx)],
+    ["edit preflight", () => assertDashboardEditable("traffic", ctx)],
+    ["snapshot", () => createDashboardRevisionSnapshot("traffic", ctx)],
+    [
+      "revision restore",
+      () => restoreDashboardRevision("traffic", "revision-1", ctx),
+    ],
+    ["archive", () => archiveDashboard("traffic", ctx)],
+    ["unarchive", () => unarchiveDashboard("traffic", ctx)],
+    ["hide", () => hideDashboard("traffic", ctx)],
+    ["unhide", () => unhideDashboard("traffic", ctx)],
+    ["delete", () => removeDashboard("traffic", ctx)],
+    ["certify", () => certifyDashboardWithRetry("traffic", ctx)],
+    [
+      "visibility",
+      () =>
+        persistDashboardVisibilityChange(
+          { id: "traffic", title: "Traffic", orgId: null },
+          "org",
+          { visibility: "org" },
+          ctx,
+        ),
+    ],
+    [
+      "save view",
+      () => saveDashboardView("traffic", { name: "View", filters: {} }, ctx),
+    ],
+    ["delete view", () => deleteDashboardView("traffic", "view-1", ctx)],
+  ])(
+    "rejects %s on a copy hidden by the built-in deploy pass",
+    async (_name, mutate) => {
+      state.dashboard.hiddenAt = "2026-10-01T00:00:00.000Z";
+      state.dashboard.hiddenBy = "analytics:builtin-dashboards";
+      const before = { ...state.dashboard };
+
+      await expect(mutate()).rejects.toMatchObject({
+        errorCode: "builtin_dashboard_read_only",
+      });
+
+      expect(state.dashboard).toEqual(before);
+      expect(state.writes).toEqual([]);
+      expect(state.revisions).toEqual([]);
+    },
+  );
+
+  it.each([true, false])(
+    "rejects a save hidden between read and write (explicit fence: %s)",
+    async (explicitFence) => {
+      const before = { ...state.dashboard };
+      state.hideBeforeNextMutation = true;
+
+      await expect(
+        upsertDashboard(
+          "traffic",
+          "sql",
+          { name: "Traffic", panels: [panel("custom")] },
+          ctx,
+          explicitFence ? before.updatedAt : undefined,
+        ),
+      ).rejects.toThrow();
+
+      expect(state.dashboard.config).toBe(before.config);
+      expect(state.dashboard.updatedAt).toBe(before.updatedAt);
+      expect(state.dashboard.hiddenBy).toBe("analytics:builtin-dashboards");
+      expect(state.revisions).toEqual([]);
+    },
+  );
+
+  it.each([
+    ["archive", () => archiveDashboard("traffic", ctx)],
+    ["hide", () => hideDashboard("traffic", ctx)],
+    ["delete", () => removeDashboard("traffic", ctx)],
+    ["unhide", () => unhideDashboard("traffic", ctx)],
+    [
+      "visibility",
+      () =>
+        persistDashboardVisibilityChange(
+          { id: "traffic", title: "Traffic", orgId: null },
+          "private",
+          { visibility: "public" },
+          ctx,
+        ),
+    ],
+  ])(
+    "rejects %s when the deploy pass hides after preflight",
+    async (_name, mutate) => {
+      const before = { ...state.dashboard };
+      state.hideBeforeNextMutation = true;
+
+      await expect(mutate()).rejects.toBeInstanceOf(DashboardConflictError);
+
+      expect(state.dashboard).toEqual({
+        ...before,
+        hiddenAt: "2026-10-01T00:00:00.000Z",
+        hiddenBy: "analytics:builtin-dashboards",
+      });
+    },
+  );
+
+  it("rejects revision restore hidden between read and write without adding history", async () => {
+    state.revisions = [
+      {
+        id: "revision-1",
+        dashboardId: "traffic",
+        kind: "sql",
+        title: "Traffic",
+        config: JSON.stringify({
+          name: "Traffic",
+          panels: [panel("restored")],
+        }),
+        createdAt: state.dashboard.updatedAt,
+        createdBy: ctx.email,
+        chatContext: null,
+      },
+    ];
+    const before = { ...state.dashboard };
+    state.hideBeforeNextMutation = true;
+
+    await expect(
+      restoreDashboardRevision("traffic", "revision-1", ctx, before.updatedAt),
+    ).rejects.toBeInstanceOf(DashboardConflictError);
+
+    expect(state.dashboard.config).toBe(before.config);
+    expect(state.dashboard.updatedAt).toBe(before.updatedAt);
+    expect(state.revisions).toHaveLength(1);
+  });
+
+  it.each([
+    ["snapshot", () => createDashboardRevisionSnapshot("traffic", ctx)],
+    [
+      "save view",
+      () => saveDashboardView("traffic", { name: "View", filters: {} }, ctx),
+    ],
+    ["delete view", () => deleteDashboardView("traffic", "view-1", ctx)],
+  ])(
+    "rejects %s when hidden before acquiring the parent row lock",
+    async (_name, mutate) => {
+      state.hideBeforeNextMutation = true;
+
+      await expect(mutate()).rejects.toMatchObject({
+        errorCode: "builtin_dashboard_read_only",
+      });
+
+      expect(state.writes).toEqual([]);
+      expect(state.revisions).toEqual([]);
+    },
+  );
+
+  it("does not migrate legacy settings onto a built-in id", async () => {
+    state.legacySettings = {
+      name: "Legacy Google Analytics",
+      panels: [panel("legacy")],
+    };
+
+    await expect(getDashboard("google-analytics", ctx)).resolves.toBeNull();
+
+    expect(state.writes).toEqual([]);
+  });
+
+  it("keeps an already-saved edited row at a built-in seed id editable", async () => {
+    state.dashboard.id = "google-analytics";
+
+    const saved = await upsertDashboard(
+      "google-analytics",
+      "sql",
+      { name: "Edited analytics", panels: [panel("custom")] },
+      ctx,
+    );
+
+    expect(saved.title).toBe("Edited analytics");
+    expect(readPanelIds()).toEqual(["custom"]);
+  });
+
   it("skips an identical dashboard save without updating or creating history", async () => {
     const saved = await upsertDashboard(
       "traffic",
@@ -602,9 +852,177 @@ describe("dashboards-store concurrency", () => {
         { name: " revenue ", panels: [] },
         { email: "alice@example.com", orgId: "org-1" },
       ),
-    ).rejects.toThrow(
-      'Dashboard name "revenue" is already used by visible dashboard "Revenue"',
+    ).rejects.toMatchObject({
+      errorCode: "name_taken",
+      details: { name: "revenue", suggestion: "revenue-2" },
+    });
+    expect(state.updateAttempts).toBe(0);
+  });
+
+  it("returns an actionable conflict when a SQL dashboard update uses a visible name", async () => {
+    state.otherDashboards = [
+      { ...baseDashboard(), id: "revenue", title: "Revenue Report" },
+      { ...baseDashboard(), id: "revenue-2", title: "  REVENUE   REPORT-2 " },
+    ];
+    const before = { ...state.dashboard };
+
+    await expect(
+      upsertDashboard(
+        "traffic",
+        "sql",
+        { name: " revenue  report ", panels: [panel("b")] },
+        ctx,
+      ),
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      errorCode: "name_taken",
+      details: { name: "revenue  report", suggestion: "revenue  report-3" },
+      message: expect.stringMatching(
+        /a dashboard owner can rename or hide the conflicting dashboard if needed\. the suggestion is not a reservation\./i,
+      ),
+    });
+    expect(state.dashboard).toEqual(before);
+    expect(state.updateAttempts).toBe(0);
+  });
+
+  it("returns the conflict message through the update-dashboard HTTP action", async () => {
+    state.otherDashboards = [
+      { ...baseDashboard(), id: "revenue", title: "Revenue" },
+    ];
+    const before = { ...state.dashboard };
+    const { H3 } = await import("h3");
+    const { mountActionRoutes } = await import("@agent-native/core/server");
+    const { default: updateDashboard } =
+      await import("../../actions/update-dashboard");
+    const h3 = new H3();
+    mountActionRoutes(
+      { h3, hooks: { hook: () => {} } },
+      { "update-dashboard": updateDashboard },
+      {
+        appId: "analytics",
+        getOwnerFromEvent: async () => "alice@example.com",
+        resolveOrgId: async () => "org-1",
+      },
     );
+
+    const response = await h3.fetch(
+      new Request(
+        "https://analytics.example.test/_agent-native/actions/update-dashboard",
+        {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            dashboardId: "traffic",
+            config: { name: "Revenue", panels: [] },
+          }),
+        },
+      ),
+    );
+    expect(response.status).toBe(409);
+    expect(await response.json()).toEqual({
+      error: expect.stringContaining(
+        'A dashboard named "Revenue" already exists.',
+      ),
+      errorCode: "name_taken",
+      details: { name: "Revenue", suggestion: "Revenue-2" },
+    });
+    expect(state.dashboard).toEqual(before);
+    expect(state.updateAttempts).toBe(0);
+  });
+
+  it.each([200, 240])(
+    "suggests a usable name for a %i-character collision",
+    async (length) => {
+      const name = "A".repeat(length);
+      const preferred = "A".repeat(197);
+      state.otherDashboards = [
+        { ...baseDashboard(), id: "long", title: name },
+        { ...baseDashboard(), id: "short", title: preferred.toLowerCase() },
+        ...Array.from({ length: 8 }, (_, index) => ({
+          ...baseDashboard(),
+          id: `short-${index + 2}`,
+          title: `${preferred}-${index + 2}`,
+        })),
+      ];
+
+      const error = await upsertDashboard(
+        "traffic",
+        "sql",
+        { name, panels: [] },
+        ctx,
+      ).then(
+        () => null,
+        (error) => error,
+      );
+      expect(error).toMatchObject({
+        statusCode: 409,
+        errorCode: "name_taken",
+        details: { name, suggestion: `${preferred}-10` },
+      });
+      expect(error.details.suggestion).toHaveLength(200);
+      expect(state.updateAttempts).toBe(0);
+
+      const { H3 } = await import("h3");
+      const { mountActionRoutes } = await import("@agent-native/core/server");
+      const { default: duplicateDashboard } =
+        await import("../../actions/duplicate-dashboard");
+      const h3 = new H3();
+      mountActionRoutes(
+        { h3, hooks: { hook: () => {} } },
+        { "duplicate-dashboard": duplicateDashboard },
+        {
+          appId: "analytics",
+          getOwnerFromEvent: async () => "alice@example.com",
+          resolveOrgId: async () => "org-1",
+        },
+      );
+      const response = await h3.fetch(
+        new Request(
+          "https://analytics.example.test/_agent-native/actions/duplicate-dashboard",
+          {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              id: "missing",
+              name: error.details.suggestion,
+            }),
+          },
+        ),
+      );
+      expect(response.status).toBe(404);
+    },
+  );
+
+  it("explains how to resolve a revision restore name conflict", async () => {
+    state.otherDashboards = [
+      { ...baseDashboard(), id: "revenue", title: "Revenue" },
+    ];
+    state.revisions = [
+      {
+        id: "old-revenue",
+        dashboardId: "traffic",
+        kind: "sql",
+        title: "Revenue",
+        config: JSON.stringify({ name: "Revenue", panels: [] }),
+        createdAt: "2026-07-09T00:01:00.000Z",
+        createdBy: "alice@example.com",
+        chatContext: null,
+      },
+    ];
+    const before = { ...state.dashboard };
+
+    await expect(
+      restoreDashboardRevision("traffic", "old-revenue", ctx),
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      errorCode: "name_taken",
+      details: { name: "Revenue", suggestion: "Revenue-2" },
+      message: expect.stringMatching(
+        /a dashboard owner can rename or hide the conflicting dashboard if needed\. the suggestion is not a reservation\./i,
+      ),
+    });
+    expect(state.dashboard).toEqual(before);
+    expect(state.revisions).toHaveLength(1);
     expect(state.updateAttempts).toBe(0);
   });
 
@@ -626,9 +1044,10 @@ describe("dashboards-store concurrency", () => {
         email: "alice@example.com",
         orgId: null,
       }),
-    ).rejects.toThrow(
-      'Dashboard name "Traffic" is already used by visible dashboard "Traffic"',
-    );
+    ).rejects.toMatchObject({
+      errorCode: "name_taken",
+      details: { name: "Traffic", suggestion: "Traffic-2" },
+    });
   });
 
   it("rejects promoting a private duplicate to a visible dashboard", async () => {
@@ -648,9 +1067,10 @@ describe("dashboards-store concurrency", () => {
         { visibility: "org", orgId: "org-1" },
         { email: "alice@example.com", orgId: "org-1" },
       ),
-    ).rejects.toThrow(
-      'Dashboard name "Traffic" is already used by visible dashboard "Traffic"',
-    );
+    ).rejects.toMatchObject({
+      errorCode: "name_taken",
+      details: { name: "Traffic", suggestion: "Traffic-2" },
+    });
     expect(state.dashboard.visibility).toBe("private");
   });
 
@@ -796,6 +1216,33 @@ describe("dashboards-store concurrency", () => {
 
     expect(saved.createdBy).toBe("bob@example.com");
     expect(state.otherDashboards[0]?.createdBy).toBe("bob@example.com");
+  });
+
+  it("refuses to save at a built-in's id", async () => {
+    await expect(
+      upsertDashboard(
+        "builtin-demo-node-exporter",
+        "sql",
+        { name: "Mine now", panels: [] },
+        { email: "bob@example.com", orgId: null },
+      ),
+    ).rejects.toThrow(/built-in and is read-only/);
+    expect(state.otherDashboards).toEqual([]);
+  });
+
+  it("refuses to save over a copy the built-in pass hid", async () => {
+    state.dashboard.hiddenAt = "2026-10-16T00:00:00.000Z";
+    state.dashboard.hiddenBy = "analytics:builtin-dashboards";
+
+    await expect(
+      upsertDashboard(
+        "traffic",
+        "sql",
+        { name: "Traffic", panels: [panel("a"), panel("b")] },
+        ctx,
+      ),
+    ).rejects.toThrow(/built-in and is read-only/);
+    expect(state.updateAttempts).toBe(0);
   });
 
   it("reports a peer's convergent write as a conflict retry with no local write", async () => {

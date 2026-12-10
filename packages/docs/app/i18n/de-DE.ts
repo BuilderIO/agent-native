@@ -1,6 +1,65 @@
 import enUS from "./en-US";
 
 const deDE = {
+  siteContent: {
+    recipeWhen: "Wann",
+    howOften: "Wie oft",
+    filterRole: "Rolle",
+    filterAll: "Alle",
+    filterEngineering: "Entwicklung",
+    filterProduct: "Produkt",
+    filterDesign: "Design",
+    filterMarketing: "Marketing",
+    filterRevops: "RevOps",
+    filterSales: "Vertrieb",
+    filterFounders: "Gründer",
+    filterFinance: "Finanzen",
+    filterEmpty: "Keine Anwendungsfälle entsprechen diesen Filtern.",
+    filterClear: "Filter zurücksetzen",
+    browseArticles:
+      "Oder stöbere in den {{articles}} nach Vorlagen und Anleitungen.",
+    articlesLink: "Artikeln",
+    whatYouUse: "Was du verwendest",
+    usedFor: "Wofür",
+    whereItBreaks: "Wo es scheitert",
+    updatedDate: "Aktualisiert am {{date}}",
+    publishedDate: "Veröffentlicht am {{date}}",
+    useCases: "Anwendungsfälle",
+    useCasesDescription: "Seiten für wiederkehrende Aufgaben, nach App",
+    useCasesTitle:
+      "Wiederkehrende Arbeit, erledigt mit einer Agent-Native-App und deinem KI-Agenten",
+    useCasesIntro:
+      "Wähle die Arbeit, die du immer wieder erledigst, oder stöbere in den {{articles}} nach Vorlagen und Anleitungen.",
+    articles: "Artikel",
+    articlesIntro:
+      "Anleitungen und Erklärungen für wiederkehrende Arbeit mit KI-Agenten.",
+    articleCount_one: "{{count}} Artikel",
+    articleCount_other: "{{count}} Artikel",
+    copyPage: "Seite kopieren",
+    enlargeImage: "Bild vergrößern",
+    closeImage: "Bild schließen",
+    copyPrompt: "Prompt kopieren",
+    promptHint: "Füge den Prompt in das Eingabefeld von {{app}} ein.",
+    copyLink: "Link kopieren",
+    copied: "Kopiert",
+    copyFailed: "Kopieren fehlgeschlagen. Bitte erneut versuchen.",
+    breadcrumb: "Brotkrumennavigation",
+    readTime_one: "{{count}} Min. Lesezeit",
+    readTime_other: "{{count}} Min. Lesezeit",
+    partOf: "Teil von:",
+    moreArticles: "Weitere {{category}}-Artikel",
+    genericMore: "Weitere Artikel",
+    showMore: "Weitere Artikel anzeigen",
+    topics: {
+      clips:
+        "Bildschirmaufnahmen, Meetings und Diktate, die dein KI-Agent nutzen kann",
+      design: "Interaktive Prototypen mit deinem KI-Agenten",
+      slides: "Markenkonforme Präsentationen mit deinem KI-Agenten",
+      plans:
+        "Visuelle Pläne und Zusammenfassungen für deinen KI-Coding-Agenten",
+      analytics: "Fragen in Alltagssprache, Diagramme und Dashboards",
+    },
+  },
   agentChat: {
     setup: {
       providerStatusUnavailable:
@@ -20,6 +79,7 @@ const deDE = {
   header: {
     docs: "Dokumente",
     templates: "Apps",
+    download: "Herunterladen",
     skills: "Fähigkeiten",
     searchAria: "Dokumentation durchsuchen",
     searchPlaceholder: "Docs suchen...",
@@ -561,11 +621,39 @@ const deDE = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "Mail",
+        description: "E-Mails lesen, organisieren und beantworten.",
+      },
+      calendar: {
+        name: "Kalender",
+        description: "Die Woche planen und Termine vereinbaren.",
+      },
+      content: {
+        name: "Dokumente",
+        description: "Gemeinsame Dokumente schreiben und organisieren.",
+      },
+      "team-chat": {
+        name: "Teamchat",
+        description: "Teamgespräche in Kanälen und Threads führen.",
+      },
+      design: {
+        name: "Design",
+        description: "Aus einer Idee einen interaktiven Prototyp erstellen.",
+      },
+      clips: {
+        name: "Clips",
+        description: "Den Bildschirm aufnehmen und die Anleitung teilen.",
+      },
+    },
     title: "Open-Source-Agent-Native Apps, die Sie besitzen",
     eyebrow:
       "Starte mit einer funktionierenden App und lass sie vom Agenten weiterentwickeln.",
     body: "Du kannst alles anpassen.",
     firstPartyTitle: "Von Agent-Native erstellt",
+    downloadDesktopApp: "Desktop-App herunterladen",
+    legacyApps: "Alte Apps",
     community:
       "Du möchtest lieber eine leere App? Starte von Grund auf mit dem Framework-Guide.",
     createYourOwn: "Von Grund auf starten",
@@ -655,6 +743,9 @@ const deDE = {
     waitlistUnavailable:
       "Wartelisten-Anmeldungen sind in dieser Umgebung noch nicht verfügbar. Bitte nutze stattdessen die gehostete Dokumentationsseite.",
     launchBuilder: "Builder starten",
+    newAppPrompt: "Erstelle eine neue Agent-Native-App.",
+    customizeTemplatePrompt:
+      "Passe die Agent-Native-Vorlage {{template}} an meinen Arbeitsablauf an.",
   },
   templateCard: {
     pasteIntoTerminal: "In Ihr Terminal einfügen.",
@@ -2213,28 +2304,12 @@ const deDE = {
     runFromSource: "Bauen Sie Ihr eigenes",
     runFromSourceBody:
       "Erstellen Sie eine Agent-Native-App über die Befehlszeile und führen Sie sie lokal unter macOS, Windows oder Linux aus.",
+    comingSoon: "Demnächst",
     platforms: {
       mac: {
         primary: "Für Apple Silicon herunterladen",
-        alternative: "Intel-Mac",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Für Windows herunterladen",
-        alternative: "ARM64",
-        gridPrimary: "x64-Installer",
-        gridAlternative: "Arm64-Installer",
-        note: "Windows 10 oder neuer.",
-      },
-      linux: {
-        primary: "Linux-Archiv herunterladen",
-        appImage: "AppImage herunterladen",
-        deb: ".deb herunterladen",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universal",
-        gridDeb: "Debian / Ubuntu",
-        note: "Das Archiv funktioniert ohne FUSE. AppImage benötigt auf einigen Distributionen eventuell FUSE 2.",
       },
     },
   },
@@ -2603,6 +2678,20 @@ const deDE = {
     clientEntryPoints: "Einstiegspunkte",
     routing: "Routing",
     actions: "Aktionen",
+    actionsPackageSection: "Actions-Paket",
+    actionsPackageOverview: "Überblick",
+    actionsPackageQuickstart: "Schnellstart",
+    actionsPackageWhy: "Warum Actions?",
+    actionsPackageIntegrations: "Integrationen",
+    actionsPackageNext: "Next.js",
+    actionsPackageVite: "Vite",
+    actionsPackageSolid: "SolidJS",
+    actionsPackageVue: "Vue und Nuxt",
+    actionsPackageSvelte: "Svelte und SvelteKit",
+    actionsPackageServers: "Weitere Frameworks & Server",
+    actionsPackageSurfaces: "CLI, MCP & AI-SDKs",
+    actionsPackageAuthMigration: "Authentifizierung & Migration",
+    actionsPackageBeyond: "Über Actions hinaus",
     actionsOverview: "Überblick",
     actionsDefining: "Actions definieren",
     actionsAccessControl: "Zugriff & Autorisierung",
@@ -2615,6 +2704,7 @@ const deDE = {
     databaseProviders: "Datenbankanbieter",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",
@@ -2622,6 +2712,7 @@ const deDE = {
     internationalization: "Internationalisierung",
     localFileMode: "Lokaler Dateimodus",
     fileUploads: "Datei-Uploads",
+    stagedUploads: "Gestaffelte Uploads",
     deployment: "Deployment",
     deploymentOverview: "Überblick",
     deploymentProviders: "Hosting-Anbieter",
@@ -2644,6 +2735,7 @@ const deDE = {
     deploymentEnvironmentVariables: "Deployment: Umgebungsvariablen",
     updatingUiInProduction: "UI in Produktion Aktualisieren",
     environmentVariables: "Umgebungsvariablen",
+    telemetry: "Telemetrie",
     progress: "Fortschritt",
     authentication: "Authentifizierung",
     multiTenancy: "Mandantenfähigkeit",
@@ -2709,7 +2801,9 @@ const deDE = {
     blueprintInstaller: "Blueprint-Installer",
     chat: "Chat",
     chatOverview: "Überblick",
-    chatFirstEdits: "Deine erste Funktion",
+    chatFeatures: "Funktionen",
+    chatAgent: "Mit dem Agent sprechen",
+    chatIntegrations: "Cross-App-Nutzung",
     chatDevelopers: "Entwicklerhandbuch",
     calendar: "Kalender",
     calendarOverview: "Überblick",

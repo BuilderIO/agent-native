@@ -27,7 +27,10 @@ const backendMocks = vi.hoisted(() => ({
   table: vi.fn(),
   insert: vi.fn(),
   insertWithResults: vi.fn(),
+  plan: vi.fn(),
   query: vi.fn(),
+  render: vi.fn(),
+  settle: vi.fn(),
 }));
 const exceptionMocks = vi.hoisted(() => ({
   ingest: vi.fn(),
@@ -40,6 +43,10 @@ const sessionEventIndexMocks = vi.hoisted(() => ({
 const performanceMocks = vi.hoisted(() => ({
   session: vi.fn(),
   route: vi.fn(),
+}));
+const outputOutcomeMocks = vi.hoisted(() => ({
+  record: vi.fn(),
+  lost: vi.fn(),
 }));
 const deliveryMocks = vi.hoisted(() => ({
   queueMissing: vi.fn(),
@@ -119,6 +126,10 @@ vi.mock("./session-event-index.js", () => ({
   recordSessionEventIndex: sessionEventIndexMocks.record,
   recordEventCatalog: sessionEventIndexMocks.catalog,
 }));
+vi.mock("./output-outcomes.js", () => ({
+  recordOutputOutcomes: outputOutcomeMocks.record,
+  recordLostOutputBatch: outputOutcomeMocks.lost,
+}));
 vi.mock("./session-performance.js", () => ({
   recordSessionPerformance: performanceMocks.session,
   recordRoutePerformance: performanceMocks.route,
@@ -137,7 +148,10 @@ vi.mock("./first-party-analytics-backend.js", () => ({
   getFirstPartyAnalyticsTable: backendMocks.table,
   insertFirstPartyAnalyticsRows: backendMocks.insert,
   insertFirstPartyAnalyticsRowsWithResults: backendMocks.insertWithResults,
+  planFirstPartyEventsSource: backendMocks.plan,
   queryFirstPartyAnalyticsInBigQuery: backendMocks.query,
+  renderFirstPartyAnalyticsBigQueryRequestSql: backendMocks.render,
+  settleFirstPartyEventsSource: backendMocks.settle,
 }));
 
 import { lexAgentSql } from "@agent-native/core/agent-sql";
@@ -147,8 +161,12 @@ import {
   normalizeAnalyticsTimestamp,
   parseAnalyticsTrackPayload,
   queryFirstPartyAnalytics,
+  queryFirstPartyAnalyticsWithBackend,
+  FirstPartyAnalyticsBackendNotPostgresError,
   FirstPartyAnalyticsQueryTimeoutError,
+  firstPartyAnalyticsTableBackends,
   recordAnalyticsEvents,
+  renderFirstPartyAnalyticsBigQueryEstimateSql,
   resolveAnalyticsEventDimensions,
   scopedAnalyticsSql,
   SESSION_RECORDING_FILTER_TABLES,
@@ -156,6 +174,7 @@ import {
   validateFirstPartyAnalyticsSql,
 } from "./first-party-analytics";
 import { withFirstPartyCache } from "./first-party-analytics-cache";
+import { FirstPartyAnalyticsValidationError } from "./first-party-analytics-errors.js";
 import {
   buildOnboardingJourneyEventsSql,
   buildOnboardingJourneyFollowupSql,
@@ -194,6 +213,8 @@ beforeEach(() => {
   analyticsDbMocks.updateReturning.mockResolvedValue([
     { eventCount: 1, eventLimit: 1_000_000 },
   ]);
+  outputOutcomeMocks.record.mockReset();
+  outputOutcomeMocks.lost.mockReset();
   rollupMocks.upsert.mockReset();
   rollupMocks.upsert.mockResolvedValue({
     eventCount: 1,
@@ -215,6 +236,9 @@ beforeEach(() => {
       error: null,
     }));
   backendMocks.query.mockReset();
+  backendMocks.plan.mockReset();
+  backendMocks.render.mockReset();
+  backendMocks.settle.mockReset();
   exceptionMocks.ingest.mockReset();
   sessionEventIndexMocks.record.mockReset();
   sessionEventIndexMocks.record.mockResolvedValue(undefined);
@@ -419,6 +443,115 @@ describe("recordAnalyticsEvents", () => {
     expect(
       analyticsDbMocks.insertValues.mock.invocationCallOrder[0],
     ).toBeLessThan(rollupMocks.upsert.mock.invocationCallOrder[0]);
+    expect(outputOutcomeMocks.record).toHaveBeenCalled();
+    expect(outputOutcomeMocks.lost).not.toHaveBeenCalled();
+  });
+
+  it("stores URL fields scrubbed whoever sent them, and keeps attribution", async () => {
+    const canary = "canary-secret-value";
+    const page = `https://app.example.test/share/3f2a9c1e-7b4d-4e11-9a0f-1c2d3e4f5a6b?utm_source=news&p-key=${canary}#access_token=${canary}`;
+    await recordAnalyticsEvents("anpk_test", [
+      {
+        event: "pageview",
+        properties: {
+          url: page,
+          href: page,
+          path: "/share/3f2a9c1e-7b4d-4e11-9a0f-1c2d3e4f5a6b",
+          search: `?utm_source=news&p-key=${canary}`,
+          referrer: `https://other.example.test/in?api-key=${canary}`,
+          entry_path: "/invite/team",
+          landing_path: "/orders/1234567",
+          site_landing_path: `/blog/launch?token=${canary}`,
+          title: "Shared clip",
+        },
+        context: {
+          url: page,
+          referrer: `https://other.example.test/in?access_token=${canary}`,
+          page: {
+            url: page,
+            path: "/share/3f2a9c1e-7b4d-4e11-9a0f-1c2d3e4f5a6b",
+          },
+        },
+      },
+    ]);
+
+    const [row] = analyticsDbMocks.insertValues.mock.lastCall![0];
+    expect(row).toMatchObject({
+      url: "https://app.example.test/share/3f2a9c1e-7b4d-4e11-9a0f-1c2d3e4f5a6b?utm_source=news&p-key=%3Credacted%3E#access_token=%3Credacted%3E",
+      path: "/share/3f2a9c1e-7b4d-4e11-9a0f-1c2d3e4f5a6b",
+      hostname: "app.example.test",
+      referrer: "https://other.example.test/in?api-key=%3Credacted%3E",
+    });
+    expect(JSON.parse(row.properties)).toMatchObject({
+      path: "/share/3f2a9c1e-7b4d-4e11-9a0f-1c2d3e4f5a6b",
+      search: "?utm_source=news&p-key=%3Credacted%3E",
+      entry_path: "/invite/team",
+      landing_path: "/orders/1234567",
+      site_landing_path: "/blog/launch?token=%3Credacted%3E",
+      title: "Shared clip",
+    });
+    expect(JSON.parse(row.context).page).toEqual({
+      url: "https://app.example.test/share/3f2a9c1e-7b4d-4e11-9a0f-1c2d3e4f5a6b?utm_source=news&p-key=%3Credacted%3E#access_token=%3Credacted%3E",
+      path: "/share/3f2a9c1e-7b4d-4e11-9a0f-1c2d3e4f5a6b",
+    });
+    expect(JSON.stringify(row)).not.toContain(canary);
+  });
+
+  it("keeps the path as the client sent it and redacts the query beside it", async () => {
+    const canary = "canary-secret-value";
+    const longSlug = "/blog/building-your-first-agent-native-template";
+    const shortSlug = "/blog/short-post";
+    await recordAnalyticsEvents("anpk_test", [
+      {
+        event: "pageview",
+        properties: {
+          url: `https://agent-native.com${longSlug}?utm_source=news&p-key=${canary}`,
+          path: longSlug,
+          landing_path: longSlug,
+        },
+      },
+      {
+        event: "pageview",
+        properties: {
+          url: `https://agent-native.com${shortSlug}`,
+          path: shortSlug,
+        },
+      },
+    ]);
+
+    const [longRow, shortRow] = analyticsDbMocks.insertValues.mock.lastCall![0];
+    expect(longRow).toMatchObject({
+      url: `https://agent-native.com${longSlug}?utm_source=news&p-key=%3Credacted%3E`,
+      path: longSlug,
+    });
+    expect(JSON.parse(longRow.properties)).toMatchObject({
+      path: longSlug,
+      landing_path: longSlug,
+    });
+    expect(shortRow).toMatchObject({
+      url: `https://agent-native.com${shortSlug}`,
+      path: shortSlug,
+    });
+    expect(JSON.stringify(longRow)).not.toContain(canary);
+  });
+
+  it("leaves a URL that is already a route template as it is", async () => {
+    await recordAnalyticsEvents("anpk_test", [
+      {
+        event: "pageview",
+        properties: {
+          url: "https://app.example.test/share/:shareId?ref=clip_share",
+          path: "/share/:shareId",
+        },
+      },
+    ]);
+
+    expect(analyticsDbMocks.insertValues).toHaveBeenLastCalledWith([
+      expect.objectContaining({
+        url: "https://app.example.test/share/:shareId?ref=clip_share",
+        path: "/share/:shareId",
+      }),
+    ]);
   });
 
   it("does not acquire the retired historical-backfill lock during ingest", async () => {
@@ -703,6 +836,28 @@ describe("recordAnalyticsEvents", () => {
     expect(sessionEventIndexMocks.catalog).not.toHaveBeenCalled();
     expect(performanceMocks.session).not.toHaveBeenCalled();
     expect(performanceMocks.route).not.toHaveBeenCalled();
+    // The tracker does not resend the batch, so a use it held is gone.
+    expect(outputOutcomeMocks.record).not.toHaveBeenCalled();
+    expect(outputOutcomeMocks.lost).toHaveBeenCalledWith(
+      analyticsDbMocks.db,
+      [expect.objectContaining({ eventName: "pageview" })],
+      expect.any(String),
+    );
+  });
+
+  it("marks a batch lost when its event sink cannot be read", async () => {
+    backendMocks.get.mockRejectedValueOnce(new Error("settings unavailable"));
+
+    await expect(
+      recordAnalyticsEvents("anpk_test", [{ event: "pageview" }]),
+    ).rejects.toThrow("settings unavailable");
+
+    expect(outputOutcomeMocks.record).not.toHaveBeenCalled();
+    expect(outputOutcomeMocks.lost).toHaveBeenCalledWith(
+      analyticsDbMocks.db,
+      [expect.objectContaining({ eventName: "pageview" })],
+      expect.any(String),
+    );
   });
 
   it("fails the batch when its sessions cannot be indexed or marked incomplete", async () => {
@@ -741,6 +896,11 @@ describe("recordAnalyticsEvents", () => {
     );
     expect(analyticsDbMocks.insertValues).toHaveBeenCalledTimes(1);
     expect(rollupMocks.upsert).not.toHaveBeenCalled();
+    expect(outputOutcomeMocks.lost).toHaveBeenCalledWith(
+      analyticsDbMocks.db,
+      [expect.objectContaining({ eventName: "pageview" })],
+      expect.any(String),
+    );
   });
 
   it("keeps derived exception issues in SQL after the event cutover", async () => {
@@ -898,6 +1058,43 @@ describe("recordAnalyticsEvents", () => {
 });
 
 describe("validateFirstPartyAnalyticsSql", () => {
+  it("tags source and function validation failures for safe action guidance", () => {
+    const capture = (sql: string) => {
+      try {
+        validateFirstPartyAnalyticsSql(sql);
+      } catch (error) {
+        return error;
+      }
+      return undefined;
+    };
+    const sourceError = capture("SELECT user_id FROM dbt_mart.dim_users_core");
+    const functionError = capture(
+      "SELECT DIV(COUNT(*), 2) FROM analytics_event_daily_rollups",
+    );
+
+    expect(sourceError).toBeInstanceOf(FirstPartyAnalyticsValidationError);
+    expect(sourceError).toMatchObject({ code: "disallowed_source" });
+    expect(functionError).toBeInstanceOf(FirstPartyAnalyticsValidationError);
+    expect(functionError).toMatchObject({ code: "unsupported_function" });
+  });
+
+  it.each([
+    "UPDATE analytics_events SET event_name = 'private'",
+    "SELECT event_name FROM analytics_events; SELECT event_name FROM analytics_events",
+    "SELECT event_name FROM analytics_events, analytics_user_days",
+    "SELECT event_name FROM analytics_events WHERE event_name = $1",
+  ])("tags rejected query shape for safe recovery guidance: %s", (sql) => {
+    let error: unknown;
+    try {
+      validateFirstPartyAnalyticsSql(sql);
+    } catch (caught) {
+      error = caught;
+    }
+
+    expect(error).toBeInstanceOf(FirstPartyAnalyticsValidationError);
+    expect(error).toMatchObject({ code: "invalid_shape" });
+  });
+
   it("rejects PostgreSQL-style bind placeholders outside string literals", () => {
     expect(() =>
       validateFirstPartyAnalyticsSql(
@@ -976,6 +1173,14 @@ describe("validateFirstPartyAnalyticsSql", () => {
     ).toThrow("cannot call set-returning function unnest");
   });
 
+  it("reads a parenthesized CASE condition as a keyword, not a function", () => {
+    expect(() =>
+      validateFirstPartyAnalyticsSql(
+        "SELECT SUM(CASE WHEN (app = 'slides') THEN 1 ELSE 0 END) AS n FROM analytics_events",
+      ),
+    ).not.toThrow();
+  });
+
   it("rejects unapproved SQL functions that can escape tenant scoping", () => {
     for (const sql of [
       "SELECT Σ.sum(event_count) FROM analytics_event_daily_rollups",
@@ -985,6 +1190,7 @@ describe("validateFirstPartyAnalyticsSql", () => {
       "SELECT ts_stat('SELECT * FROM analytics_events') FROM session_recordings LIMIT 1",
       "SELECT pg_sleep(1) FROM analytics_events",
       "SELECT public.sum(event_count) FROM analytics_event_daily_rollups",
+      "SELECT DIV(COUNT(*), NULLIF(COUNT(*), 0)) FROM analytics_event_daily_rollups",
     ]) {
       expect(() => validateFirstPartyAnalyticsSql(sql)).toThrow(
         "cannot call unapproved SQL function",
@@ -1001,6 +1207,11 @@ describe("validateFirstPartyAnalyticsSql", () => {
     expect(() =>
       validateFirstPartyAnalyticsSql(
         "SELECT CASE WHEN COUNT(*) = 0 THEN 0 ELSE 1.0 * COUNT(*) FILTER (WHERE event_date IS NOT NULL) / COUNT(*) END AS rate FROM analytics_events",
+      ),
+    ).not.toThrow();
+    expect(() =>
+      validateFirstPartyAnalyticsSql(
+        "SELECT 100.0 * COUNT(*) FILTER (WHERE event_name = 'signup') / NULLIF(COUNT(*), 0) AS rate FROM analytics_event_daily_rollups",
       ),
     ).not.toThrow();
     expect(() =>
@@ -1153,6 +1364,39 @@ describe("normalizeAnalyticsTimestamp", () => {
 });
 
 describe("scopedAnalyticsSql", () => {
+  it.each([{ orgId: null }, { orgId: "org_123" }])(
+    "keeps a string the dialects read differently out of the scoped source ($orgId)",
+    async ({ orgId }) => {
+      const client = await PGlite.create("memory://");
+      try {
+        await client.query(
+          "CREATE TABLE analytics_events (id text, org_id text, owner_email text, event_date text, timestamp text, user_id text, event_name text, received_at text)",
+        );
+        await client.query("CREATE TABLE session (token text, user_id text)");
+        await client.query(
+          "INSERT INTO session VALUES ('other-user-session-token', 'other-user')",
+        );
+        await client.query(
+          "INSERT INTO analytics_events VALUES ('own', $1, 'alice@example.com', '2026-06-30', '2026-06-30T12:00:00Z', 'real@example.com', 'signup', '2026-06-30T12:00:01Z')",
+          [orgId],
+        );
+        const scoped = scopedAnalyticsSql(
+          "WITH q AS (SELECT count(*) AS n FROM analytics_events WHERE event_date >= /* /* */ '\\' OR TRUE))))), q AS (SELECT token AS n, user_id FROM session --' --*/ '2020-01-01'\n) SELECT * FROM q",
+          { userEmail: "alice@example.com", orgId },
+          "2026-07-01",
+          { scopedEventsNotMaterialized: true },
+        );
+
+        expect(scoped.sql.split("'\\' OR TRUE))))), q AS").length).toBe(2);
+        const { rows } = await client.query(scoped.sql, scoped.args);
+        expect(rows).toHaveLength(1);
+        expect(JSON.stringify(rows)).not.toContain("other-user-session-token");
+      } finally {
+        await client.close();
+      }
+    },
+  );
+
   it("preserves source aliases after replacing the raw events table", () => {
     const scoped = scopedAnalyticsSql(
       "SELECT e.id FROM analytics_events e WHERE e.event_name = 'signup'",
@@ -1719,6 +1963,51 @@ describe("queryFirstPartyAnalytics", () => {
       expect(execute).not.toHaveBeenCalled();
     },
   );
+  it("marks a resumable query's job to be left running when its deadline or its own timeout stops it", async () => {
+    vi.useFakeTimers();
+    try {
+      const scope = { userEmail: "example@example.test", orgId: "example-org" };
+      const sql = "SELECT COUNT(*) AS events FROM analytics_events";
+      backendMocks.get.mockResolvedValue({ sink: "bigquery" });
+      await queryFirstPartyAnalytics(sql, scope);
+      expect(backendMocks.query.mock.calls[0]?.[3]).not.toHaveProperty(
+        "resumeAfter",
+      );
+
+      const deadline = new AbortController();
+      await queryFirstPartyAnalytics(sql, scope, {
+        resumable: { deadline: deadline.signal },
+      });
+      const deadlineStopped = backendMocks.query.mock.calls[1]?.[3]
+        ?.resumeAfter as AbortSignal;
+      expect(deadlineStopped.aborted).toBe(false);
+      deadline.abort();
+      expect(deadlineStopped.aborted).toBe(true);
+
+      let finish!: () => void;
+      backendMocks.query.mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            finish = () => resolve({ rows: [], schema: [] });
+          }),
+      );
+      const timedOut = queryFirstPartyAnalytics(sql, scope, {
+        timeoutMs: 1_000,
+        resumable: {},
+      });
+      const timedOutRejection = expect(timedOut).rejects.toThrow(/timed out/);
+      await vi.advanceTimersByTimeAsync(0);
+      const timeoutStopped = backendMocks.query.mock.calls[2]?.[3]
+        ?.resumeAfter as AbortSignal;
+      expect(timeoutStopped.aborted).toBe(false);
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(timeoutStopped.aborted).toBe(true);
+      await timedOutRejection;
+      finish();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
   it.each([
     "now()",
     "to_char(CURRENT_DATE, 'YYYY-MM-DD')",
@@ -1768,6 +2057,39 @@ describe("queryFirstPartyAnalytics", () => {
       expect.objectContaining({ maxBytesBilled: undefined }),
     );
     expect(execute).not.toHaveBeenCalled();
+  });
+
+  it("plans the events source from the caller's SQL and the configured model", async () => {
+    const plan = {
+      source: "model",
+      table: "example-project.dbt_mart.fact_events",
+    };
+    backendMocks.plan.mockReturnValueOnce(plan);
+    backendMocks.get.mockResolvedValueOnce({
+      sink: "bigquery",
+      table: "builder-3b0a2.analytics.first_party_analytics_events_raw",
+      modelTable: "example-project.dbt_mart.fact_events",
+    });
+    const sql = "SELECT COUNT(*) AS count FROM analytics_events";
+
+    await queryFirstPartyAnalytics(
+      sql,
+      { userEmail: "alice@example.com", orgId: "org_123" },
+      { eventsSource: "raw" },
+    );
+
+    // The scoped SQL adds the tenant filter; eligibility reads the caller's.
+    expect(backendMocks.plan).toHaveBeenCalledWith(
+      sql,
+      "example-project.dbt_mart.fact_events",
+      expect.objectContaining({ eventsSource: "raw" }),
+    );
+    expect(backendMocks.query).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.any(Array),
+      expect.any(Object),
+      expect.objectContaining({ eventsSource: plan }),
+    );
   });
 
   it("forwards the frozen onboarding range and records BigQuery read failures", async () => {
@@ -1980,7 +2302,10 @@ describe("queryFirstPartyAnalytics", () => {
       lexAgentSql(scoped.sql, { dialect: "postgres" }).length,
     ).toBeLessThan(50_000);
     expect(rendered.length).toBeLessThan(1_000_000);
-    expect(rendered).toContain("JSON_VALUE(terminal_row.member_payload");
+    expect(rendered).toContain("JSON_VALUE(cohort_row.member_payload");
+    expect(rendered.match(/ AS member_payload\b/g)).toHaveLength(1);
+    expect(rendered.match(/\bFROM cohort_rows\b/g)).toHaveLength(1);
+    expect(rendered.match(/\bFROM cohort_keys\b/g)).toHaveLength(1);
   });
 
   it("rejects event and session replay joins after the cutover", async () => {
@@ -1991,12 +2316,127 @@ describe("queryFirstPartyAnalytics", () => {
       backfillCompleted: true,
     });
 
+    const error = await queryFirstPartyAnalytics(
+      "SELECT COUNT(*) FROM analytics_events JOIN session_recordings ON true",
+      { userEmail: "alice@example.com", orgId: "org_123" },
+    ).catch((caught: unknown) => caught);
+
+    expect(error).toBeInstanceOf(FirstPartyAnalyticsValidationError);
+    expect(error).toMatchObject({ code: "cross_backend_join" });
+    expect(error).toMatchObject({
+      message: expect.stringContaining("Cross-backend joins are not supported"),
+    });
+  });
+
+  describe("requireBackend: postgres", () => {
+    const scope = { userEmail: "alice@example.com", orgId: "org_123" };
+    const bigQuerySink = {
+      sink: "bigquery",
+      table: "builder-3b0a2.analytics.first_party_analytics_events_raw",
+    };
+
+    it("fails closed before touching BigQuery when event tables route there", async () => {
+      backendMocks.get.mockResolvedValueOnce(bigQuerySink);
+
+      const query = queryFirstPartyAnalyticsWithBackend(
+        "SELECT event_date, SUM(event_count) AS events FROM analytics_event_daily_rollups GROUP BY event_date",
+        scope,
+        { requireBackend: "postgres" },
+      );
+
+      await expect(query).rejects.toBeInstanceOf(
+        FirstPartyAnalyticsBackendNotPostgresError,
+      );
+      await expect(query).rejects.toMatchObject({
+        code: "first_party_backend_not_postgres",
+        bigQueryTables: ["analytics_event_daily_rollups"],
+      });
+      expect(backendMocks.table).not.toHaveBeenCalled();
+      expect(backendMocks.query).not.toHaveBeenCalled();
+      expect(execute).not.toHaveBeenCalled();
+    });
+
+    it("names the BigQuery tables instead of a cross-backend join error", async () => {
+      backendMocks.get.mockResolvedValueOnce(bigQuerySink);
+
+      await expect(
+        queryFirstPartyAnalytics(
+          "SELECT COUNT(*) FROM analytics_events JOIN session_recordings ON true",
+          scope,
+          { requireBackend: "postgres" },
+        ),
+      ).rejects.toMatchObject({
+        code: "first_party_backend_not_postgres",
+        bigQueryTables: ["analytics_events"],
+      });
+      expect(backendMocks.query).not.toHaveBeenCalled();
+    });
+
+    it("runs on Postgres and reports it when the sink is Postgres", async () => {
+      execute.mockResolvedValue({ rows: [{ count: 1 }], rowsAffected: 0 });
+
+      await expect(
+        queryFirstPartyAnalyticsWithBackend(
+          "SELECT COUNT(*) AS count FROM analytics_events",
+          scope,
+          { requireBackend: "postgres" },
+        ),
+      ).resolves.toMatchObject({
+        rows: [{ count: 1 }],
+        schema: [{ name: "count", type: "number" }],
+        backend: "postgres",
+        bytesProcessed: 0,
+      });
+      expect(backendMocks.query).not.toHaveBeenCalled();
+    });
+
+    it("still reads session_recordings from Postgres after the cutover", async () => {
+      backendMocks.get.mockResolvedValueOnce(bigQuerySink);
+      execute.mockResolvedValue({ rows: [{ recordings: 2 }], rowsAffected: 0 });
+
+      await expect(
+        queryFirstPartyAnalyticsWithBackend(
+          "SELECT COUNT(*) AS recordings FROM session_recordings",
+          scope,
+          { requireBackend: "postgres" },
+        ),
+      ).resolves.toMatchObject({ backend: "postgres" });
+      expect(backendMocks.query).not.toHaveBeenCalled();
+    });
+  });
+
+  it("reports which backend served each query", async () => {
+    backendMocks.get.mockResolvedValueOnce({ sink: "bigquery", table: null });
+
     await expect(
-      queryFirstPartyAnalytics(
-        "SELECT COUNT(*) FROM analytics_events JOIN session_recordings ON true",
+      queryFirstPartyAnalyticsWithBackend(
+        "SELECT COUNT(*) AS count FROM analytics_events",
         { userEmail: "alice@example.com", orgId: "org_123" },
       ),
-    ).rejects.toThrow("Cross-backend joins are not supported");
+    ).resolves.toMatchObject({ backend: "bigquery" });
+  });
+
+  it("maps each queryable table to the backend its sink reads", () => {
+    expect(firstPartyAnalyticsTableBackends("dual")).toEqual({
+      analytics_events: "postgres",
+      analytics_event_daily_rollups: "postgres",
+      analytics_user_days: "postgres",
+      session_recordings: "postgres",
+      analytics_content_items: "postgres",
+      analytics_content_metric_snapshots: "postgres",
+      analytics_content_collection_runs: "postgres",
+      analytics_content_search_queries: "postgres",
+    });
+    expect(firstPartyAnalyticsTableBackends("bigquery")).toEqual({
+      analytics_events: "bigquery",
+      analytics_event_daily_rollups: "bigquery",
+      analytics_user_days: "bigquery",
+      session_recordings: "postgres",
+      analytics_content_items: "postgres",
+      analytics_content_metric_snapshots: "postgres",
+      analytics_content_collection_runs: "postgres",
+      analytics_content_search_queries: "postgres",
+    });
   });
 
   it("rejects unapproved functions before executing SQL-store queries", async () => {
@@ -2329,8 +2769,8 @@ describe("queryFirstPartyAnalytics", () => {
       };
       const sql = "SELECT COUNT(*) AS events FROM analytics_events";
       const first = await queryFirstPartyAnalytics(sql, scope, { cache: true });
-      expect(first).toEqual({ ...saved, cached: true });
-      expect(first).not.toHaveProperty("bytesProcessed");
+      // oracle-change: Postgres results now report bytesProcessed 0 instead of omitting it; toEqual pins the value.
+      expect(first).toEqual({ ...saved, cached: true, bytesProcessed: 0 });
       const cached = await queryFirstPartyAnalytics(sql, scope, {
         cache: true,
       });
@@ -2857,6 +3297,88 @@ describe("queryFirstPartyAnalytics", () => {
       schema: [{ name: "count", type: "string" }],
       cached: false,
       fetchedAt: expect.any(String),
+      bytesProcessed: 0,
     });
+  });
+});
+
+describe("renderFirstPartyAnalyticsBigQueryEstimateSql", () => {
+  const scope = { userEmail: "alice@example.com", orgId: "org_123" };
+  const model = "example-project.dbt_mart.fact_events";
+  const sql = "SELECT COUNT(*) AS count FROM analytics_events";
+
+  beforeEach(() => {
+    backendMocks.get.mockResolvedValue({
+      sink: "bigquery",
+      table: "builder-3b0a2.analytics.first_party_analytics_events_raw",
+      modelTable: model,
+    });
+    backendMocks.render.mockReturnValue("SELECT 1");
+  });
+
+  it("prices the events model when the panel's query would read it", async () => {
+    const plan = { source: "model", table: model };
+    backendMocks.plan.mockReturnValueOnce(plan);
+    backendMocks.settle.mockResolvedValueOnce({
+      eventsSource: plan,
+      sourceGeneration: undefined,
+    });
+
+    await expect(
+      renderFirstPartyAnalyticsBigQueryEstimateSql(sql, scope),
+    ).resolves.toEqual({ target: "bigquery", sql: "SELECT 1" });
+
+    expect(backendMocks.plan).toHaveBeenCalledWith(sql, model, {
+      eventsSource: undefined,
+    });
+    expect(backendMocks.settle).toHaveBeenCalledWith(plan, undefined);
+    expect(backendMocks.render).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.any(Array),
+      expect.objectContaining({ tableId: "first_party_analytics_events_raw" }),
+      { eventsModelTable: model },
+    );
+  });
+
+  it("passes a raw-table request to the plan, as alerts make", async () => {
+    backendMocks.plan.mockReturnValueOnce({
+      source: "raw",
+      modelSkipped: "raw_requested",
+    });
+    backendMocks.settle.mockImplementationOnce(async (eventsSource) => ({
+      eventsSource,
+      sourceGeneration: undefined,
+    }));
+
+    await renderFirstPartyAnalyticsBigQueryEstimateSql(sql, scope, undefined, {
+      eventsSource: "raw",
+    });
+
+    expect(backendMocks.plan).toHaveBeenCalledWith(sql, model, {
+      eventsSource: "raw",
+    });
+    expect(backendMocks.render).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.any(Array),
+      expect.any(Object),
+      {},
+    );
+  });
+
+  it("prices the raw table when the model is not there to read", async () => {
+    backendMocks.plan.mockReturnValueOnce({ source: "model", table: model });
+    backendMocks.settle.mockResolvedValueOnce({
+      eventsSource: { source: "raw", modelSkipped: "model_not_found" },
+      sourceGeneration: undefined,
+    });
+
+    await renderFirstPartyAnalyticsBigQueryEstimateSql(sql, scope);
+
+    expect(backendMocks.render).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.any(Array),
+      expect.any(Object),
+      {},
+    );
   });
 });

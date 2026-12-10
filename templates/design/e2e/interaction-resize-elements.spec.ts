@@ -199,8 +199,7 @@ test.describe("element resize", () => {
     expectOnlyChanged(before, after, ["box-a"]);
   });
 
-  // fixme: product bug: Alt edge resize grows by the drag distance split across both sides: saved [20,40,161,80], so the dragged edge sits ~19px behind the
-  test.fixme("alt+drag on an edge handle resizes symmetrically from the center", async ({
+  test("alt+drag on an edge handle resizes symmetrically from the center", async ({
     app,
   }) => {
     const { id, before } = await openWithBoxA(app);
@@ -208,11 +207,12 @@ test.describe("element resize", () => {
     await dragDesign(app, { x: 160, y: 80 }, { x: 200, y: 80 }, ALT);
 
     const after = await app.savedNodes(id);
+    const [left, top, width, height] = savedBox(after.get("box-a"));
     await expectWithinAPagePixel(
       app,
-      savedBox(after.get("box-a")),
-      [0, 40, 200, 80],
-      "the dragged edge follows the pointer and the left edge mirrors it",
+      [left, top, left + width, top + height],
+      [0, 40, 200, 120],
+      "the dragged edge follows the pointer and the left edge mirrors it (left, top, right, bottom)",
     );
     expectOnlyChanged(before, after, ["box-a"]);
   });
@@ -223,8 +223,8 @@ test.describe("element resize", () => {
     const { id, before } = await openWithBoxA(app);
     const width = app.page.getByLabel("W size in pixels");
     const height = app.page.getByLabel("H size in pixels");
-    await expect(width).toHaveValue("120px");
-    await expect(height).toHaveValue("80px");
+    await expect(width).toHaveValue("120");
+    await expect(height).toHaveValue("80");
 
     const start = await app.pagePoint(160, 120);
     const held = await app.pagePoint(230, 170);
@@ -266,6 +266,24 @@ test.describe("element resize", () => {
       "saved Box A",
     );
     expectOnlyChanged(before, after, ["box-a"]);
+  });
+
+  test("Escape immediately before release cancels a resize", async ({
+    app,
+  }) => {
+    const { id, before } = await openWithBoxA(app);
+    await app.page.getByRole("button", { name: "Move", exact: true }).focus();
+    const start = await app.pagePoint(160, 80);
+    const end = await app.pagePoint(220, 80);
+    await app.page.mouse.move(start.x, start.y);
+    await app.page.mouse.down();
+    await app.page.mouse.move(end.x, end.y, { steps: 10 });
+    await expect(app.node("box-a")).not.toHaveCSS("width", "120px");
+    await app.page.keyboard.press("Escape");
+    await app.page.mouse.up();
+    await expect(app.node("box-a")).toHaveCSS("width", "120px");
+    await app.settled();
+    expectOnlyChanged(before, await app.savedNodes(id), []);
   });
 
   test("one resize gesture is exactly one undo step", async ({ app }) => {
@@ -313,8 +331,7 @@ test.describe("element resize", () => {
   });
 });
 
-// fixme: product bug: A width-only left-edge resize resets the screen's height: saved frame [-61,0,861,1024] (precondition confirmed 600 before the drag); the
-test.fixme("resizing a screen from its left edge moves its left side and keeps its height", async ({
+test("resizing a screen from its left edge moves its left side and keeps its height", async ({
   app,
 }) => {
   const id = await setUpDesign(app);

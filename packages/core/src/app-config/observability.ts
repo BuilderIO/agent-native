@@ -28,6 +28,16 @@ export const observabilityConfig = z.object({
       env: ["AGENT_NATIVE_BUILD_ID"],
       doc: "Deploy id or commit the server was built from (the build bakes it from the platform's deploy and commit variables), used to name the release on error reports when no explicit release is set.",
     }),
+  buildSha: z
+    .string()
+    .trim()
+    .min(1)
+    .max(200)
+    .optional()
+    .meta({
+      env: ["AGENT_NATIVE_BUILD_SHA"],
+      doc: "Workspace commit the server was built from. Workspace deploys set it when the build id is a per-app content id, and served documents name it as their release.",
+    }),
   enabled: z
     .boolean()
     .default(true)
@@ -102,6 +112,13 @@ export const observabilityConfig = z.object({
     .meta({
       env: ["AGENT_NATIVE_OBSERVABILITY_EVAL_SAMPLE_RATE"],
       doc: "Fraction of runs given an LLM-as-judge eval, 0 to 1.",
+    }),
+  hostedModelExperiment: z
+    .enum(["auto", "on", "off"])
+    .default("auto")
+    .meta({
+      env: ["AGENT_NATIVE_HOSTED_MODEL_EXPERIMENT"],
+      doc: "Haiku 5.5 at medium effort versus the default Luna at high, split 50/50 for default-model users. auto runs on first-party hosted deployments; off is the emergency rollback.",
     }),
 
   inferredSentimentEnabled: z.boolean().optional().meta({

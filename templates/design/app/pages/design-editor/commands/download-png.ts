@@ -1,5 +1,5 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type { ExportSettingsValue } from "@/components/design/inspector";
 import {
@@ -50,7 +50,10 @@ export async function runDownloadPng(
       format,
     });
     triggerBlobDownload(blob, fallbackExportName(format, settings?.suffix));
-    toast.success(t("designEditor.toasts.pngDownloaded"));
+    toast.add({
+      type: "success",
+      title: t("designEditor.toasts.pngDownloaded"),
+    });
     trackBrowserDesignExported(format, {
       ...exportTracking,
       status: "completed",

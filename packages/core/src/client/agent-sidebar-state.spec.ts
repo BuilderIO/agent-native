@@ -2,16 +2,21 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const {
+  AGENT_SIDEBAR_MIN_WIDTH,
+  AGENT_SIDEBAR_WIDTH_STEP,
   consumeAgentSidebarUrlOpenOverride,
   clampAgentSidebarWidth,
   dispatchAgentSidebarStateChange,
   getAgentSidebarMaxWidth,
+  getAgentSidebarState,
   getAgentSidebarOpenPreferenceKey,
   getAgentSidebarWideWidth,
+  snapAgentSidebarWidth,
   getInitialAgentSidebarOpen,
   hasChatThreadDeepLink,
   requestAgentSidebarOpen,
   SIDEBAR_OPEN_KEY,
+  SIDEBAR_OPEN_PREFERENCE_CHANGE_EVENT,
   SIDEBAR_STATE_CHANGE_EVENT,
   setAgentSidebarOpenPreference,
   subscribeAgentSidebarUrlChanges,
@@ -91,14 +96,28 @@ describe("agent sidebar width presets", () => {
     expect(getAgentSidebarWideWidth(1024)).toBe(768);
   });
 
-  it("keeps the existing 700px drag ceiling below the wide preset", () => {
-    expect(getAgentSidebarMaxWidth(800)).toBe(700);
+  it("keeps the wide preset on the 8px grid", () => {
+    expect(getAgentSidebarWideWidth(1000)).toBe(744);
+    expect(getAgentSidebarWideWidth(1366)).toBe(1024);
+    expect(snapAgentSidebarWidth(381)).toBe(384);
+    expect(snapAgentSidebarWidth(379)).toBe(376);
+  });
+
+  it("keeps the 704px drag ceiling below the wide preset", () => {
+    expect(getAgentSidebarMaxWidth(800)).toBe(704);
     expect(getAgentSidebarMaxWidth(1440)).toBe(1080);
   });
 
   it("clamps manual widths to the responsive maximum", () => {
     expect(clampAgentSidebarWidth(1200, 1024)).toBe(768);
-    expect(clampAgentSidebarWidth(100, 1440)).toBe(280);
+    expect(clampAgentSidebarWidth(100, 1440)).toBe(320);
+  });
+});
+
+describe("agent sidebar width floor", () => {
+  it("keeps the floor on the 8px grid", () => {
+    expect(AGENT_SIDEBAR_MIN_WIDTH).toBe(320);
+    expect(AGENT_SIDEBAR_MIN_WIDTH % AGENT_SIDEBAR_WIDTH_STEP).toBe(0);
   });
 });
 
@@ -115,7 +134,10 @@ describe("getInitialAgentSidebarOpen", () => {
     expect(getInitialAgentSidebarOpen(false)).toBe(false);
   });
 
-  it("recognizes shared chat thread links", () => {
+  it("recognizes shared chat thread links, including legacy ones", () => {
+    window.history.replaceState(null, "", "/overview?agentThread=thread-1");
+    expect(hasChatThreadDeepLink()).toBe(true);
+
     window.history.replaceState(null, "", "/overview?thread=thread-1");
     expect(hasChatThreadDeepLink()).toBe(true);
 
@@ -126,14 +148,34 @@ describe("getInitialAgentSidebarOpen", () => {
     expect(hasChatThreadDeepLink()).toBe(false);
   });
 
+  it("leaves the thread params an app reserves to the app", () => {
+    vi.stubGlobal("__AGENT_NATIVE_APP_CONFIG__", {
+      appQueryParams: ["thread", "threadId"],
+    });
+    try {
+      window.history.replaceState(null, "", "/?channel=c1&thread=t1");
+      expect(hasChatThreadDeepLink()).toBe(false);
+      expect(getInitialAgentSidebarOpen(false)).toBe(false);
+
+      window.history.replaceState(null, "", "/inbox?threadId=t2");
+      expect(hasChatThreadDeepLink()).toBe(false);
+
+      window.history.replaceState(null, "", "/?thread=t1&agentThread=chat-1");
+      expect(getInitialAgentSidebarOpen(false)).toBe(true);
+    } finally {
+      vi.unstubAllGlobals();
+      stubMatchMedia(false);
+    }
+  });
+
   it("opens for a shared chat thread link even when the sidebar defaults closed", () => {
-    window.history.replaceState(null, "", "/overview?thread=thread-1");
+    window.history.replaceState(null, "", "/overview?agentThread=thread-1");
     expect(getInitialAgentSidebarOpen(false)).toBe(true);
 
     window.history.replaceState(
       null,
       "",
-      "/overview?thread=thread-1&agentSidebar=closed",
+      "/overview?agentThread=thread-1&agentSidebar=closed",
     );
     expect(getInitialAgentSidebarOpen(false)).toBe(false);
   });
@@ -263,6 +305,39 @@ describe("getInitialAgentSidebarOpen", () => {
     expect(consumeAgentSidebarUrlOpenOverride("dispatch")).toBe(true);
     expect(getInitialAgentSidebarOpen(false, "dispatch")).toBe(true);
     expect(getInitialAgentSidebarOpen(false, "content")).toBe(false);
+  });
+
+  it("announces a saved open preference to sidebars sharing its key", () => {
+    const details: unknown[] = [];
+    const listener = (event: Event) =>
+      details.push((event as CustomEvent).detail);
+    window.addEventListener(SIDEBAR_OPEN_PREFERENCE_CHANGE_EVENT, listener);
+
+    expect(SIDEBAR_OPEN_PREFERENCE_CHANGE_EVENT).toBe(
+      "agent-panel:open-preference-change",
+    );
+    expect(setAgentSidebarOpenPreference(false, "desktop-app-chat")).toBe(true);
+    expect(setAgentSidebarOpenPreference(true, "desktop-app-chat")).toBe(true);
+
+    window.removeEventListener(SIDEBAR_OPEN_PREFERENCE_CHANGE_EVENT, listener);
+    const key = getAgentSidebarOpenPreferenceKey("desktop-app-chat");
+    expect(details).toEqual([
+      { key, open: false },
+      { key, open: true },
+    ]);
+  });
+
+  it("does not announce a preference that failed to save", () => {
+    const listener = vi.fn();
+    window.addEventListener(SIDEBAR_OPEN_PREFERENCE_CHANGE_EVENT, listener);
+    vi.spyOn(window.localStorage, "setItem").mockImplementation(() => {
+      throw new Error("storage write denied");
+    });
+
+    setAgentSidebarOpenPreference(false, "desktop-app-chat");
+
+    window.removeEventListener(SIDEBAR_OPEN_PREFERENCE_CHANGE_EVENT, listener);
+    expect(listener).not.toHaveBeenCalled();
   });
 
   it("clears consumed explicit open intent when the user closes the sidebar", () => {
@@ -497,5 +572,20 @@ describe("dispatchAgentSidebarStateChange", () => {
     });
 
     window.removeEventListener(SIDEBAR_STATE_CHANGE_EVENT, listener);
+  });
+
+  it("remembers the last announced state for controls that mount later", () => {
+    dispatchAgentSidebarStateChange({ open: true, source: "app", mode: "app" });
+    expect(getAgentSidebarState()).toEqual({
+      open: true,
+      source: "app",
+      mode: "app",
+    });
+    dispatchAgentSidebarStateChange({
+      open: false,
+      source: "app",
+      mode: "app",
+    });
+    expect(getAgentSidebarState()?.open).toBe(false);
   });
 });

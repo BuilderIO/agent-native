@@ -1,7 +1,7 @@
-import { defineAction, embedApp } from "@agent-native/core";
+import { defineAction } from "@agent-native/core";
 import { buildDeepLink } from "@agent-native/core/server";
 import { getRequestUserEmail } from "@agent-native/core/server/request-context";
-import { and, eq, isNull, or, sql } from "drizzle-orm";
+import { and, eq, isNull, ne, or, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -10,6 +10,12 @@ import {
   isAgentRecordingCaller,
 } from "../server/lib/agent-recording-access.js";
 import { listingThumbnailUrl } from "../server/lib/player-thumbnail-url.js";
+import {
+  liveRecordingComments,
+  reviewComments,
+  storedVideoTimestampMs,
+} from "../server/lib/recording-comments.js";
+import { recordingExpiryQuery } from "../server/lib/recording-expiry-query.js";
 import { ownerEmailMatches } from "../server/lib/recordings.js";
 import { buildCaseInsensitiveSearchPattern } from "./search-recordings-utils.js";
 
@@ -98,22 +104,14 @@ function transcriptMatch(
 
 export default defineAction({
   description:
-    "Search recordings by title, description, transcript text, or comments, including recordings in the caller's Trash. Transcript and comment matches include timestamps for jumping to the matching moment. Public/unlisted recordings are searchable only when owned by or previously viewed by the current user.",
+    "Search recordings by title, description, transcript text, or comments, including recordings in the caller's Trash. Transcript and comment matches include timestamps for jumping to the matching moment. Public/unlisted recordings are searchable only when owned by or previously viewed by the current user. Read-only search: to filter the Library UI to matching clips call navigate with view='library' and search='<query>', or call navigate with view='recording' and recordingId to open a single matching clip.",
   schema: z.object({
     query: z.string().min(1).describe("Search text"),
     limit: z.coerce.number().int().min(1).max(100).default(30),
   }),
-  mcpApp: {
-    compactCatalog: true,
-    resource: embedApp({
-      title: "Clip search",
-      description: "Open the best matching recording in the real Clips player.",
-      iframeTitle: "Agent-Native Clips",
-      openLabel: "Open clip",
-      height: 680,
-    }),
-  },
+  mcpApp: { compactCatalog: true },
   http: { method: "GET" },
+  mcpScript: "read",
   run: async (args, ctx) => {
     const db = getDb();
     const pattern = buildCaseInsensitiveSearchPattern(args.query);
@@ -122,12 +120,14 @@ export default defineAction({
       userEmail: ctx?.userEmail,
     };
     const userEmail = ctx?.userEmail ?? getRequestUserEmail();
-    const lifecycleFilter = userEmail
-      ? or(
-          isNull(schema.recordings.trashedAt),
-          ownerEmailMatches(schema.recordings.ownerEmail, userEmail),
-        )
-      : isNull(schema.recordings.trashedAt);
+    const ownerFilter = userEmail
+      ? ownerEmailMatches(schema.recordings.ownerEmail, userEmail)
+      : sql`false`;
+    const expiry = recordingExpiryQuery(userEmail);
+    const expiryNeedsRepair = expiry.needsRepair;
+    const lifecycleFilter = sql`case when ${ownerFilter} then true else
+      ${schema.recordings.trashedAt} is null and ${expiry.available}
+    end`;
 
     const recMatches = await db
       .select({
@@ -138,6 +138,7 @@ export default defineAction({
         kind: schema.recordings.kind,
         mediaUpdatedAt: schema.recordings.mediaUpdatedAt,
         trashedAt: schema.recordings.trashedAt,
+        expiryNeedsRepair,
         durationMs: schema.recordings.durationMs,
         ownerEmail: schema.recordings.ownerEmail,
         visibility: schema.recordings.visibility,
@@ -171,6 +172,7 @@ export default defineAction({
         kind: schema.recordings.kind,
         mediaUpdatedAt: schema.recordings.mediaUpdatedAt,
         trashedAt: schema.recordings.trashedAt,
+        expiryNeedsRepair,
         durationMs: schema.recordings.durationMs,
         ownerEmail: schema.recordings.ownerEmail,
         visibility: schema.recordings.visibility,
@@ -191,6 +193,12 @@ export default defineAction({
             recordingAccess,
           ),
           lifecycleFilter,
+          or(
+            ownerFilter,
+            ne(schema.recordings.visibility, "public"),
+            isNull(schema.recordings.password),
+            eq(schema.recordings.password, ""),
+          ),
           sql`lower(${schema.recordingTranscripts.fullText}) LIKE ${pattern} ESCAPE '\\'`,
         ),
       )
@@ -198,9 +206,9 @@ export default defineAction({
 
     const commentRows = await db
       .select({
-        recordingId: schema.recordingComments.recordingId,
-        content: schema.recordingComments.content,
-        videoTimestampMs: schema.recordingComments.videoTimestampMs,
+        recordingId: reviewComments.resourceId,
+        content: reviewComments.body,
+        anchorJson: reviewComments.anchorJson,
         id: schema.recordings.id,
         title: schema.recordings.title,
         description: schema.recordings.description,
@@ -208,19 +216,21 @@ export default defineAction({
         kind: schema.recordings.kind,
         mediaUpdatedAt: schema.recordings.mediaUpdatedAt,
         trashedAt: schema.recordings.trashedAt,
+        expiryNeedsRepair,
         durationMs: schema.recordings.durationMs,
         ownerEmail: schema.recordings.ownerEmail,
         visibility: schema.recordings.visibility,
         createdAt: schema.recordings.createdAt,
         updatedAt: schema.recordings.updatedAt,
       })
-      .from(schema.recordingComments)
+      .from(reviewComments)
       .innerJoin(
         schema.recordings,
-        eq(schema.recordingComments.recordingId, schema.recordings.id),
+        eq(reviewComments.resourceId, schema.recordings.id),
       )
       .where(
         and(
+          liveRecordingComments(),
           agentRecordingAccessFilter(
             schema.recordings,
             schema.recordingShares,
@@ -228,7 +238,18 @@ export default defineAction({
             recordingAccess,
           ),
           lifecycleFilter,
-          sql`lower(${schema.recordingComments.content}) LIKE ${pattern} ESCAPE '\\'`,
+          or(
+            ownerFilter,
+            and(
+              eq(schema.recordings.enableComments, true),
+              or(
+                ne(schema.recordings.visibility, "public"),
+                isNull(schema.recordings.password),
+                eq(schema.recordings.password, ""),
+              ),
+            ),
+          ),
+          sql`lower(${reviewComments.body}) LIKE ${pattern} ESCAPE '\\'`,
         ),
       )
       .limit(args.limit);
@@ -261,7 +282,7 @@ export default defineAction({
       createdAt: r.createdAt,
       updatedAt: r.updatedAt,
       snippet: buildSnippet(r.content, args.query) ?? r.content,
-      matchMs: Math.max(0, Math.floor(r.videoTimestampMs ?? 0)),
+      matchMs: Math.max(0, Math.floor(storedVideoTimestampMs(r.anchorJson))),
     }));
 
     const transcriptById = new Map<
@@ -342,9 +363,19 @@ export default defineAction({
       return (b.updatedAt ?? "").localeCompare(a.updatedAt ?? "");
     });
 
+    const invalidExpiryIds = Array.from(
+      new Set(
+        [...recMatches, ...transcriptRows, ...commentRows]
+          .filter((row) => row.expiryNeedsRepair)
+          .map((row) => row.id),
+      ),
+    );
     return {
       query: args.query,
       results: results.slice(0, args.limit),
+      warnings: invalidExpiryIds.length
+        ? [{ code: "invalid_recording_expiry", recordingIds: invalidExpiryIds }]
+        : [],
     };
   },
   link: ({ result }) => {

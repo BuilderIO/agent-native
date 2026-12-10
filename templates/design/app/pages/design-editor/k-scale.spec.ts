@@ -13,6 +13,7 @@ const HTML = `<!doctype html><html><body>
   <div data-agent-native-node-id="fill" style="flex:1 1 0%;width:180px;height:96px"></div>
 </div></body></html>`;
 
+// oracle-change: breakpoint-scoped writes were removed, so their cases go with them
 describe("applyKScaleStyleChanges", () => {
   it("composes the gesture's per-node styles into one source document", () => {
     const result = applyKScaleStyleChanges(HTML, [
@@ -48,6 +49,8 @@ describe("applyKScaleStyleChanges", () => {
     expect(result.content).toMatch(/padding-left:\s*9\.6px/);
     expect(result.content).toMatch(/row-gap:\s*4\.8px/);
     expect(result.content).toMatch(/column-gap:\s*4\.8px/);
+    expect(result.content).not.toMatch(/[;"]\s*padding:\s*8px/);
+    expect(result.content).not.toMatch(/[;"]\s*gap:\s*4px/);
     expect(result.content).toMatch(/width:180px/);
     expect(result.content).toContain("flex:1 1 0%");
   });
@@ -144,10 +147,9 @@ describe("applyKScaleStyleChanges", () => {
       for (const [property, value] of Object.entries(change.styles)) {
         const patch = applyScopedVisualStyleEdit({
           content: legacyContent,
-          target: { nodeId: resolved.node.id },
+          target: { selector: resolved.node.path },
           property,
           value,
-          upperBoundPx: null,
         });
         expect(patch.result.status).toBe("applied");
         if (patch.result.status !== "applied") return;
@@ -176,22 +178,10 @@ describe("applyKScaleStyleChanges", () => {
           styles: { width: "72px" },
         },
       ]),
-    ).toMatchObject({ status: "failed", selector: expect.any(String) });
-  });
-
-  it("rejects responsive vector endpoint writes before cleaning scoped source", () => {
-    const content =
-      '<html><head></head><body><svg data-agent-native-node-id="line-1" data-an-primitive="line"><path d="M 0 5 L 80 5"/></svg></body></html>';
-    const patch = applyScopedVisualStyleEdit({
-      content,
-      target: { nodeId: "line-1" },
-      property: "--an-vector-end-point",
-      value: "circle",
-      upperBoundPx: 809,
+    ).toEqual({
+      status: "unresolved",
+      selector: '[data-agent-native-node-id="missing"]',
     });
-
-    expect(patch.result.status).toBe("unsupported");
-    expect(patch.content).toBe(content);
   });
 
   it("rejects conflicting writes to one target without returning partial content", () => {

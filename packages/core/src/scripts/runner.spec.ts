@@ -5,30 +5,50 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { z } from "zod";
 
-import { openCliHandoff } from "./runner.js";
+const approvalAudit = vi.hoisted(() => vi.fn(async (_input: any) => {}));
+const question = vi.hoisted(() => vi.fn(async () => "n"));
+const closePrompt = vi.hoisted(() => vi.fn());
+vi.mock("../audit/record.js", () => ({ recordActionAudit: approvalAudit }));
+vi.mock("node:readline/promises", () => ({
+  createInterface: () => ({ question, close: closePrompt }),
+}));
+const orgLookup = vi.hoisted(() => ({ failure: null as Error | null }));
+vi.mock("../org/context.js", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../org/context.js")>();
+  return {
+    ...actual,
+    resolveOrgIdForEmail: async (email: string) => {
+      if (orgLookup.failure) throw orgLookup.failure;
+      return actual.resolveOrgIdForEmail(email);
+    },
+  };
+});
+
+import { defineAction } from "../action.js";
+import { devActionDiscoveryFilePath } from "../server/dev-action-discovery.js";
+import { openCliHandoff, runScript } from "./runner.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(__dirname, "../../../..");
 const runnerSource = path.resolve(__dirname, "runner.ts");
 const fileUploadIndex = path.resolve(__dirname, "../file-upload/index.ts");
 
+// Searches upward from this file rather than from a fixed repo root, so the
+// spec also finds tsx from a copy of Core, such as Stryker's sandbox.
 function resolveTsxCli(): string {
-  const binCandidates = [
-    path.join(repoRoot, "node_modules", ".bin", "tsx"),
-    path.join(repoRoot, "packages", "core", "node_modules", ".bin", "tsx"),
-  ];
-  for (const candidate of binCandidates) {
-    if (fs.existsSync(candidate)) return candidate;
-  }
-  const pnpmDir = path.join(repoRoot, "node_modules", ".pnpm");
-  if (fs.existsSync(pnpmDir)) {
-    const tsxEntry = fs
-      .readdirSync(pnpmDir)
-      .filter((name) => name.startsWith("tsx@"))
-      .sort()
-      .pop();
+  for (let dir = __dirname; ; dir = path.dirname(dir)) {
+    const bin = path.join(dir, "node_modules", ".bin", "tsx");
+    if (process.platform !== "win32" && fs.existsSync(bin)) return bin;
+    const pnpmDir = path.join(dir, "node_modules", ".pnpm");
+    const tsxEntry = fs.existsSync(pnpmDir)
+      ? fs
+          .readdirSync(pnpmDir)
+          .filter((name) => name.startsWith("tsx@"))
+          .sort()
+          .pop()
+      : undefined;
     if (tsxEntry) {
       const cli = path.join(
         pnpmDir,
@@ -40,8 +60,8 @@ function resolveTsxCli(): string {
       );
       if (fs.existsSync(cli)) return cli;
     }
+    if (path.dirname(dir) === dir) return "tsx";
   }
-  return binCandidates[0];
 }
 
 const tsxCli = resolveTsxCli();
@@ -49,6 +69,243 @@ const tsxIsBinShim = !tsxCli.endsWith(".mjs") && !tsxCli.endsWith(".js");
 const tsxCommand = tsxIsBinShim ? tsxCli : process.execPath;
 const tsxLeadingArgs = tsxIsBinShim ? [] : [tsxCli];
 const spawnTimeoutMs = 30_000;
+const runnerDatabaseDir = path.join(
+  fs.mkdtempSync(path.join(os.tmpdir(), "an-runner-db-")),
+  "pglite",
+);
+
+beforeEach(() => {
+  vi.stubEnv("DATABASE_URL", `pglite:${runnerDatabaseDir}`);
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
+
+describe("runScript CLI approval", () => {
+  beforeEach(() => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    vi.stubEnv("AGENT_ORG_SCOPE", "personal");
+  });
+
+  const originalArgv = process.argv;
+  const stdinTty = Object.getOwnPropertyDescriptor(process.stdin, "isTTY");
+  const stdoutTty = Object.getOwnPropertyDescriptor(process.stdout, "isTTY");
+  function setTty(value: boolean) {
+    Object.defineProperty(process.stdin, "isTTY", {
+      configurable: true,
+      value,
+    });
+    Object.defineProperty(process.stdout, "isTTY", {
+      configurable: true,
+      value,
+    });
+  }
+  let run: ReturnType<typeof vi.fn>;
+  let error: ReturnType<typeof vi.spyOn>;
+  let log: ReturnType<typeof vi.spyOn>;
+
+  beforeEach(() => {
+    run = vi.fn(async (args) => args);
+    approvalAudit.mockClear();
+    question.mockReset().mockResolvedValue("n");
+    closePrompt.mockClear();
+    vi.spyOn(fs, "existsSync").mockReturnValue(false);
+    vi.spyOn(process, "exit").mockImplementation((code) => {
+      throw new Error(`exit:${code}`);
+    });
+    setTty(false);
+    error = vi.spyOn(console, "error").mockImplementation(() => {});
+    log = vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.stubEnv("AGENT_USER_EMAIL", "owner@example.test");
+  });
+
+  afterEach(() => {
+    process.argv = originalArgv;
+    if (stdinTty) Object.defineProperty(process.stdin, "isTTY", stdinTty);
+    else delete (process.stdin as any).isTTY;
+    if (stdoutTty) Object.defineProperty(process.stdout, "isTTY", stdoutTty);
+    else delete (process.stdout as any).isTTY;
+    vi.restoreAllMocks();
+  });
+
+  async function invoke(
+    needsApproval: any,
+    args: string[] = [],
+    auditEnabled = false,
+  ) {
+    vi.mocked(process.exit).mockClear();
+    process.argv = ["node", "actions/run.ts", "fixture-action", ...args];
+    return runScript({
+      packageActions: {
+        "fixture-action": defineAction({
+          schema: z.object({ action: z.string().default("delete") }).strict(),
+          needsApproval,
+          audit: { enabled: auditEnabled },
+          changeEvents: false,
+          run,
+        }),
+      },
+    }).catch((error) => {
+      // A mocked exit throws through dispatch's catch; the first exit is the CLI result.
+      const code = vi.mocked(process.exit).mock.calls[0]?.[0];
+      if (code !== undefined) throw new Error(`exit:${code}`);
+      throw error;
+    });
+  }
+
+  it("reports a failed org lookup as a failed action and never runs", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    vi.stubEnv("AGENT_ORG_ID", "");
+    vi.stubEnv("AGENT_ORG_SCOPE", "");
+    orgLookup.failure = new Error("org lookup down");
+    try {
+      await expect(invoke(false)).rejects.toThrow("exit:1");
+    } finally {
+      orgLookup.failure = null;
+    }
+    expect(error).toHaveBeenCalledWith(
+      'Action "fixture-action" failed:',
+      "org lookup down",
+    );
+    expect(run).not.toHaveBeenCalled();
+  });
+
+  it("refuses a flat gate in personal scope without org tables", async () => {
+    await expect(invoke(true, ['{"action":"delete"}'])).rejects.toThrow(
+      "exit:1",
+    );
+    expect(error).toHaveBeenCalledWith(
+      'Action "fixture-action" failed:',
+      'Action "fixture-action" requires human approval. Ask the person to approve this call, then rerun:\npnpm action fixture-action \'{"action":"delete"}\' --approved',
+    );
+    expect(run).not.toHaveBeenCalled();
+    expect(question).not.toHaveBeenCalled();
+    expect(approvalAudit).not.toHaveBeenCalled();
+  });
+
+  it("evaluates a function gate against defaulted args and cli context", async () => {
+    const gate = (args: any, ctx: any) =>
+      ctx?.caller === "cli" && args.action === "delete";
+    await expect(invoke(gate)).rejects.toThrow("exit:1");
+    expect(run).not.toHaveBeenCalled();
+    await expect(invoke(gate, ["--action", "read"])).rejects.toThrow("exit:0");
+    expect(run).toHaveBeenCalledWith(
+      { action: "read" },
+      expect.objectContaining({ caller: "cli" }),
+    );
+    expect(approvalAudit).not.toHaveBeenCalled();
+  });
+
+  it("strips --approved before strict validation and records it on the action's audit row", async () => {
+    await expect(
+      invoke(true, ["--approved", '{"action":"delete"}'], true),
+    ).rejects.toThrow("exit:0");
+    expect(run).toHaveBeenCalledWith(
+      { action: "delete" },
+      expect.objectContaining({ caller: "cli" }),
+    );
+    expect(question).not.toHaveBeenCalled();
+    // One row per run: the approval rides on the action's own audit event.
+    expect(approvalAudit).toHaveBeenCalledTimes(1);
+    expect(approvalAudit.mock.calls[0]![0]).toMatchObject({
+      args: { action: "delete" },
+      ctx: { actionName: "fixture-action" },
+      attribution: { caller: "cli", approval: "cli-flag" },
+      status: "success",
+    });
+  });
+
+  it.each(["y", "yes", "Y", "n", "", "anything"])(
+    "handles TTY answer %j",
+    async (answer) => {
+      setTty(true);
+      question.mockResolvedValue(answer);
+      const accepted = ["y", "yes", "Y"].includes(answer);
+      await expect(invoke(true, [], true)).rejects.toThrow(
+        accepted ? "exit:0" : "exit:1",
+      );
+      expect(question).toHaveBeenCalledWith("Run this action? [y/N] ");
+      expect(log).toHaveBeenCalledWith('{\n  "action": "delete"\n}');
+      expect(closePrompt).toHaveBeenCalledTimes(1);
+      expect(run).toHaveBeenCalledTimes(accepted ? 1 : 0);
+      expect(approvalAudit).toHaveBeenCalledTimes(accepted ? 1 : 0);
+      if (accepted)
+        expect(approvalAudit.mock.calls[0]![0]).toMatchObject({
+          attribution: { caller: "cli", approval: "cli-prompt" },
+          status: "success",
+        });
+    },
+  );
+
+  it.each([{ args: [] }, { args: ["--approved"] }])(
+    "leaves ungated calls unchanged with flags %j",
+    async ({ args }) => {
+      await expect(invoke(false, args)).rejects.toThrow("exit:0");
+      expect(run).toHaveBeenCalledWith({ action: "delete" }, expect.anything());
+      expect(question).not.toHaveBeenCalled();
+      expect(approvalAudit).not.toHaveBeenCalled();
+    },
+  );
+
+  it("fails closed when the approval predicate throws", async () => {
+    await expect(
+      invoke(() => {
+        throw new Error("predicate failed");
+      }),
+    ).rejects.toThrow("exit:1");
+    expect(run).not.toHaveBeenCalled();
+  });
+
+  it("keeps invalid-input auditing for an ungated action", async () => {
+    await expect(invoke(false, ['{"action":42}'], true)).rejects.toThrow(
+      "exit:1",
+    );
+    expect(run).not.toHaveBeenCalled();
+    expect(approvalAudit).toHaveBeenCalledTimes(1);
+    expect(approvalAudit.mock.calls[0]![0]).toMatchObject({
+      ctx: { actionName: "fixture-action" },
+      attribution: { caller: "cli" },
+      status: "error",
+    });
+  });
+
+  it.each(["/bin/bash", ""])(
+    "quotes apostrophes for the invoking shell (%j)",
+    async (shell) => {
+      vi.stubEnv("SHELL", shell);
+      await expect(invoke(true, ["--action", "O'Brien"])).rejects.toThrow(
+        "exit:1",
+      );
+      const unknownWindowsShell = process.platform === "win32" && shell === "";
+      const rerun = unknownWindowsShell
+        ? `pnpm action fixture-action --action 'O''Brien' --approved\nIn cmd.exe: pnpm action fixture-action --action "O'Brien" --approved`
+        : `pnpm action fixture-action --action 'O'"'"'Brien' --approved`;
+      expect(error).toHaveBeenCalledWith(
+        'Action "fixture-action" failed:',
+        `Action "fixture-action" requires human approval. Ask the person to approve this call, then rerun:\n${rerun}`,
+      );
+      expect(run).not.toHaveBeenCalled();
+    },
+  );
+
+  it("preserves leading @ values instead of PowerShell variable splatting", async () => {
+    vi.stubEnv("SHELL", "");
+    await expect(
+      invoke(true, ["--action", "@reviewQuoteArgs"]),
+    ).rejects.toThrow("exit:1");
+    // cmd.exe has no splatting, so its form leaves the value bare.
+    const rerun =
+      process.platform === "win32"
+        ? "pnpm action fixture-action --action '@reviewQuoteArgs' --approved\nIn cmd.exe: pnpm action fixture-action --action @reviewQuoteArgs --approved"
+        : "pnpm action fixture-action --action @reviewQuoteArgs --approved";
+    expect(error).toHaveBeenCalledWith(
+      'Action "fixture-action" failed:',
+      `Action "fixture-action" requires human approval. Ask the person to approve this call, then rerun:\n${rerun}`,
+    );
+    expect(run).not.toHaveBeenCalled();
+  });
+});
 
 describe("runScript package actions", () => {
   let tmpDir: string;
@@ -180,6 +437,32 @@ describe("runScript package actions", () => {
     expect(result.stdout).toContain("package-action");
   }, 40_000);
 
+  it("exits non-zero when a local script rejects during dispatch", () => {
+    fs.writeFileSync(
+      path.join(tmpDir, "actions", "failing-script.ts"),
+      `export default async function () { throw new Error("No image variations were generated successfully."); }`,
+    );
+
+    const result = spawnSync(
+      tsxCommand,
+      [...tsxLeadingArgs, "actions/run.ts", "failing-script"],
+      {
+        cwd: tmpDir,
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          AGENT_USER_EMAIL: "owner@example.test",
+        },
+        timeout: spawnTimeoutMs,
+      },
+    );
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain(
+      'Action "failing-script" failed: No image variations were generated successfully.',
+    );
+  }, 40_000);
+
   it("short-circuits named action help before dev dispatch or imports", () => {
     const databaseUrl = `pglite:${path.join(tmpDir, "session-db")}`;
     const marker = (name: string) => path.join(tmpDir, name);
@@ -207,9 +490,11 @@ describe("runScript package actions", () => {
         }
       `,
     );
-    fs.mkdirSync(path.join(tmpDir, ".agent-native"), { recursive: true });
+    const homeDir = path.join(tmpDir, "home");
+    const discoveryPath = devActionDiscoveryFilePath(tmpDir, homeDir);
+    fs.mkdirSync(path.dirname(discoveryPath), { recursive: true });
     fs.writeFileSync(
-      path.join(tmpDir, ".agent-native", "dev-server.json"),
+      discoveryPath,
       JSON.stringify({
         origin: "http://127.0.0.1:9488",
         pid: process.pid,
@@ -249,6 +534,7 @@ describe("runScript package actions", () => {
     }
     env.DATABASE_URL = databaseUrl;
     env.NODE_ENV = "development";
+    env.HOME = homeDir;
 
     const result = spawnSync(
       tsxCommand,
@@ -416,6 +702,39 @@ describe("runScript package actions", () => {
     });
   }, 40_000);
 
+  it.each([
+    { personal: false, orgId: "org_from_env_file" },
+    { personal: true, orgId: null },
+  ])(
+    "keeps a personal caller out of an org from .env (personal=%j)",
+    ({ personal, orgId }) => {
+      // The agent's shell clears AGENT_ORG_ID for a personal request, but the
+      // runner loads `.env`, which can set it again.
+      fs.writeFileSync(
+        path.join(tmpDir, ".env"),
+        "AGENT_ORG_ID=org_from_env_file\n",
+      );
+      const env = { ...process.env, AGENT_USER_EMAIL: "owner@example.test" };
+      delete env.AGENT_ORG_ID;
+      delete env.AGENT_ORG_SCOPE;
+      if (personal) env.AGENT_ORG_SCOPE = "personal";
+
+      const result = spawnSync(
+        tsxCommand,
+        [...tsxLeadingArgs, "actions/run.ts", "package-context"],
+        { cwd: tmpDir, encoding: "utf8", env, timeout: spawnTimeoutMs },
+      );
+
+      expect(result.status).toBe(0);
+      expect(
+        JSON.parse(
+          fs.readFileSync(path.join(tmpDir, "package-context.json"), "utf8"),
+        ),
+      ).toMatchObject({ userEmail: "owner@example.test", orgId });
+    },
+    40_000,
+  );
+
   it("registers action authorization before dispatching a CLI action", () => {
     fs.writeFileSync(
       path.join(tmpDir, "actions", "guarded-action.ts"),
@@ -481,61 +800,6 @@ describe("runScript package actions", () => {
     );
     expect(result.stderr).not.toContain("terminal-secret");
     expect(result.stderr).not.toContain("/_agent-native/embed/start");
-  }, 40_000);
-
-  it("exits nonzero with an actionable diagnostic when handoff has no app base URL", () => {
-    const env = { ...process.env };
-    delete env.AGENT_NATIVE_NO_OPEN;
-    delete env.APP_URL;
-    delete env.WORKSPACE_GATEWAY_URL;
-    delete env.VITE_WORKSPACE_GATEWAY_URL;
-    delete env.BETTER_AUTH_URL;
-
-    const result = spawnSync(
-      tsxCommand,
-      [...tsxLeadingArgs, "actions/run.ts", "package-handoff"],
-      {
-        cwd: tmpDir,
-        encoding: "utf8",
-        env,
-        timeout: spawnTimeoutMs,
-      },
-    );
-
-    expect(result.status).toBe(1);
-    expect(result.stderr).toContain(
-      "Secure browser handoff needs APP_URL or WORKSPACE_GATEWAY_URL",
-    );
-    expect(`${result.stdout}${result.stderr}`).not.toContain("terminal-secret");
-    expect(`${result.stdout}${result.stderr}`).not.toContain(
-      "/_agent-native/embed/start",
-    );
-  }, 40_000);
-
-  it("exits nonzero with an actionable diagnostic for an invalid app base URL", () => {
-    const result = spawnSync(
-      tsxCommand,
-      [...tsxLeadingArgs, "actions/run.ts", "package-handoff"],
-      {
-        cwd: tmpDir,
-        encoding: "utf8",
-        env: {
-          ...process.env,
-          AGENT_NATIVE_NO_OPEN: "0",
-          APP_URL: "not a URL",
-        },
-        timeout: spawnTimeoutMs,
-      },
-    );
-
-    expect(result.status).toBe(1);
-    expect(result.stderr).toContain(
-      "Secure browser handoff found an invalid app URL",
-    );
-    expect(`${result.stdout}${result.stderr}`).not.toContain("terminal-secret");
-    expect(`${result.stdout}${result.stderr}`).not.toContain(
-      "/_agent-native/embed/start",
-    );
   }, 40_000);
 
   it("redacts an embed handoff credential from runner error output", () => {
@@ -679,6 +943,46 @@ describe("runScript package actions", () => {
     });
     expect(JSON.stringify(result)).not.toContain("trusted-only");
     expect(JSON.stringify(result)).not.toContain("/_agent-native/embed/start");
+  });
+
+  // oracle-change: the approval and bad-URL spawn assertions moved to the in-process invoke and openCliHandoff tests above.
+  it("reports a handoff with no app base URL without the credential", () => {
+    const result = openCliHandoff(
+      "/_agent-native/embed/start?ticket=trusted-only",
+      { env: {}, platform: "linux", spawn: () => ({ status: 0 }) },
+    );
+
+    expect(result).toEqual({
+      ok: false,
+      reason: "missing-base",
+      message:
+        "Secure browser handoff needs APP_URL or WORKSPACE_GATEWAY_URL. Start the app locally or set its URL, then rerun this action.",
+    });
+    expect(JSON.stringify(result)).not.toContain("trusted-only");
+  });
+
+  it("reports a handoff with an invalid app base URL without opening it", () => {
+    const calls: Array<{ command: string; args: string[] }> = [];
+    const result = openCliHandoff(
+      "/_agent-native/embed/start?ticket=trusted-only",
+      {
+        env: { APP_URL: "not a URL" },
+        platform: "linux",
+        spawn: (command, args) => {
+          calls.push({ command, args });
+          return { status: 0 };
+        },
+      },
+    );
+
+    expect(result).toEqual({
+      ok: false,
+      reason: "invalid-url",
+      message:
+        "Secure browser handoff found an invalid app URL. Fix APP_URL or WORKSPACE_GATEWAY_URL, then rerun this action.",
+    });
+    expect(calls).toEqual([]);
+    expect(JSON.stringify(result)).not.toContain("trusted-only");
   });
 
   it("runs a package action with a positional JSON object", () => {

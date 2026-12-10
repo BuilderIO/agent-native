@@ -1,7 +1,6 @@
-import { readFileSync } from "node:fs";
-
 import type {
   ContentDatabaseItem,
+  ContentDatabaseItemLayout,
   ContentDatabaseResponse,
   ContentDatabaseSource,
   ContentDatabaseSourceReviewPayload,
@@ -10,6 +9,13 @@ import type {
 } from "@shared/api";
 import { describe, expect, it } from "vitest";
 
+import {
+  builderSourceContinuationFetchedCountDetail,
+  builderSourceContinuationIsActive,
+  builderSourceContinuationKey,
+  builderSourceContinuationProgressPercent,
+  builderSourceRowFetchStatus,
+} from "./builder-source-progress";
 import {
   acquireDatabaseSourceOperation,
   defaultDatabaseViewConfig,
@@ -25,19 +31,16 @@ import {
   databaseBulkMultiSelectOptionPresence,
   databaseBulkMultiSelectToggleOperation,
   databaseBulkMultiSelectValueAfterOperation,
-  builderSourceContinuationKey,
-  builderSourceContinuationFetchedCountDetail,
   builderSourceContinuationFailureDecision,
   builderSourceContinuationWatchdogDelay,
-  builderSourceContinuationProgressPercent,
   builderSourceContinuationWatchdogDecision,
-  builderSourceRowFetchStatus,
   builderMissingRequiredFields,
   builderReviewExecutableRows,
   builderReviewSelectionFingerprint,
   databaseBuilderProgressHighWater,
   databaseBuilderExecutionRequiresReconciliation,
   databaseBuilderReviewAfterExecutionError,
+  databaseBuilderReviewAuthoritativeChangeSetIds,
   databaseBuilderReviewBelongsToSource,
   databaseBuilderPreparedReviewSelection,
   databaseBuilderReviewExactSelectionIsValid,
@@ -58,6 +61,7 @@ import {
   databaseNextBuilderContinuationWatchdogSource,
   databaseNextBuilderHydrationSource,
   databasePreviewItem,
+  databaseItemCommentLink,
   databaseItemPagePath,
   orderDatabasePropertiesForView,
   reorderDatabaseViewProperty,
@@ -74,6 +78,7 @@ import {
   preparedBuilderReviewMatches,
   requestedDatabaseViewId,
   exactRequestedDatabaseViewUnavailable,
+  updateDatabaseViewType,
 } from "./DatabaseView";
 
 describe("database view icons", () => {
@@ -90,6 +95,70 @@ describe("database view icons", () => {
     expect(
       updateDatabaseViewIcon(changed, changed.activeViewId, null).views[0].icon,
     ).toBeNull();
+  });
+});
+
+describe("list view item layouts", () => {
+  const itemLayout: ContentDatabaseItemLayout = {
+    leading: { kind: "checkbox", propertyId: "done" },
+    titleWeight: "bold",
+    line2: { propertyId: "pitch", lines: 2 },
+    line3: ["due"],
+    trailing: [],
+  };
+
+  it("keeps a row layout through normalization, type changes, and duplication", () => {
+    const config = normalizeClientDatabaseViewConfig({
+      activeViewId: "ideas",
+      views: [
+        {
+          id: "ideas",
+          name: "Ideas",
+          type: "list",
+          sorts: [],
+          filters: [],
+          columnWidths: {},
+          itemLayout,
+        },
+      ],
+      sorts: [],
+      filters: [],
+      columnWidths: {},
+    });
+    expect(config.views[0].itemLayout).toEqual(itemLayout);
+    expect(duplicateDatabaseView(config, "ideas").views[1].itemLayout).toEqual(
+      itemLayout,
+    );
+    expect(
+      updateDatabaseViewType(config, "ideas", "table").views[0].itemLayout,
+    ).toEqual(itemLayout);
+  });
+
+  it("keeps a cleared layout as null so the reset reaches the server", () => {
+    const config = normalizeClientDatabaseViewConfig({
+      activeViewId: "ideas",
+      views: [
+        {
+          id: "ideas",
+          name: "Ideas",
+          type: "list",
+          sorts: [],
+          filters: [],
+          columnWidths: {},
+          itemLayout: null,
+        },
+      ],
+      sorts: [],
+      filters: [],
+      columnWidths: {},
+    });
+    expect(config.views[0]).toHaveProperty("itemLayout", null);
+    expect(
+      normalizeClientDatabaseViewConfig({
+        ...config,
+        views: [{ ...config.views[0], itemLayout: undefined }],
+      }).views[0],
+    ).not.toHaveProperty("itemLayout");
   });
 });
 
@@ -196,6 +265,28 @@ describe("database table loading", () => {
 });
 
 describe("database preview property saves", () => {
+  it("carries the view a row was opened from through full-page navigation", () => {
+    expect(
+      databaseItemPagePath("row-1", "database", "page", "view & one"),
+    ).toBe(
+      "/page/row-1?databaseId=database&databaseDocumentId=page&fromViewId=view+%26+one",
+    );
+  });
+
+  it("opens a full-page row on the Comment its link names", () => {
+    const path = databaseItemPagePath("row-1", "database", "page");
+    expect(databaseItemCommentLink(path, null)).toBe(path);
+    expect(databaseItemCommentLink(path, { threadId: "thread & one" })).toBe(
+      `${path}&comment=thread%20%26%20one`,
+    );
+    expect(databaseItemCommentLink(path, { propertyId: "status/1" })).toBe(
+      `${path}&commentProperty=status%2F1`,
+    );
+    expect(databaseItemCommentLink(path, { pageComment: true })).toBe(
+      `${path}&commentPage=1`,
+    );
+  });
+
   it("carries the database and its page through full-page navigation", () => {
     expect(
       databaseItemPagePath("row-1", "database & one", "database/page"),
@@ -263,15 +354,7 @@ describe("database preview property saves", () => {
     });
   });
 
-  it("passes membership context to the shared Page surface", () => {
-    const source = readFileSync(
-      new URL("./DatabaseView.tsx", import.meta.url),
-      "utf8",
-    );
-    expect(source).toMatch(
-      /<PageEditorSurface[\s\S]*?documentId=\{item.document.id\}[\s\S]*?databaseId=\{item.databaseId\}[\s\S]*?databaseDocumentId=\{databaseDocumentId\}/,
-    );
-  });
+  // oracle-change: the PageEditorSurface source grep became the opened row preview in DatabaseView.error-toasts.test.tsx
 });
 
 describe("Builder required publishing fields", () => {
@@ -324,11 +407,20 @@ describe("Builder required publishing fields", () => {
     ).toEqual(["data.author"]);
   });
 
-  it("does not offer field materialization for another Builder model", () => {
+  it("offers field materialization for the real blog model too", () => {
     expect(
       builderMissingRequiredFields({
         ...source,
         sourceTable: "blog-article",
+      }).map((field) => field.sourceFieldKey),
+    ).toEqual(["data.author"]);
+  });
+
+  it("does not offer field materialization for another Builder model", () => {
+    expect(
+      builderMissingRequiredFields({
+        ...source,
+        sourceTable: "docs-content",
       }),
     ).toEqual([]);
   });
@@ -423,6 +515,62 @@ describe("Builder source continuation state", () => {
     ).toBe("src-builder:250");
   });
 
+  it("gives a restarted read a new continuation key at the same offset", () => {
+    const readAt = (activeReadStartedAt: string) =>
+      builderSourceContinuationKey({
+        id: "src-builder",
+        metadata: {
+          primaryKey: "id",
+          titleField: "data.title",
+          lastReadNextOffset: 100,
+          activeReadStartedAt,
+        },
+      });
+    expect(readAt("2026-12-04T16:45:25.952Z")).toBe(
+      "src-builder:2026-12-04T16:45:25.952Z:100",
+    );
+    expect(readAt("2026-12-06T20:00:00.000Z")).not.toBe(
+      readAt("2026-12-04T16:45:25.952Z"),
+    );
+  });
+
+  it("treats only a read stopped partway as one Retry can continue", () => {
+    const metadata = {
+      primaryKey: "id",
+      titleField: "data.title",
+    };
+    expect(
+      builderSourceContinuationIsActive({
+        metadata: {
+          ...metadata,
+          sourceFetchState: "fetching",
+          lastReadHasMore: true,
+          lastReadNextOffset: 100,
+        },
+      }),
+    ).toBe(true);
+    expect(
+      builderSourceContinuationIsActive({
+        metadata: {
+          ...metadata,
+          sourceFetchState: "error",
+          lastReadHasMore: false,
+          lastReadNextOffset: 0,
+        },
+      }),
+    ).toBe(false);
+    expect(
+      builderSourceContinuationIsActive({
+        metadata: {
+          ...metadata,
+          sourceFetchState: "idle",
+          lastReadHasMore: false,
+          lastReadNextOffset: 587,
+        },
+      }),
+    ).toBe(false);
+  });
+
   it("uses determinate progress when fetched count and limit are known", () => {
     expect(
       builderSourceContinuationProgressPercent({
@@ -466,6 +614,25 @@ describe("Builder source continuation state", () => {
         100,
       ),
     ).toBe("100 of 300");
+  });
+
+  it("counts partial fetch progress against Builder's article count", () => {
+    const source = {
+      metadata: {
+        primaryKey: "id",
+        titleField: "data.title",
+        lastReadFetchedEntryCount: 200,
+        lastReadLimit: 10_000,
+        lastReadCollectionCount: 587,
+        lastReadHasMore: true,
+      },
+    };
+    expect(builderSourceContinuationFetchedCountDetail(source, 200)).toBe(
+      "200 of 587",
+    );
+    expect(builderSourceContinuationProgressPercent(source)).toBeCloseTo(
+      (200 / 587) * 100,
+    );
   });
 
   it("keeps completed fetch details to the fetched count", () => {
@@ -916,6 +1083,49 @@ describe("Builder review source sessions", () => {
         "change-foreign",
       ]),
     ).toBeNull();
+  });
+
+  it("checks a review of a row past the loaded page against the complete or prepared ids", () => {
+    const pageWithoutRow = {
+      ...source,
+      changeSets: [],
+    } as ContentDatabaseSource;
+    const complete = {
+      rows: [{ changeSetId: "change-past-page" }],
+    } as ContentDatabaseSourceReviewPayload;
+    const prepared = {
+      rows: [{ changeSetId: "change-prepared" }],
+    } as ContentDatabaseSourceReviewPayload;
+
+    expect(
+      databaseBuilderReviewSelectedChangeSetIds(complete, pageWithoutRow, [
+        "change-past-page",
+      ]),
+    ).toBeNull();
+    expect(
+      databaseBuilderReviewSelectedChangeSetIds(
+        complete,
+        pageWithoutRow,
+        ["change-past-page"],
+        databaseBuilderReviewAuthoritativeChangeSetIds({
+          prepared: null,
+          preparedChangeSetIdMap: null,
+          completeChangeSetIds: ["change-past-page"],
+        }),
+      ),
+    ).toEqual(["change-past-page"]);
+    expect(
+      databaseBuilderReviewSelectedChangeSetIds(
+        prepared,
+        pageWithoutRow,
+        ["change-prepared"],
+        databaseBuilderReviewAuthoritativeChangeSetIds({
+          prepared,
+          preparedChangeSetIdMap: { "change-past-page": "change-prepared" },
+          completeChangeSetIds: ["change-past-page"],
+        }),
+      ),
+    ).toEqual(["change-prepared"]);
   });
 
   it("requires the prepared review to return exactly the selected ids", () => {

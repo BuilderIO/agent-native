@@ -37,6 +37,8 @@ export {
   type SpreadsheetDocumentType,
 } from "./spreadsheet.js";
 export {
+  DEFAULT_PPTX_IMAGE_BYTE_LIMITS,
+  PptxImageByteLimitError,
   parsePptxPresentation,
   type ParsedPptxImage,
   type ParsedPptxElement,
@@ -45,6 +47,7 @@ export {
   type ParsedPptxPresentation,
   type ParsedPptxSlide,
   type ParsedPptxTextRun,
+  type PptxImageByteLimits,
 } from "./pptx.js";
 export {
   extractDocxSections,
@@ -130,10 +133,25 @@ export {
   fingerprintMedia,
   rankColorSamples,
   readBoundedResponseBytes,
+  RemoteArtifactTooLargeError,
   type CroppedImageRegion,
   type MediaFingerprint,
   type ResizedImage,
 } from "./media.js";
+export {
+  BREAKPOINT_PRESETS,
+  createPlaywrightCapturer,
+  resolveBreakpoint,
+  runMatchedCheck,
+  summarizeResults,
+  type BreakpointRecord,
+  type BreakpointResult,
+  type ClockStrategy,
+  type MatchedCheckInput,
+  type MatchedCheckReport,
+  type SideCapture,
+  type SideCapturer,
+} from "./matched-capture.js";
 export {
   extractStaticWebsiteContext,
   type WebsiteAsset,

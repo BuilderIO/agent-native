@@ -15,6 +15,8 @@ vi.mock("@agent-native/core/client/hooks", () => ({
   useActionQuery: useActionQueryMock,
 }));
 
+import { itemAt } from "@shared/item-at";
+
 import { i18nCatalog } from "../../i18n";
 import * as externalPreview from "./design-canvas/external-preview";
 import { DesignCanvas } from "./DesignCanvas";
@@ -28,7 +30,6 @@ const EDITOR_ONLY_MARKERS = [
   "data-agent-native-zoom-bridge",
   "data-agent-native-nav-bridge",
   "data-agent-native-tweak-bridge",
-  "data-agent-native-motion-preview-bridge",
   "data-agent-native-shader-fill-preview-bridge",
   "data-agent-native-shader-runtime",
   "data-agent-native-source-provenance",
@@ -87,9 +88,11 @@ afterEach(async () => {
 
 function canvas(props: {
   interactMode: boolean;
+  reportRouteInInteract?: boolean;
   content?: string;
-  sourceType?: "inline" | "localhost";
+  sourceType?: "inline" | "localhost" | "fusion";
   embedded?: boolean;
+  liveEditCapability?: string | null;
 }) {
   const localhost = props.sourceType === "localhost";
   return (
@@ -98,10 +101,15 @@ function canvas(props: {
       contentKey="screen-home"
       screenId="screen-home"
       sourceType={props.sourceType}
+      reportRouteInInteract={props.reportRouteInInteract ?? false}
       bridgeUrl={localhost ? "http://127.0.0.1:7331" : undefined}
       connectionId={localhost ? "localhost_connection" : undefined}
       previewToken={localhost ? "preview-token" : undefined}
-      liveEditCapability={localhost ? "live-edit-capability" : undefined}
+      liveEditCapability={
+        localhost && props.liveEditCapability !== null
+          ? (props.liveEditCapability ?? "live-edit-capability")
+          : undefined
+      }
       registerRuntimeBridge
       embeddedFrame={
         props.embedded
@@ -131,11 +139,11 @@ function previewIframe(): HTMLIFrameElement | null {
 }
 
 function scriptMarkers(html: string): string[] {
-  return html.match(/<script\b[^>]*>/gi) ?? [];
+  return html.match(/<script(?=[\s>])[^>]*>/gi) ?? [];
 }
 
 describe("DesignCanvas in Interact: a markup screen", () => {
-  it("carries the theme bridge and the links bridge, and no editor bridge", async () => {
+  it("carries the theme, links, tweaks and capture bridges, and no editor bridge", async () => {
     await act(async () => root.render(canvas({ interactMode: true })));
 
     const srcdoc = previewIframe()?.getAttribute("srcdoc") ?? "";
@@ -150,6 +158,8 @@ describe("DesignCanvas in Interact: a markup screen", () => {
     ).toEqual([
       "<script data-agent-native-preview-theme-bridge>",
       "<script data-agent-native-interact-links-bridge>",
+      "<script data-agent-native-interact-tweaks-bridge>",
+      "<script data-agent-native-interact-capture-bridge>",
     ]);
   });
 
@@ -286,100 +296,230 @@ describe("DesignCanvas when the mode swaps a markup document", () => {
   });
 });
 
-describe("DesignCanvas in Interact: a screen served from a URL", () => {
-  it("loads a running app straight from its address, with no bridge registered for it", async () => {
-    vi.spyOn(
-      externalPreview,
-      "getLocalNetworkAccessPermissionState",
-    ).mockResolvedValue("granted");
-    const fetchMock = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify({ bridgeInstanceId: "bridge-instance" }), {
-        status: 200,
-        headers: { "content-type": "application/json" },
-      }),
-    );
-    vi.stubGlobal("fetch", fetchMock);
-
-    await act(async () =>
-      root.render(
-        canvas({
-          interactMode: true,
-          sourceType: "localhost",
-          content: "http://localhost:5173/account",
-        }),
-      ),
-    );
-
-    const iframe = previewIframe();
-    expect(iframe?.getAttribute("src")).toBe("http://localhost:5173/account");
-    expect(iframe?.hasAttribute("srcdoc")).toBe(false);
-    expect(
-      fetchMock.mock.calls.filter(([input]) =>
-        String(input).endsWith("/live-edit-bridge"),
-      ),
-    ).toEqual([]);
-  });
-
-  it("routes a running app through the editor bridge in Edit, which is what Interact skips", async () => {
-    vi.spyOn(
-      externalPreview,
-      "getLocalNetworkAccessPermissionState",
-    ).mockResolvedValue("granted");
-    const fetchMock = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify({ bridgeInstanceId: "bridge-instance" }), {
-        status: 200,
-        headers: { "content-type": "application/json" },
-      }),
-    );
-    vi.stubGlobal("fetch", fetchMock);
-
+describe("DesignCanvas in Edit: the bridge that forwards a pinch", () => {
+  async function installedBridgeScript(embedded: boolean) {
     await act(async () =>
       root.render(
         canvas({
           interactMode: false,
-          sourceType: "localhost",
-          content: "http://localhost:5173/account",
+          content: "http://127.0.0.1:1/app",
+          embedded,
         }),
       ),
     );
-
-    await vi.waitFor(() => {
-      expect(previewIframe()?.getAttribute("src")).toContain("/live-edit?");
+    const iframe = previewIframe();
+    const frameWindow = iframe?.contentWindow;
+    if (!iframe || !frameWindow) throw new Error("Expected the preview frame");
+    const post = vi.spyOn(frameWindow, "postMessage");
+    await act(async () => {
+      iframe.dispatchEvent(new Event("load"));
     });
+    const install = post.mock.calls.find(
+      ([message]) =>
+        (message as { type?: string } | null)?.type ===
+        "agentNative.installBridge",
+    );
+    return String((install?.[0] as { script?: string } | undefined)?.script);
+  }
+
+  it("leaves a markup screen on the overview to its gesture bridge", async () => {
+    await act(async () =>
+      root.render(canvas({ interactMode: false, embedded: true })),
+    );
+    const srcdoc = previewIframe()?.getAttribute("srcdoc") ?? "";
+    expect(srcdoc).toContain("embedded-canvas-wheel");
+    expect(srcdoc).not.toContain("pinch-zoom-wheel");
   });
 
-  it("goes back to the raw address when Interact opens on a screen Edit had bridged", async () => {
+  it("gives a running app the same bridge on the overview as on its own, so Full view can take it over", async () => {
+    const onOverview = await installedBridgeScript(true);
+    const onItsOwn = await installedBridgeScript(false);
+    expect(onOverview).toContain("pinch-zoom-wheel");
+    expect(onOverview).toBe(onItsOwn);
+  });
+});
+
+describe("DesignCanvas in Interact: a screen served from a URL", () => {
+  function stubBridgeFetch() {
     vi.spyOn(
       externalPreview,
       "getLocalNetworkAccessPermissionState",
     ).mockResolvedValue("granted");
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue(
+    const fetchMock = vi.fn(
+      async (_input: RequestInfo | URL, _init?: RequestInit) =>
         new Response(JSON.stringify({ bridgeInstanceId: "bridge-instance" }), {
           status: 200,
           headers: { "content-type": "application/json" },
         }),
-      ),
     );
-    const localhost = (interactMode: boolean) =>
-      canvas({
-        interactMode,
-        sourceType: "localhost",
-        content: "http://localhost:5173/account",
+    vi.stubGlobal("fetch", fetchMock);
+    return fetchMock;
+  }
+
+  function registeredScripts(fetchMock: ReturnType<typeof stubBridgeFetch>) {
+    return fetchMock.mock.calls
+      .filter(([input]) => String(input).endsWith("/live-edit-bridge"))
+      .map(([, init]) => {
+        const body = JSON.parse(String(init?.body)) as {
+          script: string;
+          bridgeKey: string;
+        };
+        return body;
       });
+  }
+
+  const localhost = (interactMode: boolean, liveEditCapability?: null) =>
+    canvas({
+      interactMode,
+      sourceType: "localhost",
+      content: "http://localhost:5173/account",
+      ...(liveEditCapability === null ? { liveEditCapability } : {}),
+    });
+
+  it("loads a running app through the bridge with only the passive capture bridge", async () => {
+    const fetchMock = stubBridgeFetch();
+
+    await act(async () => root.render(localhost(true)));
+
+    await vi.waitFor(() => {
+      expect(previewIframe()?.getAttribute("src")).toContain("/live-edit?");
+    });
+    expect(previewIframe()?.hasAttribute("srcdoc")).toBe(false);
+    const registrations = registeredScripts(fetchMock);
+    expect(registrations).toHaveLength(1);
+    const registration = itemAt(registrations, 0);
+    if (!registration) throw new Error("Expected one bridge registration");
+    expect(scriptMarkers(registration.script).map((tag) => tag.trim())).toEqual(
+      ["<script data-agent-native-interact-capture-bridge>"],
+    );
+    for (const marker of EDITOR_ONLY_MARKERS) {
+      expect(registration.script).not.toContain(marker);
+    }
+    expect(
+      new URL(previewIframe()?.getAttribute("src") ?? "").searchParams.get(
+        "bridgeKey",
+      ),
+    ).toBe(registration.bridgeKey);
+  });
+
+  it("routes a running app through the editor bridge in Edit", async () => {
+    const fetchMock = stubBridgeFetch();
+
+    await act(async () => root.render(localhost(false)));
+
+    await vi.waitFor(() => {
+      expect(previewIframe()?.getAttribute("src")).toContain("/live-edit?");
+    });
+    expect(registeredScripts(fetchMock)[0]?.script).toContain(
+      "data-agent-native-editor-chrome-bridge",
+    );
+  });
+
+  it("swaps Edit's bridge for the capture bridge when Interact opens on a screen Edit had bridged", async () => {
+    const fetchMock = stubBridgeFetch();
 
     await act(async () => root.render(localhost(false)));
     await vi.waitFor(() => {
       expect(previewIframe()?.getAttribute("src")).toContain("/live-edit?");
     });
+    const editSrc = previewIframe()?.getAttribute("src");
 
     await act(async () => root.render(localhost(true)));
     await vi.waitFor(() => {
-      expect(previewIframe()?.getAttribute("src")).toBe(
-        "http://localhost:5173/account",
-      );
+      const src = previewIframe()?.getAttribute("src") ?? "";
+      expect(src).toContain("/live-edit?");
+      expect(src).not.toBe(editSrc);
     });
+    const registrations = registeredScripts(fetchMock);
+    const edit = itemAt(registrations, 0);
+    const interact = itemAt(registrations, -1);
+    expect(edit?.bridgeKey).not.toBe(interact?.bridgeKey);
+    expect(interact?.script).not.toContain(
+      "data-agent-native-editor-chrome-bridge",
+    );
+    expect(interact?.script).toContain(
+      "data-agent-native-interact-capture-bridge",
+    );
+  });
+
+  it("keeps a running app at its own address in Interact when this viewer cannot register a bridge", async () => {
+    const fetchMock = stubBridgeFetch();
+
+    await act(async () => root.render(localhost(true, null)));
+
+    expect(previewIframe()?.getAttribute("src")).toBe(
+      "http://localhost:5173/account",
+    );
+    expect(registeredScripts(fetchMock)).toEqual([]);
+  });
+
+  it("hands a Builder app's container only the capture bridge in Interact", async () => {
+    await act(async () =>
+      root.render(
+        canvas({
+          interactMode: true,
+          sourceType: "fusion",
+          content: "https://branch.builder.test/app",
+        }),
+      ),
+    );
+    const iframe = previewIframe();
+    const target = iframe?.contentWindow;
+    if (!iframe || !target) throw new Error("Expected the preview frame");
+    const post = vi.spyOn(target, "postMessage");
+    await act(async () => {
+      iframe.dispatchEvent(new Event("load"));
+    });
+    const installs = post.mock.calls.filter(
+      ([message]) =>
+        (message as { type?: string } | null)?.type ===
+        "agentNative.installBridge",
+    );
+    expect(installs).toHaveLength(1);
+    const install = itemAt(installs, 0);
+    if (!install) throw new Error("Expected a bridge install");
+    const [message, targetOrigin] = install;
+    expect(targetOrigin).toBe("https://branch.builder.test");
+    const script = String((message as { script?: string }).script);
+    expect(scriptMarkers(script).map((tag) => tag.trim())).toEqual([
+      "<script data-agent-native-interact-capture-bridge>",
+    ]);
+    expect(script).not.toContain("data-agent-native-editor-chrome-bridge");
+    expect(
+      container.querySelector(".bg-surface-app\\/85"),
+      "no blocking cover waits for an editor bridge Interact never installs",
+    ).toBeNull();
+  });
+
+  it("adds the route and source bridges for a Builder app only when Studio asks for them", async () => {
+    await act(async () =>
+      root.render(
+        canvas({
+          interactMode: true,
+          reportRouteInInteract: true,
+          sourceType: "fusion",
+          content: "https://branch.builder.test/app",
+        }),
+      ),
+    );
+    const iframe = previewIframe();
+    const target = iframe?.contentWindow;
+    if (!iframe || !target) throw new Error("Expected the preview frame");
+    const post = vi.spyOn(target, "postMessage");
+    await act(async () => {
+      iframe.dispatchEvent(new Event("load"));
+    });
+    const install = post.mock.calls.find(
+      ([message]) =>
+        (message as { type?: string } | null)?.type ===
+        "agentNative.installBridge",
+    );
+    const script = String((install?.[0] as { script?: string }).script);
+    expect(scriptMarkers(script).map((tag) => tag.trim())).toEqual([
+      "<script data-agent-native-live-route-bridge>",
+      `<script data-agent-native-interact-source-bridge data-host-origin="${window.location.origin}">`,
+      "<script data-agent-native-interact-capture-bridge>",
+    ]);
   });
 
   it("does not hand the editor bridge to a page served from another origin", async () => {

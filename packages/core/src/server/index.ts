@@ -12,17 +12,25 @@ export {
 } from "../agentkit/capabilities.js";
 export {
   defineAppConfig,
+  defineAppConfigSection,
   getAppConfig,
+  getAppConfigSchema,
   resolveAppHomePath,
   resetAppConfigForTests,
   resolveClipsHostedStorageConfig,
+  resolveContentClipsPeerSecret,
+  resolveHostedStorageConfig,
   appConfigSchema,
   type AppConfig,
   type AppConfigInput,
+  type AppConfigSection,
+  type AppConfigSections,
+  type AppConfigSectionSchema,
+  type ClipsConfig,
   type ClipsHostedStorageConfig,
   type ResolvedClipsHostedStorageConfig,
 } from "../app-config/index.js";
-export { platformWaitUntil } from "./background-work.js";
+export { platformWaitUntil, runInBackground } from "./background-work.js";
 export { resolveDeployEnvironment } from "./deploy-environment.js";
 export { isTestIdentity, testIdentitySql } from "./test-identity.js";
 export {
@@ -64,16 +72,23 @@ export {
   toVsCodeOpenUrl,
   OPEN_ROUTE_SUBPATH,
   DESKTOP_OPEN_URL,
+  DESKTOP_DEEP_LINK_PROTOCOLS,
   VSCODE_OPEN_URL,
   type DeepLinkInput,
+  type DesktopDeepLinkProtocol,
 } from "./deep-link.js";
 export { createOpenRouteHandler, type OpenRouteOptions } from "./open-route.js";
+export {
+  VISUAL_EDIT_CAPABILITY_ACTIONS,
+  visualEditCapabilityDesignId,
+} from "./visual-edit-capability.js";
 export {
   createEmbedStartRouteHandler,
   buildEmbedStartPath,
   type EmbedStartRouteOptions,
 } from "./embed-route.js";
 export {
+  FULL_APP_EMBED_SCOPE,
   createEmbedSessionTicket,
   consumeEmbedSessionTicket,
   normalizeEmbedTargetPath,
@@ -92,11 +107,14 @@ export {
 } from "./embed-session.js";
 export { createSSEHandler, type SSEHandlerOptions } from "./sse.js";
 export { isCredentialMembershipUnavailable } from "./credential-membership-unavailable.js";
+export { readOrgMemberRole } from "./personal-provider-key-policy.js";
 export {
   mountAuthMiddleware,
   autoMountAuth,
   registerAuthPublicPaths,
+  recordBuilderSignupBinding,
   getSession,
+  getBrowserCookieSession,
   isSessionResolutionUnavailable,
   getMcpOAuthBearerSession,
   logout,
@@ -120,6 +138,9 @@ export {
   type AuthSession,
   type AuthOptions,
 } from "./auth.js";
+export { hasSameOriginBrowserEvidence } from "./request-origin.js";
+export { declaredLinkOrigin } from "./origin-allowlist.js";
+export { getEmbedSessionOrigin } from "./embed-request-origin.js";
 export {
   handleIdentitySso,
   ensureIdentityUser,
@@ -199,13 +220,44 @@ export {
   type JevContextCredentials,
   type ResolvedOwnerApiKey,
 } from "../agent/production-agent.js";
+export { approvalKeyWithArguments } from "../agent/approval-key.js";
+export {
+  persistAgentTurnToThread,
+  type PersistAgentTurnToThreadInput,
+} from "../agent/persist-agent-turn.js";
 export {
   isJevEnabled,
   requestJevThroughBuilder,
   type JevResponse,
 } from "../agent/jev-tool-prefetch.js";
-export { getRunStatus, getRunTurnRef } from "../agent/run-store.js";
-export { getActiveRunForThreadAsync } from "../agent/run-manager.js";
+export { decide, getDecisionsStatus } from "../decisions/decide.js";
+export { JEV_DECISIONS_MODEL } from "../decisions/decide.js";
+export { OPENAI_DECISIONS_MODEL } from "../decisions/providers/openai.js";
+export type {
+  DecideOptions,
+  DecideResult,
+  DecisionAnswer,
+  DecisionFailureReason,
+  DecisionInput,
+  DecisionInputPart,
+  DecisionProvider,
+  DecisionQuestionFailureReason,
+  DecisionQuestion,
+  DecisionResult,
+  DecisionsStatus,
+} from "../decisions/types.js";
+export {
+  getCurrentTurnRunEventsForThread,
+  getCurrentTurnRunIdsForThread,
+  getRunStatus,
+  getRunTurnRef,
+  type CurrentTurnRunEvent,
+} from "../agent/run-store.js";
+export { callerHasThreadAccess } from "../agent/run-ownership.js";
+export {
+  abortTurnByRefDurably,
+  getActiveRunForThreadAsync,
+} from "../agent/run-manager.js";
 export {
   mountRealtimeVoiceRoutes,
   realtimeVoiceSafetyIdentifier,
@@ -215,6 +267,7 @@ export {
   REALTIME_VOICE_SESSION_PATH,
   REALTIME_VOICE_TOOL_PATH,
   type MountRealtimeVoiceRoutesOptions,
+  type RealtimeVoiceIntelligence,
   type RealtimeVoiceRequestContext,
   type RealtimeVoiceToolExecutionRequest,
   type RealtimeVoiceToolExecutionResult,
@@ -223,6 +276,10 @@ export {
   getStoredModelForEngine,
   resolveEngine,
 } from "../agent/engine/index.js";
+export {
+  resolveChatModelAvailability,
+  type ChatModelAvailability,
+} from "../agent/engine/chat-model-availability.js";
 export {
   completeText,
   type CompleteTextMessage,
@@ -238,12 +295,27 @@ export {
   prepareTransactionalChange,
   getVersion,
   getChangesSince,
+  getCurrentPollBaseline,
   getPollEmitter,
   canSeeChangeForUser,
   POLL_CHANGE_EVENT,
   type TransactionalChange,
 } from "./poll.js";
 export { createPollEventsHandler } from "./poll-events.js";
+export {
+  GOOGLE_FONTS_CATALOG_URL,
+  GOOGLE_FONTS_CSS_ORIGIN,
+  GOOGLE_FONTS_FILE_ORIGIN,
+  GoogleFontError,
+  assertGoogleFontsUrl,
+  filterGoogleFontCatalog,
+  isGoogleFontFamilyName,
+  parseGoogleFontVariant,
+  readBoundedGoogleFontsBody,
+  readGoogleFontCatalog,
+  type GoogleFontCatalogFamily,
+  type GoogleFontsRuntime,
+} from "./google-fonts.js";
 export { createAuthPlugin, defaultAuthPlugin } from "./auth-plugin.js";
 export {
   BETTER_AUTH_MIGRATIONS,
@@ -280,6 +352,7 @@ export {
   createContextXrayPlugin,
   defaultContextXrayPlugin,
 } from "../agent/context-xray/plugin.js";
+export { isContextLeftOut } from "../agent/context-xray/leave-out.js";
 export {
   createObservationalMemoryPlugin,
   defaultObservationalMemoryPlugin,
@@ -289,6 +362,11 @@ export {
   type GoogleAuthPluginOptions,
 } from "./google-auth-plugin.js";
 export type { GoogleAuthMode } from "./google-auth-mode.js";
+export {
+  discoverAgentContextAgents,
+  registerAgentContextAgentFilter,
+  type AgentContextAgentFilter,
+} from "./agent-context-agents.js";
 export {
   createAgentChatPlugin,
   defaultAgentChatPlugin,
@@ -333,18 +411,28 @@ export {
 } from "./embedded.js";
 export {
   createThread,
+  registerChatThreadSharingPolicy,
+  getQueuedSubmissionReceipt,
+  mutateThreadQueuedMessages,
+  QueuedSubmissionAdmissionError,
   getThread,
   listThreads,
+  searchThreads,
   updateThreadData,
+  replaceThreadData,
   deleteThread,
   setThreadArchived,
   setThreadPinned,
   setThreadScope,
   type ChatThread,
+  type ChatThreadAccessBasis,
+  type ChatThreadOwnership,
   type ChatThreadScope,
   type ChatThreadSummary,
+  type ChatThreadListRow,
   type ListThreadsOptions,
 } from "../chat-threads/store.js";
+export { isAgentChatAiSetupReady } from "./agent-chat-ai-setup.js";
 export {
   createResourcesPlugin,
   defaultResourcesPlugin,
@@ -429,6 +517,7 @@ export {
   type CollabPluginOptions,
   type CollabResourceIdResolver,
 } from "./collab-plugin.js";
+export type { CollabUnwrittenSeeder } from "../collab/routes.js";
 
 export {
   spawnTask,
@@ -465,6 +554,8 @@ export {
 export {
   fireInternalDispatch,
   resolveSelfDispatchBaseUrl,
+  SelfDispatchHttpError,
+  SelfDispatchNetworkError,
   type FireInternalDispatchOptions,
 } from "./self-dispatch.js";
 export {
@@ -478,6 +569,12 @@ export {
   mergeCoreSharingActions,
   registerPackageActions,
 } from "./action-discovery.js";
+export {
+  ensureActionEntryLoaded,
+  LazyActionNotLoadedError,
+  lazyActionModule,
+  loadAllLazyActions,
+} from "./lazy-actions.js";
 export {
   attachToolSearch,
   createToolSearchEntry,
@@ -521,15 +618,23 @@ export {
   getRequestUserEmail,
   getRequestUserName,
   getRequestOrgId,
+  getRequestIdentityAuthenticatedAtMs,
   getAmbientUserEmail,
   getAmbientOrgId,
   getRequestTimezone,
   getRequestRunContext,
   getCredentialContext,
   isIntegrationCallerRequest,
+  normalizeViewportMode,
   type RequestContext,
   type RequestRunContext,
+  type ViewportMode,
 } from "./request-context.js";
+export {
+  loadFirstRunBuilderCreditsV2Assignment,
+  resolveFirstRunBuilderCreditsV2Assignment,
+  recordFirstRunBuilderCreditsV2Exposure,
+} from "../onboarding/first-run-builder-credits-experiment.js";
 export { formatDateInTimezone, todayInTimezone } from "./date-utils.js";
 
 export {
@@ -604,6 +709,7 @@ export {
   NETLIFY_PREVIEW_GOOGLE_OAUTH_CALLBACK_URL,
   logOAuthStateDecodeFailure,
   resolveOAuthOwner,
+  oauthCallbackOwner,
   createOAuthSession,
   oauthCallbackResponse,
   oauthErrorPage,
@@ -634,6 +740,7 @@ export {
 
 export {
   CredentialStoreUnavailableError,
+  CredentialStoreLookupError,
   FeatureNotConfiguredError,
   hasBuilderPrivateKey,
   isBuilderEnvManaged,
@@ -645,6 +752,8 @@ export {
   getBuilderAuthHeader,
   resolveBuilderPrivateKey,
   resolveBuilderAuthHeader,
+  registerDelegatedBuilderCredentials,
+  type DelegatedBuilderCredentials,
   resolveHasBuilderPrivateKey,
   resolveHasCompleteBuilderConnection,
   resolveBuilderCredentials,
@@ -721,9 +830,20 @@ export {
   type BuilderRequestAuthorization,
 } from "./builder-api-auth.js";
 export {
+  createFusionAgentFeed,
+  fusionStepToAgentChatEvents,
+  type FusionAgentFeedSummary,
+} from "./fusion-agent-feed.js";
+export {
   BUILDER_ASSETS_WRITE_SCOPE,
+  BUILDER_CONTENT_READ_SCOPE,
+  BUILDER_CONTENT_WRITE_SCOPE,
+  BUILDER_OAUTH_RESOURCE,
   BUILDER_OAUTH_SCOPE,
+  hasOwnStoredBuilderOAuthGrantForUse,
+  resolveBuilderOAuthRequestAccessState,
   type BuilderOAuthPermissionScope,
+  type BuilderOAuthRequestAccessState,
 } from "./builder-oauth.js";
 export {
   assertBuilderDesignSystemCodeIndexingAllowed,
@@ -774,12 +894,16 @@ export {
 export {
   cdnSafeOriginStatus,
   createBuilderProject,
+  getBuilderWorkspaceProjectId,
+  getBuilderWorkspaceUrl,
   ensureBuilderProject,
   findBuilderProjectForRepo,
   getBuilderBranchProjectId,
   isBuilderBranchingEnabled,
+  registerBuilderBranchProject,
   requestBuilderBrowserConnection,
   resolveBuilderBranchProjectId,
+  resolveBuilderHandoffProjectId,
   resolveIsBuilderBranchingEnabled,
   normalizeBuilderAgentAttachments,
   runBuilderAgent,
@@ -790,18 +914,57 @@ export {
   type RunBuilderAgentResult,
 } from "./builder-browser.js";
 export {
+  BuilderBranchError,
+  getBuilderBranchStatus,
+  sendBuilderBranchMessage,
+  type BuilderBranchAgentState,
+  type BuilderBranchErrorCode,
+  type BuilderBranchOperation,
+  type BuilderBranchPrStatus,
+  type BuilderBranchRef,
+  type BuilderBranchState,
+  type BuilderBranchStatus,
+  type GetBuilderBranchStatusOptions,
+  type SendBuilderBranchMessageOptions,
+  type SendBuilderBranchMessageResult,
+} from "./builder-branch.js";
+export {
+  BuilderBranchFilesError,
+  readBuilderBranchBackupStatus,
+  readBuilderBranchFiles,
+} from "./builder-branch-files.js";
+export {
   ensureFusionContainer,
+  isFusionDevServerServing,
   sendFusionBranchMessage,
   pushFusionBranch,
   reserveFusionHostingSlug,
   deployFusionProject,
   getFusionDeploys,
+  createFusionProject,
+  createFusionBranch,
+  abortFusionBranchRun,
+  createFusionPreviewBranch,
+  archiveFusionBranch,
+  mergeFusionBranch,
+  deleteFusionProject,
   getFusionBranchEditorUrl,
   getFusionHostingUrl,
   type FusionBranchRef,
   type EnsureFusionContainerResult,
   type SendFusionMessageResult,
 } from "./fusion-app.js";
+export {
+  isAnStudioFlagEnabled,
+  registerAnStudioChatHooks,
+} from "./an-studio-service-account.js";
+export {
+  AnStudioAccountError,
+  getAnStudioKey,
+  linkAnStudioKey,
+  removeAnStudioMember,
+  type AnStudioOwner,
+} from "./an-studio-account.js";
 
 export {
   sendEmail,
@@ -860,7 +1023,15 @@ export {
   runRecurringSweepHandlers,
   type RecurringSweepContext,
   type RecurringSweepHandler,
+  type RecurringSweepHandlerOptions,
 } from "../jobs/sweep-hooks.js";
+export {
+  hasJobRunner,
+  registerJobRunner,
+  type JobRunner,
+  type JobRunnerContext,
+  type JobRunnerResult,
+} from "../jobs/job-runner.js";
 export { shouldDisableInProcessSweeps } from "./sweep-runtime.js";
 export {
   scheduledTriggerAvailability,
@@ -880,10 +1051,12 @@ export {
   normalizeAppBasePath,
   withConfiguredAppBasePath,
 } from "./app-base-path.js";
+export { registerCsrfExemptPath } from "./csrf.js";
 export {
   signShortLivedToken,
   verifyShortLivedToken,
   type ShortLivedTokenClaims,
+  type ShortLivedTokenKeyOptions,
   type VerifyResult as ShortLivedTokenVerifyResult,
 } from "./short-lived-token.js";
 export {
@@ -926,3 +1099,15 @@ export type NitroPluginDef = (nitroApp: any) => void | Promise<void>;
 export function defineNitroPlugin(def: NitroPluginDef): NitroPluginDef {
   return def;
 }
+export { appStateListKeysByKeySuffixPrefix } from "./application-state-maintenance.js";
+export {
+  PROVIDER_PAUSE_FORBIDDEN,
+  assertProviderPauseOperator,
+  isProviderPauseOperator,
+  type ProviderPauseCaller,
+} from "./provider-pause-operator.js";
+export type {
+  AgentChatRunCompleteOutcome,
+  AgentChatRunNotStartedDetails,
+  AgentChatRunProjectionOutcome,
+} from "./agent-chat/plugin-options.js";

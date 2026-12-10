@@ -3,13 +3,22 @@ import path from "node:path";
 
 import {
   expect,
+  type APIRequestContext,
   type Page,
   type FrameLocator,
   type Locator,
 } from "@playwright/test";
 
 import { e2eBaseURL } from "./base-url";
+import { waitForEditorBoot } from "./editor-boot";
 import { FIXTURE_HTML, SEED_TITLE } from "./global-setup";
+
+export const TOAST_SELECTOR = ".toast";
+export const ERROR_TOAST_SELECTOR = `${TOAST_SELECTOR}[data-type="error"]`;
+
+export function toastLocator(page: Page, options?: { error?: boolean }) {
+  return page.locator(options?.error ? ERROR_TOAST_SELECTOR : TOAST_SELECTOR);
+}
 
 export async function readSeedDesignId(): Promise<string> {
   const authDir = process.env.E2E_AUTH_DIR
@@ -49,6 +58,35 @@ async function postAction(
     );
   }
   return res.json();
+}
+
+export async function grantLocalhostWriteConsent(
+  page: Page,
+  input: { designId: string; connectionId: string },
+): Promise<void> {
+  const url = appPath("/_agent-native/actions/grant-localhost-write-consent");
+  expect(new URL(page.url()).origin, "consent setup needs the app page").toBe(
+    new URL(url).origin,
+  );
+  const result = await page.evaluate(
+    async ({ url, input }) => {
+      const response = await fetch(url, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Agent-Native-Frontend": "1",
+        },
+        body: JSON.stringify(input),
+      });
+      return { status: response.status, body: await response.text() };
+    },
+    { url, input },
+  );
+  expect(
+    result.status,
+    `grant-localhost-write-consent failed: ${result.body}`,
+  ).toBe(200);
 }
 
 export async function createFixtureDesign(
@@ -142,9 +180,7 @@ export async function enableFeatureFlag(
 const DESIGN_PREVIEW_IFRAME_SELECTOR = "iframe[data-design-preview-iframe]";
 const DESIGN_SCREEN_IFRAME_SELECTOR = `${DESIGN_PREVIEW_IFRAME_SELECTOR}[data-screen-iframe-id]`;
 const BOARD_SURFACE_IFRAME_SELECTOR = `[data-board-surface-layer] ${DESIGN_PREVIEW_IFRAME_SELECTOR}`;
-const E2E_BASE_URL =
-  process.env.E2E_BASE_URL ??
-  `http://127.0.0.1:${process.env.E2E_PORT ?? "9333"}`;
+const E2E_BASE_URL = e2eBaseURL();
 const E2E_BASE_PATH = (() => {
   try {
     return new URL(E2E_BASE_URL).pathname.replace(/\/$/, "");
@@ -160,6 +196,61 @@ export function appPath(path: string): string {
   url.search = route.search;
   url.hash = route.hash;
   return url.toString();
+}
+
+export async function postUiAction(
+  request: APIRequestContext,
+  baseUrl: string,
+  name: string,
+  input: Record<string, unknown>,
+): Promise<unknown> {
+  const origin = new URL(baseUrl).origin;
+  const capability = await request.get(
+    `${baseUrl}/_agent-native/ui-capability`,
+    { headers: { Origin: origin } },
+  );
+  if (!capability.ok()) {
+    throw new Error(
+      `ui-capability failed: ${capability.status()} ${await capability.text()}`,
+    );
+  }
+  const res = await request.post(`${baseUrl}/_agent-native/actions/${name}`, {
+    data: input,
+    headers: {
+      "Content-Type": "application/json",
+      Origin: origin,
+      "X-Agent-Native-Frontend": "1",
+    },
+  });
+  if (!res.ok()) {
+    throw new Error(
+      `action ${name} failed: ${res.status()} ${await res.text()}`,
+    );
+  }
+  return res.json();
+}
+
+/** This tab's selection: parallel workers share one user, so the global key is anyone's. */
+export async function selectionState(page: Page) {
+  const tabId = await page.evaluate(() =>
+    sessionStorage.getItem("agent-native:browser-tab-id"),
+  );
+  expect(tabId).toBeTruthy();
+  const response = await page.request.get(
+    appPath(
+      `/_agent-native/application-state/${encodeURIComponent(`design-selection:${tabId}`)}`,
+    ),
+  );
+  expect(response.ok()).toBe(true);
+  // An empty body: the editor has not written a selection yet.
+  const body = await response.text();
+  return body
+    ? (JSON.parse(body) as {
+        activeFileId?: string | null;
+        selectedScreenIds?: string[];
+        selectedElement?: { sourceId?: string } | null;
+      })
+    : null;
 }
 
 export async function panTargetIntoUnobscuredCanvas(
@@ -197,10 +288,9 @@ export async function panTargetIntoUnobscuredCanvas(
         const surfaceRect = surface.getBoundingClientRect();
         const leftShell = bounds('[data-design-chrome-region="left-shell"]');
         const rightPanel = bounds('[data-design-chrome-region="right-panel"]');
-        const topBar = bounds('[data-design-chrome-region="top-bar"]');
         const visible = {
           left: Math.max(0, surfaceRect.left, leftShell?.right ?? 0) + inset,
-          top: Math.max(0, surfaceRect.top, topBar?.bottom ?? 0) + inset,
+          top: Math.max(0, surfaceRect.top) + inset,
           right:
             Math.min(
               innerWidth,
@@ -406,11 +496,18 @@ export async function expandAllLayers(page: Page): Promise<void> {
     .getByRole("tree", { name: "Layers" })
     .getByRole("treeitem")
     .first()
-    .waitFor({ timeout: 30_000 });
+    .waitFor();
+  await page
+    .locator(".loading-screen")
+    .waitFor({ state: "hidden", timeout: 30_000 });
   for (let depth = 0; depth < 128; depth += 1) {
     const expand = page.getByRole("button", { name: "Expand layer" }).first();
     if ((await expand.count()) === 0) return;
-    await expand.click({ timeout: 5_000 });
+    try {
+      await expand.click({ timeout: 5_000 });
+    } catch (error) {
+      if ((await expand.count()) > 0) throw error;
+    }
     await page.waitForTimeout(100);
   }
   const remaining = await page
@@ -423,10 +520,6 @@ export async function expandAllLayers(page: Page): Promise<void> {
   }
 }
 
-/**
- * The Frame group's main button. It arms whichever of Frame and Screen was used
- * last, so it is found by its group, not by a label.
- */
 export function frameToolButton(page: Page): Locator {
   return page
     .locator(
@@ -441,13 +534,13 @@ const MENU_TOOL_GROUP = {
   Hand: "Move",
   Scale: "Move",
   Frame: "Frame",
-  Screen: "Frame",
-  Rectangle: "Shapes",
-  Line: "Shapes",
-  Arrow: "Shapes",
-  Ellipse: "Shapes",
-  Polygon: "Shapes",
-  Star: "Shapes",
+  Page: "Frame",
+  Rectangle: "Frame",
+  Line: "Frame",
+  Arrow: "Frame",
+  Ellipse: "Frame",
+  Polygon: "Frame",
+  Star: "Frame",
 } as const;
 export type ToolbarTool = keyof typeof MENU_TOOL_GROUP | "Text";
 
@@ -470,11 +563,12 @@ export async function selectTool(page: Page, tool: ToolbarTool): Promise<void> {
     })
     .click();
   await page.getByRole("menuitem", { name: new RegExp(`^${tool}\\b`) }).click();
+  await expect(page.getByRole("menuitem", { name: tool })).toHaveCount(0);
 }
 
 export async function pickFrameMode(
   page: Page,
-  mode: "Frame" | "Screen",
+  mode: "Frame" | "Page",
 ): Promise<void> {
   await selectTool(page, mode);
 }
@@ -497,22 +591,39 @@ export async function openAppMenuSubmenu(
   page: Page,
   submenu: "File" | "Edit" | "View" | "Preferences" | "Help",
 ): Promise<void> {
-  await page.getByRole("button", { name: "More", exact: true }).click();
+  // oracle-change: the app menu trigger is the Agent-Native icon button, not the "More" top-bar button
+  await expect(page.locator(".loading-screen")).toHaveCount(0, {
+    timeout: 45_000,
+  });
+  await page.locator("[data-design-app-menu-trigger]").click();
   await page.getByRole("menuitem", { name: submenu, exact: true }).hover();
 }
 
+export function must<T>(value: T | null | undefined, what: string): T {
+  if (value == null) throw new Error(`${what} is missing`);
+  return value;
+}
+
+export const EDIT_MODE_BUTTON =
+  '[data-design-bottom-toolbar] button[aria-label="Design"]';
+export const INTERACT_MODE_BUTTON =
+  '[data-design-bottom-toolbar] button[aria-label="Interact"]';
+
 export async function gotoEditor(page: Page, designId: string): Promise<void> {
   await resetPersistedCanvasState(page);
+  const startedAt = Date.now();
   await page.goto(appPath(`/design/${designId}`), {
     waitUntil: "domcontentloaded",
   });
-  await expect(
-    page.getByRole("button", { name: "Move", exact: true }),
-  ).toBeVisible({ timeout: 30_000 });
-  await waitForDesignBridgeReady(page);
+  await waitForEditorBoot(page, startedAt);
+  // oracle-change: the mode switch moved from the top bar to the bottom toolbar; phones boot with the left drawer closed, so every width checks the switch
+  const designMode = page.locator(EDIT_MODE_BUTTON);
+  await expect(designMode).toBeVisible();
+  await expect(designMode).toHaveAttribute("aria-pressed", "true");
+  await waitForDesignPreviewReady(page);
 }
 
-async function waitForDesignBridgeReady(page: Page): Promise<void> {
+export async function waitForDesignPreviewReady(page: Page): Promise<void> {
   await expect(
     page.locator(DESIGN_PREVIEW_IFRAME_SELECTOR).first(),
   ).toBeVisible();
@@ -561,23 +672,37 @@ async function waitForDesignBridgeReady(page: Page): Promise<void> {
   }
 }
 
+export async function openPageOverview(page: Page): Promise<void> {
+  await openAppMenuSubmenu(page, "View");
+  const toOverview = page.getByRole("menuitem", {
+    name: "Page overview",
+    exact: true,
+  });
+  const toCurrent = page.getByRole("menuitem", {
+    name: "Current page",
+    exact: true,
+  });
+  await expect(toOverview.or(toCurrent)).toBeVisible();
+  if (await toOverview.isVisible()) {
+    await toOverview.click();
+    await expect(toOverview).toHaveCount(0);
+    return;
+  }
+  await expect(async () => {
+    if ((await page.getByRole("menu").count()) > 0) {
+      await page.keyboard.press("Escape");
+    }
+    await expect(page.getByRole("menu")).toHaveCount(0, { timeout: 500 });
+  }).toPass({ timeout: 15_000 });
+}
+
 export async function enterDirectMode(
   page: Page,
   _options?: { screenId?: string; waitForBridgeReady?: boolean },
 ): Promise<void> {
   const screenId = _options?.screenId ?? activeScreenTargetFromUrl(page);
-  const allScreens = page
-    .locator("aside")
-    .first()
-    .getByRole("button", { name: "All screens" });
-  if (
-    (await allScreens.count()) > 0 &&
-    (await allScreens.getAttribute("aria-current")) !== "page"
-  ) {
-    await allScreens.click();
-    await expect(allScreens).toHaveAttribute("aria-current", "page");
-  }
-  await waitForDesignBridgeReady(page);
+  await openPageOverview(page);
+  await waitForDesignPreviewReady(page);
   // The board surface iframe carries no data-screen-iframe-id, so a `screen=`
   // URL that targets the board never matches a Screen iframe.
   const targetsBoard =
@@ -645,15 +770,14 @@ export async function enterInteractView(
   page: Page,
   options?: { screenId?: string },
 ): Promise<void> {
-  const fullView = options?.screenId
-    ? page
-        .locator(
-          `[data-screen-shell][data-frame-id="${options.screenId.replace(/"/g, '\\"')}"]`,
-        )
-        .locator("[data-frame-full-view]")
-    : page.locator("[data-frame-full-view]").last();
-  await expect(fullView).toHaveCount(1);
-  const screenShell = fullView.locator("xpath=ancestor::*[@data-screen-shell]");
+  const screenShell = options?.screenId
+    ? page.locator(
+        `[data-screen-shell][data-frame-id="${options.screenId.replace(/"/g, '\\"')}"]`,
+      )
+    : page
+        .locator("[data-screen-shell]")
+        .filter({ has: page.locator("[data-screen-card]") })
+        .last();
   await expect(screenShell).toHaveAttribute(
     "data-screen-interact-mode",
     "false",
@@ -662,21 +786,16 @@ export async function enterInteractView(
     .locator(DESIGN_PREVIEW_IFRAME_SELECTOR)
     .first();
   await expect(previewIframe).toBeVisible();
-  // The frame's "Focus screen" button only selects the Screen and fits the
-  // camera to it; Interact is entered from the top bar for that focused Screen.
-  await fullView.evaluate((element) => {
-    (element as HTMLButtonElement).click();
-  });
+  // Double-click the screen label to open its focused view before entering Interact.
+  await screenShell.locator("[data-frame-title]").first().dblclick();
   await expect(previewIframe).toBeVisible();
-  await page
-    .locator('[data-design-top-bar] [data-design-mode="interact"]')
-    .click();
+  await page.locator(INTERACT_MODE_BUTTON).click();
   await expect(screenShell).toHaveAttribute(
     "data-screen-interact-mode",
     "true",
   );
   await expect(
-    page.locator("[data-design-top-bar] [data-design-interact-route]"),
+    page.locator("[data-design-bottom-toolbar] [data-design-interact-route]"),
   ).toBeVisible();
   // Interact loads the page afresh with only its own bridges, so the preview
   // is a new iframe; the screen still has exactly one.

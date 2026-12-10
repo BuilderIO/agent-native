@@ -7,8 +7,6 @@ import { assertAccess, ForbiddenError } from "@agent-native/core/sharing";
 export const CHATGPT_DIRECTORY_TOOL_NAMES = [
   "list-designs",
   "list-design-templates",
-  "list-design-systems",
-  "get-design-system",
   "get-design-snapshot",
   "create-design",
   "create-design-from-template",
@@ -133,10 +131,30 @@ export const CHATGPT_DIRECTORY_PROFILE = {
       const designId = id(args.designId, record(result).designId);
       return designId ? designWidgetTarget(designId) : null;
     },
+    "generate-screens": (_args: Record<string, unknown>, result: unknown) => {
+      const designId = id(record(result).designId);
+      return designId
+        ? designWidgetTarget(
+            designId,
+            `/design/${encodeURIComponent(designId)}?editorView=overview`,
+          )
+        : null;
+    },
+    "export-coding-handoff": (
+      _args: Record<string, unknown>,
+      result: unknown,
+    ) => {
+      const designId = id(record(result).designId);
+      return designId ? designWidgetTarget(designId) : null;
+    },
   },
   widgetReadActionArguments: {
     "get-design-snapshot": { designId: "designId" },
-    "get-design": { id: "designId" },
+    "get-design": {
+      id: "designId",
+      fileId: { type: "actionSchema" as const },
+      includeFileContent: { type: "actionSchema" as const },
+    },
     "list-resource-shares": {
       resourceType: "resourceType",
       resourceId: "designId",
@@ -208,16 +226,12 @@ export const CHATGPT_DIRECTORY_PROFILE = {
       "Lists accessible design projects with bounded pagination and optional HTML previews.",
     "list-design-templates":
       "Lists reusable templates available to the current user, including built-in and publicly discoverable templates. Optional previews include template assets.",
-    "list-design-systems":
-      "Lists accessible design systems with their titles, IDs, and default status.",
-    "get-design-system":
-      "Reads a design system by ID and returns colors, typography, spacing, assets, linked Builder documentation, and agent context. Compact mode returns a bounded summary.",
     "get-design-snapshot":
-      "Reads a saved design and selected file, including file content, revision, linked design-system context, and locked-layer details.",
+      "Reads a saved design and selected file, including file content, revision, and locked-layer details.",
     "create-design":
       "Creates an empty design project. A newly created project has no screen until generated or copied content is saved.",
     "create-design-from-template":
-      "Creates an editable design by copying a reusable template's files, dimensions, defaults, and locked layers. The result includes linked design-system context when it is readable.",
+      "Creates an editable design by copying a reusable template's files, dimensions, defaults, and locked layers.",
     "generate-design":
       "Saves generated design files to a design project. The result contains the saved files and design path; matching existing filenames can be updated.",
     "present-design-variants":
@@ -233,6 +247,8 @@ export const CHATGPT_DIRECTORY_PROFILE = {
         "Responsive device frames for the design. Omitted values default to desktop and mobile; an empty list creates one exact-size static screen. Exact canvas sizes are handled one per call, and wider devices become the base frame.",
       primaryViewport:
         "Primary form factor for the design. Defaults to desktop at 1440x900 and has no effect when devices is provided.",
+      tweaks:
+        "Optional color swatches, segments, sliders, and toggles bound to CSS custom properties used in the generated design.",
     },
     "create-design-from-template": {
       targetDesignId:

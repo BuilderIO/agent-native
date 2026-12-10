@@ -1,5 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { isActionExposedToExternalAgents } from "../../action.js";
+import { LocalDevCredentialRefusedError } from "../../server/local-dev-identity.js";
+
 const mintOrgServiceTokenMock = vi.fn();
 const { OrgServiceTokenAppUrlError } = vi.hoisted(() => ({
   OrgServiceTokenAppUrlError: class extends Error {},
@@ -49,11 +52,15 @@ const dbExecuteMock = vi.fn(async (query: { sql: string }) =>
     : { rows: roleRows, rowsAffected: 0 },
 );
 vi.mock("../../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => ({ execute: dbExecuteMock }),
 }));
 
+let requestContext: Record<string, unknown> | undefined;
 vi.mock("../../server/request-context.js", () => ({
-  getRequestContext: () => ({ requestOrigin: "https://plan.example.com" }),
+  getRequestContext: () => requestContext,
+  getRequestIsLoopback: () => requestContext?.isLoopbackRequest === true,
+  getRequestRunContext: () => undefined,
 }));
 
 const createAction = (await import("./create-org-service-token.js")).default;
@@ -80,6 +87,7 @@ function setMemberOrgs(...orgIds: string[]) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  requestContext = { requestOrigin: "https://plan.example.com" };
   setRole("admin");
   setMemberOrgs();
   mintOrgServiceTokenMock.mockResolvedValue({
@@ -114,7 +122,9 @@ describe("create-org-service-token", () => {
     ).toBe(false);
   });
 
-  it("is not callable from the sandboxed agent tool loop", () => {
+  it("is not an agent or MCP tool, so an agent cannot mint a credential", () => {
+    expect(createAction.agentTool).toBe(false);
+    expect(isActionExposedToExternalAgents(createAction)).toBe(false);
     expect(createAction.toolCallable).toBe(false);
     expect(revokeAction.toolCallable).toBe(false);
   });
@@ -178,6 +188,34 @@ describe("create-org-service-token", () => {
       { statusCode: 403 },
     );
     expect(mintOrgServiceTokenMock).not.toHaveBeenCalled();
+  });
+
+  it("leaves the local development identity check to the mint and writes no governance when it refuses", async () => {
+    mintOrgServiceTokenMock.mockRejectedValue(
+      new LocalDevCredentialRefusedError(),
+    );
+    await expect(
+      createAction.run({ name: "ci" }, CTX({ userEmail: "dev@local.test" })),
+    ).rejects.toMatchObject({
+      name: "LocalDevCredentialRefusedError",
+      statusCode: 403,
+    });
+    expect(mintOrgServiceTokenMock).toHaveBeenCalledWith(
+      expect.objectContaining({ createdBy: "dev@local.test" }),
+    );
+    expect(upsertPolicyMock).not.toHaveBeenCalled();
+  });
+
+  it("mints for the local development identity on a loopback request", async () => {
+    requestContext = {
+      requestOrigin: "http://localhost:8080",
+      isLoopbackRequest: true,
+    };
+    const res = await createAction.run(
+      { name: "ci" },
+      CTX({ userEmail: "dev@local.test" }),
+    );
+    expect(res.token).toBe("svc-secret-value");
   });
 
   it("births the principal governed: owner defaults to the creating admin, medium risk, unrestricted", async () => {
@@ -578,6 +616,13 @@ describe("list-org-service-tokens", () => {
 });
 
 describe("revoke-org-service-token", () => {
+  it("asks for approval on every call and stays agent- and MCP-callable", () => {
+    expect(revokeAction.needsApproval).toBe(true);
+    expect(revokeAction.allowPersistentApproval).toBe(false);
+    expect(revokeAction.agentTool).not.toBe(false);
+    expect(isActionExposedToExternalAgents(revokeAction)).toBe(true);
+  });
+
   it("revokes for an org admin, scoped to the caller's org", async () => {
     const res = await revokeAction.run({ id: "tok-1" }, CTX());
     expect(revokeOrgServiceTokenMock).toHaveBeenCalledWith("org-1", "tok-1");

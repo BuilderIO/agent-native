@@ -1,6 +1,60 @@
-import enUS from "./en-US";
+import type { PluralLocaleMessages } from "./en-US";
 
 const jaJP = {
+  siteContent: {
+    recipeWhen: "いつ",
+    howOften: "頻度",
+    filterRole: "役割",
+    filterAll: "すべて",
+    filterEngineering: "エンジニアリング",
+    filterProduct: "プロダクト",
+    filterDesign: "デザイン",
+    filterMarketing: "マーケティング",
+    filterRevops: "RevOps",
+    filterSales: "営業",
+    filterFounders: "創業者",
+    filterFinance: "財務",
+    filterEmpty: "条件に一致するユースケースはありません。",
+    filterClear: "フィルターをクリア",
+    browseArticles: "または、{{articles}}でテンプレートや使い方を探せます。",
+    articlesLink: "記事",
+    whatYouUse: "使用するツール",
+    usedFor: "用途",
+    whereItBreaks: "限界となる点",
+    updatedDate: "更新日：{{date}}",
+    publishedDate: "公開日：{{date}}",
+    useCases: "ユースケース",
+    useCasesDescription: "繰り返しの仕事のためのページをアプリ別に紹介",
+    useCasesTitle:
+      "Agent-Native アプリと AI エージェントで繰り返しの仕事をこなす",
+    useCasesIntro:
+      "何度も繰り返す仕事を選ぶか、{{articles}}でテンプレートや使い方を探してください。",
+    articles: "記事",
+    articlesIntro:
+      "AI エージェントと進める、繰り返し発生する仕事のためのガイドと解説。",
+    articleCount_other: "{{count}} 件の記事",
+    copyPage: "ページをコピー",
+    enlargeImage: "画像を拡大",
+    closeImage: "画像を閉じる",
+    copyPrompt: "プロンプトをコピー",
+    promptHint: "プロンプトを {{app}} の入力欄に貼り付けてください。",
+    copyLink: "リンクをコピー",
+    copied: "コピーしました",
+    copyFailed: "コピーできませんでした。もう一度お試しください。",
+    breadcrumb: "パンくずリスト",
+    readTime_other: "読了 {{count}} 分",
+    partOf: "関連するユースケース：",
+    moreArticles: "{{category}} のその他の記事",
+    genericMore: "その他の記事",
+    showMore: "記事をさらに表示",
+    topics: {
+      clips: "AI エージェントが使える画面録画、会議、音声入力",
+      design: "AI エージェントと作るインタラクティブなプロトタイプ",
+      slides: "AI エージェントと作るブランドに合ったプレゼンテーション",
+      plans: "AI コーディングエージェント向けの視覚的な計画と振り返り",
+      analytics: "自然な言葉での質問、チャート、ダッシュボード",
+    },
+  },
   agentChat: {
     setup: {
       providerStatusUnavailable: "AI が利用可能か確認できませんでした。",
@@ -19,6 +73,7 @@ const jaJP = {
   header: {
     docs: "ドキュメント",
     templates: "アプリ",
+    download: "ダウンロード",
     skills: "スキル",
     searchAria: "ドキュメントを検索",
     searchPlaceholder: "ドキュメントを検索...",
@@ -558,10 +613,38 @@ const jaJP = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "メール",
+        description: "メールを読み、整理し、返信できます。",
+      },
+      calendar: {
+        name: "カレンダー",
+        description: "週の予定を立て、会議を設定できます。",
+      },
+      content: {
+        name: "ドキュメント",
+        description: "共有ドキュメントを作成して整理できます。",
+      },
+      "team-chat": {
+        name: "チームチャット",
+        description: "チャンネルやスレッドでチームと会話できます。",
+      },
+      design: {
+        name: "デザイン",
+        description: "アイデアを操作できるプロトタイプにできます。",
+      },
+      clips: {
+        name: "クリップ",
+        description: "画面を録画して手順を共有できます。",
+      },
+    },
     title: "あなたが所有するオープンソースのエージェントネイティブ アプリ",
     eyebrow: "動く app から始め、agent に進化させます。",
     body: "すべてをカスタマイズできます。",
     firstPartyTitle: "Agent-Native が作成",
+    downloadDesktopApp: "デスクトップアプリをダウンロード",
+    legacyApps: "旧アプリ",
     community:
       "空のアプリから始めたい場合は、フレームワークガイドでゼロから始められます。",
     createYourOwn: "ゼロから始める",
@@ -650,6 +733,9 @@ const jaJP = {
     waitlistUnavailable:
       "この環境ではまだ待機リストに登録できません。代わりにホストされたドキュメントサイトをお試しください。",
     launchBuilder: "Builderを起動",
+    newAppPrompt: "新しい Agent-Native アプリを作成してください。",
+    customizeTemplatePrompt:
+      "Agent-Native の {{template}} テンプレートを、私の作業に合うようにカスタマイズしてください。",
   },
   templateCard: {
     pasteIntoTerminal: "端末に貼り付けます。",
@@ -2184,28 +2270,12 @@ const jaJP = {
     runFromSource: "自分で構築する",
     runFromSourceBody:
       "コマンドラインから Agent-Native アプリを作成し、macOS、Windows、Linux でローカルに実行します。",
+    comingSoon: "近日公開",
     platforms: {
       mac: {
         primary: "Apple Silicon 向けをダウンロード",
-        alternative: "Intel Mac 版",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Windows 向けをダウンロード",
-        alternative: "ARM64",
-        gridPrimary: "x64 インストーラー",
-        gridAlternative: "Arm64 インストーラー",
-        note: "Windows 10 以降。",
-      },
-      linux: {
-        primary: "Linux アーカイブをダウンロード",
-        appImage: "AppImage をダウンロード",
-        deb: ".deb をダウンロード",
-        gridPrimary: "x86_64",
-        gridAppImage: "汎用",
-        gridDeb: "Debian / Ubuntu",
-        note: "アーカイブは FUSE なしで動作します。一部のディストリビューションでは AppImage に FUSE 2 が必要な場合があります。",
       },
     },
   },
@@ -2575,6 +2645,20 @@ const jaJP = {
     clientEntryPoints: "エントリーポイント",
     routing: "ルーティング",
     actions: "アクション",
+    actionsPackageSection: "Actionsパッケージ",
+    actionsPackageOverview: "概要",
+    actionsPackageQuickstart: "クイックスタート",
+    actionsPackageWhy: "なぜActionsなのか",
+    actionsPackageIntegrations: "インテグレーション",
+    actionsPackageNext: "Next.js",
+    actionsPackageVite: "Vite",
+    actionsPackageSolid: "SolidJS",
+    actionsPackageVue: "Vue・Nuxt",
+    actionsPackageSvelte: "Svelte・SvelteKit",
+    actionsPackageServers: "その他のフレームワークとサーバー",
+    actionsPackageSurfaces: "CLI、MCP、AI SDK",
+    actionsPackageAuthMigration: "認証と移行",
+    actionsPackageBeyond: "Actionsの先へ",
     actionsOverview: "概要",
     actionsDefining: "アクションを定義する",
     actionsAccessControl: "アクセスと認可",
@@ -2587,6 +2671,7 @@ const jaJP = {
     databaseProviders: "データベースプロバイダー",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",
@@ -2594,6 +2679,7 @@ const jaJP = {
     internationalization: "国際化",
     localFileMode: "ローカルファイルモード",
     fileUploads: "ファイルアップロード",
+    stagedUploads: "段階的アップロード",
     deployment: "デプロイ",
     deploymentOverview: "概要",
     deploymentProviders: "ホスティングプロバイダー",
@@ -2616,6 +2702,7 @@ const jaJP = {
     deploymentEnvironmentVariables: "デプロイ: 環境変数",
     updatingUiInProduction: "本番環境でのUI更新",
     environmentVariables: "環境変数",
+    telemetry: "テレメトリ",
     progress: "進行状況",
     authentication: "認証",
     multiTenancy: "マルチテナンシー",
@@ -2681,7 +2768,9 @@ const jaJP = {
     blueprintInstaller: "Blueprint インストーラー",
     chat: "チャット",
     chatOverview: "概要",
-    chatFirstEdits: "最初の機能",
+    chatFeatures: "機能",
+    chatAgent: "Agent との対話",
+    chatIntegrations: "クロスアプリ利用",
     chatDevelopers: "開発者ガイド",
     calendar: "カレンダー",
     calendarOverview: "概要",
@@ -2755,6 +2844,6 @@ const jaJP = {
     docsComponents: "Docs Components",
     formsDevelopers: "開発者ガイド",
   },
-} satisfies typeof enUS;
+} satisfies PluralLocaleMessages;
 
 export default jaJP;

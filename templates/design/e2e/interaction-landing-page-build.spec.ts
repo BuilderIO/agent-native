@@ -74,7 +74,7 @@ async function clickDesign(
 function layerButton(page: Page, name: string) {
   return page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("button", { name, exact: true });
+    .getByRole("treeitem", { name, exact: true });
 }
 
 /** Expands the Layers tree until `name` has a row; the tree can still be filling in when first expanded. */
@@ -104,10 +104,11 @@ test("Shift+A wraps four selected nav links into a horizontal auto-layout frame 
   app,
 }) => {
   const id = await openLandingPage(app);
-  await clickDesign(app, 640, 40);
-  await clickDesign(app, 760, 40, ["Shift"]);
-  await clickDesign(app, 880, 40, ["Shift"]);
-  await clickDesign(app, 1000, 40, ["Shift"]);
+  // Cmd+click reaches the links inside Navbar; a plain click takes Navbar.
+  await clickDesign(app, 640, 40, [MOD]);
+  await clickDesign(app, 760, 40, [MOD, "Shift"]);
+  await clickDesign(app, 880, 40, [MOD, "Shift"]);
+  await clickDesign(app, 1000, 40, [MOD, "Shift"]);
   await expect
     .poll(async () => (await app.selectedLayers()).sort())
     .toEqual(["About link", "Contact link", "Home link", "Services link"]);
@@ -229,6 +230,13 @@ test("Cmd+D on a screen creates an independent sibling screen: deleting a layer 
   await expect(copyCardOnCanvas).toBeVisible();
 
   await revealLayer(page, "Card");
+  const layerSearch = page.getByPlaceholder("Search layers");
+  if (!(await layerSearch.isVisible())) {
+    await page
+      .getByRole("button", { name: "Search layers", exact: true })
+      .click();
+  }
+  await layerSearch.fill("Card");
   const cards = layerButton(page, "Card");
   await expect(cards, "one Card row per screen").toHaveCount(2);
   await cards.first().click();
@@ -259,7 +267,9 @@ test("dragging a Layers row below a collapsed sibling reorders the saved documen
   const id = await openLandingPage(app);
   await revealLayer(page, "CardRow");
   const row = (name: string) =>
-    layerButton(page, name).locator('xpath=ancestor::*[@role="treeitem"][1]');
+    layerButton(page, name).locator(
+      'xpath=ancestor-or-self::*[@role="treeitem"][1]',
+    );
   await row("Hero").getByRole("button", { name: "Collapse layer" }).click();
   await expect(row("Hero")).toHaveAttribute("aria-expanded", "false");
   const before = await app.savedNodes(id);
@@ -271,7 +281,7 @@ test("dragging a Layers row below a collapsed sibling reorders the saved documen
   const heroBox = (await row("Hero").boundingBox())!;
 
   await layerButton(page, "CardRow")
-    .locator("[data-layer-row-name]")
+    .locator("span[title]")
     .dragTo(row("Hero"), {
       targetPosition: { x: 24, y: heroBox.height - 2 },
     });
@@ -295,8 +305,7 @@ test("dragging a Layers row below a collapsed sibling reorders the saved documen
   });
 });
 
-// fixme: product bug: The inspector Gap field clips its value to the first digit: Hero's '64px' shows as '6' (also '4' for 40px, '2' for 24px, '1' for 12px in
-test.fixme("typed Gap values on three nested auto-layout frames each persist when the selection moves on right away", async ({
+test("typed Gap values on three nested auto-layout frames each persist when the selection moves on right away", async ({
   app,
 }) => {
   const page = app.page;
@@ -304,9 +313,10 @@ test.fixme("typed Gap values on three nested auto-layout frames each persist whe
   await revealLayer(page, "HeroCTAGroup");
   const before = await app.savedNodes(id);
   const gap = page
-    .getByRole("heading", { name: "Auto layout", exact: true })
+    // oracle-change: Auto layout merged into the Layout section and Gap is a token field
+    .getByRole("heading", { name: "Layout", exact: true })
     .locator("xpath=ancestor::section")
-    .getByRole("textbox", { name: "Gap", exact: true });
+    .getByRole("combobox", { name: "Gap", exact: true });
   for (const [name, value] of [
     ["HeroCTAGroup", "16"],
     ["HeroCopy", "24"],
@@ -336,7 +346,7 @@ test.fixme("typed Gap values on three nested auto-layout frames each persist whe
   await expect(
     gap,
     "Hero is still selected and its Gap field reads 64px",
-  ).toHaveValue("64px");
+  ).toHaveValue("64");
   expect(
     await gap.evaluate(
       (input: HTMLInputElement) => input.scrollWidth <= input.clientWidth,
@@ -364,8 +374,9 @@ test("gap mode Auto spreads Hero's children to its padding edges and saves space
   await expect.poll(() => app.selectedLayers()).toEqual(["Hero"]);
   const before = await app.savedNodes(id);
 
-  await page.locator('button[aria-label^="Gap mode"]').first().click();
-  await page.getByRole("menuitemcheckbox", { name: "Auto" }).click();
+  // oracle-change: Fixed and Auto are rows of the Gap token field list, not a Gap mode menu
+  await page.getByRole("combobox", { name: "Gap", exact: true }).click();
+  await page.getByRole("option", { name: "Auto", exact: true }).click();
 
   const justify = async () =>
     page.evaluate(

@@ -7,8 +7,15 @@ import {
   it,
   vi,
 } from "vitest";
+import { z } from "zod";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
+import { actionArgumentsHash } from "../action-arguments-identity.js";
+import { defineAction } from "../action.js";
+import { realtimeVoiceApprovalHooks } from "../server/realtime-voice.js";
+import { withExecutionFence } from "./execution-fence.js";
+import type { ActionEntry } from "./production-agent.js";
+import { executeAgentToolCall, toolCallCacheKey } from "./production-agent.js";
 
 // Real PGlite behind getDbExec, so the revision matching runs as genuine SQL
 // against tables built by the versioned migrations, legacy rows included.
@@ -16,22 +23,42 @@ let pglite: Awaited<ReturnType<typeof createTestPglite>>;
 
 vi.mock("../db/client.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../db/client.js")>()),
-  getDbExec: () => ({
+  getDbExec: () => getExecutor(),
+}));
+
+function getExecutor() {
+  return {
     execute: async (input: string | { sql: string; args?: unknown[] }) => {
       if (typeof input === "string") {
         await pglite.exec(input);
         return { rows: [], rowsAffected: 0 };
       }
       const args = (input.args ?? []) as unknown[];
-      if (/^\s*(SELECT|WITH)\b/i.test(input.sql)) {
+      if (
+        /^\s*(SELECT|WITH)\b/i.test(input.sql) ||
+        /\bRETURNING\b/i.test(input.sql)
+      ) {
         const rows = await pglite.prepare(input.sql).all(...args);
-        return { rows, rowsAffected: 0 };
+        return { rows, rowsAffected: rows.length };
       }
       const { changes } = await pglite.prepare(input.sql).run(...args);
       return { rows: [], rowsAffected: changes };
     },
-  }),
-}));
+    transaction: async <T>(
+      run: (tx: ReturnType<typeof getExecutor>) => Promise<T>,
+    ) => {
+      await pglite.exec("BEGIN");
+      try {
+        const result = await run(getExecutor());
+        await pglite.exec("COMMIT");
+        return result;
+      } catch (error) {
+        await pglite.exec("ROLLBACK");
+        throw error;
+      }
+    },
+  };
+}
 
 // The versioned migrations below build the schema; the lazy ensures are the
 // same DDL and would only race them.
@@ -42,6 +69,7 @@ vi.mock("../db/ddl-guard.js", () => ({
 }));
 
 const {
+  AGENT_TOOL_APPROVAL_ARGUMENTS_HASH_COLUMN_SQL,
   AGENT_TOOL_APPROVAL_MIGRATIONS,
   AGENT_TOOL_APPROVAL_POLICY_REVISION_COLUMN_SQL,
   AGENT_TOOL_APPROVAL_REVISION_COLUMN_SQL,
@@ -50,10 +78,15 @@ const {
   AgentToolApprovalNotFoundError,
   consumeAgentToolApproval,
   createAgentToolApproval,
+  denyAgentToolApproval,
   hashAgentToolApprovalKey,
   isAgentToolAlwaysAllowed,
+  listAgentToolApprovalPolicies,
+  resolveAgentToolApprovalTurnId,
   setAgentToolApprovalPolicy,
 } = await import("./tool-approval-store.js");
+const { claimTurnExecutionLease, ensureRunTables, insertRun, markTurnAborted } =
+  await import("./run-store.js");
 
 const scope = {
   ownerEmail: "owner@example.com",
@@ -69,7 +102,8 @@ const call = {
 };
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
+  await ensureRunTables();
   for (const migration of AGENT_TOOL_APPROVAL_MIGRATIONS) {
     await pglite.exec(migration.sql.postgres as string);
   }
@@ -97,6 +131,8 @@ beforeAll(async () => {
   // The stores' "tool-revision" migrations.
   await pglite.exec(AGENT_TOOL_APPROVAL_REVISION_COLUMN_SQL);
   await pglite.exec(AGENT_TOOL_APPROVAL_POLICY_REVISION_COLUMN_SQL);
+  // The store's "arguments-hash" migration.
+  await pglite.exec(AGENT_TOOL_APPROVAL_ARGUMENTS_HASH_COLUMN_SQL);
 });
 
 afterAll(async () => {
@@ -110,8 +146,448 @@ beforeEach(async () => {
   );
 });
 
+describe("tool approvals bound to the arguments that run", () => {
+  it("uses opaque keyed row values and refuses a grant after key rotation", async () => {
+    vi.stubEnv("APP_NAME", "");
+    vi.stubEnv("SECRETS_ENCRYPTION_KEY", "synthetic-approval-key-a");
+    try {
+      const grant = { ...call, argumentsHash: "known-argument-digest" };
+      const approvalId = await createAgentToolApproval(grant);
+      const row = await pglite.query<{
+        approval_key_hash: string;
+        arguments_hash: string;
+      }>(
+        "SELECT approval_key_hash, arguments_hash FROM agent_tool_approvals WHERE id = ?",
+        [approvalId],
+      );
+      expect(row.rows[0]?.approval_key_hash).toMatch(/^hmac-v1:[a-f0-9]{64}$/);
+      expect(row.rows[0]?.arguments_hash).toMatch(/^hmac-v1:[a-f0-9]{64}$/);
+      expect(row.rows[0]?.approval_key_hash).not.toBe(
+        hashAgentToolApprovalKey(call.approvalKey),
+      );
+      expect(row.rows[0]?.arguments_hash).not.toBe(
+        hashAgentToolApprovalKey(grant.argumentsHash),
+      );
+      vi.stubEnv("SECRETS_ENCRYPTION_KEY", "synthetic-approval-key-b");
+      await expect(
+        consumeAgentToolApproval({ ...grant, approvalId }),
+      ).resolves.toBe(false);
+      vi.stubEnv("SECRETS_ENCRYPTION_KEY", "synthetic-approval-key-a");
+      await expect(
+        resolveAgentToolApprovalTurnId({
+          ...scope,
+          approvalKeys: [grant.approvalKey],
+          approvalId,
+        }),
+      ).resolves.toBe(scope.turnId);
+      await expect(
+        consumeAgentToolApproval({ ...grant, approvalId }),
+      ).resolves.toBe(true);
+      await expect(
+        consumeAgentToolApproval({ ...grant, approvalId }),
+      ).resolves.toBe(false);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("consumes a one-time approval only for the arguments it was granted for", async () => {
+    await createAgentToolApproval({ ...call, argumentsHash: "args-1" });
+
+    await expect(
+      consumeAgentToolApproval({ ...call, argumentsHash: "args-2" }),
+    ).resolves.toBe(false);
+    await expect(consumeAgentToolApproval(call)).resolves.toBe(false);
+    await expect(
+      consumeAgentToolApproval({ ...call, argumentsHash: "args-1" }),
+    ).resolves.toBe(true);
+  });
+
+  it("asks again for an approval written before calls bound their arguments", async () => {
+    await pglite.query(
+      `INSERT INTO agent_tool_approvals
+        (id, owner_email, org_id, thread_id, turn_id, tool_name, call_id,
+         approval_key_hash, status, expires_at, consumed_at, created_at, updated_at)
+        VALUES ('unbound', ?, ?, ?, ?, ?, ?, ?, 'pending', ?, NULL, 0, 0)`,
+      [
+        scope.ownerEmail,
+        scope.orgId,
+        scope.threadId,
+        scope.turnId,
+        call.toolName,
+        call.callId,
+        hashAgentToolApprovalKey(call.approvalKey),
+        Date.now() + 60_000,
+      ],
+    );
+
+    await expect(
+      consumeAgentToolApproval({ ...call, argumentsHash: "args-1" }),
+    ).resolves.toBe(false);
+  });
+
+  it("allows an expired pending approval to be durably denied", async () => {
+    const approvalId = await createAgentToolApproval({
+      ...call,
+      expiresAt: Date.now() - 1,
+    });
+
+    await expect(
+      denyAgentToolApproval({
+        approvalId,
+        ownerEmail: scope.ownerEmail,
+        orgId: scope.orgId,
+        threadId: scope.threadId,
+      }),
+    ).resolves.toBe("denied");
+    await expect(consumeAgentToolApproval(call)).resolves.toBe(false);
+    await expect(
+      pglite.query<{ status: string }>(
+        "SELECT status FROM agent_tool_approvals WHERE id = ?",
+        [approvalId],
+      ),
+    ).resolves.toMatchObject({ rows: [{ status: "denied" }] });
+  });
+
+  it("distinguishes a consumed approval from a denial that was not applied", async () => {
+    const approvalId = await createAgentToolApproval(call);
+    await expect(consumeAgentToolApproval(call)).resolves.toBe(true);
+
+    await expect(
+      denyAgentToolApproval({
+        approvalId,
+        ownerEmail: scope.ownerEmail,
+        orgId: scope.orgId,
+        threadId: scope.threadId,
+      }),
+    ).resolves.toBe("already_resolved");
+  });
+
+  it("allows only one competing consumer to use a pending approval", async () => {
+    const approvalId = await createAgentToolApproval(call);
+    const attempts = await Promise.all([
+      consumeAgentToolApproval({ ...call, approvalId }),
+      consumeAgentToolApproval({ ...call, approvalId }),
+    ]);
+
+    expect(attempts.filter(Boolean)).toHaveLength(1);
+    expect(
+      (
+        await pglite.query<{ status: string; consumed_at: number | null }>(
+          "SELECT status, consumed_at FROM agent_tool_approvals WHERE id = ?",
+          [approvalId],
+        )
+      ).rows[0],
+    ).toMatchObject({ status: "consumed", consumed_at: expect.any(Number) });
+  });
+
+  it("settles a competing denial and consumption without changing the winner", async () => {
+    const approvalId = await createAgentToolApproval(call);
+    const denial = () =>
+      denyAgentToolApproval({
+        approvalId,
+        ownerEmail: scope.ownerEmail,
+        orgId: scope.orgId,
+        threadId: scope.threadId,
+      });
+    const [consumed, denied] = await Promise.all([
+      consumeAgentToolApproval({ ...call, approvalId }),
+      denial(),
+    ]);
+
+    expect(denied).toBe(consumed ? "already_resolved" : "denied");
+    await expect(
+      consumeAgentToolApproval({ ...call, approvalId }),
+    ).resolves.toBe(false);
+    await expect(denial()).resolves.toBe(denied);
+    expect(
+      (
+        await pglite.query<{ status: string }>(
+          "SELECT status FROM agent_tool_approvals WHERE id = ?",
+          [approvalId],
+        )
+      ).rows[0]?.status,
+    ).toBe(consumed ? "consumed" : "denied");
+  });
+
+  it("fences approval creation and consumption to the live worker generation", async () => {
+    const threadId = "approval-fence-thread";
+    const turnId = "approval-fence-turn";
+    const runId = "approval-fence-run";
+    await insertRun(runId, threadId, turnId);
+    const fence = await claimTurnExecutionLease(threadId, turnId, runId);
+    const approval = {
+      ...call,
+      threadId,
+      turnId,
+      callId: "approval-fence-call",
+      approvalKey: 'editor-run-command:{"command":"fenced"}',
+    };
+    await withExecutionFence(fence, () => createAgentToolApproval(approval));
+
+    await pglite.query(
+      `UPDATE agent_execution_leases
+          SET lease_expires_at = clock_timestamp() - INTERVAL '1 millisecond', updated_at = clock_timestamp()
+          WHERE thread_id = ? AND turn_id = ?`,
+      [threadId, turnId],
+    );
+    const replacementRunId = "approval-fence-replacement-run";
+    await insertRun(replacementRunId, threadId, turnId);
+    const replacementFence = await claimTurnExecutionLease(
+      threadId,
+      turnId,
+      replacementRunId,
+    );
+    expect(replacementFence.generation).not.toBe(fence.generation);
+
+    await expect(
+      withExecutionFence(fence, () => consumeAgentToolApproval(approval)),
+    ).rejects.toMatchObject({ code: "stale_execution_fence" });
+    await expect(
+      withExecutionFence(fence, () =>
+        createAgentToolApproval({ ...approval, callId: "stale-create" }),
+      ),
+    ).rejects.toMatchObject({ code: "stale_execution_fence" });
+    const status = await pglite.query<{ status: string }>(
+      `SELECT status FROM agent_tool_approvals WHERE call_id = ?`,
+      [approval.callId],
+    );
+    expect(status.rows[0]?.status).toBe("pending");
+    await expect(
+      withExecutionFence(replacementFence, () =>
+        consumeAgentToolApproval(approval),
+      ),
+    ).resolves.toBe(true);
+    const consumed = await pglite.query<{ status: string }>(
+      `SELECT status FROM agent_tool_approvals WHERE call_id = ?`,
+      [approval.callId],
+    );
+    expect(consumed.rows[0]?.status).toBe("consumed");
+  });
+});
+
+describe("tool approval and turn cancellation ordering", () => {
+  const toolName = "publish-draft";
+  const input = {};
+  const approvalKey = toolCallCacheKey(toolName, input);
+
+  async function createApprovedTurn(label: string) {
+    const threadId = `approval-cancel-${label}-thread`;
+    const turnId = `approval-cancel-${label}-turn`;
+    const runId = `approval-cancel-${label}-run`;
+    await insertRun(runId, threadId, turnId);
+    const fence = await claimTurnExecutionLease(threadId, turnId, runId);
+    const approvalId = await withExecutionFence(fence, () =>
+      createAgentToolApproval({
+        ...scope,
+        threadId,
+        turnId,
+        toolName,
+        callId: `${label}-approved-call`,
+        approvalKey,
+        argumentsHash: actionArgumentsHash(input),
+      }),
+    );
+    return { threadId, turnId, fence, approvalId };
+  }
+
+  async function attemptApprovedAction(
+    threadId: string,
+    turnId: string,
+    fence: Awaited<ReturnType<typeof claimTurnExecutionLease>>,
+    approvalId: string,
+  ) {
+    const run = vi.fn(async () => ({ ok: true }));
+    const action = defineAction({
+      description: "Publish the draft.",
+      schema: z.object({}),
+      needsApproval: true,
+      run,
+    }) as unknown as ActionEntry;
+    const result = await withExecutionFence(fence, () =>
+      executeAgentToolCall({
+        actions: { [toolName]: action },
+        name: toolName,
+        input,
+        callId: "resumed-call",
+        ownerEmail: scope.ownerEmail,
+        orgId: scope.orgId,
+        threadId,
+        turnId,
+        approvedToolCalls: [approvalKey],
+        approvedToolCallAskId: approvalId,
+        consumeApproval: (binding) =>
+          consumeAgentToolApproval({
+            ownerEmail: scope.ownerEmail,
+            orgId: scope.orgId,
+            threadId,
+            turnId,
+            toolName: binding.toolName,
+            toolRevision: binding.toolRevision,
+            callId: binding.callId,
+            approvalKey: binding.approvalKey,
+            argumentsHash: binding.argumentsHash,
+            approvalId: binding.approvalId,
+          }),
+      }),
+    );
+    return { result, run };
+  }
+
+  it("does not run an approved action when cancellation commits first", async () => {
+    const turn = await createApprovedTurn("cancel-first");
+    expect(await markTurnAborted(turn.threadId, turn.turnId)).toBe("aborted");
+
+    const { result, run } = await attemptApprovedAction(
+      turn.threadId,
+      turn.turnId,
+      turn.fence,
+      turn.approvalId,
+    );
+
+    expect(result.status).toBe("failed");
+    expect(run).not.toHaveBeenCalled();
+    const approval = await pglite.query<{ status: string }>(
+      "SELECT status FROM agent_tool_approvals WHERE id = ?",
+      [turn.approvalId],
+    );
+    expect(approval.rows[0]?.status).toBe("pending");
+  });
+
+  it("runs an approved action before cancellation when consumption wins first", async () => {
+    const turn = await createApprovedTurn("approval-first");
+
+    const { result, run } = await attemptApprovedAction(
+      turn.threadId,
+      turn.turnId,
+      turn.fence,
+      turn.approvalId,
+    );
+
+    expect(result.status).toBe("completed");
+    expect(run).toHaveBeenCalledOnce();
+    const approval = await pglite.query<{ status: string }>(
+      "SELECT status FROM agent_tool_approvals WHERE id = ?",
+      [turn.approvalId],
+    );
+    expect(approval.rows[0]?.status).toBe("consumed");
+    expect(await markTurnAborted(turn.threadId, turn.turnId)).toBe("aborted");
+  });
+});
+
+describe("voice chat approvals", () => {
+  it.each([
+    ["short", "s1"],
+    ["long", `s1-${"x".repeat(2_000)}`],
+  ])(
+    "asks once, runs the approved retry of %s arguments, and does not let it be reused",
+    async (_size, slideId) => {
+      const run = vi.fn(async () => ({ deleted: true }));
+      const actions = {
+        "delete-slide": defineAction({
+          description: "Delete a slide.",
+          schema: z.object({ slideId: z.string() }),
+          needsApproval: true,
+          run,
+        }) as unknown as ActionEntry,
+      };
+      const voiceCall = (callId: string, approvalId?: string) => {
+        const args = { slideId };
+        const { recordedApprovalId, ...approvalHooks } =
+          realtimeVoiceApprovalHooks({
+            userEmail: scope.ownerEmail,
+            orgId: scope.orgId,
+            sessionId: `voice-session-${slideId.length}`,
+            callId,
+            name: "delete-slide",
+            args,
+            ...(approvalId ? { approvalId } : {}),
+          });
+        return executeAgentToolCall({
+          actions,
+          name: "delete-slide",
+          input: args,
+          callId,
+          ownerEmail: scope.ownerEmail,
+          orgId: scope.orgId,
+          threadId: `realtime:voice-session-${slideId.length}`,
+          turnId: callId,
+          ...approvalHooks,
+        }).then((result) => ({ result, approvalId: recordedApprovalId() }));
+      };
+
+      const asked = await voiceCall("call_asked");
+      expect(asked.result).toMatchObject({ status: "approval_required" });
+      expect(run).not.toHaveBeenCalled();
+
+      expect(
+        (await voiceCall("call_asked_approved", asked.approvalId)).result,
+      ).toMatchObject({ status: "completed" });
+      expect(run).toHaveBeenCalledOnce();
+
+      // The approval was used up; the same record cannot run the call again.
+      expect(
+        (await voiceCall("call_again", asked.approvalId)).result,
+      ).toMatchObject({ status: "approval_required" });
+      expect(run).toHaveBeenCalledOnce();
+    },
+  );
+
+  it("runs the exact approval the user approved after an identical request was declined", async () => {
+    const run = vi.fn(async () => ({ deleted: true }));
+    const actions = {
+      "delete-slide": defineAction({
+        description: "Delete a slide.",
+        schema: z.object({ slideId: z.string() }),
+        needsApproval: true,
+        run,
+      }) as unknown as ActionEntry,
+    };
+    const voiceCall = (callId: string, approvalId?: string) => {
+      const hooks = realtimeVoiceApprovalHooks({
+        userEmail: scope.ownerEmail,
+        orgId: scope.orgId,
+        sessionId: "voice-session-2",
+        callId,
+        name: "delete-slide",
+        args: { slideId: "s1" },
+        ...(approvalId ? { approvalId } : {}),
+      });
+      const { recordedApprovalId, ...approvalHooks } = hooks;
+      return executeAgentToolCall({
+        actions,
+        name: "delete-slide",
+        input: { slideId: "s1" },
+        callId,
+        ownerEmail: scope.ownerEmail,
+        orgId: scope.orgId,
+        threadId: "realtime:voice-session-2",
+        turnId: callId,
+        ...approvalHooks,
+      }).then((result) => ({ result, approvalId: recordedApprovalId() }));
+    };
+
+    const declined = await voiceCall("call_first");
+    expect(
+      await denyAgentToolApproval({
+        approvalId: declined.approvalId!,
+        ownerEmail: scope.ownerEmail,
+        orgId: scope.orgId,
+        threadId: "realtime:voice-session-2",
+      }),
+    ).toBe("denied");
+    // Left pending, the first record would sit beside this one.
+    const asked = await voiceCall("call_second");
+    await voiceCall("call_third");
+    const approved = await voiceCall("call_second_approved", asked.approvalId);
+
+    expect(approved.result).toMatchObject({ status: "completed" });
+    expect(run).toHaveBeenCalledOnce();
+  });
+});
+
 describe("tool approvals bound to a revision", () => {
-  it("keeps rows written before the migration valid for tools without a revision", async () => {
+  it("keeps legacy policies while refusing legacy unsalted grants", async () => {
     await expect(
       isAgentToolAlwaysAllowed({ ...scope, toolName: "legacy-tool" }),
     ).resolves.toBe(true);
@@ -129,7 +605,7 @@ describe("tool approvals bound to a revision", () => {
         callId: "call-0",
         approvalKey: "legacy-tool:{}",
       }),
-    ).resolves.toBe(true);
+    ).resolves.toBe(false);
   });
 
   it("consumes a one-time approval only for the revision it was granted for", async () => {
@@ -267,5 +743,64 @@ describe("tool approvals bound to a revision", () => {
 
     await expect(allowed("r1")).resolves.toBe(false);
     await expect(allowed()).resolves.toBe(false);
+  });
+});
+
+describe("saved choices the Approvals list reads", () => {
+  const choose = (
+    binding: { ownerEmail?: string; orgId?: string | null; toolName: string },
+    enabled: boolean,
+    approvalId?: string,
+  ) =>
+    setAgentToolApprovalPolicy({
+      binding: { ...scope, ...binding },
+      enabled,
+      ...(approvalId ? { approvalId } : {}),
+    });
+  const byTool = <T extends { toolName: string }>(rows: T[]) =>
+    [...rows].sort((a, b) => a.toolName.localeCompare(b.toolName));
+
+  it("lists one person's choices in one organization, on or off, with their revisions", async () => {
+    await choose({ toolName: "send-email" }, true);
+    await choose({ toolName: "delete-draft" }, false);
+    await choose(
+      { toolName: call.toolName },
+      true,
+      await createAgentToolApproval({ ...call, toolRevision: "r1" }),
+    );
+    await choose(
+      { ownerEmail: "other@example.com", toolName: "archive-thread" },
+      true,
+    );
+    await choose({ orgId: "org-2", toolName: "archive-thread" }, true);
+    await choose({ orgId: null, toolName: "publish-page" }, true);
+
+    expect(
+      byTool(
+        await listAgentToolApprovalPolicies({
+          ownerEmail: " Owner@Example.com ",
+          orgId: scope.orgId,
+        }),
+      ),
+    ).toEqual([
+      { toolName: "delete-draft", toolRevision: null, enabled: false },
+      { toolName: call.toolName, toolRevision: "r1", enabled: true },
+      { toolName: "legacy-tool", toolRevision: null, enabled: true },
+      { toolName: "send-email", toolRevision: null, enabled: true },
+    ]);
+    expect(
+      await listAgentToolApprovalPolicies({
+        ownerEmail: scope.ownerEmail,
+        orgId: null,
+      }),
+    ).toEqual([
+      { toolName: "publish-page", toolRevision: null, enabled: true },
+    ]);
+  });
+
+  it("refuses a read without an owner", async () => {
+    await expect(
+      listAgentToolApprovalPolicies({ ownerEmail: "  " }),
+    ).rejects.toThrow("Approval policy owner is required.");
   });
 });

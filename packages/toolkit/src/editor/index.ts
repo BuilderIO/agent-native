@@ -12,6 +12,7 @@ export {
   useCollabReconcile,
   getEditorMarkdown,
   RICH_MARKDOWN_PROGRAMMATIC_TRANSACTION,
+  SNAPSHOT_ADOPTION_MAP,
   type UseCollabReconcileOptions,
   type UseCollabReconcileResult,
 } from "./useCollabReconcile.js";
@@ -20,6 +21,7 @@ export {
   defaultParseValue,
   diffTopLevel,
   planDocReconcile,
+  type SurgicalApplyOptions,
   type TopLevelDiff,
 } from "./surgical-apply.js";
 export {
@@ -62,19 +64,40 @@ export {
   type RichMarkdownEditorProps,
   type CreateRichMarkdownExtensionsOptions,
 } from "./RichMarkdownEditor.js";
+export { FocusWithoutScroll } from "./FocusWithoutScroll.js";
 export {
   normalizePastedTaskListHtml,
   TaskListPasteNormalization,
 } from "./TaskListPaste.js";
 export { RunId, RUN_ID_NODE_TYPES } from "./RunId.js";
+export {
+  createListItemWidgets,
+  listItemWidgetItems,
+  type ListItemWidgetItem,
+  type ListItemWidgetsOptions,
+} from "./ListItemWidgets.js";
 export { gfmToProseJSON, proseJSONToGfm } from "./gfmDoc.js";
 export {
+  deleteBlockTransaction,
   DragHandle,
   DEFAULT_DRAG_HANDLE_WRAPPER_SELECTOR,
+  duplicateBlockTransaction,
   type DragHandleDropContext,
   type DragHandleDropPlacement,
+  type DragHandleMenuRequest,
   type DragHandleOptions,
 } from "./DragHandle.js";
+export {
+  blockRemovalRange,
+  forEachListItemBlock,
+  insertBlockAt,
+  isList,
+  isListItem,
+  joinListsAt,
+  listItemTypeOf,
+  moveBlockTransaction,
+  positionBelowBlock,
+} from "./listItemBlocks.js";
 export {
   createRegistryBlockNode,
   LegacyJsonEditSurface,
@@ -82,6 +105,8 @@ export {
   RegistryBlockNodeView,
   useRegistryBlockData,
   type CreateRegistryBlockNodeOptions,
+  type PastedRegistryBlock,
+  type PastedRegistryBlockSource,
   type RegistryBlockDataChangeMeta,
   type RegistryBlockDataValue,
   type RegistryBlockEditSurfaceOptions,

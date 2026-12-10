@@ -14,10 +14,24 @@ import { isInBackgroundFunctionRuntime } from "@agent-native/core/server";
 import "../db/index.js";
 import * as schema from "../db/schema.js";
 import { EXTERNAL_DASHBOARD_MIGRATION_SQL } from "../lib/bi-migration/external-dashboards-store.js";
+import {
+  BIGQUERY_AGENT_BUDGET_MIGRATION_SQL,
+  BIGQUERY_AGENT_CREDENTIAL_FINGERPRINT_MIGRATION_SQL,
+  BIGQUERY_AGENT_EXECUTION_CANCEL_MIGRATION_SQL,
+  BIGQUERY_AGENT_EXECUTION_JOB_IDENTITY_MIGRATION_SQL,
+} from "../lib/bigquery-agent-budget.js";
+import { BIGQUERY_USAGE_MIGRATION_SQL } from "../lib/bigquery-usage.js";
+import { BUILTIN_DASHBOARD_CHECKS_MIGRATION_SQL } from "../lib/builtin-dashboard-checks-migration.js";
+import {
+  CONTENT_METRICS_MIGRATION_SQL,
+  CONTENT_COVERAGE_CONFIG_MIGRATION_SQL,
+  CONTENT_SEARCH_QUERIES_MIGRATION_SQL,
+} from "../lib/content-metrics/migration.js";
 import { DATA_NOTES_MIGRATION_SQL } from "../lib/data-notes-migration.js";
 import { KEY_DATES_MIGRATION_SQL } from "../lib/key-dates-migration.js";
 import { isProductionServerlessRuntime } from "../lib/production-serverless-runtime.js";
 import { SOURCE_INDEX_RUNS_MIGRATION_SQL } from "../lib/source-index-runs.js";
+import { WRITE_RECEIPTS_MIGRATION_SQL } from "../lib/write-receipts-migration.js";
 
 function isDrizzleTable(value: unknown): value is object {
   return (
@@ -164,6 +178,55 @@ async function repairAnalyticsReplayLinkIndexes(): Promise<
     SESSION_RECORDING_CLIENT_STARTED_AT_INDEX,
   ]);
 }
+
+// raw-sql-ok: this one migration imports static app-owned DDL with no runtime values or interpolation.
+const BIGQUERY_JOB_USAGE_MIGRATION = {
+  version: 183,
+  name: "analytics-bigquery-job-usage",
+  sql: BIGQUERY_USAGE_MIGRATION_SQL,
+};
+
+// raw-sql-ok: static app-owned receipt DDL with no runtime values or interpolation.
+const WRITE_RECEIPTS_MIGRATION = {
+  version: 186,
+  name: "analytics-write-receipts",
+  sql: WRITE_RECEIPTS_MIGRATION_SQL.join(";\n"),
+};
+
+// raw-sql-ok: static app-owned budget ledger DDL with no runtime values or interpolation.
+const BIGQUERY_AGENT_BUDGET_MIGRATION = {
+  version: 187,
+  name: "analytics-bigquery-agent-budget",
+  sql: BIGQUERY_AGENT_BUDGET_MIGRATION_SQL.join(";\n"),
+};
+
+// raw-sql-ok: static app-owned additive column DDL with no runtime values or interpolation.
+const BIGQUERY_AGENT_CREDENTIAL_FINGERPRINT_MIGRATION = {
+  version: 188,
+  name: "analytics-bigquery-agent-credential-fingerprint",
+  sql: BIGQUERY_AGENT_CREDENTIAL_FINGERPRINT_MIGRATION_SQL.join(";\n"),
+};
+
+// raw-sql-ok: static app-owned additive column DDL with no runtime values or interpolation.
+const BIGQUERY_AGENT_EXECUTION_JOB_IDENTITY_MIGRATION = {
+  version: 190,
+  name: "analytics-bigquery-agent-execution-job-identity",
+  sql: BIGQUERY_AGENT_EXECUTION_JOB_IDENTITY_MIGRATION_SQL.join(";\n"),
+};
+
+// raw-sql-ok: static app-owned additive column DDL with no runtime values or interpolation.
+const BIGQUERY_AGENT_EXECUTION_CANCEL_MIGRATION = {
+  version: 191,
+  name: "analytics-bigquery-agent-execution-cancel-requested",
+  sql: BIGQUERY_AGENT_EXECUTION_CANCEL_MIGRATION_SQL.join(";\n"),
+};
+
+// raw-sql-ok: static app-owned search query table DDL with no runtime values or interpolation.
+const CONTENT_SEARCH_QUERIES_MIGRATION = {
+  version: 189,
+  name: "analytics-content-search-queries",
+  sql: CONTENT_SEARCH_QUERIES_MIGRATION_SQL.join(";\n"),
+};
 
 export const runAnalyticsMigrations = runMigrations(
   [
@@ -1827,6 +1890,114 @@ CREATE UNIQUE INDEX IF NOT EXISTS dashboard_views_default_per_dashboard_idx
       name: "analytics-data-notes",
       sql: DATA_NOTES_MIGRATION_SQL.join(";\n"),
     },
+    {
+      version: 176,
+      name: "analytics-builtin-dashboard-checks",
+      sql: BUILTIN_DASHBOARD_CHECKS_MIGRATION_SQL.join(";\n"),
+    },
+    {
+      version: 180,
+      name: "analytics-content-metrics-tables",
+      sql: CONTENT_METRICS_MIGRATION_SQL.join(";\n"),
+    },
+    {
+      version: 181,
+      name: "analytics-content-coverage-config",
+      sql: CONTENT_COVERAGE_CONFIG_MIGRATION_SQL,
+    },
+    {
+      version: 182,
+      name: "analytics-output-outcomes",
+      sql: {
+        // The coverage table comes last: its existence is how ingest and
+        // reads know the other two exist.
+        postgres: `CREATE TABLE IF NOT EXISTS analytics_output_outcomes (
+      id TEXT PRIMARY KEY,
+      tenant_key TEXT NOT NULL,
+      owner_email TEXT NOT NULL,
+      org_id TEXT,
+      app TEXT NOT NULL,
+      output_type TEXT NOT NULL,
+      output_id TEXT NOT NULL,
+      made_at TEXT,
+      use_by TEXT,
+      made_session_id TEXT,
+      first_used_at TEXT,
+      used_event TEXT,
+      last_seen_at TEXT NOT NULL
+    );
+    CREATE UNIQUE INDEX IF NOT EXISTS analytics_output_outcomes_key_idx
+      ON analytics_output_outcomes (tenant_key, app, output_id);
+    CREATE INDEX IF NOT EXISTS analytics_output_outcomes_made_session_idx
+      ON analytics_output_outcomes (tenant_key, made_session_id);
+    CREATE INDEX IF NOT EXISTS analytics_output_outcomes_last_seen_idx
+      ON analytics_output_outcomes (last_seen_at);
+    CREATE TABLE IF NOT EXISTS analytics_output_outcome_gaps (
+      id TEXT PRIMARY KEY,
+      tenant_key TEXT NOT NULL,
+      owner_email TEXT NOT NULL,
+      org_id TEXT,
+      first_at TEXT NOT NULL,
+      last_at TEXT NOT NULL,
+      recorded_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS analytics_output_outcome_gaps_tenant_idx
+      ON analytics_output_outcome_gaps (tenant_key, last_at);
+    CREATE TABLE IF NOT EXISTS analytics_output_outcome_coverage (
+      tenant_key TEXT PRIMARY KEY,
+      owner_email TEXT NOT NULL,
+      org_id TEXT,
+      started_at TEXT NOT NULL
+    )`,
+      },
+    },
+    BIGQUERY_JOB_USAGE_MIGRATION,
+    {
+      version: 184,
+      name: "analytics-bigquery-usage-expiry-index",
+      sql: `CREATE INDEX IF NOT EXISTS analytics_bigquery_usage_started_idx
+        ON analytics_bigquery_usage (started_at, project_id, job_id)`,
+    },
+    {
+      version: 185,
+      name: "analytics-session-reports",
+      sql: `CREATE TABLE IF NOT EXISTS session_reports (
+      id TEXT PRIMARY KEY,
+      recording_id TEXT NOT NULL,
+      title TEXT NOT NULL,
+      summary TEXT NOT NULL DEFAULT '',
+      key_moments TEXT NOT NULL DEFAULT '[]',
+      repro_steps TEXT NOT NULL DEFAULT '[]',
+      error_issue_id TEXT,
+      build TEXT,
+      from_ms INTEGER,
+      created_at TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP),
+      updated_at TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP),
+      owner_email TEXT NOT NULL DEFAULT 'local@localhost',
+      org_id TEXT,
+      visibility TEXT NOT NULL DEFAULT 'private'
+    );
+    CREATE INDEX IF NOT EXISTS session_reports_recording_idx
+      ON session_reports (recording_id);
+    CREATE TABLE IF NOT EXISTS session_report_shares (
+      id TEXT PRIMARY KEY,
+      resource_id TEXT NOT NULL,
+      principal_type TEXT NOT NULL,
+      principal_id TEXT NOT NULL,
+      role TEXT NOT NULL DEFAULT 'viewer',
+      created_by TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT (CURRENT_TIMESTAMP),
+      notified_at TEXT
+    );
+    CREATE INDEX IF NOT EXISTS session_report_shares_resource_idx
+      ON session_report_shares (resource_id)`,
+    },
+    WRITE_RECEIPTS_MIGRATION,
+    BIGQUERY_AGENT_BUDGET_MIGRATION,
+    BIGQUERY_AGENT_CREDENTIAL_FINGERPRINT_MIGRATION,
+    CONTENT_SEARCH_QUERIES_MIGRATION,
+    BIGQUERY_AGENT_EXECUTION_JOB_IDENTITY_MIGRATION,
+    BIGQUERY_AGENT_EXECUTION_CANCEL_MIGRATION,
   ],
   { table: "analytics_migrations" },
 );
@@ -1842,31 +2013,39 @@ CREATE UNIQUE INDEX IF NOT EXISTS dashboard_views_default_per_dashboard_idx
  * swallowed so it can never fail boot.
  */
 export default async (nitroApp: any): Promise<void> => {
-  const isScheduledRollupRuntime =
+  const isScheduledSchemaRuntime =
     (
       globalThis as typeof globalThis & {
         __AGENT_NATIVE_ANALYTICS_ROLLUP_BACKFILL_SCHEDULED_RUNTIME__?: boolean;
+        __AGENT_NATIVE_CONTENT_METRICS_SCHEDULED_RUNTIME__?: boolean;
       }
-    ).__AGENT_NATIVE_ANALYTICS_ROLLUP_BACKFILL_SCHEDULED_RUNTIME__ === true;
-  if (isInBackgroundFunctionRuntime() && !isScheduledRollupRuntime) {
+    ).__AGENT_NATIVE_ANALYTICS_ROLLUP_BACKFILL_SCHEDULED_RUNTIME__ === true ||
+    (
+      globalThis as typeof globalThis & {
+        __AGENT_NATIVE_CONTENT_METRICS_SCHEDULED_RUNTIME__?: boolean;
+      }
+    ).__AGENT_NATIVE_CONTENT_METRICS_SCHEDULED_RUNTIME__ === true ||
+    globalThis.__AGENT_NATIVE_BIGQUERY_USAGE_RETENTION_SCHEDULED_RUNTIME__ ===
+      true;
+  if (isInBackgroundFunctionRuntime() && !isScheduledSchemaRuntime) {
     // Most durable workers execute signed internal routes against a schema
     // owned by the regular server. A second migration runner only adds a Neon
-    // pool probe to every worker cold start. The scheduled rollup worker is
-    // the exception because it can be the first post-deploy invocation.
+    // pool probe to every worker cold start. The scheduled collection workers are
+    // the exceptions because either can be the first post-deploy invocation.
     console.info(
       "[db] Skipping Analytics migrations in durable background runtime",
     );
     return;
   }
   const isProductionServerless = isProductionServerlessRuntime();
-  if (isProductionServerless && !isScheduledRollupRuntime) {
+  if (isProductionServerless && !isScheduledSchemaRuntime) {
     console.info(
       "[db] Skipping Analytics migrations in production serverless runtime",
     );
     return;
   }
   const runSchemaWork = async () => {
-    // guard:allow-boot-data-work — local servers and the scheduled rollup worker own schema setup
+    // guard:allow-boot-data-work — local servers and the scheduled collection workers own schema setup
     await runAnalyticsMigrations(nitroApp);
     try {
       const summary = await ensureAdditiveColumns({
@@ -1887,7 +2066,7 @@ export default async (nitroApp: any): Promise<void> => {
     }
   };
   if (isProductionServerless) {
-    // guard:allow-boot-data-work — the scheduled rollup may be the first post-deploy schema caller
+    // guard:allow-boot-data-work — the scheduled collection worker may be the first post-deploy schema caller
     await withMigrationRuntime(() =>
       withMigrationExecutionRuntime(runSchemaWork),
     );

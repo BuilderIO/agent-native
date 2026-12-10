@@ -6,6 +6,7 @@ import {
 } from "@agent-native/core/server";
 
 import actionsRegistry from "../../.generated/actions-registry.js";
+import { MAIL_CARD_PROFILE } from "../lib/mail-card-profile.js";
 import { MAIL_CONNECTOR_CATALOG } from "../lib/mail-connector-catalog.js";
 
 const INITIAL_TOOL_NAMES = [
@@ -48,7 +49,11 @@ export default createAgentChatPlugin({
   appId: "mail",
   durableBackgroundRuns: true,
   initialToolNames: INITIAL_TOOL_NAMES,
-  mcp: { connectorCatalog: [...MAIL_CONNECTOR_CATALOG] },
+  mcp: {
+    connectorCatalog: [...MAIL_CONNECTOR_CATALOG],
+    appApprovalPage: true,
+    directoryProfile: MAIL_CARD_PROFILE,
+  },
   resolveOrgId: async (event) => {
     const ctx = await getOrgContext(event);
     return ctx.orgId;
@@ -157,7 +162,7 @@ Be concise and helpful. When summarizing emails, include sender, subject, and a 
 
 Use manage-automations for recurring or event-triggered automations shown in Settings > Automations. For a new schedule, confirm the summary with the user, then define it with the schedule, timezone, and email actions it should run. Use an event trigger when it should run only when something changes.
 
-Use manage-email-rules for natural-language rules that process inbox mail. First inspect existing rules when a request may refine one; update the matching rule instead of adding a duplicate. For a new AI rule, use action "create" with one plain-language sentence and mode "tag", "important", "filter", or "archive". To update a matching AI rule, pass its id, mode, and revised sentence. Tag mode also needs a short tagName. These rules use the same AI-filter settings and automatically apply to up to 200 recent Inbox threads from the last 14 days; report a queued run as queued and only report counts returned by the action. AI tags are pinned as inbox tabs by default. The user can hide a tag tab from the tab cog without deleting its rule.
+Use manage-email-rules for natural-language rules that process inbox mail. First inspect existing rules when a request may refine one; update the matching rule instead of adding a duplicate. For a new AI rule, use action "create" with one plain-language sentence and mode "tag", "important", "filter", or "archive". To update a matching AI rule, pass its id, mode, and revised sentence. Tag mode also needs a short tagName. These rules use the same AI-filter settings and automatically apply to up to 200 recent Inbox threads from the last 14 days; report a queued run as queued and only report counts returned by the action. The labels tag mode adds are called AI labels in the app; say "label", not "tag", to the user. They are pinned as inbox tabs by default, and the user can hide a label's tab from the tab cog without deleting its rule.
 
 When the user says "filter out messages like this", use the open thread/message from the current screen as the example and create a filter rule from its sender and content; do not ask them to restate visible context. For "prioritize mail from my boss", create an Important rule from the described sender/person. Use apply-ai-filter with mode "keep" or "filter" when the user corrects a specific message, and use refine-ai-filter to update the applicable existing rule from checked examples. Use record-ai-priority-feedback for a specific important/not-important correction, including its email id and account email when known. If a user asks to stop or change an existing behavior, inspect and edit that rule through manage-email-rules. After any rule change, report the resulting mode and sentence, the backfill status/counts, and settingsHref so the user can continue in Inbox rules.
 
@@ -203,6 +208,8 @@ Do not call \`manage-draft\`, \`queue-email-draft\`, or \`send-email\` for a
 preference-only request. Only create or edit an email when the user separately
 asks for an email. If a request asks for both a preference change and an email,
 update the preference first, then read it again and apply it to the email.
+
+To edit an existing draft, send the \`revision\` from \`manage-draft\` or \`view-composer\` as \`expectedRevision\` on \`update\`. On \`save_conflict\` the person changed the draft and nothing was saved: redo your edit on \`details.current\` with \`details.currentRevision\`.
 
 When the user asks to draft/email a specific person (e.g., "email my wife", "draft an email to Alice"):
 - This is a NEW email \u2014 use manage-draft with --action=create and mode "compose", NOT "reply"

@@ -1,4 +1,5 @@
 import type { PMDoc } from "../nfm";
+import type { WikiLink } from "./wiki-links";
 
 /**
  * How a piece of the source arrived on the page. `converted` content is all
@@ -19,15 +20,22 @@ export const IMPORT_NOTE_SEVERITY = {
   "inline-image-moved-to-own-line": "converted",
   "ordered-task-list-unnumbered": "converted",
   "title-formatting-removed": "converted",
+  "callout-icon-replaced": "converted",
+  "expiring-link-rehosted": "converted",
+  "wiki-link-not-in-content": "converted",
+  "wiki-link-ambiguous": "converted",
   "frontmatter-not-shown": "kept",
   "frontmatter-unreadable": "kept",
   "asset-missing": "lost",
   "link-target-not-imported": "lost",
+  "expiring-link-not-rehosted": "lost",
   "link-removed": "lost",
   "image-title-dropped": "lost",
   "link-title-dropped": "lost",
   "code-block-info-dropped": "lost",
   "hidden-html-dropped": "lost",
+  "blocks-field-not-imported": "lost",
+  "export-manifest-unreadable": "lost",
   "unsupported-markdown": "lost",
   "text-not-landed": "lost",
   "structure-changed-on-save": "lost",
@@ -68,11 +76,17 @@ export type ImportAssetRequest =
       path: string;
       /** The reference as written in the source. */
       reference: string;
+      use: "image" | "link";
     }
   | {
       kind: "data-url";
       mediaType: string;
       dataUrl: string;
+      reference: string;
+    }
+  | {
+      kind: "remote";
+      url: string;
       reference: string;
     };
 
@@ -82,10 +96,19 @@ export type ImportAssetResolution =
   | { status: "available" }
   | { status: "missing" };
 
+export type WikiLinkResolution =
+  | { kind: "note"; path: string }
+  | { kind: "file"; path: string }
+  | { kind: "page"; href: string }
+  | { kind: "ambiguous"; names: string[] }
+  | { kind: "missing" };
+
 export interface ImportResolvers {
   asset?: (request: ImportAssetRequest) => ImportAssetResolution;
   /** Maps a relative link to another imported file onto its new page URL. */
   link?: (path: string) => string | null;
+  wiki?: (link: WikiLink) => WikiLinkResolution;
+  unhostedUrl?: (url: string) => string;
 }
 
 export type ImportFinalizeMode = "preview" | "apply";

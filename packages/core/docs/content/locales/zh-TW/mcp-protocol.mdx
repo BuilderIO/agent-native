@@ -173,7 +173,7 @@ Auto-mounted on every app. Speaks the standard MCP handshake (`initialize` → `
 
 </Endpoint>
 
-如果操作聲明 `mcpApp`，伺服器還會通告官方 MCP 應用擴充功能 (`io.modelcontextprotocol/ui`)，並支援應用資源的 `resources/list`、`resources/templates/list` 和 `resources/read`。渲染 MCP 應用程式的主機可以行內顯示 UI；不這樣做的主機仍然可以呼叫該工具並使用深層連結後備。產品 UI 應使用 `embedApp()`，因此行內表面是真正的 React 應用程式路由，或者呈現共用 React 元件（例如 Analytics 圖表）的集中路由，而不是單獨的普通 HTML 實現。伺服器發出標準 MCP 應用中繼資料和 ChatGPT 應用 SDK 相容性中繼資料，以便支援應用程式的主機可以找到相同的 `ui://` 資源。目前官方擴充功能矩陣包括 Claude、Claude Desktop、VS Code GitHub Copilot、Goose、Postman、MCPJam、ChatGPT、Cursor；主機支援因版本和計畫而異，因此請使用 [External Agents MCP Apps notes](/docs/external-agents#mcp-apps-compatibility) 來取得面向使用者的指導。
+如果操作聲明 `mcpApp`，伺服器還會通告官方 MCP 應用擴充功能 (`io.modelcontextprotocol/ui`)，並支援應用資源的 `resources/list`、`resources/templates/list` 和 `resources/read`。渲染 MCP 應用程式的主機可以行內顯示 UI；不這樣做的主機仍然可以呼叫該工具並使用深層連結後備。產品 UI 應使用 `embedApp()`，因此行內表面是真正的 React 應用程式路由，或者呈現共用 React 元件（例如 Analytics 圖表）的集中路由，而不是單獨的普通 HTML 實現。伺服器發出標準 MCP 應用中繼資料和 ChatGPT 應用 SDK 相容性中繼資料，以便支援應用程式的主機可以找到相同的 `ui://` 資源。有關支援渲染的主機和使用連結備援方案的用戶端，請參閱 [MCP Apps](/docs/mcp-apps#client-support)。
 
 ### MCP 應用嵌入橋 {#mcp-app-embed-bridge}
 
@@ -242,6 +242,11 @@ Auto-mounted on every app. Speaks the standard MCP handshake (`initialize` → `
 持久任務失敗。請以完全相同的傳回 `poll.arguments`（若存在則包括 `taskHandle`）重試
 `ask_app_status`；沒有控制代碼的舊版結果必須重用相同的 `app` 與 `taskId`。切勿為了復原而
 重新提交 `ask_app`，因為提交可能重複工作。永久性的驗證、找不到與通訊協定錯誤仍然是錯誤。
+
+`taskHandle` 在 `ask_app` 傳回後一小時到期。當 `ask_app_status` 以無效或已
+到期為由拒絕控制代碼時，請使用 `ask_app` 結果中的 `app` 與 `taskId`、不帶
+`taskHandle`，繼續輪詢同一個任務；錯誤訊息也會如此提示。沒有控制代碼時，狀態
+呼叫會透過探索機制重新尋找應用程式，因此只有在應用程式仍可被探索時才有效。
 
 ## 驗證 {#authentication}
 

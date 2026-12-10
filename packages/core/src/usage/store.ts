@@ -1,4 +1,5 @@
 import { getAppConfig } from "../app-config/index.js";
+import { commercialSurfacesHidden } from "../client/app-config.js";
 import { getDbExec } from "../db/client.js";
 import {
   ensureColumnExists,
@@ -71,12 +72,29 @@ export const UNKNOWN_USAGE_BILLING: UsageBillingMode = {
   source: "unknown",
 };
 
+/**
+ * The billing mode as this deployment presents it. Where commercial surfaces
+ * are hidden (`billing.commercialSurfaces: "hide"`), credit and mixed billing
+ * read as plain spend, so no surface downstream can render a credit unit.
+ */
+export function deploymentUsageBilling(
+  billing: UsageBillingMode,
+): UsageBillingMode {
+  if (
+    commercialSurfacesHidden() &&
+    (billing.unit === "builder-credits" || billing.unit === "mixed")
+  ) {
+    return USD_USAGE_BILLING;
+  }
+  return billing;
+}
+
 export function usageBillingForEngine(
   engineName: string | null | undefined,
 ): UsageBillingMode {
-  return engineName === "builder"
-    ? BUILDER_CREDIT_USAGE_BILLING
-    : USD_USAGE_BILLING;
+  return deploymentUsageBilling(
+    engineName === "builder" ? BUILDER_CREDIT_USAGE_BILLING : USD_USAGE_BILLING,
+  );
 }
 
 export function builderCreditsFromCostCents(cents: number): number {
@@ -90,6 +108,10 @@ export function builderCreditsFromCostCents(cents: number): number {
 }
 
 const PRICING: Array<{ match: RegExp; pricing: ModelPricing }> = [
+  {
+    match: /fable-5[.-]2/i,
+    pricing: { input: 800, output: 4000, cacheRead: 20, cacheWrite: 1000 },
+  },
   {
     match: /fable-5/i,
     pricing: { input: 1000, output: 5000, cacheRead: 100, cacheWrite: 1250 },
@@ -107,6 +129,22 @@ const PRICING: Array<{ match: RegExp; pricing: ModelPricing }> = [
     pricing: { input: 100, output: 500, cacheRead: 10, cacheWrite: 125 },
   },
   {
+    match: /gpt-6[.-]2-astra/i,
+    pricing: { input: 800, output: 4000, cacheRead: 40, cacheWrite: 1000 },
+  },
+  {
+    match: /gpt-6[.-][12]-sol/i,
+    pricing: { input: 200, output: 1000, cacheRead: 10, cacheWrite: 250 },
+  },
+  {
+    match: /gpt-6[.-]1-terra/i,
+    pricing: { input: 100, output: 500, cacheRead: 5, cacheWrite: 125 },
+  },
+  {
+    match: /gpt-6-luna/i,
+    pricing: { input: 10, output: 50, cacheRead: 1, cacheWrite: 12.5 },
+  },
+  {
     match: /gpt-5[.-]6-sol/i,
     pricing: { input: 400, output: 2000, cacheRead: 40, cacheWrite: 500 },
   },
@@ -121,6 +159,18 @@ const PRICING: Array<{ match: RegExp; pricing: ModelPricing }> = [
   {
     match: /gpt-5/i,
     pricing: { input: 125, output: 1000, cacheRead: 12.5, cacheWrite: 0 },
+  },
+  {
+    match: /gemini-4-(?:argon|carbon)/i,
+    pricing: { input: 400, output: 2000, cacheRead: 20, cacheWrite: 0 },
+  },
+  {
+    match: /gemini-4-neon/i,
+    pricing: { input: 300, output: 1500, cacheRead: 15, cacheWrite: 0 },
+  },
+  {
+    match: /gemini-4-hydrogen/i,
+    pricing: { input: 150, output: 750, cacheRead: 7.5, cacheWrite: 0 },
   },
   {
     match: /gemini-3[.-]1-pro/i,
@@ -394,15 +444,6 @@ export async function recordUsage(
   const resolvedRef = refId ?? "";
   const resolvedOrgId = orgId ?? getRequestOrgId() ?? null;
 
-  if (resolvedRef) {
-    await client.execute({
-      sql: `DELETE FROM token_usage
-        WHERE label = ? AND ref_id = ?
-          AND (org_id IS NULL OR org_id = ?)`,
-      args: [resolvedLabel, resolvedRef, resolvedOrgId],
-    });
-  }
-
   const resolvedCostSource =
     costSource ?? (costCentsX100 == null ? "estimated" : "reported");
   const costX100 =
@@ -417,34 +458,45 @@ export async function recordUsage(
           cacheWriteTokens,
         ));
   const id = Date.now() * 1000 + Math.floor(Math.random() * 1000);
+  const insertArgs = [
+    id,
+    ownerEmail,
+    inTok,
+    outTok,
+    cacheReadTokens,
+    cacheWriteTokens,
+    costX100,
+    builderCreditsUsed ?? null,
+    engineName ?? null,
+    resolvedCostSource,
+    modelName,
+    resolvedLabel,
+    resolvedApp,
+    resolvedRef,
+    resolvedOrgId,
+    runId ?? null,
+    threadId ?? null,
+    taskId ?? null,
+    integrationScopeId ?? null,
+    sourcePlatform ?? null,
+    sourceId ?? null,
+    Date.now(),
+  ];
+  const replaceRefSql = resolvedRef
+    ? `WITH prior_usage AS (
+        DELETE FROM token_usage
+        WHERE label = ? AND ref_id = ?
+          AND (org_id IS NULL OR org_id = ?)
+        RETURNING id
+      ) `
+    : "";
   await client.execute({
-    sql: `INSERT INTO token_usage
+    sql: `${replaceRefSql}INSERT INTO token_usage
       (id, owner_email, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, cost_cents_x100, builder_credits_used, engine_name, cost_source, model, label, app, ref_id, org_id, run_id, thread_id, task_id, integration_scope_id, source_platform, source_id, created_at)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    args: [
-      id,
-      ownerEmail,
-      inTok,
-      outTok,
-      cacheReadTokens,
-      cacheWriteTokens,
-      costX100,
-      builderCreditsUsed ?? null,
-      engineName ?? null,
-      resolvedCostSource,
-      modelName,
-      resolvedLabel,
-      resolvedApp,
-      resolvedRef,
-      resolvedOrgId,
-      runId ?? null,
-      threadId ?? null,
-      taskId ?? null,
-      integrationScopeId ?? null,
-      sourcePlatform ?? null,
-      sourceId ?? null,
-      Date.now(),
-    ],
+    args: resolvedRef
+      ? [resolvedLabel, resolvedRef, resolvedOrgId, ...insertArgs]
+      : insertArgs,
   });
 
   void import("./alerts-store.js")

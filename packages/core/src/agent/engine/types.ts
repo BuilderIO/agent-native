@@ -1,4 +1,5 @@
 import type { ReasoningEffort } from "../../shared/reasoning-effort.js";
+import type { UnknownWriteCause } from "../types.js";
 
 export class EngineError extends Error {
   readonly errorCode?: string;
@@ -45,11 +46,14 @@ export interface EngineTool {
     [key: string]: unknown;
   };
   providerOptions?: Record<string, unknown>;
+  eagerInputStreaming?: boolean;
+  deferLoading?: boolean;
 }
 
 export interface EngineTextPart {
   type: "text";
   text: string;
+  omitFromPersistedHistory?: true;
 }
 
 export interface EngineImagePart {
@@ -70,6 +74,9 @@ export interface EngineToolCallPart {
   id: string;
   name: string;
   input: unknown;
+  executionStepId?: string;
+  inputFingerprint?: string;
+  omitFromPersistedHistory?: true;
 }
 
 export interface EngineToolResultImagePart {
@@ -85,11 +92,17 @@ export interface EngineToolResultPart {
   toolName: string;
   toolInput: string;
   content: string;
+  executionStepId?: string;
+  inputFingerprint?: string;
   isError?: boolean;
   approvalPause?: boolean;
   approvalAskId?: string;
   outcome?: "unknown";
+  /** With `outcome`: what its event recorded left it unknown. */
+  unknownCause?: UnknownWriteCause;
   images?: EngineToolResultImagePart[];
+  toolReferences?: string[];
+  omitFromPersistedHistory?: true;
 }
 
 export interface EngineThinkingPart {
@@ -161,14 +174,17 @@ export type EngineEvent =
         | "tool_use"
         | "max_tokens"
         | "stop_sequence"
+        | "refusal"
         | "error";
       error?: string;
       errorCode?: string;
+      provider?: string;
       upgradeUrl?: string;
       statusCode?: number;
       providerRetryable?: boolean;
       requestId?: string;
       contextOverflow?: boolean;
+      attachmentRejection?: boolean;
       requestShape?: EngineRequestShape;
       retryAfterMs?: number;
     };
@@ -178,6 +194,10 @@ export interface EngineRequestShape {
   payloadBytes: number;
   toolCount: number;
   messageCount: number;
+  toolBytes?: number;
+  systemBytes?: number;
+  maxOutputTokens?: number;
+  reasoningEffort?: ReasoningEffort | null;
 }
 
 export interface EngineCapabilities {
@@ -188,15 +208,27 @@ export interface EngineCapabilities {
   parallelToolCalls: boolean;
 }
 
+export type ModelDispatchDecision<T> =
+  | { started: true; value: T }
+  | { started: false };
+
+/** Runs the synchronous request start while the caller's coordination lock is held. */
+export type BeforeModelDispatch = <T>(
+  dispatch: () => T,
+) => Promise<ModelDispatchDecision<T>>;
+
 export interface EngineStreamOptions {
   model: string;
   systemPrompt: string;
   messages: EngineMessage[];
   tools: EngineTool[];
   abortSignal: AbortSignal;
+  privateContent?: boolean;
   maxOutputTokens?: number;
   temperature?: number;
   reasoningEffort?: ReasoningEffort;
+  beforeModelDispatch?: BeforeModelDispatch;
+  onModelDispatchStarted?: () => void;
   providerOptions?: {
     anthropic?: {
       thinking?: { type: "enabled"; budgetTokens: number };
@@ -209,6 +241,20 @@ export interface EngineStreamOptions {
   };
 }
 
+export async function startModelDispatch<T>(
+  options: Pick<
+    EngineStreamOptions,
+    "beforeModelDispatch" | "onModelDispatchStarted"
+  >,
+  dispatch: () => T,
+): Promise<ModelDispatchDecision<T>> {
+  const result = options.beforeModelDispatch
+    ? await options.beforeModelDispatch(dispatch)
+    : { started: true as const, value: dispatch() };
+  if (result.started) options.onModelDispatchStarted?.();
+  return result;
+}
+
 export interface AgentEngine {
   readonly name: string;
   readonly label: string;
@@ -216,7 +262,9 @@ export interface AgentEngine {
   readonly supportedModels: readonly string[];
   readonly acceptsCustomModels?: boolean;
   readonly preserveCustomModels?: boolean;
+  readonly keepsUnlistedModels?: boolean;
   readonly capabilities: EngineCapabilities;
+  readonly supportsPrivateContent?: boolean;
 
   stream(opts: EngineStreamOptions): AsyncIterable<EngineEvent>;
 }

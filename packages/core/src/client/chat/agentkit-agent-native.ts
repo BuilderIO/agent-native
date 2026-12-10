@@ -1,19 +1,34 @@
-import { AgentKitRunSlotBusyError } from "@agent-native/agentkit/client";
+import {
+  readAgentKitGuidedAnswers,
+  type AgentKitUploadDriver,
+} from "@agent-native/agentkit";
+import {
+  AgentKitRunSlotBusyError,
+  createAgentThreadState,
+  reduceAgentEvent,
+} from "@agent-native/agentkit/client";
 import type {
+  AgentTransport,
   AgentAnnotation,
   AgentAnnotationSnapshot,
   AgentCapabilitiesDiscovery,
   AgentCapabilityDescriptor,
   AgentCapabilityId,
+  AgentActivity,
+  AgentConnectionRequest,
   AgentError,
   AgentEvent,
+  AgentInteraction,
   AgentMessage,
   AgentMessagePart,
   AgentObjectReference,
+  AgentParticipant,
   AgentRunSnapshot,
   AgentQueuedMessage,
+  AgentSubmissionPayload,
   AgentRequestContext,
   DiscoverCapabilitiesInput,
+  AgentTask,
   AgentToolCall,
   AgentThreadSnapshot,
   AgentWidgetSnapshot,
@@ -26,9 +41,14 @@ import {
   agentEventSequenceEnd,
   isAgentKitProtocolVersion,
   negotiateAgentKitProtocolVersion,
+  AgentProtocolValidationError,
+  parseAgentEvent,
   parseAgentQueuedMessage,
+  parseForkThreadInput,
+  parseNullableAgentQueuedSubmissionStatus,
   parseAgentRunOptions,
   parseAgentThreadSnapshot,
+  parseAgentToolCall,
   persistableFilePart,
 } from "@agent-native/agentkit/protocol";
 
@@ -41,20 +61,24 @@ import {
   RUN_NOT_STARTED_METADATA_KEY,
   retryContextFromRequest,
 } from "../../shared/agent-chat-run-not-started.js";
+import { AGENT_CHAT_THREAD_ABSENCE_HEADER } from "../../shared/agent-chat.js";
 import {
   assertNoInlineImageBytes,
   stripInlineBytes,
 } from "../../shared/inline-bytes.js";
+import { PRIVATE_SNAPSHOT_IDENTITY_FIELDS } from "../../shared/private-snapshot.js";
 import { toolInputFingerprint } from "../../shared/tool-inputs.js";
 import {
   agentEngineStatusUrlForChatApi,
   requireAgentEngineConfiguredForDispatch,
 } from "../agent-engine-readiness.js";
 import { agentNativePath } from "../api-path.js";
+import { flushClientAppStateBeforeAgentTurn } from "../application-state.js";
 import {
   CHAT_CAPABILITY_UNAVAILABLE_MESSAGE,
   CHAT_CAPABILITY_UNSUPPORTED_MESSAGE,
   CHAT_REQUEST_TOO_LARGE_MESSAGE,
+  formatChatErrorText,
 } from "../error-format.js";
 import { dispatchAgentChatRunning } from "../use-agent-chat-running-threads.js";
 import {
@@ -68,20 +92,45 @@ import {
   type AgentKitProtocolAdapter,
   type CreateAgentKitProtocolAdapterOptions,
 } from "./agentkit-protocol.js";
+import {
+  createAgentNativeUploadRuntime,
+  fileUploadUrlForChatApi,
+} from "./native-uploads.js";
 import { trackRunFeedback, trackRunOutcome } from "./run-outcome-telemetry.js";
 import { runOutcomeForCode } from "./run-outcome.js";
 import {
+  AGENT_CALL_APPROVAL_WIDGET_KIND,
   createAgentNativeChatRuntime,
   isAgentNativeChatRuntime,
+  type AgentCallApprovalWidgetData,
   type AgentChatRuntime,
   type CreateAgentNativeChatRuntimeOptions,
 } from "./runtime.js";
+import { trackTurnSubmitted } from "./turn-submitted-telemetry.js";
+
+const nativeUploadCleanups = new WeakMap<object, () => void>();
+
+export function getAgentNativeAgentKitUploadDriver(
+  transport: AgentTransport,
+): AgentKitUploadDriver | undefined {
+  return nativeUploadCleanups.has(transport) ? transport.upload : undefined;
+}
+
+export function clearAgentNativeAgentKitUploads(transport: object): void {
+  nativeUploadCleanups.get(transport)?.();
+}
 
 export interface CreateAgentNativeAgentKitTransportOptions extends CreateAgentNativeChatRuntimeOptions {
   /** Optional host runtime executed through AgentKit's protocol lifecycle. */
   readonly runtime?: AgentChatRuntime;
   /** Restrict durable thread and queue requests to the configured resource scope. */
   readonly isolateHistoryByScope?: boolean;
+  /**
+   * Client-side thread snapshot persistence. When false, the transport omits
+   * its optional persistThreadSnapshot operation, so the client performs no
+   * snapshot writes; server-side thread history is unaffected.
+   */
+  readonly persistThreadSnapshots?: boolean;
   readonly adapter?: Omit<CreateAgentKitProtocolAdapterOptions, "operations">;
   readonly operations?: CreateAgentKitProtocolAdapterOptions["operations"];
   readonly feedbackUrl?: string;
@@ -96,6 +145,7 @@ interface StoredThread {
   updatedAt?: unknown;
   threadData?: unknown;
   metadata?: unknown;
+  runLifecycles?: unknown;
 }
 
 interface ActiveRunStatus {
@@ -103,6 +153,7 @@ interface ActiveRunStatus {
   status?: unknown;
   runId?: unknown;
   awaitingRedispatch?: unknown;
+  hasInFlightWork?: unknown;
   terminalReason?: unknown;
   turnId?: unknown;
 }
@@ -115,10 +166,25 @@ interface SnapshotAnnotationConflict {
 
 const RUN_SLOT_POLL_INTERVAL_MS = 150;
 const RUN_SLOT_STABLE_POLLS = 2;
+const SAFE_BOUNDARY_POLL_INTERVAL_MS = 500;
+// Stop and send waits this long for the inbox to start an interrupted
+// message before leaving it as the next turn.
+const RECEIPT_SUBMISSION_WAIT_MS = 15_000;
+const RECEIPT_SUBMISSION_POLL_MS = 250;
+const RECEIPT_SUBMISSION_MAX_POLL_MS = 2_000;
 const MAX_READINESS_SOURCES = 128;
 const MAX_THREAD_SNAPSHOT_REQUEST_BYTES = 4 * 1024 * 1024;
 const MAX_THREAD_SNAPSHOT_RETRIES = 2;
 const MAX_THREAD_SNAPSHOT_ANNOTATION_REPLACEMENT_BYTES = 64 * 1024;
+// How many promotion attempts may see a receipt-managed row still "queued" before the client takes it over.
+// Module scope on purpose: the app can rebuild its transport between attempts, and an instance-scoped count
+// would restart every time and never reach the threshold.
+const RECEIPT_QUEUED_TAKEOVER_ATTEMPTS = 3;
+// A row the inbox has left queued for this long is taken over even when the attempts are spread across
+// rebuilt transports (the app can create a new one between promotions).
+const RECEIPT_QUEUED_TAKEOVER_MS = 4_000;
+const receiptQueuedWaits = new Map<string, number>();
+const receiptQueuedFirstSeen = new Map<string, number>();
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   return value && typeof value === "object" && !Array.isArray(value)
@@ -126,14 +192,40 @@ function asRecord(value: unknown): Record<string, unknown> | null {
     : null;
 }
 
+/**
+ * Stored reasoning, each part naming the tool calls that followed it: the
+ * merged reply keeps reasoning ahead of its text, and the saved run keeps no
+ * reasoning events, so this is the only record of where each part fell.
+ */
+function storedReasoningWithToolCalls(
+  storedParts: AgentMessagePart[],
+): Extract<AgentMessagePart, { type: "reasoning" }>[] {
+  const reasoning: Extract<AgentMessagePart, { type: "reasoning" }>[] = [];
+  for (const part of storedParts) {
+    if (part.type === "reasoning") {
+      reasoning.push({ ...part });
+      continue;
+    }
+    const data = part.type === "data" ? asRecord(part.data) : null;
+    const current = reasoning.at(-1);
+    if (
+      !current ||
+      data?.type !== "tool-call" ||
+      typeof data.toolCallId !== "string" ||
+      !data.toolCallId
+    ) {
+      continue;
+    }
+    current.toolCallIds = [...(current.toolCallIds ?? []), data.toolCallId];
+  }
+  return reasoning;
+}
+
 function mergeStoredReasoningParts(
   messageParts: AgentMessagePart[],
   storedParts: AgentMessagePart[],
 ): AgentMessagePart[] {
-  const storedReasoning = storedParts.filter(
-    (part): part is Extract<AgentMessagePart, { type: "reasoning" }> =>
-      part.type === "reasoning",
-  );
+  const storedReasoning = storedReasoningWithToolCalls(storedParts);
   if (storedReasoning.length === 0) return messageParts;
   const reasoningText = (parts: AgentMessagePart[]) =>
     parts
@@ -144,7 +236,25 @@ function mergeStoredReasoningParts(
       .map((part) => part.text)
       .join("");
   if (reasoningText(messageParts) === reasoningText(storedReasoning)) {
-    return messageParts;
+    const current = messageParts.filter(
+      (part): part is Extract<AgentMessagePart, { type: "reasoning" }> =>
+        part.type === "reasoning",
+    );
+    if (
+      current.length !== storedReasoning.length ||
+      current.some(
+        (part, index) => part.text !== storedReasoning[index]?.text,
+      ) ||
+      !storedReasoning.some((part) => part.toolCallIds?.length)
+    ) {
+      return messageParts;
+    }
+    let reasoningIndex = 0;
+    return messageParts.map((part) => {
+      if (part.type !== "reasoning") return part;
+      const toolCallIds = storedReasoning[reasoningIndex++]?.toolCallIds;
+      return toolCallIds ? { ...part, toolCallIds } : part;
+    });
   }
   const withoutReasoning = messageParts.filter(
     (part) => part.type !== "reasoning",
@@ -159,6 +269,105 @@ function mergeStoredReasoningParts(
     ...storedReasoning,
     ...withoutReasoning.slice(insertionIndex),
   ];
+}
+
+function mergeStoredAssistantTextParts(
+  messageParts: AgentMessagePart[],
+  storedParts: AgentMessagePart[],
+): AgentMessagePart[] {
+  const messageText = messageParts
+    .filter(
+      (part): part is Extract<AgentMessagePart, { type: "text" }> =>
+        part.type === "text",
+    )
+    .map((part) => part.text)
+    .join("");
+  const storedText = storedParts
+    .filter(
+      (part): part is Extract<AgentMessagePart, { type: "text" }> =>
+        part.type === "text",
+    )
+    .map((part) => part.text)
+    .join("");
+  if (
+    messageText &&
+    storedText.startsWith(messageText) &&
+    storedText.length > messageText.length
+  ) {
+    const snapshotPartByStoredIndex = new Map<number, AgentMessagePart>();
+    let nextSnapshotPartIndex = 0;
+    for (const [storedIndex, storedPart] of storedParts.entries()) {
+      const storedData =
+        storedPart.type === "data" ? asRecord(storedPart.data) : null;
+      const toolCallId = storedData?.toolCallId;
+      if (typeof toolCallId !== "string") continue;
+      const storedDataType = storedData?.type;
+      const snapshotIndex = messageParts.findIndex((part, index) => {
+        if (index < nextSnapshotPartIndex || part.type !== "data") return false;
+        const data = asRecord(part.data);
+        return data?.toolCallId === toolCallId && data?.type === storedDataType;
+      });
+      if (snapshotIndex < 0) continue;
+      snapshotPartByStoredIndex.set(storedIndex, messageParts[snapshotIndex]!);
+      nextSnapshotPartIndex = snapshotIndex + 1;
+    }
+
+    let storedTextOffset = 0;
+    const missingTextParts = storedParts.flatMap((part, index) => {
+      if (part.type !== "text") return [];
+      const visibleTextLength = Math.max(
+        0,
+        messageText.length - storedTextOffset,
+      );
+      storedTextOffset += part.text.length;
+      if (part.text.length <= visibleTextLength) return [];
+      return [
+        { index, part: { ...part, text: part.text.slice(visibleTextLength) } },
+      ];
+    });
+
+    for (const { index, part } of missingTextParts) {
+      const priorAnchor = [...snapshotPartByStoredIndex.entries()]
+        .filter(([storedIndex]) => storedIndex < index)
+        .at(-1)?.[1];
+      const nextAnchor = [...snapshotPartByStoredIndex.entries()].find(
+        ([storedIndex]) => storedIndex > index,
+      )?.[1];
+      const nextAnchorIndex = nextAnchor
+        ? messageParts.indexOf(nextAnchor)
+        : -1;
+      const priorAnchorIndex = priorAnchor
+        ? messageParts.indexOf(priorAnchor)
+        : -1;
+      let insertionIndex: number;
+      if (nextAnchorIndex >= 0) {
+        insertionIndex = nextAnchorIndex;
+      } else if (priorAnchorIndex >= 0) {
+        insertionIndex = priorAnchorIndex + 1;
+      } else {
+        let lastTextIndex = -1;
+        for (const [candidateIndex, candidate] of messageParts.entries()) {
+          if (candidate.type === "text") lastTextIndex = candidateIndex;
+        }
+        insertionIndex = lastTextIndex + 1;
+      }
+      const precedingPart = messageParts[insertionIndex - 1];
+      if (precedingPart?.type === "text") {
+        messageParts = messageParts.map((candidate, candidateIndex) =>
+          candidateIndex === insertionIndex - 1
+            ? { ...precedingPart, text: `${precedingPart.text}${part.text}` }
+            : candidate,
+        );
+      } else {
+        messageParts = [
+          ...messageParts.slice(0, insertionIndex),
+          part,
+          ...messageParts.slice(insertionIndex),
+        ];
+      }
+    }
+  }
+  return mergeStoredReasoningParts(messageParts, storedParts);
 }
 
 function latestSnapshotRunRecord(
@@ -260,6 +469,238 @@ function timestamp(value: unknown, fallback: string): string {
     return new Date(value).toISOString();
   }
   return fallback;
+}
+
+function strictTimestamp(value: unknown, field: string): string {
+  const milliseconds =
+    typeof value === "number"
+      ? value
+      : typeof value === "string"
+        ? Number(value)
+        : Number.NaN;
+  if (!Number.isFinite(milliseconds)) {
+    throw new TypeError(`Agent run lifecycle ${field} must be a timestamp.`);
+  }
+  const date = new Date(milliseconds);
+  if (Number.isNaN(date.getTime())) {
+    throw new TypeError(`Agent run lifecycle ${field} must be a timestamp.`);
+  }
+  return date.toISOString();
+}
+
+const GENERIC_RUN_FAILURE_MESSAGE = "The server reported that this run failed.";
+
+function runLifecycleStatus(
+  status: string,
+  terminalReason: string | null,
+  abortReason: string | null,
+): AgentRunSnapshot["status"] {
+  switch (status) {
+    case "running":
+      return "running";
+    case "completed":
+      return terminalReason && terminalReason !== "done"
+        ? "failed"
+        : "completed";
+    case "truncated":
+    case "errored":
+      return "failed";
+    case "aborted": {
+      const reason =
+        abortReason ??
+        (terminalReason?.startsWith("aborted:")
+          ? terminalReason.slice("aborted:".length)
+          : terminalReason) ??
+        "user";
+      return runOutcomeForCode(`aborted_${reason}`) === "stopped"
+        ? "cancelled"
+        : "failed";
+    }
+    default:
+      throw new TypeError(`Agent run lifecycle status is invalid: ${status}`);
+  }
+}
+
+function runLifecycleError(
+  status: AgentRunSnapshot["status"],
+  sqlStatus: string,
+  errorCode: string | null,
+  terminalReason: string | null,
+  abortReason: string | null,
+): AgentError | undefined {
+  if (status !== "failed") return undefined;
+  const normalizedTerminalReason = terminalReason?.startsWith("aborted:")
+    ? terminalReason.slice("aborted:".length)
+    : terminalReason;
+  const terminalCode = normalizedTerminalReason?.startsWith("error:")
+    ? normalizedTerminalReason.slice("error:".length)
+    : normalizedTerminalReason;
+  const normalizedAbortReason =
+    abortReason ??
+    (terminalReason?.startsWith("aborted:")
+      ? terminalReason.slice("aborted:".length)
+      : terminalReason);
+  const code =
+    errorCode ??
+    (sqlStatus === "aborted" ? normalizedAbortReason : undefined) ??
+    (terminalCode && terminalCode !== "done" ? terminalCode : undefined) ??
+    (sqlStatus === "truncated" ? "run_truncated" : "run_failed");
+  const truncated =
+    sqlStatus === "truncated" ||
+    (sqlStatus === "completed" &&
+      terminalReason !== null &&
+      terminalReason !== "done");
+  const interruptedAbort =
+    sqlStatus === "aborted" &&
+    runOutcomeForCode(`aborted_${normalizedAbortReason ?? "user"}`) ===
+      "interrupted";
+  const metadata = {
+    ...(terminalReason ? { terminalReason } : {}),
+    ...(abortReason ? { abortReason } : {}),
+  };
+  return {
+    code,
+    message:
+      code === "run_timeout"
+        ? "The run reached its time limit before completion was confirmed."
+        : truncated
+          ? "The server stopped the run before it confirmed completion."
+          : GENERIC_RUN_FAILURE_MESSAGE,
+    ...(truncated || interruptedAbort ? { retryable: true } : {}),
+    ...(Object.keys(metadata).length > 0 ? { metadata } : {}),
+  };
+}
+
+function mergeRunErrors(
+  row: AgentError | undefined,
+  live: AgentError | undefined,
+): AgentError | undefined {
+  if (!row || !live) return row;
+  const metadata = { ...row.metadata, ...live.metadata };
+  return {
+    ...row,
+    ...live,
+    code: row.code === "run_failed" ? live.code : row.code,
+    message:
+      live.message === GENERIC_RUN_FAILURE_MESSAGE ? row.message : live.message,
+    ...(Object.keys(metadata).length > 0 ? { metadata } : {}),
+  };
+}
+
+function projectRunLifecycles(
+  runs: AgentRunSnapshot[] | undefined,
+  value: unknown,
+  liveRun?: AgentRunSnapshot,
+): AgentRunSnapshot[] | undefined {
+  if (value === undefined) return runs;
+  const projection = asRecord(value);
+  if (
+    !projection ||
+    !Array.isArray(projection.queriedRunIds) ||
+    !Array.isArray(projection.runs)
+  ) {
+    throw new TypeError("Agent chat run lifecycle projection is invalid.");
+  }
+  const queriedRunIds = new Set<string>();
+  for (const runId of projection.queriedRunIds) {
+    if (typeof runId !== "string" || !runId) {
+      throw new TypeError(
+        "Agent chat queried run IDs must be non-empty strings.",
+      );
+    }
+    queriedRunIds.add(runId);
+  }
+  const summaries = new Map<
+    string,
+    {
+      status: string;
+      startedAt: unknown;
+      completedAt: unknown;
+      errorCode: string | null;
+      abortReason: string | null;
+      terminalReason: string | null;
+    }
+  >();
+  for (const rawSummary of projection.runs) {
+    const summary = asRecord(rawSummary);
+    if (
+      !summary ||
+      typeof summary.id !== "string" ||
+      !summary.id ||
+      typeof summary.status !== "string" ||
+      typeof summary.startedAt !== "number" ||
+      !Number.isFinite(summary.startedAt) ||
+      (summary.completedAt !== null &&
+        (typeof summary.completedAt !== "number" ||
+          !Number.isFinite(summary.completedAt))) ||
+      (summary.errorCode !== null && typeof summary.errorCode !== "string") ||
+      (summary.abortReason !== null &&
+        typeof summary.abortReason !== "string") ||
+      (summary.terminalReason !== null &&
+        typeof summary.terminalReason !== "string")
+    ) {
+      throw new TypeError("Agent chat run lifecycle summary is invalid.");
+    }
+    if (!queriedRunIds.has(summary.id) || summaries.has(summary.id)) {
+      throw new TypeError("Agent chat run lifecycle summary is unexpected.");
+    }
+    summaries.set(summary.id, {
+      status: summary.status,
+      startedAt: summary.startedAt,
+      completedAt: summary.completedAt,
+      errorCode: summary.errorCode,
+      abortReason: summary.abortReason,
+      terminalReason: summary.terminalReason,
+    });
+  }
+  if (runs === undefined) return runs;
+  return runs.map((run) => {
+    if (!queriedRunIds.has(run.id)) return run;
+    const summary = summaries.get(run.id);
+    if (!summary) return run;
+    // Protocol approval/input requests can outlive the Core turn row while
+    // retaining their own resumable event stream.
+    const status =
+      run.status === "awaiting_approval" || run.status === "awaiting_input"
+        ? run.status
+        : runLifecycleStatus(
+            summary.status,
+            summary.terminalReason,
+            summary.abortReason,
+          );
+    if (
+      liveRun?.id === run.id &&
+      ["completed", "failed", "cancelled"].includes(liveRun.status) &&
+      status !== liveRun.status
+    ) {
+      return run;
+    }
+    const error = mergeRunErrors(
+      runLifecycleError(
+        status,
+        summary.status,
+        summary.errorCode,
+        summary.terminalReason,
+        summary.abortReason,
+      ),
+      liveRun?.id === run.id ? liveRun.error : undefined,
+    );
+    const {
+      completedAt: _completedAt,
+      error: _error,
+      startedAt: _startedAt,
+      ...protocolFields
+    } = run;
+    return {
+      ...protocolFields,
+      status,
+      startedAt: strictTimestamp(summary.startedAt, "startedAt"),
+      ...(summary.completedAt !== null
+        ? { completedAt: strictTimestamp(summary.completedAt, "completedAt") }
+        : {}),
+      ...(error ? { error } : {}),
+    };
+  });
 }
 
 function messagePart(
@@ -478,6 +919,16 @@ function completedDurableRunIds(messages: AgentMessage[]): Set<string> {
   );
 }
 
+function isSettledReply(message: AgentMessage): boolean {
+  const custom = asRecord(asRecord(message.metadata)?.custom);
+  return (
+    message.status === undefined ||
+    message.status === "complete" ||
+    custom?.userStopped === true ||
+    asRecord(custom?.runError) !== null
+  );
+}
+
 function userStoppedDurableRunIds(messages: AgentMessage[]): Set<string> {
   return new Set(
     messages.flatMap((message) => {
@@ -526,6 +977,26 @@ function durableRunFailures(messages: AgentMessage[]): Map<string, AgentError> {
       ];
     }),
   );
+}
+
+function removeRenderedRunError(
+  message: AgentMessage,
+  failedRuns: ReadonlyMap<string, AgentError>,
+): AgentMessage {
+  const runId = asRecord(message.metadata)?.runId;
+  if (message.role !== "assistant" || typeof runId !== "string") return message;
+  const error = failedRuns.get(runId);
+  const last = message.parts.at(-1);
+  if (!error || last?.type !== "text") return message;
+
+  const formatted = formatChatErrorText(error.message, undefined, error.code);
+  if (last.text !== formatted && !last.text.endsWith(`\n\n${formatted}`)) {
+    return message;
+  }
+  const partialReply = last.text.slice(0, -formatted.length).trimEnd();
+  const parts = message.parts.slice(0, -1);
+  if (partialReply) parts.push({ ...last, text: partialReply });
+  return { ...message, parts };
 }
 
 /** The turn each durable prompt started, keyed by the run it was submitted to. */
@@ -626,6 +1097,7 @@ function orderMessagesByDurableSequence(
   durableMessages: AgentMessage[],
   durableIndexById: Map<string, number>,
   durableIdBySnapshotId: Map<string, string>,
+  durableIdBeforeSnapshotId: Map<string, string>,
 ): AgentMessage[] {
   const messageByDurableId = new Map(
     missingMessages.map((message) => [message.id, message]),
@@ -674,8 +1146,19 @@ function orderMessagesByDurableSequence(
     const message = snapshotMessages[index]!;
     if (durableIndexBySnapshotId.has(message.id)) continue;
 
-    let insertionIndex: number | undefined;
-    for (let next = index + 1; next < snapshotMessages.length; next += 1) {
+    const precedingDurableId = durableIdBeforeSnapshotId.get(message.id);
+    const precedingDurableIndex = precedingDurableId
+      ? durableIndexById.get(precedingDurableId)
+      : undefined;
+    let insertionIndex =
+      precedingDurableIndex === undefined
+        ? undefined
+        : precedingDurableIndex + 1;
+    for (
+      let next = index + 1;
+      insertionIndex === undefined && next < snapshotMessages.length;
+      next += 1
+    ) {
       const durableIndex = durableIndexBySnapshotId.get(
         snapshotMessages[next]!.id,
       );
@@ -927,6 +1410,41 @@ function reconcileDurableMessages(
     candidates.push(message);
     snapshotAssistantsByRun.set(runId, candidates);
   }
+  const continuedSnapshotIds = new Set<string>();
+  const durableIdBeforeSnapshotId = new Map<string, string>();
+  for (const message of messages) {
+    if (message.role !== "assistant") continue;
+    const writerRunIds = [...assistantIdsByRun].flatMap(([runId, ids]) =>
+      ids.size === 1 && ids.has(message.id) ? [runId] : [],
+    );
+    const finisherRunIds = writerRunIds.filter(
+      (runId) =>
+        completedAssistantIdsByRun.get(runId)?.has(message.id) &&
+        runs?.some((run) => run.id === runId && run.status === "completed"),
+    );
+    const pausedReplies = writerRunIds.flatMap((runId) => {
+      const reply = durableByRun.get(runId);
+      return !finisherRunIds.includes(runId) &&
+        reply?.role === "assistant" &&
+        reply.status === "complete" &&
+        durableRunIds(reply).length === 1 &&
+        !representedDurableAssistantIds.has(reply.id)
+        ? [reply]
+        : [];
+    });
+    const pausedReply = pausedReplies.at(0);
+    if (
+      finisherRunIds.length === 0 ||
+      pausedReplies.length !== 1 ||
+      !pausedReply
+    ) {
+      continue;
+    }
+    continuedSnapshotIds.add(message.id);
+    if (!textOf(message.parts).startsWith(textOf(pausedReply.parts))) {
+      durableIdBeforeSnapshotId.set(message.id, pausedReply.id);
+    }
+  }
   for (const [runId, candidates] of snapshotAssistantsByRun) {
     const durableReply = durableByRun.get(runId);
     const snapshotReply = candidates[0];
@@ -954,14 +1472,11 @@ function reconcileDurableMessages(
       snapshotReply.id !== durableReply.id &&
       eventMessageIds?.size === 1 &&
       eventMessageIds.has(snapshotReply.id) &&
-      snapshotReply.parts.length > 0 &&
-      snapshotReply.parts.every((part) => part.type === "text") &&
-      durableReply.parts.length > 0 &&
-      durableReply.parts.every((part) => part.type === "text") &&
       snapshotText.length > 0 &&
       durableText.length > 0 &&
       snapshotText !== durableText &&
-      !representedDurableAssistantIds.has(durableReply.id)
+      !representedDurableAssistantIds.has(durableReply.id) &&
+      !continuedSnapshotIds.has(snapshotReply.id)
     ) {
       supersededSnapshotMessageIds.add(snapshotReply.id);
     }
@@ -1126,6 +1641,27 @@ function reconcileDurableMessages(
     missingMessages.push(message);
     representedAssistantIds.add(message.id);
   }
+  // A restored reply takes the id its run's events name. Under the saved id,
+  // nothing ties the run's work, timing or later deltas to the reply.
+  const eventIdByRestoredId = new Map<string, string>();
+  const shownIds = new Set(deduplicatedMessages.map((message) => message.id));
+  for (const message of missingMessages) {
+    const runId = asRecord(message.metadata)?.runId;
+    if (
+      message.role !== "assistant" ||
+      typeof runId !== "string" ||
+      durableByRun.get(runId) !== message
+    ) {
+      continue;
+    }
+    const eventIds = assistantIdsByRun.get(runId);
+    const eventId = eventIds?.size === 1 ? [...eventIds][0] : undefined;
+    if (!eventId || shownIds.has(eventId) || durableById.has(eventId)) {
+      continue;
+    }
+    eventIdByRestoredId.set(message.id, eventId);
+    shownIds.add(eventId);
+  }
 
   const durableIdBySnapshotId = new Map<string, string>();
   for (const [snapshotId, stored] of storedUserBySnapshotId) {
@@ -1144,6 +1680,7 @@ function reconcileDurableMessages(
     durable,
     durableIndexById,
     durableIdBySnapshotId,
+    durableIdBeforeSnapshotId,
   );
   const reconciledMessages = projectedMessages.map((message) => {
     if (message.role === "user") {
@@ -1157,12 +1694,21 @@ function reconcileDurableMessages(
       return withRefusedTurnMetadata(reconciled, stored);
     }
     if (message.role !== "assistant") return message;
+    const pausedReplyId = durableIdBeforeSnapshotId.get(message.id);
+    const messageRunId = snapshotRunId(message);
+    if (
+      pausedReplyId &&
+      messageRunId &&
+      durableByRun.get(messageRunId)?.id === pausedReplyId
+    ) {
+      return message;
+    }
     const representedRootId = rootMessageIdsBySnapshotMessageId.get(message.id);
     const representedRoot = representedRootId
       ? durableById.get(representedRootId)
       : undefined;
     if (representedRoot?.role === "assistant") {
-      const parts = mergeStoredReasoningParts(
+      const parts = mergeStoredAssistantTextParts(
         message.parts,
         representedRoot.parts,
       );
@@ -1310,12 +1856,16 @@ function reconcileDurableMessages(
     }
     return { ...reconciled, parts };
   });
-  return reconciledMessages;
+  return reconciledMessages.map((message) => {
+    const eventId = eventIdByRestoredId.get(message.id);
+    return eventId ? { ...message, id: eventId } : message;
+  });
 }
 
 function messageStatus(value: unknown): AgentMessage["status"] | undefined {
   const status = asRecord(value)?.type ?? value;
   if (status === "incomplete") return "error";
+  if (status === "running") return "streaming";
   return status === "streaming" || status === "complete" || status === "error"
     ? status
     : undefined;
@@ -1359,6 +1909,16 @@ function storedQueue(
             createdAt: timestamp(queued.createdAt, fallbackCreatedAt),
             requestAttachments: queued.requestAttachments,
           }).requestAttachments;
+    const references =
+      queued.references === undefined
+        ? undefined
+        : parseAgentQueuedMessage({
+            id: queued.id,
+            threadId,
+            text: queued.text,
+            createdAt: timestamp(queued.createdAt, fallbackCreatedAt),
+            references: queued.references,
+          }).references;
     return {
       id: queued.id,
       threadId,
@@ -1366,8 +1926,15 @@ function storedQueue(
       createdAt: timestamp(queued.createdAt, fallbackCreatedAt),
       ...(attachments?.length ? { attachments } : {}),
       ...(requestAttachments?.length ? { requestAttachments } : {}),
+      ...(references?.length ? { references } : {}),
       ...(asRecord(queued.metadata)
         ? { metadata: asRecord(queued.metadata)! }
+        : {}),
+      ...(queued.interruptActiveRun === true
+        ? { interruptActiveRun: true }
+        : {}),
+      ...(queued.delivery === "steering" || queued.delivery === "after_reply"
+        ? { delivery: queued.delivery }
         : {}),
       ...(queued.options === undefined
         ? {}
@@ -1456,6 +2023,164 @@ function persistedAnnotation(annotation: AgentAnnotation): AgentAnnotation {
     ...(annotation.url ? { url: annotation.url } : {}),
     ...(annotation.start !== undefined ? { start: annotation.start } : {}),
     ...(annotation.end !== undefined ? { end: annotation.end } : {}),
+  };
+}
+
+function persistedConnectionRequest(
+  request: AgentConnectionRequest,
+): AgentConnectionRequest {
+  return {
+    id: request.id,
+    provider: request.provider,
+    reason: request.reason,
+    status: request.status,
+    ...(request.appId ? { appId: request.appId } : {}),
+    ...(request.detail ? { detail: request.detail } : {}),
+    ...(request.source
+      ? {
+          source: {
+            id: request.source.id,
+            ...(request.source.kind ? { kind: request.source.kind } : {}),
+            ...(request.source.label ? { label: request.source.label } : {}),
+            ...(request.source.uri ? { uri: request.source.uri } : {}),
+          },
+        }
+      : {}),
+    ...(request.createdAt ? { createdAt: request.createdAt } : {}),
+    ...(request.updatedAt ? { updatedAt: request.updatedAt } : {}),
+  };
+}
+
+const MAX_PERSISTED_DELEGATION_TEXT_CHARS = 2_048;
+const MAX_PERSISTED_DELEGATION_METADATA_CHARS = 256;
+
+function persistedDelegationText(text: string | undefined): string | undefined {
+  return text ? text.slice(0, MAX_PERSISTED_DELEGATION_TEXT_CHARS) : undefined;
+}
+
+function persistedScalarMetadata(
+  metadata: Record<string, unknown> | undefined,
+): { metadata: Record<string, string | number | boolean> } | undefined {
+  if (!metadata) return undefined;
+  const scalars = Object.fromEntries(
+    Object.entries(metadata).filter(
+      ([, value]) =>
+        typeof value === "boolean" ||
+        (typeof value === "number" && Number.isFinite(value)) ||
+        (typeof value === "string" &&
+          value.length <= MAX_PERSISTED_DELEGATION_METADATA_CHARS),
+    ),
+  ) as Record<string, string | number | boolean>;
+  return Object.keys(scalars).length > 0 ? { metadata: scalars } : undefined;
+}
+
+function persistedReference(
+  reference: AgentObjectReference,
+): AgentObjectReference {
+  return {
+    id: reference.id,
+    kind: reference.kind,
+    label: reference.label,
+    ...(reference.uri ? { uri: reference.uri } : {}),
+  };
+}
+
+/** Readable steps and reply only, never the delegated agent's raw snapshot. */
+function persistedSummary(
+  summary: AgentMessagePart[] | undefined,
+): AgentMessagePart[] | undefined {
+  const parts = (summary ?? []).flatMap((part): AgentMessagePart[] =>
+    part.type === "text"
+      ? [
+          {
+            type: "text",
+            text: part.text.slice(0, MAX_PERSISTED_DELEGATION_TEXT_CHARS),
+            ...(part.format ? { format: part.format } : {}),
+          },
+        ]
+      : [],
+  );
+  return parts.length > 0 ? parts : undefined;
+}
+
+function persistedParticipant(agent: AgentParticipant): AgentParticipant {
+  const description = persistedDelegationText(agent.description);
+  return {
+    id: agent.id,
+    name: agent.name,
+    status: agent.status,
+    ...(agent.kind ? { kind: agent.kind } : {}),
+    ...(agent.parentAgentId ? { parentAgentId: agent.parentAgentId } : {}),
+    ...(agent.activeTaskId ? { activeTaskId: agent.activeTaskId } : {}),
+    ...(description ? { description } : {}),
+    ...(agent.origin ? { origin: persistedReference(agent.origin) } : {}),
+    ...(agent.startedAt ? { startedAt: agent.startedAt } : {}),
+    ...(agent.updatedAt ? { updatedAt: agent.updatedAt } : {}),
+    ...(agent.completedAt ? { completedAt: agent.completedAt } : {}),
+    ...persistedScalarMetadata(agent.metadata),
+  };
+}
+
+function persistedInteraction(interaction: AgentInteraction): AgentInteraction {
+  const detail = persistedDelegationText(interaction.detail);
+  return {
+    id: interaction.id,
+    kind: interaction.kind,
+    agentId: interaction.agentId,
+    ...(interaction.targetAgentId
+      ? { targetAgentId: interaction.targetAgentId }
+      : {}),
+    ...(interaction.label ? { label: interaction.label } : {}),
+    ...(detail ? { detail } : {}),
+    ...(interaction.scope ? { scope: interaction.scope } : {}),
+    ...(interaction.object
+      ? { object: persistedReference(interaction.object) }
+      : {}),
+    ...(interaction.source
+      ? { source: persistedReference(interaction.source) }
+      : {}),
+    ...(interaction.occurredAt ? { occurredAt: interaction.occurredAt } : {}),
+    ...persistedScalarMetadata(interaction.metadata),
+  };
+}
+
+function persistedDelegatedActivityFields(
+  activity: AgentActivity,
+): Partial<AgentActivity> {
+  if (!activity.agentId) return {};
+  const detail = persistedDelegationText(activity.detail);
+  const summary = persistedSummary(activity.summary);
+  return {
+    agentId: activity.agentId,
+    ...(detail ? { detail } : {}),
+    ...(activity.scope ? { scope: activity.scope } : {}),
+    ...(activity.object ? { object: persistedReference(activity.object) } : {}),
+    ...(activity.source ? { source: persistedReference(activity.source) } : {}),
+    ...(summary ? { summary } : {}),
+    ...persistedScalarMetadata(activity.metadata),
+  };
+}
+
+function persistedTask(task: AgentTask): AgentTask {
+  const detail = persistedDelegationText(task.detail);
+  const summary = persistedSummary(task.summary);
+  return {
+    id: task.id,
+    title: task.title,
+    status: task.status,
+    ...(task.kind ? { kind: task.kind } : {}),
+    ...(task.parentTaskId ? { parentTaskId: task.parentTaskId } : {}),
+    ...(task.assignedAgentId ? { assignedAgentId: task.assignedAgentId } : {}),
+    ...(task.runId ? { runId: task.runId } : {}),
+    ...(detail ? { detail } : {}),
+    ...(task.progress ? { progress: task.progress } : {}),
+    ...(task.object ? { object: persistedReference(task.object) } : {}),
+    ...(task.source ? { source: persistedReference(task.source) } : {}),
+    ...(summary ? { summary } : {}),
+    ...(task.createdAt ? { createdAt: task.createdAt } : {}),
+    ...(task.updatedAt ? { updatedAt: task.updatedAt } : {}),
+    ...(task.completedAt ? { completedAt: task.completedAt } : {}),
+    ...persistedScalarMetadata(task.metadata),
   };
 }
 
@@ -1560,6 +2285,52 @@ function persistedRetryRequestAttachments(value: unknown): Array<{
       },
     ];
   });
+}
+
+function restoredHistoryEvent(value: unknown, path: string): unknown {
+  const event = asRecord(value);
+  if (event?.omitFromPersistedHistory !== true) return value;
+  try {
+    return parseAgentEvent(value, path);
+  } catch (error) {
+    if (
+      !(error instanceof AgentProtocolValidationError) ||
+      !Object.keys(event).every(
+        (key) =>
+          PRIVATE_SNAPSHOT_IDENTITY_FIELDS.has(key) || key === "metadata",
+      )
+    )
+      throw error;
+    const field = error.path.startsWith(path + ".")
+      ? error.path.slice(path.length + 1)
+      : "";
+    const missingPayload =
+      /^[a-zA-Z]+$/.test(field) &&
+      !PRIVATE_SNAPSHOT_IDENTITY_FIELDS.has(field) &&
+      !Object.hasOwn(event, field);
+    const missingToolDelta =
+      error.path === path &&
+      event.type === "tool.delta" &&
+      !Object.hasOwn(event, "inputTextDelta") &&
+      !Object.hasOwn(event, "outputTextDelta");
+    if (!missingPayload && !missingToolDelta) throw error;
+    if (field === "text") parseAgentEvent({ ...event, text: "" }, path);
+    return parseAgentEvent(
+      {
+        id: event.id,
+        threadId: event.threadId,
+        runId: event.runId,
+        sequence: event.sequence,
+        occurredAt: event.occurredAt,
+        ...(Object.hasOwn(event, "metadata")
+          ? { metadata: event.metadata }
+          : {}),
+        type: "x-agent-native.persisted-event-omission",
+        payload: { sourceType: event.type },
+      },
+      path,
+    );
+  }
 }
 
 const MAX_PERSISTED_EVENT_OMISSION_RANGE = 256;
@@ -1683,6 +2454,73 @@ function persistedHistoryEvents(events: AgentEvent[] = []): AgentEvent[] {
           ...(activity.completedAt
             ? { completedAt: activity.completedAt }
             : {}),
+          ...persistedDelegatedActivityFields(activity),
+        },
+      });
+      lastOmissionByRun.delete(event.runId);
+      continue;
+    }
+    // Without these, a reloaded chat loses its delegated agents' steps.
+    if (
+      event.type === "agent.registered" ||
+      event.type === "agent.updated" ||
+      event.type === "agent.unregistered"
+    ) {
+      persisted.push({
+        ...base(),
+        type: event.type,
+        agent: persistedParticipant(event.agent),
+      });
+      lastOmissionByRun.delete(event.runId);
+      continue;
+    }
+    if (event.type === "agent.interaction") {
+      persisted.push({
+        ...base(),
+        type: event.type,
+        interaction: persistedInteraction(event.interaction),
+      });
+      lastOmissionByRun.delete(event.runId);
+      continue;
+    }
+    if (
+      event.type === "task.created" ||
+      event.type === "task.updated" ||
+      event.type === "task.completed"
+    ) {
+      persisted.push({
+        ...base(),
+        type: event.type,
+        task: persistedTask(event.task),
+      });
+      lastOmissionByRun.delete(event.runId);
+      continue;
+    }
+    if (
+      event.type === "connection.requested" ||
+      event.type === "connection.updated"
+    ) {
+      persisted.push({
+        ...base(),
+        type: event.type,
+        request: persistedConnectionRequest(event.request),
+      });
+      lastOmissionByRun.delete(event.runId);
+      continue;
+    }
+    // A message the user sent into a running turn is where the run's work
+    // before it ends; without it a reload folds that work into the next reply.
+    if (event.type === "message.created" && event.message.role === "user") {
+      persisted.push({
+        ...base(),
+        type: event.type,
+        message: {
+          id: event.message.id,
+          role: event.message.role,
+          parts: event.message.parts.filter((part) => part.type === "text"),
+          ...(event.message.createdAt
+            ? { createdAt: event.message.createdAt }
+            : {}),
         },
       });
       lastOmissionByRun.delete(event.runId);
@@ -1795,7 +2633,7 @@ function persistedMessages(messages: AgentMessage[]): AgentMessage[] {
     }),
     ...(message.createdAt ? { createdAt: message.createdAt } : {}),
     ...(message.status ? { status: message.status } : {}),
-    ...persistedMessageMetadata(message.metadata),
+    ...persistedMessageMetadata(message),
   }));
 }
 
@@ -1806,12 +2644,18 @@ function queuedMessageFileParts(
   const seenUrls = new Set(
     files.flatMap((part) => (part.url ? [part.url] : [])),
   );
+  const unmatchedStored = [...files];
   for (const attachment of queued.requestAttachments ?? []) {
     const url =
       persistedFileUrl(attachment.referenceUrl) ??
       persistedFileUrl(attachment.url);
     if (url) {
-      if (!seenUrls.has(url)) {
+      if (seenUrls.has(url)) {
+        const storedIndex = unmatchedStored.findIndex(
+          (part) => part.url === url,
+        );
+        if (storedIndex >= 0) unmatchedStored.splice(storedIndex, 1);
+      } else {
         files.push({
           type: "file",
           name: attachment.name,
@@ -1824,14 +2668,16 @@ function queuedMessageFileParts(
       }
       continue;
     }
-    if (
-      attachment.data &&
-      !files.some(
-        (part) =>
-          part.name === attachment.name &&
-          part.mediaType === attachment.contentType,
-      )
-    ) {
+    if (!attachment.data) continue;
+    const matchIndex = unmatchedStored.findIndex(
+      (part) =>
+        !part.url &&
+        part.name === attachment.name &&
+        part.mediaType === attachment.contentType,
+    );
+    if (matchIndex >= 0) {
+      unmatchedStored.splice(matchIndex, 1);
+    } else {
       files.push({
         type: "file",
         name: attachment.name,
@@ -1845,7 +2691,7 @@ function queuedMessageFileParts(
   return files;
 }
 
-function withQueuedMessageHistory(
+export function withQueuedMessageHistory(
   messages: AgentMessage[],
   queued: AgentQueuedMessage,
 ): AgentMessage[] {
@@ -1854,14 +2700,23 @@ function withQueuedMessageHistory(
   if (!parts.some((part) => part.type === "text")) {
     parts.unshift({ type: "text", text: queued.text });
   }
+  const unmatchedFiles = parts.filter(
+    (part): part is Extract<AgentMessagePart, { type: "file" }> =>
+      part.type === "file",
+  );
   for (const file of queuedMessageFileParts(queued)) {
-    const alreadyPresent = parts.some(
-      (part) =>
-        part.type === "file" &&
-        (part.url === file.url ||
-          (part.name === file.name && part.mediaType === file.mediaType)),
+    const matchIndex = unmatchedFiles.findIndex((part) =>
+      file.url
+        ? part.url === file.url
+        : !part.url &&
+          part.name === file.name &&
+          part.mediaType === file.mediaType,
     );
-    if (!alreadyPresent) parts.push(file);
+    if (matchIndex >= 0) {
+      unmatchedFiles.splice(matchIndex, 1);
+    } else {
+      parts.push(file);
+    }
   }
   const message: AgentMessage = existing
     ? { ...existing, role: "user", parts }
@@ -1878,13 +2733,14 @@ function withQueuedMessageHistory(
     : [...messages, message];
 }
 
-/**
- * Keep only fields needed to resume a failed or continued request after reload.
- */
 function persistedMessageMetadata(
-  value: unknown,
+  message: AgentMessage,
 ): { metadata: Record<string, unknown> } | Record<string, never> {
-  const metadata = asRecord(value);
+  const metadata = asRecord(message.metadata);
+  const guidedQuestionAnswers =
+    message.role === "user"
+      ? readAgentKitGuidedAnswers(metadata?.guidedQuestionAnswers)
+      : undefined;
   const custom = asRecord(metadata?.custom);
   const answeredRunId = custom?.agentNativeRecoveryOfRunId;
   const refused = custom?.[RUN_NOT_STARTED_METADATA_KEY] === true;
@@ -1943,6 +2799,7 @@ function persistedMessageMetadata(
       : undefined;
   const kept = {
     ...(refused ? refusedTurnRetryContext(metadata) : {}),
+    ...(guidedQuestionAnswers ? { guidedQuestionAnswers } : {}),
     ...(metadata?.hideUserMessage === true ? { hideUserMessage: true } : {}),
     ...(model ? { model } : {}),
     ...(engine ? { engine } : {}),
@@ -2009,13 +2866,45 @@ function mergeStoredAndIncomingWidgets(
   return [...widgets.values()];
 }
 
+function persistedAgentCallApproval(
+  data: Record<string, unknown> | null,
+): AgentCallApprovalWidgetData | undefined {
+  const agent = data?.agent;
+  const id = data?.id;
+  const tool = data?.tool;
+  const url = data?.url;
+  const taskId = data?.taskId;
+  const callId = data?.callId;
+  return typeof agent === "string" &&
+    typeof id === "string" &&
+    typeof tool === "string" &&
+    typeof url === "string" &&
+    typeof taskId === "string" &&
+    typeof callId === "string"
+    ? { agent, id, tool, url, taskId, callId }
+    : undefined;
+}
+
 function persistedActionWidgets(
   widgets: AgentWidgetSnapshot[] = [],
   messageIds: ReadonlySet<string>,
 ): AgentWidgetSnapshot[] {
-  return widgets.flatMap(({ messageId, widget }) => {
+  return widgets.flatMap(({ messageId, widget }): AgentWidgetSnapshot[] => {
     if (!messageIds.has(messageId)) return [];
     const data = asRecord(widget.data);
+    // A peer's approval card has no tool call; it keeps the page to open and
+    // the paused task to continue, so it still shows after a reload.
+    if (widget.kind === AGENT_CALL_APPROVAL_WIDGET_KIND) {
+      const approval = persistedAgentCallApproval(data);
+      return approval
+        ? [
+            {
+              messageId,
+              widget: { id: widget.id, kind: widget.kind, data: approval },
+            },
+          ]
+        : [];
+    }
     if (
       typeof data?.toolCallId !== "string" ||
       typeof data.toolName !== "string"
@@ -2280,20 +3169,37 @@ async function responseError(response: Response): Promise<Error> {
   const explicitRetryable =
     data?.retryable ?? payload?.retryable ?? nestedError?.retryable;
   const activeRunId =
-    (typeof data?.activeRunId === "string" && data.activeRunId) ||
-    (typeof payload?.activeRunId === "string" && payload.activeRunId) ||
-    (typeof nestedError?.activeRunId === "string" && nestedError.activeRunId);
+    (typeof data?.activeRunId === "string" ? data.activeRunId : undefined) ||
+    (typeof payload?.activeRunId === "string"
+      ? payload.activeRunId
+      : undefined) ||
+    (typeof nestedError?.activeRunId === "string"
+      ? nestedError.activeRunId
+      : undefined);
+  const submittedRunId =
+    (typeof data?.submittedRunId === "string"
+      ? data.submittedRunId
+      : undefined) ||
+    (typeof payload?.submittedRunId === "string"
+      ? payload.submittedRunId
+      : undefined) ||
+    (typeof nestedError?.submittedRunId === "string"
+      ? nestedError.submittedRunId
+      : undefined);
   const code =
     (typeof data?.code === "string" && data.code) ||
     (typeof payload?.code === "string" && payload.code) ||
     (typeof payload?.errorCode === "string" && payload.errorCode) ||
     (typeof nestedError?.code === "string" && nestedError.code) ||
-    (response.status === 409 && activeRunId ? "run_slot_busy" : undefined) ||
+    (response.status === 409 && (activeRunId || submittedRunId)
+      ? "run_slot_busy"
+      : undefined) ||
     httpErrorCode(response.status);
   const runSlotBusy = response.status === 409 && code === "run_slot_busy";
   const error = runSlotBusy
     ? new AgentKitRunSlotBusyError(
         typeof activeRunId === "string" ? activeRunId : undefined,
+        submittedRunId,
       )
     : new Error(
         nestedMessage ??
@@ -2308,6 +3214,7 @@ async function responseError(response: Response): Promise<Error> {
         ? explicitRetryable
         : isRetryableHttpStatus(response.status),
     ...(activeRunId ? { activeRunId } : {}),
+    ...(submittedRunId ? { submittedRunId } : {}),
     ...(data?.details === undefined &&
     payload?.details === undefined &&
     nestedError?.details === undefined
@@ -2419,6 +3326,16 @@ export function createAgentNativeAgentKitTransport(
   const apiUrl = options.apiUrl ?? agentNativePath("/_agent-native/agent-chat");
   const fetcher = options.fetch ?? fetch;
   const now = options.adapter?.now ?? (() => new Date().toISOString());
+  const defaultUploads =
+    !options.operations?.createUpload &&
+    !options.operations?.completeUpload &&
+    !options.operations?.cancelUpload
+      ? createAgentNativeUploadRuntime({
+          url: fileUploadUrlForChatApi(apiUrl),
+          fetch: fetcher,
+          headers: (threadId) => headers({ sessionId: threadId }),
+        })
+      : undefined;
   const promotionClaimIds = new Map<string, string>();
   const durableAssistantMessageIdsByRun = new Map<string, string | null>();
   const assistantHistoryMessageIdsByRun = new Map<string, string>();
@@ -2491,6 +3408,7 @@ export function createAgentNativeAgentKitTransport(
   ): Promise<StoredThread | null> {
     throwIfRequestAborted(signal);
     const requestHeaders = await headers({ sessionId: threadId });
+    requestHeaders.set(AGENT_CHAT_THREAD_ABSENCE_HEADER, "typed");
     throwIfRequestAborted(signal);
     const response = await fetcher(
       scopedThreadEndpoint(
@@ -2503,9 +3421,11 @@ export function createAgentNativeAgentKitTransport(
     if (response.status === 404) return null;
     if (!response.ok) throw await responseError(response);
     const value = await response.json();
-    if (!asRecord(value)) {
+    const record = asRecord(value);
+    if (!record) {
       throw new TypeError("Agent chat thread response must be an object.");
     }
+    if (record.absent === true) return null;
     return value as StoredThread;
   }
 
@@ -2518,13 +3438,10 @@ export function createAgentNativeAgentKitTransport(
     const updatedAt = timestamp(stored.updatedAt, createdAt);
     const repository = storedRepository(stored);
     const agentKit = asRecord(repository.agentKit);
-    const failedRunIds = failedRunIdsWithError(agentKit?.runs);
     const storedMessageProjection = storedMessages(
       repository.messages,
       now,
       options.adapter?.textFormat,
-    ).filter(
-      (message) => !isRenderedRunNotStartedNotice(message, failedRunIds),
     );
     const queuedMessages = storedQueue(
       repository.queuedMessages,
@@ -2532,7 +3449,12 @@ export function createAgentNativeAgentKitTransport(
       updatedAt,
     );
     const agentKitMessages = Array.isArray(agentKit?.messages)
-      ? (agentKit.messages as AgentMessage[])
+      ? (agentKit.messages.map((value: unknown) => {
+          const message = asRecord(value);
+          return message && !Object.hasOwn(message, "parts")
+            ? { ...message, parts: [] }
+            : value;
+        }) as AgentMessage[])
       : undefined;
     const agentKitMessageIds = new Set(
       agentKitMessages?.map((message) => message.id) ?? [],
@@ -2577,24 +3499,55 @@ export function createAgentNativeAgentKitTransport(
                 )
               : (messagesWithLegacyRoot ?? agentKitMessages)
             : storedMessageProjection,
-          events: agentKit.events,
+          events: Array.isArray(agentKit.events)
+            ? agentKit.events.map((value: unknown, index: number) =>
+                restoredHistoryEvent(value, `threadSnapshot.events[${index}]`),
+              )
+            : agentKit.events,
           runs: agentKit.runs,
           activeRunIds: agentKit.activeRunIds,
           suggestions: agentKit.suggestions,
-          toolCalls: agentKit.toolCalls,
+          toolCalls: Array.isArray(agentKit.toolCalls)
+            ? agentKit.toolCalls.filter((value: unknown, index: number) => {
+                const toolCall = asRecord(value);
+                if (
+                  toolCall?.omitFromPersistedHistory === true &&
+                  !Object.hasOwn(toolCall, "name")
+                ) {
+                  parseAgentToolCall(
+                    { ...toolCall, name: "redacted" },
+                    `threadSnapshot.toolCalls[${index}]`,
+                  );
+                  return false;
+                }
+                return true;
+              })
+            : agentKit.toolCalls,
           activities: agentKit.activities,
           widgets: agentKit.widgets,
           annotations: agentKit.annotations,
         })
       : undefined;
-    const durableMessages = storedMessageProjection;
-    const messages = protocolSnapshot?.messages
+    const runSnapshots = projectRunLifecycles(
+      protocolSnapshot?.runs,
+      stored.runLifecycles,
+    );
+    const failedRunIds = failedRunIdsWithError(
+      runSnapshots ?? protocolSnapshot?.runs,
+    );
+    const durableMessages = storedMessageProjection.filter(
+      (message) => !isRenderedRunNotStartedNotice(message, failedRunIds),
+    );
+    const protocolMessages = protocolSnapshot?.messages?.filter(
+      (message) => !isRenderedRunNotStartedNotice(message, failedRunIds),
+    );
+    const messages = protocolMessages
       ? reconcileDurableMessages(
-          protocolSnapshot.messages,
+          protocolMessages,
           durableMessages,
-          protocolSnapshot.events,
-          protocolSnapshot.runs,
-          protocolSnapshot.toolCalls ?? [],
+          protocolSnapshot?.events ?? [],
+          runSnapshots ?? protocolSnapshot?.runs,
+          protocolSnapshot?.toolCalls ?? [],
         )
       : durableMessages;
     const actionWidgets = storedActionWidgets(repository.messages);
@@ -2683,7 +3636,7 @@ export function createAgentNativeAgentKitTransport(
       messages,
       queuedMessages,
       ...(protocolSnapshot?.events ? { events: protocolSnapshot.events } : {}),
-      ...(protocolSnapshot?.runs ? { runs: protocolSnapshot.runs } : {}),
+      ...(runSnapshots ? { runs: runSnapshots } : {}),
       ...(protocolSnapshot?.activeRunIds
         ? { activeRunIds: protocolSnapshot.activeRunIds }
         : {}),
@@ -2721,12 +3674,37 @@ export function createAgentNativeAgentKitTransport(
     return value;
   }
 
+  async function abortRunAtSafeBoundary(
+    threadId: string,
+    runId: string,
+  ): Promise<boolean> {
+    const requestHeaders = await headers({ sessionId: threadId });
+    requestHeaders.set("content-type", "application/json");
+    const response = await fetcher(
+      `${apiUrl}/runs/${encodeURIComponent(runId)}/abort`,
+      {
+        method: "POST",
+        headers: requestHeaders,
+        body: JSON.stringify({ reason: "user", safeBoundary: true }),
+      },
+    );
+    if (!response.ok) throw await responseError(response);
+    const value = asRecord(await response.json());
+    if (typeof value?.aborted !== "boolean") {
+      throw new TypeError(
+        "Agent chat safe-boundary abort response must include aborted.",
+      );
+    }
+    return value.aborted;
+  }
+
   async function activeRunSnapshot(
     threadId: string,
     value: ActiveRunStatus,
   ): Promise<AgentRunSnapshot | null | undefined> {
     const status = value.status;
     if (typeof value.active !== "boolean") return undefined;
+    if (status === "unknown") return undefined;
     // An idle thread has no run; a run that just finished keeps its id and
     // status for replay even though it is no longer `active`.
     if (value.active === false && (status === "idle" || !value.runId)) {
@@ -2777,10 +3755,19 @@ export function createAgentNativeAgentKitTransport(
         message:
           terminalReason === "run_timeout"
             ? "The run reached its time limit before completion was confirmed."
-            : "The server reported that this run failed.",
+            : GENERIC_RUN_FAILURE_MESSAGE,
         ...(terminalReason ? { metadata: { terminalReason } } : {}),
       };
-    } else if (status === "cancelled" || status === "aborted") {
+    } else if (status === "aborted") {
+      runStatus = runLifecycleStatus("aborted", terminalReason ?? null, null);
+      error = runLifecycleError(
+        runStatus,
+        "aborted",
+        null,
+        terminalReason ?? null,
+        null,
+      );
+    } else if (status === "cancelled") {
       runStatus = "cancelled";
     } else if (status === "truncated") {
       runStatus = "failed";
@@ -2852,16 +3839,34 @@ export function createAgentNativeAgentKitTransport(
     for (const [runId, messageId] of assistantMessageIdsByRun(thread.events)) {
       assistantHistoryMessageIdsByRun.set(runId, messageId);
     }
-    const runsWithAssistantHistory = (thread.runs ?? []).map((run) => {
-      const activeMessageId =
-        run.activeMessageId ?? assistantHistoryMessageIdsByRun.get(run.id);
-      return activeMessageId ? { ...run, activeMessageId } : run;
-    });
     const assistantMessageIds = new Set(
       thread.messages.flatMap((message) =>
         message.role === "assistant" ? [message.id] : [],
       ),
     );
+    // A reply the server saved after the client stopped listening, such as a
+    // stopped run's, has no events tying it to its run. Without that link the
+    // transcript cannot place the run's end under it.
+    const savedReplyIdsByRun = new Map<string, string>();
+    for (const message of durableMessages) {
+      const runId = asRecord(message.metadata)?.runId;
+      if (
+        message.role === "assistant" &&
+        typeof runId === "string" &&
+        assistantMessageIds.has(message.id)
+      ) {
+        savedReplyIdsByRun.set(runId, message.id);
+      }
+    }
+    const runsWithAssistantHistory = (thread.runs ?? []).map((run) => {
+      const activeMessageId =
+        run.activeMessageId ??
+        assistantHistoryMessageIdsByRun.get(run.id) ??
+        (["completed", "failed", "cancelled"].includes(run.status)
+          ? savedReplyIdsByRun.get(run.id)
+          : undefined);
+      return activeMessageId ? { ...run, activeMessageId } : run;
+    });
     for (const run of runsWithAssistantHistory) {
       if (
         typeof run.activeMessageId === "string" &&
@@ -2886,15 +3891,6 @@ export function createAgentNativeAgentKitTransport(
       );
       if (activeMessageId) {
         discoveredRun = { ...discoveredRun, activeMessageId };
-      }
-    }
-    if (discoveredRun?.status === "failed") {
-      const durableFailure = durableFailures.get(discoveredRun.id);
-      if (durableFailure) {
-        discoveredRun = {
-          ...discoveredRun,
-          error: { ...discoveredRun.error, ...durableFailure },
-        };
       }
     }
     const knownActiveRunId =
@@ -2981,15 +3977,83 @@ export function createAgentNativeAgentKitTransport(
               )
               .map((run) => run.id)
           : [];
-    const failedRunIds = failedRunIdsWithError(runs);
+    const renderedDurableFailures = new Map<string, AgentError>();
+    const authoritativeRuns = (
+      projectRunLifecycles(
+        runs,
+        stored.runLifecycles,
+        discoveredRun ?? undefined,
+      ) ?? runs
+    ).map((run) => {
+      const failure = durableFailures.get(run.id);
+      if (run.status !== "failed" || !failure) return run;
+      renderedDurableFailures.set(run.id, failure);
+      return { ...run, error: mergeRunErrors(run.error, failure) ?? failure };
+    });
+
+    let threadMessages = thread.messages;
+    let replayedEvents: AgentEvent[] | undefined;
+    if (
+      discoveredRun &&
+      ["completed", "failed", "cancelled"].includes(discoveredRun.status) &&
+      durableMessages.some(
+        (message) =>
+          message.role === "user" &&
+          asRecord(asRecord(message.metadata)?.custom)?.submittedRunId ===
+            discoveredRun.id,
+      ) &&
+      ![...durableMessages, ...thread.messages].some(
+        (message) =>
+          message.role === "assistant" &&
+          isSettledReply(message) &&
+          (durableRunIds(message).includes(discoveredRun.id) ||
+            message.id === discoveredRun.activeMessageId),
+      )
+    ) {
+      const replayEvents = await protocolTransport.replayTerminalRun({
+        threadId,
+        runId: discoveredRun.id,
+        signal: AbortSignal.timeout(10_000),
+      });
+      const replay = replayEvents.reduce(
+        reduceAgentEvent,
+        createAgentThreadState(threadId),
+      );
+      if (replay.runs[discoveredRun.id]?.status !== discoveredRun.status) {
+        throw new Error(
+          `Could not replay the terminal run ${discoveredRun.id}: ${replay.runs[discoveredRun.id]?.status} vs ${discoveredRun.status}.`,
+        );
+      }
+      threadMessages = [
+        ...thread.messages.filter(
+          (message) =>
+            message.role !== "assistant" ||
+            message.status !== "streaming" ||
+            !(
+              durableRunIds(message).includes(discoveredRun.id) ||
+              message.id === discoveredRun.activeMessageId
+            ),
+        ),
+        ...replay.messages,
+      ];
+      replayedEvents = [
+        ...(thread.events ?? []).filter(
+          (event) => event.runId !== discoveredRun.id,
+        ),
+        ...replayEvents,
+      ];
+    }
+    const failedRunIds = failedRunIdsWithError(authoritativeRuns);
     const messages = reconcileDurableMessages(
-      thread.messages,
+      threadMessages,
       durableMessages.filter(
         (message) => !isRenderedRunNotStartedNotice(message, failedRunIds),
       ),
-      thread.events,
-      runs,
+      replayedEvents ?? thread.events,
+      authoritativeRuns,
       thread.toolCalls,
+    ).map((message) =>
+      removeRenderedRunError(message, renderedDurableFailures),
     );
     const replayFromStart = [
       "running",
@@ -3018,12 +4082,19 @@ export function createAgentNativeAgentKitTransport(
           );
         })
       : messages;
+    const eventsForReplay =
+      replayFromStart && discoveredRun
+        ? (replayedEvents ?? thread.events)?.filter(
+            (event) => event.runId !== discoveredRun.id,
+          )
+        : replayedEvents;
     return {
       ...thread,
       // Replay starts at sequence zero, so rebuild an active assistant instead
       // of appending the same prefix to its persisted partial projection.
       messages: messagesForReplay,
-      runs,
+      ...(eventsForReplay ? { events: eventsForReplay } : {}),
+      runs: authoritativeRuns,
       activeRunIds,
     };
   }
@@ -3673,9 +4744,16 @@ export function createAgentNativeAgentKitTransport(
   }
 
   type QueueMutation =
-    | { type: "append"; message: AgentQueuedMessage }
+    | {
+        type: "append";
+        message: AgentQueuedMessage;
+        submissionPayload?: AgentSubmissionPayload;
+      }
     | { type: "remove"; messageId: string }
+    | { type: "cancel"; messageId: string }
     | { type: "moveToTop"; messageId: string }
+    | { type: "steer"; messageId: string }
+    | { type: "reorder"; messageIds: readonly string[] }
     | { type: "claim"; messageId: string; claimId: string }
     | { type: "release"; messageId: string; claimId: string };
 
@@ -3686,7 +4764,10 @@ export function createAgentNativeAgentKitTransport(
     queuedMessages: AgentQueuedMessage[];
     message?: AgentQueuedMessage;
     claimedMessage?: AgentQueuedMessage;
+    alreadySubmitted?: true;
+    submittedRunId?: string;
     submissionExpired?: boolean;
+    receiptManaged?: boolean;
   }> {
     if (mutation.type === "append") {
       assertNoInlineImageBytes(
@@ -3723,12 +4804,56 @@ export function createAgentNativeAgentKitTransport(
     const claimedMessage = value.claimedMessage
       ? storedQueue([value.claimedMessage], threadId, now())[0]
       : undefined;
+    if (
+      value.alreadySubmitted !== undefined &&
+      value.alreadySubmitted !== true &&
+      value.alreadySubmitted !== false
+    ) {
+      throw new TypeError(
+        "Agent chat queue mutation alreadySubmitted must be a boolean.",
+      );
+    }
+    const submittedRunId =
+      typeof value.submittedRunId === "string" &&
+      value.submittedRunId.length > 0
+        ? value.submittedRunId
+        : undefined;
+    if (value.alreadySubmitted === true && !submittedRunId) {
+      throw new TypeError(
+        "Agent chat queue submission receipt must include submittedRunId.",
+      );
+    }
+    if (value.alreadySubmitted !== true && value.submittedRunId !== undefined) {
+      throw new TypeError(
+        "Agent chat queue submittedRunId requires alreadySubmitted.",
+      );
+    }
     return {
       queuedMessages: storedQueue(value.queuedMessages, threadId, now()),
       ...(message ? { message } : {}),
       ...(claimedMessage ? { claimedMessage } : {}),
+      ...(value.alreadySubmitted === true && submittedRunId
+        ? { alreadySubmitted: true as const, submittedRunId }
+        : {}),
       ...(value.submissionExpired === true ? { submissionExpired: true } : {}),
+      ...(value.receiptManaged === true ? { receiptManaged: true } : {}),
     };
+  }
+
+  // A claim answer that carries the queue instead of a dedicated claimed row still tells us which row the
+  // claim is for. Without this the promotion threw "claim response is invalid" against a server that lists
+  // the row in `queuedMessages`, and the queued message never became a turn.
+  function claimedRowFromClaim(
+    claim: {
+      claimedMessage?: AgentQueuedMessage;
+      queuedMessages: AgentQueuedMessage[];
+    },
+    messageId: string,
+  ): AgentQueuedMessage | undefined {
+    return (
+      claim.claimedMessage ??
+      claim.queuedMessages.find((candidate) => candidate.id === messageId)
+    );
   }
 
   // A server that predates `active` meaning "in flight" reports a run inside
@@ -3789,6 +4914,7 @@ export function createAgentNativeAgentKitTransport(
   async function startRunTrackingRunningState(
     input: Parameters<AgentKitProtocolAdapter["startRun"]>[0],
     context: Parameters<AgentKitProtocolAdapter["startRun"]>[1],
+    beforeSubmit?: () => Promise<void>,
   ): ReturnType<AgentKitProtocolAdapter["startRun"]> {
     dispatchAgentChatRunning({
       isRunning: true,
@@ -3797,13 +4923,24 @@ export function createAgentNativeAgentKitTransport(
       tabId: input.threadId,
     });
     try {
-      const run = await startRun(input, context);
+      const run = await startRun(input, context, beforeSubmit);
+      if (!run.runId) {
+        dispatchAgentChatRunning({
+          isRunning: false,
+          phase: "idle",
+          threadId: input.threadId,
+          tabId: input.threadId,
+          reason: "submission_queued",
+        });
+        return run;
+      }
       dispatchAgentChatRunning({
         isRunning: true,
         phase: "working",
         threadId: input.threadId,
         tabId: input.threadId,
         runId: run.runId,
+        reason: "run.submitted",
       });
       return run;
     } catch (error) {
@@ -3847,14 +4984,253 @@ export function createAgentNativeAgentKitTransport(
     );
   }
 
-  const runtime = options.runtime ?? createAgentNativeChatRuntime(options);
+  async function readQueuedSubmissionStatus(
+    threadId: string,
+    messageId: string,
+  ) {
+    const requestHeaders = await headers({ sessionId: threadId });
+    requestHeaders.set(AGENT_CHAT_THREAD_ABSENCE_HEADER, "typed");
+    const response = await fetcher(
+      scopedThreadEndpoint(
+        `${apiUrl}/threads/${encodeURIComponent(threadId)}/queue/${encodeURIComponent(messageId)}/receipt`,
+        options,
+      ),
+      { headers: requestHeaders },
+    );
+    if (response.status === 404) return null;
+    if (!response.ok) throw await responseError(response);
+    return parseNullableAgentQueuedSubmissionStatus(await response.json());
+  }
+
+  /**
+   * Sends a receipt-managed queued row as a new turn when the server inbox has left it queued and nothing is
+   * running. The inbox owns delivery normally, but with no run active and the receipt still `queued` the row
+   * waits forever (the row stayed on "Send now" and its text never reached the
+   * transcript). The row is removed from the queue first, so the inbox cannot submit it a second time.
+   */
+  /**
+   * The inbox owns a receipt-managed row; only when it keeps reporting the row still queued does the client
+   * take it over (see `submitReceiptManagedRowDirectly`).
+   */
+  async function reconcileReceiptManagedRow(
+    threadId: string,
+    messageId: string,
+  ) {
+    try {
+      return await reconcileQueuedSubmission(threadId, messageId);
+    } catch (error) {
+      if (asRecord(error)?.code !== "queue_item_busy") throw error;
+      return await submitReceiptManagedRowDirectly(threadId, messageId);
+    }
+  }
+
+  async function submitReceiptManagedRowDirectly(
+    threadId: string,
+    messageId: string,
+  ) {
+    const thread = await snapshot(threadId);
+    if (!thread) throw new Error(`Unknown agent chat thread: ${threadId}`);
+    const queued = (thread.queuedMessages ?? []).find(
+      (message) => message.id === messageId,
+    );
+    if (!queued) {
+      const submitted = submittedQueueMessage(thread, messageId);
+      const runId = asRecord(submitted?.metadata?.custom)?.submittedRunId;
+      if (submitted && typeof runId === "string") {
+        clearPromotionClaimId(threadId, messageId);
+        return { runId, alreadySubmitted: true as const };
+      }
+      return { alreadyRemoved: true as const };
+    }
+    const busy = () => {
+      const error = new Error(
+        `Queued submission ${messageId} is still waiting in the server inbox.`,
+      );
+      Object.assign(error, { code: "queue_item_busy", retryable: true });
+      return error;
+    };
+    try {
+      if (runIsInFlight(await activeRunStatus(threadId))) throw busy();
+    } catch (error) {
+      if (asRecord(error)?.code === "queue_item_busy") throw error;
+      // A transport that cannot report the active run leaves delivery to the inbox, as before.
+      throw busy();
+    }
+    // The inbox owns delivery: give it a few promotion attempts before taking the row over, so a drain that
+    // is merely slow still delivers it once, and only a row nobody is going to send is sent here.
+    const seenKey = JSON.stringify([threadId, messageId]);
+    const seen = (receiptQueuedWaits.get(seenKey) ?? 0) + 1;
+    receiptQueuedWaits.set(seenKey, seen);
+    const firstSeen = receiptQueuedFirstSeen.get(seenKey) ?? Date.now();
+    receiptQueuedFirstSeen.set(seenKey, firstSeen);
+    const waitedTooLong = Date.now() - firstSeen >= RECEIPT_QUEUED_TAKEOVER_MS;
+    if (seen < RECEIPT_QUEUED_TAKEOVER_ATTEMPTS && !waitedTooLong) throw busy();
+    const latest = (await snapshot(threadId)) ?? thread;
+    const run = await startRunTrackingRunningState(
+      {
+        threadId,
+        messages: [
+          ...latest.messages.filter((message) => message.id !== queued.id),
+          {
+            id: queued.id,
+            role: "user",
+            parts: [
+              { type: "text", text: queued.text },
+              ...(queued.attachments ?? []),
+            ],
+            createdAt: queued.createdAt,
+            ...(queued.metadata === undefined
+              ? {}
+              : { metadata: queued.metadata }),
+          },
+        ],
+        ...(queued.requestAttachments === undefined
+          ? {}
+          : { requestAttachments: queued.requestAttachments }),
+        ...(queued.references === undefined
+          ? {}
+          : { references: queued.references }),
+        ...(queued.options === undefined ? {} : { options: queued.options }),
+        ...(queued.metadata === undefined ? {} : { metadata: queued.metadata }),
+      },
+      undefined,
+      async () => {
+        await persistQueueMutation(threadId, { type: "remove", messageId });
+        receiptQueuedWaits.delete(seenKey);
+        receiptQueuedFirstSeen.delete(seenKey);
+        clearPromotionClaimId(threadId, messageId);
+      },
+    );
+    if (!run.runId) {
+      throw new TypeError(
+        "A queue promotion cannot be acknowledged as a new queued submission.",
+      );
+    }
+    return run;
+  }
+
+  async function reconcileQueuedSubmission(
+    threadId: string,
+    messageId: string,
+  ) {
+    const status = await readQueuedSubmissionStatus(threadId, messageId);
+    if (!status) {
+      throw new TypeError(
+        `Receipt-managed queue message ${messageId} has no submission receipt.`,
+      );
+    }
+    if (status.state === "submitted") {
+      if (!status.submittedRunId) {
+        throw new TypeError(
+          `Submitted queue message ${messageId} has no run ID.`,
+        );
+      }
+      return {
+        runId: status.submittedRunId,
+        alreadySubmitted: true as const,
+      };
+    }
+    if (status.state === "removed" || status.state === "expired") {
+      return { alreadyRemoved: true as const };
+    }
+    if (status.state === "blocked") {
+      const error = new Error(
+        `Queued submission ${messageId} is blocked in the server inbox.`,
+      );
+      Object.assign(error, { code: "queue_item_blocked", retryable: false });
+      throw error;
+    }
+    const error = new Error(
+      `Queued submission ${messageId} is still waiting in the server inbox.`,
+    );
+    Object.assign(error, { code: "queue_item_busy", retryable: true });
+    throw error;
+  }
+
+  /**
+   * Stop and send for a message the server inbox owns: it goes to the head of
+   * the inbox, the active run stops at its next safe boundary, and the inbox
+   * starts it. The client never starts it itself, so it is sent once.
+   */
+  async function interruptForReceiptManagedSubmission(
+    threadId: string,
+    messageId: string,
+  ) {
+    await persistQueueMutation(threadId, { type: "moveToTop", messageId });
+    const active = await activeRunStatus(threadId);
+    if (runIsInFlight(active)) {
+      if (typeof active.runId !== "string" || !active.runId) {
+        throw new TypeError(
+          "Agent chat active-run response must include an active run ID.",
+        );
+      }
+      if (!(await abortRunAtSafeBoundary(threadId, active.runId))) {
+        return { delivery: "after_reply" as const };
+      }
+    }
+    return waitForReceiptSubmission(threadId, messageId);
+  }
+
+  async function waitForReceiptSubmission(threadId: string, messageId: string) {
+    const deadline = Date.now() + RECEIPT_SUBMISSION_WAIT_MS;
+    let delay = RECEIPT_SUBMISSION_POLL_MS;
+    for (;;) {
+      try {
+        return await reconcileQueuedSubmission(threadId, messageId);
+      } catch (error) {
+        if (asRecord(error)?.code !== "queue_item_busy") throw error;
+      }
+      if (Date.now() + delay > deadline) {
+        return { delivery: "after_reply" as const };
+      }
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      delay = Math.min(delay * 2, RECEIPT_SUBMISSION_MAX_POLL_MS);
+    }
+  }
+
+  const runtime =
+    options.runtime ??
+    createAgentNativeChatRuntime(options, {
+      onTurnSubmitted: trackTurnSubmitted,
+    });
   const feedbackUrl =
     options.feedbackUrl ??
     agentNativePath("/_agent-native/observability/feedback");
   const onRunOutcome = options.adapter?.onRunOutcome ?? trackRunOutcome;
+  const {
+    persistThreadSnapshot: hostPersistThreadSnapshot,
+    ...hostOperations
+  } = options.operations ?? {};
   const protocolTransport = createAgentKitProtocolAdapter(runtime, {
     ...options.adapter,
     onRunOutcome,
+    readSavedReplyText: async ({ threadId, runId, signal }) => {
+      const stored = await fetchThread(threadId, signal);
+      if (!stored) return null;
+      const reply = storedMessages(
+        storedRepository(stored).messages,
+        now,
+        options.adapter?.textFormat,
+      )
+        .filter(
+          (message) =>
+            message.role === "assistant" &&
+            asRecord(message.metadata)?.runId === runId,
+        )
+        .at(-1);
+      const custom = asRecord(asRecord(reply?.metadata)?.custom);
+      if (
+        !reply ||
+        (reply.status !== undefined && reply.status !== "complete") ||
+        custom?.userStopped === true ||
+        asRecord(custom?.runError) !== null
+      ) {
+        return null;
+      }
+      return reply.parts
+        .map((part) => (part.type === "text" ? part.text : ""))
+        .join("");
+    },
     // A spread would freeze the host's label at its locale when this was built.
     get autoContinueLabel() {
       return options.adapter?.autoContinueLabel;
@@ -3870,6 +5246,7 @@ export function createAgentNativeAgentKitTransport(
       connectionRequests: true,
     },
     operations: {
+      ...defaultUploads?.operations,
       getThread: async ({ threadId }) => {
         const thread = await snapshot(threadId);
         if (!thread) return null;
@@ -3883,15 +5260,24 @@ export function createAgentNativeAgentKitTransport(
       getThreadSnapshot: ({ threadId }) =>
         threadSnapshotWithActiveRun(threadId),
       listQueuedMessages: async ({ threadId }) => readQueue(threadId),
+      getQueuedSubmissionStatus: async ({ threadId, messageId }) => {
+        return readQueuedSubmissionStatus(threadId, messageId);
+      },
       queueMessage: async ({
         threadId,
         id,
         text,
         attachments,
         requestAttachments,
+        references,
         metadata,
         options: runOptions,
+        interruptActiveRun,
+        submissionPayload,
       }) => {
+        const queueSubmissionPayload = submissionPayload
+          ? { ...submissionPayload, metadata }
+          : undefined;
         const message: AgentQueuedMessage = {
           id:
             id ??
@@ -3906,12 +5292,17 @@ export function createAgentNativeAgentKitTransport(
           createdAt: now(),
           attachments,
           requestAttachments,
+          references,
           metadata,
           options: runOptions,
+          ...(interruptActiveRun ? { interruptActiveRun: true } : {}),
         };
         const result = await persistQueueMutation(threadId, {
           type: "append",
           message,
+          ...(queueSubmissionPayload
+            ? { submissionPayload: queueSubmissionPayload }
+            : {}),
         });
         if (result.submissionExpired) {
           throw Object.assign(
@@ -3922,18 +5313,38 @@ export function createAgentNativeAgentKitTransport(
         if (!result.message) {
           throw new TypeError("Agent chat queue mutation omitted its message.");
         }
+        if (result.alreadySubmitted) {
+          if (!result.submittedRunId) {
+            throw new TypeError(
+              "Agent chat queue submission receipt must include submittedRunId.",
+            );
+          }
+          return {
+            message: result.message,
+            alreadySubmitted: true,
+            submittedRunId: result.submittedRunId,
+          };
+        }
         return { message: result.message };
       },
       removeQueuedMessage: async ({ threadId, messageId }) => {
-        await persistQueueMutation(threadId, { type: "remove", messageId });
+        await persistQueueMutation(threadId, { type: "cancel", messageId });
+        clearPromotionClaimId(threadId, messageId);
       },
       moveQueuedMessageToTop: async ({ threadId, messageId }) => {
         await persistQueueMutation(threadId, { type: "moveToTop", messageId });
+      },
+      reorderQueuedMessages: async ({ threadId, messageIds }) => {
+        await persistQueueMutation(threadId, {
+          type: "reorder",
+          messageIds,
+        });
       },
       steerQueuedMessage: async ({
         threadId,
         messageId,
         interruptActiveRun,
+        deliverInActiveRun,
       }) => {
         const initial = await snapshot(threadId);
         if (!initial) throw new Error(`Unknown agent chat thread: ${threadId}`);
@@ -3949,6 +5360,79 @@ export function createAgentNativeAgentKitTransport(
           }
           return { alreadyRemoved: true as const };
         }
+        // A message another path already took is settled by what the thread
+        // now holds, not reported as a failure.
+        async function resolveMissingQueuedMessage(error: unknown) {
+          if (
+            !(error instanceof Error) ||
+            !error.message.includes(`Unknown queued message: ${messageId}`)
+          ) {
+            return undefined;
+          }
+          const latest = await snapshot(threadId);
+          const submitted = latest && submittedQueueMessage(latest, messageId);
+          const runId = asRecord(submitted?.metadata?.custom)?.submittedRunId;
+          if (submitted && typeof runId === "string") {
+            clearPromotionClaimId(threadId, messageId);
+            return { runId, alreadySubmitted: true as const };
+          }
+          if (
+            latest &&
+            !(latest.queuedMessages ?? []).some(
+              (message) => message.id === messageId,
+            )
+          ) {
+            clearPromotionClaimId(threadId, messageId);
+            return { alreadyRemoved: true as const };
+          }
+          return undefined;
+        }
+        if (
+          deliverInActiveRun &&
+          !interruptActiveRun &&
+          runIsInFlight(await activeRunStatus(threadId))
+        ) {
+          if (!serverBackedCapabilities) {
+            // Only the Agent-Native server can hand a message to a running
+            // turn; elsewhere it goes first once this reply ends.
+            await persistQueueMutation(threadId, {
+              type: "moveToTop",
+              messageId,
+            });
+            return { delivery: "after_reply" as const };
+          }
+          // The run takes it at its next tool boundary, or it sends as the
+          // next turn; the server owns delivery either way.
+          let steered: Awaited<ReturnType<typeof persistQueueMutation>>;
+          try {
+            steered = await persistQueueMutation(threadId, {
+              type: "steer",
+              messageId,
+            });
+          } catch (error) {
+            const resolved = await resolveMissingQueuedMessage(error);
+            if (resolved) return resolved;
+            // The queue is mid-promotion for another message (or another turn
+            // claimed the run slot). This message is still queued and goes after
+            // the current reply -- a state the drawer already renders. Throwing
+            // here put "This message sends after this reply." on screen as an
+            // error for a Send now that the server then honoured.
+            const code = asRecord(error)?.code;
+            if (code === "queue_item_busy" || code === "run_slot_busy")
+              return { delivery: "after_reply" as const };
+            throw error;
+          }
+          if (steered.alreadySubmitted && steered.submittedRunId) {
+            clearPromotionClaimId(threadId, messageId);
+            return {
+              runId: steered.submittedRunId,
+              alreadySubmitted: true as const,
+            };
+          }
+          if (steered.submissionExpired)
+            return { alreadyRemoved: true as const };
+          return { delivery: steered.message?.delivery ?? "steering" };
+        }
         const claimId = promotionClaimId(threadId, messageId);
         let claim: Awaited<ReturnType<typeof persistQueueMutation>>;
         try {
@@ -3958,51 +5442,127 @@ export function createAgentNativeAgentKitTransport(
             claimId,
           });
         } catch (error) {
-          if (
-            error instanceof Error &&
-            error.message.includes(`Unknown queued message: ${messageId}`)
-          ) {
-            const latest = await snapshot(threadId);
-            const submitted =
-              latest && submittedQueueMessage(latest, messageId);
-            const runId = asRecord(submitted?.metadata?.custom)?.submittedRunId;
-            if (submitted && typeof runId === "string") {
-              clearPromotionClaimId(threadId, messageId);
-              return { runId, alreadySubmitted: true };
-            }
-            if (
-              latest &&
-              !(latest.queuedMessages ?? []).some(
-                (message) => message.id === messageId,
-              )
-            ) {
-              clearPromotionClaimId(threadId, messageId);
-              return { alreadyRemoved: true as const };
-            }
-          }
+          const resolved = await resolveMissingQueuedMessage(error);
+          if (resolved) return resolved;
           throw error;
         }
+        let claimHeld = true;
         try {
+          if (claim.alreadySubmitted && claim.submittedRunId) {
+            clearPromotionClaimId(threadId, messageId);
+            claimHeld = false;
+            return {
+              runId: claim.submittedRunId,
+              alreadySubmitted: true as const,
+            };
+          }
           if (claim.submissionExpired) {
             clearPromotionClaimId(threadId, messageId);
             return { alreadyRemoved: true as const };
           }
-          if (!claim.claimedMessage) {
+          if (claim.receiptManaged) {
+            clearPromotionClaimId(threadId, messageId);
+            claimHeld = false;
+            return interruptActiveRun
+              ? await interruptForReceiptManagedSubmission(threadId, messageId)
+              : await reconcileReceiptManagedRow(threadId, messageId);
+          }
+          const firstClaimedRow = claimedRowFromClaim(claim, messageId);
+          if (!firstClaimedRow) {
             throw new TypeError("Agent chat queue claim response is invalid.");
           }
+          let claimedMessage = firstClaimedRow;
+          const releaseClaim = async () => {
+            if (!claimHeld) return;
+            await persistQueueMutation(threadId, {
+              type: "release",
+              messageId,
+              claimId,
+            });
+            claimHeld = false;
+          };
           if (interruptActiveRun) {
-            const activeRun = await activeRunStatus(threadId);
-            if (runIsInFlight(activeRun)) {
+            const initialActiveRun = await activeRunStatus(threadId);
+            const targetTurnId =
+              typeof initialActiveRun.turnId === "string"
+                ? initialActiveRun.turnId
+                : undefined;
+            const targetRunId =
+              typeof initialActiveRun.runId === "string"
+                ? initialActiveRun.runId
+                : undefined;
+            let activeRun = initialActiveRun;
+            while (runIsInFlight(activeRun)) {
+              const sameTargetRun = targetTurnId
+                ? activeRun.turnId === targetTurnId
+                : activeRun.runId === targetRunId;
+              if (!sameTargetRun) {
+                throw new AgentKitRunSlotBusyError(
+                  typeof activeRun.runId === "string"
+                    ? activeRun.runId
+                    : undefined,
+                );
+              }
               if (typeof activeRun.runId !== "string" || !activeRun.runId) {
                 throw new TypeError(
                   "Agent chat active-run response must include an active run ID.",
                 );
               }
-              await transport.cancelRun({
-                threadId,
-                runId: activeRun.runId,
+              let aborted: boolean;
+              if (serverBackedCapabilities) {
+                aborted = await abortRunAtSafeBoundary(
+                  threadId,
+                  activeRun.runId,
+                );
+              } else if (activeRun.hasInFlightWork === false) {
+                await transport.cancelRun({
+                  threadId,
+                  runId: activeRun.runId,
+                });
+                aborted = true;
+              } else {
+                aborted = false;
+              }
+              if (aborted) {
+                await waitForRunSlot(threadId, RUN_SLOT_STABLE_POLLS * 4);
+                break;
+              }
+              await releaseClaim();
+              await new Promise((resolve) =>
+                setTimeout(resolve, SAFE_BOUNDARY_POLL_INTERVAL_MS),
+              );
+              activeRun = await activeRunStatus(threadId);
+            }
+            if (!claimHeld) {
+              claim = await persistQueueMutation(threadId, {
+                type: "claim",
+                messageId,
+                claimId,
               });
-              await waitForRunSlot(threadId, RUN_SLOT_STABLE_POLLS * 4);
+              if (claim.submissionExpired) {
+                clearPromotionClaimId(threadId, messageId);
+                return { alreadyRemoved: true as const };
+              }
+              if (claim.receiptManaged) {
+                clearPromotionClaimId(threadId, messageId);
+                claimHeld = false;
+                return await waitForReceiptSubmission(threadId, messageId);
+              }
+              if (claim.alreadySubmitted && claim.submittedRunId) {
+                clearPromotionClaimId(threadId, messageId);
+                return {
+                  runId: claim.submittedRunId,
+                  alreadySubmitted: true as const,
+                };
+              }
+              const reclaimedRow = claimedRowFromClaim(claim, messageId);
+              if (!reclaimedRow) {
+                throw new TypeError(
+                  "Agent chat queue claim response is invalid.",
+                );
+              }
+              claimedMessage = reclaimedRow;
+              claimHeld = true;
             }
           }
           const thread = await snapshot(threadId);
@@ -4016,19 +5576,20 @@ export function createAgentNativeAgentKitTransport(
                   (message) => message.id !== queued.id,
                 ),
                 {
-                  id: queued.id,
+                  id: claimedMessage.id,
                   role: "user",
                   parts: [
-                    { type: "text", text: queued.text },
-                    ...(queued.attachments ?? []),
+                    { type: "text", text: claimedMessage.text },
+                    ...(claimedMessage.attachments ?? []),
                   ],
-                  createdAt: queued.createdAt,
-                  metadata: queued.metadata,
+                  createdAt: claimedMessage.createdAt,
+                  metadata: claimedMessage.metadata,
                 },
               ],
-              requestAttachments: queued.requestAttachments,
-              options: queued.options,
-              metadata: queued.metadata,
+              requestAttachments: claimedMessage.requestAttachments,
+              references: claimedMessage.references,
+              options: claimedMessage.options,
+              metadata: claimedMessage.metadata,
               queuePromotion: {
                 messageId,
                 claimId,
@@ -4037,6 +5598,11 @@ export function createAgentNativeAgentKitTransport(
             },
             undefined,
           );
+          if (!run.runId) {
+            throw new TypeError(
+              "A queue promotion cannot be acknowledged as a new queued submission.",
+            );
+          }
           const latestThread = await snapshot(threadId);
           if (!latestThread) {
             throw new Error(`Unknown agent chat thread: ${threadId}`);
@@ -4051,6 +5617,17 @@ export function createAgentNativeAgentKitTransport(
           clearPromotionClaimId(threadId, messageId);
           return run;
         } catch (error) {
+          if (
+            error instanceof AgentKitRunSlotBusyError &&
+            typeof error.submittedRunId === "string" &&
+            error.submittedRunId.length > 0
+          ) {
+            clearPromotionClaimId(threadId, messageId);
+            return {
+              runId: error.submittedRunId,
+              alreadySubmitted: true,
+            };
+          }
           if (asRecord(error)?.code === "submission_expired") {
             try {
               await persistQueueMutation(threadId, {
@@ -4066,22 +5643,32 @@ export function createAgentNativeAgentKitTransport(
             clearPromotionClaimId(threadId, messageId);
             return { alreadyRemoved: true as const };
           }
-          try {
-            await persistQueueMutation(threadId, {
-              type: "release",
-              messageId,
-              claimId,
-            });
-          } catch (releaseError) {
-            throw new AggregateError(
-              [error, releaseError],
-              "Queue promotion failed and its lease could not be released.",
-            );
+          if (claimHeld) {
+            try {
+              await persistQueueMutation(threadId, {
+                type: "release",
+                messageId,
+                claimId,
+              });
+            } catch (releaseError) {
+              throw new AggregateError(
+                [error, releaseError],
+                "Queue promotion failed and its lease could not be released.",
+              );
+            }
           }
           throw error;
         }
       },
-      forkThread: async ({ threadId, fromMessageId, title, metadata }) => {
+      forkThread: async (input) => {
+        const {
+          threadId,
+          fromMessageId,
+          beforeMessageId,
+          title,
+          metadata,
+          forkPurpose,
+        } = parseForkThreadInput(input);
         const source = await fetchThread(threadId);
         if (!source) {
           throw new Error("Unknown agent chat thread: " + threadId);
@@ -4095,7 +5682,7 @@ export function createAgentNativeAgentKitTransport(
         const forkId =
           options.adapter?.createId?.("thread") ?? "thread-" + fallbackId;
         let forkSource: Record<string, unknown> | undefined;
-        if (fromMessageId) {
+        if (fromMessageId || beforeMessageId) {
           const repository = storedRepository(source);
           const agentKit = asRecord(repository.agentKit);
           const sourceMessages = agentKit
@@ -4107,10 +5694,13 @@ export function createAgentNativeAgentKitTransport(
             );
           }
           const throughIndex = sourceMessages.findIndex(
-            (message) => storedMessageId(message) === fromMessageId,
+            (message) =>
+              storedMessageId(message) === (beforeMessageId ?? fromMessageId),
           );
           if (throughIndex < 0) {
-            throw new Error("Unknown message for fork: " + fromMessageId);
+            throw new Error(
+              "Unknown message for fork: " + (beforeMessageId ?? fromMessageId),
+            );
           }
           const messages = sourceMessages.slice(0, throughIndex + 1);
           const retainedMessageIds = new Set(
@@ -4165,6 +5755,17 @@ export function createAgentNativeAgentKitTransport(
             messageCount: messages.length,
             fromMessageId,
           };
+          if (beforeMessageId) {
+            // The server must see the boundary even when the retained prefix is empty.
+            forkSource = {
+              threadData: JSON.stringify(repository),
+              title:
+                title ?? (typeof source.title === "string" ? source.title : ""),
+              preview: "",
+              messageCount: sourceMessages.length,
+              beforeMessageId,
+            };
+          }
         }
         let safeForkSource: Record<string, unknown> | undefined;
         if (forkSource) {
@@ -4189,6 +5790,7 @@ export function createAgentNativeAgentKitTransport(
             body: persistedChatJson(
               {
                 id: forkId,
+                ...(forkPurpose ? { forkPurpose } : {}),
                 ...(safeForkSource ? { source: safeForkSource } : {}),
                 ...(metadata ? { metadata } : {}),
               },
@@ -4235,9 +5837,15 @@ export function createAgentNativeAgentKitTransport(
         if (!response.ok) throw await responseError(response);
         trackRunFeedback({ runId, threadId, positive: value === "positive" });
       },
-      ...options.operations,
-      persistThreadSnapshot:
-        options.operations?.persistThreadSnapshot ?? persistThreadSnapshot,
+      ...hostOperations,
+      // Disabling client snapshot writes omits only this transport operation;
+      // the server's own thread history is unaffected.
+      ...(options.persistThreadSnapshots === false
+        ? {}
+        : {
+            persistThreadSnapshot:
+              hostPersistThreadSnapshot ?? persistThreadSnapshot,
+          }),
     },
   });
   const protocolStartRun = protocolTransport.startRun.bind(protocolTransport);
@@ -4253,6 +5861,9 @@ export function createAgentNativeAgentKitTransport(
       onRunOutcome({
         runId: record.turnId,
         threadId,
+        ...(typeof record.requestTurnId === "string"
+          ? { turnId: record.requestTurnId }
+          : {}),
         outcome: runOutcomeForCode(code),
         ...(code ? { code } : {}),
         ...(error instanceof Error && error.message
@@ -4271,11 +5882,14 @@ export function createAgentNativeAgentKitTransport(
       // coercion-ok: telemetry must never change how a start fails.
     }
   };
-  const startRun: typeof protocolTransport.startRun = async (
-    input,
-    context,
-  ) => {
+  const startRun = async (
+    input: Parameters<AgentKitProtocolAdapter["startRun"]>[0],
+    context: Parameters<AgentKitProtocolAdapter["startRun"]>[1],
+    beforeSubmit?: () => Promise<void>,
+  ): ReturnType<AgentKitProtocolAdapter["startRun"]> => {
     try {
+      await flushClientAppStateBeforeAgentTurn(context?.signal);
+      await beforeSubmit?.();
       return await protocolStartRun(input, context);
     } catch (error) {
       const record = asRecord(error);
@@ -4283,25 +5897,37 @@ export function createAgentNativeAgentKitTransport(
         typeof record?.activeRunId === "string"
           ? record.activeRunId
           : undefined;
-      const localRun = serverActiveRunId
-        ? await protocolTransport.getRun?.({
-            threadId: input.threadId,
-            runId: serverActiveRunId,
-          })
-        : null;
+      const submittedRunId =
+        typeof record?.submittedRunId === "string"
+          ? record.submittedRunId
+          : undefined;
+      const hasSubmittedReceipt =
+        typeof submittedRunId === "string" && submittedRunId.length > 0;
+      const localRun =
+        serverActiveRunId && !hasSubmittedReceipt
+          ? await protocolTransport.getRun?.({
+              threadId: input.threadId,
+              runId: serverActiveRunId,
+            })
+          : null;
       const activeRunId = localRun?.id ?? serverActiveRunId;
       const explicitNonSlotCode =
         typeof record?.code === "string" &&
         record.code !== "run_slot_busy" &&
+        record.code !== "queued_message_already_submitted" &&
         record.code !== "http_409";
       if (
         record?.status === 409 &&
         (error instanceof AgentKitRunSlotBusyError ||
           record.code === "run_slot_busy" ||
-          (typeof activeRunId === "string" && !explicitNonSlotCode))
+          (record.code === "queued_message_already_submitted" &&
+            hasSubmittedReceipt) ||
+          ((typeof activeRunId === "string" || hasSubmittedReceipt) &&
+            !explicitNonSlotCode))
       ) {
         const busy = new AgentKitRunSlotBusyError(
           typeof activeRunId === "string" ? activeRunId : undefined,
+          submittedRunId,
         );
         Object.assign(busy, { status: 409 });
         throw busy;
@@ -4320,6 +5946,11 @@ export function createAgentNativeAgentKitTransport(
     : `${apiUrl}/capabilities`;
   transport = {
     ...protocolTransport,
+    ...(defaultUploads ? { upload: defaultUploads.upload } : {}),
+    async dispose() {
+      defaultUploads?.dispose();
+      await protocolTransport.dispose();
+    },
     assertAiSetupReady,
     startRun: (input, context) => startRunTrackingRunningState(input, context),
     async discoverCapabilities(
@@ -4467,6 +6098,7 @@ export function createAgentNativeAgentKitTransport(
           switch (sourceEvent.type) {
             case "message.created":
             case "message.completed":
+            case "message.replaced":
               if (sourceEvent.message.role === "assistant") {
                 const messageId = foldedMessageIdFor(sourceEvent.message.id);
                 if (messageId && messageId !== sourceEvent.message.id) {
@@ -4588,5 +6220,7 @@ export function createAgentNativeAgentKitTransport(
       }
     },
   };
+  if (defaultUploads)
+    nativeUploadCleanups.set(transport, defaultUploads.dispose);
   return transport;
 }

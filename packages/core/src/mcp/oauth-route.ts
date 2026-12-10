@@ -1,4 +1,9 @@
-import { createHash, createHmac, timingSafeEqual } from "node:crypto";
+import {
+  createHash,
+  createHmac,
+  randomBytes,
+  timingSafeEqual,
+} from "node:crypto";
 
 import type { H3Event } from "h3";
 import { getHeader, getMethod, getQuery, setResponseStatus } from "h3";
@@ -9,16 +14,46 @@ import {
   getConfiguredAppBasePath,
   normalizeAppBasePath,
 } from "../server/app-base-path.js";
+import {
+  readAnalyticsAnonymousId,
+  readAnalyticsSessionId,
+} from "../server/attribution.js";
 import { getConfiguredLoginHtml, getSession } from "../server/auth.js";
 import {
   describeBearerCredentialRefusalWithRecovery,
   type BearerCredentialRefusal,
 } from "../server/bearer-credential-refusal.js";
 import { getAuthSecret } from "../server/better-auth-instance.js";
+import { requestAllowsConsentCategory } from "../server/consent-route.js";
 import { CREDENTIAL_MEMBERSHIP_UNAVAILABLE_MESSAGE } from "../server/credential-membership-unavailable.js";
 import { getOrigin } from "../server/google-oauth.js";
 import { readBody } from "../server/h3-helpers.js";
-import { trackAgentConnected } from "./agent-connected.js";
+import {
+  LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE,
+  refusesLocalDevCredential,
+} from "../server/local-dev-identity.js";
+import { serializeMcpSignupAttributionCookie } from "../server/mcp-signup-attribution.js";
+import {
+  ANALYTICS_ANONYMOUS_ID_COOKIE_NAME,
+  serializeAnalyticsAnonymousIdCookie,
+} from "../shared/analytics-anonymous-id.js";
+import {
+  ANALYTICS_SESSION_ID_COOKIE_NAME,
+  serializeAnalyticsSessionIdCookie,
+} from "../shared/analytics-session-id.js";
+import {
+  connectionApp,
+  connectionClientKey,
+  trackAgentConnected,
+} from "./agent-connected.js";
+import {
+  trackMcpOAuthAuthorizeOpened,
+  trackMcpOAuthLoginWallShown,
+  mcpClientKind,
+  mcpVendorForContext,
+  trackMcpOAuthTokenGrant,
+  type McpAnalyticsContext,
+} from "./analytics.js";
 import {
   McpCredentialIssuanceError,
   withMcpCredentialIssuance,
@@ -93,6 +128,101 @@ function redirect(location: string): Response {
     status: 302,
     headers: { Location: location, "Cache-Control": "no-store" },
   });
+}
+
+function analyticsIdentityForAuthorize(event: H3Event): {
+  anonymousId?: string;
+  sessionId?: string;
+  performanceAllowed: boolean;
+  setCookies: string[];
+} {
+  const cookieHeader = getHeader(event, "cookie") ?? null;
+  const performanceAllowed = requestAllowsConsentCategory(event, "performance");
+  const existingAnonymousId = performanceAllowed
+    ? readAnalyticsAnonymousId(cookieHeader)
+    : undefined;
+  const anonymousId = performanceAllowed
+    ? (existingAnonymousId ?? `mcp_${randomBytes(16).toString("base64url")}`)
+    : undefined;
+  const existingSessionId = performanceAllowed
+    ? readAnalyticsSessionId(cookieHeader)
+    : undefined;
+  const sessionId = performanceAllowed
+    ? (existingSessionId ?? `mcp_${randomBytes(16).toString("base64url")}`)
+    : undefined;
+  const setCookies = [
+    !existingAnonymousId && anonymousId
+      ? serializeAnalyticsAnonymousIdCookie(anonymousId)
+      : undefined,
+    !existingSessionId
+      ? serializeAnalyticsSessionIdCookie(sessionId)
+      : undefined,
+  ].filter((cookie): cookie is string => Boolean(cookie));
+  if (!performanceAllowed && cookieHeader) {
+    const cookieNamesToExpire = [
+      ANALYTICS_ANONYMOUS_ID_COOKIE_NAME,
+      ANALYTICS_SESSION_ID_COOKIE_NAME,
+    ];
+    for (const cookieName of cookieNamesToExpire) {
+      if (
+        cookieHeader
+          .split(";")
+          .some((cookie) => cookie.trim().startsWith(`${cookieName}=`))
+      ) {
+        setCookies.push(`${cookieName}=; path=/; max-age=0; SameSite=Lax`);
+      }
+    }
+  }
+
+  return {
+    ...(anonymousId ? { anonymousId } : {}),
+    ...(sessionId ? { sessionId } : {}),
+    performanceAllowed,
+    setCookies,
+  };
+}
+
+function appendSetCookies(response: Response, cookies: string[]): Response {
+  for (const cookie of cookies) response.headers.append("Set-Cookie", cookie);
+  return response;
+}
+
+function mcpSignupCookie(
+  event: H3Event,
+  input: AuthorizeAnalyticsInput,
+  identity: ReturnType<typeof analyticsIdentityForAuthorize>,
+): string | undefined {
+  const firstTouchPathAllowed = requestAllowsConsentCategory(
+    event,
+    "targeting",
+  );
+  const redirectHost = URL.canParse(input.redirectUri)
+    ? new URL(input.redirectUri).hostname
+    : undefined;
+  const vendor = mcpVendorForContext({
+    ...(input.clientName ? { clientName: input.clientName } : {}),
+    ...(redirectHost ? { redirectHost } : {}),
+  });
+  try {
+    return serializeMcpSignupAttributionCookie(
+      {
+        signupOrigin: "mcp_oauth",
+        ...(firstTouchPathAllowed && vendor ? { vendorHint: vendor } : {}),
+        ...("anonymousId" in identity && identity.anonymousId
+          ? { anonymousId: identity.anonymousId }
+          : {}),
+        ...(identity.sessionId ? { sessionId: identity.sessionId } : {}),
+        firstTouchPathAllowed,
+      },
+      getAuthSecret(),
+      new URL(getOrigin(event)).protocol === "https:",
+    );
+  } catch (error) {
+    console.error("[mcp-oauth] Could not sign signup attribution context:", {
+      errorType: error instanceof Error ? error.name : typeof error,
+    });
+    return undefined;
+  }
 }
 
 function isSameOriginPost(event: H3Event): boolean {
@@ -319,6 +449,13 @@ function protectedResourcePathFromRequest(
   }
   pathname = pathname.replace(/\/+$/, "");
   if (!pathname || pathname === "/") return undefined;
+  // RFC 9728 inserts the whole resource path after the well-known segment, so
+  // a mounted app (resource /dispatch/mcp) is asked about /dispatch/mcp.
+  const issuer = getMcpOAuthIssuer(event);
+  const basePath = issuer ? new URL(issuer).pathname.replace(/\/+$/, "") : "";
+  if (basePath && pathname.startsWith(`${basePath}/`)) {
+    pathname = pathname.slice(basePath.length);
+  }
   return (
     [
       MCP_PUBLIC_ROUTE_PREFIX,
@@ -562,6 +699,10 @@ function redirectWithCode(params: {
 
 function codeChallengeForVerifier(verifier: string): string {
   return createHash("sha256").update(verifier).digest("base64url");
+}
+
+function consentFormState(state: string | undefined): string {
+  return state ?? "";
 }
 
 function safeEqual(a: string, b: string): boolean {
@@ -827,6 +968,59 @@ async function readOAuthParams(
   return {};
 }
 
+interface AuthorizeAnalyticsInput {
+  issuer: string;
+  options: McpOAuthRouteOptions;
+  clientName: string | null;
+  redirectUri: string;
+  resource: string;
+  userId?: string;
+  anonymousId?: string;
+  sessionId?: string;
+  performanceAllowed: boolean;
+}
+
+function trackAuthorizeStage(
+  stage: "opened" | "login_wall",
+  input: AuthorizeAnalyticsInput,
+): void {
+  if (!input.performanceAllowed) return;
+  // The authorize page is the only way into a connection, so a tracking fault
+  // must not turn a sign-in into a failure.
+  try {
+    const ctx: McpAnalyticsContext = {
+      source: "http",
+      serverName:
+        input.options.appName || input.options.appId || "Agent-Native",
+      appId: connectionApp(input.issuer, input.options.appId),
+      ...(input.clientName ? { clientName: input.clientName } : {}),
+      // The key agent_connected reports, so a client's starts and finished
+      // connections join on it.
+      clientKey: connectionClientKey(input.clientName ?? "unknown"),
+      // Host only: the redirect URI's path and query can carry per-attempt values.
+      ...(URL.canParse(input.redirectUri)
+        ? { redirectHost: new URL(input.redirectUri).hostname }
+        : {}),
+      ...(input.userId ? { userId: input.userId } : {}),
+      ...(input.anonymousId ? { anonymousId: input.anonymousId } : {}),
+      ...(input.sessionId ? { sessionId: input.sessionId } : {}),
+    };
+    const route = input.resource.endsWith(MCP_DIRECTORY_ROUTE_PREFIX)
+      ? "directory"
+      : "mcp";
+    if (stage === "opened") {
+      trackMcpOAuthAuthorizeOpened(ctx, {
+        route,
+        signedIn: Boolean(input.userId),
+      });
+    } else {
+      trackMcpOAuthLoginWallShown(ctx, { route });
+    }
+  } catch (error) {
+    console.error("[mcp-oauth-analytics] Failed to record authorize:", error);
+  }
+}
+
 async function handleAuthorize(
   event: H3Event,
   options: McpOAuthRouteOptions,
@@ -890,6 +1084,15 @@ async function handleAuthorize(
   }
 
   const session = await getSession(event);
+  const analyticsIdentity = analyticsIdentityForAuthorize(event);
+  const analyticsInput: AuthorizeAnalyticsInput = {
+    issuer,
+    options,
+    clientName: client.clientName,
+    redirectUri,
+    resource,
+    ...analyticsIdentity,
+  };
   if (!session?.email) {
     if (params.prompt === "none") {
       return redirectWithOAuthError({
@@ -900,9 +1103,35 @@ async function handleAuthorize(
       });
     }
     const loginPage = getConfiguredLoginHtml(event);
-    return loginPage
+    // Only the real sign-in page (200) is a login wall; 503 is the deploy's
+    // setup-required page. The consent POST is the same visit continuing, not
+    // a second open.
+    if (loginPage?.status === 200) {
+      if (method === "GET") trackAuthorizeStage("opened", analyticsInput);
+      trackAuthorizeStage("login_wall", analyticsInput);
+    }
+    const response = loginPage
       ? html(loginPage.html, loginPage.status)
       : oauthError("login_required", "Sign in required", 401);
+    const setCookies =
+      loginPage?.status === 200 ? [...analyticsIdentity.setCookies] : [];
+    if (loginPage?.status === 200 && method === "GET") {
+      const attributionCookie = mcpSignupCookie(
+        event,
+        analyticsInput,
+        analyticsIdentity,
+      );
+      if (attributionCookie) setCookies.push(attributionCookie);
+    }
+    return appendSetCookies(response, setCookies);
+  }
+
+  if (refusesLocalDevCredential(session.email, event)) {
+    return oauthError(
+      "access_denied",
+      LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE,
+      403,
+    );
   }
 
   const scope = normalizeOAuthScope(params.scope);
@@ -924,34 +1153,41 @@ async function handleAuthorize(
   );
 
   if (method === "GET") {
-    return html(
-      renderConsentPage({
-        appName: options.appName || options.appId || "Agent-Native",
-        email: session.email,
-        clientName: client.clientName || client.clientId,
-        redirectUri,
-        scopes: scope.split(/\s+/),
-        organizations,
-        fields: {
-          response_type: "code",
-          client_id: clientId,
-          redirect_uri: redirectUri,
-          resource,
-          scope,
-          state: state ?? "",
-          code_challenge: params.code_challenge,
-          code_challenge_method: "S256",
-          organization_id: defaultOrganizationId ?? "",
-          consent_token: signConsentToken({
-            email: session.email,
-            clientId,
-            redirectUri,
+    trackAuthorizeStage("opened", {
+      ...analyticsInput,
+      userId: session.email,
+    });
+    return appendSetCookies(
+      html(
+        renderConsentPage({
+          appName: options.appName || options.appId || "Agent-Native",
+          email: session.email,
+          clientName: client.clientName || client.clientId,
+          redirectUri,
+          scopes: scope.split(/\s+/),
+          organizations,
+          fields: {
+            response_type: "code",
+            client_id: clientId,
+            redirect_uri: redirectUri,
             resource,
             scope,
-            codeChallenge: params.code_challenge,
-          }),
-        },
-      }),
+            state: consentFormState(state),
+            code_challenge: params.code_challenge,
+            code_challenge_method: "S256",
+            organization_id: defaultOrganizationId ?? "",
+            consent_token: signConsentToken({
+              email: session.email,
+              clientId,
+              redirectUri,
+              resource,
+              scope,
+              codeChallenge: params.code_challenge,
+            }),
+          },
+        }),
+      ),
+      analyticsIdentity.setCookies,
     );
   }
 
@@ -1134,6 +1370,9 @@ async function handleAuthorizationCodeGrant(
     return grantUnavailableError(CREDENTIAL_MEMBERSHIP_UNAVAILABLE_MESSAGE);
   }
   if (!row) return oauthError("invalid_grant", "Invalid or expired code");
+  if (refusesLocalDevCredential(row.ownerEmail, event)) {
+    return oauthError("invalid_grant", LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE);
+  }
   if (row.clientId !== clientId || row.redirectUri !== redirectUri) {
     return oauthError("invalid_grant", "Code was issued to another client");
   }
@@ -1218,6 +1457,9 @@ async function handleRefreshTokenGrant(
     return grantUnavailableError(CREDENTIAL_MEMBERSHIP_UNAVAILABLE_MESSAGE);
   }
   if (!existing) return oauthError("invalid_grant", "Invalid refresh token");
+  if (refusesLocalDevCredential(existing.ownerEmail, event)) {
+    return oauthError("invalid_grant", LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE);
+  }
   if (existing.clientId !== clientId) {
     return oauthError(
       "invalid_grant",
@@ -1285,13 +1527,89 @@ async function handleToken(
     return oauthError("invalid_request", "Method not allowed", 405);
   }
   const body = await readOAuthParams(event);
-  switch (body.grant_type) {
-    case "authorization_code":
-      return handleAuthorizationCodeGrant(event, body, options);
-    case "refresh_token":
-      return handleRefreshTokenGrant(event, body);
+  let response: Response;
+  try {
+    switch (body.grant_type) {
+      case "authorization_code":
+        response = await handleAuthorizationCodeGrant(event, body, options);
+        break;
+      case "refresh_token":
+        response = await handleRefreshTokenGrant(event, body);
+        break;
+      default:
+        return oauthError("unsupported_grant_type", "Unsupported grant_type");
+    }
+  } catch (error) {
+    await trackTokenOutcome(event, options, body, null);
+    throw error;
+  }
+  await trackTokenOutcome(event, options, body, response);
+  return response;
+}
+
+function tokenRefusalReason(description: unknown): string {
+  switch (description) {
+    case "Invalid refresh token":
+      return "unknown_or_revoked_refresh_token";
+    case "Invalid or expired code":
+      return "invalid_or_expired_code";
+    case "Refresh token belongs to another client":
+    case "Code was issued to another client":
+      return "client_mismatch";
+    case "PKCE verification failed":
+      return "pkce_failed";
+    case NOT_A_MEMBER_DESCRIPTION:
+      return "not_a_member";
+    case LOCAL_DEV_CREDENTIAL_REFUSED_MESSAGE:
+      return "local_dev_identity";
+    case CREDENTIAL_MEMBERSHIP_UNAVAILABLE_MESSAGE:
+      return "membership_unavailable";
     default:
-      return oauthError("unsupported_grant_type", "Unsupported grant_type");
+      return "other";
+  }
+}
+
+async function trackTokenOutcome(
+  event: H3Event,
+  options: McpOAuthRouteOptions,
+  body: Record<string, string>,
+  response: Response | null,
+): Promise<void> {
+  try {
+    const status = response?.status ?? 500;
+    let error: unknown;
+    let description: unknown;
+    if (response && !response.ok) {
+      const parsed = await response.clone().json();
+      error = parsed?.error;
+      description = parsed?.error_description;
+    }
+    const issuer = getMcpOAuthIssuer(event) ?? "";
+    trackMcpOAuthTokenGrant(
+      {
+        source: "http",
+        serverName: options.appName || options.appId || "Agent-Native",
+        appId: connectionApp(issuer, options.appId),
+      },
+      {
+        grantType: body.grant_type || "unknown",
+        outcome:
+          status < 400
+            ? "success"
+            : status >= 500 || error === "temporarily_unavailable"
+              ? "server_error"
+              : error === "invalid_grant"
+                ? "invalid_grant"
+                : "client_error",
+        ...(status >= 400
+          ? { reason: response ? tokenRefusalReason(description) : "exception" }
+          : {}),
+        status,
+        clientKind: mcpClientKind(body.client_id),
+      },
+    );
+  } catch (error) {
+    console.error("[mcp-oauth-analytics] Failed to record token grant:", error);
   }
 }
 

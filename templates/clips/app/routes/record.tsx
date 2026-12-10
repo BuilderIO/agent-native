@@ -4,11 +4,13 @@ import {
 } from "@agent-native/core/client/analytics";
 import {
   agentNativePath,
+  appApiPath,
   appBasePath,
 } from "@agent-native/core/client/api-path";
 import {
   callAction,
   getBrowserTabId,
+  tryCallActionKeepalive,
   useSession,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
@@ -18,6 +20,7 @@ import {
   isStoredButUnservableFinalizeError,
   waitForAcceptedRecordingAfterFinalizeError,
 } from "@shared/finalize-recovery";
+import type { CaptureQuality } from "@shared/recording-capture";
 import {
   classifyUploadResponseError,
   chunkUploadParallelism,
@@ -52,6 +55,7 @@ import { Navigate, useLocation, useNavigate } from "react-router";
 import { LocalRecordingPreview } from "@/components/recorder/local-recording-preview";
 import { StorageStatusRetry } from "@/components/recorder/storage-status-retry";
 import { Kbd } from "@/components/ui/kbd";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useDesktopPromo } from "@/hooks/use-desktop-promo";
 import {
   offerLocalRecording,
@@ -78,6 +82,10 @@ import {
   macPermissionGuidanceFor,
 } from "@/lib/capture-permissions";
 import {
+  INTAKE_CREATE_RETRY_DELAYS_MS,
+  shouldRetryIntakeCreateResponse,
+} from "@/lib/clip-intake-create-retry";
+import {
   COMPRESS_THRESHOLD_BYTES,
   COMPRESSION_ENABLED,
   MAX_UPLOAD_BYTES,
@@ -88,11 +96,6 @@ import {
   createCountdownAudioCue,
   type CountdownAudioCue,
 } from "@/lib/countdown-audio-cue";
-import {
-  readFirstRunStorageSetupDismissal,
-  saveFirstRunStorageSetupDismissal,
-  type FirstRunStorageSetupDismissal,
-} from "@/lib/first-run-storage-setup";
 import { LocalCopyOwnership } from "@/lib/local-copy-ownership";
 import { trackLocalRecordingSaved } from "@/lib/local-recording-saved";
 import {
@@ -129,14 +132,17 @@ import {
   decideRecordingVisibilityAction,
   isMobileRecorderRuntime,
 } from "@/lib/recording-visibility";
+import { reportFailedFetchWrite } from "@/lib/report-failed-fetch-write";
 import { uploadVideoBlobThumbnail } from "@/lib/thumbnail-capture";
-import { uploadChunkRequest } from "@/lib/upload-request";
+import { postUploadAbort, uploadChunkRequest } from "@/lib/upload-request";
 import {
   abandonUploadTarget,
   hostedUploadLimits,
   openUploadTarget,
-  uploadTargetAtStart,
+  prepareCaptureAfterUploadTarget,
+  retryDropUploadTargetRow,
   type CreatedUploadTarget,
+  UploadTargetError,
 } from "@/lib/upload-target";
 import { cn } from "@/lib/utils";
 import { probeVideoMetadata, resolveVideoMimeType } from "@/lib/video-metadata";
@@ -181,6 +187,7 @@ import {
   NO_MIC_DEVICE_ID,
   type DisplaySurface,
   type RecorderFinalizeResult,
+  type RecorderState,
   type RecordingMode,
 } from "@/components/recorder/recorder-engine";
 import {
@@ -253,6 +260,45 @@ const MAC_CAMERA_PREF_URL =
   "x-apple.systempreferences:com.apple.preference.security?Privacy_Camera";
 const MAC_MICROPHONE_PREF_URL =
   "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone";
+const RECORDING_STORAGE_STATUS_TIMEOUT_MS = 15_000;
+const RECORDING_UPLOAD_TARGET_TIMEOUT_MS = 30_000;
+const STORAGE_SETUP_REQUIRED_ERROR = "STORAGE_SETUP_REQUIRED";
+
+export function recordingStartErrorMessage(
+  error: unknown,
+  messages: {
+    storageStatusUnavailable: string;
+    hostedStorageUnavailable: string;
+    intakeStorageUnavailable: string;
+    accountMismatch: string;
+    streamingStorageUnavailable: string;
+    couldNotStartRecording: string;
+  },
+): string {
+  if (error instanceof UploadTargetError) {
+    switch (error.code) {
+      case "storage_setup_required":
+        return STORAGE_SETUP_REQUIRED_ERROR;
+      case "session_expired":
+        return "SESSION_EXPIRED";
+      case "storage_status_unavailable":
+        return messages.storageStatusUnavailable;
+      case "hosted_storage_unavailable":
+        return messages.hostedStorageUnavailable;
+      case "intake_storage_unavailable":
+        return messages.intakeStorageUnavailable;
+      case "recording_owner_mismatch":
+        return messages.accountMismatch;
+      case "streaming_upload_unavailable":
+        return messages.streamingStorageUnavailable;
+      case "upload_target_unavailable":
+        return messages.couldNotStartRecording;
+    }
+  }
+  return error instanceof Error
+    ? error.message
+    : messages.couldNotStartRecording;
+}
 
 type BrowserDocumentPolicy = {
   allowsFeature?: (feature: string) => boolean;
@@ -415,6 +461,7 @@ function getPolicyBlockedCaptureLabel(opts: {
 function directRecorderUrl(opts?: {
   mode?: RecordingMode;
   displaySurface?: DisplaySurface;
+  captureQuality?: CaptureQuality;
 }): string {
   if (typeof window === "undefined") return "/record";
   const url = new URL(window.location.href);
@@ -423,6 +470,9 @@ function directRecorderUrl(opts?: {
   }
   if (opts?.displaySurface) {
     url.searchParams.set("surface", opts.displaySurface);
+  }
+  if (opts?.captureQuality) {
+    url.searchParams.set("captureQuality", opts.captureQuality);
   }
   return url.toString();
 }
@@ -794,11 +844,8 @@ interface PendingRecording {
 const RECORDING_INTERRUPTED_REASON =
   "The recorder page closed before the recording finished saving.";
 
-const INTAKE_CREATE_RETRY_DELAYS_MS = [250, 500, 1_000, 2_000] as const;
-
-function isRetryableIntakeCreateStatus(status: number): boolean {
-  return [408, 409, 425, 429, 500, 502, 503, 504].includes(status);
-}
+const abandonRecordingStart = (id: string) =>
+  callAction("abandon-recording-start", { id });
 
 async function createRecordingRequest(
   url: string,
@@ -838,7 +885,7 @@ async function createRecordingRequest(
 
     if (
       !isIntakeRequest ||
-      !isRetryableIntakeCreateStatus(response.status) ||
+      !(await shouldRetryIntakeCreateResponse(response)) ||
       attempt >= INTAKE_CREATE_RETRY_DELAYS_MS.length
     ) {
       return response;
@@ -1228,11 +1275,13 @@ export function RecordingErrorCard({
 export function shouldRedirectToStorageSetupHome({
   storageSetupRequested,
   storageConfigured,
+  hostedStorage,
   hasPendingUpload,
   uiState,
 }: {
   storageSetupRequested: boolean;
   storageConfigured: boolean | null;
+  hostedStorage: boolean;
   hasPendingUpload: boolean;
   uiState: UiState;
 }): boolean {
@@ -1240,32 +1289,82 @@ export function shouldRedirectToStorageSetupHome({
     storageSetupRequested &&
     !hasPendingUpload &&
     uiState === "idle" &&
-    storageConfigured === true
+    storageConfigured === true &&
+    !hostedStorage
   );
+}
+
+export function storageSetupReason(
+  status: Pick<VideoStorageStatus, "denyReason"> | undefined,
+): string {
+  if (!status) return "status_unavailable";
+  // "disabled" means free hosted clips are off, not that a hosted clip was denied.
+  return status.denyReason && status.denyReason !== "disabled"
+    ? `hosted_${status.denyReason}`
+    : "storage_required";
 }
 
 export function shouldShowFirstRunStorageSetup({
   storageConfigured,
   storageStatusUnavailable,
-  dismissal,
+  localSqlChunkScratchAvailable,
   hasPendingUpload,
   isClipIntake,
   connectStorageRequested,
 }: {
   storageConfigured: boolean | null;
   storageStatusUnavailable: boolean;
-  dismissal: FirstRunStorageSetupDismissal;
+  localSqlChunkScratchAvailable?: boolean;
   hasPendingUpload: boolean;
   isClipIntake: boolean;
   connectStorageRequested: boolean;
 }): boolean {
   return (
+    !localSqlChunkScratchAvailable &&
     (storageConfigured === false ||
       (storageConfigured === null && storageStatusUnavailable)) &&
-    dismissal !== "dismissed" &&
     !hasPendingUpload &&
     !isClipIntake &&
     !connectStorageRequested
+  );
+}
+
+/** What a recorder released by a close or leave must do with its server row. */
+export function releasedCaptureCleanup(
+  recorderStage: RecorderState,
+  recordingAtRisk: boolean,
+): "none" | "abort" | "abort-and-discard" {
+  // Stopgap: the row is created before the countdown, so a take that never
+  // started must still be given up.
+  if (recorderStage === "pickingSources") return "abort-and-discard";
+  return recordingAtRisk ? "abort" : "none";
+}
+
+export function shouldRequestStorageSetup({
+  isClipIntake,
+  hasPendingUpload,
+  connectStorageRequested,
+  firstRunStorageSetup,
+  firstRunStorageSetupIntent,
+  hostedAllowanceExhausted,
+  localSqlChunkScratchAvailable,
+}: {
+  isClipIntake: boolean;
+  hasPendingUpload: boolean;
+  connectStorageRequested: boolean;
+  firstRunStorageSetup: boolean;
+  firstRunStorageSetupIntent: boolean;
+  hostedAllowanceExhausted: boolean;
+  localSqlChunkScratchAvailable: boolean;
+}): boolean {
+  return (
+    !isClipIntake &&
+    (hasPendingUpload ||
+      connectStorageRequested ||
+      (!localSqlChunkScratchAvailable &&
+        (firstRunStorageSetup ||
+          firstRunStorageSetupIntent ||
+          hostedAllowanceExhausted)))
   );
 }
 
@@ -1282,50 +1381,14 @@ export function isStorageStatusUnavailable({
 export function shouldPreserveFirstRunStorageSetupIntent({
   firstRunStorageSetup,
   currentIntent,
-  dismissal,
+  localSqlChunkScratchAvailable,
 }: {
   firstRunStorageSetup: boolean;
   currentIntent: boolean;
-  dismissal: FirstRunStorageSetupDismissal;
-}): boolean {
-  return dismissal !== "dismissed" && (firstRunStorageSetup || currentIntent);
-}
-
-export function shouldAllowSkippingStorageSetup({
-  firstRunStorageSetup,
-  firstRunStorageSetupIntent,
-  connectStorageRequested,
-  hasPendingUpload,
-  isClipIntake,
-}: {
-  firstRunStorageSetup: boolean;
-  firstRunStorageSetupIntent: boolean;
-  connectStorageRequested: boolean;
-  hasPendingUpload: boolean;
-  isClipIntake: boolean;
+  localSqlChunkScratchAvailable?: boolean;
 }): boolean {
   return (
-    !isClipIntake &&
-    !hasPendingUpload &&
-    (connectStorageRequested ||
-      firstRunStorageSetup ||
-      firstRunStorageSetupIntent)
-  );
-}
-
-export function shouldPersistFirstRunStorageSetupDismissal({
-  firstRunStorageSetup,
-  firstRunStorageSetupIntent,
-  connectStorageRequested,
-}: {
-  firstRunStorageSetup: boolean;
-  firstRunStorageSetupIntent: boolean;
-  connectStorageRequested: boolean;
-}): boolean {
-  return (
-    firstRunStorageSetup ||
-    firstRunStorageSetupIntent ||
-    connectStorageRequested
+    !localSqlChunkScratchAvailable && (firstRunStorageSetup || currentIntent)
   );
 }
 
@@ -1358,11 +1421,8 @@ export default function RecordRoute() {
     [authSession, completeUploadToast, t],
   );
   const [uiState, setUiState] = useState<UiState>("idle");
-  const [firstRunStorageSetupDismissal, setFirstRunStorageSetupDismissal] =
-    useState<FirstRunStorageSetupDismissal>(readFirstRunStorageSetupDismissal);
   const [firstRunStorageSetupIntent, setFirstRunStorageSetupIntent] =
     useState(false);
-  const [skipHostedStorageSetup, setSkipHostedStorageSetup] = useState(false);
   const [savingKind, setSavingKind] = useState<"recording" | "upload" | null>(
     null,
   );
@@ -1421,9 +1481,11 @@ export default function RecordRoute() {
     const params = new URLSearchParams(location.search);
     const mode = params.get("mode");
     const surface = params.get("surface");
+    const captureQuality = params.get("captureQuality");
     return {
       mode: getRecordingModeParam(mode),
       surface: getDisplaySurfaceParam(surface),
+      captureQuality: captureQuality === "motion" ? ("motion" as const) : null,
     };
   }, [location.search]);
   const extensionCapture = useMemo<ClipsExtensionCapture | null>(() => {
@@ -1457,27 +1519,34 @@ export default function RecordRoute() {
   const firstRunStorageSetup = shouldShowFirstRunStorageSetup({
     storageConfigured,
     storageStatusUnavailable,
-    dismissal: firstRunStorageSetupDismissal,
+    localSqlChunkScratchAvailable:
+      storageQuery.data?.localSqlChunkScratchAvailable === true,
     hasPendingUpload: pendingUploadFile,
     isClipIntake: !!clipIntake,
     connectStorageRequested,
   });
+  const localSqlChunkScratchAvailable =
+    storageQuery.data?.localSqlChunkScratchAvailable === true;
   useEffect(() => {
     setFirstRunStorageSetupIntent((currentIntent) =>
       shouldPreserveFirstRunStorageSetupIntent({
         firstRunStorageSetup,
         currentIntent,
-        dismissal: firstRunStorageSetupDismissal,
+        localSqlChunkScratchAvailable,
       }),
     );
-  }, [firstRunStorageSetup, firstRunStorageSetupDismissal]);
-  const storageSetupRequested =
-    !clipIntake &&
-    (pendingUploadFile ||
-      connectStorageRequested ||
-      firstRunStorageSetup ||
-      firstRunStorageSetupIntent ||
-      (hostedAllowanceExhausted && !skipHostedStorageSetup));
+  }, [firstRunStorageSetup, localSqlChunkScratchAvailable]);
+  const storageSetupRequested = shouldRequestStorageSetup({
+    isClipIntake: !!clipIntake,
+    hasPendingUpload: pendingUploadFile,
+    connectStorageRequested,
+    firstRunStorageSetup,
+    firstRunStorageSetupIntent,
+    hostedAllowanceExhausted,
+    localSqlChunkScratchAvailable,
+  });
+  const storageStatusLoading =
+    !clipIntake && storageConfigured === null && !storageStatusUnavailable;
   const showHostedClipsRemaining =
     storageQuery.data?.mode === "hosted" &&
     Boolean(storageQuery.data.hostedRemaining) &&
@@ -1552,11 +1621,6 @@ export default function RecordRoute() {
     );
   }, [pendingLocal?.id, pendingLocal?.needsStorage]);
   const [localCopy] = useState(() => new LocalCopyOwnership());
-  // A take's upload target while it resolves during the countdown.
-  const pendingUploadTargetRef = useRef<{
-    session: number;
-    target: Promise<CreatedUploadTarget | null>;
-  } | null>(null);
   const {
     hold: holdLocalCopy,
     release: releaseLocalCopy,
@@ -1566,42 +1630,31 @@ export default function RecordRoute() {
   // Settles once the current local upload, and its bookkeeping, has ended.
   const localUploadSettledRef = useRef<Promise<void> | null>(null);
   const localAutoRetryRef = useRef(0);
-  /** Point the engine at its server upload, or at a local-only copy. */
+  /** Point the engine at its server upload. */
   const applyUploadTarget = useCallback(
-    (engine: RecorderEngine, info: CreatedUploadTarget | null): string => {
-      if (info) {
-        const uploadChunkUrl = `${appBasePath()}${info.uploadChunkUrl}`;
-        const abortUrl = `${appBasePath()}${info.abortUrl}`;
-        pendingRef.current = {
-          id: info.id,
-          uploadChunkUrl,
-          abortUrl,
-          maxClipBytes: info.clientLimits?.maxClipBytes,
-          maxClipDurationMs: info.clientLimits?.maxClipDurationMs,
-        };
-        engine.setUploadTarget({
-          recordingId: info.id,
-          uploadUrl: uploadChunkUrl,
-          abortUrl,
-          resetUrl: info.resetChunksUrl
-            ? `${appBasePath()}${info.resetChunksUrl}`
-            : undefined,
-          uploadMode: info.uploadMode,
-          maxUploadBytes: info.clientLimits?.maxClipBytes,
-        });
-        void queryClient.invalidateQueries({
-          queryKey: VIDEO_STORAGE_STATUS_KEY,
-        });
-      } else {
-        const localId = newRecordingId();
-        pendingRef.current = {
-          id: localId,
-          uploadChunkUrl: "",
-          abortUrl: "",
-          localOnly: true,
-        };
-        engine.setLocalOnlyTarget(localId);
-      }
+    (engine: RecorderEngine, info: CreatedUploadTarget): string => {
+      const uploadChunkUrl = appApiPath(info.uploadChunkUrl);
+      const abortUrl = appApiPath(info.abortUrl);
+      pendingRef.current = {
+        id: info.id,
+        uploadChunkUrl,
+        abortUrl,
+        maxClipBytes: info.clientLimits?.maxClipBytes,
+        maxClipDurationMs: info.clientLimits?.maxClipDurationMs,
+      };
+      engine.setUploadTarget({
+        recordingId: info.id,
+        uploadUrl: uploadChunkUrl,
+        abortUrl,
+        resetUrl: info.resetChunksUrl
+          ? appApiPath(info.resetChunksUrl)
+          : undefined,
+        uploadMode: info.uploadMode,
+        maxUploadBytes: info.clientLimits?.maxClipBytes,
+      });
+      void queryClient.invalidateQueries({
+        queryKey: VIDEO_STORAGE_STATUS_KEY,
+      });
       localCopy.markRecordedHere(pendingRef.current.id);
       return pendingRef.current.id;
     },
@@ -1616,6 +1669,7 @@ export default function RecordRoute() {
     micDeviceId: string | null;
     micDeviceLabel?: string | null;
     cameraDeviceId: string | null;
+    captureQuality: CaptureQuality;
   } | null>(null);
   const previewVideoRef = useRef<HTMLVideoElement>(null);
   const fileUploadAbortRef = useRef<AbortController | null>(null);
@@ -1688,6 +1742,7 @@ export default function RecordRoute() {
       micDeviceId: string | null;
       micDeviceLabel?: string | null;
       cameraDeviceId: string | null;
+      captureQuality: CaptureQuality;
     }) => {
       const blockedFeature = isEmbeddedWindow()
         ? getPolicyBlockedCaptureLabel({
@@ -1727,6 +1782,7 @@ export default function RecordRoute() {
         const engine = new RecorderEngine({
           recordingId: "__pending__",
           mode: opts.mode,
+          captureQuality: opts.captureQuality,
           displaySurface: opts.displaySurface,
           micDeviceId: opts.micDeviceId,
           micDeviceLabel: opts.micDeviceLabel,
@@ -1831,21 +1887,44 @@ export default function RecordRoute() {
           folderId: folderIdFromUrl ?? undefined,
           mimeType: pickMimeType() || undefined,
           requestStreaming: canUseTimeslicedRecorderChunks(pickMimeType()),
+          captureMetadata: engine.getCaptureMetadata(),
         };
         engine.setBackupDetails({
           ownerEmail: authSessionEmailRef.current,
           title: recordingTitle,
           recordingPlatform: browserRecorderPlatform(),
         });
-        const dropRow = (id: string) =>
-          void callAction(
-            "trash-recording" as any,
-            { id, skipIfReady: true } as any,
-          ).catch(() => {
-            // coercion-ok: no row, or one already marked failed.
-          });
-        // The account signed in now, at capture start: the upload row is
-        // opened for it, and a later account switch records locally instead.
+        // A take that went stale before recording never started; its row is
+        // given up like that of a recorder that could not start.
+        const abandonStaleStart = (
+          info: { id: string; abortUrl: string } | null,
+        ) => {
+          const userCancelled = cancelledStartSessionRef.current === session;
+          if (userCancelled) cancelledStartSessionRef.current = null;
+          const failureCode = userCancelled
+            ? "user_cancelled"
+            : "recording_interrupted";
+          if (info) {
+            void abandonUploadTarget(
+              { id: info.id, abortUrl: appApiPath(info.abortUrl) },
+              {
+                intake: !!intake,
+                abandon: (id) =>
+                  retryDropUploadTargetRow(id, abandonRecordingStart),
+                abort: (abortUrl) =>
+                  postUploadAbort(abortUrl, {
+                    reason: userCancelled
+                      ? "Recording cancelled by user"
+                      : RECORDING_INTERRUPTED_REASON,
+                    failureCode,
+                    recorderStage: engine.getState(),
+                  }),
+              },
+            );
+          }
+          return failureCode;
+        };
+        // The account signed in now, at capture start, owns the upload row.
         const ownerAtCapture = authSessionEmailRef.current;
         const resolveTarget = () =>
           openUploadTarget({
@@ -1854,9 +1933,10 @@ export default function RecordRoute() {
             newId: newRecordingId,
             isStale,
             fetchStatus: async () => {
-              // coercion-ok: an unreadable status records locally; the upload step re-reads it.
-              const status = await fetchVideoStorageStatus().catch(() => null);
-              if (status) markStorageConfigured(status);
+              const status = await fetchVideoStorageStatus({
+                timeoutMs: RECORDING_STORAGE_STATUS_TIMEOUT_MS,
+              });
+              markStorageConfigured(status);
               return status;
             },
             create: (extra) =>
@@ -1874,12 +1954,12 @@ export default function RecordRoute() {
                       bugReport: reportContext ?? undefined,
                     }
                   : { ...recordingPayload, ...extra },
+                AbortSignal.timeout(RECORDING_UPLOAD_TARGET_TIMEOUT_MS),
               ),
-            dropRow,
+            dropRow: abandonRecordingStart,
             onCreateFailed: (cause) => {
-              // Recording continues locally; the cause must still be visible.
               console.warn(
-                "[recorder] create-recording failed; recording locally:",
+                "[recorder] create-recording failed; stopping before capture:",
                 cause,
               );
               trackEvent("clips_recording_create_failed", {
@@ -1889,7 +1969,10 @@ export default function RecordRoute() {
                   ? { status: cause.status }
                   : { message: cause.message }),
               });
-              if (cause.kind === "http" && cause.status === 503) {
+              if (
+                cause.kind === "http" &&
+                (cause.status === 503 || cause.storageSetupRequired)
+              ) {
                 void queryClient.invalidateQueries({
                   queryKey: VIDEO_STORAGE_STATUS_KEY,
                 });
@@ -1900,37 +1983,43 @@ export default function RecordRoute() {
         if (intake) {
           // An intake upload has no local-only fallback, so it is opened
           // before the countdown and its failures are shown right away.
-          const info = await resolveTarget();
+          const info = await prepareCaptureAfterUploadTarget(
+            resolveTarget,
+            async (target) => {
+              if (!isStale()) {
+                // Own the copy before the countdown, so no chunk is ever
+                // written to a copy another tab could see as abandoned.
+                await holdLocalCopy(applyUploadTarget(engine, target));
+              }
+            },
+          );
           if (isStale()) {
-            const userCancelled = cancelledStartSessionRef.current === session;
-            if (userCancelled) cancelledStartSessionRef.current = null;
+            const failureCode = abandonStaleStart(info);
             // coercion-ok: a stale take's transcript is discarded either way.
             await liveTranscription.stopAndWait().catch(() => "");
-            const failureCode = userCancelled
-              ? "user_cancelled"
-              : "recording_interrupted";
-            if (info) {
-              fetch(`${appBasePath()}${info.abortUrl}`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  reason: userCancelled
-                    ? "Recording cancelled by user"
-                    : RECORDING_INTERRUPTED_REASON,
-                  failureCode,
-                }),
-              }).catch(() => {});
-            }
             await engine.cancel(failureCode).catch(() => {});
             return;
           }
-          // Own the copy before the countdown, so no chunk is ever written to
-          // a copy another tab could see as abandoned.
-          await holdLocalCopy(applyUploadTarget(engine, info));
+          if (!info) {
+            throw new UploadTargetError("storage_status_unavailable");
+          }
         } else {
-          // Recording never waits on storage: the upload target resolves
-          // during the countdown and is applied when capture starts.
-          pendingUploadTargetRef.current = { session, target: resolveTarget() };
+          const info = await prepareCaptureAfterUploadTarget(
+            resolveTarget,
+            async (target) => {
+              if (!isStale()) {
+                await holdLocalCopy(applyUploadTarget(engine, target));
+              }
+            },
+          );
+          if (isStale()) {
+            await engine.cancel(abandonStaleStart(info)).catch(() => {});
+            return;
+          }
+          if (!info) {
+            throw new UploadTargetError("storage_status_unavailable");
+          }
+          void saveBugReportContextRef.current(info.id);
         }
         void protectLocalCopyStorage();
 
@@ -1939,33 +2028,29 @@ export default function RecordRoute() {
         setUiState("countdown");
       } catch (err) {
         if (isStale()) return;
-        const message =
-          err instanceof Error
-            ? err.message
-            : t("recordRoute.couldNotStartRecording");
+        const message = recordingStartErrorMessage(err, {
+          storageStatusUnavailable: t("storageSetup.statusUnavailable"),
+          hostedStorageUnavailable: t("storageSetup.hostedStorageUnavailable"),
+          intakeStorageUnavailable: t("recordRoute.intakeStorageUnavailable"),
+          accountMismatch: t("recordRoute.accountMismatch"),
+          streamingStorageUnavailable: t(
+            "recordRoute.streamingStorageUnavailable",
+          ),
+          couldNotStartRecording: t("recordRoute.couldNotStartRecording"),
+        });
         const pickerDismissed = isDismissedCapturePicker(err, message);
         await liveTranscription.stopAndWait().catch(() => "");
         const orphan = pendingRef.current;
         releaseLocalCopy();
-        if (orphan?.id && !orphan.localOnly) {
-          const intake = clipIntakeRef.current;
-          if (intake) {
-            fetch(orphan.abortUrl, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                reason: "upload_failed",
-                failureCode: "upload_failed",
-              }),
-            }).catch(() => {});
-          } else {
-            fetch(agentNativePath("/_agent-native/actions/trash-recording"), {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ id: orphan.id }),
-            }).catch(() => {});
-          }
-        }
+        void abandonUploadTarget(orphan, {
+          intake: !!clipIntakeRef.current,
+          abandon: abandonRecordingStart,
+          abort: (abortUrl) =>
+            postUploadAbort(abortUrl, {
+              reason: "upload_failed",
+              failureCode: "upload_failed",
+            }),
+        });
         try {
           await engineRef.current?.cancel("upload_failed");
         } catch {
@@ -1976,13 +2061,16 @@ export default function RecordRoute() {
         pendingRef.current = null;
         engineRef.current = null;
         if (pickerDismissed) {
-          setError(null);
-          setUiState("idle");
+          setError(t("recordRoute.couldNotStartRecording"));
+          setUiState("error");
           return;
         }
         setError(message);
         setUiState("error");
-        if (message !== "SESSION_EXPIRED") {
+        if (
+          message !== "SESSION_EXPIRED" &&
+          message !== STORAGE_SETUP_REQUIRED_ERROR
+        ) {
           showRecordingErrorToast(message);
         }
       }
@@ -2220,7 +2308,7 @@ export default function RecordRoute() {
         createdId = info.id;
         fileUploadRecordingIdRef.current = createdId;
         fileUploadAbortUrlRef.current =
-          intake && info.abortUrl ? `${appBasePath()}${info.abortUrl}` : null;
+          intake && info.abortUrl ? appApiPath(info.abortUrl) : null;
         if (!intake) await saveBugReportContextRef.current(info.id);
         if (isStale()) throw makeAbortError("Upload cancelled");
         if (!intake) {
@@ -2234,7 +2322,7 @@ export default function RecordRoute() {
           });
         }
         if (isStale()) throw makeAbortError("Upload cancelled");
-        const uploadBase = `${appBasePath()}${info.uploadChunkUrl}`;
+        const uploadBase = appApiPath(info.uploadChunkUrl);
 
         const totalChunks = Math.max(
           1,
@@ -2532,7 +2620,7 @@ export default function RecordRoute() {
         if (createdId && !serverRejectedTooLarge && !preserveBufferedChunks) {
           fetch(
             fileUploadAbortUrlRef.current ??
-              `${appBasePath()}/api/uploads/${createdId}/abort`,
+              appApiPath(`/api/uploads/${createdId}/abort`),
             {
               method: "POST",
               headers: { "Content-Type": "application/json" },
@@ -2656,29 +2744,6 @@ export default function RecordRoute() {
     const engine = engineRef.current;
     if (!engine) return;
     try {
-      const pendingTarget = pendingUploadTargetRef.current;
-      pendingUploadTargetRef.current = null;
-      if (pendingTarget) {
-        // A target still resolving never delays capture: this take records
-        // into the local copy, and a row that opens late is dropped.
-        const target = await uploadTargetAtStart(
-          pendingTarget.target,
-          (late) => {
-            void callAction(
-              "trash-recording" as any,
-              { id: late.id, skipIfReady: true } as any,
-            ).catch(() => {
-              // coercion-ok: no row, or one already marked failed.
-            });
-          },
-        );
-        if (startSessionRef.current !== pendingTarget.session) return;
-        const id = applyUploadTarget(engine, target);
-        if (target) void saveBugReportContextRef.current(target.id);
-        // Own the copy before its first chunk, so another tab never sees it
-        // as abandoned.
-        await holdLocalCopy(id);
-      }
       await engine.start();
       const captureType = captureTypeFor(recordingMode, resolvedDisplaySurface);
       recordingCaptureTypeRef.current = captureType;
@@ -2734,19 +2799,11 @@ export default function RecordRoute() {
       // the copy's lock. The copy itself is kept, so nothing recorded is lost.
       void abandonUploadTarget(pendingRef.current, {
         intake: !!clipIntakeRef.current,
-        trash: (id) =>
-          callAction(
-            "trash-recording" as any,
-            { id, skipIfReady: true } as any,
-          ),
+        abandon: abandonRecordingStart,
         abort: (abortUrl) =>
-          fetch(abortUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              reason: "The recorder could not start.",
-              failureCode: "upload_failed",
-            }),
+          postUploadAbort(abortUrl, {
+            reason: "The recorder could not start.",
+            failureCode: "upload_failed",
           }),
       });
       pendingRef.current = null;
@@ -2762,9 +2819,7 @@ export default function RecordRoute() {
       showRecordingErrorToast(message);
     }
   }, [
-    applyUploadTarget,
     extensionCapture,
-    holdLocalCopy,
     recordingMode,
     releaseLocalCopy,
     resolvedDisplaySurface,
@@ -3582,11 +3637,14 @@ export default function RecordRoute() {
           }),
         }).catch(() => {});
       } else {
-        fetch(agentNativePath("/_agent-native/actions/trash-recording"), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ id: pendingId, skipIfReady: true }),
-        }).catch(() => {});
+        // The abort handler owns hosted allowance release after confirming cleanup.
+        reportFailedFetchWrite(
+          fetch(agentNativePath("/_agent-native/actions/trash-recording"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: pendingId, skipIfReady: true }),
+          }),
+        );
       }
     }
     if (uploadRecordingId) {
@@ -3600,11 +3658,13 @@ export default function RecordRoute() {
           }),
         }).catch(() => {});
       } else {
-        fetch(agentNativePath("/_agent-native/actions/trash-recording"), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ id: uploadRecordingId, skipIfReady: true }),
-        }).catch(() => {});
+        reportFailedFetchWrite(
+          fetch(agentNativePath("/_agent-native/actions/trash-recording"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: uploadRecordingId, skipIfReady: true }),
+          }),
+        );
       }
     }
     setCameraStream(null);
@@ -3957,20 +4017,38 @@ export default function RecordRoute() {
       // the local copy is what the next visit offers to finish uploading.
       const unsaved = engine.hasRecordingAtRisk();
       const fence = engine.getUploadAbortFence();
+      const recorderStage = engine.getState();
       const flushed = engine.release();
-      if (unsaved && pending && !pending.localOnly && pending.abortUrl) {
-        fetch(pending.abortUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          keepalive: true,
-          body: JSON.stringify({
+      const cleanup = releasedCaptureCleanup(recorderStage, unsaved);
+      if (
+        cleanup !== "none" &&
+        pending &&
+        !pending.localOnly &&
+        pending.abortUrl
+      ) {
+        const abort = (abortUrl: string) =>
+          postUploadAbort(abortUrl, {
             reason: RECORDING_INTERRUPTED_REASON,
             failureCode: "recording_interrupted",
+            recorderStage,
             ...fence,
-          }),
-        }).catch(() => {
-          // coercion-ok: the page is closing; the lease reaper is the fallback.
-        });
+          });
+        if (cleanup === "abort-and-discard") {
+          void abandonUploadTarget(pending, {
+            intake: !!clipIntakeRef.current,
+            abandon: (id) =>
+              tryCallActionKeepalive("abandon-recording-start", { id })
+                .completion ??
+              Promise.reject(
+                new Error("No keepalive budget left to discard the row."),
+              ),
+            abort,
+          });
+        } else {
+          abort(pending.abortUrl).catch(() => {
+            // coercion-ok: the page is closing; the lease reaper is the fallback.
+          });
+        }
       }
       if (reason === "unmount") {
         await localCopy.releaseAfter(flushed, uploadSettled);
@@ -4035,6 +4113,7 @@ export default function RecordRoute() {
     onDialogOpenChange,
     onCloseAutoFocus,
     confirmLeave,
+    leavePromptKey,
   } = useRecordingLeaveGuard(
     // An in-app link away from a stopped recording is safe once its local
     // copy is written; only a live recording or a memory-only copy is lost.
@@ -4072,38 +4151,16 @@ export default function RecordRoute() {
   // to finish it.
   const showBackButton =
     uiState === "idle" || uiState === "error" || uiState === "pendingUpload";
-  // Recording can start locally after the first storage choice is skipped.
+  // Free hosted clips count as configured, but a connect request still means
+  // the user wants their own Builder storage.
+  const hostedStorage = !clipIntake && storageQuery.data?.mode === "hosted";
   const showStorageSetupFirst =
     storageSetupRequested &&
-    (storageConfigured === false || storageStatusUnavailable);
-  const canSkipStorageSetup = shouldAllowSkippingStorageSetup({
-    firstRunStorageSetup: firstRunStorageSetup || hostedAllowanceExhausted,
-    firstRunStorageSetupIntent:
-      firstRunStorageSetupIntent || hostedAllowanceExhausted,
-    connectStorageRequested,
-    hasPendingUpload: pendingUploadFile,
-    isClipIntake: !!clipIntake,
-  });
+    (storageConfigured === false ||
+      storageStatusUnavailable ||
+      (hostedStorage && connectStorageRequested));
   const showStorageStatusUnavailable =
     storageStatusUnavailable && storageSetupRequested;
-  const skipStorageSetup = () => {
-    setFirstRunStorageSetupIntent(false);
-    if (hostedAllowanceExhausted) setSkipHostedStorageSetup(true);
-    if (
-      shouldPersistFirstRunStorageSetupDismissal({
-        firstRunStorageSetup,
-        firstRunStorageSetupIntent,
-        connectStorageRequested,
-      })
-    ) {
-      saveFirstRunStorageSetupDismissal();
-      setFirstRunStorageSetupDismissal("dismissed");
-    }
-    const params = new URLSearchParams(location.search);
-    params.delete("connectStorage");
-    const search = params.toString();
-    void navigate(`/record${search ? `?${search}` : ""}`, { replace: true });
-  };
   const configureFirstRunStorage = (status?: VideoStorageStatus) => {
     markStorageConfigured(status);
     void navigate("/home", { replace: true });
@@ -4113,6 +4170,7 @@ export default function RecordRoute() {
     shouldRedirectToStorageSetupHome({
       storageSetupRequested,
       storageConfigured,
+      hostedStorage,
       hasPendingUpload: pendingUploadFile,
       uiState,
     })
@@ -4161,7 +4219,17 @@ export default function RecordRoute() {
               </div>
             ) : null}
             <div className="min-w-0">
-              {showStorageSetupFirst ? (
+              {storageStatusLoading ? (
+                <div
+                  className="grid gap-3 rounded-2xl border border-border bg-card p-3"
+                  aria-busy="true"
+                >
+                  <Skeleton className="mx-auto h-8 w-56 rounded-md" />
+                  <Skeleton className="h-10 w-full rounded-md" />
+                  <Skeleton className="h-10 w-full rounded-md" />
+                  <Skeleton className="h-11 w-full rounded-md" />
+                </div>
+              ) : showStorageSetupFirst ? (
                 <div className="flex flex-col gap-2">
                   {showStorageStatusUnavailable ? (
                     <StorageStatusRetry
@@ -4174,7 +4242,6 @@ export default function RecordRoute() {
                         ? configureFirstRunStorage
                         : markStorageConfigured
                     }
-                    onSkip={canSkipStorageSetup ? skipStorageSetup : undefined}
                     title={
                       hostedAllowanceExhausted
                         ? t("recordRoute.hostedClipsExhaustedTitle")
@@ -4185,8 +4252,10 @@ export default function RecordRoute() {
                         ? t("recordRoute.hostedClipsExhaustedDescription")
                         : undefined
                     }
+                    showBuilderStorageOffer={!hostedAllowanceExhausted}
                     connectSource="clips_record_storage_setup_card"
                     connectFlow="record"
+                    setupReason={storageSetupReason(storageQuery.data)}
                   />
                 </div>
               ) : showStorageStatusUnavailable ? (
@@ -4194,17 +4263,6 @@ export default function RecordRoute() {
                   <StorageStatusRetry
                     onRetry={() => void storageQuery.refetch()}
                   />
-                  {canSkipStorageSetup ? (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      className="self-center text-muted-foreground"
-                      onClick={skipStorageSetup}
-                    >
-                      {t("agentChat.onboarding.skipForNow")}
-                    </Button>
-                  ) : null}
                 </div>
               ) : (
                 <div className="grid gap-2">
@@ -4217,6 +4275,10 @@ export default function RecordRoute() {
                     initialDisplaySurface={
                       rememberedRecorderOptions?.displaySurface ??
                       initialRecorderOptions.surface
+                    }
+                    initialCaptureQuality={
+                      rememberedRecorderOptions?.captureQuality ??
+                      initialRecorderOptions.captureQuality
                     }
                   />
                   {showHostedClipsRemaining && storageQuery.data ? (
@@ -4278,6 +4340,7 @@ export default function RecordRoute() {
                           !!bufferedEngineRef.current,
                         )}`
                   }
+                  showBuilderStorageOffer={!hostedAllowanceExhausted}
                   connectedDescription={t(
                     "recordRoute.storageConnectedUploading",
                   )}
@@ -4285,7 +4348,6 @@ export default function RecordRoute() {
                   key={pendingLocal.id}
                   recordingAttemptId={pendingLocal.id}
                   connectFlow="record_first"
-                  openSettingsInNewTab
                 />
               </>
             ) : (
@@ -4543,6 +4605,7 @@ export default function RecordRoute() {
 
       <AlertDialog open={leavePromptOpen} onOpenChange={onDialogOpenChange}>
         <AlertDialogContent
+          key={leavePromptKey}
           onCloseAutoFocus={onCloseAutoFocus}
           className="max-w-md"
         >
@@ -4615,19 +4678,15 @@ export default function RecordRoute() {
       {/* Error state */}
       {uiState === "error" && error && (
         <RecorderRouteViewport>
-          {error.includes("No video storage configured") ? (
+          {error === STORAGE_SETUP_REQUIRED_ERROR ||
+          error.includes("No video storage configured") ? (
             <div className="w-full max-w-md">
               <StorageSetupCard
                 onConfigured={(status) => {
                   markStorageConfigured(status);
                   setError(null);
                   setUiState("idle");
-                  const opts = pendingStartOptsRef.current;
-                  if (opts) {
-                    window.setTimeout(() => {
-                      void startFlow(opts);
-                    }, 0);
-                  }
+                  // Capture APIs need a fresh user gesture after the setup flow.
                 }}
                 title={
                   hostedAllowanceExhausted
@@ -4639,8 +4698,9 @@ export default function RecordRoute() {
                     ? t("recordRoute.hostedClipsExhaustedDescription")
                     : undefined
                 }
+                showBuilderStorageOffer={!hostedAllowanceExhausted}
                 connectedDescription={t(
-                  "recordRoute.storageConnectedReopeningRecorder",
+                  "recordRoute.storageConnectedRecorderReady",
                 )}
                 connectSource="clips_record_error_storage_setup_card"
                 connectFlow="record"

@@ -8,6 +8,7 @@ const actionMocks = vi.hoisted(() => ({ callAction: vi.fn() }));
 
 vi.mock("./use-action.js", () => actionMocks);
 
+import { getModelOptionLabel } from "../agent/model-version.js";
 import { invalidateClientStatusRequests } from "./client-status-requests.js";
 import {
   loadChatModelCatalog,
@@ -88,12 +89,20 @@ function ChatModelsProbe({
           )
           .join(",")}
       </span>
+      <span data-testid={`${id}-load-state`}>
+        {models.isLoading ? "loading" : models.isError ? "error" : "loaded"}
+      </span>
       <span data-testid={`${id}-selection-ready`}>
         {String(models.selectionReady)}
       </span>
       <span data-testid={`${id}-unavailable-selection`}>
         {models.unavailableSelection
           ? `${models.unavailableSelection.engine}:${models.unavailableSelection.model}`
+          : ""}
+      </span>
+      <span data-testid={`${id}-default-selection`}>
+        {models.defaultSelection
+          ? `${models.defaultSelection.engine}:${models.defaultSelection.model}`
           : ""}
       </span>
       <span data-testid={`${id}-ollama-models`}>
@@ -202,6 +211,32 @@ describe("useChatModels", () => {
     });
   });
 
+  it("shares one engine-list read between pickers loading at once", async () => {
+    stubCatalog({ engines: [] });
+    actionMocks.callAction.mockClear();
+
+    await Promise.all([loadChatModelCatalog(), loadChatModelCatalog()]);
+
+    expect(actionMocks.callAction).toHaveBeenCalledTimes(1);
+  });
+
+  it("reads the engine list again after a configuration change", async () => {
+    stubCatalog({ engines: [] });
+    actionMocks.callAction.mockClear();
+    let answer: (value: unknown) => void = () => {};
+    actionMocks.callAction.mockImplementationOnce(
+      () => new Promise((resolve) => (answer = resolve)),
+    );
+
+    const before = loadChatModelCatalog();
+    window.dispatchEvent(new Event("agent-engine:configured-changed"));
+    const after = loadChatModelCatalog();
+    answer({ engines: [] });
+    await Promise.all([before, after]);
+
+    expect(actionMocks.callAction).toHaveBeenCalledTimes(2);
+  });
+
   it("does not probe framework model endpoints when disabled", async () => {
     await act(async () => {
       root.render(<ChatModelsProbe enabled={false} />);
@@ -283,7 +318,7 @@ describe("useChatModels", () => {
           name: "builder",
           label: "Builder.io Gateway",
           supportedModels: ["gpt-6-luna"],
-          runtimeSupportedModels: ["gpt-6-luna", "gemini-3-8-flash"],
+          runtimeSupportedModels: ["gpt-6-luna", "gemini-4-hydrogen"],
           requiredEnvVars: ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"],
         },
       ],
@@ -294,7 +329,34 @@ describe("useChatModels", () => {
 
     expect(catalog.state).toBe("available");
     if (catalog.state !== "available") return;
-    expect(catalog.defaultModel).toBe("gemini-3-8-flash");
+    expect(catalog.defaultModel).toBe("gemini-4-hydrogen");
+  });
+
+  it("carries Builder's keep-unlisted flag into the loaded engine config", async () => {
+    stubCatalog({
+      builderConnected: true,
+      engines: [
+        {
+          name: "builder",
+          label: "Builder.io Gateway",
+          defaultModel: "gpt-6-luna",
+          supportedModels: ["gpt-6-luna"],
+          keepsUnlistedModels: true,
+          requiredEnvVars: ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"],
+        },
+      ],
+      current: { engine: "builder", model: "gpt-6-luna" },
+    });
+
+    const catalog = await loadChatModelCatalog();
+
+    expect(catalog.state).toBe("available");
+    if (catalog.state !== "available") return;
+    const engine = catalog.currentModelEngine;
+    expect(engine?.keepsUnlistedModels).toBe(true);
+    expect(
+      getModelOptionLabel("gemini-5-nova", engine ?? undefined),
+    ).not.toContain("→");
   });
 
   it("preserves the default model for an engine with custom model IDs", async () => {
@@ -324,16 +386,16 @@ describe("useChatModels", () => {
     ).toBe("openai/gpt-5.6-luna");
   });
 
-  it("defaults effort to high", async () => {
+  it("leaves effort unset by default", async () => {
     await act(async () => {
       root.render(<ChatModelsProbe enabled={false} />);
       await Promise.resolve();
     });
 
-    expect(container.textContent).toContain(":high:");
+    expect(container.textContent).toContain(":auto:");
   });
 
-  it("migrates a persisted legacy auto selection to high", async () => {
+  it("keeps a persisted auto selection unset", async () => {
     window.localStorage.setItem(
       "legacy-reasoning-selection",
       JSON.stringify({ model: "claude-sonnet-5", effort: "auto" }),
@@ -349,7 +411,7 @@ describe("useChatModels", () => {
       await Promise.resolve();
     });
 
-    expect(container.textContent).toContain("claude-sonnet-5:high:");
+    expect(container.textContent).toContain("claude-sonnet-5:auto:");
   });
 
   it("upgrades a persisted GPT selection to the newest model in that engine", async () => {
@@ -748,6 +810,53 @@ describe("useChatModels", () => {
     );
   });
 
+  it("keeps a saved Builder model across a reload that finds it missing from the catalog", async () => {
+    const storageKey = "deepseek-reload-selection";
+    const saved = {
+      engine: "builder",
+      model: "deepseek-v4-pro",
+      effort: "auto",
+    };
+    window.localStorage.setItem(storageKey, JSON.stringify(saved));
+    const mount = async (supportedModels: string[]) => {
+      invalidateClientStatusRequests();
+      stubCatalog({
+        builderConnected: true,
+        engines: [
+          {
+            name: "builder",
+            label: "Builder.io Gateway",
+            defaultModel: "gpt-6-luna",
+            supportedModels,
+            modelSelection: { state: "selected" },
+            requiredEnvVars: ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"],
+          },
+        ],
+        current: { engine: "builder", model: "gpt-6-luna" },
+      });
+      await act(async () => {
+        root.render(<ChatModelsProbe enabled storageKey={storageKey} />);
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+    };
+    const selectedModel = () =>
+      container.querySelector('[data-testid="probe-selected-model"]')
+        ?.textContent;
+
+    await mount(["gpt-6-luna"]);
+    expect(selectedModel()).toBe("gpt-6-luna");
+    await act(async () => root.unmount());
+    root = createRoot(container);
+
+    await mount(["gpt-6-luna", "deepseek-v4-pro"]);
+
+    expect(selectedModel()).toBe("deepseek-v4-pro");
+    expect(JSON.parse(window.localStorage.getItem(storageKey) ?? "{}")).toEqual(
+      saved,
+    );
+  });
+
   it("replaces an unroutable default with a model the catalog can serve", async () => {
     stubCatalog({
       engines: [
@@ -773,6 +882,36 @@ describe("useChatModels", () => {
     )?.textContent;
     expect(selected).not.toBe("gpt-5-6-luna");
     expect(["claude-sonnet-5", "claude-opus-4-8"]).toContain(selected);
+  });
+
+  it("starts on the app's default model and effort, not the first one listed", async () => {
+    stubCatalog({
+      engines: [
+        {
+          name: "anthropic",
+          label: "Claude",
+          supportedModels: ["claude-haiku-5-5", "claude-sonnet-5-5"],
+          requiredEnvVars: ["ANTHROPIC_API_KEY"],
+        },
+      ],
+      configuredKeys: ["ANTHROPIC_API_KEY"],
+      current: { engine: "anthropic", model: "claude-sonnet-5-5" },
+    });
+
+    await act(async () => {
+      root.render(<ChatModelsProbe enabled storageKey="app-default" />);
+    });
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(
+      container.querySelector('[data-testid="probe-selected-model"]')
+        ?.textContent,
+    ).toBe("claude-sonnet-5-5");
+    expect(container.querySelector("button")?.textContent).toContain(
+      "claude-sonnet-5-5:auto:",
+    );
   });
 
   it("refreshes the active picker catalog after engine configuration changes", async () => {
@@ -933,6 +1072,52 @@ describe("useChatModels", () => {
       container.querySelector('[data-testid="probe-unavailable-selection"]')
         ?.textContent,
     ).toBe("");
+  });
+
+  it("offers the default engine's model while a stored choice is unavailable", async () => {
+    const storageKey = "comment-ai-model-selection";
+    window.localStorage.setItem(
+      storageKey,
+      JSON.stringify({ engine: "builder", model: "gpt-retired" }),
+    );
+    stubCatalog({
+      engines: [
+        {
+          name: "anthropic",
+          label: "Claude",
+          supportedModels: ["claude-sonnet-5"],
+          requiredEnvVars: ["ANTHROPIC_API_KEY"],
+        },
+        {
+          name: "ai-sdk:openrouter",
+          label: "OpenRouter",
+          supportedModels: ["claude-sonnet-5"],
+          requiredEnvVars: ["OPENROUTER_API_KEY"],
+        },
+      ],
+      configuredKeys: ["ANTHROPIC_API_KEY", "OPENROUTER_API_KEY"],
+      current: { engine: "ai-sdk:openrouter", model: "claude-sonnet-5" },
+    });
+
+    await act(async () => {
+      root.render(
+        <ChatModelsProbe
+          enabled
+          storageKey={storageKey}
+          unavailableSelectionPolicy="require-explicit"
+        />,
+      );
+      await Promise.resolve();
+    });
+
+    expect(
+      container.querySelector('[data-testid="probe-unavailable-selection"]')
+        ?.textContent,
+    ).toBe("builder:gpt-retired");
+    expect(
+      container.querySelector('[data-testid="probe-default-selection"]')
+        ?.textContent,
+    ).toBe("ai-sdk:openrouter:claude-sonnet-5");
   });
 
   it("replaces the static Ollama suggestion list with the server's installed models", async () => {
@@ -1118,6 +1303,72 @@ describe("useChatModels", () => {
         container.querySelector('[data-testid="probe-catalog-state"]')
           ?.textContent,
       ).toBe("anthropic:true");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("reports a catalog that stays unreadable as an error, not an empty list", async () => {
+    vi.useFakeTimers();
+    try {
+      actionMocks.callAction.mockResolvedValue({
+        engines: [
+          {
+            name: "anthropic",
+            label: "Claude",
+            supportedModels: ["claude-sonnet-5"],
+            requiredEnvVars: ["ANTHROPIC_API_KEY"],
+          },
+        ],
+      });
+      let statusDown = true;
+      vi.stubGlobal(
+        "fetch",
+        vi.fn(async (input: unknown) => {
+          const url = String(input);
+          if (statusDown) return new Response("down", { status: 503 });
+          if (url.includes("env-status")) {
+            return Response.json([
+              { key: "ANTHROPIC_API_KEY", configured: true },
+            ]);
+          }
+          if (url.includes("builder/status")) {
+            return Response.json({ configured: false });
+          }
+          return new Response("{}");
+        }),
+      );
+      const loadState = () =>
+        container.querySelector('[data-testid="probe-load-state"]')
+          ?.textContent;
+      const catalogState = () =>
+        container.querySelector('[data-testid="probe-catalog-state"]')
+          ?.textContent;
+
+      await act(async () => {
+        root.render(<ChatModelsProbe enabled storageKey="unreadable" />);
+        await Promise.resolve();
+      });
+      expect(loadState()).toBe("loading");
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(250);
+      });
+      expect(loadState()).toBe("loading");
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1_000);
+      });
+      expect(loadState()).toBe("error");
+      expect(catalogState()).toBe("");
+
+      statusDown = false;
+      await act(async () => {
+        window.dispatchEvent(new Event("agent-engine:configured-changed"));
+        await vi.advanceTimersByTimeAsync(0);
+      });
+      expect(loadState()).toBe("loaded");
+      expect(catalogState()).toBe("anthropic:true");
     } finally {
       vi.useRealTimers();
     }

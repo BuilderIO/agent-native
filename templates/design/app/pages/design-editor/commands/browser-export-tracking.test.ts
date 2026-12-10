@@ -17,7 +17,12 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@/lib/design-relay-tracking", () => ({
   trackDesignRelay: mocks.trackDesignRelay,
 }));
-vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { success: vi.fn(), error: vi.fn() } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 vi.mock("@/lib/png-clipboard", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/png-clipboard")>()),
   canCopyPngToClipboard: mocks.canCopyPngToClipboard,
@@ -207,16 +212,12 @@ describe("PDF download", () => {
       exportTracking,
       fallbackExportName: (extension: string) => `design.${extension}`,
       pngExportingRef: ref,
-      renderPngBlob,
-      resolveSelectedScreensBounds: () => ({
-        x: 0,
-        y: 0,
+      renderPngCapture: async () => ({
+        blob: await renderPngBlob(),
         width: 100,
         height: 100,
+        scale: 2,
       }),
-      resolvePngCaptureTarget: () => {
-        throw new Error("selected-screen bounds skip the capture target");
-      },
       setPngExporting: () => undefined,
       showRasterCaptureError: () => undefined,
       t,
@@ -279,6 +280,7 @@ describe("All-screens PDF download", () => {
       exportTracking,
       fallbackExportName: (extension: string) => `design.${extension}`,
       overviewScreens,
+      leaseHydratedSource: async () => () => {},
       prepareScreenForExport: () => undefined,
       resolveSnapshotExportSource: () => null,
       releaseScreenFromExport: () => undefined,
@@ -296,6 +298,7 @@ describe("All-screens PDF download", () => {
       documentElement: {},
       images: [],
       defaultView: window,
+      querySelector: () => null,
     }));
     const download = args();
     await runDownloadAllScreensPdf(download);
@@ -326,12 +329,13 @@ describe("All-screens PDF download", () => {
 });
 
 describe("SVG download", () => {
-  function args() {
+  function args(ref = idleRef()) {
     return {
       activePreviewFrameId: "screen-1",
       design: null,
       exportTracking,
       fallbackExportName: (extension: string) => `design.${extension}`,
+      pngExportingRef: ref,
       selectedElement: null,
       setSvgExporting: () => undefined,
       t,

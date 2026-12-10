@@ -49,6 +49,7 @@ const rowCount = positiveInteger("rows", 230);
 const title = args.get("title") ?? "Perf Task Priorities";
 const concurrency = positiveInteger("concurrency", 6);
 const allowRegister = args.get("register") !== "false";
+const skipBodies = args.get("skip-bodies") === "true";
 const hostPart = new URL(baseUrl).host.replace(/[^a-z0-9.-]/gi, "_");
 const emailPart = email.replace(/[^a-z0-9]/gi, "_");
 const titlePart = title.replace(/[^a-z0-9]/gi, "_");
@@ -368,10 +369,16 @@ const manifest = loadManifest();
 const cookie = await signIn(email, password);
 
 if (!manifest.databaseId) {
-  const spaces = await readAction(cookie, "list-content-spaces", {});
+  let spaces = await readAction(cookie, "list-content-spaces", {});
+  if (spaces.needsReconciliation || spaces.spaces.length === 0) {
+    await callAction(cookie, "ensure-content-spaces", {});
+    spaces = await readAction(cookie, "list-content-spaces", {});
+  }
   const personal =
     spaces.spaces.find((space) => space.kind === "personal") ??
     spaces.spaces[0];
+  if (!personal)
+    throw new Error("No Content space to create the collection in");
   const created = await callAction(cookie, "create-content-database", {
     spaceId: personal.id,
     title,
@@ -489,15 +496,33 @@ const plannedBodies = new Map(
 );
 const doneBodies = new Set(manifest.bodies);
 await runPool(
-  manifest.rows.filter((row) => !doneBodies.has(row.index)),
+  skipBodies ? [] : manifest.rows.filter((row) => !doneBodies.has(row.index)),
   "bodies",
   async (row) => {
-    await callAction(cookie, "set-document-property", {
+    const body = {
       documentId: row.documentId,
       databaseId,
       propertyId: manifest.primaryBlocksPropertyId,
       value: plannedBodies.get(row.index),
+    };
+    // A body write from outside the app must name the page revision it read.
+    // A body that already has text (an earlier run wrote it, or someone
+    // edited it since) is left alone, and so is one that changes after the read.
+    const page = await readAction(cookie, "get-document", {
+      id: row.documentId,
     });
+    if (!page.content) {
+      try {
+        await callAction(cookie, "set-document-property", {
+          ...body,
+          baseRevision: page.revision,
+        });
+      } catch (error) {
+        if (!String(error?.message).includes("DOCUMENT_REVISION_CONFLICT")) {
+          throw error;
+        }
+      }
+    }
     manifest.bodies.push(row.index);
     if (manifest.bodies.length % 25 === 0) saveManifest(manifest);
   },

@@ -8,7 +8,7 @@ import type { LabStates } from "@agent-native/core/client/labs/use-lab";
 import { useCustomKeyOnboardingAttemptLifecycle } from "@agent-native/core/client/onboarding/use-onboarding";
 import { useActionQuery } from "@agent-native/core/client/use-action";
 import { SETTINGS_REDESIGN_FLAG } from "@agent-native/core/feature-flags/registry";
-import { CHATGPT_SUBSCRIPTION_LAB } from "@agent-native/core/labs/core-labs";
+import { CORE_LABS } from "@agent-native/core/labs/core-labs";
 import type { LabDefinition } from "@agent-native/core/labs/registry";
 import {
   buildSettingsEntryRoute,
@@ -86,6 +86,10 @@ export interface SettingsTabItem {
    * Ignored by today's tabs.
    */
   settingsPlacement?: "page" | "app-area";
+  /** Route this legacy tab to an existing Settings page or sub-page. */
+  settingsTarget?: { page: string; sub?: string | null };
+  /** App-owned sections rendered on matching shared integration detail pages. */
+  integrationDetails?: Readonly<Record<string, ReactNode>>;
   /**
    * For a core tab whose page the redesigned Settings shell rebuilt: the
    * template-supplied part of `content` that page still renders, since the
@@ -154,6 +158,8 @@ export interface SettingsTabsPageProps {
   className?: string;
   navClassName?: string;
   navHeader?: ReactNode;
+  /** Pinned under the settings nav, such as a Sign out button. */
+  navFooter?: ReactNode;
   contentClassName?: string;
   enableSearch?: boolean;
   searchPlaceholder?: string;
@@ -161,6 +167,8 @@ export interface SettingsTabsPageProps {
   generalSearchEntries?: SettingsSearchEntry[];
   value?: string;
   onValueChange?: (tabId: string) => void;
+  /** The redesigned shell's page for a bare `/settings` or an unknown page id. Defaults to Profile. */
+  defaultPage?: string;
   /** The redesigned shell's app group label. Defaults to the template's display name. */
   appName?: string;
   /** The redesigned shell's app group icon. Defaults to the template's icon. */
@@ -389,6 +397,7 @@ function SettingsTabsPageContent({
   className,
   navClassName,
   navHeader,
+  navFooter,
   contentClassName,
   enableSearch = true,
   searchPlaceholder = "Search settings",
@@ -982,6 +991,7 @@ function SettingsTabsPageContent({
             ))}
           </nav>
         )}
+        {navFooter ? <div className="mt-auto pt-2">{navFooter}</div> : null}
       </div>
       <div
         id={`settings-tabpanel-${selectedTab?.id ?? "general"}`}
@@ -1049,10 +1059,12 @@ function RedesignedSettingsTabsPage(props: SettingsTabsPageProps) {
         value={props.value}
         initialValue={initialValueRef.current}
         onValueChange={props.onValueChange}
+        defaultPage={props.defaultPage}
         appName={props.appName}
         appIcon={props.appIcon}
         appId={props.appId}
         whatsNewMarkdown={props.whatsNewMarkdown}
+        navFooter={props.navFooter}
       />
     </Suspense>
   );
@@ -1073,13 +1085,16 @@ export function SettingsTabsPage(props: SettingsTabsPageProps) {
 
 function SettingsTabsPageWithRegisteredLabs(props: SettingsTabsPageProps) {
   const registeredLabs = useActionQuery<LabStates>("get-lab-states" as never);
-  const coreLabRegistered =
-    registeredLabs.data !== undefined &&
-    Object.hasOwn(registeredLabs.data, CHATGPT_SUBSCRIPTION_LAB.key);
+  // Core labs exist only where the server registered them, so list just those.
+  const coreLabs = CORE_LABS.filter(
+    (lab) =>
+      registeredLabs.data !== undefined &&
+      Object.hasOwn(registeredLabs.data, lab.key),
+  );
   const labs = [
-    ...(coreLabRegistered ? [CHATGPT_SUBSCRIPTION_LAB] : []),
+    ...coreLabs,
     ...(props.labs ?? []).filter(
-      (lab) => lab.key !== CHATGPT_SUBSCRIPTION_LAB.key,
+      (lab) => !CORE_LABS.some((coreLab) => coreLab.key === lab.key),
     ),
   ];
   const settingsProps = { ...props, labs };

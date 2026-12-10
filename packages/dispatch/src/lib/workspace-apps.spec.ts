@@ -5,10 +5,15 @@ import { describe, expect, it } from "vitest";
 import {
   isDefaultWorkspaceAppHiddenId,
   isDispatchWorkspaceAppId,
+  isEmbeddedInExternalHost,
+  isInIframe,
   isPathMountedWorkspaceApp,
+  isSameOriginWorkspaceApp,
   isWorkspaceAppVisibleInDefaultLaunchers,
   isWorkspaceSsoApp,
   mergeChatFirstWorkspaceApps,
+  navigateToWorkspaceApp,
+  shouldOpenWorkspaceAppInTopWindow,
   workspaceAppSourceFromConnected,
   workspaceAppIdFromRoute,
   workspaceAppInitialPathFromSplat,
@@ -148,6 +153,28 @@ describe("workspace app routes", () => {
     expect(workspaceAppIdFromRoute("/apps/mail/inbox")).toBe("mail");
   });
 
+  it("treats an app as same-origin only when its address is on Dispatch's origin", () => {
+    const origin = "https://beta.agent-workspace.builder.io";
+    const mounted = { url: `${origin}/coach` };
+
+    expect(isSameOriginWorkspaceApp(mounted, origin)).toBe(true);
+    expect(isSameOriginWorkspaceApp({ url: `${origin}/coach/` }, origin)).toBe(
+      true,
+    );
+    expect(
+      isSameOriginWorkspaceApp(mounted, "https://beta.dispatch.example.test"),
+    ).toBe(false);
+    expect(isSameOriginWorkspaceApp(mounted, undefined)).toBe(false);
+    expect(
+      isSameOriginWorkspaceApp(
+        { url: "https://coach.agent-native.com" },
+        origin,
+      ),
+    ).toBe(false);
+    expect(isSameOriginWorkspaceApp({ url: "not a url" }, origin)).toBe(false);
+    expect(isSameOriginWorkspaceApp({ url: null }, origin)).toBe(false);
+  });
+
   it("preserves the initial app suffix for a standalone deep link", () => {
     expect(
       workspaceAppInitialPathFromSplat("inbox", "?view=unread", "#top"),
@@ -155,13 +182,39 @@ describe("workspace app routes", () => {
     expect(workspaceAppInitialPathFromSplat(undefined, "", "")).toBeUndefined();
   });
 
-  it("maps child routes to shareable Dispatch app routes", () => {
+  it("restores a child route from the flat Workspace app shell query", () => {
     expect(
-      workspaceAppRouteForChildPath(
-        { id: "design", path: "/", url: "https://design.example.test" },
-        "/foobar?mode=edit#canvas",
+      workspaceAppInitialPathFromSplat(
+        undefined,
+        "?__workspace_app_path=%2Ftriage%3Fview%3Dopen%23latest",
+        "",
       ),
-    ).toBe("/apps/design/foobar?mode=edit#canvas");
+    ).toBe("/triage?view=open#latest");
+    expect(
+      workspaceAppInitialPathFromSplat(
+        undefined,
+        "?__workspace_app_path=%2F%2Fevil.example",
+        "",
+      ),
+    ).toBeUndefined();
+  });
+
+  it("maps child routes to shareable Dispatch app routes", () => {
+    const childPath = "/foobar?mode=edit#canvas";
+    const route = workspaceAppRouteForChildPath(
+      { id: "design", path: "/", url: "https://design.example.test" },
+      childPath,
+    );
+    expect(route).toBe(
+      "/apps/design?__workspace_app_path=%2Ffoobar%3Fmode%3Dedit%23canvas",
+    );
+    expect(
+      workspaceAppInitialPathFromSplat(
+        undefined,
+        new URL(route!, "https://dispatch.example.test").search,
+        "",
+      ),
+    ).toBe(childPath);
     expect(
       workspaceAppRouteForChildPath(
         {
@@ -171,7 +224,7 @@ describe("workspace app routes", () => {
         },
         "/design/foobar",
       ),
-    ).toBe("/apps/internal-design/foobar");
+    ).toBe("/apps/internal-design?__workspace_app_path=%2Ffoobar");
     expect(
       workspaceAppRouteForChildPath(
         { id: "design", path: "/", url: "https://design.example.test" },
@@ -452,5 +505,104 @@ describe("workspace app routes", () => {
     expect(workspaceAppSourceFromConnected("builtin")).toBe("builtin");
     expect(workspaceAppSourceFromConnected("custom")).toBe("connected");
     expect(workspaceAppSourceFromConnected("workspace")).toBe("workspace");
+  });
+
+  it("resolves standalone app hrefs from a same-origin app address", () => {
+    const origin = window.location.origin;
+    const hostApp = {
+      id: "coach",
+      name: "Coach",
+      path: "/coach",
+      homePath: "/",
+      url: `${origin}/coach`,
+    };
+    expect(workspaceAppHref(hostApp)).toBe(`${origin}/coach`);
+    expect(workspaceAppDirectHref(hostApp, "/")).toBe(`${origin}/coach`);
+    expect(workspaceAppDirectHref(hostApp, "/sessions")).toBe(
+      `${origin}/coach/sessions`,
+    );
+
+    const onboardingApp = {
+      id: "onboarding",
+      name: "Onboarding",
+      path: "/onboarding",
+      homePath: "/accounts",
+      url: `${origin}/onboarding`,
+    };
+    expect(workspaceAppHref(onboardingApp)).toBe(
+      `${origin}/onboarding/accounts`,
+    );
+  });
+
+  it("auto-detects iframes and embedded desktop/chat hosts", () => {
+    const originalTop = window.top;
+    const originalUserAgent = navigator.userAgent;
+
+    try {
+      expect(isInIframe()).toBe(false);
+      expect(isEmbeddedInExternalHost()).toBe(false);
+      expect(shouldOpenWorkspaceAppInTopWindow()).toBe(false);
+
+      Object.defineProperty(window, "top", {
+        configurable: true,
+        value: {},
+      });
+      expect(isInIframe()).toBe(true);
+      expect(isEmbeddedInExternalHost()).toBe(true);
+      expect(shouldOpenWorkspaceAppInTopWindow()).toBe(true);
+
+      Object.defineProperty(window, "top", {
+        configurable: true,
+        get() {
+          throw new Error("Blocked cross-origin top access");
+        },
+      });
+      expect(isInIframe()).toBe(true);
+      expect(isEmbeddedInExternalHost()).toBe(true);
+
+      Object.defineProperty(window, "top", {
+        configurable: true,
+        value: originalTop,
+      });
+      Object.defineProperty(navigator, "userAgent", {
+        configurable: true,
+        value:
+          "Mozilla/5.0 T3Code/1.2.0 Electron/34.0.0 Chrome/132.0.0.0 Safari/537.36",
+      });
+      expect(isInIframe()).toBe(false);
+      expect(isEmbeddedInExternalHost()).toBe(true);
+      expect(shouldOpenWorkspaceAppInTopWindow()).toBe(true);
+    } finally {
+      Object.defineProperty(window, "top", {
+        configurable: true,
+        value: originalTop,
+      });
+      Object.defineProperty(navigator, "userAgent", {
+        configurable: true,
+        value: originalUserAgent,
+      });
+    }
+  });
+
+  it("navigates the current frame rather than hijacking window.top inside a generic external iframe", () => {
+    const originalTop = window.top;
+    const originalHref = window.location.href;
+    const topWindow = { location: { href: "https://claude.ai/chat" } };
+    Object.defineProperty(window, "top", {
+      configurable: true,
+      value: topWindow,
+    });
+
+    try {
+      expect(navigateToWorkspaceApp("/coach")).toBe(true);
+      expect(topWindow.location.href).toBe("https://claude.ai/chat");
+      expect(window.location.pathname).toBe("/coach");
+    } finally {
+      Object.defineProperty(window, "top", {
+        configurable: true,
+        value: originalTop,
+      });
+      window.history.replaceState({}, "", originalHref);
+    }
   });
 });

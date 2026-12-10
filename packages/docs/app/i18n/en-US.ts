@@ -1,4 +1,59 @@
 const enUS = {
+  siteContent: {
+    recipeWhen: "When",
+    howOften: "How often",
+    filterRole: "Role",
+    filterAll: "All",
+    filterEngineering: "Engineering",
+    filterProduct: "Product",
+    filterDesign: "Design",
+    filterMarketing: "Marketing",
+    filterRevops: "RevOps",
+    filterSales: "Sales",
+    filterFounders: "Founders",
+    filterFinance: "Finance",
+    filterEmpty: "No use cases match these filters.",
+    filterClear: "Clear filters",
+    browseArticles: "Or browse the {{articles}} for templates and how-tos.",
+    articlesLink: "articles",
+    whatYouUse: "What you use",
+    usedFor: "For",
+    whereItBreaks: "Where it breaks",
+    updatedDate: "Updated {{date}}",
+    publishedDate: "Published {{date}}",
+    useCases: "Use cases",
+    useCasesDescription: "Pages for recurring jobs, by app",
+    useCasesTitle:
+      "Recurring work, done with an Agent-Native app and your AI agent",
+    useCasesIntro:
+      "Pick the job you do again and again, or browse the {{articles}} for templates and how-tos.",
+    articles: "Articles",
+    articlesIntro: "Guides and explainers for recurring work with AI agents.",
+    articleCount_one: "{{count}} article",
+    articleCount_other: "{{count}} articles",
+    copyPage: "Copy page",
+    enlargeImage: "Enlarge image",
+    closeImage: "Close image",
+    copyPrompt: "Copy prompt",
+    promptHint: "Paste the prompt into the {{app}} prompt box.",
+    copyLink: "Copy link",
+    copied: "Copied",
+    copyFailed: "Could not copy. Please try again.",
+    breadcrumb: "Breadcrumb",
+    readTime_one: "{{count}} min read",
+    readTime_other: "{{count}} min read",
+    partOf: "Part of:",
+    moreArticles: "More {{category}} articles",
+    genericMore: "More articles",
+    showMore: "Show more articles",
+    topics: {
+      clips: "Screen recordings, meetings, and dictation your AI agent can use",
+      design: "Interactive prototypes with your AI agent",
+      slides: "On-brand presentations with your AI agent",
+      plans: "Visual plans and recaps for your AI coding agent",
+      analytics: "Plain-language questions, charts, and dashboards",
+    },
+  },
   agentChat: {
     setup: {
       providerStatusUnavailable: "Couldn't confirm AI is ready.",
@@ -17,6 +72,7 @@ const enUS = {
   header: {
     docs: "Docs",
     templates: "Apps",
+    download: "Download",
     skills: "Skills",
     searchAria: "Search docs",
     searchPlaceholder: "Search docs...",
@@ -558,10 +614,38 @@ const enUS = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "Mail",
+        description: "Read, organize, and reply to email.",
+      },
+      calendar: {
+        name: "Calendar",
+        description: "Plan your week and schedule meetings.",
+      },
+      content: {
+        name: "Docs",
+        description: "Write and organize shared documents.",
+      },
+      "team-chat": {
+        name: "Team Chat",
+        description: "Keep team conversations in channels and threads.",
+      },
+      design: {
+        name: "Design",
+        description: "Turn an idea into an interactive prototype.",
+      },
+      clips: {
+        name: "Clips",
+        description: "Record your screen and share the walkthrough.",
+      },
+    },
     title: "Open-source agentic apps you own",
     eyebrow: "Start from a working app and let the agent evolve it.",
     body: "You can customize everything.",
     firstPartyTitle: "Built by Agent-Native",
+    downloadDesktopApp: "Download the desktop app",
+    legacyApps: "Legacy apps",
     community:
       "Want a blank app instead? Start from scratch with the framework guide.",
     createYourOwn: "Start from scratch",
@@ -648,6 +732,9 @@ const enUS = {
     waitlistUnavailable:
       "Waitlist signups aren't available in this environment yet. Please try the hosted docs site instead.",
     launchBuilder: "Launch Builder",
+    newAppPrompt: "Create a new Agent-Native app.",
+    customizeTemplatePrompt:
+      "Customize the Agent-Native {{template}} template for my workflow.",
   },
   templateCard: {
     pasteIntoTerminal: "Paste into your terminal.",
@@ -2176,28 +2263,12 @@ const enUS = {
     runFromSource: "Build your own",
     runFromSourceBody:
       "Create an Agent-Native app from the command line and run it locally on macOS, Windows, or Linux.",
+    comingSoon: "Coming soon",
     platforms: {
       mac: {
         primary: "Download for Apple Silicon",
-        alternative: "Intel Mac",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Download for Windows",
-        alternative: "ARM64",
-        gridPrimary: "x64 installer",
-        gridAlternative: "Arm64 installer",
-        note: "Windows 10 or later.",
-      },
-      linux: {
-        primary: "Download Linux archive",
-        appImage: "Download AppImage",
-        deb: "Download .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universal",
-        gridDeb: "Debian / Ubuntu",
-        note: "The archive works without FUSE. AppImage may require FUSE 2 on some distributions.",
       },
     },
   },
@@ -2563,6 +2634,20 @@ const enUS = {
     clientEntryPoints: "Entry Points",
     routing: "Routing",
     actions: "Actions",
+    actionsPackageSection: "Actions Package",
+    actionsPackageOverview: "Overview",
+    actionsPackageQuickstart: "Quickstart",
+    actionsPackageWhy: "Why Actions?",
+    actionsPackageIntegrations: "Integrations",
+    actionsPackageNext: "Next.js",
+    actionsPackageVite: "Vite",
+    actionsPackageSolid: "SolidJS",
+    actionsPackageVue: "Vue & Nuxt",
+    actionsPackageSvelte: "Svelte & SvelteKit",
+    actionsPackageServers: "Other Frameworks & Servers",
+    actionsPackageSurfaces: "CLI, MCP & AI SDKs",
+    actionsPackageAuthMigration: "Auth & Migration",
+    actionsPackageBeyond: "Beyond Actions",
     actionsOverview: "Overview",
     actionsDefining: "Defining Actions",
     actionsAccessControl: "Access & Authorization",
@@ -2575,6 +2660,7 @@ const enUS = {
     databaseProviders: "Database providers",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",
@@ -2582,6 +2668,7 @@ const enUS = {
     internationalization: "Internationalization",
     localFileMode: "Local File Mode",
     fileUploads: "File Uploads",
+    stagedUploads: "Staged Uploads",
     deployment: "Deployment",
     deploymentOverview: "Overview",
     deploymentProviders: "Hosting Providers",
@@ -2604,6 +2691,7 @@ const enUS = {
     deploymentEnvironmentVariables: "Deployment: Environment Variables",
     updatingUiInProduction: "Updating UI in Production",
     environmentVariables: "Environment Variables",
+    telemetry: "Telemetry",
     progress: "Progress",
     authentication: "Authentication",
     multiTenancy: "Multi-Tenancy",
@@ -2672,7 +2760,9 @@ const enUS = {
     blueprintInstaller: "Blueprint Installer",
     chat: "Chat",
     chatOverview: "Overview",
-    chatFirstEdits: "Your First Feature",
+    chatFeatures: "Features",
+    chatAgent: "Talk to the Agent",
+    chatIntegrations: "Cross-App Use",
     chatDevelopers: "Developer Guide",
     calendar: "Calendar",
     calendarOverview: "Overview",
@@ -2745,6 +2835,18 @@ const enUS = {
     formsIntegrations: "Cross-App Use",
     formsDevelopers: "Developer Guide",
   },
+};
+
+type PluralKey =
+  `${string}_${"zero" | "one" | "two" | "few" | "many" | "other"}`;
+
+/** Locales supply only the plural categories their language uses. */
+export type PluralLocaleMessages = Omit<typeof enUS, "siteContent"> & {
+  siteContent: {
+    [K in keyof typeof enUS.siteContent as K extends PluralKey
+      ? never
+      : K]: (typeof enUS.siteContent)[K];
+  } & Record<PluralKey, string>;
 };
 
 export default enUS;

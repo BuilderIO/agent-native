@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { legacyBlocksFieldIdentity } from "./blocks-field-identity";
+import { splitMarkdownExportManifest } from "./blocks-fields-manifest";
 import { renderDatabaseCsv } from "./database-csv-export";
 import {
   buildDocumentExport,
@@ -113,6 +114,7 @@ describe("document export", () => {
         propertyId: "content",
         name: "Content",
         position: 0,
+        primary: true,
         markdown,
         identity: legacyBlocksFieldIdentity({
           documentId: "doc_123",
@@ -125,6 +127,7 @@ describe("document export", () => {
         propertyId: "notes",
         name: "Notes",
         position: 1,
+        primary: false,
         markdown: "Private notes",
         identity: legacyBlocksFieldIdentity({
           documentId: "doc_123",
@@ -144,6 +147,16 @@ describe("document export", () => {
     expect(exported.blocksFields).toEqual(blocksFields);
     expect(exported.content).toContain("<!-- agent-native-blocks:");
     expect(exported.content).toContain('"propertyId":"notes"');
+    expect(splitMarkdownExportManifest(exported.content)).toEqual({
+      body: markdownWithTitle("Identity export", markdown),
+      manifest: {
+        kind: "read",
+        fields: [
+          { name: "Content", primary: true, markdown },
+          { name: "Notes", primary: false, markdown: "Private notes" },
+        ],
+      },
+    });
 
     const html = buildDocumentExport({
       id: "doc_123",
@@ -170,6 +183,12 @@ describe("document export", () => {
     );
     expect(markdownWithTitle("Roadmap", "# Roadmap\n\nFirst paragraph")).toBe(
       "# Roadmap\n\nFirst paragraph\n",
+    );
+  });
+
+  it("keeps the spaces a body's first line opens with", () => {
+    expect(markdownWithTitle("Roadmap", "\n  \n    code line\n")).toBe(
+      "# Roadmap\n\n    code line\n",
     );
   });
 
@@ -202,6 +221,35 @@ describe("document export", () => {
     expect(exportPayload.content).toContain("&lt;script&gt;");
     expect(exportPayload.content).not.toContain("<script>");
     expect(exportPayload.content).toContain("<strong>Ship it</strong>");
+  });
+
+  it("keeps a link's underscores out of emphasis in HTML exports", () => {
+    const url = "https://design.example.test/design/a_1_b";
+    const html = buildDocumentExport({
+      id: "doc_1",
+      title: "Links",
+      content: `[launch_1](${url}) and _real_ emphasis`,
+      format: "html",
+    }).content;
+    expect(html).toContain(
+      `<a href="${url}">launch_1</a> and <em>real</em> emphasis`,
+    );
+  });
+
+  it("keeps linked images, and digits after an image, in HTML exports", () => {
+    const html = buildDocumentExport({
+      id: "doc_1",
+      title: "Images",
+      content:
+        "[![Launch](https://example.test/launch.png)](https://example.test/page) and ![Chart](https://example.test/chart.png)5 items",
+      format: "html",
+    }).content;
+    expect(html).toContain(
+      '<a href="https://example.test/page"><img src="https://example.test/launch.png" alt="Launch" /></a>',
+    );
+    expect(html).toContain(
+      '<img src="https://example.test/chart.png" alt="Chart" />5 items',
+    );
   });
 
   it("renders inline and block math in standalone HTML exports", () => {

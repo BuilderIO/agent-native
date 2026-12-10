@@ -75,7 +75,6 @@ describe("ResourceEditor markdown editing", () => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     resourceI18nMocks.labels = {
       "agentResources.defaultModel": "Default model",
-      "agentResources.builderModelFallback": "Builder fallback",
       "agentResources.modelOptionsUnavailable": "Model options unavailable",
     };
     modelCatalogMocks.load.mockReset();
@@ -128,6 +127,75 @@ describe("ResourceEditor markdown editing", () => {
 
     expect(onSave).toHaveBeenLastCalledWith(
       "---\nname: Release notes\ndescription: Ship safely\n---\n# Updated\n",
+    );
+  });
+
+  it("shows a skill in the / menu and used automatically unless its header says otherwise", () => {
+    act(() => {
+      root.render(
+        <ResourceEditor resource={resource} onSave={vi.fn()} view="visual" />,
+      );
+    });
+    const slashMenu = container.querySelector<HTMLInputElement>(
+      "[data-skill-slash-menu] input",
+    );
+    const useAutomatically = container.querySelector(
+      "[data-skill-use-automatically] [role=switch]",
+    );
+    expect(slashMenu?.checked).toBe(true);
+    expect(useAutomatically?.getAttribute("aria-checked")).toBe("true");
+
+    act(() => root.unmount());
+    root = createRoot(container);
+    act(() => {
+      root.render(
+        <ResourceEditor
+          resource={{
+            ...resource,
+            content:
+              "---\nname: Release\nuser-invocable: no\ndisable-model-invocation: true\n---\n# Original\n",
+          }}
+          onSave={vi.fn()}
+          view="visual"
+        />,
+      );
+    });
+    expect(
+      container.querySelector<HTMLInputElement>("[data-skill-slash-menu] input")
+        ?.checked,
+    ).toBe(false);
+    expect(
+      container
+        .querySelector("[data-skill-use-automatically] [role=switch]")
+        ?.getAttribute("aria-checked"),
+    ).toBe("false");
+  });
+
+  it("saves Use automatically off as disable-model-invocation and keeps list settings", () => {
+    const onSave = vi.fn();
+    act(() => {
+      root.render(
+        <ResourceEditor
+          resource={{
+            ...resource,
+            content:
+              "---\nname: Release\ndescription: Ship safely\nallowed-tools:\n  - Read\n---\n# Original\n",
+          }}
+          onSave={onSave}
+          view="visual"
+        />,
+      );
+    });
+    act(() => {
+      container
+        .querySelector<HTMLElement>(
+          "[data-skill-use-automatically] [role=switch]",
+        )
+        ?.click();
+      vi.advanceTimersByTime(1000);
+    });
+    expect(onSave).toHaveBeenLastCalledWith(
+      "---\nname: Release\ndescription: Ship safely\nallowed-tools:\n  - Read\ndisable-model-invocation: true\n---\n# Original\n",
     );
   });
 
@@ -188,8 +256,7 @@ describe("ResourceEditor markdown editing", () => {
       Array.from(modelPicker.options).some(
         (option) =>
           option.value === "claude-haiku-4-5-20251001" &&
-          option.textContent ===
-            "Claude Haiku 4.5 → Claude Haiku 5.5 · Builder fallback",
+          option.textContent === "Claude Haiku 4.5 → Claude Haiku 5.5",
       ),
     ).toBe(true);
     expect(
@@ -199,9 +266,7 @@ describe("ResourceEditor markdown editing", () => {
     ).toBe(true);
   });
 
-  it("shows the saved model label outside its curated options", () => {
-    resourceI18nMocks.labels["agentResources.builderModelFallback"] =
-      "Modelo alternativo";
+  it("shows a saved Builder model outside its curated options as itself, since Builder runs it as-is", () => {
     act(() => {
       root.render(
         <ResourceEditor
@@ -224,7 +289,7 @@ describe("ResourceEditor markdown editing", () => {
       Array.from(modelPicker.options).find(
         (option) => option.value === "claude-fable-5",
       )?.textContent,
-    ).toBe("Claude Fable 5 → GPT-6 Luna · Modelo alternativo");
+    ).toBe("Claude Fable 5");
   });
 
   it("keeps an unchecked but runtime-supported model from showing a false fallback", () => {

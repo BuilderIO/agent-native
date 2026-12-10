@@ -1,7 +1,8 @@
+import { isCommentAnchorBlockType } from "@shared/comment-block-anchor";
 import { Extension } from "@tiptap/core";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { Plugin, PluginKey, type Transaction } from "@tiptap/pm/state";
-import { ReplaceStep, StepMap } from "@tiptap/pm/transform";
+import { StepMap } from "@tiptap/pm/transform";
 import { Decoration, DecorationSet, type EditorView } from "@tiptap/pm/view";
 import DiffMatchPatch, {
   DIFF_DELETE,
@@ -9,15 +10,25 @@ import DiffMatchPatch, {
   DIFF_INSERT,
 } from "diff-match-patch";
 
+import {
+  commentAnchorBlockAt,
+  commentAnchorBlockById,
+  sharedCommentAnchorBlockIds,
+} from "../comment-block-anchors";
+import { isReplaceStep } from "./replace-step";
+
 export interface CommentHighlightSpec {
   threadId: string;
   from: number;
   to: number;
+  /** The block the thread is on as a whole; its range is the block's. */
+  blockId?: string;
 }
 
 interface PendingRange {
   from: number;
   to: number;
+  blockId?: string;
 }
 
 export interface CommentHighlightState {
@@ -94,7 +105,7 @@ function swapMapping(
   if (left === right) return StepMap.empty;
   const swapsDocument = tr.steps.some(
     (step, index) =>
-      step instanceof ReplaceStep &&
+      isReplaceStep(step) &&
       step.from === 0 &&
       step.to === tr.docs[index].content.size,
   );
@@ -164,6 +175,88 @@ function mapHighlight(
   return to > from ? { from, to } : null;
 }
 
+// A thread on a block follows the block's id wherever an edit or a swap moves
+// it, and goes when the block does. Where a copy shares the id, the thread
+// stays with the block it was on, but draws no mark while the id is shared
+// (see buildDecorations): a reload names neither block, so a live tab mustn't
+// pick one. Once the copy is renumbered or gone, the mark comes back.
+function mapBlock(
+  tr: Transaction,
+  doc: ProseMirrorNode,
+  blockId: string,
+  from: number,
+): PendingRange | null {
+  const mapped = tr.mapping.map(from, 1);
+  const at = doc.nodeAt(mapped);
+  if (
+    at &&
+    isCommentAnchorBlockType(at.type.name) &&
+    at.attrs.blockId === blockId
+  )
+    return { from: mapped, to: mapped + at.nodeSize, blockId };
+  const placed = commentAnchorBlockAt(doc, mapped);
+  const block =
+    placed?.blockId === blockId ? placed : commentAnchorBlockById(doc, blockId);
+  if (!block) return null;
+  return { from: block.pos, to: block.pos + block.nodeSize, blockId };
+}
+
+/** The emphasis a thread's highlight shows, as its card is open or pointed at. */
+export function commentHighlightEmphasis(
+  threadIds: readonly string[],
+  activeId: string | null,
+  hoveredId: string | null,
+): string {
+  return activeId && threadIds.includes(activeId)
+    ? " comment-highlight--active"
+    : hoveredId && threadIds.includes(hoveredId)
+      ? " comment-highlight--hovered"
+      : "";
+}
+
+type ThreadRange = { threadId: string; from: number; to: number };
+
+function overlappingHighlights(
+  ranges: readonly ThreadRange[],
+  activeId: string | null,
+  hoveredId: string | null,
+): Decoration[] {
+  const ordered = [...ranges].sort(
+    (left, right) => left.from - right.from || right.to - left.to,
+  );
+  const edges = [
+    ...new Set(ranges.flatMap((range) => [range.from, range.to])),
+  ].sort((left, right) => left - right);
+  const decos: Decoration[] = [];
+  let from: number | null = null;
+  for (const to of edges) {
+    const start = from;
+    from = to;
+    if (start === null) continue;
+    const covering = ordered.filter(
+      (range) => range.from <= start && range.to >= to,
+    );
+    if (covering.length === 0) continue;
+    const front = covering.reduce((smallest, range) =>
+      range.to - range.from < smallest.to - smallest.from ? range : smallest,
+    );
+    const threadIds = [...new Set(covering.map((range) => range.threadId))];
+    const overlap = threadIds.length > 1 ? " comment-highlight--overlap" : "";
+    decos.push(
+      Decoration.inline(start, to, {
+        class: `comment-highlight${overlap}${commentHighlightEmphasis(
+          threadIds,
+          activeId,
+          hoveredId,
+        )}`,
+        "data-comment-thread": front.threadId,
+        "data-comment-threads": threadIds.join(" "),
+      }),
+    );
+  }
+  return decos;
+}
+
 function buildDecorations(
   doc: ProseMirrorNode,
   specs: CommentHighlightSpec[],
@@ -173,25 +266,48 @@ function buildDecorations(
 ): DecorationSet {
   const decos: Decoration[] = [];
   const size = doc.content.size;
+  // Several threads on one block share one mark: a node decoration's
+  // attributes replace another's on the same node.
+  const blocks = new Map<number, { to: number; threadIds: string[] }>();
+  const shared = sharedCommentAnchorBlockIds(doc);
+  const ranges: ThreadRange[] = [];
   for (const spec of specs) {
+    if (spec.blockId) {
+      if (shared.has(spec.blockId)) continue;
+      const block = blocks.get(spec.from);
+      if (block) block.threadIds.push(spec.threadId);
+      else blocks.set(spec.from, { to: spec.to, threadIds: [spec.threadId] });
+      continue;
+    }
     const r = clampRange(spec.from, spec.to, size);
+    if (r) ranges.push({ threadId: spec.threadId, ...r });
+  }
+  decos.push(...overlappingHighlights(ranges, activeId, hoveredId));
+  for (const [from, { to, threadIds }] of blocks) {
+    const r = clampRange(from, to, size);
     if (!r) continue;
-    const emphasisClass =
-      activeId === spec.threadId
-        ? " comment-highlight--active"
-        : hoveredId === spec.threadId
-          ? " comment-highlight--hovered"
-          : "";
+    const emphasisClass = commentHighlightEmphasis(
+      threadIds,
+      activeId,
+      hoveredId,
+    );
     decos.push(
-      Decoration.inline(r.from, r.to, {
-        class: `comment-highlight${emphasisClass}`,
-        "data-comment-thread": spec.threadId,
+      Decoration.node(r.from, r.to, {
+        class: `comment-highlight comment-highlight--block${emphasisClass}`,
+        "data-comment-block-threads": threadIds.join(" "),
       }),
     );
   }
   if (pending) {
     const r = clampRange(pending.from, pending.to, size);
-    if (r) {
+    if (r && pending.blockId) {
+      decos.push(
+        Decoration.node(r.from, r.to, {
+          class:
+            "comment-highlight comment-highlight--block comment-highlight--pending",
+        }),
+      );
+    } else if (r) {
       decos.push(
         Decoration.inline(r.from, r.to, {
           class: "comment-highlight comment-highlight--pending",
@@ -238,6 +354,10 @@ export function createCommentHighlightPlugin({
         } else if (tr.docChanged) {
           let swap: StepMap | null | undefined;
           specs = specs.flatMap((s) => {
+            if (s.blockId) {
+              const block = mapBlock(tr, newState.doc, s.blockId, s.from);
+              return block ? [{ threadId: s.threadId, ...block }] : [];
+            }
             let range = mapHighlight(tr.mapping.maps, s.from, s.to);
             if (!range) {
               if (swap === undefined)
@@ -255,7 +375,9 @@ export function createCommentHighlightPlugin({
             }
             return range ? [{ threadId: s.threadId, ...range }] : [];
           });
-          if (pending) {
+          if (pending?.blockId) {
+            pending = mapBlock(tr, newState.doc, pending.blockId, pending.from);
+          } else if (pending) {
             const from = tr.mapping.map(pending.from, 1);
             const to = tr.mapping.map(pending.to, -1);
             pending = to > from ? { from, to } : null;

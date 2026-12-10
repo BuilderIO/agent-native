@@ -15,6 +15,7 @@ const state = vi.hoisted(() => ({
     searchEntries?: unknown;
   }>,
   membersAppRoles: undefined as unknown,
+  appsExtraGroups: undefined as ReactNode,
   pageProps: null as null | {
     general?: ReactNode;
     generalGroups?: ReactNode;
@@ -61,6 +62,18 @@ vi.mock("@agent-native/toolkit/app/org", () => ({
     state.membersAppRoles = appRoles;
     return <div data-members-page />;
   },
+  OrgAppsPage: ({ extraGroups }: { extraGroups?: ReactNode }) => {
+    state.appsExtraGroups = extraGroups;
+    return <div data-apps-page />;
+  },
+}));
+
+vi.mock("../../components/hosted-apps-settings-group", () => ({
+  HostedAppsSettingsGroup: () => <section data-hosted-apps-group />,
+}));
+
+vi.mock("../../components/google-broker-settings-group.js", () => ({
+  GoogleBrokerSettingsGroup: () => <section data-google-broker-group />,
 }));
 
 vi.mock("@agent-native/toolkit/app/settings", () => ({
@@ -72,6 +85,11 @@ vi.mock("@agent-native/toolkit/app/settings", () => ({
       component: () => null,
       searchEntries: [{ id: "invite-members" }],
     },
+    {
+      id: "apps",
+      component: () => null,
+      searchEntries: [{ id: "new-app-privacy" }],
+    },
   ],
   registerSettingsPages: (pages: typeof state.registered) => {
     state.registered.push(...pages);
@@ -82,14 +100,17 @@ vi.mock("@agent-native/toolkit/app/settings", () => ({
   SettingsRow: ({
     id,
     label,
+    control,
     children,
   }: {
     id?: string;
     label: ReactNode;
+    control?: ReactNode;
     children?: ReactNode;
   }) => (
     <div data-row={id}>
       {label}
+      {control}
       {children}
     </div>
   ),
@@ -145,6 +166,29 @@ describe("Dispatch settings route", () => {
     expect(state.membersAppRoles).toBe(dispatchAccessDescriptor);
   });
 
+  it("replaces core Apps with one that adds the hosted apps group", () => {
+    const apps = state.registered.find((page) => page.id === "apps");
+    expect(apps?.searchEntries).toEqual([
+      { id: "new-app-privacy" },
+      expect.objectContaining({
+        id: "hosted-apps",
+        labelKey: "dispatch.pages.showHostedApps",
+        anchor: "show-hosted-apps",
+      }),
+    ]);
+
+    const Apps = apps!.component;
+    act(() => {
+      root.render(<Apps />);
+    });
+    expect(container.querySelector("[data-apps-page]")).not.toBeNull();
+
+    act(() => {
+      root.render(<>{state.appsExtraGroups}</>);
+    });
+    expect(container.querySelector("[data-hosted-apps-group]")).not.toBeNull();
+  });
+
   it("keeps the language row and Admin link on today's General tab", () => {
     render();
 
@@ -158,6 +202,22 @@ describe("Dispatch settings route", () => {
     expect(
       state.pageProps?.extraTabs?.find((tab) => tab.id === "admin")?.href,
     ).toBe("/admin");
+  });
+
+  it("switches chats from other channels into the sidebar list", async () => {
+    state.redesign = true;
+    localStorage.removeItem("dispatch.chat-history.source");
+    render();
+
+    const row = container.querySelector('[data-row="external-chats"]');
+    expect(row?.textContent).toContain("mvpShell.externalChatsTitle");
+    const toggle = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="mvpShell.externalChatsTitle"]',
+    );
+    expect(toggle?.getAttribute("aria-checked")).toBe("false");
+    await act(async () => toggle?.click());
+    expect(localStorage.getItem("dispatch.chat-history.source")).toBe("all");
+    expect(toggle?.getAttribute("aria-checked")).toBe("true");
   });
 
   it("drops the language row in the redesigned Settings", () => {
@@ -174,7 +234,7 @@ describe("Dispatch settings route", () => {
     );
     expect(
       state.pageProps?.generalSearchEntries?.map((entry) => entry.hash),
-    ).toEqual(["workspace-resources", "chat-first"]);
+    ).toEqual(["workspace-resources", "chat-first", "external-chats"]);
     expect(
       state.pageProps?.extraTabs?.find((tab) => tab.id === "admin")?.href,
     ).toBe("/admin");

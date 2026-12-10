@@ -16,6 +16,31 @@ import {
   serializeDesignClipboardPayload,
 } from "./design-import";
 
+describe("hasFigmaClipboardPayload on a large page", () => {
+  it("rejects a page that mentions (figma) without a closing marker", () => {
+    const page = "<p>see (figma) docs (figma)</p>".repeat(150_000);
+    expect(hasFigmaClipboardPayload(page)).toBe(false);
+  });
+
+  it("finds a marker pair after a lot of unrelated markup", () => {
+    const page = `${"<p>(figma)</p>".repeat(150_000)}<!--(figma)AAAA(/figma)-->`;
+    expect(hasFigmaClipboardPayload(page)).toBe(true);
+  });
+
+  it("accepts a mixed figmeta/figma pair", () => {
+    expect(hasFigmaClipboardPayload("(figmeta)x(/figma)")).toBe(true);
+  });
+
+  it("reads an opening marker inside a data attribute", () => {
+    expect(
+      hasFigmaClipboardPayload("<span data-buffer='<!--(figma)AAAA'></span>"),
+    ).toBe(true);
+    expect(hasFigmaClipboardPayload('<span data-buffer="plain"></span>')).toBe(
+      false,
+    );
+  });
+});
+
 describe("import result notifications", () => {
   it("keeps a clean .fig import to one success notification", () => {
     expect(
@@ -450,6 +475,61 @@ describe("design clipboard marker round-trip", () => {
       const marker = btoa(
         encodeURIComponent(
           JSON.stringify({ version: 1, entries: [], screens: [screen] }),
+        ),
+      );
+      expect(
+        parseDesignClipboardMarker(
+          `<!--agent-native-clipboard-v1:${marker}-->`,
+        ),
+      ).toBeNull();
+    }
+  });
+
+  it("round-trips the copied layer's canvas box and reads an older payload without one as unknown", () => {
+    const withBox: DesignClipboardPayload = {
+      version: 1,
+      entries: [
+        {
+          html: "<div>Hello</div>",
+          sourceFileId: "file-1",
+          sourceCanvasRect: { x: 0, y: -40, width: 200, height: 100 },
+        },
+      ],
+    };
+    expect(
+      parseDesignClipboardMarker(
+        serializeDesignClipboardPayload("Hello", withBox),
+      ),
+    ).toEqual(withBox);
+    const older = parseDesignClipboardMarker(
+      serializeDesignClipboardPayload("Hello", {
+        version: 1,
+        entries: [{ html: "<div>Hello</div>", sourceFileId: "file-1" }],
+      }),
+    );
+    expect(older?.entries[0]).not.toHaveProperty("sourceCanvasRect");
+  });
+
+  it("rejects a payload whose canvas box is not a finite box", () => {
+    for (const sourceCanvasRect of [
+      { x: 10, y: 10, width: 200 },
+      { x: "10px", y: 10, width: 200, height: 100 },
+      { x: null, y: 10, width: 200, height: 100 },
+      { x: 10, y: 10, width: -1, height: 100 },
+      [10, 10, 200, 100],
+    ]) {
+      const marker = btoa(
+        encodeURIComponent(
+          JSON.stringify({
+            version: 1,
+            entries: [
+              {
+                html: "<div>x</div>",
+                sourceFileId: "file-1",
+                sourceCanvasRect,
+              },
+            ],
+          }),
         ),
       );
       expect(

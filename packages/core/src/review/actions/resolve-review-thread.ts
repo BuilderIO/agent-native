@@ -1,7 +1,12 @@
 import { z } from "zod";
 
 import { defineAction, fail } from "../../action.js";
-import { assertReviewableResourceAccess } from "../registry.js";
+import { ForbiddenError } from "../../sharing/access.js";
+import {
+  assertReviewableResourceAccess,
+  getReviewableResource,
+  reviewCommentPolicy,
+} from "../registry.js";
 import {
   getReviewCommentById,
   getReviewThreadRoot,
@@ -33,6 +38,12 @@ export default defineAction({
   description:
     "Resolve or reopen an inline comment or review thread. Resolution notes support inline Markdown without headings and are only valid when resolving.",
   schema,
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: true,
+    openWorldHint: false,
+  },
+  mcpTool: "search",
   run: async (args, ctx) => {
     const status = args.status ?? "resolved";
     const actionCtx = ctx as ReviewResourceContext | undefined;
@@ -40,8 +51,12 @@ export default defineAction({
       args.resourceType,
       args.resourceId,
       actionCtx,
-      "editor",
+      reviewCommentPolicy(args.resourceType).resolveRole,
     );
+    const writtenByApp = getReviewableResource(
+      args.resourceType,
+    )?.commentsWrittenByApp;
+    if (writtenByApp) throw new ForbiddenError(writtenByApp);
     let threadId = args.threadId;
     if (!threadId && args.commentId) {
       const comment = await getReviewCommentById(

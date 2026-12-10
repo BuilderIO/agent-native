@@ -2,6 +2,7 @@
 
 import type { AutomationAction } from "@shared/types";
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -463,8 +464,10 @@ describe("AiFilterSection", () => {
     fireEvent.click(
       screen.getAllByRole("button", { name: "mail.aiFilter.newRule" })[0]!,
     );
-    fireEvent.focus(
-      screen.getByRole("button", { name: `mail.aiFilter.${modeKey}` }),
+    // Real focus, as from the keyboard: the tooltip opens only on focus the
+    // browser marks :focus-visible, which a bare focus event never is.
+    act(() =>
+      screen.getByRole("button", { name: `mail.aiFilter.${modeKey}` }).focus(),
     );
 
     expect((await screen.findByRole("tooltip")).textContent).toContain(
@@ -625,7 +628,7 @@ describe("AiFilterSection", () => {
     await waitFor(() => {
       expect(mocks.updateRuleAsync).toHaveBeenCalledWith({
         id: "tag-archive-rule",
-        name: "AI tag: Receipts from online orders",
+        name: "AI label: Receipts from online orders",
         condition: "Receipts from online orders",
         actions: [
           { type: "label", labelName: "Receipts" },

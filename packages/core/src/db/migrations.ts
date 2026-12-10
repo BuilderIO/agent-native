@@ -118,26 +118,71 @@ export function splitSqlStatements(sql: string): string[] {
   const out: string[] = [];
   let buf = "";
   let i = 0;
-  let inSingle = false;
   while (i < sql.length) {
     const ch = sql[i];
     const next = sql[i + 1];
-    if (!inSingle && ch === "-" && next === "-") {
+    if (ch === "-" && next === "-") {
       while (i < sql.length && sql[i] !== "\n") i++;
       continue;
     }
-    if (ch === "'") {
-      buf += ch;
-      if (inSingle && next === "'") {
-        buf += next;
-        i += 2;
-        continue;
+    if (ch === "/" && next === "*") {
+      const start = i;
+      let depth = 1;
+      i += 2;
+      while (i < sql.length && depth > 0) {
+        if (sql.startsWith("/*", i)) {
+          depth++;
+          i += 2;
+        } else if (sql.startsWith("*/", i)) {
+          depth--;
+          i += 2;
+        } else i++;
       }
-      inSingle = !inSingle;
-      i++;
+      if (depth) throw new Error("Unterminated SQL block comment");
+      buf += sql.slice(start, i);
       continue;
     }
-    if (ch === ";" && !inSingle) {
+    if (ch === "'" || ch === '"') {
+      const start = i++;
+      const escaped =
+        ch === "'" &&
+        /[eE]/.test(sql[start - 1] ?? "") &&
+        !/[\w$\u0080-\uFFFF]/.test(sql[start - 2] ?? "");
+      let closed = false;
+      while (i < sql.length) {
+        if (escaped && sql[i] === "\\") {
+          i += 2;
+          continue;
+        }
+        if (sql[i] === ch) {
+          if (sql[i + 1] === ch) {
+            i += 2;
+            continue;
+          }
+          i++;
+          closed = true;
+          break;
+        }
+        i++;
+      }
+      if (!closed) throw new Error("Unterminated SQL quoted value");
+      buf += sql.slice(start, i);
+      continue;
+    }
+    if (ch === "$" && !/[\w$\u0080-\uFFFF]/.test(sql[i - 1] ?? "")) {
+      const tag =
+        /^\$(?:[A-Za-z_\u0080-\uFFFF][A-Za-z_0-9\u0080-\uFFFF]*)?\$/.exec(
+          sql.slice(i),
+        )?.[0];
+      if (tag) {
+        const end = sql.indexOf(tag, i + tag.length);
+        if (end < 0) throw new Error("Unterminated SQL dollar quote");
+        buf += sql.slice(i, end + tag.length);
+        i = end + tag.length;
+        continue;
+      }
+    }
+    if (ch === ";") {
       const trimmed = buf.trim();
       if (trimmed) out.push(trimmed);
       buf = "";
@@ -172,6 +217,12 @@ export interface MigrationEntry {
   sql: MigrationSql;
   name?: string;
   run?: (exec: DbExec) => Promise<MigrationRunResult>;
+  /**
+   * Set when `run` makes or changes tables, so it runs on the migration
+   * connection as SQL does. Otherwise a migration that only runs code uses the
+   * app's own connection, which may be pooled or a role that can't.
+   */
+  changesSchema?: boolean;
 }
 
 export type MigrationSource =
@@ -250,9 +301,19 @@ export function runMigrations(
       }
       if (migrations.length === 0) return;
 
+      // Steps run in array order, so an array declared newest-first applies the newest step first and
+      // lets an older one run last - content-app's property-type CHECK was re-narrowed exactly that way
+      // after its widenings. Order every store by version, keeping declaration order for equal
+      // versions (Array.prototype.sort is stable), so the result never depends on how a file is laid out.
+      const orderedMigrations = [...migrations].sort(
+        (a, b) => a.version - b.version,
+      );
+
       let current = -1;
       let namedRowsMissing = false;
-      const hasNamedMigrations = migrations.some((migration) => migration.name);
+      const hasNamedMigrations = orderedMigrations.some(
+        (migration) => migration.name,
+      );
       let appliedNames = new Set<string>();
 
       try {
@@ -275,7 +336,7 @@ export function runMigrations(
         }
       }
 
-      const pendingFast = migrations.filter((migration) =>
+      const pendingFast = orderedMigrations.filter((migration) =>
         migration.name
           ? !appliedNames.has(migration.name)
           : migration.version > current,
@@ -286,7 +347,9 @@ export function runMigrations(
         current >= 0 &&
         !namedRowsMissing &&
         pendingFast.every(
-          (migration) => resolveMigrationSql(migration.sql) === null,
+          (migration) =>
+            resolveMigrationSql(migration.sql) === null &&
+            migration.changesSchema !== true,
         );
       const exec = runOnlyPending ? getDbExec() : await acquireMigrationExec();
 
@@ -323,7 +386,7 @@ export function runMigrations(
         const insertNamedSql = `INSERT INTO ${namedTable} (name, version) VALUES (?, ?) ON CONFLICT DO NOTHING`;
         const pending = runOnlyPending
           ? pendingFast
-          : migrations.filter((migration) =>
+          : orderedMigrations.filter((migration) =>
               migration.name
                 ? !appliedNames.has(migration.name)
                 : migration.version > current,
@@ -355,8 +418,18 @@ export function runMigrations(
             });
           }
 
-          const runResult = migration.run
-            ? await migration.run(exec)
+          // Callbacks are idempotent by contract (store-registry retries them
+          // the same way), so a concurrent CREATE TABLE losing a pg_type race
+          // retries instead of escaping and exiting the server.
+          const run = migration.run;
+          const runResult = run
+            ? await retryOnDdlRace(() => run(exec)).catch((err: unknown) => {
+                console.error(
+                  `[db] Migration ${label} FAILED:`,
+                  (err as Error).message,
+                );
+                throw err;
+              })
             : undefined;
           if (runResult === MIGRATION_DEFERRED) {
             console.info(

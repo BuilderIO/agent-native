@@ -2,18 +2,21 @@ import { defineAction } from "@agent-native/core/action";
 import { buildDeepLink } from "@agent-native/core/server";
 import { z } from "zod";
 
+import { documentChangeResource } from "../server/lib/document-change-resource.js";
 import type { ContentDatabaseRowMutationResult } from "../shared/api.js";
+import { withContentWebhookDelivery } from "./_content-webhooks.js";
 import {
   canonicalizeDatabasePropertyInput,
   databasePropertyEntriesSchema,
   databasePropertyValuesSchema,
 } from "./_database-property-input.js";
 import {
-  databaseMutationAgentTargetSchema,
   databaseMutationEnvelopeSchema,
+  databaseMutationTargetInputSchema,
   updateDatabaseRow,
   assertDatabaseWidgetWriteTarget,
 } from "./_database-row-mutation.js";
+import { expectedPropertyGenerationsSchema } from "./_property-generations.js";
 
 const schema = databaseMutationEnvelopeSchema.extend({
   itemId: z
@@ -32,6 +35,7 @@ const schema = databaseMutationEnvelopeSchema.extend({
     .string()
     .min(1)
     .describe("Row revision returned by get-content-database"),
+  expectedPropertyGenerations: expectedPropertyGenerationsSchema,
   title: z.string().trim().min(1).max(500).optional(),
   propertyValues: databasePropertyValuesSchema,
   propertyEntries: databasePropertyEntriesSchema.describe(
@@ -39,7 +43,7 @@ const schema = databaseMutationEnvelopeSchema.extend({
   ),
 });
 const agentSchema = schema
-  .extend({ target: databaseMutationAgentTargetSchema.strict() })
+  .extend({ target: databaseMutationTargetInputSchema.strict() })
   .omit({ propertyValues: true })
   .strict();
 
@@ -71,6 +75,10 @@ export default defineAction({
     destructiveHint: true,
     openWorldHint: false,
   },
+  // The table, not the row's page: an event names one resource, and the table
+  // is where a row's values are usually watched.
+  changeResource: (input) =>
+    documentChangeResource(input.target.databaseDocumentId),
   run: (args, context) => {
     if (context?.caller === "mcp") agentSchema.parse(args);
     assertDatabaseWidgetWriteTarget(
@@ -78,7 +86,9 @@ export default defineAction({
       "update-database-item",
       context,
     );
-    return updateDatabaseRow(canonicalizeDatabasePropertyInput(args));
+    return withContentWebhookDelivery(context, () =>
+      updateDatabaseRow(canonicalizeDatabasePropertyInput(args), context),
+    );
   },
   link: ({ result }) => {
     const receipt = (result as ContentDatabaseRowMutationResult | null)

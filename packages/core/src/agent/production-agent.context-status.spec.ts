@@ -1,7 +1,15 @@
 import { randomUUID } from "node:crypto";
 
 import { mockEvent } from "h3";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 
 import { PNG_BASE64 } from "../file-upload/test-image-fixtures.js";
 import {
@@ -20,7 +28,8 @@ import {
   type ActionEntry,
   type ProductionAgentOptions,
 } from "./production-agent.js";
-import { insertRun } from "./run-store.js";
+import { replayCompletedTurn } from "./run-manager.js";
+import { getRunByThread, insertRun } from "./run-store.js";
 
 function createProductionAgentHandler(
   options: Omit<ProductionAgentOptions, "assertAiSetupReady"> &
@@ -74,17 +83,28 @@ vi.mock("../observability/experiments.js", async (importOriginal) => ({
 }));
 
 const instrumented = vi.hoisted(
-  () => [] as Array<{ metadata?: Record<string, unknown> }>,
+  () =>
+    [] as Array<{
+      metadata?: Record<string, unknown>;
+      runId?: string;
+      turnId?: string | null;
+    }>,
 );
 vi.mock("../observability/traces.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../observability/traces.js")>()),
   getObservabilityConfig: async () => ({ enabled: true }),
   instrumentAgentLoop: async (opts: {
     metadata?: Record<string, unknown>;
+    runId?: string;
+    turnId?: string | null;
     runAgentLoop: (loopOpts: unknown) => Promise<unknown>;
     loopOpts: unknown;
   }) => {
-    instrumented.push({ metadata: opts.metadata });
+    instrumented.push({
+      metadata: opts.metadata,
+      runId: opts.runId,
+      turnId: opts.turnId,
+    });
     return opts.runAgentLoop(opts.loopOpts);
   },
 }));
@@ -109,6 +129,7 @@ async function firstPrompt(
     effort?: string;
     references?: unknown[];
     threadId?: string;
+    turnId?: string;
   } = {},
   {
     user = true,
@@ -125,9 +146,12 @@ async function firstPrompt(
   text: string;
   runContext: RequestRunContext | undefined;
   images: EngineMessage["content"];
+  stream: string | undefined;
+  model: string | undefined;
 }> {
   let text = "";
   let images: EngineMessage["content"] = [];
+  let model: string | undefined;
   let runContext: RequestRunContext | undefined;
   const engine: AgentEngine = {
     name: "test",
@@ -142,6 +166,7 @@ async function firstPrompt(
       parallelToolCalls: false,
     },
     async *stream(opts): AsyncIterable<EngineEvent> {
+      model ??= opts.model;
       const last = [...opts.messages]
         .reverse()
         .find((message: EngineMessage) => message.role === "user");
@@ -190,11 +215,11 @@ async function firstPrompt(
   );
   await during?.();
   const response = await pending;
-  if (response instanceof ReadableStream) {
-    const reader = response.getReader();
-    while (!(await reader.read()).done) {}
-  }
-  return { text, runContext, images };
+  const stream =
+    response instanceof ReadableStream
+      ? await new Response(response).text()
+      : undefined;
+  return { text, runContext, images, stream, model };
 }
 
 describe("reference prefetch status", () => {
@@ -594,7 +619,7 @@ describe("run trace metadata", () => {
 
     expect(instrumented.at(-1)?.metadata).toMatchObject({
       modelSelectionSource: "default",
-      reasoningEffortRequested: "high",
+      reasoningEffortRequested: null,
       contextPrefetchStatus: "timed_out",
       screenContextStatus: "failed",
     });
@@ -632,6 +657,55 @@ describe("run trace metadata", () => {
       });
     });
 
+    it.each(["foreground", "background"] as const)(
+      "streams and records the model that ran in %s",
+      async (mode) => {
+        const threadId = `thread-${randomUUID()}`;
+        const runId = `run-${randomUUID()}`;
+        const background =
+          mode === "background" ? { runId, turnId: runId } : undefined;
+        if (background) {
+          vi.stubEnv("AGENT_CHAT_FORCE_BACKGROUND_RUNTIME", "1");
+          onTestFinished(() => vi.unstubAllEnvs());
+          await insertRun(runId, threadId, runId, {
+            dispatchMode: "background",
+            turnInitiator: { email: "owner@example.com", anonymous: false },
+          });
+        }
+
+        const { stream, model } = await firstPrompt(
+          {},
+          { threadId },
+          { background },
+        );
+        const replay = background
+          ? await replayCompletedTurn(threadId, runId)
+          : null;
+        const sse = background ? await new Response(replay).text() : stream;
+        const events: unknown[] = (sse ?? "")
+          .split("\n")
+          .filter((line) => line.startsWith("data: "))
+          .map((line) => JSON.parse(line.slice(6)));
+
+        expect(model).toBe("gpt-5-6-terra");
+        expect(events).toContainEqual(
+          expect.objectContaining({
+            type: "rich_event",
+            event: {
+              namespace: "agent-native",
+              name: "run-model",
+              data: { effectiveModel: "gpt-5-6-terra" },
+            },
+          }),
+        );
+        await expect(
+          getRunByThread(threadId, { includeTerminal: true }),
+        ).resolves.toMatchObject({
+          model: "gpt-5-6-terra",
+        });
+      },
+    );
+
     it("records assignments when an active experiment has no model override", async () => {
       mockResolveActiveExperimentConfig.mockResolvedValue({
         configs: {},
@@ -656,6 +730,29 @@ describe("run trace metadata", () => {
       expect(instrumented.at(-1)?.metadata).not.toHaveProperty(
         "experimentAssignments",
       );
+    });
+  });
+});
+
+describe("turn id on run analytics", () => {
+  it("hands the request's turn id to onRunStart and the trace instrumentation", async () => {
+    instrumented.length = 0;
+    const started: Array<{ runId: string; turnId: string }> = [];
+
+    await firstPrompt(
+      {
+        onRunStart: (_send, _threadId, runId, turnId) => {
+          started.push({ runId, turnId });
+        },
+      },
+      { turnId: "turn-analytics-1" },
+    );
+
+    expect(started).toHaveLength(1);
+    expect(started[0].turnId).toBe("turn-analytics-1");
+    expect(instrumented.at(-1)).toMatchObject({
+      runId: started[0].runId,
+      turnId: "turn-analytics-1",
     });
   });
 });

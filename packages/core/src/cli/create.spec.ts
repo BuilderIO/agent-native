@@ -1,28 +1,38 @@
 import { execFileSync } from "child_process";
 import fs from "fs";
+import { randomBytes } from "node:crypto";
+import { once } from "node:events";
+import { createServer } from "node:http";
+import { createServer as createTcpServer, type Socket } from "node:net";
 import os from "os";
 import path from "path";
 
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { parse as parseYaml } from "yaml";
 
 import {
   createApp,
   _applyScaffoldIdentity,
   _assertCommunityTemplateRoot,
+  _assertCommunityArchiveLogicalSize,
   _assertSafeCommunityArchiveListing,
   _communityTemplateTarballUrl,
   _communityTemplateTrustMessage,
+  _copyDir,
+  _downloadAndExtract,
+  _downloadToFile,
+  _ensureScaffoldEmailBrandingConfig,
   _fixPackageJsonName,
   _fixWebManifestName,
-  _ensureScaffoldEmailBrandingConfig,
   _discoverEnclosingRepo,
   _getCoreDependencyVersion,
+  _extractSparseTag,
   _extractTarball,
   _mergeWorkspaceYamlListItems,
   _mergeWorkspaceYamlSections,
   _postProcessStandalone,
   _prepareLocalWorkspaceOverrides,
+  _scaffoldAppTemplate,
   _scaffoldOneAppIntoWorkspace,
   _CreateWizardCancelledError,
   _parseCommunityTemplateSelection,
@@ -37,6 +47,9 @@ import {
   _validateCommunityArchive,
   _workspaceAppNameForTemplateSelection,
 } from "./create.js";
+import { GitHttpUnavailableError } from "./git-http.js";
+import { createAgentSymlink } from "./setup-agents.js";
+import { resolveTarExecutable } from "./tar-command.js";
 
 let tmpDir: string;
 
@@ -144,6 +157,53 @@ describe("createApp", { timeout: 30000 }, () => {
       "@agent-native/toolkit",
       "@agent-native/recap-cli",
     ]);
+  });
+
+  it("merges into sections whose keys are quoted", () => {
+    const workspaceYaml = [
+      '"minimumReleaseAgeExclude":',
+      '  - "@agent-native/core"',
+      "'overrides':",
+      '  nf3: "0.3.17"',
+    ].join("\n");
+
+    const merged = _mergeWorkspaceYamlSections(
+      _mergeWorkspaceYamlListItems(workspaceYaml, "minimumReleaseAgeExclude", [
+        '"@agent-native/core"',
+        '"@agent-native/*"',
+      ]),
+      { overrides: { nf3: '"0.3.17"', "new-lib": '"1.0.0"' } },
+    );
+
+    expect(parseYaml(merged)).toEqual({
+      minimumReleaseAgeExclude: ["@agent-native/*", "@agent-native/core"],
+      overrides: { nf3: "0.3.17", "new-lib": "1.0.0" },
+    });
+  });
+
+  it("keeps column-zero list items that hold a colon inside their section", () => {
+    const workspaceYaml = [
+      "minimumReleaseAgeExclude:",
+      '- "legacy:@scope/pkg"',
+      '- "@agent-native/core"',
+      "overrides:",
+      '  nf3: "0.3.17"',
+    ].join("\n");
+
+    const merged = _mergeWorkspaceYamlListItems(
+      workspaceYaml,
+      "minimumReleaseAgeExclude",
+      ['"@agent-native/core"', '"@agent-native/*"'],
+    );
+
+    expect(parseYaml(merged)).toEqual({
+      minimumReleaseAgeExclude: [
+        "@agent-native/*",
+        "legacy:@scope/pkg",
+        "@agent-native/core",
+      ],
+      overrides: { nf3: "0.3.17" },
+    });
   });
 
   it("fails clearly for scalar values in sections it needs to merge", () => {
@@ -523,6 +583,78 @@ describe("createApp", { timeout: 30000 }, () => {
     }
   });
 
+  it.skipIf(process.platform === "win32")(
+    "preserves an in-tree dangling directory symlink while copying a directory",
+    () => {
+      const source = path.join(tmpDir, "source");
+      const destination = path.join(tmpDir, "destination");
+      const sourceTarget = path.join(source, "missing-target");
+      const sourceLink = path.join(source, "shortcut");
+      const destinationTarget = path.join(destination, "missing-target");
+      const destinationLink = path.join(destination, "shortcut");
+
+      fs.mkdirSync(sourceTarget, { recursive: true });
+      fs.mkdirSync(destinationTarget, { recursive: true });
+      fs.mkdirSync(source, { recursive: true });
+      createAgentSymlink("missing-target", sourceLink, "dir");
+      fs.rmSync(sourceTarget, { recursive: true });
+
+      expect(() => _copyDir(source, destination)).not.toThrow();
+      expect(fs.lstatSync(destinationLink).isSymbolicLink()).toBe(true);
+      expect(fs.statSync(destinationLink).isDirectory()).toBe(true);
+      expect(fs.readdirSync(destinationLink)).toEqual([]);
+    },
+  );
+
+  it("fails rather than guessing the type of a dangling in-tree symlink on Windows", () => {
+    const source = path.join(tmpDir, "source");
+    const destination = path.join(tmpDir, "destination");
+    const destinationLink = path.join(destination, "shortcut");
+    const sourceEntry = {
+      name: "shortcut",
+      isSymbolicLink: () => true,
+    } as fs.Dirent;
+    const originalPlatform = Object.getOwnPropertyDescriptor(
+      process,
+      "platform",
+    );
+
+    fs.mkdirSync(source);
+    const readdir = vi.spyOn(fs, "readdirSync").mockReturnValue([sourceEntry]);
+    const readlink = vi
+      .spyOn(fs, "readlinkSync")
+      .mockReturnValue("missing-file");
+    const danglingStat = Object.assign(new Error("ENOENT"), {
+      code: "ENOENT",
+    });
+    const stat = vi.spyOn(fs, "statSync").mockImplementation(() => {
+      throw danglingStat;
+    });
+    const createSymlink = vi
+      .spyOn(fs, "symlinkSync")
+      .mockImplementation(() => undefined);
+    Object.defineProperty(process, "platform", {
+      ...originalPlatform,
+      value: "win32",
+    });
+
+    try {
+      expect(() => _copyDir(source, destination)).toThrow(
+        /target type is unknown/,
+      );
+      expect(createSymlink).not.toHaveBeenCalled();
+      expect(() => fs.lstatSync(destinationLink)).toThrow();
+    } finally {
+      createSymlink.mockRestore();
+      stat.mockRestore();
+      readlink.mockRestore();
+      readdir.mockRestore();
+      if (originalPlatform) {
+        Object.defineProperty(process, "platform", originalPlatform);
+      }
+    }
+  });
+
   it("creates .gitignore from _gitignore", async () => {
     await createApp("my-app", { template: "blank" });
     const gitignore = path.join(tmpDir, "my-app", ".gitignore");
@@ -710,7 +842,584 @@ describe("createApp", { timeout: 30000 }, () => {
   });
 });
 
+describe("template archive downloads", () => {
+  it("streams archives to a file before extracting them", async () => {
+    const sourceDir = path.join(tmpDir, "archive-source");
+    const sourceFile = path.join(sourceDir, "nested", "template.txt");
+    const archivePath = path.join(tmpDir, "template.tar.gz");
+    fs.mkdirSync(path.dirname(sourceFile), { recursive: true });
+    fs.writeFileSync(sourceFile, "template contents\n");
+    execFileSync(resolveTarExecutable(), ["-czf", archivePath, "nested"], {
+      cwd: sourceDir,
+    });
+
+    const server = createServer((_request, response) => {
+      fs.createReadStream(archivePath).pipe(response);
+    });
+    server.listen(0, "127.0.0.1");
+    await once(server, "listening");
+
+    try {
+      const address = server.address();
+      if (!address || typeof address === "string") {
+        throw new Error("Archive test server did not get a TCP address.");
+      }
+      const destDir = path.join(tmpDir, "extracted");
+      await _downloadAndExtract(
+        `http://127.0.0.1:${address.port}/template.tar.gz`,
+        destDir,
+      );
+      expect(fs.readFileSync(path.join(destDir, "template.txt"), "utf8")).toBe(
+        "template contents\n",
+      );
+      expect(fs.existsSync(path.join(destDir, ".download.tar.gz"))).toBe(false);
+    } finally {
+      await new Promise<void>((resolve, reject) => {
+        server.close((error) => (error ? reject(error) : resolve()));
+      });
+    }
+  });
+
+  it("rejects oversized unknown-length archives", async () => {
+    const server = createServer((_request, response) => {
+      response.write("12345678");
+      response.end("12345678");
+    });
+    server.listen(0, "127.0.0.1");
+    await once(server, "listening");
+
+    const archivePath = path.join(tmpDir, "oversized.tar.gz");
+    try {
+      const address = server.address();
+      if (!address || typeof address === "string") {
+        throw new Error("Archive test server did not get a TCP address.");
+      }
+      await expect(
+        _downloadToFile(
+          `http://127.0.0.1:${address.port}/archive.tar.gz`,
+          archivePath,
+          12,
+        ),
+      ).rejects.toThrow("Archive download exceeds the 12-byte limit.");
+      expect(fs.existsSync(archivePath)).toBe(false);
+    } finally {
+      await new Promise<void>((resolve, reject) => {
+        server.close((error) => (error ? reject(error) : resolve()));
+      });
+      fs.rmSync(archivePath, { force: true });
+    }
+  });
+
+  it("uses the configured environment proxy for archive downloads", async () => {
+    const proxyRequestUrls: string[] = [];
+    const proxy = createServer((request, response) => {
+      proxyRequestUrls.push(request.url ?? "");
+      response.end("archive contents");
+    });
+    proxy.listen(0, "127.0.0.1");
+    await once(proxy, "listening");
+
+    const address = proxy.address();
+    if (!address || typeof address === "string") {
+      throw new Error("Archive proxy test server did not get a TCP address.");
+    }
+    const proxyUrl = `http://127.0.0.1:${address.port}`;
+    const archivePath = path.join(tmpDir, "proxied-archive.tar.gz");
+    const previous = {
+      allProxy: process.env.all_proxy,
+      allProxyUpper: process.env.ALL_PROXY,
+      httpProxy: process.env.http_proxy,
+      httpProxyUpper: process.env.HTTP_PROXY,
+      httpsProxy: process.env.https_proxy,
+      httpsProxyUpper: process.env.HTTPS_PROXY,
+      noProxy: process.env.no_proxy,
+      noProxyUpper: process.env.NO_PROXY,
+    };
+    process.env.http_proxy = proxyUrl.replace(/^https?:\/\//, "");
+    delete process.env.HTTP_PROXY;
+    delete process.env.https_proxy;
+    delete process.env.HTTPS_PROXY;
+    delete process.env.all_proxy;
+    delete process.env.ALL_PROXY;
+    process.env.no_proxy = "";
+    process.env.NO_PROXY = "";
+
+    try {
+      await _downloadToFile(
+        "http://archive.example.test/template.tar.gz",
+        archivePath,
+      );
+      expect(proxyRequestUrls).toEqual([
+        "http://archive.example.test/template.tar.gz",
+      ]);
+      expect(fs.readFileSync(archivePath, "utf8")).toBe("archive contents");
+    } finally {
+      for (const [key, value] of Object.entries({
+        all_proxy: previous.allProxy,
+        ALL_PROXY: previous.allProxyUpper,
+        http_proxy: previous.httpProxy,
+        HTTP_PROXY: previous.httpProxyUpper,
+        https_proxy: previous.httpsProxy,
+        HTTPS_PROXY: previous.httpsProxyUpper,
+        no_proxy: previous.noProxy,
+        NO_PROXY: previous.noProxyUpper,
+      })) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+      await new Promise<void>((resolve, reject) => {
+        proxy.close((error) => (error ? reject(error) : resolve()));
+      });
+      fs.rmSync(archivePath, { force: true });
+    }
+  });
+
+  it("tunnels HTTPS archive requests through the configured proxy", async () => {
+    const tunnelTargets: string[] = [];
+    const proxy = createServer();
+    proxy.on("connect", (request, socket) => {
+      tunnelTargets.push(request.url ?? "");
+      socket.end("HTTP/1.1 502 Bad Gateway\r\n\r\n");
+    });
+    proxy.listen(0, "127.0.0.1");
+    await once(proxy, "listening");
+
+    const address = proxy.address();
+    if (!address || typeof address === "string") {
+      throw new Error("Archive proxy test server did not get a TCP address.");
+    }
+    const proxyUrl = `http://127.0.0.1:${address.port}`;
+    const archivePath = path.join(tmpDir, "https-proxied-archive.tar.gz");
+    const previous = {
+      allProxy: process.env.all_proxy,
+      allProxyUpper: process.env.ALL_PROXY,
+      httpProxy: process.env.http_proxy,
+      httpProxyUpper: process.env.HTTP_PROXY,
+      httpsProxy: process.env.https_proxy,
+      httpsProxyUpper: process.env.HTTPS_PROXY,
+      noProxy: process.env.no_proxy,
+      noProxyUpper: process.env.NO_PROXY,
+    };
+    process.env.https_proxy = proxyUrl;
+    delete process.env.HTTPS_PROXY;
+    delete process.env.http_proxy;
+    delete process.env.HTTP_PROXY;
+    delete process.env.all_proxy;
+    delete process.env.ALL_PROXY;
+    process.env.no_proxy = "";
+    process.env.NO_PROXY = "";
+
+    try {
+      await expect(
+        _downloadToFile(
+          "https://archive.example.test/template.tar.gz",
+          archivePath,
+        ),
+      ).rejects.toThrow();
+      expect(tunnelTargets).toEqual(["archive.example.test:443"]);
+    } finally {
+      for (const [key, value] of Object.entries({
+        all_proxy: previous.allProxy,
+        ALL_PROXY: previous.allProxyUpper,
+        http_proxy: previous.httpProxy,
+        HTTP_PROXY: previous.httpProxyUpper,
+        https_proxy: previous.httpsProxy,
+        HTTPS_PROXY: previous.httpsProxyUpper,
+        no_proxy: previous.noProxy,
+        NO_PROXY: previous.noProxyUpper,
+      })) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+      await new Promise<void>((resolve, reject) => {
+        proxy.close((error) => (error ? reject(error) : resolve()));
+      });
+      fs.rmSync(archivePath, { force: true });
+    }
+  });
+});
+
+describe("sparse first-party tag fetches", () => {
+  const tag = "@agent-native/core@1.2.3";
+  const noRetries = { retryDelaysMs: [] };
+
+  function git(cwd: string, ...args: string[]): string {
+    return gitWithInput(cwd, args);
+  }
+
+  function gitWithInput(cwd: string, args: string[], input?: string) {
+    return execFileSync("git", args, {
+      cwd,
+      encoding: "utf8",
+      input,
+      stdio: ["pipe", "pipe", "pipe"],
+      env: {
+        ...process.env,
+        GIT_CONFIG_GLOBAL: os.devNull,
+        GIT_CONFIG_NOSYSTEM: "1",
+      },
+    });
+  }
+
+  function write(root: string, relativePath: string, contents: string) {
+    fs.mkdirSync(path.dirname(path.join(root, relativePath)), {
+      recursive: true,
+    });
+    fs.writeFileSync(path.join(root, relativePath), contents);
+  }
+
+  // Staged straight into the index so the fixture needs no filesystem
+  // symlink support, which Windows runners lack.
+  function stageSymlink(repo: string, linkPath: string, target: string) {
+    const oid = gitWithInput(
+      repo,
+      ["hash-object", "-w", "--stdin"],
+      target,
+    ).trim();
+    git(
+      repo,
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      `120000,${oid},${linkPath}`,
+    );
+  }
+
+  function createTaggedRepo(): string {
+    const repo = path.join(tmpDir, "remote");
+    write(repo, ".agents/skills/actions/SKILL.md", "actions\n");
+    write(repo, "templates/clips/AGENTS.md", "agents\n");
+    write(repo, "templates/clips/app/root.tsx", "export {};\n");
+    write(repo, "templates/clips/bin/dev.sh", "#!/bin/sh\n");
+    write(repo, "templates/layer/CLAUDE.md", "layer instructions\n");
+    write(repo, "templates/layer/template-layer.json", "{}\n");
+    fs.mkdirSync(path.join(repo, "templates/other"), { recursive: true });
+    fs.writeFileSync(
+      path.join(repo, "templates/other/large.bin"),
+      randomBytes(2 * 1024 * 1024),
+    );
+    git(repo, "init", "--quiet");
+    git(repo, "config", "uploadpack.allowFilter", "true");
+    git(repo, "add", "-A");
+    git(repo, "update-index", "--chmod=+x", "templates/clips/bin/dev.sh");
+    stageSymlink(
+      repo,
+      "templates/clips/.agents/skills/actions",
+      "../../../../.agents/skills/actions",
+    );
+    stageSymlink(repo, "templates/clips/.claude/skills", "../.agents/skills");
+    stageSymlink(repo, "templates/clips/CLAUDE.md", "AGENTS.md");
+    git(
+      repo,
+      "-c",
+      "user.name=Test",
+      "-c",
+      "user.email=test@example.com",
+      "commit",
+      "--quiet",
+      "-m",
+      "fixture",
+    );
+    git(repo, "tag", tag);
+    return repo;
+  }
+
+  interface GitServer {
+    url: string;
+    requests: string[];
+    sent: { bytes: number };
+    close(): Promise<void>;
+  }
+
+  // Serves `repo` over smart HTTP through git's own CGI backend, answering
+  // the first `failures` requests with a 503.
+  async function serveRepo(repo: string, failures = 0): Promise<GitServer> {
+    const requests: string[] = [];
+    const sent = { bytes: 0 };
+    let remainingFailures = failures;
+    const server = createServer((request, response) => {
+      const chunks: Buffer[] = [];
+      request.on("data", (chunk: Buffer) => chunks.push(chunk));
+      request.on("end", () => {
+        const body = Buffer.concat(chunks);
+        const url = new URL(request.url ?? "/", "http://127.0.0.1");
+        requests.push(
+          `${request.method} ${url.pathname}\n${body.toString("latin1")}`,
+        );
+        if (remainingFailures > 0) {
+          remainingFailures -= 1;
+          response.writeHead(503).end();
+          return;
+        }
+        const output = execFileSync("git", ["http-backend"], {
+          input: body,
+          maxBuffer: 64 * 1024 * 1024,
+          env: {
+            ...process.env,
+            GIT_CONFIG_GLOBAL: os.devNull,
+            GIT_CONFIG_NOSYSTEM: "1",
+            GIT_HTTP_EXPORT_ALL: "1",
+            GIT_PROJECT_ROOT: path.dirname(repo),
+            GIT_PROTOCOL: String(request.headers["git-protocol"] ?? ""),
+            CONTENT_LENGTH: String(body.length),
+            CONTENT_TYPE: request.headers["content-type"] ?? "",
+            PATH_INFO: url.pathname,
+            QUERY_STRING: url.search.slice(1),
+            REMOTE_ADDR: "127.0.0.1",
+            REQUEST_METHOD: request.method ?? "GET",
+          },
+        });
+        const headerEnd = output.indexOf("\r\n\r\n");
+        const headers = output
+          .subarray(0, headerEnd)
+          .toString("latin1")
+          .split("\r\n")
+          .map((line) => {
+            const separator = line.indexOf(":");
+            return [line.slice(0, separator), line.slice(separator + 1).trim()];
+          });
+        const status = headers.find(([name]) => name === "Status")?.[1];
+        response.writeHead(
+          status ? Number.parseInt(status, 10) : 200,
+          Object.fromEntries(headers.filter(([name]) => name !== "Status")),
+        );
+        sent.bytes += output.length - headerEnd - 4;
+        response.end(output.subarray(headerEnd + 4));
+      });
+    });
+    server.listen(0, "127.0.0.1");
+    await once(server, "listening");
+    const address = server.address();
+    if (!address || typeof address === "string") {
+      throw new Error("Git test server did not get a TCP address.");
+    }
+    return {
+      url: `http://127.0.0.1:${address.port}/${path.basename(repo)}`,
+      requests,
+      sent,
+      close: async () => {
+        server.closeAllConnections();
+        server.close();
+        await once(server, "close");
+      },
+    };
+  }
+
+  function snapshot(root: string): Record<string, string> {
+    const files: Record<string, string> = {};
+    const walk = (dir: string) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        const relative = path.relative(root, full).split(path.sep).join("/");
+        if (entry.isSymbolicLink()) {
+          files[relative] = `link -> ${fs.readlinkSync(full)}`;
+        } else if (entry.isDirectory()) {
+          files[`${relative}/`] = "dir";
+          walk(full);
+        } else {
+          const executable = fs.statSync(full).mode & 0o111 ? "x" : "-";
+          files[relative] = `${executable} ${fs.readFileSync(full, "utf8")}`;
+        }
+      }
+    };
+    walk(root);
+    return files;
+  }
+
+  it.each([
+    {
+      subdir: "templates/clips",
+      expected: {
+        ".agents/": "dir",
+        ".agents/skills/": "dir",
+        ".agents/skills/actions/": "dir",
+        ".agents/skills/actions/SKILL.md": "- actions\n",
+        ".claude/": "dir",
+        ".claude/skills/": "dir",
+        ".claude/skills/actions/": "dir",
+        ".claude/skills/actions/SKILL.md": "- actions\n",
+        "AGENTS.md": "- agents\n",
+        "CLAUDE.md": "- agents\n",
+        "app/": "dir",
+        "app/root.tsx": "- export {};\n",
+        "bin/": "dir",
+        "bin/dev.sh": "x #!/bin/sh\n",
+      },
+    },
+    {
+      subdir: "templates/layer",
+      expected: { "template-layer.json": "- {}\n" },
+    },
+  ])(
+    "writes $subdir with links copied and agent files left out",
+    async ({ subdir, expected }) => {
+      const server = await serveRepo(createTaggedRepo());
+      const sparse = path.join(tmpDir, "sparse");
+      try {
+        await _extractSparseTag(server.url, tag, subdir, sparse, noRetries);
+      } finally {
+        await server.close();
+      }
+
+      expect(snapshot(path.join(sparse, subdir))).toEqual(expected);
+    },
+  );
+
+  it("fetches only the template and the paths its links point at", async () => {
+    const repo = createTaggedRepo();
+    const server = await serveRepo(repo);
+    try {
+      await _extractSparseTag(
+        server.url,
+        tag,
+        "templates/clips",
+        path.join(tmpDir, "sparse"),
+        noRetries,
+      );
+    } finally {
+      await server.close();
+    }
+
+    const want = (repoPath: string) =>
+      `want ${git(repo, "rev-parse", `${tag}:${repoPath}`).trim()}`;
+    expect(server.requests.join("\n")).toContain(
+      want(".agents/skills/actions/SKILL.md"),
+    );
+    // large.bin is 2 MB of incompressible bytes.
+    expect(server.sent.bytes).toBeLessThan(256 * 1024);
+  });
+
+  it("rejects a tag the remote does not have", async () => {
+    const server = await serveRepo(createTaggedRepo());
+    try {
+      for (const missing of [
+        "@agent-native/core@9.9.9",
+        "@agent-native/core@1.2",
+      ]) {
+        await expect(
+          _extractSparseTag(
+            server.url,
+            missing,
+            "templates/clips",
+            path.join(tmpDir, "sparse"),
+            noRetries,
+          ),
+        ).rejects.toThrow(`Tag "${missing}" not found`);
+      }
+    } finally {
+      await server.close();
+    }
+  });
+
+  it("waits out a remote that is briefly unavailable", async () => {
+    const server = await serveRepo(createTaggedRepo(), 2);
+    const notices: string[] = [];
+    const sparse = path.join(tmpDir, "sparse");
+    try {
+      await _extractSparseTag(server.url, tag, "templates/layer", sparse, {
+        retryDelaysMs: [0, 0],
+        onRetry: (notice) => notices.push(notice),
+      });
+    } finally {
+      await server.close();
+    }
+
+    expect(
+      fs.readFileSync(
+        path.join(sparse, "templates/layer/template-layer.json"),
+        "utf8",
+      ),
+    ).toBe("{}\n");
+    expect(notices).toEqual([
+      expect.stringContaining("HTTP 503"),
+      expect.stringContaining("HTTP 503"),
+    ]);
+  });
+
+  it("gives up on a remote that stays unavailable", async () => {
+    const server = await serveRepo(createTaggedRepo(), Infinity);
+    try {
+      await expect(
+        _extractSparseTag(
+          server.url,
+          tag,
+          "templates/layer",
+          path.join(tmpDir, "sparse"),
+          { retryDelaysMs: [0, 0] },
+        ),
+      ).rejects.toThrow(GitHttpUnavailableError);
+    } finally {
+      await server.close();
+    }
+
+    expect(server.requests).toHaveLength(3);
+  });
+
+  it("does not retry a request the remote refuses", async () => {
+    const server = await serveRepo(createTaggedRepo());
+    try {
+      await expect(
+        _extractSparseTag(
+          `${server.url}-missing`,
+          tag,
+          "templates/layer",
+          path.join(tmpDir, "sparse"),
+          { retryDelaysMs: [0, 0] },
+        ),
+      ).rejects.toThrow("HTTP 404");
+    } finally {
+      await server.close();
+    }
+
+    expect(server.requests).toHaveLength(1);
+  });
+
+  it("gives up quickly on a server that never answers", async () => {
+    const sockets = new Set<Socket>();
+    const server = createTcpServer((socket) => sockets.add(socket));
+    server.listen(0, "127.0.0.1");
+    await once(server, "listening");
+    const address = server.address();
+    if (!address || typeof address === "string") {
+      throw new Error("Silent test server did not get a TCP address.");
+    }
+    try {
+      await expect(
+        _extractSparseTag(
+          `http://127.0.0.1:${address.port}/remote`,
+          tag,
+          "templates/layer",
+          path.join(tmpDir, "sparse"),
+          { retryDelaysMs: [0], responseTimeoutMs: 100 },
+        ),
+      ).rejects.toThrow("after 2 attempts (no response within 0.1s)");
+    } finally {
+      for (const socket of sockets) socket.destroy();
+      server.close();
+      await once(server, "close");
+    }
+  });
+});
+
 describe("community template selections", () => {
+  it("limits total logical file sizes in GNU and BSD tar listings", () => {
+    expect(() =>
+      _assertCommunityArchiveLogicalSize(
+        [
+          "-rw-r--r-- root/root 7 Jan 1 00:00 repo/first.bin",
+          "-rw-r--r--  1 501 20 6 Jan 1 00:00 repo/second.bin",
+        ].join("\n"),
+        12,
+      ),
+    ).toThrow("logical-size limit");
+    expect(() =>
+      _assertCommunityArchiveLogicalSize(
+        "-rw-r--r-- root/root 12 Jan 1 00:00 repo/file.bin",
+        12,
+      ),
+    ).not.toThrow();
+  });
+
   it("normalizes canonical, legacy, and clean GitHub URL inputs", () => {
     expect(
       _parseCommunityTemplateSelection("community:acme/customer-portal"),
@@ -827,10 +1536,9 @@ describe("community template selections", () => {
     ]);
   });
 
-  it("adds exact archive symlink exclusions without dropping regular skill files", () => {
+  it("adds exact archive symlink exclusions", () => {
     expect(
       _tarExtractArgs("/tmp/archive.tar.gz", "/tmp/out", {
-        skipAgentSymlinks: true,
         additionalExcludes: [
           "repo/templates/clips/.agents/skills/a2a-protocol",
         ],
@@ -839,10 +1547,6 @@ describe("community template selections", () => {
       "xzf",
       "/tmp/archive.tar.gz",
       "--strip-components=1",
-      "--exclude",
-      "*/CLAUDE.md",
-      "--exclude",
-      "*/.claude/skills",
       "--exclude",
       "repo/templates/clips/.agents/skills/a2a-protocol",
       "-C",
@@ -858,11 +1562,11 @@ describe("community template selections", () => {
 
     _materializeArchiveSymlinks(extracted, [
       {
-        archivePath: "repo/templates/clips/.agents/skills/actions",
+        path: "templates/clips/.agents/skills/actions",
         target: "../../../../.agents/skills/actions",
       },
       {
-        archivePath: "repo/templates/clips/.claude/skills",
+        path: "templates/clips/.claude/skills",
         target: "../.agents/skills",
       },
     ]);
@@ -897,8 +1601,28 @@ describe("community template selections", () => {
     ).toBe("actions\n");
   });
 
+  it.each([".", "..", "../.."])(
+    "rejects an archive symlink to %s, a folder that contains it",
+    (target) => {
+      const extracted = path.join(tmpDir, "extracted");
+      fs.mkdirSync(path.join(extracted, "app", "src"), { recursive: true });
+      fs.writeFileSync(path.join(extracted, "app", "src", "index.ts"), "x\n");
+
+      expect(() =>
+        _materializeArchiveSymlinks(extracted, [
+          { path: "app/src/link", target },
+        ]),
+      ).toThrow(
+        'Archive symlink "app/src/link" points at a folder that contains it.',
+      );
+      expect(fs.existsSync(path.join(extracted, "app", "src", "link"))).toBe(
+        false,
+      );
+    },
+  );
+
   it.skipIf(process.platform === "win32")(
-    "extracts first-party archives without preserving Windows-incompatible symlinks",
+    "extracts archives without preserving Windows-incompatible symlinks",
     () => {
       const archiveRoot = path.join(tmpDir, "archive-root");
       const repoRoot = path.join(archiveRoot, "repo");
@@ -922,13 +1646,17 @@ describe("community template selections", () => {
         "dir",
       );
       fs.symlinkSync("AGENTS.md", path.join(clipsRoot, "CLAUDE.md"));
-      execFileSync("tar", ["czf", archivePath, "-C", archiveRoot, "repo"], {
-        stdio: "pipe",
-      });
+      execFileSync(
+        resolveTarExecutable(),
+        ["czf", archivePath, "-C", archiveRoot, "repo"],
+        { stdio: "pipe" },
+      );
 
       const extracted = path.join(tmpDir, "extracted");
       fs.mkdirSync(extracted);
-      _extractTarball(archivePath, extracted, { skipAgentSymlinks: true });
+      _extractTarball(archivePath, extracted, {
+        untrustedCommunityArchive: true,
+      });
 
       expect(
         fs.readFileSync(
@@ -992,7 +1720,7 @@ describe("community template selections", () => {
 
   it.skipIf(process.platform === "win32")(
     "validates canonical and outward links in real tar archives",
-    () => {
+    async () => {
       const fixtureRoot = path.join(tmpDir, "archive-fixture");
       const repoRoot = path.join(fixtureRoot, "repo");
       const archivePath = path.join(fixtureRoot, "template.tar.gz");
@@ -1017,16 +1745,28 @@ describe("community template selections", () => {
         "../.agents/skills",
         path.join(nestedApp, ".claude", "skills"),
       );
-      execFileSync("tar", ["czf", archivePath, "-C", fixtureRoot, "repo"], {
-        stdio: "pipe",
-      });
-      expect(() => _validateCommunityArchive(archivePath)).not.toThrow();
+      execFileSync(
+        resolveTarExecutable(),
+        ["czf", archivePath, "-C", fixtureRoot, "repo"],
+        { stdio: "pipe" },
+      );
+      await expect(
+        _validateCommunityArchive(archivePath, { maxExpandedBytes: 1 }),
+      ).rejects.toThrow("expanded-size limit");
+      await expect(
+        _validateCommunityArchive(archivePath, { maxEntries: 1 }),
+      ).rejects.toThrow("exceeds the 1-entry limit");
+      await expect(
+        _validateCommunityArchive(archivePath),
+      ).resolves.toBeUndefined();
 
       fs.symlinkSync("../../outside", path.join(repoRoot, "outside"));
-      execFileSync("tar", ["czf", archivePath, "-C", fixtureRoot, "repo"], {
-        stdio: "pipe",
-      });
-      expect(() => _validateCommunityArchive(archivePath)).toThrow(
+      execFileSync(
+        resolveTarExecutable(),
+        ["czf", archivePath, "-C", fixtureRoot, "repo"],
+        { stdio: "pipe" },
+      );
+      await expect(_validateCommunityArchive(archivePath)).rejects.toThrow(
         "may only contain Agent-Native's canonical internal symlinks",
       );
     },
@@ -1364,14 +2104,29 @@ describe("community workspace template sources", () => {
     ).rejects.toThrow("app selectors are only for workspace repositories");
   });
 
-  it("sanitizes community app display names before terminal selection", () => {
+  it("does not execute a community workspace config while discovering apps", async () => {
+    const root = path.join(tmpDir, "untrusted-workspace");
+    writeWorkspaceRoot(root, { workspaceCore: "@source/shared" });
+    writeApp(root, "mail");
+    const marker = path.join(root, "executed");
+    fs.writeFileSync(
+      path.join(root, "agent-native.config.ts"),
+      `import fs from "node:fs"; fs.writeFileSync(${JSON.stringify(marker)}, "bad"); export default {};`,
+    );
+    expect(
+      (await _discoverCommunityWorkspaceApps(root)).map((app) => app.name),
+    ).toEqual(["mail"]);
+    expect(fs.existsSync(marker)).toBe(false);
+  });
+
+  it("sanitizes community app display names before terminal selection", async () => {
     const root = path.join(tmpDir, "terminal-safe-workspace");
     writeWorkspaceRoot(root, { workspaceCore: "@source/shared" });
     writeApp(root, "mail", {
       displayName: "Inbox\u001b[2J\u009b31m\u202eHidden",
     });
 
-    const [app] = _discoverCommunityWorkspaceApps(root);
+    const [app] = await _discoverCommunityWorkspaceApps(root);
 
     expect(app?.label).toBe("Inbox�[2J�31m�Hidden");
     expect(app?.label).not.toMatch(
@@ -1430,9 +2185,9 @@ describe("community workspace template sources", () => {
     const appDir = path.join(malformedAppRoot, "apps", "broken");
     fs.mkdirSync(appDir, { recursive: true });
     fs.writeFileSync(path.join(appDir, "package.json"), "{nope");
-    expect(() => _discoverCommunityWorkspaceApps(malformedAppRoot)).toThrow(
-      'app "broken" has an unreadable package.json',
-    );
+    await expect(
+      _discoverCommunityWorkspaceApps(malformedAppRoot),
+    ).rejects.toThrow('app "broken" has an unreadable package.json');
   });
 
   it("resolves source catalogs and canonical shared plugins for standalone leaves", () => {
@@ -1745,5 +2500,58 @@ describe("mergeWorkspaceYamlSections", () => {
       allowBuilds: { "ffmpeg-static": "true" },
     });
     expect(out).toContain("allowBuilds:\n  ffmpeg-static: true");
+  });
+});
+
+describe("local workspace template registry", () => {
+  const coreRoot = path.resolve(__dirname, "../..");
+  const registryDir = path.join(coreRoot, "src", ".agent-native");
+  const registryFile = path.join(registryDir, "local-templates.json");
+  const templateName = `registry-probe-${randomBytes(4).toString("hex")}`;
+  const templateDir = path.join(coreRoot, "src", "templates", templateName);
+  let tmpDir: string;
+  let hadRegistryDir: boolean;
+  let previousRegistry: string | undefined;
+
+  beforeEach(() => {
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "an-local-registry-"));
+    hadRegistryDir = fs.existsSync(registryDir);
+    previousRegistry = fs.existsSync(registryFile)
+      ? fs.readFileSync(registryFile, "utf8")
+      : undefined;
+    fs.mkdirSync(registryDir, { recursive: true });
+    fs.mkdirSync(templateDir, { recursive: true });
+    fs.writeFileSync(path.join(templateDir, "package.json"), "{}\n");
+  });
+
+  afterEach(() => {
+    fs.rmSync(templateDir, { recursive: true, force: true });
+    if (previousRegistry !== undefined) {
+      fs.writeFileSync(registryFile, previousRegistry);
+    } else {
+      fs.rmSync(registryFile, { force: true });
+    }
+    if (!hadRegistryDir)
+      fs.rmSync(registryDir, { recursive: true, force: true });
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it.each(["null", "42", '"templates"', "[]", "{}", '{"templates":"x"}'])(
+    "reports an invalid registry (%s) instead of a TypeError",
+    async (contents) => {
+      fs.writeFileSync(registryFile, contents);
+      await expect(
+        _scaffoldAppTemplate(path.join(tmpDir, "app"), templateName),
+      ).rejects.toThrow(/Invalid local template registry/);
+    },
+  );
+
+  it("scaffolds a template listed in the registry", async () => {
+    fs.writeFileSync(
+      registryFile,
+      JSON.stringify({ templates: [templateName] }),
+    );
+    await _scaffoldAppTemplate(path.join(tmpDir, "app"), templateName);
+    expect(fs.existsSync(path.join(tmpDir, "app", "package.json"))).toBe(true);
   });
 });

@@ -5,6 +5,7 @@ import {
   appBasePath,
 } from "@agent-native/core/client/api-path";
 import { isInBuilderFrame } from "@agent-native/core/client/host";
+import { useT } from "@agent-native/core/client/i18n";
 import {
   buildChatFirstAppCreationPrompt,
   docsUrl,
@@ -28,6 +29,11 @@ import {
 } from "@tabler/icons-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 
+import {
+  BuildInBuilderPanel,
+  useBuilderWorkspaceUrl,
+  useNotifyBuildInBuilder,
+} from "./build-in-builder";
 import { Button } from "./ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 
@@ -104,6 +110,8 @@ export function CreateAppFlow({
   onCreated?: () => void;
   className?: string;
 }) {
+  const t = useT();
+  const notifyBuildInBuilder = useNotifyBuildInBuilder();
   const [step, setStep] = useState<"prompt" | "access">("prompt");
   const [prompt, setPrompt] = useState("");
   const [selectedSecretIds, setSelectedSecretIds] = useState<string[]>([]);
@@ -263,7 +271,10 @@ export function CreateAppFlow({
             }),
           },
         );
-        if (result?.mode === "builder") {
+        if (result?.mode === "builder-managed") {
+          notifyBuildInBuilder(result.url);
+          onClose?.();
+        } else if (result?.mode === "builder") {
           onCreated?.();
           setBranchUrl(result?.url || null);
           setStatusMessage("Builder branch created.");
@@ -469,9 +480,31 @@ export function CreateAppFlow({
               Resource packs
             </div>
             {resourcesError ? (
-              <p className="rounded-md border border-dashed border-border px-3 py-3 text-xs text-muted-foreground">
-                {resourcesError}
-              </p>
+              <div className="rounded-md border border-dashed border-border px-3 py-3 text-xs text-muted-foreground">
+                <p>{resourcesError}</p>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  className="mt-2 h-7 px-2"
+                  onClick={() => {
+                    setResourcesError(null);
+                    void fetchJson(
+                      actionUrl(basePath, "list-workspace-resource-options"),
+                    )
+                      .then((data) =>
+                        setResources(Array.isArray(data) ? data : []),
+                      )
+                      .catch((err) =>
+                        setResourcesError(
+                          err?.message || "Could not load Dispatch resources",
+                        ),
+                      );
+                  }}
+                >
+                  {t("common.retry")}
+                </Button>
+              </div>
             ) : resources.length === 0 ? (
               <p className="rounded-md border border-dashed border-border px-3 py-3 text-xs text-muted-foreground">
                 No Dispatch resource packs found yet.
@@ -657,8 +690,56 @@ export function CreateAppPopover({
         sideOffset={10}
         className="relative w-[calc(100vw-2rem)] rounded-xl p-3 shadow-xl sm:w-[460px]"
       >
-        <CreateAppFlow onClose={() => setOpen(false)} onCreated={onCreated} />
+        <CreateAppPopoverBody
+          onClose={() => setOpen(false)}
+          onCreated={onCreated}
+        />
       </PopoverContent>
     </Popover>
+  );
+}
+
+/** Mounted only while the popover is open, so closed triggers fetch nothing. */
+function CreateAppPopoverBody({
+  onClose,
+  onCreated,
+}: {
+  onClose: () => void;
+  onCreated?: (() => void) | undefined;
+}) {
+  const builderWorkspaceUrl = useBuilderWorkspaceUrl();
+  // Until the lookup settles, show nothing rather than a flow that may not apply.
+  if (builderWorkspaceUrl === undefined) {
+    return (
+      <div className="flex justify-center p-4">
+        <IconLoader2 size={18} className="animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
+  if (builderWorkspaceUrl)
+    return <BuildInBuilderPanel url={builderWorkspaceUrl} />;
+  return (
+    <CreateAppFlow onClose={onClose} {...(onCreated ? { onCreated } : {})} />
+  );
+}
+
+/** The "New app" button every app list puts beside its search. */
+export function NewAppButton({
+  onCreated,
+}: {
+  onCreated?: (() => void) | undefined;
+}) {
+  const t = useT();
+  return (
+    <CreateAppPopover
+      align="end"
+      {...(onCreated ? { onCreated } : {})}
+      trigger={
+        <Button type="button" variant="default" size="sm" className="gap-1.5">
+          <IconPlus size={14} aria-hidden="true" />
+          {t("dispatch.pages.newApp")}
+        </Button>
+      }
+    />
   );
 }

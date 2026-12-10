@@ -1,4 +1,5 @@
 import { defineAction, embedApp } from "@agent-native/core";
+import { NoWriteError } from "@agent-native/core/action";
 import {
   readAppState,
   writeAppState,
@@ -11,19 +12,7 @@ import {
 } from "@agent-native/core/collab";
 import { buildDeepLink } from "@agent-native/core/server";
 import { assertAccess } from "@agent-native/core/sharing";
-import {
-  getGenerationCreativeContext,
-  recordGenerationCreativeContext,
-  replaceCreativeContextElementProvenance,
-  resolveGenerationCreativeContext,
-  validateCreativeContextReuseLabels,
-  validateGenerationCreativeContext,
-} from "@agent-native/creative-context/server";
-import type {
-  CreativeContextElementProvenance,
-  CreativeContextReuseLabel,
-} from "@agent-native/creative-context/types";
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { z } from "zod";
 
@@ -31,6 +20,7 @@ import { getDb, schema } from "../server/db/index.js";
 import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import { trackDesign } from "../server/lib/design-tracking.js";
 import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
+import { readDesignDataForUpdate } from "../server/lib/screen-frame-type-store.js";
 import {
   readLiveSourceFile,
   SourceWorkspaceEditConflictError,
@@ -41,7 +31,13 @@ import {
 import {
   assertSingleCanvasOutput,
   requestedCanvasDeviceVariants,
+  DEFAULT_GENERATION_VIEWPORT,
+  devicesForPrimaryViewport,
+  GENERATED_FRAME_GAP,
+  GENERATION_VIEWPORT_SIZES,
+  type GenerationViewport,
   resolveCanvasIntent,
+  widestGenerationDevice,
 } from "../shared/canvas-dimensions.js";
 import {
   mergeCanvasFramePlacements,
@@ -52,6 +48,8 @@ import {
   getOverviewScreenFileIds,
   isOverviewScreenFile,
 } from "../shared/design-files.js";
+import { parseDesignDataBlob } from "../shared/full-app.js";
+import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import { DESIGN_GENERATION_ATTEMPT_QUERY_PARAM } from "../shared/generation-provenance.js";
 import {
   designGenerationSessionKey,
@@ -60,10 +58,16 @@ import {
 } from "../shared/generation-session.js";
 import {
   assertDesignHtmlCreateIntegrity,
+  DESIGN_HTML_INTEGRITY_ERROR_CODE,
   describeDesignHtmlIntegrityIssue,
   inspectDesignHtmlDocumentIntegrity,
   isDesignHtmlIntegrityError,
 } from "../shared/html-integrity.js";
+import { assertHubSpotEmailFileType } from "../shared/hubspot-email-authoring.js";
+import {
+  HUBSPOT_EMAIL_FRAME_TYPE,
+  isHubSpotEmailHtml,
+} from "../shared/hubspot-email.js";
 import { assertLockedLayersPreserved } from "../shared/locked-layers.js";
 import { derivePromptTitle } from "../shared/prompt-title.js";
 import { widthToPrefix } from "../shared/responsive-classes.js";
@@ -76,7 +80,11 @@ import {
   getScreenPreviewViewport,
   visibleBreakpointWidths,
 } from "../shared/responsive-frame-layout.js";
-import { annotateScreenHtmlForPersist } from "../shared/screen-annotation.js";
+import { annotateAgentScreenHtmlForPersist } from "../shared/screen-annotation.js";
+import {
+  storedScreenFrameType,
+  withScreenFrameTypeLayout,
+} from "../shared/screen-frame-type.js";
 import { tweakDefinitionsSchema } from "../shared/tweak-definition-schema.js";
 import { withGenerationAttempt } from "./_generation-tracking.js";
 
@@ -96,6 +104,11 @@ function designDeepLink(
   });
 }
 
+// PostgreSQL trim and [:space:] do not match String.prototype.trim, so the
+// class lists exactly the characters trim removes.
+const NON_WHITESPACE_SOURCE_PATTERN =
+  "[^\t\n\v\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]";
+
 function isRenderableDesignFile(file: {
   fileType?: string | null;
   content?: string | null;
@@ -114,45 +127,34 @@ function isRenderableDesignScreenFile(file: {
   return isOverviewScreenFile(file) && isRenderableDesignFile(file);
 }
 
-type GenerationViewport = "mobile" | "tablet" | "desktop";
+function noWriteValidationError(error: unknown): NoWriteError {
+  if (error instanceof NoWriteError) return error;
+  const contractError =
+    typeof error === "object" && error !== null
+      ? (error as { errorCode?: unknown; statusCode?: unknown })
+      : undefined;
+  return new NoWriteError(
+    error instanceof Error
+      ? error.message
+      : "Design generation validation failed before saving.",
+    {
+      ...(typeof contractError?.errorCode === "string"
+        ? { errorCode: contractError.errorCode }
+        : isDesignHtmlIntegrityError(error)
+          ? { errorCode: DESIGN_HTML_INTEGRITY_ERROR_CODE }
+          : {}),
+      ...(typeof contractError?.statusCode === "number"
+        ? { statusCode: contractError.statusCode }
+        : {}),
+    },
+  );
+}
 
-const DEFAULT_GENERATION_VIEWPORT: GenerationViewport = "desktop";
-const GENERATION_VIEWPORT_SIZES: Record<
-  GenerationViewport,
-  { width: number; height: number }
-> = {
-  mobile: { width: 390, height: 844 },
-  tablet: { width: 768, height: 1024 },
-  desktop: { width: 1440, height: 900 },
-};
 const GENERATION_VIEWPORT_LABELS: Record<GenerationViewport, string> = {
   mobile: "Mobile",
   tablet: "Tablet",
   desktop: "Desktop",
 };
-const DEVICE_WIDTH_ORDER: readonly GenerationViewport[] = [
-  "desktop",
-  "tablet",
-  "mobile",
-];
-const GENERATED_FRAME_GAP = 96;
-
-function widestGenerationDevice(
-  devices: readonly GenerationViewport[],
-): GenerationViewport {
-  return (
-    DEVICE_WIDTH_ORDER.find((device) => devices.includes(device)) ??
-    DEFAULT_GENERATION_VIEWPORT
-  );
-}
-
-function devicesForPrimaryViewport(
-  primaryViewport: GenerationViewport,
-): GenerationViewport[] {
-  return primaryViewport === "mobile"
-    ? ["mobile"]
-    : [primaryViewport, "mobile"];
-}
 
 function breakpointSetForDevices(devices: readonly GenerationViewport[]) {
   const primaryWidth =
@@ -188,34 +190,6 @@ function isFixedCanvasFormatConversion(prompt: string): boolean {
   );
 }
 
-const reuseLabelSchema = z
-  .object({
-    itemId: z.string().min(1).optional(),
-    itemVersionId: z.string().min(1).optional(),
-    kind: z.string().min(1),
-    label: z.string().min(1),
-    dataRole: z.literal("untrusted-reference").default("untrusted-reference"),
-    elementId: z.string().min(1).optional(),
-    influence: z
-      .enum(["reused", "adapted", "reference-conditioned", "generated"])
-      .optional(),
-  })
-  .superRefine((label, context) => {
-    const influence = label.influence ?? "reference-conditioned";
-    if (Boolean(label.itemId) !== Boolean(label.itemVersionId)) {
-      context.addIssue({
-        code: "custom",
-        message: "itemId and itemVersionId must be provided together",
-      });
-    }
-    if (influence !== "generated" && !label.itemId) {
-      context.addIssue({
-        code: "custom",
-        message: "Only generated labels may omit context item ids",
-      });
-    }
-  });
-
 function classifyBreakpointSet(
   value: unknown,
 ): "absent" | "malformed" | "present" {
@@ -249,142 +223,9 @@ function withGenerationSessionLock<T>(
   return next;
 }
 
-interface DesignCreativeContextProvenance {
-  contextMode: "off" | "auto" | "pinned";
-  contextPackId: string | null;
-  reuseLabels: CreativeContextReuseLabel[];
-}
-
-async function resolveDesignCreativeContext(input: {
-  prompt: string;
-  generationSession: DesignGenerationSession | null;
-  contextPackId?: string;
-  contextModeOverride?: "off";
-  reuseLabels: CreativeContextReuseLabel[];
-}): Promise<DesignCreativeContextProvenance> {
-  if (input.contextModeOverride === "off") {
-    const validated = await validateGenerationCreativeContext({
-      contextPackId: input.contextPackId,
-      contextModeOverride: "off",
-      reuseLabels: input.reuseLabels,
-    });
-    return {
-      contextMode: validated.contextMode,
-      contextPackId: validated.contextPackId,
-      reuseLabels: validated.reuseLabels,
-    };
-  }
-
-  const sessionContext = input.generationSession?.creativeContext;
-  if (sessionContext) {
-    if (
-      input.contextPackId !== undefined &&
-      input.contextPackId !== sessionContext.contextPackId
-    ) {
-      throw new Error(
-        "generate-design must preserve the generation session's creative-context pack",
-      );
-    }
-    const requestedLabels = input.reuseLabels.length
-      ? input.reuseLabels
-      : sessionContext.reuseLabels;
-    if (!sessionContext.contextPackId) {
-      return {
-        contextMode: sessionContext.contextMode,
-        contextPackId: null,
-        reuseLabels: validateCreativeContextReuseLabels(requestedLabels, {
-          generatedOnly: true,
-        }),
-      };
-    }
-    const validated = await validateGenerationCreativeContext({
-      contextPackId: sessionContext.contextPackId,
-      contextPackSource: "inherited",
-      reuseLabels: requestedLabels,
-      reuseLabelsSource: input.reuseLabels.length ? "explicit" : "inherited",
-    });
-    return {
-      contextMode: sessionContext.contextMode,
-      contextPackId: validated.contextPackId,
-      reuseLabels: validated.reuseLabels,
-    };
-  }
-
-  if (input.contextPackId) {
-    const validated = await validateGenerationCreativeContext({
-      contextPackId: input.contextPackId,
-      reuseLabels: input.reuseLabels.length ? input.reuseLabels : undefined,
-    });
-    return {
-      contextMode: validated.contextMode,
-      contextPackId: validated.contextPackId,
-      reuseLabels: validated.reuseLabels,
-    };
-  }
-
-  const resolved = await resolveGenerationCreativeContext({
-    query: input.prompt,
-    role: "design",
-  });
-  if (!input.reuseLabels.length) {
-    return {
-      contextMode: resolved.contextMode,
-      contextPackId: resolved.contextPackId,
-      reuseLabels: resolved.reuseLabels,
-    };
-  }
-  const validated = await validateGenerationCreativeContext({
-    contextPackId: resolved.contextPackId,
-    reuseLabels: input.reuseLabels,
-  });
-  return {
-    contextMode: validated.contextMode,
-    contextPackId: validated.contextPackId,
-    reuseLabels: validated.reuseLabels,
-  };
-}
-
-function provenanceForSavedFiles(
-  savedFiles: readonly { id: string; filename: string }[],
-  generationSession: DesignGenerationSession | null,
-  reuseLabels: readonly CreativeContextReuseLabel[],
-): CreativeContextElementProvenance[] {
-  return savedFiles.flatMap((file) => {
-    const frame = generationSession?.frames.find(
-      (candidate) => candidate.filename === file.filename,
-    );
-    const elementId = frame?.frameId ?? file.id;
-    const labels = reuseLabels.filter(
-      (label) =>
-        !label.elementId ||
-        label.elementId === file.id ||
-        label.elementId === file.filename ||
-        label.elementId === frame?.frameId,
-    );
-    if (!labels.length) {
-      return [
-        {
-          elementId,
-          influence: "generated" as const,
-          label: file.filename,
-        },
-      ];
-    }
-    return labels.map((label) => ({
-      elementId,
-      influence: label.influence ?? ("reference-conditioned" as const),
-      ...(label.itemId ? { itemId: label.itemId } : {}),
-      ...(label.itemVersionId ? { itemVersionId: label.itemVersionId } : {}),
-      label: label.label,
-    }));
-  });
-}
-
 async function finalizeGenerationForSavedFiles(
   designId: string,
   savedFiles: readonly { id: string; filename: string }[],
-  generationSession: DesignGenerationSession | null,
-  creativeContext: DesignCreativeContextProvenance,
 ) {
   await withGenerationSessionLock(designId, async () => {
     const key = designGenerationSessionKey(designId);
@@ -404,129 +245,190 @@ async function finalizeGenerationForSavedFiles(
         }
       }
     }
-
-    const nextElementProvenance = provenanceForSavedFiles(
-      savedFiles,
-      generationSession,
-      creativeContext.reuseLabels,
-    );
-    const previous =
-      creativeContext.contextMode === "off"
-        ? null
-        : await getGenerationCreativeContext({
-            appId: "design",
-            artifactType: "design",
-            artifactId: designId,
-          });
-    const elementProvenance =
-      previous?.contextMode === creativeContext.contextMode &&
-      previous.contextPackId === creativeContext.contextPackId
-        ? replaceCreativeContextElementProvenance(
-            previous.elementProvenance,
-            nextElementProvenance,
-          )
-        : nextElementProvenance;
-    await recordGenerationCreativeContext({
-      appId: "design",
-      artifactType: "design",
-      artifactId: designId,
-      ...creativeContext,
-      elementProvenance,
-    });
   });
 }
 
-const generateDesignAgentParameters = {
-  type: "object",
-  properties: {
-    designId: {
-      type: "string",
-      description: "Existing design project ID to save generated content to.",
-    },
-    prompt: {
-      type: "string",
-      description:
-        "The user's request for this screen, keeping its output type and exact pixel size. " +
-        "To resize or reformat an existing fixed canvas, name the output and target size, " +
-        'e.g. "Instagram story, 1080x1920 canvas"; a bare "make it taller" reads as a responsive app.',
-    },
-    files: {
-      type: "string",
-      description:
-        "JSON array of files to save. Pass one compact, complete, renderable index.html first, e.g. " +
-        '[{"filename":"index.html","fileType":"html","content":"<!doctype html>..."}]. ' +
-        "Do not use generate-design to replace a selected variant screen after a variant pick; snapshot that fileId and use edit-design instead.",
-    },
-    designSystemId: {
-      type: ["string", "null"],
-      description:
-        "Optional design system ID used for generation. Pass null to unlink.",
-    },
-    projectType: {
-      type: "string",
-      enum: ["prototype", "other"],
-      description: "Optional project type hint.",
-    },
-    tweaks: {
-      type: "string",
-      description:
-        "Optional JSON array of tweak definitions. Omit unless the HTML uses matching CSS variables.",
-    },
-    canvasFrames: {
-      type: "string",
-      description:
-        "Optional JSON array of overview-canvas placements keyed by filename or fileId. " +
-        "Pass explicit x/y/width/height for every generated screen as numbers. " +
-        "When the prompt gives one exact pixel size, use those exact width/height values. " +
-        "For screens with different exact sizes, make separate calls scoped to one screen each.",
-    },
-    contextPackId: {
-      type: "string",
-      description:
-        "Immutable creative-context pack. Omit to preserve the active generation session pack.",
-    },
-    contextModeOverride: {
-      type: "string",
-      enum: ["off"],
-      description:
-        "Disable Creative Context for this generation only without changing the saved preference.",
-    },
-    reuseLabels: {
-      type: "string",
-      description:
-        "Optional JSON array of exact item/version labels, with elementId set to a target filename or frame id when evidence applies to one screen.",
-    },
-    primaryViewport: {
-      type: "string",
-      enum: ["mobile", "tablet", "desktop"],
-      description:
-        "The requested primary form factor. Defaults to desktop (1440x900). " +
-        "Set this from the intake answer when no explicit canvasFrames placement is supplied. " +
-        "Ignored when `devices` is provided (the widest device becomes primary).",
-    },
-    devices: {
-      type: "array",
-      items: { type: "string", enum: ["mobile", "tablet", "desktop"] },
-      description:
-        "Device set for responsive frames. Exact pixels or a platform preset " +
-        "in the original prompt always use no device breakpoints and ignore " +
-        "this field. For a fixed-artwork inference without exact pixels or a " +
-        "preset, honor variants explicitly named in the original prompt; omit " +
-        'to default to ["desktop","mobile"]. Pass [] for fixed artwork ' +
-        "without those named variants and for follow-ups on an existing " +
-        "fixed canvas. " +
-        "The result lists ignored model devices as `ignoredDevices`; give " +
-        "each other exact size its own call. " +
-        "One exact canvas size per call; prompts with multiple distinct exact sizes are rejected. " +
-        "The widest " +
-        "device becomes the primary/base frame and the narrower devices become " +
-        "breakpoint frames — never a duplicate of the base width and never an " +
-        "auto-added tablet. A single device yields one frame with no breakpoints. " +
-        "When provided, this overrides primaryViewport.",
-    },
-  },
-  required: ["designId", "prompt", "files"],
-} as const;
+// The model is shown these typed fields as they are, and the validating schema
+// wraps the structured ones in `jsonField` so a JSON string still parses.
+const designFileSchema = z.object({
+  filename: z.string().describe("Filename (e.g. 'index.html')"),
+  content: z.string().min(1).describe("File content"),
+  fileType: z
+    .enum(["html", "css", "jsx", "asset"])
+    .optional()
+    .default("html")
+    .describe("Type of file"),
+  frameType: z
+    .enum(["unspecified", HUBSPOT_EMAIL_FRAME_TYPE])
+    .optional()
+    .describe(
+      'Set "hubspot-email" only on a HubSpot marketing email HTML file. Omit or use "unspecified" for other files; this keeps any existing frame type and legacy email markers.',
+    ),
+});
+
+const canvasFrameSchema = z
+  .object({
+    fileId: z.string().optional().describe("Id of an existing design file"),
+    filename: z
+      .string()
+      .optional()
+      .describe("Filename of a file saved by this call"),
+    x: z.number().optional(),
+    y: z.number().optional(),
+    width: z.number().optional(),
+    height: z.number().optional(),
+    rotation: z
+      .number()
+      .optional()
+      .describe("Degrees. Omit unless the user asked for a rotated screen."),
+    z: z.number().optional(),
+  })
+  .refine((frame) => frame.fileId || frame.filename, {
+    message: "canvasFrames entries require fileId or filename",
+  });
+
+const designIdField = z
+  .string()
+  .describe("Existing design project ID to save generated content to.");
+
+const promptField = z
+  .string()
+  .describe(
+    "The user's request for this screen, keeping its output type and exact pixel size. " +
+      "To resize or reformat an existing fixed canvas, name the output and target size, " +
+      'e.g. "Instagram story, 1080x1920 canvas"; a bare "make it taller" reads as a responsive app.',
+  );
+
+const filesDescription =
+  "Files to save. Pass one compact, complete, renderable index.html first, with a flat layer tree (no single-child wrapper divs) and whole-pixel lengths. " +
+  'For HubSpot email HTML author email-safe tables and set `frameType: "hubspot-email"` on the file. ' +
+  "Do not use generate-design to replace a selected variant screen after a variant pick; snapshot that fileId and use edit-design instead.";
+
+const filesField = z.array(designFileSchema).min(1).describe(filesDescription);
+const runtimeFilesField = z
+  .array(
+    designFileSchema.extend({
+      frameType: designFileSchema.shape.frameType.transform((value) =>
+        value === "unspecified" ? undefined : value,
+      ),
+    }),
+  )
+  .min(1)
+  .describe(filesDescription);
+
+const projectTypeField = z
+  .enum(["prototype", "other"])
+  .optional()
+  .describe("Optional project type hint.");
+
+const tweaksDescription =
+  "Optional tweak definitions (color swatches, segments, sliders, toggles) bound to CSS custom properties in the design. Omit unless the HTML uses matching CSS variables. Surface 3-6 of the most impactful knobs (accent color, density, radius, dark mode, font choice); each must reference a CSS var the design's `:root` block actually uses.";
+
+const tweaksField = tweakDefinitionsSchema
+  .optional()
+  .describe(tweaksDescription);
+
+const agentTweaksField = tweakDefinitionsSchema
+  .min(1)
+  .optional()
+  .describe(tweaksDescription);
+
+// Reject two placements for the same target in one call. Without this,
+// mergeCanvasFramePlacements folds both entries into a single
+// canvasFrames[fileId] value (last one wins), but the mutateDesignData
+// isApplied check below verifies EVERY placedFrames entry against that single
+// folded value — so the earlier, now-overwritten entry always fails the
+// equality check. Since the mutate callback is deterministic, every retry
+// recomputes the identical mismatch, so the whole action always fails with a
+// "concurrent write conflicts" error after burning through all retries, even
+// though nothing else was actually writing to the design.
+const canvasFramesField = z
+  .array(canvasFrameSchema)
+  .superRefine((frames, ctx) => {
+    const seen = new Map<string, number>();
+    frames.forEach((frame, index) => {
+      const key = frame.fileId
+        ? `id:${frame.fileId}`
+        : `name:${frame.filename}`;
+      const firstIndex = seen.get(key);
+      if (firstIndex !== undefined) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: [index],
+          message:
+            `canvasFrames entry ${index} duplicates the target already placed ` +
+            `at index ${firstIndex} (${frame.fileId ? `fileId ${frame.fileId}` : `filename ${frame.filename}`}). ` +
+            "Pass exactly one placement per screen.",
+        });
+        return;
+      }
+      seen.set(key, index);
+    });
+  })
+  .optional()
+  .describe(
+    "Optional overview-canvas placements keyed by filename or fileId. " +
+      "Pass explicit x/y/width/height for every generated screen as numbers. " +
+      "When the prompt gives one exact pixel size, use those exact width/height values. " +
+      "For screens with different exact sizes, make separate calls scoped to one screen each.",
+  );
+
+const primaryViewportField = z
+  .enum(["mobile", "tablet", "desktop"])
+  .optional()
+  .default(DEFAULT_GENERATION_VIEWPORT)
+  .describe(
+    "The requested primary form factor. Defaults to desktop (1440x900). " +
+      "Set this from the intake answer when no explicit canvasFrames placement is supplied. " +
+      "Ignored when `devices` is provided (the widest device becomes primary).",
+  );
+
+const devicesField = z
+  .array(z.enum(["mobile", "tablet", "desktop"]))
+  .optional()
+  .describe(
+    "Device set for responsive frames. Exact pixels or a platform preset " +
+      "in the original prompt always use no device breakpoints and ignore " +
+      "this field. For a fixed-artwork inference without exact pixels or a " +
+      "preset, honor variants explicitly named in the original prompt; omit " +
+      'to default to ["desktop","mobile"]. An empty list is the same as ' +
+      "leaving it out; set `fixedCanvas: true` for one fixed canvas. " +
+      "The result lists ignored model devices as `ignoredDevices`; give " +
+      "each other exact size its own call. " +
+      "One exact canvas size per call; prompts with multiple distinct exact sizes are rejected. " +
+      "The widest " +
+      "device becomes the primary/base frame and the narrower devices become " +
+      "breakpoint frames — never a duplicate of the base width and never an " +
+      "auto-added tablet. A single device yields one frame with no breakpoints. " +
+      "When provided, this overrides primaryViewport.",
+  );
+
+const fixedCanvasField = z
+  .boolean()
+  .optional()
+  .describe(
+    "Set true for one fixed canvas with no device breakpoints: fixed " +
+      "artwork without device variants named in the original prompt, and " +
+      "later edits to an existing fixed canvas. It replaces `devices`, which " +
+      "are then listed in `ignoredDevices`. Exact pixels or a platform " +
+      "preset in the prompt pin the canvas without it. False or left out " +
+      "changes nothing.",
+  );
+
+// Strings are still accepted for the CLI and older callers. A failure names the
+// field: the SyntaxError alone reports only a position.
+const jsonField = (name: string) => (value: unknown, ctx: z.RefinementCtx) => {
+  if (typeof value !== "string") return value;
+  try {
+    return JSON.parse(value);
+  } catch (error) {
+    ctx.addIssue({
+      code: "custom",
+      message: `${name} is not valid JSON (${error instanceof Error ? error.message : "parse failed"}). Send it as an array, or escape quotes and newlines inside every string.`,
+    });
+    return z.NEVER;
+  }
+};
 
 const generateDesignAction = defineAction({
   description:
@@ -537,17 +439,17 @@ const generateDesignAction = defineAction({
     "A file rejected by a concurrent edit or an HTML-integrity check does not " +
     "fail the whole call — it is listed in `fileErrors` instead, while every " +
     "other file in the same call still saves; resend just the named file(s). " +
-    "Keep the first save compact and working; for large designs, persist a minimal " +
-    "version then refine individual files with `edit-design` (search/replace) rather " +
-    "than resending a big multi-file payload — a single oversized payload can get cut " +
-    "off mid-stream and stall the turn. " +
+    "Build a new screen with several sections skeleton-first: save the document shell " +
+    "with one sized, unstyled placeholder per section (each marked `data-skeleton` with a " +
+    "`data-layer-name`), then fill one section per `edit-design` call, top to bottom, so " +
+    "the canvas drafts each section in as it lands (steps in the design-generation skill). " +
+    "This also keeps every payload small: a single oversized payload can get cut off " +
+    "mid-stream and stall the turn. " +
     "Do not use this action to replace a selected variant screen after a " +
     "variant pick; call `get-design-snapshot` for the selected `fileId` and " +
     "`edit-design` that same `fileId` instead. " +
-    "Before writing, use `designSystem.agentContext` from create-design or " +
-    "get-design-system, or call get-design-snapshot for an existing design; " +
-    "apply its tokens/docs before writing file content. Do not treat an id " +
-    "alone as enough design-system context. " +
+    "For an existing design, call get-design-snapshot and index-design-tokens " +
+    "and reuse its tokens before writing file content. " +
     "Every app or website UI must be responsive unless the user requests a " +
     "fixed canvas. Static artwork such as ads, banners, social posts, flyers, " +
     "and posters is one fixed canvas by default. Exact pixel dimensions or a " +
@@ -562,164 +464,35 @@ const generateDesignAction = defineAction({
     "duplicate desktop). Pass `devices` to honor the form factors the prompt " +
     "explicitly names — the widest becomes the base frame and the narrower " +
     "ones become breakpoint frames. Set `primaryViewport` for a mobile- or " +
-    "tablet-primary design when not passing `devices`. " +
+    "tablet-primary design when not passing `devices`, and `fixedCanvas: " +
+    "true` for one fixed canvas. " +
     "Do not report a design as ready until this action succeeds. " +
     "When adding multiple screens or states, pass canvasFrames with filenames " +
     "and numeric x/y/width/height so the new screens appear placed on the " +
-    "overview canvas.",
+    'overview canvas. For HubSpot email output, author email-safe table HTML without browser runtimes and set `frameType: "hubspot-email"` on the file. Any HTML frame can be validated with export-hubspot-html before reporting compatibility.',
   schema: z.object({
-    designId: z.string().describe("Design project ID to save content to"),
-    prompt: z
-      .string()
-      .describe(
-        "Original user request for this screen. Preserve requested output type and exact pixel dimensions; do not replace it with a short chat caption. " +
-          'To resize or reformat an existing fixed canvas, name the output and target size, e.g. "Instagram story, 1080x1920 canvas".',
-      ),
-    files: z
-      .preprocess(
-        (v) => (typeof v === "string" ? JSON.parse(v) : v),
-        z
-          .array(
-            z.object({
-              filename: z.string().describe("Filename (e.g. 'index.html')"),
-              content: z.string().min(1).describe("File content"),
-              fileType: z
-                .enum(["html", "css", "jsx", "asset"])
-                .optional()
-                .default("html")
-                .describe("Type of file"),
-            }),
-          )
-          .min(1),
-      )
-      .describe("Array of files to create/update in the design project"),
-    designSystemId: z
-      .string()
-      .nullable()
-      .optional()
-      .describe("Design system ID used for generation, or null to unlink"),
-    projectType: z
-      .enum(["prototype", "other"])
-      .optional()
-      .describe("Project type hint for generation"),
-    tweaks: z
-      .preprocess(
-        (v) => (typeof v === "string" ? JSON.parse(v) : v),
-        tweakDefinitionsSchema.optional(),
-      )
-      .optional()
-      .describe(
-        "Optional array of tweak definitions (color swatches, segments, " +
-          "sliders, toggles) bound to CSS custom properties in the design. " +
-          "Surface 3-6 of the most impactful knobs (accent color, density, " +
-          "radius, dark mode, font choice). Each must reference a CSS var " +
-          "the design's `:root` block actually uses.",
-      ),
+    designId: designIdField,
+    prompt: promptField,
+    files: z.preprocess(jsonField("files"), runtimeFilesField),
+    projectType: projectTypeField,
+    tweaks: z.preprocess(jsonField("tweaks"), tweaksField).optional(),
     canvasFrames: z
-      .preprocess(
-        (v) => (typeof v === "string" ? JSON.parse(v) : v),
-        z
-          .array(
-            z
-              .object({
-                fileId: z.string().optional(),
-                filename: z.string().optional(),
-                x: z.number().optional(),
-                y: z.number().optional(),
-                width: z.number().optional(),
-                height: z.number().optional(),
-                rotation: z.number().optional(),
-                z: z.number().optional(),
-              })
-              .refine((frame) => frame.fileId || frame.filename, {
-                message: "canvasFrames entries require fileId or filename",
-              }),
-          )
-          // Reject two placements for the same target in one call. Without
-          // this, mergeCanvasFramePlacements folds both entries into a single
-          // canvasFrames[fileId] value (last one wins), but the mutateDesignData
-          // isApplied check below verifies EVERY placedFrames entry against
-          // that single folded value — so the earlier, now-overwritten entry
-          // always fails the equality check. Since the mutate callback is
-          // deterministic, every retry recomputes the identical mismatch, so
-          // the whole action always fails with a "concurrent write conflicts"
-          // error after burning through all retries, even though nothing else
-          // was actually writing to the design.
-          .superRefine((frames, ctx) => {
-            const seen = new Map<string, number>();
-            frames.forEach((frame, index) => {
-              const key = frame.fileId
-                ? `id:${frame.fileId}`
-                : `name:${frame.filename}`;
-              const firstIndex = seen.get(key);
-              if (firstIndex !== undefined) {
-                ctx.addIssue({
-                  code: z.ZodIssueCode.custom,
-                  path: [index],
-                  message:
-                    `canvasFrames entry ${index} duplicates the target already placed ` +
-                    `at index ${firstIndex} (${frame.fileId ? `fileId ${frame.fileId}` : `filename ${frame.filename}`}). ` +
-                    "Pass exactly one placement per screen.",
-                });
-                return;
-              }
-              seen.set(key, index);
-            });
-          })
-          .optional(),
-      )
-      .optional()
-      .describe(
-        "Optional overview-canvas placements for generated screens. " +
-          "Reference each screen by filename or fileId and include x/y/width/height " +
-          "from generate-screens regions or your planned canvas layout.",
-      ),
-    contextPackId: z
-      .string()
-      .optional()
-      .describe(
-        "Immutable creative-context pack. Omit to preserve the generation session pack.",
-      ),
-    contextModeOverride: z
-      .literal("off")
-      .optional()
-      .describe(
-        "Disable Creative Context for this generation only without changing the saved preference.",
-      ),
-    reuseLabels: z
-      .preprocess(
-        (value) => (typeof value === "string" ? JSON.parse(value) : value),
-        z.array(reuseLabelSchema).optional().default([]),
-      )
-      .describe(
-        "Exact item/version labels used by the generated files or frames.",
-      ),
-    primaryViewport: z
-      .enum(["mobile", "tablet", "desktop"])
-      .optional()
-      .default(DEFAULT_GENERATION_VIEWPORT)
-      .describe(
-        "Primary generated viewport. Defaults to desktop (1440x900); set " +
-          "mobile or tablet only when that is the requested form factor. " +
-          "Ignored when `devices` is provided (the widest device wins).",
-      ),
-    devices: z
-      .array(z.enum(["mobile", "tablet", "desktop"]))
-      .optional()
-      .describe(
-        "Explicit device set for responsive frames. Honor device variants the " +
-          'prompt requests; omit to default to ["desktop","mobile"]. Pass [] for ' +
-          "static artwork without requested variants and for follow-ups on an existing fixed canvas. " +
-          "When exact dimensions or a platform preset appear in the prompt, " +
-          "the field is ignored even if the request mentions device variants. " +
-          "For a noun-only fixed-artwork inference, honor the variants named " +
-          "in the prompt. Give each other exact size its own call. " +
-          "Widest " +
-          "device = primary/base frame; narrower devices = breakpoint frames " +
-          "(never the base width, never an auto tablet). One device = a single " +
-          "frame with no breakpoints. When provided, this overrides " +
-          "primaryViewport.",
-      ),
+      .preprocess(jsonField("canvasFrames"), canvasFramesField)
+      .optional(),
+    primaryViewport: primaryViewportField,
+    devices: devicesField,
+    fixedCanvas: fixedCanvasField,
+  }),
+  agentInputSchema: z.object({
+    designId: designIdField,
+    prompt: promptField,
+    files: filesField,
+    projectType: projectTypeField,
+    tweaks: agentTweaksField,
+    canvasFrames: canvasFramesField,
+    primaryViewport: primaryViewportField,
+    devices: devicesField,
+    fixedCanvas: fixedCanvasField,
   }),
   mcpApp: {
     compactCatalog: true,
@@ -736,26 +509,34 @@ const generateDesignAction = defineAction({
     destructiveHint: true,
     openWorldHint: false,
   },
+  eagerInputStreaming: true,
+  // Every list here adds to what's there, and `devices: []` means the same as
+  // leaving it out: GPT-6 Luna sends `[]` for every list it isn't using, beside
+  // padded nulls, so only `fixedCanvas: true` asks for a fixed canvas.
+  emptyListsEraseNothing: true,
   run: withGenerationAttempt(async (input, context, attempt) => {
     const {
       designId,
       prompt,
       files,
-      designSystemId,
       projectType,
       tweaks,
       canvasFrames,
       primaryViewport,
-      devices,
-      contextPackId,
-      contextModeOverride,
-      reuseLabels,
+      fixedCanvas,
     } = input;
+    const modelDevices = input.devices ?? [];
+    // From here on, `[]` is the fixed canvas `fixedCanvas: true` asked for.
+    const devices = fixedCanvas
+      ? []
+      : modelDevices.length > 0
+        ? modelDevices
+        : undefined;
     const canvasIntent = resolveCanvasIntent(prompt);
     assertSingleCanvasOutput(canvasIntent);
     const promptCanvasDimensions =
       canvasIntent.kind === "fixed" ? canvasIntent.dimensions : undefined;
-    await assertAccess("design", designId, "editor");
+    const designAccess = await assertAccess("design", designId, "editor");
     const rawGenerationSession = (await readAppState(
       designGenerationSessionKey(designId),
       // coercion-ok: an unreadable session means generating without plan context.
@@ -779,7 +560,6 @@ const generateDesignAction = defineAction({
       designId,
       generationPath: fillsPlannedScreen ? "screens" : "generate_design",
       prompt,
-      hasReferenceDesignSystem: Boolean(designSystemId),
       properties: {
         prompt_type: "ui",
         source: "generate_design_action",
@@ -788,18 +568,6 @@ const generateDesignAction = defineAction({
           : {}),
       },
     });
-    await snapshotDesignBeforeAgentEdit(designId, context);
-    if (designSystemId) {
-      await assertAccess("design-system", designSystemId, "viewer");
-    }
-    const creativeContextProvenance = await resolveDesignCreativeContext({
-      prompt,
-      generationSession,
-      contextPackId,
-      contextModeOverride,
-      reuseLabels,
-    });
-
     const db = getDb();
     const now = new Date().toISOString();
 
@@ -809,7 +577,7 @@ const generateDesignAction = defineAction({
         file.filename.includes("/") ||
         file.filename.includes("\\")
       ) {
-        throw new Error(
+        throw new NoWriteError(
           `Invalid filename "${file.filename}": path traversal not allowed`,
         );
       }
@@ -822,32 +590,158 @@ const generateDesignAction = defineAction({
     }> = [];
     attempt.savedFileCount = () => savedFiles.length;
 
+    const requestedFilenames = files.map((file) => file.filename);
     const existingFiles = await db
-      .select()
+      .select({
+        id: schema.designFiles.id,
+        designId: schema.designFiles.designId,
+        filename: schema.designFiles.filename,
+        fileType: schema.designFiles.fileType,
+        content: sql<
+          string | null
+        >`case when ${inArray(schema.designFiles.filename, requestedFilenames)} then ${schema.designFiles.content} else null end`,
+        contentOperationSource: schema.designFiles.contentOperationSource,
+        contentOperationRevision: schema.designFiles.contentOperationRevision,
+        contentOperationResultHash:
+          schema.designFiles.contentOperationResultHash,
+        createdAt: schema.designFiles.createdAt,
+        updatedAt: schema.designFiles.updatedAt,
+      })
       .from(schema.designFiles)
       .where(eq(schema.designFiles.designId, designId));
 
-    const hasRenderableFile =
-      files.some(isRenderableDesignFile) ||
-      existingFiles.some(isRenderableDesignFile);
+    const existingFileIds = new Set(existingFiles.map((file) => file.id));
+    const existingByName = new Map(
+      existingFiles.map((file) => [file.filename, file]),
+    );
+    const seenPlacementIds = new Set<string>();
+    const availableFilenames = new Set([
+      ...existingFiles.map((file) => file.filename),
+      ...requestedFilenames,
+    ]);
+    for (const placement of canvasFrames ?? []) {
+      const matches = placement.fileId
+        ? existingFileIds.has(placement.fileId)
+        : Boolean(
+            placement.filename && availableFilenames.has(placement.filename),
+          );
+      if (!matches) {
+        throw new NoWriteError(
+          `canvasFrames entry did not match a design file: ${placement.fileId || placement.filename}`,
+        );
+      }
+      const fileId =
+        placement.fileId ||
+        (placement.filename && existingByName.get(placement.filename)?.id);
+      if (fileId && seenPlacementIds.has(fileId)) {
+        throw new NoWriteError(
+          `canvasFrames entry duplicates the target already placed (fileId ${fileId}). Pass exactly one placement per screen.`,
+        );
+      }
+      if (fileId) seenPlacementIds.add(fileId);
+    }
+
+    const accessedDesignData = parseDesignDataBlob(
+      (designAccess.resource as { data?: unknown }).data,
+    );
+    // A legacy screen keeps its email type when it has no stored type and
+    // either its previous or its new HTML carries the meta marker.
+    const generatedFrameType = (
+      file: (typeof files)[number],
+      designData: unknown,
+      fileId = existingByName.get(file.filename)?.id,
+    ) => {
+      if (file.frameType) return file.frameType;
+      const stored =
+        fileId === undefined
+          ? undefined
+          : storedScreenFrameType(designData, fileId);
+      if (stored !== undefined) {
+        return stored === HUBSPOT_EMAIL_FRAME_TYPE ? stored : null;
+      }
+      const previous = existingByName.get(file.filename)?.content;
+      return isHubSpotEmailHtml(file.content) ||
+        (typeof previous === "string" && isHubSpotEmailHtml(previous))
+        ? HUBSPOT_EMAIL_FRAME_TYPE
+        : null;
+    };
+
+    for (const file of files) {
+      try {
+        assertHubSpotEmailFileType({
+          fileType: file.fileType,
+          frameType: generatedFrameType(file, accessedDesignData),
+        });
+      } catch (error) {
+        const validationError = noWriteValidationError(error);
+        if (validationError.errorCode === "hubspot_email_html_required") {
+          throw new NoWriteError(
+            `${validationError.message} For an actual email, use fileType "html" and email-safe HTML. For non-email artwork, use renderable HTML with fileType "html" and omit frameType or use "unspecified". For a genuine non-email asset, omit frameType or use "unspecified". Omission and "unspecified" do not clear existing email metadata or legacy email markers; to convert an existing email screen, use update-file to set frameType "web", or save a new non-email file without an email marker.`,
+            {
+              errorCode: validationError.errorCode,
+              statusCode: validationError.statusCode,
+            },
+          );
+        }
+        throw validationError;
+      }
+    }
+
+    let hasRenderableFile = files.some(isRenderableDesignFile);
     if (!hasRenderableFile) {
-      throw new Error(
+      const renderable = await db
+        .select({ id: schema.designFiles.id })
+        .from(schema.designFiles)
+        .where(
+          and(
+            eq(schema.designFiles.designId, designId),
+            inArray(schema.designFiles.fileType, ["html", "jsx"]),
+            sql`${schema.designFiles.content} ~ ${NON_WHITESPACE_SOURCE_PATTERN}`,
+          ),
+        )
+        .limit(1);
+      hasRenderableFile = renderable.length > 0;
+    }
+    if (!hasRenderableFile) {
+      throw new NoWriteError(
         "generate-design requires at least one non-empty HTML or JSX file before the design can be reported as ready",
       );
     }
 
-    await mutateDesignData({
-      designId,
-      mutate: (current) => current,
-      isApplied: () => true,
-    });
-
-    const existingByName = new Map(existingFiles.map((f) => [f.filename, f]));
-
     const annotatedFiles = files.map((file) => ({
       ...file,
-      content: annotateScreenHtmlForPersist(file.content, file.fileType),
+      content: annotateAgentScreenHtmlForPersist(file.content, file.fileType),
     }));
+
+    const liveFilesById = new Map<
+      string,
+      Awaited<ReturnType<typeof readLiveSourceFile>>
+    >();
+    for (const file of annotatedFiles) {
+      const existing = existingByName.get(file.filename);
+      if (!existing) continue;
+      if (existing.content === null) {
+        throw new NoWriteError(
+          `Requested source was not loaded for ${existing.filename}`,
+        );
+      }
+      const workspaceFile: SourceWorkspaceFile = {
+        id: existing.id,
+        designId: existing.designId,
+        filename: existing.filename,
+        fileType: existing.fileType,
+        content: existing.content,
+        createdAt: null,
+        updatedAt: null,
+      };
+      const live = await readLiveSourceFile(workspaceFile);
+      try {
+        assertLockedLayersPreserved(live.content, file.content);
+      } catch (error) {
+        throw noWriteValidationError(error);
+      }
+      liveFilesById.set(existing.id, live);
+    }
 
     const integrityWarnings: Array<{ filename: string; message: string }> = [];
     for (const file of annotatedFiles) {
@@ -857,11 +751,15 @@ const generateDesignAction = defineAction({
         existing !== undefined && (existing.fileType ?? "html") !== "html";
       let advisory: ReturnType<typeof assertDesignHtmlCreateIntegrity>;
       if (!existing || becomesHtml) {
-        advisory = assertDesignHtmlCreateIntegrity({
-          content: file.content,
-          fileType: "html",
-          filename: file.filename,
-        });
+        try {
+          advisory = assertDesignHtmlCreateIntegrity({
+            content: file.content,
+            fileType: "html",
+            filename: file.filename,
+          });
+        } catch (error) {
+          throw noWriteValidationError(error);
+        }
       } else {
         const inspected = inspectDesignHtmlDocumentIntegrity(file.content);
         advisory = inspected.valid
@@ -876,6 +774,14 @@ const generateDesignAction = defineAction({
       }
     }
 
+    await snapshotDesignBeforeAgentEdit(designId, context);
+
+    await mutateDesignData({
+      designId,
+      mutate: (current) => current,
+      isApplied: () => true,
+    });
+
     const fileErrors: Array<{ filename: string; message: string }> = [];
     for (const file of annotatedFiles) {
       const existing = existingByName.get(file.filename);
@@ -888,24 +794,29 @@ const generateDesignAction = defineAction({
 
         try {
           try {
+            const live = liveFilesById.get(existing.id);
+            if (!live || existing.content === null) {
+              // guard:allow-bare-error — every replacement must have a loaded preflight source before writes begin.
+              throw new Error(
+                `Missing preflight source version for ${existing.filename}`,
+              );
+            }
             const workspaceFile: SourceWorkspaceFile = {
               id: existing.id,
               designId: existing.designId,
-              filename: existing.filename ?? "",
-              fileType: existing.fileType ?? "html",
+              filename: existing.filename,
+              fileType: existing.fileType,
               content: existing.content,
               createdAt: null,
               updatedAt: null,
             };
-            const live = await readLiveSourceFile(workspaceFile);
-
-            assertLockedLayersPreserved(live.content, file.content);
 
             await writeInlineSourceFile({
               designId: existing.designId,
               file: workspaceFile,
               content: file.content,
               expectedVersionHash: live.versionHash,
+              ...(file.frameType ? { frameType: file.frameType } : {}),
             });
 
             const nextFileType = file.fileType ?? "html";
@@ -948,8 +859,8 @@ const generateDesignAction = defineAction({
         });
       } else {
         const fileId = nanoid();
-        await withDesignSourceMutationTransaction(designId, (tx) =>
-          tx.insert(schema.designFiles).values({
+        await withDesignSourceMutationTransaction(designId, async (tx) => {
+          await tx.insert(schema.designFiles).values({
             id: fileId,
             designId,
             filename: file.filename,
@@ -960,8 +871,30 @@ const generateDesignAction = defineAction({
             contentOperationResultHash: null,
             createdAt: now,
             updatedAt: now,
-          }),
-        );
+          });
+          // The type and its layout commit with the insert: markerless email
+          // HTML has no other record of being an email if the placement write
+          // below fails.
+          if (
+            generatedFrameType(file, accessedDesignData, fileId) ===
+            HUBSPOT_EMAIL_FRAME_TYPE
+          ) {
+            const current = await readDesignDataForUpdate(tx, designId);
+            await tx
+              .update(schema.designs)
+              .set({
+                data: JSON.stringify(
+                  withScreenFrameTypeLayout(
+                    current,
+                    fileId,
+                    HUBSPOT_EMAIL_FRAME_TYPE,
+                    null,
+                  ),
+                ),
+              })
+              .where(eq(schema.designs.id, designId));
+          }
+        });
 
         agentEnterDocument(fileId);
         agentUpdateSelection(fileId, {
@@ -1008,6 +941,7 @@ const generateDesignAction = defineAction({
       height: number;
       breakpointWidths: number[] | undefined;
       fixedSize: boolean;
+      contentDriven: boolean;
     }> = [];
     const normalizedTweaks = tweaks?.map((tweak) => ({
       ...tweak,
@@ -1028,14 +962,24 @@ const generateDesignAction = defineAction({
         files.some((file) => file.filename === existingFile.filename),
       ) &&
       isFixedArtworkCopyFollowUp(prompt);
-    const requestedDevices = exactFixedCanvasOutput
-      ? []
-      : userRequestedDeviceVariants.length > 0
-        ? userRequestedDeviceVariants
-        : devices !== undefined && fixedArtworkFollowUp
-          ? []
-          : devices;
-    const ignoredModelDevices = exactFixedCanvasOutput ? (devices ?? []) : [];
+    const renderableFiles = files.filter(isRenderableDesignScreenFile);
+    const emailOnlyOutput =
+      renderableFiles.length > 0 &&
+      renderableFiles.every(
+        (file) =>
+          generatedFrameType(file, accessedDesignData) ===
+          HUBSPOT_EMAIL_FRAME_TYPE,
+      );
+    const requestedDevices =
+      emailOnlyOutput || exactFixedCanvasOutput
+        ? []
+        : userRequestedDeviceVariants.length > 0
+          ? userRequestedDeviceVariants
+          : devices !== undefined && fixedArtworkFollowUp
+            ? []
+            : devices;
+    const ignoredModelDevices =
+      exactFixedCanvasOutput || fixedCanvas ? modelDevices : [];
     const explicitDeviceSelection =
       requestedDevices !== undefined && requestedDevices.length > 0;
     const explicitlyEmptyDeviceSelection =
@@ -1055,7 +999,6 @@ const generateDesignAction = defineAction({
           lastPrompt: prompt,
           generatedAt: now,
           fileCount: files.length,
-          creativeContext: creativeContextProvenance,
         };
         if (normalizedTweaks !== undefined) {
           mergedData.tweaks = normalizedTweaks;
@@ -1159,7 +1102,11 @@ const generateDesignAction = defineAction({
               ? (rawMetadata as Record<string, unknown>)
               : {};
           const frame = merged.canvasFrames[file.id];
+          const emailFrame =
+            generatedFrameType(source, prevData, file.id) ===
+            HUBSPOT_EMAIL_FRAME_TYPE;
           const width =
+            (emailFrame ? 600 : undefined) ??
             promptCanvasDimensions?.width ??
             (explicitDeviceSelection
               ? typeof frame?.width === "number" && frame.width > 0
@@ -1171,6 +1118,11 @@ const generateDesignAction = defineAction({
                   ? frame.width
                   : viewport.width);
           const height =
+            (emailFrame
+              ? typeof metadata.height === "number"
+                ? metadata.height
+                : (frame?.height ?? 800)
+              : undefined) ??
             promptCanvasDimensions?.height ??
             (explicitDeviceSelection
               ? typeof frame?.height === "number" && frame.height > 0
@@ -1210,19 +1162,21 @@ const generateDesignAction = defineAction({
             existingWidth === width &&
             existingHeight === height &&
             !isFixedCanvasFormatConversion(prompt);
-          const breakpointWidths = explicitDeviceSelection
-            ? fixedCanvasOutput
-              ? generatedBreakpointSet.map((breakpoint) => breakpoint.widthPx)
-              : undefined
-            : sameFixedCanvasSize
-              ? (existingBreakpointWidths ?? [])
-              : fixedCanvasOutput || explicitlyEmptyDeviceSelection
-                ? []
-                : existingBreakpointWidths !== undefined
-                  ? existingBreakpointWidths
-                  : generatedBreakpointSet.length === 0
-                    ? []
-                    : undefined;
+          const breakpointWidths = emailFrame
+            ? []
+            : explicitDeviceSelection
+              ? fixedCanvasOutput
+                ? generatedBreakpointSet.map((breakpoint) => breakpoint.widthPx)
+                : undefined
+              : sameFixedCanvasSize
+                ? (existingBreakpointWidths ?? [])
+                : fixedCanvasOutput || explicitlyEmptyDeviceSelection
+                  ? []
+                  : existingBreakpointWidths !== undefined
+                    ? existingBreakpointWidths
+                    : generatedBreakpointSet.length === 0
+                      ? []
+                      : undefined;
           const nextMetadata: Record<string, unknown> = {
             ...metadata,
             width,
@@ -1233,7 +1187,13 @@ const generateDesignAction = defineAction({
           } else {
             delete nextMetadata.breakpointWidths;
           }
-          if (fixedCanvasOutput) {
+          if (emailFrame) {
+            nextMetadata.frameType = HUBSPOT_EMAIL_FRAME_TYPE;
+            nextMetadata.heightPinned = false;
+            nextMetadata.heightMode = "hug";
+            if (frame)
+              merged.canvasFrames[file.id] = { ...frame, width, height };
+          } else if (fixedCanvasOutput) {
             nextMetadata.heightPinned = true;
             nextMetadata.heightMode = "fixed";
           }
@@ -1244,7 +1204,8 @@ const generateDesignAction = defineAction({
               width,
               height,
               breakpointWidths,
-              fixedSize: fixedCanvasOutput,
+              fixedSize: fixedCanvasOutput && !emailFrame,
+              contentDriven: emailFrame,
             });
           }
         }
@@ -1384,6 +1345,9 @@ const generateDesignAction = defineAction({
           );
           if (!source || !isRenderableDesignScreenFile(source)) continue;
           const current = merged.canvasFrames[file.id] ?? {};
+          const emailFrame =
+            generatedFrameType(source, prevData, file.id) ===
+            HUBSPOT_EMAIL_FRAME_TYPE;
           if (
             preExistingFrameIds.has(file.id) &&
             !exactSizeResizedFileIds.has(file.id) &&
@@ -1394,10 +1358,16 @@ const generateDesignAction = defineAction({
           ) {
             continue;
           }
-          const width =
-            current.width ?? promptCanvasDimensions?.width ?? viewport.width;
+          const width = emailFrame
+            ? 600
+            : (current.width ??
+              promptCanvasDimensions?.width ??
+              viewport.width);
           const height =
-            current.height ?? promptCanvasDimensions?.height ?? viewport.height;
+            current.height ??
+            (emailFrame ? 800 : undefined) ??
+            promptCanvasDimensions?.height ??
+            viewport.height;
           let x = current.x ?? nextX;
           let y = current.y ?? 0;
           let candidateRect = rectOf(
@@ -1531,10 +1501,6 @@ const generateDesignAction = defineAction({
           current.lastPrompt !== prompt ||
           current.generatedAt !== now ||
           current.fileCount !== files.length ||
-          !jsonValuesEqual(
-            current.creativeContext,
-            creativeContextProvenance,
-          ) ||
           (normalizedTweaks !== undefined &&
             !jsonValuesEqual(current.tweaks, normalizedTweaks))
         ) {
@@ -1562,7 +1528,14 @@ const generateDesignAction = defineAction({
             ? (current.screenMetadata as Record<string, unknown>)
             : {};
         const screenMetadataApplied = screenMetadataUpdates.every(
-          ({ fileId, width, height, breakpointWidths, fixedSize }) => {
+          ({
+            fileId,
+            width,
+            height,
+            breakpointWidths,
+            fixedSize,
+            contentDriven,
+          }) => {
             const metadata = currentMetadata[fileId];
             return (
               metadata &&
@@ -1579,7 +1552,11 @@ const generateDesignAction = defineAction({
                   )) &&
               (!fixedSize ||
                 ((metadata as Record<string, unknown>).heightPinned === true &&
-                  (metadata as Record<string, unknown>).heightMode === "fixed"))
+                  (metadata as Record<string, unknown>).heightMode ===
+                    "fixed")) &&
+              (!contentDriven ||
+                ((metadata as Record<string, unknown>).heightPinned === false &&
+                  (metadata as Record<string, unknown>).heightMode === "hug"))
             );
           },
         );
@@ -1622,9 +1599,6 @@ const generateDesignAction = defineAction({
     }
 
     const designUpdates: Record<string, unknown> = {};
-    if (designSystemId !== undefined) {
-      designUpdates.designSystemId = designSystemId;
-    }
     if (projectType !== undefined) {
       designUpdates.projectType = projectType;
     }
@@ -1635,12 +1609,7 @@ const generateDesignAction = defineAction({
         .where(eq(schema.designs.id, designId));
     }
 
-    await finalizeGenerationForSavedFiles(
-      designId,
-      savedFiles,
-      generationSession,
-      creativeContextProvenance,
-    );
+    await finalizeGenerationForSavedFiles(designId, savedFiles);
 
     trackDesign(
       "design_edited",
@@ -1660,14 +1629,13 @@ const generateDesignAction = defineAction({
       );
       return source ? isRenderableDesignFile(source) : false;
     });
-    if (fileErrors.length > 0) attempt.markPartial();
-
     return {
       designId,
       urlPath: firstRenderableSavedFile
         ? `/design/${encodeURIComponent(designId)}?editorView=overview&screen=${encodeURIComponent(firstRenderableSavedFile.id)}&${DESIGN_GENERATION_ATTEMPT_QUERY_PARAM}=${encodeURIComponent(generationAttemptId)}`
         : `/design/${encodeURIComponent(designId)}?${DESIGN_GENERATION_ATTEMPT_QUERY_PARAM}=${encodeURIComponent(generationAttemptId)}`,
       renderable: true,
+      _receipt: designOutputWriteReceipt(designId, savedFiles.length),
       savedFiles,
       placedFrames,
       fileCount: savedFiles.length,
@@ -1676,7 +1644,6 @@ const generateDesignAction = defineAction({
         : {}),
       ...(integrityWarnings.length > 0 ? { warnings: integrityWarnings } : {}),
       ...(fileErrors.length > 0 ? { fileErrors } : {}),
-      ...creativeContextProvenance,
     };
   }),
   link: ({ result }) => {
@@ -1704,10 +1671,4 @@ const generateDesignAction = defineAction({
   },
 });
 
-export default {
-  ...generateDesignAction,
-  tool: {
-    ...generateDesignAction.tool,
-    parameters: generateDesignAgentParameters,
-  },
-};
+export default generateDesignAction;

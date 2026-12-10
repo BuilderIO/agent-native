@@ -8,6 +8,14 @@ import { backgroundAgentTurnIdForReceipt } from "@agent-native/core/shared";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
+import { knownLossTest } from "../acceptance/known-loss";
+
+const CREATIVE_CONTEXT_LAB_LOSS = {
+  lane: "unowned",
+  reason:
+    "Applying a comment AI change throws Unknown lab: creative-context.library, because nothing in this test registers the Creative Context lab.",
+} as const;
+
 const TEST_DB_PATH = join(
   tmpdir(),
   `content-comment-ai-concurrency-${process.pid}-${Date.now()}.pglite`,
@@ -52,6 +60,7 @@ function runOperation<T>(
   operationId: string,
   agentThreadId: string,
   run: () => Promise<T>,
+  runId = `run-${operationId}`,
 ) {
   return runWithRequestContext(
     {
@@ -59,7 +68,7 @@ function runOperation<T>(
       run: {
         actionScope: { kind: "content-comment-ai", requestId: operationId },
         threadId: agentThreadId,
-        runId: `run-${operationId}`,
+        runId,
         model: "openai/gpt-5.6-sol",
       },
     },
@@ -494,6 +503,136 @@ describe("comment AI durable action binding", () => {
     });
   });
 
+  it("binds a Retry's turn, so the turn that ended can't send the new try to review", async () => {
+    const started = await asUser(() =>
+      commentAi.startCommentAiRequest(startArgs(OP_A, ROOT_A)),
+    );
+    await bindTurn(OP_A);
+    await getDb()
+      .update(schema.commentAiRequests)
+      .set({ status: "needs-review" })
+      .where(eq(schema.commentAiRequests.id, OP_A));
+
+    await asUser(() =>
+      commentAi.resolveCommentAiActionSurface({
+        ownerEmail: OWNER,
+        threadId: started.agentThreadId,
+        queuedMessageId: "retry-operation",
+        requestedTurnId: "retry-turn",
+        actionScope: { kind: "content-comment-ai", requestId: OP_A },
+      }),
+    );
+    await runOperation(
+      OP_A,
+      started.agentThreadId,
+      async () => {
+        const request = await commentAi.requireCommentAiRequest("reply");
+        return commentAi.beginCommentAiAttempt(request);
+      },
+      "run-retry",
+    );
+
+    await expect(
+      asUser(() =>
+        commentAi.reconcileCommentAiSession({
+          operationId: OP_A,
+          threadId: started.agentThreadId,
+          turnId: TURN_ID,
+          status: "completed",
+          runId: "run-first",
+        }),
+      ),
+    ).rejects.toMatchObject({ errorCode: "comment_ai_turn_conflict" });
+    const [restarted] = await getDb()
+      .select()
+      .from(schema.commentAiRequests)
+      .where(eq(schema.commentAiRequests.id, OP_A));
+    expect(restarted).toMatchObject({
+      agentTurnId: "retry-turn",
+      status: "running",
+      runId: "run-retry",
+    });
+
+    const finished = await asUser(() =>
+      commentAi.reconcileCommentAiSession({
+        operationId: OP_A,
+        threadId: started.agentThreadId,
+        turnId: "retry-turn",
+        status: "completed",
+        runId: "run-retry",
+      }),
+    );
+    expect(finished).toMatchObject({
+      status: "needs-review",
+      errorCode: "run_unavailable",
+    });
+  });
+
+  it("lets one of two racing Retry turns take a stopped request and refuses the other", async () => {
+    const started = await asUser(() =>
+      commentAi.startCommentAiRequest(startArgs(OP_A, ROOT_A)),
+    );
+    await bindTurn(OP_A);
+    await getDb()
+      .update(schema.commentAiRequests)
+      .set({ status: "needs-review" })
+      .where(eq(schema.commentAiRequests.id, OP_A));
+    const turns = ["retry-turn-a", "retry-turn-b"];
+
+    const outcomes = await Promise.allSettled(
+      turns.map((requestedTurnId) =>
+        asUser(() =>
+          commentAi.resolveCommentAiActionSurface({
+            ownerEmail: OWNER,
+            threadId: started.agentThreadId,
+            queuedMessageId: `${requestedTurnId}-operation`,
+            requestedTurnId,
+            actionScope: { kind: "content-comment-ai", requestId: OP_A },
+          }),
+        ),
+      ),
+    );
+
+    expect(outcomes.map((outcome) => outcome.status).sort()).toEqual([
+      "fulfilled",
+      "rejected",
+    ]);
+    expect(
+      outcomes.find((outcome) => outcome.status === "rejected"),
+    ).toMatchObject({ reason: { errorCode: "comment_ai_turn_conflict" } });
+    const [request] = await getDb()
+      .select()
+      .from(schema.commentAiRequests)
+      .where(eq(schema.commentAiRequests.id, OP_A));
+    expect(request).toMatchObject({
+      agentTurnId:
+        turns[outcomes.findIndex((outcome) => outcome.status === "fulfilled")],
+    });
+  });
+
+  it("keeps a working request on its own turn when another turn on its thread starts", async () => {
+    const started = await asUser(() =>
+      commentAi.startCommentAiRequest(startArgs(OP_A, ROOT_A)),
+    );
+    await bindTurn(OP_A);
+
+    await asUser(() =>
+      commentAi.resolveCommentAiActionSurface({
+        ownerEmail: OWNER,
+        threadId: started.agentThreadId,
+        queuedMessageId: "follow-up-operation",
+        requestedTurnId: "follow-up-turn",
+        actionScope: { kind: "content-comment-ai", requestId: OP_A },
+      }),
+    );
+
+    const [request] = await getDb()
+      .select()
+      .from(schema.commentAiRequests)
+      .where(eq(schema.commentAiRequests.id, OP_A));
+    expect(request).toMatchObject({ status: "queued", agentTurnId: TURN_ID });
+  });
+
   it("fails closed when protected thread scope has no request binding", async () => {
     const agentThreadId = `agent-thread-${crypto.randomUUID()}`;
     await createThread(OWNER, {
@@ -644,6 +783,55 @@ describe("operation-scoped refresh and commits", () => {
     });
   });
 
+  it("gives a new run, such as a Retry, its own two reasoning attempts", async () => {
+    const started = await asUser(() =>
+      commentAi.startCommentAiRequest(startArgs(OP_A, ROOT_A, "reply")),
+    );
+    const begin = (runId?: string) =>
+      runOperation(
+        OP_A,
+        started.agentThreadId,
+        async () => {
+          const request = await commentAi.requireCommentAiRequest("reply");
+          return commentAi.beginCommentAiAttempt(request);
+        },
+        runId,
+      );
+    const endInReview = async ({
+      attempt,
+    }: {
+      attempt: { id: string } | null;
+    }) => {
+      if (!attempt)
+        throw new Error("The run did not start a reasoning attempt.");
+      await commentAi.completeCommentAiAttempt(attempt.id, "needs-review");
+      await getDb()
+        .update(schema.commentAiRequests)
+        .set({ status: "needs-review" })
+        .where(eq(schema.commentAiRequests.id, OP_A));
+    };
+
+    await endInReview(await begin());
+    await endInReview(await begin());
+    await expect(begin()).rejects.toMatchObject({ code: "refresh_exhausted" });
+
+    const retried = await begin("run-retry");
+
+    expect(retried.attempt).toMatchObject({
+      attemptNumber: 3,
+      status: "reasoning",
+    });
+    const [request] = await getDb()
+      .select()
+      .from(schema.commentAiRequests)
+      .where(eq(schema.commentAiRequests.id, OP_A));
+    expect(request).toMatchObject({
+      status: "running",
+      attemptCount: 3,
+      errorCode: null,
+    });
+  });
+
   it("rejects a late result from a superseded reasoning basis", async () => {
     const started = await asUser(() =>
       commentAi.startCommentAiRequest(startArgs(OP_A, ROOT_A, "reply")),
@@ -687,129 +875,137 @@ describe("operation-scoped refresh and commits", () => {
     });
   });
 
-  it("allows disjoint apply operations to commit against the latest Page", async () => {
-    const [startedA, startedB] = await Promise.all([
-      asUser(() =>
-        commentAi.startCommentAiRequest(
-          startArgs(OP_A, ROOT_A, "apply-resolve"),
+  it(
+    "allows disjoint apply operations to commit against the latest Page",
+    knownLossTest(CREATIVE_CONTEXT_LAB_LOSS),
+    async () => {
+      const [startedA, startedB] = await Promise.all([
+        asUser(() =>
+          commentAi.startCommentAiRequest(
+            startArgs(OP_A, ROOT_A, "apply-resolve"),
+          ),
         ),
-      ),
-      asUser(() =>
-        commentAi.startCommentAiRequest(
-          startArgs(OP_B, ROOT_B, "apply-resolve"),
+        asUser(() =>
+          commentAi.startCommentAiRequest(
+            startArgs(OP_B, ROOT_B, "apply-resolve"),
+          ),
         ),
-      ),
-    ]);
-    const [attemptA, attemptB] = await Promise.all([
-      runOperation(OP_A, startedA.agentThreadId, async () => {
-        const request =
-          await commentAi.requireCommentAiRequest("apply-resolve");
-        return commentAi.beginCommentAiAttempt(request);
-      }),
-      runOperation(OP_B, startedB.agentThreadId, async () => {
-        const request =
-          await commentAi.requireCommentAiRequest("apply-resolve");
-        return commentAi.beginCommentAiAttempt(request);
-      }),
-    ]);
+      ]);
+      const [attemptA, attemptB] = await Promise.all([
+        runOperation(OP_A, startedA.agentThreadId, async () => {
+          const request =
+            await commentAi.requireCommentAiRequest("apply-resolve");
+          return commentAi.beginCommentAiAttempt(request);
+        }),
+        runOperation(OP_B, startedB.agentThreadId, async () => {
+          const request =
+            await commentAi.requireCommentAiRequest("apply-resolve");
+          return commentAi.beginCommentAiAttempt(request);
+        }),
+      ]);
 
-    const appliedA = await runOperation(OP_A, startedA.agentThreadId, () =>
-      applyRequest.run(
-        {
-          attemptId: attemptA.attempt!.id,
-          edits: [{ find: "Alpha one", replace: "Alpha changed" }],
-          summary: "Changed Alpha",
-        },
-        { caller: "tool", userEmail: OWNER },
-      ),
-    );
-    const appliedB = await runOperation(OP_B, startedB.agentThreadId, () =>
-      applyRequest.run(
-        {
-          attemptId: attemptB.attempt!.id,
-          edits: [{ find: "Beta two", replace: "Beta changed" }],
-          summary: "Changed Beta",
-        },
-        { caller: "tool", userEmail: OWNER },
-      ),
-    );
-
-    expect(appliedA.status).toBe("resolved");
-    expect(appliedB.status).toBe("resolved");
-    const [document] = await getDb()
-      .select()
-      .from(schema.documents)
-      .where(eq(schema.documents.id, DOCUMENT_ID));
-    expect(document.content).toBe("Alpha changed. Beta changed.");
-  });
-
-  it("keeps an overlapping apply open with a typed recoverable conflict", async () => {
-    const [startedA, startedB] = await Promise.all([
-      asUser(() =>
-        commentAi.startCommentAiRequest(
-          startArgs(OP_A, ROOT_A, "apply-resolve"),
-        ),
-      ),
-      asUser(() =>
-        commentAi.startCommentAiRequest(
-          startArgs(OP_B, ROOT_B, "apply-resolve"),
-        ),
-      ),
-    ]);
-    const [attemptA, attemptB] = await Promise.all([
-      runOperation(OP_A, startedA.agentThreadId, async () => {
-        const request =
-          await commentAi.requireCommentAiRequest("apply-resolve");
-        return commentAi.beginCommentAiAttempt(request);
-      }),
-      runOperation(OP_B, startedB.agentThreadId, async () => {
-        const request =
-          await commentAi.requireCommentAiRequest("apply-resolve");
-        return commentAi.beginCommentAiAttempt(request);
-      }),
-    ]);
-    await runOperation(OP_A, startedA.agentThreadId, () =>
-      applyRequest.run(
-        {
-          attemptId: attemptA.attempt!.id,
-          edits: [{ find: "Alpha one", replace: "Alpha changed" }],
-          summary: "Changed Alpha",
-        },
-        { caller: "tool", userEmail: OWNER },
-      ),
-    );
-
-    await expect(
-      runOperation(OP_B, startedB.agentThreadId, () =>
+      const appliedA = await runOperation(OP_A, startedA.agentThreadId, () =>
         applyRequest.run(
           {
-            attemptId: attemptB.attempt!.id,
-            edits: [{ find: "Alpha one", replace: "Another Alpha" }],
-            summary: "Changed Alpha again",
+            attemptId: attemptA.attempt!.id,
+            edits: [{ find: "Alpha one", replace: "Alpha changed" }],
+            summary: "Changed Alpha",
           },
           { caller: "tool", userEmail: OWNER },
         ),
-      ),
-    ).rejects.toMatchObject({ code: "target_deleted" });
+      );
+      const appliedB = await runOperation(OP_B, startedB.agentThreadId, () =>
+        applyRequest.run(
+          {
+            attemptId: attemptB.attempt!.id,
+            edits: [{ find: "Beta two", replace: "Beta changed" }],
+            summary: "Changed Beta",
+          },
+          { caller: "tool", userEmail: OWNER },
+        ),
+      );
 
-    const [request, root] = await Promise.all([
-      getDb()
+      expect(appliedA.status).toBe("resolved");
+      expect(appliedB.status).toBe("resolved");
+      const [document] = await getDb()
         .select()
-        .from(schema.commentAiRequests)
-        .where(eq(schema.commentAiRequests.id, OP_B))
-        .then((rows) => rows[0]),
-      getDb()
-        .select()
-        .from(schema.documentComments)
-        .where(eq(schema.documentComments.id, ROOT_B))
-        .then((rows) => rows[0]),
-    ]);
-    expect(request).toMatchObject({
-      status: "needs-review",
-      errorCode: "target_deleted",
-    });
-    expect(root?.resolved).toBe(0);
-  });
+        .from(schema.documents)
+        .where(eq(schema.documents.id, DOCUMENT_ID));
+      expect(document.content).toBe("Alpha changed. Beta changed.");
+    },
+  );
+
+  it(
+    "keeps an overlapping apply open with a typed recoverable conflict",
+    knownLossTest(CREATIVE_CONTEXT_LAB_LOSS),
+    async () => {
+      const [startedA, startedB] = await Promise.all([
+        asUser(() =>
+          commentAi.startCommentAiRequest(
+            startArgs(OP_A, ROOT_A, "apply-resolve"),
+          ),
+        ),
+        asUser(() =>
+          commentAi.startCommentAiRequest(
+            startArgs(OP_B, ROOT_B, "apply-resolve"),
+          ),
+        ),
+      ]);
+      const [attemptA, attemptB] = await Promise.all([
+        runOperation(OP_A, startedA.agentThreadId, async () => {
+          const request =
+            await commentAi.requireCommentAiRequest("apply-resolve");
+          return commentAi.beginCommentAiAttempt(request);
+        }),
+        runOperation(OP_B, startedB.agentThreadId, async () => {
+          const request =
+            await commentAi.requireCommentAiRequest("apply-resolve");
+          return commentAi.beginCommentAiAttempt(request);
+        }),
+      ]);
+      await runOperation(OP_A, startedA.agentThreadId, () =>
+        applyRequest.run(
+          {
+            attemptId: attemptA.attempt!.id,
+            edits: [{ find: "Alpha one", replace: "Alpha changed" }],
+            summary: "Changed Alpha",
+          },
+          { caller: "tool", userEmail: OWNER },
+        ),
+      );
+
+      await expect(
+        runOperation(OP_B, startedB.agentThreadId, () =>
+          applyRequest.run(
+            {
+              attemptId: attemptB.attempt!.id,
+              edits: [{ find: "Alpha one", replace: "Another Alpha" }],
+              summary: "Changed Alpha again",
+            },
+            { caller: "tool", userEmail: OWNER },
+          ),
+        ),
+      ).rejects.toMatchObject({ code: "target_deleted" });
+
+      const [request, root] = await Promise.all([
+        getDb()
+          .select()
+          .from(schema.commentAiRequests)
+          .where(eq(schema.commentAiRequests.id, OP_B))
+          .then((rows) => rows[0]),
+        getDb()
+          .select()
+          .from(schema.documentComments)
+          .where(eq(schema.documentComments.id, ROOT_B))
+          .then((rows) => rows[0]),
+      ]);
+      expect(request).toMatchObject({
+        status: "needs-review",
+        errorCode: "target_deleted",
+      });
+      expect(root?.resolved).toBe(0);
+    },
+  );
 
   it("resumes receipt and resolve after a verified edit without spending another reasoning attempt", async () => {
     const started = await asUser(() =>

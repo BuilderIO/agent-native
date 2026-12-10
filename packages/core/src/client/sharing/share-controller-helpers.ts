@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { agentNativePath } from "../api-path.js";
 import { useActionMutation, useActionQuery } from "../use-action.js";
+import { notifyChatThreadsUpdated } from "../use-chat-threads.js";
 
 export interface ShareQueryParams {
   resourceType: string;
@@ -84,6 +85,15 @@ export function useShareMutations() {
   };
 }
 
+/**
+ * Chat history lists are cached outside the share query, so a saved grant or
+ * visibility change must tell them to refetch. Other resource types have no
+ * such list to refresh.
+ */
+export function notifyShareChanged(resourceType: string): void {
+  if (resourceType === "chat_thread") notifyChatThreadsUpdated();
+}
+
 export function optimisticallyUpdateShareCache<TData>(
   queryClient: QueryClient,
   queryKey: ShareQueryKey,
@@ -111,8 +121,55 @@ export function rollbackShareCache<TData>(
   queryClient.setQueryData(queryKey, previous);
 }
 
-export function useShareMutationGuard() {
+// Ownership follows the cache entry, not the mounted surface. Weak keys also
+// retire it when a query is removed, without retaining resource ids forever.
+const visibilityCacheOwners = new WeakMap<object, object>();
+
+export function optimisticallyUpdateShareVisibility<
+  TData extends { visibility: string | null },
+>(
+  queryClient: QueryClient,
+  queryKey: ShareQueryKey,
+  visibility: TData["visibility"],
+) {
+  const cacheKey: readonly unknown[] = queryKey;
+  const query = queryClient
+    .getQueryCache()
+    .build(queryClient, { queryKey: cacheKey });
+  const previous = queryClient.getQueryData<TData>(queryKey);
+  const owner = {};
+  visibilityCacheOwners.set(query, owner);
+  const isCurrent = () =>
+    queryClient.getQueryCache().find({ queryKey, exact: true }) === query &&
+    visibilityCacheOwners.get(query) === owner;
+  const commit = (next: TData["visibility"]) => {
+    if (!isCurrent()) return;
+    queryClient.setQueryData<TData>(queryKey, (cached) =>
+      cached ? { ...cached, visibility: next } : cached,
+    );
+  };
+  commit(visibility);
+  return {
+    isCurrent,
+    commit,
+    rollback: () => {
+      if (
+        previous &&
+        queryClient.getQueryData<TData>(queryKey)?.visibility === visibility
+      ) {
+        commit(previous.visibility);
+      }
+    },
+  };
+}
+
+export function useShareMutationGuard(scope?: string) {
   const latestRequest = useRef(0);
+  const currentScope = useRef(scope);
+  if (currentScope.current !== scope) {
+    currentScope.current = scope;
+    latestRequest.current += 1;
+  }
   const begin = useCallback(() => {
     latestRequest.current += 1;
     return latestRequest.current;
@@ -140,7 +197,11 @@ export async function fetchOrgMemberPage(options: {
   const query = params.toString();
   const response = await fetch(
     `${agentNativePath("/_agent-native/org/members")}${query ? `?${query}` : ""}`,
-    { credentials: "include", signal: options.signal },
+    {
+      credentials: "include",
+      priority: "low",
+      ...(options.signal ? { signal: options.signal } : {}),
+    },
   );
   if (!response.ok) throw new Error("Could not load people");
   const result = (await response.json()) as {
@@ -211,10 +272,9 @@ export function useShareOrgMemberSearch(
         .catch(() => {
           if (controller.signal.aborted || requestId !== requestIdRef.current)
             return;
+          // A later page that fails keeps the people found and its place, so
+          // loading more tries that page again. A first page started empty.
           setError(true);
-          setHasMore(false);
-          setNextOffset(null);
-          if (!append) setMembers([]);
         })
         .finally(() => {
           if (controller.signal.aborted || requestId !== requestIdRef.current)
@@ -247,6 +307,9 @@ export function useShareOrgMemberSearch(
     setHasMore(false);
     setError(false);
     setIsLoading(true);
+    // An aborted request never clears its own loading flag, so a page still
+    // loading for the old query would otherwise block loading more for this one.
+    setIsLoadingMore(false);
     const delay = search ? debounceMs : 0;
     if (delay === 0) {
       fetchPage(0, false);

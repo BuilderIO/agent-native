@@ -1,52 +1,63 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { ColorSwatch } from "@agent-native/toolkit/ui/base-ui/color-swatch";
+import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
+import {
+  Popover,
+  PopoverTrigger,
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import {
+  EyeClosedIcon,
+  EyeOpenIcon,
+  MinusIcon,
+  PlusIcon,
+} from "@radix-ui/react-icons";
 import { parseCssColor, withCssColorOpacity } from "@shared/color-utils";
 import {
   gradientStopWithFillOpacity,
   readGradientFillOpacity,
 } from "@shared/gradient-opacity";
-import {
-  IconEye,
-  IconEyeOff,
-  IconLayoutGrid,
-  IconMinus,
-  IconPlus,
-} from "@tabler/icons-react";
+import { IconWaveSine } from "@tabler/icons-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { DEFAULT_SHAPE_FILL } from "../canvas-primitive-style";
 import {
   DesignColorPicker,
-  ScrubInput,
   imageFillToBackgroundStyles,
   type DesignPaintType,
   type ImageFillValue,
 } from "../inspector";
-import {
-  FillFieldFace,
-  FillFieldSwatch,
-} from "../inspector/color-picker-fill-field";
+import type { RenderNestedColorPicker } from "../inspector/color-picker-nested";
+import { colorSwatchPaintFor } from "../inspector/color-picker-swatch";
 import {
   findToken,
   parseVarReference,
   resolveVarColor,
   tokenVarCss,
 } from "../inspector/color-picker-tokens";
+import { inferPaintType } from "../inspector/DesignColorPicker";
 import {
   fillFieldEditText,
   fillPaintName,
   GRADIENT_NAMES,
   readFillField,
-  showsChevron,
   showsOpacity,
 } from "../inspector/fill-field-reading";
+import { InspectorControlPopoverContent } from "../inspector/InspectorControlPopover";
+import { nativeCatalogDefinitionKey } from "../inspector/native-catalog-display";
 import {
-  findFillShader,
-  type GlslShaderPanelContext,
-} from "../inspector/GlslShaderPanel";
-import type { SubtreeColorStylesRead } from "../multi-screen/read-portable-style-snapshot";
+  NativeShaderPanel,
+  persistNativeShaderEdit,
+  selectedNativeInstances,
+} from "../inspector/NativeShaderPanel";
+import { PaintField } from "../inspector/PaintField";
+import { useSavedGlslFill } from "../inspector/saved-glsl-shader";
+import type { ShaderEditorContext } from "../shader-source-coordination";
 import type { ElementInfo } from "../types";
 import { useDesignColorTokenSource } from "./design-color-tokens";
-import { paletteColorValue, selectionColorValues } from "./document-colors";
 import { isTextElement } from "./element-classification";
 import { elementStableKey } from "./element-identity";
 import { commitStylePatch, FieldTrailer } from "./field-primitives";
@@ -74,19 +85,14 @@ import {
   SectionIconButton,
   useRowDragReorder,
 } from "./inspector-controls";
-import { InspectorGridCell, InspectorPaintRow } from "./inspector-grid";
 import { authoredStyleValue } from "./interaction-state-helpers";
+import { hideLayoutGuideFromFills } from "./layout-guide";
 import { ColorInput, PanelSection } from "./panel-primitives";
-import {
-  colorHasVisibleAlpha,
-  cssColorOrFallback,
-  swatchStyle,
-} from "./position-helpers";
+import { colorHasVisibleAlpha, cssColorOrFallback } from "./position-helpers";
 import { isMixedValue, isVectorShapeSelection } from "./selection-helpers";
 import type { CapturedStyleTarget } from "./style-change-types";
 import type {
   BreakpointOverrideFieldContext,
-  MotionKeyframeFieldContext,
   StyleChangeMeta,
   StyleChangeHandler,
   StylesChangeHandler,
@@ -179,27 +185,24 @@ export function shouldUseTextFill(
 }
 
 export function FillProperties({
-  element,
-  onStyleChange,
-  onStylesChange,
-  documentColorPalette = [],
-  glslShaderContext,
+  element: selectedElement,
+  onStyleChange: commitStyle,
+  onStylesChange: commitStyles,
+  shaderContext,
   onRemoveShaderFill,
-  motionKeyframeContext,
   breakpointOverrideContext,
   hideAddFill = false,
   cancelOpacityGestureOnHistoryUndo = false,
+  allowDesignHistoryHotkeys = false,
   onAddFill,
   capturedStyleTargets,
-  readSubtreeColorStyles,
   uploadScopeKey,
   contrastContext,
 }: {
   element: ElementInfo;
   onStyleChange: StyleChangeHandler;
   onStylesChange?: StylesChangeHandler;
-  documentColorPalette?: string[];
-  glslShaderContext?: GlslShaderPanelContext;
+  shaderContext?: ShaderEditorContext;
   /**
    * Takes the element's shader off, with the fallback color it was painted
    * over. The fill row's remove button calls it instead of clearing the color
@@ -208,15 +211,18 @@ export function FillProperties({
   onRemoveShaderFill?: () => void;
   /** Where the selected text layer is, so the picker can measure its contrast. */
   contrastContext?: TextContrastContext;
-  motionKeyframeContext?: MotionKeyframeFieldContext;
   breakpointOverrideContext?: BreakpointOverrideFieldContext;
   hideAddFill?: boolean;
   cancelOpacityGestureOnHistoryUndo?: boolean;
+  allowDesignHistoryHotkeys?: boolean;
   onAddFill?: () => "base" | "layer" | null;
   capturedStyleTargets?: CapturedStyleTarget[];
-  readSubtreeColorStyles?: (element: ElementInfo) => SubtreeColorStylesRead;
   uploadScopeKey?: string;
 }) {
+  const { element, onStyleChange, onStylesChange } = useMemo(
+    () => hideLayoutGuideFromFills(selectedElement, commitStyle, commitStyles),
+    [selectedElement, commitStyle, commitStyles],
+  );
   const t = useT();
   const tokenSource = useDesignColorTokenSource();
   const commitImageFillPatch = (
@@ -244,12 +250,103 @@ export function FillProperties({
     [isTextFillElement, contrastContext, styles.fontSize, styles.fontWeight, t],
   );
   const isVectorFillElement = isVectorShapeSelection(element);
-  const fillShader = useMemo(
+  const savedFill = useSavedGlslFill(shaderContext);
+  const readsSavedFill =
+    !isVectorFillElement &&
+    !isTextFillElement &&
+    Boolean(shaderContext?.nodeId);
+  const fillShader = readsSavedFill ? savedFill.fill : null;
+  const isNativeVectorFillElement =
+    isVectorFillElement &&
+    element.tagName.toLowerCase() === "svg" &&
+    Boolean(shaderContext?.fileId) &&
+    !shaderContext?.editSource;
+  const nativeFill = useMemo(
     () =>
-      isVectorFillElement || isTextFillElement
-        ? null
-        : findFillShader(glslShaderContext),
-    [glslShaderContext, isTextFillElement, isVectorFillElement],
+      (isVectorFillElement && !isNativeVectorFillElement) || isTextFillElement
+        ? { instances: [], definitions: [], errors: [] }
+        : selectedNativeInstances(
+            shaderContext?.content,
+            shaderContext?.nodeId,
+            "fill",
+            shaderContext?.selector,
+          ),
+    [
+      shaderContext?.content,
+      shaderContext?.nodeId,
+      shaderContext?.selector,
+      isTextFillElement,
+      isVectorFillElement,
+      isNativeVectorFillElement,
+    ],
+  );
+  const nativeFillInstances = nativeFill.instances;
+  const nativeFillRows = [...nativeFillInstances].reverse();
+  const [nativeControlsOpenId, setNativeControlsOpenId] = useState<
+    string | null
+  >(null);
+  const [nativeBusyId, setNativeBusyId] = useState<string | null>(null);
+  const editNativeFill = async (
+    instanceId: string,
+    operation: Parameters<typeof persistNativeShaderEdit>[1],
+  ) => {
+    if (!shaderContext) return;
+    setNativeBusyId(instanceId);
+    try {
+      await persistNativeShaderEdit(shaderContext, operation);
+      if (operation.kind === "remove") setNativeControlsOpenId(null);
+    } catch (error) {
+      toast.add({
+        type: "error",
+        title:
+          error instanceof Error
+            ? error.message
+            : t("editPanel.shaders.saveFailed"),
+      });
+    } finally {
+      setNativeBusyId(null);
+    }
+  };
+  const reorderNativeFills = (from: number, to: number) => {
+    const reordered = [...nativeFillRows];
+    const [moved] = reordered.splice(from, 1);
+    if (!moved) return;
+    reordered.splice(to, 0, moved);
+    const canonical = reordered.reverse();
+    const nextIndex = canonical.findIndex(
+      (instance) => instance.id === moved.id,
+    );
+    void editNativeFill(moved.id, {
+      kind: "reorder",
+      instanceId: moved.id,
+      beforeInstanceId: canonical[nextIndex + 1]?.id ?? null,
+    });
+  };
+  const nativeFillDrag = useRowDragReorder(
+    nativeFillRows.length,
+    reorderNativeFills,
+  );
+  const renderNativeColorPicker: RenderNestedColorPicker = (request) => (
+    <DesignColorPicker
+      open
+      anchorElement={request.anchor}
+      onOpenChange={(open) => {
+        if (!open) request.onClose();
+      }}
+      value={request.css}
+      paintType={
+        request.supportedPaintTypes ? inferPaintType(request.css, 100) : "solid"
+      }
+      supportedPaintTypes={request.supportedPaintTypes ?? ["solid"]}
+      maxGradientStops={request.maxGradientStops}
+      showReverseStops={request.showReverseStops}
+      onChange={request.onChange}
+      onChangeComplete={request.onCommit}
+      side="left"
+      restoreOnEscape
+      opaqueSrgb={request.opaqueSrgb}
+      disabled={request.disabled}
+    />
   );
   const fillProperty = isTextFillElement
     ? "color"
@@ -263,6 +360,7 @@ export function FillProperties({
     null,
   );
   const fillStashKey = elementStableKey(element);
+  const opacityPreviewBaseRef = useRef<Map<string, string>>(new Map());
   const gradientBeforeSolidRef = useRef<{
     elementKey: string;
     byLayerKey: Map<string, string>;
@@ -291,6 +389,7 @@ export function FillProperties({
     index: number;
     previousLayerCount: number;
   } | null>(null);
+  const pickerHandoffRef = useRef<{ from: string; to: string } | null>(null);
   const renderedFillValue = isTextFillElement
     ? styles.color || ""
     : isVectorFillElement
@@ -299,15 +398,22 @@ export function FillProperties({
         styles.fill ||
         ""
       : styles.backgroundColor || "";
-  const authoredFillValue = isVectorFillElement
+  const inlineFillValue = isVectorFillElement
     ? (element.inlineStyles?.["--an-vector-fill-gradient"] ??
       element.inlineStyles?.[fillProperty])
     : element.inlineStyles?.[fillProperty];
+  const authoredFillValue =
+    inlineFillValue !== undefined && isMixedValue(inlineFillValue)
+      ? undefined
+      : inlineFillValue;
   const storedPaint = readGradientFillOpacity([
     { color: authoredFillValue ?? renderedFillValue },
   ]);
-  const isHidden = storedPaint.opacity === 0;
-  const fillValue = isHidden ? storedPaint.stops[0]!.color : renderedFillValue;
+  const cssFillHidden = storedPaint.opacity === 0;
+  const isHidden = cssFillHidden;
+  const fillValue = cssFillHidden
+    ? storedPaint.stops[0]!.color
+    : renderedFillValue;
   const backgroundLayers = isVectorFillElement
     ? []
     : splitCssLayers(styles.backgroundImage || "");
@@ -345,33 +451,12 @@ export function FillProperties({
   const hasBaseFill = isOpenPenPath
     ? hasAuthoredFill
     : isTextFillElement || colorHasVisibleAlpha(fillValue) || hasAuthoredFill;
-  const hasVisibleFill = hasBaseFill || hasBackgroundLayer;
-  // A shader is the element's whole fill, not one layer among several: it
-  // covers the others. So a layer offers Shader only when it is the one fill
-  // there is, and picking it takes that layer's place.
-  const layerShaderContext = useMemo(
-    () =>
-      glslShaderContext &&
-      !isTextFillElement &&
-      !isVectorFillElement &&
-      !hasBaseFill &&
-      backgroundLayers.length === 1
-        ? {
-            ...glslShaderContext,
-            replacesBackgroundLayers: true,
-            onFillShaderApplied: () =>
-              setOpenFillPickerKey(`${fillStashKey}:base`),
-          }
-        : undefined,
-    [
-      glslShaderContext,
-      isTextFillElement,
-      isVectorFillElement,
-      hasBaseFill,
-      backgroundLayers.length,
-      fillStashKey,
-    ],
-  );
+  const hasVisibleFill =
+    hasBaseFill ||
+    hasBackgroundLayer ||
+    nativeFillInstances.length > 0 ||
+    Boolean(fillShader) ||
+    (readsSavedFill && savedFill.status !== "ready");
   const pendingConversion = pendingConvertedLayerRef.current;
   if (
     pendingConversion?.elementKey === fillStashKey &&
@@ -401,6 +486,19 @@ export function FillProperties({
     };
   }
   const layerKeys = layerKeysRef.current.keys;
+  // The base picker stays open until the converted layer's row exists, so an
+  // Escape before the save lands closes it instead of being lost.
+  useEffect(() => {
+    const handoff = pickerHandoffRef.current;
+    if (!handoff) return;
+    if (!layerKeys.some((key) => `${fillStashKey}:${key}` === handoff.to)) {
+      return;
+    }
+    pickerHandoffRef.current = null;
+    setOpenFillPickerKey((current) =>
+      current === handoff.from ? handoff.to : current,
+    );
+  });
   const imageFillUploadScopeKey = JSON.stringify([
     uploadScopeKey ?? null,
     fillStashKey,
@@ -514,44 +612,6 @@ export function FillProperties({
     reorderFillLayers,
   );
 
-  // The picker keeps the swatches it opened with, so the subtree is read once
-  // per opening instead of on every selection update while it is open.
-  const subtreeColorsAtOpenRef = useRef<{
-    pickerKey: string | null;
-    read?: SubtreeColorStylesRead;
-  }>({ pickerKey: null });
-  if (subtreeColorsAtOpenRef.current.pickerKey !== openFillPickerKey) {
-    subtreeColorsAtOpenRef.current = {
-      pickerKey: openFillPickerKey,
-      read:
-        openFillPickerKey === `${fillStashKey}:base` &&
-        element.styleSnapshotReadOnDemand
-          ? readSubtreeColorStyles?.(element)
-          : undefined,
-    };
-  }
-  const subtreeColorsAtOpen = subtreeColorsAtOpenRef.current.read;
-  const selectionHexes = useMemo(
-    () =>
-      selectionColorValues(
-        element,
-        [],
-        subtreeColorsAtOpen ? () => subtreeColorsAtOpen : undefined,
-      )
-        .map((c) => paletteColorValue(c.value))
-        .filter((h): h is string => Boolean(h)),
-    [element, subtreeColorsAtOpen],
-  );
-  const seenHex = new Set<string>();
-  const documentColors = [...selectionHexes, ...documentColorPalette].filter(
-    (h) => {
-      const key = h.toUpperCase();
-      if (seenHex.has(key)) return false;
-      seenHex.add(key);
-      return true;
-    },
-  );
-
   const commitBackgroundImageChange = (
     backgroundImage: string,
     meta?: Parameters<StyleChangeHandler>[2],
@@ -652,29 +712,14 @@ export function FillProperties({
   return (
     <PanelSection
       title={t("editPanel.sections.fill")}
-      onEmptyTitleClick={
-        !hideAddFill && (onAddFill || !isTextFillElement || fillIsMixed)
-          ? addFill
-          : undefined
-      }
-      emptyTitleActionLabel={t("editPanel.labels.addFill")}
       actions={
         <>
-          {/* design color-styles affordance (grid icon) to the left of "+".
-              Not yet implemented — disabled with a "Coming soon" tooltip
-              rather than a dead, silently-no-op click. */}
-          <SectionIconButton
-            label={t("editPanel.labels.stylesComingSoon")}
-            disabled
-          >
-            <IconLayoutGrid className="size-3.5" />
-          </SectionIconButton>
           {!hideAddFill && (onAddFill || !isTextFillElement || fillIsMixed) ? (
             <SectionIconButton
               label={t("editPanel.labels.addFill")}
               onClick={addFill}
             >
-              <IconPlus className="size-3.5" />
+              <PlusIcon />
             </SectionIconButton>
           ) : null}
         </>
@@ -688,16 +733,186 @@ export function FillProperties({
         />
       ) : null}
       {fillIsMixed ? (
-        <p className="px-1.5 py-2 !text-[11px] text-muted-foreground">
+        <Text as="p" color="gray">
           {
             "Click + to replace mixed content" /* i18n-ignore mixed-content helper text */
           }
-        </p>
+        </Text>
       ) : hasVisibleFill ? (
-        <div className="space-y-2">
+        <div className="flex flex-col gap-2">
+          {nativeFillRows.map((instance, index) => {
+            const definition = nativeFill.definitions.find(
+              (item) =>
+                item.id === instance.definitionId &&
+                item.version === instance.definitionVersion,
+            );
+            const definitionKey =
+              definition && nativeCatalogDefinitionKey(definition);
+            const title = definition
+              ? definitionKey
+                ? t(definitionKey)
+                : definition.name
+              : t("editPanel.shaders.shader");
+            const busy = nativeBusyId === instance.id;
+            return (
+              <Popover
+                key={instance.id}
+                open={nativeControlsOpenId === instance.id}
+                onOpenChange={(open) =>
+                  setNativeControlsOpenId(open ? instance.id : null)
+                }
+              >
+                <div
+                  className="grid grid-cols-[minmax(0,1fr)_var(--control-height-3)_var(--control-height-3)] items-center gap-1 group relative"
+                  draggable={nativeFillRows.length > 1}
+                  data-native-fill-id={instance.id}
+                  {...nativeFillDrag.getRowProps(index)}
+                >
+                  {nativeFillRows.length > 1 ? (
+                    <div className="absolute inset-y-0 -start-4 flex w-4 items-center">
+                      <RowDragHandle
+                        label={t("editPanel.labels.reorderLayer")}
+                        dropIndicator={
+                          nativeFillDrag.dragIndex != null &&
+                          nativeFillDrag.overIndex === index
+                            ? nativeFillDrag.overIndex >
+                              nativeFillDrag.dragIndex
+                              ? "after"
+                              : "before"
+                            : null
+                        }
+                        {...nativeFillDrag.getHandleProps(index)}
+                      />
+                    </div>
+                  ) : null}
+                  <div className="min-w-0">
+                    <PaintField
+                      reading={{ kind: "paint", text: title }}
+                      swatch={<IconWaveSine aria-hidden />}
+                      swatchTrigger={({ ariaLabel, children }) => (
+                        <PopoverTrigger
+                          render={
+                            <IconButton
+                              type="button"
+                              variant="ghost"
+                              color="gray"
+                              size="sm"
+                              aria-label={ariaLabel}
+                            />
+                          }
+                        >
+                          {children}
+                        </PopoverTrigger>
+                      )}
+                      opacity={
+                        instance.enabled
+                          ? Math.round(instance.opacity * 100)
+                          : 0
+                      }
+                      alpha={instance.opacity}
+                      ariaLabel={title}
+                      hexLabel={title}
+                      opacityLabel={t("editPanel.labels.opacity")}
+                      mixedLabel=""
+                      disabled={busy}
+                      onOpacityEdit={(edit) => {
+                        if (edit.phase !== "commit") return;
+                        void editNativeFill(instance.id, {
+                          kind: "set-instance",
+                          instanceId: instance.id,
+                          opacity: Math.round(edit.value) / 100,
+                        });
+                      }}
+                    />
+                  </div>
+                  <SectionIconButton
+                    label={
+                      instance.enabled
+                        ? t("editPanel.labels.hideLayer")
+                        : t("editPanel.labels.showLayer")
+                    }
+                    disabled={busy}
+                    onClick={() =>
+                      void editNativeFill(instance.id, {
+                        kind: "set-instance",
+                        instanceId: instance.id,
+                        enabled: !instance.enabled,
+                      })
+                    }
+                  >
+                    {instance.enabled ? <EyeOpenIcon /> : <EyeClosedIcon />}
+                  </SectionIconButton>
+                  <SectionIconButton
+                    label={t("editPanel.labels.removeLayer")}
+                    disabled={busy}
+                    onClick={() =>
+                      void editNativeFill(instance.id, {
+                        kind: "remove",
+                        instanceId: instance.id,
+                      })
+                    }
+                  >
+                    <MinusIcon />
+                  </SectionIconButton>
+                </div>
+                <InspectorControlPopoverContent
+                  title={title}
+                  icon={<IconWaveSine />}
+                  onClose={() => setNativeControlsOpenId(null)}
+                  className="w-[min(320px,calc(100vw-2rem))]"
+                  bodyClassName="max-h-[70vh] overflow-y-auto p-0"
+                >
+                  {shaderContext ? (
+                    <NativeShaderPanel
+                      context={shaderContext}
+                      placement="fill"
+                      instanceId={instance.id}
+                      showCatalog={false}
+                      showRemoveButton={false}
+                      renderColorPicker={renderNativeColorPicker}
+                    />
+                  ) : null}
+                </InspectorControlPopoverContent>
+              </Popover>
+            );
+          })}
+          {readsSavedFill && savedFill.status !== "ready" ? (
+            <div className="grid grid-cols-[minmax(0,1fr)_var(--control-height-3)_var(--control-height-3)] items-center gap-1">
+              <div className="col-span-3 min-w-0">
+                {savedFill.status === "pending" ? (
+                  <Skeleton className="w-full" />
+                ) : (
+                  <Text as="p" role="alert" color="gray">
+                    {t("common.genericError")}
+                  </Text>
+                )}
+              </div>
+            </div>
+          ) : null}
+          {fillShader && onRemoveShaderFill ? (
+            <div className="grid grid-cols-[minmax(0,1fr)_var(--control-height-3)_var(--control-height-3)] items-center gap-1">
+              <div className="col-span-2 min-w-0">
+                <Input
+                  readOnly
+                  aria-label={fillShader.name}
+                  value={fillShader.name}
+                >
+                  <InputSlot>
+                    <IconWaveSine />
+                  </InputSlot>
+                </Input>
+              </div>
+              <SectionIconButton
+                label={t("editPanel.labels.removeLayer")}
+                onClick={onRemoveShaderFill}
+              >
+                <MinusIcon />
+              </SectionIconButton>
+            </div>
+          ) : null}
           {hasBaseFill ? (
-            <InspectorPaintRow>
-              <InspectorGridCell span={20}>
+            <div className="grid grid-cols-[minmax(0,1fr)_var(--control-height-3)_var(--control-height-3)] items-center gap-1 relative">
+              <div className="col-span-1 min-w-0">
                 <ColorInput
                   label=""
                   value={fillValue}
@@ -715,6 +930,7 @@ export function FillProperties({
                       : undefined
                   }
                   {...baseFillLayerProps}
+                  allowDesignHistoryHotkeys={allowDesignHistoryHotkeys}
                   open={openFillPickerKey === `${fillStashKey}:base`}
                   onOpenChange={(open) =>
                     setFillPickerOpen(`${fillStashKey}:base`, open)
@@ -750,9 +966,10 @@ export function FillProperties({
                               index: backgroundLayers.length,
                               previousLayerCount: backgroundLayers.length,
                             };
-                            setOpenFillPickerKey(
-                              `${fillStashKey}:${convertedLayerKey}`,
-                            );
+                            pickerHandoffRef.current = {
+                              from: `${fillStashKey}:base`,
+                              to: `${fillStashKey}:${convertedLayerKey}`,
+                            };
                             commitStylePatch(
                               patch,
                               onStyleChange,
@@ -770,12 +987,13 @@ export function FillProperties({
                   }
                   supportedPaintTypes={
                     isVectorFillElement
-                      ? ["solid", "linear", "radial"]
+                      ? isNativeVectorFillElement
+                        ? ["solid", "linear", "radial", "shader"]
+                        : ["solid", "linear", "radial"]
                       : isTextFillElement
                         ? TEXT_BASE_PAINT_TYPES
                         : undefined
                   }
-                  documentColors={documentColors}
                   contrast={textContrast}
                   bindTokens={!isVectorFillElement}
                   boundToken={parseVarReference(authoredFillValue ?? "")?.name}
@@ -786,64 +1004,49 @@ export function FillProperties({
                       element.tagName,
                     fillProperty,
                   ].join(":")}
-                  glslShaderContext={
-                    isVectorFillElement || isTextFillElement
+                  shaderContext={
+                    isTextFillElement || nativeFillInstances.length > 0
                       ? undefined
-                      : glslShaderContext
+                      : shaderContext
                   }
-                  fillShader={fillShader}
                   authoredValue={
                     authoredFillValue ? storedPaint.stops[0]!.color : undefined
                   }
                 />
-              </InspectorGridCell>
-              <InspectorGridCell span={4} className="flex justify-center">
-                <SectionIconButton
-                  label={
-                    isHidden
-                      ? t("editPanel.labels.showLayer")
-                      : t("editPanel.labels.hideLayer")
-                  }
-                  onClick={handleFillVisibilityToggle}
-                  activateOnPointerDown
-                >
-                  {isHidden ? (
-                    <IconEyeOff className="size-3.5" />
-                  ) : (
-                    <IconEye className="size-3.5" />
-                  )}
-                </SectionIconButton>
-              </InspectorGridCell>
-              <InspectorGridCell span={4} className="flex justify-center">
-                <SectionIconButton
-                  label={t("editPanel.labels.removeLayer")}
-                  onClick={() => {
-                    if (fillShader && onRemoveShaderFill) {
-                      onRemoveShaderFill();
-                      return;
-                    }
-                    commitStylePatch(
-                      removeBaseFillPatch(fillProperty),
-                      onStyleChange,
-                      onStylesChange,
-                    );
-                  }}
-                >
-                  <IconMinus className="size-3.5" />
-                </SectionIconButton>
-              </InspectorGridCell>
+              </div>
+              <SectionIconButton
+                label={
+                  isHidden
+                    ? t("editPanel.labels.showLayer")
+                    : t("editPanel.labels.hideLayer")
+                }
+                onClick={handleFillVisibilityToggle}
+                activateOnPointerDown
+              >
+                {isHidden ? <EyeClosedIcon /> : <EyeOpenIcon />}
+              </SectionIconButton>
+              <SectionIconButton
+                label={t("editPanel.labels.removeLayer")}
+                onClick={() => {
+                  commitStylePatch(
+                    removeBaseFillPatch(fillProperty, element.inlineStyles),
+                    onStyleChange,
+                    onStylesChange,
+                  );
+                }}
+              >
+                <MinusIcon />
+              </SectionIconButton>
               {!isVectorFillElement && !isTextFillElement ? (
-                <InspectorGridCell span={1} className="flex justify-center">
+                <div className="absolute inset-y-0 end-14 z-10 flex w-2 items-center justify-center">
                   <FieldTrailer
                     element={element}
-                    motionCssProperty="background-color"
-                    motionKeyframeContext={motionKeyframeContext}
+                    overrideProperty="background-color"
                     breakpointOverrideContext={breakpointOverrideContext}
-                    hoverRevealClassName="opacity-0 group-hover:opacity-100"
                   />
-                </InspectorGridCell>
+                </div>
               ) : null}
-            </InspectorPaintRow>
+            </div>
           ) : null}
           {!isVectorFillElement
             ? backgroundLayers.map((layer, index) => {
@@ -1016,12 +1219,14 @@ export function FillProperties({
                 };
 
                 return (
-                  <InspectorPaintRow
+                  <div
                     key={layerKey}
+                    data-fill-layer-row=""
+                    className="grid grid-cols-[minmax(0,1fr)_var(--control-height-3)_var(--control-height-3)] items-center gap-1 group relative"
                     draggable
                     {...fillDrag.getRowProps(index)}
                   >
-                    <InspectorGridCell span={1}>
+                    <div className="absolute inset-y-0 -start-4 flex w-4 items-center">
                       <RowDragHandle
                         label={t("editPanel.labels.reorderLayer")}
                         dropIndicator={
@@ -1034,11 +1239,8 @@ export function FillProperties({
                         }
                         {...fillDrag.getHandleProps(index)}
                       />
-                    </InspectorGridCell>
-                    <InspectorGridCell
-                      span={20}
-                      className="flex items-center gap-1"
-                    >
+                    </div>
+                    <div className="flex min-w-0 items-center gap-1">
                       {/* Single Popover, owned by DesignColorPicker itself
                           (via the `trigger` prop) — this row previously
                           wrapped DesignColorPicker in a *second*,
@@ -1067,44 +1269,73 @@ export function FillProperties({
                             );
                           }
                         }}
-                        trigger={
-                          <button
-                            type="button"
-                            title={
-                              layerReading.kind === "wide"
-                                ? (solidFillColor ?? undefined)
-                                : undefined
-                            }
-                            className="flex h-6 w-full min-w-0 items-center gap-1.5 rounded-md border border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] px-1.5 text-left !text-[11px] hover:bg-[var(--design-editor-panel-raised-bg)]"
-                          >
-                            <FillFieldFace
-                              reading={layerReading}
-                              swatch={
-                                <FillFieldSwatch
-                                  style={swatchStyle(
-                                    layerTokenResolution?.kind === "color"
-                                      ? layerTokenResolution.css
-                                      : layer,
-                                  )}
-                                  unresolved={
-                                    layerTokenVar !== undefined &&
-                                    layerTokenResolution?.kind !== "color"
-                                  }
-                                />
+                        face={{
+                          reading: layerReading,
+                          title:
+                            layerReading.kind === "wide"
+                              ? (solidFillColor ?? undefined)
+                              : undefined,
+                          swatch: (
+                            <ColorSwatch
+                              size="sm"
+                              aria-hidden
+                              {...colorSwatchPaintFor(
+                                layerTokenResolution?.kind === "color"
+                                  ? layerTokenResolution.css
+                                  : layer,
+                              )}
+                              unresolved={
+                                layerTokenVar !== undefined &&
+                                layerTokenResolution?.kind !== "color"
                               }
-                              // A gradient's opacity is the field beside the
-                              // row, which leaves no room for the chevron.
-                              chevron={!gradient && showsChevron(layerReading)}
-                              opacity={
-                                gradient ||
-                                !showsOpacity(layerReading, layerOpacity)
-                                  ? null
-                                  : layerOpacity
-                              }
-                              mixedLabel=""
                             />
-                          </button>
-                        }
+                          ),
+                          opacity: showsOpacity(layerReading, layerOpacity)
+                            ? layerOpacity
+                            : null,
+                          ...((gradient ||
+                            (solidFillColor && !layerTokenVar)) && {
+                            onOpacityEdit: (edit) => {
+                              if (edit.phase === "cancel") {
+                                const base =
+                                  opacityPreviewBaseRef.current.get(pickerKey);
+                                opacityPreviewBaseRef.current.delete(pickerKey);
+                                if (base !== undefined) {
+                                  replaceLayer(base, { phase: "cancel" });
+                                }
+                                return;
+                              }
+                              if (
+                                !opacityPreviewBaseRef.current.has(pickerKey)
+                              ) {
+                                opacityPreviewBaseRef.current.set(
+                                  pickerKey,
+                                  layer,
+                                );
+                              }
+                              if (edit.phase === "commit") {
+                                opacityPreviewBaseRef.current.delete(pickerKey);
+                              }
+                              const next = Math.round(edit.value);
+                              const nextLayer = gradient
+                                ? buildGradientLayer(
+                                    gradient.type,
+                                    gradient.stops,
+                                    gradient.prefix,
+                                    next,
+                                  )
+                                : buildSolidFillLayer(
+                                    withCssColorOpacity(
+                                      solidFillColor ?? "",
+                                      next,
+                                    ) ??
+                                      solidFillColor ??
+                                      "",
+                                  );
+                              replaceLayer(nextLayer, { phase: edit.phase });
+                            },
+                          }),
+                        }}
                         className="min-w-0 flex-1"
                         tokens={tokenSource?.tokens}
                         onRequestTokens={tokenSource?.request}
@@ -1219,7 +1450,9 @@ export function FillProperties({
                             ? TEXT_GRADIENT_PAINT_TYPES
                             : EXISTING_LAYER_PAINT_TYPES
                         }
-                        glslShaderContext={layerShaderContext}
+                        shaderContext={
+                          isTextFillElement ? undefined : shaderContext
+                        }
                         backgroundImage={layer}
                         backgroundSize={backgroundSizeLayers[index]}
                         backgroundRepeat={backgroundRepeatLayers[index]}
@@ -1252,57 +1485,25 @@ export function FillProperties({
                         ]}
                         selectedFillId={`layer-${index}`}
                       />
-                      {gradient && (
-                        <div className="w-12 shrink-0">
-                          <ScrubInput
-                            label={t("editPanel.labels.opacity")}
-                            labelClassName="hidden"
-                            inputClassName="px-1"
-                            value={opacity}
-                            min={0}
-                            max={100}
-                            unit="%"
-                            onChange={(next, meta) =>
-                              replaceLayer(
-                                buildGradientLayer(
-                                  gradient.type,
-                                  gradient.stops,
-                                  gradient.prefix,
-                                  next,
-                                ),
-                                meta,
-                              )
-                            }
-                          />
-                        </div>
-                      )}
-                    </InspectorGridCell>
-                    <InspectorGridCell span={4} className="flex justify-center">
-                      <SectionIconButton
-                        label={
-                          hidden
-                            ? t("editPanel.labels.showLayer")
-                            : t("editPanel.labels.hideLayer")
-                        }
-                        onClick={() => setLayerHidden(!hidden)}
-                        activateOnPointerDown
-                      >
-                        {hidden ? (
-                          <IconEyeOff className="size-3.5" />
-                        ) : (
-                          <IconEye className="size-3.5" />
-                        )}
-                      </SectionIconButton>
-                    </InspectorGridCell>
-                    <InspectorGridCell span={4} className="flex justify-center">
-                      <SectionIconButton
-                        label={t("editPanel.labels.removeLayer")}
-                        onClick={() => removeLayer()}
-                      >
-                        <IconMinus className="size-3.5" />
-                      </SectionIconButton>
-                    </InspectorGridCell>
-                  </InspectorPaintRow>
+                    </div>
+                    <SectionIconButton
+                      label={
+                        hidden
+                          ? t("editPanel.labels.showLayer")
+                          : t("editPanel.labels.hideLayer")
+                      }
+                      onClick={() => setLayerHidden(!hidden)}
+                      activateOnPointerDown
+                    >
+                      {hidden ? <EyeClosedIcon /> : <EyeOpenIcon />}
+                    </SectionIconButton>
+                    <SectionIconButton
+                      label={t("editPanel.labels.removeLayer")}
+                      onClick={() => removeLayer()}
+                    >
+                      <MinusIcon />
+                    </SectionIconButton>
+                  </div>
                 );
               })
             : null}

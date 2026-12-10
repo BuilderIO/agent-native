@@ -1,5 +1,285 @@
 # @agent-native/otel
 
+## 0.1.56
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.55
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.54
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.53
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.52
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.51
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.50
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.49
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.48
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.47
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- d70dc40: Switch workspace and `agent-native typecheck` CLI typechecking to native `tsgo` when available, falling back to `tsc`.
+- 52757ad: Upgrade Vitest and `@vitest/*` packages to `5.1.2` and align workspace packages onto the pnpm catalog.
+
+## 0.1.46
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.45
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.44
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.43
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.42
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.41
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.40
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.39
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.38
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.37
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.36
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.35
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.34
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.33
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.32
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.31
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.30
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.29
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.28
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.27
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.26
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 2e8f454: Compile with `noImplicitOverride` and `noFallthroughCasesInSwitch`, and, where the code already passes them, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`. Optional fields that legitimately hold `undefined` are now typed `T | undefined`. No runtime behavior changes.
+
+## 0.1.25
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.24
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.23
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.22
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.21
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.20
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.19
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.18
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.17
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.16
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.15
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.14
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.13
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.12
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.1.11
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- 0cfbd4d: Include the MIT license text in the published package.
+
 ## 0.1.10
 
 ### Patch Changes

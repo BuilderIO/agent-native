@@ -5,11 +5,19 @@ import { QueryClient, QueryObserver } from "@tanstack/react-query";
 import { describe, expect, it, vi } from "vitest";
 import * as Y from "yjs";
 
+import type { CommentThread } from "@/hooks/use-comments";
+import type { DocumentUpdateResult } from "@/hooks/use-documents";
+import { documentQueryKey } from "@/lib/document-query";
+import {
+  documentReadFailure,
+  trackDocumentReadFailures,
+} from "@/lib/document-read-failures";
 import { cn } from "@/lib/utils";
 
 import {
   DOCUMENT_EDITOR_PAGE_TITLE_SIZE_CLASS_NAME,
   DOCUMENT_EDITOR_TITLE_CLASS_NAME,
+  documentEditorBodyClassName,
 } from "./document-editor-layout";
 import {
   adoptOwnConfirmedBases,
@@ -24,11 +32,15 @@ import {
   observeAcceptedCanonicalSettlement,
   documentEditorReservesInlineReviewSpace,
   documentEditorReviewReadsSettled,
+  documentEditorHasFreshAiResolution,
   documentEditorShowsInlineComments,
-  documentEditorShowsUtilityPanelSheet,
-  utilityPanelRegionShouldReceiveFocus,
+  documentPagePanelTab,
+  infoPropertyCommentStart,
+  pendingCommentHeld,
   dismissDocumentCommentFocus,
   documentEditorLoadState,
+  collabDocHasText,
+  commentCardBoundaryRect,
   documentTitleWidthChanged,
   documentEditorTitleRegionClassName,
   enqueueDocumentSave,
@@ -39,6 +51,7 @@ import {
   lifecycleKeepaliveDisposition,
   loadedUpdatedAtForSave,
   metadataUpdatesWithPendingTitle,
+  namedViewLinkMatchesPage,
   type OwnContentSaveLineage,
   ownConfirmedContentBase,
   pendingCommentTargetMatches,
@@ -55,17 +68,23 @@ import {
   titleRenamedByAnotherWriter,
   suggestionPresentations,
   suggestionDecisionPreviewContent,
+  suggestionToDecideAfterSave,
   sameSuggestionAnchorIds,
+  previewDraftSuggestions,
   singleSuggestionDecisionLockAfterMismatch,
   suggestionAmendmentTargetIsResolved,
   suggestionAmendmentResolutionConflicts,
   refreshUnchangedTitleSaveWatermark,
   resizeDocumentTitleTextarea,
   retainThenAdoptDisplacedWinner,
+  shouldAdoptServerTitle,
   shouldAttestUnchangedEditorSave,
   shouldSubmitDocumentContent,
   subscribeToAuthoritativeQuerySuccess,
   titleMatchConfirmsSave,
+  failedSaveRestoresSavedTitle,
+  createTitleMarkCarriers,
+  unansweredTitleAfterSave,
   updateAdditionalBlockContents,
   updateDocumentLoadFailureState,
   utilityPanelAfterCommentFocusDismissal,
@@ -77,6 +96,7 @@ import {
   firstSelectableBreadcrumbMenuItemId,
 } from "./DocumentToolbar";
 import { runPageSaveIfSessionActive } from "./pageSession";
+import { suggestionOperationKey } from "./suggestions/draft-session";
 import {
   markdownSuggestionOperation,
   markdownSuggestionOperations,
@@ -171,16 +191,7 @@ describe("document editor layout", () => {
     }
   });
 
-  it("keeps an open comment when its portalled menus are clicked", () => {
-    const source = readFileSync("app/components/editor/DocumentEditor.tsx", {
-      encoding: "utf8",
-    });
-    // The @ menu, emoji picker, and model menu render in portals; React still
-    // bubbles their clicks through the page's dismissal handler.
-    expect(source).toContain(
-      "if (target && !event.currentTarget.contains(target)) return;",
-    );
-  });
+  // oracle-change: replaced by DocumentEditor.page-ui.test.tsx "keeps an open comment while its portalled menus are used", which clicks a portalled menu of an open comment.
 
   it("attests an identified revert even when its snapshot matches the saved page", () => {
     const base = {
@@ -188,6 +199,7 @@ describe("document editor layout", () => {
       contentChanged: false,
       editorSessionId: "editor-session",
       editGeneration: 4,
+      confirmedEditGeneration: 0,
       isLinkedLocalSource: false,
       isLocalFile: false,
     };
@@ -196,6 +208,15 @@ describe("document editor layout", () => {
     expect(
       shouldAttestUnchangedEditorSave({ ...base, editorSessionId: undefined }),
     ).toBe(false);
+    expect(
+      shouldAttestUnchangedEditorSave({ ...base, editGeneration: 0 }),
+    ).toBe(false);
+    expect(
+      shouldAttestUnchangedEditorSave({ ...base, confirmedEditGeneration: 4 }),
+    ).toBe(false);
+    expect(
+      shouldAttestUnchangedEditorSave({ ...base, confirmedEditGeneration: 3 }),
+    ).toBe(true);
     expect(
       shouldAttestUnchangedEditorSave({ ...base, contentChanged: true }),
     ).toBe(false);
@@ -299,26 +320,6 @@ describe("document editor layout", () => {
     expect(title).toContain("md:pb-0.5");
   });
 
-  it("keeps inline comments outside the independent reading column", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    expect(source).not.toContain('"mx-auto max-w-5xl"');
-    expect(source).toContain('showDesktopInfoPanel ? "flex-1" : "w-full"');
-    expect(source).toContain('className="absolute right-0 top-0 w-80"');
-    expect(source).toContain(
-      'const hasUtilityRailSpace = commentSurfaces.list === "rail";',
-    );
-    expect(source).toContain(
-      'const hasInlineCommentSpace = commentSurfaces.margin === "lane";',
-    );
-    expect(source).toContain('reserveInlineReviewSpace && "pr-80"');
-    expect(source).toContain(
-      "observeCommentLane(container, lane, setCommentLaneOffset)",
-    );
-  });
-
   it("projects decisions immediately without changing canonical rejection content", () => {
     const suggestion = {
       operations: [
@@ -399,6 +400,10 @@ describe("document editor layout", () => {
       id: "unrelated",
       operations: [{ ordinal: 1, kind: "insert_text", after: "W" }],
     } as never;
+    const sessionNeighbor = {
+      id: "session-neighbor",
+      operations: [{ ordinal: 2, kind: "insert_text", after: "X" }],
+    } as never;
     const saved = [optimistic, unrelated];
 
     expect(
@@ -417,6 +422,65 @@ describe("document editor layout", () => {
         new Set(["optimistic"]),
       ),
     ).toEqual(saved);
+    expect(
+      visibleSavedSuggestionsDuringDraftMaterialization(
+        [optimistic, sessionNeighbor],
+        [draft],
+        true,
+        new Set(["optimistic", "session-neighbor"]),
+      ),
+    ).toEqual([sessionNeighbor]);
+  });
+
+  it("decides the saved copy a Suggesting-mode save leaves", () => {
+    const typed = markdownSuggestionOperation(
+      "One.\n\nTwo.",
+      "One typed.\n\nTwo.",
+    );
+    if (!typed) throw new Error("expected a typed operation");
+    const created = { id: "created", revision: 1, operations: [typed] };
+    const amended = { id: "amended", revision: 2, operations: [] };
+    const persisted = new Map([
+      [suggestionOperationKey(typed), created],
+      ["amended-operation", amended],
+    ]) as never;
+    const unrelated = { id: "unrelated", revision: 4 } as never;
+
+    expect(
+      suggestionToDecideAfterSave(
+        persisted,
+        { durability: "draft", id: "draft", operations: [typed] } as never,
+        null,
+      ),
+    ).toBe(created);
+    expect(
+      suggestionToDecideAfterSave(
+        persisted,
+        { id: "amended", revision: 1, operations: [] } as never,
+        null,
+      ),
+    ).toBe(amended);
+    expect(suggestionToDecideAfterSave(persisted, unrelated, null)).toBe(
+      unrelated,
+    );
+    const editing = { id: "amended", revision: 1, operations: [] } as never;
+    const recorded = { id: "amended", revision: 2, baseRevision: "page-2" };
+    expect(
+      suggestionToDecideAfterSave(
+        new Map([["edited-operation", amended]]) as never,
+        editing,
+        recorded,
+      ),
+    ).toBe(amended);
+    // An earlier save already amended it, so this save had nothing to send.
+    expect(
+      suggestionToDecideAfterSave(new Map(), editing, recorded),
+    ).toMatchObject({ id: "amended", revision: 2, baseRevision: "page-2" });
+    // Another tab amended it since, so the card's copy is newer.
+    const refreshed = { id: "amended", revision: 3, operations: [] } as never;
+    expect(suggestionToDecideAfterSave(new Map(), refreshed, recorded)).toBe(
+      refreshed,
+    );
   });
 
   it("keeps review geometry stable after the final inline decision", () => {
@@ -511,40 +575,19 @@ describe("document editor layout", () => {
     expect(sameSuggestionAnchorIds(null, [])).toBe(false);
   });
 
-  it("does not feed suggestion anchor decoration transactions back into the parent", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    const handler = source.slice(
-      source.indexOf("const handleSuggestionAnchorsChange"),
-      source.indexOf("const [selectedSuggestionId"),
-    );
-    const visualEditor = readFileSync(
-      new URL("./VisualEditor.tsx", import.meta.url),
-      "utf8",
-    );
-
-    expect(handler).toContain("sameSuggestionAnchorIds(current, next)");
-    expect(visualEditor).toContain(
-      "applySuggestionsRef.current?.(!suggestingRef.current)",
-    );
+  it("keeps one list for a draft it can't map, so the highlights don't redraw every render", () => {
+    const unmapped = () =>
+      previewDraftSuggestions({
+        status: "unsupported-formatting",
+        content: "Draft",
+      });
+    expect(unmapped()).toEqual([]);
+    expect(unmapped()).toBe(unmapped());
   });
 
-  it("keeps suggestion history notifications out of the parent render loop", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    const handler = source.slice(
-      source.indexOf("const editorHistoryStateRef"),
-      source.indexOf("const handleHistoryControllerChange"),
-    );
+  // oracle-change: replaced by DocumentEditor.page-ui.test.tsx "renders the page again only when the placed suggestions change" and VisualEditor.comment-highlights.test.tsx "reports placed suggestions after typing only outside Suggesting", which run the anchor reports.
 
-    expect(handler).toContain("editorHistoryStateRef.current = next");
-    expect(handler).toContain("if (isSuggesting) return");
-    expect(handler).toContain("setEditorHistoryState(next)");
-  });
+  // oracle-change: replaced by DocumentEditor.page-ui.test.tsx "shows the editor's history, and leaves Suggesting's to the editor", which counts the page's renders.
   it("blocks a changed pending selection without dropping its recovery position", () => {
     expect(
       pendingCommentTargetMatches(
@@ -572,19 +615,7 @@ describe("document editor layout", () => {
       placement: "below",
     });
   });
-  it("re-validates the pending comment target on selection changes only", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    ).replace(/\r\n/g, "\n");
-    expect(
-      source.match(/setPendingCommentTargetValid\(false\);\n    update\(\);/g),
-    ).toHaveLength(1);
-    expect(source).toContain(
-      "}, [pendingCommentTargetId, pendingCommentQuotedText]);",
-    );
-    expect(source).not.toContain("  }, [pendingComment]);");
-  });
+  // oracle-change: replaced by DocumentEditor.page-ui.test.tsx "checks the page still marks it whenever the comment moves, not as it's written", which starts and types a comment.
   it("keeps an unchanged anchored comment position out of state", () => {
     const position = {
       left: 16,
@@ -609,156 +640,21 @@ describe("document editor layout", () => {
       }),
     ).toBe(false);
   });
-  it("hides suggestion decorations with comments without losing resolved anchor metadata", () => {
-    const source = readFileSync(
-      new URL("./VisualEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    const start = source.indexOf("const specs = suggestions");
-    const effect = source.slice(
-      start,
-      source.indexOf("const position = resolveAnchorPoint", start),
-    );
-    expect(effect).toContain("new Set(specs.map((spec) => spec.suggestionId))");
-    expect(effect).toMatch(
-      /const visibleSpecs = showCommentIndicators\s+\? specs\s+: specs\.filter\(\(spec\) => spec\.settling\)/,
-    );
-    expect(effect).toContain("specs: visibleSpecs");
-    expect(effect).toMatch(
-      /suggestionsSignature,\r?\n\s+showCommentIndicators,/,
-    );
-  });
+  // oracle-change: replaced by VisualEditor.comment-highlights.test.tsx "hides a suggestion with comment indicators and still reports it placed", which renders the real editor.
+  // oracle-change: the source half is now "locks the title, icon and embedded blocks while Suggesting" in DocumentEditor.recovery-save-state.test.tsx. The title paste check repeats handleTitleChange's own guard, so removing it alone changes nothing a user sees.
   it("blocks every document metadata mutation while suggesting", () => {
     expect(documentCanonicalMutationsEnabled(true, false)).toBe(true);
     expect(documentCanonicalMutationsEnabled(false, false)).toBe(false);
     expect(documentCanonicalMutationsEnabled(true, true)).toBe(false);
-
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    const titlePasteHandler = source.slice(
-      source.indexOf("const handleTitlePaste"),
-      source.indexOf("// Auto-focus title"),
-    );
-    expect(titlePasteHandler).toContain(
-      "documentCanonicalMutationsEnabled(editorCanEdit, isSuggesting)",
-    );
-    const iconPickerStart = source.indexOf("<EmojiPicker");
-    expect(source.slice(iconPickerStart - 250, iconPickerStart)).toContain(
-      "documentCanonicalMutationsEnabled(",
-    );
-    const iconPicker = source.slice(
-      iconPickerStart,
-      source.indexOf(") : document.icon"),
-    );
-    expect(
-      iconPicker.match(
-        /documentCanonicalMutationsEnabled\(\s*editorCanEdit,\s*isSuggesting,\s*\)/g,
-      ),
-    ).toHaveLength(1);
-    expect(source).toContain(
-      "canEdit: documentCanonicalMutationsEnabled(canEdit, isSuggesting)",
-    );
   });
 
-  // editor-isolation.mounted.test.tsx mounts the editor with this wiring.
-  it("keeps the canonical reconcile path away from the Suggesting draft", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    expect(source).toMatch(
-      /contentRevision=\{\s*isLocalFileDocument \|\|\s*showLocalCreationDraft \|\|\s*!suggestionEditorIsolation\.reconcileCanonical\s*\?\s*null\s*:/,
-    );
-    expect(source).toMatch(
-      /isSuggesting\s*\?\s*suggestionDraft\s*:\s*showLocalCreationDraft\s*\?\s*localContent\s*:\s*document\.content/,
-    );
-    expect(source).toMatch(
-      /onBaseAwareReconcile=\{\s*suggestionEditorIsolation\.reconcileCanonical\s*\?\s*handleBaseAwareReconcile\s*:\s*undefined\s*\}/,
-    );
-    expect(source).toMatch(
-      /onRemoteSnapshotChange=\{\s*suggestionEditorIsolation\.reconcileCanonical\s*\?\s*handleRemoteSnapshotChange\s*:\s*undefined\s*\}/,
-    );
-    expect(source).toMatch(
-      /contentUpdatedAt=\{[^}]*:\s*suggestionEditorIsolation\.contentUpdatedAt\s*\}/,
-    );
-    expect(source).toMatch(
-      /visualEditorInstanceKey\(\{\s*documentId,\s*documentUpdatedAt:\s*suggestionEditorIsolation\.contentUpdatedAt,/,
-    );
-    expect(source).not.toMatch(/documentUpdatedAt:\s*document\.updatedAt/);
-  });
+  // oracle-change: replaced by "keeps the Suggesting draft out of the Page's own reconcile" in DocumentEditor.recovery-save-state.test.tsx.
 
-  // After unmount no timer can run a follow-up save, so a final flush that
-  // finds a save in flight must wait for it and then save the newer draft.
-  it("saves the newer draft after an in-flight save when no timer can follow", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    expect(source).toMatch(
-      /if \(\s*autosave &&\s*queueSuggestionAutosave\([^)]*\)\s*\)\s*return null;\s*await inFlight;/,
-    );
-  });
+  // oracle-change: replaced by "saves words typed during an autosave when Suggesting ends before it answers" in DocumentEditor.recovery-save-state.test.tsx.
 
-  // A commenter cannot reject, so before withdrawal an author who edited their
-  // suggestion back to the Page could not leave Suggesting at all.
-  it("withdraws an edited suggestion reverted to the Page when Suggesting ends", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    ).replace(/\r\n/g, "\n");
-    const persist = source.slice(
-      source.indexOf("const persistSuggestionDraft"),
-      source.indexOf("const flushSuggestionDraft = "),
-    );
-    const amendmentGate =
-      "if (suggestionAmendmentConflict || amendmentTargetIsResolved) {";
-    const empty = persist.slice(
-      persist.indexOf("if (base.existingSuggestion) {"),
-      persist.indexOf(amendmentGate),
-    );
-    // A rejection this tab already saw must not keep a reverted suggestion
-    // from ending: only the amendment after the withdrawal waits on it.
-    expect(persist.indexOf(amendmentGate)).toBeGreaterThan(
-      persist.indexOf("const withdrawn = await saveUnlessSuggestionChanged("),
-    );
-    expect(persist.slice(0, persist.indexOf("try {"))).not.toContain(
-      "amendmentTargetIsResolved",
-    );
-    expect(empty).toMatch(
-      /if \(operations\.length === 0\) \{[\s\S]*?if \(keepMode\) \{[\s\S]*?return null;\s*\}\s*const withdrawn = await saveUnlessSuggestionChanged\(\s*existing,/,
-    );
-    expect(empty).toMatch(
-      /decision: "withdrawn",[\s\S]*?observedBase: existing\.baseRevision,\s*observedRevision: existing\.revision,/,
-    );
-    expect(empty).toMatch(
-      /withdrawn\.status === "changed"\) \{\s*setSuggestionAmendmentConflict\(true\);\s*return null;/,
-    );
-    expect(empty).toContain(
-      "return saved(new Map<string, ResourceSuggestion>());",
-    );
-    expect(persist).not.toMatch(
-      /base\.existingSuggestion && draft === base\.baseContent/,
-    );
-  });
+  // oracle-change: replaced by the two "withdraws a reopened suggestion typed back to the Page" tests in DocumentEditor.recovery-save-state.test.tsx.
 
-  it("keys every suggestion amendment by the revision it observed", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    const persist = source.slice(
-      source.indexOf("const persistSuggestionDraft"),
-      source.indexOf("const flushSuggestionDraft = "),
-    );
-    expect(
-      persist.match(
-        /idempotencyKey(?:: | = )suggestionAmendmentIdempotencyKey\(/g,
-      ),
-    ).toHaveLength(2);
-    expect(persist).not.toContain("suggestionAmendmentKeysRef.current.get(");
-  });
+  // oracle-change: replaced by "gives an amendment typed back to earlier words a new idempotency key" in DocumentEditor.recovery-save-state.test.tsx.
 
   it("recognizes resolved amendment targets and action conflicts", () => {
     expect(
@@ -779,28 +675,7 @@ describe("document editor layout", () => {
       ),
     ).toBe(true);
     expect(isSuggestionConflictActionError(new Error("network"))).toBe(false);
-
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    ).replace(/\r\n/g, "\n");
-    const persist = source.slice(
-      source.indexOf("const persistSuggestionDraft"),
-      source.indexOf("const flushSuggestionDraft = "),
-    );
-    const unchangedAmendment = persist.indexOf("draft === base.initialContent");
-    expect(unchangedAmendment).toBeGreaterThan(-1);
-    expect(unchangedAmendment).toBeLessThan(
-      persist.search(
-        /suggestionAmendmentConflict \|\|\s*amendmentTargetIsResolved/,
-      ),
-    );
-    expect(source).toMatch(
-      /suggestionDraftConflicted =\s*suggestionAmendmentConflict &&\s*\(amendmentDraftIsDirty \|\| !suggestionBaseRef\.current\?\.existingSuggestion\)/,
-    );
-    expect(source).toMatch(
-      /suggestionDraftSaveFailed \|\|\s*suggestionDraftConflicted\) \? \(/,
-    );
+    // oracle-change: the source checks became "leaves an unchanged reopened suggestion another tab accepted without amending it" and "drops the amendment alert once the reopened suggestion is typed back to what was saved" in DocumentEditor.recovery-save-state.test.tsx.
   });
 
   it.each(["accepted", "rejected"] as const)(
@@ -1061,6 +936,46 @@ describe("document editor layout", () => {
       presented.slice(1).map((part) => part.settlementReadbackContent),
     ).toEqual([readback, readback]);
   });
+  it("draws a draft that mostly rewrites a paragraph as it draws once saved", () => {
+    const before =
+      "It turns out that a lot of people in town had the same problem, and the response was much bigger than expected.";
+    const after =
+      "Plenty of neighbors had the same problem, and the shelf grew.";
+    const operation = markdownSuggestionOperation(before, after);
+    if (!operation) throw new Error("no operation");
+    const from = operation.anchor.from;
+    const drawn = (
+      presentations: ReturnType<typeof suggestionPresentations> | null,
+    ) =>
+      presentations?.map(({ beforeText, afterText }) => [
+        beforeText,
+        afterText,
+      ]);
+    const draft = preciseDraftSuggestionPresentations(
+      {
+        id: "editing",
+        operations: [operation],
+        anchor: {
+          from,
+          to: from + operation.after.changedText.length,
+          prefix: "",
+          suffix: "",
+        },
+      } as never,
+      after,
+    );
+    const saved = suggestionPresentations(
+      { id: "saved", status: "pending", operations: [operation] },
+      before,
+    );
+    expect(drawn(draft)).toEqual([
+      [
+        "It turns out that a lot of people in town had the same problem, and the response was much bigger than expected",
+        "Plenty of neighbors had the same problem, and the shelf grew",
+      ],
+    ]);
+    expect(drawn(draft)).toEqual(drawn(saved));
+  });
   it("maps multi-hunk draft previews through the parent anchor into the current draft", () => {
     const before =
       "Old red lanterns shine through the western pines. Nearby insects glow softly.";
@@ -1143,49 +1058,9 @@ describe("document editor layout", () => {
       to: deletion!.anchor.to,
     });
   });
-  it("lets nested menus consume Escape before dismissing comment focus", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    expect(source).toContain(
-      'if (event.key !== "Escape" || event.defaultPrevented) return;',
-    );
-  });
-  it("resizes titles when their available width changes without observing height feedback", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    expect(source).toContain(
-      "if (!documentTitleWidthChanged(previousWidth, nextWidth)) return;",
-    );
-    expect(source).toContain("observer?.observe(textarea)");
-  });
-  it("measures an untransformed comment lane without an offset feedback loop", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    expect(source).not.toContain("[commentLaneOffset, showInlineComments]");
-    expect(source).toContain(
-      "observeCommentLane(container, lane, setCommentLaneOffset)",
-    );
-    expect(source).toContain("[documentId, showInlineComments]");
-    const lane = source.slice(source.indexOf("ref={commentLaneRef}"));
-    expect(lane.slice(0, lane.indexOf(">"))).not.toContain("transform");
-    expect(lane.slice(lane.indexOf(">"))).toContain(
-      "translateX(${commentLaneOffset}px)",
-    );
-  });
-  it("keeps selected and hovered comment highlights distinct", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    expect(source).toContain("activeThreadId={selectedThreadId}");
-    expect(source).toContain("hoveredThreadId={hoveredThreadId}");
-  });
+  // oracle-change: the page's Escape moved into usePagePanelEscape; that a
+  // menu's Escape leaves comment focus alone is pressed in CommentsSidebar.escape.
+  // oracle-change: replaced by DocumentEditor.page-ui.test.tsx "moves its comments beside the text without measuring itself moved", which lays out the margin.
   it("opens an accept that can't be placed instead of treating it as accepted", () => {
     expect(
       isSuggestionStaleActionError(
@@ -1200,17 +1075,7 @@ describe("document editor layout", () => {
       ),
     ).toBe(false);
     expect(isSuggestionStaleActionError(new Error("network"))).toBe(false);
-    const source = readFileSync(
-      "app/components/editor/DocumentEditor.tsx",
-      "utf8",
-    );
-    expect(source).not.toContain('result.suggestion.status === "stale"');
-    expect(source).toMatch(
-      /isSuggestionStaleActionError\(error\)[\s\S]*?setUnplaceableSuggestionRevisions[\s\S]*?setCommentsBrowseOpen\(true\)[\s\S]*?toast\.error[\s\S]*?t\("editor\.suggestionUnplaceable"\)/,
-    );
-    expect(source).toMatch(
-      /decideSuggestionProposal\.mutateAsync[\s\S]*?catch \(error\)[\s\S]*?isSuggestionStaleActionError\(error\)[\s\S]*?t\("editor\.proposalUnplaceable"\)[\s\S]*?decideSuggestion\.mutateAsync/,
-    );
+    // oracle-change: the source checks became "opens Discussion on a saved edit/proposal whose accept can't be placed instead of treating it as accepted" in DocumentEditor.recovery-save-state.test.tsx.
   });
   it("dismisses mobile comment focus without closing Info", () => {
     expect(utilityPanelAfterCommentFocusDismissal("comments")).toBeNull();
@@ -1219,42 +1084,27 @@ describe("document editor layout", () => {
   });
 
   it.each([
-    [959, true, true],
-    [960, true, false],
-    [1040, true, false],
-    [1087, true, false],
-    [1088, true, false],
-    [959, false, true],
-    [960, false, true],
-    [1040, false, true],
-    [1087, false, true],
-    [1088, false, false],
+    [true, true, false],
+    [true, false, false],
+    [false, true, false],
+    [false, false, true],
   ] as const)(
-    "dismisses comment focus at width %i with history=%s without closing a desktop owner: closes=%s",
-    (width, commentsHistoryDrawerOpen, closesPanel) => {
+    "dismisses comment focus with history=%s and margin=%s without closing what still shows it: closes=%s",
+    (commentsHistoryDrawerOpen, hasInlineCommentSpace, closesPanel) => {
       const closeReply = vi.fn();
       const clearFocus = vi.fn();
       const closePanel = vi.fn();
       dismissDocumentCommentFocus({
         commentsHistoryDrawerOpen,
-        hasUtilityRailSpace: width >= 960,
-        hasInlineCommentSpace: width >= 1088,
+        hasInlineCommentSpace,
         closeReply,
         clearFocus,
         closePanel,
       });
       expect(closeReply).toHaveBeenCalledOnce();
       expect(clearFocus).toHaveBeenCalledOnce();
+      // oracle-change: the old utility panel layout became DocumentPagePanel, tested by its own suites.
       expect(closePanel).toHaveBeenCalledTimes(closesPanel ? 1 : 0);
-      expect(
-        documentEditorShowsUtilityPanelSheet({
-          utilityPanel: "comments",
-          commentsHistoryDrawerOpen,
-          hasUtilityRailSpace: width >= 960,
-          hasInlineCommentSpace: width >= 1088,
-          selectedSuggestionId: "saved-suggestion",
-        }),
-      ).toBe(closesPanel);
     },
   );
 
@@ -1262,9 +1112,7 @@ describe("document editor layout", () => {
     expect(
       documentEditorShowsInlineComments({
         showIndicators: true,
-        hasUtilityRailSpace: true,
-        commentsHistoryDrawerOpen: false,
-        utilityPanel: "comments",
+        hasInlineCommentSpace: true,
         hasOpenCommentThreads: false,
         hasSelectedCommentThread: true,
         hasPendingComment: false,
@@ -1272,107 +1120,181 @@ describe("document editor layout", () => {
     ).toBe(true);
   });
 
-  it("keeps history activation in browse mode instead of replacing the desktop list", () => {
+  it("keeps the margin for a thread AI just resolved, even the page's last", () => {
+    const resolved = {
+      threadId: "quoted",
+      resolved: true,
+      quotedText: "soft labels",
+    } as CommentThread;
+    const onPage = {
+      threadId: "page",
+      resolved: true,
+      quotedText: null,
+    } as CommentThread;
+    const fresh = new Map([
+      ["quoted", {}],
+      ["page", {}],
+    ]);
+    expect(documentEditorHasFreshAiResolution([resolved], null, fresh)).toBe(
+      true,
+    );
+    // Once its Resolved by AI mark fades, it no longer holds the margin.
     expect(
-      documentEditorShowsInlineComments({
-        showIndicators: true,
-        hasUtilityRailSpace: true,
-        commentsHistoryDrawerOpen: true,
-        utilityPanel: "comments",
-        hasOpenCommentThreads: true,
-        hasSelectedCommentThread: true,
-        hasPendingComment: false,
-      }),
+      documentEditorHasFreshAiResolution([resolved], null, new Map()),
+    ).toBe(false);
+    // A comment on the whole page lives in Discussion, not the margin.
+    expect(documentEditorHasFreshAiResolution([onPage], null, fresh)).toBe(
+      false,
+    );
+    expect(documentEditorHasFreshAiResolution(undefined, null, fresh)).toBe(
+      false,
+    );
+  });
+
+  it("holds the margin only for a thread AI just resolved in the open tab", () => {
+    const inNotes = {
+      threadId: "notes",
+      resolved: true,
+      quotedText: "soft labels",
+      field: { fieldId: "notes-field", fieldName: "Notes" },
+    } as CommentThread;
+    const inBody = {
+      threadId: "body",
+      resolved: true,
+      quotedText: "soft labels",
+    } as CommentThread;
+    const fresh = new Map([["body", {}]]);
+    const threads = [inNotes, inBody];
+    expect(documentEditorHasFreshAiResolution(threads, null, fresh)).toBe(true);
+    // In another tab its mark isn't on screen to fade, so it would hold an
+    // empty margin until the body's tab came back.
+    expect(
+      documentEditorHasFreshAiResolution(threads, "notes-field", fresh),
     ).toBe(false);
   });
 
-  it("keeps desktop comments history as the sole surface when deciding a draft selects its saved suggestion", () => {
-    const state = {
-      utilityPanel: "comments" as const,
-      commentsHistoryDrawerOpen: true,
-      hasUtilityRailSpace: true,
-      hasInlineCommentSpace: false,
+  it("does not clip a printed page at the root's screen height", () => {
+    const css = readFileSync("app/global.css", { encoding: "utf8" });
+    const printRoot = css.match(
+      /@media print[\s\S]*?\n  \[data-document-print-root\] \{([^}]*)\}/,
+    )?.[1];
+
+    expect(printRoot).toContain("overflow: visible !important");
+    expect(printRoot).toContain("height: auto !important");
+    expect(printRoot).toContain("inset: 0 0 auto !important");
+  });
+
+  describe("infoPropertyCommentStart", () => {
+    it("starts one with none started, or over an empty one elsewhere", () => {
+      expect(infoPropertyCommentStart(null, "a")).toBe("start");
+      expect(
+        infoPropertyCommentStart({ propertyId: "b", written: false }, "a"),
+      ).toBe("start");
+      expect(infoPropertyCommentStart({ written: false }, "a")).toBe("start");
+    });
+
+    it("opens one already started on the Property as it was", () => {
+      expect(
+        infoPropertyCommentStart({ propertyId: "a", written: true }, "a"),
+      ).toBe("reopen");
+      expect(
+        infoPropertyCommentStart({ propertyId: "a", written: false }, "a"),
+      ).toBe("reopen");
+    });
+
+    it("goes back to words under another Property or beside the Page's text", () => {
+      expect(
+        infoPropertyCommentStart({ propertyId: "b", written: true }, "a"),
+      ).toBe("returnToProperty");
+      expect(infoPropertyCommentStart({ written: true }, "a")).toBe(
+        "returnToPage",
+      );
+    });
+  });
+
+  describe("pendingCommentHeld", () => {
+    const properties = [{ definition: { id: "a" } }];
+
+    it("holds words under a Property on the Page, or beside its text", () => {
+      expect(
+        pendingCommentHeld({ propertyId: "a", written: true }, properties),
+      ).toBe(true);
+      expect(pendingCommentHeld({ written: true }, properties)).toBe(true);
+    });
+
+    it("lets go of one with no words, or whose Property was deleted", () => {
+      expect(
+        pendingCommentHeld({ propertyId: "a", written: false }, properties),
+      ).toBe(false);
+      expect(
+        pendingCommentHeld({ propertyId: "b", written: true }, properties),
+      ).toBe(false);
+    });
+
+    it("holds one while the Properties aren't read yet", () => {
+      expect(
+        pendingCommentHeld({ propertyId: "a", written: true }, undefined),
+      ).toBe(true);
+    });
+  });
+
+  describe("documentPagePanelTab", () => {
+    const closed = {
+      agentInPanel: false,
+      commentsHistoryDrawerOpen: false,
+      utilityPanel: null,
       selectedSuggestionId: null,
+      hasInlineCommentSpace: true,
     };
 
-    expect(documentEditorShowsUtilityPanelSheet(state)).toBe(false);
-    expect(
-      documentEditorShowsUtilityPanelSheet({
-        ...state,
-        selectedSuggestionId: "materialized-suggestion",
-      }),
-    ).toBe(false);
-  });
-
-  it("moves comments above a forced agent overlay", () => {
-    expect(
-      documentEditorShowsUtilityPanelSheet({
-        utilityPanel: "comments",
-        commentsHistoryDrawerOpen: true,
-        hasUtilityRailSpace: true,
-        hasInlineCommentSpace: false,
-        selectedSuggestionId: null,
-        agentPanelOverlay: true,
-      }),
-    ).toBe(true);
-  });
-
-  it("enters a utility region when the menu opener unmounts", () => {
-    expect(
-      utilityPanelRegionShouldReceiveFocus({
-        openerConnected: false,
-        focusOnBody: false,
-      }),
-    ).toBe(true);
-    expect(
-      utilityPanelRegionShouldReceiveFocus({
-        openerConnected: true,
-        focusOnBody: false,
-      }),
-    ).toBe(false);
-  });
-
-  it.each([
-    [940, true, null, true],
-    [940, true, "saved-suggestion", true],
-    [1040, true, "saved-suggestion", false],
-    [1120, true, "saved-suggestion", false],
-    [940, false, "saved-suggestion", true],
-    [1040, false, "saved-suggestion", true],
-    [1120, false, "saved-suggestion", false],
-    [1040, false, null, false],
-  ] as const)(
-    "chooses the comments Sheet at layout width %i with history=%s and selection=%s: %s",
-    (width, commentsHistoryDrawerOpen, selectedSuggestionId, expected) => {
+    it("leaves a comment in focus to the margin", () => {
       expect(
-        documentEditorShowsUtilityPanelSheet({
+        documentPagePanelTab({ ...closed, utilityPanel: "comments" }),
+      ).toBeNull();
+    });
+
+    it("opens for Discussion, Info and the agent, the agent first", () => {
+      expect(
+        documentPagePanelTab({
+          ...closed,
           utilityPanel: "comments",
-          commentsHistoryDrawerOpen,
-          hasUtilityRailSpace: width >= 960,
-          hasInlineCommentSpace: width >= 1088,
-          selectedSuggestionId,
+          commentsHistoryDrawerOpen: true,
         }),
-      ).toBe(expected);
-    },
-  );
-
-  it.each([
-    [940, true],
-    [1040, false],
-  ] as const)(
-    "preserves the Info Sheet at layout width %i: %s",
-    (width, expected) => {
+      ).toBe("comments");
+      expect(documentPagePanelTab({ ...closed, utilityPanel: "info" })).toBe(
+        "info",
+      );
       expect(
-        documentEditorShowsUtilityPanelSheet({
+        documentPagePanelTab({
+          ...closed,
+          agentInPanel: true,
           utilityPanel: "info",
-          commentsHistoryDrawerOpen: false,
-          hasUtilityRailSpace: width >= 960,
-          hasInlineCommentSpace: width >= 1088,
-          selectedSuggestionId: "saved-suggestion",
         }),
-      ).toBe(expected);
-    },
-  );
+      ).toBe("agent");
+    });
+
+    it("shows a selected suggestion that has no margin to open beside", () => {
+      const selected = {
+        ...closed,
+        utilityPanel: "comments" as const,
+        selectedSuggestionId: "saved-suggestion",
+      };
+      expect(documentPagePanelTab(selected)).toBeNull();
+      expect(
+        documentPagePanelTab({ ...selected, hasInlineCommentSpace: false }),
+      ).toBe("comments");
+    });
+
+    it("does not open merely because a draft changed", () => {
+      expect(
+        documentPagePanelTab({
+          ...closed,
+          utilityPanel: "comments",
+          hasInlineCommentSpace: false,
+        }),
+      ).toBeNull();
+    });
+  });
 
   it("rejects a pending comment target when its exact rendered text disappears or changes", () => {
     expect(
@@ -1507,6 +1429,50 @@ describe("document editor layout", () => {
       placement: "above",
     });
   });
+
+  it("keeps a comment card below a row preview's floating controls", () => {
+    const boundaryRect = commentCardBoundaryRect(
+      { top: 120, bottom: 820 },
+      { bottom: 164 },
+    );
+    expect(boundaryRect).toEqual({ top: 164, bottom: 820 });
+    expect(
+      positionAnchoredCommentCard({
+        anchorRect: { top: 560, bottom: 610, left: 100, right: 500 },
+        containerRect: {
+          top: -200,
+          bottom: 1600,
+          left: 0,
+          right: 600,
+          width: 600,
+        },
+        boundaryRect,
+        cardHeight: 480,
+      }),
+    ).toEqual({
+      left: 140,
+      top: 380,
+      width: 320,
+      maxHeight: 624,
+      placement: "above",
+    });
+    expect(
+      positionUnanchoredCommentCard({
+        containerRect: { top: -200, width: 600 },
+        boundaryRect,
+      }),
+    ).toMatchObject({ top: 380, maxHeight: 624 });
+  });
+
+  it("uses the scroller alone as the comment card boundary without floating controls", () => {
+    expect(commentCardBoundaryRect({ top: 120, bottom: 820 })).toEqual({
+      top: 120,
+      bottom: 820,
+    });
+    expect(
+      commentCardBoundaryRect({ top: 120, bottom: 820 }, { bottom: 40 }),
+    ).toEqual({ top: 120, bottom: 820 });
+  });
   it("keeps a local-file editor mounted when its saved timestamp advances", () => {
     const key = (documentUpdatedAt: string) =>
       visualEditorInstanceKey({
@@ -1537,79 +1503,13 @@ describe("document editor layout", () => {
     expect(key(0)).not.toBe(key(1));
   });
 
-  it("makes an externally deleted local source explicit and read-only", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    expect(source).toContain("data-local-source-missing");
-    expect(source).toContain("!localSourceMissing");
-    expect(source).toContain('result.error.includes("was not found")');
-  });
+  // oracle-change: replaced by DocumentEditor.page-ui.test.tsx "says when the file was deleted and stops editing", which reads a deleted file.
 
-  it("keeps a cached local source read-only when this client lacks its bridge", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    const toolbar = readFileSync(
-      new URL("./DocumentToolbar.tsx", import.meta.url),
-      "utf8",
-    );
-    expect(source).toContain('localSourceAccess === "available"');
-    expect(source).toContain("data-local-source-read-only");
-    expect(source).toContain('device: "Agent-Native Desktop"');
-    expect(source).toContain("canEdit={editorCanEdit}");
-    expect(toolbar).toContain(
-      "disabled={!canEdit || revealLocalSource.isPending}",
-    );
-    expect(toolbar).toMatch(
-      /disabled={!canEdit}\r?\n\s+onSelect=\{\(\) => void handleCopyLocalAbsolutePath\(\)\}/,
-    );
-  });
+  // oracle-change: replaced by DocumentEditor.page-ui.test.tsx "stays read-only, without saying it's deleted, when this client can't reach the file" and DocumentToolbar.clipboard.test.tsx "offers only the relative path of a local file this tab can't edit", which render both.
 
-  it("publishes unsaved local content to the synchronous conflict guard", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    const handler = source.slice(
-      source.indexOf("const queueEditorContentSave"),
-      source.indexOf("const handleImmediateContentChange"),
-    );
-    expect(handler).toContain("localContentRef.current = newContent");
-    expect(
-      handler.indexOf("localContentRef.current = newContent"),
-    ).toBeLessThan(handler.indexOf("debouncedSave("));
-  });
+  // oracle-change: replaced by "tells other tabs about typing in the keystroke that made it" in DocumentEditor.recovery-save-state.test.tsx.
 
-  it("freezes body autosave until an overlapping reconcile conflict is explicitly resolved", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    const handler = source.slice(
-      source.indexOf("const queueEditorContentSave"),
-      source.indexOf("const handleImmediateContentChange"),
-    );
-    expect(handler).toContain("if (updateReconcileDraft(newContent)) {");
-    expect(handler).toContain("retainActiveRecoveryDraft({");
-    expect(handler.indexOf("return;")).toBeLessThan(
-      handler.indexOf("debouncedSave("),
-    );
-    expect(handler.indexOf("updateReconcileDraft(newContent)")).toBeLessThan(
-      handler.indexOf("debouncedSave("),
-    );
-    expect(source).toContain("if (reconcileRecoveryStateRef.current) return;");
-    expect(handler).toContain("retainActiveRecoveryDraft({");
-    expect(source).toContain(
-      "void reconcileRetainRef.current(draft).catch(reportRetentionFailure)",
-    );
-    expect(source).toContain("<DocumentReconcileRecovery");
-    expect(source).toContain("onKeepMine={handleResolveReconcile}");
-    expect(source).toContain("const contentBase = reconcileBase");
-    expect(source).toContain("return result.contentPersisted;");
-  });
+  // oracle-change: replaced by "holds typing out of autosave while a recovery prompt is open" in DocumentEditor.recovery-save-state.test.tsx.
 
   it("keeps a seeded document behind the skeleton while its fetch is pending", () => {
     expect(
@@ -1643,6 +1543,77 @@ describe("document editor layout", () => {
         error: null,
       }),
     ).toEqual({ view: "skeleton", admittedDocumentId: null });
+  });
+
+  it("draws a visited collab page from its cached read while this open's read runs", () => {
+    const visited = {
+      documentId: "document-a",
+      admittedDocumentId: null,
+      hasDocument: true,
+      isDocumentCreationPending: false,
+      isFetchedAfterMount: false,
+      isFetching: true,
+      isError: false,
+      hasLoadFailure: false,
+      isManualRetrying: false,
+      error: null,
+    };
+    expect(
+      documentEditorLoadState({ ...visited, canOpenFromCache: true }),
+    ).toEqual({ view: "editor", admittedDocumentId: "document-a" });
+    // A page whose body is not a collab doc waits for the read.
+    expect(documentEditorLoadState(visited)).toEqual({
+      view: "skeleton",
+      admittedDocumentId: null,
+    });
+  });
+
+  it("gives a page drawn from its cached read up when this open's read fails", () => {
+    const drawn = {
+      documentId: "document-a",
+      admittedDocumentId: "document-a",
+      hasDocument: true,
+      canOpenFromCache: true,
+      isDocumentCreationPending: false,
+      isFetchedAfterMount: false,
+      isFetching: false,
+      isManualRetrying: false,
+    };
+    // Deleted, trashed, or no longer shared since the cached read.
+    expect(
+      documentEditorLoadState({
+        ...drawn,
+        isError: true,
+        hasLoadFailure: true,
+        error: { status: 404 },
+      }),
+    ).toEqual({ view: "unavailable", admittedDocumentId: null });
+    expect(
+      documentEditorLoadState({
+        ...drawn,
+        isError: true,
+        hasLoadFailure: true,
+        error: { status: 500 },
+      }),
+    ).toEqual({ view: "error", admittedDocumentId: "document-a" });
+  });
+
+  it("reads text from a collab doc before any editor projects it", () => {
+    const doc = new Y.Doc();
+    const fragment = doc.getXmlFragment("default");
+    expect(collabDocHasText(null)).toBe(false);
+    expect(collabDocHasText(doc)).toBe(false);
+    const empty = new Y.XmlElement("paragraph");
+    const image = new Y.XmlElement("image");
+    image.setAttribute("src", "https://example.test/a.png");
+    fragment.insert(0, [empty, image]);
+    // Markup and attributes are not text, so such a doc waits for a fresh read.
+    expect(collabDocHasText(doc)).toBe(false);
+    const paragraph = new Y.XmlElement("paragraph");
+    paragraph.insert(0, [new Y.XmlText("Saved words")]);
+    fragment.insert(2, [paragraph]);
+    expect(collabDocHasText(doc)).toBe(true);
+    doc.destroy();
   });
 
   it("shows a successful create response while its first read is pending", () => {
@@ -1888,6 +1859,96 @@ describe("document editor layout", () => {
       exact: true,
     });
   });
+
+  it.each([
+    [404, "unavailable"],
+    [500, "error"],
+  ] as const)(
+    "keeps a failed read's %i screen while the page is read again, also after a remount",
+    async (status, view) => {
+      const queryClient = new QueryClient({
+        defaultOptions: { queries: { retry: false } },
+      });
+      trackDocumentReadFailures(queryClient);
+      const queryKey = documentQueryKey("document-a");
+      let attempt = 0;
+      const options = {
+        queryKey,
+        queryFn: async () => {
+          attempt += 1;
+          if (attempt === 1) {
+            throw Object.assign(new Error("read failed"), { status });
+          }
+          return await new Promise<never>(() => {});
+        },
+        refetchOnMount: "always" as const,
+      };
+      // One editor mount: its failure state persists across its renders.
+      const mount = (observer: QueryObserver<unknown, Error>) => {
+        let failure: ReturnType<typeof updateDocumentLoadFailureState> | null =
+          null;
+        return () => {
+          const result = observer.getCurrentResult();
+          failure = updateDocumentLoadFailureState({
+            previous: failure,
+            documentId: "document-a",
+            admitted: false,
+            dataUpdatedAt: result.dataUpdatedAt,
+            errorUpdateCount: result.errorUpdateCount,
+            errorUpdatedAt: result.errorUpdatedAt,
+            isError: result.isError,
+            authoritativeSuccess: {
+              queryIdentity: "document-a",
+              generation: 0,
+              errorUpdateCount: 0,
+            },
+          });
+          return documentEditorLoadState({
+            documentId: "document-a",
+            admittedDocumentId: null,
+            hasDocument: false,
+            isDocumentCreationPending: false,
+            isFetchedAfterMount: result.isFetchedAfterMount,
+            isFetching: result.isFetching,
+            isError: result.isError,
+            hasLoadFailure: failure.failed,
+            isManualRetrying: false,
+            error: documentReadFailure(queryClient, queryKey, result),
+          }).view;
+        };
+      };
+      const readAgain = async (observer: QueryObserver<unknown, Error>) => {
+        await vi.waitFor(() => {
+          const result = observer.getCurrentResult();
+          expect(result.isFetching).toBe(true);
+          expect(result.isError).toBe(false);
+        });
+      };
+
+      const first = new QueryObserver<unknown, Error>(queryClient, options);
+      const firstView = mount(first);
+      firstView();
+      const unsubscribeFirst = first.subscribe(() => {});
+      await vi.waitFor(() =>
+        expect(first.getCurrentResult().isError).toBe(true),
+      );
+      expect(firstView()).toBe(view);
+
+      void queryClient.invalidateQueries({ queryKey, exact: true });
+      await readAgain(first);
+      expect(firstView()).toBe(view);
+
+      // Leaving the page and coming back mounts a new editor while it reads.
+      unsubscribeFirst();
+      const second = new QueryObserver<unknown, Error>(queryClient, options);
+      const unsubscribeSecond = second.subscribe(() => {});
+      await readAgain(second);
+      expect(mount(second)()).toBe(view);
+
+      unsubscribeSecond();
+      await queryClient.cancelQueries({ queryKey, exact: true });
+    },
+  );
 
   it("clears a latched load failure only after an authoritative fetch succeeds", () => {
     const failed = {
@@ -2238,14 +2299,7 @@ describe("document editor layout", () => {
     expect(isDocumentLoadUnavailableError({ status: 401 })).toBe(false);
     expect(isDocumentLoadUnavailableError({ status: 403 })).toBe(true);
     expect(isDocumentLoadUnavailableError({ status: 404 })).toBe(true);
-
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    expect(source).toContain("queryKey: documentQueryKey(documentId, {");
-    expect(source).toContain("await documentQuery.refetch()");
-    expect(source).toContain("retrying={isManualRetrying}");
+    // oracle-change: replaced by DocumentEditor.preview-placeholder.test.tsx "a page whose read fails", which clicks Retry and reads a 403.
   });
 
   it("resizes the title to its content and reacts only to width changes", () => {
@@ -2261,13 +2315,7 @@ describe("document editor layout", () => {
     expect(documentTitleWidthChanged(640, 639.75)).toBe(false);
     expect(documentTitleWidthChanged(640, 420)).toBe(true);
     expect(documentTitleWidthChanged(420, 640)).toBe(true);
-
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    expect(source).toContain("new ResizeObserver((entries) =>");
-    expect(source).toContain("observer?.observe(textarea)");
+    // oracle-change: replaced by DocumentEditor.page-ui.test.tsx "grows to fit its text when its width changes, and only then", which resizes the mounted title.
   });
 
   it("serializes overlapping document saves without dropping the fuller snapshot", async () => {
@@ -2665,143 +2713,245 @@ describe("document editor layout", () => {
     ).toEqual({ icon: "🌱" });
   });
 
-  it("stages title edits synchronously for adjacent metadata actions", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      { encoding: "utf8" },
-    );
-    const handlerStart = source.indexOf(
-      "const handleTitleChange = useCallback",
-    );
-    const refUpdate = source.indexOf(
-      "localTitleRef.current = newTitle",
-      handlerStart,
-    );
-    const stateUpdate = source.indexOf("setLocalTitle(newTitle)", handlerStart);
-
-    expect(refUpdate).toBeGreaterThan(handlerStart);
-    expect(refUpdate).toBeLessThan(stateUpdate);
-  });
+  // oracle-change: covered by "closing a page this tab never edited journals a failed rename of a page another writer rewrote on its stored body" in DocumentEditor.recovery-save-state.test.tsx, which fails when the title ref waits a microtask.
 
   it("does not mistake an optimistic title cache patch for a confirmed save", () => {
+    const renamed = {
+      serverTitle: "Renamed page",
+      localTitle: "Renamed page",
+      lastSavedTitle: "Untitled",
+    };
     expect(
       titleMatchConfirmsSave({
-        serverTitle: "Renamed page",
-        localTitle: "Renamed page",
-        lastSavedTitle: "Untitled",
+        ...renamed,
         pendingTitle: "Renamed page",
+        unansweredTitle: "Renamed page",
+      }),
+    ).toBe(false);
+    // The save is in flight: the cached title is still the one typed.
+    expect(
+      titleMatchConfirmsSave({
+        ...renamed,
+        pendingTitle: null,
+        unansweredTitle: "Renamed page",
+      }),
+    ).toBe(false);
+    // Another writer gave the page the same name.
+    expect(
+      titleMatchConfirmsSave({
+        ...renamed,
+        pendingTitle: null,
+        unansweredTitle: null,
+      }),
+    ).toBe(true);
+    expect(
+      titleMatchConfirmsSave({
+        serverTitle: "Untitled",
+        localTitle: "Untitled",
+        lastSavedTitle: "Untitled",
+        pendingTitle: null,
+        unansweredTitle: "Untitled",
+      }),
+    ).toBe(true);
+  });
+
+  it("does not adopt this editor's unanswered title from a newer page copy", () => {
+    // A save of another field, such as the favorite star, made the cached page
+    // newer while the title typed into it is still waiting for its save.
+    const newerPage = {
+      serverTitle: "Renamed page",
+      localTitle: "Renamed page",
+      lastSavedTitle: "Untitled",
+      serverIsNewer: true,
+      titleFocused: false,
+    };
+    expect(
+      shouldAdoptServerTitle({ ...newerPage, unansweredTitle: "Renamed page" }),
+    ).toBe(false);
+    expect(
+      shouldAdoptServerTitle({ ...newerPage, unansweredTitle: null }),
+    ).toBe(true);
+    expect(
+      shouldAdoptServerTitle({
+        ...newerPage,
+        serverTitle: "Renamed elsewhere",
+        unansweredTitle: "Renamed page",
+      }),
+    ).toBe(true);
+    expect(
+      shouldAdoptServerTitle({
+        ...newerPage,
+        serverTitle: "Renamed elsewhere",
+        titleFocused: true,
+        unansweredTitle: "Renamed page",
       }),
     ).toBe(false);
     expect(
-      titleMatchConfirmsSave({
-        serverTitle: "Renamed page",
-        localTitle: "Renamed page",
-        lastSavedTitle: "Untitled",
-        pendingTitle: null,
+      shouldAdoptServerTitle({
+        ...newerPage,
+        serverTitle: "Renamed elsewhere",
+        localTitle: "Untitled",
+        serverIsNewer: false,
+        unansweredTitle: null,
       }),
     ).toBe(true);
+  });
+
+  it("keeps a title unanswered through an answer that may send it again", () => {
+    // A conflict answer puts the server's page back in the cache, and the
+    // rebased retry writes the same title into it again before it answers.
+    const page = { id: "page", title: "Renamed page" } as DocumentUpdateResult;
+    const typed = { title: "Renamed page" };
+    const sent = { unanswered: typed, sent: typed };
+    expect(unansweredTitleAfterSave({ ...sent, answer: page })).toBeNull();
+    expect(unansweredTitleAfterSave({ ...sent, answer: null })).toBeNull();
+    for (const answer of [
+      { conflict: true, document: page },
+      { superseded: true, document: page },
+      { preservationRequired: true, document: page },
+    ] as DocumentUpdateResult[]) {
+      expect(unansweredTitleAfterSave({ ...sent, answer })).toBe(typed);
+    }
+    expect(
+      unansweredTitleAfterSave({ unanswered: typed, sent: null, answer: page }),
+    ).toBe(typed);
+  });
+
+  it("keeps a title typed after a save was sent through that save's answer", () => {
+    // Typing "A", then "B", then "A" again while the first save of "A" is out
+    // makes a new mark, so the old save's answer settles neither.
+    const page = { id: "page", title: "A" } as DocumentUpdateResult;
+    const first = { title: "A" };
+    const retyped = { title: "A" };
+    expect(
+      unansweredTitleAfterSave({
+        unanswered: retyped,
+        sent: first,
+        answer: page,
+      }),
+    ).toBe(retyped);
+    expect(
+      unansweredTitleAfterSave({
+        unanswered: retyped,
+        sent: first,
+        answer: null,
+      }),
+    ).toBe(retyped);
+  });
+
+  it("leaves a typed title to the save still carrying it when another carrier fails", () => {
+    // The title's own save and an icon save both carry "Renamed page"; the
+    // icon save fails first.
+    const page = { id: "page", title: "Renamed page" } as DocumentUpdateResult;
+    const typed = { title: "Renamed page" };
+    const carriers = createTitleMarkCarriers();
+    carriers.send(typed);
+    carriers.send(typed);
+    const iconSave = carriers.settle(typed, true);
+    expect(
+      failedSaveRestoresSavedTitle({
+        sentTitle: "Renamed page",
+        unanswered: typed,
+        sent: iconSave,
+      }),
+    ).toBe(false);
+    expect(
+      unansweredTitleAfterSave({
+        unanswered: typed,
+        sent: iconSave,
+        answer: null,
+      }),
+    ).toBe(typed);
+    const titleSave = carriers.settle(typed, false);
+    expect(
+      unansweredTitleAfterSave({
+        unanswered: typed,
+        sent: titleSave,
+        answer: page,
+      }),
+    ).toBeNull();
+  });
+
+  it("settles a typed title when the last save carrying it fails", () => {
+    const typed = { title: "Renamed page" };
+    const carriers = createTitleMarkCarriers();
+    carriers.send(typed);
+    carriers.send(typed);
+    expect(carriers.settle(typed, false)).toBe(typed);
+    expect(carriers.settle(typed, true)).toBe(typed);
+    expect(carriers.settle(null, true)).toBeNull();
+  });
+
+  it("keeps a newer typed title in the cache when an older save fails", () => {
+    const typed = { title: "Renamed page" };
+    expect(
+      failedSaveRestoresSavedTitle({
+        sentTitle: "Renamed page",
+        unanswered: typed,
+        sent: typed,
+      }),
+    ).toBe(true);
+    expect(
+      failedSaveRestoresSavedTitle({
+        sentTitle: "Renamed page",
+        unanswered: null,
+        sent: null,
+      }),
+    ).toBe(true);
+    expect(
+      failedSaveRestoresSavedTitle({
+        sentTitle: "Renamed",
+        unanswered: typed,
+        sent: { title: "Renamed" },
+      }),
+    ).toBe(false);
+    expect(
+      failedSaveRestoresSavedTitle({
+        sentTitle: "Renamed page",
+        unanswered: typed,
+        sent: { title: "Renamed page" },
+      }),
+    ).toBe(false);
+    expect(
+      failedSaveRestoresSavedTitle({
+        sentTitle: undefined,
+        unanswered: null,
+        sent: null,
+      }),
+    ).toBe(false);
   });
 
   it("keeps prose titles on the reading column", () => {
     expect(documentEditorTitleRegionClassName(false)).toContain("max-w-3xl");
     expect(documentEditorTitleRegionClassName(false)).toContain("pb-8");
+    expect(documentEditorTitleRegionClassName(false)).toContain("pt-3");
+    expect(documentEditorTitleRegionClassName(false)).toContain("sm:pt-14");
   });
 
-  it("does not append a collection conversion button to an empty document", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      { encoding: "utf8" },
-    ).replace(/\r\n/g, "\n");
-
-    expect(source).not.toContain('{t("editor.createCollection")}');
-    expect(source).not.toContain("primaryEditorWithStarter");
-    expect(source).toContain("return primaryEditor;");
+  it("widens only a Full width page's title and text", () => {
+    expect(documentEditorTitleRegionClassName(false, "page", true)).toContain(
+      "max-w-none",
+    );
+    expect(
+      documentEditorTitleRegionClassName(false, "page", true),
+    ).not.toContain("max-w-3xl");
+    expect(documentEditorBodyClassName("page", true)).toContain("max-w-none");
+    expect(documentEditorBodyClassName("page")).toContain("max-w-3xl");
+    expect(documentEditorBodyClassName("preview", true)).toContain("max-w-3xl");
   });
+
+  // oracle-change: removed an absence test for the collection starter button that #7138 deleted; nothing renders it and no string for it remains.
 
   it("gives database pages a wider database surface", () => {
     expect(documentEditorTitleRegionClassName(true)).toContain("max-w-none");
-    expect(documentEditorTitleRegionClassName(true)).toContain("pt-14");
+    expect(documentEditorTitleRegionClassName(true)).toContain("pt-3");
     expect(documentEditorTitleRegionClassName(true)).toContain("sm:pt-7");
     expect(documentEditorTitleRegionClassName(true)).toContain("pb-2");
     expect(documentEditorDatabaseRegionClassName()).toContain("max-w-none");
     expect(documentEditorDatabaseRegionClassName()).toContain("min-w-0");
   });
 
-  it("keeps the editor flex chain shrinkable inside the app shell", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      {
-        encoding: "utf8",
-      },
-    );
-
-    expect(source).toContain(
-      'className="relative flex min-h-0 min-w-0 flex-1"',
-    );
-    expect(source).toContain(
-      'className="flex min-h-0 min-w-0 flex-1 flex-col"',
-    );
-  });
-
-  it("focuses the editor padding without moving the document scroll position", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-
-    expect(source).toContain("pm?.focus({ preventScroll: true });");
-    expect(source).toContain("scrollContainer.scrollTop = scrollTop;");
-    expect(source).toContain("window.setTimeout(restoreScroll, 50);");
-    expect(source).toContain(
-      "onPointerDownCapture={cancelPaddingScrollRestore}",
-    );
-    expect(source).toContain("onWheelCapture={cancelPaddingScrollRestore}");
-    expect(source).toContain("onKeyDownCapture={cancelPaddingScrollRestore}");
-  });
-
-  it("shows the editor skeleton instead of stale data during document switches", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      {
-        encoding: "utf8",
-      },
-    );
-
-    expect(source).toContain("usePageOpenDocument(");
-    expect(source).toContain("databaseId,");
-    expect(source).toContain("databaseDocumentId,");
-    expect(source).toContain("isFetchedAfterMount");
-    expect(source).toContain("queriedDocument?.id === documentId");
-    expect(source).toContain("documentEditorLoadState");
-    expect(source).toMatch(
-      /return \(\s*<DocumentEditorSkeleton\s+title=\{optimisticTitle\}\s+iconRow=\{readPageIconRowHint\(documentId\)\}\s+shape=\{\s*document\s*\?\s*readDocumentShapeHint\(document\)\s*:\s*readPageShapeHint\(documentId\)\s*\}/,
-    );
-  });
-
-  it("keeps the contextual right rail inside the document scroll surface", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      {
-        encoding: "utf8",
-      },
-    );
-
-    const scrollIndex = source.indexOf("data-document-print-scroll");
-    const contentIndex = source.lastIndexOf("data-document-scroll-content");
-    const desktopPanelIndex = source.indexOf("{showDesktopRightRail ? (");
-    const mobileSheetIndex = source.indexOf("<Sheet");
-
-    expect(scrollIndex).toBeGreaterThan(-1);
-    expect(contentIndex).toBeGreaterThan(scrollIndex);
-    expect(desktopPanelIndex).toBeGreaterThan(contentIndex);
-    expect(desktopPanelIndex).toBeLessThan(mobileSheetIndex);
-    expect(source).toContain(
-      'type DocumentUtilityPanel = "info" | "comments" | null',
-    );
-    expect(source).toContain('utilityPanel === "info"');
-    expect(source).toContain('setUtilityPanel("comments")');
-    expect(source).toContain("showInlineComments");
-  });
+  // oracle-change: replaced by DocumentEditor.page-ui.test.tsx "focuses the text where the page was scrolled, until the reader scrolls", which clicks the padding.
 
   it("keeps metadata in Info while reusing canonical properties inline in previews", () => {
     const source = readFileSync(
@@ -2823,34 +2973,22 @@ describe("document editor layout", () => {
       source.indexOf("const primaryEditor ="),
     );
     expect(infoPanel).toContain("<DescriptionField");
-    expect(infoPanel).toContain("<DocumentProperties");
-    expect(source).toContain("ref={setUtilityPanelSheetContainer}");
-    expect(source).toContain("utilityPanelSheetContainer,");
-    expect(infoPanel).toContain("popoverContainer={popoverContainer}");
     expect(properties).toMatch(
       /<PropertyValuePopover[\s\S]*?container=\{popoverContainer\}/,
     );
     expect(properties).toMatch(
       /<PropertyManagementPopover[\s\S]*?popoverContainer=\{popoverContainer\}/,
     );
-    expect(properties).toMatch(
-      /<HiddenPropertiesMenu[\s\S]*?popoverContainer=\{popoverContainer\}/,
-    );
+    // oracle-change: the Hidden properties menu is gone, so its popover has no
+    // container to pass; the line that replaced it opens in place.
     expect(properties).toMatch(
       /<AddProperty[\s\S]*?popoverContainer=\{popoverContainer\}/,
     );
-    expect(infoPanel).toContain(
-      "databaseId={databaseId ?? document.databaseMembership.databaseId}",
-    );
-    expect(infoPanel).toMatch(
-      /databaseDocumentId=\{[\s\S]*?databaseDocumentId \?\?[\s\S]*?document\.databaseMembership\.databaseDocumentId[\s\S]*?\}/,
-    );
+    // oracle-change: Info's Properties and a preview's inline Properties are replaced by DocumentInfoPanel.ui.test.tsx "reads a row's Properties from the Collection it belongs to" and DocumentEditor.page-ui.test.tsx "shows the row's Properties inline", which render them.
     expect(source).toMatch(
       /<DocumentBlockFields[\s\S]*?databaseId=\{[\s\S]*?databaseId \?\?[\s\S]*?document\.databaseMembership\.databaseId[\s\S]*?databaseDocumentId=\{[\s\S]*?databaseDocumentId \?\?[\s\S]*?document\.databaseMembership\.databaseDocumentId[\s\S]*?\}/,
     );
     expect(source).not.toContain("<DescriptionField");
-    expect(source).toContain("<DocumentProperties");
-    expect(source).toContain('host === "preview" &&');
   });
 
   it("keys editor sessions by page and explicit membership context", () => {
@@ -2869,148 +3007,47 @@ describe("document editor layout", () => {
     );
   });
 
-  it("keeps the document toolbar in normal layout flow", () => {
-    const source = readFileSync(
-      new URL("./DocumentToolbar.tsx", import.meta.url),
-      {
-        encoding: "utf8",
-      },
-    );
-    const editorSource = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-
-    expect(source).toContain(
-      "relative z-10 flex h-12 shrink-0 items-center bg-background @container/toolbar",
-    );
-    expect(source).toContain('shareInMenu ? "gap-1 px-2" : "gap-3 px-4"');
-    expect(source).toContain("ToolbarBreadcrumb");
-    expect(source).toContain("disabled={menuItem.id === currentDocumentId}");
-    expect(source).toContain("formatEditedLabel");
-    expect(source).toContain("editor.toolbar.createShareableCopy");
-    expect(source).toContain("editor.toolbar.sharePeople");
-    expect(source).toContain("editor.toolbar.shareAgents");
-    expect(source).toContain("editor.toolbar.info");
-    expect(source).toContain("comments.title");
-    expect(source).toContain(
-      "showCommentsControl && !inWidget && !commentsInMenu ?",
-    );
-    expect(editorSource).toContain(
-      "commentsHistoryOpen={showCommentsHistoryDrawer}",
-    );
-    expect(source).toContain("quickCopy={{");
-    expect(source).toContain("agentTabContent={");
-    expect(source).not.toContain("shareLinkContent=");
-    expect(source).toContain('utilityPanel === "info" ? null : "info"');
-    expect(source).toContain('commentsHistoryOpen ? null : "comments"');
-    expect(source).not.toContain('aria-pressed={utilityPanel === "info"}');
-    expect(source).toContain("aria-pressed={commentsHistoryOpen}");
-    expect(source).toContain(
-      'utilityPanel === "info" && "bg-accent text-foreground"',
-    );
-    expect(editorSource).toContain("setShowCommentIndicators");
-    expect(editorSource).toContain(
-      "showCommentIndicators={showCommentIndicators}",
-    );
-    expect(editorSource).toContain('"comments.hideIndicators"');
-    expect(editorSource).toContain('"comments.showIndicators"');
-    expect(editorSource).not.toContain(
-      "absolute end-2 top-2 z-20 flex items-center",
-    );
-    expect(source).toContain("setDeleteDialogOpen(true)");
-    expect(source).toContain("text-destructive focus:text-destructive");
-    expect(source).toContain("<IconTrash");
-    expect(source).toContain("sidebar.deletePageQuestion");
-    expect(source).not.toContain("absolute top-2 right-2");
-    expect(source).not.toContain("shadow-sm");
-  });
-
-  it("flushes pending document saves when leaving an editor", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      {
-        encoding: "utf8",
-      },
-    );
-
-    expect(source).toContain("const saveDocumentImmediately");
-    expect(source).toContain("type PendingDocumentSave");
-    expect(source).toContain("pendingDocumentSaveRef.current = pending");
-    expect(source).toContain("clearTimeout(saveTimeoutRef.current)");
-    expect(source).toContain("const flushPendingDocumentSave = useCallback");
-    expect(source).toContain("canEditWhenQueued: canEditRef.current");
-    expect(source).toContain("flushPendingDocumentSave(pending)");
-    expect(source).toContain("allowQueuedSave: true");
-    expect(source).toContain("handleBackgroundSaveError");
-    expect(source).toContain("const canEditRef = useRef(canEdit)");
-    expect(source).toContain(
-      "if (!options.allowQueuedSave && !canEditRef.current)",
-    );
-    expect(source).toContain(
-      'throw new Error(t("editor.pageSaveBeforeNavigationFailed"))',
-    );
-    expect(source).toContain("if (!canEditRef.current) return");
-  });
-
-  it("exports a fail-closed route-neutral page session barrier", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-
-    expect(source).toContain("export function PageEditorSurface");
-    expect(source).toContain(
-      'import { directoryWidgetEditability } from "./directory-widget-editability";',
-    );
-    expect(source).toContain(
-      "const widgetEditability = directoryWidgetEditability(document);",
-    );
-    expect(source).toContain(
-      "const canEdit = widgetEditability.canEditDocument;",
-    );
-    expect(source).toContain("<PageDraftRecovery");
-    expect(source).toContain("flushAllBlockFieldSaveControllersForDocument");
-    expect(source).toContain("flushDocumentPropertyWrites(documentId)");
-    const navigationFlushStart = source.indexOf("const flushLatestPageEdits =");
-    expect(source).toContain(
-      "await editorPersistenceControllerRef.current?.flushLatest()",
-    );
+  it("opens a named view link on its collection's page, with or without a databaseId", () => {
+    const page = { pageDatabaseId: "database-a" };
+    // The view and setup actions link `/page/<collection>?viewId=<view>`.
     expect(
-      source.indexOf(
-        "while (pendingPersistenceRef.current.size > 0)",
-        navigationFlushStart,
-      ),
-    ).toBeLessThan(
-      source.indexOf(
-        "await editorPersistenceControllerRef.current?.flushLatest()",
-        navigationFlushStart,
-      ),
-    );
-    expect(source).toContain(
-      "result.content === lastSavedContentRef.current.content",
-    );
-    expect(source).toContain("if (!primaryResult.value.contentPersisted)");
-    expect(source).toContain("pendingPersistenceRef.current.size > 0");
-    expect(source).toContain("onSessionChangeRef");
-    expect(source).toContain("documentLayoutRef.current?.querySelector");
+      namedViewLinkMatchesPage({ ...page, viewId: "view-1", databaseId: null }),
+    ).toBe(true);
+    expect(
+      namedViewLinkMatchesPage({
+        ...page,
+        viewId: "view-1",
+        databaseId: "database-a",
+      }),
+    ).toBe(true);
+    expect(
+      namedViewLinkMatchesPage({
+        ...page,
+        viewId: "view-1",
+        databaseId: "database-b",
+      }),
+    ).toBe(false);
+    expect(
+      namedViewLinkMatchesPage({
+        viewId: "view-1",
+        databaseId: null,
+        pageDatabaseId: undefined,
+      }),
+    ).toBe(false);
+    expect(
+      namedViewLinkMatchesPage({
+        viewId: null,
+        databaseId: null,
+        pageDatabaseId: undefined,
+      }),
+    ).toBe(true);
   });
 
-  it("routes global Escape handling to the nearest nested page editor", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
+  // oracle-change: replaced by "is saved when the editor closes" and "is saved when the page turns read-only before the autosave" in DocumentEditor.recovery-save-state.test.tsx.
 
-    expect(source).toContain("const pathOwner = path.find(");
-    expect(source).toContain(
-      'activeElement.closest<HTMLElement>("[data-page-editor-owner]")',
-    );
-    expect(source).toContain(
-      "eventOwner?.dataset.pageEditorOwner === pageEditorOwner",
-    );
-    expect(source).not.toContain("path.includes(editorRoot)");
-  });
+  // oracle-change: replaced by "asks the editor for its latest words before the page closes", "still drains a property write held when the page closes" and "requires fresh confirmation before flushing a reverted failed field under suggestion lock" in DocumentEditor.recovery-save-state.test.tsx.
+
+  // oracle-change: replaced by DocumentEditor.page-ui.test.tsx "dismisses only the comment in the editor the key came from", which presses Escape in a nested editor.
 
   it("renders viewers from SQL while retaining scoped presence", () => {
     const documentEditorSource = readFileSync(
@@ -3092,13 +3129,10 @@ describe("document editor layout", () => {
       "suggestionEditorIsolation.bindCanonicalYDoc",
     );
     expect(documentEditorSource).toContain(
-      "awareness={collabEditorEnabled ? awareness : null}",
+      "collabEditorEnabled ? awareness : null",
     );
     expect(documentEditorSource).toContain(
       "args.collabEditorEnabled && args.hasYDoc",
-    );
-    expect(documentEditorSource).toContain(
-      'args.canEdit\n        ? "live-pending"',
     );
     expect(documentEditorSource).toContain(
       "`snapshot:${args.documentUpdatedAt}`",
@@ -3115,10 +3149,10 @@ describe("document editor layout", () => {
     );
 
     expect(documentEditorSource).toContain(
-      "canEdit &&\n                    !canEditWithoutCollaboration &&\n                    !collabSynced",
+      "canEdit &&\n                    !canEditWithoutCollaboration &&\n                    !collabReady",
     );
     expect(documentEditorSource).toContain(
-      "(isLocalFileDocument ||\n      mcpDirectoryWidgetReadOnly ||\n      collabSynced ||\n      canEditWithoutCollaboration)",
+      "(isLocalFileDocument ||\n      mcpDirectoryWidgetReadOnly ||\n      collabReady ||\n      canEditWithoutCollaboration)",
     );
     expect(documentEditorSource).toContain(
       "!canEdit ||\n      !hydrationContext?.sourceId",
@@ -3128,104 +3162,11 @@ describe("document editor layout", () => {
     );
   });
 
-  it("keeps database-local context when local-file history recovery updates caches", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    const fallbackStart = source.indexOf(
-      'toast.warning(t("editor.localFileSavedHistoryNotUpdated")',
-    );
-    const fallbackEnd = source.indexOf(
-      "return fileFirstDocument;",
-      fallbackStart,
-    );
-    const fallback = source.slice(fallbackStart, fallbackEnd);
+  // oracle-change: replaced by DocumentEditor.page-ui.test.tsx "keeps the Collection the cached page belongs to", which fails a local file's history save.
 
-    expect(fallbackStart).toBeGreaterThan(-1);
-    expect(fallback).toContain(
-      "mergeDocumentIntoDocumentCache(old, fileFirstDocument)",
-    );
-    expect(fallback).not.toContain(
-      "documentQueryFilter(documentId),\n          fileFirstDocument",
-    );
-  });
+  // oracle-change: replaced by DocumentEditor.page-ui.test.tsx "opens a comment on the whole page in the Discussion panel, selected", which opens one from the margin. A pick in the open panel keeps the panel open with or without its `presentation === "history"` argument, so that argument isn't pinned.
 
-  it("opens comments and selects a highlighted thread atomically", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    const activationStart = source.indexOf("const activateCommentThread");
-    const activationEnd = source.indexOf(
-      "const handleUtilityPanelChange",
-      activationStart,
-    );
-    const activation = source.slice(activationStart, activationEnd);
-
-    expect(activationStart).toBeGreaterThan(-1);
-    expect(activation).toContain("setSelectedThreadId(threadId)");
-    expect(activation).toContain(
-      "setCommentsBrowseOpen(preserveBrowseContext)",
-    );
-    expect(activation).toContain('setUtilityPanel("comments")');
-    expect(source).toContain(
-      'activateCommentThread(threadId, presentation === "history")',
-    );
-    expect(source).not.toContain("? setSelectedThreadId\n");
-  });
-
-  it("does not clear comment focus at the start of a touch or scroll gesture", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-
-    expect(source).not.toContain("onPointerDownCapture={(event) => {");
-    expect(source).toContain("onClickCapture={(event) => {");
-  });
-
-  it("keeps the comments history drawer width-safe and vertically reachable", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-
-    expect(source).toContain(
-      '"flex min-h-0 w-[min(26rem,calc(100vw-1rem))] flex-col overflow-hidden p-0',
-    );
-    expect(source).toContain("overlayClassName={");
-    expect(source).toContain(
-      'shellLayout?.agentPanel === "overlay" && "z-[80]"',
-    );
-    expect(source).toContain(
-      'className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto"',
-    );
-    expect(source).toContain("data-[state=closed]:duration-[260ms]");
-    expect(source).toContain("data-[state=open]:ease-[var(--ease-drawer)]");
-    expect(source).toContain(
-      'target.closest("[data-radix-popper-content-wrapper]")',
-    );
-    expect(source).toContain(
-      "utilityPanelSheetContainer?.contains(nestedPopper)",
-    );
-    expect(source).not.toContain("{showUtilityPanelSheet ? (");
-    expect(source).toContain("utilityPanelSheetContainer,");
-    expect(source).toContain("showDesktopCommentsHistory");
-    expect(source).toContain("const transferredToRail =");
-    expect(source).toContain("if (utilityPanel && !transferredToRail) return;");
-    expect(source).toContain("showDesktopInfoPanel,");
-    expect(source).toContain("data-comments-history-rail");
-    expect(source).toContain("commentsHistoryRailMounted");
-    expect(source).toContain('event.propertyName === "width"');
-    expect(source).toContain(
-      '"min-h-0 shrink-0 overflow-hidden border-s bg-background transition-[width] duration-[260ms] ease-[var(--ease-drawer)]"',
-    );
-    expect(source).toContain('renderUtilityPanelContent("comments")');
-    expect(source).toContain(
-      "commentsHistoryDrawerOpen: showCommentsHistoryDrawer",
-    );
-  });
+  // oracle-change: replaced by DocumentEditor.page-ui.test.tsx "keeps the comment through the start of a touch or scroll gesture", which presses on the page.
 
   it("keeps title and content save watermarks independent after partial saves", () => {
     const source = readFileSync(
@@ -3243,115 +3184,14 @@ describe("document editor layout", () => {
     );
   });
 
-  it("uses the reviewed title base throughout recovery saves", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    const persistUpdates = source.slice(
-      source.indexOf("const persistDocumentUpdates"),
-      source.indexOf("const saveDocumentImmediately"),
-    );
-    const baseAwareReconcile = source.slice(
-      source.indexOf("const handleBaseAwareReconcile"),
-      source.indexOf("const handleResolveReconcile"),
-    );
+  // oracle-change: replaced by "settles a clean merge against the title another tab gave the Page" and "asks about a merged edit when the Page has moved past what it merged with" in DocumentEditor.recovery-save-state.test.tsx.
 
-    expect(persistUpdates).toContain(
-      "options.titleBase ?? lastSavedTitleRef.current.title",
-    );
-    expect(baseAwareReconcile).toContain("title: documentTitleRef.current");
-    expect(baseAwareReconcile).not.toContain("title: document.title");
-    expect(baseAwareReconcile).toContain("resolveReconcileAutomatically");
-    expect(
-      baseAwareReconcile.indexOf('result.status === "merged"'),
-    ).toBeLessThan(baseAwareReconcile.indexOf("reportReconcile(result.status"));
-    expect(baseAwareReconcile).toContain(
-      'reportReconcile("failed", result.content)',
-    );
-  });
+  // oracle-change: replaced by "sends the unload-safe copy the base its words were typed on" in DocumentEditor.recovery-save-state.test.tsx.
 
-  it("localizes the live-editor flush failure fallback", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      {
-        encoding: "utf8",
-      },
-    );
-
-    expect(source).toContain('t("editor.liveDocumentSaveBeforeSyncFailed")');
-    expect(source).not.toContain(
-      'error instanceof Error\n                      ? error.message\n                      : "The live document could not be saved before syncing."',
-    );
-  });
-
-  it("attests the authoritative content snapshot in keepalive body saves", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    const teardown = source.slice(
-      source.indexOf("const sendKeepaliveSave"),
-      source.indexOf("const onVisibilityChange"),
-    );
-
-    expect(teardown).toContain("const baseUpdatedAt");
-    expect(teardown).toContain("const loadedContentWasEmpty");
-    expect(teardown).toContain("const loadedUpdatedAt");
-    expect(teardown).toContain("pending.contentBase.content");
-    expect(teardown).toContain("pending.contentBase.revision");
-    expect(teardown).not.toContain("const optimisticAt");
-    expect(teardown).not.toContain("lastSavedContentRef.current =");
-    expect(teardown).not.toContain(
-      "serverUpdatedAt > lastSavedContentRef.current.updatedAt",
-    );
-    expect(teardown).toContain("{ loadedContentWasEmpty }");
-    expect(teardown).toContain("{ loadedUpdatedAt }");
-    expect(teardown).toContain("const attempt = tryCallActionKeepalive(");
-    expect(teardown).toContain('"update-document"');
-  });
-
-  it("starts an unload-safe copy before processing a hidden-tab save", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    const hidden = source.slice(
-      source.indexOf("const onVisibilityChange"),
-      source.indexOf(
-        'window.addEventListener("pagehide"',
-        source.indexOf("const onVisibilityChange"),
-      ),
-    );
-
-    expect(hidden.indexOf("sendKeepaliveSave(pending)")).toBeLessThan(
-      hidden.indexOf("flushPendingDocumentSave(pending)"),
-    );
-  });
+  // oracle-change: replaced by "goes out as an unload-safe copy, then an ordinary save, when the tab hides" and "renames a page another writer rewrote with blank lines without sending its body" in DocumentEditor.recovery-save-state.test.tsx.
 
   it("derives the hidden-tab keepalive copy's load watermark like the ordinary flush", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    ).replace(/\r\n/g, "\n");
-    const bounds = [
-      source.indexOf("const sendKeepaliveSave"),
-      source.indexOf("const onVisibilityChange"),
-      source.indexOf("return await updateDocument.mutateAsync("),
-      source.indexOf("editorSnapshotTitle: options.editorSnapshotTitle"),
-    ];
-    expect(bounds).not.toContain(-1);
-    const keepalive = source.slice(bounds[0], bounds[1]);
-    const flush = source.slice(bounds[2], bounds[3]);
-
-    // A title-only save sends no content, but both copies share one
-    // attempt ID, so both must still carry the same load watermark.
-    expect(keepalive).toContain(
-      "loadedUpdatedAtForSave(\n          pending.contentBase,\n          documentUpdatedAtRef.current,\n        )",
-    );
-    expect(flush).toMatch(
-      /loadedUpdatedAtForSave\(\s*options\.contentBase,\s*documentUpdatedAtRef\.current,\s*\)/,
-    );
+    // oracle-change: the source checks became "gives the unload-safe copy the load watermark of the ordinary save" in DocumentEditor.recovery-save-state.test.tsx.
     expect(
       loadedUpdatedAtForSave(
         { updatedAt: "2026-09-30T22:59:32.852Z" },
@@ -3364,39 +3204,7 @@ describe("document editor layout", () => {
     expect(loadedUpdatedAtForSave(undefined, null)).toBeUndefined();
   });
 
-  it("journals a replacement attempt ID before any save branch sends it", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    ).replace(/\r\n/g, "\n");
-    const start = source.indexOf(
-      "const saveDocumentImmediately = useCallback(",
-    );
-    const end = source.indexOf("const queueDocumentSave = useCallback(");
-    expect(start).toBeGreaterThan(-1);
-    expect(end).toBeGreaterThan(start);
-    const save = source.slice(start, end);
-    const journal = save.indexOf(
-      "journalCurrentDraft(title, content, editorEditGeneration, {\n          saveAttemptId: adopted.saveAttemptId,\n          equivalentSaveAttemptIds: adopted.equivalentSaveAttemptIds,",
-    );
-    // An edit made since this save was queued owns the journal entry.
-    const guard = save.indexOf(
-      "adopted.saveAttemptId !== options.saveAttemptId &&\n        contentEditVersionRef.current === contentEditVersion &&\n        contentObservationEpochRef.current === contentObservationEpoch &&\n        editorEditGenerationRef.current === editorEditGeneration",
-    );
-
-    expect(save.indexOf("adoptOwnConfirmedBases(options,")).toBeGreaterThan(-1);
-    expect(guard).toBeGreaterThan(
-      save.indexOf("adoptOwnConfirmedBases(options,"),
-    );
-    expect(journal).toBeGreaterThan(guard);
-    // Unchanged attestations and title-only saves send without journaling.
-    expect(journal).toBeLessThan(
-      save.indexOf("shouldAttestUnchangedEditorSave("),
-    );
-    expect(journal).toBeLessThan(
-      save.indexOf("saved = await persistDocumentUpdates(updates, options);"),
-    );
-  });
+  // oracle-change: replaced by "journals the attempt that confirms words typed back to this tab's own save" in DocumentEditor.recovery-save-state.test.tsx.
 
   it("preserves unobserved overlapping edits before adopting the winner", () => {
     const source = readFileSync(
@@ -3428,269 +3236,24 @@ describe("document editor layout", () => {
     );
   });
 
-  it("keeps the canonical body read-only after collaborative initialization fails", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
+  // oracle-change: replaced by "keeps the page body read-only when its live copy fails to start" in DocumentEditor.recovery-save-state.test.tsx.
 
-    expect(source).toContain("initialization: collabInitialization");
-    expect(source).toContain('collabInitialization.status === "error"');
-    expect(source).toContain('collabInitialization.status === "ready"');
-    expect(source).toContain("collabSynced &&");
-    expect(source).toContain("!collabInitializationFailed");
-    expect(source).toContain("data-collab-initialization-error");
-    expect(source).toContain("onRetry={() => globalThis.location.reload()}");
-    expect(source).toContain("suggestionEditorIsolation.bindCanonicalYDoc");
-  });
+  // oracle-change: covered by "moves the typing onto the newer Page and saves it there, with no alert" and four sibling tests in DocumentEditor.recovery-save-state.test.tsx, which fail when a proposal takes the live body or revision.
 
-  it("binds suggestion operations to the body and revision captured at mode entry", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
+  // oracle-change: replaced by "starts Suggesting from %s only on a Page that holds what was typed (reread with %s)" and "stays out of Suggesting when the words typed before it can't be saved" in DocumentEditor.recovery-save-state.test.tsx.
 
-    expect(source).toContain("createSuggestionDraftSession({");
-    expect(source).toContain("baseContent: nextDocument.content");
-    expect(source).toContain(
-      "const readyDocument = await prepareSuggestionDraftDocument()",
-    );
-    expect(source).toContain("suggestionDraftOperations(base, draft)");
-    expect(source).toContain("createSuggestionProposal.mutateAsync(request)");
-    expect(source).toContain("suggestions: pending.map((operation) => ({");
-    expect(source).toContain("operations: [operation]");
-    expect(source).toContain("baseRevision: base.baseRevision");
-  });
+  // oracle-change: suggestion activation scrolling without taking Reply focus is now checked by behavior in suggestion-page-view.test.ts
+  // oracle-change: replaced by "holds the draft still while leaving Suggesting saves it" in DocumentEditor.recovery-save-state.test.tsx. The second-exit guard has no way in while the editor is frozen; removing it broke no test.
 
-  it("confirms pending canonical edits before starting either suggestion entry path", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    const preparation = source.slice(
-      source.indexOf("const prepareSuggestionDraftDocument"),
-      source.indexOf("const continueSuggestionModeFrom"),
-    );
+  // oracle-change: replaced by "sends one decision for a Reject pressed twice and stays in Suggesting" and "shows the server's answer while a Reject that another tab beat to Accept reloads the Page" in DocumentEditor.recovery-save-state.test.tsx.
 
-    expect(preparation).toContain("await queueDocumentSave(title, content");
-    expect(preparation).toContain('"get-document"');
-    expect(preparation).toContain("refreshedDocument.content !== content");
-    expect(preparation).toContain("title === lastSavedTitleRef.current.title");
-    expect(preparation).toContain("lastSavedTitleRef.current.title !== title");
-    expect(preparation).toContain("refreshedDocument.title !== title");
-    expect(source.match(/startSuggestionDraft\(readyDocument/g)).toHaveLength(
-      4,
-    );
-  });
+  // oracle-change: replaced by "shows the server's answer while a Reject that another tab beat to Accept reloads the Page" in DocumentEditor.recovery-save-state.test.tsx and "keeps a thread's highlight on text replaced before its new quote arrives" in VisualEditor.comment-highlights.test.tsx.
 
-  it("does not steal reply focus when activating a suggestion", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    const activation = source.slice(
-      source.indexOf("const activateSuggestion ="),
-      source.indexOf("const handleUtilityPanelChange ="),
-    );
-    expect(activation).not.toContain(".focus(");
-    expect(activation).toContain('block: "nearest"');
-    expect(activation).toContain("rect.top < viewport.top");
-  });
+  // oracle-change: replaced by DocumentEditor.page-ui.test.tsx "draws saved suggestions and the one being typed together", which types a suggestion beside a saved one.
 
-  it("freezes the suggestion editor while mode exit persists proposals", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
+  // oracle-change: replaced by "opens Discussion on the suggestion a link names" and "opens Discussion on a saved edit/proposal whose accept can't be placed instead of treating it as accepted" in DocumentEditor.recovery-save-state.test.tsx.
 
-    expect(source).toContain(
-      "if (!autosave && isSubmittingSuggestions) return",
-    );
-    expect(source).toContain("if (!autosave) setIsSubmittingSuggestions(true)");
-    expect(source).toMatch(
-      /suggestionEditorIsolation\.editable &&\s+!isStartingSuggestion &&\s+!isSubmittingSuggestions/,
-    );
-    expect(source).toContain(
-      "if (!autosave) setIsSubmittingSuggestions(false)",
-    );
-  });
-
-  it("keeps Suggesting enabled while accept and reject reconcile", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    const decision = source.slice(
-      source.indexOf("onDecideSuggestion={async"),
-      source.indexOf("canSuggest={canSuggest}"),
-    );
-
-    expect(decision).toContain("flushSuggestionDraft({ keepMode: true })");
-    expect(decision).toMatch(
-      /if \(continueSuggesting\) \{\s+const persisted = await flushSuggestionDraft\(\{ keepMode: true \}\)/,
-    );
-    expect(decision).toContain("suggestionDecisionInFlightRef.current = true");
-    expect(decision).toContain("suggestionDecisionInFlightRef.current = false");
-    expect(decision).toContain("if (result.suggestion.status !== decision)");
-    expect(decision).toContain("optimistic: false");
-    expect(source).toContain("!!pendingSuggestionDecision");
-    expect(decision).toContain("setPendingSuggestionDecision({");
-    expect(decision).toContain("continueSuggesting,");
-    expect(decision).toContain("await refreshSuggestionDecisionDocument(");
-    expect(decision).toContain('result.suggestion.status === "accepted"');
-    expect(decision).toContain("if (suggestion.id === editingSuggestionId)");
-    expect(source).toContain("setDecisionRefreshFailed(true)");
-    expect(source).toMatch(
-      /if \(decisionRefreshInFlightRef\.current === decisionGeneration\)\s+return \{ status: "in-flight" \}/,
-    );
-    expect(source).toContain(
-      "decisionRefreshInFlightRef.current = decisionGeneration",
-    );
-    expect(source).toContain(
-      "decisionGeneration !== suggestionDecisionGenerationRef.current",
-    );
-    expect(source).toMatch(
-      /decisionRefreshFailed &&\s+\(pendingSuggestionDecision \|\|\s+pendingProposalDecision\)/,
-    );
-    expect(source).toContain(
-      "if (!pendingSuggestionDecision?.continueSuggesting) return savedSuggestions",
-    );
-    expect(decision).not.toContain("setIsSuggesting(false)");
-  });
-
-  it("resets the live editor to canonical content before painting a rejected draft", () => {
-    const sessionSource = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-    const editorSource = readFileSync(
-      new URL("./VisualEditor.tsx", import.meta.url),
-      "utf8",
-    );
-
-    expect(sessionSource).toContain("contentResetKey={");
-    expect(sessionSource).toContain(
-      'pendingSuggestionDecision.optimistic ? "optimistic" : "canonical"',
-    );
-    expect(editorSource).toContain("useLayoutEffect(() => {");
-    expect(editorSource).toContain(
-      "appliedContentResetKeyRef.current === contentResetKey",
-    );
-    expect(editorSource).toContain(
-      ".setContent(nfmToDoc(content), { emitUpdate: false })",
-    );
-  });
-
-  it("composes saved and draft suggestion anchors in the active editor", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-
-    expect(source).toContain("suggestionSessionVisuals(");
-    expect(source).toContain("byId.set(suggestion.id");
-    expect(source).toContain("suggestions={visualSuggestions}");
-  });
-
-  it("does not open the narrow suggestion Sheet merely because a draft changed", () => {
-    expect(
-      documentEditorShowsUtilityPanelSheet({
-        utilityPanel: "comments",
-        commentsHistoryDrawerOpen: false,
-        hasUtilityRailSpace: false,
-        hasInlineCommentSpace: false,
-        selectedSuggestionId: null,
-      }),
-    ).toBe(false);
-  });
-
-  it("opens comments for deep links and conflicts without coupling mode exit to navigation", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      "utf8",
-    );
-
-    expect(
-      source.match(
-        /setUtilityPanel\("comments"\);\s+setCommentsBrowseOpen\(true\)/g,
-      ),
-    ).toHaveLength(2);
-    expect(source).not.toMatch(
-      /setIsSuggesting\(false\);[\s\S]{0,240}setUtilityPanel\("comments"\)/,
-    );
-  });
-
-  it("wakes live-editor flush reads from shared sync events instead of polling", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      {
-        encoding: "utf8",
-      },
-    );
-
-    expect(source).toContain("useDbSync({ onEvent: handleFlushRequestEvent })");
-    expect(source).toContain('event.source === "app-state"');
-    expect(source).toContain(
-      'event.key === flushRequestKey || event.key === "*"',
-    );
-    expect(source).toContain("void flushIfRequested()");
-    expect(source).toContain(
-      "const persistDocumentUpdatesRef = useRef(persistDocumentUpdates)",
-    );
-    expect(source).toContain("persistDocumentUpdatesRef.current(updates)");
-    expect(source).not.toMatch(
-      /useEffect\(\(\) => \{[\s\S]*?void flushIfRequested\(\)[\s\S]*?\}, \[[\s\S]*?persistDocumentUpdates,[\s\S]*?\]\);/,
-    );
-    expect(source).not.toContain("setTimeout(poll, 600)");
-    expect(source).not.toContain("setTimeout(flushIfRequested");
-  });
-
-  it("lets slash-created page references use the editor save pipeline", () => {
-    const documentEditorSource = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      {
-        encoding: "utf8",
-      },
-    );
-    const visualEditorSource = readFileSync(
-      new URL("./VisualEditor.tsx", import.meta.url),
-      {
-        encoding: "utf8",
-      },
-    );
-    const slashMenuSource = readFileSync(
-      new URL("./SlashCommandMenu.tsx", import.meta.url),
-      {
-        encoding: "utf8",
-      },
-    );
-
-    expect(documentEditorSource).toContain("const handleContentSaveNow");
-    expect(documentEditorSource).toContain("contentPersisted");
-    expect(visualEditorSource).toContain("onDraftPersisted");
-    expect(slashMenuSource).toContain(
-      "const persisted = await onDraftPersisted(content)",
-    );
-    expect(slashMenuSource).toContain("if (!persisted) throw new Error");
-    expect(slashMenuSource).not.toContain("useUpdateDocument");
-    expect(slashMenuSource).not.toContain("updateDocument.mutateAsync");
-  });
-
-  it("copies the open page route for local-file documents", () => {
-    const source = readFileSync(
-      new URL("./DocumentToolbar.tsx", import.meta.url),
-      {
-        encoding: "utf8",
-      },
-    );
-
-    expect(source).toContain("const pageUrl");
-    expect(source).toContain(
-      "const copyPageUrl = isLocalFileDocument ? pageUrl : shareUrl",
-    );
-    expect(source).toContain("writeClipboardText(copyPageUrl)");
-    expect(source).not.toContain("navigator.clipboard.writeText");
-  });
+  // oracle-change: replaced by the "/page" tests in SlashCommandMenu.undo.test.tsx and VisualEditor.comment-highlights.test.tsx, which make a page and save or take back its link, and "answers the page's immediate body save with whether the server kept it" in DocumentEditor.recovery-save-state.test.tsx.
 
   it("routes Content text-copy controls through the shared clipboard boundary", () => {
     const sources = [
@@ -3700,6 +3263,7 @@ describe("document editor layout", () => {
       "./extensions/VideoBlock.tsx",
       "../sidebar/NotionButton.tsx",
     ].map((path) =>
+      // source-read-ok: a boundary rule over five files; no copy control may call navigator.clipboard itself
       readFileSync(new URL(path, import.meta.url), { encoding: "utf8" }),
     );
 
@@ -3775,6 +3339,34 @@ describe("document editor layout", () => {
         position: 0,
       }),
     ).toBe("Untitled collection");
+  });
+
+  it("shows a linked file's folders in its breadcrumb without linking to them", () => {
+    const notes = "local-source-directory:vault:notes";
+    const year = "local-source-directory:vault:notes%2F2026";
+    const path = [
+      { id: notes, parentId: null, title: "notes", icon: null },
+      { id: year, parentId: notes, title: "2026", icon: null },
+      { id: "today", parentId: year, title: "Today", icon: null },
+      { id: "child", parentId: "today", title: "Child", icon: null },
+    ];
+
+    expect(
+      documentEditorBreadcrumbItems(
+        { id: "today", parentId: null, title: "Today", icon: null },
+        path,
+      ),
+    ).toEqual([
+      { title: "notes", icon: null, iconKind: "folder" },
+      { title: "2026", icon: null, iconKind: "folder" },
+      { id: "today", title: "Today", icon: null },
+    ]);
+    expect(
+      documentEditorBreadcrumbItems(
+        { id: "child", parentId: "today", title: "Child", icon: null },
+        path,
+      ).map((item) => item.id ?? `[${item.title}]`),
+    ).toEqual(["[notes]", "[2026]", "today", "child"]);
   });
 
   it("starts page breadcrumbs with the containing database", () => {
@@ -4187,31 +3779,9 @@ describe("document editor layout", () => {
     expect(items.map((item) => item.iconKind)).toEqual(["folder", "folder"]);
   });
 
-  it("keeps hover-open breadcrumb menus non-modal and uses folder icons", () => {
-    const source = readFileSync(
-      new URL("./DocumentToolbar.tsx", import.meta.url),
-      { encoding: "utf8" },
-    );
+  // oracle-change: replaced by DocumentToolbar.breadcrumb.test.tsx "marks folders and leaves the page usable while a hover menu is open", which hovers the menu.
 
-    expect(source).toMatch(/<DropdownMenu\s+modal=\{false\}/);
-    expect(source).toContain('item.iconKind === "folder"');
-    expect(source).toContain('menuItem.iconKind === "folder"');
-  });
-
-  it("keeps filesystem time separate from the SQL save watermark", () => {
-    const source = readFileSync(
-      new URL("./DocumentEditor.tsx", import.meta.url),
-      {
-        encoding: "utf8",
-      },
-    );
-
-    expect(source).toContain(
-      "const sqlUpdatedAt = documentUpdatedAtRef.current",
-    );
-    expect(source).toContain("updatedAt: sqlUpdatedAt ?? persisted.updatedAt");
-    expect(source).toContain("updatedAt: document.updatedAt");
-  });
+  // oracle-change: replaced by "keeps the Page's own save time when an agent writes its linked file" in DocumentEditor.recovery-save-state.test.tsx.
 
   it("saves a new page after its own title edit instead of parking it in a draft", () => {
     // A new page: the query already holds the typed title, the save base is "".

@@ -4,6 +4,12 @@ import {
   useActionMutation,
 } from "@agent-native/core/client/hooks";
 import { useOrg } from "@agent-native/core/client/org";
+import type { FilterCounts } from "@agent-native/toolkit/app/filters";
+import {
+  libraryFilterCounts,
+  type LibraryFilterCounts,
+} from "@shared/library-filters";
+import type { RecordingBatchItem } from "@shared/recording-batch";
 import type { RecordingKind } from "@shared/recording-kind";
 import {
   useInfiniteQuery,
@@ -52,16 +58,27 @@ export interface RecordingSummary {
   height: number;
   transcriptStatus?: "pending" | "streaming" | "ready" | "failed" | null;
   transcriptHasText?: boolean;
+  /** From Content only: the page the Clip was uploaded to. */
+  contentPageUrl?: string | null;
 }
 
 export interface ListRecordingsArgs {
-  view?: "library" | "shared" | "space" | "archive" | "trash" | "all";
+  view?:
+    | "library"
+    | "shared"
+    | "space"
+    | "archive"
+    | "trash"
+    | "all"
+    | "from-content";
   /** "image" is the Screenshots view; omitted means clips and screenshots. */
   kind?: "video" | "image" | "all";
   folderId?: string | null;
   spaceId?: string | null;
   tag?: string | null;
   search?: string | null;
+  source?: "clips" | "content" | "all";
+  filters?: string;
   sort?: "recent" | "views" | "oldest";
   limit?: number;
   offset?: number;
@@ -253,24 +270,65 @@ export function useInfiniteRecordings(
   return query;
 }
 
-export function useRecordingsCount(
-  args: Omit<ListRecordingsArgs, "limit" | "offset"> = {},
-  options: { enabled?: boolean } = {},
+function useRecordingsCountQuery<T>(
+  args: Omit<ListRecordingsArgs, "limit" | "offset">,
+  options: { enabled?: boolean },
+  select: (data: unknown) => T | undefined,
 ) {
   const normalizedArgs = Object.fromEntries(
     Object.entries(args).filter(([, value]) => value != null),
   );
-  return useActionQuery<number>(
+  return useActionQuery<T | undefined>(
     "list-recordings",
     { ...normalizedArgs, countOnly: true } as any,
     {
-      select: (data: any) =>
-        typeof data?.total === "number" ? data.total : undefined,
+      select,
       retry: false,
       throwOnError: false,
-      enabled: options.enabled,
+      enabled: options.enabled ?? true,
     },
   );
+}
+
+function selectRecordingsTotal(data: unknown): number | undefined {
+  return typeof data === "object" &&
+    data !== null &&
+    "total" in data &&
+    typeof data.total === "number"
+    ? data.total
+    : undefined;
+}
+
+export function useRecordingsCount(
+  args: Omit<ListRecordingsArgs, "limit" | "offset"> = {},
+  options: { enabled?: boolean } = {},
+) {
+  return useRecordingsCountQuery(args, options, selectRecordingsTotal);
+}
+
+export interface LibraryFilterSummary {
+  counts: FilterCounts;
+  tags: string[];
+}
+
+function selectLibraryFilterSummary(
+  data: unknown,
+): LibraryFilterSummary | undefined {
+  if (typeof data !== "object" || data === null || !("counts" in data)) {
+    return undefined;
+  }
+  const tags = "tags" in data && Array.isArray(data.tags) ? data.tags : [];
+  return {
+    counts: libraryFilterCounts(data.counts as LibraryFilterCounts),
+    tags: tags.filter((tag): tag is string => typeof tag === "string"),
+  };
+}
+
+export function useLibraryFilterSummary(
+  args: Omit<ListRecordingsArgs, "limit" | "offset">,
+  options: { enabled?: boolean } = {},
+) {
+  return useRecordingsCountQuery(args, options, selectLibraryFilterSummary);
 }
 
 export interface SearchHit {
@@ -358,16 +416,98 @@ export function useMoveRecording() {
   >("move-recording");
 }
 
+function withoutIds<T extends { id: string }>(
+  recordings: T[],
+  recordingIds: ReadonlySet<string>,
+): T[] {
+  return recordings.filter((recording) => !recordingIds.has(recording.id));
+}
+
+export function removeRecordingsFromListData(
+  data: unknown,
+  recordingIds: ReadonlySet<string>,
+): unknown {
+  if (isInfiniteRecordingsData(data)) {
+    const pages = data.pages.map((page) => {
+      const recordings = withoutIds(page.recordings, recordingIds);
+      return recordings.length === page.recordings.length
+        ? page
+        : { ...page, recordings };
+    });
+    return pages.some((page, i) => page !== data.pages[i])
+      ? { ...data, pages }
+      : data;
+  }
+  if (isFlatRecordingsData(data)) {
+    const recordings = withoutIds(data.recordings, recordingIds);
+    return recordings.length === data.recordings.length
+      ? data
+      : { ...data, recordings };
+  }
+  return data;
+}
+
+function isFlatRecordingsData(
+  data: unknown,
+): data is { recordings: RecordingSummary[] } {
+  return (
+    typeof data === "object" &&
+    data !== null &&
+    "recordings" in data &&
+    Array.isArray(data.recordings)
+  );
+}
+
+function isInfiniteRecordingsData(
+  data: unknown,
+): data is InfiniteRecordingsData {
+  return (
+    typeof data === "object" &&
+    data !== null &&
+    "pages" in data &&
+    Array.isArray(data.pages) &&
+    data.pages.every(isFlatRecordingsData)
+  );
+}
+
+type TrashResult =
+  | { id: string; trashedAt: string | null }
+  | { results: RecordingBatchItem[] };
+
+export function trashedRecordingIds(result: TrashResult): Set<string> {
+  if ("results" in result) {
+    return new Set(
+      result.results
+        .filter((item) => item.status !== "skipped")
+        .map((item) => item.id),
+    );
+  }
+  return new Set(result.trashedAt ? [result.id] : []);
+}
+
 export function useTrashRecording() {
-  return useActionMutation<any, { id: string }>("trash-recording");
+  const queryClient = useQueryClient();
+  return useActionMutation<
+    TrashResult,
+    { id?: string; ids?: string[] },
+    "trash-recording"
+  >("trash-recording", {
+    onSuccess: (result) => {
+      const ids = trashedRecordingIds(result);
+      queryClient.setQueriesData(
+        { queryKey: ["action", "list-recordings"] },
+        (old: unknown) => removeRecordingsFromListData(old, ids),
+      );
+    },
+  });
 }
 
 export function useArchiveRecording() {
-  return useActionMutation<any, { id: string }>("archive-recording");
+  return useActionMutation("archive-recording");
 }
 
 export function useRestoreRecording() {
-  return useActionMutation<any, { id: string }>("restore-recording");
+  return useActionMutation("restore-recording");
 }
 
 export function useRenameRecording() {

@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const recordActionAudit = vi.fn(async () => {});
 vi.mock("./record.js", () => ({ recordActionAudit }));
+const insertAuditEvent = vi.fn(async (_event: unknown) => {});
+vi.mock("./store.js", () => ({ insertAuditEvent }));
 
 const { defineAction } = await import("../action.js");
 
@@ -28,6 +30,32 @@ describe("defineAction audit wrapper", () => {
     expect(call.result).toEqual({ deleted: "t1" });
   });
 
+  it("hands the audit to a run that defers it, and records nothing itself", async () => {
+    const deferred: unknown[] = [];
+    const action = defineAction({
+      description: "save a thing",
+      run: async (args: { id: string }) => ({ saved: args.id }),
+    });
+
+    await action.run(
+      { id: "t1" },
+      {
+        caller: "mcp",
+        actionName: "save-thing",
+        deferAudit: (audit) => deferred.push(audit),
+      },
+    );
+
+    expect(recordActionAudit).not.toHaveBeenCalled();
+    expect(deferred).toEqual([
+      expect.objectContaining({
+        status: "success",
+        result: { saved: "t1" },
+        ctx: expect.objectContaining({ actionName: "save-thing" }),
+      }),
+    ]);
+  });
+
   it("records errors as status:error and rethrows the original error", async () => {
     const action = defineAction({
       description: "explode",
@@ -43,6 +71,35 @@ describe("defineAction audit wrapper", () => {
     const call = recordActionAudit.mock.calls[0][0] as any;
     expect(call.status).toBe("error");
     expect(call.error).toBeInstanceOf(Error);
+  });
+
+  it("records a write whose thrown value cannot be classified", async () => {
+    const actual =
+      await vi.importActual<typeof import("./record.js")>("./record.js");
+    recordActionAudit.mockImplementationOnce(actual.recordActionAudit as any);
+    const thrown = new Proxy(new Error("Handler failed"), {
+      get(target, key, receiver) {
+        if (key === "actionContractError" || key === "errorCode") {
+          throw new Error("Classification accessor failed");
+        }
+        return Reflect.get(target, key, receiver);
+      },
+    });
+    const action = defineAction({
+      description: "edit a document",
+      run: async () => {
+        throw thrown;
+      },
+    });
+
+    await expect(
+      action.run({}, { caller: "tool", actionName: "edit-doc" }),
+    ).rejects.toThrow("The call failed, and its error could not be read.");
+    expect(insertAuditEvent).toHaveBeenCalledTimes(1);
+    expect(insertAuditEvent.mock.calls[0][0]).toMatchObject({
+      status: "error",
+      errorCode: "error_unreadable",
+    });
   });
 
   it("does not audit read-only (GET) actions by default", async () => {

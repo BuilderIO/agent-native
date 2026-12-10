@@ -36,6 +36,14 @@
   --ring: 0 0% 15%;
   --suggestion: 207 39% 46%;
 
+  /* Analytics charts kept in a page draw with Analytics' colors. */
+  --brand-blue: #0284c7;
+  --brand-green: #16a34a;
+  --brand-orange: #d97706;
+  --brand-purple: #7c3aed;
+  --brand-red: #dc2626;
+  --brand-teal: #0d9488;
+
   --radius: 0.375rem;
 
   --sidebar-background: 0 0% 98%;
@@ -47,10 +55,69 @@
   --sidebar-border: 0 0% 92%;
   --sidebar-ring: 0 0% 15%;
   --sidebar-muted: 0 0% 34%;
+
+  /* Block colors, keyed by the color names documents store. Each text color
+     keeps 4.5:1 contrast on the page and on its own background in both
+     themes. */
+  --block-color-gray: #525252;
+  --block-color-brown: #905a33;
+  --block-color-orange: #ca3500;
+  --block-color-yellow: #a65f00;
+  --block-color-green: #008236;
+  --block-color-blue: #1447e6;
+  --block-color-purple: #8200db;
+  --block-color-pink: #c6005c;
+  --block-color-red: #c10007;
+
+  --block-bg-gray: #73737319;
+  --block-bg-brown: #c67f4d19;
+  --block-bg-orange: #ff690019;
+  --block-bg-yellow: #f0b10019;
+  --block-bg-green: #00c95019;
+  --block-bg-blue: #2b7fff19;
+  --block-bg-purple: #ad46ff19;
+  --block-bg-pink: #f6339a19;
+  --block-bg-red: #fb2c3619;
+
+  /* Active filter and sort chips in collection views. */
+  --database-chip: #2383e2;
+  --database-chip-foreground: #0f5ea8;
+
+  /* Notices to read before acting, such as importing pages a second time. */
+  --warning: #fffbeb;
+  --warning-border: #fcd34d;
+  --warning-foreground: #92400e;
+
+  /* A check's dot where a part of the page doesn't pass. */
+  --page-check-miss: #d97706;
+
+  --code-token-keyword: 280 70% 48%;
+  --code-token-string: 120 40% 31%;
+  --code-token-number: 30 80% 32%;
+  --code-token-type: 190 70% 29%;
+  --code-token-title: 210 70% 40%;
+  --code-token-tag: 350 65% 44%;
+  --code-token-attr: 40 70% 29%;
+  --code-token-variable: 0 60% 45%;
+  --code-token-regexp: 0 65% 44%;
+  --code-token-symbol: 280 50% 47%;
+  --code-token-deletion: 0 60% 45%;
 }
 
 @theme {
   --color-sidebar-muted: hsl(var(--sidebar-muted));
+  /* Checked, selected, and focused controls in collection views, the same in
+     light and dark mode. */
+  --color-database-blue: #2383e2;
+  --color-database-blue-foreground: #fff;
+  --color-database-chip: var(--database-chip);
+  --color-database-chip-foreground: var(--database-chip-foreground);
+  --color-warning: var(--warning);
+  --color-warning-border: var(--warning-border);
+  --color-warning-foreground: var(--warning-foreground);
+  /* The Clip player stays dark in both themes, like Clips' own player. */
+  --color-player-control: hsl(0 0% 0%);
+  --color-player-control-foreground: hsl(0 0% 100%);
   /* Comment cards: resting in the margin, floating as a popover, and the
      lifted state for the hovered, focused, or selected thread. */
   --shadow-comment-card:
@@ -87,6 +154,13 @@
   --destructive-foreground: 0 0% 100%;
   --suggestion: 207 55% 68%;
 
+  --brand-blue: #00b5ff;
+  --brand-green: #22c55e;
+  --brand-orange: #f59e0b;
+  --brand-purple: #a78bfa;
+  --brand-red: #ef4444;
+  --brand-teal: #48ffe4;
+
   --border: 0 0% 24%;
   --input: 0 0% 24%;
   --ring: 0 0% 50%;
@@ -100,6 +174,47 @@
   --sidebar-border: 0 0% 20%;
   --sidebar-ring: 0 0% 60%;
   --sidebar-muted: 0 0% 50%;
+
+  --block-color-gray: #a1a1a1;
+  --block-color-brown: #e0b491;
+  --block-color-orange: #ffb86a;
+  --block-color-yellow: #ffdf20;
+  --block-color-green: #7bf1a8;
+  --block-color-blue: #8ec5ff;
+  --block-color-purple: #dab2ff;
+  --block-color-pink: #fda5d5;
+  --block-color-red: #ffa2a2;
+
+  --block-bg-gray: #73737326;
+  --block-bg-brown: #c67f4d26;
+  --block-bg-orange: #ff690026;
+  --block-bg-yellow: #f0b10026;
+  --block-bg-green: #00c95026;
+  --block-bg-blue: #2b7fff26;
+  --block-bg-purple: #ad46ff26;
+  --block-bg-pink: #f6339a26;
+  --block-bg-red: #fb2c3626;
+
+  --database-chip: #529cca;
+  --database-chip-foreground: #8ec7ff;
+
+  --warning: #451a034d;
+  --warning-border: #92400e;
+  --warning-foreground: #fde68a;
+
+  --page-check-miss: #f59e0b;
+
+  --code-token-keyword: 280 70% 70%;
+  --code-token-string: 120 40% 58%;
+  --code-token-number: 30 80% 60%;
+  --code-token-type: 190 70% 55%;
+  --code-token-title: 210 70% 65%;
+  --code-token-tag: 350 65% 68%;
+  --code-token-attr: 40 70% 60%;
+  --code-token-variable: 0 60% 68%;
+  --code-token-regexp: 0 65% 68%;
+  --code-token-symbol: 280 50% 70%;
+  --code-token-deletion: 0 60% 68%;
 }
 
 @layer base {
@@ -295,10 +410,10 @@
   min-height: max(320px, 50vh);
 }
 
-.notion-editor {
+.content-editor {
   outline: none;
-  --notion-indent-size: 1.75rem;
-  --notion-list-marker-size: 0.5em;
+  --content-indent-size: 1.75rem;
+  --content-list-marker-size: 0.5em;
   font-family:
     "Inter Variable",
     "Inter",
@@ -311,29 +426,216 @@
   tab-size: 4;
 }
 
-.visual-editor-wrapper .notion-editor {
+.visual-editor-wrapper .content-editor {
   min-height: max(320px, 50vh);
 }
 
-.block-field-content .visual-editor-wrapper,
-.block-field-content .visual-editor-wrapper .notion-editor {
-  min-height: 6rem;
+/* Checks: a dot beside each part of the page that doesn't pass. Its shape
+   says which answer it is, so color is never the only sign. */
+.page-check-marks {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.page-check-mark {
+  position: absolute;
+  top: var(--page-check-top);
+  inset-inline-start: var(--page-check-inset);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  color: hsl(var(--muted-foreground));
+  pointer-events: auto;
+}
+
+.page-check-mark:hover,
+.page-check-mark[data-state="open"] {
+  background: hsl(var(--muted));
+}
+
+.page-check-mark:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 1px;
+}
+
+.page-check-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+}
+
+.page-check-dot[data-shape="filled"] {
+  background: var(--page-check-miss);
+}
+
+.page-check-dot[data-shape="hollow"] {
+  border: 1.5px solid hsl(var(--muted-foreground));
+}
+
+.page-check-dot[data-shape="ring"] {
+  border: 1.5px dashed hsl(var(--muted-foreground));
+}
+
+.page-check-mark-count {
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  .page-check-mark {
+    min-width: 32px;
+    height: 32px;
+  }
+}
+
+@media print {
+  .page-check-marks {
+    display: none;
+  }
+}
+
+/* TipTap injects these for `.ProseMirror` only once an editor exists. The
+   static body that stands in for the editor needs them to wrap and space text
+   exactly as the editor that replaces it. */
+.content-editor[data-static-document-body] {
+  position: relative;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  white-space: break-spaces;
+  -webkit-font-variant-ligatures: none;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0;
+}
+
+.content-editor[data-static-document-body] [contenteditable="false"] {
+  white-space: normal;
+}
+
+.content-editor[data-static-document-body] pre {
+  white-space: pre-wrap;
 }
 
 .content-reference-preview .visual-editor-wrapper,
-.content-reference-preview .visual-editor-wrapper .notion-editor {
+.content-reference-preview .visual-editor-wrapper .content-editor {
   min-height: 0;
 }
 
-.content-reference-preview .notion-editor {
+@property --content-table-reach {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@container page (min-width: 48rem) {
+  [data-content-page-body]:not([data-full-width]):not([data-review-margin]) {
+    --content-table-reach: calc((100cqw - 48rem) / 2 + 3rem);
+  }
+}
+
+[data-content-page-body]
+  .content-editor
+  > *
+  > .plan-block-node:is(
+    [data-block-type="inline-database"],
+    [data-block-type="linked-collection"]
+  )
+  [data-content-table-surface] {
+  max-width: none;
+  margin-inline-end: calc(-1 * var(--content-table-reach));
+}
+
+/* A new page's starting points float over its empty body, so the whole body
+   still takes a click to start writing and nothing moves when they go. */
+.content-new-page-body {
+  position: relative;
+}
+
+.content-new-page-body
+  .content-editor
+  p.is-new-page-empty.is-editor-empty:first-child::before {
+  content: none;
+}
+
+.content-new-page-start {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 1;
+  display: none;
+  margin: 0;
+  padding-inline: inherit;
+  font-family:
+    "Inter Variable",
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: hsl(var(--muted-foreground) / 0.6);
+  pointer-events: none;
+}
+
+/* Gate on ProseMirror's own empty mark, not React state: it drops on the
+   keystroke that adds text, so the overlay never sits over typed words. */
+.content-new-page-body:has(
+    .content-editor > p.is-new-page-empty:first-child:not([data-indent])
+  )
+  .content-new-page-start {
+  display: block;
+}
+
+.content-new-page-start__action {
+  border-radius: 2px;
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: hsl(var(--muted-foreground) / 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    color 120ms ease-out,
+    text-decoration-color 120ms ease-out;
+}
+
+.content-new-page-start__action:hover {
+  color: hsl(var(--muted-foreground));
+  text-decoration-color: currentColor;
+}
+
+.content-new-page-start__action:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* A public page's sub-pages and sign-up card follow its body, so the body
+   takes only the room its blocks need. */
+.content-public-reader-body .visual-editor-wrapper,
+.content-public-reader-body .visual-editor-wrapper .content-editor {
+  min-height: 0;
+}
+
+.content-reference-preview .content-editor {
   font-size: 0.875rem;
 }
 
-.notion-editor > *:first-child {
+.content-editor > *:first-child {
   margin-top: 0;
 }
 
-.notion-editor h1 {
+.content-editor h1 {
   font-size: 1.875em;
   font-weight: 700;
   margin: 1.4em 0 0.3em;
@@ -341,7 +643,7 @@
   letter-spacing: -0.025em;
 }
 
-.notion-editor h2 {
+.content-editor h2 {
   font-size: 1.5em;
   font-weight: 600;
   margin: 1.2em 0 0.25em;
@@ -349,28 +651,28 @@
   letter-spacing: -0.015em;
 }
 
-.notion-editor h3 {
+.content-editor h3 {
   font-size: 1.25em;
   font-weight: 600;
   margin: 1em 0 0.2em;
   line-height: 1.4;
 }
 
-.notion-editor h4 {
+.content-editor h4 {
   font-size: 1.05em;
   font-weight: 600;
   margin: 0.9em 0 0.15em;
   line-height: 1.45;
 }
 
-.notion-editor h5 {
+.content-editor h5 {
   font-size: 1em;
   font-weight: 600;
   margin: 0.8em 0 0.15em;
   line-height: 1.5;
 }
 
-.notion-editor h6 {
+.content-editor h6 {
   font-size: 0.95em;
   font-weight: 600;
   margin: 0.75em 0 0.15em;
@@ -378,51 +680,51 @@
   color: hsl(var(--muted-foreground));
 }
 
-.notion-editor p {
+.content-editor p {
   margin: 0.5em 0;
   min-height: 1.5em;
 }
 
-.notion-editor [data-nfm-indent="1"] {
-  margin-left: var(--notion-indent-size);
+.content-editor [data-nfm-indent="1"] {
+  margin-left: var(--content-indent-size);
 }
 
-.notion-editor [data-nfm-indent="2"] {
-  margin-left: calc(var(--notion-indent-size) * 2);
+.content-editor [data-nfm-indent="2"] {
+  margin-left: calc(var(--content-indent-size) * 2);
 }
 
-.notion-editor [data-nfm-indent="3"] {
-  margin-left: calc(var(--notion-indent-size) * 3);
+.content-editor [data-nfm-indent="3"] {
+  margin-left: calc(var(--content-indent-size) * 3);
 }
 
-.notion-editor [data-nfm-indent="4"] {
-  margin-left: calc(var(--notion-indent-size) * 4);
+.content-editor [data-nfm-indent="4"] {
+  margin-left: calc(var(--content-indent-size) * 4);
 }
 
-.notion-editor [data-nfm-indent="5"] {
-  margin-left: calc(var(--notion-indent-size) * 5);
+.content-editor [data-nfm-indent="5"] {
+  margin-left: calc(var(--content-indent-size) * 5);
 }
 
-.notion-editor [data-nfm-indent="6"] {
-  margin-left: calc(var(--notion-indent-size) * 6);
+.content-editor [data-nfm-indent="6"] {
+  margin-left: calc(var(--content-indent-size) * 6);
 }
 
-.notion-editor [data-nfm-indent="7"] {
-  margin-left: calc(var(--notion-indent-size) * 7);
+.content-editor [data-nfm-indent="7"] {
+  margin-left: calc(var(--content-indent-size) * 7);
 }
 
-.notion-editor [data-nfm-indent="8"] {
-  margin-left: calc(var(--notion-indent-size) * 8);
+.content-editor [data-nfm-indent="8"] {
+  margin-left: calc(var(--content-indent-size) * 8);
 }
 
-.notion-editor p.is-editor-empty:first-child::before,
-.notion-editor p.is-empty::before,
-.notion-editor h1.is-empty::before,
-.notion-editor h2.is-empty::before,
-.notion-editor h3.is-empty::before,
-.notion-editor h4.is-empty::before,
-.notion-editor h5.is-empty::before,
-.notion-editor h6.is-empty::before {
+.content-editor p.is-editor-empty:first-child::before,
+.content-editor p.is-empty::before,
+.content-editor h1.is-empty::before,
+.content-editor h2.is-empty::before,
+.content-editor h3.is-empty::before,
+.content-editor h4.is-empty::before,
+.content-editor h5.is-empty::before,
+.content-editor h6.is-empty::before {
   content: attr(data-placeholder);
   float: left;
   color: hsl(var(--muted-foreground));
@@ -430,12 +732,12 @@
   height: 0;
 }
 
-.notion-editor blockquote p.is-empty::before {
+.content-editor blockquote p.is-empty::before {
   color: hsl(var(--muted-foreground) / 0.7);
   font-weight: 500;
 }
 
-.notion-toggle__body-placeholder {
+.content-toggle__body-placeholder {
   margin: 0.2rem 0 0.1rem;
   width: 100%;
   border-radius: 6px;
@@ -447,45 +749,52 @@
     color 120ms ease-out;
 }
 
-.notion-toggle__body-placeholder::before {
+.content-toggle__body-placeholder::before {
   color: hsl(var(--muted-foreground));
 }
 
-.notion-toggle__body-placeholder--empty-node {
+.content-toggle__body-placeholder--empty-node {
   color: hsl(var(--muted-foreground));
 }
 
-.notion-toggle__body-placeholder:hover {
+.content-toggle__body-placeholder:hover {
   background: hsl(var(--muted));
 }
 
-.notion-editor ul:not(.notion-task-list),
-.notion-editor ol {
+.content-editor ul:not(.content-task-list),
+.content-editor ol {
   list-style: none;
   padding-left: 0;
   margin: 0.5em 0;
 }
 
-.notion-editor ol {
-  counter-reset: notion-list-counter;
+.content-editor ol {
+  counter-reset: content-list-counter;
 }
 
-.notion-editor li {
+.content-editor li {
   margin: 0.2em 0;
 }
-.notion-editor li p {
+.content-editor li p {
+  margin: 0;
+}
+.content-editor li > ul:not(.content-task-list),
+.content-editor li > ol,
+.content-editor li > .content-task-list,
+.content-editor .content-task-list li > div > ul,
+.content-editor .content-task-list li > div > ol {
   margin: 0;
 }
 
-.notion-editor ul:not(.notion-task-list) > li,
-.notion-editor ol > li {
+.content-editor ul:not(.content-task-list) > li,
+.content-editor ol > li {
   display: grid;
   grid-template-columns: minmax(1rem, auto) minmax(0, 1fr);
   column-gap: 0.5em;
 }
 
-.notion-editor ul:not(.notion-task-list) > li::before,
-.notion-editor ol > li::before {
+.content-editor ul:not(.content-task-list) > li::before,
+.content-editor ol > li::before {
   display: block;
   min-width: 1rem;
   text-align: center;
@@ -493,14 +802,14 @@
   line-height: 1.7;
 }
 
-.notion-editor ol > li::before {
+.content-editor ol > li::before {
   text-align: right;
 }
 
-.notion-editor ul:not(.notion-task-list) > li::before {
+.content-editor ul:not(.content-task-list) > li::before {
   content: "";
-  width: var(--notion-list-marker-size);
-  height: var(--notion-list-marker-size);
+  width: var(--content-list-marker-size);
+  height: var(--content-list-marker-size);
   min-width: 0;
   align-self: start;
   justify-self: center;
@@ -509,13 +818,13 @@
   background: currentColor;
 }
 
-.notion-editor
-  ul:not(.notion-task-list)
-  ul:not(.notion-task-list)
+.content-editor
+  ul:not(.content-task-list)
+  ul:not(.content-task-list)
   > li::before {
   content: "";
-  width: var(--notion-list-marker-size);
-  height: var(--notion-list-marker-size);
+  width: var(--content-list-marker-size);
+  height: var(--content-list-marker-size);
   min-width: 0;
   align-self: start;
   justify-self: center;
@@ -526,14 +835,14 @@
   box-sizing: border-box;
 }
 
-.notion-editor
-  ul:not(.notion-task-list)
-  ul:not(.notion-task-list)
-  ul:not(.notion-task-list)
+.content-editor
+  ul:not(.content-task-list)
+  ul:not(.content-task-list)
+  ul:not(.content-task-list)
   > li::before {
   content: "";
-  width: var(--notion-list-marker-size);
-  height: var(--notion-list-marker-size);
+  width: var(--content-list-marker-size);
+  height: var(--content-list-marker-size);
   min-width: 0;
   align-self: start;
   justify-self: center;
@@ -541,47 +850,48 @@
   background: currentColor;
 }
 
-.notion-editor ol > li {
-  counter-increment: notion-list-counter;
+.content-editor ol > li {
+  counter-increment: content-list-counter;
 }
 
-.notion-editor ol > li::before {
-  content: counter(notion-list-counter) ".";
+.content-editor ol > li::before {
+  content: counter(content-list-counter) ".";
 }
 
-.notion-editor ol ol > li::before {
-  content: counter(notion-list-counter, lower-alpha) ".";
+.content-editor ol ol > li::before {
+  content: counter(content-list-counter, lower-alpha) ".";
 }
 
-.notion-editor ol ol ol > li::before {
-  content: counter(notion-list-counter, lower-roman) ".";
+.content-editor ol ol ol > li::before {
+  content: counter(content-list-counter, lower-roman) ".";
 }
 
-.notion-editor ul:not(.notion-task-list) > li > ul,
-.notion-editor ul:not(.notion-task-list) > li > ol,
-.notion-editor ol > li > ul,
-.notion-editor ol > li > ol {
+/* Every block in an item goes in the text column, not only nested lists. A
+   second paragraph or a code block left to auto-placement lands under the
+   marker, and the marker's auto track widens to fit it, squeezing the text. */
+.content-editor ul:not(.content-task-list) > li > *,
+.content-editor ol > li > * {
   grid-column: 2;
 }
 
-.notion-editor .notion-task-list {
+.content-editor .content-task-list {
   list-style: none;
   padding-left: 0;
   margin: 0.5em 0;
 }
-.notion-editor .notion-task-list li {
+.content-editor .content-task-list li {
   display: grid;
   grid-template-columns: 1rem minmax(0, 1fr);
   column-gap: 0.5em;
 }
-.notion-editor .notion-task-list li label {
+.content-editor .content-task-list li label {
   display: flex;
   align-items: center;
   align-self: start;
   min-height: 1.7em;
   margin-top: 0;
 }
-.notion-editor .notion-task-list li label input[type="checkbox"] {
+.content-editor .content-task-list li label input[type="checkbox"] {
   width: 16px;
   height: 16px;
   margin: 0;
@@ -590,43 +900,38 @@
   cursor: pointer;
   accent-color: hsl(210 100% 52%);
 }
-.notion-editor .notion-task-list li[data-checked="true"] > div > p {
+.content-editor .content-task-list li[data-checked="true"] > div > p {
   text-decoration: line-through;
   color: hsl(var(--muted-foreground));
 }
 
-.notion-editor .notion-task-list li > ul,
-.notion-editor .notion-task-list li > ol {
+.content-editor .content-task-list li > ul,
+.content-editor .content-task-list li > ol {
   grid-column: 2;
 }
 
-.notion-editor blockquote {
+.content-editor blockquote {
   border-left: 4px solid hsl(var(--foreground));
   padding: 0.125rem 0 0.125rem 1.35rem;
   margin: 0.75em 0;
 }
 
-.notion-editor blockquote > :first-child {
+.content-editor blockquote > :first-child {
   margin-top: 0;
 }
 
-.notion-editor blockquote > :last-child {
+.content-editor blockquote > :last-child {
   margin-bottom: 0;
 }
 
-.notion-editor .notion-code-block-wrapper {
-  margin: 0.6em 0;
-  border-radius: 6px;
-  background: hsl(var(--muted));
-}
-.notion-editor .notion-code-block-header {
+.content-editor .content-code-block-header {
   display: flex;
   align-items: center;
   border-radius: 6px 6px 0 0;
   padding: 6px 12px;
   border-bottom: 1px solid hsl(var(--border) / 0.5);
 }
-.notion-code-lang-btn {
+.content-code-lang-btn {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -639,71 +944,58 @@
   cursor: pointer;
   transition: background-color 0.15s;
 }
-.notion-code-lang-btn:hover {
+.content-code-lang-btn:hover {
   background: hsl(var(--accent));
   color: hsl(var(--foreground));
 }
-.notion-code-lang-btn--readonly,
-.notion-code-lang-btn--readonly:hover {
+.content-code-lang-btn--readonly,
+.content-code-lang-btn--readonly:hover {
   cursor: default;
   background: transparent;
   color: hsl(var(--muted-foreground));
 }
-.notion-code-lang-picker {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  z-index: 50;
-  width: 200px;
-  margin-top: 4px;
-  border-radius: 8px;
-  border: 1px solid hsl(var(--border));
-  background: hsl(var(--popover));
-  box-shadow: 0 4px 16px hsl(0 0% 0% / 0.2);
-  overflow: hidden;
-}
-.notion-code-lang-search {
-  width: 100%;
-  padding: 8px 10px;
-  font-size: 0.8rem;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid hsl(var(--border));
-  color: hsl(var(--foreground));
-  outline: none;
-}
-.notion-code-lang-search::placeholder {
-  color: hsl(var(--muted-foreground) / 0.6);
-}
-.notion-code-lang-list {
-  max-height: 200px;
-  overflow-y: auto;
-  padding: 4px;
-}
-.notion-code-lang-option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 5px 8px;
-  font-size: 0.8rem;
-  color: hsl(var(--foreground));
-  background: transparent;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  text-align: left;
-}
-.notion-code-lang-option:hover {
-  background: hsl(var(--accent));
-}
-.notion-code-lang-option.active {
-  color: hsl(var(--primary));
+.content-code-lang-btn--icon {
+  justify-content: center;
+  width: 24px;
+  padding: 0;
 }
 
-.notion-editor .notion-code-block-wrapper pre,
-.notion-editor .notion-code-block,
-.notion-editor pre {
+/* A code block's language, wrapping and Copy, over the room the block keeps
+   at its top. Only its buttons take the pointer; the rest of it is the
+   block's. */
+.content-code-block-bar {
+  position: absolute;
+  top: var(--code-block-bar-top);
+  left: var(--code-block-bar-left);
+  z-index: 10;
+  width: var(--code-block-bar-width);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px 0;
+  pointer-events: none;
+}
+.content-code-block-bar .content-code-lang-btn {
+  height: 24px;
+  pointer-events: auto;
+}
+/* The block's own background is the accent color in light mode, so a
+   pressed or hovered button there needs a darker tint to show. */
+.content-code-block-bar
+  .content-code-lang-btn:not(.content-code-lang-btn--readonly):hover,
+.content-code-block-bar .content-code-lang-btn--active {
+  background: hsl(var(--muted-foreground) / 0.16);
+  color: hsl(var(--foreground));
+}
+.content-code-block-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: auto;
+}
+
+.content-editor .content-code-block,
+.content-editor pre {
   font-family: "JetBrains Mono Variable", "JetBrains Mono", monospace;
   font-size: 0.85rem;
   background: transparent;
@@ -713,16 +1005,24 @@
   overflow-x: auto;
   line-height: 1.55;
 }
-.notion-editor .notion-code-block-wrapper pre {
-  background: hsl(var(--muted));
-  border-radius: 0 0 6px 6px;
-}
-.notion-editor .notion-code-block {
+.content-editor .content-code-block {
   background: hsl(var(--muted));
   border-radius: 6px;
   margin: 0.6em 0;
+  padding: 0;
 }
-.notion-editor pre code {
+.content-editor .content-code-block code {
+  display: block;
+  overflow-x: auto;
+  padding: 0.9em 1.1em;
+  /* Room for the block's bar, which shows on hover or with the cursor in it. */
+  padding-top: 2.5em;
+}
+.content-editor .content-code-block[data-wrap="true"] code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.content-editor pre code {
   white-space: pre;
   font-family: inherit;
   background: none;
@@ -731,79 +1031,254 @@
   font-size: inherit;
   color: inherit;
 }
+@property --content-code-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes content-code-fade {
+  0%,
+  90% {
+    --content-code-fade: 2em;
+  }
+  100% {
+    --content-code-fade: 0px;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .content-editor .content-code-block code {
+    mask-image: linear-gradient(
+      to left,
+      transparent,
+      #000 var(--content-code-fade)
+    );
+    animation: content-code-fade linear both;
+    animation-timeline: scroll(self inline);
+  }
+  .content-editor .content-code-block code:dir(rtl) {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--content-code-fade)
+    );
+  }
+}
 
-.notion-editor .hljs-comment,
-.notion-editor .hljs-quote {
+/* A Mermaid code block drawn as its diagram; the source opens above it. */
+.content-editor .content-mermaid {
+  margin: 0.6em 0;
+  border-radius: 6px;
+}
+.content-editor .content-mermaid--open {
+  background: hsl(var(--muted));
+}
+.content-editor .content-mermaid .content-code-block-header {
+  justify-content: space-between;
+}
+.content-editor .content-mermaid__error {
+  margin: 0;
+  padding: 0 1.1em 0.9em;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  color: hsl(var(--destructive));
+}
+.content-editor .content-mermaid__drawing {
+  display: block;
+  width: 100%;
+  padding: 0.5em 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  text-align: initial;
+}
+.content-editor
+  .content-mermaid:not([data-editing])
+  button.content-mermaid__drawing {
+  cursor: pointer;
+}
+.content-editor
+  .content-mermaid:not([data-editing])
+  button.content-mermaid__drawing:hover {
+  background: hsl(var(--muted) / 0.5);
+}
+.content-editor .content-mermaid--open .content-mermaid__drawing {
+  border-top: 1px solid hsl(var(--border) / 0.5);
+  border-radius: 0 0 6px 6px;
+  background: hsl(var(--background));
+}
+.content-editor .content-mermaid__svg {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+.content-editor .content-mermaid__svg svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* An interactive HTML block: a dialog so it can cover the window without its
+   frame moving in the page, which would load it again. */
+.content-editor .content-interactive-html {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0.6em 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  border-radius: 6px;
+  background: hsl(var(--background));
+  color: inherit;
+}
+.content-editor .content-interactive-html__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding-block: 4px;
+  padding-inline: 12px 6px;
+}
+.content-editor .content-interactive-html__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: hsl(var(--muted-foreground));
+}
+.content-editor .content-interactive-html pre {
+  max-height: 480px;
+  overflow: auto;
+  border-top: 1px solid hsl(var(--border) / 0.5);
+  background: hsl(var(--muted));
+}
+.content-editor .content-interactive-html__body {
+  border-top: 1px solid hsl(var(--border) / 0.5);
+}
+.content-editor .content-interactive-html__frame {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+.content-editor .content-interactive-html__waiting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 160px;
+  padding: 16px;
+  font-size: 0.875rem;
+  text-align: center;
+  color: hsl(var(--muted-foreground));
+}
+.content-editor .content-interactive-html__waiting p {
+  margin: 0;
+}
+.content-editor .content-interactive-html--full {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border: 0;
+  border-radius: 0;
+}
+.content-editor
+  .content-interactive-html--full
+  .content-interactive-html__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.content-editor
+  .content-interactive-html--full
+  .content-interactive-html__body
+  > * {
+  flex: 1;
+  min-height: 0;
+}
+
+.content-editor .hljs-comment,
+.content-editor .hljs-quote {
   color: hsl(var(--muted-foreground));
   font-style: italic;
 }
-.notion-editor .hljs-keyword,
-.notion-editor .hljs-selector-tag {
-  color: hsl(280 70% 65%);
+.content-editor .hljs-keyword,
+.content-editor .hljs-selector-tag {
+  color: hsl(var(--code-token-keyword));
 }
-.notion-editor .hljs-string,
-.notion-editor .hljs-addition {
-  color: hsl(120 40% 58%);
+.content-editor .hljs-string,
+.content-editor .hljs-addition {
+  color: hsl(var(--code-token-string));
 }
-.notion-editor .hljs-number,
-.notion-editor .hljs-literal {
-  color: hsl(30 80% 60%);
+.content-editor .hljs-number,
+.content-editor .hljs-literal {
+  color: hsl(var(--code-token-number));
 }
-.notion-editor .hljs-built_in,
-.notion-editor .hljs-type {
-  color: hsl(190 70% 55%);
+.content-editor .hljs-built_in,
+.content-editor .hljs-type {
+  color: hsl(var(--code-token-type));
 }
-.notion-editor .hljs-title,
-.notion-editor .hljs-title\\.class_,
-.notion-editor .hljs-section {
-  color: hsl(210 70% 65%);
+.content-editor .hljs-title,
+.content-editor .hljs-title\\.class_,
+.content-editor .hljs-section {
+  color: hsl(var(--code-token-title));
 }
-.notion-editor .hljs-name,
-.notion-editor .hljs-selector-id,
-.notion-editor .hljs-selector-class {
-  color: hsl(350 65% 60%);
+.content-editor .hljs-name,
+.content-editor .hljs-selector-id,
+.content-editor .hljs-selector-class {
+  color: hsl(var(--code-token-tag));
 }
-.notion-editor .hljs-attr,
-.notion-editor .hljs-attribute {
-  color: hsl(40 70% 60%);
+.content-editor .hljs-attr,
+.content-editor .hljs-attribute {
+  color: hsl(var(--code-token-attr));
 }
-.notion-editor .hljs-variable,
-.notion-editor .hljs-template-variable {
-  color: hsl(0 60% 65%);
+.content-editor .hljs-variable,
+.content-editor .hljs-template-variable {
+  color: hsl(var(--code-token-variable));
 }
-.notion-editor .hljs-regexp {
-  color: hsl(0 65% 60%);
+.content-editor .hljs-regexp {
+  color: hsl(var(--code-token-regexp));
 }
-.notion-editor .hljs-symbol,
-.notion-editor .hljs-bullet {
-  color: hsl(280 50% 55%);
+.content-editor .hljs-symbol,
+.content-editor .hljs-bullet {
+  color: hsl(var(--code-token-symbol));
 }
-.notion-editor .hljs-meta {
+.content-editor .hljs-meta {
   color: hsl(var(--muted-foreground));
 }
-.notion-editor .hljs-deletion {
-  color: hsl(0 60% 55%);
+.content-editor .hljs-deletion {
+  color: hsl(var(--code-token-deletion));
 }
-.notion-editor .hljs-function {
-  color: hsl(210 70% 65%);
+.content-editor .hljs-function {
+  color: hsl(var(--code-token-title));
 }
-.notion-editor .hljs-params {
+.content-editor .hljs-params {
   color: hsl(var(--foreground));
 }
 
-.notion-editor code {
+.content-editor code {
   font-family: "JetBrains Mono Variable", "JetBrains Mono", monospace;
   font-size: 0.85em;
   background: hsl(var(--muted));
-  color: hsl(0 70% 55%);
+  color: inherit;
   padding: 0.1em 0.35em;
   border-radius: 3px;
 }
-.dark .notion-editor code {
-  color: hsl(0 60% 65%);
-}
 
-.notion-link {
+.content-link {
   color: hsl(var(--foreground));
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -811,21 +1286,31 @@
   text-decoration-thickness: 1px;
   cursor: pointer;
 }
-.notion-link:hover {
+.content-link:hover {
   text-decoration-color: hsl(var(--foreground));
 }
 
-.notion-link.link-broken {
+.content-link[href^="/wiki/"] {
+  color: hsl(var(--muted-foreground));
+  text-decoration: underline dashed;
+  text-decoration-color: hsl(var(--muted-foreground));
+  cursor: default;
+}
+.content-link[href^="/wiki/"]:hover {
+  text-decoration-color: hsl(var(--muted-foreground));
+}
+
+.content-link.link-broken {
   text-decoration: underline wavy;
   text-decoration-color: hsl(var(--destructive));
   color: hsl(var(--muted-foreground));
 }
-.notion-link.link-broken:hover {
+.content-link.link-broken:hover {
   text-decoration-color: hsl(var(--destructive));
   color: hsl(var(--foreground));
 }
 
-.notion-editor hr {
+.content-editor hr {
   border: none;
   border-top: 1px solid hsl(var(--border));
   margin: 1.5em 0;
@@ -836,7 +1321,7 @@
   margin: 1.5em 0;
 }
 
-.notion-editor table {
+.content-editor table {
   border-collapse: separate;
   border-spacing: 0;
   table-layout: fixed;
@@ -848,8 +1333,140 @@
   border: 1px solid hsl(var(--border));
 }
 
-.notion-editor table td,
-.notion-editor table th {
+/* A table nobody has resized sizes its columns to their content (see
+   table-sizing.ts): the browser's layout until it has been measured, and its
+   natural width while it is. */
+.content-editor table[data-column-sizing="content"] {
+  table-layout: auto;
+}
+
+.content-editor table[data-column-sizing="measuring"] {
+  table-layout: auto;
+  width: max-content !important;
+  min-width: 0 !important;
+}
+
+/* The page lets any word break anywhere, which tells the browser every column
+   can shrink to a letter, so short columns would be squeezed. Words, links and
+   code here break only when they can't fit a line of their own. */
+.content-editor
+  table[data-column-sizing]
+  :is(td, th, p, span, li, h1, h2, h3, h4, h5, h6, label, a, code) {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* A shadow at each edge the table can still scroll toward. The covers move
+   with the table and hide a shadow once its edge is reached. */
+.content-editor .tableWrapper[data-table-scrolls] {
+  background:
+    linear-gradient(
+        to right,
+        hsl(var(--background)) 30%,
+        hsl(var(--background) / 0)
+      )
+      left center / 40px 100% no-repeat local,
+    linear-gradient(
+        to left,
+        hsl(var(--background)) 30%,
+        hsl(var(--background) / 0)
+      )
+      right center / 40px 100% no-repeat local,
+    radial-gradient(
+        farthest-side at 0 50%,
+        hsl(var(--foreground) / 0.16),
+        transparent
+      )
+      left center / 14px 100% no-repeat scroll,
+    radial-gradient(
+        farthest-side at 100% 50%,
+        hsl(var(--foreground) / 0.16),
+        transparent
+      )
+      right center / 14px 100% no-repeat scroll;
+}
+
+/* On a phone, a table too wide to read that holds sentences shows each row as
+   a card: its first cell as the title, then each value under its header. */
+.content-editor table[data-column-sizing="cards"] {
+  display: block;
+  width: auto !important;
+  min-width: 0 !important;
+}
+
+.content-editor
+  table[data-column-sizing="cards"]
+  :is(colgroup, .column-resize-handle) {
+  display: none;
+}
+
+.content-editor table[data-column-sizing="cards"] :is(tbody, tr) {
+  display: block;
+}
+
+.content-editor table[data-column-sizing="cards"] tr {
+  padding: 10px 12px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.content-editor table[data-column-sizing="cards"] tr:last-child {
+  border-bottom: none;
+}
+
+.content-editor table[data-column-sizing="cards"] :is(td, th) {
+  display: block;
+  padding: 0;
+  border: none;
+  text-align: left;
+}
+
+.content-editor table[data-column-sizing="cards"] :is(td, th) + :is(td, th) {
+  margin-top: 6px;
+}
+
+.content-editor table[data-column-sizing="cards"] tr > :first-child {
+  font-weight: 600;
+}
+
+.content-editor table[data-column-sizing="cards"] [data-label]::before {
+  content: attr(data-label);
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: hsl(var(--muted-foreground));
+}
+
+.content-editor
+  table[data-column-sizing="cards"]
+  tr
+  > [data-label]:first-child::before {
+  display: none;
+}
+
+/* The header row's labels are on every card. While editing it stays, as a
+   card of its own, so its cells can still be edited. */
+.content-editor
+  table[data-column-sizing="cards"]
+  tr:first-child:not(:has(> td))
+  > :is(td, th) {
+  background-color: transparent;
+}
+
+.content-editor
+  table[data-column-sizing="cards"]
+  tr:first-child:not(:has(> td)) {
+  background-color: hsl(var(--muted) / 0.45);
+}
+
+.content-editor:not([contenteditable="true"])
+  table[data-column-sizing="cards"]
+  :is(tr:first-child:not(:has(> td)), td[data-empty]) {
+  display: none;
+}
+
+.content-editor table td,
+.content-editor table th {
   border-right: 1px solid hsl(var(--border));
   border-bottom: 1px solid hsl(var(--border));
   padding: 8px 12px;
@@ -858,28 +1475,41 @@
   position: relative;
 }
 
-.notion-editor table tr:last-child td,
-.notion-editor table tr:last-child th {
+.content-editor table tr:last-child td,
+.content-editor table tr:last-child th {
   border-bottom: none;
 }
 
-.notion-editor table tr td:last-child,
-.notion-editor table tr th:last-child {
+.content-editor table tr td:last-child,
+.content-editor table tr th:last-child {
   border-right: none;
 }
 
-.notion-editor table th {
+.content-editor table th {
   font-weight: inherit;
   text-align: left;
-  background-color: transparent;
 }
 
-.notion-editor table .notion-table-header-cell {
-  background-color: hsl(var(--muted) / 0.45);
+.content-editor table .content-table-header-cell {
   font-weight: 500;
 }
 
-.notion-editor table .selectedCell:after {
+/* Kept as weak as the colour classes below, which come later and so win. */
+.content-editor :where(table .content-table-header-cell) {
+  background-color: hsl(var(--muted) / 0.45);
+}
+
+.content-editor :where(table tr.content-block-bg > .content-table-header-cell) {
+  background-color: transparent;
+}
+
+/* Rows and cells take block colours, but stay rows and cells. */
+.content-editor table :is(tr, td, th).content-block-bg {
+  display: revert;
+  border-radius: 0;
+}
+
+.content-editor table .selectedCell:after {
   z-index: 2;
   position: absolute;
   content: "";
@@ -891,7 +1521,7 @@
   pointer-events: none;
 }
 
-.notion-editor table .column-resize-handle {
+.content-editor table .column-resize-handle {
   position: absolute;
   right: -2px;
   top: 0;
@@ -901,7 +1531,7 @@
   pointer-events: none;
 }
 
-.notion-editor table p {
+.content-editor table p {
   margin: 0;
 }
 
@@ -909,118 +1539,131 @@
   cursor: col-resize;
 }
 
-.notion-table-resizing-column,
-.notion-table-resizing-column * {
+.content-table-resizing-column,
+.content-table-resizing-column * {
   cursor: col-resize !important;
   user-select: none;
 }
 
-.notion-table-resizing-row,
-.notion-table-resizing-row * {
+.content-table-resizing-row,
+.content-table-resizing-row * {
   cursor: row-resize !important;
   user-select: none;
 }
 
-.notion-image {
+.content-table-moving,
+.content-table-moving * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+/* Where a dragged row or column will land, drawn as the block drop line is. */
+.content-table-drop-indicator {
+  border-radius: 999px;
+  background: hsl(210 100% 52%);
+  box-shadow: 0 0 0 1px hsl(var(--background));
+}
+
+.content-image {
   max-width: 100%;
   border-radius: 4px;
   margin: 0.8em 0;
 }
 
-.notion-video {
+.content-video {
   max-width: 100%;
   border-radius: 4px;
   margin: 0.8em 0;
 }
 
-.notion-audio {
+.content-audio {
   max-width: 100%;
   border-radius: 4px;
   margin: 0.8em 0;
 }
 
-.notion-block-color--gray {
-  color: #787774;
+.content-block-color--gray {
+  color: var(--block-color-gray);
 }
-.notion-block-color--brown {
-  color: #976d57;
+.content-block-color--brown {
+  color: var(--block-color-brown);
 }
-.notion-block-color--orange {
-  color: #cc772f;
+.content-block-color--orange {
+  color: var(--block-color-orange);
 }
-.notion-block-color--yellow {
-  color: #c29243;
+.content-block-color--yellow {
+  color: var(--block-color-yellow);
 }
-.notion-block-color--green {
-  color: #548164;
+.content-block-color--green {
+  color: var(--block-color-green);
 }
-.notion-block-color--blue {
-  color: #487ca5;
+.content-block-color--blue {
+  color: var(--block-color-blue);
 }
-.notion-block-color--purple {
-  color: #8a67ab;
+.content-block-color--purple {
+  color: var(--block-color-purple);
 }
-.notion-block-color--pink {
-  color: #b35488;
+.content-block-color--pink {
+  color: var(--block-color-pink);
 }
-.notion-block-color--red {
-  color: #c4554d;
+.content-block-color--red {
+  color: var(--block-color-red);
 }
 
-.notion-block-bg {
+.content-block-bg {
   display: block;
   padding: 0.1em 0.4em;
   border-radius: 4px;
 }
-.notion-block-bg--gray {
-  background-color: #f1f1ef;
+.content-block-bg--gray {
+  background-color: var(--block-bg-gray);
 }
-.notion-block-bg--brown {
-  background-color: #f4eeee;
+.content-block-bg--brown {
+  background-color: var(--block-bg-brown);
 }
-.notion-block-bg--orange {
-  background-color: #fbecdd;
+.content-block-bg--orange {
+  background-color: var(--block-bg-orange);
 }
-.notion-block-bg--yellow {
-  background-color: #fbf3db;
+.content-block-bg--yellow {
+  background-color: var(--block-bg-yellow);
 }
-.notion-block-bg--green {
-  background-color: #edf3ec;
+.content-block-bg--green {
+  background-color: var(--block-bg-green);
 }
-.notion-block-bg--blue {
-  background-color: #e7f3f8;
+.content-block-bg--blue {
+  background-color: var(--block-bg-blue);
 }
-.notion-block-bg--purple {
-  background-color: #f6f3f9;
+.content-block-bg--purple {
+  background-color: var(--block-bg-purple);
 }
-.notion-block-bg--pink {
-  background-color: #faf1f5;
+.content-block-bg--pink {
+  background-color: var(--block-bg-pink);
 }
-.notion-block-bg--red {
-  background-color: #fdebec;
+.content-block-bg--red {
+  background-color: var(--block-bg-red);
 }
 
-.notion-synced-block {
+.content-synced-block {
   border-left: 2px solid #d0a8e0;
   padding-left: 0.75em;
   margin: 0.2em 0;
 }
-.notion-synced-block[data-synced-reference="true"] {
+.content-synced-block[data-synced-reference="true"] {
   border-left-color: #b0b0b0;
 }
 
-.notion-toggle {
+.content-toggle {
   margin: 0.2em 0;
 }
 
-.notion-toggle__summary-row {
+.content-toggle__summary-row {
   display: grid;
   grid-template-columns: 1rem 1fr;
   column-gap: 0.5em;
   cursor: pointer;
 }
 
-.notion-toggle__chevron {
+.content-toggle__chevron {
   color: hsl(var(--foreground));
   user-select: none;
   display: flex;
@@ -1031,14 +1674,14 @@
   border-radius: 3px;
   transition: background-color 120ms ease-out;
 }
-.notion-toggle--body-empty .notion-toggle__chevron {
+.content-toggle--body-empty .content-toggle__chevron {
   color: hsl(var(--muted-foreground));
 }
-.notion-toggle__chevron:hover {
+.content-toggle__chevron:hover {
   background: hsl(var(--muted));
 }
 
-.notion-toggle__summary {
+.content-toggle__summary {
   flex: 1;
   min-width: 0;
   border: 0;
@@ -1049,22 +1692,88 @@
   font-weight: 500;
 }
 
-.notion-toggle__summary::placeholder {
+.content-toggle__summary::placeholder {
   color: hsl(var(--muted-foreground));
 }
 
-.notion-toggle__body {
+.content-toggle__body {
   padding: 0 0 0 calc(1rem + 0.5em);
 }
-.notion-toggle__body--collapsed {
+.content-toggle__body--collapsed {
   height: 0;
   overflow: hidden;
   opacity: 0;
   pointer-events: none;
 }
 
-.notion-toggle__content > :first-child {
+.content-toggle__content > :first-child {
   margin-top: 0;
+}
+
+/* A titled Toggle's title is the first block of its content, beside the
+   chevron, and a closed Toggle hides the blocks after it. */
+.content-toggle--titled {
+  position: relative;
+  padding-left: calc(1rem + 0.5em);
+}
+
+.content-toggle--titled > .content-toggle__chevron {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.content-toggle__title {
+  font-weight: 500;
+}
+
+.content-toggle[data-heading-level="1"]
+  > .content-toggle__content
+  .content-toggle__title {
+  font-size: 1.875em;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.content-toggle[data-heading-level="2"]
+  > .content-toggle__content
+  .content-toggle__title {
+  font-size: 1.5em;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.content-toggle[data-heading-level="3"]
+  > .content-toggle__content
+  .content-toggle__title {
+  font-size: 1.25em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.content-toggle--titled:not(.content-toggle--open)
+  > .content-toggle__content
+  > [data-node-view-content-react]
+  > :not(.content-toggle__title) {
+  display: none;
+}
+
+.content-editor .content-toggle__title.is-empty::before,
+.content-toggle--title-empty
+  > .content-toggle__content
+  > [data-node-view-content-react]
+  > .content-toggle__title::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: hsl(var(--muted-foreground));
+  pointer-events: none;
+  height: 0;
 }
 
 div[data-notion-callout] {
@@ -1093,15 +1802,19 @@ div[data-notion-callout-content] > :last-child {
   margin-bottom: 0;
 }
 
+/* Columns share the row by their ratio (each column's flex-grow), or equally
+   without one. A row too narrow for every column's minimum wraps, and a phone
+   stacks them. */
 div[data-notion-columns] {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   margin: 1rem 0;
 }
 
 div[data-notion-column] {
-  min-width: 0;
+  flex: 1 1 0%;
+  min-width: min(100%, 8rem);
   border: 1px solid hsl(var(--border));
   border-radius: 12px;
   padding: 0.85rem 0.95rem;
@@ -1116,7 +1829,13 @@ div[data-notion-column] > :last-child {
   margin-bottom: 0;
 }
 
-.notion-atom {
+@media (max-width: 640px) {
+  div[data-notion-column] {
+    flex-basis: 100%;
+  }
+}
+
+.content-atom {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
@@ -1127,7 +1846,7 @@ div[data-notion-column] > :last-child {
   background: hsl(var(--muted) / 0.35);
 }
 
-.notion-atom__kind {
+.content-atom__kind {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -1137,25 +1856,25 @@ div[data-notion-column] > :last-child {
   color: hsl(var(--muted-foreground));
 }
 
-.notion-atom__label {
+.content-atom__label {
   font-size: 0.92rem;
   color: hsl(var(--foreground));
   word-break: break-word;
 }
 
-.notion-editor table [data-alignment="center"] {
+.content-editor table [data-alignment="center"] {
   text-align: center;
 }
 
-.notion-editor table [data-alignment="right"] {
+.content-editor table [data-alignment="right"] {
   text-align: right;
 }
 
-.notion-page-reference {
+.content-page-reference {
   margin: 0.3rem 0;
 }
 
-.notion-page-reference__button {
+.content-page-reference__button {
   display: inline-flex;
   min-height: 2rem;
   max-width: 100%;
@@ -1172,21 +1891,22 @@ div[data-notion-column] > :last-child {
   text-align: left;
 }
 
-.notion-page-reference--clickable .notion-page-reference__button {
+.content-page-reference--clickable .content-page-reference__button {
   cursor: pointer;
 }
 
-.notion-page-reference--clickable .notion-page-reference__button:hover,
-.notion-page-reference--clickable .notion-page-reference__button:focus-visible {
+.content-page-reference--clickable .content-page-reference__button:hover,
+.content-page-reference--clickable
+  .content-page-reference__button:focus-visible {
   background: hsl(var(--accent) / 0.75);
   outline: none;
 }
 
-.notion-page-reference__button:disabled {
+.content-page-reference__button:disabled {
   cursor: default;
 }
 
-.notion-page-reference__icon {
+.content-page-reference__icon {
   display: inline-flex;
   width: 1.35rem;
   height: 1.35rem;
@@ -1198,7 +1918,7 @@ div[data-notion-column] > :last-child {
   line-height: 1;
 }
 
-.notion-page-reference__label {
+.content-page-reference__label {
   min-width: 0;
   overflow-wrap: anywhere;
   text-decoration: underline;
@@ -1206,18 +1926,18 @@ div[data-notion-column] > :last-child {
   text-underline-offset: 0.22em;
 }
 
-.notion-page-reference--clickable
-  .notion-page-reference__button:hover
-  .notion-page-reference__label {
+.content-page-reference--clickable
+  .content-page-reference__button:hover
+  .content-page-reference__label {
   text-decoration-color: currentColor;
 }
 
-.notion-page-reference__external {
+.content-page-reference__external {
   flex: 0 0 auto;
   color: hsl(var(--muted-foreground));
 }
 
-.notion-inline-atom {
+.content-inline-atom {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -1283,7 +2003,7 @@ div[data-notion-column] > :last-child {
   text-align: left;
 }
 
-.notion-editor span[data-notion-span="true"][underline="true"] {
+.content-editor span[data-notion-span="true"][underline="true"] {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1295,8 +2015,8 @@ div[data-notion-column] > :last-child {
   margin: 0.8em 0;
 }
 
-.notion-editor .media-block-wrapper.ProseMirror-selectednode,
-.notion-editor .node-image.ProseMirror-selectednode {
+.content-editor .media-block-wrapper.ProseMirror-selectednode,
+.content-editor .node-image.ProseMirror-selectednode {
   outline: none;
 }
 
@@ -1310,7 +2030,7 @@ div[data-notion-column] > :last-child {
   transition: box-shadow 0.15s ease;
 }
 
-.notion-editor .node-image .media-block {
+.content-editor .node-image .media-block {
   width: 100%;
 }
 
@@ -1349,6 +2069,19 @@ div[data-notion-column] > :last-child {
 .media-empty-block__trigger:disabled {
   cursor: progress;
   opacity: 0.82;
+}
+
+.media-empty-block__trigger--static,
+.media-empty-block__trigger--static:hover {
+  cursor: default;
+  background: hsl(var(--muted) / 0.48);
+  color: hsl(var(--muted-foreground));
+}
+
+.media-empty-block__note {
+  margin-left: auto;
+  font-size: 0.875rem;
+  font-weight: 400;
 }
 
 .media-source-panel {
@@ -1428,8 +2161,67 @@ div[data-notion-column] > :last-child {
   user-select: none;
 }
 
-.notion-editor .node-image .media-block__content {
+.content-editor .node-image .media-block__content {
   width: 100%;
+}
+
+/* An image this tab is uploading, drawn from the picked file meanwhile. */
+.media-block__staged-upload {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.media-block__upload-status {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: hsl(0 0% 10% / 0.7);
+  backdrop-filter: blur(8px);
+  color: hsl(0 0% 95%);
+  pointer-events: none;
+}
+
+.media-block--upload[data-failed] .media-block__content {
+  opacity: 0.45;
+}
+
+.media-block__upload-failure {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  line-height: 1.4;
+}
+
+.media-block__upload-failure-text {
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: hsl(0 0% 10% / 0.75);
+  backdrop-filter: blur(8px);
+  color: hsl(0 0% 95%);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.media-block__upload-failure-actions {
+  display: flex;
+  gap: 4px;
 }
 
 .media-block__broken {
@@ -1445,6 +2237,10 @@ div[data-notion-column] > :last-child {
   color: hsl(var(--muted-foreground));
   padding: 1.25rem;
   line-height: 1.4;
+}
+
+.media-block__broken--fill {
+  width: 100%;
 }
 
 .media-block__broken-icon {
@@ -1771,10 +2567,83 @@ audio.media-block__content {
   transform: translateY(-1px);
 }
 
-.media-block__alt-generate:disabled {
+.media-block__alt-generate:disabled,
+.media-block__alt-generate[aria-disabled="true"] {
   cursor: wait;
   opacity: 0.58;
   transform: none;
+}
+
+/* A quiet alt text run's progress and outcome, on the image itself. */
+.media-block__alt-status {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: calc(100% - 64px);
+  min-height: 2rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 9px;
+  background: hsl(var(--background) / 0.96);
+  color: hsl(var(--foreground));
+  padding: 0.2rem 0.25rem 0.2rem 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.25;
+  box-shadow:
+    0 8px 22px hsl(0 0% 0% / 0.12),
+    0 1px 3px hsl(0 0% 0% / 0.12);
+}
+
+.media-block__alt-status[data-phase="running"] {
+  padding-right: 0.6rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.media-block__alt-status-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-block__alt-status-action,
+.media-block__alt-status-dismiss {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: hsl(var(--foreground));
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.media-block__alt-status-action {
+  padding: 0.2rem 0.4rem;
+  font-weight: 600;
+}
+
+.media-block__alt-status-dismiss {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.media-block__alt-status-action:hover,
+.media-block__alt-status-action:focus-visible,
+.media-block__alt-status-dismiss:hover,
+.media-block__alt-status-dismiss:focus-visible {
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+  outline: none;
 }
 
 .media-block__toolbar-btn {
@@ -1900,10 +2769,13 @@ audio.media-block__content {
   background: hsl(0 0% 0% / 0.68);
 }
 
+/* The toolkit's dialog overlay sits at z-index 270, so the lightbox goes where
+   the toolkit puts a dialog's content, above it. Under it, the overlay dims
+   the media and takes its clicks. */
 .media-lightbox {
   position: fixed;
   inset: 0;
-  z-index: 251;
+  z-index: 280;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2019,13 +2891,20 @@ audio.media-block__content {
   background: transparent;
 }
 
-.media-lightbox__zoom-value {
+.media-lightbox__zoom-value,
+.media-lightbox__position {
   min-width: 3.2rem;
   color: hsl(0 0% 88%);
   font-size: 0.8rem;
   font-weight: 500;
   text-align: center;
   line-height: 2rem;
+}
+
+.media-lightbox__position {
+  padding: 0 0.375rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .media-lightbox__separator {
@@ -2174,13 +3053,13 @@ audio.media-block__content {
   background-color: transparent !important;
 }
 
-.notion-dropcursor {
+.content-dropcursor {
   background: hsl(210 100% 52%) !important;
   border-radius: 999px;
   box-shadow: 0 0 0 1px hsl(var(--background));
 }
 
-.notion-dropcursor.prosemirror-dropcursor-block {
+.content-dropcursor.prosemirror-dropcursor-block {
   height: 3px !important;
   transform: translateY(-1px);
 }
@@ -2196,15 +3075,93 @@ audio.media-block__content {
   transform: translateY(-1px);
 }
 
-.notion-editor .ProseMirror-selectednode {
+.content-editor .ProseMirror-selectednode {
   outline: 2px solid hsl(var(--primary) / 0.4);
   outline-offset: 1px;
   border-radius: 4px;
 }
 
-.notion-editor [data-local-mdx-component].ProseMirror-selectednode {
+.content-editor [data-local-mdx-component].ProseMirror-selectednode {
   outline: none;
   outline-offset: 0;
+}
+
+.content-editor
+  .ProseMirror-selectednode:has(
+    > .plan-block-node[data-block-type="form-question"]
+  ) {
+  outline: none;
+}
+
+.content-editor
+  .plan-block-node[data-block-type="form-question"][data-plan-block-selected]
+  .form-question {
+  background-color: hsl(var(--muted) / 0.5);
+}
+
+.form-canvas-page
+  .content-editor[contenteditable="true"]
+  > p:first-child:has(> br.ProseMirror-trailingBreak:only-child)::before {
+  content: var(--form-canvas-welcome);
+  float: left;
+  height: 0;
+  color: hsl(var(--muted-foreground));
+  pointer-events: none;
+}
+
+.form-canvas--fill .content-editor .ProseMirror-selectednode {
+  outline: none;
+}
+
+.content-editor [data-content-form-inline] .content-form-inline-title {
+  margin: 0;
+  font-size: 1.25em;
+  line-height: 1.4;
+}
+
+.content-editor [data-content-form-inline] .content-form-inline-label {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  letter-spacing: normal;
+}
+
+.form-canvas--fill .content-editor p.is-empty,
+.form-canvas--fill
+  .content-editor
+  p:has(> br.ProseMirror-trailingBreak:only-child) {
+  display: none;
+}
+
+.form-canvas--fill .visual-editor-wrapper,
+.form-canvas--fill .visual-editor-wrapper .content-editor {
+  min-height: 0;
+}
+
+/* The block an open block menu acts on: the editor's selection fill laid
+   over the whole block, in place of a selected block's outline or ring. */
+.content-block-menu-tint {
+  position: absolute;
+  border-radius: 6px;
+  background: hsl(210 100% 52% / 0.08);
+  pointer-events: none;
+}
+
+.visual-editor-wrapper:has(> .content-block-menu-tint)
+  .content-editor
+  .ProseMirror-selectednode {
+  outline: none;
+}
+
+.visual-editor-wrapper:has(> .content-block-menu-tint) .media-block--selected {
+  box-shadow: none;
+}
+
+.content-editor .content-linked-block {
+  border-radius: 4px;
+  background-color: hsl(var(--primary) / 0.08);
+  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.35);
 }
 
 .visual-editor-wrapper--dragging {
@@ -2256,21 +3213,21 @@ audio.media-block__content {
   font-weight: 500;
 }
 
-.notion-editor strong {
+.content-editor strong {
   font-weight: 600;
 }
-.notion-editor em {
+.content-editor em {
   font-style: italic;
 }
-.notion-editor s {
+.content-editor s {
   text-decoration: line-through;
 }
 
-.notion-editor ::selection {
+.content-editor ::selection {
   background: hsl(210 100% 52% / 0.2);
 }
 
-.notion-editor .notion-selection-fill {
+.content-editor .content-selection-fill {
   background: hsl(210 100% 52% / 0.08);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
@@ -2300,10 +3257,12 @@ audio.media-block__content {
 
   [data-document-print-root] {
     position: absolute !important;
-    inset: 0 !important;
+    inset: 0 0 auto !important;
     display: block !important;
     width: 100% !important;
+    height: auto !important;
     min-height: auto !important;
+    overflow: visible !important;
     background: #fff !important;
     color: #111 !important;
   }
@@ -2318,19 +3277,21 @@ audio.media-block__content {
 
   [data-document-print-root] [class*="absolute"],
   [data-document-print-root] .media-block__toolbar,
+  [data-document-print-root] .content-code-block-bar,
   [data-document-print-root] .media-block__overlay,
   [data-document-print-root] .media-block__resize-handle,
   [data-document-print-root] .media-block__alt-badge,
+  [data-document-print-root] .media-block__alt-status,
   [data-document-print-root] .ProseMirror-selectednode::selection {
     display: none !important;
   }
 
   [data-document-print-root] textarea,
-  [data-document-print-root] .notion-editor {
+  [data-document-print-root] .content-editor {
     color: #111 !important;
   }
 
-  [data-document-print-root] .notion-editor {
+  [data-document-print-root] .content-editor {
     min-height: auto !important;
   }
 
@@ -2355,7 +3316,7 @@ audio.media-block__content {
     0 0 0 1px hsl(var(--border));
 }
 
-.notion-editor .comment-highlight {
+.content-editor .comment-highlight {
   --comment-highlight-fill: hsl(45 93% 47% / 0.14);
   --comment-highlight-line: hsl(45 93% 40% / 0.5);
   background-color: var(--comment-highlight-fill);
@@ -2377,39 +3338,125 @@ audio.media-block__content {
   -webkit-box-decoration-break: clone;
   transition: background-color 160ms var(--ease-out-strong);
 }
-.notion-editor .comment-highlight:hover,
-.notion-editor .comment-highlight.comment-highlight--hovered {
+.content-editor .comment-highlight.comment-highlight--overlap {
+  --comment-highlight-fill: hsl(45 93% 47% / 0.22);
+}
+.content-editor .comment-highlight:hover,
+.content-editor .comment-highlight.comment-highlight--hovered {
   --comment-highlight-fill: hsl(45 93% 47% / 0.28);
 }
-.notion-editor .comment-highlight.comment-highlight--active {
+.content-editor .comment-highlight.comment-highlight--active {
   --comment-highlight-fill: hsl(45 93% 47% / 0.38);
 }
-.notion-editor .comment-highlight.comment-highlight--pending {
+.content-editor .comment-highlight.comment-highlight--pending {
   --comment-highlight-fill: hsl(210 100% 52% / 0.2);
   --comment-highlight-line: hsl(210 100% 52% / 0.55);
   cursor: default;
 }
+/* A thread on a whole block, such as a video, rings it: a fill would cover
+   the video. */
+.content-editor .comment-highlight.comment-highlight--block {
+  background: none;
+  padding: 0;
+  margin-inline: 0;
+  border-radius: 6px;
+  cursor: default;
+  box-shadow: 0 0 0 2px var(--comment-highlight-line);
+}
+.content-editor .comment-highlight--block.comment-highlight--hovered,
+.content-editor .comment-highlight--block.comment-highlight--active {
+  box-shadow: 0 0 0 3px var(--comment-highlight-line);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .notion-editor .comment-highlight {
+  .content-editor .comment-highlight {
     transition: none;
   }
 }
 
-.notion-editor .suggestion-settling-original {
+/* Discussion quotes a thread's text in the colours of its highlight. */
+.discussion-subject-quote {
+  background-color: hsl(45 93% 47% / 0.14);
+  box-shadow: inset 2px 0 0 hsl(45 93% 40% / 0.5);
+}
+button.discussion-subject-quote:hover {
+  background-color: hsl(45 93% 47% / 0.24);
+}
+
+/* Property rows and Collection markers with Comments use the highlight colours. */
+.comment-property-row--active {
+  background-color: hsl(45 93% 47% / 0.16);
+}
+.comment-property-row--active:hover {
+  background-color: hsl(45 93% 47% / 0.22);
+}
+.comment-property-row--pending {
+  background-color: hsl(210 100% 52% / 0.1);
+}
+.comment-property-row--pending:hover {
+  background-color: hsl(210 100% 52% / 0.15);
+}
+.comment-marker {
+  color: hsl(32 95% 34%);
+}
+.dark .comment-marker {
+  color: hsl(45 93% 70%);
+}
+.comment-marker:hover {
+  background-color: hsl(45 93% 47% / 0.15);
+}
+
+/* A table cell's Comment card. Its thread and composer cards draw their own
+   frame, so the layer only places them. */
+.database-cell-comment-card {
+  z-index: 290;
+  width: 20rem;
+  max-width: min(
+    calc(100vw - 1.5rem),
+    var(--radix-popover-content-available-width, 100vw)
+  );
+  outline: none;
+  --comment-popover-max-height: min(
+    32rem,
+    calc(var(--radix-popover-content-available-height) - 0.5rem)
+  );
+  max-height: calc(var(--radix-popover-content-available-height) - 0.5rem);
+}
+.database-cell-comment-card:focus-visible {
+  border-radius: 0.75rem;
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+/* Threads taller than the room scroll rather than run off the screen. Only
+   then, since scrolling clips the cards' shadows. */
+.database-cell-comment-card[data-overflowing] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.database-cell-comment-card[data-overflowing] [data-comment-thread-body] {
+  overscroll-behavior-y: auto;
+}
+.comment-margin {
+  overflow-anchor: none;
+}
+.database-cell-comment-card [data-comments-sidebar] {
+  padding-bottom: 0;
+}
+
+.content-editor .suggestion-settling-original {
   display: none;
 }
 
-.notion-editor .suggestion-settling-text[data-suggestion-widget] {
+.content-editor .suggestion-settling-text[data-suggestion-widget] {
   color: inherit;
 }
 
-.notion-editor .suggestion-proposed-text,
-.notion-editor .suggestion-deleted-text {
+.content-editor .suggestion-proposed-text,
+.content-editor .suggestion-deleted-text {
   cursor: text;
 }
 
-.notion-editor .suggestion-inline-widget[data-suggestion-widget] {
+.content-editor .suggestion-inline-widget[data-suggestion-widget] {
   display: inline;
   appearance: none;
   border: 0;
@@ -2422,59 +3469,122 @@ audio.media-block__content {
   white-space: break-spaces;
 }
 
-.notion-editor .suggestion-inline-widget[data-suggestion-widget] code {
+.content-editor .suggestion-inline-widget[data-suggestion-widget] code {
   color: inherit;
 }
 
-.notion-editor .suggestion-delete {
+.content-editor .suggestion-delete {
   background: hsl(var(--muted) / 0.7);
   color: hsl(var(--muted-foreground));
   text-decoration: line-through;
   text-decoration-color: hsl(var(--muted-foreground) / 0.8);
 }
 
-.notion-editor .suggestion-delete-widget[data-suggestion-widget] {
+.content-editor .suggestion-delete-widget[data-suggestion-widget] {
   border-radius: 0.2em;
   background: hsl(var(--muted) / 0.7);
   color: hsl(var(--muted-foreground));
   text-decoration: line-through;
   text-decoration-color: hsl(var(--muted-foreground) / 0.8);
 }
-.notion-editor .suggestion-delete:hover,
-.notion-editor .suggestion-delete:focus-visible,
-.notion-editor .suggestion-delete-widget:hover,
-.notion-editor .suggestion-delete-widget:focus-visible {
+/* Removed text stays struck through while it's pointed at or selected, so it
+   never reads as the text that replaces it. */
+.content-editor .suggestion-delete:hover,
+.content-editor .suggestion-delete:focus-visible,
+.content-editor .suggestion-delete-widget:hover,
+.content-editor .suggestion-delete-widget:focus-visible {
   background: hsl(var(--muted));
   color: hsl(var(--foreground));
-  text-decoration: none;
+  text-decoration-color: hsl(var(--foreground) / 0.7);
 }
 
-.notion-editor .suggestion-change {
+.content-editor .suggestion-change {
   background: hsl(var(--suggestion) / 0.12);
   box-shadow: inset 0 -2px hsl(var(--suggestion) / 0.55);
   color: hsl(var(--suggestion));
 }
 
-.notion-editor .suggestion-insert[data-suggestion-widget],
-.notion-editor .suggestion-add-block[data-suggestion-widget] {
+/* A line break has no ink of its own to highlight. */
+.content-editor .suggestion-line-break::before {
+  content: "↵";
+}
+
+.content-editor .suggestion-insert[data-suggestion-widget],
+.content-editor .suggestion-add-block[data-suggestion-widget] {
   border-radius: 0.2em;
   background: hsl(var(--suggestion) / 0.12);
   box-shadow: inset 0 -2px hsl(var(--suggestion) / 0.55);
   color: hsl(var(--suggestion));
 }
 
-.notion-editor .suggestion-highlight--active {
+/* New words after the struck words they replace start clearly apart, wider
+   than a word space, so the two runs read as two things, not one phrase. */
+.content-editor
+  .suggestion-inline-widget.suggestion-insert--spaced[data-suggestion-widget] {
+  margin-inline-start: 0.55em;
+}
+
+/* A whole suggested line is drawn as the block it adds or removes, marked by
+   a bar at its edge rather than an underline across it. */
+.content-editor .suggestion-block-widget[data-suggestion-widget] {
+  border-radius: 0.2em;
+  box-shadow: inset 2px 0 hsl(var(--suggestion) / 0.55);
+}
+/* A list item keeps its list's layout, which places the marker. */
+.content-editor .suggestion-block-widget[data-suggestion-widget]:not(li) {
+  display: block;
+}
+.content-editor
+  .suggestion-block-widget.suggestion-highlight--active[data-suggestion-widget] {
+  box-shadow: inset 3px 0 hsl(var(--suggestion));
+}
+/* Its new text isn't underlined like active inserted words; removed lines
+   stay struck through. */
+.content-editor
+  .suggestion-block-widget.suggestion-highlight--active[data-suggestion-widget]:not(
+    .suggestion-delete-widget
+  ) {
+  text-decoration: none;
+}
+.content-editor .suggestion-block-widget[data-suggestion-widget] > * {
+  color: inherit;
+}
+.content-editor
+  .suggestion-delete-widget.suggestion-block-widget[data-suggestion-widget],
+.content-editor .suggestion-delete-block {
+  box-shadow: inset 2px 0 hsl(var(--muted-foreground) / 0.5);
+}
+.content-editor .suggestion-delete-block {
+  border-radius: 0.2em;
+  background: hsl(var(--muted) / 0.7);
+}
+
+.content-editor .suggestion-highlight--active {
   background: hsl(var(--suggestion) / 0.16);
   box-shadow: inset 0 -2px hsl(var(--suggestion));
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
+.content-editor
+  .suggestion-insert.suggestion-inline-widget.suggestion-highlight--active[data-suggestion-widget],
+.content-editor
+  .suggestion-add-block.suggestion-inline-widget.suggestion-highlight--active[data-suggestion-widget] {
+  background: hsl(var(--suggestion) / 0.16);
+  box-shadow: inset 0 -2px hsl(var(--suggestion));
+}
 
-.notion-editor .suggestion-delete.suggestion-highlight--active,
-.notion-editor .suggestion-delete-widget.suggestion-highlight--active {
+.content-editor .suggestion-delete.suggestion-highlight--active,
+.content-editor .suggestion-delete-widget.suggestion-highlight--active {
   background: hsl(var(--muted));
+  box-shadow: none;
   color: hsl(var(--foreground));
+  text-decoration: line-through;
+  text-decoration-color: hsl(var(--foreground) / 0.7);
+  text-decoration-thickness: auto;
+}
+.content-editor .suggestion-delete-block.suggestion-highlight--active {
+  background: hsl(var(--muted));
   text-decoration: none;
 }
 
@@ -2512,6 +3622,13 @@ audio.media-block__content {
   gap: 2px;
   border-top: 1px solid hsl(var(--border) / 0.8);
   padding: 6px 8px 6px 6px;
+}
+/* A send button whose label doesn't fit beside the tools, such as Suggest in
+   a margin card, moves to its own line instead of spilling past the border. */
+[data-comment-composer][data-state="expanded"]
+  [data-agent-composer-slot="toolbar"] {
+  flex-wrap: wrap;
+  row-gap: 4px;
 }
 [data-comment-composer][data-state="resting"] .comment-composer-root {
   flex-direction: row;
@@ -2578,83 +3695,70 @@ audio.media-block__content {
   height: 12px;
 }
 
-/* A thread AI resolved folds into this mark, which holds briefly and fades. */
-@keyframes comment-ai-resolved-mark-fade {
-  0%,
-  80% {
-    opacity: 1;
+/* A folded stack's new front comes up out of the sheets, over the card it
+   replaces; that card is drawn first, so it stays underneath as it sinks back. */
+@keyframes comment-stack-front-in {
+  from {
+    transform: translateY(14px) scale(0.95);
   }
-  100% {
+}
+@keyframes comment-stack-front-out {
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+}
+@keyframes comment-stack-front-fade-in {
+  from {
     opacity: 0;
   }
 }
-.comment-ai-resolved-mark {
-  animation: comment-ai-resolved-mark-fade 8s ease-in forwards;
+@keyframes comment-stack-front-fade-out {
+  to {
+    opacity: 0;
+  }
 }
-.comment-ai-resolved-mark:hover,
-.comment-ai-resolved-mark:focus-visible {
-  animation-play-state: paused;
+.comment-stack-front-enter {
+  animation: comment-stack-front-in 220ms var(--ease-drawer);
 }
-
-.slash-command-menu {
-  background: hsl(var(--popover));
-  border: 1px solid hsl(var(--border));
-  border-radius: 8px;
-  box-shadow:
-    0 10px 28px rgb(0 0 0 / 0.12),
-    0 2px 8px rgb(0 0 0 / 0.08),
-    0 0 0 1px rgb(0 0 0 / 0.04);
-  min-width: 300px;
-  max-height: 380px;
-  overflow-y: auto;
+.comment-stack-front-leave {
+  animation: comment-stack-front-out 220ms var(--ease-drawer) forwards;
 }
-.slash-command-menu button {
-  color: hsl(var(--foreground));
-}
-.slash-command-menu button:hover,
-.slash-command-menu button.active {
-  background: hsl(var(--accent));
-}
-.slash-command-menu .text-gray-400 {
-  color: hsl(var(--muted-foreground));
-}
-.slash-command-menu .text-gray-900 {
-  color: hsl(var(--foreground));
-}
-.slash-command-menu .text-gray-500 {
-  color: hsl(var(--muted-foreground));
-}
-.slash-command-menu .border-gray-200 {
-  border-color: hsl(var(--border));
-}
-.slash-command-menu .bg-white {
-  background: hsl(var(--popover));
-}
-.slash-command-menu .bg-gray-100 {
-  background: hsl(var(--accent));
+@media (prefers-reduced-motion: reduce) {
+  .comment-stack-front-enter {
+    animation: comment-stack-front-fade-in 120ms linear;
+  }
+  .comment-stack-front-leave {
+    animation: comment-stack-front-fade-out 120ms linear forwards;
+  }
 }
 
-.notion-editor .collaboration-carets__selection,
-.notion-editor .collaboration-cursor__selection,
-.notion-editor .ProseMirror-yjs-selection {
-  background-color: currentColor !important;
+/* A collaborator's selection: a tint in their colour, as strong as a local
+   selection, behind text left at full strength. */
+.content-editor .collaboration-carets__selection,
+.content-editor .collaboration-cursor__selection,
+.content-editor .ProseMirror-yjs-selection {
+  background-color: color-mix(
+    in srgb,
+    var(--collaboration-color, currentColor) 20%,
+    transparent
+  ) !important;
   border-radius: 2px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  opacity: 0.16;
 }
 
-.notion-editor .collaboration-carets__selection,
-.notion-editor .ProseMirror-yjs-selection {
+.content-editor .collaboration-carets__selection,
+.content-editor .ProseMirror-yjs-selection {
   display: inline;
   border-radius: 2px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
-.notion-editor .collaboration-carets__caret,
-.notion-editor .collaboration-cursor__caret,
-.notion-editor .ProseMirror-yjs-cursor {
+.content-editor .collaboration-carets__caret,
+.content-editor .collaboration-cursor__caret,
+.content-editor .ProseMirror-yjs-cursor {
   border-left: 2px solid;
   border-color: currentColor;
   display: inline;
@@ -2666,8 +3770,8 @@ audio.media-block__content {
   line-height: 1;
 }
 
-.notion-editor .collaboration-carets__label,
-.notion-editor .collaboration-cursor__label {
+.content-editor .collaboration-carets__label,
+.content-editor .collaboration-cursor__label {
   position: absolute;
   top: -1.4em;
   left: -1px;

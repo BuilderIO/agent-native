@@ -1,5 +1,5 @@
 /**
- * Embedded canvas gesture bridge — injected into every Edit canvas iframe. Interact's document carries only the theme and links bridges.
+ * Embedded canvas gesture bridge — injected into every Edit canvas iframe. Interact's document carries only the theme, links and tweaks bridges.
  * Its Interact-mode guards remain as defense in depth.
  *
  * A screen preview is a real iframe, so wheel and pointer-drag events never
@@ -13,7 +13,7 @@
  *   __EMBEDDED_SPACE_KEY_FORWARDING_ENABLED__ — boolean literal controlling
  *     Space hotkey relay to the host; local Space-pan is always available
  *   __EDITING_SAFETY_ENABLED__ — boolean literal; true outside Interact mode
- *     to freeze authored motion and block native link/form navigation
+ *     to stabilize managed/endless motion and block native link/form navigation
  *   __INTERACTION_MODE__ — boolean literal; true while Interact owns the
  *     page. Every gesture below is then inert: the wheel, the middle button,
  *     Space and a drag are the page's own, so none is cancelled or forwarded
@@ -21,7 +21,16 @@
  * Protocol (iframe → parent, only when enabled):
  *
  *   { type: 'embedded-canvas-wheel', deltaX, deltaY, deltaZ, deltaMode,
- *     clientX, clientY, ctrlKey, metaKey, shiftKey, altKey }
+ *     clientX, clientY, ctrlKey, metaKey, shiftKey, altKey, steps, seq }
+ *
+ *   Until the host answers the last one with 'embedded-canvas-wheel-read'
+ *   and its `seq`, later wheels fold into one pending message per kind of
+ *   step, with deltas summed over `steps` wheels (at most 32 per message),
+ *   so a host that falls behind doesn't work through a queue of stale steps
+ *   after the fingers stop. At most 16 steps wait; wheels past that are
+ *   dropped. A
+ *   host that hasn't answered in 100 ms (1 s once it has answered before) is
+ *   sent the next step anyway.
  *
  *   { type: 'embedded-canvas-pan', phase: 'start'|'move'|'end'|'cancel',
  *     pointerId, button, buttons, clientX, clientY, movementX, movementY,
@@ -30,6 +39,7 @@
  * Protocol (parent → iframe):
  *
  *   { type: 'embedded-canvas-pan-mode', leftButtonEnabled }
+ *   { type: 'embedded-canvas-wheel-read', seq }
  *   { type: 'embedded-canvas-gesture-mode', wheelEnabled,
  *     spaceKeyForwardingEnabled }
  *   { type: 'embedded-canvas-pan-cancel' }
@@ -65,8 +75,147 @@ declare var __INTERACTION_MODE__: boolean;
   var lastShiftKey = false;
   var lastAltKey = false;
   var freezeStyle: HTMLStyleElement | null = null;
+  type ForwardedWheel = {
+    deltaX: number;
+    deltaY: number;
+    deltaZ: number;
+    deltaMode: number;
+    clientX: number;
+    clientY: number;
+    ctrlKey: boolean;
+    metaKey: boolean;
+    shiftKey: boolean;
+    altKey: boolean;
+    steps: number;
+    // A zoom wheel the host reads as a mouse notch rather than a pinch.
+    notch: boolean;
+  };
+  // Folded steps waiting for the host in arrival order: a new one for each
+  // change of kind and every 32 wheels, and at most 16.
+  var pendingWheels: ForwardedWheel[] = [];
+  var wheelAwaitingHost = false;
+  var wheelReadTimer: number | null = null;
+  // The id of the last step sent; the host echoes it when it reads the step.
+  var wheelSeq = 0;
+  var hostAnswersWheels = false;
 
-  function syncEditingSafetyStyle(): void {
+  var pendingAnimationCheck: ResizeObserver | null = null;
+  var awaitingParsedDocument = false;
+  var refreshFrozenAnimations = false;
+  var frozenAnimationTargets = new Set<Element>();
+  // Keyed by selector plus pseudo-element: a host's frozen loop says nothing about its ::after.
+  var frozenAnimationSlots = new Set<string>();
+
+  function managedAnimationNames(rules: CSSRuleList, names: Set<string>): void {
+    for (var i = 0; i < rules.length; i++) {
+      var rule = rules[i];
+      if (rule.type === CSSRule.KEYFRAMES_RULE)
+        names.add((rule as CSSKeyframesRule).name);
+      else if (rule.type === CSSRule.STYLE_RULE) {
+        for (var name of (rule as CSSStyleRule).style.animationName.split(","))
+          if (name.trim() && name.trim() !== "none") names.add(name.trim());
+      } else if ("cssRules" in rule)
+        managedAnimationNames((rule as CSSGroupingRule).cssRules, names);
+    }
+  }
+
+  function animationTargetSelector(element: Element): string {
+    var parts: string[] = [];
+    for (
+      var current = element;
+      current.parentElement;
+      current = current.parentElement
+    ) {
+      var index = 1;
+      for (
+        var sibling = current.previousElementSibling;
+        sibling;
+        sibling = sibling.previousElementSibling
+      )
+        index++;
+      parts.unshift("*:nth-child(" + index + ")");
+    }
+    return ":root" + (parts.length ? ">" + parts.join(">") : "");
+  }
+
+  var managedNamesCache: Set<string> | null = null;
+  function managedNames(): Set<string> {
+    if (managedNamesCache) return managedNamesCache;
+    var managed = new Set<string>();
+    var styles = document.querySelectorAll("style[data-agent-native-motion]");
+    for (var i = 0; i < styles.length; i++) {
+      var sheet = (styles[i] as HTMLStyleElement).sheet;
+      if (sheet) managedAnimationNames(sheet.cssRules, managed);
+    }
+    managedNamesCache = managed;
+    return managed;
+  }
+
+  function animationSafetyRules(): string {
+    managedNamesCache = null;
+    var managed = managedNames();
+    var output = "";
+    var inspected = new Set<string>();
+    frozenAnimationTargets.clear();
+    frozenAnimationSlots.clear();
+    for (var animation of document.getAnimations()) {
+      if (!(animation instanceof CSSAnimation)) continue;
+      var effect = animation.effect as KeyframeEffect | null;
+      if (!effect || !effect.target) continue;
+      var target = effect.target;
+      // A document stylesheet cannot select into a shadow tree; a path built
+      // from the shadow host down would match light-DOM nodes instead.
+      if (
+        !target.isConnected ||
+        target.getRootNode() !== document ||
+        target.closest("[data-agent-native-edit-overlay]")
+      )
+        continue;
+      var pseudo = effect.pseudoElement;
+      var selector = animationTargetSelector(target) + (pseudo || "");
+      if (inspected.has(selector)) continue;
+      inspected.add(selector);
+      var style = getComputedStyle(target, pseudo);
+      var names = style.animationName.split(",");
+      var iterations = style.animationIterationCount.split(",");
+      var durations = style.animationDuration.split(",");
+      var suppressed = names.map(function (name, index) {
+        return (
+          managed.has(name.trim()) ||
+          iterations[index % iterations.length].trim() === "infinite"
+        );
+      });
+      if (
+        !suppressed.some(function (value) {
+          return value;
+        })
+      )
+        continue;
+      frozenAnimationTargets.add(target);
+      frozenAnimationSlots.add(selector);
+      // Keep finite slots intact: changing a neighboring loop must not restart an entrance.
+      output +=
+        selector +
+        "{animation-name:" +
+        names
+          .map(function (name, index) {
+            return suppressed[index] ? "none" : name;
+          })
+          .join(",") +
+        "!important;animation-duration:" +
+        names
+          .map(function (_name, index) {
+            return suppressed[index]
+              ? "0s"
+              : durations[index % durations.length];
+          })
+          .join(",") +
+        "!important}";
+    }
+    return output;
+  }
+
+  function syncEditingSafetyStyle(discover = true): void {
     var currentStyle =
       freezeStyle ||
       (document.querySelector(
@@ -77,24 +226,198 @@ declare var __INTERACTION_MODE__: boolean;
         currentStyle.parentNode.removeChild(currentStyle);
       }
       freezeStyle = null;
+      frozenAnimationTargets.clear();
+      frozenAnimationSlots.clear();
       return;
     }
-    if (currentStyle && currentStyle.isConnected) {
-      freezeStyle = currentStyle;
-      return;
-    }
-    freezeStyle = document.createElement("style");
+    freezeStyle = currentStyle || document.createElement("style");
     freezeStyle.setAttribute("data-agent-native-editing-safety-style", "");
-    freezeStyle.textContent =
-      "html,body{animation:none!important;transition:none!important;scroll-behavior:auto!important}" +
+    var css =
+      "html,body{transition:none!important;scroll-behavior:auto!important}" +
       "body *:not([data-agent-native-edit-overlay]):not([data-agent-native-edit-overlay] *){" +
-      "animation:none!important;transition:none!important;scroll-behavior:auto!important}" +
+      "transition:none!important;scroll-behavior:auto!important}" +
       "body *:not([data-agent-native-edit-overlay]):not([data-agent-native-edit-overlay] *)::before," +
       "body *:not([data-agent-native-edit-overlay]):not([data-agent-native-edit-overlay] *)::after{" +
-      "animation:none!important;transition:none!important}";
-    (document.head || document.documentElement).appendChild(freezeStyle);
+      "transition:none!important}";
+    // Read the authored cascade, including split declarations and conditional rules.
+    var hasFrozenAnimationRules =
+      frozenAnimationTargets.size > 0 ||
+      (freezeStyle.textContent || "").indexOf("animation-name:") !== -1;
+    var sheet = freezeStyle.sheet;
+    var disableForRead = !!(sheet && hasFrozenAnimationRules);
+    if (disableForRead && sheet) sheet.disabled = true;
+    try {
+      if (discover) css += animationSafetyRules();
+      if (freezeStyle.textContent !== css) freezeStyle.textContent = css;
+      if (!freezeStyle.isConnected) document.head.appendChild(freezeStyle);
+    } finally {
+      if (disableForRead && sheet) {
+        sheet.disabled = false;
+      }
+    }
   }
-  syncEditingSafetyStyle();
+  function checkAnimationsAfterLayout(refreshFrozen: boolean): void {
+    if (!editingSafetyEnabled) return;
+    refreshFrozenAnimations ||= refreshFrozen;
+    if (pendingAnimationCheck || awaitingParsedDocument) return;
+    if (document.readyState === "loading") {
+      awaitingParsedDocument = true;
+      document.addEventListener("readystatechange", function parsed() {
+        if (document.readyState === "loading") return;
+        document.removeEventListener("readystatechange", parsed);
+        awaitingParsedDocument = false;
+        checkAnimationsAfterLayout(false);
+      });
+      return;
+    }
+    if (typeof ResizeObserver === "undefined") {
+      refreshFrozenAnimations = false;
+      syncEditingSafetyStyle();
+      return;
+    }
+    pendingAnimationCheck = new ResizeObserver(function () {
+      pendingAnimationCheck?.disconnect();
+      pendingAnimationCheck = null;
+      var refresh = refreshFrozenAnimations;
+      refreshFrozenAnimations = false;
+      if (
+        editingSafetyEnabled &&
+        (refresh ||
+          document.getAnimations().some(function (animation) {
+            return animation instanceof CSSAnimation;
+          }))
+      )
+        syncEditingSafetyStyle();
+    });
+    pendingAnimationCheck.observe(document.documentElement);
+  }
+  function refreshEditingSafety(): void {
+    if (document.readyState === "loading") {
+      syncEditingSafetyStyle(false);
+      checkAnimationsAfterLayout(true);
+    } else {
+      syncEditingSafetyStyle();
+    }
+  }
+  refreshEditingSafety();
+  function inlineAnimationDeclarations(value: string | null): string {
+    return (value || "")
+      .split(";")
+      .filter(function (declaration) {
+        // Custom properties count: `animation: var(--motion)` changes with them.
+        return /^\s*(?:--[\w-]+|(?:-webkit-)?animation(?:-[\w-]+)?)\s*:/.test(
+          declaration,
+        );
+      })
+      .join(";");
+  }
+  function containsFrozenAnimationTarget(root: Element) {
+    return Array.from(frozenAnimationTargets).some(function (element) {
+      return root.contains(element);
+    });
+  }
+  new MutationObserver(function (records) {
+    if (!editingSafetyEnabled) return;
+    for (var record of records) {
+      var target =
+        record.target instanceof Element
+          ? record.target
+          : record.target.parentElement;
+      var style = target && target.closest("style");
+      if (style) {
+        if (style !== freezeStyle) {
+          managedNamesCache = null;
+          checkAnimationsAfterLayout(true);
+        }
+        continue;
+      }
+      if (!target || target.closest("[data-agent-native-edit-overlay]"))
+        continue;
+      if (record.type === "attributes") {
+        if (record.attributeName === "style") {
+          if (
+            inlineAnimationDeclarations(record.oldValue) !==
+            inlineAnimationDeclarations(target.getAttribute("style"))
+          ) {
+            checkAnimationsAfterLayout(true);
+          }
+        } else {
+          checkAnimationsAfterLayout(containsFrozenAnimationTarget(target));
+        }
+        continue;
+      }
+      if (containsFrozenAnimationTarget(target)) {
+        checkAnimationsAfterLayout(true);
+        continue;
+      }
+      if (
+        freezeStyle &&
+        Array.from(record.removedNodes).includes(freezeStyle)
+      ) {
+        checkAnimationsAfterLayout(true);
+      }
+      for (var node of [...record.addedNodes, ...record.removedNodes]) {
+        if (
+          !(node instanceof Element) ||
+          node === freezeStyle ||
+          node.hasAttribute("data-agent-native-edit-overlay")
+        )
+          continue;
+        var hasStyle = node.matches("style") || !!node.querySelector("style");
+        if (hasStyle) managedNamesCache = null;
+        checkAnimationsAfterLayout(
+          hasStyle || containsFrozenAnimationTarget(node),
+        );
+      }
+    }
+  }).observe(document.documentElement, {
+    childList: true,
+    characterData: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["class", "style"],
+    attributeOldValue: true,
+  });
+  window.addEventListener("resize", function () {
+    checkAnimationsAfterLayout(true);
+  });
+  document.addEventListener(
+    "animationstart",
+    function (event) {
+      var target = event.target;
+      if (
+        !editingSafetyEnabled ||
+        !(target instanceof Element) ||
+        frozenAnimationSlots.has(
+          animationTargetSelector(target) + (event.pseudoElement || ""),
+        )
+      )
+        return;
+      var style = getComputedStyle(target, event.pseudoElement || null);
+      var iterations = style.animationIterationCount.split(",");
+      var managed = managedNames();
+      if (
+        style.animationName.split(",").some(function (name, index) {
+          return (
+            managed.has(name.trim()) ||
+            iterations[index % iterations.length].trim() === "infinite"
+          );
+        })
+      )
+        checkAnimationsAfterLayout(true);
+    },
+    true,
+  );
+  // A stylesheet applies after its link is inserted, without a DOM mutation.
+  document.addEventListener(
+    "load",
+    function (event) {
+      if (!(event.target instanceof HTMLLinkElement)) return;
+      managedNamesCache = null;
+      checkAnimationsAfterLayout(true);
+    },
+    true,
+  );
 
   function clamp(value: number, limit: number): number {
     var number = Number(value) || 0;
@@ -121,10 +444,100 @@ declare var __INTERACTION_MODE__: boolean;
     if (target.closest("a[href], area[href]")) stopNativeInteraction(e);
   }
 
-  function postToParent(message: Record<string, unknown>): void {
+  var reportedBridgeFailures: Record<string, boolean> = {};
+
+  function reportBridgeFailure(operation: string, error: unknown): void {
+    if (reportedBridgeFailures[operation]) return;
+    reportedBridgeFailures[operation] = true;
+    if (typeof console !== "undefined" && typeof console.warn === "function") {
+      console.warn(
+        "[design-embedded-wheel-bridge] " + operation + " failed:",
+        error,
+      );
+    }
+  }
+
+  function isExpectedPointerCaptureError(error: unknown): boolean {
+    if (!error || typeof error !== "object") return false;
+    var name = (error as { name?: unknown }).name;
+    return name === "NotFoundError" || name === "InvalidStateError";
+  }
+
+  function postToParent(message: Record<string, unknown>): boolean {
+    var parentWindow = window.parent as Window | null | undefined;
+    if (!parentWindow || typeof parentWindow.postMessage !== "function") {
+      reportBridgeFailure("postMessage", "window.parent is unavailable");
+      return false;
+    }
     try {
-      (window.parent as Window).postMessage(message, "*");
-    } catch {}
+      parentWindow.postMessage(message, "*");
+      return true;
+    } catch (error) {
+      reportBridgeFailure("postMessage", error);
+      return false;
+    }
+  }
+
+  function sendWheel(wheel: ForwardedWheel): void {
+    wheelSeq += 1;
+    wheelAwaitingHost = true;
+    if (wheelReadTimer !== null) window.clearTimeout(wheelReadTimer);
+    // A host that never answers (the single-screen view reads pinches from the
+    // zoom bridge instead) still gets the folded wheels, a few times a second.
+    // One that has answered is waited on for up to a second, so slow frames
+    // don't let a second step through; past that the answer is taken as lost.
+    wheelReadTimer = window.setTimeout(
+      sendNextWheel,
+      hostAnswersWheels ? 1000 : 100,
+    );
+    if (
+      !postToParent({
+        type: "embedded-canvas-wheel",
+        deltaX: wheel.deltaX,
+        deltaY: wheel.deltaY,
+        deltaZ: wheel.deltaZ,
+        deltaMode: wheel.deltaMode,
+        clientX: wheel.clientX,
+        clientY: wheel.clientY,
+        ctrlKey: wheel.ctrlKey,
+        metaKey: wheel.metaKey,
+        shiftKey: wheel.shiftKey,
+        altKey: wheel.altKey,
+        steps: wheel.steps,
+        seq: wheelSeq,
+      })
+    ) {
+      window.clearTimeout(wheelReadTimer);
+      wheelReadTimer = null;
+      wheelAwaitingHost = false;
+    }
+  }
+
+  function sendNextWheel(): void {
+    if (wheelReadTimer !== null) {
+      window.clearTimeout(wheelReadTimer);
+      wheelReadTimer = null;
+    }
+    wheelAwaitingHost = false;
+    var next = pendingWheels.shift();
+    if (next) sendWheel(next);
+  }
+
+  function onWheelRead(seq: unknown): void {
+    // An answer to a step the timer already gave up on frees nothing: the
+    // step sent after it is still unread.
+    if (seq !== wheelSeq) return;
+    hostAnswersWheels = true;
+    sendNextWheel();
+  }
+
+  function resetWheelForwarding(): void {
+    if (wheelReadTimer !== null) {
+      window.clearTimeout(wheelReadTimer);
+      wheelReadTimer = null;
+    }
+    wheelAwaitingHost = false;
+    pendingWheels = [];
   }
 
   function onWheel(e: WheelEvent): void {
@@ -132,10 +545,10 @@ declare var __INTERACTION_MODE__: boolean;
     var zoomIntent = !!(e.ctrlKey || e.metaKey);
     if (!wheelEnabled && !zoomIntent) return;
     stopNativeInteraction(e);
-    postToParent({
-      type: "embedded-canvas-wheel",
+    var deltaY = clamp(e.deltaY, 240);
+    var wheel: ForwardedWheel = {
       deltaX: clamp(e.deltaX, 240),
-      deltaY: clamp(e.deltaY, 240),
+      deltaY: deltaY,
       deltaZ: clamp(e.deltaZ, 240),
       deltaMode: e.deltaMode,
       clientX: clamp(e.clientX, 100000),
@@ -144,7 +557,46 @@ declare var __INTERACTION_MODE__: boolean;
       metaKey: !!e.metaKey,
       shiftKey: !!e.shiftKey,
       altKey: !!e.altKey,
-    });
+      steps: 1,
+      // MAX_PINCH_DELTA_PX in core's zoom-gesture.
+      notch: zoomIntent && Math.abs(deltaY) >= 40,
+    };
+    if (!wheelAwaitingHost) {
+      sendWheel(wheel);
+      return;
+    }
+    var pending =
+      pendingWheels.length > 0 ? pendingWheels[pendingWheels.length - 1] : null;
+    // The host bounds a step's pan by 32 wheels' worth, so a longer wait
+    // queues further steps rather than folding travel it would clip. It
+    // picks a zoom step's curve by its average wheel, so pinch-sized and
+    // notch-sized wheels stay apart, and notches fold only in one direction
+    // so their average stays a notch.
+    if (
+      pending &&
+      pending.steps < 32 &&
+      pending.deltaMode === wheel.deltaMode &&
+      pending.ctrlKey === wheel.ctrlKey &&
+      pending.metaKey === wheel.metaKey &&
+      pending.shiftKey === wheel.shiftKey &&
+      pending.altKey === wheel.altKey &&
+      pending.notch === wheel.notch &&
+      (!wheel.notch || Math.sign(pending.deltaY) === Math.sign(wheel.deltaY))
+    ) {
+      pending.deltaX += wheel.deltaX;
+      pending.deltaY += wheel.deltaY;
+      pending.deltaZ += wheel.deltaZ;
+      pending.clientX = wheel.clientX;
+      pending.clientY = wheel.clientY;
+      pending.steps += 1;
+      return;
+    }
+    // A pinch turning into a scroll is a new kind of step: queue it behind
+    // the folded one rather than mix the two. A host that leaves 16 steps
+    // unread has stopped keeping up, and more would only play out after the
+    // fingers stop.
+    if (pendingWheels.length >= 16) return;
+    pendingWheels.push(wheel);
   }
 
   function shouldStartPan(e: PointerEvent): boolean {
@@ -155,15 +607,15 @@ declare var __INTERACTION_MODE__: boolean;
   function postPan(
     phase: "start" | "move" | "end" | "cancel",
     e: PointerEvent,
-  ): void {
-    if (activeButton === null) return;
+  ): boolean {
+    if (activeButton === null) return false;
     lastClientX = clamp(e.clientX, 100000);
     lastClientY = clamp(e.clientY, 100000);
     lastCtrlKey = !!e.ctrlKey;
     lastMetaKey = !!e.metaKey;
     lastShiftKey = !!e.shiftKey;
     lastAltKey = !!e.altKey;
-    postToParent({
+    return postToParent({
       type: "embedded-canvas-pan",
       phase: phase,
       pointerId: Math.max(0, Math.min(0x7fffffff, Math.trunc(e.pointerId))),
@@ -181,13 +633,24 @@ declare var __INTERACTION_MODE__: boolean;
   }
 
   function releasePointerCapture(pointerId: number): void {
-    if (!captureTarget) return;
-    try {
-      if (captureTarget.hasPointerCapture(pointerId)) {
-        captureTarget.releasePointerCapture(pointerId);
-      }
-    } catch {}
+    var target = captureTarget;
     captureTarget = null;
+    if (!target) return;
+    if (
+      typeof target.hasPointerCapture !== "function" ||
+      typeof target.releasePointerCapture !== "function"
+    ) {
+      return;
+    }
+    try {
+      if (target.hasPointerCapture(pointerId)) {
+        target.releasePointerCapture(pointerId);
+      }
+    } catch (error) {
+      if (!isExpectedPointerCaptureError(error)) {
+        reportBridgeFailure("releasePointerCapture", error);
+      }
+    }
   }
 
   function scheduleClickSuppressionReset(): void {
@@ -207,13 +670,28 @@ declare var __INTERACTION_MODE__: boolean;
     activePointerId = e.pointerId;
     activeButton = e.button === 1 ? 1 : 0;
     suppressClick = true;
-    captureTarget =
+    var target =
       e.target instanceof Element ? e.target : document.documentElement;
-    try {
-      captureTarget.setPointerCapture(e.pointerId);
-    } catch {}
+    if (typeof target.setPointerCapture === "function") {
+      try {
+        target.setPointerCapture(e.pointerId);
+        captureTarget = target;
+      } catch (error) {
+        captureTarget = null;
+        if (!isExpectedPointerCaptureError(error)) {
+          reportBridgeFailure("setPointerCapture", error);
+        }
+      }
+    } else {
+      captureTarget = null;
+    }
     stopNativeInteraction(e);
-    postPan("start", e);
+    if (!postPan("start", e)) {
+      releasePointerCapture(e.pointerId);
+      activePointerId = null;
+      activeButton = null;
+      suppressClick = false;
+    }
   }
 
   function onPointerMove(e: PointerEvent): void {
@@ -276,7 +754,8 @@ declare var __INTERACTION_MODE__: boolean;
       e.ctrlKey ||
       e.altKey ||
       e.shiftKey ||
-      isTypingTarget(e.target)
+      isTypingTarget(e.target) ||
+      document.querySelector("[data-agent-native-text-editing]")
     ) {
       return;
     }
@@ -324,6 +803,10 @@ declare var __INTERACTION_MODE__: boolean;
       cancelActivePan();
       return;
     }
+    if (e.data.type === "embedded-canvas-wheel-read") {
+      onWheelRead(e.data.seq);
+      return;
+    }
     if (e.data.type === "embedded-canvas-pan-mode") {
       leftButtonEnabled = !!e.data.leftButtonEnabled;
       return;
@@ -331,6 +814,7 @@ declare var __INTERACTION_MODE__: boolean;
     if (e.data.type === "set-interaction-mode") {
       interactionMode = e.data.interact === true;
       if (interactionMode) {
+        resetWheelForwarding();
         cancelActivePan();
         if (forwardedSpaceKeyDown) {
           forwardedSpaceKeyDown = false;
@@ -355,8 +839,10 @@ declare var __INTERACTION_MODE__: boolean;
             });
           }
         }
-        editingSafetyEnabled = nextEditingSafetyEnabled;
-        syncEditingSafetyStyle();
+        if (nextEditingSafetyEnabled !== editingSafetyEnabled) {
+          editingSafetyEnabled = nextEditingSafetyEnabled;
+          refreshEditingSafety();
+        }
       }
     }
   }

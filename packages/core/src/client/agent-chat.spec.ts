@@ -29,6 +29,7 @@ const fetchSpy = vi.fn(() =>
   Promise.resolve({ ok: true, status: 200, text: () => Promise.resolve("") }),
 );
 const frameState = vi.hoisted(() => ({ inBuilderFrame: false }));
+const parentFrameState = vi.hoisted(() => ({ inFrame: false }));
 const sendToBuilderChatMock = vi.hoisted(() => vi.fn());
 const sendMcpAppHostMessageMock = vi.hoisted(() => vi.fn(() => false));
 const isOpenAiMcpAppHostMock = vi.hoisted(() => vi.fn(() => false));
@@ -39,9 +40,22 @@ vi.mock("./builder-frame.js", () => ({
   sendToBuilderChat: sendToBuilderChatMock,
 }));
 
+vi.mock("./frame.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./frame.js")>()),
+  isInFrame: () => parentFrameState.inFrame,
+}));
+
 vi.mock("./mcp-app-host.js", () => ({
   isOpenAiMcpAppHost: isOpenAiMcpAppHostMock,
+  isMcpAppWidgetEmbed: () => false,
+  useIsMcpAppWidgetEmbed: () => false,
   sendMcpAppHostMessage: sendMcpAppHostMessageMock,
+}));
+
+const trackEventMock = vi.hoisted(() => vi.fn());
+vi.mock("./analytics.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./analytics.js")>()),
+  trackEvent: trackEventMock,
 }));
 
 const windowStub = {
@@ -72,6 +86,7 @@ const {
   filterAgentChatContextItems,
   formatAgentChatContextItemsForPrompt,
   generateTabId,
+  getAgentChatSubmitTarget,
   insertAgentComposerReference,
   listAgentChatContext,
   normalizeAgentComposerReference,
@@ -81,6 +96,7 @@ const {
   removeAgentChatContextItem,
   removeAgentChatContextItemAndPersist,
   reportAgentChatSubmitResult,
+  reportAgentChatSubmitTarget,
   sendToAgentChat,
   sendToAgentChatAndConfirm,
   setAgentChatContextItem,
@@ -116,6 +132,7 @@ describe("sendToAgentChat", () => {
   beforeEach(() => {
     windowListeners.clear();
     frameState.inBuilderFrame = false;
+    parentFrameState.inFrame = false;
     (window as unknown as { parent: unknown }).parent = {
       postMessage: parentPostMessageSpy,
     };
@@ -143,8 +160,12 @@ describe("sendToAgentChat", () => {
     _resetAgentChatSubmitBufferForTests();
   });
 
-  afterEach(() => {
+  afterEach(async () => {
     vi.useRealTimers();
+    // Sends the save a synchronous context change queued, so a later test's
+    // persisted write, which waits behind it, isn't handed its response.
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await flushMicrotasks();
   });
 
   it("returns a non-empty tabId string", () => {
@@ -160,6 +181,36 @@ describe("sendToAgentChat", () => {
     expect(payload.type).toBe("agentNative.submitChat");
     expect(payload.data.tabId).toBe(tabId);
     expect(payload.data.message).toBe("hello");
+  });
+
+  it("preserves integration handoff references and rejects malformed references", () => {
+    const reference = {
+      type: "mention" as const,
+      path: "github",
+      name: "GitHub",
+      source: "workspace-integration",
+      refType: "integration",
+      refId: "github",
+    };
+    sendToAgentChat({ message: "Use GitHub", references: [reference] });
+    const payload = parentPostMessageSpy.mock.calls[0][0];
+    expect(
+      parseSubmitChatMessage({
+        data: payload,
+        origin: window.location.origin,
+      } as MessageEvent)?.references,
+    ).toEqual([reference]);
+    expect(() =>
+      parseSubmitChatMessage({
+        data: {
+          ...payload,
+          data: {
+            ...payload.data,
+            references: [{ ...reference, type: "unsupported" }],
+          },
+        },
+      } as MessageEvent),
+    ).toThrow();
   });
 
   it("carries usageLabel through the postMessage payload and back out", () => {
@@ -182,7 +233,10 @@ describe("sendToAgentChat", () => {
       targetTabId: "generation-tab",
     });
     const payload = parentPostMessageSpy.mock.calls[0][0];
-    const parsed = parseSubmitChatMessage({ data: payload } as MessageEvent);
+    const parsed = parseSubmitChatMessage({
+      data: payload,
+      origin: window.location.origin,
+    } as MessageEvent);
 
     expect(payload.data.targetTabId).toBe("generation-tab");
     expect(parsed?.targetTabId).toBe("generation-tab");
@@ -192,7 +246,10 @@ describe("sendToAgentChat", () => {
     const submissionExpiresAt = Date.now() + 20_000;
     sendToAgentChat({ message: "Create a deck", submissionExpiresAt });
     const payload = parentPostMessageSpy.mock.calls[0][0];
-    const parsed = parseSubmitChatMessage({ data: payload } as MessageEvent);
+    const parsed = parseSubmitChatMessage({
+      data: payload,
+      origin: window.location.origin,
+    } as MessageEvent);
 
     expect(payload.data.submissionExpiresAt).toBe(submissionExpiresAt);
     expect(parsed?.submissionExpiresAt).toBe(submissionExpiresAt);
@@ -204,7 +261,10 @@ describe("sendToAgentChat", () => {
       actionScope: { kind: "content-comment-ai", requestId: "request-1" },
     });
     const payload = parentPostMessageSpy.mock.calls[0][0];
-    const parsed = parseSubmitChatMessage({ data: payload } as MessageEvent);
+    const parsed = parseSubmitChatMessage({
+      data: payload,
+      origin: window.location.origin,
+    } as MessageEvent);
 
     expect(parsed?.actionScope).toEqual({
       kind: "content-comment-ai",
@@ -220,7 +280,10 @@ describe("sendToAgentChat", () => {
       submit: false,
     });
     const payload = parentPostMessageSpy.mock.calls[0][0];
-    const parsed = parseSubmitChatMessage({ data: payload } as MessageEvent);
+    const parsed = parseSubmitChatMessage({
+      data: payload,
+      origin: window.location.origin,
+    } as MessageEvent);
 
     expect(parsed?.contextLabel).toBe("Spider-Man: Brand New Day");
     expect(parsed?.context).toBe('{"movieId":969681}');
@@ -294,6 +357,25 @@ describe("sendToAgentChat", () => {
     ).toBeNull();
   });
 
+  it("keeps approval keys only from this app's own documents", () => {
+    const data = {
+      type: "agentNative.submitChat",
+      data: { message: "Approved.", approvedToolCalls: ["publish:{}"] },
+    };
+    expect(
+      parseSubmitChatMessage({
+        data,
+        origin: window.location.origin,
+      } as MessageEvent)?.approvedToolCalls,
+    ).toEqual(["publish:{}"]);
+    const fromParent = parseSubmitChatMessage({
+      data,
+      origin: "https://builder.io",
+    } as MessageEvent);
+    expect(fromParent?.message).toBe("Approved.");
+    expect(fromParent?.approvedToolCalls).toBeUndefined();
+  });
+
   it("drops a blank usageLabel instead of forwarding an empty label", () => {
     const parsed = parseSubmitChatMessage({
       data: {
@@ -312,7 +394,10 @@ describe("sendToAgentChat", () => {
     const payload = parentPostMessageSpy.mock.calls[0][0];
     expect(payload.data.approvedToolCalls).toEqual(["publish-release:{}"]);
 
-    const parsed = parseSubmitChatMessage({ data: payload } as MessageEvent);
+    const parsed = parseSubmitChatMessage({
+      data: payload,
+      origin: window.location.origin,
+    } as MessageEvent);
     expect(parsed?.approvedToolCalls).toEqual(["publish-release:{}"]);
   });
 
@@ -323,6 +408,7 @@ describe("sendToAgentChat", () => {
           type: "agentNative.submitChat",
           data: { message: "Approved.", approvedToolCalls },
         },
+        origin: window.location.origin,
       } as MessageEvent)?.approvedToolCalls;
 
     expect(parse(["a:{}", "", "   ", 7, null, { key: "b" }, " c:{} "])).toEqual(
@@ -469,40 +555,13 @@ describe("sendToAgentChat", () => {
     ]);
   });
 
-  it("snapshots stored plan mode into the postMessage payload", () => {
+  // oracle-change: the Agent/Plan picker is gone, so a stored exec mode no longer sets the request mode.
+  it("ignores an exec mode stored by the retired Agent/Plan picker", () => {
     window.localStorage.setItem("agent-native-exec-mode", "plan");
-
-    sendToAgentChat({
-      message: "plan this dashboard",
-      submit: true,
-    });
-
-    expect(parentPostMessageSpy).toHaveBeenCalledOnce();
-    const payload = parentPostMessageSpy.mock.calls[0][0];
-    expect(payload.data.mode).toBe("plan");
-    expect(payload.data.requestMode).toBe("plan");
-  });
-
-  it("snapshots namespaced stored plan mode into the postMessage payload", () => {
     window.localStorage.setItem("agent-native-exec-mode:workspace-app", "plan");
 
     sendToAgentChat({
-      message: "plan this workspace app",
-      submit: true,
-    });
-
-    expect(parentPostMessageSpy).toHaveBeenCalledOnce();
-    const payload = parentPostMessageSpy.mock.calls[0][0];
-    expect(payload.data.mode).toBe("plan");
-    expect(payload.data.requestMode).toBe("plan");
-  });
-
-  it("does not guess from ambiguous namespaced stored modes", () => {
-    window.localStorage.setItem("agent-native-exec-mode:workspace-app", "plan");
-    window.localStorage.setItem("agent-native-exec-mode:builder", "build");
-
-    sendToAgentChat({
-      message: "use the current explicit mode only",
+      message: "build this dashboard",
       submit: true,
     });
 
@@ -512,9 +571,7 @@ describe("sendToAgentChat", () => {
     expect(payload.data.requestMode).toBeUndefined();
   });
 
-  it("lets an explicit submitted mode override stored mode", () => {
-    window.localStorage.setItem("agent-native-exec-mode", "build");
-
+  it("sends an explicit submitted mode", () => {
     sendToAgentChat({
       message: "plan this dashboard",
       mode: "plan",
@@ -583,13 +640,13 @@ describe("sendToAgentChat", () => {
 
   it("routes Builder-frame code prompts to Builder chat", () => {
     frameState.inBuilderFrame = true;
-    window.localStorage.setItem("agent-native-exec-mode:builder", "plan");
 
     sendToAgentChat({
       message: "change this app",
       context: "code context",
       submit: true,
       type: "code",
+      mode: "plan",
     });
 
     expect(parentPostMessageSpy).not.toHaveBeenCalled();
@@ -626,8 +683,10 @@ describe("sendToAgentChat", () => {
     expect(payload.data.tabId).toBe(tabId);
     expect(payload.data.approvedToolCalls).toEqual(["publish-release:{}"]);
     expect(
-      parseSubmitChatMessage({ data: payload } as MessageEvent)
-        ?.approvedToolCalls,
+      parseSubmitChatMessage({
+        data: payload,
+        origin: window.location.origin,
+      } as MessageEvent)?.approvedToolCalls,
     ).toEqual(["publish-release:{}"]);
   });
 
@@ -777,12 +836,12 @@ describe("sendToAgentChat", () => {
     window.location.search =
       "?embedded=1&__an_embed_token=signed-token&__an_mcp_chat_bridge=1";
     sendMcpAppHostMessageMock.mockReturnValue(Promise.resolve(true));
-    window.localStorage.setItem("agent-native-exec-mode:mcp-app", "plan");
 
     sendToAgentChat({
       message: "rewrite this",
       context: "Hidden draft context",
       submit: true,
+      mode: "plan",
     });
 
     expect(sendMcpAppHostMessageMock).toHaveBeenCalledWith({
@@ -818,7 +877,11 @@ describe("sendToAgentChat", () => {
     expect(dispatchEventSpy).toHaveBeenCalledWith(
       expect.objectContaining({
         type: "agentNative.chatRunning",
-        detail: { isRunning: false, tabId },
+        detail: expect.objectContaining({
+          isRunning: false,
+          tabId,
+          browserTabId: expect.any(String),
+        }),
       }),
     );
   });
@@ -839,7 +902,11 @@ describe("sendToAgentChat", () => {
     expect(dispatchEventSpy).toHaveBeenCalledWith(
       expect.objectContaining({
         type: "agentNative.chatRunning",
-        detail: { isRunning: false, tabId },
+        detail: expect.objectContaining({
+          isRunning: false,
+          tabId,
+          browserTabId: expect.any(String),
+        }),
       }),
     );
   });
@@ -897,8 +964,10 @@ describe("sendToAgentChat", () => {
       expect(payload.type).toBe("agentNative.submitChat");
       expect(payload.data.tabId).toBe(tabId);
       expect(
-        parseSubmitChatMessage({ data: payload } as MessageEvent)
-          ?.approvedToolCalls,
+        parseSubmitChatMessage({
+          data: payload,
+          origin: window.location.origin,
+        } as MessageEvent)?.approvedToolCalls,
       ).toEqual(["publish-release:{}"]);
     },
   );
@@ -1334,7 +1403,11 @@ describe("sendToAgentChat", () => {
     expect(dispatchEventSpy).toHaveBeenCalledWith(
       expect.objectContaining({
         type: "agentNative.chatRunning",
-        detail: { isRunning: false, tabId },
+        detail: expect.objectContaining({
+          isRunning: false,
+          tabId,
+          browserTabId: expect.any(String),
+        }),
       }),
     );
   });
@@ -1389,8 +1462,10 @@ describe("sendToAgentChat", () => {
     expect(targetOrigin).toBe("http://localhost:3000");
     expect(payload.data.tabId).toBe(tabId);
     expect(
-      parseSubmitChatMessage({ data: payload } as MessageEvent)
-        ?.approvedToolCalls,
+      parseSubmitChatMessage({
+        data: payload,
+        origin: window.location.origin,
+      } as MessageEvent)?.approvedToolCalls,
     ).toEqual(["publish-release:{}"]);
   });
 
@@ -1430,9 +1505,36 @@ describe("sendToAgentChat", () => {
     vi.advanceTimersByTime(0);
     const payload = selfPostMessageSpy.mock.calls.at(-1)?.[0];
     expect(payload?.data?.submitMessageId).toEqual(expect.any(String));
+    expect(payload?.data?.confirmParentFrame).toBeUndefined();
     reportAgentChatSubmitResult(payload.data.submitMessageId, true);
 
     await expect(resultPromise).resolves.toMatchObject({ delivered: true });
+  });
+
+  it("requires explicit opt-in to confirm a parent-frame submit", async () => {
+    parentFrameState.inFrame = true;
+    const omitted = await sendToAgentChatAndConfirm({
+      message: "Review this thread",
+      submit: true,
+      chatTarget: "auto",
+    });
+    expect(omitted).toMatchObject({
+      delivered: false,
+      reason: "unsupported-target",
+    });
+    expect(parentPostMessageSpy).not.toHaveBeenCalled();
+
+    const confirmed = sendToAgentChatAndConfirm(
+      { message: "Review this thread", submit: true, chatTarget: "auto" },
+      { confirmParentFrame: true, submitMessageId: "parent-review" },
+    );
+    expect(parentPostMessageSpy).toHaveBeenCalledOnce();
+    expect(parentPostMessageSpy.mock.calls[0]?.[0]?.data).toMatchObject({
+      confirmParentFrame: true,
+      submitMessageId: "parent-review",
+    });
+    reportAgentChatSubmitResult("parent-review", true);
+    await expect(confirmed).resolves.toMatchObject({ delivered: true });
   });
 
   it("confirms a local submit with a caller-provided correlation id", async () => {
@@ -1775,8 +1877,7 @@ describe("sendToAgentChat", () => {
       targetThreadId: "thread-1",
     });
 
-    await flushMicrotasks();
-    expect(fetchSpy).toHaveBeenCalledOnce();
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledOnce());
     expect(listAgentChatContext()).toEqual([]);
     expect(parentPostMessageSpy).not.toHaveBeenCalled();
     const requestState = JSON.parse(
@@ -1822,8 +1923,7 @@ describe("sendToAgentChat", () => {
       targetThreadId: "thread-2",
     });
 
-    await flushMicrotasks();
-    expect(fetchSpy).toHaveBeenCalledOnce();
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledOnce());
     const firstState = JSON.parse(fetchSpy.mock.calls[0]?.[1]?.body as string);
     firstWrite.resolve({
       ok: true,
@@ -1847,6 +1947,287 @@ describe("sendToAgentChat", () => {
       "prefill:thread-1",
       "prefill:thread-2",
     ]);
+  });
+
+  // The app-state route answers a write with the state it saved.
+  const saved = (body: unknown) => ({
+    ok: true,
+    status: 200,
+    text: async () => (typeof body === "string" ? body : ""),
+  });
+  const echo = (_url: unknown, init?: RequestInit) =>
+    Promise.resolve(saved(init?.body));
+  const keysIn = (body: unknown) =>
+    (JSON.parse(body as string).items as { key: string }[]).map(
+      ({ key }) => key,
+    );
+  const listedKeys = () => listAgentChatContext().map(({ key }) => key);
+
+  it("keeps a persisted item when a synchronous set lands during its write", async () => {
+    const write = Promise.withResolvers<Awaited<ReturnType<typeof fetchSpy>>>();
+    const addedBack =
+      Promise.withResolvers<Awaited<ReturnType<typeof fetchSpy>>>();
+    fetchSpy
+      .mockImplementationOnce(() => write.promise)
+      .mockImplementationOnce(echo)
+      .mockImplementationOnce(() => addedBack.promise);
+    const persistence = setAgentChatContextItemAndPersist({
+      key: "prefill:thread-1",
+      title: "Text",
+      context: "The block",
+      targetThreadId: "thread-1",
+    });
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledOnce());
+    const requestState = fetchSpy.mock.calls[0]?.[1]?.body;
+
+    // A chat mounting while the write is in flight publishes its own resource.
+    setAgentChatContextItem({
+      key: "resource",
+      title: "Document",
+      context: "The open document",
+    });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    // Its save waits behind the write in flight, so it can't land last.
+    expect(fetchSpy).toHaveBeenCalledOnce();
+    write.resolve(saved(requestState));
+
+    // Then that save goes, and the item is added back in a save after it.
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(3));
+    expect(keysIn(fetchSpy.mock.calls[1]?.[1]?.body)).toEqual(["resource"]);
+    const addedBackState = fetchSpy.mock.calls[2]?.[1]?.body;
+    expect(keysIn(addedBackState)).toEqual(["resource", "prefill:thread-1"]);
+    // Shown only once that's saved.
+    expect(listedKeys()).toEqual(["resource"]);
+    addedBack.resolve(saved(addedBackState));
+    await persistence;
+
+    expect(listedKeys()).toEqual(["resource", "prefill:thread-1"]);
+    expect(keysIn(fetchSpy.mock.lastCall?.[1]?.body)).toEqual([
+      "resource",
+      "prefill:thread-1",
+    ]);
+  });
+
+  it("doesn't show an item it adds back when that save fails", async () => {
+    const write = Promise.withResolvers<Awaited<ReturnType<typeof fetchSpy>>>();
+    fetchSpy
+      .mockImplementationOnce(() => write.promise)
+      .mockImplementationOnce(echo)
+      .mockImplementationOnce(() =>
+        Promise.resolve({ ok: false, status: 500, text: async () => "" }),
+      );
+    const persistence = setAgentChatContextItemAndPersist({
+      key: "prefill:thread-1",
+      title: "Text",
+      context: "The block",
+      targetThreadId: "thread-1",
+    });
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledOnce());
+    const requestState = fetchSpy.mock.calls[0]?.[1]?.body;
+
+    setAgentChatContextItem({
+      key: "resource",
+      title: "Document",
+      context: "The open document",
+    });
+    write.resolve(saved(requestState));
+
+    await expect(persistence).rejects.toThrow();
+    expect(listedKeys()).toEqual(["resource"]);
+  });
+
+  it("keeps a persisted write apart from a synchronous save made while it waits", async () => {
+    const inFlight =
+      Promise.withResolvers<Awaited<ReturnType<typeof fetchSpy>>>();
+    fetchSpy
+      .mockImplementationOnce(() => inFlight.promise)
+      .mockImplementationOnce(echo)
+      .mockImplementationOnce(echo)
+      .mockImplementationOnce(echo);
+    setAgentChatContextItem({
+      key: "resource",
+      title: "Document",
+      context: "The open document",
+    });
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledOnce());
+
+    // Staged while that save is on the wire, so it waits behind it, and a
+    // synchronous change lands while it waits.
+    const persistence = setAgentChatContextItemAndPersist({
+      key: "prefill:thread-1",
+      title: "Text",
+      context: "The block",
+      targetThreadId: "thread-1",
+    });
+    await flushMicrotasks();
+    setAgentChatContextItem({
+      key: "selection",
+      title: "Selection",
+      context: "The selected text",
+    });
+    inFlight.resolve(saved(fetchSpy.mock.calls[0]?.[1]?.body));
+    await persistence;
+
+    expect(fetchSpy.mock.calls.map(([, init]) => keysIn(init?.body))).toEqual([
+      ["resource"],
+      ["resource", "prefill:thread-1"],
+      ["resource", "selection"],
+      ["resource", "selection", "prefill:thread-1"],
+    ]);
+    expect(listedKeys()).toEqual(["resource", "selection", "prefill:thread-1"]);
+  });
+
+  it("leaves a key that a synchronous set replaced during the write", async () => {
+    const write = Promise.withResolvers<Awaited<ReturnType<typeof fetchSpy>>>();
+    fetchSpy.mockImplementationOnce(() => write.promise);
+    const persistence = setAgentChatContextItemAndPersist({
+      key: "prefill:thread-1",
+      title: "Older",
+      context: "Older block",
+      targetThreadId: "thread-1",
+    });
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledOnce());
+    const requestState = fetchSpy.mock.calls[0]?.[1]?.body;
+
+    setAgentChatContextItem({
+      key: "prefill:thread-1",
+      title: "Newer",
+      context: "Newer block",
+      targetThreadId: "thread-1",
+    });
+    write.resolve(saved(requestState));
+    await persistence;
+
+    expect(listAgentChatContext().map(({ title }) => title)).toEqual(["Newer"]);
+    // The newer item's own save follows the write.
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(2));
+    expect(
+      JSON.parse(fetchSpy.mock.lastCall?.[1]?.body as string).items[0].title,
+    ).toBe("Newer");
+  });
+
+  it.each([
+    ["removed", () => removeAgentChatContextItem("prefill:thread-1")],
+    ["cleared", () => clearAgentChatContext()],
+  ])(
+    "leaves out an item %s while its write was in flight",
+    async (_label, remove) => {
+      const write =
+        Promise.withResolvers<Awaited<ReturnType<typeof fetchSpy>>>();
+      fetchSpy.mockImplementationOnce(() => write.promise);
+      const persistence = setAgentChatContextItemAndPersist({
+        key: "prefill:thread-1",
+        title: "Text",
+        context: "The block",
+        targetThreadId: "thread-1",
+      });
+      await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledOnce());
+      const requestState = fetchSpy.mock.calls[0]?.[1]?.body;
+
+      remove();
+      write.resolve(saved(requestState));
+      await persistence;
+
+      expect(listAgentChatContext()).toEqual([]);
+      // The removal's own save follows the write.
+      await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(2));
+      expect(keysIn(fetchSpy.mock.lastCall?.[1]?.body)).toEqual([]);
+    },
+  );
+
+  it("saves an item it adds back before a later queued write starts", async () => {
+    const firstWrite =
+      Promise.withResolvers<Awaited<ReturnType<typeof fetchSpy>>>();
+    const addedBack =
+      Promise.withResolvers<Awaited<ReturnType<typeof fetchSpy>>>();
+    const secondWrite =
+      Promise.withResolvers<Awaited<ReturnType<typeof fetchSpy>>>();
+    fetchSpy
+      .mockImplementationOnce(() => firstWrite.promise)
+      .mockImplementationOnce(echo)
+      .mockImplementationOnce(() => addedBack.promise)
+      .mockImplementationOnce(() => secondWrite.promise);
+    const first = setAgentChatContextItemAndPersist({
+      key: "prefill:thread-1",
+      title: "First",
+      context: "First block",
+      targetThreadId: "thread-1",
+    });
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledOnce());
+    const firstState = fetchSpy.mock.calls[0]?.[1]?.body;
+    setAgentChatContextItem({
+      key: "resource",
+      title: "Document",
+      context: "The open document",
+    });
+    const second = setAgentChatContextItemAndPersist({
+      key: "prefill:thread-2",
+      title: "Second",
+      context: "Second block",
+      targetThreadId: "thread-2",
+    });
+
+    firstWrite.resolve(saved(firstState));
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(3));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    // The second write waits for the first's save, so the server can't get
+    // them out of order.
+    expect(fetchSpy).toHaveBeenCalledTimes(3);
+    addedBack.resolve(saved(fetchSpy.mock.calls[2]?.[1]?.body));
+    await first;
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(4));
+    expect(
+      fetchSpy.mock.calls.slice(2).map(([, init]) => keysIn(init?.body)),
+    ).toEqual([
+      ["resource", "prefill:thread-1"],
+      ["resource", "prefill:thread-1", "prefill:thread-2"],
+    ]);
+    secondWrite.resolve(saved(fetchSpy.mock.calls[3]?.[1]?.body));
+    await second;
+
+    expect(listedKeys()).toEqual([
+      "resource",
+      "prefill:thread-1",
+      "prefill:thread-2",
+    ]);
+  });
+
+  it("removes a persisted item when a synchronous set lands during the removal", async () => {
+    publishAgentChatContextItems(
+      [
+        {
+          key: "prefill:thread-1",
+          title: "Text",
+          context: "The block",
+          targetThreadId: "thread-1",
+        },
+      ],
+      { persist: false },
+    );
+    const write = Promise.withResolvers<Awaited<ReturnType<typeof fetchSpy>>>();
+    const repair =
+      Promise.withResolvers<Awaited<ReturnType<typeof fetchSpy>>>();
+    fetchSpy
+      .mockImplementationOnce(() => write.promise)
+      .mockImplementationOnce(echo)
+      .mockImplementationOnce(() => repair.promise);
+    const removal = removeAgentChatContextItemAndPersist("prefill:thread-1");
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledOnce());
+    const requestState = fetchSpy.mock.calls[0]?.[1]?.body;
+
+    setAgentChatContextItem({
+      key: "resource",
+      title: "Document",
+      context: "The open document",
+    });
+    write.resolve(saved(requestState));
+    await vi.waitFor(() => expect(fetchSpy).toHaveBeenCalledTimes(3));
+    const repairState = fetchSpy.mock.calls[2]?.[1]?.body;
+    expect(keysIn(repairState)).toEqual(["resource"]);
+    repair.resolve(saved(repairState));
+    await removal;
+
+    expect(listedKeys()).toEqual(["resource"]);
   });
 
   it("persists removal of a staged composer context item", async () => {
@@ -1943,6 +2324,199 @@ describe("sendToAgentChat", () => {
       "agent-panel:prepare",
     ]);
   });
+
+  describe("agent_turn_submitted for a send that starts no local turn", () => {
+    const MCP_BRIDGE_SEARCH =
+      "?embedded=1&__an_embed_token=signed-token&__an_mcp_chat_bridge=1";
+    const submitted = () =>
+      trackEventMock.mock.calls
+        .filter(([name]) => name === "agent_turn_submitted")
+        .map(([, properties]) => properties);
+
+    beforeEach(() => {
+      trackEventMock.mockReset();
+    });
+
+    it("reports a Builder code prompt once, as routed to Builder", async () => {
+      frameState.inBuilderFrame = true;
+
+      sendToAgentChat({
+        message: "change this app",
+        submit: true,
+        type: "code",
+        preset: "app-editor",
+        submitMessageId: "submit-builder",
+      });
+      await flushMicrotasks();
+
+      expect(sendToBuilderChatMock).toHaveBeenCalledOnce();
+      expect(submitted()).toEqual([
+        expect.objectContaining({
+          routed_to: "builder",
+          surface: "app-editor",
+          initiator: "app",
+          submit_message_id: "submit-builder",
+          prompt_category: "edit",
+          prompt_length_bucket: "1-50",
+        }),
+      ]);
+    });
+
+    it("does not report a blank prompt, the same as app.first_action", async () => {
+      frameState.inBuilderFrame = true;
+
+      sendToAgentChat({ message: "   ", submit: true, type: "code" });
+
+      expect(sendToBuilderChatMock).toHaveBeenCalledOnce();
+      expect(submitted()).toEqual([]);
+    });
+
+    it("reports an MCP host prompt once, as routed to the host", async () => {
+      window.location.search = MCP_BRIDGE_SEARCH;
+      sendMcpAppHostMessageMock.mockReturnValue(Promise.resolve(false));
+
+      sendToAgentChat({ message: "rewrite this", submit: true });
+      await flushMicrotasks();
+
+      // Undelivered, it falls back to the wrapper relay: still one send.
+      expect(parentPostMessageSpy).toHaveBeenCalledOnce();
+      const [event] = submitted();
+      expect(submitted()).toHaveLength(1);
+      expect(event).toMatchObject({
+        routed_to: "mcp_host",
+        surface: "chat",
+        initiator: "app",
+        submit_message_id:
+          parentPostMessageSpy.mock.calls[0][0].data.submitMessageId,
+        prompt_category: "edit",
+        prompt_length_bucket: "1-50",
+      });
+      expect(event).not.toHaveProperty("turn_id");
+    });
+
+    it.each([true, false])(
+      "reports a confirmed ChatGPT handoff once (host delivered: %s)",
+      async (delivered) => {
+        vi.useFakeTimers();
+        window.location.search = MCP_BRIDGE_SEARCH;
+        isOpenAiMcpAppHostMock.mockReturnValue(true);
+        sendMcpAppHostMessageMock.mockReturnValue(Promise.resolve(delivered));
+
+        const result = sendToAgentChatAndConfirm(
+          {
+            message: "Apply these comments",
+            submit: true,
+            chatTarget: "local",
+          },
+          { submitMessageId: "submit-chatgpt" },
+        );
+        await flushMicrotasks();
+        if (!delivered) reportAgentChatSubmitResult("submit-chatgpt", true);
+        await result;
+
+        expect(submitted()).toEqual([
+          expect.objectContaining({
+            routed_to: "mcp_host",
+            submit_message_id: "submit-chatgpt",
+          }),
+        ]);
+      },
+    );
+
+    it("keeps a confirmed ChatGPT handoff delivered when a JS caller sends no message", async () => {
+      vi.useFakeTimers();
+      window.location.search = MCP_BRIDGE_SEARCH;
+      isOpenAiMcpAppHostMock.mockReturnValue(true);
+      sendMcpAppHostMessageMock.mockReturnValue(Promise.resolve(true));
+
+      const result = await sendToAgentChatAndConfirm(
+        { submit: true, chatTarget: "local" } as never,
+        { submitMessageId: "submit-no-message" },
+      );
+
+      expect(result).toMatchObject({ delivered: true });
+      expect(submitted()).toEqual([]);
+    });
+
+    it("reports nothing for a prefill or a local send", () => {
+      vi.useFakeTimers();
+      frameState.inBuilderFrame = true;
+      sendToAgentChat({ message: "draft", submit: false, type: "code" });
+      frameState.inBuilderFrame = false;
+      window.location.search = MCP_BRIDGE_SEARCH;
+      sendToAgentChat({ message: "draft", submit: false });
+      window.location.search = "";
+      sendToAgentChat({ message: "local", submit: true, chatTarget: "local" });
+
+      // The local turn is reported by the chat runtime when it starts.
+      expect(submitted()).toEqual([]);
+      expect(trackEventMock).toHaveBeenCalledWith(
+        "app.first_action",
+        expect.objectContaining({ action: "chat_submit" }),
+      );
+    });
+
+    it("still routes the prompt when analytics throws", () => {
+      frameState.inBuilderFrame = true;
+      trackEventMock.mockImplementation((name: string) => {
+        if (name === "agent_turn_submitted") throw new Error("analytics down");
+      });
+
+      sendToAgentChat({
+        message: "change this app",
+        submit: true,
+        type: "code",
+      });
+
+      expect(sendToBuilderChatMock).toHaveBeenCalledOnce();
+    });
+  });
+
+  it("carries the sender's preset through to the parsed submit as its surface", () => {
+    sendToAgentChat({ message: "outline", preset: "deck-outline" });
+    const parsed = parseSubmitChatMessage({
+      data: parentPostMessageSpy.mock.calls[0][0],
+    } as MessageEvent);
+    expect(parsed?.surface).toBe("deck-outline");
+  });
+});
+
+describe("getAgentChatSubmitTarget", () => {
+  it("keeps each submission's route for listeners that subscribe after the event", () => {
+    reportAgentChatSubmitTarget("submit-first", "tab-shared", {
+      threadId: "thread-first",
+    });
+    reportAgentChatSubmitTarget("submit-second", "tab-shared", {
+      threadId: "thread-second",
+    });
+    reportAgentChatSubmitTarget("submit-no-thread", "tab-other");
+
+    expect(getAgentChatSubmitTarget("submit-first")).toEqual({
+      tabId: "tab-shared",
+      threadId: "thread-first",
+    });
+    expect(getAgentChatSubmitTarget("submit-second")).toEqual({
+      tabId: "tab-shared",
+      threadId: "thread-second",
+    });
+    expect(getAgentChatSubmitTarget("submit-no-thread")).toEqual({
+      tabId: "tab-other",
+      threadId: null,
+    });
+    expect(getAgentChatSubmitTarget("submit-never-routed")).toBeNull();
+  });
+
+  it("forgets the oldest submissions once the history is full", () => {
+    reportAgentChatSubmitTarget("submit-oldest", "tab-oldest");
+    for (let index = 0; index < 100; index += 1) {
+      reportAgentChatSubmitTarget(`submit-filler-${index}`, "tab-filler");
+    }
+
+    expect(getAgentChatSubmitTarget("submit-oldest")).toBeNull();
+    expect(getAgentChatSubmitTarget("submit-filler-99")?.tabId).toBe(
+      "tab-filler",
+    );
+  });
 });
 
 describe("generateTabId", () => {
@@ -1969,6 +2543,22 @@ describe("formatAgentChatContextItemsForPrompt", () => {
         { key: "b", title: "Cart", context: "2 items" },
       ]),
     ).toBe("## Selected Element\n<button>Buy</button>\n\n## Cart\n2 items");
+  });
+
+  it("leads with the picked objects when the user used Select", () => {
+    const prompt = formatAgentChatContextItemsForPrompt([
+      { key: "page", title: "Dashboard", context: "Revenue dashboard" },
+      {
+        key: "agent-select:panel:p1",
+        title: "Signups",
+        context: "Panel id: p1",
+      },
+    ]);
+    expect(prompt.startsWith("## Selected objects\n")).toBe(true);
+    expect(prompt).toContain('- panel "Signups" (id: "p1")');
+    expect(prompt).toContain(
+      "## Dashboard\nRevenue dashboard\n\n## Signups\nPanel id: p1",
+    );
   });
 });
 

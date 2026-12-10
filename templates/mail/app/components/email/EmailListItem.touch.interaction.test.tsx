@@ -60,7 +60,6 @@ function renderRow(
     onSelect: vi.fn(),
     onToggleMultiSelect: vi.fn(),
     onStar: vi.fn(),
-    onHover: vi.fn(),
     ...overrides,
   };
   render(<EmailListItem {...props} />, { wrapper: MemoryRouter });
@@ -91,6 +90,19 @@ describe("EmailListItem touch swipe interactions", () => {
   afterEach(() => {
     cleanup();
     vi.useRealTimers();
+  });
+
+  it("selects from the checkbox without opening the thread", () => {
+    const onSelect = vi.fn();
+    const onToggleMultiSelect = vi.fn();
+    renderRow({ onSelect, onToggleMultiSelect });
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "mail.selection.selectEmail" }),
+    );
+
+    expect(onToggleMultiSelect).toHaveBeenCalledOnce();
+    expect(onSelect).not.toHaveBeenCalled();
   });
 
   it("shows trash for trashable rows and the importance menu when supplied", () => {

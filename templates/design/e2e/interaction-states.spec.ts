@@ -57,7 +57,10 @@ async function openWithAlphaSelected(app: App, html: string) {
     rect.x + rect.width / 2,
     rect.y + rect.height / 2,
   );
+  // Cmd+click reaches a nested layer; a plain click takes the top-level one.
+  await app.page.keyboard.down("ControlOrMeta");
   await app.page.mouse.click(center.x, center.y);
+  await app.page.keyboard.up("ControlOrMeta");
   await expect.poll(() => app.selectedLayers()).toStrictEqual(["Alpha"]);
   await expect(stateTrigger(app.page)).toHaveAttribute(
     "data-interaction-state",
@@ -67,7 +70,8 @@ async function openWithAlphaSelected(app: App, html: string) {
 }
 
 function stateTrigger(page: Page) {
-  return page.getByRole("button", { name: "Interaction state" });
+  // oracle-change: the state picker is a Base UI Select, so it exposes a combobox role instead of a button
+  return page.getByRole("combobox", { name: "Interaction state" });
 }
 
 function opacityInput(page: Page) {
@@ -171,8 +175,7 @@ test("editing opacity and width per interaction state saves each under its own p
   );
 });
 
-// fixme: product bug: Opacity field shows the previous state's 91% on Focus (line 146); VisualScrubInput pendingCommitRef holds the stale value across a state
-test.fixme("choosing a state with nothing authored shows the element's default opacity, not the last edited state's", async ({
+test("choosing a state with nothing authored shows the element's default opacity, not the last edited state's", async ({
   app,
 }) => {
   const id = await openWithAlphaSelected(app, BUTTONS);
@@ -190,8 +193,7 @@ test.fixme("choosing a state with nothing authored shows the element's default o
   await expect.poll(() => computedOpacity(app.node("alpha"))).toBe("0.97");
 });
 
-// fixme: product bug: Redo restores the saved :active rule but drops the inspector back to Default state and clears the preview (line 173
-test.fixme("undo and redo of a state edit restore that state's saved rule and keep the state selected", async ({
+test("undo and redo of a state edit restore that state's saved rule and keep the state selected", async ({
   app,
 }) => {
   const id = await openWithAlphaSelected(app, BUTTONS);
@@ -258,10 +260,12 @@ test("in Interact mode saved state rules follow real hover, click focus, keyboar
   await app.open(id);
   await app.zoomToFit();
   await app.page
-    .locator('[data-design-top-bar] [data-design-mode="interact"]')
+    .locator('[data-design-bottom-toolbar] button[aria-label="Interact"]')
     .click();
   await expect(
-    app.page.locator("[data-design-top-bar] [data-design-interact-route]"),
+    app.page.locator(
+      "[data-design-bottom-toolbar] [data-design-interact-route]",
+    ),
   ).toBeVisible();
   const alpha = app.node("alpha");
   const clicks = () =>

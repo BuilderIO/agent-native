@@ -1,6 +1,67 @@
-import enUS from "./en-US";
+import type { PluralLocaleMessages } from "./en-US";
 
 const esES = {
+  siteContent: {
+    recipeWhen: "Cuándo",
+    howOften: "Con qué frecuencia",
+    filterRole: "Rol",
+    filterAll: "Todos",
+    filterEngineering: "Ingeniería",
+    filterProduct: "Producto",
+    filterDesign: "Diseño",
+    filterMarketing: "Marketing",
+    filterRevops: "RevOps",
+    filterSales: "Ventas",
+    filterFounders: "Fundadores",
+    filterFinance: "Finanzas",
+    filterEmpty: "Ningún caso de uso coincide con estos filtros.",
+    filterClear: "Borrar filtros",
+    browseArticles:
+      "O explora los {{articles}} para encontrar plantillas y guías prácticas.",
+    articlesLink: "artículos",
+    whatYouUse: "Qué usas",
+    usedFor: "Para",
+    whereItBreaks: "Dónde falla",
+    updatedDate: "Actualizado el {{date}}",
+    publishedDate: "Publicado el {{date}}",
+    useCases: "Casos de uso",
+    useCasesDescription: "Páginas para tareas recurrentes, por app",
+    useCasesTitle:
+      "Trabajo recurrente, realizado con una app Agent-Native y tu agente de IA",
+    useCasesIntro:
+      "Elige el trabajo que haces una y otra vez, o explora los {{articles}} para encontrar plantillas y guías prácticas.",
+    articles: "Artículos",
+    articlesIntro:
+      "Guías y explicaciones para el trabajo recurrente con agentes de IA.",
+    articleCount_one: "{{count}} artículo",
+    articleCount_many: "{{count}} de artículos",
+    articleCount_other: "{{count}} artículos",
+    copyPage: "Copiar página",
+    enlargeImage: "Ampliar imagen",
+    closeImage: "Cerrar imagen",
+    copyPrompt: "Copiar prompt",
+    promptHint: "Pega el prompt en el cuadro de prompt de {{app}}.",
+    copyLink: "Copiar enlace",
+    copied: "Copiado",
+    copyFailed: "No se pudo copiar. Inténtalo de nuevo.",
+    breadcrumb: "Ruta de navegación",
+    readTime_one: "{{count}} min de lectura",
+    readTime_many: "{{count}} min de lectura",
+    readTime_other: "{{count}} min de lectura",
+    partOf: "Parte de:",
+    moreArticles: "Más artículos de {{category}}",
+    genericMore: "Más artículos",
+    showMore: "Mostrar más artículos",
+    topics: {
+      clips:
+        "Grabaciones de pantalla, reuniones y dictado que tu agente de IA puede usar",
+      design: "Prototipos interactivos con tu agente de IA",
+      slides: "Presentaciones acordes con tu marca con tu agente de IA",
+      plans:
+        "Planes visuales y resúmenes para tu agente de programación con IA",
+      analytics: "Preguntas en lenguaje natural, gráficos y paneles",
+    },
+  },
   agentChat: {
     setup: {
       providerStatusUnavailable: "No se pudo confirmar que la IA esté lista.",
@@ -19,6 +80,7 @@ const esES = {
   header: {
     docs: "Documentos",
     templates: "Apps",
+    download: "Descargar",
     skills: "Habilidades",
     searchAria: "Buscar en la documentación",
     searchPlaceholder: "Buscar docs...",
@@ -559,11 +621,40 @@ const esES = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "Correo",
+        description: "Lee, organiza y responde a tus correos.",
+      },
+      calendar: {
+        name: "Calendario",
+        description: "Planifica tu semana y programa reuniones.",
+      },
+      content: {
+        name: "Documentos",
+        description: "Escribe y organiza documentos compartidos.",
+      },
+      "team-chat": {
+        name: "Chat de equipo",
+        description:
+          "Organiza las conversaciones del equipo en canales e hilos.",
+      },
+      design: {
+        name: "Diseño",
+        description: "Convierte una idea en un prototipo interactivo.",
+      },
+      clips: {
+        name: "Clips",
+        description: "Graba tu pantalla y comparte la explicación.",
+      },
+    },
     title: "Aplicaciones nativas del agente de código abierto de su propiedad",
     eyebrow:
       "Empieza con una app funcional y deja que el agente la evolucione.",
     body: "Puedes personalizarlo todo.",
     firstPartyTitle: "Creado por Agent-Native",
+    downloadDesktopApp: "Descargar la aplicación de escritorio",
+    legacyApps: "Apps anteriores",
     community:
       "¿Prefieres una app en blanco? Empieza desde cero con la guía del framework.",
     createYourOwn: "Empezar desde cero",
@@ -654,6 +745,9 @@ const esES = {
     waitlistUnavailable:
       "Las inscripciones en la lista de espera aún no están disponibles en este entorno. Prueba en su lugar el sitio de documentación alojado.",
     launchBuilder: "Abrir Builder",
+    newAppPrompt: "Crea una nueva app Agent-Native.",
+    customizeTemplatePrompt:
+      "Personaliza la plantilla Agent-Native {{template}} para mi flujo de trabajo.",
   },
   templateCard: {
     pasteIntoTerminal: "Pega en tu terminal.",
@@ -2206,28 +2300,12 @@ const esES = {
     runFromSource: "Crea el tuyo",
     runFromSourceBody:
       "Crea una app de Agent-Native desde la línea de comandos y ejecútala localmente en macOS, Windows o Linux.",
+    comingSoon: "Próximamente",
     platforms: {
       mac: {
         primary: "Descargar para Apple Silicon",
-        alternative: "Mac Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Descargar para Windows",
-        alternative: "ARM64",
-        gridPrimary: "Instalador x64",
-        gridAlternative: "Instalador Arm64",
-        note: "Windows 10 o posterior.",
-      },
-      linux: {
-        primary: "Descargar archivo de Linux",
-        appImage: "Descargar AppImage",
-        deb: "Descargar .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universal",
-        gridDeb: "Debian / Ubuntu",
-        note: "El archivo comprimido funciona sin FUSE. AppImage puede requerir FUSE 2 en algunas distribuciones.",
       },
     },
   },
@@ -2596,6 +2674,20 @@ const esES = {
     clientEntryPoints: "Puntos de entrada",
     routing: "Rutas",
     actions: "Acciones",
+    actionsPackageSection: "Paquete de Actions",
+    actionsPackageOverview: "Resumen",
+    actionsPackageQuickstart: "Inicio rápido",
+    actionsPackageWhy: "¿Por qué Actions?",
+    actionsPackageIntegrations: "Integraciones",
+    actionsPackageNext: "Next.js",
+    actionsPackageVite: "Vite",
+    actionsPackageSolid: "SolidJS",
+    actionsPackageVue: "Vue y Nuxt",
+    actionsPackageSvelte: "Svelte y SvelteKit",
+    actionsPackageServers: "Otros frameworks y servidores",
+    actionsPackageSurfaces: "CLI, MCP y SDKs de IA",
+    actionsPackageAuthMigration: "Autenticación y migración",
+    actionsPackageBeyond: "Más allá de Actions",
     actionsOverview: "Resumen",
     actionsDefining: "Definir acciones",
     actionsAccessControl: "Acceso y autorización",
@@ -2608,6 +2700,7 @@ const esES = {
     databaseProviders: "Proveedores de bases de datos",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",
@@ -2615,6 +2708,7 @@ const esES = {
     internationalization: "Internacionalización",
     localFileMode: "Modo de archivos locales",
     fileUploads: "Subidas de archivos",
+    stagedUploads: "Subidas escalonadas",
     deployment: "Despliegue",
     deploymentOverview: "Resumen",
     deploymentProviders: "Proveedores de hosting",
@@ -2637,6 +2731,7 @@ const esES = {
     deploymentEnvironmentVariables: "Despliegue: Variables de Entorno",
     updatingUiInProduction: "Actualizar la UI en Producción",
     environmentVariables: "Variables de entorno",
+    telemetry: "Telemetría",
     progress: "Progreso",
     authentication: "Autenticación",
     multiTenancy: "multiinquilino",
@@ -2702,7 +2797,9 @@ const esES = {
     blueprintInstaller: "Instalador Blueprint",
     chat: "Chat",
     chatOverview: "Visión general",
-    chatFirstEdits: "Tu primera función",
+    chatFeatures: "Funciones",
+    chatAgent: "Hablar con el Agent",
+    chatIntegrations: "Uso entre apps",
     chatDevelopers: "Guía para desarrolladores",
     calendar: "Calendario",
     calendarOverview: "Visión general",
@@ -2776,6 +2873,6 @@ const esES = {
     docsComponents: "Docs Components",
     formsDevelopers: "Guía para desarrolladores",
   },
-} satisfies typeof enUS;
+} satisfies PluralLocaleMessages;
 
 export default esES;

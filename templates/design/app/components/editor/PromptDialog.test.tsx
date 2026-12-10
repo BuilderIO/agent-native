@@ -1,11 +1,9 @@
 // @vitest-environment happy-dom
-vi.mock("@/hooks/use-design-system-workflows", () => ({
-  useDesignSystemWorkflows: () => true,
-}));
 
 import type { PromptComposerProps } from "@agent-native/toolkit/app/chat/composer/index";
 import {
   act,
+  cloneElement,
   createRef,
   lazy,
   useCallback,
@@ -13,6 +11,7 @@ import {
   useImperativeHandle,
   useRef,
   useState,
+  type ReactElement,
 } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -36,6 +35,7 @@ interface ComposerStubProps {
   requireAgentEngine?: boolean;
   composerRef?: React.Ref<{ focus: () => void }>;
   layoutVariant?: string;
+  voiceEnabled?: boolean;
   onTextChange?: (text: string) => void;
   onAttachmentsChange?: (files: File[]) => void;
   onSubmit: (
@@ -53,6 +53,7 @@ const mockComposer = vi.hoisted(() => ({
 
 vi.mock("@agent-native/core/client/api-path", () => ({
   agentNativePath: (path: string) => path,
+  appApiPath: (path: string) => path,
   appBasePath: () => "",
 }));
 
@@ -205,30 +206,20 @@ vi.mock("@agent-native/core/embedding/react", () => ({
   EmbeddedApp: () => null,
 }));
 
-vi.mock("@/components/ui/dialog", () => ({
-  Dialog: ({ open, children }: { open: boolean; children: unknown }) =>
-    open ? <div>{children as never}</div> : null,
-  DialogContent: ({ children }: { children: unknown }) => (
-    <div>{children as never}</div>
-  ),
-  DialogTitle: ({ children }: { children: unknown }) => (
-    <div>{children as never}</div>
-  ),
-}));
-
-vi.mock("@/components/ui/popover", () => ({
+vi.mock("@agent-native/toolkit/ui/base-ui/popover", () => ({
   Popover: ({ children }: { children: unknown }) => (
     <div>{children as never}</div>
   ),
-  PopoverAnchor: ({ children }: { children?: unknown }) => (
-    <>{children as never}</>
-  ),
-  PopoverContent: ({ children }: { children: unknown }) => (
+  PopoverPopup: ({ children }: { children: unknown }) => (
     <div>{children as never}</div>
   ),
-  PopoverTrigger: ({ children }: { children: unknown }) => (
-    <>{children as never}</>
-  ),
+  PopoverTrigger: ({
+    render,
+    children,
+  }: {
+    render: ReactElement;
+    children: unknown;
+  }) => cloneElement(render, undefined, children as never),
 }));
 
 vi.mock("@/components/templates/TemplatePreview", () => ({
@@ -238,9 +229,14 @@ vi.mock("@/components/templates/TemplatePreview", () => ({
 }));
 
 const toastError = vi.fn();
-vi.mock("sonner", () => ({
-  toast: { error: (...args: unknown[]) => toastError(...args) },
-}));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({
+    toast: { error: (...args: unknown[]) => toastError(...args) },
+  }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 
 let cleanup: (() => Promise<void>) | undefined;
 let root: Root | undefined;
@@ -331,6 +327,17 @@ describe("PromptPopover lazy editor composer", () => {
 });
 
 describe("PromptPopover inline home", () => {
+  it("renders the large home composer with dictation", async () => {
+    await renderPopover({ inline: true });
+    expect(mockComposer.current?.layoutVariant).toBe("hero");
+    expect(mockComposer.current?.voiceEnabled).toBe(true);
+    expect(
+      container
+        ?.querySelector("[data-design-inline-prompt]")
+        ?.getAttribute("data-agentkit-composer-size"),
+    ).toBe("large");
+  });
+
   it("keeps the composer calm while its submit preflight runs", async () => {
     let resolvePreflight!: (result: boolean) => void;
     const preflight = new Promise<boolean>((resolve) => {
@@ -417,12 +424,12 @@ describe("PromptPopover inline home", () => {
     ).toEqual(["design"]);
     expect(mockComposer.current!.attachButton).toBeUndefined();
   });
-  it("keeps Pick asset and Skip prompt out of the legacy attachment menu too", async () => {
+  it("keeps Pick asset and Go to canvas out of the legacy attachment menu too", async () => {
     await renderPopover({ onSkip: vi.fn() });
     expect(mockComposer.current!.contextMenuItems).toEqual([]);
     expect(mockComposer.current!.attachButton).toBeUndefined();
     expect(container!.textContent).not.toContain("promptDialog.pickAsset");
-    expect(container!.textContent).not.toContain("promptDialog.skipPrompt");
+    expect(document.body.textContent).not.toContain("promptDialog.goToCanvas");
   });
   it("keeps drafts, files and context editable while only submission is disabled", async () => {
     const onSubmit = vi.fn();
@@ -1421,10 +1428,10 @@ describe("PromptPopover attachment editing", () => {
 });
 
 describe("PromptPopover skip affordance", () => {
-  it("does not expose a generic Skip prompt action when no semantic action is named", async () => {
+  it("does not expose a generic Go to canvas action when no semantic action is named", async () => {
     await renderPopover({ onSkip: vi.fn() });
     const skipButton = Array.from(container!.querySelectorAll("button")).find(
-      (btn) => btn.textContent === "promptDialog.skipPrompt",
+      (btn) => btn.textContent === "promptDialog.goToCanvas",
     );
     expect(skipButton).toBeUndefined();
   });
@@ -1457,12 +1464,12 @@ describe("PromptPopover skip affordance", () => {
     await renderPopover({
       inline: true,
       onSkip: vi.fn(),
-      skipLabel: "Skip prompt",
+      skipLabel: "Go to canvas",
     });
 
     expect(
       Array.from(container!.querySelectorAll("button")).some(
-        (button) => button.textContent === "Skip prompt",
+        (button) => button.textContent === "Go to canvas",
       ),
     ).toBe(false);
   });
@@ -1475,13 +1482,14 @@ describe("PromptPopover skip affordance", () => {
       showInlineSkip: true,
       onSkip,
       onOpenChange,
-      skipLabel: "Skip prompt",
+      skipLabel: "Go to canvas",
     });
     const skipButton = Array.from(container!.querySelectorAll("button")).find(
-      (button) => button.textContent === "Skip prompt",
+      (button) => button.textContent === "Go to canvas",
     );
 
     expect(skipButton).toBeTruthy();
+    expect(skipButton?.parentElement?.className).not.toContain("border-t");
     expect(
       container!.querySelector('[data-testid="prompt-composer"]'),
     ).toBeTruthy();

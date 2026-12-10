@@ -2,7 +2,6 @@
 
 import { readFileSync } from "node:fs";
 
-import { suggestionTextPresentation } from "@shared/suggestion-text";
 import { describe, expect, it, vi } from "vitest";
 
 import type { CommentThread } from "@/hooks/use-comments";
@@ -12,6 +11,7 @@ import {
   findPendingCommentPosition,
   findThreadPosition,
   getAiCommentSource,
+  highlightedQuote,
   layoutCommentThreads,
   scrollToCommentAnchor,
 } from "./CommentsSidebar";
@@ -30,90 +30,9 @@ function rect(top: number) {
   };
 }
 
-describe("comments sidebar layout", () => {
-  it("constrains thread rows to the panel's available width", () => {
-    const source = readFileSync(
-      "app/components/editor/CommentsSidebar.tsx",
-      "utf8",
-    );
-    expect(source.includes('"relative grid grid-cols-1 gap-3.5"')).toBe(true);
-  });
+// oracle-change: removed CommentsSidebar.tsx/DocumentEditor.tsx source-text greps; layout and card height are still asserted below, the suggestion text trailing-space case lives in shared/suggestion-text.test.ts, and rendered panel behaviour in the CommentsSidebar.*.test.tsx files
 
-  it("keeps the selected history comment visible through status changes", () => {
-    const source = readFileSync(
-      "app/components/editor/CommentsSidebar.tsx",
-      "utf8",
-    );
-    const history = source.slice(
-      source.indexOf("const historyThreads ="),
-      source.indexOf("const pendingFocus ="),
-    );
-    expect(
-      history.indexOf('if (historyKind === "suggestions") return [];'),
-    ).toBeLessThan(
-      history.indexOf("if (selectedThreadId === thread.threadId) return true;"),
-    );
-    expect(
-      history.indexOf("if (selectedThreadId === thread.threadId) return true;"),
-    ).toBeLessThan(
-      history.indexOf('if (historyStatus === "open" && thread.resolved)'),
-    );
-    expect(history).toContain("threads, selectedThreadId]");
-    expect(source).toContain(
-      '(presentation === "inline" &&\n            (thread.threadId === selectedThreadId ||',
-    );
-    const resolve = source.slice(
-      source.indexOf("const handleResolve ="),
-      source.indexOf("const handleReopen ="),
-    );
-    expect(resolve).not.toContain("onSelectedThreadChange");
-  });
-  it("keeps stale suggestions discoverable in the pending filter", () => {
-    const source = readFileSync(
-      "app/components/editor/CommentsSidebar.tsx",
-      "utf8",
-    );
-    expect(source).toContain(
-      'suggestion.status === "pending" || suggestion.status === "stale"',
-    );
-    expect(source).toMatch(/historyStatus === "open" &&\s+!unresolved/);
-  });
-  it("restricts link-driven selection and history reveal to a fresh explicit URL intent", () => {
-    const source = readFileSync(
-      "app/components/editor/DocumentEditor.tsx",
-      "utf8",
-    );
-    const start = source.indexOf(
-      'const suggestionId = new URLSearchParams(location.search).get("suggestion")',
-    );
-    const end = source.indexOf("const handleKeyDown", start);
-    const linkEffect = source.slice(start, end);
-    expect(start).toBeGreaterThan(-1);
-    expect(linkEffect).toMatch(/if \(!suggestionId\) \{[\s\S]*?return;/);
-    expect(linkEffect).toContain("appliedSuggestionLinkRef.current === key");
-    expect(
-      linkEffect.indexOf("appliedSuggestionLinkRef.current = key"),
-    ).toBeLessThan(
-      linkEffect.indexOf("setSelectedSuggestionId(suggestion.id)"),
-    );
-    expect(linkEffect).toContain("setCommentsBrowseOpen(true)");
-    expect(linkEffect).toContain(
-      "replyDrafts.setOpenReply(suggestion.threadId, suggestion.id, false)",
-    );
-    expect(linkEffect).toContain("setFocusSuggestionId(suggestion.id)");
-    expect(source.match(/setFocusSuggestionId\(suggestion.id\)/g)).toHaveLength(
-      1,
-    );
-  });
-  it("reveals a failed decision even when history was filtered to pending", () => {
-    const source = readFileSync(
-      "app/components/editor/CommentsSidebar.tsx",
-      "utf8",
-    );
-    expect(source).toContain("replyDrafts.revealHistory(");
-    expect(source).toContain("setRevealedStatus({ documentId, accountKey })");
-    expect(source).toContain("Number(right.id === activeConflictId)");
-  });
+describe("comments sidebar layout", () => {
   it("lays out mixed suggestion and comment identities in one collision flow", () => {
     const items = layoutCommentThreads(
       [
@@ -200,6 +119,54 @@ describe("comments sidebar layout", () => {
       documentTop: 116,
       layoutTop: 76,
     });
+  });
+
+  it("measures a highlight from its start, and flags the rest as partial", () => {
+    document.body.innerHTML =
+      '<div id="scroll"><div data-document-scroll-content><span id="hidden" data-comment-thread="thread-1">old</span><span id="shown" data-comment-thread="thread-1">new</span></div></div><div id="rail"></div>';
+    const scroll = document.getElementById("scroll") as HTMLElement;
+    const content = scroll.querySelector(
+      "[data-document-scroll-content]",
+    ) as HTMLElement;
+    const rail = document.getElementById("rail") as HTMLElement;
+    const hidden = document.getElementById("hidden") as HTMLElement;
+    const shown = document.getElementById("shown") as HTMLElement;
+    const nowhere = () => [] as unknown as DOMRectList;
+    content.getBoundingClientRect = () => rect(40) as DOMRect;
+    rail.getBoundingClientRect = () => rect(80) as DOMRect;
+    hidden.getBoundingClientRect = () => rect(0) as DOMRect;
+    hidden.getClientRects = nowhere;
+    shown.getBoundingClientRect = () => rect(156) as DOMRect;
+
+    expect(findThreadPosition("thread-1", null, scroll, rail)).toEqual({
+      documentTop: 116,
+      layoutTop: 76,
+      partial: true,
+    });
+    hidden.getClientRects = () => [rect(0)] as unknown as DOMRectList;
+    expect(findThreadPosition("thread-1", null, scroll, rail)).toEqual({
+      documentTop: -40,
+      layoutTop: -80,
+    });
+    hidden.getClientRects = nowhere;
+    // While an accepted edit settles, all of its text can be hidden at once.
+    shown.getClientRects = nowhere;
+    expect(findThreadPosition("thread-1", null, scroll, rail)).toBe(
+      "unrendered",
+    );
+  });
+
+  it("reads a quote across blocks with a space where its highlight crosses", () => {
+    document.body.innerHTML =
+      '<div class="ProseMirror"><p>Alpha <span data-comment-thread="t">ends <strong>here.</strong></span></p><ul><li><p><span data-comment-thread="t">Bravo</span> starts</p></li></ul></div>';
+    const marked = document.querySelectorAll('[data-comment-thread="t"]');
+
+    expect(highlightedQuote(marked, "ends here.Bravo")).toBe(
+      "ends here. Bravo",
+    );
+    // One block reads as stored, and text edited since no longer matches.
+    expect(highlightedQuote([marked[0]!], "ends here.")).toBeNull();
+    expect(highlightedQuote(marked, "ends there.Bravo")).toBeNull();
   });
 
   it("positions pending comments from the pending highlight rect", () => {
@@ -347,81 +314,34 @@ describe("comments sidebar layout", () => {
     expect(scrollTo).toHaveBeenCalledWith({ top: 600, behavior: "smooth" });
   });
 
-  it("does not couple selection or layout state to ordinary scrolling", () => {
-    const source = readFileSync("app/components/editor/CommentsSidebar.tsx", {
-      encoding: "utf8",
+  it("leaves the page where it is when the anchor is already on screen", () => {
+    const scroll = document.createElement("div");
+    Object.defineProperty(scroll, "scrollHeight", { value: 4000 });
+    Object.defineProperty(scroll, "clientHeight", { value: 800 });
+    scroll.scrollTop = 1000;
+    const scrollTo = vi.fn();
+    scroll.scrollTo = scrollTo;
+
+    expect(scrollToCommentAnchor(scroll, 1000)).toBe(true);
+    expect(scrollToCommentAnchor(scroll, 1500)).toBe(true);
+    expect(scrollTo).not.toHaveBeenCalled();
+
+    expect(scrollToCommentAnchor(scroll, 900)).toBe(true);
+    expect(scrollTo).toHaveBeenLastCalledWith({
+      top: 828,
+      behavior: "smooth",
     });
-    const globalStyles = readFileSync("app/global.css", { encoding: "utf8" });
-
-    expect(source).not.toContain('container.addEventListener("scroll"');
-    expect(source.match(/scrollIntoView/g)).toHaveLength(1);
-    expect(source).toMatch(
-      /if \(!focusRequested\) return;[\s\S]*?requestAnimationFrame[\s\S]*?target\.scrollIntoView/,
-    );
-    expect(source).not.toContain("data-comment-connector");
-    expect(source).toContain("data-unanchored-comments");
-    expect(source).not.toContain("CommentConnector");
-    expect(globalStyles).not.toContain(".comment-highlight::after");
-  });
-
-  it("keeps comment actions named and available to keyboard focus", () => {
-    const source = readFileSync("app/components/editor/CommentsSidebar.tsx", {
-      encoding: "utf8",
+    expect(scrollToCommentAnchor(scroll, 1790)).toBe(true);
+    expect(scrollTo).toHaveBeenLastCalledWith({
+      top: 1718,
+      behavior: "smooth",
     });
-
-    expect(source).not.toContain('aria-label={t("comments.askAi")}');
-    expect(source).toContain("onAiDraftChange={onAiDraftChange}");
-    expect(source).toContain(
-      'resolved ? "comments.reopen" : "comments.resolve"',
-    );
-    expect(source).toContain('submitLabel={t("comments.submit")}');
-    expect(source).toMatch(
-      /t\(resolved \? "comments.reopen" : "comments.resolve"\)/,
-    );
-    expect(source).toContain("aria-label={resolveLabel}");
-    expect(source).toContain("data-comment-resolve");
-    expect(source).toContain("focus-visible:ring-ring");
-    expect(source).not.toContain("hidden group-hover/thread:flex");
-    expect(source).toContain('presentation === "history"');
-    expect(source).toContain("data-comments-history");
-    expect(source).not.toContain("showResolved");
-    expect(source).not.toContain('t("comments.resolved", {');
-  });
-
-  it("uses the same eased emphasis for active, hovered, and focused cards", () => {
-    const source = readFileSync("app/components/editor/CommentsSidebar.tsx", {
-      encoding: "utf8",
-    });
-
-    expect(source).toContain(
-      "transition-[box-shadow,translate] duration-[260ms] ease-[var(--ease-drawer)]",
-    );
-    expect(source).not.toContain("allowEmphasisMotion");
-    expect(source).toContain(
-      "hover:-translate-x-2 hover:shadow-comment-emphasis",
-    );
-    expect(source).toContain(
-      "focus-within:-translate-x-2 focus-within:shadow-comment-emphasis",
-    );
-    expect(source).toContain("ease-[var(--ease-drawer)]");
-    expect(source).toContain("data-comment-layout-thread");
-    expect(source).toContain(
-      'className="relative transition-transform duration-[260ms] ease-[var(--ease-drawer)] motion-reduce:transition-none"',
-    );
-    expect(source).toContain("motion-reduce:hover:translate-x-0");
-    expect(source).not.toContain("bg-accent/60");
-    expect(source).toContain(
-      '? "-translate-x-2 shadow-comment-emphasis ring-foreground/15"',
-    );
-    expect(source).toContain(
-      ': "hover:-translate-x-2 hover:shadow-comment-emphasis focus-within:-translate-x-2 focus-within:shadow-comment-emphasis"',
-    );
   });
 
   it("keeps multiline comment highlights padded as one forgiving target", () => {
     const styles = readFileSync("app/global.css", { encoding: "utf8" });
     const highlightStyles = styles.slice(
-      styles.indexOf(".notion-editor .comment-highlight"),
+      styles.indexOf(".content-editor .comment-highlight"),
       styles.indexOf("/* @mention tokens inside comment bodies */"),
     );
 
@@ -436,7 +356,7 @@ describe("comments sidebar layout", () => {
   it("smoothly strengthens ordinary comment highlights without moving them", () => {
     const styles = readFileSync("app/global.css", { encoding: "utf8" });
     const highlightStyles = styles.slice(
-      styles.indexOf(".notion-editor .comment-highlight"),
+      styles.indexOf(".content-editor .comment-highlight"),
       styles.indexOf("/* Pending suggested edits"),
     );
 
@@ -447,7 +367,7 @@ describe("comments sidebar layout", () => {
       "transition: background-color 160ms var(--ease-out-strong)",
     );
     expect(highlightStyles).toMatch(
-      /\.comment-highlight:hover,\s*\.notion-editor \.comment-highlight\.comment-highlight--hovered\s*\{[^}]*\/ 0\.28\)/,
+      /\.comment-highlight:hover,\s*\.content-editor \.comment-highlight\.comment-highlight--hovered\s*\{[^}]*\/ 0\.28\)/,
     );
     expect(highlightStyles).toMatch(
       /\.comment-highlight\.comment-highlight--active\s*\{[^}]*\/ 0\.38\)/,
@@ -471,195 +391,11 @@ describe("comments sidebar layout", () => {
     );
   });
 
-  it("opens the selected inline thread for reply and closes it on deselection", () => {
-    const source = readFileSync("app/components/editor/CommentsSidebar.tsx", {
-      encoding: "utf8",
-    });
-
-    expect(source).toContain("selectedThreadIsOpen");
-    expect(source).toMatch(
-      /presentation === "inline" &&\s+canComment &&\s+selectedThreadIsOpen/,
-    );
-    expect(source).toContain("setReplyingThreadId(selectedThreadId)");
-    expect(source).toContain("setReplyingThreadId(thread.threadId)");
-    expect(source).not.toContain("current === thread.threadId ? null");
-    expect(source).toMatch(
-      /useLayoutEffect\(\(\) => \{[\s\S]*?setReplyingThreadId\(selectedThreadId\)/,
-    );
-  });
-
-  it("combines content controls with status and author filters", () => {
-    const source = readFileSync("app/components/editor/CommentsSidebar.tsx", {
-      encoding: "utf8",
-    });
-
-    expect(source.match(/t\("comments.filter"\)/g)).toHaveLength(1);
-    expect(source).toContain("DropdownMenuCheckboxItem");
-    expect(source).toContain('"all" | "comments" | "suggestions"');
-    expect(source).toContain('historyKind === "comments"');
-    expect(source).toContain('historyKind === "suggestions"');
-    expect(source).toContain('t("comments.typeFilter")');
-    expect(source).not.toContain("aria-pressed={historyKind === kind}");
-    expect(source).toContain('t("comments.statusFilter")');
-    expect(source).toContain('t("comments.authorFilter")');
-    expect(source).toContain("event.preventDefault()");
-    expect(source).toContain('["open", "resolved", "all"] as const');
-    expect(source).toContain("historySuggestions.map((suggestion)");
-    expect(source).toContain("renderSuggestionCard(thread.suggestion)");
-    expect(source).toContain(
-      "renderSuggestionText(previousText, previousPresentation)",
-    );
-    expect(source).toContain('t("comments.suggestionWith")');
-    expect(source).toContain(
-      "<SuggestionText content={content} context={context} />",
-    );
-    const presentation = suggestionTextPresentation("**Echo**  ");
-    expect(presentation[presentation.length - 1]).toEqual({
-      type: "text",
-      value: "  ",
-    });
-    // The panel is one flat feed rather than a stack of summary cards.
-    expect(source).toContain("data-comments-feed");
-    expect(source).not.toContain("HistoryThreadView");
-  });
-
-  it("labels pending suggestions whose page anchor cannot be resolved", () => {
-    const source = readFileSync("app/components/editor/CommentsSidebar.tsx", {
-      encoding: "utf8",
-    });
-
-    expect(source).toContain('suggestion.status === "pending"');
-    expect(source).toContain("!anchoredSuggestionIds?.includes(suggestion.id)");
-    expect(source).toContain('t("comments.unanchored")');
-  });
-
-  it("captures inline comment activation at the document state boundary", () => {
-    const source = readFileSync("app/components/editor/DocumentEditor.tsx", {
-      encoding: "utf8",
-    });
-
-    expect(source).toContain('target?.closest("[data-comment-thread]")');
-    expect(source).toContain("onPointerOverCapture");
-    expect(source).toContain("onPointerOutCapture");
-    expect(source).toContain("setHoveredThreadId(threadId)");
-    expect(source).toContain("activateCommentThread(threadId)");
-    expect(source).toContain("data-comments-flow-lane");
-    expect(source).toContain("commentLaneRef");
-    expect(source).toContain(
-      "observeCommentLane(container, lane, setCommentLaneOffset)",
-    );
-    expect(source).toContain("translate-x-4");
-    expect(source).toContain(
-      'scrollContainer.addEventListener("scroll", update, { passive: true })',
-    );
-    expect(source).toContain(
-      "const containerRect = scrollContent.getBoundingClientRect()",
-    );
-    expect(source).toContain(
-      "const mutationObserver = new MutationObserver(update)",
-    );
-    expect(source).toContain('className="pointer-events-none absolute z-30"');
-    expect(source).toContain("data-comments-anchored-popover");
-    expect(source).toContain(
-      "const commentSurfaces = shellCommentSurfaces ?? measuredCommentSurfaces;",
-    );
-    expect(source).toMatch(
-      /const showUtilityPanelOffColumn = documentEditorShowsUtilityPanelSheet\(\{\s+utilityPanel,\s+commentsHistoryDrawerOpen: showCommentsHistoryDrawer,\s+hasUtilityRailSpace,\s+hasInlineCommentSpace,\s+selectedSuggestionId,/,
-    );
-    expect(source).toContain(
-      `showUtilityPanelOffColumn &&
-    (commentSurfaces.list === "sheet" ||
-      (utilityPanel === "comments" && shellLayout?.agentPanel === "overlay"))`,
-    );
-    expect(source).toContain(
-      'showUtilityPanelOffColumn && commentSurfaces.list === "region-list"',
-    );
-    expect(source).not.toContain("CONTENT_COMMENTS_UI_CLEANUP_FLAG");
-  });
-
-  it("keeps the pending composer in normal flow in the anchored card", () => {
-    const source = readFileSync("app/components/editor/CommentsSidebar.tsx", {
-      encoding: "utf8",
-    });
-
-    expect(source).toContain("alignToAnchors");
-    expect(source).toContain('"relative mx-2 mt-3"');
-    expect(source).toContain(": undefined");
-  });
-
-  it("keeps comment drafts open until their mutation succeeds", () => {
-    const source = readFileSync("app/components/editor/CommentsSidebar.tsx", {
-      encoding: "utf8",
-    });
-
-    const submit = source.slice(
-      source.indexOf("const handlePendingSubmit ="),
-      source.indexOf("const handlePendingCancel ="),
-    );
-    const failure = submit.slice(submit.indexOf("catch (error)"));
-
-    expect(submit).toContain("pendingSubmitting");
-    expect(submit).toContain("ambiguousCreate()");
-    expect(submit).toContain("const id = pendingComment.id;");
-    expect(submit).toMatch(
-      /onPendingChange\(id, \(\) => \(\{ submitting: true \}\)\)[\s\S]*?const result = await createComment\.mutateAsync\([\s\S]*?onPendingDone\(id, result\.threadId\);[\s\S]*?catch \(error\)/,
-    );
-    expect(failure).toContain(
-      "onPendingChange(id, () => ({ submitting: false }));",
-    );
-    expect(failure).toContain('toast.error(t("empty.genericError")');
-    expect(failure).not.toMatch(
-      /onPendingDone|setPendingComment|text:|mentions:/,
-    );
-  });
-
   it("keeps card height estimates based on the thread reply count", () => {
     const thread = {
       comments: [{ id: "root" }, { id: "reply" }],
     } as CommentThread;
 
     expect(estimateThreadCardHeight(thread)).toBe(124);
-  });
-
-  it("keeps suggestion replies in history even when their highlight is unavailable", () => {
-    const source = readFileSync("app/components/editor/CommentsSidebar.tsx", {
-      encoding: "utf8",
-    });
-    expect(source).toContain(
-      'if (presentation !== "history") onActivateSuggestion?.(suggestion.id)',
-    );
-  });
-
-  it("limits a narrow popover to its selected discussion", () => {
-    const source = readFileSync("app/components/editor/CommentsSidebar.tsx", {
-      encoding: "utf8",
-    });
-    expect(source).toContain(
-      "(alignToAnchors || suggestion.id === activeSuggestionId)",
-    );
-    expect(source).not.toContain("!activeSuggestionId ||");
-  });
-
-  it("keeps stale decision feedback in the shared discussion shell", () => {
-    const source = readFileSync(
-      "app/components/editor/CommentsSidebar.tsx",
-      "utf8",
-    );
-    expect(source).toContain('suggestion.status === "stale"');
-    expect(source).toContain('t("editor.toolbar.conflict")');
-    expect(source).toContain('role="alert"');
-  });
-
-  it("does not give the desktop comment rail its own scroll container", () => {
-    const source = readFileSync("app/components/editor/CommentsSidebar.tsx", {
-      encoding: "utf8",
-    });
-
-    expect(source).toContain("data-comments-sidebar");
-    expect(source).toContain(
-      "relative flow-root w-full min-w-0 shrink-0 pb-16",
-    );
-    expect(source).not.toContain("w-80 shrink-0 overflow-auto");
-    expect(source).not.toContain("overflow-auto relative");
   });
 });

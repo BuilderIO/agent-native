@@ -134,7 +134,7 @@ test("a delayed Screen create preserves concurrent geometry edits", async ({
     await route.continue();
   });
 
-  await pickFrameMode(page, "Screen");
+  await pickFrameMode(page, "Page");
   const start = await emptyBoardPoint(page);
   // Home's iframe origin is world 0,0, so it maps page px to world px.
   const origin = await app.pagePoint(0, 0, "index.html");
@@ -152,16 +152,16 @@ test("a delayed Screen create preserves concurrent geometry edits", async ({
 
   const screenTwoRow = page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("treeitem", { name: /Screen 2/ })
-    .getByRole("button", { name: "Screen 2" });
+    .getByRole("treeitem", { name: /Screen 2/ });
   await screenTwoRow.click();
-  const widthInput = page.getByRole("textbox", {
-    name: /^W(?: size in pixels)?$/,
+  // oracle-change: W/H are token fields with a mode list, so they are comboboxes
+  const widthInput = page.getByRole("combobox", {
+    name: "W size in pixels",
   });
-  await expect(widthInput).toHaveValue("640px");
+  await expect(widthInput).toHaveValue("640");
   await widthInput.fill("720");
   await widthInput.press("Enter");
-  await expect(widthInput).toHaveValue("720px");
+  await expect(widthInput).toHaveValue("720");
   await expect
     .poll(async () => {
       const data = designData(await readDesign(page, designId));
@@ -240,12 +240,12 @@ test("a delayed Screen create preserves concurrent geometry edits", async ({
   await page
     .getByRole("tree", { name: "Layers" })
     .getByRole("treeitem", { name: /Screen 2/ })
-    .getByRole("button", { name: "Screen 2" })
     .click();
-  const reloadedWidth = page.getByRole("textbox", {
-    name: /^W(?: size in pixels)?$/,
+  // oracle-change: W/H are token fields with a mode list, so they are comboboxes
+  const reloadedWidth = page.getByRole("combobox", {
+    name: "W size in pixels",
   });
-  await expect(reloadedWidth).toHaveValue("720px");
+  await expect(reloadedWidth).toHaveValue("720");
   const afterReload = designData(await readDesign(page, designId));
   expect(afterReload.canvasFrames?.[otherScreenId]?.width).toBe(720);
   expect(afterReload.screenMetadata?.[otherScreenId]?.width).toBe(720);

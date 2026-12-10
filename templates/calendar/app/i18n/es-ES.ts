@@ -2,6 +2,8 @@ import { zoomAddFailedMessages } from "../../shared/zoom-add-failed-messages.js"
 
 export default {
   common: {
+    calendarRateLimited:
+      "Google Calendar ha limitado las solicitudes. Es posible que los eventos guardados no estén actualizados.",
     connect: "Conectar",
     connected: "Conectado",
     connecting: "Conectando...",
@@ -160,6 +162,10 @@ export default {
     googleCalendarSettings: "Ajustes de Google Calendar",
     hideCalendar: "Ocultar calendario",
     myCalendars: "Mis calendarios",
+    calendarDescription: "Descripción",
+    calendarDescriptionPlaceholder: "¿Para qué es este calendario?",
+    calendarDescriptionHint:
+      "Los agentes lo leen para elegir el calendario correcto.",
     feedsGroup: "Suscripciones",
     managePeerAvailability: "Gestionar disponibilidad compartida",
     nextYear: "Año siguiente",
@@ -245,15 +251,16 @@ export default {
     weekStartMonday: "Lunes - domingo",
     eventRules: "Reglas de invitación",
     eventRulesAutomationLink: "Para otras acciones, crea una automatización.",
-    eventRulesConnectJev: "Conecta Jev para usar las reglas de invitación",
+    eventRulesConnectJev:
+      "Conecta un proveedor de IA para usar las reglas de invitación",
     eventRulesFreeBuilderOrApiKey:
-      "Gratis con Builder.io o añade una clave de API.",
+      "Usa Builder.io o conecta otro proveedor de IA en Configuración.",
     eventRulesConnectBuilder: "Usar Builder.io",
-    eventRulesAddJevApiKey: "Añadir clave de API",
+    eventRulesAddJevApiKey: "Añadir clave de API de Jev",
     eventRulesTabRules: "Reglas",
     eventRulesHelpLabel: "Acerca de las instrucciones de invitación",
     eventRulesHelp:
-      "Escribe instrucciones para que Jev acepte, rechace u oculte invitaciones.",
+      "Escribe instrucciones para que el proveedor de IA configurado acepte, rechace u oculte invitaciones.",
     eventRuleAccept: "Aceptar automáticamente",
     eventRuleDecline: "Rechazar automáticamente",
     eventRuleHide: "Ocultar automáticamente",
@@ -570,11 +577,26 @@ export default {
     connectZoom: "Conectar Zoom",
     copyBookingLink: "Copiar enlace de reserva",
     copyLink: "Copiar enlace",
+    copySingleUseLink: "Copiar enlace de un solo uso",
+    singleUseLinkCopied:
+      "Enlace de un solo uso copiado. Sirve para una reserva.",
+    singleUseLinkReady: "Enlace de un solo uso listo",
+    singleUseLinkCreateFailed: "No se pudo crear el enlace de un solo uso",
+    singleUseLinkUsed: "Este enlace ya se ha usado",
+    singleUseLinkInvalid: "Este enlace ya no funciona",
+    singleUseLinkAskForNew:
+      "Se creó para una sola reserva. Pide un enlace nuevo a quien te lo envió.",
     createFirstLink: "Crea tu primer enlace",
     createLink: "Crear enlace",
     custom: "Costumbre",
     customLink: "Enlace personalizado",
     customLinkDescription: "Pega cualquier reunión URL",
+    reminderEmail: "Correo de recordatorio",
+    reminderEmailDescription:
+      "Se envía a quien reservó y a los invitados que haya añadido.",
+    reminderOff: "Sin recordatorio",
+    reminderOneHour: "1 hora antes",
+    reminderOneDay: "1 día antes",
     date: "Fecha",
     dateAndTime: "Fecha y hora",
     dateSelection: "selección de fecha",

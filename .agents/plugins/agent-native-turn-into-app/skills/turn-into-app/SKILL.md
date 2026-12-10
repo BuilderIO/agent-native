@@ -13,19 +13,19 @@ metadata:
 
 # Turn Into App
 
-Give a proven workflow the face of an app and the brain of an agent. The first
-screen shows the user's world, populated. Controls on those objects hand work
-to the in-app agent, the object shows it is working, and the result lands back
-in the UI. A form under a stepper bar is the failure to prevent.
+Give a proven workflow an Agent-Native app face and agent brain. Start with
+populated domain screens. Object controls send work to the agent; the object
+shows progress and receives the result. Avoid form-under-stepper layouts.
 
 ## Host, source, and when to ask
 
 ### Classify the host
 
+- Local scaffolding needs Node.js 22.22.0 or newer (with npm/npx) and pnpm.
 - **Local host**: a terminal, a filesystem, and a target checkout (Claude Code,
   Codex, Cursor, or an Agent-Native agent that can edit files). Build the app in
-  that checkout with steps 1-6. Never call `start-workspace-app-creation` or
-  `create_workspace_app` on this path.
+  that checkout with steps 1-6, unless the route is Builder hosting (below).
+  Never call `create_workspace_app`.
 - **Browser host**: Claude or ChatGPT on the web, their web Projects, or any
   runtime that cannot edit files. Do steps 1-2, then make the Dispatch handoff
   in [the browser-host guide](references/fresh-project.md), with files per
@@ -35,6 +35,14 @@ in the UI. A form under a stepper bar is the failure to prevent.
 - Decide an ambiguous host by the environment: a real working directory,
   terminal, and workspace mean local host. A Builder or Dispatch connector being
   available does not make a host a browser host.
+
+### Ask where the app runs
+
+On an interactive local host, after the plan (step 2) and before installing,
+ask once: **On your machine** (some setup) or **Hosted with Builder** (a free
+Builder account). Skip it on browser hosts or when the route is set (by the
+person, a resumed run, Local File Mode, an existing workspace, or headless);
+[where it runs](references/where-it-runs.md) says which wins.
 
 ### Pick the source
 
@@ -83,7 +91,7 @@ Decide and proceed. Take the source's recommended option, otherwise the most
 conventional default, and record it as an assumption. Never ask about visuals,
 copy, layout, template, or integrations.
 
-Ask once, with your recommended interpretation, only when:
+Beyond the hosting question, ask once, with your recommendation, only when:
 
 1. no repeatable workflow can be identified, or Project context is not visible
    (ask for an export);
@@ -105,19 +113,27 @@ opens on a mapping or setup screen.
 
 ## Workflow
 
-Copy this checklist and keep it current. Pace: aim for about 45 minutes; note
-the start time (`date`), and if 35 minutes have passed when the review starts,
-run one pass and list the open criteria.
+Copy and update this checklist. Aim for 45 minutes; note the start time
+(`date`). If review starts after 35 minutes, run one pass and list open criteria.
 
 ```text
 - [ ] 0 Host classified, source picked
 - [ ] 1 Source read, brief drafted
-- [ ] 2 Design decided, brief posted with App design
+- [ ] 2 Design decided; plan and estimate shown; where it runs asked
 - [ ] 3 Real scaffold, onboarding config, local sign-in
 - [ ] 4 Actions, domain surface, sample data, agent moments, agent instructions
 - [ ] 5 Running; screenshots reviewed and refined (two passes by default)
-- [ ] 6 Typecheck, doctor, build; final report with evidence labels
+- [ ] 6 Typecheck, doctor, build; app handed over; final report
 ```
+
+Resume an unfinished run instead of starting a second app. When the working
+directory holds an app this skill started for the same source (a completed
+scaffold or actions, but no review screenshots), verify the completed stages
+from its git status, brief, schema, and actions. Open with what exists, the
+next stage, and the active work left ("Found a half-built app. The data model
+and actions are done; screens and checks are next, about 10 more minutes.").
+Resume at the first unverified stage without rerunning scaffolding or
+replacing completed work.
 
 ### 1. Write the source brief
 
@@ -154,19 +170,18 @@ add them to the brief under App design:
 
 Source steps become states of objects (Draft, Checked, Approved), never a
 stepper, numbered tabs, or a wizard. Chrome stays quiet: no eyebrow, subtitle,
-repeated title, or stat strip over visible data. Post the brief once, with its
-App design, before the first scaffold command, as a checkpoint, and continue
-without waiting.
+repeated title, or stat strip over visible data. Show the plan in your
+message (a saved file is not shown) in plain words: the job, what the person
+sees first, how it looks and why that suits the work, and what the agent does
+where. Name the steps (install, scaffold, checks, dev server, headless
+browser) and estimate work time from the source and host, with external setup
+waits apart. Codes, direction names, tokens, and the tie-break stay in the
+brief. Then ask where the app runs and wait, unless that question is skipped.
 
 ### 3. Create the real scaffold
 
-Before the first command, say once what the run executes (install, scaffold,
-checks, a dev server, a headless browser), so permission prompts do not read
-as trouble.
-
-Choose a short slug and never overwrite an existing app. For a standalone app,
-run from the directory that should contain it (the app is its own git
-repository; say so when it sits inside another checkout):
+Choose a short slug and never overwrite an app. Run standalone creation from
+its parent directory, noting that the nested app is its own Git repository:
 
 ```bash
 npx --yes @agent-native/core@latest create <slug> --standalone --template chat
@@ -182,11 +197,10 @@ from the workspace root:
 pnpm exec agent-native add-app <slug> --template chat
 ```
 
-Read the generated `AGENTS.md`, and its `build-an-app` skill when the scaffold
-ships one. Where that guidance skips the design record, screenshots, or build,
-leaves `DESIGN.md` alone, says not to set `AUTH_DISABLED`, or says to stop the
-dev server, this skill's steps win for this run. Use another first-party
-template only when it materially fits.
+Read the generated `AGENTS.md` and any `build-an-app` skill. This skill
+overrides guidance that skips the design record, screenshots, or build; leaves
+`DESIGN.md` unchanged; omits `AUTH_DISABLED` or says not to set it; or stops
+the dev server. Use another first-party template only if it materially fits.
 
 If a scaffold or install step fails, times out (no output for 5 minutes), or is
 denied, the app does not exist yet. Retry once where a retry could help, then
@@ -195,13 +209,15 @@ hand-build the app in another stack, edit a pinned dependency version to force
 an install, or continue in a half-created directory; a workaround the user
 requests is named in the report.
 
-Then save the brief as `docs/brief.md`, append the domain surface's design to
-`DESIGN.md` (UI direction guide, section 4), and follow
+Then save the brief as `docs/brief.md` and run `app-quality-bar`. Choose one or
+two interaction patterns and write or update `DESIGN.md` as the single required
+design contract, including the chosen and rejected UX options. Register
+`app.manifest.ts` with real screens, entities, `viewPolicy`, and
+`suggestableCapabilities`. Follow
 [the run and deploy guide](references/local-run-and-deploy.md) to set
-`onboarding.firstRun` in `agent-native.json` (the shared Use Builder.io /
-Custom keys setup; never a second credential form or a hardcoded key) and
-`AUTH_DISABLED=1` in the ignored `.env` before the first screenshot (loopback
-only, never committed or deployed).
+`onboarding.firstRun` in `agent-native.json` (the shared setup, never a
+credential form or a hardcoded key) and `AUTH_DISABLED=1` in the ignored
+`.env` before the first screenshot.
 
 ### 4. Build the surface, actions, and agent moments
 
@@ -247,27 +263,16 @@ section 5).
 
 ### 5. Run, look, and refine
 
-Start the dev server as the run and deploy guide says (detached, log and PID in
-`.tmp/`, polled until it answers 200), then follow
-[the review loop](references/review-loop.md):
-
-- Shoot `/` (desktop and phone, light and dark, then the main agent control
-  clicked). It must land on the domain route; a sign-in card or a restarting
-  server is not a pass.
-- Score each rubric row with evidence. An automatic fail (a stepper, `/` off
-  the domain route, an empty or form-only first viewport, scaffold tokens,
-  clipped text, raw markdown, sideways scroll, console errors) overrides the
-  mean.
-- Fix every finding in one batch, reset what the click changed, and shoot
-  again. Stop when the bar is met: two passes by default; a third only when the
-  second still misses the bar and the pace budget allows.
-- Installed design skills are optional; the review loop limits them.
-
-Screenshots stay in the app's `.tmp/ui-review/out/`.
+Start the dev server and follow [the review loop](references/review-loop.md).
+Capture the signed-in domain landing screen in light and dark at desktop
+and mobile widths, plus the main agent interaction. Apply the shared
+12-row rubric, automatic fails, and blind review. Fix findings in one batch
+and recapture before marking it ready.
 
 ### 6. Verify, build, and deploy
 
-Exercise the real path, not only the files: `/` opens the domain route with
+Run the 60-second Playwright walkthrough in `app-quality-bar` and use the
+blind final review gate before marking the app ready. Exercise the real path: `/` opens the domain route with
 sample data; every AI-labeled control opens the sidebar with its bounded
 prompt (with a provider, the result lands and persists; without one, the
 object does not stay busy, and say so); actions persist (read the row back);
@@ -277,23 +282,25 @@ Run `pnpm typecheck` and `pnpm agent-native:doctor` (plain `pnpm doctor` is
 pnpm's own command), then stop the dev server, remove `AUTH_DISABLED` from
 `.env`, and run `pnpm build`. Fix a non-zero exit or a doctor finding; the
 "production configuration errors" block printed with exit 0 is the deploy
-checklist, not a defect (run and deploy guide). Deploy only when the user
-asked or the provider is already configured. Leave the dev server running
-(start it again after the build) or stop it as that guide says, and report
-which. Label evidence separately:
-locally running, locally verified, build-ready, deployed, and live-verified
-are different states.
+checklist, not a defect (run and deploy guide). Deploy only when asked or
+when the provider is already configured. Then hand the app over as that guide
+says: an interactive run on the person's machine restarts it with `--open`, a
+headless run stops it.
 
 ## Final report
 
-Keep it demo-short. The first line is the verdict ("Built X in `<dir>`;
-locally verified, not deployed"). Then: the app directory, local URL, and
-server state (PID and stop command); the archetype, the direction, and what
-each control does (agent handoff or local action); absolute paths of the final
-screenshots, rubric scores, and open criteria; the verification, with evidence
-labels, and what the review click left behind; a deployment URL only if it is
-real, and one precise pending step if any; what changed from the brief
-(assumptions, gaps in the source, choices where it was silent).
+Lead with the app, plainly:
+
+1. Local: "Your app is open at <URL>" after an `--open` hand-off; else where
+   it is and how to open it. Hosted: what Dispatch returned (per mode).
+2. How to change it: ask this agent, in this folder (hosted: per mode).
+3. What each control does, what changed from the brief (assumptions, gaps,
+   silent choices), and one precise pending step, if any.
+4. One line on what is built in: workspace integrations, automations, and an MCP server other AI tools can use, in Settings.
+
+Under a short **Details** heading: directory; PID and stop command, if running;
+absolute screenshot paths, rubric scores, and open criteria; verification with evidence
+labels, and what the review click left behind; a deployment URL only if real.
 
 Report what exists, not what was intended. Never claim the app exists without
 a path and a verification result. If the scaffold never completed, a step was
@@ -302,5 +309,4 @@ headline, and the build is not complete.
 
 ## Related skills
 
-`turn-into-skill` packages a workflow that needs no UI. Design skills, if
-installed, join in step 5.
+`turn-into-skill` packages a workflow that needs no UI.

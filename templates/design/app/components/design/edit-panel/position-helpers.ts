@@ -3,6 +3,8 @@ import {
   withCssColorOpacity,
 } from "@shared/color-utils";
 
+import { isMixedValue } from "./selection-helpers";
+
 export function cssLengthNumber(
   value: string | undefined,
   fallback = 0,
@@ -22,6 +24,7 @@ export function cssColorOrFallback(
   const normalized = value?.trim();
   if (
     !normalized ||
+    isMixedValue(normalized) ||
     normalized === "none" ||
     normalized === "transparent" ||
     normalized === "rgba(0, 0, 0, 0)"
@@ -40,6 +43,21 @@ export function strokeIsVisible(
     .trim()
     .split(/\s+/)
     .some((side) => side !== "" && side !== "none" && side !== "hidden");
+}
+
+/** An Inside stroke is a border, which grows a content-box layer unless it becomes border-box. */
+export function insideStrokeBoxSizing(
+  styles: Record<string, string | undefined>,
+): Record<string, string> {
+  if (styles.boxSizing !== "content-box") return {};
+  // border-box would shrink a padded layer by its padding instead.
+  const padded = [
+    styles.paddingTop,
+    styles.paddingRight,
+    styles.paddingBottom,
+    styles.paddingLeft,
+  ].some((padding) => cssLengthNumber(padding) !== 0);
+  return padded ? {} : { boxSizing: "border-box" };
 }
 
 export function strokeHiddenByColor(color: string | undefined): boolean {
@@ -170,7 +188,7 @@ export function swatchStyle(value: string | undefined) {
     background:
       value && value !== "none"
         ? value
-        : "linear-gradient(135deg, hsl(var(--muted)) 0 45%, hsl(var(--border)) 45% 55%, hsl(var(--muted)) 55% 100%)",
+        : "linear-gradient(135deg, var(--surface-sunken) 0 45%, var(--line-default) 45% 55%, var(--surface-sunken) 55% 100%)",
   };
 }
 

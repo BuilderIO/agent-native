@@ -7,6 +7,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, useState, type Dispatch, type SetStateAction } from "react";
 import { createRoot as createReactRoot, type Root } from "react-dom/client";
 
+import { TooltipProvider } from "@/components/ui/tooltip";
+
 import { CommentDraftProvider } from "./comment-drafts";
 
 function createRoot(container: Parameters<typeof createReactRoot>[0]) {
@@ -18,7 +20,7 @@ function createRoot(container: Parameters<typeof createReactRoot>[0]) {
     render(
       <QueryClientProvider client={queryClient}>
         <CommentDraftProvider documentId="test-page">
-          {children}
+          <TooltipProvider>{children}</TooltipProvider>
         </CommentDraftProvider>
       </QueryClientProvider>,
     );
@@ -130,12 +132,14 @@ describe("new comment responsive draft", () => {
       setPendingComment,
       changePendingComment,
       completePendingComment,
+      prefillPendingComment,
     } = usePendingCommentDraft(documentId);
     owner = {
       pendingComment,
       setPendingComment,
       changePendingComment,
       completePendingComment,
+      prefillPendingComment,
     };
     start = setPendingComment;
     const replyDrafts = useCommentReplyDrafts(documentId);
@@ -157,6 +161,7 @@ describe("new comment responsive draft", () => {
     return (
       <>
         <button data-outside>Outside</button>
+        <div data-page-editor contentEditable tabIndex={-1} />
         {width < 800 ? (
           <section key="anchored">{sidebar}</section>
         ) : (
@@ -283,6 +288,45 @@ describe("new comment responsive draft", () => {
     expect(richEditorValue(input())).toBe("Keep this draft");
   });
 
+  it.each([390, 1280])(
+    "takes focus from the page that opened a new comment at %ipx",
+    async (width) => {
+      await show(width);
+      // The selection toolbar and Mod+Shift+M leave focus in the page.
+      const page = container.querySelector<HTMLElement>("[data-page-editor]")!;
+      page.focus();
+      expect(document.activeElement).toBe(page);
+      await open();
+      expect(document.activeElement).toBe(input());
+    },
+  );
+
+  it("lets focus moved away right after opening stay put", async () => {
+    await show(1280);
+    vi.useFakeTimers({
+      toFake: [
+        "setTimeout",
+        "clearTimeout",
+        "requestAnimationFrame",
+        "cancelAnimationFrame",
+      ],
+    });
+    try {
+      await act(async () => start(selected));
+      const outside =
+        container.querySelector<HTMLButtonElement>("[data-outside]");
+      if (!outside) throw new Error("Outside focus target was not rendered");
+      outside.focus();
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(50);
+        vi.advanceTimersToNextFrame();
+      });
+      expect(document.activeElement).toBe(outside);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("retains a failed submission, clears success and explicitly starts a fresh selection", async () => {
     await show(390);
     await open();
@@ -314,6 +358,58 @@ describe("new comment responsive draft", () => {
     expect(richEditor(container)).toBeNull();
     await open();
     expect(richEditorValue(input())).toBe("");
+  });
+
+  it("cancels an empty new comment on Escape, and asks before discarding typed text", async () => {
+    const confirmation = () =>
+      document.querySelector<HTMLElement>('[role="alertdialog"]');
+    await show(1280);
+    await open();
+    await press("Escape");
+    await settle();
+    expect(confirmation()).toBeNull();
+    expect(richEditor(container)).toBeNull();
+    expect(completed).toHaveBeenCalledTimes(1);
+
+    await open();
+    await type("Unsent thought");
+    await press("Escape");
+    await settle();
+    expect(confirmation()?.textContent).toContain(
+      "comments.discardCommentQuestion",
+    );
+    expect(richEditorValue(input())).toBe("Unsent thought");
+    const discard = [...confirmation()!.querySelectorAll("button")].find(
+      (button) => button.textContent === "comments.discard",
+    )!;
+    expect(document.activeElement).toBe(discard);
+    await act(async () => discard.click());
+    await settle();
+    expect(confirmation()).toBeNull();
+    expect(richEditor(container)).toBeNull();
+    expect(completed).toHaveBeenCalledTimes(2);
+    await open();
+    expect(richEditorValue(input())).toBe("");
+  });
+
+  it("keeps a written new comment open when another thread opens, and closes an empty one", async () => {
+    await show(1280);
+    await open();
+    await act(async () => owner.setPendingComment(null, { keepWritten: true }));
+    await settle();
+    expect(owner.pendingComment).toBeNull();
+    expect(richEditor(container)).toBeNull();
+
+    await open();
+    await type("Half a thought");
+    await act(async () => owner.setPendingComment(null, { keepWritten: true }));
+    await settle();
+    expect(owner.pendingComment).not.toBeNull();
+    expect(richEditorValue(input())).toBe("Half a thought");
+    // Closing it on purpose still works.
+    await act(async () => owner.setPendingComment(null));
+    await settle();
+    expect(owner.pendingComment).toBeNull();
   });
 
   it("isolates document drafts and does not preserve text when a new selection replaces one", async () => {
@@ -586,9 +682,56 @@ describe("new comment responsive draft", () => {
       "utf8",
     );
     expect(source).toContain("usePendingCommentDraft(documentId)");
-    expect(source).toContain("pendingComment={pendingComment}");
+    // The rail shows a new comment only while its Blocks field tab is open,
+    // and Info only under the Property it's on. Beside a page with no
+    // Properties on it, a new comment on one waits in Info.
+    expect(source).toMatch(
+      /pendingComment=\{\s*infoProperty\s*\? pendingComment\?\.property\?\.propertyId === infoProperty\s*\? pendingComment\s*: null\s*: presentation === "history" \|\| blockFieldComments\.pendingVisible\s*\? pagePendingComment\s*: null\s*\}/,
+    );
+    expect(source).toMatch(/const propertiesOnPage =\s*host === "preview" &&/);
+    expect(source).toMatch(
+      /const pagePendingComment =\s*pendingComment\?\.property && !propertiesOnPage/,
+    );
+    // Comment on a Property goes back to words written elsewhere, and only
+    // the open Property's box holds the selected thread and its reply.
+    expect(source).toMatch(
+      /const start = infoPropertyCommentStart\(\s*hasPendingComment/,
+    );
+    expect(source).toMatch(
+      /selectedThreadId=\{\s*infoProperty && infoPropertyId !== infoProperty\s*\? null\s*: selectedThreadId\s*\}/,
+    );
+    // Leaving Info closes an empty Property draft under any row, and a link
+    // to comment on a Property starts it in Info off the peek.
+    expect(source).toContain(
+      "if (infoPendingComment) setPendingComment(null, { keepWritten: true });",
+    );
+    expect(source).toContain(
+      "if (property && canComment) startLinkedPropertyComment(property);",
+    );
+    // Starting a Comment on the text, a block or a Clip brings back one
+    // waiting under a Property in Info, and a suggested edit leaves it:
+    // selected, started as a suggestion draft, or opened from a link. Only
+    // moving to another Page clears it.
+    expect(
+      source.match(/if \(returnToHeldPropertyComment\(\)\) return;/g),
+    ).toHaveLength(4);
+    // Not one under a Property deleted meanwhile, which nothing can show.
+    expect(source).toMatch(
+      /const heldPropertyCommentId =\s*pendingHeld && !propertiesOnPage/,
+    );
+    expect(source).toContain(
+      "{ propertyId: pendingPropertyId, written: pendingHeld }",
+    );
+    expect(
+      source.match(
+        /setPendingComment\(null, \{ keepWritten: holdsPropertyComment \}\);/g,
+      ),
+    ).toHaveLength(3);
+    expect(source.match(/setPendingComment\(null\);/g)).toHaveLength(1);
     expect(source).toContain("onPendingChange={changePendingComment}");
     expect(source).toContain("if (!completePendingComment(id)) return;");
+    // Opening a thread keeps a new comment someone has written.
+    expect(source).toContain("setPendingComment(null, { keepWritten: true });");
     expect(source).not.toMatch(
       /\[pendingComment,\s*setPendingComment\]\s*=\s*useState/,
     );

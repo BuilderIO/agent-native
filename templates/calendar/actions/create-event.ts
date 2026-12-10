@@ -5,6 +5,7 @@ import {
   DEFAULT_LOCALE,
   type LocaleCode,
 } from "@agent-native/core/localization";
+import { resolveUserLocale } from "@agent-native/core/localization/user-locale";
 import { buildDeepLink, getRequestUserEmail } from "@agent-native/core/server";
 import { track } from "@agent-native/core/tracking";
 import { z } from "zod";
@@ -23,7 +24,6 @@ import {
   timezoneShortName,
 } from "../shared/timezone.js";
 import { zoomAddFailedMessages } from "../shared/zoom-add-failed-messages.js";
-import { resolveCalendarActionLocale } from "./action-chat-ui.js";
 import {
   availabilityInput,
   autoDeclineModeInput,
@@ -217,6 +217,7 @@ function eventDeepLink(
 }
 
 export default defineAction({
+  searchHints: ["new meeting", "book a meeting", "add to calendar"],
   mcpTool: true,
   mcpAnnotations: {
     readOnlyHint: false,
@@ -337,11 +338,12 @@ export default defineAction({
         "Connected Google account email whose primary calendar receives the event. Required when multiple accounts are connected.",
       ),
   }),
+  // A start or end with no offset or zone is sent as a floating time, which
+  // Google reads in the calendar's own time zone.
+  zonelessTimes: "calendar",
   needsApproval: ({ sendUpdates, attendees, eventType, autoDeclineMode }) =>
-    sendUpdates === "all" ||
-    sendUpdates === "externalOnly" ||
-    (sendUpdates === undefined &&
-      (normalizeAttendees(attendees)?.length ?? 0) > 0) ||
+    ((normalizeAttendees(attendees)?.length ?? 0) > 0 &&
+      sendUpdates !== "none") ||
     (eventType === "outOfOffice" && autoDeclineMode !== "declineNone"),
   run: async (args, actionContext?: ActionRunContext) => {
     const email = getRequestUserEmail();
@@ -350,7 +352,17 @@ export default defineAction({
     if (args.addGoogleMeet && args.addZoom) {
       throw new Error("Choose either Google Meet or Zoom, not both.");
     }
-    const normalized = normalizeCreateEventInput(args);
+    const needsDefaultTimezone =
+      !args.startTimeZone?.trim() &&
+      [args.start, args.end].some((value) =>
+        /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/.test(
+          value.trim(),
+        ),
+      );
+    const normalized = normalizeCreateEventInput(
+      args,
+      needsDefaultTimezone ? await getCalendarTimezone(email) : undefined,
+    );
     validateStatusEventTiming({
       eventType: args.eventType,
       allDay: normalized.allDay,
@@ -370,10 +382,7 @@ export default defineAction({
       normalizeAttendees(args.attendees),
       acctEmail,
     );
-    const locale = await resolveCalendarActionLocale(
-      email,
-      actionContext?.requestHeaders,
-    );
+    const locale = await resolveUserLocale(email);
     const reminderFields = buildReminderOverrides({
       reminders: args.reminders,
       reminderMinutes: args.reminderMinutes,

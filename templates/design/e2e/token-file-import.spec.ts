@@ -9,7 +9,7 @@ import {
 import { DESIGN_TOKEN_IMPORT_MAX_TOTAL_BYTES } from "../shared/design-token-import-limits";
 import { e2eBaseURL } from "./base-url";
 import { FIXTURE_HTML } from "./global-setup";
-import { gotoEditor } from "./helpers";
+import { gotoEditor, postUiAction, toastLocator } from "./helpers";
 
 let designId: string;
 let baseURLForActions: string;
@@ -79,17 +79,20 @@ test.beforeAll(async ({ request }, workerInfo) => {
 
 test.afterAll(async ({ request }) => {
   if (!designId) return;
-  await postAction(request, "delete-design", { id: designId }).catch(() => {});
+  await postUiAction(request, baseURLForActions, "delete-design", {
+    id: designId,
+  }).catch(() => {});
 });
 
 test.beforeEach(async ({ page }) => {
   await gotoEditor(page, designId);
 });
 
+// oracle-change: the Library tab is named Tokens now
 test("token file import continues after an oversized selection", async ({
   page,
 }) => {
-  await page.getByRole("button", { name: "Tokens", exact: true }).click();
+  await page.getByRole("tab", { name: "Tokens", exact: true }).click();
   await page
     .getByRole("button", { name: "Import tokens", exact: true })
     .click();
@@ -121,8 +124,45 @@ test("token file import continues after an oversized selection", async ({
       },
     ],
   });
-  const toast = page.locator("[data-sonner-toast]").filter({
+  const toast = toastLocator(page).filter({
     hasText: "Imported 1 tokens",
   });
   await expect(toast).toContainText("files: 1");
+});
+
+test("DTCG JSON import updates the token list and shows success feedback", async ({
+  page,
+}) => {
+  await page.getByRole("tab", { name: "Tokens", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Import tokens", exact: true })
+    .click();
+  const fileChooserPromise = page.waitForEvent("filechooser");
+  await page.getByRole("menuitem", { name: "DTCG file…" }).click();
+  const fileChooser = await fileChooserPromise;
+
+  await waitForAction(page, "import-design-tokens", () =>
+    fileChooser.setFiles({
+      name: "tokens.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(
+        JSON.stringify({
+          color: { primary: { $type: "color", $value: "#2563eb" } },
+        }),
+      ),
+    }),
+  );
+
+  await expect(
+    page.getByText("Imported 1 tokens", { exact: true }),
+  ).toBeVisible();
+  // oracle-change: token rows are named by their CSS name and the swatch trigger sits in an aria-hidden slot, so the row and its imported value are asserted instead.
+  const row = page.getByRole("treeitem", {
+    name: "color-primary",
+    exact: true,
+  });
+  await expect(row).toBeVisible();
+  await expect(
+    row.getByRole("button", { name: "Value of color-primary", exact: true }),
+  ).toHaveText("#2563eb");
 });

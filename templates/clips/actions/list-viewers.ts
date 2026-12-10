@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { assertRecordingNotExpired } from "../server/lib/recording-read-access.js";
 import { hydrateViewerNames } from "../server/lib/user-identities.js";
 import { clampCompletionPct } from "../shared/view-analytics.js";
 
@@ -15,8 +16,11 @@ export default defineAction({
     limit: z.number().int().min(1).max(100).default(12).describe("Max rows"),
   }),
   http: { method: "GET" },
+  mcpTool: "search",
   run: async (args) => {
-    await assertAccess("recording", args.recordingId, "editor");
+    assertRecordingNotExpired(
+      await assertAccess("recording", args.recordingId, "editor"),
+    );
 
     const db = getDb();
     const rows = await db

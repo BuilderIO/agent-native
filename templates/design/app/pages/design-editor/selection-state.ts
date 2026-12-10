@@ -3,6 +3,7 @@ import type {
   CanvasFrameGeometryById,
 } from "@shared/canvas-frames";
 import type { CodeLayerNode, CodeLayerProjection } from "@shared/code-layer";
+import { memoizeByContent } from "@shared/memoize-by-content";
 import type { DesignSourceType } from "@shared/source-mode";
 
 import type { ScreenGeometrySelection } from "@/components/design/EditPanel";
@@ -22,23 +23,26 @@ import {
 import type { GeometryHistorySelection } from "./history";
 import type { DesignTool, EditorMode } from "./types";
 
-const CONTENT_SIGNATURE_CACHE_MAX = 200;
-const contentSignatureCache = new Map<string, string>();
+const contentSignatureCache = memoizeByContent(
+  200,
+  (content) => {
+    let hash = 2166136261;
+    for (let index = 0; index < content.length; index += 1) {
+      hash ^= content.charCodeAt(index);
+      hash = Math.imul(hash, 16777619) >>> 0;
+    }
+    return `${content.length}:${hash.toString(36)}`;
+  },
+  undefined,
+  32_000_000,
+);
+
+export function clearScreenContentSignatureCache(): void {
+  contentSignatureCache.clear();
+}
+
 export function getContentSignature(content: string): string {
-  const cached = contentSignatureCache.get(content);
-  if (cached !== undefined) return cached;
-  let hash = 2166136261;
-  for (let index = 0; index < content.length; index += 1) {
-    hash ^= content.charCodeAt(index);
-    hash = Math.imul(hash, 16777619) >>> 0;
-  }
-  const signature = `${content.length}:${hash.toString(36)}`;
-  if (contentSignatureCache.size >= CONTENT_SIGNATURE_CACHE_MAX) {
-    const oldestKey = contentSignatureCache.keys().next().value;
-    if (oldestKey !== undefined) contentSignatureCache.delete(oldestKey);
-  }
-  contentSignatureCache.set(content, signature);
-  return signature;
+  return contentSignatureCache(content);
 }
 
 export function getOverviewScreenRuntimeReplacementKey({
@@ -141,6 +145,13 @@ export function overviewSelectionTargetsElement(args: {
   return Boolean(
     args.selectedElement && !isScreenRootElementInfo(args.selectedElement),
   );
+}
+
+export function selectionIncludesLockedLayer(
+  selectedLayerIds: readonly string[],
+  lockedIds: ReadonlySet<string>,
+): boolean {
+  return selectedLayerIds.some((layerId) => lockedIds.has(layerId));
 }
 
 export function overviewNudgeTargetsElement(args: {
@@ -339,6 +350,7 @@ export function getSelectedScreenGeometryForInspector(args: {
     y: geometry.y,
     width: geometry.width,
     height: geometry.height,
+    rotation: geometry.rotation ?? 0,
     heightMode: screen.heightMode,
     sizeConstraints: readScreenSizeConstraints(
       args.screenRootComputedStylesById?.[screenId],
@@ -389,18 +401,30 @@ export function getOverviewEnterTarget(args: {
 }
 
 export function getSidebarCodeLayerSelectionState(args: {
+  activeFileId?: string | null;
   currentViewMode: "single" | "overview";
   ownerFileId?: string | null;
   overviewSelectedScreenIds: string[];
   screenFileIds?: string[];
 }) {
-  const { ownerFileId, overviewSelectedScreenIds, screenFileIds } = args;
+  const {
+    activeFileId,
+    currentViewMode,
+    ownerFileId,
+    overviewSelectedScreenIds,
+    screenFileIds,
+  } = args;
   const ownerScreenId =
     ownerFileId && (!screenFileIds || screenFileIds.includes(ownerFileId))
       ? ownerFileId
       : null;
   return {
-    viewMode: "overview" as const,
+    viewMode:
+      currentViewMode === "single" &&
+      ownerScreenId !== null &&
+      ownerScreenId === activeFileId
+        ? ("single" as const)
+        : ("overview" as const),
     overviewSelectedScreenIds: ownerScreenId
       ? [ownerScreenId]
       : ownerFileId
@@ -440,18 +464,24 @@ export function shouldDisableExportsUntilCanvasFramesExist(args: {
 
 export function shouldEscapeToOverview(args: {
   activeTool: DesignTool;
-  drawMode: boolean;
   mode: EditorMode;
   pinMode: boolean;
   selectedElement: ElementInfo | null;
+  selectedLayerIds: readonly string[];
   viewMode: "single" | "overview";
 }) {
-  const { activeTool, drawMode, mode, pinMode, selectedElement, viewMode } =
-    args;
+  const {
+    activeTool,
+    mode,
+    pinMode,
+    selectedElement,
+    selectedLayerIds,
+    viewMode,
+  } = args;
   return (
     viewMode === "single" &&
     !selectedElement &&
-    !drawMode &&
+    selectedLayerIds.length === 0 &&
     !pinMode &&
     mode === "edit" &&
     activeTool === "move"

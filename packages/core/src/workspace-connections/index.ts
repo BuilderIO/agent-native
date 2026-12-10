@@ -1,4 +1,17 @@
 export {
+  createWorkspaceCredentialActions,
+  type WorkspaceCredentialActions,
+} from "./workspace-credential-actions.js";
+export {
+  readWorkspaceCredentialProfile,
+  WorkspaceCredentialError,
+  type WorkspaceCredentialProfile,
+  type WorkspaceCredentialServiceOptions,
+} from "./workspace-credentials.js";
+
+export { insertWorkspaceConnectionGrantIfAbsent } from "./insert-grant.js";
+
+export {
   credentialKeyAliases,
   credentialKeyMatches,
   lookupKeysForRef,
@@ -33,12 +46,14 @@ export {
   listWorkspaceConnectionsForApp,
   markWorkspaceConnectionUsed,
   resolveWorkspaceConnectionForApp,
+  resolveWorkspaceConnectionsForApp,
   revokeWorkspaceConnectionGrant,
   normalizeWorkspaceConnectionAllowedUsers,
   serializeWorkspaceConnectionGrant,
   serializeWorkspaceConnection,
   summarizeWorkspaceConnectionProviderForApp,
   summarizeWorkspaceConnectionProviderReadiness,
+  setWorkspaceConnectionAgentDiscoveryPreference,
   upsertWorkspaceConnectionGrant,
   upsertWorkspaceConnection,
   type ListWorkspaceConnectionProviderCatalogForAppOptions,
@@ -77,6 +92,7 @@ export {
 } from "./store.js";
 
 export {
+  resolveExplicitUserConnectionCredential,
   resolveWorkspaceConnectionCredentialForApp,
   resolveWorkspaceConnectionCredentialsForApp,
   type ResolveWorkspaceConnectionCredentialForAppOptions,
@@ -94,3 +110,18 @@ export {
   type WorkspaceConnectionLifecycleEvent,
   type WorkspaceConnectionLifecycleListener,
 } from "./lifecycle.js";
+
+export {
+  listGoogleAccountSummaries,
+  googleSuiteSignInScopes,
+  isGoogleSuiteLabEnabled,
+  reconcileGoogleSuiteAfterAppSignIn,
+  reconcileGoogleSuiteConnections,
+  syncGoogleSuiteConnections,
+  type ReconcileGoogleAfterSignInInput,
+  type ReconcileGoogleAfterSignInResult,
+  type GoogleAccountService,
+  type GoogleAccountSummary,
+  type ReconcileGoogleConnectionsInput,
+  type ReconcileGoogleConnectionsResult,
+} from "./google-account.js";

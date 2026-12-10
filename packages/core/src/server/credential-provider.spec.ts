@@ -1,6 +1,7 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 const mockReadAppSecret = vi.fn();
+const mockReadAppSecretMeta = vi.fn();
 const mockReadAppSecrets = vi.fn();
 const mockWriteAppSecret = vi.fn();
 const mockDeleteAppSecret = vi.fn();
@@ -19,6 +20,8 @@ const mockGetRequestContext = vi.fn<
       isSyntheticTraffic?: boolean;
       isIntegrationCaller?: boolean;
       agentRunAnonymous?: boolean;
+      orgScope?: "personal";
+      providerKeyOrg?: { orgId: string; userEmail: string };
     }
   | undefined
 >();
@@ -49,7 +52,9 @@ const MockBuilderOAuthScopeError = vi.hoisted(
 
 vi.mock("../secrets/storage.js", () => ({
   readAppSecret: (...args: any[]) => mockReadAppSecret(...args),
+  readAppSecretMeta: (...args: any[]) => mockReadAppSecretMeta(...args),
   readAppSecrets: (...args: any[]) => mockReadAppSecrets(...args),
+  prefetchAppSecrets: async () => {},
   writeAppSecret: (...args: any[]) => mockWriteAppSecret(...args),
   deleteAppSecret: (...args: any[]) => mockDeleteAppSecret(...args),
 }));
@@ -63,6 +68,16 @@ vi.mock("./builder-oauth.js", () => ({
   getBuilderOAuthSession: (...args: any[]) =>
     mockGetBuilderOAuthSession(
       ...(args as [string, string | null | undefined, string | undefined]),
+    ),
+  resolveBuilderOAuthRequestAccess: (input: {
+    ownerEmail: string;
+    requiredScope: string;
+    orgId?: string | null;
+  }) =>
+    mockGetBuilderOAuthSession(
+      input.ownerEmail,
+      input.orgId,
+      input.requiredScope,
     ),
 }));
 vi.mock("./request-context.js", () => ({
@@ -91,14 +106,21 @@ import {
   GATEWAY_UNAVAILABLE_VISITOR_MESSAGE,
   isLlmCredentialError,
 } from "../agent/engine/credential-errors.js";
+import { AppSecretDecryptionError } from "../secrets/errors.js";
 import {
   BUILDER_AUTH_FAILURE_TTL_MS,
   builderCredentialFingerprint,
+  builderCreditsRefusalStatus,
+  resetBuilderCreditsRefusedWarningForTests,
+  resolveUsableBuilderGatewayDeployCredentials,
   canUseDeployCredentialFallbackForRequest,
   clearBuilderGatewayAuthFailure,
   CredentialStoreUnavailableError,
+  CredentialStoreLookupError,
+  assertCredentialStoreReadable,
   getBuilderCredentialAuthFailure,
   getBuilderKeyConnections,
+  hasCompletedAutomaticBuilderSignup,
   gatewayLaneUnavailableMessage,
   getProviderCredentialAuthFailure,
   isBuilderGatewayDeployConfigured,
@@ -113,6 +135,7 @@ import {
   resolveBuilderCredential,
   resolveBuilderCredentials,
   resolveBuilderCredentialsDetailed,
+  registerDelegatedBuilderCredentials,
   BuilderCredentialLookupError,
   resolveBuilderCredentialSource,
   resolveBuilderGatewayAuth,
@@ -184,6 +207,9 @@ beforeEach(() => {
   delete process.env.ANTHROPIC_API_KEY;
   delete process.env.OPENAI_API_KEY;
   delete process.env.OPENAI_BASE_URL;
+  delete process.env.ANTHROPIC_BASE_URL;
+  delete process.env.NETLIFY_AI_GATEWAY_KEY;
+  delete process.env.NETLIFY_AI_GATEWAY_URL;
   delete process.env.OPENROUTER_API_KEY;
   delete process.env.GROQ_API_KEY;
   delete process.env.EMAIL_AGENT_ADDRESS;
@@ -195,10 +221,17 @@ beforeEach(() => {
   delete process.env.GOOGLE_CLIENT_SECRET;
   delete process.env.NOTION_CLIENT_ID;
   delete process.env.NOTION_CLIENT_SECRET;
+  delete process.env.ZOOM_CLIENT_ID;
+  delete process.env.ZOOM_CLIENT_SECRET;
   delete process.env.SLACK_SIGNING_SECRET;
   delete process.env.SLACK_BOT_TOKEN;
   delete process.env.GITHUB_TOKEN;
+  delete process.env.GITHUB_INTEGRATION_CLIENT_ID;
+  delete process.env.GITHUB_INTEGRATION_CLIENT_SECRET;
+  delete process.env.GITHUB_CLIENT_ID;
+  delete process.env.GITHUB_CLIENT_SECRET;
   mockReadAppSecret.mockResolvedValue(null);
+  mockReadAppSecretMeta.mockResolvedValue(null);
   mockReadAppSecrets.mockImplementation(
     async ({ keys, scope, scopeId }: any) => {
       const entries = await Promise.all(
@@ -266,6 +299,140 @@ describe("resolveCredentialWriteScope", () => {
 });
 
 describe("writeBuilderCredentials", () => {
+  it("commits an automatic signup receipt with the private key only after other writes finish", async () => {
+    let finish!: () => void;
+    mockWriteAppSecret.mockImplementationOnce(
+      () =>
+        new Promise<void>((resolve) => {
+          finish = resolve;
+        }),
+    );
+    const pending = writeBuilderCredentials(
+      "a@b.com",
+      { privateKey: "bpk-auto-private", publicKey: "public" },
+      { automaticSignupReceipt: "clips_builder_signup_v1:attempt" },
+    );
+    await vi.waitFor(() => expect(mockWriteAppSecret).toHaveBeenCalledOnce());
+    expect(mockWriteAppSecret.mock.calls[0]?.[0].key).toBe(
+      "BUILDER_PUBLIC_KEY",
+    );
+    finish();
+    await pending;
+    expect(mockWriteAppSecret.mock.calls.at(-1)?.[0]).toEqual(
+      expect.objectContaining({
+        key: "BUILDER_PRIVATE_KEY",
+        scope: "user",
+        scopeId: "a@b.com",
+        description:
+          "Automatic Builder signup: clips_builder_signup_v1:attempt",
+      }),
+    );
+  });
+
+  it("settles every failed automatic batch before returning without a receipt", async () => {
+    let finish!: () => void;
+    mockWriteAppSecret.mockImplementation(({ key }) =>
+      key === "BUILDER_PUBLIC_KEY"
+        ? Promise.reject(new Error("write unavailable"))
+        : new Promise<void>((resolve) => {
+            finish = resolve;
+          }),
+    );
+    let settled = false;
+    const pending = writeBuilderCredentials(
+      "a@b.com",
+      {
+        privateKey: "bpk-auto-private",
+        publicKey: "public",
+        orgName: "Example",
+      },
+      { automaticSignupReceipt: "clips:attempt" },
+    ).catch((error) => {
+      settled = true;
+      return error;
+    });
+    await vi.waitFor(() => expect(mockWriteAppSecret).toHaveBeenCalledTimes(2));
+    expect(settled).toBe(false);
+    expect(
+      mockWriteAppSecret.mock.calls.some(
+        ([args]) => args.key === "BUILDER_PRIVATE_KEY",
+      ),
+    ).toBe(false);
+    finish();
+    expect(await pending).toBeInstanceOf(Error);
+    expect(
+      mockWriteAppSecret.mock.calls.some(([args]) => args.description),
+    ).toBe(false);
+  });
+
+  it("reconciles only the matching completed automatic attempt and a usable personal pair", async () => {
+    mockReadAppSecretMeta.mockResolvedValue({
+      description: "Automatic Builder signup: clips:attempt",
+      updatedAt: 200,
+      last4: "••••vate",
+    });
+    mockReadAppSecrets.mockResolvedValue(
+      new Map([
+        ["BUILDER_PRIVATE_KEY", { value: "bpk-private", updatedAt: 200 }],
+        ["BUILDER_PUBLIC_KEY", { value: "public", updatedAt: 100 }],
+      ]),
+    );
+    expect(
+      await hasCompletedAutomaticBuilderSignup("a@b.com", "clips:attempt", 150),
+    ).toBe(true);
+    expect(mockReadAppSecretMeta).toHaveBeenCalledWith({
+      key: "BUILDER_PRIVATE_KEY",
+      scope: "user",
+      scopeId: "a@b.com",
+    });
+    mockReadAppSecretMeta.mockClear();
+    mockReadAppSecrets.mockClear();
+    expect(
+      await hasCompletedAutomaticBuilderSignup(
+        "a@b.com",
+        "clips:attempt",
+        150,
+        { orgId: "qa-org", role: "owner" },
+      ),
+    ).toBe(true);
+    expect(mockReadAppSecretMeta).toHaveBeenCalledWith({
+      key: "BUILDER_PRIVATE_KEY",
+      scope: "org",
+      scopeId: "qa-org",
+    });
+    expect(mockReadAppSecrets).toHaveBeenCalledWith({
+      keys: ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"],
+      scope: "org",
+      scopeId: "qa-org",
+    });
+    expect(
+      await hasCompletedAutomaticBuilderSignup(
+        "a@b.com",
+        "slides:attempt",
+        150,
+      ),
+    ).toBe(false);
+    expect(
+      await hasCompletedAutomaticBuilderSignup("a@b.com", "clips:attempt", 201),
+    ).toBe(false);
+    mockReadAppSecrets.mockResolvedValue(
+      new Map([
+        ["BUILDER_PRIVATE_KEY", { value: "bpk-private", updatedAt: 200 }],
+      ]),
+    );
+    expect(
+      await hasCompletedAutomaticBuilderSignup("a@b.com", "clips:attempt", 150),
+    ).toBe(false);
+    mockReadAppSecretMeta.mockResolvedValue({
+      description: null,
+      updatedAt: 200,
+      last4: "••••vate",
+    });
+    expect(
+      await hasCompletedAutomaticBuilderSignup("a@b.com", "clips:attempt", 150),
+    ).toBe(false);
+  });
+
   it("writes at user scope without options (legacy callers)", async () => {
     const target = await writeBuilderCredentials("a@b.com", {
       privateKey: "bpk-test-private",
@@ -474,9 +641,11 @@ describe("Builder credential auth failure markers", () => {
     expect(key).not.toContain("bpk-secret");
     expect(key).not.toContain("pub-secret");
     expect(value).toMatchObject({
-      message: "Invalid key",
+      message:
+        "Builder authentication failed. Sign in to Builder.io again in Settings (free tier available).",
+      provider: "builder",
       status: 401,
-      code: "unauthorized",
+      code: "builder_auth_error",
       ownerEmail: null,
       orgId: null,
     });
@@ -498,9 +667,11 @@ describe("Builder credential auth failure markers", () => {
 
     expect(failure).toMatchObject({
       fingerprint: builderCredentialFingerprint("bpk-secret", "pub-secret"),
-      message: "Invalid key",
+      message:
+        "Builder authentication failed. Sign in to Builder.io again in Settings (free tier available).",
+      provider: "builder",
       status: 401,
-      code: "unauthorized",
+      code: "builder_auth_error",
       at,
     });
     expect(mockGetSetting).toHaveBeenCalledWith(
@@ -626,7 +797,9 @@ describe("provider credential auth failure markers", () => {
     expect(key).not.toContain("sk-example-invalid");
     expect(value).toMatchObject({
       key: "OPENAI_API_KEY",
-      message: "401 status code (no body)",
+      message:
+        "The model provider rejected the saved API key. Update it in Settings.",
+      provider: "openai",
       status: 401,
       code: "http_401",
       ownerEmail: null,
@@ -657,7 +830,9 @@ describe("provider credential auth failure markers", () => {
     expect(failure).toMatchObject({
       fingerprint,
       key: "OPENAI_API_KEY",
-      message: "Invalid key",
+      message:
+        "The model provider rejected the saved API key. Update it in Settings.",
+      provider: "openai",
       status: 401,
       code: "http_401",
       at,
@@ -931,6 +1106,52 @@ describe("resolveBuilderCredential", () => {
     expect(canUseDeployCredentialFallbackForRequest()).toBe(false);
     expect(canUseDeployCredentialFallbackForRequest("ANTHROPIC_API_KEY")).toBe(
       true,
+    );
+  });
+
+  it("ignores provider keys and endpoints that Netlify AI Gateway injected", async () => {
+    process.env.NODE_ENV = "production";
+    process.env.NETLIFY = "true";
+    process.env.NETLIFY_AI_GATEWAY_KEY = "gateway-token";
+    process.env.NETLIFY_AI_GATEWAY_URL = "https://gw.example.test/ai";
+    process.env.ANTHROPIC_API_KEY = "gateway-token";
+    process.env.OPENAI_API_KEY = "gateway-token";
+    process.env.ANTHROPIC_BASE_URL = "https://app.netlify.app/.netlify/ai";
+    process.env.OPENAI_BASE_URL = "https://gw.example.test/ai/openai/v1";
+    mockIsLocalDatabase.mockReturnValue(false);
+    mockGetRequestUserEmail.mockReturnValue("a@b.com");
+    mockGetRequestOrgId.mockReturnValue("builder_io");
+    mockReadAppSecret.mockResolvedValue(null);
+
+    for (const key of [
+      "ANTHROPIC_API_KEY",
+      "OPENAI_API_KEY",
+      "ANTHROPIC_BASE_URL",
+      "OPENAI_BASE_URL",
+    ]) {
+      expect(canUseDeployCredentialFallbackForRequest(key)).toBe(false);
+      expect(readDeployCredentialEnv(key)).toBeUndefined();
+      expect(await resolveSecret(key)).toBeNull();
+    }
+  });
+
+  it("keeps a deployer's own provider key on Netlify when the gateway is also present", async () => {
+    process.env.NODE_ENV = "production";
+    process.env.NETLIFY = "true";
+    process.env.NETLIFY_AI_GATEWAY_KEY = "gateway-token";
+    process.env.NETLIFY_AI_GATEWAY_URL = "https://gw.example.test/ai";
+    process.env.ANTHROPIC_API_KEY = "owner-anthropic-key";
+    process.env.OPENAI_BASE_URL = "https://llm.internal.example.test/v1";
+    mockIsLocalDatabase.mockReturnValue(false);
+    mockGetRequestUserEmail.mockReturnValue("a@b.com");
+    mockGetRequestOrgId.mockReturnValue("builder_io");
+    mockReadAppSecret.mockResolvedValue(null);
+
+    expect(await resolveSecret("ANTHROPIC_API_KEY")).toBe(
+      "owner-anthropic-key",
+    );
+    expect(await resolveSecret("OPENAI_BASE_URL")).toBe(
+      "https://llm.internal.example.test/v1",
     );
   });
 
@@ -1314,6 +1535,39 @@ describe("resolveBuilderCredential", () => {
 
     await expect(resolveHasCompleteBuilderConnection()).resolves.toBe(true);
   });
+
+  it("reports an OAuth-only Builder connection as complete", async () => {
+    mockGetRequestUserEmail.mockReturnValue("member@b.com");
+    mockGetRequestOrgId.mockReturnValue("builder_io");
+    mockReadAppSecret.mockResolvedValue(null);
+    mockHasBuilderOAuthSession.mockResolvedValue(true);
+    mockGetBuilderOAuthSession.mockResolvedValue({
+      accessToken: "oauth-access-token",
+      scopes: ["builder:ai:invoke"],
+      scope: "user",
+    });
+
+    await expect(resolveHasCompleteBuilderConnection()).resolves.toBe(true);
+    expect(mockGetBuilderOAuthSession).toHaveBeenCalledWith(
+      "member@b.com",
+      "builder_io",
+      "builder:ai:invoke",
+    );
+  });
+
+  it("does not report an unusable OAuth grant as a complete Builder connection", async () => {
+    mockGetRequestUserEmail.mockReturnValue("member@b.com");
+    mockGetRequestOrgId.mockReturnValue("builder_io");
+    mockReadAppSecret.mockImplementation(async ({ key }) =>
+      key === "BUILDER_PRIVATE_KEY" || key === "BUILDER_PUBLIC_KEY"
+        ? { value: `user-${key}`, last4: "-key", updatedAt: 1 }
+        : null,
+    );
+    mockHasBuilderOAuthSession.mockResolvedValue(true);
+    mockGetBuilderOAuthSession.mockResolvedValue(null);
+
+    await expect(resolveHasCompleteBuilderConnection()).resolves.toBe(false);
+  });
 });
 
 describe("Builder org fallback (transient org-context dropout)", () => {
@@ -1378,6 +1632,23 @@ describe("Builder org fallback (transient org-context dropout)", () => {
 });
 
 describe("resolveBuilderCredentialsDetailed", () => {
+  it("does not expose an env pair when saved credential lookup fails", async () => {
+    process.env.BUILDER_PRIVATE_KEY = "deploy-key";
+    process.env.BUILDER_PUBLIC_KEY = "deploy-space";
+    mockGetRequestUserEmail.mockReturnValue("a@b.com");
+    mockGetRequestOrgId.mockReturnValue("builder_io");
+    const error = new Error("connection terminated unexpectedly");
+    mockReadAppSecrets.mockRejectedValue(error);
+
+    await expect(resolveBuilderCredentialsDetailed()).resolves.toMatchObject({
+      privateKey: null,
+      publicKey: null,
+      source: null,
+      lookupFailed: true,
+      cause: error,
+    });
+  });
+
   it("sets lookupFailed=true when the secrets store read throws a db error", async () => {
     mockGetRequestUserEmail.mockReturnValue("a@b.com");
     mockGetRequestOrgId.mockReturnValue(undefined);
@@ -1389,6 +1660,105 @@ describe("resolveBuilderCredentialsDetailed", () => {
     expect(result.lookupFailed).toBe(true);
     expect(result.privateKey).toBeNull();
     expect(result.source).toBeNull();
+  });
+
+  it("preserves an undecryptable required pair as a failed Builder lookup", async () => {
+    mockGetRequestUserEmail.mockReturnValue("a@b.com");
+    mockGetRequestOrgId.mockReturnValue("builder_io");
+    const error = new AppSecretDecryptionError();
+    mockReadAppSecrets.mockRejectedValue(error);
+
+    const result = await resolveBuilderCredentialsDetailed();
+
+    expect(result).toMatchObject({
+      lookupFailed: true,
+      privateKey: null,
+      publicKey: null,
+      source: null,
+    });
+    expect(result.cause).toBe(error);
+    expect(mockReadAppSecrets).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps a usable Builder pair when optional metadata is unreadable", async () => {
+    mockGetRequestUserEmail.mockReturnValue("member@b.com");
+    mockGetRequestOrgId.mockReturnValue("builder_io");
+    mockReadAppSecrets.mockImplementation(
+      async ({ keys, scope, scopeId }: any) => {
+        if (keys.length > 2) {
+          throw new AppSecretDecryptionError({ scope, scopeId });
+        }
+        if (keys.length === 2) {
+          return scope === "org" && scopeId === "builder_io"
+            ? new Map([
+                ["BUILDER_PRIVATE_KEY", { value: "org-private-key" }],
+                ["BUILDER_PUBLIC_KEY", { value: "org-public-key" }],
+              ])
+            : new Map();
+        }
+        if (
+          scope === "org" &&
+          scopeId === "builder_io" &&
+          keys[0] === "BUILDER_USER_ID"
+        ) {
+          throw new AppSecretDecryptionError({ scope, scopeId });
+        }
+        return new Map();
+      },
+    );
+
+    const result = await resolveBuilderCredentialsDetailed();
+
+    expect(result).toMatchObject({
+      source: "org",
+      privateKey: "org-private-key",
+      publicKey: "org-public-key",
+      userId: null,
+      lookupFailed: false,
+      optionalMetadataLookupFailure: "unreadable",
+    });
+
+    await expect(resolveBuilderCredentials()).resolves.toMatchObject({
+      privateKey: "org-private-key",
+      optionalMetadataLookupFailure: "unreadable",
+    });
+  });
+
+  it("preserves transient optional metadata read failures", async () => {
+    mockGetRequestUserEmail.mockReturnValue("member@b.com");
+    mockGetRequestOrgId.mockReturnValue("builder_io");
+    const transient = new Error("temporary metadata store failure");
+    mockReadAppSecrets.mockImplementation(
+      async ({ keys, scope, scopeId }: any) => {
+        if (keys.length > 2) {
+          throw new AppSecretDecryptionError({ scope, scopeId });
+        }
+        if (keys.length === 2) {
+          return scope === "org" && scopeId === "builder_io"
+            ? new Map([
+                ["BUILDER_PRIVATE_KEY", { value: "org-private-key" }],
+                ["BUILDER_PUBLIC_KEY", { value: "org-public-key" }],
+              ])
+            : new Map();
+        }
+        if (
+          scope === "org" &&
+          scopeId === "builder_io" &&
+          keys[0] === "BUILDER_USER_ID"
+        ) {
+          throw transient;
+        }
+        return new Map();
+      },
+    );
+
+    const result = await resolveBuilderCredentialsDetailed();
+
+    expect(result).toMatchObject({ lookupFailed: true, source: null });
+    expect(result.cause).toBe(transient);
+    await expect(resolveBuilderCredentials()).resolves.toMatchObject({
+      lookupFailed: true,
+    });
   });
 
   it("sets lookupFailed=false when the row is simply absent", async () => {
@@ -1830,11 +2200,17 @@ describe("resolveSecret (generic)", () => {
     await expect(resolveSecret("HUBSPOT_MCP_CLIENT_SECRET")).resolves.toBe(
       "granted-secret",
     );
-    expect(mockGetDbExec().execute).toHaveBeenCalledWith(
-      expect.objectContaining({
-        args: ["dispatch-vault", "factory", "HUBSPOT_MCP_CLIENT_SECRET"],
-      }),
-    );
+    const [query] = vi.mocked(mockGetDbExec().execute).mock.calls[0] as [
+      { sql: string; args: string[] },
+    ];
+    expect(query.args).toEqual([
+      "dispatch-vault",
+      "factory",
+      "HUBSPOT_MCP_CLIENT_SECRET",
+    ]);
+    // The grant names its key itself, so no other table is read for it.
+    expect(query.sql).toMatch(/credential_key = \?/);
+    expect(query.sql).not.toMatch(/JOIN/i);
   });
 
   it("recovers the org-scoped row when request org context is transiently missing", async () => {
@@ -1985,6 +2361,31 @@ describe("resolveSecret (generic)", () => {
     });
   });
 
+  it("uses app-provided meeting-recorder OAuth client env in a signed-in production shared-database request", async () => {
+    process.env.NODE_ENV = "production";
+    process.env.ZOOM_CLIENT_ID = "recorder-deploy-client-id";
+    process.env.ZOOM_CLIENT_SECRET = "recorder-deploy-secret";
+    mockIsLocalDatabase.mockReturnValue(false);
+    mockGetRequestUserEmail.mockReturnValue("a@b.com");
+    mockReadAppSecret.mockResolvedValue(null);
+
+    // The connect flow asks for these two through resolveSecret; without them in
+    // the app-provided deploy list a hosted workspace answers "not configured"
+    // even though the pair is set on the deployment.
+    expect(await resolveSecret("ZOOM_CLIENT_ID")).toBe(
+      "recorder-deploy-client-id",
+    );
+    expect(await resolveSecret("ZOOM_CLIENT_SECRET")).toBe(
+      "recorder-deploy-secret",
+    );
+    expect(canUseDeployCredentialFallbackForRequest("ZOOM_CLIENT_ID")).toBe(
+      true,
+    );
+    expect(canUseDeployCredentialFallbackForRequest("ZOOM_CLIENT_SECRET")).toBe(
+      true,
+    );
+  });
+
   it("uses app-provided Notion OAuth client env in a signed-in production shared-database request", async () => {
     process.env.NODE_ENV = "production";
     process.env.NOTION_CLIENT_ID = "notion-deploy-client-id";
@@ -2005,6 +2406,26 @@ describe("resolveSecret (generic)", () => {
     expect(
       canUseDeployCredentialFallbackForRequest("NOTION_CLIENT_SECRET"),
     ).toBe(true);
+  });
+
+  it("uses app-provided GitHub integration OAuth client env in a signed-in production shared-database request", async () => {
+    process.env.NODE_ENV = "production";
+    process.env.GITHUB_INTEGRATION_CLIENT_ID = "github-deploy-client-id";
+    process.env.GITHUB_INTEGRATION_CLIENT_SECRET = "github-deploy-secret";
+    process.env.GITHUB_CLIENT_ID = "github-sign-in-client-id";
+    process.env.GITHUB_CLIENT_SECRET = "github-sign-in-secret";
+    mockIsLocalDatabase.mockReturnValue(false);
+    mockGetRequestUserEmail.mockReturnValue("a@b.com");
+    mockReadAppSecret.mockResolvedValue(null);
+
+    expect(await resolveSecret("GITHUB_INTEGRATION_CLIENT_ID")).toBe(
+      "github-deploy-client-id",
+    );
+    expect(await resolveSecret("GITHUB_INTEGRATION_CLIENT_SECRET")).toBe(
+      "github-deploy-secret",
+    );
+    expect(await resolveSecret("GITHUB_CLIENT_ID")).toBeNull();
+    expect(await resolveSecret("GITHUB_CLIENT_SECRET")).toBeNull();
   });
 
   it("blocks deploy-level provider keys for signed-in hosted workspace users on a shared database", async () => {
@@ -2450,12 +2871,65 @@ describe("unreadable credential store is not 'not configured'", () => {
     }
   });
 
+  it("does not use a trusted env fallback when a saved secret cannot be decrypted", async () => {
+    process.env.OPENAI_API_KEY = "deploy-key";
+    mockGetRequestOrgId.mockReturnValue("org-1");
+    mockReadAppSecret.mockImplementation(
+      async ({ scope, scopeId }: { scope: string; scopeId: string }) => {
+        if (scope === "org" || (scope === "workspace" && scopeId === "org-1")) {
+          throw new AppSecretDecryptionError({
+            scope: scope as "org" | "workspace",
+            scopeId,
+          });
+        }
+        return null;
+      },
+    );
+
+    await expect(
+      resolveSecretDetailed("OPENAI_API_KEY"),
+    ).resolves.toMatchObject({
+      value: null,
+      lookupFailed: true,
+      cause: expect.any(AppSecretDecryptionError),
+    });
+    await expect(resolveSecret("OPENAI_API_KEY")).rejects.toBeInstanceOf(
+      CredentialStoreLookupError,
+    );
+  });
+
   it("throws instead of reporting Builder as not connected", async () => {
     mockReadAppSecret.mockRejectedValue(new Error("db query timed out"));
 
     await expect(
       resolveBuilderCredential("BUILDER_PRIVATE_KEY"),
     ).rejects.toBeInstanceOf(CredentialStoreUnavailableError);
+  });
+
+  it("reports an undecryptable saved secret as a permanent failure instead of missing", () => {
+    expect(() =>
+      assertCredentialStoreReadable({
+        lookupFailed: true,
+        cause: new AppSecretDecryptionError(),
+      }),
+    ).toThrow(CredentialStoreLookupError);
+  });
+
+  it.each([
+    new CredentialStoreUnavailableError(new Error("fake provider outage")),
+    new CredentialStoreLookupError(new Error("fake permanent lookup failure")),
+  ])("preserves an already classified credential failure: $name", (failure) => {
+    expect(() =>
+      assertCredentialStoreReadable({ lookupFailed: true, cause: failure }),
+    ).toThrow(failure);
+    try {
+      assertCredentialStoreReadable({ lookupFailed: true, cause: failure });
+    } catch (error) {
+      expect(error).toBe(failure);
+    }
+    expect(() =>
+      assertCredentialStoreReadable({ lookupFailed: false, cause: failure }),
+    ).not.toThrow();
   });
 
   it("does not report the retryable error as a missing-LLM-credential error", () => {
@@ -2974,7 +3448,7 @@ describe("Builder gateway credential lane", () => {
     );
   });
 
-  it("does not resolve the credits lane inside the dev-preview runtime", async () => {
+  it("does not resolve the credits lane inside a workspace runtime", async () => {
     hostedVisitor();
     process.env.AGENT_NATIVE_WORKSPACE = "1";
     process.env.BUILDER_GATEWAY_TOKEN = "btk-site-token";
@@ -2987,6 +3461,116 @@ describe("Builder gateway credential lane", () => {
       publicKey: null,
       lane: null,
     });
+  });
+
+  it("resolves the credits pair Fusion injects into the preview for a signed-in user", async () => {
+    hostedVisitor();
+    process.env.FUSION_ENVIRONMENT = "cloud-v2";
+    process.env.BUILDER_GATEWAY_TOKEN = "btk-preview-token";
+    process.env.BUILDER_GATEWAY_SPACE_ID = "space-abc";
+
+    expect(
+      canUseDeployCredentialFallbackForRequest("BUILDER_GATEWAY_TOKEN"),
+    ).toBe(true);
+    expect(
+      canUseDeployCredentialFallbackForRequest("BUILDER_PRIVATE_KEY"),
+    ).toBe(false);
+    await expect(
+      resolveBuilderGatewayCredentialsDetailed(),
+    ).resolves.toMatchObject({
+      privateKey: "btk-preview-token",
+      publicKey: "space-abc",
+      lane: "gateway-deploy",
+    });
+    await expect(resolveHasBuilderGatewayCredential()).resolves.toBe(true);
+    expect(isBuilderGatewayDeployConfigured()).toBe(false);
+  });
+
+  it("does not resolve a gateway token without its space id where the pair is allowed", async () => {
+    process.env.NODE_ENV = "development";
+    mockGetRequestUserEmail.mockReturnValue(undefined);
+    process.env.BUILDER_GATEWAY_TOKEN = "btk-site-token";
+
+    await expect(
+      resolveUsableBuilderGatewayDeployCredentials(),
+    ).resolves.toBeNull();
+  });
+});
+
+describe("Builder credits refusal reporting", () => {
+  const refusingRuntime = () => {
+    process.env.AGENT_NATIVE_WORKSPACE = "1";
+    mockGetRequestUserEmail.mockReturnValue("visitor@example.com");
+  };
+
+  beforeEach(() => {
+    resetBuilderCreditsRefusedWarningForTests();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("reports a deployed pair the runtime refuses when chat is not eligible", () => {
+    refusingRuntime();
+    process.env.BUILDER_GATEWAY_TOKEN = "btk-site-token";
+    process.env.BUILDER_GATEWAY_SPACE_ID = "space-abc";
+
+    expect(builderCreditsRefusalStatus(false)).toEqual({
+      builderCreditsRefused: true,
+    });
+    expect(builderCreditsRefusalStatus(true)).toEqual({});
+  });
+
+  it.each([
+    ["only the token", "btk-site-token", undefined],
+    ["only the space id", undefined, "space-abc"],
+    ["a blank token", "   ", "space-abc"],
+    ["a blank space id", "btk-site-token", "   "],
+  ])("reports nothing with %s deployed", (_label, token, spaceId) => {
+    refusingRuntime();
+    if (token !== undefined) process.env.BUILDER_GATEWAY_TOKEN = token;
+    if (spaceId !== undefined) process.env.BUILDER_GATEWAY_SPACE_ID = spaceId;
+
+    expect(builderCreditsRefusalStatus(false)).toEqual({});
+  });
+
+  it("reports nothing where the runtime allows the pair", () => {
+    process.env.FUSION_ENVIRONMENT = "cloud-v2";
+    process.env.BUILDER_GATEWAY_TOKEN = "btk-preview-token";
+    process.env.BUILDER_GATEWAY_SPACE_ID = "space-abc";
+
+    expect(builderCreditsRefusalStatus(false)).toEqual({});
+  });
+
+  it("warns once per process naming both keys when the runtime refuses the pair", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    refusingRuntime();
+    process.env.BUILDER_GATEWAY_TOKEN = "btk-site-token";
+    process.env.BUILDER_GATEWAY_SPACE_ID = "space-abc";
+
+    await expect(
+      resolveUsableBuilderGatewayDeployCredentials(),
+    ).resolves.toBeNull();
+    await expect(
+      resolveUsableBuilderGatewayDeployCredentials(),
+    ).resolves.toBeNull();
+
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringMatching(/BUILDER_GATEWAY_TOKEN.*BUILDER_GATEWAY_SPACE_ID/),
+    );
+  });
+
+  it("does not warn when no pair is deployed", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    refusingRuntime();
+
+    await expect(
+      resolveUsableBuilderGatewayDeployCredentials(),
+    ).resolves.toBeNull();
+
+    expect(warn).not.toHaveBeenCalled();
   });
 });
 
@@ -3117,6 +3701,47 @@ describe("resolveSecretDetailed source/scopeId reporting", () => {
   });
 });
 
+describe("a request that must not read user-scope secrets", () => {
+  it("answers from the workspace even when the caller saved their own copy", async () => {
+    mockGetRequestContext.mockReturnValue({ skipUserScopeSecrets: true });
+    mockGetRequestUserEmail.mockReturnValue("owner@b.com");
+    mockGetRequestOrgId.mockReturnValue("org-owner");
+    mockReadAppSecret.mockImplementation(async ({ scope, scopeId }) =>
+      scope === "user"
+        ? { value: "planted-secret", last4: "cret", updatedAt: 1 }
+        : scope === "org" && scopeId === "org-owner"
+          ? { value: "workspace-secret", last4: "cret", updatedAt: 1 }
+          : null,
+    );
+
+    await expect(
+      resolveSecretDetailed("SLACK_SIGNING_SECRET"),
+    ).resolves.toMatchObject({ value: "workspace-secret", source: "org" });
+    expect(
+      mockReadAppSecret.mock.calls.some((call) => call[0].scope === "user"),
+    ).toBe(false);
+  });
+  it("does not fall back to the caller's pre-org workspace copy", async () => {
+    mockGetRequestContext.mockReturnValue({ skipUserScopeSecrets: true });
+    mockGetRequestUserEmail.mockReturnValue("owner@b.com");
+    mockGetRequestOrgId.mockReturnValue("org-owner");
+    mockReadAppSecret.mockImplementation(async ({ scope, scopeId }) =>
+      scope === "workspace" && scopeId === "solo:owner@b.com"
+        ? { value: "solo-secret", last4: "cret", updatedAt: 1 }
+        : null,
+    );
+
+    const resolved = await resolveSecretDetailed("SLACK_SIGNING_SECRET");
+
+    expect(resolved.value).not.toBe("solo-secret");
+    expect(
+      mockReadAppSecret.mock.calls.some(
+        (call) => call[0].scopeId === "solo:owner@b.com",
+      ),
+    ).toBe(false);
+  });
+});
+
 describe("Restrict personal API keys", () => {
   const ORG = "org-restricted";
   const POLICY_SETTING = `o:${ORG}:restrict-personal-provider-keys`;
@@ -3189,6 +3814,55 @@ describe("Restrict personal API keys", () => {
         source: "user",
       });
     }
+  });
+
+  it("lets an owner or admin use the org secret when their personal row is unreadable", async () => {
+    const personalError = new AppSecretDecryptionError({
+      scope: "user",
+      scopeId: "member@b.com",
+    });
+    for (const role of ["owner", "admin"]) {
+      restrictOrg(role, false);
+      mockReadAppSecret.mockImplementation(async ({ scope }: any) => {
+        if (scope === "user") throw personalError;
+        return scope === "org"
+          ? { value: "test-anthropic-org", last4: "org", updatedAt: 1 }
+          : null;
+      });
+
+      await expect(
+        resolveSecretDetailed("ANTHROPIC_API_KEY"),
+      ).resolves.toMatchObject({
+        value: "test-anthropic-org",
+        source: "org",
+        lookupFailed: false,
+      });
+    }
+  });
+
+  it("surfaces a member's unreadable personal secret instead of using an org secret", async () => {
+    restrictOrg("member", false);
+    const personalError = new AppSecretDecryptionError({
+      scope: "user",
+      scopeId: "member@b.com",
+    });
+    mockReadAppSecret.mockImplementation(async ({ scope }: any) => {
+      if (scope === "user") throw personalError;
+      return scope === "org"
+        ? { value: "test-anthropic-org", last4: "org", updatedAt: 1 }
+        : null;
+    });
+
+    await expect(
+      resolveSecretDetailed("ANTHROPIC_API_KEY"),
+    ).resolves.toMatchObject({
+      value: null,
+      lookupFailed: true,
+      cause: personalError,
+    });
+    expect(mockReadAppSecret.mock.calls.map(([query]) => query.scope)).toEqual([
+      "user",
+    ]);
   });
 
   it("uses the member's personal key again once the restriction is off", async () => {
@@ -3289,6 +3963,165 @@ describe("Restrict personal API keys", () => {
     }
   });
 
+  it("uses an owner's or admin's org key when their personal row is unreadable", async () => {
+    for (const role of ["owner", "admin"]) {
+      restrictOrg(role, false);
+      mockReadAppSecret.mockImplementation(async ({ scope, scopeId }: any) => {
+        if (scope === "user") {
+          throw new AppSecretDecryptionError({ scope, scopeId });
+        }
+        return scope === "org"
+          ? { value: "org-secret", last4: "cret", updatedAt: 1 }
+          : null;
+      });
+
+      await expect(
+        resolveSecretDetailed("GOOGLE_CLIENT_SECRET"),
+      ).resolves.toMatchObject({
+        value: "org-secret",
+        lookupFailed: false,
+        source: "org",
+        scopeId: ORG,
+      });
+    }
+  });
+
+  it("uses an owner's or admin's org Builder pair when their personal pair is unreadable", async () => {
+    const personalError = new AppSecretDecryptionError({
+      scope: "user",
+      scopeId: "member@b.com",
+    });
+    for (const role of ["owner", "admin"]) {
+      restrictOrg(role, false);
+      mockReadAppSecret.mockImplementation(async ({ key, scope }: any) => {
+        if (
+          scope === "user" &&
+          (key === "BUILDER_PRIVATE_KEY" || key === "BUILDER_PUBLIC_KEY")
+        ) {
+          throw personalError;
+        }
+        if (
+          scope === "org" &&
+          (key === "BUILDER_PRIVATE_KEY" || key === "BUILDER_PUBLIC_KEY")
+        ) {
+          return { value: `org-${key}`, last4: "-key", updatedAt: 1 };
+        }
+        return null;
+      });
+
+      await expect(resolveBuilderCredentialsDetailed()).resolves.toMatchObject({
+        source: "org",
+        privateKey: "org-BUILDER_PRIVATE_KEY",
+        publicKey: "org-BUILDER_PUBLIC_KEY",
+        lookupFailed: false,
+      });
+      await expect(
+        resolveBuilderCredential("BUILDER_PRIVATE_KEY"),
+      ).resolves.toBe("org-BUILDER_PRIVATE_KEY");
+    }
+  });
+
+  it.each(["member", "owner", "admin"])(
+    "keeps an unreadable personal Builder key as a failure for %s without a usable higher-precedence key",
+    async (role) => {
+      restrictOrg(role, false);
+      process.env.BUILDER_PRIVATE_KEY = "bpk-example-deploy";
+      mockReadAppSecret.mockImplementation(
+        async ({ scope, scopeId }: { scope: string; scopeId: string }) => {
+          if (scope === "user")
+            throw new AppSecretDecryptionError({ scope, scopeId });
+          return role === "member" && scope === "org"
+            ? { value: "bpk-example-org", last4: "-org", updatedAt: 1 }
+            : null;
+        },
+      );
+
+      await expect(
+        resolveBuilderCredential("BUILDER_PRIVATE_KEY"),
+      ).rejects.toBeInstanceOf(CredentialStoreUnavailableError);
+      if (role === "member") {
+        expect(
+          mockReadAppSecret.mock.calls.some(([args]) => args.scope === "org"),
+        ).toBe(false);
+      }
+    },
+  );
+
+  it.each(["role", "org"])(
+    "does not hide an unreadable personal Builder key when the %s lookup also fails",
+    async (failureAt) => {
+      restrictOrg("admin", false);
+      process.env.BUILDER_PRIVATE_KEY = "bpk-example-deploy";
+      const laterFailure = new Error("permission denied");
+      if (failureAt === "role") {
+        mockGetDbExec.mockReturnValue({
+          execute: vi.fn(async () => {
+            throw laterFailure;
+          }),
+        });
+      }
+      mockReadAppSecret.mockImplementation(
+        async ({ scope, scopeId }: { scope: string; scopeId: string }) => {
+          if (scope === "user")
+            throw new AppSecretDecryptionError({ scope, scopeId });
+          throw laterFailure;
+        },
+      );
+
+      await expect(
+        resolveBuilderCredential("BUILDER_PRIVATE_KEY"),
+      ).rejects.toMatchObject({
+        name: "CredentialStoreUnavailableError",
+        cause: laterFailure,
+      });
+    },
+  );
+
+  it("checks an owner or admin org pair before falling back from an unreadable personal pair", async () => {
+    process.env.GOOGLE_CLIENT_ID = "deploy-client";
+    process.env.GOOGLE_CLIENT_SECRET = "deploy-secret";
+    for (const role of ["owner", "admin"]) {
+      restrictOrg(role, false);
+      mockReadAppSecret.mockImplementation(
+        async ({ key, scope, scopeId }: any) => {
+          if (scope === "user") {
+            throw new AppSecretDecryptionError({ scope, scopeId });
+          }
+          return scope === "org"
+            ? { value: `org-${key}`, last4: "-key", updatedAt: 1 }
+            : null;
+        },
+      );
+
+      await expect(
+        resolveSecretPair(["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"]),
+      ).resolves.toEqual(["org-GOOGLE_CLIENT_ID", "org-GOOGLE_CLIENT_SECRET"]);
+    }
+  });
+
+  it("does not replace an unreadable member pair with an org or deploy pair", async () => {
+    process.env.GOOGLE_CLIENT_ID = "deploy-client";
+    process.env.GOOGLE_CLIENT_SECRET = "deploy-secret";
+    restrictOrg("member", false);
+    mockReadAppSecret.mockImplementation(
+      async ({ key, scope, scopeId }: any) => {
+        if (scope === "user") {
+          throw new AppSecretDecryptionError({ scope, scopeId });
+        }
+        return scope === "org"
+          ? { value: `org-${key}`, last4: "-key", updatedAt: 1 }
+          : null;
+      },
+    );
+
+    await expect(
+      resolveSecretPair(["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"]),
+    ).rejects.toBeInstanceOf(CredentialStoreLookupError);
+    expect(
+      mockReadAppSecret.mock.calls.some(([args]) => args.scope === "org"),
+    ).toBe(false);
+  });
+
   it("fails an owner's lookup when their role can't be read, instead of running on their own key", async () => {
     mockGetSetting.mockResolvedValue(null);
     mockGetDbExec.mockReturnValue({
@@ -3347,5 +4180,303 @@ describe("Restrict personal API keys", () => {
         orgId: null,
       }),
     ).resolves.toBe("bpk-personal");
+  });
+});
+
+describe("host-managed Builder credentials", () => {
+  const owner = "b-0123@builder-identity.invalid";
+
+  beforeEach(() => {
+    mockGetRequestUserEmail.mockReturnValue(owner);
+    mockGetRequestOrgId.mockReturnValue(undefined);
+    mockReadAppSecret.mockResolvedValue(null);
+    mockReadAppSecrets.mockResolvedValue(new Map());
+  });
+
+  afterEach(() => {
+    registerDelegatedBuilderCredentials(null);
+    delete process.env.BUILDER_PRIVATE_KEY;
+    delete process.env.BUILDER_PUBLIC_KEY;
+    delete process.env.BUILDER_GATEWAY_TOKEN;
+    delete process.env.BUILDER_GATEWAY_SPACE_ID;
+  });
+
+  it("uses the credential the host's provider returns, even asynchronously", async () => {
+    registerDelegatedBuilderCredentials(async () => ({
+      token: "user-token",
+      spaceId: "user-space",
+    }));
+
+    await expect(resolveBuilderCredentialsDetailed()).resolves.toMatchObject({
+      privateKey: "user-token",
+      publicKey: "user-space",
+      source: "user",
+      lookupFailed: false,
+    });
+    await expect(resolveBuilderCredential("BUILDER_PRIVATE_KEY")).resolves.toBe(
+      "user-token",
+    );
+    await expect(resolveBuilderCredential("BUILDER_PUBLIC_KEY")).resolves.toBe(
+      "user-space",
+    );
+  });
+
+  it("falls through to ordinary credentials for a user the provider does not manage", async () => {
+    registerDelegatedBuilderCredentials(async () => null);
+    mockReadAppSecret.mockImplementation(async ({ key }: { key: string }) =>
+      key === "BUILDER_PRIVATE_KEY" ? { key, value: "stored-key" } : null,
+    );
+
+    await expect(resolveBuilderCredential("BUILDER_PRIVATE_KEY")).resolves.toBe(
+      "stored-key",
+    );
+  });
+
+  it("stops when a managed user has no credential, even with deployment credentials set", async () => {
+    process.env.BUILDER_PRIVATE_KEY = "deploy-key";
+    process.env.BUILDER_PUBLIC_KEY = "deploy-space";
+    registerDelegatedBuilderCredentials(async () => "none");
+    mockReadAppSecret.mockImplementation(async ({ key }: { key: string }) => ({
+      key,
+      value: `shared-${key}`,
+    }));
+    mockReadAppSecrets.mockResolvedValue(
+      new Map([
+        [
+          "BUILDER_PRIVATE_KEY",
+          { key: "BUILDER_PRIVATE_KEY", value: "shared-key" },
+        ],
+      ]),
+    );
+
+    await expect(
+      resolveBuilderCredential("BUILDER_PRIVATE_KEY"),
+    ).resolves.toBeNull();
+    await expect(resolveBuilderCredentialsDetailed()).resolves.toMatchObject({
+      privateKey: null,
+      publicKey: null,
+      source: null,
+      lookupFailed: false,
+    });
+    expect(mockReadAppSecret).not.toHaveBeenCalled();
+    expect(mockReadAppSecrets).not.toHaveBeenCalled();
+  });
+
+  it("keeps the shared gateway credential from standing in for a managed user", async () => {
+    mockGetRequestUserEmail.mockReturnValue(undefined);
+    process.env.BUILDER_GATEWAY_TOKEN = "btk-site-token";
+    process.env.BUILDER_GATEWAY_SPACE_ID = "space-abc";
+    mockGetRequestUserEmail.mockReturnValue(owner);
+
+    // An ordinary user, for contrast, is served by the deployment's gateway.
+    registerDelegatedBuilderCredentials(async () => null);
+    await expect(
+      resolveBuilderGatewayCredentialsDetailed(),
+    ).resolves.toMatchObject({ lane: "gateway-deploy" });
+
+    registerDelegatedBuilderCredentials(async () => "none");
+    await expect(
+      resolveBuilderGatewayCredentialsDetailed(),
+    ).resolves.toMatchObject({
+      privateKey: null,
+      publicKey: null,
+      lane: null,
+      hostManagedWithoutCredential: true,
+    });
+  });
+
+  it("does not let the deployment gateway credential stand in when the provider fails", async () => {
+    process.env.BUILDER_GATEWAY_TOKEN = "btk-site-token";
+    process.env.BUILDER_GATEWAY_SPACE_ID = "space-abc";
+    registerDelegatedBuilderCredentials(async () => {
+      throw new Error("stored credential unreadable");
+    });
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      await expect(
+        resolveBuilderGatewayCredentialsDetailed(),
+      ).rejects.toBeInstanceOf(CredentialStoreUnavailableError);
+    } finally {
+      error.mockRestore();
+    }
+  });
+
+  it("reports a provider outage as a failed lookup, not as a missing credential", async () => {
+    process.env.BUILDER_PRIVATE_KEY = "deploy-key";
+    process.env.BUILDER_PUBLIC_KEY = "deploy-space";
+    const outage = new Error("credential store down");
+    registerDelegatedBuilderCredentials(async () => {
+      throw outage;
+    });
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const failed = await resolveBuilderCredentialsDetailed();
+      expect(failed).toMatchObject({ privateKey: null, lookupFailed: true });
+      expect(failed.cause).toBeInstanceOf(CredentialStoreUnavailableError);
+      expect((failed.cause as Error).cause).toBe(outage);
+      await expect(
+        resolveBuilderCredential("BUILDER_PRIVATE_KEY"),
+      ).rejects.toBeInstanceOf(CredentialStoreUnavailableError);
+    } finally {
+      error.mockRestore();
+    }
+  });
+});
+
+describe("a personal run with a provider-key organization", () => {
+  const ORG = "org-key-holder";
+  const POLICY_SETTING = `o:${ORG}:restrict-personal-provider-keys`;
+
+  function storeRows(rows: Record<string, string>) {
+    mockReadAppSecret.mockImplementation(
+      async ({ key, scope, scopeId }: any) => {
+        const value = rows[`${scope}:${scopeId}:${key}`];
+        return value ? { value, last4: value.slice(-4), updatedAt: 1 } : null;
+      },
+    );
+  }
+
+  function memberRole(role: string, restricted = false) {
+    mockGetSetting.mockImplementation(async (key: string) =>
+      key === POLICY_SETTING ? { restricted } : null,
+    );
+    mockGetDbExec.mockReturnValue({
+      execute: vi.fn(async ({ sql }: { sql: string }) => ({
+        rows: sql.includes("org_members") ? [{ role }] : [],
+      })),
+    });
+  }
+
+  beforeEach(() => {
+    mockGetRequestUserEmail.mockReturnValue("member@b.com");
+    mockGetRequestContext.mockReturnValue({
+      orgScope: "personal",
+      providerKeyOrg: { orgId: ORG, userEmail: "member@b.com" },
+    });
+    memberRole("member");
+  });
+
+  it("reads the organization's key only after every personal row", async () => {
+    storeRows({ [`org:${ORG}:ANTHROPIC_API_KEY`]: "test-anthropic-org" });
+
+    await expect(
+      resolveSecretDetailed("ANTHROPIC_API_KEY"),
+    ).resolves.toMatchObject({
+      value: "test-anthropic-org",
+      source: "org",
+      scopeId: ORG,
+    });
+    expect(
+      mockReadAppSecret.mock.calls.map(([q]) => `${q.scope}:${q.scopeId}`),
+    ).toEqual([
+      "user:member@b.com",
+      "workspace:solo:member@b.com",
+      `org:${ORG}`,
+      `workspace:${ORG}`,
+    ]);
+  });
+
+  it("falls back to the organization's workspace row when it has no org row", async () => {
+    storeRows({ [`workspace:${ORG}:ANTHROPIC_API_KEY`]: "test-anthropic-ws" });
+
+    await expect(
+      resolveSecretDetailed("ANTHROPIC_API_KEY"),
+    ).resolves.toMatchObject({
+      value: "test-anthropic-ws",
+      source: "workspace",
+      scopeId: ORG,
+    });
+  });
+
+  it.each([
+    ["a member's own key", "member", "user:member@b.com"],
+    ["an admin's own key", "admin", "user:member@b.com"],
+    ["a pre-organization solo key", "member", "workspace:solo:member@b.com"],
+  ])("keeps %s ahead of the organization's", async (_name, role, row) => {
+    memberRole(role);
+    storeRows({
+      [`${row}:ANTHROPIC_API_KEY`]: "test-anthropic-personal",
+      [`org:${ORG}:ANTHROPIC_API_KEY`]: "test-anthropic-org",
+    });
+
+    await expect(
+      resolveSecretDetailed("ANTHROPIC_API_KEY"),
+    ).resolves.toMatchObject({ value: "test-anthropic-personal" });
+  });
+
+  it("skips a restricted member's personal rows for the organization's key", async () => {
+    memberRole("member", true);
+    storeRows({
+      "user:member@b.com:ANTHROPIC_API_KEY": "test-anthropic-personal",
+      "workspace:solo:member@b.com:ANTHROPIC_API_KEY": "test-anthropic-solo",
+      [`org:${ORG}:ANTHROPIC_API_KEY`]: "test-anthropic-org",
+    });
+
+    await expect(
+      resolveSecretDetailed("ANTHROPIC_API_KEY"),
+    ).resolves.toMatchObject({ value: "test-anthropic-org", source: "org" });
+    expect(
+      mockReadAppSecret.mock.calls.map(([q]) => `${q.scope}:${q.scopeId}`),
+    ).toEqual([`org:${ORG}`, `workspace:${ORG}`]);
+  });
+
+  it("finds nothing for a restricted member when the organization has no key", async () => {
+    memberRole("member", true);
+    storeRows({
+      "user:member@b.com:ANTHROPIC_API_KEY": "test-anthropic-personal",
+    });
+
+    await expect(
+      resolveSecretDetailed("ANTHROPIC_API_KEY"),
+    ).resolves.toMatchObject({ value: null, lookupFailed: false });
+  });
+
+  it("never lends the organization's Builder connection or other secrets", async () => {
+    storeRows({
+      [`org:${ORG}:BUILDER_PRIVATE_KEY`]: "bpk-org",
+      [`org:${ORG}:NOTION_TOKEN`]: "ntn-org",
+    });
+
+    await expect(
+      resolveSecretDetailed("BUILDER_PRIVATE_KEY"),
+    ).resolves.toMatchObject({ value: null });
+    await expect(resolveSecretDetailed("NOTION_TOKEN")).resolves.toMatchObject({
+      value: null,
+    });
+  });
+
+  it("takes no organization endpoint on its own, only beside the organization's key", async () => {
+    storeRows({
+      [`org:${ORG}:OPENAI_BASE_URL`]: "https://org.example.test/v1",
+    });
+
+    await expect(
+      resolveSecretDetailed("OPENAI_BASE_URL"),
+    ).resolves.toMatchObject({ value: null });
+    await expect(
+      resolveSecretDetailed("OPENAI_BASE_URL", {
+        endpointForCredential: { scope: "user", scopeId: "member@b.com" },
+      }),
+    ).resolves.toMatchObject({ value: null });
+    await expect(
+      resolveSecretDetailed("OPENAI_BASE_URL", {
+        endpointForCredential: { scope: "org", scopeId: ORG },
+      }),
+    ).resolves.toMatchObject({
+      value: "https://org.example.test/v1",
+      source: "org",
+      scopeId: ORG,
+    });
+  });
+
+  it("does nothing different when no provider-key organization was decided", async () => {
+    mockGetRequestContext.mockReturnValue({
+      orgScope: "personal",
+    });
+    storeRows({ [`org:${ORG}:ANTHROPIC_API_KEY`]: "test-anthropic-org" });
+
+    await expect(
+      resolveSecretDetailed("ANTHROPIC_API_KEY"),
+    ).resolves.toMatchObject({ value: null });
   });
 });

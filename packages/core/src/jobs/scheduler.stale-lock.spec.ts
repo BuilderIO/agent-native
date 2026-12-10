@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { ActiveRun, RunChunkControl } from "../agent/run-manager.js";
 import * as runStore from "../agent/run-store.js";
 import { getThread } from "../chat-threads/store.js";
 import {
@@ -12,6 +13,16 @@ import * as runHistory from "./run-history.js";
 import * as schedulerHealth from "./scheduler-health.js";
 import { recordAutomationSchedulerHealth } from "./scheduler-health.js";
 import { processRecurringJobs, runJobNow } from "./scheduler.js";
+
+function createRunChunkControl(signal: AbortSignal): RunChunkControl {
+  return {
+    turnSignal: signal,
+    chunkSignal: signal,
+    chunkBoundaryReason: () => null,
+    beginChunk: () => signal,
+    flushEvents: async () => {},
+  };
+}
 
 const resourceListAllOwnersMock = vi.hoisted(() => vi.fn());
 const resourcePutMock = vi.hoisted(() => vi.fn());
@@ -62,7 +73,7 @@ vi.mock("../chat-threads/store.js", () => ({
     threadData: "{}",
     messageCount: 0,
   })),
-  updateThreadData: vi.fn(async () => {}),
+  updateThreadData: vi.fn(async () => true),
   withThreadDataLock: async (_id: string, fn: () => Promise<unknown>) => fn(),
 }));
 
@@ -178,11 +189,12 @@ function interruptedScheduledJob(runCount = 1) {
     ]),
     vi
       .spyOn(runStore, "getCurrentTurnRunEventsForThread")
-      .mockImplementation(async (...args) =>
-        (await runStore.getCurrentTurnEventsForThread(...args)).map(
+      .mockImplementation(async (...args) => [
+        ...(await runStore.getCurrentTurnEventsForThread(...args)).map(
           (event, seq) => ({ runId: history.runId, seq, event }),
         ),
-      ),
+        ...startedRunJournal(),
+      ]),
     vi
       .spyOn(runStore, "tryClaimRunSlot")
       .mockImplementation(async (_threadId, _runId, _maxStaleMs, options) => {
@@ -204,7 +216,78 @@ const recoveryDeps = {
   model: "test-model",
 };
 
+function startedRunJournal() {
+  const startedRun = startRunMock.mock.results.at(-1)?.value as
+    | Pick<ActiveRun, "runId" | "events">
+    | undefined;
+  return (
+    startedRun?.events.map(({ event, seq }) => ({
+      runId: startedRun.runId,
+      seq,
+      event,
+    })) ?? []
+  );
+}
+
 describe("stale automation run-lock recovery across trigger types", () => {
+  it.each(["completed", "errored"])(
+    "pauses a recovered unknown write before a terminal error (%s)",
+    async (status) => {
+      const fixture = interruptedScheduledJob();
+      fixture.resource.content = fixture.resource.content.replace(
+        "enabled: true",
+        "enabled: true\ndeliveryDestination: test-destination",
+      );
+      vi.mocked(runStore.getRunById).mockResolvedValue({
+        id: "killed-worker",
+        status,
+        errorCode: "http_502",
+      } as never);
+      vi.mocked(runStore.getCurrentTurnEventsForThread).mockResolvedValue([
+        {
+          type: "tool_done",
+          tool: "record-report",
+          completedSideEffect: true,
+          result: "Recorded",
+        },
+        {
+          type: "tool_done",
+          tool: "send-test-email",
+          isError: true,
+          outcomeUnknown: true,
+          errorCode: "http_503",
+          result: "PRIVATE_PROVIDER_RESPONSE",
+        },
+        { type: "error", error: "Gateway failed", errorCode: "http_502" },
+      ]);
+      resourcePutMock.mockImplementation(async (_owner, _path, content) => {
+        fixture.resource.content = content;
+      });
+      const finish = vi
+        .spyOn(runHistory, "finishAutomationRun")
+        .mockResolvedValue();
+      try {
+        await processRecurringJobs(recoveryDeps);
+        const paused = parseJobResource(fixture.resource.content).meta;
+        expect(paused).toMatchObject({
+          enabled: false,
+          lastStatus: "paused",
+          pausedReason: "write_tool_outcome_unknown",
+          consecutiveFailures: 1,
+        });
+        expect(paused.lastError).not.toContain("PRIVATE_PROVIDER_RESPONSE");
+        expect(finish).toHaveBeenCalledOnce();
+        await processRecurringJobs(recoveryDeps);
+        expect(runAgentLoopMock).not.toHaveBeenCalled();
+        expect(startRunMock).not.toHaveBeenCalled();
+        expect(finish).toHaveBeenCalledOnce();
+      } finally {
+        finish.mockRestore();
+        fixture.restore();
+      }
+    },
+  );
+
   it("settles a disabled scheduled firing without starting its successor", async () => {
     const fixture = interruptedScheduledJob();
     fixture.resource.content = fixture.resource.content.replace(
@@ -237,6 +320,10 @@ describe("stale automation run-lock recovery across trigger types", () => {
   });
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.spyOn(runStore, "getCompletedAgentExecutionSteps").mockResolvedValue([]);
+    vi.spyOn(runStore, "retryRunThreadProjection").mockResolvedValue({
+      state: "already_projected",
+    });
     dbExecuteMock.mockResolvedValue({ rows: [{ "1": 1 }], rowsAffected: 1 });
     getDbExecMock.mockReturnValue({
       execute: dbExecuteMock,
@@ -287,6 +374,7 @@ describe("stale automation run-lock recovery across trigger types", () => {
         runFn: (
           send: (event: unknown) => void,
           signal: AbortSignal,
+          control: RunChunkControl,
         ) => Promise<void>,
         onComplete?: (run: { status: string }) => void | Promise<void>,
       ) => {
@@ -298,18 +386,25 @@ describe("stale automation run-lock recovery across trigger types", () => {
           abort,
           events: [] as { event: unknown; seq: number }[],
         };
-        void Promise.resolve().then(async () => {
+        const finalized = Promise.resolve().then(async () => {
           try {
-            await runFn((event) => {
-              activeRun.events.push({ event, seq: activeRun.events.length });
-            }, abort.signal);
+            await runFn(
+              (event) => {
+                activeRun.events.push({
+                  event,
+                  seq: activeRun.events.length,
+                });
+              },
+              abort.signal,
+              createRunChunkControl(abort.signal),
+            );
             activeRun.status = "completed";
           } catch {
             activeRun.status = "errored";
           }
           await onComplete?.(activeRun);
         });
-        return activeRun;
+        return { ...activeRun, finalized };
       },
     );
     recordUsageMock.mockResolvedValue(undefined);
@@ -464,6 +559,11 @@ describe("stale automation run-lock recovery across trigger types", () => {
     "settles an invalid %s firing reference once without replay or foreign history writes",
     async (problem) => {
       const fixture = interruptedScheduledJob();
+      const deps = { ...recoveryDeps, appId: "reports" };
+      fixture.resource.content = fixture.resource.content.replace(
+        "enabled: true",
+        `enabled: true\nappId: ${deps.appId}`,
+      );
       const referenced =
         problem === "missing"
           ? null
@@ -478,7 +578,7 @@ describe("stale automation run-lock recovery across trigger types", () => {
       );
       const finish = vi.spyOn(runHistory, "finishAutomationRun");
       try {
-        await processRecurringJobs(recoveryDeps);
+        await processRecurringJobs(deps);
         expect(resourcePutMock).toHaveBeenCalledOnce();
         const content = resourcePutMock.mock.calls[0]![2];
         const settled = parseJobResource(content).meta;
@@ -493,7 +593,7 @@ describe("stale automation run-lock recovery across trigger types", () => {
         expect(settled.lastError).not.toContain("No delivery was confirmed");
         expect(Date.parse(settled.nextRun!)).toBeGreaterThan(Date.now());
         fixture.resource.content = content;
-        await processRecurringJobs(recoveryDeps);
+        await processRecurringJobs(deps);
         expect(resourcePutMock).toHaveBeenCalledOnce();
         expect(runHistory.getAutomationRun).toHaveBeenCalledOnce();
         expect(finish).not.toHaveBeenCalled();
@@ -1381,6 +1481,33 @@ describe("stale automation run-lock recovery across trigger types", () => {
     },
   );
 
+  it.each(["Run manual work.", ""])(
+    "does not start a manual run under an unknown-write pause with instructions %j",
+    async (instructions) => {
+      const resource = {
+        id: "manual-resource",
+        owner: "owner@example.com",
+        path: "jobs/manual.md",
+        content: `---\nschedule: "*/2 * * * *"\nenabled: false\npausedReason: write_tool_outcome_unknown\nlastErrorCode: write_tool_outcome_unknown\nlastError: Check the earlier write.\n---\n${instructions}`,
+      };
+      resourceListAllOwnersMock.mockResolvedValue([resource]);
+      resourceGetByPathMock.mockImplementation(async () => ({ ...resource }));
+      resourcePutMock.mockImplementation(async (_owner, _path, content) => {
+        resource.content = content;
+      });
+      const content = resource.content;
+      expect(
+        await runJobNow(resource.owner, "manual", recoveryDeps),
+      ).toMatchObject({
+        status: "skipped",
+        error: expect.stringContaining("resume"),
+      });
+      expect(resource.content).toBe(content);
+      expect(resourcePutMock).not.toHaveBeenCalled();
+      expect(runAgentLoopMock).not.toHaveBeenCalled();
+    },
+  );
+
   it("persists manual firing policy before starting its worker", async () => {
     const resource = {
       id: "manual-resource",
@@ -1888,13 +2015,16 @@ describe("stale automation run-lock recovery across trigger types", () => {
       vi
         .spyOn(runStore, "getCurrentTurnEventsForThread")
         .mockResolvedValue(emailEvents),
-      vi.spyOn(runStore, "getCurrentTurnRunEventsForThread").mockResolvedValue(
-        emailEvents.map((event, seq) => ({
-          runId: "job-killed",
-          seq,
-          event,
-        })),
-      ),
+      vi
+        .spyOn(runStore, "getCurrentTurnRunEventsForThread")
+        .mockImplementation(async () => [
+          ...emailEvents.map((event, seq) => ({
+            runId: "job-killed",
+            seq,
+            event,
+          })),
+          ...startedRunJournal(),
+        ]),
       vi
         .spyOn(runStore, "tryClaimRunSlot")
         .mockResolvedValue({ claimed: true, activeRunId: null }),
@@ -2136,8 +2266,8 @@ describe("stale automation run-lock recovery across trigger types", () => {
   it("keeps a queued dispatch inside its claim lease and closes one past it", async () => {
     resourceListAllOwnersMock.mockResolvedValueOnce([staleHistoryJob()]);
     const finishes = routeHistoryDb([
-      // Started 20 minutes ago, so it lists as `interrupted`, but claimed a
-      // minute ago: the stored claim, not the derived status, must protect it.
+      // Claimed a minute ago: the stored claim, not the derived status, must
+      // protect it even though its queue age is past the liveness ceiling.
       historyRow("run-claimed-recently", Date.now() - 20 * 60 * 1000, {
         dispatchPending: true,
         claimedAt: Date.now() - 60_000,
@@ -2207,5 +2337,75 @@ describe("stale automation run-lock recovery across trigger types", () => {
     } as any);
 
     expect(finishes.map((finish) => finish.id)).toEqual(["run-stopped-2"]);
+  });
+
+  it("recovers a legacy shared automation's stale history under its run owner", async () => {
+    const list = vi
+      .spyOn(runHistory, "listAutomationRuns")
+      .mockResolvedValue([]);
+    try {
+      resourceListAllOwnersMock.mockResolvedValueOnce([
+        {
+          id: "resource-shared-event",
+          owner: "__shared__",
+          path: "jobs/shared-event.md",
+          content: [
+            "---",
+            'schedule: "*/5 * * * *"',
+            "enabled: true",
+            "createdBy: alice@example.com",
+            "lastStatus: running",
+            `lastRun: ${new Date(Date.now() - 11 * 60 * 1000).toISOString()}`,
+            "---",
+            "",
+            "Handle the order.",
+          ].join("\n"),
+        },
+      ]);
+
+      await processRecurringJobs(recoveryDeps);
+
+      expect(list).toHaveBeenLastCalledWith(
+        expect.objectContaining({ owners: ["alice@example.com"] }),
+      );
+    } finally {
+      list.mockRestore();
+    }
+  });
+
+  it("recovers an organization-bound shared automation's stale history under the organization", async () => {
+    const list = vi
+      .spyOn(runHistory, "listAutomationRuns")
+      .mockResolvedValue([]);
+    try {
+      resourceListAllOwnersMock.mockResolvedValueOnce([
+        {
+          id: "resource-org-event",
+          owner: "__shared__",
+          path: "jobs/org-event.md",
+          content: [
+            "---",
+            'schedule: "*/5 * * * *"',
+            "enabled: true",
+            "createdBy: alice@example.com",
+            "orgId: org-1",
+            "appId: mail",
+            "lastStatus: running",
+            `lastRun: ${new Date(Date.now() - 11 * 60 * 1000).toISOString()}`,
+            "---",
+            "",
+            "Handle the order.",
+          ].join("\n"),
+        },
+      ]);
+
+      await processRecurringJobs({ ...recoveryDeps, appId: "mail" });
+
+      expect(list).toHaveBeenLastCalledWith(
+        expect.objectContaining({ owners: ["__organization__:org-1"] }),
+      );
+    } finally {
+      list.mockRestore();
+    }
   });
 });

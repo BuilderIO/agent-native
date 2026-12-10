@@ -3,8 +3,14 @@ import { createHash } from "node:crypto";
 import type { H3Event } from "h3";
 import { createError, getHeader, readRawBody } from "h3";
 
+import { approvalKeyWithArguments } from "../../agent/approval-key.js";
 import type { EnvKeyConfig } from "../../server/create-server.js";
-import { resolveSecret } from "../../server/credential-provider.js";
+import {
+  assertCredentialStoreReadable,
+  isTrustedSelfHostedRuntime,
+  resolveSecret,
+  resolveSecretDetailed,
+} from "../../server/credential-provider.js";
 import { getRequestContext } from "../../server/request-context.js";
 import { getIntegrationRequestContext } from "../../server/request-context.js";
 import { createIntegrationControl } from "../controls-store.js";
@@ -14,7 +20,11 @@ import {
   listIntegrationInstallations,
   resolveIntegrationTokenBundle,
 } from "../installations-store.js";
-import { slackInstallationKey } from "../slack-oauth.js";
+import {
+  slackInstallationKey,
+  testSlackAuth,
+  type SlackAuthHealth,
+} from "../slack-oauth.js";
 import type {
   PlatformAdapter,
   IncomingMessage,
@@ -42,6 +52,16 @@ const SLACK_IDENTITY_NEGATIVE_CACHE_TTL_MS = 30 * 1_000;
 const SLACK_IDENTITY_CACHE_MAX_ENTRIES = 1_000;
 const SLACK_TOKEN_IDENTITY_CACHE_TTL_MS = 10 * 60 * 1_000;
 const SLACK_TOKEN_IDENTITY_NEGATIVE_CACHE_TTL_MS = 30 * 1_000;
+const SLACK_BOT_TOKEN_HEALTH_TIMEOUT_MS = 3_000;
+const SLACK_BOT_TOKEN_HEALTH_CACHE_TTL_MS = 5 * 60 * 1_000;
+const SLACK_BOT_TOKEN_HEALTH_RETRY_TTL_MS = 30 * 1_000;
+const SLACK_BOT_TOKEN_HEALTH_CACHE_MAX_ENTRIES = 100;
+const SLACK_REJECTED_BOT_TOKEN_ERRORS = new Set([
+  "invalid_auth",
+  "token_revoked",
+  "token_expired",
+  "account_inactive",
+]);
 const SLACK_DELIVERY_RECONCILIATION_PAGE_LIMIT = 200;
 const SLACK_DELIVERY_RECONCILIATION_MAX_PAGES = 3;
 const SLACK_DELIVERY_MARKER_PREFIX = "agent_native_terminal_";
@@ -55,6 +75,17 @@ type SlackTokenIdentity = {
 };
 
 const slackTokenIdentityCache = new Map<string, SlackTokenIdentity>();
+
+type SlackBotTokenHealth = Pick<
+  SlackAuthHealth,
+  "health" | "error" | "checkedAt"
+> & { expiresAt: number };
+
+const slackBotTokenHealthCache = new Map<string, SlackBotTokenHealth>();
+const slackBotTokenHealthChecks = new Map<
+  string,
+  Promise<SlackBotTokenHealth>
+>();
 
 interface SlackUserIdentity {
   email: string | null;
@@ -407,11 +438,31 @@ export function slackAdapter(
       const blocks = (message.platformContext as any)?.blocks as
         | unknown[]
         | undefined;
+      const responseImages = getSlackResponseImages(
+        (message.platformContext as any)?.imageUrls,
+      );
+      const { images, linkedImages } = await resolveOwnedSlackResponseImages(
+        responseImages.images,
+      );
+      const deliveryText = [
+        message.text,
+        ...responseImages.linkedImages.map((image) => `Image: ${image.url}`),
+        ...linkedImages.map((image) => `Image: ${image.url}`),
+      ]
+        .filter(Boolean)
+        .join("\n");
       const placeholderRef = opts?.placeholderRef;
 
-      const chunks = splitNonEmptyMessage(message.text, SLACK_MAX_LENGTH);
       const hasProvidedBlocks = Array.isArray(blocks) && blocks.length > 0;
-      const firstChunk = chunks[0] ?? (hasProvidedBlocks ? "Response" : "");
+      const hasImages = images.length > 0;
+      const chunks = splitNonEmptyMessage(deliveryText, SLACK_MAX_LENGTH);
+      const firstChunk =
+        chunks[0] ??
+        (hasProvidedBlocks
+          ? "Response"
+          : hasImages
+            ? images[0].alt || "Image"
+            : "");
       if (!firstChunk) {
         if (threadTs) {
           setSlackAssistantStatus(token, channelId, threadTs, "");
@@ -437,12 +488,35 @@ export function slackAdapter(
             )
           : new Map<number, string>();
 
+      const imageBlocks = images.map(({ url, alt }) => ({
+        type: "image",
+        image_url: url,
+        alt_text: alt || "Image",
+      }));
       const finalBlocks =
-        blocks ??
-        buildResponseBlocks(firstChunk, {
-          threadDeepLinkUrl: (message.platformContext as any)
-            ?.threadDeepLinkUrl,
-        });
+        hasProvidedBlocks && restChunks.length === 0
+          ? [...blocks, ...imageBlocks].slice(0, 50)
+          : hasProvidedBlocks
+            ? [
+                ...buildResponseBlocks(
+                  firstChunk,
+                  {
+                    threadDeepLinkUrl: (message.platformContext as any)
+                      ?.threadDeepLinkUrl,
+                  },
+                  imageBlocks,
+                ).filter((block: any) => block?.type === "section"),
+                ...blocks.filter((block: any) => block?.type !== "section"),
+                ...imageBlocks,
+              ].slice(0, 50)
+            : buildResponseBlocks(
+                restChunks.length > 0 ? firstChunk : deliveryText,
+                {
+                  threadDeepLinkUrl: (message.platformContext as any)
+                    ?.threadDeepLinkUrl,
+                },
+                imageBlocks,
+              );
 
       const baseBody: Record<string, unknown> = {
         channel: channelId,
@@ -669,16 +743,41 @@ export function slackAdapter(
       text: string,
       opts?: { threadDeepLinkUrl?: string },
     ): OutgoingMessage {
+      const imageUrls: Array<{ url: string; alt: string }> = [];
+      const textWithImageLinks = text.replace(
+        /!\[([^\]]*)\]\((https:\/\/[^\s)]+)\)/g,
+        (_markdownImage, alt, url) => {
+          const image = parseSlackResponseImage(url, alt);
+          if (image) {
+            imageUrls.push(image);
+            return "";
+          }
+          return slackImageLinkText(url, alt);
+        },
+      );
       return {
-        text: markdownToSlackMrkdwn(text),
-        platformContext: opts?.threadDeepLinkUrl
-          ? { threadDeepLinkUrl: opts.threadDeepLinkUrl }
-          : {},
+        text: markdownToSlackMrkdwn(textWithImageLinks),
+        platformContext: {
+          ...(opts?.threadDeepLinkUrl
+            ? { threadDeepLinkUrl: opts.threadDeepLinkUrl }
+            : {}),
+          ...(imageUrls.length > 0 ? { imageUrls } : {}),
+        },
       };
     },
 
     async getStatus(_baseUrl?: string): Promise<IntegrationStatus> {
-      const hasToken = !!(await resolveSecret("SLACK_BOT_TOKEN"));
+      const botTokenSecret = await resolveSecretDetailed("SLACK_BOT_TOKEN");
+      if (!botTokenSecret.value) assertCredentialStoreReadable(botTokenSecret);
+      const botToken = botTokenSecret.value;
+      const hasToken = !!botToken;
+      const botTokenHealth = botToken
+        ? await checkSlackBotToken(botToken)
+        : null;
+      const botTokenShared =
+        botTokenSecret.source === "env" && !isTrustedSelfHostedRuntime();
+      const sharedBotTokenRejected =
+        botTokenShared && botTokenHealth?.health === "revoked";
       const hasSecret = !!(await resolveSecret("SLACK_SIGNING_SECRET"));
       const ctx = getRequestContext();
       const managedInstallations = ctx?.userEmail
@@ -694,7 +793,9 @@ export function slackAdapter(
         (installation) => installation.status === "connected",
       );
       const configured =
-        hasSecret && (hasToken || connectedInstallations.length > 0);
+        hasSecret &&
+        ((hasToken && !sharedBotTokenRejected) ||
+          connectedInstallations.length > 0);
 
       return {
         platform: "slack",
@@ -704,6 +805,14 @@ export function slackAdapter(
         details: {
           hasToken,
           hasSecret,
+          ...(botTokenHealth
+            ? {
+                ...(botTokenShared ? { botTokenShared: true } : {}),
+                botTokenHealth: botTokenHealth.health,
+                botTokenError: botTokenHealth.error,
+                botTokenCheckedAt: botTokenHealth.checkedAt,
+              }
+            : {}),
           managedInstallationCount: connectedInstallations.length,
           managedInstallations: connectedInstallations.map((installation) => ({
             id: installation.id,
@@ -715,11 +824,63 @@ export function slackAdapter(
           })),
         },
         error: !configured
-          ? "Connect a Slack workspace with OAuth or save a bot token and signing secret"
-          : undefined,
+          ? sharedBotTokenRejected
+            ? `Slack rejected the bot token this server provides (${botTokenHealth.error}), so it can't be used here. Connect a Slack workspace with OAuth instead.`
+            : "Connect a Slack workspace with OAuth or save a bot token and signing secret"
+          : botTokenHealth?.health === "revoked" &&
+              connectedInstallations.length === 0
+            ? `Slack rejected the saved bot token (${botTokenHealth.error}). Reinstall the Slack app and save its new bot token as SLACK_BOT_TOKEN, or connect the workspace with Add to Slack.`
+            : undefined,
       };
     },
   };
+}
+
+function checkSlackBotToken(token: string): Promise<SlackBotTokenHealth> {
+  const cached = slackBotTokenHealthCache.get(token);
+  if (cached && cached.expiresAt > Date.now()) return Promise.resolve(cached);
+
+  let check = slackBotTokenHealthChecks.get(token);
+  if (!check) {
+    check = askSlackAboutBotToken(token).finally(() =>
+      slackBotTokenHealthChecks.delete(token),
+    );
+    slackBotTokenHealthChecks.set(token, check);
+  }
+  return check;
+}
+
+async function askSlackAboutBotToken(
+  token: string,
+): Promise<SlackBotTokenHealth> {
+  const result = await testSlackAuth(token, (input, init) =>
+    fetch(input, {
+      ...init,
+      redirect: "manual",
+      signal: AbortSignal.timeout(SLACK_BOT_TOKEN_HEALTH_TIMEOUT_MS),
+    }),
+  );
+  const rejected =
+    result.error !== null && SLACK_REJECTED_BOT_TOKEN_ERRORS.has(result.error);
+  const health: SlackBotTokenHealth = {
+    health: result.ok ? "healthy" : rejected ? "revoked" : "degraded",
+    error: rejected ? result.error : null,
+    checkedAt: result.checkedAt,
+    expiresAt:
+      Date.now() +
+      (result.ok || rejected
+        ? SLACK_BOT_TOKEN_HEALTH_CACHE_TTL_MS
+        : SLACK_BOT_TOKEN_HEALTH_RETRY_TTL_MS),
+  };
+  slackBotTokenHealthCache.delete(token);
+  if (
+    slackBotTokenHealthCache.size >= SLACK_BOT_TOKEN_HEALTH_CACHE_MAX_ENTRIES
+  ) {
+    const oldestKey = slackBotTokenHealthCache.keys().next().value;
+    if (oldestKey) slackBotTokenHealthCache.delete(oldestKey);
+  }
+  slackBotTokenHealthCache.set(token, health);
+  return health;
 }
 
 function parseAllowlistEnv(name: string): Set<string> | null {
@@ -1131,15 +1292,16 @@ function setSlackAssistantStatus(
 function buildResponseBlocks(
   text: string,
   opts: { threadDeepLinkUrl?: string },
+  imageBlocks: unknown[] = [],
 ): unknown[] {
-  const sectionChunks = splitMessage(
-    text || "_(no response)_",
-    SLACK_SECTION_TEXT_MAX_LENGTH,
-  );
+  const sectionChunks = text.trim()
+    ? splitMessage(text, SLACK_SECTION_TEXT_MAX_LENGTH)
+    : [];
   const blocks: any[] = sectionChunks.map((chunk) => ({
     type: "section",
     text: { type: "mrkdwn", text: chunk },
   }));
+  blocks.push(...imageBlocks);
   if (opts.threadDeepLinkUrl) {
     blocks.push({
       type: "actions",
@@ -1153,7 +1315,107 @@ function buildResponseBlocks(
       ],
     });
   }
-  return blocks;
+  return blocks.slice(0, 50);
+}
+
+function getSlackResponseImages(value: unknown): {
+  images: Array<{ url: string; alt: string }>;
+  linkedImages: Array<{ url: string; alt: string }>;
+} {
+  if (!Array.isArray(value)) return { images: [], linkedImages: [] };
+  const images: Array<{ url: string; alt: string }> = [];
+  const linkedImages: Array<{ url: string; alt: string }> = [];
+  for (const image of value) {
+    if (!image || typeof image !== "object") continue;
+    const { url, alt } = image as Record<string, unknown>;
+    if (typeof url !== "string") continue;
+    const normalizedUrl = normalizeSlackImageLinkUrl(url);
+    if (!normalizedUrl) continue;
+    const item = {
+      url: normalizedUrl,
+      alt: typeof alt === "string" ? alt.trim().slice(0, 2_000) : "",
+    };
+    if (parseSlackResponseImage(normalizedUrl, item.alt)) {
+      images.push(item);
+    } else {
+      linkedImages.push(item);
+    }
+  }
+  return { images, linkedImages };
+}
+
+function parseSlackResponseImage(
+  value: string,
+  alt: string,
+): { url: string; alt: string } | null {
+  if (value.length > 3_000 || !URL.canParse(value)) return null;
+  const url = new URL(value);
+  if (url.protocol !== "https:" || url.username || url.password) return null;
+  return { url: url.toString(), alt: alt.trim().slice(0, 2_000) };
+}
+
+function normalizeSlackImageLinkUrl(value: string): string | null {
+  if (!URL.canParse(value)) return null;
+  const url = new URL(value);
+  url.username = "";
+  url.password = "";
+  return url.toString();
+}
+
+function slackImageLinkText(value: string, alt: string): string {
+  const url = normalizeSlackImageLinkUrl(value);
+  return url ? `[${alt.trim().slice(0, 2_000) || "Image"}](${url})` : alt;
+}
+
+async function resolveOwnedSlackResponseImages(
+  images: Array<{ url: string; alt: string }>,
+): Promise<{
+  images: Array<{ url: string; alt: string }>;
+  linkedImages: Array<{ url: string; alt: string }>;
+}> {
+  if (images.length === 0) return { images: [], linkedImages: [] };
+
+  try {
+    const { findFileUploadProviderOwningUrl } =
+      await import("../../file-upload/registry.js");
+    const checks = await Promise.all(
+      images.map(async (image) => {
+        try {
+          return {
+            image,
+            owned: Boolean(await findFileUploadProviderOwningUrl(image.url)),
+          };
+        } catch (error) {
+          return {
+            image,
+            owned: false,
+            unverifiable: error instanceof Error ? error.name : "unknown",
+          };
+        }
+      }),
+    );
+    const unverifiableTypes = checks.flatMap((check) =>
+      "unverifiable" in check ? [check.unverifiable] : [],
+    );
+    if (unverifiableTypes.length > 0) {
+      console.warn(
+        "[slack] Could not verify ownership of response image URLs; keeping links instead.",
+        { count: unverifiableTypes.length, errorTypes: unverifiableTypes },
+      );
+    }
+    return {
+      images: checks.filter((check) => check.owned).map((check) => check.image),
+      linkedImages: checks
+        .filter((check) => !check.owned)
+        .map((check) => check.image),
+    };
+  } catch (error) {
+    console.warn(
+      "[slack] File upload ownership checks are unavailable; keeping response image links.",
+      { errorType: error instanceof Error ? error.name : "unknown" },
+    );
+    return { images: [], linkedImages: images };
+  }
 }
 
 async function postFresh(
@@ -1887,7 +2149,14 @@ async function startSlackRunProgress(
 
   const streamTs = started.ts;
   if (typeof streamTs !== "string") return null;
-  return createSlackRunProgress(token, incoming, channel, threadTs, streamTs);
+  return createSlackRunProgress(
+    token,
+    incoming,
+    channel,
+    threadTs,
+    streamTs,
+    false,
+  );
 }
 
 function isSlackStreamProgressRef(ref: PlatformRunProgressRef): boolean {
@@ -1904,7 +2173,32 @@ async function resumeSlackRunProgress(
   const channel = incoming.platformContext.channelId;
   const threadTs = incoming.platformContext.threadTs;
   if (typeof channel !== "string" || typeof threadTs !== "string") return null;
-  return createSlackRunProgress(token, incoming, channel, threadTs, streamTs);
+  return createSlackRunProgress(
+    token,
+    incoming,
+    channel,
+    threadTs,
+    streamTs,
+    true,
+  );
+}
+
+function slackCancelBlockId(streamTs: string): string {
+  return `agent-native-running-${streamTs}`;
+}
+
+function streamAnswerBlocks(
+  message: OutgoingMessage,
+  controlBlocks: unknown[],
+): unknown[] {
+  const provided = Array.isArray(message.platformContext.blocks)
+    ? message.platformContext.blocks
+    : [];
+  const answer =
+    provided.length > 0
+      ? provided
+      : buildResponseBlocks(message.text.trim() ? message.text : "Done.", {});
+  return [...answer.slice(0, 50 - controlBlocks.length), ...controlBlocks];
 }
 
 function createSlackRunProgress(
@@ -1913,6 +2207,7 @@ function createSlackRunProgress(
   channel: string,
   threadTs: string,
   streamTs: string,
+  resumed: boolean,
 ): PlatformRunProgress {
   const tasks = new Map<string, { title: string; status: string }>();
   const toolTaskIds = new Map<string, string>();
@@ -1927,6 +2222,8 @@ function createSlackRunProgress(
   let pendingTimer: ReturnType<typeof setTimeout> | null = null;
   let approvalControls: { approve: string; deny: string } | null = null;
   let cancelControl: string | null = null;
+  const cancelBlockId = slackCancelBlockId(streamTs);
+  let cancelButtonMayShow = resumed;
 
   const append = async (chunk: Record<string, unknown>) => {
     const now = Date.now();
@@ -1969,6 +2266,33 @@ function createSlackRunProgress(
   const taskId = (prefix: string, explicit?: string) =>
     `${prefix}:${explicit || ++sequence}`.slice(0, 240);
 
+  const clearCancelButton = async (signal?: AbortSignal) => {
+    if (!cancelButtonMayShow) return;
+    cancelButtonMayShow = false;
+    try {
+      await postSlackJson(
+        token,
+        "chat.appendStream",
+        {
+          channel,
+          ts: streamTs,
+          chunks: [
+            {
+              type: "blocks",
+              blocks: [{ type: "divider", block_id: cancelBlockId }],
+            },
+          ],
+        },
+        signal,
+      );
+    } catch (error) {
+      console.warn(
+        "[slack] chat.appendStream failed; the Cancel button may stay",
+        { errorCode: streamFailureCode(error) },
+      );
+    }
+  };
+
   return {
     ref: { kind: "slack-stream", streamTs },
     responseTargetRef: streamTs,
@@ -1997,12 +2321,13 @@ function createSlackRunProgress(
             runId: context.lineage.runId,
             incoming,
           });
+          cancelButtonMayShow = true;
           await append({
             type: "blocks",
             blocks: [
               {
                 type: "actions",
-                block_id: `agent-native-running-${Date.now()}`,
+                block_id: cancelBlockId,
                 elements: [
                   {
                     type: "button",
@@ -2033,7 +2358,11 @@ function createSlackRunProgress(
             channelId: channel,
             messageTs: streamTs,
             runId: context.lineage?.runId ?? null,
-            approvalKey: event.approvalKey,
+            // Approving echoes this key back with no approval record to
+            // check, so it carries the arguments it binds.
+            approvalKey: event.argumentsHash
+              ? approvalKeyWithArguments(event.approvalKey, event.argumentsHash)
+              : event.approvalKey,
             incoming,
           };
           const [approve, deny] = await Promise.all([
@@ -2134,15 +2463,13 @@ function createSlackRunProgress(
     },
     async complete(message, opts) {
       if (pendingTimer) clearTimeout(pendingTimer);
+      await clearCancelButton(opts?.signal);
       const finalChunks = [...tasks.entries()].map(([id, task]) => ({
         type: "task_update",
         id,
         title: task.title,
         status: task.status === "in_progress" ? "complete" : task.status,
       }));
-      const messageBlocks = Array.isArray(message.platformContext.blocks)
-        ? message.platformContext.blocks
-        : [];
       const controlBlocks = approvalControls
         ? [
             {
@@ -2167,7 +2494,7 @@ function createSlackRunProgress(
             },
           ]
         : [];
-      const terminalBlocks = [...messageBlocks, ...controlBlocks].slice(0, 50);
+      const terminalBlocks = streamAnswerBlocks(message, controlBlocks);
       const markedTerminalBlocks = opts?.idempotencyKey
         ? (withSlackDeliveryMarker(
             { text: message.text || "Done.", blocks: terminalBlocks },
@@ -2182,13 +2509,8 @@ function createSlackRunProgress(
           channel,
           ts: streamTs,
           session_status: "closed",
-          chunks: [
-            ...finalChunks,
-            { type: "markdown_text", text: message.text || "Done." },
-          ],
-          ...(markedTerminalBlocks.length
-            ? { blocks: markedTerminalBlocks }
-            : {}),
+          chunks: finalChunks,
+          blocks: markedTerminalBlocks,
         },
         opts?.signal,
       );
@@ -2197,6 +2519,7 @@ function createSlackRunProgress(
     },
     async fail(message, opts) {
       if (pendingTimer) clearTimeout(pendingTimer);
+      await clearCancelButton(opts?.signal);
       await postSlackJson(
         token,
         "chat.stopStream",

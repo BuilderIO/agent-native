@@ -1,5 +1,6 @@
 import {
   agentNativePath,
+  appApiPath,
   appBasePath,
 } from "@agent-native/core/client/api-path";
 import {
@@ -7,7 +8,11 @@ import {
   useActionQuery,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { reportWriteFailure } from "@agent-native/core/client/write-failure";
+import type { SavedRecord } from "@agent-native/core/save-conflict";
 import { FileStorageSetupPopover } from "@agent-native/toolkit/app/chat/FileStorageSetupPopover";
+import { useSaveConflictPrompt } from "@agent-native/toolkit/app/save-conflict";
+import { parseStoredChapters } from "@shared/stored-chapters";
 import {
   IconArrowLeft,
   IconCheck,
@@ -92,6 +97,7 @@ import {
   type EditsJson,
   type TrimRange,
 } from "@/lib/timestamp-mapping";
+import { saveNewestTrims, trimSaveFailureMessage } from "@/lib/trim-save";
 import { cn } from "@/lib/utils";
 import {
   extractFilmstripThumbnails,
@@ -295,10 +301,13 @@ function getWaveformMediaUrl({
 }): string | null {
   if (!videoUrl) return null;
   if (!shouldProxyWaveformUrl(videoUrl)) {
+    if (videoUrl === "/api" || videoUrl.startsWith("/api/")) {
+      return appApiPath(videoUrl);
+    }
     return videoUrl.startsWith("/") ? `${appBasePath()}${videoUrl}` : videoUrl;
   }
 
-  return `${appBasePath()}/api/video/${encodeURIComponent(recordingId)}`;
+  return appApiPath(`/api/video/${encodeURIComponent(recordingId)}`);
 }
 
 export function EditorLayout({
@@ -379,14 +388,13 @@ export function EditorLayout({
     () => parseEdits(recording?.editsJson),
     [recording?.editsJson],
   );
-  const chapters: Array<{ startMs: number; title: string }> = useMemo(() => {
-    if (Array.isArray(playerData?.chapters)) return playerData.chapters;
-    try {
-      return recording?.chaptersJson ? JSON.parse(recording.chaptersJson) : [];
-    } catch {
-      return [];
-    }
-  }, [playerData?.chapters, recording?.chaptersJson]);
+  const chapters: Array<{ startMs: number; title: string }> = useMemo(
+    () =>
+      Array.isArray(playerData?.chapters)
+        ? playerData.chapters
+        : parseStoredChapters(recording?.chaptersJson),
+    [playerData?.chapters, recording?.chaptersJson],
+  );
 
   const savedEdits: EditsJson = useMemo(() => {
     const next = pendingTrims ? { ...edits, trims: pendingTrims } : edits;
@@ -423,7 +431,10 @@ export function EditorLayout({
     () => buildTimelinePieces(durationMs, shownEdits),
     [durationMs, shownEdits],
   );
-  const selectedClip = useMemo(() => {
+  const selectedRange = useMemo(() => {
+    if (selection?.kind === "range") {
+      return { startMs: selection.startMs, endMs: selection.endMs };
+    }
     if (selection?.kind !== "clip") return null;
     const piece = pieces.find(
       (p) =>
@@ -451,7 +462,9 @@ export function EditorLayout({
     return [];
   }, [playerData?.transcript?.segments]);
 
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoElement, setVideoElement] = useState<HTMLVideoElement | null>(
+    null,
+  );
   const [playing, setPlaying] = useState(false);
   const [playheadMs, setPlayheadMs] = useState(0);
   const [playbackSpeed, setPlaybackSpeed] = useState(() =>
@@ -477,6 +490,9 @@ export function EditorLayout({
     viewportX: number;
   } | null>(null);
 
+  // The container only mounts once the loading skeleton is gone.
+  const editorReady = !playerDataQuery.isLoading && resumeState !== "waiting";
+
   useEffect(() => {
     if (!containerRef.current) return;
     const el = containerRef.current;
@@ -487,7 +503,7 @@ export function EditorLayout({
     ro.observe(el);
     setViewportWidth(Math.max(1, Math.floor(contentWidthOf(el))));
     return () => ro.disconnect();
-  }, [activeSurface]);
+  }, [activeSurface, editorReady]);
 
   const totalWidth = useMemo(
     () => getTimelineTotalWidth(viewportWidth, zoom),
@@ -525,8 +541,8 @@ export function EditorLayout({
     ) => {
       const nextTotalWidth = getTimelineTotalWidth(viewportWidth, nextZoom);
       const maxScrollLeft = Math.max(0, nextTotalWidth - viewportWidth);
-      const anchorMs = selectedClip
-        ? (selectedClip.startMs + selectedClip.endMs) / 2
+      const anchorMs = selectedRange
+        ? (selectedRange.startMs + selectedRange.endMs) / 2
         : playheadMs;
       const fallbackAnchorRatio =
         durationMs > 0
@@ -543,7 +559,7 @@ export function EditorLayout({
       const anchorX = anchorRatio * nextTotalWidth;
       return Math.max(0, Math.min(maxScrollLeft, anchorX - viewportX));
     },
-    [durationMs, playheadMs, selectedClip, viewportWidth],
+    [durationMs, playheadMs, selectedRange, viewportWidth],
   );
 
   const setAnchoredZoom = useCallback(
@@ -653,47 +669,41 @@ export function EditorLayout({
       el.removeEventListener("gesturechange", handleGestureChange);
       el.removeEventListener("gestureend", handleGestureEnd);
     };
-  }, [scrollLeft, setAnchoredZoom, viewportWidth, zoom]);
+  }, [editorReady, scrollLeft, setAnchoredZoom, viewportWidth, zoom]);
 
   useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
+    const v = videoElement;
+    if (!v) {
+      if (playing) setPlaying(false);
+      return;
+    }
     if (playing) {
       v.play().catch(() => setPlaying(false));
     } else {
       v.pause();
     }
-  }, [playing]);
+  }, [playing, videoElement]);
 
   useEffect(() => {
     if (!recording?.id) return;
-    const next = readPlaybackSpeedPreference(defaultPreviewSpeed);
-    setPlaybackSpeed(next);
-    if (videoRef.current) {
-      videoRef.current.defaultPlaybackRate = next;
-      videoRef.current.playbackRate = next;
-    }
+    setPlaybackSpeed(readPlaybackSpeedPreference(defaultPreviewSpeed));
   }, [defaultPreviewSpeed, recording?.id]);
 
   useEffect(() => {
-    const v = videoRef.current;
+    const v = videoElement;
     if (!v) return;
     v.defaultPlaybackRate = playbackSpeed;
     v.playbackRate = playbackSpeed;
-  }, [playbackSpeed, videoUrl]);
+  }, [playbackSpeed, videoElement, editorVideoUrl]);
 
   const handlePlaybackSpeedChange = useCallback((rate: number) => {
     const next = parsePlaybackSpeed(rate) ?? 1.2;
     setPlaybackSpeed(next);
     savePlaybackSpeedPreference(next);
-    if (videoRef.current) {
-      videoRef.current.defaultPlaybackRate = next;
-      videoRef.current.playbackRate = next;
-    }
   }, []);
 
   useEffect(() => {
-    const v = videoRef.current;
+    const v = videoElement;
     if (!v) return;
     const onTime = () => {
       const rawMs = v.currentTime * 1000;
@@ -703,7 +713,7 @@ export function EditorLayout({
     };
     v.addEventListener("timeupdate", onTime);
     return () => v.removeEventListener("timeupdate", onTime);
-  }, [durationMs, excludedRanges, videoUrl]);
+  }, [durationMs, excludedRanges, videoElement]);
 
   useEffect(() => {
     void writeAppStateClient("editor-draft", {
@@ -829,6 +839,31 @@ export function EditorLayout({
   ]);
 
   const setTrims = useActionMutation("set-recording-trims");
+  const savedTrimsRef = useRef<SavedRecord<TrimRange[]>>({
+    value: [],
+    revision: null,
+  });
+  // A refetch that lands mid-save is skipped here, so saveStatus brings the
+  // sync back once the last save finishes.
+  useEffect(() => {
+    if (!recording || editSaveLedgerRef.current.pending > 0) return;
+    savedTrimsRef.current = {
+      value: edits.trims,
+      revision: recording.trimsRevision ?? null,
+    };
+  }, [edits.trims, recording, saveStatus]);
+  const localTrimsRef = useRef<TrimRange[] | null>(null);
+  const commitEditsRef = useRef<
+    (next: EditsJson, options?: { record?: boolean }) => Promise<boolean>
+  >(async () => false);
+  const trimConflict = useSaveConflictPrompt<TrimRange[]>({
+    record: "clip_trims",
+    onRestore: (restoreOnto) =>
+      void commitEditsRef.current({
+        ...edits,
+        trims: restoreOnto(edits.trims),
+      }),
+  });
   const beginEditSave = useCallback((kind: EditSaveKind) => {
     const generation = beginEditorSave(editSaveLedgerRef.current, kind);
     setSaveStatus("saving");
@@ -873,18 +908,36 @@ export function EditorLayout({
       const historyEntry = record ? snapshotOf(savedEdits) : null;
       if (historyEntry) pushHistory(historyEntry);
       setPendingTrims(next.trims);
+      localTrimsRef.current = next.trims;
       const saveGeneration = beginEditSave("trims");
       let succeeded = false;
       try {
         await enqueueRecordingEditorSave(recordingId, "trims", async () => {
-          await setTrims.mutateAsync({ recordingId, trims: next.trims });
+          await saveNewestTrims({
+            saved: savedTrimsRef,
+            local: localTrimsRef,
+            resolveOverlap: trimConflict.resolveOverlap,
+            save: async ({ value, revision }) => {
+              const saved = await setTrims.mutateAsync({
+                recordingId,
+                trims: value,
+                expectedRevision: revision ?? undefined,
+              });
+              return { value: saved.editsJson.trims, revision: saved.revision };
+            },
+          });
+          setPendingTrims(localTrimsRef.current);
           await playerDataQuery.refetch();
         });
         succeeded = true;
         return true;
       } catch (err: any) {
         if (historyEntry) discardHistory(historyEntry);
-        toast.error(err?.message ?? t("editorLayout.editFailed"));
+        const message = trimSaveFailureMessage(
+          err,
+          t("editorLayout.editFailed"),
+        );
+        if (message) toast.error(message);
         return false;
       } finally {
         finishEditSave("trims", saveGeneration, succeeded);
@@ -892,6 +945,7 @@ export function EditorLayout({
           isLatestEditorSave(editSaveLedgerRef.current, "trims", saveGeneration)
         ) {
           setPendingTrims(null);
+          localTrimsRef.current = null;
         }
       }
     },
@@ -906,8 +960,10 @@ export function EditorLayout({
       savedEdits,
       setTrims,
       t,
+      trimConflict.resolveOverlap,
     ],
   );
+  commitEditsRef.current = commitEdits;
 
   const setOverlays = useActionMutation("set-recording-overlays");
   const burnRedactions = useActionMutation("burn-recording-redactions");
@@ -938,9 +994,11 @@ export function EditorLayout({
     void (async () => {
       try {
         const res = await fetch(
-          `${appBasePath()}/api/redaction-burn-progress?id=${encodeURIComponent(
-            recordingId,
-          )}`,
+          appApiPath(
+            `/api/redaction-burn-progress?id=${encodeURIComponent(
+              recordingId,
+            )}`,
+          ),
         );
         if (!res.ok) return;
         const data = (await res.json()) as { status?: string };
@@ -978,9 +1036,11 @@ export function EditorLayout({
     const poll = async () => {
       try {
         const res = await fetch(
-          `${appBasePath()}/api/redaction-burn-progress?id=${encodeURIComponent(
-            recordingId,
-          )}`,
+          appApiPath(
+            `/api/redaction-burn-progress?id=${encodeURIComponent(
+              recordingId,
+            )}`,
+          ),
         );
         if (!res.ok) {
           givingUp();
@@ -1072,9 +1132,9 @@ export function EditorLayout({
         });
         succeeded = true;
         return true;
-      } catch (err: any) {
+      } catch (err) {
         if (historyEntry) discardHistory(historyEntry);
-        toast.error(err?.message ?? t("editorLayout.editFailed"));
+        reportWriteFailure(err, { label: t("editorLayout.editFailed") });
         return false;
       } finally {
         finishEditSave("overlays", saveGeneration, succeeded);
@@ -1119,7 +1179,7 @@ export function EditorLayout({
   const addRedaction = useCallback(
     (rect: RedactionRect) => {
       const at = Math.round(playheadMs);
-      const range = selectedClip ?? { startMs: at, endMs: at + 5_000 };
+      const range = selectedRange ?? { startMs: at, endMs: at + 5_000 };
       const startMs = Math.round(range.startMs);
       const redaction: VideoRedaction = clampRedactionToDuration(
         {
@@ -1141,7 +1201,7 @@ export function EditorLayout({
       playheadMs,
       redactionStyle,
       savedRedactions,
-      selectedClip,
+      selectedRange,
     ],
   );
 
@@ -1332,21 +1392,20 @@ export function EditorLayout({
       await commitEdits(removeCut(savedEdits, selection.cutId));
       return;
     }
-    if (!selectedClip) return;
+    if (!selectedRange) return;
     setSelection(null);
     await commitEdits(
-      addCut(savedEdits, selectedClip.startMs, selectedClip.endMs),
+      addCut(savedEdits, selectedRange.startMs, selectedRange.endMs),
     );
-  }, [commitEdits, savedEdits, selectedClip, selection]);
+  }, [commitEdits, savedEdits, selectedRange, selection]);
 
   const seek = useCallback(
     (ms: number) => {
       const visibleMs = skipExcludedRange(ms, excludedRanges, durationMs);
-      const v = videoRef.current;
-      if (v) v.currentTime = visibleMs / 1000;
+      if (videoElement) videoElement.currentTime = visibleMs / 1000;
       setPlayheadMs(visibleMs);
     },
-    [durationMs, excludedRanges],
+    [durationMs, excludedRanges, videoElement],
   );
 
   useEffect(() => {
@@ -1559,7 +1618,7 @@ export function EditorLayout({
             {videoUrl ? (
               <div className="relative h-full w-full">
                 <video
-                  ref={videoRef}
+                  ref={setVideoElement}
                   src={editorVideoUrl ?? undefined}
                   className="h-full w-full rounded object-contain shadow"
                   onPlay={() => setPlaying(true)}
@@ -1607,7 +1666,7 @@ export function EditorLayout({
             onZoomChange={handleZoomChange}
             timelineActive={activeSurface === "timeline"}
             edits={savedEdits}
-            selectionRange={selectedClip}
+            selectionRange={selectedRange}
             onCutRange={callTrim}
             onSplit={splitAtPlayhead}
             redactMode={redactMode}
@@ -1923,8 +1982,12 @@ export function EditorLayout({
         {chaptersOpen ? (
           <div className="flex min-h-0 min-w-0 flex-col border-l border-border">
             <ChaptersEditor
+              // Its unsaved edit and stored list belong to one recording.
+              key={recordingId}
               recordingId={recordingId}
               chapters={chapters}
+              mediaUpdatedAt={recording.mediaUpdatedAt ?? ""}
+              updatedAt={recording.updatedAt ?? ""}
               currentMs={playheadMs}
               onSeek={seek}
               className="flex-1"
@@ -1933,6 +1996,7 @@ export function EditorLayout({
         ) : null}
       </div>
 
+      {trimConflict.prompt}
       <ThumbnailPicker
         open={thumbOpen}
         onOpenChange={setThumbOpen}

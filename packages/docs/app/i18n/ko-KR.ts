@@ -1,6 +1,58 @@
-import enUS from "./en-US";
+import type { PluralLocaleMessages } from "./en-US";
 
 const koKR = {
+  siteContent: {
+    recipeWhen: "언제",
+    howOften: "빈도",
+    filterRole: "역할",
+    filterAll: "전체",
+    filterEngineering: "엔지니어링",
+    filterProduct: "제품",
+    filterDesign: "디자인",
+    filterMarketing: "마케팅",
+    filterRevops: "RevOps",
+    filterSales: "영업",
+    filterFounders: "창업자",
+    filterFinance: "재무",
+    filterEmpty: "이 필터와 일치하는 사용 사례가 없습니다.",
+    filterClear: "필터 초기화",
+    browseArticles: "또는 {{articles}}에서 템플릿과 사용 방법을 찾아보세요.",
+    articlesLink: "글",
+    whatYouUse: "사용하는 도구",
+    usedFor: "용도",
+    whereItBreaks: "한계점",
+    updatedDate: "업데이트: {{date}}",
+    publishedDate: "게시: {{date}}",
+    useCases: "사용 사례",
+    useCasesDescription: "앱별 반복 업무 페이지",
+    useCasesTitle: "Agent-Native 앱과 AI 에이전트로 반복 업무 처리하기",
+    useCasesIntro:
+      "반복해서 하는 업무를 선택하거나 {{articles}}에서 템플릿과 사용 방법을 찾아보세요.",
+    articles: "글",
+    articlesIntro: "AI 에이전트와 함께하는 반복 업무를 위한 가이드와 해설.",
+    articleCount_other: "글 {{count}}개",
+    copyPage: "페이지 복사",
+    enlargeImage: "이미지 확대",
+    closeImage: "이미지 닫기",
+    copyPrompt: "프롬프트 복사",
+    promptHint: "프롬프트를 {{app}}의 입력창에 붙여 넣으세요.",
+    copyLink: "링크 복사",
+    copied: "복사됨",
+    copyFailed: "복사하지 못했습니다. 다시 시도하세요.",
+    breadcrumb: "탐색 경로",
+    readTime_other: "읽는 시간 {{count}}분",
+    partOf: "관련 사용 사례:",
+    moreArticles: "{{category}} 글 더 보기",
+    genericMore: "글 더 보기",
+    showMore: "더 많은 글 표시",
+    topics: {
+      clips: "AI 에이전트가 활용할 수 있는 화면 녹화, 회의 및 받아쓰기",
+      design: "AI 에이전트와 만드는 대화형 프로토타입",
+      slides: "AI 에이전트와 만드는 브랜드에 맞는 프레젠테이션",
+      plans: "AI 코딩 에이전트를 위한 시각적 계획 및 요약",
+      analytics: "일상 언어 질문, 차트 및 대시보드",
+    },
+  },
   agentChat: {
     setup: {
       providerStatusUnavailable: "AI를 사용할 수 있는지 확인할 수 없습니다.",
@@ -19,6 +71,7 @@ const koKR = {
   header: {
     docs: "문서",
     templates: "앱",
+    download: "다운로드",
     skills: "스킬",
     searchAria: "문서 검색",
     searchPlaceholder: "문서 검색...",
@@ -558,10 +611,35 @@ const koKR = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: { name: "메일", description: "이메일을 읽고 정리하고 답장하세요." },
+      calendar: {
+        name: "캘린더",
+        description: "한 주를 계획하고 회의 일정을 잡으세요.",
+      },
+      content: {
+        name: "문서",
+        description: "공유 문서를 작성하고 정리하세요.",
+      },
+      "team-chat": {
+        name: "팀 채팅",
+        description: "채널과 스레드에서 팀 대화를 이어가세요.",
+      },
+      design: {
+        name: "디자인",
+        description: "아이디어를 인터랙티브 프로토타입으로 만들어 보세요.",
+      },
+      clips: {
+        name: "클립",
+        description: "화면을 녹화하고 사용 방법을 공유하세요.",
+      },
+    },
     title: "귀하가 소유한 오픈 소스 에이전트 기반 앱",
     eyebrow: "작동하는 app에서 시작하고 agent가 발전시키게 하세요.",
     body: "모든 것을 맞춤 설정할 수 있습니다.",
     firstPartyTitle: "Agent-Native가 만든 앱",
+    downloadDesktopApp: "데스크톱 앱 다운로드",
+    legacyApps: "이전 앱",
     community:
       "빈 앱에서 시작하고 싶다면 프레임워크 가이드로 처음부터 시작하세요.",
     createYourOwn: "처음부터 시작",
@@ -648,6 +726,9 @@ const koKR = {
     waitlistUnavailable:
       "이 환경에서는 아직 대기자 명단에 등록할 수 없습니다. 대신 호스팅된 문서 사이트에서 시도해 보세요.",
     launchBuilder: "Builder 실행",
+    newAppPrompt: "새 Agent-Native 앱을 만들어 주세요.",
+    customizeTemplatePrompt:
+      "내 작업 방식에 맞게 Agent-Native {{template}} 템플릿을 맞춤 설정해 주세요.",
   },
   templateCard: {
     pasteIntoTerminal: "터미널에 붙여넣으세요.",
@@ -2166,28 +2247,12 @@ const koKR = {
     runFromSource: "직접 만들기",
     runFromSourceBody:
       "명령줄에서 Agent-Native 앱을 생성하고 macOS, Windows, Linux에서 로컬로 실행하세요.",
+    comingSoon: "곧 공개",
     platforms: {
       mac: {
         primary: "Apple Silicon용 다운로드",
-        alternative: "Intel Mac용",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Windows용 다운로드",
-        alternative: "ARM64",
-        gridPrimary: "x64 설치 프로그램",
-        gridAlternative: "Arm64 설치 프로그램",
-        note: "Windows 10 이상.",
-      },
-      linux: {
-        primary: "Linux 아카이브 다운로드",
-        appImage: "AppImage 다운로드",
-        deb: ".deb 다운로드",
-        gridPrimary: "x86_64",
-        gridAppImage: "범용",
-        gridDeb: "Debian / Ubuntu",
-        note: "아카이브는 FUSE 없이 동작합니다. 일부 배포판에서는 AppImage에 FUSE 2가 필요할 수 있습니다.",
       },
     },
   },
@@ -2553,6 +2618,20 @@ const koKR = {
     clientEntryPoints: "엔트리 포인트",
     routing: "라우팅",
     actions: "작업",
+    actionsPackageSection: "Actions 패키지",
+    actionsPackageOverview: "개요",
+    actionsPackageQuickstart: "빠른 시작",
+    actionsPackageWhy: "왜 Actions인가요?",
+    actionsPackageIntegrations: "통합",
+    actionsPackageNext: "Next.js",
+    actionsPackageVite: "Vite",
+    actionsPackageSolid: "SolidJS",
+    actionsPackageVue: "Vue 및 Nuxt",
+    actionsPackageSvelte: "Svelte 및 SvelteKit",
+    actionsPackageServers: "기타 프레임워크 및 서버",
+    actionsPackageSurfaces: "CLI, MCP 및 AI SDK",
+    actionsPackageAuthMigration: "인증 및 마이그레이션",
+    actionsPackageBeyond: "Actions 그 이상",
     actionsOverview: "개요",
     actionsDefining: "Actions 정의하기",
     actionsAccessControl: "액세스 및 권한 부여",
@@ -2565,6 +2644,7 @@ const koKR = {
     databaseProviders: "데이터베이스 프로바이더",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",
@@ -2572,6 +2652,7 @@ const koKR = {
     internationalization: "국제화",
     localFileMode: "로컬 파일 모드",
     fileUploads: "파일 업로드",
+    stagedUploads: "단계별 업로드",
     deployment: "배포",
     deploymentOverview: "개요",
     deploymentProviders: "호스팅 제공업체",
@@ -2594,6 +2675,7 @@ const koKR = {
     deploymentEnvironmentVariables: "배포: 환경 변수",
     updatingUiInProduction: "프로덕션에서 UI 업데이트",
     environmentVariables: "환경 변수",
+    telemetry: "텔레메트리",
     progress: "진행 상황",
     authentication: "인증",
     multiTenancy: "멀티테넌시",
@@ -2659,7 +2741,9 @@ const koKR = {
     blueprintInstaller: "Blueprint 설치 도구",
     chat: "채팅",
     chatOverview: "개요",
-    chatFirstEdits: "첫 기능 만들기",
+    chatFeatures: "기능",
+    chatAgent: "Agent와 대화",
+    chatIntegrations: "앱 간 사용",
     chatDevelopers: "개발자 가이드",
     calendar: "캘린더",
     calendarOverview: "개요",
@@ -2733,6 +2817,6 @@ const koKR = {
     docsComponents: "Docs Components",
     formsDevelopers: "개발자 가이드",
   },
-} satisfies typeof enUS;
+} satisfies PluralLocaleMessages;
 
 export default koKR;

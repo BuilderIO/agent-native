@@ -110,6 +110,7 @@ describe("manage-builder-connection", () => {
       orgId: ORG,
       role: "member",
       scope: "org",
+      attribution: expect.objectContaining({ caller: "tool" }),
     });
   });
 
@@ -142,6 +143,7 @@ describe("manage-builder-connection", () => {
       orgId: null,
       role: null,
       scope: "personal",
+      attribution: expect.objectContaining({ caller: "tool" }),
     });
   });
 
@@ -164,4 +166,9 @@ describe("manage-builder-connection", () => {
       statusCode: 401,
     });
   });
+});
+
+it("keeps manage-builder-connection in the app, off MCP", async () => {
+  const { default: action } = await import("./manage-builder-connection.js");
+  expect(action.mcpTool).toBe(false);
 });

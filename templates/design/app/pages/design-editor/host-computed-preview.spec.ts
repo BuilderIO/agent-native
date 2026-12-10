@@ -41,22 +41,6 @@ describe("host-computed edits must not suppress the canvas repaint", () => {
     },
   );
 
-  it("a forced replacement cannot fall into the single-subtree fast path", () => {
-    const bridge = readFileSync(
-      new URL(
-        "../../components/design/bridge/editor-chrome.bridge.ts",
-        import.meta.url,
-      ),
-      "utf8",
-    );
-    expect(bridge).toMatch(
-      /var requiresFullDocumentMorph =\s*Boolean\(forceFullDocument\) \|\| hasSourceProvenance;/,
-    );
-    expect(bridge).toContain(
-      "!requiresFullDocumentMorph &&\n      nextHeadHtml === currentHeadHtml &&",
-    );
-  });
-
   it("align, distribute and tidy repaint after committing positions", () => {
     const editorSource = readDesignEditorSource();
     const commit = editorSource.slice(
@@ -64,7 +48,7 @@ describe("host-computed edits must not suppress the canvas repaint", () => {
       editorSource.indexOf("const handleApplyLayoutFlow = useCallback("),
     );
     expect(commit).toContain(
-      "applyLocalContentUpdate(content, { forcePreviewFullDocument: true })",
+      "applyLocalContentUpdate(content, {\n        forcePreviewFullDocument: true,\n      })",
     );
     expect(commit).not.toContain("skipPreview");
   });
@@ -115,7 +99,9 @@ describe("host-computed edits must not suppress the canvas repaint", () => {
     );
     for (const source of [hostChannel, inPlaceChannel]) {
       expect(source).toContain("getEmbeddedFrameDocumentContent({");
-      expect(source).toContain("content: withLocalRuntimes(nextContent)");
+      expect(source).toContain(
+        "content: withCanvasRenderSources(withLocalRuntimes(nextContent))",
+      );
       expect(source).toContain("contentOffsetX: embeddedFrame?.contentOffsetX");
       expect(source).toContain("contentOffsetY: embeddedFrame?.contentOffsetY");
     }

@@ -254,7 +254,11 @@ describe("visual style controls", () => {
       expect.objectContaining({ source: "scrub", phase: "preview" }),
     );
 
-    act(() => cancelActiveScrubInputs());
+    let cancelled = false;
+    act(() => {
+      cancelled = cancelActiveScrubInputs();
+    });
+    expect(cancelled).toBe(true);
     expect(onChange.mock.calls.slice(-2)).toEqual([
       [10, expect.objectContaining({ source: "scrub", phase: "preview" })],
       [10, expect.objectContaining({ source: "scrub", phase: "cancel" })],
@@ -264,6 +268,10 @@ describe("visual style controls", () => {
       20,
       expect.objectContaining({ phase: "commit" }),
     );
+    act(() => {
+      cancelled = cancelActiveScrubInputs();
+    });
+    expect(cancelled).toBe(false);
 
     act(() => input.dispatchEvent(pointer("pointerdown", 2, 0)));
     act(() => dragContainer.dispatchEvent(pointer("pointermove", 2, 10)));
@@ -392,6 +400,43 @@ describe("visual style controls", () => {
     expect(onTextCommit).toHaveBeenLastCalledWith(
       "150%",
       expect.objectContaining({ source: "scrub", phase: "cancel" }),
+    );
+  });
+
+  it("adds up Alt-drag steps that are finer than a pixel field's rounding", () => {
+    const onChange = vi.fn();
+    act(() => {
+      root.render(
+        <VisualScrubInput
+          label="Width"
+          value={10}
+          unit="px"
+          onChange={onChange}
+        />,
+      );
+    });
+    const label = container.querySelector("label") as HTMLLabelElement;
+    const dragContainer = container.firstElementChild as HTMLDivElement;
+    dragContainer.setPointerCapture = vi.fn();
+    dragContainer.releasePointerCapture = vi.fn();
+    const pointer = (type: string, clientX: number): PointerEvent =>
+      Object.assign(new Event(type, { bubbles: true }), {
+        pointerId: 3,
+        clientX,
+        button: 0,
+        altKey: true,
+        shiftKey: false,
+      }) as unknown as PointerEvent;
+
+    void act(() => label.dispatchEvent(pointer("pointerdown", 0)));
+    for (let x = 1; x <= 40; x += 1) {
+      void act(() => dragContainer.dispatchEvent(pointer("pointermove", x)));
+    }
+    void act(() => dragContainer.dispatchEvent(pointer("pointerup", 40)));
+
+    expect(onChange).toHaveBeenLastCalledWith(
+      14,
+      expect.objectContaining({ source: "scrub", phase: "commit" }),
     );
   });
 
@@ -615,6 +660,44 @@ describe("visual style controls", () => {
     );
     expect(onChange).toHaveBeenCalledTimes(1);
     expect(input.value).toBe("0px");
+  });
+
+  it("shows the display unit while still reading typed units", () => {
+    const onChange = vi.fn();
+    act(() => {
+      root.render(
+        <VisualScrubInput
+          label="W"
+          value={160}
+          unit="px"
+          displayUnit=""
+          onChange={onChange}
+        />,
+      );
+    });
+
+    const input = container.querySelector<HTMLInputElement>("input")!;
+    expect(input.value).toBe("160");
+    act(() => input.focus());
+    act(() => {
+      const setter = Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )!.set!;
+      setter.call(input, "200px");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    act(() => {
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+
+    expect(onChange).toHaveBeenCalledWith(
+      200,
+      expect.objectContaining({ source: "commit" }),
+    );
+    expect(input.value).toBe("200");
   });
 
   it("releases focus on Enter when the consumer opts in", () => {

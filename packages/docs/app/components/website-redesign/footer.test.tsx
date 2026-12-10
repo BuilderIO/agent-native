@@ -33,9 +33,9 @@ afterEach(() => {
   cleanup();
 });
 
-function renderFooter(locale: "en-US" | "es-ES") {
+function renderFooter(locale: "en-US" | "es-ES", path = "/") {
   return render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[path]}>
       <AgentNativeI18nProvider
         catalog={docsI18nCatalog}
         initialLocale={locale}
@@ -70,6 +70,19 @@ describe("Footer", () => {
     expect(hrefOf("Key Concepts")).toBe("/docs/key-concepts/");
   });
 
+  it.each([
+    ["en-US", "/download/"],
+    ["es-ES", "/es-es/download/"],
+  ] as const)(
+    "omits the workspace control plane on the %s download page",
+    (locale, path) => {
+      renderFooter(locale, path);
+
+      expect(screen.queryByRole("link", { name: "Dispatch" })).toBeNull();
+      expect(hrefOf("Chat")).toContain("/apps/chat/");
+    },
+  );
+
   it("keeps the new links in the reader's locale", () => {
     const { container } = renderFooter("es-ES");
 
@@ -79,6 +92,8 @@ describe("Footer", () => {
     expect(hrefs).toEqual(
       expect.arrayContaining([
         "/es-es/apps/chat/",
+        "/es-es/articles/",
+        "/es-es/use-cases/",
         "/es-es/about/",
         "/es-es/docs/key-concepts/",
       ]),

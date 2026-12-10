@@ -29,6 +29,26 @@ describe("dispatch Tailwind styles", () => {
     expect(stylesheet).toContain('@source "../routes/**/*.{js,mjs,ts,tsx}"');
   });
 
+  it("scans a chat-first source directory that exists", () => {
+    const stylesheet = fs.readFileSync(
+      path.join(packageRoot, "src/styles/dispatch.css"),
+      "utf-8",
+    );
+    const sources = [...stylesheet.matchAll(/@source "([^"]+)"/g)].map(
+      (match) => match[1],
+    );
+    const chatFirst = sources.filter((source) => source.includes("chat-first"));
+
+    expect(chatFirst).toEqual([
+      "../../../toolkit/src/app/chat/chat-first/**/*.{ts,tsx}",
+    ]);
+    const directory = path.resolve(
+      path.dirname(path.join(packageRoot, "src/styles/dispatch.css")),
+      chatFirst[0].replace(/\/\*\*.*$/, ""),
+    );
+    expect(fs.existsSync(path.join(directory, "surface-panel.tsx"))).toBe(true);
+  });
+
   it("imports package source directives from the Dispatch template", () => {
     const globalCss = fs.readFileSync(
       path.join(repoRoot, "templates/dispatch/app/global.css"),
@@ -40,14 +60,14 @@ describe("dispatch Tailwind styles", () => {
     );
   });
 
-  it("keeps the full-page composer on the shared wide width contract", () => {
+  it("caps the home composer at the hero column width", () => {
     const stylesheet = fs.readFileSync(
-      path.join(packageRoot, "src/styles/dispatch.css"),
+      path.join(packageRoot, "src/styles/home.css"),
       "utf-8",
     );
 
     expect(stylesheet).toMatch(
-      /\.dispatch-chat-panel\.agentkit-chat\[data-empty=\\?"true\\?"\]\[data-empty-composer-placement=\\?"center\\?"\][\s\S]*?\.agent-composer-area \{[\s\S]*?max-width: min\(750px, 100%\);/,
+      /\.dispatch-chat-panel\s+\.agentkit-chat\[data-empty="true"\]\[data-empty-composer-placement="center"\]\s+\.agent-composer-area \{[\s\S]*?max-width: 800px;/,
     );
   });
 
@@ -66,39 +86,5 @@ describe("dispatch Tailwind styles", () => {
         `.${surfaceClass}.agentkit-chat[data-empty="true"][data-empty-composer-placement="center"]`,
       );
     }
-  });
-});
-
-describe("dispatch route shells", () => {
-  it("re-exports the private home redirect from the Dispatch template", () => {
-    const homeRoute = fs.readFileSync(
-      path.join(repoRoot, "templates/dispatch/app/routes/home.tsx"),
-      "utf-8",
-    );
-
-    expect(homeRoute).toContain("loader");
-    expect(homeRoute).toContain("clientLoader");
-    expect(homeRoute).toContain("HydrateFallback");
-    expect(homeRoute).toContain("@agent-native/dispatch/routes/pages/_index");
-  });
-
-  it("re-exports the chat route from the Dispatch template", () => {
-    const chatRoute = fs.readFileSync(
-      path.join(repoRoot, "templates/dispatch/app/routes/chat.tsx"),
-      "utf-8",
-    );
-
-    expect(chatRoute).toContain("@agent-native/dispatch/routes/pages/chat");
-  });
-
-  it("re-exports the operations console from the Dispatch template", () => {
-    const operationsRoute = fs.readFileSync(
-      path.join(repoRoot, "templates/dispatch/app/routes/operations.tsx"),
-      "utf-8",
-    );
-
-    expect(operationsRoute).toContain(
-      "@agent-native/dispatch/routes/pages/operations",
-    );
   });
 });

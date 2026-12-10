@@ -8,15 +8,23 @@ import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq, ne, or } from "drizzle-orm";
 import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest";
 
-import { BUILDER_CMS_SAFE_WRITE_MODEL } from "../shared/api";
+import {
+  BUILDER_CMS_SAFE_WRITE_MODEL,
+  type ContentDatabaseItem,
+} from "../shared/api";
 import { builderBlocksHash } from "../shared/builder-mdx";
 import {
+  BUILDER_CMS_BODY_BLOCK_COUNT_KEY,
   BUILDER_CMS_BODY_BLOCKS_HASH_KEY,
   BUILDER_CMS_BODY_CONTENT_KEY,
   BUILDER_CMS_BODY_LAST_UPDATED_KEY,
   BUILDER_CMS_BODY_LOSSLESS_CONTENT_KEY,
   BUILDER_CMS_BODY_SIDECARS_KEY,
 } from "./_builder-cms-source-adapter";
+import {
+  BUILDER_CMS_UNPUBLISHED_CHANGES_KEY,
+  readBuilderCmsUnpublishedChanges,
+} from "./_builder-cms-unpublished-changes";
 import { buildBuilderCmsExecutionPlan } from "./_builder-cms-write-adapter";
 
 const builderReadMock = vi.hoisted(() => ({
@@ -26,6 +34,9 @@ const builderReadMock = vi.hoisted(() => ({
     fieldPaths?: readonly string[];
     maxPages?: number;
     offset?: number;
+    afterId?: string;
+    startingFetchedEntryCount?: number;
+    expectedCollectionCount?: number;
     includeBodies?: boolean;
   }>,
   modelFieldsErrorFor: null as string | null,
@@ -78,9 +89,35 @@ vi.mock("./_builder-cms-read-client.js", async () => {
           model !== "collection-canonical-hash-repair" &&
           model !== "collection-same-version-conflict" &&
           model !== "collection-hydration-empty-terminal" &&
-          model !== "collection-explicit-retry"
+          model !== "collection-explicit-retry" &&
+          model !== "collection-saved-empty-body" &&
+          model !== "collection-published-empty-body"
         ) {
           return null;
+        }
+        if (model === "collection-published-empty-body") {
+          const lastUpdated = "2026-01-02T00:00:00.000Z";
+          return {
+            id: entryId,
+            model,
+            title: "Published empty body",
+            urlPath: "/blog/published-empty-body",
+            updatedAt: lastUpdated,
+            sourceValues: {
+              "data.title": "Published empty body",
+              "data.url": "/blog/published-empty-body",
+              lastUpdated,
+              published: "published",
+              [BUILDER_CMS_BODY_BLOCK_COUNT_KEY]: 0,
+            },
+            rawEntry: {
+              id: entryId,
+              model,
+              lastUpdated,
+              published: "published",
+              data: { title: "Published empty body", blocks: [] },
+            },
+          };
         }
         if (model === "collection-large-597") {
           const index = Number(entryId.replace("entry-large-", ""));
@@ -186,7 +223,11 @@ vi.mock("./_builder-cms-read-client.js", async () => {
         const entry = await readBuilderCmsContentEntry(args);
         return entry
           ? { state: "found", entry, providerStatus: "http_200" }
-          : { state: "not_found", entry: null, providerStatus: "http_404" };
+          : {
+              state: "not_found",
+              entry: null,
+              providerStatus: "http_200_not_found",
+            };
       },
     ),
     readBuilderCmsContentEntries: vi.fn(
@@ -195,19 +236,28 @@ vi.mock("./_builder-cms-read-client.js", async () => {
         fieldPaths,
         maxPages,
         offset,
+        afterId,
+        startingFetchedEntryCount,
         includeBodies,
+        expectedCollectionCount,
       }: {
         model: string;
         fieldPaths?: readonly string[];
         maxPages?: number;
         offset?: number;
+        afterId?: string;
+        startingFetchedEntryCount?: number;
         includeBodies?: boolean;
+        expectedCollectionCount?: number;
       }) => {
         builderReadMock.calls.push({
           model,
           fieldPaths,
           maxPages,
           offset,
+          afterId,
+          startingFetchedEntryCount,
+          expectedCollectionCount,
           includeBodies,
         });
         if (model === "collection-bulk-pristine") {
@@ -319,6 +369,63 @@ vi.mock("./_builder-cms-read-client.js", async () => {
               hasMore: false,
               partial: false,
               readMode: "builder-api",
+            },
+          };
+        }
+        if (model === "collection-count-changed") {
+          const entries = ["One", "Two", "Three"].map((title, index) => ({
+            id: `entry-count-${index + 1}`,
+            model,
+            title: `Count ${title}`,
+            urlPath: `/count-${title.toLowerCase()}`,
+            updatedAt: "2026-12-05T00:00:00.000Z",
+            sourceValues: {
+              "data.title": `Count ${title}`,
+              "data.url": `/count-${title.toLowerCase()}`,
+            },
+          }));
+          const startOffset = offset ?? 0;
+          if (startOffset > 0 && expectedCollectionCount !== entries.length) {
+            return {
+              state: "error",
+              entries: [],
+              fetchedAt: "2026-12-06T00:00:00.000Z",
+              message:
+                "Builder query-data collection changed between refresh pages; restart the source refresh before mutating the snapshot.",
+              errorCode: "builder_source_changed",
+              progress: {
+                requestedLimit: 10_000,
+                pageSize: 1,
+                startOffset,
+                nextOffset: startOffset,
+                fetchedEntryCount: startOffset,
+                hasMore: false,
+                partial: false,
+                readMode: "builder-api",
+              },
+            };
+          }
+          const pageEntries = maxPages
+            ? entries.slice(startOffset, startOffset + maxPages)
+            : entries.slice(startOffset);
+          const nextOffset = startOffset + pageEntries.length;
+          const hasMore = nextOffset < entries.length;
+          return {
+            state: "live",
+            entries: pageEntries,
+            fetchedAt: "2026-12-06T00:00:00.000Z",
+            message: null,
+            progress: {
+              requestedLimit: 10_000,
+              pageSize: 1,
+              startOffset,
+              nextOffset,
+              nextCursor: pageEntries[pageEntries.length - 1]?.id,
+              fetchedEntryCount: nextOffset,
+              hasMore,
+              partial: hasMore,
+              readMode: "builder-api",
+              observedCollectionCount: entries.length,
             },
           };
         }
@@ -3353,6 +3460,255 @@ it("continues a 597-row snapshot past offset 500 without pruning or restarting",
   expect(persistedChangeSets).toHaveLength(0);
 });
 
+it("starts a stale Builder read over when the collection count changed, then finishes it a page per call", async () => {
+  builderReadMock.calls = [];
+  const db = getDb();
+  const createdAt = "2026-12-04T16:45:25.952Z";
+  const databaseId = "db-count-changed";
+  const databaseDocumentId = "doc-db-count-changed";
+  const sourceId = "source-count-changed";
+  await db.insert(schema.documents).values([
+    {
+      id: databaseDocumentId,
+      ownerEmail: OWNER,
+      title: "Count changed",
+      createdAt,
+      updatedAt: createdAt,
+    },
+    {
+      id: "doc-count-1",
+      ownerEmail: OWNER,
+      parentId: databaseDocumentId,
+      title: "Count One",
+      position: 0,
+      createdAt,
+      updatedAt: createdAt,
+    },
+    {
+      id: "doc-count-gone",
+      ownerEmail: OWNER,
+      parentId: databaseDocumentId,
+      title: "Deleted in Builder",
+      position: 1,
+      createdAt,
+      updatedAt: createdAt,
+    },
+  ]);
+  await db.insert(schema.contentDatabases).values({
+    id: databaseId,
+    ownerEmail: OWNER,
+    documentId: databaseDocumentId,
+    title: "Count changed",
+    createdAt,
+    updatedAt: createdAt,
+  });
+  await db.insert(schema.contentDatabaseItems).values([
+    {
+      id: "item-count-1",
+      ownerEmail: OWNER,
+      databaseId,
+      documentId: "doc-count-1",
+      position: 0,
+      createdAt,
+      updatedAt: createdAt,
+    },
+    {
+      id: "item-count-gone",
+      ownerEmail: OWNER,
+      databaseId,
+      documentId: "doc-count-gone",
+      position: 1,
+      createdAt,
+      updatedAt: createdAt,
+    },
+  ]);
+  const staleReadMetadataJson = JSON.stringify({
+    sourceFetchState: "fetching",
+    lastReadHasMore: true,
+    lastReadPartial: true,
+    lastReadNextOffset: 1,
+    lastReadNextCursor: "entry-count-gone",
+    lastReadFetchedEntryCount: 1,
+    lastReadCollectionCount: 2,
+    activeReadSourceRowIds: ["entry-count-gone"],
+    activeReadStartedAt: createdAt,
+  });
+  await db.insert(schema.contentDatabaseSources).values({
+    id: sourceId,
+    ownerEmail: OWNER,
+    databaseId,
+    sourceType: "builder-cms",
+    sourceName: "Count changed source",
+    sourceTable: "collection-count-changed",
+    syncState: "refreshing",
+    freshness: "stale",
+    metadataJson: staleReadMetadataJson,
+    createdAt,
+    updatedAt: createdAt,
+  });
+  await db.insert(schema.contentDatabaseSourceRows).values([
+    {
+      id: "row-count-1",
+      ownerEmail: OWNER,
+      sourceId,
+      databaseItemId: "item-count-1",
+      documentId: "doc-count-1",
+      sourceRowId: "entry-count-1",
+      sourceQualifiedId: "builder-cms://collection-count-changed/entry-count-1",
+      sourceDisplayKey: "Count One",
+      sourceValuesJson: JSON.stringify({ "data.title": "Count One" }),
+      provenance: "Builder CMS read adapter",
+      lastSyncedAt: createdAt,
+      createdAt,
+      updatedAt: createdAt,
+    },
+    {
+      id: "row-count-gone",
+      ownerEmail: OWNER,
+      sourceId,
+      databaseItemId: "item-count-gone",
+      documentId: "doc-count-gone",
+      sourceRowId: "entry-count-gone",
+      sourceQualifiedId:
+        "builder-cms://collection-count-changed/entry-count-gone",
+      sourceDisplayKey: "Deleted in Builder",
+      sourceValuesJson: JSON.stringify({ "data.title": "Deleted in Builder" }),
+      provenance: "Builder CMS read adapter",
+      lastSyncedAt: createdAt,
+      createdAt,
+      updatedAt: createdAt,
+    },
+  ]);
+  const [database] = await db
+    .select()
+    .from(schema.contentDatabases)
+    .where(eq(schema.contentDatabases.id, databaseId));
+  const readSource = async () =>
+    (
+      await db
+        .select()
+        .from(schema.contentDatabaseSources)
+        .where(eq(schema.contentDatabaseSources.id, sourceId))
+    )[0];
+  const continueRead = async (now: string) => {
+    const source = await readSource();
+    const claim = await claimSourceRefresh({
+      source,
+      expectedOffset: JSON.parse(source.metadataJson ?? "{}")
+        .lastReadNextOffset,
+      now,
+    });
+    if (!claim) throw new Error(`No refresh claim at ${now}`);
+    await resync({
+      database,
+      source: claim.source,
+      now,
+      runFullRefresh: true,
+      finishPagination: true,
+      refreshClaimId: claim.claimId,
+    });
+  };
+  const sourceRowIds = async () =>
+    (
+      await db
+        .select({ sourceRowId: schema.contentDatabaseSourceRows.sourceRowId })
+        .from(schema.contentDatabaseSourceRows)
+        .where(eq(schema.contentDatabaseSourceRows.sourceId, sourceId))
+    )
+      .map((row: { sourceRowId: string }) => row.sourceRowId)
+      .sort();
+
+  await continueRead("2026-12-06T20:00:00.000Z");
+
+  const restarted = await readSource();
+  const restartedMetadata = JSON.parse(restarted.metadataJson ?? "{}");
+  expect(restarted.lastError).toBeNull();
+  expect(restartedMetadata).toMatchObject({
+    sourceFetchState: "fetching",
+    lastReadHasMore: true,
+    lastReadNextOffset: 1,
+    lastReadNextCursor: "entry-count-1",
+    lastReadCollectionCount: 3,
+    activeReadSourceRowIds: ["entry-count-1"],
+    activeReadStartedAt: "2026-12-06T20:00:00.000Z",
+  });
+  expect(restartedMetadata.builderContinuationClaimId).toBeUndefined();
+  expect(await sourceRowIds()).toEqual(["entry-count-1", "entry-count-gone"]);
+
+  for (let call = 1; call <= 5; call += 1) {
+    const source = await readSource();
+    if (
+      JSON.parse(source.metadataJson ?? "{}").sourceFetchState !== "fetching"
+    ) {
+      break;
+    }
+    await continueRead(`2026-12-06T20:0${call}:00.000Z`);
+  }
+
+  expect(
+    builderReadMock.calls
+      .filter((call) => call.model === "collection-count-changed")
+      .map(
+        ({
+          maxPages,
+          offset,
+          afterId,
+          startingFetchedEntryCount,
+          expectedCollectionCount,
+        }) => ({
+          maxPages,
+          offset,
+          afterId,
+          startingFetchedEntryCount,
+          expectedCollectionCount,
+        }),
+      ),
+  ).toEqual([
+    {
+      maxPages: 1,
+      offset: 1,
+      afterId: "entry-count-gone",
+      startingFetchedEntryCount: 1,
+      expectedCollectionCount: 2,
+    },
+    {
+      maxPages: 1,
+      offset: 0,
+      afterId: undefined,
+      startingFetchedEntryCount: 0,
+      expectedCollectionCount: undefined,
+    },
+    {
+      maxPages: 1,
+      offset: 1,
+      afterId: "entry-count-1",
+      startingFetchedEntryCount: 1,
+      expectedCollectionCount: 3,
+    },
+    {
+      maxPages: 1,
+      offset: 2,
+      afterId: "entry-count-2",
+      startingFetchedEntryCount: 2,
+      expectedCollectionCount: 3,
+    },
+  ]);
+  const finished = await readSource();
+  expect(finished.syncState).toBe("idle");
+  expect(finished.lastError).toBeNull();
+  expect(JSON.parse(finished.metadataJson ?? "{}")).toMatchObject({
+    sourceFetchState: "idle",
+    lastReadHasMore: false,
+    lastReadFetchedEntryCount: 3,
+    lastReadCollectionCount: 3,
+  });
+  expect(await sourceRowIds()).toEqual([
+    "entry-count-1",
+    "entry-count-2",
+    "entry-count-3",
+  ]);
+});
+
 it("materializes duplicate source rows with last value winning for new property values", async () => {
   const db = getDb();
   const now = new Date().toISOString();
@@ -3752,6 +4108,128 @@ it("hydrates a queued full Builder body when the current body has multiline empt
   expect(after.content).toBe(fullBody);
   expect(after.status).toBe("hydrated");
   expect(after.queued).toBeNull();
+});
+
+it("records the hydration time when a queued Builder body has no update time", async () => {
+  builderReadMock.mode = "full";
+  builderReadMock.calls = [];
+  builderReadMock.singleEntryCalls = [];
+  const db = getDb();
+  const now = new Date().toISOString();
+  const databaseId = "db_untimed_hydration";
+  const databaseDocId = "doc_db_untimed_hydration";
+  const documentId = "doc_untimed_hydration";
+  const itemId = "item_untimed_hydration";
+  const sourceId = "src_untimed_hydration";
+  const sourceRowId = "entry_untimed_hydration";
+  const fullBody = "A queued Builder body without an update time.";
+
+  await db.insert(schema.documents).values([
+    {
+      id: databaseDocId,
+      ownerEmail: OWNER,
+      title: "DB untimed hydration",
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: documentId,
+      ownerEmail: OWNER,
+      parentId: databaseDocId,
+      title: "Untimed hydration",
+      content: "<empty-block/>\n<empty-block/>",
+      createdAt: now,
+      updatedAt: now,
+    },
+  ]);
+  await db.insert(schema.contentDatabases).values({
+    id: databaseId,
+    ownerEmail: OWNER,
+    documentId: databaseDocId,
+    title: "DB untimed hydration",
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.contentDatabaseItems).values({
+    id: itemId,
+    ownerEmail: OWNER,
+    databaseId,
+    documentId,
+    position: 0,
+    bodyHydrationStatus: "pending",
+    bodyHydrationError: null,
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.contentDatabaseSources).values({
+    id: sourceId,
+    ownerEmail: OWNER,
+    databaseId,
+    sourceType: "builder-cms",
+    sourceName: "collection-untimed-hydration",
+    sourceTable: "collection-untimed-hydration",
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.contentDatabaseSourceRows).values({
+    id: "row_untimed_hydration",
+    ownerEmail: OWNER,
+    sourceId,
+    databaseItemId: itemId,
+    documentId,
+    sourceRowId,
+    sourceQualifiedId: `builder-cms://collection-untimed-hydration/${sourceRowId}`,
+    sourceDisplayKey: "Untimed hydration",
+    sourceValuesJson: JSON.stringify({
+      "data.title": "Untimed hydration",
+      "data.url": "/blog/untimed-hydration",
+    }),
+    provenance: "Builder CMS read adapter",
+    lastSourceUpdatedAt: "2026-01-01T00:00:00.000Z",
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.contentDatabaseBodyHydrationQueue).values({
+    id: "queue_untimed_hydration",
+    ownerEmail: OWNER,
+    sourceId,
+    databaseItemId: itemId,
+    documentId,
+    sourceRowId,
+    sourceTable: "collection-untimed-hydration",
+    sourceEntryJson: JSON.stringify({
+      id: sourceRowId,
+      model: "collection-untimed-hydration",
+      title: "Untimed hydration",
+      urlPath: "/blog/untimed-hydration",
+      updatedAt: null,
+      sourceValues: {
+        "data.title": "Untimed hydration",
+        "data.url": "/blog/untimed-hydration",
+        [BUILDER_CMS_BODY_CONTENT_KEY]: fullBody,
+      },
+    }),
+    priority: 10,
+    attempts: 0,
+    createdAt: now,
+    updatedAt: now,
+  });
+
+  await hydrateQueuedBodies({ sourceId, documentId, limit: 1 });
+
+  const [after = null] = await db
+    .select({
+      content: schema.documents.content,
+      lastSourceUpdatedAt: schema.contentDatabaseSourceRows.lastSourceUpdatedAt,
+    })
+    .from(schema.documents)
+    .innerJoin(
+      schema.contentDatabaseSourceRows,
+      eq(schema.contentDatabaseSourceRows.documentId, schema.documents.id),
+    )
+    .where(eq(schema.documents.id, documentId));
+  expect(after?.content).toBe(fullBody);
+  expect((after?.lastSourceUpdatedAt ?? "") >= now).toBe(true);
 });
 
 it("fetches a live Builder body when an opened row only has stored body metadata", async () => {
@@ -4449,6 +4927,244 @@ it("lets only one overlapping worker claim and finish the same Builder body job"
   expect(remainingQueue).toEqual([]);
 });
 
+async function seedBuilderBodyHydrationJobs(args: {
+  name: string;
+  count: number;
+  attempts?: number;
+  lastAttemptedAt?: string | null;
+  itemStatus?: "pending" | "hydrating";
+}) {
+  const db = getDb();
+  const now = new Date().toISOString();
+  const model = `collection-${args.name}`;
+  const sourceId = `src_${args.name}`;
+  const databaseId = `db_${args.name}`;
+  const databaseDocId = `doc_db_${args.name}`;
+  await db.insert(schema.documents).values({
+    id: databaseDocId,
+    ownerEmail: OWNER,
+    title: args.name,
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.contentDatabases).values({
+    id: databaseId,
+    ownerEmail: OWNER,
+    documentId: databaseDocId,
+    title: args.name,
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.contentDatabaseSources).values({
+    id: sourceId,
+    ownerEmail: OWNER,
+    databaseId,
+    sourceType: "builder-cms",
+    sourceName: model,
+    sourceTable: model,
+    createdAt: now,
+    updatedAt: now,
+  });
+  const positions = Array.from({ length: args.count }, (_, index) => index + 1);
+  for (let offset = 0; offset < positions.length; offset += 40) {
+    const rows = positions.slice(offset, offset + 40).map((position) => {
+      const entryId = `entry-${args.name}-${position}`;
+      const sourceValues = {
+        "data.title": `${args.name} ${position}`,
+        "data.url": `/${args.name}-${position}`,
+        lastUpdated: "2026-01-01T00:00:00.000Z",
+        [BUILDER_CMS_BODY_CONTENT_KEY]: `Body ${position} for ${args.name}.`,
+      };
+      return {
+        position,
+        documentId: `doc_${args.name}_${position}`,
+        itemId: `item_${args.name}_${position}`,
+        entryId,
+        sourceValues,
+        entry: {
+          id: entryId,
+          model,
+          title: `${args.name} ${position}`,
+          urlPath: `/${args.name}-${position}`,
+          updatedAt: "2026-01-01T00:00:00.000Z",
+          sourceValues,
+        },
+      };
+    });
+    await db.insert(schema.documents).values(
+      rows.map((row) => ({
+        id: row.documentId,
+        ownerEmail: OWNER,
+        parentId: databaseDocId,
+        title: row.entry.title,
+        content: "",
+        createdAt: now,
+        updatedAt: now,
+      })),
+    );
+    await db.insert(schema.contentDatabaseItems).values(
+      rows.map((row) => ({
+        id: row.itemId,
+        ownerEmail: OWNER,
+        databaseId,
+        documentId: row.documentId,
+        position: row.position,
+        bodyHydrationStatus: args.itemStatus ?? "pending",
+        bodyHydrationError: null,
+        createdAt: now,
+        updatedAt: now,
+      })),
+    );
+    await db.insert(schema.contentDatabaseSourceRows).values(
+      rows.map((row) => ({
+        id: `row_${args.name}_${row.position}`,
+        ownerEmail: OWNER,
+        sourceId,
+        databaseItemId: row.itemId,
+        documentId: row.documentId,
+        sourceRowId: row.entryId,
+        sourceQualifiedId: `builder-cms://${model}/${row.entryId}`,
+        sourceDisplayKey: row.entry.title,
+        sourceValuesJson: JSON.stringify(row.sourceValues),
+        provenance: "Builder CMS read adapter",
+        createdAt: now,
+        updatedAt: now,
+      })),
+    );
+    await db.insert(schema.contentDatabaseBodyHydrationQueue).values(
+      rows.map((row) => ({
+        id: `queue_${args.name}_${row.position}`,
+        ownerEmail: OWNER,
+        sourceId,
+        databaseItemId: row.itemId,
+        documentId: row.documentId,
+        sourceRowId: row.entryId,
+        sourceTable: model,
+        sourceEntryJson: JSON.stringify(row.entry),
+        priority: 10,
+        attempts: args.attempts ?? 0,
+        lastAttemptedAt: args.lastAttemptedAt ?? null,
+        createdAt: now,
+        updatedAt: now,
+      })),
+    );
+  }
+  return { sourceId, databaseId };
+}
+
+it("says when a Builder body job held by a run that stopped can be retried", async () => {
+  const claimedAt = new Date(Date.now() - 30_000).toISOString();
+  const { sourceId } = await seedBuilderBodyHydrationJobs({
+    name: "hydration-held-claim",
+    count: 1,
+    attempts: 1,
+    lastAttemptedAt: claimedAt,
+    itemStatus: "hydrating",
+  });
+
+  const result = await hydrateQueuedBodies({
+    sourceId,
+    limit: 600,
+    preloadBodies: true,
+  });
+
+  expect(result).toMatchObject({
+    processed: 0,
+    succeeded: 0,
+    remaining: 1,
+    ready: 0,
+    nextAttemptAt: new Date(Date.parse(claimedAt) + 2 * 60_000).toISOString(),
+  });
+});
+
+it("hands Builder body jobs it hasn't started back to the queue when a run runs out of time", async () => {
+  const db = getDb();
+  const count = 80;
+  const { sourceId, databaseId } = await seedBuilderBodyHydrationJobs({
+    name: "hydration-run-budget",
+    count,
+  });
+
+  const first = await hydrateQueuedBodies({
+    sourceId,
+    limit: 600,
+    runBudgetMs: 0,
+  });
+  const queued = await db
+    .select({
+      attempts: schema.contentDatabaseBodyHydrationQueue.attempts,
+      lastAttemptedAt: schema.contentDatabaseBodyHydrationQueue.lastAttemptedAt,
+    })
+    .from(schema.contentDatabaseBodyHydrationQueue)
+    .where(eq(schema.contentDatabaseBodyHydrationQueue.sourceId, sourceId));
+  const pendingItems = await db
+    .select({ id: schema.contentDatabaseItems.id })
+    .from(schema.contentDatabaseItems)
+    .where(
+      and(
+        eq(schema.contentDatabaseItems.databaseId, databaseId),
+        eq(schema.contentDatabaseItems.bodyHydrationStatus, "pending"),
+      ),
+    );
+
+  expect(first.succeeded).toBe(1);
+  expect(first).toMatchObject({
+    processed: first.succeeded,
+    failed: 0,
+    remaining: count - first.succeeded,
+    ready: count - first.succeeded,
+    nextAttemptAt: null,
+  });
+  expect(queued).toHaveLength(count - first.succeeded);
+  expect(
+    queued.every((job) => job.attempts === 0 && job.lastAttemptedAt === null),
+  ).toBe(true);
+  expect(pendingItems).toHaveLength(count - first.succeeded);
+
+  const second = await hydrateQueuedBodies({ sourceId, limit: 600 });
+
+  expect(second).toMatchObject({
+    succeeded: count - first.succeeded,
+    remaining: 0,
+  });
+});
+
+it("passes over Builder body jobs another run holds when picking jobs to run", async () => {
+  const db = getDb();
+  const claimedAt = new Date(Date.now() - 30_000).toISOString();
+  const { sourceId } = await seedBuilderBodyHydrationJobs({
+    name: "hydration-skip-held",
+    count: 2,
+  });
+  await db
+    .update(schema.contentDatabaseBodyHydrationQueue)
+    .set({ priority: 0, attempts: 1, lastAttemptedAt: claimedAt })
+    .where(
+      eq(
+        schema.contentDatabaseBodyHydrationQueue.id,
+        "queue_hydration-skip-held_1",
+      ),
+    );
+  await db
+    .update(schema.contentDatabaseItems)
+    .set({ bodyHydrationStatus: "hydrating" })
+    .where(eq(schema.contentDatabaseItems.id, "item_hydration-skip-held_1"));
+
+  const result = await hydrateQueuedBodies({
+    sourceId,
+    limit: 1,
+    preloadBodies: true,
+  });
+
+  expect(result).toMatchObject({
+    processed: 1,
+    succeeded: 1,
+    remaining: 1,
+    ready: 0,
+    nextAttemptAt: new Date(Date.parse(claimedAt) + 2 * 60_000).toISOString(),
+  });
+});
+
 it("bulk-persists pristine first-attempt Builder bodies without per-row reads", async () => {
   builderReadMock.calls = [];
   builderReadMock.singleEntryCalls = [];
@@ -4802,7 +5518,7 @@ it("repairs a stale remote body hash without overwriting a locally diverged docu
   expect(repairedValues[BUILDER_CMS_BODY_SIDECARS_KEY]).toBeTruthy();
   expect(after.status).toBe("hydrated");
   expect(after.version).toBe(
-    `${canonicalHash}:readable-native-images-authoritative-raw-baseline-v9`,
+    `${canonicalHash}:readable-native-images-authoritative-raw-baseline-v10`,
   );
   expect(after.queued).toBeNull();
   expect(builderReadMock.singleEntryCalls).toContainEqual({
@@ -4893,7 +5609,7 @@ it("preserves local content and the source baseline when Builder returns a confl
     documentId,
     position: 0,
     bodyHydrationStatus: "pending",
-    bodyHydrationVersion: `${publishedHash}:readable-native-images-authoritative-raw-baseline-v9`,
+    bodyHydrationVersion: `${publishedHash}:readable-native-images-authoritative-raw-baseline-v10`,
     createdAt: now,
     updatedAt: now,
   });
@@ -5129,6 +5845,718 @@ it("hydrates a provider-confirmed empty Builder body with terminal evidence", as
   expect(after.retryable).toBe(0);
   expect(after.queued).toBeNull();
 });
+
+it("leaves an empty Builder body pending when a save changes the row during the read", async () => {
+  builderReadMock.mode = "full";
+  builderReadMock.calls = [];
+  builderReadMock.singleEntryCalls = [];
+  const db = getDb();
+  const now = new Date().toISOString();
+  const model = "collection-hydration-empty-terminal";
+  const databaseId = "db_hydration_empty_raced";
+  const databaseDocId = "doc_db_hydration_empty_raced";
+  const documentId = "doc_hydration_empty_raced";
+  const itemId = "item_hydration_empty_raced";
+  const sourceId = "src_hydration_empty_raced";
+  const sourceRowId = "entry_hydration_empty_raced";
+  const readValues = {
+    "data.title": "Hydration empty raced",
+    "data.url": "/blog/hydration-empty-raced",
+    lastUpdated: "2026-01-01T00:00:00.000Z",
+    published: "published",
+  };
+  const savedValuesJson = JSON.stringify({
+    ...readValues,
+    "data.title": "Saved during the read",
+    [BUILDER_CMS_UNPUBLISHED_CHANGES_KEY]: JSON.stringify({
+      liveValues: { "data.title": "Hydration empty raced" },
+      liveLastUpdated: Date.parse(readValues.lastUpdated),
+    }),
+  });
+
+  await db.insert(schema.documents).values([
+    {
+      id: databaseDocId,
+      ownerEmail: OWNER,
+      title: "DB hydration empty raced",
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: documentId,
+      ownerEmail: OWNER,
+      parentId: databaseDocId,
+      title: "Hydration empty raced",
+      content: "",
+      createdAt: now,
+      updatedAt: now,
+    },
+  ]);
+  await db.insert(schema.contentDatabases).values({
+    id: databaseId,
+    ownerEmail: OWNER,
+    documentId: databaseDocId,
+    title: "DB hydration empty raced",
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.contentDatabaseSources).values({
+    id: sourceId,
+    ownerEmail: OWNER,
+    databaseId,
+    sourceType: "builder-cms",
+    sourceName: model,
+    sourceTable: model,
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.contentDatabaseItems).values({
+    id: itemId,
+    ownerEmail: OWNER,
+    databaseId,
+    documentId,
+    position: 0,
+    bodyHydrationStatus: "pending",
+    bodyHydrationError: null,
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.contentDatabaseSourceRows).values({
+    id: "row_hydration_empty_raced",
+    ownerEmail: OWNER,
+    sourceId,
+    databaseItemId: itemId,
+    documentId,
+    sourceRowId,
+    sourceQualifiedId: `builder-cms://${model}/${sourceRowId}`,
+    sourceDisplayKey: "Hydration empty raced",
+    sourceValuesJson: JSON.stringify(readValues),
+    provenance: "Builder CMS read adapter",
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.contentDatabaseBodyHydrationQueue).values({
+    id: "queue_hydration_empty_raced",
+    ownerEmail: OWNER,
+    sourceId,
+    databaseItemId: itemId,
+    documentId,
+    sourceRowId,
+    sourceTable: model,
+    sourceEntryJson: JSON.stringify({
+      id: sourceRowId,
+      model,
+      title: "Hydration empty raced",
+      urlPath: "/blog/hydration-empty-raced",
+      updatedAt: readValues.lastUpdated,
+      sourceValues: readValues,
+    }),
+    priority: 0,
+    attempts: 0,
+    createdAt: now,
+    updatedAt: now,
+  });
+  // A save from Content lands while the body read is in flight.
+  builderReadMock.beforeSingleEntryRead = async ({ entryId }) => {
+    if (entryId !== sourceRowId) return;
+    await db
+      .update(schema.contentDatabaseSourceRows)
+      .set({ sourceValuesJson: savedValuesJson })
+      .where(
+        eq(schema.contentDatabaseSourceRows.id, "row_hydration_empty_raced"),
+      );
+  };
+
+  await hydrateQueuedBodies({ sourceId, limit: 1, preloadBodies: true });
+
+  expect(builderReadMock.singleEntryCalls).toContainEqual({
+    model,
+    entryId: sourceRowId,
+  });
+  const [after] = await db
+    .select({
+      status: schema.contentDatabaseItems.bodyHydrationStatus,
+      error: schema.contentDatabaseItems.bodyHydrationError,
+      sourceValuesJson: schema.contentDatabaseSourceRows.sourceValuesJson,
+      queued: schema.contentDatabaseBodyHydrationQueue.id,
+    })
+    .from(schema.contentDatabaseItems)
+    .innerJoin(
+      schema.contentDatabaseSourceRows,
+      eq(
+        schema.contentDatabaseSourceRows.databaseItemId,
+        schema.contentDatabaseItems.id,
+      ),
+    )
+    .leftJoin(
+      schema.contentDatabaseBodyHydrationQueue,
+      eq(
+        schema.contentDatabaseBodyHydrationQueue.databaseItemId,
+        schema.contentDatabaseItems.id,
+      ),
+    )
+    .where(eq(schema.contentDatabaseItems.id, itemId));
+
+  expect(after.sourceValuesJson).toBe(savedValuesJson);
+  expect(after.status).toBe("pending");
+  expect(after.error).toBe(
+    "Skipped Builder body hydration because the source row changed during sync.",
+  );
+  expect(after.queued).toBe("queue_hydration_empty_raced");
+});
+
+it("keeps an empty body Content saved over a published entry through hydration", async () => {
+  builderReadMock.mode = "full";
+  builderReadMock.calls = [];
+  builderReadMock.singleEntryCalls = [];
+  const db = getDb();
+  const now = new Date().toISOString();
+  const model = "collection-saved-empty-body";
+  const databaseId = "db_saved_empty_body";
+  const databaseDocId = "doc_db_saved_empty_body";
+  const documentId = "doc_saved_empty_body";
+  const itemId = "item_saved_empty_body";
+  const sourceId = "src_saved_empty_body";
+  const sourceRowId = "entry_saved_empty_body";
+  const lastUpdated = "2026-01-01T00:00:00.000Z";
+  // The live body the read mock returns for this model.
+  const live = await withBuilderBodyValues({
+    id: sourceRowId,
+    model,
+    title: "Open live hydration",
+    urlPath: "/blog/open-live-hydration",
+    updatedAt: lastUpdated,
+    sourceValues: {
+      "data.title": "Open live hydration",
+      "data.url": "/blog/open-live-hydration",
+      lastUpdated,
+    },
+    rawEntry: {
+      id: sourceRowId,
+      model,
+      lastUpdated,
+      data: {
+        blocks: [
+          {
+            "@type": "@builder.io/sdk:Element",
+            "@version": 2,
+            id: "text-open-live",
+            component: {
+              name: "Text",
+              options: { text: "<p>Live opened row body from Builder.</p>" },
+            },
+          },
+        ],
+      },
+    },
+  });
+  const liveHash = live.sourceValues[BUILDER_CMS_BODY_BLOCKS_HASH_KEY];
+  expect(live.sourceValues[BUILDER_CMS_BODY_LOSSLESS_CONTENT_KEY]).toEqual(
+    expect.any(String),
+  );
+
+  await db.insert(schema.documents).values([
+    {
+      id: databaseDocId,
+      ownerEmail: OWNER,
+      title: "DB saved empty body",
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: documentId,
+      ownerEmail: OWNER,
+      parentId: databaseDocId,
+      title: "Open live hydration",
+      content: "",
+      createdAt: now,
+      updatedAt: now,
+    },
+  ]);
+  await db.insert(schema.contentDatabases).values({
+    id: databaseId,
+    ownerEmail: OWNER,
+    documentId: databaseDocId,
+    title: "DB saved empty body",
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.contentDatabaseSources).values({
+    id: sourceId,
+    ownerEmail: OWNER,
+    databaseId,
+    sourceType: "builder-cms",
+    sourceName: model,
+    sourceTable: model,
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.contentDatabaseItems).values({
+    id: itemId,
+    ownerEmail: OWNER,
+    databaseId,
+    documentId,
+    position: 0,
+    bodyHydrationStatus: "pending",
+    bodyHydrationError: null,
+    createdAt: now,
+    updatedAt: now,
+  });
+  // Content autosaved an empty body; the stored lossless copy is still the
+  // live body it saved over.
+  await db.insert(schema.contentDatabaseSourceRows).values({
+    id: "row_saved_empty_body",
+    ownerEmail: OWNER,
+    sourceId,
+    databaseItemId: itemId,
+    documentId,
+    sourceRowId,
+    sourceQualifiedId: `builder-cms://${model}/${sourceRowId}`,
+    sourceDisplayKey: "Open live hydration",
+    sourceValuesJson: JSON.stringify({
+      ...live.sourceValues,
+      published: "published",
+      [BUILDER_CMS_BODY_CONTENT_KEY]: "",
+      [BUILDER_CMS_BODY_BLOCKS_HASH_KEY]: builderBlocksHash([]),
+      [BUILDER_CMS_BODY_BLOCK_COUNT_KEY]: 0,
+      [BUILDER_CMS_UNPUBLISHED_CHANGES_KEY]: JSON.stringify({
+        liveValues: {},
+        liveLastUpdated: Date.parse(lastUpdated),
+        liveBlocksHash: liveHash,
+        liveBodyLastUpdated: Date.parse(lastUpdated),
+      }),
+    }),
+    provenance: "Builder CMS read adapter",
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.contentDatabaseBodyHydrationQueue).values({
+    id: "queue_saved_empty_body",
+    ownerEmail: OWNER,
+    sourceId,
+    databaseItemId: itemId,
+    documentId,
+    sourceRowId,
+    sourceTable: model,
+    sourceEntryJson: JSON.stringify({
+      id: sourceRowId,
+      model,
+      title: "Open live hydration",
+      urlPath: "/blog/open-live-hydration",
+      updatedAt: lastUpdated,
+      sourceValues: {
+        "data.title": "Open live hydration",
+        "data.url": "/blog/open-live-hydration",
+        lastUpdated,
+        published: "published",
+      },
+    }),
+    priority: 0,
+    attempts: 0,
+    createdAt: now,
+    updatedAt: now,
+  });
+
+  await hydrateQueuedBodies({ sourceId, limit: 1, preloadBodies: true });
+
+  const [after] = await db
+    .select({
+      content: schema.documents.content,
+      status: schema.contentDatabaseItems.bodyHydrationStatus,
+      reason: schema.contentDatabaseItems.bodyHydrationReason,
+      sourceValuesJson: schema.contentDatabaseSourceRows.sourceValuesJson,
+      queued: schema.contentDatabaseBodyHydrationQueue.id,
+    })
+    .from(schema.documents)
+    .innerJoin(
+      schema.contentDatabaseItems,
+      eq(schema.contentDatabaseItems.documentId, schema.documents.id),
+    )
+    .innerJoin(
+      schema.contentDatabaseSourceRows,
+      eq(
+        schema.contentDatabaseSourceRows.databaseItemId,
+        schema.contentDatabaseItems.id,
+      ),
+    )
+    .leftJoin(
+      schema.contentDatabaseBodyHydrationQueue,
+      eq(
+        schema.contentDatabaseBodyHydrationQueue.databaseItemId,
+        schema.contentDatabaseItems.id,
+      ),
+    )
+    .where(eq(schema.documents.id, documentId));
+
+  expect(after.content).toBe("");
+  expect(after.status).toBe("hydrated");
+  expect(after.reason).toBe("empty_body");
+  expect(after.queued).toBeNull();
+  const values = JSON.parse(after.sourceValuesJson);
+  expect(values[BUILDER_CMS_BODY_CONTENT_KEY]).toBe("");
+  expect(values[BUILDER_CMS_BODY_BLOCK_COUNT_KEY]).toBe(0);
+  expect(readBuilderCmsUnpublishedChanges(values)).toMatchObject({
+    state: "pending",
+    changes: { liveBlocksHash: liveHash },
+  });
+
+  // The next refresh reads the live body again and must not queue it.
+  const { enqueueBuilderBodyHydrationForItems } =
+    await import("./_database-source-utils.js");
+  await enqueueBuilderBodyHydrationForItems({
+    sourceId,
+    ownerEmail: OWNER,
+    orgId: null,
+    sourceTable: model,
+    items: [
+      {
+        id: itemId,
+        databaseId,
+        document: { id: documentId } as ContentDatabaseItem["document"],
+        position: 0,
+        properties: [],
+      },
+    ],
+    builderEntriesByDocumentId: new Map([[documentId, live]]),
+    now: new Date().toISOString(),
+    processInBackground: false,
+  });
+  const requeued = await db
+    .select({ id: schema.contentDatabaseBodyHydrationQueue.id })
+    .from(schema.contentDatabaseBodyHydrationQueue)
+    .where(eq(schema.contentDatabaseBodyHydrationQueue.databaseItemId, itemId));
+  expect(requeued).toEqual([]);
+});
+
+it("lets an empty body Builder published replace a saved body through hydration", async () => {
+  const db = getDb();
+  const now = new Date().toISOString();
+  const model = "collection-published-empty-body";
+  const databaseId = "db_published_empty_body";
+  const databaseDocId = "doc_db_published_empty_body";
+  const documentId = "doc_published_empty_body";
+  const itemId = "item_published_empty_body";
+  const sourceId = "src_published_empty_body";
+  const sourceRowId = "entry_published_empty_body";
+  const savedAt = "2026-01-01T00:00:00.000Z";
+  const publishedAt = "2026-01-02T00:00:00.000Z";
+  const live = await withBuilderBodyValues({
+    id: sourceRowId,
+    model,
+    title: "Published empty body",
+    urlPath: "/blog/published-empty-body",
+    updatedAt: savedAt,
+    sourceValues: {
+      "data.title": "Published empty body",
+      "data.url": "/blog/published-empty-body",
+      lastUpdated: savedAt,
+    },
+    rawEntry: {
+      id: sourceRowId,
+      model,
+      lastUpdated: savedAt,
+      data: {
+        blocks: [
+          {
+            "@type": "@builder.io/sdk:Element",
+            "@version": 2,
+            id: "text-published-empty",
+            component: {
+              name: "Text",
+              options: { text: "<p>Live body before the save.</p>" },
+            },
+          },
+        ],
+      },
+    },
+  });
+
+  await db.insert(schema.documents).values([
+    {
+      id: databaseDocId,
+      ownerEmail: OWNER,
+      title: "DB published empty body",
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: documentId,
+      ownerEmail: OWNER,
+      parentId: databaseDocId,
+      title: "Published empty body",
+      content: "Saved Content body.",
+      createdAt: now,
+      updatedAt: now,
+    },
+  ]);
+  await db.insert(schema.contentDatabases).values({
+    id: databaseId,
+    ownerEmail: OWNER,
+    documentId: databaseDocId,
+    title: "DB published empty body",
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.contentDatabaseSources).values({
+    id: sourceId,
+    ownerEmail: OWNER,
+    databaseId,
+    sourceType: "builder-cms",
+    sourceName: model,
+    sourceTable: model,
+    createdAt: now,
+    updatedAt: now,
+  });
+  await db.insert(schema.contentDatabaseItems).values({
+    id: itemId,
+    ownerEmail: OWNER,
+    databaseId,
+    documentId,
+    position: 0,
+    bodyHydrationStatus: "pending",
+    bodyHydrationError: null,
+    createdAt: now,
+    updatedAt: now,
+  });
+  // Content autosaved a body over the live one; the stored lossless copy is
+  // still the live body.
+  await db.insert(schema.contentDatabaseSourceRows).values({
+    id: "row_published_empty_body",
+    ownerEmail: OWNER,
+    sourceId,
+    databaseItemId: itemId,
+    documentId,
+    sourceRowId,
+    sourceQualifiedId: `builder-cms://${model}/${sourceRowId}`,
+    sourceDisplayKey: "Published empty body",
+    sourceValuesJson: JSON.stringify({
+      ...live.sourceValues,
+      published: "published",
+      [BUILDER_CMS_BODY_CONTENT_KEY]: "Saved Content body.",
+      [BUILDER_CMS_BODY_BLOCKS_HASH_KEY]: "saved-body-hash",
+      [BUILDER_CMS_BODY_BLOCK_COUNT_KEY]: 1,
+      [BUILDER_CMS_UNPUBLISHED_CHANGES_KEY]: JSON.stringify({
+        liveValues: {},
+        liveLastUpdated: Date.parse(savedAt),
+        liveBlocksHash: live.sourceValues[BUILDER_CMS_BODY_BLOCKS_HASH_KEY],
+        liveBodyLastUpdated: Date.parse(savedAt),
+      }),
+    }),
+    provenance: "Builder CMS read adapter",
+    createdAt: now,
+    updatedAt: now,
+  });
+  // Builder then published an empty body.
+  await db.insert(schema.contentDatabaseBodyHydrationQueue).values({
+    id: "queue_published_empty_body",
+    ownerEmail: OWNER,
+    sourceId,
+    databaseItemId: itemId,
+    documentId,
+    sourceRowId,
+    sourceTable: model,
+    sourceEntryJson: JSON.stringify({
+      id: sourceRowId,
+      model,
+      title: "Published empty body",
+      urlPath: "/blog/published-empty-body",
+      updatedAt: publishedAt,
+      sourceValues: {
+        "data.title": "Published empty body",
+        "data.url": "/blog/published-empty-body",
+        lastUpdated: publishedAt,
+        published: "published",
+        [BUILDER_CMS_BODY_BLOCK_COUNT_KEY]: 0,
+      },
+      rawEntry: {
+        id: sourceRowId,
+        model,
+        lastUpdated: publishedAt,
+        data: { blocks: [] },
+      },
+    }),
+    priority: 0,
+    attempts: 0,
+    createdAt: now,
+    updatedAt: now,
+  });
+  const {
+    builderStatusPropertyId,
+    ensureBuilderStatusProperty,
+    writeBuilderStatusValues,
+  } = await import("./_builder-status-property.js");
+  const builderStatus = async () => {
+    const [value] = await db
+      .select({ valueJson: schema.documentPropertyValues.valueJson })
+      .from(schema.documentPropertyValues)
+      .where(
+        and(
+          eq(
+            schema.documentPropertyValues.propertyId,
+            builderStatusPropertyId(databaseId),
+          ),
+          eq(schema.documentPropertyValues.documentId, documentId),
+        ),
+      );
+    return value ? JSON.parse(value.valueJson) : null;
+  };
+  const [savedRow] = await db
+    .select({
+      sourceValuesJson: schema.contentDatabaseSourceRows.sourceValuesJson,
+    })
+    .from(schema.contentDatabaseSourceRows)
+    .where(eq(schema.contentDatabaseSourceRows.id, "row_published_empty_body"));
+  await ensureBuilderStatusProperty({ sourceId, now });
+  await writeBuilderStatusValues(db, {
+    sourceId,
+    rows: [{ documentId, sourceValues: JSON.parse(savedRow.sourceValuesJson) }],
+    now,
+  });
+  expect(await builderStatus()).toBe("unpublished_changes");
+
+  await hydrateQueuedBodies({ sourceId, limit: 1 });
+  // Builder's publish replaced Content's saved changes.
+  expect(await builderStatus()).toBe("published");
+
+  const [after] = await db
+    .select({
+      content: schema.documents.content,
+      status: schema.contentDatabaseItems.bodyHydrationStatus,
+      reason: schema.contentDatabaseItems.bodyHydrationReason,
+      sourceValuesJson: schema.contentDatabaseSourceRows.sourceValuesJson,
+    })
+    .from(schema.documents)
+    .innerJoin(
+      schema.contentDatabaseItems,
+      eq(schema.contentDatabaseItems.documentId, schema.documents.id),
+    )
+    .innerJoin(
+      schema.contentDatabaseSourceRows,
+      eq(
+        schema.contentDatabaseSourceRows.databaseItemId,
+        schema.contentDatabaseItems.id,
+      ),
+    )
+    .where(eq(schema.documents.id, documentId));
+
+  expect(after.content).toBe("");
+  expect(after.status).toBe("hydrated");
+  expect(after.reason).toBe("empty_body");
+  const values = JSON.parse(after.sourceValuesJson);
+  expect(values[BUILDER_CMS_BODY_CONTENT_KEY] ?? "").toBe("");
+  expect(values[BUILDER_CMS_BODY_BLOCK_COUNT_KEY]).toBe(0);
+  expect(values).not.toHaveProperty(BUILDER_CMS_UNPUBLISHED_CHANGES_KEY);
+});
+
+it.each([
+  { status: "error", retryable: 1, retryTerminal: undefined, read: true },
+  { status: "error", retryable: 0, retryTerminal: undefined, read: false },
+  { status: "error", retryable: 0, retryTerminal: true, read: true },
+  {
+    status: "unavailable",
+    retryable: 0,
+    retryTerminal: undefined,
+    read: false,
+  },
+  { status: "unavailable", retryable: 0, retryTerminal: true, read: true },
+])(
+  "reads a failed body again for its article: $status, $retryable retryable, $retryTerminal terminal",
+  async ({ status, retryable, retryTerminal, read }) => {
+    const db = getDb();
+    const now = new Date().toISOString();
+    const key = `retry_terminal_${status}_${retryable}_${retryTerminal ?? false}`;
+    const databaseDocId = `doc_db_${key}`;
+    const documentId = `doc_${key}`;
+    const itemId = `item_${key}`;
+    const sourceId = `src_${key}`;
+
+    await db.insert(schema.documents).values([
+      {
+        id: databaseDocId,
+        ownerEmail: OWNER,
+        title: "DB retry terminal",
+        createdAt: now,
+        updatedAt: now,
+      },
+      {
+        id: documentId,
+        ownerEmail: OWNER,
+        parentId: databaseDocId,
+        title: "Retry terminal",
+        content: "",
+        createdAt: now,
+        updatedAt: now,
+      },
+    ]);
+    await db.insert(schema.contentDatabases).values({
+      id: `db_${key}`,
+      ownerEmail: OWNER,
+      documentId: databaseDocId,
+      title: "DB retry terminal",
+      createdAt: now,
+      updatedAt: now,
+    });
+    await db.insert(schema.contentDatabaseSources).values({
+      id: sourceId,
+      ownerEmail: OWNER,
+      databaseId: `db_${key}`,
+      sourceType: "builder-cms",
+      sourceName: "collection-explicit-retry",
+      sourceTable: "collection-explicit-retry",
+      createdAt: now,
+      updatedAt: now,
+    });
+    await db.insert(schema.contentDatabaseItems).values({
+      id: itemId,
+      ownerEmail: OWNER,
+      databaseId: `db_${key}`,
+      documentId,
+      position: 0,
+      bodyHydrationStatus: status,
+      bodyHydrationError: "Content could not construct a Builder body.",
+      bodyHydrationReason: "conversion_failed",
+      bodyHydrationProviderStatus: "local_source_record",
+      bodyHydrationAttemptCount: 5,
+      bodyHydrationRetryable: retryable,
+      createdAt: now,
+      updatedAt: now,
+    });
+    await db.insert(schema.contentDatabaseSourceRows).values({
+      id: `row_${key}`,
+      ownerEmail: OWNER,
+      sourceId,
+      databaseItemId: itemId,
+      documentId,
+      sourceRowId: "entry_explicit_retry",
+      sourceQualifiedId:
+        "builder-cms://collection-explicit-retry/entry_explicit_retry",
+      sourceDisplayKey: "Retry terminal",
+      sourceValuesJson: JSON.stringify({
+        "data.title": "Explicit retry",
+        "data.url": "/blog/explicit-retry",
+        lastUpdated: "2026-01-01T00:00:00.000Z",
+      }),
+      provenance: "Builder CMS read adapter",
+      createdAt: now,
+      updatedAt: now,
+    });
+
+    const result = await hydrateQueuedBodies({
+      sourceId,
+      documentId,
+      limit: 1,
+      retryFailed: true,
+      retryTerminal,
+    });
+
+    expect(result).toMatchObject({ succeeded: read ? 1 : 0, failed: 0 });
+    const [item] = await db
+      .select({ status: schema.contentDatabaseItems.bodyHydrationStatus })
+      .from(schema.contentDatabaseItems)
+      .where(eq(schema.contentDatabaseItems.id, itemId));
+    expect(item.status).toBe(read ? "hydrated" : status);
+  },
+);
 
 it("explicitly retries a terminal retryable Builder hydration while preserving evidence until processing", async () => {
   const db = getDb();

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 
 import { fail } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
+import { isUniqueViolation } from "@agent-native/core/db";
 import {
   getRequestRunContext,
   getRequestUserEmail,
@@ -9,31 +10,41 @@ import {
 } from "@agent-native/core/server";
 import { backgroundAgentTurnIdForReceipt } from "@agent-native/core/shared";
 import { assertAccess } from "@agent-native/core/sharing";
-import { and, asc, desc, eq, inArray, notInArray, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  inArray,
+  isNull,
+  ne,
+  notInArray,
+  sql,
+} from "drizzle-orm";
 import { z } from "zod";
 
+import { assertAiMayAnswerOnPage } from "../../actions/_document-agent-lock.js";
 import { documentRevisionToken } from "../../actions/_document-edit-mutation.js";
 import { commentIdForIdempotency } from "../../actions/add-comment.js";
-import type {
-  CommentAiErrorCode,
-  CommentAiIntent,
-  CommentAiPendingSession,
-  CommentAiRequest,
-  CommentAiSessionStatus,
-  CommentAiStatus,
-  CommentAiSubmittedMode,
-  StartCommentAiResult,
+import { blocksFieldId } from "../../shared/blocks-field-identity.js";
+import { blocksFieldSuggestionRevision } from "../../shared/blocks-field-suggestions.js";
+import {
+  ACTIVE_COMMENT_AI_STATUSES,
+  type CommentAiErrorCode,
+  type CommentAiIntent,
+  type CommentAiPendingSession,
+  type CommentAiRequest,
+  type CommentAiSessionStatus,
+  type CommentAiStatus,
+  type CommentAiSubmittedMode,
+  type StartCommentAiResult,
 } from "../../shared/comment-ai.js";
 import { getDb, schema } from "../db/index.js";
+import { resolveCommentBlocksField } from "./comment-blocks-field.js";
+import { documentContentHash } from "./document-revision.js";
 
-const ACTIVE_STATUSES = [
-  "classifying",
-  "classified",
-  "queued",
-  "running",
-  "refreshing",
-] as const;
 const TERMINAL_SUCCESS = ["replied", "suggested", "resolved"] as const;
+const RESTARTABLE = ["needs-review", "failed", "cancelled"] as const;
 const MAX_ATTEMPTS = 2;
 
 export const commentAiIntentSchema = z.enum([
@@ -113,10 +124,62 @@ const resultSchema = z.object({
   undoable: z.boolean().optional(),
   undone: z.boolean().optional(),
 });
+const backgroundSessionSchema = z.object({
+  operationId: z.string(),
+  threadId: z.string(),
+  turnId: z.string(),
+  scope: z.union([commentAiScopeSchema, commentAiClassifierScopeSchema]),
+  actionScope: z.union([
+    commentAiActionScopeSchema,
+    commentAiClassifierActionScopeSchema,
+  ]),
+  model: z.string().optional(),
+  engine: z.string().optional(),
+});
+export const startCommentAiResultSchema = z.object({
+  operationId: z.string(),
+  requestId: z.string(),
+  documentId: z.string(),
+  threadId: z.string(),
+  rootCommentId: z.string(),
+  submittedMode: commentAiSubmittedModeSchema.optional(),
+  instructions: z.string().optional(),
+  submittedProvider: z.string().nullable().optional(),
+  submittedModel: z.string().nullable().optional(),
+  submittedEngine: z.string().nullable().optional(),
+  continuationOfRequestId: z.string().nullable().optional(),
+  intent: commentAiIntentSchema.nullable(),
+  status: statusSchema,
+  attemptId: z.string().nullable(),
+  attemptCount: z.number(),
+  runId: z.string().nullable(),
+  agentThreadId: z.string().nullable(),
+  agentTurnId: z.string().nullable(),
+  model: z.string().nullable(),
+  engine: z.string().nullable(),
+  result: resultSchema.nullable(),
+  errorCode: errorCodeSchema,
+  error: z.string().nullable(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+  outcome: z.enum(["confirmed-start", "busy"]),
+  dispatch: z.boolean(),
+  pendingSession: z.object({
+    phase: z.enum(["classification", "execution"]),
+    backgroundSession: backgroundSessionSchema,
+    prompt: z.string(),
+    context: z.string().optional(),
+  }),
+  backgroundSession: backgroundSessionSchema,
+  actionScope: backgroundSessionSchema.shape.actionScope,
+  prompt: z.string(),
+  context: z.string().optional(),
+});
 type RequestRow = typeof schema.commentAiRequests.$inferSelect;
 export type CommentAiAttemptRow = typeof schema.commentAiAttempts.$inferSelect;
 type CommentRow = typeof schema.documentComments.$inferSelect;
 type CommentSource = Awaited<ReturnType<typeof readCommentAiSource>>;
+type DocumentRow = typeof schema.documents.$inferSelect;
 type CommentAiActionSurfaceDetails = {
   ownerEmail: string | null;
   threadId?: string;
@@ -211,6 +274,17 @@ function receiptCommentIds(request: RequestRow) {
 function relevantComments(request: RequestRow, comments: CommentRow[]) {
   const receipts = receiptCommentIds(request);
   return comments.filter((comment) => !receipts.has(comment.id));
+}
+
+function assertConversationFits(comments: CommentRow[]) {
+  if (
+    comments.length > 100 ||
+    comments.reduce((size, comment) => size + comment.content.length, 0) > 24000
+  ) {
+    throw new Error(
+      "This conversation is too large for one comment AI operation",
+    );
+  }
 }
 
 function currentThreadDigest(request: RequestRow, comments: CommentRow[]) {
@@ -359,7 +433,83 @@ export async function readCommentAiSource(
       "The selected comment no longer belongs to this Page and thread",
     );
   }
-  return { document, comments, root };
+  const field = await resolveCommentBlocksField(document.id, root.fieldId);
+  if (root.fieldId && !field.fieldId) {
+    // The thread's tab became the Collection's primary field, whose text is
+    // the body now; the thread's anchor is in text that's gone.
+    throw operationError(
+      "permission_changed",
+      "This comment's tab is unavailable for Ask AI",
+    );
+  }
+  const text = await readCommentAiText(
+    getDb(),
+    document,
+    field.fieldId ?? "body",
+    field.fieldName,
+  );
+  return { document, comments, root, text };
+}
+
+/**
+ * The text a comment thread is on, which Ask AI reads and suggests edits to:
+ * the Page body, or the Blocks field tab the thread is in.
+ */
+export interface CommentAiText {
+  /** "body", or the tab's field id. */
+  fieldId: string;
+  /** The tab's name; null for the body. */
+  fieldName: string | null;
+  content: string;
+  /** Changes whenever the text does; an attempt reasons at one. */
+  revision: string;
+  /** The base revision a suggestion on this text is made at. */
+  suggestionBase: string;
+}
+
+/** Reads `fieldId`'s text, inside a transaction when `db` is one. */
+export async function readCommentAiText(
+  db: Pick<ReturnType<typeof getDb>, "select">,
+  document: DocumentRow,
+  fieldId: string,
+  fieldName: string | null = null,
+): Promise<CommentAiText> {
+  if (fieldId === "body") {
+    return {
+      fieldId,
+      fieldName: null,
+      content: document.content,
+      revision: documentRevisionToken(document.bodyRevision, document.content),
+      suggestionBase: document.updatedAt,
+    };
+  }
+  // A tab that was never written has no rows yet: it is empty, at revision 0.
+  const [{ content } = { content: "" }] = await db
+    .select({ content: schema.documentBlockFieldContents.content })
+    .from(schema.documentBlockFieldContents)
+    .where(
+      and(
+        eq(schema.documentBlockFieldContents.documentId, document.id),
+        eq(schema.documentBlockFieldContents.propertyId, fieldId),
+      ),
+    )
+    .limit(1);
+  const [{ revision } = { revision: 0 }] = await db
+    .select({ revision: schema.documentBlockFields.revision })
+    .from(schema.documentBlockFields)
+    .where(
+      eq(schema.documentBlockFields.id, blocksFieldId(document.id, fieldId)),
+    )
+    .limit(1);
+  // The revision the tab's own suggestions are made at, as its editor reads it.
+  const suggestionBase = blocksFieldSuggestionRevision(fieldId, revision);
+  return {
+    fieldId,
+    fieldName,
+    content,
+    revision: `${suggestionBase}:${documentContentHash(content)}`,
+    suggestionBase,
+  };
 }
 
 function assertSubmittedCommentContext(
@@ -480,7 +630,11 @@ function executionContext(request: RequestRow) {
   const continuation = request.continuationOfRequestId
     ? ` This operation continues the prior request ${request.continuationOfRequestId} on the same comment; use only the current scoped comment context as authority.`
     : "";
-  return `Original comment: /page/${encodeURIComponent(request.documentId)}?comment=${encodeURIComponent(request.threadId)}.${continuation} Read the scoped context before acting and follow any refresh instruction before publishing.`;
+  const tab =
+    request.fieldId === "body"
+      ? ""
+      : " The comment is in one of the Page's Blocks field tabs, not its body: the scoped context's content is that tab's text, and any edit you suggest is to it.";
+  return `Original comment: /page/${encodeURIComponent(request.documentId)}?comment=${encodeURIComponent(request.threadId)}.${tab}${continuation} Read the scoped context before acting and follow any refresh instruction before publishing.`;
 }
 
 function pendingSession(request: RequestRow): CommentAiPendingSession | null {
@@ -489,7 +643,11 @@ function pendingSession(request: RequestRow): CommentAiPendingSession | null {
       phase: "classification",
       backgroundSession: classificationBackgroundSession(request),
       prompt: request.instructions,
-      context: `Classify this request by calling submit-comment-ai-classification exactly once. Choose reply for conversation or explanation, suggest for uncertain or reviewable action, and apply-resolve only for a clear instruction to change the Page and resolve the comment.${
+      context: `Classify this request by calling submit-comment-ai-classification exactly once. ${
+        request.fieldId === "body"
+          ? "Choose reply for conversation or explanation, suggest for uncertain or reviewable action, and apply-resolve only for a clear instruction to change the Page and resolve the comment."
+          : "The comment is in one of the Page's Blocks field tabs, where changes are only suggested: choose reply for conversation or explanation, and suggest for any change to the text."
+      }${
         request.continuationOfRequestId
           ? " This is a follow-up on a comment the AI already answered or proposed a change for: asking for a different or adjusted change is suggest unless it explicitly asks to apply the change now."
           : ""
@@ -603,8 +761,7 @@ export async function startCommentAiRequest(
       (continuation.id === args.requestId ||
         continuation.documentId !== args.documentId ||
         continuation.threadId !== args.threadId ||
-        continuation.rootCommentId !== args.rootCommentId ||
-        !continuation.agentThreadId)
+        continuation.rootCommentId !== args.rootCommentId)
     ) {
       fail("The prior Comment AI request cannot continue this comment", {
         statusCode: 409,
@@ -612,12 +769,10 @@ export async function startCommentAiRequest(
       });
     }
     if (
-      continuation &&
-      resolvedIntent === "reply" &&
-      args.agentThreadId?.trim() &&
-      args.agentThreadId.trim() !== continuation.agentThreadId
+      continuation?.agentThreadId &&
+      args.agentThreadId?.trim() === continuation.agentThreadId
     ) {
-      fail("The continuation thread does not match the prior request", {
+      fail("A follow-up needs its own agent thread", {
         statusCode: 409,
         errorCode: "comment_ai_thread_conflict",
       });
@@ -626,60 +781,76 @@ export async function startCommentAiRequest(
       ...args,
       intent: resolvedIntent ?? "reply",
     });
+    assertAiMayAnswerOnPage(source.document);
     if (source.root.resolved)
       throw new Error("Reopen the comment before asking AI");
-    if (
-      source.comments.length > 100 ||
-      source.comments.reduce(
-        (size, comment) => size + comment.content.length,
-        0,
-      ) > 24000
-    ) {
-      throw new Error(
-        "This conversation is too large for one comment AI operation",
-      );
+    if (source.text.fieldId !== "body" && resolvedIntent === "apply-resolve") {
+      // A tab's changes are suggested for review, never applied straight.
+      fail("Ask AI can reply or suggest changes in a tab, but not apply them", {
+        statusCode: 400,
+        errorCode: "comment_ai_field_unsupported",
+      });
     }
+    assertConversationFits(source.comments);
     const agentThreadId =
-      (resolvedIntent === "reply" ? continuation?.agentThreadId : null) ||
-      args.agentThreadId?.trim() ||
-      `comment-ai-${crypto.randomUUID()}`;
+      args.agentThreadId?.trim() || `comment-ai-${crypto.randomUUID()}`;
     const classificationThreadId =
       submission.submittedMode === "auto"
         ? `comment-ai-classifier-${crypto.randomUUID()}`
         : null;
     const snapshot = snapshotComments(source.comments);
-    const inserted = await db
-      .insert(schema.commentAiRequests)
-      .values({
-        id: args.requestId,
-        ownerEmail: source.document.ownerEmail,
-        requesterEmail: email,
-        documentId: args.documentId,
-        threadId: args.threadId,
-        rootCommentId: args.rootCommentId,
-        fieldId: "body",
-        intent: resolvedIntent ?? "unresolved",
-        submittedMode: submission.submittedMode,
-        instructions: submission.instructions,
-        submittedProvider: submission.provider,
-        submittedModel: submission.model,
-        submittedEngine: submission.engine,
-        status: resolvedIntent ? "queued" : "classifying",
-        submittedThreadDigest: commentThreadDigest(source.comments),
-        submittedSnapshotJson: JSON.stringify(snapshot),
-        threadDigest: commentThreadDigest(source.comments),
-        snapshotJson: JSON.stringify(snapshot),
-        baseRevision: documentRevisionToken(
-          source.document.bodyRevision,
-          source.document.content,
-        ),
-        suggestionRevision: source.document.updatedAt,
-        agentThreadId,
-        classificationThreadId,
-        continuationOfRequestId: continuation?.id ?? null,
-      })
-      .onConflictDoNothing()
-      .returning();
+    const inserted = await db.transaction(async (tx) => {
+      // Locked as delete-comment locks it, so the thread can't be deleted
+      // between the check that it's still here and the insert.
+      const roots = await tx
+        .select({ id: schema.documentComments.id })
+        .from(schema.documentComments)
+        .where(
+          and(
+            eq(schema.documentComments.id, args.rootCommentId),
+            eq(schema.documentComments.documentId, args.documentId),
+            eq(schema.documentComments.threadId, args.threadId),
+            isNull(schema.documentComments.parentId),
+          ),
+        )
+        .limit(1)
+        .for("update");
+      if (roots.length === 0) {
+        throw operationError(
+          "root_comment_changed",
+          "The selected comment no longer belongs to this Page and thread",
+        );
+      }
+      return tx
+        .insert(schema.commentAiRequests)
+        .values({
+          id: args.requestId,
+          ownerEmail: source.document.ownerEmail,
+          requesterEmail: email,
+          documentId: args.documentId,
+          threadId: args.threadId,
+          rootCommentId: args.rootCommentId,
+          fieldId: source.text.fieldId,
+          intent: resolvedIntent ?? "unresolved",
+          submittedMode: submission.submittedMode,
+          instructions: submission.instructions,
+          submittedProvider: submission.provider,
+          submittedModel: submission.model,
+          submittedEngine: submission.engine,
+          status: resolvedIntent ? "queued" : "classifying",
+          submittedThreadDigest: commentThreadDigest(source.comments),
+          submittedSnapshotJson: JSON.stringify(snapshot),
+          threadDigest: commentThreadDigest(source.comments),
+          snapshotJson: JSON.stringify(snapshot),
+          baseRevision: source.text.revision,
+          suggestionRevision: source.text.suggestionBase,
+          agentThreadId,
+          classificationThreadId,
+          continuationOfRequestId: continuation?.id ?? null,
+        })
+        .onConflictDoNothing()
+        .returning();
+    });
     if (inserted[0]) {
       request = inserted[0];
       dispatch = true;
@@ -691,7 +862,9 @@ export async function startCommentAiRequest(
           and(
             eq(schema.commentAiRequests.documentId, args.documentId),
             eq(schema.commentAiRequests.rootCommentId, args.rootCommentId),
-            inArray(schema.commentAiRequests.status, [...ACTIVE_STATUSES]),
+            inArray(schema.commentAiRequests.status, [
+              ...ACTIVE_COMMENT_AI_STATUSES,
+            ]),
           ),
         )
         .limit(1);
@@ -784,6 +957,159 @@ export async function startCommentAiRequest(
     actionScope: next.backgroundSession.actionScope,
     prompt: next.prompt,
     context: next.context,
+  };
+}
+
+export async function restartCommentAiRequest(args: {
+  requestId: string;
+  expectedUpdatedAt: string;
+}): Promise<StartCommentAiResult> {
+  const request = await loadCommentAiRequest(args.requestId);
+  if (request.updatedAt !== args.expectedUpdatedAt) {
+    fail("This AI request changed while Retry started it. Try again.", {
+      statusCode: 409,
+      errorCode: "comment_ai_operation_conflict",
+    });
+  }
+  const restartable = [
+    ...RESTARTABLE,
+    "classifying",
+    "classified",
+    "queued",
+  ] as const;
+  if (!restartable.includes(request.status as (typeof restartable)[number])) {
+    fail("AI is still working on this comment", {
+      statusCode: 409,
+      errorCode: "comment_ai_operation_conflict",
+    });
+  }
+  if (serializeCommentAiRequest(request).result?.editApplied) {
+    fail("AI already changed the page for this comment", {
+      statusCode: 409,
+      errorCode: "comment_ai_edit_applied",
+    });
+  }
+  const intent =
+    request.intent === "unresolved"
+      ? null
+      : commentAiIntentSchema.parse(request.intent);
+  const source = await readCommentAiSource({
+    ...request,
+    intent: intent ?? "reply",
+  });
+  assertAiMayAnswerOnPage(source.document);
+  if (source.root.resolved) {
+    fail("Reopen the comment before asking AI", {
+      statusCode: 409,
+      errorCode: "comment_ai_thread_resolved",
+    });
+  }
+  assertConversationFits(source.comments);
+  const others = await getDb()
+    .select({ id: schema.commentAiRequests.id })
+    .from(schema.commentAiRequests)
+    .where(
+      and(
+        eq(schema.commentAiRequests.documentId, request.documentId),
+        eq(schema.commentAiRequests.rootCommentId, request.rootCommentId),
+        inArray(schema.commentAiRequests.status, [
+          ...ACTIVE_COMMENT_AI_STATUSES,
+        ]),
+        ne(schema.commentAiRequests.id, request.id),
+      ),
+    )
+    .limit(1);
+  if (others.length > 0) {
+    fail("AI is already working on a newer message in this comment", {
+      statusCode: 409,
+      errorCode: "comment_ai_already_active",
+    });
+  }
+
+  const comments = relevantComments(request, source.comments);
+  const digest = commentThreadDigest(comments);
+  const snapshot = JSON.stringify(snapshotComments(comments));
+  const agentThreadId = `comment-ai-${crypto.randomUUID()}`;
+  const classificationThreadId = intent
+    ? null
+    : `comment-ai-classifier-${crypto.randomUUID()}`;
+  const now = new Date().toISOString();
+  const updated = await getDb()
+    .transaction(async (tx) => {
+      const rows = await tx
+        .update(schema.commentAiRequests)
+        .set({
+          status: intent ? "queued" : "classifying",
+          agentThreadId,
+          agentTurnId: intent
+            ? backgroundAgentTurnIdForReceipt(agentThreadId, request.id)
+            : null,
+          ...(classificationThreadId && {
+            classificationThreadId,
+            classificationTurnId: backgroundAgentTurnIdForReceipt(
+              classificationThreadId,
+              `${request.id}:classification`,
+            ),
+          }),
+          activeAttemptId: null,
+          submittedThreadDigest: digest,
+          submittedSnapshotJson: snapshot,
+          threadDigest: digest,
+          snapshotJson: snapshot,
+          errorCode: null,
+          error: null,
+          updatedAt: now,
+        })
+        .where(
+          and(
+            eq(schema.commentAiRequests.id, request.id),
+            eq(schema.commentAiRequests.status, request.status),
+            eq(schema.commentAiRequests.updatedAt, request.updatedAt),
+          ),
+        )
+        .returning();
+      if (rows.length > 0 && request.activeAttemptId) {
+        await tx
+          .update(schema.commentAiAttempts)
+          .set({ status: "superseded", updatedAt: now })
+          .where(eq(schema.commentAiAttempts.id, request.activeAttemptId));
+      }
+      return rows;
+    })
+    .catch((error: unknown) => {
+      if (isUniqueViolation(error)) {
+        fail("AI is already working on a newer message in this comment", {
+          statusCode: 409,
+          errorCode: "comment_ai_already_active",
+        });
+      }
+      throw error;
+    });
+  const restarted = updated[0] as (typeof updated)[number] | undefined;
+  if (!restarted) {
+    fail("This AI request changed while Retry started it. Try again.", {
+      statusCode: 409,
+      errorCode: "comment_ai_operation_conflict",
+    });
+  }
+  await writeAppState("comment-ai-request", {
+    operationId: restarted.id,
+    documentId: restarted.documentId,
+    fieldId: restarted.fieldId,
+    threadId: restarted.threadId,
+    intent,
+  });
+  const next = pendingSession(restarted);
+  if (!next) throw new Error("Comment AI session is unavailable");
+  return {
+    ...serializeCommentAiRequest(restarted),
+    outcome: "confirmed-start",
+    dispatch: true,
+    pendingSession: next,
+    backgroundSession: next.backgroundSession,
+    actionScope: next.backgroundSession.actionScope,
+    prompt: next.prompt,
+    ...(next.context === undefined ? {} : { context: next.context }),
   };
 }
 
@@ -976,6 +1302,37 @@ export async function resolveCommentAiActionSurface(
       statusCode: 409,
       errorCode: "comment_ai_binding_missing",
     });
+  } else if (
+    details.requestedTurnId &&
+    details.requestedTurnId !== request.agentTurnId &&
+    RESTARTABLE.includes(request.status as (typeof RESTARTABLE)[number])
+  ) {
+    const bound = await getDb()
+      .update(schema.commentAiRequests)
+      .set({
+        agentTurnId: details.requestedTurnId,
+        updatedAt: new Date().toISOString(),
+      })
+      .where(
+        and(
+          eq(schema.commentAiRequests.id, request.id),
+          eq(schema.commentAiRequests.agentTurnId, request.agentTurnId),
+          inArray(schema.commentAiRequests.status, [...RESTARTABLE]),
+        ),
+      )
+      .returning({ id: schema.commentAiRequests.id });
+    if (bound.length === 0) {
+      const current = await loadCommentAiRequest(
+        request.id,
+        details.ownerEmail ?? undefined,
+      );
+      if (current.agentTurnId !== details.requestedTurnId) {
+        fail("This agent turn is not bound to the selected comment operation", {
+          statusCode: 409,
+          errorCode: "comment_ai_turn_conflict",
+        });
+      }
+    }
   }
   const operation = {
     reply: "reply-to-comment-ai-request",
@@ -996,10 +1353,16 @@ export async function submitCommentAiClassification(intent: CommentAiIntent) {
   if (!run) throw new Error("This classification requires a scoped agent run");
   const scope = commentAiClassifierActionScopeSchema.parse(run.actionScope);
   let request = await loadCommentAiRequest(scope.requestId);
-  if (run.threadId !== request.classificationThreadId) {
+  const classifierThreadId = request.classificationThreadId;
+  if (!classifierThreadId || run.threadId !== classifierThreadId) {
     throw new Error("This classifier thread is not bound to the operation");
   }
-  const resolvedIntent = commentAiIntentSchema.parse(intent);
+  const classified = commentAiIntentSchema.parse(intent);
+  // A tab's changes are suggested for review, never applied straight.
+  const resolvedIntent =
+    classified === "apply-resolve" && request.fieldId !== "body"
+      ? "suggest"
+      : classified;
   if (request.status !== "classifying") {
     if (
       request.submittedMode === "auto" &&
@@ -1021,13 +1384,7 @@ export async function submitCommentAiClassification(intent: CommentAiIntent) {
   }
 
   await readCommentAiSource({ ...request, intent: resolvedIntent });
-  const continuation = request.continuationOfRequestId
-    ? await loadCommentAiRequest(request.continuationOfRequestId)
-    : null;
-  const executionThreadId =
-    resolvedIntent === "reply" && continuation?.agentThreadId
-      ? continuation.agentThreadId
-      : request.agentThreadId;
+  const executionThreadId = request.agentThreadId;
   if (!executionThreadId) {
     throw new Error("Classified operation has no execution thread");
   }
@@ -1045,6 +1402,7 @@ export async function submitCommentAiClassification(intent: CommentAiIntent) {
       and(
         eq(schema.commentAiRequests.id, request.id),
         eq(schema.commentAiRequests.status, "classifying"),
+        eq(schema.commentAiRequests.classificationThreadId, classifierThreadId),
       ),
     )
     .returning();
@@ -1080,8 +1438,8 @@ export async function requireCommentAiRequest(intent?: CommentAiIntent) {
       "This operation is not permitted by the selected comment intent",
     );
   }
-  if (request.fieldId !== "body") {
-    throw new Error("Unsupported Blocks field for this comment operation");
+  if (request.fieldId !== "body" && request.intent === "apply-resolve") {
+    throw new Error("Ask AI can't apply changes in a Blocks field tab");
   }
   const now = new Date().toISOString();
   const [updated] = await getDb()
@@ -1096,7 +1454,14 @@ export async function requireCommentAiRequest(intent?: CommentAiIntent) {
       engine: run.engine?.name ?? request.engine,
       updatedAt: now,
     })
-    .where(eq(schema.commentAiRequests.id, request.id))
+    .where(
+      and(
+        eq(schema.commentAiRequests.id, request.id),
+        request.agentThreadId
+          ? eq(schema.commentAiRequests.agentThreadId, request.agentThreadId)
+          : undefined,
+      ),
+    )
     .returning();
   return updated ?? request;
 }
@@ -1122,6 +1487,27 @@ export async function getCommentAiAttempt(
     );
   }
   return attempt;
+}
+
+type CommentAiTx = Parameters<
+  Parameters<ReturnType<typeof getDb>["transaction"]>[0]
+>[0];
+
+async function runAttemptsSpent(
+  db: Pick<CommentAiTx, "select">,
+  request: RequestRow,
+) {
+  if (!request.runId) return request.attemptCount >= MAX_ATTEMPTS;
+  const rows = await db
+    .select({ attempts: sql<number>`count(*)` })
+    .from(schema.commentAiAttempts)
+    .where(
+      and(
+        eq(schema.commentAiAttempts.requestId, request.id),
+        eq(schema.commentAiAttempts.runId, request.runId),
+      ),
+    );
+  return rows.some(({ attempts }) => Number(attempts) >= MAX_ATTEMPTS);
 }
 
 async function recordConflict(
@@ -1160,6 +1546,11 @@ export async function beginCommentAiAttempt(request: RequestRow) {
   try {
     source = await readCommentAiSource(request);
     assertSubmittedCommentContext(request, source);
+    // A request started before someone set Can view, or retried after, stops
+    // here, and its thread says why. A finished one keeps its result.
+    if (!terminalSuccess(request.status)) {
+      assertAiMayAnswerOnPage(source.document);
+    }
   } catch (error) {
     const typed =
       error instanceof CommentAiOperationError
@@ -1174,10 +1565,7 @@ export async function beginCommentAiAttempt(request: RequestRow) {
     throw typed;
   }
 
-  const sourceRevision = documentRevisionToken(
-    source.document.bodyRevision,
-    source.document.content,
-  );
+  const sourceRevision = source.text.revision;
   const threadDigest = currentThreadDigest(request, source.comments);
   const now = new Date().toISOString();
 
@@ -1188,6 +1576,12 @@ export async function beginCommentAiAttempt(request: RequestRow) {
       .where(eq(schema.commentAiRequests.id, request.id))
       .for("update");
     if (!locked) throw new Error("Comment AI operation not found");
+    if (locked.agentThreadId !== request.agentThreadId) {
+      fail("This agent thread is not bound to the selected comment operation", {
+        statusCode: 409,
+        errorCode: "comment_ai_thread_conflict",
+      });
+    }
     if (terminalSuccess(locked.status)) {
       return { request: locked, attempt: null, source };
     }
@@ -1242,21 +1636,11 @@ export async function beginCommentAiAttempt(request: RequestRow) {
         return { request: locked, attempt: active, source };
       }
     }
-    if (locked.attemptCount >= MAX_ATTEMPTS) {
-      const exhausted = operationError(
+    if (await runAttemptsSpent(tx, locked)) {
+      throw operationError(
         "refresh_exhausted",
-        "The Page kept changing while AI worked. Review the retained operation before retrying.",
+        "The AI operation reached its attempt limit. Review the retained operation before retrying.",
       );
-      await tx
-        .update(schema.commentAiRequests)
-        .set({
-          status: "needs-review",
-          errorCode: exhausted.code,
-          error: exhausted.message,
-          updatedAt: now,
-        })
-        .where(eq(schema.commentAiRequests.id, locked.id));
-      throw exhausted;
     }
     if (locked.activeAttemptId) {
       await tx
@@ -1274,7 +1658,7 @@ export async function beginCommentAiAttempt(request: RequestRow) {
         requestId: locked.id,
         attemptNumber,
         sourceRevision,
-        suggestionRevision: source.document.updatedAt,
+        suggestionRevision: source.text.suggestionBase,
         threadDigest,
         snapshotJson: JSON.stringify(snapshotComments(source.comments)),
         runId: locked.runId,
@@ -1316,6 +1700,8 @@ export async function verifyCommentAiAttempt(
   try {
     source = await readCommentAiSource(request);
     assertSubmittedCommentContext(request, source);
+    // Every reply, suggestion and edit Ask AI makes passes here first.
+    assertAiMayAnswerOnPage(source.document);
   } catch (error) {
     const typed =
       error instanceof CommentAiOperationError
@@ -1330,15 +1716,8 @@ export async function verifyCommentAiAttempt(
   return {
     attempt,
     source,
-    currentRevision: documentRevisionToken(
-      source.document.bodyRevision,
-      source.document.content,
-    ),
-    sourceRevisionMatches:
-      documentRevisionToken(
-        source.document.bodyRevision,
-        source.document.content,
-      ) === attempt.sourceRevision,
+    currentRevision: source.text.revision,
+    sourceRevisionMatches: source.text.revision === attempt.sourceRevision,
   };
 }
 
@@ -1347,10 +1726,10 @@ export async function markCommentAiRefreshRequired(
   attempt: CommentAiAttemptRow,
 ) {
   const now = new Date().toISOString();
-  if (request.attemptCount >= MAX_ATTEMPTS) {
+  if (await runAttemptsSpent(getDb(), request)) {
     const exhausted = operationError(
       "refresh_exhausted",
-      "The Page kept changing while AI worked. Review the retained operation before retrying.",
+      "The AI operation reached its attempt limit. Review the retained operation before retrying.",
     );
     await recordConflict(request, attempt, exhausted);
     throw exhausted;
@@ -1479,6 +1858,9 @@ export async function updateCommentAiRequest(
     .where(
       and(
         eq(schema.commentAiRequests.id, request.id),
+        request.agentThreadId
+          ? eq(schema.commentAiRequests.agentThreadId, request.agentThreadId)
+          : undefined,
         notInArray(schema.commentAiRequests.status, [
           "replied",
           "suggested",

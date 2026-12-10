@@ -7,12 +7,25 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createToolkitI18nCatalog } from "../i18n.js";
-import { ShareButton } from "./ShareButton.js";
+import { ShareButton, type ShareButtonActionHandle } from "./ShareButton.js";
 
 const toolkitI18nCatalog = createToolkitI18nCatalog({ messages: {} });
 
 const shareMutate = vi.hoisted(() => vi.fn());
+const unshareMutate = vi.hoisted(() => vi.fn());
+const agentLinkMutate = vi.hoisted(() => vi.fn());
 const otherMutate = vi.hoisted(() => vi.fn());
+// The controller settles each share through mutateAsync; tests drive it
+// through the callbacks recorded on `mutate`.
+const settleThrough = vi.hoisted(
+  () =>
+    (mutate: (variables: unknown, callbacks: unknown) => void) =>
+    (variables: unknown) =>
+      new Promise((resolve, reject) => {
+        mutate(variables, { onSuccess: resolve, onError: reject });
+      }),
+);
+const toastMock = vi.hoisted(() => ({ error: vi.fn(), success: vi.fn() }));
 const refetchShares = vi.hoisted(() => vi.fn(async () => undefined));
 const popoverInteractOutsideHandlers = vi.hoisted(
   () =>
@@ -34,6 +47,9 @@ const sheetInteractOutsideHandlers = vi.hoisted(
 );
 const popoverOpenChangeHandlers = vi.hoisted(
   () => [] as Array<(open: boolean) => void>,
+);
+const openAutoFocusHandlers = vi.hoisted(
+  () => [] as Array<(event: Event) => void>,
 );
 const popoverTestState = vi.hoisted(() => ({
   simulateMounting: false,
@@ -77,11 +93,26 @@ vi.mock("@agent-native/core/client/use-action", () => ({
         };
   },
   useActionMutation: (name: string) => ({
-    mutate: name === "share-resource" ? shareMutate : otherMutate,
+    mutate:
+      name === "share-resource"
+        ? shareMutate
+        : name === "unshare-resource"
+          ? unshareMutate
+          : name === "create-agent-resource-link"
+            ? agentLinkMutate
+            : otherMutate,
     mutateAsync:
-      name === "approve-resource-access-request" ? approveRequest : otherMutate,
+      name === "approve-resource-access-request"
+        ? approveRequest
+        : name === "share-resource"
+          ? settleThrough(shareMutate)
+          : name === "unshare-resource"
+            ? settleThrough(unshareMutate)
+            : otherMutate,
   }),
 }));
+
+vi.mock("sonner", () => ({ toast: toastMock }));
 
 vi.mock("@agent-native/toolkit/ui/popover", () => {
   const PopoverOpenContext = React.createContext(true);
@@ -92,7 +123,7 @@ vi.mock("@agent-native/toolkit/ui/popover", () => {
         string,
         unknown
       >;
-      return String(props.className ?? "").includes("w-[360px]");
+      return String(props.className ?? "").includes("w-[384px]");
     });
 
   return {
@@ -131,7 +162,7 @@ vi.mock("@agent-native/toolkit/ui/popover", () => {
     PopoverContent: ({
       children,
       onInteractOutside,
-      onOpenAutoFocus: _onOpenAutoFocus,
+      onOpenAutoFocus,
       align: _align,
       sideOffset: _sideOffset,
       ...props
@@ -141,7 +172,7 @@ vi.mock("@agent-native/toolkit/ui/popover", () => {
         detail: { originalEvent: { target: EventTarget | null } };
         preventDefault: () => void;
       }) => void;
-      onOpenAutoFocus?: unknown;
+      onOpenAutoFocus?: (event: Event) => void;
       align?: unknown;
       sideOffset?: unknown;
       [key: string]: unknown;
@@ -149,6 +180,7 @@ vi.mock("@agent-native/toolkit/ui/popover", () => {
       if (onInteractOutside) {
         popoverInteractOutsideHandlers.push(onInteractOutside);
       }
+      if (onOpenAutoFocus) openAutoFocusHandlers.push(onOpenAutoFocus);
       if (!React.useContext(PopoverOpenContext)) return null;
       return <div {...props}>{children}</div>;
     },
@@ -200,6 +232,51 @@ function pressTab(tab: HTMLElement) {
   });
 }
 
+function buttonWithText(
+  scope: ParentNode,
+  text: string,
+): HTMLButtonElement | undefined {
+  return Array.from(scope.querySelectorAll<HTMLButtonElement>("button")).find(
+    (button) => button.textContent?.trim() === text,
+  );
+}
+
+function inviteButton(scope: ParentNode): HTMLButtonElement {
+  const invite = buttonWithText(scope, "Invite");
+  if (!invite) throw new Error("Invite button not found");
+  return invite;
+}
+
+// Radix dropdown menus open on a primary-button pointerdown.
+async function openSendTo(scope: ParentNode) {
+  const trigger = buttonWithText(scope, "Send to");
+  if (!trigger) throw new Error("Send to button not found");
+  await act(async () => {
+    trigger.dispatchEvent(
+      new PointerEvent("pointerdown", {
+        bubbles: true,
+        button: 0,
+        pointerType: "mouse",
+      }),
+    );
+    await Promise.resolve();
+  });
+}
+
+function menuItems(): HTMLElement[] {
+  return Array.from(
+    document.body.querySelectorAll<HTMLElement>('[role="menuitem"]'),
+  );
+}
+
+function menuItem(label: string): HTMLElement {
+  const item = menuItems().find(
+    (candidate) => candidate.textContent?.trim() === label,
+  );
+  if (!item) throw new Error(`${label} menu item not found`);
+  return item;
+}
+
 describe("ShareButton", () => {
   let container: HTMLDivElement;
   let root: Root;
@@ -216,7 +293,11 @@ describe("ShareButton", () => {
       ),
     );
     shareMutate.mockReset();
+    unshareMutate.mockReset();
+    agentLinkMutate.mockReset();
     otherMutate.mockReset();
+    toastMock.error.mockReset();
+    toastMock.success.mockReset();
     approveRequest.mockReset().mockResolvedValue(undefined);
     accessRequestsData.current = [];
     accessRequestsData.hasMore = false;
@@ -227,6 +308,7 @@ describe("ShareButton", () => {
     popoverInteractOutsideHandlers.length = 0;
     sheetInteractOutsideHandlers.length = 0;
     popoverOpenChangeHandlers.length = 0;
+    openAutoFocusHandlers.length = 0;
     popoverTestState.simulateMounting = false;
     sharesError.current = false;
     sharesData.current = {
@@ -254,7 +336,97 @@ describe("ShareButton", () => {
     vi.unstubAllGlobals();
   });
 
-  it("submits one typed email with Add while keeping the share popover open", async () => {
+  it.each(["owner", "viewer"])(
+    "report COV-KB-18 focuses the share surface for %s",
+    async (role) => {
+      sharesData.current.role = role;
+      await act(async () =>
+        root.render(
+          <QueryClientProvider client={queryClient}>
+            <ShareButton
+              resourceType="document"
+              resourceId="doc-1"
+              autoFocusInvite
+            />
+          </QueryClientProvider>,
+        ),
+      );
+      const content = container.querySelector<HTMLElement>(
+        "[data-agent-native-share-overlay]",
+      );
+      expect(content).not.toBeNull();
+      if (!content) throw new Error("Share surface was not rendered");
+      const input = content.querySelector<HTMLInputElement>(
+        'input[role="combobox"]',
+      );
+      if (role === "owner" && !input)
+        throw new Error("Invite field was not rendered");
+      if (role === "viewer") expect(input).toBeNull();
+      content.tabIndex = -1;
+      const handler = openAutoFocusHandlers[0];
+      expect(handler).toBeDefined();
+      const event = new Event("openAutoFocus", { cancelable: true });
+      Object.defineProperty(event, "currentTarget", { value: content });
+      if (!handler)
+        throw new Error("Share autofocus handler was not registered");
+      act(() => handler(event));
+      expect(document.activeElement).toBe(input ?? content);
+    },
+  );
+
+  it.each([
+    { interacted: false, optedOut: false },
+    { interacted: true, optedOut: false },
+    { interacted: false, optedOut: true },
+  ])(
+    "focuses a late invite field only while still opted in and untouched ($interacted, $optedOut)",
+    async ({ interacted, optedOut }) => {
+      sharesData.current.role = "viewer";
+      let focusInvite = true;
+      const render = () =>
+        root.render(
+          <QueryClientProvider client={queryClient}>
+            <ShareButton
+              resourceType="document"
+              resourceId="doc-1"
+              defaultOpen
+              autoFocusInvite={focusInvite}
+            />
+          </QueryClientProvider>,
+        );
+      await act(async () => render());
+      const content = container.querySelector<HTMLElement>(
+        "[data-agent-native-share-overlay]",
+      );
+      if (!content) throw new Error("Share surface was not rendered");
+      content.tabIndex = -1;
+      const handler = openAutoFocusHandlers[0];
+      if (!handler)
+        throw new Error("Share autofocus handler was not registered");
+      const event = new Event("openAutoFocus", { cancelable: true });
+      Object.defineProperty(event, "currentTarget", { value: content });
+      act(() => handler(event));
+      expect(document.activeElement).toBe(content);
+      if (interacted)
+        act(() =>
+          content.dispatchEvent(
+            new KeyboardEvent("keydown", { key: "Tab", bubbles: true }),
+          ),
+        );
+      sharesData.current.role = "owner";
+      focusInvite = !optedOut;
+      await act(async () => render());
+      const input = content.querySelector<HTMLInputElement>(
+        'input[role="combobox"]',
+      );
+      if (!input) throw new Error("Invite field was not rendered");
+      expect(document.activeElement).toBe(
+        interacted || optedOut ? content : input,
+      );
+    },
+  );
+
+  it("submits one typed email with Invite while keeping the share popover open", async () => {
     await act(async () => {
       root.render(
         <QueryClientProvider client={queryClient}>
@@ -274,13 +446,9 @@ describe("ShareButton", () => {
     ) as HTMLInputElement;
     setInputValue(input, "first@example.com");
 
-    const add = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="Add"]',
-    );
-    if (!add) throw new Error("Add button not found");
-
+    const invite = inviteButton(container);
     act(() => {
-      add.click();
+      invite.click();
     });
 
     expect(shareMutate).toHaveBeenCalledWith(
@@ -295,6 +463,140 @@ describe("ShareButton", () => {
     expect(
       container.querySelector('input[placeholder="Add people by email"]'),
     ).toBeTruthy();
+  });
+
+  it("does not send typed text the server refuses as a person", async () => {
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton resourceType="document" resourceId="doc-1" />
+        </QueryClientProvider>,
+      );
+    });
+
+    const input = container.querySelector(
+      'input[placeholder="Add people by email"]',
+    ) as HTMLInputElement;
+    setInputValue(input, "not-an-email");
+    expect(inviteButton(container).disabled).toBe(true);
+    act(() => {
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+    });
+    expect(shareMutate).not.toHaveBeenCalled();
+
+    setInputValue(input, "person@example.com");
+    expect(inviteButton(container).disabled).toBe(false);
+  });
+
+  it("with staged invites, Enter makes a chip and Share invites every chip", async () => {
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton
+            resourceType="document"
+            resourceId="doc-1"
+            stagedInvites
+          />
+        </QueryClientProvider>,
+      );
+    });
+
+    const input = container.querySelector(
+      'input[role="combobox"]',
+    ) as HTMLInputElement;
+    for (const email of ["First@example.com", "second@example.com"]) {
+      setInputValue(input, email);
+      act(() => {
+        input.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+        );
+      });
+    }
+
+    expect(shareMutate).not.toHaveBeenCalled();
+    expect(input.value).toBe("");
+    expect(
+      container.querySelector('button[aria-label="Remove first@example.com"]'),
+    ).toBeTruthy();
+    expect(buttonWithText(container, "Invite")).toBeUndefined();
+
+    const share = Array.from(container.querySelectorAll("button"))
+      .filter((button) => button.textContent?.trim() === "Share")
+      .at(-1);
+    act(() => share?.click());
+
+    expect(
+      shareMutate.mock.calls.map(
+        ([variables]) => (variables as { principalId: string }).principalId,
+      ),
+    ).toEqual(["first@example.com", "second@example.com"]);
+    expect(
+      container.querySelector('button[aria-label="Remove first@example.com"]'),
+    ).toBeNull();
+  });
+
+  it("with a role menu, a person's role offers the other role by its action and saves it", async () => {
+    sharesData.current = {
+      ownerEmail: "owner@example.com",
+      orgId: null,
+      visibility: "private",
+      role: "owner",
+      shares: [
+        {
+          id: "share-1",
+          principalType: "user",
+          principalId: "dana@example.com",
+          role: "viewer",
+        },
+      ],
+    };
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton
+            resourceType="document"
+            resourceId="doc-1"
+            roleMenu
+            allowedRoles={["viewer", "editor"]}
+            roleCopy={{
+              viewer: { label: "Viewer", action: "Make viewer" },
+              editor: { label: "Collaborator", action: "Make collaborator" },
+            }}
+          />
+        </QueryClientProvider>,
+      );
+    });
+
+    const role = container.querySelector<HTMLButtonElement>(
+      'button[data-testid="member-role"]',
+    );
+    expect(role?.textContent).toBe("Viewer");
+    await act(async () => {
+      role?.dispatchEvent(
+        new PointerEvent("pointerdown", {
+          bubbles: true,
+          button: 0,
+          pointerType: "mouse",
+        }),
+      );
+      await Promise.resolve();
+    });
+    expect(menuItems().map((item) => item.textContent?.trim())).toEqual([
+      "Make collaborator",
+      "Remove",
+    ]);
+    act(() => menuItem("Make collaborator").click());
+
+    expect(shareMutate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        principalId: "dana@example.com",
+        role: "editor",
+      }),
+      expect.any(Object),
+    );
   });
 
   it("uses commenter role copy overrides and persists the commenter role", async () => {
@@ -318,7 +620,7 @@ describe("ShareButton", () => {
     const roleTrigger = container.querySelector(
       'button[aria-label="Role"]',
     ) as HTMLButtonElement | null;
-    expect(roleTrigger?.textContent).toContain("Viewer");
+    expect(roleTrigger?.textContent).toContain("Can view");
     await act(async () => roleTrigger?.click());
     expect(document.body.textContent).toContain("Can view and add comments");
     const commenterOption = Array.from(
@@ -332,12 +634,8 @@ describe("ShareButton", () => {
       'input[placeholder="Add people by email"]',
     ) as HTMLInputElement;
     setInputValue(input, "commenter@example.com");
-    const add = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="Add"]',
-    );
-    if (!add) throw new Error("Add button not found");
-
-    act(() => add.click());
+    const invite = inviteButton(container);
+    act(() => invite.click());
 
     expect(shareMutate).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -371,7 +669,7 @@ describe("ShareButton", () => {
     expect(
       Array.from(
         document.querySelectorAll<HTMLElement>('[role="option"]'),
-      ).some((option) => option.textContent?.includes("Commenter")),
+      ).some((option) => option.textContent?.includes("Can comment")),
     ).toBe(false);
   });
 
@@ -400,11 +698,8 @@ describe("ShareButton", () => {
     ) as HTMLTextAreaElement;
     setInputValue(message, "Here is the latest version.");
 
-    const add = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="Add"]',
-    );
-    if (!add) throw new Error("Add button not found");
-    act(() => add.click());
+    const invite = inviteButton(container);
+    act(() => invite.click());
 
     expect(shareMutate).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -415,7 +710,7 @@ describe("ShareButton", () => {
     );
   });
 
-  it("keeps the invite row compact with the role inside the field and an icon-only Add", async () => {
+  it("keeps the invite row compact with the role inside the field and a text Invite button", async () => {
     await act(async () => {
       root.render(
         <QueryClientProvider client={queryClient}>
@@ -429,18 +724,18 @@ describe("ShareButton", () => {
     );
     const field = input?.parentElement;
     const role = container.querySelector('button[aria-label="Role"]');
-    const add = container.querySelector<HTMLButtonElement>(
-      'button[aria-label="Add"]',
-    );
+    const invite = inviteButton(container);
     expect(field?.contains(role ?? null)).toBe(true);
-    expect(field?.contains(add)).toBe(false);
-    expect(add?.textContent).toBe("");
-    expect(add?.querySelector("svg")).not.toBeNull();
-    expect(add?.getAttribute("title")).toBe("Add");
-    expect(add?.disabled).toBe(true);
+    expect(field?.contains(invite)).toBe(false);
+    expect(invite.textContent).toBe("Invite");
+    expect(invite.querySelector("svg")).toBeNull();
+    expect(invite.disabled).toBe(true);
+
+    setInputValue(input!, "someone@example.com");
+    expect(invite.disabled).toBe(false);
   });
 
-  it("renders the compact 360px popover and lets a host raise its layer", async () => {
+  it("renders the compact 384px popover and lets a host raise its layer", async () => {
     await act(async () => {
       root.render(
         <QueryClientProvider client={queryClient}>
@@ -457,7 +752,7 @@ describe("ShareButton", () => {
       container.querySelectorAll<HTMLElement>(
         "[data-agent-native-share-overlay]",
       ),
-    ).find((node) => node.className.includes("w-[360px]"));
+    ).find((node) => node.className.includes("w-[384px]"));
     expect(popover).toBeDefined();
     expect(popover?.className).toContain("z-[100010]");
     expect(popover?.className).not.toContain("z-[2000]");
@@ -520,6 +815,32 @@ describe("ShareButton", () => {
     ).not.toBeNull();
   });
 
+  it("opens beside a caller-supplied anchor without a trigger", async () => {
+    popoverTestState.simulateMounting = true;
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton
+            resourceType="document"
+            resourceId="doc-1"
+            defaultOpen
+            hideTrigger
+            anchor={<span data-testid="card-anchor" />}
+          />
+        </QueryClientProvider>,
+      );
+    });
+
+    expect(
+      container.querySelector('[data-testid="card-anchor"]'),
+    ).not.toBeNull();
+    expect(container.querySelector(".fixed.end-4.top-16")).toBeNull();
+    expect(
+      container.querySelector("[data-agent-native-share-overlay]"),
+    ).not.toBeNull();
+  });
+
   it("shows the copy action for share URLs regardless of visibility", async () => {
     await act(async () => {
       root.render(
@@ -533,11 +854,38 @@ describe("ShareButton", () => {
       );
     });
 
-    expect(
-      Array.from(container.querySelectorAll("button")).some(
-        (button) => button.textContent === "Copy",
-      ),
-    ).toBe(true);
+    expect(buttonWithText(container, "Copy link")).toBeDefined();
+  });
+
+  it("offers quick copy beside the text-only share trigger", async () => {
+    const writeText = vi.fn(async () => undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton
+            resourceType="deck"
+            resourceId="deck-1"
+            shareUrl="https://example.test/deck-1"
+          />
+        </QueryClientProvider>,
+      );
+    });
+    const trigger = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Share"]',
+    );
+    expect(trigger?.textContent).toBe("Share");
+    expect(trigger?.querySelector("svg")).toBeNull();
+    const copy = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="Copy link"]',
+    );
+    expect(copy).not.toBeNull();
+    await act(async () => copy!.click());
+    expect(writeText).toHaveBeenCalledWith("https://example.test/deck-1");
+    expect(copy?.getAttribute("aria-label")).toBe("Copied");
   });
 
   it("falls back when async clipboard copy is denied", async () => {
@@ -567,10 +915,8 @@ describe("ShareButton", () => {
       );
     });
 
-    const copy = Array.from(container.querySelectorAll("button")).find(
-      (button) => button.textContent === "Copy",
-    );
-    if (!copy) throw new Error("Copy button not found");
+    const copy = buttonWithText(container, "Copy link");
+    if (!copy) throw new Error("Copy link button not found");
 
     await act(async () => {
       copy.click();
@@ -580,6 +926,65 @@ describe("ShareButton", () => {
     expect(writeText).toHaveBeenCalledWith(shareUrl);
     expect(execCommand).toHaveBeenCalledWith("copy");
     expect(copy.textContent).toBe("Copied");
+    expect(toastMock.error).not.toHaveBeenCalled();
+  });
+
+  it("says the link was not copied when every clipboard path is denied", async () => {
+    const shareUrl = "https://slides.agent-native.com/deck/deck-1";
+    const writeText = vi.fn(async () => {
+      throw new Error("denied");
+    });
+    const execCommand = vi.fn(() => false);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    Object.defineProperty(document, "execCommand", {
+      configurable: true,
+      value: execCommand,
+    });
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton
+            resourceType="deck"
+            resourceId="deck-1"
+            shareUrl={shareUrl}
+          />
+        </QueryClientProvider>,
+      );
+    });
+
+    const copy = buttonWithText(container, "Copy link");
+    if (!copy) throw new Error("Copy link button not found");
+
+    await act(async () => {
+      copy.click();
+      await Promise.resolve();
+    });
+
+    expect(writeText).toHaveBeenCalledWith(shareUrl);
+    expect(execCommand).toHaveBeenCalledWith("copy");
+    expect(toastMock.error).toHaveBeenCalledWith("Couldn't copy the link.");
+    expect(copy.textContent).toBe("Copy link");
+  });
+
+  it("shows the placeholder instead of Copy link while the resource has no link", async () => {
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton
+            resourceType="deck"
+            resourceId="deck-1"
+            shareUrlPlaceholder="Publish to get a link"
+          />
+        </QueryClientProvider>,
+      );
+    });
+
+    expect(container.textContent).toContain("Publish to get a link");
+    expect(buttonWithText(container, "Copy link")).toBeUndefined();
   });
 
   it("standardizes legacy icon triggers as text-only", async () => {
@@ -713,7 +1118,35 @@ describe("ShareButton", () => {
     expect(refetchShares.mock.calls.length).toBe(refetchesBefore + 1);
   });
 
-  it("renders both primary and secondary share URLs", async () => {
+  it("hides cached permission details when a shares refresh fails", async () => {
+    sharesError.current = true;
+    sharesData.current = {
+      ownerEmail: "owner@example.com",
+      orgId: "org-1",
+      visibility: "org",
+      role: "owner",
+      shares: [],
+    };
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton
+            resourceType="plan"
+            resourceId="plan-1"
+            defaultOpen
+            shareUrl="https://plan.agent-native.com/plans/plan-1"
+          />
+        </QueryClientProvider>,
+      );
+    });
+
+    expect(container.textContent).toContain("Couldn't load sharing settings.");
+    expect(container.textContent).not.toContain("People with access");
+    expect(container.textContent).not.toContain("General access");
+  });
+
+  it("renders one Copy link button labeled for its link without printing the URL", async () => {
     await act(async () => {
       root.render(
         <QueryClientProvider client={queryClient}>
@@ -722,29 +1155,30 @@ describe("ShareButton", () => {
             resourceId="deck-1"
             shareUrl="https://slides.agent-native.com/deck/deck-1"
             shareUrlLabel="Editor link"
-            secondaryShareUrl="https://slides.agent-native.com/p/deck-1"
-            secondaryShareUrlLabel="Presentation link"
           />
         </QueryClientProvider>,
       );
     });
 
     const text = container.textContent ?? "";
-    expect(text).toContain("Editor link");
-    expect(text).toContain("Presentation link");
     expect(text).not.toContain("https://slides.agent-native.com");
-    expect(
-      Array.from(container.querySelectorAll("button")).filter(
-        (button) => button.textContent === "Copy",
-      ),
-    ).toHaveLength(2);
+    const copyButtons = Array.from(
+      container.querySelectorAll<HTMLButtonElement>("button"),
+    ).filter((button) => button.textContent === "Copy link");
+    expect(copyButtons).toHaveLength(1);
+    expect(copyButtons[0].getAttribute("title")).toBe("Editor link");
   });
 
-  it("keeps agent-readable sharing collapsed until requested", async () => {
+  it("prepares the agent link only when the Send to menu opens, then copies it", async () => {
     sharesData.current = {
       ...sharesData.current,
       agentReadable: true,
     };
+    const writeText = vi.fn(async () => undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
 
     await act(async () => {
       root.render(
@@ -754,23 +1188,398 @@ describe("ShareButton", () => {
       );
     });
 
-    expect(container.textContent).toContain("Share with agents");
-    expect(container.textContent).not.toContain("Agent context link");
+    expect(agentLinkMutate).not.toHaveBeenCalled();
+    expect(document.body.textContent).not.toContain("Copy agent link");
 
-    const disclosure = Array.from(container.querySelectorAll("button")).find(
-      (button) => button.textContent?.includes("Share with agents"),
-    );
-    if (!disclosure) throw new Error("Agent share disclosure not found");
+    await openSendTo(container);
 
-    act(() => disclosure.click());
-
-    expect(otherMutate).toHaveBeenCalledWith(
+    expect(agentLinkMutate).toHaveBeenCalledOnce();
+    expect(agentLinkMutate).toHaveBeenCalledWith(
       { resourceType: "deck", resourceId: "deck-1" },
       expect.any(Object),
     );
+    expect(menuItem("Preparing agent link...")).toBeDefined();
+
+    const [, callbacks] = agentLinkMutate.mock.calls[0] as [
+      unknown,
+      { onSuccess: (result: { contextUrl?: string }) => void },
+    ];
+    act(() =>
+      callbacks.onSuccess({
+        contextUrl: "https://slides.agent-native.com/agent/deck-1",
+      }),
+    );
+
+    await act(async () => {
+      menuItem("Copy agent link").click();
+      await Promise.resolve();
+    });
+
+    expect(writeText).toHaveBeenCalledWith(
+      "https://slides.agent-native.com/agent/deck-1",
+    );
+    expect(toastMock.success).toHaveBeenCalledWith("Copied agent link");
+    expect(agentLinkMutate).toHaveBeenCalledOnce();
   });
 
-  it("can customize access labels and move the share URL to the top", async () => {
+  it("prepares a fresh agent link instead of copying one about to expire", async () => {
+    const withAgentLink = { ...sharesData.current, agentReadable: true };
+    sharesData.current = withAgentLink;
+    const writeText = vi.fn(async (_text: string) => undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton resourceType="deck" resourceId="deck-1" />
+        </QueryClientProvider>,
+      );
+    });
+
+    await openSendTo(container);
+    const [, firstCallbacks] = agentLinkMutate.mock.calls[0] as [
+      unknown,
+      {
+        onSuccess: (result: {
+          contextUrl?: string;
+          expiresAt?: string;
+        }) => void;
+      },
+    ];
+    act(() =>
+      firstCallbacks.onSuccess({
+        contextUrl: "https://slides.agent-native.com/agent/stale",
+        expiresAt: new Date(Date.now() + 30_000).toISOString(),
+      }),
+    );
+
+    await act(async () => {
+      menuItem("Copy agent link").click();
+      await Promise.resolve();
+    });
+
+    expect(writeText).not.toHaveBeenCalled();
+    expect(agentLinkMutate).toHaveBeenCalledTimes(2);
+    expect(menuItem("Preparing agent link...")).toBeDefined();
+  });
+
+  it("says names could not load instead of showing emails as if complete", async () => {
+    const withoutNames = {
+      ...sharesData.current,
+      displayNamesUnavailable: true,
+    };
+    sharesData.current = withoutNames;
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton resourceType="deck" resourceId="deck-1" />
+        </QueryClientProvider>,
+      );
+    });
+
+    expect(container.querySelector('[role="status"]')?.textContent).toBe(
+      "Couldn't load names, so emails are shown.",
+    );
+  });
+
+  it("shows no names notice when names loaded", async () => {
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton resourceType="deck" resourceId="deck-1" />
+        </QueryClientProvider>,
+      );
+    });
+
+    expect(container.textContent).not.toContain("Couldn't load names");
+  });
+
+  it("offers no Send to menu for a resource agents cannot read and no destinations", async () => {
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton
+            resourceType="deck"
+            resourceId="deck-1"
+            shareUrl="https://slides.agent-native.com/deck/deck-1"
+          />
+        </QueryClientProvider>,
+      );
+    });
+
+    expect(buttonWithText(container, "Copy link")).toBeDefined();
+    expect(buttonWithText(container, "Send to")).toBeUndefined();
+    expect(agentLinkMutate).not.toHaveBeenCalled();
+  });
+
+  it("leaves Send to out for an app that offers it in a tab of its own", async () => {
+    sharesData.current = {
+      ...sharesData.current,
+      agentReadable: true,
+    };
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton
+            resourceType="deck"
+            resourceId="deck-1"
+            shareUrl="https://slides.agent-native.com/deck/deck-1"
+            hideSendTo
+          />
+        </QueryClientProvider>,
+      );
+    });
+
+    expect(buttonWithText(container, "Copy link")).toBeDefined();
+    expect(buttonWithText(container, "Send to")).toBeUndefined();
+  });
+
+  it("lists the app's Send to destinations in order and runs the chosen one", async () => {
+    const openInAgent = vi.fn();
+    const exportPdf = vi.fn();
+    const copyAgentPrompt = vi.fn();
+    const openMcpSettings = vi.fn();
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton
+            resourceType="deck"
+            resourceId="deck-1"
+            sendTo={{
+              openInAgent,
+              items: [
+                { id: "pdf", label: "Export PDF", onSelect: exportPdf },
+                {
+                  id: "slack",
+                  label: "Post to Slack",
+                  onSelect: vi.fn(),
+                  disabled: true,
+                },
+              ],
+              copyAgentPrompt,
+              openMcpSettings,
+            }}
+          />
+        </QueryClientProvider>,
+      );
+    });
+
+    await openSendTo(container);
+
+    expect(menuItems().map((item) => item.textContent?.trim())).toEqual([
+      "Open in Claude",
+      "Open in Claude Code",
+      "Open in Codex",
+      "Export PDF",
+      "Post to Slack",
+      "Copy agent prompt",
+      "MCP server settings",
+    ]);
+    expect(menuItem("Post to Slack").getAttribute("aria-disabled")).toBe(
+      "true",
+    );
+    expect(agentLinkMutate).not.toHaveBeenCalled();
+
+    act(() => menuItem("Open in Claude Code").click());
+    expect(openInAgent).toHaveBeenCalledWith("claude-code");
+
+    await openSendTo(container);
+    act(() => menuItem("Export PDF").click());
+    expect(exportPdf).toHaveBeenCalledOnce();
+
+    await openSendTo(container);
+    act(() => menuItem("Copy agent prompt").click());
+    expect(copyAgentPrompt).toHaveBeenCalledOnce();
+
+    await openSendTo(container);
+    act(() => menuItem("MCP server settings").click());
+    expect(openMcpSettings).toHaveBeenCalledOnce();
+  });
+
+  it("builds the agent prompt from the type's read tool", async () => {
+    const shareUrl = "https://analytics.agent-native.com/dashboards/dash-1";
+    const writeText = vi.fn(async (_text: string) => undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    const withAgentRead = {
+      ...sharesData.current,
+      agentRead: {
+        actions: ["get-sql-dashboard", "get-explorer-dashboard"],
+        idParam: "id",
+        label: "Analytics dashboard",
+      },
+    };
+    sharesData.current = withAgentRead;
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton
+            resourceType="dashboard"
+            resourceId="dash-1"
+            shareUrl={shareUrl}
+          />
+        </QueryClientProvider>,
+      );
+    });
+
+    await openSendTo(container);
+    expect(menuItems().map((item) => item.textContent?.trim())).toEqual([
+      "Open in Claude",
+      "Open in Claude Code",
+      "Open in Codex",
+      "Copy agent prompt",
+    ]);
+
+    await act(async () => {
+      menuItem("Copy agent prompt").click();
+      await Promise.resolve();
+    });
+
+    const prompt = writeText.mock.calls[0]?.[0] ?? "";
+    expect(prompt).toContain(`Read this Analytics dashboard: ${shareUrl}`);
+    expect(prompt).toContain(
+      `MCP connection for ${window.location.origin}/mcp to call get-sql-dashboard or get-explorer-dashboard with id "dash-1"`,
+    );
+    expect(prompt).toContain(`${window.location.origin}/mcp/connect`);
+    expect(toastMock.success).toHaveBeenCalledWith("Copied agent prompt");
+  });
+
+  // oracle-change: an app's own destinations no longer drop the generated
+  // Copy agent prompt; each callback replaces only its own default.
+  it("keeps an app's own agent destinations and still offers the generated prompt", async () => {
+    const openInAgent = vi.fn();
+    const withAgentRead = {
+      ...sharesData.current,
+      agentRead: { actions: ["get-document"], idParam: "id", label: "doc" },
+    };
+    sharesData.current = withAgentRead;
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton
+            resourceType="document"
+            resourceId="doc-1"
+            sendTo={{ openInAgent }}
+          />
+        </QueryClientProvider>,
+      );
+    });
+
+    await openSendTo(container);
+    expect(menuItems().map((item) => item.textContent?.trim())).toEqual([
+      "Open in Claude",
+      "Open in Claude Code",
+      "Open in Codex",
+      "Copy agent prompt",
+    ]);
+    act(() => menuItem("Open in Codex").click());
+    expect(openInAgent).toHaveBeenCalledWith("codex");
+  });
+
+  describe("agent share handoff", () => {
+    afterEach(() => vi.restoreAllMocks());
+
+    const renderHandoff = async (
+      props: Partial<React.ComponentProps<typeof ShareButton>>,
+    ) => {
+      sharesData.current = {
+        ...sharesData.current,
+        agentRead: { actions: ["get-thread"], idParam: "id", label: "chat" },
+      };
+      await act(async () => {
+        root.render(
+          <QueryClientProvider client={queryClient}>
+            <ShareButton
+              resourceType="chat_thread"
+              resourceId="thread-2"
+              resourceTitle="Second"
+              shareUrl="https://app.example.test/chat/thread-2"
+              {...props}
+            />
+          </QueryClientProvider>,
+        );
+      });
+      await openSendTo(container);
+    };
+
+    it("hands the localized prompt to the app instead of launching a native app", async () => {
+      const onAgentShareHandoff = vi.fn();
+      const assign = vi.fn();
+      vi.spyOn(window.location, "assign").mockImplementation(assign);
+      await renderHandoff({ onAgentShareHandoff });
+      act(() => menuItem("Open in Claude Code").click());
+      expect(onAgentShareHandoff).toHaveBeenCalledTimes(1);
+      const request = onAgentShareHandoff.mock.calls[0][0];
+      expect(request).toMatchObject({
+        destination: "claude-code",
+        shareUrl: "https://app.example.test/chat/thread-2",
+        resourceType: "chat_thread",
+        resourceId: "thread-2",
+        resourceTitle: "Second",
+      });
+      expect(request.prompt).toContain(
+        "Read this chat: https://app.example.test/chat/thread-2",
+      );
+      expect(request.prompt).toContain('with id "thread-2"');
+      expect(assign).not.toHaveBeenCalled();
+    });
+
+    it("lets an explicit sendTo.openInAgent take precedence", async () => {
+      const onAgentShareHandoff = vi.fn();
+      const openInAgent = vi.fn();
+      await renderHandoff({ onAgentShareHandoff, sendTo: { openInAgent } });
+      act(() => menuItem("Open in Codex").click());
+      expect(openInAgent).toHaveBeenCalledWith("codex");
+      expect(onAgentShareHandoff).not.toHaveBeenCalled();
+    });
+
+    it("keeps the native deep link without the callback", async () => {
+      const assign = vi.fn();
+      vi.spyOn(window.location, "assign").mockImplementation(assign);
+      await renderHandoff({});
+      act(() => menuItem("Open in Claude").click());
+      expect(assign).toHaveBeenCalledTimes(1);
+      const url = new URL(assign.mock.calls[0][0]);
+      expect(url.protocol).toBe("claude:");
+      expect(url.searchParams.get("q")).toContain(
+        "Read this chat: https://app.example.test/chat/thread-2",
+      );
+    });
+  });
+
+  it("offers no agent prompt to a session limited to the basic share actions", async () => {
+    const withAgentRead = {
+      ...sharesData.current,
+      agentRead: { actions: ["get-deck"], idParam: "id", label: "deck" },
+    };
+    sharesData.current = withAgentRead;
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton
+            resourceType="deck"
+            resourceId="deck-1"
+            basicSharingOnly
+          />
+        </QueryClientProvider>,
+      );
+    });
+
+    expect(buttonWithText(container, "Send to")).toBeUndefined();
+  });
+
+  it("can customize access labels", async () => {
     await act(async () => {
       root.render(
         <QueryClientProvider client={queryClient}>
@@ -779,7 +1588,6 @@ describe("ShareButton", () => {
             resourceId="form-1"
             shareUrl="https://forms.agent-native.com/f/form-1"
             shareUrlLabel="Public response link"
-            shareUrlPlacement="top"
             peopleAccessLabel="People with editing access"
             generalAccessLabel="General editing access"
           />
@@ -789,17 +1597,14 @@ describe("ShareButton", () => {
 
     const text = container.textContent ?? "";
     expect(text).toContain("General editing access");
-    expect(container.textContent).toContain("People with editing access");
+    expect(text).toContain("People with editing access");
+    expect(text).not.toContain("People with access");
+    expect(text).not.toContain("General access");
     expect(
       Array.from(container.querySelectorAll("button")).some(
         (button) => button.textContent === "Manage access",
       ),
     ).toBe(false);
-    expect(
-      (container.textContent ?? "").indexOf("General editing access"),
-    ).toBeLessThan(
-      (container.textContent ?? "").indexOf("People with editing access"),
-    );
   });
 
   it("renders organization share names without exposing raw org ids", async () => {
@@ -867,6 +1672,469 @@ describe("ShareButton", () => {
     expect(text).toContain("Unknown person");
     expect(text).not.toContain("org-secret-id");
     expect(text).not.toContain("not-an-email-id");
+  });
+
+  it("marks an agent row with an Agent badge and no email subline", async () => {
+    sharesData.current = {
+      ownerEmail: "owner@example.com",
+      orgId: "org-1",
+      visibility: "private",
+      role: "owner",
+      shares: [
+        {
+          id: "share-1",
+          principalType: "user",
+          principalId: "dana@example.com",
+          displayName: "Dana Example",
+          role: "editor",
+        },
+        {
+          id: "share-2",
+          principalType: "user",
+          principalId: "research-agent@agents.example.test",
+          displayName: "Research agent",
+          agent: true,
+          role: "viewer",
+        },
+      ],
+    };
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton resourceType="document" resourceId="doc-1" />
+        </QueryClientProvider>,
+      );
+    });
+
+    const rows = Array.from(container.querySelectorAll<HTMLElement>("li"));
+    const person = rows.find((row) =>
+      row.textContent?.includes("Dana Example"),
+    );
+    const agent = rows.find((row) =>
+      row.textContent?.includes("Research agent"),
+    );
+    if (!person || !agent) throw new Error("share rows not found");
+
+    expect(person.textContent).toContain("dana@example.com");
+    expect(
+      Array.from(person.querySelectorAll("div")).some(
+        (node) => node.textContent === "Agent",
+      ),
+    ).toBe(false);
+
+    expect(
+      Array.from(agent.querySelectorAll("div")).some(
+        (node) => node.textContent === "Agent",
+      ),
+    ).toBe(true);
+    expect(agent.textContent).not.toContain(
+      "research-agent@agents.example.test",
+    );
+  });
+
+  it("invites an agent picked from the suggestions without notifying it", async () => {
+    sharesData.current = {
+      ...sharesData.current,
+      orgId: "org-1",
+      agents: [
+        { email: "research-agent@agents.example.test", name: "Research agent" },
+      ],
+    } as typeof sharesData.current;
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton resourceType="document" resourceId="doc-1" />
+        </QueryClientProvider>,
+      );
+    });
+
+    const input = container.querySelector(
+      'input[placeholder="Add people or agents"]',
+    ) as HTMLInputElement;
+    if (!input) throw new Error("invite input not found");
+    setInputValue(input, "research");
+
+    const suggestion = Array.from(
+      document.body.querySelectorAll<HTMLElement>('[role="option"]'),
+    ).find((option) => option.textContent?.includes("Research agent"));
+    if (!suggestion) throw new Error("agent suggestion not found");
+    expect(suggestion.textContent).toContain("Agent");
+    act(() => suggestion.click());
+
+    expect(input.value).toBe("Research agent");
+    expect(container.textContent).not.toContain("Notify people");
+
+    act(() => inviteButton(container).click());
+
+    expect(shareMutate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        principalType: "user",
+        principalId: "research-agent@agents.example.test",
+        notify: false,
+      }),
+      expect.any(Object),
+    );
+    expect(shareMutate.mock.calls[0][0]).not.toHaveProperty("message");
+  });
+
+  it("removes access from a row's role menu", async () => {
+    sharesData.current = {
+      ownerEmail: "owner@example.com",
+      orgId: null,
+      visibility: "private",
+      role: "owner",
+      shares: [
+        {
+          id: "share-1",
+          principalType: "user",
+          principalId: "dana@example.com",
+          role: "editor",
+        },
+      ],
+    };
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton resourceType="document" resourceId="doc-1" />
+        </QueryClientProvider>,
+      );
+    });
+
+    const row = Array.from(container.querySelectorAll<HTMLElement>("li")).find(
+      (candidate) => candidate.textContent?.includes("dana@example.com"),
+    );
+    if (!row) throw new Error("share row not found");
+    const rowRole = row.querySelector<HTMLButtonElement>(
+      'button[aria-label="Role"]',
+    );
+    expect(Array.from(row.querySelectorAll("button"))).toEqual([rowRole]);
+    expect(rowRole?.textContent).toContain("Can edit");
+    await act(async () => rowRole?.click());
+    const options = Array.from(
+      document.querySelectorAll<HTMLElement>('[role="option"]'),
+    );
+    expect(options.at(-1)?.textContent).toBe("Remove access");
+    act(() => options.at(-1)?.click());
+
+    expect(unshareMutate).toHaveBeenCalledWith(
+      {
+        resourceType: "document",
+        resourceId: "doc-1",
+        principalType: "user",
+        principalId: "dana@example.com",
+      },
+      expect.any(Object),
+    );
+    expect(shareMutate).not.toHaveBeenCalled();
+  });
+
+  it("sets what the organization can do from general access", async () => {
+    sharesData.current = {
+      ownerEmail: "owner@example.com",
+      orgId: "org-1",
+      visibility: "org",
+      role: "owner",
+      shares: [
+        {
+          id: "share-org",
+          principalType: "org",
+          principalId: "org-1",
+          displayName: "Builder.io",
+          role: "editor",
+        },
+      ],
+    };
+    otherMutate.mockResolvedValue({ ok: true, visibility: "org" });
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton resourceType="document" resourceId="doc-1" />
+        </QueryClientProvider>,
+      );
+    });
+
+    // The organization's grant is general access, not a person row.
+    const rows = Array.from(container.querySelectorAll("li"));
+    expect(rows.some((row) => row.textContent?.includes("Builder.io"))).toBe(
+      false,
+    );
+    const roleButtons = container.querySelectorAll<HTMLButtonElement>(
+      'button[aria-label="Role"]',
+    );
+    const generalRole = roleButtons[roleButtons.length - 1];
+    expect(generalRole?.textContent).toContain("Can edit");
+    await act(async () => generalRole?.click());
+    const options = Array.from(
+      document.querySelectorAll<HTMLElement>('[role="option"]'),
+    ).map((option) => option.textContent);
+    expect(options).toEqual(["Can view", "Can comment", "Can edit"]);
+    const commenter = Array.from(
+      document.querySelectorAll<HTMLElement>('[role="option"]'),
+    ).find((option) => option.textContent === "Can comment");
+    await act(async () => commenter?.click());
+
+    expect(otherMutate).toHaveBeenCalledWith({
+      resourceType: "document",
+      resourceId: "doc-1",
+      visibility: "org",
+      expectedVisibility: "org",
+      role: "commenter",
+    });
+    expect(shareMutate).not.toHaveBeenCalled();
+  });
+
+  it("sets what anyone with the link can do, up to commenting", async () => {
+    sharesData.current = {
+      ownerEmail: "owner@example.com",
+      orgId: "org-1",
+      visibility: "public",
+      linkRole: "commenter",
+      role: "owner",
+      shares: [],
+    };
+    otherMutate.mockResolvedValue({ ok: true, visibility: "public" });
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton resourceType="document" resourceId="doc-1" />
+        </QueryClientProvider>,
+      );
+    });
+
+    const roleButtons = container.querySelectorAll<HTMLButtonElement>(
+      'button[aria-label="Role"]',
+    );
+    const linkRole = roleButtons[roleButtons.length - 1];
+    expect(linkRole?.textContent).toContain("Can comment");
+    await act(async () => linkRole?.click());
+    const options = Array.from(
+      document.querySelectorAll<HTMLElement>('[role="option"]'),
+    );
+    expect(options.map((option) => option.textContent)).toEqual([
+      "Can view",
+      "Can comment",
+    ]);
+    await act(async () =>
+      options.find((option) => option.textContent === "Can view")?.click(),
+    );
+
+    expect(otherMutate).toHaveBeenCalledWith({
+      resourceType: "document",
+      resourceId: "doc-1",
+      visibility: "public",
+      expectedVisibility: "public",
+      role: "viewer",
+    });
+  });
+
+  it("shares with the organization without asking first", async () => {
+    sharesData.current = {
+      ownerEmail: "owner@example.com",
+      orgId: "org-1",
+      visibility: "private",
+      role: "owner",
+      shares: [],
+    };
+    otherMutate.mockResolvedValue({ ok: true, visibility: "org" });
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton resourceType="document" resourceId="doc-1" defaultOpen />
+        </QueryClientProvider>,
+      );
+    });
+
+    const access = container.querySelector<HTMLButtonElement>(
+      'button[aria-label="General access"]',
+    );
+    await act(async () => access?.click());
+    const org = Array.from(
+      document.querySelectorAll<HTMLElement>('[role="option"]'),
+    ).find((option) => option.textContent?.includes("organization"));
+    await act(async () => org?.click());
+
+    expect(otherMutate).toHaveBeenCalledWith({
+      resourceType: "document",
+      resourceId: "doc-1",
+      visibility: "org",
+    });
+    expect(document.querySelector('[role="alertdialog"]')).toBeNull();
+  });
+
+  it.each([
+    {
+      policyAsks: true,
+      callerAsks: false,
+      confirmOrganization: undefined,
+      asks: true,
+    },
+    {
+      policyAsks: true,
+      callerAsks: false,
+      confirmOrganization: false,
+      asks: false,
+    },
+    {
+      policyAsks: false,
+      callerAsks: true,
+      confirmOrganization: undefined,
+      asks: true,
+    },
+    {
+      policyAsks: false,
+      callerAsks: true,
+      confirmOrganization: false,
+      asks: true,
+    },
+    {
+      policyAsks: true,
+      callerAsks: true,
+      confirmOrganization: false,
+      asks: true,
+    },
+  ])(
+    "confirmOrganization=$confirmOrganization skips only the organization prompt (policy $policyAsks, caller $callerAsks)",
+    async ({ policyAsks, callerAsks, confirmOrganization, asks }) => {
+      sharesData.current = {
+        ownerEmail: "owner@example.com",
+        orgId: "org-1",
+        visibility: "private",
+        role: "owner",
+        shares: [],
+        policy: {
+          allowPublic: true,
+          requireOrgMemberForUserShares: false,
+          confirmOrgVisibility: policyAsks,
+        },
+      };
+      otherMutate.mockResolvedValue({ ok: true, visibility: "org" });
+
+      await act(async () => {
+        root.render(
+          <QueryClientProvider client={queryClient}>
+            <ShareButton
+              resourceType="document"
+              resourceId="doc-1"
+              defaultOpen
+              confirmVisibility={() => callerAsks}
+              confirmOrganization={confirmOrganization}
+            />
+          </QueryClientProvider>,
+        );
+      });
+
+      const access = container.querySelector<HTMLButtonElement>(
+        'button[aria-label="General access"]',
+      );
+      await act(async () => access?.click());
+      const org = Array.from(
+        document.querySelectorAll<HTMLElement>('[role="option"]'),
+      ).find((option) => option.textContent?.includes("organization"));
+      await act(async () => org?.click());
+
+      if (asks) {
+        expect(document.querySelector('[role="alertdialog"]')).not.toBeNull();
+        expect(otherMutate).not.toHaveBeenCalledWith(
+          expect.objectContaining({ visibility: "org" }),
+        );
+      } else {
+        expect(document.querySelector('[role="alertdialog"]')).toBeNull();
+        expect(otherMutate).toHaveBeenCalledWith(
+          expect.objectContaining({
+            resourceType: "document",
+            resourceId: "doc-1",
+            visibility: "org",
+          }),
+        );
+      }
+    },
+  );
+
+  it("runs onLinkCopied after the panel's Copy link copies", async () => {
+    const writeText = vi.fn(async () => undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    const onLinkCopied = vi.fn();
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton
+            resourceType="deck"
+            resourceId="deck-1"
+            shareUrl="https://example.test/deck-1"
+            onLinkCopied={onLinkCopied}
+          />
+        </QueryClientProvider>,
+      );
+    });
+    const copy = buttonWithText(container, "Copy link");
+    if (!copy) throw new Error("Copy link button not found");
+    await act(async () => {
+      copy.click();
+      await Promise.resolve();
+    });
+    expect(writeText).toHaveBeenCalledWith("https://example.test/deck-1");
+    expect(onLinkCopied).toHaveBeenCalledTimes(1);
+  });
+
+  it("offers no organization role for a resource with no organization", async () => {
+    sharesData.current = {
+      ownerEmail: "owner@example.com",
+      orgId: null,
+      visibility: "org",
+      role: "owner",
+      shares: [],
+    };
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton resourceType="document" resourceId="doc-1" />
+        </QueryClientProvider>,
+      );
+    });
+
+    // Only the invite field's role picker is left.
+    expect(
+      container.querySelectorAll('button[aria-label="Role"]'),
+    ).toHaveLength(1);
+    expect(container.textContent).toContain("Can view");
+  });
+
+  it("shows the organization's role as text to someone who can't manage access", async () => {
+    sharesData.current = {
+      ownerEmail: "owner@example.com",
+      orgId: "org-1",
+      visibility: "org",
+      role: "editor",
+      shares: [
+        {
+          id: "share-org",
+          principalType: "org",
+          principalId: "org-1",
+          role: "editor",
+        },
+      ],
+    };
+
+    await act(async () => {
+      root.render(
+        <QueryClientProvider client={queryClient}>
+          <ShareButton resourceType="document" resourceId="doc-1" />
+        </QueryClientProvider>,
+      );
+    });
+
+    expect(container.querySelector('button[aria-label="Role"]')).toBeNull();
+    expect(container.textContent).toContain("Can edit");
   });
 
   it("does not render a redundant Done button", async () => {
@@ -981,6 +2249,7 @@ describe("ShareButton", () => {
   });
 
   it("renders optional share tabs and switches to custom tab content", async () => {
+    const actionRef = React.createRef<ShareButtonActionHandle>();
     await act(async () => {
       root.render(
         <QueryClientProvider client={queryClient}>
@@ -988,6 +2257,7 @@ describe("ShareButton", () => {
             resourceType="design"
             resourceId="design-1"
             shareUrl="https://design.agent-native.com/design/design-1"
+            actionRef={actionRef}
             shareTabs={{
               tabs: [
                 {
@@ -1033,7 +2303,7 @@ describe("ShareButton", () => {
         ?.getAttribute("aria-labelledby"),
     ).toBe(tabs[0].id);
 
-    pressTab(tabs[1]);
+    act(() => actionRef.current?.open("export"));
 
     expect(tabs[1].getAttribute("aria-selected")).toBe("true");
     expect(container.textContent).toContain("Export body");
@@ -1164,6 +2434,60 @@ describe("ShareButton", () => {
     });
 
     expect(onCheckedChange).toHaveBeenCalledWith(true);
+  });
+
+  it("says how many sub-pages are public with a public resource", async () => {
+    const renderPanel = async () => {
+      await act(async () => {
+        root.render(
+          <QueryClientProvider client={queryClient}>
+            <ShareButton
+              resourceType="document"
+              resourceId="doc-1"
+              publicFollowersLabel={(count, more) =>
+                more
+                  ? `This page and more than ${count} sub-pages`
+                  : `This page and its ${count} sub-pages`
+              }
+            />
+          </QueryClientProvider>,
+        );
+      });
+      return container.textContent ?? "";
+    };
+    const shared = {
+      ownerEmail: "owner@example.com",
+      orgId: null,
+      role: "owner",
+      shares: [],
+    };
+
+    sharesData.current = {
+      ...shared,
+      visibility: "public",
+      publicFollowers: 3,
+    };
+    expect(await renderPanel()).toContain("This page and its 3 sub-pages");
+
+    sharesData.current = {
+      ...shared,
+      visibility: "public",
+      publicFollowers: 500,
+      publicFollowersMore: true,
+    };
+    expect(await renderPanel()).toContain(
+      "This page and more than 500 sub-pages",
+    );
+
+    sharesData.current = {
+      ...shared,
+      visibility: "public",
+      publicFollowers: 0,
+    };
+    expect(await renderPanel()).not.toContain("sub-pages");
+
+    sharesData.current = { ...shared, visibility: "private" };
+    expect(await renderPanel()).not.toContain("sub-pages");
   });
 
   it("searches org members on the server and selects a suggestion with the keyboard", async () => {
@@ -1298,8 +2622,77 @@ describe("ShareButton", () => {
     expect(container.textContent).toContain("second@builder.io");
   });
 
-  it("keeps quick copy separate from People and Agents tabs", async () => {
+  it("keeps Copy link and Send to in one footer after the people and access sections", async () => {
+    await act(async () => {
+      root.render(
+        <TooltipProvider>
+          <QueryClientProvider client={queryClient}>
+            <ShareButton
+              resourceType="deck"
+              resourceId="deck-1"
+              defaultOpen
+              shareUrl="https://slides.agent-native.com/deck/deck-1"
+              sendTo={{ copyAgentPrompt: vi.fn() }}
+            />
+          </QueryClientProvider>
+        </TooltipProvider>,
+      );
+    });
+
+    const copy = buttonWithText(container, "Copy link");
+    const sendTo = buttonWithText(container, "Send to");
+    if (!copy || !sendTo) throw new Error("share footer actions not found");
+    const footer = copy.parentElement!;
+    expect(footer.contains(sendTo)).toBe(true);
+
+    const sections = Array.from(
+      footer.parentElement!.querySelectorAll<HTMLElement>(":scope > section"),
+    );
+    expect(sections.map((section) => section.firstChild?.textContent)).toEqual([
+      "People with access",
+      "General access",
+    ]);
+    for (const section of sections) {
+      expect(
+        section.compareDocumentPosition(footer) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    }
+  });
+
+  it("lets a host put general access before people", async () => {
+    await act(async () => {
+      root.render(
+        <TooltipProvider>
+          <QueryClientProvider client={queryClient}>
+            <ShareButton
+              resourceType="deck"
+              resourceId="deck-1"
+              defaultOpen
+              peopleFirst={false}
+            />
+          </QueryClientProvider>
+        </TooltipProvider>,
+      );
+    });
+
+    const sections = Array.from(
+      container.querySelectorAll<HTMLElement>("section"),
+    );
+    expect(sections.map((section) => section.firstChild?.textContent)).toEqual([
+      "General access",
+      "People with access",
+    ]);
+  });
+
+  it("keeps quick copy separate from the popover's Copy link", async () => {
+    const shareUrl = "https://content.agent-native.com/page/doc-1";
     const onCopy = vi.fn(async () => true);
+    const writeText = vi.fn(async () => undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
     await act(async () => {
       root.render(
         <TooltipProvider>
@@ -1307,48 +2700,37 @@ describe("ShareButton", () => {
             <ShareButton
               resourceType="document"
               resourceId="doc-1"
+              shareUrl={shareUrl}
               quickCopy={{
                 label: "Copy page link",
                 copiedLabel: "Copied page link",
                 onCopy,
               }}
-              peopleTabLabel="People"
-              agentsTabLabel="Agents"
-              agentTabContent={<button type="button">Copy agent prompt</button>}
             />
           </QueryClientProvider>
         </TooltipProvider>,
       );
     });
 
-    const copy = container.querySelector(
+    const quickCopy = container.querySelector(
       'button[aria-label="Copy page link"]',
     ) as HTMLButtonElement;
-    expect(copy).not.toBeNull();
-    await act(async () => copy.click());
+    expect(quickCopy).not.toBeNull();
+    await act(async () => quickCopy.click());
     expect(onCopy).toHaveBeenCalledTimes(1);
-    expect(
-      container.querySelector('[role="tab"][aria-selected="true"]')
-        ?.textContent,
-    ).toBe("People");
-    expect(container.textContent).toContain("Only people with access can view");
-    expect(container.textContent).not.toContain("Copy agent prompt");
+    expect(writeText).not.toHaveBeenCalled();
 
-    const agents = Array.from(
-      container.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
-    ).find((tab) => tab.textContent === "Agents");
-    expect(agents).toBeDefined();
+    const copyLink = buttonWithText(container, "Copy link");
+    if (!copyLink) throw new Error("Copy link button not found");
+    expect(copyLink.contains(quickCopy)).toBe(false);
+    expect(quickCopy.contains(copyLink)).toBe(false);
     await act(async () => {
-      agents!.dispatchEvent(
-        new MouseEvent("mousedown", { bubbles: true, button: 0 }),
-      );
+      copyLink.click();
+      await Promise.resolve();
     });
-    expect(
-      container.querySelector('[role="tab"][aria-selected="true"]')
-        ?.textContent,
-    ).toBe("Agents");
-    expect(container.textContent).toContain("Copy agent prompt");
-    expect(container.textContent).not.toContain("owner@example.com");
+    expect(writeText).toHaveBeenCalledWith(shareUrl);
+    expect(copyLink.textContent).toBe("Copied");
+    expect(onCopy).toHaveBeenCalledTimes(1);
   });
 
   const patRequest = {
@@ -1377,10 +2759,7 @@ describe("ShareButton", () => {
             <ShareButton
               resourceType="document"
               resourceId="doc-1"
-              peopleTabLabel="People"
-              agentsTabLabel="Agents"
               peopleAccessLabel="Who has access"
-              agentTabContent={<button type="button">Copy agent prompt</button>}
             />
           </QueryClientProvider>
         </TooltipProvider>,
@@ -1499,6 +2878,7 @@ describe("ShareButton", () => {
               resourceType="deck"
               resourceId="deck-1"
               basicSharingOnly
+              sendTo={{ copyAgentPrompt: vi.fn() }}
             />
           </QueryClientProvider>
         </TooltipProvider>,
@@ -1508,7 +2888,8 @@ describe("ShareButton", () => {
     const text = container.textContent ?? "";
     expect(text).toContain("People with access");
     expect(text).not.toContain("Access requests");
-    expect(text).not.toContain("Share with agents");
+    expect(buttonWithText(container, "Send to")).toBeUndefined();
+    expect(agentLinkMutate).not.toHaveBeenCalled();
     expect(queriedActions).not.toContain("list-resource-access-requests");
     expect(queriedActions).toContain("list-resource-shares");
   });
@@ -1574,8 +2955,10 @@ describe("ShareButton", () => {
     const options = Array.from(
       document.querySelectorAll<HTMLElement>('[role="option"]'),
     ).map((option) => option.textContent ?? "");
-    expect(options.some((option) => option.includes("Editor"))).toBe(true);
-    expect(options.some((option) => option.includes("Admin"))).toBe(false);
+    expect(options.some((option) => option.includes("Can edit"))).toBe(true);
+    expect(options.some((option) => option.includes("Can manage access"))).toBe(
+      false,
+    );
   });
 
   it("offers the admin role and an email note outside the basic share actions", async () => {
@@ -1600,7 +2983,7 @@ describe("ShareButton", () => {
     expect(
       Array.from(
         document.querySelectorAll<HTMLElement>('[role="option"]'),
-      ).some((option) => option.textContent?.includes("Admin")),
+      ).some((option) => option.textContent?.includes("Can manage access")),
     ).toBe(true);
   });
 

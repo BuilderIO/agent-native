@@ -1,13 +1,18 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { roundGeometryStylesPx } from "@shared/canvas-math";
 import type { CodeLayerProjection } from "@shared/code-layer";
-import { buildCodeLayerProjection } from "@shared/code-layer";
+import {
+  buildCodeLayerProjection,
+  pinFixedFlexSiblingsOfNode,
+} from "@shared/code-layer";
 import { linkedComponentRootForNode } from "@shared/component-links";
 import { assertDesignHtmlEditIntegrity } from "@shared/html-integrity";
 import type { InteractionState } from "@shared/interaction-states";
+import { LINE_SEGMENT_PROPERTY } from "@shared/line-segment";
 import { isRunningAppSourceType } from "@shared/source-mode";
 import { sourceContentHash } from "@shared/source-workspace";
 import { isVectorEndpointProperty } from "@shared/vector-endpoints";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 import * as Y from "yjs";
 
 import { trace } from "@/components/design/design-trace";
@@ -18,8 +23,13 @@ import {
 import {
   isShaderWriteInFlight,
   waitForShaderWriteToSettle,
-} from "@/components/design/inspector/GlslShaderPanel";
+} from "@/components/design/shader-source-coordination";
 import type { ElementInfo } from "@/components/design/types";
+import {
+  runCanvasOperation,
+  type CanvasOperationHandle,
+} from "@/lib/canvas-outcome-tracking";
+import { canvasStyleKind } from "@/lib/canvas-style-kind";
 import {
   bridgeSourceIdForCodeLayerNode,
   codeLayerPatchMessage,
@@ -39,7 +49,6 @@ import {
 import type {
   LiveScreenSnapshot,
   PatchProofState,
-  ResponsiveEditScope,
 } from "@/pages/design-editor/command-types";
 import { commitAfterPaint } from "@/pages/design-editor/commit-after-paint";
 import { clearAutoTextColorMarkerOnExplicitColorCommit } from "@/pages/design-editor/cross-screen-text-color";
@@ -71,8 +80,6 @@ import { prepareCanonicalSourceContent } from "../source-publication";
 import type { FileContentSaveCompletion } from "./save-file-content";
 
 export interface CommitVisualStylesArgs {
-  activeBreakpointUpperBoundPx: number | null;
-  activeBreakpointWidthStateRef: RefObject<number | undefined>;
   activeCanvasSourceType: "inline" | "localhost" | "fusion";
   activeCodeLayerProjection: CodeLayerProjection;
   activeFile: DesignFile;
@@ -144,7 +151,6 @@ export interface CommitVisualStylesArgs {
     selector?: string | null,
     options?: { forceFullDocument?: boolean },
   ) => PreviewContentReplaceResult;
-  responsiveEditScopeRef: RefObject<ResponsiveEditScope>;
   selectedElement: ElementInfo | null;
   selectedElementRef: RefObject<ElementInfo | null>;
   setCollabContent: Dispatch<SetStateAction<string | null>>;
@@ -161,11 +167,6 @@ export interface CommitVisualStylesArgs {
     html: string,
     options?: { recordHistory?: boolean },
   ) => boolean;
-  upsertMotionKeyframesFromStyles: (
-    styles: Record<string, string>,
-    elementInfo?: ElementInfo,
-    selector?: string,
-  ) => void;
   viewModeRef: RefObject<"single" | "overview">;
   ydoc: Y.Doc | null;
 }
@@ -183,10 +184,30 @@ export function styleWriteIsRetargeted(
   );
 }
 
+export type CommitVisualStylesOptions = {
+  runtimeApplied?: boolean;
+  elementInfo?: ElementInfo;
+  originalStyles?: Record<string, string>;
+  pendingUndoGestureId?: string;
+  preserveSelection?: boolean;
+  routePath?: string;
+  requirePersistedSourceAcceptance?: boolean;
+};
+
 export function runCommitVisualStyles(
+  args: CommitVisualStylesArgs,
+  selector: string,
+  styles: Record<string, string>,
+  options: CommitVisualStylesOptions = {},
+): void {
+  runCanvasOperation("style_commit", (op) =>
+    commitVisualStylesWithOutcome(op, args, selector, styles, options),
+  );
+}
+
+function commitVisualStylesWithOutcome(
+  op: CanvasOperationHandle,
   {
-    activeBreakpointUpperBoundPx,
-    activeBreakpointWidthStateRef,
     activeCanvasSourceType,
     activeCodeLayerProjection,
     activeFile,
@@ -210,7 +231,6 @@ export function runCommitVisualStyles(
     recordLocalContentHistoryEntry,
     recordPendingVisualStyleEdit,
     replacePreviewContent,
-    responsiveEditScopeRef,
     selectedElement,
     selectedElementRef,
     setCollabContent,
@@ -223,30 +243,21 @@ export function runCommitVisualStyles(
     t,
     undoManagerRef,
     updateLiveScreenSnapshotContent,
-    upsertMotionKeyframesFromStyles,
     viewModeRef,
     ydoc,
   }: CommitVisualStylesArgs,
   selector: string,
-  styles: Record<string, string>,
-  options: {
-    runtimeApplied?: boolean;
-    elementInfo?: ElementInfo;
-    originalStyles?: Record<string, string>;
-    pendingUndoGestureId?: string;
-    preserveSelection?: boolean;
-    routePath?: string;
-    requirePersistedSourceAcceptance?: boolean;
-  } = {},
-) {
+  requestedStyles: Record<string, string>,
+  options: CommitVisualStylesOptions,
+): void {
   trace("persist", "commit-styles", {
     selector: typeof selector === "string" ? selector : null,
-    props: Object.keys(styles ?? {}),
+    props: Object.keys(requestedStyles ?? {}),
   });
-  if (!activeFile || !canEditDesign) return;
-  if (!canApplyContentEdit(activeFile.id)) return;
-  // Cross-pipeline write race guard (see GlslShaderPanel.tsx's module doc
-  // comment on withShaderWriteLock/waitForShaderWriteToSettle): a shader
+  op.setStyleKind(canvasStyleKind(Object.keys(requestedStyles ?? {})));
+  if (!activeFile || !canEditDesign) return op.skip("no_edit_rights");
+  if (!canApplyContentEdit(activeFile.id)) return op.skip("edit_blocked");
+  // Cross-pipeline write race guard (see shader-source-coordination.ts): a shader
   // apply/remove/knob-commit for this same file goes through a completely
   // separate round trip (read-source-file -> apply-source-edit) than this
   // function's own commit, and both eventually rewrite the SAME Y.Doc —
@@ -258,15 +269,32 @@ export function runCommitVisualStyles(
   // microtask tick to the hot path or breaks the same-tick multi-property
   // composition the baseContent comment below depends on.
   if (isShaderWriteInFlight(activeFile.id)) {
-    void waitForShaderWriteToSettle(activeFile.id).then(() => {
-      commitVisualStyles(selector, styles, options);
-    });
+    // The re-run joins this operation, so the edit counts once, by its result.
+    const resumeAfterShaderWrite = op.continueLater();
+    void waitForShaderWriteToSettle(activeFile.id).then(
+      () =>
+        resumeAfterShaderWrite(() =>
+          commitVisualStyles(selector, requestedStyles, options),
+        ),
+      () =>
+        resumeAfterShaderWrite((shaderOp) =>
+          shaderOp.fail("shader_write_failed"),
+        ),
+    );
     return;
   }
+  const styles = roundGeometryStylesPx(requestedStyles, {
+    containingBlockTransform: (options.elementInfo ?? selectedElement)
+      ?.positionContainingBlockTransform,
+  });
+  // The canvas already shows the sub-pixel value the gesture produced; it has
+  // to be resent or the preview disagrees with the persisted source.
+  const runtimePreviewStale =
+    Boolean(options.runtimeApplied) && styles !== requestedStyles;
   const entries = Object.entries(styles).filter(
     ([, value]) => value !== undefined,
   );
-  if (entries.length === 0) return;
+  if (entries.length === 0) return op.skip("empty_styles");
   const liveTargetInfo = isRunningAppSourceType(activeCanvasSourceType)
     ? (options.elementInfo ?? selectedElement ?? undefined)
     : undefined;
@@ -304,14 +332,12 @@ export function runCommitVisualStyles(
       }
     }
     onNoRenderedBox?.();
-    return;
+    return op.fail("no_rendered_box");
   }
-  upsertMotionKeyframesFromStyles(styles, options.elementInfo, selector);
   if (isRunningAppSourceType(activeCanvasSourceType)) {
     const targetInfo = liveTargetInfo;
     if (
-      !options.runtimeApplied &&
-      activeBreakpointUpperBoundPx == null &&
+      (!options.runtimeApplied || runtimePreviewStale) &&
       typeof (window as any).__designCanvasSendStyleForScreen === "function"
     ) {
       replayPendingVisualStyleRuntimePatch(
@@ -331,7 +357,7 @@ export function runCommitVisualStyles(
       preserveSelection: options.preserveSelection,
       routePath: options.routePath,
     });
-    return;
+    return op.defer("runtime_pending");
   }
   // Read through the editor's source boundary so pending linked projections
   // and synchronous local writes compose before this full-document commit.
@@ -342,10 +368,12 @@ export function runCommitVisualStyles(
     : undefined;
   const baseContent = getScreenContent(activeFile.id);
   if (isStandaloneHttpUrl(baseContent)) {
-    toast.error(t("designEditor.patchProof.snapshotNotLoaded"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.patchProof.snapshotNotLoaded"),
+      timeout: 4000,
     });
-    return;
+    return op.fail("snapshot_not_loaded");
   }
   const [firstProperty, firstValue] = entries[0];
   const projection =
@@ -371,6 +399,7 @@ export function runCommitVisualStyles(
       ([property]) =>
         property === "--an-vector-stroke-position" ||
         isVectorEndpointProperty(property) ||
+        property === LINE_SEGMENT_PROPERTY ||
         (targetIsSvg &&
           /^border(-[a-z]+)*-radius$|^border\w*Radius$/.test(property)) ||
         (targetIsSvg &&
@@ -378,8 +407,7 @@ export function runCommitVisualStyles(
           targetNode?.dataAttributes["data-figma-node-id"] !== undefined &&
           targetNode.attributes["preserveaspectratio"] === undefined),
     ) &&
-    !options.runtimeApplied &&
-    activeBreakpointUpperBoundPx == null &&
+    (!options.runtimeApplied || runtimePreviewStale) &&
     typeof sendStyleChange === "function";
   const sendRuntimeStylePreview = (): void => {
     if (!runtimeStyleApplied) return;
@@ -408,36 +436,30 @@ export function runCommitVisualStyles(
   if (targetNode && linkedComponentRootForNode(targetNode, projection)) {
     const durableNodeId =
       targetNode.dataAttributes["data-agent-native-node-id"];
-    const lowerBoundPx =
-      responsiveEditScopeRef.current === "only"
-        ? (activeBreakpointWidthStateRef.current ?? null)
-        : null;
-    if (activeBreakpointUpperBoundPx !== null || lowerBoundPx !== null) {
-      toast.error(
-        t("designEditor.componentInstances.linkedEditScopeUnsupported"),
-        { duration: 4000 },
-      );
-      return;
-    }
     if (!durableNodeId) {
-      toast.error(t("designEditor.patchProof.selectorMissing"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.patchProof.selectorMissing"),
+        timeout: 4000,
       });
-      return;
+      return op.fail("selector_missing");
     }
     if (!applyLinkedComponentEdit) {
-      toast.error(
-        t("designEditor.componentInstances.linkedEditSourceUnsupported"),
-        { duration: 4000 },
-      );
-      return;
+      toast.add({
+        type: "error",
+        title: t("designEditor.componentInstances.linkedEditSourceUnsupported"),
+        timeout: 4000,
+      });
+      return op.fail("linked_source_unsupported");
     }
     if (!options.requirePersistedSourceAcceptance) sendRuntimeStylePreview();
     applyLinkedComponentEdit(activeFile.id, durableNodeId, {
       kind: "styleBatch",
       values: Object.fromEntries(entries),
     });
-    return;
+    // The linked edit is a queued server mutation whose failure is not
+    // reported back here, so this commit never counts as a success.
+    return op.defer("linked_edit_queued");
   }
 
   if (targetNode && lastDuplicateTransformRef.current) {
@@ -496,9 +518,7 @@ export function runCommitVisualStyles(
         : isClientRenderedMountShell(projection)
           ? t("designEditor.patchProof.clientRenderedShell")
           : t("designEditor.patchProof.selectorMissing");
-    toast.error(resolutionFailure, {
-      duration: 4000,
-    });
+    toast.add({ type: "error", title: resolutionFailure, timeout: 4000 });
     setPatchProofForCurrentFile({
       id: proofId,
       fileId: activeFile.id,
@@ -523,7 +543,13 @@ export function runCommitVisualStyles(
       error: resolutionFailure,
       createdAt: Date.now(),
     });
-    return;
+    return op.fail(
+      targetResolution.status === "ambiguous"
+        ? "selector_ambiguous"
+        : isClientRenderedMountShell(projection)
+          ? "client_rendered_shell"
+          : "node_unresolved",
+    );
   }
   setPatchProofForCurrentFile({
     id: proofId,
@@ -550,28 +576,11 @@ export function runCommitVisualStyles(
   });
   if (!options.requirePersistedSourceAcceptance) sendRuntimeStylePreview();
   const committedSelection = selectedElementRef.current;
-  commitAfterPaint(() => {
+  const resumeAfterPaint = op.continueLater();
+  commitAfterPaint(() => resumeAfterPaint(commitStylesAfterPaint));
+  function commitStylesAfterPaint(op: CanvasOperationHandle): void {
     const latestContent = getScreenContent(activeFile.id);
 
-    // §6.4 — Breakpoint-scoped editing (Framer cascade). Reuses the
-    // `projection` and `targetNode` resolved above for the patch-proof
-    // block; the patch targets the node id, so it holds on the latest
-    // content even if a commit landed in between. When a non-base breakpoint frame is
-    // active, EVERY property routes through the single class-vs-media
-    // decision (planBreakpointStyleWrite):
-    //
-    // - Tailwind-utility values become width-scoped responsive classes
-    //   (`max-[<bound>px]:text-lg`), replacing any same-stem token at the
-    //   same bound.
-    // guard:allow-raw-color - prose naming CSS value kinds, not a color literal
-    // - Raw CSS values (exact px from drags, rgb()/calc(), …) become
-    //   managed `@media (max-width: <bound>px)` rules in the
-    //   `<style data-agent-native-breakpoints>` block, targeting the
-    //   element's stable node id.
-    //
-    // Base edits (no active breakpoint, or the active frame is the widest
-    // context) keep the plain inline-style path and cascade down to every
-    // narrower breakpoint unless overridden there.
     // `selector` was resolved against `baseContent`; on a newer document it
     // can match a different element, so only a node id may carry the write.
     const selectorIsCurrent = latestContent === baseContent;
@@ -587,11 +596,6 @@ export function runCommitVisualStyles(
           property,
           value,
           source: projection.source,
-          upperBoundPx: activeBreakpointUpperBoundPx,
-          lowerBoundPx:
-            responsiveEditScopeRef.current === "only"
-              ? activeBreakpointWidthStateRef.current
-              : null,
         });
         if (patch.result.status !== "applied") {
           return {
@@ -613,31 +617,38 @@ export function runCommitVisualStyles(
       },
     );
     const legacyFallbackContent =
-      stylePatch.failed &&
-      activeBreakpointUpperBoundPx == null &&
-      selectorIsCurrent
+      stylePatch.failed && selectorIsCurrent
         ? applyInlineStylesToHtml(latestContent, selector, {
             ...Object.fromEntries(entries),
           })
         : null;
+    const resizedNodeId = entries.some(
+      ([property]) => property === "width" || property === "height",
+    )
+      ? targetNode?.dataAttributes["data-agent-native-node-id"]
+      : undefined;
+    const scopedContent =
+      resizedNodeId && !stylePatch.failed
+        ? pinFixedFlexSiblingsOfNode(stylePatch.content, resizedNodeId)
+        : stylePatch.content;
+    const siblingsPinned = scopedContent !== stylePatch.content;
     const commitResolution = resolveVisualStyleCommitContent({
-      scopedContent: stylePatch.content,
+      scopedContent,
       scopedFailure: stylePatch.failed,
       legacyFallbackContent,
-      breakpointScoped: activeBreakpointUpperBoundPx != null,
     });
     if ("error" in commitResolution) {
       const failureMessage = codeLayerPatchMessage(
         commitResolution.error,
         t("designEditor.patchProof.selectorMissing"),
       );
-      toast.error(failureMessage, { duration: 4000 });
+      toast.add({ type: "error", title: failureMessage, timeout: 4000 });
       setPatchProofForCurrentFile((prev) =>
         prev?.id === proofId
           ? { ...prev, status: "failed", error: failureMessage }
           : prev,
       );
-      return;
+      return op.fail("patch_failed");
     }
     const resolvedNextContentBeforeFontLink = commitResolution.content;
 
@@ -674,7 +685,9 @@ export function runCommitVisualStyles(
       });
     } catch (error) {
       const message = designSaveErrorMessage(error) ?? t("common.genericError");
-      toast.error(message, {
+      toast.add({
+        type: "error",
+        title: message,
         id: `design-source-integrity:${activeFile.id}`,
       });
       setPatchProofForCurrentFile((previous) =>
@@ -682,7 +695,7 @@ export function runCommitVisualStyles(
           ? { ...previous, status: "failed", error: message }
           : previous,
       );
-      return;
+      return op.fail("integrity_failed");
     }
 
     const nextProjection = buildCodeLayerProjection(resolvedNextContent, {
@@ -721,7 +734,10 @@ export function runCommitVisualStyles(
       setPatchProofForCurrentFile((prev) =>
         prev?.id === proofId ? { ...prev, status: "queued" } : prev,
       );
-      queueFileContentSave(activeFile.id, resolvedNextContent, {
+      // This commit only lands once the server accepts the save, so the save's
+      // result decides the outcome.
+      const resumeAfterSave = op.continueLater();
+      const saved = queueFileContentSave(activeFile.id, resolvedNextContent, {
         expectedVersionHash: sourceContentHash(latestContent),
         syncCollab: false,
         immediate: true,
@@ -802,7 +818,9 @@ export function runCommitVisualStyles(
           } catch (error) {
             const message =
               designSaveErrorMessage(error) ?? t("common.genericError");
-            toast.error(message, {
+            toast.add({
+              type: "error",
+              title: message,
               id: `design-source-integrity:${activeFile.id}`,
             });
             setPatchProofForCurrentFile((prev) =>
@@ -814,6 +832,18 @@ export function runCommitVisualStyles(
           }
         },
       });
+      void Promise.resolve(saved).then(
+        (result) =>
+          resumeAfterSave((saveOp) => {
+            if (result === "persisted") saveOp.succeed();
+            else if (result === "conflict") saveOp.fail("not_persisted");
+            else if (result === false) saveOp.skip("no_edit_rights");
+            // Offline, superseded, aborted or an error: the save's own count
+            // carries which, so this one does not claim a failure for it.
+            else saveOp.defer("save_unfinished");
+          }),
+        () => resumeAfterSave((saveOp) => saveOp.fail("exception")),
+      );
       return;
     }
 
@@ -824,7 +854,7 @@ export function runCommitVisualStyles(
       setPatchProof((prev) =>
         prev?.id === proofId ? { ...prev, status: "queued" } : prev,
       );
-      if (!runtimeStyleApplied) {
+      if (!runtimeStyleApplied || siblingsPinned) {
         setContentRenderRevision((revision) => revision + 1);
       }
     } else {
@@ -882,22 +912,28 @@ export function runCommitVisualStyles(
           );
         }
       }
-      queueFileContentSave(activeFile.id, resolvedNextContent, {
+      void queueFileContentSave(activeFile.id, resolvedNextContent, {
         expectedVersionHash: sourceContentHash(latestContent),
         syncCollab: !writeLiveDoc,
       });
       if (
-        shouldReplacePreviewAfterVisualStyleCommit({
-          runtimeApplied: options.runtimeApplied,
-          runtimeStyleApplied,
-        }) &&
+        (siblingsPinned ||
+          shouldReplacePreviewAfterVisualStyleCommit({
+            runtimeApplied: options.runtimeApplied && !runtimePreviewStale,
+            runtimeStyleApplied,
+          })) &&
         previewContentReplaceNeedsRenderFallback(
-          replacePreviewContent(resolvedNextContent, selector),
+          replacePreviewContent(resolvedNextContent, selector, {
+            forceFullDocument: siblingsPinned,
+          }),
         )
       ) {
         setContentRenderRevision((revision) => revision + 1);
       }
     }
+    // Applied on the canvas. Whether it persisted is the save's own outcome;
+    // only a caller that requires server acceptance waits for it.
+    op.succeed();
     if (options.preserveSelection) return;
     // The user may have selected something else before this commit landed.
     if (selectedElementRef.current !== committedSelection) return;
@@ -944,5 +980,5 @@ export function runCommitVisualStyles(
         ),
       };
     });
-  });
+  }
 }

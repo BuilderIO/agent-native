@@ -1,13 +1,16 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const getSessionMock = vi.hoisted(() => vi.fn());
 const getOrgContextMock = vi.hoisted(() => vi.fn());
 const resolveOrgScopeForEmailMock = vi.hoisted(() => vi.fn());
 const hasOrgScopeResolutionUnavailableMock = vi.hoisted(() => vi.fn());
+const getOrgScopeResolutionErrorMock = vi.hoisted(() => vi.fn());
+const hasForbiddenOrgScopeMock = vi.hoisted(() => vi.fn());
 const getTurnInitiatorByRunMock = vi.hoisted(() => vi.fn());
 const isLoopbackRequestMock = vi.hoisted(() => vi.fn());
 const isDirectLoopbackRequestMock = vi.hoisted(() => vi.fn());
 const getForwardedRequestOriginMock = vi.hoisted(() => vi.fn());
+const isOrgMemberMock = vi.hoisted(() => vi.fn(async () => true));
 
 vi.mock("./auth.js", () => ({
   getSession: getSessionMock,
@@ -26,16 +29,24 @@ vi.mock("../org/context.js", () => ({
   getOrgContext: getOrgContextMock,
   resolveOrgScopeForEmail: resolveOrgScopeForEmailMock,
   hasOrgScopeResolutionUnavailable: hasOrgScopeResolutionUnavailableMock,
+  getOrgScopeResolutionError: getOrgScopeResolutionErrorMock,
+  hasForbiddenOrgScope: hasForbiddenOrgScopeMock,
 }));
 
 vi.mock("../agent/run-store.js", () => ({
   getTurnInitiatorByRun: getTurnInitiatorByRunMock,
 }));
 
+vi.mock("../org/membership.js", () => ({
+  isOrgMember: isOrgMemberMock,
+}));
+
 import {
   AGENT_CHAT_BROWSER_SESSION_ID_FIELD,
   AGENT_CHAT_REQUEST_CONTEXT_FIELD,
 } from "../agent/durable-background.js";
+import { signDispatchedTurnInitiator } from "../integrations/internal-token.js";
+import { ForbiddenError } from "../sharing/access.js";
 import {
   resolveAgentRunOrgId,
   resolveAgentRunOrgScope,
@@ -54,6 +65,11 @@ import {
   getRequestUserEmail,
   getRequestUserName,
 } from "./request-context.js";
+import {
+  SessionResolutionLookupError,
+  SessionResolutionUnavailableError,
+} from "./session-resolution-errors.js";
+import { markSessionResolutionUnavailable } from "./session-resolution-unavailable.js";
 
 function makeEvent(
   headers: Record<string, string> = {},
@@ -72,6 +88,8 @@ describe("server/agent-run-context", () => {
     getOrgContextMock.mockReset();
     resolveOrgScopeForEmailMock.mockReset();
     hasOrgScopeResolutionUnavailableMock.mockReset();
+    getOrgScopeResolutionErrorMock.mockReset();
+    hasForbiddenOrgScopeMock.mockReset();
     getTurnInitiatorByRunMock.mockReset();
     isLoopbackRequestMock.mockReset();
     isDirectLoopbackRequestMock.mockReset();
@@ -80,6 +98,7 @@ describe("server/agent-run-context", () => {
     getOrgContextMock.mockResolvedValue({ orgId: null });
     resolveOrgScopeForEmailMock.mockResolvedValue({ status: "personal" });
     hasOrgScopeResolutionUnavailableMock.mockReturnValue(false);
+    hasForbiddenOrgScopeMock.mockReturnValue(false);
     getTurnInitiatorByRunMock.mockResolvedValue(null);
     isLoopbackRequestMock.mockReturnValue(false);
     isDirectLoopbackRequestMock.mockReturnValue(false);
@@ -133,6 +152,31 @@ describe("server/agent-run-context", () => {
     });
   });
 
+  it("throws a typed retryable 503, not 401 or an anonymous owner, when the session lookup failed", async () => {
+    const event = makeEvent();
+    markSessionResolutionUnavailable(event, "better-auth", new Error("boom"));
+
+    await expect(
+      resolveAgentRunOwnerContext(event, {
+        anonymousOwner: () => "anon-visitor",
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      errorCode: "session_unavailable",
+    });
+  });
+
+  it("uses the session when a fallback lookup recovered from a failed one", async () => {
+    getSessionMock.mockResolvedValue({ email: "person@example.test" });
+    const event = makeEvent();
+    markSessionResolutionUnavailable(event, "better-auth", new Error("boom"));
+
+    await expect(resolveAgentRunOwnerContext(event)).resolves.toMatchObject({
+      owner: "person@example.test",
+      anonymous: false,
+    });
+  });
+
   it("throws a retryable 503, not 401 or an anonymous owner, when the bearer's org membership could not be checked", async () => {
     const event = makeEvent();
     markCredentialMembershipUnavailable(event);
@@ -160,6 +204,59 @@ describe("server/agent-run-context", () => {
     expect(getOrgContextMock).not.toHaveBeenCalled();
     expect(resolveOrgScopeForEmailMock).not.toHaveBeenCalled();
   });
+
+  it.each([
+    ["forbidden", null],
+    ["unavailable", null],
+    ["forbidden", "org-rejected"],
+    ["unavailable", "org-rejected"],
+  ])(
+    "does not use an org or email fallback after a %s scope result (resolver returned %s)",
+    async (failure, returnedOrgId) => {
+      const event = makeEvent();
+      resolveOrgScopeForEmailMock.mockResolvedValue({
+        status: "organization",
+        orgId: "other",
+      });
+      await expect(
+        resolveAgentRunOrgScope({
+          event,
+          ownerContext: { owner: "alice@example.com", anonymous: false },
+          resolveOrgId: async () => {
+            if (failure === "forbidden")
+              hasForbiddenOrgScopeMock.mockReturnValue(true);
+            else hasOrgScopeResolutionUnavailableMock.mockReturnValue(true);
+            return returnedOrgId;
+          },
+        }),
+      ).rejects.toMatchObject({
+        statusCode: failure === "forbidden" ? 403 : 503,
+      });
+      expect(resolveOrgScopeForEmailMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(["forbidden", "unavailable"])(
+    "rejects %s scope marked while reading a session that has an org",
+    async (failure) => {
+      getSessionMock.mockImplementation(async () => {
+        if (failure === "forbidden")
+          hasForbiddenOrgScopeMock.mockReturnValue(true);
+        else hasOrgScopeResolutionUnavailableMock.mockReturnValue(true);
+        return { orgId: "org-session" };
+      });
+      await expect(
+        resolveAgentRunOrgScope({
+          event: makeEvent(),
+          ownerContext: { owner: "alice@example.com", anonymous: false },
+        }),
+      ).rejects.toMatchObject({
+        statusCode: failure === "forbidden" ? 403 : 503,
+      });
+      expect(getOrgContextMock).not.toHaveBeenCalled();
+      expect(resolveOrgScopeForEmailMock).not.toHaveBeenCalled();
+    },
+  );
 
   it("falls back to owner email when an explicit org resolver has no session org", async () => {
     const event = makeEvent();
@@ -211,18 +308,35 @@ describe("server/agent-run-context", () => {
     ).resolves.toEqual({ orgScope: "personal" });
   });
 
-  it("keeps organization scope unknown when an organization lookup fails", async () => {
-    getSessionMock.mockRejectedValue(new Error("session unavailable"));
-    getOrgContextMock.mockRejectedValue(new Error("org store unavailable"));
+  it("preserves a definitive organization refusal during background scope resolution", async () => {
+    const refusal = new ForbiddenError();
+    resolveOrgScopeForEmailMock.mockRejectedValue(refusal);
+    await expect(
+      resolveAgentRunOrgScope({
+        event: makeEvent(),
+        ownerContext: { owner: "delegate@example.test", anonymous: false },
+      }),
+    ).rejects.toBe(refusal);
+  });
+
+  // oracle-change: unavailable scope must reject before running work, not return an ambiguous orgless context.
+  it("refuses to run when organization lookup failures leave scope unresolved", async () => {
+    const cause = new Error("fake session lookup failure");
+    getSessionMock.mockRejectedValue(cause);
+    getOrgContextMock.mockRejectedValue(new Error("fake org lookup failure"));
     resolveOrgScopeForEmailMock.mockResolvedValue({ status: "unknown" });
+    const work = vi.fn();
 
-    const requestContext = await resolveAgentRunRequestContext({
-      event: makeEvent(),
-      ownerContext: { owner: "alice@example.com", anonymous: false },
-    });
-
-    expect(requestContext.orgId).toBeUndefined();
-    expect(requestContext.orgScope).toBeUndefined();
+    await expect(
+      runWithAgentRunContext(
+        {
+          event: makeEvent(),
+          ownerContext: { owner: "alice@example.com", anonymous: false },
+        },
+        work,
+      ),
+    ).rejects.toMatchObject({ statusCode: 500, cause });
+    expect(work).not.toHaveBeenCalled();
   });
 
   it("uses deployment engine defaults for an explicitly configured anonymous owner", async () => {
@@ -241,9 +355,69 @@ describe("server/agent-run-context", () => {
     expect(resolveOrgScopeForEmailMock).not.toHaveBeenCalled();
   });
 
-  it("keeps secondary route scope unknown when membership resolution fails", async () => {
-    getSessionMock.mockRejectedValue(new Error("session unavailable"));
-    getOrgContextMock.mockRejectedValue(new Error("org store unavailable"));
+  it.each(["session", "context", "email", "unknown"])(
+    "rejects %s lookup failure instead of falling back to Personal scope",
+    async (source) => {
+      const cause = Object.assign(new Error("fake membership timeout"), {
+        code: "57014",
+      });
+      if (source === "session") getSessionMock.mockRejectedValue(cause);
+      if (source === "context") getOrgContextMock.mockRejectedValue(cause);
+      if (source === "email")
+        resolveOrgScopeForEmailMock.mockRejectedValue(cause);
+      if (source === "unknown") {
+        resolveOrgScopeForEmailMock.mockResolvedValue({
+          status: "unknown",
+          cause,
+        });
+      }
+      const work = vi.fn();
+
+      await expect(
+        runWithAgentRunContext(
+          {
+            event: makeEvent(),
+            ownerContext: { owner: "alice@example.com", anonymous: false },
+          },
+          work,
+        ),
+      ).rejects.toMatchObject({
+        statusCode: 503,
+        headers: { "Retry-After": "5" },
+        cause,
+      });
+      expect(work).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([null, "org-stale"])(
+    "preserves a cached permanent scope failure with org %s",
+    async (orgId) => {
+      const failure = new SessionResolutionLookupError(
+        Object.assign(new Error("fake membership denial"), { code: "42501" }),
+      );
+      getOrgContextMock.mockResolvedValue({
+        email: "alice@example.com",
+        orgId,
+      });
+      hasOrgScopeResolutionUnavailableMock.mockReturnValue(true);
+      getOrgScopeResolutionErrorMock.mockReturnValue(failure);
+
+      await expect(
+        resolveAgentRunOrgScope({
+          event: makeEvent(),
+          ownerContext: { owner: "alice@example.com", anonymous: false },
+        }),
+      ).rejects.toBe(failure);
+      expect(resolveOrgScopeForEmailMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it("retains typed failure identity when a later membership lookup cannot recover", async () => {
+    const failure = new SessionResolutionUnavailableError({
+      cause: new Error("fake outage"),
+    });
+    getOrgContextMock.mockRejectedValue(failure);
     resolveOrgScopeForEmailMock.mockResolvedValue({ status: "unknown" });
 
     await expect(
@@ -251,26 +425,57 @@ describe("server/agent-run-context", () => {
         event: makeEvent(),
         ownerContext: { owner: "alice@example.com", anonymous: false },
       }),
-    ).resolves.toEqual({});
+    ).rejects.toBe(failure);
   });
 
-  it("does not treat a swallowed membership read failure as personal scope", async () => {
+  it("keeps an unframed custom session transport error nonretryable", async () => {
+    const cause = Object.assign(new Error("fake provider connection refusal"), {
+      code: "ECONNREFUSED",
+    });
+    getSessionMock.mockRejectedValue(cause);
+
+    await expect(
+      resolveAgentRunOrgScope({
+        event: makeEvent(),
+        ownerContext: { owner: "alice@example.com", anonymous: false },
+      }),
+    ).rejects.toMatchObject({ statusCode: 500, cause });
+  });
+
+  it("refuses a missing session marked unavailable before choosing Personal scope", async () => {
     const event = makeEvent();
-    getSessionMock.mockResolvedValue({ orgId: null });
+    markSessionResolutionUnavailable(
+      event,
+      "fake-provider",
+      new Error("fake outage"),
+    );
     getOrgContextMock.mockResolvedValue({
       email: "alice@example.com",
       orgId: null,
     });
-    hasOrgScopeResolutionUnavailableMock.mockReturnValue(true);
-    resolveOrgScopeForEmailMock.mockResolvedValue({ status: "unknown" });
 
-    const requestContext = await resolveAgentRunRequestContext({
-      event,
-      ownerContext: { owner: "alice@example.com", anonymous: false },
+    await expect(
+      resolveAgentRunOrgScope({
+        event,
+        ownerContext: { owner: "alice@example.com", anonymous: false },
+      }),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      errorCode: "session_unavailable",
     });
+  });
 
-    expect(requestContext.orgId).toBeUndefined();
-    expect(requestContext.orgScope).toBeUndefined();
+  it("allows an organization lookup to recover a previous lookup failure", async () => {
+    getSessionMock.mockRejectedValue(new Error("fake session outage"));
+    getOrgContextMock.mockResolvedValue({ orgId: "org-recovered" });
+
+    await expect(
+      resolveAgentRunOrgScope({
+        event: makeEvent(),
+        ownerContext: { owner: "alice@example.com", anonymous: false },
+      }),
+    ).resolves.toEqual({ orgId: "org-recovered" });
+    expect(resolveOrgScopeForEmailMock).not.toHaveBeenCalled();
   });
 
   it("falls back from session org to implicit org membership", async () => {
@@ -399,6 +604,76 @@ describe("server/agent-run-context", () => {
     });
 
     expect(requestContext.browserSessionId).toBe("origin-session");
+  });
+
+  it("restores the browser's time zone in a durable worker", async () => {
+    const event = makeEvent();
+    event.context.__agentChatBackgroundBody = {
+      [AGENT_CHAT_REQUEST_CONTEXT_FIELD]: {
+        requestOrigin: "https://app.example.test",
+        timezone: "America/Los_Angeles",
+      },
+    };
+
+    const requestContext = await resolveAgentRunRequestContext({
+      event,
+      ownerContext: { owner: "alice@example.com", anonymous: false },
+      isBackgroundWorker: true,
+    });
+
+    expect(requestContext.timezone).toBe("America/Los_Angeles");
+  });
+
+  it("reads the UI locale header and ignores unsupported values", async () => {
+    const read = (locale: string) =>
+      resolveAgentRunRequestContext({
+        event: makeEvent({ "x-user-locale": locale }),
+        ownerContext: { owner: "alice@example.com", anonymous: false },
+      });
+
+    expect((await read("de-DE")).locale).toBe("de-DE");
+    expect((await read("es")).locale).toBe("es-ES");
+    expect((await read("xx-YY")).locale).toBeUndefined();
+    expect((await read("<script>")).locale).toBeUndefined();
+  });
+
+  it("restores the UI locale captured in a durable run payload", async () => {
+    const event = makeEvent();
+    event.context.__agentChatBackgroundBody = {
+      [AGENT_CHAT_REQUEST_CONTEXT_FIELD]: {
+        requestOrigin: "https://app.example.test",
+        locale: "ja-JP",
+      },
+    };
+
+    const requestContext = await resolveAgentRunRequestContext({
+      event,
+      ownerContext: { owner: "alice@example.com", anonymous: false },
+      isBackgroundWorker: true,
+    });
+
+    expect(requestContext.locale).toBe("ja-JP");
+  });
+
+  it("ignores a durable payload that carries no readable UI locale", async () => {
+    const restore = async (captured: unknown) => {
+      const event = makeEvent();
+      event.context.__agentChatBackgroundBody = {
+        [AGENT_CHAT_REQUEST_CONTEXT_FIELD]: captured,
+      };
+      return (
+        await resolveAgentRunRequestContext({
+          event,
+          ownerContext: { owner: "alice@example.com", anonymous: false },
+          isBackgroundWorker: true,
+        })
+      ).locale;
+    };
+
+    expect(await restore(null)).toBeUndefined();
+    expect(await restore("ja-JP")).toBeUndefined();
+    expect(await restore(["ja-JP"])).toBeUndefined();
+    expect(await restore({ locale: "xx-YY" })).toBeUndefined();
   });
 
   it("does not restore loopback eligibility from a durable payload", async () => {
@@ -564,6 +839,96 @@ describe("server/agent-run-context", () => {
       resolveAgentRunRequestContext({ event, ownerContext: seeded! }),
     ).resolves.toMatchObject({ orgId: undefined, orgScope: "personal" });
     expect(resolveOrgScopeForEmailMock).not.toHaveBeenCalled();
+  });
+
+  describe("with a signed dispatch", () => {
+    const owner = {
+      email: "owner@example.com",
+      authUserId: "owner-user-id",
+      orgId: "owner-org",
+      orgScope: null,
+      anonymous: false,
+    };
+
+    beforeEach(() => {
+      vi.stubEnv("A2A_SECRET", "test-dispatch-secret");
+      isOrgMemberMock.mockReset();
+      isOrgMemberMock.mockResolvedValue(true);
+    });
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    it("seeds the initiator the dispatch was signed for", async () => {
+      const event = makeEvent();
+      getTurnInitiatorByRunMock.mockResolvedValue({
+        ...owner,
+        firstRunId: "run_123",
+      });
+
+      await expect(
+        seedBackgroundAgentRunOwnerContext(
+          event,
+          "run_123",
+          signDispatchedTurnInitiator("run_123", owner),
+        ),
+      ).resolves.toMatchObject({ owner: "owner@example.com" });
+      expect(isOrgMemberMock).toHaveBeenCalledWith(
+        "owner-org",
+        "owner@example.com",
+        expect.anything(),
+      );
+    });
+
+    it("refuses a stored initiator that differs from the signed one", async () => {
+      const event = makeEvent();
+      getTurnInitiatorByRunMock.mockResolvedValue({
+        ...owner,
+        email: "other@example.com",
+        authUserId: "other-user-id",
+        firstRunId: "run_123",
+      });
+
+      await expect(
+        seedBackgroundAgentRunOwnerContext(
+          event,
+          "run_123",
+          signDispatchedTurnInitiator("run_123", owner),
+        ),
+      ).rejects.toMatchObject({ statusCode: 409 });
+      await expect(
+        seedBackgroundAgentRunOwnerContext(event, "run_123"),
+      ).rejects.toMatchObject({ statusCode: 409 });
+      await expect(
+        seedBackgroundAgentRunOwnerContext(
+          event,
+          "run_123",
+          signDispatchedTurnInitiator("run_other", {
+            ...owner,
+            email: "other@example.com",
+            authUserId: "other-user-id",
+          }),
+        ),
+      ).rejects.toMatchObject({ statusCode: 409 });
+      expect(event.context.__agentNativeOwnerContext).toBeUndefined();
+    });
+
+    it("refuses an initiator who is no longer a member of the stored org", async () => {
+      const event = makeEvent();
+      getTurnInitiatorByRunMock.mockResolvedValue({
+        ...owner,
+        firstRunId: "run_123",
+      });
+      isOrgMemberMock.mockResolvedValue(false);
+
+      await expect(
+        seedBackgroundAgentRunOwnerContext(
+          event,
+          "run_123",
+          signDispatchedTurnInitiator("run_123", owner),
+        ),
+      ).rejects.toMatchObject({ statusCode: 403 });
+    });
   });
 
   it("fails closed when a legacy run has no persisted initiator", async () => {

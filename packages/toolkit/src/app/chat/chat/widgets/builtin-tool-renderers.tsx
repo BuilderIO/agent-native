@@ -273,6 +273,14 @@ function normalizeActionDataWidgetResult(
   return null;
 }
 
+function semanticModelName(resultJson: unknown): string | null {
+  if (!isRecord(resultJson) || !isRecord(resultJson.summary)) return null;
+  const name = resultJson.summary.semanticModelName;
+  if (typeof name !== "string") return null;
+  const normalized = name.trim();
+  return normalized.length > 0 && normalized.length <= 200 ? normalized : null;
+}
+
 function renderDataWidget(context: ToolRendererContext) {
   const result =
     normalizeActionDataWidgetResult(context) ??
@@ -282,24 +290,43 @@ function renderDataWidget(context: ToolRendererContext) {
   if (widget === DATA_TABLE_WIDGET && result.table) {
     return (
       <Suspense fallback={<BuiltinToolRendererSkeleton />}>
-        <LazyDataTableWidget
-          table={result.table}
-          action={result.display?.primaryAction}
-        />
+        <LazyDataTableWidget table={result.table} display={result.display} />
       </Suspense>
     );
   }
   if (widget === DATA_CHART_WIDGET && result.chartSeries) {
+    const modelName = semanticModelName(context.resultJson);
     return (
-      <Suspense fallback={<BuiltinToolRendererSkeleton />}>
-        <LazyDataChartWidget chart={result.chartSeries} />
-      </Suspense>
+      <>
+        <Suspense fallback={<BuiltinToolRendererSkeleton />}>
+          <LazyDataChartWidget
+            chart={result.chartSeries}
+            {...(result.display === undefined
+              ? {}
+              : { display: result.display })}
+            {...(context.dataChartLayout === undefined
+              ? {}
+              : { layout: context.dataChartLayout })}
+          />
+        </Suspense>
+        {modelName && (
+          <p
+            data-testid="data-widget-semantic-model-attribution"
+            className="px-3 pb-3 text-xs text-fg-muted"
+          >
+            {modelName}
+          </p>
+        )}
+      </>
     );
   }
   if (widget === DATA_INSIGHTS_WIDGET) {
     return (
       <Suspense fallback={<BuiltinToolRendererSkeleton />}>
-        <LazyDataInsightsWidget result={result} />
+        <LazyDataInsightsWidget
+          result={result}
+          layout={context.dataChartLayout}
+        />
       </Suspense>
     );
   }
@@ -313,8 +340,8 @@ function BuiltinToolRendererSkeleton({ framed = true }: { framed?: boolean }) {
       aria-label={t("agentChat.widget.loadingToolResult")}
       className={
         framed
-          ? "my-1.5 h-24 animate-pulse rounded-lg border border-border bg-muted/30"
-          : "h-24 animate-pulse bg-muted/30"
+          ? "my-1.5 h-24 animate-pulse rounded-lg border border-line bg-fill-neutral/30"
+          : "h-24 animate-pulse bg-fill-neutral/30"
       }
     />
   );

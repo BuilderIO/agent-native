@@ -99,12 +99,7 @@ search: "Claude Anthropic ChatGPT OpenAI Claude コード Codex カーソル Cla
 https://<your-app>.agent-native.com/mcp
 ```
 
-アプリで **Settings → Connections → Integrations** を開き、すでに知っているホスト名を検索
-します。Claude、Claude Cowork、Claude Code、Anthropic、ChatGPT、OpenAI、
-Codex、Grok、xAI のいずれでも検索できます。外部ホストの検索結果は 1 件だけ
-表示され、最も近いガイドを選択した状態で **Settings → MCP server** が開きます。
-**MCP server URL** をコピーして AI ホストに貼り付けます。URL はデプロイ済み
-アプリのベース URL に `/mcp` を付けたものです。
+アプリで **Settings → MCP server** を開き、クライアントを選択します。**MCP server URL** をコピーしてクライアントに貼り付けます。URL はアプリのベース URL の末尾に `/mcp` を付けたものです。
 
 ワークスペースまたはクロスアプリ作業の場合は、Dispatch を使用します。
 
@@ -138,6 +133,8 @@ Claude、ChatGPT、Cursor、VS Code、Claude Code、Codex、Grok、その他の�
 
 コネクタを再インストールしたり公開共有リンクを変更したりしても、確認済みの接続アカウントの権限拒否は解決しません。
 
+非公開文書にアップロードした画像は、本文に `/api/private-media/<id>` リンクとして保存され、Content にサインインしている場合にのみ読み込まれます。エージェントが MCP で文書を読むと、`get-document` と Markdown 形式の `pull-document` は `privateMediaLinks` も返します。これは保存済みの各リンクと、その画像 1 枚をサインインなしで 1 時間開ける URL の組です。1 回の読み取りでリンクが付く画像は最大 200 枚で、残りの枚数は `omitted` に入ります。新しいリンクが必要な場合は文書を読み直してください。本文を編集するときは保存済みのリンクをそのまま残してください。
+
 <a id="access-tab"></a>
 
 ### アプリ内の MCP 設定 {#mcp-settings}
@@ -149,10 +146,13 @@ Settings にはアプリのグループに **MCP server** ページがありま�
 
 ### Claude および ChatGPT OAuth {#oauth}
 
-Claude / Claude デスクトップ: カスタム コネクタを追加し、MCP URL を貼り付け、クリックします
-**接続**、Agent-Native アカウントでサインインし、MCP スコープを承認します。
-チャットでコネクタを有効にします。 Claude コードは同じ URL を使用します。
-リモート HTTP MCP サーバーで、`/mcp` を実行し、**認証** を選択します。
+Claude と Claude Desktop では、**Claude に追加**で **Customize → Connectors** を開きます。フォームが空の場合は、アプリ名と MCP URL を入力してカスタムコネクタを追加します。Agent-Native にサインインしてアクセスを許可し、チャットでコネクタを有効にします。
+
+Claude Code では、次のコマンドを実行し、同じターミナルで `claude mcp get <server-name>` を実行して登録を確認します。新しい Claude Code セッションを開き、`/mcp` を実行して **Authenticate** を選択します。
+
+```bash
+claude mcp add --transport http --scope user <server-name> <mcp-url>
+```
 
 ChatGPT: カスタム MCP アプリには、対応する ChatGPT web ワークスペースが必要です。
 アクセスできる場合は **Settings → Apps → Advanced settings** を開き、必要に応じて
@@ -175,12 +175,13 @@ Dispatch は、ChatGPT または Claude のキャッシュされたカレンダ�
 
 ### Cursor、VS Code、Codex {#install-links}
 
-**Settings → MCP server** と `/mcp/connect` の **Cursor** タブと **VS Code**
-タブにはインストール ボタンがあります。**Cursor に追加** は Cursor の
-**Install MCP server?** の確認を開きます。**VS Code に追加** と
+**Settings → MCP server** と `/mcp/connect` の **Claude**、**Cursor**、**VS Code**
+ガイドにはインストール ボタンがあります。**Claude に追加** は、名前と URL が入力済みの Claude のコネクタ追加ダイアログを開きます。
+**Cursor に追加** は Cursor の **Install MCP server?** の確認を開きます。**VS Code に追加** と
 **VS Code Insiders に追加** は **Install** ボタンのあるサーバー ページを開きます。
-リンクに含まれるのはサーバー名、トランスポート、MCP URL だけで、トークン、ヘッダー、アカウント情報は含まれません。
+リンクに含まれるのは名前と MCP URL（VS Code ではトランスポートも）だけで、トークン、ヘッダー、アカウント情報は含まれません。
 クライアントは最初の接続時に独自の OAuth サインインを行います。VS Code では、その後ツールが Agent モードの Chat ビューに表示されます。
+ボタンを使わない場合は、**Chat: Open Customizations** を実行し、**MCP Servers** を開いて **+** を選択し、**HTTP** を選んで MCP URL を貼り付けます。
 
 Codex では `codex mcp add <server-name> --url <mcp-url>` を実行してから
 `codex mcp login <server-name>` を実行し、OAuth でサインインします。**Codex**
@@ -270,7 +271,7 @@ npx skills@latest add BuilderIO/agent-native --skill assets
 | -------- | ------------------ | ----------------- |
 | `assets` | `image-generation` | 画像/ビデオの生成 |
 
-デフォルトのクライアント選択は、サポートされているすべてのローカル クライアントです。 `--client codex`、`--client claude-code`、または別の特定のターゲットを追加してセットアップを絞り込みます。インライン ホスト (ChatGPT、Claude.ai、Claude デスクトップ メイン チャット) は、チャットでピッカー/バリアント グリッドをレンダリングします。 CLI/リンク専用ホスト (Codex、Claude コード、Claude デスクトップの「コード」タブ) は、ユーザーがブラウザーで選択してハンドオフの概要を貼り付ける「…で開く →」リンクを返します。
+デフォルトのクライアント選択は、サポートされているすべてのローカル クライアントです。 `--client codex`、`--client claude-code`、または別の特定のターゲットを追加してセットアップを絞り込みます。インライン表示に対応するホスト (ChatGPT、Web・デスクトップ・モバイルの Claude チャット、Claude Desktop の Code タブ) では、ピッカーやバリアントのグリッドがチャット内に表示されます。CLI/リンク専用ホスト (Codex CLI、Claude Code のターミナル、Cowork、claude.ai の Web 版 Code) では「…で開く →」リンクが返されます。ユーザーはブラウザーで選択し、引き継ぎ用の概要をチャットに貼り付けます。 [Cowork はまだ MCP Apps への対応を宣言しておらず、同じコネクタで使用すると、コネクタを再接続するまで Chat のインラインアプリが表示されなくなることがあります。](https://github.com/anthropics/claude-code/issues/103924)
 
 Dispatch のワークスペース ゲートウェイの代わりに分離されたアプリが本当に必要な場合
 そのアプリのホストで同じコマンドを実行します:
@@ -288,7 +289,7 @@ npx @agent-native/core@latest connect https://mail.agent-native.com
 
 OAuth の所有者バインディング更新により、既存の OAuth 接続はすべて[一度再接続する必要があります](/docs/external-agents#reconnect)。更新の適用後は古い OAuth アクセストークンが拒否されます。所有者に紐付いていない古いリフレッシュトークンは `invalid_grant` を返し、未使用の古い認可コードは同意フローを最初からやり直す必要があります。新しく発行されたアクセストークンには、設定された有効期間とリクエストごとの所属確認が適用されます。この切り替えでは、従来の A2A 形式の `mcp-connect` 認証情報とアプリ間の A2A トークンは変更されません。古い OAuth 形式の Connect トークンを使う接続も再接続が必要です。
 
-一度接続すると、認証は長期間持続する必要があります。アクセス トークンはデフォルトで 30 日間持続し (サーバー上の `MCP_OAUTH_ACCESS_TOKEN_TTL`、例: `7d` または `12h`)、更新トークンに固定の有効期限がないため、ランダムな 401 はまれになるはずです。この問題が発生した場合は、再インストールするのではなく、軽量の再接続コマンドを使用してください。
+一度接続すると、認証は長期間持続する必要があります。アクセス トークンはデフォルトで 365 日間持続し (サーバー上の `MCP_OAUTH_ACCESS_TOKEN_TTL`、例: `7d` または `12h`)、更新トークンに固定の有効期限がないため、ランダムな 401 はまれになるはずです。この問題が発生した場合は、再インストールするのではなく、軽量の再接続コマンドを使用してください。
 
 ```bash
 npx -y @agent-native/core@latest reconnect https://plan.agent-native.com --client codex
@@ -677,7 +678,7 @@ Actions は、MCP アプリ拡張機能をサポートするホストに対し�
     "name": "to",
     "in": "query",
     "type": "string",
-    "description": "Optional explicit same-origin relative redirect target. Falls back to `/<view>`, then a per-template `resolveOpenPath`."
+    "description": "Optional explicit same-origin relative redirect target. Falls back to a per-template `resolveOpenPath`, then `/<view>`."
   },
   {
     "name": "compose",
@@ -709,7 +710,7 @@ Resolves the browser session, writes a one-shot `navigate` application-state com
 1. `getSession` 経由で **ブラウザ** セッションを解決します (認証ガードは正確なパス `/_agent-native/open` をバイパスします)。
 2. 認証されていない場合は、構成されたログイン HTML を **同じ URL** で提供します。フォームの成功ハンドラーは `window.location` をリロードし、認証されたルートに再度入ります (`?next=` 配管はありません)。
 3. ブラウザ セッションの電子メールをスコープとする既存のワンショット `navigate` アプリケーション状態コマンド (ペイロード = すべての予約されていないクエリ パラメーター + `view`) を `requestSource: "deep-link"` で書き込み、`compose` の Base64url ドラフトを `compose-<id>` キーにデコードします。
-4. 302 は、安全な同一オリジンの相対パス (`to=`、そうでない場合は `/<view>`、それ以外の場合はテンプレートごとの `resolveOpenPath`) にリダイレクトし、`f_*` フィルター パラメーターを転送するため、`navigate` コマンドが実行される前に事前にフィルターされた状態でリスト/ダッシュボードが開きます。
+4. 302 は、安全な同一オリジンの相対パス (`to=`、そうでない場合はテンプレートごとの `resolveOpenPath`、それ以外の場合は `/<view>`) にリダイレクトし、`f_*` フィルター パラメーターを転送するため、`navigate` コマンドが実行される前に事前にフィルターされた状態でリスト/ダッシュボードが開きます。
 
 クロスオリジン、スキーム相対 `//host`、および control-char リダイレクトは拒否されます (オープンリダイレクト ガード)。ルートは、`disableOpenRoute` 経由でアプリごとに無効にできます。
 

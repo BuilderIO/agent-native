@@ -7,6 +7,8 @@ const vectorShapeSelections = new WeakSet<ElementInfo>();
 
 export const MIXED_VALUE = "Mixed";
 
+const TOKEN_REFERENCE = /^\s*var\(\s*--[\w-]+\s*(?:,[\s\S]*)?\)\s*$/;
+
 export function isMixedValue(value: string | undefined): boolean {
   return value === MIXED_VALUE;
 }
@@ -103,6 +105,13 @@ export function mixedElementFromSelection(
           ]),
         )
       : undefined;
+  const mixedTokenStyles = Array.from(inlineStyleKeys).filter(
+    (key) =>
+      inlineStyles?.[key] === MIXED_VALUE &&
+      elements.every((element) =>
+        TOKEN_REFERENCE.test(element.inlineStyles?.[key] ?? ""),
+      ),
+  );
   const authoredSizeStyles: ElementInfo["authoredSizeStyles"] = {};
   for (const property of ["width", "height"] as const) {
     const value = sameValueOrUndefined(
@@ -141,6 +150,7 @@ export function mixedElementFromSelection(
     classes: [],
     computedStyles,
     inlineStyles,
+    ...(mixedTokenStyles.length > 0 ? { mixedTokenStyles } : {}),
     authoredSizeStyles:
       Object.keys(authoredSizeStyles).length > 0
         ? authoredSizeStyles
@@ -158,6 +168,7 @@ export function mixedElementFromSelection(
       elements.map((element) => element.textContent ?? ""),
     ),
     htmlContent: undefined,
+    childLayouts: undefined,
     childElementCount: undefined,
     isFlexChild: elements.every((element) => element.isFlexChild),
     isFlexContainer: elements.every((element) => element.isFlexContainer),
@@ -186,6 +197,14 @@ export function mixedElementFromSelection(
       elements.map((element) => element.positionContainingBlockTransform),
       base.positionContainingBlockTransform,
     ),
+    // One typed X would write one shape's translate onto every shape.
+    svgShapeOffset: elements.some(
+      (element) => element.svgShapeOffset !== undefined,
+    )
+      ? elements.length === 1
+        ? base.svgShapeOffset
+        : null
+      : undefined,
     parentLayout: sameValueOrUndefined(
       elements.map((element) => element.parentLayout),
       base.parentLayout,

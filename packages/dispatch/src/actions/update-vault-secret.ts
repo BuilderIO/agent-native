@@ -1,12 +1,10 @@
 import { defineAction } from "@agent-native/core/action";
 import { z } from "zod";
 
-import {
-  toVaultSecretMetadata,
-  updateSecret,
-} from "../server/lib/vault-store.js";
+import { updateSecret } from "../server/lib/vault-store.js";
 
 export default defineAction({
+  requiresSignedInBrowser: true,
   description:
     "Update an existing vault secret's label, credential key, value, provider, or description. Admin only.",
   schema: z
@@ -52,5 +50,9 @@ export default defineAction({
   // Carries a secret `value`. Record THAT the secret changed, never the value —
   // keep the audit trail from becoming a second credential store.
   audit: { recordInputs: false },
-  run: async (args) => toVaultSecretMetadata(await updateSecret(args.id, args)),
+  // It creates, changes, or revokes a credential or who may use one: every
+  // call needs the user's approval, and "always allow" is not offered.
+  needsApproval: true,
+  allowPersistentApproval: false,
+  run: async (args) => updateSecret(args.id, args),
 });

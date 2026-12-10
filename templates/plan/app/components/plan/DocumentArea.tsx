@@ -1,3 +1,4 @@
+import { agentNativePath } from "@agent-native/core/client/api-path";
 import { useT } from "@agent-native/core/client/i18n";
 import {
   BlockView,
@@ -996,7 +997,7 @@ function ImageBlock({
 }) {
   const t = useT();
   const { canUploadImages, requestUpload, uploadImage, storagePrompt } =
-    usePlanImageUpload();
+    usePlanImageUpload(planId);
   const blockRegistry = useOptionalBlockRegistry();
   const ctx = blockRegistry?.ctx;
   const src = block.data.url ?? imageSrcForAsset(block.data.assetId);
@@ -1133,5 +1134,7 @@ function ImageBlock({
 
 function imageSrcForAsset(assetId?: string): string | undefined {
   if (!assetId) return undefined;
-  return `/_agent-native/plan-asset/${encodeURIComponent(assetId)}/image`;
+  return agentNativePath(
+    `/_agent-native/plan-asset/${encodeURIComponent(assetId)}/image`,
+  );
 }

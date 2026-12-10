@@ -18,13 +18,16 @@ import {
   ensureIndexExists,
   ensureTableExists,
 } from "../db/ddl-guard.js";
+import { sql } from "../db/sql.js";
 import { defineStore } from "../db/store-registry.js";
 import { fromMigrationEntries } from "../db/versioned-store-migrations.js";
 import {
+  getRequestContext,
   getRequestOrgId,
   getRequestUserEmail,
 } from "../server/request-context.js";
 import { credentialKeyMatches } from "./credential-key-aliases.js";
+import { CONNECTION_CREDENTIAL_REF_MARKER } from "./credential-profile.js";
 import {
   assertWorkspaceUserGroupIds,
   normalizeWorkspaceUserGroupIds,
@@ -35,6 +38,7 @@ import {
   WORKSPACE_CONNECTIONS_MIGRATIONS,
   WORKSPACE_CONNECTIONS_MIGRATIONS_TABLE,
 } from "./migrations.js";
+import { WORKSPACE_CREDENTIAL_MARKER } from "./workspace-credential-marker.js";
 
 export type WorkspaceConnectionStatus =
   | "connected"
@@ -48,6 +52,12 @@ export interface WorkspaceConnectionCredentialRef {
   scope?: "user" | "org" | "workspace";
   provider?: string;
   label?: string;
+  /**
+   * Optional marker for a personal connection's own vault namespace. The only
+   * valid value is `"connection"`; any other present value is malformed and
+   * fails closed at resolution. `undefined` preserves the legacy path.
+   */
+  ref?: string;
   [key: string]: unknown;
 }
 
@@ -103,18 +113,24 @@ export interface ListWorkspaceConnectionsOptions {
   provider?: string;
   appId?: string;
   includeDisabled?: boolean;
+  /** Owner to scope to when there is no request context (cron, agent runs). */
+  ownerEmail?: string;
 }
 
 export interface ListWorkspaceConnectionGrantsOptions {
   connectionId?: string;
   appId?: string;
   provider?: string;
+  /** Owner to scope to when there is no request context (cron, agent runs). */
+  ownerEmail?: string;
 }
 
 export interface ListWorkspaceConnectionsForAppOptions {
   appId: string;
   provider?: string;
   includeDisabled?: boolean;
+  /** Owner to scope to when there is no request context (cron, agent runs). */
+  ownerEmail?: string;
 }
 
 export interface ResolveWorkspaceConnectionForAppOptions extends ListWorkspaceConnectionsForAppOptions {
@@ -122,6 +138,8 @@ export interface ResolveWorkspaceConnectionForAppOptions extends ListWorkspaceCo
   accountId?: string;
   connectionOwnerEmail?: string;
   requireConnected?: boolean;
+  /** @internal Alternative OAuth scope sets used by the provider API runtime. */
+  requiredScopeSets?: readonly (readonly string[])[];
 }
 
 export interface UpsertWorkspaceConnectionInput {
@@ -189,6 +207,8 @@ export interface WorkspaceConnectionPublicCredentialRef {
   scope?: string;
   provider?: string;
   label?: string;
+  /** Only supported native markers; malformed stored values are not projected. */
+  ref?: "connection" | "workspace-connection";
   source: "connection" | "grant";
 }
 
@@ -269,6 +289,7 @@ export interface WorkspaceConnectionProviderLike {
   label?: string;
   oauth?: {
     scopes: readonly string[];
+    requiredScopes?: readonly string[];
   };
   credentialKeys?: readonly {
     key: string;
@@ -576,11 +597,13 @@ export function ensureWorkspaceConnectionsTable(): Promise<void> {
   return workspaceConnectionsStore.ready();
 }
 
-function requireWorkspaceConnectionScope(): {
+function requireWorkspaceConnectionScope(explicitOwnerEmail?: string): {
   ownerEmail: string;
   orgId: string | null;
 } {
-  const ownerEmail = getRequestUserEmail()?.trim().toLowerCase();
+  const ownerEmail =
+    explicitOwnerEmail?.trim().toLowerCase() ||
+    getRequestUserEmail()?.trim().toLowerCase();
   if (!ownerEmail) {
     throw new Error("Workspace connections require an authenticated user.");
   }
@@ -621,11 +644,24 @@ export function normalizeWorkspaceConnectionAllowedUsers(
 function workspaceConnectionHasDirectUserAccess(
   connection: Pick<
     SerializedWorkspaceConnection,
-    "allowedUsers" | "allowedUserGroups"
+    "allowedUsers" | "allowedUserGroups" | "ownerEmail" | "config"
   >,
   userEmail: string,
 ): boolean {
   const allowedUserGroups = connection.allowedUserGroups ?? [];
+  const normalizedEmail = userEmail.trim().toLowerCase();
+  const scope = connection.config.workspaceConnectionScope;
+  // A personal (user-scoped) connection belongs to exactly one member. Never
+  // grant it to another member just because its audience list is empty; that
+  // is how a member resolved another member's mailbox, calendar or drive.
+  if (scope === "user") {
+    return (
+      connection.ownerEmail.trim().toLowerCase() === normalizedEmail ||
+      connection.allowedUsers.some(
+        (allowedUser) => allowedUser.trim().toLowerCase() === normalizedEmail,
+      )
+    );
+  }
   return (
     (connection.allowedUsers.length === 0 && allowedUserGroups.length === 0) ||
     connection.allowedUsers.includes(userEmail)
@@ -775,6 +811,25 @@ function sanitizeCredentialRef(
   return sanitized;
 }
 
+function parseRestrictionArray(value: unknown): string[] {
+  if (value == null) return [];
+  let parsed: unknown;
+  try {
+    parsed = typeof value === "string" ? JSON.parse(value) : value;
+  } catch {
+    throw new Error("Invalid workspace connection restrictions");
+  }
+  if (
+    !Array.isArray(parsed) ||
+    !parsed.every(
+      (entry) => typeof entry === "string" && entry.trim().length > 0,
+    )
+  ) {
+    throw new Error("Invalid workspace connection restrictions");
+  }
+  return parsed;
+}
+
 function parseRow(row: Record<string, unknown>): WorkspaceConnection {
   return serializeWorkspaceConnection({
     id: stringValue(row.id),
@@ -787,13 +842,13 @@ function parseRow(row: Record<string, unknown>): WorkspaceConnection {
     scopes: normalizeStringArray(safeJsonParse<unknown>(row.scopes_json, [])),
     config: normalizeObject(safeJsonParse<unknown>(row.config_json, {})),
     allowedApps: normalizeStringArray(
-      safeJsonParse<unknown>(row.allowed_apps_json, []),
+      parseRestrictionArray(row.allowed_apps_json),
     ),
     allowedUsers: normalizeWorkspaceConnectionAllowedUsers(
-      safeJsonParse<unknown>(row.allowed_users_json, []),
+      parseRestrictionArray(row.allowed_users_json),
     ),
     allowedUserGroups: normalizeWorkspaceUserGroupIds(
-      safeJsonParse<unknown>(row.allowed_user_groups_json, []),
+      parseRestrictionArray(row.allowed_user_groups_json),
     ),
     credentialRefs: normalizeCredentialRefs(
       safeJsonParse<unknown>(row.credential_refs_json, []),
@@ -960,6 +1015,10 @@ function publicCredentialRefs(
     scope: ref.scope,
     provider: ref.provider,
     label: ref.label,
+    ...(ref.ref === CONNECTION_CREDENTIAL_REF_MARKER ||
+    ref.ref === WORKSPACE_CREDENTIAL_MARKER
+      ? { ref: ref.ref }
+      : {}),
     source,
   }));
 }
@@ -987,8 +1046,14 @@ function connectionForApp(
   connection: SerializedWorkspaceConnection,
   appId: string,
   grants: SerializedWorkspaceConnectionGrant[],
+  requiredScopeSets?: readonly (readonly string[])[],
 ): WorkspaceConnectionForApp {
   const normalizedAppId = appId.trim();
+  const explicitGrant = explicitGrantForConnection(
+    connection.id,
+    grants,
+    normalizedAppId,
+  );
   const appAccess = getWorkspaceConnectionAppAccess(
     connection,
     normalizedAppId,
@@ -999,32 +1064,70 @@ function connectionForApp(
     status: connectionStatusForProvider(
       getWorkspaceConnectionProvider(connection.provider),
       connection,
+      requiredScopeSets,
+      explicitGrant?.scopes,
     ),
     appAccess,
-    explicitGrant:
-      explicitGrantForConnection(connection.id, grants, normalizedAppId) ??
-      null,
+    explicitGrant: explicitGrant ?? null,
   };
 }
 
 function connectionStatusForProvider(
   provider: WorkspaceConnectionProviderLike | null | undefined,
   connection: SerializedWorkspaceConnection,
+  requiredScopeSets?: readonly (readonly string[])[],
+  appGrantScopes?: readonly string[],
 ): WorkspaceConnectionStatus {
   const grantedScopes = new Set(connection.scopes.map(normalizeOAuthScope));
+  const missingAppGrantScopes =
+    appGrantScopes !== undefined &&
+    ((appGrantScopes.length === 0 &&
+      (provider?.oauth?.scopes.length ?? 0) > 0) ||
+      appGrantScopes.some(
+        (scope) => !grantedScopes.has(normalizeOAuthScope(scope)),
+      ));
+  const missingProviderScopes =
+    requiredScopeSets === undefined && appGrantScopes !== undefined
+      ? false
+      : requiredScopeSets === undefined
+        ? (provider?.oauth?.requiredScopes ?? provider?.oauth?.scopes)?.some(
+            (scope) => !grantedScopes.has(normalizeOAuthScope(scope)),
+          )
+        : !requiredScopeSets.some(
+            (scopeSet) =>
+              scopeSet.length > 0 &&
+              scopeSet.every((scope) =>
+                grantedScopes.has(normalizeOAuthScope(scope)),
+              ),
+          );
   if (
     connection.status === "connected" &&
     connection.config.credentialMode === "oauth" &&
-    provider?.oauth?.scopes.some(
-      (scope) => !grantedScopes.has(normalizeOAuthScope(scope)),
-    )
+    (missingAppGrantScopes || missingProviderScopes)
   ) {
     return "needs_reauth";
   }
   return connection.status;
 }
 
-function normalizeOAuthScope(scope: string): string {
+function connectionStatusForApp(
+  provider: WorkspaceConnectionProviderLike | null | undefined,
+  connection: SerializedWorkspaceConnection,
+  grants: SerializedWorkspaceConnectionGrant[],
+  appId?: string,
+): WorkspaceConnectionStatus {
+  const appGrant = appId
+    ? explicitGrantForConnection(connection.id, grants, appId)
+    : undefined;
+  return connectionStatusForProvider(
+    provider,
+    connection,
+    undefined,
+    appGrant?.scopes,
+  );
+}
+
+export function normalizeOAuthScope(scope: string): string {
   if (scope === "https://www.googleapis.com/auth/userinfo.email") {
     return "email";
   }
@@ -1122,8 +1225,12 @@ export function summarizeWorkspaceConnectionProviderForApp({
   );
   const connectedConnections = grantedConnections.filter(
     (connection) =>
-      connectionStatusForProvider(providerDefinition, connection) ===
-      "connected",
+      connectionStatusForApp(
+        providerDefinition,
+        connection,
+        grants,
+        normalizedAppId,
+      ) === "connected",
   );
   const ungrantedConnectionCount =
     allConnections.length - grantedConnections.length;
@@ -1191,14 +1298,24 @@ export function summarizeWorkspaceConnectionProviderForApp({
     lastUsedAt,
     statuses: uniqueStrings(
       allConnections.map((connection) =>
-        connectionStatusForProvider(providerDefinition, connection),
+        connectionStatusForApp(
+          providerDefinition,
+          connection,
+          grants,
+          normalizedAppId,
+        ),
       ),
     ) as WorkspaceConnectionStatus[],
     connections: visibleConnections.map((connection) =>
       serializeConnectionForApp(
         {
           ...connection,
-          status: connectionStatusForProvider(providerDefinition, connection),
+          status: connectionStatusForApp(
+            providerDefinition,
+            connection,
+            grants,
+            normalizedAppId,
+          ),
         },
         normalizedAppId,
         grants,
@@ -1251,8 +1368,9 @@ export function summarizeWorkspaceConnectionProviderReadiness({
   );
   const attentionConnections = activeConnections.filter(
     (connection) =>
-      connectionStatusForProvider(provider, connection) === "error" ||
-      connectionStatusForProvider(provider, connection) === "needs_reauth" ||
+      connectionStatusForApp(provider, connection, grants, appId) === "error" ||
+      connectionStatusForApp(provider, connection, grants, appId) ===
+        "needs_reauth" ||
       Boolean(connection.lastError),
   );
   const missingKeys = uniqueStrings(
@@ -1266,7 +1384,8 @@ export function summarizeWorkspaceConnectionProviderReadiness({
   );
   const readyConnections = activeConnections.filter(
     (connection) =>
-      connectionStatusForProvider(provider, connection) === "connected" &&
+      connectionStatusForApp(provider, connection, grants, appId) ===
+        "connected" &&
       missingRequiredCredentialKeys(
         provider,
         connection,
@@ -1374,6 +1493,7 @@ export async function listWorkspaceConnectionsForApp({
   appId,
   provider,
   includeDisabled = false,
+  ownerEmail,
 }: ListWorkspaceConnectionsForAppOptions): Promise<
   WorkspaceConnectionForApp[]
 > {
@@ -1386,13 +1506,80 @@ export async function listWorkspaceConnectionsForApp({
       provider,
       appId: normalizedAppId,
       includeDisabled,
+      ...(ownerEmail ? { ownerEmail } : {}),
     }),
-    listWorkspaceConnectionGrants({ provider, appId: normalizedAppId }),
+    listWorkspaceConnectionGrants({
+      ...(provider === undefined ? {} : { provider }),
+      appId: normalizedAppId,
+      ...(ownerEmail ? { ownerEmail } : {}),
+    }),
   ]);
 
   return connections
     .map((connection) => connectionForApp(connection, normalizedAppId, grants))
     .filter((connection) => connection.appAccess.available);
+}
+
+async function ownedCalendarConnections(
+  appId?: string,
+  connectionId?: string,
+): Promise<{
+  connections: SerializedWorkspaceConnection[];
+  grants: SerializedWorkspaceConnectionGrant[];
+}> {
+  const context = getRequestContext();
+  const owner = context?.userEmail?.trim().toLowerCase();
+  if (
+    !owner ||
+    context?.credentialScope === "org" ||
+    context?.verifiedServiceIdentity ||
+    (context?.a2aIdentityAssurance && context.a2aIdentityAssurance !== "user")
+  ) {
+    return { connections: [], grants: [] };
+  }
+  await ensureWorkspaceConnectionsTable();
+  const client = getDbExec();
+  const { rows } = await client.execute(sql`
+    SELECT c.* FROM public.workspace_connections c
+    WHERE c.provider = ${sql.value("google_calendar")} AND c.owner_email = ${sql.value(owner)}
+      AND EXISTS (
+        SELECT 1 FROM public.workspace_connection_grants g
+        WHERE g.connection_id = c.id AND g.provider = c.provider
+          AND g.owner_email = ${sql.value(owner)} AND g.granted_by_email = ${sql.value(owner)}
+          AND (g.org_id = c.org_id OR (g.org_id IS NULL AND c.org_id IS NULL))
+          ${appId ? sql`AND g.app_id = ${sql.value(appId)}` : sql``}
+      ) ${connectionId ? sql`AND c.id = ${sql.value(connectionId)}` : sql``}
+    ORDER BY c.updated_at DESC LIMIT 101
+  `);
+  if (rows.length > 100)
+    throw new Error("Too many personal calendar connections to resolve.");
+  const connections = rows
+    .map((row) => parseRow(row as Record<string, unknown>))
+    .filter(
+      (connection) =>
+        connection.config.workspaceConnectionScope === "user" &&
+        connection.config.credentialMode === "oauth",
+    );
+  if (!connections.length || !appId) return { connections, grants: [] };
+  const { rows: grantRows } = await client.execute(sql`
+    SELECT * FROM public.workspace_connection_grants
+    WHERE provider = ${sql.value("google_calendar")} AND app_id = ${sql.value(appId)}
+      AND owner_email = ${sql.value(owner)} AND granted_by_email = ${sql.value(owner)}
+      ${connectionId ? sql`AND connection_id = ${sql.value(connectionId)}` : sql``}
+    LIMIT 101
+  `);
+  if (grantRows.length > 100)
+    throw new Error("Too many personal calendar grants to resolve.");
+  const grants = grantRows
+    .map((row) => parseGrantRow(row as Record<string, unknown>))
+    .filter((grant) =>
+      connections.some(
+        (connection) =>
+          connection.id === grant.connectionId &&
+          connection.orgId === grant.orgId,
+      ),
+    );
+  return { connections, grants };
 }
 
 export async function resolveWorkspaceConnectionForApp({
@@ -1403,6 +1590,7 @@ export async function resolveWorkspaceConnectionForApp({
   accountId,
   connectionOwnerEmail,
   requireConnected = false,
+  requiredScopeSets,
 }: ResolveWorkspaceConnectionForAppOptions): Promise<ResolvedWorkspaceConnectionForApp> {
   const normalizedAppId = normalizeRequiredString(
     appId,
@@ -1423,7 +1611,18 @@ export async function resolveWorkspaceConnectionForApp({
   const normalizedConnectionOwnerEmail = connectionOwnerEmail
     ?.trim()
     .toLowerCase();
-  const candidateConnections = userConnections.filter(
+  const ownedCalendar =
+    provider === "google_calendar" && normalizedConnectionId
+      ? await ownedCalendarConnections(normalizedAppId, normalizedConnectionId)
+      : { connections: [], grants: [] };
+  const candidates = [
+    ...userConnections,
+    ...ownedCalendar.connections.filter(
+      (connection) =>
+        !userConnections.some((current) => current.id === connection.id),
+    ),
+  ];
+  const candidateConnections = candidates.filter(
     (connection) =>
       (!normalizedConnectionId || connection.id === normalizedConnectionId) &&
       (!normalizedAccountId || connection.accountId === normalizedAccountId),
@@ -1435,11 +1634,16 @@ export async function resolveWorkspaceConnectionForApp({
           normalizedConnectionOwnerEmail,
       )
     : candidateConnections;
-  const grants = await listWorkspaceConnectionGrants({
-    provider,
-    appId: normalizedAppId,
-    connectionId: normalizedConnectionId,
-  });
+  const grants = [
+    ...(await listWorkspaceConnectionGrants({
+      ...(provider ? { provider } : {}),
+      appId: normalizedAppId,
+      ...(normalizedConnectionId
+        ? { connectionId: normalizedConnectionId }
+        : {}),
+    })),
+    ...ownedCalendar.grants,
+  ];
 
   if (
     (normalizedConnectionId || normalizedAccountId) &&
@@ -1460,6 +1664,7 @@ export async function resolveWorkspaceConnectionForApp({
       connection,
       normalizedAppId,
       grants,
+      requiredScopeSets,
     );
 
     if (!connectionWithAccess.appAccess.available) {
@@ -1516,6 +1721,48 @@ export async function resolveWorkspaceConnectionForApp({
   };
 }
 
+export interface ResolveWorkspaceConnectionsForAppOptions {
+  appId: string;
+  provider: string;
+  includeDisabled?: boolean;
+}
+
+// Every connection the request user may use for an app, loaded once: one
+// connection list, one user-scope filter, one grant list. A row the user cannot
+// reach or the app is not granted is absent, the same rule that
+// resolveWorkspaceConnectionForApp applies to a single id.
+export async function resolveWorkspaceConnectionsForApp({
+  appId,
+  provider,
+  includeDisabled = false,
+}: ResolveWorkspaceConnectionsForAppOptions): Promise<
+  WorkspaceConnectionForApp[]
+> {
+  const normalizedAppId = normalizeRequiredString(
+    appId,
+    "resolveWorkspaceConnectionsForApp appId",
+  );
+  const scope = requireWorkspaceConnectionScope();
+  const requestedConnections = await listWorkspaceConnections({
+    provider,
+    includeDisabled,
+  });
+  const userConnections = await filterWorkspaceConnectionsForUser(
+    requestedConnections,
+    scope,
+  );
+  const grants = await listWorkspaceConnectionGrants({
+    provider,
+    appId: normalizedAppId,
+  });
+  return userConnections
+    .map((connection) => connectionForApp(connection, normalizedAppId, grants))
+    .filter((connection) => connection.appAccess.available)
+    .filter(
+      (connection) => includeDisabled || connection.status !== "disabled",
+    );
+}
+
 async function getGrantedConnectionIdsForApp(
   client: DbExec,
   scope: ReturnType<typeof requireWorkspaceConnectionScope>,
@@ -1540,7 +1787,7 @@ export async function listWorkspaceConnections(
   await ensureWorkspaceConnectionsTable();
   const client = getDbExec();
   const table = workspaceConnectionsTable();
-  const scope = requireWorkspaceConnectionScope();
+  const scope = requireWorkspaceConnectionScope(options.ownerEmail);
   const where = scopedWhere(scope);
   const clauses = [where.sql];
   const args: unknown[] = [...where.args];
@@ -1588,10 +1835,20 @@ export async function listWorkspaceConnectionsForUser(
   options: ListWorkspaceConnectionsOptions = {},
 ): Promise<SerializedWorkspaceConnection[]> {
   const connections = await listWorkspaceConnections(options);
-  return filterWorkspaceConnectionsForUser(
+  const visible = await filterWorkspaceConnectionsForUser(
     connections,
     requireWorkspaceConnectionScope(),
   );
+  if (options.provider !== "google_calendar") return visible;
+  const owned = await ownedCalendarConnections(options.appId);
+  return [
+    ...visible,
+    ...owned.connections.filter(
+      (connection) =>
+        (options.includeDisabled || connection.status !== "disabled") &&
+        !visible.some((current) => current.id === connection.id),
+    ),
+  ];
 }
 
 export async function getWorkspaceConnection(
@@ -1610,6 +1867,55 @@ export async function getWorkspaceConnection(
   return parseRow(rows[0] as Record<string, unknown>);
 }
 
+export async function setWorkspaceConnectionAgentDiscoveryPreference(
+  id: string,
+  includeInAgentDiscovery: boolean,
+): Promise<void> {
+  const normalizedId = id.trim();
+  if (!normalizedId) {
+    throw new Error(
+      "setWorkspaceConnectionAgentDiscoveryPreference requires a connection id.",
+    );
+  }
+  await ensureWorkspaceConnectionsTable();
+  const client = getDbExec();
+  const scope = requireWorkspaceConnectionScope();
+  const where = scope.orgId
+    ? sql`org_id = ${sql.value(scope.orgId)}`
+    : sql`owner_email = ${sql.value(scope.ownerEmail)} AND org_id IS NULL`;
+  const update = await client.execute(sql`UPDATE public.workspace_connections
+      SET config_json = jsonb_set(
+        COALESCE(config_json::jsonb, '{}'::jsonb),
+        '{includeInAgentDiscovery}',
+        to_jsonb(${sql.value(includeInAgentDiscovery)}::boolean),
+        true
+      )::text
+      WHERE id = ${sql.value(normalizedId)} AND ${where}`);
+  if (update.rowsAffected === 0) {
+    throw new Error(
+      `Workspace connection "${normalizedId}" was not found in the current request scope.`,
+    );
+  }
+}
+
+async function findWorkspaceConnectionByAccount(
+  client: ReturnType<typeof getDbExec>,
+  scope: ReturnType<typeof requireWorkspaceConnectionScope>,
+  provider: string,
+  accountId: string,
+): Promise<string | null> {
+  const where = scope.orgId
+    ? sql`org_id = ${sql.value(scope.orgId)}`
+    : sql`org_id IS NULL`;
+  const { rows } =
+    await client.execute(sql`SELECT id FROM public.workspace_connections
+      WHERE ${where} AND owner_email = ${sql.value(scope.ownerEmail)}
+        AND provider = ${sql.value(provider)} AND account_id = ${sql.value(accountId)}
+      ORDER BY updated_at DESC LIMIT 1`);
+  const id = (rows[0] as { id?: unknown } | undefined)?.id;
+  return typeof id === "string" ? id : null;
+}
+
 export async function upsertWorkspaceConnection(
   input: UpsertWorkspaceConnectionInput,
 ): Promise<SerializedWorkspaceConnection> {
@@ -1623,10 +1929,19 @@ export async function upsertWorkspaceConnection(
   const table = workspaceConnectionsTable();
   const scope = requireWorkspaceConnectionScope();
   const where = scopedWhere(scope);
-  const id = input.id?.trim() || randomUUID();
-  const existingConnection = input.id?.trim()
-    ? await getWorkspaceConnection(id)
-    : null;
+  const requestedId = input.id?.trim();
+  const reconnected =
+    !requestedId && input.accountId
+      ? await findWorkspaceConnectionByAccount(
+          client,
+          scope,
+          provider,
+          input.accountId,
+        )
+      : null;
+  const id = requestedId || reconnected || randomUUID();
+  const existingConnection =
+    requestedId || reconnected ? await getWorkspaceConnection(id) : null;
   const now = Date.now();
   const label = input.label?.trim() || input.accountLabel?.trim() || provider;
   const status = normalizeStatus(input.status);
@@ -1742,7 +2057,7 @@ export async function listWorkspaceConnectionGrants(
   await ensureWorkspaceConnectionsTable();
   const client = getDbExec();
   const table = workspaceConnectionGrantsTable();
-  const scope = requireWorkspaceConnectionScope();
+  const scope = requireWorkspaceConnectionScope(options.ownerEmail);
   const where = scopedWhere(scope);
   const clauses = [where.sql];
   const args: unknown[] = [...where.args];

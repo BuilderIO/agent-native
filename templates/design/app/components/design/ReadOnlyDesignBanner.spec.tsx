@@ -11,12 +11,6 @@ vi.mock("@agent-native/core/client/i18n", () => ({
       : "Pin comment",
 }));
 
-vi.mock("@/components/ui/tooltip", () => ({
-  Tooltip: ({ children }: { children?: ReactNode }) => children,
-  TooltipTrigger: ({ children }: { children?: ReactNode }) => children,
-  TooltipContent: ({ children }: { children?: ReactNode }) => children,
-}));
-
 import { ReadOnlyDesignBanner } from "./ReadOnlyDesignBanner";
 
 describe("ReadOnlyDesignBanner", () => {
@@ -66,5 +60,12 @@ describe("ReadOnlyDesignBanner", () => {
     expect(
       container.querySelector("button")?.getAttribute("aria-pressed"),
     ).toBe("true");
+  });
+
+  it("shows no zoom readout to viewers", () => {
+    act(() => root.render(<ReadOnlyDesignBanner />));
+
+    expect(container.querySelector("button")).toBeNull();
+    expect(container.textContent).not.toMatch(/%/);
   });
 });

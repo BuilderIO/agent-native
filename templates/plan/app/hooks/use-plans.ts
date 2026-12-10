@@ -8,6 +8,7 @@ import type {
   PlanBundle,
   PlanCommentKind,
   PlanCommentMention,
+  PlanCommentReaction,
   PlanCommentResolutionTarget,
   PlanCommentStatus,
   PlanKind,
@@ -210,6 +211,17 @@ export type DeletePlanCommentResult = {
   deletedCommentIds: string[];
   deletedCount: number;
   deletedAt: string;
+};
+
+export type ReactToPlanCommentInput = {
+  planId: string;
+  commentId: string;
+  reaction: string;
+  active: boolean;
+};
+
+export type ReactToPlanCommentResult = ReactToPlanCommentInput & {
+  reactions: PlanCommentReaction[];
 };
 
 export type ListPlansInput = {
@@ -476,7 +488,7 @@ export function useSavePlanBlocks() {
   const invalidate = usePlanInvalidation();
   return useActionMutation<PlanBundle & { html?: string }, UpdatePlanInput>(
     "update-visual-plan",
-    { onSuccess: invalidate },
+    { onSuccess: invalidate, errorNotification: "caller" },
   );
 }
 
@@ -607,6 +619,13 @@ export function useDeletePlanComment() {
   );
 }
 
+export function useReactToPlanComment() {
+  return useActionMutation<ReactToPlanCommentResult, ReactToPlanCommentInput>(
+    "react-to-plan-comment",
+    { skipActionQueryInvalidation: true },
+  );
+}
+
 export function useDeletePlan() {
   const invalidate = usePlanInvalidation();
   return useActionMutation<DeletePlanResult, DeletePlanInput>(
@@ -625,7 +644,7 @@ export function usePlanVersions(planId: string | null, open = true) {
     {
       enabled: Boolean(planId && open),
       placeholderData: (prev) => prev,
-    } as any,
+    },
   );
 }
 
@@ -639,7 +658,7 @@ export function usePlanVersion(
     {
       enabled: Boolean(planId && versionId),
       placeholderData: (prev) => prev,
-    } as any,
+    },
   );
 }
 

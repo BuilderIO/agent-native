@@ -58,6 +58,7 @@ function ToolHarness({
 type PenHarnessProps = Pick<
   MultiScreenCanvasProps,
   | "onCreatePrimitive"
+  | "onPrimitivesCreated"
   | "onPrimitiveCreated"
   | "onUpdatePenPath"
   | "selectedPenPathNodeId"
@@ -73,6 +74,7 @@ function PenHarness({
     },
   ],
   onCreatePrimitive,
+  onPrimitivesCreated,
   onPrimitiveCreated,
   onUpdatePenPath,
   selectedPenPathNodeId,
@@ -90,6 +92,7 @@ function PenHarness({
           activeTool: tool,
           onActiveToolChange: setTool,
           onCreatePrimitive,
+          onPrimitivesCreated,
           onPrimitiveCreated,
           onUpdatePenPath,
           vectorEdit,
@@ -357,7 +360,7 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
     );
   });
 
-  it("Enter keeps Pen active when extending an existing selected vector", async () => {
+  it("Enter commits a Pen continuation made in vector edit and returns to Move", async () => {
     const onChange = vi.fn((_path: PenPath) => true);
     const onExit = vi.fn();
     const surface = await renderPenHarness({
@@ -389,8 +392,9 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
     await pressKey("Enter");
 
     expect(container.querySelector("[data-active-tool]")?.textContent).toBe(
-      "pen",
+      "move",
     );
+    expect(onExit).toHaveBeenCalled();
     expect(onChange).toHaveBeenCalledWith(
       expect.objectContaining({ closed: false, nodes: expect.any(Array) }),
       "commit",
@@ -470,7 +474,7 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
 
     await clickPenAnchor(surface, 220, 120);
     await clickPenAnchor(surface, 280, 180);
-    surface = await renderPenHarness({
+    await renderPenHarness({
       screens: [
         {
           id: "screen-a",
@@ -489,6 +493,48 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
       "pen",
     );
     expect(container.querySelectorAll("[data-pen-anchor]")).toHaveLength(2);
+  });
+
+  it("finalizes every persisted overview draft after a batch retry", async () => {
+    const onCreatePrimitive = vi
+      .fn()
+      .mockReturnValueOnce(false)
+      .mockReturnValueOnce(false)
+      .mockReturnValueOnce("vector-a")
+      .mockReturnValueOnce("vector-b");
+    const onPrimitivesCreated = vi.fn();
+    let surface = await renderPenHarness({
+      onCreatePrimitive,
+      onPrimitivesCreated,
+    });
+
+    await clickPenAnchor(surface, 100, 100);
+    await clickPenAnchor(surface, 180, 180);
+    await pressKey("Enter");
+    await clickPenAnchor(surface, 220, 120);
+    await clickPenAnchor(surface, 280, 180);
+    await pressKey("Enter");
+
+    surface = await renderPenHarness({
+      screens: [
+        {
+          id: "screen-a",
+          filename: "screen-a.html",
+          content: "<!doctype html><html><body><p>updated</p></body></html>",
+        },
+      ],
+      onCreatePrimitive,
+      onPrimitivesCreated,
+    });
+
+    expect(onPrimitivesCreated).toHaveBeenCalledWith(
+      [
+        { screenId: "screen-a", nodeId: "vector-a" },
+        { screenId: "screen-a", nodeId: "vector-b" },
+      ],
+      { screenId: "screen-a", nodeId: "vector-b" },
+      { preserveActiveTool: true },
+    );
   });
 
   it("retries a rejected overview continuation update against the same vector", async () => {
@@ -611,6 +657,8 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
     width = 320,
     selected = true,
     onGeometryCommit = vi.fn(),
+    breakpointWidths: number[] = [],
+    rotation = 0,
   ) {
     const onGeometryChange = vi.fn();
     await act(async () => {
@@ -621,6 +669,7 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
               id: "screen-a",
               filename: "screen-a.html",
               content: "<!doctype html><html><body></body></html>",
+              breakpointWidths,
             },
           ]}
           zoom={100}
@@ -629,12 +678,19 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
           selection={{ selectedScreenIds: selected ? ["screen-a"] : [] }}
           geometry={{
             geometryById: {
-              "screen-a": { x: 0, y: 0, width, height: 640 },
+              "screen-a": {
+                x: 0,
+                y: 0,
+                width,
+                height: 640,
+                ...(rotation ? { rotation } : {}),
+              },
             },
             onGeometryChange,
             onGeometryCommit,
           }}
           onPick={() => {}}
+          breakpoints={{ onEditBreakpoint: () => {} }}
         />,
       );
     });
@@ -2477,26 +2533,15 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
     expect(onReviewPendingScreen).toHaveBeenCalledWith("screen-review");
   });
 
-  it("keeps the screen focus action inside narrow frames as a compact icon", async () => {
-    const { frame } = await renderSelectedFrame(240);
-    const fullView = frame.querySelector<HTMLElement>("[data-frame-full-view]");
-    const fullViewLabel = fullView?.querySelector("span");
-
-    expect(fullView).not.toBeNull();
-    expect(fullView!.getAttribute("data-compact")).toBe("true");
-    expect(fullView!.classList.contains("right-1")).toBe(true);
-    expect(fullView!.classList.contains("left-1/2")).toBe(false);
-    expect(fullView!.classList.contains("w-5")).toBe(true);
-    expect(fullView!.style.maxWidth).toBe("20px");
-    expect(fullViewLabel?.classList.contains("sr-only")).toBe(true);
-    expect(fullView!.getAttribute("aria-label")).toBe(
-      "multiScreenCanvas.focusScreen",
-    );
+  it("does not render focus buttons on screens or breakpoint previews", async () => {
+    const { frame } = await renderSelectedFrame(240, true, vi.fn(), [390, 768]);
+    expect(frame.querySelectorAll("[data-frame-full-view]")).toHaveLength(0);
+    expect(frame.querySelectorAll("[data-breakpoint-frame]")).toHaveLength(2);
+    expect(frame.querySelector("[data-frame-title]")).not.toBeNull();
   });
 
-  it("lets the Interact guard run before changing the picked screen", async () => {
+  it("keeps double-clicking the screen label as an edit path", async () => {
     const onEdit = vi.fn();
-    const onPick = vi.fn();
     await act(async () => {
       root.render(
         <MultiScreenCanvas
@@ -2516,20 +2561,22 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
               "screen-a": { x: 0, y: 0, width: 320, height: 640 },
             },
           }}
-          onPick={onPick}
+          onPick={() => {}}
           onEdit={onEdit}
         />,
       );
     });
 
-    const interact = container.querySelector<HTMLButtonElement>(
-      "[data-frame-full-view]",
-    );
-    expect(interact).not.toBeNull();
-    await act(async () => interact?.click());
+    const screenTitle =
+      container.querySelector<HTMLElement>("[data-frame-title]");
+    expect(screenTitle).not.toBeNull();
+    await act(async () => {
+      screenTitle?.dispatchEvent(
+        new MouseEvent("dblclick", { bubbles: true, detail: 2 }),
+      );
+    });
 
-    expect(onEdit).toHaveBeenCalledWith("screen-a");
-    expect(onPick).not.toHaveBeenCalled();
+    expect(onEdit).toHaveBeenCalled();
   });
 
   it("hides narrow breakpoint width suffixes without truncating the device label", async () => {
@@ -2737,11 +2784,11 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
       expect(badge).not.toBeNull();
       expect(badge!.parentElement).toBe(document.body);
       expect(surface.contains(badge)).toBe(false);
-      expect(badge!.style.left).toBe("462px");
-      expect(badge!.style.top).toBe("462px");
-      expect(badge!.classList.contains("fixed")).toBe(true);
-      expect(badge!.classList.contains("bg-background/95")).toBe(true);
-      expect(badge!.classList.contains("text-foreground")).toBe(true);
+      expect(badge?.style.left).toBe("462px");
+      expect(badge?.style.top).toBe("462px");
+      expect(badge?.classList.contains("fixed")).toBe(true);
+      expect(badge?.classList.contains("bg-surface-app/95")).toBe(true);
+      expect(badge?.classList.contains("text-fg")).toBe(true);
       expect(badge!.textContent).toBe(
         `${Math.round(Number.parseFloat(draft.style.width))} x ${Math.round(Number.parseFloat(draft.style.height))}`,
       );
@@ -2807,8 +2854,20 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
     ).not.toBeNull();
   });
 
-  it("requires full enclosure to marquee-select a top-level screen, unlike a shape's intersect rule", async () => {
-    await renderSelectedFrame(320, false);
+  it.each([
+    {
+      rotation: 0,
+      partial: [340, -100, 300, 40] as const,
+      full: [-40, -100, 360, 700] as const,
+    },
+    {
+      rotation: 90,
+      partial: [-40, -100, 360, 700] as const,
+      full: [-200, 130, 550, 520] as const,
+    },
+  ])("requires full enclosure at $rotation degrees", async (scenario) => {
+    const { rotation, partial, full } = scenario;
+    await renderSelectedFrame(320, false, undefined, [], rotation);
     const surface = container.querySelector<HTMLElement>('[tabindex="-1"]');
     expect(surface).not.toBeNull();
     expect(container.querySelector("[data-frame-selection-box]")).toBeNull();
@@ -2827,8 +2886,8 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
       clientY: panY + (SURFACE_PADDING + canvasY) * scale,
     });
 
-    const partialOrigin = clientPointForCanvas(340, -100);
-    const partialEnd = clientPointForCanvas(300, 40);
+    const partialOrigin = clientPointForCanvas(partial[0], partial[1]);
+    const partialEnd = clientPointForCanvas(partial[2], partial[3]);
     await act(async () => {
       dispatchMouse(
         surface!,
@@ -2849,8 +2908,8 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
       "a marquee that only clips the screen's edge must not select it",
     ).toBeNull();
 
-    const fullOrigin = clientPointForCanvas(-40, -100);
-    const fullEnd = clientPointForCanvas(360, 700);
+    const fullOrigin = clientPointForCanvas(full[0], full[1]);
+    const fullEnd = clientPointForCanvas(full[2], full[3]);
     await act(async () => {
       dispatchMouse(
         surface!,
@@ -3065,6 +3124,115 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
     expect(iframe!.style.transform).toBe("");
   });
 
+  function pointer(target: EventTarget, type: string, x: number, id = 5) {
+    target.dispatchEvent(
+      new PointerEvent(type, {
+        bubbles: true,
+        cancelable: true,
+        pointerId: id,
+        pointerType: "pen",
+        isPrimary: id === 5,
+        button: 0,
+        buttons: type === "pointerup" ? 0 : 1,
+        clientX: x,
+        clientY: 400,
+      }),
+    );
+  }
+
+  it.each(["pointercancel", "lostpointercapture", "pointerdown", "blur"])(
+    "rolls back a pen resize on %s without committing late events",
+    async (interrupt) => {
+      const { frame, onGeometryCommit } = await renderSelectedFrame();
+      const edge = container.querySelector<HTMLElement>(
+        '[data-frame-selection-box] [data-resize-handle="e"]',
+      );
+      if (!edge) throw new Error("Missing frame control");
+      const before = frame.style.width;
+      await act(async () => {
+        pointer(edge, "pointerdown", 400);
+        pointer(window, "pointermove", 455);
+        await nextAnimationFrame();
+      });
+      expect(frame.style.width).not.toBe(before);
+      await act(async () => {
+        pointer(window, "pointermove", 470);
+        if (interrupt === "blur") window.dispatchEvent(new Event("blur"));
+        else
+          pointer(window, interrupt, 470, interrupt === "pointerdown" ? 9 : 5);
+        pointer(window, "pointerup", 480);
+        await nextAnimationFrame();
+      });
+      expect(frame.style.width).toBe(before);
+      expect(onGeometryCommit).not.toHaveBeenCalled();
+    },
+  );
+
+  it("commits a pen resize only for the initiating pointer, using the final position", async () => {
+    const { frame, onGeometryCommit } = await renderSelectedFrame();
+    const corner = container.querySelector<HTMLElement>(
+      '[data-frame-selection-box] [data-resize-handle="se"]',
+    );
+    if (!corner) throw new Error("Missing frame control");
+    await act(async () => {
+      pointer(corner, "pointerdown", 400);
+      pointer(window, "pointermove", 460, 9);
+      pointer(window, "pointerup", 460, 9);
+      await nextAnimationFrame();
+    });
+    expect(onGeometryCommit).not.toHaveBeenCalled();
+    expect(frame.style.width).toBe("320px");
+    await act(async () => {
+      pointer(window, "pointermove", 420);
+      pointer(window, "pointerup", 450);
+      dispatchMouse(window, "mouseup", 500, 400);
+    });
+    expect(onGeometryCommit).toHaveBeenCalledTimes(1);
+    expect(
+      onGeometryCommit.mock.calls[0]?.[1]?.["screen-a"].width,
+    ).toBeGreaterThan(365);
+    expect(frame.style.width).toBe(
+      `${onGeometryCommit.mock.calls[0]?.[1]?.["screen-a"].width}px`,
+    );
+  });
+
+  it.each([
+    ["[data-frame-label]", "left"],
+    ["[data-frame-drag-surface]", "left"],
+    ["[data-frame-selection-box] [data-rotate-handle]", "transform"],
+  ] as const)("restores a canceled pen edit on %s", async (selector, style) => {
+    const { frame, onGeometryCommit } = await renderSelectedFrame();
+    const target = container.querySelector<HTMLElement>(selector);
+    if (!target) throw new Error("Missing frame control");
+    const before = frame.style[style];
+    await act(async () => {
+      pointer(target, "pointerdown", 400);
+      pointer(window, "pointermove", 460);
+      await nextAnimationFrame();
+    });
+    expect(frame.style[style]).not.toBe(before);
+    await act(async () => {
+      pointer(window, "pointercancel", 460);
+      pointer(window, "pointerup", 480);
+    });
+    expect(frame.style[style]).toBe(before);
+    expect(onGeometryCommit).not.toHaveBeenCalled();
+  });
+
+  it("abandons a mouse drag on blur instead of saving the preview", async () => {
+    const { frame, label, onGeometryCommit } = await renderSelectedFrame();
+    const before = frame.style.left;
+    await act(async () => {
+      dispatchMouse(label, "mousedown", 320, 100);
+      dispatchMouse(window, "mousemove", 360, 130);
+      await nextAnimationFrame();
+    });
+    expect(frame.style.left).not.toBe(before);
+    await act(async () => window.dispatchEvent(new Event("blur")));
+    expect(frame.style.left).toBe(before);
+    expect(onGeometryCommit).not.toHaveBeenCalled();
+  });
+
   it("resizes a frame and restores it when Escape cancels the drag", async () => {
     const { frame } = await renderSelectedFrame();
     const selectionBox = container.querySelector<HTMLElement>(
@@ -3174,6 +3342,194 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
             type: "agent-native:content-size",
             width: 1440,
             height: 1200,
+            viewportHeight: 900,
+          },
+          source: primaryIframe!.contentWindow,
+        }),
+      );
+    });
+
+    expect(screenCard!.style.height).toBe("1200px");
+    expect(selectionBox!.style.height).toBe("1200px");
+    const beforeCompanionLeft = breakpointFrame!.style.left;
+
+    await act(async () => {
+      dispatchMouse(resizeHandle!, "mousedown", 400, 400);
+      dispatchMouse(window, "mousemove", 450, 400);
+      await nextAnimationFrame();
+    });
+
+    expect(screenCard!.style.width).toBe("370px");
+    expect(screenCard!.style.height).toBe("1200px");
+    expect(selectionBox!.style.width).toBe("370px");
+    expect(selectionBox!.style.height).toBe("1200px");
+    expect(breakpointFrame!.style.left).not.toBe(beforeCompanionLeft);
+    expect(onGeometryChange).not.toHaveBeenCalled();
+
+    await act(async () => {
+      dispatchMouse(window, "mouseup", 450, 400);
+    });
+
+    expect(onGeometryChange).toHaveBeenCalledTimes(1);
+    expect(onGeometryCommit).toHaveBeenCalledTimes(1);
+    expect(onGeometryCommit.mock.calls[0]?.[0]).toMatchObject({
+      "screen-a": { width: 320, height: 200 },
+    });
+    expect(onGeometryCommit.mock.calls[0]?.[1]).toMatchObject({
+      "screen-a": { width: 370, height: 200 },
+    });
+  });
+
+  it("keeps the height a Shift-locked side resize scales a content-fit screen to", async () => {
+    const onGeometryChange = vi.fn();
+    const onGeometryCommit = vi.fn();
+    await act(async () => {
+      root.render(
+        <MultiScreenCanvas
+          screens={[
+            {
+              id: "screen-a",
+              filename: "screen-a.html",
+              content: "<!doctype html><html><body></body></html>",
+              breakpointWidths: [390],
+            },
+          ]}
+          zoom={100}
+          creation={{ activeTool: "move" }}
+          activeId="screen-a"
+          selection={{ selectedScreenIds: ["screen-a"] }}
+          metadataById={{ "screen-a": { width: 1440, height: 900 } }}
+          geometry={{
+            geometryById: {
+              "screen-a": { x: 0, y: 0, width: 320, height: 200 },
+            },
+            onGeometryChange,
+            onGeometryCommit,
+          }}
+          onPick={() => {}}
+        />,
+      );
+    });
+
+    const frame = container.querySelector<HTMLElement>(
+      '[data-frame-id="screen-a"]',
+    );
+    const primaryIframe = container.querySelector<HTMLIFrameElement>(
+      'iframe[data-screen-iframe-id="screen-a"]',
+    );
+    const selectionBox = container.querySelector<HTMLElement>(
+      "[data-frame-selection-box]",
+    );
+    const resizeHandle = selectionBox?.querySelector<HTMLElement>(
+      '[data-resize-handle="e"]',
+    );
+    const screenCard = frame?.querySelector<HTMLElement>("[data-screen-card]");
+    const breakpointFrame = container.querySelector<HTMLElement>(
+      "[data-breakpoint-frame]",
+    );
+    expect(primaryIframe).not.toBeNull();
+    expect(resizeHandle).not.toBeNull();
+    expect(screenCard).not.toBeNull();
+    expect(breakpointFrame).not.toBeNull();
+
+    await act(async () => {
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          data: {
+            type: "agent-native:content-size",
+            width: 1440,
+            height: 1200,
+            viewportHeight: 900,
+          },
+          source: primaryIframe!.contentWindow,
+        }),
+      );
+    });
+
+    expect(screenCard!.style.height).toBe("1200px");
+    expect(selectionBox!.style.height).toBe("1200px");
+
+    await act(async () => {
+      dispatchMouse(resizeHandle!, "mousedown", 400, 400);
+      dispatchMouse(window, "mousemove", 450, 400, { shiftKey: true });
+      await nextAnimationFrame();
+    });
+
+    expect(onGeometryChange).not.toHaveBeenCalled();
+
+    await act(async () => {
+      dispatchMouse(window, "mouseup", 450, 400, { shiftKey: true });
+    });
+
+    expect(onGeometryChange).toHaveBeenCalledTimes(1);
+    expect(onGeometryCommit).toHaveBeenCalledTimes(1);
+    const committed = onGeometryCommit.mock.calls[0]?.[1]?.["screen-a"];
+    expect(committed.width).toBe(370);
+    expect(committed.height).toBeCloseTo((370 / 320) * 1200, 0);
+  });
+
+  it("saves a Hug screen's content height on a side resize", async () => {
+    const onGeometryChange = vi.fn();
+    const onGeometryCommit = vi.fn();
+    await act(async () => {
+      root.render(
+        <MultiScreenCanvas
+          screens={[
+            {
+              id: "screen-a",
+              filename: "screen-a.html",
+              content: "<!doctype html><html><body></body></html>",
+              breakpointWidths: [390],
+            },
+          ]}
+          zoom={100}
+          creation={{ activeTool: "move" }}
+          activeId="screen-a"
+          selection={{ selectedScreenIds: ["screen-a"] }}
+          metadataById={{
+            "screen-a": { width: 1440, height: 900, heightMode: "hug" },
+          }}
+          geometry={{
+            geometryById: {
+              "screen-a": { x: 0, y: 0, width: 320, height: 200 },
+            },
+            onGeometryChange,
+            onGeometryCommit,
+          }}
+          onPick={() => {}}
+        />,
+      );
+    });
+
+    const frame = container.querySelector<HTMLElement>(
+      '[data-frame-id="screen-a"]',
+    );
+    const primaryIframe = container.querySelector<HTMLIFrameElement>(
+      'iframe[data-screen-iframe-id="screen-a"]',
+    );
+    const selectionBox = container.querySelector<HTMLElement>(
+      "[data-frame-selection-box]",
+    );
+    const resizeHandle = selectionBox?.querySelector<HTMLElement>(
+      '[data-resize-handle="e"]',
+    );
+    const screenCard = frame?.querySelector<HTMLElement>("[data-screen-card]");
+    const breakpointFrame = container.querySelector<HTMLElement>(
+      "[data-breakpoint-frame]",
+    );
+    expect(primaryIframe).not.toBeNull();
+    expect(resizeHandle).not.toBeNull();
+    expect(screenCard).not.toBeNull();
+    expect(breakpointFrame).not.toBeNull();
+
+    await act(async () => {
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          data: {
+            type: "agent-native:content-size",
+            width: 1440,
+            height: 1200,
+            naturalHeight: 1200,
             viewportHeight: 900,
           },
           source: primaryIframe!.contentWindow,
@@ -3424,8 +3780,17 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
       '[data-frame-id="hidden-screen"]',
     );
     expect(restored).not.toBeNull();
-    expect(restored!.style.left).toContain("720px");
-    expect(restored!.style.top).toContain("302px");
+    const visible = container.querySelector<HTMLElement>(
+      '[data-frame-id="visible-screen"]',
+    );
+    expect(visible).not.toBeNull();
+    if (!visible || !restored) throw new Error("screens not rendered");
+    expect(
+      parseFloat(restored.style.left) - parseFloat(visible.style.left),
+    ).toBeCloseTo(480, 6);
+    expect(
+      parseFloat(restored.style.top) - parseFloat(visible.style.top),
+    ).toBeCloseTo(90, 6);
     expect(restored!.style.width).toBe("360px");
   });
 
@@ -3452,6 +3817,74 @@ describe("MultiScreenCanvas gesture cancellation and drag thresholds", () => {
     await act(async () => root.render(render(1)));
 
     expect(onScreenSelectionChange).toHaveBeenLastCalledWith(["visible"]);
+  });
+
+  it("leaves a selected board object's double-click to the iframe's own drill-in, without a second keyboard Enter", async () => {
+    const onBoardIframeHotkey = vi.fn();
+    const boardSelectedSourceId = "board-vector-source";
+    await act(async () => {
+      root.render(
+        <MultiScreenCanvas
+          screens={[]}
+          zoom={100}
+          board={{
+            boardFileId: "board-file",
+            boardFileContent: `<!doctype html><html><body>
+              <svg data-agent-native-node-id="board-vector" data-an-primitive="path" data-an-pen-nodes="[0,[20,80],[180,40],[100,10]]"><path d="M 20 80 L 180 40 L 100 10" /></svg>
+            </body></html>`,
+            boardFrameGeometry: {
+              x: -65536,
+              y: -65536,
+              width: 131072,
+              height: 131072,
+            },
+            boardEditMode: true,
+            boardIsActive: true,
+            boardSelectedSelector: '[data-agent-native-node-id="board-vector"]',
+            boardSelectedSourceId,
+            onBoardIframeHotkey,
+          }}
+          onPick={() => {}}
+        />,
+      );
+    });
+
+    const boardIframe = container.querySelector<HTMLIFrameElement>(
+      "[data-board-surface-layer] iframe[data-design-preview-iframe]",
+    );
+    expect(boardIframe?.contentWindow).not.toBeNull();
+    await act(async () => {
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          data: {
+            type: "agent-native:board-selection-rect",
+            screenId: "board-file",
+            selector: '[data-agent-native-node-id="board-vector"]',
+            sourceId: boardSelectedSourceId,
+            rect: { left: 20, top: 10, width: 160, height: 70 },
+            contentOffsetX: 0,
+            contentOffsetY: 0,
+          },
+          source: boardIframe!.contentWindow,
+        }),
+      );
+    });
+
+    const dragSurface = container.querySelector<HTMLElement>(
+      "[data-board-object-selection-box] [data-frame-drag-surface]",
+    );
+    expect(dragSurface).not.toBeNull();
+    await act(async () => {
+      dragSurface!.dispatchEvent(
+        new MouseEvent("dblclick", { bubbles: true, cancelable: true }),
+      );
+    });
+
+    // The drag surface already replays a coordinate-correct dblclick into the
+    // board iframe. A host Enter on top of it raced that drill-in and could
+    // land on the collection's last child instead of the child under the
+    // pointer (interaction-selection.spec.ts "double-click drills one level").
+    expect(onBoardIframeHotkey).not.toHaveBeenCalled();
   });
 });
 
@@ -3541,9 +3974,7 @@ describe("canvas iframe identity", () => {
       expect(iframe!.srcdoc).toContain(
         "body > [data-agent-native-node-id]{translate:4096px 4096px;}",
       );
-      expect(boardLayer!.style.background).toBe(
-        "var(--design-editor-canvas-bg)",
-      );
+      expect(boardLayer?.style.background).toBe("var(--surface-canvas)");
       expect(iframe!.srcdoc).not.toContain("background:hsl(");
       expect(iframe!.getAttribute("data-screen-iframe-id")).toBeNull();
     } finally {
@@ -3707,19 +4138,32 @@ describe("canvas iframe identity", () => {
       expect(staticPreview).not.toBeNull();
       expect(staticIframe).not.toBeNull();
       expect(activeIframe).not.toBeNull();
-      expect(staticIframe!.getAttribute("sandbox")).toBe("");
-      expect(staticIframe!.getAttribute("sandbox")).not.toContain(
-        "allow-scripts",
+      expect(staticIframe!.getAttribute("sandbox")).toBe("allow-scripts");
+      const staticDocument = new DOMParser().parseFromString(
+        staticIframe!.srcdoc,
+        "text/html",
       );
+      const nonce = staticDocument
+        .querySelector('meta[name="an-native-static-script-nonce"]')
+        ?.getAttribute("content");
+      expect(nonce).toBeTruthy();
+      expect(
+        staticDocument
+          .querySelector('meta[http-equiv="Content-Security-Policy"]')
+          ?.getAttribute("content"),
+      ).toContain(`script-src 'nonce-${nonce}'`);
+      for (const script of staticDocument.querySelectorAll("script")) {
+        expect(script.getAttribute("nonce")).toBe(nonce);
+      }
       expect(staticIframe!.srcdoc).toContain("left-edge");
       expect(staticIframe!.srcdoc).toContain("right-edge");
       expect(staticIframe!.srcdoc).toContain(
         "html,body{background:transparent!important",
       );
-      expect(staticIframe!.style.background).toBe(
-        "var(--design-editor-canvas-bg)",
+      expect(staticIframe?.style.background).toBe("var(--surface-canvas)");
+      expect(staticIframe!.srcdoc).not.toContain(
+        "window.shouldNeverRunInStaticPreview",
       );
-      expect(staticIframe!.srcdoc).not.toContain("<script");
 
       const initialActiveIframe = activeIframe!;
       const initialActiveSrcdoc = initialActiveIframe.srcdoc;

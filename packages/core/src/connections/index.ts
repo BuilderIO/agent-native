@@ -18,6 +18,14 @@ export {
 } from "./catalog.js";
 
 export {
+  isSigmaApiBaseUrl,
+  normalizeSigmaDirectApiBaseUrl,
+  normalizeSigmaApiBaseUrl,
+  SIGMA_API_BASE_URLS,
+  SIGMA_DEFAULT_API_BASE_URL,
+} from "./sigma-api.js";
+
+export {
   PROVIDER_READERS,
   ProviderReaderRuntimeError,
   createProviderReaderRuntime,
@@ -47,3 +55,14 @@ export {
   type ProviderReaderRuntimeOptions,
   type ProviderReaderRuntimeResponse,
 } from "./reader.js";
+
+export {
+  GOOGLE_SUITE_DEFAULT_PROVIDER_IDS,
+  GOOGLE_SUITE_PROVIDER_IDS,
+  googleSuiteGrants,
+  googleSuiteScopes,
+  isGoogleSuiteProviderId,
+  parseGoogleSuiteProviderIds,
+  type GoogleSuiteProviderId,
+  type GoogleSuiteServiceGrant,
+} from "./google-suite.js";

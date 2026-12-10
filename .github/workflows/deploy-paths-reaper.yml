@@ -9,11 +9,13 @@ name: Deploy paths reaper
 # by every run and never created per run, so there is nothing to sweep there.
 #
 # A failed listing or drop fails this workflow, and its last step posts that to
-# #qa-agent-native.
+# #dev-agent-native-alerts.
 
 on:
   schedule:
-    - cron: "11 * * * *"
+    # After the nightly canary (07:43 UTC) and the two-hour minimum age below, so
+    # whatever that run leaked is already old enough to drop.
+    - cron: "41 10 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -35,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      SLACK_CHANNEL: C0C4U4XRT6X
+      SLACK_CHANNEL: C0C7A1Y2EF6
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
@@ -67,8 +69,8 @@ jobs:
           fi
           pnpm exec tsx scripts/reap-deploy-paths.ts "${args[@]}" 2>&1 | tee report/reap.log
 
-      # Only a failed sweep leaves anything worth keeping: an hourly artifact
-      # for every clean run would be thousands of 90-day files.
+      # Only a failed sweep leaves anything worth keeping: an artifact for every
+      # clean run would add a 90-day file every day.
       - name: Retain the complete report
         id: report-artifact
         if: ${{ failure() }}
@@ -81,7 +83,7 @@ jobs:
 
       - name: Post the failure
         if: ${{ failure() }}
-        uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d # v4.0.0
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
         with:
           method: chat.postMessage
           token: ${{ secrets.QA_SLACK_BOT_TOKEN }}

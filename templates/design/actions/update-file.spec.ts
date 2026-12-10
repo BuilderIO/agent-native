@@ -1,3 +1,6 @@
+// oracle-change: update-file no longer returns a skipped-checkpoint field, because a checkpoint can no longer be skipped for size
+import { isActionContractError } from "@agent-native/core/action";
+import { runWithRequestContext } from "@agent-native/core/server/request-context";
 import { and, eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as Y from "yjs";
@@ -106,6 +109,12 @@ vi.mock("@agent-native/core/sharing", () => ({
 const snapshotDesignBeforeAgentEditMock = vi.hoisted(() =>
   vi.fn(async () => null as unknown),
 );
+vi.mock("../server/lib/screen-frame-type-store.js", () => ({
+  persistScreenFrameType: vi.fn().mockResolvedValue(undefined),
+  readDesignDataForUpdate: vi.fn(async () => lockedDesignData.value),
+  serializeFrameTypeChange: vi.fn(() => '{"frameTypeChanged":true}'),
+}));
+
 vi.mock("../server/lib/design-versions.js", async (importOriginal) => ({
   ...(await importOriginal<
     typeof import("../server/lib/design-versions.js")
@@ -126,8 +135,12 @@ interface FileRow {
 const designFilesStore = vi.hoisted(() => ({
   rows: new Map<string, FileRow>(),
 }));
+const lockedDesignData = vi.hoisted(() => ({
+  value: {} as Record<string, unknown>,
+}));
 const designsStore = vi.hoisted(() => ({
   updatedAt: new Map<string, string>(),
+  data: new Map<string, unknown>(),
 }));
 
 const FILE_ID = "file_mirror_1";
@@ -187,6 +200,7 @@ function matchesDesignFile(row: FileRow, predicate: Predicate): boolean {
   return equalities.every(({ column, value }) => {
     if (column === "id") return row.id === value;
     if (column === "designId") return row.designId === value;
+    if (column === "filename") return row.filename === value;
     return true;
   });
 }
@@ -244,6 +258,7 @@ vi.mock("../server/db/index.js", () => {
               DESIGN_ID,
               (values as { updatedAt?: string }).updatedAt ?? "",
             );
+            if ("data" in values) designsStore.data.set(DESIGN_ID, values.data);
           }
           return Promise.resolve({ rowsAffected: 1 });
         },
@@ -257,10 +272,26 @@ import { hasCollabState, applyText } from "@agent-native/core/collab";
 import { assertAccess } from "@agent-native/core/sharing";
 
 import {
+  persistScreenFrameType,
+  readDesignDataForUpdate,
+  serializeFrameTypeChange,
+} from "../server/lib/screen-frame-type-store.js";
+import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
+import { createHubSpotEmailHtml } from "../shared/hubspot-email.js";
+import {
   sourceContentHash,
   sourceContentPatch,
 } from "../shared/source-workspace.js";
 import updateFileAction from "./update-file.js";
+
+async function rejectionFrom(run: () => Promise<unknown>): Promise<unknown> {
+  try {
+    await run();
+  } catch (error) {
+    return error;
+  }
+  throw new Error("Expected run to reject");
+}
 
 function buildDoc(bodyExtra = ""): string {
   return `<!DOCTYPE html>
@@ -279,6 +310,7 @@ beforeEach(() => {
   collabDocs.docs.clear();
   designFilesStore.rows.clear();
   designsStore.updatedAt.clear();
+  designsStore.data.clear();
   snapshotDesignBeforeAgentEditMock.mockReset();
   snapshotDesignBeforeAgentEditMock.mockResolvedValue(null);
   seedFile(buildDoc());
@@ -348,6 +380,7 @@ describe("update-file: expectedVersionHash / syncCollab regression baseline", ()
       id: FILE_ID,
       designId: "design_1",
       updated: true,
+      _receipt: designOutputWriteReceipt(DESIGN_ID, 1),
     });
     expect(designFilesStore.rows.get(FILE_ID)!.content).toBe(next);
     expect(await hasCollabState(FILE_ID)).toBe(true);
@@ -407,6 +440,7 @@ describe("update-file: expectedVersionHash / syncCollab regression baseline", ()
       id: FILE_ID,
       designId: DESIGN_ID,
       updated: true,
+      _receipt: designOutputWriteReceipt(DESIGN_ID, 1),
     });
     expect(designFilesStore.rows.get(FILE_ID)!.content).toBe(next);
     expect(await hasCollabState(FILE_ID)).toBe(true);
@@ -501,6 +535,7 @@ describe("update-file: expectedVersionHash / syncCollab regression baseline", ()
       designId: "design_1",
       updated: true,
       skippedStaleMirror: true,
+      _receipt: designOutputWriteReceipt(DESIGN_ID, 0),
     });
     expect(designFilesStore.rows.get(FILE_ID)!.content).toBe(sqlContentBefore);
     expect(designFilesStore.rows.get(FILE_ID)!.content).not.toContain(
@@ -546,6 +581,7 @@ describe("update-file: expectedVersionHash / syncCollab regression baseline", ()
       id: FILE_ID,
       designId: "design_1",
       updated: true,
+      _receipt: designOutputWriteReceipt(DESIGN_ID, 1),
     });
     expect(designFilesStore.rows.get(FILE_ID)!.content).toBe(next);
     const liveText = getOrCreateDoc(FILE_ID).getText("content").toString();
@@ -571,6 +607,7 @@ describe("update-file: expectedVersionHash / syncCollab regression baseline", ()
       designId: "design_1",
       updated: true,
       skippedStaleMirror: true,
+      _receipt: designOutputWriteReceipt(DESIGN_ID, 1),
     });
     expect(designFilesStore.rows.get(FILE_ID)!.filename).toBe("renamed.html");
     expect(designFilesStore.rows.get(FILE_ID)!.content).toBe(sqlContentBefore);
@@ -586,6 +623,7 @@ describe("update-file: expectedVersionHash / syncCollab regression baseline", ()
       id: FILE_ID,
       designId: "design_1",
       updated: true,
+      _receipt: designOutputWriteReceipt(DESIGN_ID, 1),
     });
     expect(designFilesStore.rows.get(FILE_ID)!.filename).toBe(
       "renamed-only.html",
@@ -593,7 +631,37 @@ describe("update-file: expectedVersionHash / syncCollab regression baseline", ()
     expect("skippedStaleMirror" in result).toBe(false);
   });
 
-  it("6c. filename-only update alongside a would-be-throw case (syncCollab true) still throws for the whole call", async () => {
+  it("6c. file-type-only update counts as changed output", async () => {
+    const result = await updateFileAction.run({
+      id: FILE_ID,
+      fileType: "css",
+    } as never);
+
+    expect(result).toEqual({
+      id: FILE_ID,
+      designId: "design_1",
+      updated: true,
+      _receipt: designOutputWriteReceipt(DESIGN_ID, 1),
+    });
+    expect(designFilesStore.rows.get(FILE_ID)!.fileType).toBe("css");
+  });
+
+  it("6d. unchanged file metadata does not count as changed output", async () => {
+    const result = await updateFileAction.run({
+      id: FILE_ID,
+      filename: "index.html",
+      fileType: "html",
+    } as never);
+
+    expect(result).toEqual({
+      id: FILE_ID,
+      designId: "design_1",
+      updated: true,
+      _receipt: designOutputWriteReceipt(DESIGN_ID, 0),
+    });
+  });
+
+  it("6e. filename-only update alongside a would-be-throw case (syncCollab true) still throws for the whole call", async () => {
     await applyText(FILE_ID, buildDoc(" live-edit-"), "content", "agent");
     const staleHash = sourceContentHash(buildDoc());
 
@@ -626,6 +694,7 @@ describe("update-file: expectedVersionHash / syncCollab regression baseline", ()
       id: FILE_ID,
       designId: "design_1",
       updated: true,
+      _receipt: designOutputWriteReceipt(DESIGN_ID, 0),
     });
     expect(designFilesStore.rows.get(FILE_ID)!.content).toBe(next);
   });
@@ -653,6 +722,7 @@ describe("update-file: expectedVersionHash / syncCollab regression baseline", ()
       designId: "design_1",
       updated: true,
       skippedStaleMirror: true,
+      _receipt: designOutputWriteReceipt(DESIGN_ID, 0),
     });
     expect(designFilesStore.rows.get(FILE_ID)!.content).toBe(sqlContentBefore);
   });
@@ -688,6 +758,7 @@ describe("update-file: expectedVersionHash / syncCollab regression baseline", ()
       id: FILE_ID,
       designId: "design_1",
       updated: true,
+      _receipt: designOutputWriteReceipt(DESIGN_ID, 1),
     });
     expect(designFilesStore.rows.get(FILE_ID)!.content).toBe(editTwo);
 
@@ -716,6 +787,7 @@ describe("update-file: expectedVersionHash / syncCollab regression baseline", ()
       designId: "design_1",
       updated: true,
       skippedStaleMirror: true,
+      _receipt: designOutputWriteReceipt(DESIGN_ID, 0),
     });
     expect(designFilesStore.rows.get(FILE_ID)!.content).toBe(sqlContentBefore);
     const liveText = getOrCreateDoc(FILE_ID).getText("content").toString();
@@ -745,6 +817,7 @@ describe("update-file: expectedVersionHash / syncCollab regression baseline", ()
       id: FILE_ID,
       designId: "design_1",
       updated: true,
+      _receipt: designOutputWriteReceipt(DESIGN_ID, 1),
     });
     expect(designFilesStore.rows.get(FILE_ID)!.content).toBe(callerContent);
 
@@ -753,7 +826,39 @@ describe("update-file: expectedVersionHash / syncCollab regression baseline", ()
     );
   });
 
-  it("12. delete-race after the access lookup: inner missing-file guard returns 404 (not a bare 500) so the outbox drops it", async () => {
+  it("12. versioned mirror-tip write conflicts with a divergent live document", async () => {
+    await applyText(
+      FILE_ID,
+      buildDoc(" other-editors-live-only-edit-"),
+      "content",
+      "agent",
+    );
+    const mirrorState = buildDoc(" mirror-state-");
+    designFilesStore.rows.get(FILE_ID)!.content = mirrorState;
+
+    let rejection: unknown = null;
+    try {
+      await updateFileAction.run({
+        id: FILE_ID,
+        content: buildDoc(" upload-based-on-mirror-state-"),
+        syncCollab: false,
+        expectedVersionHash: sourceContentHash(mirrorState),
+        operationSource: "screen-image-upload",
+        operationRevision: 1,
+      } as never);
+    } catch (error) {
+      rejection = error;
+    }
+
+    expect((rejection as Error)?.message).toMatch(/changed since it was read/);
+    expect((rejection as { statusCode?: number })?.statusCode).toBe(409);
+    expect(designFilesStore.rows.get(FILE_ID)!.content).toBe(mirrorState);
+    expect(getOrCreateDoc(FILE_ID).getText("content").toString()).toBe(
+      buildDoc(" other-editors-live-only-edit-"),
+    );
+  });
+
+  it("13. delete-race after the access lookup: inner missing-file guard returns 404 (not a bare 500) so the outbox drops it", async () => {
     vi.mocked(assertAccess).mockImplementationOnce(async () => {
       designFilesStore.rows.clear();
       return { role: "editor", resource: {} } as never;
@@ -857,42 +962,8 @@ describe("update-file: contentPatch", () => {
   });
 });
 
-describe("update-file: editor-surface checkpoint skip surfaces in the result", () => {
-  it("includes checkpoint: {skipped, reason} when the auxiliary version checkpoint failed, and the write still lands", async () => {
-    snapshotDesignBeforeAgentEditMock.mockResolvedValue({
-      skipped: true,
-      reason: "blob-storage-unavailable",
-    });
-
-    const result = await updateFileAction.run(
-      {
-        id: FILE_ID,
-        content: buildDoc(" checkpoint-skip-"),
-        syncCollab: true,
-        expectedVersionHash: sourceContentHash(buildDoc()),
-      } as never,
-      { caller: "frontend", actionName: "update-file" } as never,
-    );
-
-    expect(result).toMatchObject({
-      id: FILE_ID,
-      updated: true,
-      checkpoint: {
-        skipped: true,
-        reason: "blob-storage-unavailable",
-      },
-    });
-    expect(designFilesStore.rows.get(FILE_ID)!.content).toBe(
-      buildDoc(" checkpoint-skip-"),
-    );
-    expect(snapshotDesignBeforeAgentEditMock).toHaveBeenCalledWith(
-      expect.anything(),
-      expect.anything(),
-      { allowCheckpointFailureSkip: true },
-    );
-  });
-
-  it("omits checkpoint entirely when the version was captured normally", async () => {
+describe("update-file: pre-edit checkpoint", () => {
+  it("captures the design version with the editor context before the write lands", async () => {
     snapshotDesignBeforeAgentEditMock.mockResolvedValue({
       id: "design-version-1",
       createdAt: "2026-09-01T00:00:00.000Z",
@@ -909,6 +980,311 @@ describe("update-file: editor-surface checkpoint skip surfaces in the result", (
       { caller: "frontend", actionName: "update-file" } as never,
     );
 
-    expect(result).not.toHaveProperty("checkpoint");
+    expect(result).toMatchObject({ id: FILE_ID, updated: true });
+    expect(designFilesStore.rows.get(FILE_ID)?.content).toBe(
+      buildDoc(" checkpoint-ok-"),
+    );
+    expect(snapshotDesignBeforeAgentEditMock).toHaveBeenCalledWith(DESIGN_ID, {
+      caller: "frontend",
+      actionName: "update-file",
+    });
   });
+});
+
+describe("update-file: typed filename refusals", () => {
+  it("rejects a filename already used by another file in the design as a typed 409 and changes no row", async () => {
+    designFilesStore.rows.set("file_taken", {
+      id: "file_taken",
+      designId: DESIGN_ID,
+      filename: "taken.html",
+      fileType: "html",
+      content: buildDoc(" taken "),
+      createdAt: "2026-07-06T00:00:00.000Z",
+      updatedAt: "2026-07-06T00:00:00.000Z",
+    });
+    const before = [...designFilesStore.rows.values()].map((row) => ({
+      ...row,
+    }));
+
+    const error = await rejectionFrom(() =>
+      updateFileAction.run({
+        id: FILE_ID,
+        filename: "taken.html",
+      } as never),
+    );
+
+    expect(isActionContractError(error)).toBe(true);
+    expect(error).toMatchObject({
+      errorCode: "name_taken",
+      statusCode: 409,
+      details: { name: "taken.html", suggestion: "taken-2.html" },
+    });
+    expect((error as Error).message).not.toContain(DESIGN_ID);
+    expect([...designFilesStore.rows.values()]).toEqual(before);
+  });
+
+  it("rejects a path-traversal filename as a typed 400 before reading or writing any row", async () => {
+    const before = [...designFilesStore.rows.values()].map((row) => ({
+      ...row,
+    }));
+
+    const error = await rejectionFrom(() =>
+      updateFileAction.run({
+        id: FILE_ID,
+        filename: "../escape.html",
+      } as never),
+    );
+
+    expect(isActionContractError(error)).toBe(true);
+    expect(error).toMatchObject({
+      errorCode: "invalid_filename",
+      statusCode: 400,
+      message: "Invalid filename: path traversal not allowed",
+    });
+    expect([...designFilesStore.rows.values()]).toEqual(before);
+  });
+});
+
+describe("update-file: frame type", () => {
+  beforeEach(() => {
+    vi.mocked(persistScreenFrameType).mockClear();
+    vi.mocked(readDesignDataForUpdate).mockClear();
+    vi.mocked(serializeFrameTypeChange).mockClear();
+    lockedDesignData.value = {};
+  });
+
+  it("stores an explicit frame type change without rewriting content", async () => {
+    const before = designFilesStore.rows.get(FILE_ID)!.content;
+    await updateFileAction.run({ id: FILE_ID, frameType: "web" } as never);
+
+    // oracle-change: an explicit change now commits in the write transaction with the type's layout.
+    expect(serializeFrameTypeChange).toHaveBeenCalledWith(
+      {},
+      { fileId: FILE_ID, frameType: "web", previousContent: before },
+    );
+    expect(designsStore.data.get(DESIGN_ID)).toBe('{"frameTypeChanged":true}');
+    expect(persistScreenFrameType).not.toHaveBeenCalled();
+    expect(designFilesStore.rows.get(FILE_ID)!.content).toBe(before);
+  });
+
+  it("commits an explicit frame type with the content write", async () => {
+    const before = designFilesStore.rows.get(FILE_ID)!.content;
+    await updateFileAction.run({
+      id: FILE_ID,
+      content: buildDoc(" email-"),
+      frameType: "hubspot-email",
+    } as never);
+
+    expect(serializeFrameTypeChange).toHaveBeenCalledWith(
+      {},
+      expect.objectContaining({
+        frameType: "hubspot-email",
+        previousContent: before,
+      }),
+    );
+    expect(designsStore.data.get(DESIGN_ID)).toBe('{"frameTypeChanged":true}');
+    expect(designFilesStore.rows.get(FILE_ID)!.content).toBe(
+      buildDoc(" email-"),
+    );
+  });
+
+  it("leaves the frame type alone when the content write fails", async () => {
+    await applyText(FILE_ID, buildDoc(" live-edit-"), "content", "agent");
+    const before = designFilesStore.rows.get(FILE_ID)!.content;
+
+    await rejectionFrom(() =>
+      updateFileAction.run({
+        id: FILE_ID,
+        content: buildDoc(" email-"),
+        expectedVersionHash: sourceContentHash(buildDoc()),
+        frameType: "hubspot-email",
+      } as never),
+    );
+
+    expect(designsStore.data.has(DESIGN_ID)).toBe(false);
+    expect(designFilesStore.rows.get(FILE_ID)!.content).toBe(before);
+  });
+
+  it("drops the frame type of a stale content operation", async () => {
+    const before = buildDoc(" newer-");
+    seedFile(before);
+    Object.assign(designFilesStore.rows.get(FILE_ID)!, {
+      contentOperationSource: "tab-a",
+      contentOperationRevision: 5,
+    });
+
+    await updateFileAction.run({
+      id: FILE_ID,
+      content: buildDoc(" older-"),
+      expectedVersionHash: sourceContentHash(before),
+      operationSource: "tab-a",
+      operationRevision: 3,
+      frameType: "hubspot-email",
+    } as never);
+
+    expect(serializeFrameTypeChange).not.toHaveBeenCalled();
+    expect(designsStore.data.has(DESIGN_ID)).toBe(false);
+    expect(designFilesStore.rows.get(FILE_ID)!.content).toBe(before);
+  });
+
+  it("drops the frame type of a stale mirror write", async () => {
+    await applyText(FILE_ID, buildDoc(" live-edit-"), "content", "agent");
+    designFilesStore.rows.get(FILE_ID)!.content = buildDoc(" mirror-advanced-");
+
+    const result = await updateFileAction.run({
+      id: FILE_ID,
+      content: buildDoc(" caller-stale-mirror-"),
+      syncCollab: false,
+      expectedVersionHash: sourceContentHash(buildDoc()),
+      frameType: "hubspot-email",
+    } as never);
+
+    expect(result).toMatchObject({ skippedStaleMirror: true });
+    expect(serializeFrameTypeChange).not.toHaveBeenCalled();
+    expect(designsStore.data.has(DESIGN_ID)).toBe(false);
+  });
+
+  it("rechecks the stored type under the row lock before a non-HTML write", async () => {
+    lockedDesignData.value = {
+      screenMetadata: { [FILE_ID]: { frameType: "hubspot-email" } },
+    };
+
+    const error = await rejectionFrom(() =>
+      updateFileAction.run({ id: FILE_ID, fileType: "css" } as never),
+    );
+
+    expect(error).toMatchObject({ errorCode: "hubspot_email_html_required" });
+    expect(readDesignDataForUpdate).toHaveBeenCalledWith(
+      expect.anything(),
+      DESIGN_ID,
+    );
+    expect(designsStore.updatedAt.has(DESIGN_ID)).toBe(false);
+  });
+
+  it("rechecks with the file type read under the lock", async () => {
+    lockedDesignData.value = {
+      screenMetadata: { [FILE_ID]: { frameType: "hubspot-email" } },
+    };
+    vi.mocked(assertAccess).mockImplementationOnce(async () => {
+      Object.assign(designFilesStore.rows.get(FILE_ID)!, { fileType: "css" });
+      return { role: "editor", resource: {} } as never;
+    });
+
+    const error = await rejectionFrom(() =>
+      updateFileAction.run({
+        id: FILE_ID,
+        content: buildDoc(" saved-"),
+      } as never),
+    );
+
+    expect(error).toMatchObject({ errorCode: "hubspot_email_html_required" });
+  });
+
+  it("rejects email content saved into a file that is not HTML", async () => {
+    Object.assign(designFilesStore.rows.get(FILE_ID)!, { fileType: "css" });
+
+    const error = await rejectionFrom(() =>
+      updateFileAction.run({
+        id: FILE_ID,
+        content: createHubSpotEmailHtml(),
+      } as never),
+    );
+
+    expect(error).toMatchObject({ errorCode: "hubspot_email_html_required" });
+  });
+
+  it("stores a legacy email type before an edit that removes the marker", async () => {
+    const marked = buildDoc().replace(
+      "<title>Doc</title>",
+      '<meta name="agent-native:frame-type" content="hubspot-email">\n<title>Doc</title>',
+    );
+    seedFile(marked);
+    const contentAtBackfill: string[] = [];
+    vi.mocked(persistScreenFrameType).mockImplementationOnce(async () => {
+      contentAtBackfill.push(designFilesStore.rows.get(FILE_ID)!.content);
+    });
+
+    await updateFileAction.run({
+      id: FILE_ID,
+      content: buildDoc(" unmarked-"),
+    } as never);
+
+    expect(persistScreenFrameType).toHaveBeenCalledTimes(1);
+    expect(persistScreenFrameType).toHaveBeenCalledWith({
+      designId: DESIGN_ID,
+      fileId: FILE_ID,
+      frameType: "hubspot-email",
+      onlyIfAbsent: true,
+    });
+    expect(contentAtBackfill).toEqual([marked]);
+    expect(designFilesStore.rows.get(FILE_ID)!.content).toBe(
+      buildDoc(" unmarked-"),
+    );
+  });
+
+  it("rejects a frame type on an identity-only update", async () => {
+    const error = await rejectionFrom(() =>
+      updateFileAction.run({
+        id: FILE_ID,
+        content: buildDoc(),
+        expectedVersionHash: sourceContentHash(buildDoc()),
+        identityOnly: true,
+        operationSource: "tab-1",
+        operationRevision: 1,
+        frameType: "web",
+      } as never),
+    );
+
+    expect(error).toMatchObject({ paths: ["identityOnly"] });
+    expect(serializeFrameTypeChange).not.toHaveBeenCalled();
+  });
+
+  it("does not touch the frame type of an ordinary content save", async () => {
+    await updateFileAction.run({
+      id: FILE_ID,
+      content: buildDoc(" saved-"),
+    } as never);
+
+    expect(persistScreenFrameType).not.toHaveBeenCalled();
+  });
+
+  it("rejects making a non-HTML file an email frame", async () => {
+    const error = await rejectionFrom(() =>
+      updateFileAction.run({
+        id: FILE_ID,
+        fileType: "jsx",
+        frameType: "hubspot-email",
+      } as never),
+    );
+
+    expect(error).toMatchObject({ errorCode: "hubspot_email_html_required" });
+    expect(serializeFrameTypeChange).not.toHaveBeenCalled();
+  });
+});
+
+it("accepts a deferred save only for the account that queued it", async () => {
+  const before = buildDoc();
+  const next = buildDoc(" edited");
+  const save = (expectedActorEmail: string | null) =>
+    runWithRequestContext({ userEmail: "author@example.test" }, () =>
+      updateFileAction.run({
+        id: FILE_ID,
+        content: next,
+        expectedVersionHash: sourceContentHash(before),
+        expectedActorEmail,
+      }),
+    );
+  await expect(save("previous@example.test")).rejects.toMatchObject({
+    statusCode: 412,
+    errorCode: "save_actor_changed",
+  });
+  await expect(save(null)).rejects.toMatchObject({
+    statusCode: 412,
+    errorCode: "save_actor_changed",
+  });
+  expect(designFilesStore.rows.get(FILE_ID)?.content).toBe(before);
+  await expect(save("AUTHOR@example.test")).resolves.toMatchObject({
+    updated: true,
+  });
+  expect(designFilesStore.rows.get(FILE_ID)?.content).toBe(next);
 });

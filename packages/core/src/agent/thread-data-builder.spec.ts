@@ -1,11 +1,10 @@
-import { readFileSync } from "node:fs";
-
 import { describe, expect, it } from "vitest";
 
 import { appendAgentChatContextToMessage } from "../shared/agent-chat-context.js";
 import { toolInputFingerprint } from "../shared/tool-inputs.js";
 import { approvalKeyForHistory } from "./approval-key.js";
 import { LLM_MISSING_CREDENTIALS_MESSAGE } from "./engine/credential-errors.js";
+import { INTERRUPTED_TOOL_RESULT_MARKER } from "./engine/translate-anthropic.js";
 import {
   buildAssistantMessage,
   buildRepositoryFromCodeAgentTranscript,
@@ -16,13 +15,52 @@ import {
   foldAssistantTurn,
   foldThreadRunSuggestions,
   foldUnstartedTurnFailure,
+  hasPrivateRunProjections,
   mergeThreadDataForClientSave,
   normalizeThreadRepository,
+  sanitizeThreadDataForPrivateActions,
+  recoverThreadHistoryForRequest,
   threadDataToEngineMessages,
   upsertAssistantMessage,
   upsertUserMessage,
 } from "./thread-data-builder.js";
 import type { RunEvent } from "./types.js";
+
+describe("recovered history for inline fallback", () => {
+  it("excludes only the stored current submission, including attachment-only prompts", () => {
+    const prior = [
+      { role: "user", content: [{ type: "text", text: "Same prompt" }] },
+      { role: "assistant", content: [{ type: "text", text: "Prior reply" }] },
+    ];
+    const current = {
+      role: "user",
+      content: [{ type: "text", text: "Same prompt" }],
+      metadata: { custom: { submittedTurnId: "current" } },
+    };
+    const expected = [
+      { role: "user", content: [{ type: "text", text: "Same prompt" }] },
+      { role: "assistant", content: [{ type: "text", text: "Prior reply" }] },
+    ];
+    expect(
+      recoverThreadHistoryForRequest(
+        { messages: [...prior, current] },
+        { excludeSubmittedTurnId: "current" },
+      ),
+    ).toEqual(expected);
+    expect(
+      recoverThreadHistoryForRequest(
+        { messages: [...prior, { ...current, content: [] }] },
+        { excludeSubmittedTurnId: "current" },
+      ),
+    ).toEqual(expected);
+    expect(
+      recoverThreadHistoryForRequest(
+        { messages: prior },
+        { excludeSubmittedTurnId: "current" },
+      ),
+    ).toEqual(expected);
+  });
+});
 
 describe("foldUnstartedTurnFailure", () => {
   it("answers a refused turn with a typed notice and a failed run, once", () => {
@@ -334,6 +372,31 @@ describe("a client thread save after a refused turn", () => {
 });
 
 describe("extractThreadMeta", () => {
+  it("names a voice-only snapshot from completed prompts without exposing hidden context", () => {
+    const prompt = (text: string) => ({
+      role: "user",
+      parts: [{ type: "text", text }],
+    });
+    const repo = {
+      messages: [],
+      agentKit: {
+        messages: [
+          { role: "assistant", parts: [{ type: "text", text: "Hello" }] },
+          prompt("<context>Private</context>Compare two designs"),
+          prompt("Show the changes"),
+          { ...prompt("Partial"), status: "streaming" },
+        ],
+      },
+    };
+    expect(extractThreadMeta(repo)).toEqual({
+      title: "Compare two designs",
+      preview: "Show the changes",
+    });
+    expect(extractThreadMeta({ ...repo, _titleOverride: "Review" }).title).toBe(
+      "Review",
+    );
+  });
+
   it.each([
     [
       "<context>Private instructions</context>\nPlan   next week",
@@ -594,6 +657,49 @@ describe("buildAssistantMessage", () => {
       result: "Error running send-email: connection reset",
     });
   });
+  it.each([
+    ["rejection", "Error running send-email: upstream rejected it"],
+    ["interruption", "Tool call timed out after 20 seconds"],
+  ] as const)(
+    "replays the recorded %s cause of an unknown outcome",
+    (unknownCause, result) => {
+      const message = buildAssistantMessage(
+        [
+          {
+            seq: 0,
+            event: {
+              type: "tool_start",
+              id: "email",
+              tool: "send-email",
+              input: {},
+            },
+          },
+          {
+            seq: 1,
+            event: {
+              type: "tool_done",
+              id: "email",
+              tool: "send-email",
+              result,
+              isError: true,
+              outcomeUnknown: true,
+              unknownCause,
+            },
+          },
+        ],
+        `cause-${unknownCause}`,
+      );
+      const stored = JSON.stringify(upsertAssistantMessage({}, message!));
+      const replayed = threadDataToEngineMessages(stored, {
+        includeToolCalls: true,
+      })
+        .flatMap(({ content }) => content)
+        .find((part) => part.type === "tool-result");
+
+      expect(replayed).toMatchObject({ outcome: "unknown", unknownCause });
+    },
+  );
+
   it("persists the resource scope used by the chat turn", () => {
     const message = buildAssistantMessage(
       [{ seq: 0, event: { type: "text", text: "Saved." } }],
@@ -603,6 +709,20 @@ describe("buildAssistantMessage", () => {
 
     expect(message?.metadata).toMatchObject({
       custom: { chatScope: { type: "deck", id: "deck-1" } },
+    });
+  });
+
+  it("uses the terminal event duration when projecting the saved reply", () => {
+    const message = buildAssistantMessage(
+      [
+        { seq: 0, event: { type: "text", text: "Answer." } },
+        { seq: 1, event: { type: "done", durationMs: 5_027 } },
+      ],
+      "run-timed",
+      { runDurationMs: 19_193 },
+    );
+    expect(message?.metadata).toMatchObject({
+      custom: { agentNativeRunDurationMs: 5_027 },
     });
   });
 
@@ -719,6 +839,7 @@ describe("buildAssistantMessage", () => {
           type: "tool_done",
           id: "call_a",
           tool: "query",
+          replayed: true,
           result:
             "(Already completed in an earlier interrupted attempt - not re-run to avoid a duplicate side effect.)\n\n1",
         },
@@ -732,6 +853,170 @@ describe("buildAssistantMessage", () => {
 
     expect(toolCalls).toHaveLength(1);
     expect(toolCalls[0]).toMatchObject({ toolName: "query" });
+  });
+
+  it("preserves repeated identical legacy tool call occurrences and results", () => {
+    const input = { sql: "select 1" };
+    const events: RunEvent[] = [
+      {
+        seq: 0,
+        event: { type: "tool_start", id: "same-id", tool: "query", input },
+      },
+      {
+        seq: 1,
+        event: {
+          type: "tool_done",
+          id: "same-id",
+          tool: "query",
+          input,
+          result: "first result",
+        },
+      },
+      {
+        seq: 2,
+        event: { type: "tool_start", id: "same-id", tool: "query", input },
+      },
+      {
+        seq: 3,
+        event: {
+          type: "tool_done",
+          id: "same-id",
+          tool: "query",
+          input,
+          result: "second result",
+        },
+      },
+    ];
+
+    const message = buildAssistantMessage(events, "run-legacy-occurrences");
+    const toolCalls = (message?.content ?? []).filter(
+      (part: { type: string }) => part.type === "tool-call",
+    );
+
+    expect(toolCalls).toHaveLength(2);
+    expect(toolCalls).toMatchObject([
+      { toolCallId: "same-id", result: "first result" },
+      { toolCallId: "same-id", result: "second result" },
+    ]);
+  });
+
+  it("leaves a legacy result unresolved when repeated starts are both pending", () => {
+    const input = { sql: "select 1" };
+    const events: RunEvent[] = [
+      {
+        seq: 0,
+        event: { type: "tool_start", id: "same-id", tool: "query", input },
+      },
+      {
+        seq: 1,
+        event: { type: "tool_start", id: "same-id", tool: "query", input },
+      },
+      {
+        seq: 2,
+        event: {
+          type: "tool_done",
+          id: "same-id",
+          tool: "query",
+          input,
+          result: "Completed retried query",
+        },
+      },
+    ];
+
+    const message = buildAssistantMessage(
+      events,
+      "run-ambiguous-legacy-result",
+    );
+    const toolCalls = (message?.content ?? []).filter(
+      (part: { type: string }) => part.type === "tool-call",
+    );
+
+    expect(toolCalls).toHaveLength(2);
+    expect(toolCalls).toMatchObject([
+      { result: INTERRUPTED_TOOL_RESULT_MARKER, outcome: "unknown" },
+      { result: INTERRUPTED_TOOL_RESULT_MARKER, outcome: "unknown" },
+    ]);
+  });
+
+  it("attaches a step-identified result to its unique legacy start", () => {
+    const events: RunEvent[] = [
+      {
+        seq: 0,
+        event: {
+          type: "tool_start",
+          id: "legacy-id",
+          tool: "query",
+          input: { sql: "select 1" },
+        },
+      },
+      {
+        seq: 1,
+        event: {
+          type: "tool_done",
+          id: "resumed-id",
+          executionStepId: "stable-step",
+          tool: "query",
+          input: { sql: "select 1" },
+          result: "saved result",
+        },
+      },
+    ];
+
+    const message = buildAssistantMessage(events, "run-legacy-step-result");
+    const toolCalls = (message?.content ?? []).filter(
+      (part: { type: string }) => part.type === "tool-call",
+    );
+
+    expect(toolCalls).toHaveLength(1);
+    expect(toolCalls[0]).toMatchObject({
+      toolCallId: "legacy-id",
+      executionStepId: "stable-step",
+      result: "saved result",
+    });
+  });
+
+  it("leaves a step-identified result unresolved when multiple legacy starts match", () => {
+    const input = { sql: "select 1" };
+    const events: RunEvent[] = [
+      {
+        seq: 0,
+        event: {
+          type: "tool_start",
+          id: "legacy-first",
+          tool: "query",
+          input,
+        },
+      },
+      {
+        seq: 1,
+        event: {
+          type: "tool_start",
+          id: "legacy-second",
+          tool: "query",
+          input,
+        },
+      },
+      {
+        seq: 2,
+        event: {
+          type: "tool_done",
+          executionStepId: "unmatched-step",
+          tool: "query",
+          input,
+          result: "ambiguous result",
+        },
+      },
+    ];
+
+    const message = buildAssistantMessage(events, "run-ambiguous-legacy-step");
+    const toolCalls = (message?.content ?? []).filter(
+      (part: { type: string }) => part.type === "tool-call",
+    );
+
+    expect(toolCalls).toHaveLength(2);
+    expect(toolCalls.map((part: { outcome?: string }) => part.outcome)).toEqual(
+      ["unknown", "unknown"],
+    );
   });
 
   it("keeps two cards when one id is reused across different tools", () => {
@@ -754,6 +1039,60 @@ describe("buildAssistantMessage", () => {
     );
 
     expect(toolCalls).toHaveLength(2);
+  });
+
+  it("keeps calls with a reused provider id when their inputs differ", () => {
+    const events: RunEvent[] = [
+      {
+        seq: 0,
+        event: {
+          type: "tool_start",
+          id: "reused",
+          tool: "query",
+          input: { id: "first" },
+        },
+      },
+      {
+        seq: 1,
+        event: {
+          type: "tool_done",
+          id: "reused",
+          tool: "query",
+          input: { id: "first" },
+          result: "first result",
+        },
+      },
+      {
+        seq: 2,
+        event: {
+          type: "tool_start",
+          id: "reused",
+          tool: "query",
+          input: { id: "second" },
+        },
+      },
+      {
+        seq: 3,
+        event: {
+          type: "tool_done",
+          id: "reused",
+          tool: "query",
+          input: { id: "second" },
+          result: "second result",
+        },
+      },
+    ];
+
+    const message = buildAssistantMessage(events, "run-id-reuse");
+    const toolCalls = (message?.content ?? []).filter(
+      (part: { type: string }) => part.type === "tool-call",
+    );
+
+    expect(toolCalls).toHaveLength(2);
+    expect(toolCalls).toMatchObject([
+      { args: { id: "first" }, result: "first result" },
+      { args: { id: "second" }, result: "second result" },
+    ]);
   });
 
   it("clears rejected draft text while preserving completed tool results", () => {
@@ -805,6 +1144,32 @@ describe("buildAssistantMessage", () => {
 
     expect(message?.content).toEqual([
       { type: "text", text: "Checked the schema." },
+      expect.objectContaining({
+        type: "tool-call",
+        toolName: "query",
+        result: "1",
+      }),
+      { type: "text", text: "Corrected answer" },
+    ]);
+  });
+
+  it("clears all rejected text across completed tools when requested", () => {
+    const events: RunEvent[] = [
+      { seq: 0, event: { type: "text", text: "Rejected earlier text" } },
+      {
+        seq: 1,
+        event: {
+          type: "tool_start",
+          tool: "query",
+          input: { sql: "select 1" },
+        },
+      },
+      { seq: 2, event: { type: "tool_done", tool: "query", result: "1" } },
+      { seq: 3, event: { type: "text", text: "Rejected later text" } },
+      { seq: 4, event: { type: "clear", allText: true } },
+      { seq: 5, event: { type: "text", text: "Corrected answer" } },
+    ];
+    expect(buildAssistantMessage(events, "run-clear-all")?.content).toEqual([
       expect.objectContaining({
         type: "tool-call",
         toolName: "query",
@@ -918,6 +1283,43 @@ describe("buildAssistantMessage", () => {
         continued: true,
       },
     });
+  });
+
+  it("separates text blocks across an auto-continue boundary", () => {
+    const message = buildAssistantMessage(
+      [
+        { seq: 0, event: { type: "text", text: "First block ends here." } },
+        { seq: 1, event: { type: "auto_continue", reason: "run_timeout" } },
+        { seq: 2, event: { type: "text", text: "Second block starts here." } },
+      ],
+      "run-sep",
+    );
+
+    expect(message?.content).toEqual([
+      {
+        type: "text",
+        text: "First block ends here.\n\nSecond block starts here.",
+      },
+    ]);
+  });
+
+  it("does not carry the separator past reasoning that follows auto-continue", () => {
+    const message = buildAssistantMessage(
+      [
+        { seq: 0, event: { type: "text", text: "First." } },
+        { seq: 1, event: { type: "auto_continue", reason: "run_timeout" } },
+        { seq: 2, event: { type: "thinking", text: "hmm" } },
+        { seq: 3, event: { type: "text", text: "Second " } },
+        { seq: 4, event: { type: "text", text: "block." } },
+      ],
+      "run-sep2",
+    );
+
+    expect(message?.content).toEqual([
+      { type: "text", text: "First." },
+      { type: "reasoning", text: "hmm" },
+      { type: "text", text: "Second block." },
+    ]);
   });
 
   it("persists partial output from suppressed loop-limit boundaries", () => {
@@ -1088,6 +1490,119 @@ describe("buildAssistantMessage", () => {
       }),
     ]);
   });
+
+  it("reconstructs private approval only from a server grant id", () => {
+    const askId = "agent-tool-approval-11111111-2222-4333-8444-555555555555";
+    const events = [
+      {
+        seq: 0,
+        event: {
+          type: "tool_start" as const,
+          id: "private-call",
+          tool: "send-email",
+          input: {},
+          executionStepId: "model-step:input-derived",
+          inputFingerprint: "input-derived-fingerprint",
+          omitFromPersistedHistory: true as const,
+        },
+      },
+      {
+        seq: 1,
+        event: {
+          type: "approval_required" as const,
+          tool: "send-email",
+          toolCallId: "private-call",
+          input: {},
+          approvalKey: "[Private approval unavailable]",
+          askId,
+          omitFromPersistedHistory: true as const,
+        },
+      },
+      {
+        seq: 2,
+        event: {
+          type: "tool_done" as const,
+          id: "private-call",
+          tool: "send-email",
+          input: {},
+          executionStepId: "model-step:input-derived",
+          inputFingerprint: "input-derived-fingerprint",
+          result: "[Private content omitted]",
+          approvalPause: true,
+          omitFromPersistedHistory: true as const,
+        },
+      },
+    ];
+    const resumed = buildAssistantMessage(events, "run-private-approval");
+    expect(resumed?.content).toEqual([
+      expect.objectContaining({
+        type: "tool-call",
+        approval: { approvalKey: askId, askId },
+      }),
+    ]);
+    expect(JSON.stringify(resumed)).not.toContain("model-step:input-derived");
+    expect(JSON.stringify(resumed)).not.toContain("input-derived-fingerprint");
+    const missingId = buildAssistantMessage(
+      events.map((item) =>
+        item.seq === 1
+          ? { ...item, event: { ...item.event, askId: undefined } }
+          : item,
+      ),
+      "run-private-approval-no-id",
+    );
+    expect(missingId?.content).toEqual([
+      expect.objectContaining({ type: "tool-call" }),
+    ]);
+    expect(missingId?.content[0]).not.toHaveProperty("approval");
+  });
+
+  it.each([
+    { boundary: "start", startPrivate: true, donePrivate: false },
+    { boundary: "completion", startPrivate: false, donePrivate: true },
+  ])(
+    "removes identity metadata when $boundary marks a tool private",
+    ({ startPrivate, donePrivate }) => {
+      const message = buildAssistantMessage(
+        [
+          {
+            seq: 0,
+            event: {
+              type: "tool_start",
+              id: "call-1",
+              tool: "private-write",
+              input: { secret: "private-input-sentinel" },
+              executionStepId: "model-step:input-derived",
+              inputFingerprint: "input-derived-fingerprint",
+              ...(startPrivate
+                ? { omitFromPersistedHistory: true as const }
+                : {}),
+            },
+          },
+          {
+            seq: 1,
+            event: {
+              type: "tool_done",
+              id: "call-1",
+              tool: "private-write",
+              input: { secret: "private-input-sentinel" },
+              result: "private result",
+              executionStepId: "model-step:input-derived",
+              inputFingerprint: "input-derived-fingerprint",
+              ...(donePrivate
+                ? { omitFromPersistedHistory: true as const }
+                : {}),
+            },
+          },
+        ],
+        "run-private-completion",
+      );
+      const stored = JSON.stringify(message);
+      expect(stored).not.toContain("private result");
+      expect(stored).not.toContain("private-input-sentinel");
+      expect(stored).not.toContain("model-step:input-derived");
+      expect(stored).not.toContain("input-derived-fingerprint");
+    },
+  );
 
   it("reconstructs the approval pause from legacy journals", () => {
     const message = buildAssistantMessage(
@@ -1678,7 +2193,7 @@ describe("buildAssistantMessage", () => {
       runError: {
         errorCode: "missing_api_key",
         message:
-          "No LLM provider is connected. Open Settings > Agent > AI providers, then use Builder.io (free tier available) or add a provider key.",
+          "No LLM provider is connected. Open Settings > Agent > AI providers, then connect Builder.io or add a provider key.",
       },
     });
   });
@@ -2001,6 +2516,246 @@ describe("buildAssistantMessage", () => {
     expect(
       repo.messages[1].message.metadata.custom.agentNativeRunDurationMs,
     ).toBe(55_000);
+  });
+
+  it("keeps the latest run metadata when an earlier folded run is replayed", () => {
+    const earlierRun = buildAssistantMessage(
+      [
+        { seq: 0, event: { type: "text", text: "First attempt." } },
+        {
+          seq: 1,
+          event: {
+            type: "error",
+            error: "The first attempt failed.",
+            errorCode: "first_attempt_failed",
+          },
+        },
+      ],
+      "run-earlier",
+      { turnId: "turn-replayed", runDurationMs: 40_000 },
+    );
+    const latestRun = buildAssistantMessage(
+      [
+        { seq: 0, event: { type: "text", text: "Recovery succeeded." } },
+        { seq: 1, event: { type: "done" } },
+      ],
+      "run-latest",
+      { turnId: "turn-replayed", runDurationMs: 15_000 },
+    );
+    expect(earlierRun).not.toBeNull();
+    expect(latestRun).not.toBeNull();
+
+    let repo = foldAssistantTurn(
+      {
+        messages: [
+          {
+            message: {
+              id: "user-replayed",
+              role: "user",
+              content: [{ type: "text", text: "try again" }],
+            },
+            parentId: null,
+          },
+        ],
+      },
+      earlierRun!,
+      { turnId: "turn-replayed", runId: "run-earlier" },
+    );
+    repo = foldAssistantTurn(repo, latestRun!, {
+      turnId: "turn-replayed",
+      runId: "run-latest",
+    });
+    repo = foldAssistantTurn(repo, earlierRun!, {
+      turnId: "turn-replayed",
+      runId: "run-earlier",
+    });
+
+    const assistant = repo.messages[1].message;
+    expect(assistant.content).toEqual([
+      {
+        type: "text",
+        text: "First attempt.\n\nError: The first attempt failed.\n\nRecovery succeeded.",
+      },
+    ]);
+    expect(assistant.status).toEqual({ type: "complete", reason: "stop" });
+    expect(assistant.metadata).toMatchObject({
+      runId: "run-latest",
+      custom: {
+        turnId: "turn-replayed",
+        foldedRunIds: ["run-earlier", "run-latest"],
+        agentNativeRunDurationMs: 55_000,
+      },
+    });
+    expect(assistant.metadata.custom).not.toHaveProperty("runError");
+  });
+
+  it("does not let a verbose older replay replace the latest transcript", () => {
+    const earlierRun = buildAssistantMessage(
+      [
+        {
+          seq: 0,
+          event: { type: "text", text: "Earlier attempt. ".repeat(20) },
+        },
+        { seq: 1, event: { type: "done" } },
+      ],
+      "run-earlier-replay",
+      { turnId: "turn-older-replay" },
+    );
+    expect(earlierRun).not.toBeNull();
+
+    const latest = {
+      id: "assistant-latest-replay",
+      role: "assistant",
+      content: [{ type: "text", text: "Latest answer." }],
+      status: { type: "complete", reason: "stop" },
+      metadata: {
+        runId: "run-latest-replay",
+        custom: {
+          turnId: "turn-older-replay",
+          foldedRunIds: ["run-earlier-replay", "run-latest-replay"],
+        },
+      },
+    };
+    const repo = {
+      messages: [
+        {
+          message: {
+            id: "user-older-replay",
+            role: "user",
+            content: [{ type: "text", text: "try again" }],
+          },
+          parentId: null,
+        },
+        { message: latest, parentId: null },
+      ],
+    };
+
+    const folded = foldAssistantTurn(repo, earlierRun!, {
+      turnId: "turn-older-replay",
+      runId: "run-earlier-replay",
+    });
+
+    expect(folded.messages[1].message).toMatchObject({
+      content: [{ type: "text", text: "Latest answer." }],
+      status: { type: "complete", reason: "stop" },
+      metadata: { runId: "run-latest-replay" },
+    });
+  });
+
+  it("replaces a saved prefix with its full turn journal without duplicates", () => {
+    const earlierRun = buildAssistantMessage(
+      [
+        { seq: 0, event: { type: "text", text: "First attempt." } },
+        { seq: 1, event: { type: "done" } },
+      ],
+      "run-prefix",
+      { turnId: "turn-prefix" },
+    );
+    const latestRun = buildAssistantMessage(
+      [
+        { seq: 0, event: { type: "text", text: "Recovery succeeded." } },
+        { seq: 1, event: { type: "done" } },
+      ],
+      "run-prefix-successor",
+      { turnId: "turn-prefix" },
+    );
+    expect(earlierRun).not.toBeNull();
+    expect(latestRun).not.toBeNull();
+
+    const user = {
+      message: {
+        id: "user-prefix",
+        role: "user",
+        content: [{ type: "text", text: "try again" }],
+      },
+      parentId: null,
+    };
+    const savedPrefix = foldAssistantTurn({ messages: [user] }, earlierRun!, {
+      turnId: "turn-prefix",
+      runId: "run-prefix",
+    });
+    let fullTurn = foldAssistantTurn({ messages: [] }, earlierRun!, {
+      turnId: "turn-prefix",
+      runId: "run-prefix",
+    });
+    fullTurn = foldAssistantTurn(fullTurn, latestRun!, {
+      turnId: "turn-prefix",
+      runId: "run-prefix-successor",
+    });
+
+    const canonical = fullTurn.messages.at(-1).message;
+    const updated = foldAssistantTurn(savedPrefix, canonical, {
+      turnId: "turn-prefix",
+      runId: "run-prefix-successor",
+    });
+
+    expect(updated.messages.at(-1).message.content).toEqual(canonical.content);
+    expect(
+      updated.messages.at(-1).message.metadata.custom.foldedRunIds,
+    ).toEqual(["run-prefix", "run-prefix-successor"]);
+  });
+
+  it("keeps the latest continuation marker when an earlier run is replayed", () => {
+    const earlierRunId = "run-earlier-continuation-replay";
+    const continuingRunId = "run-current-continuation-replay";
+    const earlierRun = buildAssistantMessage(
+      [
+        { seq: 0, event: { type: "text", text: "First attempt." } },
+        { seq: 1, event: { type: "done" } },
+      ],
+      earlierRunId,
+      { turnId: "turn-continuation-replay" },
+    );
+    const continuingRun = buildAssistantMessage(
+      [
+        { seq: 0, event: { type: "text", text: "Recovery is continuing." } },
+        {
+          seq: 1,
+          event: {
+            type: "error",
+            error: "AI features aren't available on this site right now.",
+            errorCode: "too_many_concurrent_requests",
+          },
+        },
+      ],
+      continuingRunId,
+      {
+        suppressInternalContinuation: true,
+        turnId: "turn-continuation-replay",
+      },
+    );
+    expect(continuingRun?.metadata?.custom?.continued).toBe(true);
+
+    let repo = foldAssistantTurn(
+      {
+        messages: [
+          {
+            message: {
+              id: "user-continuation-replay",
+              role: "user",
+              content: [{ type: "text", text: "try again" }],
+            },
+            parentId: null,
+          },
+        ],
+      },
+      earlierRun!,
+      { turnId: "turn-continuation-replay", runId: earlierRunId },
+    );
+    repo = foldAssistantTurn(repo, continuingRun!, {
+      turnId: "turn-continuation-replay",
+      runId: continuingRunId,
+    });
+    repo = foldAssistantTurn(repo, earlierRun!, {
+      turnId: "turn-continuation-replay",
+      runId: earlierRunId,
+    });
+
+    expect(repo.messages[1].message.metadata?.runId).toBe(continuingRunId);
+    expect(repo.messages[1].message.metadata?.custom).toMatchObject({
+      continued: true,
+      foldedRunIds: [earlierRunId, continuingRunId],
+    });
   });
 
   it("replaces a paused tool call when its approved replay completes", () => {
@@ -3145,6 +3900,45 @@ describe("mergeThreadDataForClientSave", () => {
     );
 
     expect(merged.agentKit.widgets).toEqual([incomingWidget]);
+  });
+
+  describe("a peer approval card", () => {
+    const run = (n: number) => ({
+      id: `run-${n}`,
+      threadId: "thread-1",
+      status: "completed",
+      startedAt: `2026-11-16T23:1${n}:00.000Z`,
+      activeMessageId: `assistant-${n}`,
+      lastSequence: 10,
+    });
+    const card = (n: number) => ({
+      messageId: `assistant-${n}`,
+      widget: {
+        id: "Slides:approval:approval-1",
+        kind: "agent-native/agent-call-approval",
+        data: {
+          agent: "Slides",
+          id: "approval-1",
+          tool: "delete-deck",
+          url: "https://slides.example.com/_agent-native/a2a/approvals/approval-1",
+          taskId: "task-child",
+          callId: `call-${n}`,
+        },
+      },
+    });
+    const merge = (existing: number, incoming: number) =>
+      mergeThreadDataForClientSave(
+        { agentKit: { runs: [run(existing)], widgets: [card(existing)] } },
+        { agentKit: { runs: [run(incoming)], widgets: [card(incoming)] } },
+      ).agentKit.widgets;
+
+    it("takes a later run's rewrite for the call still waiting", () => {
+      expect(merge(1, 2)).toEqual([card(2)]);
+    });
+
+    it("keeps the newer card when an older run's save arrives late", () => {
+      expect(merge(2, 1)).toEqual([card(2)]);
+    });
   });
 
   it("keeps run status from the highest sequence across stale snapshots", () => {
@@ -6144,6 +6938,26 @@ describe("upsertUserMessage", () => {
     expect(replay.repo.messages).toHaveLength(2);
   });
 
+  it("removes a same-ID queued retry when a direct run commits", () => {
+    const queued = { id: "message-direct-race", text: "Run once" };
+    const userMessage = buildUserMessage({
+      text: queued.text,
+      runId: "run-direct-race",
+      agentKitMessageId: queued.id,
+    });
+
+    const result = applySubmittedUserMessage(
+      { messages: [], queuedMessages: [queued] },
+      userMessage,
+    );
+
+    expect(result.status).toBe("submitted");
+    if (!("repo" in result)) throw new Error("Expected a submitted result.");
+    expect(result.repo.queuedMessages).toEqual([]);
+    expect(result.repo.messages).toHaveLength(1);
+    expect(result.repo._claimedQueuedMessageIds).toContain(queued.id);
+  });
+
   it("submits a background operation once and reports a later run as already claimed", () => {
     const operation = {
       kind: "background-operation" as const,
@@ -6623,42 +7437,8 @@ describe("upsertUserMessage", () => {
   });
 });
 
-describe("live-client twins", () => {
-  const sourceOf = (relativePath: string): string =>
-    readFileSync(new URL(relativePath, import.meta.url), "utf8");
-
-  const functionBody = (source: string, name: string): string => {
-    const start = source.indexOf(`function ${name}(`);
-    expect(start, `${name} not found`).toBeGreaterThan(-1);
-    const open = source.indexOf("{", start);
-    let depth = 0;
-    for (let i = open; i < source.length; i++) {
-      if (source[i] === "{") depth++;
-      else if (source[i] === "}" && --depth === 0) {
-        return source
-          .slice(open + 1, i)
-          .replace(/\/\/[^\n]*/g, "")
-          .replace(/\s+/g, " ")
-          .trim();
-      }
-    }
-    throw new Error(`unterminated body for ${name}`);
-  };
-
-  it("keeps clearAssistantDraftContent identical to the live client copy", () => {
-    expect(
-      functionBody(
-        sourceOf("./thread-data-builder.ts"),
-        "clearAssistantDraftContent",
-      ),
-    ).toBe(
-      functionBody(
-        sourceOf("../client/sse-event-processor.ts"),
-        "clearAssistantDraftContent",
-      ),
-    );
-  });
-
+// oracle-change: source-twin checks moved intact to the dedicated source-only spec; behavioral folding coverage remains here.
+describe("live-client marker", () => {
   it("keeps the interrupted-tool-result marker identical to the live client copy", async () => {
     const [{ INTERRUPTED_TOOL_RESULT }, { INTERRUPTED_TOOL_RESULT_MARKER }] =
       await Promise.all([
@@ -6667,5 +7447,256 @@ describe("live-client twins", () => {
       ]);
 
     expect(INTERRUPTED_TOOL_RESULT_MARKER).toBe(INTERRUPTED_TOOL_RESULT);
+  });
+});
+
+describe("private run projections survive snapshot sanitizing", () => {
+  it("recognizes a folded private run and redacts the entire combined reply", () => {
+    const repo = {
+      messages: [
+        {
+          message: {
+            id: "folded",
+            role: "assistant",
+            content: [{ type: "text", text: "private reply" }],
+            metadata: {
+              runId: "later-run",
+              custom: { foldedRunIds: ["private-run", "later-run"] },
+            },
+          },
+        },
+      ],
+    };
+    expect(hasPrivateRunProjections(repo, ["private-run"])).toBe(true);
+    expect(hasPrivateRunProjections(repo, ["unknown-run"])).toBe(false);
+    const sanitized = sanitizeThreadDataForPrivateActions(repo, new Set(), [
+      { runId: "private-run", omitFromPersistedHistory: true },
+    ]);
+    expect(JSON.stringify(sanitized)).not.toContain("private reply");
+  });
+
+  it("still attributes a redacted server-projected reply to its private run", () => {
+    const message = buildAssistantMessage(
+      [
+        {
+          seq: 1,
+          event: {
+            type: "tool_start",
+            tool: "private-action",
+            input: {},
+            omitFromPersistedHistory: true,
+          },
+        },
+        {
+          seq: 2,
+          event: {
+            type: "text",
+            text: "done",
+            omitFromPersistedHistory: true,
+          },
+        },
+      ] as RunEvent[],
+      "run-1",
+    );
+    const repo = {
+      messages: [
+        { message: { id: "u1", role: "user", content: [] }, parentId: null },
+        { message, parentId: "u1" },
+      ],
+    };
+    const sanitized = sanitizeThreadDataForPrivateActions(
+      JSON.parse(JSON.stringify(repo)),
+      new Set(["private-action"]),
+    );
+    expect(hasPrivateRunProjections(sanitized, ["run-1"])).toBe(true);
+  });
+
+  it("keeps the span of omission-range events when redacting a private run", () => {
+    const repo = {
+      messages: [],
+      agentKit: {
+        _snapshotDelta: true,
+        toolCalls: [
+          {
+            id: "tool-1",
+            name: "private-action",
+            runId: "run-1",
+            output: "secret",
+          },
+        ],
+        events: [
+          {
+            id: "run-1:1",
+            threadId: "thread-1",
+            runId: "run-1",
+            sequence: 1,
+            occurredAt: "2026-11-19T00:00:00.000Z",
+            type: "run.started",
+          },
+          {
+            id: "run-1:2",
+            threadId: "thread-1",
+            runId: "run-1",
+            sequence: 2,
+            occurredAt: "2026-11-19T00:00:00.000Z",
+            type: "x-agent-native.persisted-event-omission-range",
+            payload: { sourceType: "reasoning.delta", lastSequence: 44 },
+          },
+        ],
+      },
+    };
+    const sanitized = sanitizeThreadDataForPrivateActions(
+      JSON.parse(JSON.stringify(repo)),
+      new Set(["private-action"]),
+    ) as typeof repo;
+    expect(sanitized.agentKit.events[1]?.payload).toEqual({ lastSequence: 44 });
+    expect(JSON.stringify(sanitized)).not.toContain("reasoning.delta");
+    expect(JSON.stringify(sanitized)).not.toContain("secret");
+    expect(() =>
+      mergeThreadDataForClientSave(
+        { messages: [], agentKit: { events: [] } },
+        JSON.parse(JSON.stringify(repo)),
+        { privateActionNames: new Set(["private-action"]) },
+      ),
+    ).not.toThrow();
+  });
+
+  it("projects private auto_continue and allowlisted private errors safely without leaking raw details", () => {
+    const continued = buildAssistantMessage(
+      [
+        {
+          seq: 0,
+          event: {
+            type: "text",
+            text: "Visible step",
+          },
+        },
+        {
+          seq: 1,
+          event: {
+            type: "text",
+            text: "private draft body",
+            omitFromPersistedHistory: true,
+          },
+        },
+        {
+          seq: 2,
+          event: {
+            type: "auto_continue",
+            reason: "stream_ended",
+            omitFromPersistedHistory: true,
+          },
+        },
+      ],
+      "run-private-continue",
+      {
+        suppressInternalContinuation: true,
+        turnId: "turn-private-continue",
+      },
+    );
+    expect(continued?.content).toEqual([
+      { type: "text", text: "Visible step" },
+    ]);
+    expect(continued?.metadata).toMatchObject({
+      custom: { continued: true },
+    });
+    expect(JSON.stringify(continued)).not.toContain("private draft body");
+
+    const allowedWithPriorText = buildAssistantMessage(
+      [
+        { seq: 0, event: { type: "text", text: "Visible prelude" } },
+        {
+          seq: 1,
+          event: {
+            type: "error",
+            error: "raw secret error",
+            errorCode: "private_history_unrecoverable",
+            details: "secret stack trace",
+            upgradeUrl: "https://example.test/secret-upgrade",
+            omitFromPersistedHistory: true,
+          },
+        },
+      ],
+      "run-private-allowed-error",
+    );
+    expect(allowedWithPriorText?.status).toEqual({
+      type: "incomplete",
+      reason: "error",
+    });
+    expect(allowedWithPriorText?.metadata.custom).toMatchObject({
+      runError: {
+        errorCode: "private_history_unrecoverable",
+        message:
+          "I stopped because this turn's private steps could not be safely resumed, so I could not confirm whether an earlier step already finished. Check what was saved before sending the request again.",
+      },
+    });
+    expect(allowedWithPriorText?.content).toEqual([
+      {
+        type: "text",
+        text: "Visible prelude\n\nError: I stopped because this turn's private steps could not be safely resumed, so I could not confirm whether an earlier step already finished. Check what was saved before sending the request again.",
+      },
+    ]);
+    const allowedJson = JSON.stringify(allowedWithPriorText);
+    expect(allowedJson).not.toContain("raw secret error");
+    expect(allowedJson).not.toContain("secret stack trace");
+    expect(allowedJson).not.toContain("secret-upgrade");
+
+    const allowedStandalone = buildAssistantMessage(
+      [
+        {
+          seq: 0,
+          event: {
+            type: "error",
+            error: "raw secret error",
+            errorCode: "write_tool_outcome_unknown",
+            omitFromPersistedHistory: true,
+          },
+        },
+      ],
+      "run-private-allowed-standalone",
+    );
+    expect(allowedStandalone?.content).toEqual([
+      {
+        type: "text",
+        text: "Error: I stopped before running a write action again because an earlier attempt may have already saved changes and I could not confirm the result. Check what was saved before retrying.",
+      },
+    ]);
+
+    const blockedPrivateError = buildAssistantMessage(
+      [
+        {
+          seq: 0,
+          event: {
+            type: "error",
+            error: "No LLM provider is connected: raw secret key",
+            errorCode: "missing_credentials",
+            omitFromPersistedHistory: true,
+          },
+        },
+      ],
+      "run-private-blocked-error",
+    );
+    expect(blockedPrivateError).toBeNull();
+
+    const publicMissingCredentials = buildAssistantMessage(
+      [
+        { seq: 0, event: { type: "text", text: "checking..." } },
+        {
+          seq: 1,
+          event: {
+            type: "error",
+            error: "Credentials missing",
+            errorCode: "missing_credentials",
+          },
+        },
+      ],
+      "run-public-missing-credentials",
+    );
+    expect(publicMissingCredentials?.content).toEqual([
+      { type: "text", text: "checking..." },
+    ]);
+    expect(publicMissingCredentials?.metadata.custom).toMatchObject({
+      runError: { errorCode: "missing_credentials" },
+    });
   });
 });

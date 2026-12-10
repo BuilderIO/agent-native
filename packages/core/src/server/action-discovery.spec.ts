@@ -2,8 +2,21 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
+import {
+  ActionError,
+  defineAction as definePortableAction,
+  fail as portableFail,
+  isActionError,
+} from "@agent-native/actions/contract";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { z } from "zod";
 
+import { workspaceRoot } from "../../vitest.workspace-root.js";
+import {
+  ActionContractError,
+  isActionContractError,
+  isActionDefinitionError,
+} from "../action.js";
 import {
   filterFrameworkToolGroups,
   resolveFrameworkTools,
@@ -12,6 +25,7 @@ import {
   ALWAYS_ON_CORE_ACTIONS,
   autoDiscoverActions,
   CORE_ACTION_GROUPS,
+  listDevActionFiles,
   loadActionsFromStaticRegistry,
   mergeCoreSharingActions,
 } from "./action-discovery.js";
@@ -25,7 +39,82 @@ afterEach(() => {
   }
 });
 
+const plainAction = (msg: string) =>
+  [
+    "export default {",
+    '  tool: { description: "x", parameters: { type: "object", properties: {} } },',
+    "  readOnly: true,",
+    `  run: async () => ({ message: "${msg}" }),`,
+    "};",
+  ].join("\n");
+
+describe("action discovery in subfolders", () => {
+  const makeDir = () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "agent-native-nested-"));
+    tmpDirs.push(dir);
+    const actionsDir = path.join(dir, "actions");
+    fs.mkdirSync(path.join(actionsDir, "billing"), { recursive: true });
+    fs.mkdirSync(path.join(actionsDir, "_shared"), { recursive: true });
+    return { dir, actionsDir };
+  };
+
+  it("registers subfolder actions under a hyphen-joined name", async () => {
+    const { dir, actionsDir } = makeDir();
+    fs.writeFileSync(path.join(actionsDir, "ping.ts"), plainAction("ping"));
+    fs.writeFileSync(
+      path.join(actionsDir, "billing", "create-invoice.ts"),
+      plainAction("invoice"),
+    );
+    fs.writeFileSync(
+      path.join(actionsDir, "_shared", "hidden.ts"),
+      plainAction("hidden"),
+    );
+    const registry = await autoDiscoverActions(actionsDir);
+    expect(Object.keys(registry)).toEqual(
+      expect.arrayContaining(["ping", "billing-create-invoice"]),
+    );
+    expect(registry["_shared-hidden"]).toBeUndefined();
+    expect(registry["hidden"]).toBeUndefined();
+    const files = await listDevActionFiles(dir);
+    expect(files.map((f) => path.relative(actionsDir, f)).sort()).toEqual([
+      path.join("billing", "create-invoice.ts"),
+      "ping.ts",
+    ]);
+  });
+
+  it("fails boot when two files resolve to the same action name", async () => {
+    const { actionsDir } = makeDir();
+    fs.writeFileSync(
+      path.join(actionsDir, "billing-create-invoice.ts"),
+      plainAction("flat"),
+    );
+    fs.writeFileSync(
+      path.join(actionsDir, "billing", "create-invoice.ts"),
+      plainAction("nested"),
+    );
+    await expect(autoDiscoverActions(actionsDir)).rejects.toSatisfy(
+      (err: unknown) =>
+        isActionDefinitionError(err) &&
+        String((err as Error).message).includes("billing-create-invoice"),
+    );
+  });
+});
+
 describe("action discovery", () => {
+  it("excludes the Design test fixture from dev action discovery", async () => {
+    const files = await listDevActionFiles(
+      path.join(workspaceRoot, "templates/design"),
+    );
+    expect(
+      files.some((file) => path.basename(file) === "generate-design.ts"),
+    ).toBe(true);
+    expect(
+      files.some((file) =>
+        path.basename(file).includes("generate-design.test-fixtures"),
+      ),
+    ).toBe(false);
+  });
+
   it(
     "loads TypeScript action files from plain source directories",
     async () => {
@@ -52,6 +141,166 @@ describe("action discovery", () => {
       await expect(registry.hello.run({})).resolves.toEqual({
         message: "Hello from TS",
       });
+    },
+    CORE_ACTION_DISCOVERY_TIMEOUT_MS,
+  );
+
+  it(
+    "fails discovery on malformed searchHints but still skips a module that cannot import",
+    async () => {
+      const actionsDir = fs.mkdtempSync(
+        path.join(os.tmpdir(), "agent-native-actions-"),
+      );
+      tmpDirs.push(actionsDir);
+      fs.writeFileSync(
+        path.join(actionsDir, "cli-script.ts"),
+        'throw new Error("CLI scripts run at import");\n',
+      );
+      fs.writeFileSync(
+        path.join(actionsDir, "manage-rules.ts"),
+        [
+          "export default {",
+          '  tool: { description: "Rules", parameters: { type: "object", properties: {} } },',
+          '  searchHints: ["inbox rule", 7],',
+          "  run: async () => ({}),",
+          "};",
+          "",
+        ].join("\n"),
+      );
+
+      await expect(autoDiscoverActions(actionsDir)).rejects.toSatisfy(
+        (error) =>
+          isActionDefinitionError(error) &&
+          error.actionName === "manage-rules" &&
+          /Action "manage-rules": searchHints/.test(error.message),
+      );
+
+      fs.rmSync(path.join(actionsDir, "manage-rules.ts"));
+      const registry = await autoDiscoverActions(actionsDir);
+      expect(registry).not.toHaveProperty("cli-script");
+      expect(registry).not.toHaveProperty("manage-rules");
+    },
+    CORE_ACTION_DISCOVERY_TIMEOUT_MS,
+  );
+
+  it(
+    "fails merging core actions when one defines itself wrongly",
+    async () => {
+      vi.resetModules();
+      vi.doMock("../sharing/actions/share-resource.js", () => ({
+        get default() {
+          throw Object.assign(new TypeError("searchHints must be valid."), {
+            name: "ActionDefinitionError",
+            actionDefinitionError: true,
+          });
+        },
+      }));
+      try {
+        const discovery = await import("./action-discovery.js");
+        await expect(discovery.mergeCoreSharingActions({})).rejects.toSatisfy(
+          (error) =>
+            isActionDefinitionError(error) &&
+            error.actionName === "share-resource",
+        );
+      } finally {
+        vi.doUnmock("../sharing/actions/share-resource.js");
+        vi.resetModules();
+      }
+    },
+    CORE_ACTION_DISCOVERY_TIMEOUT_MS,
+  );
+
+  it(
+    "fails discovery on a bad definition in workspace-core or the core actions",
+    async () => {
+      const appActions = fs.mkdtempSync(
+        path.join(os.tmpdir(), "agent-native-actions-"),
+      );
+      const workspaceActions = fs.mkdtempSync(
+        path.join(os.tmpdir(), "agent-native-workspace-actions-"),
+      );
+      tmpDirs.push(appActions, workspaceActions);
+      fs.writeFileSync(
+        path.join(workspaceActions, "shared-rules.ts"),
+        [
+          "export default {",
+          '  tool: { description: "Rules", parameters: { type: "object", properties: {} } },',
+          '  searchHints: "inbox rule",',
+          "  run: async () => ({}),",
+          "};",
+          "",
+        ].join("\n"),
+      );
+      const rejectsNamed = async (actionName: string) => {
+        const discovery = await import("./action-discovery.js");
+        await expect(
+          discovery.autoDiscoverActions(appActions),
+        ).rejects.toSatisfy(
+          (error) =>
+            isActionDefinitionError(error) && error.actionName === actionName,
+        );
+      };
+
+      try {
+        vi.resetModules();
+        vi.doMock("../deploy/workspace-core.js", () => ({
+          getWorkspaceCoreExports: async () => ({
+            actionsDir: workspaceActions,
+          }),
+        }));
+        await rejectsNamed("shared-rules");
+
+        vi.doUnmock("../deploy/workspace-core.js");
+        vi.resetModules();
+        vi.doMock("../sharing/actions/share-resource.js", () => ({
+          get default() {
+            throw Object.assign(new TypeError("searchHints must be valid."), {
+              name: "ActionDefinitionError",
+              actionDefinitionError: true,
+            });
+          },
+        }));
+        await rejectsNamed("share-resource");
+      } finally {
+        vi.doUnmock("../deploy/workspace-core.js");
+        vi.doUnmock("../sharing/actions/share-resource.js");
+        vi.resetModules();
+      }
+    },
+    CORE_ACTION_DISCOVERY_TIMEOUT_MS,
+  );
+
+  it(
+    "fails on malformed searchHints in the generated registry a bundle falls back to",
+    async () => {
+      const root = fs.mkdtempSync(
+        path.join(os.tmpdir(), "agent-native-bundle-"),
+      );
+      tmpDirs.push(root);
+      fs.mkdirSync(path.join(root, "actions"));
+      fs.mkdirSync(path.join(root, ".generated"));
+      const writeRegistry = (searchHints: string) =>
+        fs.writeFileSync(
+          path.join(root, ".generated", `actions-registry.js`),
+          [
+            "export default {",
+            '  "manage-rules": { default: {',
+            '    tool: { description: "Rules", parameters: { type: "object", properties: {} } },',
+            `    searchHints: ${searchHints},`,
+            "    run: async () => ({}),",
+            "  } },",
+            "};",
+            "",
+          ].join("\n"),
+        );
+
+      writeRegistry('["inbox rule", 7]');
+      await expect(
+        autoDiscoverActions(path.join(root, "actions")),
+      ).rejects.toSatisfy(
+        (error) =>
+          isActionDefinitionError(error) && error.actionName === "manage-rules",
+      );
     },
     CORE_ACTION_DISCOVERY_TIMEOUT_MS,
   );
@@ -127,6 +376,22 @@ describe("action discovery", () => {
         expect(disabled[name]).toBeUndefined();
         expect(registry[name]).toBeDefined();
       }
+    },
+    CORE_ACTION_DISCOVERY_TIMEOUT_MS,
+  );
+
+  it(
+    "keeps the visibility action's approval question when an app mounts the core sharing actions",
+    async () => {
+      const registry = loadActionsFromStaticRegistry({});
+      await mergeCoreSharingActions(registry);
+      const { default: setResourceVisibility } =
+        await import("../sharing/actions/set-resource-visibility.js");
+
+      expect(setResourceVisibility.approvalLabel).toBeTypeOf("function");
+      expect(registry["set-resource-visibility"]?.approvalLabel).toBe(
+        setResourceVisibility.approvalLabel,
+      );
     },
     CORE_ACTION_DISCOVERY_TIMEOUT_MS,
   );
@@ -327,6 +592,25 @@ describe("action discovery", () => {
     expect(registry["ui-sync"].agentTool).toBe(false);
   });
 
+  it.each([false, true])(
+    "preserves persistInChatHistory:%s from static entries",
+    (persistInChatHistory) => {
+      const registry = loadActionsFromStaticRegistry({
+        "read-sensitive-record": {
+          default: {
+            tool: { description: "Read a synthetic record", parameters: {} },
+            persistInChatHistory,
+            run: async () => ({ ok: true }),
+          },
+        },
+      });
+
+      expect(registry["read-sensitive-record"].persistInChatHistory).toBe(
+        persistInChatHistory,
+      );
+    },
+  );
+
   it("preserves requiresAuth:false from static defineAction entries", () => {
     const registry = loadActionsFromStaticRegistry({
       "public-metadata": {
@@ -430,6 +714,21 @@ describe("action discovery", () => {
     });
 
     expect(registry["send-email"].allowPersistentApproval).toBe(false);
+  });
+
+  it("preserves the zone an approval summary gives zoneless times", () => {
+    const registry = loadActionsFromStaticRegistry({
+      "create-event": {
+        default: {
+          tool: { description: "Create an event", parameters: {} },
+          needsApproval: true,
+          zonelessTimes: "calendar",
+          run: async () => ({ ok: true }),
+        },
+      },
+    });
+
+    expect(registry["create-event"].zonelessTimes).toBe("calendar");
   });
 
   it("threads the http config through named and default static entries", () => {
@@ -568,6 +867,49 @@ describe("action discovery", () => {
     CORE_ACTION_DISCOVERY_TIMEOUT_MS,
   );
 
+  it(
+    "keeps persistInBrowser:false on merged core actions that read private data",
+    async () => {
+      // action-routes.ts reads the flag from the registry entry; without it
+      // these reads are let into the browser's persisted query cache.
+      const registry: Record<string, any> = {};
+      await mergeCoreSharingActions(registry);
+
+      for (const name of [
+        "list-api-keys",
+        "get-email-log-body",
+        "get-infrastructure-status",
+        "list-chatgpt-subscription-accounts",
+        "list-workspace-user-groups",
+        "list-workspace-connection-scopes",
+      ]) {
+        expect(registry[name], `${name} should be merged`).toBeDefined();
+        expect(registry[name].persistInBrowser, name).toBe(false);
+      }
+    },
+    CORE_ACTION_DISCOVERY_TIMEOUT_MS,
+  );
+
+  it(
+    "merges invite-organization-member as an approval-gated agent and MCP tool",
+    async () => {
+      const registry: Record<string, any> = {};
+      await mergeCoreSharingActions(registry);
+
+      const invite = registry["invite-organization-member"];
+      expect(invite).toBeDefined();
+      expect(invite.needsApproval).toBe(true);
+      expect(invite.allowPersistentApproval).toBe(false);
+      expect(invite.toolCallable).toBe(false);
+      expect(invite.agentTool).not.toBe(false);
+      expect(invite.mcpTool).not.toBe(false);
+      expect(registry["list-organization-members"].http).toEqual({
+        method: "GET",
+      });
+    },
+    CORE_ACTION_DISCOVERY_TIMEOUT_MS,
+  );
+
   it("preserves WebMCP capability scopes in the action registry", () => {
     const registry = loadActionsFromStaticRegistry({
       "visual-edit": {
@@ -617,6 +959,31 @@ describe("action discovery", () => {
     expect(registry["unshare-resource"]).toBeDefined();
   });
 
+  it("merges automation editor actions without exposing them as agent tools", async () => {
+    const registry: Record<string, any> = {};
+    await mergeCoreSharingActions(registry);
+
+    for (const name of [
+      "list-recurring-jobs",
+      "manage-recurring-job",
+      "run-automation-now",
+      "list-automation-runs",
+      "list-automations",
+      "list-automation-events",
+      "manage-automation",
+      "search-automation-accounts",
+    ]) {
+      expect(registry[name], `${name} should be merged`).toBeDefined();
+      expect(registry[name].agentTool).toBe(false);
+    }
+    expect(registry["list-automation-events"].http).toEqual({ method: "GET" });
+    expect(registry["list-automation-events"].readOnly).toBe(true);
+    expect(registry["search-automation-accounts"].http).toEqual({
+      method: "GET",
+    });
+    expect(registry["search-automation-accounts"].readOnly).toBe(true);
+  });
+
   it("merges localization preference actions", async () => {
     const registry: Record<string, any> = {};
     await mergeCoreSharingActions(registry);
@@ -657,6 +1024,21 @@ describe("action discovery", () => {
     expect(CORE_ACTION_GROUPS["import-resource-pack"]).toBe("resources");
   });
 
+  it("merges the member role and invitation cancel actions into org administration", async () => {
+    const registry: Parameters<typeof mergeCoreSharingActions>[0] = {};
+    await mergeCoreSharingActions(registry);
+
+    for (const name of [
+      "change-organization-member-role",
+      "cancel-organization-invitation",
+    ]) {
+      expect(registry[name]).toBeDefined();
+      expect(typeof registry[name].run).toBe("function");
+      expect(registry[name].needsApproval).toBe(true);
+      expect(CORE_ACTION_GROUPS[name]).toBe("orgAdministration");
+    }
+  });
+
   it("merges toolkit history and review actions", async () => {
     const registry: Record<string, any> = {};
     await mergeCoreSharingActions(registry);
@@ -685,6 +1067,19 @@ describe("action discovery", () => {
     expect(registry["list-review-comments"].readOnly).toBe(true);
   });
 
+  it("merges the Leave out actions, which only the person can call", async () => {
+    const registry: Parameters<typeof mergeCoreSharingActions>[0] = {};
+    await mergeCoreSharingActions(registry);
+
+    expect(registry["context-leave-out-list"]).toMatchObject({
+      readOnly: true,
+      toolCallable: false,
+    });
+    expect(registry["context-leave-out-set"]).toMatchObject({
+      toolCallable: false,
+    });
+  });
+
   it("classifies every merged core action as grouped or explicitly always-on", async () => {
     const registry: Record<string, any> = {};
     await mergeCoreSharingActions(registry);
@@ -710,6 +1105,11 @@ describe("action discovery", () => {
     expect(registry["restore-resource-version"].frameworkGroup).toBe("history");
     expect(registry["set-feature-flag"].frameworkGroup).toBe("featureFlags");
     expect(registry["change-password"].frameworkGroup).toBe("userProfile");
+    expect(registry["search-automation-accounts"].frameworkGroup).toBe(
+      "automation",
+    );
+    expect(registry.decide?.readOnly).toBe(true);
+    expect(registry["decisions-status"]?.readOnly).toBe(true);
     expect(registry["upload-image"].frameworkGroup).toBeUndefined();
     expect(registry["call-mcp-tool"].frameworkGroup).toBeUndefined();
   });
@@ -757,5 +1157,127 @@ describe("action discovery", () => {
         group,
       ).toBe(false);
     }
+  });
+});
+
+describe("listDevActionFiles", () => {
+  it("lists runnable action files from actions/ and never from scripts/", async () => {
+    const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "an-dev-actions-"));
+    tmpDirs.push(cwd);
+    fs.mkdirSync(path.join(cwd, "actions"));
+    fs.mkdirSync(path.join(cwd, "scripts"));
+    for (const name of [
+      "actions/list-things.ts",
+      "actions/_private.ts",
+      "actions/_utils.ts",
+      "actions/run.ts",
+      "actions/migrate-production.ts",
+      "actions/list-things.spec.ts",
+      "actions/list-things.test.ts",
+      "actions/helpers.ts",
+      "actions/list-things.ts.bak",
+      "actions/notes.md",
+      "scripts/takedown.ts",
+    ]) {
+      fs.writeFileSync(path.join(cwd, name), "export {};\n");
+    }
+
+    expect(await listDevActionFiles(cwd)).toEqual([
+      path.join(cwd, "actions", "list-things.ts"),
+    ]);
+  });
+
+  it("returns nothing for an app without an actions directory", async () => {
+    const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "an-dev-actions-"));
+    tmpDirs.push(cwd);
+    fs.mkdirSync(path.join(cwd, "scripts"));
+    fs.writeFileSync(path.join(cwd, "scripts", "takedown.ts"), "export {};\n");
+
+    expect(await listDevActionFiles(cwd)).toEqual([]);
+  });
+});
+
+describe("@agent-native/actions contract interop", () => {
+  it("discovers and runs portable @agent-native/actions definitions with shared error identity", async () => {
+    const portableGet = definePortableAction({
+      description: "Fetch a portable item",
+      schema: z.object({ id: z.string() }),
+      http: { method: "GET" },
+      readOnly: true,
+      run: async ({ id }) => {
+        if (id === "missing") {
+          portableFail("Item not found", {
+            statusCode: 404,
+            errorCode: "not_found",
+          });
+        }
+        return { id, ok: true };
+      },
+    });
+
+    const registry = loadActionsFromStaticRegistry({
+      "get-item": { default: portableGet },
+    });
+
+    const entry = registry["get-item"];
+    expect(entry).toBeDefined();
+    expect(entry.readOnly).toBe(true);
+    expect(entry.http).toEqual({ method: "GET" });
+
+    const okResult = await entry.run({ id: "abc" }, { caller: "tool" });
+    expect(okResult).toEqual({ id: "abc", ok: true });
+
+    const caught = await entry.run({ id: "missing" }, { caller: "tool" }).then(
+      () => undefined,
+      (err: unknown) => err,
+    );
+    expect(isActionContractError(caught)).toBe(true);
+    expect(isActionError(caught)).toBe(true);
+
+    const coreErr = new ActionContractError("Conflict", {
+      errorCode: "conflict",
+      statusCode: 409,
+    });
+    expect(coreErr).toBeInstanceOf(ActionError);
+    expect(isActionError(coreErr)).toBe(true);
+  });
+
+  it("preserves destructive MCP annotations, toolSchema fallback, authorize, and needsApproval", async () => {
+    const portableDelete = definePortableAction({
+      description: "Delete a portable item",
+      toolSchema: {
+        type: "object",
+        properties: { id: { type: "string" } },
+        required: ["id"],
+      },
+      destructive: true,
+      retrySafe: false,
+      needsApproval: true,
+      authorize: (_input, ctx) => Boolean(ctx),
+      run: async (input) => ({ deleted: (input as { id: string }).id }),
+    });
+
+    const registry = loadActionsFromStaticRegistry({
+      "delete-item": { default: portableDelete },
+    });
+
+    const entry = registry["delete-item"];
+    expect(entry).toBeDefined();
+    expect(entry.mcpAnnotations).toEqual({
+      readOnlyHint: false,
+      destructiveHint: true,
+      openWorldHint: false,
+      idempotentHint: false,
+    });
+    expect(entry.tool.parameters).toEqual({
+      type: "object",
+      properties: { id: { type: "string" } },
+      required: ["id"],
+    });
+    expect(entry.needsApproval).toBe(true);
+    await expect(entry.run({ id: "x1" })).rejects.toThrow();
+    expect(await entry.run({ id: "x1" }, { caller: "tool" })).toEqual({
+      deleted: "x1",
+    });
   });
 });

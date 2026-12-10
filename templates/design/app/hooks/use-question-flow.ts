@@ -1,5 +1,7 @@
+import { useT } from "@agent-native/core/client/i18n";
 import {
   formatGuidedAnswersForAgent,
+  SETTLED_ANSWERS_INSTRUCTION,
   useGuidedQuestionFlow,
   type GuidedQuestionAnswers,
 } from "@agent-native/toolkit/app/chat/agentkit-chat";
@@ -8,13 +10,9 @@ import { DESIGN_MUTATION_REQUIRED_DIRECTIVE } from "@shared/mutation-turn";
 import { useCallback } from "react";
 
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
-import {
-  formatComposerContext,
-  hasComposerSystemContext,
-} from "@/lib/composer-context";
+import { formatComposerContext } from "@/lib/composer-context";
 import {
   designCanvasIntentDirectives,
-  loadDesignSystemGenerationContext,
   variantContentDirective,
 } from "@/pages/design-editor/generation-prompt-directives";
 
@@ -27,7 +25,6 @@ export interface QuestionFlowModelSelection {
 export interface QuestionFlowGenerationBrief {
   contextItems?: PromptComposerSubmitOptions["contextItems"];
   prompt?: string;
-  designSystemId?: string | null;
   images?: string[];
   uploadedFileContext?: string;
 }
@@ -35,7 +32,22 @@ export interface QuestionFlowGenerationBrief {
 interface UseQuestionFlowOptions {
   enabled?: boolean;
   continuationTabId?: string | null;
-  onContinue?: (tabId: string) => void;
+  onContinue?: (
+    tabId: string,
+    previousRunBaseline?: {
+      runId: string | null;
+      verified: boolean;
+      turnId?: string;
+    } | null,
+  ) => void;
+  getPreviousRunBaseline?: (tabId: string | null | undefined) =>
+    | { runId: string | null; verified: boolean; turnId?: string }
+    | null
+    | Promise<{
+        runId: string | null;
+        verified: boolean;
+        turnId?: string;
+      } | null>;
   getModelSelection?: () => QuestionFlowModelSelection | null | undefined;
   getGenerationBrief?: () => QuestionFlowGenerationBrief | null | undefined;
 }
@@ -46,7 +58,6 @@ function designQuestionsStateKey(designId: string | undefined): string {
 
 export function buildGenerationBriefContext(
   brief: QuestionFlowGenerationBrief | null | undefined,
-  designSystemContext: string,
 ): string {
   return [
     brief?.prompt?.trim()
@@ -69,7 +80,6 @@ export function buildGenerationBriefContext(
       : "",
     brief?.uploadedFileContext?.trim() ?? "",
     formatComposerContext(brief?.contextItems),
-    designSystemContext,
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -87,9 +97,6 @@ function existingDesignContinuationContext(
     : "";
 }
 
-const SETTLED_ANSWERS_INSTRUCTION =
-  "Treat every question below as settled: do not ask it again, and do not ask for a confirmation of it. Continue the work these answers were blocking.";
-
 function continueDesignInstruction(
   designId: string | undefined,
   brief: QuestionFlowGenerationBrief | null | undefined,
@@ -98,7 +105,7 @@ function continueDesignInstruction(
     return "Now continue the design. Honor any answer about variations: use variants only if requested; otherwise generate one polished direction.";
   }
   return (
-    `Now continue the design. Honor any answer about variations: if the user asked to explore options, call present-design-variants with 2-5 concise directions. ${variantContentDirective(brief?.prompt, brief?.designSystemId, brief?.images?.length)}` +
+    `Now continue the design. Honor any answer about variations: if the user asked to explore options, call present-design-variants with 2-5 concise directions. ${variantContentDirective(brief?.prompt, brief?.images?.length)}` +
     ' Wait for their chat pick, delete each unchosen variant screen at most once, call get-design-snapshot exactly once with fileId for the kept screen, then call edit-design exactly once on that same fileId in a bounded pass. Use mode "replace-file" when expanding the representative placeholder into a complete but compact product UI in the chosen direction. Prioritize the primary workflow and render secondary details as visible controls, states, or affordances if the feature list is too large for one reliable edit. Do not repeat delete/snapshot cycles. Do not call generate-design after a variant pick. Stop after the first successful edit-design save. Otherwise call generate-design with one complete, renderable index.html first. Do not ask another question unless a required decision is still genuinely missing.'
   );
 }
@@ -109,10 +116,12 @@ export function useQuestionFlow(
     enabled = true,
     continuationTabId,
     onContinue,
+    getPreviousRunBaseline,
     getModelSelection,
     getGenerationBrief,
   }: UseQuestionFlowOptions = {},
 ) {
+  const t = useT();
   const stateKey = designQuestionsStateKey(designId);
   const existingDesignContext = existingDesignContinuationContext(designId);
   const flow = useGuidedQuestionFlow({
@@ -120,8 +129,6 @@ export function useQuestionFlow(
     engine: getModelSelection?.()?.engine,
     stateKey,
     queryKey: [stateKey],
-    submitMessage: "Here are my answers — go ahead.",
-    skipMessage: "Skip the questions — decide for me.",
     buildSubmitContext: ({ formattedAnswers }) =>
       [
         "The user answered the pre-generation questions.",
@@ -155,15 +162,11 @@ export function useQuestionFlow(
         flow.clear();
         return;
       }
+      const previousRunBaselinePromise =
+        getPreviousRunBaseline?.(continuationTabId) ?? null;
       flow.clear();
-      const designSystemContext =
-        brief?.designSystemId && !hasComposerSystemContext(brief.contextItems)
-          ? await loadDesignSystemGenerationContext(brief.designSystemId)
-          : "";
-      const briefContext = buildGenerationBriefContext(
-        brief,
-        designSystemContext,
-      );
+      const previousRunBaseline = await previousRunBaselinePromise;
+      const briefContext = buildGenerationBriefContext(brief);
       const tabId = sendToDesignAgentChat({
         message,
         context: [
@@ -182,11 +185,12 @@ export function useQuestionFlow(
         ...(engine ? { engine } : {}),
         ...(effort ? { effort } : {}),
       });
-      onContinue?.(tabId);
+      onContinue?.(tabId, previousRunBaseline);
     },
     [
       continuationTabId,
       flow,
+      getPreviousRunBaseline,
       getGenerationBrief,
       getModelSelection,
       onContinue,
@@ -214,7 +218,10 @@ export function useQuestionFlow(
         .filter(Boolean)
         .join("\n");
 
-      void sendContinuation("Here are my answers — go ahead.", context);
+      void sendContinuation(
+        t("agentChat.guided.submitMessage"), // i18n-key-ignore shared framework catalog
+        context,
+      );
     },
     [
       designId,
@@ -222,18 +229,19 @@ export function useQuestionFlow(
       flow.questions,
       getGenerationBrief,
       sendContinuation,
+      t,
     ],
   );
 
   const handleSkip = useCallback(() => {
     if (flow.isSubmissionBlocked) return;
     void sendContinuation(
-      "Skip the questions — decide for me.",
+      t("agentChat.guided.skipMessage"), // i18n-key-ignore shared framework catalog
       designId
         ? `${existingDesignContext} The user skipped the pre-generation questions for design ${designId}. Proceed with reasonable defaults. Generate one polished first direction unless the original prompt explicitly requested options.`
         : "The user skipped the pre-generation questions. Proceed with reasonable defaults. Generate one polished first direction unless the original prompt explicitly requested options.",
     );
-  }, [designId, flow.isSubmissionBlocked, sendContinuation]);
+  }, [designId, flow.isSubmissionBlocked, sendContinuation, t]);
 
   return {
     ...flow,

@@ -1,5 +1,8 @@
 import { canonicalizeNfm, docToNfm, nfmToDoc, type PMNode } from "./nfm";
-import { suggestionFormattingSourceSlice } from "./suggestion-formatting";
+import {
+  suggestionFormattingSourceSlice,
+  suggestionSourceAlignment,
+} from "./suggestion-formatting";
 import { resolveMarkdownSuggestionRange } from "./suggestion-rebase";
 
 export type SuggestionPresentationContext = {
@@ -11,6 +14,8 @@ export type SuggestionPresentationContext = {
 export type SuggestionPresentationNode =
   | { type: "text"; value: string }
   | { type: "indent"; value: string }
+  | { type: "block"; value: string }
+  | { type: "lineBreak" }
   | {
       type: "strong" | "emphasis" | "strike" | "code" | "underline";
       children: SuggestionPresentationNode[];
@@ -120,7 +125,12 @@ function stripInlineContext(
       const value = node.value.slice(context.length);
       return value ? { type: "text", value } : null;
     }
-    if (node.type === "indent") return node;
+    if (
+      node.type === "indent" ||
+      node.type === "block" ||
+      node.type === "lineBreak"
+    )
+      return node;
     const children = node.children.flatMap((child) => {
       const strippedChild = stripNode(child);
       return strippedChild ? [strippedChild] : [];
@@ -135,6 +145,19 @@ function stripInlineContext(
     throw new Error("Suggestion inline parsing lost its context marker");
   }
   return result;
+}
+
+/** Where each link in presented suggestion text points. */
+export function suggestionLinkDestinations(
+  nodes: readonly SuggestionPresentationNode[],
+): string[] {
+  return nodes.flatMap((node) =>
+    node.type === "link"
+      ? [node.url, ...suggestionLinkDestinations(node.children)]
+      : "children" in node
+        ? suggestionLinkDestinations(node.children)
+        : [],
+  );
 }
 
 export function suggestionTextPresentation(
@@ -172,26 +195,66 @@ export function suggestionTextPresentation(
   return nodes;
 }
 
+// Each suggestion is presented from its own copy of the Page, and the editor
+// asks again on every highlight rebuild, so recent Pages keep their results.
+// Each Page keeps its 256 most recent ranges: while a suggestion is being
+// drafted its Page stays the same and its range keeps changing.
+const presentationsBySource = new Map<
+  string,
+  Map<string, SuggestionPresentationNode[] | null>
+>();
+
 export function suggestionTextPresentationForSource(
+  content: string,
+  context: SuggestionPresentationContext,
+): SuggestionPresentationNode[] | null {
+  const key = `${context.from}:${context.to}:${content}`;
+  let known = presentationsBySource.get(context.source);
+  if (known) {
+    presentationsBySource.delete(context.source);
+    presentationsBySource.set(context.source, known);
+    if (known.has(key)) {
+      const presentation = known.get(key)!;
+      known.delete(key);
+      known.set(key, presentation);
+      return presentation;
+    }
+  } else {
+    if (presentationsBySource.size >= 128)
+      presentationsBySource.delete(presentationsBySource.keys().next().value!);
+    known = new Map();
+    presentationsBySource.set(context.source, known);
+  }
+  const presentation = computeSuggestionTextPresentationForSource(
+    content,
+    context,
+  );
+  if (known.size >= 256) known.delete(known.keys().next().value!);
+  known.set(key, presentation);
+  return presentation;
+}
+
+function computeSuggestionTextPresentationForSource(
   content: string,
   context: SuggestionPresentationContext,
 ): SuggestionPresentationNode[] | null {
   if (context.source.slice(context.from, context.to) !== content) return null;
   if (content.length === 0 && context.from === context.to) return [];
   const canonicalSource = canonicalizeNfm(context.source);
-  const canonicalRange = resolveMarkdownSuggestionRange(canonicalSource, {
-    before: { markdown: context.source, changedText: content },
-    after: { markdown: context.source, changedText: content },
-    anchor: {
-      from: context.from,
-      to: context.to,
-      prefix: context.source.slice(
-        Math.max(0, context.from - 32),
-        context.from,
-      ),
-      suffix: context.source.slice(context.to, context.to + 32),
-    },
-  });
+  const canonicalRange =
+    resolveMarkdownSuggestionRange(canonicalSource, {
+      before: { markdown: context.source, changedText: content },
+      after: { markdown: context.source, changedText: content },
+      anchor: {
+        from: context.from,
+        to: context.to,
+        prefix: context.source.slice(
+          Math.max(0, context.from - 32),
+          context.from,
+        ),
+        suffix: context.source.slice(context.to, context.to + 32),
+      },
+    }) ?? alignedRange(context);
   if (!canonicalRange) return null;
   const parts = suggestionFormattingSourceSlice(
     canonicalSource,
@@ -207,14 +270,162 @@ export function suggestionTextPresentationForSource(
       ? text.replace(/ /g, "·").replace(/\t/g, "⇥")
       : text
     ).replace(/\n/g, "↵");
-  return parts.flatMap((part) =>
-    part.type === "indent"
-      ? [{ type: "indent" as const, value: part.text }]
+  // A line break beside text breaks the line; on its own it stays a visible ↵.
+  const breaksLines = parts.some(
+    (part) => part.type === "text" && /\S/.test(part.text),
+  );
+  return parts.flatMap((part): SuggestionPresentationNode[] =>
+    part.type === "indent" || part.type === "block"
+      ? [{ type: part.type, value: part.text }]
       : part.type === "break"
-        ? [{ type: "text" as const, value: part.text }]
+        ? [
+            breaksLines
+              ? { type: "lineBreak" }
+              : { type: "text", value: part.text },
+          ]
         : presentationNode(
             { type: "text", text: visibleText(part.text), marks: part.marks },
             (text) => text,
           ),
   );
+}
+
+function alignedRange(context: SuggestionPresentationContext) {
+  const alignment = suggestionSourceAlignment(context.source);
+  const from = alignment?.map(context.from, "stored");
+  const to = alignment?.map(context.to, "stored");
+  return typeof from === "number" && typeof to === "number" && from <= to
+    ? { from, to }
+    : null;
+}
+
+function presentedText(node: SuggestionPresentationNode): string {
+  if (node.type === "lineBreak") return "\n";
+  if ("value" in node) return node.value;
+  return node.children.map(presentedText).join("");
+}
+
+export function suggestionPresentationLength(
+  nodes: readonly SuggestionPresentationNode[],
+): number {
+  return nodes.map(presentedText).join("").length;
+}
+
+function slicePresentation(
+  nodes: readonly SuggestionPresentationNode[],
+  from: number,
+  to: number,
+  resumesAt = Infinity,
+): SuggestionPresentationNode[] {
+  const sliced: SuggestionPresentationNode[] = [];
+  let offset = 0;
+  for (const node of nodes) {
+    const start = offset;
+    const length = presentedText(node).length;
+    offset += length;
+    if (start + length <= from || start >= to) continue;
+    if (start >= from && start + length <= to) sliced.push(node);
+    else if ("value" in node)
+      sliced.push({
+        ...node,
+        value: node.value.slice(Math.max(0, from - start), to - start),
+      });
+    else if ("children" in node) {
+      const children = slicePresentation(
+        node.children,
+        from - start,
+        to - start,
+        resumesAt - start,
+      );
+      sliced.push(
+        node.type === "link" && start + length > resumesAt
+          ? { type: "underline", children }
+          : { ...node, children },
+      );
+    }
+  }
+  return sliced;
+}
+
+const CLIP_SLACK = 16;
+const CLIPPED_URL = 40;
+
+function hasLongUrl(nodes: readonly SuggestionPresentationNode[]): boolean {
+  return nodes.some(
+    (node) =>
+      (node.type === "link" && node.url.length > CLIPPED_URL) ||
+      ("children" in node && hasLongUrl(node.children)),
+  );
+}
+
+export function clippedSuggestionUrl(url: string) {
+  return url.length > CLIPPED_URL
+    ? `${url.slice(0, graphemeBoundary(url, CLIPPED_URL))}…`
+    : url;
+}
+
+function shortenUrls(
+  nodes: readonly SuggestionPresentationNode[],
+): SuggestionPresentationNode[] {
+  return nodes.map((node) =>
+    node.type === "link"
+      ? {
+          ...node,
+          url: clippedSuggestionUrl(node.url),
+          children: shortenUrls(node.children),
+        }
+      : "children" in node
+        ? { ...node, children: shortenUrls(node.children) }
+        : node,
+  );
+}
+
+const graphemes = new (
+  Intl as unknown as {
+    Segmenter: new (
+      locales: undefined,
+      options: { granularity: "grapheme" },
+    ) => {
+      segment(text: string): {
+        containing(
+          index: number,
+        ): { index: number; segment: string } | undefined;
+      };
+    };
+  }
+).Segmenter(undefined, { granularity: "grapheme" });
+
+function graphemeBoundary(text: string, index: number, forward = false) {
+  const grapheme = graphemes.segment(text).containing(index);
+  if (!grapheme || grapheme.index === index) return index;
+  return forward ? grapheme.index + grapheme.segment.length : grapheme.index;
+}
+
+export function clipSuggestionPresentation(
+  nodes: SuggestionPresentationNode[],
+  { head, tail }: { head: number; tail: number },
+): SuggestionPresentationNode[] {
+  const text = nodes.map(presentedText).join("");
+  if (text.length <= head + tail + CLIP_SLACK)
+    return hasLongUrl(nodes) ? shortenUrls(nodes) : nodes;
+  const headSpace = text.slice(0, head + 1).search(/\s\S*$/);
+  const headEnd = graphemeBoundary(
+    text,
+    headSpace > head / 2 ? headSpace : head,
+  );
+  const tailFrom = text.length - tail;
+  const tailSpace = text.slice(tailFrom - 1).search(/\s/);
+  const tailStart = graphemeBoundary(
+    text,
+    tailSpace >= 0 && tailSpace < tail / 2 ? tailFrom + tailSpace : tailFrom,
+    true,
+  );
+  const ellipsis = `${headEnd === headSpace ? " " : ""}…${
+    /\s/.test(text[tailStart - 1] ?? "") ? " " : ""
+  }`;
+  return shortenUrls([
+    ...slicePresentation(nodes, 0, headEnd, tailStart),
+    { type: "text", value: ellipsis },
+    ...slicePresentation(nodes, tailStart, text.length),
+  ]);
 }

@@ -1,3 +1,4 @@
+// oracle-change: delete-file writes its checkpoint inside the delete transaction and no longer stages a blob, so the staged-checkpoint cleanup tests were removed
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { screenRestoreContentHashes } from "../server/lib/screen-restore-claims.js";
@@ -123,7 +124,6 @@ const mocks = vi.hoisted(() => {
     designUpdatedAt: null as string | null,
     prepareDesignVersionBeforeAgentEditInVersionLock: vi.fn(),
     persistPreparedDesignVersionCheckpoint: vi.fn(),
-    cleanupPreparedDesignVersionCheckpoint: vi.fn(),
     withPreparedDesignVersionSourceFiles: vi.fn(),
     withDesignSourceMutationTransaction: vi.fn(),
     withSourceFileWriteLock: vi.fn(),
@@ -207,8 +207,6 @@ vi.mock("../server/db/index.js", () => ({
 }));
 
 vi.mock("../server/lib/design-versions.js", () => ({
-  cleanupPreparedDesignVersionCheckpoint:
-    mocks.cleanupPreparedDesignVersionCheckpoint,
   persistPreparedDesignVersionCheckpoint:
     mocks.persistPreparedDesignVersionCheckpoint,
   prepareDesignVersionBeforeAgentEditInVersionLock:
@@ -234,6 +232,12 @@ vi.mock("../server/lib/visual-edit-snapshot-blobs.js", () => ({
     mocks.queueVisualEditSnapshotBlobCleanupInTransaction,
 }));
 
+import {
+  actionCallIntent,
+  preparedCallArguments,
+} from "@agent-native/core/action";
+
+import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import action from "./delete-file.js";
 
 describe("delete-file", () => {
@@ -245,12 +249,18 @@ describe("delete-file", () => {
         { caller: "mcp", actionName: "delete-file" },
       ),
     ).toBe(true);
-    // MCP checks approval on raw tool args before schema boolean coercion.
+    // Every caller's gate judges the call as prepared, so a stringified
+    // flag arrives as the boolean the schema coerces it to.
+    const intent = await actionCallIntent(action, {
+      id: "file-b",
+      allowLockedLayers: "true",
+    });
+    if (!intent.valid) throw intent.error;
     expect(
-      await action.needsApproval?.(
-        { id: "file-b", allowLockedLayers: "true" } as never,
-        { caller: "mcp", actionName: "delete-file" },
-      ),
+      await action.needsApproval?.(preparedCallArguments(intent) as never, {
+        caller: "mcp",
+        actionName: "delete-file",
+      }),
     ).toBe(true);
     expect(
       await action.needsApproval?.(
@@ -318,7 +328,6 @@ describe("delete-file", () => {
       createdAt: "now",
       label: "Before",
     });
-    mocks.cleanupPreparedDesignVersionCheckpoint.mockResolvedValue(undefined);
     mocks.withPreparedDesignVersionSourceFiles.mockImplementation(
       async (
         _designId: string,
@@ -359,7 +368,17 @@ describe("delete-file", () => {
       async (_designId: string, work: () => Promise<unknown>) => work(),
     );
     mocks.txSelectChain.from.mockReturnValue(mocks.txSelectChain);
-    mocks.txSelectChain.where.mockReturnValue(mocks.txSelectChain);
+    mocks.txSelectChain.where.mockImplementation((condition) => ({
+      for: async (lock: string) => {
+        const rows = await mocks.txSelectChain.for(lock);
+        const ids = condition.and?.find(
+          (clause: { left?: string }) => clause.left === "designFiles.id",
+        )?.right;
+        return Array.isArray(ids)
+          ? rows.filter((row: { id: string }) => ids.includes(row.id))
+          : rows;
+      },
+    }));
     mocks.txSelectChain.for.mockResolvedValue([
       {
         id: "file-a",
@@ -387,6 +406,7 @@ describe("delete-file", () => {
     mocks.txDesignSelectChain.for.mockImplementation(async () => [
       {
         data: JSON.stringify(mocks.designData),
+        ownerEmail: "owner@example.com",
         updatedAt: mocks.designUpdatedAt,
       },
     ]);
@@ -417,6 +437,24 @@ describe("delete-file", () => {
     });
     expect(mocks.assertAccess).not.toHaveBeenCalled();
     expect(mocks.db.transaction).not.toHaveBeenCalled();
+  });
+
+  it("receipts a scoped no-op when the Design id is provided", async () => {
+    mocks.fileSelectChain.limit.mockResolvedValue([]);
+
+    await expect(
+      action.run({ id: "missing-file", designId: "design_123" }),
+    ).resolves.toEqual({
+      id: "missing-file",
+      deleted: false,
+      alreadyMissing: true,
+      _receipt: designOutputWriteReceipt("design_123", 0),
+    });
+    expect(mocks.assertAccess).toHaveBeenCalledWith(
+      "design",
+      "design_123",
+      "editor",
+    );
   });
 
   it("refuses a locked screen by default so the agent cannot drop template branding", async () => {
@@ -517,7 +555,11 @@ describe("delete-file", () => {
 
     await expect(
       action.run({ id: "file-b", allowLockedLayers: true }),
-    ).resolves.toMatchObject({ id: "file-b", deleted: true });
+    ).resolves.toMatchObject({
+      id: "file-b",
+      deleted: true,
+      _receipt: designOutputWriteReceipt("design_123", 1),
+    });
   });
 
   it("does not lock org_members for an owner on an embedded org-visible design", async () => {
@@ -604,6 +646,7 @@ describe("delete-file", () => {
       {
         id: "design_123",
         data: JSON.stringify(mocks.designData),
+        ownerEmail: "owner@example.com",
         updatedAt: mocks.designUpdatedAt,
         orgId: "org-1",
         visibility: "org",
@@ -666,6 +709,7 @@ describe("delete-file", () => {
       id: "file-b",
       deleted: false,
       alreadyMissing: true,
+      _receipt: designOutputWriteReceipt("design_123", 0),
     });
     expect(mocks.tx.update).not.toHaveBeenCalled();
   });
@@ -804,16 +848,11 @@ describe("delete-file", () => {
       },
     );
     mocks.persistPreparedDesignVersionCheckpoint.mockImplementation(
-      async (_checkpoint, _preparedFiles, transaction) => {
+      async (_checkpoint, transaction) => {
         events.push("checkpoint");
         expect(transaction).toBe(mocks.tx);
         expect(insideSourceTransaction).toBe(true);
         return { id: "checkpoint-1", createdAt: "now", label: "Before" };
-      },
-    );
-    mocks.cleanupPreparedDesignVersionCheckpoint.mockImplementation(
-      async (_checkpoint, committed) => {
-        events.push(committed ? "cleanup-commit" : "cleanup-rollback");
       },
     );
     mocks.txSnapshotSelectChain.for.mockImplementation(async () => {
@@ -839,6 +878,7 @@ describe("delete-file", () => {
       return [
         {
           data: JSON.stringify(mocks.designData),
+          ownerEmail: "owner@example.com",
           updatedAt: mocks.designUpdatedAt,
         },
       ];
@@ -860,7 +900,6 @@ describe("delete-file", () => {
       "checkpoint",
       "snapshot-blobs",
       "delete",
-      "cleanup-commit",
     ]);
     expect(
       mocks.prepareDesignVersionBeforeAgentEditInVersionLock,
@@ -1204,6 +1243,7 @@ describe("delete-file", () => {
       id: "file-b",
       deleted: true,
       deletedIds: ["file-b", "file-c"],
+      _receipt: designOutputWriteReceipt("design_123", 2),
     });
     expect(mocks.db.transaction).toHaveBeenCalledTimes(1);
     expect(
@@ -1332,6 +1372,7 @@ describe("delete-file", () => {
     mocks.txDesignSelectChain.for.mockImplementation(async () => [
       {
         data: JSON.stringify(mocks.designData),
+        ownerEmail: "owner@example.com",
         updatedAt: mocks.designUpdatedAt,
       },
     ]);
@@ -1370,7 +1411,7 @@ describe("delete-file", () => {
     ]);
   });
 
-  it("cleans the staged checkpoint when editor access is revoked before persistence", async () => {
+  it("does not persist the checkpoint when editor access is revoked before the delete", async () => {
     const preparedCheckpoint = { id: "checkpoint-1" };
     mocks.prepareDesignVersionBeforeAgentEditInVersionLock.mockResolvedValue(
       preparedCheckpoint,
@@ -1389,11 +1430,6 @@ describe("delete-file", () => {
     ).rejects.toThrow(/editor access revoked/i);
 
     expect(mocks.persistPreparedDesignVersionCheckpoint).not.toHaveBeenCalled();
-    expect(mocks.cleanupPreparedDesignVersionCheckpoint).toHaveBeenCalledWith(
-      preparedCheckpoint,
-      false,
-      true,
-    );
     expect(mocks.tx.delete).not.toHaveBeenCalled();
   });
 
@@ -1431,13 +1467,9 @@ describe("delete-file", () => {
     });
 
     expect(checkpoints).toEqual([]);
-    expect(mocks.persistPreparedDesignVersionCheckpoint).toHaveBeenCalledTimes(
-      1,
-    );
-    expect(mocks.cleanupPreparedDesignVersionCheckpoint).toHaveBeenCalledWith(
+    expect(mocks.persistPreparedDesignVersionCheckpoint).toHaveBeenCalledWith(
       preparedCheckpoint,
-      false,
-      true,
+      mocks.tx,
     );
   });
 
@@ -1482,44 +1514,11 @@ describe("delete-file", () => {
       2,
     );
     expect(
-      mocks.cleanupPreparedDesignVersionCheckpoint,
-    ).toHaveBeenNthCalledWith(1, firstCheckpoint, false, true);
+      mocks.persistPreparedDesignVersionCheckpoint,
+    ).toHaveBeenNthCalledWith(1, firstCheckpoint, mocks.tx);
     expect(
-      mocks.cleanupPreparedDesignVersionCheckpoint,
-    ).toHaveBeenNthCalledWith(2, retryCheckpoint, true);
+      mocks.persistPreparedDesignVersionCheckpoint,
+    ).toHaveBeenNthCalledWith(2, retryCheckpoint, mocks.tx);
     expect(mocks.tx.delete).toHaveBeenCalledTimes(1);
-  });
-
-  it("preserves the staged checkpoint when transaction commit outcome is unknown", async () => {
-    const checkpoints: string[] = [];
-    const preparedCheckpoint = { id: "checkpoint-1" };
-    mocks.prepareDesignVersionBeforeAgentEditInVersionLock.mockResolvedValue(
-      preparedCheckpoint,
-    );
-    mocks.persistPreparedDesignVersionCheckpoint.mockImplementation(
-      async (checkpoint) => {
-        checkpoints.push(checkpoint.id);
-        return { id: checkpoint.id, createdAt: "now", label: "Before" };
-      },
-    );
-    mocks.db.transaction.mockImplementation(async (callback) => {
-      await callback(mocks.tx);
-      throw new Error("transaction commit outcome unknown");
-    });
-
-    await expect(
-      action.run(
-        { id: "file-b", allowLockedLayers: true },
-        { caller: "frontend", actionName: "delete-file" },
-      ),
-    ).rejects.toThrow(/transaction commit outcome unknown/i);
-
-    expect(checkpoints).toEqual(["checkpoint-1"]);
-    expect(mocks.cleanupPreparedDesignVersionCheckpoint).toHaveBeenCalledWith(
-      preparedCheckpoint,
-      false,
-      false,
-    );
-    expect(mocks.deleteVisualEditSnapshotBlobs).not.toHaveBeenCalled();
   });
 });

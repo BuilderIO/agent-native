@@ -196,6 +196,7 @@ async function seedEveryRegisteredIdentityColumn(
         if (entry.mode === "secret-scope") columns.add("secret_scope");
         if (entry.mode === "typed-scope") columns.add("scope_type");
         if (entry.mode === "custom-scope") columns.add("scope");
+        for (const column of entry.uniqueWith ?? []) columns.add(column);
       }
       await db.exec(
         `CREATE TABLE ${quoteIdentifier(table)} (${[
@@ -245,6 +246,8 @@ async function seedEveryRegisteredIdentityColumn(
       if (entry.mode === "secret-scope") values.set("secret_scope", "user");
       if (entry.mode === "typed-scope") values.set("scope_type", "user");
       if (entry.mode === "custom-scope") values.set("scope", "user");
+      for (const column of entry.uniqueWith ?? [])
+        values.set(column, `${table}-key-${rowNumber}`);
       const names = [...values.keys()];
       await db
         .prepare(
@@ -278,6 +281,25 @@ async function seedEveryRegisteredIdentityColumn(
 }
 
 describe("IDENTITY_REKEY_COLUMNS offboard policy", () => {
+  it("retains collaboration presence during organization-scoped offboarding", () => {
+    expect(
+      IDENTITY_REKEY_COLUMNS.find(
+        (entry) =>
+          entry.table === "_collab_awareness" && entry.column === "actor_email",
+      ),
+    ).toMatchObject({ emailChange: "rekey", offboard: "retain" });
+  });
+
+  it("retains queued submission actor attribution after offboarding", () => {
+    expect(
+      IDENTITY_REKEY_COLUMNS.find(
+        (entry) =>
+          entry.table === "agent_chat_submission_inbox" &&
+          entry.column === "actor_email",
+      ),
+    ).toMatchObject({ offboard: "retain" });
+  });
+
   it("retains OAuth issuance identity on offboarding while permitting email rekey", () => {
     for (const table of ["mcp_oauth_codes", "mcp_oauth_refresh_tokens"]) {
       expect(
@@ -287,6 +309,27 @@ describe("IDENTITY_REKEY_COLUMNS offboard policy", () => {
         ),
       ).toMatchObject({ offboard: "retain" });
     }
+  });
+
+  it("rekeys automation recipients and scopes offboarding to their organization", () => {
+    expect(
+      IDENTITY_REKEY_COLUMNS.find(
+        (entry) =>
+          entry.table === "automation_sharing_grants" &&
+          entry.column === "user_email",
+      ),
+    ).toMatchObject({
+      emailChange: "rekey",
+      offboard: "delete",
+      orgScope: {
+        column: "resource_id",
+        references: {
+          table: "automation_sharing_overlays",
+          column: "resource_id",
+          orgColumn: "organization_id",
+        },
+      },
+    });
   });
 
   it("never hands framework MCP credentials to the successor", () => {
@@ -305,7 +348,7 @@ describe("IDENTITY_REKEY_COLUMNS offboard policy", () => {
 
 describe("rekeyIdentity", () => {
   it("locks memberships in organization/id order before every credential scan", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seed(pg);
       await pg.exec(`
@@ -366,7 +409,7 @@ describe("rekeyIdentity", () => {
   });
 
   it("rekeys a grant issued first into an initially empty store without stranding its issuance binding", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seedIssuance(pg);
       issuanceDb.exec = issuanceExecutor(pg);
@@ -403,7 +446,7 @@ describe("rekeyIdentity", () => {
   });
 
   it("refuses an old-owner grant when rekey commits between authority validation and the issuance lock", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seedIssuance(pg);
       const exec = issuanceExecutor(pg);
@@ -483,7 +526,7 @@ describe("rekeyIdentity", () => {
   });
 
   it("takes the issuance lock of both addresses in a fixed order before the membership fence", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seed(pg);
       const calls: Array<{ sql: string; args: unknown[] }> = [];
@@ -514,7 +557,7 @@ describe("rekeyIdentity", () => {
   });
 
   it("refuses Personal issuance for a renamed-away address until an account holds it again", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seedIssuance(pg);
       issuanceDb.exec = issuanceExecutor(pg);
@@ -563,7 +606,7 @@ describe("rekeyIdentity", () => {
   it.each([false, true])(
     "rekeys valid OAuth owner bindings without admitting legacy or mismatched grants (account already updated: %s)",
     async (accountAlreadyUpdated) => {
-      const pg = await createTestPglite();
+      const pg = await createTestPglite({ reuseEmptyBootstrap: true });
       try {
         await seed(pg);
         if (accountAlreadyUpdated) {
@@ -621,7 +664,7 @@ describe("rekeyIdentity", () => {
   );
 
   it("keeps dry-run fenced but leaves accounts, memberships and grant bindings unchanged", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seedIssuance(pg);
       await pg.exec(
@@ -668,7 +711,7 @@ describe("rekeyIdentity", () => {
   });
 
   it("rekeys Personal bindings when the organization schema is absent", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await pg.exec(`
         CREATE TABLE "user" (id TEXT PRIMARY KEY, email TEXT UNIQUE);
@@ -707,7 +750,7 @@ describe("rekeyIdentity", () => {
   });
 
   it("moves every registered identity column, including denormalized secret scopes", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seed(pg);
       await seedEveryRegisteredIdentityColumn(pg);
@@ -748,7 +791,7 @@ describe("rekeyIdentity", () => {
   });
 
   it("moves registered active identity references, revokes sessions, and appends audit", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seed(pg);
       const calls: Array<{ sql: string; args: unknown[] }> = [];
@@ -859,7 +902,7 @@ describe("rekeyIdentity", () => {
   });
 
   it("revokes OAuth rows with inconsistent lifecycle ownership", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seed(pg);
       await pg.exec(
@@ -884,7 +927,7 @@ describe("rekeyIdentity", () => {
   });
 
   it("refuses an already-owned destination email", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seed(pg);
       await pg.exec(`INSERT INTO "user" VALUES ('u2', 'new@example.test')`);
@@ -897,7 +940,7 @@ describe("rekeyIdentity", () => {
   });
 
   it("fails closed when an unregistered bare scope_id column exists", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seed(pg);
       await pg.exec(
@@ -912,7 +955,7 @@ describe("rekeyIdentity", () => {
   });
 
   it("rekeys raw and user-scoped OAuth owners while preserving encrypted lifecycle metadata", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     const previousKey = process.env.SECRETS_ENCRYPTION_KEY;
     process.env.SECRETS_ENCRYPTION_KEY = "identity-rekey-oauth-test-key";
     try {
@@ -971,7 +1014,7 @@ describe("rekeyIdentity", () => {
   });
 
   it("revokes an undecryptable owned OAuth row while completing the rekey", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     const previousKey = process.env.SECRETS_ENCRYPTION_KEY;
     process.env.SECRETS_ENCRYPTION_KEY = "identity-rekey-oauth-test-key";
     try {
@@ -1002,7 +1045,7 @@ describe("rekeyIdentity", () => {
   });
 
   it("rewrites promoted dataset idempotency keys to the new email", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seed(pg);
       await pg.exec(`
@@ -1047,7 +1090,7 @@ describe("rekeyIdentity", () => {
   });
 
   it("refuses a promoted dataset idempotency key owned by the new email", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seed(pg);
       await pg.exec(`
@@ -1092,7 +1135,7 @@ describe("rekeyIdentity", () => {
   });
 
   it("refuses duplicate experiment assignments for the destination email", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seed(pg);
       await pg.exec(
@@ -1118,8 +1161,56 @@ describe("rekeyIdentity", () => {
     }
   });
 
+  it("refuses a destination chat viewer-state key collision", async () => {
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
+    try {
+      await seed(pg);
+      await pg.exec(`
+        CREATE TABLE chat_thread_viewer_state (thread_id TEXT, user_email TEXT, pinned_at BIGINT, PRIMARY KEY(thread_id, user_email));
+        INSERT INTO chat_thread_viewer_state VALUES ('thread1', 'old@example.test', 1);
+        INSERT INTO chat_thread_viewer_state VALUES ('thread2', 'old@example.test', 2);
+        INSERT INTO chat_thread_viewer_state VALUES ('thread1', 'new@example.test', 3);
+      `);
+      await expect(
+        pg.db.transaction((tx) =>
+          rekeyIdentity(dbAdapter(tx), "old@example.test", "new@example.test"),
+        ),
+      ).rejects.toThrow(/chat_thread_viewer_state key collision/);
+      expect(
+        await pg
+          .prepare(
+            "SELECT thread_id, user_email FROM chat_thread_viewer_state ORDER BY thread_id, user_email",
+          )
+          .all(),
+      ).toEqual([
+        { thread_id: "thread1", user_email: "new@example.test" },
+        { thread_id: "thread1", user_email: "old@example.test" },
+        { thread_id: "thread2", user_email: "old@example.test" },
+      ]);
+
+      await pg.exec(
+        `DELETE FROM chat_thread_viewer_state WHERE user_email = 'new@example.test'`,
+      );
+      await pg.db.transaction((tx) =>
+        rekeyIdentity(dbAdapter(tx), "old@example.test", "new@example.test"),
+      );
+      expect(
+        await pg
+          .prepare(
+            "SELECT thread_id, user_email FROM chat_thread_viewer_state ORDER BY thread_id",
+          )
+          .all(),
+      ).toEqual([
+        { thread_id: "thread1", user_email: "new@example.test" },
+        { thread_id: "thread2", user_email: "new@example.test" },
+      ]);
+    } finally {
+      await pg.close();
+    }
+  });
+
   it("refuses a destination tool-consent key collision", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seed(pg);
       await pg.exec(
@@ -1146,7 +1237,7 @@ describe("rekeyIdentity", () => {
   });
 
   it("fails closed on malformed feature-flag targeting JSON", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seed(pg);
       await pg.exec(
@@ -1166,7 +1257,7 @@ describe("rekeyIdentity", () => {
   });
 
   it("rekeys only after Better Auth's signed new-address verification", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seed(pg);
       await pg.exec(
@@ -1201,7 +1292,7 @@ describe("rekeyIdentity", () => {
   });
 
   it("refuses a verified token whose destination differs from the updated account", async () => {
-    const pg = await createTestPglite();
+    const pg = await createTestPglite({ reuseEmptyBootstrap: true });
     try {
       await seed(pg);
       await pg.exec(

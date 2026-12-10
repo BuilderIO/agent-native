@@ -1,6 +1,66 @@
-import enUS from "./en-US";
+import type { PluralLocaleMessages } from "./en-US";
 
 const ptBR = {
+  siteContent: {
+    recipeWhen: "Quando",
+    howOften: "Com que frequência",
+    filterRole: "Função",
+    filterAll: "Todas",
+    filterEngineering: "Engenharia",
+    filterProduct: "Produto",
+    filterDesign: "Design",
+    filterMarketing: "Marketing",
+    filterRevops: "RevOps",
+    filterSales: "Vendas",
+    filterFounders: "Fundadores",
+    filterFinance: "Finanças",
+    filterEmpty: "Nenhum caso de uso corresponde a esses filtros.",
+    filterClear: "Limpar filtros",
+    browseArticles:
+      "Ou explore os {{articles}} para encontrar modelos e tutoriais.",
+    articlesLink: "artigos",
+    whatYouUse: "O que você usa",
+    usedFor: "Para",
+    whereItBreaks: "Onde falha",
+    updatedDate: "Atualizado em {{date}}",
+    publishedDate: "Publicado em {{date}}",
+    useCases: "Casos de uso",
+    useCasesDescription: "Páginas para tarefas recorrentes, por app",
+    useCasesTitle:
+      "Trabalho recorrente, feito com um app Agent-Native e seu agente de IA",
+    useCasesIntro:
+      "Escolha o trabalho que você faz repetidamente, ou explore os {{articles}} para encontrar modelos e tutoriais.",
+    articles: "Artigos",
+    articlesIntro:
+      "Guias e explicações para trabalho recorrente com agentes de IA.",
+    articleCount_one: "{{count}} artigo",
+    articleCount_many: "{{count}} de artigos",
+    articleCount_other: "{{count}} artigos",
+    copyPage: "Copiar página",
+    enlargeImage: "Ampliar imagem",
+    closeImage: "Fechar imagem",
+    copyPrompt: "Copiar prompt",
+    promptHint: "Cole o prompt na caixa de prompt do {{app}}.",
+    copyLink: "Copiar link",
+    copied: "Copiado",
+    copyFailed: "Não foi possível copiar. Tente novamente.",
+    breadcrumb: "Caminho de navegação",
+    readTime_one: "{{count}} min de leitura",
+    readTime_many: "{{count}} min de leitura",
+    readTime_other: "{{count}} min de leitura",
+    partOf: "Parte de:",
+    moreArticles: "Mais artigos de {{category}}",
+    genericMore: "Mais artigos",
+    showMore: "Mostrar mais artigos",
+    topics: {
+      clips:
+        "Gravações de tela, reuniões e ditado que seu agente de IA pode usar",
+      design: "Protótipos interativos com seu agente de IA",
+      slides: "Apresentações alinhadas à marca com seu agente de IA",
+      plans: "Planos visuais e resumos para seu agente de programação com IA",
+      analytics: "Perguntas em linguagem natural, gráficos e painéis",
+    },
+  },
   agentChat: {
     setup: {
       providerStatusUnavailable:
@@ -20,6 +80,7 @@ const ptBR = {
   header: {
     docs: "Documentos",
     templates: "Apps",
+    download: "Baixar",
     skills: "Habilidades",
     searchAria: "Pesquisar na documentação",
     searchPlaceholder: "Pesquisar docs...",
@@ -558,10 +619,38 @@ const ptBR = {
     },
   },
   templatesPage: {
+    launchApps: {
+      mail: {
+        name: "E-mail",
+        description: "Leia, organize e responda aos seus e-mails.",
+      },
+      calendar: {
+        name: "Calendário",
+        description: "Planeje a semana e agende reuniões.",
+      },
+      content: {
+        name: "Documentos",
+        description: "Escreva e organize documentos compartilhados.",
+      },
+      "team-chat": {
+        name: "Chat da equipe",
+        description: "Organize as conversas da equipe em canais e tópicos.",
+      },
+      design: {
+        name: "Design",
+        description: "Transforme uma ideia em um protótipo interativo.",
+      },
+      clips: {
+        name: "Clips",
+        description: "Grave sua tela e compartilhe a demonstração.",
+      },
+    },
     title: "Aplicativos de código aberto e nativos do agente que você possui",
     eyebrow: "Comece com uma app funcional e deixe o agente evoluí-la.",
     body: "Você pode personalizar tudo.",
     firstPartyTitle: "Criados pelo Agent-Native",
+    downloadDesktopApp: "Baixar o aplicativo para desktop",
+    legacyApps: "Apps antigas",
     community:
       "Quer uma app em branco? Comece do zero com o guia do framework.",
     createYourOwn: "Começar do zero",
@@ -650,6 +739,9 @@ const ptBR = {
     waitlistUnavailable:
       "As inscrições na lista de espera ainda não estão disponíveis neste ambiente. Tente o site de documentação hospedado.",
     launchBuilder: "Abrir o Builder",
+    newAppPrompt: "Crie um novo app Agent-Native.",
+    customizeTemplatePrompt:
+      "Personalize o modelo Agent-Native {{template}} para o meu fluxo de trabalho.",
   },
   templateCard: {
     pasteIntoTerminal: "Cole em seu terminal.",
@@ -2198,28 +2290,12 @@ const ptBR = {
     runFromSource: "Crie o seu",
     runFromSourceBody:
       "Crie um app Agent-Native pela linha de comando e execute-o localmente no macOS, Windows ou Linux.",
+    comingSoon: "Em breve",
     platforms: {
       mac: {
         primary: "Baixar para Apple Silicon",
-        alternative: "Mac Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Baixar para Windows",
-        alternative: "ARM64",
-        gridPrimary: "Instalador x64",
-        gridAlternative: "Instalador Arm64",
-        note: "Windows 10 ou posterior.",
-      },
-      linux: {
-        primary: "Baixar arquivo Linux",
-        appImage: "Baixar AppImage",
-        deb: "Baixar .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universal",
-        gridDeb: "Debian / Ubuntu",
-        note: "O arquivo funciona sem FUSE. AppImage pode exigir FUSE 2 em algumas distribuições.",
       },
     },
   },
@@ -2588,6 +2664,20 @@ const ptBR = {
     clientEntryPoints: "Pontos de entrada",
     routing: "Roteamento",
     actions: "Ações",
+    actionsPackageSection: "Pacote Actions",
+    actionsPackageOverview: "Visão geral",
+    actionsPackageQuickstart: "Início rápido",
+    actionsPackageWhy: "Por que Actions?",
+    actionsPackageIntegrations: "Integrações",
+    actionsPackageNext: "Next.js",
+    actionsPackageVite: "Vite",
+    actionsPackageSolid: "SolidJS",
+    actionsPackageVue: "Vue e Nuxt",
+    actionsPackageSvelte: "Svelte e SvelteKit",
+    actionsPackageServers: "Outros frameworks e servidores",
+    actionsPackageSurfaces: "CLI, MCP e SDKs de IA",
+    actionsPackageAuthMigration: "Autenticação e migração",
+    actionsPackageBeyond: "Além de Actions",
     actionsOverview: "Visão geral",
     actionsDefining: "Definindo ações",
     actionsAccessControl: "Acesso e Autorização",
@@ -2600,6 +2690,7 @@ const ptBR = {
     databaseProviders: "Provedores de banco de dados",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",
@@ -2607,6 +2698,7 @@ const ptBR = {
     internationalization: "Internacionalização",
     localFileMode: "Modo de arquivos locais",
     fileUploads: "Uploads de arquivos",
+    stagedUploads: "Uploads em etapas",
     deployment: "Deploy",
     deploymentOverview: "Visão geral",
     deploymentProviders: "Provedores de hospedagem",
@@ -2629,6 +2721,7 @@ const ptBR = {
     deploymentEnvironmentVariables: "Deploy: Variáveis de Ambiente",
     updatingUiInProduction: "Atualizando a UI em Produção",
     environmentVariables: "Variáveis de ambiente",
+    telemetry: "Telemetria",
     progress: "Progresso",
     authentication: "Autenticação",
     multiTenancy: "Multilocação",
@@ -2694,7 +2787,9 @@ const ptBR = {
     blueprintInstaller: "Instalador Blueprint",
     chat: "Chat",
     chatOverview: "Visão geral",
-    chatFirstEdits: "Seu primeiro recurso",
+    chatFeatures: "Funcionalidades",
+    chatAgent: "Conversar com o Agent",
+    chatIntegrations: "Uso entre apps",
     chatDevelopers: "Guia do desenvolvedor",
     calendar: "Calendário",
     calendarOverview: "Visão geral",
@@ -2768,6 +2863,6 @@ const ptBR = {
     docsComponents: "Docs Components",
     formsDevelopers: "Guia do desenvolvedor",
   },
-} satisfies typeof enUS;
+} satisfies PluralLocaleMessages;
 
 export default ptBR;

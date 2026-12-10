@@ -102,6 +102,7 @@ configuration portion of `agent-native.json`:
 | `runtime.database.required`          | `boolean`                                                         | Declares whether production needs a persistent remote PostgreSQL database.                                                                                                                                                                                        |
 | `runtime.environment.required`       | `string[]`                                                        | Declares additional required environment variable names. Names must match `[A-Za-z_][A-Za-z0-9_]*`; values do not belong in the config.                                                                                                                           |
 | `runtime.frameworkRoutePrefix`       | `string`                                                          | The public URL namespace the deployment serves framework routes under. Defaults to `/_agent-native`. One absolute segment of letters, digits, `_`, or `-`; `/api`, `/mcp`, and `/.well-known` are refused. See [Framework route prefix](#framework-route-prefix). |
+| `runtime.apiBaseUrl`                 | `string`                                                          | Absolute URL of the app's server when the UI is served from another origin. Framework, `/api`, and `/mcp` requests go there with credentials. See [Separate API origin](#separate-api-origin).                                                                    |
 | `deployment.environment`             | `"local"`, `"beta"`, `"production"`, or `"preview"`               | Records the release lane that produced the current client bundle.                                                                                                                                                                                                 |
 | `deployment.workspace.appsDirectory` | `string`                                                          | Relative directory containing app packages for a workspace deploy. Defaults to `apps/`; set `"."` for a workspace whose apps live at its root.                                                                                                                    |
 | `deployment.workspace.authMode`      | `"shared"` or `"isolated"`                                        | Controls whether apps mounted by a workspace deploy share auth. Defaults to `"shared"`; `"isolated"` keeps one login per app.                                                                                                                                     |
@@ -110,7 +111,9 @@ configuration portion of `agent-native.json`:
 | `instructions.development`           | `string`                                                          | Optional relative Markdown path for development/coding agents. Defaults to `AGENTS.md`.                                                                                                                                                                           |
 | `translations.locales`               | `string[]`                                                        | Lists the locales the app intentionally ships. `en-US` remains the source locale.                                                                                                                                                                                 |
 | `changelog.enabled`                  | `boolean`                                                         | Enables the app changelog workflow and lets agents create user-facing entries.                                                                                                                                                                                    |
+| `billing.commercialSurfaces`         | `"show"` or `"hide"`                                              | `"hide"` removes credit units and amounts, plan upgrades, free-credit offers, and referral rewards from the UI and usage APIs; dollar and token usage still show. Defaults to `"show"`.                                                                           |
 | `harness`                            | `boolean` or `{ runtimes: string[] }`                             | Enables the hosted tools-only harness, optionally narrowed to `claude-code`, `codex`, `pi`, or `opencode`. See [Harness Agents](/docs/harness-agents).                                                                                                            |
+| `appQueryParams`                     | `string[]`                                                        | Query params the app uses for its own state, such as `thread` for a Slack thread. Chat links use `?agentThread=`; a legacy `?thread=` or `?threadId=` chat link is not read from a param listed here.                                                             |
 
 ## Deterministic environment aliases
 
@@ -128,6 +131,7 @@ upper snake case and join segments with underscores:
 | `runtime.database.required`          | `AGENT_NATIVE_CONFIG_RUNTIME_DATABASE_REQUIRED`           |
 | `runtime.environment.required`       | `AGENT_NATIVE_CONFIG_RUNTIME_ENVIRONMENT_REQUIRED`        |
 | `runtime.frameworkRoutePrefix`       | `AGENT_NATIVE_CONFIG_RUNTIME_FRAMEWORK_ROUTE_PREFIX`      |
+| `runtime.apiBaseUrl`                 | `AGENT_NATIVE_CONFIG_RUNTIME_API_BASE_URL`                |
 | `deployment.environment`             | `AGENT_NATIVE_CONFIG_DEPLOYMENT_ENVIRONMENT`              |
 | `deployment.workspace`               | `AGENT_NATIVE_CONFIG_DEPLOYMENT_WORKSPACE`                |
 | `deployment.workspace.appsDirectory` | `AGENT_NATIVE_CONFIG_DEPLOYMENT_WORKSPACE_APPS_DIRECTORY` |
@@ -137,6 +141,7 @@ upper snake case and join segments with underscores:
 | `instructions.development`           | `AGENT_NATIVE_CONFIG_INSTRUCTIONS_DEVELOPMENT`            |
 | `translations.locales`               | `AGENT_NATIVE_CONFIG_TRANSLATIONS_LOCALES`                |
 | `changelog.enabled`                  | `AGENT_NATIVE_CONFIG_CHANGELOG_ENABLED`                   |
+| `billing.commercialSurfaces`         | `AGENT_NATIVE_CONFIG_BILLING_COMMERCIAL_SURFACES`         |
 | `harness`                            | `AGENT_NATIVE_CONFIG_HARNESS`                             |
 | `harness.runtimes`                   | `AGENT_NATIVE_CONFIG_HARNESS_RUNTIMES`                    |
 
@@ -205,6 +210,46 @@ export default defineAgentNativeConfig({
 Set `DATABASE_URL`, `BETTER_AUTH_SECRET`, and `PUBLIC_API_ORIGIN` in the
 hosting provider or scoped secret store. The config file declares the policy;
 the deployment supplies the values.
+
+### App-owned server config sections
+
+A server-only value that only your app reads belongs in a section your app
+registers, next to the framework's own `defineAppConfig()` fields. Register it
+with `defineAppConfigSection()` and declare its type once:
+
+```ts filename="server/app-config.ts"
+import { defineAppConfigSection } from "@agent-native/core/server";
+import { z } from "zod";
+
+export const locationsConfig = defineAppConfigSection(
+  "locations",
+  z.object({
+    suggestionsEnabled: z.boolean().default(true).meta({
+      env: "LOCATIONS_SUGGESTIONS_ENABLED",
+      doc: "Offer location suggestions while editing an event.",
+    }),
+  }),
+);
+
+declare module "@agent-native/core/server" {
+  interface AppConfigSections {
+    locations: typeof locationsConfig.schema;
+  }
+}
+```
+
+Import that module from `server/plugins/config.ts` so the section is registered
+before anything reads it. Then read it with `locationsConfig.read()` or
+`getAppConfig().locations`, and set it in code with
+`defineAppConfig({ locations: { suggestionsEnabled: false } })`.
+
+Section fields resolve the same way as the framework's fields: the declared
+default, then the `env` alias, then `defineAppConfig()`. A value that does not
+match the schema fails loudly. Registration also fails when the key is already
+a framework section, when the same key is registered with a different shape,
+or when an `env` name is already read by another field. Like the rest of
+`defineAppConfig()`, sections stay on the server. Keep secrets in the scoped
+secret store, not in a section's environment alias.
 
 ### Separate runtime and development instructions
 
@@ -441,3 +486,27 @@ A remote installation keeps its own namespace. Requests the framework makes to a
 Changing the prefix changes URLs registered elsewhere. Before deploying, update OAuth redirect registrations, webhook subscriptions, MCP connection URLs, and external monitors that point at `/_agent-native/...`; magic links and password-reset links issued before the change stop working, and a cached browser bundle must be reloaded.
 
 For a multi-app workspace deploy, set the `AGENT_NATIVE_CONFIG_RUNTIME_FRAMEWORK_ROUTE_PREFIX` alias in the deploy environment so the workspace gateway and every app build read the same value.
+
+## Separate API origin
+
+By default the browser calls the server on the same origin that served the page. When the UI and the server are deployed separately — a static host for the UI and the Node server elsewhere — set `runtime.apiBaseUrl` to the server's URL:
+
+```ts
+import { defineAgentNativeConfig } from "@agent-native/core/config";
+
+export default defineAgentNativeConfig({
+  runtime: {
+    apiBaseUrl: "https://api.example.com",
+  },
+});
+```
+
+The value is an absolute `http` or `https` URL with an optional mount path and no query string, fragment, or credentials; an empty string keeps same-origin requests. It is written into the browser bundle at build time, or a static host can set it before the app loads with `window.__AGENT_NATIVE_CONFIG__ = { apiBaseUrl: "https://api.example.com" }`. The build-time value wins when both are set. An invalid value throws when the client first resolves a URL.
+
+With a base URL set, `agentNativePath()` and `appApiPath()` return absolute URLs on the server, so client code must build every server URL — `fetch`, `XMLHttpRequest`, `EventSource`, image and download links — with those helpers. A hand-written relative `/api/...` or `/_agent-native/...` stays on the UI host. The client never rewrites relative URLs: a page that embeds the app owns its own `/api` calls. Requests already addressed to the server, by `fetch` or `XMLHttpRequest`, are sent with credentials unless the caller passes `credentials: "omit"`, a `mode: "same-origin"` request becomes `"cors"`, and event streams to the server open with `withCredentials`. Include any mount path in the URL: a server mounted at `/mail` is `https://api.example.com/mail`.
+
+The server must admit the UI's origin. Add it to `CORS_ALLOWED_ORIGINS` on the server deploy; listed origins receive `Access-Control-Allow-Credentials` and are trusted by the sign-in origin check.
+
+Sessions ride the server's cookie. Over HTTPS the session cookie is `SameSite=None; Secure; Partitioned`, so a UI on a sibling subdomain of the server (`app.example.com` calling `api.example.com`) works in every browser. A UI on an unrelated site depends on the browser accepting third-party partitioned cookies, which some browsers block. Browsers treat `localhost` like a top-level domain, so `app.localhost` and `api.localhost` are different sites; for local testing put the server under the UI's host instead, such as `app.localhost` and `api.app.localhost`.
+
+Sign-in happens on the server. Sign-in links from the UI (`buildSignInReturnHref()`, `RequireSession`, sign-out, and the root `signInLandingLoader`) point at `<apiBaseUrl>/sign-in`, and the continuation resumes at `/_agent-native/auth/ui-return?to=<UI URL>` on the server. That route redirects only to an origin listed in `CORS_ALLOWED_ORIGINS` and answers `400` for any other target. Every sign-in method — password, magic link, Google, SSO — resumes through it, so the browser returns to the UI page it left. The server's `APP_BASE_PATH` must match the path in `apiBaseUrl`; a UI location too long to carry in the continuation returns to the UI root.

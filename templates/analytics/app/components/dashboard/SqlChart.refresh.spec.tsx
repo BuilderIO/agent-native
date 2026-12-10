@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 
-import { act } from "react";
+import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
     isFetching: false,
     isPlaceholderData: false,
     error: null as Error | null,
+    freshness: undefined as { fetchedAt: string; cache: "live" } | undefined,
     refetch: vi.fn(),
   },
   queryEnabled: undefined as boolean | undefined,
@@ -72,9 +73,15 @@ vi.mock("@agent-native/toolkit/app/extensions", () => ({
     return null;
   },
   ExtensionSlot: () => null,
+  isExtensionApiPath: () => false,
 }));
 
-import { formatSqlChartError, limitChartRows, SqlChart } from "./SqlChart";
+import {
+  ChartFillHeight,
+  formatSqlChartError,
+  limitChartRows,
+  SqlChart,
+} from "./SqlChartQuery";
 
 describe("limitChartRows", () => {
   it("keeps tables untouched and bounds chart point rendering", () => {
@@ -104,6 +111,7 @@ describe("SqlChart refresh feedback", () => {
     mocks.query.isFetching = false;
     mocks.query.isPlaceholderData = false;
     mocks.query.error = null;
+    mocks.query.freshness = undefined;
     mocks.query.refetch = vi.fn();
     mocks.queryEnabled = undefined;
     mocks.queryRetainScope = undefined;
@@ -112,6 +120,7 @@ describe("SqlChart refresh feedback", () => {
     mocks.queryReuseCompleted = undefined;
     mocks.queryKey = null;
     mocks.embeddedExtensionProps = null;
+    window.localStorage.clear();
   });
 
   afterEach(() => {
@@ -182,6 +191,25 @@ describe("SqlChart refresh feedback", () => {
     expect(updatingNotice()?.textContent).toContain(
       "sqlDashboard.updatingPreviousFilters",
     );
+    expect(
+      container.querySelector("[data-dashboard-report-previous-filters]")
+        ?.className,
+    ).toContain("opacity-40");
+  });
+
+  it("draws current rows at full strength while they refresh", async () => {
+    mocks.query.isFetching = true;
+    await act(async () => {
+      root.render(<SqlChart panel={metricPanel} />);
+    });
+
+    expect(container.textContent).toContain("42");
+    expect(
+      container.querySelector("[data-dashboard-report-previous-filters]"),
+    ).toBeNull();
+    expect(
+      container.querySelector("[data-dashboard-report-chart-body]")?.className,
+    ).not.toContain("opacity-40");
   });
 
   it("keeps a completed empty result visible while it refreshes", async () => {
@@ -223,7 +251,42 @@ describe("SqlChart refresh feedback", () => {
     expect(container.querySelector('[role="alert"]')).toBeNull();
   });
 
-  it("keeps previous-filter rows beside a labelled error and a retry when the new filters fail", async () => {
+  it("shows no freshness for previous-filter rows the new filters failed to replace", async () => {
+    const onFreshnessChange = vi.fn();
+    mocks.query.freshness = {
+      fetchedAt: new Date().toISOString(),
+      cache: "live",
+    };
+    await act(async () => {
+      root.render(<SqlChart panel={metricPanel} />);
+    });
+    expect(
+      container.querySelector("[data-dashboard-report-standalone-status]"),
+    ).not.toBeNull();
+
+    mocks.query.isPlaceholderData = true;
+    mocks.query.error = new Error("new filters failed");
+    await act(async () => {
+      root.render(<SqlChart panel={metricPanel} />);
+    });
+
+    expect(
+      container.querySelector("[data-dashboard-report-standalone-status]"),
+    ).toBeNull();
+
+    await act(async () => {
+      root.render(
+        <SqlChart panel={metricPanel} onFreshnessChange={onFreshnessChange} />,
+      );
+    });
+
+    expect(onFreshnessChange).toHaveBeenLastCalledWith(null);
+    expect(onFreshnessChange).not.toHaveBeenCalledWith(
+      expect.objectContaining({ fetchedAt: expect.any(String) }),
+    );
+  });
+
+  it("replaces previous-filter rows with the error and a retry when the new filters fail", async () => {
     const onRefreshRequested = vi.fn();
     mocks.query.isPlaceholderData = true;
     mocks.query.error = new Error("new filters failed");
@@ -236,11 +299,11 @@ describe("SqlChart refresh feedback", () => {
       );
     });
 
-    expect(container.textContent).toContain("42");
+    expect(container.textContent).not.toContain("42");
     expect(updatingNotice()).toBeNull();
     const alert = container.querySelector('[role="alert"]');
-    expect(alert?.textContent).toContain("sqlDashboard.previousFilters");
     expect(alert?.textContent).toContain("new filters failed");
+    expect(alert?.textContent).not.toContain("sqlDashboard.previousFilters");
     await act(async () => {
       container.querySelector("button")?.click();
     });
@@ -518,6 +581,168 @@ describe("SqlChart refresh feedback", () => {
     ).toBeNull();
   });
 
+  it("sizes an extension panel to the height its iframe reports, even under one unit", async () => {
+    const panel = {
+      id: "github-status",
+      title: "GitHub data",
+      sql: "",
+      source: "first-party" as const,
+      chartType: "extension" as const,
+      width: 3,
+      config: { extensionId: "extension-1" },
+    };
+    const extensionProps = () =>
+      mocks.embeddedExtensionProps as {
+        initialHeight?: number;
+        onReady?: () => void;
+        onHeightChange?: (height: number) => void;
+      };
+    const wrapper = () =>
+      container.querySelector<HTMLElement>("[aria-busy]") as HTMLElement;
+
+    await act(async () => {
+      root.render(<SqlChart panel={panel} dashboardId="repo-health" />);
+    });
+
+    // Before the first report the panel holds one panel height unit.
+    expect(extensionProps().initialHeight).toBe(180);
+    expect(wrapper().style.minHeight).toBe("180px");
+
+    await act(async () => {
+      extensionProps().onHeightChange?.(64);
+      extensionProps().onReady?.();
+    });
+
+    // The wrapper no longer holds a floor, so the iframe's 64px is the panel.
+    expect(wrapper().style.minHeight).toBe("");
+    expect(wrapper().className).not.toMatch(/min-h-/);
+
+    // The next load starts at the reported height instead of jumping.
+    act(() => root.unmount());
+    root = createRoot(container);
+    await act(async () => {
+      root.render(<SqlChart panel={panel} dashboardId="repo-health" />);
+    });
+    expect(extensionProps().initialHeight).toBe(64);
+    expect(wrapper().style.minHeight).toBe("64px");
+
+    // Taller content is remembered as tall, and other dashboards start fresh.
+    await act(async () => {
+      extensionProps().onHeightChange?.(612);
+    });
+    act(() => root.unmount());
+    root = createRoot(container);
+    await act(async () => {
+      root.render(<SqlChart panel={panel} dashboardId="repo-health" />);
+    });
+    expect(extensionProps().initialHeight).toBe(612);
+    act(() => root.unmount());
+    root = createRoot(container);
+    await act(async () => {
+      root.render(<SqlChart panel={panel} dashboardId="other-dashboard" />);
+    });
+    expect(extensionProps().initialHeight).toBe(180);
+  });
+
+  it("starts a mounted panel that switches extension at that extension's own height", async () => {
+    const panelFor = (extensionId: string) => ({
+      id: "github-status",
+      title: "GitHub data",
+      sql: "",
+      source: "first-party" as const,
+      chartType: "extension" as const,
+      width: 3,
+      config: { extensionId },
+    });
+    const extensionProps = () =>
+      mocks.embeddedExtensionProps as {
+        extensionId?: string;
+        initialHeight?: number;
+        onReady?: () => void;
+        onHeightChange?: (height: number) => void;
+      };
+    const wrapper = () =>
+      container.querySelector<HTMLElement>("[aria-busy]") as HTMLElement;
+    const show = (extensionId: string) =>
+      act(async () => {
+        root.render(
+          <SqlChart panel={panelFor(extensionId)} dashboardId="repo-health" />,
+        );
+      });
+
+    await show("extension-1");
+    await act(async () => {
+      extensionProps().onHeightChange?.(612);
+      extensionProps().onReady?.();
+    });
+    expect(wrapper().style.minHeight).toBe("");
+
+    // Same mounted panel, new extension: it loads again from the default.
+    await show("extension-2");
+    expect(extensionProps().extensionId).toBe("extension-2");
+    expect(extensionProps().initialHeight).toBe(180);
+    expect(wrapper().getAttribute("aria-busy")).toBe("true");
+    expect(wrapper().style.minHeight).toBe("180px");
+
+    await act(async () => {
+      extensionProps().onHeightChange?.(64);
+    });
+
+    // Switching back starts at the first extension's remembered height.
+    await show("extension-1");
+    expect(extensionProps().initialHeight).toBe(612);
+    expect(wrapper().style.minHeight).toBe("612px");
+  });
+
+  it("keeps the full-screen view's height apart from the dashboard card's", async () => {
+    const panel = {
+      id: "github-status",
+      title: "GitHub data",
+      sql: "",
+      source: "first-party" as const,
+      chartType: "extension" as const,
+      width: 3,
+      config: { extensionId: "extension-1" },
+    };
+    const extensionProps = () =>
+      mocks.embeddedExtensionProps as {
+        initialHeight?: number;
+        onHeightChange?: (height: number) => void;
+      };
+    const card = <SqlChart panel={panel} dashboardId="repo-health" />;
+    const fullScreen = (
+      <ChartFillHeight>
+        <SqlChart panel={panel} dashboardId="repo-health" />
+      </ChartFillHeight>
+    );
+    const remount = async (node: ReactNode) => {
+      act(() => root.unmount());
+      root = createRoot(container);
+      await act(async () => {
+        root.render(node);
+      });
+    };
+
+    await act(async () => {
+      root.render(card);
+    });
+    await act(async () => {
+      extensionProps().onHeightChange?.(64);
+    });
+
+    // The wider full-screen view wraps to its own height and remembers it.
+    await remount(fullScreen);
+    expect(extensionProps().initialHeight).toBe(180);
+    await act(async () => {
+      extensionProps().onHeightChange?.(40);
+    });
+
+    await remount(card);
+    expect(extensionProps().initialHeight).toBe(64);
+    await remount(fullScreen);
+    expect(extensionProps().initialHeight).toBe(40);
+  });
+
   it("shows a readable retry action when a chart query fails", async () => {
     const panel = {
       id: "signups",
@@ -756,6 +981,13 @@ describe("SqlChart refresh feedback", () => {
     expect(
       formatSqlChartError(new Error("signal is aborted without reason")),
     ).toBe("This chart load was interrupted. Try again.");
+    expect(
+      formatSqlChartError(
+        new Error(
+          "Action query-dashboard-panel failed: program_error: Sample orders file is missing",
+        ),
+      ),
+    ).toBe("program_error: Sample orders file is missing");
 
     const panel = {
       id: "signups",

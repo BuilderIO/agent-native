@@ -1,7 +1,7 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import { LINKED_COMPONENT_STRUCTURE_REFUSAL } from "@shared/code-layer";
 import { applyVisualEdit, buildCodeLayerProjection } from "@shared/code-layer";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 import type * as Y from "yjs";
 
 import type { ElementInfo } from "@/components/design/types";
@@ -9,7 +9,9 @@ import { elementInfoFromCodeLayerNode } from "@/pages/design-editor/code-layer-s
 import {
   captureContentUndoStackTop,
   captureYjsUndoStackTop,
+  type ContentHistoryChange,
   stampContentHistorySelectionAfter,
+  stampLocalContentHistorySelectionAfter,
   stampYjsUndoSelection,
   stampYjsUndoSelectionAfter,
   type ContentHistoryEntry,
@@ -37,6 +39,7 @@ export interface BooleanSubtractSelectionArgs {
   canEditDesign: boolean;
   contentHistorySelectionAfterRef: RefObject<ContentHistorySelectionAfterMap>;
   contentUndoStackRef: RefObject<ContentHistoryEntry[]>;
+  localContentUndoStackRef: RefObject<ContentHistoryChange[]>;
   files: DesignFile[];
   getFreshActiveContent: () => string;
   overviewSelectedScreenIds: string[];
@@ -53,6 +56,7 @@ export function runBooleanSubtractSelection({
   canEditDesign,
   contentHistorySelectionAfterRef,
   contentUndoStackRef,
+  localContentUndoStackRef,
   files,
   getFreshActiveContent,
   overviewSelectedScreenIds,
@@ -78,8 +82,10 @@ export function runBooleanSubtractSelection({
     targetIds.length !== selectedLayerIdsState.length ||
     targetIds.some((id) => !activeNodeIdSet.has(id))
   ) {
-    toast.error(t("designEditor.toasts.booleanSubtractUnsupported"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.booleanSubtractUnsupported"),
+      timeout: 4000,
     });
     return;
   }
@@ -94,14 +100,16 @@ export function runBooleanSubtractSelection({
     { source },
   );
   if (patch.result.status !== "applied") {
-    toast.error(
-      patch.result.message === LINKED_COMPONENT_STRUCTURE_REFUSAL
-        ? t("designEditor.componentInstances.linkedStructureUnsupported")
-        : patch.result.status === "unsupported"
-          ? t("designEditor.toasts.booleanSubtractUnsupported")
-          : t("designEditor.toasts.booleanSubtractFailed"),
-      { duration: 4000 },
-    );
+    toast.add({
+      type: "error",
+      title:
+        patch.result.message === LINKED_COMPONENT_STRUCTURE_REFUSAL
+          ? t("designEditor.componentInstances.linkedStructureUnsupported")
+          : patch.result.status === "unsupported"
+            ? t("designEditor.toasts.booleanSubtractUnsupported")
+            : t("designEditor.toasts.booleanSubtractFailed"),
+      timeout: 4000,
+    });
     return;
   }
 
@@ -115,6 +123,10 @@ export function runBooleanSubtractSelection({
   const contentUndoStackTopBeforeBoolean = captureContentUndoStackTop(
     contentUndoStackRef.current,
   );
+  const localContentUndoStackTopBeforeBoolean =
+    localContentUndoStackRef.current[
+      localContentUndoStackRef.current.length - 1
+    ];
   const publication = applyLocalContentUpdate(patch.content, {
     forcePreviewFullDocument: true,
     selectionBefore: selectionBeforeBoolean,
@@ -147,7 +159,7 @@ export function runBooleanSubtractSelection({
   setSelectedElement(wrapperInfo);
   stampYjsUndoSelectionAfter(
     undoManagerRef.current,
-    undoStackTopBeforeBoolean,
+    publication.yjsHistoryRecorded === true,
     {
       selectedElement: wrapperInfo,
       selectedLayerIds: [acceptedWrapper.id],
@@ -161,6 +173,14 @@ export function runBooleanSubtractSelection({
       overviewSelectedScreenIds,
       selectedLayerIds: [acceptedWrapper.id],
       activeFileId: activeFile.id,
+    },
+  );
+  stampLocalContentHistorySelectionAfter(
+    localContentUndoStackRef.current,
+    localContentUndoStackTopBeforeBoolean,
+    {
+      selectedElement: wrapperInfo,
+      selectedLayerIds: [acceptedWrapper.id],
     },
   );
 }

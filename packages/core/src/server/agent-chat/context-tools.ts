@@ -8,9 +8,116 @@ import {
   DATA_WIDGET_MAX_CHART_POINTS,
   DATA_WIDGET_MAX_ROWS,
   dataWidgetResultSchema,
+  isDataWidgetResult,
 } from "../../data-widgets/index.js";
+import { frameworkMcpTools } from "../../mcp/framework-tools.js";
 import { getRequestRunContext } from "../request-context.js";
 import { createOpenSettingsPageTool } from "./open-settings-page-tool.js";
+
+function isDataWidgetRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
+function normalizeDataWidgetToolInput(args: unknown): unknown {
+  if (!isDataWidgetRecord(args)) return args;
+  let normalizedArgs = args;
+  const table = args.table;
+  if (isDataWidgetRecord(table) && Array.isArray(table.columns)) {
+    const columns = table.columns;
+    const rows = table.rows;
+    if (Array.isArray(rows) && !rows.every(isDataWidgetRecord)) {
+      const keys = columns.map((column) => {
+        if (!isDataWidgetRecord(column) || typeof column.key !== "string") {
+          throw new ActionInputValidationError(
+            "Each table column needs a key before its rows can be rendered.",
+          );
+        }
+        return column.key;
+      });
+      if (new Set(keys).size !== keys.length) {
+        throw new ActionInputValidationError(
+          "Table column keys must be distinct.",
+        );
+      }
+      const normalizedRows = rows.map((row, index) => {
+        if (!Array.isArray(row) || row.length !== keys.length) {
+          throw new ActionInputValidationError(
+            `Table row ${index + 1} must provide one value for each column, in column order.`,
+          );
+        }
+        return Object.fromEntries(
+          keys.map((key, valueIndex) => [key, row[valueIndex]]),
+        );
+      });
+      normalizedArgs = { ...args, table: { ...table, rows: normalizedRows } };
+    }
+  }
+
+  const chartSeries = normalizedArgs.chartSeries;
+  if (!isDataWidgetRecord(chartSeries) || !Array.isArray(chartSeries.points)) {
+    return normalizedArgs;
+  }
+
+  const xKey = chartSeries.xKey;
+  const series = chartSeries.series;
+  if (typeof xKey !== "string" || !Array.isArray(series)) return normalizedArgs;
+
+  const seriesKeys = series.map((item) => {
+    if (!isDataWidgetRecord(item) || typeof item.key !== "string") {
+      throw new ActionInputValidationError(
+        "Each chart series needs a key before its points can be rendered.",
+      );
+    }
+    return item.key;
+  });
+  if (
+    new Set(seriesKeys).size !== seriesKeys.length ||
+    seriesKeys.includes(xKey)
+  ) {
+    throw new ActionInputValidationError(
+      "Chart xKey and series keys must be distinct.",
+    );
+  }
+  if (chartSeries.points.length === 0) {
+    throw new ActionInputValidationError(
+      "A chart needs at least one complete point.",
+    );
+  }
+
+  const data = chartSeries.points.map((point, index) => {
+    if (
+      !isDataWidgetRecord(point) ||
+      typeof point.xValue !== "string" ||
+      !point.xValue.trim()
+    ) {
+      throw new ActionInputValidationError(
+        `Chart point ${index + 1} needs a non-empty xValue and one numeric value per series.`,
+      );
+    }
+    const values = point.values;
+    if (
+      !Array.isArray(values) ||
+      values.length !== seriesKeys.length ||
+      values.some(
+        (value) => typeof value !== "number" || !Number.isFinite(value),
+      )
+    ) {
+      throw new ActionInputValidationError(
+        `Chart point ${index + 1} must provide one finite numeric value for each series, in series order.`,
+      );
+    }
+    return Object.fromEntries([
+      [xKey, point.xValue],
+      ...seriesKeys.map((key, valueIndex) => [key, values[valueIndex]]),
+    ]);
+  });
+
+  const { points: _points, ...chartSeriesWithoutPoints } = chartSeries;
+  return {
+    ...normalizedArgs,
+    chartSeries: { ...chartSeriesWithoutPoints, data },
+  };
+}
 
 export const FRAMEWORK_CONTEXT_SECTIONS: Record<string, string> = {
   embeds: `### Inline Embeds
@@ -159,7 +266,7 @@ Agent-Native Plan, a Plan artifact, or the Plans app.
 - The user explicitly asks you to communicate with a different app
 - The requested outcome depends on data or a capability only another deployed app can provide
 
-For brand-consistent generated media, use agent "assets" unless the current app has its own generation action that already delegates there. Keep returned asset IDs and URLs verbatim.
+For brand media, use agent "assets" only when the user asks for its brand library or an asset/capability only Assets can provide. Ordinary image generation stays in the current app. Keep returned asset IDs and URLs verbatim.
 
 If \`call-agent\` says a downstream agent accepted the subtask and will post its result separately, do not call that same agent again for the same subtask. Continue any remaining work and answer with the completed results you have.`,
 
@@ -208,7 +315,7 @@ The \`db-*\` tools ONLY query the app's own SQL database. They do NOT reach exte
 
 export function createFrameworkContextEntry(): Record<string, ActionEntry> {
   const topicList = Object.keys(FRAMEWORK_CONTEXT_SECTIONS).join(", ");
-  return {
+  return frameworkMcpTools({
     "get-framework-context": {
       tool: {
         description: `Read detailed framework instructions for a specific capability. Available topics: ${topicList}. Call with topic="all" to get everything.`,
@@ -236,11 +343,11 @@ export function createFrameworkContextEntry(): Record<string, ActionEntry> {
       },
       readOnly: true,
     },
-  };
+  });
 }
 
 export function createRefreshScreenEntry(): Record<string, ActionEntry> {
-  return {
+  return frameworkMcpTools({
     "refresh-screen": {
       readOnly: true,
       dedupe: false,
@@ -270,7 +377,7 @@ export function createRefreshScreenEntry(): Record<string, ActionEntry> {
         return `refreshed${scope ? ` (scope: ${scope})` : ""}`;
       },
     },
-  };
+  });
 }
 
 const SCREEN_REFRESH_KEY = "__screen_refresh__";
@@ -286,7 +393,7 @@ export function appStateKeyForBrowserTab(
 }
 
 export function createUrlTools(): Record<string, ActionEntry> {
-  return {
+  return frameworkMcpTools({
     "set-search-params": {
       readOnly: true,
       tool: {
@@ -318,7 +425,11 @@ export function createUrlTools(): Record<string, ActionEntry> {
         const merge = (args as any)?.merge !== "false";
         const { writeAppState } =
           await import("../../application-state/script-helpers.js");
-        await writeAppState(
+        const { withAuthorizedFrameworkUrlTool } =
+          await import("../../application-state/navigate-write-guard.js");
+        const writeUrlCommand = (key: string, value: Record<string, unknown>) =>
+          withAuthorizedFrameworkUrlTool(() => writeAppState(key, value));
+        await writeUrlCommand(
           appStateKeyForBrowserTab(
             "__set_url__",
             getRequestRunContext()?.browserTabId,
@@ -377,7 +488,11 @@ export function createUrlTools(): Record<string, ActionEntry> {
         const merge = (args as any)?.merge !== "false";
         const { writeAppState } =
           await import("../../application-state/script-helpers.js");
-        await writeAppState(
+        const { withAuthorizedFrameworkUrlTool } =
+          await import("../../application-state/navigate-write-guard.js");
+        const writeUrlCommand = (key: string, value: Record<string, unknown>) =>
+          withAuthorizedFrameworkUrlTool(() => writeAppState(key, value));
+        await writeUrlCommand(
           appStateKeyForBrowserTab(
             "__set_url__",
             getRequestRunContext()?.browserTabId,
@@ -397,7 +512,7 @@ export function createUrlTools(): Record<string, ActionEntry> {
     },
     "open-settings-page": createOpenSettingsPageTool(),
     "ask-question": createAskQuestionTool(),
-  };
+  });
 }
 
 function parseAskQuestion(args: any) {
@@ -410,15 +525,23 @@ function parseAskQuestion(args: any) {
 
   let parsedOptions: unknown;
   try {
-    parsedOptions = JSON.parse(String(args?.options ?? "[]"));
+    parsedOptions = Array.isArray(args?.options)
+      ? args.options
+      : JSON.parse(String(args?.options));
   } catch {
     throw new ActionInputValidationError(
       "'options' must be a JSON array of { label, value?, description?, recommended? }.",
     );
   }
-  if (!Array.isArray(parsedOptions) || parsedOptions.length === 0) {
+  if (!Array.isArray(parsedOptions)) {
     throw new ActionInputValidationError(
-      "'options' must be a non-empty JSON array of { label, value?, description?, recommended? }.",
+      "'options' must be a JSON array of { label, value?, description?, recommended? }.",
+    );
+  }
+
+  if (parsedOptions.length === 0 && (allowMultiple || !allowFreeText)) {
+    throw new ActionInputValidationError(
+      "An empty options array asks for a written answer. Enable free text and disable multiple selection.",
     );
   }
 
@@ -454,7 +577,7 @@ function parseAskQuestion(args: any) {
       return option;
     })
     .filter((opt): opt is AskOption => opt !== null);
-  if (options.length === 0) {
+  if (parsedOptions.length > 0 && options.length === 0) {
     throw new ActionInputValidationError(
       "'options' must contain at least one option with a label.",
     );
@@ -463,49 +586,87 @@ function parseAskQuestion(args: any) {
   return { question, header, allowMultiple, allowFreeText, options };
 }
 
+const MAX_ASK_QUESTIONS = 4;
+
+function parseAskQuestions(args: unknown) {
+  const raw =
+    typeof args === "object" && args !== null
+      ? (args as { questions?: unknown }).questions
+      : undefined;
+  if (raw === undefined || raw === null || raw === "") {
+    return { questions: [parseAskQuestion(args)] };
+  }
+  let parsed: unknown = raw;
+  if (!Array.isArray(raw)) {
+    try {
+      parsed = JSON.parse(String(raw));
+    } catch {
+      throw new ActionInputValidationError(
+        "'questions' must be a JSON array of { question, header?, options, allowMultiple?, allowFreeText? }.",
+      );
+    }
+  }
+  if (
+    !Array.isArray(parsed) ||
+    parsed.length === 0 ||
+    parsed.length > MAX_ASK_QUESTIONS
+  ) {
+    throw new ActionInputValidationError(
+      `'questions' must be a JSON array of 1 to ${MAX_ASK_QUESTIONS} questions.`,
+    );
+  }
+  return {
+    questions: parsed.map(parseAskQuestion),
+  };
+}
+
 function createAskQuestionTool(): ActionEntry {
   const entry = {
     endsTurn: true,
     tool: {
       description:
-        "Ask the user a multiple-choice clarifying question and render it inline in the chat. Use this ONLY when you are genuinely blocked on a decision you cannot resolve from context and a wrong guess would be costly — an ambiguous metric, date range, or grain; a real fork in approach. Present 2-5 concrete options and mark the most likely one recommended. Do NOT use it for confirmations, for things the user already specified, or to dodge easy work you could just do. Calling this ends the turn: one question per turn, and any other tool call you emit alongside it will not run.",
+        "Ask 1-4 questions in a card above the message box when the user requests questions or a costly decision is unresolved. Skip confirmations and details already provided. Use `question` and `options` for one question or `questions` for several answered together. For a custom title, name or other written answer, use an empty options array. For choices, mark the likely option recommended. This ends the turn. Other tool calls in the same response will not run.",
       parameters: {
         type: "object",
         properties: {
           question: {
             type: "string",
             description:
-              "The complete question to ask the user. Clear, specific, ends with a question mark.",
+              "The question, with the context needed to choose, ending in a question mark. Omit it with `questions`.",
+          },
+          questions: {
+            type: "string",
+            description:
+              'Instead of `question` and `options`: a JSON array of 1-4 `{ "question", "header"?, "options", "allowMultiple"?, "allowFreeText"? }`, each field as below.',
           },
           header: {
             type: "string",
             description:
-              'Optional very short label (max ~12 chars) shown as a chip/heading above the question, e.g. "Date range", "Approach", "Library".',
+              'Optional short chip label (about 12 characters), e.g. "Date range".',
           },
           options: {
             type: "string",
             description:
-              'A JSON array of 2-4 distinct, mutually-exclusive options (unless `allowMultiple` is true), each `{ "label": string, "value"?: string, "description"?: string, "preview"?: string, "recommended"?: boolean }`. `label` is 1-5 words; `description` explains the trade-off; `preview` is optional content (mockup, code snippet, short comparison) rendered under the option. `value` defaults to `label` when omitted. Mark the most likely option `"recommended": true`. Do NOT add an "Other" option — free text is provided automatically when `allowFreeText` is on.',
+              'Use [] for a written answer, without placeholder choices. Otherwise provide a JSON array of 2-4 distinct options (exclusive unless `allowMultiple`), each `{ "label", "value"?, "recommended"? }`. The user sees only the label, on one line, so it says what you would do, specific to this case, in 3-10 words ("Checker fix only", not "Option A"); context every option shares goes in the question. `value` defaults to `label`. Add no "Other" option: `allowFreeText` provides one.',
           },
           allowFreeText: {
             type: "string",
             description:
-              'Whether the user may also type a free-text "Other" answer. Keep this "true" (the default) for preferences and clarifying questions. Use "false" only when the underlying workflow can accept one of the enumerated values and cannot handle a custom answer.',
+              'Allow a typed "Other" answer. Keep "true" (the default) unless the workflow accepts only the listed values.',
             enum: ["true", "false"],
           },
           allowMultiple: {
             type: "string",
             description:
-              'Whether the user may select more than one option (multi-select). "true" or "false" (default).',
+              'Allow more than one option. "true" or "false" (the default).',
             enum: ["true", "false"],
           },
         },
-        required: ["question", "options"],
+        required: [],
       },
     },
     run: async (args) => {
-      const { question, header, allowMultiple, allowFreeText, options } =
-        args as ReturnType<typeof parseAskQuestion>;
+      const { questions } = args as ReturnType<typeof parseAskQuestions>;
 
       const askingRunCtx = getRequestRunContext();
       const askingThreadId =
@@ -514,10 +675,13 @@ function createAskQuestionTool(): ActionEntry {
           : undefined;
       const payload = {
         ...(askingThreadId ? { threadId: askingThreadId } : {}),
-        questions: [
-          {
-            id: "q1",
-            type: "text-options" as const,
+        questions: questions.map(
+          (
+            { question, header, allowMultiple, allowFreeText, options },
+            index,
+          ) => ({
+            id: `q${index + 1}`,
+            type: options.length ? "text-options" : "freeform",
             question,
             ...(header ? { header } : {}),
             required: !allowFreeText,
@@ -526,8 +690,8 @@ function createAskQuestionTool(): ActionEntry {
             includeExplore: false,
             includeDecide: false,
             options,
-          },
-        ],
+          }),
+        ),
       };
 
       const { writeAppState } =
@@ -544,15 +708,20 @@ function createAskQuestionTool(): ActionEntry {
   } satisfies ActionEntry;
   const action = defineAction({
     description: entry.tool.description,
-    schema: z.unknown().transform(parseAskQuestion),
+    schema: z.unknown().transform(parseAskQuestions),
     endsTurn: true,
     run: entry.run,
   });
   return { ...entry, run: action.run };
 }
 
-export function createDataWidgetActionEntries(): Record<string, ActionEntry> {
-  return {
+export function createDataWidgetActionEntries(
+  validateDataWidget?: (
+    input: Parameters<ActionEntry["run"]>[0],
+    context: Parameters<ActionEntry["run"]>[1],
+  ) => void | Promise<void>,
+): Record<string, ActionEntry> {
+  return frameworkMcpTools({
     "render-data-widget": {
       readOnly: true,
       parallelSafe: true,
@@ -588,7 +757,41 @@ export function createDataWidgetActionEntries(): Record<string, ActionEntry> {
             display: {
               type: "object",
               description:
-                "Optional display metadata: title, description, primaryAction.",
+                "Optional display metadata: title, description, primaryAction, sources, and actions.",
+              properties: {
+                actions: {
+                  type: "array",
+                  items: {
+                    oneOf: [
+                      {
+                        type: "object",
+                        properties: {
+                          id: { type: "string" },
+                          type: { type: "string", enum: ["link"] },
+                          label: { type: "string" },
+                          href: { type: "string" },
+                          icon: {
+                            type: "string",
+                            enum: ["explore", "camera", "notebook"],
+                          },
+                          presentation: { type: "string", enum: ["icon"] },
+                        },
+                        required: ["type", "label", "href"],
+                      },
+                      {
+                        type: "object",
+                        properties: {
+                          id: { type: "string" },
+                          type: { type: "string", enum: ["copy"] },
+                          label: { type: "string" },
+                          text: { type: "string" },
+                        },
+                        required: ["type", "label", "text"],
+                      },
+                    ],
+                  },
+                },
+              },
             },
             table: {
               type: "object",
@@ -598,14 +801,96 @@ export function createDataWidgetActionEntries(): Record<string, ActionEntry> {
             chartSeries: {
               type: "object",
               description:
-                "For data-chart/data-insights: { type: 'bar'|'line'|'area', title?, xKey, series: [{ key, label, color? }], data, sampled? }.",
+                "For data-chart/data-insights: { type: 'bar'|'line'|'area', title?, xKey, series: [{ key, label, color? }], data, sampled? }. Optional display controls include contentHeight from 1 to 1200 px, contentPadding from 0 to 64 px, labelFontFamily (sans, serif, mono), label font sizes and weights, valueAxisTickInterval, and horizontalCategoryGapRatio; these apply only to chart rendering.",
+              properties: {
+                contentHeight: {
+                  type: "number",
+                  minimum: 1,
+                  maximum: 1200,
+                  description: "Optional chart body height in pixels.",
+                },
+                contentPadding: {
+                  type: "number",
+                  minimum: 0,
+                  maximum: 64,
+                  description: "Optional inner chart body padding in pixels.",
+                },
+                labelFontFamily: {
+                  type: "string",
+                  enum: ["sans", "serif", "mono"],
+                  description:
+                    "Optional label font token; sans follows the app theme font.",
+                },
+                labelFontSize: {
+                  type: "integer",
+                  minimum: 8,
+                  maximum: 24,
+                },
+                axisTitleFontSize: {
+                  type: "integer",
+                  minimum: 8,
+                  maximum: 24,
+                },
+                axisTitleFontWeight: {
+                  type: "number",
+                  enum: [400, 500],
+                },
+                valueLabelFontSize: {
+                  type: "integer",
+                  minimum: 8,
+                  maximum: 24,
+                },
+                valueLabelFontWeight: {
+                  type: "number",
+                  enum: [400, 500],
+                },
+                valueAxisTickInterval: {
+                  type: "number",
+                  minimum: 1e-12,
+                  description:
+                    "Optional positive step for numeric value-axis labels and grid lines; it must produce between 1 and 100 ticks for the chart's value range.",
+                },
+                horizontalCategoryGapRatio: {
+                  type: "number",
+                  minimum: 0,
+                  maximum: 0.9,
+                  description:
+                    "Optional fraction of each horizontal-bar category slot left empty. Defaults to the existing spacing; use 0.08 for an 8% gap.",
+                },
+                actions: {
+                  type: "array",
+                  items: {
+                    type: "object",
+                    properties: {
+                      label: { type: "string" },
+                      href: { type: "string" },
+                      icon: {
+                        type: "string",
+                        enum: ["explore", "camera", "notebook"],
+                      },
+                      presentation: { type: "string", enum: ["icon"] },
+                    },
+                    required: ["label", "href"],
+                  },
+                },
+              },
             },
           },
           required: ["widget"],
         },
       },
-      run: async (args) =>
-        clampDataWidgetRows(dataWidgetResultSchema.parse(args)),
+      run: async (args, context) => {
+        const result = dataWidgetResultSchema.parse(
+          normalizeDataWidgetToolInput(args),
+        );
+        if (!isDataWidgetResult(result)) {
+          throw new ActionInputValidationError(
+            "The data widget result is not renderable.",
+          );
+        }
+        await validateDataWidget?.(args, context);
+        return clampDataWidgetRows(result);
+      },
     },
-  };
+  });
 }

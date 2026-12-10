@@ -1,7 +1,7 @@
-import { IconSearch } from "@tabler/icons-react";
+import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
+import { Cross2Icon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { forwardRef } from "react";
-
-import { Input } from "@/components/ui/input";
 
 // The search row under a left-panel header. Layers and Tokens both open it from
 // a header search button, so the field itself is shared.
@@ -10,29 +10,53 @@ export const LeftPanelSearchField = forwardRef<
   {
     value: string;
     placeholder: string;
+    /** Names the clear button; without it the field has none. */
+    clearLabel?: string;
     onValueChange: (value: string) => void;
     onEscapeWhenEmpty: () => void;
   }
 >(function LeftPanelSearchField(
-  { value, placeholder, onValueChange, onEscapeWhenEmpty },
+  { value, placeholder, clearLabel, onValueChange, onEscapeWhenEmpty },
   ref,
 ) {
+  const hasValue = Boolean(value);
   return (
     <div className="shrink-0 p-1.5">
-      <div className="relative">
-        <IconSearch className="pointer-events-none absolute left-1.5 top-1/2 size-3 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          ref={ref}
-          value={value}
-          onChange={(event) => onValueChange(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Escape" && !value.trim()) onEscapeWhenEmpty();
-          }}
-          placeholder={placeholder}
-          aria-label={placeholder}
-          className="h-6 rounded-[4px] border-[var(--design-editor-control-border)] bg-[var(--design-editor-control-bg)] pl-6 text-[11px] shadow-none placeholder:text-muted-foreground/70 focus-visible:ring-1 focus-visible:ring-[var(--design-editor-accent-color)]"
-        />
-      </div>
+      <Input
+        ref={ref}
+        value={value}
+        onChange={(event) => onValueChange(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key !== "Escape") return;
+          event.stopPropagation();
+          if (hasValue) onValueChange("");
+          else onEscapeWhenEmpty();
+        }}
+        placeholder={placeholder}
+        aria-label={placeholder}
+      >
+        <InputSlot side="left">
+          <MagnifyingGlassIcon aria-hidden="true" />
+        </InputSlot>
+        {clearLabel && hasValue ? (
+          <InputSlot side="right">
+            <IconButton
+              type="button"
+              variant="ghost"
+              size="sm"
+              aria-label={clearLabel}
+              title={clearLabel}
+              onClick={() => {
+                onValueChange("");
+                onEscapeWhenEmpty();
+              }}
+              color="gray"
+            >
+              <Cross2Icon />
+            </IconButton>
+          </InputSlot>
+        ) : null}
+      </Input>
     </div>
   );
 });

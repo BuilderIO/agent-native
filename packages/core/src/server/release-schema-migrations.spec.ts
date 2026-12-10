@@ -34,7 +34,7 @@ async function columns(
 
 describe("framework release schema migrations", () => {
   it("creates the chat thread schema used by active-run ownership reads", async () => {
-    const db = await createTestPglite();
+    const db = await createTestPglite({ reuseEmptyBootstrap: true });
     await applyMigrations(db, CHAT_THREAD_SCHEMA_MIGRATIONS);
     expect(await columns(db, "chat_threads")).toEqual(
       expect.arrayContaining([
@@ -49,10 +49,13 @@ describe("framework release schema migrations", () => {
     expect(await columns(db, "chat_thread_shares")).toEqual(
       expect.arrayContaining(["resource_id", "principal_id"]),
     );
+    expect(await columns(db, "agent_chat_submission_inbox")).toContain(
+      "retry_count",
+    );
     await db.close();
   });
   it("creates the run and event columns used by failure diagnostics", async () => {
-    const db = await createTestPglite();
+    const db = await createTestPglite({ reuseEmptyBootstrap: true });
     await applyMigrations(db, AGENT_RUN_MIGRATIONS);
     expect(await columns(db, "agent_runs")).toEqual(
       expect.arrayContaining([
@@ -70,12 +73,36 @@ describe("framework release schema migrations", () => {
       "result_is_string",
     );
     expect(await columns(db, "agent_tool_ledger")).toEqual(
-      expect.arrayContaining(["artifacts_json", "chat_ui_result_json"]),
+      expect.arrayContaining([
+        "artifacts_json",
+        "chat_ui_result_json",
+        "arguments_hash",
+      ]),
+    );
+    expect(await columns(db, "agent_runs")).toContain("worker_generation");
+    expect(await columns(db, "agent_execution_leases")).toEqual(
+      expect.arrayContaining([
+        "thread_id",
+        "turn_id",
+        "generation",
+        "owner_run_id",
+        "lease_expires_at",
+      ]),
+    );
+    expect(await columns(db, "agent_execution_steps")).toEqual(
+      expect.arrayContaining([
+        "step_id",
+        "operation_id",
+        "replay_policy",
+        "status",
+        "generation",
+        "result_json",
+      ]),
     );
     await db.close();
   });
   it("creates harness schemas and tolerates rerunning their migrations", async () => {
-    const db = await createTestPglite();
+    const db = await createTestPglite({ reuseEmptyBootstrap: true });
     await applyMigrations(db, AGENT_HARNESS_SESSION_MIGRATIONS);
     await applyMigrations(db, AGENT_HARNESS_SESSION_MIGRATIONS);
     await applyMigrations(db, USAGE_ALERT_MIGRATIONS);
@@ -117,7 +144,7 @@ describe("framework release schema migrations", () => {
     await db.close();
   });
   it("creates the remote-device schema before Portal requests run", async () => {
-    const db = await createTestPglite();
+    const db = await createTestPglite({ reuseEmptyBootstrap: true });
     await applyMigrations(db, REMOTE_DEVICE_MIGRATIONS);
     expect(await columns(db, "integration_remote_devices")).toEqual(
       expect.arrayContaining([

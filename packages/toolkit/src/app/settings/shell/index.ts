@@ -8,7 +8,13 @@ export const SettingsShell = lazy(() =>
     default: module.SettingsShell,
   })),
 );
-export type { SettingsShellProps } from "./SettingsShell.js";
+// Apps with their own settings navigation can reuse personal skills management.
+export const SkillsSettingsPage = lazy(() => import("./pages/skills.js"));
+export type {
+  AppSettingsNavigationItem,
+  AppSettingsNavigationSection,
+  SettingsShellProps,
+} from "./SettingsShell.js";
 export { SettingsShellSkeleton } from "./SettingsShellSkeleton.js";
 export {
   canManageOrganizationPages,
@@ -22,9 +28,11 @@ export {
   sortSettingsPages,
   subscribeSettingsPages,
   unregisterSettingsPage,
+  type AppSettingsPageDefinition,
   type CoreSettingsPageId,
   type SettingsPageContext,
   type SettingsPageDefinition,
+  type SchemaSettingsPageDefinition,
   type SettingsPageGroup,
   type SettingsPageIcon,
   type SettingsPageProps,
@@ -38,6 +46,9 @@ export {
   type SettingsBridgeInput,
 } from "./bridge.js";
 export {
+  // Apps with their own settings chrome that mount a shared page directly
+  // supply the shell context the page reads.
+  SettingsShellProvider,
   useSettingsPageHeader,
   useSettingsShell,
   type SettingsPageHeader,

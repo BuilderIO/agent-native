@@ -2,6 +2,7 @@ import { appPath, expandAllLayers } from "./helpers";
 import {
   expect,
   expectOnlyChanged,
+  normalizeStyleAttribute,
   styleOf,
   test,
   type App,
@@ -105,25 +106,35 @@ async function openSeeded(app: App, html: string) {
   return id;
 }
 
-async function clickDesign(app: App, x: number, y: number) {
+async function clickDesign(
+  app: App,
+  x: number,
+  y: number,
+  modifiers: (typeof MOD)[] = [],
+) {
   const point = await app.pagePoint(x, y);
+  for (const key of modifiers) await app.page.keyboard.down(key);
   await app.page.mouse.click(point.x, point.y);
+  for (const key of modifiers) await app.page.keyboard.up(key);
   return point;
 }
 
 /** Indexes of the selected rows among the Layers rows named `name`, top row first (the frontmost layer). */
 async function selectedRowsNamed(app: App, name: string) {
-  return app.page
-    .getByRole("tree", { name: "Layers" })
-    .locator('[role="treeitem"]')
-    .filter({
-      has: app.page.locator(`[data-layer-row-button] span[title="${name}"]`),
-    })
-    .evaluateAll((rows) =>
-      rows.flatMap((row, index) =>
-        row.getAttribute("aria-selected") === "true" ? [index] : [],
-      ),
-    );
+  return (
+    app.page
+      .getByRole("tree", { name: "Layers" })
+      .locator('[role="treeitem"]')
+      // oracle-change: the treeitem is itself the row button now, so the title span is matched directly inside it.
+      .filter({
+        has: app.page.locator(`span[title="${name}"]`),
+      })
+      .evaluateAll((rows) =>
+        rows.flatMap((row, index) =>
+          row.getAttribute("aria-selected") === "true" ? [index] : [],
+        ),
+      )
+  );
 }
 
 /** The canvas area the user can see: the container runs under the side panels, which overlay it. */
@@ -186,12 +197,13 @@ async function pickScreenTool(app: App) {
     .click();
   await app.page
     .getByRole("menuitem")
-    .filter({ hasText: "Screen" })
+    .filter({ hasText: "Page" })
     .first()
     .click();
+  // oracle-change: the Frame group's main button takes the armed tool's name, so an armed Page tool shows as Page.
   await expect(
     app.page.locator(
-      '[data-design-bottom-toolbar] button[aria-label="Screen"][aria-pressed="true"]',
+      '[data-design-bottom-toolbar] button[aria-label="Page"][aria-pressed="true"]',
     ),
   ).toHaveCount(1);
 }
@@ -305,7 +317,7 @@ test.describe("mobile app build", () => {
     expectOnlyChanged(homeBefore, await app.savedNodes(id), []);
   });
 
-  test("step 18: Cmd+D three times on Card produces 4 identically-named copies, each directly above the previous, ending selection on the newest copy", async ({
+  test("Cmd+D three times on Card creates four identically named copies above each other and selects the newest copy", async ({
     app,
   }) => {
     const id = await openSeeded(app, MOBILE_HOME_HTML);
@@ -337,14 +349,42 @@ test.describe("mobile app build", () => {
     ).toEqual(["header", "card", ...copies]);
     const original = before.get("card")!;
     const copiedTitles: string[] = [];
+    const normalizedStyles = await app.page.evaluate(
+      (styleStrings) =>
+        styleStrings.map((styleString) => {
+          const element = document.createElement("div");
+          element.setAttribute("style", styleString ?? "");
+          const properties = Array.from(
+            { length: element.style.length },
+            (_, index) => element.style.item(index),
+          ).sort();
+          return properties.map((property) => [
+            property,
+            element.style.getPropertyValue(property).trim(),
+            element.style.getPropertyPriority(property),
+          ]);
+        }),
+      [
+        original.attrs.style,
+        ...copies.map((copy) => after.get(copy)?.attrs.style ?? ""),
+      ],
+    );
     for (const copy of copies) {
-      expect(after.get(copy)?.attrs.style).toBe(original.attrs.style);
+      expect(
+        await normalizeStyleAttribute(app.page, after.get(copy)?.attrs.style),
+      ).toEqual(await normalizeStyleAttribute(app.page, original.attrs.style));
       const [title] = childrenOf(after, copy);
       copiedTitles.push(title);
       expect(after.get(title)).toMatchObject({
         text: "Sunrise Cafe",
         attrs: { "data-agent-native-layer-name": "Sunrise Cafe" },
       });
+    }
+    for (const [index, style] of normalizedStyles.slice(1).entries()) {
+      expect(
+        style,
+        `copy ${index + 1} keeps every inline CSS declaration and priority`,
+      ).toEqual(normalizedStyles[0]);
     }
     expectOnlyChanged(before, after, [...copies, ...copiedTitles]);
     await expandAllLayers(app.page);
@@ -356,7 +396,7 @@ test.describe("mobile app build", () => {
       .toEqual([0]);
   });
 
-  test("step 20: renaming one duplicate's title in the Layers panel only changes that layer, leaving Header's greeting and the original Card untouched", async ({
+  test("renaming one duplicate's title in Layers changes only that layer and leaves Header's greeting and the original Card untouched", async ({
     app,
   }) => {
     const id = await openSeeded(app, MOBILE_HOME_HTML);
@@ -410,8 +450,7 @@ test.describe("mobile app build", () => {
     ).toHaveCount(1);
   });
 
-  // fixme: fails on current main after the merge: Error: saved design has no __board__.html
-  test.fixme("dragging Card out of the Home screen onto the board reparents it to the board, and one undo restores it inside Home at the exact original position", async ({
+  test("dragging Card out of the Home screen onto the board reparents it to the board, and one undo restores it inside Home at the exact original position", async ({
     app,
   }) => {
     const id = await openSeeded(app, MOBILE_HOME_HTML);
@@ -476,11 +515,12 @@ test.describe("mobile app build", () => {
 });
 
 test.describe("landing page build", () => {
-  test('step 18: alt-dragging HeroImage duplicates it (original stays put, copy moves, copy is selected); one undo ("undo the nudge") removes the copy and restores the original selection', async ({
+  test("Alt-dragging HeroImage duplicates it, keeps the original in place, selects the moved copy, and one undo restores the original selection", async ({
     app,
   }) => {
     const id = await openSeeded(app, LANDING_HTML);
-    const grab = await clickDesign(app, 1080, 400);
+    // Cmd+click reaches HeroImage; a plain click takes Hero.
+    const grab = await clickDesign(app, 1080, 400, [MOD]);
     await expect.poll(() => app.selectedLayers()).toEqual(["HeroImage"]);
     const before = await app.savedNodes(id);
     const to = await app.pagePoint(1140, 440);

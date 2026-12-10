@@ -1,7 +1,8 @@
+import { reportWriteFailure } from "@agent-native/core/client/write-failure";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
 import { screenToCanvasPoint } from "@shared/canvas-math";
 import type { RefObject } from "react";
-import { toast } from "sonner";
 
 import { getScreenContentPointFromClient } from "@/components/design/design-canvas/coordinate-transforms";
 import { SURFACE_PADDING } from "@/components/design/multi-screen/overview-layout";
@@ -18,8 +19,11 @@ import {
   cloneHtmlLayerAtPosition,
   insertClonedHtmlLayers,
 } from "@/pages/design-editor/clone-and-pen-edit";
+import type { ApplyFileContentUpdateResult } from "@/pages/design-editor/commands/apply-file-content-update";
+import type { ApplyLocalContentUpdateResult } from "@/pages/design-editor/commands/apply-local-content-update";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
 import { escapeHtmlAttributeValue } from "@/pages/design-editor/dom-utils";
+import { readIframeScrollOffset } from "@/pages/design-editor/iframe-scroll";
 import {
   findScreenFrameAtCanvasPoint,
   getAllScreenFrameEntries,
@@ -34,6 +38,7 @@ export interface PastedImageFilesClientAnchor {
 export interface PastedImageFilesTarget {
   fileId: string;
   point: { x: number; y: number };
+  cascade?: boolean;
 }
 
 export function pngDensityScale(bytes: Uint8Array): number {
@@ -238,7 +243,7 @@ export function replacePastedMediaSource(
 }
 
 export interface PastedImageFilesArgs {
-  activeFile: DesignFile;
+  activeFile: DesignFile | undefined;
   applyFileContentUpdate: (
     fileId: string,
     nextContent: string,
@@ -251,7 +256,13 @@ export interface PastedImageFilesArgs {
       updatedAt?: string;
       clipboardMutation?: ClipboardContentMutationPublication;
     },
-  ) => void;
+  ) => ApplyFileContentUpdateResult | void;
+  applyFileContentUpdateRef?: RefObject<
+    PastedImageFilesArgs["applyFileContentUpdate"]
+  >;
+  registerPendingPastedMedia?: (screenId: string, nodeId: string) => void;
+  isPendingPastedMediaCancelled?: (screenId: string, nodeId: string) => boolean;
+  clearPendingPastedMedia?: (screenId: string, nodeId: string) => void;
   applyLocalContentUpdate: (
     nextContent: string,
     options?: {
@@ -265,14 +276,14 @@ export interface PastedImageFilesArgs {
       updatedAt?: string;
       clipboardMutation?: ClipboardContentMutationPublication;
     },
-  ) => void;
+  ) => ApplyLocalContentUpdateResult | void;
+  activeFileIdRef?: RefObject<string | null | undefined>;
   boardFileId: string | undefined;
   canEditDesign: boolean;
   canvasContainerRef: RefObject<HTMLDivElement | null>;
   getVisibleCanvasRect: () => VisibleCanvasRect | null;
   canvasFrameGeometryById: CanvasFrameGeometryById;
   getFreshActiveContent: () => string;
-  getFreshActivePreviewContent?: () => string | null;
   getScreenContent: (screenId: string) => string;
   overviewScreens: OverviewScreen[];
   overviewSelectedScreenIds: string[];
@@ -282,6 +293,7 @@ export interface PastedImageFilesArgs {
     selector?: string | null,
     options?: { forceFullDocument?: boolean },
   ) => unknown;
+  selectionRevisionRef?: RefObject<number>;
   selectInsertedLayers: (
     screenId: string,
     content: string,
@@ -342,7 +354,9 @@ export function getOverviewCanvasCenter(container: HTMLDivElement | null): {
 export function runPastedImageFiles(
   {
     activeFile,
+    activeFileIdRef,
     applyFileContentUpdate,
+    applyFileContentUpdateRef,
     applyLocalContentUpdate,
     boardFileId,
     canEditDesign,
@@ -350,12 +364,15 @@ export function runPastedImageFiles(
     getVisibleCanvasRect,
     canvasFrameGeometryById,
     getFreshActiveContent,
-    getFreshActivePreviewContent,
     getScreenContent,
     overviewScreens,
     overviewSelectedScreenIds,
     pasteCascadeRef,
+    registerPendingPastedMedia,
+    isPendingPastedMediaCancelled,
+    clearPendingPastedMedia,
     replacePreviewContent,
+    selectionRevisionRef,
     selectInsertedLayers,
     t,
     uploadMediaFileForHtml,
@@ -365,29 +382,75 @@ export function runPastedImageFiles(
   files: File[],
   target?: PastedImageFilesTarget | PastedImageFilesClientAnchor,
 ) {
-  if (files.length === 0 || !canEditDesign) return false;
+  if (files.length === 0 || !canEditDesign || !activeFile) return false;
+
+  const isTargetFileActive = (fileId: string) =>
+    activeFileIdRef
+      ? activeFileIdRef.current === fileId
+      : activeFile.id === fileId;
+  const isCapturedActiveTarget = (fileId: string) =>
+    fileId === activeFile.id && isTargetFileActive(fileId);
+  const getTargetScreenContent = (fileId: string) =>
+    isCapturedActiveTarget(fileId)
+      ? getFreshActiveContent()
+      : getScreenContent(fileId);
+  const activeFileIdAtStart = activeFileIdRef?.current;
+  let expectedSelectionRevision = selectionRevisionRef?.current;
+  let lastSelectedFileIdByThisPaste: string | null = null;
+  const selectInsertedLayersIfCurrent = (
+    screenId: string,
+    content: string,
+    rootNodeIds: string[],
+  ) => {
+    if (
+      selectionRevisionRef &&
+      expectedSelectionRevision !== undefined &&
+      selectionRevisionRef.current !== expectedSelectionRevision
+    ) {
+      return;
+    }
+    if (activeFileIdRef) {
+      const currentActiveFileId = activeFileIdRef.current;
+      if (
+        currentActiveFileId !== activeFileIdAtStart &&
+        currentActiveFileId !== lastSelectedFileIdByThisPaste
+      ) {
+        return;
+      }
+    }
+    selectInsertedLayers(screenId, content, rootNodeIds);
+    lastSelectedFileIdByThisPaste = screenId;
+    expectedSelectionRevision = selectionRevisionRef?.current;
+  };
 
   const insertFilesAtPoint = (
     targetFileId: string,
     localPoint: { x: number; y: number } | (() => { x: number; y: number }),
   ) => {
     const applyDurableContent = (nextContent: string) => {
-      if (targetFileId === activeFile?.id) {
-        applyLocalContentUpdate(nextContent, {
+      if (isCapturedActiveTarget(targetFileId)) {
+        const publication = applyLocalContentUpdate(nextContent, {
           forcePreviewFullDocument: true,
         });
+        return !publication || publication.status === "accepted";
       } else {
-        applyFileContentUpdate(targetFileId, nextContent, {
+        const publication = (
+          applyFileContentUpdateRef?.current ?? applyFileContentUpdate
+        )(targetFileId, nextContent, {
           forcePreviewFullDocument: true,
+          skipPreview: !isTargetFileActive(targetFileId),
         });
+        return !publication || publication.status === "accepted";
       }
     };
 
+    const cascades = !target || ("fileId" in target && target.cascade);
+    let batchIndex = 0;
     const topLeftFor = (size: { width: number; height: number }) => {
       const centre =
         typeof localPoint === "function" ? localPoint() : localPoint;
-      const cascadeOffset = target ? 0 : pasteCascadeRef.current * 16;
-      if (!target) pasteCascadeRef.current += 1;
+      const cascadeOffset =
+        (cascades ? pasteCascadeRef.current++ : batchIndex++) * 16;
       return {
         x: Math.round(centre.x - size.width / 2 + cascadeOffset),
         y: Math.round(centre.y - size.height / 2 + cascadeOffset),
@@ -400,19 +463,22 @@ export function runPastedImageFiles(
         ? buildPastedSvgLayer(markup, svgLayerName(file.name))
         : null;
       if (!layer) return false;
-      const baseContent =
-        targetFileId === activeFile?.id
-          ? getFreshActiveContent()
-          : (getScreenContent(targetFileId) ?? "");
+      const baseContent = getTargetScreenContent(targetFileId);
       const inserted = insertClonedHtmlLayers(baseContent, [layer.html], {
         positions: [{ ...topLeftFor(layer), space: "visual" }],
       });
       if (!inserted) {
-        toast.error(t("designEditor.toasts.duplicateElementFailed"));
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.duplicateElementFailed"),
+        });
         return true;
       }
-      applyDurableContent(inserted.content);
-      selectInsertedLayers(
+      if (!applyDurableContent(inserted.content)) {
+        toast.add({ type: "error", title: t("common.genericError") });
+        return true;
+      }
+      selectInsertedLayersIfCurrent(
         targetFileId,
         inserted.content,
         inserted.rootNodeIds,
@@ -425,13 +491,10 @@ export function runPastedImageFiles(
         if (isSvgFile(file) && (await insertSvgFile(file))) continue;
         const isVideo = file.type.toLowerCase().startsWith("video/");
         if (!isVideo && !file.type.toLowerCase().startsWith("image/")) {
-          toast.error(t("common.genericError"));
+          toast.add({ type: "error", title: t("common.genericError") });
           continue;
         }
-        const baseContent =
-          targetFileId === activeFile?.id
-            ? getFreshActiveContent()
-            : (getScreenContent(targetFileId) ?? "");
+        const baseContent = getTargetScreenContent(targetFileId);
         const nodeId = uniqueLayerId("pasted-image");
         const previewUrl =
           typeof URL.createObjectURL === "function"
@@ -444,7 +507,7 @@ export function runPastedImageFiles(
             : await readPastedImageDimensions(file, previewUrl);
         } catch {
           if (previewUrl) URL.revokeObjectURL(previewUrl);
-          toast.error(t("common.genericError"));
+          toast.add({ type: "error", title: t("common.genericError") });
           continue;
         }
         const position = topLeftFor(dimensions);
@@ -463,7 +526,10 @@ export function runPastedImageFiles(
         });
         if (!previewContent) {
           if (previewUrl) URL.revokeObjectURL(previewUrl);
-          toast.error(t("designEditor.toasts.duplicateElementFailed"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.duplicateElementFailed"),
+          });
           continue;
         }
 
@@ -478,38 +544,32 @@ export function runPastedImageFiles(
                   ),
               ).find((media) => media.getAttribute("src") === previewUrl)
                 ?.dataset.agentNativeNodeId ?? nodeId);
-        if (previewUrl && targetFileId === activeFile?.id) {
-          replacePreviewContent(previewContent, null, {
-            forceFullDocument: true,
-          });
-        }
-        selectInsertedLayers(targetFileId, previewContent, [insertedNodeId]);
-
         try {
+          registerPendingPastedMedia?.(targetFileId, insertedNodeId);
+          if (previewUrl && isCapturedActiveTarget(targetFileId)) {
+            replacePreviewContent(previewContent, null, {
+              forceFullDocument: true,
+            });
+          }
           const imageUrl = await uploadMediaFileForHtml(file);
-          const durableContent =
-            targetFileId === activeFile?.id
-              ? getFreshActiveContent()
-              : (getScreenContent(targetFileId) ?? "");
+          const durableContent = getTargetScreenContent(targetFileId);
+          if (isPendingPastedMediaCancelled?.(targetFileId, insertedNodeId)) {
+            if (isCapturedActiveTarget(targetFileId)) {
+              replacePreviewContent(durableContent, null, {
+                forceFullDocument: true,
+              });
+            }
+            continue;
+          }
           const durableMediaUrl =
             imageUrl && !/^(?:blob|data):/i.test(imageUrl) ? imageUrl : null;
-          const activePreviewContent =
-            targetFileId === activeFile?.id
-              ? (getFreshActivePreviewContent?.() ?? null)
-              : null;
-          const deletedWhilePending =
-            activePreviewContent !== null &&
-            !activePreviewContent.includes(`"${insertedNodeId}"`);
-          const currentContent = activePreviewContent ?? durableContent;
           const replacedContent = replacePastedMediaSource(
-            currentContent,
+            durableContent,
             insertedNodeId,
             durableMediaUrl,
           );
           const nextContent =
-            replacedContent !== currentContent ||
-            !durableMediaUrl ||
-            deletedWhilePending
+            replacedContent !== durableContent || !durableMediaUrl
               ? replacedContent
               : (insertClonedHtmlLayers(
                   durableContent,
@@ -528,24 +588,36 @@ export function runPastedImageFiles(
                     preserveIncomingNodeIds: true,
                   },
                 )?.content ?? durableContent);
-          if (nextContent !== durableContent) applyDurableContent(nextContent);
-          if (!durableMediaUrl && targetFileId === activeFile?.id) {
+          if (
+            nextContent !== durableContent &&
+            !applyDurableContent(nextContent)
+          ) {
+            if (isCapturedActiveTarget(targetFileId)) {
+              replacePreviewContent(durableContent, null, {
+                forceFullDocument: true,
+              });
+            }
+            toast.add({ type: "error", title: t("common.genericError") });
+            continue;
+          }
+          if (!durableMediaUrl && isCapturedActiveTarget(targetFileId)) {
+            replacePreviewContent(nextContent, null, {
+              forceFullDocument: true,
+            });
+          }
+          selectInsertedLayersIfCurrent(targetFileId, nextContent, [
+            insertedNodeId,
+          ]);
+        } catch (error) {
+          const currentContent = getTargetScreenContent(targetFileId);
+          if (isCapturedActiveTarget(targetFileId)) {
             replacePreviewContent(currentContent, null, {
               forceFullDocument: true,
             });
           }
-        } catch {
-          const currentContent =
-            targetFileId === activeFile?.id
-              ? getFreshActiveContent()
-              : (getScreenContent(targetFileId) ?? "");
-          if (targetFileId === activeFile?.id) {
-            replacePreviewContent(currentContent, null, {
-              forceFullDocument: true,
-            });
-          }
-          toast.error(t("common.genericError"));
+          reportWriteFailure(error, { label: t("common.genericError") });
         } finally {
+          clearPendingPastedMedia?.(targetFileId, insertedNodeId);
           if (previewUrl) URL.revokeObjectURL(previewUrl);
         }
       }
@@ -584,18 +656,16 @@ export function runPastedImageFiles(
     const iframe = canvasContainerRef.current?.querySelector<HTMLIFrameElement>(
       "[data-design-preview-iframe]",
     );
+    const iframeScroll = readIframeScrollOffset(iframe);
     insertFilesAtPoint(
       targetFileId,
-      clientAnchor && iframe
+      clientAnchor && iframe && iframeScroll
         ? getScreenContentPointFromClient(
             clientAnchor.clientX,
             clientAnchor.clientY,
             iframe.getBoundingClientRect(),
             { width: iframe.offsetWidth, height: iframe.offsetHeight },
-            {
-              left: iframe.contentWindow?.scrollX ?? 0,
-              top: iframe.contentWindow?.scrollY ?? 0,
-            },
+            iframeScroll,
           )
         : getCenter,
     );

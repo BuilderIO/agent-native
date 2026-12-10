@@ -6,6 +6,50 @@ import {
 import type { RunReconcileOutcome } from "./RunStuckBanner.js";
 
 /**
+ * A run that yielded to a connection request ends on the server by design, so
+ * the server reporting it settled says nothing about a chat that is waiting on
+ * the user rather than on a response.
+ */
+export function isWaitingOnConnectionRequest(
+  thread: AgentThreadState,
+): boolean {
+  const openRequestRunIds = new Set(
+    Object.entries(thread.connectionRequests).flatMap(([id, request]) =>
+      request.status === "requested" || request.status === "connecting"
+        ? [thread.connectionRequestRunIds[id]]
+        : [],
+    ),
+  );
+  return (
+    thread.activeRunIds.length > 0 &&
+    thread.activeRunIds.every(
+      (runId) =>
+        thread.runs[runId]?.status === "awaiting_input" &&
+        openRequestRunIds.has(runId),
+    )
+  );
+}
+
+/**
+ * An approval pauses an active run until the user responds, and the server
+ * reports that run settled while it waits, so the server's answer says nothing
+ * about a lost ending. This follows `hasActiveAgentRuns`, which keeps the run
+ * active on the same grounds: a snapshot that restores the paused run before its
+ * approval request has no request entry to match, and reloading it would drop
+ * the card the user still has to answer.
+ */
+export function isWaitingOnApprovalRequest(thread: AgentThreadState): boolean {
+  return (
+    thread.activeRunIds.length > 0 &&
+    thread.activeRunIds.every(
+      (runId) =>
+        thread.runs[runId]?.status === "awaiting_approval" &&
+        hasActiveAgentRuns({ ...thread, activeRunIds: [runId] }),
+    )
+  );
+}
+
+/**
  * The server stopped tracking a run this chat still shows as running, so the
  * run's ending, and the tool-done events that refresh the app's data, never
  * arrived. Reload the thread from the server to settle it, then replay the

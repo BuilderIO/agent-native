@@ -1,10 +1,11 @@
-import { createApp } from "h3";
+import { createApp, defineEventHandler } from "h3";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   getOrgContext: vi.fn(),
   isRestricted: vi.fn(async () => false),
   writeBuilderCredentials: vi.fn(),
+  hasCompletedAutomaticBuilderSignup: vi.fn(async () => true),
   settings: new Map<string, Record<string, unknown>>(),
   track: vi.fn(),
   recordAudit: vi.fn(async () => undefined),
@@ -22,6 +23,7 @@ vi.mock("./personal-provider-key-policy.js", async (importOriginal) => ({
 vi.mock("./credential-provider.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./credential-provider.js")>()),
   writeBuilderCredentials: mocks.writeBuilderCredentials,
+  hasCompletedAutomaticBuilderSignup: mocks.hasCompletedAutomaticBuilderSignup,
 }));
 
 vi.mock("../settings/store.js", async (importOriginal) => ({
@@ -56,9 +58,12 @@ import {
 } from "./builder-browser.js";
 import {
   createBuilderProvisionHandler,
+  activateBuilderAccount,
+  reconcileBuilderSignupActivation,
   getBuilderConnectErrorKey,
   type BuilderOwnerContext,
 } from "./core-routes-plugin.js";
+import { SessionResolutionUnavailableError } from "./session-resolution-errors.js";
 
 const OWNER = "owner@example.com";
 const SESSION_TOKEN = "session-token-example";
@@ -168,6 +173,66 @@ afterEach(() => {
 });
 
 describe("POST /builder/provision", () => {
+  it("passes the server-owned signup receipt into credential persistence", async () => {
+    const app = createApp();
+    app.use(
+      PATH,
+      defineEventHandler((event) =>
+        activateBuilderAccount(event, {
+          ownerEmail: OWNER,
+          session: session(),
+          provisioningToken: signBuilderProvisioningToken(OWNER, SESSION_TOKEN),
+          requestedScope: null,
+          connectAttemptId: null,
+          tracking: {},
+          newAccountOnly: true,
+          signupActivationReceipt: "design_builder_signup_v1:server-attempt",
+        }),
+      ),
+    );
+    const response = await app.fetch(
+      new Request(`${ORIGIN}${PATH}`, { method: "POST" }),
+    );
+    expect(await response.json()).toEqual(
+      expect.objectContaining({ ok: true, scope: "user" }),
+    );
+    expect(mocks.writeBuilderCredentials).toHaveBeenCalledWith(
+      OWNER,
+      expect.anything(),
+      { automaticSignupReceipt: "design_builder_signup_v1:server-attempt" },
+    );
+  });
+
+  it("offers existing-account sign-in when a newly provisioned credential cannot be saved", async () => {
+    mocks.writeBuilderCredentials.mockRejectedValueOnce(
+      new Error("credential store unavailable"),
+    );
+    const response = await post({
+      provisioningToken: signBuilderProvisioningToken(OWNER, SESSION_TOKEN),
+    });
+    expect(response.status).toBe(409);
+    expect(await response.json()).toMatchObject({
+      ok: false,
+      code: "account_exists",
+    });
+    expect(mocks.writeBuilderCredentials).toHaveBeenCalledTimes(1);
+    expect(mocks.track).toHaveBeenCalledWith(
+      "builder connect failed",
+      expect.objectContaining({ reason: "credential_write_failed" }),
+      expect.anything(),
+    );
+  });
+
+  it("keeps a stored connection connected when post-write audit reporting fails", async () => {
+    mocks.recordAudit.mockRejectedValueOnce(new Error("audit unavailable"));
+    const response = await post({
+      provisioningToken: signBuilderProvisioningToken(OWNER, SESSION_TOKEN),
+    });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ ok: true, scope: "user" });
+    expect(mocks.writeBuilderCredentials).toHaveBeenCalledTimes(1);
+  });
+
   it("creates the account with one upstream call and stores its keys", async () => {
     mocks.settings.set("builder-disconnected", { at: 1 });
     mocks.settings.set(getBuilderConnectErrorKey(OWNER), { message: "old" });
@@ -310,8 +375,106 @@ describe("POST /builder/provision", () => {
     ]);
   });
 
-  it("reports an upstream failure as provision_failed without storing anything", async () => {
-    upstreamAnswers(500, { error: "boom" });
+  it("signs the request to the documented account endpoint", async () => {
+    await post({
+      provisioningToken: signBuilderProvisioningToken(OWNER, SESSION_TOKEN),
+    });
+    const [url, init] = upstream.mock.calls[0] ?? [];
+    expect(String(url)).toBe(
+      "https://api.builder.io/api/v1/accounts/agent-native",
+    );
+    expect(init?.headers).toMatchObject({
+      "Content-Type": "application/json",
+      "x-agent-native-account-version": "agent-native-account-v1",
+      "x-agent-native-account-timestamp": expect.stringMatching(/^\d+$/),
+      "x-agent-native-account-request-id": expect.any(String),
+      "x-agent-native-account-signature": expect.any(String),
+    });
+  });
+
+  it.each([
+    [401, { error: "bad signature" }, "provision_rejected", /rejected/],
+    [403, { error: "forbidden" }, "provision_rejected", /rejected/],
+    [429, { error: "slow down" }, "provision_rate_limited", /limiting/],
+    [400, { error: "bad email" }, "provision_invalid_request", /accept/],
+    [422, { error: "bad name" }, "provision_invalid_request", /accept/],
+    [500, { error: "boom" }, "provision_upstream_error", /trouble/],
+    [503, { error: "down" }, "provision_upstream_error", /trouble/],
+    [418, { error: "teapot" }, "provision_failed", /Couldn't create/],
+  ])(
+    "answers an upstream %i with its own typed code",
+    async (status, body, code, message) => {
+      upstreamAnswers(status, body);
+      const response = await post({
+        provisioningToken: signBuilderProvisioningToken(OWNER, SESSION_TOKEN),
+      });
+      expect(response.status).toBe(503);
+      const json = (await response.json()) as { code: string; message: string };
+      expect(json.code).toBe(code);
+      expect(json.message).toMatch(message);
+      expect(mocks.writeBuilderCredentials).not.toHaveBeenCalled();
+      expect(trackedEvents("builder connect failed")).toEqual([
+        expect.objectContaining({ reason: code, upstream_status: status }),
+      ]);
+    },
+  );
+
+  it("answers an unreachable Builder host as provision_unreachable", async () => {
+    upstream.mockRejectedValue(new TypeError("fetch failed"));
+    const response = await post({
+      provisioningToken: signBuilderProvisioningToken(OWNER, SESSION_TOKEN),
+    });
+    expect(response.status).toBe(503);
+    expect(await response.json()).toMatchObject({
+      ok: false,
+      code: "provision_unreachable",
+    });
+    expect(trackedEvents("builder connect failed")).toEqual([
+      expect.objectContaining({
+        reason: "provision_unreachable",
+        upstream_response_received: false,
+        upstream_status: null,
+      }),
+    ]);
+  });
+
+  it("answers a timed-out Builder request as provision_timeout", async () => {
+    upstream.mockRejectedValue(
+      Object.assign(new Error("aborted"), { name: "TimeoutError" }),
+    );
+    const response = await post({
+      provisioningToken: signBuilderProvisioningToken(OWNER, SESSION_TOKEN),
+    });
+    expect(await response.json()).toMatchObject({
+      ok: false,
+      code: "provision_timeout",
+    });
+  });
+
+  it("answers a non-JSON success body as provision_invalid_response", async () => {
+    upstream.mockResolvedValue(
+      new Response("<html>gateway</html>", {
+        status: 200,
+        headers: { "Content-Type": "text/html" },
+      }),
+    );
+    const response = await post({
+      provisioningToken: signBuilderProvisioningToken(OWNER, SESSION_TOKEN),
+    });
+    expect(await response.json()).toMatchObject({
+      ok: false,
+      code: "provision_invalid_response",
+    });
+  });
+
+  it("reports an upstream failure with its typed code without storing anything", async () => {
+    upstreamAnswers(500, {
+      code: "upstream_busy",
+      error: "Could not provision steve@example.com",
+      detail:
+        "Provider returned access_token: sensitive-token, client_secret='sensitive-secret', and private_key=private-value",
+      access_token: "sensitive-response-value",
+    });
 
     const response = await post({
       provisioningToken: signBuilderProvisioningToken(OWNER, SESSION_TOKEN),
@@ -320,9 +483,92 @@ describe("POST /builder/provision", () => {
     expect(response.status).toBe(503);
     expect(await response.json()).toMatchObject({
       ok: false,
-      code: "provision_failed",
+      code: "provision_upstream_error",
     });
     expect(mocks.writeBuilderCredentials).not.toHaveBeenCalled();
+    expect(trackedEvents("builder connect failed")).toEqual([
+      expect.objectContaining({
+        reason: "provision_upstream_error",
+        stage: "provision",
+        upstream_response_received: true,
+        upstream_status: 500,
+        upstream_body: JSON.stringify({
+          code: "upstream_busy",
+          error: "Could not provision [redacted-email]",
+          detail:
+            "Provider returned access_token: [redacted], client_secret=[redacted], and private_key=[redacted]",
+        }),
+      }),
+    ]);
+  });
+
+  it("redacts credentials inside escaped upstream JSON error strings", async () => {
+    upstreamAnswers(502, {
+      error: String.raw`Upstream returned {\"apiKey\":\"escaped-private-value\"}`,
+    });
+
+    const response = await post({
+      provisioningToken: signBuilderProvisioningToken(OWNER, SESSION_TOKEN),
+    });
+
+    expect(response.status).toBe(503);
+    const event = trackedEvents("builder connect failed")[0];
+    expect(event?.upstream_body).toContain("[redacted]");
+    expect(event?.upstream_body).not.toContain("escaped-private-value");
+  });
+
+  it("records status and a sanitized field summary for an invalid success response", async () => {
+    upstreamAnswers(200, {
+      credentials: {
+        privateKey: "sensitive-private-key",
+      },
+    });
+
+    const response = await post({
+      provisioningToken: signBuilderProvisioningToken(OWNER, SESSION_TOKEN),
+    });
+
+    expect(response.status).toBe(503);
+    expect(await response.json()).toMatchObject({
+      ok: false,
+      code: "provision_invalid_response",
+    });
+    expect(mocks.writeBuilderCredentials).not.toHaveBeenCalled();
+    expect(trackedEvents("builder connect failed")).toEqual([
+      expect.objectContaining({
+        reason: "provision_invalid_response",
+        upstream_response_received: true,
+        upstream_status: 200,
+        upstream_body: JSON.stringify({ fields: "credentials" }),
+      }),
+    ]);
+  });
+
+  it("records the diagnostic body read failure type", async () => {
+    const response = new Response(JSON.stringify({ credentials: {} }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
+    vi.spyOn(response, "clone").mockReturnValue({
+      text: async () => {
+        throw new TypeError("body stream unavailable");
+      },
+    } as Response);
+    upstream.mockResolvedValue(response);
+
+    const result = await post({
+      provisioningToken: signBuilderProvisioningToken(OWNER, SESSION_TOKEN),
+    });
+
+    expect(result.status).toBe(503);
+    expect(trackedEvents("builder connect failed")).toEqual([
+      expect.objectContaining({
+        upstream_response_received: true,
+        upstream_status: 200,
+        upstream_body: JSON.stringify({ fields: "credentials" }),
+        upstream_body_read_error_type: "TypeError",
+      }),
+    ]);
   });
 
   it("refuses an unverified email before calling Builder", async () => {
@@ -509,5 +755,65 @@ describe("POST /builder/provision", () => {
 
     expect(response.status).toBe(400);
     expect(upstream).not.toHaveBeenCalled();
+  });
+});
+
+describe("automatic signup receipt custody", () => {
+  it.each([
+    {
+      name: "solo",
+      context: { email: OWNER, orgId: null, role: null },
+      scope: { orgId: null, role: null, deny: expect.any(String) },
+    },
+    {
+      name: "organization owner",
+      context: { email: OWNER, orgId: "org-example", role: "owner" },
+      scope: { orgId: "org-example", role: "owner", deny: null },
+    },
+  ])(
+    "reconciles a $name through its effective credential scope",
+    async ({ context, scope }) => {
+      mocks.getOrgContext.mockResolvedValue(context);
+      mocks.hasCompletedAutomaticBuilderSignup.mockClear();
+      const app = createApp();
+      app.use(
+        "/receipt",
+        defineEventHandler(async (event) => ({
+          recovered: await reconcileBuilderSignupActivation(event, session(), {
+            experimentId: "clips_builder_signup_v1",
+            attempt: "receipt-attempt",
+            startedAt: 100,
+          }),
+        })),
+      );
+      const r = await app.fetch(new Request(ORIGIN + "/receipt"));
+      expect(await r.json()).toEqual({ recovered: true });
+      expect(mocks.hasCompletedAutomaticBuilderSignup).toHaveBeenCalledWith(
+        OWNER,
+        "clips_builder_signup_v1:receipt-attempt",
+        100,
+        expect.objectContaining(scope),
+      );
+    },
+  );
+  it("does not read receipts when organization membership cannot be checked", async () => {
+    mocks.getOrgContext.mockRejectedValue(
+      new SessionResolutionUnavailableError(),
+    );
+    mocks.hasCompletedAutomaticBuilderSignup.mockClear();
+    const app = createApp();
+    app.use(
+      "/receipt",
+      defineEventHandler(async (event) => ({
+        recovered: await reconcileBuilderSignupActivation(event, session(), {
+          experimentId: "clips_builder_signup_v1",
+          attempt: "receipt-attempt",
+          startedAt: 100,
+        }),
+      })),
+    );
+    const r = await app.fetch(new Request(ORIGIN + "/receipt"));
+    expect(r.status).toBe(503);
+    expect(mocks.hasCompletedAutomaticBuilderSignup).not.toHaveBeenCalled();
   });
 });

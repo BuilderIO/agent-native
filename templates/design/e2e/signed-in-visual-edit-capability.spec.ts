@@ -9,6 +9,7 @@ import {
 } from "@agent-native/core/testing";
 
 import { e2eBaseURL } from "./base-url";
+import { postUiAction } from "./helpers";
 import { App, expect, test } from "./rails";
 
 const BASE_URL = process.env.E2E_BASE_URL ?? e2eBaseURL();
@@ -38,8 +39,7 @@ async function closeServer(server: Server | null | undefined): Promise<void> {
   });
 }
 
-// fixme: fails in CI on current main: {"error":"Browser visual-edit requests cannot include bridge credentials. Register the bridge through a trusted CLI or
-test.fixme("signing in after opening a scoped Visual Edit link keeps the editor role", async ({
+test("signing in after opening a scoped Visual Edit link keeps the editor role", async ({
   browser,
 }) => {
   const ownerContext = await browser.newContext({
@@ -92,10 +92,8 @@ test.fixme("signing in after opening a scoped Visual Edit link keeps the editor 
           navigate: false,
           publicReadOnly: true,
         },
-        headers: {
-          "Content-Type": "application/json",
-          "X-Agent-Native-Frontend": "1",
-        },
+        // Registers like the trusted CLI; frontend callers cannot send bridge credentials.
+        headers: { "Content-Type": "application/json" },
       },
     );
     expect(openResponse.status(), await openResponse.text()).toBe(200);
@@ -111,6 +109,27 @@ test.fixme("signing in after opening a scoped Visual Edit link keeps the editor 
     }
     designId = opened.designId;
     expect(opened.publicReadOnly).toBe(true);
+
+    // The scoped link is handed only to the Design page, which sends no bridge credentials.
+    const linkResponse = await ownerContext.request.post(
+      `${BASE_URL}/_agent-native/actions/open-visual-edit`,
+      {
+        data: {
+          designId,
+          devServerUrl,
+          paths: ["/"],
+          navigate: false,
+          publicReadOnly: true,
+        },
+        headers: {
+          "Content-Type": "application/json",
+          "X-Agent-Native-Frontend": "1",
+        },
+      },
+    );
+    expect(linkResponse.status(), await linkResponse.text()).toBe(200);
+    Object.assign(opened, await linkResponse.json());
+    expect(opened.designId).toBe(designId);
     expect(opened.embedStartUrl).toMatch(/^\/_agent-native\/embed\/start\?/);
 
     {
@@ -205,7 +224,7 @@ test.fixme("signing in after opening a scoped Visual Edit link keeps the editor 
       .locator("[data-frame-title]")
       .click();
     const capabilityScreenUrl = page.getByRole("textbox", {
-      name: "Screen URL",
+      name: "Page URL",
     });
     await expect(capabilityScreenUrl).toBeEnabled();
     await capabilityScreenUrl.fill(`${devServerUrl}/?signedInEdit=1`);
@@ -278,15 +297,13 @@ test.fixme("signing in after opening a scoped Visual Edit link keeps the editor 
     await visitor.teardown(test.info());
   } finally {
     if (designId) {
-      const deletion = await ownerContext.request.post(
-        `${BASE_URL}/_agent-native/actions/delete-design`,
-        { data: { id: designId } },
-      );
-      if (!deletion.ok()) {
+      await postUiAction(ownerContext.request, BASE_URL, "delete-design", {
+        id: designId,
+      }).catch((error: unknown) => {
         throw new Error(
-          `Could not clean up E2E design ${designId}: ${deletion.status()} ${await deletion.text()}`,
+          `Could not clean up E2E design ${designId}: ${String(error)}`,
         );
-      }
+      });
     }
     await ownerContext.close();
     await visitorContext.close();

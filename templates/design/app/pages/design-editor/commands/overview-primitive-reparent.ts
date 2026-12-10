@@ -1,3 +1,4 @@
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   computeReparentedChildPosition,
   normalizePoisonedBoardNestedCoords,
@@ -9,7 +10,6 @@ import {
   moveNodeBetweenDocuments,
 } from "@shared/code-layer";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type { ScreenProjectionNodeIdentity } from "@/components/design/multi-screen/types";
 import type { ElementInfo } from "@/components/design/types";
@@ -18,6 +18,7 @@ import {
   codeLayerPatchMessage,
   elementInfoFromCodeLayerNode,
 } from "@/pages/design-editor/code-layer-state";
+import { adaptAutoTextColorForCrossScreenNode } from "@/pages/design-editor/cross-screen-text-color";
 import type { OverviewScreen } from "@/pages/design-editor/derive/overview-screens";
 import type {
   ContentHistoryEntry,
@@ -34,6 +35,7 @@ import {
   warnIfPoisonedBoardCoordsNormalized,
 } from "@/pages/design-editor/html-layer-positioning";
 import {
+  getLivePreviewDocument,
   isFlowDisplay,
   readLiveLayerMoveLayout,
 } from "@/pages/design-editor/live-layer-move-layout";
@@ -218,13 +220,14 @@ export function runOverviewPrimitiveReparent(
       { source },
     );
     if (movePatch.result.status !== "applied") {
-      toast.error(
-        codeLayerPatchMessage(
+      toast.add({
+        type: "error",
+        title: codeLayerPatchMessage(
           movePatch.result.message,
           t("designEditor.toasts.layerMoveFailed"),
         ),
-        { duration: 4000 },
-      );
+        timeout: 4000,
+      });
       return;
     }
 
@@ -344,8 +347,10 @@ export function runOverviewPrimitiveReparent(
     },
   });
   if (liveLayout.status === "stale") {
-    toast.error(t("designEditor.toasts.layerMoveFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
     });
     return;
   }
@@ -400,18 +405,20 @@ export function runOverviewPrimitiveReparent(
         : undefined,
   });
   if (result.status !== "applied") {
-    toast.error(
-      codeLayerPatchMessage(
+    toast.add({
+      type: "error",
+      title: codeLayerPatchMessage(
         result.message,
         t("designEditor.toasts.layerMoveFailed"),
       ),
-      { duration: 4000 },
-    );
+      timeout: 4000,
+    });
     return;
   }
   if (result.anchorRedirected) {
-    toast(t("designEditor.toasts.layerMoveRedirected"), {
-      duration: 4000,
+    toast.add({
+      title: t("designEditor.toasts.layerMoveRedirected"),
+      timeout: 4000,
     });
   }
 
@@ -456,6 +463,18 @@ export function runOverviewPrimitiveReparent(
     warnIfPoisonedBoardCoordsNormalized(targetScreenId, normalized);
     return normalized.html;
   })();
+  const liveDestination = getLivePreviewDocument({
+    activeBreakpointWidthState,
+    activeFileId: activeFileId ?? undefined,
+    boardFileId,
+    fileId: targetScreenId,
+    overviewScreens,
+  });
+  const adaptedDestContent = adaptAutoTextColorForCrossScreenNode(
+    nextDestContent,
+    destNodeAttrId,
+    liveDestination.status === "resolved" ? liveDestination.document : null,
+  );
 
   const contentUndoStackTopBeforeReparent = contentUndoStackRef
     ? captureContentUndoStackTop(contentUndoStackRef.current)
@@ -465,13 +484,15 @@ export function runOverviewPrimitiveReparent(
       fileId: sourceScreenId,
       previousContent: sourceContent,
     });
-    prepareAcceptedSourceContent(nextDestContent, {
+    prepareAcceptedSourceContent(adaptedDestContent, {
       fileId: targetScreenId,
       previousContent: destContent,
     });
   } catch {
-    toast.error(t("designEditor.toasts.layerMoveFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
     });
     return;
   }
@@ -485,7 +506,7 @@ export function runOverviewPrimitiveReparent(
     {
       fileId: targetScreenId,
       before: destContent,
-      after: nextDestContent,
+      after: adaptedDestContent,
     },
   ];
   recordContentHistoryEntry({ changes: reparentHistoryChanges });
@@ -502,7 +523,7 @@ export function runOverviewPrimitiveReparent(
   );
   const targetPublication = applyFileContentUpdate(
     targetScreenId,
-    nextDestContent,
+    adaptedDestContent,
     {
       recordHistory: false,
       historyBeforeContent: destContent,
@@ -519,7 +540,7 @@ export function runOverviewPrimitiveReparent(
   reparentHistoryChanges[0].after = sourcePublication.content;
   reparentHistoryChanges[1].after = targetPublication.content;
 
-  const submittedProjection = buildCodeLayerProjection(nextDestContent, {
+  const submittedProjection = buildCodeLayerProjection(adaptedDestContent, {
     source: { kind: "design-file", fileId: targetScreenId },
   });
   const movedNodeCandidate = submittedProjection.nodes.find(

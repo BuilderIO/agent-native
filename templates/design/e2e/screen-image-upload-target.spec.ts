@@ -14,7 +14,7 @@ const SCREEN_A_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8
 const SCREEN_B_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Screen B</title></head><body data-agent-native-layer-name="Screen B" style="margin:0;background-color:#805500"><main>Screen B source</main></body></html>`;
 
 type DesignRecord = {
-  files?: Array<{ id: string; filename: string; content: string }>;
+  files?: Array<{ id: string; filename: string; content?: string }>;
 };
 
 async function postAction(
@@ -122,7 +122,6 @@ async function waitForGate(gate: Promise<void>, label: string) {
   }
 }
 
-// oracle: none — an upload race in app code with no native Figma counterpart; only the Choose image… button's name changed here.
 test("delayed Screen-root image upload stays with its original Screen", async ({
   app,
   page,
@@ -134,11 +133,16 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
     "the test makes the upload's save conflict with a concurrent edit",
   );
   app.allowFailure(
-    /^error toast This screen changed elsewhere\. Your last edit was not saved\.$/,
+    /^console\.error Failed to load resource: the server responded with a status of 409 \(\)$/,
+    "the versioned mirror-only save intentionally returns a conflict",
+  );
+  app.allowFailure(
+    /^error toast This page changed elsewhere\. Your last edit was not saved\.$/,
     "the conflict is reported to the user",
   );
   const uploadTimeline: Array<Record<string, unknown>> = [];
   const timelineStart = Date.now();
+  let observedRequestSequence = 0;
   page.on("request", (request) => {
     const url = request.url();
     if (!url.includes("/_agent-native/actions/")) return;
@@ -146,6 +150,7 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
     if (action === "get-design") {
       uploadTimeline.push({
         ms: Date.now() - timelineStart,
+        sequence: observedRequestSequence++,
         event: "browser-get-design-request",
       });
       return;
@@ -161,6 +166,7 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
     const content = typeof body.content === "string" ? body.content : "";
     uploadTimeline.push({
       ms: Date.now() - timelineStart,
+      sequence: observedRequestSequence++,
       event: "browser-update-file-request",
       fileId: body.id,
       expectedVersionHash: body.expectedVersionHash ?? null,
@@ -199,6 +205,7 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
       return;
     }
     if (!url.includes("/_agent-native/actions/get-design")) return;
+    const sequence = observedRequestSequence++;
     void response
       .json()
       .then((body: DesignRecord) => {
@@ -206,23 +213,38 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
         if (!file) return;
         uploadTimeline.push({
           ms: Date.now() - timelineStart,
+          sequence,
           event: "browser-get-design-response",
-          screenAHasConcurrentMarker: file.content.includes(
-            "Screen A source updated during upload",
-          ),
-          screenAContentLength: file.content.length,
+          screenAHasConcurrentMarker:
+            file.content?.includes("Screen A source updated during upload") ??
+            null,
+          screenAContentLength: file.content?.length ?? null,
           screenAUpdatedAt: (file as { updatedAt?: string }).updatedAt ?? null,
         });
       })
       .catch(() => {});
   });
   let releaseUpload!: () => void;
+  let releaseScreenACollabPoll!: () => void;
   let releaseBrowserDesignReads!: () => void;
   let markUploadStarted!: () => void;
   let markUploadCompleted!: () => void;
+  let markScreenACollabPollObserved!: () => void;
+  let markScreenACollabPollCompleted!: () => void;
+  let holdNextScreenACollabPoll = false;
+  let screenACollabPollHeld = false;
   let holdBrowserDesignReads = false;
   const uploadGate = new Promise<void>((resolve) => {
     releaseUpload = resolve;
+  });
+  const screenACollabPollReleaseGate = new Promise<void>((resolve) => {
+    releaseScreenACollabPoll = resolve;
+  });
+  const screenACollabPollObserved = new Promise<void>((resolve) => {
+    markScreenACollabPollObserved = resolve;
+  });
+  const screenACollabPollCompleted = new Promise<void>((resolve) => {
+    markScreenACollabPollCompleted = resolve;
   });
   const browserDesignReadGate = new Promise<void>((resolve) => {
     releaseBrowserDesignReads = resolve;
@@ -237,9 +259,51 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
   let uploadBody: string | undefined;
   let uploadRouteError: string | undefined;
   const uploadRoute = "**/_agent-native/actions/upload-image";
+  const pollRoute = "**/_agent-native/poll?*";
+  const eventsRoute = "**/_agent-native/events*";
   const designReadRoute = "**/_agent-native/actions/get-design*";
+  // The client also reads get-design inside batches; an unheld batch leaks the concurrent edit.
+  const batchedReadRoute = "**/_agent-native/actions/get-actions-batch*";
 
   try {
+    await page.route(eventsRoute, async (route) => {
+      await route.fulfill({ status: 204, body: "" });
+    });
+    await page.route(pollRoute, async (route) => {
+      const response = await route.fetch();
+      const body = await response.text();
+      const payload = JSON.parse(body) as {
+        events?: Array<{ source?: string; docId?: string }>;
+      };
+      const events = payload.events ?? [];
+      const hasScreenACollabEvent = events.some(
+        (event) => event.source === "collab" && event.docId === screenAId,
+      );
+      if (holdNextScreenACollabPoll && hasScreenACollabEvent) {
+        holdNextScreenACollabPoll = false;
+        screenACollabPollHeld = true;
+        markScreenACollabPollObserved();
+        uploadTimeline.push({
+          ms: Date.now() - timelineStart,
+          event: "screen-a-collab-poll-held",
+        });
+        try {
+          await waitForGate(
+            screenACollabPollReleaseGate,
+            "Screen A collaboration poll release",
+          );
+          await route.fulfill({ response, body });
+          uploadTimeline.push({
+            ms: Date.now() - timelineStart,
+            event: "screen-a-collab-poll-released",
+          });
+        } finally {
+          markScreenACollabPollCompleted();
+        }
+        return;
+      }
+      await route.fulfill({ response, body });
+    });
     await app.open(designId);
     await page.route(designReadRoute, async (route) => {
       if (!holdBrowserDesignReads) {
@@ -253,7 +317,7 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
         const design = JSON.parse(body) as DesignRecord;
         const file = design.files?.find((entry) => entry.id === screenAId);
         screenAHasConcurrentMarker =
-          file?.content.includes("Screen A source updated during upload") ??
+          file?.content?.includes("Screen A source updated during upload") ??
           null;
       } catch {
         screenAHasConcurrentMarker = null;
@@ -266,13 +330,26 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
       await waitForGate(browserDesignReadGate, "browser get-design release");
       await route.fulfill({ response, body });
     });
+    await page.route(batchedReadRoute, async (route) => {
+      const readsDesign = (route.request().postData() ?? "").includes(
+        '"action":"get-design"',
+      );
+      if (holdBrowserDesignReads && readsDesign) {
+        await waitForGate(
+          browserDesignReadGate,
+          "browser batched get-design release",
+        );
+      }
+      await route.continue();
+    });
     const layers = page.getByRole("tree", { name: "Layers" });
     const screens = layers.locator('[role="treeitem"][aria-level="1"]');
     await expect(screens).toHaveCount(2);
 
+    // oracle-change: a Layers row is one treeitem with no inner row button, so the treeitem itself is clicked.
     const selectScreen = async (name: "Screen A" | "Screen B") => {
       const row = screens.filter({ hasText: name });
-      await row.locator("[data-layer-row-button]").click();
+      await row.click();
       await expect(row).toHaveAttribute("aria-selected", "true");
       return row;
     };
@@ -285,7 +362,10 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
       })
       .first();
     await fill.getByRole("button", { name: "Open color picker" }).click();
-    await page.getByRole("button", { name: "Image", exact: true }).click();
+    await page
+      .getByRole("dialog", { name: "Color picker" })
+      .getByRole("button", { name: "Image", exact: true })
+      .click();
     await page.getByRole("button", { name: "Choose image…" }).click();
 
     await page.route(uploadRoute, async (route) => {
@@ -325,11 +405,13 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
       sourceText: "Screen A source",
     });
 
+    // oracle-change: the image pane has no Image URL textbox any more, so the open picker is identified by its Choose image button
     const imagePicker = page.getByRole("dialog").filter({
-      has: page.getByRole("textbox", { name: "Image URL" }),
+      has: page.getByRole("button", { name: "Choose image…" }),
     });
     await expect(imagePicker).toBeVisible();
-    await page.getByRole("heading", { name: "Layers", exact: true }).click();
+    // oracle-change: the Layers heading is now a collapse toggle, so clicking it would hide the tree; Escape closes the picker without touching the Layers tree.
+    await page.keyboard.press("Escape");
     await expect(imagePicker).toBeHidden();
     const screenBRow = await selectScreen("Screen B");
     const screenBHtmlBefore = await readScreenHtml(page, designId, screenBId);
@@ -355,6 +437,7 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
       .replace("background-color:#253b50", "background-color:#2e4a62");
     expect(screenAHtmlWithConcurrentEdit).not.toBe(screenAHtmlBeforeEdit);
     expect(screenAHtmlWithConcurrentEdit).toContain("#2e4a62");
+    holdNextScreenACollabPoll = true;
     holdBrowserDesignReads = true;
     const externalUpdateResult = await postAction(page, "update-file", {
       id: screenAId,
@@ -369,6 +452,8 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
     await expect
       .poll(() => readScreenHtml(page, designId, screenAId))
       .toContain("Screen A source updated during upload");
+    await waitForGate(screenACollabPollObserved, "Screen A collaboration poll");
+    expect(screenACollabPollHeld).toBe(true);
     expect(await readBodyFill(page, screenBHtmlBefore)).toMatchObject({
       backgroundColor: "rgb(128, 85, 0)",
       backgroundImage: "",
@@ -378,6 +463,7 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
     uploadTimeline.push({
       ms: Date.now() - timelineStart,
       event: "upload-response-released",
+      screenACollabPollHeld: screenACollabPollHeld,
       browserHadObservedConcurrentMarker: uploadTimeline.some(
         (event) =>
           event.event === "browser-get-design-response" &&
@@ -425,17 +511,34 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
     } else {
       expect(staleUpdateResponse.status(), staleUpdateBody).toBe(409);
     }
+    // oracle-change: Base UI toasts also announce their title in a hidden alert, so the visible toast is read from the Notifications region.
     await expect(
-      page.getByText(
-        "This screen changed elsewhere. Your last edit was not saved.",
-        { exact: true },
-      ),
+      page
+        .getByRole("region", { name: /^Notifications/ })
+        .getByText(
+          "This page changed elsewhere. Your last edit was not saved.",
+          { exact: true },
+        ),
     ).toBeVisible();
+    const staleUploadSave = uploadTimeline.find(
+      (event) =>
+        event.event === "browser-update-file-request" &&
+        event.fileId === screenAId &&
+        event.hasUploadUrl === true,
+    );
+    expect(staleUploadSave).toBeDefined();
+    expect(staleUploadSave?.hasConcurrentMarker).toBe(false);
+    expect(typeof staleUploadSave?.expectedVersionHash).toBe("string");
+    const staleUploadSaveSequence = staleUploadSave?.sequence;
+    expect(typeof staleUploadSaveSequence).toBe("number");
     expect(
       uploadTimeline.some(
         (event) =>
           event.event === "browser-get-design-response" &&
-          event.screenAHasConcurrentMarker === true,
+          event.screenAHasConcurrentMarker === true &&
+          typeof event.sequence === "number" &&
+          typeof staleUploadSaveSequence === "number" &&
+          event.sequence < staleUploadSaveSequence,
       ),
     ).toBe(false);
     expect(
@@ -449,6 +552,8 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
     ).toBe(true);
     releaseBrowserDesignReads();
     holdBrowserDesignReads = false;
+    releaseScreenACollabPoll();
+    await screenACollabPollCompleted;
     await expect
       .poll(() => designFrame(page, screenAId).locator("body").textContent())
       .toContain("Screen A source updated during upload");
@@ -527,7 +632,10 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
       })
       .first();
     await retryFill.getByRole("button", { name: "Open color picker" }).click();
-    await page.getByRole("button", { name: "Image", exact: true }).click();
+    await page
+      .getByRole("dialog", { name: "Color picker" })
+      .getByRole("button", { name: "Image", exact: true })
+      .click();
     await page.getByRole("button", { name: "Choose image…" }).click();
     const retryUploadResponsePromise = page.waitForResponse(
       (response) =>
@@ -577,19 +685,22 @@ test("delayed Screen-root image upload stays with its original Screen", async ({
     );
   } finally {
     releaseUpload?.();
+    releaseScreenACollabPoll?.();
     releaseBrowserDesignReads?.();
     await Promise.race([
       uploadCompleted,
       new Promise<void>((resolve) => setTimeout(resolve, 5_000)),
     ]);
-    await page.unroute(uploadRoute).catch(() => {});
-    await page.unroute(designReadRoute).catch(() => {});
+    if (screenACollabPollHeld) {
+      await Promise.race([
+        screenACollabPollCompleted,
+        new Promise<void>((resolve) => setTimeout(resolve, 5_000)),
+      ]);
+    }
+    await page.unrouteAll({ behavior: "wait" });
   }
 });
-
-// oracle: none — an upload race in app code with no native Figma counterpart; only the Choose image… button's name and how Interact is left and its frame swapped changed here.
-// fixme: product bug: After reload the client re-sends the rejected stale upload save (old #253b50 content + image URL) three times; the server answers 200
-test.fixme("active Screen upload conflict preserves SQL and live-collaboration source", async ({
+test("active Screen upload conflict preserves SQL and live-collaboration source", async ({
   app,
   page,
 }) => {
@@ -600,7 +711,11 @@ test.fixme("active Screen upload conflict preserves SQL and live-collaboration s
     "the test makes the upload's save conflict with a concurrent edit",
   );
   app.allowFailure(
-    /^error toast This screen changed elsewhere\. Your last edit was not saved\.$/,
+    /^console\.error Failed to load resource: the server responded with a status of 409 \(\)$/,
+    "the versioned mirror-only save intentionally returns a conflict",
+  );
+  app.allowFailure(
+    /^error toast This page changed elsewhere\. Your last edit was not saved\.$/,
     "the conflict is reported to the user",
   );
   const marker = "Screen A source updated during active upload";
@@ -627,6 +742,7 @@ test.fixme("active Screen upload conflict preserves SQL and live-collaboration s
   });
   const uploadRoute = "**/_agent-native/actions/upload-image";
   const designReadRoute = "**/_agent-native/actions/get-design*";
+  const batchedReadRoute = "**/_agent-native/actions/get-actions-batch*";
   const pollRoute = "**/_agent-native/poll?*";
   const eventsRoute = "**/_agent-native/events*";
   const timelineStart = Date.now();
@@ -730,28 +846,43 @@ test.fixme("active Screen upload conflict preserves SQL and live-collaboration s
       timeline.push({
         ms: Date.now() - timelineStart,
         event: "held-active-browser-design-read",
-        hasMarker: source?.content.includes(marker) ?? false,
+        hasMarker: source?.content?.includes(marker) ?? null,
       });
       await waitForGate(browserReadGate, "active browser get-design release");
       await route.fulfill({ response, body });
     });
+    await page.route(batchedReadRoute, async (route) => {
+      const readsDesign = (route.request().postData() ?? "").includes(
+        '"action":"get-design"',
+      );
+      if (holdBrowserReads && readsDesign) {
+        await waitForGate(
+          browserReadGate,
+          "active browser batched get-design release",
+        );
+      }
+      await route.continue();
+    });
 
-    const collabStateResponsePromise = page.waitForResponse(
-      (response) =>
-        response.url().includes(`/_agent-native/collab/${screenAId}/state`),
-      { timeout: 20_000 },
-    );
+    const collabStateResponsePromise = page
+      .waitForResponse(
+        (response) =>
+          response.url().includes(`/_agent-native/collab/${screenAId}/state`),
+        { timeout: 20_000 },
+      )
+      .then(async (response) => ({
+        status: response.status(),
+        body: (await response.json()) as { state?: string },
+      }));
     await app.open(designId);
     const collabStateResponse = await collabStateResponsePromise;
-    const collabState = (await collabStateResponse.json()) as {
-      state?: string;
-    };
-    expect(collabStateResponse.status()).toBe(200);
+    const collabState = collabStateResponse.body;
+    expect(collabStateResponse.status).toBe(200);
     expect(collabState.state).toBeTruthy();
     timeline.push({
       ms: Date.now() - timelineStart,
       event: "screen-a-collab-state-ready",
-      status: collabStateResponse.status(),
+      status: collabStateResponse.status,
       hasState: Boolean(collabState.state),
     });
 
@@ -769,7 +900,7 @@ test.fixme("active Screen upload conflict preserves SQL and live-collaboration s
     const screenARow = layers
       .locator('[role="treeitem"][aria-level="1"]')
       .filter({ hasText: "Screen A" });
-    await screenARow.locator("[data-layer-row-button]").click();
+    await screenARow.click();
     await expect(screenARow).toHaveAttribute("aria-selected", "true");
     const fill = page
       .locator("section")
@@ -778,18 +909,23 @@ test.fixme("active Screen upload conflict preserves SQL and live-collaboration s
       })
       .first();
     await fill.getByRole("button", { name: "Open color picker" }).click();
-    await page.getByRole("button", { name: "Image", exact: true }).click();
+    await page
+      .getByRole("dialog", { name: "Color picker" })
+      .getByRole("button", { name: "Image", exact: true })
+      .click();
     await page.getByRole("button", { name: "Choose image…" }).click();
     await page
       .locator('input[type="file"][accept="image/*"]')
       .setInputFiles(IMAGE_FIXTURE);
     await uploadStarted;
 
+    // oracle-change: the image pane has no Image URL textbox any more, so the open picker is identified by its Choose image button
     const imagePicker = page.getByRole("dialog").filter({
-      has: page.getByRole("textbox", { name: "Image URL" }),
+      has: page.getByRole("button", { name: "Choose image…" }),
     });
     await expect(imagePicker).toBeVisible();
-    await page.getByRole("heading", { name: "Layers", exact: true }).click();
+    // oracle-change: the Layers heading is now a collapse toggle, so clicking it would hide the tree; Escape closes the picker without touching the Layers tree.
+    await page.keyboard.press("Escape");
     await expect(imagePicker).toBeHidden();
     const screenAShell = page.locator(
       `[data-screen-shell][data-frame-id="${screenAId}"]`,
@@ -798,35 +934,33 @@ test.fixme("active Screen upload conflict preserves SQL and live-collaboration s
       "data-screen-interact-mode",
       "false",
     );
-    const focusScreen = screenAShell.locator("[data-frame-full-view]");
-    await expect(focusScreen).toHaveCount(1);
+    const screenTitle = screenAShell.locator("[data-frame-title]").first();
+    await expect(screenTitle).toBeVisible();
     await expect(
       screenAShell.locator("iframe[data-design-preview-iframe]").first(),
     ).toBeVisible();
-    await focusScreen.evaluate((element) => {
-      (element as HTMLButtonElement).click();
-    });
+    await screenTitle.dblclick();
     await expect(
       screenAShell.locator("iframe[data-design-preview-iframe]").first(),
     ).toBeVisible();
     await page
-      .locator('[data-design-top-bar] [data-design-mode="interact"]')
+      .locator('[data-design-bottom-toolbar] button[aria-label="Interact"]')
       .click();
     await expect(screenAShell).toHaveAttribute(
       "data-screen-interact-mode",
       "true",
     );
     // Interact has no Exit button of its own: the mode switch is the way back.
-    const modeSwitch = page.locator(
-      "[data-design-top-bar] [data-design-mode-switch]",
-    );
+    const modeSwitch = page.locator("[data-design-bottom-toolbar]");
     await expect(
-      modeSwitch.locator('[data-design-mode="interact"]'),
+      modeSwitch.locator('button[aria-label="Interact"]'),
     ).toHaveAttribute("aria-pressed", "true");
     await expect(
-      modeSwitch.locator('[data-design-mode="edit"]'),
+      modeSwitch.locator('button[aria-label="Design"]'),
     ).toHaveAttribute("aria-pressed", "false");
-    await expect(modeSwitch.locator('[data-design-mode="edit"]')).toBeEnabled();
+    await expect(
+      modeSwitch.locator('button[aria-label="Design"]'),
+    ).toBeEnabled();
     await expect(
       page.locator(`[data-screen-shell][data-frame-id="${screenBId}"]`),
     ).toHaveAttribute("data-screen-interact-mode", "false");
@@ -936,17 +1070,16 @@ test.fixme("active Screen upload conflict preserves SQL and live-collaboration s
       JSON.stringify(timeline),
     );
     expect(requestBody.syncCollab, JSON.stringify(timeline)).toBe(false);
-    if (fileUpdateResponse.status() === 409) {
-      expect(fileUpdateBody.skippedStaleMirror).not.toBe(true);
-    } else {
-      expect(fileUpdateResponse.status()).toBe(200);
-      expect(fileUpdateBody.skippedStaleMirror).toBe(true);
-    }
+    expect(fileUpdateResponse.status(), JSON.stringify(timeline)).toBe(409);
+    expect(fileUpdateBody.skippedStaleMirror).not.toBe(true);
+    // oracle-change: Base UI toasts also announce their title in a hidden alert, so the visible toast is read from the Notifications region.
     await expect(
-      page.getByText(
-        "This screen changed elsewhere. Your last edit was not saved.",
-        { exact: true },
-      ),
+      page
+        .getByRole("region", { name: /^Notifications/ })
+        .getByText(
+          "This page changed elsewhere. Your last edit was not saved.",
+          { exact: true },
+        ),
     ).toBeVisible();
 
     releaseBrowserReads();
@@ -1024,12 +1157,7 @@ test.fixme("active Screen upload conflict preserves SQL and live-collaboration s
     const persistedHtml = await readScreenHtml(page, designId, screenAId);
     expect(persistedHtml).toContain(marker);
     expect(persistedHtml).toContain("#2e4a62");
-    if (
-      fileUpdateResponse.status() === 409 ||
-      fileUpdateBody.skippedStaleMirror
-    ) {
-      expect(persistedHtml).not.toContain(uploadResult.url!);
-    }
+    expect(persistedHtml).not.toContain(uploadResult.url!);
     const reloadedFrame = page.frameLocator(
       `iframe[data-screen-iframe-id="${screenAId}"]`,
     );
@@ -1073,7 +1201,6 @@ test.fixme("active Screen upload conflict preserves SQL and live-collaboration s
   }
 });
 
-// oracle: none — an upload race in app code with no native Figma counterpart; only the Choose image… button's name changed here.
 test("accepted Screen-root image upload persists and renders its source", async ({
   app,
   page,
@@ -1171,7 +1298,7 @@ test("accepted Screen-root image upload persists and renders its source", async 
     const screenARow = layers
       .locator('[role="treeitem"][aria-level="1"]')
       .filter({ hasText: "Screen A" });
-    await screenARow.locator("[data-layer-row-button]").click();
+    await screenARow.click();
     await expect(screenARow).toHaveAttribute("aria-selected", "true");
     const fill = page
       .locator("section")
@@ -1180,7 +1307,10 @@ test("accepted Screen-root image upload persists and renders its source", async 
       })
       .first();
     await fill.getByRole("button", { name: "Open color picker" }).click();
-    await page.getByRole("button", { name: "Image", exact: true }).click();
+    await page
+      .getByRole("dialog", { name: "Color picker" })
+      .getByRole("button", { name: "Image", exact: true })
+      .click();
     await page.getByRole("button", { name: "Choose image…" }).click();
 
     const uploadResponsePromise = page.waitForResponse(
@@ -1196,20 +1326,20 @@ test("accepted Screen-root image upload persists and renders its source", async 
       await readBodyFill(page, await readScreenHtml(page, designId, screenAId)),
     ).toMatchObject({ backgroundImage: "" });
 
+    // oracle-change: the image pane has no Image URL textbox any more, so the open picker is identified by its Choose image button
     const imagePicker = page.getByRole("dialog").filter({
-      has: page.getByRole("textbox", { name: "Image URL" }),
+      has: page.getByRole("button", { name: "Choose image…" }),
     });
     await expect(imagePicker).toBeVisible();
-    await page.getByRole("heading", { name: "Layers", exact: true }).click();
+    // oracle-change: the Layers heading is now a collapse toggle, so clicking it would hide the tree; Escape closes the picker without touching the Layers tree.
+    await page.keyboard.press("Escape");
     await expect(imagePicker).toBeHidden();
     const screenAShell = page.locator(
       `[data-screen-shell][data-frame-id="${screenAId}"]`,
     );
-    await screenAShell.locator("[data-frame-full-view]").evaluate((element) => {
-      (element as HTMLButtonElement).click();
-    });
+    await screenAShell.locator("[data-frame-title]").first().dblclick();
     await page
-      .locator('[data-design-top-bar] [data-design-mode="interact"]')
+      .locator('[data-design-bottom-toolbar] button[aria-label="Interact"]')
       .click();
     await expect(screenAShell).toHaveAttribute(
       "data-screen-interact-mode",
@@ -1293,7 +1423,8 @@ test("accepted Screen-root image upload persists and renders its source", async 
     await page.reload();
     await expect(
       page.getByRole("button", { name: "Move", exact: true }),
-    ).toBeVisible({ timeout: 30_000 });
+    ).toBeVisible();
+    await app.zoomToFit();
     await expect
       .poll(async () => readScreenHtml(page, designId, screenAId))
       .toContain(uploadResult.url!);
@@ -1301,17 +1432,18 @@ test("accepted Screen-root image upload persists and renders its source", async 
       .getByRole("tree", { name: "Layers" })
       .locator('[role="treeitem"][aria-level="1"]')
       .filter({ hasText: "Screen A" });
-    await reloadedScreenARow.locator("[data-layer-row-button]").click();
+    await reloadedScreenARow.click();
+    await expect(reloadedScreenARow).toHaveAttribute("aria-selected", "true");
     const reloadedScreenAShell = page.locator(
       `[data-screen-shell][data-frame-id="${screenAId}"]`,
     );
-    await reloadedScreenAShell
-      .locator("[data-frame-full-view]")
-      .evaluate((element) => {
-        (element as HTMLButtonElement).click();
-      });
+    const reloadedScreenTitle = reloadedScreenAShell
+      .locator("[data-frame-title]")
+      .first();
+    await expect(reloadedScreenTitle).toBeVisible({ timeout: 30_000 });
+    await reloadedScreenTitle.dblclick();
     await page
-      .locator('[data-design-top-bar] [data-design-mode="interact"]')
+      .locator('[data-design-bottom-toolbar] button[aria-label="Interact"]')
       .click();
     const reloadedFrame = page.frameLocator(screenAIframeSelector);
     await expect

@@ -1,5 +1,5 @@
 import type { ActionRunContext } from "@agent-native/core/action";
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isOutsideAgentCall } from "@agent-native/core/action";
 import { listAppState } from "@agent-native/core/application-state";
 import uploadImage, {
   commitUploadReceiptsForImport,
@@ -8,10 +8,7 @@ import uploadImage, {
 import { assertAccess } from "@agent-native/core/sharing";
 import { z } from "zod";
 
-import {
-  checkpointSkippedResultField,
-  snapshotDesignBeforeAgentEdit,
-} from "../server/lib/design-versions.js";
+import { snapshotDesignBeforeAgentEdit } from "../server/lib/design-versions.js";
 import { saveFigmaPasteHtmlFallback } from "../server/lib/figma-paste-fallback.js";
 import {
   findImportedDesignFilesByOperationSourcePrefix,
@@ -22,6 +19,7 @@ import {
 } from "../server/lib/import-design-files.js";
 import { MAX_UPLOAD_BYTES } from "../server/lib/request-body-limits.js";
 import { MAX_FIG_FRAME_HTML_BYTES } from "../shared/fig-to-frames.js";
+import { designOutputWriteReceipt } from "../shared/generation-output-receipt.js";
 import { deleteDesignFilesByOperationSourcePrefix } from "./delete-file.js";
 
 const MAX_HTML_IMPORT_BYTES = MAX_FIG_FRAME_HTML_BYTES;
@@ -121,13 +119,9 @@ async function importFigFrames(args: {
   });
 
   let saved: Awaited<ReturnType<typeof saveImportedDesignFiles>> | undefined;
-  let checkpoint: Awaited<ReturnType<typeof snapshotDesignBeforeAgentEdit>> =
-    null;
   if (pending.length > 0) {
     if (landed.length === 0) {
-      checkpoint = await snapshotDesignBeforeAgentEdit(designId, args.context, {
-        allowCheckpointFailureSkip: true,
-      });
+      await snapshotDesignBeforeAgentEdit(designId, args.context);
     }
     saved = await saveImportedDesignFiles({
       designId,
@@ -170,12 +164,14 @@ async function importFigFrames(args: {
   return {
     designId,
     files,
+    ...(saved?.files.length
+      ? { _receipt: designOutputWriteReceipt(designId, saved.files.length) }
+      : {}),
     warnings: saved?.warnings ?? [],
     placedFrames: saved?.placedFrames ?? [],
     overview: true,
     urlPath: `/design/${designId}`,
     stats: { sourceKind: "fig-frame", frameCount: files.length },
-    ...checkpointSkippedResultField(checkpoint),
   };
 }
 
@@ -222,6 +218,8 @@ export default defineAction({
     abort: z.boolean().optional(),
   }),
   maxBodyBytes: MAX_UPLOAD_BYTES,
+  needsApproval: ({ abort }, ctx) => abort === true && isOutsideAgentCall(ctx),
+  mcpTool: "search",
   run: async (input, context) => {
     const { designId, sourceType, content, originalName } = input;
     const resolvedDesignId = await resolveImportDesignId(designId);
@@ -268,11 +266,7 @@ export default defineAction({
 
     const html = requireContent(content);
     if (sourceType === "html-string") {
-      const htmlCheckpoint = await snapshotDesignBeforeAgentEdit(
-        resolvedDesignId,
-        context,
-        { allowCheckpointFailureSkip: true },
-      );
+      await snapshotDesignBeforeAgentEdit(resolvedDesignId, context);
       const saved = await saveImportedDesignFiles({
         designId: resolvedDesignId,
         sourceType: "html-import",
@@ -287,16 +281,19 @@ export default defineAction({
       });
       return {
         ...saved,
+        ...(saved.files.length
+          ? {
+              _receipt: designOutputWriteReceipt(
+                resolvedDesignId,
+                saved.files.length,
+              ),
+            }
+          : {}),
         stats: { sourceKind: "html-string", frameCount: saved.files.length },
-        ...checkpointSkippedResultField(htmlCheckpoint),
       };
     }
 
-    const figmaPasteCheckpoint = await snapshotDesignBeforeAgentEdit(
-      resolvedDesignId,
-      context,
-      { allowCheckpointFailureSkip: true },
-    );
+    await snapshotDesignBeforeAgentEdit(resolvedDesignId, context);
     const figmaPasteResult = await saveFigmaPasteHtmlFallback({
       designId: resolvedDesignId,
       clipboardHtml: html,
@@ -304,7 +301,14 @@ export default defineAction({
     });
     return {
       ...figmaPasteResult,
-      ...checkpointSkippedResultField(figmaPasteCheckpoint),
+      ...(figmaPasteResult.files.length
+        ? {
+            _receipt: designOutputWriteReceipt(
+              resolvedDesignId,
+              figmaPasteResult.files.length,
+            ),
+          }
+        : {}),
     };
   },
   link: ({ result }) => {

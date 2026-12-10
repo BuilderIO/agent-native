@@ -2,20 +2,37 @@ import type { H3Event } from "h3";
 import {
   defineEventHandler,
   getCookie,
+  getHeader,
   getMethod,
+  getQuery,
   setCookie,
   setResponseHeader,
   setResponseStatus,
 } from "h3";
 
 import {
+  EMBED_TARGET_HEADER,
+  EMBED_TOKEN_QUERY_PARAM,
+} from "../shared/embed-auth.js";
+import {
   getConfiguredAppBasePath,
   normalizeAppBasePath,
 } from "./app-base-path.js";
-import { getSession } from "./auth.js";
+import {
+  getBrowserCookieSession,
+  getBrowserSessionConfigurationError,
+} from "./auth.js";
+import {
+  FULL_APP_EMBED_SCOPE,
+  hasEmbedSessionRequestMarker,
+  fullAppEmbedTokenRefusal,
+  presentsFullAppEmbedToken,
+  resolveEmbedSessionFromRequest,
+} from "./embed-session.js";
 import { getH3App } from "./framework-request-handler.js";
 import { publicFrameworkPath } from "./framework-route-prefix.js";
 import { isHttpsRequest } from "./https-request.js";
+import { hasSameOriginBrowserEvidence } from "./request-origin.js";
 import {
   signShortLivedToken,
   verifyShortLivedToken,
@@ -59,12 +76,63 @@ export function hasUiActionCapability(
   }
 }
 
+// Names which credentials reached the server, never their values: a panel on
+// a host's origin cannot show its own network log, so the refusal must.
+function receivedCredentials(event: H3Event): string {
+  const seen = [
+    getHeader(event, "authorization") ? "an authorization header" : null,
+    getHeader(event, "cookie") ? "cookies" : null,
+    getHeader(event, EMBED_TARGET_HEADER) ? "an embed target" : null,
+    getQuery(event)[EMBED_TOKEN_QUERY_PARAM] ? "a URL session" : null,
+  ].filter(Boolean);
+  return seen.length
+    ? `the request carried ${seen.join(", ")} and no same-origin proof`
+    : "the request carried no credentials";
+}
+
 async function issueUiActionCapability(event: H3Event, appBasePath?: string) {
-  const session = await getSession(event);
-  const ownerEmail = normalizedEmail(session?.email);
+  let ownerEmail: string | undefined;
+  const embedMarked = hasEmbedSessionRequestMarker(event);
+  if (!embedMarked) {
+    const session = getHeader(event, "authorization")
+      ? null
+      : await getBrowserCookieSession(event);
+    ownerEmail = normalizedEmail(session?.email);
+  }
+  let panelToken = false;
+  let panelSession = false;
+  if (!ownerEmail) {
+    // A full-app panel is the app's own UI, run by its verified owner.
+    const embedSession = await resolveEmbedSessionFromRequest(event);
+    if (embedSession?.scope === FULL_APP_EMBED_SCOPE) {
+      ownerEmail = normalizedEmail(embedSession.email);
+      panelSession = true;
+      panelToken =
+        !!ownerEmail && presentsFullAppEmbedToken(event, embedSession);
+    } else if (embedMarked) {
+      setResponseStatus(event, 403);
+      return { error: "Browser cookie session required" };
+    }
+  }
   if (!ownerEmail) {
     setResponseStatus(event, 401);
-    return { error: "Authentication required" };
+    return {
+      error: getBrowserSessionConfigurationError() ?? "Authentication required",
+    };
+  }
+
+  // A panel runs on its MCP host's origin; its own token is its proof, and
+  // its actions accept that token where this cookie cannot be kept.
+  if (!panelToken && !hasSameOriginBrowserEvidence(event)) {
+    setResponseStatus(event, 403);
+    return panelSession
+      ? {
+          error: `Same-origin request required; ${await fullAppEmbedTokenRefusal(event)}`,
+          errorCode: "panel_session_rejected",
+        }
+      : {
+          error: `Same-origin request required; ${receivedCredentials(event)}`,
+        };
   }
 
   const token = signShortLivedToken({

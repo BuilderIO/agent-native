@@ -1,4 +1,5 @@
 import { useRunStuckDetection } from "@agent-native/core/client/agent-chat";
+import { useT } from "@agent-native/core/client/i18n";
 import { cn } from "@agent-native/toolkit/utils";
 import { IconInfoCircle } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
@@ -43,6 +44,7 @@ export function KeepTabOpenNotice({
   hosted,
   className,
 }: KeepTabOpenNoticeProps) {
+  const t = useT();
   const effectiveHosted = hosted ?? !isDevClientBundle();
   const state = useRunStuckDetection({
     threadId,
@@ -104,7 +106,7 @@ export function KeepTabOpenNotice({
       role="status"
       aria-live="polite"
       className={cn(
-        "mx-3 mt-2 flex items-start gap-2 rounded-md border border-border/70 bg-muted/40 px-3 py-2 text-xs text-muted-foreground",
+        "mx-3 mt-2 flex items-start gap-2 rounded-md border border-line/70 bg-fill-neutral/40 px-3 py-2 text-xs text-fg-muted",
         className,
       )}
     >
@@ -114,11 +116,10 @@ export function KeepTabOpenNotice({
         aria-hidden="true"
       />
       <span className="min-w-0 leading-snug">
-        <span className="font-medium text-foreground/80">
-          Keep this tab open.
+        <span className="font-medium text-fg/80">
+          {t("agentChat.keepTabOpen.title")}
         </span>{" "}
-        This task continues from your browser — closing or leaving this tab will
-        pause it until you come back.
+        {t("agentChat.keepTabOpen.body")}
       </span>
     </div>
   );

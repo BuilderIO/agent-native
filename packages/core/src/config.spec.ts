@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { resolveThemeFamilyConfig } from "./appearance/theme-family.js";
 import {
   agentNativeConfigEnvName,
   defineAgentNativeConfig,
@@ -83,6 +84,134 @@ describe("agent-native app config", () => {
     ).toEqual({
       translations: { locales: ["en-US", "es-ES"] },
       changelog: { enabled: false },
+    });
+  });
+
+  it("keeps the query params an app reserves for itself", () => {
+    expect(
+      normalizeAgentNativeConfig({ appQueryParams: [" thread ", "thread"] }),
+    ).toEqual({ appQueryParams: ["thread"] });
+    expect(
+      mergeAgentNativeConfigs({ appQueryParams: ["thread"] }, {})
+        .appQueryParams,
+    ).toEqual(["thread"]);
+    expect(() =>
+      normalizeAgentNativeConfig({ appQueryParams: ["thread", ""] }),
+    ).toThrow("appQueryParams must be an array of query param names");
+  });
+
+  it("keeps commercial surfaces shown unless billing hides them", () => {
+    expect(normalizeAgentNativeConfig({}).billing).toBeUndefined();
+    expect(
+      normalizeAgentNativeConfig({ billing: { commercialSurfaces: "hide" } }),
+    ).toEqual({ billing: { commercialSurfaces: "hide" } });
+    expect(
+      readAgentNativeConfigEnv({
+        AGENT_NATIVE_CONFIG_BILLING_COMMERCIAL_SURFACES: "hide",
+      }).billing,
+    ).toEqual({ commercialSurfaces: "hide" });
+    expect(
+      mergeAgentNativeConfigs(
+        { billing: { commercialSurfaces: "show" } },
+        { billing: { commercialSurfaces: "hide" } },
+      ).billing,
+    ).toEqual({ commercialSurfaces: "hide" });
+    expect(() =>
+      readAgentNativeConfigEnv({
+        AGENT_NATIVE_CONFIG_BILLING_COMMERCIAL_SURFACES: "off",
+      }),
+    ).toThrow('commercialSurfaces must be "show" or "hide"');
+    expect(() =>
+      normalizeAgentNativeConfig({ billing: { credits: false } }),
+    ).toThrow("billing.credits is not a supported billing option");
+  });
+
+  it("keeps theme families opt-in and validates the configured default", () => {
+    expect(normalizeAgentNativeConfig({})).toEqual({});
+    expect(
+      normalizeAgentNativeConfig({
+        themeFamily: {
+          families: ["original", "agent-native", "original"],
+          defaultFamily: "agent-native",
+        },
+      }),
+    ).toEqual({
+      themeFamily: {
+        families: ["original", "agent-native"],
+        defaultFamily: "agent-native",
+      },
+    });
+    expect(() =>
+      normalizeAgentNativeConfig({
+        themeFamily: {
+          families: ["original"],
+          defaultFamily: "agent-native",
+        },
+      }),
+    ).toThrow("defaultFamily must be included in families");
+  });
+
+  it("merges the opt-in family list and its default", () => {
+    expect(
+      mergeAgentNativeConfigs(
+        {
+          themeFamily: {
+            families: ["original"],
+            defaultFamily: "original",
+          },
+        },
+        {
+          themeFamily: {
+            families: ["agent-native"],
+            defaultFamily: "agent-native",
+          },
+        },
+      ).themeFamily,
+    ).toEqual({
+      families: ["original", "agent-native"],
+      defaultFamily: "agent-native",
+    });
+  });
+
+  it("inherits an explicit lower-layer default when the override omits one", () => {
+    const lowerLayer = normalizeAgentNativeConfig({
+      themeFamily: {
+        families: ["original", "agent-native"],
+        defaultFamily: "agent-native",
+      },
+    });
+    const override = normalizeAgentNativeConfig({
+      themeFamily: { families: ["original", "agent-native"] },
+    });
+
+    expect(override.themeFamily).toEqual({
+      families: ["original", "agent-native"],
+    });
+    expect(mergeAgentNativeConfigs(lowerLayer, override).themeFamily).toEqual({
+      families: ["original", "agent-native"],
+      defaultFamily: "agent-native",
+    });
+  });
+
+  it("falls back when a replacing family list excludes the inherited default", () => {
+    const lowerLayer = normalizeAgentNativeConfig({
+      themeFamily: {
+        families: ["original", "agent-native"],
+        defaultFamily: "agent-native",
+      },
+    });
+    const override = normalizeAgentNativeConfig({
+      themeFamily: { families: ["original"] },
+    });
+
+    const merged = mergeAgentNativeConfigs(lowerLayer, override, {
+      arrayStrategy: "replace",
+    });
+
+    expect(merged.themeFamily).toEqual({ families: ["original"] });
+    expect(resolveThemeFamilyConfig(merged.themeFamily)).toEqual({
+      families: ["original"],
+      defaultFamily: "original",
     });
   });
 
@@ -230,7 +359,7 @@ describe("agent-native app config", () => {
       normalizeAgentNativeConfig({
         onboarding: { firstRun: "show-me-the-app" },
       }),
-    ).toThrow('must be "off", "connect", or "connect-and-integrations"');
+    ).toThrow('must be "off", "app", "connect", or "connect-and-integrations"');
   });
 
   it("deep merges runtime and diagnostics config from JSON and typed overrides", () => {
@@ -373,6 +502,39 @@ describe("agent-native app config", () => {
 });
 
 describe("agent-native config environment aliases", () => {
+  it("reads and validates the API base URL from its deployment alias", () => {
+    expect(agentNativeConfigEnvName(["runtime", "apiBaseUrl"])).toBe(
+      "AGENT_NATIVE_CONFIG_RUNTIME_API_BASE_URL",
+    );
+    expect(
+      resolveAgentNativeConfig(
+        readAgentNativeConfigEnv({
+          AGENT_NATIVE_CONFIG_RUNTIME_API_BASE_URL:
+            " https://api.example.com/mail/ ",
+        }),
+        devContext,
+      ).runtime?.apiBaseUrl,
+    ).toBe("https://api.example.com/mail");
+    expect(
+      resolveAgentNativeConfig({ runtime: { apiBaseUrl: "" } }, devContext)
+        .runtime?.apiBaseUrl,
+    ).toBeUndefined();
+    for (const invalid of [
+      "/api",
+      "ftp://api.example.com",
+      "https://user:pass@api.example.com",
+      "https://api.example.com/?x=1",
+      "https://api.example.com/#x",
+    ]) {
+      expect(() =>
+        resolveAgentNativeConfig(
+          { runtime: { apiBaseUrl: invalid } },
+          devContext,
+        ),
+      ).toThrow(/runtime\.apiBaseUrl must/);
+    }
+  });
+
   it("reads the framework route prefix from its deployment alias", () => {
     expect(agentNativeConfigEnvName(["runtime", "frameworkRoutePrefix"])).toBe(
       "AGENT_NATIVE_CONFIG_RUNTIME_FRAMEWORK_ROUTE_PREFIX",
@@ -450,6 +612,30 @@ describe("agent-native config environment aliases", () => {
       translations: { locales: ["en-US", "es-ES"] },
       deployment: { workspace: { authMode: "isolated" } },
     });
+  });
+
+  it("inherits configured families for a default-family-only env override", () => {
+    const base = normalizeAgentNativeConfig({
+      themeFamily: {
+        families: ["original", "agent-native"],
+        defaultFamily: "original",
+      },
+    });
+    const override = readAgentNativeConfigEnv({
+      AGENT_NATIVE_CONFIG_THEME_FAMILY_DEFAULT_FAMILY: "agent-native",
+    });
+
+    expect(override.themeFamily).toEqual({ defaultFamily: "agent-native" });
+    expect(
+      mergeAgentNativeConfigs(base, override, { arrayStrategy: "replace" })
+        .themeFamily,
+    ).toEqual({
+      families: ["original", "agent-native"],
+      defaultFamily: "agent-native",
+    });
+    expect(() =>
+      mergeAgentNativeConfigs({}, override, { arrayStrategy: "replace" }),
+    ).toThrow("families must be a non-empty array");
   });
 
   it("keeps the legacy deployment variable outside config-layer precedence", () => {

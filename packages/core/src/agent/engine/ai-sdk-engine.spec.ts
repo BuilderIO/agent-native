@@ -92,7 +92,7 @@ describe("AISDKEngine Anthropic thinking-budget headroom", () => {
     expect(32_000 - budgetTokens).toBeGreaterThanOrEqual(8000);
   });
 
-  it("defaults to adaptive thinking at high effort for an effort-capable Claude model", async () => {
+  it("keeps adaptive thinking and sends no effort when none is chosen", async () => {
     const { streamText } = mockAiSdk();
     mockAnthropicProvider();
 
@@ -106,9 +106,29 @@ describe("AISDKEngine Anthropic thinking-budget headroom", () => {
     const call = streamText.mock.calls[0][0];
     expect(call.providerOptions.anthropic.thinking).toEqual({
       type: "adaptive",
+      display: "summarized",
     });
-    expect(call.providerOptions.anthropic.outputConfig).toEqual({
-      effort: "high",
+    expect(call.providerOptions.anthropic.outputConfig).toBeUndefined();
+  });
+
+  it("leaves display unset for models that already summarize", async () => {
+    const { streamText } = mockAiSdk();
+    mockAnthropicProvider();
+
+    const { createAISDKEngine } = await import("./ai-sdk-engine.js");
+    const engine = createAISDKEngine("anthropic", { apiKey: "key" });
+
+    await drain(
+      engine.stream({
+        ...BASE_STREAM_OPTIONS,
+        model: "claude-opus-4-6",
+        reasoningEffort: "high",
+      }),
+    );
+
+    const call = streamText.mock.calls[0][0];
+    expect(call.providerOptions.anthropic.thinking).toEqual({
+      type: "adaptive",
     });
   });
 
@@ -124,6 +144,7 @@ describe("AISDKEngine Anthropic thinking-budget headroom", () => {
         ...BASE_STREAM_OPTIONS,
         model: "claude-haiku-4-5-20251001",
         maxOutputTokens: 32_000,
+        reasoningEffort: "high",
       }),
     );
 
@@ -146,15 +167,17 @@ describe("AISDKEngine Anthropic thinking-budget headroom", () => {
       engine.stream({
         ...BASE_STREAM_OPTIONS,
         model: "claude-haiku-5-5",
+        reasoningEffort: "medium",
       }),
     );
 
     const call = streamText.mock.calls[0][0];
     expect(call.providerOptions.anthropic.thinking).toEqual({
       type: "adaptive",
+      display: "summarized",
     });
     expect(call.providerOptions.anthropic.outputConfig).toEqual({
-      effort: "high",
+      effort: "medium",
     });
   });
 
@@ -284,6 +307,31 @@ describe("AISDKEngine Google Gemini thinking config", () => {
     );
   });
 
+  it("routes Gemini 4 through the Google provider with thinkingLevel", async () => {
+    const { streamText } = mockAiSdk();
+    const { provider } = mockGoogleProvider();
+
+    const { createAISDKEngine } = await import("./ai-sdk-engine.js");
+    const engine = createAISDKEngine("google", { apiKey: "key" });
+
+    await drain(
+      engine.stream({
+        ...BASE_STREAM_OPTIONS,
+        model: "gemini-4-neon",
+        reasoningEffort: "high",
+      }),
+    );
+
+    expect(provider).toHaveBeenCalledWith("gemini-4-neon");
+    expect(streamText).toHaveBeenCalledWith(
+      expect.objectContaining({
+        providerOptions: expect.objectContaining({
+          google: { thinkingConfig: { thinkingLevel: "high" } },
+        }),
+      }),
+    );
+  });
+
   it("uses thinkingLevel 'medium' for Gemini 3.x medium effort", async () => {
     const { streamText } = mockAiSdk();
     mockGoogleProvider();
@@ -310,7 +358,7 @@ describe("AISDKEngine Google Gemini thinking config", () => {
     );
   });
 
-  it("defaults to high effort when no reasoningEffort is set for Google", async () => {
+  it("sends no thinking config when no effort is chosen for Google", async () => {
     const { streamText } = mockAiSdk();
     mockGoogleProvider();
 
@@ -325,9 +373,20 @@ describe("AISDKEngine Google Gemini thinking config", () => {
     );
 
     const call = streamText.mock.calls[0][0];
-    expect(call.providerOptions?.google?.thinkingConfig).toEqual({
-      thinkingLevel: "high",
-    });
+    expect(call.providerOptions?.google?.thinkingConfig).toBeUndefined();
+  });
+
+  it("sends no reasoning effort to OpenAI when none is chosen", async () => {
+    const { streamText } = mockAiSdk();
+    mockOpenAIProvider();
+
+    const { createAISDKEngine } = await import("./ai-sdk-engine.js");
+    const engine = createAISDKEngine("openai", { apiKey: "key" });
+
+    await drain(engine.stream({ ...BASE_STREAM_OPTIONS, model: "gpt-6-luna" }));
+
+    const call = streamText.mock.calls[0][0];
+    expect(call.providerOptions?.openai?.reasoningEffort).toBeUndefined();
   });
 });
 
@@ -800,6 +859,55 @@ describe("AISDKEngine OpenAI model selection", () => {
     expect(call.providerOptions?.openai?.reasoningEffort).toBe("none");
   });
 
+  it.each([undefined, "auto", "none"] as const)(
+    "sends reasoning effort 'none' with tools on a forced Chat Completions base URL when effort is %s",
+    async (reasoningEffort) => {
+      const { streamText } = mockAiSdk();
+      const { provider, chatModel } = mockOpenAIProvider();
+
+      const { createAISDKEngine } = await import("./ai-sdk-engine.js");
+      const engine = createAISDKEngine("openai", {
+        apiKey: "sk-test",
+        baseUrl: "http://127.0.0.1:43123/v1",
+      });
+
+      await drain(
+        engine.stream({
+          ...BASE_STREAM_OPTIONS,
+          model: "gpt-6-luna",
+          tools: [TEST_TOOL],
+          ...(reasoningEffort ? { reasoningEffort } : {}),
+        }),
+      );
+
+      const call = streamText.mock.calls[0]?.[0];
+      expect(provider.chat).toHaveBeenCalledWith("gpt-6-luna");
+      expect(call.model).toBe(chatModel);
+      expect(call.providerOptions?.openai).toMatchObject({
+        forceReasoning: true,
+        reasoningEffort: "none",
+      });
+    },
+  );
+
+  it("sends no reasoning effort on a forced Chat Completions base URL when effort is unset and there are no tools", async () => {
+    const { streamText } = mockAiSdk();
+    mockOpenAIProvider();
+
+    const { createAISDKEngine } = await import("./ai-sdk-engine.js");
+    const engine = createAISDKEngine("openai", {
+      apiKey: "sk-test",
+      baseUrl: "http://127.0.0.1:43123/v1",
+    });
+
+    await drain(
+      engine.stream({ ...BASE_STREAM_OPTIONS, model: "gpt-6-luna", tools: [] }),
+    );
+
+    const call = streamText.mock.calls[0]?.[0];
+    expect(call.providerOptions?.openai?.reasoningEffort).toBeUndefined();
+  });
+
   it("still applies reasoning effort on a forced Chat Completions base URL when there are no tools", async () => {
     const { streamText } = mockAiSdk();
     mockOpenAIProvider();
@@ -880,6 +988,62 @@ describe("AISDKEngine OpenAI model selection", () => {
         }),
       }),
     );
+  });
+});
+
+describe("AISDKEngine model dispatch guard", () => {
+  beforeEach(() => {
+    vi.resetModules();
+    vi.unstubAllEnvs();
+  });
+
+  it("does not start the provider request when the dispatch guard denies it", async () => {
+    const { streamText } = mockAiSdk();
+    mockOpenAIProvider();
+    const { createAISDKEngine } = await import("./ai-sdk-engine.js");
+    const engine = createAISDKEngine("openai", { apiKey: "test-key" });
+    const beforeModelDispatch = vi.fn(async <T>(_dispatch: () => T) => ({
+      started: false as const,
+    }));
+    const onModelDispatchStarted = vi.fn();
+
+    await drain(
+      engine.stream({
+        ...BASE_STREAM_OPTIONS,
+        beforeModelDispatch,
+        onModelDispatchStarted,
+      }),
+    );
+
+    expect(beforeModelDispatch).toHaveBeenCalledOnce();
+    expect(streamText).not.toHaveBeenCalled();
+    expect(onModelDispatchStarted).not.toHaveBeenCalled();
+  });
+
+  it("propagates dispatch-gate errors without classifying them as provider failures", async () => {
+    const { streamText } = mockAiSdk();
+    mockOpenAIProvider();
+    const { createAISDKEngine } = await import("./ai-sdk-engine.js");
+    const engine = createAISDKEngine("openai", { apiKey: "test-key" });
+    const dispatchError = new Error("database connection terminated");
+    const beforeModelDispatch = async <T>(_dispatch: () => T) => {
+      throw dispatchError;
+    };
+    const events: unknown[] = [];
+
+    await expect(
+      (async () => {
+        for await (const event of engine.stream({
+          ...BASE_STREAM_OPTIONS,
+          beforeModelDispatch,
+        })) {
+          events.push(event);
+        }
+      })(),
+    ).rejects.toBe(dispatchError);
+
+    expect(events).toEqual([]);
+    expect(streamText).not.toHaveBeenCalled();
   });
 });
 
@@ -1207,4 +1371,104 @@ describe("AISDKEngine missing-credential fail-closed", () => {
       expect(streamText).not.toHaveBeenCalled();
     },
   );
+});
+
+describe("withAnthropicThinkingBlockBinding", () => {
+  async function send(body: unknown, headers: Record<string, string> = {}) {
+    const base = vi.fn().mockResolvedValue(new Response("{}"));
+    const { withAnthropicThinkingBlockBinding } =
+      await import("./ai-sdk-engine.js");
+    await withAnthropicThinkingBlockBinding(base as unknown as typeof fetch)(
+      "https://x/messages",
+      {
+        method: "POST",
+        headers,
+        body: JSON.stringify(body),
+      },
+    );
+    const init = base.mock.calls[0][1];
+    return {
+      body: JSON.parse(init.body),
+      beta: new Headers(init.headers).get("anthropic-beta"),
+    };
+  }
+
+  it("adds drop_block binding and the beta header for adaptive thinking", async () => {
+    const sent = await send(
+      { model: "claude-sonnet-5-5", thinking: { type: "adaptive" } },
+      { "anthropic-beta": "prompt-caching-2024-07-31" },
+    );
+    expect(sent.body.thinking.block_binding).toEqual({
+      prefix_mismatch_behavior: "drop_block",
+    });
+    expect(sent.beta).toBe(
+      "prompt-caching-2024-07-31,thinking-binding-controls-2026-08-01",
+    );
+  });
+
+  it("leaves manual thinking and unsupported models untouched", async () => {
+    const manual = await send({
+      model: "claude-sonnet-5-5",
+      thinking: { type: "enabled", budget_tokens: 2000 },
+    });
+    expect(manual.body.thinking.block_binding).toBeUndefined();
+    expect(manual.beta).toBeNull();
+    const old = await send({
+      model: "claude-sonnet-4-6",
+      thinking: { type: "adaptive" },
+    });
+    expect(old.body.thinking.block_binding).toBeUndefined();
+  });
+});
+
+describe("AISDKEngine provider fetch wiring", () => {
+  beforeEach(() => {
+    vi.resetModules();
+    vi.unstubAllEnvs();
+  });
+
+  it("routes Anthropic requests through the thinking-binding fetch", async () => {
+    mockAiSdk();
+    const { createAnthropic } = mockAnthropicProvider();
+    const requestFetch = vi.fn().mockResolvedValue(new Response("{}"));
+
+    const { createAISDKEngine } = await import("./ai-sdk-engine.js");
+    await drain(
+      createAISDKEngine("anthropic", { apiKey: "key", requestFetch }).stream({
+        ...BASE_STREAM_OPTIONS,
+        model: "claude-sonnet-5-5",
+      }),
+    );
+
+    const config = createAnthropic.mock.calls[0][0];
+    expect(config.fetch).not.toBe(requestFetch);
+    await config.fetch("https://x/messages", {
+      method: "POST",
+      body: JSON.stringify({
+        model: "claude-sonnet-5-5",
+        thinking: { type: "adaptive" },
+      }),
+    });
+    const sent = JSON.parse(requestFetch.mock.calls[0][1].body);
+    expect(sent.thinking.block_binding.prefix_mismatch_behavior).toBe(
+      "drop_block",
+    );
+  });
+
+  it("leaves non-JSON and malformed bodies untouched", async () => {
+    const base = vi.fn().mockResolvedValue(new Response("{}"));
+    const { withAnthropicThinkingBlockBinding } =
+      await import("./ai-sdk-engine.js");
+    const wrapped = withAnthropicThinkingBlockBinding(
+      base as unknown as typeof fetch,
+    );
+    await wrapped("https://x/messages", { method: "POST", body: "not json" });
+    await wrapped("https://x/messages", { method: "GET" });
+    await wrapped("https://x/messages", { method: "POST", body: "null" });
+    expect(base.mock.calls.map((call) => call[1]?.body)).toEqual([
+      "not json",
+      undefined,
+      "null",
+    ]);
+  });
 });

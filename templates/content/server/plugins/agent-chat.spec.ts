@@ -60,6 +60,29 @@ describe("Content agent chat plugin", () => {
     );
   });
 
+  it("keeps quiet alt text and column fill chats out of the chat history", async () => {
+    await import("./agent-chat.js");
+
+    expect(mocks.createAgentChatPlugin).toHaveBeenCalledWith(
+      expect.objectContaining({
+        historyHiddenScopeTypes: [
+          "content-image-alt-text",
+          "content-column-fill",
+        ],
+      }),
+    );
+  });
+
+  it("checks every reply links the Pages its turn created", async () => {
+    await import("./agent-chat.js");
+    const { requireCreatedPageLinks } =
+      await import("../lib/created-page-links.js");
+
+    expect(mocks.createAgentChatPlugin).toHaveBeenCalledWith(
+      expect.objectContaining({ finalResponseGuard: requireCreatedPageLinks }),
+    );
+  });
+
   it("tells the agent to reuse bounded screen context before rereading it", async () => {
     await import("./agent-chat.js");
 
@@ -75,6 +98,24 @@ describe("Content agent chat plugin", () => {
     );
   });
 
+  it("tells the agent to read the pages above before drafting on a page", async () => {
+    await import("./agent-chat.js");
+
+    const options = mocks.createAgentChatPlugin.mock.calls[0]?.[0] as {
+      systemPrompt?: string;
+    };
+
+    expect(options.systemPrompt).toContain(
+      "Before you draft or rewrite on a page, also call get-document on the pages above it",
+    );
+    expect(options.systemPrompt).toContain(
+      "Skip this for small fixes such as a typo.",
+    );
+    expect(options.systemPrompt).toContain(
+      "Where the person's message asks for something different, the message wins.",
+    );
+  });
+
   it("keeps Content-owned MCP membership on actions and explicitly allowlists writes", async () => {
     await import("./agent-chat.js");
 
@@ -82,10 +123,26 @@ describe("Content agent chat plugin", () => {
       expect.objectContaining({
         appId: "content",
         mcp: expect.objectContaining({
+          skills: ["content"],
           externalAgents: { writes: "allowlisted" },
+          instructions: expect.stringContaining(
+            "delete-document moves pages and sub-pages to Trash, where they become eligible for automatic deletion after 30 days",
+          ),
         }),
       }),
     );
+
+    const options = mocks.createAgentChatPlugin.mock.calls[0]?.[0] as {
+      mcp?: { instructions?: string };
+    };
+    expect(options.mcp?.instructions).toContain("list-content-trash");
+    expect(options.mcp?.instructions).toContain("restore-document");
+    expect(options.mcp?.instructions).toContain(
+      "exact trashedAt as expectedTrashedAt, and a new idempotencyKey",
+    );
+    expect(options.mcp?.instructions).toContain("returns the last saved body");
+    expect(options.mcp?.instructions).toContain("pull-document");
+    expect(options.mcp?.instructions).toContain("undo-document-change");
   });
 
   it("keeps only injected tools in the centralized starter list", async () => {
@@ -165,5 +222,39 @@ describe("Content agent chat plugin", () => {
         after: { title: "Draft", content: "latest edit" },
       }),
     );
+  });
+
+  it("lets a refused title save stop the chat-start version, for core to report", async () => {
+    const refused = Object.assign(
+      new Error(
+        "An open editor didn't confirm in time that it saved the title of page document-1. The request didn't go ahead, and any titles the open editors saved stay saved. Try again.",
+      ),
+      { errorCode: "OPEN_EDITOR_TITLE_NOT_SAVED" },
+    );
+    mocks.assertAccess.mockResolvedValue({
+      resource: {
+        ownerEmail: "owner@example.com",
+        title: "Draft",
+        content: "body",
+      },
+    });
+    mocks.flushOpenDocumentEditorToSql.mockRejectedValue(refused);
+    mocks.recordDocumentHistoryTransition.mockClear();
+
+    await import("./agent-chat.js");
+    const options = mocks.createAgentChatPlugin.mock.calls[0]?.[0] as {
+      onAgentTurnStart?: (
+        scope: { type: string; id: string },
+        run: { threadId: string; runId: string },
+      ) => Promise<void>;
+    };
+
+    await expect(
+      options.onAgentTurnStart?.(
+        { type: "document", id: "document-1" },
+        { threadId: "thread-1", runId: "run-1" },
+      ),
+    ).rejects.toBe(refused);
+    expect(mocks.recordDocumentHistoryTransition).not.toHaveBeenCalled();
   });
 });

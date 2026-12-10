@@ -2,7 +2,7 @@
 name: export-handoff
 description: >-
   Export Design work and produce developer handoff materials. Use when the user
-  wants HTML, PNG, SVG, ZIP/code exports, implementation notes, or a coding
+  wants HubSpot email HTML, PNG, SVG, ZIP/code exports, implementation notes, or a coding
   handoff for a selected design.
 ---
 
@@ -23,8 +23,10 @@ How to export designs and generate handoff documentation for developers converti
 - **PNG**: `export-png` renders one stored HTML screen in headless Chromium and
   uploads the PNG through the configured file provider. Pass `fileId`, or
   `designId` plus `filename`, to select the screen. It returns a durable `url`
-  and suggested `filename`; `width` defaults to 1440px and `height` only sets
-  the responsive viewport because the export includes the screen's full page.
+  and suggested `filename`; `width` defaults to the screen's authored frame
+  width (1440px when it has none) and `height` only sets the responsive
+  viewport because the export includes the screen's full page. The PNG is
+  rendered at 2x pixel density, so a 390px screen yields a 780px-wide file.
 
   ```bash
   pnpm action export-png --designId <designId> --fileId <fileId>
@@ -34,10 +36,42 @@ How to export designs and generate handoff documentation for developers converti
   failure instead of pretending that a downloadable image exists. The editor's
   Download PNG remains the faithful client-side path for localhost/fusion
   screens that are not stored HTML.
+
+  Size limits for the server render behind the editor's PNG export
+  (`render-export-png`): up to 100 MB total of embedded images and fonts, and
+  25 MB per file (provisional). Pixel limits are unchanged: 16,384 px per side,
+  64 megapixels per render, and 32 megapixels across embedded images. When the
+  PNG is larger than the host's request ceiling and file storage is connected,
+  the action returns a download link that expires within an hour instead of the
+  image. Without file storage, a PNG over the ceiling is still returned directly
+  if it is 20 MB or less; a larger one fails with an explicit error.
   PNG and PDF are sRGB: a color written as `oklch()` or `color(display-p3 ...)`
   that sRGB cannot show is rendered as its CSS Color 4 gamut-mapped sRGB
   fallback (lightness and hue kept, chroma reduced), not the browser's clip.
   HTML and SVG exports keep such colors as written.
+  Saved native shader scenes use the live editor's PNG path so GPU fills and
+  Liquid Glass keep their rendered appearance. The inspector exports selected
+  authored layers with transparent unselected surroundings. For agent exports,
+  discover the live tab with `get-native-render-contexts`, obtain the exact source
+  `versionHash` from `get-shader`, then call `request-native-local-export` with
+  that `targetTabId` and source hash. Its `export.viewport` is the unchanged CSS
+  layout viewport. Optional `cropRect: { x, y, width, height }` bounds the output
+  in that viewport's world coordinates; `selectedNodeIds` additionally isolates
+  those authored subtrees while backdrop inputs still sample the full scene.
+  Omitting `selectedNodeIds` captures the full composition inside the crop.
+  Output dimensions are the crop size times `pixelRatio`, bounded to 4096 pixels
+  per edge and 8,388,608 pixels total. Poll `get-native-local-export` with the
+  exact request and tab IDs; only `completed` provides the protected PNG URL.
+
+- **A screen pinned in a Content page**: Content asks Design for a picture of
+  one screen with `capture-design-screen`, and for a design's sharing, screen
+  fingerprints and open comments with `get-design-screen-status`. Both answer
+  only another Agent-Native app's call, made as the signed-in person, and only
+  for designs that person can open; neither is yours to call. To pin a screen
+  in a page, use Content's own `capture-design-screen` with the screen's copied
+  link (`/design/<designId>?screen=<fileId>`). A screen with live native
+  effects can't be pinned; export it with the live editor's PNG path instead.
+
 - **Deploy preview**: `deploy-design-preview` triggers a preview deploy for a
   fusion-backed design branch. It requires the design's source to advertise
   the `deployPreview` capability (fusion tier) and Builder.io to be connected;
@@ -47,6 +81,17 @@ How to export designs and generate handoff documentation for developers converti
   publishing goes through the Builder Visual Editor's Publish flow.
 
 ## Export Formats
+
+### HubSpot email HTML
+
+`export-hubspot-html` validates any HTML frame and returns `{ html, filename,
+imageCount }` for manual import; no special frame type is required and saved
+source is unchanged. It inlines supported CSS and validates email markup,
+HubL, visible footer text and public images. For target resolution, authoring,
+conversion and completion checks, read `hubspot-email`; it is the single email
+workflow owner. An `invalid_hubspot_email` result identifies content to repair,
+not a missing frame category. Validation and sample browser previews do not
+prove HubSpot compilation or inbox rendering.
 
 ### HTML Export
 
@@ -67,7 +112,7 @@ The exported HTML:
 - With multiple HTML screens, embeds each in its own isolated viewport, stacked
   vertically
 - Includes project CSS in each screen document
-- Appends JSX files to the first screen
+- Mounts default-exported React JSX/TSX components in the first screen. Each component can import React and its JSX runtime. Keep relative modules and other package imports in a source ZIP for the target project build. JSX-typed HTML markup is also supported.
 - Works when double-clicked in any modern browser
 
 ### ZIP Export
@@ -320,4 +365,4 @@ Before exporting or handing off, the user may want to duplicate the design for f
 pnpm action duplicate-design --id <designId> --title "Landing Page v2"
 ```
 
-This creates a deep copy with new IDs for the design and all its files. The original stays untouched.
+This creates a deep copy with new IDs for the design and all its files, including its pages: each file stays on its page. The original stays untouched.

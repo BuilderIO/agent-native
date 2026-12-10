@@ -4,6 +4,27 @@ import {
   useChangeVersion,
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
+import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
+import { Input } from "@agent-native/toolkit/ui/base-ui/input";
+import {
+  Popover,
+  PopoverPopup,
+} from "@agent-native/toolkit/ui/base-ui/popover";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import {
+  Tooltip,
+  TooltipPopup,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@agent-native/toolkit/ui/base-ui/tooltip";
+import {
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  Cross2Icon,
+  ReloadIcon,
+} from "@radix-ui/react-icons";
 import {
   isNodeRewriteProposal,
   type NodeHtmlPreviewBridgeMessage,
@@ -11,39 +32,23 @@ import {
   type NodeRewriteTarget,
 } from "@shared/node-rewrite";
 import {
-  IconCheck,
-  IconChevronLeft,
-  IconChevronRight,
-  IconRefresh,
-  IconX,
-} from "@tabler/icons-react";
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
-import { createPortal } from "react-dom";
-import { toast } from "sonner";
+  SOURCE_EQUIVALENT_SELECTOR_PREFIX,
+  resolveSourceEquivalentSelector,
+} from "@shared/source-equivalent-selector";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Spinner } from "@/components/ui/spinner";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { sendToDesignAgentChatAndConfirm } from "@/lib/agent-chat";
 import {
   formatNodeRepromptSubmission,
+  NODE_REPROMPT_PREVIEW_FAILED_EVENT,
   NODE_REPROMPT_PRESENTED_EVENT,
   NODE_REPROMPT_RESOLVED_EVENT,
 } from "@/lib/node-reprompt";
 
-import type { IframeNodeHtmlPreviewAppliedPayload } from "../design/design-canvas/iframe-events";
+import type {
+  IframeNodeHtmlPreviewAppliedPayload,
+  IframeNodeHtmlPreviewFailedPayload,
+} from "../design/design-canvas/iframe-events";
 
 interface NodeRewriteProposalProps {
   designId: string;
@@ -70,14 +75,41 @@ function findProposalElement(
       `[data-agent-native-node-rewrite-proposal="${escapeSelectorValue(proposalId)}"]`,
     );
     if (marked) return marked;
+    let nodeMatches: Element[] = [];
     if (target.nodeId) {
       const id = escapeSelectorValue(target.nodeId);
-      const byId = document.querySelector(
-        `[data-agent-native-node-id="${id}"],[data-code-layer-id="${id}"],[data-layer-id="${id}"],[data-builder-id="${id}"],#${id}`,
+      nodeMatches = Array.from(
+        document.querySelectorAll(
+          `[data-agent-native-node-id="${id}"],[data-code-layer-id="${id}"],[data-layer-id="${id}"],[data-builder-id="${id}"],[data-loc="${id}"],#${id}`,
+        ),
       );
-      if (byId) return byId;
+      if (nodeMatches.length === 1) return nodeMatches[0] ?? null;
     }
-    return target.selector ? document.querySelector(target.selector) : null;
+    if (
+      nodeMatches.length > 1 &&
+      target.selector?.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX)
+    ) {
+      const bySourceSelector = resolveSourceEquivalentSelector(
+        document,
+        target.selector,
+      );
+      return bySourceSelector && nodeMatches.includes(bySourceSelector)
+        ? bySourceSelector
+        : null;
+    }
+    if (nodeMatches.length > 1 && target.selector) {
+      const matchingTargets = Array.from(
+        document.querySelectorAll(target.selector),
+      ).filter((element) => nodeMatches.includes(element));
+      return matchingTargets.length === 1 ? (matchingTargets[0] ?? null) : null;
+    }
+    if (target.selector?.startsWith(SOURCE_EQUIVALENT_SELECTOR_PREFIX)) {
+      return resolveSourceEquivalentSelector(document, target.selector);
+    }
+    if (target.selector) {
+      return resolveSourceEquivalentSelector(document, target.selector);
+    }
+    return null;
   } catch {
     return null;
   }
@@ -89,50 +121,11 @@ interface ProposalAnchor {
   bottom: number;
 }
 
-interface ProposalPopoverSize {
-  width: number;
-  height: number;
-}
-
 const PROPOSAL_POPOVER_GAP = 8;
 const PROPOSAL_POPOVER_MARGIN = 12;
-const DEFAULT_PROPOSAL_POPOVER_SIZE = { width: 320, height: 176 };
+const PROPOSAL_POPOVER_WIDTH = 320;
 
-export function placeNodeRewritePopover(
-  anchor: ProposalAnchor,
-  popover: ProposalPopoverSize,
-  viewport: ProposalPopoverSize,
-): { left: number; top: number; side: "above" | "below" | "clamped" } {
-  const maxLeft = Math.max(
-    PROPOSAL_POPOVER_MARGIN,
-    viewport.width - popover.width - PROPOSAL_POPOVER_MARGIN,
-  );
-  const left = Math.min(
-    maxLeft,
-    Math.max(PROPOSAL_POPOVER_MARGIN, anchor.centerX - popover.width / 2),
-  );
-  const belowTop = anchor.bottom + PROPOSAL_POPOVER_GAP;
-  if (belowTop + popover.height <= viewport.height - PROPOSAL_POPOVER_MARGIN) {
-    return { left, top: belowTop, side: "below" };
-  }
-  const aboveTop = anchor.top - PROPOSAL_POPOVER_GAP - popover.height;
-  if (aboveTop >= PROPOSAL_POPOVER_MARGIN) {
-    return { left, top: aboveTop, side: "above" };
-  }
-  return {
-    left,
-    top: Math.max(
-      PROPOSAL_POPOVER_MARGIN,
-      Math.min(
-        belowTop,
-        viewport.height - popover.height - PROPOSAL_POPOVER_MARGIN,
-      ),
-    ),
-    side: "clamped",
-  };
-}
-
-function proposalAnchor(
+export function proposalAnchor(
   canvas: HTMLElement,
   proposal: NodeRewriteProposal,
 ): ProposalAnchor | null {
@@ -177,16 +170,12 @@ export function NodeRewriteProposal({
   const proposalRef = useRef(proposal);
   proposalRef.current = proposal;
   const [chosenIndex, setChosenIndex] = useState(0);
-  const [previewReadyProposalId, setPreviewReadyProposalId] = useState<
+  const [previewFailedProposalId, setPreviewFailedProposalId] = useState<
     string | null
   >(null);
   const [refinement, setRefinement] = useState("");
   const [refining, setRefining] = useState(false);
   const [layoutTick, setLayoutTick] = useState(0);
-  const proposalPopoverRef = useRef<HTMLDivElement | null>(null);
-  const [proposalPopoverSize, setProposalPopoverSize] = useState(
-    DEFAULT_PROPOSAL_POPOVER_SIZE,
-  );
   const getCanvas = useCallback(
     () => document.querySelector<HTMLElement>(canvasSelector), // i18n-ignore DOM query
     [canvasSelector],
@@ -209,7 +198,7 @@ export function NodeRewriteProposal({
       postToPreview({
         type: "node-html-preview",
         proposalId: current.proposalId,
-        target: current.resolvedTarget,
+        target: current.target,
         operation: "restore",
       });
     },
@@ -225,7 +214,7 @@ export function NodeRewriteProposal({
       ) {
         const previous = proposalRef.current;
         if (previous?.proposalId !== value.proposalId) {
-          setPreviewReadyProposalId(null);
+          setPreviewFailedProposalId(null);
         }
         if (
           previous?.proposalId === value.proposalId &&
@@ -272,15 +261,36 @@ export function NodeRewriteProposal({
     const onMessage = (event: MessageEvent) => {
       const data = event.data as
         | IframeNodeHtmlPreviewAppliedPayload
+        | IframeNodeHtmlPreviewFailedPayload
         | undefined;
       if (
         event.source !== iframe.contentWindow ||
-        data?.type !== "agent-native:node-html-preview-applied" ||
+        (data?.type !== "agent-native:node-html-preview-applied" &&
+          data?.type !== "agent-native:node-html-preview-failed") ||
         data.proposalId !== proposal.proposalId
       ) {
         return;
       }
-      setPreviewReadyProposalId(proposal.proposalId);
+      if (data.type === "agent-native:node-html-preview-failed") {
+        const reason =
+          data.reason === "target-unresolved" ||
+          data.reason === "preview-invalid" ||
+          data.reason === "preview-replacement-failed"
+            ? data.reason
+            : "unknown";
+        setPreviewFailedProposalId(proposal.proposalId);
+        window.dispatchEvent(
+          new CustomEvent(NODE_REPROMPT_PREVIEW_FAILED_EVENT, {
+            detail: {
+              repromptId: proposal.repromptId,
+              fileId,
+              reason,
+            },
+          }),
+        );
+        return;
+      }
+      setPreviewFailedProposalId(null);
       setLayoutTick((value) => value + 1);
       window.dispatchEvent(
         new CustomEvent(NODE_REPROMPT_PRESENTED_EVENT, {
@@ -304,7 +314,7 @@ export function NodeRewriteProposal({
       const sent = postToPreview({
         type: "node-html-preview",
         proposalId: proposal.proposalId,
-        target: proposal.resolvedTarget,
+        target: proposal.target,
         html: variant.html,
         operation: "preview",
       });
@@ -344,24 +354,6 @@ export function NodeRewriteProposal({
     };
   }, [active, getCanvas, proposal]);
 
-  useLayoutEffect(() => {
-    const element = proposalPopoverRef.current;
-    if (!element) return;
-    const update = () => {
-      const rect = element.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-      setProposalPopoverSize((current) =>
-        current.width === rect.width && current.height === rect.height
-          ? current
-          : { width: rect.width, height: rect.height },
-      );
-    };
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [previewReadyProposalId, proposal?.proposalId]);
-
   const chooseVariant = useCallback(
     (index: number) => {
       if (!proposal || index === chosenIndex) return;
@@ -393,17 +385,19 @@ export function NodeRewriteProposal({
             postToPreview({
               type: "node-html-preview",
               proposalId: proposal.proposalId,
-              target: proposal.resolvedTarget,
+              target: proposal.target,
               html: variant.html,
               operation: "preview",
             });
           }
         }
-        toast.error(
-          error instanceof Error && error.message
-            ? error.message
-            : t("designEditor.nodeRewrite.resolveFailed"),
-        );
+        toast.add({
+          type: "error",
+          title:
+            error instanceof Error && error.message
+              ? error.message
+              : t("designEditor.nodeRewrite.resolveFailed"),
+        });
       }
     },
     [
@@ -459,18 +453,23 @@ export function NodeRewriteProposal({
         throw new Error(delivery.reason ?? "Reprompt was not delivered.");
       }
       setRefinement("");
-      toast.success(t("designEditor.nodeRewrite.refinementSent"));
+      toast.add({
+        type: "success",
+        title: t("designEditor.nodeRewrite.refinementSent"),
+      });
     } catch (error) {
       await callAction("cancel-node-rewrite-request", {
         designId,
         fileId,
         repromptId,
       }).catch(() => {});
-      toast.error(
-        error instanceof Error && error.message
-          ? error.message
-          : t("designEditor.nodeRewrite.refinementFailed"),
-      );
+      toast.add({
+        type: "error",
+        title:
+          error instanceof Error && error.message
+            ? error.message
+            : t("designEditor.nodeRewrite.refinementFailed"),
+      });
     } finally {
       setRefining(false);
     }
@@ -489,152 +488,170 @@ export function NodeRewriteProposal({
     return null;
   }
   void layoutTick;
-  const canvas = getCanvas();
-  const anchor = canvas ? proposalAnchor(canvas, proposal) : null;
-  const viewport = { width: window.innerWidth, height: window.innerHeight };
-  const position = placeNodeRewritePopover(
-    anchor ?? {
-      centerX: viewport.width / 2,
-      top: viewport.height / 2,
-      bottom: viewport.height / 2,
+  const rewriteAnchor = {
+    getBoundingClientRect: () => {
+      const canvas = getCanvas();
+      const anchor = canvas ? proposalAnchor(canvas, proposal) : null;
+      if (!anchor) {
+        return new DOMRect(window.innerWidth / 2, window.innerHeight / 2, 0, 0);
+      }
+      return new DOMRect(
+        anchor.centerX,
+        anchor.top,
+        0,
+        Math.max(0, anchor.bottom - anchor.top),
+      );
     },
-    proposalPopoverSize,
-    viewport,
-  );
+  };
   const busy = resolveMutation.isPending || refining;
+  const previewUnavailable = previewFailedProposalId === proposal.proposalId;
 
-  return createPortal(
-    <div
-      ref={proposalPopoverRef}
-      data-node-rewrite-proposal={proposal.proposalId}
-      data-side={position.side}
-      className="fixed z-[265] max-h-[calc(100vh-1.5rem)] w-80 max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-xl border border-border bg-popover p-3 shadow-xl"
-      style={{ left: position.left, top: position.top }}
-    >
-      <div className="flex items-start gap-2">
-        <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold text-foreground">
-            {t("designEditor.nodeRewrite.previewTitle")}
-          </p>
-          <p className="mt-0.5 line-clamp-2 text-[11px] leading-4 text-muted-foreground">
-            {proposal.variants[chosenIndex]?.summary}
-          </p>
-        </div>
-        {proposal.variants.length > 1 ? (
-          <TooltipProvider delayDuration={300}>
-            <div
-              className="flex shrink-0 items-center gap-0.5 rounded-md border border-border bg-muted/30 p-0.5"
-              aria-label={t("designEditor.nodeRewrite.variants")}
+  return (
+    <Popover open>
+      <PopoverPopup
+        anchor={rewriteAnchor}
+        side="bottom"
+        align="center"
+        sideOffset={PROPOSAL_POPOVER_GAP}
+        collisionPadding={PROPOSAL_POPOVER_MARGIN}
+        width={PROPOSAL_POPOVER_WIDTH}
+        initialFocus={false}
+        finalFocus={false}
+        data-node-rewrite-proposal={proposal.proposalId}
+      >
+        <div className="flex items-start gap-2">
+          <div className="min-w-0 flex-1">
+            <Text as="p" textStyle="label-strong">
+              {t("designEditor.nodeRewrite.previewTitle")}
+            </Text>
+            <Text
+              as="p"
+              textStyle="caption"
+              color="gray"
+              className="line-clamp-2"
             >
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    type="button"
-                    size="icon"
-                    variant="ghost"
-                    className="size-6"
-                    disabled={busy || chosenIndex === 0}
-                    onClick={() => chooseVariant(chosenIndex - 1)}
-                    aria-label={t("designEditor.nodeRewrite.previousCandidate")}
-                  >
-                    <IconChevronLeft className="size-3.5 rtl:rotate-180" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent side="top" className="text-xs">
-                  {t("designEditor.nodeRewrite.previousCandidate")}
-                </TooltipContent>
-              </Tooltip>
-              <span className="min-w-12 text-center text-[11px] font-medium tabular-nums text-muted-foreground">
-                {t("designEditor.nodeRewrite.candidatePosition", {
-                  current: chosenIndex + 1,
-                  total: proposal.variants.length,
-                })}
-              </span>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    type="button"
-                    size="icon"
-                    variant="ghost"
-                    className="size-6"
-                    disabled={
-                      busy || chosenIndex === proposal.variants.length - 1
+              {proposal.variants[chosenIndex]?.summary}
+            </Text>
+          </div>
+          {proposal.variants.length > 1 ? (
+            <TooltipProvider delay={300}>
+              <div
+                className="flex shrink-0 items-center gap-0.5"
+                aria-label={t("designEditor.nodeRewrite.variants")}
+              >
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <IconButton
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        disabled={busy || chosenIndex === 0}
+                        onClick={() => chooseVariant(chosenIndex - 1)}
+                        aria-label={t(
+                          "designEditor.nodeRewrite.previousCandidate",
+                        )}
+                        color="gray"
+                      />
                     }
-                    onClick={() => chooseVariant(chosenIndex + 1)}
-                    aria-label={t("designEditor.nodeRewrite.nextCandidate")}
                   >
-                    <IconChevronRight className="size-3.5 rtl:rotate-180" />
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent side="top" className="text-xs">
-                  {t("designEditor.nodeRewrite.nextCandidate")}
-                </TooltipContent>
-              </Tooltip>
-            </div>
-          </TooltipProvider>
-        ) : null}
-      </div>
+                    <ChevronLeftIcon className="rtl:rotate-180" />
+                  </TooltipTrigger>
+                  <TooltipPopup side="top">
+                    {t("designEditor.nodeRewrite.previousCandidate")}
+                  </TooltipPopup>
+                </Tooltip>
+                <Text
+                  textStyle="label-small"
+                  color="gray"
+                  align="center"
+                  className="min-w-12 tabular-nums"
+                >
+                  {t("designEditor.nodeRewrite.candidatePosition", {
+                    current: chosenIndex + 1,
+                    total: proposal.variants.length,
+                  })}
+                </Text>
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <IconButton
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        disabled={
+                          busy || chosenIndex === proposal.variants.length - 1
+                        }
+                        onClick={() => chooseVariant(chosenIndex + 1)}
+                        aria-label={t("designEditor.nodeRewrite.nextCandidate")}
+                        color="gray"
+                      />
+                    }
+                  >
+                    <ChevronRightIcon className="rtl:rotate-180" />
+                  </TooltipTrigger>
+                  <TooltipPopup side="top">
+                    {t("designEditor.nodeRewrite.nextCandidate")}
+                  </TooltipPopup>
+                </Tooltip>
+              </div>
+            </TooltipProvider>
+          ) : null}
+        </div>
 
-      <div className="mt-3 flex items-center gap-1.5">
-        <Input
-          size="sm"
-          value={refinement}
-          onChange={(event) => setRefinement(event.currentTarget.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" && refinement.trim()) {
-              event.preventDefault();
-              void submitRefinement();
-            }
-          }}
-          disabled={busy}
-          placeholder={t("designEditor.nodeRewrite.refinePlaceholder")}
-          className="min-w-0 flex-1 text-xs"
-        />
-        <Button
-          type="button"
-          size="icon-sm"
-          variant="outline"
-          className="shrink-0"
-          disabled={!refinement.trim() || busy}
-          onClick={() => void submitRefinement()}
-          aria-label={t("designEditor.nodeRewrite.refine")}
-        >
-          {refining ? (
-            <Spinner className="size-3.5" />
-          ) : (
-            <IconRefresh className="size-3.5" />
-          )}
-        </Button>
-      </div>
+        <div className="mt-3 flex items-center gap-1.5">
+          <Input
+            size="sm"
+            value={refinement}
+            onChange={(event) => setRefinement(event.currentTarget.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && refinement.trim()) {
+                event.preventDefault();
+                void submitRefinement();
+              }
+            }}
+            disabled={busy || previewUnavailable}
+            placeholder={t("designEditor.nodeRewrite.refinePlaceholder")}
+            className="min-w-0 flex-1"
+          />
+          <IconButton
+            type="button"
+            variant="outline"
+            className="shrink-0"
+            loading={refining}
+            disabled={!refinement.trim() || busy || previewUnavailable}
+            onClick={() => void submitRefinement()}
+            aria-label={t("designEditor.nodeRewrite.refine")}
+            color="gray"
+          >
+            <ReloadIcon />
+          </IconButton>
+        </div>
 
-      <div className="mt-2.5 flex items-center justify-end gap-1.5">
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          className="gap-1.5 px-2.5 text-xs"
-          disabled={busy}
-          onClick={() => void resolve("reject")}
-        >
-          <IconX className="size-3.5" />
-          {t("designEditor.nodeRewrite.reject")}
-        </Button>
-        <Button
-          type="button"
-          size="sm"
-          className="gap-1.5 text-xs"
-          disabled={busy}
-          onClick={() => void resolve("accept")}
-        >
-          {resolveMutation.isPending ? (
-            <Spinner className="size-3.5" />
-          ) : (
-            <IconCheck className="size-3.5" />
-          )}
-          {t("designEditor.nodeRewrite.accept")}
-        </Button>
-      </div>
-    </div>,
-    document.body,
+        <div className="mt-2.5 flex items-center justify-end gap-1.5">
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            disabled={busy}
+            onClick={() => void resolve("reject")}
+            color="gray"
+          >
+            <Cross2Icon />
+            {t("designEditor.nodeRewrite.reject")}
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            loading={resolveMutation.isPending}
+            disabled={busy || previewUnavailable}
+            onClick={() => void resolve("accept")}
+          >
+            <CheckIcon />
+            {t("designEditor.nodeRewrite.accept")}
+          </Button>
+        </div>
+      </PopoverPopup>
+    </Popover>
   );
 }

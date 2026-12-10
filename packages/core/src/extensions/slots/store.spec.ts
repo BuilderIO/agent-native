@@ -40,6 +40,7 @@ const rawClient = {
 };
 
 vi.mock("../../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => rawClient,
   getScopedDbExec: () => undefined,
   isProductionServerlessFunctionRuntime: () => false,
@@ -107,7 +108,7 @@ async function addOrgMember(orgId: string, email: string) {
 }
 
 beforeEach(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await pglite.exec(`
     CREATE TABLE tools (
       id TEXT PRIMARY KEY,
@@ -151,6 +152,11 @@ beforeEach(async () => {
       identity_id TEXT
     );
   `);
+  await pglite.query(
+    `INSERT INTO organizations (id, name, created_by, created_at, identity_authority, identity_id)
+     VALUES (?, ?, ?, ?, NULL, NULL)`,
+    [ORG, "Slot fixture organization", OWNER, Date.now()],
+  );
   await pglite.exec(EXTENSION_SLOTS_CREATE_SQL);
   await pglite.exec(EXTENSION_SLOTS_BY_SLOT_INDEX_SQL);
   await pglite.exec(EXTENSION_SLOTS_BY_EXTENSION_INDEX_SQL);

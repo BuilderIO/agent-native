@@ -1,5 +1,6 @@
 import { type Page } from "@playwright/test";
 
+import { expandAllLayers } from "./helpers";
 import {
   childrenOf,
   expect,
@@ -34,20 +35,26 @@ const ELEMENT_MENU = [
   "Edit with Agent",
   "Send to",
   "Copy link",
+  "Cut",
   "Copy",
+  "Paste",
+  "Duplicate",
   "Paste to replace",
   "Copy/Paste as",
   "Rename",
   "Frame selection",
   "Add auto layout",
+  "Remove auto layout",
   "Create component",
   "Hide",
   "Lock",
-  "Arrange",
+  "Bring to front",
+  "Bring forward",
+  "Send backward",
+  "Send to back",
   "Transform",
+  "Delete",
 ];
-
-const ARRANGE_MENU = ["Bring to front", "Send to back"];
 
 async function openFixture(app: App, html: string) {
   const id = await app.seed(html);
@@ -68,15 +75,6 @@ async function rightClick(app: App, nodeId: string) {
   const menu = app.page.getByRole("menu").last();
   await expect(menu).toBeVisible();
   return menu;
-}
-
-async function openArrange(app: App) {
-  await app.page
-    .getByRole("menu")
-    .last()
-    .getByRole("menuitem", { name: "Arrange" })
-    .hover();
-  await expect(app.page.getByRole("menu")).toHaveCount(2);
 }
 
 async function clickNode(app: App, nodeId: string) {
@@ -148,8 +146,18 @@ test.describe("interaction: right-click canvas context menu", () => {
 
     await expect.poll(() => app.selectedLayers()).toEqual(["Box A"]);
     expect(await menuLabels(app.page)).toStrictEqual(ELEMENT_MENU);
-    await openArrange(app);
-    expect(await menuLabels(app.page)).toStrictEqual(ARRANGE_MENU);
+    await expect(
+      app.page
+        .getByRole("menu")
+        .last()
+        .getByRole("menuitem", { name: /^Remove auto layout/ }),
+      "Box A has no auto layout to remove",
+    ).toBeDisabled();
+    const remove = app.page.getByRole("menuitem", { name: /^Delete/ });
+    await expect(remove).toHaveAttribute("data-color", "danger");
+    await expect(remove).toContainText(
+      process.platform === "darwin" ? "⌫" : "⌦",
+    );
     await app.page
       .getByRole("menu")
       .last()
@@ -168,7 +176,6 @@ test.describe("interaction: right-click canvas context menu", () => {
     ]);
 
     await rightClick(app, "b");
-    await openArrange(app);
     await app.page
       .getByRole("menu")
       .last()
@@ -199,11 +206,10 @@ test.describe("interaction: right-click canvas context menu", () => {
     await expect(app.page.getByRole("menu")).toHaveCount(0);
     const before = await app.savedNodes(id);
 
+    // oracle-change: the layer row button is the treeitem itself now, not a child of it.
     await app.page
       .getByRole("tree", { name: "Layers" })
-      .locator(
-        '[role="treeitem"][aria-selected="true"] [data-layer-row-button]',
-      )
+      .locator('[role="treeitem"][aria-selected="true"][data-layer-row-button]')
       .click({ button: "right" });
     await app.page
       .getByRole("menu")
@@ -227,6 +233,15 @@ test.describe("interaction: right-click canvas context menu", () => {
     app,
   }) => {
     await openFixture(app, NAME_MISMATCH_HTML);
+    // A right-click keeps a selection the pointer is inside; a plain one
+    // would take the top-level Stage.
+    await expandAllLayers(app.page);
+    await app.page
+      .getByRole("tree", { name: "Layers" })
+      // oracle-change: layer rows are role treeitem now, not button.
+      .getByRole("treeitem", { name: "Frame", exact: true })
+      .click();
+    await expect.poll(() => app.selectedLayers()).toEqual(["Frame"]);
     const menu = await rightClick(app, "card");
     await expect.poll(() => app.selectedLayers()).toEqual(["Frame"]);
 

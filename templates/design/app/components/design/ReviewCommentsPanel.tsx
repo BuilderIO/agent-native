@@ -1,56 +1,84 @@
-import { useT } from "@agent-native/core/client/i18n";
-import { useOrgMembers } from "@agent-native/core/client/org";
 import {
-  useResolveReviewThread,
+  useActionMutation,
+  useActionQuery,
+} from "@agent-native/core/client/hooks";
+import { useT } from "@agent-native/core/client/i18n";
+import {
   useReviewComments,
   useSetReviewThreadUnread,
   useSetReviewThreadsUnread,
 } from "@agent-native/core/client/review";
+import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import type {
   ReviewComment,
-  ReviewMention,
+  ReviewCommentNotificationMode,
   ReviewThreadPreference,
 } from "@agent-native/core/review";
-import { type ReviewThread } from "@agent-native/toolkit/app/review";
-import { ReviewThreadPanel } from "@agent-native/toolkit/app/review";
 import {
-  IconAdjustmentsHorizontal,
-  IconMail,
-  IconSearch,
-  IconSend,
-} from "@tabler/icons-react";
-import { useCallback, useMemo, useState } from "react";
-import { toast } from "sonner";
+  buildReviewThreads,
+  type ReviewThread,
+} from "@agent-native/toolkit/app/review";
+import {
+  ButtonLink,
+  IconButton,
+} from "@agent-native/toolkit/ui/base-ui/button";
+import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
+import {
+  Menu,
+  MenuCheckboxItem,
+  MenuGroupLabel,
+  MenuItem,
+  MenuPopup,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuShortcut,
+  MenuSeparator,
+  MenuTrigger,
+} from "@agent-native/toolkit/ui/base-ui/menu";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import { ThreadRowList } from "@agent-native/toolkit/ui/base-ui/thread-row";
+import {
+  DotsHorizontalIcon,
+  MagnifyingGlassIcon,
+  MixerHorizontalIcon,
+} from "@radix-ui/react-icons";
+import { useCallback, useMemo, useState, type CSSProperties } from "react";
 
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
-import { Spinner } from "@/components/ui/spinner";
+import { useShortcutLabel } from "@/hooks/use-shortcut-label";
 import { cn } from "@/lib/utils";
+
+import { reviewNodeReference } from "../../../shared/review-node-reference";
+import { ReviewThreadRow } from "./ReviewThreadRow";
+
+export interface ReviewCommentsPanelScreen {
+  id: string;
+  name: string;
+  /** Set only for a localhost or live-URL screen, e.g. `/home`. */
+  route?: string | null | undefined;
+}
 
 export interface ReviewCommentsPanelProps {
   designId: string;
   canComment: boolean;
   currentUserEmail?: string | null;
   currentTargetId?: string | null;
-  canResolve?: boolean;
-  canDeleteComment?: (comment: ReviewComment, thread: ReviewThread) => boolean;
+  selectedNodeIds?: readonly string[];
+  /** Canvas order. Threads on any other id are listed under the board group. */
+  screens: ReviewCommentsPanelScreen[];
   signInHref?: string;
   onSelectThread?: (thread: ReviewThread) => void;
-  canDispatchToAgent?: boolean;
-  sendingThreadId?: string | null;
-  onSendThreadToAgent?: (thread: ReviewThread) => void;
+  onHide?: () => void;
+  activeThreadId?: string | null;
   className?: string;
 }
+
+const SORT_MENU_STYLE = {
+  "--menu-compact-min-width": "14rem",
+} as CSSProperties;
+const MORE_MENU_STYLE = {
+  "--menu-compact-min-width": "15rem",
+} as CSSProperties;
 
 export type ReviewThreadSort = "date" | "unread";
 
@@ -59,25 +87,36 @@ export function ReviewCommentsPanel({
   canComment,
   currentUserEmail,
   currentTargetId,
-  canResolve,
-  canDeleteComment,
+  selectedNodeIds,
+  screens,
   signInHref,
   onSelectThread,
-  canDispatchToAgent = false,
-  sendingThreadId,
-  onSendThreadToAgent,
+  onHide,
+  activeThreadId,
   className,
 }: ReviewCommentsPanelProps) {
   const t = useT();
+  const hideShortcut = useShortcutLabel("shift+c");
   const [search, setSearch] = useState("");
   const [showResolved, setShowResolved] = useState(false);
   const [onlyMine, setOnlyMine] = useState(false);
-  const [onlyUnread, setOnlyUnread] = useState(false);
   const [onlyCurrentPage, setOnlyCurrentPage] = useState(false);
+  const [onlySelectedLayer, setOnlySelectedLayer] = useState(false);
   const [sortBy, setSortBy] = useState<ReviewThreadSort>("date");
+  const notificationMode = useActionQuery<{
+    mode: ReviewCommentNotificationMode;
+  }>("get-comment-notification-mode", undefined, {
+    enabled: Boolean(currentUserEmail),
+  });
+  const setNotificationMode = useActionMutation<
+    { mode: ReviewCommentNotificationMode },
+    { mode: ReviewCommentNotificationMode }
+  >("set-comment-notification-mode", {
+    method: "PUT",
+    errorNotification: "shared",
+  });
   const setUnread = useSetReviewThreadUnread();
   const setUnreadBulk = useSetReviewThreadsUnread();
-  const resolveThread = useResolveReviewThread();
   const reviewState = useReviewComments({
     resourceType: "design",
     resourceId: designId,
@@ -85,7 +124,6 @@ export function ReviewCommentsPanel({
     newestFirst: true,
     limit: 500,
   });
-  const { data: organizationMembers } = useOrgMembers();
   const hasCurrentTarget = currentTargetId !== undefined;
   const reviewPreferences = reviewState.data?.discussion?.threadPreferences;
   const unreadThreadIds = useMemo(
@@ -100,60 +138,66 @@ export function ReviewCommentsPanel({
     reviewState.data?.discussion?.canSetThreadPreferences,
   );
   const normalizedUserEmail = currentUserEmail?.trim().toLowerCase() || null;
-  const mentionOptions =
-    organizationMembers?.members?.map<ReviewMention>((member) => ({
-      label: member.name?.trim() || member.email.split("@")[0] || member.email,
-      email: member.email,
-    })) ?? [];
-  const canEditComment = useCallback(
-    (comment: ReviewComment) =>
-      Boolean(
-        canComment &&
-        normalizedUserEmail &&
-        comment.authorEmail?.trim().toLowerCase() === normalizedUserEmail,
-      ),
-    [canComment, normalizedUserEmail],
+  const threads = useMemo(
+    () => buildReviewThreads(reviewState.data?.comments ?? []),
+    [reviewState.data?.comments],
   );
-  const threadFilter = useCallback(
-    (thread: ReviewThread) => {
-      const query = search.trim().toLowerCase();
-      if (query) {
-        const searchable = [
-          thread.root.body,
-          ...thread.replies.map((reply) => reply.body),
-        ]
+  const visibleThreads = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    const pageTargetId =
+      onlyCurrentPage && hasCurrentTarget ? currentTargetId : undefined;
+    return threads
+      .filter((thread) => showResolved || thread.root.status !== "resolved")
+      .filter(
+        (thread) =>
+          pageTargetId === undefined ||
+          (thread.root.targetId ?? null) === pageTargetId,
+      )
+      .filter((thread) => {
+        if (!onlySelectedLayer || !selectedNodeIds?.length) return true;
+        const nodeId = reviewNodeReference(thread.root).targetNodeId;
+        return nodeId !== null && selectedNodeIds.includes(nodeId);
+      })
+      .filter((thread) => {
+        if (!onlyMine) return true;
+        if (!normalizedUserEmail) return false;
+        return threadComments(thread).some(
+          (comment) =>
+            comment.authorEmail?.trim().toLowerCase() === normalizedUserEmail,
+        );
+      })
+      .filter((thread) => {
+        if (!query) return true;
+        return threadComments(thread)
+          .map((comment) => comment.body)
           .join(" ")
-          .toLowerCase();
-        if (!searchable.includes(query)) return false;
-      }
-      if (!onlyMine) return true;
-      if (!normalizedUserEmail) return false;
-      return [thread.root, ...thread.replies].some(
-        (comment) =>
-          comment.authorEmail?.trim().toLowerCase() === normalizedUserEmail,
+          .toLowerCase()
+          .includes(query);
+      })
+      .sort((left, right) =>
+        compareReviewThreads(left, right, sortBy, reviewPreferences ?? {}),
       );
-    },
-    [normalizedUserEmail, onlyMine, search],
+  }, [
+    currentTargetId,
+    hasCurrentTarget,
+    normalizedUserEmail,
+    onlyCurrentPage,
+    onlyMine,
+    onlySelectedLayer,
+    selectedNodeIds,
+    reviewPreferences,
+    search,
+    showResolved,
+    sortBy,
+    threads,
+  ]);
+  const screenNames = useMemo(
+    () => new Map(screens.map((screen) => [screen.id, screen.name])),
+    [screens],
   );
-  const copyThreadLink = useCallback(
-    async (thread: ReviewThread) => {
-      if (!navigator.clipboard) {
-        toast.error(t("common.genericError"));
-        return;
-      }
-      const link = new URL(window.location.href);
-      link.hash = `comment=${encodeURIComponent(thread.root.threadId)}`;
-      try {
-        await navigator.clipboard.writeText(link.toString());
-        toast.success(t("review.linkCopied"));
-      } catch {
-        toast.error(t("common.genericError"));
-      }
-    },
-    [t],
-  );
-  const setThreadUnread = useCallback(
-    (thread: ReviewThread, unread: boolean) => {
+
+  const markThreadRead = useCallback(
+    (threadId: string) => {
       if (
         !canSetThreadPreferences ||
         setUnread.isPending ||
@@ -164,10 +208,13 @@ export function ReviewCommentsPanel({
         {
           resourceType: "design",
           resourceId: designId,
-          threadId: thread.root.threadId,
-          unread,
+          threadId,
+          unread: false,
         },
-        { onError: () => toast.error(t("common.genericError")) },
+        {
+          onError: (error) =>
+            reportWriteFailure(error, { label: t("common.genericError") }),
+        },
       );
     },
     [canSetThreadPreferences, designId, setUnread, setUnreadBulk, t],
@@ -187,7 +234,10 @@ export function ReviewCommentsPanel({
         threadIds: [...unreadThreadIds],
         unread: false,
       },
-      { onError: () => toast.error(t("common.genericError")) },
+      {
+        onError: (error) =>
+          reportWriteFailure(error, { label: t("common.genericError") }),
+      },
     );
   }, [
     canSetThreadPreferences,
@@ -197,237 +247,249 @@ export function ReviewCommentsPanel({
     t,
     unreadThreadIds,
   ]);
-  const threadSort = useCallback(
-    (left: ReviewThread, right: ReviewThread) =>
-      compareReviewThreads(left, right, sortBy, reviewPreferences ?? {}),
-    [reviewPreferences, sortBy],
-  );
   const handleSelectThread = useCallback(
     (thread: ReviewThread) => {
       if (unreadThreadIds.has(thread.root.threadId)) {
-        setThreadUnread(thread, false);
+        markThreadRead(thread.root.threadId);
       }
       onSelectThread?.(thread);
     },
-    [onSelectThread, setThreadUnread, unreadThreadIds],
+    [markThreadRead, onSelectThread, unreadThreadIds],
   );
-  const handleResolved = useCallback(
-    (thread: ReviewThread) => {
-      toast.success(t("review.resolved"), {
-        action: {
-          label: t("review.undo"),
-          onClick: () =>
-            resolveThread.mutate({
-              resourceType: "design",
-              resourceId: designId,
-              threadId: thread.root.threadId,
-              status: "open",
-            }),
-        },
-      });
-    },
-    [designId, resolveThread, t],
-  );
+  const loading = reviewState.isLoading;
+  const failed = reviewState.isError;
 
   return (
     <div
       data-review-comments-panel
-      className={cn(
-        "design-sidebar-comments flex min-h-0 flex-1 flex-col",
-        className,
-      )}
+      className={cn("flex min-h-0 flex-1 flex-col", className)}
     >
       {!canComment && !normalizedUserEmail && signInHref ? (
-        <Button
-          asChild
+        <ButtonLink
+          href={signInHref}
           variant="outline"
           size="sm"
-          className="mx-2 mt-2 min-h-[var(--design-row-height)] shrink-0"
+          className="mx-2 mt-2 shrink-0"
         >
-          <a href={signInHref}>{t("review.signInToComment")}</a>
-        </Button>
+          {t("review.signInToComment")}
+        </ButtonLink>
       ) : null}
 
-      <div className="flex shrink-0 items-center gap-1 border-b border-border px-2 py-2">
-        <div className="relative min-w-0 flex-1">
-          <IconSearch className="pointer-events-none absolute start-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            size="sm"
-            value={search}
-            onChange={(event) => setSearch(event.currentTarget.value)}
-            placeholder={t("review.search")}
-            aria-label={t("review.search")}
-            className="ps-7 text-xs"
-          />
-        </div>
-        {canSetThreadPreferences && unreadThreadIds.size ? (
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            className="shrink-0"
-            aria-label={t("review.markAllRead")}
-            onClick={markAllRead}
+      <Text role="status" className="sr-only">
+        {loading || failed
+          ? null
+          : t("review.threadsCount", { count: visibleThreads.length })}
+      </Text>
+
+      <div className="box-border flex h-12 shrink-0 items-center gap-1 border-b border-line-subtle p-2">
+        <Input
+          size="lg"
+          radius="large"
+          style={
+            { "--input-background": "var(--surface-nav)" } as CSSProperties
+          }
+          value={search}
+          onChange={(event) => setSearch(event.currentTarget.value)}
+          placeholder={t("review.searchPlaceholder")}
+          aria-label={t("review.search")}
+          className="min-w-0 flex-1"
+        >
+          <InputSlot>
+            <MagnifyingGlassIcon aria-hidden />
+          </InputSlot>
+        </Input>
+        <Menu>
+          <MenuTrigger
+            render={
+              <IconButton
+                type="button"
+                variant="ghost"
+                color="gray"
+                size="lg"
+                className="shrink-0"
+                aria-label={t("review.filter")}
+              />
+            }
           >
-            <IconMail className="size-4" />
-          </Button>
-        ) : null}
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              className="shrink-0"
-              aria-label={t("review.filter")}
+            <MixerHorizontalIcon />
+          </MenuTrigger>
+          <MenuPopup size="sm" align="end" style={SORT_MENU_STYLE}>
+            <MenuRadioGroup
+              value={sortBy}
+              onValueChange={(value) => setSortBy(value as ReviewThreadSort)}
             >
-              <IconAdjustmentsHorizontal className="size-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-52">
-            <DropdownMenuLabel>{t("review.filter")}</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuCheckboxItem
+              <MenuRadioItem value="date" indicator="check">
+                {t("review.sortByDate")}
+              </MenuRadioItem>
+              <MenuRadioItem value="unread" indicator="check">
+                {t("review.sortByUnread")}
+              </MenuRadioItem>
+            </MenuRadioGroup>
+            <MenuSeparator />
+            <MenuCheckboxItem
               checked={showResolved}
               onCheckedChange={setShowResolved}
             >
               {t("review.showResolved")}
-            </DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem
+            </MenuCheckboxItem>
+            <MenuCheckboxItem
               checked={onlyMine}
               onCheckedChange={setOnlyMine}
               disabled={!normalizedUserEmail}
             >
               {t("review.onlyYours")}
-            </DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem
-              checked={onlyUnread}
-              onCheckedChange={setOnlyUnread}
-              disabled={!canSetThreadPreferences}
-            >
-              {t("review.unread")}
-            </DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem
+            </MenuCheckboxItem>
+            <MenuCheckboxItem
               checked={onlyCurrentPage}
               onCheckedChange={setOnlyCurrentPage}
               disabled={!hasCurrentTarget}
             >
               {t("review.currentPage")}
-            </DropdownMenuCheckboxItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuLabel>{t("review.sort")}</DropdownMenuLabel>
-            <DropdownMenuRadioGroup
-              value={sortBy}
-              onValueChange={(value) => setSortBy(value as ReviewThreadSort)}
+            </MenuCheckboxItem>
+            <MenuCheckboxItem
+              checked={onlySelectedLayer}
+              onCheckedChange={setOnlySelectedLayer}
+              disabled={!selectedNodeIds?.length}
             >
-              <DropdownMenuRadioItem value="date">
-                {t("review.sortByDate")}
-              </DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="unread">
-                {t("review.sortByUnread")}
-              </DropdownMenuRadioItem>
-            </DropdownMenuRadioGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
+              {t("review.selectedLayer")}
+            </MenuCheckboxItem>
+          </MenuPopup>
+        </Menu>
+        <Menu>
+          <MenuTrigger
+            render={
+              <IconButton
+                type="button"
+                variant="ghost"
+                color="gray"
+                size="lg"
+                className="shrink-0"
+                aria-label={t("review.moreActions")}
+              />
+            }
+          >
+            <DotsHorizontalIcon />
+          </MenuTrigger>
+          <MenuPopup size="sm" align="end" style={MORE_MENU_STYLE}>
+            {onHide ? (
+              <>
+                <MenuItem
+                  onClick={onHide}
+                  trailing={<MenuShortcut>{hideShortcut}</MenuShortcut>}
+                >
+                  {t("canvasMenu.toggleCommentsHide")}
+                </MenuItem>
+                <MenuSeparator />
+              </>
+            ) : null}
+            <MenuGroupLabel>{t("review.notifications")}</MenuGroupLabel>
+            <MenuRadioGroup
+              value={notificationMode.data?.mode ?? "all"}
+              onValueChange={(mode) =>
+                setNotificationMode.mutate({
+                  mode: mode as ReviewCommentNotificationMode,
+                })
+              }
+            >
+              <MenuRadioItem
+                value="all"
+                indicator="check"
+                disabled={!normalizedUserEmail}
+              >
+                {t("review.notificationsAll")}
+              </MenuRadioItem>
+              <MenuRadioItem
+                value="mentions"
+                indicator="check"
+                disabled={!normalizedUserEmail}
+              >
+                {t("review.notificationsMentions")}
+              </MenuRadioItem>
+              <MenuRadioItem
+                value="none"
+                indicator="check"
+                disabled={!normalizedUserEmail}
+              >
+                {t("review.notificationsNone")}
+              </MenuRadioItem>
+            </MenuRadioGroup>
+            <MenuSeparator />
+            <MenuItem
+              onClick={markAllRead}
+              disabled={!canSetThreadPreferences || unreadThreadIds.size === 0}
+            >
+              {t("review.markAllRead")}
+            </MenuItem>
+          </MenuPopup>
+        </Menu>
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <ReviewThreadPanel
-          resourceType="design"
-          resourceId={designId}
-          {...getReviewThreadTargetFilter(onlyCurrentPage, currentTargetId)}
-          title={t("review.panelTitle")}
-          emptyState={t("review.emptyState")}
-          loadingLabel={t("review.loading")}
-          replyLabel={t("review.reply")}
-          replyPlaceholder={t("review.replyPlaceholder")}
-          cancelReplyLabel={t("review.cancelReply")}
-          resolveLabel={t("review.resolve")}
-          deleteLabel={t("review.deleteComment")}
-          moreActionsLabel={t("review.moreActions")}
-          resolvedLabel={t("review.resolved")}
-          reviewerLabel={t("review.reviewer")}
-          includeResolved={showResolved}
-          newestFirst
-          limit={500}
-          unreadOnly={onlyUnread}
-          showHeader={false}
-          variant="plain"
-          className="design-sidebar-comments"
-          showComposer={false}
-          canReply={canComment}
-          canResolve={canResolve ?? false}
-          canDeleteComment={canDeleteComment}
-          threadFilter={threadFilter}
-          threadSort={threadSort}
-          showReactions
-          onReactionError={() => toast.error(t("common.genericError"))}
-          onCopyThreadLink={copyThreadLink}
-          onSetThreadUnread={
-            canSetThreadPreferences ? setThreadUnread : undefined
-          }
-          copyLinkLabel={t("review.copyLink")}
-          markUnreadLabel={t("review.markUnread")}
-          markReadLabel={t("review.markRead")}
-          addReactionLabel={t("review.addReaction")}
-          mentionOptions={mentionOptions}
-          showComposerTools
-          canEditComment={canEditComment}
-          editLabel={t("review.editComment")}
-          saveEditLabel={t("review.save")}
-          cancelEditLabel={t("review.cancel")}
-          onThreadResolved={handleResolved}
-          reopenLabel={t("review.reopen")}
-          reopeningLabel={t("review.reopening")}
-          confirmDeleteTitle={t("review.deleteCommentTitle")}
-          confirmDeleteDescription={t("review.deleteCommentDescription")}
-          confirmDeleteLabel={t("review.deleteComment")}
-          cancelDeleteLabel={t("review.cancel")}
-          showComposerTargetPicker={false}
-          onSelectThread={handleSelectThread}
-          renderThreadActions={
-            canDispatchToAgent && onSendThreadToAgent
-              ? (thread) => {
-                  if (thread.root.status !== "open") return null;
-                  const alreadyQueued =
-                    thread.root.resolutionTarget !== "human" &&
-                    !thread.root.consumedAt;
-                  if (alreadyQueued) return null;
-                  const sending = sendingThreadId === thread.root.threadId;
-                  const dispatchPending = Boolean(sendingThreadId);
-                  return (
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      className="design-sidebar-control-text h-7 gap-1.5 px-2"
-                      disabled={dispatchPending}
-                      aria-busy={sending}
-                      aria-label={t("review.sendToAgent")}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        onSendThreadToAgent(thread);
-                      }}
-                    >
-                      {sending ? (
-                        <Spinner className="size-3.5" />
-                      ) : (
-                        <IconSend className="size-3.5" />
-                      )}
-                      <span className="hidden @xs/review:inline">
-                        {sending
-                          ? t("review.sendingToAgent")
-                          : t("review.sendToAgent")}
-                      </span>
-                    </Button>
-                  );
-                }
-              : undefined
-          }
-        />
+        {failed ? (
+          <Text
+            as="p"
+            role="alert"
+            textStyle="caption"
+            color="danger"
+            align="center"
+            className="px-4 py-6"
+          >
+            {t("common.genericError")}
+          </Text>
+        ) : loading ? (
+          <ReviewThreadsSkeleton label={t("review.loading")} />
+        ) : visibleThreads.length ? (
+          <ThreadRowList>
+            {visibleThreads.map((thread) => (
+              <li key={thread.root.threadId}>
+                <ReviewThreadRow
+                  thread={thread}
+                  unread={unreadThreadIds.has(thread.root.threadId)}
+                  active={activeThreadId === thread.root.threadId}
+                  pageName={screenNames.get(thread.root.targetId ?? "") ?? null}
+                  onSelect={handleSelectThread}
+                />
+              </li>
+            ))}
+          </ThreadRowList>
+        ) : (
+          <Text
+            as="p"
+            textStyle="caption"
+            color="gray"
+            align="center"
+            className="px-4 py-6"
+          >
+            {t("review.emptyState")}
+          </Text>
+        )}
       </div>
     </div>
   );
+}
+
+function ReviewThreadsSkeleton({ label }: { label: string }) {
+  return (
+    <div role="status" aria-label={label} className="flex flex-col">
+      {Array.from({ length: 4 }, (_, index) => (
+        <div key={index} className="flex items-center gap-2 px-4 py-2">
+          <div className="w-4 shrink-0">
+            <Skeleton />
+          </div>
+          <div className="min-w-0 flex-1">
+            <Skeleton />
+          </div>
+          <div className="w-10 shrink-0">
+            <Skeleton />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function threadComments(thread: ReviewThread): ReviewComment[] {
+  return [thread.root, ...thread.replies];
 }
 
 export function getUnreadReviewThreadIds(
@@ -443,15 +505,6 @@ export function getUnreadReviewThreadIds(
       )
       .map((comment) => comment.threadId),
   );
-}
-
-export function getReviewThreadTargetFilter(
-  onlyCurrentPage: boolean,
-  currentTargetId: string | null | undefined,
-): { targetId?: string | null } {
-  return onlyCurrentPage && currentTargetId !== undefined
-    ? { targetId: currentTargetId }
-    : {};
 }
 
 export function compareReviewThreads(

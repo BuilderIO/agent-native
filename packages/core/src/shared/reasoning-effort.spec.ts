@@ -1,24 +1,29 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  acceptsNoReasoningWithTools,
   allowsSamplingParams,
   DEFAULT_REASONING_EFFORT,
   getReasoningEffortOptionsForModel,
   normalizeReasoningEffortForModel,
   normalizeReasoningEffortForRequest,
   reasoningEffortLabel,
+  isUnsetReasoningEffort,
   resolveReasoningEffortSelection,
   stepDownReasoningEffort,
+  supportsAnthropicThinkingBlockBinding,
   supportsClaudeAdaptiveThinking,
 } from "./reasoning-effort.js";
 
 describe("supportsClaudeXHigh (via getReasoningEffortOptionsForModel)", () => {
-  it("uses High as the default and never exposes legacy Auto", () => {
-    expect(DEFAULT_REASONING_EFFORT).toBe("high");
+  it("leaves effort unset by default and never offers Auto as a level", () => {
+    expect(DEFAULT_REASONING_EFFORT).toBe("auto");
+    expect(isUnsetReasoningEffort(DEFAULT_REASONING_EFFORT)).toBe(true);
+    expect(isUnsetReasoningEffort("high")).toBe(false);
     expect(getReasoningEffortOptionsForModel("claude-sonnet-5")).not.toContain(
       "auto",
     );
-    expect(reasoningEffortLabel("auto")).toBe("High");
+    expect(reasoningEffortLabel("auto")).toBe("Auto");
   });
 
   it("includes xhigh for claude-opus-4-7", () => {
@@ -110,11 +115,14 @@ describe("normalizeReasoningEffortForModel", () => {
     );
   });
 
-  it("normalizes legacy auto and missing effort to high", () => {
-    expect(normalizeReasoningEffortForModel("claude-opus-4-8", "auto")).toBe(
-      "high",
-    );
-    expect(normalizeReasoningEffortForModel("claude-opus-4-8", undefined)).toBe(
+  it("sends no effort for auto or a missing effort", () => {
+    expect(
+      normalizeReasoningEffortForModel("claude-opus-4-8", "auto"),
+    ).toBeUndefined();
+    expect(
+      normalizeReasoningEffortForModel("claude-opus-4-8", undefined),
+    ).toBeUndefined();
+    expect(normalizeReasoningEffortForModel("claude-opus-4-8", "high")).toBe(
       "high",
     );
   });
@@ -130,12 +138,12 @@ describe("normalizeReasoningEffortForModel", () => {
 });
 
 describe("resolveReasoningEffortSelection", () => {
-  it("migrates legacy auto and missing selections to high", () => {
+  it("keeps auto and missing selections unset", () => {
     expect(resolveReasoningEffortSelection("claude-sonnet-5", "auto")).toBe(
-      "high",
+      "auto",
     );
     expect(resolveReasoningEffortSelection("claude-sonnet-5", undefined)).toBe(
-      "high",
+      "auto",
     );
   });
 
@@ -144,7 +152,7 @@ describe("resolveReasoningEffortSelection", () => {
       "high",
     );
     expect(resolveReasoningEffortSelection("claude-sonnet-4-6", "xhigh")).toBe(
-      "high",
+      "auto",
     );
   });
 });
@@ -159,10 +167,13 @@ describe("normalizeReasoningEffortForRequest", () => {
     ).toBe("minimal");
   });
 
-  it("uses High when the request omits an effort", () => {
+  it("sends no effort when the request omits one", () => {
     expect(
       normalizeReasoningEffortForRequest("claude-sonnet-5", undefined),
-    ).toBe("high");
+    ).toBeUndefined();
+    expect(
+      normalizeReasoningEffortForRequest("claude-sonnet-5", "auto"),
+    ).toBeUndefined();
   });
 });
 
@@ -213,6 +224,34 @@ describe("allowsSamplingParams", () => {
     }
   });
 
+  it("treats sol and astra the same way for tools and for sampling", () => {
+    for (const [model, solOrAstra] of [
+      ["gpt-5-sol", true],
+      ["openai/gpt-5.1-astra", true],
+      ["gpt-5", false],
+    ] as const) {
+      expect(acceptsNoReasoningWithTools(model)).toBe(!solOrAstra);
+      expect(allowsSamplingParams({ model, thinkingEnabled: false })).toBe(
+        solOrAstra,
+      );
+    }
+  });
+
+  it("blocks sampling on the OpenAI reasoning models that reject temperature", () => {
+    for (const model of [
+      "gpt-6-luna",
+      "openai/gpt-6-luna",
+      "gpt-5",
+      "gpt-5-mini",
+      "o3",
+      "o4-mini",
+    ]) {
+      expect(allowsSamplingParams({ model, thinkingEnabled: false })).toBe(
+        false,
+      );
+    }
+  });
+
   it("keeps sampling on thinking-off models that still accept it", () => {
     for (const model of [
       "claude-haiku-4-5-20251001",
@@ -220,6 +259,8 @@ describe("allowsSamplingParams", () => {
       "claude-sonnet-4-6",
       "gpt-5.6-sol",
       "gpt-6-sol",
+      "gpt-6-astra",
+      "gpt-4.1",
       "gemini-3-1-pro",
     ]) {
       expect(allowsSamplingParams({ model, thinkingEnabled: false })).toBe(
@@ -232,5 +273,30 @@ describe("allowsSamplingParams", () => {
     expect(
       allowsSamplingParams({ model: undefined, thinkingEnabled: true }),
     ).toBe(true);
+  });
+});
+
+describe("supportsAnthropicThinkingBlockBinding", () => {
+  it.each([
+    "claude-fable-5-1",
+    "claude-mythos-5-2",
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5",
+    "claude-haiku-5.5",
+    "claude-opus-5-5",
+    "anthropic/claude-Sonnet-5-5",
+  ])("accepts %s", (model) => {
+    expect(supportsAnthropicThinkingBlockBinding(model)).toBe(true);
+  });
+
+  it.each([
+    "claude-opus-4-7",
+    "claude-sonnet-4-6",
+    "claude-haiku-4-5-20251001",
+    "gpt-5",
+    "",
+    undefined,
+  ])("rejects %s", (model) => {
+    expect(supportsAnthropicThinkingBlockBinding(model)).toBe(false);
   });
 });

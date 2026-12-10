@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
+import { runInNewContext } from "node:vm";
 
 import { parse } from "yaml";
 
@@ -15,6 +16,7 @@ import {
   PRODUCTION_SITE_GROUP,
   validateGoogleCallbackVerificationWorkflow,
   validateNetlifyApiRateLimitHandling,
+  validateNetlifyPrPreviewSweep,
   validateNetlifyPrPreviewWorkflow,
   validatePublishedCachePurgeCondition,
   validateReusableCallerPermissions,
@@ -23,10 +25,27 @@ import {
   validateReusableWorkflowPermissions,
   validateProductionSiteConcurrency,
 } from "./guard-netlify-prebuilt-workflow.ts";
+import { netlifyApiErrorLabel } from "./netlify-api-error.ts";
 import { resolveNetlifyMigrationUrl } from "./netlify-migration-url.ts";
 import { previewEligibleSiteNames } from "./netlify-pr-preview-targets.ts";
+import { resolveNetlifyBuildEnvironment } from "./netlify-prebuilt-build.ts";
 
 type Workflow = Record<string, unknown>;
+
+const NETLIFY_NOT_FOUND_ERROR_PATTERN =
+  "^[[:space:]]*›[[:space:]]+JSONHTTPError: Not Found[[:space:]]*$";
+
+const isNetlifyNotFoundError = (message: string): boolean => {
+  try {
+    execFileSync("grep", ["-Eq", NETLIFY_NOT_FOUND_ERROR_PATTERN], {
+      input: message,
+      stdio: ["pipe", "ignore", "ignore"],
+    });
+    return true;
+  } catch {
+    return false;
+  }
+};
 
 const readWorkflow = (path: string): Workflow =>
   parse(readFileSync(path, "utf8")) as Workflow;
@@ -174,7 +193,689 @@ describe("Google callback deploy verification guard", () => {
   });
 });
 
+describe("Netlify offline prebuilt build environment", () => {
+  it("selects site context variables over inherited values like Netlify builds", () => {
+    const environment = resolveNetlifyBuildEnvironment(
+      [
+        {
+          key: "DATABASE_URL",
+          scopes: ["builds", "functions"],
+          values: [
+            { context: "all", value: "postgresql://all.invalid/db" },
+            { context: "production", value: "postgresql://site.invalid/db" },
+          ],
+        },
+        {
+          key: "SITE_ONLY",
+          scopes: ["builds"],
+          values: [{ context: "all", value: "site-value" }],
+        },
+        {
+          key: "FUNCTION_ONLY",
+          scopes: ["functions"],
+          values: [{ context: "all", value: "runtime-value" }],
+        },
+        {
+          key: "RUNTIME_ONLY",
+          scopes: ["runtime"],
+          values: [{ context: "all", value: "runtime-value" }],
+        },
+      ],
+      "production",
+      { DATABASE_URL: "postgresql://build-only.invalid/db", PATH: "/usr/bin" },
+    );
+
+    assert.equal(environment.DATABASE_URL, "postgresql://site.invalid/db");
+    assert.equal(environment.SITE_ONLY, "site-value");
+    assert.equal(environment.FUNCTION_ONLY, undefined);
+    assert.equal(environment.RUNTIME_ONLY, undefined);
+    assert.equal(environment.PATH, "/usr/bin");
+  });
+
+  it("keeps unscoped variables available because Netlify defaults them to all scopes", () => {
+    const environment = resolveNetlifyBuildEnvironment(
+      [
+        {
+          key: "LEGACY_BUILD_VALUE",
+          values: [{ context: "all", value: "value" }],
+        },
+      ],
+      "production",
+      {},
+    );
+
+    assert.equal(environment.LEGACY_BUILD_VALUE, "value");
+  });
+
+  it("selects the requested branch value before branch-deploy and all fallbacks", () => {
+    const environment = resolveNetlifyBuildEnvironment(
+      [
+        {
+          key: "BRANCH_VALUE",
+          scopes: ["builds"],
+          values: [
+            { context: "branch", context_parameter: "beta", value: "beta" },
+            { context: "branch", context_parameter: "main", value: "main" },
+            { context: "branch-deploy", value: "branch-deploy" },
+            { context: "all", value: "all" },
+          ],
+        },
+      ],
+      "branch-deploy",
+      {},
+      "main",
+    );
+
+    assert.equal(environment.BRANCH_VALUE, "main");
+    assert.equal(environment.BRANCH, "main");
+  });
+
+  it("requires a branch and rejects duplicate values for that branch", () => {
+    assert.throws(
+      () => resolveNetlifyBuildEnvironment([], "branch-deploy", {}),
+      /branch-deploy builds require an explicit branch/,
+    );
+    assert.throws(
+      () =>
+        resolveNetlifyBuildEnvironment(
+          [
+            {
+              key: "BRANCH_VALUE",
+              values: [
+                {
+                  context: "branch",
+                  context_parameter: "main",
+                  value: "one",
+                },
+                {
+                  context: "branch",
+                  context_parameter: "main",
+                  value: "two",
+                },
+              ],
+            },
+          ],
+          "branch-deploy",
+          {},
+          "main",
+        ),
+      /ambiguous branch main values for BRANCH_VALUE/,
+    );
+  });
+
+  it("omits unused masked secrets and requires the production Analytics input", () => {
+    const unrelatedSecret = {
+      key: "STRIPE_SECRET_KEY",
+      is_secret: true,
+      scopes: ["builds"],
+      values: [{ context: "production", value: "********" }],
+    };
+    const sentrySecret = {
+      key: "SENTRY_AUTH_TOKEN",
+      is_secret: true,
+      scopes: ["builds"],
+      values: [{ context: "production", value: "********" }],
+    };
+
+    const omittedSecrets = resolveNetlifyBuildEnvironment(
+      [unrelatedSecret, sentrySecret],
+      "production",
+      {},
+    );
+    assert.equal(omittedSecrets.STRIPE_SECRET_KEY, undefined);
+    assert.equal(omittedSecrets.SENTRY_AUTH_TOKEN, undefined);
+
+    const inheritedEnvironment = resolveNetlifyBuildEnvironment(
+      [sentrySecret],
+      "production",
+      { SENTRY_AUTH_TOKEN: "workflow-provided-test-value" },
+    );
+    assert.equal(
+      inheritedEnvironment.SENTRY_AUTH_TOKEN,
+      "workflow-provided-test-value",
+    );
+
+    assert.throws(
+      () =>
+        resolveNetlifyBuildEnvironment(
+          [
+            {
+              key: "ANALYTICS_DATABASE_URL",
+              is_secret: true,
+              scopes: ["builds"],
+              values: [{ context: "production", value: "********" }],
+            },
+          ],
+          "production",
+          {},
+          undefined,
+          "analytics",
+        ),
+      /ANALYTICS_DATABASE_URL_SECRET offline build input/,
+    );
+
+    const unrelatedTemplateEnvironment = resolveNetlifyBuildEnvironment(
+      [
+        {
+          key: "ANALYTICS_DATABASE_URL",
+          is_secret: true,
+          scopes: ["builds"],
+          values: [{ context: "production", value: "********" }],
+        },
+      ],
+      "production",
+      {},
+      undefined,
+      "chat",
+    );
+    assert.equal(
+      unrelatedTemplateEnvironment.ANALYTICS_DATABASE_URL,
+      undefined,
+    );
+
+    const betaEnvironment = resolveNetlifyBuildEnvironment(
+      [
+        {
+          key: "ANALYTICS_DATABASE_URL",
+          is_secret: true,
+          scopes: ["builds"],
+          values: [
+            {
+              context: "branch-deploy",
+              context_parameter: "main",
+              value: "********",
+            },
+          ],
+        },
+      ],
+      "branch-deploy",
+      {},
+      "main",
+    );
+    assert.equal(betaEnvironment.ANALYTICS_DATABASE_URL, undefined);
+    assert.equal(betaEnvironment.BRANCH, "main");
+
+    const environment = resolveNetlifyBuildEnvironment(
+      [
+        {
+          key: "DATABASE_URL",
+          is_secret: true,
+          scopes: ["builds"],
+          values: [{ context: "production", value: "********" }],
+        },
+        {
+          key: "BETTER_AUTH_SECRET",
+          is_secret: true,
+          scopes: ["builds"],
+          values: [{ context: "production", value: "********" }],
+        },
+        {
+          key: "ANALYTICS_DATABASE_URL",
+          is_secret: true,
+          scopes: ["builds"],
+          values: [{ context: "production", value: "********" }],
+        },
+      ],
+      "production",
+      {
+        agentNativePrebuiltBuild: "true",
+        agentNativePrebuiltDatabaseUrl:
+          "postgresql://build-only.invalid/agent_native",
+        agentNativePrebuiltAuthSecret: "test-build-auth-secret",
+        ANALYTICS_DATABASE_URL_SECRET:
+          "postgresql://build-only.invalid/analytics",
+      },
+    );
+
+    assert.equal(environment.DATABASE_URL, undefined);
+    assert.equal(environment.BETTER_AUTH_SECRET, undefined);
+    assert.equal(environment.ANALYTICS_DATABASE_URL, undefined);
+  });
+
+  it("preserves the database URL input for a non-Analytics production build", () => {
+    const productionDatabaseUrl =
+      "postgresql://build.example/production?sslmode=require";
+    const environment = resolveNetlifyBuildEnvironment(
+      [
+        {
+          key: "NETLIFY_DATABASE_URL",
+          is_secret: true,
+          scopes: ["builds"],
+          values: [{ context: "production", value: "********" }],
+        },
+        {
+          key: "NETLIFY_DATABASE_URL_UNPOOLED",
+          is_secret: true,
+          scopes: ["builds"],
+          values: [{ context: "production", value: "********" }],
+        },
+        {
+          key: "DATABASE_URL",
+          is_secret: true,
+          scopes: ["builds"],
+          values: [{ context: "production", value: "********" }],
+        },
+      ],
+      "production",
+      { DATABASE_URL: productionDatabaseUrl },
+    );
+
+    assert.equal(environment.DATABASE_URL, productionDatabaseUrl);
+    assert.equal(environment.NETLIFY_DATABASE_URL, undefined);
+    assert.equal(environment.NETLIFY_DATABASE_URL_UNPOOLED, undefined);
+  });
+
+  it("fails when the selected Netlify value has no payload and keeps empty values", () => {
+    assert.throws(
+      () =>
+        resolveNetlifyBuildEnvironment(
+          [
+            {
+              key: "DATABASE_URL",
+              values: [{ context: "production" }],
+            },
+          ],
+          "production",
+          { DATABASE_URL: "inherited-value" },
+        ),
+      /Netlify returned no payload for selected variable DATABASE_URL/,
+    );
+
+    const environment = resolveNetlifyBuildEnvironment(
+      [{ key: "EMPTY_VALUE", values: [{ context: "production", value: "" }] }],
+      "production",
+      {},
+    );
+    assert.equal(environment.EMPTY_VALUE, "");
+  });
+
+  it("fails loudly when the Netlify environment response is unreadable", () => {
+    assert.throws(
+      () =>
+        resolveNetlifyBuildEnvironment({ unavailable: true }, "production", {}),
+      /Netlify environment response must be an array/,
+    );
+  });
+
+  it("fails loudly when the Netlify environment scope is malformed", () => {
+    assert.throws(
+      () =>
+        resolveNetlifyBuildEnvironment(
+          [{ key: "BROKEN", scopes: "functions", values: [] }],
+          "production",
+          {},
+        ),
+      /Netlify returned a malformed environment variable/,
+    );
+  });
+
+  it("passes context variables to an offline build and removes its secret file", () => {
+    const directory = mkdtempSync(join(tmpdir(), "netlify-prebuilt-build-"));
+    const binaryDirectory = join(directory, "bin");
+    mkdirSync(binaryDirectory);
+    const netlifyPath = join(binaryDirectory, "netlify");
+    const resultPath = join(directory, "result.json");
+    const environmentPath = join(directory, "environment.json");
+    const resultScript = `#!/usr/bin/env node
+const { writeFileSync } = require("node:fs");
+writeFileSync(process.env.NETLIFY_TEST_RESULT, JSON.stringify({
+  args: process.argv.slice(2),
+  analyticsDatabaseUrl: process.env.ANALYTICS_DATABASE_URL,
+  siteValue: process.env.SITE_ONLY,
+}));
+`;
+
+    try {
+      writeFileSync(netlifyPath, resultScript, { mode: 0o755 });
+      writeFileSync(
+        environmentPath,
+        JSON.stringify([
+          {
+            key: "SITE_ONLY",
+            values: [{ context: "production", value: "from-site" }],
+          },
+          {
+            key: "ANALYTICS_DATABASE_URL",
+            is_secret: true,
+            scopes: ["builds"],
+            values: [{ context: "production", value: "********" }],
+          },
+        ]),
+      );
+
+      execFileSync(
+        process.execPath,
+        [
+          "--experimental-strip-types",
+          "scripts/netlify-prebuilt-build.ts",
+          "--env-file",
+          environmentPath,
+          "--context",
+          "production",
+          "--filter",
+          "starter",
+        ],
+        {
+          cwd: process.cwd(),
+          env: {
+            ...process.env,
+            NETLIFY_TEST_RESULT: resultPath,
+            PATH: `${binaryDirectory}:${process.env.PATH ?? ""}`,
+            SITE_ONLY: "inherited",
+          },
+          stdio: "pipe",
+        },
+      );
+
+      const result = JSON.parse(readFileSync(resultPath, "utf8"));
+      assert.deepEqual(result.args, [
+        "build",
+        "--context",
+        "production",
+        "--filter",
+        "starter",
+        "--offline",
+      ]);
+      assert.equal(result.siteValue, "from-site");
+      assert.equal(result.analyticsDatabaseUrl, undefined);
+      assert.equal(existsSync(environmentPath), false);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  it("passes the explicit branch to branch-deploy builds", () => {
+    const directory = mkdtempSync(join(tmpdir(), "netlify-branch-build-"));
+    const binaryDirectory = join(directory, "bin");
+    mkdirSync(binaryDirectory);
+    const netlifyPath = join(binaryDirectory, "netlify");
+    const resultPath = join(directory, "result.json");
+    const environmentPath = join(directory, "environment.json");
+    const resultScript = `#!/usr/bin/env node
+const { writeFileSync } = require("node:fs");
+writeFileSync(process.env.NETLIFY_TEST_RESULT, JSON.stringify({
+  args: process.argv.slice(2),
+  branch: process.env.BRANCH,
+  branchValue: process.env.BRANCH_VALUE,
+}));
+`;
+
+    try {
+      writeFileSync(netlifyPath, resultScript, { mode: 0o755 });
+      writeFileSync(
+        environmentPath,
+        JSON.stringify([
+          {
+            key: "BRANCH_VALUE",
+            values: [
+              {
+                context: "branch",
+                context_parameter: "main",
+                value: "main-value",
+              },
+            ],
+          },
+        ]),
+      );
+
+      execFileSync(
+        process.execPath,
+        [
+          "--experimental-strip-types",
+          "scripts/netlify-prebuilt-build.ts",
+          "--env-file",
+          environmentPath,
+          "--context",
+          "branch-deploy",
+          "--filter",
+          "starter",
+          "--branch",
+          "main",
+        ],
+        {
+          cwd: process.cwd(),
+          env: {
+            ...process.env,
+            NETLIFY_TEST_RESULT: resultPath,
+            PATH: `${binaryDirectory}:${process.env.PATH ?? ""}`,
+          },
+          stdio: "pipe",
+        },
+      );
+
+      const result = JSON.parse(readFileSync(resultPath, "utf8"));
+      assert.deepEqual(result.args, [
+        "build",
+        "--context",
+        "branch-deploy",
+        "--filter",
+        "starter",
+        "--offline",
+      ]);
+      assert.equal(result.branch, "main");
+      assert.equal(result.branchValue, "main-value");
+      assert.equal(existsSync(environmentPath), false);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
+  it("uses explicit environment retrieval for authenticated offline builds", () => {
+    const workflow = readWorkflow(
+      ".github/workflows/deploy-netlify-prebuilt.yml",
+    );
+    const deploy = (workflow.jobs as Record<string, Workflow>).deploy;
+    const build = (deploy.steps as Array<Workflow>).find(
+      (step) => step.name === "Build with the Netlify project configuration",
+    );
+    const run = String(build?.run);
+    const env = build?.env as Record<string, unknown>;
+
+    assert.equal(env.NETLIFY_ACCOUNT_ID, "builder-io");
+    assert.equal(
+      env.BUILD_BRANCH,
+      "${{ inputs.target == 'beta' && inputs.build_context == 'branch-deploy' && 'main' || '' }}",
+    );
+    assert.match(run, /netlify api getEnvVars/);
+    assert.match(run, /scripts\/netlify-prebuilt-build\.ts/);
+    assert.match(run, /build_options\+=\(--branch "\$BUILD_BRANCH"\)/);
+    assert.match(run, /--offline/);
+    assert.match(run, /"\$TARGET" == "preview" && "\$DEPLOY" != "true"/);
+    assert.match(
+      run,
+      /"\$TARGET" == "production" && "\$BUILD_CONTEXT" == "production"/,
+    );
+    assert.match(
+      run,
+      /analytics\|clips\|plan\|crm\|chat\|'@agent-native\/docs'/,
+    );
+    assert.match(run, /netlify api getSiteDatabase/);
+    assert.match(run, /scripts\/netlify-migration-url\.ts/);
+    assert.match(run, /export DATABASE_URL="\$build_database_url"/);
+    assert.match(run, /::add-mask::\$build_database_url/);
+  });
+});
+
 describe("Netlify PR preview workflow guard", () => {
+  it("admits exact commands and serializes every accepted spelling without sharing ignored groups", () => {
+    const workflow = readWorkflow(
+      ".github/workflows/deploy-netlify-pr-previews.yml",
+    );
+    const jobs = workflow.jobs as Record<string, Workflow>;
+    const group = String((workflow.concurrency as Workflow).group);
+    const admission = String(jobs.authorize.if);
+
+    // Evaluate the workflow's expression subset with GitHub's case-insensitive
+    // comparisons. This intentionally reads the actual YAML expressions.
+    const evaluate = (expression: string, github: Workflow): unknown => {
+      const operand = "(?:[a-zA-Z_][\\w.]*|'(?:[^']|'')*')";
+      const comparisons = new RegExp(`(${operand})\\s*==\\s*(${operand})`, "g");
+      const javascript = expression
+        .replace(comparisons, "equal($1, $2)")
+        .replace(/'(?:[^']|'')*'/g, (literal) =>
+          JSON.stringify(literal.slice(1, -1).replaceAll("''", "'")),
+        );
+      const equal = (left: unknown, right: unknown) =>
+        typeof left === "string" && typeof right === "string"
+          ? left.toLowerCase() === right.toLowerCase()
+          : left === right;
+      return runInNewContext(javascript, {
+        github,
+        equal,
+        fromJSON: JSON.parse,
+        contains: (collection: unknown, value: unknown) =>
+          Array.isArray(collection)
+            ? collection.some((item) => equal(item, value))
+            : String(collection)
+                .toLowerCase()
+                .includes(String(value).toLowerCase()),
+        startsWith: (value: string, prefix: string) =>
+          value.toLowerCase().startsWith(prefix.toLowerCase()),
+        format: (template: string, ...args: unknown[]) =>
+          template.replace(/\{(\d+)\}/g, (_, index: string) =>
+            String(args[Number(index)]),
+          ),
+      });
+    };
+    const event = (
+      body: string,
+      association = "MEMBER",
+      type = "User",
+      run = 101,
+    ): Workflow => ({
+      event_name: "issue_comment",
+      run_id: run,
+      event: {
+        action: "created",
+        issue: { number: 42, pull_request: {} },
+        comment: { body, author_association: association, user: { type } },
+      },
+    });
+    const groupFor = (github: Workflow) =>
+      group.replace(/\$\{\{([\s\S]*?)\}\}/g, (_, expression: string) =>
+        String(evaluate(expression, github)),
+      );
+
+    assert.equal(
+      groupFor(event("/preview content\n")),
+      "netlify-pr-preview-42-authorized-content",
+    );
+    for (const site of previewEligibleSiteNames()) {
+      for (const command of [
+        `/preview ${site}`,
+        `/PREVIEW ${site.toUpperCase()}`,
+        `/PrEvIeW ${site.toUpperCase()}`,
+      ]) {
+        for (const ending of ["", "\n", "\r\n"]) {
+          for (const association of ["OWNER", "MEMBER"]) {
+            const github = event(command + ending, association);
+            assert.equal(
+              evaluate(admission, github),
+              true,
+              JSON.stringify(github),
+            );
+            assert.equal(
+              groupFor(github),
+              `netlify-pr-preview-42-authorized-${site}`,
+              JSON.stringify(github),
+            );
+          }
+        }
+      }
+      for (const suffix of [
+        "\r",
+        "\n\n",
+        "\r\n\r\n",
+        "\n\r\n",
+        " ",
+        "\t",
+        "\u2028",
+        "\u2029",
+        "\nmore",
+      ]) {
+        const github = event(`/preview ${site}${suffix}`);
+        assert.equal(
+          groupFor(github),
+          "netlify-pr-preview-42-unrecognized-101",
+          JSON.stringify(github),
+        );
+        assert.equal(
+          groupFor(event(`/preview ${site}${suffix}`, "MEMBER", "User", 102)),
+          "netlify-pr-preview-42-unrecognized-102",
+        );
+      }
+    }
+    for (const body of [
+      "/preview unknown",
+      "/preview  analytics",
+      " /preview analytics",
+      "/preview analytics extra",
+      "/preview analytics\n/preview content",
+    ]) {
+      assert.equal(
+        groupFor(event(body)),
+        "netlify-pr-preview-42-unrecognized-101",
+        JSON.stringify(body),
+      );
+    }
+    for (const [association, type] of [
+      ["CONTRIBUTOR", "User"],
+      ["NONE", "User"],
+      ["MEMBER", "Bot"],
+      ["OWNER", "Bot"],
+    ]) {
+      const github = event("/preview content\n", association, type);
+      assert.equal(evaluate(admission, github), false, JSON.stringify(github));
+      assert.equal(
+        groupFor(github),
+        "netlify-pr-preview-42-ignored-101",
+        JSON.stringify(github),
+      );
+      assert.equal(
+        groupFor(event("/preview content\n", association, type, 102)),
+        "netlify-pr-preview-42-ignored-102",
+      );
+    }
+    const anotherPr = event("/preview content\n");
+    ((anotherPr.event as Workflow).issue as Workflow).number = 43;
+    assert.equal(
+      groupFor(anotherPr),
+      "netlify-pr-preview-43-authorized-content",
+    );
+    for (const change of [
+      { event_name: "pull_request" },
+      {
+        event: {
+          action: "edited",
+          issue: { pull_request: {} },
+          comment: {
+            body: "/preview content",
+            author_association: "MEMBER",
+            user: { type: "User" },
+          },
+        },
+      },
+      {
+        event: {
+          action: "created",
+          issue: { pull_request: null },
+          comment: {
+            body: "/preview content",
+            author_association: "MEMBER",
+            user: { type: "User" },
+          },
+        },
+      },
+    ]) {
+      assert.equal(
+        Boolean(
+          evaluate(admission, { ...event("/preview content"), ...change }),
+        ),
+        false,
+      );
+    }
+  });
+
   it("requires an internal PR comment to manually deploy one secret-free prebuilt app", () => {
     assert.deepEqual(
       validateNetlifyPrPreviewWorkflow(
@@ -205,8 +906,8 @@ describe("Netlify PR preview workflow guard", () => {
     assert.equal(previewJobs.fork, undefined);
     assert.equal(previewJobs.comment, undefined);
     assert.deepEqual(
-      (preview.on as Workflow).pull_request_target &&
-        ((preview.on as Workflow).pull_request_target as Workflow).types,
+      (preview.on as Workflow).pull_request &&
+        ((preview.on as Workflow).pull_request as Workflow).types,
       ["closed"],
     );
     assert.deepEqual(
@@ -218,16 +919,6 @@ describe("Netlify PR preview workflow guard", () => {
       (preview.concurrency as Workflow)["cancel-in-progress"],
       false,
     );
-    const previewConcurrencyGroup = String(
-      (preview.concurrency as Workflow).group,
-    );
-    for (const site of previewEligibleSiteNames()) {
-      assert.ok(
-        previewConcurrencyGroup.includes(
-          `github.event.comment.body == '/preview ${site}' && 'authorized-${site}'`,
-        ),
-      );
-    }
     assert.equal(previewDeploy.concurrency, undefined);
     assert.deepEqual(previewDeploy.permissions, { contents: "read" });
     assert.deepEqual(previewRevalidate.permissions, {
@@ -335,7 +1026,10 @@ describe("Netlify PR preview workflow guard", () => {
       String((deploymentStep?.with as Workflow).script),
       /state: 'inactive'/,
     );
-    assert.match(reusableSource, /build_args\+=\(--offline\)/);
+    assert.match(
+      reusableSource,
+      /netlify build --context "\$BUILD_CONTEXT" --filter "\$SOURCE_TEMPLATE" --offline/,
+    );
     assert.match(
       trustedPreviewBuildSource,
       /netlify build --context "\$BUILD_CONTEXT" --filter "\$SOURCE_TEMPLATE" --offline/,
@@ -383,8 +1077,14 @@ describe("Netlify PR preview workflow guard", () => {
       ],
       ["issue_comment:", "workflow_dispatch:"],
       [
-        "github.event.comment.body == '/preview analytics' && 'authorized-analytics'",
-        "github.event.comment.body == '/preview analytics' && 'authorized-assets'",
+        `contains(fromJSON('["/preview analytics","/preview analytics\\n","/preview analytics\\r\\n"]'), github.event.comment.body) && 'authorized-analytics'`,
+        `contains(fromJSON('["/preview analytics","/preview analytics\\n","/preview analytics\\r\\n"]'), github.event.comment.body) && 'authorized-assets'`,
+      ],
+      [`"/preview analytics\\n",`, ""],
+      [`,"/preview analytics\\r\\n"`, ""],
+      [
+        "github.event.comment.user.type == 'User'",
+        "github.event.comment.user.type == 'Bot'",
       ],
       [
         "github.event.comment.author_association == 'MEMBER'",
@@ -397,7 +1097,25 @@ describe("Netlify PR preview workflow guard", () => {
       ["cancel-in-progress: false", "cancel-in-progress: true"],
       ["cancel-in-progress: true", "cancel-in-progress: false"],
       ["          - fw", "          - unknown"],
+      ['"fw"]', '"unknown"'],
+      [
+        "needs.cleanup-preflight.outputs.has_preview == 'true'",
+        "needs.cleanup-preflight.outputs.has_preview == 'false'",
+      ],
+      [
+        "needs.cleanup-preflight.result != 'success'",
+        "needs.cleanup-preflight.result == 'success'",
+      ],
+      ["created: `>=${recentSince}`,", ""],
       ["types: [closed]", "types: [opened]"],
+      [
+        "  pull_request:\n    branches: [main]",
+        "  pull_request_target:\n    branches: [main]",
+      ],
+      [
+        "  pull_request:\n    branches: [main]\n    types: [closed]",
+        "  pull_request:\n    branches: [main]\n    types: [closed]\n  pull_request_target:\n    types: [closed]",
+      ],
       [
         "      pull-requests: read\n    steps:\n      - name: Confirm the authorized PR head is still current",
         "      pull-requests: write\n    steps:\n      - name: Confirm the authorized PR head is still current",
@@ -690,6 +1408,7 @@ describe("production Netlify site concurrency guard", () => {
       ".github/workflows/deploy-netlify-prebuilt.yml",
     );
     assert.deepEqual(validateReusableWorkflowConcurrency(reusable), []);
+    assert.equal((reusable.concurrency as Workflow).queue, "max");
     assert.match(
       String((reusable.concurrency as Workflow).group),
       /inputs\.target == 'preview'[\s\S]*netlify-prebuilt-preview-\{0\}-\{1\}/,
@@ -914,17 +1633,27 @@ describe("production Netlify site concurrency guard", () => {
     assert.equal(betaMigration?.env?.BUILD_CONTEXT, "production");
     assert.equal(
       betaMigration?.env?.NETLIFY_MIGRATION_SITE_ID,
-      "${{ steps.target.outputs.migration_site_id }}",
+      "${{ steps.target.outputs.site_id }}",
     );
     assert.equal(
       betaMigration?.env?.BETA_DATABASE_URL_SECRET,
-      "${{ secrets[format('NETLIFY_PREVIEW_DATABASE_URL_{0}', steps.target.outputs.source_template)] }}",
+      "${{ secrets[format('BETA_DATABASE_URL_{0}', steps.target.outputs.source_template)] }}",
     );
-    assert.match(String(betaMigration?.run), /netlify api getEnvVars/);
-    assert.match(String(betaMigration?.run), /netlify api getSiteDatabase/);
-    assert.match(String(betaMigration?.run), /BETA_DATABASE_URL_SECRET/);
-    assert.match(String(betaMigration?.run), /brain\|factory/);
-    assert.match(String(betaMigration?.run), /@agent-native\/docs/);
+    assert.doesNotMatch(String(betaMigration?.run), /netlify api getEnvVars/);
+    assert.doesNotMatch(
+      String(betaMigration?.run),
+      /netlify api getSiteDatabase/,
+    );
+    assert.match(String(betaMigration?.run), /BETA_DATABASE_URL_SECRET:\?/);
+    assert.doesNotMatch(
+      String(betaMigration?.run),
+      /NETLIFY_PREVIEW_DATABASE_URL/,
+    );
+    assert.match(
+      String(betaMigration?.run),
+      /No beta PostgreSQL migration URL/,
+    );
+    assert.doesNotMatch(String(betaMigration?.run), /@agent-native\/docs/);
     assert.match(String(betaMigration?.run), /migrate:production/);
     const validation = (
       ((reusable.jobs as Workflow).deploy as Workflow).steps as Array<Workflow>
@@ -1633,6 +2362,81 @@ describe("production Netlify site concurrency guard", () => {
     );
   });
 
+  it("falls back to a production database variable only when Netlify returns 404", () => {
+    const workflow = readFileSync(
+      ".github/workflows/deploy-netlify-prebuilt.yml",
+      "utf8",
+    );
+    const buildStart = workflow.indexOf(
+      "name: Build with the Netlify project configuration",
+    );
+    const buildEnd = workflow.indexOf(
+      "name: Verify deploy directories",
+      buildStart,
+    );
+    const build = workflow.slice(buildStart, buildEnd);
+    const environmentLookup = build.indexOf("netlify api getEnvVars");
+    const databaseLookup = build.indexOf("if netlify api getSiteDatabase");
+    const notFoundCheck = build.indexOf(
+      "if ! grep -Eq '^[[:space:]]*›[[:space:]]+JSONHTTPError: Not Found",
+    );
+    const fallbackLookup = build.indexOf(
+      "BUILD_CONTEXT=production node --experimental-strip-types scripts/netlify-migration-url.ts",
+    );
+
+    assert.ok(environmentLookup >= 0 && environmentLookup < databaseLookup);
+    assert.ok(databaseLookup < notFoundCheck && notFoundCheck < fallbackLookup);
+    assert.match(build, /scope.*builds/);
+    assert.match(build, /::add-mask::\$build_database_url/);
+    assert.match(build, /database_response_file.*database_error_file/);
+    assert.ok(build.includes(`grep -Eq '${NETLIFY_NOT_FOUND_ERROR_PATTERN}'`));
+    assert.match(build, /database_error_file/);
+    assert.match(build, /database_response_file/);
+    assert.match(build, /JSONHTTPError: Not Found/);
+    assert.equal(
+      isNetlifyNotFoundError("  ›   JSONHTTPError: Not Found\n"),
+      true,
+    );
+    assert.equal(
+      isNetlifyNotFoundError("› JSONHTTPError: Unauthorized (HTTP 401)\n"),
+      false,
+    );
+    assert.equal(
+      isNetlifyNotFoundError("› JSONHTTPError: Forbidden (HTTP 403)\n"),
+      false,
+    );
+    assert.equal(
+      isNetlifyNotFoundError(
+        "› JSONHTTPError: Internal Server Error\nNot Found\n",
+      ),
+      false,
+    );
+    for (const [message, label] of [
+      [
+        "› JSONHTTPError: Unauthorized\nrequest token=secret-value",
+        "HTTP 401 Unauthorized",
+      ],
+      [
+        "› JSONHTTPError: Forbidden\nresponse body contains secret-value",
+        "HTTP 403 Forbidden",
+      ],
+      [
+        "› JSONHTTPError: Internal Server Error\nsecret-value",
+        "HTTP 500 Internal Server Error",
+      ],
+    ]) {
+      assert.equal(netlifyApiErrorLabel(message), label);
+      assert.doesNotMatch(netlifyApiErrorLabel(message), /secret-value/);
+    }
+    assert.equal(
+      netlifyApiErrorLabel("› JSONHTTPError: Custom failure\nsecret-value"),
+      "unclassified API error",
+    );
+    assert.match(build, /scripts\/netlify-api-error\.ts/);
+    assert.match(build, /\$database_error_label/);
+    assert.doesNotMatch(build, /cat "\$database_error_file"\s*$/m);
+  });
+
   it("keeps Analytics migrations on its app-scoped database URL", () => {
     const workflow = readFileSync(
       ".github/workflows/deploy-netlify-prebuilt.yml",
@@ -1837,7 +2641,30 @@ describe("production Netlify site concurrency guard", () => {
     assert.match(migration, /inputs\.target == 'production'/);
     assert.match(migration, /inputs\.deploy_mode == 'production'/);
     assert.match(migration, /source_template == 'crm'/);
-    assert.match(migration, /getSiteDatabase/);
+    const databaseLookup = migration.indexOf("if netlify api getSiteDatabase");
+    const notFoundCheck = migration.indexOf(
+      "if ! grep -Eq '^[[:space:]]*›[[:space:]]+JSONHTTPError: Not Found",
+    );
+    const environmentLookup = migration.indexOf("netlify api getEnvVars");
+    const fallbackLookup = migration.lastIndexOf(
+      'BUILD_CONTEXT="$BUILD_CONTEXT" node --experimental-strip-types scripts/netlify-migration-url.ts',
+    );
+    assert.ok(
+      databaseLookup >= 0 &&
+        databaseLookup < notFoundCheck &&
+        notFoundCheck < environmentLookup &&
+        environmentLookup < fallbackLookup,
+    );
+    assert.match(migration, /scope.*builds/);
+    assert.ok(
+      migration.includes(`grep -Eq '${NETLIFY_NOT_FOUND_ERROR_PATTERN}'`),
+    );
+    assert.match(migration, /migration_error_file/);
+    assert.match(migration, /migration_response_file/);
+    assert.match(migration, /scripts\/netlify-api-error\.ts/);
+    assert.match(migration, /\$migration_error_label/);
+    assert.match(migration, /JSONHTTPError: Not Found/);
+    assert.match(migration, /::add-mask::\$migration_database_url/);
     assert.match(migration, /role.*netlifydb_owner/);
     assert.match(migration, /netlify-migration-url\.ts/);
     assert.match(migration, /pnpm --filter crm migrate:production/);
@@ -1956,6 +2783,830 @@ describe("production Netlify site concurrency guard", () => {
       /NODE_ENV=production NETLIFY=true timeout 180 node scripts\/ssr-boot-smoke\.mjs packages\/docs/,
     );
     assert(index < steps.findIndex((step) => step.id === "deploy"));
+  });
+
+  it("guards stale queued and dispatched docs deploys", async () => {
+    const docsWorkflow = readWorkflow(
+      ".github/workflows/deploy-docs-production.yml",
+    );
+    const jobs = docsWorkflow.jobs as Record<string, Workflow>;
+    const freshnessJob = jobs["docs-source-freshness"];
+    assert(freshnessJob);
+    const freshnessSteps = (freshnessJob.steps as Array<Workflow>).filter(
+      Boolean,
+    );
+    const freshness = freshnessSteps.find(
+      (step) =>
+        step.name ===
+        "Verify docs source is current before production side effects",
+    );
+    const needsSourceFreshness = (jobName: string) => {
+      const job = jobs[jobName];
+      assert(job);
+      assert((job.needs as string[]).includes("docs-source-freshness"));
+      assert.match(
+        String(job.if),
+        /needs\.docs-source-freshness\.result == 'success'/,
+      );
+      assert.match(
+        String(job.if),
+        /needs\.docs-source-freshness\.outputs\.current == 'true'/,
+      );
+    };
+    needsSourceFreshness("pause-netlify-builds");
+    needsSourceFreshness("migrate");
+    needsSourceFreshness("deploy");
+
+    assert(freshness);
+    const initialFreshnessScript = String((freshness.with as Workflow).script);
+    const runInitialFreshness = async (files: unknown[]) => {
+      const failures: string[] = [];
+      const outputs: Record<string, string> = {};
+      const context = {
+        repo: { owner: "BuilderIO", repo: "agent-native" },
+        eventName: "workflow_dispatch",
+      };
+      const github = {
+        rest: {
+          git: {
+            getRef: async () => ({
+              data: { object: { sha: "a".repeat(40) } },
+            }),
+          },
+          repos: {
+            compareCommits: async () => ({
+              data: {
+                status: "ahead",
+                total_commits: 0,
+                commits: [],
+                files,
+              },
+            }),
+          },
+        },
+      };
+      const core = {
+        setFailed: (message: string) => failures.push(message),
+        setOutput: (name: string, value: string) => {
+          outputs[name] = value;
+        },
+        notice: () => undefined,
+      };
+      await runInNewContext(`(async () => {\n${initialFreshnessScript}\n})()`, {
+        context,
+        github,
+        core,
+        process: {
+          env: {
+            SOURCE_REF: "b".repeat(40),
+            FAIL_ON_STALE: "false",
+          },
+        },
+      });
+      return { failures, outputs };
+    };
+
+    for (const files of [
+      [{ filename: undefined }],
+      [{ filename: "packages/core/file.ts", previous_filename: null }],
+    ]) {
+      const result = await runInitialFreshness(files);
+      assert.match(result.failures[0] ?? "", /Cannot verify all newer docs/);
+      assert.equal(result.outputs.current, "false");
+    }
+
+    const pauseJob = jobs["pause-netlify-builds"]!;
+    const pauseJobSteps = (pauseJob.steps as Array<Workflow>).filter(Boolean);
+    const postQueueFreshness = pauseJobSteps.find(
+      (step) => step.id === "docs_post_queue_freshness",
+    );
+    const postQueueActionCheckout = pauseJobSteps.find(
+      (step) =>
+        (step.with as Workflow | undefined)?.path === ".docs-freshness-action",
+    );
+    const pauseMutation = pauseJobSteps.find((step) => step.id === "pause");
+    assert(postQueueFreshness);
+    assert(postQueueActionCheckout);
+    assert(pauseMutation);
+    assert.equal(
+      (pauseJob.outputs as Workflow).freshness_current,
+      "${{ steps.docs_post_queue_freshness.outputs.current }}",
+    );
+    assert.equal(
+      pauseJobSteps.indexOf(postQueueFreshness),
+      pauseJobSteps.indexOf(pauseMutation) - 1,
+    );
+    assert.equal(
+      postQueueFreshness.uses,
+      "./.docs-freshness-action/.github/actions/docs-source-freshness",
+    );
+    assert.equal((postQueueActionCheckout.with as Workflow).ref, "main");
+    assert.match(
+      String(pauseMutation.if),
+      /steps\.docs_post_queue_freshness\.outputs\.current == 'true'/,
+    );
+    for (const jobName of ["migrate", "deploy"]) {
+      assert.match(
+        String(jobs[jobName]!.if),
+        /needs\.pause-netlify-builds\.outputs\.freshness_current == 'true'/,
+      );
+    }
+
+    const workflow = readWorkflow(
+      ".github/workflows/deploy-netlify-prebuilt.yml",
+    );
+    const reusableSource = readFileSync(
+      ".github/workflows/deploy-netlify-prebuilt.yml",
+      "utf8",
+    );
+    const reusableJobs = workflow.jobs as Record<string, Workflow>;
+    const steps = (reusableJobs.deploy.steps as Array<Workflow>).filter(
+      Boolean,
+    );
+    const reusableActionCheckout = steps.find(
+      (step) =>
+        (step.with as Workflow | undefined)?.path === ".docs-freshness-action",
+    );
+    const pause = steps.find(
+      (step) =>
+        step.name === "Pause automatic Netlify builds for production cutover",
+    );
+    const unlock = steps.find(
+      (step) => step.name === "Unlock the published production deploy",
+    );
+    const prePauseFreshness = steps.find(
+      (step) =>
+        step.name ===
+        "Verify docs source is current immediately before Netlify pause",
+    );
+    const preUnlockFreshness = steps.find(
+      (step) =>
+        step.name ===
+        "Verify docs source is current immediately before Netlify unlock",
+    );
+    const upload = steps.find(
+      (step) => step.name === "Upload the prebuilt deploy",
+    );
+    const preUploadFreshness = steps.find(
+      (step) =>
+        step.name === "Verify docs source is current immediately before upload",
+    );
+
+    assert(freshness);
+    assert(reusableActionCheckout);
+    assert(prePauseFreshness);
+    assert(pause);
+    assert(preUnlockFreshness);
+    assert(unlock);
+    assert(upload);
+    assert(preUploadFreshness);
+    assert.equal(preUploadFreshness.id, "docs_freshness");
+    assert.equal(steps.indexOf(preUploadFreshness), steps.indexOf(upload) - 1);
+    assert.equal(steps.indexOf(prePauseFreshness), steps.indexOf(pause) - 1);
+    assert.equal(steps.indexOf(preUnlockFreshness), steps.indexOf(unlock) - 1);
+    assert.equal(
+      prePauseFreshness.uses,
+      "./.docs-freshness-action/.github/actions/docs-source-freshness",
+    );
+    assert.equal((reusableActionCheckout.with as Workflow).ref, "main");
+    assert.equal(
+      preUnlockFreshness.uses,
+      "./.docs-freshness-action/.github/actions/docs-source-freshness",
+    );
+    assert.match(
+      String(pause.if),
+      /steps\.docs_pre_pause_freshness\.outputs\.current == 'true'/,
+    );
+    assert.match(
+      String(unlock.if),
+      /steps\.docs_pre_unlock_freshness\.outputs\.current == 'true'/,
+    );
+    assert.match(String(unlock.if), /inputs\.target != 'production' \|\|/);
+    assert.match(
+      String(preUploadFreshness.if),
+      /inputs\.target == 'production'[\s\S]*steps\.target\.outputs\.source_template == '@agent-native\/docs'[\s\S]*inputs\.deploy/,
+    );
+    assert.doesNotMatch(
+      String(preUploadFreshness.if),
+      /inputs\.caller == 'docs'/,
+    );
+    assert.match(
+      String(preUploadFreshness.if),
+      /inputs\.migration_only != true/,
+    );
+    assert.match(
+      String(upload.if),
+      /steps\.docs_freshness\.outcome == 'success'/,
+    );
+    assert.match(
+      String(upload.if),
+      /steps\.docs_freshness\.outputs\.current == 'true'/,
+    );
+    assert.match(
+      String(upload.if),
+      /steps\.target\.outputs\.source_template != '@agent-native\/docs'/,
+    );
+    assert.equal(freshness.id, "freshness");
+    assert.doesNotMatch(
+      reusableSource,
+      /docs_source_freshness|DOCS_DEPLOY_PATHS/,
+    );
+
+    const installMigrationDependencies = steps.find(
+      (step) =>
+        step.name === "Install workspace dependencies before release migration",
+    );
+    const preMigrationFreshness = steps.find(
+      (step) =>
+        step.name ===
+        "Verify docs source is current immediately before migration",
+    );
+    const releaseMigration = steps.find(
+      (step) =>
+        step.name === "Run the release migration from the Netlify environment",
+    );
+    const netlifyBuild = steps.find(
+      (step) => step.name === "Build with the Netlify project configuration",
+    );
+    assert(installMigrationDependencies);
+    assert(preMigrationFreshness);
+    assert(releaseMigration);
+    assert(netlifyBuild);
+    assert.equal(preMigrationFreshness.id, "docs_pre_migration_freshness");
+    assert.equal(
+      steps.indexOf(preMigrationFreshness),
+      steps.indexOf(releaseMigration) - 1,
+    );
+    assert.equal(
+      steps.indexOf(installMigrationDependencies),
+      steps.indexOf(preMigrationFreshness) - 1,
+    );
+    assert.match(
+      String(installMigrationDependencies.run),
+      /pnpm install --frozen-lockfile/,
+    );
+    assert.doesNotMatch(String(releaseMigration.run), /pnpm install/);
+    assert.match(
+      String(preMigrationFreshness.if),
+      /inputs\.target == 'production'[\s\S]*inputs\.migration_only \|\|[\s\S]*inputs\.deploy && inputs\.deploy_mode == 'production' &&\s*inputs\.caller != 'docs'/,
+    );
+    assert.match(
+      String(releaseMigration.if),
+      /steps\.docs_pre_migration_freshness\.outcome == 'success'/,
+    );
+    assert.match(
+      String(releaseMigration.if),
+      /steps\.docs_pre_migration_freshness\.outputs\.current == 'true'/,
+    );
+    assert.match(
+      String(releaseMigration.if),
+      /inputs\.deploy && inputs\.deploy_mode == 'production' &&\s*inputs\.caller != 'docs'/,
+    );
+    assert(
+      steps.indexOf(releaseMigration) < steps.indexOf(netlifyBuild),
+      "docs production migration must run before the Netlify build",
+    );
+    const netlifyBuildEnv = netlifyBuild.env as Workflow;
+    assert.match(
+      String(netlifyBuildEnv.SKIP_BUILD_MIGRATIONS),
+      /inputs\.target == 'production'[\s\S]*source_template == 'mail'[\s\S]*source_template == '@agent-native\/docs'/,
+    );
+    assert.match(
+      String(netlifyBuild.run),
+      /SKIP_BUILD_MIGRATIONS.*SOURCE_TEMPLATE.*@agent-native\/docs[\s\S]*AGENT_NATIVE_PREBUILT_SKIP_RELEASE_MIGRATIONS=1/,
+    );
+    // oracle-change: every check after a docs run starts compares the source
+    // against the live deploy instead of asking for the newest docs inputs on
+    // main, so a docs change that lands during the build no longer refuses it.
+    for (const lateCheck of [
+      preMigrationFreshness,
+      prePauseFreshness,
+      preUnlockFreshness,
+      preUploadFreshness,
+    ]) {
+      assert.equal(
+        lateCheck.uses,
+        "./.docs-freshness-action/.github/actions/docs-source-freshness",
+      );
+      assert.deepEqual(lateCheck.with, {
+        "source-ref": "${{ steps.source.outputs.source_ref }}",
+        "fail-on-stale": "true",
+        "live-site-id": "${{ steps.target.outputs.site_id }}",
+        "netlify-auth-token": "${{ secrets.NETLIFY_AUTH_TOKEN }}",
+      });
+    }
+
+    const on = docsWorkflow.on as Workflow;
+    const push = on.push as Workflow;
+    const script = String((freshness.with as Workflow).script);
+    const docsPathList = script.match(/const docsPaths = \[([\s\S]*?)\];/)?.[1];
+    assert(docsPathList);
+    const docsPaths = [...docsPathList.matchAll(/"([^"]+)"/g)].map(
+      (match) => match[1],
+    );
+    assert.deepEqual(docsPaths, push.paths);
+    const freshnessAction = readWorkflow(
+      ".github/actions/docs-source-freshness/action.yml",
+    );
+    const actionRuns = freshnessAction.runs as Workflow;
+    const actionSteps = actionRuns.steps as Array<Workflow>;
+    const actionScript = String((actionSteps[0]!.with as Workflow).script);
+    const actionDocsPathList = actionScript.match(
+      /const docsPaths = \[([\s\S]*?)\];/,
+    )?.[1];
+    assert(actionDocsPathList);
+    assert.deepEqual(
+      [...actionDocsPathList.matchAll(/"([^"]+)"/g)].map((match) => match[1]),
+      push.paths,
+    );
+    const reusableDocsPathLists = [
+      ...reusableSource.matchAll(/const docsPaths = \[([\s\S]*?)\];/g),
+    ];
+    // Only the shared action lists the docs inputs.
+    assert.equal(reusableDocsPathLists.length, 0);
+    type WorkspacePackageManifest = {
+      name?: string;
+      dependencies?: Record<string, string>;
+      devDependencies?: Record<string, string>;
+      optionalDependencies?: Record<string, string>;
+      peerDependencies?: Record<string, string>;
+    };
+    const workspacePackages = new Map<
+      string,
+      { directory: string; manifest: WorkspacePackageManifest }
+    >(
+      readdirSync("packages", { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .flatMap((entry) => {
+          const manifestPath = join("packages", entry.name, "package.json");
+          if (!existsSync(manifestPath)) return [];
+          const manifest = JSON.parse(
+            readFileSync(manifestPath, "utf8"),
+          ) as WorkspacePackageManifest;
+          assert.ok(
+            manifest.name,
+            `${manifestPath} must declare a package name`,
+          );
+          return [
+            [manifest.name, { directory: entry.name, manifest }],
+          ] as const;
+        }),
+    );
+    assert.ok(workspacePackages.has("@agent-native/docs"));
+    const docsDependencyDirectories = new Set<string>();
+    const pendingWorkspacePackages = ["@agent-native/docs"];
+    while (pendingWorkspacePackages.length) {
+      const packageName = pendingWorkspacePackages.pop()!;
+      const workspacePackage = workspacePackages.get(packageName);
+      if (
+        !workspacePackage ||
+        docsDependencyDirectories.has(workspacePackage.directory)
+      ) {
+        continue;
+      }
+      docsDependencyDirectories.add(workspacePackage.directory);
+      for (const dependencyField of [
+        "dependencies",
+        "devDependencies",
+        "optionalDependencies",
+        "peerDependencies",
+      ] as const) {
+        const dependencies = workspacePackage.manifest[dependencyField] as
+          | Record<string, string>
+          | undefined;
+        pendingWorkspacePackages.push(
+          ...Object.keys(dependencies ?? {}).filter((dependency) =>
+            workspacePackages.has(dependency),
+          ),
+        );
+      }
+    }
+    for (const directory of docsDependencyDirectories) {
+      assert.ok(
+        docsPaths.includes(`packages/${directory}/**`),
+        `docs deployment inputs must include workspace dependency packages/${directory}`,
+      );
+    }
+    assert.match(script, /github\.rest\.git\.getRef/);
+    assert.match(script, /github\.rest\.repos\.compareCommits/);
+    assert.match(script, /per_page: 100/);
+    assert.match(script, /for \(let page = 1; page <= pageCount; page \+= 1\)/);
+    assert.match(script, /data\.commits\.length !== expectedPageCommits/);
+    assert.match(script, /files\.length >= 300/);
+    assert.match(script, /file\.previous_filename/);
+    assert.match(script, /core\.setOutput\("current", "false"\)/);
+    assert.doesNotMatch(script, /context\.eventName !== "push"/);
+    assert.match(script, /context\.eventName === "workflow_dispatch"/);
+    const runFreshnessScript = async (
+      freshnessScript: string,
+      files: Array<{ filename: string; previous_filename?: string }>,
+      page2Commits: Array<{ sha: string }>,
+      eventName = "push",
+      failOnStale = false,
+    ) => {
+      const outputs: Record<string, string> = {};
+      const failures: string[] = [];
+      const notices: string[] = [];
+      const pagesRequested: number[] = [];
+      const allCommits = Array.from({ length: 101 }, (_, index) => ({
+        sha: `commit-${index}`,
+      }));
+      const pageData = [
+        {
+          status: "ahead",
+          total_commits: 101,
+          commits: allCommits.slice(0, 100),
+          files,
+        },
+        {
+          status: "ahead",
+          total_commits: 101,
+          commits: page2Commits,
+        },
+      ];
+      const github = {
+        rest: {
+          git: {
+            getRef: async () => ({ data: { object: { sha: "b".repeat(40) } } }),
+          },
+          repos: {
+            compareCommits: async (args: { page: number }) => {
+              pagesRequested.push(args.page);
+              return { data: pageData[args.page - 1] };
+            },
+          },
+        },
+      };
+      const context = {
+        eventName,
+        repo: { owner: "BuilderIO", repo: "agent-native" },
+      };
+      const core = {
+        setOutput: (name: string, value: string) => {
+          outputs[name] = value;
+        },
+        setFailed: (message: string) => failures.push(message),
+        notice: (message: string) => notices.push(message),
+      };
+      const process = {
+        env: {
+          SOURCE_REF: "a".repeat(40),
+          FAIL_ON_STALE: failOnStale ? "true" : "false",
+        },
+      };
+      const run = new Function(
+        "github",
+        "context",
+        "core",
+        "process",
+        `return (async () => {\n${freshnessScript}\n})();`,
+      ) as (
+        github: typeof github,
+        context: typeof context,
+        core: typeof core,
+        process: typeof process,
+      ) => Promise<void>;
+      await run(github, context, core, process);
+      return { outputs, failures, notices, pagesRequested };
+    };
+
+    const fresh = await runFreshnessScript(
+      script,
+      [{ filename: "README.md" }],
+      [{ sha: "commit-100" }],
+    );
+    assert.deepEqual(fresh.pagesRequested, [1, 2]);
+    assert.equal(fresh.outputs.current, "true");
+    assert.deepEqual(fresh.failures, []);
+
+    const stale = await runFreshnessScript(
+      script,
+      [{ filename: "packages/docs/content/guide.mdx" }],
+      [{ sha: "commit-100" }],
+    );
+    assert.equal(stale.outputs.current, "false");
+    assert.match(stale.notices[0] ?? "", /newer docs deployment inputs/);
+    assert.deepEqual(stale.failures, []);
+
+    const staleBeforeProductionPause = await runFreshnessScript(
+      actionScript,
+      [{ filename: "packages/docs/content/guide.mdx" }],
+      [{ sha: "commit-100" }],
+      "push",
+      true,
+    );
+    assert.equal(staleBeforeProductionPause.outputs.current, "false");
+    assert.match(
+      staleBeforeProductionPause.failures[0] ?? "",
+      /Refusing to publish .* is stale/,
+    );
+
+    const staleDispatch = await runFreshnessScript(
+      script,
+      [{ filename: "packages/docs/content/guide.mdx" }],
+      [{ sha: "commit-100" }],
+      "workflow_dispatch",
+    );
+    assert.equal(staleDispatch.outputs.current, "false");
+    assert.match(
+      staleDispatch.failures[0] ?? "",
+      /Requested Docs source .* is stale/,
+    );
+    assert.deepEqual(staleDispatch.notices, []);
+
+    const incomplete = await runFreshnessScript(
+      script,
+      [{ filename: "README.md" }],
+      [],
+    );
+    assert.equal(incomplete.outputs.current, "false");
+    assert.match(
+      incomplete.failures[0] ?? "",
+      /Cannot verify every newer commit/,
+    );
+
+    const sourceWasFreshBeforeBuild = await runFreshnessScript(
+      script,
+      [{ filename: "README.md" }],
+      [{ sha: "commit-100" }],
+    );
+    assert.equal(sourceWasFreshBeforeBuild.outputs.current, "true");
+
+    // After a run starts, only a newer live deploy stops it. Main is not read
+    // at all, so a docs change landing during the build cannot refuse it.
+    const liveSource = "b".repeat(40);
+    const runLiveCheck = async ({
+      responses,
+      compareStatus = "ahead",
+      compareError,
+      sourceExists = true,
+      eventName = "push",
+      failOnStale = true,
+    }: {
+      responses: Array<Error | { status: number; body?: unknown }>;
+      compareStatus?: string;
+      compareError?: Error & { status?: number };
+      sourceExists?: boolean;
+      eventName?: string;
+      failOnStale?: boolean;
+    }) => {
+      const outputs: Record<string, string> = {};
+      const failures: string[] = [];
+      const notices: string[] = [];
+      const infos: string[] = [];
+      const warnings: string[] = [];
+      const fetched: Array<{ url: string; authorization: string }> = [];
+      const compared: unknown[] = [];
+      const readCommits: unknown[] = [];
+      const fetch = async (
+        url: string,
+        init: { headers: Record<string, string> },
+      ) => {
+        fetched.push({ url, authorization: init.headers.Authorization! });
+        const next = responses[Math.min(fetched.length, responses.length) - 1]!;
+        if (next instanceof Error) throw next;
+        return {
+          ok: next.status >= 200 && next.status < 300,
+          status: next.status,
+          json: async () => next.body,
+        };
+      };
+      const github = {
+        rest: {
+          git: {
+            getRef: async () => {
+              throw new Error("the live-deploy check must not read main");
+            },
+          },
+          repos: {
+            compareCommits: async (args: unknown) => {
+              compared.push(args);
+              if (compareError) throw compareError;
+              return { data: { status: compareStatus } };
+            },
+            getCommit: async (args: unknown) => {
+              readCommits.push(args);
+              if (!sourceExists) {
+                throw Object.assign(new Error("No commit found"), {
+                  status: 422,
+                });
+              }
+              return { data: {} };
+            },
+          },
+        },
+      };
+      const run = new Function(
+        "github",
+        "context",
+        "core",
+        "process",
+        "fetch",
+        "setTimeout",
+        `return (async () => {\n${actionScript}\n})();`,
+      ) as (...args: unknown[]) => Promise<void>;
+      await run(
+        github,
+        { eventName, repo: { owner: "BuilderIO", repo: "agent-native" } },
+        {
+          setOutput: (name: string, value: string) => {
+            outputs[name] = value;
+          },
+          setFailed: (message: string) => failures.push(message),
+          notice: (message: string) => notices.push(message),
+          info: (message: string) => infos.push(message),
+          warning: (message: string) => warnings.push(message),
+        },
+        {
+          env: {
+            SOURCE_REF: "a".repeat(40),
+            FAIL_ON_STALE: failOnStale ? "true" : "false",
+            LIVE_SITE_ID: "site-fw",
+            NETLIFY_AUTH_TOKEN: "netlify-token",
+          },
+        },
+        fetch,
+        (resolve: () => void) => resolve(),
+      );
+      return {
+        outputs,
+        failures,
+        notices,
+        infos,
+        warnings,
+        fetched,
+        compared,
+        readCommits,
+      };
+    };
+    const liveDeploy = (title: string) => ({
+      status: 200,
+      body: { published_deploy: { id: "deploy-1", title } },
+    });
+    const liveTitle = `GitHub Actions prebuilt deploy ${liveSource}`;
+
+    const newerThanLive = await runLiveCheck({
+      responses: [liveDeploy(liveTitle)],
+    });
+    assert.equal(newerThanLive.outputs.current, "true");
+    assert.deepEqual(newerThanLive.failures, []);
+    assert.deepEqual(newerThanLive.fetched, [
+      {
+        url: "https://api.netlify.com/api/v1/sites/site-fw",
+        authorization: "Bearer netlify-token",
+      },
+    ]);
+    assert.deepEqual(newerThanLive.compared, [
+      {
+        owner: "BuilderIO",
+        repo: "agent-native",
+        base: liveSource,
+        head: "a".repeat(40),
+        per_page: 1,
+      },
+    ]);
+
+    // A re-run of the deploy that is already live.
+    const alreadyLive = await runLiveCheck({
+      responses: [
+        liveDeploy(`GitHub Actions prebuilt deploy ${"a".repeat(40)}`),
+      ],
+    });
+    assert.equal(alreadyLive.outputs.current, "true");
+    assert.deepEqual(alreadyLive.compared, []);
+
+    const olderThanLive = await runLiveCheck({
+      responses: [liveDeploy(liveTitle)],
+      compareStatus: "behind",
+    });
+    assert.equal(olderThanLive.outputs.current, "false");
+    assert.deepEqual(olderThanLive.failures, [
+      `Refusing to publish Docs source ${"a".repeat(40)} is older than the live deploy's ${liveSource}.`,
+    ]);
+    const skippedOlderPush = await runLiveCheck({
+      responses: [liveDeploy(liveTitle)],
+      compareStatus: "behind",
+      failOnStale: false,
+    });
+    assert.deepEqual(skippedOlderPush.failures, []);
+    assert.match(skippedOlderPush.notices[0] ?? "", /^Skipping Docs source/);
+    const olderDispatch = await runLiveCheck({
+      responses: [liveDeploy(liveTitle)],
+      compareStatus: "behind",
+      eventName: "workflow_dispatch",
+      failOnStale: false,
+    });
+    assert.match(olderDispatch.failures[0] ?? "", /^Refusing to publish/);
+
+    const diverged = await runLiveCheck({
+      responses: [liveDeploy(liveTitle)],
+      compareStatus: "diverged",
+      failOnStale: false,
+    });
+    assert.equal(diverged.outputs.current, "false");
+    assert.deepEqual(diverged.failures, [
+      `Docs source ${"a".repeat(40)} is diverged from the live deploy's ${liveSource}.`,
+    ]);
+
+    // A deploy this workflow did not make carries no source to order against.
+    const untitled = await runLiveCheck({
+      responses: [liveDeploy("Deploy from the Netlify UI")],
+    });
+    assert.equal(untitled.outputs.current, "true");
+    assert.match(untitled.infos[0] ?? "", /names no source commit/);
+
+    const notFound = () =>
+      Object.assign(new Error("Not Found"), { status: 404 });
+    const unknownLiveCommit = await runLiveCheck({
+      responses: [liveDeploy(liveTitle)],
+      compareError: notFound(),
+    });
+    assert.equal(unknownLiveCommit.outputs.current, "true");
+    assert.deepEqual(unknownLiveCommit.failures, []);
+    assert.deepEqual(unknownLiveCommit.readCommits, [
+      { owner: "BuilderIO", repo: "agent-native", ref: "a".repeat(40) },
+    ]);
+    assert.deepEqual(unknownLiveCommit.warnings, [
+      `Live deploy deploy-1 names commit ${liveSource}, which GitHub can't find; nothing to regress against.`,
+    ]);
+    await assert.rejects(
+      runLiveCheck({
+        responses: [liveDeploy(liveTitle)],
+        compareError: notFound(),
+        sourceExists: false,
+      }),
+      /No commit found/,
+    );
+    await assert.rejects(
+      runLiveCheck({
+        responses: [liveDeploy(liveTitle)],
+        compareError: Object.assign(new Error("Server Error"), {
+          status: 500,
+        }),
+      }),
+      /Server Error/,
+    );
+
+    const nothingLive = await runLiveCheck({
+      responses: [{ status: 200, body: { published_deploy: null } }],
+    });
+    assert.equal(nothingLive.outputs.current, "false");
+    assert.deepEqual(nothingLive.failures, [
+      "Netlify site site-fw has no published deploy to compare against.",
+    ]);
+
+    const recoveredLookup = await runLiveCheck({
+      responses: [{ status: 502 }, liveDeploy(liveTitle)],
+    });
+    assert.equal(recoveredLookup.outputs.current, "true");
+    assert.equal(recoveredLookup.fetched.length, 2);
+    const failedLookup = await runLiveCheck({ responses: [{ status: 503 }] });
+    assert.equal(failedLookup.outputs.current, "false");
+    assert.deepEqual(failedLookup.failures, [
+      "Netlify site site-fw lookup failed with HTTP 503.",
+    ]);
+    assert.equal(failedLookup.fetched.length, 3);
+    const deniedLookup = await runLiveCheck({ responses: [{ status: 401 }] });
+    assert.deepEqual(deniedLookup.failures, [
+      "Netlify site site-fw lookup failed with HTTP 401.",
+    ]);
+    assert.equal(deniedLookup.fetched.length, 1);
+
+    const failureCleanup = steps.find(
+      (step) =>
+        step.name ===
+        "Restore the production deploy lock after a failed cutover",
+    );
+    const resumeBuilds = steps.find(
+      (step) =>
+        step.name ===
+        "Resume automatic Netlify builds after production cutover",
+    );
+    assert(failureCleanup);
+    assert(resumeBuilds);
+    assert.match(String(failureCleanup.if), /failure\(\)/);
+    assert.match(String(failureCleanup.run), /restoreLockState\(/);
+    assert.match(
+      String(failureCleanup.run),
+      /Published production deploy \$\{originalDeployId\}/,
+    );
+    assert.match(
+      String(resumeBuilds.if),
+      /steps\.failure_cleanup\.outcome == 'success'/,
+    );
+
+    const wait = steps.find(
+      (step) => step.name === "Wait for the Netlify deploy to publish",
+    );
+    const purge = steps.find(
+      (step) => step.name === "Purge the published Netlify cache",
+    );
+    const lock = steps.find(
+      (step) => step.name === "Lock the published production deploy",
+    );
+    assert.match(String(wait?.if), /steps\.deploy\.outputs\.deploy_id != ''/);
+    assert.match(String(purge?.if), /steps\.deploy\.outputs\.deploy_id != ''/);
+    assert.match(String(lock?.if), /steps\.deploy\.outputs\.deploy_id != ''/);
   });
 
   it("smoke-tests app health while keeping static docs on a shell-only probe", () => {
@@ -2119,12 +3770,12 @@ describe("production Netlify site concurrency guard", () => {
     assert(docsSmoke);
     assert.equal(
       docsSmoke.if,
-      "inputs.deploy && steps.beta_freshness.outputs.current != 'false' && inputs.smoke && steps.target.outputs.source_template == '@agent-native/docs'",
+      "inputs.deploy && steps.deploy.outputs.deploy_id != '' && steps.beta_freshness.outputs.current != 'false' && inputs.smoke && steps.target.outputs.source_template == '@agent-native/docs'",
     );
     assert.doesNotMatch(String(docsSmoke.run), /\/_agent-native\/health/);
   });
 
-  it("gives the beta branch-deploy build release and warm-runtime ownership", () => {
+  it("keeps beta keep-warm opt-in while preserving beta runtime ownership", () => {
     const workflow = readFileSync(
       ".github/workflows/deploy-netlify-prebuilt.yml",
       "utf8",
@@ -2159,11 +3810,26 @@ describe("production Netlify site concurrency guard", () => {
       );
     }
     for (const flag of [
-      "AGENT_NATIVE_ENABLE_KEEP_WARM=1",
       "AGENT_NATIVE_DISABLE_KEEP_WARM_BACKGROUND=1",
       "AGENT_NATIVE_HOSTED_HARNESS=true",
     ]) {
       assert.match(beta, new RegExp(`export ${flag.replace(/[=]/g, "\\=")}`));
+    }
+    assert.doesNotMatch(beta, /export AGENT_NATIVE_ENABLE_KEEP_WARM\b/);
+  });
+
+  it("does not opt starter Netlify configs into keep-warm", () => {
+    for (const templateRoot of ["templates", "community-templates"]) {
+      for (const entry of readdirSync(templateRoot, { withFileTypes: true })) {
+        if (!entry.isDirectory()) continue;
+        const netlifyConfig = join(templateRoot, entry.name, "netlify.toml");
+        if (!existsSync(netlifyConfig)) continue;
+        assert.doesNotMatch(
+          readFileSync(netlifyConfig, "utf8"),
+          /^\s*AGENT_NATIVE_ENABLE_KEEP_WARM\s*=/m,
+          netlifyConfig,
+        );
+      }
     }
   });
 
@@ -2645,10 +4311,15 @@ describe("production Netlify site concurrency guard", () => {
     const deploy = jobs.deploy;
     const ownership = jobs["pause-netlify-builds"];
     assert.deepEqual(deploy?.needs, [
-      "verify-stable-release",
+      "docs-source-freshness",
       "pause-netlify-builds",
       "migrate",
     ]);
+    assert.deepEqual(jobs.migrate.needs, [
+      "docs-source-freshness",
+      "pause-netlify-builds",
+    ]);
+    assert.deepEqual(ownership.needs, ["docs-source-freshness"]);
     assert.match(String(deploy?.if), /always\(\)/);
     assert.match(String(deploy?.if), /needs\.migrate\.result == 'success'/);
     assert.equal((jobs.migrate.with as Workflow).migration_only, true);
@@ -2676,13 +4347,13 @@ describe("production Netlify site concurrency guard", () => {
       (ownership?.concurrency as Workflow)?.group,
       "agent-native-production-site-fw",
     );
+    assert.equal((ownership?.concurrency as Workflow)?.queue, "max");
     assert.equal(
       (ownership?.outputs as Workflow)?.cutover_acquired,
       "${{ steps.pause.outputs.cutover_acquired }}",
     );
     const restore = jobs["restore-netlify-builds"];
     assert.deepEqual(restore?.needs, [
-      "verify-stable-release",
       "pause-netlify-builds",
       "migrate",
       "deploy",
@@ -2693,6 +4364,7 @@ describe("production Netlify site concurrency guard", () => {
       (restore?.concurrency as Workflow)?.group,
       "agent-native-production-site-fw",
     );
+    assert.equal((restore?.concurrency as Workflow)?.queue, "max");
     const restoreStep = (restore?.steps as Array<Workflow>).find(
       (step) => step.name === "Restore the prior docs build setting",
     );
@@ -2701,8 +4373,243 @@ describe("production Netlify site concurrency guard", () => {
     assert.match(String(restoreStep.run), /stop_builds: false/);
   });
 
+  it("posts to Slack only when docs production starts failing or deploys again", async () => {
+    const workflow = readWorkflow(
+      ".github/workflows/deploy-docs-production.yml",
+    );
+    const report = (workflow.jobs as Record<string, Workflow>).report!;
+    assert.deepEqual(report.needs, [
+      "docs-source-freshness",
+      "pause-netlify-builds",
+      "migrate",
+      "deploy",
+      "restore-netlify-builds",
+    ]);
+    assert.equal(
+      report.if,
+      "${{ !cancelled() && github.event_name == 'push' }}",
+    );
+    const [change, post] = report.steps as Workflow[];
+    const script = String((change!.with as Workflow).script);
+    const postWith = post!.with as Workflow;
+    assert.equal(
+      post!.uses,
+      "slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa",
+    );
+    assert.equal(post!.if, "${{ steps.change.outputs.text != '' }}");
+    assert.equal(postWith.token, "${{ secrets.QA_SLACK_BOT_TOKEN }}");
+    // #dev-agent-native-alerts, without the group mention that pages.
+    assert.match(String(postWith.payload), /^channel: C0C7A1Y2EF6$/m);
+    assert.doesNotMatch(
+      `${script}\n${String(postWith.payload)}`,
+      /<!subteam|<!here>|<!channel>/,
+    );
+
+    type EarlierRun = {
+      id: number;
+      conclusion: string;
+      jobs: Array<{ name: string; conclusion: string }>;
+    };
+    const decide = async (
+      needs: Record<string, { result: string }>,
+      earlier: EarlierRun[],
+    ) => {
+      const outputs: Record<string, string> = {};
+      let listed = 0;
+      const github = {
+        rest: {
+          actions: {
+            listWorkflowRuns: async (options: Workflow) => {
+              listed += 1;
+              assert.deepEqual(options, {
+                owner: "BuilderIO",
+                repo: "agent-native",
+                workflow_id: "deploy-docs-production.yml",
+                branch: "main",
+                event: "push",
+                status: "completed",
+                per_page: 100,
+              });
+              return {
+                data: {
+                  workflow_runs: earlier.map(({ id, conclusion }) => ({
+                    id,
+                    conclusion,
+                  })),
+                },
+              };
+            },
+            listJobsForWorkflowRun: async ({ run_id }: { run_id: number }) => ({
+              data: { jobs: earlier.find((run) => run.id === run_id)!.jobs },
+            }),
+          },
+        },
+      };
+      const run = new Function(
+        "github",
+        "context",
+        "core",
+        "process",
+        `return (async () => {\n${script}\n})();`,
+      ) as (...args: unknown[]) => Promise<void>;
+      await run(
+        github,
+        {
+          repo: { owner: "BuilderIO", repo: "agent-native" },
+          runId: 100,
+          sha: "a".repeat(40),
+          serverUrl: "https://github.com",
+        },
+        {
+          setOutput: (name: string, value: string) => {
+            outputs[name] = value;
+          },
+        },
+        { env: { DOCS_JOB_RESULTS: JSON.stringify(needs) } },
+      );
+      return { text: outputs.text, listed };
+    };
+    const result = (state: string) => ({ result: state });
+    const published = {
+      "docs-source-freshness": result("success"),
+      "pause-netlify-builds": result("success"),
+      migrate: result("success"),
+      deploy: result("success"),
+      "restore-netlify-builds": result("success"),
+    };
+    const deployFailed = { ...published, deploy: result("failure") };
+    const handedOver = {
+      ...published,
+      "pause-netlify-builds": result("skipped"),
+      migrate: result("skipped"),
+      deploy: result("skipped"),
+    };
+    const publishedRun = (id: number): EarlierRun => ({
+      id,
+      conclusion: "success",
+      jobs: [
+        {
+          name: "docs production prebuilt deploy / production fw prebuilt deploy",
+          conclusion: "success",
+        },
+      ],
+    });
+    const handedOverRun = (id: number): EarlierRun => ({
+      id,
+      conclusion: "success",
+      jobs: [
+        { name: "docs production prebuilt deploy", conclusion: "skipped" },
+      ],
+    });
+    const failedRun = (id: number): EarlierRun => ({
+      id,
+      conclusion: "failure",
+      jobs: [
+        {
+          name: "docs production prebuilt deploy / production fw prebuilt deploy",
+          conclusion: "failure",
+        },
+      ],
+    });
+
+    const startsFailing = await decide(deployFailed, [
+      handedOverRun(99),
+      publishedRun(98),
+    ]);
+    assert.equal(
+      startsFailing.text,
+      ":warning: Docs production did not deploy aaaaaaaaaa: deploy failed. www.agent-native.com keeps its last published build. Run: https://github.com/BuilderIO/agent-native/actions/runs/100. Re-run its failed jobs once the cause is fixed; the next docs change to main deploys too. This posts again only after docs deploy.",
+    );
+    const stillFailing = await decide(deployFailed, [
+      handedOverRun(99),
+      failedRun(98),
+      publishedRun(97),
+    ]);
+    assert.equal(stillFailing.text, "");
+    const deploysAgain = await decide(published, [failedRun(99)]);
+    assert.equal(
+      deploysAgain.text,
+      ":white_check_mark: Docs production deploys again: aaaaaaaaaa is live. Run: https://github.com/BuilderIO/agent-native/actions/runs/100",
+    );
+    const keepsDeploying = await decide(published, [publishedRun(99)]);
+    assert.equal(keepsDeploying.text, "");
+    // A run a newer docs change took over says nothing and reads nothing.
+    const skipped = await decide(handedOver, [failedRun(99)]);
+    assert.equal(skipped.text, "");
+    assert.equal(skipped.listed, 0);
+    // A newer or cancelled run is not this run's predecessor, and with no
+    // earlier deploy or failure in sight a failure still posts.
+    const noHistory = await decide(deployFailed, [
+      failedRun(101),
+      { id: 99, conclusion: "cancelled", jobs: [] },
+      handedOverRun(98),
+    ]);
+    assert.match(noHistory.text, /^:warning: Docs production did not deploy/);
+    const startCheckFailed = await decide(
+      { ...handedOver, "docs-source-freshness": result("failure") },
+      [publishedRun(99)],
+    );
+    assert.match(startCheckFailed.text, /: docs-source-freshness failed\./);
+    // An earlier run that deployed and then failed to restore or to post was
+    // still a deploy.
+    const deployedThenFailed = (id: number, failedJob: string): EarlierRun => ({
+      ...publishedRun(id),
+      conclusion: "failure",
+      jobs: [
+        ...publishedRun(id).jobs,
+        { name: failedJob, conclusion: "failure" },
+      ],
+    });
+    for (const failedJob of [
+      "Restore docs site's Git-connected Netlify builds",
+      "Report to #dev-agent-native-alerts",
+    ]) {
+      assert.equal(
+        (await decide(published, [deployedThenFailed(99, failedJob)])).text,
+        "",
+      );
+      assert.match(
+        (await decide(deployFailed, [deployedThenFailed(99, failedJob)])).text,
+        /^:warning: Docs production did not deploy/,
+      );
+    }
+    // Each failed step before the deploy marks an earlier run as failed.
+    const jobNames = Object.fromEntries(
+      Object.entries(workflow.jobs as Record<string, Workflow>).map(
+        ([id, job]) => [id, String(job.name)],
+      ),
+    );
+    for (const id of [
+      "docs-source-freshness",
+      "pause-netlify-builds",
+      "migrate",
+      "deploy",
+    ]) {
+      const stepFailed: EarlierRun = {
+        id: 99,
+        conclusion: "failure",
+        jobs: [{ name: jobNames[id]!, conclusion: "failure" }],
+      };
+      assert.match(
+        (await decide(published, [stepFailed])).text,
+        /^:white_check_mark: Docs production deploys again/,
+      );
+    }
+    // Restoring the Git build setting after a deploy does not undo it.
+    const restoreFailed = {
+      ...published,
+      "restore-netlify-builds": result("failure"),
+    };
+    assert.equal((await decide(restoreFailed, [publishedRun(99)])).text, "");
+    assert.match(
+      (await decide(restoreFailed, [failedRun(99)])).text,
+      /^:white_check_mark: Docs production deploys again/,
+    );
+  });
+
   it("keeps the fleet caller queue distinct from the shared site queues", () => {
     assert.deepEqual(validateProductionSiteConcurrency(workflows()), []);
+    assert.equal((workflows().production.concurrency as Workflow).queue, "max");
   });
 
   it("rejects the shared site queue on the fleet caller", () => {
@@ -2770,6 +4677,56 @@ describe("production Netlify site concurrency guard", () => {
           "promote-netlify-deploy.yml promote job concurrency.cancel-in-progress must be false",
         ),
       ),
+    );
+  });
+
+  it("rejects a production site queue that drops pending work", () => {
+    const mutated = workflows();
+    const promoteJobs = mutated.promote.jobs as Record<string, Workflow>;
+    const promote = promoteJobs.promote;
+    const concurrency = promote.concurrency as Record<string, unknown>;
+    delete concurrency.queue;
+
+    const issues = validateProductionSiteConcurrency(mutated);
+    assert(
+      issues.some((issue) =>
+        issue.includes(
+          "promote-netlify-deploy.yml promote job concurrency.queue must be max",
+        ),
+      ),
+    );
+  });
+});
+
+describe("Netlify PR preview sweep guard", () => {
+  it("requires a scheduled sweep of closed PRs' previews", () => {
+    const sweep = {
+      on: { schedule: [{ cron: "17 6 * * *" }], workflow_dispatch: null },
+      jobs: {
+        sweep: {
+          steps: [
+            {
+              run: "node --experimental-strip-types scripts/cleanup-netlify-pr-previews.ts --sweep-closed",
+            },
+          ],
+        },
+      },
+    };
+    assert.deepEqual(validateNetlifyPrPreviewSweep(sweep), []);
+    assert.equal(validateNetlifyPrPreviewSweep(undefined).length, 1);
+    assert.equal(
+      validateNetlifyPrPreviewSweep({
+        ...sweep,
+        on: { workflow_dispatch: null },
+      }).length,
+      1,
+    );
+    assert.equal(
+      validateNetlifyPrPreviewSweep({
+        ...sweep,
+        jobs: { sweep: { steps: [] } },
+      }).length,
+      1,
     );
   });
 });

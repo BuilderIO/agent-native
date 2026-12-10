@@ -2,7 +2,7 @@
 
 import { AssistantRuntimeProvider, useLocalRuntime } from "@assistant-ui/react";
 import React, { act } from "react";
-import { flushSync } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import { createRoot, type Root } from "react-dom/client";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -21,7 +21,10 @@ const mockPanelOwnership = vi.hoisted(() => ({ hosted: false }));
 const mockHostedHarness = vi.hoisted(() => ({
   configured: false,
   enabled: false,
+  queryEnabled: undefined as boolean | undefined,
 }));
+const mockAgentNativeDesktop = vi.hoisted(() => ({ enabled: false }));
+const mockPerAppChat = vi.hoisted(() => ({ enabled: false }));
 
 const mockPanel = vi.hoisted(() => {
   let resolveImport!: () => void;
@@ -36,7 +39,18 @@ const mockPanel = vi.hoisted(() => {
       | undefined,
     onNavigationChange:
       undefined as MultiTabAssistantChatProps["onNavigationChange"],
+    mcpSuggestionExcludedIntegrationIds: undefined as
+      | readonly string[]
+      | undefined,
+    hostedHarness: undefined as boolean | undefined,
+    emptyStateText: null as string | null | undefined,
+    onAgentShareHandoff: undefined as unknown,
+    composerAutoFocus: undefined as boolean | undefined,
+    headerHost: undefined as HTMLElement | null | undefined,
+    suggestionLayout: undefined as string | undefined,
+    onSettledChange: undefined as ((settled: boolean) => void) | undefined,
     composer: undefined as React.ReactNode,
+    loading: undefined as Promise<void> | undefined,
     importGate: new Promise<void>((resolve) => {
       resolveImport = resolve;
     }),
@@ -52,11 +66,43 @@ vi.mock("./AgentSidebarPanel.js", async () => {
       onReadyChange,
       onReferenceTargetChange,
       onNavigationChange,
+      mcpSuggestionExcludedIntegrationIds,
+      hostedHarness,
+      emptyStateText,
+      composerAutoFocus,
+      headerHost,
+      suggestionLayout,
+      onSettledChange,
+      onAgentShareHandoff,
     }: {
       onReadyChange?: (ready: boolean) => void;
       onReferenceTargetChange?: MultiTabAssistantChatProps["onReferenceTargetChange"];
       onNavigationChange?: MultiTabAssistantChatProps["onNavigationChange"];
+      mcpSuggestionExcludedIntegrationIds?: readonly string[];
+      hostedHarness?: boolean;
+      emptyStateText?: string;
+      composerAutoFocus?: boolean;
+      headerHost?: HTMLElement | null;
+      suggestionLayout?: string;
+      onSettledChange?: (settled: boolean) => void;
+      onAgentShareHandoff?: unknown;
     }) => {
+      if (mockPanel.loading) React.use(mockPanel.loading);
+      mockPanel.mcpSuggestionExcludedIntegrationIds =
+        mcpSuggestionExcludedIntegrationIds;
+      mockPanel.hostedHarness = hostedHarness;
+      mockPanel.emptyStateText = emptyStateText;
+      mockPanel.composerAutoFocus = composerAutoFocus;
+      mockPanel.headerHost = headerHost;
+      mockPanel.suggestionLayout = suggestionLayout;
+      mockPanel.onSettledChange = onSettledChange;
+      const headTool = headerHost
+        ? createPortal(
+            <button type="button" data-testid="head-tool" />,
+            headerHost,
+          )
+        : null;
+      mockPanel.onAgentShareHandoff = onAgentShareHandoff;
       React.useEffect(() => {
         mockPanel.onNavigationChange = onNavigationChange;
         const record = (event: Event) => {
@@ -90,6 +136,7 @@ vi.mock("./AgentSidebarPanel.js", async () => {
       return (
         <div data-agent-sidebar-panel-loaded="true">
           {mockPanel.composer ?? <textarea aria-label="Chat composer" />}
+          {headTool}
         </div>
       );
     },
@@ -110,12 +157,28 @@ vi.mock("./agent-sidebar-url-sync.js", () => ({
   SettingsReturnPathRecorder: () => null,
   URLSync: () => <div data-testid="agent-sidebar-url-sync" />,
 }));
-vi.mock("@agent-native/core/client/mcp-app-host", () => ({}));
+vi.mock("@agent-native/core/client/mcp-app-host", () => ({
+  isMcpAppWidgetEmbed: () => false,
+  useIsMcpAppWidgetEmbed: () => false,
+}));
 vi.mock("@agent-native/core/client/app-config", () => ({
   injectedAgentNativeConfig: () => ({
     harness: mockHostedHarness.configured ? {} : undefined,
   }),
 }));
+vi.mock(
+  "@agent-native/core/client/auth/auth-page-helpers",
+  async (importOriginal) => {
+    const actual =
+      await importOriginal<
+        typeof import("@agent-native/core/client/auth/auth-page-helpers")
+      >();
+    return {
+      ...actual,
+      isAgentNativeDesktop: () => mockAgentNativeDesktop.enabled,
+    };
+  },
+);
 vi.mock("@agent-native/core/client/host", async (importOriginal) => {
   const actual =
     await importOriginal<typeof import("@agent-native/core/client/host")>();
@@ -160,14 +223,24 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => {
     buildAppChatSidebarStateMessage: (open: boolean) => ({
       data: { open },
     }),
-    isPerAppChatStorageKey: () => false,
+    isPerAppChatStorageKey: (key: string | undefined) =>
+      mockPerAppChat.enabled && actual.isPerAppChatStorageKey(key),
     requestPerAppChatCommand: vi.fn(),
-    useActionQuery: (action: string) => ({
-      data:
-        action === "get-hosted-harness-config" && mockHostedHarness.enabled
-          ? { enabled: true, runtimes: [] }
-          : undefined,
-    }),
+    useActionQuery: (
+      action: string,
+      _input: unknown,
+      options?: { enabled?: boolean },
+    ) => {
+      if (action === "get-hosted-harness-config") {
+        mockHostedHarness.queryEnabled = options?.enabled;
+      }
+      return {
+        data:
+          action === "get-hosted-harness-config" && mockHostedHarness.enabled
+            ? { enabled: true, runtimes: [] }
+            : undefined,
+      };
+    },
     usePerAppChatState: () => ({
       hosted: mockPanelOwnership.hosted,
       open: false,
@@ -176,13 +249,19 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => {
   };
 });
 
-import { AgentSidebar, preloadAgentChatSurface } from "./AgentSidebar.js";
+import {
+  AgentSidebar,
+  AgentToggleButton,
+  preloadAgentChatSurface,
+} from "./AgentSidebar.js";
 import type { MultiTabAssistantChatProps } from "./MultiTabAssistantChat.js";
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 let root: Root | undefined;
 let container: HTMLDivElement | undefined;
+
+let extraSidebarProps: Partial<React.ComponentProps<typeof AgentSidebar>> = {};
 
 function renderSidebar(
   defaultOpen: boolean,
@@ -194,6 +273,9 @@ function renderSidebar(
   openOnChatRunning = false,
   storageKey?: string,
   strictMode = false,
+  mcpSuggestionExcludedIntegrationIds?: readonly string[],
+  panelHost?: HTMLElement,
+  panelHeadHost?: HTMLElement,
 ) {
   const render = (nextEnabled: boolean) => {
     flushSync(() => {
@@ -204,10 +286,16 @@ function renderSidebar(
             disableChatShortcut={disableChatShortcut}
             enabled={nextEnabled}
             forceOverlay={forceOverlay}
+            mcpSuggestionExcludedIntegrationIds={
+              mcpSuggestionExcludedIntegrationIds
+            }
             openOnChatRunning={openOnChatRunning}
+            panelHost={panelHost}
+            panelHeadHost={panelHeadHost}
             position={position}
             screenRefreshEnabled={screenRefreshEnabled}
             storageKey={storageKey}
+            {...extraSidebarProps}
           >
             <div data-testid="app-content">App content</div>
           </AgentSidebar>
@@ -248,12 +336,19 @@ beforeEach(() => {
   mockPanel.onEvent = undefined;
   mockPanel.onReady = undefined;
   mockPanel.composer = undefined;
+  mockPanel.mcpSuggestionExcludedIntegrationIds = undefined;
+  mockPanel.headerHost = undefined;
+  mockPanel.suggestionLayout = undefined;
+  mockPanel.onSettledChange = undefined;
   mockTrust.frame = true;
   mockTrust.builder = false;
   mockPanelOwnership.hosted = false;
   window.history.replaceState({}, "", "/");
   mockHostedHarness.configured = false;
   mockHostedHarness.enabled = false;
+  mockHostedHarness.queryEnabled = undefined;
+  mockPanel.hostedHarness = undefined;
+  mockAgentNativeDesktop.enabled = false;
   window.sessionStorage.clear();
   const values = new Map<string, string>();
   vi.stubGlobal("localStorage", {
@@ -442,6 +537,52 @@ describe("AgentSidebar panel", () => {
     });
   });
 
+  it("forwards MCP suggestion exclusions to the panel", async () => {
+    mockPanel.resolveImport();
+    renderSidebar(
+      true,
+      undefined,
+      false,
+      true,
+      true,
+      false,
+      false,
+      undefined,
+      false,
+      ["gong"],
+    );
+    await act(async () => {
+      await mockPanel.importGate;
+    });
+
+    expect(mockPanel.mcpSuggestionExcludedIntegrationIds).toEqual(["gong"]);
+  });
+
+  it("forwards the agent share handoff callback to the panel", async () => {
+    const onAgentShareHandoff = vi.fn();
+    extraSidebarProps = { onAgentShareHandoff };
+    try {
+      mockPanel.resolveImport();
+      renderSidebar(true);
+      await act(async () => {
+        await mockPanel.importGate;
+      });
+      expect(mockPanel.onAgentShareHandoff).toBe(onAgentShareHandoff);
+    } finally {
+      extraSidebarProps = {};
+    }
+  });
+
+  it("leaves the empty state text unset when the host passes none", async () => {
+    mockPanel.resolveImport();
+    renderSidebar(true);
+    await act(async () => {
+      await mockPanel.importGate;
+    });
+
+    expect(mockPanel.emptyStateText).toBeUndefined();
+  });
+
   it("binds a cold reference before a second selection commits in the same turn", async () => {
     mockPanel.resolveImport();
     mockPanel.composer = (
@@ -499,6 +640,65 @@ describe("AgentSidebar panel", () => {
           submitMessageId: "cold-recipient-before-drain",
           delivered: false,
           reason: "reference-target-changed",
+        },
+      ]);
+    } finally {
+      window.removeEventListener(chat.AGENT_CHAT_SUBMIT_RESULT_EVENT, record);
+    }
+  });
+
+  it("delivers a cold new-tab send after the panel switches to its new tab", async () => {
+    mockPanel.resolveImport();
+    mockPanel.composer = (
+      <div data-agent-chat-reference-target="restored">
+        <textarea />
+      </div>
+    );
+    // The panel mounts on the chat it last showed, then opens the send's own
+    // tab before the retained send is replayed.
+    mockPanel.onReady = (notify) => {
+      notify?.("restored", []);
+      container!
+        .querySelector("textarea")!
+        .parentElement!.setAttribute(
+          "data-agent-chat-reference-target",
+          "automation-tab",
+        );
+      notify?.("automation-tab", []);
+    };
+    const chat = await import("@agent-native/core/client/agent-chat");
+    const results: unknown[] = [];
+    const record = (event: Event) =>
+      results.push((event as CustomEvent).detail);
+    window.addEventListener(chat.AGENT_CHAT_SUBMIT_RESULT_EVENT, record);
+    try {
+      renderSidebar(false);
+      await act(async () => {
+        window.dispatchEvent(
+          new MessageEvent("message", {
+            origin: window.location.origin,
+            data: {
+              type: "agentNative.submitChat",
+              data: {
+                message: "Create an automation that does this: say ok",
+                submit: true,
+                newTab: true,
+                tabId: "automation-tab",
+                submitMessageId: "cold-new-tab-send",
+              },
+            },
+          }),
+        );
+      });
+      expect(results).toEqual([]);
+      expect(mockPanel.events).toEqual([
+        {
+          type: "message",
+          detail: expect.objectContaining({
+            data: expect.objectContaining({
+              submitMessageId: "cold-new-tab-send",
+            }),
+          }),
         },
       ]);
     } finally {
@@ -2214,6 +2414,254 @@ describe("AgentSidebar panel", () => {
     expect(container?.querySelector("textarea")).toBeTruthy();
   });
 
+  describe("in a host's element", () => {
+    function renderHosted(attached = true, head?: HTMLElement) {
+      const host = document.createElement("div");
+      if (attached) document.body.appendChild(host);
+      renderSidebar(
+        true,
+        undefined,
+        false,
+        true,
+        true,
+        false,
+        false,
+        undefined,
+        false,
+        undefined,
+        host,
+        head,
+      );
+      return host;
+    }
+
+    const placeholder = (host: HTMLElement) =>
+      host.querySelector("[data-agent-sidebar-placeholder]");
+
+    const press = (init: KeyboardEventInit) =>
+      act(async () => {
+        document.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            bubbles: true,
+            cancelable: true,
+            ...init,
+          }),
+        );
+      });
+
+    it("draws the chat there and keeps it mounted after it closes", async () => {
+      mockPanel.resolveImport();
+      const host = renderHosted();
+      await act(async () => {});
+
+      expect(
+        host.querySelector("[data-agent-sidebar-layout='hosted']"),
+      ).toBeTruthy();
+      expect(container?.querySelector(".agent-sidebar-panel")).toBeNull();
+      expect(host.querySelector("textarea")).toBeTruthy();
+
+      await act(async () => {
+        window.dispatchEvent(new CustomEvent("agent-panel:close"));
+      });
+      expect(
+        host.querySelector("[data-agent-sidebar-state='closed']"),
+      ).toBeTruthy();
+      expect(host.querySelector("textarea")).toBeTruthy();
+      host.remove();
+    });
+
+    it("does not take focus from the tab that opened it", async () => {
+      mockPanel.resolveImport();
+      const host = renderHosted();
+      await act(async () => {});
+
+      expect(mockPanel.composerAutoFocus).toBe(false);
+      host.remove();
+    });
+
+    it("holds one placeholder until the chat has everything it opens with", async () => {
+      mockPanel.resolveImport();
+      const host = renderHosted();
+      await act(async () => {});
+
+      const hosted = host.querySelector("[data-agent-sidebar-layout='hosted']");
+      const inner = host.querySelector(".agent-sidebar-panel-inner");
+      expect(hosted?.getAttribute("aria-busy")).toBe("true");
+      expect(placeholder(host)).toBeTruthy();
+      expect(inner?.classList.contains("opacity-0")).toBe(true);
+      expect(host.querySelector("textarea")).toBeTruthy();
+
+      await act(async () => mockPanel.onSettledChange?.(false));
+      expect(placeholder(host)).toBeTruthy();
+
+      await act(async () => mockPanel.onSettledChange?.(true));
+      expect(hosted?.hasAttribute("aria-busy")).toBe(false);
+      expect(placeholder(host)).toBeNull();
+      expect(inner?.classList.contains("opacity-0")).toBe(false);
+
+      await act(async () => mockPanel.onSettledChange?.(false));
+      expect(placeholder(host)).toBeNull();
+      host.remove();
+    });
+
+    it("shows the chat anyway once its placeholder has held for 3 seconds", async () => {
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+      try {
+        mockPanel.resolveImport();
+        const host = renderHosted();
+        await act(async () => {});
+
+        await act(async () => vi.advanceTimersByTime(2999));
+        expect(placeholder(host)).toBeTruthy();
+        await act(async () => vi.advanceTimersByTime(1));
+        expect(placeholder(host)).toBeNull();
+        host.remove();
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("keeps a placeholder past 3 seconds while the chat is still loading", async () => {
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+      let finishLoading!: () => void;
+      mockPanel.loading = new Promise<void>((resolve) => {
+        finishLoading = resolve;
+      });
+      try {
+        mockPanel.resolveImport();
+        const host = renderHosted();
+        await act(async () => {});
+
+        await act(async () => vi.advanceTimersByTime(3000));
+        const inner = host.querySelector(".agent-sidebar-panel-inner");
+        expect(inner?.classList.contains("opacity-0")).toBe(false);
+        expect(
+          inner?.querySelector("[data-agent-sidebar-placeholder]"),
+        ).toBeTruthy();
+        expect(host.querySelector("textarea")).toBeNull();
+
+        mockPanel.loading = undefined;
+        await act(async () => finishLoading());
+        expect(placeholder(host)).toBeNull();
+        expect(host.querySelector("textarea")).toBeTruthy();
+        host.remove();
+      } finally {
+        mockPanel.loading = undefined;
+        vi.useRealTimers();
+      }
+    });
+
+    it("shows the chat at once when focus goes into its box", async () => {
+      mockPanel.resolveImport();
+      const host = renderHosted();
+      await act(async () => {});
+
+      await act(async () => host.querySelector("textarea")?.focus());
+      expect(placeholder(host)).toBeNull();
+      host.remove();
+    });
+
+    it("shows the chat at once when focus goes into its head", async () => {
+      mockPanel.resolveImport();
+      const head = document.createElement("div");
+      document.body.appendChild(head);
+      const host = renderHosted(true, head);
+      await act(async () => {});
+
+      const tool = head.querySelector<HTMLButtonElement>(
+        "[data-testid='head-tool']",
+      );
+      expect(tool).toBeTruthy();
+      expect(placeholder(host)).toBeTruthy();
+      await act(async () => tool?.focus());
+      expect(placeholder(host)).toBeNull();
+      host.remove();
+      head.remove();
+    });
+
+    it("puts the chat's tools in the host's panel head, hidden with the chat", async () => {
+      mockPanel.resolveImport();
+      const head = document.createElement("div");
+      document.body.appendChild(head);
+      const host = renderHosted(true, head);
+      await act(async () => {});
+
+      const tools = head.querySelector("[data-agent-sidebar-head]");
+      expect(tools).toBeTruthy();
+      expect(mockPanel.headerHost).toBe(tools);
+      expect(mockPanel.suggestionLayout).toBe("wrap");
+      expect(tools?.classList.contains("opacity-0")).toBe(true);
+
+      await act(async () => mockPanel.onSettledChange?.(true));
+      expect(tools?.classList.contains("opacity-0")).toBe(false);
+      host.remove();
+      head.remove();
+    });
+
+    it("keeps the chat's own header when the host gives it no head", async () => {
+      mockPanel.resolveImport();
+      const host = renderHosted();
+      await act(async () => {});
+
+      expect(mockPanel.headerHost).toBeUndefined();
+      expect(mockPanel.suggestionLayout).toBe("wrap");
+      host.remove();
+    });
+
+    it("leaves its panel keys to the host", async () => {
+      mockPanel.resolveImport();
+      const host = renderHosted();
+      await act(async () => {});
+      await act(async () => {
+        window.dispatchEvent(new CustomEvent("agent-panel:close"));
+      });
+
+      await press({ code: "Backslash", key: "\\", ctrlKey: true });
+      await press({ key: "i", metaKey: true, shiftKey: true });
+      expect(
+        host.querySelector("[data-agent-sidebar-state='open']"),
+      ).toBeNull();
+
+      await press({ key: "i", metaKey: true });
+      expect(
+        host.querySelector("[data-agent-sidebar-state='open']"),
+      ).toBeTruthy();
+      host.remove();
+    });
+
+    it("answers ⌘\\ itself while the host's element isn't on the page", async () => {
+      mockPanel.resolveImport();
+      const host = renderHosted(false);
+      await act(async () => {});
+      await act(async () => {
+        window.dispatchEvent(new CustomEvent("agent-panel:close"));
+      });
+
+      await press({ key: "i", metaKey: true, shiftKey: true });
+      expect(
+        host.querySelector("[data-agent-sidebar-state='open']"),
+      ).toBeNull();
+
+      await press({ code: "Backslash", key: "\\", ctrlKey: true });
+      expect(
+        host.querySelector("[data-agent-sidebar-state='open']"),
+      ).toBeTruthy();
+    });
+  });
+
+  it("leaves the chat in the app's own sidebar as it was", async () => {
+    mockPanel.resolveImport();
+    renderSidebar(true);
+    await act(async () => {});
+
+    expect(container?.querySelector("[data-agent-sidebar-placeholder]")).toBe(
+      null,
+    );
+    expect(mockPanel.headerHost).toBeUndefined();
+    expect(mockPanel.suggestionLayout).toBeUndefined();
+    expect(mockPanel.onSettledChange).toBeUndefined();
+  });
+
   it("pauses screen refresh until the panel is active", () => {
     renderSidebar(false);
 
@@ -2238,6 +2686,7 @@ describe("AgentSidebar panel", () => {
   });
 
   it("defaults hosted-harness chat to the right and respects a closed preference", async () => {
+    mockAgentNativeDesktop.enabled = true;
     mockHostedHarness.configured = true;
     mockHostedHarness.enabled = true;
     renderSidebar(false);
@@ -2261,6 +2710,7 @@ describe("AgentSidebar panel", () => {
   });
 
   it("respects an explicit position in hosted-harness UI", async () => {
+    mockAgentNativeDesktop.enabled = true;
     mockHostedHarness.configured = true;
     mockHostedHarness.enabled = true;
     renderSidebar(false, "left");
@@ -2275,7 +2725,75 @@ describe("AgentSidebar panel", () => {
     ).toBeTruthy();
   });
 
+  it("keeps every per-app desktop sidebar on one shared open state", async () => {
+    const mount = (appId: string, toggleScopeId: string) => {
+      const host = document.createElement("div");
+      document.body.appendChild(host);
+      const appRoot = createRoot(host);
+      flushSync(() => {
+        appRoot.render(
+          <MemoryRouter>
+            <AgentSidebar
+              defaultOpen
+              enabled
+              openStorageKey="desktop-app-chat"
+              storageKey={`desktop-app-chat:${appId}`}
+              toggleScopeId={toggleScopeId}
+            >
+              <div>{appId}</div>
+            </AgentSidebar>
+          </MemoryRouter>,
+        );
+      });
+      return { host, appRoot };
+    };
+    const state = (host: HTMLElement) =>
+      host
+        .querySelector("[data-agent-sidebar-main-state]")
+        ?.getAttribute("data-agent-sidebar-main-state");
+    mockPerAppChat.enabled = true;
+    const mail = mount("mail", "tab:mail");
+    const calendar = mount("calendar", "tab:calendar");
+    await act(async () => {});
+    expect(state(mail.host)).toBe("open");
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent("agent-panel:toggle", {
+          detail: { scopeId: "tab:mail" },
+        }),
+      );
+    });
+    expect(state(mail.host)).toBe("closed");
+    expect(state(calendar.host)).toBe("closed");
+
+    await act(async () => {
+      window.dispatchEvent(new Event("agent-panel:toggle"));
+    });
+    const persisted = localStorage.getItem(
+      "agent-native.desktop-app-chat.sidebar-open",
+    );
+    expect(persisted).toBe("true");
+    expect(state(mail.host)).toBe("open");
+    expect(state(calendar.host)).toBe("open");
+
+    await act(async () => {
+      window.dispatchEvent(new Event("agent-panel:close"));
+    });
+    for (const view of [mail, calendar]) {
+      await act(async () => view.appRoot.unmount());
+      view.host.remove();
+    }
+    const relaunched = mount("calendar", "tab:calendar");
+    await act(async () => {});
+    expect(state(relaunched.host)).toBe("closed");
+    await act(async () => relaunched.appRoot.unmount());
+    relaunched.host.remove();
+    mockPerAppChat.enabled = false;
+  });
+
   it("respects a saved closed state when hosted harness would otherwise open", async () => {
+    mockAgentNativeDesktop.enabled = true;
     mockHostedHarness.configured = true;
     mockHostedHarness.enabled = true;
     localStorage.setItem("agent-native-sidebar-open", "false");
@@ -2286,6 +2804,22 @@ describe("AgentSidebar panel", () => {
     expect(
       container?.querySelector("[data-agent-sidebar-main-state='closed']"),
     ).toBeTruthy();
+  });
+
+  it("does not render hosted-harness UI in a browser", async () => {
+    mockHostedHarness.configured = true;
+    mockHostedHarness.enabled = true;
+    renderSidebar(true);
+
+    await act(async () => {});
+
+    const sidebar = container?.querySelector(".agent-sidebar-shell");
+    expect(sidebar).toBeTruthy();
+    expect(mockHostedHarness.queryEnabled).toBe(false);
+    expect(mockPanel.hostedHarness).toBe(false);
+    expect(
+      sidebar?.getAttribute("data-agent-native-hosted-harness-ui"),
+    ).toBeNull();
   });
 
   it("keeps URL synchronization mounted while the panel is closed", () => {
@@ -2537,5 +3071,245 @@ describe("AgentSidebar panel", () => {
       vi.doUnmock("./AgentSidebarPanel.js");
       errors.mockRestore();
     }
+  });
+
+  it("shows a host its retry at once when the panel fails to load", async () => {
+    vi.resetModules();
+    vi.doMock("./AgentSidebarPanel.js", () => {
+      throw new Error("Forced panel import failure");
+    });
+    mockPanel.resolveImport();
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { AgentSidebar: FailedSidebar } = await import("./AgentSidebar.js");
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    try {
+      container = document.createElement("div");
+      document.body.appendChild(container);
+      root = createRoot(container);
+      await act(async () =>
+        root?.render(
+          <MemoryRouter>
+            <FailedSidebar defaultOpen panelHost={host}>
+              <div>Content</div>
+            </FailedSidebar>
+          </MemoryRouter>,
+        ),
+      );
+      await act(async () => {});
+
+      expect(host.querySelector('[role="alert"]')).toBeTruthy();
+      expect(host.querySelector("[data-agent-sidebar-placeholder]")).toBeNull();
+      expect(
+        host
+          .querySelector(".agent-sidebar-panel-inner")
+          ?.classList.contains("opacity-0"),
+      ).toBe(false);
+    } finally {
+      await act(async () => root?.unmount());
+      root = undefined;
+      host.remove();
+      vi.doUnmock("./AgentSidebarPanel.js");
+      errors.mockRestore();
+    }
+  });
+});
+
+describe("AgentSidebar layout", () => {
+  function stubPhoneViewport() {
+    const original = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      matches: query.includes("max-width: 767px"),
+      media: query,
+      onchange: null,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      dispatchEvent: () => false,
+    })) as typeof window.matchMedia;
+    return () => {
+      window.matchMedia = original;
+    };
+  }
+
+  it("shows a panel that is open on load in place, then animates requested toggles", async () => {
+    renderSidebar(true);
+    const panel = () =>
+      container?.querySelector<HTMLElement>(".agent-sidebar-panel");
+
+    expect(panel()?.dataset.agentSidebarState).toBe("open");
+    expect(panel()?.dataset.agentSidebarEntry).toBe("instant");
+
+    await act(async () => {
+      window.dispatchEvent(new CustomEvent("agent-panel:close"));
+    });
+    expect(panel()?.dataset.agentSidebarEntry).toBeUndefined();
+  });
+
+  it("resizes from the keyboard in 8px steps and saves the width", async () => {
+    renderSidebar(true, "right");
+    const handle = container?.querySelector<HTMLElement>('[role="separator"]');
+
+    expect(handle?.getAttribute("aria-orientation")).toBe("vertical");
+    expect(handle?.getAttribute("aria-valuenow")).toBe("384");
+    expect(handle?.tabIndex).toBe(0);
+
+    await act(async () => {
+      handle?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }),
+      );
+    });
+    expect(handle?.getAttribute("aria-valuenow")).toBe("392");
+    expect(localStorage.getItem("agent-native-sidebar-width")).toBe("392");
+
+    await act(async () => {
+      handle?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+      );
+    });
+    expect(handle?.getAttribute("aria-valuenow")).toBe("384");
+  });
+
+  it("jumps to the narrowest and widest panel with Home and End", async () => {
+    renderSidebar(true, "right");
+    const handle = container?.querySelector<HTMLElement>('[role="separator"]');
+    const max = handle?.getAttribute("aria-valuemax");
+    expect(Number(max)).toBeGreaterThan(384);
+
+    await act(async () => {
+      handle?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "End", bubbles: true }),
+      );
+    });
+    expect(handle?.getAttribute("aria-valuenow")).toBe(max);
+    expect(localStorage.getItem("agent-native-sidebar-width")).toBe(max);
+
+    await act(async () => {
+      handle?.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Home", bubbles: true }),
+      );
+    });
+    expect(handle?.getAttribute("aria-valuenow")).toBe("320");
+    expect(localStorage.getItem("agent-native-sidebar-width")).toBe("320");
+  });
+
+  it("shows the header toggle pressed when it mounts after the panel opened", async () => {
+    renderSidebar(true);
+    const toggleHost = document.createElement("div");
+    document.body.appendChild(toggleHost);
+    const toggleRoot = createRoot(toggleHost);
+    try {
+      await act(async () => {
+        toggleRoot.render(<AgentToggleButton showWhenOpen />);
+      });
+      const toggle = toggleHost.querySelector("button");
+      expect(toggle?.getAttribute("aria-pressed")).toBe("true");
+      expect(toggle?.dataset.state).toBe("open");
+    } finally {
+      act(() => toggleRoot.unmount());
+      toggleHost.remove();
+    }
+  });
+
+  it("opens on a phone when a chat handoff run starts", async () => {
+    const restore = stubPhoneViewport();
+    try {
+      renderSidebar(false, undefined, false, true, true, false, true);
+      await act(async () => {
+        window.dispatchEvent(
+          new CustomEvent("agentNative.chatRunning", {
+            detail: { isRunning: true, tabId: "running-chat" },
+          }),
+        );
+      });
+      expect(
+        container?.querySelector("[data-agent-sidebar-state='open']"),
+      ).toBeTruthy();
+    } finally {
+      restore();
+    }
+  });
+});
+
+describe("AgentSidebar width floor", () => {
+  function renderAt(defaultSidebarWidth?: number) {
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+    flushSync(() => {
+      root?.render(
+        <MemoryRouter>
+          <AgentSidebar defaultOpen defaultSidebarWidth={defaultSidebarWidth}>
+            <div data-testid="app-content">App content</div>
+          </AgentSidebar>
+        </MemoryRouter>,
+      );
+    });
+  }
+
+  const handle = () =>
+    container?.querySelector<HTMLElement>('[role="separator"]') ?? null;
+  const panel = () =>
+    container?.querySelector<HTMLElement>(".agent-sidebar-panel") ?? null;
+
+  async function drag(target: HTMLElement, fromX: number, toX: number) {
+    Object.assign(target, {
+      setPointerCapture: () => {},
+      releasePointerCapture: () => {},
+      hasPointerCapture: () => true,
+    });
+    await act(async () => {
+      target.dispatchEvent(
+        new PointerEvent("pointerdown", {
+          bubbles: true,
+          button: 0,
+          clientX: fromX,
+          pointerId: 1,
+        }),
+      );
+      target.dispatchEvent(
+        new PointerEvent("pointermove", {
+          bubbles: true,
+          clientX: toX,
+          pointerId: 1,
+        }),
+      );
+      target.dispatchEvent(
+        new PointerEvent("pointerup", {
+          bubbles: true,
+          clientX: toX,
+          pointerId: 1,
+        }),
+      );
+    });
+  }
+
+  it("holds a narrow host default to the 320px floor", () => {
+    renderAt(200);
+    expect(handle()?.getAttribute("aria-valuemin")).toBe("320");
+    expect(handle()?.getAttribute("aria-valuenow")).toBe("320");
+    expect(panel()?.style.getPropertyValue("--agent-sidebar-min-width")).toBe(
+      "320px",
+    );
+  });
+
+  it("holds a drag just below the floor at 320px", async () => {
+    renderAt();
+    // Right-docked: dragging right by 104px narrows 384 to 280.
+    await drag(handle()!, 1000, 1104);
+    expect(handle()?.getAttribute("aria-valuenow")).toBe("320");
+    expect(panel()?.dataset.agentSidebarState).toBe("open");
+    expect(localStorage.getItem("agent-native-sidebar-width")).toBe("320");
+  });
+
+  it("holds a drag far below the floor at 320px without closing", async () => {
+    renderAt();
+    // Dragging right by 284px would narrow 384 to 100.
+    await drag(handle()!, 1000, 1284);
+    expect(handle()?.getAttribute("aria-valuenow")).toBe("320");
+    expect(panel()?.dataset.agentSidebarState).toBe("open");
+    expect(localStorage.getItem("agent-native-sidebar-open")).not.toBe("false");
+    expect(localStorage.getItem("agent-native-sidebar-width")).toBe("320");
   });
 });

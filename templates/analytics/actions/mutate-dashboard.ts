@@ -6,6 +6,15 @@ import {
   getRequestUserEmail,
 } from "@agent-native/core/server";
 import { track } from "@agent-native/core/tracking";
+import {
+  PANEL_CHART_TYPES,
+  validatePanelContract,
+} from "@agent-native/toolkit/dashboard/panel-render-contract";
+import {
+  MAX_PANEL_HEIGHT,
+  MIN_PANEL_HEIGHT,
+  PANEL_HEIGHT_UNIT_PX,
+} from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import { z } from "zod";
 
 import {
@@ -23,16 +32,19 @@ import {
   verifyPanelWrite,
   type PanelVerification,
   type PanelWriteVerdict,
+  withOutsideAgentVerificationBudget,
 } from "../server/lib/dashboard-panel-verification";
 import {
   getDashboard,
+  requireDashboardAccess,
   upsertDashboardWithRetryOutcome,
   type DashboardRecord,
 } from "../server/lib/dashboards-store";
 import {
-  PANEL_CHART_TYPES,
-  validatePanelContract,
-} from "../shared/panel-render-contract";
+  expectedUpdatedAtArg,
+  guardWrite,
+  idempotencyKeyArg,
+} from "../server/lib/guarded-writes";
 import {
   applyDashboardMutationOperations,
   DASHBOARD_MUTATION_API_TYPES,
@@ -48,6 +60,7 @@ import { compactDashboardResult } from "./dashboard-panel-order";
 import {
   assertValidDashboardConfig,
   isAgentCaller,
+  validateChangedPanelTimeScopes,
   validatePanelSql,
 } from "./update-dashboard";
 
@@ -91,6 +104,15 @@ const insertPanelSchema = z
       .describe(
         "Integer 1-6, not a string. The saved panel needs a width from here or a later op in this batch.",
       ),
+    height: z
+      .number()
+      .int()
+      .min(MIN_PANEL_HEIGHT)
+      .max(MAX_PANEL_HEIGHT)
+      .optional()
+      .describe(
+        `Optional fixed panel height: integer ${MIN_PANEL_HEIGHT}-${MAX_PANEL_HEIGHT}, with each unit equal to ${PANEL_HEIGHT_UNIT_PX}px. Omit to size to content.`,
+      ),
     source: z
       .enum([
         "bigquery",
@@ -100,6 +122,7 @@ const insertPanelSchema = z
         "demo",
         "prometheus",
         "program",
+        "postgres",
       ])
       .optional(),
     sql: z.string().optional(),
@@ -124,6 +147,10 @@ const mutationOperationSchema = z.discriminatedUnion("op", [
     op: z.literal("updatePanel"),
     panelId: z.string(),
     patch: freeFormObject(),
+  }),
+  z.object({
+    op: z.literal("clearPanelHeight"),
+    panelId: z.string(),
   }),
   z.object({
     op: z.literal("updatePanelPath"),
@@ -203,18 +230,22 @@ function nonEmptyOperations(
 
 const apiHelp =
   "Compact script form of `operations`: JSON-literal calls on `dashboard` only (quote object keys; no variables, loops, or imports). Use it for short layout or config edits; call with only `returnTypes: true` to list every method. " +
-  `Examples: ${[0, 2, 3, 4, 7].map((index) => DASHBOARD_MUTATION_EXAMPLES[index]).join(" ")}`;
+  `Examples: ${[0, 2, 3, 4, 7, 8].map((index) => DASHBOARD_MUTATION_EXAMPLES[index]).join(" ")}`;
 
 const operationsHelp =
   "Edits applied atomically in one save, by panel id. " +
-  'Examples: {"op":"updatePanel","panelId":"top-referrers","patch":{"title":"Top Referrers by Domain","width":2,"config":{"yFormatter":"percent"}}} {"op":"movePanels","panelIds":["dau","wau"],"position":"top"} {"op":"setFilterDefault","filterId":"emailFilter","value":"exclude_builder"}';
+  'Examples: {"op":"updatePanel","panelId":"top-referrers","patch":{"title":"Top Referrers by Domain","width":2,"config":{"yFormatter":"percent"}}} {"op":"clearPanelHeight","panelId":"top-referrers"} {"op":"movePanels","panelIds":["dau","wau"],"position":"top"} {"op":"setFilterDefault","filterId":"emailFilter","value":"exclude_builder"}';
 
 const dryRunHelp = "Validate and verify without saving.";
 const allowEmptyResultHelp =
   "Set true only when the user expects an edited panel to have no rows right now; the save then reports verified:false. It never overrides missing columns or query errors.";
 
 const agentInputSchema = z.object({
-  dashboardId: z.string().min(1).describe("Dashboard id."),
+  dashboardId: z
+    .string()
+    .min(1)
+    .optional()
+    .describe("Dashboard id. Omit only when requesting returnTypes."),
   operations: z
     .array(mutationOperationSchema)
     .max(MAX_DASHBOARD_MUTATION_OPERATIONS)
@@ -231,6 +262,22 @@ const agentInputSchema = z.object({
     .boolean()
     .optional()
     .describe("Include the full resulting config only when needed."),
+  returnTypes: z
+    .boolean()
+    .optional()
+    .describe("With no dashboardId, return the `code` API and examples."),
+  // Every chat pays for these, so the protocol lives in the MCP instructions.
+  expectedUpdatedAt: z
+    .string()
+    .min(1)
+    .optional()
+    .describe("updatedAt from your last read; a 409 means it changed."),
+  idempotencyKey: z
+    .string()
+    .min(1)
+    .max(200)
+    .optional()
+    .describe("New unique key per write; resend it only to retry."),
 });
 
 function resolveScope() {
@@ -416,8 +463,11 @@ function sqlValidationScope(
 async function validateMutationSql(
   config: Record<string, unknown>,
   operations: DashboardMutationOperation[],
+  baseline: Record<string, unknown>,
   signal?: AbortSignal,
 ): Promise<string | null> {
+  const timeScopeError = validateChangedPanelTimeScopes(config, baseline);
+  if (timeScopeError) return timeScopeError;
   const scope = sqlValidationScope(operations);
   if (scope === null) return null;
   return validatePanelSql(config, scope === "all" ? undefined : scope, {
@@ -435,12 +485,12 @@ function helpResult() {
   };
 }
 
+const budgetedRun = withOutsideAgentVerificationBudget("mutate-dashboard");
+
 export default defineAction({
+  searchHints: ["add a chart", "add a panel", "edit a chart", "remove a chart"],
   description:
-    "Edit a SQL dashboard in ONE atomic save: move, insert, duplicate, remove, and edit panels by id (title, SQL, width, config), patch dashboard fields, or set filter defaults. Pass typed `operations`; `code` is a compact script form of the same edits. " +
-    "Place a panel in a visible row with nextToPanelId or rowNumber. First-party panel SQL must bind to a dashboard time filter (config.timeScope). For catalog metrics load `compose-dashboard` with `tool-search`, and keep large SQL out of `code`. Read the existing panels with `get-sql-dashboard` first and match their chart types, widths, and config. Small edits of existing panels need no skill; the dashboard-management skill owns new-panel placement, time-scope, and config rules. " +
-    "Before saving, agent calls run every changed panel the way the dashboard page does; a panel that would show 'No data', drop configured columns, or fail is refused with the reason and nothing is written. " +
-    "The result's `verified` flag and per-panel `verification` (or `unverified` reasons) are the proof the edit renders: report only what they show, and on `verified:false`, an error, or a user report that nothing changed, call `inspect-dashboard-panel` before saying anything about the chart.",
+    "Edit an existing SQL dashboard atomically. Typed `operations` or constrained `code` can move, insert, duplicate, remove, and update panels (title, SQL, width, height, config), dashboard fields, and filter defaults. Panel width spans 1–6 grid columns; optional height is 1–6 units of 180px, and `clearHeight()` restores content-based height. Place panels with nextToPanelId or rowNumber. Read existing panels with `get-sql-dashboard` first. First-party SQL must bind to a dashboard time filter; use `compose-dashboard` for catalog metrics and keep large SQL out of `code`. Changed panels are validated and checked as the page renders them. Report `verified` and per-panel results; when false, on errors, or after a report that nothing changed, call `inspect-dashboard-panel` before claiming the edit worked.",
   schema: z.object({
     dashboardId: z.string().optional().describe("Dashboard id."),
     id: z
@@ -465,8 +515,27 @@ export default defineAction({
       .boolean()
       .optional()
       .describe("With no dashboardId, return the `code` API and examples."),
+    expectedUpdatedAt: expectedUpdatedAtArg("dashboard"),
+    idempotencyKey: idempotencyKeyArg,
   }),
   agentInputSchema,
+  mcpTool: true,
+  // Its operations can remove or replace panels.
+  mcpAnnotations: {
+    readOnlyHint: false,
+    destructiveHint: true,
+    openWorldHint: false,
+  },
+  // The MCP input gate matches the `code` field by name. It is the
+  // constrained dashboard script, parsed and never evaluated; panel SQL in it
+  // is validated and verified like every other agent write. Nothing else is
+  // exposed: no public catalog, no direct A2A.
+  publicAgent: {
+    expose: false,
+    readOnly: false,
+    requiresAuth: true,
+    allowRawQueryInput: true,
+  },
   http: { method: "POST" },
   mcpApp: {
     compactCatalog: true,
@@ -483,7 +552,7 @@ export default defineAction({
   // A replayed insert or duplicate fails on the existing id, a replayed remove
   // fails on the missing id, and every move, patch, and filter default is an end state.
   retrySafe: true,
-  run: async (args, actionContext) => {
+  run: budgetedRun(async (args, actionContext, verificationBudget) => {
     const code = nonEmptyCode(args.code);
     const requestedOperations = nonEmptyOperations(args.operations);
     const wantsHelpOnly =
@@ -507,6 +576,27 @@ export default defineAction({
     const ctx = { email: scope.email, orgId: scope.orgId };
     const agentCaller = isAgentCaller(actionContext?.caller);
     const verificationMemo = new Map<string, PanelVerification>();
+    const guard = guardWrite({
+      action: "mutate-dashboard",
+      target: { kind: "dashboard", id: dashboardId },
+      caller: actionContext?.caller,
+      scope: ctx,
+      idempotencyKey: args.idempotencyKey,
+      expectedUpdatedAt: args.expectedUpdatedAt,
+      request: {
+        code: code ?? null,
+        operations: requestedOperations ?? null,
+        allowEmptyResult: args.allowEmptyResult === true,
+      },
+    });
+    if (args.dryRun !== true) {
+      guard.requireKey();
+      guard.requireFence();
+      const replayed = await guard.preflight(() =>
+        requireDashboardAccess(dashboardId, ctx, "editor"),
+      );
+      if (replayed) return { id: dashboardId, dashboardId, ...replayed };
+    }
 
     function verifyMutation(
       base: Record<string, unknown>,
@@ -520,6 +610,7 @@ export default defineAction({
         allowEmptyResult: args.allowEmptyResult,
         memo: verificationMemo,
         dashboardId,
+        budget: verificationBudget,
       });
     }
 
@@ -585,9 +676,10 @@ export default defineAction({
         const sqlError = await validateMutationSql(
           root,
           operations,
+          existing.config as Record<string, unknown>,
           actionContext?.signal,
         );
-        if (sqlError) throw new Error(sqlError);
+        if (sqlError) fail(sqlError);
         verdict = await verifyMutation(
           existing.config as Record<string, unknown>,
           root,
@@ -613,9 +705,10 @@ export default defineAction({
             const sqlError = await validateMutationSql(
               computed.nextRoot,
               computed.nextOperations,
+              existing.config as Record<string, unknown>,
               actionContext?.signal,
             );
-            if (sqlError) throw new Error(sqlError);
+            if (sqlError) fail(sqlError);
             verdict = await verifyMutation(
               existing.config as Record<string, unknown>,
               computed.nextRoot,
@@ -623,7 +716,12 @@ export default defineAction({
           }
           return { kind: "sql" as const, body: computed.nextRoot };
         },
-      );
+        undefined,
+        guard.store,
+      ).catch(guard.recover);
+      if ("replayed" in persisted) {
+        return { id: dashboardId, dashboardId, ...persisted };
+      }
       root = persisted.dashboard.config as Record<string, unknown>;
       savedUpdatedAt = persisted.dashboard.updatedAt;
       didWrite = persisted.didWrite;
@@ -718,6 +816,9 @@ export default defineAction({
               timeoutMs: DASHBOARD_COLLAB_SYNC_TIMEOUT_MS,
             },
           }),
+      ...(savedUpdatedAt === undefined
+        ? {}
+        : guard.resultFields({ updatedAt: savedUpdatedAt })),
       ...(args.returnConfig === true ? { config: root } : {}),
       ...(args.returnTypes === true
         ? {
@@ -738,7 +839,7 @@ export default defineAction({
           ? ""
           : "Full config omitted; call get-sql-dashboard with panelIds for a panel's SQL and config (includeConfig=true only to review the whole dashboard)."),
     };
-  },
+  }),
   link: ({ result }) => {
     const dashboardId =
       result && typeof result === "object"

@@ -30,6 +30,10 @@ import { callAction } from "@agent-native/core/client/hooks";
 import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { useOrg } from "@agent-native/core/client/org";
 import {
+  reportWriteFailure,
+  writeFailureFromResponse,
+} from "@agent-native/core/client/write-failure";
+import {
   buildSettingsRoute,
   STANDARD_APP_ROUTES,
 } from "@agent-native/core/navigation";
@@ -123,6 +127,7 @@ import { DeferredBuilderConnectPopover } from "./deferred-builder-connect-popove
 import { DemoModeSection } from "./DemoModeSection.js";
 import { ExtensionsSettingsContent } from "./ExtensionsSettingsContent.js";
 import { ChatGPTSubscriptionRow } from "./model/ChatGPTSubscriptionRow.js";
+import { T3CodeRow } from "./model/T3CodeRow.js";
 import { SecretsSection } from "./SecretsSection.js";
 import { SettingsGroup, SettingsRow } from "./SettingsRow.js";
 import {
@@ -288,7 +293,7 @@ function UseBuilderCard({
   trackingSource = "settings_panel_builder_card",
   trackingFlow = "connect_llm",
   label,
-  subtitle = "Builder.io free credits to start - no API key needed.",
+  subtitle = "Use the workspace's Builder.io connection - no API key needed.",
   dim,
   compact = false,
 }: {
@@ -312,6 +317,35 @@ function UseBuilderCard({
   const effectiveOrgName = builderFlow.orgName ?? orgName;
   const effectiveCredentialSource =
     credentialSource ?? builderFlow.credentialSource;
+  const storedGrantControls = (["personal", "org"] as const)
+    .filter(
+      (scope) =>
+        builderFlow.grants?.[scope] &&
+        (scope === "personal" || builderFlow.canConnect.org),
+    )
+    .map((scope) => (
+      <span
+        key={scope}
+        role="group"
+        aria-label={t(
+          `agentChat.settingsModel.${scope === "org" ? "organization" : "personal"}`,
+        )}
+        className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
+      >
+        <span>
+          {t(
+            `agentChat.settingsModel.${scope === "org" ? "organization" : "personal"}`,
+          )}
+        </span>
+        <BuilderConnectionMenu
+          flow={builderFlow}
+          scope={scope}
+          trackingSource={trackingSource}
+          trackingFlow={trackingFlow}
+          variant="text"
+        />
+      </span>
+    ));
   const bgClass = dim ? "" : "bg-accent/30";
   const titleCls = isPage ? "text-sm" : "text-[11px]";
   const bodyCls = isPage ? "text-xs" : "text-[10px]";
@@ -374,31 +408,39 @@ function UseBuilderCard({
 
   if (compact) {
     return (
-      <DeferredBuilderConnectPopover
-        flow={builderFlow}
-        onConnect={(provisionAccount) =>
-          builderFlow.start({
-            trackingSource,
-            trackingFlow,
-            provisionAccount,
-          })
-        }
-      >
-        <Button
-          type="button"
-          intent="primary"
-          emphasis="solid"
-          disabled={builderFlow.connecting}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-wait disabled:opacity-70"
+      <>
+        <DeferredBuilderConnectPopover
+          flow={builderFlow}
+          onConnect={(provisionAccount) =>
+            builderFlow.start({
+              trackingSource,
+              trackingFlow,
+              provisionAccount,
+            })
+          }
         >
-          {builderFlow.connecting
-            ? t("agentChat.composer.connectingBuilder")
-            : connectLabel}
-          {builderFlow.connecting ? (
-            <IconLoader2 size={14} className="animate-spin" />
-          ) : null}
-        </Button>
-      </DeferredBuilderConnectPopover>
+          <Button
+            type="button"
+            intent="primary"
+            emphasis="solid"
+            disabled={builderFlow.connecting}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-wait disabled:opacity-70"
+          >
+            {builderFlow.connecting
+              ? t("agentChat.composer.connectingBuilder")
+              : connectLabel}
+            {builderFlow.connecting ? (
+              <IconLoader2 size={14} className="animate-spin" />
+            ) : null}
+          </Button>
+        </DeferredBuilderConnectPopover>
+        {storedGrantControls}
+        {builderFlow.error ? (
+          <p role="alert" className="text-xs text-destructive">
+            {builderFlow.error}
+          </p>
+        ) : null}
+      </>
     );
   }
 
@@ -481,6 +523,7 @@ function UseBuilderCard({
           ) : null}
         </Button>
       </DeferredBuilderConnectPopover>
+      {storedGrantControls}
     </div>
   );
 }
@@ -1352,6 +1395,7 @@ function LLMSectionInner({
       ) : (
         <>
           <ChatGPTSubscriptionRow />
+          <T3CodeRow />
           <div
             className={cn(
               isPage
@@ -2183,12 +2227,10 @@ function AppModelDefaultsSectionInner({
       .then((data: AppModelDefaultsResponse | null) => {
         if (cancelled || !data) return;
         setSettings(data);
-        const firstConfigured =
-          data.engines.find((engine) => engine.configured) ?? data.engines[0];
-        const nextEngine = data.engine ?? firstConfigured?.name ?? "";
-        const nextEngineInfo =
-          data.engines.find((engine) => engine.name === nextEngine) ??
-          firstConfigured;
+        const nextEngine = data.engine ?? "";
+        const nextEngineInfo = data.engines.find(
+          (engine) => engine.name === nextEngine,
+        );
         setSelectedEngine(nextEngine);
         setSelectedModel(data.model ?? nextEngineInfo?.defaultModel ?? "");
       })
@@ -2323,9 +2365,11 @@ function AppModelDefaultsSectionInner({
         throw new Error(body?.error ?? `Reset failed (${res.status})`);
       const next = body as AppModelDefaultsResponse;
       setSettings(next);
-      const fallback = next.engines.find((engine) => engine.configured);
-      setSelectedEngine(next.engine ?? fallback?.name ?? selectedEngine);
-      setSelectedModel(next.model ?? fallback?.defaultModel ?? selectedModel);
+      const nextEngineInfo = next.engines.find(
+        (engine) => engine.name === next.engine,
+      );
+      setSelectedEngine(next.engine ?? "");
+      setSelectedModel(next.model ?? nextEngineInfo?.defaultModel ?? "");
       notifyChanged();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Reset failed");
@@ -2641,7 +2685,11 @@ export function EmailSectionInner({
         setSendgridKey("");
         setFromAddr("");
         setTimeout(() => setSaved(false), 2000);
+      } else {
+        reportWriteFailure(writeFailureFromResponse(res));
       }
+    } catch (error) {
+      reportWriteFailure(error);
     } finally {
       setSaving(false);
     }
@@ -3394,6 +3442,7 @@ function SettingsPanelContent({
     status: builder,
     loading: builderLoading,
     stale: builderStatusStale,
+    refetch: refetchBuilderStatus,
   } = useBuilderStatus({
     enabled: !builderConnectionOwnedExternally,
   });
@@ -3461,6 +3510,37 @@ function SettingsPanelContent({
             onOpenLlm={() => openSettingsSection("llm", true)}
           />
         )}
+
+        {builderStatusAvailable &&
+        (builder?.keyLookupFailed || builder?.optionalMetadataLookupFailure) ? (
+          <div
+            className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2"
+            role="status"
+          >
+            <div className="flex min-w-0 items-start gap-2 text-sm text-muted-foreground">
+              <IconAlertCircle
+                aria-hidden="true"
+                className="mt-0.5 shrink-0"
+                size={16}
+              />
+              <p>
+                {t(
+                  "agentChat.settingsShell.integrations.builderDetailsUnavailable",
+                )}
+              </p>
+            </div>
+            <ToolkitButton
+              type="button"
+              variant="ghost"
+              intent="neutral"
+              emphasis="outline"
+              className="shrink-0"
+              onClick={() => void refetchBuilderStatus()}
+            >
+              {t("agentChat.settingsShell.channels.retry")}
+            </ToolkitButton>
+          </div>
+        ) : null}
 
         {isPage &&
           ["llm", "app-models", "limits", "voice"].some((section) =>
@@ -3597,6 +3677,12 @@ function SettingsPanelContent({
                 control={
                   <a
                     href={dispatchAllAppsHref}
+                    // Cross-app destination: it leaves this app for the apps
+                    // directory, so it opens a new tab as the external-link
+                    // icon promises, instead of replacing the page the reader is
+                    // composing in.
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 rounded-md border border-border px-3 py-1.5 text-sm font-medium text-foreground no-underline transition-colors hover:bg-accent/40"
                   >
                     {t("dispatch.pages.browseApps")}

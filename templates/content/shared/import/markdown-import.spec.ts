@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 
+import { ROUND_TRIP_CORPUS } from "../../acceptance/round-trip-corpus";
+import { legacyBlocksFieldIdentity } from "../blocks-field-identity";
 import { createContentEditorStructuralSchema } from "../content-editor-structural-schema";
-import { markdownWithTitle } from "../document-export";
+import { buildDocumentExport, markdownWithTitle } from "../document-export";
 import { docToNfm, nfmToDoc, type PMDoc, type PMNode } from "../nfm";
 import { finalizeMarkdownImport, ImportContractError } from "./finalize";
 import { newTablePaddingBudget, parseMarkdownImport } from "./markdown";
@@ -47,6 +49,19 @@ function nodesOfType(doc: PMDoc | PMNode, type: string): PMNode[] {
   };
   for (const child of doc.content ?? []) visit(child);
   return found;
+}
+
+/** A Toggle's title, wherever it keeps it, and the text under it. */
+function toggleParts(toggle: PMNode | undefined) {
+  if (!toggle) throw new Error("no Toggle");
+  const [first, ...rest] = toggle.content ?? [];
+  if (first?.type !== "notionToggleSummary") {
+    return { title: String(toggle.attrs?.summary), body: textOf(toggle) };
+  }
+  return {
+    title: textOf(first),
+    body: rest.map((child) => textOf(child)).join(""),
+  };
 }
 
 function textOf(node: PMDoc | PMNode): string {
@@ -134,8 +149,12 @@ describe("Markdown import", () => {
     );
 
     const [toggle] = nodesOfType(page.doc, "notionToggle");
-    expect(toggle.attrs?.summary).toBe("Known issues");
-    expect(textOf(toggle)).toBe("Large PDFs export slowly.");
+    expect(toggle?.content?.[0]?.type).toBe("notionToggleSummary");
+    expect(toggle?.attrs?.summary).toBe("");
+    expect(toggleParts(toggle)).toEqual({
+      title: "Known issues",
+      body: "Large PDFs export slowly.",
+    });
 
     expect(page.content).toContain("Press `Ctrl`+`S` to save.\\[1\\]");
     expect(page.content.endsWith("---\n1. Saving also triggers a sync.")).toBe(
@@ -376,6 +395,61 @@ describe("Markdown import", () => {
     expectEditorAccepts(page);
   });
 
+  it("keeps the formatting and links in a toggle's title", () => {
+    const page = importMarkdown(
+      [
+        "<details>",
+        '<summary><strong>Bold</strong>  and <a href="https://example.com">a link</a></summary>',
+        "",
+        "Inside",
+        "",
+        "</details>",
+      ].join("\n"),
+    );
+
+    const [toggle] = nodesOfType(page.doc, "notionToggle");
+    expect(toggle?.content?.[0]?.type).toBe("notionToggleSummary");
+    expect(toggle?.content?.[0]?.content).toEqual([
+      { type: "text", text: "Bold", marks: [{ type: "bold" }] },
+      { type: "text", text: " and " },
+      {
+        type: "text",
+        text: "a link",
+        marks: [
+          {
+            type: "link",
+            attrs: expect.objectContaining({ href: "https://example.com" }),
+          },
+        ],
+      },
+    ]);
+    expectEditorAccepts(page);
+  });
+
+  it("keeps a toggle title on one line and links only to safe addresses", () => {
+    const page = importMarkdown(
+      '<details><summary>One<br>two <a href="javascript:alert(1)">three</a></summary>Inside</details>',
+    );
+
+    const [toggle] = nodesOfType(page.doc, "notionToggle");
+    expect(toggle?.content?.[0]?.content).toEqual([
+      { type: "text", text: "One two three" },
+    ]);
+    expectEditorAccepts(page);
+  });
+
+  it("keeps the text of a toggle title that holds a block", () => {
+    const page = importMarkdown(
+      "<details><summary><pre>Code</pre> <strong>Title</strong></summary>Inside</details>",
+    );
+
+    const [toggle] = nodesOfType(page.doc, "notionToggle");
+    expect(toggle?.content?.[0]?.content).toEqual([
+      { type: "text", text: "Code Title" },
+    ]);
+    expectEditorAccepts(page);
+  });
+
   it("reads dollar amounts as text and math as math", () => {
     const page = importMarkdown(
       "Plans cost $5 and $10 per month; the identity is $e^{i\\pi} + 1 = 0$.",
@@ -428,6 +502,192 @@ describe("Markdown import", () => {
     expect(page.report.notes).toEqual([]);
   });
 
+  describe("a Content export's Blocks field manifest", () => {
+    const field = (name: string, primary: boolean, markdown: string) => ({
+      databaseId: "database-1",
+      propertyId: name.toLowerCase(),
+      name,
+      position: 0,
+      primary,
+      markdown,
+      identity: legacyBlocksFieldIdentity({
+        documentId: "doc_1",
+        propertyId: name.toLowerCase(),
+        markdown,
+      }),
+    });
+    const exported = (
+      stored: string,
+      blocksFields: ReturnType<typeof field>[],
+    ) =>
+      buildDocumentExport({
+        id: "doc_1",
+        title: "Launch plan",
+        content: stored,
+        format: "markdown",
+        blocksFields,
+      }).content;
+
+    it("imports a page whose only field is its body as it was", () => {
+      const stored = "Intro with **bold** and `code`";
+      const page = importMarkdown(
+        exported(stored, [field("Content", true, stored)]),
+        { sourcePath: "launch-plan.md" },
+      );
+      expect(page.content).toBe(stored);
+      expect(page.report.status).toBe("preserved");
+      expect(page.report.notes).toEqual([]);
+    });
+
+    it("keeps a body's own opening heading that matches the title", () => {
+      const stored = "# Launch plan\nIntro";
+      const page = importMarkdown(
+        exported(stored, [field("Content", true, stored)]),
+        { sourcePath: "launch-plan.md" },
+      );
+      expect(page.title).toBe("Launch plan");
+      expect(page.content).toBe(stored);
+      expect(page.report.status).toBe("preserved");
+    });
+
+    it("takes the title the export added above a body's own heading", () => {
+      const stored = "# Other\nIntro";
+      const page = importMarkdown(
+        exported(stored, [field("Content", true, stored)]),
+        { sourcePath: "launch-plan.md" },
+      );
+      expect(page.title).toBe("Launch plan");
+      expect(page.content).toBe(stored);
+      expect(page.report.status).toBe("preserved");
+    });
+
+    it.each(
+      ROUND_TRIP_CORPUS.flatMap((sample) =>
+        sample.canonical === undefined ? [] : [[sample.id, sample.canonical]],
+      ),
+    )("brings %s back as it was stored", (_, stored) => {
+      const page = importMarkdown(
+        exported(stored, [field("Content", true, stored)]),
+        { sourcePath: "launch-plan.md" },
+      );
+      expect(page.content).toBe(stored);
+      // A one-page import has no page for a relative link to point at.
+      expect(
+        page.report.notes.filter(
+          (note) => note.kind !== "link-target-not-imported",
+        ),
+      ).toEqual([]);
+    });
+
+    it("names each other field the import leaves out", () => {
+      const page = importMarkdown(
+        exported("Intro", [
+          field("Content", true, "Intro"),
+          field("Notes", false, "Private notes"),
+          field("Empty", false, ""),
+        ]),
+      );
+      expect(page.content).toBe("Intro");
+      expect(page.report.status).toBe("lost");
+      expect(page.report.notes).toEqual([
+        {
+          kind: "blocks-field-not-imported",
+          severity: "lost",
+          count: 1,
+          samples: ["Notes"],
+        },
+      ]);
+    });
+
+    it("takes each database's primary field for the body", () => {
+      const page = importMarkdown(
+        exported("Intro", [
+          field("Content", true, "Intro"),
+          field("Body", true, "Intro"),
+          field("Notes", false, "Private notes"),
+        ]),
+      );
+      expect(page.content).toBe("Intro");
+      expect(page.report.notes.map((note) => note.samples)).toEqual([
+        ["Notes"],
+      ]);
+    });
+
+    it("takes the field that ends an older export for its body", () => {
+      const fields = [
+        { name: "Content", markdown: "Intro" },
+        { name: "Notes", markdown: "Private notes" },
+      ];
+      const page = importMarkdown(
+        `# Launch plan\n\nIntro\n\n<!-- agent-native-blocks:${JSON.stringify({ version: 1, fields })} -->\n`,
+      );
+      expect(page.content).toBe("Intro");
+      expect(page.report.notes.map((note) => note.samples)).toEqual([
+        ["Notes"],
+      ]);
+    });
+
+    it.each([
+      [
+        "a shorter field shares the body's ending",
+        [
+          { name: "Content", markdown: "Intro\nDone." },
+          { name: "Notes", markdown: "Done." },
+        ],
+        ["Notes"],
+      ],
+      [
+        "a longer field also ends the body",
+        [
+          { name: "Notes", markdown: "Done." },
+          { name: "Content", markdown: "Intro\nDone." },
+        ],
+        ["Notes"],
+      ],
+      [
+        "two fields hold the same text",
+        [
+          { name: "Content", markdown: "Intro\nDone." },
+          { name: "Copy", markdown: "Intro\nDone." },
+        ],
+        ["Copy"],
+      ],
+    ])(
+      "takes one body field from an older export when %s",
+      (_, fields, lost) => {
+        const page = importMarkdown(
+          `# Launch plan\n\nIntro\nDone.\n\n<!-- agent-native-blocks:${JSON.stringify({ version: 1, fields })} -->\n`,
+        );
+        expect(page.content).toBe("Intro\nDone.");
+        expect(page.report.notes.map((note) => note.samples)).toEqual([lost]);
+        expect(page.report.status).toBe("lost");
+      },
+    );
+
+    it("reports a manifest it cannot read and still imports the body", () => {
+      const page = importMarkdown(
+        "# Launch plan\n\nIntro\n\n<!-- agent-native-blocks:{broken -->\n",
+      );
+      expect(page.content).toBe("Intro");
+      expect(noteKinds(page)).toEqual(["export-manifest-unreadable"]);
+      expect(page.report.status).toBe("lost");
+    });
+
+    it("reads the body under a manifest it cannot read like any Markdown", () => {
+      const page = importMarkdown(
+        "# Launch plan\n\n> [!NOTE]\n> Read this first.\n\n<!-- agent-native-blocks:{broken -->\n",
+      );
+      expect(page.dialect).toBe("markdown");
+      expect(textOf(nodesOfType(page.doc, "notionCallout")[0])).toBe(
+        "Read this first.",
+      );
+      expect(noteKinds(page)).toEqual([
+        "export-manifest-unreadable",
+        "github-alert-to-callout",
+      ]);
+    });
+  });
+
   it("drops the same links from Content Markdown as from other Markdown", () => {
     const page = importMarkdown(
       [
@@ -464,6 +724,75 @@ describe("Markdown import", () => {
     expectEditorAccepts(page);
   });
 
+  it("reads a Toggle saved with a Markdown title as saved Markdown", () => {
+    const page = importMarkdown(
+      [
+        '<details markdown="1">',
+        "<summary>**Known** issues</summary>",
+        "\tLarge PDFs export slowly.",
+        "</details>",
+      ].join("\n"),
+    );
+
+    expect(page.dialect).toBe("nfm");
+    expect(nodesOfType(page.doc, "notionToggle")).toEqual([
+      expect.objectContaining({
+        content: [
+          {
+            type: "notionToggleSummary",
+            content: [
+              { type: "text", text: "Known", marks: [{ type: "bold" }] },
+              { type: "text", text: " issues" },
+            ],
+          },
+          expect.anything(),
+        ],
+      }),
+    ]);
+    expectEditorAccepts(page);
+  });
+
+  it.each([
+    '<details markdown="1" open>',
+    '<details markdown="1" color="blue">',
+  ])("reads %s as saved Markdown", (opening) => {
+    const page = importMarkdown(
+      [opening, "<summary>**Plan**</summary>", "\tBody", "</details>"].join(
+        "\n",
+      ),
+    );
+
+    expect(page.dialect).toBe("nfm");
+    expect(nodesOfType(page.doc, "notionToggle")).toEqual([
+      expect.objectContaining({
+        content: [
+          expect.objectContaining({ type: "notionToggleSummary" }),
+          expect.anything(),
+        ],
+      }),
+    ]);
+    expectEditorAccepts(page);
+  });
+
+  it.each([
+    ['{asset="asset-1"}', {}],
+    ['{color="red" asset="asset-1"}', { color: "red" }],
+    ['{asset="asset-1" color="red"}', { color: "red" }],
+  ])("reads an image saved with %s as saved Markdown", (suffix, color) => {
+    const page = importMarkdown(
+      `![Hero](https://example.com/hero.png) ${suffix}`,
+    );
+
+    expect(page.dialect).toBe("nfm");
+    expect(nodesOfType(page.doc, "image")).toEqual([
+      expect.objectContaining({
+        attrs: expect.objectContaining({ assetId: "asset-1", ...color }),
+      }),
+    ]);
+    expect(JSON.stringify(page.doc)).not.toContain("{asset=");
+    expectEditorAccepts(page);
+  });
+
   it("indents an untabbed NFM container body instead of dropping it", () => {
     const page = importMarkdown(UNTABBED_CALLOUT_NFM);
 
@@ -471,7 +800,7 @@ describe("Markdown import", () => {
     expect(textOf(nodesOfType(page.doc, "notionCallout")[0])).toBe(
       "Remember to tab-indent callout bodies.",
     );
-    expect(textOf(nodesOfType(page.doc, "notionToggle")[0])).toBe(
+    expect(toggleParts(nodesOfType(page.doc, "notionToggle")[0]).body).toBe(
       "Hidden detail",
     );
     expect(page.report.status).toBe("preserved");
@@ -482,10 +811,12 @@ describe("Markdown import", () => {
     const page = importMarkdown(source);
 
     expect(page.dialect).toBe("nfm");
-    expect(page.content.length).toBeLessThan(source.length);
-    expect(noteKinds(page)).toEqual(
-      expect.arrayContaining(["unsupported-markdown", "text-not-landed"]),
+    expect(page.content).toContain("Deep body");
+    const deepestIndent = Math.max(
+      ...page.content.split("\n").map((line) => /^\t*/.exec(line)![0].length),
     );
+    expect(deepestIndent).toBeLessThanOrEqual(33);
+    expect(noteKinds(page)).toContain("unsupported-markdown");
   });
 
   it.each([
@@ -674,7 +1005,7 @@ describe("Markdown import", () => {
     expect(
       page.doc.content.map((node) =>
         node.type === "notionToggle"
-          ? `${node.attrs?.summary}: ${textOf(node)}`
+          ? `${toggleParts(node).title}: ${toggleParts(node).body}`
           : textOf(node),
       ),
     ).toEqual([
@@ -895,7 +1226,7 @@ ${"<span>".repeat(70)}deep
     expect(
       page.doc.content.map((node) =>
         node.type === "notionToggle"
-          ? `${node.attrs?.summary}: ${textOf(node).trim()}`
+          ? `${toggleParts(node).title}: ${toggleParts(node).body.trim()}`
           : textOf(node),
       ),
     ).toEqual(["One: Inside one", "After"]);
@@ -928,10 +1259,7 @@ ${"<span>".repeat(70)}deep
 
     expect(page.content).toContain("Visible after");
     const [toggle] = nodesOfType(page.doc, "notionToggle");
-    expect([toggle?.attrs?.summary, textOf(toggle).trim()]).toEqual([
-      dotted,
-      "Inside",
-    ]);
+    expect(toggleParts(toggle)).toEqual({ title: dotted, body: "Inside" });
     expect(noteKinds(page)).not.toContain("text-not-landed");
   });
 
@@ -1068,7 +1396,7 @@ ${"<span>".repeat(70)}deep
     expect(
       page.doc.content.map((node) =>
         node.type === "notionToggle"
-          ? `${node.attrs?.summary}: ${textOf(node).trim()}`
+          ? `${toggleParts(node).title}: ${toggleParts(node).body.trim()}`
           : textOf(node),
       ),
     ).toEqual(["One: Inside one", "shown"]);

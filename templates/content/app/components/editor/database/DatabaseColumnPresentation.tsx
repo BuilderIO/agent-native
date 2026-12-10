@@ -1,9 +1,4 @@
 import { useT } from "@agent-native/core/client/i18n";
-import {
-  IconFreezeColumn,
-  IconPinnedOff,
-  IconTextWrap,
-} from "@tabler/icons-react";
 import { createContext, useContext, type ReactNode } from "react";
 
 import {
@@ -15,6 +10,7 @@ import {
 export interface DatabaseColumnPresentationValue {
   wrapCells: boolean;
   columnWrapOverrides: Record<string, boolean>;
+  wrapByDefaultColumnIds?: readonly string[];
   frozenThroughColumnId?: string | null;
   onWrapColumn: (id: string, wrapped: boolean) => void;
   onFreezeThrough: (id: string | null) => void;
@@ -32,11 +28,15 @@ export function useDatabaseColumnPresentation() {
 export function databaseColumnWraps(
   presentation: Pick<
     DatabaseColumnPresentationValue,
-    "wrapCells" | "columnWrapOverrides"
+    "wrapCells" | "columnWrapOverrides" | "wrapByDefaultColumnIds"
   >,
   columnId: string,
 ) {
-  return presentation.columnWrapOverrides[columnId] ?? presentation.wrapCells;
+  return (
+    presentation.columnWrapOverrides[columnId] ??
+    (presentation.wrapCells ||
+      (presentation.wrapByDefaultColumnIds?.includes(columnId) ?? false))
+  );
 }
 
 export function ColumnPresentationMenuItems({
@@ -58,7 +58,6 @@ export function ColumnPresentationMenuItems({
         disabled={!presentation.canEdit}
         onSelect={() => presentation.onFreezeThrough(columnId)}
       >
-        <IconFreezeColumn className="mr-2 size-4 text-muted-foreground" />
         {t("database.freezeThroughColumn")}
       </DropdownMenuItem>
       {presentation.frozenThroughColumnId !== null ? (
@@ -66,7 +65,6 @@ export function ColumnPresentationMenuItems({
           disabled={!presentation.canEdit}
           onSelect={() => presentation.onFreezeThrough(null)}
         >
-          <IconPinnedOff className="mr-2 size-4 text-muted-foreground" />
           {t("database.unfreezeColumns")}
         </DropdownMenuItem>
       ) : null}
@@ -78,7 +76,6 @@ export function ColumnPresentationMenuItems({
         }
         onSelect={(event) => event.preventDefault()}
       >
-        <IconTextWrap className="mr-2 size-4 text-muted-foreground" />
         {t("database.wrapContent")}
       </DropdownMenuCheckboxItem>
     </>
