@@ -5,6 +5,7 @@ import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
 } from "./qa-read-only.ts";
+import * as sharedTarget from "./qa-shared-target.ts";
 
 await test("read-only QA allows authenticated workspace navigation and explicit GET actions", () => {
   assert.doesNotThrow(() =>
@@ -86,6 +87,36 @@ await test("read-only QA permits only same-origin email-link POSTs during sign-i
       false,
     );
   }
+});
+
+const appBase = "https://labs.agent-native.com/content-2";
+const appUrl = (route: string) => {
+  assert.equal(
+    typeof sharedTarget.qaAppUrl,
+    "function",
+    "qaAppUrl export is missing",
+  );
+  return sharedTarget.qaAppUrl(appBase, "content-2", route);
+};
+
+await test("QA app URLs do not duplicate an app-prefixed route", () => {
+  assert.equal(appUrl("/content-2"), `${appBase}/`);
+  assert.equal(appUrl("/content-2/"), `${appBase}/`);
+  assert.equal(appUrl("/content-2/docs/a?x=1"), `${appBase}/docs/a?x=1`);
+  assert.equal(appUrl("/content-2?screen=a"), `${appBase}/?screen=a`);
+  assert.equal(appUrl("/content-2#top"), `${appBase}/#top`);
+});
+
+await test("QA app URLs leave ordinary app-relative routes unchanged", () => {
+  assert.equal(appUrl("/"), `${appBase}/`);
+  assert.equal(appUrl("/docs"), `${appBase}/docs`);
+  assert.equal(appUrl("docs"), `${appBase}/docs`);
+  assert.equal(appUrl("?screen=a"), `${appBase}/?screen=a`);
+});
+
+await test("QA app URLs do not strip similarly named prefixes", () => {
+  assert.equal(appUrl("/content-20/x"), `${appBase}/content-20/x`);
+  assert.equal(appUrl("/content-2x"), `${appBase}/content-2x`);
 });
 
 const mailOrigin = "https://labs.agent-native.com";

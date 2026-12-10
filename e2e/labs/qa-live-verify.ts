@@ -26,7 +26,7 @@ import {
   allowsReadOnlyQaRequest,
 } from "./qa-read-only.ts";
 import { runSharedObject } from "./qa-shared-object.ts";
-import { validateSharedObjectTarget } from "./qa-shared-target.ts";
+import { qaAppUrl, validateSharedObjectTarget } from "./qa-shared-target.ts";
 import {
   QA_SIGN_IN_PATH,
   QA_SIGN_IN_SELECTORS,
@@ -513,13 +513,10 @@ async function runStep(page: Page, step: Step): Promise<void> {
   }
   const s = interpolate(step);
   if ("goto" in s) {
-    await page.goto(
-      `${appBase}${s.goto.startsWith("/") ? s.goto : `/${s.goto}`}`,
-      {
-        waitUntil: "domcontentloaded",
-        timeout: 60_000,
-      },
-    );
+    await page.goto(qaAppUrl(appBase, target.app, s.goto), {
+      waitUntil: "domcontentloaded",
+      timeout: 60_000,
+    });
   } else if ("click" in s)
     await page.locator(s.click).first().click({ timeout: 20_000 });
   else if ("press" in s) await page.keyboard.press(s.press);
@@ -785,7 +782,7 @@ async function main() {
     identityVerified = true;
     signingIn = false;
     await timed("open app", async () => {
-      await page.goto(`${appBase}${target.path ?? "/"}`, {
+      await page.goto(qaAppUrl(appBase, target.app, target.path ?? "/"), {
         waitUntil: "domcontentloaded",
         timeout: 60_000,
       });
