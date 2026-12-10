@@ -457,10 +457,7 @@ describe("tool-search", () => {
     const toolSearch = createToolSearchEntry(() => registry, {
       taskRank: async () => ({ status: "unavailable", ids: [] }),
     });
-    const args = {
-      task: "manage-builder-connection",
-      names: "manage-builder-connection",
-    };
+    const args = { task: "How can i connect to builder internal" };
 
     const agent = await toolSearch.run(args, { caller: "tool" });
     expect(agent).not.toHaveProperty("ranking");

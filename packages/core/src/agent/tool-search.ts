@@ -124,7 +124,7 @@ export function createToolSearchEntry(
             type: "string",
             maxLength: 3600,
             description:
-              "One-line task summary for relevant recommendations. Results report ranking and provider status.",
+              "One-line task summary that guides relevant recommendations.",
           },
           query: {
             type: "string",
