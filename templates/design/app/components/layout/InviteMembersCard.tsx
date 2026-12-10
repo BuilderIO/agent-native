@@ -3,6 +3,7 @@ import { useOrgMembers, useOrgRole } from "@agent-native/core/client/org";
 import { buildSettingsRoute } from "@agent-native/core/navigation";
 import { Button, IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import { Card } from "@agent-native/toolkit/ui/base-ui/card";
+import { Heading } from "@agent-native/toolkit/ui/base-ui/heading";
 import { Inline, Stack } from "@agent-native/toolkit/ui/base-ui/layout";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import { IconUserPlus, IconX } from "@tabler/icons-react";
@@ -35,9 +36,9 @@ export function InviteMembersCard() {
       <Stack gap={2}>
         <Stack gap={0}>
           <Inline justify="space-between">
-            <Text as="div" textStyle="label" weight="strong">
+            <Heading as="h2" textStyle="label-strong">
               {t("navigation.inviteCardTitle")}
-            </Text>
+            </Heading>
             <IconButton
               variant="ghost"
               color="gray"

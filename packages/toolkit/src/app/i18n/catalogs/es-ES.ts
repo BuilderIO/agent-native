@@ -4389,7 +4389,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "Reconectar",
   "googleServices.retry": "Reintentar",
   "googleServices.loadFailed": "No se pudo comprobar el acceso a Google.",
-  "connectAgent.pillLabel": "Conectar con tu agente",
+  "connectAgent.pillLabel": "Conecta todos tus agentes",
   "connectAgent.copiedLabel": "Prompt copiado",
   "connectAgent.copyFailed": "No se pudo copiar el prompt",
   "connectAgent.menuItem": "Conectar con tu agente",

@@ -28,7 +28,7 @@ import {
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
 import {
-  IconArrowForwardUp,
+  IconArrowBack,
   IconBorderBottom,
   IconBorderLeft,
   IconBorderRight,
@@ -225,6 +225,7 @@ export interface AutoLayoutMatrixValue {
     vertical?: { min?: number | null; max?: number | null };
   };
   display?: "flex" | "grid" | "block" | "freeform";
+  blockAvailable?: boolean | undefined;
   flowMixed?: boolean;
   crossGap?: number;
   crossGapMixed?: boolean;
@@ -424,6 +425,7 @@ export function AutoLayoutMatrix({
   const isFlex = activeFlow === "flex";
 
   const selectFlow = (flow: AutoLayoutFlow) => {
+    if (flow === "block" && value.blockAvailable === false && !isBlock) return;
     if (onFlowChange) {
       onFlowChange(flow);
       return;
@@ -505,6 +507,11 @@ export function AutoLayoutMatrix({
                 <FlowItem
                   value="block"
                   label={t("editPanel.flowSettings.block")}
+                  unavailableReason={
+                    value.blockAvailable === false && !isBlock
+                      ? t("editPanel.flowSettings.blockUnavailable")
+                      : undefined
+                  }
                 >
                   <IconFlowBlock />
                 </FlowItem>
@@ -588,7 +595,7 @@ export function AutoLayoutMatrix({
                   onWrapChange(value.wrap === "wrap" ? "nowrap" : "wrap")
                 }
               >
-                <IconArrowForwardUp />
+                <IconArrowBack />
               </SectionIconToggle>
             </div>
             <div className="col-start-2 min-w-0">
@@ -884,20 +891,33 @@ function CompactAlignmentMatrix({
 function FlowItem({
   value,
   label,
+  unavailableReason,
   children,
 }: {
   value: string;
   label: string;
+  unavailableReason?: string | undefined;
   children: ReactNode;
 }) {
   return (
     <Tooltip>
       <TooltipTrigger
-        render={<SegmentedControlItem value={value} aria-label={label} />}
+        render={
+          <SegmentedControlItem
+            value={value}
+            aria-label={label}
+            {...(unavailableReason !== undefined
+              ? {
+                  "aria-disabled": true,
+                  className: "text-fg-disabled cursor-not-allowed",
+                }
+              : {})}
+          />
+        }
       >
         {children}
       </TooltipTrigger>
-      <TooltipPopup>{label}</TooltipPopup>
+      <TooltipPopup>{unavailableReason ?? label}</TooltipPopup>
     </Tooltip>
   );
 }

@@ -186,6 +186,52 @@ svg[data-design-icon] {
   padding: var(--space-2) var(--space-2) 0;
 }
 
+/* The pill floats over the home backdrop, so it is frosted glass: translucent, blurred, and edged by a hairline. */
+[data-connect-to-your-agent-pill="hero"] > button {
+  background: color-mix(in srgb, var(--surface-raised) 52%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--fg-default) 12%, transparent),
+    0 1px 2px color-mix(in srgb, black 6%, transparent),
+    0 6px 20px -8px color-mix(in srgb, black 22%, transparent);
+}
+[data-connect-to-your-agent-pill="hero"] > button:hover {
+  background: color-mix(in srgb, var(--surface-raised) 72%, transparent);
+}
+
+/* The Connect AI strip sits behind the composer, so it is recessed and its title is secondary. */
+html[data-app-theme="design"]
+  .agent-builder-setup-card--attached
+  .agent-builder-setup-card__panel {
+  background: color-mix(in srgb, var(--surface-raised) 45%, var(--surface-nav));
+}
+html[data-app-theme="design"] .agent-builder-setup-card--attached h3 {
+  color: var(--fg-muted);
+}
+html[data-app-theme="design"]
+  .agent-builder-setup-card--attached
+  .agent-builder-setup-card__panel {
+  padding-block-start: var(--space-1);
+  padding-block-end: calc(var(--space-1) + 1.875rem);
+}
+html[data-app-theme="design"]
+  .agent-builder-setup-card--attached
+  .agent-builder-setup-content
+  > div:first-child {
+  align-items: baseline;
+}
+html[data-app-theme="design"]
+  .agent-builder-setup-card--attached
+  .agent-builder-setup-card__copy {
+  min-block-size: 0;
+}
+html[data-app-theme="design"]
+  .agent-builder-setup-card--attached
+  [data-agent-builder-setup-slot="actions"] {
+  align-items: baseline;
+}
+
 /* Home hero: the greeting takes the display role from the desktop width up. */
 .agent-prompt-home-hero > h2 {
   @apply type-headline;
@@ -346,4 +392,61 @@ html[data-design-quick-actions] div:has(+ .design-command-menu) {
 
 [data-app-theme="design"] :is(.agent-layout-shell, .agent-sidebar-shell) {
   --agent-native-raised-radius: 0px;
+}
+
+/* Icons read the gray ramp and text reads the foreground tokens, so one emphasis is one color. */
+html:root[data-app-theme="design"]:not([data-palette], [data-palette] *) {
+  --gray-11: var(--fg-muted);
+  --gray-12: var(--fg-default);
+}
+
+/* A field's outline is drawn at half a pixel in a color that holds 3:1 against its surface, so it reads light on a 2x screen. */
+html[data-app-theme="design"] {
+  --design-field-outline: color-mix(
+    in oklab,
+    var(--fg-default) 45%,
+    var(--surface-nav)
+  );
+  --input-outline-width: 0.5px;
+  --input-outline-color: var(--design-field-outline);
+  --select-outline-width: 0.5px;
+  --select-outline-color: var(--design-field-outline);
+  --text-area-outline-width: 0.5px;
+  --text-area-outline-color: var(--design-field-outline);
+  --design-button-outline: color-mix(
+    in oklab,
+    var(--fg-default) 50%,
+    var(--surface-raised)
+  );
+}
+
+/* A gray outline button is a control's boundary, so it holds 3:1 like a field. */
+/* guard:allow-part-class sets only the part's own outline inputs, and only on gray outline buttons so accent-colored ones keep their tint */
+.button[data-variant="outline"][data-color="gray"] {
+  --button-outline-width: 0.5px;
+  --button-outline-color: var(--design-button-outline);
+}
+
+/* Dark fields and segment tracks share one lifted fill; the selected segment drops back to the panel tone. */
+:where(.dark)[data-app-theme="design"],
+:where(.dark) [data-app-theme="design"] {
+  --input-background: var(--gray-3);
+  --select-background: var(--gray-3);
+  --text-area-background: var(--gray-3);
+  --design-field-outline: color-mix(
+    in oklab,
+    var(--fg-default) 26%,
+    var(--surface-nav)
+  );
+  --segmented-control-selected-fill: var(--surface-nav);
+  --design-button-outline: color-mix(
+    in oklab,
+    var(--fg-default) 34%,
+    var(--surface-raised)
+  );
+  --progress-indicator-color: color-mix(
+    in oklab,
+    var(--fg-brand) 55%,
+    var(--accent-solid)
+  );
 }

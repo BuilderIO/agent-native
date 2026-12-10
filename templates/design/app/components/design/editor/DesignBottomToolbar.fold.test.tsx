@@ -381,7 +381,8 @@ describe("DesignBottomToolbar folding in Design", () => {
 });
 
 describe("DesignBottomToolbar sections in Design", () => {
-  it("keeps Comment beside Text and sets Quick actions apart with its own separator", async () => {
+  // oracle-change: Quick actions joins the tool cluster after Comment, so the zoom area on the right stands alone
+  it("keeps Comment beside Text and Quick actions at the end of the tool cluster", async () => {
     await mount({ withCommands: true });
 
     const order = Array.from(
@@ -401,7 +402,6 @@ describe("DesignBottomToolbar sections in Design", () => {
       "text",
       "pen",
       "comment",
-      "|",
       "commands",
       "|",
     ]);

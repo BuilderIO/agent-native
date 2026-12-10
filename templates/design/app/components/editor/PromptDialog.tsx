@@ -148,6 +148,7 @@ interface PromptPopoverProps {
   submissionIdentity?: string;
   contextItems?: AgentChatContextItem[];
   contextMenuItems?: ComposerContextMenuItem[];
+  includeDefaultMentionSearch?: boolean;
   onRemoveContextItem?: (key: string) => void;
   onRetryContextItem?: (key: string) => void;
   onPasteContext?: (clipboard: DataTransfer) => boolean;
@@ -236,6 +237,7 @@ export default function PromptPopover({
   submissionIdentity,
   contextItems,
   contextMenuItems,
+  includeDefaultMentionSearch,
   onRemoveContextItem,
   onRetryContextItem,
   onPasteContext,
@@ -693,6 +695,9 @@ export default function PromptPopover({
       }
       initialTextOverridesSavedDraft={initialTextOverridesSavedDraft}
       contextMenuItems={contextMenuItems ?? []}
+      {...(includeDefaultMentionSearch === undefined
+        ? {}
+        : { includeDefaultMentionSearch })}
       // Inside the composer so an attached setup card above meets the box directly.
       toolbarSlot={inline ? creationModeToggle : undefined}
     />

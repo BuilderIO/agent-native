@@ -3829,7 +3829,7 @@ const messages: ToolkitAgentChatTranslation = {
   "googleServices.reconnect": "重新連線",
   "googleServices.retry": "重試",
   "googleServices.loadFailed": "無法檢查 Google 存取權。",
-  "connectAgent.pillLabel": "連線到你的代理程式",
+  "connectAgent.pillLabel": "連線你的所有代理程式",
   "connectAgent.copiedLabel": "已複製提示詞",
   "connectAgent.copyFailed": "無法複製提示詞",
   "connectAgent.menuItem": "連線到你的代理程式",

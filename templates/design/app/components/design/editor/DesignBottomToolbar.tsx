@@ -701,7 +701,6 @@ export function DesignBottomToolbar({
           commandsItem,
         ]
   ).filter((item): item is FoldableItem => item !== null);
-  const firstAiItemId = "commands";
   const canCompact = interact && Boolean(interactControls);
   const hasToolControls = interact
     ? Boolean(interactControls) || foldableItems.length > 0
@@ -730,13 +729,8 @@ export function DesignBottomToolbar({
       shownCount > 0
         ? separator
         : null}
-      {foldableItems.slice(0, shownCount).map((item, index) => (
-        <Fragment key={item.id}>
-          {!interact && index > 0 && item.id === firstAiItemId
-            ? separator
-            : null}
-          {item.node}
-        </Fragment>
+      {foldableItems.slice(0, shownCount).map((item) => (
+        <Fragment key={item.id}>{item.node}</Fragment>
       ))}
       {foldedEntries.length > 0 ? (
         <DesignToolbarOverflowMenu
@@ -792,9 +786,12 @@ export function DesignBottomToolbar({
     </SegmentedControl>
   ) : null;
   const zoom = zoomControl ? (
-    <div data-design-toolbar-zoom className="ms-1 flex shrink-0 items-center">
-      {zoomControl}
-    </div>
+    <>
+      {hasToolControls ? separator : null}
+      <div data-design-toolbar-zoom className="flex shrink-0 items-center">
+        {zoomControl}
+      </div>
+    </>
   ) : null;
   if (!hasToolControls && !showModeTabs && !zoomControl) return null;
   return (

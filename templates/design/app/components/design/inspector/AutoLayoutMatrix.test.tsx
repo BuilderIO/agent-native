@@ -276,4 +276,35 @@ describe("AutoLayoutMatrix", () => {
     expect(markup).toContain("col-span-2");
     expect(markup).toContain("alignment-picker");
   });
+  it("soft-disables Block when no child flows, unless Block is already the mode", () => {
+    const render = (patch: Partial<AutoLayoutMatrixValue>) =>
+      renderToStaticMarkup(
+        createElement(AutoLayoutMatrix, {
+          value: { ...value, ...patch },
+          onFlowChange: noop,
+          onDirectionChange: noop,
+          onWrapChange: noop,
+          onAlignmentChange: noop,
+          onGapChange: noop,
+          onPaddingChange: noop,
+          onPaddingLinkedChange: noop,
+        }),
+      );
+    const blockItem = (markup: string) =>
+      markup.match(/<button[^>]*aria-label="[^"]*[Bb]lock[^"]*"[^>]*>/)?.[0] ??
+      "";
+
+    expect(
+      blockItem(render({ display: "freeform", blockAvailable: false })),
+    ).toContain('aria-disabled="true"');
+    expect(
+      blockItem(render({ display: "freeform", blockAvailable: true })),
+    ).not.toContain('aria-disabled="true"');
+    expect(blockItem(render({ display: "freeform" }))).not.toContain(
+      'aria-disabled="true"',
+    );
+    expect(
+      blockItem(render({ display: "block", blockAvailable: false })),
+    ).not.toContain('aria-disabled="true"');
+  });
 });

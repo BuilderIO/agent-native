@@ -148,7 +148,8 @@
   .input[data-variant="surface"] {
     background-color: var(--input-background, var(--fill-field));
     box-shadow:
-      inset 0 0 0 1px var(--line-strong),
+      inset 0 0 0 var(--input-outline-width, 1px)
+        var(--input-outline-color, var(--line-strong)),
       0 1px 1px var(--shadow-tint-a1);
     color: var(--fg-default);
   }

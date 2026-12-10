@@ -151,7 +151,7 @@ export function renderZoomMenu({
               render={
                 controlId === "toolbar" ? (
                   <ToolbarButton
-                    render={<Button variant="soft" color="gray" highContrast />}
+                    render={<Button variant="ghost" color="gray" />}
                   />
                 ) : (
                   <Button variant="ghost" size="sm" color="gray" />

@@ -118,7 +118,8 @@ describe("ConnectToYourAgent", () => {
 
     const button = container.querySelector("button");
     expect(button).not.toBeNull();
-    expect(button?.textContent).toContain("Connect to your agent");
+    // oracle-change: the pill now reads "Connect all your agents"; the menu item keeps its own label
+    expect(button?.textContent).toContain("Connect all your agents");
     expect(button?.getAttribute("data-copy-status")).toBe("idle");
 
     await act(async () => {

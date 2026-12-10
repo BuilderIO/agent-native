@@ -50,7 +50,6 @@ export function InlinePaintField({
   /** The edit is over, committed or not: the field lost focus. */
   onEnd?: () => void;
   parse: (draft: string) => string | null;
-  /** The text the field shows for a committed value, until the new value arrives. */
   display?: (committed: string) => string;
   onCommit: (value: string) => void;
 }) {

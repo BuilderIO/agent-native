@@ -31,6 +31,7 @@ import { BuilderSetupCard } from "@agent-native/toolkit/app/chat/chat/run-recove
 import {
   PromptComposer,
   snapshotComposerContextItems,
+  type ComposerContextMenuItem,
   type PromptComposerSubmitOptions,
   type TiptapComposerHandle,
 } from "@agent-native/toolkit/app/chat/composer/index";
@@ -73,6 +74,7 @@ import {
   IconChevronLeft,
   IconChevronRight,
   IconTrash,
+  IconUpload,
   IconX,
 } from "@tabler/icons-react";
 import { useMutationState, useQueryClient } from "@tanstack/react-query";
@@ -96,6 +98,7 @@ import {
 import { trace } from "@/components/design/design-trace";
 import { useDetectedFigmaComposerLink } from "@/components/editor/FigmaLinkComposerBubble";
 import { HomeFigmaLinkBubble } from "@/components/editor/HomeFigmaLinkBubble";
+import { useHomeImport } from "@/components/editor/HomeImportButton";
 import { useHomePromptContext } from "@/components/editor/HomePromptContext";
 import PromptPopover from "@/components/editor/PromptDialog";
 import type {
@@ -745,6 +748,26 @@ export default function Index() {
     onTemplateChange: handleTemplateChange,
   });
   const { briefsFor: homeBriefsFor } = homeContext;
+  const homeImport = useHomeImport();
+  const startMenuItems: ComposerContextMenuItem[] = agentEngineConfigured
+    ? [
+        {
+          id: "import-file",
+          order: 1,
+          section: "commands",
+          icon: <IconUpload aria-hidden="true" />,
+          label: t("designEditor.fileMenu.import"),
+          onSelect: homeImport.pickFile,
+        },
+      ]
+    : [];
+  const handleNewFile = () => {
+    void handleSkipToEditor().catch((error: unknown) => {
+      trace("persist", "skip-to-editor-failed", {
+        message: error instanceof Error ? error.message : String(error),
+      });
+    });
+  };
   // Submitting navigates away, and unmounting discards every Figma
   // attachment the context still holds; accepting hands the sent ones over.
   const acceptHomeContext = useRef(homeContext.submissionAccepted);
@@ -1325,6 +1348,7 @@ export default function Index() {
   return (
     <>
       {homeContext.dialogs}
+      {homeImport.input}
       <HomeHero>
         <PromptHome
           title={
@@ -1402,7 +1426,8 @@ export default function Index() {
                 onPasteContext={homeContext.onPasteContext}
                 submissionIdentity={homeContext.identity}
                 contextItems={homeContext.contextItems}
-                contextMenuItems={homeContext.menuItems}
+                contextMenuItems={[...startMenuItems, ...homeContext.menuItems]}
+                includeDefaultMentionSearch={false}
                 onRemoveContextItem={homeContext.remove}
                 onRetryContextItem={homeContext.retry}
                 templateOptions={templateOptions}
@@ -1413,62 +1438,7 @@ export default function Index() {
               />
             </div>
           }
-          quickActions={
-            <div
-              data-home-prompt-actions
-              className="flex w-full min-w-0 items-center justify-between gap-1"
-            >
-              <AgentSuggestionBar
-                announceUpdates
-                layout="single-line"
-                homeTracking={{
-                  appId: "design",
-                  role: homeSuggestionRole,
-                  seed: homeSuggestionSeed,
-                }}
-                onHomeSuggestionClick={trackDesignHomeSuggestionClick}
-                suggestions={homeSuggestions.map((suggestion) => ({
-                  ...suggestion,
-                  disabled: newDesignHandoffPending,
-                }))}
-                ariaLabel={t("home.suggestedPrompts")}
-                className="min-w-0 flex-1 px-0 py-0"
-                onSelect={(suggestion) => {
-                  if (!composerRef.current) return;
-                  homeSuggestionPromptSourceRef.current = true;
-                  const prompt = agentSuggestionPrompt(suggestion);
-                  homeSuggestionPromptTextRef.current = prompt;
-                  setHomePromptInitialText(prompt);
-                  setHomePromptInitialTextKey(Date.now());
-                  composerRef.current.setText(prompt);
-                  composerRef.current.focus();
-                }}
-              />
-              {!selectedTemplate ? (
-                <Button
-                  type="button"
-                  variant="outline"
-                  color="gray"
-                  size="sm"
-                  disabled={newDesignHandoffPending}
-                  className="shrink-0"
-                  data-testid="design-home-skip-prompt"
-                  onClick={() => {
-                    void handleSkipToEditor().catch((error: unknown) => {
-                      trace("persist", "skip-to-editor-failed", {
-                        message:
-                          error instanceof Error
-                            ? error.message
-                            : String(error),
-                      });
-                    });
-                  }}
-                >
-                  {t("promptDialog.goToCanvas")}
-                </Button>
-              ) : null}
-            </div>
-          }
+          connectPillAbove
         >
           {accessibleDesignsSummary.isError &&
           !(homeSection === "recent" && isError) ? (
@@ -1497,14 +1467,26 @@ export default function Index() {
                 recent: t("home.recent"),
               }}
               browseAll={
-                <ButtonLink
-                  variant="ghost"
-                  size="sm"
-                  render={<Link to="/templates" />}
-                >
-                  {t("home.browseAllTemplates")}
-                  <IconArrowRight />
-                </ButtonLink>
+                <>
+                  <ButtonLink
+                    variant="ghost"
+                    size="sm"
+                    render={<Link to="/templates" />}
+                  >
+                    {t("home.browseAllTemplates")}
+                    <IconArrowRight />
+                  </ButtonLink>
+                  {newDesignHandoffPending ? null : (
+                    <Button
+                      type="button"
+                      variant="solid"
+                      size="md"
+                      onClick={handleNewFile}
+                    >
+                      {t("home.newFile")}
+                    </Button>
+                  )}
+                </>
               }
               recentActions={
                 <DesignLibraryControls
@@ -1512,6 +1494,9 @@ export default function Index() {
                   onFilterChange={handleDesignFilterChange}
                   prefs={libraryPrefs}
                   onPrefsChange={updateLibraryPrefs}
+                  onNewFile={
+                    newDesignHandoffPending ? undefined : handleNewFile
+                  }
                 />
               }
               templates={
