@@ -156,7 +156,7 @@ import {
   subscribeToDesignHomeLibraryTab,
   writeHomeLibraryHasRecents,
 } from "../home-library-state";
-import { useAnStudioEnabled } from "../lib/an-studio";
+import { useAnStudioFlag } from "../lib/an-studio";
 
 type ProjectType = "prototype" | "other";
 interface Design {
@@ -251,7 +251,8 @@ export default function Index() {
   const composerRef = useRef<TiptapComposerHandle>(null);
   const focusComposer = useCallback(() => composerRef.current?.focus(), []);
   const submissionErrorRef = useRef(false);
-  const anStudioEnabled = useAnStudioEnabled();
+  const anStudioFlag = useAnStudioFlag();
+  const anStudioEnabled = anStudioFlag.value;
   const fullAppBuildingEnabled =
     useLab(FULL_APP_BUILDING_LAB) || anStudioEnabled;
   const [newDesignHandoffPending, setNewDesignHandoffPending] = useState(false);
@@ -968,6 +969,8 @@ export default function Index() {
       options: PromptComposerSubmitOptions,
       pendingOptions?: { skipQuestions?: boolean; fromSkip?: boolean },
     ) => {
+      if (anStudioFlag.status !== "ready")
+        throw new Error(t("home.anStudioFlagUnavailable"));
       const promptSource = homeSuggestionPromptSourceRef.current
         ? "home_suggestion"
         : "composer";
@@ -1183,6 +1186,7 @@ export default function Index() {
     [
       createDesign,
       createFromTemplateMutation,
+      anStudioFlag.status,
       createFusionAppMutation,
       fullAppBuildingEnabled,
       handleGenerateDesignTitle,
@@ -1394,6 +1398,7 @@ export default function Index() {
                     ? t("templatesPage.useTemplate")
                     : t("promptDialog.goToCanvas")
                 }
+                submissionDisabled={anStudioFlag.status === "loading"}
                 onSubmit={handleSubmitPrompt}
                 onSubmitError={() => {
                   submissionErrorRef.current = true;

@@ -2965,6 +2965,8 @@ export default {
     openingDesign: "جارٍ فتح التصميم...",
     skipToEditor: "الانتقال إلى المحرر",
     failedToCreateDesign: "تعذر إنشاء التصميم",
+    anStudioFlagUnavailable:
+      "تعذر تحميل إعدادات التصميم. حاول مرة أخرى بعد قليل.",
     describeBuild: "صف ما تريد إنشاءه...",
     selected: "تم تحديد {{count}}",
     clearVisibleSelection: "مسح التحديد المرئي",

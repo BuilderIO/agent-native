@@ -2922,6 +2922,8 @@ export default {
     openingDesign: "डिज़ाइन खोला जा रहा है...",
     skipToEditor: "एडिटर पर जाएँ",
     failedToCreateDesign: "डिज़ाइन नहीं बनाया जा सका",
+    anStudioFlagUnavailable:
+      "डिज़ाइन सेटिंग्स लोड नहीं हो सकीं। थोड़ी देर बाद फिर से कोशिश करें।",
     describeBuild: "बताएँ कि आप क्या बनाना चाहते हैं...",
     selected: "{{count}} चयनित",
     clearVisibleSelection: "स्पष्ट दृश्यमान चयन",
