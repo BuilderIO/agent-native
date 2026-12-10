@@ -12,12 +12,12 @@ consolidate, and remove outdated entries rather than appending forever.
 
 - **Active workspace** (example): a workspace with >= 3 distinct users firing
   `app_opened` in a rolling 28-day window. Confirmed with the data team on
-  2026-01-15; use `dbt_analytics.active_workspaces_28d`, not a hand-rolled
+  2026-01-15; use `example_mart.active_workspaces_28d`, not a hand-rolled
   count over raw events.
 
 ## Schema Discoveries
 
-- The deals table (`dbt_mart.dim_deals` in this example) stores the deal stage
+- The deals table (`example_mart.dim_deals` in this example) stores the deal stage
   as `stage_name`, not `deal_stage` as the spec doc says, and `amount` is a
   STRING — `CAST(amount AS FLOAT64)` before arithmetic. Verified via
   `search-bigquery-schema` on 2026-01-20.
