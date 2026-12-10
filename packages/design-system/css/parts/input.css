@@ -126,6 +126,14 @@
     height: var(--control-height-1);
   }
 
+  /* A ghost button in a slot is an icon inside the field, so it never draws a
+     tile on hover, press or while its popup is open. */
+  .input
+    .input-slot
+    .icon-button[data-variant="ghost"]:is(:hover, :active, [data-popup-open]) {
+    background-color: transparent;
+  }
+
   .input-slot svg {
     flex-shrink: 0;
     width: var(--_icon);

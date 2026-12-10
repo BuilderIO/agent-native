@@ -10,8 +10,8 @@ import {
   PopoverTrigger,
 } from "@agent-native/toolkit/ui/base-ui/popover";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { Cross2Icon } from "@radix-ui/react-icons";
 import type { PendingChange } from "@shared/pending-changes";
-import { IconX } from "@tabler/icons-react";
 
 import { useReportAnStudioLimit } from "@/lib/an-studio-limit";
 import type { PendingChangesState } from "@/pages/design-editor/use-pending-changes";
@@ -143,7 +143,7 @@ export function BuildMenu({
                 aria-label={t("designEditor.build.dismiss")}
                 onClick={() => dismiss(change)}
               >
-                <IconX aria-hidden="true" />
+                <Cross2Icon aria-hidden="true" />
               </IconButton>
             </li>
           ))}

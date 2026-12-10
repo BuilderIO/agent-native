@@ -75,6 +75,7 @@ import {
   clearIntegrationAwaitingInput,
   setIntegrationAwaitingInput,
 } from "./awaiting-input-store.js";
+import { continuesFromSavedHistory } from "./integration-campaign-continuation.js";
 import {
   claimIntegrationCampaignDeliveryForTask,
   claimIntegrationCampaign,
@@ -97,6 +98,7 @@ import {
   stageTaskDeliveryPayload,
   type PendingTask,
 } from "./pending-tasks-store.js";
+import { buildIntegrationReachPrompt } from "./reach-prompt.js";
 import {
   integrationRequestContext,
   resolveIntegrationRequestScope,
@@ -635,7 +637,14 @@ async function processIncomingMessage(
   });
   const orgId = requestScope.orgId;
   const requestContext = integrationRequestContext(requestScope);
-  let effectiveSystemPrompt = systemPrompt + buildRuntimeContextPrompt();
+  let effectiveSystemPrompt =
+    systemPrompt +
+    buildRuntimeContextPrompt() +
+    buildIntegrationReachPrompt({
+      principalType: opts.principalType ?? "user",
+      platform: incoming.platform,
+      conversationType: incoming.conversationType,
+    });
   const deliveryOptions = {
     placeholderRef: opts.placeholderRef,
     ...(opts.taskId
@@ -1114,7 +1123,14 @@ async function processIncomingMessage(
       : providerContext + incoming.text;
 
   const messages: EngineMessage[] = [...existingMessages];
-  if (campaign && campaign.row.chunkCount > 1) {
+  if (
+    campaign &&
+    continuesFromSavedHistory({
+      chunkCount: campaign.row.chunkCount,
+      threadData: thread?.threadData,
+      userMessageId: buildDeliveryHistoryMessageIds(incoming).userMessageId,
+    })
+  ) {
     await appendDurableContinuationContext(
       messages,
       checkpointContinuationReason(campaign.row.checkpoint),

@@ -9,8 +9,8 @@ import {
   ItemTitle,
 } from "@agent-native/toolkit/ui/base-ui/item";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { ChevronDownIcon, ChevronUpIcon } from "@radix-ui/react-icons";
 import { isBoardFile } from "@shared/board-file";
-import { IconChevronDown, IconChevronUp } from "@tabler/icons-react";
 import { useState } from "react";
 
 import { type PromptTemplateOption } from "@/components/editor/design-start-pickers";
@@ -108,7 +108,7 @@ export function FirstRunStart({
           aria-expanded={expanded}
         >
           {t("templatesPage.title")}
-          {expanded ? <IconChevronUp /> : <IconChevronDown />}
+          {expanded ? <ChevronUpIcon /> : <ChevronDownIcon />}
         </Button>
       ) : null}
     </div>

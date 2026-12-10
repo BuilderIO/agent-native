@@ -8,6 +8,8 @@ export interface FileResult {
 export interface SkillResult {
   name: string;
   description?: string;
+  /** The skill's `argument-hint`, such as `[issue-number]`. */
+  argumentHint?: string;
   path: string;
   source: "codebase" | "resource";
 }

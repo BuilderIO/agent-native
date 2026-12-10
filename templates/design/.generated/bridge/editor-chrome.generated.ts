@@ -2894,6 +2894,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       var runtimeNodeId = hooks.nodeIdFor(sourceNode);
       cloneNode.setAttribute("data-agent-native-node-id", runtimeNodeId);
       cloneNode.removeAttribute("data-agent-native-runtime-locked");
+      cloneNode.removeAttribute("data-an-patch");
       if (sourceNode instanceof HTMLInputElement && cloneNode instanceof HTMLInputElement) {
         if (sourceNode.type === "file") {
           if (sourceNode.files?.length) {
@@ -6230,6 +6231,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       "outlineStyle",
       "outlineWidth",
       "overflow",
+      "overflowWrap",
       "overflowX",
       "overflowY",
       "padding",
@@ -6880,7 +6882,8 @@ export const editorChromeBridgeScript: string = `"use strict";
       textTransform: true,
       textWrap: true,
       whiteSpace: true,
-      wordBreak: true
+      wordBreak: true,
+      overflowWrap: true
     };
     function portableBorderSidePaints(cs, side) {
       var style = cs.getPropertyValue("border-" + side + "-style");
@@ -7495,6 +7498,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         textDecorationLine: cs.textDecorationLine,
         textWrap: cs.getPropertyValue("text-wrap"),
         wordBreak: cs.wordBreak,
+        overflowWrap: cs.overflowWrap,
         display: cs.display,
         overflow: cs.overflow,
         flexDirection: cs.flexDirection,

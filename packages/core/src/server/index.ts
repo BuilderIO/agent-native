@@ -961,6 +961,7 @@ export {
 export {
   AnStudioAccountError,
   getAnStudioKey,
+  linkAnStudioKey,
   removeAnStudioMember,
   type AnStudioOwner,
 } from "./an-studio-account.js";

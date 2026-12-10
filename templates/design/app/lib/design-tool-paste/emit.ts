@@ -24,7 +24,7 @@ gridAutoFlow gridAutoColumns gridAutoRows padding paddingTop paddingRight
 paddingBottom paddingLeft paddingInline paddingBlock margin marginTop
 marginRight marginBottom marginLeft marginInline marginBlock color
 backgroundColor fontSize fontStyle fontWeight lineHeight letterSpacing
-textAlign textDecoration textTransform textOverflow whiteSpace wordBreak
+textAlign textDecoration textTransform textOverflow whiteSpace wordBreak overflowWrap
 textIndent border borderTop borderRight borderBottom borderLeft borderRadius
 borderTopLeftRadius borderTopRightRadius borderBottomRightRadius
 borderBottomLeftRadius boxShadow opacity filter backdropFilter mixBlendMode

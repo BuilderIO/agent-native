@@ -3,7 +3,7 @@ import {
   checkboxProps,
 } from "@agent-native/design-system";
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
-import { IconCheck, IconMinus } from "@tabler/icons-react";
+import { CheckIcon, MinusIcon } from "@radix-ui/react-icons";
 import * as React from "react";
 
 import { checkboxGroupItemProps } from "./checkbox-group.js";
@@ -50,7 +50,7 @@ const Checkbox = React.forwardRef<HTMLElement, CheckboxProps>((props, ref) => {
         <CheckboxIndicator
           render={(indicatorProps, state) => (
             <span {...indicatorProps}>
-              {state.indeterminate ? <IconMinus /> : <IconCheck />}
+              {state.indeterminate ? <MinusIcon /> : <CheckIcon />}
             </span>
           )}
         />

@@ -1,7 +1,7 @@
 import { sendToAgentChat } from "@agent-native/core/client/agent-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
-import { IconCopy, IconRefresh } from "@tabler/icons-react";
+import { CopyIcon, ReloadIcon } from "@radix-ui/react-icons";
 import { useEffect, useState } from "react";
 
 import { loadDesignReferenceCopy } from "@/lib/design-reference-copy";
@@ -115,7 +115,7 @@ export function ExternalReferenceFallback({
                     .finally(() => setPending(false));
                 }}
               >
-                <IconCopy className="size-3.5" />
+                <CopyIcon className="size-3.5" />
                 {t(
                   pending
                     ? "designEditor.referenceCopy.loading"
@@ -145,7 +145,7 @@ export function ExternalReferenceFallback({
               onClick={() => setHtml(null)}
               color="gray"
             >
-              <IconRefresh className="size-3.5" />
+              <ReloadIcon className="size-3.5" />
               {t("designEditor.referenceCopy.original")}
             </Button>
           )}

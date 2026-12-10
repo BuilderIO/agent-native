@@ -22,12 +22,12 @@ import {
 import { Spinner } from "@agent-native/toolkit/ui/base-ui/spinner";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
 import {
-  IconAlertTriangle,
-  IconBrandFigma,
-  IconCheck,
-  IconDots,
-  IconExternalLink,
-} from "@tabler/icons-react";
+  CheckIcon,
+  DotsHorizontalIcon,
+  ExclamationTriangleIcon,
+  ExternalLinkIcon,
+  FigmaLogoIcon,
+} from "@radix-ui/react-icons";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { sendToDesignAgentChat } from "@/lib/agent-chat";
@@ -254,7 +254,7 @@ export function FigmaLinkComposerBubble({
   return (
     <Card className="mx-3 mb-1.5 flex flex-col gap-2">
       <div className="flex min-w-0 items-center gap-2">
-        <IconBrandFigma aria-hidden />
+        <FigmaLogoIcon aria-hidden />
         <Text
           weight="medium"
           truncate
@@ -265,7 +265,7 @@ export function FigmaLinkComposerBubble({
         </Text>
         {connection?.connected ? (
           <Badge color="success">
-            <IconCheck aria-hidden />
+            <CheckIcon aria-hidden />
             {t("chat.figmaLink.connected")}
           </Badge>
         ) : null}
@@ -298,7 +298,7 @@ export function FigmaLinkComposerBubble({
                 />
               }
             >
-              <IconDots />
+              <DotsHorizontalIcon />
             </MenuTrigger>
             <MenuPopup size="sm" align="end">
               <MenuItem onClick={() => handleAgentAction("inspect")}>
@@ -358,7 +358,7 @@ export function FigmaLinkComposerBubble({
               color="gray"
             >
               {t("chat.figmaLink.getToken")}
-              <IconExternalLink />
+              <ExternalLinkIcon />
             </ButtonLink>
           </div>
         </form>
@@ -367,7 +367,7 @@ export function FigmaLinkComposerBubble({
       {error ? (
         <Callout role="alert" variant="surface" color="danger">
           <CalloutIcon>
-            <IconAlertTriangle />
+            <ExclamationTriangleIcon />
           </CalloutIcon>
           <CalloutText>{error}</CalloutText>
           {!checking && !connection ? (

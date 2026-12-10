@@ -13,8 +13,10 @@ import {
   isRemoteAgentPath,
   isSkillPath,
   parseFrontmatter,
-  serializeFrontmatter,
+  parseFrontmatterBoolean,
+  setFrontmatterField,
 } from "@agent-native/core/resources/metadata";
+import { Switch } from "@agent-native/toolkit/design-system";
 import { SharedRichEditor } from "@agent-native/toolkit/editor/SharedRichEditor";
 import { cn } from "@agent-native/toolkit/utils";
 import React, {
@@ -99,23 +101,20 @@ function FrontmatterBar({
 }) {
   const getField = (key: string) => getFrontmatterValue(frontmatter, key) ?? "";
 
-  const updateField = (key: string, value: string) => {
+  const updateField = (key: string, value: string | undefined) => {
     if (readOnly) return;
-    const exists = frontmatter.fields.some((f) => f.key === key);
-    const newFields = exists
-      ? frontmatter.fields.map((f) => (f.key === key ? { ...f, value } : f))
-      : [...frontmatter.fields, { key, value }];
-    const updated: ParsedFrontmatter = {
-      ...frontmatter,
-      raw: serializeFrontmatter(newFields),
-      fields: newFields,
-    };
-    onChange(updated);
+    onChange(setFrontmatterField(frontmatter, key, value));
   };
 
   const name = getField("name");
   const description = getField("description");
-  const isUserInvocable = getField("user-invocable") === "true";
+  const isUserInvocable =
+    parseFrontmatterBoolean(getField("user-invocable")) !== false;
+  const usesAutomatically =
+    parseFrontmatterBoolean(getField("disable-model-invocation")) !== true;
+  const setUsesAutomatically = (next: boolean) =>
+    updateField("disable-model-invocation", next ? undefined : "true");
+  const useAutomaticallyId = React.useId();
   const model = getField("model") || "inherit";
   const tools = getField("tools") || "inherit";
   const isCustomAgent = isCustomAgentPath(resourcePath);
@@ -143,7 +142,14 @@ function FrontmatterBar({
         color: "hsl(var(--muted-foreground))",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 6,
+          flexWrap: "wrap",
+        }}
+      >
         <input
           value={name}
           onChange={(e) => updateField("name", e.target.value)}
@@ -155,10 +161,15 @@ function FrontmatterBar({
             color: "hsl(var(--foreground))",
             fontSize: 13,
             flex: 1,
+            minWidth: 120,
           }}
         />
         {isSkill ? (
           <label
+            title={t("agentResources.slashMenuHint", {
+              name: name || "command",
+            })}
+            data-skill-slash-menu
             style={{
               display: "flex",
               alignItems: "center",
@@ -195,6 +206,35 @@ function FrontmatterBar({
             />
             /{name || "command"}
           </label>
+        ) : null}
+        {isSkill ? (
+          <span
+            title={t("agentResources.useAutomaticallyHint", {
+              name: name || "command",
+            })}
+            data-skill-use-automatically
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 4,
+              fontSize: 10,
+              fontWeight: 500,
+              whiteSpace: "nowrap",
+            }}
+          >
+            <Switch
+              id={useAutomaticallyId}
+              checked={usesAutomatically}
+              disabled={readOnly === true}
+              onChange={setUsesAutomatically}
+            />
+            <label
+              htmlFor={useAutomaticallyId}
+              style={{ cursor: readOnly ? "default" : "pointer" }}
+            >
+              {t("agentResources.useAutomatically")}
+            </label>
+          </span>
         ) : null}
         {isCustomAgent ? (
           <select

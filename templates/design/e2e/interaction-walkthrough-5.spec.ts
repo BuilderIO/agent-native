@@ -116,17 +116,11 @@ async function drawWithTool(
   box: { x: number; y: number; width: number; height: number },
 ) {
   await app.page.keyboard.press(tool.key);
-  // oracle-change: shapes have no toolbar button of their own; an armed Rectangle marks the Frame group's options chevron and Frame arms its main button.
+  // oracle-change: an armed shape takes over the Frame group's main button again.
   const toolbar = app.page.locator("[data-design-bottom-toolbar]");
-  if (tool.name === "Frame") {
-    await expect(
-      toolbar.getByRole("button", { name: "Frame", exact: true }),
-    ).toHaveAttribute("aria-pressed", "true");
-  } else {
-    await expect(
-      toolbar.getByRole("button", { name: "Frame options", exact: true }),
-    ).toHaveAttribute("data-pressed", "");
-  }
+  await expect(
+    toolbar.getByRole("button", { name: tool.name, exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await drag(
     app,
     await app.pagePoint(box.x, box.y),

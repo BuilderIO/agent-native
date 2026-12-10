@@ -13,14 +13,9 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
+import { Cross2Icon, ExternalLinkIcon, Link2Icon } from "@radix-ui/react-icons";
 import { maxPenCornerRadius } from "@shared/pen-path";
-import {
-  IconX,
-  IconLayoutSidebar,
-  IconDeviceFloppy,
-  IconExternalLink,
-  IconLink,
-} from "@tabler/icons-react";
+import { IconLayoutSidebar, IconDeviceFloppy } from "@tabler/icons-react";
 
 import { BuildMenu } from "@/components/design/BuildMenu";
 import { CodeViewButton } from "@/components/design/CodeViewDialog";
@@ -841,11 +836,11 @@ export function useDesignEditorView(editor: {
           aria-label={"Open local preview" /* i18n-ignore */}
           title={activeScreenPreviewUrl}
         >
-          <IconLink />
+          <Link2Icon />
           <span className="type-code min-w-0 flex-1 truncate">
             {activeScreenPreviewUrl}
           </span>
-          <IconExternalLink />
+          <ExternalLinkIcon />
         </ButtonLink>
         {(activeLocalhostRouteIsWritable ||
           activeLocalhostRouteIsCompiledSource) &&
@@ -1342,7 +1337,7 @@ export function useDesignEditorView(editor: {
                 getDesignHostChannel().send({ type: "design:close" });
               }}
             >
-              <IconX />
+              <Cross2Icon />
             </IconButton>
           </div>
           <iframe

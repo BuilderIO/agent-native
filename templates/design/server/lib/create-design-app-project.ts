@@ -1,7 +1,10 @@
 import { fail } from "@agent-native/core/action";
 import { resolveOrgIdForEmail } from "@agent-native/core/org";
 import { createFusionProject } from "@agent-native/core/server";
-import { getRequestUserEmail } from "@agent-native/core/server/request-context";
+import {
+  getRequestContext,
+  getRequestUserEmail,
+} from "@agent-native/core/server/request-context";
 
 import { resolveBuilderStatus } from "../../shared/builder-app.js";
 import {
@@ -11,7 +14,6 @@ import {
   type DesignFusionApp,
 } from "../../shared/full-app.js";
 import { releaseAnStudioApp, reserveAnStudioApp } from "./an-studio-limits.js";
-import { isAnStudioEnabled } from "./an-studio.js";
 import { runFusionAgent } from "./app-runs.js";
 import { mutateDesignData } from "./design-data-mutation.js";
 import {
@@ -35,10 +37,18 @@ export async function createDesignAppProject({
   title: string;
   prompt: string;
 }) {
-  const builderStatus = await withOwnerBuilderAccess(designId, () =>
-    resolveBuilderStatus(),
+  const access = await withOwnerBuilderAccess(
+    designId,
+    async (_caller, studioLinkPending) => ({
+      builderStatus: await resolveBuilderStatus(),
+      studio: Boolean(getRequestContext()?.anStudio),
+      studioLinkPending,
+    }),
   );
-  if (!builderStatus.connected && !(await isAnStudioEnabled(designId))) {
+  if (
+    access.studioLinkPending ||
+    (!access.builderStatus.connected && !access.studio)
+  ) {
     return {
       status: "not-configured" as const,
       designId,
@@ -56,7 +66,7 @@ export async function createDesignAppProject({
         ),
       },
       message:
-        "Builder is not connected. Direct the user to connect, then retry create-builder-app.",
+        "Builder is not connected. Call connect-builder to show the connect card, then retry create-builder-app once the user connects.",
     };
   }
 
@@ -73,10 +83,12 @@ export async function createDesignAppProject({
     `below.\n\n## User request\n\n${prompt}`;
 
   let draft: Awaited<ReturnType<typeof createFusionProject>>;
+  let studio: boolean;
   try {
-    draft = await withOwnerBuilderAccess(designId, () =>
-      createFusionProject({ name: title }),
-    );
+    ({ draft, studio } = await withOwnerBuilderAccess(designId, async () => ({
+      draft: await createFusionProject({ name: title }),
+      studio: Boolean(getRequestContext()?.anStudio),
+    })));
   } catch (error) {
     await releaseAnStudioApp(designId);
     fail(failureMessage(error), {
@@ -95,6 +107,7 @@ export async function createDesignAppProject({
     status: "building" as const,
     statusMessage: APP_STARTING_MESSAGE,
     pendingPrompt: preamble,
+    ...(studio ? { studio: true as const } : {}),
     createdAt: now,
     updatedAt: now,
   };
@@ -117,15 +130,19 @@ export async function createDesignAppProject({
     branchName: draft.branchName,
     message:
       `Started building "${title}" as a full app on branch ` +
-      `"${draft.branchName}". Call sync-builder-app to poll for the ` +
-      `preview URL once the container finishes booting.`,
+      `"${draft.branchName}". Once it boots, the canvas asks this chat to ` +
+      `send the build prompt; tell the user and end the turn instead of polling.`,
   };
 }
 
 export async function sendPendingFirstPrompt(
   designId: string,
   app: DesignFusionApp & { pendingPrompt: string },
-): Promise<string | null> {
+  send: Omit<
+    Parameters<typeof runFusionAgent>[1],
+    "projectId" | "branchName" | "prompt"
+  >,
+): Promise<Awaited<ReturnType<typeof runFusionAgent>> | null> {
   const prompt = app.pendingPrompt;
   const claim = { won: false };
   await mutateDesignData({
@@ -161,14 +178,13 @@ export async function sendPendingFirstPrompt(
   try {
     sent = await runFusionAgent(
       { designId, kind: "prompt" },
-      { projectId: app.projectId, branchName: app.branchName, prompt },
+      { ...send, projectId: app.projectId, branchName: app.branchName, prompt },
     );
   } catch (error) {
     await keepForRetry(failureMessage(error));
     throw error;
   }
-  if (!sent.error || sent.timedOut || sent.unconfirmed) return null;
-  const error = failureMessage(sent.error ?? "The first prompt was not sent");
-  await keepForRetry(error);
-  return error;
+  if (sent.error && !sent.timedOut && !sent.unconfirmed)
+    await keepForRetry(failureMessage(sent.error));
+  return sent;
 }

@@ -2,8 +2,8 @@ import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { linkSummaryResultSchema } from "@agent-native/core/shared";
 import { MenuItem, MenuLinkItem } from "@agent-native/toolkit/ui/base-ui/menu";
+import { ExternalLinkIcon } from "@radix-ui/react-icons";
 import type { DesignBrief } from "@shared/design-briefs";
-import { IconExternalLink } from "@tabler/icons-react";
 
 function useBriefPages(
   briefs: readonly DesignBrief[],
@@ -67,7 +67,7 @@ function BuiltFromItem({
       href={page.url}
       target="_blank"
       rel="noopener noreferrer"
-      trailing={<IconExternalLink aria-hidden />}
+      trailing={<ExternalLinkIcon aria-hidden />}
     >
       <span className="line-clamp-2 min-w-0 break-words">
         {t("designEditor.fileMenu.builtFrom", { title: page.title })}

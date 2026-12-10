@@ -200,10 +200,10 @@ async function pickScreenTool(app: App) {
     .filter({ hasText: "Page" })
     .first()
     .click();
-  // oracle-change: the Page tool now arms the Frame group's main button, so that button is the pressed one.
+  // oracle-change: the Frame group's main button takes the armed tool's name, so an armed Page tool shows as Page.
   await expect(
     app.page.locator(
-      '[data-design-bottom-toolbar] button[aria-label="Frame"][aria-pressed="true"]',
+      '[data-design-bottom-toolbar] button[aria-label="Page"][aria-pressed="true"]',
     ),
   ).toHaveCount(1);
 }

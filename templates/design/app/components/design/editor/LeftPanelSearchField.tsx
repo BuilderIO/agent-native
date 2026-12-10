@@ -1,6 +1,6 @@
 import { IconButton } from "@agent-native/toolkit/ui/base-ui/button";
 import { Input, InputSlot } from "@agent-native/toolkit/ui/base-ui/input";
-import { IconSearch, IconX } from "@tabler/icons-react";
+import { Cross2Icon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { forwardRef } from "react";
 
 // The search row under a left-panel header. Layers and Tokens both open it from
@@ -36,7 +36,7 @@ export const LeftPanelSearchField = forwardRef<
         aria-label={placeholder}
       >
         <InputSlot side="left">
-          <IconSearch aria-hidden="true" />
+          <MagnifyingGlassIcon aria-hidden="true" />
         </InputSlot>
         {clearLabel && hasValue ? (
           <InputSlot side="right">
@@ -52,7 +52,7 @@ export const LeftPanelSearchField = forwardRef<
               }}
               color="gray"
             >
-              <IconX />
+              <Cross2Icon />
             </IconButton>
           </InputSlot>
         ) : null}

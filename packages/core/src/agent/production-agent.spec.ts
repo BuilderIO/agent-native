@@ -347,6 +347,7 @@ vi.mock("./run-manager.js", async () => {
 vi.mock("./run-store.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./run-store.js")>()),
   insertRun: (...args: any[]) => mockInsertRun(...args),
+  publishPreparedBackgroundRun: vi.fn(async () => true),
 }));
 
 vi.mock("../server/self-dispatch.js", async (importOriginal) => ({
@@ -9582,6 +9583,8 @@ describe("createProductionAgentHandler", () => {
           userEmail: "alice@example.com",
           browserSessionId: "origin-session",
           requestOrigin: "http://127.0.0.1:8080",
+          timezone: "America/Los_Angeles",
+          locale: "de-DE",
           isLoopbackRequest: true,
           isDirectLoopbackRequest: true,
           run: {},
@@ -9608,6 +9611,8 @@ describe("createProductionAgentHandler", () => {
         JSON.parse(dispatchPayload)[AGENT_CHAT_REQUEST_CONTEXT_FIELD],
       ).toEqual({
         requestOrigin: "http://127.0.0.1:8080",
+        timezone: "America/Los_Angeles",
+        locale: "de-DE",
         isLoopbackRequest: false,
         isDirectLoopbackRequest: false,
       });
@@ -10081,7 +10086,7 @@ describe("createProductionAgentHandler", () => {
       );
       expect(queuedMessage).not.toHaveProperty("promotionClaim");
       const slotOptions = (mockTryClaimRunSlot.mock.calls[0] as any)[3];
-      expect(slotOptions.dispatchMode).toBe("background");
+      expect(slotOptions.dispatchMode).toBe("background-preparing");
       const dispatchPayload = JSON.parse(slotOptions.dispatchPayload);
       expect(dispatchPayload.queuedMessageId).toBe("queued-background-replay");
       expect(dispatchPayload).not.toHaveProperty("queuedMessageClaimId");
@@ -13054,6 +13059,48 @@ describe("createProductionAgentHandler", () => {
         turnId: expect.any(String),
       }),
     );
+  });
+
+  it("returns a nonretryable conflict when run preparation rejects a terminal message ID", async () => {
+    const messageId = "queued-terminal";
+    const onRunPrepared = vi.fn(async () => {
+      throw new chatThreadStore.QueuedSubmissionAdmissionError(
+        "queued_message_id_terminal",
+        messageId,
+      );
+    });
+    const engine = engineWithUncalledStream();
+    const handler = createProductionAgentHandler({
+      systemPrompt: "Test",
+      engine,
+      onRunPrepared,
+    });
+    const event = mockEvent(
+      new Request("http://app.example.com/_agent-native/agent-chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          message: "Run the queued prompt",
+          queuedMessageId: messageId,
+        }),
+      }),
+    );
+
+    const result = await runWithRequestContext(
+      { userEmail: "owner@example.com", run: {} },
+      () => handler(event),
+    );
+
+    expect(onRunPrepared).toHaveBeenCalledWith(
+      expect.objectContaining({ queuedMessageId: messageId }),
+    );
+    expect(result).toEqual({
+      error: "This message ID is no longer available for submission",
+      code: "queued_message_id_terminal",
+      retryable: false,
+    });
+    expect(event.res.status).toBe(409);
+    expect(engine.stream).not.toHaveBeenCalled();
   });
 
   it("replays the accepted run when onRunPrepared finds an existing submission receipt", async () => {

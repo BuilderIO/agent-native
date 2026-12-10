@@ -21,22 +21,23 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { CubeIcon, TransformIcon } from "@radix-ui/react-icons";
+import {
+  ChevronDownIcon,
+  Crosshair1Icon,
+  CubeIcon,
+  EyeClosedIcon,
+  EyeOpenIcon,
+  MinusIcon,
+  OpacityIcon,
+  PlusIcon,
+  SquareIcon,
+  SunIcon,
+  TransformIcon,
+  TransparencyGridIcon,
+} from "@radix-ui/react-icons";
 import type { Transform3DParts } from "@shared/canvas-math";
 import { parseCssColor, withCssColorOpacity } from "@shared/color-utils";
-import {
-  IconBackground,
-  IconBlur,
-  IconChevronDown,
-  IconCrosshair,
-  IconDroplet,
-  IconEye,
-  IconEyeOff,
-  IconMinus,
-  IconPlus,
-  IconSquare,
-  IconSun,
-} from "@tabler/icons-react";
+import { IconBlur } from "@tabler/icons-react";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 import type { RenderNestedColorPicker } from "../inspector/color-picker-nested";
@@ -361,13 +362,13 @@ export function EffectPopoverRow({
           }
           onClick={onToggleVisibility}
         >
-          {visible ? <IconEye /> : <IconEyeOff />}
+          {visible ? <EyeOpenIcon /> : <EyeClosedIcon />}
         </SectionIconButton>
         <SectionIconButton
           label={t("editPanel.labels.removeLayer")}
           onClick={onRemove}
         >
-          <IconMinus />
+          <MinusIcon />
         </SectionIconButton>
         {trailer ? (
           <div className="absolute inset-y-0 end-14 z-10 flex w-2 items-center justify-center">
@@ -526,7 +527,7 @@ function ShadowEffectRow({
   return (
     <EffectPopoverRow
       title={title}
-      icon={<IconSquare />}
+      icon={<SquareIcon />}
       visible={colorHasVisibleAlpha(layer.color)}
       onToggleVisibility={onToggleVisibility}
       dragHandleLabel={dragHandleLabel}
@@ -550,7 +551,7 @@ function ShadowEffectRow({
                 />
               }
             >
-              <IconChevronDown />
+              <ChevronDownIcon />
             </MenuTrigger>
             <MenuPopup size="sm" align="start">
               <MenuItem onClick={() => onChange({ inset: false })}>
@@ -568,7 +569,7 @@ function ShadowEffectRow({
           className="flex size-6 items-center justify-center text-fg-muted"
           aria-hidden
         >
-          <IconDroplet />
+          <OpacityIcon />
         </span>
       }
       trailer={
@@ -607,7 +608,7 @@ function ShadowEffectRow({
       {!isTextShadow && (
         <InspectorControlField label={t("editPanel.labels.spread")}>
           <ShadowNumberControl
-            label={<IconSun />}
+            label={<SunIcon />}
             ariaLabel={t("editPanel.labels.spread")}
             value={layer.spread}
             onChange={(value, meta) => onChange({ spread: value }, meta)}
@@ -704,7 +705,7 @@ function Transform3DEffectRow({
               />
             }
           >
-            <IconCrosshair />
+            <Crosshair1Icon />
           </MenuTrigger>
           <MenuPopup size="sm" align="end">
             {ORIGIN_OPTIONS.map(([origin, key]) => (
@@ -956,7 +957,7 @@ export function EffectsProperties({
                   />
                 }
               >
-                <IconPlus />
+                <PlusIcon />
               </TooltipTrigger>
               <TooltipPopup>{t("editPanel.labels.addEffect")}</TooltipPopup>
             </Tooltip>
@@ -1145,7 +1146,7 @@ export function EffectsProperties({
               {backdropFilterHasBlur ? (
                 <EffectPopoverRow
                   title={"Background blur" /* i18n-ignore design effect type */}
-                  icon={<IconBackground />}
+                  icon={<TransparencyGridIcon />}
                   visible={backdropBlurValue > 0}
                   onToggleVisibility={() => {
                     if (backdropBlurValue > 0) {

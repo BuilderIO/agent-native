@@ -36,7 +36,7 @@ const {
 } = await import("./store.js");
 
 beforeEach(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   __resetStoreLedgerSnapshotForTests();
   __resetObservationalMemoryTableCache();
 });

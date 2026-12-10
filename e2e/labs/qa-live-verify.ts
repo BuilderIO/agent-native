@@ -20,7 +20,10 @@ import {
   type QaEmailLinkFailureStage,
   type SignInStage,
 } from "./qa-email-link.ts";
-import { runQaHistoryNavigation } from "./qa-history-navigation.ts";
+import {
+  runQaHistoryNavigation,
+  waitForQaUrl,
+} from "./qa-history-navigation.ts";
 import {
   assertReadOnlyQaTarget,
   allowsReadOnlyQaRequest,
@@ -33,7 +36,6 @@ import {
   needsPersonAnnotation,
   qaAuthMode,
 } from "./qa-sign-in-selectors.ts";
-import { qaUrlMatchesPattern } from "./qa-url-pattern.ts";
 
 type Step =
   | { goto: string }
@@ -531,11 +533,7 @@ async function runStep(page: Page, step: Step): Promise<void> {
     await repeatSignIn(page);
   } else if ("reload" in s)
     await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
-  else if ("expectUrl" in s)
-    await page.waitForURL(
-      (url) => qaUrlMatchesPattern(url, appBase, s.expectUrl),
-      { timeout: 20_000 },
-    );
+  else if ("expectUrl" in s) await waitForQaUrl(page, target.app, s.expectUrl);
   else if ("fill" in s)
     await page.locator(s.fill).first().fill(s.value, { timeout: 20_000 });
   else if ("expectText" in s)
