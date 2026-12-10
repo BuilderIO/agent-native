@@ -173,12 +173,12 @@ describe("workspace OAuth consent", () => {
   it.each([
     {
       appId: "dispatch",
-      writeScopes: ["chat:write", "files:write", "im:write"],
+      dispatchScopes: ["chat:write", "files:write", "im:write", "users:read"],
     },
-    { appId, writeScopes: [] },
+    { appId, dispatchScopes: [] },
   ])(
     "requests Slack personal scopes for $appId",
-    async ({ appId, writeScopes }) => {
+    async ({ appId, dispatchScopes }) => {
       defineAppConfig({ app: { workspaceId: appId } });
       mocks.resolveSecret.mockResolvedValue("synthetic-client-config");
       const event = mockEvent(
@@ -191,24 +191,18 @@ describe("workspace OAuth consent", () => {
 
       expect(result).toBeInstanceOf(Response);
       const location = (result as Response).headers.get("location");
-      expect(location).toBeTruthy();
-      const authorizationUrl = new URL(location!);
-      const requestedScopes = authorizationUrl.searchParams
-        .get("user_scope")
-        ?.split(",");
-      expect(requestedScopes).toEqual(expect.arrayContaining(slackScopes));
-      for (const scope of ["chat:write", "files:write", "im:write"]) {
-        if (writeScopes.includes(scope)) {
-          expect(requestedScopes).toContain(scope);
-        } else {
-          expect(requestedScopes).not.toContain(scope);
-        }
-      }
+      if (!location) throw new Error("Expected an OAuth authorization URL");
+      const authorizationUrl = new URL(location);
+      const requestedScopes =
+        authorizationUrl.searchParams.get("user_scope")?.split(",") ?? [];
+      expect([...requestedScopes].sort()).toEqual(
+        [...slackScopes, ...dispatchScopes].sort(),
+      );
       expect(authorizationUrl.searchParams.has("scope")).toBe(false);
     },
   );
 
-  it("rejects Dispatch Slack write scopes requested by another app", async () => {
+  it("rejects Dispatch Slack scopes requested by another app", async () => {
     defineAppConfig({ app: { workspaceId: appId } });
     const url = new URL(
       `https://example.test${workspaceProviderOAuthPath("slack", "start")}`,
@@ -217,7 +211,7 @@ describe("workspace OAuth consent", () => {
     url.searchParams.set("scope", "user");
     url.searchParams.set(
       "requestedScopes",
-      [...slackScopes, "chat:write"].join(" "),
+      [...slackScopes, "chat:write", "users:read"].join(" "),
     );
     const event = mockEvent(new Request(url));
 

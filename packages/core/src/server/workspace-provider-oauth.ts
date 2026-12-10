@@ -16,7 +16,7 @@ import { getAppConfig } from "../app-config/index.js";
 import {
   getWorkspaceConnectionOAuth,
   getWorkspaceConnectionProvider,
-  SLACK_DISPATCH_WRITE_OAUTH_SCOPES,
+  SLACK_DISPATCH_OAUTH_SCOPES,
   SLACK_PUBLIC_HISTORY_OAUTH_SCOPES,
   type WorkspaceConnectionProvider,
 } from "../connections/catalog.js";
@@ -2304,7 +2304,7 @@ function isPersonalProviderOAuth(
   return provider === "slack" || provider === "zoom";
 }
 
-function canRequestDispatchSlackWriteScopes(appId?: string): boolean {
+function canRequestDispatchSlackScopes(appId?: string): boolean {
   return (
     appId === "dispatch" && currentWorkspaceProviderOAuthAppId() === "dispatch"
   );
@@ -2315,13 +2315,11 @@ function allowedWorkspaceOAuthScopes(
   appId?: string,
 ): readonly string[] {
   const scopes = getWorkspaceConnectionOAuth(provider)?.scopes ?? [];
-  if (provider.id !== "slack" || canRequestDispatchSlackWriteScopes(appId)) {
+  if (provider.id !== "slack" || canRequestDispatchSlackScopes(appId)) {
     return scopes;
   }
-  const dispatchWriteScopes = new Set<string>(
-    SLACK_DISPATCH_WRITE_OAUTH_SCOPES,
-  );
-  return scopes.filter((scope) => !dispatchWriteScopes.has(scope));
+  const dispatchScopes = new Set<string>(SLACK_DISPATCH_OAUTH_SCOPES);
+  return scopes.filter((scope) => !dispatchScopes.has(scope));
 }
 
 function defaultAuthorizationScopes(
@@ -2329,11 +2327,8 @@ function defaultAuthorizationScopes(
   appId?: string,
 ) {
   if (provider.id === "slack") {
-    return canRequestDispatchSlackWriteScopes(appId)
-      ? [
-          ...SLACK_PUBLIC_HISTORY_OAUTH_SCOPES,
-          ...SLACK_DISPATCH_WRITE_OAUTH_SCOPES,
-        ]
+    return canRequestDispatchSlackScopes(appId)
+      ? [...SLACK_PUBLIC_HISTORY_OAUTH_SCOPES, ...SLACK_DISPATCH_OAUTH_SCOPES]
       : SLACK_PUBLIC_HISTORY_OAUTH_SCOPES;
   }
   const scopes = provider.oauth?.scopes ?? [];

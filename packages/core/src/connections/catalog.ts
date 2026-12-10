@@ -135,10 +135,11 @@ export const SLACK_PUBLIC_HISTORY_OAUTH_SCOPES = [
   "channels:history",
 ] as const;
 
-export const SLACK_DISPATCH_WRITE_OAUTH_SCOPES = [
+export const SLACK_DISPATCH_OAUTH_SCOPES = [
   "chat:write",
   "files:write",
   "im:write",
+  "users:read",
 ] as const;
 
 const GOOGLE_IDENTITY_SCOPES = ["openid", "email", "profile"] as const;
@@ -164,7 +165,7 @@ export const WORKSPACE_CONNECTION_PROVIDERS = [
       tokenUrl: "https://slack.com/api/oauth.v2.access",
       scopes: [
         ...SLACK_PUBLIC_HISTORY_OAUTH_SCOPES,
-        ...SLACK_DISPATCH_WRITE_OAUTH_SCOPES,
+        ...SLACK_DISPATCH_OAUTH_SCOPES,
         "search:read.public",
       ],
       requiredScopes: [],
