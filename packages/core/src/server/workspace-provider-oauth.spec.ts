@@ -1986,7 +1986,7 @@ describe("workspace provider OAuth", () => {
     const result = await handleWorkspaceProviderOAuthCallback(event, "gmail");
 
     expect(result).toMatchObject({
-      error: "OAuth flow cookie has invalid requested scopes.",
+      error: "OAuth flow cookie has invalid OAuth scopes.",
     });
     expect(callbackMocks.getOrgContext).not.toHaveBeenCalled();
   });

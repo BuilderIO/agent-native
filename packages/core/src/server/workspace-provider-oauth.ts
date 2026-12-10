@@ -624,6 +624,7 @@ export async function handleWorkspaceProviderOAuthStart(
         // account can never be chosen.
         loginHint: targetAccountEmail,
         includeGrantedScopes: sharesGoogleTokenRow(provider),
+        appId,
         ...(suiteProviders
           ? { suiteScopes: googleSuiteScopes(suiteProviders) }
           : {}),
@@ -1089,6 +1090,7 @@ export async function handleWorkspaceProviderOAuthCallback(
 
 export function buildWorkspaceProviderAuthorizationUrl(input: {
   provider: WorkspaceConnectionProvider;
+  appId?: string;
   clientId: string;
   redirectUri: string;
   state: string;
@@ -1103,8 +1105,13 @@ export function buildWorkspaceProviderAuthorizationUrl(input: {
 }): string {
   const oauth = getWorkspaceConnectionOAuth(input.provider);
   if (!oauth) throw new Error("Provider does not support OAuth.");
+  const allowedScopes = allowedWorkspaceOAuthScopes(
+    input.provider,
+    input.appId,
+  );
   const requiredScopes =
-    input.requestedScopes ?? defaultAuthorizationScopes(input.provider);
+    input.requestedScopes ??
+    defaultAuthorizationScopes(input.provider, input.appId);
   const optionalScopes = input.optionalScopes ?? [];
   const requestedScopes = mergeWorkspaceOAuthValues(
     requiredScopes,
@@ -1112,7 +1119,7 @@ export function buildWorkspaceProviderAuthorizationUrl(input: {
   );
   if (
     (input.requestedScopes || input.optionalScopes) &&
-    !isAllowedWorkspaceOAuthScopes(requestedScopes, oauth.scopes)
+    !isAllowedWorkspaceOAuthScopes(requestedScopes, allowedScopes)
   ) {
     throw new Error("Requested OAuth scopes are invalid or unsupported.");
   }

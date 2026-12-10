@@ -244,6 +244,25 @@ describe("workspace OAuth consent", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("rejects spoofed Dispatch scopes in the Slack authorization URL builder", () => {
+    defineAppConfig({ app: { workspaceId: appId } });
+    const slackProvider = getWorkspaceConnectionProvider("slack");
+    if (!slackProvider)
+      throw new Error("Workspace Slack OAuth catalog entry is missing.");
+
+    expect(() =>
+      buildWorkspaceProviderAuthorizationUrl({
+        provider: slackProvider,
+        appId: "dispatch",
+        clientId: "fixture",
+        redirectUri: "https://example.test/callback",
+        state: "fixture",
+        challenge: "fixture",
+        requestedScopes: [...slackScopes, "chat:write"],
+      }),
+    ).toThrow("Requested OAuth scopes are invalid or unsupported.");
+  });
+
   it("requests a Slack user grant and Zoom separates required and optional scopes", () => {
     const input = {
       clientId: "fixture",
