@@ -160,7 +160,11 @@ export async function findLocalRecordingsToFinish(
         return true;
       }
       const retainedAt = meta.uploadedAt ?? meta.completedAt ?? meta.savedAt;
-      return nowMs - Date.parse(retainedAt) < RETAINED_COPY_REMINDER_AGE_MS;
+      const retainedAtMs = Date.parse(retainedAt);
+      return (
+        !Number.isFinite(retainedAtMs) ||
+        nowMs - retainedAtMs < RETAINED_COPY_REMINDER_AGE_MS
+      );
     }),
     waitingOnServer,
   };

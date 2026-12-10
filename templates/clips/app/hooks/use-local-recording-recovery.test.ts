@@ -276,6 +276,26 @@ describe("findLocalRecordingsToFinish", () => {
     expect(await getRecordingBackupChunks("old-unverified")).toHaveLength(2);
   });
 
+  it("keeps a retained copy with an invalid upload date visible", async () => {
+    await saveCopy(
+      meta("invalid-upload-date", {
+        uploadedAt: "not-a-date",
+        state: "uploaded",
+        keptAfterUpload: "unverified",
+      }),
+    );
+    mocks.fetchServerUploadStatus.mockResolvedValue(ready(null));
+
+    const scan = await findLocalRecordingsToFinish(
+      "me@example.com",
+      Date.parse("2026-12-10T10:00:00.000Z"),
+    );
+
+    expect(scan.pending.map((copy) => copy.recordingId)).toEqual([
+      "invalid-upload-date",
+    ]);
+  });
+
   it("offers a copy whose upload has processed too long instead of waiting forever", async () => {
     const processing = {
       found: true,
