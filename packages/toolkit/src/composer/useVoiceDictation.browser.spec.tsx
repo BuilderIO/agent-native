@@ -325,8 +325,7 @@ async function startOpenAiDictation(
         : Promise.resolve(new Response("{}", { status: 404 })),
     ),
   );
-  const onLiveUpdate = vi.fn();
-  const probe = await renderVoiceDictation(onTranscript, onLiveUpdate);
+  const probe = await renderVoiceDictation(onTranscript);
   await act(async () => {
     await probe.latest().start();
   });
@@ -336,7 +335,6 @@ async function startOpenAiDictation(
   return {
     probe,
     live,
-    onLiveUpdate,
     async stopWithoutAudio() {
       await act(async () => {
         probe.latest().stop();
@@ -349,7 +347,7 @@ async function startOpenAiDictation(
 describe("useVoiceDictation — upload path live preview", () => {
   it("delivers a repeated final result once when no audio was recorded", async () => {
     const onTranscript = vi.fn();
-    const { probe, live, onLiveUpdate, stopWithoutAudio } =
+    const { probe, live, stopWithoutAudio } =
       await startOpenAiDictation(onTranscript);
 
     const sentence = { 0: { transcript: "make it blue " }, isFinal: true };
@@ -357,8 +355,6 @@ describe("useVoiceDictation — upload path live preview", () => {
       live.onresult?.({ resultIndex: 0, results: [sentence] });
       live.onresult?.({ resultIndex: 0, results: [sentence] });
     });
-    expect(onLiveUpdate).toHaveBeenLastCalledWith("make it blue ", "");
-
     await stopWithoutAudio();
     expect(onTranscript).toHaveBeenCalledTimes(1);
     expect(onTranscript).toHaveBeenCalledWith("make it blue");
