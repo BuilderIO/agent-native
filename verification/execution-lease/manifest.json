@@ -78,7 +78,7 @@
     }
   ],
   "coverage": {
-    "syncCommit": "d688d76714e61806a2edae83cce1b30259914d12",
+    "syncCommit": "e42f8113a95f1371982fc53aa93ff394e4438cc8",
     "code": [
       {
         "file": "packages/core/src/agent/run-store.ts",
@@ -163,7 +163,7 @@
       {
         "file": "packages/core/src/agent/run-store.ts",
         "name": "reapSingleStaleRun",
-        "sha256": "a275bf98c65610718f2fc60ef3ef35ebfbb4de5ae3ae55658e47c8905f967582"
+        "sha256": "c7a314a651c9ab683aaa9031668a452640be7d2fdd1daea05651f06f4de3d6ad"
       },
       {
         "file": "packages/core/src/agent/run-store.ts",
