@@ -1844,7 +1844,11 @@ function readStoredFlow(
   if (parsedRecord && !isWorkspaceProviderOAuthScope(parsedRecord.scope)) {
     return { flow: null, reason: "has an invalid scope", cookieName };
   }
-  if (parsedRecord?.requestedScopes !== undefined) {
+  if (
+    parsedRecord &&
+    (parsedRecord.requestedScopes !== undefined ||
+      parsedRecord.optionalScopes !== undefined)
+  ) {
     const providerConfig =
       typeof parsedRecord.provider === "string" &&
       SUPPORTED_PROVIDERS.has(
@@ -1858,17 +1862,21 @@ function readStoredFlow(
     const allowedScopes = providerConfig
       ? allowedWorkspaceOAuthScopes(providerConfig, text(parsedRecord.appId))
       : [];
+    const requestedScopes = parsedRecord.requestedScopes;
+    const optionalScopes = parsedRecord.optionalScopes;
     if (
-      !Array.isArray(parsedRecord.requestedScopes) ||
       !oauth ||
-      !isAllowedWorkspaceOAuthScopes(
-        parsedRecord.requestedScopes,
-        allowedScopes,
-      )
+      (requestedScopes !== undefined &&
+        (!Array.isArray(requestedScopes) ||
+          !isAllowedWorkspaceOAuthScopes(requestedScopes, allowedScopes))) ||
+      (optionalScopes !== undefined &&
+        (!Array.isArray(optionalScopes) ||
+          (optionalScopes.length > 0 &&
+            !isAllowedWorkspaceOAuthScopes(optionalScopes, allowedScopes))))
     ) {
       return {
         flow: null,
-        reason: "has invalid requested scopes",
+        reason: "has invalid OAuth scopes",
         cookieName,
       };
     }

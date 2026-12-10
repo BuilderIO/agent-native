@@ -229,6 +229,21 @@ describe("workspace OAuth consent", () => {
     expect(mocks.resolveSecret).not.toHaveBeenCalled();
   });
 
+  it("rejects saved Slack write scopes in another app's optional scopes", async () => {
+    defineAppConfig({ app: { workspaceId: appId } });
+    const event = callbackEvent("slack", {
+      optionalScopes: ["chat:write"],
+    });
+
+    const result = await handleWorkspaceProviderOAuthCallback(event, "slack");
+
+    expect(result).toMatchObject({
+      error: "OAuth flow cookie has invalid OAuth scopes.",
+    });
+    expect(mocks.resolveSecret).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("requests a Slack user grant and Zoom separates required and optional scopes", () => {
     const input = {
       clientId: "fixture",
