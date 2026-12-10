@@ -79,6 +79,7 @@ export function isPreAuthSignInStage(
 }
 
 const QA_BROWSER_SETUP_STAGES = [
+  "prepare the QA user",
   "prepare the QA browser",
   "start the Browserbase session",
   "connect to the Browserbase session",
@@ -170,6 +171,13 @@ export function formatQaEmailLinkFailure(
   stage: QaEmailLinkFailureStage,
 ): string {
   return `QA email-link verification did not complete while trying to ${stage}`;
+}
+
+export function formatQaSetupFailure(
+  stage: QaEmailLinkFailureStage,
+  error: unknown,
+): string {
+  return `QA setup failed while trying to ${stage}: ${safeQaEmailLinkCause(error)}`;
 }
 
 export function qaEmailLinkFailurePath(pageUrl: string): string | null {
