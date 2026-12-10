@@ -34,6 +34,7 @@ export function BuildMenu({
   const t = useT();
   const reportLimit = useReportAnStudioLimit();
   const build = useActionMutation("build-frame-changes");
+  const retry = useActionMutation("retry-frame-change");
   const runBuild = () =>
     build.mutate(
       { designId },
@@ -48,6 +49,11 @@ export function BuildMenu({
             toast.add({ type: "error", title: error.message });
         },
       },
+    );
+  const retryMissed = (change: { frameId: string; key: string }) =>
+    retry.mutate(
+      { designId, frameId: change.frameId, changeKey: change.key },
+      { onSuccess: runBuild },
     );
   const batch = useActionQuery("read-build-batch", { designId }).data?.batch;
   const lastBuild = batch
@@ -176,8 +182,18 @@ export function BuildMenu({
                   className="flex justify-between gap-2"
                 >
                   <span className="truncate">{change.file}</span>
-                  <span className="shrink-0 text-muted-foreground">
+                  <span className="flex shrink-0 items-center gap-2 text-muted-foreground">
                     {statusLabel[change.status]}
+                    {change.status === "missed" ? (
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        loading={retry.isPending}
+                        onClick={() => retryMissed(change)}
+                      >
+                        {t("designEditor.build.retry")}
+                      </Button>
+                    ) : null}
                   </span>
                 </li>
               ))}

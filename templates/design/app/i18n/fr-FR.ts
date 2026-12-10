@@ -1759,6 +1759,7 @@ export default {
     build: {
       trigger: "Build",
       dismiss: "Ignorer la modification",
+      retry: "Réessayer",
       text: "Texte",
       loadError: "Impossible de charger vos modifications",
       truncated: "Seuls les 50 premiers frames sont vérifiés",

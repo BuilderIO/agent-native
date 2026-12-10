@@ -1718,6 +1718,7 @@ export default {
     build: {
       trigger: "빌드",
       dismiss: "변경 취소",
+      retry: "다시 시도",
       text: "텍스트",
       loadError: "변경 사항을 불러오지 못했습니다",
       truncated: "처음 50개 프레임만 변경 사항을 확인합니다",

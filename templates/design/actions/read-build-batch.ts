@@ -6,11 +6,12 @@ import { z } from "zod";
 import { getDb, schema } from "../server/db/index.js";
 import { requireAnStudio } from "../server/lib/an-studio.js";
 import { itemAt } from "../shared/item-at.js";
-import type { PendingChange } from "../shared/pending-changes.js";
+import { changeKey, type PendingChange } from "../shared/pending-changes.js";
 
 const MAX_ROWS = 200;
 
 const rowSchema = z.object({
+  key: z.string(),
   frameId: z.string(),
   file: z.string(),
   property: z.string(),
@@ -112,6 +113,7 @@ export default defineAction({
           return change && row.frameId && status.success
             ? [
                 {
+                  key: changeKey(change),
                   frameId: row.frameId,
                   file: change.anchor.file,
                   property: change.property,

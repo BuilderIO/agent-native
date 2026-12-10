@@ -1892,6 +1892,7 @@ export default {
     build: {
       trigger: "建置",
       dismiss: "捨棄變更",
+      retry: "重試",
       text: "文字",
       loadError: "無法載入你的變更",
       truncated: "僅檢查前 50 個畫框的變更",

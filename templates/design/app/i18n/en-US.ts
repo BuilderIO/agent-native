@@ -1660,6 +1660,7 @@ export default {
     build: {
       trigger: "Build",
       dismiss: "Dismiss change",
+      retry: "Retry",
       text: "Text",
       loadError: "Couldn't load your changes",
       truncated: "Only the first 50 frames are checked for changes",

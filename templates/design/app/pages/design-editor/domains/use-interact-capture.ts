@@ -49,6 +49,7 @@ import {
   screenIdForInteractFrame,
   type InteractCaptureSupport,
 } from "../interact-capture-frames";
+import { type BuildLanding, nextBuildLanding } from "./build-landing";
 
 type Translate = (key: string, values?: Record<string, unknown>) => string;
 
@@ -234,6 +235,7 @@ export function useInteractCapture({
   const [readyScreenIds, setReadyScreenIds] = useState<ReadonlySet<string>>(
     () => new Set(),
   );
+  const [readyTicks, setReadyTicks] = useState<Record<string, number>>({});
   const latestRef = useRef({
     getFileModel,
     selectLayer,
@@ -599,6 +601,10 @@ export function useInteractCapture({
         setReadyScreenIds((current) =>
           current.has(readyId) ? current : new Set(current).add(readyId),
         );
+        setReadyTicks((current) => ({
+          ...current,
+          [readyId]: (current[readyId] ?? 0) + 1,
+        }));
         if (selectActiveRef.current) {
           postToInteractFrame(frame, { type: INTERACT_SELECT, active: true });
         }
@@ -664,6 +670,24 @@ export function useInteractCapture({
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
   }, [interactActive, resolvePick, saveCapture, stopSelect]);
+
+  const readyTick = refreshFrame ? (readyTicks[refreshFrame.id] ?? 0) : 0;
+  const landingRef = useRef<BuildLanding | null>(null);
+  useEffect(() => {
+    const next = nextBuildLanding(
+      landingRef.current,
+      refreshFrame?.buildBatchId,
+      readyTick,
+    );
+    if (!next.refresh || !refreshFrame) {
+      landingRef.current = next.seen;
+      return;
+    }
+    const frame = interactFrameForScreen(refreshFrame.id);
+    if (!frame || !canEditDesign) return;
+    landingRef.current = next.seen;
+    void saveCapture(frame, refreshFrame.id, refreshFrame.mode, refreshFrame);
+  }, [canEditDesign, readyTick, refreshFrame, saveCapture]);
 
   useEffect(() => {
     if (!interactActive) {

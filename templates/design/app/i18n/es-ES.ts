@@ -1754,6 +1754,7 @@ export default {
     build: {
       trigger: "Build",
       dismiss: "Descartar cambio",
+      retry: "Reintentar",
       text: "Texto",
       loadError: "No se pudieron cargar tus cambios",
       truncated: "Solo se revisan los primeros 50 frames en busca de cambios",

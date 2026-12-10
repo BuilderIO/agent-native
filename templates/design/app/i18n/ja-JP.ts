@@ -1739,6 +1739,7 @@ export default {
     build: {
       trigger: "ビルド",
       dismiss: "変更を破棄",
+      retry: "再試行",
       text: "テキスト",
       loadError: "変更を読み込めませんでした",
       truncated: "変更の確認は最初の50フレームのみです",

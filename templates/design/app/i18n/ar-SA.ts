@@ -1728,6 +1728,7 @@ export default {
     build: {
       trigger: "تنفيذ",
       dismiss: "تجاهل التغيير",
+      retry: "إعادة المحاولة",
       text: "النص",
       loadError: "تعذّر تحميل تغييراتك",
       truncated: "يتم فحص أول 50 إطارًا فقط بحثًا عن التغييرات",

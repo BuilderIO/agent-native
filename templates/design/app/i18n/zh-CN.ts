@@ -1677,6 +1677,7 @@ export default {
     build: {
       trigger: "构建",
       dismiss: "放弃更改",
+      retry: "重试",
       text: "文本",
       loadError: "无法加载你的更改",
       truncated: "仅检查前 50 个画框的更改",

@@ -722,10 +722,14 @@ export function useEditorModes({
     { designId: id ?? "" },
     { enabled: Boolean(id) && capturedFrames.length > 0 },
   );
-  const lastBuild = useActionQuery(
+  const pageFrameBuild = useActionQuery(
     "read-build-batch",
-    { designId: id ?? "" },
-    { enabled: Boolean(id) && capturedFrames.length > 0 },
+    { designId: id ?? "", frameId: capturedFrameAtPage ?? "" },
+    {
+      enabled: Boolean(id) && Boolean(capturedFrameAtPage),
+      refetchInterval: (query) =>
+        query.state.data?.batch || query.state.data?.running ? 2000 : false,
+    },
   );
   const appFrameLabels = useMemo(
     () =>
@@ -753,17 +757,21 @@ export function useEditorModes({
     );
     const scope = frame ? appFrameScope(screenMetadata[frame.id]) : null;
     if (!frame || (scope !== "page" && scope !== "viewport")) return null;
-    const batch = lastBuild.data?.batch;
-    const waitingOnBuild = batch?.changes.some(
-      (change) => change.frameId === frame.id && change.status === "sent",
-    );
+    const batch = pageFrameBuild.data?.batch;
     return {
       id: frame.id,
       name: frame.name,
       mode: scope === "page" ? ("page" as const) : ("visible" as const),
-      ...(batch && waitingOnBuild ? { buildBatchId: batch.batchId } : {}),
+      ...(batch && !pageFrameBuild.data?.running
+        ? { buildBatchId: batch.batchId }
+        : {}),
     };
-  }, [capturedFrameAtPage, capturedFrames, screenMetadata, lastBuild.data]);
+  }, [
+    capturedFrameAtPage,
+    capturedFrames,
+    screenMetadata,
+    pageFrameBuild.data,
+  ]);
   const requestDarkStyles = useCallback(() => {
     runRequestDarkStyles({
       designId: id,
