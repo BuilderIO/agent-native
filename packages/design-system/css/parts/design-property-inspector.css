@@ -190,7 +190,7 @@
       .number-field-scrub-area:has(
         + .input-slot[data-side="right"] > .icon-button
       ) {
-      padding-inline: var(--space-1) calc(var(--space-1) / 2);
+      padding-inline: var(--space-2) var(--space-1);
     }
   }
   .design-property-inspector-transform {

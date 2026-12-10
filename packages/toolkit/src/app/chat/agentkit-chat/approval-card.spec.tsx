@@ -21,23 +21,19 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string, options?: Record<string, unknown>) =>
     key === "agentChat.approval.question"
       ? `Approve to run ${String(options?.tool)}?`
-      : key === "agentChat.approval.releaseSummary"
-        ? `Release ${String(options?.release)} to ${String(options?.environment)}`
-        : key === "agentChat.approval.releaseSummaryWithoutEnvironment"
-          ? `Release ${String(options?.release)}`
-          : key === "agentChat.approval.editPrompt"
-            ? "Ask me how I want to revise this action before trying again."
-            : key === "agentChat.approval.action"
-              ? "the requested action"
-              : key === "agentChat.approval.approve"
-                ? "Approve"
-                : key === "agentChat.approval.deny"
-                  ? "Deny"
-                  : key === "agentChat.approval.edit"
-                    ? "Edit"
-                    : key === "agentChat.approval.pending"
-                      ? "Approval needed"
-                      : key,
+      : key === "agentChat.approval.editPrompt"
+        ? "Ask me how I want to revise this action before trying again."
+        : key === "agentChat.approval.action"
+          ? "the requested action"
+          : key === "agentChat.approval.approve"
+            ? "Approve"
+            : key === "agentChat.approval.deny"
+              ? "Deny"
+              : key === "agentChat.approval.edit"
+                ? "Edit"
+                : key === "agentChat.approval.pending"
+                  ? "Approval needed"
+                  : key,
 }));
 
 const request: AgentApprovalRequest = {
@@ -164,7 +160,7 @@ describe("CoreAgentKitApproval", () => {
     expect(container.textContent).not.toContain("PRIVATE MESSAGE BODY");
   });
 
-  it("summarizes an allowlisted release target without exposing other inputs", () => {
+  it("uses the tool name when a release has no action label", () => {
     const client = new AgentKitClient({ transport: createTransport() });
     renderApproval(client, {
       ...request,
@@ -179,9 +175,11 @@ describe("CoreAgentKitApproval", () => {
     });
 
     expect(container.textContent).toContain(
-      "Release agentkit-acceptance to production",
+      "Approve to run accept agentkit release?",
     );
     expect(container.textContent).not.toContain("SECRET_RAW_ARGS");
+    expect(container.textContent).not.toContain("agentkit-acceptance");
+    expect(container.textContent).not.toContain("production");
   });
 
   it("omits an invalid release target from the approval summary", () => {

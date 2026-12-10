@@ -1243,6 +1243,12 @@ export function registerBuilderBranchProject(
   builderBranchProjectProvider = provider;
 }
 
+export const BUILDER_BRANCH_PROJECT_ID_SECRET_KEYS = [
+  "DISPATCH_BUILDER_PROJECT_ID",
+  "BUILDER_BRANCH_PROJECT_ID",
+  "BUILDER_PROJECT_ID",
+] as const;
+
 export async function resolveBuilderBranchProjectId(): Promise<string> {
   const dispatchProject = await resolveDispatchBuilderProjectId();
   if (dispatchProject.status === "unreadable") return "";
@@ -1254,11 +1260,7 @@ export async function resolveBuilderBranchProjectId(): Promise<string> {
 
   try {
     const { resolveSecret } = await import("./credential-provider.js");
-    for (const key of [
-      "DISPATCH_BUILDER_PROJECT_ID",
-      "BUILDER_BRANCH_PROJECT_ID",
-      "BUILDER_PROJECT_ID",
-    ]) {
+    for (const key of BUILDER_BRANCH_PROJECT_ID_SECRET_KEYS) {
       const value = await resolveSecret(key);
       if (value?.trim()) return value.trim();
     }
@@ -2678,6 +2680,7 @@ export async function provisionBuilderAccount(input: {
     agentNativeUserId: string;
     agentNativeOrgId: string;
     spaceId?: string;
+    builderAccessToken?: string;
   };
   email: string;
   name?: string;
@@ -2690,16 +2693,21 @@ export async function provisionBuilderAccount(input: {
   const agentNativeApp = cleanTrackingParam(input.agentNativeApp);
   const agentNativeTemplate = cleanTrackingParam(input.agentNativeTemplate);
   const studio = input.studio;
-  const version = studio
-    ? "agent-native-account-v4"
-    : input.newAccountOnly
-      ? "agent-native-account-v3"
-      : agentNativeApp || agentNativeTemplate
-        ? "agent-native-account-v2"
-        : "agent-native-account-v1";
+  const link = Boolean(studio?.builderAccessToken);
+  const version = link
+    ? "agent-native-account-v6"
+    : studio
+      ? "agent-native-account-v4"
+      : input.newAccountOnly
+        ? "agent-native-account-v3"
+        : agentNativeApp || agentNativeTemplate
+          ? "agent-native-account-v2"
+          : "agent-native-account-v1";
   const { status, parsed, rawErrorBody, bodyReadErrorType } =
     await postSignedAccountRequest(
-      "/api/v1/accounts/agent-native",
+      link
+        ? "/api/v1/accounts/agent-native/link"
+        : "/api/v1/accounts/agent-native",
       version,
       [
         email,
@@ -2714,6 +2722,7 @@ export async function provisionBuilderAccount(input: {
               studio.spaceId ?? "",
               studio.agentNativeUserId,
               studio.agentNativeOrgId,
+              ...(link ? [studio.builderAccessToken ?? ""] : []),
             ]
           : []),
       ],
@@ -2727,6 +2736,9 @@ export async function provisionBuilderAccount(input: {
               agentNativeUserId: studio.agentNativeUserId,
               agentNativeOrgId: studio.agentNativeOrgId,
               ...(studio.spaceId ? { spaceId: studio.spaceId } : {}),
+              ...(link
+                ? { builderAccessToken: studio.builderAccessToken }
+                : {}),
             }
           : {}),
         ...(agentNativeApp ? { agentNativeApp } : {}),
@@ -2753,13 +2765,23 @@ export async function provisionBuilderAccount(input: {
 export async function removeBuilderSpaceMember(input: {
   email: string;
   spaceId: string;
+  agentNativeUserId?: string | undefined;
 }): Promise<void> {
   const email = normalizeProvisioningEmail(input.email);
+  const { spaceId, agentNativeUserId } = input;
   await postSignedAccountRequest(
     "/api/v1/accounts/agent-native/remove-member",
     "agent-native-account-v5",
-    [email, "", "", "", "remove-member", input.spaceId],
-    { email, spaceId: input.spaceId },
+    [
+      email,
+      "",
+      "",
+      "",
+      "remove-member",
+      spaceId,
+      ...(agentNativeUserId ? [agentNativeUserId] : []),
+    ],
+    { email, spaceId, agentNativeUserId },
   );
 }
 

@@ -1,6 +1,6 @@
 import { useT } from "@agent-native/core/client/i18n";
 import { Button } from "@agent-native/toolkit/ui/base-ui/button";
-import { IconChevronRight } from "@tabler/icons-react";
+import { ChevronRightIcon } from "@radix-ui/react-icons";
 import { Fragment } from "react";
 
 import type { InteractPick } from "../domains/use-interact-capture";
@@ -33,7 +33,7 @@ export function InteractPickTag({
       {pick.steps.map((step, index) => (
         <Fragment key={step.layerId}>
           {index > 0 ? (
-            <IconChevronRight aria-hidden className="shrink-0 text-fg-muted" />
+            <ChevronRightIcon aria-hidden className="shrink-0 text-fg-muted" />
           ) : null}
           <Button
             type="button"

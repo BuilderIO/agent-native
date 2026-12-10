@@ -70,7 +70,8 @@ describe("Menubar on Base UI", () => {
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
   });
 
-  it("draws its menus as soft gray by default, and takes item colors", async () => {
+  // oracle-change: menus default to the solid accent highlight
+  it("draws its menus as solid accent by default, and takes item colors", async () => {
     render(
       <Menubar aria-label="Editor">
         <MenubarMenu>
@@ -86,8 +87,8 @@ describe("Menubar on Base UI", () => {
     );
     const menu = await screen.findByRole("menu");
     expect(menu.dataset).toMatchObject({
-      variant: "soft",
-      color: "gray",
+      variant: "solid",
+      color: "accent",
     });
     expect(screen.getByRole("menuitem", { name: "Delete" }).dataset.color).toBe(
       "danger",

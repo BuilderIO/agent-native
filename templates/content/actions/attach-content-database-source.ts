@@ -178,6 +178,7 @@ export function builderCmsAttachReadMetadata(read: BuilderCmsReadResult) {
     sourceFetchState,
     activeReadSourceRowIds: builderReadActiveSourceRowIds(read),
     syncState,
+    initialImport: true,
   };
 }
 

@@ -569,53 +569,18 @@ export async function discoverAgentsWithDirectoryStatus(
   }
 
   try {
-    const { resourceList, resourceGet, SHARED_OWNER, sharedResourceOwner } =
-      await import("../resources/store.js");
-
-    const { parseRemoteAgentManifest, REMOTE_AGENT_RESOURCE_PREFIXES } =
+    const { parseRemoteAgentManifest } =
       await import("../resources/metadata.js");
-
-    const activeOwner = sharedResourceOwner(getRequestOrgId());
-    const userEmail = options?.includePersonalAgents
-      ? getRequestContext()?.userEmail
-      : undefined;
-    const owners = [
-      ...new Set([
-        ...(options?.includePersonalAgents && userEmail ? [userEmail] : []),
-        SHARED_OWNER,
-        activeOwner,
-      ]),
-    ];
-    const resources: Array<{ id: string; path: string }> = [];
-    const seenResources = new Set<string>();
-    for (const owner of owners) {
-      for (const prefix of [...REMOTE_AGENT_RESOURCE_PREFIXES].reverse()) {
-        for (const resource of await resourceList(owner, prefix)) {
-          const resourceKey = `${owner}\0${resource.id}`;
-          if (seenResources.has(resourceKey)) continue;
-          seenResources.add(resourceKey);
-          resources.push(resource);
-        }
-      }
-    }
+    const resources = await readRemoteAgentResources(
+      options?.includePersonalAgents
+        ? getRequestContext()?.userEmail
+        : undefined,
+    );
 
     for (const r of resources) {
       if (!r.path.endsWith(".json")) continue;
-      let full: Awaited<ReturnType<typeof resourceGet>>;
       try {
-        full = await resourceGet(r.id);
-      } catch (error) {
-        if (options?.requireReadableAgentSources) throw error;
-        continue;
-      }
-      if (!full) {
-        if (options?.requireReadableAgentSources) {
-          throw new Error(`Connected agent resource disappeared: ${r.path}`);
-        }
-        continue;
-      }
-      try {
-        const manifest = parseRemoteAgentManifest(full.content, r.path);
+        const manifest = parseRemoteAgentManifest(r.content, r.path);
         if (!manifest) {
           console.warn(
             "[agent-discovery] skipped invalid remote agent manifest",
@@ -735,7 +700,7 @@ export async function discoverOrgDirectoryAgents(
   const offeredBuiltinIds = new Set(agentsById.keys());
 
   const [remoteResources, workspaceAgents] = await Promise.all([
-    readDirectorySource("remote-manifests", readStrictRemoteAgentResources),
+    readDirectorySource("remote-manifests", () => readRemoteAgentResources()),
     readDirectorySource("workspace-metadata", () =>
       discoverWorkspaceAgents(selfAppId, options, true),
     ),
@@ -915,7 +880,9 @@ async function readDirectorySource<T>(
   }
 }
 
-async function readStrictRemoteAgentResources(): Promise<
+async function readRemoteAgentResources(
+  personalOwner?: string,
+): Promise<
   Array<{ id: string; path: string; owner: string; content: string }>
 > {
   const {
@@ -926,8 +893,13 @@ async function readStrictRemoteAgentResources(): Promise<
   const { REMOTE_AGENT_RESOURCE_PREFIXES } =
     await import("../resources/metadata.js");
   const orgId = getRequestOrgId() ?? null;
-  const activeOwner = sharedResourceOwner(orgId);
-  const owners = [...new Set([SHARED_OWNER, activeOwner])];
+  const owners = [
+    ...new Set([
+      ...(personalOwner ? [personalOwner] : []),
+      SHARED_OWNER,
+      sharedResourceOwner(orgId),
+    ]),
+  ];
   const prefixes = [...REMOTE_AGENT_RESOURCE_PREFIXES].reverse();
   const ownerRank = new Map(owners.map((owner, index) => [owner, index]));
   const prefixRank = (pathValue: string) =>

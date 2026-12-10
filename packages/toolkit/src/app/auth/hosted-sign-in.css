@@ -5,6 +5,7 @@ body:has(.hosted-sign-in) {
 
 .hosted-sign-in {
   --auth-wave-bg: var(--surface-canvas);
+  --grid-backdrop-opacity: 0.5;
   background: var(--surface-canvas);
   color: var(--fg-default);
   font-family: var(--font-family-sans);

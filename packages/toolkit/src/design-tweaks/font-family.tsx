@@ -1,4 +1,4 @@
-import { IconCheck, IconChevronDown } from "@tabler/icons-react";
+import { CheckIcon, ChevronDownIcon } from "@radix-ui/react-icons";
 import type { ComponentPropsWithoutRef, KeyboardEvent } from "react";
 import { useId, useMemo, useRef, useState } from "react";
 
@@ -269,7 +269,7 @@ function SearchableFontFamilyPicker({
           )}
         >
           <span className="min-w-0 flex-1 truncate">{selectedLabel}</span>
-          <IconChevronDown className="size-3 shrink-0 opacity-60" />
+          <ChevronDownIcon className="size-3 shrink-0 opacity-60" />
         </button>
       </PopoverTrigger>
       <PopoverContent
@@ -357,7 +357,7 @@ function SearchableFontFamilyPicker({
                 >
                   <FontPickerRowLabel row={row} />
                   {selected ? (
-                    <IconCheck className="size-3 shrink-0 opacity-70" />
+                    <CheckIcon className="size-3 shrink-0 opacity-70" />
                   ) : null}
                 </div>
               );

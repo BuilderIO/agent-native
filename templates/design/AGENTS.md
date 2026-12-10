@@ -29,7 +29,7 @@ Use `pnpm action docs-search --query "<topic>"` or `pnpm action docs-search --sl
 | --- | --- |
 | `list-design-templates` / `list-designs` | Search designs/templates |
 | `list-design-pages` / `create-design-page` / `rename-design-page` / `reorder-design-pages` / `delete-design-page` / `move-file-to-page` / `move-layers-to-page` | Pages |
-| `read-composer-source` / `apply-starter-tokens` / `rename-design-token` / `delete-design-token` / `reorder-design-tokens` | Read Design/Slides/Figma. Avoid renaming or deleting tokens in use. |
+| `read-composer-source` / `apply-starter-tokens` / `rename-design-token` / `delete-design-token` / `reorder-design-tokens` | Read Design/Slides/Figma. Rename updates uses; avoid deleting used tokens. |
 | `place-figma-frames` / `delete-file` | Figma refs; delete a screen |
 | `archive-design` / `restore-design-from-archive` | Archive/restore |
 | `create-design-from-template` / `get-design-snapshot` / `get-design-template` | Copy; inspect |

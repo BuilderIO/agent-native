@@ -117,13 +117,14 @@ function useRunsTrayState({
       if (!includeRecent) query.set("active", "true");
       const [legacyResult, backgroundResult] = await Promise.allSettled([
         fetch(agentNativePath(`/_agent-native/runs?${query.toString()}`), {
-          signal,
+          priority: "low",
+          ...(signal ? { signal } : {}),
         }),
         fetch(
           agentNativePath(
             `/_agent-native/agent-chat/runs/list?${new URLSearchParams({ limit: String(limit) }).toString()}`,
           ),
-          { signal },
+          { priority: "low", ...(signal ? { signal } : {}) },
         ),
       ]);
 

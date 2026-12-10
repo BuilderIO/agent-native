@@ -74,7 +74,7 @@ beforeAll(async () => {
     "SECRETS_ENCRYPTION_KEY",
     "synthetic-user-install-encryption-material",
   ); // guard:allow-env-mutation
-  pg = await createTestPglite();
+  pg = await createTestPglite({ reuseEmptyBootstrap: true });
   holder.exec = {
     async execute(input: string | { sql: string; args?: unknown[] }) {
       if (typeof input === "string") {

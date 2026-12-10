@@ -30,6 +30,8 @@ export interface DesignFusionApp {
   lastDeployId?: string;
   lastDeployStatus?: string;
   pendingPrompt?: string;
+  lastRunFinishedAt?: string;
+  studio?: true;
   createdAt: string;
   updatedAt: string;
 }
@@ -88,6 +90,8 @@ export function readFusionApp(data: unknown): DesignFusionApp | null {
     lastDeployId: str(app.lastDeployId),
     lastDeployStatus: str(app.lastDeployStatus),
     pendingPrompt: str(app.pendingPrompt),
+    lastRunFinishedAt: str(app.lastRunFinishedAt),
+    ...(app.studio === true ? { studio: true as const } : {}),
     createdAt: str(app.createdAt) ?? "",
     updatedAt: str(app.updatedAt) ?? "",
   };

@@ -80,6 +80,7 @@ const ptBR = {
   header: {
     docs: "Documentos",
     templates: "Apps",
+    download: "Baixar",
     skills: "Habilidades",
     searchAria: "Pesquisar na documentação",
     searchPlaceholder: "Pesquisar docs...",
@@ -618,12 +619,38 @@ const ptBR = {
     },
   },
   templatesPage: {
-    previewBadge: "Prévia",
+    launchApps: {
+      mail: {
+        name: "E-mail",
+        description: "Leia, organize e responda aos seus e-mails.",
+      },
+      calendar: {
+        name: "Calendário",
+        description: "Planeje a semana e agende reuniões.",
+      },
+      content: {
+        name: "Documentos",
+        description: "Escreva e organize documentos compartilhados.",
+      },
+      "team-chat": {
+        name: "Chat da equipe",
+        description: "Organize as conversas da equipe em canais e tópicos.",
+      },
+      design: {
+        name: "Design",
+        description: "Transforme uma ideia em um protótipo interativo.",
+      },
+      clips: {
+        name: "Clips",
+        description: "Grave sua tela e compartilhe a demonstração.",
+      },
+    },
     title: "Aplicativos de código aberto e nativos do agente que você possui",
     eyebrow: "Comece com uma app funcional e deixe o agente evoluí-la.",
     body: "Você pode personalizar tudo.",
     firstPartyTitle: "Criados pelo Agent-Native",
-    viewLegacyApps: "Ver apps antigas",
+    downloadDesktopApp: "Baixar o aplicativo para desktop",
+    legacyApps: "Apps antigas",
     community:
       "Quer uma app em branco? Comece do zero com o guia do framework.",
     createYourOwn: "Começar do zero",
@@ -2663,6 +2690,7 @@ const ptBR = {
     databaseProviders: "Provedores de banco de dados",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",

@@ -13,7 +13,7 @@ import {
   InspectorSection,
   InspectorSectionHeader,
 } from "@agent-native/toolkit/ui/base-ui/inspector";
-import { IconChevronDown, IconChevronRight } from "@tabler/icons-react";
+import { ChevronDownIcon, ChevronRightIcon } from "@radix-ui/react-icons";
 import { useState } from "react";
 
 import {
@@ -46,9 +46,9 @@ function FramePresetCategoryGroup({
           render={<Button variant="ghost" color="gray" className="min-w-0" />}
         >
           {open ? (
-            <IconChevronDown />
+            <ChevronDownIcon />
           ) : (
-            <IconChevronRight className="rtl:-scale-x-100" />
+            <ChevronRightIcon className="rtl:-scale-x-100" />
           )}
           <Heading as="h3" textStyle="label" truncate>
             {title}

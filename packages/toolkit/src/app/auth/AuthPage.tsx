@@ -2500,7 +2500,10 @@ export function AuthPage(props: AuthPageProps) {
     : undefined;
   const marketingAppName =
     marketingCopy?.appName.replace(/^Agent-Native\s+/i, "") ?? "";
-  const marketingStatus = getAppStatus(trackingApp || marketingAppName);
+  const isSharedAccount = marketingCopy?.appName === "Agent-Native";
+  const marketingStatus = isSharedAccount
+    ? undefined
+    : getAppStatus(trackingApp || marketingAppName);
   const usesMarketingWelcome =
     !!marketingCopy &&
     (view === "signup" ||
@@ -3321,11 +3324,15 @@ export function AuthPage(props: AuthPageProps) {
           />
         </picture>
         <span className="app-name-label">{marketingAppName}</span>
-        <span className="app-status-badge">{marketingStatus}</span>
+        {marketingStatus === "alpha" ? (
+          <span className="app-status-badge">{marketingStatus}</span>
+        ) : null}
       </h2>
       <div className="marketing-copy">
         <p className="auth-marketing-headline" data-marketing-field="headline">
-          {marketingCopy.authHeadline ?? marketingCopy.tagline}
+          {isSharedAccount
+            ? t("sharedAccountHeadline")
+            : (marketingCopy.authHeadline ?? marketingCopy.tagline)}
         </p>
         {(marketingCopy.authDescription ?? marketingCopy.description) ||
         marketingCopy.learnMoreUrl ? (

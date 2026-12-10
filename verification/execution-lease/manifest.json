@@ -78,7 +78,7 @@
     }
   ],
   "coverage": {
-    "syncCommit": "4dd622939c63fb1b8c1d92dde52ca0d4e4d5b2cd",
+    "syncCommit": "e42f8113a95f1371982fc53aa93ff394e4438cc8",
     "code": [
       {
         "file": "packages/core/src/agent/run-store.ts",
@@ -163,7 +163,7 @@
       {
         "file": "packages/core/src/agent/run-store.ts",
         "name": "reapSingleStaleRun",
-        "sha256": "a275bf98c65610718f2fc60ef3ef35ebfbb4de5ae3ae55658e47c8905f967582"
+        "sha256": "c7a314a651c9ab683aaa9031668a452640be7d2fdd1daea05651f06f4de3d6ad"
       },
       {
         "file": "packages/core/src/agent/run-store.ts",
@@ -188,12 +188,12 @@
       {
         "file": "packages/core/src/agent/run-store.ts",
         "name": "tryClaimRunSlot",
-        "sha256": "e6126146016be0bd2737352c53137222aab4b3c64235bfb5622d43776ec233da"
+        "sha256": "7b06adb7ff84531304b4e8dc40a3d10a71e374e85b4baddc59e1e6610c3d0aef"
       },
       {
         "file": "packages/core/src/agent/run-store.ts",
         "name": "attemptStaleRunRecovery",
-        "sha256": "ad73090034f9876ea38496be86a78ababc80ef43fbbd387af7111305636caa17"
+        "sha256": "f19a34d7508fe8d1c01cd74ba11483e7992e3d6f2c05a42b1c92613b81df41a9"
       },
       {
         "file": "packages/core/src/agent/run-store.ts",
@@ -223,7 +223,7 @@
       {
         "file": "packages/core/src/jobs/background-automation-runner.ts",
         "name": "confirmAutomationWork",
-        "sha256": "36cf9d9ff22400f37fb938cbfa84e358bbfa59ec7cad5c6435a8fa33cf363fef"
+        "sha256": "9d81e8cc10c3191840dd1c2f4bd5303c9d95390f897a30951be7f458e5c187aa"
       },
       {
         "file": "packages/core/src/agent/production-agent.ts",

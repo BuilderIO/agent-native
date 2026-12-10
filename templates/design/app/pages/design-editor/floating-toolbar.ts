@@ -24,6 +24,8 @@ export function getToolbarGroups(
 /** What the Frame group's main button can arm: Frame, or Screen (Frame drawing a Screen). */
 export type FrameGroupTool = "frame" | "screen";
 
+export type CreateGroupTool = FrameGroupTool | ShapeTool;
+
 /** What the Pen group's main button can arm. */
 export type PenGroupTool = "pen";
 

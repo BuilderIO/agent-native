@@ -102,7 +102,7 @@ const call = {
 };
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await ensureRunTables();
   for (const migration of AGENT_TOOL_APPROVAL_MIGRATIONS) {
     await pglite.exec(migration.sql.postgres as string);

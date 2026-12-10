@@ -10,11 +10,11 @@ import {
 } from "@agent-native/core/server/request-context";
 import { assertAccess } from "@agent-native/core/sharing";
 
-import { getAnStudioOwner, markAnStudioOwnerExisting } from "./an-studio.js";
+import { getAnStudioOwner } from "./an-studio.js";
 
 export async function withOwnerBuilderAccess<T>(
   designId: string,
-  fn: (caller: string | undefined) => Promise<T>,
+  fn: (caller: string | undefined, studioLinkPending?: boolean) => Promise<T>,
   options: { minRole?: "editor" | "commenter" | "viewer" } = {},
 ): Promise<T> {
   const owner = await getAnStudioOwner(designId);
@@ -35,10 +35,8 @@ export async function withOwnerBuilderAccess<T>(
     studio = await getAnStudioKey(owner);
   } catch (error) {
     if (!(error instanceof AnStudioAccountError)) throw error;
-    if (error.code === "account_exists") {
-      await markAnStudioOwnerExisting(owner.email);
-      return fn(caller);
-    }
+    if (error.code === "account_exists")
+      return fn(caller, caller.toLowerCase() === owner.email.toLowerCase());
     fail(error.message, { statusCode: 503, errorCode: error.code });
   }
   return runWithRequestContext(

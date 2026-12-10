@@ -9,6 +9,10 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 
 - Clips links to the Agent-Native desktop app for macOS.
 
+### Changed
+
+- Asking for access to a private clip now works the way it does in Content. A link you can't open says whether you don't have access, the clip doesn't exist, or it's in the trash. Signed in, you can request access with an optional note; signed out, you sign in first and come back to the link. The owner gets one notification and one email, and approves from the email, the notification or the Share dialog; your open page then turns into the clip. Approval links from emails sent before this change open the clip instead.
+
 ## 2026-11-30
 
 ### Improved
@@ -177,6 +181,10 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 ### Added
 
 - Agents connected to Clips over MCP can see a recording's frames as images
+
+### Fixed
+
+- When saving part of a clip is slow after a pause or during a recording longer than five minutes, Clips now waits up to two minutes for it to finish instead of giving up after ten seconds.
 
 ## 2026-11-03
 

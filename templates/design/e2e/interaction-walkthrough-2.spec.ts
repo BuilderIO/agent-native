@@ -142,16 +142,10 @@ async function drawWithTool(
 ) {
   await selectTool(page, tool);
   const toolbar = page.locator("[data-design-bottom-toolbar]");
-  // oracle-change: shapes live in the Frame menu, so an armed shape marks the menu trigger instead of a button of its own
-  if (tool === "Frame") {
-    await expect(
-      toolbar.getByRole("button", { name: "Frame", exact: true }),
-    ).toHaveAttribute("aria-pressed", "true");
-  } else {
-    await expect(
-      toolbar.getByRole("button", { name: "Frame options", exact: true }),
-    ).toHaveAttribute("data-pressed", "");
-  }
+  // oracle-change: an armed shape takes over the Frame group's main button again.
+  await expect(
+    toolbar.getByRole("button", { name: tool, exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await page.mouse.move(from.x, from.y);
   await page.mouse.down();
   await page.mouse.move(from.x + size.width, from.y + size.height, {
@@ -208,11 +202,9 @@ function inspectorSection(page: Page, title: RegExp) {
 }
 
 async function chooseWidthMenuItem(page: Page, item: RegExp) {
-  await page
-    .locator('button[aria-label*="sizing mode" i], button[aria-label^="W "]')
-    .first()
-    .click();
-  await page.getByRole("menuitem", { name: item }).click();
+  // oracle-change: sizing modes are rows of the W token field list, not a separate menu
+  await page.getByRole("combobox", { name: "W size in pixels" }).click();
+  await page.getByRole("option", { name: item }).click();
 }
 
 test.describe("interaction: responsive card with auto layout and constraints", () => {

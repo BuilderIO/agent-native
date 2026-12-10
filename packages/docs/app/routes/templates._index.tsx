@@ -1,11 +1,11 @@
 import { trackEvent } from "@agent-native/core/client/analytics";
 import { useActionQuery } from "@agent-native/core/client/hooks";
 import { useLocale, useT } from "@agent-native/core/client/i18n";
-import { useLoaderData, useSearchParams } from "react-router";
+import { Link, useLoaderData, useMatch, useSearchParams } from "react-router";
 
 import {
-  LEGACY_APP_SLUGS,
-  legacyAppUrl,
+  appsDomainCutoverPreviewQuery,
+  LAUNCH_APP_SLUGS,
   useAppsDomainCutover,
 } from "../components/apps-domain-cutover";
 import { BuildOnlinePopover } from "../components/BuilderWaitlistPopover";
@@ -17,11 +17,7 @@ import {
 import { CommunityAppCard } from "../components/CommunityAppCard";
 import { CommunityAppSubmissionDialog } from "../components/CommunityAppSubmissionDialog";
 import { sitePathForLocale } from "../components/docs-locale";
-import {
-  featuredTemplates,
-  TemplateCard,
-  templates,
-} from "../components/TemplateCard";
+import { featuredTemplates, TemplateCard } from "../components/TemplateCard";
 import { Button } from "../components/website-redesign/ds/button";
 import {
   GridInner,
@@ -29,6 +25,8 @@ import {
 } from "../components/website-redesign/page-grid";
 import enUS from "../i18n/en-US";
 import { withDefaultSocialImage } from "../seo";
+
+const DESKTOP_PLATFORM_NAME = "macOS";
 
 const SECTION_HEADING_CLASS =
   "font-[family-name:var(--b-font-sans)] text-[32px] font-medium leading-[1.1] tracking-[-0.02em] text-[var(--b-text-primary)]";
@@ -50,12 +48,6 @@ export default function TemplatesPage() {
   const t = useT();
   const { locale } = useLocale();
   const appsCutover = useAppsDomainCutover();
-  const apps = appsCutover
-    ? [
-        ...featuredTemplates,
-        ...templates.filter((template) => template.slug === "chat"),
-      ]
-    : featuredTemplates;
   const { apps: seedApps } = useLoaderData<typeof loader>();
   const { data: communityCatalog } = useActionQuery(
     "list-community-apps",
@@ -67,6 +59,13 @@ export default function TemplatesPage() {
   );
   const communityApps: CommunityApp[] = communityCatalog?.apps ?? seedApps;
   const [searchParams] = useSearchParams();
+  const legacyPath = sitePathForLocale("/apps/legacy", locale);
+  const legacyView = Boolean(useMatch(legacyPath));
+  const showLaunchApps = appsCutover && !legacyView;
+  const appsPath = sitePathForLocale("/apps", locale);
+  const previewQuery = appsCutover
+    ? appsDomainCutoverPreviewQuery(searchParams)
+    : "";
   const submissionReceived =
     searchParams.get("community-submission") === "received";
 
@@ -78,7 +77,7 @@ export default function TemplatesPage() {
           the footer. GridInner keeps the content on the same max-w-site measure
           the rules are drawn on. */}
       <PageSection as="main" className="templates-index-page">
-        <GridInner className="min-w-0 px-4 pb-24 pt-20 sm:px-6 lg:pt-[200px]">
+        <GridInner className="min-w-0 px-4 pb-24 pt-20 sm:px-6 lg:pt-[var(--spacing-40)]">
           <header className="max-w-[805px]">
             <h1 className="m-0 font-[family-name:var(--b-font-sans)] text-[length:var(--b-t-heading-2)] font-medium leading-[1.05] tracking-[-0.03em] text-[var(--b-text-primary)]">
               {t("templatesPage.title")}
@@ -89,6 +88,26 @@ export default function TemplatesPage() {
                 {t("templatesPage.body")}
               </span>
             </p>
+            {showLaunchApps ? (
+              <div className="mt-6 flex flex-wrap items-center gap-x-[var(--spacing-3)] gap-y-2">
+                <Button
+                  variant="cta"
+                  icon={null}
+                  aria-describedby="desktop-download-platform"
+                  href={sitePathForLocale("/download", locale)}
+                  className="max-sm:whitespace-normal max-sm:text-center max-sm:text-balance max-sm:leading-snug"
+                >
+                  {t("templatesPage.downloadDesktopApp")}
+                </Button>
+                <span
+                  id="desktop-download-platform"
+                  className="font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] text-[var(--b-text-secondary)]"
+                >
+                  {DESKTOP_PLATFORM_NAME} ·{" "}
+                  {t("downloadPage.platforms.mac.gridPrimary")}
+                </span>
+              </div>
+            ) : null}
           </header>
 
           {/* The section breaks out of the page's horizontal padding so its top
@@ -103,49 +122,41 @@ export default function TemplatesPage() {
                 stub of rule between the top rule and the card band. The
                 negative margin and the padding cancel out, so the heading text
                 stays on the same measure as the page header. */}
-            <div className="-mx-[15px] bg-[var(--b-bg-page)] px-[15px] pt-16 pb-6 sm:-mx-[23px] sm:px-[23px]">
+            <div className="-mx-[15px] flex flex-wrap items-center justify-between gap-4 bg-[var(--b-bg-page)] px-[15px] pt-16 pb-6 sm:-mx-[23px] sm:px-[23px]">
               <h2
                 id="first-party-apps-heading"
                 className={`m-0 ${SECTION_HEADING_CLASS}`}
               >
-                {t("templatesPage.firstPartyTitle")}
+                {t(
+                  legacyView
+                    ? "templatesPage.legacyApps"
+                    : "templatesPage.firstPartyTitle",
+                )}
               </h2>
+              {legacyView ? (
+                <Button variant="secondary" href={appsPath + previewQuery}>
+                  {t("homepage.footer.apps")}
+                </Button>
+              ) : null}
             </div>
             {/* Breaks back out of the section's padding so cards fill the
                 content measure while keeping their gutters. */}
             <div className="-mx-4 grid min-w-0 gap-1 bg-[var(--b-bg-page)] p-0 sm:-mx-6 sm:grid-cols-2 lg:grid-cols-3">
-              {apps.map((template) => (
-                <TemplateCard
-                  key={template.name}
-                  template={template}
-                  appsCutover={appsCutover}
-                />
-              ))}
-            </div>
-            {appsCutover ? (
-              <details className="mt-4 text-sm text-[var(--b-text-muted)]">
-                <summary className="w-fit cursor-pointer underline underline-offset-2">
-                  {t("templatesPage.viewLegacyApps")}
-                </summary>
-                <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 p-0 [&>li]:list-none">
-                  {LEGACY_APP_SLUGS.map((slug) => (
-                    <li key={slug}>
-                      <a
-                        className="text-[var(--b-text-link)] underline underline-offset-2"
-                        href={legacyAppUrl(slug)}
-                      >
-                        {slug === "dispatch"
-                          ? "Slack"
-                          : slug === "clips"
-                            ? "Meeting notes"
-                            : slug === "slides"
-                              ? "Decks"
-                              : slug.charAt(0).toUpperCase() + slug.slice(1)}
-                      </a>
-                    </li>
+              {showLaunchApps
+                ? LAUNCH_APP_SLUGS.map((slug) => (
+                    <TemplateCard key={slug} launchApp={slug} />
+                  ))
+                : featuredTemplates.map((template) => (
+                    <TemplateCard key={template.slug} template={template} />
                   ))}
-                </ul>
-              </details>
+            </div>
+            {showLaunchApps ? (
+              <Link
+                to={legacyPath + previewQuery}
+                className="mt-6 inline-block text-sm text-[var(--b-text-secondary)] underline underline-offset-2 hover:text-[var(--b-text-primary)]"
+              >
+                {t("templatesPage.legacyApps")}
+              </Link>
             ) : null}
           </section>
 

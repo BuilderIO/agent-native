@@ -19,11 +19,15 @@ import { parse } from "yaml";
 import {
   DEFAULT_NPM_AVAILABILITY_TIMEOUT_MS,
   NPM_PUBLISH_PACKAGE_NAMES,
-  ensureLocalRuntimeDependenciesAvailable,
+  installDependencyNames,
   isAlreadyStaged,
-  preparePackagesForTagging,
+  isTransientRegistryError,
+  planDistTagMove,
+  promoteDistTags,
   publishNotFoundCause,
   publishNotFoundHint,
+  supportsTrustedDistTag,
+  waitForEach,
 } from "./changeset-publish-sequential.ts";
 import {
   raiseReleasedCorePeerFloors,
@@ -1356,7 +1360,6 @@ esac
 
   it("allows npm propagation to settle before failing a publish", () => {
     assert.equal(DEFAULT_NPM_AVAILABILITY_TIMEOUT_MS, 30 * 60_000);
-    assert.match(publisherSource, /preparePackagesForTagging\(/);
   });
 
   it("waits for npm staged versions to become fetchable before tagging", () => {
@@ -2880,164 +2883,236 @@ esac
     });
   });
 
-  it("waits until local runtime packages are fetchable before publishing dependents", async () => {
-    const core = {
-      dir: "packages/core",
-      name: "@agent-native/core",
-      version: "0.213.0",
-      packageJson: { name: "@agent-native/core", version: "0.213.0" },
-    };
-    const dispatchPackage = {
-      dir: "packages/dispatch",
-      name: "@agent-native/dispatch",
-      version: "0.40.32",
+  describe("staged dist-tag promotion", () => {
+    const publishPackage = (
+      name: string,
+      packageJson: Record<string, unknown> = {},
+    ) => ({
+      dir: `packages/${name}`,
+      name: `@agent-native/${name}`,
+      version: "1.0.0",
       packageJson: {
-        name: "@agent-native/dispatch",
-        version: "0.40.32",
-        dependencies: { "@agent-native/core": "^0.213.0" },
-        devDependencies: { "@agent-native/toolkit": "^0.0.0" },
-        peerDependencies: { "@agent-native/pinpoint": "^0.0.0" },
+        name: `@agent-native/${name}`,
+        version: "1.0.0",
+        ...packageJson,
       },
-    };
-    const fetchable = new Set<string>();
-    const failed = new Set<string>();
-    const checks: string[] = [];
+    });
 
-    await ensureLocalRuntimeDependenciesAvailable(
-      dispatchPackage,
-      [core, dispatchPackage],
-      async (dependency) => {
-        checks.push(dependency.name);
-      },
-      fetchable,
-      failed,
-    );
+    it("counts dependencies and peers, but not devDependencies, as needed on install", () => {
+      const toolkit = publishPackage("toolkit", {
+        dependencies: { "@agent-native/design-system": "^1.0.0" },
+        optionalDependencies: { "@agent-native/otel": "^1.0.0" },
+        peerDependencies: { "@agent-native/core": ">=1.0.0-0" },
+        devDependencies: { "@agent-native/skills": "^1.0.0" },
+      });
 
-    assert.deepEqual(checks, ["@agent-native/core"]);
-    assert.deepEqual([...fetchable], ["@agent-native/core"]);
+      assert.deepEqual(installDependencyNames(toolkit).sort(), [
+        "@agent-native/core",
+        "@agent-native/design-system",
+        "@agent-native/otel",
+      ]);
+    });
 
-    await ensureLocalRuntimeDependenciesAvailable(
-      dispatchPackage,
-      [core, dispatchPackage],
-      async (dependency) => {
-        checks.push(dependency.name);
-      },
-      fetchable,
-      failed,
-    );
-    assert.deepEqual(checks, ["@agent-native/core"]);
-  });
+    it("moves dependencies first and holds back everything that needs a package that did not move", async () => {
+      const core = publishPackage("core");
+      const toolkit = publishPackage("toolkit", {
+        dependencies: { "@agent-native/design-system": "^1.0.0" },
+        peerDependencies: { "@agent-native/core": ">=1.0.0-0" },
+      });
+      const dispatchPackage = publishPackage("dispatch", {
+        dependencies: { "@agent-native/toolkit": "^1.0.0" },
+      });
+      const otel = publishPackage("otel", {
+        peerDependencies: { "@agent-native/core": ">=1.0.0-0" },
+      });
+      const moves: string[] = [];
 
-  it("marks an unavailable dependency failed and skips later dependents", async () => {
-    const core = {
-      dir: "packages/core",
-      name: "@agent-native/core",
-      version: "0.213.0",
-      packageJson: { name: "@agent-native/core", version: "0.213.0" },
-    };
-    const dispatchPackage = {
-      dir: "packages/dispatch",
-      name: "@agent-native/dispatch",
-      version: "0.40.32",
-      packageJson: {
-        name: "@agent-native/dispatch",
-        version: "0.40.32",
-        dependencies: { "@agent-native/core": "^0.213.0" },
-      },
-    };
-    const toolkitPackage = {
-      dir: "packages/toolkit",
-      name: "@agent-native/toolkit",
-      version: "0.14.0",
-      packageJson: {
-        name: "@agent-native/toolkit",
-        version: "0.14.0",
-        dependencies: { "@agent-native/core": "^0.213.0" },
-      },
-    };
-    const fetchable = new Set<string>();
-    const failed = new Set<string>();
-    const checks: string[] = [];
-
-    await assert.rejects(
-      ensureLocalRuntimeDependenciesAvailable(
-        dispatchPackage,
-        [core, dispatchPackage, toolkitPackage],
-        async (dependency) => {
-          checks.push(dependency.name);
-          throw new Error(`${dependency.name} is not fetchable`);
+      const result = await promoteDistTags(
+        [core, toolkit, dispatchPackage, otel],
+        new Set(["@agent-native/design-system"]),
+        async (pkg) => {
+          moves.push(pkg.name);
         },
-        fetchable,
-        failed,
-      ),
-      /@agent-native\/core is not fetchable/,
-    );
-    assert.deepEqual([...failed], ["@agent-native/core"]);
+      );
 
-    await assert.rejects(
-      ensureLocalRuntimeDependenciesAvailable(
-        toolkitPackage,
-        [core, dispatchPackage, toolkitPackage],
-        async (dependency) => {
-          checks.push(dependency.name);
+      assert.deepEqual(moves, ["@agent-native/core", "@agent-native/otel"]);
+      assert.deepEqual(result.moved, [core, otel]);
+      assert.deepEqual(
+        result.failures.map(({ pkg }) => pkg.name),
+        ["@agent-native/toolkit", "@agent-native/dispatch"],
+      );
+      assert.match(
+        String(result.failures[0]?.error),
+        /needs @agent-native\/design-system/,
+      );
+    });
+
+    it("holds back the dependents of a package whose own tag move fails", async () => {
+      const core = publishPackage("core");
+      const otel = publishPackage("otel", {
+        peerDependencies: { "@agent-native/core": ">=1.0.0-0" },
+      });
+      const skills = publishPackage("skills");
+      const moves: string[] = [];
+
+      const result = await promoteDistTags(
+        [core, otel, skills],
+        new Set(),
+        async (pkg) => {
+          if (pkg.name === "@agent-native/core") {
+            throw new Error("npm refused the move");
+          }
+          moves.push(pkg.name);
         },
-        fetchable,
-        failed,
-      ),
-      /@agent-native\/toolkit depends on failed local runtime package: @agent-native\/core/,
-    );
-    assert.deepEqual(checks, ["@agent-native/core"]);
-  });
+      );
 
-  it("does not retry failed availability checks before tagging independent packages", async () => {
-    const core = {
-      dir: "packages/core",
-      name: "@agent-native/core",
-      version: "0.213.0",
-      packageJson: { name: "@agent-native/core", version: "0.213.0" },
-    };
-    const dispatchPackage = {
-      dir: "packages/dispatch",
-      name: "@agent-native/dispatch",
-      version: "0.40.32",
-      packageJson: { name: "@agent-native/dispatch", version: "0.40.32" },
-    };
-    const unrelatedPackage = {
-      dir: "packages/otel",
-      name: "@agent-native/otel",
-      version: "0.1.14",
-      packageJson: { name: "@agent-native/otel", version: "0.1.14" },
-    };
-    const fetchable = new Set<string>();
-    const failed = new Set(["@agent-native/core"]);
-    const checks: string[] = [];
+      assert.deepEqual(moves, ["@agent-native/skills"]);
+      assert.deepEqual(
+        result.failures.map(({ pkg, error }) => [pkg.name, String(error)]),
+        [
+          ["@agent-native/core", "Error: npm refused the move"],
+          [
+            "@agent-native/otel",
+            "Error: @agent-native/otel@1.0.0 is not moved to latest because it needs @agent-native/core, which did not move",
+          ],
+        ],
+      );
+    });
 
-    const result = await preparePackagesForTagging(
-      [core, dispatchPackage, unrelatedPackage],
-      async (pkg) => {
-        checks.push(pkg.name);
-        if (pkg.name === "@agent-native/dispatch") {
-          throw new Error("dispatch is not fetchable");
+    it("moves a tag forward, skips one already set, and refuses to move one backwards", () => {
+      const core = publishPackage("core");
+      const time = {
+        "0.9.0": "2026-11-01T00:00:00.000Z",
+        "1.0.0": "2026-11-02T00:00:00.000Z",
+        "1.1.0": "2026-11-03T00:00:00.000Z",
+      };
+
+      assert.equal(
+        planDistTagMove(core, "dev-x", { "dist-tags": {}, time }),
+        "move",
+      );
+      assert.equal(
+        planDistTagMove(core, "latest", {
+          "dist-tags": { latest: "0.9.0" },
+          time,
+        }),
+        "move",
+      );
+      assert.equal(
+        planDistTagMove(core, "latest", {
+          "dist-tags": { latest: "1.0.0" },
+          time,
+        }),
+        "already-set",
+      );
+      assert.throws(
+        () =>
+          planDistTagMove(core, "latest", {
+            "dist-tags": { latest: "1.1.0" },
+            time,
+          }),
+        /superseded/,
+      );
+      assert.throws(
+        () =>
+          planDistTagMove(core, "latest", {
+            "dist-tags": { latest: "0.9.0" },
+            time: { "0.9.0": time["0.9.0"] },
+          }),
+        /no publish time/,
+      );
+    });
+
+    it("waits for every package and reports each one that never settles", async () => {
+      const core = publishPackage("core");
+      const toolkit = publishPackage("toolkit");
+      const otel = publishPackage("otel");
+      const checked: string[] = [];
+
+      const result = await waitForEach([core, toolkit, otel], async (pkg) => {
+        checked.push(pkg.name);
+        if (pkg.name === "@agent-native/toolkit") {
+          throw new Error("toolkit is not fetchable");
         }
-      },
-      fetchable,
-      failed,
-    );
+      });
 
-    assert.deepEqual(checks, ["@agent-native/dispatch", "@agent-native/otel"]);
-    assert.deepEqual(result.packages, [unrelatedPackage]);
-    assert.deepEqual(
-      result.failures.map(({ pkg, error }) => [
-        pkg.name,
-        (error as Error).message,
-      ]),
-      [["@agent-native/dispatch", "dispatch is not fetchable"]],
-    );
-    assert.deepEqual(
-      [...failed],
-      ["@agent-native/core", "@agent-native/dispatch"],
-    );
-    assert.deepEqual([...fetchable], ["@agent-native/otel"]);
+      assert.deepEqual(checked.sort(), [
+        "@agent-native/core",
+        "@agent-native/otel",
+        "@agent-native/toolkit",
+      ]);
+      assert.deepEqual(result.packages, [core, otel]);
+      assert.deepEqual(
+        result.failures.map(({ pkg, error }) => [pkg.name, String(error)]),
+        [["@agent-native/toolkit", "Error: toolkit is not fetchable"]],
+      );
+    });
+
+    it("requires an npm that can move dist-tags over OIDC", () => {
+      assert.equal(supportsTrustedDistTag("11.19.1\n"), false);
+      assert.equal(supportsTrustedDistTag("11.21.0"), true);
+      assert.equal(supportsTrustedDistTag("12.1.4"), false);
+      assert.equal(supportsTrustedDistTag("12.2.0"), true);
+      assert.equal(supportsTrustedDistTag("13.0.0"), true);
+      assert.throws(
+        () => supportsTrustedDistTag("not a version"),
+        /Unrecognized/,
+      );
+    });
+
+    it("retries only registry errors that a retry can change", () => {
+      assert.equal(isTransientRegistryError("npm error code E503"), true);
+      assert.equal(isTransientRegistryError("npm error code ECONNRESET"), true);
+      assert.equal(isTransientRegistryError("npm error code E403"), false);
+      assert.equal(isTransientRegistryError("npm error code EOTP"), false);
+    });
+
+    it("installs that npm before every job that runs the publisher", () => {
+      for (const jobName of [
+        "publish-nightly",
+        "publish-dev-snapshot",
+        "release",
+      ]) {
+        const steps = (jobs[jobName] as Workflow).steps as Workflow[];
+        const install = steps.findIndex(
+          (step) => step.name === "Install npm with trusted dist-tag support",
+        );
+        const publish = steps.findIndex((step) =>
+          `${step.run ?? ""}${(step.with as Workflow | undefined)?.publish ?? ""}`.includes(
+            "scripts/changeset-publish-sequential.ts",
+          ),
+        );
+        assert.ok(install >= 0, `${jobName} installs npm`);
+        assert.ok(
+          install < publish,
+          `${jobName} installs npm before publishing`,
+        );
+        const version = /npm@(\d+\.\d+\.\d+)/.exec(
+          String(steps[install]?.run),
+        )?.[1];
+        assert.ok(
+          version && supportsTrustedDistTag(version),
+          `${jobName} npm ${version}`,
+        );
+      }
+    });
+
+    it("sends the workspace every package version it pins", () => {
+      const notifyRun = (
+        (jobs["notify-downstream"] as Workflow).steps as Workflow[]
+      )
+        .map((step) => String(step.run ?? ""))
+        .join("\n");
+      for (const field of [
+        "core_version",
+        "dispatch_version",
+        "toolkit_version",
+        "agentkit_version",
+        "otel_version",
+      ]) {
+        assert.match(notifyRun, new RegExp(`${field}:\\$`));
+      }
+    });
   });
 
   describe("dev snapshot publishing", () => {

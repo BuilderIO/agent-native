@@ -73,6 +73,7 @@ const jaJP = {
   header: {
     docs: "ドキュメント",
     templates: "アプリ",
+    download: "ダウンロード",
     skills: "スキル",
     searchAria: "ドキュメントを検索",
     searchPlaceholder: "ドキュメントを検索...",
@@ -612,12 +613,38 @@ const jaJP = {
     },
   },
   templatesPage: {
-    previewBadge: "プレビュー",
+    launchApps: {
+      mail: {
+        name: "メール",
+        description: "メールを読み、整理し、返信できます。",
+      },
+      calendar: {
+        name: "カレンダー",
+        description: "週の予定を立て、会議を設定できます。",
+      },
+      content: {
+        name: "ドキュメント",
+        description: "共有ドキュメントを作成して整理できます。",
+      },
+      "team-chat": {
+        name: "チームチャット",
+        description: "チャンネルやスレッドでチームと会話できます。",
+      },
+      design: {
+        name: "デザイン",
+        description: "アイデアを操作できるプロトタイプにできます。",
+      },
+      clips: {
+        name: "クリップ",
+        description: "画面を録画して手順を共有できます。",
+      },
+    },
     title: "あなたが所有するオープンソースのエージェントネイティブ アプリ",
     eyebrow: "動く app から始め、agent に進化させます。",
     body: "すべてをカスタマイズできます。",
     firstPartyTitle: "Agent-Native が作成",
-    viewLegacyApps: "旧アプリを表示",
+    downloadDesktopApp: "デスクトップアプリをダウンロード",
+    legacyApps: "旧アプリ",
     community:
       "空のアプリから始めたい場合は、フレームワークガイドでゼロから始められます。",
     createYourOwn: "ゼロから始める",
@@ -2644,6 +2671,7 @@ const jaJP = {
     databaseProviders: "データベースプロバイダー",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",

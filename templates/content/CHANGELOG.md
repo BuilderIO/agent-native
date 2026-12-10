@@ -7,6 +7,7 @@ time from the command menu (Cmd+K → "What's new").
 
 ### Improved
 
+- Pages open ready to type sooner, especially ones nobody has opened in the editor yet, like rows an agent wrote. Opening a page from the sidebar or a collection now asks for its live copy at the same time as the page, and the server builds a missing live copy from the saved text instead of waiting for your browser to build it and send it back.
 - Analytics charts in a page now update on their own when someone who can edit the page opens it. A chart whose copy is over an hour old asks Analytics again, one chart at a time. The page saves the new copy only if the numbers changed, or once a day to keep the chart's date current, so its history doesn't fill up with refreshes. People who can only read the page see the last saved copy, and their opening never reaches Analytics.
 
 ### Fixed
