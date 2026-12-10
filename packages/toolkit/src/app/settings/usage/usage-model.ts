@@ -21,6 +21,7 @@ export interface UsageBilling {
 
 export interface UsageAmounts {
   costCents: number;
+  unavailableCalls?: number;
   builderCredits?: number;
   estimatedBuilderCredits?: number;
   otherCostCents?: number;
@@ -74,6 +75,7 @@ export interface UsageRecentMetric extends UsageAmounts {
   model: string;
   prompt: string | null;
   promptSource: UsageTextSource;
+  costUnavailable?: boolean;
 }
 
 export type UsageToolCallMetrics =

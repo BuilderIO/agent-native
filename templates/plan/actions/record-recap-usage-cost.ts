@@ -16,7 +16,7 @@ type CostEstimator = (
   model: string,
   cacheReadTokens: number,
   cacheWriteTokens: number,
-) => number;
+) => number | null;
 
 export function resolveRecapUsageCost(
   input: RecapUsageCostInput,
@@ -36,14 +36,15 @@ export function resolveRecapUsageCost(
       "A cost estimator is required for standard recap backends.",
     );
   }
-  return {
-    costCentsX100: estimateCost(
-      input.inputTokens,
-      input.outputTokens,
-      input.model,
-      input.cacheReadTokens,
-      input.cacheWriteTokens,
-    ),
-    costSource: "estimated",
-  };
+  const costCentsX100 = estimateCost(
+    input.inputTokens,
+    input.outputTokens,
+    input.model,
+    input.cacheReadTokens,
+    input.cacheWriteTokens,
+  );
+  if (costCentsX100 == null) {
+    return { costCentsX100: null, costSource: "unavailable" };
+  }
+  return { costCentsX100, costSource: "estimated" };
 }

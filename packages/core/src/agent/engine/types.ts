@@ -157,6 +157,8 @@ export type EngineEvent =
       outputTokens: number;
       cacheReadTokens?: number;
       cacheWriteTokens?: number;
+      /** The part of `cacheWriteTokens` written with the 1h TTL; the rest is 5m. */
+      cacheWrite1hTokens?: number;
       totalTokens?: number;
       reasoningTokens?: number;
       builderCreditsUsed?: number;

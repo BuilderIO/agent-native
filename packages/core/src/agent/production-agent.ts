@@ -273,6 +273,7 @@ import {
 } from "../shared/test-traffic.js";
 import { trackQuestionIntakeExposure } from "../tracking/index.js";
 import type { TrackingMeta } from "../tracking/registry.js";
+import { estimateUsageCost } from "../usage/store.js";
 import { actionPreparationContinuationNote } from "./action-continuation-guidance.js";
 import { agentErrorDetails } from "./action-error-details.js";
 import {
@@ -4634,6 +4635,16 @@ export interface AgentLoopUsage {
   outputTokens: number;
   cacheReadTokens: number;
   cacheWriteTokens: number;
+  /** The part of `cacheWriteTokens` written with the 1h TTL; the rest is 5m. */
+  cacheWrite1hTokens?: number;
+  /**
+   * Sum of each model call's own estimate. Calls are priced one by one
+   * because a rate can depend on a single request's prompt length, which a
+   * run total no longer carries. Calls with no rate count in `unpricedCalls`
+   * and add nothing here.
+   */
+  estimatedCostCentsX100?: number;
+  unpricedCalls?: number;
   builderCreditsUsed?: number;
   engineName?: string;
   model: string;
@@ -4669,6 +4680,9 @@ export function mergeAgentLoopUsage(
   total.cacheReadTokens += next.cacheReadTokens;
   total.cacheWriteTokens += next.cacheWriteTokens;
   for (const key of [
+    "cacheWrite1hTokens",
+    "estimatedCostCentsX100",
+    "unpricedCalls",
     "builderCreditsUsed",
     "llmCalls",
     "followUpMs",
@@ -9288,11 +9302,23 @@ async function runAgentLoopInternal(opts: {
             } else if (event.type === "assistant-content") {
               assistantContent = event.parts;
             } else if (event.type === "usage") {
+              const callCost = estimateUsageCost({
+                inputTokens: event.inputTokens,
+                outputTokens: event.outputTokens,
+                model,
+                cacheReadTokens: event.cacheReadTokens ?? 0,
+                cacheWriteTokens: event.cacheWriteTokens ?? 0,
+                cacheWrite1hTokens: event.cacheWrite1hTokens ?? 0,
+              });
               const eventUsage = {
                 inputTokens: event.inputTokens,
                 outputTokens: event.outputTokens,
                 cacheReadTokens: event.cacheReadTokens ?? 0,
                 cacheWriteTokens: event.cacheWriteTokens ?? 0,
+                cacheWrite1hTokens: event.cacheWrite1hTokens ?? 0,
+                estimatedCostCentsX100:
+                  callCost.status === "priced" ? callCost.centsX100 : 0,
+                unpricedCalls: callCost.status === "priced" ? 0 : 1,
                 engineName: opts.engine.name,
                 model,
                 ...(event.builderCreditsUsed !== undefined
@@ -9303,6 +9329,13 @@ async function runAgentLoopInternal(opts: {
               usage.outputTokens += eventUsage.outputTokens;
               usage.cacheReadTokens += eventUsage.cacheReadTokens;
               usage.cacheWriteTokens += eventUsage.cacheWriteTokens;
+              usage.cacheWrite1hTokens =
+                (usage.cacheWrite1hTokens ?? 0) + eventUsage.cacheWrite1hTokens;
+              usage.estimatedCostCentsX100 =
+                (usage.estimatedCostCentsX100 ?? 0) +
+                eventUsage.estimatedCostCentsX100;
+              usage.unpricedCalls =
+                (usage.unpricedCalls ?? 0) + eventUsage.unpricedCalls;
               if (completingFollowUpSuggestions) {
                 usage.followUpInputTokens =
                   (usage.followUpInputTokens ?? 0) + eventUsage.inputTokens;
@@ -9455,6 +9488,9 @@ async function runAgentLoopInternal(opts: {
             usage.outputTokens = 0;
             usage.cacheReadTokens = 0;
             usage.cacheWriteTokens = 0;
+            usage.cacheWrite1hTokens = 0;
+            usage.estimatedCostCentsX100 = 0;
+            usage.unpricedCalls = 0;
             usage.model = fallbackModel;
             // The sibling shares the throttled quota, so it gets this one
             // attempt; a fresh retry budget only re-hits the same limit.
@@ -19218,6 +19254,9 @@ export function createProductionAgentHandler(
                     outputTokens: subUsage.outputTokens,
                     cacheReadTokens: subUsage.cacheReadTokens,
                     cacheWriteTokens: subUsage.cacheWriteTokens,
+                    cacheWrite1hTokens: subUsage.cacheWrite1hTokens,
+                    estimatedCostCentsX100: subUsage.estimatedCostCentsX100,
+                    unpricedCalls: subUsage.unpricedCalls,
                     builderCreditsUsed: subUsage.builderCreditsUsed,
                     engineName: engine.name,
                     model: subUsage.model,
@@ -19391,18 +19430,8 @@ export function createProductionAgentHandler(
           internalContinuation,
           send,
           signal,
-          onUsage: (usage: AgentLoopUsage) => {
-            turnUsage.inputTokens += usage.inputTokens;
-            turnUsage.outputTokens += usage.outputTokens;
-            turnUsage.cacheReadTokens += usage.cacheReadTokens;
-            turnUsage.cacheWriteTokens += usage.cacheWriteTokens;
-            if (usage.builderCreditsUsed !== undefined) {
-              turnUsage.builderCreditsUsed =
-                (turnUsage.builderCreditsUsed ?? 0) + usage.builderCreditsUsed;
-            }
-            turnUsage.engineName = usage.engineName ?? turnUsage.engineName;
-            turnUsage.model = usage.model;
-          },
+          onUsage: (usage: AgentLoopUsage) =>
+            mergeAgentLoopUsage(turnUsage, usage),
           ownerEmail,
           orgId: getRequestOrgId() ?? null,
           appId: options.appId,
@@ -19733,6 +19762,9 @@ export function createProductionAgentHandler(
                 outputTokens: turnUsage.outputTokens,
                 cacheReadTokens: turnUsage.cacheReadTokens,
                 cacheWriteTokens: turnUsage.cacheWriteTokens,
+                cacheWrite1hTokens: turnUsage.cacheWrite1hTokens,
+                estimatedCostCentsX100: turnUsage.estimatedCostCentsX100,
+                unpricedCalls: turnUsage.unpricedCalls,
                 builderCreditsUsed: turnUsage.builderCreditsUsed,
                 engineName: engine.name,
                 model: turnUsage.model,

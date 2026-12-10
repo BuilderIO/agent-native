@@ -1732,6 +1732,8 @@ const messages: ToolkitAgentChatTranslation = {
   "usage.estimatedBuilderCredits": "~{{amount}} 예상 크레딧",
   "usage.otherUsdSpend": "{{amount}} 기타 USD",
   "usage.noBuilderCredits": "Builder 크레딧 0",
+  "usage.costAtLeast": "최소 {{amount}}",
+  "usage.unpricedNote": "금액에는 가격을 알 수 없는 호출이 포함되지 않습니다.",
   "usage.otherUnclassifiedSpend": "기타 또는 분류되지 않은 USD 사용액",
   "usage.providerSpendDetail": "Builder 청구 외 제공업체 사용 또는 이전 호출",
   "usage.providerSpendToday": "오늘 기타 또는 분류되지 않은 사용량: {{amount}}",
@@ -1748,6 +1750,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.insights.handledRecovered_other":
     "도구 오류 {{count}}건에서 멈추지 않고 복구했습니다.",
   "observability.insights.avgPerPrompt": "프롬프트당 평균",
+  "observability.insights.costUnavailable": "사용 불가",
+  "observability.insights.spentUnavailable":
+    "최근 {{days}}일간의 지출을 확인할 수 없습니다.",
   "observability.insights.completed": "완료",
   "observability.insights.completedDetail": "최근 {{total}}개 중 {{done}}개",
   "observability.insights.completedRecovered_other":

@@ -31,7 +31,11 @@ export interface TraceSpan {
   outputTokens: number;
   cacheReadTokens: number;
   cacheWriteTokens: number;
+  /** The part of `cacheWriteTokens` written with the 1h TTL; the rest is 5m. */
+  cacheWrite1hTokens?: number;
   costCentsX100: number;
+  /** The model call could not be priced; `costCentsX100` is then 0 but not a known zero. */
+  costUnavailable?: boolean;
   durationMs: number;
   status: SpanStatus;
   errorMessage: string | null;
@@ -55,6 +59,8 @@ export interface TraceSummary {
   failedTools: number;
   totalDurationMs: number;
   totalCostCentsX100: number;
+  /** Some model call could not be priced; `totalCostCentsX100` is then a floor, not the spend. */
+  costUnavailable?: boolean;
   totalInputTokens: number;
   totalOutputTokens: number;
   model: string;

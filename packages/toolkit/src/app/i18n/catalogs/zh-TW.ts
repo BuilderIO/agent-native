@@ -1633,6 +1633,8 @@ const messages: ToolkitAgentChatTranslation = {
   "usage.estimatedBuilderCredits": "~{{amount}} 預估點數",
   "usage.otherUsdSpend": "{{amount}} 其他 USD",
   "usage.noBuilderCredits": "Builder 點數 0",
+  "usage.costAtLeast": "至少 {{amount}}",
+  "usage.unpricedNote": "金額不包含價格未知的呼叫。",
   "usage.otherUnclassifiedSpend": "其他或未分類的 USD 支出",
   "usage.providerSpendDetail": "Builder 計費以外的供應商使用量或舊呼叫",
   "usage.providerSpendToday": "今日其他或未分類的使用量：{{amount}}",
@@ -1649,6 +1651,8 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.insights.handledRecovered_other":
     "從 {{count}} 個工具錯誤中恢復，未中斷執行。",
   "observability.insights.avgPerPrompt": "每個提示詞的平均值",
+  "observability.insights.costUnavailable": "無法使用",
+  "observability.insights.spentUnavailable": "過去 {{days}} 天的支出無法使用。",
   "observability.insights.completed": "已完成",
   "observability.insights.completedDetail": "最近 {{total}} 個中的 {{done}} 個",
   "observability.insights.completedRecovered_other":

@@ -823,6 +823,18 @@
     {
       "name": "observability-org-scope-legacy-threads",
       "checksum": "e9e749744df6b0e4"
+    },
+    {
+      "name": "trace-span-cache-write-1h-tokens",
+      "checksum": "3efc9fc098817a2a"
+    },
+    {
+      "name": "trace-span-cost-unavailable",
+      "checksum": "2bc15a0db7a887a4"
+    },
+    {
+      "name": "trace-summary-cost-unavailable",
+      "checksum": "4494d691d5aa6bc7"
     }
   ],
   "observational_memory": [
@@ -1277,6 +1289,10 @@
     {
       "name": "indexes",
       "checksum": null
+    },
+    {
+      "name": "cache-write-1h-tokens",
+      "checksum": "987ebcae0220c44c"
     }
   ],
   "usage_alerts": [

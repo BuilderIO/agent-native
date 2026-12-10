@@ -740,7 +740,7 @@ async function loadDailyAndMonthlyUsage(usage: {
           ) AS unclassified_calls,
           COUNT(*) FILTER (
             WHERE engine_name = 'builder' AND builder_credits_used IS NULL
-              AND cost_source = 'unavailable' AND cost_cents_x100 <= 0
+              AND cost_source = 'unavailable'
           ) AS unpriced_builder_calls,
           COUNT(*) AS calls,
           SUM(CASE WHEN label = 'chat' THEN 1 ELSE 0 END) AS chat_calls,

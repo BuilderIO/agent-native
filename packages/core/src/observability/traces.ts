@@ -801,6 +801,7 @@ export async function instrumentAgentLoop(opts: {
     model: string,
     cacheReadTokens?: number,
     cacheWriteTokens?: number,
+    cacheWrite1hTokens?: number,
   ) => number;
   let calculateCost: CostCalculator | undefined;
   const calculateUsageCost = (
@@ -814,6 +815,7 @@ export async function instrumentAgentLoop(opts: {
         callUsage.model,
         callUsage.cacheReadTokens,
         callUsage.cacheWriteTokens,
+        callUsage.cacheWrite1hTokens,
       );
     } catch {
       // coercion-ok: cost estimation is enrichment and cannot fail tracing.
@@ -1576,20 +1578,32 @@ export async function instrumentAgentLoop(opts: {
       }
 
       let costCentsX100 = 0;
+      let costUnavailable = false;
       try {
-        ({ calculateCost } = await import("../usage/store.js"));
-        if (usage) {
-          costCentsX100 = calculateCost(
-            usage.inputTokens,
-            usage.outputTokens,
-            usage.model,
-            usage.cacheReadTokens,
-            usage.cacheWriteTokens,
-          );
+        const pricing = await import("../usage/store.js");
+        calculateCost = pricing.calculateCost;
+        if (usage?.unpricedCalls) {
+          costCentsX100 = usage.estimatedCostCentsX100 ?? 0;
+          costUnavailable = true;
+        } else if (usage) {
+          if (usage.estimatedCostCentsX100 != null) {
+            costCentsX100 = usage.estimatedCostCentsX100;
+          } else if (pricing.hasRequestSizePricing(usage.model)) {
+            costUnavailable = true;
+          } else {
+            costCentsX100 = calculateCost(
+              usage.inputTokens,
+              usage.outputTokens,
+              usage.model,
+              usage.cacheReadTokens,
+              usage.cacheWriteTokens,
+              usage.cacheWrite1hTokens,
+            );
+          }
         }
-        // Cost estimation is enrichment: a pricing-table miss leaves the span
-        // without a cost rather than failing the trace.
-      } catch {} // coercion-ok: see above
+      } catch {
+        costUnavailable = true;
+      }
 
       // A cut-off run never reaches the loop's outcome classification, so stand in
       // for it here rather than reporting no terminal state at all. `failed` +
@@ -1751,10 +1765,11 @@ export async function instrumentAgentLoop(opts: {
                 callUsage.model,
                 callUsage.cacheReadTokens,
                 callUsage.cacheWriteTokens,
+                callUsage.cacheWrite1hTokens,
               );
-              // Cost estimation is enrichment: a pricing-table miss leaves the
-              // generation without a cost rather than failing the trace.
-            } catch {} // coercion-ok: see above
+            } catch {
+              // coercion-ok: the undefined cost is persisted as costUnavailable on the span.
+            }
           }
           const generationStatus =
             generation.stopReason === "error" ||
@@ -1818,7 +1833,11 @@ export async function instrumentAgentLoop(opts: {
             outputTokens: callUsage?.outputTokens ?? 0,
             cacheReadTokens: callUsage?.cacheReadTokens ?? 0,
             cacheWriteTokens: callUsage?.cacheWriteTokens ?? 0,
+            cacheWrite1hTokens: callUsage?.cacheWrite1hTokens ?? 0,
             costCentsX100: callCostCentsX100 ?? 0,
+            ...(callCostCentsX100 === undefined
+              ? { costUnavailable: true }
+              : {}),
             durationMs: generation.latencyMs,
             status: generationStatus,
             errorMessage: capturedGenerationError,
@@ -1908,6 +1927,7 @@ export async function instrumentAgentLoop(opts: {
         cacheReadTokens: usage?.cacheReadTokens ?? 0,
         cacheWriteTokens: usage?.cacheWriteTokens ?? 0,
         costCentsX100,
+        ...(costUnavailable ? { costUnavailable: true } : {}),
         durationMs: totalDurationMs,
         status: runPaused ? "paused" : runStatus,
         errorMessage: redactCapturedError(errorMessage),
@@ -1962,9 +1982,10 @@ export async function instrumentAgentLoop(opts: {
               : undefined,
           inputTokens: usage?.usageReported ? usage.inputTokens : undefined,
           outputTokens: usage?.usageReported ? usage.outputTokens : undefined,
-          costUsd: usage?.usageReported
-            ? costUsdFromCenticents(costCentsX100)
-            : undefined,
+          costUsd:
+            usage?.usageReported && !costUnavailable
+              ? costUsdFromCenticents(costCentsX100)
+              : undefined,
           createdAt: runStart,
           browserSessionId,
           extraProperties: {
@@ -2072,6 +2093,7 @@ export async function instrumentAgentLoop(opts: {
         failedTools,
         totalDurationMs,
         totalCostCentsX100: costCentsX100,
+        ...(costUnavailable ? { costUnavailable: true } : {}),
         totalInputTokens: usage?.inputTokens ?? 0,
         totalOutputTokens: usage?.outputTokens ?? 0,
         model: usage?.model ?? loopOpts.model,
@@ -2181,7 +2203,9 @@ export async function instrumentAgentLoop(opts: {
                       usage.cacheWriteTokens,
                   }
                 : {}),
-              "llm.cost_cents_x100": costCentsX100,
+              "llm.cost_cents_x100": costUnavailable
+                ? undefined
+                : costCentsX100,
             },
           });
         }
@@ -2217,7 +2241,9 @@ export async function instrumentAgentLoop(opts: {
             "gen_ai.usage.output_tokens": usage?.usageReported
               ? usage.outputTokens
               : undefined,
-            "agent.cost_cents_x100": costCentsX100,
+            "agent.cost_cents_x100": costUnavailable
+              ? undefined
+              : costCentsX100,
             "agent.terminal_state": effectiveTerminalOutcome?.state,
             "agent.terminal_code": runTerminalCode,
           },

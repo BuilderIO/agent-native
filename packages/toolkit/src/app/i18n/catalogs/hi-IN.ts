@@ -1708,6 +1708,8 @@ const messages: ToolkitAgentChatTranslation = {
   "usage.estimatedBuilderCredits": "~{{amount}} अनुमानित क्रेडिट",
   "usage.otherUsdSpend": "{{amount}} अन्य USD",
   "usage.noBuilderCredits": "0 Builder क्रेडिट",
+  "usage.costAtLeast": "कम से कम {{amount}}",
+  "usage.unpricedNote": "राशियों में वे कॉल शामिल नहीं हैं जिनकी कीमत ज्ञात नहीं है।",
   "usage.otherUnclassifiedSpend": "अन्य या अवर्गीकृत USD खर्च",
   "usage.providerSpendDetail": "Builder बिलिंग से बाहर प्रदाता या पुराने कॉल",
   "usage.providerSpendToday": "आज का अन्य या अवर्गीकृत उपयोग: {{amount}}",
@@ -1718,6 +1720,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.insights.handledParallel":
     "{{count}} टूल कॉल एक साथ चलाए, जो एक-एक करके चलाने से लगभग {{duration}} तेज़ था।",
   "observability.insights.avgPerPrompt": "प्रति प्रॉम्प्ट औसत",
+  "observability.insights.costUnavailable": "उपलब्ध नहीं",
+  "observability.insights.spentUnavailable":
+    "पिछले {{days}} दिनों का खर्च उपलब्ध नहीं है।",
   "observability.insights.completed": "पूरा हुआ",
   "observability.insights.completedDetail": "आख़िरी {{total}} में से {{done}}",
   "observability.insights.typicalTime": "सामान्य समय",

@@ -5,7 +5,9 @@ import type { EmailMessage } from "../../shared/types.js";
 vi.setConfig({ hookTimeout: 60_000, testTimeout: 60_000 });
 
 const mocks = vi.hoisted(() => ({
+  calculateCost: vi.fn(() => 456),
   completeText: vi.fn(),
+  hasRequestSizePricing: vi.fn((model: string) => model === "claude-haiku-5-5"),
   recordUsage: vi.fn(),
   resolveModel: vi.fn(),
 }));
@@ -15,6 +17,8 @@ vi.mock("@agent-native/core/server", async (importOriginal) => ({
   completeText: mocks.completeText,
 }));
 vi.mock("@agent-native/core/usage", () => ({
+  calculateCost: mocks.calculateCost,
+  hasRequestSizePricing: mocks.hasRequestSizePricing,
   recordUsage: mocks.recordUsage,
 }));
 vi.mock("./automation-model.js", () => ({
@@ -48,7 +52,9 @@ beforeEach(async () => {
   await initializeMailDb({});
   exec = core.getDbExec() as unknown as Exec;
   summaries = summaryModule;
+  mocks.calculateCost.mockClear();
   mocks.completeText.mockReset();
+  mocks.hasRequestSizePricing.mockClear();
   mocks.recordUsage.mockReset();
   mocks.resolveModel.mockReset();
   mocks.resolveModel.mockResolvedValue({
@@ -184,6 +190,42 @@ describe("summarizeThread (PGlite)", () => {
         line: "Launch is set for Friday.",
       },
     ]);
+  });
+
+  it("records a per-request estimate for Haiku 5.5 summaries", async () => {
+    mocks.resolveModel.mockResolvedValue({
+      engine: "anthropic",
+      model: "claude-haiku-5-5",
+    });
+    mocks.completeText.mockResolvedValueOnce({
+      ...modelReply("Summary", []),
+      model: "claude-haiku-5-5",
+      usage: {
+        inputTokens: 100_001,
+        outputTokens: 10,
+        cacheReadTokens: 80_000,
+        cacheWriteTokens: 10_000,
+        cacheWrite1hTokens: 4_000,
+      },
+    });
+
+    await summarize([message("m1", 1)]);
+
+    expect(mocks.calculateCost).toHaveBeenCalledWith(
+      100_001,
+      10,
+      "claude-haiku-5-5",
+      80_000,
+      10_000,
+      4_000,
+    );
+    expect(mocks.recordUsage).toHaveBeenCalledWith(
+      expect.objectContaining({
+        estimatedCostCentsX100: 456,
+        unpricedCalls: 0,
+        model: "claude-haiku-5-5",
+      }),
+    );
   });
 
   it("refreshes for a message that arrives dated before the newest one", async () => {

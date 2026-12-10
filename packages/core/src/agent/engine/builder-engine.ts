@@ -1403,6 +1403,9 @@ async function* parseJsonlStream(
               ? { cacheReadTokens: event.cacheInputTokens }
               : {}),
             ...(cacheWrite > 0 ? { cacheWriteTokens: cacheWrite } : {}),
+            ...((event.cacheCreated1hTokens ?? 0) > 0
+              ? { cacheWrite1hTokens: event.cacheCreated1hTokens }
+              : {}),
             ...(event.creditsUsed !== undefined
               ? { builderCreditsUsed: event.creditsUsed }
               : {}),

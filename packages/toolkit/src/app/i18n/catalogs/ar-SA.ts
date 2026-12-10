@@ -1758,6 +1758,8 @@ const messages: ToolkitAgentChatTranslation = {
   "usage.estimatedBuilderCredits": "~{{amount}} رصيد مقدّر",
   "usage.otherUsdSpend": "{{amount}} دولار أمريكي أخرى",
   "usage.noBuilderCredits": "0 من أرصدة Builder",
+  "usage.costAtLeast": "{{amount}} على الأقل",
+  "usage.unpricedNote": "المبالغ لا تشمل الاستدعاءات التي ليس لها سعر معروف.",
   "usage.otherUnclassifiedSpend": "إنفاق آخر أو غير مصنّف بالدولار الأمريكي",
   "usage.providerSpendDetail":
     "استخدام المزوّد أو المكالمات الأقدم خارج فوترة Builder",
@@ -1769,6 +1771,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.insights.handledParallel":
     "شغّل {{count}} استدعاء أداة في الوقت نفسه، أسرع بحوالي {{duration}} من تنفيذها واحدًا تلو الآخر.",
   "observability.insights.avgPerPrompt": "المتوسط لكل برومبت",
+  "observability.insights.costUnavailable": "غير متاح",
+  "observability.insights.spentUnavailable":
+    "الإنفاق غير متاح خلال آخر {{days}} يومًا.",
   "observability.insights.completed": "مكتمل",
   "observability.insights.completedDetail": "{{done}} من آخر {{total}}",
   "observability.insights.typicalTime": "الوقت المعتاد",

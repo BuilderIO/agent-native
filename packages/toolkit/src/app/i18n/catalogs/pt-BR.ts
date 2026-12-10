@@ -1811,6 +1811,8 @@ const messages: ToolkitAgentChatTranslation = {
   "usage.estimatedBuilderCredits": "~{{amount}} créditos estimados",
   "usage.otherUsdSpend": "{{amount}} USD adicional",
   "usage.noBuilderCredits": "0 créditos do Builder",
+  "usage.costAtLeast": "Pelo menos {{amount}}",
+  "usage.unpricedNote": "Os valores não incluem chamadas sem preço conhecido.",
   "usage.otherUnclassifiedSpend":
     "Gastos em USD adicionais ou não classificados",
   "usage.providerSpendDetail":
@@ -1838,6 +1840,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.insights.handledRecovered_other":
     "Recuperou de {{count}} erros de ferramenta sem parar.",
   "observability.insights.avgPerPrompt": "Média por prompt",
+  "observability.insights.costUnavailable": "Indisponível",
+  "observability.insights.spentUnavailable":
+    "Gasto indisponível nos últimos {{days}} dias.",
   "observability.insights.completed": "Concluído",
   "observability.insights.completedDetail": "{{done}} dos últimos {{total}}",
   "observability.insights.completedRecovered_one":

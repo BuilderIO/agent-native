@@ -239,6 +239,91 @@ describe("createAnthropicEngine", () => {
     vi.doUnmock("@anthropic-ai/sdk");
   });
 
+  async function usageEventFor(usage: Record<string, unknown>) {
+    const mockStream = {
+      [Symbol.asyncIterator]: async function* () {},
+      finalMessage: vi.fn().mockResolvedValue({
+        content: [{ type: "text", text: "ok" }],
+        stop_reason: "end_turn",
+        usage,
+      }),
+    };
+    vi.doMock("@anthropic-ai/sdk", () => ({
+      default: class MockAnthropic {
+        messages = { stream: vi.fn().mockReturnValue(mockStream) };
+      },
+    }));
+    vi.resetModules();
+    const { createAnthropicEngine: freshCreate } =
+      await import("./anthropic-engine.js");
+    const events = await collectEvents(
+      freshCreate({ apiKey: "test" }).stream({
+        model: "claude-haiku-4-5-20251001",
+        systemPrompt: "You are helpful.",
+        messages: [{ role: "user", content: [{ type: "text", text: "Hi" }] }],
+        tools: [],
+        abortSignal: new AbortController().signal,
+      }),
+    );
+    vi.doUnmock("@anthropic-ai/sdk");
+    return events.find((e) => e.type === "usage");
+  }
+
+  it("reports how much of the cache write used the 1h TTL", async () => {
+    const usage = await usageEventFor({
+      input_tokens: 3,
+      output_tokens: 285,
+      cache_read_input_tokens: 36_734,
+      cache_creation_input_tokens: 5_701,
+      cache_creation: {
+        ephemeral_5m_input_tokens: 1_201,
+        ephemeral_1h_input_tokens: 4_500,
+      },
+    });
+    expect(usage).toMatchObject({
+      inputTokens: 42_438,
+      cacheWriteTokens: 5_701,
+      cacheWrite1hTokens: 4_500,
+    });
+  });
+
+  it("derives the write total from the per-TTL counts when the aggregate is missing", async () => {
+    const usage = await usageEventFor({
+      input_tokens: 3,
+      output_tokens: 1,
+      cache_creation_input_tokens: null,
+      cache_creation: {
+        ephemeral_5m_input_tokens: 10,
+        ephemeral_1h_input_tokens: 20,
+      },
+    });
+    expect(usage).toMatchObject({
+      inputTokens: 33,
+      cacheWriteTokens: 30,
+      cacheWrite1hTokens: 20,
+    });
+  });
+
+  it("omits the 1h count when the API reports no 1h writes", async () => {
+    const withBreakdown = await usageEventFor({
+      input_tokens: 3,
+      output_tokens: 1,
+      cache_creation_input_tokens: 10,
+      cache_creation: {
+        ephemeral_5m_input_tokens: 10,
+        ephemeral_1h_input_tokens: 0,
+      },
+    });
+    const withoutBreakdown = await usageEventFor({
+      input_tokens: 3,
+      output_tokens: 1,
+      cache_creation_input_tokens: 10,
+    });
+    expect(withBreakdown).not.toHaveProperty("cacheWrite1hTokens");
+    expect(withoutBreakdown).not.toHaveProperty("cacheWrite1hTokens");
+    expect(withoutBreakdown.cacheWriteTokens).toBe(10);
+  });
+
   it("adds a moving cache breakpoint on the last user message's last content block", async () => {
     const requestParams = await captureRequestParams({
       model: "claude-haiku-4-5-20251001",

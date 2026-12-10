@@ -1739,6 +1739,8 @@ const messages = {
   "usage.estimatedBuilderCredits": "~{{amount}} estimated credits",
   "usage.otherUsdSpend": "{{amount}} other USD",
   "usage.noBuilderCredits": "0 Builder credits",
+  "usage.costAtLeast": "At least {{amount}}",
+  "usage.unpricedNote": "Amounts leave out calls with no known price.",
   "usage.otherUnclassifiedSpend": "Other or unclassified USD spend",
   "usage.providerSpendDetail":
     "Provider or older calls outside Builder billing",
@@ -1761,6 +1763,9 @@ const messages = {
   "observability.insights.handledRecovered_other":
     "Recovered from {{count}} tool errors without stopping.",
   "observability.insights.avgPerPrompt": "Average per prompt",
+  "observability.insights.costUnavailable": "Unavailable",
+  "observability.insights.spentUnavailable":
+    "Spend unavailable for the last {{days}} days.",
   "observability.insights.completed": "Completed",
   "observability.insights.completedDetail": "{{done}} of the last {{total}}",
   "observability.insights.completedRecovered_one":

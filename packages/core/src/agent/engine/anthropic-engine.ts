@@ -376,8 +376,15 @@ class AnthropicEngine implements AgentEngine {
 
       if (finalMessage.usage) {
         const cacheReadTokens = finalMessage.usage.cache_read_input_tokens ?? 0;
-        const cacheWriteTokens =
-          finalMessage.usage.cache_creation_input_tokens ?? 0;
+        const cacheCreation = finalMessage.usage.cache_creation;
+        const cacheWrite1hTokens =
+          cacheCreation?.ephemeral_1h_input_tokens ?? 0;
+        const cacheWriteTokens = Math.max(
+          finalMessage.usage.cache_creation_input_tokens ??
+            (cacheCreation?.ephemeral_5m_input_tokens ?? 0) +
+              cacheWrite1hTokens,
+          cacheWrite1hTokens,
+        );
         yield {
           type: "usage",
           inputTokens:
@@ -387,6 +394,7 @@ class AnthropicEngine implements AgentEngine {
           outputTokens: finalMessage.usage.output_tokens ?? 0,
           cacheReadTokens,
           cacheWriteTokens,
+          ...(cacheWrite1hTokens > 0 ? { cacheWrite1hTokens } : {}),
         };
       }
 

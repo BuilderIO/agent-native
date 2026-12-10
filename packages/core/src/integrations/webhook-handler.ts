@@ -1913,6 +1913,9 @@ async function recordIntegrationUsage(options: {
       outputTokens: usage.outputTokens,
       cacheReadTokens: usage.cacheReadTokens,
       cacheWriteTokens: usage.cacheWriteTokens,
+      cacheWrite1hTokens: usage.cacheWrite1hTokens,
+      estimatedCostCentsX100: usage.estimatedCostCentsX100,
+      unpricedCalls: usage.unpricedCalls,
       builderCreditsUsed: usage.builderCreditsUsed,
       engineName: usage.engineName,
       model: usage.model,
@@ -2045,17 +2048,27 @@ async function settleApplicableIntegrationBudgets(
   usage: Awaited<ReturnType<typeof runAgentLoop>> | null,
 ): Promise<void> {
   if (!reservations.length) return;
-  let actualCostMicros = 0;
+  let actualCostMicros: number | undefined = 0;
+  let knownCostFloorMicros: number | undefined;
   if (usage) {
-    const { calculateCost } = await import("../usage/store.js");
-    actualCostMicros =
-      calculateCost(
-        usage.inputTokens,
-        usage.outputTokens,
-        usage.model,
-        usage.cacheReadTokens,
-        usage.cacheWriteTokens,
-      ) * 100;
+    const { calculateCost, hasModelPricing, hasRequestSizePricing } =
+      await import("../usage/store.js");
+    if (usage.estimatedCostCentsX100 != null) {
+      knownCostFloorMicros = usage.estimatedCostCentsX100 * 100;
+      actualCostMicros = usage.unpricedCalls ? undefined : knownCostFloorMicros;
+    } else {
+      actualCostMicros =
+        hasModelPricing(usage.model) && !hasRequestSizePricing(usage.model)
+          ? calculateCost(
+              usage.inputTokens,
+              usage.outputTokens,
+              usage.model,
+              usage.cacheReadTokens,
+              usage.cacheWriteTokens,
+              usage.cacheWrite1hTokens,
+            ) * 100
+          : undefined;
+    }
   }
   await Promise.all(
     reservations.map((reservation) =>
@@ -2063,7 +2076,12 @@ async function settleApplicableIntegrationBudgets(
         {
           budgetId: reservation.budgetId,
           reservationId: reservation.reservationId,
-          actualCostMicros,
+          actualCostMicros:
+            actualCostMicros ??
+            Math.max(
+              knownCostFloorMicros ?? 0,
+              reservation.estimatedCostMicros,
+            ),
         },
         reservation.access,
       ).catch((err) => {
