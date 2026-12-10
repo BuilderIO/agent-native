@@ -163,8 +163,17 @@ export function createToolSearchEntry(
     },
     http: false,
     readOnly: true,
-    run: async (args: Record<string, string>, context) =>
-      searchToolRegistryForRequest(getRegistry(), args, options, context),
+    run: async (args: Record<string, string>, context) => {
+      const response = await searchToolRegistryForRequest(
+        getRegistry(),
+        args,
+        options,
+        context,
+      );
+      if (context?.caller === "mcp") return response;
+      const { ranking: _ranking, ...agentResponse } = response;
+      return agentResponse;
+    },
   });
 }
 

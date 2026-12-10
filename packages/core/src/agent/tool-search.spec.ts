@@ -449,6 +449,30 @@ describe("tool-search", () => {
     expect(available).toHaveBeenCalledOnce();
   });
 
+  it("hides ranking metadata from agent task searches but keeps it for MCP", async () => {
+    const registry = {
+      "manage-builder-connection": action("Manage the Builder connection"),
+      "list-events": action("List calendar events"),
+    };
+    const toolSearch = createToolSearchEntry(() => registry, {
+      taskRank: async () => ({ status: "unavailable", ids: [] }),
+    });
+    const args = {
+      task: "manage-builder-connection",
+      names: "manage-builder-connection",
+    };
+
+    const agent = await toolSearch.run(args, { caller: "tool" });
+    expect(agent).not.toHaveProperty("ranking");
+    expect(
+      agent.results.map((result: { name: string }) => result.name),
+    ).toEqual(["manage-builder-connection"]);
+
+    const mcp = await toolSearch.run(args, { caller: "mcp" });
+    expect(mcp).toMatchObject({ ranking: "bm25" });
+    expect(mcp.results).toEqual(agent.results);
+  });
+
   it("filters gated actions from request tools and rebinds tool-search", async () => {
     const available = vi.fn(async () => false);
     const registry = attachToolSearch({
