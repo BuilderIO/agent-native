@@ -507,6 +507,8 @@
     "./provider-api/runtime": "./dist/provider-api/runtime.js",
     "./provider-api/call-gates": "./dist/provider-api/call-gates.js",
     "./provider-api/gong": "./dist/provider-api/gong.js",
+    "./provider-api/github-app": "./dist/provider-api/github-app.js",
+    "./provider-api/github-git": "./dist/provider-api/github-git.js",
     "./provider-api/corpus-jobs": "./dist/provider-api/corpus-jobs.js",
     "./provider-api/corpus-jobs-store": "./dist/provider-api/corpus-jobs-store.js",
     "./provider-api/staging": "./dist/provider-api/staging.js",
