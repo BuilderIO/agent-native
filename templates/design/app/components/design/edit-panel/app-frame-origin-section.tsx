@@ -37,8 +37,8 @@ export function AppFrameOriginSection({ origin }: { origin: AppFrameOrigin }) {
   ].filter((detail) => detail !== null);
   return (
     <PanelSection title={t("designEditor.interactCapture.origin")}>
-      <div data-app-frame-origin className="space-y-2">
-        <div className="space-y-0.5">
+      <div data-app-frame-origin className="flex flex-col gap-2">
+        <div className="flex flex-col gap-0.5">
           {details.map((detail) => (
             <Text
               key={detail}

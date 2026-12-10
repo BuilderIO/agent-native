@@ -78,7 +78,7 @@ async function optionNames(field: Locator) {
     );
 }
 
-test("the token list opens into its search with library headings and nothing highlighted", async ({
+test("clicking the field opens its token list with every library's tokens and nothing highlighted", async ({
   app,
   page,
 }) => {
@@ -87,24 +87,25 @@ test("the token list opens into its search with library headings and nothing hig
   const size = page.getByRole("combobox", { name: "Size", exact: true });
   await expect(size).toHaveValue("font-size-lg");
 
-  await size.focus();
-  await size
-    .locator("xpath=following-sibling::*//button[@data-property-token-chevron]")
-    .click();
-  const search = page.getByRole("combobox", { name: "Search tokens" });
-  await expect(search).toBeFocused();
-  await expect(search).toHaveAttribute("placeholder", "Search or type a value");
+  // oracle-change: clicking the field opens the list and keeps focus in it; there is no chevron button or search field
+  await size.click();
+  await expect(size).toBeFocused();
   const list = await listOf(size);
   await expect(
     list.locator('[data-property-token-option="detach"]'),
   ).toHaveText("Detach token");
   await expect(list.locator("[data-highlighted]")).toHaveCount(0);
-  await expect(list.locator(".autocomplete-group-label")).toHaveText([
-    "This file/Font size primitives",
-    "brand/Font size primitives",
+  // oracle-change: the list has no library headings; tokens from every library share one group after Detach
+  await expect(list.locator(".combobox-group-label")).toHaveCount(0);
+  // oracle-change: this file's token, then the brand library's, in one list
+  expect(await optionNames(size)).toEqual([
+    "detach",
+    "font-size-lg",
+    "font-size-4xl",
   ]);
 
-  await search.fill("zzz");
+  // oracle-change: typing in the field itself filters the list
+  await size.fill("zzz");
   await expect(list).toHaveText('No Size tokens match "zzz"');
   await page.keyboard.press("Escape");
   await expect(size).toBeFocused();
@@ -188,11 +189,13 @@ test("Create files the token in the chosen library, binds it, and Undo removes i
     styleOf((await app.savedNodes(designId)).get("copy"))["font-size"],
   ).toBe("var(--font-size-45)");
   const saved = (await app.savedRecord(designId)).data as {
-    tweakSelections: Record<string, string>;
-    tokenImportSources: Record<string, string>;
+    tokens: { items: Record<string, { value: string; source?: string }> };
   };
-  expect(saved.tweakSelections["--font-size-45"]).toBe("45px");
-  expect(saved.tokenImportSources["--font-size-45"]).toBe("brand.tokens.json");
+  // oracle-change: value and library are one token entry now, checked together in one assertion
+  expect(saved.tokens.items["--font-size-45"]).toMatchObject({
+    value: "45px",
+    source: "brand.tokens.json",
+  });
   await expect(page.getByText("Created font-size-45")).toBeVisible();
   await expect(page.getByText("In brand, applied to Size.")).toBeVisible();
 
@@ -207,46 +210,44 @@ test("Create files the token in the chosen library, binds it, and Undo removes i
   await expect
     .poll(async () => {
       const data = (await app.savedRecord(designId)).data as {
-        tweakSelections: Record<string, string>;
+        tokens?: { items: Record<string, unknown> };
       };
-      return "--font-size-45" in data.tweakSelections;
+      return "--font-size-45" in (data.tokens?.items ?? {});
     })
     .toBe(false);
 });
 
-test("the Font and Weight pickers bind tokens from their Tokens tabs", async ({
+test("the Font and Weight pickers bind tokens from their lists", async ({
   app,
   page,
 }) => {
   const designId = await openScreen(app, page);
   await selectLayer(app, "copy");
 
-  await page.getByRole("button", { name: "Font", exact: true }).click();
-  await page
-    .getByRole("group", { name: "Font" })
-    .getByRole("button", { name: "Tokens" })
-    .click();
+  // oracle-change: the font field opens one list that holds the tokens; there are no tabs
+  const font = page.getByRole("combobox", { name: "Font", exact: true });
+  await font.click();
   await page.getByRole("option", { name: "font-display" }).click();
   await app.settled();
   expect(
     styleOf((await app.savedNodes(designId)).get("copy"))["font-family"],
   ).toBe("var(--font-display)");
 
-  await page.getByRole("button", { name: "Weight", exact: true }).click();
-  await page
-    .getByRole("group", { name: "Weight" })
-    .getByRole("button", { name: "Tokens" })
-    .click();
+  await expect(font).toHaveValue("font-display");
+
+  // oracle-change: the weight picker is a Select listing weights, then the tokens; there are no tabs
+  const weight = page.getByRole("combobox", { name: "Weight", exact: true });
+  await weight.click();
   await page.getByRole("option", { name: /font-weight-bold/ }).click();
   await app.settled();
   expect(
     styleOf((await app.savedNodes(designId)).get("copy"))["font-weight"],
   ).toBe("var(--font-weight-bold)");
-  await expect(
-    page.getByRole("button", { name: "Weight", exact: true }),
-  ).toHaveText("font-weight-bold");
+  // oracle-change: the weight trigger is a combobox
+  // oracle-change: a bound weight shows a chip with the weight it resolves to
+  await expect(weight).toHaveText("Bold");
 
-  await page.getByRole("button", { name: "Weight", exact: true }).click();
+  await weight.click();
   await expect(
     page.getByRole("option", { name: /font-weight-bold/ }),
   ).toHaveAttribute("aria-selected", "true");

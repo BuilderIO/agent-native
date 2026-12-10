@@ -517,6 +517,7 @@ export {
   type CollabPluginOptions,
   type CollabResourceIdResolver,
 } from "./collab-plugin.js";
+export type { CollabUnwrittenSeeder } from "../collab/routes.js";
 
 export {
   spawnTask,
@@ -960,6 +961,7 @@ export {
 export {
   AnStudioAccountError,
   getAnStudioKey,
+  linkAnStudioKey,
   removeAnStudioMember,
   type AnStudioOwner,
 } from "./an-studio-account.js";

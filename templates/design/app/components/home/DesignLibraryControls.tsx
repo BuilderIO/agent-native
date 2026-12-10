@@ -19,7 +19,11 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconChevronDown, IconLayoutGrid, IconList } from "@tabler/icons-react";
+import {
+  ChevronDownIcon,
+  ListBulletIcon,
+  ViewGridIcon,
+} from "@radix-ui/react-icons";
 
 import type { DesignFilter } from "@/lib/design-filter";
 import type {
@@ -65,7 +69,7 @@ export function DesignLibraryControls({
           }
         >
           {t(SORT_KEYS[prefs.sortBy])}
-          <IconChevronDown aria-hidden />
+          <ChevronDownIcon aria-hidden />
         </MenuTrigger>
         <MenuPopup
           size="sm"
@@ -148,7 +152,7 @@ export function DesignLibraryControls({
               />
             }
           >
-            <IconLayoutGrid aria-hidden />
+            <ViewGridIcon aria-hidden />
           </TooltipTrigger>
           <TooltipPopup side="top">{t("home.viewGrid")}</TooltipPopup>
         </Tooltip>
@@ -161,7 +165,7 @@ export function DesignLibraryControls({
               />
             }
           >
-            <IconList aria-hidden />
+            <ListBulletIcon aria-hidden />
           </TooltipTrigger>
           <TooltipPopup side="top">{t("home.viewList")}</TooltipPopup>
         </Tooltip>

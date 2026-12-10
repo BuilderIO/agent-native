@@ -4661,6 +4661,21 @@ describe("isBuilderConnectComplete", () => {
   it("finishes an unscoped connect once anything is configured", () => {
     expect(isBuilderConnectComplete({ configured: true }, null)).toBe(true);
     expect(isBuilderConnectComplete({ configured: false }, null)).toBe(false);
+    expect(
+      isBuilderConnectComplete(
+        { configured: false, anStudioLinked: true },
+        null,
+      ),
+    ).toBe(true);
+  });
+
+  it("keeps an old credential from finishing a pending AN Studio link", () => {
+    expect(
+      isBuilderConnectComplete(
+        { configured: true, anStudioLinkPending: true },
+        null,
+      ),
+    ).toBe(false);
   });
 
   it("finishes a scoped connect only when that grant is newly saved", () => {

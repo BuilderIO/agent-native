@@ -15,7 +15,7 @@ import {
   FieldLabel,
 } from "@agent-native/toolkit/ui/base-ui/field";
 import { Input } from "@agent-native/toolkit/ui/base-ui/input";
-import { IconPlus } from "@tabler/icons-react";
+import { PlusIcon } from "@radix-ui/react-icons";
 import { useState, type FormEvent } from "react";
 
 export function CreateOrganizationDialog({
@@ -107,7 +107,7 @@ export function CreateOrganizationButton() {
   return (
     <>
       <Button variant="outline" color="gray" onClick={() => setOpen(true)}>
-        <IconPlus aria-hidden="true" />
+        <PlusIcon aria-hidden="true" />
         {t("agentChat.accountMenu.createOrganization")}
       </Button>
       <CreateOrganizationDialog open={open} onOpenChange={setOpen} />

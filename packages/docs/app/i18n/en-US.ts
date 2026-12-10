@@ -72,6 +72,7 @@ const enUS = {
   header: {
     docs: "Docs",
     templates: "Apps",
+    download: "Download",
     skills: "Skills",
     searchAria: "Search docs",
     searchPlaceholder: "Search docs...",
@@ -613,12 +614,38 @@ const enUS = {
     },
   },
   templatesPage: {
-    previewBadge: "Preview",
+    launchApps: {
+      mail: {
+        name: "Mail",
+        description: "Read, organize, and reply to email.",
+      },
+      calendar: {
+        name: "Calendar",
+        description: "Plan your week and schedule meetings.",
+      },
+      content: {
+        name: "Docs",
+        description: "Write and organize shared documents.",
+      },
+      "team-chat": {
+        name: "Team Chat",
+        description: "Keep team conversations in channels and threads.",
+      },
+      design: {
+        name: "Design",
+        description: "Turn an idea into an interactive prototype.",
+      },
+      clips: {
+        name: "Clips",
+        description: "Record your screen and share the walkthrough.",
+      },
+    },
     title: "Open-source agentic apps you own",
     eyebrow: "Start from a working app and let the agent evolve it.",
     body: "You can customize everything.",
     firstPartyTitle: "Built by Agent-Native",
-    viewLegacyApps: "View legacy apps",
+    downloadDesktopApp: "Download the desktop app",
+    legacyApps: "Legacy apps",
     community:
       "Want a blank app instead? Start from scratch with the framework guide.",
     createYourOwn: "Start from scratch",
@@ -2236,28 +2263,12 @@ const enUS = {
     runFromSource: "Build your own",
     runFromSourceBody:
       "Create an Agent-Native app from the command line and run it locally on macOS, Windows, or Linux.",
+    comingSoon: "Coming soon",
     platforms: {
       mac: {
         primary: "Download for Apple Silicon",
-        alternative: "Intel Mac",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Download for Windows",
-        alternative: "ARM64",
-        gridPrimary: "x64 installer",
-        gridAlternative: "Arm64 installer",
-        note: "Windows 10 or later.",
-      },
-      linux: {
-        primary: "Download Linux archive",
-        appImage: "Download AppImage",
-        deb: "Download .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universal",
-        gridDeb: "Debian / Ubuntu",
-        note: "The archive works without FUSE. AppImage may require FUSE 2 on some distributions.",
       },
     },
   },
@@ -2649,6 +2660,7 @@ const enUS = {
     databaseProviders: "Database providers",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",

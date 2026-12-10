@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   navigateToWorkspaceApp,
@@ -216,6 +216,45 @@ describe("navigateToWorkspaceApp", () => {
     });
 
     expect(navigateToWorkspaceApp("/mail")).toBe(false);
+  });
+
+  it("replaces Dispatch's own history entry when asked", () => {
+    const replace = vi
+      .spyOn(window.location, "replace")
+      .mockImplementation(() => {});
+    try {
+      expect(navigateToWorkspaceApp("/mail/inbox", { replace: true })).toBe(
+        true,
+      );
+      expect(replace).toHaveBeenCalledWith(
+        new URL("/mail/inbox", window.location.href).href,
+      );
+    } finally {
+      replace.mockRestore();
+    }
+  });
+
+  it("still pushes a Builder top window when asked to replace", () => {
+    const replace = vi.fn();
+    const topWindow = {
+      location: { href: "", replace },
+    } as unknown as Window;
+    window.history.replaceState({}, "", "/?builder.preview=interact");
+    Object.defineProperty(window, "parent", {
+      configurable: true,
+      value: {},
+    });
+    Object.defineProperty(window, "top", {
+      configurable: true,
+      value: topWindow,
+    });
+
+    navigateToWorkspaceApp("/mail", { replace: true });
+
+    expect(replace).not.toHaveBeenCalled();
+    expect(topWindow.location.href).toBe(
+      new URL("/mail", window.location.href).href,
+    );
   });
 
   it("rejects non-http navigation targets", () => {

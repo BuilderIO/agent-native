@@ -99,6 +99,7 @@ export {
   implicitServiceOrgRole,
   parseServiceIdentityEmail,
 } from "./service-identity.js";
+export { verifiedChannelMemberOrgRole } from "../a2a/channel-requester.js";
 
 export { acceptPendingInvitationsForEmail } from "./accept-pending.js";
 export type { AcceptPendingResult } from "./accept-pending.js";
@@ -135,6 +136,7 @@ export async function assertIdentityColumnsRegistered(
 }
 export {
   checkWorkspaceAppAccess,
+  checkWorkspaceAppAccessFromRows,
   claimWorkspaceAppForOrganization,
   isStandaloneDispatchRuntime,
   isWorkspaceAppAccessAllowed,

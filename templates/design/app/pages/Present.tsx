@@ -30,13 +30,13 @@ import {
 } from "@agent-native/toolkit/ui/base-ui/drawer";
 import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
 import { Text } from "@agent-native/toolkit/ui/base-ui/text";
+import {
+  ChatBubbleIcon,
+  CircleIcon,
+  DotFilledIcon,
+} from "@radix-ui/react-icons";
 import { isOverviewScreenFile } from "@shared/design-files";
 import { readDesignReviewSummary } from "@shared/review-summary";
-import {
-  IconCircle,
-  IconCircleFilled,
-  IconMessageCircle,
-} from "@tabler/icons-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Link,
@@ -60,7 +60,7 @@ import {
 import { reviewThreadIdFromHash } from "@/components/design/review-link";
 import { ReviewCommentsPanel } from "@/components/design/ReviewCommentsPanel";
 import { useNativeShaderApprovals } from "@/components/design/use-native-shader-approvals";
-import { DesignAccessState } from "@/components/DesignAccessState";
+import { DesignAccessScreen } from "@/components/DesignAccessScreen";
 import { QueryErrorState } from "@/components/QueryErrorState";
 import {
   ReviewCanvasPins,
@@ -337,22 +337,24 @@ export default function Present() {
     return null;
   }
 
-  if (isLoading) {
-    return (
-      <div className="flex h-screen w-screen items-center justify-center bg-surface-inverse p-10">
-        <div className="h-full w-full max-w-5xl">
-          <Skeleton />
-        </div>
+  const loadingView = (
+    <div className="flex h-screen w-screen items-center justify-center bg-surface-inverse p-10">
+      <div className="h-full w-full max-w-5xl">
+        <Skeleton />
       </div>
-    );
-  }
+    </div>
+  );
+
+  if (isLoading) return loadingView;
 
   if (isError && (error as { status?: unknown } | null)?.status === 404) {
     return (
-      <DesignAccessState
-        signInHref={signInHref}
-        onRequestAccess={() => {}}
-        onRetryAccessCheck={() => void refetch()}
+      <DesignAccessScreen
+        designId={id}
+        reloading={isFetching}
+        onReload={() => void refetch()}
+        loading={loadingView}
+        landmark
       />
     );
   }
@@ -434,7 +436,7 @@ export default function Present() {
                 setCommentsOpen(true);
               }}
             >
-              <IconMessageCircle />
+              <ChatBubbleIcon />
               {t("review.presentComments")}
               {reviewCommentCount > 0 ? ` · ${reviewCommentCount}` : ""}
             </Button>
@@ -448,7 +450,7 @@ export default function Present() {
             <DrawerPopup className="flex flex-col overflow-hidden">
               <DrawerHeader>
                 <DrawerTitle className="flex items-center gap-2">
-                  <IconMessageCircle />
+                  <ChatBubbleIcon />
                   {t("review.presentComments")}
                 </DrawerTitle>
                 <DrawerDescription className="sr-only">
@@ -478,7 +480,7 @@ export default function Present() {
                     }}
                     color="gray"
                   >
-                    <IconMessageCircle />
+                    <ChatBubbleIcon />
                     {t("review.presentCommentMode")}
                   </Button>
                 </div>
@@ -500,7 +502,7 @@ export default function Present() {
               aria-current={i === currentPage ? "page" : undefined}
               onClick={() => setCurrentPage(i)}
             >
-              {i === currentPage ? <IconCircleFilled /> : <IconCircle />}
+              {i === currentPage ? <DotFilledIcon /> : <CircleIcon />}
             </IconButton>
           ))}
         </div>

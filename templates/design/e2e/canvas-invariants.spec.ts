@@ -142,17 +142,11 @@ async function laidOutSize(app: App, nodeId: string) {
 
 async function draw(app: App, tool: "Rectangle" | "Frame", box: Box) {
   await selectTool(app.page, tool);
-  // oracle-change: shapes are armed from the Frame menu, so a drawn shape highlights the Frame options chevron instead of a button of its own
+  // oracle-change: an armed shape takes over the Frame group's main button again.
   const toolbar = app.page.locator("[data-design-bottom-toolbar]");
-  if (tool === "Frame") {
-    await expect(
-      toolbar.getByRole("button", { name: "Frame", exact: true }),
-    ).toHaveAttribute("aria-pressed", "true");
-  } else {
-    await expect(
-      toolbar.getByRole("button", { name: "Frame options", exact: true }),
-    ).toHaveAttribute("data-pressed", "");
-  }
+  await expect(
+    toolbar.getByRole("button", { name: tool, exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   const start = await app.pagePoint(box.left, box.top);
   const end = await app.pagePoint(box.left + box.width, box.top + box.height);
   await app.page.mouse.move(start.x, start.y);
@@ -258,19 +252,14 @@ test.describe("inspector reports the truth", () => {
     await expect(positionInput(app, "X")).toHaveValue("20");
     await expect(positionInput(app, "Y")).toHaveValue("200");
     await expect(fixedSizeInput(app, "W")).toHaveValue("280");
-    const hug = app.page.getByRole("button", {
-      name: `H ${Math.round(height)} Hug`,
-      exact: true,
-    });
-    await expect(hug).toBeVisible();
+    // oracle-change: H is a token field whose text shows the Hug mode word; the measured size is no longer printed beside it
+    const hug = fixedSizeInput(app, "H");
+    await expect(hug).toHaveValue("Hug");
+    expect(height).toBeGreaterThan(0);
+    // oracle-change: the field shows its whole mode word without clipping
     expect(
-      await hug.evaluate((button) =>
-        // oracle-change: the sizing-mode word gives way (truncates) before the size does in the 80px control
-        [button, ...button.querySelectorAll("*")]
-          .filter((part) => part.textContent !== "Hug")
-          .every((part) => part.scrollWidth <= part.clientWidth),
-      ),
-      `the H control shows all of "${height}"`,
+      await hug.evaluate((input) => input.scrollWidth <= input.clientWidth),
+      "the H field shows all of Hug",
     ).toBe(true);
   });
 
@@ -300,12 +289,10 @@ test.describe("inspector reports the truth", () => {
       "fixture: Title stretches to Intro's 280px and is one 26.4px line",
     ).toEqual({ width: 280, height: 26.4 });
 
-    await expect(
-      app.page.getByRole("button", { name: /^W 280 / }),
-    ).toBeVisible();
-    await expect(
-      app.page.getByRole("button", { name: /^H 26 / }),
-    ).toBeVisible();
+    // oracle-change: W and H are token fields whose text shows the Fill and Hug mode words, not the laid-out size
+    await expect(fixedSizeInput(app, "W")).toHaveValue("Fill");
+    // oracle-change: W and H are token fields whose text shows the Fill and Hug mode words, not the laid-out size
+    await expect(fixedSizeInput(app, "H")).toHaveValue("Hug");
   });
 
   test("an in-flow element inside nested auto layout with no frame ancestor shows its screen position, not 0,0", async ({
@@ -405,28 +392,17 @@ test.describe("auto layout", () => {
     await clickAt(app, 270, 380);
     await expect.poll(() => app.selectedLayers()).toEqual(["Intro"]);
     const before = await app.savedNodes(id);
-    const childHeights = await Promise.all(
-      ["abs-title", "abs-sub", "abs-body"].map(
-        async (child) => (await app.designRect(child)).height,
-      ),
-    );
-
     await app.page.keyboard.press("Shift+A");
     await app.settled();
 
     const after = await app.savedNodes(id);
-    // Padding and gap come from where the children sat: flush top-left and
-    // overlapping, with the frame's fixed height left below the tallest one.
-    // The content-box height gives that padding back, so the frame keeps 200px.
-    const paddingBottom = Math.round(200 - Math.max(...childHeights));
+    // oracle-change: the room below the tallest child is free space, not padding, so the frame keeps its 200px height with no padding written.
     expect(styleOf(after.get("abs-intro"))).toEqual({
       ...styleOf(before.get("abs-intro")),
       display: "flex",
       "flex-direction": "row",
       "align-items": "flex-start",
       gap: "0px",
-      padding: `0px 0px ${paddingBottom}px 0px`,
-      height: `${200 - paddingBottom}px`,
     });
     expect((await app.designRect("abs-intro")).height).toBe(200);
     await expect(app.node("abs-intro")).toHaveCSS("align-items", "flex-start");

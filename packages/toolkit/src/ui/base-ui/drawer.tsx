@@ -1,7 +1,7 @@
 import { type DrawerOwnProps, drawerProps } from "@agent-native/design-system";
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import { useRender } from "@base-ui/react/use-render";
-import { IconX } from "@tabler/icons-react";
+import { Cross2Icon } from "@radix-ui/react-icons";
 import * as React from "react";
 
 import { cn } from "../../utils.js";
@@ -176,7 +176,7 @@ const DrawerPopup = React.forwardRef<HTMLDivElement, DrawerPopupProps>(
                 }
                 aria-label={closeLabel}
               >
-                <IconX aria-hidden />
+                <Cross2Icon aria-hidden />
               </BaseDrawer.Close>
             ) : null}
           </BaseDrawer.Popup>

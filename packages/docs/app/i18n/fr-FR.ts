@@ -80,6 +80,7 @@ const frFR = {
   header: {
     docs: "Documents",
     templates: "Apps",
+    download: "Télécharger",
     skills: "Compétences",
     searchAria: "Rechercher dans la documentation",
     searchPlaceholder: "Rechercher...",
@@ -620,13 +621,40 @@ const frFR = {
     },
   },
   templatesPage: {
-    previewBadge: "Aperçu",
+    launchApps: {
+      mail: {
+        name: "Messagerie",
+        description: "Lisez, classez et traitez vos e-mails.",
+      },
+      calendar: {
+        name: "Agenda",
+        description: "Planifiez votre semaine et vos réunions.",
+      },
+      content: {
+        name: "Documents",
+        description: "Rédigez et organisez des documents partagés.",
+      },
+      "team-chat": {
+        name: "Chat d’équipe",
+        description:
+          "Échangez en équipe dans des canaux et des fils de discussion.",
+      },
+      design: {
+        name: "Design",
+        description: "Transformez une idée en prototype interactif.",
+      },
+      clips: {
+        name: "Clips",
+        description: "Enregistrez votre écran et partagez la démonstration.",
+      },
+    },
     title: "Applications open source natives pour agents que vous possédez",
     eyebrow:
       "Partez d'une app fonctionnelle et laissez l'agent la faire évoluer.",
     body: "Vous pouvez tout personnaliser.",
     firstPartyTitle: "Créées par Agent-Native",
-    viewLegacyApps: "Voir les anciennes apps",
+    downloadDesktopApp: "Télécharger l’application de bureau",
+    legacyApps: "Anciennes apps",
     community:
       "Vous préférez une app vide ? Commencez de zéro avec le guide du framework.",
     createYourOwn: "Commencer de zéro",
@@ -2282,28 +2310,12 @@ const frFR = {
     runFromSource: "Créez le vôtre",
     runFromSourceBody:
       "Créez une application Agent-Native depuis la ligne de commande et lancez-la localement sur macOS, Windows ou Linux.",
+    comingSoon: "Bientôt disponible",
     platforms: {
       mac: {
         primary: "Télécharger pour Apple Silicon",
-        alternative: "Mac Intel",
         gridPrimary: "Apple Silicon",
         gridAlternative: "Intel",
-      },
-      windows: {
-        primary: "Télécharger pour Windows",
-        alternative: "ARM64",
-        gridPrimary: "Installateur x64",
-        gridAlternative: "Installateur Arm64",
-        note: "Windows 10 ou version ultérieure.",
-      },
-      linux: {
-        primary: "Télécharger l'archive Linux",
-        appImage: "Télécharger l'AppImage",
-        deb: "Télécharger le .deb",
-        gridPrimary: "x86_64",
-        gridAppImage: "Universel",
-        gridDeb: "Debian / Ubuntu",
-        note: "L'archive fonctionne sans FUSE. AppImage peut nécessiter FUSE 2 sur certaines distributions.",
       },
     },
   },
@@ -2699,6 +2711,7 @@ const frFR = {
     databaseProviders: "Fournisseurs de bases de données",
     databaseNeon: "Neon Postgres",
     databaseSupabase: "Supabase Postgres",
+    databasePrismaPostgres: "Prisma Postgres",
     databaseAwsRds: "Amazon RDS for PostgreSQL",
     databaseCloudSql: "Cloud SQL for PostgreSQL",
     databaseAzurePostgres: "Azure Database for PostgreSQL",

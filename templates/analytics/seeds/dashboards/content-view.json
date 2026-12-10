@@ -25,6 +25,34 @@
           "label": "Since collection began"
         }
       ]
+    },
+    {
+      "id": "published",
+      "type": "select",
+      "label": "Articles published",
+      "default": "any",
+      "options": [
+        {
+          "value": "any",
+          "label": "Any time"
+        },
+        {
+          "value": "last30",
+          "label": "In the last 30 days"
+        },
+        {
+          "value": "last60",
+          "label": "In the last 60 days"
+        },
+        {
+          "value": "last90",
+          "label": "In the last 90 days"
+        },
+        {
+          "value": "year",
+          "label": "This year"
+        }
+      ]
     }
   ],
   "panels": [
@@ -34,9 +62,144 @@
       "chartType": "callout",
       "source": "first-party",
       "width": 6,
-      "sql": "WITH sources AS (SELECT 'builder_blog' AS step, 'Articles' AS label, 1 AS position, false AS opt_in UNION ALL SELECT 'ga4', 'Pageviews', 2, false UNION ALL SELECT 'daily_dev', 'daily.dev visits', 3, false UNION ALL SELECT 'search_console', 'Search clicks and impressions', 4, false UNION ALL SELECT 'search_console_queries', 'Search queries', 5, false UNION ALL SELECT 'signups', 'Builder signups', 6, false UNION ALL SELECT 'agent_native_signups', 'Agent-Native signups', 7, false UNION ALL SELECT 'youtube', 'YouTube views', 8, true UNION ALL SELECT 'x', 'X posts', 9, true), latest AS (SELECT step, status, started_at, error_code FROM (SELECT step, status, started_at, error_code, ROW_NUMBER() OVER (PARTITION BY step ORDER BY started_at DESC) AS rn FROM analytics_content_collection_runs WHERE started_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) ranked WHERE rn = 1), runs AS (SELECT COALESCE(sources.step, latest.step) AS step, COALESCE(sources.label, latest.step) AS label, COALESCE(sources.position, 10) AS position, latest.status, latest.started_at, latest.error_code FROM sources FULL JOIN latest ON latest.step = sources.step WHERE NOT (COALESCE(sources.opt_in, false) AND latest.status IS NULL)) SELECT severity, message FROM ( SELECT CASE WHEN status IN ('failed', 'cost_limited') THEN 'critical' WHEN status IS NULL OR status = 'not_configured' THEN 'warning' ELSE 'info' END AS severity, '**' || label || CASE WHEN status IS NULL THEN ' haven''t been collected in the last 30 days' WHEN status = 'failed' THEN ' failed' WHEN status = 'cost_limited' THEN ' stopped at the cost cap' WHEN status = 'not_configured' THEN ' aren''t connected yet' WHEN status = 'running' THEN ' are collecting now' ELSE ' ' || status END || '**' || CASE WHEN status = 'not_configured' AND step IN ('search_console', 'search_console_queries') THEN ': waiting for Search Console access.' WHEN status = 'not_configured' AND step IN ('ga4', 'daily_dev') THEN ': waiting for a GA4 property.' WHEN status = 'not_configured' AND step = 'youtube' THEN ': waiting for channels and a YouTube Data API key.' WHEN status = 'not_configured' AND step = 'x' AND error_code = 'x_bearer_token_missing' THEN ': waiting for a TwitterAPI.io API key under Data Sources.' WHEN status = 'not_configured' AND step = 'x' AND error_code = 'x_accounts_not_configured' THEN ': waiting for X accounts to collect.' WHEN status = 'not_configured' AND step = 'x' AND error_code = 'x_counting_rule_not_configured' THEN ': no post can count yet. Mark an account to count all its posts, or name links or terms.' WHEN status = 'not_configured' AND step = 'x' THEN ': waiting for accounts and a TwitterAPI.io API key.' WHEN status IS NULL OR status IN ('not_configured', 'running') THEN '.' ELSE ' on the ' || to_char(substr(started_at, 1, 10)::date, 'Mon FMDD') || ' run.' END AS message, position FROM runs WHERE COALESCE(status, '') <> 'succeeded' UNION ALL SELECT 'info', 'Nothing is missing: every source collected on its last run.', 0 WHERE NOT EXISTS (SELECT 1 FROM runs WHERE COALESCE(status, '') <> 'succeeded') ) notices ORDER BY position",
+      "sql": "WITH sources AS (SELECT 'builder_blog' AS step, 'Articles' AS label, 1 AS position, false AS opt_in UNION ALL SELECT 'ga4', 'Pageviews', 2, false UNION ALL SELECT 'daily_dev', 'daily.dev visits', 3, false UNION ALL SELECT 'search_console', 'Search clicks and impressions', 4, false UNION ALL SELECT 'search_console_queries', 'Search queries', 5, false UNION ALL SELECT 'signups', 'Signups and new blog visitors', 6, false UNION ALL SELECT 'agent_native_signups', 'Agent-Native signups', 7, false UNION ALL SELECT 'youtube', 'YouTube views', 8, true UNION ALL SELECT 'x', 'X posts', 9, true), latest AS (SELECT step, status, started_at, error_code FROM (SELECT step, status, started_at, error_code, ROW_NUMBER() OVER (PARTITION BY step ORDER BY started_at DESC) AS rn FROM analytics_content_collection_runs WHERE started_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) ranked WHERE rn = 1), runs AS (SELECT COALESCE(sources.step, latest.step) AS step, COALESCE(sources.label, latest.step) AS label, COALESCE(sources.position, 10) AS position, latest.status, latest.started_at, latest.error_code FROM sources FULL JOIN latest ON latest.step = sources.step WHERE NOT (COALESCE(sources.opt_in, false) AND latest.status IS NULL)) SELECT severity, message FROM ( SELECT CASE WHEN status IN ('failed', 'cost_limited') THEN 'critical' WHEN status IS NULL OR status = 'not_configured' THEN 'warning' ELSE 'info' END AS severity, '**' || label || CASE WHEN status IS NULL THEN ' haven''t been collected in the last 30 days' WHEN status = 'failed' THEN ' failed' WHEN status = 'cost_limited' THEN ' stopped at the cost cap' WHEN status = 'not_configured' THEN ' aren''t connected yet' WHEN status = 'running' THEN ' are collecting now' ELSE ' ' || status END || '**' || CASE WHEN status = 'not_configured' AND step IN ('search_console', 'search_console_queries') THEN ': waiting for Search Console access.' WHEN status = 'not_configured' AND step IN ('ga4', 'daily_dev') THEN ': waiting for a GA4 property.' WHEN status = 'not_configured' AND step = 'youtube' THEN ': waiting for channels and a YouTube Data API key.' WHEN status = 'not_configured' AND step = 'x' AND error_code = 'x_bearer_token_missing' THEN ': waiting for a TwitterAPI.io API key under Data Sources.' WHEN status = 'not_configured' AND step = 'x' AND error_code = 'x_accounts_not_configured' THEN ': waiting for X accounts to collect.' WHEN status = 'not_configured' AND step = 'x' AND error_code = 'x_counting_rule_not_configured' THEN ': no post can count yet. Mark an account to count all its posts, or name links or terms.' WHEN status = 'not_configured' AND step = 'x' THEN ': waiting for accounts and a TwitterAPI.io API key.' WHEN status IS NULL OR status IN ('not_configured', 'running') THEN '.' ELSE ' on the ' || to_char(substr(started_at, 1, 10)::date, 'Mon FMDD') || ' run.' END AS message, position FROM runs WHERE COALESCE(status, '') <> 'succeeded' UNION ALL SELECT 'info', 'Nothing is missing: every source collected on its last run.', 0 WHERE NOT EXISTS (SELECT 1 FROM runs WHERE COALESCE(status, '') <> 'succeeded') ) notices ORDER BY position",
       "config": {
         "timeScope": "fixed-window"
+      }
+    },
+    {
+      "id": "total-builder-signups",
+      "title": "Builder signups",
+      "chartType": "metric",
+      "source": "first-party",
+      "width": 2,
+      "tab": "Articles",
+      "sql": "SELECT SUM(s.value) AS signups FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) AND s.metric = 'signups_first_touch' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}')))",
+      "config": {
+        "timeScope": "dashboard",
+        "yKey": "signups",
+        "yFormatter": "number",
+        "description": "Builder.io accounts whose first visit to builder.io was a blog article in the time range, counted on the day of that visit. A recent range keeps rising for up to 90 days as readers sign up later."
+      }
+    },
+    {
+      "id": "total-signups-influenced",
+      "title": "Signups influenced",
+      "chartType": "metric",
+      "source": "first-party",
+      "width": 2,
+      "tab": "Articles",
+      "sql": "SELECT CASE WHEN '{{published}}' IN ('', 'any') THEN SUM(s.value) END AS signups FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id WHERE i.source = 'signups' AND i.external_id = 'all-articles' AND s.metric = 'signups_influenced_any_article' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}')))",
+      "config": {
+        "timeScope": "dashboard",
+        "yKey": "signups",
+        "yFormatter": "number",
+        "description": "Builder.io accounts that read any blog article in the 30 days before signing up, wherever they first arrived, counted on the signup day. It counts every article, so it's blank when Articles published picks a window: one reader of several articles can't be split between them. Blank until the signups step is set to read every blog pageview (its blogPageviewsTable setting)."
+      }
+    },
+    {
+      "id": "total-new-visitors",
+      "title": "New blog visitors",
+      "chartType": "metric",
+      "source": "first-party",
+      "width": 2,
+      "tab": "Articles",
+      "sql": "SELECT SUM(s.value) AS visitors FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) AND s.metric = 'new_visitors_first_touch' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}')))",
+      "config": {
+        "timeScope": "dashboard",
+        "yKey": "visitors",
+        "yFormatter": "number",
+        "description": "People whose first visit to builder.io was a blog article in the time range, counted on the day of that visit. Blank before the signups step first collects them."
+      }
+    },
+    {
+      "id": "signup-rate",
+      "title": "Signup rate",
+      "chartType": "metric",
+      "source": "first-party",
+      "width": 2,
+      "tab": "Articles",
+      "sql": "SELECT (SUM(s.value) FILTER (WHERE s.metric = 'signups_first_touch' AND rated.item_id IS NOT NULL))::float8 / NULLIF(SUM(s.value) FILTER (WHERE s.metric = 'new_visitors_first_touch'), 0) AS rate FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id LEFT JOIN analytics_content_metric_snapshots rated ON s.metric = 'signups_first_touch' AND rated.item_id = s.item_id AND rated.metric_date = s.metric_date AND rated.metric = 'new_visitors_first_touch' WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) AND s.metric IN ('signups_first_touch', 'new_visitors_first_touch') AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}')))",
+      "config": {
+        "timeScope": "dashboard",
+        "yKey": "rate",
+        "yFormatter": "percent",
+        "description": "Builder signups divided by new blog visitors, both by first visit, over the days in the time range that new visitors were collected. Recent days keep rising for up to 90 days as readers sign up later."
+      }
+    },
+    {
+      "id": "total-pageviews",
+      "title": "Blog pageviews",
+      "chartType": "metric",
+      "source": "first-party",
+      "width": 2,
+      "tab": "Articles",
+      "sql": "SELECT SUM(s.value) AS pageviews FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) AND s.metric = 'ga4_pageviews' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}')))",
+      "config": {
+        "timeScope": "dashboard",
+        "yKey": "pageviews",
+        "yFormatter": "number",
+        "description": "Pageviews of blog articles in the time range, from Google Analytics."
+      }
+    },
+    {
+      "id": "total-search-clicks",
+      "title": "Search clicks",
+      "chartType": "metric",
+      "source": "first-party",
+      "width": 2,
+      "tab": "Articles",
+      "sql": "SELECT SUM(s.value) AS clicks FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) AND s.metric = 'search_console_clicks' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}')))",
+      "config": {
+        "timeScope": "dashboard",
+        "yKey": "clicks",
+        "yFormatter": "number",
+        "description": "Clicks from Google Search to blog articles in the time range, from Search Console (about 2 days behind)."
+      }
+    },
+    {
+      "id": "total-agent-native-first-visit",
+      "title": "Agent-Native, first visit",
+      "chartType": "metric",
+      "source": "first-party",
+      "width": 2,
+      "tab": "Articles",
+      "sql": "SELECT SUM(s.value) AS signups FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) AND s.metric = 'signups_first_touch_source' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}')))",
+      "config": {
+        "timeScope": "dashboard",
+        "yKey": "signups",
+        "yFormatter": "number",
+        "description": "Of those, accounts that signed up through Agent-Native."
+      }
+    },
+    {
+      "id": "total-agent-native-tagged",
+      "title": "Agent-Native, via link",
+      "chartType": "metric",
+      "source": "first-party",
+      "width": 2,
+      "tab": "Articles",
+      "sql": "SELECT SUM(s.value) AS signups FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) AND s.metric = 'agent_native_signups' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}')))",
+      "config": {
+        "timeScope": "dashboard",
+        "yKey": "signups",
+        "yFormatter": "number",
+        "description": "Agent-Native signups through a link in an article tagged with its name, counted on the signup day. Links were tagged from Oct 21."
+      }
+    },
+    {
+      "id": "articles-with-signups",
+      "title": "Articles with a signup",
+      "chartType": "metric",
+      "source": "first-party",
+      "width": 2,
+      "tab": "Articles",
+      "sql": "SELECT CASE WHEN COUNT(*) > 0 THEN COUNT(DISTINCT s.item_id) FILTER (WHERE s.value > 0) END AS articles FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) AND s.metric = 'signups_first_touch' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}')))",
+      "config": {
+        "timeScope": "dashboard",
+        "yKey": "articles",
+        "yFormatter": "number",
+        "description": "Blog articles that were the first visit of at least one Builder signup in the time range."
       }
     },
     {
@@ -46,7 +209,7 @@
       "source": "first-party",
       "width": 3,
       "tab": "Articles",
-      "sql": "WITH RECURSIVE dates AS (SELECT CASE '{{timeRange}}' WHEN '7d' THEN CURRENT_DATE - 7 WHEN '28d' THEN CURRENT_DATE - 28 WHEN '90d' THEN CURRENT_DATE - 90 WHEN 'custom' THEN NULLIF('{{timeRangeStart}}', '')::date ELSE (SELECT MIN(metric_date)::date FROM analytics_content_metric_snapshots WHERE metric = 'signups_first_touch') END AS day UNION ALL SELECT day + 1 FROM dates WHERE day < CASE WHEN '{{timeRange}}' = 'custom' THEN LEAST(CURRENT_DATE - 1, NULLIF('{{timeRangeEnd}}', '')::date) ELSE CURRENT_DATE - 1 END), totals AS (SELECT s.metric_date AS date, SUM(s.value) AS signups FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id WHERE i.source = 'builder_blog' AND s.metric = 'signups_first_touch' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) GROUP BY s.metric_date) SELECT to_char(dates.day, 'YYYY-MM-DD') AS date, totals.signups FROM dates LEFT JOIN totals ON totals.date = to_char(dates.day, 'YYYY-MM-DD') WHERE dates.day <= CASE WHEN '{{timeRange}}' = 'custom' THEN LEAST(CURRENT_DATE - 1, NULLIF('{{timeRangeEnd}}', '')::date) ELSE CURRENT_DATE - 1 END ORDER BY dates.day",
+      "sql": "WITH RECURSIVE dates AS (SELECT CASE '{{timeRange}}' WHEN '7d' THEN CURRENT_DATE - 7 WHEN '28d' THEN CURRENT_DATE - 28 WHEN '90d' THEN CURRENT_DATE - 90 WHEN 'custom' THEN NULLIF('{{timeRangeStart}}', '')::date ELSE (SELECT MIN(metric_date)::date FROM analytics_content_metric_snapshots WHERE metric = 'signups_first_touch') END AS day UNION ALL SELECT day + 1 FROM dates WHERE day < CASE WHEN '{{timeRange}}' = 'custom' THEN LEAST(CURRENT_DATE - 1, NULLIF('{{timeRangeEnd}}', '')::date) ELSE CURRENT_DATE - 1 END), totals AS (SELECT s.metric_date AS date, SUM(s.value) AS signups FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) AND s.metric = 'signups_first_touch' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) GROUP BY s.metric_date) SELECT to_char(dates.day, 'YYYY-MM-DD') AS date, totals.signups FROM dates LEFT JOIN totals ON totals.date = to_char(dates.day, 'YYYY-MM-DD') WHERE dates.day <= CASE WHEN '{{timeRange}}' = 'custom' THEN LEAST(CURRENT_DATE - 1, NULLIF('{{timeRangeEnd}}', '')::date) ELSE CURRENT_DATE - 1 END ORDER BY dates.day",
       "config": {
         "timeScope": "dashboard",
         "xKey": "date",
@@ -54,7 +217,7 @@
         "seriesLabels": {
           "signups": "Builder signups"
         },
-        "description": "Builder.io accounts, each credited to the blog article that was the person's first visit, on the day of that visit, even when they signed up days later."
+        "description": "Builder.io accounts, each credited to the blog article that was the person's first visit, on the day of that visit, even when they signed up days later. Recent days keep rising for up to 90 days as readers sign up later."
       }
     },
     {
@@ -64,7 +227,7 @@
       "source": "first-party",
       "width": 3,
       "tab": "Articles",
-      "sql": "WITH RECURSIVE dates AS (SELECT CASE '{{timeRange}}' WHEN '7d' THEN CURRENT_DATE - 7 WHEN '28d' THEN CURRENT_DATE - 28 WHEN '90d' THEN CURRENT_DATE - 90 WHEN 'custom' THEN NULLIF('{{timeRangeStart}}', '')::date ELSE (SELECT MIN(metric_date)::date FROM analytics_content_metric_snapshots WHERE metric = 'agent_native_signups') END AS day UNION ALL SELECT day + 1 FROM dates WHERE day < CASE WHEN '{{timeRange}}' = 'custom' THEN LEAST(CURRENT_DATE - 1, NULLIF('{{timeRangeEnd}}', '')::date) ELSE CURRENT_DATE - 1 END), totals AS (SELECT s.metric_date AS date, SUM(s.value) AS signups FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id WHERE i.source = 'builder_blog' AND s.metric = 'agent_native_signups' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) GROUP BY s.metric_date) SELECT to_char(dates.day, 'YYYY-MM-DD') AS date, totals.signups FROM dates LEFT JOIN totals ON totals.date = to_char(dates.day, 'YYYY-MM-DD') WHERE dates.day <= CASE WHEN '{{timeRange}}' = 'custom' THEN LEAST(CURRENT_DATE - 1, NULLIF('{{timeRangeEnd}}', '')::date) ELSE CURRENT_DATE - 1 END ORDER BY dates.day",
+      "sql": "WITH RECURSIVE dates AS (SELECT CASE '{{timeRange}}' WHEN '7d' THEN CURRENT_DATE - 7 WHEN '28d' THEN CURRENT_DATE - 28 WHEN '90d' THEN CURRENT_DATE - 90 WHEN 'custom' THEN NULLIF('{{timeRangeStart}}', '')::date ELSE (SELECT MIN(metric_date)::date FROM analytics_content_metric_snapshots WHERE metric = 'agent_native_signups') END AS day UNION ALL SELECT day + 1 FROM dates WHERE day < CASE WHEN '{{timeRange}}' = 'custom' THEN LEAST(CURRENT_DATE - 1, NULLIF('{{timeRangeEnd}}', '')::date) ELSE CURRENT_DATE - 1 END), totals AS (SELECT s.metric_date AS date, SUM(s.value) AS signups FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) AND s.metric = 'agent_native_signups' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) GROUP BY s.metric_date) SELECT to_char(dates.day, 'YYYY-MM-DD') AS date, totals.signups FROM dates LEFT JOIN totals ON totals.date = to_char(dates.day, 'YYYY-MM-DD') WHERE dates.day <= CASE WHEN '{{timeRange}}' = 'custom' THEN LEAST(CURRENT_DATE - 1, NULLIF('{{timeRangeEnd}}', '')::date) ELSE CURRENT_DATE - 1 END ORDER BY dates.day",
       "config": {
         "timeScope": "dashboard",
         "xKey": "date",
@@ -77,13 +240,57 @@
       }
     },
     {
+      "id": "signups-per-week",
+      "title": "Signups per week",
+      "chartType": "bar",
+      "source": "first-party",
+      "width": 6,
+      "tab": "Articles",
+      "sql": "WITH RECURSIVE firsts AS (SELECT MIN(metric_date) AS any_from FROM analytics_content_metric_snapshots WHERE metric IN ('signups_first_touch', 'signups_first_touch_source', 'agent_native_signups') AND metric_date >= to_char(CURRENT_DATE - INTERVAL '400 days', 'YYYY-MM-DD')), bounds AS (SELECT (CASE WHEN '{{timeRange}}' = 'custom' THEN LEAST('{{timeRangeEnd}}', to_char(CURRENT_DATE - 1, 'YYYY-MM-DD')) ELSE to_char(CURRENT_DATE - 1, 'YYYY-MM-DD') END)::date AS e, (CASE WHEN '{{timeRange}}' = '7d' THEN to_char(CURRENT_DATE - 7, 'YYYY-MM-DD') WHEN '{{timeRange}}' = '28d' THEN to_char(CURRENT_DATE - 28, 'YYYY-MM-DD') WHEN '{{timeRange}}' = '90d' THEN to_char(CURRENT_DATE - 90, 'YYYY-MM-DD') WHEN '{{timeRange}}' = 'custom' THEN GREATEST('{{timeRangeStart}}', f.any_from) ELSE f.any_from END)::date AS s FROM firsts f), weeks AS (SELECT b.e AS week_end FROM bounds b WHERE b.e - 6 >= b.s UNION ALL SELECT w.week_end - 7 FROM weeks w CROSS JOIN bounds b WHERE w.week_end - 13 >= b.s), totals AS (SELECT b.e - ((b.e - s.metric_date::date) / 7) * 7 AS week_end, SUM(s.value) FILTER (WHERE s.metric = 'signups_first_touch') AS signups, SUM(s.value) FILTER (WHERE s.metric = 'signups_first_touch_source') AS agent_native_first_visit, SUM(s.value) FILTER (WHERE s.metric = 'agent_native_signups') AS agent_native_signups FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id CROSS JOIN bounds b WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) AND s.metric IN ('signups_first_touch', 'signups_first_touch_source', 'agent_native_signups') AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) GROUP BY b.e - ((b.e - s.metric_date::date) / 7) * 7) SELECT to_char(w.week_end - 6, 'YYYY-MM-DD') AS week, t.signups AS signups, t.agent_native_first_visit AS agent_native_first_visit, t.agent_native_signups AS agent_native_signups FROM weeks w LEFT JOIN totals t ON t.week_end = w.week_end ORDER BY w.week_end",
+      "config": {
+        "timeScope": "dashboard",
+        "xKey": "week",
+        "yKeys": [
+          "signups",
+          "agent_native_first_visit",
+          "agent_native_signups"
+        ],
+        "seriesLabels": {
+          "signups": "Builder signups",
+          "agent_native_first_visit": "Agent-Native, first visit",
+          "agent_native_signups": "Agent-Native, tagged link"
+        },
+        "colors": ["#0ea5e9", "#a855f7", "#6366f1"],
+        "description": "Signups per week across the time range above, in 7-day weeks counted back from its last day; each bar is named by its first day. Days at the start of the range that don't fill a week are left out, so with 7 or 28 days the bars add up to the totals above. Builder and Agent-Native first-visit signups count in the week of the person's first visit, so the latest weeks keep rising for up to 90 days as readers sign up later: compare them with older weeks only after that. Tagged-link signups count in the week of the signup and don't change. A week no run collected has no bar; a collected week with no signups is a real 0."
+      }
+    },
+    {
+      "id": "new-visitors-per-week",
+      "title": "New blog visitors per week",
+      "chartType": "bar",
+      "source": "first-party",
+      "width": 6,
+      "tab": "Articles",
+      "sql": "WITH RECURSIVE firsts AS (SELECT MIN(metric_date) AS any_from FROM analytics_content_metric_snapshots WHERE metric IN ('new_visitors_first_touch') AND metric_date >= to_char(CURRENT_DATE - INTERVAL '400 days', 'YYYY-MM-DD')), bounds AS (SELECT (CASE WHEN '{{timeRange}}' = 'custom' THEN LEAST('{{timeRangeEnd}}', to_char(CURRENT_DATE - 1, 'YYYY-MM-DD')) ELSE to_char(CURRENT_DATE - 1, 'YYYY-MM-DD') END)::date AS e, (CASE WHEN '{{timeRange}}' = '7d' THEN to_char(CURRENT_DATE - 7, 'YYYY-MM-DD') WHEN '{{timeRange}}' = '28d' THEN to_char(CURRENT_DATE - 28, 'YYYY-MM-DD') WHEN '{{timeRange}}' = '90d' THEN to_char(CURRENT_DATE - 90, 'YYYY-MM-DD') WHEN '{{timeRange}}' = 'custom' THEN GREATEST('{{timeRangeStart}}', f.any_from) ELSE f.any_from END)::date AS s FROM firsts f), weeks AS (SELECT b.e AS week_end FROM bounds b WHERE b.e - 6 >= b.s UNION ALL SELECT w.week_end - 7 FROM weeks w CROSS JOIN bounds b WHERE w.week_end - 13 >= b.s), totals AS (SELECT b.e - ((b.e - s.metric_date::date) / 7) * 7 AS week_end, SUM(s.value) FILTER (WHERE s.metric = 'new_visitors_first_touch') AS new_visitors_first_touch FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id CROSS JOIN bounds b WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) AND s.metric IN ('new_visitors_first_touch') AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) GROUP BY b.e - ((b.e - s.metric_date::date) / 7) * 7) SELECT to_char(w.week_end - 6, 'YYYY-MM-DD') AS week, t.new_visitors_first_touch AS new_visitors FROM weeks w LEFT JOIN totals t ON t.week_end = w.week_end ORDER BY w.week_end",
+      "config": {
+        "timeScope": "dashboard",
+        "xKey": "week",
+        "yKeys": ["new_visitors"],
+        "seriesLabels": {
+          "new_visitors": "New blog visitors"
+        },
+        "colors": ["#14b8a6"],
+        "description": "People whose first visit to builder.io was a blog article, per week, in 7-day weeks counted back from the time range's last day; each bar is named by its first day. A week the signups step hasn't collected has no bar."
+      }
+    },
+    {
       "id": "pageviews-per-day",
       "title": "Pageviews and search clicks per day",
       "chartType": "line",
       "source": "first-party",
       "width": 4,
       "tab": "Articles",
-      "sql": "WITH RECURSIVE dates AS (SELECT CASE '{{timeRange}}' WHEN '7d' THEN CURRENT_DATE - 7 WHEN '28d' THEN CURRENT_DATE - 28 WHEN '90d' THEN CURRENT_DATE - 90 WHEN 'custom' THEN NULLIF('{{timeRangeStart}}', '')::date ELSE (SELECT MIN(metric_date)::date FROM analytics_content_metric_snapshots WHERE metric IN ('ga4_pageviews', 'search_console_clicks')) END AS day UNION ALL SELECT day + 1 FROM dates WHERE day < CASE WHEN '{{timeRange}}' = 'custom' THEN LEAST(CURRENT_DATE - 1, NULLIF('{{timeRangeEnd}}', '')::date) ELSE CURRENT_DATE - 1 END), totals AS (SELECT s.metric_date AS date, SUM(s.value) FILTER (WHERE s.metric = 'ga4_pageviews') AS pageviews, SUM(s.value) FILTER (WHERE s.metric = 'search_console_clicks') AS search_clicks FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id WHERE i.source = 'builder_blog' AND s.metric IN ('ga4_pageviews', 'search_console_clicks') AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) GROUP BY s.metric_date) SELECT to_char(dates.day, 'YYYY-MM-DD') AS date, totals.pageviews, totals.search_clicks FROM dates LEFT JOIN totals ON totals.date = to_char(dates.day, 'YYYY-MM-DD') WHERE dates.day <= CASE WHEN '{{timeRange}}' = 'custom' THEN LEAST(CURRENT_DATE - 1, NULLIF('{{timeRangeEnd}}', '')::date) ELSE CURRENT_DATE - 1 END ORDER BY dates.day",
+      "sql": "WITH RECURSIVE dates AS (SELECT CASE '{{timeRange}}' WHEN '7d' THEN CURRENT_DATE - 7 WHEN '28d' THEN CURRENT_DATE - 28 WHEN '90d' THEN CURRENT_DATE - 90 WHEN 'custom' THEN NULLIF('{{timeRangeStart}}', '')::date ELSE (SELECT MIN(metric_date)::date FROM analytics_content_metric_snapshots WHERE metric IN ('ga4_pageviews', 'search_console_clicks')) END AS day UNION ALL SELECT day + 1 FROM dates WHERE day < CASE WHEN '{{timeRange}}' = 'custom' THEN LEAST(CURRENT_DATE - 1, NULLIF('{{timeRangeEnd}}', '')::date) ELSE CURRENT_DATE - 1 END), totals AS (SELECT s.metric_date AS date, SUM(s.value) FILTER (WHERE s.metric = 'ga4_pageviews') AS pageviews, SUM(s.value) FILTER (WHERE s.metric = 'search_console_clicks') AS search_clicks FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) AND s.metric IN ('ga4_pageviews', 'search_console_clicks') AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) GROUP BY s.metric_date) SELECT to_char(dates.day, 'YYYY-MM-DD') AS date, totals.pageviews, totals.search_clicks FROM dates LEFT JOIN totals ON totals.date = to_char(dates.day, 'YYYY-MM-DD') WHERE dates.day <= CASE WHEN '{{timeRange}}' = 'custom' THEN LEAST(CURRENT_DATE - 1, NULLIF('{{timeRangeEnd}}', '')::date) ELSE CURRENT_DATE - 1 END ORDER BY dates.day",
       "config": {
         "timeScope": "dashboard",
         "xKey": "date",
@@ -97,19 +304,20 @@
     },
     {
       "id": "signups-by-author",
-      "title": "Builder signups by author",
+      "title": "Top 8 authors",
       "chartType": "bar",
       "source": "first-party",
       "width": 2,
       "tab": "Articles",
-      "sql": "WITH per_article AS (SELECT i.id, i.title, i.url AS href, COALESCE(i.author, 'No author') AS author, i.published_at, SUM(s.value) FILTER (WHERE s.metric = 'signups_first_touch') AS signups, SUM(s.value) FILTER (WHERE s.metric = 'agent_native_signups') AS agent_native_signups FROM analytics_content_items i LEFT JOIN analytics_content_metric_snapshots s ON s.item_id = i.id AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) WHERE i.source = 'builder_blog' GROUP BY i.id, i.title, i.url, i.author, i.published_at) SELECT author, SUM(signups) AS signups FROM per_article GROUP BY author HAVING SUM(signups) > 0 ORDER BY signups DESC LIMIT 8",
+      "sql": "WITH per_article AS (SELECT i.id, i.title, i.url AS href, COALESCE(i.author, 'No author') AS author, i.published_at, SUM(s.value) FILTER (WHERE s.metric = 'signups_first_touch') AS signups, SUM(s.value) FILTER (WHERE s.metric = 'agent_native_signups') AS agent_native_signups FROM analytics_content_items i LEFT JOIN analytics_content_metric_snapshots s ON s.item_id = i.id AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) GROUP BY i.id, i.title, i.url, i.author, i.published_at) SELECT author, SUM(signups) AS signups FROM per_article GROUP BY author HAVING SUM(signups) > 0 ORDER BY signups DESC LIMIT 8",
       "config": {
         "timeScope": "dashboard",
         "xKey": "author",
         "yKeys": ["signups"],
         "seriesLabels": {
           "signups": "Builder signups"
-        }
+        },
+        "description": "The eight authors whose articles brought the most Builder signups in the time range, counted as on the Articles tab: each signup goes to the article that was the person's first visit. A co-written article counts under its joint byline. Every author is on the Authors tab."
       }
     },
     {
@@ -119,7 +327,7 @@
       "source": "first-party",
       "width": 6,
       "tab": "Articles",
-      "sql": "WITH per_article AS (SELECT i.id, i.title, i.url AS href, COALESCE(i.author, 'No author') AS author, i.published_at, SUM(s.value) FILTER (WHERE s.metric = 'signups_first_touch') AS signups, SUM(s.value) FILTER (WHERE s.metric = 'agent_native_signups') AS agent_native_signups, SUM(s.value) FILTER (WHERE s.metric = 'ga4_pageviews') AS pageviews, SUM(s.value) FILTER (WHERE s.metric = 'daily_dev_sessions') AS daily_dev_visits, SUM(s.value) FILTER (WHERE s.metric = 'search_console_clicks') AS clicks, SUM(s.value) FILTER (WHERE s.metric = 'search_console_impressions') AS impressions, SUM(s.value) FILTER (WHERE s.metric = 'search_console_position_weighted') AS position_weighted, SUM(s.value) FILTER (WHERE s.metric = 'search_console_impressions' AND positioned.item_id IS NOT NULL) AS positioned_impressions FROM analytics_content_items i LEFT JOIN analytics_content_metric_snapshots s ON s.item_id = i.id AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) LEFT JOIN analytics_content_metric_snapshots positioned ON s.metric = 'search_console_impressions' AND positioned.item_id = s.item_id AND positioned.metric_date = s.metric_date AND positioned.metric = 'search_console_position_weighted' WHERE i.source = 'builder_blog' GROUP BY i.id, i.title, i.url, i.author, i.published_at) SELECT title, href, author, substr(published_at, 1, 10) AS published, signups, agent_native_signups, pageviews, CASE WHEN EXISTS (SELECT 1 FROM analytics_content_collection_runs r WHERE r.step = 'daily_dev' AND r.status = 'succeeded') THEN COALESCE(daily_dev_visits, 0) END AS daily_dev_visits, clicks, impressions, ROUND((position_weighted / NULLIF(positioned_impressions, 0))::numeric, 1)::float8 AS position FROM per_article ORDER BY signups DESC NULLS LAST, published_at DESC NULLS LAST",
+      "sql": "WITH per_article AS (SELECT i.id, i.title, i.url AS href, COALESCE(i.author, 'No author') AS author, i.published_at, SUM(s.value) FILTER (WHERE s.metric = 'signups_first_touch') AS signups, SUM(s.value) FILTER (WHERE s.metric = 'agent_native_signups') AS agent_native_signups, SUM(s.value) FILTER (WHERE s.metric = 'signups_first_touch_source') AS agent_native_first_visit, SUM(s.value) FILTER (WHERE s.metric = 'ga4_pageviews') AS pageviews, SUM(s.value) FILTER (WHERE s.metric = 'daily_dev_sessions') AS daily_dev_visits, SUM(s.value) FILTER (WHERE s.metric = 'search_console_clicks') AS clicks, SUM(s.value) FILTER (WHERE s.metric = 'search_console_impressions') AS impressions, SUM(s.value) FILTER (WHERE s.metric = 'search_console_position_weighted') AS position_weighted, SUM(s.value) FILTER (WHERE s.metric = 'search_console_impressions' AND positioned.item_id IS NOT NULL) AS positioned_impressions, SUM(s.value) FILTER (WHERE s.metric = 'new_visitors_first_touch') AS new_visitors, SUM(s.value) FILTER (WHERE s.metric = 'signups_first_touch' AND rated.item_id IS NOT NULL) AS rated_signups, SUM(s.value) FILTER (WHERE s.metric = 'signups_influenced') AS signups_influenced, SUM(s.value) FILTER (WHERE s.metric = 'signups_influenced_source') AS agent_native_influenced FROM analytics_content_items i LEFT JOIN analytics_content_metric_snapshots s ON s.item_id = i.id AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) LEFT JOIN analytics_content_metric_snapshots positioned ON s.metric = 'search_console_impressions' AND positioned.item_id = s.item_id AND positioned.metric_date = s.metric_date AND positioned.metric = 'search_console_position_weighted' LEFT JOIN analytics_content_metric_snapshots rated ON s.metric = 'signups_first_touch' AND rated.item_id = s.item_id AND rated.metric_date = s.metric_date AND rated.metric = 'new_visitors_first_touch' WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) GROUP BY i.id, i.title, i.url, i.author, i.published_at) SELECT title, href, author, substr(published_at, 1, 10) AS published, signups, signups_influenced, new_visitors, (rated_signups)::float8 / NULLIF(new_visitors, 0) AS signup_rate, agent_native_first_visit, agent_native_influenced, agent_native_signups, pageviews, CASE WHEN EXISTS (SELECT 1 FROM analytics_content_collection_runs r WHERE r.step = 'daily_dev' AND r.status = 'succeeded') THEN COALESCE(daily_dev_visits, 0) END AS daily_dev_visits, clicks, impressions, ROUND((position_weighted / NULLIF(positioned_impressions, 0))::numeric, 1)::float8 AS position FROM per_article ORDER BY signups DESC NULLS LAST, published_at DESC NULLS LAST",
       "config": {
         "timeScope": "dashboard",
         "sortable": true,
@@ -129,7 +337,7 @@
             "label": "Article",
             "format": "link",
             "linkKey": "href",
-            "width": 150
+            "width": 280
           },
           {
             "key": "href",
@@ -151,8 +359,33 @@
             "format": "number"
           },
           {
+            "key": "signups_influenced",
+            "label": "Signups influenced",
+            "format": "number"
+          },
+          {
+            "key": "new_visitors",
+            "label": "New visitors",
+            "format": "number"
+          },
+          {
+            "key": "signup_rate",
+            "label": "Signup rate",
+            "format": "percent"
+          },
+          {
+            "key": "agent_native_first_visit",
+            "label": "Agent-Native signups, first visit",
+            "format": "number"
+          },
+          {
+            "key": "agent_native_influenced",
+            "label": "Agent-Native signups influenced",
+            "format": "number"
+          },
+          {
             "key": "agent_native_signups",
-            "label": "Agent-Native signups",
+            "label": "Agent-Native signups, tagged link",
             "format": "number"
           },
           {
@@ -180,7 +413,8 @@
             "label": "Avg. position",
             "format": "number"
           }
-        ]
+        ],
+        "description": "Each article's numbers in the time range. Builder signups: Builder.io accounts whose first visit to builder.io was this article, counted on the day of that visit, even if they signed up later. Signups influenced: accounts that read this article in the 30 days before signing up, wherever they first arrived, counted on the signup day; one person can count for several articles. Blank until the signups step is set to read every blog pageview (its blogPageviewsTable setting). New visitors: people whose first visit to builder.io was this article. Signup rate: Builder signups over new visitors, on the days new visitors were collected. Agent-Native signups, first visit: the same, for accounts that signed up through Agent-Native. Agent-Native signups influenced: the same as signups influenced, for Agent-Native. Agent-Native signups, tagged link: Agent-Native signups that came through a link in the article tagged with its name (builder.io added these links on Oct 21), counted on the signup day. Pageviews come from Google Analytics; search clicks, impressions and average position from Google Search Console."
       }
     },
     {
@@ -190,7 +424,7 @@
       "source": "first-party",
       "width": 6,
       "tab": "Authors",
-      "sql": "WITH top_authors AS (SELECT COALESCE(i.author, 'No author') AS author FROM analytics_content_items i JOIN analytics_content_metric_snapshots s ON s.item_id = i.id WHERE i.source = 'builder_blog' AND s.metric = 'signups_first_touch' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) GROUP BY COALESCE(i.author, 'No author') HAVING SUM(s.value) > 0 ORDER BY SUM(s.value) DESC LIMIT 5), weeks AS (SELECT COALESCE(i.author, 'No author') AS author, CURRENT_DATE - 1 - ((CURRENT_DATE - 1 - s.metric_date::date) / 7) * 7 AS week_end, SUM(s.value) AS signups FROM analytics_content_items i JOIN analytics_content_metric_snapshots s ON s.item_id = i.id JOIN top_authors t ON t.author = COALESCE(i.author, 'No author') WHERE i.source = 'builder_blog' AND s.metric = 'signups_first_touch' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) GROUP BY COALESCE(i.author, 'No author'), CURRENT_DATE - 1 - ((CURRENT_DATE - 1 - s.metric_date::date) / 7) * 7) SELECT author, to_char(week_end - 6, 'Mon FMDD') || '–' || CASE WHEN to_char(week_end - 6, 'MM') = to_char(week_end, 'MM') THEN to_char(week_end, 'FMDD') ELSE to_char(week_end, 'Mon FMDD') END AS week, signups FROM weeks ORDER BY week_end, author",
+      "sql": "WITH top_authors AS (SELECT COALESCE(i.author, 'No author') AS author FROM analytics_content_items i JOIN analytics_content_metric_snapshots s ON s.item_id = i.id WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) AND s.metric = 'signups_first_touch' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) GROUP BY COALESCE(i.author, 'No author') HAVING SUM(s.value) > 0 ORDER BY SUM(s.value) DESC LIMIT 5), weeks AS (SELECT COALESCE(i.author, 'No author') AS author, CURRENT_DATE - 1 - ((CURRENT_DATE - 1 - s.metric_date::date) / 7) * 7 AS week_end, SUM(s.value) AS signups FROM analytics_content_items i JOIN analytics_content_metric_snapshots s ON s.item_id = i.id JOIN top_authors t ON t.author = COALESCE(i.author, 'No author') WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) AND s.metric = 'signups_first_touch' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) GROUP BY COALESCE(i.author, 'No author'), CURRENT_DATE - 1 - ((CURRENT_DATE - 1 - s.metric_date::date) / 7) * 7) SELECT author, to_char(week_end - 6, 'Mon FMDD') || '–' || CASE WHEN to_char(week_end - 6, 'MM') = to_char(week_end, 'MM') THEN to_char(week_end, 'FMDD') ELSE to_char(week_end, 'Mon FMDD') END AS week, signups FROM weeks ORDER BY week_end, author",
       "config": {
         "timeScope": "dashboard",
         "xKey": "week",
@@ -204,13 +438,32 @@
       }
     },
     {
+      "id": "author-week-table",
+      "title": "Every author by week",
+      "sql": "WITH wk AS (SELECT COALESCE(i.author, 'No author') AS author, date_trunc('week', s.metric_date::date)::date AS week_start, SUM(s.value) AS signups FROM analytics_content_items i JOIN analytics_content_metric_snapshots s ON s.item_id = i.id WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) AND s.metric = 'signups_first_touch' AND s.metric_date::date >= CURRENT_DATE - 63 AND s.metric_date::date >= date_trunc('week', CURRENT_DATE)::date - 56 AND s.metric_date::date < date_trunc('week', CURRENT_DATE)::date GROUP BY COALESCE(i.author, 'No author'), date_trunc('week', s.metric_date::date)::date), tot AS (SELECT author, SUM(signups) AS total FROM wk GROUP BY author HAVING SUM(signups) > 0), cells AS (SELECT t.author, 'Total' AS week, t.total AS signups, 0 AS part, NULL::date AS week_start, t.total AS total FROM tot t UNION ALL SELECT w.author, to_char(w.week_start, 'Mon FMDD') AS week, w.signups, 1 AS part, w.week_start, t.total FROM wk w JOIN tot t ON t.author = w.author) SELECT author AS \"Author\", week, signups FROM cells ORDER BY part, week_start, total DESC, author",
+      "source": "first-party",
+      "chartType": "table",
+      "width": 6,
+      "tab": "Authors",
+      "config": {
+        "timeScope": "fixed-window",
+        "sortable": true,
+        "pivot": {
+          "xKey": "Author",
+          "seriesKey": "week",
+          "valueKey": "signups"
+        },
+        "description": "Builder signups in each of the last 8 full weeks, for every author with at least one, counted as on the Articles tab. The time range above doesn't change it; Articles published does. Each week runs Monday to Sunday and is named by its Monday. Total is the 8 weeks together. An empty week is a real 0. The latest weeks keep rising for up to 90 days as readers sign up later."
+      }
+    },
+    {
       "id": "authors",
       "title": "Authors",
       "chartType": "table",
       "source": "first-party",
       "width": 6,
       "tab": "Authors",
-      "sql": "WITH per_article AS (SELECT i.id, i.title, i.url AS href, COALESCE(i.author, 'No author') AS author, i.published_at, SUM(s.value) FILTER (WHERE s.metric = 'signups_first_touch') AS signups, SUM(s.value) FILTER (WHERE s.metric = 'agent_native_signups') AS agent_native_signups FROM analytics_content_items i LEFT JOIN analytics_content_metric_snapshots s ON s.item_id = i.id AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) WHERE i.source = 'builder_blog' GROUP BY i.id, i.title, i.url, i.author, i.published_at) SELECT author{{?breakdown}}, {{breakdown}}{{/breakdown}}, COUNT(*) AS articles, COUNT(*) FILTER (WHERE signups > 0) AS with_signups, SUM(signups) AS signups, SUM(agent_native_signups) AS agent_native_signups FROM per_article GROUP BY author{{?breakdown}}, {{breakdown}}{{/breakdown}} ORDER BY signups DESC NULLS LAST",
+      "sql": "WITH per_article AS (SELECT i.id, i.title, i.url AS href, COALESCE(i.author, 'No author') AS author, i.published_at, SUM(s.value) FILTER (WHERE s.metric = 'signups_first_touch') AS signups, SUM(s.value) FILTER (WHERE s.metric = 'agent_native_signups') AS agent_native_signups, SUM(s.value) FILTER (WHERE s.metric = 'signups_first_touch_source') AS agent_native_first_visit, SUM(s.value) FILTER (WHERE s.metric = 'new_visitors_first_touch') AS new_visitors, SUM(s.value) FILTER (WHERE s.metric = 'signups_first_touch' AND rated.item_id IS NOT NULL) AS rated_signups FROM analytics_content_items i LEFT JOIN analytics_content_metric_snapshots s ON s.item_id = i.id AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) LEFT JOIN analytics_content_metric_snapshots rated ON s.metric = 'signups_first_touch' AND rated.item_id = s.item_id AND rated.metric_date = s.metric_date AND rated.metric = 'new_visitors_first_touch' WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) GROUP BY i.id, i.title, i.url, i.author, i.published_at) SELECT author{{?breakdown}}, {{breakdown}}{{/breakdown}}, COUNT(*) AS articles, COUNT(*) FILTER (WHERE signups > 0) AS with_signups, SUM(signups) AS signups, SUM(new_visitors) AS new_visitors, (SUM(rated_signups))::float8 / NULLIF(SUM(new_visitors), 0) AS signup_rate, SUM(agent_native_first_visit) AS agent_native_first_visit, SUM(agent_native_signups) AS agent_native_signups FROM per_article GROUP BY author{{?breakdown}}, {{breakdown}}{{/breakdown}} ORDER BY signups DESC NULLS LAST",
       "config": {
         "timeScope": "dashboard",
         "sortable": true,
@@ -231,13 +484,28 @@
             "format": "number"
           },
           {
+            "key": "new_visitors",
+            "label": "New visitors",
+            "format": "number"
+          },
+          {
+            "key": "signup_rate",
+            "label": "Signup rate",
+            "format": "percent"
+          },
+          {
+            "key": "agent_native_first_visit",
+            "label": "Agent-Native signups, first visit",
+            "format": "number"
+          },
+          {
             "key": "agent_native_signups",
-            "label": "Agent-Native signups",
+            "label": "Agent-Native signups, tagged link",
             "format": "number"
           },
           {
             "key": "articles",
-            "label": "Articles, all time",
+            "label": "Articles",
             "format": "number"
           },
           {
@@ -246,7 +514,7 @@
             "format": "number"
           }
         ],
-        "description": "Signups in the time range. Articles counts all of an author's articles, whatever the range; With signups counts those with a Builder signup in it. A co-written article counts under its joint byline."
+        "description": "Signups in the time range, counted as on the Articles tab: first-visit signups by the article a person first visited, tagged-link signups by the article whose link they followed. Articles counts an author's articles whatever the time range: all of them, or only those published in the window Articles published picks. With signups counts those with a Builder signup in the time range. A co-written article counts under its joint byline. New visitors: people whose first visit to builder.io was one of the author's articles. Signup rate: Builder signups over new visitors, on the days new visitors were collected."
       }
     },
     {
@@ -256,7 +524,7 @@
       "source": "first-party",
       "width": 6,
       "tab": "Authors",
-      "sql": "WITH per_article AS (SELECT i.id, i.title, i.url AS href, COALESCE(i.author, 'No author') AS author, i.published_at, SUM(s.value) FILTER (WHERE s.metric = 'signups_first_touch') AS signups, SUM(s.value) FILTER (WHERE s.metric = 'agent_native_signups') AS agent_native_signups FROM analytics_content_items i LEFT JOIN analytics_content_metric_snapshots s ON s.item_id = i.id AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) WHERE i.source = 'builder_blog' GROUP BY i.id, i.title, i.url, i.author, i.published_at) SELECT title, href, author, signups, agent_native_signups FROM per_article ORDER BY signups DESC NULLS LAST, published_at DESC NULLS LAST",
+      "sql": "WITH per_article AS (SELECT i.id, i.title, i.url AS href, COALESCE(i.author, 'No author') AS author, i.published_at, SUM(s.value) FILTER (WHERE s.metric = 'signups_first_touch') AS signups, SUM(s.value) FILTER (WHERE s.metric = 'agent_native_signups') AS agent_native_signups, SUM(s.value) FILTER (WHERE s.metric = 'signups_first_touch_source') AS agent_native_first_visit, SUM(s.value) FILTER (WHERE s.metric = 'new_visitors_first_touch') AS new_visitors, SUM(s.value) FILTER (WHERE s.metric = 'signups_first_touch' AND rated.item_id IS NOT NULL) AS rated_signups FROM analytics_content_items i LEFT JOIN analytics_content_metric_snapshots s ON s.item_id = i.id AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) LEFT JOIN analytics_content_metric_snapshots rated ON s.metric = 'signups_first_touch' AND rated.item_id = s.item_id AND rated.metric_date = s.metric_date AND rated.metric = 'new_visitors_first_touch' WHERE i.source = 'builder_blog' AND ('{{published}}' IN ('', 'any') OR ('{{published}}' = 'last30' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last60' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '60 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'last90' AND i.published_at >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{published}}' = 'year' AND i.published_at >= to_char(CURRENT_DATE, 'YYYY') || '-01-01')) GROUP BY i.id, i.title, i.url, i.author, i.published_at) SELECT title, href, author, signups, new_visitors, (rated_signups)::float8 / NULLIF(new_visitors, 0) AS signup_rate, agent_native_first_visit, agent_native_signups FROM per_article ORDER BY signups DESC NULLS LAST, published_at DESC NULLS LAST",
       "config": {
         "timeScope": "dashboard",
         "sortable": true,
@@ -281,11 +549,112 @@
             "format": "number"
           },
           {
+            "key": "new_visitors",
+            "label": "New visitors",
+            "format": "number"
+          },
+          {
+            "key": "signup_rate",
+            "label": "Signup rate",
+            "format": "percent"
+          },
+          {
+            "key": "agent_native_first_visit",
+            "label": "Agent-Native signups, first visit",
+            "format": "number"
+          },
+          {
             "key": "agent_native_signups",
-            "label": "Agent-Native signups",
+            "label": "Agent-Native signups, tagged link",
             "format": "number"
           }
-        ]
+        ],
+        "description": "Each article's signups in the time range, counted as on the Articles tab."
+      }
+    },
+    {
+      "id": "agent-native-all",
+      "title": "Agent-Native signups",
+      "chartType": "metric",
+      "source": "first-party",
+      "width": 2,
+      "tab": "Agent-Native",
+      "sql": "SELECT SUM(s.value) AS signups FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id WHERE i.source = 'signups' AND i.external_id LIKE 'app:%' AND s.metric = 'source_signups_all' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}')))",
+      "config": {
+        "timeScope": "dashboard",
+        "yKey": "signups",
+        "yFormatter": "number",
+        "description": "Every Agent-Native signup in the time range, counted on the signup day, whether or not it can be tied to a blog article. Articles published doesn't change it."
+      }
+    },
+    {
+      "id": "agent-native-no-visitor",
+      "title": "With no visitor ID",
+      "chartType": "metric",
+      "source": "first-party",
+      "width": 2,
+      "tab": "Agent-Native",
+      "sql": "SELECT SUM(s.value) AS signups FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id WHERE i.source = 'signups' AND i.external_id LIKE 'app:%' AND s.metric = 'source_signups_no_visitor' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}')))",
+      "config": {
+        "timeScope": "dashboard",
+        "yKey": "signups",
+        "yFormatter": "number",
+        "description": "Agent-Native signups in the time range that carry no visitor ID, so no visit to builder.io, blog or not, can be tied to them. Counted on the signup day."
+      }
+    },
+    {
+      "id": "agent-native-influenced",
+      "title": "Read the blog first",
+      "chartType": "metric",
+      "source": "first-party",
+      "width": 2,
+      "tab": "Agent-Native",
+      "sql": "SELECT CASE WHEN '{{published}}' IN ('', 'any') THEN SUM(s.value) END AS signups FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id WHERE i.source = 'signups' AND i.external_id = 'all-articles' AND s.metric = 'signups_influenced_any_article_source' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}')))",
+      "config": {
+        "timeScope": "dashboard",
+        "yKey": "signups",
+        "yFormatter": "number",
+        "description": "Agent-Native signups by people who read any blog article in the 30 days before signing up, counted on the signup day. Blank when Articles published picks a window. Blank until the signups step is set to read every blog pageview (its blogPageviewsTable setting)."
+      }
+    },
+    {
+      "id": "agent-native-signups-per-week",
+      "title": "Agent-Native signups per week",
+      "chartType": "bar",
+      "source": "first-party",
+      "width": 6,
+      "tab": "Agent-Native",
+      "sql": "WITH RECURSIVE firsts AS (SELECT MIN(metric_date) AS any_from FROM analytics_content_metric_snapshots WHERE metric IN ('source_signups_all', 'source_signups_no_visitor') AND metric_date >= to_char(CURRENT_DATE - INTERVAL '400 days', 'YYYY-MM-DD')), bounds AS (SELECT (CASE WHEN '{{timeRange}}' = 'custom' THEN LEAST('{{timeRangeEnd}}', to_char(CURRENT_DATE - 1, 'YYYY-MM-DD')) ELSE to_char(CURRENT_DATE - 1, 'YYYY-MM-DD') END)::date AS e, (CASE WHEN '{{timeRange}}' = '7d' THEN to_char(CURRENT_DATE - 7, 'YYYY-MM-DD') WHEN '{{timeRange}}' = '28d' THEN to_char(CURRENT_DATE - 28, 'YYYY-MM-DD') WHEN '{{timeRange}}' = '90d' THEN to_char(CURRENT_DATE - 90, 'YYYY-MM-DD') WHEN '{{timeRange}}' = 'custom' THEN GREATEST('{{timeRangeStart}}', f.any_from) ELSE f.any_from END)::date AS s FROM firsts f), weeks AS (SELECT b.e AS week_end FROM bounds b WHERE b.e - 6 >= b.s UNION ALL SELECT w.week_end - 7 FROM weeks w CROSS JOIN bounds b WHERE w.week_end - 13 >= b.s), totals AS (SELECT b.e - ((b.e - s.metric_date::date) / 7) * 7 AS week_end, SUM(s.value) FILTER (WHERE s.metric = 'source_signups_all') AS source_signups_all, SUM(s.value) FILTER (WHERE s.metric = 'source_signups_no_visitor') AS source_signups_no_visitor FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id CROSS JOIN bounds b WHERE i.source = 'signups' AND i.external_id LIKE 'app:%' AND s.metric IN ('source_signups_all', 'source_signups_no_visitor') AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) GROUP BY b.e - ((b.e - s.metric_date::date) / 7) * 7) SELECT to_char(w.week_end - 6, 'YYYY-MM-DD') AS week, t.source_signups_all - t.source_signups_no_visitor AS with_visitor, t.source_signups_no_visitor AS no_visitor FROM weeks w LEFT JOIN totals t ON t.week_end = w.week_end ORDER BY w.week_end",
+      "config": {
+        "timeScope": "dashboard",
+        "xKey": "week",
+        "yKeys": ["with_visitor", "no_visitor"],
+        "seriesLabels": {
+          "with_visitor": "With a visitor ID",
+          "no_visitor": "No visitor ID"
+        },
+        "colors": ["#a855f7", "#94a3b8"],
+        "stacked": true,
+        "description": "Every Agent-Native signup per week by signup day, in 7-day weeks counted back from the time range's last day; each bar is named by its first day. With a visitor ID: the signup can be tied to a visit to builder.io, which the Articles tab credits to an article when that visit was one. A week the signups step hasn't collected has no bar."
+      }
+    },
+    {
+      "id": "agent-native-by-app",
+      "title": "Agent-Native signups by app",
+      "chartType": "bar",
+      "source": "first-party",
+      "width": 6,
+      "tab": "Agent-Native",
+      "sql": "SELECT COALESCE(i.title, 'No app named') AS app, SUM(s.value) AS signups FROM analytics_content_metric_snapshots s JOIN analytics_content_items i ON i.id = s.item_id WHERE i.source = 'signups' AND i.external_id LIKE 'app:%' AND s.metric = 'source_signups_all' AND (s.metric_date < to_char(CURRENT_DATE, 'YYYY-MM-DD') AND ('{{timeRange}}' IN ('', 'all') OR ('{{timeRange}}' = '7d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '7 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '28d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '28 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = '90d' AND s.metric_date >= to_char(CURRENT_DATE - INTERVAL '90 days', 'YYYY-MM-DD')) OR ('{{timeRange}}' = 'custom' AND s.metric_date >= '{{timeRangeStart}}' AND s.metric_date <= '{{timeRangeEnd}}'))) GROUP BY i.title HAVING SUM(s.value) > 0 ORDER BY signups DESC LIMIT 25",
+      "config": {
+        "timeScope": "dashboard",
+        "xKey": "app",
+        "yKeys": ["signups"],
+        "seriesLabels": {
+          "signups": "Agent-Native signups"
+        },
+        "colors": ["#a855f7"],
+        "description": "Agent-Native signups in the time range by the app the person signed up from, the 25 apps with the most. No app named: signups that didn't record one."
       }
     },
     {
@@ -792,7 +1161,7 @@
       "chartType": "table",
       "source": "first-party",
       "width": 6,
-      "sql": "WITH sources AS (SELECT 'builder_blog' AS step, 'Blog articles' AS label, 1 AS position, 'Titles, authors and publish dates.' AS about UNION ALL SELECT 'ga4', 'GA4 pageviews', 2, 'Daily pageviews per article, as GA4 counts them.' UNION ALL SELECT 'daily_dev', 'daily.dev visits', 3, 'Daily visits daily.dev sent each article, counted in the same GA4 property: sessions that landed with daily.dev''s via=dailydev tag or whose source was daily.dev.' UNION ALL SELECT 'search_console', 'Search Console', 4, 'Daily clicks, impressions and average position, 2 days behind. History fills back up to 16 months, about 90 days a run.' UNION ALL SELECT 'search_console_queries', 'Search queries', 5, 'Each article''s top queries per week, Monday to Sunday, once Search Console has the whole week. History fills back a few weeks a run.' UNION ALL SELECT 'signups', 'Builder signups', 6, 'Credited to the first article each person read.' UNION ALL SELECT 'agent_native_signups', 'Agent-Native signups', 7, 'Credited to the article tagged on their link.' UNION ALL SELECT 'youtube', 'YouTube videos', 8, 'Every video on the collection''s channels, with its views, likes and comments to date, read once a day.' UNION ALL SELECT 'x', 'X posts', 9, 'Posts by the collection''s X accounts that count, with views, likes, reposts and replies when first seen and again at 1, 3, 7 and 30 days old. Read through TwitterAPI.io, a third-party service that bills each post it returns; this collection stops its reads before $25 in a UTC calendar month.'), latest AS (SELECT step, status, started_at, error_message, detail FROM (SELECT step, status, started_at, error_message, detail, ROW_NUMBER() OVER (PARTITION BY step ORDER BY started_at DESC) AS rn FROM analytics_content_collection_runs WHERE started_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) ranked WHERE rn = 1), x_month AS (SELECT SUM(cost_usd) AS spent FROM analytics_content_collection_runs WHERE step = 'x' AND substr(started_at, 1, 7) = to_char(CURRENT_TIMESTAMP AT TIME ZONE 'UTC', 'YYYY-MM')) SELECT COALESCE(sources.label, latest.step) AS source, CASE WHEN latest.status IS NULL THEN 'No run in 30 days' WHEN latest.status = 'succeeded' THEN 'Collected' WHEN latest.status = 'failed' THEN 'Failed' WHEN latest.status = 'cost_limited' THEN 'Cost-limited' WHEN latest.status = 'not_configured' THEN 'Not set up' WHEN latest.status = 'running' THEN 'Running' ELSE latest.status END AS status, COALESCE(latest.started_at, (SELECT MAX(any_run.started_at) FROM analytics_content_collection_runs any_run WHERE any_run.step = sources.step)) AS last_run, (SELECT successful.window_end FROM analytics_content_collection_runs successful WHERE successful.step = COALESCE(sources.step, latest.step) AND successful.status = 'succeeded' ORDER BY successful.started_at DESC LIMIT 1) AS data_through, COALESCE((SELECT MIN(earliest.metric_date) FROM analytics_content_metric_snapshots earliest WHERE earliest.source = COALESCE(sources.step, latest.step)), (SELECT MIN(week.week_start) FROM analytics_content_search_queries week WHERE COALESCE(sources.step, latest.step) = 'search_console_queries'), (SELECT substr(MIN(item.first_seen_at), 1, 10) FROM analytics_content_items item WHERE item.source = 'builder_blog' AND COALESCE(sources.step, latest.step) = 'builder_blog')) AS first_data, CASE WHEN x_month.spent IS NULL THEN '' ELSE '$' || to_char(x_month.spent, 'FM999990.00') || ' of the $25 cap spent in ' || to_char(CURRENT_TIMESTAMP AT TIME ZONE 'UTC', 'FMMonth YYYY') || ' (UTC). ' END || COALESCE(latest.error_message || ' ' || latest.detail, latest.error_message, latest.detail, sources.about) AS detail FROM sources FULL JOIN latest ON latest.step = sources.step LEFT JOIN x_month ON COALESCE(sources.step, latest.step) = 'x' ORDER BY COALESCE(sources.position, 10), source",
+      "sql": "WITH sources AS (SELECT 'builder_blog' AS step, 'Blog articles' AS label, 1 AS position, 'Titles, authors and publish dates.' AS about UNION ALL SELECT 'ga4', 'GA4 pageviews', 2, 'Daily pageviews per article, as GA4 counts them.' UNION ALL SELECT 'daily_dev', 'daily.dev visits', 3, 'Daily visits daily.dev sent each article, counted in the same GA4 property: sessions that landed with daily.dev''s via=dailydev tag or whose source was daily.dev.' UNION ALL SELECT 'search_console', 'Search Console', 4, 'Daily clicks, impressions and average position, 2 days behind. History fills back up to 16 months, about 90 days a run.' UNION ALL SELECT 'search_console_queries', 'Search queries', 5, 'Each article''s top queries per week, Monday to Sunday, once Search Console has the whole week. History fills back a few weeks a run.' UNION ALL SELECT 'signups', 'Builder signups', 6, 'Signups and new visitors credited to the first article each person read, and every Agent-Native signup by app. Signups influenced once its blogPageviewsTable is set.' UNION ALL SELECT 'agent_native_signups', 'Agent-Native signups', 7, 'Credited to the article tagged on their link.' UNION ALL SELECT 'youtube', 'YouTube videos', 8, 'Every video on the collection''s channels, with its views, likes and comments to date, read once a day.' UNION ALL SELECT 'x', 'X posts', 9, 'Posts by the collection''s X accounts that count, with views, likes, reposts and replies when first seen and again at 1, 3, 7 and 30 days old. Read through TwitterAPI.io, a third-party service that bills each post it returns; this collection stops its reads before $25 in a UTC calendar month.'), latest AS (SELECT step, status, started_at, error_message, detail FROM (SELECT step, status, started_at, error_message, detail, ROW_NUMBER() OVER (PARTITION BY step ORDER BY started_at DESC) AS rn FROM analytics_content_collection_runs WHERE started_at >= to_char(CURRENT_DATE - INTERVAL '30 days', 'YYYY-MM-DD')) ranked WHERE rn = 1), x_month AS (SELECT SUM(cost_usd) AS spent FROM analytics_content_collection_runs WHERE step = 'x' AND substr(started_at, 1, 7) = to_char(CURRENT_TIMESTAMP AT TIME ZONE 'UTC', 'YYYY-MM')) SELECT COALESCE(sources.label, latest.step) AS source, CASE WHEN latest.status IS NULL THEN 'No run in 30 days' WHEN latest.status = 'succeeded' THEN 'Collected' WHEN latest.status = 'failed' THEN 'Failed' WHEN latest.status = 'cost_limited' THEN 'Cost-limited' WHEN latest.status = 'not_configured' THEN 'Not set up' WHEN latest.status = 'running' THEN 'Running' ELSE latest.status END AS status, COALESCE(latest.started_at, (SELECT MAX(any_run.started_at) FROM analytics_content_collection_runs any_run WHERE any_run.step = sources.step)) AS last_run, (SELECT successful.window_end FROM analytics_content_collection_runs successful WHERE successful.step = COALESCE(sources.step, latest.step) AND successful.status = 'succeeded' ORDER BY successful.started_at DESC LIMIT 1) AS data_through, COALESCE((SELECT MIN(earliest.metric_date) FROM analytics_content_metric_snapshots earliest WHERE earliest.source = COALESCE(sources.step, latest.step)), (SELECT MIN(week.week_start) FROM analytics_content_search_queries week WHERE COALESCE(sources.step, latest.step) = 'search_console_queries'), (SELECT substr(MIN(item.first_seen_at), 1, 10) FROM analytics_content_items item WHERE item.source = 'builder_blog' AND COALESCE(sources.step, latest.step) = 'builder_blog')) AS first_data, CASE WHEN x_month.spent IS NULL THEN '' ELSE '$' || to_char(x_month.spent, 'FM999990.00') || ' of the $25 cap spent in ' || to_char(CURRENT_TIMESTAMP AT TIME ZONE 'UTC', 'FMMonth YYYY') || ' (UTC). ' END || COALESCE(latest.error_message || ' ' || latest.detail, latest.error_message, latest.detail, sources.about) AS detail FROM sources FULL JOIN latest ON latest.step = sources.step LEFT JOIN x_month ON COALESCE(sources.step, latest.step) = 'x' ORDER BY COALESCE(sources.position, 10), source",
       "config": {
         "timeScope": "fixed-window",
         "columns": [

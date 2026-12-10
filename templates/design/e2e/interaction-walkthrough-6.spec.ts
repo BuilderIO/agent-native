@@ -61,16 +61,10 @@ async function useTool(page: Page, name: ToolbarTool) {
   const frameGroup = page.locator(
     '[data-design-bottom-toolbar] [data-design-toolbar-group="frame"]',
   );
-  // oracle-change: Frame arms the group's main button; a shape armed from the Frame menu marks the group's options button
-  if (name === "Frame" || name === "Page") {
-    await expect(
-      frameGroup.getByRole("button", { name: "Frame", exact: true }),
-    ).toHaveAttribute("aria-pressed", "true");
-  } else {
-    await expect(
-      frameGroup.locator("[data-toolbar-disclosure]"),
-    ).toHaveAttribute("data-pressed", "");
-  }
+  // oracle-change: the Frame group's main button takes the armed tool's name, shapes and Page included.
+  await expect(
+    frameGroup.getByRole("button", { name, exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
 }
 
 /** Page pixels are whole numbers; this returns the design point the pointer really reaches. */
@@ -459,7 +453,8 @@ test("the Rectangle tool draws a board rectangle outside the screen; radius 1 sa
     "height",
   );
 
-  const radius = page.getByRole("combobox", { name: "Corner radius" });
+  // oracle-change: Corner radius renders as a plain text field when no radius tokens exist
+  const radius = page.getByLabel("Corner radius", { exact: true });
   await radius.fill("1");
   await radius.press("Enter");
   await expect

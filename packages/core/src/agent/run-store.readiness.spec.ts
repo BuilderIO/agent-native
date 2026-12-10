@@ -26,8 +26,10 @@ import {
   claimTurnExecutionLease,
   completeAgentExecutionStep,
   ensureRunTables,
+  getRunByThread,
   insertRun,
   markAgentExecutionStepDispatched,
+  setRunModel,
   type AgentExecutionStepIntent,
 } from "./run-store.js";
 
@@ -112,6 +114,11 @@ describe("agent run local schema readiness", () => {
     await initializedLocalDatabase();
     await ensureRunTables();
     await exerciseExecution();
+    await setRunModel("new-run", "test-provider/test-model");
+    expect(await getRunByThread("thread")).toMatchObject({
+      model: "test-provider/test-model",
+    });
+    expect(await getRunByThread("old-thread")).toMatchObject({ model: null });
     expect(
       (
         await getDbExec().execute(
@@ -125,6 +132,7 @@ describe("agent run local schema readiness", () => {
         source: "step",
       },
       { name: "baseline", source: "step" },
+      { name: "effective-model", source: "step" },
       { name: "execution-leases-and-steps", source: "step" },
       { name: "retained-private-thread-runs", source: "step" },
       {

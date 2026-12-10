@@ -10,7 +10,7 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "@agent-native/toolkit/ui/base-ui/tooltip";
-import { IconUpload } from "@tabler/icons-react";
+import { UploadIcon } from "@radix-ui/react-icons";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
@@ -194,7 +194,7 @@ export function HomeImportButton() {
             />
           }
         >
-          <IconUpload />
+          <UploadIcon />
           <span className="design-home-import-label">{t("home.import")}</span>
         </TooltipTrigger>
         <TooltipPopup>{t("home.figmaFile")}</TooltipPopup>
