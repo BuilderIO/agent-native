@@ -150,6 +150,7 @@
     "guard:core-package-dependency-budget": "tsx scripts/guard-core-package-reachability.ts --budget-only",
     "guard:toolkit-must-not-import-core": "tsx scripts/guard-toolkit-must-not-import-core.ts",
     "guard:template-ui-imports": "tsx scripts/guard-template-ui-imports.ts",
+    "guard:template-test-environments": "tsx scripts/guard-template-test-environments.ts",
     "guard:agentkit-stream-ownership": "tsx scripts/guard-agentkit-stream-ownership.ts",
     "guard:controller-boundaries": "tsx scripts/guard-controller-boundaries.ts",
     "guard:migration-manifest": "tsx scripts/guard-migration-manifest.ts",
