@@ -156,6 +156,70 @@ describe("analytics query catalog", () => {
     });
   });
 
+  it("ranks a live dbt metric named by the question ahead of matching dashboard panels", () => {
+    const dashboards = Array.from({ length: 8 }, (_, index) => ({
+      id: `pod-${index}`,
+      title: `Pod ${index} Key Levers`,
+      origin: "saved-dashboard" as const,
+      config: {
+        panels: [
+          {
+            id: `wab-${index}`,
+            title: `Weekly Active Builders (WAU) for pod ${index}`,
+            source: "bigquery",
+            chartType: "line",
+            sql: "select week, count(distinct user_id) as wau from fact_builder_activity group by 1",
+          },
+        ],
+      },
+    }));
+    const dictionaryEntries = [
+      {
+        id: "active-users-weekly",
+        metric: "Weekly Active Users",
+        definition: "Distinct active users per week.",
+        semanticScope: "product_activity",
+        approved: true,
+        aiGenerated: false,
+      },
+      {
+        id: "dbt-live-weekly_active_builders",
+        metric: "weekly_active_builders",
+        definition:
+          "Distinct real users who built in the trailing 7 days with a content edit or a code edit.",
+        source: "dbt Semantic Layer",
+        action: "query-dbt-semantic-metric",
+        sourceKind: "dbt",
+        entryType: "metric",
+        status: "active",
+        liveDbtMetric: true,
+        dbtSemanticLayer: {
+          metricName: "weekly_active_builders",
+          dimensions: ["metric_time"],
+          granularities: ["DAY", "WEEK"],
+          connections: [],
+        },
+      },
+    ];
+    const rank = (search: string) =>
+      rankAnalyticsQueryCatalog({
+        search,
+        limit: 8,
+        dashboards,
+        dictionaryEntries,
+      });
+
+    expect(rank("how many weekly active builders do we have")[0]).toMatchObject(
+      { origin: "dbt-semantic-layer", metric: "weekly_active_builders" },
+    );
+    expect(rank("weekly active builders (WAU)")[0]).toMatchObject({
+      origin: "dbt-semantic-layer",
+    });
+    expect(rank("weekly active users")[0]).toMatchObject({
+      id: "active-users-weekly",
+    });
+  });
+
   it("keeps stale source-index grain searchable without trusting it as current", () => {
     const search = "workspace user membership";
     const results = rankAnalyticsQueryCatalog({

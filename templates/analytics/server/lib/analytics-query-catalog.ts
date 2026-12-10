@@ -2760,6 +2760,18 @@ function candidateQueryRankingTierForTerms(
     );
   if (
     candidate.kind === "data-dictionary" &&
+    candidate.origin === "dbt-semantic-layer"
+  ) {
+    const nameTerms = searchTerms(candidate.metric);
+    if (
+      nameTerms.length > 0 &&
+      nameTerms.every((term) => requestedTerms.has(term))
+    ) {
+      return 3;
+    }
+  }
+  if (
+    candidate.kind === "data-dictionary" &&
     candidate.approved === true &&
     !isStaleGeneratedSourceIndexEntry(candidate) &&
     hasExactQueryCoverage
