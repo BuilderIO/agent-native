@@ -142,9 +142,6 @@ export function DesignLoadingShell({
           <Stack gap={2} className="flex-1">
             <Inline wrap gap={0}>
               <Button variant="ghost" color="gray" tabIndex={-1}>
-                {navigation.whatsNew}
-              </Button>
-              <Button variant="ghost" color="gray" tabIndex={-1}>
                 {feedback.label}
               </Button>
             </Inline>
