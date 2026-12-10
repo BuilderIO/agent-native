@@ -101,6 +101,8 @@ describe("designTemplateRefinementDirectives", () => {
     expect(text).toContain("import-from-url");
     expect(text).toContain("do not call `generate-design`");
     expect(text).not.toContain("When calling `generate-design`");
+    expect(text).toContain("smaller sequential batches");
+    expect(text).not.toContain("exactly once before editing");
     expect(text).not.toContain("Use the `generate-design");
     expect(text).toContain("smaller sequential batches");
     expect(text).toContain("re-read");
@@ -290,7 +292,7 @@ describe("the intake and generation turns against the response guard", () => {
       executionMode: "act",
     }) as Parameters<typeof designFinalResponseGuard>[0];
 
-  it("lets the intake turn answer a greeting, and holds the generation turn to a save", () => {
+  it("lets the intake turn answer a greeting, and holds the generation turn to a save", async () => {
     const intake = appendAgentChatContextToMessage(
       "hi",
       designIntakeQuestionDirectives("design-1").join("\n"),
@@ -300,7 +302,9 @@ describe("the intake and generation turns against the response guard", () => {
       designGenerationDirectives("design-1").join("\n"),
     );
 
-    expect(designFinalResponseGuard(guardContext(intake))).toBeNull();
-    expect(designFinalResponseGuard(guardContext(generation))).not.toBeNull();
+    expect(await designFinalResponseGuard(guardContext(intake))).toBeNull();
+    expect(
+      await designFinalResponseGuard(guardContext(generation)),
+    ).not.toBeNull();
   });
 });

@@ -18,6 +18,7 @@ export default defineAction({
     "List first-party analytics public write keys for the current user/org. Returns prefixes and status only, not full key values.",
   schema: z.object({}),
   http: { method: "GET" },
+  mcpTool: "search",
   run: async () => {
     return listAnalyticsPublicKeys(resolveScope());
   },

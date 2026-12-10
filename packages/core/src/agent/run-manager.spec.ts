@@ -152,6 +152,7 @@ vi.mock("./run-store.js", () => ({
   tryClaimRunSlot: vi.fn(() =>
     Promise.resolve({ claimed: true, activeRunId: null }),
   ),
+  abortRunAfterExecutionLeaseClaimFailure: vi.fn(() => Promise.resolve(true)),
   markRunAborted: vi.fn(() => Promise.resolve(true)),
   markRunAbortedAtSafeBoundary: vi.fn(() => Promise.resolve(false)),
   markRunThreadProjectionPending: vi.fn(() => Promise.resolve()),
@@ -310,7 +311,6 @@ import {
   resolveCompletedRunRetentionMs,
   resolveErroredRunRetentionMs,
   resolveRunSoftTimeoutMs,
-  readAbortStateBeforeDeadline,
   replayCompletedTurn,
   nextSqlSubscriptionEmptyPolls,
   resolveSqlSubscriptionPollMs,
@@ -345,6 +345,7 @@ import {
   getRunEventsSince,
   getCurrentTurnRunEventsForThread,
   markRunAborted,
+  abortRunAfterExecutionLeaseClaimFailure,
   markRunAbortedAtSafeBoundary,
   markTurnAborted,
   updateRunStatus,
@@ -450,6 +451,7 @@ describe("run manager soft timeout", () => {
     vi.mocked(claimTurnExecutionLease).mockClear();
     vi.mocked(insertRun).mockResolvedValue(undefined);
     vi.mocked(insertRunEvent).mockResolvedValue(undefined);
+    vi.mocked(abortRunAfterExecutionLeaseClaimFailure).mockClear();
     vi.mocked(markRunAborted).mockClear();
     vi.mocked(markRunAborted).mockResolvedValue(true);
     vi.mocked(markTurnAborted).mockReset();
@@ -639,10 +641,36 @@ describe("run manager soft timeout", () => {
       seq: 0,
       event: { type: "error", errorCode: "aborted_execution-lease-busy" },
     });
-    expect(markRunAborted).toHaveBeenCalledWith(
+    expect(abortRunAfterExecutionLeaseClaimFailure).toHaveBeenCalledWith(
       run.runId,
       "execution-lease-busy",
     );
+  });
+
+  it("does not attempt fenced reconciliation after a failed claim loses the terminal write", async () => {
+    vi.mocked(claimTurnExecutionLease).mockRejectedValueOnce(
+      new Error("lease claim timed out"),
+    );
+    vi.mocked(abortRunAfterExecutionLeaseClaimFailure).mockResolvedValueOnce(
+      false,
+    );
+    const runBody = vi.fn(async () => {});
+    const run = startRun(
+      "run-failed-claim-raced",
+      "thread-failed-claim-raced",
+      runBody,
+      undefined,
+      {
+        executionLease: true,
+        runRowAlreadyInserted: true,
+        softTimeoutMs: 0,
+        noProgressTimeoutMs: 0,
+      },
+    );
+
+    await expect(run.finalized).resolves.toBeUndefined();
+    expect(runBody).not.toHaveBeenCalled();
+    expect(run.abortReason).toBe("execution-lease-claim-failed");
   });
 
   it("signals setup liveness handoff after the first successful lease renewal", async () => {
@@ -816,9 +844,9 @@ describe("run manager soft timeout", () => {
       livenessReady = ready;
     });
 
-    await expect(run.finalized).rejects.toThrow(
-      "Execution lease was requested without an execution fence",
-    );
+    await expect(run.finalized).resolves.toBeUndefined();
+    expect(run.status).toBe("aborted");
+    expect(run.abortReason).toBe("execution-lease-claim-failed");
 
     expect(runBody).not.toHaveBeenCalled();
     await expect(run.livenessReady).resolves.toBe(false);
@@ -888,7 +916,9 @@ describe("run manager soft timeout", () => {
         "run-lease-claim-abort-write-failure",
       ),
     );
-    vi.mocked(markRunAborted).mockRejectedValueOnce(persistenceError);
+    vi.mocked(abortRunAfterExecutionLeaseClaimFailure).mockRejectedValueOnce(
+      persistenceError,
+    );
     const run = startRun(
       "run-lease-claim-abort-write-failure",
       "thread-lease-claim-abort-write-failure",
@@ -1102,10 +1132,12 @@ describe("run manager soft timeout", () => {
         expect.objectContaining({ terminalReason: "run_timeout" }),
       ),
     );
-    expect(updateRunStatusIfRunning).not.toHaveBeenCalledWith(
-      "run-truncated-status",
-      "completed",
-    );
+    expect(
+      updateRunStatusIfRunning.mock.calls.some(
+        ([id, status]) =>
+          id === "run-truncated-status" && status === "completed",
+      ),
+    ).toBe(false);
   });
 
   it("makes the chunk boundary durable when the soft timeout fires, not after the unwind", async () => {
@@ -1169,10 +1201,12 @@ describe("run manager soft timeout", () => {
     await Promise.resolve();
 
     expect(finalized).toBe(false);
-    expect(updateRunStatusIfRunning).not.toHaveBeenCalledWith(
-      "run-checkpoint-finalization-race",
-      "completed",
-    );
+    expect(
+      updateRunStatusIfRunning.mock.calls.some(
+        ([id, status]) =>
+          id === "run-checkpoint-finalization-race" && status === "completed",
+      ),
+    ).toBe(false);
 
     checkpoint.resolve();
     await run.finalized;
@@ -1419,11 +1453,11 @@ describe("run manager soft timeout", () => {
     expect(events).not.toContainEqual(
       expect.objectContaining({ errorCode: "run_terminal_lookup_failed" }),
     );
-    expect(updateRunStatusIfRunning).not.toHaveBeenCalledWith(
-      runId,
-      "errored",
-      expect.anything(),
-    );
+    expect(
+      updateRunStatusIfRunning.mock.calls.some(
+        ([id, status]) => id === runId && status === "errored",
+      ),
+    ).toBe(false);
   });
 
   it("lets checkpoint lookup failures replace a staged continuation terminal", async () => {
@@ -1882,14 +1916,16 @@ describe("run manager soft timeout", () => {
       await vi.waitFor(() =>
         expect(markRunAborted).toHaveBeenCalledWith(run.runId, "user"),
       );
-      expect(updateRunStatusIfRunning).not.toHaveBeenCalledWith(
-        run.runId,
-        "completed",
-      );
-      expect(updateRunStatusIfRunning).not.toHaveBeenCalledWith(
-        run.runId,
-        "errored",
-      );
+      expect(
+        updateRunStatusIfRunning.mock.calls.some(
+          ([id, status]) => id === run.runId && status === "completed",
+        ),
+      ).toBe(false);
+      expect(
+        updateRunStatusIfRunning.mock.calls.some(
+          ([id, status]) => id === run.runId && status === "errored",
+        ),
+      ).toBe(false);
     },
   );
 
@@ -2213,6 +2249,25 @@ describe("run manager soft timeout", () => {
     expect(resolveRunSoftTimeoutMs(undefined, { useHostedDefault: true })).toBe(
       HOSTED_SOFT_TIMEOUT_CEILING_MS,
     );
+  });
+
+  it("raises the hosted foreground ceiling when configured", () => {
+    process.env.K_SERVICE = "cloud-run-app";
+    process.env.AGENT_HOSTED_RUN_SOFT_TIMEOUT_CEILING_MS = "240000";
+    try {
+      expect(resolveRunSoftTimeoutMs(200_000)).toBe(200_000);
+      expect(resolveRunSoftTimeoutMs(300_000)).toBe(240_000);
+      expect(
+        resolveRunSoftTimeoutMs(undefined, { useHostedDefault: true }),
+      ).toBe(DEFAULT_HOSTED_RUN_SOFT_TIMEOUT_MS);
+      process.env.AGENT_HOSTED_RUN_SOFT_TIMEOUT_CEILING_MS = "20000";
+      expect(
+        resolveRunSoftTimeoutMs(undefined, { useHostedDefault: true }),
+      ).toBe(20_000);
+    } finally {
+      delete process.env.AGENT_HOSTED_RUN_SOFT_TIMEOUT_CEILING_MS;
+      delete process.env.K_SERVICE;
+    }
   });
 
   it("FOREGROUND hosted run still clamps to the 40s interactive ceiling (guardrail)", () => {
@@ -2539,6 +2594,7 @@ describe("run manager soft timeout", () => {
       expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
         "run-terminal-event-order",
         "errored",
+        expect.objectContaining({ terminalReason: expect.any(String) }),
       );
     });
   });
@@ -2614,6 +2670,7 @@ describe("run manager soft timeout", () => {
       expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
         "run-finalization-boundary",
         "completed",
+        expect.objectContaining({ terminalReason: "done" }),
       ),
     );
 
@@ -2628,9 +2685,10 @@ describe("run manager soft timeout", () => {
     persistFinalStatus?.(true);
     await run.finalized;
 
-    expect(setRunTerminalReason).toHaveBeenCalledWith(
+    expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
       "run-finalization-boundary",
-      "done",
+      expect.any(String),
+      expect.objectContaining({ terminalReason: "done" }),
     );
     expect(finalized).toBe(true);
   });
@@ -2654,10 +2712,14 @@ describe("run manager soft timeout", () => {
       expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
         run.runId,
         "errored",
+        expect.objectContaining({ terminalReason: expect.any(String) }),
       );
-      expect(setRunTerminalReason).toHaveBeenCalledWith(
+      expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
         run.runId,
-        "error:run_event_persistence_failed",
+        expect.any(String),
+        expect.objectContaining({
+          terminalReason: "error:run_event_persistence_failed",
+        }),
       );
     },
   );
@@ -2708,10 +2770,12 @@ describe("run manager soft timeout", () => {
     await expect(run.finalized).rejects.toThrow(
       "terminal event persistence failed",
     );
-    expect(updateRunStatusIfRunning).not.toHaveBeenCalledWith(
-      "run-terminal-persistence-failed",
-      "completed",
-    );
+    expect(
+      updateRunStatusIfRunning.mock.calls.some(
+        ([id, status]) =>
+          id === "run-terminal-persistence-failed" && status === "completed",
+      ),
+    ).toBe(false);
   });
 
   it("persists missing credential terminal events as errored runs", async () => {
@@ -2732,22 +2796,26 @@ describe("run manager soft timeout", () => {
       expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
         "run-missing-credential-terminal",
         "errored",
+        expect.objectContaining({ terminalReason: expect.any(String) }),
       ),
     );
 
-    expect(updateRunStatusIfRunning).not.toHaveBeenCalledWith(
-      "run-missing-credential-terminal",
-      "completed",
-    );
+    expect(
+      updateRunStatusIfRunning.mock.calls.some(
+        ([id, status]) =>
+          id === "run-missing-credential-terminal" && status === "completed",
+      ),
+    ).toBe(false);
     expect(insertRunEvent).toHaveBeenCalledWith(
       "run-missing-credential-terminal",
       0,
       JSON.stringify({ type: "missing_api_key" }),
       { eventAt: expect.any(Number), requireInserted: true },
     );
-    expect(setRunTerminalReason).toHaveBeenCalledWith(
+    expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
       "run-missing-credential-terminal",
-      "missing_api_key",
+      expect.any(String),
+      expect.objectContaining({ terminalReason: "missing_api_key" }),
     );
     expect(setRunError).toHaveBeenCalledWith(
       "run-missing-credential-terminal",
@@ -3405,11 +3473,11 @@ describe("run manager soft timeout", () => {
     await run.finalized;
 
     expect(markRunAborted).toHaveBeenCalledWith(run.runId, "user");
-    expect(updateRunStatusIfRunning).not.toHaveBeenCalledWith(
-      run.runId,
-      "aborted",
-      expect.anything(),
-    );
+    expect(
+      updateRunStatusIfRunning.mock.calls.some(
+        ([id, status]) => id === run.runId && status === "aborted",
+      ),
+    ).toBe(false);
   });
 
   it("signals in memory when safe-boundary abort committed before event persistence failed", async () => {
@@ -4763,10 +4831,11 @@ describe("run manager soft timeout", () => {
     );
 
     await vi.waitFor(() => expect(run.status).toBe("completed"));
-    expect(updateRunStatusIfRunning).not.toHaveBeenCalledWith(
-      "run-insert-race",
-      "completed",
-    );
+    expect(
+      updateRunStatusIfRunning.mock.calls.some(
+        ([id, status]) => id === "run-insert-race" && status === "completed",
+      ),
+    ).toBe(false);
 
     resolveInsert();
 
@@ -4774,6 +4843,7 @@ describe("run manager soft timeout", () => {
       expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
         "run-insert-race",
         "completed",
+        expect.objectContaining({ terminalReason: "done" }),
       ),
     );
   });
@@ -5089,6 +5159,7 @@ describe("run manager soft timeout", () => {
       expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
         "run-terminal-reconcile-fallback",
         "completed",
+        expect.objectContaining({ terminalReason: "done" }),
       ),
     );
     expect(reconcileTerminalRunFromEvents).toHaveBeenCalledWith(
@@ -5268,8 +5339,9 @@ describe("run manager soft timeout", () => {
     );
     expect(persistedStatus).toBe("truncated");
     expect(persistedTerminalReason).toBe("run_timeout");
-    expect(setRunTerminalReason).not.toHaveBeenCalledWith(
+    expect(setRunTerminalReasonIfStatus).not.toHaveBeenCalledWith(
       "run-ambiguous-checkpoint-status",
+      expect.any(String),
       "run_timeout",
     );
   });
@@ -5350,8 +5422,9 @@ describe("run manager soft timeout", () => {
 
     expect(run.status).toBe("completed");
     expect(getRunById).toHaveBeenCalledWith("run-ambiguous-terminal-mismatch");
-    expect(setRunTerminalReason).not.toHaveBeenCalledWith(
+    expect(setRunTerminalReasonIfStatus).not.toHaveBeenCalledWith(
       "run-ambiguous-terminal-mismatch",
+      expect.any(String),
       "done",
     );
   });
@@ -5499,6 +5572,7 @@ describe("run manager soft timeout", () => {
       expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
         "run-capture-error",
         "errored",
+        expect.objectContaining({ terminalReason: expect.any(String) }),
       ),
     );
     unregister();
@@ -5619,6 +5693,7 @@ describe("run manager soft timeout", () => {
         expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
           "run-credits-limit",
           "errored",
+          expect.objectContaining({ terminalReason: expect.any(String) }),
         ),
       );
     } finally {
@@ -5660,6 +5735,7 @@ describe("run manager soft timeout", () => {
         expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
           "run-provider-429-no-capture",
           "errored",
+          expect.objectContaining({ terminalReason: expect.any(String) }),
         ),
       );
     } finally {
@@ -5698,6 +5774,7 @@ describe("run manager soft timeout", () => {
       expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
         "run-provider-retryable",
         "errored",
+        expect.objectContaining({ terminalReason: expect.any(String) }),
       ),
     );
 
@@ -5731,6 +5808,7 @@ describe("run manager soft timeout", () => {
       expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
         "run-provider-terminal",
         "errored",
+        expect.objectContaining({ terminalReason: expect.any(String) }),
       ),
     );
 
@@ -5763,6 +5841,7 @@ describe("run manager soft timeout", () => {
       expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
         "run-provider-terminal-verdict",
         "errored",
+        expect.objectContaining({ terminalReason: expect.any(String) }),
       ),
     );
 
@@ -5801,6 +5880,7 @@ describe("run manager soft timeout", () => {
         expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
           "run-missing-provider-no-capture",
           "errored",
+          expect.objectContaining({ terminalReason: expect.any(String) }),
         ),
       );
     } finally {
@@ -5838,6 +5918,7 @@ describe("run manager soft timeout", () => {
         expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
           "run-provider-auth-no-capture",
           "errored",
+          expect.objectContaining({ terminalReason: expect.any(String) }),
         ),
       );
     } finally {
@@ -5875,6 +5956,7 @@ describe("run manager soft timeout", () => {
         expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
           "run-provider-connection-no-capture",
           "errored",
+          expect.objectContaining({ terminalReason: expect.any(String) }),
         ),
       );
     } finally {
@@ -5916,6 +5998,7 @@ describe("run manager soft timeout", () => {
         expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
           "run-provider-tls-no-capture",
           "errored",
+          expect.objectContaining({ terminalReason: expect.any(String) }),
         ),
       );
     } finally {
@@ -5960,6 +6043,7 @@ describe("run manager soft timeout", () => {
           expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
             `run-stream-ended-${name}`,
             "errored",
+            expect.objectContaining({ terminalReason: expect.any(String) }),
           ),
         );
       } finally {
@@ -6072,10 +6156,12 @@ describe("run manager soft timeout", () => {
       0,
       JSON.stringify({ type: "text", text: "saved first" }),
     );
-    expect(updateRunStatusIfRunning).not.toHaveBeenCalledWith(
-      "run-terminal-after-save",
-      "completed",
-    );
+    expect(
+      updateRunStatusIfRunning.mock.calls.some(
+        ([id, status]) =>
+          id === "run-terminal-after-save" && status === "completed",
+      ),
+    ).toBe(false);
 
     await vi.advanceTimersByTimeAsync(9_000);
     resolveComplete();
@@ -6091,6 +6177,7 @@ describe("run manager soft timeout", () => {
     expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
       "run-terminal-after-save",
       "completed",
+      expect.objectContaining({ terminalReason: "done" }),
     );
   });
 
@@ -6273,6 +6360,7 @@ describe("run manager soft timeout", () => {
     expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
       "run-foreground-settled",
       "completed",
+      expect.objectContaining({ terminalReason: "done" }),
     );
   });
 
@@ -6456,9 +6544,12 @@ describe("run manager soft timeout", () => {
       type: "error",
       errorCode: "permanent_precondition",
     });
-    expect(setRunTerminalReason).toHaveBeenCalledWith(
+    expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
       "run-permanent-precondition",
-      "error:permanent_precondition",
+      expect.any(String),
+      expect.objectContaining({
+        terminalReason: "error:permanent_precondition",
+      }),
     );
   });
 
@@ -6502,14 +6593,18 @@ describe("run manager soft timeout", () => {
     expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
       "run-connection-yield",
       "completed",
+      expect.objectContaining({ terminalReason: "done" }),
     );
-    expect(updateRunStatusIfRunning).not.toHaveBeenCalledWith(
+    expect(
+      updateRunStatusIfRunning.mock.calls.some(
+        ([id, status]) =>
+          id === "run-connection-yield" && status === "truncated",
+      ),
+    ).toBe(false);
+    expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
       "run-connection-yield",
-      "truncated",
-    );
-    expect(setRunTerminalReason).toHaveBeenCalledWith(
-      "run-connection-yield",
-      "done",
+      expect.any(String),
+      expect.objectContaining({ terminalReason: "done" }),
     );
   });
 
@@ -6591,9 +6686,10 @@ describe("run manager soft timeout", () => {
       type: "auto_continue",
       reason: "stream_ended",
     });
-    expect(setRunTerminalReason).toHaveBeenCalledWith(
+    expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
       "run-foreground-custom-ui",
-      "done",
+      expect.any(String),
+      expect.objectContaining({ terminalReason: "done" }),
     );
   });
 
@@ -6620,7 +6716,10 @@ describe("run manager soft timeout", () => {
       expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
         "run-completion-failed",
         "errored",
-        { threadProjectionPending: true },
+        expect.objectContaining({
+          threadProjectionPending: true,
+          terminalReason: expect.any(String),
+        }),
       ),
     );
 
@@ -6658,7 +6757,10 @@ describe("run manager soft timeout", () => {
     expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
       "run-completion-reconcile-failed",
       "errored",
-      { threadProjectionPending: true },
+      expect.objectContaining({
+        threadProjectionPending: true,
+        terminalReason: expect.any(String),
+      }),
     );
     expect(reconcileTerminalRunFromEvents).toHaveBeenCalledWith(
       "run-completion-reconcile-failed",
@@ -6696,9 +6798,10 @@ describe("run manager soft timeout", () => {
       type: "auto_continue",
       reason: "stream_ended",
     });
-    expect(setRunTerminalReason).toHaveBeenCalledWith(
+    expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
       "run-completion-boundary-failed",
-      "completion_error",
+      expect.any(String),
+      expect.objectContaining({ terminalReason: "completion_error" }),
     );
     consoleError.mockRestore();
   });
@@ -9561,8 +9664,16 @@ describe("run manager soft timeout", () => {
       await run.finalized;
       expect(endsAfterToolResultWithoutAssistantFinal(run)).toBe(false);
       expect(completionBoundary).toBe(false);
-      expect(updateRunStatusIfRunning).toHaveBeenCalledWith(runId, "completed");
-      expect(setRunTerminalReason).toHaveBeenCalledWith(runId, "done");
+      expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
+        runId,
+        "completed",
+        expect.objectContaining({ terminalReason: "done" }),
+      );
+      expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
+        runId,
+        expect.any(String),
+        expect.objectContaining({ terminalReason: "done" }),
+      );
       expect(JSON.stringify(run.events)).not.toContain("private final answer");
       expect(
         run.events.some(({ event }) => event.type === "auto_continue"),
@@ -9597,11 +9708,11 @@ describe("run manager soft timeout", () => {
     await run.finalized;
     expect(run.status).toBe("completed");
     expect(endsAfterToolResultWithoutAssistantFinal(run)).toBe(false);
-    expect(updateRunStatusIfRunning).not.toHaveBeenCalledWith(
-      runId,
-      "truncated",
-      expect.anything(),
-    );
+    expect(
+      updateRunStatusIfRunning.mock.calls.some(
+        ([id, status]) => id === runId && status === "truncated",
+      ),
+    ).toBe(false);
   });
 
   it("auto-continues a private turn that ends after a completed side-effect tool with empty text", async () => {
@@ -9640,10 +9751,11 @@ describe("run manager soft timeout", () => {
     expect(updateRunStatusIfRunning).toHaveBeenCalledWith(runId, "truncated", {
       terminalReason: "stream_ended",
     });
-    expect(updateRunStatusIfRunning).not.toHaveBeenCalledWith(
-      runId,
-      "completed",
-    );
+    expect(
+      updateRunStatusIfRunning.mock.calls.some(
+        ([id, status]) => id === runId && status === "completed",
+      ),
+    ).toBe(false);
     expect(
       run.events.some(
         ({ event }) =>
@@ -9693,7 +9805,11 @@ describe("run manager soft timeout", () => {
         { softTimeoutMs: 0 },
       );
       await run.finalized;
-      expect(setRunTerminalReason).toHaveBeenCalledWith(runId, `error:${code}`);
+      expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
+        runId,
+        expect.any(String),
+        expect.objectContaining({ terminalReason: `error:${code}` }),
+      );
       expect(setRunError).toHaveBeenCalledWith(runId, code, expectedMessage);
       expect(JSON.stringify(setRunError.mock.calls)).not.toContain(
         "private sentinel text",
@@ -9793,9 +9909,12 @@ describe("run manager soft timeout", () => {
           .join(" "),
       ).not.toContain(sentinel);
       expect(writes.join(" ")).not.toContain(sentinel);
-      expect(setRunTerminalReason).toHaveBeenCalledWith(
+      expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
         "run-private-persistence-failure",
-        "error:private_content_omitted",
+        expect.any(String),
+        expect.objectContaining({
+          terminalReason: "error:private_content_omitted",
+        }),
       );
       expect(setRunError).toHaveBeenCalledWith(
         "run-private-persistence-failure",
@@ -9937,6 +10056,7 @@ describe("run manager soft timeout", () => {
     expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
       "run-persist-retry-order",
       "completed",
+      expect.objectContaining({ terminalReason: "done" }),
     );
   });
 
@@ -9992,13 +10112,16 @@ describe("run manager soft timeout", () => {
           }),
         }),
       ]);
-      expect(updateRunStatusIfRunning).not.toHaveBeenCalledWith(
-        "run-persist-permanent-gap",
-        "completed",
-      );
+      expect(
+        updateRunStatusIfRunning.mock.calls.some(
+          ([id, status]) =>
+            id === "run-persist-permanent-gap" && status === "completed",
+        ),
+      ).toBe(false);
       expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
         "run-persist-permanent-gap",
         "errored",
+        expect.objectContaining({ terminalReason: expect.any(String) }),
       );
       expect(setRunError).toHaveBeenCalledWith(
         "run-persist-permanent-gap",
@@ -10021,9 +10144,12 @@ describe("run manager soft timeout", () => {
       expect(onComplete.mock.calls[0][0].events.at(-1).event.type).toBe(
         "error",
       );
-      expect(setRunTerminalReason).toHaveBeenCalledWith(
+      expect(updateRunStatusIfRunning).toHaveBeenCalledWith(
         "run-persist-permanent-gap",
-        "error:run_event_persistence_failed",
+        expect.any(String),
+        expect.objectContaining({
+          terminalReason: "error:run_event_persistence_failed",
+        }),
       );
       expect(cleanupOldRuns).toHaveBeenCalled();
       await vi.advanceTimersByTimeAsync(5 * 60_000);
@@ -10091,11 +10217,11 @@ describe("run manager soft timeout", () => {
       expect.anything(),
     );
     expect(markRunAborted).toHaveBeenCalledWith(run.runId, "user");
-    expect(updateRunStatusIfRunning).not.toHaveBeenCalledWith(
-      run.runId,
-      "aborted",
-      expect.anything(),
-    );
+    expect(
+      updateRunStatusIfRunning.mock.calls.some(
+        ([id, status]) => id === run.runId && status === "aborted",
+      ),
+    ).toBe(false);
   });
 
   it("does not write an aborted status when the atomic abort transaction fails", async () => {
@@ -10121,11 +10247,11 @@ describe("run manager soft timeout", () => {
     await expect(run.finalized).rejects.toThrow("abort transaction failed");
 
     expect(markRunAborted).toHaveBeenCalledWith(run.runId, "user");
-    expect(updateRunStatusIfRunning).not.toHaveBeenCalledWith(
-      run.runId,
-      "aborted",
-      expect.anything(),
-    );
+    expect(
+      updateRunStatusIfRunning.mock.calls.some(
+        ([id, status]) => id === run.runId && status === "aborted",
+      ),
+    ).toBe(false);
     expect(run.status).toBe("aborted");
     consoleError.mockRestore();
   });
@@ -11656,6 +11782,7 @@ describe("run manager soft timeout", () => {
   });
 });
 
+// oracle-change: moved abort-state assertions into a focused test file.
 describe("engineRequestShapeTags", () => {
   it("reports what was sent as searchable string tags", () => {
     expect(
@@ -11675,68 +11802,5 @@ describe("engineRequestShapeTags", () => {
 
   it("emits nothing when the failure happened before a request was built", () => {
     expect(engineRequestShapeTags(undefined)).toEqual({});
-  });
-});
-
-describe("readAbortStateBeforeDeadline", () => {
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
-  it("retries a failed read until one succeeds", async () => {
-    const read = vi
-      .fn<() => Promise<{ aborted: boolean }>>()
-      .mockRejectedValueOnce(new Error("connection reset"))
-      .mockResolvedValueOnce({ aborted: true });
-
-    await expect(readAbortStateBeforeDeadline(read, 2_000)).resolves.toEqual({
-      aborted: true,
-    });
-    expect(read).toHaveBeenCalledTimes(2);
-  });
-
-  it("gives up on a read still pending at the deadline", async () => {
-    vi.useFakeTimers();
-    const result = readAbortStateBeforeDeadline(
-      () => new Promise<{ aborted: boolean }>(() => {}),
-      2_000,
-    );
-
-    await vi.advanceTimersByTimeAsync(2_000);
-
-    await expect(result).resolves.toBeNull();
-  });
-
-  it("gives up when every read fails until the deadline", async () => {
-    vi.useFakeTimers();
-    const read = vi
-      .fn<() => Promise<{ aborted: boolean }>>()
-      .mockRejectedValue(new Error("database unavailable"));
-    const result = readAbortStateBeforeDeadline(read, 1_000);
-
-    await vi.advanceTimersByTimeAsync(1_000);
-
-    await expect(result).resolves.toBeNull();
-    expect(read.mock.calls.length).toBeGreaterThan(1);
-  });
-
-  it("hands each failed read's error to the caller", async () => {
-    vi.useFakeTimers();
-    const first = new Error("connection reset");
-    const last = new Error("database unavailable");
-    const read = vi
-      .fn<() => Promise<{ aborted: boolean }>>()
-      .mockRejectedValueOnce(first)
-      .mockRejectedValue(last);
-    const failures: unknown[] = [];
-    const result = readAbortStateBeforeDeadline(read, 1_000, (error) =>
-      failures.push(error),
-    );
-
-    await vi.advanceTimersByTimeAsync(1_000);
-
-    await expect(result).resolves.toBeNull();
-    expect(failures[0]).toBe(first);
-    expect(failures.at(-1)).toBe(last);
   });
 });

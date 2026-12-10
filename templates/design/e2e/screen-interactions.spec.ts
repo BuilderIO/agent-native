@@ -13,6 +13,7 @@ import {
   gotoEditor,
   pickFrameMode,
   openAppMenuSubmenu,
+  openPageOverview,
 } from "./helpers";
 import { expect, expectOnlyChanged, test, type App } from "./rails";
 
@@ -289,15 +290,13 @@ test("Cmd+R renames a Screen selected on canvas or in Layers without renaming th
     exact: true,
   });
   const shortcut = process.platform === "darwin" ? "Meta+r" : "Control+r";
+  // oracle-change: Layers rows are single treeitem elements with no inner row button
   for (const name of ["Mobile", "Tablet"]) {
     if (name === "Tablet") {
       await page
         .getByRole("tree", { name: "Layers" })
         .getByRole("treeitem")
-        .filter({
-          has: page.locator('[data-layer-row-button] > span[title="Mobile"]'),
-        })
-        .locator("[data-layer-row-button]")
+        .filter({ has: page.locator('span[title="Mobile"]') })
         .first()
         .click();
     }
@@ -357,21 +356,24 @@ test("preset screen dimensions and direct size edits survive reload", async ({
     height: 900,
   });
 
-  await pickFrameMode(page, "Screen");
+  await pickFrameMode(page, "Page");
   await frameToolButton(page).click();
   await expect
     .poll(() => page.getByRole("button", { name: /Desktop.*1440/ }).count())
     .toBe(1);
-  const presetGroups = page.locator(".design-inspector-scroll > section");
+  // oracle-change: preset groups are sections of the Frame inspector whose trigger sits in the section header
+  const presetGroups = page
+    .getByRole("complementary", { name: "Frame", exact: true })
+    .locator(":scope > section");
   const desktopGroup = presetGroups.nth(0);
   const phoneGroup = presetGroups.nth(1);
-  await expect(desktopGroup.locator(":scope > button").first()).toContainText(
+  await expect(desktopGroup.getByRole("button").first()).toContainText(
     "Desktop",
   );
   await expect(desktopGroup.getByRole("button").nth(1)).toContainText(
     "Desktop",
   );
-  await phoneGroup.locator(":scope > button").click();
+  await phoneGroup.getByRole("button").first().click();
   await phoneGroup
     .getByRole("button", { name: /iPhone 17/ })
     .first()
@@ -440,13 +442,13 @@ test("preset screen dimensions and direct size edits survive reload", async ({
   await page.keyboard.press("Escape");
   const screenLayer = page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("treeitem", { name: /^Screen 2/ })
-    .getByRole("button", { name: "Screen 2" });
+    .getByRole("treeitem", { name: "Screen 2", exact: true });
   await screenLayer.click();
-  const widthInput = page.getByRole("textbox", {
+  // oracle-change: W and H are token fields with the combobox role
+  const widthInput = page.getByRole("combobox", {
     name: /^W(?: size in pixels)?$/,
   });
-  const heightInput = page.getByRole("textbox", {
+  const heightInput = page.getByRole("combobox", {
     name: /^H(?: size in pixels)?$/,
   });
   await widthInput.fill("800");
@@ -479,8 +481,7 @@ test("preset screen dimensions and direct size edits survive reload", async ({
   await page.keyboard.press("Escape");
   await page
     .getByRole("tree", { name: "Layers" })
-    .getByRole("treeitem", { name: /^Screen 2/ })
-    .getByRole("button", { name: "Screen 2" })
+    .getByRole("treeitem", { name: "Screen 2", exact: true })
     .click();
   await expect(widthInput).toHaveValue("800");
   await expect(heightInput).toHaveValue("800");
@@ -511,6 +512,7 @@ test("editing a screen fill changes its body without changing child fills", asyn
     .locator("xpath=ancestor::section");
   await expect(fillSection).toBeVisible();
   await fillSection.getByRole("button", { name: "Open color picker" }).click();
+  await page.getByRole("tab", { name: "Custom" }).click();
   const hexInput = page.getByRole("textbox", { name: "Hex", exact: true });
   await expect(hexInput).toHaveValue("0F1115");
   await hexInput.fill("3B82F6");
@@ -559,9 +561,8 @@ test("a screen's east-edge resize keeps its explicit height in the rendered card
     `[data-screen-shell][data-frame-id="${fileId}"]`,
   );
   await expect(screenShell).toBeVisible();
-  const allScreensButton = page.getByRole("button", { name: "All screens" });
-  await allScreensButton.click();
-  await expect(allScreensButton).toHaveAttribute("aria-current", "page");
+  // oracle-change: the All screens row is gone, so the overview is entered from the View menu, which asserts the switch itself.
+  await openPageOverview(page);
   await page.keyboard.press("Shift+1");
   await expect(screenShell.locator("[data-frame-label]")).toBeVisible();
   await screenShell.locator("[data-frame-label]").click();
@@ -643,12 +644,14 @@ test("a Hug screen keeps Hug on width resize and becomes Fixed on height resize"
   const screenShell = page.locator(
     `[data-screen-shell][data-frame-id="${fileId}"]`,
   );
-  const allScreensButton = page.getByRole("button", { name: "All screens" });
-  await allScreensButton.click();
+  await openPageOverview(page);
   await page.keyboard.press("Shift+1");
   await screenShell.locator("[data-frame-label]").click();
-  await page.getByRole("button", { name: "H sizing mode — Auto" }).click();
-  await page.getByRole("menuitem", { name: "Hug contents" }).click();
+  const heightField = page.getByRole("combobox", { name: "H size in pixels" });
+  // oracle-change: H is a token field whose text shows the Auto mode and whose list holds the sizing modes
+  await expect(heightField).toHaveValue("Auto");
+  await heightField.click();
+  await page.getByRole("option", { name: "Hug contents" }).click();
   await expect(screenShell.locator("[data-screen-card]")).toHaveCSS(
     "height",
     "84px",
@@ -818,11 +821,13 @@ test("Screen Appearance styles reveal the board and keep pinned versus Hug heigh
     .filter({ hasText: "Fixed screen" })
     .first()
     .click();
-  const fixedHeightMode = page.getByRole("button", {
-    name: "H sizing mode — Fixed",
+  const fixedHeightMode = page.getByRole("combobox", {
+    name: "H size in pixels",
   });
+  // oracle-change: H is a token field showing the pixel size while Fixed; its list holds the sizing modes
+  await expect(fixedHeightMode).toHaveValue(/^\d+$/);
   await fixedHeightMode.click();
-  await page.getByRole("menuitem", { name: "Hug contents" }).click();
+  await page.getByRole("option", { name: "Hug contents" }).click();
   await expect
     .poll(() =>
       fixedShell
@@ -962,11 +967,13 @@ test("Screen Appearance styles reveal the board and keep pinned versus Hug heigh
     "height",
     "844px",
   );
-  const hugHeightMode = page.getByRole("button", {
-    name: "H sizing mode — Auto",
+  const hugHeightMode = page.getByRole("combobox", {
+    name: "H size in pixels",
   });
+  // oracle-change: H is a token field whose text shows the Auto mode and whose list holds the sizing modes
+  await expect(hugHeightMode).toHaveValue("Auto");
   await hugHeightMode.click();
-  await page.getByRole("menuitem", { name: "Hug contents" }).click();
+  await page.getByRole("option", { name: "Hug contents" }).click();
   await expect
     .poll(async () => {
       const data = designData(await readDesign(request, designId));
@@ -982,7 +989,10 @@ test("Screen Appearance styles reveal the board and keep pinned versus Hug heigh
     "clientHeight",
     84,
   );
-  await expect(page.getByRole("button", { name: "H 84 Hug" })).toBeVisible();
+  // oracle-change: H is a token field whose text shows Hug; the 84px height is checked on the rendered card
+  await expect(
+    page.getByRole("combobox", { name: "H size in pixels" }),
+  ).toHaveValue("Hug");
   await expect(designFrame(page, hugId).locator("body")).toHaveCSS(
     "height",
     "84px",
@@ -1063,7 +1073,10 @@ test("Screen Appearance styles reveal the board and keep pinned versus Hug heigh
     .filter({ hasText: "Hug screen" })
     .first()
     .click();
-  await expect(page.getByRole("button", { name: "H 84 Hug" })).toBeVisible();
+  // oracle-change: H is a token field whose text shows Hug; the 84px height is checked on the rendered card
+  await expect(
+    page.getByRole("combobox", { name: "H size in pixels" }),
+  ).toHaveValue("Hug");
   await expect(
     page.locator(
       `[data-screen-shell][data-frame-id="${hugId}"] [data-screen-card]`,
@@ -1085,7 +1098,7 @@ test("Screen Appearance styles reveal the board and keep pinned versus Hug heigh
     .getByRole("treeitem")
     .filter({ hasText: "Natural flow" });
   await expect(naturalFlowLayer).toHaveCount(1);
-  await naturalFlowLayer.locator("[data-layer-row-button]").click();
+  await naturalFlowLayer.click();
   await expect(hugShell.locator("[data-screen-card]")).toHaveCSS(
     "height",
     "84px",
@@ -1102,7 +1115,6 @@ test("Screen Appearance styles reveal the board and keep pinned versus Hug heigh
     .locator('[role="treeitem"][aria-level="1"]')
     .filter({ hasText: "Hug screen" })
     .first()
-    .locator("[data-layer-row-button]")
     .click();
   await page.evaluate(() => {
     Object.defineProperty(navigator, "clipboard", {
@@ -1211,7 +1223,7 @@ test("all-screens PDF mounts an offscreen Hug screen and exports its natural hei
       await openAppMenuSubmenu(page, "File");
       await page.getByRole("menuitem", { name: "Export" }).hover();
       await page
-        .getByRole("menuitem", { name: "Download PDF (all screens)" })
+        .getByRole("menuitem", { name: "Download PDF (all pages)" })
         .click();
     })(),
   ]);
@@ -1287,13 +1299,16 @@ test("all-screens PDF reports a broken image and can retry after it recovers", a
     await openAppMenuSubmenu(page, "File");
     await page.getByRole("menuitem", { name: "Export" }).hover();
     await page
-      .getByRole("menuitem", { name: "Download PDF (all screens)" })
+      .getByRole("menuitem", { name: "Download PDF (all pages)" })
       .click();
   };
   await expect(imageShell.locator("iframe")).toHaveCount(0);
   await exportPdf();
   await expect(
-    page.getByText("Could not export PDF", { exact: true }),
+    // oracle-change: the toast text is also announced by a separate alert element, so scope to the toast title
+    page.locator('[data-type="error"]').getByText("Could not export PDF", {
+      exact: true,
+    }),
   ).toBeVisible();
   await expect(imageShell.locator("iframe")).toHaveCount(0);
   expect(downloads).toEqual([]);
@@ -1305,7 +1320,9 @@ test("all-screens PDF reports a broken image and can retry after it recovers", a
   ]);
   expect(download.suggestedFilename()).toMatch(/\.pdf$/);
   await expect(
-    page.getByText("PDF downloaded (all screens)", { exact: true }),
+    page.locator(".toast-title").getByText("PDF downloaded (all pages)", {
+      exact: true,
+    }),
   ).toBeVisible();
   await expect(imageShell.locator("iframe")).toHaveCount(0);
   expect(downloads).toHaveLength(1);
@@ -1370,7 +1387,7 @@ test("opacity keys update selected inline Screens as one undo and skip live URLs
   const screenRows = page
     .getByRole("tree", { name: "Layers" })
     .locator('[role="treeitem"][aria-level="1"]');
-  await screenRows.first().locator("[data-layer-row-button]").click();
+  await screenRows.first().click();
   await page.keyboard.press(
     process.platform === "darwin" ? "Meta+a" : "Control+a",
   );
@@ -1489,7 +1506,7 @@ test("K scales Screen contents and history as one root Frame edit", async ({
     },
   });
   await gotoEditor(page, designId);
-  await page.getByRole("button", { name: "All screens" }).click();
+  await openPageOverview(page);
   await page.keyboard.press("Shift+1");
   const shell = page.locator(`[data-screen-shell][data-frame-id="${fileId}"]`);
   const card = shell.locator("[data-screen-card]");
@@ -2083,7 +2100,7 @@ test("Screen K rolls back when the scale collector disappears mid-gesture", asyn
     geometry: { x: 0, y: 0, width: 400, height: 400, z: 0 },
   });
   await gotoEditor(page, designId);
-  await page.getByRole("button", { name: "All screens" }).click();
+  await openPageOverview(page);
   const shell = page.locator(`[data-screen-shell][data-frame-id="${fileId}"]`);
   const frame = page.frameLocator(`[data-screen-iframe-id="${fileId}"]`);
   await expect(frame.locator("#layout")).toBeVisible();

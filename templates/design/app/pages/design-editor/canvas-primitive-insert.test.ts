@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 
 import { applyVisualEdit } from "@shared/code-layer";
+import { readNodeSizing } from "@shared/layout-model";
 import {
   closePenPath,
   createCornerNode,
@@ -64,7 +65,7 @@ describe("blankScreenHtml", () => {
 
   it("loads the Inter family used by new screens", () => {
     expect(blankScreenHtml("Screen 1")).toMatch(
-      /fonts\.googleapis\.com[^\"]*family=Inter/,
+      /fonts\.googleapis\.com[^"]*family=Inter/,
     );
   });
 });
@@ -132,6 +133,74 @@ describe("appendCanvasPrimitiveToHtml on a URL-backed live screen", () => {
     expect(element?.style.height).toBe("auto");
   });
 
+  it("keeps a dragged text box's drawn width and lets its height follow the content", () => {
+    const html = appendCanvasPrimitiveToHtml(
+      "<!doctype html><html><head></head><body></body></html>",
+      {
+        kind: "text",
+        nodeId: "drawn",
+        geometry: { x: 20, y: 20, width: 180, height: 42 },
+        text: "Testing",
+      },
+    );
+    const element = new DOMParser()
+      .parseFromString(html ?? "", "text/html")
+      .querySelector<HTMLElement>('[data-agent-native-node-id="drawn"]');
+
+    expect(element?.style.width).toBe("180px");
+    expect(element?.style.height).toBe("auto");
+  });
+
+  // oracle-change: drag-drawn text now hugs its content like click-created text
+  it("hugs drag-drawn text instead of fixing the dragged width", () => {
+    const html = appendCanvasPrimitiveToHtml(
+      "<!doctype html><html><head></head><body></body></html>",
+      {
+        kind: "text",
+        nodeId: "drawn",
+        geometry: { x: 40, y: 40, width: 180, height: 18 },
+        text: "Testing",
+        autoSize: true,
+      },
+    );
+    const element = new DOMParser()
+      .parseFromString(html ?? "", "text/html")
+      .querySelector<HTMLElement>('[data-agent-native-node-id="drawn"]');
+
+    expect(element?.style.left).toBe("40px");
+    expect(element?.style.width).toBe("max-content");
+    expect(element?.style.height).toBe("auto");
+  });
+
+  it("reports Hug on both axes for text created by click", () => {
+    for (const autoSize of [true]) {
+      const html = appendCanvasPrimitiveToHtml(
+        "<!doctype html><html><head></head><body></body></html>",
+        {
+          kind: "text",
+          nodeId: "t",
+          geometry: { x: 0, y: 0, width: 120, height: 40 },
+          text: "Testing",
+          autoSize,
+        },
+      );
+      const element = new DOMParser()
+        .parseFromString(html ?? "", "text/html")
+        .querySelector<HTMLElement>('[data-agent-native-node-id="t"]');
+      expect(element).not.toBeNull();
+      const node: Parameters<typeof readNodeSizing>[0] = {
+        id: "t",
+        styles: { position: "absolute" },
+        declaredSize: {
+          ...(element?.style.width ? { width: element.style.width } : {}),
+          ...(element?.style.height ? { height: element.style.height } : {}),
+        },
+      };
+      expect(readNodeSizing(node, null, "horizontal")).toBe("hug");
+      expect(readNodeSizing(node, null, "vertical")).toBe("hug");
+    }
+  });
+
   it("loads Inter when new text is added to an existing screen", () => {
     const html = appendCanvasPrimitiveToHtml(
       "<!doctype html><html><head></head><body></body></html>",
@@ -143,7 +212,7 @@ describe("appendCanvasPrimitiveToHtml on a URL-backed live screen", () => {
       },
     );
 
-    expect(html).toMatch(/fonts\.googleapis\.com[^\"]*family=Inter/);
+    expect(html).toMatch(/fonts\.googleapis\.com[^"]*family=Inter/);
   });
 
   const withContainer = (kind: "frame" | "rectangle") =>

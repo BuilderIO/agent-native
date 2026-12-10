@@ -1,3 +1,5 @@
+import { createServer } from "node:http";
+
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 import * as captureErrorModule from "../../server/capture-error.js";
@@ -8,6 +10,7 @@ import {
 } from "../../tracking/registry.js";
 import type { TrackingEvent } from "../../tracking/types.js";
 import { BUILDER_CLAUDE_SONNET_MODEL_ID } from "../model-config.js";
+import { normalizeModelForEngine } from "../model-version.js";
 import {
   BUILDER_CAPABILITIES,
   BUILDER_DEFAULT_MODEL,
@@ -80,7 +83,6 @@ vi.mock("../../server/credential-provider.js", async (importOriginal) => {
     }),
     recordBuilderGatewayAuthFailure:
       credentialState.recordBuilderGatewayAuthFailure,
-    getBuilderGatewayBaseUrl: original.getBuilderGatewayBaseUrl,
   };
 });
 
@@ -200,6 +202,17 @@ describe("createBuilderEngine", () => {
     vi.restoreAllMocks();
   });
 
+  it("runs a model its list lacks as itself, and still upgrades a retired one", () => {
+    const engine = createBuilderEngine();
+    expect(engine.supportedModels).not.toContain("gemini-5-nova");
+    expect(normalizeModelForEngine(engine, "gemini-5-nova")).toBe(
+      "gemini-5-nova",
+    );
+    expect(normalizeModelForEngine(engine, "claude-sonnet-5")).toBe(
+      "claude-sonnet-5-5",
+    );
+  });
+
   it("exposes metadata matching the gateway catalog", () => {
     const engine = createBuilderEngine();
     expect(engine.name).toBe("builder");
@@ -210,14 +223,23 @@ describe("createBuilderEngine", () => {
     expect(engine.supportedModels).toContain("claude-haiku-5-5");
     expect(engine.supportedModels).toContain("claude-sonnet-5-5");
     expect(engine.supportedModels).toContain("claude-opus-5-5");
-    expect(engine.supportedModels).toContain("gpt-6-1-sol");
+    expect(engine.supportedModels).toContain("gpt-6-2-sol");
     expect(engine.supportedModels).toContain("gpt-5-4");
     expect(engine.supportedModels).toContain("gpt-5-5");
     expect(engine.supportedModels).toContain("gpt-5-4-mini");
-    expect(engine.supportedModels).toContain("gpt-5-1-codex-mini");
-    expect(engine.supportedModels).toContain("gpt-5-6-terra");
+    expect(engine.supportedModels).toContain("gpt-6-1-terra");
     expect(engine.supportedModels).toContain("gpt-6-luna");
-    expect(engine.supportedModels).toContain("gemini-3-8-flash");
+    for (const gemini4 of [
+      "gemini-4-hydrogen",
+      "gemini-4-neon",
+      "gemini-4-argon",
+      "gemini-4-carbon",
+    ]) {
+      expect(engine.supportedModels).toContain(gemini4);
+    }
+    expect(engine.supportedModels).not.toContain("gemini-3-1-pro");
+    expect(engine.supportedModels).not.toContain("gemini-3-8-flash");
+    expect(engine.supportedModels).not.toContain("gpt-6-1-sol");
     expect(engine.supportedModels).not.toContain("claude-opus-4-7");
     expect(engine.supportedModels).not.toContain("gpt-5-6-luna");
     expect(engine.supportedModels).not.toContain("claude-opus-4-8");
@@ -1908,7 +1930,7 @@ describe("createBuilderEngine", () => {
       expect(stop?.retryAfterMs).toBe(5_000);
     });
 
-    it("shows one visitor line for an in-stream invalid_request", async () => {
+    it("masks detail and retains the request ID at the invalid_request stream boundary for visitors", async () => {
       vi.stubGlobal(
         "fetch",
         vi.fn().mockResolvedValue(
@@ -1916,8 +1938,8 @@ describe("createBuilderEngine", () => {
             {
               type: "stop",
               reason: "invalid_request",
-              error:
-                "messages.3: tool_use block must have a corresponding tool_result",
+              requestId: "req_visitor_example",
+              detail: "Invalid tool result",
             },
           ]),
         ),
@@ -1929,6 +1951,8 @@ describe("createBuilderEngine", () => {
       const stop = events.find((e) => e.type === "stop");
       expect(stop?.error).toBe(GATEWAY_UNAVAILABLE_VISITOR_MESSAGE);
       expect(stop?.errorCode).toBe("invalid_request");
+      expect(stop?.providerRetryable).toBe(false);
+      expect(stop?.requestId).toBe("req_visitor_example");
     });
 
     it("shows one visitor line for an unknown in-stream stop reason", async () => {
@@ -2723,6 +2747,162 @@ describe("createBuilderEngine", () => {
     expect(stop?.providerRetryable).toBeUndefined();
   });
 
+  it.each([
+    {
+      name: "object detail",
+      event: { detail: { message: "invalid" } },
+      error: "Builder gateway returned an invalid error detail.",
+    },
+    {
+      name: "array detail",
+      event: { detail: ["invalid"] },
+      error: "Builder gateway returned an invalid error detail.",
+    },
+    {
+      name: "numeric detail",
+      event: { detail: 42 },
+      error: "Builder gateway returned an invalid error detail.",
+    },
+    {
+      name: "invalid error with valid detail",
+      event: { error: { toString: null }, detail: "Invalid request detail" },
+      error: "Invalid request detail",
+    },
+  ])(
+    "handles non-string invalid_request stream fields ($name)",
+    async ({ event, error }) => {
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue(
+          jsonlResponse([
+            {
+              type: "stop",
+              reason: "invalid_request",
+              requestId: "req_untrusted_example",
+              ...event,
+            },
+          ]),
+        ),
+      );
+
+      const events = await collectEvents(
+        createBuilderEngine().stream(BASE_OPTS),
+      );
+      expect(events.find((item) => item.type === "stop")).toMatchObject({
+        reason: "error",
+        error,
+        errorCode: "invalid_request",
+        providerRetryable: false,
+        requestId: "req_untrusted_example",
+      });
+    },
+  );
+
+  it("retains the request ID at the invalid_request stream boundary", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        jsonlResponse([
+          {
+            type: "stop",
+            reason: "invalid_request",
+            requestId: "req_example",
+            error: "Invalid request",
+          },
+        ]),
+      ),
+    );
+
+    const events = await collectEvents(createBuilderEngine().stream(BASE_OPTS));
+    expect(events.find((event) => event.type === "stop")).toMatchObject({
+      reason: "error",
+      error: "Invalid request",
+      errorCode: "invalid_request",
+      providerRetryable: false,
+      requestId: "req_example",
+    });
+  });
+
+  it.each([
+    {
+      name: "detail only",
+      event: { detail: "Invalid tool result; temporarily unavailable" },
+      error: "Invalid tool result; temporarily unavailable",
+      errorCode: "invalid_request",
+      providerRetryable: false,
+    },
+    {
+      name: "message takes precedence over detail",
+      event: { message: "Invalid message", detail: "Ignored detail" },
+      error: "Invalid message",
+      errorCode: "invalid_request",
+      providerRetryable: false,
+    },
+    {
+      name: "error takes precedence over message and detail",
+      event: {
+        error: "Invalid error",
+        message: "Ignored message",
+        detail: "Ignored detail",
+      },
+      error: "Invalid error",
+      errorCode: "invalid_request",
+      providerRetryable: false,
+    },
+    {
+      name: "no detail",
+      event: {},
+      error: "Builder gateway rejected the request as malformed.",
+      errorCode: "invalid_request",
+      providerRetryable: false,
+    },
+    {
+      name: "uncoded internal error detail",
+      event: {
+        detail:
+          "Sorry, this was caused by an internal error. ERROR ID: 12345678",
+      },
+      error: "Sorry, this was caused by an internal error. ERROR ID: 12345678",
+      errorCode: "builder_gateway_internal_error",
+      providerRetryable: false,
+    },
+    {
+      name: "coded internal error detail",
+      event: {
+        errorCode: "provider_internal_error",
+        detail:
+          "Sorry, this was caused by an internal error. ERROR ID: 12345678",
+      },
+      error: "Sorry, this was caused by an internal error. ERROR ID: 12345678",
+      errorCode: "builder_gateway_internal_error",
+      providerRetryable: true,
+    },
+  ])(
+    "uses message fallback and preserves classification at the invalid_request stream boundary ($name)",
+    async ({ event, error, errorCode, providerRetryable }) => {
+      vi.stubGlobal(
+        "fetch",
+        vi
+          .fn()
+          .mockResolvedValue(
+            jsonlResponse([
+              { type: "stop", reason: "invalid_request", ...event },
+            ]),
+          ),
+      );
+
+      const events = await collectEvents(
+        createBuilderEngine().stream(BASE_OPTS),
+      );
+      expect(events.find((item) => item.type === "stop")).toMatchObject({
+        reason: "error",
+        error,
+        errorCode,
+        providerRetryable,
+      });
+    },
+  );
+
   it("keeps invalid_request stop reasons terminal when the message looks transient", async () => {
     const privateProviderMessage =
       "The request timed out while the upstream provider was temporarily unavailable.";
@@ -2757,6 +2937,42 @@ describe("createBuilderEngine", () => {
       privateProviderMessage,
     );
   });
+
+  it.each([
+    ["invalid_request", "errorCode"],
+    ["error", "errorCode"],
+    ["error", "code"],
+  ] as const)(
+    "keeps a request_not_read stop (reason %s, %s) terminal when the message looks transient",
+    async (reason, codeField) => {
+      vi.spyOn(console, "warn").mockImplementation(() => {});
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      vi.stubGlobal(
+        "fetch",
+        vi.fn().mockResolvedValue(
+          jsonlResponse([
+            {
+              type: "stop",
+              reason,
+              requestId: "req_unread",
+              error:
+                'Model "gpt-6-luna" did not read the request; the upstream provider timed out.',
+              [codeField]: "request_not_read",
+            },
+          ]),
+        ),
+      );
+
+      const events = await collectEvents(
+        createBuilderEngine().stream(BASE_OPTS),
+      );
+
+      const stop = events.find((e) => e.type === "stop");
+      expect(stop?.reason).toBe("error");
+      expect(stop?.errorCode).toBe("request_not_read");
+      expect(stop?.providerRetryable).toBe(false);
+    },
+  );
 
   it("treats an uncoded masked envelope on invalid_request as a non-retryable internal error", async () => {
     const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -3535,7 +3751,7 @@ describe("createBuilderEngine", () => {
       await collectEvents(
         engine.stream({
           ...BASE_OPTS,
-          model: "gpt-6-luna",
+          model: "gpt-6-2-sol",
           maxOutputTokens: 128_000,
           reasoningEffort,
           tools: [
@@ -3554,6 +3770,65 @@ describe("createBuilderEngine", () => {
       expect(body.tools).toHaveLength(1);
     },
   );
+
+  it("omits unsupported reasoning_effort from tool requests", async () => {
+    const requestBodies: Record<string, unknown>[] = [];
+    const server = createServer((request, response) => {
+      const chunks: Buffer[] = [];
+      request.on("data", (chunk: Buffer) => chunks.push(chunk));
+      request.on("end", () => {
+        requestBodies.push(
+          JSON.parse(Buffer.concat(chunks).toString()) as Record<
+            string,
+            unknown
+          >,
+        );
+        response.writeHead(200, { "content-type": "application/jsonl" });
+        response.end(
+          '{"type":"stop","reason":"end_turn","requestId":"local"}\n',
+        );
+      });
+    });
+    await new Promise<void>((resolve, reject) => {
+      server.once("error", reject);
+      server.listen(0, "127.0.0.1", resolve);
+    });
+
+    try {
+      const address = server.address();
+      if (!address || typeof address === "string") {
+        throw new Error("Local gateway did not bind to a TCP port");
+      }
+      vi.stubEnv(
+        "BUILDER_GATEWAY_BASE_URL",
+        `http://127.0.0.1:${address.port}/v1`,
+      );
+
+      const engine = createBuilderEngine();
+      await collectEvents(
+        engine.stream({
+          ...BASE_OPTS,
+          model: "gpt-6-luna",
+          reasoningEffort: "high",
+          tools: [
+            {
+              name: "list_items",
+              description: "List items",
+              inputSchema: { type: "object", properties: {} },
+            },
+          ],
+        }),
+      );
+
+      expect(requestBodies).toHaveLength(1);
+      expect(requestBodies[0].tools).toHaveLength(1);
+      expect(requestBodies[0]).not.toHaveProperty("reasoning_effort");
+    } finally {
+      await new Promise<void>((resolve, reject) => {
+        server.close((error) => (error ? reject(error) : resolve()));
+      });
+    }
+  });
 
   it("omits reasoning_effort for a GPT model when explicit effort is none", async () => {
     const fetchSpy = vi

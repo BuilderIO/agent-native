@@ -1,9 +1,9 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { CanvasFrameGeometryById } from "@shared/canvas-frames";
 import { getFrameGroupBounds } from "@shared/canvas-math";
 import type { QueryClient } from "@tanstack/react-query";
 import type { RefObject } from "react";
-import { toast } from "sonner";
 
 import { getInitialFrameGeometry } from "@/components/design/multi-screen/frame-geometry";
 import type { FrameGeometry } from "@/components/design/multi-screen/types";
@@ -36,9 +36,12 @@ export interface AddScreenArgs {
     filename: string;
     fileType: DesignFile["fileType"];
     content: string;
+    pageId?: string | undefined;
     result?: Record<string, unknown> | null;
   }) => void;
   overviewScreens: OverviewScreen[];
+  pendingBlankScreenFilenamesRef: RefObject<Set<string>>;
+  pageId?: string | undefined;
   queryClient: QueryClient;
   recordFileCreationHistoryEntry: (entry: FileCreationHistoryEntry) => void;
   t: (key: string, options?: Record<string, unknown>) => string;
@@ -59,13 +62,17 @@ export function runAddScreen({
   id,
   optimisticallyInsertCreatedFile,
   overviewScreens,
+  pendingBlankScreenFilenamesRef,
+  pageId,
   queryClient,
   recordFileCreationHistoryEntry,
   t,
   writeFrameGeometrySnapshot,
 }: AddScreenArgs) {
   if (!id || !canEditDesign) return;
-  const filename = nextBlankScreenFilename(files);
+  const pendingFilenames = pendingBlankScreenFilenamesRef.current;
+  const filename = nextBlankScreenFilename(files, pendingFilenames);
+  pendingFilenames.add(filename);
   const content = blankScreenHtml(prettyScreenName(filename));
   const defaultGeometry = getInitialFrameGeometry(overviewScreens.length, {
     width: 1280,
@@ -82,24 +89,28 @@ export function runAddScreen({
       includeResponsivePreviews: true,
     }),
   );
-  const nextGeometry = bounds
-    ? {
-        x: bounds.right + 56,
-        y: bounds.top,
-        width: defaultGeometry.width,
-        height: defaultGeometry.height,
-      }
-    : defaultGeometry;
-  createFileMutation.mutate(
-    {
+  const nextGeometry =
+    bounds && !pageId
+      ? {
+          x: bounds.right + 56,
+          y: bounds.top,
+          width: defaultGeometry.width,
+          height: defaultGeometry.height,
+        }
+      : defaultGeometry;
+  const framesAtRequest = getCanvasFrameGeometry(designDataJsonRef.current);
+  void createFileMutation
+    .mutateAsync({
       designId: id,
       filename,
       content,
       fileType: "html",
       ifNameTaken: "next-free",
-    } as any,
-    {
-      onSuccess: (result: any) => {
+      ...(pageId ? { pageId } : {}),
+    } as Parameters<typeof createFileMutation.mutateAsync>[0])
+    .then(
+      (response: unknown) => {
+        const result = response as Record<string, unknown> | null | undefined;
         const nextId = typeof result?.id === "string" ? result.id : null;
         const savedFilename = savedFilenameFromResult(result, filename);
         if (nextId) {
@@ -108,18 +119,28 @@ export function runAddScreen({
             filename: savedFilename,
             fileType: "html",
             content,
+            pageId,
             result,
           });
-          writeFrameGeometrySnapshot({
-            ...getCanvasFrameGeometry(designDataJsonRef.current),
-            [nextId]: nextGeometry,
-          });
-          focusCreatedScreen(nextId, nextGeometry);
+          const frames = getCanvasFrameGeometry(designDataJsonRef.current);
+          const x = Object.entries(frames)
+            .filter(([frameId]) => !(frameId in framesAtRequest))
+            .reduce(
+              (right, [, { x: left, width }]) =>
+                left === undefined || width === undefined
+                  ? right
+                  : Math.max(right, left + width + 56),
+              nextGeometry.x,
+            );
+          const geometry = { ...nextGeometry, x };
+          writeFrameGeometrySnapshot({ ...frames, [nextId]: geometry });
+          focusCreatedScreen(nextId, geometry);
           recordFileCreationHistoryEntry({
             filename: savedFilename,
+            createdFileId: nextId,
             content,
             fileType: "html",
-            geometry: nextGeometry,
+            geometry,
           });
         }
         if (!nextId) {
@@ -128,13 +149,17 @@ export function runAddScreen({
           });
         }
       },
-      onError: (error) => {
-        toast.error(
-          error instanceof Error
-            ? error.message
-            : t("designEditor.toasts.screenDuplicateError"),
-        );
+      (error: unknown) => {
+        toast.add({
+          type: "error",
+          title:
+            error instanceof Error
+              ? error.message
+              : t("designEditor.toasts.screenDuplicateError"),
+        });
       },
-    },
-  );
+    )
+    .finally(() => {
+      pendingFilenames.delete(filename);
+    });
 }

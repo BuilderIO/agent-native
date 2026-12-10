@@ -1,3 +1,8 @@
+import { defaultTreeAdapter, parse } from "parse5";
+
+import { isBoardFile } from "../../shared/board-file.js";
+import { safeExportBaseName } from "../../shared/export-filename.js";
+
 export type HandoffFormat = "markdown" | "json";
 
 export interface HandoffDesign {
@@ -132,44 +137,17 @@ function injectResolvedTokensIntoHtml(
     .map(([name, value]) => `  ${name}: ${value}; /* applied-design-tokens */`)
     .join("\n");
 
-  const rootOpen = content.lastIndexOf(":root");
-  if (rootOpen !== -1) {
-    const braceOpen = content.indexOf("{", rootOpen);
-    if (braceOpen !== -1) {
-      let depth = 0;
-      let braceClose = -1;
-      let inSingle = false;
-      let inDouble = false;
-      for (let i = braceOpen; i < content.length; i++) {
-        const ch = content[i];
-        if (ch === "'" && !inDouble) {
-          inSingle = !inSingle;
-        } else if (ch === '"' && !inSingle) {
-          inDouble = !inDouble;
-        } else if (!inSingle && !inDouble) {
-          if (ch === "{") {
-            depth++;
-          } else if (ch === "}") {
-            depth--;
-            if (depth === 0) {
-              braceClose = i;
-              break;
-            }
-          }
-        }
-      }
-      if (braceClose !== -1) {
-        return `${content.slice(0, braceClose)}\n${decls}\n${content.slice(braceClose)}`;
-      }
-    }
-  }
-
-  const styleBlock = `<style data-applied-design-tokens>\n:root {\n${decls}\n}\n</style>`;
-  const headClose = content.lastIndexOf("</head>");
-  if (headClose !== -1) {
-    return `${content.slice(0, headClose)}${styleBlock}\n${content.slice(headClose)}`;
-  }
-  return `${styleBlock}\n${content}`;
+  const document = parse(content, { sourceCodeLocationInfo: true });
+  const html = document.childNodes.find(defaultTreeAdapter.isElementNode);
+  const body = html?.childNodes
+    .filter(defaultTreeAdapter.isElementNode)
+    .find((node) => node.tagName === "body");
+  const insertAt =
+    body?.sourceCodeLocation?.endTag?.startOffset ??
+    html?.sourceCodeLocation?.endTag?.startOffset ??
+    content.length;
+  const styleBlock = `<style data-applied-design-tokens>\n:root {\n${decls.replace(/</g, "\\3c ")}\n}</style>`;
+  return content.slice(0, insertAt) + styleBlock + content.slice(insertAt);
 }
 
 export function buildDesignHandoffPayload({
@@ -200,12 +178,14 @@ export function buildDesignHandoffPayload({
       lastPrompt,
       data,
     },
-    files: sortHandoffFiles(files).map((file) => {
+    files: sortHandoffFiles(
+      files.filter((file) => !isBoardFile(file.filename)),
+    ).map((file) => {
       const fileType = file.fileType || "html";
       const isHtml =
-        fileType === "html" ||
-        fileType === "jsx" ||
-        /\.(html?|jsx|tsx)$/i.test(file.filename);
+        fileType !== "jsx" &&
+        !/\.[jt]sx$/i.test(file.filename) &&
+        (fileType === "html" || /\.html?$/i.test(file.filename));
       return {
         filename: file.filename,
         fileType,
@@ -304,16 +284,8 @@ export function buildDesignHandoffMarkdown(
   return `${lines.join("\n")}\n`;
 }
 
-function safeZipBaseName(title?: string | null): string {
-  const safe = (title || "design")
-    .replace(/[^a-zA-Z0-9_-]/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "");
-  return safe || "design";
-}
-
 export function buildHandoffZipFilename(title?: string | null): string {
-  return `${safeZipBaseName(title)}-agent-handoff.zip`;
+  return `${safeExportBaseName(title)}-agent-handoff.zip`;
 }
 
 function safeZipPath(filename: string, fallback: string): string {

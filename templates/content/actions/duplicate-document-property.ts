@@ -6,7 +6,10 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
+  dependencyRole,
   isBlocksPropertyType,
+  isSubItemsParentProperty,
+  parsePropertyOptions,
   serializePropertyOptions,
   type DocumentPropertyType,
 } from "../shared/properties.js";
@@ -37,6 +40,7 @@ export default defineAction({
       ),
     propertyId: z.string().describe("Property definition ID to duplicate"),
   }),
+  mcpTool: "search",
   run: async ({ documentId, databaseId, propertyId }) => {
     const access = await assertAccess("document", documentId, "editor");
     const document = access.resource;
@@ -65,7 +69,7 @@ export default defineAction({
     if (definition.systemRole) {
       throw new Error("System properties cannot be duplicated.");
     }
-    assertOrdinaryPropertySetupAllowed(database);
+    assertOrdinaryPropertySetupAllowed(database, definition.type);
 
     const now = new Date().toISOString();
     const newPropertyId = nanoid();
@@ -107,9 +111,25 @@ export default defineAction({
           const isBlocks = isBlocksPropertyType(
             lockedDefinition.type as DocumentPropertyType,
           );
+          const lockedOptions = parsePropertyOptions(
+            lockedDefinition.optionsJson,
+          );
           const optionsJson = isBlocks
             ? serializePropertyOptions({ blocks: { primary: false } })
-            : lockedDefinition.optionsJson;
+            : isSubItemsParentProperty({
+                  type: lockedDefinition.type,
+                  options: lockedOptions,
+                }) ||
+                dependencyRole({
+                  type: lockedDefinition.type,
+                  options: lockedOptions,
+                })
+              ? serializePropertyOptions({
+                  relation: {
+                    databaseId: lockedOptions.relation?.databaseId ?? null,
+                  },
+                })
+              : lockedDefinition.optionsJson;
 
           const [maxPos] = await tx
             .select({

@@ -272,6 +272,73 @@ describe("read-collection-table", () => {
     });
   });
 
+  it("reads a person filter's Me as whoever is reading", async () => {
+    const TEAMMATE = "teammate@example.com";
+    const { databaseId, documentId, rowIds } = await createCollection("me", [
+      "Mine",
+      "Theirs",
+      "Shared",
+      "Nobody's",
+    ]);
+    await addProperty({
+      id: "me-assignee",
+      databaseId,
+      name: "Assignee",
+      type: "person",
+      position: 0,
+    });
+    const assignees = [[OWNER], ["Teammate@Example.com"], [OWNER, TEAMMATE]];
+    for (const [index, people] of assignees.entries()) {
+      await setPropertyValue(`me-row-${index}`, "me-assignee", people);
+    }
+    await getDb()
+      .insert(schema.documentShares)
+      .values(
+        [documentId, ...rowIds].map((resourceId) => ({
+          id: `share-${crypto.randomUUID()}`,
+          resourceId,
+          principalType: "user" as const,
+          principalId: TEAMMATE,
+          role: "viewer" as const,
+          createdBy: OWNER,
+          createdAt: new Date().toISOString(),
+        })),
+      );
+    const read = (userEmail: string, operator: "contains" | "does_not_equal") =>
+      runWithRequestContext({ userEmail }, () =>
+        readCollectionTableAction.run({
+          documentId,
+          viewId: "primary",
+          tableQuery: {
+            ...EMPTY_QUERY,
+            filters: [
+              { key: "me-assignee", label: "Assignee", operator, value: "@me" },
+            ],
+          },
+          propertyIds: [],
+        }),
+      );
+
+    expect(await read(OWNER, "contains")).toEqual({
+      fits: true,
+      properties: [],
+      rows: [["Mine"], ["Shared"]],
+    });
+    expect(await read(TEAMMATE, "contains")).toEqual({
+      fits: true,
+      properties: [],
+      rows: [["Theirs"], ["Shared"]],
+    });
+    expect(await read(TEAMMATE, "does_not_equal")).toEqual({
+      fits: true,
+      properties: [],
+      rows: [["Mine"], ["Nobody's"]],
+    });
+    await expect(read("stranger@example.com", "contains")).rejects.toThrow(
+      /not found/,
+    );
+  });
+
   it("reports a view with more rows than a table holds instead of reading it", async () => {
     const { documentId } = await createCollection(
       "large",

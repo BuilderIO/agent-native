@@ -33,8 +33,9 @@ description: >-
 4. **Stop after a pure copy.** If there is no prompt, open the copied design and
    do not start generation.
 5. **Adapt copied screens.** When the user supplied a prompt, call `get-design-snapshot`,
-   then refine the existing unlocked content with `edit-design`. If an edit batch
-   conflicts, reread the current file before retrying. Never call `generate-design`,
+   then refine the existing unlocked content with `edit-design` in bounded passes.
+   If an edit batch conflicts, reread the current file before retrying, and
+   summarize after all intended edits are saved. Never call `generate-design`,
    delete the copied screens, or recreate the template from scratch.
 6. **Verify.** Read back the copied design and confirm its screens, canvas
    dimensions, and locked-layer boundaries before
@@ -43,7 +44,7 @@ description: >-
 ## The Template On Follow-Up Requests
 
 A copied screen is edited in place. After the first refinement saves, the
-design's own files are the *result*, not the template — so a later turn that
+design's own files are the _result_, not the template — so a later turn that
 reads only `get-design-snapshot` has no idea what the template specified, and
 fonts and artboard dimensions drift a little further on each request.
 

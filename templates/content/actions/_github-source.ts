@@ -18,6 +18,10 @@ import { and, eq, inArray, sql } from "drizzle-orm";
 
 import { getDb, schema } from "../server/db/index.js";
 import {
+  announceContentRecordsCreated,
+  type CreatedContentRecord,
+} from "../server/lib/content-record-events.js";
+import {
   assertLegacyBodyWriter,
   lockLegacyBodyWrites,
 } from "../server/lib/document-body-revision.js";
@@ -38,6 +42,7 @@ import {
   type GitHubRepositoryTarget,
   type GitHubTreeEntry,
 } from "../server/lib/github-source-client.js";
+import { syncPageLinks, syncPageLinksMany } from "../server/lib/page-links.js";
 import { tabsFrozenBy } from "../shared/column-rules.js";
 import {
   classifyGitHubSourceFile,
@@ -94,6 +99,12 @@ import { bulkChunkSizeForColumnCount, chunks } from "./_batch-utils.js";
 import { columnRuleDefinitions } from "./_column-rules.js";
 import { lockContentDatabaseMutation } from "./_content-database-mutation-lock.js";
 import { ensureDocumentsFilesMembership } from "./_content-files.js";
+import {
+  enqueueRowCreatedWebhooks,
+  enqueueSourceSyncedWebhooks,
+  sendQueuedContentWebhooks,
+  type ContentSourceSyncTrigger,
+} from "./_content-webhooks.js";
 import { mutateContentDatabaseSourceMetadata } from "./_database-source-utils.js";
 import {
   githubSourceCapabilities,
@@ -1045,18 +1056,18 @@ async function updateState(
 async function claimSync(
   sourceId: string,
   now: string,
-): Promise<string | null> {
+): Promise<{ claimId: string; state: GitHubSourceState } | null> {
   const claimId = randomUUID();
-  let claimed = false;
+  const claim: { won: GitHubSourceState | null } = { won: null };
   await updateState(
     sourceId,
     now,
     (state) => {
-      claimed = false;
+      claim.won = null;
       if (state.claim && Date.parse(state.claim.until) > Date.parse(now)) {
         return null;
       }
-      claimed = true;
+      claim.won = state;
       return {
         ...state,
         claim: {
@@ -1067,7 +1078,7 @@ async function claimSync(
     },
     () => ({ syncState: "refreshing" }),
   );
-  return claimed ? claimId : null;
+  return claim.won ? { claimId, state: claim.won } : null;
 }
 
 /** Waits, at most until `until`, for the sync holding the link's lease to end. */
@@ -1156,6 +1167,8 @@ interface SyncRun {
   signal: AbortSignal;
   /** The lease this run holds; each write checks the link still has it. */
   claimId: string;
+  firstImport: boolean;
+  webhookEvents: { queued: number };
 }
 
 function documentIdForNewFile(run: SyncRun, repoPath: string) {
@@ -1774,6 +1787,7 @@ async function applyFile(
   const linkedRow = file.row ?? file.renamedFrom;
   const previous = linkedRow ? rowState(linkedRow) : null;
 
+  let created: CreatedContentRecord[] = [];
   const outcome = await withAppendPositions(run, () =>
     run.db.transaction(async (tx: Db): Promise<FileOutcome> => {
       await lockLinkedCollection(tx, run);
@@ -1845,6 +1859,11 @@ async function applyFile(
             await bindStoredImages(tx, [
               { documentId: document.id, mediaIds: built.mediaIds },
             ]);
+            await syncPageLinks(tx, {
+              documentId: document.id,
+              before: document.content,
+              after: page.content,
+            });
           } else if (moved) {
             await tx
               .update(schema.documents)
@@ -1880,10 +1899,11 @@ async function applyFile(
           .delete(schema.contentDatabaseSourceRows)
           .where(eq(schema.contentDatabaseSourceRows.id, linked.id));
       }
-      await insertNewPages(tx, run, [built]);
+      created = await insertNewPages(tx, run, [built]);
       return "created";
     }),
   );
+  await announceContentRecordsCreated(created, "sync");
   countSavedImages(built);
   return outcome;
 }
@@ -1930,12 +1950,13 @@ async function applyNewFiles(
     }
   }
   if (pages.length > 0) {
-    await withAppendPositions(run, () =>
+    const created = await withAppendPositions(run, () =>
       run.db.transaction(async (tx: Db) => {
         await lockLinkedCollection(tx, run);
-        await insertNewPages(tx, run, pages);
+        return insertNewPages(tx, run, pages);
       }),
     );
+    await announceContentRecordsCreated(created, "sync");
     for (const page of pages) countSavedImages(page);
   }
   return { outcomes, cutShort, failure };
@@ -2030,7 +2051,11 @@ async function inStatements<T extends object>(
  * frontmatter's values, and the records that tie each page to its file. The
  * caller's transaction holds the collection's lock.
  */
-async function insertNewPages(tx: Db, run: SyncRun, pages: BuiltFile[]) {
+async function insertNewPages(
+  tx: Db,
+  run: SyncRun,
+  pages: BuiltFile[],
+): Promise<CreatedContentRecord[]> {
   // The sync settled these ids before it built the pages. One is taken by
   // now only when a restore released the file's page from the collection
   // while this sync read the file: that page keeps its id.
@@ -2152,6 +2177,14 @@ async function insertNewPages(tx: Db, run: SyncRun, pages: BuiltFile[]) {
       return { documentId, mediaIds };
     }),
   );
+  await syncPageLinksMany(
+    tx,
+    pages.map(({ page }, index) => {
+      const documentId = documentIds[index];
+      assert(documentId, "A synced page has no document id.");
+      return { documentId, before: "", after: page.content };
+    }),
+  );
   // Every page's values fit the columns before any are written, and each
   // column's new select options are added in one write.
   const options = new Map<GitHubColumn, unknown[]>();
@@ -2196,6 +2229,19 @@ async function insertNewPages(tx: Db, run: SyncRun, pages: BuiltFile[]) {
   for (const record of records) {
     if (!inserted.has(record.rowId)) await upsertSourceRow(tx, run, record);
   }
+  const created = records.map((record) => ({
+    database: run.database,
+    itemId: record.itemId,
+    documentId: record.documentId,
+  }));
+  if (!run.firstImport) {
+    run.webhookEvents.queued += await enqueueRowCreatedWebhooks(
+      tx,
+      created,
+      "sync",
+    );
+  }
+  return created;
 }
 
 /**
@@ -2361,6 +2407,7 @@ export interface SyncGitHubSourceOptions {
   throwUnexpectedErrors?: boolean;
   /** Ends the sync early, as its time budget would, such as when the server stops. */
   signal?: AbortSignal;
+  trigger?: ContentSourceSyncTrigger;
 }
 
 /**
@@ -2396,11 +2443,15 @@ export async function syncGitHubSource(
       },
     );
   }
-  const claimId = await claimSync(options.sourceId, now);
-  if (!claimId) return emptyResult("busy", loaded.state.pendingCommitSha);
+  const claim = await claimSync(options.sourceId, now);
+  if (!claim) return emptyResult("busy", loaded.state.pendingCommitSha);
+  const { claimId } = claim;
 
   const { database, source } = loaded;
   let state = loaded.state;
+  const firstImport = !claim.state.syncedCommitSha;
+  const webhookEvents = { queued: 0 };
+  let endState: "synced" | "partial" | "error" = "error";
   const release = (
     change: (state: GitHubSourceState) => GitHubSourceState,
     columns: Parameters<typeof updateState>[3],
@@ -2586,6 +2637,8 @@ export async function syncGitHubSource(
       actor: state.linkedBy,
       signal: budget.signal,
       claimId,
+      firstImport,
+      webhookEvents,
     };
 
     const planned: PlannedFile[] = [];
@@ -2905,6 +2958,7 @@ export async function syncGitHubSource(
         lastError: null,
       }),
     );
+    endState = result.state;
     return result;
   } catch (error) {
     if (error instanceof GitHubSourceDeadlineError) {
@@ -2983,6 +3037,32 @@ export async function syncGitHubSource(
     clearTimeout(budgetTimer);
     options.signal?.removeEventListener("abort", endBudget);
     await deleteUnboundImages(state, database.orgId, storedMediaIds);
+    await enqueueSourceSyncedWebhooks(getDb(), {
+      database,
+      source: {
+        id: source.id,
+        type: source.sourceType,
+        name: source.sourceName,
+      },
+      trigger: options.trigger ?? "background",
+      state: endState,
+      firstImport,
+      created: result.created,
+      updated: result.updated,
+      renamed: result.renamed,
+      trashed: result.trashed,
+      remaining: endState === "error" ? null : result.remaining,
+    })
+      .then((queued) => {
+        webhookEvents.queued += queued;
+      })
+      .catch((error: unknown) => {
+        console.warn(
+          "[github-source] couldn't queue the sync's source.synced webhooks:",
+          error instanceof Error ? error.message : String(error),
+        );
+      });
+    sendQueuedContentWebhooks(webhookEvents.queued);
   }
 }
 

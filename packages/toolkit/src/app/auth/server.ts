@@ -10,6 +10,8 @@ import {
 } from "@agent-native/core/shared/framework-route-prefix";
 import { SIGN_IN_LEGACY_ENTRY_PATH } from "@agent-native/core/shared/sign-in-journey";
 
+import { hostedSignInHead } from "./hosted-sign-in-head.js";
+
 type AuthPageRenderers = typeof import("./render-pages.js");
 
 // The renderers bring React DOM's server renderer and the auth pages with
@@ -99,6 +101,9 @@ export function createToolkitAuthPlugin(options: AuthOptions = {}) {
   const plugin = createAuthPlugin({
     ...options,
     renderSignInPage: options.renderSignInPage ?? renderAuthPage,
+    authHeadHtml: options.renderSignInPage
+      ? options.authHeadHtml
+      : hostedSignInHead + (options.authHeadHtml ?? ""),
     renderResetPasswordPage:
       options.renderResetPasswordPage ?? renderAuthResetPasswordPage,
   });

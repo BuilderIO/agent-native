@@ -38,6 +38,7 @@ function renderRow(props: {
   thread: ReviewThread;
   unread?: boolean;
   active?: boolean;
+  pageName?: string;
   onSelect?: (thread: ReviewThread) => void;
 }) {
   const container = document.createElement("div");
@@ -49,6 +50,7 @@ function renderRow(props: {
         thread={props.thread}
         unread={props.unread ?? false}
         active={props.active ?? false}
+        pageName={props.pageName}
         onSelect={props.onSelect ?? vi.fn()}
       />,
     );
@@ -111,18 +113,21 @@ describe("ReviewThreadRow", () => {
     );
   });
 
-  it("marks an unread thread with a dot, bold text, and a label for screen readers", () => {
+  it("marks an unread thread with a dot and a label for screen readers", () => {
     const container = renderRow({ thread: makeThread(), unread: true });
 
     const row = container.querySelector<HTMLElement>(
       "[data-review-thread-row]",
     );
     expect(row?.getAttribute("data-review-thread-unread")).toBe("true");
-    expect(row?.querySelector(".bg-primary")).not.toBeNull();
+    expect(row?.hasAttribute("data-unread")).toBe(true);
+    expect(
+      row?.querySelector(".thread-row-indicator[data-dot]"),
+    ).not.toBeNull();
     expect(row?.querySelector(".sr-only")?.textContent).toBe(
       "Maya review.unread",
     );
-    expect(row?.querySelector("span.font-medium")?.textContent).toBe(
+    expect(row?.querySelector(".thread-row-body")?.textContent).toBe(
       "Hero headline wraps on mobile",
     );
   });
@@ -139,9 +144,7 @@ describe("ReviewThreadRow", () => {
     expect(row?.querySelector(".sr-only")?.textContent).toBe(
       "Maya review.resolved",
     );
-    const check = row?.querySelector('svg[aria-hidden="true"]');
-    expect(check).not.toBeNull();
-    expect(check?.nextElementSibling?.tagName).toBe("TIME");
+    expect(row?.querySelector(".thread-row-indicator svg")).not.toBeNull();
   });
 
   it("names the author from the email when there is no name, never the agent owner's email", () => {
@@ -172,21 +175,28 @@ describe("ReviewThreadRow", () => {
     const row = container.querySelector<HTMLElement>(
       "[data-review-thread-row]",
     );
-    expect(row?.classList.contains("bg-secondary")).toBe(true);
+    expect(row?.hasAttribute("data-selected")).toBe(true);
     expect(row?.getAttribute("aria-current")).toBe("true");
   });
 
-  it("uses a darker time colour on the active row, where the muted token is too faint", () => {
-    const container = renderRow({ thread: makeThread(), active: true });
-    const time = container.querySelector("[data-review-thread-row] time");
-    expect(time?.classList.contains("text-foreground/70")).toBe(true);
-    expect(time?.classList.contains("text-muted-foreground")).toBe(false);
+  it("shows the page name and the reply summary under the author", () => {
+    const thread = makeThread();
+    thread.replies = [
+      {
+        ...thread.root,
+        id: "reply",
+        parentCommentId: "root",
+        authorName: "Claude",
+        authorEmail: null,
+        createdBy: "agent",
+      } as ReviewComment,
+    ];
+    const container = renderRow({ thread, pageName: "Home" });
 
-    mounted?.unmount();
-    mounted = null;
-    const idle = renderRow({ thread: makeThread() });
-    const idleTime = idle.querySelector("[data-review-thread-row] time");
-    expect(idleTime?.classList.contains("text-muted-foreground")).toBe(true);
+    const row = container.querySelector("[data-review-thread-row]");
+    expect(row?.textContent).toContain("Home");
+    expect(row?.textContent).toContain("review.repliesCount");
+    expect(row?.textContent).toContain("Claude");
   });
 
   it("passes the whole thread to onSelect when clicked", () => {
@@ -203,16 +213,16 @@ describe("ReviewThreadRow", () => {
     expect(onSelect).toHaveBeenCalledWith(thread);
   });
 
-  it("draws one letter at the row's 16px avatar size", () => {
+  it("draws the author's initials at the row's 20px avatar size", () => {
     const container = renderRow({
       thread: makeThread({ authorName: "Maya Singh" }),
     });
 
     const avatar = container.querySelector<HTMLElement>(
-      '[data-review-thread-row] > span[aria-hidden="true"]',
+      "[data-review-thread-row] .thread-row-media .avatar-group > span",
     );
-    expect(avatar?.textContent).toBe("M");
-    expect(avatar?.classList.contains("size-4")).toBe(true);
+    expect(avatar?.textContent).toBe("MS");
+    expect(avatar?.classList.contains("size-5")).toBe(true);
   });
 
   it("shows no initials for an agent author, only its mark", () => {
@@ -225,7 +235,7 @@ describe("ReviewThreadRow", () => {
     });
 
     const avatar = container.querySelector<HTMLElement>(
-      '[data-review-thread-row] > span[aria-hidden="true"]',
+      "[data-review-thread-row] .thread-row-media .avatar-group > span",
     );
     expect(avatar?.textContent).toBe("");
     expect(avatar?.querySelector("svg")).not.toBeNull();

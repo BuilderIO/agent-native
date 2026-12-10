@@ -1,4 +1,4 @@
-import { computeReparentedChildPosition } from "@shared/board-file";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type {
   CodeLayerNode,
   CodeLayerProjection,
@@ -13,7 +13,6 @@ import {
   moveNodeBetweenDocuments,
 } from "@shared/code-layer";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type { LayersPanelMoveIntent } from "@/components/design/LayersPanel";
 import {
@@ -59,8 +58,7 @@ import {
   stampContentHistorySelectionAfter,
 } from "@/pages/design-editor/history";
 import {
-  authoredAbsoluteChildOriginForNode,
-  getAbsolutePositioningForNodeInHtml,
+  authoredReparentedChildPosition,
   setAbsolutePositioningForNodeInHtml,
 } from "@/pages/design-editor/html-layer-positioning";
 import {
@@ -246,24 +244,6 @@ function isNodeParentFlow(
     : undefined;
   if (parent) return isFlowContainerNode(parent);
   return isFlowDisplay(node.layout.parentDisplay);
-}
-
-function authoredReparentedChildPosition(
-  content: string,
-  nodeAttrId: string,
-  newParentAttrId: string,
-): { x: number; y: number } | null {
-  const sourcePosition = getAbsolutePositioningForNodeInHtml(
-    content,
-    nodeAttrId,
-  );
-  const childOrigin = authoredAbsoluteChildOriginForNode(
-    content,
-    newParentAttrId,
-  );
-  return sourcePosition && childOrigin
-    ? computeReparentedChildPosition(sourcePosition, childOrigin)
-    : null;
 }
 
 function tryDuplicateOnPanelDrop(
@@ -488,7 +468,11 @@ export function runLayerMove(
           })
         : "skip";
     if (outcome === "handled") return;
-    toast.error(t("designEditor.toasts.layerMoveFailed"), { duration: 4000 });
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
+    });
     return;
   }
   const runtimeDraggedOwner =
@@ -511,7 +495,11 @@ export function runLayerMove(
       !setRuntimeStructureInsertRequest ||
       !setRuntimeStructureDeleteRequest
     ) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), { duration: 4000 });
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
+      });
       return;
     }
     const sourceSnapshot =
@@ -528,7 +516,11 @@ export function runLayerMove(
       ? validateCrossScreenSourceHtmlSnapshot(sourceHtml, sourceId)
       : undefined;
     if (!validatedSourceHtml) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), { duration: 4000 });
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
+      });
       return;
     }
     const prepared = prepareClonedHtmlLayersForLiveInsert(
@@ -537,7 +529,11 @@ export function runLayerMove(
     );
     const insertedHtml = prepared?.htmlFragments[0];
     if (!insertedHtml) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), { duration: 4000 });
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
+      });
       return;
     }
     const transactionId = `layer-panel-cross-screen-${Date.now()}-${Math.random().toString(16).slice(2)}`;
@@ -639,8 +635,10 @@ export function runLayerMove(
       continue;
     }
     if (draggedOwner.runtimeOnly) {
-      toast.error(t("designEditor.toasts.layerMoveFailed"), {
-        duration: 4000,
+      toast.add({
+        type: "error",
+        title: t("designEditor.toasts.layerMoveFailed"),
+        timeout: 4000,
       });
       continue;
     }
@@ -681,7 +679,11 @@ export function runLayerMove(
   });
   const preparedAnchorId = preparedDestination.nodeIds.get(targetOwner.node.id);
   if (!preparedAnchorId) {
-    toast.error(t("designEditor.toasts.layerMoveFailed"), { duration: 4000 });
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
+    });
     return;
   }
   for (const drag of classifiedDrags) {
@@ -793,8 +795,10 @@ export function runLayerMove(
       const draggedOwner = codeLayerOwnerByNodeId.get(draggedId);
       const draggedNodeId = preparedNodeIdByDraggedId.get(draggedId);
       if (!draggedOwner || !draggedNodeId) {
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
         continue;
       }
@@ -830,8 +834,10 @@ export function runLayerMove(
         },
       });
       if (liveLayout.status === "stale") {
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
         continue;
       }
@@ -877,14 +883,15 @@ export function runLayerMove(
         },
       );
       if (patch.result.status !== "applied") {
-        toast.error(
-          codeLayerPatchMessage(
+        toast.add({
+          type: "error",
+          title: codeLayerPatchMessage(
             patch.result.message,
             t("designEditor.toasts.layerMoveFailed"),
             t,
           ),
-          { duration: 4000 },
-        );
+          timeout: 4000,
+        });
         continue;
       }
       nextDestContent = patch.content;
@@ -938,8 +945,10 @@ export function runLayerMove(
         preparedSourceContentMap.get(sourceFileId);
       const nodeAttrId = preparedNodeIdByDraggedId.get(draggedId);
       if (!currentSourceContent || !nodeAttrId) {
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
         continue;
       }
@@ -959,8 +968,10 @@ export function runLayerMove(
           node.dataAttributes["data-agent-native-node-id"] === preparedAnchorId,
       );
       if (!sourceNode || !destinationNode) {
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
         continue;
       }
@@ -982,8 +993,10 @@ export function runLayerMove(
         },
       });
       if (liveLayout.status === "stale") {
-        toast.error(t("designEditor.toasts.layerMoveFailed"), {
-          duration: 4000,
+        toast.add({
+          type: "error",
+          title: t("designEditor.toasts.layerMoveFailed"),
+          timeout: 4000,
         });
         continue;
       }
@@ -1026,14 +1039,15 @@ export function runLayerMove(
         },
       );
       if (result.status !== "applied") {
-        toast.error(
-          codeLayerPatchMessage(
+        toast.add({
+          type: "error",
+          title: codeLayerPatchMessage(
             result.message,
             t("designEditor.toasts.layerMoveFailed"),
             t,
           ),
-          { duration: 4000 },
-        );
+          timeout: 4000,
+        });
         continue;
       }
       sourceContentMap.set(sourceFileId, result.sourceHtml);
@@ -1174,8 +1188,10 @@ export function runLayerMove(
       });
     }
   } catch {
-    toast.error(t("designEditor.toasts.layerMoveFailed"), {
-      duration: 4000,
+    toast.add({
+      type: "error",
+      title: t("designEditor.toasts.layerMoveFailed"),
+      timeout: 4000,
     });
     return;
   }

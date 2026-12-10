@@ -12,6 +12,10 @@ import {
 import * as Y from "yjs";
 
 import {
+  editorBlockIdsOf,
+  type EditorBlockIds,
+} from "../../shared/block-identity-ids.js";
+import {
   rebaseBodyEdit,
   type BodyTextRange,
 } from "../../shared/body-rebase.js";
@@ -35,8 +39,10 @@ import {
   applySuggestionEdit,
   type ApplySuggestionInput,
 } from "./apply-suggestion-edit.js";
+import { buildEditorBody } from "./build-body.js";
 import {
   CONTENT_ANCHOR_TEXT_TASK,
+  CONTENT_BLOCK_IDS_TASK,
   CONTENT_HOLDS_BODY_TASK,
   type HoldsBodyResult,
 } from "./task-names.js";
@@ -92,23 +98,17 @@ function parseLossRefusal(losses: NfmParseLoss[]): LiveCopyTaskRefusal {
  * and the page would lose that part on its next commit.
  */
 function buildBody(markdown: string): PMNode | LiveCopyTaskRefusal {
-  // What the parser dropped is in neither serialization compared below.
-  const { doc: parsed, losses } = parseNfmWithLosses(markdown);
-  if (losses.length > 0) return parseLossRefusal(losses);
-  let root: PMNode;
-  try {
-    root = schema().nodeFromJSON(parsed);
-    root.check();
-  } catch (error) {
-    return refused(
-      "unrepresentable",
-      error instanceof Error ? error.message : undefined,
-    );
+  const built = buildEditorBody(markdown, schema());
+  switch (built.kind) {
+    case "built":
+      return built.root;
+    case "parse_losses":
+      return parseLossRefusal(built.losses);
+    case "unrepresentable":
+      return refused("unrepresentable", built.detail);
+    case "schema_drops":
+      return refused("lossy", "the page schema drops part of this body");
   }
-  if (docToNfm(root.toJSON()) !== docToNfm(parsed)) {
-    return refused("lossy", "the page schema drops part of this body");
-  }
-  return root;
 }
 
 function replaceBodyInput(
@@ -367,6 +367,25 @@ export const tasks = {
     // serialization says what the save holds.
     if (!isCanonical(candidate)) return "noncanonical";
     return bodyHoldsChanges(base, stored, candidate) ? "held" : "unheld";
+  },
+  async [CONTENT_BLOCK_IDS_TASK](
+    input: unknown,
+  ): Promise<EditorBlockIds | null> {
+    const state = (input as { state?: unknown } | null)?.state;
+    if (!(state instanceof Uint8Array)) {
+      throw new TypeError("expected { state } as a Uint8Array");
+    }
+    const doc = new Y.Doc();
+    try {
+      Y.applyUpdate(doc, state);
+      const fragment = doc.getXmlFragment(LIVE_BODY_FIELD);
+      if (fragment.length === 0) return null;
+      return editorBlockIdsOf(
+        yXmlFragmentToProseMirrorRootNode(fragment, schema()).toJSON(),
+      );
+    } finally {
+      doc.destroy();
+    }
   },
   /** The text comment quotes on a live copy were captured from; see `liveCopyAnchorText`. */
   async [CONTENT_ANCHOR_TEXT_TASK](input: unknown): Promise<string | null> {

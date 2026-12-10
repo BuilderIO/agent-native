@@ -1,4 +1,5 @@
 import { isOpenAiMcpAppHost } from "@agent-native/core/client/agent-chat";
+import { prefetchCollabState } from "@agent-native/core/client/collab/prefetch";
 import {
   callAction,
   callActionWithRetry,
@@ -174,6 +175,7 @@ export type PageOwnedDocumentCachePatch = Pick<
   | "updatedAt"
   | "revision"
   | "bodyRevision"
+  | "collabContentRevision"
   | "contentHash"
 >;
 
@@ -360,6 +362,7 @@ export type DocumentUpdateRequestWithCas = DocumentUpdateRequest & {
   editorSnapshotTitle?: string;
   editorSnapshotTitleBase?: string;
   editorSnapshotContent?: string;
+  localSourceRevision?: string;
 };
 
 export type DocumentUpdateResult =
@@ -1153,6 +1156,7 @@ export function startPageOpenDocumentReads(
   // A chat widget's ticket may call only the reads its connector lists, and
   // get-page-open-read isn't one of them, so a widget reads the page alone.
   const widgetHost = widgetBridgeActive || isOpenAiMcpAppHost();
+  if (reviewReads && !widgetHost) prefetchCollabState(documentId);
   // The page query's own signal, so a page read it drops is cancelled.
   const sendPageRead = (signal?: AbortSignal): Promise<PageOpenReadAnswer> =>
     widgetHost
@@ -2293,6 +2297,20 @@ function moveDocumentInCachedPaths(
     );
     if (stale) query.invalidate();
   }
+}
+
+export function cachedPathParentId(
+  queryClient: QueryClient,
+  activeDocumentId: string,
+  documentId: string,
+): string | null | undefined {
+  return queryClient
+    .getQueryData<ContentNavigationContext>([
+      "action",
+      "get-content-navigation-context",
+      { id: activeDocumentId },
+    ])
+    ?.path.find((entry) => entry.id === documentId)?.parentId;
 }
 
 export function useMoveDocument() {

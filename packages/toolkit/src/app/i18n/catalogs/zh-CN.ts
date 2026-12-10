@@ -3,6 +3,9 @@ import type { ToolkitAgentChatTranslation } from "../types.js";
 const messages: ToolkitAgentChatTranslation = {
   "settingsOrg.inviteAdminExplanation":
     "只有管理员可以邀请其他人。请向管理员寻求邀请帮助，或请管理员也将你设为管理员。",
+  "settingsOrg.onlyAdminsCanInvite": "仅管理员可以邀请成员",
+  "settingsOrg.invitationPolicyInvalid":
+    "已保存的邀请设置无效，因此只有管理员可以邀请。请选择一个设置来修复。",
   "settingsApiKeys.approvedOrigins": "已批准的来源",
   "settingsApiKeys.originsHint":
     "每行填写一个准确的 HTTPS 来源。留空将阻止转发。允许本地 HTTP。",
@@ -65,6 +68,24 @@ const messages: ToolkitAgentChatTranslation = {
   "agent.failureReason.budget": "已超出时限",
   "agent.failureReason.response": "没有可用结果",
   "agent.closed": "已关闭",
+  "approvals.noApprovals": "无需批准",
+  "approvals.noApprovalsDescription":
+    "在此应用的聊天中以及你从外部连接的代理中，无需询问即可运行操作。已锁定的操作仍会询问；若操作要求，外部代理仍需经过审核页面。",
+  "approvals.actionsTitle": "可能询问的操作",
+  "approvals.actionsDescription":
+    "选择哪些操作在此应用的聊天中运行前询问。你从外部连接的代理（如 Claude Code）仍会询问，除非开启了“无需批准”。",
+  "approvals.ask": "询问",
+  "approvals.dontAsk": "不询问",
+  "approvals.someCalls": "部分调用时询问",
+  "approvals.locked": "已锁定",
+  "approvals.lockedReason":
+    "此应用不允许关闭此项。每当此操作需要批准时都会询问。",
+  "approvals.coveredByNoApprovals": "“无需批准”开启期间不询问。",
+  "approvals.saveError": "无法保存此选择。请重试。",
+  "approvals.loadError": "无法加载操作。",
+  "approvals.retry": "重试",
+  "approvals.empty": "此应用中没有需要批准的操作。",
+  "approvals.askLabel": "运行 {{action}} 前询问",
   "approval.alwaysAllow": "始终允许",
   "approval.alwaysAllowHint": "批准并始终允许此完全相同的命令",
   "approval.alwaysAllowAction": "始终允许此操作",
@@ -130,6 +151,9 @@ const messages: ToolkitAgentChatTranslation = {
   "observability.summaryExpired":
     "尚未显示摘要。你可以重试，但智能体可能仍在处理中。",
   "onboarding.back": "返回",
+  "onboarding.authSocialSignInLabel": "在主机上配置社交登录",
+  "onboarding.authSocialSignInDescription":
+    "为 Google 登录设置 GOOGLE_SIGN_IN_CLIENT_ID 和 GOOGLE_SIGN_IN_CLIENT_SECRET，或设置 GOOGLE_CLIENT_ID 和 GOOGLE_CLIENT_SECRET。为 GitHub 登录设置 GITHUB_CLIENT_ID 和 GITHUB_CLIENT_SECRET。",
   "onboarding.chooseRole": "选择你的角色",
   "onboarding.customizeRole": "让我们为你定制体验。",
   "onboarding.roleQuestion": "哪一项最符合你的角色？",
@@ -231,6 +255,7 @@ const messages: ToolkitAgentChatTranslation = {
     "使用 Builder.io（免费）或配置自己的兼容 S3 对象存储。",
   "onboarding.fileStorage.reconnectBuilder": "使用 Builder.io",
   "onboarding.fileStorage.custom": "使用自定义密钥",
+  "onboarding.fileStorage.setUp": "设置存储",
   "onboarding.fileStorage.customDescription":
     "配置带有稳定公共 URL 的兼容 S3 存储桶。",
   "onboarding.capability.voiceInput.label": "语音输入",
@@ -274,6 +299,10 @@ const messages: ToolkitAgentChatTranslation = {
   "common.agent": "智能体",
   "common.you": "你",
   "agentPanel.mode": "模式",
+  "agentPanel.hostChatFailed": "无法发送到聊天。请重试。",
+  "agentPanel.hostChatDraft": "此聊天无法保存草稿。请在聊天中输入你的请求。",
+  "agentPanel.hostChatAttachments": "此聊天无法接收这些附件。",
+  "agentPanel.hostChatTextOnly": "仅发送了文本。此聊天无法接收附件。",
   "agentPanel.uiMode": "界面",
   "agentPanel.keyScope": "密钥范围",
   "agentPanel.personalKeyScope": "个人",
@@ -573,6 +602,9 @@ const messages: ToolkitAgentChatTranslation = {
   "mentions.sections.connectedAgents": "已连接的智能体",
   "mentions.sections.files": "文件",
   "mentions.sections.other": "其他",
+  "mentions.keyHintClose": "esc 关闭",
+  "mentions.keyHintMove": "↑↓ 移动",
+  "mentions.keyHintPick": "↵ 标记",
   "mentions.skills": "技能",
   "mentions.typeToSearch": "输入以搜索...",
   "pastedText.characters": "{{formattedCount}} 个字符",
@@ -674,6 +706,8 @@ const messages: ToolkitAgentChatTranslation = {
     "工具架构无效，因此模型在请求开始前拒绝了该请求。可以跳过无效工具并重试请求。",
   "errorMessages.malformedRequest":
     "模型提供方认为该请求格式有误并予以拒绝，因此未重试。请重试，若问题持续出现，请开始新的对话。",
+  "errorMessages.requestNotRead":
+    "该请求过大或过于复杂（例如工具过多），模型无法读取，因此未重试。请开始新的对话或选择其他模型。",
   "errorMessages.requestTooLarge":
     "此请求超出了服务器大小限制（HTTP 413）。请开始新聊天，或移除较大的附件或引用后重试。",
   "errorMessages.capabilityUnavailable": "暂时无法发送你的消息。请稍后重试。",
@@ -681,6 +715,8 @@ const messages: ToolkitAgentChatTranslation = {
     "此应用目前无法安全地重试已保存的提示。请先更新应用，然后重试。",
   "errorMessages.runInterrupted": "智能体在完成前停止了。",
   "errorMessages.runFailed": "智能体运行失败。",
+  "errorMessages.writeOutcomeUnknown":
+    "由于之前的尝试可能已经保存了更改，而我无法确认结果，因此我在再次执行写入操作前停止了。请先检查已保存的内容，再重试。",
   "errorMessages.runUnverified":
     "此对话已无法跟踪智能体，它可能仍在运行。请刷新以查看进度。",
   "errorMessages.runSignedOut":
@@ -1213,6 +1249,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "正在创建分支...",
   "recovery.newChatHint":
     "如果重试后仍出现相同错误，请开始新的聊天会话，并从已经完成的更改继续。",
+  "recovery.peerEndpointBlocked": "与其他代理的连接被阻止",
+  "recovery.peerEndpointBlockedHint":
+    "网络策略阻止了为其他代理配置的地址。工作区管理员可以检查该连接。",
+  "recovery.timeoutHistory": "超时记录",
   "recovery.backgroundTimeout":
     "上一次智能体后台运行在完成前达到时间限制。部分工作已保留；请继续或重试以从这里接续。",
   "recovery.noProgress":
@@ -2049,6 +2089,10 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.account.languageAndRegion": "语言和地区",
   "settingsShell.account.languageDescription": "适用于您的所有设备。",
   "settingsShell.account.appearance": "外观",
+  "settingsShell.account.theme": "主题",
+  "settingsShell.account.themeSystem": "跟随系统",
+  "settingsShell.account.themeLight": "浅色",
+  "settingsShell.account.themeDark": "深色",
   "settingsShell.account.themeFamily": "主题样式",
   "settingsShell.account.themeFamilyAgentNative": "Agent-Native",
   "settingsShell.account.themeFamilyOriginal": "原应用配色",
@@ -2590,6 +2634,7 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsShell.openNav": "打开设置菜单",
   "settingsShell.page.apiKeys": "API 密钥",
   "settingsShell.page.appGeneral": "常规",
+  "settingsShell.page.approvals": "批准",
   "settingsShell.page.apps": "应用",
   "settingsShell.page.audit": "审计日志",
   "settingsShell.page.auth": "身份验证",
@@ -2964,6 +3009,43 @@ const messages: ToolkitAgentChatTranslation = {
   "settingsModel.chatgptReconnect": "重新连接",
   "settingsModel.chatgptSelectAccount": "ChatGPT 账户",
   "settingsModel.chatgptUsageLimit": "已达到您的 ChatGPT 方案使用上限。",
+  "settingsModel.t3CodeTitle": "T3 Code",
+  "settingsModel.t3CodeDescription":
+    "在评论中提及 Claude Code 和 Codex。它们通过 T3 Code 在你的电脑上、用你自己的方案运行。",
+  "settingsModel.t3CodeConnect": "连接",
+  "settingsModel.t3CodeReadOnly": "只读",
+  "settingsModel.t3CodeCanStart": "可以启动对话",
+  "settingsModel.t3CodeReadOnlyHint":
+    "只读无法启动对话。请重新连接并选择 Supervised 或更高级别，你的智能体才能回复。",
+  "settingsModel.t3CodeNoAgents": "T3 Code 中没有登录 Claude Code 或 Codex。",
+  "settingsModel.t3CodeSignInAgain": "T3 将在 {{date}} 要求你重新登录。",
+  "settingsModel.t3CodeReconnectHint":
+    "T3 Code 已结束此次登录。重新连接后即可再次提及你的智能体。",
+  "settingsModel.t3CodeUnreachable":
+    "无法连接 T3 Code。请确认它正在运行，并且这台电脑已开启 T3 Connect。",
+  "settingsModel.t3CodeDialogTitle": "连接 T3 Code",
+  "settingsModel.t3CodeDialogDescription":
+    "你的提及会发送到你电脑上的 T3 Code。你的 Claude Code 和 Codex 登录信息留在那里，此应用永远看不到。",
+  "settingsModel.t3CodeDialogStep1":
+    "在运行智能体的电脑上，打开 T3 Code 的 Settings › Sharing & access，选择 Use in another app (MCP)，再选 Something else…，然后复制 URL。",
+  "settingsModel.t3CodeDialogStep2":
+    "粘贴到这里。必须开启 T3 Connect，此应用才能连到你的电脑。",
+  "settingsModel.t3CodeAddressLabel": "T3 Code 的 MCP 地址",
+  "settingsModel.t3CodeAccessHint":
+    "接下来 T3 Code 会询问此应用可以做什么。请选择 Supervised 或更高级别，你的智能体才能回复。",
+  "settingsModel.t3CodeContinue": "继续前往 T3 Code",
+  "settingsModel.t3CodeChecking": "正在检查…",
+  "settingsModel.t3CodeAddressHttp":
+    "请使用 T3 Connect 提供的 https 地址。普通 http 地址无法完成登录。",
+  "settingsModel.t3CodeAddressInvalid":
+    "这不是网址。请在 T3 Code 中用 Copy MCP URL 复制。",
+  "settingsModel.t3CodeAddressNotMcp":
+    "地址应以 /mcp 结尾。请在 T3 Code 中用 Copy MCP URL 复制。",
+  "settingsModel.t3CodeAddressUnreachable":
+    "无法通过该地址连接 T3 Code。请在 T3 Code 中为这台电脑开启 T3 Connect，并使用 Copy MCP URL 提供的地址。",
+  "settingsModel.t3CodeDisconnectTitle": "断开 T3 Code？",
+  "settingsModel.t3CodeDisconnectDescription":
+    "Claude Code 和 Codex 会从你的 @ 菜单中移除，并请求 T3 Code 结束此次登录。你可以随时重新连接。",
   "settingsModel.checkAgain": "重新检查",
   "settingsModel.checkedJustNow": "刚刚已检查。",
   "settingsModel.checkedOn": "已于 {{date}} 检查。",
@@ -3212,6 +3294,7 @@ const messages: ToolkitAgentChatTranslation = {
   "mcpApps.openInNewTab": "在新标签页中打开",
   "mcpApps.initFailed": "无法初始化 MCP 应用。",
   "mcpApps.readOnly": "此已保存的 MCP 应用为只读。",
+  "markdown.opensInNewTab": "(在新标签页中打开)",
   "iframeEmbed.blocked": "嵌入已被阻止",
   "iframeEmbed.missingSrc": "缺少来源",
   "iframeEmbed.crossOrigin": "不允许跨源 URL",
@@ -3221,6 +3304,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "显示前面的 {{count}} 行",
   "toolCells.showMoreLines": "再显示 {{count}} 行",
   "toolCells.partial": "部分",
+  "toolCells.callPeer": "调用 {{agent}}",
+  "toolCells.notRun": "未执行",
   "toolCells.timedOut": "已超时",
   "toolCells.exitCode": "退出码 {{code}}",
   "toolCells.copyOutput": "复制输出",
@@ -3358,8 +3443,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.modelDescription.auto": "使用默认模型",
   "composer.modelDescription.claude-opus-5-5":
     "最强的 Claude 模型，适合复杂工作",
-  "composer.modelDescription.gpt-6-1-sol": "最强的 GPT 模型，适合复杂推理",
-  "composer.modelDescription.gemini-3-1-pro":
+  "composer.modelDescription.gpt-6-2-sol": "最强的 GPT 模型，适合复杂推理",
+  "composer.modelDescription.gemini-4-carbon":
     "最强的 Gemini 模型，适合复杂工作",
   "composer.modelDescription.claude-sonnet-5-5": "速度与能力均衡，适合日常工作",
   "composer.modelDescription.gpt-5-6-terra":
@@ -3368,7 +3453,7 @@ const messages: ToolkitAgentChatTranslation = {
     "最快的 Claude 模型，适合快速任务",
   "composer.modelDescription.gpt-6-luna":
     "快速、低成本的 GPT 模型，适合日常任务",
-  "composer.modelDescription.gemini-3-8-flash":
+  "composer.modelDescription.gemini-4-hydrogen":
     "快速的 Gemini 模型，适合日常任务",
   "composer.modelDescription.gpt-5-4-mini": "小型低成本 GPT 模型",
   "composer.modelDescription.gpt-5-1-codex-mini": "针对编程调优的小型 GPT 模型",
@@ -3602,6 +3687,7 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.typeValue": "输入值",
   "filters.enterNumber": "输入数字",
   "filters.exactDate": "具体日期",
+  "filters.relativeRange": "相对时间段",
   "filters.startDate": "开始日期",
   "filters.endDate": "结束日期",
   "filters.dateBetween": "{{start}} – {{end}}",
@@ -3641,6 +3727,8 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.date.this.year": "今年",
   "filters.date.past": "过去 {{duration}}",
   "filters.date.next": "未来 {{duration}}",
+  "filters.date.direction.past": "过去",
+  "filters.date.direction.next": "未来",
   "filters.views.notSaved": "未保存",
   "filters.views.save": "保存",
   "filters.views.saveForMe": "仅为我保存",
@@ -3661,6 +3749,90 @@ const messages: ToolkitAgentChatTranslation = {
   "filters.views.yours": "你的视图",
   "filters.views.team": "与所有人共享的视图",
   "filters.views.menu": "{{name}} 的选项",
+  "filters.menu.title": "筛选",
+  "filters.menu.where": "条件",
+  "filters.menu.either": "任一",
+  "filters.menu.both": "两者都",
+  "filters.menu.allOf": "全部",
+  "filters.menu.wholeGroup": "应用于整个组",
+  "filters.menu.everyLine": "应用于每一行",
+  "filters.menu.joinLabel": "{{line}} 前的“{{word}}”。更改",
+  "filters.menu.theGroup": "该组",
+  "filters.menu.nowWord": "现在为“{{word}}”",
+  "filters.menu.nowWordWhole": "现在为“{{word}}”，{{scope}}",
+  "filters.menu.boxEither": "组：满足任一条件即可",
+  "filters.menu.boxAll": "组：每一行都必须满足",
+  "filters.menu.addFilter": "添加筛选条件",
+  "filters.menu.addGroup": "添加组",
+  "filters.menu.addToGroup": "添加到组",
+  "filters.menu.already": "{{field}} 已是筛选条件",
+  "filters.menu.closeLine": "关闭此筛选条件",
+  "filters.menu.removeLine": "移除筛选条件：{{line}}",
+  "filters.menu.removed": "已移除 {{line}}",
+  "filters.menu.cleared": "已清除筛选条件",
+  "filters.menu.moreFor": "{{line}} 的更多操作",
+  "filters.menu.moreForGroup": "此组的更多操作",
+  "filters.menu.turnIntoGroup": "转为组",
+  "filters.menu.groupWith": "将 {{line}} 与以下项分组",
+  "filters.menu.takeOut": "移出组",
+  "filters.menu.takenOut": "已移出组",
+  "filters.menu.ungroup": "取消分组",
+  "filters.menu.ungrouped": "已取消分组",
+  "filters.menu.removeGroup": "移除组",
+  "filters.menu.duplicated": "已创建副本",
+  "filters.menu.dragHandle": "拖动 {{line}}",
+  "filters.menu.dragStart": "已拿起 {{line}}",
+  "filters.menu.dragOver": "{{line}}：{{place}}",
+  "filters.menu.dragBefore": "在 {{line}} 之前",
+  "filters.menu.dragEndOfList": "在末尾",
+  "filters.menu.dragEndOfGroup": "在组的末尾",
+  "filters.menu.dragEnd": "已放下 {{line}}",
+  "filters.menu.dragCancel": "已将 {{line}} 放回原处",
+  "filters.menu.cantMoveThere": "组最多只能嵌套两层，所以不能放到那里",
+  "filters.menu.clear": "清除筛选器",
+  "filters.menu.remove": "移除",
+  "filters.menu.duplicate": "创建副本",
+  "filters.menu.none": "没有筛选条件。",
+  "settingsShell.appGroup.connectToYourAgent": "连接到你的代理",
+  "settingsShell.appGroup.connectToYourAgentDescription":
+    "显示一键提示词，以便从 Claude、ChatGPT、Codex、Cursor 或 CLI 代理打开并操作此应用。",
+  "settingsShell.appGroup.googleBrokerRevoke": "撤销",
+  "settingsShell.appGroup.googleBrokerAccount": "选择 Google 账号",
+  "settingsShell.appGroup.googleBrokerAllow": "允许列出 ID",
+  "settingsShell.appGroup.googleBroker": "跨应用访问 Google",
+  "settingsShell.appGroup.googleBrokerDescription":
+    "允许已获批准的应用通过 Dispatch 使用 Google 服务。",
+  "settingsShell.appGroup.googleSuiteConnect": "只需连接一次 Google",
+  "settingsShell.appGroup.googleSuiteConnectDescription":
+    "连接 Gmail 或日历时会同时请求两项权限，同一个 Google 账号即可在邮件和日历中使用，无需再次登录。",
+  "googleServices.ready": "已就绪",
+  "googleServices.allow": "允许",
+  "googleServices.reconnect": "重新连接",
+  "googleServices.retry": "重试",
+  "googleServices.loadFailed": "无法检查 Google 访问权限。",
+  "connectAgent.pillLabel": "连接到你的代理",
+  "connectAgent.copiedLabel": "已复制提示词",
+  "connectAgent.copyFailed": "无法复制提示词",
+  "connectAgent.menuItem": "连接到你的代理",
+  "connectAgent.copiedToast":
+    "已复制提示词 — 粘贴到 Claude、ChatGPT、Codex 或你的代理中",
+  "connectAgent.pillAriaLabel": "复制提示词以将此应用连接到你的代理",
+  "approvalsTab.askBeforeRowChanges": "代理更改数据行前先询问",
+  "approvalsTab.askBeforeRowChangesDescription":
+    "代理在更改集合中的数据行之前会先询问你。",
+  "approvalsTab.askBeforeRowChangesOverridden":
+    "“无需批准”已开启，因此代理不会询问。",
+  "notifications.title": "通知",
+  "notifications.markAllRead": "全部标为已读",
+  "notifications.empty": "暂无通知。",
+  "notifications.browserPrompt": "有新通知时弹出系统提醒。",
+  "notifications.enableBrowser": "启用",
+  "notifications.dismiss": "关闭通知",
+  "notifications.unread_one": "{{count}} 条未读",
+  "notifications.unread_other": "{{count}} 条未读",
+  "notifications.severity.info": "信息",
+  "notifications.severity.warning": "警告",
+  "notifications.severity.critical": "严重",
 };
 
 export default messages;

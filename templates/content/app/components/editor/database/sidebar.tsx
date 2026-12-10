@@ -1,3 +1,4 @@
+import { useSession } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { parseIconValue, serializeIconValue } from "@agent-native/core/icons";
 import type { IconValue } from "@agent-native/core/icons";
@@ -13,6 +14,7 @@ import type {
   ContentSidebarViewOrder,
   Document,
 } from "@shared/api";
+import { isLocalSourceDirectoryId } from "@shared/local-source-directory";
 import {
   IconChevronDown,
   IconChevronRight,
@@ -32,17 +34,22 @@ import {
 
 import { ContentIcon } from "@/components/icons/ContentIcon";
 import { documentSidebarActionAvailability } from "@/components/sidebar/document-sidebar-actions";
+import { useSidebarDrawer } from "@/components/sidebar/sidebar-drawer";
 import {
   SidebarNavigationRow,
   SidebarRowIcon,
   SidebarRowsSkeleton,
   revealActiveSidebarRow,
+  sidebarDrawerRowTitleClassName,
+  sidebarDrawerShowMoreClassName,
   sidebarRowClassName,
   sidebarShowMoreClassName,
 } from "@/components/sidebar/SidebarNavigationRow";
 import {
   SidebarPageMenu,
   SidebarRowActions,
+  sidebarDrawerRowActionButtonClassName,
+  sidebarDrawerRowEndPaddingClassName,
   sidebarPageLinks,
   sidebarRowActionButtonClassName,
   sidebarRowTitleFadeClassName,
@@ -66,6 +73,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { cachedPathParentId } from "@/hooks/use-documents";
 import { usePendingMoves } from "@/hooks/use-pending-moves";
 import { usePendingTrash } from "@/hooks/use-pending-trash";
 import {
@@ -120,7 +128,10 @@ export interface ContentFilesSidebarRenderReorder {
  * A page on the open page's path. The Files tree draws it before its own
  * page of rows loads, so it carries whether it has children.
  */
-export type ActivePathDocument = Document & { hasChildren?: boolean };
+export type ActivePathDocument = Document & {
+  hasChildren?: boolean;
+  canMove?: boolean;
+};
 
 function activePathItem(
   document: ActivePathDocument,
@@ -133,7 +144,12 @@ function activePathItem(
     parentId: document.parentId,
     title: document.title,
     icon: serializeIconValue(parseIconValue(document.icon)),
-    type: document.database ? "database" : "page",
+    type:
+      document.source?.kind === "folder"
+        ? "folder"
+        : document.database
+          ? "database"
+          : "page",
     hasChildren:
       document.hasChildren === true ||
       activePathDocuments.some(
@@ -142,6 +158,7 @@ function activePathItem(
     spaceId: null,
     sourceKind: document.source?.kind ?? null,
     isFavorite: document.isFavorite,
+    ...(document.canMove === false ? { canMove: false } : {}),
     canEdit: document.canEdit !== false,
     canManage: document.canManage === true,
     createdAt: document.createdAt,
@@ -204,10 +221,14 @@ export function PagedContentFilesSidebarView({
   /** Reports what an open folder's first page drew. */
   onBranchShown?: (documentId: string, shown: SidebarRowsHint) => void;
 }) {
+  const drawer = useSidebarDrawer();
   return (
     <nav
       aria-label={navigationLabel}
-      className="grid min-w-0 gap-0.5 overflow-x-hidden py-1 ps-1"
+      className={cn(
+        "grid min-w-0 gap-0.5 overflow-x-hidden py-1 ps-1",
+        drawer && "gap-0 py-0 ps-0",
+      )}
       data-paged-files-navigation
     >
       <PagedContentFilesBranch
@@ -288,6 +309,7 @@ function PagedContentFilesBranch({
   >(() => new Set());
   const pendingTrash = usePendingTrash();
   const pendingMoves = usePendingMoves();
+  const drawer = useSidebarDrawer();
   const flat = props.group !== undefined;
   const query = useFilesNavigationPage(
     filesNavigationPageParams({
@@ -306,6 +328,13 @@ function PagedContentFilesBranch({
   const activeDocument = props.activePathDocuments.find(
     (document) => document.id === props.activeDocumentId,
   );
+  const revealsHere = (document: ActivePathDocument) => {
+    if (document.parentId !== props.parentId) return false;
+    const cachedParentId = props.activeDocumentId
+      ? cachedPathParentId(queryClient, props.activeDocumentId, document.id)
+      : undefined;
+    return cachedParentId === undefined || cachedParentId === props.parentId;
+  };
   const locateId = groups && activeDocument ? activeDocument.id : undefined;
   const located = useFilesNavigationPage(
     filesNavigationPageParams({
@@ -395,7 +424,7 @@ function PagedContentFilesBranch({
       ? data.items.length +
         props.activePathDocuments.filter(
           (document) =>
-            document.parentId === props.parentId &&
+            revealsHere(document) &&
             !data.items.some((item) => item.documentId === document.id),
         ).length
       : null;
@@ -430,10 +459,11 @@ function PagedContentFilesBranch({
         {...(firstRoot && first
           ? startupAnchor("sidebar-files-first-row")
           : {})}
-        className="grid min-w-0 gap-0.5"
+        className={cn("grid min-w-0 gap-0.5", drawer && "gap-0")}
       >
         <DatabaseSidebarRow
           item={item}
+          tree={!flatRow}
           openPagesIn="full_page"
           onPreview={() => {}}
           onOpenItem={props.onOpenItem}
@@ -446,6 +476,13 @@ function PagedContentFilesBranch({
           depth={props.depth}
           hasChildren={hasChildren}
           isCollection={navigationItem.type === "database"}
+          canMove={
+            navigationItem.canMove !== false &&
+            (navigationItem.parentId === null ||
+              !isLocalSourceDirectoryId(navigationItem.parentId)) &&
+            (props.parentId === null ||
+              !isLocalSourceDirectoryId(props.parentId))
+          }
           expanded={expanded}
           onToggleExpanded={(open) =>
             props.onDocumentExpandedChange(navigationItem.documentId, open)
@@ -532,17 +569,27 @@ function PagedContentFilesBranch({
       type="button"
       size="sm"
       variant="ghost"
-      className={sidebarShowMoreClassName}
+      className={cn(
+        sidebarShowMoreClassName,
+        drawer && sidebarDrawerShowMoreClassName,
+      )}
       style={{
-        gridTemplateColumns: `${databaseSidebarRowIndent(props.depth, false)}px 1.75rem minmax(0, 1fr)`,
+        gridTemplateColumns: drawer
+          ? `${flat ? 12 : databaseSidebarRowIndent(props.depth, false, true) + 44}px 1.25rem minmax(0, 1fr)`
+          : `${databaseSidebarRowIndent(props.depth, false)}px 1.75rem minmax(0, 1fr)`,
       }}
       onClick={onClick}
     >
       <IconChevronDown
         aria-hidden="true"
-        className="col-start-2 size-3.5 justify-self-center"
+        className={cn(
+          "col-start-2 size-3.5 justify-self-center",
+          drawer && "size-4",
+        )}
       />
-      <span className="truncate ps-1.5">{t("sidebar.showMore")}</span>
+      <span className={cn("truncate ps-1.5", drawer && "ps-3")}>
+        {t("sidebar.showMore")}
+      </span>
     </Button>
   );
 
@@ -615,7 +662,12 @@ function PagedContentFilesBranch({
                 })
               }
             >
-              <CollapsibleTrigger className="group flex h-7 w-full items-center gap-1 rounded px-1.5 text-left text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <CollapsibleTrigger
+                className={cn(
+                  "group flex h-7 w-full items-center gap-1 rounded px-1.5 text-left text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  drawer && "h-11 gap-2 rounded-md px-3 text-sm",
+                )}
+              >
                 {open ? (
                   <IconChevronDown className="size-3.5 shrink-0" />
                 ) : (
@@ -626,7 +678,9 @@ function PagedContentFilesBranch({
                   {group.count}
                 </span>
               </CollapsibleTrigger>
-              <CollapsibleContent className="grid gap-0.5 pl-2">
+              <CollapsibleContent
+                className={cn("grid gap-0.5 pl-2", drawer && "gap-0 pl-0")}
+              >
                 {groupRows(group).map((item, index) =>
                   renderRow(
                     item,
@@ -677,9 +731,7 @@ function PagedContentFilesBranch({
   const revealedItems = props.activePathDocuments
     .filter(
       (document) =>
-        !flat &&
-        document.parentId === props.parentId &&
-        !pageDocumentIds.has(document.id),
+        !flat && revealsHere(document) && !pageDocumentIds.has(document.id),
     )
     .map((document) => activePathItem(document, props.activePathDocuments));
   const movedInItems =
@@ -885,6 +937,7 @@ export function ContentFilesSidebarView({
     | "loadingRows"
   >;
 }) {
+  const drawer = useSidebarDrawer();
   const usableData =
     data?.database &&
     Array.isArray(data.items) &&
@@ -905,6 +958,9 @@ export function ContentFilesSidebarView({
     viewConfig.views.find((view) => view.id === selectedViewId) ??
     activeDatabaseView(viewConfig);
   const [constraintsCleared, setConstraintsCleared] = useState(false);
+  const { session } = useSession();
+  const viewerEmail =
+    typeof session?.email === "string" ? session.email.trim() : "";
   const activeFilterKey = JSON.stringify(activeView.filters);
   useEffect(() => {
     setConstraintsCleared(false);
@@ -917,6 +973,7 @@ export function ContentFilesSidebarView({
         constraintsCleared ? [] : activeView.filters,
         sidebarOrder ? [] : activeView.sorts,
         activeView.filterMode ?? "and",
+        viewerEmail,
       )
     : [];
   const items =
@@ -955,6 +1012,7 @@ export function ContentFilesSidebarView({
               type="button"
               className={cn(
                 "shrink-0 rounded px-2 py-1 text-xs text-muted-foreground hover:bg-muted hover:text-foreground",
+                drawer && "h-11 rounded-md px-3 text-sm",
                 activeView.id === view.id &&
                   "bg-muted font-medium text-foreground",
               )}
@@ -1059,6 +1117,7 @@ export function DatabaseSidebarView({
   navigationLabel: string;
   untitledLabel: string;
 }) {
+  const drawer = useSidebarDrawer();
   const [collapsedGroupIds, setCollapsedGroupIds] = useState<Set<string>>(
     () => new Set(),
   );
@@ -1104,9 +1163,13 @@ export function DatabaseSidebarView({
       node.item.document.id,
     );
     return (
-      <div key={node.item.id} className="grid min-w-0 gap-0.5">
+      <div
+        key={node.item.id}
+        className={cn("grid min-w-0 gap-0.5", drawer && "gap-0")}
+      >
         <SidebarDatabaseRow
           item={node.item}
+          tree
           openPagesIn={openPagesIn}
           onPreview={onPreview}
           onOpenItem={onOpenItem}
@@ -1125,7 +1188,7 @@ export function DatabaseSidebarView({
           manualReorder={manualReorder}
         />
         {open && node.children.length > 0 ? (
-          <div className="grid gap-0.5">
+          <div className={cn("grid gap-0.5", drawer && "gap-0")}>
             {node.children.map((child) => renderTreeNode(child, depth + 1))}
           </div>
         ) : null}
@@ -1156,7 +1219,10 @@ export function DatabaseSidebarView({
   const navigation = (
     <nav
       aria-label={navigationLabel}
-      className="grid min-w-0 gap-0.5 overflow-x-hidden py-1 ps-1"
+      className={cn(
+        "grid min-w-0 gap-0.5 overflow-x-hidden py-1 ps-1",
+        drawer && "gap-0 py-0 ps-0",
+      )}
     >
       {grouped
         ? groups.map((group) => {
@@ -1167,7 +1233,12 @@ export function DatabaseSidebarView({
                 open={open}
                 onOpenChange={(nextOpen) => setGroupOpen(group.id, nextOpen)}
               >
-                <CollapsibleTrigger className="group flex h-7 w-full items-center gap-1 rounded px-1.5 text-left text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <CollapsibleTrigger
+                  className={cn(
+                    "group flex h-7 w-full items-center gap-1 rounded px-1.5 text-left text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    drawer && "h-11 gap-2 rounded-md px-3 text-sm",
+                  )}
+                >
                   {open ? (
                     <IconChevronDown className="size-3.5 shrink-0" />
                   ) : (
@@ -1178,7 +1249,9 @@ export function DatabaseSidebarView({
                     {group.items.length}
                   </span>
                 </CollapsibleTrigger>
-                <CollapsibleContent className="grid gap-0.5 pl-2">
+                <CollapsibleContent
+                  className={cn("grid gap-0.5 pl-2", drawer && "gap-0 pl-0")}
+                >
                   {group.items.map((item) =>
                     renderItem ? (
                       <SidebarRenderedItem
@@ -1365,10 +1438,14 @@ function DatabaseSidebarRow({
   onToggleExpanded,
   reorder,
   isCollection = Boolean(item.document.database),
+  canMove = true,
   elementTiming,
+  tree = false,
 }: {
   item: ContentDatabaseItem;
+  tree?: boolean;
   isCollection?: boolean;
+  canMove?: boolean;
   elementTiming?: string | undefined;
   openPagesIn: ContentDatabaseOpenPagesIn;
   onPreview: (item: ContentDatabaseItem) => void;
@@ -1389,6 +1466,9 @@ function DatabaseSidebarRow({
   };
 }) {
   const t = useT();
+  const drawer = useSidebarDrawer();
+  const indent = databaseSidebarRowIndent(depth, hasChildren, drawer);
+  const rowStart = drawer ? indent + (tree ? 44 : 12) : indent;
   const { canEdit, canManage, canFavorite, hasMenuActions } =
     documentSidebarActionAvailability(item.document, {
       favoriteAvailable: Boolean(onToggleFavorite),
@@ -1450,9 +1530,12 @@ function DatabaseSidebarRow({
         <SidebarDepthGuides depth={depth} />
         <button
           type="button"
-          className={cn(sidebarRowClassName(), "w-full text-start")}
+          className={cn(
+            sidebarRowClassName(false, drawer),
+            "w-full text-start",
+          )}
           style={{
-            paddingInlineStart: `${databaseSidebarRowIndent(depth, hasChildren)}px`,
+            paddingInlineStart: `${indent}px`,
           }}
           title={title}
           aria-label={expandLabel}
@@ -1460,10 +1543,16 @@ function DatabaseSidebarRow({
           onClick={() => onToggleExpanded?.(!expanded)}
           onPointerUp={(event) => event.currentTarget.blur()}
         >
-          <span className="flex size-7 shrink-0 items-center justify-center text-muted-foreground">
+          <span
+            className={cn(
+              "flex size-7 shrink-0 items-center justify-center text-muted-foreground",
+              drawer && "h-9 w-11 -me-3",
+            )}
+          >
             <IconChevronRight
               className={cn(
                 "size-3.5 transition-transform rtl:-scale-x-100",
+                drawer && "size-4",
                 expanded && "rotate-90",
               )}
             />
@@ -1471,19 +1560,37 @@ function DatabaseSidebarRow({
           <SidebarRowIcon
             icon={
               expanded ? (
-                <IconFolderOpen className="size-4 text-muted-foreground" />
+                <IconFolderOpen
+                  className={cn(
+                    "size-4 text-muted-foreground",
+                    drawer && "size-5",
+                  )}
+                />
               ) : (
-                <IconFolder className="size-4 text-muted-foreground" />
+                <IconFolder
+                  className={cn(
+                    "size-4 text-muted-foreground",
+                    drawer && "size-5",
+                  )}
+                />
               )
             }
           />
-          <span className="min-w-0 flex-1 truncate">{title}</span>
+          <span
+            className={cn(
+              "min-w-0 flex-1",
+              drawer ? sidebarDrawerRowTitleClassName : "truncate",
+            )}
+          >
+            {title}
+          </span>
         </button>
       </div>
     );
   }
 
   const hasRowActions = hasMenuActions || canCreateChild;
+  const addChildInMenu = drawer && hasMenuActions;
 
   return (
     <>
@@ -1492,9 +1599,13 @@ function DatabaseSidebarRow({
         {hasChildren ? (
           <button
             type="button"
-            className="pointer-events-none absolute top-0 z-10 flex size-7 items-center justify-center rounded text-muted-foreground opacity-0 hover:bg-background hover:text-foreground group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className={cn(
+              "pointer-events-none absolute top-0 z-10 flex size-7 items-center justify-center rounded text-muted-foreground opacity-0 hover:bg-background hover:text-foreground group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              drawer &&
+                "pointer-events-auto h-full w-11 rounded-md opacity-100",
+            )}
             style={{
-              insetInlineStart: `${databaseSidebarRowIndent(depth, hasChildren)}px`,
+              insetInlineStart: `${indent}px`,
             }}
             aria-label={expandLabel}
             aria-expanded={expanded}
@@ -1504,6 +1615,7 @@ function DatabaseSidebarRow({
             <IconChevronRight
               className={cn(
                 "size-3.5 transition-transform rtl:-scale-x-100",
+                drawer && "size-4",
                 expanded && "rotate-90",
               )}
             />
@@ -1513,7 +1625,7 @@ function DatabaseSidebarRow({
           <SidebarRenameInput
             initialTitle={item.document.title}
             icon={item.document.icon}
-            indent={databaseSidebarRowIndent(depth, hasChildren)}
+            indent={rowStart}
             label={t("sidebar.pageName")}
             onCommit={commitRename}
             onCancel={() => setRenaming(false)}
@@ -1533,17 +1645,20 @@ function DatabaseSidebarRow({
               !active && "group-hover:bg-sidebar-accent/60",
               reorder && "touch-none cursor-pointer select-none",
               reorder?.controls.isDragging && "cursor-grabbing",
+              drawer && hasRowActions && sidebarDrawerRowEndPaddingClassName,
             )}
             style={{
-              paddingInlineStart: `${databaseSidebarRowIndent(depth, hasChildren)}px`,
+              paddingInlineStart: `${rowStart}px`,
             }}
             onClick={handleClick}
             onPointerUp={(event) => event.currentTarget.blur()}
           >
             <span
               className={cn(
-                "min-w-0 flex-1 truncate",
+                "min-w-0 flex-1",
+                drawer ? sidebarDrawerRowTitleClassName : "truncate",
                 hasRowActions &&
+                  !drawer &&
                   sidebarRowTitleFadeClassName(hasMenuActions ? 2 : 1),
               )}
               elementtiming={elementTiming}
@@ -1575,7 +1690,7 @@ function DatabaseSidebarRow({
                     : undefined
                 }
                 onMove={
-                  canChangePage
+                  canChangePage && canMove
                     ? () =>
                         pageActions.movePage({
                           documentId: item.document.id,
@@ -1585,25 +1700,38 @@ function DatabaseSidebarRow({
                     : undefined
                 }
                 onMoveToTrash={
-                  canManage && onDeleteItem
+                  canManage && onDeleteItem && !isLocalFile
                     ? () => onDeleteItem(item)
+                    : undefined
+                }
+                onAddChildPage={
+                  addChildInMenu && canCreateChild
+                    ? () => onCreateChildPage?.(item)
+                    : undefined
+                }
+                onAddChildDatabase={
+                  addChildInMenu && canCreateChild && onCreateChildDatabase
+                    ? () => onCreateChildDatabase(item)
                     : undefined
                 }
               />
             )}
 
-            {canCreateChild ? (
+            {addChildInMenu ? null : canCreateChild ? (
               <DropdownMenu>
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <DropdownMenuTrigger asChild>
                       <button
                         type="button"
-                        className={sidebarRowActionButtonClassName}
+                        className={cn(
+                          sidebarRowActionButtonClassName,
+                          drawer && sidebarDrawerRowActionButtonClassName,
+                        )}
                         aria-label={t("sidebar.addChildTo", { title })}
                         data-sidebar-add-child
                       >
-                        <IconPlus size={14} />
+                        <IconPlus size={drawer ? 18 : 14} />
                       </button>
                     </DropdownMenuTrigger>
                   </TooltipTrigger>
@@ -1655,6 +1783,7 @@ function SidebarRenameInput({
   onCommit: (title: string) => void;
   onCancel: () => void;
 }) {
+  const drawer = useSidebarDrawer();
   const settledRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -1671,17 +1800,30 @@ function SidebarRenameInput({
   }
   return (
     <div
-      className="flex h-7 min-w-0 items-center gap-1.5 rounded bg-sidebar-accent pe-1"
+      className={cn(
+        "flex h-7 min-w-0 items-center gap-1.5 rounded bg-sidebar-accent pe-1",
+        drawer && "h-12 gap-3 rounded-md pe-2",
+      )}
       style={{ paddingInlineStart: `${indent}px` }}
     >
-      <span className="flex size-7 shrink-0 items-center justify-center">
+      <span
+        className={cn(
+          "flex size-7 shrink-0 items-center justify-center",
+          drawer && "size-5",
+        )}
+      >
         <SidebarRowIcon
           icon={
             <ContentIcon
               value={icon}
-              size={14}
+              size={drawer ? 20 : 14}
               fallback={
-                <IconFileText className="size-3.5 text-muted-foreground" />
+                <IconFileText
+                  className={cn(
+                    "size-3.5 text-muted-foreground",
+                    drawer && "size-5",
+                  )}
+                />
               }
             />
           }
@@ -1692,7 +1834,10 @@ function SidebarRenameInput({
         aria-label={label}
         defaultValue={initialTitle}
         maxLength={500}
-        className="h-6 min-w-0 flex-1 rounded border border-input bg-background px-1.5 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className={cn(
+          "h-6 min-w-0 flex-1 rounded border border-input bg-background px-1.5 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          drawer && "h-9 rounded-md px-2 text-base",
+        )}
         onKeyDown={(event) => {
           if (event.key === "Enter") {
             event.preventDefault();
@@ -1733,11 +1878,16 @@ export function databaseSidebarRootItems(
   });
 }
 
-export function databaseSidebarRowIndent(depth: number, _hasChildren: boolean) {
-  return depth * 18;
+export function databaseSidebarRowIndent(
+  depth: number,
+  _hasChildren: boolean,
+  drawer = false,
+) {
+  return depth * (drawer ? 20 : 18);
 }
 
-function SidebarDepthGuides({ depth }: { depth: number }) {
+export function SidebarDepthGuides({ depth }: { depth: number }) {
+  const drawer = useSidebarDrawer();
   if (depth <= 0) return null;
   return (
     <>
@@ -1748,7 +1898,7 @@ function SidebarDepthGuides({ depth }: { depth: number }) {
           data-sidebar-depth-guide
           className="pointer-events-none absolute -top-px -bottom-px w-px bg-border"
           style={{
-            insetInlineStart: `${databaseSidebarRowIndent(level, false) + 14}px`,
+            insetInlineStart: `${databaseSidebarRowIndent(level, false, drawer) + (drawer ? 22 : 14)}px`,
           }}
         />
       ))}

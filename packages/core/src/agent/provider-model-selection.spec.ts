@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { __resetBuilderGatewayModelsCache } from "./builder-gateway-models.js";
 import { BUILDER_MODEL_CONFIG } from "./model-config.js";
 
 const orgStore = new Map<string, Record<string, unknown>>();
@@ -162,22 +163,16 @@ describe("normalizeSelectedModels", () => {
   it("trims and de-duplicates in order", () => {
     expect(
       normalizeSelectedModels("openai", [" gpt-6-sol", "gpt-5.6-luna", ""]),
-    ).toEqual(["gpt-6.1-sol", "gpt-6-luna"]);
+    ).toEqual(["gpt-6.2-sol", "gpt-6-luna"]);
     expect(
       normalizeSelectedModels("openai", ["gpt-6-sol", "gpt-6-sol"]),
-    ).toEqual(["gpt-6.1-sol"]);
+    ).toEqual(["gpt-6.2-sol"]);
   });
 
   it("accepts ids outside the catalog for key providers", () => {
     expect(
       normalizeSelectedModels("ollama", ["qwen3.8-code-131k:latest"]),
     ).toEqual(["qwen3.8-code-131k:latest"]);
-  });
-
-  it("refuses Builder.io ids outside its catalog", () => {
-    expect(() => normalizeSelectedModels("builder", ["gpt-9000"])).toThrow(
-      ProviderModelSelectionError,
-    );
   });
 
   it("upgrades retired Builder IDs to the current public catalog", () => {
@@ -191,8 +186,8 @@ describe("normalizeSelectedModels", () => {
     ).toEqual([
       "claude-haiku-5-5",
       "claude-sonnet-5-5",
-      "gpt-6-1-sol",
-      "gemini-3-8-flash",
+      "gpt-6-2-sol",
+      "gemini-4-hydrogen",
     ]);
   });
 
@@ -231,6 +226,75 @@ describe("selection scopes", () => {
     );
 
     expect(row.models).toEqual(["claude-haiku-5-5", "gpt-6-luna"]);
+  });
+
+  it("keeps a saved Builder id it can't check while the gateway's list can't be read", async () => {
+    orgStore.set(`${ORG}::agent-provider-models:builder`, {
+      models: ["gpt-6-luna", "gemini-5-nova"],
+    });
+
+    const row = await readProviderModelSelection(
+      { userEmail: OWNER, orgId: ORG },
+      "builder",
+      "org",
+    );
+
+    expect(row.models).toEqual(["gpt-6-luna", "gemini-5-nova"]);
+  });
+
+  it("refuses to save a Builder id the gateway doesn't serve with 400", async () => {
+    __resetBuilderGatewayModelsCache();
+    vi.stubEnv("BUILDER_GATEWAY_BASE_URL", "https://gateway.example.test/v1");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({
+              models: [
+                { publicId: "gpt-6-luna" },
+                { publicId: "gemini-5-nova" },
+              ],
+            }),
+            { headers: { "content-type": "application/json" } },
+          ),
+      ),
+    );
+    try {
+      await expect(
+        writeProviderModelSelection(
+          { userEmail: OWNER, orgId: ORG },
+          "builder",
+          "org",
+          ["gemini-5-nova", "gpt-9000"],
+        ),
+      ).rejects.toMatchObject({
+        statusCode: 400,
+        message:
+          "Builder.io doesn't offer gpt-9000. Choose one of: gpt-6-luna, gemini-5-nova.",
+      });
+      expect(orgStore.has(`${ORG}::agent-provider-models:builder`)).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+      vi.unstubAllEnvs();
+      __resetBuilderGatewayModelsCache();
+    }
+  });
+
+  it("refuses to save a Builder id it can't check with 503, not 400", async () => {
+    await expect(
+      writeProviderModelSelection(
+        { userEmail: OWNER, orgId: ORG },
+        "builder",
+        "org",
+        ["gemini-5-nova"],
+      ),
+    ).rejects.toMatchObject({
+      statusCode: 503,
+      message:
+        "Builder.io's model list can't be read right now, so gemini-5-nova can't be checked. Try again in a minute.",
+    });
+    expect(orgStore.has(`${ORG}::agent-provider-models:builder`)).toBe(false);
   });
 
   it("upgrades saved model selections when newer provider models are available", async () => {
@@ -453,7 +517,7 @@ describe("selection scopes", () => {
       "openai",
       "org",
     );
-    expect(row.models).toEqual(["gpt-6.1-sol"]);
+    expect(row.models).toEqual(["gpt-6.2-sol"]);
     expect(row.updatedBy).toBe(OWNER);
   });
 
@@ -493,7 +557,7 @@ describe("selection scopes", () => {
       "openai",
       "user",
     );
-    expect(org.models).toEqual(["gpt-6.1-sol", "gpt-6-luna"]);
+    expect(org.models).toEqual(["gpt-6.2-sol", "gpt-6-luna"]);
     expect(ownerPersonal.models).toBeNull();
   });
 
@@ -546,7 +610,7 @@ describe("resolveEffectiveProviderModelSelection", () => {
       state: "selected",
       provider: "openai",
       scope: "org",
-      models: ["gpt-6.1-sol"],
+      models: ["gpt-6.2-sol"],
     });
   });
 
@@ -621,7 +685,7 @@ describe("resolveEffectiveProviderModelSelection", () => {
     ).toMatchObject({
       state: "selected",
       scope: "org",
-      models: ["gpt-6.1-sol"],
+      models: ["gpt-6.2-sol"],
     });
   });
 });
@@ -661,7 +725,7 @@ describe("resolveUncheckedDefaultModelReplacement", () => {
         name: "ai-sdk:openai",
         defaultModel: "gpt-5.6-luna",
       }),
-    ).toBe("gpt-6.1-sol");
+    ).toBe("gpt-6.2-sol");
   });
 
   it("does not upgrade a checked default against the public catalog for a custom endpoint", async () => {

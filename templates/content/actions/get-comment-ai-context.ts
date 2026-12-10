@@ -20,6 +20,7 @@ export default defineAction({
   description:
     "Read the text the comment is on (the Page body, or the Blocks field tab named in `field`) and the exact submitted comment conversation before acting. This starts or resumes a bounded reasoning attempt. If a prior action reports refreshRequired, call this again and reason from this new attempt before publishing.",
   schema: z.object({}),
+  mcpTool: false,
   run: async (_args, ctx) => {
     const request = await requireCommentAiRequest();
     const receipt = serializeCommentAiRequest(request);
@@ -60,7 +61,6 @@ export default defineAction({
           ? null
           : { fieldId: source.text.fieldId, fieldName: source.text.fieldName },
       title: source.document.title,
-      content: source.text.content,
       baseRevision: attempt.sourceRevision,
       quotedText: source.root.quotedText,
       // A thread on a Property value names it, with the value it had then
@@ -104,6 +104,7 @@ export default defineAction({
         })),
       retainedOperation:
         attempt.payloadJson === null ? null : JSON.parse(attempt.payloadJson),
+      content: source.text.content,
     };
   },
   changeResource: commentAiChangeResource,

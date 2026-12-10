@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Text } from "../../../src/ui/base-ui/text.js";
 import { propControls } from "../prop-controls.js";
+import guide from "./text.docs.md?raw";
 
 const controls = propControls(textComponentProps);
 
@@ -13,7 +14,7 @@ const LONG_SAMPLE =
 const meta = {
   title: "Typography/Text",
   component: Text,
-  parameters: { layout: "padded" },
+  parameters: { layout: "padded", docs: { description: { component: guide } } },
   args: { ...controls.args, children: SAMPLE },
   argTypes: controls.argTypes,
 } satisfies Meta<typeof Text>;
@@ -31,7 +32,7 @@ export const TextStyles: Story = {
     <div className="flex flex-col gap-3">
       {textComponentProps.textStyle.values.map((textStyle) => (
         <Text key={textStyle} as="div" textStyle={textStyle} truncate>
-          {textStyle}: {SAMPLE}
+          {textStyle}: Ship the draft
         </Text>
       ))}
     </div>
@@ -128,7 +129,7 @@ export const Trim: Story = {
 /** Alignment within its block. */
 export const Align: Story = {
   render: () => (
-    <div className="flex w-80 flex-col gap-2">
+    <div className="flex w-80 flex-col gap-2 border-x border-line px-3">
       {textComponentProps.align.values.map((align) => (
         <Text key={align} as="p" size="2" align={align}>
           {align}

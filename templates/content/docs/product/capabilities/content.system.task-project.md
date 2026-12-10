@@ -21,7 +21,7 @@ proof_requirements:
   ]
 evidence: []
 superseded_by: null
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Blessed Task and Project Template
@@ -62,8 +62,7 @@ then shared Actions apply defaults, Rules, history, and access without creating 
 
 ## Current evidence
 
-Existing Template and Collection machinery are donor substrate, but the complete Task/Project
-workflow is not yet proven. This Capability remains `approved_shape`.
+No project Template ships with Content. Teams can build one by hand from Collections, status, person, and relation Properties, Board, Calendar, and Timeline Views, and Comments, but no installable, editable starting system or its end-to-end workflow is proven. This Capability remains `approved_shape`.
 
 ## Proof plan
 

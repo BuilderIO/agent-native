@@ -99,11 +99,7 @@ Cada aplicación Agent-Native expone una URL MCP canónica:
 https://<your-app>.agent-native.com/mcp
 ```
 
-En la aplicación, abra **Settings → Connections → Integrations** y busque el nombre del host
-que ya conoce: Claude, Claude Cowork, Claude Code, Anthropic, ChatGPT, OpenAI,
-Codex, Grok o xAI. El único resultado de host externo abre **Settings → MCP server**
-con la guía más adecuada seleccionada. Copie la **MCP server URL** y péguela en
-el host de IA. La URL es la URL base de la aplicación desplegada más `/mcp`.
+En la aplicación, abre **Settings → MCP server** y selecciona tu cliente. Copia la **MCP server URL** y pégala en el cliente. La URL es la dirección base de la aplicación seguida de `/mcp`.
 
 Para trabajos en espacios de trabajo o entre aplicaciones, utilice Dispatch:
 
@@ -151,14 +147,13 @@ de conexión completa. Use **Settings → MCP server** como punto de partida o a
 
 ### Claude y ChatGPT OAuth {#oauth}
 
-Claude / Claude Desktop: **Añadir a Claude** abre **Customize → Connectors** con
-el cuadro de diálogo **Add custom connector** ya rellenado con el nombre de la
-aplicación y la URL de MCP. Seleccione **Add**, inicie sesión con su cuenta de
-Agent-Native, apruebe los ámbitos de MCP y active el conector en un chat. Claude
-Code usa la misma URL: ejecute
-`claude mcp add --transport http --scope user <server-name> <mcp-url>` para que
-el servidor esté disponible en todos los proyectos y, después, ejecute `/mcp` y
-elija **Authenticate**.
+Claude y Claude Desktop: **Añadir a Claude** abre **Customize → Connectors**. Si el formulario está vacío, añade un conector personalizado con el nombre de la aplicación y la URL MCP. Inicia sesión en Agent-Native, autoriza el acceso y habilita el conector en un chat.
+
+Claude Code: ejecuta el comando de abajo y después `claude mcp get <server-name>` en la misma terminal para comprobar el registro. Abre una sesión nueva, ejecuta `/mcp` y elige **Authenticate**.
+
+```bash
+claude mcp add --transport http --scope user <server-name> <mcp-url>
+```
 
 ChatGPT: las aplicaciones MCP personalizadas requieren un espacio de trabajo web
 de ChatGPT compatible. Si tiene acceso, abra **Settings → Apps → Advanced
@@ -308,7 +303,7 @@ La conexión es **por usuario, de ámbito y revocable**. En la ruta OAuth, el ho
 
 La actualización del vínculo de propietario de OAuth requiere que cada conexión OAuth existente [se vuelva a conectar una vez](/docs/external-agents#reconnect). Los tokens de acceso OAuth antiguos se rechazan tras el despliegue. Los tokens de actualización antiguos sin vínculo de propietario devuelven `invalid_grant`, y los códigos de autorización antiguos pendientes deben reiniciar el consentimiento. Los tokens de acceso recién emitidos utilizan la duración configurada y las comprobaciones de pertenencia en cada solicitud. Esta transición no modifica las credenciales antiguas de `mcp-connect` en formato A2A ni los tokens A2A entre aplicaciones. Las conexiones que utilizan tokens antiguos de Connect en formato OAuth también deben volver a conectarse.
 
-Una vez conectado, la autenticación debe persistir a largo plazo: los tokens de acceso duran 30 días de forma predeterminada (anular con `MCP_OAUTH_ACCESS_TOKEN_TTL` en el servidor, por ejemplo, `7d` o `12h`) y las concesiones de actualización no tienen una fecha de caducidad fija, por lo que los 401 aleatorios deberían ser raros. Cuando esto suceda, utilice el comando ligero de reconexión en lugar de reinstalar:
+Una vez conectado, la autenticación debe persistir a largo plazo: los tokens de acceso duran 365 días de forma predeterminada (anular con `MCP_OAUTH_ACCESS_TOKEN_TTL` en el servidor, por ejemplo, `7d` o `12h`) y las concesiones de actualización no tienen una fecha de caducidad fija, por lo que los 401 aleatorios deberían ser raros. Cuando esto suceda, utilice el comando ligero de reconexión en lugar de reinstalar:
 
 ```bash
 npx -y @agent-native/core@latest reconnect https://plan.agent-native.com --client codex

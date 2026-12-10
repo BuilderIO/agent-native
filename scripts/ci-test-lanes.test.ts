@@ -4,22 +4,63 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
 import {
   assertFullCoverage,
+  assertVisualTestPackages,
+  catalogContractAppsForChangedPaths,
   catalogContractCoreSpecs,
   cliEntryCoreSpecs,
   isShardableTestScript,
+  laneNeedsBrowser,
+  packTests,
   partitionTargetedWeighted,
   partitionWeighted,
   readChangedPaths,
   requiresFullCoreFastTests,
   splitLargePackages,
   toolSearchBenchmarkCoreSpecs,
+  weighTests,
 } from "./ci-test-lanes.ts";
+import {
+  collectTimings,
+  mergeTimingFiles,
+  loadTimings,
+  WALL_RATIO_PREFIX,
+} from "./ci-test-timings.ts";
 
 const pkgs = (...entries: Array<[string, number]>) =>
   entries.map(([name, files]) => ({ name, files }));
+
+test("visual filters require all component suites and preserve Toolkit sharding", () => {
+  const packages = pkgs(
+    ["@agent-native/design-system", 20],
+    ["@agent-native/design-system-react", 1],
+    ["@agent-native/toolkit", 880],
+  );
+  const filters = packages.map(({ name }) => name);
+  assertVisualTestPackages(filters, packages);
+  assert.throws(
+    () => assertVisualTestPackages(filters, packages.slice(1)),
+    /Missing shared visual test package/,
+  );
+  assertVisualTestPackages(["...{packages/toolkit}"], []);
+  const minimums = new Map([["@agent-native/toolkit", 2]]);
+  const lanes = partitionTargetedWeighted(
+    packages.map((pkg) => ({
+      ...pkg,
+      shardable: pkg.name === "@agent-native/toolkit",
+    })),
+    3,
+    0,
+    "changed",
+    [],
+    minimums,
+  );
+  assertFullCoverage(lanes, packages, false, minimums);
+  assert.equal(lanes.length, 3);
+});
 
 test("gives a package a core shard would push past a fair share its own lane", () => {
   const rest = pkgs(["design", 850], ["a", 400], ["b", 300], ["c", 200]);
@@ -148,22 +189,24 @@ test("runs the catalog contract specs for any workspace source change", (t) => {
     "export const args = process.argv.slice(2);",
   );
   const specs = [
+    "src/action-conformance-inventory.spec.ts",
     "src/mcp/advertised-tool-annotations.spec.ts",
     "src/mcp/agent-mcp-parity.spec.ts",
+    "src/mcp/mcp-read-app-views.spec.ts",
     "src/mcp/instructions-name-advertised-tools.spec.ts",
     "src/mcp/hidden-inline-apps.spec.ts",
   ];
+  const specsWithoutHiddenInline = specs.filter(
+    (spec) => spec !== "src/mcp/hidden-inline-apps.spec.ts",
+  );
   for (const changed of [
     "templates/mail/actions/send-email.ts",
     "templates/mail/actions/e2e/inspect-catalog.ts",
     "templates/mail/e2e/helper.ts",
     "templates/mail/e2e/unreadable.ts",
-    "templates/forms/server/plugins/agent-chat.ts",
     "templates/content/server/lib/chatgpt-directory-tools.ts",
     "templates/slides/shared/api.ts",
     "templates/design/app/lib/design-tokens.ts",
-    "templates/newapp/actions/create-thing.ts",
-    "templates/newapp/scripts/run-task.ts",
     "templates/mail/agent-native.json",
     "templates/mail/package.json",
     "packages/core/src/server/agent-chat-plugin.ts",
@@ -179,6 +222,44 @@ test("runs the catalog contract specs for any workspace source change", (t) => {
   ]) {
     assert.deepEqual(catalogContractCoreSpecs([changed], root), specs, changed);
   }
+  for (const changed of [
+    "templates/forms/server/plugins/agent-chat.ts",
+    "templates/newapp/actions/create-thing.ts",
+    "templates/newapp/scripts/run-task.ts",
+  ]) {
+    assert.deepEqual(
+      catalogContractCoreSpecs([changed], root),
+      specsWithoutHiddenInline,
+      changed,
+    );
+  }
+  assert.equal(
+    catalogContractAppsForChangedPaths(
+      ["templates/forms/server/plugins/agent-chat.ts"],
+      root,
+    ),
+    "forms",
+  );
+  assert.equal(
+    catalogContractAppsForChangedPaths(
+      [
+        "templates/mail/actions/send-email.ts",
+        "templates/forms/actions/save-form.ts",
+      ],
+      root,
+    ),
+    "forms,mail",
+  );
+  assert.equal(
+    catalogContractAppsForChangedPaths(
+      [
+        "templates/mail/actions/send-email.ts",
+        "packages/core/src/mcp/server.ts",
+      ],
+      root,
+    ),
+    "",
+  );
   for (const unrelated of [
     "templates/mail/actions/send-email.test.ts",
     ...runners,
@@ -267,10 +348,154 @@ test("shards a Vitest package heavier than a fair lane share", () => {
     .filter((shard) => shard.name === "design")
     .map((shard) => shard.shard)
     .sort();
-  assert.deepEqual(designShards, ["1/3", "2/3", "3/3"]);
+  assert.deepEqual(designShards, ["1/6", "2/6", "3/6", "4/6", "5/6", "6/6"]);
   assert.ok(lanes.every((lane) => !lane.packages.includes("design")));
   assert.ok(Math.max(...lanes.map((lane) => lane.files)) <= 450);
   assertFullCoverage(lanes, rest, true);
+});
+
+test("a configured shard minimum splits Toolkit across separate lanes without changing other work", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "ci-package-shards-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  for (const [dir, name, files, script] of [
+    ["toolkit", "@agent-native/toolkit", 60, "vitest --run"],
+    ["other", "other", 320, "vitest --run"],
+    ["tiny", "tiny", 1, "vitest --run"],
+    ["custom", "custom", 1, "node --test"],
+  ] as const) {
+    const workspace = join(root, "packages", dir);
+    mkdirSync(workspace, { recursive: true });
+    writeFileSync(
+      join(workspace, "package.json"),
+      JSON.stringify({ name, scripts: { test: script } }),
+    );
+    for (let index = 0; index < files; index++) {
+      writeFileSync(join(workspace, `fixture-${index}.spec.ts`), "");
+    }
+  }
+
+  const toolkit = "@agent-native/toolkit";
+  const planner = fileURLToPath(new URL("./ci-test-lanes.ts", import.meta.url));
+  const env: NodeJS.ProcessEnv = { ...process.env, LANES: "2" };
+  delete env.GITHUB_OUTPUT;
+  delete env.GITHUB_STEP_SUMMARY;
+  delete env.CI_WORKSPACE_FILTERS;
+  delete env.CI_MIN_PACKAGE_SHARDS;
+  const run = (minimums?: string) =>
+    spawnSync(process.execPath, ["--experimental-strip-types", planner], {
+      cwd: root,
+      encoding: "utf8",
+      env:
+        minimums === undefined
+          ? env
+          : { ...env, CI_MIN_PACKAGE_SHARDS: minimums },
+    });
+  const matrix = (result: ReturnType<typeof run>) => {
+    assert.equal(result.status, 0, result.stderr);
+    const output = result.stdout
+      .split("\n")
+      .find((line) => line.startsWith("matrix="));
+    assert.ok(output);
+    return (
+      JSON.parse(output.slice("matrix=".length)) as {
+        include: ReturnType<typeof partitionWeighted>;
+      }
+    ).include;
+  };
+  const baseline = matrix(run());
+  assert.equal(
+    baseline.filter((lane) => lane.packages.includes(toolkit)).length,
+    1,
+  );
+
+  const sharded = matrix(run(JSON.stringify({ [toolkit]: 2 })));
+  assert.equal(sharded.length, baseline.length);
+  assert.ok(sharded.every((lane) => !lane.packages.includes(toolkit)));
+  const toolkitShards = sharded.map((lane) =>
+    lane.packageShards
+      .filter((shard) => shard.name === toolkit)
+      .map((shard) => shard.shard),
+  );
+  assert.deepEqual(toolkitShards.sort(), [["1/2"], ["2/2"]]);
+  const otherWork = (lanes: ReturnType<typeof partitionWeighted>) =>
+    lanes
+      .flatMap((lane) => [
+        ...lane.packages.filter((name) => name !== toolkit),
+        ...lane.packageShards
+          .filter(({ name }) => name !== toolkit)
+          .map(({ name, shard }) => `${name}:${shard}`),
+      ])
+      .sort();
+  assert.deepEqual(otherWork(sharded), otherWork(baseline));
+  assert.deepEqual(matrix(run("{}")), baseline);
+
+  for (const [input, error] of [
+    ["{", /CI_MIN_PACKAGE_SHARDS.*JSON/],
+    ["[]", /CI_MIN_PACKAGE_SHARDS.*object/],
+    [JSON.stringify({ [toolkit]: "2" }), /CI_MIN_PACKAGE_SHARDS.*integer/],
+    [JSON.stringify({ [toolkit]: 3 }), /CI_MIN_PACKAGE_SHARDS.*integer/],
+    ['{"unknown":2}', /CI_MIN_PACKAGE_SHARDS.*unknown/],
+    ['{"custom":2}', /CI_MIN_PACKAGE_SHARDS.*custom.*shardable/],
+    ['{"tiny":2}', /CI_MIN_PACKAGE_SHARDS.*tiny.*2/],
+  ] as const) {
+    const result = run(input);
+    assert.equal(result.status, 1, result.stderr);
+    assert.match(result.stderr, error);
+    assert.equal(result.stdout, "");
+  }
+});
+
+void test("keeps required Toolkit shards on distinct lanes in each planning mode", () => {
+  const toolkit = {
+    name: "@agent-native/toolkit",
+    files: 200,
+    shardable: true,
+  };
+  const minimums = new Map([[toolkit.name, 2]]);
+  const weighted = [...pkgs(["big-a", 1000]), toolkit];
+  const solo = [...weighted, ...pkgs(["big-b", 1000])];
+  for (const { label, lanes, work, coreFiles } of [
+    {
+      label: "no Core",
+      lanes: partitionWeighted(weighted, 2, null, minimums),
+      work: weighted,
+      coreFiles: 0,
+    },
+    {
+      label: "solo search",
+      lanes: partitionWeighted(solo, 3, 10, minimums),
+      work: solo,
+      coreFiles: 10,
+    },
+    {
+      label: "targeted Core",
+      lanes: partitionTargetedWeighted(
+        weighted,
+        2,
+        1,
+        "changed",
+        ["a.spec.ts"],
+        minimums,
+      ),
+      work: weighted,
+      coreFiles: 1,
+    },
+  ]) {
+    assertFullCoverage(lanes, work, coreFiles, minimums);
+    const toolkitShards = lanes
+      .map((lane) =>
+        lane.packageShards
+          .filter(({ name }) => name === toolkit.name)
+          .map(({ shard }) => shard),
+      )
+      .filter((shards) => shards.length > 0);
+    assert.deepEqual(toolkitShards.sort(), [["1/2"], ["2/2"]], label);
+    assert.equal(
+      lanes.reduce((count, lane) => count + lane.files, 0),
+      work.reduce((count, pkg) => count + pkg.files, coreFiles),
+      label,
+    );
+  }
 });
 
 test("shards a Vitest script behind a pnpm prefix such as Design's bridge codegen", () => {
@@ -295,8 +520,8 @@ test("keeps packages whole when they are unshardable or too small to split", () 
     { name: "custom", files: 900 },
   ]);
   assert.deepEqual(
-    splitLargePackages([{ name: "small", files: 150, shardable: true }], 8, 0),
-    [{ name: "small", files: 150 }],
+    splitLargePackages([{ name: "small", files: 1, shardable: true }], 8, 0),
+    [{ name: "small", files: 1 }],
   );
 });
 
@@ -342,6 +567,21 @@ test("refuses lanes that skip, repeat, or also run a sharded package whole", () 
         expected,
       ),
     /design test shards are missing or duplicated/,
+  );
+  assert.throws(
+    () =>
+      assertFullCoverage(
+        [
+          lane([
+            { name: "design", shard: "1/2" },
+            { name: "design", shard: "2/2" },
+          ]),
+        ],
+        expected,
+        undefined,
+        new Map([["design", 2]]),
+      ),
+    /design must run on at least 2 distinct lanes/,
   );
   assertFullCoverage(
     [
@@ -410,4 +650,159 @@ test("reads changed paths in a blobless clone without fetching blobs", () => {
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("packs core by measured seconds so heavy files land on different lanes", () => {
+  const heavy = (file: string) => ({ file, weight: 100 });
+  const light = (file: string) => ({ file, weight: 1 });
+  const tests = [heavy("a"), heavy("b"), ...["c", "d", "e", "f"].map(light)];
+  const bins = packTests(tests, 2);
+  assert.deepEqual(
+    bins.map((bin) => bin.filter((t) => t.weight === 100).length),
+    [1, 1],
+  );
+
+  const lanes = partitionWeighted([], 2, 6, undefined, tests);
+  assert.deepEqual(lanes.map((lane) => lane.files).sort(), [102, 102]);
+  assert.deepEqual(lanes.flatMap((lane) => lane.coreFiles ?? []).sort(), [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+  ]);
+});
+
+test("falls back to file count, and to the median for untimed files", (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  assert.equal(loadTimings(join(tmpdir(), "no-such-timings.json")), null);
+  assert.equal(warn.mock.callCount(), 1);
+
+  assert.deepEqual(
+    weighTests("pkg", ["a.test.ts", "b.test.ts"], null).map((x) => x.weight),
+    [1, 1],
+  );
+  const timings = new Map([
+    ["pkg/a.test.ts", 30],
+    ["pkg/b.test.ts", 10],
+    ["pkg/c.test.ts", 20],
+  ]);
+  assert.deepEqual(
+    weighTests("pkg", ["a.test.ts", "new.test.ts"], timings).map(
+      (x) => x.weight,
+    ),
+    [30, 20],
+  );
+});
+
+test("a file named inside another's name rides with it, and zero-second files keep a weight", () => {
+  const timings = new Map([
+    ["packages/core/x.spec.ts", 5],
+    ["packages/core/x.spec.tsx", 3],
+    ["packages/core/zero.spec.ts", 0],
+  ]);
+  const tests = weighTests(
+    "packages/core",
+    ["x.spec.ts", "x.spec.tsx", "zero.spec.ts"],
+    timings,
+  );
+  assert.deepEqual(tests.map((x) => x.file).sort(), [
+    "x.spec.ts",
+    "zero.spec.ts",
+  ]);
+  assert.equal(tests.find((x) => x.file === "x.spec.ts")?.weight, 8);
+  assert.ok(tests.every((x) => x.weight > 0));
+});
+
+test("a src-level file also claims same-named files in subfolders", () => {
+  const tests = weighTests(
+    "packages/core",
+    ["src/index.spec.ts", "src/a/index.spec.ts", "src/other.spec.ts"],
+    new Map([
+      ["packages/core/src/index.spec.ts", 2],
+      ["packages/core/src/a/index.spec.ts", 3],
+      ["packages/core/src/other.spec.ts", 1],
+    ]),
+  );
+  assert.deepEqual(tests.map((x) => x.file).sort(), [
+    "src/index.spec.ts",
+    "src/other.spec.ts",
+  ]);
+  assert.equal(tests.find((x) => x.file === "src/index.spec.ts")?.weight, 5);
+});
+
+test("a shardable package with timed files gets explicit per-shard file lists", () => {
+  const tests = ["a", "b", "c", "d", "e", "f"].map((name, i) => ({
+    file: `src/${name}.test.ts`,
+    weight: 60 - i * 10,
+  }));
+  const pkg = {
+    name: "design",
+    dir: "templates/design",
+    files: 210,
+    shardable: true,
+    tests,
+  };
+  const items = splitLargePackages([pkg], 3, 0).filter((i) => i.shard);
+  const listed = items.flatMap((item) => item.tests ?? []).sort();
+  assert.deepEqual(
+    listed,
+    tests.map((t) => `templates/design/${t.file}`).sort(),
+  );
+  assert.equal(
+    items.reduce((sum, item) => sum + item.files, 0),
+    210,
+  );
+});
+
+test("records each package's wall/sum ratio next to its file timings", () => {
+  const root = mkdtempSync(join(tmpdir(), "timings-"));
+  try {
+    mkdirSync(join(root, "pkg"));
+    const at = (name: string) => ({
+      name: join(root, "pkg", name),
+      startTime: 0,
+      endTime: 10_000,
+    });
+    writeFileSync(
+      join(root, "pkg", "vitest-timings.json"),
+      JSON.stringify({ testResults: [at("a.test.ts"), at("b.test.ts")] }),
+    );
+    const first = join(root, "lane-1.json");
+    const second = join(root, "lane-2.json");
+    const collected = collectTimings(root);
+    assert.equal(collected["pkg/a.test.ts"], 10);
+    writeFileSync(first, JSON.stringify({ "wall:pkg": 10, "sum:pkg": 20 }));
+    writeFileSync(second, JSON.stringify({ "wall:pkg": 30, "sum:pkg": 20 }));
+    assert.equal(
+      mergeTimingFiles([first, second]).get(`${WALL_RATIO_PREFIX}pkg`),
+      1,
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("a zero or missing wall ratio falls back to the median of the others", () => {
+  const timings = new Map([
+    ["pkg/a.test.ts", 10],
+    [`${WALL_RATIO_PREFIX}pkg`, 0],
+    [`${WALL_RATIO_PREFIX}one`, 0.4],
+    [`${WALL_RATIO_PREFIX}two`, 0.6],
+    [`${WALL_RATIO_PREFIX}three`, 0.8],
+  ]);
+  assert.equal(weighTests("pkg", ["a.test.ts"], timings)[0]?.weight, 6);
+});
+
+test("browser flag follows real browser launches, not type-only imports", () => {
+  const dirs = new Map([["@agent-native/core", "packages/core"]]);
+  const lane = (coreFiles: string[]) => ({
+    lane: "lane-x",
+    packages: [],
+    packageShards: [],
+    coreFiles,
+  });
+  assert.equal(laneNeedsBrowser(lane(["src/cli/recap.spec.ts"]), dirs), true);
+  assert.equal(laneNeedsBrowser(lane(["src/cli/add.spec.ts"]), dirs), false);
 });

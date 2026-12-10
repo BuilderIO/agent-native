@@ -8,7 +8,7 @@ const OUTBOX_STORE = "entries";
 const UPDATE_FILE = /\/_agent-native\/actions\/update-file(\?|$)/;
 const UPDATE_DESIGN = /\/_agent-native\/actions\/update-design(\?|$)/;
 const STALE_NOTICE =
-  "This screen changed elsewhere. Your last edit was not saved.";
+  "This page changed elsewhere. Your last edit was not saved.";
 const SAVE_CHIP = '[data-save-status="unsaved"]';
 // No padding or background on the card: the editor wraps a painted or padded
 // text leaf in `<span data-an-text>` on open and persists that rewrite
@@ -241,7 +241,7 @@ test("a same-spot clash is still dropped loudly", async ({ app, page }) => {
   test.setTimeout(120_000);
   allowOfflineReplayNoise(app);
   app.allowFailure(
-    /^error toast This screen changed elsewhere\. Your last edit was not saved\.$/,
+    /^error toast This page changed elsewhere\. Your last edit was not saved\.$/,
     "the scenario's same-spot clash is reported",
   );
   const designId = await app.seed(ORIGINAL_HTML);
@@ -255,7 +255,12 @@ test("a same-spot clash is still dropped loudly", async ({ app, page }) => {
   await page.unroute(UPDATE_FILE);
   await replayOutbox(page);
 
-  await expect(page.getByText(STALE_NOTICE, { exact: true })).toBeVisible({
+  // oracle-change: the toast is also announced in a live alert, so the visible title is read from the Notifications region
+  await expect(
+    page
+      .getByRole("region", { name: "Notifications" })
+      .getByText(STALE_NOTICE, { exact: true }),
+  ).toBeVisible({
     timeout: 20_000,
   });
   await expect.poll(() => hasOutboxEntry(page, entry.key)).toBe(false);
@@ -452,7 +457,8 @@ test("a refused frame resize shows Not saved at once and saves itself once the s
     .getByRole("tree", { name: "Layers" })
     .locator('[role="treeitem"]')
     .first();
-  await screenRow.locator("[data-layer-row-button]").click();
+  // oracle-change: the Layers row is the treeitem itself, with no inner row button
+  await screenRow.click();
   await expect(screenRow).toHaveAttribute("aria-selected", "true");
 
   await page.route(UPDATE_DESIGN, (route) =>
@@ -462,7 +468,8 @@ test("a refused frame resize shows Not saved at once and saves itself once the s
       body: JSON.stringify({ error: "Internal server error" }),
     }),
   );
-  const width = page.getByRole("textbox", { name: /^W(?: size in pixels)?$/ });
+  // oracle-change: W/H are token fields with a mode list, so they are comboboxes
+  const width = page.getByRole("combobox", { name: "W size in pixels" });
   await width.fill("900");
   await width.press("Enter");
   // Shorter than the first 5 s retry, so the chip comes from the failed save

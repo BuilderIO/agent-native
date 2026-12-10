@@ -1,10 +1,6 @@
 import { configureTracking } from "@agent-native/core/client/analytics";
 import { appPath, appApiPath } from "@agent-native/core/client/api-path";
-import {
-  createAgentNativeQueryClient,
-  useDbSync,
-  useSession,
-} from "@agent-native/core/client/hooks";
+import { createAgentNativeQueryClient } from "@agent-native/core/client/create-query-client";
 import { getEmbedAuthToken } from "@agent-native/core/client/host";
 import {
   DEFAULT_LOCALE,
@@ -18,7 +14,9 @@ import {
   isDynamicImportFailureMessage,
   recoverFromStaleChunkError,
 } from "@agent-native/core/client/route-chunk-recovery";
-import { getThemeInitScript } from "@agent-native/core/client/ui";
+import { getThemeInitScript } from "@agent-native/core/client/theme";
+import { useDbSync } from "@agent-native/core/client/use-db-sync";
+import { useSession } from "@agent-native/core/client/use-session";
 import { ErrorReportActions } from "@agent-native/toolkit/app/feedback";
 import { AppProviders } from "@agent-native/toolkit/app/providers";
 import { AppShellSkeleton } from "@agent-native/toolkit/app/shared";
@@ -574,7 +572,7 @@ function AppContent() {
     setCacheOwner(owner);
   }, [owner]);
 
-  if (owner !== cacheOwner) return null;
+  if (status === "loading" || owner !== cacheOwner) return null;
 
   return (
     <>

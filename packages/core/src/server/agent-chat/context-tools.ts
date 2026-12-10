@@ -525,15 +525,23 @@ function parseAskQuestion(args: any) {
 
   let parsedOptions: unknown;
   try {
-    parsedOptions = JSON.parse(String(args?.options ?? "[]"));
+    parsedOptions = Array.isArray(args?.options)
+      ? args.options
+      : JSON.parse(String(args?.options));
   } catch {
     throw new ActionInputValidationError(
       "'options' must be a JSON array of { label, value?, description?, recommended? }.",
     );
   }
-  if (!Array.isArray(parsedOptions) || parsedOptions.length === 0) {
+  if (!Array.isArray(parsedOptions)) {
     throw new ActionInputValidationError(
-      "'options' must be a non-empty JSON array of { label, value?, description?, recommended? }.",
+      "'options' must be a JSON array of { label, value?, description?, recommended? }.",
+    );
+  }
+
+  if (parsedOptions.length === 0 && (allowMultiple || !allowFreeText)) {
+    throw new ActionInputValidationError(
+      "An empty options array asks for a written answer. Enable free text and disable multiple selection.",
     );
   }
 
@@ -569,7 +577,7 @@ function parseAskQuestion(args: any) {
       return option;
     })
     .filter((opt): opt is AskOption => opt !== null);
-  if (options.length === 0) {
+  if (parsedOptions.length > 0 && options.length === 0) {
     throw new ActionInputValidationError(
       "'options' must contain at least one option with a label.",
     );
@@ -608,15 +616,7 @@ function parseAskQuestions(args: unknown) {
     );
   }
   return {
-    questions: parsed.map((item) => {
-      const fields = (item ?? {}) as Record<string, unknown>;
-      return parseAskQuestion({
-        ...fields,
-        options: Array.isArray(fields.options)
-          ? JSON.stringify(fields.options)
-          : fields.options,
-      });
-    }),
+    questions: parsed.map(parseAskQuestion),
   };
 }
 
@@ -625,7 +625,7 @@ function createAskQuestionTool(): ActionEntry {
     endsTurn: true,
     tool: {
       description:
-        "Ask 1-4 multiple-choice clarifying questions in a card above the message box. Use ONLY when blocked on a costly decision you cannot resolve from context (an ambiguous metric, date range or grain; a real fork in approach), never for confirmations, things already specified, or easy work. One question: `question` and `options`; several: `questions`, answered together in one message. Mark the likely option recommended. Ends the turn: other tool calls in the same response will not run.",
+        "Ask 1-4 questions in a card above the message box when the user requests questions or a costly decision is unresolved. Skip confirmations and details already provided. Use `question` and `options` for one question or `questions` for several answered together. For a custom title, name or other written answer, use an empty options array. For choices, mark the likely option recommended. This ends the turn. Other tool calls in the same response will not run.",
       parameters: {
         type: "object",
         properties: {
@@ -647,7 +647,7 @@ function createAskQuestionTool(): ActionEntry {
           options: {
             type: "string",
             description:
-              'A JSON array of 2-4 distinct options (exclusive unless `allowMultiple`), each `{ "label", "value"?, "recommended"? }`. The user sees only the label, on one line, so it says what you would do, specific to this case, in 3-10 words ("Checker fix only", not "Option A"); context every option shares goes in the question. `value` defaults to `label`. Add no "Other" option: `allowFreeText` provides one.',
+              'Use [] for a written answer, without placeholder choices. Otherwise provide a JSON array of 2-4 distinct options (exclusive unless `allowMultiple`), each `{ "label", "value"?, "recommended"? }`. The user sees only the label, on one line, so it says what you would do, specific to this case, in 3-10 words ("Checker fix only", not "Option A"); context every option shares goes in the question. `value` defaults to `label`. Add no "Other" option: `allowFreeText` provides one.',
           },
           allowFreeText: {
             type: "string",
@@ -681,7 +681,7 @@ function createAskQuestionTool(): ActionEntry {
             index,
           ) => ({
             id: `q${index + 1}`,
-            type: "text-options" as const,
+            type: options.length ? "text-options" : "freeform",
             question,
             ...(header ? { header } : {}),
             required: !allowFreeText,

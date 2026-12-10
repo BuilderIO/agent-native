@@ -28,6 +28,10 @@ import {
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import {
+  pagesAboveLeftOut,
+  pagesAboveLeftOutFor,
+} from "../server/lib/agent-leave-out.js";
 import { getDocumentContextPath } from "../server/lib/document-context.js";
 import {
   documentDiscoveryFilter,
@@ -59,6 +63,7 @@ import {
 } from "../shared/og-description.js";
 import {
   evaluatePropertyFormula,
+  isBlockingProperty,
   isBlocksPropertyType,
   isComputedPropertyType,
   isPrimaryBlocksField,
@@ -119,7 +124,7 @@ export const CONTENT_DATABASE_MAX_READ_LIMIT = 5_000;
 export const CONTENT_DATABASE_PAGE_TEXT_READ_LIMIT = 25;
 
 const QUERY_PROJECTION_UNSUPPORTED_PROPERTY_TYPES =
-  new Set<DocumentPropertyType>(["rollup"]);
+  new Set<DocumentPropertyType>(["rollup", "form_response"]);
 
 function boundedTableQueryProjectionPropertyIds(
   query: ContentDatabaseTableQuery,
@@ -216,8 +221,16 @@ export const contentDatabaseCompactRowsSchema =
 function contentDatabaseTableQueryMode(
   query: ContentDatabaseTableQuery | undefined,
   sourceFields: DatabasePropertySchema["sourceFields"],
+  derivedPropertyIds: ReadonlySet<string>,
 ) {
   if (!query) return undefined;
+  if (
+    [...query.filters, ...query.sorts].some((constraint) =>
+      derivedPropertyIds.has(constraint.key),
+    )
+  ) {
+    return "client-required";
+  }
   const secondaryPropertyIds = new Set<string>();
   for (const field of sourceFields) {
     let role: unknown = null;
@@ -277,6 +290,7 @@ type DocumentListRow = Omit<
   | "updatedBy"
   | "creationRequestDigest"
   | "creationCreativeContext"
+  | "fullWidth"
 >;
 
 export const contentDatabaseListDocumentSelection = {
@@ -827,17 +841,21 @@ export async function getContentDatabasePageResponse(
       `Table constraints support up to ${CONTENT_DATABASE_MAX_READ_LIMIT} rows; this database has ${totalVisibleItems}.`,
     );
   }
-  const tableQueryMode = contentDatabaseTableQueryMode(
-    tableQuery,
-    propertySchema.sourceFields,
-  );
-  const serverTableQuery = tableQueryMode === "server" ? tableQuery : undefined;
-
   const databaseProperties = await listPropertiesForDatabase(
     databaseId,
     undefined,
     { propertySchema },
   );
+  const tableQueryMode = contentDatabaseTableQueryMode(
+    tableQuery,
+    propertySchema.sourceFields,
+    new Set(
+      databaseProperties
+        .filter((property) => isBlockingProperty(property.definition))
+        .map((property) => property.definition.id),
+    ),
+  );
+  const serverTableQuery = tableQueryMode === "server" ? tableQuery : undefined;
   const boundedProjectionPropertyIds =
     serverTableQuery && !database.systemRole
       ? boundedTableQueryProjectionPropertyIds(
@@ -1057,7 +1075,7 @@ export async function getContentDatabasePageResponse(
       candidateItems,
       databaseProperties,
       serverTableQuery,
-      { timeZone: getRequestTimezone() },
+      { timeZone: getRequestTimezone(), viewerEmail: getRequestUserEmail() },
     );
     boundedTableQueryTotal = constrainedCandidates.length;
     const pageItemIds = new Set(
@@ -1294,7 +1312,8 @@ export async function getContentDatabasePageResponse(
           .filter(
             (property) =>
               !isBlocksPropertyType(property.definition.type) &&
-              !isComputedPropertyType(property.definition.type),
+              !isComputedPropertyType(property.definition.type) &&
+              !isBlockingProperty(property.definition),
           )
           .map((property) => ({
             propertyId: property.definition.id,
@@ -1310,7 +1329,10 @@ export async function getContentDatabasePageResponse(
           serializedCandidateItems,
           responseProperties,
           serverTableQuery,
-          { timeZone: getRequestTimezone() },
+          {
+            timeZone: getRequestTimezone(),
+            viewerEmail: getRequestUserEmail(),
+          },
         )
       : serializedCandidateItems;
   const serializedItems =
@@ -1497,6 +1519,7 @@ export async function getContentDatabaseResponse(
     accessRole?: ResolvedAccess["role"] | null;
     /** See `getContentDatabasePageResponse`. */
     pageText?: "include" | "omit";
+    onScreen?: boolean;
   } = {},
 ): Promise<ContentDatabaseResponse> {
   const db = getDb();
@@ -1530,7 +1553,7 @@ export async function getContentDatabaseResponse(
         ),
       ),
   ]);
-  const [page, contextPath, contracts] = await Promise.all([
+  const [page, contextPath, contracts, contextPathLeftOut] = await Promise.all([
     getContentDatabasePageResponse(database.id, {
       ...options,
       database,
@@ -1553,6 +1576,8 @@ export async function getContentDatabaseResponse(
               database,
               definitions: propertySchema.definitions,
               sourceManagedPropertyIds: propertySchema.sourceManagedPropertyIds,
+              sourceWritebackPropertyIds:
+                propertySchema.sourceWritebackPropertyIds,
             },
           },
         ).then(async (mutationContract) => ({
@@ -1564,10 +1589,13 @@ export async function getContentDatabaseResponse(
           ),
         }))
       : undefined,
+    options.onScreen
+      ? pagesAboveLeftOut()
+      : pagesAboveLeftOutFor(database.documentId),
   ]);
   return {
     database: serializeDatabase(database, databaseDocument?.description ?? ""),
-    contextPath,
+    contextPath: contextPathLeftOut ? [] : contextPath,
     properties: page.properties,
     items: page.items,
     source: page.source,

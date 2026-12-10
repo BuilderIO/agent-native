@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { getOwnerActiveApiKey } from "../agent/production-agent.js";
 import type { RunChunkControl } from "../agent/run-manager.js";
 import type { CurrentTurnRunEvent } from "../agent/run-store.js";
 import { startIntervalJob } from "../server/interval-job.js";
@@ -3847,11 +3848,72 @@ Handle the event.`,
         automationId: "resource-gated",
         orgId: undefined,
         eventOwner: owner,
+        eventName: "event.gated",
+        payload: { ok: true },
       });
       expect(startRunMock).not.toHaveBeenCalled();
 
       gate.mockResolvedValue(true);
       await fire("event-gated-open");
+      expect(startRunMock).toHaveBeenCalledOnce();
+    } finally {
+      setAutomationEventGate(undefined);
+    }
+  });
+
+  it("lets the app's gate decide from the queued event's name and payload", async () => {
+    const owner = "alice+triggers@agent-native.test";
+    resourceListAllOwnersMock.mockResolvedValue([
+      {
+        id: "resource-gated-payload",
+        owner,
+        path: "jobs/gated-payload.md",
+        content: `---
+schedule: ""
+enabled: true
+triggerType: event
+event: event.gated.payload
+mode: agentic
+createdBy: ${owner}
+---
+
+Handle the event.`,
+      },
+    ]);
+    const gate = vi.fn(
+      async (input: { eventName: string; payload: unknown }) =>
+        input.eventName === "event.gated.payload" &&
+        (input.payload as { origin?: unknown }).origin !== "automation",
+    );
+    setAutomationEventGate(gate);
+    try {
+      await initTriggerDispatcher({
+        getActions: () => ({}),
+        getSystemPrompt: async () => "system",
+      });
+      const handler = busEventHandler("event.gated.payload");
+      const fire = async (eventId: string, payload: unknown) => {
+        await handler(payload, {
+          owner,
+          eventId,
+          emittedAt: "2026-04-30T00:00:00.000Z",
+        });
+        await waitForEvent(eventId);
+      };
+
+      await fire("event-gated-by-payload", { origin: "automation" });
+      expect(gate).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          eventName: "event.gated.payload",
+          payload: { origin: "automation" },
+        }),
+      );
+      expect(startRunMock).not.toHaveBeenCalled();
+
+      await fire("event-allowed-by-payload", { origin: "app" });
+      expect(gate).toHaveBeenLastCalledWith(
+        expect.objectContaining({ payload: { origin: "app" } }),
+      );
       expect(startRunMock).toHaveBeenCalledOnce();
     } finally {
       setAutomationEventGate(undefined);
@@ -4238,8 +4300,6 @@ Handle the event.`,
   });
 
   it("does not need a personal API key to run an unconditional event automation", async () => {
-    const { getOwnerActiveApiKey } =
-      await import("../agent/production-agent.js");
     vi.mocked(getOwnerActiveApiKey).mockResolvedValueOnce(undefined);
     resourceListAllOwnersMock.mockResolvedValue([
       {

@@ -1,10 +1,12 @@
 /*
  * Part: sidebar (a layout)
  *
- *   <div class="sidebar" [data-collapsed]>
+ *   <div class="sidebar" [data-collapsed] [data-leading-column="media"]>
  *     <div class="sidebar-header">           the brand row
  *       <a class="sidebar-brand">            logo, name, a Badge
- *     <div class="sidebar-content">          search, then a NavigationMenu, Separators
+ *     <div class="sidebar-account">          the account, tight under the brand row
+ *       <div class="input sidebar-search">   a 32px search field, 4px under the account
+ *     <div class="sidebar-content">          a NavigationMenu, Separators
  *     <div class="sidebar-footer">           the account Menu trigger, the collapse Button
  *   <div class="sidebar-backdrop"> <div class="sidebar-drawer">   at the mobile width
  *
@@ -80,6 +82,19 @@
     height: auto;
   }
 
+  /* In the media column the mark is 20px wide, centered in a 24px square like the icon buttons. */
+  .sidebar[data-leading-column="media"] .sidebar-brand-logo {
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--control-height-3);
+    block-size: var(--control-height-3);
+  }
+
+  .sidebar[data-leading-column="media"] .sidebar-brand-logo svg,
+  .sidebar[data-leading-column="media"] .sidebar-brand-logo img {
+    width: var(--size-2);
+  }
+
   .sidebar-brand-name {
     min-width: 0;
     overflow: hidden;
@@ -115,6 +130,74 @@
     white-space: nowrap;
   }
 
+  /* ---- account ---- */
+
+  /* Identity is one group with the brand row: a step apart from it, and the
+     content's own top padding then sets it clear of the places below. */
+  .sidebar-account {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-2) 0;
+  }
+
+  /* The account link hugs its content, up to the column, so its highlight
+     and the menu under it stay beside the name. */
+  .sidebar-account .navigation-menu-item {
+    align-items: flex-start;
+  }
+
+  .sidebar-account .navigation-menu-link {
+    width: auto;
+    max-width: 100%;
+  }
+
+  .sidebar-account .navigation-menu-link-label {
+    flex: 0 1 auto;
+  }
+
+  .sidebar[data-collapsed] .sidebar-account {
+    align-items: center;
+  }
+
+  .input.sidebar-search {
+    --input-background: var(--surface-raised);
+    --_padding: var(--space-2);
+    --_radius: var(--shape-control);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+
+  .sidebar-search .kbd {
+    border-radius: calc(var(--radius-2) * var(--corner-scale, 1));
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+
+  /* On the rail the search is its icon, in the size of a rail row. The
+     input stays focusable, so pressing the icon still opens the results. */
+  .sidebar[data-collapsed] .sidebar-search {
+    position: relative;
+    inline-size: var(--control-height-4);
+  }
+
+  .sidebar[data-collapsed] .sidebar-search .input-control {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    opacity: 0;
+  }
+
+  .sidebar[data-collapsed] .sidebar-search .input-slot {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .sidebar[data-collapsed] .sidebar-search .input-slot:not(:has(> svg)) {
+    display: none;
+  }
+
   /* ---- content ---- */
 
   .sidebar-content {
@@ -124,8 +207,19 @@
     min-height: 0;
     gap: var(--space-3);
     padding: var(--space-3) var(--space-2);
+    /* A card here sits in line with the 32px rows, so it takes the panel corner, not the theme's roomier card one. */
+    --shape-card: var(--shape-panel);
     overflow-y: auto;
     overscroll-behavior: contain;
+  }
+
+  /* A 24px column before every link's label: an Avatar fills it and icons
+     centre in it, under the brand logo, so labels share one left edge. */
+  .sidebar[data-leading-column="media"] .navigation-menu-link-leading {
+    align-items: center;
+    justify-content: center;
+    width: var(--control-height-3);
+    height: var(--control-height-3);
   }
 
   /* Between groups of places, a divider a step clear of each. */
@@ -191,12 +285,7 @@
 
   .sidebar-drawer[data-starting-style],
   .sidebar-drawer[data-ending-style] {
-    translate: -100%;
-  }
-
-  .sidebar-drawer:dir(rtl)[data-starting-style],
-  .sidebar-drawer:dir(rtl)[data-ending-style] {
-    translate: 100%;
+    translate: calc(-100% * var(--_inline-direction, 1));
   }
 
   .sidebar-drawer .sidebar {

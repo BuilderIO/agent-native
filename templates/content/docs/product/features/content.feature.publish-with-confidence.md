@@ -8,7 +8,7 @@ order: 28
 roadmap_status: "partially_implemented"
 summary: "Publish one chosen revision faithfully while private collaborative work continues behind it."
 example_workflow: "An editor publishes the current approved article revision, continues working privately on a new Version, previews exactly what public readers can see, and updates the stable URL only when the replacement is ready."
-works_today: "Content already supports sharing, public Pages, stable links, several exports, access checks, and server-rendered public surfaces."
+works_today: "Content supports sharing with general access that sets what the organization and anyone with the link can do, public Pages whose sub-pages go public with them, a reader view for people without an account, link previews with the page's description, stable links, several exports, and access checks. Public pages stay out of search engines, and edits and takedowns reach readers within a minute."
 remains: "Publication must bind to an exact revision or named Version, preview the real audience closure, render every Block faithfully, isolate private collaboration, preserve lifecycle history, and become polished enough for dependable CMS use."
 required_capabilities:
   [
@@ -25,7 +25,7 @@ enhancing_capabilities:
 increments: []
 feature_proof: null
 publicness: "public"
-last_reviewed: "2026-07-29"
+last_reviewed: "2026-12-01"
 ---
 
 # Feature 28: Publish with confidence

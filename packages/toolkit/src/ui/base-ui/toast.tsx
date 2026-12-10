@@ -3,6 +3,7 @@ import {
   type ToastOwnProps,
   toastProps,
 } from "@agent-native/design-system";
+import { useDirection } from "@base-ui/react/direction-provider";
 import {
   Toast as BaseToast,
   type ToastManagerAddOptions,
@@ -10,18 +11,25 @@ import {
   type ToastObject,
 } from "@base-ui/react/toast";
 import {
-  IconAlertTriangle,
-  IconCircleCheck,
-  IconCircleX,
-  IconInfoCircle,
-  IconX,
-} from "@tabler/icons-react";
+  CheckCircledIcon,
+  Cross2Icon,
+  CrossCircledIcon,
+  ExclamationTriangleIcon,
+  InfoCircledIcon,
+} from "@radix-ui/react-icons";
 import * as React from "react";
 
+import {
+  type BaseUiToastHandle,
+  registerBaseUiToast,
+} from "../../design-system/base-ui-toast-handle.js";
 import { Button, type ButtonProps, IconButton } from "./button.js";
+import { scopePortal } from "./overlay-scope.js";
 import { partClassName } from "./part-class.js";
 import { splitProps } from "./props.js";
 import { Spinner } from "./spinner.js";
+
+const ToastPortal = scopePortal(BaseToast.Portal);
 
 type Clearable<T> = { [K in keyof T]?: T[K] | undefined };
 
@@ -29,6 +37,12 @@ type Clearable<T> = { [K in keyof T]?: T[K] | undefined };
 export interface ToastData extends Clearable<ToastOwnProps> {
   /** A button before the action, such as "Not now". It doesn't close the toast. */
   secondaryActionProps?: ToastObject<object>["actionProps"];
+  /**
+   * Your own content in place of the title, description and actions, for a
+   * notice with its own controls. The toast adds no close button: the
+   * content closes it with `toast.close(id)`.
+   */
+  content?: React.ReactNode;
 }
 
 const DATA_KEYS = [
@@ -36,6 +50,7 @@ const DATA_KEYS = [
   "color",
   "highContrast",
   "secondaryActionProps",
+  "content",
 ] as const satisfies readonly (keyof ToastData)[];
 
 export interface ToastOptions
@@ -294,6 +309,8 @@ const toast: ToastManager = {
   },
 };
 
+registerBaseUiToast(toast as unknown as BaseUiToastHandle);
+
 export interface UseToastReturnValue extends ToastManager {
   /** The toasts on screen, newest first. */
   toasts: ToastObject<ToastData>[];
@@ -316,10 +333,17 @@ export interface ToastRootProps
  */
 const ToastRoot = React.forwardRef<HTMLDivElement, ToastRootProps>(
   (props, ref) => {
-    const [attributes, { className, ...rest }] = splitProps(toastProps, props);
+    const direction = useDirection();
+    const [attributes, { className, swipeDirection, ...rest }] = splitProps(
+      toastProps,
+      props,
+    );
     return (
       <BaseToast.Root
         ref={ref}
+        swipeDirection={
+          swipeDirection ?? ["down", direction === "rtl" ? "left" : "right"]
+        }
         {...rest}
         {...attributes}
         className={partClassName("toast", className)}
@@ -438,7 +462,7 @@ const ToastClose = React.forwardRef<HTMLButtonElement, ToastCloseProps>(
       className="toast-close"
       render={
         <IconButton size="md" variant="ghost" {...props}>
-          <IconX aria-hidden />
+          <Cross2Icon aria-hidden />
         </IconButton>
       }
     />
@@ -487,10 +511,11 @@ function useAnchor(container: ToastContainer | undefined): HTMLElement | null {
     noAnchor,
   );
   const [fromRef, setFromRef] = React.useState<HTMLElement | null>(null);
-  const isRef = container != null && !(container instanceof HTMLElement);
-  React.useLayoutEffect(() => {
-    setFromRef(isRef ? container.current : null);
-  }, [container, isRef]);
+  const isRef = container != null && "current" in container;
+  React.useEffect(() => {
+    const next = isRef ? container.current : null;
+    if (next !== fromRef) setFromRef(next);
+  });
   if (container === undefined) return registered;
   return isRef ? fromRef : container;
 }
@@ -506,17 +531,23 @@ function useVisibleRect(
       return undefined;
     }
     let frame = 0;
+    let previous: React.CSSProperties | undefined;
     const measure = () => {
       frame = 0;
       const box = anchor.getBoundingClientRect();
       const left = Math.max(box.left, 0);
       const top = Math.max(box.top, 0);
-      setRect({
-        left,
-        top,
-        width: Math.max(Math.min(box.right, win.innerWidth) - left, 0),
-        height: Math.max(Math.min(box.bottom, win.innerHeight) - top, 0),
-      });
+      const width = Math.max(Math.min(box.right, win.innerWidth) - left, 0);
+      const height = Math.max(Math.min(box.bottom, win.innerHeight) - top, 0);
+      if (
+        previous?.left === left &&
+        previous.top === top &&
+        previous.width === width &&
+        previous.height === height
+      )
+        return;
+      previous = { left, top, width, height };
+      setRect(previous);
     };
     const schedule = () => {
       if (frame === 0) frame = win.requestAnimationFrame(measure);
@@ -539,11 +570,11 @@ function useVisibleRect(
   return rect;
 }
 
-const STATUS_ICON: Readonly<Partial<Record<Color, typeof IconX>>> = {
-  success: IconCircleCheck,
-  danger: IconCircleX,
-  warning: IconAlertTriangle,
-  info: IconInfoCircle,
+const STATUS_ICON: Readonly<Partial<Record<Color, typeof Cross2Icon>>> = {
+  success: CheckCircledIcon,
+  danger: CrossCircledIcon,
+  warning: ExclamationTriangleIcon,
+  info: InfoCircledIcon,
 };
 
 export interface ToasterProps extends Omit<ToastOwnProps, "color"> {
@@ -621,7 +652,7 @@ function Toaster({
   return (
     <BaseToast.Provider toastManager={manager} limit={limit}>
       {children}
-      <BaseToast.Portal
+      <ToastPortal
         className="toast-portal"
         {...(anchor === null
           ? {}
@@ -633,7 +664,7 @@ function Toaster({
           {...(variant === undefined ? {} : { variant })}
           {...(highContrast === undefined ? {} : { highContrast })}
         />
-      </BaseToast.Portal>
+      </ToastPortal>
     </BaseToast.Provider>
   );
 }
@@ -646,11 +677,7 @@ type ToastRegionProps = Pick<
 function coversFocus(viewport: HTMLElement): boolean {
   const doc = viewport.ownerDocument;
   const focused = doc.activeElement;
-  if (
-    !(focused instanceof HTMLElement) ||
-    focused === doc.body ||
-    viewport.contains(focused)
-  ) {
+  if (focused === null || focused === doc.body || viewport.contains(focused)) {
     return false;
   }
   const target = focused.getBoundingClientRect();
@@ -715,6 +742,18 @@ function ToastItem({
   const Icon = color === undefined ? undefined : STATUS_ICON[color];
   const { children: secondaryLabel, ...secondary } =
     data.secondaryActionProps ?? {};
+  if (data.content !== undefined) {
+    return (
+      <ToastRoot
+        toast={item}
+        {...(variant === undefined ? {} : { variant })}
+        {...(color === undefined ? {} : { color })}
+        highContrast={highContrast}
+      >
+        <ToastContent>{data.content}</ToastContent>
+      </ToastRoot>
+    );
+  }
   return (
     <ToastRoot
       toast={item}

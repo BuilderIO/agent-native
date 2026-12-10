@@ -1,9 +1,9 @@
 import type { H3Event } from "h3";
 
+import { defineCache } from "../cache/index.js";
 import { getDbExec } from "../db/client.js";
 import { evaluateFeatureFlagStrict } from "../feature-flags/store.js";
 import { getUserSetting } from "../settings/user-settings.js";
-import { createTtlCache } from "../shared/ttl-cache.js";
 import { setActiveOrgId } from "./active-org.js";
 import { CROSS_APP_ORG_FEDERATION_FLAG } from "./feature-flags.js";
 import { isFreeEmailProvider } from "./free-email-providers.js";
@@ -26,17 +26,18 @@ export interface AutoJoinDomainResult {
 type DomainMatch = { orgId: string; federated: boolean };
 
 const NO_DOMAIN_MATCH_TTL_MS = 60_000;
-const noDomainMatchCache = createTtlCache<true>({
+const noDomainMatchCache = defineCache<true>({
+  name: "org.no-domain-match",
   ttlMs: NO_DOMAIN_MATCH_TTL_MS,
   maxEntries: 512,
 });
 
 export function invalidateDomainMatchCache(): void {
-  noDomainMatchCache.clear();
+  void noDomainMatchCache.clear();
 }
 
 export function __resetDomainMatchCacheForTests(): void {
-  noDomainMatchCache.clear();
+  void noDomainMatchCache.clear();
 }
 
 export async function hasAutoJoinDomainMatch(
@@ -84,7 +85,7 @@ export async function autoJoinDomainMatchingOrgs(
 
   if (isFreeEmailProvider(domain)) return { joined: [], activeOrgId: null };
 
-  if (noDomainMatchCache.get(domain)) {
+  if (await noDomainMatchCache.get(domain)) {
     return { joined: [], activeOrgId: null };
   }
 
@@ -138,7 +139,7 @@ export async function autoJoinDomainMatchingOrgs(
   }
 
   if (matches.length === 0) {
-    noDomainMatchCache.set(domain, true);
+    await noDomainMatchCache.set(domain, true);
     return { joined: [], activeOrgId: null };
   }
 
@@ -195,7 +196,7 @@ export async function autoJoinDomainMatchingOrgs(
   }
 
   if (federationSkipped && !localJoinAttempted && !federationUnavailable) {
-    noDomainMatchCache.set(domain, true);
+    await noDomainMatchCache.set(domain, true);
   }
 
   let activeOrgId: string | null = null;

@@ -15,6 +15,7 @@ import {
   TableRowHeaderCell,
 } from "../../../src/ui/base-ui/table.js";
 import { propControls } from "../prop-controls.js";
+import guide from "./table.docs.md?raw";
 
 const controls = propControls(tableProps);
 
@@ -58,7 +59,7 @@ function RunRows() {
 const meta = {
   title: "Components/Table",
   component: Table,
-  parameters: { layout: "padded" },
+  parameters: { layout: "padded", docs: { description: { component: guide } } },
   args: { ...controls.args, children: <RunRows /> },
   argTypes: controls.argTypes,
   decorators: [
@@ -196,12 +197,21 @@ export const InCard: Story = {
     <Card>
       <div className="flex flex-col gap-3">
         <span className="text-sm font-medium">Recent runs</span>
-        <Inset side="x">
+        <Inset side="x" className="[&_tbody_tr:last-child>*]:shadow-none">
           <Table>
             <RunRows />
           </Table>
         </Inset>
       </div>
     </Card>
+  ),
+};
+
+/** `dividers="none"` drops the hairlines; a hovered or selected row is a rounded tint. */
+export const WithoutDividers: Story = {
+  render: () => (
+    <Table dividers="none">
+      <RunRows />
+    </Table>
   ),
 };

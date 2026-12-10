@@ -2,6 +2,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   assertAccess: vi.fn(),
+  claimFigUpload: vi.fn(
+    async (): Promise<string | undefined> => "claim-expiry",
+  ),
+  getFigUploadResult: vi.fn(),
+  finishFigUpload: vi.fn(),
   deleteAppState: vi.fn(),
   deletePrivateBlob: vi.fn(),
   getQuery: vi.fn(),
@@ -41,6 +46,12 @@ vi.mock("@agent-native/core/sharing", async (loadOriginal) => {
     await loadOriginal<typeof import("@agent-native/core/sharing")>();
   return { ...original, assertAccess: mocks.assertAccess };
 });
+
+vi.mock("../lib/fig-upload-results.js", () => ({
+  claimFigUpload: mocks.claimFigUpload,
+  getFigUploadResult: mocks.getFigUploadResult,
+  finishFigUpload: mocks.finishFigUpload,
+}));
 
 vi.mock("h3", () => ({
   defineEventHandler: <T>(handler: T) => handler,
@@ -146,6 +157,28 @@ describe("import-design-file .fig uploads", () => {
       stats: { sourceKind: "fig-upload", frameCount: 1 },
       skippedFrames: ["Hero"],
     });
+  });
+
+  it("records the multipart result only for the exact signed-in owner, board and upload", async () => {
+    const parts = await mocks.readMultipartFormData();
+    mocks.readMultipartFormData.mockResolvedValue([
+      ...parts,
+      { name: "uploadId", data: Buffer.from("upload-123") },
+    ]);
+    const result = await importDesignFile({} as never);
+    expect(mocks.finishFigUpload).toHaveBeenCalledWith(
+      {
+        ownerEmail: "designer@example.com",
+        designId: "design-1",
+        uploadId: "upload-123",
+      },
+      "claim-expiry",
+      result,
+    );
+    mocks.claimFigUpload.mockResolvedValueOnce(undefined);
+    mocks.getFigUploadResult.mockResolvedValueOnce(result);
+    await expect(importDesignFile({} as never)).resolves.toEqual(result);
+    expect(mocks.saveImportedDesignFiles).toHaveBeenCalledTimes(1);
   });
 
   it("keeps authentication and editor access checks in front of decoding", async () => {
@@ -335,6 +368,31 @@ describe("import-design-file chunked .fig uploads", () => {
       expect.anything(),
       403,
     );
+  });
+
+  it("rejects a final chunk sent against another design before reading or discarding bytes", async () => {
+    await postChunk(
+      {
+        uploadId: UPLOAD_ID,
+        index: "0",
+        isFinal: "0",
+        declaredSize: "100",
+        filename: "checkout.fig",
+      },
+      Buffer.alloc(10),
+    );
+    mocks.readRawBody.mockClear();
+    await postChunk(
+      { uploadId: UPLOAD_ID, index: "1", isFinal: "1", designId: "unrelated" },
+      Buffer.alloc(90),
+    );
+    expect(mocks.setResponseStatus).toHaveBeenCalledWith(
+      expect.anything(),
+      403,
+    );
+    expect(mocks.readRawBody).not.toHaveBeenCalled();
+    expect(mocks.deleteAppState).not.toHaveBeenCalled();
+    expect(mocks.importFigFileToEditableHtml).not.toHaveBeenCalled();
   });
 
   it("reports missing blob storage instead of returning an empty success", async () => {

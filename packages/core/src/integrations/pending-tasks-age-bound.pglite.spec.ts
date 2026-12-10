@@ -114,7 +114,7 @@ async function readRow(id: string) {
 
 describe("pending task age bound", () => {
   beforeAll(async () => {
-    pglite = await createTestPglite();
+    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
     await ensurePendingTasksTable();
     await ensureIntegrationCampaignsTable();
   });

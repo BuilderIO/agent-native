@@ -18,7 +18,6 @@ import {
   type EvalProductionIdentity,
   type Scorer,
 } from "@agent-native/core/eval";
-import { generateActionRegistryForProject } from "@agent-native/core/vite";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 const syntheticData = vi.hoisted(() => {
@@ -1340,7 +1339,6 @@ describe("Analytics synthetic production-path retrieval harness", () => {
         await assertCandidateSourceIntegrity(gitRevision);
       }
     }
-    generateActionRegistryForProject(ANALYTICS_PROJECT_ROOT);
   }, 120_000);
 
   beforeEach(() => {

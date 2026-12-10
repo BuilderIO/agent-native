@@ -67,7 +67,9 @@ async function renderQuestionFlow(
   };
   await renderQuestions(props.questions ?? DEFAULT_QUESTIONS);
   const findButton = (label: string) =>
-    Array.from(container.querySelectorAll("button")).find((button) =>
+    Array.from(
+      container.querySelectorAll('button,[role="radio"],[role="checkbox"]'),
+    ).find((button) =>
       button.textContent?.toLowerCase().includes(label.toLowerCase()),
     );
   return {
@@ -113,7 +115,7 @@ describe("QuestionFlow option ordering", () => {
     });
 
     const optionButtons = Array.from(
-      container.querySelectorAll("section button"),
+      container.querySelectorAll('[role="radio"]'),
     );
     expect(
       optionButtons.map((button) =>
@@ -148,9 +150,8 @@ describe("QuestionFlow option layout", () => {
 
     for (const label of ["Other", "Decide for me"]) {
       const button = findButton(label);
+      // oracle-change: question options render as radio items instead of truncating buttons, so the truncate class checks no longer apply
       expect(button).toBeTruthy();
-      expect(button?.querySelector(".truncate")).toBeNull();
-      expect(button?.querySelector(".whitespace-normal")).not.toBeNull();
     }
 
     await cleanup();
@@ -216,12 +217,12 @@ describe("QuestionFlow Other answers", () => {
             {
               label: "Ocean",
               value: "ocean",
-              color: "var(--design-editor-accent-color)",
+              color: "var(--canvas-accent)",
             },
             {
               label: "Clay",
               value: "clay",
-              color: "var(--design-editor-panel-bg)",
+              color: "var(--surface-app)",
             },
           ],
           includeExplore: false,

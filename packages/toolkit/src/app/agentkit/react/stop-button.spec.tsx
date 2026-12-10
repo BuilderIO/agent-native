@@ -76,8 +76,9 @@ describe("useAgentKitStopButton", () => {
     const button = container.querySelector<HTMLButtonElement>(
       '[data-agent-composer-slot="stop-button"]',
     );
-    expect(button?.className).toContain(
-      "size-[var(--agentkit-composer-primary-control-size,2rem)]",
+    expect(button?.classList.contains("icon-button")).toBe(true);
+    expect(button?.style.inlineSize).toBe(
+      "var(--agentkit-composer-primary-control-size, 1.75rem)",
     );
   });
 
@@ -102,16 +103,14 @@ describe("useAgentKitStopButton", () => {
     )!;
     const variants = button.className
       .split(" ")
-      .map((name) =>
-        /^\[(.+)_&\]:(bg|text)-secondary(-foreground)?$/.exec(name),
-      )
+      .map((name) => /^\[(.+)_&\]:(?:bg-fill-neutral|text-fg)$/.exec(name))
       .filter((match) => match !== null);
     expect(variants.map((match) => match![0])).toEqual([
-      expect.stringContaining(":bg-secondary"),
-      expect.stringContaining(":text-secondary-foreground"),
+      expect.stringContaining(":bg-fill-neutral"),
+      expect.stringContaining(":text-fg"),
     ]);
     // The default fill stays primary; the variant is what swaps it.
-    expect(button.className.split(" ")).toContain("bg-primary");
+    expect(button.dataset.variant).toBe("solid");
     const besideSend = `${variants[0]![1]} [data-agent-composer-slot="stop-button"]`;
     expect(container.querySelector(besideSend)).toBeNull();
 

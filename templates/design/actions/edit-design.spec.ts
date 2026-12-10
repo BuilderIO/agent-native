@@ -174,6 +174,17 @@ describe("edit-design action schema", () => {
     ).toThrow(/search text was not found/);
   });
 
+  it("tells the agent a rejected batch was not saved and how to recover", () => {
+    expect(() =>
+      applySearchReplaceEdits("<p>Hi</p>", [
+        { search: "<p>Hi</p>", replace: "<p>Yo</p>" },
+        { search: "Missing", replace: "X" },
+      ]),
+    ).toThrow(
+      /None of the edits in this batch were saved.*get-design-snapshot.*smaller sequential batches/s,
+    );
+  });
+
   it("matches a unique whitespace-insensitive edit", () => {
     const { content, applied } = applySearchReplaceEdits(
       `<div>\n  <span>label</span>\n</div>`,
@@ -269,5 +280,23 @@ describe("edit-design action schema", () => {
         "backslash escapes such as \\n where the file has real line breaks, tabs, or quotes (line 2)",
       ),
     });
+  });
+});
+
+describe("stable-id fallback boundaries", () => {
+  it("does not use stable-id fallback to resolve an ambiguous match", () => {
+    const current = `<i data-agent-native-node-id="aa">aa</i>`;
+    expect(() =>
+      applySearchReplaceEdits(current, [{ search: `aa`, replace: `b` }]),
+    ).toThrow(/matched 2 places/);
+  });
+
+  it("does not cut through a stable id attribute during fallback", () => {
+    const current = `<input data-agent-native-node-id="live">`;
+    expect(() =>
+      applySearchReplaceEdits(current, [
+        { search: `input data-agent-native-node-id="old"`, replace: `section` },
+      ]),
+    ).toThrow(/stable-ID boundary/);
   });
 });

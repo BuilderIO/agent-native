@@ -43,7 +43,11 @@ const rootDir = path.resolve(
 );
 const registry = "https://registry.npmjs.org";
 const npmDistTag = process.env.AGENT_NATIVE_NPM_DIST_TAG ?? "latest";
+const stagingDistTag = `${npmDistTag}-staging`;
 const availabilityPollIntervalMs = 10_000;
+const distTagReadBackTimeoutMs = 10 * 60_000;
+const distTagMoveAttempts = 3;
+const distTagMoveRetryDelayMs = 5_000;
 export const DEFAULT_NPM_AVAILABILITY_TIMEOUT_MS = 30 * 60_000;
 const availabilityTimeoutMs = Number(
   process.env.AGENT_NATIVE_NPM_AVAILABILITY_TIMEOUT_MS ??
@@ -336,7 +340,7 @@ export function isAlreadyStaged(output: string): boolean {
 // would not let us CREATE the package. With OIDC trusted publishing this is
 // expected: a brand-new package's first version cannot be created over OIDC
 // and must be bootstrapped with a token (npm/cli#8544).
-function isMissingPackageOnPublish(output: string): boolean {
+function isNotFoundOnPublish(output: string): boolean {
   return (
     (output.includes("E404") || output.includes("404 Not Found")) &&
     (output.includes("PUT") ||
@@ -344,10 +348,55 @@ function isMissingPackageOnPublish(output: string): boolean {
   );
 }
 
-function makePublishError(message: string, isMissingPackage: boolean): Error {
+export type PublishNotFoundCause = "new-package" | "no-trusted-publisher";
+
+export function publishNotFoundCause(
+  output: string,
+  packageExists: boolean,
+): PublishNotFoundCause | null {
+  if (!isNotFoundOnPublish(output)) return null;
+  return packageExists ? "no-trusted-publisher" : "new-package";
+}
+
+const TRUSTED_PUBLISHER_SETTINGS =
+  "repo BuilderIO/agent-native, workflow auto-publish.yml, environment npm-publish";
+
+export function publishNotFoundHint(
+  packageName: string,
+  packageDir: string,
+  cause: PublishNotFoundCause,
+): string {
+  if (cause === "no-trusted-publisher") {
+    return (
+      `${packageName} is already on npm, so this 404 does not mean the ` +
+      `package is missing. npm refuses an OIDC publish with a 404 when the ` +
+      `package has no Trusted Publisher matching this workflow. A maintainer ` +
+      `of ${packageName} on npmjs.com should add one under the package's ` +
+      `Settings > Trusted Publisher, with the same values as the other ` +
+      `@agent-native packages (${TRUSTED_PUBLISHER_SETTINGS}). The next run ` +
+      `then publishes it, and the packages skipped because they depend on it.`
+    );
+  }
+  return (
+    `${packageName} does not exist on npm yet, and OIDC trusted publishing ` +
+    `cannot create a brand-new package (npm/cli#8544). Configure ` +
+    `AGENT_NATIVE_NPM_BOOTSTRAP_TOKEN, NODE_AUTH_TOKEN, or NPM_TOKEN ` +
+    `for a one-time token publish, or bootstrap it manually ` +
+    `(\`cd ${packageDir} && npm publish --access public --no-provenance\`). ` +
+    `Then add a Trusted Publisher for it on npmjs.com matching the ` +
+    `other @agent-native packages (${TRUSTED_PUBLISHER_SETTINGS}). After ` +
+    `that, OIDC publishes every future version automatically.`
+  );
+}
+
+function makePublishError(
+  message: string,
+  notFoundCause: PublishNotFoundCause | null,
+): Error {
   const error = new Error(message);
-  (error as Error & { isMissingPackage?: boolean }).isMissingPackage =
-    isMissingPackage;
+  (
+    error as Error & { notFoundCause?: PublishNotFoundCause | null }
+  ).notFoundCause = notFoundCause;
   return error;
 }
 
@@ -355,15 +404,53 @@ function tagName(pkg: PublishPackage): string {
   return `${pkg.name}@${pkg.version}`;
 }
 
-async function waitForPackageAvailability(pkg: PublishPackage): Promise<void> {
+async function pollRegistry(
+  messages: { pending: string; timedOut: string },
+  timeoutMs: number,
+  check: (tmpRoot: string) => Promise<{ done: boolean; output: string }>,
+): Promise<number> {
   const startedAt = Date.now();
   let attempt = 0;
   let lastOutput = "";
 
-  while (Date.now() - startedAt <= availabilityTimeoutMs) {
+  while (Date.now() - startedAt <= timeoutMs) {
     attempt += 1;
     const tmpRoot = await mkdtemp(path.join(os.tmpdir(), "agent-native-npm-"));
     try {
+      const result = await check(tmpRoot);
+      if (result.done) {
+        return attempt;
+      }
+      lastOutput = result.output;
+    } finally {
+      await rm(tmpRoot, { recursive: true, force: true });
+    }
+
+    const elapsedMs = Date.now() - startedAt;
+    const remainingMs = timeoutMs - elapsedMs;
+    if (remainingMs <= 0) {
+      break;
+    }
+    const waitMs = Math.min(availabilityPollIntervalMs, remainingMs);
+    console.warn(
+      `${messages.pending}; retrying in ${Math.ceil(waitMs / 1000)}s`,
+    );
+    await sleep(waitMs);
+  }
+
+  throw new Error(
+    `${messages.timedOut} within ${Math.ceil(timeoutMs / 1000)}s:\n${lastOutput}`,
+  );
+}
+
+async function waitForPackageAvailability(pkg: PublishPackage): Promise<void> {
+  const attempts = await pollRegistry(
+    {
+      pending: `${tagName(pkg)} is published but not fetchable yet`,
+      timedOut: `${tagName(pkg)} was published but npm could not fetch it`,
+    },
+    availabilityTimeoutMs,
+    async (tmpRoot) => {
       const result = await run(
         "npm",
         [
@@ -379,111 +466,235 @@ async function waitForPackageAvailability(pkg: PublishPackage): Promise<void> {
         ],
         { stream: false },
       );
-      if (result.code === 0) {
-        console.log(
-          `${tagName(pkg)} is fetchable from npm after ${attempt} attempt(s)`,
-        );
-        return;
-      }
-      lastOutput = `${result.stdout}\n${result.stderr}`.trim();
-    } finally {
-      await rm(tmpRoot, { recursive: true, force: true });
-    }
-
-    const elapsedMs = Date.now() - startedAt;
-    const remainingMs = availabilityTimeoutMs - elapsedMs;
-    if (remainingMs <= 0) {
-      break;
-    }
-    const waitMs = Math.min(availabilityPollIntervalMs, remainingMs);
-    console.warn(
-      `${tagName(pkg)} is published but not fetchable yet; retrying in ${Math.ceil(
-        waitMs / 1000,
-      )}s`,
-    );
-    await sleep(waitMs);
-  }
-
-  throw new Error(
-    `${tagName(pkg)} was published but npm could not fetch it within ${Math.ceil(
-      availabilityTimeoutMs / 1000,
-    )}s:\n${lastOutput}`,
+      return {
+        done: result.code === 0,
+        output: `${result.stdout}\n${result.stderr}`.trim(),
+      };
+    },
+  );
+  console.log(
+    `${tagName(pkg)} is fetchable from npm after ${attempts} attempt(s)`,
   );
 }
 
-export function localRuntimeDependencyNames(pkg: PublishPackage): string[] {
+async function waitForDistTag(pkg: PublishPackage): Promise<void> {
+  const attempts = await pollRegistry(
+    {
+      pending: `npm does not report ${pkg.name}@${npmDistTag} as ${pkg.version} yet`,
+      timedOut: `${pkg.name}@${npmDistTag} was moved to ${pkg.version} but npm did not report it`,
+    },
+    distTagReadBackTimeoutMs,
+    async (tmpRoot) => {
+      const result = await run(
+        "npm",
+        [
+          "view",
+          pkg.name,
+          `dist-tags.${npmDistTag}`,
+          `--registry=${registry}`,
+          "--json",
+          "--prefer-online",
+          "--cache",
+          path.join(tmpRoot, "cache"),
+        ],
+        { stream: false },
+      );
+      return {
+        done:
+          result.code === 0 &&
+          result.stdout.trim() === JSON.stringify(pkg.version),
+        output: `${result.stdout}\n${result.stderr}`.trim(),
+      };
+    },
+  );
+  console.log(
+    `npm reports ${pkg.name}@${npmDistTag} as ${pkg.version} after ${attempts} attempt(s)`,
+  );
+}
+
+export function installDependencyNames(pkg: PublishPackage): string[] {
   return Object.keys({
     ...pkg.packageJson.dependencies,
     ...pkg.packageJson.optionalDependencies,
+    ...pkg.packageJson.peerDependencies,
   });
 }
 
-export async function ensureLocalRuntimeDependenciesAvailable(
-  pkg: PublishPackage,
+export async function waitForEach(
   packages: PublishPackage[],
-  waitForAvailability: (dependency: PublishPackage) => Promise<void>,
-  fetchablePackageNames: Set<string>,
-  failedPackageNames: Set<string>,
-): Promise<void> {
-  const dependencyNames = new Set(localRuntimeDependencyNames(pkg));
-  for (const dependency of packages) {
-    if (!dependencyNames.has(dependency.name)) continue;
-    if (failedPackageNames.has(dependency.name)) {
-      throw new Error(
-        `${pkg.name} depends on failed local runtime package: ${dependency.name}`,
-      );
-    }
-    if (fetchablePackageNames.has(dependency.name)) continue;
-
-    try {
-      await waitForAvailability(dependency);
-      fetchablePackageNames.add(dependency.name);
-    } catch (error) {
-      failedPackageNames.add(dependency.name);
-      throw error;
-    }
-  }
-}
-
-export async function preparePackagesForTagging(
-  packagesNeedingTags: PublishPackage[],
-  waitForAvailability: (pkg: PublishPackage) => Promise<void>,
-  fetchablePackageNames: Set<string>,
-  failedPackageNames: Set<string>,
+  wait: (pkg: PublishPackage) => Promise<void>,
 ): Promise<{
   packages: PublishPackage[];
   failures: { pkg: PublishPackage; error: unknown }[];
 }> {
   const results = await Promise.all(
-    packagesNeedingTags
-      .filter(
-        (pkg) =>
-          !fetchablePackageNames.has(pkg.name) &&
-          !failedPackageNames.has(pkg.name),
-      )
-      .map(async (pkg) => {
-        try {
-          await waitForAvailability(pkg);
-          fetchablePackageNames.add(pkg.name);
-          return null;
-        } catch (error) {
-          failedPackageNames.add(pkg.name);
-          return { pkg, error };
-        }
-      }),
+    packages.map(async (pkg) => {
+      try {
+        await wait(pkg);
+        return undefined;
+      } catch (error) {
+        return { pkg, error };
+      }
+    }),
   );
-
-  const failures = results.filter(
-    (result): result is { pkg: PublishPackage; error: unknown } =>
-      result !== null,
-  );
-
+  const failures = results.filter((result) => result !== undefined);
+  const failedNames = new Set(failures.map((failure) => failure.pkg.name));
   return {
-    packages: packagesNeedingTags.filter(
-      (pkg) => !failedPackageNames.has(pkg.name),
-    ),
+    packages: packages.filter((pkg) => !failedNames.has(pkg.name)),
     failures,
   };
+}
+
+type DistTagState = {
+  "dist-tags"?: Record<string, string>;
+  time?: Record<string, string>;
+};
+
+export function planDistTagMove(
+  pkg: PublishPackage,
+  distTag: string,
+  state: DistTagState,
+): "move" | "already-set" {
+  const current = state["dist-tags"]?.[distTag];
+  if (current === pkg.version) return "already-set";
+  if (current === undefined) return "move";
+  const currentPublishedAt = state.time?.[current];
+  const ownPublishedAt = state.time?.[pkg.version];
+  if (currentPublishedAt === undefined || ownPublishedAt === undefined) {
+    throw new Error(
+      `npm lists no publish time for ${pkg.name}@${current} or ${tagName(pkg)}, so it is unknown whether moving ${distTag} would move it backwards`,
+    );
+  }
+  if (Date.parse(currentPublishedAt) > Date.parse(ownPublishedAt)) {
+    throw new Error(
+      `${pkg.name}@${distTag} is already ${current}, published after ${pkg.version}. A newer release superseded this one, so the tag stays.`,
+    );
+  }
+  return "move";
+}
+
+export function isTransientRegistryError(output: string): boolean {
+  return /\bE5\d\d\b|ECONNRESET|ETIMEDOUT|EAI_AGAIN|socket hang up/.test(
+    output,
+  );
+}
+
+function isRegistryAuthError(output: string): boolean {
+  return /\bE40[134]\b|EOTP|ENEEDAUTH/.test(output);
+}
+
+async function moveDistTag(pkg: PublishPackage): Promise<void> {
+  const view = await run(
+    "npm",
+    [
+      "view",
+      pkg.name,
+      "dist-tags",
+      "time",
+      `--registry=${registry}`,
+      "--json",
+      "--prefer-online",
+    ],
+    { stream: false },
+  );
+  if (view.code !== 0) {
+    throw new Error(
+      `Unable to read ${pkg.name}'s dist-tags from npm:\n${view.stdout}\n${view.stderr}`,
+    );
+  }
+  const state = parseJsonOutput(
+    view.stdout,
+    `npm view ${pkg.name} dist-tags time`,
+  ) as DistTagState;
+  if (planDistTagMove(pkg, npmDistTag, state) === "already-set") {
+    console.log(`${pkg.name}@${npmDistTag} is already ${pkg.version}`);
+    return;
+  }
+
+  for (let attempt = 1; ; attempt += 1) {
+    const result = await run(
+      "npm",
+      ["dist-tag", "add", tagName(pkg), npmDistTag, `--registry=${registry}`],
+      { stream: false },
+    );
+    if (result.code === 0) {
+      console.log(`Moved ${pkg.name}@${npmDistTag} to ${pkg.version}`);
+      return;
+    }
+    const output = `${result.stdout}\n${result.stderr}`.trim();
+    if (attempt === distTagMoveAttempts || !isTransientRegistryError(output)) {
+      const hint = isRegistryAuthError(output)
+        ? `\nnpm refuses an OIDC dist-tag move unless the package's Trusted Publisher allows it. A maintainer of ${pkg.name} on npmjs.com turns on "Allow npm dist-tag" under Settings > Trusted Publisher (${TRUSTED_PUBLISHER_SETTINGS}); then re-run this job to move the remaining tags.`
+        : "";
+      throw new Error(
+        `Unable to move ${pkg.name}@${npmDistTag} to ${pkg.version}:\n${output}${hint}`,
+      );
+    }
+    console.warn(
+      `Moving ${pkg.name}@${npmDistTag} failed (attempt ${attempt}/${distTagMoveAttempts}); retrying in ${distTagMoveRetryDelayMs / 1000}s`,
+    );
+    await sleep(distTagMoveRetryDelayMs);
+  }
+}
+
+export async function promoteDistTags(
+  packages: PublishPackage[],
+  failedNames: Set<string>,
+  moveTag: (pkg: PublishPackage) => Promise<void>,
+): Promise<{
+  moved: PublishPackage[];
+  failures: { pkg: PublishPackage; error: unknown }[];
+}> {
+  const blocked = new Set(failedNames);
+  const moved: PublishPackage[] = [];
+  const failures: { pkg: PublishPackage; error: unknown }[] = [];
+  for (const pkg of packages) {
+    const blockedBy = installDependencyNames(pkg).filter((name) =>
+      blocked.has(name),
+    );
+    if (blockedBy.length > 0) {
+      blocked.add(pkg.name);
+      failures.push({
+        pkg,
+        error: new Error(
+          `${tagName(pkg)} is not moved to ${npmDistTag} because it needs ${blockedBy.join(", ")}, which did not move`,
+        ),
+      });
+      continue;
+    }
+    try {
+      await moveTag(pkg);
+      moved.push(pkg);
+    } catch (error) {
+      blocked.add(pkg.name);
+      failures.push({ pkg, error });
+    }
+  }
+  return { moved, failures };
+}
+
+export function supportsTrustedDistTag(npmVersion: string): boolean {
+  const match = /^(\d+)\.(\d+)\.\d+/.exec(npmVersion.trim());
+  if (!match) {
+    throw new Error(`Unrecognized npm version: ${npmVersion}`);
+  }
+  const major = Number(match[1]);
+  const minor = Number(match[2]);
+  return (
+    major > 12 || (major === 12 && minor >= 2) || (major === 11 && minor >= 21)
+  );
+}
+
+async function assertNpmSupportsTrustedDistTag(): Promise<void> {
+  const result = await run("npm", ["--version"], { stream: false });
+  if (result.code !== 0) {
+    throw new Error(`Unable to read the npm version:\n${result.stderr}`);
+  }
+  if (!supportsTrustedDistTag(result.stdout)) {
+    throw new Error(
+      `npm ${result.stdout.trim()} cannot move dist-tags over OIDC trusted publishing. This publisher needs npm 11.21.0+ or 12.2.0+ before it publishes anything.`,
+    );
+  }
 }
 
 function formatError(error: unknown): string {
@@ -553,7 +764,7 @@ async function publishPackage(pkg: PublishPackage): Promise<boolean> {
   if (!packageExists && !bootstrapToken) {
     throw makePublishError(
       `${pkg.name} does not exist on npm yet, and no first-publish token is configured. Set AGENT_NATIVE_NPM_BOOTSTRAP_TOKEN, NODE_AUTH_TOKEN, or NPM_TOKEN for the one-time package creation publish.`,
-      true,
+      "new-package",
     );
   }
 
@@ -588,7 +799,7 @@ async function publishPackage(pkg: PublishPackage): Promise<boolean> {
       "--access",
       access,
       "--tag",
-      npmDistTag,
+      bootstrapToken ? npmDistTag : stagingDistTag,
       `--registry=${registry}`,
       bootstrapToken ? "--no-provenance" : "--provenance",
       "--json",
@@ -635,7 +846,7 @@ async function publishPackage(pkg: PublishPackage): Promise<boolean> {
 
   throw makePublishError(
     `Failed to publish ${pkg.name}@${pkg.version} with exit code ${result.code}`,
-    isMissingPackageOnPublish(output),
+    publishNotFoundCause(output, packageExists),
   );
 }
 
@@ -654,10 +865,9 @@ async function writePublishedPackagesOutput(
 
 async function main() {
   const packages = await getPublishPackages();
+  await assertNpmSupportsTrustedDistTag();
   const packagesNeedingTags: PublishPackage[] = [];
   const failures: { pkg: PublishPackage; error: unknown }[] = [];
-  const failedPackageNames = new Set<string>();
-  const fetchablePackageNames = new Set<string>();
 
   for (const pkg of packages) {
     if (await isPublished(pkg)) {
@@ -674,68 +884,62 @@ async function main() {
       continue;
     }
 
-    const failedLocalRuntimeDeps = localRuntimeDependencyNames(pkg).filter(
-      (dependencyName) => failedPackageNames.has(dependencyName),
-    );
-    if (failedLocalRuntimeDeps.length > 0) {
-      const error = new Error(
-        `${tagName(pkg)} depends on failed local runtime package(s): ${failedLocalRuntimeDeps.join(
-          ", ",
-        )}`,
-      );
-      failures.push({ pkg, error });
-      failedPackageNames.add(pkg.name);
-      console.error(
-        `::error::Skipping ${tagName(pkg)} because ${error.message}`,
-      );
-      continue;
-    }
-
     console.log(
       `${pkg.name} is being published because local version ${pkg.version} has not been published on npm`,
     );
     try {
-      await ensureLocalRuntimeDependenciesAvailable(
-        pkg,
-        packages,
-        waitForPackageAvailability,
-        fetchablePackageNames,
-        failedPackageNames,
-      );
       if (await publishPackage(pkg)) {
         packagesNeedingTags.push(pkg);
       }
     } catch (error) {
       failures.push({ pkg, error });
-      failedPackageNames.add(pkg.name);
       console.error(`::error::Failed to publish ${tagName(pkg)}`);
       console.error(formatError(error));
-      if ((error as { isMissingPackage?: boolean }).isMissingPackage) {
+      const notFoundCause = (
+        error as { notFoundCause?: PublishNotFoundCause | null }
+      ).notFoundCause;
+      if (notFoundCause) {
         console.error(
-          `${pkg.name} does not exist on npm yet, and OIDC trusted publishing ` +
-            `cannot create a brand-new package (npm/cli#8544). Configure ` +
-            `AGENT_NATIVE_NPM_BOOTSTRAP_TOKEN, NODE_AUTH_TOKEN, or NPM_TOKEN ` +
-            `for a one-time token publish, or bootstrap it manually ` +
-            `(\`cd ${path.relative(rootDir, pkg.dir)} && npm publish --access public --no-provenance\`). ` +
-            `Then add a Trusted Publisher for it on npmjs.com matching the ` +
-            `other @agent-native packages (repo BuilderIO/agent-native, workflow ` +
-            `auto-publish.yml, environment npm-publish). After that, OIDC ` +
-            `publishes every future version automatically.`,
+          publishNotFoundHint(
+            pkg.name,
+            path.relative(rootDir, pkg.dir),
+            notFoundCause,
+          ),
         );
       }
     }
   }
 
-  const tagPreparation = await preparePackagesForTagging(
+  const fetchable = await waitForEach(
     packagesNeedingTags,
     waitForPackageAvailability,
-    fetchablePackageNames,
-    failedPackageNames,
   );
-  for (const failure of tagPreparation.failures) {
+  for (const failure of fetchable.failures) {
     failures.push(failure);
     console.error(
       `::error::Failed to make ${tagName(failure.pkg)} fetchable before tagging`,
+    );
+    console.error(formatError(failure.error));
+  }
+
+  const promotion = await promoteDistTags(
+    fetchable.packages,
+    new Set(failures.map((failure) => failure.pkg.name)),
+    moveDistTag,
+  );
+  for (const failure of promotion.failures) {
+    failures.push(failure);
+    console.error(
+      `::error::Did not move ${failure.pkg.name}@${npmDistTag} to ${failure.pkg.version}`,
+    );
+    console.error(formatError(failure.error));
+  }
+
+  const tagPreparation = await waitForEach(promotion.moved, waitForDistTag);
+  for (const failure of tagPreparation.failures) {
+    failures.push(failure);
+    console.error(
+      `::error::npm does not report ${failure.pkg.name}@${npmDistTag} as ${failure.pkg.version} yet`,
     );
     console.error(formatError(failure.error));
   }

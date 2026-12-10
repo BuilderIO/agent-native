@@ -410,6 +410,40 @@ describe("useBuilderStatus", () => {
     expect(container.textContent).toContain("loaded configured fresh");
   });
 
+  it("shares one status read between hooks mounted together", async () => {
+    const pendingResponses: Array<(response: Response) => void> = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        () =>
+          new Promise<Response>((resolve) => {
+            pendingResponses.push(resolve);
+          }),
+      ),
+    );
+
+    await act(async () => {
+      root.render(
+        <>
+          <BuilderStatusProbe />
+          <BuilderStatusProbe />
+        </>,
+      );
+      await Promise.resolve();
+    });
+    await flushAfterPaint();
+    expect(pendingResponses).toHaveLength(1);
+
+    await act(async () => {
+      pendingResponses[0]?.(jsonResponse(connectedBuilderStatus));
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect(
+      container.textContent.match(/loaded configured fresh/g),
+    ).toHaveLength(2);
+  });
+
   it("ignores an older refresh after a newer status request starts", async () => {
     const pendingResponses: Array<(response: Response) => void> = [];
     vi.stubGlobal(
@@ -737,6 +771,76 @@ describe("useBuilderConnectFlow", () => {
       expectedConnectUrl(signedConnectUrl),
     );
     expect(container.textContent).not.toContain("Popup blocked");
+  });
+
+  it("opens the waiting page when the host refuses a top-level blank popup", async () => {
+    const popup = createPopupStub();
+    openSpy.mockImplementation((url: string) =>
+      url === "about:blank" ? null : popup,
+    );
+
+    await act(async () => {
+      root.render(<BuilderConnectProbe />);
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    await flushAfterPaint();
+
+    await act(async () => {
+      container.querySelector("button")?.click();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(openSpy.mock.calls).toEqual([
+      ["about:blank", "_blank", "width=600,height=700"],
+      [
+        expect.stringContaining("/_agent-native/oauth/popup?"),
+        "_blank",
+        "width=600,height=700",
+      ],
+    ]);
+    expect(popup.location.href).toBe("");
+
+    await act(async () => {
+      popup.fireLoad();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(withoutConnectAttempt(popup.location.href)).toBe(
+      expectedConnectUrl(signedConnectUrl),
+    );
+    expect(container.textContent).not.toContain("Allow popups");
+    const events = vi.mocked(trackEvent).mock.calls.map(([name]) => name);
+    expect(
+      events.filter((name) => name === "builder connect clicked"),
+    ).toHaveLength(1);
+    expect(events).not.toContain("builder connect popup blocked");
+  });
+
+  it("reports a blocked popup once when the browser refuses both windows", async () => {
+    await act(async () => {
+      root.render(<BuilderConnectProbe />);
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    await flushAfterPaint();
+
+    await act(async () => {
+      container.querySelector("button")?.click();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(openSpy).toHaveBeenCalledTimes(2);
+    expect(container.textContent).toContain("Allow popups and try again.");
+    const events = vi.mocked(trackEvent).mock.calls.map(([name]) => name);
+    expect(
+      events.filter((name) => name === "builder connect popup blocked"),
+    ).toHaveLength(1);
   });
 
   it("tracks the sign-in popup click with its connect URL kind", async () => {
@@ -4591,6 +4695,21 @@ describe("isBuilderConnectComplete", () => {
   it("finishes an unscoped connect once anything is configured", () => {
     expect(isBuilderConnectComplete({ configured: true }, null)).toBe(true);
     expect(isBuilderConnectComplete({ configured: false }, null)).toBe(false);
+    expect(
+      isBuilderConnectComplete(
+        { configured: false, anStudioLinked: true },
+        null,
+      ),
+    ).toBe(true);
+  });
+
+  it("keeps an old credential from finishing a pending AN Studio link", () => {
+    expect(
+      isBuilderConnectComplete(
+        { configured: true, anStudioLinkPending: true },
+        null,
+      ),
+    ).toBe(false);
   });
 
   it("finishes a scoped connect only when that grant is newly saved", () => {

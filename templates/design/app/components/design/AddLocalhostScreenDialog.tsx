@@ -4,38 +4,36 @@ import {
 } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import {
-  IconDeviceDesktop,
-  IconDeviceMobile,
-  IconPlus,
-} from "@tabler/icons-react";
-import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useState } from "react";
-import { toast } from "sonner";
-
-import { Button } from "@/components/ui/button";
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/command";
+  Autocomplete,
+  AutocompleteEmpty,
+  AutocompleteInput,
+  AutocompleteItem,
+  AutocompleteList,
+} from "@agent-native/toolkit/ui/base-ui/autocomplete";
 import {
   Dialog,
-  DialogContent,
   DialogDescription,
   DialogHeader,
+  DialogPopup,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@agent-native/toolkit/ui/base-ui/dialog";
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@agent-native/toolkit/ui/base-ui/segmented-control";
 import {
   Select,
-  SelectContent,
   SelectItem,
+  SelectPopup,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
+} from "@agent-native/toolkit/ui/base-ui/select";
+import { Skeleton } from "@agent-native/toolkit/ui/base-ui/skeleton";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { DesktopIcon, MobileIcon, PlusIcon } from "@radix-ui/react-icons";
+import { useQueryClient } from "@tanstack/react-query";
+import { useEffect, useMemo, useState } from "react";
+
 import { cn } from "@/lib/utils";
 
 type ViewportChoice = "desktop" | "mobile";
@@ -53,6 +51,10 @@ interface LocalhostRouteOption {
   title?: string;
 }
 
+interface RouteChoice extends LocalhostRouteOption {
+  custom: boolean;
+}
+
 function normalizeCustomPath(value: string): string {
   if (!value || /^https?:\/\//i.test(value)) return value;
   return value.startsWith("/") ? value : `/${value}`;
@@ -62,6 +64,7 @@ export interface AddLocalhostScreenDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   designId: string;
+  pageId?: string;
   connectionId?: string;
   fallbackPaths?: string[];
   position?: { x: number; y: number };
@@ -71,6 +74,7 @@ export function AddLocalhostScreenDialog({
   open,
   onOpenChange,
   designId,
+  pageId,
   connectionId,
   fallbackPaths,
   position,
@@ -168,6 +172,24 @@ export function AddLocalhostScreenDialog({
     !showCustomPathOption &&
     (availableConnections.length === 0 || Boolean(selectedConnection));
 
+  const choices: RouteChoice[] = [
+    ...filteredRoutes.map((route) => ({ ...route, custom: false })),
+    ...(showCustomPathOption ? [{ path: customPath, custom: true }] : []),
+  ];
+  const connectionItems = availableConnections.map((connection) => ({
+    value: connection.id,
+    label: connection.name || connection.devServerUrl || connection.id,
+  }));
+  let emptyMessage: string | null = null;
+  if (connectionError) emptyMessage = t("common.genericError");
+  else if (showNoLocalConnectionHint) {
+    emptyMessage = t("designEditor.import.localDescription");
+  } else if (showNoDiscoveredRoutes) {
+    emptyMessage = t("designEditor.addLocalhostScreen.noDiscoveredRoutes");
+  } else if (showNoRoutes) {
+    emptyMessage = t("designEditor.addLocalhostScreen.noRoutes");
+  }
+
   const addScreensMutation = useActionMutation("add-localhost-screens");
 
   const handleAdd = (path: string) => {
@@ -182,6 +204,7 @@ export function AddLocalhostScreenDialog({
     addScreensMutation.mutate(
       {
         designId,
+        ...(pageId ? { pageId } : {}),
         connectionId: effectiveConnectionId,
         routes: [
           { path, width, height, x: position?.x ?? 0, y: position?.y ?? 0 },
@@ -192,16 +215,21 @@ export function AddLocalhostScreenDialog({
           void queryClient.invalidateQueries({
             queryKey: ["action", "get-design"],
           });
-          toast.success(t("designEditor.addLocalhostScreen.added"));
+          toast.add({
+            type: "success",
+            title: t("designEditor.addLocalhostScreen.added"),
+          });
           setSearch("");
           onOpenChange(false);
         },
         onError: (error) => {
-          toast.error(
-            error instanceof Error
-              ? error.message
-              : t("designEditor.addLocalhostScreen.addFailed"),
-          );
+          toast.add({
+            type: "error",
+            title:
+              error instanceof Error
+                ? error.message
+                : t("designEditor.addLocalhostScreen.addFailed"),
+          });
         },
       },
     );
@@ -215,8 +243,8 @@ export function AddLocalhostScreenDialog({
         onOpenChange(next);
       }}
     >
-      <DialogContent className="max-w-md p-0">
-        <DialogHeader className="px-4 pt-4">
+      <DialogPopup>
+        <DialogHeader>
           <DialogTitle>
             {t("designEditor.addLocalhostScreen.title")}
           </DialogTitle>
@@ -224,129 +252,103 @@ export function AddLocalhostScreenDialog({
             {t("designEditor.addLocalhostScreen.description")}
           </DialogDescription>
         </DialogHeader>
-        <div className="flex items-center gap-1 px-4">
-          <Button
-            type="button"
-            size="sm"
-            variant={viewport === "desktop" ? "secondary" : "ghost"}
-            className="cursor-pointer gap-1.5"
-            onClick={() => setViewport("desktop")}
-          >
-            <IconDeviceDesktop className="size-4" />
+        <SegmentedControl
+          size="sm"
+          aria-label={t("designEditor.addLocalhostScreen.title")}
+          value={viewport}
+          onValueChange={(next) =>
+            setViewport(next === "mobile" ? "mobile" : "desktop")
+          }
+        >
+          <SegmentedControlItem value="desktop">
+            <DesktopIcon />
             {t("designEditor.addLocalhostScreen.viewportDesktop")}
-          </Button>
-          <Button
-            type="button"
-            size="sm"
-            variant={viewport === "mobile" ? "secondary" : "ghost"}
-            className="cursor-pointer gap-1.5"
-            onClick={() => setViewport("mobile")}
-          >
-            <IconDeviceMobile className="size-4" />
+          </SegmentedControlItem>
+          <SegmentedControlItem value="mobile">
+            <MobileIcon />
             {t("designEditor.addLocalhostScreen.viewportMobile")}
-          </Button>
-        </div>
+          </SegmentedControlItem>
+        </SegmentedControl>
         {availableConnections.length > 1 && !connectionId ? (
-          <div className="px-4 pt-2">
-            <Select
-              value={selectedConnectionId}
-              onValueChange={setSelectedConnectionId}
-            >
-              <SelectTrigger size="sm" className="w-full text-xs">
-                <SelectValue
-                  placeholder={t("editPanel.screenSource.chooseLocalApp")}
-                />
-              </SelectTrigger>
-              <SelectContent>
-                {availableConnections.map((connection) => (
-                  <SelectItem
-                    key={connection.id}
-                    value={connection.id}
-                    className="text-xs"
-                  >
-                    {connection.name ||
-                      connection.devServerUrl ||
-                      connection.id}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+          <Select
+            size="sm"
+            value={selectedConnectionId || null}
+            items={connectionItems}
+            aria-label={t("editPanel.screenSource.chooseLocalApp")}
+            onValueChange={(value) => setSelectedConnectionId(value ?? "")}
+          >
+            <SelectTrigger className="w-full">
+              <SelectValue
+                placeholder={t("editPanel.screenSource.chooseLocalApp")}
+              />
+            </SelectTrigger>
+            <SelectPopup>
+              {connectionItems.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectPopup>
+          </Select>
         ) : null}
-        <Command shouldFilter={false} className="mt-2 rounded-none border-t">
-          <CommandInput
-            value={search}
-            onValueChange={setSearch}
+        <Autocomplete
+          aria-label={t("designEditor.addLocalhostScreen.searchPlaceholder")}
+          items={choices}
+          filter={null}
+          inline
+          open
+          value={search}
+          itemToStringValue={(choice: RouteChoice) => choice.path}
+          onValueChange={(value, details) => {
+            if (details.reason !== "item-press") setSearch(value);
+          }}
+        >
+          <AutocompleteInput
             placeholder={t("designEditor.addLocalhostScreen.searchPlaceholder")}
           />
-          <CommandList>
-            {connectionsFetching ? (
-              <CommandGroup aria-hidden="true" className="space-y-3 py-3">
-                {[0, 1, 2].map((row) => (
-                  <div key={row} className="space-y-2 px-2">
-                    <Skeleton className="h-3.5 w-28" />
-                    <Skeleton className="h-3 w-20" />
-                  </div>
-                ))}
-              </CommandGroup>
-            ) : null}
-            {connectionError ? (
-              <CommandEmpty role="alert">
-                {t("common.genericError")}
-              </CommandEmpty>
-            ) : null}
-            {showNoLocalConnectionHint ? (
-              <CommandEmpty>
-                {t("designEditor.import.localDescription")}
-              </CommandEmpty>
-            ) : null}
-            {showNoDiscoveredRoutes ? (
-              <CommandEmpty>
-                {t("designEditor.addLocalhostScreen.noDiscoveredRoutes")}
-              </CommandEmpty>
-            ) : null}
-            {showNoRoutes ? (
-              <CommandEmpty>
-                {t("designEditor.addLocalhostScreen.noRoutes")}
-              </CommandEmpty>
-            ) : null}
-            <CommandGroup>
-              {filteredRoutes.map((route) => (
-                <CommandItem
-                  key={route.path}
-                  value={route.path}
-                  className="cursor-pointer"
-                  onSelect={() => handleAdd(route.path)}
-                >
+          {connectionsFetching ? (
+            <div aria-hidden="true" className="flex flex-col gap-3 py-3">
+              {[0, 1, 2].map((row) => (
+                <div key={row} className="flex flex-col gap-2 px-2">
+                  <Skeleton className="h-3.5 w-28" />
+                  <Skeleton className="h-3 w-20" />
+                </div>
+              ))}
+            </div>
+          ) : null}
+          <AutocompleteEmpty role={connectionError ? "alert" : undefined}>
+            {emptyMessage}
+          </AutocompleteEmpty>
+          <AutocompleteList>
+            {(choice: RouteChoice) => (
+              <AutocompleteItem
+                key={choice.custom ? `custom:${choice.path}` : choice.path}
+                value={choice}
+                className={cn(
+                  choice.custom && filteredRoutes.length > 0 && "mt-1",
+                )}
+                onClick={() => handleAdd(choice.path)}
+              >
+                {choice.custom ? (
+                  <>
+                    <PlusIcon />
+                    {t("designEditor.addLocalhostScreen.useCustomPath", {
+                      path: choice.path,
+                    })}
+                  </>
+                ) : (
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate font-medium">{route.path}</span>
-                    {route.title ? (
-                      <span className="truncate text-xs text-muted-foreground">
-                        {route.title}
-                      </span>
+                    <span className="truncate">{choice.path}</span>
+                    {choice.title ? (
+                      <span className="truncate">{choice.title}</span>
                     ) : null}
                   </span>
-                </CommandItem>
-              ))}
-              {showCustomPathOption ? (
-                <CommandItem
-                  value={customPath}
-                  className={cn(
-                    "cursor-pointer",
-                    filteredRoutes.length > 0 && "mt-1 border-t pt-2",
-                  )}
-                  onSelect={() => handleAdd(customPath)}
-                >
-                  <IconPlus className="size-4" />
-                  {t("designEditor.addLocalhostScreen.useCustomPath", {
-                    path: customPath,
-                  })}
-                </CommandItem>
-              ) : null}
-            </CommandGroup>
-          </CommandList>
-        </Command>
-      </DialogContent>
+                )}
+              </AutocompleteItem>
+            )}
+          </AutocompleteList>
+        </Autocomplete>
+      </DialogPopup>
     </Dialog>
   );
 }

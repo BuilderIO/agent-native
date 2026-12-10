@@ -71,12 +71,12 @@ export function getLaunchDarklyClient(): Promise<LaunchDarklyClient | null> {
   const pending = (async () => {
     const { init } = await loadOptionalPeer(
       LAUNCH_DARKLY_PACKAGE_ID,
-      () => import(/* @vite-ignore */ LAUNCH_DARKLY_PACKAGE_ID),
+      () => import("@launchdarkly/node-server-sdk"),
     );
     const client = init(sdkKey) as unknown as LaunchDarklyClient;
     state[CLIENT_KEY] = client;
 
-    withTimeout(client.waitForInitialization(), INIT_TIMEOUT_MS).catch(
+    await withTimeout(client.waitForInitialization(), INIT_TIMEOUT_MS).catch(
       (error: unknown) => {
         console.warn(
           `[launchdarkly] client did not confirm initialization within ${INIT_TIMEOUT_MS}ms; evaluating against callers' defaults until it connects.`,

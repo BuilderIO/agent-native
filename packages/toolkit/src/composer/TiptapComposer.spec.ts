@@ -7,6 +7,7 @@ import {
   type AttachmentAdapter,
 } from "@assistant-ui/react";
 import { Editor } from "@tiptap/core";
+import { EditorView } from "@tiptap/pm/view";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { toast } from "sonner";
@@ -17,7 +18,7 @@ vi.mock("sonner", () => ({
 }));
 
 import { AssistantUiStaleIndexErrorBoundary } from "../app/chat/composer/assistant-ui-recovery.js";
-import { TooltipProvider } from "../ui/tooltip.js";
+import { TooltipProvider } from "../ui/base-ui/tooltip.js";
 import { getComposerDraftKey } from "./draft-key.js";
 import { PromptComposer } from "./PromptComposer.js";
 import { ComposerRuntimeAdaptersProvider } from "./runtime-adapters.js";
@@ -627,6 +628,77 @@ describe("createTiptapComposerExtensions", () => {
     expect(
       container.querySelector(".agent-composer-prosemirror")?.textContent,
     ).toBe("");
+  });
+
+  it("focuses, fills, and selects without scrolling when the caller prevents it", async () => {
+    const focusRef = React.createRef<TiptapComposerHandle>();
+    const dispatch = vi.spyOn(EditorView.prototype, "dispatch");
+    const scrollRequests = () =>
+      dispatch.mock.calls.filter(
+        ([transaction]) => transaction.scrolledIntoView,
+      ).length;
+    function Harness() {
+      const runtime = useLocalRuntime(emptyChatModelAdapter);
+      return React.createElement(
+        AssistantRuntimeProvider,
+        { runtime },
+        React.createElement(
+          TooltipProvider,
+          null,
+          React.createElement(TiptapComposer, {
+            focusRef,
+            draftScope: "focus-without-scroll",
+            includeDefaultSlashSkills: false,
+            plusMenuMode: "hidden",
+            voiceEnabled: false,
+          }),
+        ),
+      );
+    }
+    const nextFrame = () =>
+      act(
+        async () =>
+          new Promise<void>((resolve) =>
+            window.requestAnimationFrame(() => resolve()),
+          ),
+      );
+    const editable = () =>
+      container.querySelector<HTMLElement>(".agent-composer-prosemirror");
+    const blur = () => act(() => editable()?.blur());
+
+    try {
+      act(() => root.render(React.createElement(Harness)));
+      await vi.waitFor(() => expect(editable()).not.toBeNull());
+      await nextFrame();
+      dispatch.mockClear();
+
+      act(() => focusRef.current?.focus({ preventScroll: true }));
+      await nextFrame();
+      expect(document.activeElement).toBe(editable());
+      blur();
+      act(() =>
+        focusRef.current?.setText("Reply text", undefined, {
+          preventScroll: true,
+        }),
+      );
+      await nextFrame();
+      blur();
+      act(() =>
+        focusRef.current?.setSelection(1, 3, "forward", {
+          preventScroll: true,
+        }),
+      );
+      await nextFrame();
+      expect(document.activeElement).toBe(editable());
+      expect(scrollRequests()).toBe(0);
+
+      blur();
+      act(() => focusRef.current?.focus());
+      await nextFrame();
+      expect(scrollRequests()).toBeGreaterThan(0);
+    } finally {
+      dispatch.mockRestore();
+    }
   });
 
   it("does not hand a draft from another session to a fresh composer", async () => {
@@ -2921,7 +2993,7 @@ describe("createTiptapComposerExtensions", () => {
         },
         1,
       ),
-    ).toEqual({ top: 180, left: 24, width: 640 });
+    ).toEqual({ top: 180, bottom: 260, left: 24, width: 640, caretLeft: 96 });
 
     root.remove();
   });
@@ -3030,8 +3102,7 @@ describe("createTiptapComposerExtensions", () => {
 
   it("caps the model picker height without forcing empty vertical space", () => {
     expect(MODEL_SELECTOR_POPOVER_STYLE).toMatchObject({
-      maxHeight:
-        "min(500px, var(--radix-dropdown-menu-content-available-height, 500px))",
+      maxHeight: "min(500px, var(--available-height, 500px))",
     });
     expect(MODEL_SELECTOR_POPOVER_STYLE).not.toHaveProperty("height");
   });

@@ -129,6 +129,13 @@ description: "تشريح defineAction(): المخطط، وrun، وإعداد HTT
             "عندما تكون true (أو عندما تُرجع الدالة الشرطية true)، يكون الفشل بعد كتابة هذا الإجراء نفسه فشلًا معروفًا يمكن للنموذج تصحيحه وإعادة المحاولة، بدلًا من حظر الأداة لبقية الدور الحالي. اخصصه للإجراءات الآمنة لإعادة التشغيل بعد أي خطأ. الرفض قبل أي كتابة لا يحتاج إلى هذا الخيار. راجع الكتابات الآمنة لإعادة المحاولة أدناه.",
         },
         {
+          name: "automatic",
+          type: "boolean | ((input) => boolean)",
+          optional: true,
+          description:
+            'يعلّم كتابة يجريها التطبيق من تلقاء نفسه دون أي إجراء من المستخدم: عند التحميل، أو عند التركيب، أو على مؤقت، أو لتسجيل التجارب والاستخدام. تحمل أحداث action_started وaction_completed وaction_failed الخاصة به action_kind "automatic" بدلًا من "write"، فتستبعده عدّادات استخدام المنتج. الدالة الشرطية تعلّم فقط الاستدعاءات التي تُرجع لها true. يؤثر في التحليلات فقط: لا تضبط readOnly أبدًا لإسكات كتابة.',
+        },
+        {
           name: "agentTool",
           type: "boolean",
           optional: true,
@@ -403,9 +410,9 @@ if (!email) {
 }
 ```
 
-يستقبل المتصفح `{ error, errorCode, details }`. وتُظهرها `useActionQuery()` و`useActionMutation()` و`callAction()` جميعًا ككائن `Error` يحمل `status` و`errorCode` و`details` و`actionMessage`.
+يستقبل المتصفح `{ error, errorCode, details }`. وتُظهرها `useActionQuery()` و`useActionMutation()` و`callAction()` جميعًا ككائن `Error` يحمل `status` و`errorCode` و`details`. اعرض رسالته باستخدام `actionErrorMessage()` الموضحة أدناه.
 
-يحتفظ `error.message` بالبادئة `Action <name> failed:`، وهي بادئة تناسب سجل الطرفية وتبدو في غير موضعها داخل إشعار منبثق. تعيد `actionErrorMessage()` النص الذي كتبه الإجراء فقط، أو `undefined` إن لم يكتبه أحد:
+يحتفظ `error.message` بالبادئة `Action <name> failed:`، وهي بادئة تناسب سجل الطرفية وتبدو في غير موضعها داخل إشعار منبثق. تختار `actionErrorMessage()` الرسالة بهذا الترتيب. يعيد رفض 4xx موثوق وبنوع محدد ومقروء للمستدعي (مثل `fail()`) رسالته. وإن لم توجد، يُعاد نص كتالوج التطبيق المعروف. وإلا تعيد القيمة الاحتياطية التي تمررها، أو `undefined` إن لم تمرر أي قيمة:
 
 ```tsx
 import {
@@ -419,7 +426,7 @@ const reply = useActionMutation("reply-to-email", {
 });
 ```
 
-انقطاع الشبكة، وصفحة الخطأ بصيغة HTML من وسيط، وسطر الحالة المجرد لا يكتب أي منها رسالة. لذا تعيد `undefined` بدلًا من نص قد تعرضه الواجهة عن طريق الخطأ. اقرنها دائمًا بنصوصك أنت.
+لا يكشف فشل الخادم غير المتوقع (`action_execution_failed`)، ولا استجابة 5xx، ولا انقطاع الشبكة، ولا خطأ تحقق، ولا خطأ HTML أو JSON من وسيط، ولا سطر الحالة المجرد، نص الخادم أو الوسيط على أنه رسالة كتبها الإجراء. والرسائل التي يكتبها الإطار للوكيل (`transaction_conflict` و`save_conflict` و`approval_required` و`ui_capability_required`) أو للتحقق من الطلب (`invalid_action_request_body` و`mcp_widget_query_too_large`) ليست نصًا كتبه الإجراء أيضًا. اقرنها دائمًا بنصوصك أنت.
 
 ### ما ينتجه كل طرح {#failure-shapes}
 

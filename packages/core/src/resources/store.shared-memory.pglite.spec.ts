@@ -18,6 +18,7 @@ import type { DbExec } from "../db/client.js";
 import type { Resource } from "./store.js";
 
 vi.mock("../db/client.js", () => ({
+  getEnclosingTransactionDbExec: () => undefined,
   getDbExec: () => sharedClient,
   isProductionServerlessFunctionRuntime: () => false,
   retryOnDdlRace: <T>(fn: () => Promise<T>) => fn(),
@@ -52,7 +53,7 @@ function writeSharedFile(dir: string, name: string, content: string) {
 }
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   sharedClient = {
     async execute(input) {
       if (typeof input === "string") {

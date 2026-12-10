@@ -20,7 +20,13 @@ import {
   normalizedAiFilterLabelId,
 } from "@shared/ai-filter-rules";
 import { isInboxScopedAppLabel } from "@shared/gmail-labels";
+import {
+  inboxFilterParamForView,
+  inboxFilterRequest,
+  withInboxFilter,
+} from "@shared/inbox-filters";
 import { ALL_TAB_PARAM, inboxTabHref } from "@shared/inbox-threads";
+import { STARRED_MAIL_PATH, UNREAD_INBOX_PATH } from "@shared/mail-routes";
 import { mailSettingsRoute } from "@shared/settings-navigation";
 import type { Label, SavedMailFilter } from "@shared/types";
 import {
@@ -48,6 +54,11 @@ import { toast } from "sonner";
 
 import type { ComposePaletteCommands } from "@/components/email/ComposeModal";
 import { DraftConflictPrompt } from "@/components/email/DraftConflictPrompt";
+import {
+  LabelPicker,
+  useApplyLabel,
+  type LabelChoice,
+} from "@/components/email/LabelPicker";
 import { SnoozeModal } from "@/components/email/SnoozeModal";
 import { GoogleConnectBanner } from "@/components/GoogleConnectBanner";
 import { AiInboxSetup } from "@/components/onboarding/AiInboxSetup";
@@ -72,6 +83,7 @@ import {
   DRAFT_SAVE_FAILED_EVENT,
   useComposeState,
 } from "@/hooks/use-compose-state";
+import { useCopyEmailLink } from "@/hooks/use-copy-email-link";
 import { useQueuedDraftCount } from "@/hooks/use-draft-queue";
 import {
   useLabels,
@@ -109,6 +121,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { runUndo } from "@/hooks/use-undo";
 import { shouldOfferGoogleOAuthSetup } from "@/lib/google-oauth-setup";
 import {
+  LEGACY_FILTER_VIEW_IDS,
   OTHER_INBOX_TAB_PARAM,
   isInboxScopedLabel,
   pinnedTriageLabels,
@@ -119,6 +132,7 @@ import {
   resolveInboxEmailQueryScope,
   filterInboxTabEmails,
 } from "@/lib/inbox-tabs";
+import { mailViewHasThreadLinks } from "@/lib/mail-routes";
 import { isMcpEmbedSurface } from "@/lib/mcp-embed";
 import {
   clearThreadCache,
@@ -244,6 +258,29 @@ function shortLabelName(name: string): string {
   return name;
 }
 
+export interface PreSearchView {
+  view: string;
+  label: string | null;
+  tab: string | null;
+  filter: string | null;
+  inboxFilter: string;
+}
+
+export function preSearchPath({
+  view,
+  label,
+  tab,
+  filter,
+  inboxFilter,
+}: PreSearchView): string {
+  const params = new URLSearchParams();
+  if (label) params.set("label", label);
+  if (tab) params.set("tab", tab);
+  if (filter) params.set("filter", filter);
+  const search = params.toString();
+  return withInboxFilter(`/${view}${search ? `?${search}` : ""}`, inboxFilter);
+}
+
 export function buildLabelDisplayNames(
   labels: readonly Label[],
 ): Map<string, string> {
@@ -273,6 +310,42 @@ export interface LabelTreeRow {
   label: Label;
   depth: number;
   displayName: string;
+}
+
+export function sidebarLabelTabs<
+  T extends { pinnedId?: string; filterId?: string },
+>(tabs: readonly T[]): T[] {
+  return tabs.filter(
+    (tab) => tab.pinnedId !== undefined || tab.filterId !== undefined,
+  );
+}
+
+export function inboxTabLinkHref(
+  tab: { id: string; kind: string },
+  labels: readonly Label[],
+  inboxFilter: string,
+): string {
+  return tab.kind === "label" && !isInboxScopedLabel(tab.id, labels)
+    ? labelTabHref(tab.id, labels)
+    : withInboxFilter(inboxTabHref(tab.id), inboxFilter);
+}
+
+export function pinPickerLabels(
+  labels: readonly Label[],
+  systemViewIds: readonly string[],
+  aiTagIds: ReadonlySet<string>,
+): Label[] {
+  const excluded = new Set([
+    "inbox",
+    ...LEGACY_FILTER_VIEW_IDS,
+    ...systemViewIds,
+  ]);
+  return labels.filter(
+    (label) =>
+      !excluded.has(label.id) &&
+      !aiTagIds.has(label.id) &&
+      !aiTagIds.has(normalizedAiFilterLabelId(label.name)),
+  );
 }
 
 export function labelTreeRows(labels: readonly Label[]): LabelTreeRow[] {
@@ -315,17 +388,39 @@ export function reorderById<T>(
   return next;
 }
 
+export function isInboxSyncing(
+  metadata:
+    | {
+        syncing?: boolean;
+        accounts: readonly { state: string; backfillPending?: boolean }[];
+      }
+    | undefined,
+  read: { freshness: string } | undefined,
+): boolean {
+  if ((read?.freshness ?? "live") !== "live") return false;
+  return (
+    metadata?.syncing === true ||
+    (metadata?.accounts.some(
+      (account) =>
+        account.state === "ready" && account.backfillPending === true,
+    ) ??
+      false)
+  );
+}
+
 interface AppLayoutProps {
   children: React.ReactNode;
 }
 
 const collapsibleViews = [
-  { id: "unread", labelKey: "mail.views.unread" },
-  { id: "starred", labelKey: "mail.views.starred" },
   { id: "sent", labelKey: "mail.views.sent" },
   { id: "drafts", labelKey: "mail.views.drafts" },
   { id: "archive", labelKey: "mail.views.archive" },
   { id: "trash", labelKey: "mail.views.trash" },
+];
+const headerOnlyViews = [
+  { id: "snoozed", labelKey: "mail.views.snoozed" },
+  { id: "scheduled", labelKey: "mail.views.scheduled" },
 ];
 const filteredView = {
   id: AI_FILTER_LABEL,
@@ -473,6 +568,9 @@ function AppLayoutInner({ children }: AppLayoutProps) {
   const queuedDrafts = useQueuedDraftCount();
   const [searchParams] = useSearchParams();
   const activeSearchQuery = searchParams.get("q");
+  const viewFilter = inboxFilterParamForView(view, searchParams);
+  const requestFilter = inboxFilterRequest(viewFilter);
+  const inboxFilter = view === "inbox" ? requestFilter : "";
   const activeLabel = searchParams.get("label");
   const activeInboxTab = searchParams.get("tab");
   const activeFilterId = searchParams.get("filter");
@@ -491,16 +589,12 @@ function AppLayoutInner({ children }: AppLayoutProps) {
       { replace: true },
     );
   }, [location.pathname, navigate, searchParams]);
-  const preSearchViewRef = useRef<{
-    view: string;
-    label: string | null;
-    tab: string | null;
-    filter: string | null;
-  }>({
+  const preSearchViewRef = useRef<PreSearchView>({
     view,
     label: activeLabel,
     tab: activeInboxTab,
     filter: activeFilterId,
+    inboxFilter: viewFilter,
   });
   useEffect(() => {
     if (!activeSearchQuery) {
@@ -509,18 +603,21 @@ function AppLayoutInner({ children }: AppLayoutProps) {
         label: activeLabel,
         tab: activeInboxTab,
         filter: activeFilterId,
+        inboxFilter: viewFilter,
       };
     }
-  }, [view, activeLabel, activeInboxTab, activeFilterId, activeSearchQuery]);
-  const restorePreSearchPath = useCallback(() => {
-    const { view: v, label: l, tab, filter } = preSearchViewRef.current;
-    const params = new URLSearchParams();
-    if (l) params.set("label", l);
-    if (tab) params.set("tab", tab);
-    if (filter) params.set("filter", filter);
-    const search = params.toString();
-    return `/${v}${search ? `?${search}` : ""}`;
-  }, []);
+  }, [
+    view,
+    activeLabel,
+    activeInboxTab,
+    activeFilterId,
+    viewFilter,
+    activeSearchQuery,
+  ]);
+  const restorePreSearchPath = useCallback(
+    () => preSearchPath(preSearchViewRef.current),
+    [],
+  );
   const prevSearchQueryRef = useRef(activeSearchQuery);
   useEffect(() => {
     if (prevSearchQueryRef.current && !activeSearchQuery) {
@@ -665,6 +762,7 @@ function AppLayoutInner({ children }: AppLayoutProps) {
     accountEmails: inboxAccountEmails,
     limit: INBOX_PAGE_SIZE,
     offset: 0,
+    ...(inboxFilter ? { inboxFilter } : {}),
   };
   const inboxThreads = useInboxThreads(inboxThreadInput);
   const inboxRawPage = queryClient.getQueryData<
@@ -695,12 +793,7 @@ function AppLayoutInner({ children }: AppLayoutProps) {
     ? (resolvedInboxTab ?? inboxThreads.data?.tabs[0]?.id)
     : (inboxThreads.data?.activeTabId ?? resolvedInboxTab);
   const inboxIsFetching = inboxThreads.isFetching;
-  const inboxSyncing =
-    inboxMetadata?.syncing === true ||
-    inboxMetadata?.accounts.some(
-      (account) =>
-        account.state === "ready" && account.backfillPending === true,
-    );
+  const inboxSyncing = isInboxSyncing(inboxMetadata, inboxThreads.data?.read);
   const needsReauthAccount = inboxMetadata?.accounts.find(
     (account) => account.state === "needs_reauth",
   );
@@ -783,9 +876,7 @@ function AppLayoutInner({ children }: AppLayoutProps) {
         label:
           tab.kind === "all" ? t("mail.views.all") : (aiTagName ?? tab.name),
         fullLabel: aiTagName ?? label?.name,
-        href: mailboxWideLabelTab
-          ? labelTabHref(tab.id, labels)
-          : inboxTabHref(tab.id),
+        href: inboxTabLinkHref(tab, labels, view === "inbox" ? viewFilter : ""),
         isActive:
           (view === "inbox" && activeInboxTabId === tab.id) ||
           (mailboxWideLabelTab && activeLabel === tab.id && view === "all"),
@@ -803,6 +894,7 @@ function AppLayoutInner({ children }: AppLayoutProps) {
     activeLabel,
     activeInboxTabId,
     aiTagDisplayNames,
+    viewFilter,
     inboxTabs,
     labels,
     labelsFailed,
@@ -829,7 +921,7 @@ function AppLayoutInner({ children }: AppLayoutProps) {
 
   const sidebarLabels = useMemo<MailSidebarLabel[]>(
     () =>
-      dataTabs.map((tab) => ({
+      sidebarLabelTabs(dataTabs).map((tab) => ({
         id: tab.id,
         href: tab.href,
         label: tab.label,
@@ -843,25 +935,25 @@ function AppLayoutInner({ children }: AppLayoutProps) {
   );
 
   // Is current view one of the hidden ones? If so force-show it
-  const currentHiddenView = hiddenViews.find(
-    (v) =>
-      v.id === view ||
-      (v.id === AI_FILTER_LABEL &&
-        view === "all" &&
-        activeLabel === AI_FILTER_LABEL),
-  );
+  const currentHiddenView =
+    hiddenViews.find(
+      (v) =>
+        v.id === view ||
+        (v.id === AI_FILTER_LABEL &&
+          view === "all" &&
+          activeLabel === AI_FILTER_LABEL),
+    ) ?? headerOnlyViews.find((v) => v.id === view);
   const currentInHidden = currentHiddenView !== undefined;
 
-  const userLabels = useMemo(() => {
-    const aiTagIds = new Set(aiTags.map((tag) => tag.id));
-    const filtered = labels.filter(
-      (l) =>
-        !["inbox", ...systemViews.map((v) => v.id)].includes(l.id) &&
-        !aiTagIds.has(l.id) &&
-        !aiTagIds.has(normalizedAiFilterLabelId(l.name)),
-    );
-    return filtered;
-  }, [aiTags, labels, systemViews]);
+  const userLabels = useMemo(
+    () =>
+      pinPickerLabels(
+        labels,
+        systemViews.map((v) => v.id),
+        new Set(aiTags.map((tag) => tag.id)),
+      ),
+    [aiTags, labels, systemViews],
+  );
 
   const handleCompose = useCallback(() => {
     trackEvent("compose_opened", {
@@ -881,7 +973,6 @@ function AppLayoutInner({ children }: AppLayoutProps) {
 
   const isMailboxView = [
     "inbox",
-    "starred",
     "sent",
     "drafts",
     "archive",
@@ -920,6 +1011,7 @@ function AppLayoutInner({ children }: AppLayoutProps) {
         isMailboxView &&
         (view !== "inbox" ||
           (hasAccounts ? !useInboxThreadsForActionTargets : googleStatusReady)),
+      inboxFilter: requestFilter,
     },
   );
   const currentViewEmails = useInboxThreadsForActionTargets
@@ -1058,6 +1150,20 @@ function AppLayoutInner({ children }: AppLayoutProps) {
       { onSuccess: () => toast(t("mail.toasts.threadMuted")) },
     );
   }, [threadId, targetEmail, muteThread, dismissEmail, t]);
+
+  const copyEmailLink = useCopyEmailLink();
+  const copyLinkThreadId = mailViewHasThreadLinks(view) ? threadId : undefined;
+
+  const applyLabel = useApplyLabel();
+  const [newLabelOpen, setNewLabelOpen] = useState(false);
+  const createSidebarLabel = useCallback(
+    async (choice: LabelChoice) => {
+      const label = await applyLabel("create", choice, []);
+      if (label && !pinnedLabels.includes(label.id))
+        updateSettings.mutate({ pinnedLabels: [...pinnedLabels, label.id] });
+    },
+    [applyLabel, pinnedLabels, updateSettings],
+  );
 
   const togglePinned = useCallback(
     (id: string) => {
@@ -1362,7 +1468,7 @@ function AppLayoutInner({ children }: AppLayoutProps) {
       key: "U",
       shift: true,
       handler: () => {
-        void navigate("/unread");
+        void navigate(UNREAD_INBOX_PATH);
       },
     },
     { key: "c", handler: handleCompose },
@@ -1413,7 +1519,12 @@ function AppLayoutInner({ children }: AppLayoutProps) {
         void invalidateInboxThreads(queryClient);
       },
     },
-    { keys: ["g", "s"], handler: () => navigate("/starred") },
+    {
+      keys: ["g", "s"],
+      handler: () => {
+        void navigate(STARRED_MAIL_PATH);
+      },
+    },
     { keys: ["g", "t"], handler: () => navigate("/sent") },
     { keys: ["g", "d"], handler: () => navigate("/drafts") },
     { keys: ["g", "a"], handler: () => navigate("/all") },
@@ -1438,6 +1549,7 @@ function AppLayoutInner({ children }: AppLayoutProps) {
           labels={sidebarLabels}
           inboxUnreadCount={inboxSidebarUnreadCount}
           queuedDraftCount={queuedDrafts.count}
+          onNewLabel={() => setNewLabelOpen(true)}
           mobileOpen={mobileSidebarOpen}
           onMobileOpenChange={setMobileSidebarOpen}
           className="row-span-2"
@@ -1660,20 +1772,6 @@ function AppLayoutInner({ children }: AppLayoutProps) {
             </div>
           </>
 
-          {inboxSyncing && (
-            <span
-              className="flex shrink-0 items-center text-muted-foreground"
-              role="status"
-              aria-label={t("mail.inbox.syncing")}
-              title={t("mail.inbox.syncing")}
-            >
-              <IconRefresh
-                aria-hidden="true"
-                className="h-3 w-3 animate-spin"
-              />
-            </span>
-          )}
-
           {headerActions && (
             <div className="flex shrink-0 items-center gap-1">
               {headerActions}
@@ -1722,10 +1820,9 @@ function AppLayoutInner({ children }: AppLayoutProps) {
             />
           )}
 
-          {/* Manual refresh — auto-poll backs off on error, but users
-                  still want a button to force a fresh fetch on demand. The
-                  spin animation only fires on user click, never on background
-                  poll-driven fetches. */}
+          <span className="sr-only" role="status">
+            {inboxSyncing ? t("mail.inbox.syncing") : ""}
+          </span>
           <Tooltip>
             <TooltipTrigger asChild>
               <button
@@ -1753,12 +1850,16 @@ function AppLayoutInner({ children }: AppLayoutProps) {
                 <IconRefresh
                   className={cn(
                     "h-4 w-4",
-                    isManuallyRefreshing && "animate-spin",
+                    (isManuallyRefreshing || inboxSyncing) && "animate-spin",
                   )}
                 />
               </button>
             </TooltipTrigger>
-            <TooltipContent>{t("mail.toolbar.refreshInbox")}</TooltipContent>
+            <TooltipContent>
+              {inboxSyncing
+                ? t("mail.inbox.syncing")
+                : t("mail.toolbar.refreshInbox")}
+            </TooltipContent>
           </Tooltip>
 
           {/* Compose — prominent outline button */}
@@ -2053,6 +2154,12 @@ function AppLayoutInner({ children }: AppLayoutProps) {
           </Suspense>
         );
       })()}
+      <LabelPicker
+        request={newLabelOpen ? { action: "create" } : null}
+        labels={labels}
+        onClose={() => setNewLabelOpen(false)}
+        onPick={(choice) => void createSidebarLabel(choice)}
+      />
       <CommandPalette
         open={paletteOpen}
         onOpenChange={handlePaletteOpenChange}
@@ -2063,6 +2170,15 @@ function AppLayoutInner({ children }: AppLayoutProps) {
         onSpam={handleSpam}
         onBlockSender={handleBlockSender}
         onMuteThread={handleMuteThread}
+        onCopyLink={
+          copyLinkThreadId
+            ? () =>
+                void copyEmailLink(
+                  copyLinkThreadId,
+                  searchParams.get("accountEmail") ?? targetEmail?.accountEmail,
+                )
+            : undefined
+        }
         hasEmail={!!targetEmail}
         isComposeContext={paletteOpenedFromCompose}
         onSend={
@@ -2131,7 +2247,7 @@ function StandardLayout({ children }: AppLayoutProps) {
     if (location.pathname === "/agent") return t("settings.agentTitle");
     if (location.pathname === "/team") return t("mail.pages.team");
     if (location.pathname.startsWith("/draft-queue"))
-      return t("mail.views.draftQueue");
+      return t("mail.draftQueue.title");
     if (location.pathname.startsWith("/extensions"))
       return t("mail.views.extensions");
     return t("mail.appName");

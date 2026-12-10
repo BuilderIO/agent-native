@@ -45,10 +45,10 @@ export function findWhitespaceFlexibleMatches(
 ): { start: number; end: number }[] {
   const pattern = escapeRegExp(search).replace(/\s+/g, "\\s+");
   const boundary = /^\s/.test(search) ? "(?<!\\s)" : "";
-  const re = new RegExp(`${boundary}(?=(${pattern}))`, "g");
+  const re = new RegExp(`${boundary}(?=(?<m>${pattern}))`, "g");
   const matches: { start: number; end: number }[] = [];
   for (const match of content.matchAll(re)) {
-    const matched = match.at(1);
+    const matched = match.groups?.m;
     if (matched === undefined) continue;
     matches.push({ start: match.index, end: match.index + matched.length });
   }
@@ -79,12 +79,12 @@ export function applyOneEdit(
         ? `${exact} places (exact) and ${flexible} places (whitespace-insensitive)`
         : `${flexible} places (whitespace-insensitive)`;
     throw new ApplyEditConflictError(
-      `Edit ${index + 1}: "search" matched ${detail} — add more surrounding context so it matches exactly one location.`,
+      `Edit ${index + 1}: "search" matched ${detail}${matchLinesHint(content, matches)} — add more surrounding context so it matches exactly one location.`,
       "ambiguous",
     );
   }
-  const only = matches.at(0);
-  if (flexible === 1 && only) {
+  const only = flexible === 1 ? matches[0] : undefined;
+  if (only) {
     return `${content.slice(0, only.start)}${replace}${content.slice(only.end)}`;
   }
 
@@ -92,6 +92,19 @@ export function applyOneEdit(
     `Edit ${index + 1}: search text was not found in the file.${nearMissHint(content, search)} Read the current file (get-design-snapshot) and copy the exact text you want to change.`,
     "not_found",
   );
+}
+
+const MAX_LISTED_MATCH_LINES = 8;
+
+function matchLinesHint(content: string, matches: { start: number }[]): string {
+  const lines = matches
+    .slice(0, MAX_LISTED_MATCH_LINES)
+    .map((m) => content.slice(0, m.start).split("\n").length);
+  const more =
+    matches.length > lines.length
+      ? `, +${matches.length - lines.length} more`
+      : "";
+  return ` (starting at line ${lines.join(", ")}${more})`;
 }
 
 function nearMissHint(content: string, search: string): string {
