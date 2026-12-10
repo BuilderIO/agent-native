@@ -2161,6 +2161,23 @@ export function embedApp(
       return !!app && !openAiBridge && !isEmbedStartUrl(src) && !shouldTransplantAppDocument();
     }
 
+    function canUseCookies() {
+      try {
+        void document.cookie;
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function liveEmbedStartUrl() {
+      if (!openStartUrl || openStartUrl === spentStartUrl) return "";
+      const expiresAt = finiteNumber(
+        objectValue(toolResponseMetadata["agent-native/embedStart"]).expiresAt,
+      );
+      return expiresAt && Date.now() >= expiresAt ? "" : openStartUrl;
+    }
+
     function isCurrentFrameUrl(src) {
       try {
         return new URL(src, window.location.href).href === window.location.href;
@@ -2593,7 +2610,7 @@ export function embedApp(
         notifyHostHeight();
         return;
       }
-      let launchUrl = (openStartUrl !== spentStartUrl && openStartUrl) || openUrl;
+      let launchUrl = liveEmbedStartUrl() || openUrl;
       if (!launchUrl) {
         renderAppLaunchError("Open link was not available.");
         return;
@@ -2627,7 +2644,7 @@ export function embedApp(
           renderFrame(embedUrl);
           return;
         }
-        if (shouldDirectRenderKnownAppRoute(embedUrl)) {
+        if (shouldDirectRenderKnownAppRoute(embedUrl) && canUseCookies()) {
           renderFrame(embedUrl);
           return;
         }
