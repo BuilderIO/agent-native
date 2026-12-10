@@ -266,4 +266,18 @@ describe("credential read order", () => {
       ).resolves.toBe(true);
     });
   });
+
+  it("keeps an owner's other first-read choices when their first act is a switch", async () => {
+    mocks.readRole.mockResolvedValue("owner");
+    holdsPersonally(["OPENAI_API_KEY", "STRIPE_SECRET_KEY"]);
+    await writeCredentialChoice({
+      email: EMAIL,
+      orgId: "org-1",
+      key: "OPENAI_API_KEY",
+      use: "personal",
+    });
+    expect(mocks.settings.get(CHOICES)).toEqual({
+      shared: ["STRIPE_SECRET_KEY"],
+    });
+  });
 });

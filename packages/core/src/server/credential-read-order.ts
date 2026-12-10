@@ -167,6 +167,7 @@ export async function writeCredentialChoice(input: {
   const orgId = input.orgId.trim();
   const name = credentialChoiceName(input.key);
   try {
+    await readChoices(email, orgId);
     await mutateUserSetting(email, choicesSettingKey(orgId), (current) => {
       const shared = new Set(sharedNames(current));
       if (input.use === "shared") shared.add(name);
