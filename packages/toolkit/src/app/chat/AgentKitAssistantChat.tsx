@@ -2149,15 +2149,7 @@ const AgentKitAssistantChatBody = forwardRef<
   const resumedAfterSetupRef = useRef(new Set<string>());
   const t = useT();
   const providerChecksEnabled = !isLocalRuntimeEngine(props.selectedEngine);
-  const readinessSource = useMemo(
-    () => ({
-      statusUrl: agentEngineStatusUrlForChatApi(
-        props.apiUrl ?? agentNativePath("/_agent-native/agent-chat"),
-      ),
-      credentials: "include" as const,
-    }),
-    [props.apiUrl],
-  );
+  const readinessSource = useChatReadinessSource(props.apiUrl);
   const readiness = useAgentEngineConfigured(providerChecksEnabled, {
     tabId: props.tabId,
     threadId,
@@ -5891,6 +5883,18 @@ export function partitionComposerContextItemsForComposer(
   };
 }
 
+function useChatReadinessSource(apiUrl: string | undefined) {
+  return useMemo(
+    () => ({
+      statusUrl: agentEngineStatusUrlForChatApi(
+        apiUrl ?? agentNativePath("/_agent-native/agent-chat"),
+      ),
+      credentials: "include" as const,
+    }),
+    [apiUrl],
+  );
+}
+
 function AgentKitComposerSurface({
   threadId,
   props,
@@ -5981,6 +5985,7 @@ function AgentKitComposerSurface({
   onImplementPlan: () => boolean;
 }) {
   const t = useT();
+  const readinessSource = useChatReadinessSource(props.apiUrl);
   const [composerError, setComposerError] = useState<string | null>(null);
   useEffect(() => setComposerError(null), [threadId]);
   React.useLayoutEffect(() => {
@@ -6400,6 +6405,7 @@ function AgentKitComposerSurface({
           isReferenceTarget={props.isReferenceTarget !== false}
           autoFocus={props.composerAutoFocus !== false}
           requireAgentEngine
+          agentEngineSource={readinessSource}
           disabled={
             providerBlocksComposer || props.composerDisabled || isRestoring
           }

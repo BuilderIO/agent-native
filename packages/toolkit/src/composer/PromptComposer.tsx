@@ -63,6 +63,7 @@ import {
 import {
   type ComposerTranslate,
   type EngineModelGroup,
+  type ComposerAgentEngineSource,
   type ComposerAgentEngineState,
   type AgentChatContextItem,
   type ReasoningEffort,
@@ -184,6 +185,7 @@ export interface PromptComposerProps {
   submissionScopeKey?: string;
   /** Require the Agent-Native readiness check for this agent chat composer. */
   requireAgentEngine?: boolean;
+  agentEngineSource?: ComposerAgentEngineSource;
   /** Hide the local setup card when the host shows the same card beside the composer. */
   showMissingApiKeySetup?: boolean;
   /**
@@ -908,6 +910,7 @@ function PromptComposerInner({
   initialReferences,
   modeControl,
   requireAgentEngine = false,
+  agentEngineSource,
   planCommand,
   toolbarSlot,
   contextUsageSlot,
@@ -1060,6 +1063,7 @@ function PromptComposerInner({
     requireAgentEngine && !hostChat && !isLocalRuntimeEngine(readinessEngine);
   const agentEngineConfigured = modelsAdapter.useAgentEngineConfigured!(
     engineStatusChecksEnabled,
+    agentEngineSource ? { source: agentEngineSource } : undefined,
   );
   const engineState = engineStatusChecksEnabled
     ? agentEngineConfigured.state
@@ -1121,11 +1125,13 @@ function PromptComposerInner({
       return await fetchConfiguredState(true, {
         fresh: false,
         timeoutMs: 10_000,
+        ...(agentEngineSource ? { source: agentEngineSource } : {}),
       });
     } catch {
       return "unavailable" as const;
     }
   }, [
+    agentEngineSource,
     engineStatusChecksEnabled,
     modelsAdapter.fetchAgentEngineConfiguredState,
   ]);

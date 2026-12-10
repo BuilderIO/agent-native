@@ -2216,6 +2216,52 @@ describe("controlled composer context", () => {
     },
   );
 
+  it("checks the host's readiness source before and while sending", async () => {
+    const source = {
+      statusUrl: "https://clips.example.test/_agent-native/agent-engine/status",
+      credentials: "include" as const,
+    };
+    const composerRef = React.createRef<TiptapComposerHandle>();
+    const onSubmit = vi.fn();
+    const useReadiness = vi.fn((..._args: unknown[]) => ({
+      state: "configured" as const,
+      missing: false,
+    }));
+    const fetchReadiness = vi.fn(async () => "configured" as const);
+    await act(async () =>
+      root.render(
+        <ComposerRuntimeAdaptersProvider
+          adapters={{
+            models: {
+              useAgentEngineConfigured: useReadiness,
+              fetchAgentEngineConfiguredState: fetchReadiness,
+            },
+          }}
+        >
+          <PromptComposer
+            composerRef={composerRef}
+            onSubmit={onSubmit}
+            showModelSelector={false}
+            requireAgentEngine
+            agentEngineSource={source}
+            includeDefaultSlashSkills={false}
+          />
+        </ComposerRuntimeAdaptersProvider>,
+      ),
+    );
+    await act(async () =>
+      expect(await composerRef.current?.submitWithText("Ready")).toBe(true),
+    );
+
+    expect(useReadiness).toHaveBeenLastCalledWith(true, { source });
+    expect(fetchReadiness).toHaveBeenCalledWith(true, {
+      fresh: false,
+      timeoutMs: 10_000,
+      source,
+    });
+    expect(onSubmit).toHaveBeenCalledOnce();
+  });
+
   it("resumes an unchanged draft after a blocked send becomes configured", async () => {
     const composerRef = React.createRef<TiptapComposerHandle>();
     const onSubmit = vi.fn();

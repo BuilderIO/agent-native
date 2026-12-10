@@ -2173,13 +2173,12 @@ describe("AgentKitAssistantChat host behavior", () => {
       }),
     );
 
-    expect(chatMocks.readinessOptions).toMatchObject({
-      source: {
-        statusUrl:
-          "https://clips.example.test/_agent-native/agent-engine/status",
-        credentials: "include",
-      },
-    });
+    const source = {
+      statusUrl: "https://clips.example.test/_agent-native/agent-engine/status",
+      credentials: "include",
+    };
+    expect(chatMocks.readinessOptions).toMatchObject({ source });
+    expect(chatMocks.composerProps.agentEngineSource).toEqual(source);
   });
 
   it("asks for a title on the engine and model the first prompt was sent with", async () => {
