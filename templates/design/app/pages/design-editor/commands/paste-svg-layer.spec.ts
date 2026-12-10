@@ -25,7 +25,12 @@ const {
   toastErrorMock: vi.fn(),
 }));
 
-vi.mock("sonner", () => ({ toast: { error: toastErrorMock } }));
+vi.mock("@agent-native/toolkit/ui/base-ui/toast", async () => {
+  const { sonnerShapedToast } =
+    await import("@/test-support/sonner-shaped-toast");
+  const recorded = (() => ({ toast: { error: toastErrorMock } }))();
+  return { toast: sonnerShapedToast(recorded.toast) };
+});
 vi.mock("@/components/design/shader-source-coordination", () => ({
   isShaderWriteInFlight: (fileId: string | undefined) =>
     Boolean(fileId && shaderWrites.has(fileId)),

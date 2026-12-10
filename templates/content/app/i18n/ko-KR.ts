@@ -16,6 +16,22 @@ const database = {
   failedToTurnOnSubItems: "하위 항목을 켜지 못했습니다",
   searchForAParent: "상위 항목 검색",
   removeParent: "상위 항목 제거",
+  dependencies: "종속성",
+  dependenciesBlockedByColumnName: "차단 원인",
+  dependenciesBlockingColumnName: "차단 대상",
+  dependencyLoop:
+    "행은 자기 자신이나, 이미 직접 또는 다른 행을 거쳐 차단하고 있는 행에 의해 차단될 수 없습니다.",
+  dependencyRowNotEditable:
+    "이 행 중 하나를 편집할 수 없어 해당 행의 ‘차단 원인’을 바꿀 수 없습니다.",
+  dependencyChanged: "저장하는 동안 이 행들이 변경되었습니다. 다시 시도하세요.",
+  failedToTurnOnDependencies: "종속성을 켜지 못했습니다",
+  turnOffDependenciesQuestion: "종속성을 끌까요?",
+  turnOffDependenciesDescription:
+    "‘차단 원인’ 및 ‘차단 대상’ 열과 그 안의 모든 링크가 삭제됩니다. 되돌릴 수 없습니다.",
+  turnOff: "끄기",
+  failedToTurnOffDependencies: "종속성을 끄지 못했습니다",
+  searchForABlocker: "이 행들을 차단하는 행 검색",
+  clearBlockedBy: "‘차단 원인’ 비우기",
   fitToWidth: "너비에 맞추기",
   githubLinkTitle: "GitHub 폴더 연결",
   githubNewCollectionTitle: "GitHub 폴더로 새 컬렉션 만들기",
@@ -1590,6 +1606,12 @@ const comments = {
   suggestionRemoveText: "“{{text}}” 삭제",
   suggestionAddParagraph: "단락 “{{text}}” 추가",
   suggestionRemoveParagraph: "단락 “{{text}}” 삭제",
+  suggestionFormat: "“{{text}}” 서식 지정: {{formats}}",
+  suggestionRemoveFormat: "“{{text}}” 서식 제거: {{formats}}",
+  suggestionAddLineBreak: "“{{text}}” 뒤에 줄바꿈 추가",
+  suggestionRemoveLineBreak: "“{{text}}” 뒤의 줄바꿈 제거",
+  suggestionAddParagraphBreak: "“{{text}}” 뒤에 단락 나누기 추가",
+  suggestionRemoveParagraphBreak: "“{{text}}” 뒤의 단락 나누기 제거",
   suggestionDetails: "제안 세부정보",
   proposalEditCount_other: "편집 {{count}}개",
   acceptRemaining: "나머지 수락",
@@ -1700,6 +1722,11 @@ const exactEnglish = {
     suggestionRejectFailed: "제안을 거부하지 못했습니다",
     proposalAcceptFailed: "이 제안들을 수락하지 못했습니다",
     proposalRejectFailed: "이 제안들을 거부하지 못했습니다",
+    suggestionUndoAcceptFailed: "이 제안의 수락을 취소하지 못했습니다",
+    suggestionUndoAcceptEdited:
+      "수락한 뒤 해당 텍스트가 수정되어 수락 상태로 유지됩니다. 텍스트를 직접 되돌려 주세요.",
+    suggestionUndoAcceptDecidedAgain:
+      "그 이후 다시 열리거나 다시 수락되어 현재 상태 그대로 유지됩니다.",
     suggestionDecisionReverted:
       "다시 대기 중입니다. 그 이후에 입력한 내용은 유지됩니다.",
     proposalDecisionReverted:
@@ -2065,6 +2092,9 @@ const overrides = {
     labSubItems: "하위 항목",
     labSubItemsDescription:
       "표 보기와 목록 보기에서 컬렉션의 행을 상위 행 아래에 중첩하고, 각 행의 페이지에 하위 항목을 나열합니다.",
+    labDependencies: "종속성",
+    labDependenciesDescription:
+      "컬렉션에 ‘차단 원인’과 ‘차단 대상’ 열을 추가해 각 행이 어떤 행을 기다리는지 표시할 수 있게 합니다.",
     labSlashAdvancedCode: "고급 코드 블록",
     labSlashAdvancedCodeDescription:
       "슬래시 메뉴에 코드 및 코드 탭 블록을 추가합니다.",
@@ -2233,6 +2263,7 @@ const overrides = {
     t3NewThread: "새 스레드",
     t3PickedThread: "선택한 스레드",
     t3LastAnsweredHere: "이 페이지에서 마지막으로 답한 스레드",
+    t3AnsweringThisDiscussion: "이 토론에 답하고 있는 스레드",
     t3OtherThreads: "최근 스레드",
     t3NoThreads: "일치하는 스레드가 없습니다.",
     t3ThreadsLoadFailed:

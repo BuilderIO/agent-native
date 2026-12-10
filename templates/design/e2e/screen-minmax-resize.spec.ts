@@ -58,16 +58,15 @@ async function addConstraint(
   kind: "min" | "max",
   value: number,
 ) {
+  // oracle-change: W/H are token fields whose list holds Add min/max, and the constraint rows are token fields too
+  await page.getByRole("combobox", { name: `${axis} size in pixels` }).click();
   await page
-    .getByRole("button", { name: `${axis} sizing mode — Fixed`, exact: true })
-    .click();
-  await page
-    .getByRole("menuitem", {
+    .getByRole("option", {
       name: new RegExp(`Add ${kind} ${axis === "W" ? "width" : "height"}`),
     })
     .click();
   const label = `${kind === "min" ? "Min" : "Max"} ${axis === "W" ? "width" : "height"}`;
-  const field = page.getByRole("textbox", { name: label, exact: true });
+  const field = page.getByRole("combobox", { name: label, exact: true });
   await expect(field).toBeVisible();
   await field.fill(String(value));
   await field.press("Enter");
@@ -163,10 +162,11 @@ test("Screen root min/max styles constrain inspector edits and frame resizing", 
     `[data-screen-shell][data-frame-id="${screenId}"]`,
   );
   await shell.locator("[data-frame-title]").click();
-  const width = page.getByRole("textbox", {
+  // oracle-change: W and H are token fields with the combobox role
+  const width = page.getByRole("combobox", {
     name: /^W(?: size in pixels)?$/,
   });
-  const height = page.getByRole("textbox", {
+  const height = page.getByRole("combobox", {
     name: /^H(?: size in pixels)?$/,
   });
   await width.fill("360");
@@ -222,9 +222,10 @@ test("Screen root min/max styles constrain inspector edits and frame resizing", 
     ["Max width", "400"],
     ["Min height", "240"],
     ["Max height", "320"],
-  ]) {
+  ] as const) {
     await expect(
-      page.getByRole("textbox", { name: label, exact: true }),
+      // oracle-change: the min/max constraint rows are token fields with the combobox role
+      page.getByRole("combobox", { name: label, exact: true }),
     ).toHaveValue(value);
   }
   const initialCardBounds = await shell

@@ -6,6 +6,7 @@ import {
   buildReviewThreads,
   type ReviewThread,
 } from "@agent-native/toolkit/app/review";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import {
   buildCodeLayerProjection,
   removeCodeLayerNodeFromHtml,
@@ -17,9 +18,9 @@ import {
   type PenGeometry,
   type PenPath,
 } from "@shared/pen-path";
+import { reviewNodeReference } from "@shared/review-node-reference";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { flushSync } from "react-dom";
-import { toast } from "sonner";
 
 import type { CreatePrimitiveSpec } from "@/components/design/design-canvas/creation";
 import type { ScaleToolControls } from "@/components/design/edit-panel/scale-properties";
@@ -305,7 +306,9 @@ export function useEditorToolsAndVectors({
   const setVectorEditingStateFromMode = useCallback(
     (next: Omit<VectorEditingState, "lastAcceptedPath"> | null) => {
       if (vectorEditingState?.pendingCommit) {
-        toast.info(t("visualEditor.saving"), {
+        toast.add({
+          color: "info",
+          title: t("visualEditor.saving"),
           id: `design-source-linked-edit-pending:${vectorEditingState.screenId}`,
         });
         return false;
@@ -405,9 +408,9 @@ export function useEditorToolsAndVectors({
           submit: true,
         }).then((result) => {
           if (result.delivered === "unconfirmed") {
-            toast.message(t("review.agent.hostChatUnconfirmed"));
+            toast.add({ title: t("review.agent.hostChatUnconfirmed") });
           } else if (!result.delivered) {
-            toast.error(t("review.agent.startFailed"));
+            toast.add({ type: "error", title: t("review.agent.startFailed") });
           }
         });
         return;
@@ -499,7 +502,8 @@ export function useEditorToolsAndVectors({
         setViewMode("overview");
         setActiveFileId(boardTarget ? (boardFileId ?? null) : targetId);
         setOverviewSelectedScreenIds(boardTarget ? [] : [targetId]);
-        setSelectedLayerIdsState(boardTarget ? [] : [targetId]);
+        const nodeId = reviewNodeReference(thread.root).targetNodeId;
+        setSelectedLayerIdsState(boardTarget ? [] : [nodeId ?? targetId]);
         setMode("edit");
       }
       setActiveLeftPanel("threads");
@@ -554,6 +558,7 @@ export function useEditorToolsAndVectors({
             currentUserEmail: session?.email,
             currentTargetId:
               activeFile?.id === boardFileId ? null : activeFile?.id,
+            selectedNodeIds: selectedLayerIdsState,
             screens: reviewPanelScreens,
             signInHref: signInToCommentHref,
             onSelectThread: handleReviewThreadSelect,
@@ -567,6 +572,7 @@ export function useEditorToolsAndVectors({
       id,
       openReviewThreadId,
       reviewPanelScreens,
+      selectedLayerIdsState,
       session?.email,
       signInToCommentHref,
     ],
@@ -1017,7 +1023,10 @@ export function useEditorToolsAndVectors({
         const baseContent = getScreenContent(current.screenId);
         if (!baseContent) {
           vectorCommitOutcomeRef.current = "refused";
-          toast.error(t("designEditor.toasts.vectorEditUnsupported"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.vectorEditUnsupported"),
+          });
           setVectorEditingState((latest) =>
             latest?.layerId === current.layerId &&
             latest.screenId === current.screenId
@@ -1051,7 +1060,10 @@ export function useEditorToolsAndVectors({
             );
         if (nextContent === null) {
           vectorCommitOutcomeRef.current = "refused";
-          toast.error(t("designEditor.toasts.vectorEditUnsupported"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.vectorEditUnsupported"),
+          });
           setVectorEditingState((latest) =>
             latest?.layerId === current.layerId &&
             latest.screenId === current.screenId
@@ -1073,7 +1085,10 @@ export function useEditorToolsAndVectors({
           if (result.status !== "accepted") {
             vectorCommitOutcomeRef.current = result.status;
             if (result.status === "refused") {
-              toast.error(t("editPanel.shaders.saveFailed"));
+              toast.add({
+                type: "error",
+                title: t("editPanel.shaders.saveFailed"),
+              });
             }
             setVectorEditingState((latest) =>
               latest?.layerId === current.layerId &&
@@ -1186,7 +1201,10 @@ export function useEditorToolsAndVectors({
         const baseContent = getScreenContent(current.screenId);
         if (!baseContent) {
           vectorCommitOutcomeRef.current = "refused";
-          toast.error(t("designEditor.toasts.vectorEditUnsupported"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.vectorEditUnsupported"),
+          });
           updatePath(current.lastAcceptedPath, { pendingCommit: false });
           return;
         }
@@ -1202,7 +1220,10 @@ export function useEditorToolsAndVectors({
         );
         if (nextContent === null) {
           vectorCommitOutcomeRef.current = "refused";
-          toast.error(t("designEditor.toasts.vectorEditUnsupported"));
+          toast.add({
+            type: "error",
+            title: t("designEditor.toasts.vectorEditUnsupported"),
+          });
           updatePath(current.lastAcceptedPath, { pendingCommit: false });
           return;
         }
@@ -1218,7 +1239,10 @@ export function useEditorToolsAndVectors({
           );
           vectorCommitOutcomeRef.current = publication.status;
           if (publication.status === "refused") {
-            toast.error(t("editPanel.shaders.saveFailed"));
+            toast.add({
+              type: "error",
+              title: t("editPanel.shaders.saveFailed"),
+            });
           }
           if (publication.status !== "accepted") {
             updatePath(
@@ -1917,6 +1941,7 @@ export function useEditorToolsAndVectors({
     composerContextHasOurKeyRef,
     shapeTool,
     vectorEditingState,
+    handleVectorEditExit,
     setVectorEditingState: setVectorEditingStateFromMode,
     runtimeStructureInsertRevisionRef,
     reviewFocusRequest,

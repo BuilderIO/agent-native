@@ -36,6 +36,14 @@ import {
 } from "./dashboards-store";
 import { mergeDataDictionaryEntry } from "./data-dictionary-overlays";
 import {
+  dbtMetricLookupComplete,
+  summarizeDbtMetricLookup,
+  withLiveDbtMetrics,
+  type DbtMetricLookup,
+  type DbtRepositoryFacts,
+  type DbtSemanticLayerFacts,
+} from "./dbt-metric-catalog";
+import {
   readSourceIndex,
   sourceIndexScanCoverage,
   sourceIndexDictionaryEntries,
@@ -135,7 +143,7 @@ export type AnalyticsQueryCatalogCandidate =
     }
   | {
       kind: "data-dictionary";
-      origin: "data-dictionary" | "source-index";
+      origin: "data-dictionary" | "source-index" | "dbt-semantic-layer";
       score: number;
       matchedTerms: string[];
       exactMatchedTerms?: string[];
@@ -178,6 +186,8 @@ export type AnalyticsQueryCatalogCandidate =
       sourceIndexStaleAfterDays?: number;
       sourceIndexStale?: boolean;
       sourceIndexFreshnessUnknown?: boolean;
+      dbtSemanticLayer?: DbtSemanticLayerFacts;
+      dbtRepository?: DbtRepositoryFacts;
     };
 
 type DashboardPanelCandidate = Extract<
@@ -189,6 +199,10 @@ const dashboardMembershipOutputCache = new WeakMap<
   DashboardPanelCandidate,
   { query: string; result: boolean }
 >();
+
+export type DbtSemanticLayerSearchStatus = ReturnType<
+  typeof summarizeDbtMetricLookup
+>;
 
 export type AnalyticsQueryCatalogSearchResult = {
   candidates: AnalyticsQueryCatalogCandidate[];
@@ -212,6 +226,7 @@ export type AnalyticsQueryCatalogSearchResult = {
   sourceIndexScanCoverage: SourceIndexScanCoverage | null;
   sourceIndexFreshness: SourceIndexFreshness | null;
   sourceIndexSourcesFreshness: SourceIndexSourcesFreshness | null;
+  dbtSemanticLayer: DbtSemanticLayerSearchStatus | null;
 };
 
 export type AnalyticsDictionarySearchResult = {
@@ -227,6 +242,7 @@ export type AnalyticsDictionarySearchResult = {
   sourceIndexScanCoverage: SourceIndexScanCoverage | null;
   sourceIndexFreshness: SourceIndexFreshness | null;
   sourceIndexSourcesFreshness: SourceIndexSourcesFreshness | null;
+  dbtSemanticLayer: DbtSemanticLayerSearchStatus | null;
 };
 
 function text(value: unknown): string {
@@ -2553,6 +2569,7 @@ function dictionaryCandidates(
     if (rawScore <= 0) return [];
     const score = Math.max(1, rawScore - metricNamePenalty);
     const isSourceIndex = entry.sourceIndex === true;
+    const isLiveDbtMetric = entry.liveDbtMetric === true;
     const semanticScope = semanticScopeForDictionaryEntry(entry);
     const entrySourceKind = sourceKind(entry.sourceKind);
     const entryType = sourceEntryType(entry.entryType);
@@ -2569,7 +2586,9 @@ function dictionaryCandidates(
         kind: "data-dictionary" as const,
         origin: isSourceIndex
           ? ("source-index" as const)
-          : ("data-dictionary" as const),
+          : isLiveDbtMetric
+            ? ("dbt-semantic-layer" as const)
+            : ("data-dictionary" as const),
         score:
           score +
           (entry.approved === true && entry.sourceIndexStale !== true ? 12 : 0),
@@ -2666,6 +2685,14 @@ function dictionaryCandidates(
           : {}),
         ...(typeof entry.sourceIndexFreshnessUnknown === "boolean"
           ? { sourceIndexFreshnessUnknown: entry.sourceIndexFreshnessUnknown }
+          : {}),
+        ...(isLiveDbtMetric
+          ? {
+              dbtSemanticLayer: entry.dbtSemanticLayer as DbtSemanticLayerFacts,
+              ...(entry.dbtRepository
+                ? { dbtRepository: entry.dbtRepository as DbtRepositoryFacts }
+                : {}),
+            }
           : {}),
       },
     ];
@@ -3189,17 +3216,18 @@ export async function searchAnalyticsDictionaryCatalog(args: {
   nextPage?: string;
   offset?: number;
   signal?: AbortSignal;
+  liveDbtMetrics?: Promise<DbtMetricLookup>;
 }): Promise<AnalyticsDictionarySearchResult> {
   args.signal?.throwIfAborted();
-  const dictionary = await listDictionaryEntries({
-    email: args.email,
-    orgId: args.orgId,
-  });
+  const [dictionary, dbtLookup] = await Promise.all([
+    listDictionaryEntries({ email: args.email, orgId: args.orgId }),
+    args.liveDbtMetrics,
+  ]);
   args.signal?.throwIfAborted();
   const page = rankAnalyticsQueryCatalogPage({
     search: args.search,
     dashboards: [],
-    dictionaryEntries: dictionary.entries,
+    dictionaryEntries: withLiveDbtMetrics(dictionary.entries, dbtLookup),
     limit: args.limit,
     offset: args.nextPage
       ? decodeSearchCursor(args.search, args.nextPage)
@@ -3219,6 +3247,7 @@ export async function searchAnalyticsDictionaryCatalog(args: {
     sourceIndexScanCoverage: dictionary.sourceIndexScanCoverage,
     sourceIndexFreshness: dictionary.sourceIndexFreshness,
     sourceIndexSourcesFreshness: dictionary.sourceIndexSourcesFreshness,
+    dbtSemanticLayer: dbtLookup ? summarizeDbtMetricLookup(dbtLookup) : null,
   };
 }
 
@@ -3282,32 +3311,39 @@ export async function searchAnalyticsQueryCatalog(args: {
   nextPage?: string;
   offset?: number;
   signal?: AbortSignal;
+  liveDbtMetrics?: Promise<DbtMetricLookup>;
 }): Promise<AnalyticsQueryCatalogSearchResult> {
   args.signal?.throwIfAborted();
   const rankingIntent = stripNonPositiveInstructions(args.search);
   const [
-    summariesResult,
-    dictionaryResult,
-    favoritesResult,
-    dashboardReferencesResult,
-  ] = await Promise.allSettled([
-    listDashboardSummaries(
-      { email: args.email, orgId: args.orgId },
-      {
-        kind: "sql",
-        archived: "active",
-        hidden: "visible",
-        includeCatalogMetadata: true,
-        limit: MAX_CATALOG_DASHBOARD_SUMMARIES + 1,
-      },
-    ),
-    listDictionaryEntries({ email: args.email, orgId: args.orgId }),
-    listFavoriteDashboardIds(args.email),
-    searchDashboardReferencesPage(
-      { email: args.email, orgId: args.orgId },
-      rankingIntent,
-      MAX_CATALOG_DASHBOARD_HYDRATION,
-    ),
+    [
+      summariesResult,
+      dictionaryResult,
+      favoritesResult,
+      dashboardReferencesResult,
+    ],
+    dbtLookup,
+  ] = await Promise.all([
+    Promise.allSettled([
+      listDashboardSummaries(
+        { email: args.email, orgId: args.orgId },
+        {
+          kind: "sql",
+          archived: "active",
+          hidden: "visible",
+          includeCatalogMetadata: true,
+          limit: MAX_CATALOG_DASHBOARD_SUMMARIES + 1,
+        },
+      ),
+      listDictionaryEntries({ email: args.email, orgId: args.orgId }),
+      listFavoriteDashboardIds(args.email),
+      searchDashboardReferencesPage(
+        { email: args.email, orgId: args.orgId },
+        rankingIntent,
+        MAX_CATALOG_DASHBOARD_HYDRATION,
+      ),
+    ]),
+    args.liveDbtMetrics,
   ]);
   args.signal?.throwIfAborted();
   const savedSummaries =
@@ -3324,10 +3360,12 @@ export async function searchAnalyticsQueryCatalog(args: {
       dashboardSearchTruncated,
     });
   }
-  const dictionaryEntries =
+  const dictionaryEntries = withLiveDbtMetrics(
     dictionaryResult.status === "fulfilled"
       ? dictionaryResult.value.entries
-      : [];
+      : [],
+    dbtLookup,
+  );
   const searchedDictionaryEntryCount =
     dictionaryResult.status === "fulfilled"
       ? dictionaryResult.value.searchedEntryCount
@@ -3498,7 +3536,8 @@ export async function searchAnalyticsQueryCatalog(args: {
       dashboardDetailHydrationTruncated ||
       dictionarySearchTruncated ||
       dashboardSearchStatus !== "available" ||
-      dictionarySearchStatus !== "available",
+      dictionarySearchStatus !== "available" ||
+      (dbtLookup !== undefined && !dbtMetricLookupComplete(dbtLookup)),
     searchedDashboardCount,
     dashboardSearchTruncated,
     dashboardDetailHydrationTruncated,
@@ -3536,5 +3575,6 @@ export async function searchAnalyticsQueryCatalog(args: {
       dictionaryResult.status === "fulfilled"
         ? dictionaryResult.value.sourceIndexSourcesFreshness
         : null,
+    dbtSemanticLayer: dbtLookup ? summarizeDbtMetricLookup(dbtLookup) : null,
   };
 }

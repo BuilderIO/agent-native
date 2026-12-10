@@ -280,6 +280,7 @@ const messages: ToolkitAgentChatTranslation = {
     "Use o Builder.io (gratuito) ou configure seu próprio armazenamento de objetos compatível com S3.",
   "onboarding.fileStorage.reconnectBuilder": "Usar Builder.io",
   "onboarding.fileStorage.custom": "Usar chaves personalizadas",
+  "onboarding.fileStorage.setUp": "Configurar armazenamento",
   "onboarding.fileStorage.customDescription":
     "Configure um bucket compatível com S3 com uma URL pública estável.",
   "onboarding.capability.voiceInput.label": "Entrada de voz",
@@ -994,6 +995,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.forking": "Bifurcando...",
   "recovery.newChatHint":
     "Se a nova tentativa resultar no mesmo erro, inicie uma nova sessão de chat e continue a partir das alterações já realizadas.",
+  "recovery.peerEndpointBlocked": "Conexão com o outro agente bloqueada",
+  "recovery.peerEndpointBlockedHint":
+    "A política de rede bloqueou o endereço configurado do outro agente. Um administrador do espaço de trabalho pode verificar a conexão.",
+  "recovery.timeoutHistory": "Histórico de tempo limite excedido",
   "recovery.backgroundTimeout":
     "A execução anterior do agente em segundo plano atingiu o limite de tempo antes de terminar. O trabalho parcial foi preservado; continue ou tente novamente a partir daqui.",
   "recovery.noProgress":
@@ -3841,6 +3846,8 @@ const messages: ToolkitAgentChatTranslation = {
   "toolCells.showEarlierLines": "Mostrar {{count}} linhas anteriores",
   "toolCells.showMoreLines": "Mostrar mais {{count}} linhas",
   "toolCells.partial": "Parcial",
+  "toolCells.callPeer": "Chamar {{agent}}",
+  "toolCells.notRun": "Não executado",
   "toolCells.timedOut": "Tempo esgotado",
   "toolCells.exitCode": "Código de saída {{code}}",
   "toolCells.copyOutput": "Copiar saída",

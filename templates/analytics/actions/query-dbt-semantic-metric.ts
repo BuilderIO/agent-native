@@ -16,6 +16,7 @@ import {
 } from "@agent-native/core/workspace-connections";
 import { z } from "zod";
 
+import { safeDbtMessage } from "../server/lib/dbt-connection";
 import { rowReadiness, tokenConfiguredFor } from "../server/lib/dbt-readiness";
 import { executeProviderApiRequest } from "../server/lib/provider-api";
 import { ANALYTICS_APP_ID } from "../server/lib/provider-credentials";
@@ -631,17 +632,6 @@ function graphQlErrors(value: unknown): {
     if (typeof code === "string") codes.push(code);
   }
   return { messages, codes };
-}
-
-function safeDbtMessage(value: unknown): string {
-  return (typeof value === "string" ? value : "")
-    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[redacted email]")
-    .replace(
-      /\b(?:bearer|api[_ -]?key|secret|password|token)\s*[:=]\s*\S+/gi,
-      "[redacted credential]",
-    )
-    .replace(/https?:\/\/\S+/gi, "[redacted URL]")
-    .slice(0, 600);
 }
 
 function classifyDbtFailure(

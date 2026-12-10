@@ -1332,6 +1332,29 @@ describe("Realtime voice startup and transcript ordering", () => {
     end_ms,
   });
 
+  it("repairs spoken punctuation without changing decimal values or hostnames", () => {
+    const texts: string[] = [];
+    const seq = createRealtimeVoiceTranscriptSequencer((t) =>
+      texts.push(t.text),
+    );
+    seq.handle(
+      liveDelta(
+        "user",
+        "Three , five , eight . Visit example.Com for 3.5",
+        0,
+        1000,
+      ),
+    );
+    seq.handle(
+      liveDelta("assistant", "Working now.Done.February: testing.", 1700, 3100),
+    );
+    seq.handle({ type: "session.closed" });
+    expect(texts).toEqual([
+      "Three, five, eight. Visit example.Com for 3.5",
+      "Working now. Done. February: testing.",
+    ]);
+  });
+
   it("orders GPT-Live turns by speaker", () => {
     const published: Array<{ role: string; text: string }> = [];
     const sequencer = createRealtimeVoiceTranscriptSequencer((transcript) => {

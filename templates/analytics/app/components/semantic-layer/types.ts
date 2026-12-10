@@ -1,6 +1,3 @@
-// One entry from list-data-dictionary `results`. Stored entries come from
-// save-data-dictionary-entry; source-index suggestions (sourceIndex: true,
-// approved: false, aiGenerated: true) come from sourceIndexDictionaryEntries.
 export interface DictionaryEntry {
   id: string;
   metric: string;

@@ -21,6 +21,12 @@
  *           <div class="autocomplete-group-label">
  *           <div class="autocomplete-item"              [data-highlighted] [data-disabled]
  *             an icon, the label, a shortcut           the row's children
+ *           <div class="autocomplete-item">             a media row, in a popup[data-layout="media"]
+ *             <span class="autocomplete-item-media">    the thumbnail, 40 x 32
+ *             <span class="autocomplete-item-text">
+ *               <span class="autocomplete-item-title">     one line, truncates
+ *               <span class="autocomplete-item-subtitle">  muted caption
+ *           <div class="autocomplete-item-skeleton">    a loading row with a media row's geometry
  *         <div class="autocomplete-separator">
  *
  * The field is the input part: the frame is Base UI's input group, so it
@@ -29,8 +35,8 @@
  * and are the combobox's too: every rule below names both parts' classes, and
  * combobox.css adds only the check column and the chips. The popup's size is
  * the input's, so its rows are 24 or 20px tall, as in Select. The variant decides how the highlighted
- * row fills: soft (the default, in gray) with the scale's a3 tint, solid
- * with its solid fill.
+ * row fills: solid (the default, in the accent) with its solid fill, soft
+ * with the scale's a3 tint.
  *
  * The popup is as wide as the field (`--anchor-width`) and as tall as the
  * viewport allows; the list scrolls under the status and empty messages. A
@@ -201,9 +207,8 @@
     -webkit-user-select: none;
     user-select: none;
     outline-style: none;
-    transition-property: color, background-color;
-    transition-duration: var(--duration-2);
-    transition-timing-function: var(--ease-standard);
+    /* No transition: the highlight follows the pointer at once, since a fade
+       on every row it crosses reads as flashing. */
   }
 
   :is(.autocomplete-item, .combobox-item) svg {
@@ -281,6 +286,56 @@
     background-color: var(--line-subtle);
   }
 
+  /* The compact list's concentric corners: see menu.css. A popover that
+     holds a compact list takes the same ring and elevation. */
+  :is(.autocomplete-popup, .combobox-popup)[data-size="sm"],
+  .popover-popup:has(> :is(.autocomplete-list, .combobox-list)[data-size="sm"]),
+  .popover-popup.font-picker-popup {
+    box-shadow:
+      0 0 0 1px var(--gray-a4),
+      var(--shadow-4);
+  }
+
+  :is(
+    .autocomplete-popup,
+    .combobox-popup,
+    .autocomplete-list,
+    .combobox-list
+  )[data-size="sm"] {
+    --_popup-radius: calc(var(--shape-popup) * var(--corner-scale, 1));
+    --_popup-padding: var(--space-1);
+    --_item-radius: max(
+      calc(var(--_popup-radius) - var(--_popup-padding)),
+      0px
+    );
+    --_item-inset: var(--space-2);
+  }
+
+  :is(.autocomplete-list, .combobox-list)[data-size="sm"] {
+    padding: var(--_popup-padding);
+    scroll-padding-block: var(--_popup-padding);
+  }
+
+  :is(
+      .autocomplete-popup,
+      .combobox-popup,
+      .autocomplete-list,
+      .combobox-list
+    )[data-size="sm"]
+    :is(.autocomplete-item, .combobox-item) {
+    border-radius: var(--_item-radius);
+  }
+
+  :is(
+      .autocomplete-popup,
+      .combobox-popup,
+      .autocomplete-list,
+      .combobox-list
+    )[data-size="sm"]
+    :is(.autocomplete-separator, .combobox-separator) {
+    margin-inline: var(--_item-inset);
+  }
+
   @media (forced-colors: active) {
     :is(.autocomplete-popup, .combobox-popup) {
       border: 1px solid ButtonText;
@@ -292,5 +347,94 @@
       outline: 1px solid Highlight;
       outline-offset: -1px;
     }
+  }
+
+  /* ---- media rows: a thumbnail, a title and a caption ---- */
+
+  .autocomplete-popup[data-layout="media"] {
+    min-width: min(
+      max(20rem, var(--anchor-width, 0px)),
+      var(--available-width, 100vi)
+    );
+  }
+
+  .autocomplete-popup[data-layout="media"] .autocomplete-item,
+  .autocomplete-item-skeleton {
+    min-height: var(--size-6);
+    gap: var(--space-3);
+  }
+
+  .autocomplete-item-media {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: var(--size-5);
+    block-size: var(--size-4);
+    overflow: hidden;
+    border-radius: calc(var(--radius-2) * var(--corner-scale, 1));
+    corner-shape: var(--corner-shape, round);
+    background-color: var(--surface-sunken);
+    box-shadow: inset 0 0 0 1px var(--line-subtle);
+  }
+
+  .autocomplete-item-text {
+    display: grid;
+    min-inline-size: 0;
+    flex: 1 1 auto;
+  }
+
+  .autocomplete-item-title,
+  .autocomplete-item-subtitle {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .autocomplete-item-title {
+    color: var(--fg-default);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .autocomplete-item-subtitle {
+    color: var(--fg-muted);
+    font-size: var(--font-size-1);
+    line-height: var(--line-height-1);
+  }
+
+  /* Loading: the same boxes as a row, with bars where the text sits. */
+  .autocomplete-item-skeleton {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 0 var(--space-2);
+  }
+
+  .autocomplete-item-skeleton .autocomplete-item-media {
+    box-shadow: none;
+    background-color: transparent;
+  }
+
+  .autocomplete-item-skeleton
+    :is(.autocomplete-item-title, .autocomplete-item-subtitle) {
+    display: flex;
+    align-items: center;
+  }
+
+  .autocomplete-item-skeleton .autocomplete-item-title {
+    inline-size: 60%;
+    block-size: var(--line-height-2);
+  }
+
+  .autocomplete-item-skeleton .autocomplete-item-subtitle {
+    inline-size: 40%;
+  }
+
+  .autocomplete-item-skeleton
+    :is(.autocomplete-item-title, .autocomplete-item-subtitle)
+    > .skeleton {
+    min-block-size: 0;
+    block-size: 0.75em;
   }
 }

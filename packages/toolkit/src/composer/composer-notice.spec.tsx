@@ -100,13 +100,13 @@ describe("ComposerNotice", () => {
     )!;
     expect(warning.dataset.tone).toBe("warning");
     expect(warning.getAttribute("role")).toBe("status");
-    expect(warning.className).toContain("--agent-kit-warning");
-    expect(warning.className).not.toContain("destructive");
+    // oracle-change: The Callout palette declares warning explicitly, replacing both old class checks.
+    expect(warning.dataset.color).toBe("warning");
     expect(warning.querySelector(".tabler-icon-alert-triangle")).not.toBeNull();
     const dismiss = warning.querySelector<HTMLButtonElement>(
       'button[aria-label="Dismiss"]',
     )!;
-    expect(dismiss.className).toContain("size-6");
+    expect(dismiss.dataset.size).toBe("sm");
     await act(async () => dismiss.click());
     expect(onDismiss).toHaveBeenCalledOnce();
 
@@ -114,7 +114,7 @@ describe("ComposerNotice", () => {
       "[data-notice='danger']",
     )!;
     expect(danger.getAttribute("role")).toBe("alert");
-    expect(danger.className).toContain("destructive");
+    expect(danger.dataset.color).toBe("danger");
     expect(danger.querySelector("button")).toBeNull();
   });
 });

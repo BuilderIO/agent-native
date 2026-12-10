@@ -10,6 +10,10 @@
  *           <span class="navigation-menu-link-leading">
  *           <span class="navigation-menu-link-label">
  *           <span class="navigation-menu-link-trailing">
+ *         <div class="navigation-menu-text">                a place that is named, not linked
+ *           <span class="navigation-menu-link-leading">      the same slots as a link
+ *           <span class="navigation-menu-link-label">
+ *           <span class="navigation-menu-link-trailing">     its one control, if any
  *         <ul class="navigation-menu-list">                 a nested list, on a guide line
  *
  * Rows of links to an app's places: 32px rows of control text in gray 12,
@@ -122,7 +126,7 @@
 
   .navigation-menu-link[data-active] {
     background-color: var(--accent-a3);
-    color: var(--accent-text);
+    color: var(--navigation-menu-active-color, var(--accent-text));
     font-weight: var(--font-weight-medium);
   }
 
@@ -135,6 +139,30 @@
     cursor: not-allowed;
     background-color: transparent;
     color: var(--fg-disabled);
+  }
+
+  /* A place that is only named: a link's row without its hover, press, pointer
+     or focus, so only a control in its trailing slot is interactive. */
+  .navigation-menu-text {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: var(--control-height-4);
+    margin: 0;
+    padding: 0 var(--space-2);
+    color: var(--fg-default);
+    font-size: var(--control-font-size);
+    line-height: var(--control-line-height);
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .navigation-menu-text .navigation-menu-link-trailing {
+    cursor: auto;
   }
 
   /* Inset: the sidebar scrolls, which would clip a ring drawn outside. */

@@ -140,6 +140,7 @@ export function getDesignEditorStateUrlSearch(args: {
   currentSearch: string;
   viewMode: "single" | "overview";
   screenId?: string | null;
+  pageId?: string | null;
   selectionId?: string | null;
   leftPanel?: DesignLeftPanel | null;
   zoom?: number | null;
@@ -171,6 +172,7 @@ export function getDesignEditorStateUrlSearch(args: {
   } else {
     params.delete("screen");
   }
+  if (args.pageId) params.set("page", args.pageId);
   params.delete("fileId");
   params.delete("filename");
   if (args.selectionId) {
@@ -334,7 +336,7 @@ export function applyRelativeDeltaToStyleValue(
   min = -Infinity,
 ): string | null {
   if (typeof currentValue !== "string") return null;
-  const match = currentValue.trim().match(/^(-?\d*\.?\d+)(.*)$/);
+  const match = currentValue.trim().match(/^(-?(?:\d+\.?\d*|\.\d+))(.*)$/);
   if (!match) return null;
   const [, numeric, unit] = match;
   const base = Number(numeric);
@@ -349,11 +351,20 @@ export function applyRelativeExpressionToStyleValue(
   relativeExpression: ScrubRelativeExpression,
 ): string | null {
   if (typeof currentValue !== "string") return null;
-  const match = currentValue.trim().match(/^(-?\d*\.?\d+)(.*)$/);
+  const match = currentValue.trim().match(/^(-?(?:\d+\.?\d*|\.\d+))(.*)$/);
   if (!match) return null;
   const base = Number(match[1]);
   if (!Number.isFinite(base)) return null;
-  const unit = relativeExpression.unit ?? match[2]?.trim() ?? undefined;
+  const [, , unitText = ""] = match;
+  const authoredUnit = unitText.trim();
+  if (
+    relativeExpression.unit !== undefined &&
+    authoredUnit !== "" &&
+    authoredUnit.toLowerCase() !== relativeExpression.unit.toLowerCase()
+  ) {
+    return null;
+  }
+  const unit = relativeExpression.unit ?? (authoredUnit || undefined);
   const parsed = parseScrubRelativeExpression(
     relativeExpression.expression,
     base,
@@ -410,34 +421,6 @@ export function removeUndoRedoOrderKind<T extends UndoRedoOrderKind>(
   kind: string,
 ): T[] {
   return order.filter((entry) => undoRedoOrderKind(entry) !== kind);
-}
-
-export function getUndoRedoPriorityOrder(
-  preferred: UndoRedoOrderKind | undefined,
-): UndoRedoOrderName[] {
-  const preferredKind = undoRedoOrderKind(preferred);
-  if (preferredKind === "clipboard-paste") return ["clipboard-paste"];
-  if (preferredKind === "file-deleted")
-    return [
-      "file-deleted",
-      "file-created",
-      "content",
-      "file-content",
-      "geometry",
-    ];
-  if (preferredKind === "file-created")
-    return [
-      "file-created",
-      "file-deleted",
-      "content",
-      "file-content",
-      "geometry",
-    ];
-  if (preferredKind === "geometry")
-    return ["geometry", "content", "file-content"];
-  if (preferredKind === "file-content")
-    return ["file-content", "content", "geometry"];
-  return ["content", "file-content", "geometry"];
 }
 
 export interface PendingLocalFileContent {

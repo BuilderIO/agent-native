@@ -8,14 +8,16 @@ import { and, count, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
-import { mutateDesignData } from "../server/lib/design-data-mutation.js";
+import { trackAppRunning } from "../server/lib/app-events.js";
 import "../server/db/index.js";
+import { mutateDesignData } from "../server/lib/design-data-mutation.js";
 import { isFullAppBuildingEnabled } from "../server/lib/full-app-lab.js";
 import {
   DEFAULT_FUSION_SCREEN_HEIGHT,
   DEFAULT_FUSION_SCREEN_WIDTH,
   upsertFusionScreens,
 } from "../server/lib/fusion-screens.js";
+import { withOwnerBuilderAccess } from "../server/lib/owner-access.js";
 import {
   parseDesignDataBlob,
   readFusionApp,
@@ -52,13 +54,15 @@ export default defineAction({
     openWorldHint: true,
   },
   description:
-    "Poll the fusion app's container status and refresh its URL-backed " +
-    "screens once ready. Call this after create-builder-app (or periodically " +
-    "while status is 'building') to pick up the live preview URL. When ready, " +
-    "upserts screens for the given paths (or the design's existing fusion " +
-    "screens, defaulting to '/') so the canvas iframes point at the live " +
-    "container. Returns pendingEditCount so the caller knows whether queued " +
-    "edits are waiting to be applied.",
+    "Check the fusion app's container status and refresh its URL-backed " +
+    "screens once ready. While it reports 'building', the open canvas keeps " +
+    "checking, so don't call it again in the same turn: tell the user and " +
+    "end the turn. When ready, upserts screens for the given paths (or the " +
+    "design's existing fusion screens, defaulting to '/') so the canvas " +
+    "iframes point at the live container. Returns pendingEditCount so the " +
+    "caller knows whether queued edits are waiting to be applied, and " +
+    "firstPromptPending when the build prompt has not been sent yet: send " +
+    "it with send-builder-message {designId, firstPrompt: true}.",
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a fusion app."),
     paths: z
@@ -70,6 +74,7 @@ export default defineAction({
       ),
   }),
   mcpTool: "search",
+  // oracle-change(templates/design/actions/sync-builder-app.spec.ts): the wake option it covered was removed, so every sync wakes the container
   run: async ({ designId, paths }, ctx) => {
     if (!(await isFullAppBuildingEnabled(ctx))) {
       fail("Full app building is not enabled", {
@@ -99,11 +104,13 @@ export default defineAction({
     }
 
     const ensureStartedAt = Date.now();
-    const container = await ensureFusionContainer({
-      projectId: fusionApp.projectId,
-      branchName: fusionApp.branchName,
-      timeoutMs: 20_000,
-    }).catch((err: unknown) => ({
+    const container = await withOwnerBuilderAccess(designId, () =>
+      ensureFusionContainer({
+        projectId: fusionApp.projectId,
+        branchName: fusionApp.branchName,
+        timeoutMs: 20_000,
+      }),
+    ).catch((err: unknown) => ({
       // Reaching Builder failed (e.g. this caller has no Builder
       // credentials): a failed check, not a failed app.
       status: "error" as const,
@@ -195,7 +202,7 @@ export default defineAction({
         });
       return {
         status: "building" as const,
-        message: statusMessage,
+        message: `${statusMessage}. The canvas keeps checking and shows the app once it is up; end the turn instead of calling this again.`,
       };
     }
 
@@ -203,6 +210,7 @@ export default defineAction({
     if (!previewUrl) {
       throw new Error("Container reported ready but returned no preview URL");
     }
+    if (fusionApp.status !== "ready") void trackAppRunning(designId);
 
     const existingScreenMetadata = isRecord(data.screenMetadata)
       ? (data.screenMetadata as Record<string, unknown>)
@@ -268,6 +276,7 @@ export default defineAction({
         title: screen.title,
       })),
       pendingEditCount,
+      ...(fusionApp.pendingPrompt ? { firstPromptPending: true as const } : {}),
     };
   },
 });

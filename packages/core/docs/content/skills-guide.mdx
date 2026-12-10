@@ -11,7 +11,7 @@ Skills are Markdown files that give the agent deep knowledge about specific patt
 
 Skills live at `.agents/skills/<name>/SKILL.md` and contain detailed guidance for the agent. Each skill focuses on one concern — how to store data, how to sync state, how to delegate work to the agent chat.
 
-Every skill's frontmatter `name` and `description` are always injected into the system prompt's skills block so the agent knows what skills exist. The full skill body is loaded on demand when the agent decides a skill is relevant to the task (it is also surfaced via `docs-search`). This is why keeping descriptions short and trigger-specific matters: the description is the only thing the agent reads before deciding whether to load the rest.
+Every skill's frontmatter `name` and `description` are injected into the system prompt's skills block so the agent knows what skills exist, unless the skill sets [`disable-model-invocation: true`](#claude-code-settings). The full skill body is loaded on demand when the agent decides a skill is relevant to the task (it is also surfaced via `docs-search`). This is why keeping descriptions short and trigger-specific matters: the description is the only thing the agent reads before deciding whether to load the rest.
 
 <Diagram id="doc-block-s3rq2s" title="Progressive disclosure" summary="Only the name + description of every skill is always in context. The full body loads on demand when the task matches.">
 
@@ -252,6 +252,41 @@ user-invocable: true
 | `false`            | No                         | Yes — the agent can still invoke it on its own initiative |
 
 Use `user-invocable: false` for a skill that should stay fully loaded and available to the agent, but isn't something a user should type `/skill-name` to trigger directly.
+
+### Claude Code settings {#claude-code-settings}
+
+Skills written for Claude Code work the same way here. These frontmatter fields mean what they mean in [Claude Code's skills](https://code.claude.com/docs/en/skills):
+
+```markdown
+---
+name: fix-issue
+description: Fix a GitHub issue end to end.
+when_to_use: When someone pastes an issue link or number and asks for a fix.
+argument-hint: "[issue-number] [branch]"
+arguments: issue branch
+disable-model-invocation: true
+model: opus
+effort: high
+disallowed-tools: send-email, delete-*
+---
+
+Fix issue $issue on branch $branch. Everything typed after the command: $ARGUMENTS
+```
+
+| Field                      | What it does                                                                                                                                                                                                                                  |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `disable-model-invocation` | `true` keeps the skill out of the agent's skills list, so the agent never picks it on its own; `/name` still runs it. Settings shows it as the **Use automatically** switch.                                                                  |
+| `when_to_use`              | Appended to `description` in the agent's skills list.                                                                                                                                                                                         |
+| `argument-hint`            | Shown beside the skill in the `/` menu.                                                                                                                                                                                                       |
+| `arguments`                | Names for the arguments typed after `/name`, as a space-separated string or a YAML list, so `$issue` fills with the first one.                                                                                                                |
+| `model`                    | The model for the turn the skill runs in with `/name`: a model id, or a family such as `opus`, `sonnet` or `haiku` for the newest one the app's engine offers. A model the engine doesn't offer is ignored. `inherit` keeps the chat's model. |
+| `effort`                   | The reasoning effort for that turn: `low`, `medium`, `high`, `xhigh` or `max`, where the model supports it.                                                                                                                                   |
+| `disallowed-tools`         | Actions taken away from the agent for that turn, by name or with `*` patterns, as a space- or comma-separated string or a YAML list. A rule that limits a tool's input, such as `Bash(rm *)`, doesn't apply here.                             |
+| `allowed-tools`            | Read and kept, but not acted on yet: a skill added from elsewhere shouldn't skip approval prompts until the person who adds it confirms the list.                                                                                             |
+
+Typed arguments fill the skill's text before the agent reads it. `$ARGUMENTS` is everything typed; `$ARGUMENTS[0]` or `$0` is the first argument, split on spaces with quotes grouping words. An indexed placeholder with no argument stays as written, and a named one becomes empty. Write `\$` for a literal dollar sign before a number or a declared name. When a skill has no placeholder, the typed text still reaches the agent as the message.
+
+Booleans accept `true`/`false`, `yes`/`no`, `on`/`off` or `1`/`0`. Other Claude Code fields, such as `context`, `agent`, `hooks` and `paths`, stay in the file untouched and aren't used yet.
 
 ### Exposing a dev-only skill to your coding agent {#dev-only-skills}
 

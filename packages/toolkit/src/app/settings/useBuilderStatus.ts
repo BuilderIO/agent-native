@@ -12,7 +12,8 @@ import { openMcpAppHostLink } from "@agent-native/core/client/mcp-app-host";
 import { oauthPopupWaitingUrl } from "@agent-native/core/client/oauth-popup";
 import { applyBuilderUtmTrackingParams } from "@agent-native/core/shared/builder-link-tracking";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { toast } from "sonner";
+
+import { toast } from "../shared/toast.js";
 
 /**
  * A Builder.io connection: the organization's shared one, or the caller's
@@ -96,6 +97,10 @@ export interface BuilderStatus {
   isEnterprise?: boolean;
   isFreeAccount?: boolean;
   connectError?: { message: string; at: number; code?: string };
+  /** This connect attempt linked an existing Builder account to AN Studio. */
+  anStudioLinked?: boolean;
+  /** An existing Builder credential doesn't finish a connect until the AN Studio link lands. */
+  anStudioLinkPending?: boolean;
   authError?: { message: string; at: number };
 }
 
@@ -121,48 +126,44 @@ export function useBuilderStatus({
   const lastGoodStatusRef = useRef<BuilderStatus | null>(null);
   const requestGenerationRef = useRef(0);
 
-  const fetchStatus = useCallback(async () => {
-    if (!enabled) return;
-    const requestGeneration = ++requestGenerationRef.current;
-    const isCurrentRequest = () =>
-      requestGeneration === requestGenerationRef.current;
-    const keepLastGoodStatus = (message: string) => {
-      if (!isCurrentRequest()) return;
-      const lastGoodStatus = lastGoodStatusRef.current;
-      setStatus(lastGoodStatus);
-      setStale(!!lastGoodStatus);
-      setError(message);
-    };
+  const fetchStatus = useCallback(
+    async (fresh = false) => {
+      if (!enabled) return;
+      const requestGeneration = ++requestGenerationRef.current;
+      const isCurrentRequest = () =>
+        requestGeneration === requestGenerationRef.current;
+      const keepLastGoodStatus = (message: string) => {
+        if (!isCurrentRequest()) return;
+        const lastGoodStatus = lastGoodStatusRef.current;
+        setStatus(lastGoodStatus);
+        setStale(!!lastGoodStatus);
+        setError(message);
+      };
 
-    try {
-      const res = await fetch(
-        agentNativePath("/_agent-native/connection-status/builder"),
-        {
-          headers: {
-            "x-agent-native-preview-origin": window.location.origin,
-          },
-        },
-      );
-      if (!res.ok) {
-        keepLastGoodStatus(`Builder status unavailable (${res.status})`);
-        return;
+      try {
+        const read = await readBuilderStatus(fresh);
+        if (!read.ok) {
+          keepLastGoodStatus(`Builder status unavailable (${read.status})`);
+          return;
+        }
+        const nextStatus = read.status;
+        if (!isCurrentRequest()) return;
+        lastGoodStatusRef.current = nextStatus;
+        setStatus(nextStatus);
+        setStale(false);
+        setError(null);
+      } catch (err) {
+        const message =
+          err instanceof Error
+            ? `Builder status unavailable: ${err.message}`
+            : "Builder status unavailable";
+        keepLastGoodStatus(message);
+      } finally {
+        if (isCurrentRequest()) setLoading(false);
       }
-      const nextStatus = (await res.json()) as BuilderStatus;
-      if (!isCurrentRequest()) return;
-      lastGoodStatusRef.current = nextStatus;
-      setStatus(nextStatus);
-      setStale(false);
-      setError(null);
-    } catch (err) {
-      const message =
-        err instanceof Error
-          ? `Builder status unavailable: ${err.message}`
-          : "Builder status unavailable";
-      keepLastGoodStatus(message);
-    } finally {
-      if (isCurrentRequest()) setLoading(false);
-    }
-  }, [enabled]);
+    },
+    [enabled],
+  );
 
   useEffect(() => {
     if (!enabled) {
@@ -206,7 +207,56 @@ export function useBuilderStatus({
     };
   }, [enabled, fetchStatus]);
 
-  return { status, loading, error, stale, refetch: fetchStatus };
+  const refetch = useCallback(() => fetchStatus(true), [fetchStatus]);
+  return { status, loading, error, stale, refetch };
+}
+
+type BuilderStatusRead =
+  | { ok: true; status: BuilderStatus }
+  | { ok: false; status: number };
+
+let builderStatusGeneration = 0;
+let builderStatusRead:
+  | { generation: number; promise: Promise<BuilderStatusRead> }
+  | undefined;
+if (
+  typeof window !== "undefined" &&
+  typeof window.addEventListener === "function" &&
+  typeof document !== "undefined"
+) {
+  const nextGeneration = () => {
+    builderStatusGeneration += 1;
+  };
+  window.addEventListener("agent-engine:configured-changed", nextGeneration);
+  window.addEventListener("focus", nextGeneration);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") nextGeneration();
+  });
+}
+
+function readBuilderStatus(fresh: boolean): Promise<BuilderStatusRead> {
+  if (fresh) builderStatusGeneration += 1;
+  const shared = builderStatusRead;
+  if (shared?.generation === builderStatusGeneration) return shared.promise;
+  const read = {
+    generation: builderStatusGeneration,
+    promise: fetch(
+      agentNativePath("/_agent-native/connection-status/builder"),
+      {
+        headers: { "x-agent-native-preview-origin": window.location.origin },
+        priority: "low",
+      },
+    )
+      .then(async (res): Promise<BuilderStatusRead> => {
+        if (!res.ok) return { ok: false, status: res.status };
+        return { ok: true, status: (await res.json()) as BuilderStatus };
+      })
+      .finally(() => {
+        if (builderStatusRead === read) builderStatusRead = undefined;
+      }),
+  };
+  builderStatusRead = read;
+  return read.promise;
 }
 
 export interface BuilderConnectTransport {
@@ -842,12 +892,20 @@ export interface BuilderConnectTarget {
  * is "configured" before their personal connect has even begun.
  */
 export function isBuilderConnectComplete(
-  s: Pick<BuilderStatus, "configured" | "envManaged" | "grants"> & {
+  s: Pick<
+    BuilderStatus,
+    | "configured"
+    | "envManaged"
+    | "grants"
+    | "anStudioLinked"
+    | "anStudioLinkPending"
+  > & {
     credentialSource?: BuilderStatus["credentialSource"] | null;
   },
   target: BuilderConnectTarget | null,
 ): boolean {
-  if (!target) return hasBuilderOAuthCredential(s);
+  if (s.anStudioLinked) return true;
+  if (!target) return !s.anStudioLinkPending && hasBuilderOAuthCredential(s);
   const grant = s.grants?.[target.scope];
   if (!grant || grant.needsReconnect) return false;
   return !target.hadGrant || grant.connectedAt !== target.connectedAtAtStart;

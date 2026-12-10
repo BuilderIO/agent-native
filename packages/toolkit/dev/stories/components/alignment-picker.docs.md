@@ -5,11 +5,19 @@ Pass the actual flex direction so that a cell maps to the correct axes. Use `val
 ```tsx
 import { AlignmentPicker } from "@agent-native/toolkit/ui/base-ui/alignment-picker";
 
-<AlignmentPicker
-  aria-label="Item alignment"
-  direction="row"
-  defaultValue={{ justify: "center", align: "start" }}
-/>;
+export function Example() {
+  return (
+    <AlignmentPicker
+      aria-label="Item alignment"
+      direction="row"
+      defaultValue={{ justify: "center", align: "start" }}
+    />
+  );
+}
 ```
+
+Set `mixed` when the selection differs across what the picker stands for: no cell is selected, and `value` still shapes the grid. Choosing a cell reports its alignment as usual.
+
+Set `fill` to stretch the matrix to its container's width. The cells grow and keep the control height, so the picker fits a column of an inspector. Grid Size Picker takes the same prop.
 
 [Radix Themes · Flex](https://www.radix-ui.com/themes/docs/components/flex)

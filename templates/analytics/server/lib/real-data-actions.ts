@@ -89,17 +89,10 @@ function isDbtSemanticMetricActionName(name: string): boolean {
 let groundingActionNames: ReadonlySet<string> | null = null;
 
 export function deriveGroundingActionNames(
-  registry: Record<string, unknown>,
+  actions: Record<string, { readonly grounding?: boolean }>,
 ): string[] {
-  return Object.entries(registry)
-    .filter(([, module]) => {
-      const candidate = module as
-        | { grounding?: boolean; default?: { grounding?: boolean } }
-        | undefined;
-      return (
-        candidate?.grounding === true || candidate?.default?.grounding === true
-      );
-    })
+  return Object.entries(actions)
+    .filter(([, entry]) => entry.grounding === true)
     .map(([name]) => name);
 }
 
@@ -114,7 +107,7 @@ export function registerGroundingActions(names: Iterable<string>): void {
   // instead, where it costs one turn.
   if (groundingActionNames.size === 0) {
     console.error(
-      "[analytics] no action declares grounding: true; the installed @agent-native/core cannot carry the flag, so the response guard is unusable",
+      "[analytics] no loaded action entry declares grounding: true, so the response guard is unusable",
     );
   }
 }
@@ -126,9 +119,7 @@ function isGroundingActionName(name: string): boolean {
     );
   }
   if (groundingActionNames.size === 0) {
-    throw new Error(
-      "no action declares grounding: true; the installed @agent-native/core cannot carry the flag",
-    );
+    throw new Error("no loaded action entry declares grounding: true");
   }
   return groundingActionNames.has(normalizeActionToolName(name));
 }

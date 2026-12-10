@@ -10,7 +10,7 @@ import {
 } from "@agent-native/core/client/application-state";
 import { callAction } from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
-import { cn } from "@agent-native/toolkit/utils";
+import { Button, ButtonLink } from "@agent-native/toolkit/ui/base-ui/button";
 import {
   IconCalendarEvent,
   IconCheck,
@@ -21,7 +21,6 @@ import {
 import { useEffect, useState } from "react";
 
 import { useReaderLocale } from "../../../shared/reader-locale.js";
-import { compactOutlineButtonClassName } from "../../components/ui/button-classes.js";
 import type { ToolRendererProps } from "../tool-render-registry.js";
 import { ActionCard } from "./ActionCard.js";
 
@@ -130,15 +129,15 @@ export function ActionCardSkeleton() {
   return (
     <div
       aria-label={t("agentChat.widget.loadingToolResult")}
-      className="flex min-w-0 items-center gap-3 rounded-lg border border-border bg-card p-3 shadow-sm"
+      className="flex min-w-0 items-center gap-3 rounded-lg border border-line bg-surface-raised p-3 shadow-sm"
     >
-      <span className="size-9 shrink-0 animate-pulse rounded-md bg-muted" />
+      <span className="size-9 shrink-0 animate-pulse rounded-md bg-fill-neutral" />
       <span className="min-w-0 flex-1 space-y-2">
-        <span className="block h-3 w-2/3 animate-pulse rounded bg-muted" />
-        <span className="block h-2.5 w-1/2 animate-pulse rounded bg-muted" />
+        <span className="block h-3 w-2/3 animate-pulse rounded bg-fill-neutral" />
+        <span className="block h-2.5 w-1/2 animate-pulse rounded bg-fill-neutral" />
       </span>
-      <span className="h-5 w-14 shrink-0 animate-pulse rounded-full bg-muted" />
-      <span className="h-8 w-16 shrink-0 animate-pulse rounded-md bg-muted" />
+      <span className="h-5 w-14 shrink-0 animate-pulse rounded-full bg-fill-neutral" />
+      <span className="h-8 w-16 shrink-0 animate-pulse rounded-md bg-fill-neutral" />
     </div>
   );
 }
@@ -281,10 +280,12 @@ function ActionChangeCard({
 
   const action =
     stateKey && undoState !== "ready" && undoState !== "undone" ? (
-      <button
+      <Button
+        variant="outline"
+        color="gray"
+        size="md"
         type="button"
         disabled
-        className={compactOutlineButtonClassName}
         aria-live="polite"
       >
         {t(
@@ -292,24 +293,25 @@ function ActionChangeCard({
             ? "agentChat.widget.actionUndoing"
             : "agentChat.widget.actionUndoUnknown",
         )}
-      </button>
+      </Button>
     ) : stateKey && undoState === "ready" ? (
-      <button
+      <Button
+        variant="outline"
+        color="gray"
+        size="md"
         type="button"
-        className={compactOutlineButtonClassName}
         onClick={() => void runUndo()}
       >
         {t("agentChat.widget.actionUndo")}
-      </button>
+      </Button>
     ) : href ? (
-      <a
+      <ButtonLink
+        variant="outline"
+        color="gray"
+        size="md"
         href={href}
         target={href.startsWith("https://") ? "_blank" : undefined}
         rel={href.startsWith("https://") ? "noopener noreferrer" : undefined}
-        className={cn(
-          compactOutlineButtonClassName,
-          "no-underline hover:no-underline",
-        )}
       >
         {t(
           change.kind === "calendar-time-choice"
@@ -318,7 +320,7 @@ function ActionChangeCard({
               ? "agentChat.widget.actionReview"
               : "agentChat.widget.actionOpen",
         )}
-      </a>
+      </ButtonLink>
     ) : null;
 
   return (
@@ -328,9 +330,7 @@ function ActionChangeCard({
       detail={formattedDetail}
       status={status}
       action={action}
-      className={
-        grouped ? "rounded-none border-0 bg-transparent px-0 shadow-none" : ""
-      }
+      embedded={grouped}
     />
   );
 }
@@ -387,12 +387,12 @@ export function RecordChangeGroup({
       aria-label={t("agentChat.widget.actionChanges", {
         count: changes.length,
       })}
-      className="overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-sm"
+      className="overflow-hidden rounded-lg border border-line bg-surface-raised text-fg shadow-sm"
     >
-      <p className="px-3 pt-3 text-xs font-medium text-muted-foreground">
+      <p className="px-3 pt-3 text-xs font-medium text-fg-muted">
         {t("agentChat.widget.actionChanges", { count: changes.length })}
       </p>
-      <div className="divide-y divide-border px-3 pb-2">
+      <div className="divide-y divide-line px-3 pb-2">
         {changes.map(({ change, widgetId, toolName }, index) => (
           <ActionChangeCard
             key={`${widgetId}:${change.kind}:${index}`}

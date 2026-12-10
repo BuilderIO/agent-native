@@ -1,8 +1,8 @@
 import { useActionMutation } from "@agent-native/core/client/hooks";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
+import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
 import type { QueryClient } from "@tanstack/react-query";
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { toast } from "sonner";
 
 import type { DesignMigrationResult } from "@/components/design/editor/MakeRealDialog";
 import type { DesignDataOperation } from "@/pages/design-editor/data-operations";
@@ -98,6 +98,6 @@ export async function runConfirmMakeReal({
     }
   } catch (err) {
     const message = err instanceof Error ? err.message : "Migration failed";
-    toast.error(message);
+    toast.add({ type: "error", title: message });
   }
 }

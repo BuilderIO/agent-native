@@ -267,6 +267,7 @@ const messages = {
     "Use Builder.io (free) or configure your own S3-compatible object storage.",
   "onboarding.fileStorage.reconnectBuilder": "Use Builder.io",
   "onboarding.fileStorage.custom": "Use custom keys",
+  "onboarding.fileStorage.setUp": "Set up storage",
   "onboarding.fileStorage.customDescription":
     "Configure an S3-compatible bucket with a stable public URL.",
   "onboarding.capability.voiceInput.label": "Voice input",
@@ -1337,6 +1338,10 @@ const messages = {
   "recovery.forking": "Forking...",
   "recovery.newChatHint":
     "If retry lands on the same error, start a new chat session and continue from what already changed.",
+  "recovery.peerEndpointBlocked": "Peer connection blocked",
+  "recovery.peerEndpointBlockedHint":
+    "Network policy blocked the peer agent’s configured address. A workspace administrator can review the connection.",
+  "recovery.timeoutHistory": "Timeout history",
   "recovery.backgroundTimeout":
     "The previous background agent run reached its time limit before finishing. The partial work was preserved; continue or retry to pick up from here.",
   "recovery.noProgress":
@@ -3638,6 +3643,8 @@ const messages = {
   "toolCells.showEarlierLines": "Show {{count}} earlier lines",
   "toolCells.showMoreLines": "Show {{count}} more lines",
   "toolCells.partial": "Partial",
+  "toolCells.callPeer": "Call {{agent}}",
+  "toolCells.notRun": "Not run",
   "toolCells.timedOut": "Timed out",
   "toolCells.exitCode": "Exit code {{code}}",
   "toolCells.copyOutput": "Copy output",

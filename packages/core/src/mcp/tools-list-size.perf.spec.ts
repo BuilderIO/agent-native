@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import { countTextTokens } from "../agent/context-xray/tokenize.js";
 import {
   LOAD_TIMEOUT_MS,
+  catalogTemplateScope,
   loadAppCatalogs,
   withCatalogClient,
   type AppCatalog,
@@ -98,7 +99,11 @@ describe("tools/list size report", () => {
     process.stdout.write(formatReport(rows));
   }, LOAD_TIMEOUT_MS);
 
-  it("measures every app under each scope", () => {
+  it("measures every app under each scope", ({ skip }) => {
+    skip(
+      catalogTemplateScope.isScoped && apps.length === 0,
+      "No app in AGENT_NATIVE_TEST_APPS has an agent-chat catalog",
+    );
     expect(apps.length).toBeGreaterThan(0);
     expect(rows).toHaveLength(apps.length * SCOPES.length);
     for (const row of rows) {

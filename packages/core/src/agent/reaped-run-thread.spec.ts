@@ -2,7 +2,12 @@ import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
 
-const pglite = await createTestPglite();
+const pglite = await createTestPglite({ reuseEmptyBootstrap: true });
+const { CHAT_THREAD_SCHEMA_MIGRATIONS } =
+  await import("../chat-threads/schema-migrations.js");
+for (const migration of CHAT_THREAD_SCHEMA_MIGRATIONS) {
+  await pglite.exec(migration.sql);
+}
 
 afterAll(async () => {
   await pglite.close();
@@ -89,7 +94,7 @@ vi.mock("../chat-threads/store.js", () => ({
           if (input.sql.includes("pg_advisory_xact_lock")) {
             return { rows: [], rowsAffected: 0 };
           }
-          if (input.sql.includes("FROM agent_execution_leases")) {
+          if (!input.sql.includes("FROM chat_threads")) {
             return {
               rows: await (
                 await pglite.prepare(input.sql)
@@ -191,6 +196,24 @@ async function crashAfterSending(
       completedSideEffect: true,
     }),
   );
+}
+
+async function queueLaterPrompt(thread: string, messageId: string) {
+  await pglite
+    .prepare(
+      `INSERT INTO agent_chat_submission_inbox
+       (thread_id, message_id, state, actor_email, payload_hash, payload_json, created_at, updated_at)
+       VALUES (?, ?, 'queued', ?, ?, ?, ?, ?)`,
+    )
+    .run(
+      thread,
+      messageId,
+      "test@example.com",
+      "hash",
+      JSON.stringify({ id: messageId, text: "Never mind" }),
+      Date.now(),
+      Date.now(),
+    );
 }
 
 function savedMessages(thread: string): any[] {
@@ -349,11 +372,13 @@ describe("a run the server reaps after its worker died", () => {
     });
     expect(await claimBackgroundRun(successor)).toBe(false);
     await expect(reapAllStaleRuns()).resolves.toMatchObject({
-      failed: 1,
+      failed: 0,
+      stuck: 1,
       reaped: 0,
     });
     await expect(reapAllStaleRuns()).resolves.toMatchObject({
-      failed: 1,
+      failed: 0,
+      stuck: 1,
       reaped: 0,
     });
 
@@ -617,40 +642,63 @@ describe("a run the server reaps after its worker died", () => {
     expect(row).toEqual({ thread_projection_pending: true });
   });
 
-  it("keeps the projection pending when a later prompt arrives before the fold", async () => {
-    const thread = `thread-reaped-${seq}`;
-    const turn = `turn-reaped-${seq}`;
-    const run = `run-reaped-${seq}`;
-    threads.set(thread, JSON.stringify({ messages: [userTurn("Bill Ana")] }));
-    await crashAfterSending(thread, turn, run);
-    await claimTurnExecutionLease(thread, turn, run);
-    await pglite
-      .prepare(
-        `UPDATE agent_execution_leases
+  it.each([
+    { tail: "orphaned", pending: false },
+    { tail: "queued", pending: true },
+    { tail: "running", pending: true },
+  ])(
+    "keeps the projection pending only if the later prompt can start ($tail)",
+    async ({ tail, pending }) => {
+      const thread = `thread-reaped-${seq}`;
+      const turn = `turn-reaped-${seq}`;
+      const run = `run-reaped-${seq}`;
+      threads.set(thread, JSON.stringify({ messages: [userTurn("Bill Ana")] }));
+      await crashAfterSending(thread, turn, run);
+      await claimTurnExecutionLease(thread, turn, run);
+      await pglite
+        .prepare(
+          `UPDATE agent_execution_leases
             SET lease_expires_at = clock_timestamp() - INTERVAL '1 second', updated_at = clock_timestamp()
           WHERE thread_id = ? AND turn_id = ?`,
-      )
-      .run(thread, turn);
-    const nextPrompt = userTurn("Never mind");
-    (nextPrompt.message as any).metadata = {
-      custom: { submittedTurnId: `${turn}-later` },
-    };
-    const later = JSON.stringify({
-      messages: [userTurn("Bill Ana"), nextPrompt],
-    });
-    threadDataBeforeFoldWrite = later;
+        )
+        .run(thread, turn);
+      const messageId = `next-${seq}`;
+      const laterTurn = `queued-${messageId}`;
+      const nextPrompt = userTurn("Never mind");
+      const later = JSON.stringify({
+        messages: [
+          userTurn("Bill Ana"),
+          {
+            message: {
+              ...nextPrompt.message,
+              metadata: { custom: { submittedTurnId: laterTurn } },
+            },
+          },
+        ],
+      });
+      threadDataBeforeFoldWrite = later;
+      beforeFoldUpdate = async () => {
+        if (tail === "queued") {
+          await queueLaterPrompt(thread, messageId);
+        } else if (tail === "running") {
+          await insertRun(`${run}-later`, thread, laterTurn, {
+            dispatchMode: "background",
+          });
+        }
+      };
 
-    expect(await reapIfStale(run, -1)).toBe(true);
+      expect(await reapIfStale(run, -1)).toBe(true);
 
-    expect(threads.get(thread)).toBe(later);
-    const [row] = await pglite
-      .prepare(
-        `SELECT thread_projection_pending
+      expect(threads.get(thread)).toBe(later);
+      const [row] = await pglite
+        .prepare(
+          `SELECT thread_projection_pending
          FROM agent_runs WHERE id = ?`,
-      )
-      .all(run);
-    expect(row).toEqual({ thread_projection_pending: true });
-  });
+        )
+        .all(run);
+      expect(row).toEqual({ thread_projection_pending: pending });
+    },
+  );
 
   it("clears a retryable projection after a later turn starts", async () => {
     const thread = `thread-reaped-${seq}`;
@@ -668,12 +716,16 @@ describe("a run the server reaps after its worker died", () => {
       .run(thread, turn);
     const nextPrompt = userTurn("Never mind");
     (nextPrompt.message as any).metadata = {
-      custom: { submittedTurnId: `${turn}-later` },
+      custom: {
+        submittedTurnId: `${turn}-later`,
+        agentNativeQueuedMessageId: `${turn}-message`,
+      },
     };
     threadDataBeforeFoldWrite = JSON.stringify({
       messages: [userTurn("Bill Ana"), nextPrompt],
     });
 
+    await queueLaterPrompt(thread, `${turn}-message`);
     expect(await reapIfStale(run, -1)).toBe(true);
     const [pending] = await pglite
       .prepare(

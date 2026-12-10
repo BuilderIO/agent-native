@@ -61,7 +61,7 @@ const incoming = {
 };
 
 beforeAll(async () => {
-  pglite = await createTestPglite();
+  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
   await pglite.exec(`CREATE TABLE integration_controls (
     id TEXT PRIMARY KEY,
     action TEXT NOT NULL,

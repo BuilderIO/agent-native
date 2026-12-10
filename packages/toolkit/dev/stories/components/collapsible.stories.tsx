@@ -70,9 +70,11 @@ export const States: Story = {
             <IconChevronDown className="collapsible-chevron" aria-hidden />
           </CollapsibleTrigger>
           <CollapsiblePanel>
-            {open
-              ? "Twelve clips across four folders."
-              : "Three files changed today."}
+            <div className="px-2 pt-1 text-xs text-fg-muted">
+              {open
+                ? "Twelve clips across four folders."
+                : "Three files changed today."}
+            </div>
           </CollapsiblePanel>
         </Collapsible>
       ))}

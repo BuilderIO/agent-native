@@ -51,6 +51,7 @@ import { defineStore } from "../db/store-registry.js";
 import { fromMigrationEntries } from "../db/versioned-store-migrations.js";
 import { widenIntColumnsToBigInt } from "../db/widen-columns.js";
 import { getRequestOrgId } from "../server/request-context.js";
+import { AGENT_THREAD_QUERY_PARAM } from "../shared/agent-sidebar-url.js";
 import {
   assertNoInlineImageBytes,
   stripInlineBytes,
@@ -1469,7 +1470,7 @@ export function registerChatThreadsShareable(): void {
     displayName: "Chat",
     titleColumn: "title",
     getResourcePath: (thread) =>
-      `/?thread=${encodeURIComponent(String(thread.id ?? ""))}`,
+      `/?${AGENT_THREAD_QUERY_PARAM}=${encodeURIComponent(String(thread.id ?? ""))}`,
     getDb: () => getChatThreadsDb(),
     assertSharingChange: async ({ resource, change }) => {
       if (change.kind === "visibility" && change.visibility === "private")

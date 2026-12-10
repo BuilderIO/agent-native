@@ -52,9 +52,9 @@ async function selectBorderRectangle(page: Page) {
     .locator("[data-layer-row-button][data-layer-node-id]")
     .filter({ has: page.locator('span[title="Border Rectangle"]') })
     .first()
-    .locator('xpath=ancestor::*[@role="treeitem"][1]');
+    .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
   await expect(row).toBeVisible();
-  await row.locator("[data-layer-row-button]").click();
+  await row.click();
   await expect(row).toHaveAttribute("aria-selected", "true");
 }
 
@@ -98,7 +98,7 @@ test("HTML rectangle border gradient paints, persists, reloads, and returns to s
 
   const strokeSection = page
     .locator("section")
-    .filter({ has: page.getByRole("heading", { name: /^Stroke$/i }) })
+    .filter({ has: page.getByRole("heading", { name: /^Border$/i }) })
     .first();
   await expect(strokeSection).toBeVisible();
   const strokePicker = strokeSection.getByRole("button", {
@@ -170,7 +170,7 @@ test("HTML rectangle border gradient paints, persists, reloads, and returns to s
 
   const reloadedSection = page
     .locator("section")
-    .filter({ has: page.getByRole("heading", { name: /^Stroke$/i }) })
+    .filter({ has: page.getByRole("heading", { name: /^Border$/i }) })
     .first();
   const reloadedPicker = reloadedSection.getByRole("button", {
     name: "Open color picker",

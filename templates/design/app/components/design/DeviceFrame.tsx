@@ -16,24 +16,15 @@ function DesktopFrame({
   title?: string;
 }) {
   return (
-    <div className="rounded-lg overflow-hidden shadow-2xl border border-border bg-background">
-      <div className="flex items-center gap-2 px-4 h-10 bg-muted/50 border-b border-border">
+    <div className="rounded-card overflow-hidden shadow-elevation-5 border border-line bg-surface-app">
+      <div className="flex items-center gap-2 px-4 h-10 bg-surface-sunken border-b border-line">
         <div className="flex items-center gap-1.5">
-          <div
-            className="w-3 h-3 rounded-full"
-            style={{ backgroundColor: "#FF5F57" }}
-          />
-          <div
-            className="w-3 h-3 rounded-full"
-            style={{ backgroundColor: "#FEBC2E" }}
-          />
-          <div
-            className="w-3 h-3 rounded-full"
-            style={{ backgroundColor: "#28C840" }}
-          />
+          <div className="size-3 rounded-pill bg-status-danger" />
+          <div className="size-3 rounded-pill bg-status-warning" />
+          <div className="size-3 rounded-pill bg-status-success" />
         </div>
         {title && (
-          <span className="flex-1 text-center text-xs text-muted-foreground truncate">
+          <span className="flex-1 text-center type-caption text-fg-muted truncate">
             {title}
           </span>
         )}
@@ -51,20 +42,20 @@ function TabletFrame({
   title?: string;
 }) {
   return (
-    <div className="rounded-[2rem] overflow-hidden shadow-2xl border-[3px] border-zinc-700 bg-zinc-900">
-      <div className="flex items-center justify-center h-5 bg-zinc-900">
-        <div className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+    <div className="rounded-dialog overflow-hidden shadow-elevation-5 border-[3px] border-line-strong bg-[var(--device-bezel)]">
+      <div className="flex items-center justify-center h-5 bg-[var(--device-bezel)]">
+        <div className="size-2.5 rounded-pill bg-[var(--device-detail-2)]" />
       </div>
       <div className="mx-1 overflow-hidden">
         {title && (
-          <div className="text-center text-[10px] text-muted-foreground py-1 bg-black/40">
+          <div className="text-center type-caption text-fg-muted py-1 bg-[var(--device-title-scrim)]">
             {title}
           </div>
         )}
         {children}
       </div>
-      <div className="flex items-center justify-center h-5 bg-zinc-900">
-        <div className="w-24 h-1 rounded-full bg-zinc-700" />
+      <div className="flex items-center justify-center h-5 bg-[var(--device-bezel)]">
+        <div className="w-24 h-1 rounded-pill bg-[var(--device-detail-2)]" />
       </div>
     </div>
   );
@@ -78,16 +69,16 @@ function MobileFrame({
   title?: string;
 }) {
   return (
-    <div className="rounded-[2.5rem] overflow-hidden shadow-2xl border-[3px] border-zinc-700 bg-zinc-900">
-      <div className="relative flex items-center justify-between px-6 h-10 bg-black">
-        <span className="!text-[11px] font-semibold text-white">9:41</span>
-        <div className="absolute left-1/2 -translate-x-1/2 top-1.5 w-24 h-6 rounded-full bg-zinc-900" />
+    <div className="rounded-dialog overflow-hidden shadow-elevation-5 border-[3px] border-line-strong bg-[var(--device-bezel)]">
+      <div className="relative flex items-center justify-between px-6 h-10 bg-[var(--device-bezel)]">
+        <span className="type-label-strong text-[var(--device-fg)]">9:41</span>
+        <div className="absolute left-1/2 -translate-x-1/2 top-1.5 w-24 h-6 rounded-pill bg-[var(--device-detail-1)]" />
         <div className="flex items-center gap-1">
           <svg
             width="16"
             height="12"
             viewBox="0 0 16 12"
-            className="text-white"
+            className="text-[var(--device-fg)]"
           >
             <rect x="0" y="8" width="3" height="4" fill="currentColor" />
             <rect x="4" y="5" width="3" height="7" fill="currentColor" />
@@ -98,7 +89,7 @@ function MobileFrame({
             width="22"
             height="12"
             viewBox="0 0 22 12"
-            className="text-white"
+            className="text-[var(--device-fg)]"
           >
             <rect
               x="0"
@@ -131,14 +122,14 @@ function MobileFrame({
       </div>
       <div className="mx-0.5 overflow-hidden">
         {title && (
-          <div className="text-center text-[10px] text-muted-foreground py-1 bg-black/40">
+          <div className="text-center type-caption text-fg-muted py-1 bg-[var(--device-title-scrim)]">
             {title}
           </div>
         )}
         {children}
       </div>
-      <div className="flex items-center justify-center h-6 bg-black">
-        <div className="w-28 h-1 rounded-full bg-zinc-600" />
+      <div className="flex items-center justify-center h-6 bg-[var(--device-bezel)]">
+        <div className="w-28 h-1 rounded-pill bg-[var(--device-detail-3)]" />
       </div>
     </div>
   );

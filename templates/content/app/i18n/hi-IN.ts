@@ -17,6 +17,22 @@ const database = {
   failedToTurnOnSubItems: "उप-आइटम चालू नहीं किए जा सके",
   searchForAParent: "मूल आइटम खोजें",
   removeParent: "मूल आइटम हटाएँ",
+  dependencies: "निर्भरताएँ",
+  dependenciesBlockedByColumnName: "द्वारा अवरुद्ध",
+  dependenciesBlockingColumnName: "अवरुद्ध करता है",
+  dependencyLoop:
+    "कोई पंक्ति खुद से अवरुद्ध नहीं हो सकती, न ही ऐसी पंक्ति से जिसे वह पहले से सीधे या दूसरी पंक्तियों के ज़रिए अवरुद्ध करती है।",
+  dependencyRowNotEditable:
+    "आप इनमें से एक पंक्ति संपादित नहीं कर सकते, इसलिए उसका “द्वारा अवरुद्ध” नहीं बदल सकता।",
+  dependencyChanged: "सहेजते समय ये पंक्तियाँ बदल गईं। फिर से कोशिश करें।",
+  failedToTurnOnDependencies: "निर्भरताएँ चालू नहीं की जा सकीं",
+  turnOffDependenciesQuestion: "निर्भरताएँ बंद करें?",
+  turnOffDependenciesDescription:
+    "इससे “द्वारा अवरुद्ध” और “अवरुद्ध करता है” कॉलम और उनके सभी लिंक हट जाएँगे। इसे पहले जैसा नहीं किया जा सकता।",
+  turnOff: "बंद करें",
+  failedToTurnOffDependencies: "निर्भरताएँ बंद नहीं की जा सकीं",
+  searchForABlocker: "इन्हें अवरुद्ध करने वाली पंक्ति खोजें",
+  clearBlockedBy: "“द्वारा अवरुद्ध” खाली करें",
   fitToWidth: "चौड़ाई में फ़िट करें",
   githubLinkTitle: "GitHub फ़ोल्डर लिंक करें",
   githubNewCollectionTitle: "GitHub फ़ोल्डर से नया संग्रह",
@@ -1556,6 +1572,12 @@ const comments = {
   suggestionRemoveText: "“{{text}}” हटाएँ",
   suggestionAddParagraph: "अनुच्छेद “{{text}}” जोड़ें",
   suggestionRemoveParagraph: "अनुच्छेद “{{text}}” हटाएँ",
+  suggestionFormat: "“{{text}}” को फ़ॉर्मैट करें: {{formats}}",
+  suggestionRemoveFormat: "“{{text}}” से फ़ॉर्मैटिंग हटाएँ: {{formats}}",
+  suggestionAddLineBreak: "“{{text}}” के बाद लाइन ब्रेक जोड़ें",
+  suggestionRemoveLineBreak: "“{{text}}” के बाद का लाइन ब्रेक हटाएँ",
+  suggestionAddParagraphBreak: "“{{text}}” के बाद पैराग्राफ़ ब्रेक जोड़ें",
+  suggestionRemoveParagraphBreak: "“{{text}}” के बाद का पैराग्राफ़ ब्रेक हटाएँ",
   suggestionDetails: "सुझाव का विवरण",
   proposalEditCount_one: "{{count}} संपादन",
   proposalEditCount_other: "{{count}} संपादन",
@@ -1667,6 +1689,11 @@ const exactEnglish = {
     suggestionRejectFailed: "सुझाव अस्वीकार नहीं किया जा सका",
     proposalAcceptFailed: "सुझाव स्वीकार नहीं किए जा सके",
     proposalRejectFailed: "सुझाव अस्वीकार नहीं किए जा सके",
+    suggestionUndoAcceptFailed: "इस सुझाव को स्वीकार करना पूर्ववत नहीं हो सका",
+    suggestionUndoAcceptEdited:
+      "स्वीकार करने के बाद इसके शब्द बदले गए, इसलिए यह स्वीकार ही रहेगा। टेक्स्ट को खुद वापस बदलें।",
+    suggestionUndoAcceptDecidedAgain:
+      "तब से इसे फिर से खोला या स्वीकार किया गया है, इसलिए यह जैसा है वैसा ही रहेगा।",
     suggestionDecisionReverted:
       "यह फिर से लंबित है। उसके बाद आपने जो भी टाइप किया, वह सुरक्षित है।",
     proposalDecisionReverted:
@@ -2027,6 +2054,9 @@ const overrides = {
     labSubItems: "उप-आइटम",
     labSubItemsDescription:
       "टेबल और लिस्ट व्यू में किसी संग्रह की पंक्तियों को मूल पंक्ति के नीचे नेस्ट करता है, और हर पंक्ति के पेज पर उसके उप-आइटम दिखाता है।",
+    labDependencies: "निर्भरताएँ",
+    labDependenciesDescription:
+      "किसी संग्रह में “द्वारा अवरुद्ध” और “अवरुद्ध करता है” कॉलम जोड़ता है, ताकि हर पंक्ति बता सके कि वह किन पंक्तियों का इंतज़ार कर रही है।",
     labSlashAdvancedCode: "उन्नत कोड ब्लॉक",
     labSlashAdvancedCodeDescription: "स्लैश मेनू में कोड और कोड टैब ब्लॉक जोड़ें।",
     labSlashLayouts: "लेआउट ब्लॉक",
@@ -2192,6 +2222,7 @@ const overrides = {
     t3NewThread: "नया थ्रेड",
     t3PickedThread: "चुना गया थ्रेड",
     t3LastAnsweredHere: "इस पेज पर पिछली बार इसी ने जवाब दिया",
+    t3AnsweringThisDiscussion: "इस चर्चा में जवाब दे रहा है",
     t3OtherThreads: "हाल के थ्रेड",
     t3NoThreads: "कोई थ्रेड मेल नहीं खाता।",
     t3ThreadsLoadFailed: "थ्रेड दिखाने के लिए T3 Code तक नहीं पहुँच सके।",

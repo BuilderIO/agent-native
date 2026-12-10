@@ -16,7 +16,7 @@ function createRoot(container: Parameters<typeof createReactRoot>[0]) {
   root.render = (children) =>
     render(
       <CommentDraftProvider documentId="test-page">
-        {children}
+        <TooltipProvider>{children}</TooltipProvider>
       </CommentDraftProvider>,
     );
   return root;
@@ -277,9 +277,7 @@ describe("reply real mutation observer lifetime", () => {
         act(async () =>
           root.render(
             <QueryClientProvider client={client}>
-              <TooltipProvider>
-                <Owner surface={surface} />
-              </TooltipProvider>
+              <Owner surface={surface} />
             </QueryClientProvider>,
           ),
         );
