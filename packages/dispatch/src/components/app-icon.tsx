@@ -136,7 +136,7 @@ export function appMarkColorStyle(
   if (customColor) {
     return { "--dispatch-app-mark-color": customColor } as CSSProperties;
   }
-  const standardColorRgb = standardVisualsFor(id, name)?.colorRgb;
+  const standardColorRgb = standardVisualsFor(id, name).colorRgb;
   if (standardColorRgb) {
     return {
       "--dispatch-app-mark-rgb": standardColorRgb,
@@ -168,7 +168,7 @@ export function AppIcon({
 }) {
   const Icon = appIconComponent(id, name, icon);
   const customColor = safeHexColor(color);
-  const standardColorRgb = standardVisualsFor(id, name)?.colorRgb;
+  const standardColorRgb = standardVisualsFor(id, name).colorRgb;
   const style = customColor
     ? ({
         "--dispatch-app-icon-color": customColor,
