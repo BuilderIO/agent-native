@@ -748,6 +748,10 @@ export function coreActionLoaderEntries(): Array<[string, () => Promise<any>]> {
     ["list-api-keys", () => import("../secrets/actions/list-api-keys.js")],
     ["delete-api-key", () => import("../secrets/actions/delete-api-key.js")],
     [
+      "set-credential-choice",
+      () => import("../secrets/actions/set-credential-choice.js"),
+    ],
+    [
       "check-provider-key",
       () => import("../agent/actions/check-provider-key.js"),
     ],

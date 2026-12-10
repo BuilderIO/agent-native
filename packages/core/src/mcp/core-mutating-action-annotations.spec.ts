@@ -40,6 +40,7 @@ import {
   updateResourceSuggestion,
 } from "../review/suggestions/actions.js";
 import deleteApiKey from "../secrets/actions/delete-api-key.js";
+import setCredentialChoice from "../secrets/actions/set-credential-choice.js";
 import setResourceVisibility from "../sharing/actions/set-resource-visibility.js";
 import shareResource from "../sharing/actions/share-resource.js";
 import unshareResource from "../sharing/actions/unshare-resource.js";
@@ -106,6 +107,7 @@ const reviewedActions = [
     false,
   ],
   ["send-review-thread-to-agent", sendReviewThreadToAgent, false, false],
+  ["set-credential-choice", setCredentialChoice, false, false, true],
   ["set-feature-flag", setFeatureFlag, true, false],
   ["set-lab", setLab, false, false],
   ["set-localization-preference", setLocalizationPreference, false, false],
@@ -125,8 +127,8 @@ const reviewedActions = [
 
 describe("shared core action MCP annotations", () => {
   it("declares the reviewed hints for every mutating shared action", () => {
-    expect(reviewedActions).toHaveLength(45);
-    expect(new Set(reviewedActions.map(([name]) => name)).size).toBe(45);
+    expect(reviewedActions).toHaveLength(46);
+    expect(new Set(reviewedActions.map(([name]) => name)).size).toBe(46);
 
     for (const reviewedAction of reviewedActions) {
       const [name, action, destructiveHint, openWorldHint] = reviewedAction;

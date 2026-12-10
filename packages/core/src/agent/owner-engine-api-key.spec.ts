@@ -13,6 +13,28 @@ const requestContextState = vi.hoisted(() => ({
   defaultAgentEngineScope: undefined as "deployment" | undefined,
 }));
 
+const userSettings = vi.hoisted(
+  () => new Map<string, Record<string, unknown>>(),
+);
+vi.mock("../settings/user-settings.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../settings/user-settings.js")>()),
+  getUserSettingEntry: async (email: string, key: string) => {
+    const value = userSettings.get(`${email}|${key}`);
+    return value === undefined ? { found: false } : { found: true, value };
+  },
+  mutateUserSetting: async (
+    email: string,
+    key: string,
+    updater: (
+      current: Record<string, unknown> | null,
+    ) => Record<string, unknown>,
+  ) => {
+    const next = updater(userSettings.get(`${email}|${key}`) ?? null);
+    userSettings.set(`${email}|${key}`, next);
+    return next;
+  },
+}));
+
 vi.mock("../secrets/storage.js", () => ({
   readAppSecret: readAppSecretMock,
 }));
@@ -66,6 +88,7 @@ vi.mock(
   }),
 );
 
+import { writeCredentialChoice } from "../server/credential-read-order.js";
 import {
   getOwnerApiKey,
   getOwnerApiKeyForEngine,
@@ -80,6 +103,7 @@ function ownerSecrets(secrets: Record<string, string>) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  userSettings.clear();
   ownerSecrets({});
   getSettingMock.mockResolvedValue(undefined);
   readDeployCredentialEnvMock.mockReturnValue(undefined);
@@ -93,7 +117,7 @@ beforeEach(() => {
 });
 
 describe("getOwnerApiKey scope order", () => {
-  it("runs an owner or admin on the org's key ahead of their own, and a member on theirs", async () => {
+  it("runs the caller on the org's key ahead of their own only when they chose it", async () => {
     requestContextState.orgId = "org-1";
     readAppSecretMock.mockImplementation(
       async ({ key, scope }: { key: string; scope: string }) =>
@@ -101,20 +125,18 @@ describe("getOwnerApiKey scope order", () => {
           ? { value: `test-anthropic-${scope}`, last4: "-key", updatedAt: 1 }
           : null,
     );
-    for (const [role, expected] of [
-      ["owner", "test-anthropic-org"],
-      ["admin", "test-anthropic-org"],
-      ["member", "test-anthropic-user"],
-    ] as const) {
-      readOrgMemberRoleMock.mockResolvedValue(role);
-      await expect(
-        getOwnerApiKey("anthropic", "owner@example.com"),
-      ).resolves.toBe(expected);
-    }
-    expect(readOrgMemberRoleMock).toHaveBeenCalledWith(
-      "org-1",
-      "owner@example.com",
-    );
+    await expect(
+      getOwnerApiKey("anthropic", "owner@example.com"),
+    ).resolves.toBe("test-anthropic-user");
+    await writeCredentialChoice({
+      email: "owner@example.com",
+      orgId: "org-1",
+      key: "ANTHROPIC_API_KEY",
+      use: "shared",
+    });
+    await expect(
+      getOwnerApiKey("anthropic", "owner@example.com"),
+    ).resolves.toBe("test-anthropic-org");
   });
 
   it("does not replace an unreadable owner-key lookup with a deployment key", async () => {

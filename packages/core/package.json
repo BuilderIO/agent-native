@@ -381,6 +381,7 @@
     "./secrets/actions/preview-secret-removal": "./dist/secrets/actions/preview-secret-removal.js",
     "./secrets/actions/list-api-keys": "./dist/secrets/actions/list-api-keys.js",
     "./secrets/actions/delete-api-key": "./dist/secrets/actions/delete-api-key.js",
+    "./secrets/actions/set-credential-choice": "./dist/secrets/actions/set-credential-choice.js",
     "./org": "./dist/org/index.js",
     "./org/free-email-providers": "./dist/org/free-email-providers.js",
     "./org-team": "./dist/org-team/index.js",

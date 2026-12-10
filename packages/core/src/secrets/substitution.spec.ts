@@ -12,6 +12,28 @@ vi.mock("./storage.js", () => ({
   readAppSecretMeta: (...args: any[]) => mockReadAppSecretMeta(...args),
 }));
 
+const userSettings = vi.hoisted(
+  () => new Map<string, Record<string, unknown>>(),
+);
+vi.mock("../settings/user-settings.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../settings/user-settings.js")>()),
+  getUserSettingEntry: async (email: string, key: string) => {
+    const value = userSettings.get(`${email}|${key}`);
+    return value === undefined ? { found: false } : { found: true, value };
+  },
+  mutateUserSetting: async (
+    email: string,
+    key: string,
+    updater: (
+      current: Record<string, unknown> | null,
+    ) => Record<string, unknown>,
+  ) => {
+    const next = updater(userSettings.get(`${email}|${key}`) ?? null);
+    userSettings.set(`${email}|${key}`, next);
+    return next;
+  },
+}));
+
 vi.mock("../server/request-context.js", () => ({
   getRequestOrgId: (...args: any[]) => mockGetRequestOrgId(...args),
   getRequestUserEmail: (...args: any[]) => mockGetRequestUserEmail(...args),
@@ -48,6 +70,7 @@ afterEach(() => {
 describe("resolveKeyReferencesWithRequestScopes", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    userSettings.clear();
     mockGetRequestOrgId.mockReturnValue("org_123");
     mockGetRequestUserEmail.mockReturnValue("alice@example.test");
     mockReadAppSecret.mockResolvedValue(null);
@@ -140,23 +163,23 @@ describe("resolveKeyReferencesWithRequestScopes", () => {
     expect(mockResolveCredentialForScope).not.toHaveBeenCalled();
   });
 
-  it("returns the org value ahead of an owner's or admin's own", async () => {
+  it("returns the org value ahead of the caller's own when they chose it", async () => {
     mockReadAppSecret.mockImplementation(async ({ scope }) =>
       scope === "user"
         ? { value: "personal-token" }
         : { value: "shared-token" },
     );
-    for (const role of ["owner", "admin"]) {
-      mockReadOrgMemberRole.mockResolvedValue(role);
-      const result = await resolveKeyReferencesWithRequestScopes(
-        "Bearer ${keys.GITHUB_TOKEN}",
-        "alice@example.test",
-      );
-      expect(result.resolved).toBe("Bearer shared-token");
-      expect(result.resolvedKeys).toEqual([
-        { name: "GITHUB_TOKEN", scope: "org", scopeId: "org_123" },
-      ]);
-    }
+    userSettings.set("alice@example.test|credential-choices:org_123", {
+      shared: ["GITHUB_TOKEN"],
+    });
+    const result = await resolveKeyReferencesWithRequestScopes(
+      "Bearer ${keys.GITHUB_TOKEN}",
+      "alice@example.test",
+    );
+    expect(result.resolved).toBe("Bearer shared-token");
+    expect(result.resolvedKeys).toEqual([
+      { name: "GITHUB_TOKEN", scope: "org", scopeId: "org_123" },
+    ]);
   });
 
   it("falls back to a legacy user credential after scoped secrets miss", async () => {
@@ -211,28 +234,27 @@ describe("resolveKeyReferencesWithRequestScopes", () => {
     });
   });
 
-  it("orders legacy credentials org-first for an owner or admin", async () => {
+  it("orders legacy credentials org-first only when the caller chose the org's", async () => {
     mockResolveCredentialForScope.mockImplementation(async (_key, { scope }) =>
       scope === "user" ? "legacy-personal-token" : "legacy-org-token",
     );
-    for (const role of ["owner", "admin"]) {
-      mockReadOrgMemberRole.mockResolvedValue(role);
-      const result = await resolveKeyReferencesWithRequestScopes(
-        "Bearer ${keys.GITHUB_TOKEN}",
-        "alice@example.test",
-      );
-      expect(result.resolved).toBe("Bearer legacy-org-token");
-      expect(result.resolvedKeys).toEqual([
-        { name: "GITHUB_TOKEN", scope: "org", scopeId: "org_123" },
-      ]);
-    }
-
-    mockReadOrgMemberRole.mockResolvedValue("member");
-    const member = await resolveKeyReferencesWithRequestScopes(
+    const personal = await resolveKeyReferencesWithRequestScopes(
       "Bearer ${keys.GITHUB_TOKEN}",
       "alice@example.test",
     );
-    expect(member.resolved).toBe("Bearer legacy-personal-token");
+    expect(personal.resolved).toBe("Bearer legacy-personal-token");
+
+    userSettings.set("alice@example.test|credential-choices:org_123", {
+      shared: ["GITHUB_TOKEN"],
+    });
+    const result = await resolveKeyReferencesWithRequestScopes(
+      "Bearer ${keys.GITHUB_TOKEN}",
+      "alice@example.test",
+    );
+    expect(result.resolved).toBe("Bearer legacy-org-token");
+    expect(result.resolvedKeys).toEqual([
+      { name: "GITHUB_TOKEN", scope: "org", scopeId: "org_123" },
+    ]);
   });
 
   it("reads allowlists from the resolved scope", async () => {

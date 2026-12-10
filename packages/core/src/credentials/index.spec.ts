@@ -7,10 +7,38 @@ const readAppSecret = vi.fn();
 const deleteAppSecret = vi.fn();
 const isMissingAppSecretsTableError = vi.fn();
 
+const personalRows = vi.hoisted(() => ({ keys: [] as string[] }));
 vi.mock("../secrets/storage.js", () => ({
   readAppSecret,
   deleteAppSecret,
   isMissingAppSecretsTableError,
+  listAppSecretSummaries: async (scope: string) =>
+    scope === "user" ? personalRows.keys.map((key) => ({ key })) : [],
+}));
+vi.mock("../server/builder-oauth.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../server/builder-oauth.js")>()),
+  hasStoredBuilderOAuthGrant: async () => false,
+}));
+const userSettings = vi.hoisted(
+  () => new Map<string, Record<string, unknown>>(),
+);
+vi.mock("../settings/user-settings.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../settings/user-settings.js")>()),
+  getUserSettingEntry: async (email: string, key: string) => {
+    const value = userSettings.get(`${email}|${key}`);
+    return value === undefined ? { found: false } : { found: true, value };
+  },
+  mutateUserSetting: async (
+    email: string,
+    key: string,
+    updater: (
+      current: Record<string, unknown> | null,
+    ) => Record<string, unknown>,
+  ) => {
+    const next = updater(userSettings.get(`${email}|${key}`) ?? null);
+    userSettings.set(`${email}|${key}`, next);
+    return next;
+  },
 }));
 
 vi.mock("../settings/store.js", async (importOriginal) => ({
@@ -40,6 +68,8 @@ vi.mock("../org/context.js", () => ({
 beforeEach(() => {
   process.env.SECRETS_ENCRYPTION_KEY = "credentials-spec-key";
   store.clear();
+  userSettings.clear();
+  personalRows.keys = [];
   readAppSecret.mockReset();
   readAppSecret.mockResolvedValue(null);
   deleteAppSecret.mockReset();
@@ -631,7 +661,7 @@ describe("credentials encryption at rest", () => {
     expect(isMissingAppSecretsTableError).toHaveBeenCalledWith(error);
   });
 
-  it("puts the org's credential ahead of an owner's or admin's own, keeping theirs as the fallback", async () => {
+  it("puts the org's credential ahead of the caller's own where they chose it, keeping theirs as the fallback", async () => {
     const rows: Record<string, string> = {
       "user:boss@example.test:STRIPE_KEY": "personal-token",
       "org:org-1:STRIPE_KEY": "shared-org-token",
@@ -641,33 +671,78 @@ describe("credentials encryption at rest", () => {
       return value ? { value, last4: "oken", updatedAt: 1 } : null;
     });
     const { resolveCredentialDetailed } = await import("./index.js");
+    const { writeCredentialChoice } =
+      await import("../server/credential-read-order.js");
     const ctx = { userEmail: "boss@example.test", orgId: "org-1" };
 
-    for (const role of ["owner", "admin"]) {
-      readOrgMemberRole.mockResolvedValue(role);
-      await expect(
-        resolveCredentialDetailed("STRIPE_KEY", ctx),
-      ).resolves.toMatchObject({ value: "shared-org-token", scope: "org" });
-    }
+    await expect(
+      resolveCredentialDetailed("STRIPE_KEY", ctx),
+    ).resolves.toMatchObject({ value: "personal-token", scope: "user" });
+
+    await writeCredentialChoice({
+      email: ctx.userEmail,
+      orgId: "org-1",
+      key: "STRIPE_KEY",
+      use: "shared",
+    });
+    await expect(
+      resolveCredentialDetailed("STRIPE_KEY", ctx),
+    ).resolves.toMatchObject({ value: "shared-org-token", scope: "org" });
+
+    delete rows["org:org-1:STRIPE_KEY"];
+    await expect(
+      resolveCredentialDetailed("STRIPE_KEY", ctx),
+    ).resolves.toMatchObject({ value: "personal-token", scope: "user" });
+  });
+
+  it("keeps an owner or admin on the org's credential they held on their first read", async () => {
+    const rows: Record<string, string> = {
+      "user:boss@example.test:STRIPE_KEY": "personal-token",
+      "org:org-1:STRIPE_KEY": "shared-org-token",
+    };
+    readAppSecret.mockImplementation(
+      async (ref: { scope: string; scopeId: string; key: string }) => {
+        const value = rows[`${ref.scope}:${ref.scopeId}:${ref.key}`];
+        return value ? { value, last4: "oken", updatedAt: 1 } : null;
+      },
+    );
+    personalRows.keys = ["STRIPE_KEY"];
+    const { resolveCredentialDetailed } = await import("./index.js");
+    const ctx = { userEmail: "boss@example.test", orgId: "org-1" };
+
+    readOrgMemberRole.mockResolvedValue("admin");
+    await expect(
+      resolveCredentialDetailed("STRIPE_KEY", ctx),
+    ).resolves.toMatchObject({ value: "shared-org-token", scope: "org" });
+
     readOrgMemberRole.mockResolvedValue("member");
     await expect(
       resolveCredentialDetailed("STRIPE_KEY", ctx),
-    ).resolves.toMatchObject({ value: "personal-token", scope: "user" });
-
-    delete rows["org:org-1:STRIPE_KEY"];
-    readOrgMemberRole.mockResolvedValue("owner");
-    await expect(
-      resolveCredentialDetailed("STRIPE_KEY", ctx),
-    ).resolves.toMatchObject({ value: "personal-token", scope: "user" });
-
-    readOrgMemberRole.mockRejectedValue(new Error("db query timed out"));
-    await expect(resolveCredentialDetailed("STRIPE_KEY", ctx)).rejects.toThrow(
-      "db query timed out",
-    );
+    ).resolves.toMatchObject({ value: "shared-org-token", scope: "org" });
   });
 
-  it("does not let an unreadable personal key block an owner or admin's org credential", async () => {
-    readOrgMemberRole.mockResolvedValue("admin");
+  it("fails the lookup when the role for a first read can't be read", async () => {
+    readAppSecret.mockImplementation(
+      async (ref: { scope: string; scopeId: string; key: string }) =>
+        ref.scope === "user" || ref.scope === "org"
+          ? { value: `${ref.scope}-token`, last4: "oken", updatedAt: 1 }
+          : null,
+    );
+    readOrgMemberRole.mockRejectedValue(new Error("db query timed out"));
+    const { resolveCredentialDetailed } = await import("./index.js");
+
+    await expect(
+      resolveCredentialDetailed("STRIPE_KEY", {
+        userEmail: "boss@example.test",
+        orgId: "org-1",
+      }),
+    ).rejects.toThrow("db query timed out");
+  });
+
+  it("does not let an unreadable personal key block an org credential the caller chose", async () => {
+    userSettings.set("owner@example.test|credential-choices:org-1", {
+      shared: ["STRIPE_KEY"],
+    });
     readAppSecret.mockImplementation(async (ref: any) => {
       if (ref.scope === "user") throw new AppSecretDecryptionError(ref);
       return ref.scope === "org"

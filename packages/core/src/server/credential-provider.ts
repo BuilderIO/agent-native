@@ -23,7 +23,10 @@ import {
   hasBuilderOAuthSession,
   hasStoredBuilderOAuthGrantForUse,
 } from "./builder-oauth.js";
-import { readsOrgCredentialFirst } from "./credential-read-order.js";
+import {
+  BUILDER_CONNECTION_CHOICE,
+  readsSharedCredentialFirst,
+} from "./credential-read-order.js";
 import { decideCredentialWriteScope } from "./credential-write-scope.js";
 import {
   isFusionPreviewRuntime,
@@ -750,9 +753,6 @@ async function resolveScopedBuilderCredential(
     }
 
     // 1. Per-user override: a member's own key overrules the org-shared one
-    //    (handy for a personal sandbox). An owner or admin reads the org's
-    //    first instead (`readsOrgCredentialFirst`); their own key is then the
-    //    fallback after the org scopes.
     const readPersonal = async (): Promise<ScopedCredentialResult | null> => {
       if (personalRestricted) return null;
       const userSecret = await readAppSecret({
@@ -768,7 +768,6 @@ async function resolveScopedBuilderCredential(
       }
       return { value: userSecret.value, source: "user", lookupFailed: false };
     };
-    // Before the personal answer: without the org, an owner's role is unknown.
     if (orgLookupCause !== undefined) {
       return {
         value: null,
@@ -787,7 +786,7 @@ async function resolveScopedBuilderCredential(
     }
     const orgCredentialFirst =
       Boolean(personal || personalReadError) &&
-      (await readsOrgCredentialFirst(orgId, email));
+      (await readsSharedCredentialFirst(key, orgId, email));
     if (personalReadError && !orgCredentialFirst) throw personalReadError;
     if (personal && !orgCredentialFirst) {
       return personal;
@@ -1047,7 +1046,6 @@ async function resolveScopedBuilderCredentials(
         : null;
     };
 
-    // Before the personal answer: without the org, an owner's role is unknown.
     if (orgLookupCause !== undefined) {
       return { creds: null, lookupFailed: true, cause: orgLookupCause };
     }
@@ -1061,9 +1059,11 @@ async function resolveScopedBuilderCredentials(
     }
     const orgCredentialFirst =
       Boolean(personal || personalReadError) &&
-      (await readsOrgCredentialFirst(orgId, email));
-    // A member's unreadable personal row still has precedence over shared
-    // keys; returning an org value would silently change the credential used.
+      (await readsSharedCredentialFirst(
+        BUILDER_CONNECTION_CHOICE,
+        orgId,
+        email,
+      ));
     if (personalReadError && !orgCredentialFirst) throw personalReadError;
     if (personal && !orgCredentialFirst) {
       return { creds: personal, lookupFailed: false };
@@ -2504,7 +2504,6 @@ export async function resolveSecretPairs(
       lookupFailed = cause !== undefined;
       orgId = resolved.orgId;
     }
-    // Before the personal answer: without the org, an owner's role is unknown.
     if (lookupFailed) {
       if (personalReadError) throw personalReadError;
       const environmentPair = readEnvironmentPairs();
@@ -2514,7 +2513,7 @@ export async function resolveSecretPairs(
 
     const orgCredentialFirst =
       Boolean(personal || personalReadError) &&
-      (await readsOrgCredentialFirst(orgId, email));
+      (await readsSharedCredentialFirst(keyPairs[0]?.[0] ?? "", orgId, email));
     if (personalReadError && !orgCredentialFirst) throw personalReadError;
     if (personal && !orgCredentialFirst) {
       return personal;
@@ -2734,15 +2733,13 @@ export async function resolveSecretDetailed(
         orgId = resolved.orgId;
       }
 
-      // Before the personal answer: without the org, an owner's role is unknown.
       if (lookupFailed) {
         return { value: null, lookupFailed: true, cause };
       }
 
-      // An owner or admin runs on the organization's key ahead of their own.
       const orgCredentialFirst =
         Boolean(personal || personalReadError) &&
-        (await readsOrgCredentialFirst(orgId, email));
+        (await readsSharedCredentialFirst(key, orgId, email));
       if (personalReadError && !orgCredentialFirst) {
         return { value: null, lookupFailed: true, cause: personalReadError };
       }

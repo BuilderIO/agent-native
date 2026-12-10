@@ -680,6 +680,9 @@
       "@agent-native/core/secrets/actions/delete-api-key": [
         "./../core/src/secrets/actions/delete-api-key.ts"
       ],
+      "@agent-native/core/secrets/actions/set-credential-choice": [
+        "./../core/src/secrets/actions/set-credential-choice.ts"
+      ],
       "@agent-native/core/org": ["./../core/src/org/index.ts"],
       "@agent-native/core/org/free-email-providers": [
         "./../core/src/org/free-email-providers.ts"

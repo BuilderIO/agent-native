@@ -15,7 +15,7 @@ import {
 import { assertCredentialStoreReadable } from "../server/credential-provider.js";
 import {
   isPersonalCredentialScope,
-  readsOrgCredentialFirst,
+  readsSharedCredentialFirst,
 } from "../server/credential-read-order.js";
 import {
   isPersonalProviderKeyUseRestricted,
@@ -239,8 +239,8 @@ async function resolveEffectiveOrgId(
 
 /**
  * Resolve a credential across the encrypted app_secrets store and the legacy
- * settings-backed credential store. A member's own value wins, followed by the
- * active org/workspace shared value.
+ * settings-backed credential store. The caller's own value wins, followed by
+ * the active org/workspace shared value.
  *
  * SECURITY: NEVER reads from process.env. Env vars are global to the
  * deployment and would leak across users in a multi-tenant app.
@@ -253,7 +253,8 @@ async function resolveEffectiveOrgId(
  *   5. org-scoped legacy settings credential
  *   6. solo workspace-scoped app_secrets (`solo:<email>`)
  *
- * An owner or admin of the org reads 3-5 before 1-2 (`readsOrgCredentialFirst`).
+ * A caller who chose the org's credential for `key` reads 3-5 before 1-2
+ * (`readsSharedCredentialFirst`).
  *
  * Steps 3-5 use `ctx.orgId` when given, else the org resolved from
  * `ctx.userEmail` (see `resolveEffectiveOrgId`), and are skipped only when the
@@ -321,15 +322,10 @@ async function readCredentialDetailed(
     }
   }
 
-  // Usually role lookup is needed only when a personal value is available.
-  // An unreadable personal row also needs this check so it cannot mask an org
-  // credential that takes precedence for an owner or admin.
   const orgCredentialFirst =
     ctx.credentialScope !== "org" &&
     Boolean(personal || personalReadError) &&
-    (await readsOrgCredentialFirst(orgId, ctx.userEmail));
-  // A member's own credential has precedence. If it cannot be read, do not
-  // silently run the request with a shared org credential instead.
+    (await readsSharedCredentialFirst(key, orgId, ctx.userEmail));
   if (personalReadError && !orgCredentialFirst) throw personalReadError;
   if (personal && !orgCredentialFirst) return personal;
 

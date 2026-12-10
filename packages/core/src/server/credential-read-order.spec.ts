@@ -1,81 +1,269 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const readRoleMock = vi.hoisted(() => vi.fn());
+const mocks = vi.hoisted(() => ({
+  readRole: vi.fn(),
+  settings: new Map<string, Record<string, unknown>>(),
+  readSetting: vi.fn(),
+  userRows: vi.fn(),
+  legacyRows: vi.fn(),
+  builderGrant: vi.fn(),
+}));
+
 vi.mock("./personal-provider-key-policy.js", () => ({
-  readOrgMemberRole: readRoleMock,
+  readOrgMemberRole: mocks.readRole,
+}));
+vi.mock("../settings/user-settings.js", () => ({
+  getUserSettingEntry: mocks.readSetting,
+  mutateUserSetting: async (
+    email: string,
+    key: string,
+    updater: (
+      current: Record<string, unknown> | null,
+    ) => Record<string, unknown>,
+  ) => {
+    const next = updater(mocks.settings.get(`${email}|${key}`) ?? null);
+    mocks.settings.set(`${email}|${key}`, next);
+    return next;
+  },
+}));
+vi.mock("../secrets/storage.js", () => ({
+  listAppSecretSummaries: mocks.userRows,
+}));
+vi.mock("../settings/store.js", () => ({
+  listSettingsByPrefix: mocks.legacyRows,
+}));
+vi.mock("./builder-oauth.js", () => ({
+  hasStoredBuilderOAuthGrant: mocks.builderGrant,
 }));
 
 import {
   orderCredentialScopes,
-  readsOrgCredentialFirst,
+  readsSharedCredentialFirst,
+  writeCredentialChoice,
 } from "./credential-read-order.js";
 import { runWithRequestContext } from "./request-context.js";
 
+const EMAIL = "a@b.com";
+const CHOICES = `${EMAIL}|credential-choices:org-1`;
 const refs = [
-  { scope: "user", scopeId: "a@b.com" },
+  { scope: "user", scopeId: EMAIL },
   { scope: "org", scopeId: "org-1" },
   { scope: "workspace", scopeId: "org-1" },
-  { scope: "workspace", scopeId: "solo:a@b.com" },
+  { scope: "workspace", scopeId: `solo:${EMAIL}` },
 ];
 
-beforeEach(() => readRoleMock.mockReset());
+function holdsPersonally(
+  userKeys: string[],
+  options: { solo?: string[]; legacy?: string[]; builderGrant?: boolean } = {},
+) {
+  mocks.userRows.mockImplementation(async (scope: string) =>
+    (scope === "user" ? userKeys : (options.solo ?? [])).map((key) => ({
+      key,
+    })),
+  );
+  mocks.legacyRows.mockResolvedValue(
+    (options.legacy ?? []).map((key) => ({
+      key: `u:${EMAIL}:credential:${key}`,
+      value: {},
+    })),
+  );
+  mocks.builderGrant.mockResolvedValue(options.builderGrant ?? false);
+}
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  mocks.settings.clear();
+  mocks.readSetting.mockImplementation(async (email: string, key: string) => {
+    const value = mocks.settings.get(`${email}|${key}`);
+    return value === undefined ? { found: false } : { found: true, value };
+  });
+  holdsPersonally([]);
+});
 
 describe("credential read order", () => {
-  it("puts the org's rows first for owners and admins only", async () => {
-    for (const [role, first] of [
-      ["owner", "org"],
-      ["admin", "org"],
-      ["member", "user"],
-      [null, "user"],
-    ] as const) {
-      readRoleMock.mockResolvedValue(role);
-      const ordered = await orderCredentialScopes(refs, "org-1", "a@b.com");
-      expect(ordered[0].scope).toBe(first);
-      if (first === "org") {
-        expect(ordered.map((r) => r.scopeId)).toEqual([
-          "org-1",
-          "org-1",
-          "a@b.com",
-          "solo:a@b.com",
-        ]);
-      }
+  it("reads a member's own credential first and records no choices", async () => {
+    mocks.readRole.mockResolvedValue("member");
+    holdsPersonally(["OPENAI_API_KEY"]);
+    const ordered = await orderCredentialScopes(
+      refs,
+      "OPENAI_API_KEY",
+      "org-1",
+      EMAIL,
+    );
+    expect(ordered.map((r) => r.scope)).toEqual([
+      "user",
+      "org",
+      "workspace",
+      "workspace",
+    ]);
+    expect(mocks.settings.get(CHOICES)).toEqual({ shared: [] });
+  });
+
+  it("keeps an owner or admin on the org's credentials they held personally on first read", async () => {
+    for (const role of ["owner", "admin"]) {
+      mocks.settings.clear();
+      mocks.readRole.mockResolvedValue(role);
+      holdsPersonally(["OPENAI_API_KEY"], {
+        solo: ["ANTHROPIC_API_KEY"],
+        legacy: ["SLACK_BOT_TOKEN"],
+        builderGrant: true,
+      });
+      const ordered = await orderCredentialScopes(
+        refs,
+        "OPENAI_API_KEY",
+        "org-1",
+        EMAIL,
+      );
+      expect(ordered.map((r) => r.scopeId)).toEqual([
+        "org-1",
+        "org-1",
+        EMAIL,
+        `solo:${EMAIL}`,
+      ]);
+      expect(mocks.settings.get(CHOICES)).toEqual({
+        shared: [
+          "ANTHROPIC_API_KEY",
+          "OPENAI_API_KEY",
+          "SLACK_BOT_TOKEN",
+          "builder",
+        ],
+      });
+      await expect(
+        readsSharedCredentialFirst("GEMINI_API_KEY", "org-1", EMAIL),
+      ).resolves.toBe(false);
     }
   });
 
-  it("reads no role without an org or without both kinds of rows", async () => {
-    await expect(readsOrgCredentialFirst(null, "a@b.com")).resolves.toBe(false);
-    await orderCredentialScopes(refs.slice(0, 1), "org-1", "a@b.com");
-    await orderCredentialScopes(refs.slice(1, 3), "org-1", "a@b.com");
-    expect(readRoleMock).not.toHaveBeenCalled();
+  it("follows a recorded choice for every role without reading the role", async () => {
+    mocks.settings.set(CHOICES, { shared: ["OPENAI_API_KEY"] });
+    await expect(
+      readsSharedCredentialFirst("OPENAI_API_KEY", "org-1", EMAIL),
+    ).resolves.toBe(true);
+    await expect(
+      readsSharedCredentialFirst("ANTHROPIC_API_KEY", "org-1", EMAIL),
+    ).resolves.toBe(false);
+    expect(mocks.readRole).not.toHaveBeenCalled();
   });
 
-  it("throws on an unreadable role and treats missing org tables as no managers", async () => {
-    readRoleMock.mockRejectedValueOnce(new Error("db query timed out"));
-    await expect(readsOrgCredentialFirst("org-1", "a@b.com")).rejects.toThrow(
-      "db query timed out",
+  it("switches one credential each way and leaves the others", async () => {
+    mocks.settings.set(CHOICES, { shared: ["ANTHROPIC_API_KEY"] });
+    await writeCredentialChoice({
+      email: "A@b.com",
+      orgId: "org-1",
+      key: "OPENAI_API_KEY",
+      use: "shared",
+    });
+    expect(mocks.settings.get(CHOICES)).toEqual({
+      shared: ["ANTHROPIC_API_KEY", "OPENAI_API_KEY"],
+    });
+    await writeCredentialChoice({
+      email: EMAIL,
+      orgId: "org-1",
+      key: "ANTHROPIC_API_KEY",
+      use: "personal",
+    });
+    expect(mocks.settings.get(CHOICES)).toEqual({ shared: ["OPENAI_API_KEY"] });
+  });
+
+  it("makes one choice for a Builder.io connection's keys", async () => {
+    mocks.settings.set(CHOICES, { shared: ["builder"] });
+    for (const key of ["BUILDER_PRIVATE_KEY", "BUILDER_PUBLIC_KEY"]) {
+      await expect(
+        readsSharedCredentialFirst(key, "org-1", EMAIL),
+      ).resolves.toBe(true);
+    }
+  });
+
+  it("reads nothing without an org or without both kinds of rows", async () => {
+    await expect(
+      readsSharedCredentialFirst("OPENAI_API_KEY", null, EMAIL),
+    ).resolves.toBe(false);
+    await orderCredentialScopes(
+      refs.slice(0, 1),
+      "OPENAI_API_KEY",
+      "org-1",
+      EMAIL,
     );
-    readRoleMock.mockRejectedValueOnce(
+    await orderCredentialScopes(
+      refs.slice(1, 3),
+      "OPENAI_API_KEY",
+      "org-1",
+      EMAIL,
+    );
+    expect(mocks.readSetting).not.toHaveBeenCalled();
+    expect(mocks.readRole).not.toHaveBeenCalled();
+  });
+
+  it("throws on unreadable choices or role, and records nothing", async () => {
+    mocks.readSetting.mockRejectedValueOnce(new Error("settings timed out"));
+    await expect(
+      readsSharedCredentialFirst("OPENAI_API_KEY", "org-1", EMAIL),
+    ).rejects.toThrow("settings timed out");
+    mocks.readRole.mockRejectedValueOnce(new Error("db query timed out"));
+    await expect(
+      readsSharedCredentialFirst("OPENAI_API_KEY", "org-1", EMAIL),
+    ).rejects.toThrow("db query timed out");
+    expect(mocks.settings.has(CHOICES)).toBe(false);
+  });
+
+  it("treats missing org tables as no managers", async () => {
+    mocks.readRole.mockRejectedValueOnce(
       Object.assign(new Error("missing"), { code: "42P01" }),
     );
-    await expect(readsOrgCredentialFirst("org-1", "a@b.com")).resolves.toBe(
-      false,
+    holdsPersonally(["OPENAI_API_KEY"]);
+    await expect(
+      readsSharedCredentialFirst("OPENAI_API_KEY", "org-1", EMAIL),
+    ).resolves.toBe(false);
+    expect(mocks.settings.get(CHOICES)).toEqual({ shared: [] });
+  });
+
+  it("records nothing during a request another app makes for the person", async () => {
+    await runWithRequestContext(
+      { userEmail: EMAIL, orgId: "org-1", a2aIdentityAssurance: "org-member" },
+      async () => {
+        await expect(
+          readsSharedCredentialFirst("OPENAI_API_KEY", "org-1", EMAIL),
+        ).resolves.toBe(false);
+      },
+    );
+    expect(mocks.readRole).not.toHaveBeenCalled();
+    expect(mocks.settings.has(CHOICES)).toBe(false);
+
+    mocks.settings.set(CHOICES, { shared: ["OPENAI_API_KEY"] });
+    await runWithRequestContext(
+      { userEmail: EMAIL, orgId: "org-1", a2aIdentityAssurance: "org-member" },
+      async () => {
+        await expect(
+          readsSharedCredentialFirst("OPENAI_API_KEY", "org-1", EMAIL),
+        ).resolves.toBe(true);
+      },
     );
   });
 
-  it("reads the role once per request, and retries a failed read", async () => {
-    await runWithRequestContext({ userEmail: "a@b.com" }, async () => {
-      readRoleMock.mockRejectedValueOnce(new Error("blip"));
-      await expect(readsOrgCredentialFirst("org-1", "A@b.com")).rejects.toThrow(
-        "blip",
-      );
-      readRoleMock.mockResolvedValue("admin");
-      await expect(readsOrgCredentialFirst("org-1", "a@b.com")).resolves.toBe(
-        true,
-      );
-      await expect(readsOrgCredentialFirst("org-1", "a@b.com")).resolves.toBe(
-        true,
-      );
+  it("reads choices once per request, retries a failed read, and sees its own switch", async () => {
+    mocks.settings.set(CHOICES, { shared: [] });
+    await runWithRequestContext({ userEmail: EMAIL }, async () => {
+      mocks.readSetting.mockRejectedValueOnce(new Error("blip"));
+      await expect(
+        readsSharedCredentialFirst("OPENAI_API_KEY", "org-1", "A@b.com"),
+      ).rejects.toThrow("blip");
+      await expect(
+        readsSharedCredentialFirst("OPENAI_API_KEY", "org-1", EMAIL),
+      ).resolves.toBe(false);
+      await expect(
+        readsSharedCredentialFirst("ANTHROPIC_API_KEY", "org-1", EMAIL),
+      ).resolves.toBe(false);
+      expect(mocks.readSetting).toHaveBeenCalledTimes(2);
+
+      await writeCredentialChoice({
+        email: EMAIL,
+        orgId: "org-1",
+        key: "OPENAI_API_KEY",
+        use: "shared",
+      });
+      await expect(
+        readsSharedCredentialFirst("OPENAI_API_KEY", "org-1", EMAIL),
+      ).resolves.toBe(true);
     });
-    expect(readRoleMock).toHaveBeenCalledTimes(2);
   });
 });

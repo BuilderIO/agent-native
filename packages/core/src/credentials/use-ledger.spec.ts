@@ -22,7 +22,7 @@ vi.mock("../server/credential-read-order.js", async (importOriginal) => ({
   ...(await importOriginal<
     typeof import("../server/credential-read-order.js")
   >()),
-  readsOrgCredentialFirst: async () => false,
+  readsSharedCredentialFirst: async () => false,
 }));
 vi.mock(
   "../server/personal-provider-key-policy.js",

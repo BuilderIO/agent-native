@@ -1,21 +1,45 @@
-/**
- * Which credential answers first when a caller has their own and their
- * organization has one too. Owners and admins run on the organization's, so a
- * personal key or Builder.io account kept from before a promotion, or created
- * by a one-off activation, never shadows the connection the org pays for.
- * Members run on their own first. Their own stays the fallback for everyone:
- * an org with no credential of its own still runs on an owner's.
- *
- * Every credential resolver orders its scopes with this module, so the rule
- * lives here and nowhere else.
- */
+import { canonicalSecretKey } from "../secrets/key-aliases.js";
+import {
+  getUserSettingEntry,
+  mutateUserSetting,
+} from "../settings/user-settings.js";
+import { BUILDER_CREDENTIAL_KEYS } from "./builder-credential-keys.js";
 import { readOrgMemberRole } from "./personal-provider-key-policy.js";
 import { getRequestContext } from "./request-context.js";
 
-// One role read per (email, org) per request: a chat turn resolves many keys.
-const _requestAnswers = new WeakMap<object, Map<string, Promise<boolean>>>();
+/** User setting `credential-choices:<orgId>`: `{ shared: string[] }`. */
+export const CREDENTIAL_CHOICES_SETTING_PREFIX = "credential-choices:";
 
-function requestCache(): Map<string, Promise<boolean>> | null {
+/** One choice covers a Builder.io connection's keys and its OAuth grant. */
+export const BUILDER_CONNECTION_CHOICE = "builder";
+
+export type CredentialChoice = "personal" | "shared";
+
+/** The name a choice about `key` is stored under. */
+export function credentialChoiceName(key: string): string {
+  if ((BUILDER_CREDENTIAL_KEYS as readonly string[]).includes(key)) {
+    return BUILDER_CONNECTION_CHOICE;
+  }
+  return canonicalSecretKey(key);
+}
+
+function choicesSettingKey(orgId: string): string {
+  return `${CREDENTIAL_CHOICES_SETTING_PREFIX}${orgId}`;
+}
+
+function sharedNames(value: unknown): string[] {
+  const shared = (value as { shared?: unknown } | null)?.shared;
+  return Array.isArray(shared)
+    ? shared.filter((name): name is string => typeof name === "string")
+    : [];
+}
+
+const _requestAnswers = new WeakMap<
+  object,
+  Map<string, Promise<Set<string>>>
+>();
+
+function requestCache(): Map<string, Promise<Set<string>>> | null {
   const ctx = getRequestContext();
   if (!ctx || typeof ctx !== "object") return null;
   let cache = _requestAnswers.get(ctx);
@@ -26,6 +50,10 @@ function requestCache(): Map<string, Promise<boolean>> | null {
   return cache;
 }
 
+function forgetRequestAnswer(email: string, orgId: string): void {
+  requestCache()?.delete(`${email}\u0000${orgId}`);
+}
+
 function isMissingOrgMembersTable(error: unknown): boolean {
   const candidate = error as { code?: unknown; message?: unknown } | null;
   if (candidate?.code === "42P01") return true;
@@ -34,36 +62,120 @@ function isMissingOrgMembersTable(error: unknown): boolean {
   );
 }
 
+async function listPersonalCredentialNames(email: string): Promise<string[]> {
+  const [{ listAppSecretSummaries }, { listSettingsByPrefix }, builderOAuth] =
+    await Promise.all([
+      import("../secrets/storage.js"),
+      import("../settings/store.js"),
+      import("./builder-oauth.js"),
+    ]);
+  const legacyPrefix = `u:${email}:credential:`;
+  const [userRows, soloRows, legacyRows, builderGrant] = await Promise.all([
+    listAppSecretSummaries("user", email),
+    listAppSecretSummaries("workspace", `solo:${email}`),
+    listSettingsByPrefix(legacyPrefix),
+    builderOAuth.hasStoredBuilderOAuthGrant(email, "user"),
+  ]);
+  const names = new Set<string>();
+  for (const row of [...userRows, ...soloRows]) {
+    names.add(credentialChoiceName(row.key));
+  }
+  for (const row of legacyRows) {
+    names.add(credentialChoiceName(row.key.slice(legacyPrefix.length)));
+  }
+  if (builderGrant) names.add(BUILDER_CONNECTION_CHOICE);
+  return [...names].sort();
+}
+
+async function seedChoices(email: string, orgId: string): Promise<Set<string>> {
+  let role: string | null;
+  try {
+    role = await readOrgMemberRole(orgId, email);
+  } catch (error) {
+    if (!isMissingOrgMembersTable(error)) throw error;
+    role = null;
+  }
+  const seeded =
+    role === "owner" || role === "admin"
+      ? await listPersonalCredentialNames(email)
+      : [];
+  const stored = await mutateUserSetting(
+    email,
+    choicesSettingKey(orgId),
+    (current) => current ?? { shared: seeded },
+  );
+  return new Set(sharedNames(stored));
+}
+
+async function readChoices(email: string, orgId: string): Promise<Set<string>> {
+  const entry = await getUserSettingEntry(email, choicesSettingKey(orgId));
+  if (entry.found) return new Set(sharedNames(entry.value));
+  if (getRequestContext()?.a2aIdentityAssurance === "org-member") {
+    return new Set();
+  }
+  return seedChoices(email, orgId);
+}
+
 /**
- * True when `email` is an owner or admin of `orgId`. Throws when the role
- * cannot be read: guessing "member" would run a manager on the personal
- * credential the organization's is meant to replace. A database that never
- * created the org tables has no managers.
+ * Names `email` chose the organization's credential for in `orgId`; their own
+ * credential is then the fallback. The first read records the choices: an
+ * owner or admin, who ran on the organization's credentials first, gets every
+ * credential they hold personally, anyone else none. A delegated request
+ * records nothing and reads none. Throws when the choices cannot be read.
  */
-export async function readsOrgCredentialFirst(
+export async function readSharedCredentialChoices(
+  orgId: string,
+  email: string,
+): Promise<Set<string>> {
+  const member = email.trim().toLowerCase();
+  const cache = requestCache();
+  const cacheKey = `${member}\u0000${orgId}`;
+  const cached = cache?.get(cacheKey);
+  if (cached) return cached;
+  const pending = readChoices(member, orgId);
+  if (cache) {
+    cache.set(cacheKey, pending);
+    // A failed read must be retried, not remembered.
+    pending.catch(() => {
+      if (cache.get(cacheKey) === pending) cache.delete(cacheKey);
+    });
+  }
+  return pending;
+}
+
+/** True when `email` chose `orgId`'s credential over their own for `key`. */
+export async function readsSharedCredentialFirst(
+  key: string,
   orgId: string | null | undefined,
   email: string,
 ): Promise<boolean> {
   const org = orgId?.trim();
   const member = email.trim().toLowerCase();
   if (!org || !member) return false;
-  const cache = requestCache();
-  const cacheKey = `${member}\u0000${org}`;
-  const cached = cache?.get(cacheKey);
-  if (cached) return cached;
-  const pending = readOrgMemberRole(org, member).then(
-    (role) => role === "owner" || role === "admin",
-    (error: unknown) => {
-      if (isMissingOrgMembersTable(error)) return false;
-      throw error;
-    },
-  );
-  if (cache) {
-    cache.set(cacheKey, pending);
-    // A failed read must be retried, not remembered.
-    pending.catch(() => cache.delete(cacheKey));
+  const choices = await readSharedCredentialChoices(org, member);
+  return choices.has(credentialChoiceName(key));
+}
+
+/** Record which credential `email` runs on for `key` in `orgId`. */
+export async function writeCredentialChoice(input: {
+  email: string;
+  orgId: string;
+  key: string;
+  use: CredentialChoice;
+}): Promise<void> {
+  const email = input.email.trim().toLowerCase();
+  const orgId = input.orgId.trim();
+  const name = credentialChoiceName(input.key);
+  try {
+    await mutateUserSetting(email, choicesSettingKey(orgId), (current) => {
+      const shared = new Set(sharedNames(current));
+      if (input.use === "shared") shared.add(name);
+      else shared.delete(name);
+      return { shared: [...shared].sort() };
+    });
+  } finally {
+    forgetRequestAnswer(email, orgId);
   }
-  return pending;
 }
 
 /** The caller's own rows: their `user` row and pre-organization `solo:` row. */
@@ -75,21 +187,22 @@ export function isPersonalCredentialScope(ref: {
 }
 
 /**
- * `refs` in read order: unchanged for a member, the organization's rows ahead
- * of the caller's own for an owner or admin. Reads the role only when `refs`
- * hold both kinds.
+ * `refs` in read order for `key`: unchanged, or the organization's rows ahead
+ * of the caller's own when they chose the organization's. Reads the choices
+ * only when `refs` hold both kinds.
  */
 export async function orderCredentialScopes<
   T extends { scope: string; scopeId: string },
 >(
   refs: readonly T[],
+  key: string,
   orgId: string | null | undefined,
   email: string,
 ): Promise<T[]> {
   const personal = refs.filter(isPersonalCredentialScope);
   const shared = refs.filter((ref) => !isPersonalCredentialScope(ref));
   if (personal.length === 0 || shared.length === 0) return [...refs];
-  return (await readsOrgCredentialFirst(orgId, email))
+  return (await readsSharedCredentialFirst(key, orgId, email))
     ? [...shared, ...personal]
     : [...refs];
 }

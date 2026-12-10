@@ -16,6 +16,28 @@ const fixture = vi.hoisted(() => ({
   personalKey: "fake-personal-provider-key",
 }));
 
+const userSettings = vi.hoisted(
+  () => new Map<string, Record<string, unknown>>(),
+);
+vi.mock("../settings/user-settings.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../settings/user-settings.js")>()),
+  getUserSettingEntry: async (email: string, key: string) => {
+    const value = userSettings.get(`${email}|${key}`);
+    return value === undefined ? { found: false } : { found: true, value };
+  },
+  mutateUserSetting: async (
+    email: string,
+    key: string,
+    updater: (
+      current: Record<string, unknown> | null,
+    ) => Record<string, unknown>,
+  ) => {
+    const next = updater(userSettings.get(`${email}|${key}`) ?? null);
+    userSettings.set(`${email}|${key}`, next);
+    return next;
+  },
+}));
+
 vi.mock("../db/client.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../db/client.js")>()),
   getDbExec: () => ({
@@ -105,6 +127,7 @@ vi.mock("../deploy/route-discovery.js", () => ({
 }));
 
 beforeEach(() => {
+  userSettings.clear();
   fixture.membershipUnavailable = false;
   fixture.membershipMissing = false;
   fixture.personalAbsent = false;

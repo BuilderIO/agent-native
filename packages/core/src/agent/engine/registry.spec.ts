@@ -4717,6 +4717,15 @@ describe("AgentEngine registry", () => {
           execute: async () => ({ rows: [] }),
         }),
       }));
+      vi.doMock(
+        "../../server/credential-read-order.js",
+        async (importOriginal) => ({
+          ...(await importOriginal<
+            typeof import("../../server/credential-read-order.js")
+          >()),
+          readsSharedCredentialFirst: async () => false,
+        }),
+      );
 
       const { registerAgentEngine, resolveEngine } =
         await import("./registry.js");

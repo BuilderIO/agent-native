@@ -20,7 +20,10 @@ import {
 } from "../mcp-client/oauth-client.js";
 import { getOAuthTokens, listOAuthTokenOwners } from "../oauth-tokens/store.js";
 import { invalidateAgentEngineStatusCache } from "./agent-engine-status-cache.js";
-import { orderCredentialScopes } from "./credential-read-order.js";
+import {
+  BUILDER_CONNECTION_CHOICE,
+  orderCredentialScopes,
+} from "./credential-read-order.js";
 import { isPersonalProviderKeyUseRestricted } from "./personal-provider-key-policy.js";
 
 const resolveOrgIdForEmail: (typeof import("../org/context.js"))["resolveOrgIdForEmail"] =
@@ -174,12 +177,6 @@ function userOwnerOptions(ownerEmail: string) {
   };
 }
 
-// Read paths try a member's personal grant first, then the org grant. An
-// explicit orgId wins over the user's active org so background work stays
-// bound to the organization that authorized it. `forUse` reads pick the grant
-// a request runs on, so they skip a personal grant the org policy disallows
-// (disconnect still sees it so its owner can remove it), and put the org grant
-// first for an owner or admin (`orderCredentialScopes`).
 async function resolveBuilderOAuthOptions(
   ownerEmail: string,
   orgId?: string | null,
@@ -207,7 +204,12 @@ async function resolveBuilderOAuthOptions(
   const org = resolvedOrgId ? [orgOwnerOptions(resolvedOrgId)] : [];
   const options = [...personal, ...org];
   return forUse
-    ? orderCredentialScopes(options, resolvedOrgId, email)
+    ? orderCredentialScopes(
+        options,
+        BUILDER_CONNECTION_CHOICE,
+        resolvedOrgId,
+        email,
+      )
     : options;
 }
 
