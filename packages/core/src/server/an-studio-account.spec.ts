@@ -250,6 +250,19 @@ describe("Studio link", () => {
     expect(mocks.deleteSetting).not.toHaveBeenCalled();
   });
 
+  it("keeps the connect card when the saved connection cannot be read", async () => {
+    mocks.provision.mockRejectedValue(
+      new (BuilderAccountProvisioningError as unknown as new (
+        code: string,
+      ) => Error)("account_exists"),
+    );
+    mocks.session.mockRejectedValue(new Error("builder sign-in unavailable"));
+    await expect(getAnStudioKey(owner)).rejects.toMatchObject({
+      code: "account_exists",
+    });
+    expect(mocks.deleteSetting).not.toHaveBeenCalled();
+  });
+
   it("marks an existing Builder account so the next connect links it", async () => {
     mocks.provision.mockRejectedValue(
       new (BuilderAccountProvisioningError as unknown as new (

@@ -377,24 +377,23 @@ async function provisionOrLinkAnStudioKey(
     ) {
       throw error;
     }
-    const session = await getBuilderOAuthSession(
-      email,
-      owner.orgId,
-      "builder:projects:write",
-    );
-    if (!session?.scopes.includes(BUILDER_CONTENT_WRITE_SCOPE)) throw error;
-    let key: AnStudioKey;
     try {
-      key = await linkAnStudioKey(owner, session.accessToken);
-    } catch (linkError) {
-      if (!(linkError instanceof AnStudioAccountError)) throw linkError;
+      const session = await getBuilderOAuthSession(
+        email,
+        owner.orgId,
+        "builder:projects:write",
+      );
+      if (!session?.scopes.includes(BUILDER_CONTENT_WRITE_SCOPE)) throw error;
+      const key = await linkAnStudioKey(owner, session.accessToken);
+      await deleteSetting(anStudioLinkPendingKey(email));
+      return key;
+    } catch (backgroundError) {
       console.warn(
-        `[an-studio] background link failed (${linkError.code}); showing connect card`,
+        "[an-studio] background link skipped; showing connect card",
+        backgroundError,
       );
       throw error;
     }
-    await deleteSetting(anStudioLinkPendingKey(email));
-    return key;
   }
 }
 
