@@ -102,6 +102,7 @@ describe("IntegrationsPage", () => {
     window.history.replaceState({}, "", "/settings/integrations");
     navigate = vi.fn();
     setHeader = vi.fn();
+    oauthMocks.startMcpOAuthReconnect.mockClear();
     mcpMocks.useMcpServers.mockReturnValue({
       data: { user: [], org: [], orgId: "acme", role: "member" },
       isError: false,
@@ -463,11 +464,16 @@ describe("IntegrationsPage", () => {
         expect(tile?.textContent).toContain(
           'Reason: Tool "broken" is unavailable.',
         );
-        expect(
-          Array.from(tile?.querySelectorAll("button") ?? []).some(
-            (button) => button.textContent === "Reconnect",
-          ),
-        ).toBe(true);
+        const inlineReconnect = Array.from(
+          tile?.querySelectorAll("button") ?? [],
+        ).find((button) => button.textContent === "Reconnect");
+        expect(inlineReconnect).toBeDefined();
+        await act(async () => inlineReconnect!.click());
+        expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenCalledTimes(1);
+        expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenLastCalledWith(
+          expect.objectContaining({ id: "shared-docs", scope: "org" }),
+        );
+        expect(mutateAsync).not.toHaveBeenCalled();
       }
       const trigger = tile!.querySelector<HTMLButtonElement>(
         'button[aria-label="More actions for Shared docs"]',
@@ -481,10 +487,19 @@ describe("IntegrationsPage", () => {
       const items = Array.from(document.querySelectorAll('[role="menuitem"]'));
       expect(items.map((item) => item.textContent)).toEqual(["Reconnect"]);
       await act(async () => (items[0] as HTMLElement).click());
-      expect(mutateAsync).toHaveBeenCalledWith({
-        id: "shared-docs",
-        scope: "org",
-      });
+      if (hasError) {
+        expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenCalledTimes(2);
+        expect(oauthMocks.startMcpOAuthReconnect).toHaveBeenLastCalledWith(
+          expect.objectContaining({ id: "shared-docs", scope: "org" }),
+        );
+        expect(mutateAsync).not.toHaveBeenCalled();
+      } else {
+        expect(oauthMocks.startMcpOAuthReconnect).not.toHaveBeenCalled();
+        expect(mutateAsync).toHaveBeenCalledWith({
+          id: "shared-docs",
+          scope: "org",
+        });
+      }
       if (!hasError) {
         mutateAsync.mockRejectedValueOnce(
           new Error("Reconnect service unavailable"),
