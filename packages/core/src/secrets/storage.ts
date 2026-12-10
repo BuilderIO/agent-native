@@ -20,6 +20,7 @@
 
 import { createHash, randomUUID } from "node:crypto";
 
+import { requestScopedMap } from "../cache/index.js";
 import {
   getDbExec,
   getRuntimeDatabaseUrl,
@@ -413,21 +414,7 @@ async function populateSharedAppSecret(
  * several times per request (engine detection, config resolution, usability
  * checks), and against a remote database each probe is a network round trip.
  */
-const _requestSecretsCache = new WeakMap<
-  object,
-  Map<string, ReadSecretResult | null>
->();
-
-function requestSecretsCache(): Map<string, ReadSecretResult | null> | null {
-  const ctx = getRequestContext();
-  if (!ctx || typeof ctx !== "object") return null;
-  let cache = _requestSecretsCache.get(ctx);
-  if (!cache) {
-    cache = new Map();
-    _requestSecretsCache.set(ctx, cache);
-  }
-  return cache;
-}
+const requestSecretsCache = requestScopedMap<ReadSecretResult | null>();
 
 function secretCacheKey(ref: SecretRef): string {
   return `${ref.scope}|${ref.scopeId}|${ref.key}`;
