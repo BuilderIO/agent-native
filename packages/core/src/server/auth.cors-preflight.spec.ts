@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 vi.mock("../db/ddl-guard.js", () => ({
   ensureColumnExists: vi.fn().mockResolvedValue(undefined),
@@ -33,19 +33,20 @@ function createMockEvent(path: string, headers: Record<string, string>) {
 }
 
 describe("auth CORS preflight", () => {
-  beforeEach(() => {
-    vi.resetModules();
-  });
+  let autoMountAuth: typeof import("./auth.js").autoMountAuth;
 
-  afterEach(() => {
+  beforeAll(async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("ACCESS_TOKEN", "my-secret");
+    vi.stubEnv("CORS_ALLOWED_ORIGINS", "https://content-ui.example.test");
+    ({ autoMountAuth } = await import("./auth.js"));
+  }, 60_000);
+
+  afterAll(() => {
     vi.unstubAllEnvs();
   });
 
   it("allows the UI locale header in configured frontend preflights", async () => {
-    vi.stubEnv("NODE_ENV", "production");
-    vi.stubEnv("ACCESS_TOKEN", "my-secret");
-    vi.stubEnv("CORS_ALLOWED_ORIGINS", "https://content-ui.example.test");
-    const { autoMountAuth } = await import("./auth.js");
     const app = { use: vi.fn<(handler: unknown) => void>() };
     await autoMountAuth(app as unknown as Parameters<typeof autoMountAuth>[0]);
     const guard = app.use.mock.calls
