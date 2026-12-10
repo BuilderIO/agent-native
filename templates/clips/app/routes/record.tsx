@@ -3267,6 +3267,7 @@ export default function RecordRoute() {
     useCallback((recordingId: string) => {
       void openRecoveredCopyRef.current(recordingId);
     }, []),
+    true,
   );
 
   const pendingRetryOnline =

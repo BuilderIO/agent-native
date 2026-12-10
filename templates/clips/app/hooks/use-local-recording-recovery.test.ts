@@ -23,6 +23,7 @@ vi.mock("@/lib/local-recording-upload", async (importOriginal) => ({
 import { i18nCatalog } from "@/i18n";
 import {
   claimRecordingBackupLock,
+  getRecordingBackupChunks,
   getRecordingBackupMeta,
   putRecordingBackupChunk,
   putRecordingBackupMeta,
@@ -227,17 +228,52 @@ describe("findLocalRecordingsToFinish", () => {
     await saveCopy(
       meta("partial", {
         serverRecordingId: "srv-2",
+        uploadedAt: "2026-10-01T10:00:00.000Z",
         state: "uploaded",
         keptAfterUpload: "partial",
       }),
     );
     mocks.fetchServerUploadStatus.mockResolvedValue(ready(4));
 
-    const scan = await findLocalRecordingsToFinish("me@example.com");
+    const scan = await findLocalRecordingsToFinish(
+      "me@example.com",
+      Date.parse("2026-12-10T10:00:00.000Z"),
+    );
 
     expect(await getRecordingBackupMeta("kept")).toBeNull();
     expect(await getRecordingBackupMeta("partial")).not.toBeNull();
     expect(scan.pending.map((m) => m.recordingId)).toEqual(["partial"]);
+  });
+
+  it("stops prompting for an old unverified upload without deleting its local copy", async () => {
+    const savedAt = "2026-10-27T10:00:00.000Z";
+    await saveCopy(
+      meta("old-unverified", {
+        savedAt,
+        completedAt: savedAt,
+        uploadedAt: savedAt,
+        state: "uploaded",
+        keptAfterUpload: "unverified",
+        serverRecordingId: "srv-old",
+        localOnly: false,
+      }),
+    );
+    mocks.fetchServerUploadStatus.mockResolvedValue(ready(null));
+
+    const now = Date.parse("2026-12-10T10:00:00.000Z");
+    const scan = await findLocalRecordingsToFinish("me@example.com", now);
+    const explicitRecovery = await findLocalRecordingsToFinish(
+      "me@example.com",
+      now,
+      true,
+    );
+
+    expect(scan.pending).toEqual([]);
+    expect(explicitRecovery.pending.map((copy) => copy.recordingId)).toEqual([
+      "old-unverified",
+    ]);
+    expect(await getRecordingBackupMeta("old-unverified")).not.toBeNull();
+    expect(await getRecordingBackupChunks("old-unverified")).toHaveLength(2);
   });
 
   it("offers a copy whose upload has processed too long instead of waiting forever", async () => {
