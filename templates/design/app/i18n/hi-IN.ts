@@ -1365,6 +1365,11 @@ export default {
       tooLarge:
         "यह पेज कैप्चर करने के लिए बहुत बड़ा है। What's on screen या Pick a part आज़माएँ।",
       nothingPicked: "पहले पेज का कोई हिस्सा चुनें।",
+      liveMenu: {
+        selectForAgent: "एजेंट के लिए चुनें",
+        comment: "टिप्पणी",
+        copyToDesign: "डिज़ाइन में कॉपी करें",
+      },
       unreadable: "कैप्चर करने के लिए पेज पढ़ा नहीं जा सका।",
       failed: "कैनवास पर कैप्चर नहीं हो सका।",
       refreshed: "{{name}} को ऐप से रीफ़्रेश किया गया",

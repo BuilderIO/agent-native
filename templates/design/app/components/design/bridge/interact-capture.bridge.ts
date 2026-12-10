@@ -35,6 +35,8 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var READY = "agent-native:interact-capture-ready";
   var PING = "agent-native:interact-capture-ping";
   var PICK = "agent-native:interact-pick";
+  var ALT_STATE = "agent-native:alt-state";
+  var LIVE_CONTEXTMENU = "agent-native:live-contextmenu";
   var MARK_RECT = "agent-native:interact-mark-rect";
   var CANCEL = "agent-native:interact-select-cancel";
   var CAPTURE_RESULT = "agent-native:interact-capture-result";
@@ -71,6 +73,8 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   var STATE_PARAM = "an-state";
 
   var selecting = false;
+  var altPickOn = false;
+  var altHeld = false;
   var capturing = false;
   var hoverBox: HTMLElement | null = null;
   var markBox: HTMLElement | null = null;
@@ -169,37 +173,85 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     event.stopImmediatePropagation();
   }
 
+  function syncHover(): void {
+    var wanted = selecting || altHeld;
+    if (wanted && !hoverBox) {
+      hoverBox = box("hover");
+      window.addEventListener("pointermove", onPointerMove, true);
+    } else if (!wanted && hoverBox) {
+      window.removeEventListener("pointermove", onPointerMove, true);
+      hoverBox.remove();
+      hoverBox = null;
+    }
+  }
+
+  function setAltHeld(down: boolean): void {
+    altHeld = down;
+    syncHover();
+  }
+
+  function onAltKey(event: KeyboardEvent): void {
+    if (!altPickOn || event.key !== "Alt") return;
+    setAltHeld(event.type === "keydown");
+  }
+
+  function onAltPointer(event: Event): void {
+    if (selecting || (altPickOn && (event as MouseEvent).altKey))
+      swallow(event);
+  }
+
   function onClick(event: MouseEvent): void {
+    var alt = altPickOn && event.altKey;
+    if (!selecting && !alt) return;
     swallow(event);
     var target = pickTarget(event);
     if (!target) return;
-    pickElement(target);
+    pickElement(target, alt ? "alt" : "select");
   }
 
-  function pickElement(target: Element): void {
-    chain = [];
+  function onContextMenu(event: MouseEvent): void {
+    if (!altPickOn || event.shiftKey) return;
+    swallow(event);
+    var target = pickTarget(event);
+    if (!target) return;
+    post({
+      type: LIVE_CONTEXTMENU,
+      x: event.clientX,
+      y: event.clientY,
+      chain: chainPayload(chainFrom(target)),
+    });
+  }
+
+  function chainFrom(target: Element): Element[] {
+    var nodes: Element[] = [];
     for (
       var node: Element | null = target;
       node &&
       node !== document.body &&
       node !== document.documentElement &&
-      chain.length < MAX_CHAIN;
+      nodes.length < MAX_CHAIN;
       node = node.parentElement
     ) {
-      chain.push(node);
+      nodes.push(node);
     }
-    setMark(0);
-    post({
-      type: PICK,
-      chain: chain.map(function (el) {
-        return {
-          sourceId: nodeIdFor(el),
-          selector: buildSourceEquivalentSelector(el),
-          tag: el.tagName.toLowerCase(),
-          rect: rectOf(el),
-        };
-      }),
+    return nodes;
+  }
+
+  function chainPayload(nodes: Element[]) {
+    return nodes.map(function (el) {
+      return {
+        sourceId: nodeIdFor(el),
+        selector: buildSourceEquivalentSelector(el),
+        tag: el.tagName.toLowerCase(),
+        rect: rectOf(el),
+      };
     });
+  }
+
+  function pickElement(target: Element, via: "alt" | "select"): void {
+    chain = chainFrom(target);
+    setMark(0);
+    post({ type: PICK, via: via, chain: chainPayload(chain) });
   }
 
   function onKeyDown(event: KeyboardEvent): void {
@@ -462,29 +514,32 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
   function startSelecting(): void {
     if (selecting) return;
     selecting = true;
-    hoverBox = box("hover");
-    window.addEventListener("pointermove", onPointerMove, true);
-    window.addEventListener("click", onClick, true);
     window.addEventListener("keydown", onKeyDown, true);
-    POINTER_EVENTS.forEach(function (type) {
-      window.addEventListener(type, swallow, true);
-    });
+    syncHover();
   }
 
   function stopSelecting(): void {
     if (!selecting) return;
     finishTextEdit(true);
     selecting = false;
-    window.removeEventListener("pointermove", onPointerMove, true);
-    window.removeEventListener("click", onClick, true);
     window.removeEventListener("keydown", onKeyDown, true);
-    POINTER_EVENTS.forEach(function (type) {
-      window.removeEventListener(type, swallow, true);
-    });
-    hoverBox?.remove();
-    hoverBox = null;
+    syncHover();
     clearMark();
   }
+
+  window.addEventListener("click", onClick, true);
+  window.addEventListener("contextmenu", onContextMenu, true);
+  POINTER_EVENTS.forEach(function (type) {
+    window.addEventListener(type, onAltPointer, true);
+  });
+  window.addEventListener("keydown", onAltKey, true);
+  window.addEventListener("keyup", onAltKey, true);
+  window.addEventListener("blur", function () {
+    setAltHeld(false);
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) setAltHeld(false);
+  });
 
   function structuralPath(el: Element): string {
     var parts: string[] = [];
@@ -1235,6 +1290,7 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     var data = event.data as {
       type?: unknown;
       active?: unknown;
+      down?: unknown;
       index?: unknown;
       requestId?: unknown;
       mode?: unknown;
@@ -1270,6 +1326,11 @@ import { inlineRuntimeSnapshotResources } from "./runtime-snapshot-resources";
     if (data.type === SELECT) {
       if (data.active === true) startSelecting();
       else stopSelecting();
+      return;
+    }
+    if (data.type === ALT_STATE) {
+      altPickOn = true;
+      setAltHeld(data.down === true);
       return;
     }
     if (data.type === MARK) {

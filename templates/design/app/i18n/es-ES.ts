@@ -1394,6 +1394,11 @@ export default {
       tooLarge:
         "Esta página es demasiado grande para capturarla. Prueba con What's on screen o Pick a part.",
       nothingPicked: "Primero selecciona una parte de la página.",
+      liveMenu: {
+        selectForAgent: "Seleccionar para el agente",
+        comment: "Comentar",
+        copyToDesign: "Copiar a Design",
+      },
       unreadable: "No se pudo leer la página para capturarla.",
       failed: "No se pudo capturar en el lienzo.",
       refreshed: "{{name}} actualizado desde la app",

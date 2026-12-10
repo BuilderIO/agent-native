@@ -10,7 +10,9 @@ import type {
 } from "@shared/code-layer";
 import {
   CAPTURE_MAX_DIMENSION_PX,
+  INTERACT_ALT_STATE,
   INTERACT_CANCEL,
+  INTERACT_LIVE_CONTEXTMENU,
   INTERACT_MARK,
   INTERACT_MARK_RECT,
   INTERACT_PICK,
@@ -81,6 +83,9 @@ export interface InteractCaptureControls {
   toggleComment: () => void;
   stopComment: () => void;
   commentPinsShown: boolean;
+  liveMenu: LiveMenu | null;
+  closeLiveMenu: () => void;
+  pickLiveMenu: (menu: LiveMenu) => void;
 }
 
 interface FileModel {
@@ -126,6 +131,14 @@ export function resolveInteractPickSteps(
   if (steps[0]?.chainIndex !== 0) return null;
   return steps.reverse();
 }
+
+export type LiveMenu = {
+  frame: HTMLIFrameElement;
+  fileId: string;
+  chain: InteractPickStep[];
+  left: number;
+  top: number;
+};
 
 export function frameRectToWindow(
   frame: HTMLIFrameElement,
@@ -579,8 +592,74 @@ export function useInteractCapture({
     latestRef.current.selectLayer(layerId);
   }, []);
 
+  const showPick = useCallback(
+    (
+      frame: HTMLIFrameElement,
+      fileId: string,
+      chain: InteractPickStep[],
+      viaAlt: boolean,
+    ) => {
+      void resolvePick(frame, fileId, chain).then((steps) => {
+        if (steps === null || (!viaAlt && !selectActiveRef.current)) return;
+        if (steps.length === 0) {
+          toast.add({
+            type: "error",
+            title: latestRef.current.t("designEditor.interactCapture.noLayer"),
+          });
+          return;
+        }
+        const picked = itemAt(steps, -1);
+        const pickedStep = itemAt(chain, 0);
+        if (!picked || !pickedStep) return;
+        pickFrameRef.current = frame;
+        pickChainRef.current = chain;
+        setPick({
+          fileId,
+          steps,
+          activeLayerId: picked.layerId,
+          selector:
+            itemAt(chain, picked.chainIndex)?.selector ?? pickedStep.selector,
+          anchor: frameRectToWindow(frame, pickedStep.rect),
+        });
+        latestRef.current.selectLayer(picked.layerId);
+      });
+    },
+    [resolvePick],
+  );
+
+  const [liveMenu, setLiveMenu] = useState<LiveMenu | null>(null);
+  const closeLiveMenu = useCallback(() => setLiveMenu(null), []);
+  const pickLiveMenu = useCallback(
+    (menu: LiveMenu) => {
+      setLiveMenu(null);
+      showPick(menu.frame, menu.fileId, menu.chain, true);
+    },
+    [showPick],
+  );
+
   useEffect(() => {
-    if (!interactActive) return;
+    if (!anStudioEnabled) return;
+    const forward = (down: boolean) => {
+      for (const frame of interactFrames()) {
+        postToInteractFrame(frame, { type: INTERACT_ALT_STATE, down });
+      }
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Alt") forward(event.type === "keydown");
+    };
+    const onBlur = () => forward(false);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("keyup", onKey);
+    window.addEventListener("blur", onBlur);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keyup", onKey);
+      window.removeEventListener("blur", onBlur);
+    };
+  }, [anStudioEnabled]);
+
+  useEffect(() => {
+    if (!interactActive && !anStudioEnabled) return;
     const onMessage = (event: MessageEvent) => {
       const data = event.data as Record<string, unknown> | null;
       if (!data || typeof data.type !== "string") return;
@@ -588,7 +667,8 @@ export function useInteractCapture({
         data.type !== INTERACT_READY &&
         data.type !== INTERACT_PICK &&
         data.type !== INTERACT_MARK_RECT &&
-        data.type !== INTERACT_CANCEL
+        data.type !== INTERACT_CANCEL &&
+        data.type !== INTERACT_LIVE_CONTEXTMENU
       ) {
         return;
       }
@@ -627,43 +707,41 @@ export function useInteractCapture({
         );
         return;
       }
-      if (!selectActiveRef.current) return;
+      if (data.type === INTERACT_LIVE_CONTEXTMENU) {
+        const chain = parseInteractPickChain(data.chain);
+        const x = Number(data.x);
+        const y = Number(data.y);
+        if (!chain || !Number.isFinite(x) || !Number.isFinite(y)) return;
+        const point = frameRectToWindow(frame, {
+          left: x,
+          top: y,
+          width: 0,
+          height: 0,
+        });
+        setLiveMenu({
+          frame,
+          fileId: screenIdForInteractFrame(frame),
+          chain,
+          left: point.left,
+          top: point.top,
+        });
+        return;
+      }
+      const viaAlt = data.via === "alt";
+      if (!viaAlt && !selectActiveRef.current) return;
       const chain = parseInteractPickChain(data.chain);
       if (!chain) return;
       const fileId = screenIdForInteractFrame(frame);
-      if (purposeRef.current === "part") {
+      if (!viaAlt && purposeRef.current === "part") {
         purposeRef.current = "select";
         void saveCapture(frame, fileId, "part").finally(stopSelect);
         return;
       }
-      void resolvePick(frame, fileId, chain).then((steps) => {
-        if (steps === null || !selectActiveRef.current) return;
-        if (steps.length === 0) {
-          toast.add({
-            type: "error",
-            title: latestRef.current.t("designEditor.interactCapture.noLayer"),
-          });
-          return;
-        }
-        const picked = itemAt(steps, -1);
-        const pickedStep = itemAt(chain, 0);
-        if (!picked || !pickedStep) return;
-        pickFrameRef.current = frame;
-        pickChainRef.current = chain;
-        setPick({
-          fileId,
-          steps,
-          activeLayerId: picked.layerId,
-          selector:
-            itemAt(chain, picked.chainIndex)?.selector ?? pickedStep.selector,
-          anchor: frameRectToWindow(frame, pickedStep.rect),
-        });
-        latestRef.current.selectLayer(picked.layerId);
-      });
+      showPick(frame, fileId, chain, viaAlt);
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [interactActive, resolvePick, saveCapture, stopSelect]);
+  }, [anStudioEnabled, interactActive, saveCapture, showPick, stopSelect]);
 
   useEffect(() => {
     if (!interactActive) {
@@ -783,5 +861,8 @@ export function useInteractCapture({
     toggleComment,
     stopComment,
     commentPinsShown,
+    liveMenu,
+    closeLiveMenu,
+    pickLiveMenu,
   };
 }

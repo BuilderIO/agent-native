@@ -1341,6 +1341,11 @@ export default {
       tooLarge:
         "此页面过大，无法捕获。请尝试 What's on screen 或 Pick a part。",
       nothingPicked: "请先选择页面的一部分。",
+      liveMenu: {
+        selectForAgent: "为智能体选择",
+        comment: "评论",
+        copyToDesign: "复制到设计",
+      },
       unreadable: "无法读取页面以进行捕获。",
       failed: "无法捕获到画布。",
       refreshed: "已从应用刷新 {{name}}",

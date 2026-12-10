@@ -1379,6 +1379,11 @@ export default {
       tooLarge:
         "このページは大きすぎてキャプチャできません。What's on screen または Pick a part を試してください。",
       nothingPicked: "先にページの一部を選択してください。",
+      liveMenu: {
+        selectForAgent: "エージェント用に選択",
+        comment: "コメント",
+        copyToDesign: "デザインにコピー",
+      },
       unreadable: "キャプチャするためのページを読み取れませんでした。",
       failed: "キャンバスへのキャプチャに失敗しました。",
       refreshed: "{{name}} をアプリから更新しました",

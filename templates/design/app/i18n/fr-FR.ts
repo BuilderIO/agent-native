@@ -1398,6 +1398,11 @@ export default {
       tooLarge:
         "Cette page est trop volumineuse pour être capturée. Essayez What's on screen ou Pick a part.",
       nothingPicked: "Sélectionnez d’abord une partie de la page.",
+      liveMenu: {
+        selectForAgent: "Sélectionner pour l’agent",
+        comment: "Commenter",
+        copyToDesign: "Copier dans Design",
+      },
       unreadable: "Impossible de lire la page pour la capturer.",
       failed: "Impossible de capturer sur le canevas.",
       refreshed: "{{name}} actualisé depuis l'app",

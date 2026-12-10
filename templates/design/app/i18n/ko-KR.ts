@@ -1363,6 +1363,11 @@ export default {
       tooLarge:
         "이 페이지는 너무 커서 캡처할 수 없습니다. What's on screen 또는 Pick a part를 사용해 보세요.",
       nothingPicked: "먼저 페이지의 일부를 선택하세요.",
+      liveMenu: {
+        selectForAgent: "에이전트용으로 선택",
+        comment: "댓글",
+        copyToDesign: "디자인으로 복사",
+      },
       unreadable: "캡처하려고 페이지를 읽지 못했습니다.",
       failed: "캔버스에 캡처하지 못했습니다.",
       refreshed: "앱에서 {{name}}을(를) 새로 고침했습니다",

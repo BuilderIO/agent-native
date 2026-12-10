@@ -1541,6 +1541,11 @@ export default {
       tooLarge:
         "此頁面過大，無法擷取。請嘗試 What's on screen 或 Pick a part。",
       nothingPicked: "請先選取頁面的一部分。",
+      liveMenu: {
+        selectForAgent: "為智慧代理選取",
+        comment: "留言",
+        copyToDesign: "複製到設計",
+      },
       unreadable: "無法讀取頁面以進行擷取。",
       failed: "無法擷取到畫布。",
       refreshed: "已從應用程式重新整理 {{name}}",

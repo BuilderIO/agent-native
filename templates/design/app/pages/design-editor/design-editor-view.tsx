@@ -36,6 +36,7 @@ import { FusionAppRunsMenu } from "@/components/design/FusionAppRunsMenu";
 import { InviteCommenterButton } from "@/components/design/InviteCommenterButton";
 import { KeyboardShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
 import type { LayersPanelNode } from "@/components/design/LayersPanel";
+import { LiveContextMenu } from "@/components/design/LiveContextMenu";
 import { NudgeAmountDialog } from "@/components/design/NudgeAmountDialog";
 import { PendingChangesSwitchDialog } from "@/components/design/PendingChangesSwitchDialog";
 import { QuestionFlow } from "@/components/design/QuestionFlow";
@@ -1507,6 +1508,24 @@ export function useDesignEditorView(editor: {
 
         {mode === "interact" ? (
           <InteractPinBadges batch={interactBatch} />
+        ) : null}
+        {interactCapture.liveMenu ? (
+          <LiveContextMenu
+            menu={interactCapture.liveMenu}
+            labels={{
+              selectForAgent: t(
+                "designEditor.interactCapture.liveMenu.selectForAgent",
+              ),
+              comment: t("designEditor.interactCapture.liveMenu.comment"),
+              copyToDesign: t(
+                "designEditor.interactCapture.liveMenu.copyToDesign",
+              ),
+            }}
+            onSelectForAgent={interactCapture.pickLiveMenu}
+            onComment={interactCapture.toggleComment}
+            onCopyToDesign={() => interactCapture.capture("page")}
+            onClose={interactCapture.closeLiveMenu}
+          />
         ) : null}
         {mode === "interact" && interactCapture.pick ? (
           <>
