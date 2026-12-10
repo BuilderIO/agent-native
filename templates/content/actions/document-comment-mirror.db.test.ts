@@ -738,12 +738,13 @@ describe("the copy made at release", () => {
 
   it("copies the rest when a Page still can't be copied, and runs again at the next release", async () => {
     const { runContentMigrations } = await import("../server/plugins/db.js");
-    const named = "'content-comments-copy-changed-to-review-kit'";
+    const args = ["content-comments-copy-changed-to-review-kit"];
     const release = async () => {
       await runContentMigrations(undefined);
-      const { rows } = await getDbExec().execute(
-        `SELECT name FROM content_migrations_named WHERE name = ${named}`,
-      );
+      const { rows } = await getDbExec().execute({
+        sql: "SELECT name FROM content_migrations_named WHERE name = ?",
+        args,
+      });
       return rows.length === 1;
     };
     const failing = await createPage();
@@ -751,9 +752,10 @@ describe("the copy made at release", () => {
     await heldElsewhere(id);
     const later = await createPage();
     await commentFromBeforeCopies(later);
-    await getDbExec().execute(
-      `DELETE FROM content_migrations_named WHERE name = ${named}`,
-    );
+    await getDbExec().execute({
+      sql: "DELETE FROM content_migrations_named WHERE name = ?",
+      args,
+    });
 
     expect(await release()).toBe(false);
     await matches(later);
